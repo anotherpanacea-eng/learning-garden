@@ -18,11 +18,12 @@ These three are the rules on card LG-80.
 ## Readings
 
 The card states the rules in one line each. These readings fill in what the
-line leaves unsaid. They were approved with the rules.
+line leaves unsaid. The last three were approved with the rules.
 
 - **Asked for unprompted** means an explorer asks for the toy, or opens it,
   without an adult suggesting it, in the fixed free slot when the adult
-  proposes nothing.
+  proposes nothing. This is how the [tally sheet](tally-sheet.html) counts. It
+  was not part of the approval question, so the owner may still change it.
 - **Days** are the toy's own days, counted from the first day it is on offer.
   When every toy starts on day 1 of the fortnight the two counts are the same.
 - **Who asks.** One explorer is enough for rule 1. Rule 2 applies when no
