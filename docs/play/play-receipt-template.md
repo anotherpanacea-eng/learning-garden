@@ -42,7 +42,7 @@ Play budget check: <the six result lines from the play budget check, or "not run
 - Question 3 asks what the explorer sees. A sentence of feedback is an answer
   only when a sentence is what the page shows.
 - Question 5 never carries numbers. The owner's decision is about the toy. The
-  [Phase 1 decision rules](phase-1-decision-rules-proposed.md) are a proposal
-  until the owner approves them.
+  [Phase 1 decision rules](phase-1-decision-rules.md) say when a toy is kept
+  or dropped.
 - The play budget check is the script from fleet card LG-79. Until it has
   landed, write "not run".

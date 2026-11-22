@@ -1,14 +1,13 @@
-# Phase 1 decision rules: PROPOSED, not in force
+# Phase 1 decision rules
 
-**Status: proposed on 2026-11-15. The owner has not approved these rules.
-Nothing is decided by them until this page says they are approved.** Fleet card
-LG-80 asks for owner approval before Phase 1 (card LG-81, the free-choice
-fortnight) starts.
+**Status: approved by the owner on 2026-11-15, with the recommended answer to
+each open point.** Fleet card LG-80 asked for owner approval before Phase 1
+(card LG-81, the free-choice fortnight) starts.
 
 The rules decide which toy prototypes are kept after the fortnight. They are
 written down first so that the result of the fortnight cannot bend them.
 
-## The proposed rules
+## The rules
 
 These three are the rules on card LG-80.
 
@@ -16,10 +15,10 @@ These three are the rules on card LG-80.
 2. **Drop.** A toy that is not asked for by its day 5 is dropped.
 3. **Front door.** If the front door alone works, fix the interface instead.
 
-## Proposed readings
+## Readings
 
 The card states the rules in one line each. These readings fill in what the
-line leaves unsaid. They are part of the proposal and need the same approval.
+line leaves unsaid. They were approved with the rules.
 
 - **Asked for unprompted** means an explorer asks for the toy, or opens it,
   without an adult suggesting it, in the fixed free slot when the adult
@@ -34,18 +33,15 @@ line leaves unsaid. They are part of the proposal and need the same approval.
   existing activities are wanted and the way in was the problem, so the next
   work is the interface and no toy is hardened.
 
-## What the rules do not yet cover
-
-These need an owner answer. Each has a recommended answer in the approval
-question.
+## Cases the one-line rules left open
 
 - **The middle case.** A toy asked for by its day 5, but on fewer than 3 of
-  days 6 to 10, neither survives nor is dropped by the rules as written.
-- **Nothing survives.** The rules do not say what follows when no toy and no
-  front door passes.
+  days 6 to 10, is dropped.
+- **Nothing survives.** If no toy and no front door passes, play the explorers
+  choose for themselves is the wrong goal for this game, and the short
+  parent-led slot becomes the product.
 - **The two withheld days.** Card LG-81 puts the favourite away for two days
-  near the end. Those days should fall outside the toy's days 6 to 10, or
-  they cannot count either way.
+  near the end. They are days 12 and 13, outside every toy's days 6 to 10.
 
 ## Where the tally lives
 
