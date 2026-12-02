@@ -24,8 +24,9 @@ line leaves unsaid. The last three were approved with the rules.
   without an adult suggesting it, in the fixed free slot when the adult
   proposes nothing. This is how the [tally sheet](tally-sheet.html) counts. It
   was not part of the approval question, so the owner may still change it.
-- **Days** are the toy's own days, counted from the first day it is on offer.
-  When every toy starts on day 1 of the fortnight the two counts are the same.
+- **Days** are days of the fortnight. Every toy is on offer from day 1, so a
+  toy's own days and the fortnight's days are the same count (owner,
+  2026-12-02).
 - **Who asks.** One explorer is enough for rule 1. Rule 2 applies when no
   explorer has asked. Tallies are kept per explorer and are not compared.
 - **The front door** is the control from card LG-78: five tiles of existing
@@ -42,7 +43,8 @@ line leaves unsaid. The last three were approved with the rules.
   choose for themselves is the wrong goal for this game, and the short
   parent-led slot becomes the product.
 - **The two withheld days.** Card LG-81 puts the favourite away for two days
-  near the end. They are days 12 and 13, outside every toy's days 6 to 10.
+  near the end. They are days 12 and 13, outside every toy's days 6 to 10
+  because every toy starts on day 1.
 
 ## Where the tally lives
 
