@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Front door</title><style>
+* { box-sizing:border-box }
+body { margin:0; min-height:100svh; display:grid; place-items:center; background:#f4e8d2; color:#382e29; font:600 18px/1.2 system-ui,sans-serif; }
+main { width:min(94vw,880px); padding:12px; }
+header { display:flex; gap:16px; align-items:center; }
+h1 { font: bold clamp(26px,6vw,48px)/1 Georgia,serif; }
+nav { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(160px,42%),1fr)); gap:12px; }
+a,button { color:inherit; text-decoration:none; }
+nav a { display:grid; place-content:center; gap:6px; text-align:center; min-height:clamp(94px,22vh,170px); background:#ffdcac; border:3px solid #503d32; border-radius:24px; box-shadow:0 5px #503d3233; }
+nav a:nth-child(3n+2) { background:#bce2d6 } nav a:nth-child(3n) { background:#d6d2ec }
+b { font-size:clamp(38px,7vw,64px); }
+button,header a { display:grid; place-items:center; min-width:48px; min-height:48px; font:inherit; border-radius:12px; }
+button { background:#fff4df; cursor:pointer; margin:16px auto 0; padding:4px 16px; }
+:focus-visible { outline:4px solid #124b9a; outline-offset:3px }
+</style>
+<main><header><a href="index.html" aria-label="Toy shelf">↩</a><h1>Front door</h1></header>
+<nav aria-label="Five activities">
+<a href="../index.html#workshop/lift"><b aria-hidden="true">🏗️</b>Lift yard</a>
+<a href="../index.html#science/lens"><b aria-hidden="true">🔎</b>Lens bench</a>
+<a href="../index.html#post/ferry"><b aria-hidden="true">⛴️</b>Ferry</a>
+<a href="../index.html#workshop/switch-table"><b aria-hidden="true">💡</b>Switch table</a>
+<a href="../index.html#workshop/mending"><b aria-hidden="true">🧵</b>Mending shed</a>
+</nav><button id="rotate">↻ Rotate</button></main>
+<script>
+const tiles = document.querySelector('nav');
+function rotate() { tiles.append(tiles.firstElementChild); }
+const offset = Math.floor(Math.random() * tiles.children.length);
+for (let i = 0; i < offset; i++) rotate();
+document.getElementById('rotate').onclick = rotate;
+</script>
+</html>
