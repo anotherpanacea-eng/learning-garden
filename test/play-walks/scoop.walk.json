@@ -1,0 +1,31 @@
+{
+  "page": "dist/play/scoop.html",
+  "first": {
+    "drag": "#scoop",
+    "to": "#bowl"
+  },
+  "wrong": {
+    "steps": [
+      {
+        "tap": "#bell"
+      }
+    ],
+    "shows": "#reply[data-state=\"oops\"]"
+  },
+  "round": {
+    "steps": [
+      {
+        "drag": "#scoop",
+        "to": "#bowl"
+      },
+      {
+        "drag": "#scoop",
+        "to": "#bowl"
+      },
+      {
+        "tap": "#bell"
+      }
+    ],
+    "ends": "#reply[data-state=\"done\"]"
+  }
+}
