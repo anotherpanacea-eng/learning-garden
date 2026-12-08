@@ -17,9 +17,13 @@ const siteById = Object.fromEntries(SITES.map(s => [s.id, s]));
 
 // ---------- saved town ----------
 let town = readSave(safeRead());
+let pot = {items: {}, water: 0}; // the cauldron's unbrewed contents
 function safeRead() { try { return localStorage.getItem(SAVE_KEY); } catch { return null; } }
 function save() {
-  try { localStorage.setItem(SAVE_KEY, JSON.stringify(town)); } catch { /* saving off: the town lasts for this visit */ }
+  // Ingredients sitting in an unbrewed pot are saved as still in the bag.
+  const bag = {...town.bag};
+  for (const [type, n] of Object.entries(pot.items)) bag[type] = (bag[type] || 0) + n;
+  try { localStorage.setItem(SAVE_KEY, JSON.stringify({...town, bag})); } catch { /* saving off: the town lasts for this visit */ }
 }
 const school = () => SCHOOLS.find(s => s.id === town.school);
 
@@ -318,13 +322,12 @@ function draggable(el, zone, drop, onTap) {
 }
 
 // The brewing bench.
-let pot = {items: {}, water: 0};
 let jugLevel = 0;
 function openBrew() {
   const job = siteById[town.job] || siteById[nextJob(town)];
   if (!job) { say('🧙', 'Every building is mended! The pot is resting.'); return; }
   if (town.potion) { say('🧪', `You have a potion! Take it to the ${job.kind === 'boat' ? 'boat' : job.kind === 'barn' ? 'barn' : 'broken building'}.`); return; }
-  pot = {items: {}, water: 0};
+  refundPot();
   jugLevel = 0;
   const r = job.recipe;
   openPanel(`
@@ -348,7 +351,7 @@ function openBrew() {
       <button class="btn" id="hint-btn" type="button" aria-label="Show me the water">💡</button>
       <button class="btn" id="pour" type="button">Pour 💧</button>
       <button class="btn go" id="stir" type="button">Stir 🥄</button>
-    </div>`, () => drawHud());
+    </div>`, () => { refundPot(); save(); drawHud(); });
   const potEl = $('pot');
   const col = $('bag-col');
   for (const type of Object.keys(INGREDIENTS)) {
@@ -371,6 +374,11 @@ function openBrew() {
     brewMsg(`<span>${fractionText(r.water)} of the jug: <span class="minijug"><i style="height:${n / d * 100}%"></i>${marks}</span></span>`);
   };
   renderBrew();
+}
+// Leaving the bench puts unbrewed ingredients back in the bag; the water is lost.
+function refundPot() {
+  for (const [type, n] of Object.entries(pot.items)) if (n > 0) town.bag[type] = (town.bag[type] || 0) + n;
+  pot = {items: {}, water: 0};
 }
 function brewMsg(html) { const m = $('brew-msg'); if (m) m.innerHTML = html; }
 function addToPot(type) {
@@ -431,6 +439,7 @@ function stir() {
     renderBrew();
     return;
   }
+  pot = {items: {}, water: 0};
   $('pot').classList.add('glow');
   sfx.yay();
   if (!town.school) setTimeout(chooseSchool, 700);
