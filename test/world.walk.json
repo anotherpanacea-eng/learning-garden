@@ -1,0 +1,12 @@
+{"page": "dist/world/index.html",
+ "first": {"drag": "#hero", "to": "#item-petal-0"},
+ "wrong": {"steps": [{"tap": "#spot-cauldron"}, {"tap": "#stir"}], "shows": "#brew-oops"},
+ "round": {"steps": [
+   {"tap": "#panel-close"},
+   {"tap": "#item-petal-0"}, {"tap": "#item-petal-1"}, {"tap": "#item-acorn-0"},
+   {"tap": "#spot-cauldron"},
+   {"drag": "#bag-petal", "to": "#pot"}, {"drag": "#bag-petal", "to": "#pot"}, {"drag": "#bag-acorn", "to": "#pot"},
+   {"tap": "#jug-mark-1"}, {"drag": "#jug", "to": "#pot"},
+   {"tap": "#stir"}, {"tap": "#school-fire"},
+   {"tap": "#spot-barn"}, {"tap": "#colour-2"}],
+  "ends": "#toast.thanks"}}
