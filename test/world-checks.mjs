@@ -3,7 +3,7 @@
 import assert from 'node:assert/strict';
 import {
   SITES, START, CAULDRON, EGG, ISLAND_LANDING, DOCK, FIRST_ITEMS, INGREDIENTS, COLOURS,
-  buildMap, walkable, spawnSpots, findPath, besideTiles, brew, oops, readSave, nextJob, fractionText
+  buildMap, walkable, spawnSpots, underControls, findPath, besideTiles, brew, oops, readSave, nextJob, fractionText
 } from '../dist/world/core.mjs';
 
 let passed = 0;
@@ -36,6 +36,12 @@ check('every ingredient has places to grow, and mainland ones are reachable on f
     assert.ok(spots[type].length >= 6, `${type} has ${spots[type].length} spots`);
     for (const s of spots[type]) if (!onIsland(s)) assert.ok(findPath(map, START, s), `${type} at ${s.x},${s.y}`);
   }
+});
+
+check('no ingredient grows in a bottom corner, under the joystick or action buttons', () => {
+  for (const type of Object.keys(INGREDIENTS)) for (const s of spots[type]) assert.ok(!underControls(s.x, s.y), `${type} at ${s.x},${s.y}`);
+  for (const f of FIRST_ITEMS) assert.ok(!underControls(f.x, f.y));
+  assert.ok(underControls(0, 25) && underControls(35, 25) && !underControls(17, 25) && !underControls(0, 10));
 });
 
 check('the first items stand on open ground beside the farm', () => {
