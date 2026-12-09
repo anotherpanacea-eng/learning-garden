@@ -38,10 +38,11 @@ check('every ingredient has places to grow, and mainland ones are reachable on f
   }
 });
 
-check('no ingredient grows in a bottom corner, under the joystick or action buttons', () => {
+check('no ingredient grows under the joystick, action buttons, request card or menu', () => {
   for (const type of Object.keys(INGREDIENTS)) for (const s of spots[type]) assert.ok(!underControls(s.x, s.y), `${type} at ${s.x},${s.y}`);
   for (const f of FIRST_ITEMS) assert.ok(!underControls(f.x, f.y));
-  assert.ok(underControls(0, 25) && underControls(35, 25) && !underControls(17, 25) && !underControls(0, 10));
+  assert.ok(underControls(0, 25) && underControls(35, 25) && underControls(17, 1) && underControls(33, 4));
+  assert.ok(!underControls(17, 25) && !underControls(0, 10) && !underControls(17, 4));
 });
 
 check('the first items stand on open ground beside the farm', () => {

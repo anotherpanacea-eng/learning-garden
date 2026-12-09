@@ -129,7 +129,11 @@ export function walkable(map, x, y, flying = false) {
 }
 
 export const CORNER = 7;
-export const underControls = (x, y) => y >= H - CORNER && (x < CORNER || x >= W - CORNER);
+// Tiles that sit under an on-screen control whenever the camera stops at the
+// map's edge: the joystick and action buttons in the bottom corners, the
+// request card along the top and the menu in the top-right corner.
+export const underControls = (x, y) =>
+  (y >= H - CORNER && (x < CORNER || x >= W - CORNER)) || y <= 2 || (y <= 4 && x >= W - 8);
 
 // Where each ingredient can grow. Lists of walkable tiles, fixed per map.
 export function spawnSpots(map) {
@@ -137,8 +141,7 @@ export function spawnSpots(map) {
   const near = (x, y, kind) => map.trees.some(t => t.kind === kind && Math.abs(t.x - x) <= 1 && Math.abs(t.y - y) <= 1);
   for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
     if (!walkable(map, x, y)) continue;
-    // Keep clear of the bottom corners: when the camera stops at the map's
-    // edge, the joystick and the action buttons sit over them.
+    // Keep clear of the on-screen controls (see underControls).
     if (underControls(x, y)) continue;
     const g = map.ground[y][x];
     if (g === 'g' && x >= 9 && x <= 22 && y >= 9 && y <= 17) spots.petal.push({x, y});
