@@ -34,7 +34,7 @@ html, body { margin:0; height:100%; overflow:hidden; background:#3d6b3a; color:v
 .chip { display:flex; align-items:center; gap:4px; background:var(--paper); border:3px solid var(--edge);
   border-radius:999px; padding:2px 12px 2px 8px; font-size:24px; box-shadow:0 3px 0 #0003; }
 .chip b { font-size:20px; }
-#job { right:max(10px,env(safe-area-inset-right)); top:10px; background:var(--paper); border:3px solid var(--edge);
+#job { right:max(10px,env(safe-area-inset-right)); top:10px; min-height:52px; background:var(--paper); border:3px solid var(--edge);
   border-radius:20px; padding:4px 12px; font-size:24px; box-shadow:0 3px 0 #0003; cursor:pointer; color:inherit; font-family:inherit; }
 #job b { font-size:20px; margin-right:2px; }
 #job .gap { width:10px; display:inline-block; }
@@ -110,14 +110,16 @@ html, body { margin:0; height:100%; overflow:hidden; background:#3d6b3a; color:v
 #knob { position:absolute; left:50%; top:50%; width:66px; height:66px; margin:-33px 0 0 -33px; border-radius:50%;
   background:var(--paper); border:4px solid var(--edge); box-shadow:0 4px 0 #0003; pointer-events:none; }
 #actions { position:fixed; right:max(22px,env(safe-area-inset-right)); bottom:max(22px,env(safe-area-inset-bottom)); z-index:5;
-  display:grid; grid-template-columns:auto auto; grid-template-rows:auto auto; gap:10px; align-items:end; }
+  display:grid; grid-template-columns:auto auto; grid-template-rows:auto auto; gap:10px; align-items:end; pointer-events:none; }
+#actions > * { pointer-events:auto; }
+#bag { pointer-events:none; }
 #act { grid-column:2; grid-row:1 / span 2; width:104px; height:104px; border-radius:50%; border:4px solid var(--edge);
   background:#ffe58a; font-size:48px; box-shadow:0 6px 0 var(--edge); cursor:pointer; touch-action:none; }
 #act.idle { background:var(--paper); opacity:.6; }
 #act:active { transform:translateY(4px); box-shadow:0 2px 0 var(--edge); }
 #book { grid-column:1; grid-row:2; width:66px; height:66px; border-radius:50%; border:3px solid var(--edge); background:var(--paper);
   font-size:30px; box-shadow:0 4px 0 var(--edge); cursor:pointer; }
-#menu-btn { top:74px; bottom:auto; width:50px; height:50px; font-size:22px; }
+#menu-btn { top:76px; bottom:auto; width:52px; height:52px; font-size:22px; }
 @media (max-width:700px) { #toast { bottom:190px; } }
 </style>
 </head>

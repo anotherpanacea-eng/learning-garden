@@ -630,8 +630,8 @@ const joy = {x: 0, y: 0};
     if (d > max) { dx *= max / d; dy *= max / d; }
     knob.style.transform = `translate(${dx}px,${dy}px)`;
     const k = Math.min(1, d / max);
-    // A small dead zone, then full speed quickly, so small thumbs still walk.
-    const m = k < .15 ? 0 : Math.min(1, (k - .15) / .6);
+    // A small dead zone, then at least a brisk walk, so a small push still moves her.
+    const m = k < .12 ? 0 : Math.min(1, .6 + (k - .12) / .5 * .4);
     joy.x = d ? dx / Math.hypot(dx, dy) * m : 0;
     joy.y = d ? dy / Math.hypot(dx, dy) * m : 0;
   };
@@ -1101,14 +1101,18 @@ function draw(time) {
   }
 }
 function placeDom() {
+  // Every touch target is at least 48 px on screen, grown around its centre.
   const put = (el, wx, wy, w, h) => {
+    const min = 48 / zoom;
+    if (w < min) { wx -= (min - w) / 2; w = min; }
+    if (h < min) { wy -= (min - h) / 2; h = min; }
     const [sx, sy] = toScreen(wx, wy);
     const show = sx + w * zoom > -40 && sy + h * zoom > -40 && sx < vw + 40 && sy < vh + 40;
     el.style.display = show ? '' : 'none';
     if (show) { el.style.transform = `translate(${sx}px,${sy}px)`; el.style.width = `${w * zoom}px`; el.style.height = `${h * zoom}px`; }
   };
   put(heroEl, hero.x - 22, hero.y - 64 - (flying() ? 14 : 0), 44, 68);
-  for (const item of items) { put(item.el, item.x * T, item.y * T, T, T); item.el.style.fontSize = `${30 * zoom}px`; item.el.style.visibility = item.flying ? 'hidden' : ''; }
+  for (const item of items) { put(item.el, item.x * T, item.y * T, T, T); item.el.style.fontSize = `${Math.max(26, 30 * zoom)}px`; item.el.style.visibility = item.flying ? 'hidden' : ''; }
   put(spotEls.cauldron, CAULDRON.x * T - 6, CAULDRON.y * T - 20, T + 12, T + 20);
   put(spotEls.farmhouse, FARMHOUSE.x * T, FARMHOUSE.y * T - 20, FARMHOUSE.w * T, FARMHOUSE.h * T + 20);
   for (const site of SITES) {
