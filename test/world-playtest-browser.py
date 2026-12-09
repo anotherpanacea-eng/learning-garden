@@ -223,7 +223,7 @@ def probe_stick(run):
 
 
 def probe_action(run):
-    """Steer to the nearest ingredient with the joystick alone, then use the action button."""
+    """Steer toward the nearest ingredient with the joystick alone until the action button offers something, then press it."""
     state = run.look()
     if not state['items']:
         return
@@ -233,6 +233,7 @@ def probe_action(run):
             break
         run.tap('#act')
         run.page.wait_for_timeout(1200)
+        run.close_panel()
     began = time.monotonic()
     target, reached = None, False
     while time.monotonic() - began < 10:
@@ -253,17 +254,19 @@ def probe_action(run):
             reached = True
             break
         run.push(target['dx'], target['dy'], 250)
-    run.metrics['seconds to steer to the next ingredient by joystick'] = round(time.monotonic() - began, 1)
+    run.metrics['seconds to steer by joystick until the action button offers something'] = round(time.monotonic() - began, 1)
     run.beat('action-near', f'action button shows {run.look()["act"]}')
     if not reached:
         run.flag('stuck', f'could not steer close enough to {target and target["id"]} for the action button to offer it in 10 s')
         return
-    before = run.look()['items']
+    before = run.look()
     run.tap('#act')
     run.page.wait_for_timeout(1200)
-    if run.look()['items'] == before:
-        run.flag('dead end', 'the action button showed an ingredient, and pressing it picked nothing up')
-    run.beat('action-used')
+    after = run.look()
+    run.beat('action-used', f'pressed {before["act"]}' + (', a panel opened' if after['panel'] else ''))
+    if after['items'] == before['items'] and not after['panel'] and after['toast'] == before['toast']:
+        run.flag('dead end', f'the action button showed {before["act"]}, and pressing it did nothing')
+    run.close_panel()
     # Away from everything, the action button should still answer.
     run.push(-1, 0, 900)
     if run.look()['act'] == '✋':
@@ -277,6 +280,7 @@ def probe_action(run):
 
 def probe_taps(run):
     """Tap every thing on screen once. Each must answer within 1.5 s."""
+    run.close_panel()
     names = run.page.evaluate("""() => [...document.querySelectorAll('#things .spot, #things [id^=item-], #job, #book, #menu-btn')]
         .filter(e => e.id && e.id !== 'hero' && e.checkVisibility()).map(e => e.id)""")
     for name in names:
