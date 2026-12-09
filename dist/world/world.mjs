@@ -618,6 +618,77 @@ let touched = false;
 function firstTouch() { if (touched) return; touched = true; hintEl.remove(); ac(); }
 addEventListener('pointerdown', () => firstTouch(), true);
 
+// Joystick: bottom left. Drag inside the circle to walk.
+const joy = {x: 0, y: 0};
+{
+  const stick = $('stick'), knob = $('knob');
+  let held = null;
+  const aim = e => {
+    const r = stick.getBoundingClientRect(), max = r.width / 2 - 20;
+    let dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height / 2);
+    const d = Math.hypot(dx, dy);
+    if (d > max) { dx *= max / d; dy *= max / d; }
+    knob.style.transform = `translate(${dx}px,${dy}px)`;
+    const k = Math.min(1, d / max);
+    // A small dead zone, then full speed quickly, so small thumbs still walk.
+    const m = k < .15 ? 0 : Math.min(1, (k - .15) / .6);
+    joy.x = d ? dx / Math.hypot(dx, dy) * m : 0;
+    joy.y = d ? dy / Math.hypot(dx, dy) * m : 0;
+  };
+  stick.addEventListener('pointerdown', e => {
+    if (panelOpen() || held !== null || !e.isPrimary) return;
+    held = e.pointerId;
+    stick.setPointerCapture(e.pointerId);
+    clearTasks(); hero.steer = null;
+    sfx.step();
+    aim(e);
+  });
+  stick.addEventListener('pointermove', e => { if (e.pointerId === held) aim(e); });
+  const let_go = e => { if (e.pointerId !== held) return; held = null; joy.x = joy.y = 0; knob.style.transform = ''; };
+  stick.addEventListener('pointerup', let_go);
+  stick.addEventListener('pointercancel', let_go);
+}
+
+// Action button: bottom right. Does whatever is closest at hand.
+function nearestThing() {
+  if (panelOpen()) return null;
+  const places = [];
+  const add = (el, icon, d) => { if (el && d !== null) places.push({el, icon, d}); };
+  add(spotEls.cauldron, '🧪', boxDistance({...CAULDRON, w: 1, h: 1}));
+  for (const site of SITES) {
+    const box = site.kind === 'boat' ? boatBox() : site;
+    const icon = site.kind === 'boat' && town.repaired.boat ? '⛵' : town.repaired[site.id] ? '🎨' : town.potion ? '✨' : '💬';
+    add(spotEls[site.id], icon, boxDistance(box));
+  }
+  add(spotEls.egg, '🥚', boxDistance({...EGG, w: 1, h: 1}));
+  if (covenHere() && covenArrive >= 1 && !town.broom) add(spotEls.coven, '🧹', boxDistance({x: 26, y: 9, w: 3, h: 2}));
+  folk.forEach((f, i) => { if (town.repaired[f.site.id]) add(folkEls[i], '💬', Math.max(0, Math.hypot(hero.x - f.x, hero.y - f.y) - T * .5)); });
+  const close = places.filter(p => p.d <= .9 * T).sort((a, b) => a.d - b.d)[0];
+  if (close) return close;
+  let best = null;
+  for (const item of items) {
+    if (item.flying) continue;
+    const [x, y] = centre(item), d = Math.hypot(hero.x - x, hero.y - y);
+    if (d <= 3.6 * T && (!best || d < best.d)) best = {el: item.el, icon: INGREDIENTS[item.type].icon, d};
+  }
+  return best;
+}
+let actTarget = null;
+function updateAction() {
+  const next = nearestThing();
+  const el = $('act');
+  if (next?.el === actTarget?.el && next?.icon === actTarget?.icon) return;
+  actTarget = next;
+  el.textContent = next ? next.icon : '✋';
+  el.classList.toggle('idle', !next);
+}
+$('act').addEventListener('click', () => {
+  firstTouch();
+  if (!actTarget) { sfx.drop(); say('✋', 'Walk up to something, then press here.'); return; }
+  actTarget.el.click();
+});
+$('book').addEventListener('click', () => { firstTouch(); $('job').click(); });
+
 // Grown-up menu.
 $('menu-btn').onclick = () => {
   sfx.tap();
@@ -905,7 +976,9 @@ function update(dt, time) {
     if (Math.abs(dx) > .1) hero.facing = Math.sign(dx);
     moved = Math.hypot(dx, dy) > .05;
   };
-  if (hero.steer) {
+  if (joy.x || joy.y) {
+    tryMove(joy.x * speed * dt, joy.y * speed * dt);
+  } else if (hero.steer) {
     const dx = hero.steer[0] - hero.x, dy = hero.steer[1] - hero.y, d = Math.hypot(dx, dy);
     if (d > 2) { const k = Math.min(1, dt * 16), step = Math.min(d * k, 1100 * dt); tryMove(dx / d * step, dy / d * step); }
   } else if (mx || my) {
@@ -1057,6 +1130,7 @@ function frame(now) {
   update(dt, time);
   draw(time);
   placeDom();
+  updateAction();
   requestAnimationFrame(frame);
 }
 if (!town.boatAt) town.boatAt = 'dock';

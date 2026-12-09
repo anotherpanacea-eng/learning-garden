@@ -32,6 +32,15 @@ have knocked the town down. The player:
 
 Five repairs make the whole slice. Every building can be repainted later.
 
+## Controls
+
+- **Joystick** (bottom left): drag inside the circle to walk.
+- **Action button** (bottom right): shows what is closest at hand (an ingredient,
+  the cauldron, a building, a neighbour, the boat) and does it. The scroll button
+  beside it repeats the current request.
+- Tapping the ground walks there, tapping a thing walks to it and uses it, and
+  dragging the hero steers her. Arrow keys walk on a keyboard.
+
 ## Rules it keeps and departs from
 
 - Offline, single device, no accounts, no analytics, no network after load.
@@ -39,7 +48,7 @@ Five repairs make the whole slice. Every building can be repainted later.
   `localStorage` under `lg-world-prototype-v1`, because a rebuilt town that
   vanishes on reload would defeat the "come back" test. Reading the save keeps
   what it can and drops the rest (`readSave` in `core.mjs`). The grown-up menu
-  has Start over. The owner should confirm this departure.
+  has Start over. The owner confirmed this departure on 2026-12-08.
 - No scores, timers, streaks or rewards. The broom is a story event, not a prize
   for speed.
 - The hero has no name. Story names here are invented placeholders.
