@@ -468,6 +468,7 @@ function potionMade() {
 
 // ---------- the town: asking, mending, painting ----------
 const mending = {};
+const pending = {}; // a shop's colour while its business is still being chosen
 function tapSite(site) {
   const box = site.kind === 'boat' ? boatBox() : site;
   if (town.repaired[site.id]) {
@@ -502,11 +503,13 @@ function paint(site, again) {
     <h2>${again ? 'Paint it a new colour?' : 'It’s mended! What colour should it be?'}</h2>
     <div class="row">${COLOURS.map((c, i) => `<button type="button" class="btn swatch" id="colour-${i}" style="background:${c}" aria-label="Colour ${i + 1}"></button>`).join('')}</div>`, again ? undefined : false);
   COLOURS.forEach((c, i) => $(`colour-${i}`).onclick = () => {
-    town.repaired[site.id] = {...(town.repaired[site.id] || {}), colour: i, business: town.repaired[site.id]?.business || null};
     sfx.drop();
+    // A new shop is saved as mended only once its business is chosen too, so
+    // a reload in between leaves it broken, with the potion still in hand.
+    if (shop && !again) { pending[site.id] = {colour: i, business: null}; chooseBusiness(site); return; }
+    town.repaired[site.id] = {...(town.repaired[site.id] || {}), colour: i, business: town.repaired[site.id]?.business || null};
     save();
-    if (shop && !again) chooseBusiness(site);
-    else finishMend(site, again);
+    finishMend(site, again);
   });
 }
 function chooseBusiness(site) {
@@ -515,7 +518,8 @@ function chooseBusiness(site) {
     <h2>What kind of shop should it be?</h2>
     <div class="row">${BUSINESSES.map(b => `<button type="button" class="btn biz" id="biz-${b.id}"><span class="big">${b.icon}</span>${b.name}</button>`).join('')}</div>`, false);
   for (const b of BUSINESSES) $(`biz-${b.id}`).onclick = () => {
-    town.repaired[site.id].business = b.id;
+    town.repaired[site.id] = {...pending[site.id], business: b.id};
+    delete pending[site.id];
     save();
     finishMend(site, false);
   };
@@ -846,7 +850,7 @@ function bang(x, y, time) {
   ctx.fillStyle = '#5a4636'; ctx.font = 'bold 22px system-ui'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('!', x, y - b + 1);
 }
 function drawSite(site, time) {
-  const rep = town.repaired[site.id];
+  const rep = town.repaired[site.id] || pending[site.id];
   const x = site.x * T + 4, base = (site.y + site.h) * T, w = site.w * T - 8;
   const m = mending[site.id];
   const built = () => {
