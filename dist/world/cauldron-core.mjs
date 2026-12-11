@@ -199,6 +199,7 @@ export function nextStep(round, seen = new Set()) {
   const missing = Object.entries(recipes[job].items)
     .map(([item, count]) => ({item, count: count - (round.bag[item] ?? 0) - (round.pot[item] ?? 0)}))
     .filter(need => need.count > 0);
-  if (missing.length) return {code: 'gather', site: job, missing, target: missing[0].item};
+  // The arrow goes to the nearest pickup of any missing kind (see guideTarget).
+  if (missing.length) return {code: 'gather', site: job, missing, target: 'ingredients'};
   return {code: 'mix', site: job, target: 'cauldron'};
 }

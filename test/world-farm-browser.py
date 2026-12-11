@@ -160,6 +160,8 @@ def save_repair_and_race(browser, origin):
     explore(page)
     panel(page)
     create(page, 'Bee')
+    # The barn request was opened on the Sunflower farm; the new farm's guide starts over.
+    expect(page.locator('#guide-line')).to_contain_text('talk to the neighbour')
     expect(page.locator('#farm-hero-name')).to_have_text('')
     reach(page, 264, 408, 'Talk to the neighbour')
     expect(page.get_by_role('dialog', name='Can you mend my barn?')).to_be_visible()

@@ -130,8 +130,8 @@ class FarmScene extends Phaser.Scene {
 
   drawPointer(point, time) {
     const arrow = this.pointer;
-    // Hide the arrow once the hero is beside the place, where the action button takes over.
-    if (!point || this.cauldron.modalOpen() || Math.hypot(point.x - this.hero.x, point.y - this.hero.y) < 70) {
+    // Hide the arrow once its target is in reach, where the action button takes over.
+    if (!point || this.cauldron.modalOpen() || this.cauldron.actionable(point)) {
       arrow.setVisible(false);
       return;
     }
@@ -297,6 +297,7 @@ class FarmScene extends Phaser.Scene {
     const view = camera.worldView;
     return {hero: {x: this.hero.x, y: this.hero.y}, routeSteps: this.route.length,
       camera: {x: view.x, y: view.y, width: view.width, height: view.height, zoom: camera.zoom},
+      pointer: this.pointer.visible ? {x: this.pointer.x, y: this.pointer.y} : null,
       renderer: this.game.renderer.type};
   }
 }

@@ -8,7 +8,7 @@ assert.deepEqual(nextStep(round), {code: 'first-visit', site: 'barn', target: 'b
 // After the request is opened, the guide asks for what is still missing:
 // the barn recipe is two moonpetals and one acorn.
 const seen = new Set(['barn']);
-assert.deepEqual(nextStep(round, seen), {code: 'gather', site: 'barn', target: 'petal',
+assert.deepEqual(nextStep(round, seen), {code: 'gather', site: 'barn', target: 'ingredients',
   missing: [{item: 'petal', count: 2}, {item: 'acorn', count: 1}]});
 round.pick('petal-farm');
 round.pick('acorn-path');

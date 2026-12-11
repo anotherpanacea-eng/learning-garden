@@ -16,15 +16,15 @@ The map fills the screen and the controls float over it.
 
 ## The guide line
 
-A line near the top of the screen says the next thing to do, with a read-aloud button (shown when the device has a local English voice). A small arrow bounces above the place to go. When that place is off screen, the arrow sits on the edge of the view, pointing the way. The arrow hides once the hero is in reach, where the action button takes over.
+A line near the top of the screen says the next thing to do, with a read-aloud button (shown when the device has a local English voice). A small arrow bounces above the place to go. When that place is off screen, the arrow sits on the edge of the view, pointing the way. The arrow hides exactly when its target is the thing the action button offers, so the hand-off has no gap.
 
-`nextStep(round, seen)` in `cauldron-core.mjs` returns a step code; the UI maps codes to words. `seen` is the set of places whose request the player opened during this visit and is not saved.
+`nextStep(round, seen)` in `cauldron-core.mjs` returns a step code; the UI maps codes to words. `seen` is the set of places whose request the player opened during this visit. It is not saved, and it starts empty whenever a farm or a fresh visit is entered.
 
 | Round state | Code | Says (shortened) | Arrow points to |
 | --- | --- | --- | --- |
 | Barn request not yet opened | `first-visit` | Dragons knocked the barn down! Talk to the neighbour. | The barn |
 | Another place's request not yet opened | `visit` | Someone at the cottage needs help. | That place |
-| Recipe still missing ingredients | `gather` | Find 🌸🌸 🌰 for the barn potion. | Nearest missing ingredient |
+| Recipe still missing ingredients | `gather` | Find 🌸🌸 🌰 for the barn potion. | Nearest pickup of any missing kind |
 | Bag holds the recipe | `mix` | Mix the potion at the cauldron. | The cauldron |
 | Potion ready | `deliver` | Take the mending potion to the barn. | The place it is for |
 | Every place mended, no broom | `coven` | Find the coven in town. | The coven |

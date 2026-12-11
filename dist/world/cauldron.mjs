@@ -387,9 +387,10 @@ export function attachCauldron(scene) {
     if (!step.target) return null;
     const fixed = actors.find(actor => actor.id === step.target);
     if (fixed) return fixed.marker.visible ? fixed : null;
+    const wanted = new Set(step.missing?.map(need => need.item));
     let best = null, distance = Infinity;
     for (const actor of itemActors.values()) {
-      if (actor.item !== step.target) continue;
+      if (!wanted.has(actor.item)) continue;
       const away = Math.hypot(actor.x - hero.x, actor.y - hero.y);
       if (away < distance) { best = actor; distance = away; }
     }
@@ -658,6 +659,8 @@ export function attachCauldron(scene) {
   byId('mute-world').hidden = false;
   render();
   const farms = attachFarmPanel(round, () => {
+    // Another farm (or a fresh visit) starts its own guide: no request opened yet.
+    seen.clear();
     describe(worldMessage, '');
     render();
   }, reset => {
@@ -671,6 +674,8 @@ export function attachCauldron(scene) {
     setNearby,
     cancelDrag,
     guideTarget,
+    // The arrow hands over to the action button once its target is in reach.
+    actionable: actor => actor !== null && actor === nearby,
     modalOpen: () => request.open || panel.open || library.open || farms.modalOpen(),
     target(point, hero) {
       const matches = actor => actor.marker.visible && Math.abs(point.x - actor.x) < 23 &&
