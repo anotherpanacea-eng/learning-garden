@@ -1,6 +1,6 @@
 /* Generated for dist/world by scripts/build-world-offline.mjs. */
 const generation = {
-  "fingerprint": "24f860acf3b71c788260b2fc6116b260b5b2a3ce10e6d395c8bbaadcb3c6af06",
+  "fingerprint": "dc0e64509f282902645c4b8f186ad1841b8cf56123b444033e39bb87a529d10e",
   "assets": [
     [
       "cauldron-core.mjs",
@@ -8,7 +8,7 @@ const generation = {
     ],
     [
       "cauldron.mjs",
-      "e5a962f4208951970154481795f05b89f16182fea66f70c8c1ac248fa84f5fed"
+      "e5037d9b03b75881feb6fa39c494928dbb37b51a74838e60c54bcff5b3a48fc0"
     ],
     [
       "core.mjs",
@@ -20,7 +20,7 @@ const generation = {
     ],
     [
       "farm-panel.mjs",
-      "fd0326e216c156b57a1c72b03b45dc8376f20d142b063460ffa7fbabdbef9c1f"
+      "3f4130c48adc7d436c626c15e389ee871fbd9b881ac61bc40fa27fe75504e472"
     ],
     [
       "farm-store.mjs",
@@ -28,7 +28,11 @@ const generation = {
     ],
     [
       "index.html",
-      "bf0c94a8754b83795224c304fb8bc6828f233e3b2084f8e9eb2dee4bd5d47be3"
+      "95a9bb79c219d4ce779e3d3debebbc6e38e0df081fad38300e42f63a22231d00"
+    ],
+    [
+      "library-door.mjs",
+      "40244a0dbe135a33ad78be1d2580e8da83d1d78d0458da97e7282ee999a7c7cb"
     ],
     [
       "maps/farm-tiles.png",
@@ -52,7 +56,7 @@ const generation = {
     ],
     [
       "walk.css",
-      "7e4350d2303545a9f7915a4fe9d291601a2ec9569ae0b211ce45e01495e6b71b"
+      "ac96df8ee39a998bdfdb1ba0debfe60567369bee1abb9fb55a5efa0742f1dc3b"
     ],
     [
       "walk.mjs",

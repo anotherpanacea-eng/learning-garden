@@ -229,6 +229,7 @@ import {mendingShedPage,mendingShedNotes,bindMendingShed,resetMendingShedView} f
 import {lostFoundPage,lostFoundNotes,bindLostFound,resetLostFoundView} from './lost-found-ui.mjs';
 import {designTablePage,designTableNotes,bindDesignTable,resetDesignTableView} from './design-table-ui.mjs';
 const $=s=>document.querySelector(s), main=$('#main');
+if (location.search === '?from=world') document.getElementById('return-to-world')?.removeAttribute('hidden');
 let bellPlayer=null,rhythmPlayer=null;
 const stopTones=(reason='page-change')=>{bellPlayer?.stop(reason);rhythmPlayer?.stop(reason);};
 const stopBell=(reason='page-change')=>{stopLiftMotion();stopMillEnergyMotion();pauseMillFilm();pauseLiftFilm();pauseWaterFilm();pauseWaterRingFilm();stopTones(reason);stopSoundTone(reason);pauseSoundFilm();pauseRhythmSong();pauseSwitchFilm();};

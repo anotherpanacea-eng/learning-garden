@@ -86,6 +86,29 @@
     </section>
   </dialog>
 
+  <dialog id="library-door" aria-labelledby="library-title">
+    <form method="dialog" class="dialog-heading">
+      <h1 id="library-title">Library</h1>
+      <button id="library-stay" type="submit">Stay</button>
+    </form>
+    <p>Visit After the Storm for stories, the café and the activity benches.</p>
+    <details id="library-grown-up">
+      <summary>Grown-up controls</summary>
+      <div id="library-safari-address" hidden>
+        <p>If your learning records are in Safari, open this address in Safari to reach them.</p>
+        <label for="library-address">Library address</label>
+        <input id="library-address" type="url" readonly>
+        <button id="copy-library-address" type="button">Copy Library address</button>
+      </div>
+      <p id="library-backup-note" hidden>This visit has progress that a farm hasn’t saved. Save a copy if you want to keep it.</p>
+      <div class="dialog-actions">
+        <button id="library-save-copy" type="button" hidden>Save a copy</button>
+        <button id="library-leave" type="button">Open After the Storm</button>
+      </div>
+      <p id="library-door-status" role="status"></p>
+    </details>
+  </dialog>
+
   <dialog id="barn-request" aria-labelledby="barn-title">
     <form method="dialog" class="dialog-heading">
       <h1 id="barn-title">Can you mend my barn?</h1>
