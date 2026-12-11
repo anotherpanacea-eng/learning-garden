@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Toy shelf</title><style>
+* { box-sizing:border-box }
+body { margin:0; min-height:100svh; display:grid; place-items:center; background:#f4e8d2; color:#382e29; font:600 18px/1.2 system-ui,sans-serif; }
+main { width:min(94vw,880px); padding:12px; }
+header { display:flex; gap:16px; align-items:center; }
+h1 { font: bold clamp(26px,6vw,48px)/1 Georgia,serif; }
+nav { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(160px,42%),1fr)); gap:12px; }
+a,button { color:inherit; text-decoration:none; }
+nav a { display:grid; place-content:center; gap:6px; text-align:center; min-height:clamp(94px,22vh,170px); background:#ffdcac; border:3px solid #503d32; border-radius:24px; box-shadow:0 5px #503d3233; }
+nav a:nth-child(3n+2) { background:#bce2d6 } nav a:nth-child(3n) { background:#d6d2ec }
+b { font-size:clamp(38px,7vw,64px); }
+button,header a { display:grid; place-items:center; min-width:48px; min-height:48px; font:inherit; border-radius:12px; }
+button { background:#fff4df; cursor:pointer; margin:16px auto 0; padding:4px 16px; }
+:focus-visible { outline:4px solid #124b9a; outline-offset:3px }
+</style>
+<main><h1>Toy shelf</h1>
+<nav aria-label="Choose a toy">
+<a href="scoop.html"><b aria-hidden="true">🦦🥄</b>Scoop café</a>
+<a href="dragon.html"><b aria-hidden="true">🐲🍋</b>Dragon plates</a>
+<a href="inn.html"><b aria-hidden="true">🦇🌙</b>Moonlight inn</a>
+<a href="bridge.html"><b aria-hidden="true">🦫🪚</b>Plank bridge</a>
+<a href="front-door.html"><b aria-hidden="true">🚪</b>Front door</a>
+</nav></main>
+</html>

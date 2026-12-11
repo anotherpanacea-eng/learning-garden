@@ -1,0 +1,27 @@
+{
+  "page": "dist/play/dragon.html",
+  "first": {
+    "drag": "#ice",
+    "to": "#plate"
+  },
+  "wrong": {
+    "steps": [
+      {
+        "tap": "#serve"
+      }
+    ],
+    "shows": "#reply[data-state=\"oops\"]"
+  },
+  "round": {
+    "steps": [
+      {
+        "drag": "#lemon",
+        "to": "#plate"
+      },
+      {
+        "tap": "#serve"
+      }
+    ],
+    "ends": "#reply[data-state=\"done\"]"
+  }
+}

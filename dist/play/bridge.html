@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Plank bridge</title>
+<style>
+:root { --sky:#b3dce6; --paper:#f9e2b6 }
+* { box-sizing: border-box }
+body { margin:0; min-height:100svh; display:grid; place-items:center; background:var(--sky); color:#302927; font:600 clamp(16px,2.5vw,24px)/1.25 system-ui,sans-serif; }
+main { width:min(96vw,800px); text-align:center; padding:12px; }
+h1 { font: bold clamp(28px,5vw,52px)/1 Georgia,serif; margin:8px 0; }
+a { display:inline-grid; place-items:center; min-width:48px; min-height:48px; color:inherit; text-decoration:none; }
+header { display:flex; align-items:center; gap:10px; }
+.scene { background:var(--paper); border:3px solid #463830; border-radius:38px 38px 18px 18px; padding:clamp(12px,3vh,24px); box-shadow:0 8px 0 #46383033; }
+.character { display:block; font-size:clamp(50px,10vmin,84px); line-height:1.2; }
+output { display:block; min-height:2.6em; align-content:center; }
+.row { display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:10px; margin:14px 0; }
+button, .tool { border:2px solid #463830; border-radius:22px; background:#fff8e9; color:inherit; min-height:56px; min-width:60px; padding:6px 14px; font:inherit; cursor:pointer; }
+.tool { display:inline-grid; place-items:center; font-size:clamp(30px,6vmin,52px); box-shadow:0 4px 0 #463830; cursor:grab; touch-action:none; user-select:none; -webkit-user-select:none; }
+.held { position:relative; z-index:2; cursor:grabbing; }
+.zone { display:grid; place-items:center; min-height:70px; border:3px dashed #66564a; border-radius:32px; background:#ffffff80; }
+[hidden] { display:none }
+@keyframes wobble { 25% { transform:rotate(-18deg) } 70% { transform:rotate(14deg) } }
+@media (prefers-reduced-motion:no-preference) { .wobble { animation:wobble .38s } }
+:focus-visible { outline:4px solid #124b9a; outline-offset:3px; }
+#river { position:relative; margin:14px auto; height:102px; width:min(540px,100%); background:linear-gradient(to right,#baa571 0 15%,#6ac7d0 15% 65%,#baa571 65%); border-radius:15px; overflow:hidden; }
+#plank { position:absolute; top:52%; left:15%; width:0; height:14px; border-radius:5px; background:repeating-linear-gradient(90deg,#ac693c 0 calc(100% - 3px),#663e2b 0 100%); background-size:var(--unit,100%) 100%; }
+#cart { position:absolute; bottom:46%; left:5%; font-size:32px; transition:left .36s ease-in, bottom .36s; }
+#marks { display:flex; justify-content:center; }
+#marks button { border-radius:4px; min-width:0; width:min(20vw,94px); background:#dbac76; }
+@media (prefers-reduced-motion:reduce) { #cart { transition:none } }
+</style>
+<main>
+<header><a href="index.html" aria-label="Toy shelf">↩</a><h1>Plank bridge</h1></header>
+<section class="scene">
+<span id="actor" class="character">🦫</span>
+<div id="river"><span id="plank"></span><span id="cart">🛒</span></div>
+<output id="reply" aria-live="polite">Cut a bridge. Roll across!</output>
+<div id="marks"><button class="zone" id="one" data-units="1">Ⅰ</button><button class="zone" id="two" data-units="2">Ⅱ</button><button class="zone" id="three" data-units="3">Ⅲ</button></div>
+<div class="row"><button class="tool" id="saw" aria-label="Cut at next mark">🪚</button><button id="roll">Roll 🛒</button></div>
+</section></main>
+<script>
+const el = id => document.getElementById(id);
+let audio;
+function tone(hz, end = hz) {
+  audio ??= new (window.AudioContext || window.webkitAudioContext)();
+  if (audio.state === 'suspended') audio.resume();
+  const note = audio.createOscillator();
+  const volume = audio.createGain();
+  const now = audio.currentTime;
+  note.frequency.setValueAtTime(hz, now);
+  note.frequency.exponentialRampToValueAtTime(end, now + .16);
+  volume.gain.setValueAtTime(.11, now);
+  volume.gain.exponentialRampToValueAtTime(.001, now + .2);
+  note.connect(volume).connect(audio.destination);
+  note.start(now);
+  note.stop(now + .21);
+}
+function react(state, picture, message) {
+  const actor = el('actor');
+  actor.textContent = picture;
+  actor.classList.remove('wobble');
+  void actor.offsetWidth;
+  actor.classList.add('wobble');
+  el('reply').dataset.state = state;
+  el('reply').textContent = message;
+}
+function action(button, perform) {
+  button.onpointerup = event => {
+    const hit = document.elementFromPoint(event.clientX,event.clientY);
+    if (event.button === 0 && event.isPrimary && button.contains(hit)) perform();
+  };
+  button.onclick = event => { if (event.detail === 0) perform(); };
+}
+function draggable(tool, drop, tapTarget) {
+  let grip;
+  tool.onpointerdown = event => {
+    if (grip || !event.isPrimary || event.button !== 0) return;
+    grip = {id:event.pointerId, x:event.clientX, y:event.clientY};
+    tool.setPointerCapture(grip.id);
+    tool.classList.add('held');
+    tone(300, 390);
+  };
+  tool.onpointermove = event => {
+    if (grip?.id !== event.pointerId) return;
+    tool.style.transform = 'translate(' + (event.clientX-grip.x) + 'px,' + (event.clientY-grip.y) + 'px)';
+  };
+  function release() {
+    tool.style.transform = '';
+    tool.classList.remove('held');
+    grip = null;
+  }
+  tool.onlostpointercapture = release;
+  tool.onpointerup = event => {
+    if (grip?.id !== event.pointerId) return;
+    const tap = Math.hypot(event.clientX-grip.x, event.clientY-grip.y) < 8;
+    release();
+    const target = tap ? tapTarget : document.elementFromPoint(event.clientX,event.clientY)?.closest('.zone');
+    if (tap || target) drop(target);
+    else tone(240, 150);
+  };
+  tool.onclick = event => { if (event.detail === 0) drop(tapTarget); };
+}
+let length = 0;
+function cut(units) {
+  length = units;
+  tone(180 + 55*units,140);
+  el('plank').style.width = (25*units) + '%';
+  el('plank').style.setProperty('--unit', (100/units) + '%');
+  el('cart').style.left = '5%';
+  el('cart').style.bottom = '46%';
+  react('cut','🦫','Snip! ' + units + (units === 1 ? ' length.' : ' lengths.'));
+}
+for (const mark of el('marks').children) {
+  action(mark, () => cut(Number(mark.dataset.units)));
+}
+draggable(el('saw'), mark => cut(mark ? Number(mark.dataset.units) : length%3+1), null);
+
+action(el('roll'), () => {
+  const across = length >= 2;
+  el('cart').style.left = (across ? 82 : 15 + length*25) + '%';
+  el('cart').style.bottom = across ? '46%' : '0%';
+  if (across) {
+    tone(270,680);
+    react('done','🦫🥳',length === 2 ? 'A perfect fit! Beaver rolls across.' : 'A long runway! Beaver rolls onto shore.');
+  } else {
+    tone(440,95);
+    react('oops','🦫💦',length ? 'One length! Beaver gets a wheel bath!' : 'No plank! Beaver goes swimming!');
+  }
+});
+</script></html>
