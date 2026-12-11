@@ -58,6 +58,29 @@ The check script for these lines is proposed in [PR530](https://github.com/anoth
 
 A play receipt sits beside the release receipt and says what an explorer does with the thing that was built. The template, the tally sheet and the Phase 1 keep or drop rules are proposed in [PR529](https://github.com/anotherpanacea-eng/learning-garden/pull/529). The rules are a proposal until the owner approves them.
 
+### Engine world · execution
+
+The [spec 610 sketch](https://github.com/anotherpanacea-eng/learning-garden/blob/6e8bbc8407083dbeda73b37dad91dfbb867bf5c5/docs/specs/610-world-on-an-engine.md) is open as PR538 with the owner decisions recorded in §13. The walkable prototype, its touch bot and the LG-78 toys are on `main` through [PR539](https://github.com/anotherpanacea-eng/learning-garden/pull/539) and [PR540](https://github.com/anotherpanacea-eng/learning-garden/pull/540). The canonical host returned 404 for `/world/` and `/play/` when this section was prepared.
+
+| Order | Increment | Status |
+| --- | --- | --- |
+| 0 | Foundation and walking spec | [Spec 611](specs/611-engine-world-foundation.md) is pending independent Claude review in [PR541](https://github.com/anotherpanacea-eng/learning-garden/pull/541). |
+| 1 | Walk the farm and meadow at `/world/` on the candidate branch | Build waits for spec clearance. Hold the walking preview from release until parity and save recovery work. |
+| 2–5 | One cauldron round, save and recovery, offline updates, then prototype parity | Follow the walking slice. Parity starts the ordinary-home-play gate. |
+| 6–7 | A reversible doorway to existing activities, then the first art pass | Doorway needs stable routing and explorer ownership. Art needs an approved asset set. |
+| 8 onward | The day, toy packs and story expansion | Advance with the relevant home, art, audio and language gates from the sketch. |
+
+#### Engine world owner decisions
+
+1. Build around the world as the Phase 2 survivor. Keep the ordinary-home-play gate after parity and the later toy gates.
+2. Use one valley. Bring Mending Hollow into Willowbank with the established cast.
+3. Tie dragon night to the storm and make the dragons’ roost part of the Act IV plans.
+4. Use Phaser 4 and Tiled.
+5. Build the engine at `dist/world/` on the candidate branch. Publish the replacement when it reaches parity and can safely recover prototype progress.
+6. At the site cutover, Home opens the world. Wait for the home-play gate and a working library door to the current front door and benches. Existing activity links and saves still work.
+7. Each explorer keeps a separate single-player farm. Trading between explorers happens away from the game (LG-85 declined).
+8. Choose the hero’s name at home and store it locally on that device.
+
 ## Guide errands and story chapters · November 8 release
 
 The bounded guide and story builds have passed independent integration review. Their canonical qualification and release records own final merge and hosted status: [guide errands / PR518](https://github.com/anotherpanacea-eng/learning-garden/pull/518#issuecomment-6724453592), [Act IV orchard / PR519](https://github.com/anotherpanacea-eng/learning-garden/pull/519#issuecomment-6724454430), [Act IV meeting / PR520](https://github.com/anotherpanacea-eng/learning-garden/pull/520#issuecomment-6724455048), [Act IV gazette / PR521](https://github.com/anotherpanacea-eng/learning-garden/pull/521#issuecomment-6724455814), [Act V opening / PR522](https://github.com/anotherpanacea-eng/learning-garden/pull/522#issuecomment-6724456693), [Act V projects / PR523](https://github.com/anotherpanacea-eng/learning-garden/pull/523#issuecomment-6724457509), and [Act VI opening / PR524](https://github.com/anotherpanacea-eng/learning-garden/pull/524#issuecomment-6724458169). These are the selected chapter increments, not completion of the six-act curriculum or all of Act VI. The separate missing-plan fallback proposal specifies later work; it does not ship the long-rain scene.
