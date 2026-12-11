@@ -3,13 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Mending Hollow · Cauldron preview</title>
+  <title>Mending Hollow · Farm preview</title>
   <link rel="icon" href="../garden.svg" type="image/svg+xml">
   <link rel="stylesheet" href="./walk.css">
 </head>
 <body>
   <header>
-    <p>This visit doesn’t save.</p>
+    <div id="visit-line"><p id="visit-status" role="status">This visit isn’t saved.</p><p id="farm-hero-name"></p></div>
+    <button id="open-farm-panel" type="button" aria-label="Open grown-up panel"><span aria-hidden="true">⚙️</span></button>
     <details>
       <summary>Help</summary>
       <p>Drag the thumbstick, tap the path, or use the arrow keys.</p>
@@ -38,6 +39,43 @@
     </div>
     <button id="mute-world" data-mute-world type="button" aria-label="Mute world sounds" aria-pressed="false" hidden><span aria-hidden="true">🔊</span></button>
   </footer>
+  <dialog id="farm-picker" aria-labelledby="farm-picker-title">
+    <h1 id="farm-picker-title">Choose a farm</h1>
+    <div id="farm-pictures" class="farm-pictures"></div>
+    <button id="just-explore" type="button">Just explore</button>
+    <p id="picker-message" role="status"></p>
+  </dialog>
+  <dialog id="grown-up-panel" aria-labelledby="grown-up-title">
+    <form method="dialog" class="dialog-heading">
+      <h1 id="grown-up-title">Grown-up panel</h1>
+      <button id="close-grown-up" type="submit" aria-label="Close grown-up panel">×</button>
+    </form>
+    <div class="dialog-actions">
+      <button id="choose-farm" type="button">Choose a farm</button>
+      <button id="keep-farm" type="button">Keep this farm</button>
+      <button id="save-farm-copy" type="button">Save a copy</button>
+      <button id="load-farm-copy" type="button">Load a copy</button>
+      <input id="farm-file" type="file" accept="application/json,.json" hidden>
+      <button id="recover-town" type="button" hidden>Recover an earlier town</button>
+      <button id="download-original" type="button" hidden>Download original recovery data</button>
+    </div>
+    <p id="farm-message" role="status"></p>
+    <p id="persistence-note" hidden>Your browser may remove locally stored data. Use Save a copy to keep a backup. On iPad, opening the world from the Home Screen may help the browser keep its data.</p>
+    <form id="hero-name-form" hidden>
+      <label for="hero-name">Hero name</label>
+      <input id="hero-name" type="text" autocomplete="off">
+      <button type="submit">Save name</button>
+    </form>
+    <section id="new-farm" aria-label="Confirm a new farm" hidden>
+      <p id="farm-preview" role="status"></p>
+      <div id="new-farm-pictures" class="farm-pictures"></div>
+      <div class="dialog-actions">
+        <button id="confirm-farm" type="button" disabled>Create farm</button>
+        <button id="cancel-farm" type="button">Cancel</button>
+      </div>
+    </section>
+  </dialog>
+
   <dialog id="barn-request" aria-labelledby="barn-title">
     <form method="dialog" class="dialog-heading">
       <h1 id="barn-title">Can you mend my barn?</h1>

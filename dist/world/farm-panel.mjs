@@ -1,0 +1,283 @@
+import {applyRound, emptyProgress, loadRound, makeCopy, previewCopy, previewLegacy, readableFarm} from './farm-data.mjs';
+import {openFarmStore} from './farm-store.mjs';
+
+const byId = id => document.getElementById(id);
+const symbols = ['🌻', '🐝', '🐌', '🐸', '🌙', '🦉', '🌿', '🍄', '🍓', '🥕', '🦋', '🐇'];
+const pictureNames = ['Sunflower', 'Bee', 'Snail', 'Frog', 'Moon', 'Owl', 'Sprig', 'Mushroom', 'Strawberry', 'Carrot', 'Butterfly', 'Rabbit'];
+const legacyKey = 'lg-world-prototype-v1';
+
+function picture(index) {
+  const symbol = symbols[index % symbols.length];
+  const name = pictureNames[index % pictureNames.length];
+  if (index < symbols.length) return {key: String(index), symbol, name};
+  return {key: String(index), symbol: `${symbol} ${Math.floor(index / symbols.length) + 1}`,
+    name: `${name} ${Math.floor(index / symbols.length) + 1}`};
+}
+
+function card(icon, label, action) {
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.textContent = icon;
+  button.setAttribute('aria-label', label);
+  button.addEventListener('click', action);
+  return button;
+}
+
+function download(name, data) {
+  const href = URL.createObjectURL(new Blob([data], {type: 'application/json'}));
+  const anchor = document.createElement('a');
+  anchor.href = href;
+  anchor.download = name;
+  anchor.click();
+  setTimeout(() => URL.revokeObjectURL(href), 1000);
+}
+
+function earlierTown() {
+  try { return window.localStorage.getItem(legacyKey); } catch { return null; }
+}
+
+function progressPreview(progress) {
+  const places = Object.values(progress.places ?? {}).filter(place => place?.state === 'mended').length;
+  const plants = Object.values(progress.bag ?? {}).reduce((total, count) => total + count, 0);
+  if (!places && !plants && !progress.potion && !progress.school && !progress.broom && !progress.egg) return 'No progress in this town.';
+  return `${places} repaired ${places === 1 ? 'place' : 'places'} · ${plants} ${plants === 1 ? 'ingredient' : 'ingredients'}${progress.potion ? ' · a potion' : ''}`;
+}
+
+export function attachFarmPanel(round, refreshRound, resetWalk) {
+  const picker = byId('farm-picker');
+  const panel = byId('grown-up-panel');
+  const message = byId('farm-message');
+  const visit = byId('visit-status');
+  const pictures = byId('farm-pictures');
+  const choices = byId('new-farm-pictures');
+  const persistence = byId('persistence-note');
+  const pickerMessage = byId('picker-message');
+  const name = byId('hero-name');
+  const fileInput = byId('farm-file');
+  const recoveryDownload = byId('download-original');
+  const selection = byId('new-farm');
+  const confirm = byId('confirm-farm');
+  const database = Promise.resolve().then(() => openFarmStore(window.indexedDB)).catch(() => null);
+  let owner = null;
+  let pending = 0;
+  let writes = Promise.resolve();
+  let trouble = '';
+  let permission = null;
+  let requestRunning = false;
+  let staged = null;
+  let selectedPicture = null;
+  let working = false;
+
+  function status() {
+    visit.textContent = owner && !trouble ? pending ? 'Saving farm…' : 'Farm saved.' : 'This visit isn’t saved.';
+    message.textContent = trouble;
+    byId('choose-farm').disabled = working || pending > 0;
+    byId('keep-farm').hidden = Boolean(owner && !trouble);
+    byId('hero-name-form').hidden = !owner || Boolean(trouble);
+    byId('keep-farm').disabled = working || pending > 0;
+    confirm.disabled = working || pending > 0 || selectedPicture === null;
+    byId('close-grown-up').disabled = working;
+    byId('cancel-farm').disabled = working;
+    recoveryDownload.hidden = staged?.recovery === undefined && owner?.recovery === undefined;
+    persistence.hidden = !owner || (permission === true && !trouble);
+  }
+
+  async function checkPersistence(request = false) {
+    if (requestRunning) return;
+    requestRunning = true;
+    try {
+      const storage = window.navigator.storage;
+      if (await storage?.persisted?.()) permission = true;
+      else permission = request && await storage?.persist?.() === true;
+    } catch {
+      permission = false;
+    } finally {
+      requestRunning = false;
+      status();
+    }
+  }
+
+  function clearSelection() {
+    staged = null;
+    selectedPicture = null;
+    selection.hidden = true;
+    fileInput.value = '';
+    status();
+  }
+
+  function enter(farm) {
+    owner = farm;
+    trouble = '';
+    name.value = typeof farm?.heroName === 'string' ? farm.heroName : '';
+    byId('farm-hero-name').textContent = name.value;
+    clearSelection();
+    if (picker.open) picker.close();
+    if (panel.open) panel.close();
+    loadRound(round, farm?.progress ?? emptyProgress());
+    resetWalk();
+    refreshRound();
+    status();
+  }
+
+  async function listFarms() {
+    try { return await (await database)?.list() ?? []; } catch { return []; }
+  }
+
+  async function openPicker() {
+    if (pending || working) return;
+    resetWalk(false);
+    clearSelection();
+    if (panel.open) panel.close();
+    pictures.replaceChildren();
+    pickerMessage.textContent = '';
+    picker.showModal();
+    const farms = await listFarms();
+    if (!picker.open) return;
+    for (const farm of farms) {
+      if (!readableFarm(farm)) {
+        pickerMessage.textContent = 'A farm could not open in this version.';
+        continue;
+      }
+      const face = picture(Number(farm.picture));
+      pictures.append(card(face.symbol, `Open ${face.name} farm`, async () => {
+        if (working) return;
+        working = true;
+        try {
+          const fresh = await (await database)?.get(farm.id);
+          if (!picker.open) return;
+          if (readableFarm(fresh)) enter(fresh);
+          else pickerMessage.textContent = 'That farm could not open.';
+        } catch {
+          if (picker.open) pickerMessage.textContent = 'That farm could not open.';
+        } finally {
+          working = false;
+          status();
+        }
+      }));
+    }
+  }
+
+  async function choosePicture(candidate, text) {
+    staged = candidate;
+    selectedPicture = null;
+    byId('farm-preview').textContent = text;
+    choices.replaceChildren();
+    selection.hidden = false;
+    status();
+    if (!candidate.progress) return;
+    const taken = new Set((await listFarms()).map(farm => farm.picture));
+    if (staged !== candidate) return;
+    for (let index = 0; choices.childElementCount < symbols.length; index++) {
+      const face = picture(index);
+      if (taken.has(face.key)) continue;
+      const button = card(face.symbol, `Choose ${face.name}`, () => {
+        selectedPicture = face.key;
+        for (const item of choices.children) item.setAttribute('aria-pressed', String(item === button));
+        status();
+      });
+      button.setAttribute('aria-pressed', 'false');
+      choices.append(button);
+    }
+  }
+
+  function queueSave(changes) {
+    if (!owner || trouble) return;
+    const id = owner.id;
+    pending++;
+    status();
+    writes = writes.then(async () => {
+      if (owner?.id !== id || trouble) return;
+      const update = await (await database).save(id, owner.revision, changes);
+      if (owner?.id !== id) return;
+      if (update.status === 'saved') owner = update.farm;
+      else trouble = 'This farm changed. Save a copy of this visit before choosing the farm again.';
+    }).catch(() => {
+      trouble = 'The save stopped. You can keep playing and save a copy of this visit.';
+    }).finally(() => {
+      pending--;
+      byId('farm-hero-name').textContent = typeof owner?.heroName === 'string' ? owner.heroName : '';
+      status();
+    });
+  }
+
+  byId('just-explore').addEventListener('click', () => enter(null));
+  picker.addEventListener('cancel', event => { event.preventDefault(); enter(null); });
+  byId('open-farm-panel').addEventListener('click', () => {
+    resetWalk(false);
+    byId('recover-town').hidden = earlierTown() === null;
+    panel.showModal();
+    status();
+    if (owner) void checkPersistence();
+  });
+  panel.addEventListener('close', () => { if (!working && !panel.open) clearSelection(); });
+  panel.addEventListener('cancel', event => { if (working) event.preventDefault(); });
+  byId('choose-farm').addEventListener('click', openPicker);
+  byId('keep-farm').addEventListener('click', () => {
+    const progress = applyRound(owner?.progress ?? emptyProgress(), round);
+    void choosePicture({progress}, 'Keep this visit. Choose a farm picture.');
+  });
+  byId('recover-town').addEventListener('click', () => {
+    const recovery = earlierTown();
+    const preview = previewLegacy(recovery);
+    if (preview.status === 'missing') return;
+    const text = preview.status === 'ready' ? progressPreview(preview.progress) : 'This earlier town could not be read.';
+    void choosePicture({progress: preview.progress, recovery}, text);
+  });
+  byId('load-farm-copy').addEventListener('click', () => fileInput.click());
+  fileInput.addEventListener('change', async () => {
+    const file = fileInput.files[0];
+    if (!file) return;
+    try {
+      const recovery = await file.arrayBuffer();
+      if (!panel.open || fileInput.files[0] !== file) return;
+      const preview = previewCopy(new TextDecoder().decode(recovery));
+      const text = preview.status === 'ready' ? progressPreview(preview.progress) : preview.status === 'unsupported'
+        ? 'This copy is from an unsupported version.' : 'This copy could not be read.';
+      void choosePicture({progress: preview.progress, recovery}, text);
+    } catch {
+      if (panel.open) void choosePicture({}, 'This copy could not be read.');
+    }
+  });
+  byId('cancel-farm').addEventListener('click', clearSelection);
+  confirm.addEventListener('click', async () => {
+    if (working || pending || !staged?.progress || selectedPicture === null) return;
+    working = true;
+    status();
+    try {
+      const store = await database;
+      if (!store) throw new Error('No farm storage');
+      const result = await store.create({...staged, id: crypto.randomUUID(), picture: selectedPicture});
+      if (result.status === 'saved') {
+        enter(result.farm);
+        void checkPersistence(result.first);
+      } else {
+        byId('farm-preview').textContent = 'That picture is taken. Choose another picture.';
+        selectedPicture = null;
+        for (const item of choices.children) item.setAttribute('aria-pressed', 'false');
+      }
+    } catch {
+      byId('farm-preview').textContent = 'The farm could not be saved. You can keep playing or save a copy.';
+    } finally {
+      working = false;
+      status();
+    }
+  });
+  byId('save-farm-copy').addEventListener('click', () => {
+    download('learning-garden-farm.json', makeCopy(applyRound(owner?.progress ?? emptyProgress(), round)));
+  });
+  recoveryDownload.addEventListener('click', () => {
+    const original = staged?.recovery ?? owner?.recovery;
+    if (original !== undefined) download('learning-garden-recovery-original.json', original);
+  });
+  byId('hero-name-form').addEventListener('submit', event => {
+    event.preventDefault();
+    queueSave({heroName: name.value.trim()});
+  });
+
+  status();
+  void openPicker();
+  return {
+    changed() { if (owner) queueSave({progress: applyRound(owner.progress, round)}); },
+    modalOpen() { return panel.open || picker.open; },
+  };
+}
