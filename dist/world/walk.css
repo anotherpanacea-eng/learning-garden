@@ -162,3 +162,13 @@ button[aria-pressed='true'] { background: #c1d9e6; }
   .mix-tools { grid-template-columns: 1fr; }
   #farm-action { padding-inline: 8px; }
 }
+
+#visit-line, #farm-panel-links { display: flex; align-items: center; gap: 10px; }
+#farm-hero-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 32vw; }
+#open-farm-panel { min-width: 44px; padding-inline: 8px; }
+.farm-pictures { display: flex; gap: 8px; flex-wrap: wrap; margin-block: 8px; }
+.farm-pictures button { font-size: 1.7rem; padding-inline: 10px; min-width: 56px; }
+#picker-message:empty, #farm-message:empty { display: none; }
+#hero-name-form label { display: block; }
+#hero-name { max-width: 100%; min-height: 44px; font: inherit; }
+#new-farm { margin-top: 12px; border-top: 1px solid #b9a586; }

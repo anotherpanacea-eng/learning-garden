@@ -49,6 +49,11 @@ def serve_world():
     return server
 
 
+def start_visit(page):
+    page.wait_for_function('() => window.__worldWalk?.()')
+    page.get_by_role('button', name='Just explore').tap()
+
+
 def state(page):
     return page.evaluate('window.__worldWalk()')
 
@@ -108,7 +113,7 @@ def walk_landscape(page, context, origin, server):
     page.on('request', lambda request: requests.append(request.url))
     began = time.monotonic()
     page.reload()
-    page.wait_for_function('() => window.__worldWalk?.()')
+    start_visit(page)
     assert state(page)['renderer'] == 2, state(page)
     assert position(page) == (216, 360)
     assert len(page.locator('body').inner_text().split()) <= 12
@@ -195,7 +200,7 @@ def walk_landscape(page, context, origin, server):
     tap_world(page, 840, 360)
     wait_for_position(page, 840, 360)
     page.reload()
-    page.wait_for_function('() => window.__worldWalk?.()')
+    start_visit(page)
     assert position(page) == (216, 360)
     assert page.evaluate('() => Object.entries(localStorage).sort()') == keys
     assert page.evaluate('async () => (await navigator.serviceWorker.getRegistrations()).length') == 0
@@ -223,7 +228,7 @@ def walk_small_portrait(browser, origin):
     expect(page.locator('#load-message')).to_have_text('The path didn’t open.')
     page.unroute('**/maps/farm-tiles.png')
     page.get_by_role('button', name='Try again').tap()
-    page.wait_for_function('() => window.__worldWalk?.()')
+    start_visit(page)
     assert state(page)['renderer'] == 1, state(page)
     canvas = page.locator('canvas').bounding_box()
     stick = page.locator('#thumbstick').bounding_box()

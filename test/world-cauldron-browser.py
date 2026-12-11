@@ -55,7 +55,7 @@ def play_round(browser, server, origin):
     page.on('pageerror', lambda error: errors.append(str(error)))
     page.on('request', lambda request: requests.append(request.url))
     page.reload()
-    page.wait_for_function('() => window.__worldWalk?.()')
+    walking['start_visit'](page)
     assert len(page.locator('body').inner_text().split()) <= 12
     began = time.monotonic()
     reach(page, 264, 408, 'Talk to the neighbour')
@@ -136,7 +136,7 @@ def play_round(browser, server, origin):
     elapsed = time.monotonic() - began
     assert elapsed < 120, elapsed
     page.reload()
-    page.wait_for_function('() => window.__worldWalk?.()')
+    walking['start_visit'](page)
     expect(page.locator('#bag-petal')).to_have_text('0')
     reach(page, 264, 408, 'Talk to the neighbour')
     expect(page.get_by_role('dialog', name='Can you mend my barn?')).to_be_visible()
@@ -151,7 +151,7 @@ def play_round(browser, server, origin):
 def check_portrait(browser, origin):
     page = browser.new_page(viewport={'width': 390, 'height': 650}, has_touch=True, reduced_motion='reduce')
     page.goto(origin + '/world/')
-    page.wait_for_function('() => window.__worldWalk?.()')
+    walking['start_visit'](page)
     reach(page, 360, 408, 'Open the cauldron')
     for label in ('Fill halfway', 'Fill to the top', 'Pour', 'Stir'):
         button = page.get_by_role('button', name=label, exact=True)

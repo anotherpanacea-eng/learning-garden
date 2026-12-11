@@ -1,4 +1,5 @@
 import {CauldronRound, ingredients, pickups, recipe} from './cauldron-core.mjs';
+import {attachFarmPanel} from './farm-panel.mjs';
 
 const icons = {petal: '🌸', acorn: '🌰'};
 const names = {petal: 'moonpetal', acorn: 'acorn'};
@@ -174,7 +175,7 @@ export function attachCauldron(scene) {
     for (const actor of actors) actor.marker.setVisible(enabled(actor));
     paintBarn(barn, round.repaired);
     byId('potion-bag').hidden = !round.potion;
-    byId('deliver-potion').hidden = !round.potion;
+    byId('deliver-potion').hidden = !round.potion || round.repaired;
     byId('barn-pictures').hidden = round.repaired;
     byId('barn-title').textContent = round.repaired ? 'The barn is mended!' : 'Can you mend my barn?';
     mixControls.hidden = round.potion || round.repaired;
@@ -200,6 +201,7 @@ export function attachCauldron(scene) {
     scene.stopWalking();
     if (actor.item) {
       if (!round.pick(actor.id)) return;
+      farms.changed();
       const actionHadFocus = document.activeElement === action;
       render();
       setNearby(scene.hero);
@@ -280,6 +282,7 @@ export function attachCauldron(scene) {
   stirButton.addEventListener('click', () => {
     const result = round.stir();
     if (!result) return;
+    if (result.ok) farms.changed();
     const [picture, text] = reaction(result);
     render();
     const showReaction = () => {
@@ -300,6 +303,7 @@ export function attachCauldron(scene) {
   });
   byId('deliver-potion').addEventListener('click', () => {
     if (!round.deliver()) return;
+    farms.changed();
     render();
     describe(worldMessage, 'The barn is mended!', '✨');
     describe(byId('barn-result'), 'The barn is mended!', '✨');
@@ -336,11 +340,18 @@ export function attachCauldron(scene) {
   for (const id of ['request-jug', 'recipe-jug']) showWater(byId(id), recipe.water);
   showWater(byId('help-jug'), 1);
   render();
+  const farms = attachFarmPanel(round, () => {
+    describe(worldMessage, '');
+    render();
+  }, reset => {
+    scene.stopWalking();
+    if (reset !== false) scene.hero.setPosition(scene.farm.spawn.x, scene.farm.spawn.y);
+  });
 
   return {
     setNearby,
     cancelDrag,
-    modalOpen: () => request.open || panel.open,
+    modalOpen: () => request.open || panel.open || farms.modalOpen(),
     target(point, hero) {
       const actor = actors.filter(enabled).find(actor => Math.abs(point.x - actor.x) < 23 &&
         point.y > actor.y - 36 && point.y < actor.y + 17);
