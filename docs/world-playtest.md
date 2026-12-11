@@ -75,20 +75,11 @@ with this prompt:
 
 The answer is advice for the next change. It never closes a phase.
 
-## Prototype playtest phases
+## Playtest sequence
 
-Each phase ends with a bot run with no unexplained flags, then a play session.
-The play session is the only sign-off.
+The Phaser candidate runs the ported prototype with drawn placeholders. Its baseline starts with the Phaser recording bot. The historical DOM bot describes an earlier build and measures a different interface. Compare the Phaser recordings before and after the approved art swap. Use the same sequence for later toys and sound changes.
 
-1. **Feel** (now). Drawn-in-code art. Walking, gathering, brewing and mending
-   feel good with a real thumb.
-2. **Content.** More requests and the next chapter hook, still drawn in code.
-   Only if the explorer has asked to play again.
-3. **Art pass.** Move to Phaser with generated tiles and sprites. The bot runs
-   before and after the swap; the feel numbers should not move.
-4. **Sound and polish.** Music, effects, small animations.
-5. **Hand-off.** If the world earns a spec, it is written then, from what the
-   sessions showed.
+A phase ends with an explained tape and an actual household play session. Use the candidate's iPad check and [home gate](specs/610-world-on-an-engine.md#12-build-order-for-codex) to decide when the next stage can begin.
 
 ## The play session
 

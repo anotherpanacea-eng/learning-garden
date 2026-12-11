@@ -7,7 +7,7 @@ from pathlib import Path
 import runpy
 import time
 
-from playwright.sync_api import TimeoutError, expect, sync_playwright
+from playwright.sync_api import expect, sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
 farm = runpy.run_path(str(Path(__file__).with_name('world-farm-browser.py')))
@@ -54,6 +54,7 @@ class Tape:
         self.flags = []
         self.beats = []
         self.metrics = {}
+        self.completed = False
         (folder / 'frames').mkdir(parents=True)
 
     def time(self):
@@ -73,10 +74,12 @@ class Tape:
             self.flag(kind, detail)
 
     def write(self, video):
-        result = {'page': 'dist/world/index.html', 'viewport': self.size, 'video': video,
+        result = {'page': 'dist/world/index.html', 'viewport': self.size, 'video': video, 'completed': self.completed,
                   'flags': self.flags, 'metrics': self.metrics, 'beats': self.beats}
         (self.folder / 'report.json').write_text(json.dumps(result, indent=2, ensure_ascii=False) + '\n', encoding='utf-8')
-        lines = [f'# World playtest at {self.size[0]} by {self.size[1]}', '', f'Video `{video}`. Times are seconds since the recorded tab opened.', '', '## Flags', '']
+        recording = f'Video `{video}`. Times are seconds since the recorded tab opened.' if video else 'Video unavailable.'
+        status = 'Journey completed.' if self.completed else 'Journey stopped before completion.'
+        lines = [f'# World playtest at {self.size[0]} by {self.size[1]}', '', recording, status, '', '## Flags', '']
         lines += [f'- {item["t"]} s, **{item["kind"]}**. {item["what"]}' for item in self.flags] or ['- None']
         lines += ['', '## Measures', ''] + [f'- {key} — {value}' for key, value in self.metrics.items()]
         lines += ['', '## Frames', ''] + [f'- {item["t"]} s. `{item["frame"]}` {item["note"]}' for item in self.beats]
@@ -93,7 +96,7 @@ def feel(tape, cdp, name, direction, reach=21):
     page.wait_for_timeout(240)
     walking['touch'](cdp, 'touchEnd')
     page.wait_for_timeout(180)
-    data = page.evaluate('() => window.playtestMotion')
+    data = page.evaluate('() => ({...window.playtestMotion, origin: performance.timeOrigin})')
     if 'moved' not in data or 'to' not in data:
         tape.flag('stuck', f'The {name} thumbstick push produced no measured movement.')
         return
@@ -106,11 +109,12 @@ def feel(tape, cdp, name, direction, reach=21):
     tape.require(reach < 15 or speed >= 122.5, 'stiff', f'The {name} push averaged {speed:.0f} px/s.')
     tape.require(drift <= 4, 'drift', f'The {name} push moved {drift:.1f} px after release.')
     tape.frame(f'stick-{name}')
+    return (data['origin'] + data['moved']) / 1000
 
 
 def controls(tape, origin):
     page = tape.page
-    started = time.monotonic()
+    started = time.time()
     farm['begin'](page, origin)
     tape.frame('open')
     text = page.get_by_role('dialog').inner_text()
@@ -119,11 +123,11 @@ def controls(tape, origin):
     tape.require(not page.locator('select').count(), 'select', 'The opening contains a select menu.')
     tap(page, 'Just explore')
     cdp = page.context.new_cdp_session(page)
-    before = walking['position'](page)
-    feel(tape, cdp, 'right', (1, 0))
-    moved_in = time.monotonic() - started
-    tape.metrics['seconds to first movement including local load'] = round(moved_in, 2)
-    tape.require(walking['position'](page) != before and moved_in < 5, 'open', 'The first measured move missed five seconds.')
+    first_move = feel(tape, cdp, 'right', (1, 0))
+    moved_in = first_move - started if first_move is not None else None
+    if moved_in is not None:
+        tape.metrics['seconds to first movement including local load'] = round(moved_in, 2)
+    tape.require(moved_in is not None and 0 <= moved_in < 5, 'open', 'The first measured move missed five seconds.')
 
     for name, direction, reach in (
         ('down', (0, 1), 21), ('left', (-1, 0), 21), ('up', (0, -1), 21), ('small', (1, 0), 7),
@@ -240,13 +244,23 @@ def main():
                 try:
                     controls(tape, origin)
                     first_round(tape)
-                except (AssertionError, TimeoutError) as error:
-                    tape.flag('slice', str(error))
-                    tape.frame('stopped')
+                    tape.completed = True
+                except Exception as error:
+                    tape.flag('slice', f'{type(error).__name__}: {error}')
+                    if not page.is_closed():
+                        try:
+                            tape.frame('stopped')
+                        except Exception as frame_error:
+                            tape.flag('recording', f'The stopped frame could not be saved: {frame_error}')
                 finally:
-                    video = page.video
-                    context.close()
-                    tape.write(Path(video.path()).name)
+                    filename = None
+                    try:
+                        video = page.video
+                        context.close()
+                        filename = Path(video.path()).name
+                    except Exception as video_error:
+                        tape.flag('recording', f'The video could not be saved: {video_error}')
+                    tape.write(filename)
         finally:
             server.shutdown()
     print(f'{len(tape.flags)} flags. Report at {folder / "report.md"}')
