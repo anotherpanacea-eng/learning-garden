@@ -2,11 +2,12 @@
 
 Draft for review. Spec only. This is an experiment the owner runs by hand with their own Google AI Ultra access to [Project Genie](https://deepmind.google/models/genie/). It changes no game code, adds no integration and deploys nothing. The Phaser world at `/world/` ([spec 610](610-world-on-an-engine.md), [world-prototype.md](../world-prototype.md)) stays the game, and its HTML activities and local saves stay the authoritative game state.
 
-The experiment asks three questions:
+The experiment asks four questions, in two independent tests. The **world test** (§4) treats Genie as a possible engine. The **cutscene test** (§4a) treats it as a film camera. One can fail while the other passes, so neither waits on the other.
 
 1. **Look.** Can Genie produce a striking, reproducible 2.5D look for Mending Hollow, and how close can our browser engine get to it?
 2. **World.** In one scene, does a Genie world keep its layout, keep the consequences of an action, and come out much the same twice from the same inputs?
-3. **Use.** Given the answers and Google's terms, which uses are open to us: style reference, pre-rendered story clips, or live play?
+3. **Cutscene.** Can Genie make a compelling twenty-second clip of a story beat, good enough to play as a cutscene? A short directed shot asks much less of the model than a world that must hold together, so this may succeed where the world test fails.
+4. **Use.** Given the answers and Google's terms, which uses are open to us: style reference, cutscene clips, or live play?
 
 ## 1. What is known before the test (2026-12-11)
 
@@ -22,7 +23,7 @@ Checked from public sources on 2026-12-11. The test's step 0 confirms each line 
 
 What this means for the experiment, before any test:
 
-- **Live play inside Learning Garden is not open.** The age terms rule it out for this site, and a cloud stream also breaks the world's settled rules (offline, no network after load; spec 610 §3). The test still measures continuity, consequence and repeatability, because those findings decide whether pre-rendered clips are worth making and would matter if the terms ever change.
+- **Live play inside Learning Garden is not open.** The age terms rule it out for this site, and a cloud stream also breaks the world's settled rules (offline, no network after load; spec 610 §3). The world test still measures continuity, consequence and repeatability, because those findings would matter if the terms ever change. Cutscene clips are judged separately (§4a).
 - **The owner is the only player.** Explorers do not use Project Genie. They may later watch an exported clip or see art that came from a Genie reference, through the same review as any other media.
 
 ## 2. Rules for the test
@@ -30,7 +31,7 @@ What this means for the experiment, before any test:
 - **No real child goes in.** No photo, drawing, voice, name or description of an explorer in any prompt or reference image (spec 610 §3). The hero is the invented girl from the art pass. Don't paste an explorer's pitch text; use the place and story names already in this repo.
 - **Own look.** Don't name any commercial game in a prompt or ask for its characters, buildings or palette ([world-art-pass.md](../world-art-pass.md#rules-for-every-image)).
 - **Files stay out of the repo.** Exported clips, frames and the record sheet go in the media folder (`learning-garden-media/genie-test/`), not in git. The PR that follows a test carries only the findings in words.
-- **Nothing ships from this test.** A frame becomes game art only by going through the art-pass pipeline (key, trim, 2x size, review). A clip enters the game only through the film adapter decision still open from the Motion films (PR 225), with SynthID noted.
+- **Nothing ships from this test.** A frame becomes game art only by going through the art-pass pipeline (key, trim, 2x size, review). A clip enters the game only as a reviewed local film, played as a `film` step in a declarative cutscene (spec 620 §7, PR 564) through the film adapter decision still open from the Motion films (PR 225), with SynthID noted.
 
 ## 3. Assets and mappings to reuse
 
@@ -55,7 +56,7 @@ Prompt mapping for the scene:
 | Neighbour reacts (steering prompt) | "the baker comes out and waves" | Plausible reaction without text? |
 | Weather (steering prompt) | "light rain starts" | Does the scene change and stay coherent? |
 
-## 4. The one-scene test
+## 4. The world test (one scene)
 
 About an hour of the owner's time. Record every run on the sheet in §5.
 
@@ -71,12 +72,42 @@ About an hour of the owner's time. Record every run on the sheet in §5.
 
 **Step 5. Browser comparison.** Screenshot the live `/world/` square at the same rough angle on the iPad. Put it beside the best Genie frame and the best PR 561 art, if any. Note which qualities of the Genie frame the browser could plausibly reach (see §6) and which it can't.
 
-## 5. Record sheet
+## 4a. The cutscene test (one beat)
 
-One row per run, kept in the media folder:
+Separate from §4: different scoring, and it can run first or alone. About 45 minutes. The camera is directed, the shot is short, and nothing needs to stay put once the camera has left it.
+
+**The beat.** The barn mending, which spec 620 already names as the slice's cutscene (`barn-mended`): the hero pours a glowing potion over the broken barn, the boards lift and knit, the roof settles, the barn glows its new colour and the neighbour steps out. Twenty seconds, no dialogue, no on-screen text.
+
+**Inputs.** Style block from [world-art-pass.md](../world-art-pass.md#style-sheet), the style tile and any finished barn or hero art from PR 561 as the reference first frame. Write the beat as three short camera directions sent as steering prompts about six seconds apart: (1) slow push in on the broken barn with the hero in the foreground, (2) the potion pours and the boards lift and knit, (3) pull back as the barn glows and the neighbour waves. If Project Genie offers a third-person or fixed camera, use it.
+
+**Takes.** Up to four takes of the same inputs. Export each if the product allows it; otherwise screen-record it on the device and note that.
+
+**Score each take:**
+
+| Measure | How |
+| --- | --- |
+| Compelling | Owner's gut, 0 to 3: would an explorer want to watch it again? |
+| On-model | Matches the style tile's palette, outline and view (0 to 3) |
+| Holds for 20 s | Barn, hero and neighbour stay recognisable through the whole shot (yes, partly, no; time of first break) |
+| Beat lands | The mend is legible without words (yes, partly, no) |
+| Clean | No garbled text or signs, no extra limbs, nothing frightening; audio usable or easy to mute |
+| Keepable | Exported as a file? Format, resolution, length, size after trimming (aim under 10 MB, spec 620 §7) |
+
+**Comparison.** If one of the Motion films covers a mending beat, watch the best Genie take beside it. Note which one an explorer would rather see and why.
+
+**Result.** At least one take scoring 2 or more on compelling and on-model, holding for 20 seconds, landing the beat and keepable, makes Genie a candidate source of `film` steps. Then the reuse terms are confirmed (step 0) before anything is filed for the game.
+
+## 5. Record sheets
+
+Kept in the media folder. World test, one row per run:
 
 | Run | Step | Prompt id | Reference | Length used | Landmarks kept (of 5) | First drift (s) | Mend kept? | Look score (0–3) | Clip saved | Notes |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+
+Cutscene test, one row per take:
+
+| Take | Reference | Camera mode | Compelling (0–3) | On-model (0–3) | Holds 20 s (first break) | Beat lands | Clean | Exported (format, size) | Notes |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 
 Also note the day's run quota, any refusals and their wording, and total time spent.
 
@@ -97,7 +128,7 @@ The owner decides from the record. This spec's expectation, to be checked:
 | Use | Open? | Depends on |
 | --- | --- | --- |
 | Style reference for the art pass | Likely yes | Step 1 and 4 scores; frames kept in the media folder |
-| Pre-rendered story clips (like the Motion films) | Maybe | Step 2 and 3: a mend that holds for a 20 to 30 second clip; downloadable output; reuse terms; film adapter decision (PR 225) |
+| Cutscene clips (like the Motion films) | Maybe, judged on its own | §4a result; downloadable output; reuse terms (step 0); spec 620 §7 conditions; film adapter decision (PR 225). Not gated on the world test |
 | Live Genie play in the game | No | Gemini API age terms; offline rule. Re-check only if Google offers a supervised family product with a separate agreement |
 
 Cost if API use were ever approved for adult-only work (for example, batch-making clips): about $6 per streamed minute at today's reported price. The consumer test costs nothing beyond the Ultra subscription the owner already has.
@@ -106,11 +137,11 @@ Cost if API use were ever approved for adult-only work (for example, batch-makin
 
 - No learning capability changes, so the AGENTS.md check against Jane and the Marble Skill Taxonomy doesn't apply here; nothing is reused from either.
 - No teaching or story content changes. The scene uses spec 610's places and the prototype's mending loop as they stand on `main` at `6f6e0b5`.
-- Related open work: PR 561 (art-pass prompts) is the natural destination for any style frames. PR 562 (controls and guide line) doesn't overlap.
+- Related open work: PR 561 (art-pass prompts) is the natural destination for any style frames. Spec 620 (PR 564) defines the `film` cutscene step and the conditions a Genie clip must meet. PR 562 (controls and guide line) doesn't overlap.
 
 ## 9. Done when
 
-The record sheet is filled for steps 0 to 5, the frames and clips are in the media folder, and a short follow-up PR adds a findings section to this spec with the owner's choice from §7. That closes fleet card LG-90.
+Both record sheets are filled (§4 steps 0 to 5 and §4a), the frames and clips are in the media folder, and a short follow-up PR adds a findings section to this spec with the owner's choice from §7. That closes fleet card LG-90.
 
 ## 10. Review
 
