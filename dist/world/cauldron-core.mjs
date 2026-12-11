@@ -140,8 +140,7 @@ export class CauldronRound {
   stir() {
     if (this.potion || !this.recipe) return null;
     const result = brew(this.pot, this.water, this.job);
-    const [parts, whole] = this.recipe.water;
-    this.attemptedWater = this.water * whole === parts * this.recipe.jug ? null : this.water;
+    this.attemptedWater = this.water;
     this.emptyPot(!result.ok);
     this.potion = result.ok;
     return result;

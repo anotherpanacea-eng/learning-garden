@@ -83,6 +83,7 @@ def mix(page, items, marks):
 
 def finish_building(page, colour, business=None):
     tap(page, 'Offer potion')
+    expect(page.locator('#barn-pictures')).to_be_hidden()
     tap(page, f'Colour {colour}')
     if business:
         tap(page, business)
@@ -120,6 +121,10 @@ def journey(browser, origin):
     use(page, 264, 408, 'Talk to the neighbour')
     finish_building(page, 3)
     assert time.monotonic() - started < 120
+    use(page, 264, 408, 'Talk to the neighbour')
+    expect(page.get_by_role('dialog', name='The barn is mended!')).to_be_visible()
+    expect(page.locator('#barn-pictures')).to_be_hidden()
+    tap(page, 'Close request')
 
     mix(page, ['Add a moonpetal'] * 3 + ['Add a mushroom'], ['Fill to mark 1 of 4'] * 2)
     tap(page, 'Close cauldron')

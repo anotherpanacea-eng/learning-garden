@@ -20,6 +20,15 @@ for (const site of SITES) {
 
 const round = new CauldronRound();
 for (const spot of pickups) assert.equal(round.pick(spot.id), true);
+const shortMixture = new CauldronRound();
+assert.equal(shortMixture.pick('petal-farm'), true);
+assert.equal(shortMixture.add('petal'), true);
+assert.equal(shortMixture.fill(1), true);
+assert.equal(shortMixture.pour(), true);
+assert.equal(shortMixture.stir().ok, false);
+assert.equal(shortMixture.attemptedWater, 1, 'show what was poured even when only the ingredients were wrong');
+assert.equal(shortMixture.water, 0);
+assert.equal(shortMixture.bag.petal, 1);
 for (const site of SITES) {
   assert.equal(round.job, site.id);
   for (const [item, amount] of Object.entries(site.recipe.items)) {
@@ -57,6 +66,10 @@ assert.equal(reopened.places.shopA.colour, 4);
 assert.equal(reopened.places.shopA.business, 'books');
 assert.equal(reopened.potion, false);
 assert.equal(reopened.job, null);
+const earlier = new CauldronRound();
+loadRound(earlier, {...emptyProgress(), places: {shopA: {state: 'mended', colour: 2, version: 7, unknown: 'keep'}}});
+assert.equal(earlier.repaint('shopA', 4, 'flowers'), true);
+assert.deepEqual(earlier.places.shopA, {state: 'mended', colour: 4, business: 'flowers', version: 7, unknown: 'keep'});
 
 const shortage = new CauldronRound();
 shortage.picked = new Set(pickups.map(spot => spot.id));

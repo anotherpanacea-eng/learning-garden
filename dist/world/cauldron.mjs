@@ -24,7 +24,8 @@ function waterName(units, divisions) {
   if (!units) return 'Empty';
   if (units === divisions) return 'One full jug';
   if (units * 2 === divisions) return 'One half jug';
-  return `${units} ${divisions === 2 ? 'half-jug sections' : `sections of ${divisions}`}`;
+  const sections = units === 1 ? 'section' : 'sections';
+  return divisions === 2 ? `${units} half-jug ${sections}` : `${units} ${sections} of ${divisions}`;
 }
 
 function showWater(element, units, divisions) {
