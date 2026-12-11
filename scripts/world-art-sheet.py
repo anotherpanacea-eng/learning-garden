@@ -1,25 +1,32 @@
 #!/usr/bin/env python3
-"""Pack keyed art into the sheets the Phaser world loads (docs/world-art-prompts.md).
+"""Turn generated world art into canonical keyed files, and derive packed sheets from them.
+
+content/world/art-manifest.json is the source of truth: it names every image,
+its size (fit), anchor, animations and paint layer. The keyed files it names
+are the canonical art. Everything this script packs is derived and can be
+rebuilt for any engine. See docs/world-art-prompts.md.
 
     pip install pillow
-    python3 scripts/world-art-sheet.py sheet hero-walk@2x.png --cell 96x144 \\
-        --row hero-down-strip.png --row hero-right-strip.png --row mirror:2 --row hero-up-strip.png
-    python3 scripts/world-art-sheet.py paint shop-bakery.png
-    python3 scripts/world-art-sheet.py tileset KEYED_DIR OUT_DIR
+    python3 scripts/world-art-sheet.py cut ORIGINAL.png --as hero-walk-down-1,hero-walk-down-2,... --keyed KEYED
+    python3 scripts/world-art-sheet.py paint KEYED
+    python3 scripts/world-art-sheet.py check KEYED
+    python3 scripts/world-art-sheet.py anchors KEYED OUT.json
+    python3 scripts/world-art-sheet.py sheets KEYED OUT
+    python3 scripts/world-art-sheet.py tileset KEYED OUT
 
-sheet    Each --row (or --column) is one strip image holding several poses side by side, or a
-         comma list of single-pose images, or mirror:N (row N flipped, from 1).
-         Magenta (#FF00FF) is keyed out first, so originals work as well as
-         keyed files. Every frame in a row is scaled by the same amount (so a
-         walk keeps its bob) until the row's tallest pose fills the cell, then
-         stood bottom-centre on the cell's foot line. --column lays each
-         strip down a column instead, sharing one scale per column.
-paint    Splits the near-white wall paint out of a building into NAME-paint.png,
-         which the game tints with the colour the explorer chose.
-tileset  Builds the ground tiles: farm-tiles.png (the 21 tiles of the current map,
-         same order, a straight swap), farm-tiles-full.png and @2x copies with
-         base tiles, terrain edges and extras, and farm-tiles-full.json naming
-         every tile.
+cut      Keys magenta (#FF00FF) out of a generated image, splits it into as
+         many poses as names are given (at fully clear columns), and writes
+         KEYED/<name>.png sized by the manifest. Poses from one image share one
+         scale, so a walk keeps its bob. Ground tiles are cropped square.
+paint    Splits the near-white walls of every keyed building that has a paint
+         layer into that layer's file.
+check    Lists what the manifest still needs and anything that breaks it.
+anchors  Writes {name: [x, y]} anchor pixels for every keyed image.
+sheets   Derives grid sheets: hero-walk@2x.png and townsfolk@2x.png, each
+         with a JSON naming its frames and anchors.
+tileset  Derives the ground tiles: farm-tiles.png (the 21 tiles of the current
+         map, same order, a straight swap), farm-tiles-full.png and @2x copies
+         with terrain edges and objects, and farm-tiles-full.json.
 
 Nothing here touches the network.
 """
@@ -27,6 +34,7 @@ import argparse
 import importlib.util
 import json
 import math
+import re
 import sys
 from pathlib import Path
 
@@ -40,46 +48,49 @@ _spec = importlib.util.spec_from_file_location("world_art_key", Path(__file__).w
 _key = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(_key)
 
-TILE = 96  # one map tile at 2x; the map itself is 48 px per tile
-FOOT_PAD = 4  # px between the lowest foot and the bottom of a cell (2x)
+MANIFEST = Path(__file__).resolve().parent.parent / "content" / "world" / "art-manifest.json"
+NAME = re.compile(r"[a-z][a-z0-9-]*")
+CELL = (96, 144)  # person cell in derived sheets
+FOOT_PAD = 4
 
 # The current map's 21 tiles, in gid order (gid = position + 1). Slots 10-21
 # are the 4 x 3 building the map stamps; they now take the farmhouse.
 LEGACY = ["ground-grass", "ground-path", "ground-grass-flowers", "ground-sand", "ground-water",
           "rock", "tree-round", "ground-soil", "ground-grass-light"] + [f"farmhouse:{i}" for i in range(12)]
-LEGACY_SOLID = {"ground-water"}
-
-# Terrain edges: the second terrain drawn over the first. Each pair makes the
-# 14 mixed corner tiles (the two plain ones are the base tiles).
+# Terrain edges: the second terrain drawn over the first, 14 mixed corner tiles each.
 EDGES = [("grass", "path"), ("grass", "sand"), ("sand", "water"), ("grass", "soil"), ("grass", "plaza")]
-BASES = ["grass", "grass-light", "grass-flowers", "path", "sand", "water", "soil", "plaza", "dock"]
-OBJECTS = ["rock", "rock-small", "tree-round", "tree-pine", "tree-oak", "bush", "flowers-pink",
-           "flowers-yellow", "mushrooms", "stump", "fence-h", "fence-v", "reeds", "lily-pads"]
-SOLID_OBJECTS = {"rock", "tree-round", "tree-pine", "tree-oak", "bush", "stump", "fence-h", "fence-v"}
+HERO_ROWS = ["hero-walk-down", "hero-walk-left", "hero-walk-right", "hero-walk-up"]
 
 
-def load_keyed(path):
+def load_manifest(path=MANIFEST):
+    m = json.loads(Path(path).read_text(encoding="utf-8"))
+    for name in list(m["assets"]) + list(m["animations"]):
+        if not NAME.fullmatch(name):
+            raise SystemExit(f"manifest: bad name {name!r}")
+    return m
+
+
+def keyed_image(path):
     return _key.key_out(Image.open(path), 60, 50)
 
 
-def split_frames(img, count=None):
-    """Cut a keyed strip into poses at fully transparent columns."""
+def split_frames(img, count):
+    """Cut a keyed image into poses at fully transparent columns."""
     alpha = img.getchannel("A").point(lambda a: 255 if a > 24 else 0)
     w, h = img.size
-    filled = [alpha.crop((x, 0, x + 1, h)).getbbox() is not None for x in range(w)]
     runs, start = [], None
-    for x, on in enumerate(filled + [False]):
+    for x in range(w + 1):
+        on = x < w and alpha.crop((x, 0, x + 1, h)).getbbox() is not None
         if on and start is None:
             start = x
         elif not on and start is not None:
             runs.append((start, x))
             start = None
-    # Specks (a loose sparkle, a stray pixel) are not poses.
     widest = max((b - a for a, b in runs), default=0)
-    runs = [r for r in runs if r[1] - r[0] >= widest * 0.25]
-    if count and len(runs) != count:
-        raise SystemExit(f"found {len(runs)} poses, expected {count}; regenerate with more space between poses, "
-                         "or give the poses as separate files")
+    runs = [r for r in runs if r[1] - r[0] >= widest * 0.25]  # drop specks
+    if len(runs) != count:
+        raise SystemExit(f"found {len(runs)} poses, expected {count}; regenerate with more space between "
+                         "poses, or cut each pose from its own image")
     frames = []
     for a, b in runs:
         part = img.crop((a, 0, b, h))
@@ -87,71 +98,166 @@ def split_frames(img, count=None):
     return frames
 
 
-def parse_cell(text):
-    try:
-        w, h = (int(n) for n in text.lower().split("x"))
-    except ValueError:
-        raise argparse.ArgumentTypeError("cell is WIDTHxHEIGHT, e.g. 96x144")
-    if w <= 0 or h <= 0:
-        raise argparse.ArgumentTypeError("cell sides must be positive")
-    return w, h
+def scaled(img, factor):
+    return img.resize((max(1, round(img.width * factor)), max(1, round(img.height * factor))), Image.LANCZOS)
 
 
-def build_sheet(rows, cell, frames_per_row=None, by_column=False):
-    """rows: list of frame lists (or ('mirror', n)). Returns the packed sheet.
+def cmd_cut(args):
+    m = load_manifest(args.manifest)
+    names = args.names.split(",")
+    specs = []
+    for n in names:
+        if n not in m["assets"]:
+            raise SystemExit(f"{n} is not in the manifest")
+        specs.append(m["assets"][n])
+    if len({json.dumps(s["fit"], sort_keys=True) for s in specs}) != 1:
+        raise SystemExit("cut together only images with the same fit")
+    fit = specs[0]["fit"]
+    out = Path(args.keyed)
+    out.mkdir(parents=True, exist_ok=True)
+    if "tile" in fit:
+        if len(names) != 1:
+            raise SystemExit("cut one tile at a time")
+        if specs[0]["kind"] == "ground":
+            img = Image.open(args.src).convert("RGB")
+            side = min(img.size)
+            left, top = (img.width - side) // 2, (img.height - side) // 2
+            tile = img.crop((left, top, left + side, top + side)).resize((fit["tile"],) * 2, Image.LANCZOS)
+        else:  # objects keep their transparency and stand on the tile's bottom edge
+            tile = fit_square(keyed_image(args.src), fit["tile"])
+        tile.save(out / f"{names[0]}.png")
+        print(f"{names[0]}.png: {tile.width}x{tile.height}")
+        return
+    frames = split_frames(keyed_image(args.src), len(names))
+    if "height" in fit:
+        factor = fit["height"] / max(f.height for f in frames)
+    else:
+        factor = fit["width"] / max(f.width for f in frames)
+    for n, f in zip(names, frames):
+        f = scaled(f, factor)
+        f.save(out / f"{n}.png")
+        print(f"{n}.png: {f.width}x{f.height}")
 
-    by_column lays each list out down a column instead of along a row."""
-    cw, ch = cell
-    resolved = []
-    for row in rows:
-        if isinstance(row, tuple):
-            resolved.append(None)
+
+def anchor_of(spec, img, mirrored=False):
+    rule = spec.get("anchor", "base")
+    if isinstance(rule, list):
+        x, y = rule
+    else:
+        box = img.getchannel("A").getbbox() or (0, 0, img.width, img.height)
+        cx = (box[0] + box[2]) / 2
+        x, y = (cx, (box[1] + box[3]) / 2) if rule == "center" else (cx, box[3])
+    if mirrored:
+        x = img.width - x
+    return [round(x), round(y)]
+
+
+def present(m, keyed):
+    return {n: Path(keyed) / f"{n}.png" for n in m["assets"] if (Path(keyed) / f"{n}.png").exists()}
+
+
+def cmd_check(args):
+    m = load_manifest(args.manifest)
+    files = present(m, args.keyed)
+    problems, missing = [], []
+    paints = {s["paint"] for s in m["assets"].values() if "paint" in s}
+    for n, spec in m["assets"].items():
+        if n not in files:
+            if not spec.get("optional"):
+                missing.append(n)
             continue
-        tallest = max(f.height for f in row)
-        widest = max(f.width for f in row)
-        scale = min((ch - FOOT_PAD) / tallest, (cw - 2) / widest)
-        resolved.append([f.resize((max(1, round(f.width * scale)), max(1, round(f.height * scale))), Image.LANCZOS)
-                         for f in row])
-    for i, row in enumerate(rows):
-        if isinstance(row, tuple):
-            n = row[1] - 1
-            if not 0 <= n < len(rows) or resolved[n] is None:
-                raise SystemExit(f"mirror:{row[1]} must name another row that is not itself a mirror")
-            resolved[i] = [f.transpose(Image.FLIP_LEFT_RIGHT) for f in resolved[n]]
-    cols = frames_per_row or max(len(r) for r in resolved)
-    across, down = (len(resolved), cols) if by_column else (cols, len(resolved))
-    sheet = Image.new("RGBA", (cw * across, ch * down), (0, 0, 0, 0))
-    for r, row in enumerate(resolved):
-        if len(row) != cols:
-            raise SystemExit(f"{'column' if by_column else 'row'} {r + 1} has {len(row)} poses; each needs {cols}")
-        for c, f in enumerate(row):
-            col, line = (r, c) if by_column else (c, r)
-            x = col * cw + (cw - f.width) // 2
-            y = line * ch + ch - FOOT_PAD - f.height
-            sheet.alpha_composite(f, (x, y))
-    return sheet
+        img = Image.open(files[n])
+        fit = spec["fit"]
+        if "tile" in fit and img.size != (fit["tile"], fit["tile"]):
+            problems.append(f"{n}: {img.size[0]}x{img.size[1]}, should be {fit['tile']} square")
+        if "width" in fit and img.width != fit["width"]:
+            problems.append(f"{n}: {img.width} wide, should be {fit['width']}")
+        if "height" in fit and img.height > fit["height"]:
+            problems.append(f"{n}: {img.height} tall, should be at most {fit['height']}")
+        if spec.get("paint") and not (Path(args.keyed) / f"{spec['paint']}.png").exists():
+            problems.append(f"{n}: paint layer {spec['paint']}.png missing (run paint)")
+    for p in Path(args.keyed).glob("*.png"):
+        if p.stem not in m["assets"] and p.stem not in paints:
+            problems.append(f"{p.name}: not in the manifest")
+    for a, anim in m["animations"].items():
+        for f in anim["frames"]:
+            if f not in m["assets"]:
+                problems.append(f"animation {a}: unknown frame {f}")
+    print(f"{len(files)} of {len(m['assets'])} images keyed")
+    if missing:
+        print("still to make: " + ", ".join(missing))
+    for p in problems:
+        print("problem: " + p)
+    sys.exit(1 if problems else 0)
 
 
-def cmd_sheet(args):
-    rows = []
-    for spec in args.row or args.column:
-        if spec.startswith("mirror:"):
-            rows.append(("mirror", int(spec.split(":", 1)[1])))
-        elif "," in spec:
-            frames = []
-            for p in spec.split(","):
-                img = load_keyed(p)
-                box = img.getbbox()
-                if not box:
-                    raise SystemExit(f"{p}: nothing left after keying")
-                frames.append(img.crop(box))
-            rows.append(frames)
-        else:
-            rows.append(split_frames(load_keyed(spec), args.frames))
-    sheet = build_sheet(rows, args.cell, args.frames, by_column=bool(args.column))
-    sheet.save(args.out)
-    cw, ch = args.cell
-    print(f"{args.out}: {sheet.width}x{sheet.height}, {sheet.width // cw} x {sheet.height // ch} cells of {cw}x{ch}")
+def cmd_anchors(args):
+    m = load_manifest(args.manifest)
+    out = {}
+    for n, p in sorted(present(m, args.keyed).items()):
+        out[n] = anchor_of(m["assets"][n], Image.open(p).convert("RGBA"))
+        paint = m["assets"][n].get("paint")
+        if paint and (Path(args.keyed) / f"{paint}.png").exists():
+            out[paint] = out[n]
+    Path(args.out).write_text(json.dumps(out, indent=1) + "\n")
+    print(f"{args.out}: {len(out)} anchors")
+
+
+def frames_for(m, keyed, anim_name):
+    """(image, anchor) per frame of an animation, using its mirror fallback if frames are missing."""
+    anim = m["animations"][anim_name]
+    paths = [Path(keyed) / f"{f}.png" for f in anim["frames"]]
+    if all(p.exists() for p in paths):
+        frames = []
+        for p, f in zip(paths, anim["frames"]):
+            img = Image.open(p).convert("RGBA")
+            frames.append((img, anchor_of(m["assets"][f], img)))
+        return frames, False
+    mirror = anim.get("fallback", {}).get("mirror")
+    if mirror:
+        frames, _ = frames_for(m, keyed, mirror)
+        return [(img.transpose(Image.FLIP_LEFT_RIGHT), [img.width - a[0], a[1]]) for img, a in frames], True
+    raise SystemExit(f"{anim_name}: missing " + ", ".join(p.name for p in paths if not p.exists()))
+
+
+def place(sheet, img, anchor, col, row):
+    """Stand a frame in a cell with its anchor on the cell's foot line, centred."""
+    cw, ch = CELL
+    sheet.alpha_composite(img, (col * cw + cw // 2 - anchor[0], row * ch + ch - FOOT_PAD - anchor[1]))
+
+
+def cmd_sheets(args):
+    m = load_manifest(args.manifest)
+    out = Path(args.out)
+    out.mkdir(parents=True, exist_ok=True)
+    cw, ch = CELL
+    hero = Image.new("RGBA", (cw * 4, ch * 4), (0, 0, 0, 0))
+    info = {"derived_from": "content/world/art-manifest.json", "cell": list(CELL),
+            "anchor": [cw // 2, ch - FOOT_PAD], "animations": {}}
+    for r, anim in enumerate(HERO_ROWS):
+        frames, mirrored = frames_for(m, args.keyed, anim)
+        for c, (img, anchor) in enumerate(frames):
+            place(hero, img, anchor, c, r)
+        info["animations"][anim] = {"frames": list(range(r * 4, r * 4 + 4)), "fps": m["animations"][anim]["fps"],
+                                    "mirrored": mirrored}
+    hero.save(out / "hero-walk@2x.png")
+    (out / "hero-walk@2x.json").write_text(json.dumps(info, indent=1) + "\n")
+    order = list(m["assets"])
+    folk = sorted({n.rsplit("-", 1)[0] for n, s in m["assets"].items() if s.get("group") == "townsfolk"},
+                  key=lambda n: order.index(f"{n}-ask"))
+    sheet = Image.new("RGBA", (cw * len(folk), ch * 2), (0, 0, 0, 0))
+    info = {"derived_from": "content/world/art-manifest.json", "cell": list(CELL),
+            "anchor": [cw // 2, ch - FOOT_PAD], "columns": folk, "rows": ["ask", "cheer"]}
+    for c, person in enumerate(folk):
+        for r, pose in enumerate(("ask", "cheer")):
+            p = Path(args.keyed) / f"{person}-{pose}.png"
+            if not p.exists():
+                raise SystemExit(f"missing {p.name}")
+            img = Image.open(p).convert("RGBA")
+            place(sheet, img, anchor_of(m["assets"][f"{person}-{pose}"], img), c, r)
+    sheet.save(out / "townsfolk@2x.png")
+    (out / "townsfolk@2x.json").write_text(json.dumps(info, indent=1) + "\n")
+    print(f"{out}: hero-walk@2x.png ({hero.width}x{hero.height}), townsfolk@2x.png ({sheet.width}x{sheet.height})")
 
 
 def paint_mask(img, value=200, chroma=26):
@@ -168,14 +274,20 @@ def paint_mask(img, value=200, chroma=26):
 
 
 def cmd_paint(args):
-    img = Image.open(args.src).convert("RGBA")
-    mask = paint_mask(img, args.value)
-    if not mask.getbbox():
-        raise SystemExit(f"{args.src}: no white wall found; regenerate with plain white walls")
-    out = Path(args.src).with_name(Path(args.src).stem + "-paint.png")
-    mask.save(out)
-    share = sum(1 for a in mask.getchannel("A").getdata() if a) / max(1, sum(1 for a in img.getchannel("A").getdata() if a))
-    print(f"{out}: {share:.0%} of the building is paint")
+    m = load_manifest(args.manifest)
+    done = 0
+    for n, p in present(m, args.keyed).items():
+        layer = m["assets"][n].get("paint")
+        if not layer:
+            continue
+        mask = paint_mask(Image.open(p), args.value)
+        if not mask.getbbox():
+            print(f"{n}: no white wall found; regenerate with plain white walls")
+            continue
+        mask.save(Path(args.keyed) / f"{layer}.png")
+        done += 1
+        print(f"{layer}.png")
+    print(f"{done} paint layers")
 
 
 def seamless(img):
@@ -183,52 +295,46 @@ def seamless(img):
     w, h = img.size
     shifted = ImageChops.offset(img, w // 2, h // 2)
     mask = Image.new("L", img.size)
-    m = mask.load()
+    px = mask.load()
     for y in range(h):
         for x in range(w):
-            # 255 near the edges (use the shifted copy, whose centre is there).
             d = max(abs(x - w / 2 + .5) / (w / 2), abs(y - h / 2 + .5) / (h / 2))
-            m[x, y] = int(255 * min(1, max(0, (d - .55) / .4)))
+            px[x, y] = int(255 * min(1, max(0, (d - .55) / .4)))
     return Image.composite(shifted, img, mask)
 
 
 def corner_mask(index, size):
     """Mask (255 = top terrain) for a corner tile; corners NW=1 NE=2 SW=4 SE=8.
 
-    The edge is a bilinear blend of the corners plus a wobble that is zero on
-    the tile's border, so neighbouring tiles always meet."""
+    A bilinear blend of the corners plus a wobble that is zero on the tile's
+    border, so neighbouring tiles always meet."""
     c = [(index >> i) & 1 for i in range(4)]
     mask = Image.new("L", (size, size))
-    m = mask.load()
+    px = mask.load()
     for py in range(size):
         v = (py + .5) / size
-        for px in range(size):
-            u = (px + .5) / size
-            t = (c[0] * (1 - u) * (1 - v) + c[1] * u * (1 - v) + c[2] * (1 - u) * v + c[3] * u * v)
+        for qx in range(size):
+            u = (qx + .5) / size
+            t = c[0] * (1 - u) * (1 - v) + c[1] * u * (1 - v) + c[2] * (1 - u) * v + c[3] * u * v
             wobble = .09 * math.sin(math.pi * u) * math.sin(math.pi * v) * (
                 math.sin(7.1 * u + 3.3 * v) + .6 * math.sin(13.7 * v - 5.2 * u))
-            d = (t + wobble - .5) * size / 3  # ~1.5 px soft edge at 96 px
-            m[px, py] = int(255 * min(1, max(0, d + .5)))
+            d = (t + wobble - .5) * size / 3
+            px[qx, py] = int(255 * min(1, max(0, d + .5)))
     return mask
 
 
 def edge_tile(base, top, index):
-    size = base.width
-    mask = corner_mask(index, size)
+    mask = corner_mask(index, base.width)
     rim = mask.filter(ImageFilter.MaxFilter(5))
-    # A thin darker rim under the top terrain, like the outline the style sheet asks for.
-    shade = Image.new("RGBA", base.size, (90, 61, 43, 90))
-    under = Image.composite(shade, Image.new("RGBA", base.size, (0, 0, 0, 0)), ImageChops.subtract(rim, mask))
+    shade = Image.new("RGBA", base.size, (90, 61, 43, 90))  # thin warm-brown rim, as the style sheet asks
     out = base.copy()
-    out.alpha_composite(under)
+    out.alpha_composite(Image.composite(shade, Image.new("RGBA", base.size), ImageChops.subtract(rim, mask)))
     return Image.composite(top, out, mask)
 
 
 def fit_square(img, size):
-    """An object sprite stood bottom-centre in a square tile."""
     img = img.crop(img.getbbox())
-    scale = min(size / img.width, size / img.height)
-    img = img.resize((max(1, round(img.width * scale)), max(1, round(img.height * scale))), Image.LANCZOS)
+    img = scaled(img, min(size / img.width, size / img.height))
     out = Image.new("RGBA", (size, size), (0, 0, 0, 0))
     out.alpha_composite(img, ((size - img.width) // 2, size - img.height))
     return out
@@ -237,99 +343,91 @@ def fit_square(img, size):
 def farmhouse_slices(path, size):
     img = Image.open(path).convert("RGBA")
     img = img.crop(img.getbbox())
-    scale = min(4 * size / img.width, 3 * size / img.height)
-    img = img.resize((round(img.width * scale), round(img.height * scale)), Image.LANCZOS)
+    img = scaled(img, min(4 * size / img.width, 3 * size / img.height))
     block = Image.new("RGBA", (4 * size, 3 * size), (0, 0, 0, 0))
     block.alpha_composite(img, ((4 * size - img.width) // 2, 3 * size - img.height))
     return [block.crop(((i % 4) * size, (i // 4) * size, (i % 4 + 1) * size, (i // 4 + 1) * size)) for i in range(12)]
 
 
 def grid(tiles, cols, size):
-    rows = math.ceil(len(tiles) / cols)
-    out = Image.new("RGBA", (cols * size, rows * size), (0, 0, 0, 0))
+    out = Image.new("RGBA", (cols * size, math.ceil(len(tiles) / cols) * size), (0, 0, 0, 0))
     for i, t in enumerate(tiles):
         out.alpha_composite(t, ((i % cols) * size, (i // cols) * size))
     return out
 
 
 def cmd_tileset(args):
+    m = load_manifest(args.manifest)
+    size = m["tile"]
     src, dst = Path(args.keyed), Path(args.out)
-    dst.mkdir(parents=True, exist_ok=True)
-    missing = []
-
-    def need(name):
-        p = src / f"{name}.png"
-        if not p.exists():
-            missing.append(p.name)
-        return p
-
-    ground = {}
-    for b in BASES:
-        p = need(f"ground-{b}")
-        if p.exists():
-            img = Image.open(p).convert("RGBA").resize((TILE, TILE), Image.LANCZOS)
-            ground[b] = img if args.no_seamless else seamless(img)
-    objects = {o: fit_square(load_keyed(need(o)), TILE) for o in OBJECTS if need(o).exists()}
-    house = need("farmhouse")
+    grounds = [n for n, s in m["assets"].items() if s["kind"] == "ground"]
+    objects = [n for n, s in m["assets"].items() if s["kind"] == "object" and s["fit"].get("tile")]
+    missing = [f"{n}.png" for n in grounds + objects + ["farmhouse"] if not (src / f"{n}.png").exists()]
     if missing:
-        raise SystemExit("missing from " + str(src) + ": " + ", ".join(sorted(set(missing))))
+        raise SystemExit(f"missing from {src}: " + ", ".join(missing))
+    dst.mkdir(parents=True, exist_ok=True)
+    ground = {}
+    for n in grounds:
+        img = Image.open(src / f"{n}.png").convert("RGBA").resize((size, size), Image.LANCZOS)
+        ground[n[len("ground-"):]] = img if args.no_seamless else seamless(img)
+    obj = {n: fit_square(Image.open(src / f"{n}.png").convert("RGBA"), size) for n in objects}
+    slices = farmhouse_slices(src / "farmhouse.png", size)
 
     def legacy(name):
         if name.startswith("farmhouse:"):
             return slices[int(name.split(":")[1])]
         if name.startswith("ground-"):
             return ground[name[len("ground-"):]]
-        return Image.alpha_composite(ground["grass"], objects[name])
+        return Image.alpha_composite(ground["grass"], obj[name])
 
-    slices = farmhouse_slices(house, TILE)
     old = [legacy(n) for n in LEGACY]
-
     tiles, info = [], []
-    for b in BASES:
+    for n in grounds:
+        b = n[len("ground-"):]
         tiles.append(ground[b])
-        info.append({"name": f"ground-{b}", "corners": [b] * 4, "solid": b == "water"})
+        info.append({"name": n, "corners": [b] * 4, "solid": m["assets"][n].get("solid", False)})
     for low, high in EDGES:
         for index in range(1, 15):
             corners = [high if (index >> i) & 1 else low for i in range(4)]
             tiles.append(edge_tile(ground[low], ground[high], index))
             info.append({"name": f"edge-{low}-{high}-{index:02d}", "corners": corners,
                          "solid": corners.count("water") >= 2})
-    for o in OBJECTS:
-        tiles.append(objects[o])
-        info.append({"name": o, "object": True, "solid": o in SOLID_OBJECTS})
-
+    for n in objects:
+        tiles.append(obj[n])
+        info.append({"name": n, "object": True, "solid": m["assets"][n].get("solid", False)})
     cols = 8
-    for size, suffix in ((TILE, "@2x"), (TILE // 2, "")):
-        small = (lambda t: t) if size == TILE else (lambda t: t.resize((size, size), Image.LANCZOS))
-        grid([small(t) for t in old], 7, size).save(dst / f"farm-tiles{suffix}.png")
-        grid([small(t) for t in tiles], cols, size).save(dst / f"farm-tiles-full{suffix}.png")
-    manifest = {"tilewidth": TILE // 2, "columns": cols, "corners": "NW, NE, SW, SE",
-                "tiles": [dict(id=i, **t) for i, t in enumerate(info)]}
-    (dst / "farm-tiles-full.json").write_text(json.dumps(manifest, indent=1) + "\n")
+    for px, suffix in ((size, "@2x"), (size // 2, "")):
+        small = (lambda t: t) if px == size else (lambda t: t.resize((px, px), Image.LANCZOS))
+        grid([small(t) for t in old], 7, px).save(dst / f"farm-tiles{suffix}.png")
+        grid([small(t) for t in tiles], cols, px).save(dst / f"farm-tiles-full{suffix}.png")
+    (dst / "farm-tiles-full.json").write_text(json.dumps(
+        {"derived_from": "content/world/art-manifest.json", "tilewidth": size // 2, "columns": cols,
+         "corners": "NW, NE, SW, SE", "tiles": [dict(id=i, **t) for i, t in enumerate(info)]}, indent=1) + "\n")
     print(f"{dst}: farm-tiles.png (21 tiles, swaps in for dist/world/maps/farm-tiles.png), "
           f"farm-tiles-full.png ({len(tiles)} tiles), @2x copies, farm-tiles-full.json")
 
 
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    p.add_argument("--manifest", default=MANIFEST, help=argparse.SUPPRESS)
     sub = p.add_subparsers(dest="kind", required=True)
-    s = sub.add_parser("sheet", help="pack poses into a sprite sheet")
-    s.add_argument("out")
-    s.add_argument("--cell", type=parse_cell, default=(96, 144))
-    lines = s.add_mutually_exclusive_group(required=True)
-    lines.add_argument("--row", action="append", help="strip.png | a.png,b.png,... | mirror:N")
-    lines.add_argument("--column", action="append", help="the same, laid down a column (one person per column)")
-    s.add_argument("--frames", type=int, help="poses expected per row (checks the strip split)")
-    s.set_defaults(run=cmd_sheet)
-    m = sub.add_parser("paint", help="split a building's white wall paint into NAME-paint.png")
-    m.add_argument("src")
-    m.add_argument("--value", type=int, default=200, help="how light a pixel must be to count as paint")
-    m.set_defaults(run=cmd_paint)
-    t = sub.add_parser("tileset", help="build the ground tile sheets from keyed files")
-    t.add_argument("keyed")
-    t.add_argument("out")
-    t.add_argument("--no-seamless", action="store_true", help="use ground textures as they are")
-    t.set_defaults(run=cmd_tileset)
+    c = sub.add_parser("cut", help="key, split and size a generated image into canonical keyed files")
+    c.add_argument("src")
+    c.add_argument("--as", dest="names", required=True, help="manifest names, comma separated, left to right")
+    c.add_argument("--keyed", required=True)
+    c.set_defaults(run=cmd_cut)
+    for name, fn, extra in (("paint", cmd_paint, ()), ("check", cmd_check, ()),
+                            ("anchors", cmd_anchors, ("out",)), ("sheets", cmd_sheets, ("out",)),
+                            ("tileset", cmd_tileset, ("out",))):
+        s = sub.add_parser(name)
+        s.add_argument("keyed")
+        for e in extra:
+            s.add_argument(e)
+        s.set_defaults(run=fn)
+        if name == "paint":
+            s.add_argument("--value", type=int, default=200, help="how light a pixel must be to count as paint")
+        if name == "tileset":
+            s.add_argument("--no-seamless", action="store_true", help="use ground textures as they are")
     args = p.parse_args()
     args.run(args)
 

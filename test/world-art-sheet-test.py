@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""Checks for scripts/world-art-sheet.py on drawn stand-ins (no generated art needed).
+"""Checks for content/world/art-manifest.json and scripts/world-art-sheet.py, on drawn stand-ins.
 
     python3 test/world-art-sheet-test.py
 """
 import json
+import re
 import subprocess
 import sys
 import tempfile
@@ -11,8 +12,10 @@ from pathlib import Path
 
 from PIL import Image, ImageDraw
 
+sys.dont_write_bytecode = True
 ROOT = Path(__file__).resolve().parent.parent
 SCRIPT = ROOT / "scripts" / "world-art-sheet.py"
+MANIFEST = json.loads((ROOT / "content" / "world" / "art-manifest.json").read_text())
 MAGENTA = (255, 0, 255)
 
 
@@ -20,8 +23,16 @@ def run(*args):
     return subprocess.run([sys.executable, str(SCRIPT), *map(str, args)], capture_output=True, text=True)
 
 
-def person(draw, x, foot, height, colour):
-    draw.rectangle((x - height // 4, foot - height, x + height // 4, foot), fill=colour)
+def strip(path, poses, size=(1000, 500)):
+    """poses: (height, foot line) per pose, drawn as blocks on magenta."""
+    img = Image.new("RGB", size, MAGENTA)
+    d = ImageDraw.Draw(img)
+    step = size[0] // len(poses)
+    for i, (h, foot) in enumerate(poses):
+        x = step // 2 + i * step
+        d.rectangle((x - h // 4, foot - h, x + h // 4, foot), fill=(40 + i * 40, 90, 60))
+    d.rectangle((size[0] - 8, 10, size[0] - 6, 12), fill=(10, 10, 10))  # a speck, not a pose
+    img.save(path)
 
 
 def main():
@@ -31,95 +42,121 @@ def main():
         if not ok:
             failures.append(what)
 
+    # The manifest itself.
+    assets, anims = MANIFEST["assets"], MANIFEST["animations"]
+    check(all(re.fullmatch(r"[a-z][a-z0-9-]*", n) for n in list(assets) + list(anims)), "bad names")
+    check(all(f in assets for a in anims.values() for f in a["frames"]), "animation frame not in assets")
+    check(all(a["fallback"]["mirror"] in anims for a in anims.values() if "fallback" in a), "mirror target")
+    sites = set(re.findall(r"\{id: '([a-zA-Z]+)', kind:", (ROOT / "dist" / "world" / "core.mjs").read_text()))
+    check(sites == {"barn", "shopA", "cottage", "shopB", "boat"}, f"site ids in core.mjs changed: {sites}")
+    roles = {r for s in assets.values() for r in ([s["role"]] if isinstance(s.get("role"), str) else s.get("role", []))}
+    check(roles <= sites | {"library", "coven", "cauldron", "egg"}, f"unknown roles {roles - sites}")
+    check(all(s["fit"]["width"] == s["footprint"][0] * MANIFEST["tile"] for s in assets.values()
+              if s["kind"] == "building"), "building width must be footprint x tile")
+    check(all(s.get("paint", "").endswith("-paint") for s in assets.values() if "paint" in s), "paint names")
+
     with tempfile.TemporaryDirectory() as tmp:
         tmp = Path(tmp)
-        # A strip of four poses at a different scale and baseline from the cell,
-        # one pose 10 px shorter (the bob), feet on different lines.
-        strip = Image.new("RGB", (1000, 500), MAGENTA)
-        d = ImageDraw.Draw(strip)
-        for i, (h, foot) in enumerate([(300, 420), (290, 410), (300, 430), (290, 400)]):
-            person(d, 120 + i * 240, foot, h, (40 + i * 40, 90, 60))
-        d.rectangle((990, 10, 992, 12), fill=(10, 10, 10))  # a speck, not a pose
-        strip.save(tmp / "strip.png")
-
-        r = run("sheet", tmp / "sheet.png", "--cell", "96x144", "--frames", "4",
-                "--row", "mirror:2", "--row", tmp / "strip.png")
-        check(r.returncode == 0, f"sheet failed: {r.stderr}")
-        sheet = Image.open(tmp / "sheet.png")
-        boxes_m = [sheet.crop((c * 96, 0, c * 96 + 96, 144)).getbbox() for c in range(4)]
-        check(all(b and b[3] == 140 for b in boxes_m), f"mirrored row of a later row: {boxes_m}")
-        sheet = sheet.crop((0, 144, 384, 288))
-        check(Image.open(tmp / "sheet.png").size == (384, 288), "sheet size")
-        boxes = [sheet.crop((c * 96, 0, c * 96 + 96, 144)).getbbox() for c in range(4)]
-        check(all(b[3] == 140 for b in boxes), f"feet not on the foot line: {boxes}")
-        check(boxes[0][1] == 0 and boxes[1][1] > 0, f"tallest pose should fill the cell, shorter keep the bob: {boxes}")
-        check(abs((boxes[0][0] + boxes[0][2]) / 2 - 48) <= 1, "pose not centred")
-        check(sheet.getpixel((48, 100))[3] == 255 and sheet.getpixel((2, 2))[3] == 0, "keying failed")
-
-        r = run("sheet", tmp / "cols.png", "--frames", "4", "--column", tmp / "strip.png", "--column", "mirror:1")
-        check(r.returncode == 0 and Image.open(tmp / "cols.png").size == (192, 576), f"column sheet: {r.stderr}")
-        r = run("sheet", tmp / "bad.png", "--frames", "5", "--row", tmp / "strip.png")
-        check(r.returncode != 0 and "found 4 poses" in r.stderr + r.stdout, "wrong pose count should fail clearly")
-
-        # Paint: white walls split out, roof stays.
-        shop = Image.new("RGBA", (200, 160), (0, 0, 0, 0))
-        d = ImageDraw.Draw(shop)
-        d.rectangle((20, 60, 180, 160), fill=(246, 244, 240, 255))
-        d.polygon([(10, 60), (100, 0), (190, 60)], fill=(147, 70, 88, 255))
-        shop.save(tmp / "shop-bakery.png")
-        r = run("paint", tmp / "shop-bakery.png")
-        check(r.returncode == 0, f"paint failed: {r.stderr}")
-        paint = Image.open(tmp / "shop-bakery-paint.png")
-        check(paint.getpixel((100, 120))[3] == 255 and paint.getpixel((100, 40))[3] == 0, "paint mask wrong")
-
-        # Tileset from flat stand-ins.
         keyed = tmp / "keyed"
-        keyed.mkdir()
-        import importlib.util
-        sys.dont_write_bytecode = True
-        spec = importlib.util.spec_from_file_location("sheet", SCRIPT)
-        mod = importlib.util.module_from_spec(spec)
-        spec.loader.exec_module(mod)
+        walk = [(300, 420), (290, 410), (300, 430), (290, 400)]
+        for d in ("down", "right", "up"):
+            strip(tmp / f"{d}.png", walk)
+            r = run("cut", tmp / f"{d}.png", "--keyed", keyed, "--as", ",".join(f"hero-walk-{d}-{i}" for i in range(1, 5)))
+            check(r.returncode == 0, f"cut {d}: {r.stderr}")
+        heights = [Image.open(keyed / f"hero-walk-down-{i}.png").height for i in range(1, 5)]
+        check(heights[0] == 136 and heights[1] < 136, f"strip poses should share one scale: {heights}")
+        r = run("cut", tmp / "down.png", "--keyed", tmp / "bad", "--as", "hero-walk-down-1,hero-walk-down-2")
+        check(r.returncode != 0 and "found 4 poses" in r.stderr + r.stdout, "wrong pose count should fail clearly")
+        r = run("cut", tmp / "down.png", "--keyed", tmp / "bad", "--as", "not-a-thing")
+        check(r.returncode != 0 and "not in the manifest" in r.stderr + r.stdout, "unknown name should fail")
+
+        folk = sorted({n.rsplit("-", 1)[0] for n, s in assets.items() if s.get("group") == "townsfolk"})
+        for f in folk:
+            strip(tmp / f"{f}.png", [(300, 450), (340, 450)])
+            r = run("cut", tmp / f"{f}.png", "--keyed", keyed, "--as", f"{f}-ask,{f}-cheer")
+            check(r.returncode == 0, f"cut {f}: {r.stderr}")
+
+        r = run("sheets", keyed, tmp / "sheets")
+        check(r.returncode == 0, f"sheets: {r.stderr}")
+        hero = Image.open(tmp / "sheets" / "hero-walk@2x.png")
+        check(hero.size == (384, 576), f"hero sheet {hero.size}")
+        boxes = [hero.crop((c * 96, r * 144, c * 96 + 96, r * 144 + 144)).getbbox() for r in range(4) for c in range(4)]
+        check(all(b and b[3] == 140 for b in boxes), f"feet not on the foot line: {boxes}")
+        check(all(abs((b[0] + b[2]) / 2 - 48) <= 1 for b in boxes), "poses not centred")
+        info = json.loads((tmp / "sheets" / "hero-walk@2x.json").read_text())
+        left = info["animations"]["hero-walk-left"]
+        check(left["mirrored"] and left["frames"] == [4, 5, 6, 7], "left walk should be the mirrored right walk in row 2")
+        town = Image.open(tmp / "sheets" / "townsfolk@2x.png")
+        check(town.size == (96 * len(folk), 288), f"townsfolk sheet {town.size}")
+
+        # A building with white walls: cut to its width, split the paint.
+        shop = Image.new("RGB", (600, 500), MAGENTA)
+        d = ImageDraw.Draw(shop)
+        d.rectangle((100, 200, 500, 450), fill=(246, 244, 240))
+        d.polygon([(80, 200), (300, 60), (520, 200)], fill=(147, 70, 88))
+        shop.save(tmp / "shop.png")
+        r = run("cut", tmp / "shop.png", "--keyed", keyed, "--as", "shop-bakery")
+        check(r.returncode == 0 and Image.open(keyed / "shop-bakery.png").width == 384, f"building cut: {r.stderr}")
+        r = run("paint", keyed)
+        check(r.returncode == 0 and (keyed / "shop-bakery-paint.png").exists(), f"paint: {r.stderr}")
+        paint = Image.open(keyed / "shop-bakery-paint.png")
+        check(paint.getpixel((192, 250))[3] == 255 and paint.getpixel((192, 60))[3] == 0, "paint mask wrong")
+
+        run("anchors", keyed, tmp / "anchors.json")
+        anchors = json.loads((tmp / "anchors.json").read_text())
+        b = Image.open(keyed / "shop-bakery.png")
+        check(anchors["shop-bakery"] == [192, b.height] and anchors["shop-bakery-paint"] == anchors["shop-bakery"],
+              f"building anchor {anchors.get('shop-bakery')}")
+        check(anchors["hero-walk-down-1"][1] == Image.open(keyed / "hero-walk-down-1.png").height, "foot anchor")
+
+        r = run("check", keyed)
+        check(r.returncode == 0 and "still to make" in r.stdout and "hero-walk-left" not in r.stdout,
+              f"check should list what is missing, not optional frames: {r.stdout}{r.stderr}")
+        Image.new("RGBA", (4, 4)).save(keyed / "stray.png")
+        r = run("check", keyed)
+        check(r.returncode == 1 and "stray.png: not in the manifest" in r.stdout, "stray file should be flagged")
+        (keyed / "stray.png").unlink()
+
+        # Ground and objects, then the tile sets.
         colours = {"grass": (124, 196, 122), "grass-light": (150, 210, 140), "grass-flowers": (124, 196, 122),
                    "path": (233, 207, 155), "sand": (240, 220, 170), "water": (106, 168, 232),
                    "soil": (110, 80, 60), "plaza": (216, 207, 194), "dock": (140, 110, 90)}
         for name, c in colours.items():
-            Image.new("RGB", (300, 300), c).save(keyed / f"ground-{name}.png")
-        for name in mod.OBJECTS + ["farmhouse"]:
-            img = Image.new("RGB", (200, 150), MAGENTA)
-            ImageDraw.Draw(img).ellipse((30, 20, 170, 140), fill=(80, 60, 40))
-            img.save(keyed / f"{name}.png")
-        out = tmp / "tiles"
-        r = run("tileset", keyed, out)
+            Image.new("RGB", (300, 300), c).save(tmp / f"g-{name}.png")
+            run("cut", tmp / f"g-{name}.png", "--keyed", keyed, "--as", f"ground-{name}")
+        objects = [n for n, s in assets.items() if s["kind"] == "object" and "tile" in s["fit"]]
+        blob = Image.new("RGB", (200, 150), MAGENTA)
+        ImageDraw.Draw(blob).ellipse((30, 20, 170, 140), fill=(80, 60, 40))
+        blob.save(tmp / "blob.png")
+        for n in objects:
+            run("cut", tmp / "blob.png", "--keyed", keyed, "--as", n)
+        check(Image.open(keyed / "rock.png").size == (96, 96), "object tile size")
+        r = run("tileset", keyed, tmp / "tiles")
+        check(r.returncode != 0 and "farmhouse.png" in r.stderr + r.stdout, "missing farmhouse should be named")
+        run("cut", tmp / "blob.png", "--keyed", keyed, "--as", "farmhouse")
+        r = run("tileset", keyed, tmp / "tiles")
         check(r.returncode == 0, f"tileset failed: {r.stderr}")
-        legacy = Image.open(out / "farm-tiles.png")
-        check(legacy.size == (336, 144), f"drop-in tileset must match the map's 336x144, got {legacy.size}")
+        out = tmp / "tiles"
+        check(Image.open(out / "farm-tiles.png").size == (336, 144), "drop-in tileset must match the map's 336x144")
         check(Image.open(out / "farm-tiles@2x.png").size == (672, 288), "2x drop-in size")
         manifest = json.loads((out / "farm-tiles-full.json").read_text())
         n = len(manifest["tiles"])
-        check(n == len(mod.BASES) + 14 * len(mod.EDGES) + len(mod.OBJECTS), f"tile count {n}")
+        check(n == len(colours) + 14 * 5 + len(objects), f"tile count {n}")
         full = Image.open(out / "farm-tiles-full@2x.png")
         check(full.size == (8 * 96, -(-n // 8) * 96), f"full sheet size {full.size}")
-        # Neighbouring edge tiles agree along their shared side: tile NE+SE (10)
-        # next to tile NW+SW (5) is all top terrain across the join.
         first = next(t["id"] for t in manifest["tiles"] if t["name"] == "edge-grass-path-01")
 
         def tile(index):
             i = first + index - 1
             return full.crop(((i % 8) * 96, (i // 8) * 96, (i % 8 + 1) * 96, (i // 8 + 1) * 96))
-        a, b = tile(10), tile(5)
-        right = [a.getpixel((95, y))[:3] for y in range(96)]
-        left = [b.getpixel((0, y))[:3] for y in range(96)]
-        check(right == left, "edge tiles don't meet")
+        a, b = tile(10), tile(5)  # NE+SE beside NW+SW: all path across the join
+        check([a.getpixel((95, y))[:3] for y in range(96)] == [b.getpixel((0, y))[:3] for y in range(96)],
+              "edge tiles don't meet")
         check(tile(1).getpixel((2, 2))[:3] == colours["path"] and tile(1).getpixel((93, 93))[:3] == colours["grass"],
               "corner tile 1 should be path at NW only")
         solid = {t["name"]: t["solid"] for t in manifest["tiles"]}
-        check(solid["ground-water"] and not solid["ground-sand"] and solid["edge-sand-water-07"] and not solid["edge-sand-water-01"],
-              "water solidity")
-
-        (keyed / "ground-dock.png").unlink()
-        r = run("tileset", keyed, out)
-        check(r.returncode != 0 and "ground-dock.png" in r.stderr + r.stdout, "missing file should be named")
+        check(solid["ground-water"] and not solid["ground-sand"] and solid["edge-sand-water-07"]
+              and not solid["edge-sand-water-01"] and solid["rock"] and not solid["reeds"], "solidity")
 
     for f in failures:
         print("FAIL:", f)
