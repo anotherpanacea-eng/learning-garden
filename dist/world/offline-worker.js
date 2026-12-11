@@ -1,6 +1,6 @@
 /* Generated for dist/world by scripts/build-world-offline.mjs. */
 const generation = {
-  "fingerprint": "80bb12f7ee98461bd06a67f88acb77147d907cf164e6375c6f665b8975b2c2c4",
+  "fingerprint": "2d88d837497cc3cdf0696f79cd3d8b45737dbd9539ba6446bec0b59705f463f1",
   "assets": [
     [
       "cauldron-core.mjs",
@@ -40,7 +40,7 @@ const generation = {
     ],
     [
       "offline.mjs",
-      "a948d3b88f88ef83099e07c589cddbaba11261f56c725a1a67c7a6ab0dc02e07"
+      "7ebf82be99a9d159c5526498523c156c9c14b0b99caab02b763dad0abf43846a"
     ],
     [
       "vendor/phaser.esm.min.js",
@@ -62,8 +62,9 @@ const generation = {
 };
 const cacheName = `lg-world-offline-${generation.fingerprint}`;
 const scope = new URL(self.registration.scope);
-const assets = new Map(generation.assets.map(([path, hash]) => [new URL(path, scope).href, hash]));
-const start = new URL('index.html', scope).href;
+const start = scope.href;
+const indexPath = new URL('index.html', scope).pathname;
+const assets = new Map(generation.assets.map(([path, hash]) => [path === 'index.html' ? start : new URL(path, scope).href, hash]));
 
 async function verifiedFile(url, hash) {
   const response = await fetch(url, {cache: 'no-store', redirect: 'error'});
@@ -105,7 +106,7 @@ async function serve(url, navigation) {
     if (!navigation) return new Response('This world file is unavailable.', {status: 503});
     return new Response('<!doctype html><html lang="en"><meta charset="utf-8"><title>World unavailable</title>' +
       '<h1>The world could not open.</h1><p>Reconnect and try again. If a world update is waiting, close the world ' +
-      'in your other tabs and reopen it. Your farm is saved separately.</p><a href="./">Try again</a></html>',
+      'in your other tabs and reopen it. Saved farms are kept separately from the world files.</p><a href="./">Try again</a></html>',
     {status: 503, headers: {'Content-Type': 'text/html; charset=utf-8'}});
   }
 }
@@ -115,7 +116,7 @@ self.addEventListener('fetch', event => {
   const url = new URL(event.request.url);
   if (url.origin !== scope.origin) return;
   const navigation = event.request.mode === 'navigate';
-  const key = navigation && (url.pathname === scope.pathname || url.pathname === new URL(start).pathname)
+  const key = navigation && (url.pathname === scope.pathname || url.pathname === indexPath)
     ? start : url.href;
   if (assets.has(key)) event.respondWith(serve(key, navigation));
 });

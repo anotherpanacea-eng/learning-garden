@@ -44,6 +44,11 @@ def fixture_server():
             path = urlsplit(self.path).path
             generation = self.server.generation
             self.server.requests.append((generation, path))
+            if path == '/world/index.html':
+                self.send_response(307)
+                self.send_header('Location', '/world/')
+                self.end_headers()
+                return
             file = 'index.html' if path == '/world/' else path.removeprefix('/world/')
             tree = amber if generation == 'amber' else blue
             if generation == 'blue' and file == TILES:
@@ -196,7 +201,9 @@ def verify_updates(browser):
         server.fault = None
         page.evaluate('''async fingerprint => (await caches.open('lg-world-offline-' + fingerprint)).delete('/world/maps/farm-tiles.png')''', AMBER)
         assert worker_info(page)['ready'] is False
+        rejected = len(server.requests)
         assert page.evaluate('() => fetch("./maps/farm-tiles.png").then(response => response.status)') == 503
+        assert ('blue', '/world/' + TILES) in server.requests[rejected:]
         assert worker_info(page)['ready'] is False
         server.generation = 'amber'
         assert worker_info(page, 'active', 'retry')['ready'] is True
@@ -216,7 +223,7 @@ def verify_updates(browser):
         context.set_offline(True)
         before = len(server.requests)
         new = context.new_page()
-        new.goto(origin + '/world/')
+        new.goto(origin + '/world/index.html?entry=fixture')
         assert_pair(new, BLUE, 'blue', 'teal', [6, 2])
         assert len(server.requests) == before
         assert new.evaluate('''async () => (await (await caches.open('lg-world-offline-adjacent')).match('/play/')).text()''') == 'other surface'
@@ -280,8 +287,8 @@ def verify_actual_world(browser):
             generation = worker_info(page, 'active')['fingerprint']
             cached = set(page.evaluate('''async fingerprint => (await (await caches.open('lg-world-offline-' + fingerprint)).keys())
               .map(request => new URL(request.url).pathname)''', generation))
-            assert {'/world/maps/farm.json', '/world/maps/farm-tiles.png', '/world/vendor/phaser.esm.min.js'} <= cached
-            assert all(path in cached or path in {'/world/', '/world/offline-worker.js'}
+            assert {'/world/', '/world/maps/farm.json', '/world/maps/farm-tiles.png', '/world/vendor/phaser.esm.min.js'} <= cached
+            assert all(path in cached or path == '/world/offline-worker.js'
                        for path in set(requests) if path.startswith('/world/')), requests
             page.evaluate('''async fingerprint => (await caches.open('lg-world-offline-' + fingerprint)).delete('/world/maps/farm-tiles.png')''', generation)
             farm['tap'](page, 'Close grown-up panel')

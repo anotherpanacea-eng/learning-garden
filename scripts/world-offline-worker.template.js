@@ -2,8 +2,9 @@
 const generation = /* Insert the generated generation here. */ null;
 const cacheName = `lg-world-offline-${generation.fingerprint}`;
 const scope = new URL(self.registration.scope);
-const assets = new Map(generation.assets.map(([path, hash]) => [new URL(path, scope).href, hash]));
-const start = new URL('index.html', scope).href;
+const start = scope.href;
+const indexPath = new URL('index.html', scope).pathname;
+const assets = new Map(generation.assets.map(([path, hash]) => [path === 'index.html' ? start : new URL(path, scope).href, hash]));
 
 async function verifiedFile(url, hash) {
   const response = await fetch(url, {cache: 'no-store', redirect: 'error'});
@@ -45,7 +46,7 @@ async function serve(url, navigation) {
     if (!navigation) return new Response('This world file is unavailable.', {status: 503});
     return new Response('<!doctype html><html lang="en"><meta charset="utf-8"><title>World unavailable</title>' +
       '<h1>The world could not open.</h1><p>Reconnect and try again. If a world update is waiting, close the world ' +
-      'in your other tabs and reopen it. Your farm is saved separately.</p><a href="./">Try again</a></html>',
+      'in your other tabs and reopen it. Saved farms are kept separately from the world files.</p><a href="./">Try again</a></html>',
     {status: 503, headers: {'Content-Type': 'text/html; charset=utf-8'}});
   }
 }
@@ -55,7 +56,7 @@ self.addEventListener('fetch', event => {
   const url = new URL(event.request.url);
   if (url.origin !== scope.origin) return;
   const navigation = event.request.mode === 'navigate';
-  const key = navigation && (url.pathname === scope.pathname || url.pathname === new URL(start).pathname)
+  const key = navigation && (url.pathname === scope.pathname || url.pathname === indexPath)
     ? start : url.href;
   if (assets.has(key)) event.respondWith(serve(key, navigation));
 });

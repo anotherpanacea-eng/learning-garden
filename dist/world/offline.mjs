@@ -37,7 +37,7 @@ export function attachOffline() {
     const result = await query(registration?.active, 'status');
     if (read !== reading) return;
     if (busy) status.textContent = 'Checking offline files…';
-    else if (registration?.waiting && result.ready) status.textContent = 'World update ready. Close the world in other tabs and reopen it.';
+    else if (registration?.waiting) status.textContent = 'World update ready. Close the world in other tabs and reopen it.';
     else if (result.ready) status.textContent = failed ? 'This world is ready offline. An update could not finish.' : 'This world is ready offline.';
     else if (registration?.installing && !failed) status.textContent = 'Downloading offline files…';
     else status.textContent = 'Offline play is unavailable. Try again online.';
