@@ -65,7 +65,7 @@ The [spec 610 sketch](specs/610-world-on-an-engine.md) landed through [PR538](ht
 | Order | Increment | Status |
 | --- | --- | --- |
 | 0 | Foundation and walking spec | [Spec 611](specs/611-engine-world-foundation.md) landed through [PR541](https://github.com/anotherpanacea-eng/learning-garden/pull/541) after independent review. |
-| 1 | Walk the farm and meadow at `/world/` on the candidate branch | The build awaits independent implementation review. Release waits for parity and save recovery. |
+| 1 | Walk the farm and meadow at `/world/` on the candidate branch | [PR544](https://github.com/anotherpanacea-eng/learning-garden/pull/544) awaits independent implementation review. Release waits for parity and save recovery. |
 | 2 | One cauldron round | [Spec 612](https://github.com/anotherpanacea-eng/learning-garden/pull/543) awaits independent review. Its build follows the walking shell. |
 | 3–5 | Save and recovery, offline updates, then prototype parity | Follow the cauldron round. Parity starts the ordinary-home-play gate. |
 | 6–7 | A reversible doorway to existing activities, then the first art pass | Doorway needs stable routing and explorer ownership. Art needs an approved asset set. |
