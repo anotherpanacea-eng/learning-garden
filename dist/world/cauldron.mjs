@@ -1,6 +1,6 @@
 import {CauldronRound, ingredients, pickups, recipe} from './cauldron-core.mjs';
 
-const icons = {petal: '🌸', acorn: '🌰', potion: '⚗️'};
+const icons = {petal: '🌸', acorn: '🌰'};
 const names = {petal: 'moonpetal', acorn: 'acorn'};
 const portions = {petal: 'a moonpetal', acorn: 'an acorn'};
 const byId = id => document.getElementById(id);
@@ -80,7 +80,7 @@ export function attachCauldron(scene) {
   const potDrop = byId('pot-drop');
   const mixControls = byId('mix-controls');
   const stirButton = byId('stir');
-  const mute = byId('mute-world');
+  const muteButtons = document.querySelectorAll('[data-mute-world]');
   const hear = byId('hear-request');
   const hearHelp = byId('hear-help');
   const message = byId('round-message');
@@ -152,7 +152,8 @@ export function attachCauldron(scene) {
     nearby = actors.filter(enabled).find(actor => Math.hypot(actor.x - hero.x, actor.y - hero.y) <= reach);
     const label = nearby?.label ?? '';
     if (action.textContent !== label) action.textContent = label;
-    if (action.hidden === Boolean(nearby)) action.hidden = !nearby;
+    const hidden = !nearby;
+    if (action.hidden !== hidden) action.hidden = hidden;
   }
 
   function render() {
@@ -165,6 +166,7 @@ export function attachCauldron(scene) {
       add.disabled = !round.bag[item];
       add.setAttribute('aria-description', `${round.bag[item]} in the bag`);
       const remove = byId(`remove-${item}`);
+      remove.querySelector('[data-items]').textContent = icons[item].repeat(round.pot[item]);
       remove.querySelector('[data-count]').textContent = round.pot[item];
       remove.disabled = !round.pot[item];
       remove.setAttribute('aria-description', `${round.pot[item]} in the pot`);
@@ -198,8 +200,10 @@ export function attachCauldron(scene) {
     scene.stopWalking();
     if (actor.item) {
       if (!round.pick(actor.id)) return;
+      const actionHadFocus = document.activeElement === action;
       render();
       setNearby(scene.hero);
+      if (actionHadFocus && action.hidden) byId('farm').focus({preventScroll: true});
       describe(worldMessage, `Picked ${portions[actor.item]}.`, icons[actor.item]);
       playSound(480);
     } else {
@@ -278,9 +282,18 @@ export function attachCauldron(scene) {
     if (!result) return;
     const [picture, text] = reaction(result);
     render();
-    describe(message, text, picture);
-    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      message.querySelector('[data-picture]').animate([{transform: 'translateY(9px)'}, {transform: 'translateY(0)'}], 210);
+    const showReaction = () => {
+      describe(message, text, picture);
+      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        message.querySelector('[data-picture]').animate([{transform: 'translateY(9px)'}, {transform: 'translateY(0)'}], 210);
+      }
+    };
+    const announcement = message.querySelector('[data-message]');
+    if (announcement.textContent === text) {
+      describe(message, '');
+      requestAnimationFrame(() => { if (panel.open && !announcement.textContent) showReaction(); });
+    } else {
+      showReaction();
     }
     playSound(result.ok ? 590 : 230);
     if (result.ok) byId('close-cauldron').focus();
@@ -305,18 +318,23 @@ export function attachCauldron(scene) {
   panel.addEventListener('cancel', closeMixing);
   request.addEventListener('close', stopHearing);
   action.addEventListener('click', () => activate(nearby));
-  mute.addEventListener('click', () => {
-    muted = !muted;
-    mute.setAttribute('aria-pressed', muted);
-    mute.querySelector('span').textContent = muted ? '🔇' : '🔊';
-    if (muted) stopHearing();
-  });
+  for (const button of muteButtons) {
+    button.addEventListener('click', () => {
+      muted = !muted;
+      for (const control of muteButtons) {
+        control.setAttribute('aria-pressed', muted);
+        control.querySelector('span').textContent = muted ? '🔇' : '🔊';
+      }
+      if (muted) stopHearing();
+    });
+  }
   hear.addEventListener('click', () => speak('Can you mend my barn? I need two moonpetals, one acorn, and half a jug of water.'));
   hearHelp.addEventListener('click', () => speak('One of these two equal sections is half a jug. Fill to the middle mark and pour.'));
   byId('cauldron-help').addEventListener('toggle', event => { if (!event.currentTarget.open) stopHearing(); });
   window.speechSynthesis?.addEventListener('voiceschanged', updateHearControls);
-  mute.hidden = false;
-  for (const id of ['request-jug', 'recipe-jug', 'help-jug']) showWater(byId(id), 1);
+  byId('mute-world').hidden = false;
+  for (const id of ['request-jug', 'recipe-jug']) showWater(byId(id), recipe.water);
+  showWater(byId('help-jug'), 1);
   render();
 
   return {
