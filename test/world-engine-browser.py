@@ -220,7 +220,7 @@ def walk_landscape(page, context, origin, server):
 
 
 def walk_small_portrait(browser, origin):
-    page = browser.new_page(viewport={'width': 390, 'height': 650}, has_touch=True, reduced_motion='reduce')
+    page = browser.new_page(viewport={'width': 390, 'height': 650}, service_workers='block', has_touch=True, reduced_motion='reduce')
     page.set_default_timeout(6000)
     url = origin + '/world/'
     page.route('**/maps/farm-tiles.png', lambda route: route.abort())
@@ -253,7 +253,7 @@ def main():
         options = {'executable_path': chrome} if chrome else {'channel': 'chromium'}
         try:
             with pw.chromium.launch(args=['--enable-unsafe-swiftshader'], **options) as browser:
-                context = browser.new_context(viewport={'width': 1024, 'height': 768}, has_touch=True)
+                context = browser.new_context(viewport={'width': 1024, 'height': 768}, service_workers='block', has_touch=True)
                 page = context.new_page()
                 page.set_default_timeout(7000)
                 walk_landscape(page, context, origin, server)

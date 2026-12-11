@@ -1,5 +1,6 @@
 import {applyRound, emptyProgress, loadRound, makeCopy, previewCopy, previewLegacy, readableFarm} from './farm-data.mjs';
 import {openFarmStore} from './farm-store.mjs';
+import {attachOffline} from './offline.mjs';
 
 const byId = id => document.getElementById(id);
 const symbols = ['🌻', '🐝', '🐌', '🐸', '🌙', '🦉', '🌿', '🍄', '🍓', '🥕', '🦋', '🐇'];
@@ -44,6 +45,7 @@ function progressPreview(progress) {
 }
 
 export function attachFarmPanel(round, refreshRound, resetWalk) {
+  const offline = attachOffline();
   const picker = byId('farm-picker');
   const panel = byId('grown-up-panel');
   const message = byId('farm-message');
@@ -222,6 +224,7 @@ export function attachFarmPanel(round, refreshRound, resetWalk) {
     resetWalk(false);
     byId('recover-town').hidden = earlierTown() === null;
     panel.showModal();
+    void offline.refresh();
     status();
     if (owner) void checkPersistence();
   });
