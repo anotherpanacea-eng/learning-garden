@@ -1,6 +1,7 @@
 import {BUSINESSES, COLOURS, INGREDIENTS, SCHOOLS, SITES} from './core.mjs';
 import {CauldronRound, availablePickups, ingredients, nextRequest} from './cauldron-core.mjs';
 import {attachFarmPanel} from './farm-panel.mjs';
+import {attachLibraryDoor} from './library-door.mjs';
 
 const byId = id => document.getElementById(id);
 const names = {barn: 'barn', shopA: 'first shop', cottage: 'cottage', shopB: 'second shop', boat: 'boat'};
@@ -113,6 +114,7 @@ export function attachCauldron(scene) {
     {id: 'cauldron', x: 360, y: 408, icon: '🥣', label: 'Open the cauldron'},
     {id: 'ferry-island', ...markers.MainlandFerry, crossing: markers.IslandArrival, icon: '⛵', label: 'Sail to the island', arrival: 'You reached the island.'},
     {id: 'ferry-mainland', ...markers.IslandFerry, crossing: markers.MainlandArrival, icon: '⛵', label: 'Sail to the mainland', arrival: 'You reached the mainland.'},
+    {id: 'library', ...markers.LibraryDoor, icon: '📚', label: 'Open the Library'},
     {id: 'coven', ...markers.Coven, icon: '🧙', label: 'Talk to the coven'},
     {id: 'egg', ...markers.Egg, icon: '🥚', label: 'Look at the egg'},
     ...SITES.map(site => ({id: site.id, site, ...positions[site.id], icon: site.who,
@@ -121,8 +123,8 @@ export function attachCauldron(scene) {
   const markerStyle = {fontFamily: 'system-ui', fontSize: '30px'};
   const buildMarker = actor => scene.add.text(actor.x, actor.y, actor.icon, markerStyle).setOrigin(.5, 1).setDepth(1);
   const itemActors = new Map();
-  for (const [label, point] of [['Woods', markers.Woods], ['Willowbank', markers.TownSquare]]) {
-    scene.add.text(point.x, point.y - 20, label, {color: '#362e36', backgroundColor: '#fbefd9',
+  for (const [label, point] of [['Woods', markers.Woods], ['Willowbank', markers.TownSquare], ['Library', markers.LibraryDoor]]) {
+    scene.add.text(point.x, point.y - (point === markers.LibraryDoor ? 34 : 20), label, {color: '#362e36', backgroundColor: '#fbefd9',
       padding: {x: 7, y: 4}, fontSize: '16px'}).setOrigin(.5, 1);
   }
   for (const actor of actors) {
@@ -339,10 +341,12 @@ export function attachCauldron(scene) {
   }
 
   function activate(actor) {
-    if (!actor || !actor.marker.visible || request.open || panel.open) return;
+    if (!actor || !actor.marker.visible || request.open || panel.open || library.open || farms.modalOpen()) return;
     const hadFocus = document.activeElement === action;
     scene.stopWalking();
-    if (actor.crossing) {
+    if (actor.id === 'library') {
+      library.show();
+    } else if (actor.crossing) {
       if (!scene.travelTo(actor.crossing)) return;
       render();
       setNearby(scene.hero);
@@ -603,10 +607,12 @@ export function attachCauldron(scene) {
     else scene.travelTo(scene.farm.spawn);
   });
 
+  const library = attachLibraryDoor(farms, () => scene.stopWalking());
+
   return {
     setNearby,
     cancelDrag,
-    modalOpen: () => request.open || panel.open || farms.modalOpen(),
+    modalOpen: () => request.open || panel.open || library.open || farms.modalOpen(),
     target(point, hero) {
       const matches = actor => actor.marker.visible && Math.abs(point.x - actor.x) < 23 &&
         point.y > actor.y - 36 && point.y < actor.y + 17;

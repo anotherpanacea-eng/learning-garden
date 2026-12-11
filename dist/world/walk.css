@@ -115,6 +115,9 @@ dialog {
   overscroll-behavior: contain;
 }
 dialog::backdrop { background: #30293499; }
+#library-address { display: block; width: 100%; min-height: 44px; margin-block: 4px 8px; font: inherit; }
+#library-safari-address { margin-bottom: 12px; }
+#library-door-status:empty { margin: 0; }
 .dialog-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
 dialog h1 { margin: 0; font-family: Georgia, serif; font-size: clamp(1.4rem, 4vw, 2rem); }
 dialog h2 { font-size: .9rem; margin: 0 0 6px; }

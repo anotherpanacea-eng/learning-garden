@@ -283,9 +283,11 @@ export function attachFarmPanel(round, refreshRound, resetWalk) {
       status();
     }
   });
-  byId('save-farm-copy').addEventListener('click', () => {
+  function downloadCopy() {
     download('learning-garden-farm.json', makeCopy(applyRound(owner?.progress ?? emptyProgress(), round)));
-  });
+  }
+
+  byId('save-farm-copy').addEventListener('click', downloadCopy);
   recoveryDownload.addEventListener('click', () => {
     const original = staged?.recovery ?? owner?.recovery;
     if (original !== undefined) download('learning-garden-recovery-original.json', original);
@@ -300,5 +302,14 @@ export function attachFarmPanel(round, refreshRound, resetWalk) {
   return {
     changed() { if (owner) queueSave({progress: applyRound(owner.progress, round)}); },
     modalOpen() { return panel.open || picker.open; },
+    finishWrites() { return writes; },
+    downloadCopy,
+    visitNeedsCopy() {
+      if (trouble) return true;
+      if (owner) return false;
+      return Boolean(round.picked.size || round.potion || round.school || round.broom || round.egg ||
+        round.job !== 'barn' || Object.keys(round.places).length ||
+        Object.values(round.bag).some(count => count > 0) || Object.values(round.pot).some(count => count > 0));
+    },
   };
 }

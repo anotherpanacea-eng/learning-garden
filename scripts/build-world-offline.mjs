@@ -9,7 +9,7 @@ const placeholder = '/* Insert the generated generation here. */ null';
 
 export const runtimePaths = Object.freeze([
   'cauldron-core.mjs', 'cauldron.mjs', 'core.mjs', 'farm-data.mjs', 'farm-panel.mjs', 'farm-store.mjs',
-  'index.html', 'maps/farm-tiles.png', 'maps/farm.json', 'offline.mjs', 'vendor/phaser.esm.min.js',
+  'index.html', 'library-door.mjs', 'maps/farm-tiles.png', 'maps/farm.json', 'offline.mjs', 'vendor/phaser.esm.min.js',
   'walk-core.mjs', 'walk.css', 'walk.mjs',
 ]);
 
