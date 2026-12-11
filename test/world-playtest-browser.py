@@ -87,6 +87,14 @@ class Tape:
         (self.folder / 'report.md').write_text('\n'.join(lines) + '\n', encoding='utf-8')
 
 
+def explore(page):
+    # A first visit opens straight into the world; the picker appears only with saved farms.
+    page.wait_for_function('() => document.body.dataset.visit')
+    if page.evaluate('() => document.body.dataset.visit') == 'picking':
+        page.get_by_role('button', name='Just explore', exact=True).tap()
+    page.wait_for_function("() => document.body.dataset.visit === 'playing'")
+
+
 def feel(tape, cdp, name, direction, reach=21):
     page = tape.page
     page.evaluate(MOTION_WATCH)
@@ -121,7 +129,7 @@ def controls(tape, origin):
     tape.metrics['visible words at open'] = len(text.split())
     tape.require(len(text.split()) <= 12, 'words', f'The opening shows {len(text.split())} words.')
     tape.require(not page.locator('select').count(), 'select', 'The opening contains a select menu.')
-    tap(page, 'Just explore')
+    explore(page)
     cdp = page.context.new_cdp_session(page)
     first_move = feel(tape, cdp, 'right', (1, 0))
     moved_in = first_move - started if first_move is not None else None

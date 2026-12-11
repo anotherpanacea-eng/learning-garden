@@ -10,6 +10,24 @@ const walkMessage = document.querySelector('#walk-message');
 const arrowKeys = new Set(['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight']);
 const WALK_SPEED = 245;
 const THUMB_REACH = 23;
+// The canvas draws at the screen's own pixel density so shapes and labels stay
+// sharp on Retina screens; the camera zoom keeps world sizes in CSS pixels.
+// A software renderer (no graphics chip) can't fill that many pixels, so it
+// stays at one canvas pixel per CSS pixel.
+const softwareRenderer = (() => {
+  try {
+    const gl = document.createElement('canvas').getContext('webgl');
+    const info = gl?.getExtension('WEBGL_debug_renderer_info');
+    const name = info ? gl.getParameter(info.UNMASKED_RENDERER_WEBGL) : '';
+    gl?.getExtension('WEBGL_lose_context')?.loseContext();
+    return !gl || /swiftshader|llvmpipe|software/i.test(name);
+  } catch {
+    return true;
+  }
+})();
+const density = () => softwareRenderer ? 1 : Math.min(2, Math.max(1, window.devicePixelRatio || 1));
+// Large screens show the world a little closer, so the hero isn't tiny.
+const closeness = (width, height) => Math.min(1.4, Math.max(1, Math.min(width, height) / 560));
 
 function failToLoad() {
   document.querySelector('#load-message').textContent = 'The path didn’t open.';
@@ -47,11 +65,16 @@ class FarmScene extends Phaser.Scene {
       farmTiles.createLayer('Ground', tileset);
       farmTiles.createLayer('Obstacles', tileset);
       this.target = this.add.graphics();
-      this.hero = drawHero(this, this.farm.spawn.x, this.farm.spawn.y);
+      // The guide arrow, drawn once pointing down; drawPointer moves and turns it.
+      const tip = [{x: -13, y: -13}, {x: 13, y: -13}, {x: 0, y: 13}];
+      this.pointer = this.add.graphics().setDepth(3).setVisible(false)
+        .fillStyle(0xffd360).lineStyle(4, 0x504229).strokePoints(tip, true).fillPoints(tip, true);
+      this.hero = drawHero(this, this.farm.spawn.x, this.farm.spawn.y).setDepth(.5);
       const camera = this.cameras.main;
       camera.setBackgroundColor('#94b873');
       camera.setBounds(0, 0, farmTiles.widthInPixels, farmTiles.heightInPixels);
       camera.startFollow(this.hero, true);
+      this.fitCamera();
       this.route = [];
       this.keysHeld = new Set();
       this.stick = {x: 0, y: 0};
@@ -91,11 +114,41 @@ class FarmScene extends Phaser.Scene {
     else window.addEventListener('orientationchange', reset);
     let {width, height} = this.scale.gameSize;
     this.scale.on(Phaser.Scale.Events.RESIZE, size => {
+      this.fitCamera();
       if (width === size.width && height === size.height) return;
       width = size.width;
       height = size.height;
       reset();
     });
+  }
+
+  fitCamera() {
+    const ratio = density();
+    const {width, height} = this.scale.gameSize;
+    this.cameras.main.setZoom(ratio * closeness(width / ratio, height / ratio));
+  }
+
+  drawPointer(point, time) {
+    const arrow = this.pointer;
+    // Hide the arrow once the hero is beside the place, where the action button takes over.
+    if (!point || this.cauldron.modalOpen() || Math.hypot(point.x - this.hero.x, point.y - this.hero.y) < 70) {
+      arrow.setVisible(false);
+      return;
+    }
+    arrow.setVisible(true);
+    const view = this.cameras.main.worldView;
+    const inset = 34;
+    if (point.x > view.x + inset && point.x < view.right - inset && point.y - 60 > view.y + 70 && point.y < view.bottom - inset) {
+      // A bouncing arrow above the next place to go.
+      arrow.setPosition(point.x, point.y - 52 - Math.abs(Math.sin(time / 260)) * 9).setRotation(0);
+      return;
+    }
+    // Off screen: an arrow on the edge of the view, pointing the way.
+    const cx = view.centerX, cy = view.centerY;
+    const angle = Math.atan2(point.y - cy, point.x - cx);
+    const halfW = view.width / 2 - inset, halfH = view.height / 2 - inset - 40;
+    const reach = Math.min(Math.abs(halfW / Math.cos(angle)), Math.abs(halfH / Math.sin(angle)));
+    arrow.setPosition(cx + Math.cos(angle) * reach, cy + Math.sin(angle) * reach).setRotation(angle - Math.PI / 2);
   }
 
   press(e, element) {
@@ -209,9 +262,10 @@ class FarmScene extends Phaser.Scene {
     this.hero.setPosition(next.x, next.y);
   }
 
-  update(_time, elapsed) {
+  update(time, elapsed) {
     if (!this.cauldron) return;
     this.cauldron.setNearby(this.hero);
+    this.drawPointer(this.cauldron.guideTarget(this.hero), time);
     let budget = WALK_SPEED * Math.min(elapsed, 90) / 1000;
     const x = Number(this.keysHeld.has('ArrowRight')) - Number(this.keysHeld.has('ArrowLeft'));
     const y = Number(this.keysHeld.has('ArrowDown')) - Number(this.keysHeld.has('ArrowUp'));
@@ -240,15 +294,26 @@ class FarmScene extends Phaser.Scene {
 
   snapshot() {
     const camera = this.cameras.main;
+    const view = camera.worldView;
     return {hero: {x: this.hero.x, y: this.hero.y}, routeSteps: this.route.length,
-      camera: {x: camera.scrollX, y: camera.scrollY, width: camera.width, height: camera.height},
+      camera: {x: view.x, y: view.y, width: view.width, height: view.height, zoom: camera.zoom},
       renderer: this.game.renderer.type};
   }
 }
 
 const scene = new FarmScene();
-new Phaser.Game({type: Phaser.AUTO, parent: gameHost, scene,
+const startRatio = density();
+const game = new Phaser.Game({type: Phaser.AUTO, parent: gameHost, scene,
   input: {mouse: false, touch: false, keyboard: false, gamepad: false}, audio: {noAudio: true},
-  scale: {mode: Phaser.Scale.RESIZE, width: gameHost.clientWidth, height: gameHost.clientHeight}});
+  scale: {mode: Phaser.Scale.NONE, width: Math.max(1, gameHost.clientWidth) * startRatio,
+    height: Math.max(1, gameHost.clientHeight) * startRatio, zoom: 1 / startRatio}});
+// Follow the host's CSS size at device pixel density.
+new ResizeObserver(() => {
+  const ratio = density();
+  const width = Math.max(1, Math.round(gameHost.clientWidth * ratio));
+  const height = Math.max(1, Math.round(gameHost.clientHeight * ratio));
+  if (game.scale.zoom !== 1 / ratio) game.scale.setZoom(1 / ratio);
+  if (width !== game.scale.width || height !== game.scale.height) game.scale.resize(width, height);
+}).observe(gameHost);
 // Browser checks read the position and route without driving the game through internals.
 window.__worldWalk = () => gameHost.dataset.ready ? scene.snapshot() : null;

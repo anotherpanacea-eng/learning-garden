@@ -56,7 +56,7 @@ def play_round(browser, server, origin):
     page.on('request', lambda request: requests.append(request.url))
     page.reload()
     walking['start_visit'](page)
-    assert len(page.locator('body').inner_text().split()) <= 12
+    assert len(page.locator('body').inner_text().split()) - len(page.locator('#guide').inner_text().split()) <= 12
     began = time.monotonic()
     reach(page, 264, 408, 'Talk to the neighbour')
     request = page.get_by_role('dialog', name='Can you mend my barn?')
@@ -121,8 +121,9 @@ def play_round(browser, server, origin):
     walking['wait_for_position'](page, 264, 408)
     camera = walking['state'](page)['camera']
     canvas = page.locator('canvas').bounding_box()
-    barn_view = {'x': canvas['x'] + 230 - camera['x'], 'y': canvas['y'] + 315 - camera['y'],
-                 'width': 68, 'height': 60}
+    scale = canvas['width'] / camera['width']
+    barn_view = {'x': canvas['x'] + (230 - camera['x']) * scale, 'y': canvas['y'] + (315 - camera['y']) * scale,
+                 'width': 68 * scale, 'height': 60 * scale}
     broken_barn = page.screenshot(clip=barn_view)
     neighbour.tap()
     tap(page, 'Offer potion')

@@ -10,13 +10,20 @@
 <body>
   <header>
     <div id="visit-line"><p id="visit-status" role="status">This visit isn’t saved.</p><p id="farm-hero-name"></p></div>
-    <button id="open-farm-panel" type="button" aria-label="Open grown-up panel"><span aria-hidden="true">⚙️</span></button>
-    <button id="broom-mode" type="button" aria-label="Fly on the broom" aria-pressed="false" hidden>🧹</button>
-    <details>
-      <summary>Help</summary>
-      <p>Drag the thumbstick, tap the path, or use the arrow keys.</p>
-    </details>
+    <div id="header-buttons">
+      <button id="broom-mode" type="button" aria-label="Fly on the broom" aria-pressed="false" hidden>🧹</button>
+      <button id="mute-world" data-mute-world type="button" aria-label="Mute world sounds" aria-pressed="false" hidden><span aria-hidden="true">🔊</span></button>
+      <button id="open-farm-panel" type="button" aria-label="Open grown-up panel"><span aria-hidden="true">⚙️</span></button>
+      <details>
+        <summary>Help</summary>
+        <p>Move with the thumbstick on the left, tap the path, or use the arrow keys. When something is close, press the big button on the right. The line at the top says what to do next.</p>
+      </details>
+    </div>
   </header>
+  <div id="guide" hidden>
+    <button id="hear-guide" type="button" aria-label="Hear the next step" hidden><span aria-hidden="true">🗣️</span></button>
+    <p id="guide-line" role="status"></p>
+  </div>
   <main id="farm" tabindex="-1" aria-label="Farmhouse, woods, Willowbank, shore and island">
     <div id="game"></div>
     <div id="load-panel">
@@ -36,11 +43,10 @@
         <span role="img" aria-label="0 shells" hidden>🐚 <span id="bag-shell">0</span></span>
         <span id="potion-bag" role="img" aria-label="Mending potion" hidden>⚗️</span>
       </div>
-      <button id="farm-action" type="button" hidden></button>
       <p id="walk-message" role="status"></p>
       <p id="round-world-message" class="reaction" role="status"><span data-picture aria-hidden="true"></span><span data-message></span></p>
     </div>
-    <button id="mute-world" data-mute-world type="button" aria-label="Mute world sounds" aria-pressed="false" hidden><span aria-hidden="true">🔊</span></button>
+    <button id="farm-action" type="button" hidden></button>
   </footer>
   <dialog id="farm-picker" aria-labelledby="farm-picker-title">
     <h1 id="farm-picker-title">Choose a farm</h1>

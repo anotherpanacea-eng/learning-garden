@@ -1,5 +1,5 @@
 import {BUSINESSES, COLOURS, INGREDIENTS, SCHOOLS, SITES} from './core.mjs';
-import {CauldronRound, availablePickups, ingredients, nextRequest} from './cauldron-core.mjs';
+import {CauldronRound, availablePickups, ingredients, nextRequest, nextStep} from './cauldron-core.mjs';
 import {attachFarmPanel} from './farm-panel.mjs';
 import {attachLibraryDoor} from './library-door.mjs';
 
@@ -81,6 +81,33 @@ function reaction(result) {
   }
 }
 
+function countedNames(needs) {
+  const parts = needs.map(({item, count}) => `${count} ${count === 1 ? INGREDIENTS[item].name : INGREDIENTS[item].many}`);
+  return parts.length > 1 ? `${parts.slice(0, -1).join(', ')} and ${parts.at(-1)}` : parts[0];
+}
+
+// What the guide line says for each step code from nextStep. `spoken` drops
+// the pictures so the read-aloud voice doesn't name emoji.
+function stepWords(step, spoken) {
+  const site = siteById[step.site];
+  const place = site && names[site.id];
+  const who = site && !spoken ? ` ${site.who}` : '';
+  switch (step.code) {
+    case 'first-visit': return `Dragons knocked the barn down! Go and talk to the neighbour${who}.`;
+    case 'visit': return `Someone at the ${place} needs help. Go and talk to them${who}.`;
+    case 'gather': {
+      const list = spoken ? countedNames(step.missing)
+        : step.missing.map(({item, count}) => INGREDIENTS[item].icon.repeat(count)).join(' ');
+      return `Find ${list} for the ${place} potion.`;
+    }
+    case 'mix': return `You have everything! Mix the potion at the cauldron${spoken ? '' : ' 🥣'}.`;
+    case 'deliver': return `Take the mending potion to the ${place}.`;
+    case 'coven': return `Every place is mended! Find the coven${spoken ? '' : ' 🧙'} in town.`;
+    case 'egg': return `Fly your broom over the water to the island. Something is waiting.`;
+    default: return 'The town is mended. Explore, and repaint anything you like.';
+  }
+}
+
 function paintSite(actor, stage) {
   const drawing = actor.building;
   drawing.clear();
@@ -120,12 +147,14 @@ export function attachCauldron(scene) {
     ...SITES.map(site => ({id: site.id, site, ...positions[site.id], icon: site.who,
       label: site.id === 'barn' ? 'Talk to the neighbour' : `Visit the ${names[site.id]}`})),
   ];
-  const markerStyle = {fontFamily: 'system-ui', fontSize: '30px'};
+  // Text draws at a higher resolution so it stays sharp under the camera zoom.
+  const textResolution = Math.min(4, Math.ceil((window.devicePixelRatio || 1) * 1.4));
+  const markerStyle = {fontFamily: 'system-ui', fontSize: '30px', resolution: textResolution};
   const buildMarker = actor => scene.add.text(actor.x, actor.y, actor.icon, markerStyle).setOrigin(.5, 1).setDepth(1);
   const itemActors = new Map();
   for (const [label, point] of [['Woods', markers.Woods], ['Willowbank', markers.TownSquare], ['Library', markers.LibraryDoor]]) {
     scene.add.text(point.x, point.y - (point === markers.LibraryDoor ? 34 : 20), label, {color: '#362e36', backgroundColor: '#fbefd9',
-      padding: {x: 7, y: 4}, fontSize: '16px'}).setOrigin(.5, 1);
+      padding: {x: 7, y: 4}, fontSize: '16px', resolution: textResolution}).setOrigin(.5, 1);
   }
   for (const actor of actors) {
     actor.marker = buildMarker(actor);
@@ -145,6 +174,11 @@ export function attachCauldron(scene) {
   const broom = byId('broom-mode');
   const message = byId('round-message');
   const worldMessage = byId('round-world-message');
+  const guide = byId('guide');
+  const guideLine = byId('guide-line');
+  const hearGuide = byId('hear-guide');
+  const seen = new Set();
+  let step = nextStep(round, seen);
   const suppressedClicks = new Set();
   const controls = new Map();
   let nearby, drag, sound, hearing, requestId, decision, markedJob;
@@ -338,6 +372,28 @@ export function attachCauldron(scene) {
     broom.setAttribute('aria-pressed', String(Boolean(scene.flying)));
     renderRequest();
     renderRecipe();
+    renderGuide();
+  }
+
+  function renderGuide() {
+    step = nextStep(round, seen);
+    const text = stepWords(step, false);
+    if (guideLine.textContent !== text) guideLine.textContent = text;
+    guide.hidden = false;
+    hearGuide.hidden = !localVoice();
+  }
+
+  function guideTarget(hero) {
+    if (!step.target) return null;
+    const fixed = actors.find(actor => actor.id === step.target);
+    if (fixed) return fixed.marker.visible ? fixed : null;
+    let best = null, distance = Infinity;
+    for (const actor of itemActors.values()) {
+      if (actor.item !== step.target) continue;
+      const away = Math.hypot(actor.x - hero.x, actor.y - hero.y);
+      if (away < distance) { best = actor; distance = away; }
+    }
+    return best;
   }
 
   function activate(actor) {
@@ -373,6 +429,7 @@ export function attachCauldron(scene) {
     } else {
       if (actor.site) {
         requestId = actor.id;
+        seen.add(actor.id);
         decision = null;
         byId('paint-panel').hidden = true;
         describe(byId('barn-result'), '');
@@ -595,8 +652,9 @@ export function attachCauldron(scene) {
     speak(`${site.ask} I need ${items.join(', ')} and ${waterName(...site.recipe.water).toLowerCase()} of water.`);
   });
   hearHelp.addEventListener('click', () => speak(byId('help-jug-explanation').textContent));
+  hearGuide.addEventListener('click', () => speak(stepWords(step, true)));
   byId('cauldron-help').addEventListener('toggle', event => { if (!event.currentTarget.open) stopHearing(); });
-  window.speechSynthesis?.addEventListener('voiceschanged', () => { renderRequest(); hearHelp.hidden = !localVoice(); });
+  window.speechSynthesis?.addEventListener('voiceschanged', () => { renderRequest(); renderGuide(); hearHelp.hidden = !localVoice(); });
   byId('mute-world').hidden = false;
   render();
   const farms = attachFarmPanel(round, () => {
@@ -612,6 +670,7 @@ export function attachCauldron(scene) {
   return {
     setNearby,
     cancelDrag,
+    guideTarget,
     modalOpen: () => request.open || panel.open || library.open || farms.modalOpen(),
     target(point, hero) {
       const matches = actor => actor.marker.visible && Math.abs(point.x - actor.x) < 23 &&

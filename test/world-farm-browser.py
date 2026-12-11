@@ -21,6 +21,14 @@ AFTER_RESET = "{\"version\":1,\"activeId\":\"explorer-1\",\"explorers\":[{\"id\"
 WORLD_SAVE = walking['WORLD_SAVE']
 
 
+def explore(page):
+    # A first visit opens straight into the world; the picker appears only with saved farms.
+    page.wait_for_function('() => document.body.dataset.visit')
+    if page.evaluate('() => document.body.dataset.visit') == 'picking':
+        page.get_by_role('button', name='Just explore', exact=True).tap()
+    page.wait_for_function("() => document.body.dataset.visit === 'playing'")
+
+
 def begin(page, origin):
     page.goto(origin + '/world/')
     page.wait_for_function('() => window.__worldWalk?.()')
@@ -75,10 +83,10 @@ def save_repair_and_race(browser, origin):
     context = context_for(browser, 'return false;')
     page = context.new_page()
     page.set_default_timeout(12000)
-    begin(page, origin)
-    assert len(page.locator('#farm-picker').inner_text().split()) <= 12
     began = time.monotonic()
-    tap(page, 'Just explore')
+    begin(page, origin)
+    explore(page)
+    # With no saved farm, the first visit skips the picker.
     expect(page.locator('#farm-picker')).to_be_hidden()
     assert time.monotonic() - began < 5
     panel(page)
@@ -128,8 +136,11 @@ def save_repair_and_race(browser, origin):
     other = context.new_page()
     begin(other, origin)
     pick_farm(other, 'Sunflower')
+    # A background tab stops drawing frames, so bring the first tab back before walking it.
+    page.bring_to_front()
     reach(page, 648, 408, 'Pick a moonpetal')
     expect(page.locator('#visit-status')).to_have_text('Farm saved.')
+    other.bring_to_front()
     reach(other, 744, 312, 'Pick an acorn')
     expect(other.locator('#visit-status')).to_have_text('This visit isn’t saved.')
     expect(other.locator('#bag-acorn')).to_have_text('1')
@@ -143,9 +154,10 @@ def save_repair_and_race(browser, origin):
     expect(other.locator('#bag-acorn')).to_have_text('1')
     expect(other.locator('#visit-status')).to_have_text('This visit isn’t saved.')
 
+    page.bring_to_front()
     panel(page)
     tap(page, 'Choose a farm')
-    tap(page, 'Just explore')
+    explore(page)
     panel(page)
     create(page, 'Bee')
     expect(page.locator('#farm-hero-name')).to_have_text('')
@@ -178,7 +190,7 @@ def recover_and_copy(browser, origin):
     page.evaluate('([old,raw,key]) => {localStorage.setItem(old,raw);localStorage.setItem(key,JSON.stringify({synthetic:true}));}', [WORLD_SAVE, LEGACY, LEARNER])
     page.evaluate('([key,raw]) => localStorage.setItem(key,raw)', [REGISTRY, BEFORE_RESET])
     original = page.evaluate('() => Object.entries(localStorage).sort()')
-    tap(page, 'Just explore')
+    explore(page)
     panel(page)
     tap(page, 'Recover an earlier town')
     expect(page.locator('#farm-preview')).to_contain_text('2 repaired places')
@@ -198,7 +210,7 @@ def recover_and_copy(browser, origin):
 
     other = context.new_page()
     begin(other, origin)
-    tap(other, 'Just explore')
+    explore(other)
     panel(other)
     for contender in (page, other):
         contender.locator('#farm-file').set_input_files({'name': 'farm.json', 'mimeType': 'application/json', 'buffer': exported})
@@ -234,7 +246,7 @@ def unavailable(browser, origin):
     page = browser.new_page(service_workers='block', has_touch=True, viewport={'width': 820, 'height': 1180})
     page.add_init_script('Object.defineProperty(window,"indexedDB",{get(){throw Error("Storage unavailable")}})')
     begin(page, origin)
-    tap(page, 'Just explore')
+    explore(page)
     panel(page)
     tap(page, 'Keep this farm')
     tap(page, 'Choose Sunflower')
@@ -250,7 +262,7 @@ def persistence_granted(browser, origin):
     context = context_for(browser, 'return true;')
     page = context.new_page()
     begin(page, origin)
-    tap(page, 'Just explore')
+    explore(page)
     panel(page)
     create(page, 'Sunflower')
     page.wait_for_function('() => navigator.storage.persisted()')
