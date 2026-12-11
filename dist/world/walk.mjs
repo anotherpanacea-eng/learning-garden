@@ -1,4 +1,5 @@
 import Phaser from './vendor/phaser.esm.min.js';
+import {attachCauldron} from './cauldron.mjs';
 import {farmFromTiled, routeTo, walkBy} from './walk-core.mjs';
 
 const gameHost = document.querySelector('#game');
@@ -55,6 +56,7 @@ class FarmScene extends Phaser.Scene {
       this.keysHeld = new Set();
       this.stick = {x: 0, y: 0};
       this.gesture = null;
+      this.cauldron = attachCauldron(this);
       this.bindWalking();
       loadPanel.hidden = true;
       gameHost.dataset.ready = 'true';
@@ -73,7 +75,7 @@ class FarmScene extends Phaser.Scene {
       element.addEventListener('lostpointercapture', e => this.release(e, false));
     }
     window.addEventListener('keydown', e => {
-      if (!arrowKeys.has(e.key) || e.altKey || e.ctrlKey || e.metaKey) return;
+      if (!arrowKeys.has(e.key) || e.altKey || e.ctrlKey || e.metaKey || this.cauldron.modalOpen()) return;
       e.preventDefault();
       if (e.repeat && !this.keysHeld.has(e.key)) return;
       this.route = [];
@@ -143,9 +145,12 @@ class FarmScene extends Phaser.Scene {
     const {width, height} = this.scale.gameSize;
     const point = this.cameras.main.getWorldPoint((e.clientX - rect.left) * width / rect.width,
       (e.clientY - rect.top) * height / rect.height);
-    const route = routeTo(this.farm, this.hero, point);
+    if (this.keysHeld.size) return;
+    const destination = this.cauldron.target(point, this.hero);
+    if (!destination) return;
+    const route = routeTo(this.farm, this.hero, destination);
     this.route = route ?? [];
-    this.showTarget(route?.at(-1) ?? point, route !== null);
+    this.showTarget(route?.at(-1) ?? destination, route !== null);
   }
 
   resetStick() {
@@ -154,6 +159,7 @@ class FarmScene extends Phaser.Scene {
   }
 
   stopWalking() {
+    this.cauldron?.cancelDrag();
     this.keysHeld.clear();
     this.route = [];
     const gesture = this.gesture;
@@ -185,7 +191,8 @@ class FarmScene extends Phaser.Scene {
   }
 
   update(_time, elapsed) {
-    if (!this.hero) return;
+    if (!this.cauldron) return;
+    this.cauldron.setNearby(this.hero);
     let budget = WALK_SPEED * Math.min(elapsed, 90) / 1000;
     const x = Number(this.keysHeld.has('ArrowRight')) - Number(this.keysHeld.has('ArrowLeft'));
     const y = Number(this.keysHeld.has('ArrowDown')) - Number(this.keysHeld.has('ArrowUp'));

@@ -1,0 +1,182 @@
+"""Play one first cauldron round with browser input, including interrupted gestures."""
+import os
+from pathlib import Path
+import runpy
+import time
+from urllib.parse import urlsplit
+
+from playwright.sync_api import TimeoutError, expect, sync_playwright
+
+walking = runpy.run_path(str(Path(__file__).with_name('world-engine-browser.py')))
+tap_world = walking['tap_world']
+touch = walking['touch']
+
+
+def reach(page, x, y, label):
+    tap_world(page, x, y)
+    action = page.get_by_role('button', name=label, exact=True)
+    if page.locator('dialog[open]').count():
+        return
+    try:
+        action.tap()
+    except TimeoutError as error:
+        raise AssertionError((x, y, label, walking['state'](page), page.locator('#farm-action').text_content())) from error
+
+
+def centre(locator):
+    box = locator.bounding_box()
+    return box['x'] + box['width'] / 2, box['y'] + box['height'] / 2
+
+
+def ingredient_drag(cdp, source, pot, cancel=False):
+    x, y = centre(source)
+    end_x, end_y = centre(pot)
+    touch(cdp, 'touchStart', (0, x, y))
+    touch(cdp, 'touchMove', (0, end_x, end_y))
+    touch(cdp, 'touchCancel' if cancel else 'touchEnd')
+
+
+def tap(page, label):
+    page.get_by_role('button', name=label, exact=True).tap()
+
+
+def play_round(browser, server, origin):
+    context = browser.new_context(viewport={'width': 1024, 'height': 768}, has_touch=True, device_scale_factor=2)
+    page = context.new_page()
+    page.set_default_timeout(9000)
+    world_key = walking['WORLD_SAVE']
+    saved_town = walking['SAVED_TOWN']
+    server.prototype = True
+    page.goto(origin + '/world/')
+    page.evaluate('([key, data]) => { localStorage.setItem(key, data); localStorage.setItem("number-garden-v1:explorer-1", "{fixture}"); }', [world_key, saved_town])
+    saved_bytes = page.evaluate('() => Object.entries(localStorage).sort()')
+    server.prototype = False
+    errors, requests = [], []
+    page.on('pageerror', lambda error: errors.append(str(error)))
+    page.on('request', lambda request: requests.append(request.url))
+    page.reload()
+    page.wait_for_function('() => window.__worldWalk?.()')
+    assert len(page.locator('body').inner_text().split()) <= 12
+    began = time.monotonic()
+    reach(page, 264, 408, 'Talk to the neighbour')
+    request = page.get_by_role('dialog', name='Can you mend my barn?')
+    expect(request.get_by_role('img', name='One half jug')).to_be_visible()
+    assert time.monotonic() - began < 5
+    tap(page, 'Close request')
+
+    reach(page, 312, 312, 'Pick a moonpetal')
+    reach(page, 456, 408, 'Pick an acorn')
+    reach(page, 552, 312, 'Pick a moonpetal')
+    reach(page, 360, 408, 'Open the cauldron')
+    panel = page.get_by_role('dialog', name='Cauldron')
+    expect(panel).to_be_visible()
+    mute = panel.get_by_role('button', name='Mute world sounds')
+    mute.tap()
+    expect(mute).to_have_attribute('aria-pressed', 'true')
+    tap(page, 'Pour')
+    expect(page.locator('#round-message')).to_have_text('💧Fill the jug first.')
+    tap(page, 'Fill halfway')
+    tap(page, 'Pour')
+    tap(page, 'Fill halfway')
+    tap(page, 'Pour')
+    expect(page.locator('#poured-jug .filled')).to_have_count(2)
+    tap(page, 'Fill halfway')
+    tap(page, 'Pour')
+    expect(page.locator('#poured-jug .jug-picture')).to_have_count(2)
+    expect(page.locator('#poured-jug .filled')).to_have_count(3)
+    tap(page, 'Stir')
+    expect(page.locator('#round-message')).to_contain_text('Too much water', timeout=1000)
+    expect(page.locator('#poured-label')).to_have_text('You poured')
+    expect(page.locator('#poured-jug .filled')).to_have_count(3)
+    expect(page.locator('#recipe-jug .filled')).to_have_count(1)
+
+    add_petal = panel.get_by_role('button', name='Add a moonpetal')
+    pot = page.locator('#pot-drop')
+    cdp = context.new_cdp_session(page)
+    ingredient_drag(cdp, add_petal, pot, cancel=True)
+    expect(page.locator('#bag-petal')).to_have_text('2')
+    ingredient_drag(cdp, add_petal, pot)
+    expect(page.locator('#bag-petal')).to_have_text('1')
+    add_petal.press('Enter')
+    expect(page.locator('#remove-petal [data-items]')).to_have_text('🌸🌸')
+    tap(page, 'Add an acorn')
+    tap(page, 'Fill halfway')
+    page.locator('#cauldron-help summary').tap()
+    expect(page.locator('#help-jug .filled')).to_have_count(1)
+    page.locator('#cauldron-help summary').tap()
+    expect(page.locator('#remove-petal [data-count]')).to_have_text('2')
+    expect(page.locator('#mix-jug .filled')).to_have_count(1)
+    panel.get_by_role('button', name='Pour', exact=True).press('Enter')
+    tap(page, 'Stir')
+    expect(page.locator('#round-message')).to_contain_text('A mending potion!', timeout=1000)
+    page.keyboard.press('Escape')
+    expect(panel).to_have_count(0)
+    expect(page.get_by_role('button', name='Mute world sounds')).to_have_attribute('aria-pressed', 'true')
+    expect(page.locator('#potion-bag')).to_be_visible()
+    expect(page.locator('#bag-petal')).to_have_text('0')
+
+    tap_world(page, 264, 408)
+    neighbour = page.get_by_role('button', name='Talk to the neighbour')
+    expect(neighbour).to_be_visible()
+    walking['wait_for_position'](page, 264, 408)
+    camera = walking['state'](page)['camera']
+    canvas = page.locator('canvas').bounding_box()
+    barn_view = {'x': canvas['x'] + 230 - camera['x'], 'y': canvas['y'] + 315 - camera['y'],
+                 'width': 68, 'height': 60}
+    broken_barn = page.screenshot(clip=barn_view)
+    neighbour.tap()
+    tap(page, 'Offer potion')
+    expect(page.locator('#barn-result')).to_contain_text('The barn is mended!')
+    expect(page.locator('#potion-bag')).to_be_hidden()
+    tap(page, 'Close request')
+    assert page.screenshot(clip=barn_view) != broken_barn, 'barn pixels did not change'
+    tap(page, 'Talk to the neighbour')
+    expect(page.get_by_role('dialog', name='The barn is mended!')).to_be_visible()
+    expect(page.get_by_role('button', name='Offer potion')).to_have_count(0)
+    elapsed = time.monotonic() - began
+    assert elapsed < 120, elapsed
+    page.reload()
+    page.wait_for_function('() => window.__worldWalk?.()')
+    expect(page.locator('#bag-petal')).to_have_text('0')
+    reach(page, 264, 408, 'Talk to the neighbour')
+    expect(page.get_by_role('dialog', name='Can you mend my barn?')).to_be_visible()
+    assert page.evaluate('() => Object.entries(localStorage).sort()') == saved_bytes
+    assert page.evaluate('async () => (await navigator.serviceWorker.getRegistrations()).length') == 0
+    assert all(urlsplit(url.removeprefix('blob:')).netloc == urlsplit(origin).netloc for url in requests), requests
+    assert not errors, errors
+    print(f'Tablet touch and keyboard: complete repair, cancellation, feedback, Help, reload, and saves passed ({elapsed:.1f}s).')
+    context.close()
+
+
+def check_portrait(browser, origin):
+    page = browser.new_page(viewport={'width': 390, 'height': 650}, has_touch=True, reduced_motion='reduce')
+    page.goto(origin + '/world/')
+    page.wait_for_function('() => window.__worldWalk?.()')
+    reach(page, 360, 408, 'Open the cauldron')
+    for label in ('Fill halfway', 'Fill to the top', 'Pour', 'Stir'):
+        button = page.get_by_role('button', name=label, exact=True)
+        box = button.bounding_box()
+        assert box['width'] >= 44 and box['height'] >= 44, (label, box)
+    tap(page, 'Stir')
+    expect(page.locator('#round-message')).to_contain_text('The pot is empty.')
+    assert page.locator('#round-message [data-picture]').evaluate('element => element.getAnimations().length') == 0
+    assert page.locator('#cauldron-panel').evaluate('dialog => dialog.scrollWidth <= dialog.clientWidth')
+    print('Canvas portrait: touch targets, dialog overflow, and still feedback passed.')
+
+
+def main():
+    chrome = os.environ.get('CHROME_PATH')
+    options = {'executable_path': chrome} if chrome else {'channel': 'chromium'}
+    with walking['serve_world']() as server, sync_playwright() as pw:
+        origin = f'http://127.0.0.1:{server.server_port}'
+        try:
+            with pw.chromium.launch(args=['--enable-unsafe-swiftshader'], **options) as browser:
+                play_round(browser, server, origin)
+            with pw.chromium.launch(args=['--disable-webgl'], **options) as browser:
+                check_portrait(browser, origin)
+        finally:
+            server.shutdown()
+
+
+if __name__ == '__main__':
+    main()
