@@ -1,0 +1,42 @@
+# 615 · Bring the whole prototype into the engine world
+
+Proposed for independent review. Extend the Phaser and Tiled candidate after [the barn round](612-world-first-cauldron-round.md), [save recovery](613-world-farm-recovery.md), and [coherent offline updates](https://github.com/anotherpanacea-eng/learning-garden/pull/548). Use the [walkable prototype](../../docs/world-prototype.md) and [the world owner decisions](610-world-on-an-engine.md#13-owner-decisions) as the boundaries. The stage can land as a short candidate stack. [Fleet issue and scope](https://github.com/anotherpanacea-eng/fleet-coordination/issues/1856)
+
+## One connected valley
+
+Keep the farmhouse, meadow and shoreline of the walking candidate. Extend that map into the woods, Willowbank square, and the lake island with clear paths, visible obstacles and reachable places to stand. Keep all destinations open to walking or travel from the start. The ferry at the dock reaches the island before any repair, school choice or broom lesson. The island has its own return action, even after reload at the farmhouse or a canceled trip. The boat's mending request remains a town job. Finishing it changes the boat's appearance and the boatkeeper's response while both ferry crossings remain available.
+
+Use labelled controls for both touch and keyboard. Tapping a place brings the hero to its interaction point; the action becomes available when the hero is close. Interruptions stop motion without losing committed progress. A completed ferry trip places the hero on a valid tile and cancels movement started at the other landing. The lake is impassable on foot. After meeting the coven, explicit broom control can fly over water and lands the hero only on walkable tiles. Cancel or reload leaves a safe arrival point. Keep original placeholders until the separate approved art pass.
+
+## Five repairs and their lasting choices
+
+Use the five site IDs, ingredient counts and jug requirements from [the prototype core](../../dist/world/core.mjs). The player can ask any available neighbour and see their picture recipe. Only one request is active, and a successfully brewed potion belongs to that request. While it is carried, the other destinations stay available for exploration. The pictured request identifies where to deliver. Reopened requests show the work already done.
+
+| Place | Ingredients | Water |
+| --- | --- | --- |
+| Barn | Two moonpetals and one acorn | One half, marked in halves |
+| First shop | Three moonpetals and one mushroom | One half, marked in quarters |
+| Cottage | Two mushrooms and two acorns | Two thirds, marked in thirds |
+| Second shop | Two shells, two moonpetals and one mushroom | Three quarters, marked in quarters |
+| Boat | Three shells and two acorns | One third, marked in sixths |
+
+Use the prototype's exact arithmetic and failure order for the current recipe. A refill replaces the jug's current amount before pouring; a pour empties the jug and adds exactly the marked units to the pot. Repeated pours can be combined. Keep each attempt's cumulative water beside the requested amount, even after a failed stir returns the items. Keep owned pickups collected in earlier saves. Place enough reachable petals, acorns, mushrooms and shells for the five jobs and one extra of each for experiments. If migrated progress has exhausted a known route to a remaining quantity, make a reachable additional pickup available under a fresh spot ID. A reload cannot gather the same spot twice. Finishing a recipe consumes only its required ingredients.
+
+Offer the prototype's seven picture-labelled schools when the first brew succeeds. The potion and spent ingredients become durable together, and the school choice can be resumed if this panel closes or the browser reloads. No place, recipe or toy is gated by the school. Keep the chosen school local to the farm and use it for the potion's visible and local sound feedback. The coven can offer a later change.
+
+Delivery at the correct site applies one repair. A building's colour and a shop's chosen business are part of the same confirmed repair as spending the potion. If a shop choice is interrupted, the last confirmed save keeps the potion and the broken shop until the player completes the decision. Owners visibly return after repairs. A later repaint leaves the business and repair intact. The completed town brings the coven and an optional broom lesson. Discover the egg on the island as the prototype's story hook. Its discovery and the learned broom persist independently. Act scripts, films and expanded requests stay in their later stages.
+
+## Preserve older farms and the teaching encounter
+
+Read older engine farms and recovered prototype towns through spec 613. Continue to use stable repair, school and business IDs. Display recovered colours, businesses, potions, learned flight and egg state where present; keep unrecognized data and the raw source separately. A carried earlier potion uses its valid recovered request. If the earlier save has no request, use the barn if still broken, then the next unfinished prototype site. If all repairs are complete, keep the earlier potion without requiring another repair. Use confirmed transactions for new request selections, successful brews, repairs, repaints, school choices, broom and egg. No automatic rewrite or repair of an older record occurs on load. Keep saves for separate farms and the learning app independent.
+
+The barn is the first supported picture-matching encounter from spec 612. For the first shop, show the same whole jug with four equal sections, align the half picture with the second quarter mark, and let the player fill to that mark or combine two quarter pours. Optional Help shows the equivalent levels in a separate picture without changing ingredients. The later recipes revisit equal divisions through thirds and sixths. These are purposeful comparisons with liquid in one vessel. They do not claim discrete fraction-of-a-set coverage or give the player a mastery label. This remains a short Act I repair loop, before the later town and story expansions in [spec 49](49-six-act-curriculum.md) and [spec 120](120-keeper-of-the-ways.md).
+
+The pinned [Jane lesson format](https://github.com/kentlangley/Jane/blob/a5c5a7384cbb6decff698eb0b386067444a33dde/LESSONS.md) informed optional worked examples followed by the player's own attempt. [Marble's pinned topics and hard prerequisites](../../curriculum/marble) inform M3-I equal shares and M5-I capacity as candidate encounters. Finding halves and quarters (`mt_g3W0mdADVu`) requires recognizing one half (`mt_-hTTat0mBR`), which the barn picture and the aligned half mark provide. Comparing capacity (`mt_zkFbMLpu3U`) requires capacity as a measurable attribute (`mt_NtJYlJdUe9`), supported by naming the water and comparing empty, partly full and full in the same jug. The recipe and rule implementation come from the existing prototype. No outside teaching code or text is incorporated.
+
+## Verify parity and keep the release gates
+
+- Replay all five recipes and compare the candidate with the prototype on exact quantities, mistake precedence and equivalent pours. Test a successful half on a quarter jug and a one-third fill on a sixths jug. Interrupt a mix, first school choice and shop business choice, then reload from the last confirmed save.
+- A fresh farm can visit the woods, town, shore and island before any repair. Use the ferry both ways before and after repair, exercise the broom, find the egg and reopen the farm. A recovered farm shows its original repairs, colours, business choices and usable travel state. Its source key, a second farm and existing learning-app saves remain unchanged.
+- Port the prototype play-budget journey to the candidate. The opening stays brief, something moves within five seconds, and feedback appears within one second. Time a complete repair through touch, with keyboard and portrait samples and reduced-motion reactions. Verify a completed offline generation can play a new repair.
+- Keep the engine on the candidate until independent review, parity and save recovery are verified. Use ordinary home play on the parity candidate for the next content gate. The Home cutover also needs a working Library doorway and preserved bookmarks and learning saves. After release, compare the deployed assets with the tested tree and keep rollback of the hosted route independent from farm data.
