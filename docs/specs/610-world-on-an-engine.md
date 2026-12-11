@@ -1,6 +1,6 @@
 # 610 · The valley on an engine: a fuller walkable world (sketch)
 
-Proposed 2026-12-11 by Claude. Base inspected: `main` at `e012e06`, with the open world PRs [535](https://github.com/anotherpanacea-eng/learning-garden/pull/535) (prototype, `dist/world/`), [536](https://github.com/anotherpanacea-eng/learning-garden/pull/536) (playtest bot), [537](https://github.com/anotherpanacea-eng/learning-garden/pull/537) (art-pass kit) and [533](https://github.com/anotherpanacea-eng/learning-garden/pull/533) (LG-78 toys) read at their heads. **A sketch spec: direction, structure and build order.** Each stage below gets its own short build spec (or a section appended here) before Codex writes code for it. Nothing in this file changes the running game.
+Proposed 2026-12-11 by Claude; the owner answered all eight decisions the same day (section 13). Base inspected: `main` at `e012e06`, with the open world PRs [535](https://github.com/anotherpanacea-eng/learning-garden/pull/535) (prototype, `dist/world/`), [536](https://github.com/anotherpanacea-eng/learning-garden/pull/536) (playtest bot), [537](https://github.com/anotherpanacea-eng/learning-garden/pull/537) (art-pass kit) and [533](https://github.com/anotherpanacea-eng/learning-garden/pull/533) (LG-78 toys) read at their heads. **A sketch spec: direction, structure and build order.** Each stage below gets its own short build spec (or a section appended here) before Codex writes code for it. Nothing in this file changes the running game.
 
 **Commission.** The owner, 2026-12-11: rebuild the walkable world on a good engine, and spec a fuller world that brings in the Learning Garden work so far, at sketch level, for the owner to build with Codex.
 
@@ -49,7 +49,7 @@ Settled, unchanged:
 
 - Offline, single device, no accounts, no analytics, no network after load, no multiplayer or online content.
 - No age placement. Challenge is described by task shape. No act completion certifies a level (spec 49 §3).
-- The hero is an invented girl with a placeholder name ("the hero" in code, a name chosen at home on the device). No real child's face, voice, drawing or name goes into a hosted generation tool.
+- The hero is an invented girl, called "the hero" in code and docs; her name is chosen at home on the device and kept only in the local save. No real child's face, voice, drawing or name goes into a hosted generation tool.
 - Own look. The pitch named a commercial farm-and-magic game as a reference for the *kind* of game. Never name it, copy its names, art, layout or palette.
 - Saved work follows AGENTS.md: read what can be read, drop what can't, never rewrite saved results on load, store codes and map them to text in the UI.
 
@@ -80,9 +80,9 @@ One valley, read left to right as the brook flows. Each place is a Phaser scene 
 
 ### Where Mending Hollow and Willowbank meet
 
-The prototype's town is called Mending Hollow with placeholder neighbours. The six-act story's town is Willowbank, with Pip, Dot, Bramble, Ember, the miller, the baker, the librarian, the orchard keeper and Hollis's parcel. This spec proposes **one valley**: the hero's farm sits in the hollow above Willowbank, and the prototype's neighbours are replaced by the established cast. The explorer's pitch becomes Act I's opening.
+The prototype's town is called Mending Hollow with placeholder neighbours. The six-act story's town is Willowbank, with Pip, Dot, Bramble, Ember, the miller, the baker, the librarian, the orchard keeper and Hollis's parcel. The owner chose **one valley** on 2026-12-11: the hero's farm sits in the hollow above Willowbank, and the prototype's neighbours are replaced by the established cast. The explorer's pitch becomes Act I's opening.
 
-To make the pitch's dragons and spec 120's storm one event, this spec proposes (owner decision, section 13):
+To make the pitch's dragons and spec 120's storm one event (owner, 2026-12-11):
 
 - The dragons used to roost in the Sponge, the marsh the town drained for orchards long ago (spec 120 §2). The storm flooded their last dry roost on the island, and they stampeded through the town in the night. That is why the town is knocked down.
 - The dragons are frightened, never villains. Ember, the café's pocket-dragon, is one of their small cousins and helps calm them.
@@ -144,14 +144,14 @@ The already written scripts (spec 120's companion and `docs/content/120-story/`,
 
 **Films.** The Motion films (take 2 default) are found objects in the world: the Story Loft screen, a magic lantern in the library. Never a cutscene before first play.
 
-## 8. Two explorers, one device
+## 8. One player per farm
 
-Each explorer keeps a separate farm in the same valley, chosen from a picture on the title screen (never a name typed by a child on GitHub, never an age). Records are private per explorer, and nothing compares them. Sending made things between the two farms (LG-85, the shoebox post) stays an owner decision; if it is chosen, the post office is where it lives.
+The world is a one-player game (owner, 2026-12-11). Each explorer keeps a separate farm and save, chosen from a picture on the title screen (never an age), and plays alone. Records are private per explorer, and nothing compares them. Nothing passes between farms inside the game: trading between explorers happens some other way, away from the device (LG-85's in-game trading is declined).
 
 ## 9. Save and data
 
 - **Store:** IndexedDB through a tiny wrapper, one record per explorer, plus a small settings record. `localStorage` holds only a pointer to the current explorer.
-- **Shape (sketch):** `{version, explorer: {picture, heroName?}, school, day, season, act, places: {id: {state, colour, business, sign}}, made: [{kind, where, data}], requests: {open, done}, story: {...spec 120 state codes}, bag: {...}, settings}`. All text is stored as codes.
+- **Shape (sketch):** `{version, explorer: {picture, heroName?}, school, day, season, act, places: {id: {state, colour, business, sign}}, made: [{kind, where, data}], requests: {open, done}, story: {...spec 120 state codes}, bag: {...}, settings}`. All text is stored as codes, except the hero's name, which the household types on the device.
 - **Migration:** on first run, read `lg-world-prototype-v1` with the prototype's `readSave` rules and carry over what it holds (mended buildings, colours, businesses, school, bag). Leave the old key in place.
 - **The learning record is separate.** Support, familiarity and independent attempts (AGENTS.md) are written to their own store per explorer and shown only on the grown-up side. The town never reads them.
 - **Keeping saves on an iPad.** Safari can clear site storage after a stretch without use. The world asks for persistent storage, runs best added to the Home Screen (which also gives full screen and an icon), and the grown-up menu offers **Save a copy to Files** and **Load a copy** as a JSON file.
@@ -195,7 +195,7 @@ Source issues to keep visible: one pinned "Understanding fractions" (`mt_IHipFGT
 | Bramble's gate | M4 (patterns and rules), M2, M7 (reasoning, counterexamples) |
 | Map table, broom (later) | Cartography extension, M5 (position and turns) |
 
-**Spec 49 and spec 120.** Reconciled in section 7: act order, chapter lists, teaching purposes and the single-disaster rule are kept. Two proposed changes need the owner: the dragons as part of the opening disaster, and the dragons' roost as a stake in Act IV's plans. Spec 120's single-player, separate-towns rule is kept unless LG-85 is chosen.
+**Spec 49 and spec 120.** Reconciled in section 7: act order, chapter lists, teaching purposes and the single-disaster rule are kept. The owner accepted two changes on 2026-12-11: the dragons as part of the opening disaster, and the dragons' roost as a stake in Act IV's plans. Spec 120 is amended when those stages are specified. Spec 120's single-player, separate-towns rule is kept (owner, 2026-12-11).
 
 **This repo.** The world prototype (535), playtest bot (536), art kit (537), LG-78 toys (533), play budget check (PR 530), play receipt and decision rules (PR 529), companions (spec 366), Motion film notes (`docs/motion-film-integration.md`), phonics audio plan (brief 55 amendment), language review method (spec 117).
 
@@ -205,7 +205,7 @@ Each stage is one PR (or a short stack), with independent review and the usual l
 
 | Stage | What | Done when |
 | --- | --- | --- |
-| **0. Shell** | `dist/world2/` (or replace `dist/world/`, owner's call) with vendored Phaser 4; boot and preload scenes; the prototype's map redrawn in Tiled at 48 px tiles with code-drawn placeholder tiles; hero walking with joystick and tap; camera follow; service worker precache; IndexedDB save with migration from the prototype key; grown-up menu (start over, save a copy, load a copy). | The prototype's walk test passes on the new shell; works offline after one load; `test/world-checks.mjs` logic suite runs against the new core. |
+| **0. Shell** | Replace the prototype in `dist/world/` with vendored Phaser 4 (the prototype stays in git history and its save key is migrated); boot and preload scenes; the prototype's map redrawn in Tiled at 48 px tiles with code-drawn placeholder tiles; hero walking with joystick and tap; camera follow; service worker precache; IndexedDB save with migration from the prototype key; grown-up menu (start over, save a copy, load a copy). | The prototype's walk test passes on the new shell; works offline after one load; `test/world-checks.mjs` logic suite runs against the new core. |
 | **1. Port the slice** ◆ | Gather, cauldron toy, choose a school, mend with colours and businesses, boat, coven, broom, egg, as in PR 535, now as Phaser scenes with the same rules and placeholder art, except that the island is reachable from the start by the ferry raft (section 4). Every action has a sound. | Parity with the prototype; play budget check passes; the playtest bot (536) drives it by touch. |
 | **2. First art pass** | The owner generates, from the PR 537 kit: style tile, hero, ground tiles, trees, the five ruins and their mended versions, farmhouse, cauldron. Keyed, packed into atlases by a small script, wired one drawing at a time. | Placeholder art replaced for those items; atlases within budget; a screenshot set in the media folder. |
 | **3. The day** ◆ | Morning and evening, the request board, neighbours who ask, deliveries that stay placed, the evening strip, sleep. Add to Home Screen manifest and icon. | A whole day runs in 10 to 15 minutes; yesterday's work is visible next morning. |
@@ -213,21 +213,23 @@ Each stage is one PR (or a short stack), with independent review and the usual l
 | **5. Willowbank and Act I to II** | The established cast placed in the square; the parcel and pages on the bakery windowsill; Act I's supper; Act II's businesses, Ember's birthday, ribbons, the first show. The familiar walks with the hero. | Act I and II beats play in the world from the existing scripts. |
 | **6. Sign shop and post office** ◆ | Letter blocks with recorded sounds; shop signs that stay on the buildings; letters to read and answer. | Phonics audio in place for the first letter set; signs persist. |
 | **7. Beyond the bridge** | The lake, Vadoalto and Les Saules as places; Spanish and French letters and markets; broom travel between places. | Language content passes the spec 117 panel review. |
-| **8. The library door** | The existing benches reachable from a grown-up door in the library, running as they do today (a route into the current app). The learning record stays where it is. | Every current bench is reachable from the world; no saved bench data changes. |
+| **8. Replace the old site** | The site's root opens the world. The current Home moves to a library route behind a grown-up door in the world's library, and every bench runs there as it does today. Same origin, same storage keys, so no saved bench data moves or changes. Old links to bench routes still work. This stage can come earlier, as soon as a stage's home gate shows the children choosing the world. | The root opens the world offline; every current bench is reachable from the library door; existing saves load unchanged. |
 | **9. Acts III to VI** | The remaining chapters as world events: the old map and the meeting, the explorer's question, the long rain, Hollis, the egg, the apprentice. | Each act's beats play in the world; spec 49 purposes kept. |
 
 Throughout: pure logic in `dist/world/*-core.mjs` with Node checks; browser suites through the touch bot; `node scripts/run-checks.mjs` before landing runtime changes.
 
 ## 13. Owner decisions
 
-1. **Is the world the survivor?** The play-first cards were parked on 2026-12-02. This spec treats the world as Phase 2's "build around the survivor" and the cauldron, workbench and counter as its toys. Recommended: yes, with the home gate kept.
-2. **One valley?** Merge Mending Hollow into Willowbank with the established cast (recommended), or keep a separate town with new people.
-3. **Dragons and the storm.** Make the dragon night part of the storm and the dragons' roost part of Act IV's plans (recommended), or keep the dragons as a separate thread.
-4. **Engine.** Phaser 4 with Tiled (recommended).
-5. **Where it lives.** A new `dist/world2/` beside the prototype until Stage 1 reaches parity (recommended), then replace `dist/world/`. Whether Home links to it, and when.
-6. **The old front door.** When the world becomes what Home opens, the current Home and benches move behind the library door (LG-87).
-7. **Two farms trading** (LG-85). Left open.
-8. **The hero's name.** Chosen at home on the device and stored locally, or always "the hero".
+Answered by the owner on 2026-12-11.
+
+1. **The world is the survivor.** It is Phase 2's "build around the survivor" of the play-first plan, with the cauldron, workbench and counter as its toys. The home gate is kept.
+2. **One valley.** Mending Hollow merges into Willowbank with the established cast (section 4).
+3. **Dragons and the storm.** The dragon night is part of the storm, and the dragons' roost is a stake in Act IV's plans (section 4). Spec 120's opening and Act IV board gain these in their own amendments when those stages are specified.
+4. **Engine.** Phaser 4 with Tiled (section 2).
+5. **The world replaces the old site.** It becomes what the site opens to. Stage 0 builds it in place of the prototype at `dist/world/`; Stage 8 makes it the site's front door (section 12).
+6. **The old front door moves behind the library door** (LG-87). The current Home and every bench stay reachable from there for the parent-led slot.
+7. **One player.** No trading between farms inside the game; it happens some other way (section 8).
+8. **The hero's name is chosen** at home on the device, stored only in the local save, and never sent anywhere. Code, specs and tests call her "the hero".
 
 ## 14. Left open on purpose
 
