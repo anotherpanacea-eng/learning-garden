@@ -1,6 +1,6 @@
 /* Generated for dist/world by scripts/build-world-offline.mjs. */
 const generation = {
-  "fingerprint": "dc0e64509f282902645c4b8f186ad1841b8cf56123b444033e39bb87a529d10e",
+  "fingerprint": "269fa7e0a04dcbe26f680f937c1aef4eab959a08e08ec1a71b2d1b73453a43f8",
   "assets": [
     [
       "cauldron-core.mjs",
@@ -32,7 +32,7 @@ const generation = {
     ],
     [
       "library-door.mjs",
-      "40244a0dbe135a33ad78be1d2580e8da83d1d78d0458da97e7282ee999a7c7cb"
+      "8a93f9a824dbcd4920e472716fc4c5fbd29d84733347acae249b1703a5e7e02f"
     ],
     [
       "maps/farm-tiles.png",

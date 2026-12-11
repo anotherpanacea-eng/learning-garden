@@ -15,6 +15,7 @@ export function attachLibraryDoor(farms, stopWalking) {
   const addressField = byId('library-address');
   const standalone = window.navigator.standalone === true || window.matchMedia('(display-mode: standalone)').matches;
   let attempt = null;
+  let navigating = false;
 
   function checkBackup() {
     const needed = farms.visitNeedsCopy();
@@ -32,7 +33,7 @@ export function attachLibraryDoor(farms, stopWalking) {
     } catch {
       if (!dialog.open) return;
       addressField.focus();
-      addressField.select();
+      addressField.setSelectionRange(0, addressField.value.length);
       status.textContent = 'Copy the selected address.';
     }
   });
@@ -43,12 +44,12 @@ export function attachLibraryDoor(farms, stopWalking) {
   });
 
   leave.addEventListener('click', async () => {
-    if (attempt) return;
+    if (attempt || navigating) return;
     const controller = new AbortController();
     attempt = controller;
-    const copyOffered = checkBackup();
+    const copyOffered = !copy.hidden;
     leave.disabled = true;
-    status.textContent = 'Checking the Library…';
+    status.textContent = 'Finishing the save…';
     let timer;
     try {
       await farms.finishWrites();
@@ -58,22 +59,28 @@ export function attachLibraryDoor(farms, stopWalking) {
         copy.focus();
         return;
       }
+      status.textContent = 'Checking the Library…';
       timer = window.setTimeout(() => controller.abort(), 3000);
       const response = await window.fetch(entry, {cache: 'no-store', redirect: 'error', signal: controller.signal});
       if (!response.ok || !(await response.text()).includes(entryMarker)) throw new Error(connectionMessage);
       if (attempt !== controller || !dialog.open) return;
       window.location.assign(entry);
+      navigating = true;
+      stay.disabled = true;
+      copy.disabled = true;
+      status.textContent = 'Opening the Library…';
     } catch {
       if (attempt === controller && dialog.open) status.textContent = connectionMessage;
     } finally {
       window.clearTimeout(timer);
       if (attempt === controller) {
         attempt = null;
-        leave.disabled = false;
+        if (!navigating) leave.disabled = false;
       }
     }
   });
 
+  dialog.addEventListener('cancel', event => { if (navigating) event.preventDefault(); });
   dialog.addEventListener('close', () => {
     if (dialog.open) return;
     attempt?.abort();
@@ -82,7 +89,17 @@ export function attachLibraryDoor(farms, stopWalking) {
     const action = byId('farm-action');
     (action.hidden ? byId('farm') : action).focus({preventScroll: true});
   });
-  window.addEventListener('pageshow', stopWalking);
+  window.addEventListener('pageshow', () => {
+    stopWalking();
+    if (!navigating) return;
+    navigating = false;
+    leave.disabled = stay.disabled = copy.disabled = false;
+    status.textContent = '';
+    if (dialog.open) {
+      checkBackup();
+      stay.focus();
+    }
+  });
 
   return {
     get open() { return dialog.open; },

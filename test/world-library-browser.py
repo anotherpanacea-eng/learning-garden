@@ -79,6 +79,23 @@ def saved_return(browser, origin):
     frozen = farm['get_farms'](page)
     doorway(page, keyboard=True)
     expect(page.locator('#library-save-copy')).to_be_hidden()
+    page.evaluate('''() => {
+      const fetchEntry = window.fetch;
+      window.fetch = (path, options) => {
+        if (path !== '/?from=world') return fetchEntry(path, options);
+        window.fetch = fetchEntry;
+        return new Promise(resolve => { window.finishLibraryTestProbe = () => {
+          resolve(new Response('<meta name="learning-garden-library" content="1">'));
+        }; });
+      };
+    }''')
+    tap(page, 'Open After the Storm')
+    page.wait_for_function('() => !!window.finishLibraryTestProbe')
+    tap(page, 'Stay')
+    page.evaluate('window.finishLibraryTestProbe()')
+    expect(page).to_have_url(origin + '/world/')
+    tap(page, 'Open the Library')
+    page.get_by_role('dialog', name='Library', exact=True).locator('summary').tap()
     stable = walking['position'](page)
     with page.expect_navigation(url=origin + '/?from=world', wait_until='domcontentloaded'):
         tap(page, 'Open After the Storm')
@@ -91,6 +108,9 @@ def saved_return(browser, origin):
     page.wait_for_function('() => window.__worldWalk?.()')
     walking['assert_still'](page)
     assert walking['position'](page) in (stable, (216, 360))
+    if page.get_by_role('dialog', name='Library', exact=True).is_visible():
+        expect(page.locator('#library-door-status')).to_have_text('')
+        expect(page.get_by_role('button', name='Stay')).to_be_enabled()
     page.go_forward(wait_until='domcontentloaded')
     expect(page.get_by_role('link', name='Return to the world')).to_be_visible()
     page.evaluate("location.hash = '#workshop/scale'")
@@ -154,6 +174,13 @@ def failed_save(browser, origin):
     farm['create'](page, 'Sunflower')
     frozen = farm['get_farms'](page)
     page.evaluate('''() => {
+      const onabort = Object.getOwnPropertyDescriptor(IDBTransaction.prototype, 'onabort');
+      Object.defineProperty(IDBTransaction.prototype, 'onabort', {...onabort, set(listener) {
+        onabort.set.call(this, event => {
+          if (this.mode === 'readwrite') window.releaseLibraryTestAbort = () => listener.call(this, event);
+          else listener.call(this, event);
+        });
+      }});
       const put = IDBObjectStore.prototype.put;
       IDBObjectStore.prototype.put = function(...data) {
         const request = put.apply(this, data);
@@ -162,8 +189,14 @@ def failed_save(browser, origin):
       };
     }''')
     farm['reach'](page, 312, 312, 'Pick a moonpetal')
-    expect(page.locator('#visit-status')).to_have_text('This visit isn’t saved.')
+    expect(page.locator('#visit-status')).to_have_text('Saving farm…')
     doorway(page)
+    expect(page.locator('#library-save-copy')).to_be_hidden()
+    page.evaluate('window.releaseLibraryTestAbort()')
+    expect(page.locator('#visit-status')).to_have_text('This visit isn’t saved.')
+    tap(page, 'Open After the Storm')
+    expect(page.locator('#library-door-status')).to_contain_text('copy before you go')
+    expect(page).to_have_url(origin + '/world/')
     assert json.loads(farm['download'](page, 'Save a copy'))['progress']['bag']['petal'] == 1
     assert farm['get_farms'](page) == frozen
     with page.expect_navigation(url=origin + '/?from=world', wait_until='domcontentloaded'):
