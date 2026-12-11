@@ -10,7 +10,7 @@ Draft for review, proposed 2026-12-11 by Claude. **Writing only: nothing in this
 
 - **Yes, and most of the split already exists.** The world's rules live in plain modules with Node checks; Phaser is confined to one 250-line file and about forty lines of drawing inside the cauldron UI. What is missing is the content layer: recipes, places, request words, guide words and positions are written inside JavaScript, and a few positions are typed in as pixel numbers instead of read from the map.
 - **Finish the split before more Phaser features.** Four small Codex PRs (section 9) pull content into data files, put a small command-and-event surface on the core, add a headless runner, and add one Ink conversation and one declarative cutscene. That is the portable slice.
-- **Do not build the slice twice now.** The cheapest honest proof of engine independence is that the slice plays to the end in Node with no renderer at all. A second engine port (RPG Paper Maker or any other) measures that engine's editor more than our portability, and the candidates fail house rules or are unverified on the iPad (section 8).
+- **Prove it twice: headless, then in a second renderer.** The slice first plays to the end in Node with no renderer, which proves the rules and content need no engine. Then step E draws the same slice in Three.js, a renderer with a different look (a tilted 2.5D camera, lit tiles, standing sprites), using the same core, content and art. That proves the presentation can be replaced and shows whether a richer look is within reach. Keeping the ability to leave Phaser is an explicit engineering goal. Ports to whole editors (RPG Paper Maker and others) are still not worth it: they redraw the content in their own tools (section 8).
 - **Keep plain ES modules with JSDoc types**, checked by `tsc --checkJs` in the test suite. This gets the proposal's typed core without adding a build step to a site that has none.
 - **Ink for dialogue, Tiled for maps.** Yarn Spinner has no official JavaScript runtime; LDtk has no Phaser loader and would mean redrawing a map that works (section 5).
 - **Cutscenes are JSON step lists.** A film made elsewhere (Motion, or a Genie recording if spec 619 finds one can be kept) is one `film` step in such a list (section 7).
@@ -43,11 +43,11 @@ Draft for review, proposed 2026-12-11 by Claude. **Writing only: nothing in this
 
 **Content** (`dist/world/content/`, data only): maps, places and sites, recipes and ingredients, schools, businesses, colours, words, dialogue, cutscenes and toy packs. Text is keyed by code so read-aloud audio and the spec 117 language panel can key by the same code.
 
-**Rules** (`dist/world/*-core.mjs`): state, commands, checks, saving, routes and walkability on the plain map model. Rules import content and each other, never the DOM, Phaser or `window`. Randomness and time are passed in. The rules decide; they never draw.
+**Rules** (`dist/world/*-core.mjs`): state, commands, checks, saving, routes and walkability on the plain map model. Rules receive content as plain data passed in by a loader (`createWorld(content, progress)`), and import only other `*-core.mjs` files and vendored engine-free libraries (inkjs). They never touch the DOM, `window`, `fetch`, Phaser or Three.js. Randomness and time are passed in. The rules decide; they never draw.
 
 **Presentation** (`walk.mjs`, `cauldron.mjs` and the panels): reads state, sends commands, plays events. It owns pixels, sound, touch, camera, animation and timing.
 
-The dependency points one way: presentation → rules → content. A check in `scripts/run-checks.mjs` fails if a `*-core.mjs` file names `document`, `window`, `Phaser` or imports a non-core module.
+The dependency points one way: presentation → rules → content. Content is reached through the loader, so a core module never imports a content file or a presenter. A check in `scripts/run-checks.mjs` fails if a `*-core.mjs` file names `document`, `window`, `fetch`, `Phaser` or `THREE`, or imports anything other than a `*-core.mjs` file or an allowed file under `vendor/`. A second check fails if a presenter file imports another presenter's modules (Phaser files from the Three.js presenter or the reverse). The loader (`content-loader.mjs`) is the one module that reads content files; it runs in the browser through `fetch` and in Node through `readFile`, and checks the data before handing it over.
 
 **The command surface.** One object per farm, sketched:
 
@@ -72,12 +72,13 @@ Events are codes the presenter turns into pictures and words: `{type: 'brewed', 
 | Content | Format | Read by |
 | --- | --- | --- |
 | Maps | Tiled JSON. Every gameplay spot is a named point in `Markers` with a Tiled class (`site`, `pickup`, `reserve`, `npc`, `crossing`) and properties (`item`, `site`). | `farmFromTiled` only |
-| Places, sites, recipes, ingredients, schools, businesses, colours | `content/world/*.json` | `core.mjs` at load; checked by a Node schema check |
+| Places, sites, recipes, ingredients, schools, businesses, colours | `content/world/*.json` | The content loader, which checks them and passes them to `createWorld` |
 | Words | `content/world/strings.en.json`, one key per guide step, reaction, request and label | Presenter; speech and audio key by the same id |
 | Dialogue | Ink, compiled to JSON at authoring time and committed | inkjs runtime in the core (section 6) |
 | Cutscenes | `content/world/cutscenes/*.json` step lists | Core validates; presenter plays (section 7) |
 | Learning activities | Toy packs as in [spec 610 §6](610-world-on-an-engine.md#6-the-deep-toys) | Toy cores |
-| Art and audio | PNG sheets and atlases (PRs 537, 557, 561), MP4 and WebVTT for films | Presenter |
+| Art | The original drawings and the engine-independent art manifest (names, anchor points, frame sizes, animation definitions, colour masks) that the art-pass work for PRs 557 and 561 is defining. That manifest is the source of truth. Phaser atlases and Tiled tilesets are derived output, rebuilt by script, and step E's Three.js textures are derived from the same manifest | Each presenter's own packer |
+| Audio and films | Sound effects and read-aloud keyed by line id; MP4 and WebVTT for films | Presenter |
 
 ## 5. What the proposal claims, checked
 
@@ -140,18 +141,20 @@ Step vocabulary for the slice: `camera`, `walk`, `line`, `react`, `wait`, `sound
 1. A Node script plays the slice to the end through `createWorld` alone: walk by route on the map model, pick, brew wrong once, brew right, talk with each branch, deliver, receive the cutscene event. No DOM, no Phaser.
 2. The Phaser world plays the same slice with no change to its behaviour, checked by the existing browser suites and the touch bot.
 3. Content stays content: no word, recipe or position for the slice appears in a presenter file (a Node check scans for them).
+4. A second renderer (step E, Three.js) plays the same slice to the end, driven by the same touch bot, with no copy of a rule or of content.
 
 **Comparisons.**
 
 | Comparison | Worth it? | Why |
 | --- | --- | --- |
 | Headless runner (done-when 1) | **Yes, first** | Proves the core and content need no engine. Costs about a day and becomes a permanent check |
+| Second renderer in Three.js (step E) | **Yes, after A to D** | A headless run proves the rules are free of Phaser; it does not prove the presentation is replaceable, or that a more attractive look is reachable. Three.js renders very differently from Phaser (3D scene, perspective camera, lights), so it is the stronger test. It is a renderer, so camera, input and map drawing are hand-written, and that cost is part of what step E measures |
 | iPad look at RPG Paper Maker 3 | **Only as a 30-minute probe, if the owner wants the 2.5D look** | Open a published RPG Paper Maker web game (if one exists) on the household iPad in Safari; note frame rate, touch and load time. Do not port the slice: no Tiled import exists, maps would be redrawn in its editor, rules would live in its event system and plugins, and the web export is unreleased as far as its public pages show. Like 3D ([spec 610 §2](610-world-on-an-engine.md#2-engine-choice-phaser-4-tiled-maps-no-build-step)), the look is art-bound |
-| A second presenter in plain DOM or PixiJS | **Later, only if Phaser blocks something** | It would show how much of the presenter is Phaser. Nothing today needs it |
 | Godot web export | No | Spec 610 judged it too heavy for iPad Safari; nothing found since changes that |
 | RPG Maker MZ | No | Paid desktop editor, built around battles and menus the world avoids |
 | GDevelop | No | Its rules live in event sheets; our core would enter as an extension, and its LDtk import drops entities |
-| PlayCanvas, Three.js | No | 3D is art-bound (spec 610 §2) |
+| PlayCanvas, Babylon | No | Three.js covers the same question with plain ES modules and no editor; full 3D models stay art-bound (spec 610 §2) |
+| PixiJS or plain DOM as the second renderer | No | Too close to Phaser's 2D drawing to tell us much |
 | LDtk in place of Tiled | No | Working Tiled map, native Phaser loader, and an importer that already stops Tiled at one function |
 | Yarn in place of Ink | No | No official JavaScript runtime |
 
@@ -165,8 +168,9 @@ Each is one small PR, behaviour-neutral unless it says otherwise, with `node scr
 | **B. Command surface and headless runner** | `createWorld(content, progress)` wrapping `CauldronRound`; events as codes; `cauldron.mjs` reduced to a presenter that sends commands and plays events; Phaser drawing from `cauldron.mjs` moved into the scene; 562's `guideTarget` choice of nearest item moved to the core. Add `test/world-slice-checks.mjs`. | Done-when 1 and 2 |
 | **C. One Ink conversation** | Vendor inkjs; the barn neighbour's request as `barn.ink` with line ids; the compile check. | Both branches play in Node and in the browser; no Ink state in the save |
 | **D. Cutscene player** | Validate and play `barn-mended`; the `film` step with poster, captions and skip, behind the PR 225 video decision. | Done-when 3; the cutscene plays on delivery and skipping changes nothing |
+| **E. Second renderer** | A Three.js presenter at `dist/world/three/` (a grown-up route, never the child's front door), with Three.js vendored, pinned and listed in `NOTICE`. It draws the same Tiled map as textured tiles under a tilted perspective camera with simple lighting, the hero and the neighbour as camera-facing sprites, and the same markers, using textures derived from the art manifest. It uses the same `createWorld`, content loader, Ink conversation, cutscene list and HTML panels (request, cauldron, dialogue, controls). It may not import Phaser modules, and nothing outside `three/` may change to make it work, except a fix to the core or loader that also helps Phaser. | Done-when 4. Its PR reports: frame rate and first-load size on the household iPad (owner-run), lines of presenter code against the Phaser presenter, and every change it needed outside `three/` (target: none). The owner looks at both side by side. This is an experiment, not a switch |
 
-**Effort.** A and B are the bulk, a few days of Codex work between them. C and D are smaller.
+**Effort.** A and B are the bulk, a few days of Codex work between them. C and D are smaller. E is about the size of A and B together, because Three.js has no tile maps, sprites or camera follow of its own.
 
 ## 10. Effect on the open PRs and on Phaser work
 
@@ -191,7 +195,8 @@ Offline after first load, single device, iPad Safari first, no accounts, analyti
 
 1. **Adopt the split; no pause** (section 10). Answered by the owner on 2026-12-11: adopt the split, and keep Phaser feature work going alongside it.
 2. **Ink for dialogue** (section 6). Recommended.
-3. **RPG Paper Maker:** a 30-minute iPad probe, or nothing for now. Recommended: nothing for now, unless the 2.5D look is a goal in itself.
+3. **RPG Paper Maker:** a 30-minute iPad probe, or nothing for now. Recommended: nothing for now. Step E's Three.js presenter tests the 2.5D look with our own content.
+4. **Step E** (second renderer in Three.js) added after an outside architecture review, 2026-12-11. Recommended.
 
 ## 14. Review
 
