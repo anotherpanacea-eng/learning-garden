@@ -4,12 +4,12 @@
     python3 test/world-playtest-browser.py --size 820x1180       # iPad portrait
     python3 test/world-playtest-browser.py --out some/folder     # default recordings/world-playtest/
 
-A bot plays the world the way a child would, with touch input only: the
-joystick, the action button, taps on things and the ground, and the one round
-in test/world.walk.json. It records a video, saves a frame at every beat and
-writes report.json and report.md, so a person or a reviewing model can watch
-the tape before a child plays. It reads the page's state (window.__world) only
-to measure. It never moves the hero or changes the town except through input.
+A bot plays the world by touch: the joystick, the action button, taps on
+things and the ground, and the one round in test/world.walk.json. It also
+switches tabs while a movement key or the joystick is held. It records a video,
+saves a frame at every beat and writes report.json and report.md. It reads the
+page's state (window.__world) only to measure. It never moves the hero or
+changes the town except through input.
 
 What it flags, each with the second of the video it happened at:
   - stiff: the joystick moves the hero slower than half of walking speed, or
@@ -395,6 +395,56 @@ def write_report(run, out, size, video):
     (out / 'report.md').write_text('\n'.join(lines) + '\n', encoding='utf-8')
 
 
+def probe_focus(run):
+    page = run.page
+    run.cdp.send('Emulation.setFocusEmulationEnabled', {'enabled': False})
+    other = page.context.new_page()
+    other_cdp = page.context.new_cdp_session(other)
+    other_cdp.send('Emulation.setFocusEmulationEnabled', {'enabled': False})
+
+    def thumb_down():
+        x, y = run.centre('#stick')
+        run.touch('touchStart', x, y + run.stick_radius() * .8)
+
+    def check_moves(start):
+        y = run.look()['hero'][1]
+        start()
+        page.wait_for_function('y => window.__world.hero.y > y + 8', arg=y, timeout=3000)
+
+    try:
+        for control in ('arrow key', 'joystick'):
+            page.bring_to_front()
+            page.reload()
+            page.wait_for_function('() => window.__world && document.hasFocus()', timeout=5000)
+            start = (lambda: page.keyboard.down('ArrowDown')) if control == 'arrow key' else thumb_down
+            check_moves(start)
+            other.bring_to_front()
+            page.wait_for_function('() => !document.hasFocus()', timeout=5000)
+            if control == 'arrow key':
+                other.keyboard.up('ArrowDown')
+            page.bring_to_front()
+            page.wait_for_function('() => document.hasFocus()', timeout=5000)
+
+            before = run.look()['hero']
+            page.wait_for_timeout(150)
+            drift = math.dist(before, run.look()['hero'])
+            if drift > 4:
+                run.flag('drift', f'{control} moved the hero {drift:.1f} px after returning')
+            if control == 'joystick':
+                if page.locator('#knob').evaluate('(knob) => knob.style.transform'):
+                    run.flag('drift', 'the joystick stayed off-center after returning')
+                run.touch('touchCancel')
+
+            check_moves(start)
+            if control == 'arrow key':
+                page.keyboard.up('ArrowDown')
+            else:
+                run.touch('touchEnd')
+            run.beat(f'focus-{control.replace(" ", "-")}', f'{drift:.1f} px after returning, fresh input moves')
+    finally:
+        other.close()
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument('--size', default='1024x768', help='viewport, WIDTHxHEIGHT (default iPad landscape)')
@@ -427,7 +477,7 @@ def main():
         page.evaluate(FEEL)
         try:
             for name, probe in [('open', probe_open), ('joystick', probe_stick), ('action button', probe_action),
-                                ('taps', probe_taps), ('round', probe_slice)]:
+                                ('taps', probe_taps), ('round', probe_slice), ('focus', probe_focus)]:
                 print(f'{name}...')
                 try:
                     probe(run)

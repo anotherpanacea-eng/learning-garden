@@ -661,9 +661,26 @@ const joy = {x: 0, y: 0};
     aim(e);
   });
   stick.addEventListener('pointermove', e => { if (e.pointerId === held) aim(e); });
-  const let_go = e => { if (e.pointerId !== held) return; held = null; joy.x = joy.y = 0; knob.style.transform = ''; };
-  stick.addEventListener('pointerup', let_go);
-  stick.addEventListener('pointercancel', let_go);
+  const resetStick = () => {
+    held = null;
+    joy.x = joy.y = 0;
+    knob.style.transform = '';
+  };
+  const releaseStick = e => { if (e.pointerId === held) resetStick(); };
+  stick.addEventListener('pointerup', releaseStick);
+  stick.addEventListener('pointercancel', releaseStick);
+
+  // A switch to another app or tab can take the release event with it.
+  const resetManualMovement = () => {
+    keys.clear();
+    press = null;
+    hero.steer = null;
+    resetStick();
+  };
+  addEventListener('blur', resetManualMovement);
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) resetManualMovement();
+  });
 }
 
 // Action button: bottom right. Does whatever is closest at hand.
