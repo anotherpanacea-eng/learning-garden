@@ -1,5 +1,13 @@
 Third-party material
 
+Phaser 4.3.0
+Copyright (c) 2026 Richard Davey, Phaser Studio Inc.
+https://github.com/phaserjs/phaser/releases/tag/v4.3.0
+The engine world distributes the unmodified dist/phaser.esm.min.js from the
+official npm package. The MIT license is distributed in
+dist/world/vendor/phaser-LICENSE.md. The bundle includes EventEmitter3 5.0.4,
+whose MIT notice is in dist/world/vendor/eventemitter3-LICENSE.
+
 Marble Skill Taxonomy v1
 Copyright Generative Spark, Inc. (Marble)
 https://github.com/withmarbleapp/os-taxonomy

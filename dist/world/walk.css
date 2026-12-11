@@ -1,0 +1,85 @@
+:root {
+  color-scheme: light;
+  color: #362e36;
+  background: #fbefd9;
+  font-family: system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  height: 100vh;
+  height: 100svh;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  overflow: hidden;
+}
+
+header, footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-inline: max(16px, env(safe-area-inset-left)) max(16px, env(safe-area-inset-right));
+}
+header {
+  min-height: 44px;
+  padding-top: env(safe-area-inset-top);
+  font-size: .9rem;
+  border-bottom: 1px solid #d4c29e;
+}
+header p, footer p { margin: 0; }
+summary { cursor: pointer; display: list-item; min-height: 44px; line-height: 44px; }
+details[open] { padding-bottom: 10px; }
+
+main { position: relative; overflow: hidden; background: #94ba77; touch-action: none; }
+#game { position: absolute; inset: 0; }
+#game canvas { display: block; touch-action: none; }
+#load-panel {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  background: #fbefd9;
+}
+#load-panel[hidden] { display: none; }
+button {
+  min-height: 44px;
+  padding-inline: 20px;
+  border-radius: 12px;
+  border: 2px solid #664b68;
+  background: #f0e2f2;
+  color: #392b42;
+  font: inherit;
+}
+button:focus-visible, summary:focus-visible { outline: 3px solid #553575; outline-offset: 2px; }
+
+footer {
+  min-height: 110px;
+  padding-block: 10px max(10px, env(safe-area-inset-bottom));
+  justify-content: flex-start;
+  border-top: 1px solid #d4c29e;
+}
+#thumbstick {
+  position: relative;
+  flex: none;
+  width: 90px;
+  height: 90px;
+  border: 2px solid #836a88;
+  border-radius: 50%;
+  background: #eedff1;
+  box-shadow: inset 0 2px 8px #957b9c51;
+  touch-action: none;
+  user-select: none;
+  cursor: grab;
+}
+#knob {
+  position: absolute;
+  inset: 23px;
+  background: #9c79b1;
+  border: 2px solid #664e78;
+  border-radius: 50%;
+  box-shadow: inset 0 2px 1px #e1c9eb, 0 3px 0 #765b85;
+  pointer-events: none;
+}

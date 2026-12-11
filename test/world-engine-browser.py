@@ -1,0 +1,246 @@
+"""Chromium touch and save-isolation checks for the engine walking candidate."""
+import http.server
+import math
+import os
+from pathlib import Path
+import subprocess
+from threading import Thread
+import time
+from urllib.parse import urlsplit
+
+from playwright.sync_api import expect, sync_playwright
+
+ROOT = Path(__file__).resolve().parents[1]
+# Serve the old world and engine on the same origin without changing either tree.
+PROTOTYPE = 'cd07e5c36cbfcd66b33d7f8ad037f85dd0279558'
+WORLD_SAVE = 'lg-world-prototype-v1'
+SAVED_TOWN = '{"school":"fire","repaired":{"barn":{"colour":2}},"bag":{"petal":3},"future":{"keep":true}}'
+
+
+def serve_world():
+    assets = {
+        '/world/' + name: subprocess.check_output(['git', 'show', f'{PROTOTYPE}:dist/world/{name}'], cwd=ROOT)
+        for name in ('index.html', 'core.mjs', 'world.mjs')
+    }
+    assets['/world/'] = assets['/world/index.html']
+
+    class Handler(http.server.SimpleHTTPRequestHandler):
+        def __init__(self, *args, **kwargs):
+            super().__init__(*args, directory=str(ROOT / 'dist'), **kwargs)
+
+        def do_GET(self):
+            path = urlsplit(self.path).path
+            if self.server.prototype and path in assets:
+                data = assets[path]
+                self.send_response(200)
+                self.send_header('Content-Type', 'text/javascript' if path.endswith('.mjs') else 'text/html')
+                self.send_header('Content-Length', str(len(data)))
+                self.end_headers()
+                self.wfile.write(data)
+            else:
+                super().do_GET()
+
+        def log_message(self, *_):
+            pass
+
+    server = http.server.ThreadingHTTPServer(('127.0.0.1', 0), Handler)
+    server.prototype = False
+    Thread(target=server.serve_forever, daemon=True).start()
+    return server
+
+
+def state(page):
+    return page.evaluate('window.__worldWalk()')
+
+
+def position(page):
+    return tuple(state(page)['hero'].values())
+
+
+def wait_for_position(page, x, y):
+    page.wait_for_function('([x,y]) => {const s = window.__worldWalk(); return !s.routeSteps && '
+                           'Math.hypot(s.hero.x-x,s.hero.y-y) < 1}', arg=[x, y])
+
+
+def wait_for_motion(page, origin):
+    page.wait_for_function('([x,y]) => {const {hero}=window.__worldWalk(); return Math.hypot(hero.x-x,hero.y-y)>8}',
+                           arg=origin)
+
+
+def assert_still(page):
+    before = position(page)
+    page.wait_for_timeout(180)
+    assert math.dist(before, position(page)) < 1, (before, position(page))
+
+
+def tap_world(page, x, y):
+    camera = state(page)['camera']
+    canvas = page.locator('canvas').bounding_box()
+    local_x, local_y = (x - camera['x']) * canvas['width'] / camera['width'], (y - camera['y']) * canvas['height'] / camera['height']
+    assert 0 < local_x < canvas['width'] and 0 < local_y < canvas['height'], (x, y, camera)
+    page.touchscreen.tap(canvas['x'] + local_x, canvas['y'] + local_y)
+
+
+def thumb_center(page):
+    box = page.locator('#thumbstick').bounding_box()
+    assert box['width'] >= 44 and box['height'] >= 44
+    return box['x'] + box['width'] / 2, box['y'] + box['height'] / 2
+
+
+def touch(cdp, stage, *points):
+    cdp.send('Input.dispatchTouchEvent', {'type': stage,
+             'touchPoints': [{'x': x, 'y': y, 'id': identifier} for identifier, x, y in points]})
+
+
+def walk_landscape(page, context, origin, server):
+    url = origin + '/world/'
+    server.prototype = True
+    page.goto(url)
+    page.evaluate('([key, data]) => { localStorage.setItem(key,data); localStorage.setItem("number-garden-v1:explorer-1", "{fixture}"); }',
+                  [WORLD_SAVE, SAVED_TOWN])
+    page.reload()
+    page.wait_for_function('() => window.__world?.town.repaired.barn?.colour === 2')
+    keys = page.evaluate('() => Object.entries(localStorage).sort()')
+    server.prototype = False
+
+    errors, requests = [], []
+    page.on('pageerror', lambda error: errors.append(str(error)))
+    page.on('request', lambda request: requests.append(request.url))
+    began = time.monotonic()
+    page.reload()
+    page.wait_for_function('() => window.__worldWalk?.()')
+    assert state(page)['renderer'] == 2, state(page)
+    assert position(page) == (216, 360)
+    assert len(page.locator('body').inner_text().split()) <= 12
+    assert page.locator('select').count() == 0
+    cdp = context.new_cdp_session(page)
+    cx, cy = thumb_center(page)
+    touch(cdp, 'touchStart', (0, cx, cy))
+    touch(cdp, 'touchMove', (0, cx + 27, cy))
+    wait_for_motion(page, (216, 360))
+    assert time.monotonic() - began < 5
+    touch(cdp, 'touchEnd')
+    assert_still(page)
+
+    tap_world(page, 840, 360)
+    page.wait_for_function('() => window.__worldWalk().routeSteps > 1')
+    page.evaluate('''() => {
+      window.dispatchEvent(new Event('resize'));
+      visualViewport.dispatchEvent(new Event('resize'));
+    }''')
+    wait_for_position(page, 840, 360)
+    assert state(page)['camera']['x'] > 0
+    tap_world(page, 888, 648)
+    wait_for_position(page, 888, 648)
+    tap_world(page, 888, 936)
+    expect(page.locator('#walk-message')).to_have_text('Can’t walk there.', timeout=1000)
+    assert_still(page)
+
+    tap_world(page, 552, 432)
+    page.wait_for_function('() => window.__worldWalk().routeSteps > 1')
+    touch(cdp, 'touchStart', (0, cx + 23, cy))
+    assert state(page)['routeSteps'] == 0, state(page)
+    touch(cdp, 'touchStart', (0, cx + 23, cy), (1, cx - 12, cy - 16))
+    before = position(page)
+    touch(cdp, 'touchMove', (0, cx + 26, cy), (1, cx - 29, cy - 25))
+    wait_for_motion(page, before)
+    assert position(page)[0] > before[0], 'second finger took over the stick'
+    touch(cdp, 'touchCancel')
+    assert_still(page)
+    assert page.locator('#knob').evaluate('knob => knob.style.transform') == ''
+
+    canvas = page.locator('canvas').bounding_box()
+    x, y = canvas['width'] * .55, canvas['y'] + canvas['height'] * .4
+    touch(cdp, 'touchStart', (0, x, y))
+    touch(cdp, 'touchMove', (0, x + 42, y + 27))
+    touch(cdp, 'touchEnd')
+    assert_still(page)
+
+    cdp.send('Emulation.setFocusEmulationEnabled', {'enabled': False})
+    before = position(page)
+    page.keyboard.down('ArrowLeft')
+    wait_for_motion(page, before)
+    other = context.new_page()
+    other_cdp = context.new_cdp_session(other)
+    other_cdp.send('Emulation.setFocusEmulationEnabled', {'enabled': False})
+    other.bring_to_front()
+    page.wait_for_function('() => !document.hasFocus()', polling=50)
+    other.keyboard.up('ArrowLeft')
+    page.bring_to_front()
+    page.wait_for_function('() => document.hasFocus()', polling=50)
+    assert_still(page)
+    other.close()
+
+    tap_world(page, 552, 432)
+    page.wait_for_function('() => window.__worldWalk().routeSteps > 1')
+    page.set_viewport_size({'width': 820, 'height': 1180})
+    page.wait_for_function('() => { const s=window.__worldWalk(); return s.camera.width===820 && !s.routeSteps; }')
+    assert_still(page)
+    tap_world(page, 888, 648)
+    wait_for_position(page, 888, 648)
+    page.reload()
+    page.wait_for_function('() => window.__worldWalk?.()')
+    assert position(page) == (216, 360)
+    assert page.evaluate('() => Object.entries(localStorage).sort()') == keys
+    assert page.evaluate('async () => (await navigator.serviceWorker.getRegistrations()).length') == 0
+    assert all(urlsplit(url.removeprefix('blob:')).netloc == urlsplit(origin).netloc for url in requests), requests
+    assert not errors, errors
+
+    server.prototype = True
+    page.reload()
+    page.wait_for_function('() => window.__world?.town.repaired.barn?.colour === 2')
+    assert page.evaluate('(key) => localStorage.getItem(key)', WORLD_SAVE) == SAVED_TOWN
+    server.prototype = False
+    for route in ('/', '/play/', '/#cafe'):
+        assert page.goto(origin + route).ok, route
+        if route == '/#cafe':
+            expect(page.locator('main')).to_contain_text('Café')
+    print('WebGL landscape: gesture, route, collision, interruption, and save preservation passed.')
+
+
+def walk_small_portrait(browser, origin):
+    page = browser.new_page(viewport={'width': 390, 'height': 650}, has_touch=True, reduced_motion='reduce')
+    page.set_default_timeout(6000)
+    url = origin + '/world/'
+    page.route('**/maps/farm-tiles.png', lambda route: route.abort())
+    page.goto(url)
+    expect(page.locator('#load-message')).to_have_text('The path didn’t open.')
+    page.unroute('**/maps/farm-tiles.png')
+    page.get_by_role('button', name='Try again').tap()
+    page.wait_for_function('() => window.__worldWalk?.()')
+    assert state(page)['renderer'] == 1, state(page)
+    canvas = page.locator('canvas').bounding_box()
+    stick = page.locator('#thumbstick').bounding_box()
+    assert canvas['y'] + canvas['height'] <= stick['y']
+    assert canvas['width'] == 390
+    cdp = page.context.new_cdp_session(page)
+    cx, cy = thumb_center(page)
+    start = position(page)
+    touch(cdp, 'touchStart', (0, cx + 23, cy))
+    wait_for_motion(page, start)
+    touch(cdp, 'touchEnd')
+    assert_still(page)
+    tap_world(page, 360, 360)
+    wait_for_position(page, 360, 360)
+    print('Canvas small portrait: retry, controls, touch, and tap arrival passed.')
+
+
+def main():
+    with serve_world() as server, sync_playwright() as pw:
+        origin = f'http://127.0.0.1:{server.server_port}'
+        chrome = os.environ.get('CHROME_PATH')
+        options = {'executable_path': chrome} if chrome else {}
+        try:
+            with pw.chromium.launch(args=['--enable-unsafe-swiftshader'], **options) as browser:
+                context = browser.new_context(viewport={'width': 1024, 'height': 768}, has_touch=True)
+                page = context.new_page()
+                page.set_default_timeout(7000)
+                walk_landscape(page, context, origin, server)
+            with pw.chromium.launch(args=['--disable-webgl'], **options) as browser:
+                walk_small_portrait(browser, origin)
+        finally:
+            server.shutdown()
+
+
+if __name__ == '__main__':
+    main()

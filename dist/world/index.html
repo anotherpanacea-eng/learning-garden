@@ -1,142 +1,40 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Mending Hollow (prototype)</title>
-<link rel="icon" href="../favicon-32x32.png">
-<style>
-:root { --ink:#3b2f2a; --paper:#fff6dc; --edge:#5a4636; }
-* { box-sizing:border-box; }
-html, body { margin:0; height:100%; overflow:hidden; background:#3d6b3a; color:var(--ink);
-  font:600 clamp(16px,2.3vmin,22px)/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;
-  -webkit-user-select:none; user-select:none; -webkit-touch-callout:none; }
-#world { position:fixed; inset:0; width:100vw; height:100vh; touch-action:none; display:block; }
-#things { position:fixed; inset:0; pointer-events:none; }
-#things > * { pointer-events:auto; }
-.spot { position:absolute; left:0; top:0; border:0; padding:0; margin:0; background:transparent; cursor:pointer;
-  border-radius:16px; touch-action:none; color:inherit; font:inherit; }
-.spot:focus-visible, button:focus-visible, a:focus-visible { outline:4px solid #124b9a; outline-offset:2px; }
-.item { display:grid; place-items:center; font-size:30px; line-height:1; filter:drop-shadow(0 3px 0 #0003); }
-.item span { display:block; }
-@media (prefers-reduced-motion:no-preference) {
-  .item span { animation:bob 1.6s ease-in-out infinite; }
-  .pulse { animation:pulse 1.2s ease-in-out infinite; }
-}
-@keyframes bob { 50% { transform:translateY(-5px) rotate(6deg); } }
-@keyframes pulse { 50% { transform:scale(1.12); } }
-#hero { cursor:grab; }
-#hint { position:absolute; left:0; top:0; font-size:40px; pointer-events:none; }
-
-/* Heads-up pieces */
-.hud { position:fixed; display:flex; gap:8px; align-items:center; z-index:5; }
-#bag { left:max(10px,env(safe-area-inset-left)); top:10px; flex-wrap:wrap; max-width:46vw; }
-.chip { display:flex; align-items:center; gap:4px; background:var(--paper); border:3px solid var(--edge);
-  border-radius:999px; padding:2px 12px 2px 8px; font-size:24px; box-shadow:0 3px 0 #0003; }
-.chip b { font-size:20px; }
-#job { right:max(10px,env(safe-area-inset-right)); top:10px; min-height:52px; background:var(--paper); border:3px solid var(--edge);
-  border-radius:20px; padding:4px 12px; font-size:24px; box-shadow:0 3px 0 #0003; cursor:pointer; color:inherit; font-family:inherit; }
-#job b { font-size:20px; margin-right:2px; }
-#job .gap { width:10px; display:inline-block; }
-#menu-btn { right:max(10px,env(safe-area-inset-right)); bottom:10px; width:56px; height:56px; border-radius:50%;
-  border:3px solid var(--edge); background:var(--paper); font-size:26px; box-shadow:0 3px 0 #0003; cursor:pointer; }
-#toast { position:fixed; left:50%; bottom:22px; transform:translateX(-50%); z-index:6; max-width:min(92vw,600px);
-  background:var(--paper); border:3px solid var(--edge); border-radius:22px; padding:10px 18px; box-shadow:0 5px 0 #0003;
-  display:flex; gap:12px; align-items:center; font-size:clamp(18px,2.6vmin,24px); pointer-events:none; }
-#toast .who { font-size:40px; line-height:1; }
-#toast[hidden], [hidden] { display:none !important; }
-#fade { position:fixed; inset:0; background:#fff; opacity:0; pointer-events:none; transition:opacity .35s; z-index:8; }
-#fade.on { opacity:.9; }
-
-/* Panels */
-#panel { position:fixed; inset:0; z-index:10; display:grid; place-items:center; background:#1f2a1c88; padding:12px; }
-.card { position:relative; background:var(--paper); border:4px solid var(--edge); border-radius:28px; padding:18px 22px;
-  width:min(96vw,920px); max-height:96vh; overflow:auto; box-shadow:0 10px 0 #0004; text-align:center; }
-.card h2 { margin:4px 44px 10px; font:700 clamp(22px,3.6vmin,34px)/1.15 Georgia,"Times New Roman",serif; }
-.card p { margin:6px 0; }
-.close { position:absolute; right:10px; top:10px; width:52px; height:52px; border-radius:50%; border:3px solid var(--edge);
-  background:#fff; font-size:24px; cursor:pointer; color:inherit; }
-.big { font-size:56px; line-height:1.1; }
-.row { display:flex; flex-wrap:wrap; justify-content:center; gap:12px; margin:12px 0; }
-.btn { border:3px solid var(--edge); background:#fff; border-radius:20px; min-height:60px; min-width:64px; padding:6px 16px;
-  font:inherit; color:inherit; cursor:pointer; box-shadow:0 4px 0 var(--edge); }
-.btn:active { transform:translateY(3px); box-shadow:0 1px 0 var(--edge); }
-.btn.go { background:#ffe58a; }
-.school { width:118px; height:118px; display:grid; place-items:center; gap:0; padding:6px; }
-.school .big { font-size:48px; }
-.swatch { width:76px; height:76px; border-radius:50%; }
-.biz { width:120px; display:grid; place-items:center; }
-.biz .big { font-size:44px; }
-
-/* Brew bench */
-.brew { display:grid; grid-template-columns:1fr 1.25fr 1fr; gap:14px; align-items:center; margin-top:8px; }
-.recipe { background:#fff; border:3px dashed #b79a72; border-radius:18px; padding:8px 12px; display:inline-flex; gap:18px;
-  flex-wrap:wrap; justify-content:center; font-size:22px; }
-.recipe span { white-space:nowrap; }
-.recipe .ic { font-size:30px; vertical-align:middle; }
-.bagcol { display:flex; flex-direction:column; gap:10px; align-items:center; }
-.token { position:relative; width:76px; height:76px; border-radius:22px; border:3px solid var(--edge); background:#fff;
-  font-size:40px; display:grid; place-items:center; touch-action:none; cursor:grab; box-shadow:0 4px 0 var(--edge); }
-.token i { position:absolute; right:-8px; top:-8px; font-style:normal; font-size:18px; background:#ffe58a;
-  border:2px solid var(--edge); border-radius:999px; min-width:30px; padding:0 6px; }
-.token.empty { opacity:.35; }
-.held { z-index:20; cursor:grabbing; }
-.potzone { position:relative; height:250px; display:grid; place-items:center; }
-#pot { position:relative; width:230px; height:190px; border-radius:30px 30px 110px 110px; background:#2e2a33;
-  border:6px solid #17141a; overflow:hidden; display:grid; place-items:center; }
-#pot .water { position:absolute; left:0; right:0; bottom:0; background:#5fb3e8; transition:height .4s; }
-#pot .stuff { position:relative; display:flex; flex-wrap:wrap; gap:2px; justify-content:center; max-width:190px; font-size:32px; }
-#pot .stuff button { background:none; border:0; font-size:32px; padding:0 2px; cursor:pointer; }
-#pot.glow { box-shadow:0 0 40px 14px #ffe58a; }
-#brew-oops { position:absolute; top:-6px; font-size:80px; pointer-events:none; }
-@media (prefers-reduced-motion:no-preference) { #brew-oops { animation:pop 1.2s ease-out; } }
-@keyframes pop { from { transform:translateY(60px) scale(.3); } 40% { transform:translateY(-30px) scale(1.2); } }
-.jugcol { display:flex; flex-direction:column; align-items:center; gap:8px; }
-#jug { position:relative; width:110px; height:220px; border:5px solid #6a8aa0; border-top-width:0; border-radius:0 0 22px 22px;
-  background:#eaf6ffcc; touch-action:none; cursor:grab; overflow:visible; }
-#jug .fill { position:absolute; left:0; right:0; bottom:0; background:#5fb3e8; border-radius:0 0 16px 16px; transition:height .25s; pointer-events:none; }
-#jug .mark { position:absolute; left:-14px; right:-14px; height:32px; transform:translateY(50%); border:0; background:none; cursor:pointer; padding:0; }
-#jug .mark::after { content:""; position:absolute; left:14px; width:46px; top:50%; border-top:4px solid #33536a; }
-#jug .handle { position:absolute; right:-28px; top:30px; width:30px; height:90px; border:6px solid #6a8aa0; border-left:0; border-radius:0 30px 30px 0; pointer-events:none; }
-#brew-msg { min-height:2.6em; display:grid; place-items:center; font-size:clamp(18px,2.6vmin,24px); }
-.minijug { display:inline-block; position:relative; width:34px; height:56px; border:3px solid #6a8aa0; border-top:0; border-radius:0 0 8px 8px; vertical-align:middle; background:#eaf6ff; }
-.minijug i { position:absolute; left:0; right:0; bottom:0; background:#5fb3e8; }
-.minijug s { position:absolute; left:0; width:12px; border-top:2px solid #33536a; }
-@media (max-width:700px) { .brew { grid-template-columns:1fr; } .potzone { height:210px; } #pot { width:190px; height:160px; } }
-
-/* Touch controls: joystick bottom left, action buttons bottom right */
-#stick { position:fixed; left:max(22px,env(safe-area-inset-left)); bottom:max(22px,env(safe-area-inset-bottom)); width:150px; height:150px;
-  border-radius:50%; background:#fff6dc66; border:4px solid #5a463699; z-index:5; touch-action:none; }
-#knob { position:absolute; left:50%; top:50%; width:66px; height:66px; margin:-33px 0 0 -33px; border-radius:50%;
-  background:var(--paper); border:4px solid var(--edge); box-shadow:0 4px 0 #0003; pointer-events:none; }
-#actions { position:fixed; right:max(22px,env(safe-area-inset-right)); bottom:max(22px,env(safe-area-inset-bottom)); z-index:5;
-  display:grid; grid-template-columns:auto auto; grid-template-rows:auto auto; gap:10px; align-items:end; pointer-events:none; }
-#actions > * { pointer-events:auto; }
-#bag { pointer-events:none; }
-#act { grid-column:2; grid-row:1 / span 2; width:104px; height:104px; border-radius:50%; border:4px solid var(--edge);
-  background:#ffe58a; font-size:48px; box-shadow:0 6px 0 var(--edge); cursor:pointer; touch-action:none; }
-#act.idle { background:var(--paper); opacity:.6; }
-#act:active { transform:translateY(4px); box-shadow:0 2px 0 var(--edge); }
-#book { grid-column:1; grid-row:2; width:66px; height:66px; border-radius:50%; border:3px solid var(--edge); background:var(--paper);
-  font-size:30px; box-shadow:0 4px 0 var(--edge); cursor:pointer; }
-#menu-btn { top:76px; bottom:auto; width:52px; height:52px; font-size:22px; }
-@media (max-width:700px) { #toast { bottom:190px; } }
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Mending Hollow · Walking preview</title>
+  <link rel="icon" href="../garden.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./walk.css">
 </head>
 <body>
-<canvas id="world" aria-label="The farm and the town. Tap somewhere to walk there."></canvas>
-<div id="things"></div>
-<div id="bag" class="hud" aria-label="Your bag" aria-live="polite"></div>
-<button id="job" class="hud" type="button" aria-label="What to make next"></button>
-<button id="menu-btn" class="hud" type="button" aria-label="Grown-up menu">⚙️</button>
-<div id="stick" role="group" aria-label="Walk: drag the circle"><div id="knob"></div></div>
-<div id="actions">
-  <button id="book" type="button" aria-label="What to make next">📜</button>
-  <button id="act" type="button" class="idle" aria-label="Do something here">✋</button>
-</div>
-<div id="toast" role="status" aria-live="polite" hidden></div>
-<div id="fade"></div>
-<div id="panel" hidden></div>
-<script type="module" src="./world.mjs"></script>
+  <header>
+    <p>This walk doesn’t save.</p>
+    <details>
+      <summary>Help</summary>
+      <p>Drag the thumbstick, tap the path, or use the arrow keys.</p>
+    </details>
+  </header>
+  <main id="farm" aria-label="Farmhouse, path, and meadow">
+    <div id="game"></div>
+    <div id="load-panel">
+      <p id="load-message" role="status">Opening the path…</p>
+      <button id="retry" type="button" hidden>Try again</button>
+    </div>
+  </main>
+  <footer>
+    <div id="thumbstick" role="group" aria-label="Walk with the thumbstick">
+      <div id="knob" aria-hidden="true"></div>
+    </div>
+    <p id="walk-message" role="status"></p>
+  </footer>
+  <script type="module">
+    const retry = document.querySelector('#retry');
+    retry.addEventListener('click', () => location.reload());
+    import('./walk.mjs').catch(() => {
+      document.querySelector('#load-message').textContent = 'The path didn’t open.';
+      retry.hidden = false;
+    });
+  </script>
 </body>
 </html>

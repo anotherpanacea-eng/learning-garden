@@ -1,0 +1,88 @@
+const FOOT_RADIUS = 10;
+const directions = [[1, 0], [0, 1], [-1, 0], [0, -1]];
+
+export function farmFromTiled(data) {
+  const {width, height, tilewidth: size} = data;
+  const ground = data.layers.find(layer => layer.name === 'Ground')?.data;
+  const obstacles = data.layers.find(layer => layer.name === 'Obstacles')?.data;
+  const spawn = data.layers.find(layer => layer.name === 'Markers')?.objects.find(object => object.name === 'Spawn');
+  if (ground?.length !== width * height || obstacles?.length !== ground.length || !spawn?.point) {
+    throw new Error('The farm map is incomplete.');
+  }
+  const terrain = data.tilesets[0];
+  const solid = new Set(terrain.tiles.filter(tile => tile.properties.some(property =>
+    property.name === 'solid' && property.value === true)).map(tile => tile.id + terrain.firstgid));
+  const map = {width, height, size, blocked: ground.map((tile, i) => solid.has(tile) || obstacles[i] !== 0),
+    spawn: {x: spawn.x, y: spawn.y}};
+  if (!canStand(map, spawn.x, spawn.y)) throw new Error('The farm door is blocked.');
+  return map;
+}
+
+function openTile(map, x, y) {
+  return x >= 0 && x < map.width && y >= 0 && y < map.height && !map.blocked[y * map.width + x];
+}
+
+export function canStand(map, x, y) {
+  const size = map.size;
+  const minX = Math.floor((x - FOOT_RADIUS) / size), maxX = Math.floor((x + FOOT_RADIUS) / size);
+  const minY = Math.floor((y - FOOT_RADIUS) / size), maxY = Math.floor((y + FOOT_RADIUS) / size);
+  for (let col = minX; col <= maxX; col++) {
+    for (let row = minY; row <= maxY; row++) {
+      if (openTile(map, col, row)) continue;
+      const nearestX = Math.max(col * size, Math.min(x, (col + 1) * size));
+      const nearestY = Math.max(row * size, Math.min(y, (row + 1) * size));
+      if (Math.hypot(x - nearestX, y - nearestY) < FOOT_RADIUS) return false;
+    }
+  }
+  return true;
+}
+
+export function walkBy(map, from, dx, dy, slide = true) {
+  let {x, y} = from;
+  const steps = Math.max(1, Math.ceil(Math.hypot(dx, dy) / (FOOT_RADIUS / 2)));
+  const stepX = dx / steps, stepY = dy / steps;
+  for (let i = 0; i < steps; i++) {
+    if (canStand(map, x + stepX, y + stepY)) {
+      x += stepX;
+      y += stepY;
+    } else if (slide) {
+      if (canStand(map, x + stepX, y)) x += stepX;
+      if (canStand(map, x, y + stepY)) y += stepY;
+    } else {
+      break;
+    }
+  }
+  return {x, y};
+}
+
+export function routeTo(map, from, target) {
+  const {size, width, height} = map;
+  const x = Math.floor(target.x / size), y = Math.floor(target.y / size);
+  if (!openTile(map, x, y)) return null;
+  const start = Math.floor(from.y / size) * width + Math.floor(from.x / size);
+  const goal = y * width + x;
+  if (start === goal) return [];
+
+  // Four-way steps keep each segment between the centers of open tiles.
+  const parent = new Int32Array(width * height).fill(-1);
+  parent[start] = start;
+  const queue = [start];
+  for (let i = 0; i < queue.length && parent[goal] < 0; i++) {
+    const here = queue[i];
+    for (const [dx, dy] of directions) {
+      const col = here % width + dx, row = Math.floor(here / width) + dy;
+      const next = row * width + col;
+      if (!openTile(map, col, row) || parent[next] >= 0) continue;
+      parent[next] = here;
+      queue.push(next);
+    }
+  }
+  if (parent[goal] < 0) return null;
+
+  const route = [];
+  for (let index = goal; ; index = parent[index]) {
+    route.push({x: (index % width + .5) * size, y: (Math.floor(index / width) + .5) * size});
+    if (index === start) break;
+  }
+  return route.reverse();
+}
