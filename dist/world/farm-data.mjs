@@ -1,4 +1,5 @@
 import {BUSINESSES, COLOURS, INGREDIENTS, SCHOOLS, SITES, readSave} from './core.mjs';
+import {nextRequest} from './cauldron-core.mjs';
 
 export const farmVersion = 1;
 export const copyFormat = 'learning-garden-world-farm';
@@ -32,21 +33,26 @@ export function readableFarm(farm) {
 }
 
 export function applyRound(previous, round) {
-  const places = {...previous.places};
-  if (round.repaired && places.barn?.state !== 'mended') {
-    places.barn = {...places.barn, version: places.barn?.version ?? 1, state: 'mended'};
+  const bag = {...previous.bag};
+  for (const id of bagIds) {
+    if (id in round.bag || id in round.pot) bag[id] = (round.bag[id] ?? 0) + (round.pot[id] ?? 0);
   }
-  return {...previous,
-    bag: {...previous.bag, petal: round.bag.petal + round.pot.petal, acorn: round.bag.acorn + round.pot.acorn},
-    picked: [...round.picked], potion: round.potion, places};
+  return {...previous, bag, picked: [...round.picked], potion: round.potion, places: {...previous.places, ...round.places},
+    job: round.job, school: round.school ?? previous.school ?? null, broom: round.broom, egg: round.egg};
 }
 
 export function loadRound(round, progress) {
   round.close();
-  round.bag = {petal: progress.bag?.petal ?? 0, acorn: progress.bag?.acorn ?? 0};
+  round.bag = {petal: 0, acorn: 0};
+  for (const id of bagIds) if (count(progress.bag?.[id])) round.bag[id] = progress.bag[id];
   round.picked = new Set(progress.picked ?? []);
   round.potion = progress.potion === true;
-  round.repaired = progress.places?.barn?.state === 'mended';
+  round.places = {...progress.places};
+  round.school = schoolIds.includes(progress.school) ? progress.school : null;
+  round.broom = progress.broom === true;
+  round.egg = progress.egg === true;
+  round.job = siteIds.includes(progress.job) && !round.isMended(progress.job)
+    ? progress.job : nextRequest(round.places);
 }
 
 export function previewLegacy(raw) {

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Mending Hollow · Farm preview</title>
+  <title>Mending Hollow · World preview</title>
   <link rel="icon" href="../garden.svg" type="image/svg+xml">
   <link rel="stylesheet" href="./walk.css">
 </head>
@@ -11,12 +11,13 @@
   <header>
     <div id="visit-line"><p id="visit-status" role="status">This visit isn’t saved.</p><p id="farm-hero-name"></p></div>
     <button id="open-farm-panel" type="button" aria-label="Open grown-up panel"><span aria-hidden="true">⚙️</span></button>
+    <button id="broom-mode" type="button" aria-label="Fly on the broom" aria-pressed="false" hidden>🧹</button>
     <details>
       <summary>Help</summary>
       <p>Drag the thumbstick, tap the path, or use the arrow keys.</p>
     </details>
   </header>
-  <main id="farm" tabindex="-1" aria-label="Farmhouse, path, and meadow">
+  <main id="farm" tabindex="-1" aria-label="Farmhouse, woods, Willowbank, shore and island">
     <div id="game"></div>
     <div id="load-panel">
       <p id="load-message" role="status">Opening the path…</p>
@@ -31,6 +32,8 @@
       <div id="bag-bits" role="group" aria-label="Bag">
         <span role="img" aria-label="0 moonpetals">🌸 <span id="bag-petal">0</span></span>
         <span role="img" aria-label="0 acorns">🌰 <span id="bag-acorn">0</span></span>
+        <span role="img" aria-label="0 mushrooms" hidden>🍄 <span id="bag-mushroom">0</span></span>
+        <span role="img" aria-label="0 shells" hidden>🐚 <span id="bag-shell">0</span></span>
         <span id="potion-bag" role="img" aria-label="Mending potion" hidden>⚗️</span>
       </div>
       <button id="farm-action" type="button" hidden></button>
@@ -91,15 +94,23 @@
         <button id="close-request" type="submit" aria-label="Close request">×</button>
       </div>
     </form>
-    <div id="barn-pictures" class="recipe-pictures" role="group" aria-label="The barn recipe">
-      <span role="img" aria-label="Two moonpetals">🌸🌸</span>
-      <span role="img" aria-label="One acorn">🌰</span>
-      <span id="request-jug" class="jug-row" role="img"></span>
-    </div>
+    <div id="barn-pictures" class="recipe-pictures" role="group" aria-label="The barn recipe"></div>
+    <p id="potion-target"></p>
     <div class="dialog-actions">
       <button id="hear-request" type="button" hidden>Hear</button>
+      <button id="select-request" type="button" hidden>Use this recipe</button>
       <button id="deliver-potion" type="button" hidden>Offer potion</button>
+      <button id="repaint-site" type="button" hidden>Paint it</button>
     </div>
+    <section id="paint-panel" hidden>
+      <h2>Choose a colour</h2>
+      <div id="paint-colours" class="dialog-actions"></div>
+      <div id="choose-business" hidden>
+        <h2>Choose a business</h2>
+        <div id="paint-businesses" class="dialog-actions"></div>
+      </div>
+      <button id="finish-repair" type="button">Finish repair</button>
+    </section>
     <p id="barn-result" class="reaction" role="status"><span data-picture aria-hidden="true"></span><span data-message></span></p>
   </dialog>
   <dialog id="cauldron-panel" aria-labelledby="cauldron-title">
@@ -114,17 +125,12 @@
       <div class="compare-water">
         <section aria-label="Request">
           <h2>Request</h2>
-          <div class="recipe-pictures">
-            <span role="img" aria-label="Two moonpetals">🌸🌸</span>
-            <span role="img" aria-label="One acorn">🌰</span>
-            <span id="recipe-jug" class="jug-row" role="img"></span>
-          </div>
+          <div id="recipe-pictures" class="recipe-pictures"></div>
         </section>
         <section id="pot-drop" aria-label="Pot">
           <h2 id="poured-label">In the pot</h2>
           <div class="recipe-pictures">
-            <button id="remove-petal" type="button" aria-label="Return a moonpetal"><span aria-hidden="true"><span data-items></span> <span data-count>0</span></span></button>
-            <button id="remove-acorn" type="button" aria-label="Return an acorn"><span aria-hidden="true"><span data-items></span> <span data-count>0</span></span></button>
+            <div id="pot-ingredients" class="dialog-actions"></div>
             <span id="poured-jug" class="jug-row" role="img"></span>
           </div>
         </section>
@@ -132,28 +138,28 @@
       <div class="mix-tools">
         <section aria-label="Bag">
           <h2>Bag</h2>
-          <div class="dialog-actions">
-            <button id="add-petal" type="button" aria-label="Add a moonpetal"><span aria-hidden="true">🌸 <span data-count>0</span></span></button>
-            <button id="add-acorn" type="button" aria-label="Add an acorn"><span aria-hidden="true">🌰 <span data-count>0</span></span></button>
-          </div>
+          <div id="mix-ingredients" class="dialog-actions"></div>
         </section>
         <section aria-label="Jug">
           <h2>Jug</h2>
           <div class="dialog-actions">
             <span id="mix-jug" class="jug-row" role="img"></span>
-            <button id="fill-half" type="button" aria-label="Fill halfway" aria-pressed="false">½</button>
-            <button id="fill-full" type="button" aria-label="Fill to the top" aria-pressed="false">Full</button>
+            <div id="jug-marks" class="dialog-actions" aria-label="Jug marks"></div>
             <button id="pour" type="button">Pour</button>
           </div>
         </section>
       </div>
       <details id="cauldron-help">
         <summary>Help</summary>
-        <div class="worked-jug"><span id="help-jug" class="jug-row" role="img"></span><p>One of two equal sections is half a jug.</p><button id="hear-help" type="button" hidden>Hear</button></div>
+        <div class="worked-jug"><span id="help-request-jug" class="jug-row" role="img"></span><span id="help-jug" class="jug-row" role="img"></span><p id="help-jug-explanation"></p><button id="hear-help" type="button" hidden>Hear</button></div>
       </details>
     </div>
     <button id="stir" type="button">Stir</button>
     <p id="mix-done" hidden></p>
+    <section id="school-choice" hidden>
+      <h2>Choose your magic</h2>
+      <div id="school-options" class="dialog-actions"></div>
+    </section>
     <p id="round-message" class="reaction" role="status"><span data-picture aria-hidden="true"></span><span data-message></span></p>
   </dialog>
 

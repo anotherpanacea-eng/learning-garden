@@ -116,6 +116,8 @@ def save_repair_and_race(browser, origin):
     expect(page.locator('#potion-bag')).to_be_visible()
     reach(page, 264, 408, 'Talk to the neighbour')
     tap(page, 'Offer potion')
+    tap(page, 'Colour 1')
+    tap(page, 'Finish repair')
     expect(page.locator('#visit-status')).to_have_text('Farm saved.')
     reload_farm(page, 'Sunflower')
     reach(page, 264, 408, 'Talk to the neighbour')

@@ -1,0 +1,206 @@
+"""Play the five repaired places, school, ferry, broom and egg through real controls."""
+import json
+import math
+import os
+from pathlib import Path
+import runpy
+import time
+
+from playwright.sync_api import TimeoutError, expect, sync_playwright
+
+farm = runpy.run_path(str(Path(__file__).with_name('world-farm-browser.py')))
+walking = farm['walking']
+tap = farm['tap']
+route_help = '''async target => {
+  if (!window.testMap) {
+    const {farmFromTiled, routeTo, canStand} = await import('./walk-core.mjs');
+    const map = farmFromTiled(await (await fetch('./maps/farm.json')).json());
+    window.testMap = {map, routeTo, canStand};
+  }
+  const {map, routeTo} = window.testMap;
+  const {hero, camera} = window.__worldWalk();
+  const route = routeTo(map, hero, {x:target[0],y:target[1]}) ?? [];
+  return route.filter(point => Math.hypot(point.x - hero.x, point.y - hero.y) > 39 &&
+    point.x > camera.x + 4 && point.x < camera.x + camera.width - 4 &&
+    point.y > camera.y + 4 && point.y < camera.y + camera.height - 4).at(-1);
+}'''
+
+
+def move_close(page, x, y, label=None):
+    action = page.get_by_role('button', name=label, exact=True) if label else None
+    # A ferry moves the hero immediately. Phaser follows on its next rendered frame.
+    page.evaluate('() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)))')
+    for _ in range(12):
+        if action and action.is_visible():
+            return
+        pos = walking['position'](page)
+        if not action and math.dist(pos, (x, y)) < 1:
+            return
+        next_point = page.evaluate(route_help, [x, y])
+        if not next_point:
+            if action and math.dist(pos, (x, y)) < 39:
+                walking['tap_world'](page, x, y)
+                return
+            raise AssertionError(('No visible next step', pos, (x, y), label))
+        destination = next_point['x'], next_point['y']
+        walking['tap_world'](page, *destination)
+        if action and destination == (x, y):
+            return
+        walking['wait_for_position'](page, *destination)
+    raise AssertionError(('Too many steps to move', x, y, label))
+
+
+def use(page, x, y, label):
+    move_close(page, x, y, label)
+    action = page.get_by_role('button', name=label, exact=True)
+    dialog = page.locator('dialog[open]')
+    confirmations = {'Sail to the island': 'You reached the island.', 'Sail to the mainland': 'You reached the mainland.',
+                     'Look at the egg': 'You found a warm dragon egg!', 'Talk to the coven': 'The coven taught you to fly.'}
+    if label in confirmations:
+        result = page.locator('#round-world-message [data-message]').filter(has_text=confirmations[label])
+    else:
+        result = dialog
+    try:
+        action.or_(dialog).or_(result).first.wait_for()
+    except TimeoutError as error:
+        raise AssertionError((label, walking['state'](page), page.locator('#farm-action').text_content(),
+                              page.locator('#round-world-message [data-message]').text_content())) from error
+    if action.is_visible() and not dialog.count() and not result.is_visible():
+        tap(page, label)
+
+
+def mix(page, items, marks):
+    use(page, 360, 408, 'Open the cauldron')
+    for item in items:
+        tap(page, item)
+    for mark in marks:
+        tap(page, mark)
+        tap(page, 'Pour')
+    tap(page, 'Stir')
+    expect(page.locator('#round-message')).to_contain_text('A mending potion!', timeout=1000)
+    expect(page.locator('#visit-status')).to_have_text('Farm saved.')
+
+
+def finish_building(page, colour, business=None):
+    tap(page, 'Offer potion')
+    tap(page, f'Colour {colour}')
+    if business:
+        tap(page, business)
+    tap(page, 'Finish repair')
+    expect(page.locator('#barn-result')).to_contain_text('is mended!')
+    expect(page.locator('#visit-status')).to_have_text('Farm saved.')
+    tap(page, 'Close request')
+
+
+def journey(browser, origin):
+    page = browser.new_page(viewport={'width': 1024, 'height': 768}, has_touch=True, service_workers='block')
+    page.set_default_timeout(13000)
+    errors = []
+    page.on('pageerror', lambda error: errors.append(str(error)))
+    farm['begin'](page, origin)
+    tap(page, 'Just explore')
+    farm['panel'](page)
+    # A format-1 copy with settled supplies but none of the parity additions.
+    seed = json.dumps({'format': 'learning-garden-world-farm', 'version': 1, 'progress': {
+        'bag': {'petal': 7, 'acorn': 5, 'mushroom': 4, 'shell': 5}, 'picked': [], 'potion': False, 'places': {},
+    }}).encode()
+    page.locator('#farm-file').set_input_files({'name': 'earlier-farm.json', 'mimeType': 'application/json', 'buffer': seed})
+    tap(page, 'Choose Sunflower')
+    tap(page, 'Create farm')
+    expect(page.locator('#visit-status')).to_have_text('Farm saved.')
+
+    started = time.monotonic()
+    mix(page, ['Add a moonpetal', 'Add a moonpetal', 'Add an acorn'], ['Fill halfway'])
+    expect(page.get_by_role('button', name='Choose Fire magic')).to_be_visible()
+    farm['reload_farm'](page, 'Sunflower')
+    use(page, 360, 408, 'Open the cauldron')
+    tap(page, 'Choose Fire magic')
+    expect(page.locator('#visit-status')).to_have_text('Farm saved.')
+    tap(page, 'Close cauldron')
+    use(page, 264, 408, 'Talk to the neighbour')
+    finish_building(page, 3)
+    assert time.monotonic() - started < 120
+
+    mix(page, ['Add a moonpetal'] * 3 + ['Add a mushroom'], ['Fill to mark 1 of 4'] * 2)
+    tap(page, 'Close cauldron')
+    use(page, 1992, 648, 'Visit the cottage')
+    expect(page.locator('#potion-target')).to_have_text('Your potion is for the first shop.')
+    expect(page.get_by_role('button', name='Offer potion')).to_have_count(0)
+    tap(page, 'Close request')
+    use(page, 1656, 552, 'Visit the first shop')
+    tap(page, 'Offer potion')
+    tap(page, 'Colour 2')
+    expect(page.get_by_role('button', name='Finish repair')).to_be_disabled()
+    farm['reload_farm'](page, 'Sunflower')
+    expect(page.locator('#potion-bag')).to_be_visible()
+    use(page, 1656, 552, 'Visit the first shop')
+    finish_building(page, 2, 'Bookshop')
+    use(page, 1656, 552, 'Visit the first shop')
+    tap(page, 'Paint it')
+    tap(page, 'Colour 5')
+    tap(page, 'Finish repair')
+    expect(page.locator('#barn-result')).to_contain_text('new colour')
+    tap(page, 'Close request')
+
+    mix(page, ['Add a mushroom'] * 2 + ['Add an acorn'] * 2, ['Fill to mark 2 of 3'])
+    tap(page, 'Close cauldron')
+    use(page, 1992, 648, 'Visit the cottage')
+    finish_building(page, 4)
+
+    mix(page, ['Add a shell'] * 2 + ['Add a moonpetal'] * 2 + ['Add a mushroom'], ['Fill to mark 3 of 4'])
+    tap(page, 'Close cauldron')
+    use(page, 1848, 840, 'Visit the second shop')
+    finish_building(page, 6, 'Flower shop')
+
+    mix(page, ['Add a shell'] * 3 + ['Add an acorn'] * 2, ['Fill to mark 2 of 6'])
+    tap(page, 'Close cauldron')
+    use(page, 1176, 888, 'Visit the boat')
+    tap(page, 'Offer potion')
+    expect(page.locator('#barn-result')).to_contain_text('The boat is mended!')
+    tap(page, 'Close request')
+
+    use(page, 1272, 936, 'Sail to the island')
+    walking['wait_for_position'](page, 1320, 1128)
+    use(page, 1368, 1176, 'Look at the egg')
+    expect(page.locator('#round-world-message')).to_contain_text('dragon egg')
+    use(page, 1272, 1080, 'Sail to the mainland')
+    walking['wait_for_position'](page, 1320, 888)
+    use(page, 1944, 648, 'Talk to the coven')
+    expect(page.get_by_role('button', name='Fly on the broom')).to_be_visible()
+    move_close(page, 1320, 888)
+    tap(page, 'Fly on the broom')
+    walking['tap_world'](page, 1320, 984)
+    walking['wait_for_position'](page, 1320, 984)
+    tap(page, 'Fly on the broom')
+    assert page.evaluate('''() => {
+      const {x,y} = window.__worldWalk().hero;
+      return window.testMap.canStand(window.testMap.map, x, y);
+    }''')
+
+    farm['panel'](page)
+    full = farm['download'](page, 'Save a copy')
+    state = json.loads(full)['progress']
+    assert all(state['places'][place]['state'] == 'mended' for place in ('barn', 'shopA', 'cottage', 'shopB', 'boat'))
+    assert state['school'] == 'fire' and state['broom'] and state['egg']
+    assert state['places']['shopA']['colour'] == 4 and state['places']['shopA']['business'] == 'books'
+    assert 'heroName' not in json.loads(full)
+    farm['reload_farm'](page, 'Sunflower')
+    expect(page.get_by_role('button', name='Fly on the broom')).to_be_visible()
+    assert not errors, errors
+    print('Parity browser: five repairs, compatible restore, deferred magic, interrupted shop, repaint, ferry, egg, broom and copy passed.')
+
+
+def main():
+    chrome = os.environ.get('CHROME_PATH')
+    options = {'executable_path': chrome} if chrome else {'channel': 'chromium'}
+    with walking['serve_world']() as server, sync_playwright() as pw:
+        origin = f'http://127.0.0.1:{server.server_port}'
+        try:
+            with pw.chromium.launch(args=['--enable-unsafe-swiftshader'], **options) as browser:
+                journey(browser, origin)
+        finally:
+            server.shutdown()
+
+
+if __name__ == '__main__':
+    main()

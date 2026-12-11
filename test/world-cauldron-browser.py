@@ -126,6 +126,8 @@ def play_round(browser, server, origin):
     broken_barn = page.screenshot(clip=barn_view)
     neighbour.tap()
     tap(page, 'Offer potion')
+    tap(page, 'Colour 1')
+    tap(page, 'Finish repair')
     expect(page.locator('#barn-result')).to_contain_text('The barn is mended!')
     expect(page.locator('#potion-bag')).to_be_hidden()
     tap(page, 'Close request')
