@@ -5,6 +5,7 @@ import functools,http.server,json,os,re,subprocess,tempfile,threading
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 ROOT=Path(__file__).resolve().parents[1]
+LIBRARY_HOME=re.compile(r'/library(?:\.html)?#home$')
 checks=0
 errors=[]
 def ok(value,label):
@@ -66,25 +67,25 @@ def main():
      ok(second.locator(f'[data-guide="{winner}"]').get_attribute('aria-pressed')=='true','reload reads winning saved guide')
      guide(second,2);ok(json.loads(disk(second)['number-garden-v1:explorer-1'])['garden']['guide']==local,'after reload actual controls save again')
      # A second explorer works in another real page without pausing the first.
-     notes(second,base);second.locator('#notes-add-explorer').tap();second.locator('#explorer-create').tap();second.wait_for_function("JSON.parse(localStorage.getItem('learning-garden-explorers')).activeId==='explorer-2'");second.wait_for_url('**/#home')
+     notes(second,base);second.locator('#notes-add-explorer').tap();second.locator('#explorer-create').tap();second.wait_for_function("JSON.parse(localStorage.getItem('learning-garden-explorers')).activeId==='explorer-2'");second.wait_for_url(LIBRARY_HOME)
      second.evaluate("location.hash='#companions'");second.locator('[data-guide]').first.wait_for()
      third=c.new_page();third.on('pageerror',lambda e:errors.append(str(e)));third.goto(base+'#companions',wait_until='networkidle');third.locator('[data-select-explorer="explorer-1"]').tap();third.evaluate("location.hash='#companions'");third.locator('[data-guide]').first.wait_for()
      other_local=json.loads(disk(third)['number-garden-v1:explorer-2'])['garden']['guide']
      guide(second,1);guide(third,0)
      ok(not second.locator('[data-save-warning]').count() and not third.locator('[data-save-warning]').count(),'separate explorers keep saving in real pages')
      # Refresh all notebooks before an intentional operation that deletes every explorer.
-     second.reload(wait_until='networkidle');second.locator('[data-select-explorer="explorer-2"]').tap();second.wait_for_url('**/#home')
+     second.reload(wait_until='networkidle');second.locator('[data-select-explorer="explorer-2"]').tap();second.wait_for_url(LIBRARY_HOME)
      # Save-off in one page must prevent the other from recreating removed data.
      notes(second,base);ok(second.locator('#remember').is_enabled(),'second explorer remains writable: '+str(second.locator('[data-save-warning]').all_text_contents())+' registry '+str(second.evaluate("JSON.parse(localStorage.getItem('learning-garden-explorers'))")));second.locator('#remember').click();second.locator('dialog[open] [data-confirm-do]').click();third.locator('[data-save-warning]').wait_for();off=disk(second);after_conflict=guide(third,1)
      ok(disk(third)==off and off.get('number-garden-save')=='off','real save-off cannot be undone by stale game controls')
      ok(not any(k.startswith('number-garden-v1:') for k in off),'off removes saved notebooks')
      # This conflicted page had both notebooks open: each remains downloadable.
-     notes(third,base);third.locator('#notes-switch-explorer').tap();third.locator('[data-select-explorer="explorer-2"]').tap();third.wait_for_url(re.compile(r'/library(?:\.html)?#home$'));notes(third,base)
+     notes(third,base);third.locator('#notes-switch-explorer').tap();third.locator('[data-select-explorer="explorer-2"]').tap();third.wait_for_url(LIBRARY_HOME);notes(third,base)
      with third.expect_download() as recovered:third.locator('#download').tap()
      other=json.loads(Path(recovered.value.path()).read_text())
      ok(other['garden']['guide']==other_local,'conflicted tab can export its other locally open notebook')
      ok(disk(third)==off,'recovery-only switching and download never recreate removed saves')
-     third.locator('#notes-switch-explorer').tap();third.locator('[data-select-explorer="explorer-1"]').tap();third.wait_for_url(re.compile(r'/library(?:\.html)?#home$'));notes(third,base)
+     third.locator('#notes-switch-explorer').tap();third.locator('[data-select-explorer="explorer-1"]').tap();third.wait_for_url(LIBRARY_HOME);notes(third,base)
      with third.expect_download() as first_recovered:third.locator('#download').tap()
      first_local=json.loads(Path(first_recovered.value.path()).read_text())
      ok(first_local['garden']['guide']==after_conflict,'switching back retains the first notebook edit made after conflict')

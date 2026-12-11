@@ -4,7 +4,8 @@ import json
 import os
 from pathlib import Path
 import runpy
-from subprocess import check_output
+from subprocess import check_output, run
+from tempfile import TemporaryDirectory
 from threading import Thread
 from urllib.parse import urlsplit
 
@@ -18,12 +19,12 @@ farm = parity['farm']
 tap = farm['tap']
 
 
-def serve_release(rewrite):
-    earlier_home = check_output(['git', 'show', f'{PRIOR}:dist/index.html'], cwd=ROOT)
+def serve_release(rewrite, rollback):
     earlier_door = check_output(['git', 'show', f'{PRIOR}:dist/world/library-door.mjs'], cwd=ROOT)
-    rollback_worker = (ROOT / 'scripts/home-worker.rollback.js').read_bytes()
 
     class Host(SimpleHTTPRequestHandler):
+        protocol_version = 'HTTP/1.1'
+
         def __init__(self, *args, **kwargs):
             super().__init__(*args, directory=str(ROOT / 'dist'), **kwargs)
 
@@ -35,6 +36,7 @@ def serve_release(rewrite):
             self.wfile.write(body)
 
         def do_GET(self):
+            self.directory = str(rollback if self.server.rolled_back else ROOT / 'dist')
             url = urlsplit(self.path)
             path = url.path
             query = '?' + url.query if url.query else ''
@@ -43,12 +45,6 @@ def serve_release(rewrite):
                 self.send_header('Location', ('/' if path == '/index.html' else '/library') + query)
                 self.send_header('Content-Length', '0')
                 self.end_headers()
-                return
-            if self.server.rolled_back and path in ('/', '/index.html'):
-                self.send_content(earlier_home, 'text/html; charset=utf-8')
-                return
-            if self.server.rolled_back and path == '/home-worker.js':
-                self.send_content(rollback_worker, 'text/javascript')
                 return
             if self.server.older_door and path == '/world/library-door.mjs':
                 self.send_content(earlier_door, 'text/javascript')
@@ -147,6 +143,9 @@ def exercise(browser, server, rewrite):
     }''')
 
     bookmarks(page, origin, entry)
+    page.goto(origin + '/?theme=paper', wait_until='commit')
+    expect(page).to_have_url(origin + '/world/?theme=paper')
+    expect(page.get_by_role('button', name='Open Sunflower farm')).to_be_visible()
     page.goto(origin + '/play/')
     page.goto(origin + '/index.html#cafe', wait_until='domcontentloaded')
     expect(page).to_have_url(origin + entry + '#cafe')
@@ -211,13 +210,16 @@ def main():
     expect.set_options(timeout=18000)
     chrome = os.environ.get('CHROME_PATH')
     options = {'executable_path': chrome} if chrome else {'channel': 'chromium'}
-    with sync_playwright() as pw, pw.chromium.launch(args=['--enable-unsafe-swiftshader'], **options) as browser:
-        for rewrite in (False, True):
-            with serve_release(rewrite) as server:
-                try:
-                    exercise(browser, server, rewrite)
-                finally:
-                    server.shutdown()
+    with TemporaryDirectory(prefix='learning-garden-rollback-') as directory:
+        rollback = Path(directory) / 'dist'
+        run(['node', 'scripts/build-home-offline.mjs', '--rollback', str(rollback), PRIOR], cwd=ROOT, check=True)
+        with sync_playwright() as pw, pw.chromium.launch(args=['--enable-unsafe-swiftshader'], **options) as browser:
+            for rewrite in (False, True):
+                with serve_release(rewrite, rollback) as server:
+                    try:
+                        exercise(browser, server, rewrite)
+                    finally:
+                        server.shutdown()
 
 
 if __name__ == '__main__':
