@@ -84,7 +84,7 @@ class Storage{constructor(){this.map=new Map();}get length(){return this.map.siz
 {
  const app=readFileSync(new URL('../dist/app.mjs',import.meta.url),'utf8');
  const style=readFileSync(new URL('../dist/field-kit.css',import.meta.url),'utf8');
- const index=readFileSync(new URL('../dist/index.html',import.meta.url),'utf8');
+ const index=readFileSync(new URL('../dist/library.html',import.meta.url),'utf8');
  ok(app.includes("root==='field'"),'Field Kit route is wired');
  ok(app.includes('resetFieldKitTurn()'),'leaving Field Kit clears pending turn support');
  for(const id of FIELD_MISSIONS.map(m=>m.id))ok(app.includes(`fieldKitEntry('${id}')`),`${id} host page has entry`);

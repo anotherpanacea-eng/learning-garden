@@ -55,5 +55,5 @@ for(const s of [freshState(),book,joined.mended,joined.letter,malformed]){
 }
 ok(homeEntryPage(joined.letter,true).includes('Read your arrival recap again'),'chosen arrival retains its explicit recap link');
 const freshHtml=homeEntryPage(freshState(),true);ok(freshHtml.indexOf('data-home-choice="town"')<freshHtml.indexOf('data-home-panel='),'three primary controls precede all panel content');
-const index=readFileSync(new URL('../dist/index.html',import.meta.url),'utf8');eq(index.split('href="./home-entry.css"').length,2,'one permanent Home stylesheet');
+const index=readFileSync(new URL('../dist/library.html',import.meta.url),'utf8');eq(index.split('href="./home-entry.css"').length,2,'one permanent Home stylesheet');
 console.log(`${checks} Home entry derivation, preservation, safe navigation and copy checks passed.`);

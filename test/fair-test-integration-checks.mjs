@@ -39,5 +39,5 @@ for(const payload of [{version:22,raw:'<script>bad()</script>'},null,'<b>earlier
  const offDisk=new Storage();offDisk.setItem('number-garden-save','off');const offStore=new ExplorerStore(offDisk),state=initializeExplorerState(offStore.load());startFair(state);setFairNote(state,'Session-only invented note.');offStore.save(state);eq(offDisk.getItem(`${STORAGE_KEY}:${offStore.active.id}`),null,'saving-off writes no new explorer state');eq(offStore.load().fairTests,state.fairTests,'saving-off keeps current in-memory desk');
 }
 const app=readFileSync(new URL('../dist/app.mjs',import.meta.url),'utf8');ok(app.includes("workshopPage(state,slug)")&&app.includes('bindWorkshop(state,'),'existing app integration seam remains');
-const index=readFileSync(new URL('../dist/index.html',import.meta.url),'utf8');ok(index.includes('fair-test.css'),'stylesheet linked');
+const index=readFileSync(new URL('../dist/library.html',import.meta.url),'utf8');ok(index.includes('fair-test.css'),'stylesheet linked');
 console.log(`Fair Test integration: ${checks} assertions passed.`);

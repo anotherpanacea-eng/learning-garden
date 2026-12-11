@@ -26,6 +26,11 @@ export function attachOffline() {
     return {refresh() {}};
   }
 
+  const root = new URL('/', window.location.origin);
+  void workers.getRegistration(root).then(registered => {
+    if (!registered) return workers.register('/home-worker.js', {scope: '/', updateViaCache: 'none'});
+  }).catch(() => { /* Offline world play is independent of the front door. */ });
+
   let registration;
   let failed = false;
   let busy = false;

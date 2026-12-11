@@ -33,19 +33,21 @@ def doorway(page, keyboard=False):
 
 def legacy_routes(page, origin):
     for path, selector in (
-        ('/', '[data-home-entry]'),
-        ('/#cafe', '[data-cafe-view]'),
-        ('/#workshop/scale', '[data-scale-action]'),
-        ('/#library/beat', '[data-beat-bench-root]'),
-        ('/#post/ferry', '[data-ferry-root]'),
-        ('/index.html#cafe', '[data-cafe-view]'),
+        ('/library.html', '[data-home-entry]'),
+        ('/library.html#cafe', '[data-cafe-view]'),
+        ('/library.html#workshop/scale', '[data-scale-action]'),
+        ('/library.html#library/beat', '[data-beat-bench-root]'),
+        ('/library.html#post/ferry', '[data-ferry-root]'),
         ('/play/', 'main h1'),
     ):
         response = page.goto(origin + path, wait_until='domcontentloaded')
         assert response is None or response.ok, path
         expect(page).to_have_url(origin + path)
         expect(page.locator(selector).first).to_be_visible()
-        expect(page.get_by_role('link', name='Return to the world')).to_have_count(0)
+        if path.startswith('/library.html'):
+            expect(page.get_by_role('link', name='Return to the world')).to_be_visible()
+        else:
+            expect(page.get_by_role('link', name='Return to the world')).to_have_count(0)
 
 
 def saved_return(browser, origin):
@@ -82,10 +84,12 @@ def saved_return(browser, origin):
     page.evaluate('''() => {
       const fetchEntry = window.fetch;
       window.fetch = (path, options) => {
-        if (path !== '/?from=world') return fetchEntry(path, options);
+        if (path !== '/library.html?from=world') return fetchEntry(path, options);
         window.fetch = fetchEntry;
         return new Promise(resolve => { window.finishLibraryTestProbe = () => {
-          resolve(new Response('<meta name="learning-garden-library" content="1">'));
+          const response = new Response('<meta name="learning-garden-library" content="1">');
+          Object.defineProperty(response, 'url', {value: location.origin + path});
+          resolve(response);
         }; });
       };
     }''')
@@ -97,10 +101,10 @@ def saved_return(browser, origin):
     tap(page, 'Open the Library')
     page.get_by_role('dialog', name='Library', exact=True).locator('summary').tap()
     stable = walking['position'](page)
-    with page.expect_navigation(url=origin + '/?from=world', wait_until='domcontentloaded'):
+    with page.expect_navigation(url=origin + '/library.html?from=world', wait_until='domcontentloaded'):
         tap(page, 'Open After the Storm')
     expect(page.locator('[data-home-entry]')).to_be_visible()
-    assert page.evaluate('() => navigator.serviceWorker.controller') is None
+    assert page.evaluate("() => !navigator.serviceWorker.controller || new URL(navigator.serviceWorker.controller.scriptURL).pathname === '/home-worker.js'")
     assert page.evaluate('key => JSON.parse(localStorage.getItem(key)).activeId', farm['REGISTRY']) == 'explorer-2'
     assert page.evaluate('key => localStorage.getItem(key)', learner) == '{ "synthetic": true }'
     assert page.evaluate('key => localStorage.getItem(key)', farm['WORLD_SAVE']) == raw
@@ -152,7 +156,7 @@ def temporary_and_offline(browser, origin):
     tap(page, 'Just explore')
     farm['reach'](page, 312, 312, 'Pick a moonpetal')
     doorway(page)
-    expect(page.get_by_role('textbox', name='Library address')).to_have_value(origin + '/?from=world')
+    expect(page.get_by_role('textbox', name='Library address')).to_have_value(origin + '/library.html?from=world')
     assert json.loads(farm['download'](page, 'Save a copy'))['progress']['bag']['petal'] == 1
     expect(page).to_have_url(origin + '/world/')
     tap(page, 'Leave for the Library')
@@ -199,7 +203,7 @@ def failed_save(browser, origin):
     expect(page).to_have_url(origin + '/world/')
     assert json.loads(farm['download'](page, 'Save a copy'))['progress']['bag']['petal'] == 1
     assert farm['get_farms'](page) == frozen
-    with page.expect_navigation(url=origin + '/?from=world', wait_until='domcontentloaded'):
+    with page.expect_navigation(url=origin + '/library.html?from=world', wait_until='domcontentloaded'):
         tap(page, 'Leave for the Library')
     expect(page.get_by_role('link', name='Return to the world')).to_be_visible()
     context.close()

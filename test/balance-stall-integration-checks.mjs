@@ -33,5 +33,5 @@ for(const payload of [null,'<script>not executable</script>',{version:99,raw:'<i
 {
  const offDisk=new Storage();offDisk.setItem('number-garden-save','off');const off=new ExplorerStore(offDisk),state=initializeExplorerState(off.load());startBalance(state,'ribbon-parcel');changeBalance(state,'both',-1);off.save(state);eq(offDisk.getItem(`${STORAGE_KEY}:${off.active.id}`),null);eq(off.load().balanceStall,state.balanceStall,'save-off in-memory retained');
 }
-const app=readFileSync(new URL('../dist/app.mjs',import.meta.url),'utf8');ok(app.includes('workshopPage(state,slug)'));ok(!app.includes("from './balance-stall"),'no held app edit required');ok(readFileSync(new URL('../dist/index.html',import.meta.url),'utf8').includes('balance-stall.css'));ok(workshopPage(s).includes('href="#workshop/balance"'),'Workshop entry visible');
+const app=readFileSync(new URL('../dist/app.mjs',import.meta.url),'utf8');ok(app.includes('workshopPage(state,slug)'));ok(!app.includes("from './balance-stall"),'no held app edit required');ok(readFileSync(new URL('../dist/library.html',import.meta.url),'utf8').includes('balance-stall.css'));ok(workshopPage(s).includes('href="#workshop/balance"'),'Workshop entry visible');
 console.log(`Balance Stall integration: ${n} assertions passed.`);

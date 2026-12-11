@@ -48,7 +48,7 @@ for(const bad of [null,'<script>unreadable</script>',{version:99,payload:'<img s
  const sample=structuredClone(s),round=structuredClone(sample.cartographer.rounds[0]);sample.cartographer.rounds=Array.from({length:13},(_,i)=>({...structuredClone(round),id:i+1}));sample.cartographer.nextId=14;sample.cartographer.current=13;
  const before=structuredClone(sample.cartographer);ok(cartographerPage(sample).includes('removes 2 oldest readable maps'),'oversized imported history discloses exact two-map eviction before new-sheet action');eq(sample.cartographer,before,'view does not trim oversized imported history');startMap(sample);eq(mapView(sample).rounds.map(r=>r.id),Array.from({length:12},(_,i)=>i+3),'explicit new-sheet action removes exactly the disclosed oldest maps');
 }
-const app=readFileSync(new URL('../dist/app.mjs',import.meta.url),'utf8');ok(app.includes('workshopPage(state,slug)'),'existing root adapter forwards Workshop slug');ok(!app.includes("from './cartographer"),'no held app-path workaround');ok(readFileSync(new URL('../dist/index.html',import.meta.url),'utf8').includes('cartographer.css'),'stylesheet linked');
+const app=readFileSync(new URL('../dist/app.mjs',import.meta.url),'utf8');ok(app.includes('workshopPage(state,slug)'),'existing root adapter forwards Workshop slug');ok(!app.includes("from './cartographer"),'no held app-path workaround');ok(readFileSync(new URL('../dist/library.html',import.meta.url),'utf8').includes('cartographer.css'),'stylesheet linked');
 {
  const sample=structuredClone(s),before=structuredClone(sample.cartographer);marks.push({id:'library',name:'Library',symbol:'L'});
  try{

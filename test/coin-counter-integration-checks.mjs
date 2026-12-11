@@ -43,5 +43,5 @@ for(const payload of [null,'<script>not executable</script>',{version:88,raw:'<i
  const offDisk=new Storage();offDisk.setItem('number-garden-save','off');const off=new ExplorerStore(offDisk),state=initializeExplorerState(off.load());startCoinRound(state);adjustCoin(state,'dime',1);off.save(state);eq(offDisk.getItem(`${STORAGE_KEY}:${off.active.id}`),null,'save-off writes no explorer record');eq(off.load().coinCounter,state.coinCounter,'save-off session keeps counter in memory');
 }
 const app=readFileSync(new URL('../dist/app.mjs',import.meta.url),'utf8');ok(app.includes("workshopPage(state,slug)"),'root delegates actual Workshop slug');ok(!app.includes("from './coin-counter"),'no new app routing edit needed');
-ok(readFileSync(new URL('../dist/index.html',import.meta.url),'utf8').includes('coin-counter.css'),'new stylesheet linked');
+ok(readFileSync(new URL('../dist/library.html',import.meta.url),'utf8').includes('coin-counter.css'),'new stylesheet linked');
 console.log(`Coin Counter integration: ${checks} assertions passed.`);

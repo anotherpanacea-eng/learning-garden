@@ -36,5 +36,5 @@ for(const payload of [null,'<script>not executable</script>',{version:77,raw:'<i
 {
  const offDisk=new Storage();offDisk.setItem('number-garden-save','off');const off=new ExplorerStore(offDisk),state=initializeExplorerState(off.load());startChange(state,'ribbon-exact');zeroReturn(state);off.save(state);eq(offDisk.getItem(`${STORAGE_KEY}:${off.active.id}`),null);eq(off.load().marketChange,state.marketChange);
 }
-const app=readFileSync(new URL('../dist/app.mjs',import.meta.url),'utf8');ok(app.includes('workshopPage(state,slug)'));ok(!app.includes("from './market-change"),'no held root edit');ok(readFileSync(new URL('../dist/index.html',import.meta.url),'utf8').includes('market-change.css'));ok(readFileSync(new URL('../dist/coin-counter-ui.mjs',import.meta.url),'utf8').includes('href="#workshop/change"'),'old Coin Counter invitation');
+const app=readFileSync(new URL('../dist/app.mjs',import.meta.url),'utf8');ok(app.includes('workshopPage(state,slug)'));ok(!app.includes("from './market-change"),'no held root edit');ok(readFileSync(new URL('../dist/library.html',import.meta.url),'utf8').includes('market-change.css'));ok(readFileSync(new URL('../dist/coin-counter-ui.mjs',import.meta.url),'utf8').includes('href="#workshop/change"'),'old Coin Counter invitation');
 console.log(`Market change integration: ${n} assertions passed.`);

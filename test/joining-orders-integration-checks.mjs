@@ -47,7 +47,7 @@ for(const c of J.joiningCases){
 for(const payload of [null,[],5,{version:99,html:'<img src=x onerror="fictional()">'}]){
  const s=fresh();s.joiningOrders=payload;const before=JSON.stringify(s);assert.match(renderJoiningOrders(s).html,/unfamiliar format/);assert.equal(joiningOrdersNotes(s).includes('<img src=x'),false);assert.equal(JSON.stringify(s),before);assert.deepEqual(prepareProgressImport(before).state.joiningOrders,payload);assert.equal(J.recoverJoiningOrders(s),true);assert.deepEqual(s.joiningOrders.recovered,payload);J.setJoiningTotal(s,'37');J.checkJoiningTotal(s);J.keepJoiningDraft(s);assert.equal(J.joiningView(s).work.kept.priorExposureUnknown,true);assert.match(joiningOrdersNotes(s),/Original recovered work/);
 }
-const app=fs.readFileSync(new URL('../dist/app.mjs',import.meta.url),'utf8'),html=fs.readFileSync(new URL('../dist/index.html',import.meta.url),'utf8');assert.match(app,/joiningBench=root==='numbers'&&slug==='join'/);assert.match(app,/bindJoiningOrders\(state/);assert.match(html,/joining-orders\.css/);assert.match(joiningOrdersEntry(),/#numbers\/join/);
+const app=fs.readFileSync(new URL('../dist/app.mjs',import.meta.url),'utf8'),html=fs.readFileSync(new URL('../dist/library.html',import.meta.url),'utf8');assert.match(app,/joiningBench=root==='numbers'&&slug==='join'/);assert.match(app,/bindJoiningOrders\(state/);assert.match(html,/joining-orders\.css/);assert.match(joiningOrdersEntry(),/#numbers\/join/);
 assert.match(renderBundleExchange(fresh()).html,/#numbers\/join/,'Exchange Table links back to Joining Supply Orders');
 // A recovery must not make an accepted notebook impossible to import again.
 {
