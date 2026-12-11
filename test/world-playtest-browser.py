@@ -397,7 +397,6 @@ def write_report(run, out, size, video):
 
 def probe_focus(run):
     page = run.page
-    run.cdp.send('Emulation.setFocusEmulationEnabled', {'enabled': False})
     other = page.context.new_page()
     other_cdp = page.context.new_cdp_session(other)
     other_cdp.send('Emulation.setFocusEmulationEnabled', {'enabled': False})
@@ -415,11 +414,12 @@ def probe_focus(run):
         for control in ('arrow key', 'joystick'):
             page.bring_to_front()
             page.reload()
+            run.cdp.send('Emulation.setFocusEmulationEnabled', {'enabled': False})
             page.wait_for_function('() => window.__world && document.hasFocus()', timeout=5000)
             start = (lambda: page.keyboard.down('ArrowDown')) if control == 'arrow key' else thumb_down
             check_moves(start)
             other.bring_to_front()
-            page.wait_for_function('() => !document.hasFocus()', timeout=5000)
+            page.wait_for_function('() => !document.hasFocus()', polling=50, timeout=5000)
             if control == 'arrow key':
                 other.keyboard.up('ArrowDown')
             page.bring_to_front()
