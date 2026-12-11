@@ -71,6 +71,18 @@ export function attachCauldron(scene) {
     {id: 'cauldron', x: 360, y: 408, icon: '🥣', label: 'Open the cauldron'},
     ...pickups.map(spot => ({...spot, icon: icons[spot.item], label: `Pick ${portions[spot.item]}`})),
   ];
+  const {MainlandFerry, MainlandArrival, IslandFerry, IslandArrival, Woods, TownSquare} = scene.farm.markers;
+  if (MainlandFerry && MainlandArrival && IslandFerry && IslandArrival) {
+    actors.push(
+      {id: 'ferry-island', ...MainlandFerry, crossing: IslandArrival, icon: '⛵', label: 'Sail to the island', arrival: 'You reached the island.'},
+      {id: 'ferry-mainland', ...IslandFerry, crossing: MainlandArrival, icon: '⛵', label: 'Sail to the mainland', arrival: 'You reached the mainland.'},
+    );
+  }
+  for (const [label, point] of [['Woods', Woods], ['Willowbank', TownSquare]]) {
+    if (point) scene.add.text(point.x, point.y - 20, label, {
+      color: '#362e36', backgroundColor: '#fbefd9', padding: {x: 7, y: 4}, fontSize: '16px',
+    }).setOrigin(.5, 1);
+  }
   for (const actor of actors) {
     actor.marker = scene.add.text(actor.x, actor.y, actor.icon, {fontFamily: 'system-ui', fontSize: '30px'})
       .setOrigin(.5, 1).setDepth(1);
@@ -199,6 +211,13 @@ export function attachCauldron(scene) {
   function activate(actor) {
     if (!actor || !enabled(actor) || request.open || panel.open) return;
     scene.stopWalking();
+    if (actor.crossing) {
+      if (!scene.travelTo(actor.crossing)) return;
+      setNearby(scene.hero);
+      describe(worldMessage, actor.arrival, actor.icon);
+      playSound(340);
+      return;
+    }
     if (actor.item) {
       if (!round.pick(actor.id)) return;
       farms.changed();

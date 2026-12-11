@@ -1,6 +1,6 @@
 /* Generated for dist/world by scripts/build-world-offline.mjs. */
 const generation = {
-  "fingerprint": "2d88d837497cc3cdf0696f79cd3d8b45737dbd9539ba6446bec0b59705f463f1",
+  "fingerprint": "5c82c3b20375b957e55a40d3741916aa1a2c70ac971ae77aa7686dab26c146b0",
   "assets": [
     [
       "cauldron-core.mjs",
@@ -8,7 +8,7 @@ const generation = {
     ],
     [
       "cauldron.mjs",
-      "302d38ca6796ab898414861e3dcff4f3c19708e735e54e0abdbc6f32cdc5e08b"
+      "a778597957caaac92cd9ae166ade6b73726dd78b6477b68165eaa0069eecd0b0"
     ],
     [
       "core.mjs",
@@ -36,7 +36,7 @@ const generation = {
     ],
     [
       "maps/farm.json",
-      "ceb7984f5b967b0b1b460dde2a5079594f292238ae4459f0618576ac527f164f"
+      "cde43b4d472410a444c9d5683ec6c2efcb8f06aad5397e92211b3a103708fd91"
     ],
     [
       "offline.mjs",
@@ -48,7 +48,7 @@ const generation = {
     ],
     [
       "walk-core.mjs",
-      "6beb06de745962c149e39a2aff22efbe8ebeaf40a5161fca3a30068c3e8f7739"
+      "ad1444c6352a122f05eec758a9a8ec3cc711528f3ebbf1af21b655c9a07425d1"
     ],
     [
       "walk.css",
@@ -56,7 +56,7 @@ const generation = {
     ],
     [
       "walk.mjs",
-      "f4687c5e53287831b67eb92e5d712aac81bb666ac100de3aecc83982b5ef4964"
+      "37734f7cbeb979a5ae5f774b9b32201ca31af0c5a5d087bee8e76f10bc987169"
     ]
   ]
 };
