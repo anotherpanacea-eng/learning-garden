@@ -5,16 +5,17 @@ export function farmFromTiled(data) {
   const {width, height, tilewidth: size} = data;
   const ground = data.layers.find(layer => layer.name === 'Ground')?.data;
   const obstacles = data.layers.find(layer => layer.name === 'Obstacles')?.data;
-  const spawn = data.layers.find(layer => layer.name === 'Markers')?.objects.find(object => object.name === 'Spawn');
-  if (ground?.length !== width * height || obstacles?.length !== ground.length || !spawn?.point) {
+  const points = data.layers.find(layer => layer.name === 'Markers')?.objects ?? [];
+  const markers = Object.fromEntries(points.filter(point => point.point).map(({name, x, y}) => [name, {x, y}]));
+  if (ground?.length !== width * height || obstacles?.length !== ground.length || !markers.Spawn) {
     throw new Error('The farm map is incomplete.');
   }
   const terrain = data.tilesets[0];
   const solid = new Set(terrain.tiles.filter(tile => tile.properties.some(property =>
     property.name === 'solid' && property.value === true)).map(tile => tile.id + terrain.firstgid));
   const map = {width, height, size, blocked: ground.map((tile, i) => solid.has(tile) || obstacles[i] !== 0),
-    spawn: {x: spawn.x, y: spawn.y}};
-  if (!canStand(map, spawn.x, spawn.y)) throw new Error('The farm door is blocked.');
+    markers, spawn: markers.Spawn};
+  if (!canStand(map, map.spawn.x, map.spawn.y)) throw new Error('The farm door is blocked.');
   return map;
 }
 

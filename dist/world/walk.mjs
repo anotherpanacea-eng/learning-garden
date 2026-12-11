@@ -1,6 +1,6 @@
 import Phaser from './vendor/phaser.esm.min.js';
 import {attachCauldron} from './cauldron.mjs';
-import {farmFromTiled, routeTo, walkBy} from './walk-core.mjs';
+import {canStand, farmFromTiled, routeTo, walkBy} from './walk-core.mjs';
 
 const gameHost = document.querySelector('#game');
 const loadPanel = document.querySelector('#load-panel');
@@ -167,6 +167,13 @@ class FarmScene extends Phaser.Scene {
     if (gesture?.element.hasPointerCapture(gesture.id)) gesture.element.releasePointerCapture(gesture.id);
     this.resetStick();
     this.clearTarget();
+  }
+
+  travelTo(point) {
+    if (!canStand(this.farm, point.x, point.y)) return false;
+    this.stopWalking();
+    this.hero.setPosition(point.x, point.y);
+    return true;
   }
 
   clearTarget() {
