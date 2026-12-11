@@ -76,7 +76,7 @@ One valley, read left to right as the brook flows. Each place is a Phaser scene 
 | **Downstream: Les Saules** (by boat, later broom) | Léon's town, rooms to visit | French letters, rooms and questions |
 | **The library's Paris door** | The 1910 flood archive | Paris stories and the Travelers' Archive, reached through the library |
 
-Places open by story, never by score. Before a place has its chapter, its path shows why it is closed in the fiction (a fallen tree, a broken boat), and the grown-up menu can open everything.
+**Every place is open from the first day** (open destinations, as in AGENTS.md and spec 120 §11). Chapters change what happens in a place (its scenes, who is there, what they ask), never whether a child can go there. Before the boat is mended, a ferry raft on a rope crosses to the island and the river towns; mending the boat and learning the broom add faster and more fun ways to travel, and close nothing. A place whose chapter has not begun is quiet but playable: its toys, gathering and any bench behind it work as usual.
 
 ### Where Mending Hollow and Willowbank meet
 
@@ -181,6 +181,20 @@ Each explorer keeps a separate farm in the same valley, chosen from a picture on
 
 Source issues to keep visible: one pinned "Understanding fractions" (`mt_IHipFGTFEY`) lists unlike-denominator addition and fraction line plots as hard prerequisites, which looks inverted; it is not used here. Upstream's current topic ids no longer include the pinned fraction ids, so research for those topics was read under upstream's renamed topics (equivalent fractions on a number line, equivalent fractions, comparing capacity). Its common misconceptions (height means more liquid, different-looking fractions can't be the same amount, adding the same to top and bottom keeps a fraction equal) informed the pratfall idea in section 6, paraphrased. Each toy's build spec redoes this crosswalk for its own pack.
 
+**Six-act strand families** ([six-act-strands](../six-act-strands.md)), as candidates the toys could carry. They are authoring families, not coverage claims; each toy's build spec picks its cells and gaps.
+
+| Toy or place | Candidate families |
+| --- | --- |
+| Cauldron | M3 (fractions; M3-I equal shares, same whole, unit fractions), M5 (capacity; M5-I), M1 (counting ingredients), S5 (matter and materials, mixing) |
+| Workbench | M5 (length, measuring, later area and angles), M1 (adding lengths), S1 and S6 (testing, forces, engineered things) |
+| Kitchen counter | M1, M2 (equal groups and both division meanings; M2-I), M3 (recipes and ratio, later), L1 (coins, customers; L1-I) |
+| Sign shop | E1 (blending and segmenting; E1-I), E2 (word meanings, prefixes and suffixes), visual art and design extension (spec 125's Sign Painter) |
+| Post office | E3 (reading for meaning), E4 (composition, letters), E5 (reading aloud), Spanish and French extensions |
+| Meadow, woods, garden | S2, S3 (living things, habitats), S7 (weather tally), M6 (records and tallies) |
+| Brook, mill, low fields | S7 (water, weather, hazards), S1 (models and fair tests), M6 (data), H1 (the archive and the old map), L3 (the town meeting) |
+| Bramble's gate | M4 (patterns and rules), M2, M7 (reasoning, counterexamples) |
+| Map table, broom (later) | Cartography extension, M5 (position and turns) |
+
 **Spec 49 and spec 120.** Reconciled in section 7: act order, chapter lists, teaching purposes and the single-disaster rule are kept. Two proposed changes need the owner: the dragons as part of the opening disaster, and the dragons' roost as a stake in Act IV's plans. Spec 120's single-player, separate-towns rule is kept unless LG-85 is chosen.
 
 **This repo.** The world prototype (535), playtest bot (536), art kit (537), LG-78 toys (533), play budget check (PR 530), play receipt and decision rules (PR 529), companions (spec 366), Motion film notes (`docs/motion-film-integration.md`), phonics audio plan (brief 55 amendment), language review method (spec 117).
@@ -192,7 +206,7 @@ Each stage is one PR (or a short stack), with independent review and the usual l
 | Stage | What | Done when |
 | --- | --- | --- |
 | **0. Shell** | `dist/world2/` (or replace `dist/world/`, owner's call) with vendored Phaser 4; boot and preload scenes; the prototype's map redrawn in Tiled at 48 px tiles with code-drawn placeholder tiles; hero walking with joystick and tap; camera follow; service worker precache; IndexedDB save with migration from the prototype key; grown-up menu (start over, save a copy, load a copy). | The prototype's walk test passes on the new shell; works offline after one load; `test/world-checks.mjs` logic suite runs against the new core. |
-| **1. Port the slice** ◆ | Gather, cauldron toy, choose a school, mend with colours and businesses, boat, coven, broom, egg, as in PR 535, now as Phaser scenes with the same rules and placeholder art. Every action has a sound. | Parity with the prototype; play budget check passes; the playtest bot (536) drives it by touch. |
+| **1. Port the slice** ◆ | Gather, cauldron toy, choose a school, mend with colours and businesses, boat, coven, broom, egg, as in PR 535, now as Phaser scenes with the same rules and placeholder art, except that the island is reachable from the start by the ferry raft (section 4). Every action has a sound. | Parity with the prototype; play budget check passes; the playtest bot (536) drives it by touch. |
 | **2. First art pass** | The owner generates, from the PR 537 kit: style tile, hero, ground tiles, trees, the five ruins and their mended versions, farmhouse, cauldron. Keyed, packed into atlases by a small script, wired one drawing at a time. | Placeholder art replaced for those items; atlases within budget; a screenshot set in the media folder. |
 | **3. The day** ◆ | Morning and evening, the request board, neighbours who ask, deliveries that stay placed, the evening strip, sleep. Add to Home Screen manifest and icon. | A whole day runs in 10 to 15 minutes; yesterday's work is visible next morning. |
 | **4. Workbench and kitchen counter** ◆ | Two more toys with first packs (planks and bridges at the brook; the café counter with scoops, plates and coins). What they make is placed in the town. | Each toy meets the play budget; each pack has its review and receipt. |
