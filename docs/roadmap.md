@@ -78,7 +78,7 @@ The [spec 610 sketch](https://github.com/anotherpanacea-eng/learning-garden/blob
 4. Use Phaser 4 and Tiled.
 5. Build the engine at `dist/world/` on the candidate branch. Publish the replacement when it reaches parity and can safely recover prototype progress.
 6. At the site cutover, Home opens the world. Wait for the home-play gate and a working library door to the current front door and benches. Existing activity links and saves still work.
-7. Each explorer keeps a separate single-player farm. Trading design is deferred.
+7. Each explorer keeps a separate single-player farm. Trading between explorers happens away from the game (LG-85 declined).
 8. Choose the hero’s name at home and store it locally on that device.
 
 ## Guide errands and story chapters · November 8 release
