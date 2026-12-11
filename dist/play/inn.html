@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Moonlight inn</title>
+<style>
+:root { --sky:#bfbcd9; --paper:#eeebfb }
+* { box-sizing: border-box }
+body { margin:0; min-height:100svh; display:grid; place-items:center; background:var(--sky); color:#302927; font:600 clamp(16px,2.5vw,24px)/1.25 system-ui,sans-serif; }
+main { width:min(96vw,800px); text-align:center; padding:12px; }
+h1 { font: bold clamp(28px,5vw,52px)/1 Georgia,serif; margin:8px 0; }
+a { display:inline-grid; place-items:center; min-width:48px; min-height:48px; color:inherit; text-decoration:none; }
+header { display:flex; align-items:center; gap:10px; }
+.scene { background:var(--paper); border:3px solid #463830; border-radius:38px 38px 18px 18px; padding:clamp(12px,3vh,24px); box-shadow:0 8px 0 #46383033; }
+.character { display:block; font-size:clamp(50px,10vmin,84px); line-height:1.2; }
+output { display:block; min-height:2.6em; align-content:center; }
+.row { display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:10px; margin:14px 0; }
+button, .tool { border:2px solid #463830; border-radius:22px; background:#fff8e9; color:inherit; min-height:56px; min-width:60px; padding:6px 14px; font:inherit; cursor:pointer; }
+.tool { display:inline-grid; place-items:center; font-size:clamp(30px,6vmin,52px); box-shadow:0 4px 0 #463830; cursor:grab; touch-action:none; user-select:none; -webkit-user-select:none; }
+.held { position:relative; z-index:2; cursor:grabbing; }
+.zone { display:grid; place-items:center; min-height:70px; border:3px dashed #66564a; border-radius:32px; background:#ffffff80; }
+[hidden] { display:none }
+@keyframes wobble { 25% { transform:rotate(-18deg) } 70% { transform:rotate(14deg) } }
+@media (prefers-reduced-motion:no-preference) { .wobble { animation:wobble .38s } }
+:focus-visible { outline:4px solid #124b9a; outline-offset:3px; }
+#room { width:min(330px,100%); margin:auto; border-radius:70px 70px 16px 16px; background:#c8caee; min-height:80px; font-size:42px; }
+#rule { display:block; }
+</style>
+<main>
+<header><a href="index.html" aria-label="Toy shelf">↩</a><h1>Moonlight inn</h1></header>
+<section class="scene">
+<span id="actor" class="character">🦇</span>
+<span id="rule">Bat sleeps hanging upside down.</span>
+<output id="reply" aria-live="polite">Make a bed.</output>
+<div id="room" class="zone" aria-label="Guest room">🌙</div>
+<div class="row"><button class="tool" id="pillow" aria-label="Pillow">🛏️</button>
+<button class="tool" id="branch" aria-label="Branch">🌿</button>
+<button class="tool" id="pond" aria-label="Pond">💧</button></div>
+<button id="night">Lights out 🌙</button>
+</section></main>
+<script>
+const el = id => document.getElementById(id);
+let audio;
+function tone(hz, end = hz) {
+  audio ??= new (window.AudioContext || window.webkitAudioContext)();
+  if (audio.state === 'suspended') audio.resume();
+  const note = audio.createOscillator();
+  const volume = audio.createGain();
+  const now = audio.currentTime;
+  note.frequency.setValueAtTime(hz, now);
+  note.frequency.exponentialRampToValueAtTime(end, now + .16);
+  volume.gain.setValueAtTime(.11, now);
+  volume.gain.exponentialRampToValueAtTime(.001, now + .2);
+  note.connect(volume).connect(audio.destination);
+  note.start(now);
+  note.stop(now + .21);
+}
+function react(state, picture, message) {
+  const actor = el('actor');
+  actor.textContent = picture;
+  actor.classList.remove('wobble');
+  void actor.offsetWidth;
+  actor.classList.add('wobble');
+  el('reply').dataset.state = state;
+  el('reply').textContent = message;
+}
+function action(button, perform) {
+  button.onpointerdown = event => {
+    if (event.button === 0 && event.isPrimary) button.setPointerCapture(event.pointerId);
+  };
+  button.onpointerup = event => {
+    const hit = document.elementFromPoint(event.clientX,event.clientY);
+    if (event.button === 0 && event.isPrimary && button.hasPointerCapture(event.pointerId) && button.contains(hit)) perform();
+  };
+  button.onclick = event => { if (event.detail === 0) perform(); };
+}
+function draggable(tool, drop, tapTarget) {
+  let grip;
+  tool.onpointerdown = event => {
+    if (grip || !event.isPrimary || event.button !== 0) return;
+    grip = {id:event.pointerId, x:event.clientX, y:event.clientY};
+    tool.setPointerCapture(grip.id);
+    tool.classList.add('held');
+    tone(300, 390);
+  };
+  tool.onpointermove = event => {
+    if (grip?.id !== event.pointerId) return;
+    grip.moved ||= Math.hypot(event.clientX-grip.x, event.clientY-grip.y) >= 8;
+    tool.style.transform = 'translate(' + (event.clientX-grip.x) + 'px,' + (event.clientY-grip.y) + 'px)';
+  };
+  function release() {
+    tool.style.transform = '';
+    tool.classList.remove('held');
+    grip = null;
+  }
+  tool.onlostpointercapture = release;
+  tool.onpointerup = event => {
+    if (grip?.id !== event.pointerId) return;
+    const tap = !grip.moved && Math.hypot(event.clientX-grip.x, event.clientY-grip.y) < 8;
+    release();
+    const target = tap ? tapTarget : document.elementFromPoint(event.clientX,event.clientY)?.closest('.zone');
+    if (target) drop(target);
+    else tone(240, 150);
+  };
+  tool.onclick = event => { if (event.detail === 0) drop(tapTarget); };
+}
+const guests = [
+  {face:'🦇', bed:'branch', rule:'Bat sleeps hanging upside down.', happy:'Bat hooks both feet around the branch.'},
+  {face:'🐟', bed:'pond', rule:'Fish sleeps underwater.', happy:'Fish blows sleepy bubbles in the pond.'},
+  {face:'🐈', bed:'pillow', rule:'Cat sleeps on something soft.', happy:'Cat kneads the pillow and purrs.'}
+];
+const beds = {
+  pillow:['🛏️','Boing! The pillow bounces the guest into the moon!','🚀🌙'],
+  branch:['🌿','Tickle tickle! Leaves in the sheets!','🍃🤧'],
+  pond:['💧','Splish! The bed is a bath!','🛁🫧']
+};
+let guest = 0;
+let bed;
+function choose(key) {
+  if (el('reply').dataset.state === 'done') guest = (guest + 1) % guests.length;
+  bed = key;
+  el('night').disabled = false;
+  el('rule').textContent = guests[guest].rule;
+  el('room').textContent = beds[key][0];
+  react('made',guests[guest].face,'Ready for moonlight?');
+  tone(390,290);
+}
+for (const key of Object.keys(beds)) {
+  draggable(el(key), () => choose(key), el('room'));
+}
+action(el('night'), () => {
+  const visitor = guests[guest];
+  if (bed === visitor.bed) {
+    tone(490,300);
+    react('done',visitor.face + '💤',visitor.happy);
+    el('room').textContent = beds[bed][0] + visitor.face;
+    el('night').disabled = true;
+    el('rule').textContent = 'Next guest: ' + guests[(guest+1)%guests.length].rule;
+  } else {
+    tone(180,410);
+    react('oops',visitor.face + (bed ? beds[bed][2] : '💫'),bed ? beds[bed][1] : 'Nothing here! The guest rolls under the moon!');
+  }
+});
+</script></html>

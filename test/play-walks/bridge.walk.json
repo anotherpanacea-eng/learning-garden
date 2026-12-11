@@ -1,0 +1,27 @@
+{
+  "page": "dist/play/bridge.html",
+  "first": {
+    "drag": "#saw",
+    "to": "#one"
+  },
+  "wrong": {
+    "steps": [
+      {
+        "tap": "#roll"
+      }
+    ],
+    "shows": "#reply[data-state=\"oops\"]"
+  },
+  "round": {
+    "steps": [
+      {
+        "drag": "#saw",
+        "to": "#two"
+      },
+      {
+        "tap": "#roll"
+      }
+    ],
+    "ends": "#reply[data-state=\"done\"]"
+  }
+}
