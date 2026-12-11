@@ -192,12 +192,28 @@ Check each ground tile by placing four copies in a 2 × 2 square in any image
 viewer: seams should not show. Image models often miss this; if they do, keep
 the prototype's drawn ground and replace only the things that stand up.
 
+## Pack the approved art
+
+Keep the reviewed keyed PNGs in the media folder. Record each included sprite's ground contact in a JSON object. The key is the filename without `.png`. Count pixels from the top left of the **keyed** image, after trimming and scaling. Use the feet for standing or walking, the seat for a broom frame, and the ground contact for a tree or building. For example, the centre of the bottom edge of an 88 × 136 image is `[44, 136]`.
+
+```json
+{
+  "hero-stand": [44, 136],
+  "hero-walk-left": [43, 133]
+}
+```
+
+```sh
+python3 scripts/world-art-pack.py atlas world-art/keyed world-art/farm-anchors.json world-art/packed/farm
+python3 scripts/world-art-pack.py ground world-art/keyed world-art/packed/ground
+```
+
+The atlas command writes `sprites.png` and `sprites.json` in Phaser's JSON Hash format. Supply the selected sprites for one place in each invocation. If they exceed 2048 × 2048, split the selection across named output directories. The source pixels stay at 2×. The atlas uses each recorded contact point as its normalized Phaser pivot. [Phaser texture atlas format](https://docs.phaser.io/api-documentation/4.0.0/function/textures)
+
+The ground command expects the seven named `ground-*.png` files from the kit, each fully opaque and 96 × 96. It writes `ground.png` and `ground.tsj` with material names and spacing for Tiled. The tileset uses 96-pixel source tiles. Keep the existing Phaser movement map at 48 pixels per tile when wiring the art, with its collision and path data intact. [Tiled JSON tileset format](https://docs.mapeditor.org/en/latest/reference/json-map-format/#tileset)
+
 ## Wiring later
 
-The drawing functions in `dist/world/world.mjs` that each set replaces:
-`paintGround` (ground tiles), `drawTree`, `drawHouse` and `drawRuin` (via
-`drawSite`), `drawBoat`, `drawFarmhouse`, `drawCauldron`, `drawWell`,
-`drawEgg`, `drawPerson` (hero, neighbours, coven) and `drawDragon`. The
-ingredient and potion emoji are DOM text and can stay emoji. The swap needs
-its own change, with its custody checkout, once the explorers have asked for
-the world again.
+The [engine roadmap](specs/610-world-on-an-engine.md#15-art-and-audio-pipeline) calls for an atlas per place. Wire approved art into the Phaser candidate after the household gate. Use the recorded pivots for people, landmarks and broom frames, and compare the placed art with a screenshot of the existing walking map. Keep the ruin and mended states, paint regions and shop signs readable through the swap.
+
+The old drawing functions in `dist/world/world.mjs` are the reference for what each art set replaces. The approved images and the wiring have their own change.
