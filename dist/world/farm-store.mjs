@@ -30,7 +30,8 @@ class FarmStore {
 
   transact(mode, work) {
     return new Promise((resolve, reject) => {
-      const transaction = this.database.transaction(storeName, mode);
+      const options = mode === 'readwrite' ? {durability: 'strict'} : undefined;
+      const transaction = this.database.transaction(storeName, mode, options);
       let result;
       transaction.oncomplete = () => resolve(result);
       transaction.onabort = () => reject(transaction.error ?? new Error('The farm write stopped.'));

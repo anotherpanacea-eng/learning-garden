@@ -136,6 +136,10 @@ def save_repair_and_race(browser, origin):
     unsaved = json.loads(download(other, 'Save a copy'))
     assert unsaved['progress']['bag']['acorn'] == 1
     assert get_farms(page)[0]['progress']['bag']['acorn'] == 0
+    tap(other, 'Choose a farm')
+    tap(other, 'Back to this visit')
+    expect(other.locator('#bag-acorn')).to_have_text('1')
+    expect(other.locator('#visit-status')).to_have_text('This visit isn’t saved.')
 
     panel(page)
     tap(page, 'Choose a farm')
@@ -250,6 +254,7 @@ def persistence_granted(browser, origin):
     page.wait_for_function('() => navigator.storage.persisted()')
     panel(page)
     expect(page.locator('#persistence-note')).to_be_hidden()
+    expect(page.locator('#persistence-granted')).to_be_visible()
     expect(page.get_by_role('button', name='Save a copy')).to_be_enabled()
     context.close()
     print('Granted persistent storage: browser backup controls remain available.')

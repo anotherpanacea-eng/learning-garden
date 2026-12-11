@@ -34,7 +34,7 @@ export function readableFarm(farm) {
 export function applyRound(previous, round) {
   const places = {...previous.places};
   if (round.repaired && places.barn?.state !== 'mended') {
-    places.barn = {...places.barn, version: 1, state: 'mended'};
+    places.barn = {...places.barn, version: places.barn?.version ?? 1, state: 'mended'};
   }
   return {...previous,
     bag: {...previous.bag, petal: round.bag.petal + round.pot.petal, acorn: round.bag.acorn + round.pot.acorn},
