@@ -17,6 +17,14 @@ WORLD_SAVE = 'lg-world-prototype-v1'
 SAVED_TOWN = '{"school":"fire","repaired":{"barn":{"colour":2}},"bag":{"petal":3},"future":{"keep":true}}'
 
 
+def explore(page):
+    # A first visit opens straight into the world; the picker appears only with saved farms.
+    page.wait_for_function('() => document.body.dataset.visit')
+    if page.evaluate('() => document.body.dataset.visit') == 'picking':
+        page.get_by_role('button', name='Just explore', exact=True).tap()
+    page.wait_for_function("() => document.body.dataset.visit === 'playing'")
+
+
 def serve_world():
     assets = {
         '/world/' + name: subprocess.check_output(['git', 'show', f'{PROTOTYPE}:dist/world/{name}'], cwd=ROOT)
@@ -51,7 +59,7 @@ def serve_world():
 
 def start_visit(page):
     page.wait_for_function('() => window.__worldWalk?.()')
-    page.get_by_role('button', name='Just explore').tap()
+    explore(page)
 
 
 def state(page):
@@ -78,11 +86,40 @@ def assert_still(page):
     assert math.dist(before, position(page)) < 1, (before, position(page))
 
 
+def in_view(camera, x, y, margin):
+    return (camera['x'] + margin < x < camera['x'] + camera['width'] - margin and
+            camera['y'] + margin < y < camera['y'] + camera['height'] - margin)
+
+
 def tap_world(page, x, y):
+    # The camera shows the world closer on large screens, so a far target may be
+    # off screen. Walk toward it the way a player would: tap the edge of the
+    # view in its direction until it is visible.
+    for _ in range(12):
+        camera = state(page)['camera']
+        if in_view(camera, x, y, 4):
+            break
+        hx, hy = position(page)
+        reach = min(camera['width'], camera['height']) / 2 - 90
+        distance = math.dist((hx, hy), (x, y))
+        for turn in (0, .5, -.5, 1, -1):
+            angle = math.atan2(y - hy, x - hx) + turn
+            step_x, step_y = hx + math.cos(angle) * min(reach, distance), hy + math.sin(angle) * min(reach, distance)
+            tap_visible(page, step_x, step_y)
+            page.wait_for_timeout(60)
+            if state(page)['routeSteps'] or page.locator('#walk-message').text_content() != 'Can’t walk there.':
+                break
+        page.wait_for_function('() => !window.__worldWalk().routeSteps')
+    tap_visible(page, x, y)
+
+
+def tap_visible(page, x, y):
     camera = state(page)['camera']
     canvas = page.locator('canvas').bounding_box()
     local_x, local_y = (x - camera['x']) * canvas['width'] / camera['width'], (y - camera['y']) * canvas['height'] / camera['height']
     assert 0 < local_x < canvas['width'] and 0 < local_y < canvas['height'], (x, y, camera)
+    hit = page.evaluate('([x, y]) => document.elementFromPoint(x, y)?.tagName', [canvas['x'] + local_x, canvas['y'] + local_y])
+    assert hit == 'CANVAS', ('a control covers this map point', x, y, hit)
     page.touchscreen.tap(canvas['x'] + local_x, canvas['y'] + local_y)
 
 
@@ -116,7 +153,9 @@ def walk_landscape(page, context, origin, server):
     start_visit(page)
     assert state(page)['renderer'] == 2, state(page)
     assert position(page) == (216, 360)
-    assert len(page.locator('body').inner_text().split()) <= 12
+    # Beyond the guide line, the first screen stays nearly wordless.
+    expect(page.locator('#guide-line')).to_contain_text('barn')
+    assert len(page.locator('body').inner_text().split()) - len(page.locator('#guide').inner_text().split()) <= 12
     assert page.locator('select').count() == 0
     cdp = context.new_cdp_session(page)
     cx, cy = thumb_center(page)
@@ -192,7 +231,7 @@ def walk_landscape(page, context, origin, server):
     page.wait_for_function('''() => {
         const {camera, routeSteps} = window.__worldWalk();
         const canvas = document.querySelector('canvas').getBoundingClientRect();
-        return camera.width === 820 && camera.width === canvas.width && camera.height === canvas.height && !routeSteps;
+        return canvas.width === 820 && canvas.height === 1180 && Math.abs(camera.width / camera.height - 820 / 1180) < 1e-3 && !routeSteps;
     }''')
     assert math.dist(position(page), (552, 432)) > 1, 'the old route finished instead of stopping'
     assert_still(page)
@@ -232,8 +271,9 @@ def walk_small_portrait(browser, origin):
     assert state(page)['renderer'] == 1, state(page)
     canvas = page.locator('canvas').bounding_box()
     stick = page.locator('#thumbstick').bounding_box()
-    assert canvas['y'] + canvas['height'] <= stick['y']
-    assert canvas['width'] == 390
+    # The controls float over a full-screen map: thumbstick bottom-left.
+    assert canvas['width'] == 390 and canvas['height'] == 650
+    assert stick['x'] < 195 and stick['y'] + stick['height'] <= 650
     cdp = page.context.new_cdp_session(page)
     cx, cy = thumb_center(page)
     start = position(page)
@@ -243,6 +283,16 @@ def walk_small_portrait(browser, origin):
     assert_still(page)
     tap_world(page, 360, 360)
     wait_for_position(page, 360, 360)
+    # With the barn straight north and off screen, the edge arrow stays below the guide line.
+    tap_world(page, 264, 936)
+    wait_for_position(page, 264, 936)
+    page.wait_for_function('() => window.__worldWalk().pointer')
+    walk = state(page)
+    canvas = page.locator('canvas').bounding_box()
+    arrow_top = canvas['y'] + (walk['pointer']['y'] - 16 - walk['camera']['y']) * canvas['height'] / walk['camera']['height']
+    guide = page.locator('#guide').bounding_box()
+    assert walk['pointer']['y'] - walk['camera']['y'] < walk['camera']['height'] / 3 and abs(walk['pointer']['x'] - 264) < 20, walk
+    assert arrow_top > guide['y'] + guide['height'], (arrow_top, guide)
     print('Canvas small portrait: retry, controls, touch, and tap arrival passed.')
 
 

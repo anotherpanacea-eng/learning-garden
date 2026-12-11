@@ -20,10 +20,23 @@ route_help = '''async target => {
   const {map, routeTo} = window.testMap;
   const {hero, camera} = window.__worldWalk();
   const route = routeTo(map, hero, {x:target[0],y:target[1]}) ?? [];
+  // The controls float over the map, so skip points a control covers.
+  const canvas = document.querySelector('canvas');
+  const box = canvas.getBoundingClientRect();
+  const open = point => document.elementFromPoint(box.x + (point.x - camera.x) * box.width / camera.width,
+    box.y + (point.y - camera.y) * box.height / camera.height) === canvas;
   return route.filter(point => Math.hypot(point.x - hero.x, point.y - hero.y) > 39 &&
     point.x > camera.x + 4 && point.x < camera.x + camera.width - 4 &&
-    point.y > camera.y + 4 && point.y < camera.y + camera.height - 4).at(-1);
+    point.y > camera.y + 4 && point.y < camera.y + camera.height - 4 && open(point)).at(-1);
 }'''
+
+
+def explore(page):
+    # A first visit opens straight into the world; the picker appears only with saved farms.
+    page.wait_for_function('() => document.body.dataset.visit')
+    if page.evaluate('() => document.body.dataset.visit') == 'picking':
+        page.get_by_role('button', name='Just explore', exact=True).tap()
+    page.wait_for_function("() => document.body.dataset.visit === 'playing'")
 
 
 def move_close(page, x, y, label=None):
@@ -99,7 +112,7 @@ def journey(browser, origin):
     errors = []
     page.on('pageerror', lambda error: errors.append(str(error)))
     farm['begin'](page, origin)
-    tap(page, 'Just explore')
+    explore(page)
     farm['panel'](page)
     # A format-1 copy with settled supplies but none of the parity additions.
     seed = json.dumps({'format': 'learning-garden-world-farm', 'version': 1, 'progress': {

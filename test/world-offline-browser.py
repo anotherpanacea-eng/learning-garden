@@ -19,6 +19,14 @@ MAP = 'maps/farm.json'
 TILES = 'maps/farm-tiles.png'
 
 
+def explore(page):
+    # A first visit opens straight into the world; the picker appears only with saved farms.
+    page.wait_for_function('() => document.body.dataset.visit')
+    if page.evaluate('() => document.body.dataset.visit') == 'picking':
+        page.get_by_role('button', name='Just explore', exact=True).tap()
+    page.wait_for_function("() => document.body.dataset.visit === 'playing'")
+
+
 def synthetic_tree(name, marker, spawn):
     files = {
         'index.html': b'<!doctype html><title>Offline world fixture</title><main>The world</main>',
@@ -280,7 +288,7 @@ def verify_actual_world(browser):
             context = browser.new_context(has_touch=True, viewport={'width': 1024, 'height': 768})
             page = context.new_page()
             farm['begin'](page, origin)
-            farm['tap'](page, 'Just explore')
+            explore(page)
             farm['panel'](page)
             status = page.locator('#offline-message')
             expect(status).to_have_text('This world is ready offline.', timeout=15000)

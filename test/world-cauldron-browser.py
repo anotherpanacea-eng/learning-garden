@@ -56,8 +56,13 @@ def play_round(browser, server, origin):
     page.on('request', lambda request: requests.append(request.url))
     page.reload()
     walking['start_visit'](page)
-    assert len(page.locator('body').inner_text().split()) <= 12
+    assert len(page.locator('body').inner_text().split()) - len(page.locator('#guide').inner_text().split()) <= 12
+    # The first frame points at the barn; the arrow hands over to the action once it is in reach.
+    page.wait_for_function('() => window.__worldWalk().pointer?.x === 264')
     began = time.monotonic()
+    tap_world(page, 264, 408)
+    expect(page.locator('#farm-action')).to_have_text('Talk to the neighbour')
+    page.wait_for_function('() => window.__worldWalk().pointer === null')
     reach(page, 264, 408, 'Talk to the neighbour')
     request = page.get_by_role('dialog', name='Can you mend my barn?')
     expect(request.get_by_role('img', name='One half jug')).to_be_visible()
@@ -65,6 +70,8 @@ def play_round(browser, server, origin):
     tap(page, 'Close request')
 
     reach(page, 312, 312, 'Pick a moonpetal')
+    # A petal and an acorn are still missing; the nearer acorn gets the arrow.
+    page.wait_for_function('() => window.__worldWalk().pointer?.x === 456')
     reach(page, 456, 408, 'Pick an acorn')
     reach(page, 552, 312, 'Pick a moonpetal')
     reach(page, 360, 408, 'Open the cauldron')
@@ -121,8 +128,9 @@ def play_round(browser, server, origin):
     walking['wait_for_position'](page, 264, 408)
     camera = walking['state'](page)['camera']
     canvas = page.locator('canvas').bounding_box()
-    barn_view = {'x': canvas['x'] + 230 - camera['x'], 'y': canvas['y'] + 315 - camera['y'],
-                 'width': 68, 'height': 60}
+    scale = canvas['width'] / camera['width']
+    barn_view = {'x': canvas['x'] + (230 - camera['x']) * scale, 'y': canvas['y'] + (315 - camera['y']) * scale,
+                 'width': 68 * scale, 'height': 60 * scale}
     broken_barn = page.screenshot(clip=barn_view)
     neighbour.tap()
     tap(page, 'Offer potion')

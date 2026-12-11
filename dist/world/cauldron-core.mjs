@@ -184,3 +184,22 @@ export class CauldronRound {
     return true;
   }
 }
+
+// The guide line's next step, as a code the UI turns into words. `seen` holds
+// the places whose request the player has opened during this visit.
+export function nextStep(round, seen = new Set()) {
+  const job = round.job;
+  if (!job) {
+    if (!round.broom) return {code: 'coven', target: 'coven'};
+    if (!round.egg) return {code: 'egg', target: 'egg'};
+    return {code: 'free', target: null};
+  }
+  if (round.potion) return {code: 'deliver', site: job, target: job};
+  if (!seen.has(job)) return {code: job === 'barn' ? 'first-visit' : 'visit', site: job, target: job};
+  const missing = Object.entries(recipes[job].items)
+    .map(([item, count]) => ({item, count: count - (round.bag[item] ?? 0) - (round.pot[item] ?? 0)}))
+    .filter(need => need.count > 0);
+  // The arrow goes to the nearest pickup of any missing kind (see guideTarget).
+  if (missing.length) return {code: 'gather', site: job, missing, target: 'ingredients'};
+  return {code: 'mix', site: job, target: 'cauldron'};
+}

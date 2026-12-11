@@ -112,6 +112,7 @@ export function attachFarmPanel(round, refreshRound, resetWalk) {
   }
 
   function enter(farm) {
+    document.body.dataset.visit = 'playing';
     owner = farm;
     trouble = '';
     name.value = typeof farm?.heroName === 'string' ? farm.heroName : '';
@@ -139,6 +140,7 @@ export function attachFarmPanel(round, refreshRound, resetWalk) {
     canReturnToVisit = fromVisit;
     backToVisit.hidden = !fromVisit;
     picker.showModal();
+    document.body.dataset.visit = 'picking';
     const farms = await listFarms();
     if (!picker.open) return;
     if (!farms) {
@@ -215,6 +217,8 @@ export function attachFarmPanel(round, refreshRound, resetWalk) {
 
   byId('just-explore').addEventListener('click', () => enter(null));
   backToVisit.addEventListener('click', () => picker.close());
+  // Browser checks wait on this to know whether the picker or the world is up.
+  picker.addEventListener('close', () => { document.body.dataset.visit = 'playing'; });
   picker.addEventListener('cancel', event => {
     event.preventDefault();
     if (canReturnToVisit) picker.close();
@@ -298,7 +302,13 @@ export function attachFarmPanel(round, refreshRound, resetWalk) {
   });
 
   status();
-  void openPicker();
+  // A first visit goes straight into the world; the picker only opens when
+  // there are saved farms to choose from or the farm list could not be read.
+  void listFarms().then(farms => {
+    if (owner || picker.open || panel.open) return;
+    if (farms?.length === 0) enter(null);
+    else void openPicker();
+  });
   return {
     changed() { if (owner) queueSave({progress: applyRound(owner.progress, round)}); },
     modalOpen() { return panel.open || picker.open; },

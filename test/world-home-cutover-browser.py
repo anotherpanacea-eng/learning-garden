@@ -19,6 +19,14 @@ farm = parity['farm']
 tap = farm['tap']
 
 
+def explore(page):
+    # A first visit opens straight into the world; the picker appears only with saved farms.
+    page.wait_for_function('() => document.body.dataset.visit')
+    if page.evaluate('() => document.body.dataset.visit') == 'picking':
+        page.get_by_role('button', name='Just explore', exact=True).tap()
+    page.wait_for_function("() => document.body.dataset.visit === 'playing'")
+
+
 def serve_release(rewrite, rollback):
     earlier_door = check_output(['git', 'show', f'{PRIOR}:dist/world/library-door.mjs'], cwd=ROOT)
 
@@ -116,13 +124,13 @@ def exercise(browser, server, rewrite):
       localStorage.setItem(registry, data);
       localStorage.setItem(learner, '{ "synthetic": true }');
     }''', [farm['WORLD_SAVE'], farm['LEGACY'], farm['REGISTRY'], json.dumps(registry), farm['LEARNER']])
-    tap(page, 'Just explore')
+    explore(page)
     farm['panel'](page)
     expect(page.locator('#offline-message')).to_have_text('This world is ready offline.')
     farm['create'](page, 'Sunflower')
     farm['panel'](page)
     tap(page, 'Choose a farm')
-    tap(page, 'Just explore')
+    explore(page)
     farm['panel'](page)
     farm['create'](page, 'Bee')
     page.wait_for_function("async () => (await navigator.serviceWorker.getRegistration('/'))?.active?.state === 'activated'")
@@ -160,7 +168,7 @@ def exercise(browser, server, rewrite):
             old.set_default_timeout(18000)
             farm['begin'](old, origin)
             assert MARKER in old.evaluate("async () => (await fetch('/?from=world', {redirect: 'error'})).text()")
-            tap(old, 'Just explore')
+            explore(old)
             open_library(old, origin, entry)
     finally:
         server.older_door = False
