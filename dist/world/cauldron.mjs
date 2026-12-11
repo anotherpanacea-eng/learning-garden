@@ -531,6 +531,7 @@ export function attachCauldron(scene) {
     byId('paint-panel').hidden = false;
     renderRequest();
     refreshDecision();
+    playSound(430);
     byId('paint-colours').firstElementChild.focus();
   }
   COLOURS.forEach((colour, index) => {

@@ -1,6 +1,6 @@
 /* Generated for dist/world by scripts/build-world-offline.mjs. */
 const generation = {
-  "fingerprint": "7d3337474dd1d260113305fd896f16ca36cf18f0358e4709deb1958bb05663e9",
+  "fingerprint": "41ff56672c712dd276af52d164fd7104fbff713dc43f695a9eaf5a7bda34b76e",
   "assets": [
     [
       "cauldron-core.mjs",
@@ -8,7 +8,7 @@ const generation = {
     ],
     [
       "cauldron.mjs",
-      "560af405a79fd71daccb5417ff971d21586446a8149ad5d2bc51ba2afda7c0d3"
+      "2b5f65eecfaebbd051521f498a790ca345fa17ea0980644b94cfbeb32a42dc87"
     ],
     [
       "core.mjs",
