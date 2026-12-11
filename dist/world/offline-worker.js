@@ -1,0 +1,137 @@
+/* Generated for dist/world by scripts/build-world-offline.mjs. */
+const generation = {
+  "fingerprint": "80bb12f7ee98461bd06a67f88acb77147d907cf164e6375c6f665b8975b2c2c4",
+  "assets": [
+    [
+      "cauldron-core.mjs",
+      "dd8b650aff80dbcdb6a8d8388854805c5319fa2cfa2d8a7bcf1f193134843e00"
+    ],
+    [
+      "cauldron.mjs",
+      "302d38ca6796ab898414861e3dcff4f3c19708e735e54e0abdbc6f32cdc5e08b"
+    ],
+    [
+      "core.mjs",
+      "fea1768cdd34b706d9117117c5a2cfab7c1bda42a7d433c15e8da432d190eba9"
+    ],
+    [
+      "farm-data.mjs",
+      "9a8bf745955bc1a6ceb14116f08ad52c7588f5b98ac6325024c867da5dc438fb"
+    ],
+    [
+      "farm-panel.mjs",
+      "fd0326e216c156b57a1c72b03b45dc8376f20d142b063460ffa7fbabdbef9c1f"
+    ],
+    [
+      "farm-store.mjs",
+      "62edea03bf4a23c13eb5337ec7bfaaabb07ffbde57e2255d85a461e061d20b49"
+    ],
+    [
+      "index.html",
+      "a3b5e38c8ea87895148f04cca3820a796998907e9943167204e1eeae51ba902d"
+    ],
+    [
+      "maps/farm-tiles.png",
+      "05e8c78a85dc91f641180afc54ec538fe4002591d3a3a3c251e7e2f45b6f8563"
+    ],
+    [
+      "maps/farm.json",
+      "ceb7984f5b967b0b1b460dde2a5079594f292238ae4459f0618576ac527f164f"
+    ],
+    [
+      "offline.mjs",
+      "a948d3b88f88ef83099e07c589cddbaba11261f56c725a1a67c7a6ab0dc02e07"
+    ],
+    [
+      "vendor/phaser.esm.min.js",
+      "5d4b22d425d03eca0dddca625c1eaf064e0fc531b988f915f8f2ffe485bc98b3"
+    ],
+    [
+      "walk-core.mjs",
+      "6beb06de745962c149e39a2aff22efbe8ebeaf40a5161fca3a30068c3e8f7739"
+    ],
+    [
+      "walk.css",
+      "74943a062bcfd77a352e0d72011c499d0a3d8600100911076e50d41424f20cb6"
+    ],
+    [
+      "walk.mjs",
+      "f4687c5e53287831b67eb92e5d712aac81bb666ac100de3aecc83982b5ef4964"
+    ]
+  ]
+};
+const cacheName = `lg-world-offline-${generation.fingerprint}`;
+const scope = new URL(self.registration.scope);
+const assets = new Map(generation.assets.map(([path, hash]) => [new URL(path, scope).href, hash]));
+const start = new URL('index.html', scope).href;
+
+async function verifiedFile(url, hash) {
+  const response = await fetch(url, {cache: 'no-store', redirect: 'error'});
+  if (!response.ok || response.redirected || response.url !== url) throw new Error('World file unavailable.');
+  const bytes = await response.clone().arrayBuffer();
+  const digest = new Uint8Array(await crypto.subtle.digest('SHA-256', bytes));
+  const hex = Array.from(digest, value => value.toString(16).padStart(2, '0')).join('');
+  if (hex !== hash) throw new Error('World file belongs to a different generation.');
+  return response;
+}
+
+async function complete() {
+  if (!await caches.has(cacheName)) return false;
+  const cache = await caches.open(cacheName);
+  for (const url of assets.keys()) if (!await cache.match(url)) return false;
+  return true;
+}
+
+async function fill(onlyMissing) {
+  const cache = await caches.open(cacheName);
+  for (const [url, hash] of assets) {
+    if (onlyMissing && await cache.match(url)) continue;
+    await cache.put(url, await verifiedFile(url, hash));
+  }
+  if (!await complete()) throw new Error('Offline download did not finish.');
+}
+
+self.addEventListener('install', event => event.waitUntil(fill(false)));
+
+async function serve(url, navigation) {
+  try {
+    const cache = await caches.open(cacheName);
+    const cached = await cache.match(url);
+    if (cached) return cached;
+    const response = await verifiedFile(url, assets.get(url));
+    await cache.put(url, response.clone());
+    return response;
+  } catch {
+    if (!navigation) return new Response('This world file is unavailable.', {status: 503});
+    return new Response('<!doctype html><html lang="en"><meta charset="utf-8"><title>World unavailable</title>' +
+      '<h1>The world could not open.</h1><p>Reconnect and try again. If a world update is waiting, close the world ' +
+      'in your other tabs and reopen it. Your farm is saved separately.</p><a href="./">Try again</a></html>',
+    {status: 503, headers: {'Content-Type': 'text/html; charset=utf-8'}});
+  }
+}
+
+self.addEventListener('fetch', event => {
+  if (event.request.method !== 'GET') return;
+  const url = new URL(event.request.url);
+  if (url.origin !== scope.origin) return;
+  const navigation = event.request.mode === 'navigate';
+  const key = navigation && (url.pathname === scope.pathname || url.pathname === new URL(start).pathname)
+    ? start : url.href;
+  if (assets.has(key)) event.respondWith(serve(key, navigation));
+});
+
+self.addEventListener('message', event => {
+  const action = event.data?.action;
+  const reply = event.ports[0];
+  if (!reply || (action !== 'status' && action !== 'retry')) return;
+  event.waitUntil((async () => {
+    let ready = false;
+    try {
+      if (action === 'retry') await fill(true);
+      ready = await complete();
+    } catch {
+      // Incomplete caches remain unavailable. A later retry can complete one.
+    }
+    reply.postMessage({ready, fingerprint: generation.fingerprint});
+  })());
+});

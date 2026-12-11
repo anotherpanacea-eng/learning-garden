@@ -41,7 +41,7 @@ def tap(page, label):
 
 
 def play_round(browser, server, origin):
-    context = browser.new_context(viewport={'width': 1024, 'height': 768}, has_touch=True, device_scale_factor=2)
+    context = browser.new_context(viewport={'width': 1024, 'height': 768}, service_workers='block', has_touch=True, device_scale_factor=2)
     page = context.new_page()
     page.set_default_timeout(9000)
     world_key = walking['WORLD_SAVE']
@@ -149,7 +149,7 @@ def play_round(browser, server, origin):
 
 
 def check_portrait(browser, origin):
-    page = browser.new_page(viewport={'width': 390, 'height': 650}, has_touch=True, reduced_motion='reduce')
+    page = browser.new_page(viewport={'width': 390, 'height': 650}, service_workers='block', has_touch=True, reduced_motion='reduce')
     page.goto(origin + '/world/')
     walking['start_visit'](page)
     reach(page, 360, 408, 'Open the cauldron')

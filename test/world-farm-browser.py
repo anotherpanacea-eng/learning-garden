@@ -63,7 +63,7 @@ def download(page, label):
 
 
 def context_for(browser, persist):
-    context = browser.new_context(has_touch=True, viewport={'width': 1024, 'height': 768})
+    context = browser.new_context(service_workers='block', has_touch=True, viewport={'width': 1024, 'height': 768})
     context.add_init_script(f'''let kept = false; Object.defineProperty(navigator, 'storage', {{value: {{
       persisted: async () => kept,
       persist: async () => {{window.persistenceAsked = true; kept = (await (async () => {{{persist}}})()) === true; return kept;}}
@@ -229,7 +229,7 @@ def recover_and_copy(browser, origin):
 
 
 def unavailable(browser, origin):
-    page = browser.new_page(has_touch=True, viewport={'width': 820, 'height': 1180})
+    page = browser.new_page(service_workers='block', has_touch=True, viewport={'width': 820, 'height': 1180})
     page.add_init_script('Object.defineProperty(window,"indexedDB",{get(){throw Error("Storage unavailable")}})')
     begin(page, origin)
     tap(page, 'Just explore')
