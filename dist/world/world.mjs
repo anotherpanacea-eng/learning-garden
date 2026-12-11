@@ -439,11 +439,11 @@ function stir() {
     renderBrew();
     return;
   }
-  pot = {items: {}, water: 0};
+  // The pot keeps its ingredients (refundable) until the potion is saved.
   $('pot').classList.add('glow');
   sfx.yay();
-  if (!town.school) setTimeout(chooseSchool, 700);
-  else setTimeout(potionMade, 700);
+  if (!town.school) chooseSchool();
+  else potionMade();
 }
 function chooseSchool() {
   openPanel(`
@@ -457,6 +457,7 @@ function chooseSchool() {
   };
 }
 function potionMade() {
+  pot = {items: {}, water: 0};
   town.potion = true;
   save();
   closePanel();
@@ -468,12 +469,17 @@ function potionMade() {
 
 // ---------- the town: asking, mending, painting ----------
 const mending = {};
+let repairing = null; // the site being mended; its potion is spent when the repair is saved
 const pending = {}; // a shop's colour while its business is still being chosen
 function tapSite(site) {
   const box = site.kind === 'boat' ? boatBox() : site;
   if (town.repaired[site.id]) {
     if (site.kind === 'boat') { queue(placeTask(box, sail)); return; }
     queue(placeTask(box, () => paint(site, true)));
+    return;
+  }
+  if (town.potion && site.id !== town.job) {
+    say('🧪', 'This potion is for the building marked with an exclamation point.');
     return;
   }
   if (town.potion) { queue(placeTask(box, () => mend(site), () => say('🤔', 'I can’t reach that yet.'))); return; }
@@ -486,9 +492,8 @@ function tapSite(site) {
   $('ok').onclick = () => { town.job = site.id; save(); sfx.yay(); closePanel(); drawHud(); };
 }
 function mend(site) {
-  town.potion = false;
-  town.job = site.id;
-  drawHud();
+  if (repairing) return;
+  repairing = site.id;
   sfx.spell();
   const s = school() || SCHOOLS[0];
   const [cx, cy] = site.kind === 'boat' ? centre({x: site.x + 1, y: site.y}) : [(site.x + site.w / 2) * T, (site.y + site.h / 2) * T];
@@ -508,7 +513,7 @@ function paint(site, again) {
     // a reload in between leaves it broken, with the potion still in hand.
     if (shop && !again) { pending[site.id] = {colour: i, business: null}; chooseBusiness(site); return; }
     town.repaired[site.id] = {...(town.repaired[site.id] || {}), colour: i, business: town.repaired[site.id]?.business || null};
-    save();
+    if (again) save();
     finishMend(site, again);
   });
 }
@@ -520,7 +525,6 @@ function chooseBusiness(site) {
   for (const b of BUSINESSES) $(`biz-${b.id}`).onclick = () => {
     town.repaired[site.id] = {...pending[site.id], business: b.id};
     delete pending[site.id];
-    save();
     finishMend(site, false);
   };
 }
@@ -530,7 +534,11 @@ function finishMend(site, again) {
   f.heart = 2.5;
   sfx.yay();
   if (!again) {
-    town.job = nextJob(town) || town.job;
+    // Spend the potion, move to the next request (none once all are mended)
+    // and save the finished repair in one go.
+    town.potion = false;
+    town.job = nextJob(town);
+    repairing = null;
     save();
     say(site.who, `Thank you! ${cheer(site)}`, 'thanks');
     if (!nextJob(town)) setTimeout(() => { covenArrive = .001; say('🧹', 'Look up! Witches are flying to the town square!'); }, 3500);
@@ -538,17 +546,22 @@ function finishMend(site, again) {
   drawHud();
 }
 function boatBox() { return town.boatAt === 'island' ? {x: 26, y: 23, w: 3, h: 1} : {x: 21, y: 22, w: 3, h: 1}; }
+let sailing = false;
 function sail() {
+  if (sailing) return;
+  sailing = true;
+  const to = town.boatAt === 'island' ? DOCK : ISLAND_LANDING;
+  const side = town.boatAt === 'island' ? 'dock' : 'island';
   const fade = $('fade');
   fade.classList.add('on');
   splash();
   setTimeout(() => {
-    const to = town.boatAt === 'island' ? DOCK : ISLAND_LANDING;
-    town.boatAt = town.boatAt === 'island' ? 'dock' : 'island';
+    town.boatAt = side;
     [hero.x, hero.y] = centre(to);
     hero.path = []; hero.steer = null;
     snapCamera();
     fade.classList.remove('on');
+    sailing = false;
   }, 500);
 }
 function findEgg() {

@@ -264,13 +264,14 @@ export function readSave(text) {
   if (data.bag && typeof data.bag === 'object') {
     for (const type of Object.keys(INGREDIENTS)) {
       const n = data.bag[type];
-      if (Number.isInteger(n) && n > 0 && n < 100) town.bag[type] = n;
+      if (Number.isSafeInteger(n) && n > 0) town.bag[type] = n;
     }
   }
   town.potion = data.potion === true;
   town.broom = data.broom === true;
   town.egg = data.egg === true;
-  if (SITES.some(s => s.id === data.job)) town.job = data.job;
+  // A saved request counts only while its site is still broken.
+  town.job = SITES.some(s => s.id === data.job) && !town.repaired[data.job] ? data.job : nextJob(town);
   return town;
 }
 

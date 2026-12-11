@@ -63,7 +63,8 @@ and scales.
 | `shop-ruin.png`, `shop.png` | 4 × 3 tiles | `sprite --width 384` | ~384 × 300 |
 | `cottage-ruin.png`, `cottage.png` | 4 × 3 tiles | `sprite --width 384` | ~384 × 300 |
 | `boat-broken.png`, `boat.png` | 3 × 1 tiles | `sprite --width 288` | ~288 × 140 |
-| `hero-*.png`, `folk-*.png` | people | `sprite --width 88` | ~88 × 136 |
+| `hero-stand.png`, `folk-*.png` | people | `sprite --width 88` | ~88 × 136 |
+| `hero-walk-*.png`, `hero-broom.png` | hero frames | no `--width`; scale to the standing frame's head size and record the feet (or seat) as the anchor | varies |
 | small things | cauldron, well, egg, ingredients | see list | |
 
 File them in the media folder under `world-art/originals/` and
@@ -139,9 +140,11 @@ side-saddle on a flying broom, facing right". The game flips her for left.
 > A farmhouse, two storeys, cream walls, red roof, a porch and a vegetable
 > patch by the door, whole and lived in.
 
-Ask for plain white walls on the mended shop and cottage because the explorer
-picks their colour: the wiring change can tint white walls with the chosen
-colour instead of needing six versions. The
+Six regions take a colour from the explorer's choices, so ask for each in plain
+white (or a separate layer) and the wiring change tints it, instead of needing
+a version per colour: the walls of the mended shops and cottage, the barn walls
+and the boat's sail (each from the saved paint colour), and the hero's tunic
+and the cauldron liquid (from the chosen magic). The
 shop signs (bakery, flower shop, bookshop, toy shop, sweet shop) can stay as
 the emoji the prototype already shows.
 

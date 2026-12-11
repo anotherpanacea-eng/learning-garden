@@ -66,6 +66,12 @@ window.__sounds = 0;
 """
 
 # One look at everything the bot measures.
+SAVED = """() => {
+  let d = {};
+  try { d = JSON.parse(localStorage.getItem('lg-world-prototype-v1') || 'null') || {}; } catch (e) {}
+  return {repaired: d.repaired || {}, school: d.school || null, potion: d.potion === true};
+}"""
+
 LOOK = """() => {
   const w = window.__world, toast = document.getElementById('toast'), panel = document.getElementById('panel');
   return {hero: [w.hero.x, w.hero.y], items: w.items.map(i => i.id),
@@ -363,27 +369,30 @@ def probe_slice(run):
         run.flag('slice', f'the round did not reach {walk["round"]["ends"]}')
     run.metrics['seconds for one round at bot speed'] = round(time.monotonic() - began, 1)
     run.beat('slice-end')
-    # Reload: the town should come back as it was.
-    repaired = run.look()['repaired']
+    # Reload: the town should come back as it was, colour, magic and all.
     run.page.wait_for_timeout(500)
+    before = run.page.evaluate(SAVED)
+    if 'barn' not in before['repaired'] or before['potion'] or not before['school']:
+        run.flag('slice', f'the round did not save the mended barn, its magic and the spent potion: {before}')
     run.page.reload()
     run.page.wait_for_timeout(1500)
-    if run.look()['repaired'] != repaired:
-        run.flag('slice', f'after a reload the mended places were {run.look()["repaired"]}, not {repaired}')
-    run.beat('reloaded', f'mended: {", ".join(repaired) or "none"}')
+    after = run.page.evaluate(SAVED)
+    if after != before:
+        run.flag('slice', f'after a reload the saved town was {after}, not {before}')
+    run.beat('reloaded', f'mended: {", ".join(before["repaired"]) or "none"}')
 
 
 def write_report(run, out, size, video):
     report = {'page': 'dist/world/index.html', 'viewport': size, 'video': video,
               'flags': run.flags, 'metrics': run.metrics, 'beats': run.beats}
-    (out / 'report.json').write_text(json.dumps(report, indent=1, ensure_ascii=False))
+    (out / 'report.json').write_text(json.dumps(report, indent=1, ensure_ascii=False), encoding='utf-8')
     lines = [f'# World playtest: {size[0]} by {size[1]}, touch', '',
              f'Video: `{video}`. Times are seconds into it.', '', '## Flags', '']
     lines += [f'- {f["t"]} s, **{f["kind"]}**: {f["what"]}' for f in run.flags] or ['- none']
     lines += ['', '## Measures', ''] + [f'- {k}: {v}' for k, v in run.metrics.items()]
     lines += ['', '## Beats', ''] + [f'- {b["t"]} s `{b["frame"]}` {b["name"]}{": " + b["note"] if b["note"] else ""}' for b in run.beats]
     lines += ['', 'A flag is a lead to check on the video. Feel and wanting to come back are for the play session.']
-    (out / 'report.md').write_text('\n'.join(lines) + '\n')
+    (out / 'report.md').write_text('\n'.join(lines) + '\n', encoding='utf-8')
 
 
 def main():
@@ -431,7 +440,7 @@ def main():
             server.shutdown()
         video = Path(video).name if video else None
         write_report(run, out, size, video)
-    print(f'\n{len(run.flags)} flags. Report: {(out / "report.md").relative_to(ROOT)}')
+    print(f'\n{len(run.flags)} flags. Report: {out / "report.md"}')
 
 
 if __name__ == '__main__':

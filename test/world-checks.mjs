@@ -63,8 +63,6 @@ check('each recipe asks for water the jug marks can measure', () => {
 check('brew: the recipe exactly, with an equivalent amount of water, succeeds', () => {
   const r = {items: {petal: 3, mushroom: 1}, water: [1, 2], jug: 4};
   assert.deepEqual(brew(r, {items: {petal: 3, mushroom: 1}, water: 2}), {ok: true});
-  // Two pours of one quarter each make a half.
-  assert.deepEqual(brew({...r, jug: 4}, {items: {petal: 3, mushroom: 1}, water: 1 + 1}), {ok: true});
   const thirds = {items: {acorn: 2}, water: [1, 3], jug: 6};
   assert.deepEqual(brew(thirds, {items: {acorn: 2}, water: 2}), {ok: true});
 });
