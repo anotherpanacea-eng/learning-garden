@@ -87,3 +87,26 @@ export function routeTo(map, from, target) {
   }
   return route.reverse();
 }
+
+export function flightPoint(map, point) {
+  const x = Math.max(FOOT_RADIUS, Math.min(point.x, map.width * map.size - FOOT_RADIUS));
+  const y = Math.max(FOOT_RADIUS, Math.min(point.y, map.height * map.size - FOOT_RADIUS));
+  return {x, y};
+}
+
+export function landingPoint(map, point) {
+  if (canStand(map, point.x, point.y)) return {x: point.x, y: point.y};
+  let nearest = map.spawn;
+  let best = Infinity;
+  for (let row = 0; row < map.height; row++) {
+    for (let col = 0; col < map.width; col++) {
+      if (!openTile(map, col, row)) continue;
+      const x = (col + .5) * map.size, y = (row + .5) * map.size;
+      const distance = Math.hypot(x - point.x, y - point.y);
+      if (distance >= best) continue;
+      best = distance;
+      nearest = {x, y};
+    }
+  }
+  return nearest;
+}

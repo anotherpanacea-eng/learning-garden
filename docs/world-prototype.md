@@ -1,5 +1,7 @@
 # Walkable world prototype (Mending Hollow)
 
+The historical browser prototype and its original play journey are pinned at `cd07e5c36cbfcd66b33d7f8ad037f85dd0279558`. The Phaser candidate uses the retained pure prototype rules and legacy save reader in `dist/world/core.mjs`. Its own browser journeys drive the engine interface.
+
 A throwaway play-first prototype at `dist/world/` (served at `/world/`). It tests
 whether a small world to walk around in, built from an explorer's own story
 pitch, is something explorers ask to play again. The owner chose on 2026-12-08

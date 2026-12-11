@@ -1,41 +1,72 @@
-import {CauldronRound, ingredients, pickups, recipe} from './cauldron-core.mjs';
+import {BUSINESSES, COLOURS, INGREDIENTS, SCHOOLS, SITES} from './core.mjs';
+import {CauldronRound, availablePickups, ingredients, nextRequest} from './cauldron-core.mjs';
 import {attachFarmPanel} from './farm-panel.mjs';
 
-const icons = {petal: '🌸', acorn: '🌰'};
-const names = {petal: 'moonpetal', acorn: 'acorn'};
-const portions = {petal: 'a moonpetal', acorn: 'an acorn'};
 const byId = id => document.getElementById(id);
+const names = {barn: 'barn', shopA: 'first shop', cottage: 'cottage', shopB: 'second shop', boat: 'boat'};
+const siteById = Object.fromEntries(SITES.map(site => [site.id, site]));
 const reach = 39;
 
-function jug(units) {
+function pictureJug(units, divisions) {
   const picture = document.createElement('span');
   picture.className = 'jug-picture';
+  picture.style.setProperty('--sections', divisions);
   picture.setAttribute('aria-hidden', 'true');
-  for (const filled of [units >= 2, units >= 1]) {
-    const section = document.createElement('span');
-    section.classList.toggle('filled', filled);
-    picture.append(section);
+  for (let section = divisions; section > 0; section--) {
+    const mark = document.createElement('span');
+    mark.classList.toggle('filled', units >= section);
+    picture.append(mark);
   }
   return picture;
 }
 
-function nameWater(units) {
-  return units === 0 ? 'Empty' : units === 1 ? 'One half jug' : units === 2 ? 'One full jug' : `${units} half-jug sections`;
+function waterName(units, divisions) {
+  if (!units) return 'Empty';
+  if (units === divisions) return 'One full jug';
+  if (units * 2 === divisions) return 'One half jug';
+  const sections = units === 1 ? 'section' : 'sections';
+  return divisions === 2 ? `${units} half-jug ${sections}` : `${units} ${sections} of ${divisions}`;
 }
 
-function showWater(element, units) {
-  const full = Math.floor(units / 2);
+function showWater(element, units, divisions) {
+  const full = Math.floor(units / divisions);
   const pictures = [];
   if (full > 2) {
     const multiplier = document.createElement('span');
     multiplier.textContent = `${full} ×`;
-    pictures.push(multiplier, jug(2));
+    pictures.push(multiplier, pictureJug(divisions, divisions));
   } else {
-    for (let i = 0; i < full; i++) pictures.push(jug(2));
+    for (let i = 0; i < full; i++) pictures.push(pictureJug(divisions, divisions));
   }
-  if (units % 2 || !units) pictures.push(jug(units % 2));
+  if (units % divisions || !units) pictures.push(pictureJug(units % divisions, divisions));
   element.replaceChildren(...pictures);
-  element.setAttribute('aria-label', nameWater(units));
+  element.setAttribute('aria-label', waterName(units, divisions));
+}
+
+function choice(text, label, action) {
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.textContent = text;
+  if (label) button.setAttribute('aria-label', label);
+  button.addEventListener('click', action);
+  return button;
+}
+
+function showRecipe(element, recipe, round) {
+  const items = Object.entries(recipe.items).map(([item, count]) => {
+    const picture = document.createElement('span');
+    const ingredient = INGREDIENTS[item];
+    picture.textContent = `${ingredient.icon.repeat(count)} (${round.bag[item] ?? 0})`;
+    picture.setAttribute('role', 'img');
+    picture.setAttribute('aria-label', `${count} ${count === 1 ? ingredient.name : ingredient.many} needed, ${round.bag[item] ?? 0} in the bag`);
+    return picture;
+  });
+  const water = document.createElement('span');
+  water.id = element.id === 'barn-pictures' ? 'request-jug' : 'recipe-jug';
+  water.className = 'jug-row';
+  water.setAttribute('role', 'img');
+  showWater(water, ...recipe.water);
+  element.replaceChildren(...items, water);
 }
 
 function reaction(result) {
@@ -44,65 +75,77 @@ function reaction(result) {
     case 'empty': return ['💨', 'The pot is empty.'];
     case 'water-more': return ['🌊', 'Splosh! Too much water.'];
     case 'water-less': return ['💧', 'It needs more water.'];
-    case 'more': return result.item === 'petal'
-      ? ['🫧', 'Bubbles! Too many moonpetals.'] : ['🐿️', 'A squirrel! Too many acorns.'];
-    case 'less': return [icons[result.item], `Add another ${names[result.item]}.`];
+    case 'more': return [{petal: '🫧', acorn: '🐿️', mushroom: '🐸', shell: '🦀'}[result.item], `Too many ${INGREDIENTS[result.item].many}!`];
+    case 'less': return [INGREDIENTS[result.item].icon, `Needs more ${INGREDIENTS[result.item].many}.`];
   }
 }
 
-function paintBarn(barn, repaired) {
-  barn.clear();
-  barn.fillStyle(repaired ? 0xb35b4d : 0x887367).fillRect(-29, -34, 58, 35);
-  barn.fillStyle(0x584445).fillRect(-10, -21, 20, 22);
-  barn.fillStyle(repaired ? 0x934658 : 0x655b56);
+function paintSite(actor, stage) {
+  const drawing = actor.building;
+  drawing.clear();
+  const repaired = stage?.state === 'mended';
+  const savedColour = Number.isInteger(stage?.colour) ? COLOURS[stage.colour] : null;
+  const colour = Number.parseInt((savedColour ?? COLOURS[0]).slice(1), 16);
+  if (actor.site.kind === 'boat') {
+    drawing.fillStyle(repaired ? colour : 0x766850).fillPoints([
+      {x: -25, y: -6}, {x: 26, y: -6}, {x: 15, y: 8}, {x: -14, y: 8},
+    ], true);
+    if (repaired) drawing.fillStyle(0xe7e4c7).fillTriangle(-1, -25, -1, -8, 16, -8);
+    return;
+  }
+  drawing.fillStyle(repaired ? colour : 0x887367).fillRect(-29, -34, 58, 35);
+  drawing.fillStyle(0x584445).fillRect(-10, -21, 20, 22);
+  drawing.fillStyle(repaired ? 0x934658 : 0x655b56);
   if (repaired) {
-    barn.fillTriangle(-34, -34, 0, -59, 34, -34);
-    barn.fillStyle(0xffd360).fillRect(-23, -26, 8, 9).fillRect(15, -26, 8, 9);
+    drawing.fillTriangle(-34, -34, 0, -59, 34, -34);
+    drawing.fillStyle(0xffd360).fillRect(-23, -26, 8, 9).fillRect(15, -26, 8, 9);
   } else {
-    barn.fillTriangle(-34, -34, -9, -55, 3, -34).fillTriangle(12, -34, 22, -45, 34, -34);
+    drawing.fillTriangle(-34, -34, -9, -55, 3, -34).fillTriangle(12, -34, 22, -45, 34, -34);
   }
 }
 
 export function attachCauldron(scene) {
   const round = new CauldronRound();
-  const barn = scene.add.graphics().setPosition(264, 375);
+  const markers = scene.farm.markers;
+  const positions = {barn: {x: 264, y: 408}, shopA: markers.ShopA, cottage: markers.Cottage,
+    shopB: markers.ShopB, boat: markers.Boatkeeper};
   const actors = [
-    {id: 'neighbour', x: 264, y: 408, icon: '👩🏼‍🌾', label: 'Talk to the neighbour'},
     {id: 'cauldron', x: 360, y: 408, icon: '🥣', label: 'Open the cauldron'},
-    ...pickups.map(spot => ({...spot, icon: icons[spot.item], label: `Pick ${portions[spot.item]}`})),
+    {id: 'ferry-island', ...markers.MainlandFerry, crossing: markers.IslandArrival, icon: '⛵', label: 'Sail to the island', arrival: 'You reached the island.'},
+    {id: 'ferry-mainland', ...markers.IslandFerry, crossing: markers.MainlandArrival, icon: '⛵', label: 'Sail to the mainland', arrival: 'You reached the mainland.'},
+    {id: 'coven', ...markers.Coven, icon: '🧙', label: 'Talk to the coven'},
+    {id: 'egg', ...markers.Egg, icon: '🥚', label: 'Look at the egg'},
+    ...SITES.map(site => ({id: site.id, site, ...positions[site.id], icon: site.who,
+      label: site.id === 'barn' ? 'Talk to the neighbour' : `Visit the ${names[site.id]}`})),
   ];
-  const {MainlandFerry, MainlandArrival, IslandFerry, IslandArrival, Woods, TownSquare} = scene.farm.markers;
-  if (MainlandFerry && MainlandArrival && IslandFerry && IslandArrival) {
-    actors.push(
-      {id: 'ferry-island', ...MainlandFerry, crossing: IslandArrival, icon: '⛵', label: 'Sail to the island', arrival: 'You reached the island.'},
-      {id: 'ferry-mainland', ...IslandFerry, crossing: MainlandArrival, icon: '⛵', label: 'Sail to the mainland', arrival: 'You reached the mainland.'},
-    );
-  }
-  for (const [label, point] of [['Woods', Woods], ['Willowbank', TownSquare]]) {
-    if (point) scene.add.text(point.x, point.y - 20, label, {
-      color: '#362e36', backgroundColor: '#fbefd9', padding: {x: 7, y: 4}, fontSize: '16px',
-    }).setOrigin(.5, 1);
+  const markerStyle = {fontFamily: 'system-ui', fontSize: '30px'};
+  const buildMarker = actor => scene.add.text(actor.x, actor.y, actor.icon, markerStyle).setOrigin(.5, 1).setDepth(1);
+  const itemActors = new Map();
+  for (const [label, point] of [['Woods', markers.Woods], ['Willowbank', markers.TownSquare]]) {
+    scene.add.text(point.x, point.y - 20, label, {color: '#362e36', backgroundColor: '#fbefd9',
+      padding: {x: 7, y: 4}, fontSize: '16px'}).setOrigin(.5, 1);
   }
   for (const actor of actors) {
-    actor.marker = scene.add.text(actor.x, actor.y, actor.icon, {fontFamily: 'system-ui', fontSize: '30px'})
-      .setOrigin(.5, 1).setDepth(1);
+    actor.marker = buildMarker(actor);
+    if (actor.site) actor.building = scene.add.graphics().setPosition(actor.x, actor.y - (actor.id === 'barn' ? 33 : 38));
   }
+
   const request = byId('barn-request');
   const panel = byId('cauldron-panel');
   const action = byId('farm-action');
   const potDrop = byId('pot-drop');
   const mixControls = byId('mix-controls');
+  const marks = byId('jug-marks');
   const stirButton = byId('stir');
   const muteButtons = document.querySelectorAll('[data-mute-world]');
   const hear = byId('hear-request');
   const hearHelp = byId('hear-help');
+  const broom = byId('broom-mode');
   const message = byId('round-message');
   const worldMessage = byId('round-world-message');
-  let nearby;
-  let drag;
   const suppressedClicks = new Set();
-  let sound;
-  let hearing;
+  const controls = new Map();
+  let nearby, drag, sound, hearing, requestId, decision, markedJob;
   let muted = false;
 
   function playSound(frequency) {
@@ -128,12 +171,6 @@ export function attachCauldron(scene) {
     return voices.find(voice => voice.localService && /^en(?:-|$)/i.test(voice.lang));
   }
 
-  function updateHearControls() {
-    const available = Boolean(localVoice());
-    hear.hidden = !available || round.repaired;
-    hearHelp.hidden = !available;
-  }
-
   function stopHearing() {
     if (hearing) window.speechSynthesis.cancel();
     hearing = null;
@@ -157,92 +194,216 @@ export function attachCauldron(scene) {
     if (source.hasPointerCapture(id)) source.releasePointerCapture(id);
   }
 
+  function describe(element, text, picture = '') {
+    element.querySelector('[data-picture]').textContent = picture;
+    element.querySelector('[data-message]').textContent = text;
+  }
+
+  function syncPickups() {
+    const visible = new Set();
+    for (const spot of availablePickups(round)) {
+      visible.add(spot.id);
+      if (!itemActors.has(spot.id)) {
+        const {icon, name} = INGREDIENTS[spot.item];
+        const article = spot.item === 'acorn' ? 'an' : 'a';
+        const actor = {...spot, icon, portion: `${article} ${name}`, label: `Pick ${article} ${name}`};
+        actor.marker = buildMarker(actor);
+        itemActors.set(spot.id, actor);
+      }
+    }
+    for (const [id, actor] of itemActors) {
+      if (!visible.has(id)) {
+        actor.marker.destroy();
+        itemActors.delete(id);
+      }
+    }
+  }
+
   function enabled(actor) {
-    return !round.picked.has(actor.id);
+    if (actor.id === 'egg') return !round.egg;
+    if (actor.id === 'coven') return !nextRequest(round.places) && !round.broom;
+    return true;
   }
 
   function setNearby(hero) {
-    nearby = actors.filter(enabled).find(actor => Math.hypot(actor.x - hero.x, actor.y - hero.y) <= reach);
+    let best = reach;
+    nearby = null;
+    for (const actor of actors) {
+      if (!actor.marker.visible) continue;
+      const distance = Math.hypot(actor.x - hero.x, actor.y - hero.y);
+      if (distance > best) continue;
+      best = distance;
+      nearby = actor;
+    }
+    for (const actor of itemActors.values()) {
+      const distance = Math.hypot(actor.x - hero.x, actor.y - hero.y);
+      if (distance >= best) continue;
+      best = distance;
+      nearby = actor;
+    }
     const label = nearby?.label ?? '';
     if (action.textContent !== label) action.textContent = label;
     const hidden = !nearby;
     if (action.hidden !== hidden) action.hidden = hidden;
   }
 
-  function render() {
-    for (const item of ingredients) {
-      const bag = byId(`bag-${item}`);
-      bag.textContent = round.bag[item];
-      bag.parentElement.setAttribute('aria-label', `${round.bag[item]} ${names[item]}${round.bag[item] === 1 ? '' : 's'}`);
-      const add = byId(`add-${item}`);
-      add.querySelector('[data-count]').textContent = round.bag[item];
-      add.disabled = !round.bag[item];
-      add.setAttribute('aria-description', `${round.bag[item]} in the bag`);
-      const remove = byId(`remove-${item}`);
-      remove.querySelector('[data-items]').textContent = icons[item].repeat(round.pot[item]);
-      remove.querySelector('[data-count]').textContent = round.pot[item];
-      remove.disabled = !round.pot[item];
-      remove.setAttribute('aria-description', `${round.pot[item]} in the pot`);
-    }
-    for (const actor of actors) actor.marker.setVisible(enabled(actor));
-    paintBarn(barn, round.repaired);
-    byId('potion-bag').hidden = !round.potion;
-    byId('deliver-potion').hidden = !round.potion || round.repaired;
-    byId('barn-pictures').hidden = round.repaired;
-    byId('barn-title').textContent = round.repaired ? 'The barn is mended!' : 'Can you mend my barn?';
-    mixControls.hidden = round.potion || round.repaired;
-    stirButton.hidden = mixControls.hidden;
-    byId('mix-done').hidden = !mixControls.hidden;
-    byId('mix-done').textContent = round.repaired ? 'The barn is mended!' : 'Take the potion to the barn.';
-    updateHearControls();
-    showWater(byId('mix-jug'), round.jug);
-    byId('fill-half').setAttribute('aria-pressed', round.jug === 1);
-    byId('fill-full').setAttribute('aria-pressed', round.jug === 2);
-    const attempted = round.attemptedWater !== null;
-    byId('poured-label').textContent = attempted ? 'You poured' : 'In the pot';
-    showWater(byId('poured-jug'), round.attemptedWater ?? round.water);
+  function keepFocus(hadFocus) {
+    if (hadFocus && action.hidden) byId('farm').focus({preventScroll: true});
   }
 
-  function describe(element, text, picture = '') {
-    element.querySelector('[data-picture]').textContent = picture;
-    element.querySelector('[data-message]').textContent = text;
+  function renderRequest() {
+    if (!requestId) return;
+    const site = siteById[requestId];
+    const mended = round.isMended(requestId);
+    const title = requestId === 'barn' ? (mended ? 'The barn is mended!' : 'Can you mend my barn?') :
+      mended ? `The ${names[requestId]} is mended!` : site.ask;
+    byId('barn-title').textContent = title;
+    byId('barn-pictures').hidden = mended || Boolean(decision);
+    byId('barn-pictures').setAttribute('aria-label', `The ${names[requestId]} recipe`);
+    if (!mended) showRecipe(byId('barn-pictures'), site.recipe, round);
+    hear.hidden = !localVoice() || mended || Boolean(decision);
+    byId('deliver-potion').hidden = mended || Boolean(decision) || !round.potion || round.job !== requestId;
+    byId('select-request').hidden = mended || Boolean(decision) || round.potion || round.job === requestId;
+    byId('repaint-site').hidden = !mended || site.kind === 'boat' || Boolean(decision);
+    byId('potion-target').textContent = round.potion && round.job && round.job !== requestId ? `Your potion is for the ${names[round.job]}.` : '';
+  }
+
+  function renderRecipe() {
+    const recipe = round.recipe;
+    mixControls.hidden = round.potion || !recipe;
+    stirButton.hidden = mixControls.hidden;
+    byId('mix-done').hidden = !mixControls.hidden;
+    byId('mix-done').textContent = round.potion && round.job ? `Take the potion to the ${names[round.job]}.` : 'The town is mended!';
+    byId('school-choice').hidden = Boolean(round.school || (!round.potion && !SITES.some(site => round.isMended(site.id))));
+    hearHelp.hidden = !localVoice();
+    if (!recipe) return;
+    const divisions = recipe.jug;
+    showRecipe(byId('recipe-pictures'), recipe, round);
+    if (markedJob !== round.job) {
+      markedJob = round.job;
+      const [parts, whole] = recipe.water;
+      showWater(byId('help-request-jug'), parts, whole);
+      showWater(byId('help-jug'), parts * divisions / whole, divisions);
+      byId('help-jug-explanation').textContent = divisions === 2
+        ? 'One of two equal sections is half a jug.' : 'Find the same level on the marked jug.';
+      marks.replaceChildren();
+      for (let units = 1; units <= divisions; units++) {
+        const label = units === divisions ? 'Fill to the top' : units * 2 === divisions ? 'Fill halfway' : `Fill to mark ${units} of ${divisions}`;
+        const text = units === divisions ? 'Full' : divisions === 2 ? '½' : `${units}/${divisions}`;
+        const button = choice(text, label, () => {
+          if (!round.fill(units)) return;
+          render();
+          describe(message, `${waterName(units, divisions)} ready to pour.`, '💧');
+          playSound(410);
+        });
+        marks.append(button);
+      }
+    }
+    for (const [index, button] of [...marks.children].entries()) button.setAttribute('aria-pressed', String(round.jug === index + 1));
+    showWater(byId('mix-jug'), round.jug, divisions);
+    const attempted = round.attemptedWater !== null;
+    byId('poured-label').textContent = attempted ? 'You poured' : 'In the pot';
+    showWater(byId('poured-jug'), round.attemptedWater ?? round.water, divisions);
+  }
+
+  function render() {
+    for (const [item, {add, remove}] of controls) {
+      const count = round.bag[item] ?? 0, inPot = round.pot[item] ?? 0;
+      const names = INGREDIENTS[item];
+      const bag = byId(`bag-${item}`);
+      bag.textContent = count;
+      bag.parentElement.hidden = count === 0 && (item === 'mushroom' || item === 'shell');
+      bag.parentElement.setAttribute('aria-label', `${count} ${count === 1 ? names.name : names.many}`);
+      add.querySelector('[data-count]').textContent = count;
+      add.disabled = !count;
+      add.setAttribute('aria-description', `${count} in the bag`);
+      remove.querySelector('[data-items]').textContent = names.icon.repeat(Math.min(inPot, 8));
+      remove.querySelector('[data-count]').textContent = inPot;
+      remove.disabled = !inPot;
+      remove.setAttribute('aria-description', `${inPot} in the pot`);
+    }
+    syncPickups();
+    for (const actor of actors) {
+      actor.marker.setVisible(enabled(actor));
+      if (!actor.site) continue;
+      const stage = round.places[actor.id];
+      paintSite(actor, stage);
+      const shop = BUSINESSES.find(business => business.id === stage?.business);
+      actor.marker.setText(shop ? `${actor.icon}${shop.icon}` : actor.icon);
+    }
+    byId('potion-bag').hidden = !round.potion;
+    broom.hidden = !round.broom;
+    broom.setAttribute('aria-pressed', String(Boolean(scene.flying)));
+    renderRequest();
+    renderRecipe();
   }
 
   function activate(actor) {
-    if (!actor || !enabled(actor) || request.open || panel.open) return;
+    if (!actor || !actor.marker.visible || request.open || panel.open) return;
+    const hadFocus = document.activeElement === action;
     scene.stopWalking();
     if (actor.crossing) {
       if (!scene.travelTo(actor.crossing)) return;
+      render();
       setNearby(scene.hero);
+      keepFocus(hadFocus);
       describe(worldMessage, actor.arrival, actor.icon);
       playSound(340);
-      return;
-    }
-    if (actor.item) {
+    } else if (actor.item) {
       if (!round.pick(actor.id)) return;
       farms.changed();
-      const actionHadFocus = document.activeElement === action;
       render();
       setNearby(scene.hero);
-      if (actionHadFocus && action.hidden) byId('farm').focus({preventScroll: true});
-      describe(worldMessage, `Picked ${portions[actor.item]}.`, icons[actor.item]);
+      keepFocus(hadFocus);
+      describe(worldMessage, `Picked ${actor.portion}.`, actor.icon);
       playSound(480);
-    } else {
+    } else if (actor.id === 'coven' || actor.id === 'egg') {
+      const broomLesson = actor.id === 'coven';
+      if (!(broomLesson ? round.learnBroom() : round.discoverEgg())) return;
+      farms.changed();
       render();
-      (actor.id === 'neighbour' ? request : panel).showModal();
+      setNearby(scene.hero);
+      keepFocus(hadFocus);
+      describe(worldMessage, broomLesson ? 'The coven taught you to fly.' : 'You found a warm dragon egg!', actor.icon);
+      playSound(630);
+    } else {
+      if (actor.site) {
+        requestId = actor.id;
+        decision = null;
+        byId('paint-panel').hidden = true;
+        describe(byId('barn-result'), '');
+      }
+      render();
+      (actor.site ? request : panel).showModal();
       playSound(450);
     }
   }
 
-  function add(item) {
+  function addItem(item) {
     if (!round.add(item)) return;
     render();
-    describe(message, `Added ${portions[item]}.`, icons[item]);
+    describe(message, `Added ${INGREDIENTS[item].name}.`, INGREDIENTS[item].icon);
     playSound(350);
   }
 
-  for (const item of ingredients) {
-    const source = byId(`add-${item}`);
+  function itemControl(item, kind, run) {
+    const ingredient = INGREDIENTS[item];
+    const article = item === 'acorn' ? 'an' : 'a';
+    const button = choice('', `${kind} ${article} ${ingredient.name}`, run);
+    button.id = `${kind === 'Add' ? 'add' : 'remove'}-${item}`;
+    const inner = document.createElement('span');
+    inner.setAttribute('aria-hidden', 'true');
+    const pictures = document.createElement('span');
+    pictures.dataset.items = '';
+    if (kind === 'Add') pictures.textContent = ingredient.icon;
+    const count = document.createElement('span');
+    count.dataset.count = '';
+    inner.append(pictures, ' ', count);
+    button.append(inner);
+    return button;
+  }
+
+  function bindIngredientDrag(source, item) {
     source.addEventListener('pointerdown', event => {
       if (event.button !== 0) return;
       if (drag) {
@@ -265,33 +426,41 @@ export function attachCauldron(scene) {
       potDrop.classList.remove('ready-to-drop');
       if (!moved) return;
       suppressedClicks.add(source);
-      if (potDrop.contains(document.elementFromPoint(event.clientX, event.clientY))) add(item);
+      if (potDrop.contains(document.elementFromPoint(event.clientX, event.clientY))) addItem(item);
     });
     for (const type of ['pointercancel', 'lostpointercapture']) {
-      source.addEventListener(type, event => {
-        if (drag?.id === event.pointerId) cancelDrag();
-      });
+      source.addEventListener(type, event => { if (drag?.id === event.pointerId) cancelDrag(); });
     }
-    source.addEventListener('click', event => {
-      if (event.detail && suppressedClicks.has(source)) return;
-      add(item);
-    });
-    byId(`remove-${item}`).addEventListener('click', () => {
-      if (!round.takeOut(item)) return;
-      render();
-      describe(message, `Returned ${portions[item]}.`, icons[item]);
-      playSound(300);
-    });
   }
 
-  for (const [id, units] of [['fill-half', 1], ['fill-full', 2]]) {
-    byId(id).addEventListener('click', () => {
-      if (!round.fill(units)) return;
+  for (const item of ingredients) {
+    const add = itemControl(item, 'Add', event => { if (!event.detail || !suppressedClicks.has(add)) addItem(item); });
+    bindIngredientDrag(add, item);
+    const remove = itemControl(item, 'Return', () => {
+      if (!round.takeOut(item)) return;
       render();
-      describe(message, `${nameWater(units)} ready to pour.`, '💧');
-      playSound(410);
+      describe(message, `Returned ${INGREDIENTS[item].name}.`, INGREDIENTS[item].icon);
+      playSound(300);
     });
+    controls.set(item, {add, remove});
+    byId('mix-ingredients').append(add);
+    byId('pot-ingredients').append(remove);
   }
+
+  function announceStir(text, picture) {
+    const announce = () => {
+      describe(message, text, picture);
+      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        message.querySelector('[data-picture]').animate([{transform: 'translateY(9px)'}, {transform: 'translateY(0)'}], 210);
+      }
+    };
+    const label = message.querySelector('[data-message]');
+    if (label.textContent === text) {
+      describe(message, '');
+      requestAnimationFrame(() => { if (panel.open && !label.textContent) announce(); });
+    } else announce();
+  }
+
   byId('pour').addEventListener('click', () => {
     const poured = round.pour();
     render();
@@ -301,34 +470,91 @@ export function attachCauldron(scene) {
   stirButton.addEventListener('click', () => {
     const result = round.stir();
     if (!result) return;
-    if (result.ok) farms.changed();
+    const school = SCHOOLS.find(choice => choice.id === round.school);
     const [picture, text] = reaction(result);
+    if (result.ok) farms.changed();
     render();
-    const showReaction = () => {
-      describe(message, text, picture);
-      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        message.querySelector('[data-picture]').animate([{transform: 'translateY(9px)'}, {transform: 'translateY(0)'}], 210);
-      }
-    };
-    const announcement = message.querySelector('[data-message]');
-    if (announcement.textContent === text) {
-      describe(message, '');
-      requestAnimationFrame(() => { if (panel.open && !announcement.textContent) showReaction(); });
-    } else {
-      showReaction();
-    }
-    playSound(result.ok ? 590 : 230);
+    announceStir(text, result.ok && school ? school.spark[0] : picture);
+    playSound(result.ok ? 520 + 30 * Math.max(0, SCHOOLS.indexOf(school)) : 230);
     if (result.ok) byId('close-cauldron').focus();
   });
-  byId('deliver-potion').addEventListener('click', () => {
-    if (!round.deliver()) return;
+  for (const school of SCHOOLS) {
+    byId('school-options').append(choice(`${school.icon} ${school.name}`, `Choose ${school.name} magic`, () => {
+      if (!round.chooseSchool(school.id)) return;
+      farms.changed();
+      render();
+      describe(message, `${school.name} magic.`, school.spark[0]);
+      playSound(490 + SCHOOLS.indexOf(school) * 31);
+      byId('close-cauldron').focus();
+    }));
+  }
+  byId('select-request').addEventListener('click', () => {
+    if (!round.chooseRequest(requestId)) return;
     farms.changed();
     render();
-    describe(worldMessage, 'The barn is mended!', '✨');
-    describe(byId('barn-result'), 'The barn is mended!', '✨');
+    describe(byId('barn-result'), `Recipe chosen for the ${names[requestId]}.`);
+    playSound(420);
+  });
+
+  function finishRepair() {
+    if (!decision) return;
+    const {repaint, colour, business} = decision;
+    const done = repaint ? round.repaint(requestId, colour, business) : round.deliver(requestId, colour, business);
+    if (!done) return;
+    decision = null;
+    byId('paint-panel').hidden = true;
+    farms.changed();
+    render();
+    const text = repaint ? 'The new colour is ready!' : `The ${names[requestId]} is mended!`;
+    describe(worldMessage, text, '✨');
+    describe(byId('barn-result'), text, '✨');
     playSound(660);
     byId('close-request').focus();
+  }
+
+  function refreshDecision() {
+    const site = siteById[requestId];
+    const needsShop = site.kind === 'shop' && !decision.repaint;
+    const earlier = round.places[requestId]?.business;
+    byId('choose-business').hidden = site.kind !== 'shop' || BUSINESSES.some(choice => choice.id === earlier);
+    byId('finish-repair').disabled = decision.colour === null || (needsShop && !decision.business);
+    for (const [index, button] of [...byId('paint-colours').children].entries()) button.setAttribute('aria-pressed', String(decision.colour === index));
+    for (const [index, button] of [...byId('paint-businesses').children].entries()) button.setAttribute('aria-pressed', String(decision.business === BUSINESSES[index].id));
+  }
+
+  function beginRepair(repaint) {
+    decision = {repaint, colour: null, business: null};
+    if (siteById[requestId].kind === 'boat') {
+      decision.colour = 0;
+      finishRepair();
+      return;
+    }
+    byId('paint-panel').hidden = false;
+    renderRequest();
+    refreshDecision();
+    playSound(430);
+    byId('paint-colours').firstElementChild.focus();
+  }
+  COLOURS.forEach((colour, index) => {
+    const button = choice('', `Colour ${index + 1}`, () => {
+      decision.colour = index;
+      refreshDecision();
+      playSound(430);
+    });
+    button.style.setProperty('--paint-colour', colour);
+    byId('paint-colours').append(button);
   });
+  for (const business of BUSINESSES) {
+    byId('paint-businesses').append(choice(`${business.icon} ${business.name}`, business.name, () => {
+      decision.business = business.id;
+      refreshDecision();
+      playSound(460);
+    }));
+  }
+  byId('deliver-potion').addEventListener('click', () => beginRepair(false));
+  byId('repaint-site').addEventListener('click', () => beginRepair(true));
+  byId('finish-repair').addEventListener('click', finishRepair);
+
   function closeMixing() {
     cancelDrag();
     stopHearing();
@@ -339,32 +565,42 @@ export function attachCauldron(scene) {
   }
   panel.querySelector('form').addEventListener('submit', closeMixing);
   panel.addEventListener('cancel', closeMixing);
-  request.addEventListener('close', stopHearing);
+  request.addEventListener('close', () => { decision = null; stopHearing(); });
   action.addEventListener('click', () => activate(nearby));
+  broom.addEventListener('click', () => {
+    if (!round.broom) return;
+    scene.setFlying(!scene.flying);
+    broom.setAttribute('aria-pressed', String(scene.flying));
+    describe(worldMessage, scene.flying ? 'You are flying.' : 'Back on the ground.', '🧹');
+    playSound(550);
+  });
   for (const button of muteButtons) {
     button.addEventListener('click', () => {
       muted = !muted;
       for (const control of muteButtons) {
-        control.setAttribute('aria-pressed', muted);
+        control.setAttribute('aria-pressed', String(muted));
         control.querySelector('span').textContent = muted ? '🔇' : '🔊';
       }
       if (muted) stopHearing();
     });
   }
-  hear.addEventListener('click', () => speak('Can you mend my barn? I need two moonpetals, one acorn, and half a jug of water.'));
-  hearHelp.addEventListener('click', () => speak('One of these two equal sections is half a jug. Fill to the middle mark and pour.'));
+  hear.addEventListener('click', () => {
+    const site = siteById[requestId];
+    if (!site) return;
+    const items = Object.entries(site.recipe.items).map(([item, count]) => `${count} ${count === 1 ? INGREDIENTS[item].name : INGREDIENTS[item].many}`);
+    speak(`${site.ask} I need ${items.join(', ')} and ${waterName(...site.recipe.water).toLowerCase()} of water.`);
+  });
+  hearHelp.addEventListener('click', () => speak(byId('help-jug-explanation').textContent));
   byId('cauldron-help').addEventListener('toggle', event => { if (!event.currentTarget.open) stopHearing(); });
-  window.speechSynthesis?.addEventListener('voiceschanged', updateHearControls);
+  window.speechSynthesis?.addEventListener('voiceschanged', () => { renderRequest(); hearHelp.hidden = !localVoice(); });
   byId('mute-world').hidden = false;
-  for (const id of ['request-jug', 'recipe-jug']) showWater(byId(id), recipe.water);
-  showWater(byId('help-jug'), 1);
   render();
   const farms = attachFarmPanel(round, () => {
     describe(worldMessage, '');
     render();
   }, reset => {
-    scene.stopWalking();
-    if (reset !== false) scene.hero.setPosition(scene.farm.spawn.x, scene.farm.spawn.y);
+    if (reset === false) scene.stopWalking();
+    else scene.travelTo(scene.farm.spawn);
   });
 
   return {
@@ -372,8 +608,9 @@ export function attachCauldron(scene) {
     cancelDrag,
     modalOpen: () => request.open || panel.open || farms.modalOpen(),
     target(point, hero) {
-      const actor = actors.filter(enabled).find(actor => Math.abs(point.x - actor.x) < 23 &&
-        point.y > actor.y - 36 && point.y < actor.y + 17);
+      const matches = actor => actor.marker.visible && Math.abs(point.x - actor.x) < 23 &&
+        point.y > actor.y - 36 && point.y < actor.y + 17;
+      const actor = actors.find(matches) ?? [...itemActors.values()].find(matches);
       if (!actor) return point;
       if (Math.hypot(actor.x - hero.x, actor.y - hero.y) > reach) return actor;
       activate(actor);

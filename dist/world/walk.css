@@ -6,6 +6,7 @@
 }
 
 * { box-sizing: border-box; }
+[hidden] { display: none !important; }
 body {
   margin: 0;
   height: 100vh;
@@ -125,7 +126,7 @@ dialog h2 { font-size: .9rem; margin: 0 0 6px; }
 .jug-row { gap: 4px; flex-wrap: nowrap; }
 .jug-picture {
   display: inline-grid;
-  grid-template-rows: 1fr 1fr;
+  grid-template-rows: repeat(var(--sections, 2), 1fr);
   height: 38px;
   width: 28px;
   margin-right: 7px;
@@ -149,7 +150,7 @@ dialog h2 { font-size: .9rem; margin: 0 0 6px; }
 .jug-picture > span + span { border-top: 2px solid #4b5365; }
 .jug-picture > .filled { background: #2587b4; }
 .ready-to-drop { outline: 3px solid #553575; }
-#add-petal, #add-acorn { touch-action: none; cursor: grab; }
+#mix-ingredients button { touch-action: none; cursor: grab; }
 button:disabled { opacity: .55; cursor: default; }
 button[aria-pressed='true'] { background: #c1d9e6; }
 .reaction { min-height: 1.5em; margin: 6px 0 0; }
@@ -172,3 +173,10 @@ button[aria-pressed='true'] { background: #c1d9e6; }
 #hero-name-form label { display: block; }
 #hero-name { max-width: 100%; min-height: 44px; font: inherit; }
 #new-farm { margin-top: 12px; border-top: 1px solid #b9a586; }
+
+#potion-target:empty { display: none; }
+#broom-mode { min-width: 44px; padding-inline: 8px; }
+#paint-colours button { min-width: 44px; background: var(--paint-colour); }
+#paint-colours button[aria-pressed='true'] { outline: 3px solid #3d3141; outline-offset: 2px; }
+#paint-panel h2, #school-choice h2 { margin-top: 12px; }
+#finish-repair { margin-top: 8px; }

@@ -1,6 +1,6 @@
 import Phaser from './vendor/phaser.esm.min.js';
 import {attachCauldron} from './cauldron.mjs';
-import {canStand, farmFromTiled, routeTo, walkBy} from './walk-core.mjs';
+import {canStand, farmFromTiled, flightPoint, landingPoint, routeTo, walkBy} from './walk-core.mjs';
 
 const gameHost = document.querySelector('#game');
 const loadPanel = document.querySelector('#load-panel');
@@ -56,6 +56,7 @@ class FarmScene extends Phaser.Scene {
       this.keysHeld = new Set();
       this.stick = {x: 0, y: 0};
       this.gesture = null;
+      this.flying = false;
       this.cauldron = attachCauldron(this);
       this.bindWalking();
       loadPanel.hidden = true;
@@ -148,7 +149,7 @@ class FarmScene extends Phaser.Scene {
     if (this.keysHeld.size) return;
     const destination = this.cauldron.target(point, this.hero);
     if (!destination) return;
-    const route = routeTo(this.farm, this.hero, destination);
+    const route = this.flying ? [flightPoint(this.farm, destination)] : routeTo(this.farm, this.hero, destination);
     this.route = route ?? [];
     this.showTarget(route?.at(-1) ?? destination, route !== null);
   }
@@ -169,9 +170,19 @@ class FarmScene extends Phaser.Scene {
     this.clearTarget();
   }
 
+  setFlying(active) {
+    this.stopWalking();
+    this.flying = active;
+    this.hero.setAlpha(active ? .8 : 1);
+    if (!active) {
+      const land = landingPoint(this.farm, this.hero);
+      this.hero.setPosition(land.x, land.y);
+    }
+  }
+
   travelTo(point) {
     if (!canStand(this.farm, point.x, point.y)) return false;
-    this.stopWalking();
+    this.setFlying(false);
     this.hero.setPosition(point.x, point.y);
     return true;
   }
@@ -192,7 +203,8 @@ class FarmScene extends Phaser.Scene {
   }
 
   advance(dx, dy, slide) {
-    const next = walkBy(this.farm, this.hero, dx, dy, slide);
+    const next = this.flying ? flightPoint(this.farm, {x: this.hero.x + dx, y: this.hero.y + dy})
+      : walkBy(this.farm, this.hero, dx, dy, slide);
     if (Math.abs(next.x - this.hero.x) > .01) this.hero.scaleX = next.x < this.hero.x ? -1 : 1;
     this.hero.setPosition(next.x, next.y);
   }

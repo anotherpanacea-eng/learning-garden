@@ -37,6 +37,7 @@ def visit(browser, origin):
     walking['tap_world'](page, 1272, 1080)
     page.get_by_role('button', name='Sail to the mainland').press('Enter')
     walking['wait_for_position'](page, 1320, 888)
+    expect(page.locator('#farm')).to_be_focused()
     expect(page.locator('#round-world-message')).to_contain_text('You reached the mainland.')
     expect(page.locator('#bag-petal')).to_have_text('0')
     expect(page.locator('#potion-bag')).to_be_hidden()

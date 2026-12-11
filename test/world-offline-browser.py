@@ -313,6 +313,8 @@ def verify_actual_world(browser):
                 farm['tap'](page, action)
             farm['reach'](page, 264, 408, 'Talk to the neighbour')
             farm['tap'](page, 'Offer potion')
+            farm['tap'](page, 'Colour 1')
+            farm['tap'](page, 'Finish repair')
             expect(page.locator('#visit-status')).to_have_text('Farm saved.')
             farm['reload_farm'](page, 'Sunflower')
             farm['reach'](page, 264, 408, 'Talk to the neighbour')
