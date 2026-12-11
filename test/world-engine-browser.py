@@ -283,6 +283,16 @@ def walk_small_portrait(browser, origin):
     assert_still(page)
     tap_world(page, 360, 360)
     wait_for_position(page, 360, 360)
+    # With the barn straight north and off screen, the edge arrow stays below the guide line.
+    tap_world(page, 264, 936)
+    wait_for_position(page, 264, 936)
+    page.wait_for_function('() => window.__worldWalk().pointer')
+    walk = state(page)
+    canvas = page.locator('canvas').bounding_box()
+    arrow_top = canvas['y'] + (walk['pointer']['y'] - 16 - walk['camera']['y']) * canvas['height'] / walk['camera']['height']
+    guide = page.locator('#guide').bounding_box()
+    assert walk['pointer']['y'] - walk['camera']['y'] < walk['camera']['height'] / 3 and abs(walk['pointer']['x'] - 264) < 20, walk
+    assert arrow_top > guide['y'] + guide['height'], (arrow_top, guide)
     print('Canvas small portrait: retry, controls, touch, and tap arrival passed.')
 
 

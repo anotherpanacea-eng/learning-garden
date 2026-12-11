@@ -7,6 +7,7 @@ const loadPanel = document.querySelector('#load-panel');
 const thumbstick = document.querySelector('#thumbstick');
 const knob = document.querySelector('#knob');
 const walkMessage = document.querySelector('#walk-message');
+const guideBar = document.querySelector('#guide');
 const arrowKeys = new Set(['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight']);
 const WALK_SPEED = 245;
 const THUMB_REACH = 23;
@@ -137,17 +138,22 @@ class FarmScene extends Phaser.Scene {
     }
     arrow.setVisible(true);
     const view = this.cameras.main.worldView;
-    const inset = 34;
-    if (point.x > view.x + inset && point.x < view.right - inset && point.y - 60 > view.y + 70 && point.y < view.bottom - inset) {
+    // Keep the arrow clear of the floating guide line: its rendered bottom edge,
+    // turned into world units, is the top of the area the arrow may use.
+    const canvasBox = this.game.canvas.getBoundingClientRect();
+    const guideBox = guideBar.hidden ? null : guideBar.getBoundingClientRect();
+    const perCss = view.height / Math.max(1, canvasBox.height);
+    const top = view.y + Math.max(34, ((guideBox?.bottom ?? canvasBox.top) - canvasBox.top) * perCss + 22);
+    const left = view.x + 34, right = view.right - 34, bottom = view.bottom - 74;
+    if (point.x > left && point.x < right && point.y - 74 > top && point.y < bottom) {
       // A bouncing arrow above the next place to go.
       arrow.setPosition(point.x, point.y - 52 - Math.abs(Math.sin(time / 260)) * 9).setRotation(0);
       return;
     }
-    // Off screen: an arrow on the edge of the view, pointing the way.
-    const cx = view.centerX, cy = view.centerY;
+    // Off screen: an arrow on the edge of that area, pointing the way.
+    const cx = (left + right) / 2, cy = (top + bottom) / 2;
     const angle = Math.atan2(point.y - cy, point.x - cx);
-    const halfW = view.width / 2 - inset, halfH = view.height / 2 - inset - 40;
-    const reach = Math.min(Math.abs(halfW / Math.cos(angle)), Math.abs(halfH / Math.sin(angle)));
+    const reach = Math.min(Math.abs((right - left) / 2 / Math.cos(angle)), Math.abs((bottom - top) / 2 / Math.sin(angle)));
     arrow.setPosition(cx + Math.cos(angle) * reach, cy + Math.sin(angle) * reach).setRotation(angle - Math.PI / 2);
   }
 
