@@ -63,9 +63,12 @@ function react(state, picture, message) {
   el('reply').textContent = message;
 }
 function action(button, perform) {
+  button.onpointerdown = event => {
+    if (event.button === 0 && event.isPrimary) button.setPointerCapture(event.pointerId);
+  };
   button.onpointerup = event => {
     const hit = document.elementFromPoint(event.clientX,event.clientY);
-    if (event.button === 0 && event.isPrimary && button.contains(hit)) perform();
+    if (event.button === 0 && event.isPrimary && button.hasPointerCapture(event.pointerId) && button.contains(hit)) perform();
   };
   button.onclick = event => { if (event.detail === 0) perform(); };
 }
@@ -80,6 +83,7 @@ function draggable(tool, drop, tapTarget) {
   };
   tool.onpointermove = event => {
     if (grip?.id !== event.pointerId) return;
+    grip.moved ||= Math.hypot(event.clientX-grip.x, event.clientY-grip.y) >= 8;
     tool.style.transform = 'translate(' + (event.clientX-grip.x) + 'px,' + (event.clientY-grip.y) + 'px)';
   };
   function release() {
@@ -90,7 +94,7 @@ function draggable(tool, drop, tapTarget) {
   tool.onlostpointercapture = release;
   tool.onpointerup = event => {
     if (grip?.id !== event.pointerId) return;
-    const tap = Math.hypot(event.clientX-grip.x, event.clientY-grip.y) < 8;
+    const tap = !grip.moved && Math.hypot(event.clientX-grip.x, event.clientY-grip.y) < 8;
     release();
     const target = tap ? tapTarget : document.elementFromPoint(event.clientX,event.clientY)?.closest('.zone');
     if (target) drop(target);
@@ -113,6 +117,7 @@ let bed;
 function choose(key) {
   if (el('reply').dataset.state === 'done') guest = (guest + 1) % guests.length;
   bed = key;
+  el('night').disabled = false;
   el('rule').textContent = guests[guest].rule;
   el('room').textContent = beds[key][0];
   react('made',guests[guest].face,'Ready for moonlight?');
@@ -127,6 +132,7 @@ action(el('night'), () => {
     tone(490,300);
     react('done',visitor.face + '💤',visitor.happy);
     el('room').textContent = beds[bed][0] + visitor.face;
+    el('night').disabled = true;
     el('rule').textContent = 'Next guest: ' + guests[(guest+1)%guests.length].rule;
   } else {
     tone(180,410);
