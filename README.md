@@ -111,6 +111,8 @@ Open http://127.0.0.1:4173. Learning records remain browser-local. They do not s
 
 ## Check the existing learning logic
 
+On the Phaser world candidate, run `node test/world-engine-checks.mjs` and `python test/world-engine-browser.py` for walking, touch, focus, Canvas, and same-origin save isolation. Install full Playwright Chromium with `python -m playwright install chromium`, or set `CHROME_PATH` to a full local Chromium executable. The standalone headless shell cannot exercise browser focus changes.
+
 With Node.js installed:
 
 ```sh

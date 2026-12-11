@@ -158,6 +158,16 @@ def walk_landscape(page, context, origin, server):
 
     cdp.send('Emulation.setFocusEmulationEnabled', {'enabled': False})
     before = position(page)
+    thumb_x, thumb_y = thumb_center(page)
+    touch(cdp, 'touchStart', (0, x, y))
+    before = position(page)
+    touch(cdp, 'touchStart', (0, x, y), (1, thumb_x + 25, thumb_y))
+    wait_for_motion(page, before)
+    assert position(page)[0] > before[0], 'resting map finger blocked the stick'
+    touch(cdp, 'touchCancel')
+    assert_still(page)
+
+    before = position(page)
     page.keyboard.down('ArrowLeft')
     wait_for_motion(page, before)
     other = context.new_page()
@@ -174,10 +184,16 @@ def walk_landscape(page, context, origin, server):
     tap_world(page, 552, 432)
     page.wait_for_function('() => window.__worldWalk().routeSteps > 1')
     page.set_viewport_size({'width': 820, 'height': 1180})
-    page.wait_for_function('() => { const s=window.__worldWalk(); return s.camera.width===820 && !s.routeSteps; }')
+    page.wait_for_function('''() => {
+        const {camera, routeSteps} = window.__worldWalk();
+        const canvas = document.querySelector('canvas').getBoundingClientRect();
+        return camera.width === 820 && camera.width === canvas.width && camera.height === canvas.height && !routeSteps;
+    }''')
+    assert math.dist(position(page), (552, 432)) > 1, 'the old route finished instead of stopping'
     assert_still(page)
-    tap_world(page, 888, 648)
-    wait_for_position(page, 888, 648)
+    # The hero may still be inside the original shore tile after the interruption.
+    tap_world(page, 840, 360)
+    wait_for_position(page, 840, 360)
     page.reload()
     page.wait_for_function('() => window.__worldWalk?.()')
     assert position(page) == (216, 360)
@@ -229,7 +245,7 @@ def main():
     with serve_world() as server, sync_playwright() as pw:
         origin = f'http://127.0.0.1:{server.server_port}'
         chrome = os.environ.get('CHROME_PATH')
-        options = {'executable_path': chrome} if chrome else {}
+        options = {'executable_path': chrome} if chrome else {'channel': 'chromium'}
         try:
             with pw.chromium.launch(args=['--enable-unsafe-swiftshader'], **options) as browser:
                 context = browser.new_context(viewport={'width': 1024, 'height': 768}, has_touch=True)

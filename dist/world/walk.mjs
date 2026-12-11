@@ -96,7 +96,13 @@ class FarmScene extends Phaser.Scene {
   }
 
   press(e, element) {
-    if (this.gesture || e.button !== 0) return;
+    if (e.button !== 0) return;
+    if (this.gesture) {
+      if (this.gesture.element === thumbstick || element !== thumbstick) return;
+      const previous = this.gesture;
+      this.gesture = null;
+      if (previous.element.hasPointerCapture(previous.id)) previous.element.releasePointerCapture(previous.id);
+    }
     this.gesture = {id: e.pointerId, element, x: e.clientX, y: e.clientY, dragged: false};
     element.setPointerCapture(e.pointerId);
     if (element === thumbstick) {
