@@ -1,6 +1,6 @@
 import {createHash} from 'node:crypto';
 import {execFileSync} from 'node:child_process';
-import {copyFileSync, cpSync, existsSync, mkdtempSync, readFileSync, renameSync, writeFileSync} from 'node:fs';
+import {copyFileSync, cpSync, existsSync, mkdtempSync, readFileSync, realpathSync, renameSync, writeFileSync} from 'node:fs';
 import {basename, dirname, isAbsolute, join, relative, resolve, sep} from 'node:path';
 import {fileURLToPath} from 'node:url';
 
@@ -19,8 +19,9 @@ function makeRollback(destination, knownHead) {
   }
   if (readFileSync(worker, 'utf8') !== generated) throw new Error('Rebuild the candidate worker before staging rollback.');
   const repo = fileURLToPath(new URL('..', import.meta.url));
-  const dist = join(repo, 'dist');
-  const out = resolve(destination);
+  const dist = realpathSync(join(repo, 'dist'));
+  const requested = resolve(destination);
+  const out = join(realpathSync(dirname(requested)), basename(requested));
   const within = relative(dist, out);
   if (!within || (!isAbsolute(within) && within !== '..' && !within.startsWith(`..${sep}`))) {
     throw new Error('The rollback directory must be outside the candidate dist tree.');
@@ -34,6 +35,7 @@ function makeRollback(destination, knownHead) {
   cpSync(dist, staged, {recursive: true});
   writeFileSync(join(staged, 'index.html'), earlier);
   copyFileSync(new URL('./home-worker.rollback.js', import.meta.url), join(staged, 'home-worker.js'));
+  if (existsSync(out)) throw new Error('The rollback destination was created while staging.');
   renameSync(staged, out);
   console.log(`Prepared the rollback dist tree at ${out}`);
 }
