@@ -1,4 +1,4 @@
-# Playtesting the world prototype
+# Playtesting the world
 
 How to check the walkable world (`dist/world/`, see
 [world-prototype.md](world-prototype.md)) before and after an explorer plays it.
@@ -33,38 +33,21 @@ not fit together), and the Gemini video upload. The bot's tape has no child
 in it, so it may be shown to any model, but a frame review by Claude is
 enough at this size.
 
-## The bot
+## The Phaser touch bot
 
 ```sh
-python3 test/world-playtest-browser.py                  # iPad landscape
-python3 test/world-playtest-browser.py --size 820x1180  # iPad portrait
+python3 -m playwright install chromium
+python3 test/world-playtest-browser.py                  # iPad landscape size
+python3 test/world-playtest-browser.py --size 820x1180  # iPad portrait size
 ```
 
-It opens a fresh browser (no save) at iPad size with touch, plays for about a
-minute and writes a folder under `recordings/world-playtest/` (git ignores
-`recordings/`): a `.webm` video, a frame per beat, `report.json` and
-`report.md`. It never moves the hero except through touch. It reads the page's
-state only to measure.
+Set `CHROME_PATH` to use installed Chrome. Video recording also needs Playwright's FFmpeg (`python3 -m playwright install ffmpeg`). The bot uses a fresh browser at `/world/` and writes a WebM video, frames, `report.json` and `report.md` under the ignored `recordings/world-playtest/` directory. Use `--out` to save the report elsewhere. It only reads the game's position and save state and acts through the touch controls.
 
-It pushes the joystick four ways and a little, steers to an ingredient with
-the joystick alone and uses the action button, taps every thing on screen
-once, plays the round from `test/world.walk.json` on a fresh town, then
-reloads. Each flag carries the second of the video it happened at:
+The bot moves with the thumbstick in each direction and with a small nudge, uses the nearby request button, gathers three ingredients, watches an unsuccessful stir, brews the first potion, chooses magic, mends the barn and reopens the same farm. It records opening words, motion latency and drift, local sounds starting, time to visible feedback and time to finish. The browser walk, cauldron, farm and parity suites cover keyboard, focus interruptions, drag and pour, and later repairs.
 
-| Flag | Means |
-|---|---|
-| stiff | the hero takes over 150 ms to start, or walks under half speed |
-| drift | the hero slides over 4 px after the thumb lifts |
-| stuck | a push does not move the hero, or steering cannot reach an ingredient |
-| dead end | a tap gets no walk, message, panel or sound within 1.5 s |
-| covered | something else sits on top of a thing, so a finger presses the wrong one |
-| small target | a button under 44 by 44 CSS px |
-| slice | the round does not finish, or the town changes on reload |
-| error | the page logged an error |
+Flags link to a time in the recording. A flag identifies what to check on the tape. The sound counter measures local playback calls, and the timings describe headless Chromium on the test machine. Before the next content stage, use the [world home gate](specs/610-world-on-an-engine.md#12-build-order-for-codex) and keep the actual receipt privately.
 
-A flag is a lead to look at on the tape. The timings run on the page's own
-clock in headless Chromium, so they say nothing about an iPad's real speed.
-Ingredients spawn at random, so `covered` flags come and go between runs.
+The previous DOM-based bot and generic `test/world.walk.json` scenario are usable together at the [pinned prototype tree](https://github.com/anotherpanacea-eng/learning-garden/tree/cd07e5c36cbfcd66b33d7f8ad037f85dd0279558).
 
 ## Reviewing the tape
 
@@ -92,20 +75,11 @@ with this prompt:
 
 The answer is advice for the next change. It never closes a phase.
 
-## Phases
+## Playtest sequence
 
-Each phase ends with a bot run with no unexplained flags, then a play session.
-The play session is the only sign-off.
+The Phaser candidate runs the ported prototype with drawn placeholders. Its baseline starts with the Phaser recording bot. The historical DOM bot describes an earlier build and measures a different interface. Compare the Phaser recordings before and after the approved art swap. Use the same sequence for later toys and sound changes.
 
-1. **Feel** (now). Drawn-in-code art. Walking, gathering, brewing and mending
-   feel good with a real thumb.
-2. **Content.** More requests and the next chapter hook, still drawn in code.
-   Only if the explorer has asked to play again.
-3. **Art pass.** Move to Phaser with generated tiles and sprites. The bot runs
-   before and after the swap; the feel numbers should not move.
-4. **Sound and polish.** Music, effects, small animations.
-5. **Hand-off.** If the world earns a spec, it is written then, from what the
-   sessions showed.
+A phase ends with an explained tape and an actual household play session. Use the candidate's iPad check and [home gate](specs/610-world-on-an-engine.md#12-build-order-for-codex) to decide when the next stage can begin.
 
 ## The play session
 
