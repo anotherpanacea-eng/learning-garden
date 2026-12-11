@@ -70,6 +70,17 @@ The [spec 610 sketch](https://github.com/anotherpanacea-eng/learning-garden/blob
 | 6–7 | A reversible doorway to existing activities, then the first art pass | Doorway needs stable routing and explorer ownership. Art needs an approved asset set. |
 | 8 onward | The day, toy packs and story expansion | Advance with the relevant home, art, audio and language gates from the sketch. |
 
+#### Engine world owner decisions
+
+1. Build around the world as the Phase 2 survivor. Keep the ordinary-home-play gate after parity and the later toy gates.
+2. Use one valley. Bring Mending Hollow into Willowbank with the established cast.
+3. Tie dragon night to the storm and make the dragons’ roost part of the Act IV plans.
+4. Use Phaser 4 and Tiled.
+5. Stage the engine world at `/world2/` through parity. Replace the old site with the engine world when the cutover is ready, keeping existing links and saves usable.
+6. At cutover, Home opens the world. The current front door and benches are available through the library door, and existing activity links still work.
+7. The world is single-player. Design any trading within that world and specify the mechanic when its slice is ready.
+8. Choose the hero’s name at home and store it locally on that device.
+
 ## Guide errands and story chapters · November 8 release
 
 The bounded guide and story builds have passed independent integration review. Their canonical qualification and release records own final merge and hosted status: [guide errands / PR518](https://github.com/anotherpanacea-eng/learning-garden/pull/518#issuecomment-6724453592), [Act IV orchard / PR519](https://github.com/anotherpanacea-eng/learning-garden/pull/519#issuecomment-6724454430), [Act IV meeting / PR520](https://github.com/anotherpanacea-eng/learning-garden/pull/520#issuecomment-6724455048), [Act IV gazette / PR521](https://github.com/anotherpanacea-eng/learning-garden/pull/521#issuecomment-6724455814), [Act V opening / PR522](https://github.com/anotherpanacea-eng/learning-garden/pull/522#issuecomment-6724456693), [Act V projects / PR523](https://github.com/anotherpanacea-eng/learning-garden/pull/523#issuecomment-6724457509), and [Act VI opening / PR524](https://github.com/anotherpanacea-eng/learning-garden/pull/524#issuecomment-6724458169). These are the selected chapter increments, not completion of the six-act curriculum or all of Act VI. The separate missing-plan fallback proposal specifies later work; it does not ship the long-rain scene.
