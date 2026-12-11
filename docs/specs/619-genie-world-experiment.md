@@ -68,7 +68,7 @@ About an hour of the owner's time. Record every run on the sheet in §5.
 
 **Step 3. Interaction consequence (2 runs).** Face the bakery and send the mending steering prompt. Note whether the roof mends and its colour. Then look away for 10 seconds and look back, and walk away and return. Score *kept*, *partly kept*, *lost*. Try the neighbour and weather prompts once each.
 
-**Step 4. Repeatability (same inputs, 3 runs).** Run step 1's exact prompt and reference image three times. Compare the three opening frames side by side: same layout, same palette, same hero? Score each from 0 (unrelated) to 3 (could be the same place).
+**Step 4. Repeatability (same inputs, 3 runs).** Run step 1's exact prompt and reference image three times, and in every run make the same scripted movement: stand still 5 s, walk to the bakery (about 5 s), turn fully round, walk to the café, return to the start. Capture frames at the same fixed times in each run: 0 s, 5 s, 15 s and 30 s (and at the end if the session runs longer). Compare the runs frame by frame at each time: same layout, same palette, same hero? Score each time point from 0 (unrelated) to 3 (could be the same place). The 0 s frame matches largely because the reference image is the same, so it doesn't count toward the result; the later frames do.
 
 **Step 5. Browser comparison.** Screenshot the live `/world/` square at the same rough angle on the iPad. Put it beside the best Genie frame and the best PR 561 art, if any. Note which qualities of the Genie frame the browser could plausibly reach (see §6) and which it can't.
 
@@ -95,14 +95,14 @@ Separate from §4: different scoring, and it can run first or alone. About 45 mi
 
 **Comparison.** If one of the Motion films covers a mending beat, watch the best Genie take beside it. Note which one an explorer would rather see and why.
 
-**Result.** At least one take scoring 2 or more on compelling and on-model, holding for 20 seconds, landing the beat and keepable, makes Genie a candidate source of `film` steps. Then the reuse terms are confirmed (step 0) before anything is filed for the game.
+**Result.** A take is a candidate source of `film` steps only if it meets all of these: 2 or more on compelling and on-model, holds for the full 20 seconds, the mend lands without words (*yes*, not *partly*), clean on every item, keepable, and the reuse terms are confirmed in step 0. Nothing is filed for the game before all are met.
 
 ## 5. Record sheets
 
 Kept in the media folder. World test, one row per run:
 
-| Run | Step | Prompt id | Reference | Length used | Landmarks kept (of 5) | First drift (s) | Mend kept? | Look score (0–3) | Clip saved | Notes |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Run | Step | Prompt id | Reference | Length used | Landmarks kept (of 5) | First drift (s) | Mend kept? | Look score (0–3) | Match at 5 / 15 / 30 s (0–3 each, step 4) | Clip saved | Notes |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 
 Cutscene test, one row per take:
 
