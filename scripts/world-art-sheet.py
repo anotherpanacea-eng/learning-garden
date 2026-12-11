@@ -20,7 +20,8 @@ cut      Keys magenta (#FF00FF) out of a generated image, splits it into as
          scale, so a walk keeps its bob. Ground tiles are cropped square.
 paint    Splits the near-white walls of every keyed building that has a paint
          layer into that layer's file.
-check    Lists what the manifest still needs and anything that breaks it.
+check    Lists what the manifest still needs and anything that breaks it. Missing
+         art alone passes; --complete fails until the set is runtime-ready.
 anchors  Writes {name: [x, y]} anchor pixels for every keyed image.
 sheets   Derives grid sheets: hero-walk@2x.png and townsfolk@2x.png, each
          with a JSON naming its frames and anchors.
@@ -174,6 +175,10 @@ def cmd_check(args):
             problems.append(f"{n}: {img.width} wide, should be {fit['width']}")
         if "height" in fit and img.height > fit["height"]:
             problems.append(f"{n}: {img.height} tall, should be at most {fit['height']}")
+        if spec["kind"] == "character" and n != "hero-broom":
+            box = img.convert("RGBA").getchannel("A").getbbox()
+            if box and box[2] - box[0] > CELL[0]:
+                problems.append(f"{n}: drawing {box[2] - box[0]} px wide, wider than a {CELL[0]} px sheet cell")
         if spec.get("paint") and not (Path(args.keyed) / f"{spec['paint']}.png").exists():
             problems.append(f"{n}: paint layer {spec['paint']}.png missing (run paint)")
     for p in Path(args.keyed).glob("*.png"):
@@ -185,10 +190,13 @@ def cmd_check(args):
                 problems.append(f"animation {a}: unknown frame {f}")
     print(f"{len(files)} of {len(m['assets'])} images keyed")
     if missing:
-        print("still to make: " + ", ".join(missing))
+        print(f"not complete, {len(missing)} still to make: " + ", ".join(missing))
+    else:
+        print("complete: every required image is keyed")
     for p in problems:
         print("problem: " + p)
-    sys.exit(1 if problems else 0)
+    # Missing art is progress, not an error, unless --complete asks for a runtime-ready set.
+    sys.exit(1 if problems or (args.complete and missing) else 0)
 
 
 def cmd_anchors(args):
@@ -220,10 +228,20 @@ def frames_for(m, keyed, anim_name):
     raise SystemExit(f"{anim_name}: missing " + ", ".join(p.name for p in paths if not p.exists()))
 
 
-def place(sheet, img, anchor, col, row):
-    """Stand a frame in a cell with its anchor on the cell's foot line, centred."""
+def place(sheet, img, anchor, col, row, name):
+    """Stand a frame in a cell with its anchor on the cell's foot line, centred.
+
+    Refuses a frame whose drawing would cross into a neighbouring cell."""
     cw, ch = CELL
-    sheet.alpha_composite(img, (col * cw + cw // 2 - anchor[0], row * ch + ch - FOOT_PAD - anchor[1]))
+    x, y = cw // 2 - anchor[0], ch - FOOT_PAD - anchor[1]
+    box = img.getchannel("A").getbbox()
+    if box and (x + box[0] < 0 or y + box[1] < 0 or x + box[2] > cw or y + box[3] > ch):
+        raise SystemExit(f"{name}: the drawing spans x {x + box[0]}..{x + box[2]}, y {y + box[1]}..{y + box[3]} "
+                         f"around its anchor, outside the {cw}x{ch} cell; regenerate a narrower pose")
+    cell = Image.new("RGBA", (cw, ch), (0, 0, 0, 0))
+    if box:
+        cell.alpha_composite(img.crop(box), (x + box[0], y + box[1]))
+    sheet.alpha_composite(cell, (col * cw, row * ch))
 
 
 def cmd_sheets(args):
@@ -237,7 +255,7 @@ def cmd_sheets(args):
     for r, anim in enumerate(HERO_ROWS):
         frames, mirrored = frames_for(m, args.keyed, anim)
         for c, (img, anchor) in enumerate(frames):
-            place(hero, img, anchor, c, r)
+            place(hero, img, anchor, c, r, f"{anim} frame {c + 1}" + (" (mirrored)" if mirrored else ""))
         info["animations"][anim] = {"frames": list(range(r * 4, r * 4 + 4)), "fps": m["animations"][anim]["fps"],
                                     "mirrored": mirrored}
     hero.save(out / "hero-walk@2x.png")
@@ -254,7 +272,7 @@ def cmd_sheets(args):
             if not p.exists():
                 raise SystemExit(f"missing {p.name}")
             img = Image.open(p).convert("RGBA")
-            place(sheet, img, anchor_of(m["assets"][f"{person}-{pose}"], img), c, r)
+            place(sheet, img, anchor_of(m["assets"][f"{person}-{pose}"], img), c, r, f"{person}-{pose}")
     sheet.save(out / "townsfolk@2x.png")
     (out / "townsfolk@2x.json").write_text(json.dumps(info, indent=1) + "\n")
     print(f"{out}: hero-walk@2x.png ({hero.width}x{hero.height}), townsfolk@2x.png ({sheet.width}x{sheet.height})")
@@ -426,6 +444,9 @@ def main():
         s.set_defaults(run=fn)
         if name == "paint":
             s.add_argument("--value", type=int, default=200, help="how light a pixel must be to count as paint")
+        if name == "check":
+            s.add_argument("--complete", action="store_true",
+                           help="also fail while any required image is missing (a runtime-ready set)")
         if name == "tileset":
             s.add_argument("--no-seamless", action="store_true", help="use ground textures as they are")
     args = p.parse_args()

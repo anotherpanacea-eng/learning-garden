@@ -51,7 +51,8 @@ python3 $S cut originals/bakery.png --keyed keyed --as shop-bakery
 # 2. split the white wall paint off every building that has a paint layer
 python3 $S paint keyed
 # 3. see what is still to make, and anything that breaks the manifest
-python3 $S check keyed
+python3 $S check keyed              # missing art alone passes
+python3 $S check keyed --complete   # passes only for a complete, runtime-ready set
 # 4. derive packed outputs
 python3 $S sheets keyed sheets      # hero-walk@2x and townsfolk@2x grids, with JSON
 python3 $S tileset keyed sheets     # ground tiles
@@ -62,7 +63,10 @@ python3 $S anchors keyed anchors.json   # {name: [x, y]} for any atlas packer
 (left to right), and sizes them by the manifest. Poses cut together share
 one scale, so a walk keeps its bob. It fails with "found N poses, expected
 4" when poses touch: regenerate with more space, or cut each pose from its
-own image. `python3 test/world-art-sheet-test.py` checks the manifest and the
+own image. `sheets` refuses, by frame name, any pose whose drawing would
+reach outside its 96 x 144 cell around its anchor (a pose wider than 96 px,
+or an off-centre anchor); `check` flags poses that are too wide. Regenerate
+a narrower pose. `python3 test/world-art-sheet-test.py` checks the manifest and the
 script.
 
 File the media folder as `world-art/originals/` (untouched generations, any

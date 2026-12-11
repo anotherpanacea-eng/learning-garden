@@ -89,6 +89,27 @@ def main():
         town = Image.open(tmp / "sheets" / "townsfolk@2x.png")
         check(town.size == (96 * len(folk), 288), f"townsfolk sheet {town.size}")
 
+        # A frame that would draw into a neighbouring cell is refused, by name.
+        wide = tmp / "wide"
+        for f in keyed.glob("*.png"):
+            (wide / f.name).parent.mkdir(exist_ok=True)
+            (wide / f.name).write_bytes(f.read_bytes())
+        Image.new("RGBA", (120, 136), (40, 90, 60, 255)).save(wide / "hero-walk-down-2.png")
+        r = run("sheets", wide, tmp / "wide-out")
+        check(r.returncode != 0 and "hero-walk-down frame 2" in r.stderr + r.stdout, f"wide pose not refused: {r.stdout}{r.stderr}")
+        r = run("check", wide)
+        check(r.returncode == 1 and "hero-walk-down-2: drawing 120 px wide" in r.stdout, "check should flag a wide pose")
+        # An off-centre anchor: narrow enough, but its anchor at the left edge pushes it out.
+        Image.open(keyed / "hero-walk-down-2.png").save(wide / "hero-walk-down-2.png")
+        lopsided = Image.new("RGBA", (90, 136), (0, 0, 0, 0))
+        lopsided.paste((40, 90, 60, 255), (0, 0, 90, 136))
+        lopsided.save(wide / "folk-baker-ask.png")
+        manifest = json.loads((ROOT / "content" / "world" / "art-manifest.json").read_text())
+        manifest["assets"]["folk-baker-ask"]["anchor"] = [5, 136]
+        (tmp / "manifest.json").write_text(json.dumps(manifest))
+        r = run("--manifest", tmp / "manifest.json", "sheets", wide, tmp / "wide-out")
+        check(r.returncode != 0 and "folk-baker-ask" in r.stderr + r.stdout, f"off-centre anchor not refused: {r.stdout}{r.stderr}")
+
         # A building with white walls: cut to its width, split the paint.
         shop = Image.new("RGB", (600, 500), MAGENTA)
         d = ImageDraw.Draw(shop)
@@ -110,8 +131,10 @@ def main():
         check(anchors["hero-walk-down-1"][1] == Image.open(keyed / "hero-walk-down-1.png").height, "foot anchor")
 
         r = run("check", keyed)
-        check(r.returncode == 0 and "still to make" in r.stdout and "hero-walk-left" not in r.stdout,
+        check(r.returncode == 0 and "not complete" in r.stdout and "hero-walk-left" not in r.stdout,
               f"check should list what is missing, not optional frames: {r.stdout}{r.stderr}")
+        r = run("check", keyed, "--complete")
+        check(r.returncode == 1 and "not complete" in r.stdout, "check --complete should fail while art is missing")
         Image.new("RGBA", (4, 4)).save(keyed / "stray.png")
         r = run("check", keyed)
         check(r.returncode == 1 and "stray.png: not in the manifest" in r.stdout, "stray file should be flagged")
