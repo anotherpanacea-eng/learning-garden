@@ -60,12 +60,12 @@ A play receipt sits beside the release receipt and says what an explorer does wi
 
 ### Engine world · execution
 
-The [spec 610 sketch](https://github.com/anotherpanacea-eng/learning-garden/blob/c09c39719b46e6ddfb0d652b8c2efcd17d8a9104/docs/specs/610-world-on-an-engine.md) is open as PR538. The walkable prototype, its touch bot and the LG-78 toys are on `main` through [PR539](https://github.com/anotherpanacea-eng/learning-garden/pull/539) and [PR540](https://github.com/anotherpanacea-eng/learning-garden/pull/540). The canonical host returned 404 for `/world/` and `/play/` when this section was prepared.
+The [spec 610 sketch](https://github.com/anotherpanacea-eng/learning-garden/blob/6e8bbc8407083dbeda73b37dad91dfbb867bf5c5/docs/specs/610-world-on-an-engine.md) is open as PR538 with the owner decisions recorded in §13. The walkable prototype, its touch bot and the LG-78 toys are on `main` through [PR539](https://github.com/anotherpanacea-eng/learning-garden/pull/539) and [PR540](https://github.com/anotherpanacea-eng/learning-garden/pull/540). The canonical host returned 404 for `/world/` and `/play/` when this section was prepared.
 
 | Order | Increment | Status |
 | --- | --- | --- |
 | 0 | Foundation and walking spec | [Spec 611](specs/611-engine-world-foundation.md) is pending independent Claude review in [PR541](https://github.com/anotherpanacea-eng/learning-garden/pull/541). |
-| 1 | Walk the farm and meadow at `/world2/` | Build waits for spec clearance. |
+| 1 | Walk the farm and meadow at `/world/` on the candidate branch | Build waits for spec clearance. Hold the walking preview from release until parity and save recovery work. |
 | 2–5 | One cauldron round, save and recovery, offline updates, then prototype parity | Follow the walking slice. Parity starts the ordinary-home-play gate. |
 | 6–7 | A reversible doorway to existing activities, then the first art pass | Doorway needs stable routing and explorer ownership. Art needs an approved asset set. |
 | 8 onward | The day, toy packs and story expansion | Advance with the relevant home, art, audio and language gates from the sketch. |
@@ -76,9 +76,9 @@ The [spec 610 sketch](https://github.com/anotherpanacea-eng/learning-garden/blob
 2. Use one valley. Bring Mending Hollow into Willowbank with the established cast.
 3. Tie dragon night to the storm and make the dragons’ roost part of the Act IV plans.
 4. Use Phaser 4 and Tiled.
-5. Stage the engine world at `/world2/` through parity. Replace the old site with the engine world when the cutover is ready, keeping existing links and saves usable.
-6. At cutover, Home opens the world. The current front door and benches are available through the library door, and existing activity links still work.
-7. The world is single-player. Design any trading within that world and specify the mechanic when its slice is ready.
+5. Build the engine at `dist/world/` on the candidate branch. Publish the replacement when it reaches parity and can safely recover prototype progress.
+6. At the site cutover, Home opens the world. Wait for the home-play gate and a working library door to the current front door and benches. Existing activity links and saves still work.
+7. Each explorer keeps a separate single-player farm. Trading design is deferred.
 8. Choose the hero’s name at home and store it locally on that device.
 
 ## Guide errands and story chapters · November 8 release
