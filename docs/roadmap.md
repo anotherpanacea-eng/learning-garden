@@ -64,7 +64,7 @@ The [spec 610 sketch](https://github.com/anotherpanacea-eng/learning-garden/blob
 
 | Order | Increment | Status |
 | --- | --- | --- |
-| 0 | Foundation and walking spec | [Spec 611](specs/611-engine-world-foundation.md) is pending independent Claude review. |
+| 0 | Foundation and walking spec | [Spec 611](specs/611-engine-world-foundation.md) is pending independent Claude review in [PR541](https://github.com/anotherpanacea-eng/learning-garden/pull/541). |
 | 1 | Walk the farm and meadow at `/world2/` | Build waits for spec clearance. |
 | 2–5 | One cauldron round, save and recovery, offline updates, then prototype parity | Follow the walking slice. Parity starts the ordinary-home-play gate. |
 | 6–7 | A reversible doorway to existing activities, then the first art pass | Doorway needs stable routing and explorer ownership. Art needs an approved asset set. |
