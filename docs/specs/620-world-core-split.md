@@ -14,7 +14,7 @@ Draft for review, proposed 2026-12-11 by Claude. **Writing only: nothing in this
 - **Keep plain ES modules with JSDoc types**, checked by `tsc --checkJs` in the test suite. This gets the proposal's typed core without adding a build step to a site that has none.
 - **Ink for dialogue, Tiled for maps.** Yarn Spinner has no official JavaScript runtime; LDtk has no Phaser loader and would mean redrawing a map that works (section 5).
 - **Cutscenes are JSON step lists.** A film made elsewhere (Motion, or a Genie recording if spec 619 finds one can be kept) is one `film` step in such a list (section 7).
-- **PR 562 should land as it is.** Its rule part (`nextStep`) is already in the core. Two small pieces move later (section 10). New Phaser feature work (new places, toys, the day loop) waits for build steps A and B.
+- **PR 562 should land as it is.** Its rule part (`nextStep`) is already in the core. Two small pieces move later (section 10). Phaser feature work continues alongside the split, following its layer rules (owner, 2026-12-11).
 
 ## 2. Audit of `dist/world/` at `6f6e0b5`
 
@@ -173,7 +173,7 @@ Each is one small PR, behaviour-neutral unless it says otherwise, with `node scr
 - **PR 562** (controls and guide): land as it is. It fixes the owner's three complaints and its rule (`nextStep`) is already in the core with Node checks. Step A moves its `stepWords` sentences to strings; step B moves its `guideTarget` item choice to the core. The thumbstick, action button, DPR rendering, camera and arrow drawing are presentation and stay in the presenter.
 - **PRs 557 and 561** (art pack and prompts): unaffected. PNG sheets, atlases and Tiled tilesets are already portable content.
 - **PR 563** (Genie): unaffected. Its findings decide whether a Genie clip ever becomes a `film` step (section 7).
-- **Pause.** Fixes, art wiring and 562 continue. New Phaser feature work (new places, the workbench and counter toys, the day loop: spec 610 stages 3 and later) should wait until steps A and B land, so that new toys are written against the command surface and content files from the start.
+- **No pause (owner, 2026-12-11).** Phaser feature work continues alongside steps A to D. To keep rework small, new work follows the layer rules now: new words, recipes and positions go in content files or map markers from the start, new rules go in a `*-core.mjs` file with Node checks, and the presenter only draws and sends. A feature that lands before step B is moved onto the command surface in step B or in its own follow-up.
 
 ## 11. Teaching, story and research checks
 
@@ -189,7 +189,7 @@ Offline after first load, single device, iPad Safari first, no accounts, analyti
 
 ## 13. Decisions for the owner
 
-1. **Adopt the split and the pause** (section 10). Recommended.
+1. **Adopt the split; no pause** (section 10). Answered by the owner on 2026-12-11: adopt the split, and keep Phaser feature work going alongside it.
 2. **Ink for dialogue** (section 6). Recommended.
 3. **RPG Paper Maker:** a 30-minute iPad probe, or nothing for now. Recommended: nothing for now, unless the 2.5D look is a goal in itself.
 
