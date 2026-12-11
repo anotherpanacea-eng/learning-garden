@@ -72,7 +72,7 @@ const assert=require('node:assert/strict'),fs=require('node:fs/promises'),path=r
    for(let id=1;id<=10;id++)s.seedStall.investigations.push({id,source:seedSource(id%7),runs:[{prediction:null,draws:[]}]});
    s.seedStall.investigations.splice(3,0,{id:30,bad:true,note:'first raw'});s.seedStall.investigations.splice(7,0,{id:31,bad:true,note:'second raw'});
    const c=await browser.newContext({viewport:{width:390,height:900},hasTouch:true,acceptDownloads:true});await c.addInitScript(initial=>{if(!localStorage.getItem('seed-browser-initial')){localStorage.setItem('number-garden-v1',JSON.stringify(initial));localStorage.setItem('seed-browser-initial','1');}},s);const p=await c.newPage();p.on('pageerror',e=>errors.push(String(e)));
-   await p.goto(base);await importFile(p,report(s));same((await saved(p)).seedStall.investigations.length,12);
+   await p.goto(new URL('/library.html',base).href);await importFile(p,report(s));same((await saved(p)).seedStall.investigations.length,12);
    await tap(p,'[data-seed-change]');await tap(p,'[data-seed-start]');yes((await p.locator('.seed-confirm').innerText()).includes('experiment 1'),'oldest readable entry named');
    const before=JSON.stringify((await saved(p)).seedStall),oldConfirm=await p.locator('[data-seed-confirm]').elementHandle();await tap(p,'[data-seed-cancel]');await oldConfirm.evaluate(b=>b.click());same(JSON.stringify((await saved(p)).seedStall),before,'cancel and detached confirmation preserve history');
    await tap(p,'[data-seed-change]');await tap(p,'[data-seed-start]');const [dl]=await Promise.all([p.waitForEvent('download'),tap(p,'[data-seed-download]')]);yes(prepareProgressImport(await fs.readFile(await dl.path(),'utf8')).ok,'cap offers actual reimportable download');
@@ -81,13 +81,13 @@ const assert=require('node:assert/strict'),fs=require('node:fs/promises'),path=r
   // Unknown imported root and near-limit report refusal use the real host download/import surface.
   if(!process.env.SEED_NEAR_ONLY){
    const s=initializeExplorerState(freshState());s.garden.welcomeFilmSeen=true;s.seedStall={version:77,earlier:'raw kept'};
-   const c=await browser.newContext({viewport:{width:390,height:900},hasTouch:true,acceptDownloads:true});await c.addInitScript(initial=>{if(!localStorage.getItem('seed-browser-initial')){localStorage.setItem('number-garden-v1',JSON.stringify(initial));localStorage.setItem('seed-browser-initial','1');}},s);const p=await c.newPage();p.on('pageerror',e=>errors.push(String(e)));await p.goto(base);await importFile(p,report(s));
+   const c=await browser.newContext({viewport:{width:390,height:900},hasTouch:true,acceptDownloads:true});await c.addInitScript(initial=>{if(!localStorage.getItem('seed-browser-initial')){localStorage.setItem('number-garden-v1',JSON.stringify(initial));localStorage.setItem('seed-browser-initial','1');}},s);const p=await c.newPage();p.on('pageerror',e=>errors.push(String(e)));await p.goto(new URL('/library.html',base).href);await importFile(p,report(s));
    yes((await p.locator('[data-seed-root]').innerText()).includes('cannot be opened safely'));const oldRecover=await p.locator('[data-seed-recover]').elementHandle();await tap(p,'[data-seed-recover]');const recovered=(await saved(p)).seedStall;await oldRecover.evaluate(b=>b.click());same((await saved(p)).seedStall,recovered,'detached recovery cannot disturb new work');same(recovered.recovered,{version:77,earlier:'raw kept'});const recoveryReport=await notesDownload(p);yes(prepareProgressImport(recoveryReport).ok,'unknown root recovery exports');await c.close();
   }
   {
    const s=initializeExplorerState(freshState());s.garden.welcomeFilmSeen=true;s.seedStall={version:1,current:1,nextId:2,investigations:[{id:1,source:seedSource(3),runs:[{prediction:null,draws:[]}]}]};
    const c=await browser.newContext({viewport:{width:390,height:900},hasTouch:true,acceptDownloads:true});await c.addInitScript(initial=>{if(!localStorage.getItem('seed-browser-initial')){localStorage.setItem('number-garden-v1',JSON.stringify(initial));localStorage.setItem('seed-browser-initial','1');}},s);const p=await c.newPage();p.on('pageerror',e=>errors.push(String(e)));
-   await p.goto(base);await importFile(p,report(s));const baseline=await notesDownload(p),near=JSON.parse(baseline);
+   await p.goto(new URL('/library.html',base).href);await importFile(p,report(s));const baseline=await notesDownload(p),near=JSON.parse(baseline);
    near.seedStall.investigations.push({id:99,rawPadding:''});
    const room=MAX_IMPORT_BYTES-Buffer.byteLength(JSON.stringify(near,null,2));yes(room>100,'baseline has capacity');
    near.seedStall.investigations.at(-1).rawPadding='€'.repeat(Math.floor((room-2)/3));

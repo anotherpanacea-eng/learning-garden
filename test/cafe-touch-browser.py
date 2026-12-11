@@ -200,7 +200,7 @@ def legacy_repair_controls(browser,base,f):
  # The app always requests the compact renderer. Exercise the supported legacy
  # public render/bind API in its own document, with real unchanged modules.
  p=setup(browser,f['overfull'],1280,'legacy-repair',height=900,touch=False)
- links=''.join(re.findall(r'<link[^>]+rel="stylesheet"[^>]*>',(ROOT/'dist/index.html').read_text(encoding='utf-8')))
+ links=''.join(re.findall(r'<link[^>]+rel="stylesheet"[^>]*>',(ROOT/'dist/library.html').read_text(encoding='utf-8')))
  document='''<!doctype html><html lang="en"><head><meta charset="utf-8"><base href="__BASE__">__LINKS__</head><body><main id="legacy-cafe-fixture"></main><script type="module">
  import {renderCafe,bindCafe} from './cafe-ui.mjs';
  const key='number-garden-v1:explorer-1',state=JSON.parse(localStorage.getItem(key));

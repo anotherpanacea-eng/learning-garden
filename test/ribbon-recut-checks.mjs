@@ -28,7 +28,7 @@ for(const c of recutCases)ok(chooser.includes(`data-recut-start="${c.id}"`),`cho
 eq(state,before,'page leaves all old saved roots untouched');eq(recutSession(),null,'opening creates no case');
 ok(workshopPage(state).includes('href="#workshop/recut"'),'Workshop hub links to bench');
 ok(!workshopNotes(state).includes('Ribbon Recut'),'no report section or saved result');
-const app=readFileSync(new URL('../dist/app.mjs',import.meta.url),'utf8'),index=readFileSync(new URL('../dist/index.html',import.meta.url),'utf8'),ui=readFileSync(new URL('../dist/ribbon-recut-ui.mjs',import.meta.url),'utf8');
+const app=readFileSync(new URL('../dist/app.mjs',import.meta.url),'utf8'),index=readFileSync(new URL('../dist/library.html',import.meta.url),'utf8'),ui=readFileSync(new URL('../dist/ribbon-recut-ui.mjs',import.meta.url),'utf8');
 ok(app.includes('resetRecutSession()')&&app.includes('workshopPage(state,slug,explorerStore.active.id)'),'host threads route and explorer identity');
 ok(index.includes('ribbon-recut.css'),'styles loaded');
 ok(!ui.includes('save(')&&!ui.includes('localStorage'),'transient bench cannot persist');

@@ -43,5 +43,5 @@ for(const raw of [null,'<script>opaque original</script>',{version:99,payload:'<
  setWindowsPage(sample,'compare');const c=round.claimChecks[0];c.evidenceFits=null;c.lines=['sign-B1'];let text=twoWindowsPage(sample);ok(text.includes('Reread both accounts for the missing detail')&&!text.includes('Recorded useful lines'),'unknown guidance keeps selection separate from proof of missing fact');
  c.evidenceFits=false;c.used=[];text=twoWindowsPage(sample);ok(text.includes('No recorded useful lines.'),'empty useful set does not misreport selected lines');
 }
-const app=readFileSync(new URL('../dist/app.mjs',import.meta.url),'utf8');ok(app.includes('workshopPage(state,slug)'),'uses existing root adapter');ok(!app.includes("from './two-windows"),'held app is not adapted');ok(readFileSync(new URL('../dist/index.html',import.meta.url),'utf8').includes('two-windows.css'),'stylesheet linked');
+const app=readFileSync(new URL('../dist/app.mjs',import.meta.url),'utf8');ok(app.includes('workshopPage(state,slug)'),'uses existing root adapter');ok(!app.includes("from './two-windows"),'held app is not adapted');ok(readFileSync(new URL('../dist/library.html',import.meta.url),'utf8').includes('two-windows.css'),'stylesheet linked');
 console.log(`Two Windows integration: ${count} assertions passed.`);

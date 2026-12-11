@@ -79,7 +79,7 @@ try:
             def utterance_count():
                 return page.evaluate('testUtterances.length')
 
-            page.goto(origin)
+            page.goto(origin.rstrip('/') + '/library.html')
             page.locator('[data-film-skip]').wait_for()
             check(page.locator('dialog[open]').count() == 1, 'first-run film opens')
             page.locator('[data-film-skip]').focus()

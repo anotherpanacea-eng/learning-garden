@@ -44,5 +44,5 @@ for(const payload of [null,'<script>not executable</script>',{version:77,raw:'<i
 {
  const state={};startTrail(state,'origin');setTrailPage(state,'cards');const html=sourceTrailPage(state);ok(/data-trail-card-content="note"[\s\S]*?<dt>Note creator<\/dt><dd>Original game teaching material<\/dd>/.test(html),'note creator does not miscredit underlying photo');ok(html.includes('<dt>Underlying source creator</dt><dd>Identité judiciaire</dd>'));ok(html.includes('<dt>Underlying source creator</dt><dd>Archives de Paris</dd>'));
 }
-const app=readFileSync(new URL('../dist/app.mjs',import.meta.url),'utf8');ok(app.includes('workshopPage(state,slug)'));ok(!app.includes("from './source-trail"));ok(readFileSync(new URL('../dist/index.html',import.meta.url),'utf8').includes('source-trail.css'));ok(travelersArchivePage(s).includes('href="#workshop/sources"'));
+const app=readFileSync(new URL('../dist/app.mjs',import.meta.url),'utf8');ok(app.includes('workshopPage(state,slug)'));ok(!app.includes("from './source-trail"));ok(readFileSync(new URL('../dist/library.html',import.meta.url),'utf8').includes('source-trail.css'));ok(travelersArchivePage(s).includes('href="#workshop/sources"'));
 console.log(`Source Trail integration: ${n} assertions passed.`);

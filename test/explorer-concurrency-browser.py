@@ -1,7 +1,7 @@
 """Synthetic two-page save/recovery checks; no real learner records or hosted writes."""
 import sys
 sys.dont_write_bytecode=True
-import functools,http.server,json,os,subprocess,tempfile,threading
+import functools,http.server,json,os,re,subprocess,tempfile,threading
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 ROOT=Path(__file__).resolve().parents[1]
@@ -79,12 +79,12 @@ def main():
      ok(disk(third)==off and off.get('number-garden-save')=='off','real save-off cannot be undone by stale game controls')
      ok(not any(k.startswith('number-garden-v1:') for k in off),'off removes saved notebooks')
      # This conflicted page had both notebooks open: each remains downloadable.
-     notes(third,base);third.locator('#notes-switch-explorer').tap();third.locator('[data-select-explorer="explorer-2"]').tap();third.wait_for_url('**/#home');notes(third,base)
+     notes(third,base);third.locator('#notes-switch-explorer').tap();third.locator('[data-select-explorer="explorer-2"]').tap();third.wait_for_url(re.compile(r'/library(?:\.html)?#home$'));notes(third,base)
      with third.expect_download() as recovered:third.locator('#download').tap()
      other=json.loads(Path(recovered.value.path()).read_text())
      ok(other['garden']['guide']==other_local,'conflicted tab can export its other locally open notebook')
      ok(disk(third)==off,'recovery-only switching and download never recreate removed saves')
-     third.locator('#notes-switch-explorer').tap();third.locator('[data-select-explorer="explorer-1"]').tap();third.wait_for_url('**/#home');notes(third,base)
+     third.locator('#notes-switch-explorer').tap();third.locator('[data-select-explorer="explorer-1"]').tap();third.wait_for_url(re.compile(r'/library(?:\.html)?#home$'));notes(third,base)
      with third.expect_download() as first_recovered:third.locator('#download').tap()
      first_local=json.loads(Path(first_recovered.value.path()).read_text())
      ok(first_local['garden']['guide']==after_conflict,'switching back retains the first notebook edit made after conflict')

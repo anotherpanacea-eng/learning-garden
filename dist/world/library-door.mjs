@@ -1,4 +1,4 @@
-const entry = '/?from=world';
+const entry = '/library.html?from=world';
 const entryMarker = '<meta name="learning-garden-library" content="1">';
 const connectionMessage = 'The Library needs a connection. You can keep playing here.';
 const byId = id => document.getElementById(id);
@@ -61,8 +61,11 @@ export function attachLibraryDoor(farms, stopWalking) {
       }
       status.textContent = 'Checking the Library…';
       timer = window.setTimeout(() => controller.abort(), 3000);
-      const response = await window.fetch(entry, {cache: 'no-store', redirect: 'error', signal: controller.signal});
-      if (!response.ok || !(await response.text()).includes(entryMarker)) throw new Error(connectionMessage);
+      const response = await window.fetch(entry, {cache: 'no-store', mode: 'same-origin', signal: controller.signal});
+      const address = new URL(response.url);
+      const libraryEntry = address.origin === window.location.origin && address.search === '?from=world' &&
+        ['/library.html', '/library'].includes(address.pathname);
+      if (!response.ok || !libraryEntry || !(await response.text()).includes(entryMarker)) throw new Error(connectionMessage);
       if (attempt !== controller || !dialog.open) return;
       window.location.assign(entry);
       navigating = true;
