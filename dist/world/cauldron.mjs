@@ -4,6 +4,7 @@ import {attachFarmPanel} from './farm-panel.mjs';
 import {attachLibraryDoor} from './library-door.mjs';
 import {hasArt, paintActor, paintBarn, portrait, showPicture, signpost, stamp, townFront} from './paint.mjs';
 import {paintPot} from './pot-picture.mjs';
+import {paintMending} from './barn-picture.mjs';
 import {attachValley} from './valley.mjs';
 
 const byId = id => document.getElementById(id);
@@ -45,6 +46,127 @@ function showWater(element, units, divisions) {
   if (units % divisions || !units) pictures.push(pictureJug(units % divisions, divisions));
   element.replaceChildren(...pictures);
   element.setAttribute('aria-label', waterName(units, divisions));
+}
+
+// Map the visible crop (object-fit: cover) back to the painted rim.
+function inPainting(box, e) {
+  const scale = Math.max(box.width / 720, box.height / 236);
+  return {x: 360 + (e.clientX - box.left - box.width / 2) / scale,
+          y: 118 + (e.clientY - box.top - box.height / 2) / scale};
+}
+
+function overPot({x, y}) {
+  return Math.abs(x - 360) < 145 && y > 8 && y < 200;
+}
+
+function bindMixTools(panel, picture, round, drawSpoon) {
+  const jug = byId('mix-jug'), pot = byId('pot-drop');
+  let drag, pressed;
+
+  function cancel() {
+    pressed = null;
+    if (!drag) return;
+    const {source, id, copy} = drag;
+    drag = null;
+    if (source.hasPointerCapture(id)) source.releasePointerCapture(id);
+    copy?.remove();
+    jug.classList.remove('lifted');
+    pot.classList.remove('ready-to-drop');
+    if (source === picture) drawSpoon(null);
+  }
+
+  panel.addEventListener('pointerdown', e => {
+    if (e.button !== 0) return;
+    pressed = e.target.closest('button, summary');
+    if (drag) {
+      pressed = null;
+      panel.setPointerCapture(e.pointerId);
+      e.preventDefault();
+      return;
+    }
+    if (byId('mix-controls').hidden) return;
+    const source = e.target.closest('#mix-jug, #pot-picture, #mix-ingredients button');
+    if (!source || source.disabled) return;
+    const box = picture.getBoundingClientRect();
+    const start = inPainting(box, e);
+    if (source === picture && !overPot(start)) return;
+    e.preventDefault();
+    pressed = null;
+    source.setPointerCapture(e.pointerId);
+    drag = {source, id: e.pointerId, box, x: e.clientX, y: e.clientY, moved: false,
+      start, last: start, area: 0, length: 0};
+    if (source === jug && round.jug) {
+      drag.copy = pictureJug(round.jug, round.recipe.jug);
+      drag.copy.id = 'held-jug';
+      panel.append(drag.copy);
+      jug.classList.add('lifted');
+    }
+    move(e);
+  });
+
+  function move(e) {
+    if (!drag || e.pointerId !== drag.id) return;
+    const {source, copy, box, start, last} = drag;
+    const now = picture.getBoundingClientRect();
+    if (['x', 'y', 'width', 'height'].some(k => box[k] !== now[k])) return cancel();
+    drag.moved ||= Math.hypot(e.clientX - drag.x, e.clientY - drag.y) > 8;
+    if (source === picture) {
+      const p = inPainting(box, e);
+      // Twice the signed area swept out from the starting point. Reversing
+      // cancels out and a straight pull encloses nothing, at any speed.
+      drag.area += (last.x - start.x) * (p.y - start.y) - (last.y - start.y) * (p.x - start.x);
+      drag.length += Math.hypot(p.x - last.x, p.y - last.y);
+      drag.last = p;
+      drawSpoon(p);
+    } else {
+      pot.classList.toggle('ready-to-drop', drag.moved);
+      if (copy) {
+        copy.style.left = e.clientX + 'px';
+        copy.style.top = e.clientY + 'px';
+      }
+    }
+  }
+
+  panel.addEventListener('pointermove', move);
+  panel.addEventListener('pointerup', e => {
+    move(e);
+    if (!drag || e.pointerId !== drag.id) return;
+    const {source, moved, area, length, start, last} = drag;
+    const hit = document.elementFromPoint(e.clientX, e.clientY);
+    cancel();
+    if (source === picture) {
+      // A broad turn in either direction. No need to close the loop.
+      const gap = Math.hypot(last.x - start.x, last.y - start.y);
+      if (moved && hit === picture && overPot(last) && Math.abs(area) > 1500 && length > gap * 1.8) {
+        byId('stir').click();
+      }
+    } else if ((!moved && source.contains(hit)) || hit === picture || pot.contains(hit)) {
+      if (source === jug) byId('pour').click();
+      else source.click();
+    }
+  });
+  for (const type of ['pointercancel', 'lostpointercapture']) {
+    panel.addEventListener(type, e => { if (drag?.id === e.pointerId) cancel(); });
+  }
+  // Touch may synthesize a click over a different control after release.
+  // Only an ordinary press on that same button should produce a pointer click.
+  panel.addEventListener('click', e => {
+    if (drag || (e.detail && (!pressed || pressed !== e.target.closest('button, summary')))) {
+      e.preventDefault();
+      e.stopPropagation();
+    }
+    pressed = null;
+  }, true);
+  panel.addEventListener('keydown', e => {
+    if (drag && e.key === 'Escape') {
+      e.preventDefault();
+      cancel();
+    } else if ((e.key === 'Enter' && (drag || e.repeat)) || (drag && e.key === ' ')) e.preventDefault();
+  });
+  panel.addEventListener('scroll', cancel);
+  window.addEventListener('resize', cancel);
+  window.addEventListener('pagehide', cancel);
+  return cancel;
 }
 
 function choice(text, label, action) {
@@ -185,23 +307,29 @@ export function attachCauldron(scene) {
   picture.id = 'pot-picture';
   picture.width = 1440;
   picture.height = 472;
-  let endPicture;
-  function paintMix(event = 'idle', item, problem) {
+  let endPicture, still;
+  const cancelDrag = bindMixTools(panel, picture, round, spoon => {
+    endPicture?.();
+    endPicture = showPicture(scene, picture, paintPot, spoon ? {...still, event: 'idle', spoon} : still, 0);
+  });
+  function paintMix(event = 'idle', detail = {}) {
     endPicture?.();
     if (!round.recipe && !round.potion) return;
     if (!picture.isConnected) yard.append(picture);
-    endPicture = showPicture(scene, picture, paintPot, {
+    still = {
       pot: {...round.pot}, water: round.water > 0, potion: round.potion,
       color: SCHOOLS.find(school => school.id === round.school)?.color ?? null,
-      event, item, problem,
-    }, event === 'idle' || event === 'fill' ? 0 : event === 'add' ? 420 : 720);
+      event, ...detail,
+    };
+    const duration = event === 'idle' || event === 'fill' ? 0 : event === 'add' ? 420 : 720;
+    endPicture = showPicture(scene, picture, paintPot, still, duration);
   }
   function clearMix() {
+    cancelDrag();
     endPicture?.();
     picture.remove();
   }
   panel.addEventListener('close', () => { if (!panel.open) clearMix(); });
-  const potDrop = byId('pot-drop');
   const mixControls = byId('mix-controls');
   const marks = byId('jug-marks');
   const stirButton = byId('stir');
@@ -217,9 +345,8 @@ export function attachCauldron(scene) {
   const hearGuide = byId('hear-guide');
   const seen = new Set();
   let step = nextStep(round, seen);
-  const suppressedClicks = new Set();
   const controls = new Map();
-  let nearby, drag, sound, hearing, requestId, decision, markedJob;
+  let nearby, sound, hearing, requestId, decision, markedJob;
   let muted = false;
   const voices = new Set();
   function stopNotes() {
@@ -272,15 +399,6 @@ export function attachCauldron(scene) {
     hearing = new SpeechSynthesisUtterance(text);
     hearing.voice = voice;
     window.speechSynthesis.speak(hearing);
-  }
-
-  function cancelDrag() {
-    if (!drag) return;
-    const {id, source} = drag;
-    drag = null;
-    suppressedClicks.add(source);
-    potDrop.classList.remove('ready-to-drop');
-    if (source.hasPointerCapture(id)) source.releasePointerCapture(id);
   }
 
   function describe(element, text, picture = '') {
@@ -349,6 +467,25 @@ export function attachCauldron(scene) {
     if (hadFocus && action.hidden) byId('farm').focus({preventScroll: true});
   }
 
+  const reveal = byId('barn-reveal');
+  const invitation = byId('make-with-pip');
+  const barnCanvas = document.createElement('canvas');
+  barnCanvas.width = 1040;
+  barnCanvas.height = 420;
+  let stopMending;
+  function showBarn(duration, repaint) {
+    stopMending?.();
+    reveal.append(barnCanvas);
+    stopMending = showPicture(scene, barnCanvas, paintMending, {
+      color: COLOURS[round.places.barn.colour] ?? COLOURS[0], repaint,
+    }, duration);
+  }
+  function clearBarn() {
+    stopMending?.();
+    barnCanvas.remove();
+    reveal.hidden = true;
+  }
+
   function renderRequest() {
     if (!requestId) return;
     const site = siteById[requestId];
@@ -356,7 +493,15 @@ export function attachCauldron(scene) {
     const title = requestId === 'barn' ? (mended ? 'The barn is mended!' : valley.barn.request) :
       mended ? `The ${names[requestId]} is mended!` : site.ask;
     byId('barn-title').textContent = title;
-    byId('neighbour').replaceChildren(portrait(scene, requestId));
+    const show = requestId === 'barn' && mended && !decision;
+    byId('neighbour').hidden = show;
+    if (!show) byId('neighbour').replaceChildren(portrait(scene, requestId));
+    invitation.hidden = !show || (round.day?.phase ?? 'paper') !== 'paper';
+    if (!show) clearBarn();
+    else if (reveal.hidden) {
+      reveal.hidden = false;
+      showBarn(0);
+    }
     byId('barn-pictures').hidden = mended || Boolean(decision);
     byId('barn-pictures').setAttribute('aria-label', `The ${names[requestId]} recipe`);
     if (!mended) showRecipe(scene, byId('barn-pictures'), site.recipe, round);
@@ -510,6 +655,7 @@ export function attachCauldron(scene) {
         decision = null;
         byId('paint-panel').hidden = true;
         describe(byId('barn-result'), '');
+        byId('barn-result').classList.remove('confirmed');
       }
       render();
       if (!actor.site) paintMix();
@@ -521,7 +667,7 @@ export function attachCauldron(scene) {
   function addItem(item) {
     if (!round.add(item)) return;
     render();
-    paintMix('add', item);
+    paintMix('add', {item});
     describe(message, `Added ${INGREDIENTS[item].name}.`, INGREDIENTS[item].icon);
     playSound(350);
   }
@@ -543,46 +689,14 @@ export function attachCauldron(scene) {
     return button;
   }
 
-  function bindIngredientDrag(source, item) {
-    source.addEventListener('pointerdown', event => {
-      if (event.button !== 0) return;
-      if (drag) {
-        suppressedClicks.add(source);
-        return;
-      }
-      suppressedClicks.delete(source);
-      drag = {id: event.pointerId, source, x: event.clientX, y: event.clientY, moved: false};
-      source.setPointerCapture(event.pointerId);
-    });
-    source.addEventListener('pointermove', event => {
-      if (drag?.id !== event.pointerId || drag.source !== source) return;
-      drag.moved ||= Math.hypot(event.clientX - drag.x, event.clientY - drag.y) > 10;
-      potDrop.classList.toggle('ready-to-drop', drag.moved);
-    });
-    source.addEventListener('pointerup', event => {
-      if (drag?.id !== event.pointerId || drag.source !== source) return;
-      const moved = drag.moved || Math.hypot(event.clientX - drag.x, event.clientY - drag.y) > 10;
-      drag = null;
-      potDrop.classList.remove('ready-to-drop');
-      if (!moved) return;
-      suppressedClicks.add(source);
-      const target = document.elementFromPoint(event.clientX, event.clientY);
-      if (target === picture || potDrop.contains(target)) addItem(item);
-    });
-    for (const type of ['pointercancel', 'lostpointercapture']) {
-      source.addEventListener(type, event => { if (drag?.id === event.pointerId) cancelDrag(); });
-    }
-  }
-
   for (const item of ingredients) {
     const bag = byId('bag-' + item);
     bag.parentElement.replaceChildren(stamp(scene, item, INGREDIENTS[item].icon), ' ', bag);
-    const add = itemControl(item, 'Add', event => { if (!event.detail || !suppressedClicks.has(add)) addItem(item); });
-    bindIngredientDrag(add, item);
+    const add = itemControl(item, 'Add', () => addItem(item));
     const remove = itemControl(item, 'Return', () => {
       if (!round.takeOut(item)) return;
       render();
-      paintMix('remove', item);
+      paintMix('remove', {item});
       describe(message, `Returned ${INGREDIENTS[item].name}.`, INGREDIENTS[item].icon);
       playSound(300);
     });
@@ -606,9 +720,10 @@ export function attachCauldron(scene) {
   }
 
   byId('pour').addEventListener('click', () => {
+    const fill = round.jug;
     const poured = round.pour();
     render();
-    if (poured) paintMix('pour');
+    if (poured) paintMix('pour', {fill, divisions: round.recipe.jug});
     describe(message, poured ? 'Water in the pot.' : 'Fill the jug first.', '💧');
     playSound(poured ? 280 : 210);
   });
@@ -619,7 +734,7 @@ export function attachCauldron(scene) {
     const [picture, text] = reaction(result);
     if (result.ok) farms.changed();
     render();
-    paintMix('stir', result.item, result.problem);
+    paintMix('stir', result);
     announceStir(text, result.ok && school ? school.spark[0] : picture);
     playSound(result.ok ? 520 + 30 * Math.max(0, SCHOOLS.indexOf(school)) : 230);
     if (result.ok) byId('close-cauldron').focus();
@@ -647,6 +762,7 @@ export function attachCauldron(scene) {
   function finishRepair() {
     if (!decision) return;
     const {repaint, colour, business} = decision;
+    const previous = repaint && COLOURS[round.places[requestId]?.colour];
     const done = repaint ? round.repaint(requestId, colour, business) : round.deliver(requestId, colour, business);
     if (!done) return;
     decision = null;
@@ -654,7 +770,13 @@ export function attachCauldron(scene) {
     farms.changed();
     render();
     const text = repaint ? 'The new colour is ready!' : `The ${names[requestId]} is mended!`;
-    describe(worldMessage, text, '✨');
+    describe(worldMessage, '');
+    if (requestId === 'barn') {
+      day.refresh();
+      showBarn(1300, previous);
+    }
+    byId('barn-title').textContent = text;
+    byId('barn-result').classList.add('confirmed');
     describe(byId('barn-result'), text, '✨');
     playSound(660);
     byId('close-request').focus();
@@ -671,6 +793,7 @@ export function attachCauldron(scene) {
   }
 
   function beginRepair(repaint) {
+    describe(byId('barn-result'), '');
     decision = {repaint, colour: null, business: null};
     if (siteById[requestId].kind === 'boat') {
       decision.colour = 0;
@@ -706,7 +829,6 @@ export function attachCauldron(scene) {
   byId('finish-repair').addEventListener('click', finishRepair);
 
   function closeMixing() {
-    cancelDrag();
     stopHearing();
     clearMix();
     round.close();
@@ -716,7 +838,20 @@ export function attachCauldron(scene) {
   }
   panel.querySelector('form').addEventListener('submit', closeMixing);
   panel.addEventListener('cancel', closeMixing);
-  request.addEventListener('close', () => { decision = null; stopHearing(); });
+  request.addEventListener('close', () => {
+    if (request.open) return;
+    decision = requestId = null;
+    clearBarn();
+    stopHearing();
+  });
+  request.addEventListener('keydown', e => {
+    if (e.key === 'Enter' && e.repeat) e.preventDefault();
+  });
+  invitation.addEventListener('click', () => {
+    if (!request.open || invitation.hidden) return;
+    request.close();
+    day.startPaper();
+  });
   action.addEventListener('click', () => activate(nearby));
   broom.addEventListener('click', () => {
     if (!round.broom) return;
@@ -750,6 +885,7 @@ export function attachCauldron(scene) {
   render();
   let day;
   const farms = attachFarmPanel(round, () => {
+    cancelDrag();
     // Another farm (or a fresh visit) starts its own guide: no request opened yet.
     seen.clear();
     day?.refresh();

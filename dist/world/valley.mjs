@@ -1,7 +1,7 @@
 import {valley as content} from './core.mjs';
 import {advanceDay} from './valley-core.mjs';
-import {paintCraft} from './craft-picture.mjs';
-import {hasArt, millCat, showPicture, sprite, stamp} from './paint.mjs';
+import {showHandwork} from './handwork.mjs';
+import {hasArt, millCat, sprite, stamp} from './paint.mjs';
 import {attachMill} from './mill.mjs';
 import {attachCounter} from './counter.mjs';
 import {attachSquare} from './square.mjs';
@@ -35,6 +35,8 @@ function lantern(g, colour, x, y, size) {
   g.lineStyle(1.5, ink).strokeRoundedRect(x - 12 * size, y - 14 * size, 24 * size, 28 * size, 8 * size);
   g.fillStyle(0xffe8a5, .92).fillEllipse(x, y, 12 * size, 23 * size);
   g.fillStyle(0xfffee0).fillEllipse(x, y + size, 6 * size, 16 * size);
+  g.lineStyle(1, ink, .52);
+  for (const dy of [-7, 0, 7]) g.lineBetween(x - 11 * size, y + dy * size, x + 11 * size, y + dy * size);
   for (const end of [-1, 1]) {
     g.fillStyle(ink).fillRoundedRect(x - 9 * size, y + (end * 14 - 2) * size, 18 * size, size * 4, 2);
   }
@@ -44,7 +46,10 @@ function pennant(g, colour, x, y, width) {
   const h = width * .64;
   g.fillStyle(tint(colour)).fillTriangle(x, y, x + width, y + h / 2, x, y + h);
   g.lineStyle(1.8, 0x573623).strokeTriangle(x, y, x + width, y + h / 2, x, y + h);
-  g.lineStyle(2, 0xffd869).lineBetween(x + 1, y + h - 1, x + width - 1, y + h / 2);
+  g.lineStyle(2, 0xffd869);
+  for (let i = 2; i < width - 3; i += 6) {
+    g.lineBetween(x + i, y + h - 2 - i * .32, x + i + 4, y + h - 3.28 - i * .32);
+  }
 }
 
 // The little ford always spans 44 world units. A span of two gives two
@@ -118,6 +123,23 @@ export function attachValley(scene, round, farms, library, audio) {
   const workbench = document.createElement('canvas');
   workbench.width = 1040;
   workbench.height = 480;
+  // A release can replace the canvas with another step under the finger.
+  // Only a new press on an actual button may generate a pointer click there.
+  let pressed;
+  panel.addEventListener('pointerdown', e => {
+    pressed = e.isPrimary && !e.defaultPrevented ? e.target.closest('button, summary') : null;
+  });
+  workbench.addEventListener('touchend', e => e.preventDefault(), {passive: false});
+  panel.addEventListener('click', e => {
+    if (e.detail && (!pressed || pressed !== e.target.closest('button, summary'))) {
+      e.preventDefault();
+      e.stopPropagation();
+    }
+    pressed = null;
+  }, true);
+  panel.addEventListener('keydown', e => {
+    if (e.repeat && e.key === 'Enter') e.preventDefault();
+  });
   let stopCraft, stopEvening;
   function stopScene() {
     square.stop();
@@ -146,7 +168,9 @@ export function attachValley(scene, round, farms, library, audio) {
     cat.setVisible(Boolean(round.bridge));
     carried.clear();
     document.body.classList.toggle('dusk', phase === 'dusk');
-    destination.textContent = phase === 'hang' ? 'Café' : phase === 'fly' ? 'Ferry' : '';
+    const cues = {paper: round.isMended('barn') ? 'Farm' : '', candle: 'Farm', hang: 'Café',
+      cloth: 'Mill', trim: 'Mill', fly: 'Ferry'};
+    destination.textContent = cues[phase ?? 'paper'] ?? '';
     if (phase === 'hang') {
       carried.lineStyle(1.5, 0x55372a).lineBetween(17, -32, 20, -24);
       lantern(carried, colour, 20, -16, .55);
@@ -259,7 +283,8 @@ export function attachValley(scene, round, farms, library, audio) {
     evening.hidden = !watching;
     if (watching) stopEvening = playEvening(evening, day);
     byId('where').textContent = folded ? '' : day.phase === 'dusk' ? 'Evening in Willowbank' : next.name;
-    byId('day-text').textContent = reaction || (visiting ? localStory(current, day) : instruction);
+    const placing = ready && content.placing[day.phase];
+    byId('day-text').textContent = reaction || (visiting ? localStory(current, day) : placing || instruction);
     craft.setAttribute('aria-hidden', 'true');
     craft.className = day.phase;
     craft.style.setProperty('--paper', content.colours[day.colour] ?? '#ffe1aa');
@@ -267,12 +292,14 @@ export function attachValley(scene, round, farms, library, audio) {
     // A freshly lit lantern and a greeting still belong to the place
     // where they happened, even when the next task has moved elsewhere.
     const illustrated = reaction ? {cafe: 'lit', ferry: 'raised'}[current.id] :
-      folded && !visiting ? day.phase : null;
+      (folded || ready) && !visiting ? day.phase : null;
     if (illustrated && illustrated !== 'dusk') {
       const colour = illustrated === 'lit' ? day.lantern : illustrated === 'raised' ? day.pennant : day.colour;
       craft.className = 'workbench';
       craft.append(workbench);
-      stopCraft = showPicture(scene, workbench, paintCraft, {phase: illustrated, color: content.colours[colour] ?? null}, 850);
+      stopCraft = showHandwork(scene, panel, workbench, {
+        phase: illustrated, color: content.colours[colour] ?? null, ready: ready && !reaction,
+      }, index => make(action ? undefined : Object.keys(content.colours)[index]));
     } else if (invitation) {
       craft.className = 'invitation';
       invite(current);
@@ -405,6 +432,9 @@ export function attachValley(scene, round, farms, library, audio) {
   map.addEventListener('click', () => {
     open(round.day?.phase === 'dusk' && here()?.id === 'farm' ? 'arrival' : 'map');
   });
+  function startPaper() {
+    if (scene.travelTo(places.get('farm'))) open('arrival');
+  }
   refresh();
-  return {nearby, refresh() { reset(); refresh(); }, get open() { return panel.open; }};
+  return {nearby, startPaper, refresh() { reset(); refresh(); }, get open() { return panel.open; }};
 }

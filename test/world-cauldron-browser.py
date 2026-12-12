@@ -1,4 +1,5 @@
 """Play one first cauldron round with browser input, including interrupted gestures."""
+import math
 import os
 from pathlib import Path
 import runpy
@@ -28,12 +29,23 @@ def centre(locator):
     return box['x'] + box['width'] / 2, box['y'] + box['height'] / 2
 
 
-def ingredient_drag(cdp, source, pot, cancel=False):
+def drag_to_pot(cdp, source, pot, cancel=False):
     x, y = centre(source)
     end_x, end_y = centre(pot)
     touch(cdp, 'touchStart', (0, x, y))
     touch(cdp, 'touchMove', (0, end_x, end_y))
     touch(cdp, 'touchCancel' if cancel else 'touchEnd')
+
+
+def sweep(cdp, picture, direction, end='touchEnd'):
+    box = picture.bounding_box()
+    scale = max(box['width'] / 720, box['height'] / 236)
+    x, y = centre(picture)
+    for i in range(12):  # A loose, incomplete circle on the rim.
+        angle = direction * i * math.pi / 6
+        point = (0, x + scale * 66 * math.cos(angle), y + scale * (24 * math.sin(angle) - 29))
+        touch(cdp, 'touchMove' if i else 'touchStart', point)
+    touch(cdp, end)
 
 
 def tap(page, label):
@@ -95,28 +107,49 @@ def play_round(browser, server, origin):
     expect(page.locator('#mix-jug .filled')).to_have_count(1)
     expect(page.locator('#poured-jug .filled')).to_have_count(0)
     assert pot_still(picture) == empty, 'selecting a jug fill changed the painted pot'
-    tap(page, 'Pour')
+    cdp = context.new_cdp_session(page)
+    jug = panel.locator('#mix-jug')
+    touch(cdp, 'touchStart', (0, *centre(jug)))
+    touch(cdp, 'touchMove', (0, *centre(picture)))
+    expect(panel.locator('#held-jug .filled')).to_have_count(1)
+    panel.locator('#stir').press('Enter')
+    expect(panel.locator('#poured-jug .filled')).to_have_count(0)
+    touch(cdp, 'touchCancel')
+    expect(panel.locator('#held-jug')).to_have_count(0)
+    expect(jug.locator('.filled')).to_have_count(1)
+    drag_to_pot(cdp, jug, picture)
+    expect(page.locator('#round-message')).to_contain_text('Water in the pot.')
     expect(page.locator('#mix-jug .filled')).to_have_count(0)
     expect(page.locator('#poured-jug .filled')).to_have_count(1)
     assert pot_still(picture) != empty, 'pouring left the painted pot empty'
     page.emulate_media(reduced_motion='no-preference')
     tap(page, 'Fill halfway')
-    tap(page, 'Pour')
+    panel.locator('#poured-jug').tap()
+    expect(jug.locator('.filled')).to_have_count(1)
+    jug.tap()
     expect(page.locator('#poured-jug .filled')).to_have_count(2)
     tap(page, 'Fill halfway')
     tap(page, 'Pour')
     expect(page.locator('#poured-jug .jug-picture')).to_have_count(2)
     expect(page.locator('#poured-jug .filled')).to_have_count(3)
-    cdp = context.new_cdp_session(page)
     acorn = panel.get_by_role('button', name='Add an acorn')
     in_pot = panel.locator('#remove-acorn [data-count]')
-    ingredient_drag(cdp, acorn, picture, cancel=True)
+    drag_to_pot(cdp, acorn, picture, cancel=True)
     expect(in_pot).to_have_text('0')
     expect(page.locator('#bag-acorn')).to_have_text('1')
-    ingredient_drag(cdp, acorn, picture)
+    drag_to_pot(cdp, acorn, picture)
     expect(in_pot).to_have_text('1')
     expect(page.locator('#bag-acorn')).to_have_text('0')
-    tap(page, 'Stir')
+    # Taps, straight strokes, wobbles and cancelled turns cannot spend a mix.
+    picture.tap()
+    x, y = centre(picture)
+    for dx in (4, 65):
+        touch(cdp, 'touchStart', (0, x - dx, y))
+        touch(cdp, 'touchMove', (0, x + dx, y))
+        touch(cdp, 'touchEnd')
+    sweep(cdp, picture, 1, 'touchCancel')
+    expect(in_pot).to_have_text('1')
+    sweep(cdp, picture, 1)
     expect(page.locator('#round-message')).to_contain_text('Too much water', timeout=1000)
     expect(page.locator('#poured-label')).to_have_text('You poured')
     expect(page.locator('#poured-jug .filled')).to_have_count(3)
@@ -126,9 +159,9 @@ def play_round(browser, server, origin):
 
     add_petal = panel.get_by_role('button', name='Add a moonpetal')
     pot = page.locator('#pot-drop')
-    ingredient_drag(cdp, add_petal, pot, cancel=True)
+    drag_to_pot(cdp, add_petal, pot, cancel=True)
     expect(page.locator('#bag-petal')).to_have_text('2')
-    ingredient_drag(cdp, add_petal, pot)
+    drag_to_pot(cdp, add_petal, pot)
     expect(page.locator('#bag-petal')).to_have_text('1')
     expect(page.locator('#poured-label')).to_have_text('In the pot')
     expect(page.locator('#poured-jug .filled')).to_have_count(0)
@@ -143,7 +176,8 @@ def play_round(browser, server, origin):
     expect(page.locator('#mix-jug .filled')).to_have_count(1)
     panel.get_by_role('button', name='Pour', exact=True).press('Enter')
     page.emulate_media(reduced_motion='reduce')
-    tap(page, 'Stir')
+    sweep(cdp, picture, -1)
+    cdp.detach()
     expect(page.locator('#round-message')).to_contain_text('A mending potion!', timeout=1000)
     bottle = pot_still(picture)
     tap(page, 'Choose Fire magic')
