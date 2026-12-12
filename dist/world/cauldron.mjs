@@ -208,7 +208,7 @@ export function attachCauldron(scene) {
   const mixControls = byId('mix-controls');
   const marks = byId('jug-marks');
   const stirButton = byId('stir');
-  byId('map-sound').append(byId('mute-world').querySelector('svg').cloneNode(true));
+  for (const id of ['map-sound', 'mill-sound']) byId(id).append(byId('mute-world').querySelector('svg').cloneNode(true));
   const muteButtons = document.querySelectorAll('[data-mute-world]');
   const hear = byId('hear-request');
   const hearHelp = byId('hear-help');
@@ -225,19 +225,20 @@ export function attachCauldron(scene) {
   let nearby, drag, sound, hearing, requestId, decision, markedJob;
   let muted = false;
 
-  function playSound(frequency) {
+  function playSound(frequency, end = frequency, duration = .13) {
     if (muted || !window.AudioContext) return;
     try {
       sound ??= new AudioContext();
       if (sound.state === 'suspended') void sound.resume().catch(() => {});
       const tone = sound.createOscillator(), volume = sound.createGain();
       const now = sound.currentTime;
-      tone.frequency.value = frequency;
+      tone.frequency.setValueAtTime(frequency, now);
+      if (end !== frequency) tone.frequency.exponentialRampToValueAtTime(end, now + duration);
       volume.gain.setValueAtTime(.04, now);
-      volume.gain.exponentialRampToValueAtTime(.001, now + .13);
+      volume.gain.exponentialRampToValueAtTime(.001, now + duration);
       tone.connect(volume).connect(sound.destination);
       tone.start(now);
-      tone.stop(now + .14);
+      tone.stop(now + duration + .01);
     } catch {
       // Pictures and status text provide feedback when audio is unavailable.
     }
@@ -303,6 +304,7 @@ export function attachCauldron(scene) {
   }
 
   function setNearby(hero) {
+    day?.nearby();
     let best = reach;
     nearby = null;
     for (const actor of actors) {
@@ -743,7 +745,7 @@ export function attachCauldron(scene) {
   });
 
   const library = attachLibraryDoor(farms, () => scene.stopWalking());
-  day = attachValley(scene, round, farms, library, playSound);
+  day = attachValley(scene, round, farms, library, {playSound, speak, stopHearing, localVoice});
 
   return {
     setNearby,
