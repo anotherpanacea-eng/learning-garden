@@ -11,7 +11,20 @@
 #counter-ask { display: flex; align-items: center; gap: 10px; flex: 1; padding-left: 4px; }
 #counter-title { font-size: clamp(1rem, 3.3vw, 1.65rem); }
 #counter-close { font: 700 1.6rem/1 system-ui, sans-serif; }
-#counter-away:empty { display: none; }
+#counter-away:empty, #counter-wait { display: none; }
+#counter-away:empty + #counter-wait:has(+ [hidden]) { display: block; width: min(60%, 260px); margin: 0 auto 10px; }
+#counter-wait svg { display: block; width: 100%; }
+#counter[data-mode=supper] #bramble-visit, #counter[data-mode=ribbons] #ember-visit { display: none; }
+#play-part {
+  display: flex; align-items: center; justify-content: center; gap: 4px;
+  padding: 3px 8px; background: #fff8de; color: #225c52;
+}
+#play-part::before { content: ''; width: 14px; height: 17px; clip-path: polygon(0 0,100% 50%,0 100%); background: currentColor; }
+#play-part .silk { width: 23px; height: 30px; }
+#play-part .silk.playing { outline: 3px solid #21584c; box-shadow: inset 0 0 0 3px #fff5a1; }
+@media (prefers-reduced-motion: no-preference) {
+  #play-part .playing { transform: translateY(-3px) rotate(-6deg); }
+}
 #order-sample { display: flex; gap: 3px; align-items: center; }
 #order-sample:not(:empty) {
   padding: 4px 10px; background: #fff8de; border: 2px dashed #af7c45; border-radius: 12px;
@@ -35,7 +48,12 @@
   box-shadow: inset 0 0 0 4px #653548;
 }
 #counter[data-mode=supper] #counter-spots { position: absolute; inset: 53% 0 0; }
+#counter[data-mode=supper] #counter-spots button[aria-pressed=true] {
+  box-shadow: inset 0 0 28px 4px #fff17a88;
+  outline: dashed 3px #fff2ad; outline-offset: -4px;
+}
 #counter[data-mode=supper] #counter-spots button {
+  touch-action: none; user-select: none; -webkit-user-select: none;
   font: bold 1rem/1 system-ui, sans-serif; color: #fff9da;
   place-items: start end; padding: 4px 11% 0 0;
 }
@@ -79,7 +97,6 @@
 .silk.bare::after { content: '?'; font: bold 1.1rem Georgia, serif; color: #6f503b; }
 #counter-spots .silk { width: clamp(26px, 5vw, 42px); height: 76%; }
 #counter-spots .silk.gold::after { font-size: clamp(18px, 4vw, 31px); }
-#order-sample .silk { width: 23px; height: 30px; }
 #counter-tools {
   display: flex; justify-content: center; gap: 12px;
   background: linear-gradient(#8a4a29 2px,#ae6f3f 6px,#864d2c);
@@ -101,6 +118,14 @@
   filter: drop-shadow(0 4px 3px #3a23115c);
 }
 #counter-tools svg { width: 32px; height: 32px; }
+#counter-tools [data-tool=share] svg { width: 45px; }
+@media (max-width: 540px) {
+  #counter[data-mode=supper] #counter-tools { padding-inline: 3px; gap: 5px; }
+  #counter[data-mode=supper] #counter-tools button { min-width: 44px; padding-inline: 4px; }
+  #counter-tools svg { width: 28px; }
+  #counter-ask { flex-wrap: wrap; gap: 4px; }
+  #play-part { gap: 3px; padding-inline: 5px; }
+}
 #counter-reply {
   min-height: 1.5em; margin: 7px 0; text-align: center; color: #613620;
   font-size: 1.06rem; font-weight: 650; line-height: 1.35;

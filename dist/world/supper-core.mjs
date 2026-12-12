@@ -6,6 +6,15 @@ export function scoop(plates, index, amount) {
   return plates.map((n, i) => i === index ? count : n);
 }
 
+// A failed pass leaves both dishes alone, including when the second is full.
+export function move(plates, from, to) {
+  if (from === to) return plates;
+  const lifted = scoop(plates, from, -1);
+  if (lifted === plates) return plates;
+  const placed = scoop(lifted, to, 1);
+  return placed === lifted ? plates : placed;
+}
+
 export function serve(plates, bites) {
   const total = plates.reduce((sum, n) => sum + n, 0);
   if (total === 0) return 'empty';

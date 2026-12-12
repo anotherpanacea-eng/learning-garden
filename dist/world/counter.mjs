@@ -1,70 +1,17 @@
-import {scoop, serve} from './supper-core.mjs';
+import {valley} from './core.mjs';
+import {scoop, move, serve} from './supper-core.mjs';
 import {colours, repeatPart, firstTangle} from './ribbon-core.mjs';
 
 const byId = id => document.getElementById(id);
 const pitches = {red: 392, blue: 523.25, gold: 659.25};
 const puff = '<svg aria-hidden="true" viewBox="-36 -32 72 64" stroke="#69382b"><path fill="#ffb641" stroke-width="4" d="M-31 0C-31 -31 31 -31 31 0C31 31 -31 31 -31 0Z"/><path fill="#fff8dc" stroke-width="3" d="M-28 -3Q-34 -17 -15 -19C-12 -34 12 -34 15 -19Q33 -18 28 -3Q21 5 10 0Q0 9 -10 0Q-21 5 -28 -3Z"/></svg>';
+const passing = '<svg aria-hidden="true" viewBox="0 0 56 38" stroke="#653428" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"><path d="M2 28H24Q15 42 2 28ZM32 28H54Q44 42 32 28Z" fill="#63beba"/><circle cx="13" cy="21" r="7" fill="#ffbc59"/><path d="M6 20Q6 14 10 15Q13 9 16 15Q19 13 20 19Q17 24 6 20Z" fill="#fff7d7"/><path d="M20 9Q36 -3 43 19L46 11M43 19L34 16" fill="none" stroke-width="3.6"/></svg>';
 const bell = '<svg aria-hidden="true" viewBox="0 0 32 32" stroke="#54351e" stroke-width="1.6" stroke-linejoin="round"><circle cx="16" cy="5" r="3" fill="#ffcd52"/><circle cx="16" cy="25" r="4" fill="#fff0a2"/><path d="M4 24C11 19 3 6 16 6S21 19 28 24Z" fill="#ffca52"/><path d="M11 16Q11 10 16 9" fill="none" stroke="#fffaca"/><path d="M5 22H27L29 25H3Z" fill="#ffad36"/></svg>';
 const ribbon = colour => '<i aria-hidden="true" class="silk ' + (colour || 'bare') + '"></i>';
 const notes = part => part.map(c => c || 'empty').join(', ');
 const group = line => line.join(' + ') + ' = ' + line.reduce((sum, n) => sum + n, 0);
 const onePuff = n => n + (n === 1 ? ' puff' : ' puffs');
 const dishes = n => n + (n === 1 ? ' plate' : ' plates');
-
-// Click selects the tool. A drag makes one change on release over a target.
-// A lost grip leaves the dishes and ribbons exactly where they were.
-function useTools(tray, targets, select, apply) {
-  let drag;
-  const targetAt = e => document.elementFromPoint(e.clientX, e.clientY)?.closest('#counter-spots button');
-  function release() {
-    if (!drag) return;
-    const {source, id, ghost} = drag;
-    drag = undefined;
-    ghost?.remove();
-    if (source.hasPointerCapture(id)) source.releasePointerCapture(id);
-    for (const target of targets.children) target.classList.remove('landing');
-  }
-  tray.addEventListener('pointerdown', e => {
-    const source = e.target.closest('button');
-    if (drag || !source || !e.isPrimary || e.button !== 0) return;
-    source.setPointerCapture(e.pointerId);
-    drag = {source, id: e.pointerId, x: e.clientX, y: e.clientY};
-  });
-  tray.addEventListener('pointermove', e => {
-    if (drag?.id !== e.pointerId) return;
-    if (!drag.ghost) {
-      if (Math.hypot(e.clientX - drag.x, e.clientY - drag.y) < 7) return;
-      const ghost = document.createElement('span');
-      ghost.className = 'counter-ghost';
-      ghost.setAttribute('aria-hidden', 'true');
-      ghost.innerHTML = drag.source.innerHTML;
-      tray.append(ghost);
-      drag.ghost = ghost;
-    }
-    drag.ghost.style.left = e.clientX + 'px';
-    drag.ghost.style.top = e.clientY + 'px';
-    const under = targetAt(e);
-    for (const target of targets.children) target.classList.toggle('landing', target === under);
-  });
-  tray.addEventListener('pointerup', e => {
-    if (drag?.id !== e.pointerId) return;
-    const {source, ghost} = drag;
-    const target = targetAt(e);
-    const tap = !ghost && Math.hypot(e.clientX - drag.x, e.clientY - drag.y) < 7;
-    release();
-    if (tap || target) select(source.dataset.tool);
-    if (target && !tap) apply(target);
-  });
-  for (const type of ['lostpointercapture', 'pointercancel']) {
-    tray.addEventListener(type, e => { if (drag?.id === e.pointerId) release(); });
-  }
-  tray.addEventListener('click', e => {
-    const item = e.target.closest('button');
-    if (e.detail === 0 && item) select(item.dataset.tool);
-  });
-  window.addEventListener('blur', release);
-  return release;
-}
 
 export function attachCounter(round, farms, refresh, audio) {
   const dialog = byId('counter'), view = byId('counter-play'), title = byId('counter-title');
@@ -73,7 +20,8 @@ export function attachCounter(round, farms, refresh, audio) {
   const help = byId('counter-help'), next = byId('counter-next'), go = byId('counter-go');
   const tune = byId('counter-tune'), memory = byId('counter-memory');
   let visit = 0, stage, pack, kitchen, index, draft, tool, composing, example, timer;
-  const release = useTools(tray, targets, choose, place);
+  const model = byId('play-part');
+  let sourcePlate, phrase;
   const last = () => kitchen ? round.supper : round.ribbons;
   const order = () => kitchen ? pack.orders[index] : pack.cases[index];
   const teaching = () => example === 'help';
@@ -82,7 +30,12 @@ export function attachCounter(round, farms, refresh, audio) {
     hear.hidden = !audio.localVoice();
   }
   function quiet() {
-    clearTimeout(timer);
+    if (timer) {
+      clearTimeout(timer);
+      timer = null;
+      audio.stopNotes();
+    }
+    for (const ribbon of model.children) ribbon.classList.remove('playing');
     audio.stopHearing();
     for (const button of targets.children) button.classList.remove('playing');
   }
@@ -122,7 +75,8 @@ export function attachCounter(round, farms, refresh, audio) {
     tray.replaceChildren();
     if (example) return;
     tray.setAttribute('aria-label', kitchen ? 'Choose a scoop, then a plate' : 'Choose a ribbon, then a bar');
-    const tools = kitchen ? [['1', 'Scoop one', puff], ['2', 'Scoop two', puff + puff], ['-1', 'Take one back', '−']]
+    const tools = kitchen ? [['1', 'Scoop one', puff], ['2', 'Scoop two', puff + puff], ['-1', 'Take one back', '−'],
+      ['share', 'Share a puff', passing]]
       : colours.map(c => [c, c + ' ribbon', ribbon(c)]);
     for (const [value, name, icon] of tools) {
       const b = document.createElement('button');
@@ -137,9 +91,13 @@ export function attachCounter(round, farms, refresh, audio) {
   function choose(value) {
     if (!stage || example) return;
     quiet();
+    clearSource();
+    if (value === 'share') text('Pick a plate to share from. ' + group(draft));
+    else if (tool === 'share') text(group(draft));
     tool = value;
     for (const b of tray.children) b.setAttribute('aria-pressed', String(tool === b.dataset.tool));
-    audio.playSound(kitchen ? value === '-1' ? 300 : 460 + 70 * Number(value) : pitches[value]);
+    if (!kitchen) pluck(value);
+    else audio.playSound({share: 460, '-1': 300, 1: 530, 2: 600}[value]);
   }
   function ribbonFrame(index, result, colour) {
     const bar = index == null ? null : targets.children[index];
@@ -172,6 +130,7 @@ export function attachCounter(round, farms, refresh, audio) {
   function render() {
     quiet();
     release();
+    clearSource();
     showMemory();
     drawTools();
     text();
@@ -180,9 +139,10 @@ export function attachCounter(round, farms, refresh, audio) {
     tune.textContent = composing ? 'Puzzle' : 'My tune';
     help.setAttribute('aria-expanded', String(teaching()));
     help.textContent = example ? 'Back' : 'Help';
-    dialog.dataset.mode = kitchen ? 'supper' : 'ribbons';
     hear.setAttribute('aria-label', kitchen ? 'Hear the order' : 'Hear the pattern');
     sample.replaceChildren();
+    model.hidden = kitchen;
+    sample.hidden = !kitchen;
     if (kitchen) {
       const {bites, guests} = teaching() ? {guests: 2, bites: 1} : replay() ? last() : order();
       const plates = teaching() ? [2, 0] : replay() ? Array(guests).fill(bites) : draft;
@@ -201,16 +161,140 @@ export function attachCounter(round, farms, refresh, audio) {
       const row = example ? repeatPart(puzzle) : draft;
       const part = !example && composing ? row.slice(0, 3) : puzzle.part;
       title.textContent = teaching() ? 'Find the part' : replay() ? 'On the gate' : composing ? 'Make a tune' : pack.ask;
-      sample.innerHTML = part.map(ribbon).join('');
-      sample.setAttribute('aria-label', 'Repeat ' + notes(part));
+      setSample(part);
       targets.setAttribute('aria-label', 'Gate ribbons, left to right');
       go.textContent = teaching() ? 'Swap' : 'Play';
       showRow(row);
       ribbonFrame(null, null, null);
       if (teaching()) text(pack.lesson[0]);
-      if (!example) text(composing ? 'Pick three ribbons.' : 'Choose, then tie.');
+      if (!example) text(composing ? 'Pick three ribbons.' : 'Choose. Tie.');
       if (replay()) play(row, 'song');
     }
+  }
+
+  // A tap uses the selected tool. Dragging from a dish always moves
+  // just one puff. All edits happen on release, never on pointermove.
+  let drag;
+  function targetAt(e) {
+    return document.elementFromPoint(e.clientX, e.clientY)?.closest('#counter-spots button');
+  }
+  function release() {
+    if (!drag) return;
+    const {source, id, ghost} = drag;
+    drag = undefined;
+    ghost?.remove();
+    if (source.hasPointerCapture(id)) source.releasePointerCapture(id);
+    for (const target of targets.children) target.classList.remove('landing');
+  }
+  function interrupt() {
+    if (!stage) return;
+    release();
+    clearSource();
+    quiet();
+  }
+  for (const type of ['click', 'keydown', 'pointerdown']) {
+    dialog.addEventListener(type, e => {
+      if (!drag || e.key === 'Escape' || e.key === 'Tab') return;
+      if (e.target.closest('#counter-play, #play-part')) {
+        e.preventDefault();
+        e.stopPropagation();
+      }
+    }, true);
+  }
+  dialog.addEventListener('pointerdown', e => {
+    const source = e.target.closest('#counter-tools button, #counter-spots button');
+    if (!stage || example || !source || e.button !== 0) return;
+    const dish = targets.contains(source);
+    if (dish && !kitchen) return;
+    source.setPointerCapture(e.pointerId);
+    drag = {source, dish, id: e.pointerId, x: e.clientX, y: e.clientY};
+  });
+  function carry(e) {
+    if (drag?.id !== e.pointerId) return;
+    if (!drag.moved) {
+      if (Math.hypot(e.clientX - drag.x, e.clientY - drag.y) < 7) return;
+      drag.moved = true;
+      clearSource();
+      if (drag.dish && !draft[drag.source.dataset.index]) return;
+      const ghost = document.createElement('span');
+      ghost.className = 'counter-ghost';
+      ghost.setAttribute('aria-hidden', 'true');
+      ghost.innerHTML = drag.dish ? puff : drag.source.innerHTML;
+      tray.append(ghost);
+      drag.ghost = ghost;
+    }
+    if (!drag.ghost) return;
+    drag.ghost.style.left = e.clientX + 'px';
+    drag.ghost.style.top = e.clientY + 'px';
+    const under = targetAt(e);
+    for (const target of targets.children) target.classList.toggle('landing', target === under);
+  }
+  dialog.addEventListener('pointermove', carry);
+  dialog.addEventListener('pointerup', e => {
+    if (drag?.id !== e.pointerId) return;
+    carry(e);
+    const {source, dish, moved} = drag;
+    const target = targetAt(e);
+    release();
+    if (dish) {
+      if (!moved) place(source);
+      else if (target && source !== target) pass(Number(source.dataset.index), Number(target.dataset.index));
+    } else if (!moved || target) {
+      choose(source.dataset.tool);
+      if (target && moved) place(target);
+    }
+  });
+  for (const type of ['lostpointercapture', 'pointercancel']) {
+    dialog.addEventListener(type, e => { if (drag?.id === e.pointerId) interrupt(); });
+  }
+  tray.addEventListener('click', e => {
+    const item = e.target.closest('button');
+    if (!e.detail && item) choose(item.dataset.tool);
+  });
+  window.addEventListener('blur', interrupt);
+  window.addEventListener('resize', () => {
+    if (drag || sourcePlate != null) interrupt();
+  });
+  document.addEventListener('visibilitychange', () => { if (document.hidden) interrupt(); });
+
+  function clearSource() {
+    if (sourcePlate == null) return;
+    targets.children[sourcePlate]?.removeAttribute('aria-pressed');
+    sourcePlate = null;
+    text(group(draft));
+  }
+
+  function pass(from, to) {
+    const plates = move(draft, from, to);
+    clearSource();
+    quiet();
+    if (from === to) {
+      audio.playSound(410, 300);
+      return;
+    }
+    if (plates === draft) {
+      text((draft[from] ? 'No room there.' : 'That plate is empty.') + ' ' + group(draft));
+      audio.playSound(290, 180);
+      return;
+    }
+    draft = plates;
+    showRow(plates);
+    stage.show({plates, bites: order().bites, focus: to, from, result: null});
+    text(group(plates));
+    audio.playSound(340, 690, .23);
+  }
+
+  function share(i) {
+    if (sourcePlate != null) return pass(sourcePlate, i);
+    if (!draft[i]) {
+      text('That plate is empty. ' + group(draft));
+      audio.playSound(290, 180);
+      return;
+    }
+    sourcePlate = i;
+    targets.children[i].setAttribute('aria-pressed', 'true');
+    text('From plate ' + (i + 1) + '. To which plate? ' + group(draft));
+    audio.playSound(410);
   }
 
   function place(target) {
@@ -218,6 +302,7 @@ export function attachCounter(round, farms, refresh, audio) {
     quiet();
     const i = Number(target.dataset.index);
     if (kitchen) {
+      if (tool === 'share') return share(i);
       const plates = scoop(draft, i, Number(tool));
       if (plates === draft) {
         text(tool === '-1' ? 'That plate is empty.' : pack.full);
@@ -234,15 +319,40 @@ export function attachCounter(round, farms, refresh, audio) {
       if (composing) {
         draft[(i + 3) % 6] = tool;
         const part = draft.slice(0, 3);
-        sample.innerHTML = part.map(ribbon).join('');
-        sample.setAttribute('aria-label', 'Repeat ' + notes(part));
+        setSample(part);
       }
       showRow(draft);
       text('Bar ' + (i + 1) + ' · ' + tool);
       ribbonFrame(i, null, tool);
-      audio.playSound(pitches[tool]);
+      pluck(tool);
     }
   }
+
+  function pluck(colour) {
+    const pitch = pitches[colour];
+    audio.playSound(pitch, pitch, .29, 'pluck');
+  }
+  function setSample(part) {
+    phrase = [...part];
+    model.innerHTML = part.map(ribbon).join('');
+    model.setAttribute('aria-label', 'Play sample, ' + notes(part));
+  }
+  model.addEventListener('click', () => {
+    if (!stage || kitchen) return;
+    quiet();
+    // These are the example ribbons above the row. The player's ties
+    // and the mark left by the magpie stay exactly where they are.
+    function beat(i) {
+      const colour = phrase[i], b = model.children[i];
+      if (i) model.children[i - 1].classList.remove('playing');
+      b.classList.add('playing');
+      if (colour) pluck(colour);
+      stage.show({at: .6 + .24 * (i % 2), result: null, colour});
+      if (i + 1 < phrase.length) timer = setTimeout(() => beat(i + 1), 330);
+      else timer = setTimeout(() => b.classList.remove('playing'), 330);
+    }
+    beat(0);
+  });
 
   // The drawn bird and the highlights keep time together. A change of
   // draft (including back from help) cancels the rest of the phrase.
@@ -257,7 +367,7 @@ export function attachCounter(round, farms, refresh, audio) {
       const end = i === lastIndex;
       b.classList.add(end && wrong >= 0 ? 'tangled' : 'playing');
       ribbonFrame(i, end ? result : null, colour);
-      if (colour) audio.playSound(pitches[colour], pitches[colour], .24);
+      if (colour) pluck(colour);
       else audio.playSound(245, 95);
       if (!end) timer = setTimeout(() => note(i + 1), 260);
       else timer = setTimeout(() => b.classList.remove('playing'), 320);
@@ -293,7 +403,7 @@ export function attachCounter(round, farms, refresh, audio) {
     if (kitchen) {
       const plates = moved ? [1, 1] : [2, 0];
       showRow(plates);
-      stage.show({plates, bites: 1, focus: moved ? 1 : 0, result: null});
+      stage.show({plates, bites: 1, focus: moved ? 1 : 0, from: moved ? 0 : 1, result: null});
       audio.playSound(moved ? 620 : 390);
     } else {
       const line = moved ? ['blue', 'gold', 'gold', 'blue'] : ['blue', 'gold', 'blue', 'gold'];
@@ -303,12 +413,13 @@ export function attachCounter(round, farms, refresh, audio) {
   }
   targets.addEventListener('click', e => {
     const b = e.target.closest('button');
-    if (b) place(b);
+    if (b && (!kitchen || !e.detail)) place(b);
   });
   go.addEventListener('click', () => {
     if (!stage) return;
     quiet();
     release();
+    clearSource();
     if (teaching()) swap();
     else if (replay()) {
       if (kitchen) leaveExample();
@@ -344,12 +455,11 @@ export function attachCounter(round, farms, refresh, audio) {
   });
   hear.addEventListener('click', () => {
     const state = Array.from(targets.children, b => b.getAttribute('aria-label')).join('. ');
-    audio.speak([title.textContent, sample.getAttribute('aria-label'), state, reply.textContent].join('. '));
+    audio.speak([title.textContent, kitchen ? sample.getAttribute('aria-label') : notes(phrase), state, reply.textContent].join('. '));
   });
 
   function clear() {
-    quiet();
-    release();
+    interrupt();
     audio.stopNotes();
     stage?.destroy();
     stage = null;
@@ -376,6 +486,8 @@ export function attachCounter(round, farms, refresh, audio) {
     away.textContent = '';
     sample.replaceChildren();
     sample.removeAttribute('aria-label');
+    model.hidden = true;
+    dialog.dataset.mode = kitchen ? 'supper' : 'ribbons';
     title.textContent = kitchen ? 'Willowbank café' : 'Bramble’s gate';
     byId('counter-close').setAttribute('aria-label', kitchen ? 'Back to Willowbank' : 'Back to Bramble’s gate');
     hear.hidden = true;
@@ -390,7 +502,7 @@ export function attachCounter(round, farms, refresh, audio) {
       if (!dialog.open || request !== visit) return;
       const canvas = document.createElement('canvas');
       picture.append(canvas);
-      stage = kitchen ? module.createSupperScene(canvas) : module.createRibbonScene(canvas);
+      stage = kitchen ? module.createSupperScene(canvas, valley.colours[round.day?.lantern]) : module.createRibbonScene(canvas);
       pack = data;
       index = 0;
       composing = false;

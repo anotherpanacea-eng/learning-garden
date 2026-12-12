@@ -139,8 +139,9 @@ export function attachValley(scene, round, farms, library, audio) {
 
   function refresh() {
     const {lantern: light, pennant: flag, phase, colour} = round.day ?? {};
-    if (panel.open && here()?.id === 'mill') {
-      const line = localStory(here(), round.day ?? {phase: 'paper'});
+    const stop = panel.open && here();
+    if (stop && invitations[stop.id]) {
+      const line = localStory(stop, round.day ?? {phase: 'paper'});
       byId('stop-story').textContent = line;
       if (craft.classList.contains('invitation')) byId('day-text').textContent = line;
     }
@@ -207,9 +208,20 @@ export function attachValley(scene, round, farms, library, audio) {
     if (stop.id === 'mill' && !['cloth', 'trim'].includes(day.phase)) {
       return round.bridge ? 'The cat is back with another load!' : 'Can you get the miller’s cart across?';
     }
+    if (stop.id === 'cafe') {
+      return round.supper ? 'Ember kept your table. Who’s hungry now?' : 'Help Ember share the cloud puffs.';
+    }
+    if (stop.id === 'ribbon') {
+      return round.ribbons ? 'The magpie remembers your tune!' : 'Can you fix the magpie’s tune?';
+    }
     return stop.story;
   }
 
+  const invitations = {
+    mill: [toMill, 'mill-wait'],
+    cafe: [toCounter, 'ember-visit'],
+    ribbon: [toCounter, 'bramble-visit'],
+  };
   function draw(view, reaction = '') {
     byId('header-buttons').querySelector('details').open = false;
     stopScene();
@@ -221,7 +233,7 @@ export function attachValley(scene, round, farms, library, audio) {
     const folded = view !== 'map' && !watching;
     const carrying = day.phase === 'hang' || day.phase === 'fly';
     const visiting = folded && !ready && !reaction && view !== 'made';
-    const invitation = visiting && current.id === 'mill';
+    const invitation = visiting && invitations[current.id];
     panel.classList.toggle('detour', visiting && carrying);
     panel.dataset.view = watching ? 'evening' : folded ? 'caption' : 'map';
     byId('valley-title').textContent = watching ? 'The last boat' : folded ? current.name : 'Willowbank Valley';
@@ -244,12 +256,13 @@ export function attachValley(scene, round, farms, library, audio) {
       stopCraft = showPicture(scene, workbench, paintCraft, {phase: illustrated, color: content.colours[colour] ?? null}, 850);
     } else if (invitation) {
       craft.className = 'invitation';
-      craft.append(byId('mill-wait').firstElementChild.cloneNode(true));
+      craft.append(byId(invitation[1]).firstElementChild.cloneNode(true));
     } else if (reaction || visiting) {
       const key = reaction ? {cafe: 'fox', ferry: 'dot', farm: 'farmhouse'}[current.id] : pins[current.id][0];
       craft.append(stamp(scene, key, current.icon));
       craft.className = 'portrait';
     }
+    for (const play of actions.querySelectorAll('.local-toy')) visit.before(play);
     actions.replaceChildren();
 
     function button(label, run, colour) {
@@ -274,8 +287,7 @@ export function attachValley(scene, round, farms, library, audio) {
       };
       draw('made', replies[day.phase]);
     }
-    if (invitation) actions.append(toMill);
-    else visit.before(toMill);
+    if (invitation) actions.append(invitation[0]);
     if ((visiting && !carrying) || (reaction && day.phase === 'paper')) {
       if (!invitation) button('Keep walking', () => panel.close());
     } else if (!ready) button('Go to ' + next.name, () => travel(next));

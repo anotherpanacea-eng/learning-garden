@@ -230,7 +230,8 @@ export function attachCauldron(scene) {
     voices.clear();
   }
 
-  function playSound(frequency, end = frequency, duration = .13) {
+  let plucked;
+  function playSound(frequency, end = frequency, duration = .13, instrument) {
     if (muted || !window.AudioContext) return;
     try {
       sound ??= new AudioContext();
@@ -239,7 +240,13 @@ export function attachCauldron(scene) {
       const now = sound.currentTime;
       tone.frequency.setValueAtTime(frequency, now);
       if (end !== frequency) tone.frequency.exponentialRampToValueAtTime(end, now + duration);
-      volume.gain.setValueAtTime(.04, now);
+      if (instrument === 'pluck') {
+        // A short attack and three quiet harmonics for the ribbon gate.
+        plucked ??= sound.createPeriodicWave(new Float32Array(5), new Float32Array([0, 1, .35, .14, .06]));
+        tone.setPeriodicWave(plucked);
+        volume.gain.setValueAtTime(.0001, now);
+        volume.gain.linearRampToValueAtTime(.052, now + .006);
+      } else volume.gain.setValueAtTime(.04, now);
       volume.gain.exponentialRampToValueAtTime(.001, now + duration);
       tone.connect(volume).connect(sound.destination);
       tone.onended = () => voices.delete(tone);
