@@ -393,7 +393,8 @@ button[aria-pressed='true'] { background: #c1d9e6; }
 }
 #valley[data-view=caption]::backdrop { background: transparent; }
 #valley[data-view=caption] #day-placements { display: none; }
-body:has(#valley[open][data-view=caption]) :is(#guide,footer) { visibility: hidden; }
+body:has(#valley[open][data-view=caption]) :is(#guide,footer),
+body:has(#barn-request[open], #valley[open][data-view=evening]) #guide { visibility: hidden; }
 #valley[data-view=evening] { color: #ffebcb; background: #332b47; }
 #valley[data-view=evening] #visit-room { color: #ffe0ad; }
 #valley[data-view=evening] #day-placements { color: #ffebcb; }
