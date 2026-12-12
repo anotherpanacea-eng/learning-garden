@@ -1,6 +1,6 @@
 /* Generated for dist/world by scripts/build-world-offline.mjs. */
 const generation = {
-  "fingerprint": "329bc037d0a747c695ade2fb8018e1b05aa6a7bce2e5727153bb2de4a0c32311",
+  "fingerprint": "3aa6dc2431a71c6c9ea08cc93bab89b184503c36073625a4a420d4ee5b387327",
   "assets": [
     [
       "art/willowbank.json",
@@ -48,7 +48,7 @@ const generation = {
     ],
     [
       "content/valley.json",
-      "8d3b3373f513b77c510743a6d7acd5454545530e88cd04f637c7da0565b336b6"
+      "caadd61420f58678c7fb855f30674936cce966dd04fd9915f533a381705ffde5"
     ],
     [
       "core.mjs",
@@ -220,7 +220,7 @@ const generation = {
     ],
     [
       "valley.mjs",
-      "e5f6075644ae20c76971c5f0093a72aaf13b44b0a2b24bc1cfcdb290384f6f49"
+      "b43f1c7a2125654b68649eb58526ae5a89ff74f549865367810e3906bf6e3162"
     ],
     [
       "vendor/phaser.esm.min.js",

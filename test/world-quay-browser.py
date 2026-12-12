@@ -261,6 +261,10 @@ def morning(page, original, rescued):
         arrive(page)
         name = 'pinwheel' if picture == 'Bee' else 'paper star'
         bell = 1176 if picture == 'Bee' else 784
+        caption = page.locator('#day-text')
+        expect(caption).to_be_visible()
+        expect(caption).to_contain_text(f'Your {name} {address.lower()}.')
+        expect(caption).to_contain_text('postcard for Léon')
         replay = f'Ring the bell. Your {name} {address.lower()}.'
         normal = page.viewport_size
         page.set_viewport_size({'width': 568, 'height': 320})

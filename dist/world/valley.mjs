@@ -287,7 +287,7 @@ export function attachValley(scene, round, farms, library, audio) {
       return round.mail?.carried ? 'Nuria can print another letter.' : 'Help Nuria mail her storm sketch.';
     }
     if (stop.id === 'saules' && round.quay) {
-      return windowStory(round.quay);
+      return windowStory(round.quay) + ' ' + stop.story;
     }
     return stop.story;
   }

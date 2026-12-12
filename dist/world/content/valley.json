@@ -134,7 +134,7 @@
       "icon": "🌳",
       "x": 168,
       "y": 840,
-      "story": "Pip has a postcard for Léon. His bell boat is here!",
+      "story": "Pip has a postcard for Léon.",
       "route": "#library/copy",
       "room": "Pip’s Copy"
     },
