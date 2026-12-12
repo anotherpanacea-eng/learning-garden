@@ -73,12 +73,12 @@ The [spec 610 sketch](specs/610-world-on-an-engine.md) landed through [PR538](ht
 
 #### Engine world owner decisions
 
-1. Build around the world as the Phase 2 survivor. Keep the ordinary-home-play gate after parity and the later toy gates.
+1. Build around the world as the Phase 2 survivor. Build a playable candidate before asking the household to play; the old play gate does not block new world content. See the [ten-hour build plan](plans/2026-12-12-world-build.md).
 2. Use one valley. Bring Mending Hollow into Willowbank with the established cast.
 3. Tie dragon night to the storm and make the dragons’ roost part of the Act IV plans.
 4. Use Phaser 4 and Tiled.
 5. Build the engine at `dist/world/` on the candidate branch. Publish the replacement when it reaches parity and can safely recover prototype progress.
-6. At the site cutover, Home opens the world. Wait for the home-play gate and a working library door to the current front door and benches. Existing activity links and saves still work.
+6. At the site cutover, Home opens the world. Verify parity, offline and save recovery, and a working library door to the current front door and benches. Existing activity links and saves still work.
 7. Each explorer keeps a separate single-player farm. Trading between explorers happens away from the game (LG-85 declined).
 8. Choose the hero’s name at home and store it locally on that device.
 
@@ -86,7 +86,7 @@ The [spec 610 sketch](specs/610-world-on-an-engine.md) landed through [PR538](ht
 
 The foundation and walking specs landed in [PR538](https://github.com/anotherpanacea-eng/learning-garden/pull/538) and [PR541](https://github.com/anotherpanacea-eng/learning-garden/pull/541). The candidate stack now has independently cleared builds for [walking](https://github.com/anotherpanacea-eng/learning-garden/pull/544#issuecomment-7610688497), [the barn round](https://github.com/anotherpanacea-eng/learning-garden/pull/546#issuecomment-7610984110), [local farms and recovery](https://github.com/anotherpanacea-eng/learning-garden/pull/547#issuecomment-7611589879), and [offline updates](https://github.com/anotherpanacea-eng/learning-garden/pull/550). The PRs own the test and review evidence.
 
-[Parity spec 615](specs/615-world-prototype-parity.md) covers the five repairs and open travel. The first [parity draft](https://github.com/anotherpanacea-eng/learning-garden/pull/552) adds the woods, square and ferry before any repair. The remaining repairs, school choices, broom and egg follow. [Library spec 616](specs/616-world-library-door.md) is ready for the separate doorway build after parity. Keep the candidate stack off the live route until parity and save recovery pass. The owner-run home-play gate and working Library doorway precede any Home switch.
+[Parity spec 615](specs/615-world-prototype-parity.md) covers the five repairs and open travel. The first [parity draft](https://github.com/anotherpanacea-eng/learning-garden/pull/552) adds the woods, square and ferry before any repair. The remaining repairs, school choices, broom and egg follow. [Library spec 616](specs/616-world-library-door.md) is ready for the separate doorway build after parity. Keep the candidate stack off the live route until parity and save recovery pass. This was the initial cutover plan. The production update below records what actually happened.
 
 #### Engine world in production
 
