@@ -30,7 +30,12 @@ const covers = {
 export function attachFirstPage(scene, round, farms, refresh, audio, serve) {
   const dialog = byId('keeper'), tag = byId('story-tag'), link = byId('story-map');
   const hear = el('hear'), actions = el('buttons'), amounts = el('readings');
-  let pack, stop, current, orchard, trace, narration, visit = 0;
+  const voiceStatus = document.createElement('p');
+  voiceStatus.id = 'voice-keeper-status';
+  voiceStatus.setAttribute('role', 'status');
+  voiceStatus.setAttribute('aria-live', 'polite');
+  el('wait').before(voiceStatus);
+  let pack, stop, current, orchard, trace, narration, cues, visit = 0;
 
   function reminder() {
     const cover = round.story?.page ? 'map' : round.story?.parcel ? 'drying' : 'parcel';
@@ -62,7 +67,9 @@ export function attachFirstPage(scene, round, farms, refresh, audio, serve) {
     const lines = pack.map.readings[code].paragraphs;
     for (const b of amounts.children) b.setAttribute('aria-pressed', String(b.dataset.code === code));
     el('copy').replaceChildren(...lines.map(paragraph), paragraph(pack.map.question));
-    narration = [...lines, pack.map.question, pack.map.limit].join(' ');
+    cues = [code, 'question', 'limit'];
+    narration = [...lines.map(line => line.replaceAll('[smudged word]', 'smudged word')),
+      pack.map.question.replace(/^Mira:/, 'Mira asks:'), pack.map.limit].join(' ');
   }
   function mapControls() {
     for (const code of readings) {
@@ -84,7 +91,8 @@ export function attachFirstPage(scene, round, farms, refresh, audio, serve) {
     el('notes').append(paragraph(pack.map.limit));
   }
   function updateVoice() {
-    hear.hidden = !dialog.open || el('book').hidden || !audio.localVoice();
+    hear.hidden = !dialog.open || el('book').hidden;
+    hear.setAttribute('aria-label', 'Hear ' + el('title').textContent);
   }
   function show(name) {
     audio.stopHearing();
@@ -106,7 +114,15 @@ export function attachFirstPage(scene, round, farms, refresh, audio, serve) {
     if (name === 'supper' && tables) lines.push(pack.served + ' · ' + tables + ' / 6');
     if (name === 'drying' && tables === 6) lines.push(pack.afterSix);
     el('copy').replaceChildren(...lines.map(paragraph));
-    narration = (name === 'storm' ? section.caption + ' ' : '') + lines.join(' ');
+    cues = name === 'feast' ? ['feast', parcel ? 'withParcel' : 'withoutParcel'] : [name];
+    const spoken = [...lines];
+    if (name === 'supper' && tables > 0 && tables < 6) {
+      cues.push('tables-' + tables);
+      const number = ['Zero', 'One', 'Two', 'Three', 'Four', 'Five'][tables];
+      spoken[spoken.length - 1] = number + (tables === 1 ? ' table' : ' tables') + ' served out of six.';
+    }
+    if (name === 'drying' && tables === 6) cues.push('afterSix');
+    narration = (name === 'storm' ? section.caption + ' ' : '') + spoken.join(' ');
     const go = (label, to) => button(actions, label, () => show(to));
     switch (name) {
       case 'storm':
@@ -174,14 +190,12 @@ export function attachFirstPage(scene, round, farms, refresh, audio, serve) {
       }
     }
     show(openAt(round.story));
-    window.speechSynthesis?.addEventListener('voiceschanged', updateVoice);
   }
   function close() {
     if (!dialog.open) return;
     ++visit;
     stop?.();
     audio.stopHearing();
-    window.speechSynthesis?.removeEventListener('voiceschanged', updateVoice);
     dialog.close();
   }
   dialog.addEventListener('cancel', e => { e.preventDefault(); close(); });
@@ -189,7 +203,10 @@ export function attachFirstPage(scene, round, farms, refresh, audio, serve) {
   el('close').addEventListener('click', close);
   el('river').addEventListener('click', () => { trace = true; picture(3000); });
   el('orchard').addEventListener('click', () => { trace = false; orchard = !orchard; picture(orchard ? 550 : 0); });
-  hear.addEventListener('click', () => audio.speak(narration));
+  hear.addEventListener('click', () => {
+    if (!dialog.open || el('book').hidden) return;
+    void audio.read(cues, narration, voiceStatus);
+  });
   tag.addEventListener('click', open);
   link.addEventListener('click', open);
   return {open, close, refresh: reminder, active: () => dialog.open};

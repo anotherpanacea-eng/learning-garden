@@ -1,6 +1,6 @@
 /* Generated for dist/world by scripts/build-world-offline.mjs. */
 const generation = {
-  "fingerprint": "d10faaff5f81473a52a9ad6c6228d9c32b2bda1fd87daa304c2001427dc324ef",
+  "fingerprint": "940b2c8f3a2c6eb8a2cc12bcae181ad8612b636d093fa3144cf2d9405e5b91bc",
   "assets": [
     [
       "archive-core.mjs",
@@ -44,7 +44,7 @@ const generation = {
     ],
     [
       "cauldron.mjs",
-      "4e73aa6913e3dfbd34bbfdb7d1d71c047d9d4870cf96f9ce5ce679bb55548d89"
+      "19bbf54ca9616d14c909b10c5b08fb3e13dc3b84782366165adf434284d94387"
     ],
     [
       "content/bell-boat.json",
@@ -120,11 +120,15 @@ const generation = {
     ],
     [
       "first-page.mjs",
-      "87bf452100dc79b0d7e3ce56ffdea23a14c8d3818857588dfd7cecb866c803bc"
+      "6f7c3f829576798a060685f7e7d83b3b2d11b7db177191b371bb24ddd0f5a8a7"
     ],
     [
       "glass.mjs",
       "444f80e88fecf0c278cc172902d0c31771e0e54885edb9cf1c05f98c09afa3c5"
+    ],
+    [
+      "guide-voice.mjs",
+      "1308a0e28a4e5eb5a89e605fdb923d2d6491cc41b524af0e70d5b4ac5e6a361f"
     ],
     [
       "handwork.css",
@@ -140,7 +144,7 @@ const generation = {
     ],
     [
       "index.html",
-      "034f062ad40b92f45ebcb94b4e81ae66e17b6237816b4935de0fb9604559610d"
+      "423ac36cbcf057ea81fddeacd8bdff1bb4f70e242acc11d15838210ad424fc26"
     ],
     [
       "keepers-map.mjs",
@@ -185,6 +189,10 @@ const generation = {
     [
       "mooring.mjs",
       "34c4b854614c0260ba0678cd57a5c5269c70fdf49959b2f1fd70bcfba453431f"
+    ],
+    [
+      "narration.mjs",
+      "a3bf60716e56b2a44ee355d128b9555aac806763469ce3ab21c795f2326cf8b5"
     ],
     [
       "offline.mjs",
@@ -279,12 +287,64 @@ const generation = {
       "5d4b22d425d03eca0dddca625c1eaf064e0fc531b988f915f8f2ffe485bc98b3"
     ],
     [
+      "voices/barn.mp3",
+      "7654680e2f4e2b4e6b2eace5e59791b49c07249ab643f54be385e9806af8762f"
+    ],
+    [
+      "voices/boat.mp3",
+      "7cf1aa8220ed99340bbf4dd87096ff4a5e4b206656056ca0df2a8b7a4c4a6cea"
+    ],
+    [
+      "voices/cottage.mp3",
+      "f5f60a488e8bc6c95c0eec7783dce0d11af6fc55bbc6146e2ce14d77ac9d450b"
+    ],
+    [
+      "voices/counts.mp3",
+      "36843ed75094a8c901df2ac7965c23a5114cc9741ca55c0018c6bf01488bccf3"
+    ],
+    [
+      "voices/cues.mjs",
+      "1bc54b29b52fc1f9ee50059a8970de6abe5295d7bc1c1dda584d029daa3d77b0"
+    ],
+    [
+      "voices/guide.mp3",
+      "c4378b639e6e6e7baad094e7d076ec2615d8a66c97003c95aa43feb7e5e391a4"
+    ],
+    [
+      "voices/half.mp3",
+      "61256a63c959e2e906c38b6459ffd3f67dac3e531018dbf9b7ee1f193f59bef8"
+    ],
+    [
+      "voices/hints.mp3",
+      "05887d7819cf1202209f78eda55dc98e9dd7f8ac9601f1085e3377831683a0dd"
+    ],
+    [
+      "voices/level.mp3",
+      "8a53b17080ed2b2bed240d47bd9171f6fcb5f867b5452469bc2af0531a4f3993"
+    ],
+    [
+      "voices/map.mp3",
+      "9b526084cdb86db161e4bf467279cc093cf37c3d6dbd2d4590fc66ddbe716630"
+    ],
+    [
+      "voices/shopA.mp3",
+      "0fe64e1b8867c98206985afb1808601c84984a190e473e7821a8a8bf5604a775"
+    ],
+    [
+      "voices/shopB.mp3",
+      "ecad9b921db917a10351383f7bbc43059de46fcb52152893a217cc92407e0ef6"
+    ],
+    [
+      "voices/stage.mp3",
+      "40ace9c2495bacee2ba84eb059ade54faae4fea079c881cd22620a969fda851b"
+    ],
+    [
       "walk-core.mjs",
       "e9fe0bef953ceb155ba50e29dca4aed9885a020a4749bf9bbec9c6c65411e8aa"
     ],
     [
       "walk.css",
-      "4b298c2f1ceeebae3da05cf99e8882733d2b49b013c50e768bfc1121b3982568"
+      "f362d7fb067eec6bbd01a597af2370bd50d0d536fc7bd13db1566cc0bee91238"
     ],
     [
       "walk.mjs",

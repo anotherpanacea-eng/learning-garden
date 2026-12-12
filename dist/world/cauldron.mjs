@@ -5,6 +5,8 @@ import {attachLibraryDoor} from './library-door.mjs';
 import {hasArt, paintActor, paintBarn, portrait, showPicture, signpost, stamp, townFront} from './paint.mjs';
 import {paintPot} from './pot-picture.mjs';
 import {paintMending} from './barn-picture.mjs';
+import {createReader, localVoice, requestWords} from './narration.mjs';
+import {guideCues} from './guide-voice.mjs';
 import {attachValley} from './valley.mjs';
 
 const byId = id => document.getElementById(id);
@@ -207,8 +209,11 @@ function reaction(result) {
 }
 
 function countedNames(needs) {
-  const parts = needs.map(({item, count}) => `${count} ${count === 1 ? INGREDIENTS[item].name : INGREDIENTS[item].many}`);
-  return parts.length > 1 ? `${parts.slice(0, -1).join(', ')} and ${parts.at(-1)}` : parts[0];
+  return needs.map(({item, count}) => {
+    const amount = ['Zero', 'One', 'Two', 'Three'][count] ?? count;
+    const noun = INGREDIENTS[item][count === 1 ? 'name' : 'many'].replace('moonpetal', 'moon petal');
+    return amount + ' ' + noun + '.';
+  }).join(' ');
 }
 
 function delivery(site) {
@@ -224,8 +229,8 @@ function stepWords(step, spoken) {
     case 'first-visit': return `Broken barn? Go talk to the neighbour.`;
     case 'visit': return `Someone at the ${place} needs help. Go and talk to them.`;
     case 'gather': {
-      const list = spoken ? countedNames(step.missing)
-        : step.missing.map(({item, count}) => INGREDIENTS[item].icon.repeat(count)).join(' ');
+      if (spoken) return `For the ${place} potion, find these. ${countedNames(step.missing)}`;
+      const list = step.missing.map(({item, count}) => INGREDIENTS[item].icon.repeat(count)).join(' ');
       return `Find ${list} for the ${place} potion.`;
     }
     case 'mix': return `You have everything! Mix the potion at the cauldron${spoken ? '' : ' 🥣'}.`;
@@ -350,7 +355,7 @@ export function attachCauldron(scene) {
   const seen = new Set();
   let step = nextStep(round, seen);
   const controls = new Map();
-  let nearby, sound, hearing, requestId, decision, markedJob;
+  let nearby, sound, requestId, decision, markedJob;
   let muted = false;
   const voices = new Set();
   function stopNotes() {
@@ -395,23 +400,33 @@ export function attachCauldron(scene) {
     }
   }
 
-  function localVoice() {
-    const voices = window.speechSynthesis?.getVoices() ?? [];
-    return voices.find(voice => voice.localService && /^en(?:-|$)/i.test(voice.lang));
+  const reader = createReader(() => sound ??= new AudioContext());
+  const stopHearing = () => reader.stop();
+  function read(id, text, status) {
+    if (!muted) return reader.read(id, text, status);
   }
-
-  function stopHearing() {
-    if (hearing) window.speechSynthesis.cancel();
-    hearing = null;
-  }
-
   function speak(text) {
-    const voice = localVoice();
-    if (!voice || muted) return;
-    stopHearing();
-    hearing = new SpeechSynthesisUtterance(text);
-    hearing.voice = voice;
-    window.speechSynthesis.speak(hearing);
+    void read(null, text);
+  }
+  function voiceStatus(button, name, label) {
+    button.setAttribute('aria-label', label);
+    const status = document.createElement('span');
+    status.id = 'voice-' + name + '-status';
+    status.setAttribute('role', 'status');
+    button.parentElement.after(status);
+    return status;
+  }
+  const requestStatus = voiceStatus(hear, 'request', 'Hear the request');
+  const helpStatus = voiceStatus(hearHelp, 'help', 'Hear the jug hint');
+  const guideStatus = byId('voice-guide-status');
+  window.addEventListener('pagehide', stopHearing);
+  document.addEventListener('visibilitychange', () => { if (document.hidden) stopHearing(); });
+  // A dialog covers the guide, even if the ingredients didn't change.
+  const opened = new MutationObserver(changes => {
+    if (changes.some(change => change.target.open)) reader.stop(guideStatus);
+  });
+  for (const dialog of document.querySelectorAll('dialog')) {
+    opened.observe(dialog, {attributeFilter: ['open']});
   }
 
   function describe(element, text, picture = '') {
@@ -519,7 +534,7 @@ export function attachCauldron(scene) {
     byId('barn-pictures').setAttribute('aria-label', `The ${names[requestId]} recipe`);
     if (!mended) showRecipe(scene, byId('barn-pictures'), site.recipe, round);
     byId('help-neighbour').hidden = mended || Boolean(decision) || round.potion || round.job !== requestId;
-    hear.hidden = !localVoice() || mended || Boolean(decision);
+    hear.hidden = mended || Boolean(decision);
     byId('deliver-potion').hidden = mended || Boolean(decision) || !round.potion || round.job !== requestId;
     byId('select-request').hidden = mended || Boolean(decision) || round.potion || round.job === requestId;
     byId('repaint-site').hidden = !mended || site.kind === 'boat' || Boolean(decision);
@@ -533,7 +548,7 @@ export function attachCauldron(scene) {
     byId('mix-done').hidden = !mixControls.hidden;
     byId('mix-done').textContent = round.potion && round.job ? delivery(round.job) : 'The town is mended!';
     byId('school-choice').hidden = Boolean(round.school || (!round.potion && !SITES.some(site => round.isMended(site.id))));
-    hearHelp.hidden = !localVoice();
+    hearHelp.hidden = false;
     if (!recipe) return;
     const divisions = recipe.jug;
     showRecipe(scene, byId('recipe-pictures'), recipe, round);
@@ -602,7 +617,9 @@ export function attachCauldron(scene) {
   }
 
   function renderGuide() {
+    const previous = stepWords(step, true);
     step = nextStep(round, seen);
+    if (previous !== stepWords(step, true)) reader.stop(guideStatus);
     const text = stepWords(step, false);
     guide.dataset.step = step.code;
     if (guideLine.textContent !== text) {
@@ -614,7 +631,7 @@ export function attachCauldron(scene) {
       guideLine.normalize();
     }
     guide.hidden = false;
-    hearGuide.hidden = !localVoice();
+    hearGuide.hidden = false;
   }
 
   function guideTarget(hero) {
@@ -763,7 +780,7 @@ export function attachCauldron(scene) {
       byId('close-cauldron').focus();
     }));
   }
-  byId('help-neighbour').addEventListener('click', () => request.close());
+  byId('help-neighbour').addEventListener('click', () => { stopHearing(); request.close(); });
   byId('select-request').addEventListener('click', () => {
     if (!round.chooseRequest(requestId)) return;
     farms.changed();
@@ -806,6 +823,7 @@ export function attachCauldron(scene) {
   }
 
   function beginRepair(repaint) {
+    stopHearing();
     describe(byId('barn-result'), '');
     decision = {repaint, colour: null, business: null};
     if (siteById[requestId].kind === 'boat') {
@@ -851,11 +869,13 @@ export function attachCauldron(scene) {
   }
   panel.querySelector('form').addEventListener('submit', closeMixing);
   panel.addEventListener('cancel', closeMixing);
+  request.querySelector('form').addEventListener('submit', stopHearing);
+  request.addEventListener('cancel', stopHearing);
   request.addEventListener('close', () => {
     if (request.open) return;
     decision = requestId = null;
     clearBarn();
-    stopHearing();
+    reader.stop(requestStatus);
   });
   request.addEventListener('keydown', e => {
     if (e.key === 'Enter' && e.repeat) e.preventDefault();
@@ -886,18 +906,23 @@ export function attachCauldron(scene) {
   }
   hear.addEventListener('click', () => {
     const site = siteById[requestId];
-    if (!site) return;
-    const items = Object.entries(site.recipe.items).map(([item, count]) => `${count} ${count === 1 ? INGREDIENTS[item].name : INGREDIENTS[item].many}`);
-    speak(`${site.ask} I need ${items.join(', ')} and ${waterName(...site.recipe.water).toLowerCase()} of water.`);
+    if (request.open && !hear.hidden && site) void read(site.id, requestWords(site), requestStatus);
   });
-  hearHelp.addEventListener('click', () => speak(byId('help-jug-explanation').textContent));
-  hearGuide.addEventListener('click', () => speak(stepWords(step, true)));
-  byId('cauldron-help').addEventListener('toggle', event => { if (!event.currentTarget.open) stopHearing(); });
-  window.speechSynthesis?.addEventListener('voiceschanged', () => { renderRequest(); renderGuide(); hearHelp.hidden = !localVoice(); });
+  const help = byId('cauldron-help');
+  hearHelp.addEventListener('click', () => {
+    if (!panel.open || !help.open || !round.recipe) return;
+    void read(round.recipe.jug === 2 ? 'half' : 'level', byId('help-jug-explanation').textContent, helpStatus);
+  });
+  help.querySelector('summary').addEventListener('click', () => { if (help.open) reader.stop(helpStatus); });
+  help.addEventListener('toggle', () => { if (!help.open) reader.stop(helpStatus); });
+  hearGuide.addEventListener('click', () => {
+    void read(guideCues(step), stepWords(step, true), guideStatus);
+  });
   byId('mute-world').hidden = false;
   render();
   let day;
   const farms = attachFarmPanel(round, () => {
+    stopHearing();
     cancelDrag();
     // Another farm (or a fresh visit) starts its own guide: no request opened yet.
     seen.clear();
@@ -910,7 +935,7 @@ export function attachCauldron(scene) {
   });
 
   const library = attachLibraryDoor(farms, () => scene.stopWalking());
-  day = attachValley(scene, round, farms, library, {playSound, speak, stopHearing, localVoice, stopNotes});
+  day = attachValley(scene, round, farms, library, {playSound, read, speak, stopHearing, localVoice, stopNotes});
 
   return {
     setNearby,

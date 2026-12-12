@@ -1,0 +1,95 @@
+// Read the same quantities shown by the pictures. A third of the jug may
+// require two marks on the player's jug. Don't give away the conversion.
+import {cues} from './voices/cues.mjs';
+import {INGREDIENTS} from './core.mjs';
+
+export function requestWords(site) {
+  const count = ['zero', 'one', 'two', 'three'];
+  const items = Object.entries(site.recipe.items).map(([item, n]) => {
+    const noun = INGREDIENTS[item][n === 1 ? 'name' : 'many'].replace('moonpetal', 'moon petal');
+    return (count[n] ?? n) + ' ' + noun;
+  });
+  const water = {'1/2': 'half a jug', '2/3': 'two thirds of a jug', '3/4': 'three quarters of a jug', '1/3': 'one third of a jug'};
+  return site.ask + ' I need ' + items.join(', ') + ', and ' + water[site.recipe.water.join('/')] + ' of water.';
+}
+
+export function localVoice() {
+  const voices = (window.speechSynthesis?.getVoices() ?? []).filter(v => v.localService && /^en(?:-|$)/i.test(v.lang));
+  return voices.find(v => /premium|enhanced|natural|neural/i.test(v.name)) ?? voices.find(v => v.default) ?? voices[0];
+}
+
+// A tap owns its fetches, scheduled phrases and any local fallback. A
+// superseded decode can finish but must never start speaking.
+export function createReader(getContext) {
+  let active;
+  function silence(reading) {
+    reading.controller.abort();
+    for (const source of reading.sources) source.stop();
+    reading.sources.length = 0;
+    if (reading.utterance) window.speechSynthesis.cancel();
+  }
+  function stop(status) {
+    if (!active || (status && active.status !== status)) return;
+    const last = active;
+    active = null;
+    silence(last);
+    if (last.status) last.status.textContent = '';
+  }
+  async function read(id, text, status) {
+    stop();
+    const reading = {controller: new AbortController(), sources: [], status};
+    active = reading;
+    if (id) {
+      try {
+        // Unlock on tap, then decode only the tracks for this reading.
+        const context = getContext();
+        if (context.state !== 'running') await context.resume();
+        if (active !== reading) return;
+        const parts = Array.isArray(id) ? id.map(key => cues[key]) : [[id, 0]];
+        const tracks = new Map();
+        for (const [name] of parts) {
+          if (tracks.has(name)) continue;
+          const url = new URL('./voices/' + name + '.mp3', import.meta.url);
+          const response = await fetch(url, {signal: reading.controller.signal});
+          if (!response.ok) throw new Error('Missing narration');
+          tracks.set(name, await context.decodeAudioData(await response.arrayBuffer()));
+          if (active !== reading) return;
+        }
+        // Schedule only after we have the entire passage, including counts.
+        let when = context.currentTime;
+        for (const [name, offset, duration] of parts) {
+          const source = context.createBufferSource();
+          source.buffer = tracks.get(name);
+          const length = duration ?? source.buffer.duration;
+          if (offset + length > source.buffer.duration + .04) throw new Error('Incomplete narration');
+          source.connect(context.destination);
+          source.start(when, offset, length);
+          reading.sources.push(source);
+          when += length;
+        }
+        reading.sources.at(-1).onended = () => { if (active === reading) active = null; };
+        return;
+      } catch {
+        if (active !== reading) return;
+        silence(reading);
+      }
+    }
+    function unavailable() {
+      if (active === reading && status) status.textContent = text + ' Couldn’t play the voice. Try Hear again.';
+    }
+    try {
+      const voice = localVoice();
+      if (!voice) return unavailable();
+      const line = new SpeechSynthesisUtterance(text);
+      line.voice = voice;
+      line.lang = voice.lang;
+      line.onerror = unavailable;
+      line.onend = () => { if (active === reading && !status?.textContent) active = null; };
+      reading.utterance = line;
+      window.speechSynthesis.speak(line);
+    } catch {
+      unavailable();
+    }
+  }
+  return {read, stop};
+}
