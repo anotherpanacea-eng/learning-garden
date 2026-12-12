@@ -354,42 +354,69 @@ export function envelope(g, x, y, seal) {
   g.fillStyle(0x523128).fillRoundedRect(x - 15, y - 10, 30, 21, 3);
   g.fillStyle(0xffedb3).fillRoundedRect(x - 13.5, y - 8.5, 27, 18, 2);
   g.lineStyle(1, 0xa67a42).lineBetween(x - 13, y - 8, x, y + 1).lineBetween(x + 13, y - 8, x, y + 1);
-  g.fillStyle(0x9b3930).fillCircle(x, y + 1, 6);
-  g.fillStyle(0xe66242).fillCircle(x, y, 5);
-  g.fillStyle(0xffefaa);
+  g.fillStyle(0x782724).fillCircle(x, y, 8);
+  g.fillStyle(0xe74d38).fillCircle(x, y - 1, 7);
+  g.fillStyle(0xb42926).fillCircle(x, y, 6.3);
+  g.fillStyle(0xfff0b6);
   if (seal === 'shell') {
-    g.fillEllipse(x, y, 7, 5).fillRect(x - 2, y + 2, 4, 1);
-    g.lineStyle(1, 0xc25c35).lineBetween(x, y - 2, x, y + 1);
+    g.fillEllipse(x, y - 1, 10, 7.5).fillTriangle(x - 4, y, x + 4, y, x, y + 4)
+      .fillRect(x - 2, y + 3, 4, 1.5);
+    g.lineStyle(.9, 0x9e3524);
+    for (const side of [-1, 1]) g.lineBetween(x + side, y + 1.5, x + 2.5 * side, y - 2.5);
   } else if (seal === 'leaf') {
-    g.fillTriangle(x - 3, y + 3, x + 2, y + 2, x + 3, y - 3);
-    g.fillTriangle(x - 3, y + 3, x - 2, y - 2, x + 3, y - 3);
+    g.fillEllipse(x, y, 7.7, 7.7).fillTriangle(x - 3, y - 2, x + 4.5, y - 5, x + 3.2, y + 2);
+    g.lineStyle(1, 0x94241c).lineBetween(x - 4, y + 4.5, x + 2.5, y - 2.5);
   } else {
-    g.fillTriangle(x, y - 4, x + 3, y + 3, x - 3, y + 3);
-    g.fillTriangle(x - 4, y - 1, x + 4, y - 1, x, y + 2);
+    g.fillTriangle(x, y - 5.7, x - 3.7, y + 4.4, x + 1, y + 1);
+    g.fillTriangle(x, y - 5.7, x + 3.7, y + 4.4, x - 1, y + 1);
+    g.fillTriangle(x - 5.7, y - 1.8, x + 5.7, y - 1.8, x, y + 2.4);
   }
 }
 
 export function hatInMarsh(g, {morning, later}, x, y) {
-  g.fillStyle(0x62452a).fillRoundedRect(x - 26, y - 29, 7, 37, 2);
-  g.fillStyle(0xe6c075).fillRect(x - 25, y - 28, 5, 35);
-  for (let i = 0; i <= 5; i++) g.fillStyle(0x634220).fillRect(x - 25, y - 3 - i * 4, 3, 1);
-  g.fillStyle(0xc84432).fillRoundedRect(x - 31, y - 5 - morning * 4, 10, 4, 1);
-  g.fillStyle(0x6b4b2b).fillCircle(x - 18, y - 3 - later * 4, 3.5);
-  g.fillStyle(0xffdb56).fillCircle(x - 18, y - 3 - later * 4, 2.5);
+  const px = x - 35, base = y + 2;
+  g.fillStyle(0x174e45, .28).fillEllipse(px, base + 4, 25, 8);
+  g.lineStyle(1.5, 0xfff5cd, .85).strokeEllipse(px, base + 4, 21, 5);
+  g.fillStyle(0x59391f).fillRoundedRect(px - 5, base - 37, 10, 43, 2);
+  g.fillStyle(0xf1c773).fillRoundedRect(px - 3.5, base - 35, 7, 39, 1);
+  g.fillStyle(0xffeb9d).fillRect(px + 2, base - 34, 1, 35);
+  for (let i = 0; i <= 5; i++) g.fillStyle(0x634220).fillRect(px - 4, base - i * 6 - .7, 6, 1.4);
+  // Different sides and shapes let both pins show when the levels agree.
+  const left = {level: morning, x: px - 7, y: base - morning * 6};
+  const right = {level: later, x: px + 7, y: base - later * 6};
+  g.fillStyle(0x632727).fillTriangle(px - 12, left.y - 5, px, left.y, px - 12, left.y + 5);
+  g.fillStyle(0xf3462d).fillTriangle(px - 11, left.y - 3.5, px - 3, left.y, px - 11, left.y + 3.5);
+  g.fillStyle(0xffefb2).fillCircle(px - 9, left.y, 1.2);
+  g.fillStyle(0x66372a).fillCircle(right.x, right.y, 4.5);
+  g.fillStyle(0xffca31).fillCircle(right.x, right.y, 3.2);
+  g.fillStyle(0xfff5aa).fillCircle(right.x - 1, right.y - 1, 1.3);
+  g.lineStyle(1.4, 0xfff4ba, .84).strokeEllipse(x, y + 6, 40, 15);
   g.fillStyle(0x1a5848).fillEllipse(x, y + 4, 31, 12);
   g.fillStyle(0x83b751).fillEllipse(x - 1, y + 2, 29, 10);
-  g.fillStyle(0x33562f).fillEllipse(x, y - 5, 23, 17);
-  g.fillStyle(0x96c951).fillEllipse(x, y - 5, 20, 14);
-  g.fillStyle(0xffeaac).fillEllipse(x, y - 2, 13, 8);
-  for (const side of [-6, 6]) {
-    g.fillStyle(0x3e692f).fillCircle(x + side, y - 11, 5.3);
-    g.fillStyle(0xfff6d4).fillCircle(x + side, y - 11, 4);
-    g.fillStyle(0x2c2322).fillCircle(x + side + 1, y - 11, 2.4);
+  g.fillStyle(0x33562f).fillEllipse(x, y - 4, 26, 18);
+  g.fillStyle(0x98ce54).fillEllipse(x, y - 5, 24, 16);
+  g.fillStyle(0xffeaac).fillEllipse(x, y - 2, 16, 9);
+  for (const side of [-1, 1]) {
+    const a = x + side * 6;
+    g.fillStyle(0x3e5328).fillCircle(a, y - 10, 5.7);
+    g.fillStyle(0xfff6d4).fillCircle(a, y - 10, 4.4);
+    g.fillStyle(0x2c2322).fillCircle(a + .6, y - 10, 3);
+    g.fillStyle(0xffffff).fillCircle(a - .4, y - 11.3, 1);
+    g.fillStyle(0xfa9982).fillEllipse(x + side * 9, y - 4, 4, 2.2);
+    g.fillStyle(0x31562d).fillEllipse(a + side * 2, y + 3, 8, 4.5);
+    g.fillStyle(0xbbe76f).fillEllipse(a + side * 2, y + 2.5, 6, 3);
   }
-  g.fillStyle(0x703220).fillRoundedRect(x - 7, y - 23, 14, 9, 3);
-  g.fillStyle(0xf9b849).fillRoundedRect(x - 6, y - 22, 12, 8, 2);
-  g.fillStyle(0xc75035).fillRect(x - 6, y - 18, 12, 3);
-  g.fillStyle(0xf9bd50).fillEllipse(x, y - 15, 22, 3);
+  g.lineStyle(1.6, 0x613921).lineBetween(x - 4, y - 4, x, y - 2)
+    .lineBetween(x, y - 2, x + 4, y - 4);
+  // The same red hat, blue hatband and plume as in the book.
+  g.fillStyle(0x51252a).fillRoundedRect(x - 8, y - 25, 16, 11, 5).fillEllipse(x, y - 15, 26, 5);
+  g.fillStyle(0xe04c37).fillRoundedRect(x - 7, y - 24, 14, 10, 4).fillEllipse(x, y - 15, 23, 3);
+  g.fillStyle(0xff9a46).fillEllipse(x - 1, y - 22, 9, 2.5);
+  g.fillStyle(0x244d79).fillRect(x - 7, y - 19, 15, 3);
+  g.lineStyle(3, 0x22475d).lineBetween(x + 6, y - 17, x + 14, y - 25);
+  g.lineStyle(1.5, 0x8dcaec).lineBetween(x + 7, y - 18, x + 13, y - 25);
+  g.fillStyle(0xffda66).fillCircle(x + 6, y - 17, 2);
+  return [left, right];
 }
 
 // The cart's tabby on the mill step, paws at ground level.
@@ -475,5 +502,85 @@ export function paintEmber(g, x, y) {
     g.fillStyle(mint).fillEllipse(paw, y - 2, 7.7, 5.8);
     g.fillStyle(0xffad7e).fillEllipse(paw, y - 1.1, 3.6, 2.1);
     for (const toe of [-1, 0, 1]) g.fillStyle(0xffe595).fillCircle(paw + toe * 2, y - 3.4 + .5 * Math.abs(toe), .8);
+  }
+}
+
+// Nuria at the stall, the quill tucked behind her ear and her bag buckled.
+export function paintNuria(g, x, y) {
+  const ink = 0x512e33, fur = 0xbb6835, honey = 0xffe2a6, gold = 0xffcb55;
+  function oval(dx, dy, w, h, fill, rim = 0) {
+    if (rim) g.fillStyle(ink).fillEllipse(x + dx, y + dy, w, h);
+    g.fillStyle(fill).fillEllipse(x + dx, y + dy, w - 2 * rim, h - 2 * rim);
+  }
+  function patch(fill, points, width = 1.1) {
+    const p = points.map(([dx, dy]) => ({x: x + dx, y: y + dy}));
+    g.fillStyle(fill).fillPoints(p, true);
+    if (width) g.lineStyle(width, ink).strokePoints(p, true);
+  }
+
+  // Tail, feet and the two crossed straps over her cream bib.
+  patch(0x9e502e, [[-4,-4],[-15,-4],[-20,-7],[-21.3,-11.5],[-16,-9],[-7,-12]]);
+  for (const s of [-1, 1]) oval(6 * s, -2.5, 12, 7, 0x884027, 1.2);
+  oval(0, -14, 26, 27, fur, 1.3);
+  oval(0, -13, 17, 20, honey);
+  patch(0x269d96, [[-11,-10],[7,-24],[11,-19],[-7,-5]]);
+  g.lineStyle(1, gold).lineBetween(x - 9, y - 10, x + 7, y - 22)
+    .lineBetween(x - 7, y - 7, x + 9, y - 19);
+  patch(0xb5652d, [[-10,-20],[-6,-23],[14,-11],[12,-8]]);
+  oval(0, -16, 6.5, 6.5, gold, 1);
+  oval(0, -16, 3, 3, 0x287d79);
+
+  // Feather and round ears.
+  patch(0x2ab5ad, [[9,-41],[10,-48],[14,-52],[14,-50],[17,-53],[21.8,-54.7],[21,-50],[19,-47],[21,-47],[17,-43],[12,-41]]);
+  patch(0x237c8d, [[11,-42],[21,-54],[17,-46],[19,-46],[16,-43]], 0);
+  g.lineStyle(1, 0xffef9d).lineBetween(x + 10, y - 41, x + 20, y - 53)
+    .lineBetween(x + 15, y - 47, x + 18, y - 48);
+  for (const s of [-1, 1]) {
+    oval(13 * s, -40, 10, 10, 0xd48742, 1.2);
+    oval(13 * s, -40, 6, 6, 0x963828);
+  }
+  patch(ink, [[-9,-44],[-10,-49],[-4,-48],[0,-51],[0,-48],[6,-50],[4,-43]], 0);
+  oval(0, -34, 32, 27, fur, 1.4);
+  patch(fur, [[-7,-43],[-8,-47.5],[-3,-46.3],[-1,-48.5],[-1,-46],[4,-48],[2,-43]], 0);
+  oval(-1, -41, 18, 8, 0xd98745);
+  oval(-2, -44, 7, 1.4, 0xffbe68);
+  oval(0, -30, 28, 16, honey);
+  for (const s of [-1, 1]) {
+    oval(s * 5, -34, 12, 14, honey);
+    const eye = s * 6;
+    g.lineStyle(1, 0x773628).lineBetween(x + eye - 2, y - 39.6, x + eye, y - 40.4)
+      .lineBetween(x + eye, y - 40.4, x + eye + 2, y - 39.6);
+    oval(eye, -34.5, 6.4, 7.6, 0xfff7d6, .8);
+    oval(eye + .4, -34.4, 4.6, 6, 0x381d23);
+    oval(eye - .5, -35.7, 1.9, 1.9, 0xfffeea);
+    oval(eye + 1, -33, 1, 1, gold);
+    g.lineStyle(.9, ink).lineBetween(x + 8 * s, y - 29, x + 19 * s, y - 30)
+      .lineBetween(x + 8 * s, y - 27.5, x + 17 * s, y - 25);
+  }
+  oval(-10, -31, 4.5, 2.3, 0xf3926a);
+  oval(10.6, -31, 3.1, 2, 0x43506b);
+  for (const dx of [9, 10.6, 12.2]) oval(dx, dx === 10.6 ? -33 : -32.4, 1.2, 1.3, 0x43506b);
+  oval(0, -29.5, 15, 8.5, 0xfff3cf);
+  oval(0, -31.5, 7, 4, 0x43212b);
+  oval(-1.3, -32.3, 2.4, 1.1, honey);
+  oval(0, -26.5, 5.6, 4, 0x813135, .8);
+  oval(0, -25.7, 3, 1.5, 0xff9074);
+  g.lineStyle(1, ink).lineBetween(x, y - 30, x, y - 28).lineBetween(x - 4, y - 29, x, y - 27)
+    .lineBetween(x, y - 27, x + 4, y - 29);
+
+  g.fillStyle(ink).fillRoundedRect(x + 4, y - 15, 16, 13, 2.5);
+  g.fillStyle(0xb4542c).fillRoundedRect(x + 5, y - 14, 14, 11, 2);
+  patch(0xee9337, [[5,-14],[19,-14],[19,-9],[12,-8],[5,-9]]);
+  g.fillStyle(ink).fillRoundedRect(x + 9.5, y - 11, 5, 7, 1);
+  g.fillStyle(gold).fillRect(x + 10.5, y - 10, 3, 3).fillCircle(x + 12, y - 5.5, .7);
+  g.fillStyle(ink).fillRect(x + 11.2, y - 9.2, 1.6, 1.4);
+  g.lineStyle(.8, honey).lineBetween(x + 6, y - 10.5, x + 9, y - 10)
+    .lineBetween(x + 15, y - 10, x + 18, y - 10.5);
+  for (const [px, py] of [[-10,-17],[14,-16]]) {
+    oval(px, py, 9, 8, 0xd88746, 1.2);
+    for (const tip of [-1, 1]) {
+      const finger = x + px + tip;
+      g.lineStyle(.9, 0x813b27).lineBetween(finger, y + py - 3, finger + .3, y + py - 1);
+    }
   }
 }

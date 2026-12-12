@@ -1,6 +1,7 @@
 import {valley as content} from './core.mjs';
 import {advanceDay} from './valley-core.mjs';
-import {envelope, hatInMarsh, hasArt, millCat, showPicture, sprite, stamp} from './paint.mjs';
+import {attachRiverbank} from './riverbank.mjs';
+import {envelope, hasArt, millCat, showPicture, sprite, stamp} from './paint.mjs';
 import {giveToDot} from './reed-core.mjs';
 import {attachReed} from './reed.mjs';
 import {paintCraft} from './craft-picture.mjs';
@@ -104,7 +105,7 @@ export function attachValley(scene, round, farms, library, audio) {
   scene.hero.add(carried);
   const cafe = places.get('cafe'), ferry = places.get('ferry');
   const marsh = places.get('marsh');
-  const decorations = scene.add.graphics().setDepth(-.22);
+  const river = attachRiverbank(scene, places.get('vadoalto'), marsh, ferry, audio);
   const reed = attachReed(round, farms, () => { refresh(); mailStrip(); }, audio, () => travel(ferry));
   const toReed = byId('reed-open'), give = byId('give-mail');
   byId('mail-strip').prepend(stamp(scene, 'dot', '🐞'));
@@ -128,6 +129,7 @@ export function attachValley(scene, round, farms, library, audio) {
   let stopCraft, stopEvening;
   function stopScene() {
     square.stop();
+    river.stop();
     if (scene.visit) scene.frameVisit(null);
     stopCraft?.();
     stopCraft = undefined;
@@ -136,7 +138,7 @@ export function attachValley(scene, round, farms, library, audio) {
     stopEvening = undefined;
   }
 
-  function refresh() {
+  function refresh(handingOver = false) {
     const {lantern: light, pennant: flag, phase, colour} = round.day ?? {};
     const stop = panel.open && here();
     if (stop && invitations[stop.id]) {
@@ -148,9 +150,7 @@ export function attachValley(scene, round, farms, library, audio) {
       }
     }
     painting.clear();
-    decorations.clear();
-    if (round.marsh) hatInMarsh(decorations, round.marsh, marsh.x - 27, marsh.y + 21);
-    if (round.mail?.delivered) envelope(decorations, ferry.x + 48, ferry.y - 11, round.mail.delivered);
+    river.place(round, handingOver);
     square.place(round);
     paintBridge(crossing, round.bridge);
     cat.setVisible(Boolean(round.bridge));
@@ -219,7 +219,7 @@ export function attachValley(scene, round, farms, library, audio) {
     if (!mail) return;
     round.mail = mail;
     farms.changed();
-    refresh();
+    refresh(true);
     mailStrip();
     playSound(410, 730, .32);
     actions.firstElementChild.focus({preventScroll: true});
@@ -245,7 +245,7 @@ export function attachValley(scene, round, farms, library, audio) {
       return round.ribbons ? 'Play your tune!' : 'Can you fix the magpie’s tune?';
     }
     if (stop.id === 'marsh') {
-      return round.marsh ? 'The frog kept your last pair of marks!' : stop.story;
+      return round.marsh ? 'Morning ' + round.marsh.morning + ' · Later ' + round.marsh.later : stop.story;
     }
     if (stop.id === 'vadoalto') {
       return round.mail?.carried ? 'Nuria can print another letter.' : 'Help Nuria mail her storm sketch.';
@@ -262,8 +262,9 @@ export function attachValley(scene, round, farms, library, audio) {
   };
   function invite(stop) {
     const guest = byId(invitations[stop.id][1]).firstElementChild.cloneNode(true);
+    const pair = stop === marsh && round.marsh;
     const meal = stop === cafe && round.supper, row = stop === gate && round.ribbons;
-    if (!meal && !row) {
+    if (!meal && !row && !pair) {
       craft.replaceChildren(guest);
       return;
     }
@@ -283,13 +284,13 @@ export function attachValley(scene, round, farms, library, audio) {
     const play = document.createElement('button');
     play.type = 'button';
     play.className = 'play-portrait';
-    const label = meal
+    const label = pair ? 'Play frog calls, morning ' + pair.morning + ', later ' + pair.later : meal
       ? 'Count ' + meal.guests + (meal.guests === 1 ? ' plate' : ' plates') + ' of ' + meal.bites +
         (meal.bites === 1 ? ' puff, ' : ' puffs, ') + (meal.guests * meal.bites) + ' in all'
       : 'Play ' + row.part.join(', ') + (row.repeats === 1 ? ' once' : ' ' + row.repeats + ' times');
     play.setAttribute('aria-label', label);
     play.append(guest);
-    play.addEventListener('click', () => square.play(stop.id, play));
+    play.addEventListener('click', () => pair ? river.listen(play) : square.play(stop.id, play));
     craft.removeAttribute('aria-hidden');
     craft.replaceChildren(play);
   }
@@ -391,7 +392,12 @@ export function attachValley(scene, round, farms, library, audio) {
     toCounter.textContent = current?.id === 'cafe' ? 'Serve Ember' : 'Tie ribbons';
     visit.hidden = !current;
     if (current) visit.textContent = 'Visit ' + current.room + ' online';
-    if (folded && (current === cafe || current === gate)) scene.frameVisit(current, panel);
+    if (folded) {
+      // The mail strip takes up an extra row, even on a detour.
+      const foot = {cafe: 65, ribbon: 54, ferry: 19, marsh: 49, vadoalto: 32,
+        mill: round.mail?.carried ? 42 : 0}[current.id] ?? (round.mail?.carried ? 12 : 0);
+      if (foot) scene.frameVisit(current, panel, foot);
+    }
     panel.scrollTop = 0;
     if (panel.open) actions.firstElementChild.focus({preventScroll: true});
   }
@@ -451,8 +457,14 @@ export function attachValley(scene, round, farms, library, audio) {
     actions.firstElementChild.focus({preventScroll: true});
     panel.scrollTop = 0;
   }
+  // A touch in WebKit can leave focus on the outer dialog. Give the
+  // nested activity a stable button to return to, including after replay.
+  panel.addEventListener('click', event => {
+    event.target.closest('.local-toy')?.focus({preventScroll: true});
+  }, true);
   toMill.addEventListener('click', () => { if (here()?.id === 'mill') void mill.open(); });
   toReed.addEventListener('click', () => {
+    river.stop();
     const id = here()?.id;
     if (id === 'marsh' || id === 'vadoalto') void reed.open(id);
   });

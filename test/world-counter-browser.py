@@ -233,10 +233,10 @@ def recover_tune(page, placed):
     return restored
 
 
-def play_outside(page, label, lowest, pitches):
+def play_outside(page, label, lowest, pitches, control='#counter-open'):
     # At 568 × 320 the old caption covered the whole table. Wait for the
     # resized camera and test that the decoration fits above the real panel.
-    expect(page.locator('#counter-open')).to_be_focused()
+    expect(page.locator(control)).to_be_focused()
     page.wait_for_function("""y => {
       const {camera} = window.__worldWalk();
       const screen = document.querySelector('#game canvas').getBoundingClientRect();

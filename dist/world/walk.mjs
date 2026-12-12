@@ -144,8 +144,8 @@ class FarmScene extends Phaser.Scene {
 
   // Reserve room below the landmark for anything left by the player.
   // The caption can change height after a delivery without a screen rotation.
-  frameVisit(place, panel) {
-    this.visit = place && {place, panel};
+  frameVisit(place, panel, below) {
+    this.visit = place && {place, panel, below};
     this.fitCamera();
   }
 
@@ -161,10 +161,11 @@ class FarmScene extends Phaser.Scene {
     let x = short ? Math.min(36, Math.max(0, (608 - w) / 3)) : 0;
     let y = short ? 10 : 0;
     if (this.visit?.panel.open) {
-      const {place, panel} = this.visit;
+      const {place, panel, below} = this.visit;
       const bottom = panel.getBoundingClientRect().top - gameHost.getBoundingClientRect().top;
       x = Math.max(x, 145 - w / (2 * zoom) + this.hero.x - place.x);
-      y = Math.min(y, (bottom - h / 2) / zoom + this.hero.y - place.y - 65);
+      const needed = Math.max(9, place.y + below - this.hero.y);
+      y = Math.min(y, (bottom - h / 2) / zoom - needed);
     }
     camera.setFollowOffset(x, y);
   }
