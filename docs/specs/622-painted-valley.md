@@ -24,3 +24,24 @@ Run one journey from opening to the next morning, sampling landscape and narrow 
 ## Curriculum and story boundary
 
 This changes presentation and feedback. The [Act I](120-keeper-of-the-ways.md) errands precede the supper and do not advance it. The player still measures water for the barn and can try another recipe later. No new lesson or proficiency evidence. Retain [621’s study and hard-edge crosswalk](621-valley-preview.md#teaching-and-story) for M1, M3 and M5, including the pictured model, contrast, optional help, new use and return of [49 §§5 and 8](49-six-act-curriculum.md). Same December 12 upstream checks, Jane LESSONS.md at a5c5a7384cbb6decff698eb0b386067444a33dde and Marble data/teaching-research.json at d0e68328407b5c60a45f1e40bc0ef3a4e601284e. Design references only. No changes to pinned dependencies, learner data or locks.
+
+## Second look at the pictures and the way home
+
+Follow-up within the painted preview. Play showed where the close-up pictures and the walking scene disagreed. Keep the same requests, actors, places, recipe controls, saves, refund rules and paired errands. These changes affect how existing actions look and read.
+
+### In the yard
+
+The pot in the grass has a copper rim, dark enamel and a moon on its belly. Keep that pot when it opens. Give the player a close-up with the planted yard behind it and a dish for the request. Make the pot itself a drop target alongside its counts. Let each ingredient fall into the pot, the water stream from the jug, and the stir send a ripple through the surface. Show what happened on a miss, such as a great blue splash after too much water, and let a successful potion catch the colour of the chosen school. Let the player see the bottle after reopening. An empty pot has no water. The town with all repairs finished has no outstanding potion request.
+
+Keep [612](612-world-first-cauldron-round.md)’s request, bag, removable contents, straight-sided jugs and marks together. Ingredients in motion are decoration. Only the existing pictures, counts and calibrated jug marks show quantity. Do not imply a fraction of a round pot is the measure. Distinguish a selected fill from a pour and the attempted amount from an emptied pot after a miss. Keep the current controls for tap, drag, keyboard, help and retry. An interrupted drag commits nothing. Effects must be interruptible, and a quick next action must work normally.
+
+### On the road
+
+- Give the lantern and pennant a little illustrated work surface on the farm and mill captions. Show the material changing into the chosen colour and the action that follows it. Carry that colour into the greeting and the map. Place the tiny finished lantern and flag clear of place labels, retain their names in text, and avoid asking for an errand already finished at dusk.
+- Keep the walking arrow for repairs as in 621 and the reviewed opening. When a craft is in hand, give the map its own plainly visible destination cue. Explain the difference in Help. Close walking Help on opening a map or arrival. Do not leave a visible, unreachable control standing over the scene.
+- If the player visits a different stop with a craft in hand, lead the caption with the local picture and invitation. Retain a separate way to see the delivery destination and continue there. At the right stop or after handoff, keep the delivery or greeting first. Make any local action in the later stacked stops easy to find when integrating. Never lose a draft, spend a second item or advance the time on travel.
+- Give the marsh arrival a landing under both boots. The mill stream should pass under a little crossing where the shells are. Keep the same Tiled position, water boundary and pickup coordinates. Distinguish shallow wading from the deep lake.
+
+### Checks on this pass
+
+All art is local and original. A missing illustration cannot block a control. Keep the pictures separate from game state. Still mode responds to the live preference. Closing, page exit and switching farms end any effect. No sound when muted. Keep controls at least 44 CSS pixels in both orientations. Check the smallest phone layout, tablet and keyboard, with no horizontal overflow or hidden required action. Preserve the guide, the separate copy and recovery path, and the portable rules. Exercise a drop into the picture, a cancel, refund and retry, different jug and school, all craft colour choices, a detour with a delivery, visible finished colours at dusk, and the next morning offline. This pass adds no new learning capability. The same curriculum crosswalk and study above apply.

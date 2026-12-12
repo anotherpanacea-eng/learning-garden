@@ -15,7 +15,18 @@ const places = [
   [[-37, -32], [37, -32], [-70, 28], [0, 28], [70, 28]]
 ];
 
-export function createSupperScene(canvas) {
+// Pick a puff on the travelling side of the dish. On a five-puff
+// plate that's the outside of the bottom row, leaving two tidy pairs.
+function takeOne(n, right) {
+  const slot = n === 5 ? (right ? 4 : 2) : right && (n === 2 || n === 4) ? 1 : 0;
+  return {point: places[n][slot], rest: places[n].filter((_, i) => i !== slot)};
+}
+
+function slide(points, to, p) {
+  return points.map(([x, y], i) => [x + (to[i][0] - x) * p, y + (to[i][1] - y) * p]);
+}
+
+export function createSupperScene(canvas, lanternColour) {
   canvas.width = 2000;
   canvas.height = 1020;
   const background = document.createElement('canvas');
@@ -155,13 +166,14 @@ export function createSupperScene(canvas) {
       line('M0 -68V-35', ink, 6);
       halo(0, 5, 105, '#ffbb31ce');
       path('M-22 -23C-40 -15 -39 27 -17 34H17C39 26 40 -15 22 -23Z',
-        wash(-20, 31, '#fe7940', '#ffe582', '#ff7e2e'), ink, 4);
-      line('M-13 -23Q-31 2 -11 32M13 -23Q31 2 11 32', '#b83d2b', 4);
+        lanternColour || wash(-20, 31, '#fe7940', '#ffe582', '#ff7e2e'), ink, 4);
+      line('M-13 -23Q-31 2 -11 32M13 -23Q31 2 11 32', lanternColour ? '#38293680' : '#b83d2b', 4);
       box(-21, -33, 42, 12, '#ea8b3a', ink, 3, 4);
       box(-21, 32, 42, 10, '#9e4d36', ink, 3, 4);
       line('M0 43V58', ink, 4);
       path('M0 53Q-6 54 -10 74Q0 82 10 74Q6 54 0 53Z', '#c84f36', ink, 2);
-      halo(0, 6, 64, '#fff67da0');
+      if (lanternColour) oval(0, 5, 14, 25, '#ffe8a5');
+      else halo(0, 6, 64, '#fff67da0');
       oval(0, 6, 8, 20, '#fff8b9');
     });
   }
@@ -427,7 +439,8 @@ export function createSupperScene(canvas) {
     oval(11, 10, 5, 2, '#ef9234', null, -.4);
   }
 
-  function plate(n, focus, added, result, p, pulse, tall) {
+  function plate(points, focus, added, result, p, pulse, tall) {
+    const n = points.length;
     const w = n === 5 ? .96 : 1;
     oval(0, 8, 112, 87, '#67333184');
     if (focus) {
@@ -440,7 +453,7 @@ export function createSupperScene(canvas) {
     oval(0, -1, 100, 76, '#fff8cc');
     oval(0, 0, 97, 73, wash(-68, 64, '#2b6275', '#448d98', '#6bbdb3'));
     for (let slot = 0; slot < n; slot++) {
-      const [x, y] = places[n][slot];
+      const [x, y] = points[slot];
       const fresh = slot >= n - added;
       const shake = result === 'over' && tall ? pulse * sin(p * 7 * PI + y * .05) : 0;
       const hop = fresh ? 17 * sin(p * PI) : 0;
@@ -458,25 +471,50 @@ export function createSupperScene(canvas) {
     }
   }
 
+  function passPuff(start, end, scale, p) {
+    const [sx, sy] = start, [ex, ey] = end;
+    const lift = 4 * p * (1 - p);
+    const x = sx + (ex - sx) * p;
+    const y = sy + (ey - sy) * p;
+    const direction = Math.sign(ex - sx);
+    const height = (sy + ey) / 2 - 248;
+    oval(x, y + 15, 27 * scale * (1 - .36 * lift), 10, '#59302d5c');
+    at(x, y - height * lift, scale * (1 + .17 * lift), () => {
+      c.rotate(-.26 * direction * sin(2 * PI * p));
+      if (lift > .08) {
+        halo(0, 0, 65, '#fff6adb0');
+        at(-direction * 44, 0, lift, () => {
+          c.scale(direction, 1);
+          line('M0 -9Q-15 -10 -27 -4M-6 3L-16 7', '#fff8ba', 4);
+        });
+      }
+      bun();
+    });
+  }
+
   let scene, previous, frame, started, destroyed = false;
   function draw(now) {
-    const {plates, focus, result} = scene;
+    const {plates, focus, result, from} = scene;
     const count = plates.length;
     const guests = seats[count];
-    const duration = result ? 880 : 320;
+    const passing = Number.isInteger(from);
+    const duration = result ? 880 : passing ? 540 : 320;
     const p = reduced.matches ? 1 : Math.min(1, Math.max(0, (now - started) / duration));
     const pulse = sin(PI * p);
     const high = plates.indexOf(Math.max(...plates));
     const low = plates.indexOf(Math.min(...plates));
     // Turn from the tall pile to the low one, including pairs on the same side.
     const turn = Math.min(1, Math.max(0, (p - .34) / .29));
-    const target = result === 'uneven' ? high + (low - high) * turn : result ? null : focus;
+    const flight = p * p * (3 - 2 * p);
+    const target = passing ? from + (focus - from) * flight
+      : result === 'uneven' ? high + (low - high) * turn : result ? null : focus;
     c.drawImage(background, 0, 0, 1000, 510);
     for (const [i, guest] of guests.entries()) {
       const x = centre(i, count);
       const look = target == null ? 0 : (target - i) / Math.max(1, i, count - 1 - i);
       const scale = count === 4 ? .98 : 1.1;
       at(x, 267, scale, () => {
+        if (passing) c.rotate(look * pulse * .105);
         if (guest === 'ember') ember(result, look, p, pulse);
         else {
           const happy = result === 'served';
@@ -485,13 +523,28 @@ export function createSupperScene(canvas) {
         }
       });
     }
+    const scale = count === 4 ? 1 : 1.14;
+    const layout = plates.map(n => places[n]);
+    let start, end;
+    if (passing && p < 1) {
+      // The caller has already moved one. Reserve its landing spot,
+      // sliding the other buns on the crockery while this one flies.
+      const source = takeOne(plates[from] + 1, from < focus);
+      const destination = takeOne(plates[focus], from > focus);
+      layout[from] = slide(source.rest, layout[from], flight);
+      layout[focus] = slide(places[plates[focus] - 1], destination.rest, flight);
+      const onTable = (i, [x,y]) => [centre(i, count) + x * scale, 390 + y * scale];
+      start = onTable(from, source.point);
+      end = onTable(focus, destination.point);
+    }
     for (const [i, n] of plates.entries()) {
-      const added = previous && !result ? n - previous.plates[i] : 0;
-      at(centre(i, count), 390, count === 4 ? 1 : 1.14, () => {
-        plate(n, i === focus, added, result, p, pulse, n > scene.bites);
+      const added = previous && !result && !passing ? n - previous.plates[i] : 0;
+      at(centre(i, count), 390, scale, () => {
+        plate(layout[i], i === focus, added, result, p, pulse, n > scene.bites);
       });
     }
-    if (p < 1) frame = requestAnimationFrame(draw);
+    if (start) passPuff(start, end, scale, flight);
+    frame = p < 1 ? requestAnimationFrame(draw) : null;
   }
 
   function settle() {
@@ -503,13 +556,18 @@ export function createSupperScene(canvas) {
   bakehouse();
   reduced.addEventListener('change', settle);
   return {
+    finishPass() {
+      if (frame == null || scene?.from == null) return;
+      cancelAnimationFrame(frame);
+      draw(Infinity);
+    },
     show(next) {
       if (destroyed) return;
       cancelAnimationFrame(frame);
       previous = scene?.plates.length === next.plates.length ? scene : null;
       scene = {...next, plates: [...next.plates]};
       started = performance.now();
-      draw(!previous && !next.result ? Infinity : started);
+      draw(!previous && !next.result && next.from == null ? Infinity : started);
     },
     destroy() {
       destroyed = true;

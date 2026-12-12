@@ -2,7 +2,8 @@ import {BUSINESSES, COLOURS, INGREDIENTS, SCHOOLS, SITES, valley} from './core.m
 import {CauldronRound, availablePickups, ingredients, nextRequest, nextStep} from './cauldron-core.mjs';
 import {attachFarmPanel} from './farm-panel.mjs';
 import {attachLibraryDoor} from './library-door.mjs';
-import {hasArt, paintActor, paintBarn, portrait, stamp, townFront} from './paint.mjs';
+import {hasArt, paintActor, paintBarn, portrait, showPicture, stamp, townFront} from './paint.mjs';
+import {paintPot} from './pot-picture.mjs';
 import {attachValley} from './valley.mjs';
 
 const byId = id => document.getElementById(id);
@@ -94,7 +95,7 @@ function stepWords(step, spoken) {
   const site = siteById[step.site];
   const place = site && names[site.id];
   switch (step.code) {
-    case 'first-visit': return `Dragons broke the barn. Go talk to the neighbour.`;
+    case 'first-visit': return `Broken barn? Go talk to the neighbour.`;
     case 'visit': return `Someone at the ${place} needs help. Go and talk to them.`;
     case 'gather': {
       const list = spoken ? countedNames(step.missing)
@@ -182,6 +183,27 @@ export function attachCauldron(scene) {
   const request = byId('barn-request');
   const panel = byId('cauldron-panel');
   const action = byId('farm-action');
+  const yard = byId('hearth');
+  const picture = document.createElement('canvas');
+  picture.id = 'pot-picture';
+  picture.width = 1440;
+  picture.height = 472;
+  let endPicture;
+  function paintMix(event = 'idle', item, problem) {
+    endPicture?.();
+    if (!round.recipe && !round.potion) return;
+    if (!picture.isConnected) yard.append(picture);
+    endPicture = showPicture(scene, picture, paintPot, {
+      pot: {...round.pot}, water: round.water > 0, potion: round.potion,
+      color: SCHOOLS.find(school => school.id === round.school)?.color ?? null,
+      event, item, problem,
+    }, event === 'idle' || event === 'fill' ? 0 : event === 'add' ? 420 : 720);
+  }
+  function clearMix() {
+    endPicture?.();
+    picture.remove();
+  }
+  panel.addEventListener('close', () => { if (!panel.open) clearMix(); });
   const potDrop = byId('pot-drop');
   const mixControls = byId('mix-controls');
   const marks = byId('jug-marks');
@@ -208,7 +230,8 @@ export function attachCauldron(scene) {
     voices.clear();
   }
 
-  function playSound(frequency, end = frequency, duration = .13) {
+  let plucked;
+  function playSound(frequency, end = frequency, duration = .13, instrument) {
     if (muted || !window.AudioContext) return;
     try {
       sound ??= new AudioContext();
@@ -217,7 +240,13 @@ export function attachCauldron(scene) {
       const now = sound.currentTime;
       tone.frequency.setValueAtTime(frequency, now);
       if (end !== frequency) tone.frequency.exponentialRampToValueAtTime(end, now + duration);
-      volume.gain.setValueAtTime(.04, now);
+      if (instrument === 'pluck') {
+        // A short attack and three quiet harmonics for the ribbon gate.
+        plucked ??= sound.createPeriodicWave(new Float32Array(5), new Float32Array([0, 1, .35, .14, .06]));
+        tone.setPeriodicWave(plucked);
+        volume.gain.setValueAtTime(.0001, now);
+        volume.gain.linearRampToValueAtTime(.052, now + .006);
+      } else volume.gain.setValueAtTime(.04, now);
       volume.gain.exponentialRampToValueAtTime(.001, now + duration);
       tone.connect(volume).connect(sound.destination);
       tone.onended = () => voices.delete(tone);
@@ -365,6 +394,7 @@ export function attachCauldron(scene) {
         const button = choice(text, label, () => {
           if (!round.fill(units)) return;
           render();
+          paintMix('fill');
           describe(message, `${waterName(units, divisions)} ready to pour.`, '💧');
           playSound(410);
         });
@@ -483,6 +513,7 @@ export function attachCauldron(scene) {
         describe(byId('barn-result'), '');
       }
       render();
+      if (!actor.site) paintMix();
       (actor.site ? request : panel).showModal();
       playSound(450);
     }
@@ -491,6 +522,7 @@ export function attachCauldron(scene) {
   function addItem(item) {
     if (!round.add(item)) return;
     render();
+    paintMix('add', item);
     describe(message, `Added ${INGREDIENTS[item].name}.`, INGREDIENTS[item].icon);
     playSound(350);
   }
@@ -535,7 +567,8 @@ export function attachCauldron(scene) {
       potDrop.classList.remove('ready-to-drop');
       if (!moved) return;
       suppressedClicks.add(source);
-      if (potDrop.contains(document.elementFromPoint(event.clientX, event.clientY))) addItem(item);
+      const target = document.elementFromPoint(event.clientX, event.clientY);
+      if (target === picture || potDrop.contains(target)) addItem(item);
     });
     for (const type of ['pointercancel', 'lostpointercapture']) {
       source.addEventListener(type, event => { if (drag?.id === event.pointerId) cancelDrag(); });
@@ -550,6 +583,7 @@ export function attachCauldron(scene) {
     const remove = itemControl(item, 'Return', () => {
       if (!round.takeOut(item)) return;
       render();
+      paintMix('remove', item);
       describe(message, `Returned ${INGREDIENTS[item].name}.`, INGREDIENTS[item].icon);
       playSound(300);
     });
@@ -575,6 +609,7 @@ export function attachCauldron(scene) {
   byId('pour').addEventListener('click', () => {
     const poured = round.pour();
     render();
+    if (poured) paintMix('pour');
     describe(message, poured ? 'Water in the pot.' : 'Fill the jug first.', '💧');
     playSound(poured ? 280 : 210);
   });
@@ -585,6 +620,7 @@ export function attachCauldron(scene) {
     const [picture, text] = reaction(result);
     if (result.ok) farms.changed();
     render();
+    paintMix('stir', result.item, result.problem);
     announceStir(text, result.ok && school ? school.spark[0] : picture);
     playSound(result.ok ? 520 + 30 * Math.max(0, SCHOOLS.indexOf(school)) : 230);
     if (result.ok) byId('close-cauldron').focus();
@@ -594,6 +630,7 @@ export function attachCauldron(scene) {
       if (!round.chooseSchool(school.id)) return;
       farms.changed();
       render();
+      paintMix('school');
       describe(message, `${school.name} magic.`, school.spark[0]);
       playSound(490 + SCHOOLS.indexOf(school) * 31);
       byId('close-cauldron').focus();
@@ -672,6 +709,7 @@ export function attachCauldron(scene) {
   function closeMixing() {
     cancelDrag();
     stopHearing();
+    clearMix();
     round.close();
     byId('cauldron-help').open = false;
     describe(message, '');

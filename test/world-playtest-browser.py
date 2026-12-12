@@ -124,14 +124,19 @@ def controls(tape, origin):
     expect(guide).to_be_visible()
     expect(guide).to_contain_text('barn')
     tape.frame('open')
-    # Match the engine and cauldron suites while also reporting the entire screen.
-    total = len(body.inner_text().split())
-    guide_words = len(page.locator('#guide').inner_text().split())
-    tape.metrics['visible words at open'] = total
+    # Report the full reading load, including the guide. Retain the engine
+    # suite's separate count of all non-guide tokens (icons and counts too).
+    tokens = body.inner_text().split()
+    guide_tokens = page.locator('#guide').inner_text().split()
+    outside = len(tokens) - len(guide_tokens)
+    words = sum(any(c.isalpha() for c in token) for token in tokens)
+    tape.metrics['visible words at open'] = words
     tape.metrics['visible guide at open'] = guide.inner_text()
-    tape.metrics['guide words at open'] = guide_words
-    tape.metrics['words outside the guide at open'] = total - guide_words
-    tape.require(total - guide_words <= 12, 'words', f'The opening shows {total - guide_words} words outside the guide.')
+    tape.metrics['guide words at open'] = len(guide_tokens)
+    tape.metrics['all tokens at open'] = len(tokens)
+    tape.metrics['tokens outside the guide at open'] = outside
+    tape.require(words <= 12, 'words', f'The opening shows {words} words including the guide.')
+    tape.require(outside <= 12, 'words', f'The opening shows {outside} tokens outside the guide.')
     tape.require(not page.locator('select').count(), 'select', 'The opening contains a select menu.')
     cdp = page.context.new_cdp_session(page)
     first_move = feel(tape, cdp, 'right', (1, 0))
@@ -143,9 +148,9 @@ def controls(tape, origin):
     for name, direction, reach in (
         ('down', (0, 1), 21), ('left', (-1, 0), 21), ('up', (0, -1), 21), ('small', (1, 0), 7),
     ):
-        # Reset on open ground between the neighbour and the pot, clear of the barn hit area.
-        walking['tap_world'](page, 312, 408)
-        walking['wait_for_position'](page, 312, 408)
+        # The neighbour steps sideways to greet us. Reset a tile below that moving hit area.
+        walking['tap_world'](page, 312, 456)
+        walking['wait_for_position'](page, 312, 456)
         feel(tape, cdp, name, direction, reach)
 
     measure = '''min => [...document.querySelectorAll('button, summary')]
