@@ -39,6 +39,23 @@ def push_bridge(page, cdp, cart, cut, before):
         # Compare the painting independently of the keyboard focus ring.
         return canvas.evaluate('node => node.toDataURL()')
 
+    # Below the wheels, sample the three cut spaces and two still empty.
+    # The exposed faces run from y=345 to 388 on the 1000 by 560 picture.
+    faces = """() => {
+        const node = document.querySelector('#mill-stage canvas');
+        const c = node.getContext('2d'), unit = node.width / 1000;
+        return [0, 1, 2, 3, 4].map(i => {
+            const pixels = c.getImageData((230 + 110 * i) * unit, 361 * unit, 90 * unit, 20 * unit).data;
+            return pixels.reduce((sum, channel) => sum + channel, 0);
+        });
+    }"""
+    unlit = page.evaluate(faces)
+
+    def expect_light(active):
+        # Touch moves can be coalesced until the next frame.
+        page.wait_for_function('([base, active]) => (' + faces + ')().every((v, i) => (v !== base[i]) === (i === active))',
+                               arg=[unlit, active], timeout=1200)
+
     parked = pose()
     for gesture in ('reverse', 'cancel', 'release'):
         # A resting thumb on the backdrop has not claimed either control.
@@ -51,7 +68,13 @@ def push_bridge(page, cdp, cart, cut, before):
         touch(cdp, 'touchMove', *other, ahead)
         assert pose() != parked, 'the held cart did not move'
         if gesture == 'reverse':
+            # The wheel starts 54 short of zero. Push into space two,
+            # then onto the overhang and back to the first space.
+            for distance, active in [(250, 1), (330, 2), (109, 0)]:
+                touch(cdp, 'touchMove', (0, x + canvas.bounding_box()['width'] * distance / 1000, y))
+                expect_light(active)
             touch(cdp, 'touchMove', start)
+            expect_light(None)
         elif gesture == 'cancel':
             # A second finger tries a different cut. Roll cannot steal the first finger's turn.
             ruler = cut.bounding_box()

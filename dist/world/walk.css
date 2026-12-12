@@ -569,7 +569,7 @@ body:has(#valley[open][data-view=caption]) #header-buttons { visibility: hidden;
   #valley[data-view=caption] #errand:has(.workbench) #day-text { margin: 0; flex: 1; }
 }
 
-@media (min-width: 500px) and (max-height: 480px) {
+@media (min-width: 480px) and (max-height: 480px) {
   /* Keep the activity link reachable without covering the traveller. */
   #valley[open][data-view=caption] {
     display: grid;

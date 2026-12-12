@@ -349,3 +349,48 @@ export function paintBarn(scene, actor) {
     flag.lineStyle(1.5, 0x613e28).strokeTriangle(1, -29, 29, -21, 1, -13);
   };
 }
+
+// The cart's tabby on the mill step, paws at ground level.
+export function millCat(scene, x, y) {
+  const g = scene.add.graphics().setPosition(x, y).setDepth(-.2);
+  const ink = 0x522c28, ginger = 0xff973b, stripe = 0xb64b23, cream = 0xfff3cf;
+  g.fillStyle(0x402519, .26).fillEllipse(0, -1, 32, 6);
+
+  // Ringed tail curls up behind the left ear.
+  for (const [width, colour] of [[7, ink], [4.5, ginger]]) {
+    g.lineStyle(width, colour).lineBetween(-9, -5, -16, -7)
+      .lineBetween(-16, -7, -19, -12).lineBetween(-19, -12, -19, -17);
+    g.fillStyle(colour).fillCircle(-16, -7, width / 2).fillCircle(-19, -12, width / 2);
+  }
+  g.lineStyle(1.8, stripe).lineBetween(-15, -5, -13, -9).lineBetween(-20, -9, -16, -11);
+  g.fillStyle(ink).fillCircle(-18, -17, 4).fillStyle(cream).fillCircle(-18, -17, 2.8);
+
+  g.fillStyle(ink).fillEllipse(-2, -9, 26, 18);
+  g.fillStyle(0xe97127).fillEllipse(-2, -9, 23.5, 15.5);
+  g.fillStyle(stripe).fillTriangle(-13, -10, -7, -7, -13, -7);
+  g.fillStyle(cream).fillEllipse(2, -8, 12, 13);
+  for (const foot of [-8, 0, 7]) {
+    g.fillStyle(ink).fillEllipse(foot, -2.8, 8, 6);
+    g.fillStyle(cream).fillEllipse(foot, -2.8, 6, 4);
+  }
+
+  g.fillStyle(ink).fillEllipse(2, -19, 26, 20);
+  g.fillStyle(ginger).fillEllipse(2, -19, 23.5, 17);
+  g.fillStyle(cream).fillEllipse(2, -15.8, 19, 8.8).fillTriangle(-4, -18, 2, -21, 8, -18);
+  for (const side of [-1, 1]) {
+    const ear = 2 + 12 * side, eye = 2 + 5 * side;
+    g.fillStyle(ink).fillTriangle(ear, -34, ear, -20, 2 + side, -26);
+    g.fillStyle(ginger).fillTriangle(ear - 1.2 * side, -31.5, ear - side, -19, 2 + side, -24);
+    g.fillStyle(0xffb29b).fillTriangle(ear - 2 * side, -29, ear - 2 * side, -23, ear - 6 * side, -25);
+    g.fillStyle(stripe).fillTriangle(eye - 2, -27, eye + 2, -27, eye, -23);
+    g.lineStyle(1.8, ink).lineBetween(eye - 2.2, -19, eye, -21).lineBetween(eye, -21, eye + 2.2, -19);
+    g.lineStyle(1, ink).lineBetween(2, -15.5, 2 + 2 * side, -14).lineBetween(2 + 2 * side, -14, eye, -15);
+    g.fillStyle(0xfb9275).fillEllipse(eye + 2 * side, -17, 3.5, 1.8);
+  }
+  g.fillStyle(stripe).fillTriangle(0, -27.5, 4, -27.5, 2, -22);
+  g.fillStyle(ink).fillTriangle(0, -17, 4, -17, 2, -15);
+  g.lineStyle(6, ink).lineBetween(8, -5, 16, -13).lineStyle(4, ginger).lineBetween(8, -5, 16, -13);
+  g.fillStyle(ink).fillCircle(17, -14, 5).fillStyle(cream).fillCircle(17, -14, 3.8);
+  g.fillStyle(0xe77d69).fillCircle(17, -13.5, 1.7);
+  return g;
+}

@@ -96,6 +96,11 @@ class FarmScene extends Phaser.Scene {
       this.gesture = null;
       this.flying = false;
       this.cauldron = attachCauldron(this);
+      // Follow updates the view just before rendering. After rotation the
+      // previous view can land the arrow on the nearby-place button.
+      camera.on(Phaser.Cameras.Scene2D.Events.FOLLOW_UPDATE, () => {
+        this.drawPointer(this.cauldron.guideTarget(this.hero), this.time.now);
+      });
       this.bindWalking();
       loadPanel.hidden = true;
       gameHost.dataset.ready = 'true';
@@ -314,7 +319,6 @@ class FarmScene extends Phaser.Scene {
     this.glints?.(time);
     this.hero.step?.(time, this.flying, this.still.matches);
     this.cauldron.setNearby(this.hero);
-    this.drawPointer(this.cauldron.guideTarget(this.hero), time);
     let budget = WALK_SPEED * Math.min(elapsed, 90) / 1000;
     const x = Number(this.keysHeld.has('ArrowRight')) - Number(this.keysHeld.has('ArrowLeft'));
     const y = Number(this.keysHeld.has('ArrowDown')) - Number(this.keysHeld.has('ArrowUp'));

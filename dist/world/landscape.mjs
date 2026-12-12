@@ -17,7 +17,7 @@ const lanes = [
   [28, 'M332 360 Q361 364 366 403'],
   [22, 'M1085 350 C1230 285 1345 417 1454 358 S1547 334 1588 356 Q1689 388 1700 312 T1752 216'],
   [22, 'M1500 341 C1490 425 1510 528 1631 559 S1810 565 1881 539'],
-  [24, 'M890 597 C953 583 991 665 1059 653 S1154 651 1198 732 S1243 844 1277 916'],
+  [24, 'M890 597 C950 597 928 668 973 668 H1193 C1247 668 1217 842 1277 916'],
   [20, 'M97 410 C37 460 89 508 63 550 S106 621 114 670 Q76 818 168 840 T408 888'],
   [19, 'M886 730 Q864 786 792 792'],
   [21, 'M1772 644 C1708 668 1718 774 1753 823 S1874 868 1877 927'],
@@ -542,7 +542,7 @@ function millRace(c) {
     dab(c, '#fffadc91', x + 5, y + 4, 4, .8);
   }
   const r = rng(517);
-  for (const [x,y] of [[1020,607],[977,672],[795,767],[764,822],[855,814],[1047,720],[947,791]]) {
+  for (const [x,y] of [[1020,607],[964,644],[795,767],[764,822],[855,814],[1047,720],[947,791]]) {
     reeds(c, x, y, r);
   }
   pads(c, 824, 803, r);
@@ -589,12 +589,47 @@ function watersidePaths(c) {
   c.restore();
 }
 
+// A few rows of the miller's wheat follow the high bank. Leave the path
+// itself open for the longest boards, right through to the bend.
+function wheat(c) {
+  const r = rng(704);
+  for (const [x, y, width] of [[1084, 594, 65], [1079, 607, 96], [1072, 620, 112], [1087, 633, 76],
+    [1152, 633, 42], [1103, 643, 25], [1144, 715, 39], [1149, 725, 50], [1173, 735, 26]]) {
+    swatch(c, x + width / 2, y, width * .58, 8, '#65481e55', r);
+    for (let i = 0; i < width; i += 3 + r() * 2) {
+      const u = x + i, v = y + Math.sin(i * .12) * 3 + 3 * r();
+      const h = 11 + r() * 10;
+      blades(c, u, v, h * .6, '#94713d', r);
+      c.save();
+      c.translate(u, v);
+      c.rotate(.22 + .21 * Math.sin(u / 17) + r() * .22);
+      dab(c, '#806333', 0, -h / 2, 1, h * .59);
+      dab(c, '#ffe47a', -.25, -h / 2, .45, h * .6);
+      dab(c, '#966135', 0, -h, 2.8, 5.8);
+      for (let j = 0; j < 4; j++) {
+        const d = j % 2 ? 1 : -1;
+        dab(c, d < 0 ? '#fff09a' : '#ffb944', d * 1.15, -h + 3 - j * 2, 1.2, 2.6, d * .47);
+      }
+      c.restore();
+    }
+  }
+  for (const [x,y] of [[1073,627], [1101,644], [1198,635], [1144,725]]) blossoms(c, x, y, r);
+}
+
 function ford(c) {
+  // The new lane crosses the brook head-on. Run water beneath the stones
+  // instead of covering the stream with the full width of the painted road.
+  c.save();
+  c.beginPath();
+  c.rect(969, 641, 65, 54);
+  c.clip();
+  millRace(c);
+  c.restore();
   for (let i = 0; i < 5; i++) {
-    const x = 974 + 11 * i, y = 628 + i * 4 + Math.sin(i * 2.4) * 4;
-    dab(c, '#674f39', x, y + 2, 6, 8, -.32);
-    dab(c, '#c8b792', x, y, 5.5, 7, -.32);
-    dab(c, '#fff3c3', x - 1, y - 3, 3.5, 2, -.32);
+    const x = 978 + 8.5 * i, y = 668 + Math.sin(i * 2.4) * 2, tilt = Math.cos(i) * .32;
+    dab(c, '#564432', x, y + 2, 5.2, 7, tilt);
+    dab(c, '#cec39c', x, y, 5, 6.5, tilt);
+    dab(c, '#fff3ce', x - 1, y - 3, 3, 2, tilt);
   }
 }
 
@@ -637,6 +672,7 @@ function paint(c, eachTile, map, features, visible) {
   millRace(c);
   roads(c, tracks, visible);
   ford(c);
+  wheat(c);
   watersidePaths(c);
   square(c);
   beds(c, eachTile);
