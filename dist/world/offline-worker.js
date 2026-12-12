@@ -1,6 +1,6 @@
 /* Generated for dist/world by scripts/build-world-offline.mjs. */
 const generation = {
-  "fingerprint": "d6539a0c8b3e4f17c4313f958b7d2adaa430e38e2cc4bf4c17a7fc3289ec29f1",
+  "fingerprint": "213a6e256ac28ad55ce7d7bedb9897b57c43590bb1ae29c2d56cedddb58940f3",
   "assets": [
     [
       "archive-core.mjs",
@@ -60,7 +60,7 @@ const generation = {
     ],
     [
       "birthday.mjs",
-      "528e8caf62dacbf3749d76ef84deaeca02595ecc08dc39847d860e3806c8430d"
+      "1cbebe549010b33206e4e99aa13d55a849cf51d81297542f7f681d9a311f1747"
     ],
     [
       "bookstall-scene.mjs",
@@ -212,7 +212,7 @@ const generation = {
     ],
     [
       "index.html",
-      "0f40edfc1d8a75b07bc07a3cd32355058657986e3b143dce880c78f3467b55bf"
+      "a4688bef69e46be246c0a68f5ae4d8f3dbd250005069ae1fff17fcb3b8d46eed"
     ],
     [
       "keepers-map.mjs",

@@ -71,9 +71,12 @@ export function attachBirthday(scene, round, farms, refresh, audio) {
       jars[kind] = showPicture(scene, b.querySelector('canvas'), paintJar, {kind, amount, from},
         animate && from !== amount ? 520 : 0);
       el(kind + '-ml').textContent = amount + ' mL';
+      const less = el('less-' + kind), focus = document.activeElement;
       b.disabled = !example.hidden || amount === 500;
-      el('less-' + kind).disabled = amount === 0;
-      el('less-' + kind).hidden = !example.hidden;
+      less.disabled = amount === 0;
+      less.hidden = !example.hidden;
+      if (example.hidden && focus === b && b.disabled) less.focus({preventScroll: true});
+      if (example.hidden && focus === less && less.disabled) b.focus({preventScroll: true});
       b.querySelector('span').hidden = !example.hidden;
     }
     shown = amounts;

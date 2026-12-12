@@ -88,6 +88,18 @@ def free_party(page):
     page.locator('#birthday-less-star').press('Enter')
     amounts(page, 200, 250)
     expect(page.locator('#birthday-reply')).not_to_have_attribute('data-state', 'match')
+    cloud, less = page.locator('#birthday-cloud'), page.locator('#birthday-less-cloud')
+    for _ in range(6):
+        cloud.press('Enter')
+    amounts(page, 500, 250)
+    expect(less).to_be_focused()
+    page.locator('#birthday-add').tap()
+    expect(page.locator('#birthday-reply')).to_contain_text('nothing went in')
+    amounts(page, 500, 250)
+    for _ in range(10):
+        less.press('Enter')
+    amounts(page, 0, 250)
+    expect(cloud).to_be_focused()
     assert records(page) == before, 'play, checks and worked help do not offer an idea'
     close_party(page, 'birthday-open')
     expect(plate).to_have_accessible_name('Plate 1, 1 puff')
