@@ -18,8 +18,8 @@ const tint = colour => Number.parseInt(content.colours[colour].slice(1), 16);
 // coordinates in the shared content, including when this map is folded.
 const pins = {
   farm: ['farmhouse', 121, 94], woods: ['tree', 527, 68], cafe: ['cafe', 697, 148],
-  mill: ['mill', 303, 118], ribbon: ['ribbon', 485, 160], ferry: ['ferry', 548, 291],
-  marsh: ['marsh', 368, 232], vadoalto: ['market', 213, 292], saules: ['landing', 84, 200],
+  mill: ['mill', 303, 118], ribbon: ['ribbon', 485, 164], ferry: ['ferry', 548, 291],
+  marsh: ['marsh', 368, 260], vadoalto: ['market', 213, 292], saules: ['landing', 84, 200],
   paris: ['book', 703, 259],
 };
 

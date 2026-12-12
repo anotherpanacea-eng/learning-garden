@@ -145,11 +145,23 @@ def compact_seals(browser, origin):
     page = browser.new_page(viewport={'width': 568, 'height': 320}, is_mobile=True, has_touch=True, service_workers='block')
     farm['begin'](page, origin)
     farm['explore'](page)
-    for action in ('Open valley map', 'Travel to Vadoalto', 'Pack a parcel'):
+    # On the smallest illustrated map, the heron used to intercept taps
+    # at the left of Bramble’s label even though the pictures were clear.
+    page.set_viewport_size({'width': 661, 'height': 480})
+    tap(page, 'Open valley map')
+    gate = page.get_by_role('button', name='Travel to Bramble’s gate', exact=True)
+    label = gate.locator('span').last
+    label.scroll_into_view_if_needed()
+    box = label.bounding_box()
+    page.touchscreen.tap(box['x'] + 12, box['y'] + box['height'] * .68)
+    expect(page.locator('#valley-title')).to_have_text('Bramble’s gate')
+    page.set_viewport_size({'width': 568, 'height': 320})
+    for action in ('Map', 'Travel to Vadoalto', 'Pack a parcel'):
         tap(page, action)
     reply = page.locator('#reed-feedback')
     travel = page.get_by_role('button', name='Go to Dot', exact=True)
-    for seal in ('Star', 'Shell', 'Leaf'):
+    for seal, width in (('Star', 568), ('Shell', 568), ('Star', 390), ('Leaf', 568)):
+        page.set_viewport_size({'width': width, 'height': 844 if width == 390 else 320})
         for _ in range(4):
             tap(page, 'Move up')
         tap(page, 'Print')
