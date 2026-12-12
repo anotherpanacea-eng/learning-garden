@@ -90,7 +90,15 @@ The foundation and walking specs landed in [PR538](https://github.com/anotherpan
 
 #### Engine world in production
 
-Home now opens the world. The Willowbank Library opens the earlier After the Storm app, and legacy bookmarks still reach their activities. Production replaced the earlier site after parity and save recovery were verified, at the owner's direction. The physical iPad check, private household play receipt and approved art are still pending. [Production release receipt](https://github.com/anotherpanacea-eng/learning-garden/pull/559#issuecomment-7620398463)
+Home now opens the world. The Willowbank Library opens the earlier After the Storm app, and legacy bookmarks still reach their activities. Production replaced the earlier site after parity and save recovery were verified, at the owner's direction. [Production release receipt](https://github.com/anotherpanacea-eng/learning-garden/pull/559#issuecomment-7620398463)
+
+#### Willowbank on December 12
+
+[Play Willowbank](https://after-the-storm-learning.anotherpanacea.workers.dev/world/). Open the parcel to follow Pip from the storm to the welcome-back supper. Choose **Ask around** to show the neighbours the label. Serve six tables to reach the first Keeper’s Page. Pick the same farm after sleep to find the page again. A separate day’s work takes a lantern to the café and a pennant to the ferry.
+
+[Repair requests and jug hints](https://github.com/anotherpanacea-eng/learning-garden/pull/576#issuecomment-7659644509) have local recordings. On December 12 the owner approved releasing the full valley stack through PR 578, lifting the preview hold on the guide, story and neighbour recordings. See [recording credits and terms](../NOTICE). The [Willowbank release](https://github.com/anotherpanacea-eng/learning-garden/pull/578#issuecomment-7660750615) includes the [spoken guide and story](specs/631-story-and-guide-voices.md), Pip’s visits and [Lucie’s offline Paris bookstall](specs/628-lucies-bookstall.md). The farm owns its story. The Library keeps its own explorer records. No story has been copied between them.
+
+The [six-act plan](specs/627-six-act-story-in-the-world.md) describes the earlier preview. The first page is now playable in the world, and [Act VI is complete in the Library](https://github.com/anotherpanacea-eng/learning-garden/pull/528#issuecomment-7660595997). A proposed next stop is the orchard keeper’s stall. Final art selection, physical iPad checks, VoiceOver and household play remain open.
 
 ## Guide errands and story chapters · November 8 release
 
@@ -326,13 +334,9 @@ The [352 opening and first chapter](specs/352-act-four-opening.md), with [366's 
 
 [The Act V project page and ending605](specs/605-act-five-projects.md) are proposed in a stacked Claude draft PR. The chosen path's project runs Make, the path's Show line, Change, and Keep with one of its three limit cards, all as codes. Binding a complete project ends Act V with an animated binding scene, the season line and an almanac line naming the project and its limit. Act VI's opening follows in 606.
 
-[Act VI's opening606](specs/606-act-six-opening.md) is proposed in a stacked Claude draft PR: Continue the story after the Act V ending, Nuria's letter 6 (English), chapter 1 with a goods-sorting game, chapter 2 with an animated map of the three Ways, a which-Way puzzle and keeping the exchange plan as a code. The long rain follows in 607, the first journey and Hollis's return in 608, and page 6 and the ending in 609.
+The Library’s [Act VI opening](specs/606-act-six-opening.md) takes the explorer from Nuria’s letter through sorting parcels and choosing an exchange plan. [The long rain](specs/607-act-six-rain.md) brings the water to the village with a warning card and a flood post, even if this explorer has no saved Act IV plan.
 
-[The long rain607](specs/607-act-six-rain.md) is proposed in a Claude draft PR. It adds the rain and the runner's card, a shelf game, the French warning card at three depths (choose or build, then Send; French reviewed by the three-model panel), and the water arriving by the kept Act IV plan or spec 120 §12's missing-plan fallback, with an animated flood post: *Warned in time*.
-
-[The first journey and someone new608](specs/608-act-six-journey.md) is proposed in a stacked Claude draft PR: pack the first parcel (apples at the bottom, drawings on top), send it, Léon's letter 8 (English), and Hollis coming home up the river path, with an animated heron.
-
-[The Opening of the Ways609](specs/609-act-six-ending.md) is proposed in a stacked Claude draft PR. After supper, reading Hollis's letter (page 6) ends Act VI. The ending has Bramble's ribbons tied on each Way, its season line, the almanac line and the village line, *The Ways are open*. This completes the six-act story's endings.
+For [the first journey](specs/608-act-six-journey.md), pack the apples at the bottom and the drawings on top. Send the parcel and watch Hollis come home up the river path. After supper, read Hollis’s letter, the sixth Keeper’s Page, to reach [The Opening of the Ways](specs/609-act-six-ending.md).
 
 ## Reviewed release · October 31
 
