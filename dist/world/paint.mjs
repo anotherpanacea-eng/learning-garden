@@ -24,6 +24,43 @@ export function sprite(scene, name, x, y, width, depth = 0) {
   return art;
 }
 
+// Short, interruptible illustrations. Paint the first frame synchronously and
+// leave the last one on the surface. No action waits for an animation.
+export function showPicture(scene, canvas, paint, data, duration) {
+  const c = canvas.getContext('2d');
+  if (!c) return;
+  const view = {...data, stamp(key, x, y, width) {
+    const name = key === 'petal' ? 'flower' : key;
+    if (!hasArt(scene, name)) return false;
+    const {source, cutX, cutY, cutWidth: w, cutHeight: h} = scene.textures.get(atlas).get(name);
+    const height = width * h / w;
+    c.drawImage(source.image, cutX, cutY, w, h, x - width / 2, y - height / 2, width, height);
+    return true;
+  }};
+  const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let frame;
+  const start = performance.now();
+  function stop() {
+    cancelAnimationFrame(frame);
+    motion.removeEventListener('change', finish);
+    window.removeEventListener('pagehide', finish);
+  }
+  function draw(now) {
+    const t = duration && !motion.matches ? Math.min(1, Math.max(0, (now - start) / duration)) : 1;
+    c.save();
+    c.scale(2, 2);
+    paint(c, view, t);
+    c.restore();
+    if (t < 1) frame = requestAnimationFrame(draw);
+    else stop();
+  }
+  function finish() { draw(start + duration); }
+  motion.addEventListener('change', finish);
+  window.addEventListener('pagehide', finish);
+  draw(start);
+  return stop;
+}
+
 function shadow(scene, x, y, width, height, depth) {
   return scene.add.ellipse(x, y, width, height, 0x394932, .25).setDepth(depth);
 }
