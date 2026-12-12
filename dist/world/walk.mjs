@@ -243,6 +243,7 @@ class FarmScene extends Phaser.Scene {
   setFlying(active) {
     this.stopWalking();
     this.flying = active;
+    document.getElementById('broom-mode').setAttribute('aria-pressed', String(active));
     this.hero.setAlpha(active ? .8 : 1);
     if (!active) {
       const land = landingPoint(this.farm, this.hero);

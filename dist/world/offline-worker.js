@@ -1,6 +1,6 @@
 /* Generated for dist/world by scripts/build-world-offline.mjs. */
 const generation = {
-  "fingerprint": "57f1a2e38e7b8ccace4f799c18c6c5af9d0378f61d125fbc3ca21c4f4e256dbe",
+  "fingerprint": "9e778151d82758542a7622aed93289b58330f220ed8ad70d6bfae3ec24e1a745",
   "assets": [
     [
       "art/willowbank.json",
@@ -16,7 +16,7 @@ const generation = {
     ],
     [
       "cauldron.mjs",
-      "a4c6d6806823f88d645f2519893a461caaf1e3c9479de6422fca695577ab9f72"
+      "60fe372a492181f55b0d6782e15c6eb23bbd764bf93990d55b1527ece87d3b26"
     ],
     [
       "content/valley.json",
@@ -44,7 +44,7 @@ const generation = {
     ],
     [
       "index.html",
-      "2ac7357d9752d91c2c523ca1da3ac2a66ae07afa7b80abcc72596f1fefb11955"
+      "23ddc8922692e14d586a58571b4daa65936e05cd0d5e8dbba660c608c428586c"
     ],
     [
       "landscape.mjs",
@@ -88,11 +88,11 @@ const generation = {
     ],
     [
       "walk.css",
-      "8475f30fc51d07232c0be3219250786320f633eb97530f86417c29f713f515c6"
+      "35a624d72a17f92846386b76689dda53b6c05cd77f17f23a2165b3c67b55cc7a"
     ],
     [
       "walk.mjs",
-      "743a92d95bfccdd1986ad20886636fad5f11d9d58630cfd11630a11ff4ef6911"
+      "d847df1b954e57ac2a5497e43689b7f653dca2b9edd2e3e8a2c1f382bf0a324d"
     ]
   ]
 };

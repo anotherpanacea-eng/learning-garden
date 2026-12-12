@@ -423,6 +423,9 @@ body:has(#valley[open][data-view=caption]) :is(#guide,footer) { visibility: hidd
   #valley-stops button > :first-child { height: 30px; font-size: 1.3rem; }
   #valley-stops button > :last-child { background: none !important; color: inherit !important; border: none; box-shadow: none; padding: 0; }
   #valley-stops button[aria-current=true] { background: #285147; color: #fff6dc; }
+  #leave-map { min-width: 44px; }
+  #leave-map span { display: none; }
+  #leave-map::after { content: '×'; font-size: 1.4rem; font-weight: bold; }
   #valley .dialog-heading { flex-wrap: wrap; margin-bottom: 5px; }
   #valley .dialog-heading button { padding-inline: 6px; font-size: .9rem; }
   #valley-title { font-size: 1.12rem; }

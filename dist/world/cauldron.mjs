@@ -186,6 +186,7 @@ export function attachCauldron(scene) {
   const mixControls = byId('mix-controls');
   const marks = byId('jug-marks');
   const stirButton = byId('stir');
+  byId('map-sound').append(byId('mute-world').querySelector('svg').cloneNode(true));
   const muteButtons = document.querySelectorAll('[data-mute-world]');
   const hear = byId('hear-request');
   const hearHelp = byId('hear-help');
@@ -674,7 +675,6 @@ export function attachCauldron(scene) {
   broom.addEventListener('click', () => {
     if (!round.broom) return;
     scene.setFlying(!scene.flying);
-    broom.setAttribute('aria-pressed', String(scene.flying));
     describe(worldMessage, scene.flying ? 'You are flying.' : 'Back on the ground.', '🧹');
     playSound(550);
   });
