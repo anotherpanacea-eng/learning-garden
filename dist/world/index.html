@@ -14,6 +14,7 @@
   <link rel="stylesheet" href="./quay.css">
   <link rel="stylesheet" href="./bookstall.css">
   <link rel="stylesheet" href="./first-page.css">
+  <link rel="stylesheet" href="./orchard.css">
 </head>
 <body>
   <header>
@@ -217,7 +218,62 @@
       <button class="local-toy" id="quay-open" type="button" hidden>Deliver a picture</button>
       <button class="local-toy" id="reed-open" type="button" hidden></button>
       <button class="local-toy" id="counter-open" type="button" hidden></button>
+      <button class="local-toy" id="market-open" type="button" hidden>Market</button>
       <button id="visit-room"></button>
+    </div>
+  </dialog>
+
+  <dialog id="market" aria-labelledby="market-title">
+    <div class="dialog-heading">
+      <div>
+        <span>Willowbank · Weekly market</span>
+        <h1 id="market-title" tabindex="-1">Three red apples</h1>
+      </div>
+      <button id="market-sound" data-mute-world aria-label="Mute world sounds" aria-pressed="false"></button>
+      <button id="market-close" aria-label="Leave the market">×</button>
+    </div>
+    <p id="market-wait" role="status"></p>
+    <div id="market-green" hidden>
+      <div id="market-stalls" role="group" aria-label="Choose a stall">
+        <button id="market-apples">Apples</button>
+        <button id="market-spoon">Spoon</button>
+        <button id="market-ribbon">Ribbon</button>
+      </div>
+      <section id="market-window" aria-label="At the stall">
+        <canvas id="market-scene" width="1440" height="720" role="img"></canvas>
+        <p id="market-ask"></p>
+        <div class="market-row">
+          <button id="market-story" aria-controls="market-tale" aria-expanded="false">Stay for a story</button>
+          <button id="market-help" aria-controls="market-example" aria-expanded="false">Count with Pip</button>
+        </div>
+        <div id="market-tale" hidden></div>
+        <div id="market-example" hidden>
+          <div id="market-count" role="status"></div>
+          <div id="market-steps" aria-hidden="true"></div>
+          <button id="market-next"></button>
+        </div>
+      </section>
+      <section id="market-board" aria-label="Practice US cents">
+        <div id="market-tag"><span id="market-price"></span><span id="market-paid"></span></div>
+        <div class="market-row">
+          <strong id="market-total" role="status"></strong>
+          <button id="market-undo">Undo</button>
+          <button id="market-clear">Clear</button>
+        </div>
+        <canvas id="market-dish" width="960" height="292" role="img"></canvas>
+        <div id="market-coins">
+          <button id="market-1" aria-label="Add a penny, 1 cent"><canvas width="128" height="128" aria-hidden="true"></canvas>Penny</button>
+          <button id="market-5" aria-label="Add a nickel, 5 cents"><canvas width="128" height="128" aria-hidden="true"></canvas>Nickel</button>
+          <button id="market-10" aria-label="Add a dime, 10 cents"><canvas width="128" height="128" aria-hidden="true"></canvas>Dime</button>
+        </div>
+        <div id="market-instructions">Practice US cents · Tap a coin in the dish to take it back.</div>
+        <button id="market-offer"></button>
+        <p id="market-feedback" role="status"></p>
+      </section>
+      <div id="market-town">
+        <button id="market-share" hidden>Show the town my idea</button>
+        <span id="market-pin" role="status" hidden>An apple on the post for your idea.</span>
+      </div>
     </div>
   </dialog>
 
