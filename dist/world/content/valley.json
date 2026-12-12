@@ -134,9 +134,9 @@
       "icon": "🌳",
       "x": 168,
       "y": 840,
-      "story": "A boat is leaving for the far bank.",
-      "route": "#bac",
-      "room": "French ferry"
+      "story": "Pip has a postcard for Léon. His bell boat is here!",
+      "route": "#library/copy",
+      "room": "Pip’s Copy"
     },
     {
       "id": "paris",

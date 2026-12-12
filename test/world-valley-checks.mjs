@@ -9,7 +9,7 @@ import {rooms} from '../dist/room-registry.mjs';
 
 const farm = farmFromTiled(JSON.parse(readFileSync(new URL('../dist/world/maps/farm.json', import.meta.url))));
 const {barn, stops} = content;
-const routes = new Set([...rooms.map(room => room.route), '#cafe', '#post/ferry', '#mercado', '#bac', '#archive']);
+const routes = new Set([...rooms.map(room => room.route), '#cafe', '#post/ferry', '#mercado', '#archive']);
 assert.equal(new Set(stops.map(stop => stop.id)).size, 10);
 for (const stop of stops) {
   assert.ok(routeTo(farm, farm.spawn, stop), stop.name);

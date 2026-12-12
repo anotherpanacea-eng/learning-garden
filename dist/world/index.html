@@ -10,6 +10,7 @@
   <link rel="stylesheet" href="./mill.css">
   <link rel="stylesheet" href="./counter.css">
   <link rel="stylesheet" href="./reed.css">
+  <link rel="stylesheet" href="./quay.css">
 </head>
 <body>
   <header>
@@ -198,9 +199,143 @@
     <div id="local-stop">
       <p id="stop-story"></p>
       <button class="local-toy" id="mill-open" type="button" hidden>Build a bridge</button>
+      <button class="local-toy" id="quay-open" type="button" hidden>Deliver a picture</button>
       <button class="local-toy" id="reed-open" type="button" hidden></button>
       <button class="local-toy" id="counter-open" type="button" hidden></button>
       <button id="visit-room"></button>
+    </div>
+  </dialog>
+
+  <dialog id="quay" aria-labelledby="quay-title">
+    <div class="dialog-heading">
+      <h1 id="quay-title">Les Saules</h1>
+      <button id="quay-hear" type="button" aria-label="Hear the address" hidden>Hear</button>
+      <button id="quay-sound" type="button" data-mute-world aria-label="Mute world sounds" aria-pressed="false"></button>
+      <button id="quay-close" type="button" aria-label="Back to Les Saules">×</button>
+    </div>
+    <p id="quay-away" role="status"></p>
+    <div id="quay-wait" aria-hidden="true">
+      <div id="leon-visit">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 180" fill="none" stroke="#4b2b30" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">
+          <path d="M9 150Q58 142 100 151Q188 137 246 152Q225 178 116 172Q26 174 9 150Z" fill="#6bcadb" stroke="#397e95" stroke-width="2.4"/>
+          <path d="M15 108Q111 86 245 99Q222 149 124 157Q31 151 15 108Z" fill="#9d552e"/>
+          <path d="M21 108Q119 89 239 99" stroke="#ffc574" stroke-width="4"/>
+          <path d="M150 104L141 126M181 101L173 124M212 100L204 119" stroke-width="10"/>
+          <path d="M150 104L141 126M181 101L173 124M212 100L204 119" stroke="#e8a35c" stroke-width="5"/>
+          <path d="M66 94Q49 105 37 108Q43 118 56 116L48 120L80 122Z" fill="#2679a4"/>
+          <path d="M73 74Q52 93 67 122H125Q139 91 115 72Z" fill="#ffae3b"/>
+          <path d="M96 96Q121 88 122 117L88 120Z" fill="#ffdf91" stroke="none"/>
+          <path d="M70 76Q52 78 43 90L52 90L47 101Q67 96 71 83Z" fill="#cd3a32"/>
+          <path d="M65 74Q99 89 122 72L128 85Q102 101 66 87Z" fill="#e34d3c" stroke-width="3"/>
+          <path d="M78 84Q102 90 119 82" stroke="#ffac77" stroke-width="2.5"/>
+          <circle cx="117" cy="90" r="6" fill="#ffd25e" stroke-width="2.4"/>
+          <path d="M69 83Q85 77 95 93Q98 112 65 115L52 114L58 108L48 106Q61 101 69 83Z" fill="#237d9d"/>
+          <path d="M67 104L75 94M75 107L86 98M57 104L70 91" stroke="#69ede0" stroke-width="3.5"/>
+          <path d="M60 38L46 42L58 50L47 55L59 60Q77 97 119 78Q151 64 128 29Q104 8 60 38Z" fill="#1776a7"/>
+          <path d="M56 42L79 37M57 54L71 51" stroke="#6bdfd8" stroke-width="3.6"/>
+          <path d="M63 62Q82 65 92 47L122 46L130 68Q107 91 73 76Z" fill="#fff4d6" stroke-width="2.6"/>
+          <path d="M70 53Q81 31 109 31Q129 34 132 53Q119 74 99 72Q78 70 70 53Z" fill="#fa9039" stroke="#7c3a2f" stroke-width="2"/>
+          <path d="M54 63L73 58L83 65Q69 77 56 70Z" fill="#fff5d7" stroke-width="2.2"/>
+          <path d="M85 62H94" stroke="#de5035" stroke-width="6.5"/>
+          <ellipse cx="109" cy="51" rx="16.4" ry="17.8" fill="#fff2d2" stroke-width="3"/>
+          <ellipse cx="110" cy="52" rx="12.5" ry="14.8" fill="#512930" stroke-width="1.7"/>
+          <ellipse cx="110" cy="50" rx="10.3" ry="12.6" fill="#281e2c" stroke="none"/>
+          <circle cx="105" cy="45" r="5.1" fill="#fff" stroke="none"/>
+          <circle cx="114" cy="56" r="2.1" fill="#ffdf8c" stroke="none"/>
+          <path d="M125 58L164 63Q140 78 126 74Q119 69 125 58Z" fill="#f18a2d" stroke-width="2.7"/>
+          <path d="M124 63H153L131 69Z" fill="#913d2f" stroke="none"/>
+          <path d="M123 63Q127 47 139 50L166 62Q142 60 123 63Z" fill="#3b596a" stroke-width="2.8"/>
+          <path d="M132 54L142 55" stroke="#abd7cd" stroke-width="2.5"/>
+          <g transform="rotate(-8 91 28)">
+            <path d="M58 35Q37 14 68 8Q101 1 123 14Q134 22 121 30Z" fill="#285986"/>
+            <path d="M62 18Q75 8 105 12" stroke="#6bb8db" stroke-width="4"/>
+            <path d="M57 28Q84 14 122 24V35L61 38Z" fill="#e04039" stroke-width="2.7"/>
+            <path d="M58 36Q86 19 135 31Q145 36 130 38Q96 32 67 42Z" fill="#223b58" stroke-width="2.7"/>
+            <path d="M73 35Q99 27 125 32" stroke="#ffd271" stroke-width="2.8"/>
+            <path d="M85 12H105V25H85Z" fill="#ffcf5d" stroke-width="2.4"/>
+            <path d="M86 14L95 20L104 13" stroke-width="1.8"/>
+            <path d="M57 15Q44 12 48 5Q54 4 57 9Q62 2 67 9L76 11Q73 17 66 18Q60 20 59 27Q49 26 57 15Z" fill="#7ce6f2" stroke="#264e68" stroke-width="2.4"/>
+            <path d="M53 9L58 12M63 14L67 13" stroke="#fffbe4" stroke-width="2.6"/>
+          </g>
+          <path d="M18 111L17 59Q17 42 34 43H40Q51 42 46 53" stroke-width="9"/>
+          <path d="M18 111L17 59Q17 42 34 43H40Q51 42 46 53" stroke="#bc7440" stroke-width="4"/>
+          <g transform="rotate(-8 35 72)">
+            <circle cx="38" cy="52" r="5" fill="#ffd663" stroke-width="2.4"/>
+            <path d="M20 80Q25 76 25 66Q25 55 37 55Q47 55 48 67Q48 75 54 79V82H20Z" fill="#ed9b27" stroke-width="3"/>
+            <path d="M29 73Q28 59 36 59L42 74Z" fill="#ffda54" stroke="none"/>
+            <path d="M31 69Q30 62 35 61" stroke="#fffadd"/>
+            <ellipse cx="37" cy="83" rx="17" ry="4" fill="#703727" stroke-width="2.8"/>
+            <path d="M22 81Q35 77 51 81" stroke="#ffce59" stroke-width="3"/>
+            <circle cx="37" cy="86" r="5.8" fill="#ffdf68" stroke-width="2.4"/>
+          </g>
+          <path d="M14 107Q154 136 245 95C232 148 174 167 108 165Q28 164 14 107Z" fill="#ad4e29" stroke-width="4.5"/>
+          <path d="M23 120Q159 152 240 106L225 126Q158 161 30 136Z" fill="#326f93" stroke-width="3"/>
+          <path d="M32 134Q157 159 225 124" stroke="#fff2b4" stroke-width="3.1"/>
+          <path d="M48 147Q149 172 205 139" stroke="#773624" stroke-width="2.8"/>
+          <path d="M104 155Q154 160 191 147" stroke="#ed9e52" stroke-width="2.6"/>
+          <path d="M13 101C73 120 175 123 246 91L244 103C178 136 61 132 15 113Z" fill="#f0a849"/>
+          <path d="M17 105Q57 119 119 119M211 107L241 96" stroke="#fff0a7" stroke-width="3"/>
+          <path d="M34 113H35M116 122H117M230 104H231" stroke-width="5.2"/>
+          <g transform="translate(75 137) rotate(22)">
+            <circle r="17" stroke-width="16"/>
+            <circle r="17" stroke="#fff5d8" stroke-width="10"/>
+            <path d="M-6 -22H6L4 -12H-4ZM-6 22H6L4 12H-4ZM-22 -6V6L-12 4V-4ZM22 -6V6L12 4V-4Z" fill="#f24b3a" stroke-width="1.6"/>
+          </g>
+          <g transform="translate(187 107) rotate(5)">
+            <path d="M-36 -34Q-36 -39 -29 -39H31Q36 -39 36 -34V23L23 36H-31Q-36 36 -36 31Z" fill="#fff1c0"/>
+            <path d="M-30 30H18M-30 30V-33H30V16" stroke="#bc6542" stroke-dasharray="3 4" stroke-width="1.6"/>
+            <path d="M35 23L22 22L23 35Z" fill="#ffb25d" stroke-width="2.2"/>
+            <path d="M0 -5L8 24" stroke-width="5"/>
+            <path d="M0 -5L8 24" stroke="#f8c359" stroke-width="2.3"/>
+            <g transform="translate(0 -4) rotate(-12)" stroke-width="2.4">
+              <path d="M0 0L-21 -20L0 -17Q10 -14 0 0Z" fill="#ee5943"/>
+              <path d="M0 0L20 -21L17 0Q14 10 0 0Z" fill="#ffcb3a"/>
+              <path d="M0 0L21 20L0 17Q-10 14 0 0Z" fill="#318eca"/>
+              <path d="M0 0L-20 21L-17 0Q-14 -10 0 0Z" fill="#87c94b"/>
+              <circle r="4.5" fill="#ffbc3c"/>
+            </g>
+          </g>
+          <path d="M6 151Q22 153 13 133Q25 135 29 148Q38 140 51 159Q37 155 28 162Z" fill="#7ce2eb" stroke="#367190" stroke-width="2.5"/>
+          <path d="M24 158L38 160M110 171L147 169M85 167H99" stroke="#edffea" stroke-width="3.7"/>
+          <path d="M245 139Q240 122 253 123Q261 130 245 139Z" fill="#90eff7" stroke="#37667b" stroke-width="2.6"/>
+          <path d="M219 168L254 161Q254 177 214 177Q162 174 177 163Q192 151 246 157Z" fill="#81ae46" stroke="#345737" stroke-width="2.6"/>
+          <path d="M221 167Q195 162 193 146L207 149L211 138Q217 141 222 149Q231 140 236 143L231 153L242 150Q235 164 221 167Z" fill="#ff9992" stroke-width="2.6"/>
+          <path d="M211 154L220 163L228 154" stroke="#ffdf80" stroke-width="5"/>
+        </svg>
+      </div>
+    </div>
+    <div id="quay-play" hidden>
+      <div id="quay-stage">
+        <div id="quay-picture" aria-hidden="true"></div>
+        <div id="quay-windows" role="group" aria-label="Six windows" aria-describedby="quay-layout"></div>
+        <button id="quay-card" type="button" aria-label="Pick up the card" aria-describedby="quay-layout"></button>
+      </div>
+      <div id="quay-controls">
+        <p id="quay-layout" class="mill-sr"></p>
+        <svg id="quay-postmark" viewBox="0 0 200 96" aria-hidden="true">
+          <g stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" fill="none">
+            <g transform="translate(140 47) rotate(10)">
+              <circle r="41" stroke-width="2.5"/>
+              <circle r="36" stroke-dasharray="1 4" stroke-width="2.5"/>
+              <circle r="30"/>
+              <path d="M-18 12H19L12 20H-10Q-17 18-18 12ZM0 11V-22L17 5H0M-4-14L-17 6H-4Z" stroke-width="2.5"/>
+              <path d="M0 -23h10l-3 3 3 3H0Z" fill="currentColor"/>
+              <path d="M-19 -14h8m-4-4v8M-20 0q0 5-4 5" stroke-width="2"/>
+            </g>
+            <path d="M9 37q13-11 27 0t27 0t27 0t27 0M9 48q13-11 27 0t27 0t27 0t27 0M9 59q13-11 27 0t27 0t27 0t27 0" stroke-width="2.5"/>
+          </g>
+        </svg>
+        <button id="quay-address" type="button" aria-label="Pick up the card from the address" aria-describedby="quay-layout" hidden></button>
+        <div id="quay-kept-address" aria-hidden="true" hidden></div>
+        <div id="quay-gifts" role="group" aria-label="Choose a picture" hidden></div>
+        <p id="quay-feedback" role="status" aria-atomic="true"></p>
+        <div id="quay-actions">
+          <button id="quay-help" type="button" aria-expanded="false">Help</button>
+          <button id="quay-free" type="button" aria-pressed="false">My card</button>
+          <button id="quay-kept" type="button" hidden>Last picture</button>
+          <button id="quay-next" type="button">Next</button>
+        </div>
+      </div>
     </div>
   </dialog>
 
