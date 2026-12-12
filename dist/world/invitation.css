@@ -88,20 +88,7 @@
   #barn-request:has(#pip-thanks:not([hidden])) #barn-reveal { width: min(100%, 81svh); margin-bottom: 4px; }
   #pip-thanks { margin-block: 5px; font-size: 1rem; }
 }
-@media (max-height: 540px) and (min-width: 450px) and (max-width: 539px) {
-  #cauldron-panel[open]:has(#carry-potion:not([hidden])) {
-    display: grid; grid-template-columns: 43% minmax(0,1fr);
-    grid-template-rows: auto auto 1fr; gap: 3px 8px;
-    width: calc(100% - 12px); padding: 7px; max-height: calc(100svh - 12px);
-  }
-  #cauldron-panel:has(#carry-potion:not([hidden])) h1 { font-size: 1rem; }
-  #cauldron-panel:has(#carry-potion:not([hidden])) .dialog-heading { gap: 2px; margin-bottom: 0; }
-  #cauldron-panel:has(#carry-potion:not([hidden])) #pot-picture { height: 127px; }
-  #mix-done { grid-column: 2; grid-row: 1; }
+@media (max-height: 540px) and (min-width: 450px) {
   #carry-potion { width: auto; }
-  #school-choice { grid-column: 2; grid-row: 2 / 4; }
-  #school-choice h2 { margin-top: 0; }
-  #school-options { gap: 4px; }
-  #school-options button { padding-inline: 4px; font-size: .88rem; }
-  #round-message { grid-column: 1; grid-row: 3; }
+  #cauldron-panel:has(#school-choice[hidden]) #mix-done { grid-row: 1 / 4; align-content: center; }
 }

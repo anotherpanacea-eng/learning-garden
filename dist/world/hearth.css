@@ -136,7 +136,7 @@
   #cauldron-panel h2 { margin-bottom: 3px; }
   #cauldron-panel .recipe-pictures { min-height: 44px; }
 }
-@media (max-height: 540px) and (min-width: 540px) {
+@media (max-height: 540px) and (min-width: 450px) {
   #cauldron-panel { padding: 8px; max-height: calc(100svh - 12px); }
   #cauldron-panel[open]:has(#pot-picture) {
     display: grid;
@@ -166,4 +166,19 @@
   #cauldron-panel:has(#pot-picture) #round-message { grid-column: 1; grid-row: 3; }
   #school-choice h2 { margin-top: 0; }
   #school-options button { padding-inline: 6px; }
+}
+@media (max-height: 540px) and (min-width: 450px) and (max-width: 539px) {
+  #cauldron-panel[open]:has(#pot-picture) {
+    grid-template-columns: 174px minmax(0,1fr);
+    width: calc(100% - 12px); padding: 7px;
+  }
+  #cauldron-panel h1, #cauldron-panel h2 { font-size: .93rem; }
+  #cauldron-panel #mix-ingredients button { padding-inline: 2px; }
+  #cauldron-panel #pour { padding-inline: 5px; }
+  #cauldron-panel .dialog-heading { gap: 2px; margin-bottom: 4px; }
+  #cauldron-panel :is(.dialog-actions,.recipe-pictures) { gap: 3px; }
+  #cauldron-panel #recipe-pictures .stamp { height: 20px; }
+  #cauldron-panel .mix-tools section { gap: 3px; padding-inline: 3px; }
+  #pot-picture { height: 127px; }
+  #school-options button { padding-inline: 4px; font-size: .88rem; }
 }
