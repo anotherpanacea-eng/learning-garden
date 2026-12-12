@@ -1,0 +1,31 @@
+# 631 · Someone to tell the story
+
+[LG-91 custody](https://github.com/anotherpanacea-eng/fleet-coordination/issues/1900) · Private valley preview, on [the first Keeper’s Page](629-first-keepers-page.md), with [the seven world readings](https://github.com/anotherpanacea-eng/learning-garden/pull/576) included. The owner liked the new readings and authorized narration of the guide and Act I. Keep the rest of the preview off production.
+
+## Two readers
+
+Choose a friendly, unhurried storyteller for Pip’s parcel and the old map. Give “Nobody is peeling anything” the weight Dot thinks it deserves. Let the beat after “Sponge” last a moment. Use a clear second voice for the next step, the same adult helper who reads the two jugs. Keep the five neighbour readings from 630 intact. Use premade adult English stock voices, never clones, children or impersonations. Follow [610 §15](610-world-on-an-engine.md). Record only fictional authored prose. No child names, responses, farms, local notes, transcripts of play or data from any device go into production. Ship edited local recordings with credits in NOTICE and no remote service in play.
+
+**Open the book.** Hearing is optional. Read the same scene paragraphs shown in [first-page.json](../../dist/world/content/first-page.json), including Pip’s remembered morning before the storm text. On the supper route, say the current number served when it appears. With six already served, mention the neighbours still eating when the pages start drying. At the feast remember whether Pip still has to find the parcel. Do not say Dot is on her way if the parcel has been left behind. Keep the reveal behind the existing actions. Hear never advances a scene or marks anything read.
+
+**Read the old map.** Include all three amounts. In the water-stained reading keep the heron clue and say “smudged word” for each illegible spot. Read the guide question with Mira identified, then the fictional-map limit, once each. Stop a reading if the player turns the page or changes the amount. Keep the existing caption, glossary, brook and orchard controls. No spoken instructions or elapsed time are required to operate them.
+
+**Help me find it.** Keep all the existing guide states and the pictured next step. Read the first visit, other destinations, cauldron, each delivery, coven, egg and open play as in the [guide](../../dist/world/cauldron.mjs). For the changing ingredient list, first name the potion and the instruction to find supplies. Then read just the missing amounts in their pictured order. Record each amount with its noun in a single take. For example, “For the barn potion, find these. Two moon petals. One acorn.” After picking one flower, “One moon petal. One acorn.” Never replay the full recipe as if those ingredients were still outstanding. Stop the old hint on a step change, including a change of amount at the same site, when opening a dialog, or on a new visit. Avoid interrupting a reading merely because the same scene redraws.
+
+## Play and access
+
+Keep the existing Hear buttons, including when the device has no local voice. No autoplay. Use the same sound context and mute as 630. Activate audio on tap, fetch whole local files and decode locally. One reading at a time. Repeat restarts the reading. Mute, dismissal, changing the source, leaving the page and switching farms silence pending loads and queued audio as well as active speech. A delayed failure never speaks over a new view. Keep useful local-only English fallback and a readable failure state. The other changing activity descriptions still use a local voice, with better quality choices preferred where available. Leave Library and language preferences, phonics and all saves untouched.
+
+Several short phrases share the same speaker. Group them into short local tracks with cue times where useful, leaving silence between takes. Avoid a large decoded library sitting in memory. Do not clip first or last syllables, carry neighbours across a cut or miss the last amount. Keep the spoken quantities exact. Add the tracks and cues to the existing offline manifest. No runtime generation, new player settings or save fields.
+
+## Teaching and evidence
+
+This is another way to hear the same Act I encounters from [49](49-six-act-curriculum.md) and [120](120-keeper-of-the-ways.md). December 12 study of [Jane](https://github.com/kentlangley/Jane/blob/a5c5a7384cbb6decff698eb0b386067444a33dde/LESSONS.md) and [Marble research](https://github.com/withmarbleapp/os-taxonomy/blob/d0e68328407b5c60a45f1e40bc0ef3a4e601284e/data/teaching-research.json) informed optional spoken examples and contrasts. No external teaching text or code. Keep the existing [strand](../six-act-strands.md) and [hard prerequisite](../../curriculum/marble/dependencies.json) candidates, with no new coverage or performance claim.
+
+- M1-I. Compare the whole order with the smaller shopping list after one pickup. Count the objects and try another order. Counting mt_yqAL6O5i_v needs one-to-one correspondence mt_WcfaSfVT33 and cardinality mt_dmNvjroCPT.
+- At supper, keep the visible example, uneven contrast, supported sharing, new group size and later return of 629. M2 repeated groups mt_PZ909yPrEC → mt_OvyoRo47K- → mt_dmNvjroCPT → mt_WcfaSfVT33. Each arrow points to a hard prerequisite.
+- Ask where the old brook goes, then bring the orchard outline over it. Keep the limits on the comparison. M5 position mt_qeZYF6HZ4o has no hard prerequisite. H1 questioning mt_TTzJTF-OkG depends on mt_2GDBmKCJxs and mt_VXcua6-txq. The same learning boundaries as 629 apply.
+
+## Check the result
+
+Check the full finite set of guide states, both routes at the feast and every reading amount. Listen for missing words, changing counts, unwanted neighbours, attribution and the two smudges. Test repeated Hear, mute, a superseded load, small screens and the reading buttons by touch and keyboard. With device speech unavailable and the network off, hear the changing guide, take the parcel, serve six tables, read the map, sleep, restart and hear it again. Verify the farm and explorer separation in 629. Repeat the real game checks, including the live seven. Browser evidence is separate from the owner listening on a physical iPad.
