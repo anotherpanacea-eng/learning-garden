@@ -201,6 +201,33 @@ def failures_and_stale_decode(browser, origin):
     context.close()
 
 
+def stir_during_hint(browser, origin):
+    context = browser.new_context(has_touch=True, viewport={'width': 1024, 'height': 768})
+    context.add_init_script(PROBE)
+    page = context.new_page()
+    page.set_default_timeout(15000)
+    start_visit(page, origin)
+    reach(page, 264, 408, 'Talk to the neighbour')
+    tap(page, 'Close request')
+    reach(page, 312, 312, 'Pick a moonpetal')
+    reach(page, 456, 408, 'Pick an acorn')
+    reach(page, 552, 312, 'Pick a moonpetal')
+    reach(page, 360, 408, 'Open the cauldron')
+    for label in ('Add a moonpetal', 'Add a moonpetal', 'Add an acorn', 'Fill halfway', 'Pour'):
+        tap(page, label)
+    page.locator('#cauldron-help summary').tap()
+    page.evaluate('__voiceProbe.delay = true')
+    page.locator('#hear-help').tap()
+    page.wait_for_function('__voiceProbe.pending.length === 1')
+    count = starts(page)
+    tap(page, 'Stir')
+    expect(page.locator('#mix-done')).to_be_visible()
+    expect(page.locator('#hear-help')).to_be_hidden()
+    page.evaluate('__voiceProbe.pending.splice(0).forEach(item => item.resolve())')
+    no_late_audio(page, count, 0)
+    context.close()
+
+
 def main():
     chrome = os.environ.get('CHROME_PATH')
     options = {'executable_path': chrome} if chrome else {'channel': 'chromium'}
@@ -208,6 +235,7 @@ def main():
         origin = f'http://127.0.0.1:{server.server_port}'
         try:
             with pw.chromium.launch(args=['--enable-unsafe-swiftshader'], **options) as browser:
+                stir_during_hint(browser, origin)
                 bundled_offline(browser, origin)
                 failures_and_stale_decode(browser, origin)
                 print('World voices: real decoded speech offline, repeat, mute/close, local fallback, retry and stale decode cancellation passed.')

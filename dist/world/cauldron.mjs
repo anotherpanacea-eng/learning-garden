@@ -544,6 +544,7 @@ export function attachCauldron(scene) {
   function renderRecipe() {
     const recipe = round.recipe;
     mixControls.hidden = round.potion || !recipe;
+    if (mixControls.hidden && panel.open && help.open) reader.stop(helpStatus);
     stirButton.hidden = mixControls.hidden;
     byId('mix-done').hidden = !mixControls.hidden;
     byId('mix-done').textContent = round.potion && round.job ? delivery(round.job) : 'The town is mended!';
