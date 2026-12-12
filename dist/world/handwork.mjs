@@ -50,7 +50,7 @@ export function showHandwork(scene, panel, canvas, view, choose) {
   if (!view.ready) return stop;
   const events = new AbortController();
   const {signal} = events;
-  let held;
+  let held, resting;
 
   function paint(hand) {
     stop?.();
@@ -64,8 +64,17 @@ export function showHandwork(scene, panel, canvas, view, choose) {
     paint();
   }
 
+  // A thumb on the backdrop can be the browser's primary touch. Only
+  // one finger may work, and a press on a control never counts as rest.
+  function lift(e) {
+    if (e.pointerId === resting) resting = undefined;
+  }
+  for (const type of ['pointerup', 'pointercancel']) panel.addEventListener(type, lift, {signal});
   panel.addEventListener('pointerdown', e => {
-    if (held || !e.isPrimary) {
+    if (e.isPrimary && e.pointerType === 'touch') {
+      resting = !held && !e.target.closest('button, summary, canvas') ? e.pointerId : undefined;
+    }
+    if (held || (!e.isPrimary && resting === undefined)) {
       cancel();
       e.preventDefault();
       return;
@@ -105,7 +114,11 @@ export function showHandwork(scene, panel, canvas, view, choose) {
   }
   canvas.addEventListener('pointermove', follow, {signal});
   canvas.addEventListener('pointerup', follow, {signal});
-  for (const name of ['pointercancel', 'lostpointercapture']) canvas.addEventListener(name, cancel, {signal});
+  for (const name of ['pointercancel', 'lostpointercapture']) {
+    canvas.addEventListener(name, e => {
+      if (held?.id === e.pointerId) cancel();
+    }, {signal});
+  }
   for (const name of ['blur', 'resize']) window.addEventListener(name, cancel, {signal});
   document.addEventListener('visibilitychange', cancel, {signal});
   panel.addEventListener('scroll', cancel, {signal});

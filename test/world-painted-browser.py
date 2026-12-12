@@ -173,7 +173,12 @@ def by_hand(page):
         page.mouse.up()
         here('Blue')
 
-    sweep(paper, neighbour)
+    # A thumb already resting on the backdrop leaves the other hand free.
+    thumb = (0, 12, 24)
+    touch(cdp, 'touchStart', thumb)
+    touch(cdp, 'touchStart', thumb, (1, x, y))
+    touch(cdp, 'touchMove', thumb, (1, u, v))
+    touch(cdp, 'touchEnd')
     here('Light the lantern')
     press(page, 'Back to the path')
     press(page, 'Open valley map')

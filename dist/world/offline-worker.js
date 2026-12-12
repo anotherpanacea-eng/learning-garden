@@ -1,6 +1,6 @@
 /* Generated for dist/world by scripts/build-world-offline.mjs. */
 const generation = {
-  "fingerprint": "248052f01408fd0c1ee0e73e68ec6cb23c985b50a0f2e1faabaccc481f391c84",
+  "fingerprint": "412721e1541434bdb893bc182cdc0fe567f0dd09f0bf66b2c9f350a412731410",
   "assets": [
     [
       "art/willowbank.json",
@@ -80,7 +80,7 @@ const generation = {
     ],
     [
       "handwork.mjs",
-      "6e92d035d8875dcfbc51d5cbff2310dc1576a9383e2901d6bb385bd7f4e7d46a"
+      "37ae1fa70b74b7b6cd845c13ea531ccb2108d28364c71729c6a0cdcb0c576b5c"
     ],
     [
       "hearth.css",
