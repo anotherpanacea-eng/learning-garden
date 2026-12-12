@@ -1,6 +1,6 @@
 /* Generated for dist/world by scripts/build-world-offline.mjs. */
 const generation = {
-  "fingerprint": "bf5570fc3a62b1eeda3e73325c7662b6be582a26500cd436d9c00521c7f84733",
+  "fingerprint": "372fdba49d3ed8ed995a3ec97be0dfab732a4a5a211361366f712372cd06fa05",
   "assets": [
     [
       "archive-core.mjs",
@@ -120,7 +120,7 @@ const generation = {
     ],
     [
       "farm-panel.mjs",
-      "3f50fc487f180f7dbdd7de841c67a31c54ec2b90fb19f7d7dbd8f14312fd4859"
+      "0b71ded1bb29730e50f057d2a94382b411769b718321f1f34fb204811993afac"
     ],
     [
       "farm-store.mjs",
@@ -160,7 +160,7 @@ const generation = {
     ],
     [
       "index.html",
-      "db0e890f9f31d6e4eb0ab870de03077300fbbff5dfcc379a2b6a75b3dc22005f"
+      "ae70e5cd52f8bcf61b6c94b7cccae3cfc575460c2ba0478c5be0ce03724ca88b"
     ],
     [
       "keepers-map.mjs",
@@ -205,6 +205,14 @@ const generation = {
     [
       "mooring.mjs",
       "34c4b854614c0260ba0678cd57a5c5269c70fdf49959b2f1fd70bcfba453431f"
+    ],
+    [
+      "morning.css",
+      "45e89e9fdf386273af5bcef149498e61cbaf3982536eee76809475b1bb150e18"
+    ],
+    [
+      "morning.mjs",
+      "0bf32d7974983c8a5c9fab8472f81e378a89d1bdea05f834f34eb02c6d7542b7"
     ],
     [
       "narration.mjs",
@@ -296,7 +304,7 @@ const generation = {
     ],
     [
       "valley.mjs",
-      "f7aae4cc2cf6b3ecd658c0c09867323c5a241c6d023126a2a5c2a91507df5787"
+      "9a136b58736e741a8d4467f7714f72828674fac0c652a2e45cbb2edcd99f629b"
     ],
     [
       "vendor/phaser.esm.min.js",

@@ -2,7 +2,7 @@ import {valley as content} from './core.mjs';
 import {advanceDay} from './valley-core.mjs';
 import {attachRiverbank} from './riverbank.mjs';
 import {attachMooring, windowStory} from './mooring.mjs';
-import {envelope, hasArt, millCat, sprite, stamp} from './paint.mjs';
+import {envelope, hasArt, millCat, showPicture, sprite, stamp} from './paint.mjs';
 import {giveToDot} from './reed-core.mjs';
 import {attachFirstPage} from './first-page.mjs';
 import {attachBookstall} from './bookstall.mjs';
@@ -13,6 +13,7 @@ import {showHandwork} from './handwork.mjs';
 import {attachMill} from './mill.mjs';
 import {attachCounter} from './counter.mjs';
 import {attachSquare} from './square.mjs';
+import {paintMorning} from './morning.mjs';
 import {playEvening} from './evening.mjs';
 
 const byId = id => document.getElementById(id);
@@ -108,7 +109,7 @@ export function attachValley(scene, round, farms, library, audio) {
   const cat = millCat(scene, 922, 616);
   const map = byId('valley-map'), panel = byId('valley');
   const actions = byId('day-actions'), craft = byId('craft'), visit = byId('visit-room');
-  const unfold = byId('unfold'), evening = byId('evening');
+  const unfold = byId('unfold'), evening = byId('evening'), boat = byId('paper-boat');
   const buttons = new Map();
   const painting = scene.add.graphics().setDepth(.1);
   const carried = scene.add.graphics();
@@ -174,6 +175,11 @@ export function attachValley(scene, round, farms, library, audio) {
     river.stop();
     mooring.stop();
     if (scene.visit) scene.frameVisit(null);
+    if (!boat.hidden) {
+      boat.hidden = true;
+      boat.onclick = null;
+      audio.stopNotes();
+    }
     stopCraft?.();
     stopCraft = undefined;
     workbench.remove();
@@ -359,6 +365,35 @@ export function attachValley(scene, round, farms, library, audio) {
     craft.removeAttribute('aria-hidden');
     craft.replaceChildren(play);
   }
+  function wake(day) {
+    const note = day.lantern && day.pennant
+      ? '“Your ' + day.lantern + ' light and ' + day.pennant + ' flag got me home. I folded you a boat!” — Rabbit'
+      : 'Good morning! The last boat made it home.';
+    draw('morning', note);
+  }
+
+  function floatBoat(day) {
+    const view = {lantern: content.colours[day.lantern], pennant: content.colours[day.pennant], trip: 0};
+    const canvas = boat.querySelector('canvas');
+    boat.hidden = false;
+    stopCraft = showPicture(scene, canvas, paintMorning, view, 0);
+    boat.onclick = () => {
+      stopCraft?.();
+      view.trip = view.trip === 1 ? 2 : 1;
+      const duck = view.trip === 1;
+      const words = byId('day-text');
+      words.textContent = duck ? 'A challenger! Who’ll reach the reeds first?' : 'Back we go. Where’s that duckling?';
+      const finish = duck ? 'The duckling wins by a beak! Back the other way?' :
+        'The boat wins! The duckling is looking for breakfast.';
+      stopCraft = showPicture(scene, canvas, (c, data, t) => {
+        paintMorning(c, data, t);
+        if (t === 1) words.textContent = finish;
+      }, view, 2800);
+      if (!stopCraft) words.textContent = finish;
+      playSound(duck ? 460 : 620, duck ? 745 : 430, .33, 'pluck');
+    };
+  }
+
   function draw(view, reaction = '') {
     byId('header-buttons').querySelector('details').open = false;
     stopScene();
@@ -367,13 +402,17 @@ export function attachValley(scene, round, farms, library, audio) {
     const current = here(), next = places.get(destination);
     const ready = current === next;
     const watching = day.phase === 'dusk' && ready && view !== 'map';
+    const dawn = view === 'morning';
+    const souvenir = ready && day.phase === 'paper' && day.lantern && day.pennant;
     const folded = view !== 'map' && !watching;
     const carrying = day.phase === 'hang' || day.phase === 'fly';
     const visiting = folded && !ready && !reaction && view !== 'made';
     const invitation = visiting && invitations[current.id];
     panel.classList.toggle('detour', visiting && carrying);
-    panel.dataset.view = watching ? 'evening' : folded ? 'caption' : 'map';
-    byId('valley-title').textContent = watching ? 'The last boat' : folded ? current.name : 'Willowbank Valley';
+    panel.dataset.view = dawn ? 'morning' : watching ? 'evening' : folded ? 'caption' : 'map';
+    byId('valley-title').textContent = dawn ? (souvenir ? 'Rabbit’s note' : 'Good morning') :
+      watching ? 'The last boat' : folded ? current.name : 'Willowbank Valley';
+    if (dawn && souvenir) floatBoat(day);
     unfold.hidden = !folded && !watching;
     evening.hidden = !watching;
     if (watching) stopEvening = playEvening(evening, day);
@@ -412,6 +451,7 @@ export function attachValley(scene, round, farms, library, audio) {
       if (colour) control.style.setProperty('--swatch', content.colours[colour]);
       control.addEventListener('click', run);
       actions.append(control);
+      return control;
     }
 
     function make(colour) {
@@ -424,9 +464,9 @@ export function attachValley(scene, round, farms, library, audio) {
       const replies = {
         hang: 'Pip grins. “I can see the ' + day.colour + ' light from the bridge!”',
         fly: 'Dot points. “The ' + day.colour + ' flag is flying! Look, a boat!”',
-        dusk: 'Good morning! The light and the flag are still up.',
       };
-      draw('made', replies[day.phase]);
+      if (day.phase === 'dusk') wake(changed);
+      else draw('made', replies[day.phase]);
     }
     if (invitation) actions.append(invitation[0]);
     if ((visiting && !carrying) || (reaction && day.phase === 'paper')) {
@@ -436,6 +476,17 @@ export function attachValley(scene, round, farms, library, audio) {
     else if (action) button(action, () => make());
     else for (const colour of Object.keys(content.colours)) {
       button(colour[0].toUpperCase() + colour.slice(1), () => make(colour), colour);
+    }
+    if (souvenir && !dawn) button('Read Rabbit’s note', () => wake(day));
+    if (farms.temporary && (watching || dawn)) {
+      const offer = button('Keep this farm', () => {
+        offer.focus({preventScroll: true});
+        farms.keepHere(() => {
+          offer.remove();
+          actions.firstElementChild.focus();
+        });
+      });
+      offer.className = 'keep-day';
     }
     for (const [stop, control] of buttons) {
       control.setAttribute('aria-current', String(current === stop));
@@ -453,7 +504,7 @@ export function attachValley(scene, round, farms, library, audio) {
     ].filter(Boolean).join('   /   ');
     mailStrip();
     story.entrance(folded ? current.id : null,
-      !watching && (!folded || current.id === 'farm' || current === cafe));
+      !watching && !dawn && (!folded || current.id === 'farm' || current === cafe));
     toBook.hidden = current?.id !== 'paris';
     toQuay.hidden = current !== landing;
     toReed.hidden = !['marsh', 'vadoalto'].includes(current?.id);
