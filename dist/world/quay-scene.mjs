@@ -178,6 +178,18 @@ export function createQuayScene(canvas, handle, overlay) {
       string(c, knotX, knotY, a, b);
       paintCard(c, gift, a, b, 138 - 56 * lift, drop ? 1 - lift : 0);
     } else {
+      // A loop of the same cord peeks out above the card before a pull.
+      c.save();
+      c.beginPath();
+      c.moveTo(x - 12, y - 63);
+      c.bezierCurveTo(x - 39, y - 112, x + 42, y - 112, x + 12, y - 63);
+      c.lineWidth = 12;
+      c.strokeStyle = '#5b3029';
+      c.stroke();
+      c.lineWidth = 6;
+      c.strokeStyle = '#fff19f';
+      c.stroke();
+      c.restore();
       paintCard(c, gift, x, y, 138);
     }
     if (time < 1) frame = requestAnimationFrame(draw);

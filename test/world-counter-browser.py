@@ -239,9 +239,12 @@ def play_outside(page, label, lowest, pitches, control='#counter-open'):
     expect(page.locator(control)).to_be_focused()
     page.wait_for_function("""y => {
       const {camera} = window.__worldWalk();
-      const screen = document.querySelector('#game canvas').getBoundingClientRect();
-      return camera.height === 320 && screen.y + (y - camera.y) * screen.height / camera.height <
-        document.querySelector('#valley').getBoundingClientRect().top;
+      const canvas = document.querySelector('#game canvas');
+      const screen = canvas.getBoundingClientRect();
+      // Léon’s landing zooms out to show the boat below the walker.
+      const foot = screen.y + (y - camera.y) * screen.height / camera.height;
+      return screen.height === 320 && Math.abs(camera.height * camera.zoom - canvas.height) < 1 &&
+        foot > 0 && foot < document.querySelector('#valley').getBoundingClientRect().top;
     }""", arg=lowest)
     # Record the notes scheduled through Web Audio, including repeated pitches.
     page.evaluate("""() => {

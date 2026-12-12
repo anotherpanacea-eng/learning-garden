@@ -1,7 +1,8 @@
 import {valley as content} from './core.mjs';
 import {advanceDay} from './valley-core.mjs';
 import {attachRiverbank} from './riverbank.mjs';
-import {bellBoat, envelope, hasArt, millCat, showPicture, sprite, stamp} from './paint.mjs';
+import {attachMooring, windowStory} from './mooring.mjs';
+import {envelope, hasArt, millCat, showPicture, sprite, stamp} from './paint.mjs';
 import {giveToDot} from './reed-core.mjs';
 import {attachQuay} from './quay.mjs';
 import {attachReed} from './reed.mjs';
@@ -109,7 +110,7 @@ export function attachValley(scene, round, farms, library, audio) {
   const river = attachRiverbank(scene, places.get('vadoalto'), marsh, ferry, audio);
   const reed = attachReed(round, farms, () => { refresh(); mailStrip(); }, audio, () => travel(ferry));
   const landing = places.get('saules');
-  const boat = bellBoat(scene, landing.x - 49, landing.y + 104);
+  const mooring = attachMooring(scene, landing, panel, audio);
   const quay = attachQuay(round, farms, refresh, audio);
   const toQuay = byId('quay-open');
   const toReed = byId('reed-open'), give = byId('give-mail');
@@ -122,7 +123,10 @@ export function attachValley(scene, round, farms, library, audio) {
   landmark(scene, 'bramble', gate.x - 51, gate.y + 10, 40, '🧙').setDepth(-.3);
   const bird = landmark(scene, 'magpie', gate.x - 85, gate.y + 9, 25, '🐦').setDepth(-.3);
   const square = attachSquare(scene, cafe, gate, bird, audio);
-  new ResizeObserver(() => { if (scene.visit) scene.fitCamera(); }).observe(panel);
+  new ResizeObserver(() => {
+    if (scene.visit) scene.fitCamera();
+    mooring.fit();
+  }).observe(panel);
 
   const destination = document.createElement('span');
   destination.id = 'delivery-destination';
@@ -135,6 +139,7 @@ export function attachValley(scene, round, farms, library, audio) {
   function stopScene() {
     square.stop();
     river.stop();
+    mooring.stop();
     if (scene.visit) scene.frameVisit(null);
     stopCraft?.();
     stopCraft = undefined;
@@ -145,6 +150,7 @@ export function attachValley(scene, round, farms, library, audio) {
 
   function refresh(handingOver = false) {
     const {lantern: light, pennant: flag, phase, colour} = round.day ?? {};
+    mooring.place(round.quay);
     const stop = panel.open && here();
     if (stop && invitations[stop.id]) {
       const line = localStory(stop, round.day ?? {phase: 'paper'});
@@ -155,7 +161,6 @@ export function attachValley(scene, round, farms, library, audio) {
       }
     }
     painting.clear();
-    boat(round.quay?.gift);
     river.place(round, handingOver);
     square.place(round);
     paintBridge(crossing, round.bridge);
@@ -257,7 +262,7 @@ export function attachValley(scene, round, farms, library, audio) {
       return round.mail?.carried ? 'Nuria can print another letter.' : 'Help Nuria mail her storm sketch.';
     }
     if (stop.id === 'saules' && round.quay) {
-      return 'Léon kept your picture ' + round.quay.level + ' the ' + round.quay.sign + '.';
+      return windowStory(round.quay);
     }
     return stop.story;
   }
@@ -272,9 +277,10 @@ export function attachValley(scene, round, farms, library, audio) {
   };
   function invite(stop) {
     const guest = byId(invitations[stop.id][1]).firstElementChild.cloneNode(true);
+    const picture = stop === landing && round.quay;
     const pair = stop === marsh && round.marsh;
     const meal = stop === cafe && round.supper, row = stop === gate && round.ribbons;
-    if (!meal && !row && !pair) {
+    if (!meal && !row && !pair && !picture) {
       craft.replaceChildren(guest);
       return;
     }
@@ -294,13 +300,17 @@ export function attachValley(scene, round, farms, library, audio) {
     const play = document.createElement('button');
     play.type = 'button';
     play.className = 'play-portrait';
-    const label = pair ? 'Play frog calls, morning ' + pair.morning + ', later ' + pair.later : meal
+    const label = picture ? 'Ring the bell. ' + windowStory(picture) : pair ? 'Play frog calls, morning ' + pair.morning + ', later ' + pair.later : meal
       ? 'Count ' + meal.guests + (meal.guests === 1 ? ' plate' : ' plates') + ' of ' + meal.bites +
         (meal.bites === 1 ? ' puff, ' : ' puffs, ') + (meal.guests * meal.bites) + ' in all'
       : 'Play ' + row.part.join(', ') + (row.repeats === 1 ? ' once' : ' ' + row.repeats + ' times');
     play.setAttribute('aria-label', label);
     play.append(guest);
-    play.addEventListener('click', () => pair ? river.listen(play) : square.play(stop.id, play));
+    play.addEventListener('click', () => {
+      if (picture) void mooring.play(play, picture);
+      else if (pair) river.listen(play);
+      else square.play(stop.id, play);
+    });
     craft.removeAttribute('aria-hidden');
     craft.replaceChildren(play);
   }
@@ -407,7 +417,8 @@ export function attachValley(scene, round, farms, library, audio) {
       // The mail strip takes up an extra row, even on a detour.
       const foot = {cafe: 65, ribbon: 54, ferry: 19, marsh: 49, vadoalto: 32,
         mill: round.mail?.carried ? 42 : 0}[current.id] ?? (round.mail?.carried ? 12 : 0);
-      if (foot) scene.frameVisit(current, panel, foot);
+      if (current === landing) scene.frameVisit(current, panel, 134, 74);
+      else if (foot) scene.frameVisit(current, panel, foot);
     }
     panel.scrollTop = 0;
     if (panel.open) actions.firstElementChild.focus({preventScroll: true});
@@ -475,7 +486,10 @@ export function attachValley(scene, round, farms, library, audio) {
     event.target.closest('.local-toy')?.focus({preventScroll: true});
   }, true);
   toMill.addEventListener('click', () => { if (here()?.id === 'mill') void mill.open(); });
-  toQuay.addEventListener('click', () => { if (here() === landing) void quay.open(); });
+  toQuay.addEventListener('click', () => {
+    mooring.stop();
+    if (here() === landing) void quay.open();
+  });
   toReed.addEventListener('click', () => {
     river.stop();
     const id = here()?.id;

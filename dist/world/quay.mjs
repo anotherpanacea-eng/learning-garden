@@ -7,13 +7,19 @@ const windowName = ({level, sign}) => capital(level) + ' the ' + sign;
 const directions = ({across, from, level}) => !across ? windowName({sign: from, level}) :
   'One ' + (across > 0 ? 'right' : 'left') + ' of the ' + from + ', then ' + (level === 'above' ? 'up' : 'down');
 
+export function ringBell(audio, {sign, level}) {
+  const bell = [523.25, 659.25, 784][signs.indexOf(sign)] * (level === 'above' ? 1.5 : 1);
+  audio.playSound(bell, bell, .48);
+  audio.playSound(bell * 2.01, bell * 2, .27);
+}
+
 export function attachQuay(round, farms, refresh, audio) {
   const dialog = byId('quay'), title = byId('quay-title'), hear = byId('quay-hear');
   const help = byId('quay-help'), free = byId('quay-free'), kept = byId('quay-kept'), next = byId('quay-next');
   const pictures = byId('quay-gifts'), label = byId('quay-address'), reply = byId('quay-feedback');
   const handle = byId('quay-card'), windows = byId('quay-windows'), board = byId('quay-stage');
   const layout = byId('quay-layout'), keepsake = byId('quay-kept-address');
-  let stage, art, pack, request, own, overlay, practice, index, grip, hover;
+  let stage, art, pack, request, own, overlay, practice, index, grip, hover, pressed;
   const pullLayer = document.createElement('canvas');
   pullLayer.id = 'quay-pull';
   pullLayer.hidden = true;
@@ -83,10 +89,11 @@ export function attachQuay(round, farms, refresh, audio) {
     } else if (guiding) {
       const dest = address(card);
       reply.textContent = 'From the ' + card.from + ' to the ' + dest.sign + '. ' + windowName(dest) + '.';
-    } else reply.textContent = !round.quay && !own && !index ? 'Tap a window.' : '';
+    } else reply.textContent = !round.quay && !own && !index ? 'Tap or drag.' : '';
   }
 
   function show(animate = true, drop = null) {
+    pressed = null;
     const replay = looking(), sheet = current();
     const card = replay ? {...round.quay, from: round.quay.sign, across: 0} : sheet.card;
     const gift = replay ? round.quay.gift : sheet.gift;
@@ -121,9 +128,7 @@ export function attachQuay(round, farms, refresh, audio) {
       refresh();
     }
     show(true, drop);
-    const bell = [523.25, 659.25, 784][signs.indexOf(sign)] * (level === 'above' ? 1.5 : 1);
-    audio.playSound(bell, bell, .48);
-    audio.playSound(bell * 2.01, bell * 2, .27);
+    ringBell(audio, picture);
     if (result !== 'gift') audio.playSound(315, result === 'washing' ? 130 : 525, .39);
   }
 
@@ -171,7 +176,7 @@ export function attachQuay(round, farms, refresh, audio) {
   function pick() {
     if (grip || !stage || looking()) return;
     board.classList.add('choosing');
-    if (!reply.textContent) reply.textContent = 'Tap a window.';
+    if (!reply.dataset.outcome && !overlay) reply.textContent = 'Tap a window.';
     focus(windows.firstElementChild);
   }
   function land(e) {
@@ -195,6 +200,24 @@ export function attachQuay(round, farms, refresh, audio) {
       e.stopPropagation();
     }, true);
   }
+  // Closing practice or changing an address can put a real delivery
+  // under a finger that is still down. Only a press on this page counts.
+  dialog.addEventListener('pointerdown', e => {
+    if (!grip && e.button === 0) pressed = e.target.closest('#quay-play button');
+  }, true);
+  dialog.addEventListener('click', e => {
+    const control = e.target.closest('#quay-play button');
+    if (e.detail && control && control !== pressed) {
+      e.preventDefault();
+      e.stopPropagation();
+    }
+    pressed = null;
+  }, true);
+  // Native Space activates on release. Enter repeats can otherwise follow
+  // focus from picking the picture to ringing the first window.
+  dialog.addEventListener('keydown', e => {
+    if (e.key === 'Enter' && e.repeat) e.preventDefault();
+  });
   for (const tool of [handle, label]) {
     tool.addEventListener('pointerdown', e => {
       if (!stage || grip || e.button !== 0 || looking()) return;
@@ -210,10 +233,14 @@ export function attachQuay(round, farms, refresh, audio) {
       tool.addEventListener(type, e => { if (grip?.id === e.pointerId) release(true); });
     }
   }
-  window.addEventListener('blur', () => release(true));
+  function cancelPress() {
+    pressed = null;
+    release(true);
+  }
+  window.addEventListener('blur', cancelPress);
   window.addEventListener('resize', aligned);
   dialog.addEventListener('scroll', aligned);
-  document.addEventListener('visibilitychange', () => { if (document.hidden) release(true); });
+  document.addEventListener('visibilitychange', () => { if (document.hidden) cancelPress(); });
 
   function startAction() {
     audio.stopHearing();
@@ -259,6 +286,7 @@ export function attachQuay(round, farms, refresh, audio) {
     audio.speak(layout.textContent + ' ' + feedback);
   });
   function cleanUp() {
+    pressed = null;
     release(false);
     audio.stopHearing();
     audio.stopNotes();

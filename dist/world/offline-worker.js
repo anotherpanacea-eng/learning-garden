@@ -1,6 +1,6 @@
 /* Generated for dist/world by scripts/build-world-offline.mjs. */
 const generation = {
-  "fingerprint": "bf6a35c65830894c4c323b566a86da4e06d987632a25c73cb38fdb43b8adeecc",
+  "fingerprint": "16eca11328554753e12bda0571feab3a9058219f521608ad67e76287736e270e",
   "assets": [
     [
       "art/willowbank.json",
@@ -84,7 +84,7 @@ const generation = {
     ],
     [
       "index.html",
-      "939caff9748f2a5a6abc0b31587c2a0a7a0ad455fd5ff36b93481263fb611a61"
+      "cfe6b240a570d510d9717f618cf0a8ffdd4834e5189831091b416078a57b3400"
     ],
     [
       "landscape.mjs",
@@ -123,12 +123,20 @@ const generation = {
       "5bd3d29fcd91d39cd2fdf8b2d8c1551c45a8457ea2b2da5e0dd008cf387fed62"
     ],
     [
+      "mooring.mjs",
+      "34c4b854614c0260ba0678cd57a5c5269c70fdf49959b2f1fd70bcfba453431f"
+    ],
+    [
       "offline.mjs",
       "f52a48f60b4d72af1eee6878d734eb77f7ba77db17dc985e1fc37d33f9562b26"
     ],
     [
       "paint.mjs",
       "f2387945a076cd5830b4500c96a6a47d924193751c664e09416914e5fad960b1"
+    ],
+    [
+      "paper-quay.mjs",
+      "43fe29db3e5343b093f73843d964155217a5b7c8f504e62b4d343d4bca5223e7"
     ],
     [
       "post-scene.mjs",
@@ -148,15 +156,15 @@ const generation = {
     ],
     [
       "quay-scene.mjs",
-      "2e387f7e4cdc509907687901494cc9a35468d6988af09de6108f51d794a46f21"
+      "d94b4cb835d9041453cc12e2bfeb564d8f34ce6a167f50959bf1bc62db7b87a8"
     ],
     [
       "quay.css",
-      "8489312c01af45ad8ced4600ef092454240a4e48fd4e2dbbefa959da437318de"
+      "222be03a26600cbf0d5313df315e32e267e211d943f564a5b7e2f02bde1b51ff"
     ],
     [
       "quay.mjs",
-      "49745b6588e6f79566f23d2e0627ede7a026101ceb48101ea7346c8f7993e0ac"
+      "923cba47b924d7b199fa21dddb675ad565155819f9bb472977cba76f9588ae3d"
     ],
     [
       "reed-core.mjs",
@@ -200,7 +208,7 @@ const generation = {
     ],
     [
       "valley.mjs",
-      "46f4a9742b27b3654c8d7828b7baa56d02a44ebbde50fc01a17e7c0d9bffa751"
+      "91ab2c3dc2754e96d823e255b74bda0dbb750f7c2b9672ebd28956323daec923"
     ],
     [
       "vendor/phaser.esm.min.js",
@@ -216,7 +224,7 @@ const generation = {
     ],
     [
       "walk.mjs",
-      "3b3a231f0fb7f450ec93d52534421d0c6e63a314f03cf0e2d38ebf432f285036"
+      "ee5d63a0fadb87bc956246242f6007e93a936792582862dd9a363a67bc9ae1c6"
     ]
   ]
 };

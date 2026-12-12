@@ -9,7 +9,7 @@
 #quay .dialog-heading { margin: 0 0 8px; gap: 6px; }
 #quay-title { flex: 1; padding-left: 4px; font-size: clamp(1.05rem, 3.2vw, 1.75rem); }
 #quay-close { font: 700 1.55rem/1 system-ui, sans-serif; }
-#quay-away:empty, #quay-feedback:empty { display: none; }
+#quay-away:empty { display: none; }
 #quay-play {
   display: grid; grid-template-columns: minmax(0, 1fr) 224px; align-items: center; gap: 13px;
 }
@@ -23,8 +23,11 @@
 #quay-windows button { width: 27.6%; height: 24.5%; }
 #quay-stage #quay-card { width: 16%; height: 22%; touch-action: none; cursor: grab; }
 #quay-stage #quay-card:active { cursor: grabbing; }
-#quay-stage.choosing #quay-windows button {
-  box-shadow: inset 0 0 0 3px #ffebb4; background: #ffce611c;
+#quay-stage.choosing #quay-windows button::after {
+  content: ''; position: absolute; inset: 50% auto auto 50%;
+  transform: translate(-50%, -50%); height: 30%; aspect-ratio: 1; border-radius: 50%;
+  background: radial-gradient(circle at 36% 25%, #fffacf 10%, #ffd044 22%, #db7725 58%, #8f471a 69%);
+  border: 2px solid #6f351b; box-shadow: 0 0 0 2px #fff9be, 0 0 10px 3px #ffeb79;
 }
 #quay-stage button:focus-visible, #quay-stage #quay-windows button.landing {
   outline: 3px dashed #fff298; outline-offset: -5px;
@@ -53,40 +56,53 @@
 #quay-gifts button { min-width: 44px; padding: 3px; border-radius: 10px; }
 #quay-gifts canvas { display: block; width: 43px; }
 #quay-gifts [aria-pressed=true] { background: #fffbe9; border-color: #176456; box-shadow: 0 0 0 2px #176456; }
-#quay-feedback { margin: 0; font-size: 1.04rem; font-weight: 600; line-height: 1.28; }
-#quay-actions { display: flex; gap: 7px; flex-wrap: wrap; }
-#quay-actions button { flex: 1 1 auto; min-width: 44px; font-weight: 600; padding: 4px 9px; }
+/* Stable seats for Help, My card and Next. The postmark gives its
+   space to Last picture the first time a window opens for a gift. */
+#quay-feedback {
+  display: flex; align-items: center; min-height: 3lh;
+  margin: 0; font-size: 1.04rem; font-weight: 600; line-height: 1.28;
+}
+#quay-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; align-items: stretch; }
+#quay-actions button { min-width: 44px; font-weight: 600; line-height: 1.1; padding: 2px 5px; }
 #quay-next { color: #fffbe7; background: #1e5c54; border-color: #174942; }
-@media (max-width: 805px) and (min-height: 610px), (max-width: 531px) {
+#quay-ink { width: min(92%, 95px); height: 42px; color: #945735; opacity: .67; place-self: center; transform: rotate(-6deg); }
+#quay-actions:has(#quay-kept:not([hidden]), #quay-free[hidden]) #quay-ink { display: none; }
+#quay-actions:has(#quay-free[hidden]) button,
+#quay-actions:has(#quay-next[hidden]) #quay-kept { grid-column: 1 / -1; }
+
+@media (max-width: 805px) and (min-height: 610px), (max-width: 479px) {
   #quay {
-    width: min(calc(100vw - 14px), max(340px, calc((100svh - 288px) * 1.35)));
+    width: min(calc(100vw - 14px), max(340px, calc((100svh - 270px) * 1.35)));
     padding: 10px;
   }
   #quay-play { display: flex; flex-direction: column; gap: 7px; }
   #quay-stage, #quay-controls { width: 100%; }
   #quay-controls { gap: 7px; }
-  #quay-feedback { text-align: center; font-size: .94rem; }
-  #quay-actions { gap: 5px; }
+  #quay-feedback { text-align: center; justify-content: center; font-size: .94rem; min-height: 2lh; }
+  #quay-actions { grid-template-columns: 1fr 1.35fr 1.55fr 1fr; gap: 5px; }
+  #quay-actions:has(#quay-next[hidden]) { grid-template-columns: 1fr 1.5fr 1.5fr; }
+  #quay-actions:has(#quay-next[hidden]) #quay-kept { grid-column: auto; }
+  #quay-actions:has(#quay-free[hidden]) { grid-template-columns: 1fr; }
   #quay-gifts, :is(#quay-address, #quay-kept-address) { transform: none; padding: 3px; }
   :is(#quay-address, #quay-kept-address) canvas, #quay-gifts canvas { width: 37px; }
   #quay .dialog-heading { gap: 4px; }
 }
 @media (max-width: 390px) {
   #quay-title { font-size: .98rem; }
-  #quay-actions button, #quay-hear { font-size: .85rem; padding-inline: 6px; }
+  #quay-actions button, #quay-hear { font-size: .85rem; padding-inline: 3px; }
 }
-@media (min-width: 532px) and (max-height: 609px) {
-  #quay { padding: 8px 10px 10px; width: min(calc(100vw - 10px), calc((100svh - 108px) * 1.35 + 246px)); }
+@media (min-width: 480px) and (max-height: 609px) {
+  #quay { padding: 8px 10px 10px; width: min(calc(100vw - 12px), calc((100svh - 90px) * 1.35 + 235px)); }
   #quay .dialog-heading { margin-bottom: 4px; }
   #quay-title { font-size: clamp(1.04rem, 3.2vw, 1.27rem); }
-  #quay-play { grid-template-columns: 1fr 212px; gap: 9px; }
+  #quay-play { grid-template-columns: 1fr clamp(182px, 35vw, 209px); gap: 9px; }
   #quay-controls { gap: 6px; }
   :is(#quay-address, #quay-kept-address) { padding: 2px; font-size: 1.5rem; }
   :is(#quay-address, #quay-kept-address) canvas { width: 38px; }
   #quay-gifts { padding: 3px; }
   #quay-gifts canvas { width: 35px; }
   #quay-feedback { font-size: .9rem; }
-  #quay-actions button { font-size: .87rem; padding-inline: 6px; }
+  #quay-actions button { font-size: .87rem; }
 }
 
 #quay-wait { display: none; }
@@ -106,4 +122,28 @@
 #quay-pull {
   position: fixed; z-index: 1;
   pointer-events: none; touch-action: none;
+}
+#paper-quay {
+  position: fixed; pointer-events: none; transform-origin: 50% 80%;
+  filter: drop-shadow(0 4px 3px #42261466);
+}
+@media (min-width: 845px) and (min-height: 670px) {
+  #quay-ink { visibility: hidden; }
+}
+@media (max-width: 479px) and (max-height: 680px) {
+  #valley[data-view=caption] #errand:has(#quay-open) {
+    display: grid; grid-template-columns: 68px 1fr; gap: 5px 10px; padding: 3px 6px;
+  }
+  #valley[data-view=caption] #errand:has(#quay-open) #craft.invitation { display: block; width: 100%; }
+  #valley[data-view=caption] #errand:has(#quay-open) > div:last-child { display: contents; }
+  #valley[data-view=caption] #errand:has(#quay-open) #day-text { margin: 0; }
+  #valley[data-view=caption] #errand:has(#quay-open) #day-actions {
+    grid-row: 2; grid-column: 1 / -1; justify-content: center; flex-wrap: nowrap; max-width: none;
+  }
+  #valley[data-view=caption] #errand:has(#quay-open) #day-actions button { padding-inline: 7px; }
+}
+@media (min-width: 480px) and (max-height: 400px) {
+  body:has(#valley[open][data-view=caption] #quay-open:not([hidden])) header {
+    flex-direction: row-reverse;
+  }
 }

@@ -285,14 +285,39 @@
             <path d="M-36 -34Q-36 -39 -29 -39H31Q36 -39 36 -34V23L23 36H-31Q-36 36 -36 31Z" fill="#fff1c0"/>
             <path d="M-30 30H18M-30 30V-33H30V16" stroke="#bc6542" stroke-dasharray="3 4" stroke-width="1.6"/>
             <path d="M35 23L22 22L23 35Z" fill="#ffb25d" stroke-width="2.2"/>
-            <path d="M0 -5L8 24" stroke-width="5"/>
-            <path d="M0 -5L8 24" stroke="#f8c359" stroke-width="2.3"/>
-            <g transform="translate(0 -4) rotate(-12)" stroke-width="2.4">
-              <path d="M0 0L-21 -20L0 -17Q10 -14 0 0Z" fill="#ee5943"/>
-              <path d="M0 0L20 -21L17 0Q14 10 0 0Z" fill="#ffcb3a"/>
-              <path d="M0 0L21 20L0 17Q-10 14 0 0Z" fill="#318eca"/>
-              <path d="M0 0L-20 21L-17 0Q-14 -10 0 0Z" fill="#87c94b"/>
-              <circle r="4.5" fill="#ffbc3c"/>
+            <g data-gift="pinwheel">
+              <path d="M0 -5L8 24" stroke-width="5"/>
+              <path d="M0 -5L8 24" stroke="#f8c359" stroke-width="2.3"/>
+              <g transform="translate(0 -4) rotate(-12)" stroke-width="2.4">
+                <path d="M0 0L-21 -20L0 -17Q10 -14 0 0Z" fill="#ee5943"/>
+                <path d="M0 0L20 -21L17 0Q14 10 0 0Z" fill="#ffcb3a"/>
+                <path d="M0 0L21 20L0 17Q-10 14 0 0Z" fill="#318eca"/>
+                <path d="M0 0L-20 21L-17 0Q-14 -10 0 0Z" fill="#87c94b"/>
+                <circle r="4.5" fill="#ffbc3c"/>
+              </g>
+            </g>
+            <g data-gift="star" display="none">
+              <path d="M0 -30L8 -11L28 -10L13 4L17 24L0 14L-17 24L-13 4L-28 -10L-8 -11Z" fill="#ffdc42" stroke-width="3.2"/>
+              <path d="M0 0V-29L8 -11ZM0 0L27 -10L13 4ZM0 0L17 23L0 14ZM0 0L-17 23L-13 4ZM0 0L-27 -10L-8 -11Z" fill="#e67828" stroke="none"/>
+              <path d="M-3 -16L-2 -6M-18 -7L-8 -4M6 1L17 -4" stroke="#fff6a2" stroke-width="2.6"/>
+              <path d="M0 -29V0L27 -10M17 23L0 0L-17 23M0 0L-27 -10" stroke="#9e4c25" stroke-width="1.4"/>
+              <circle r="3.3" fill="#ff9129" stroke-width="1.6"/>
+            </g>
+            <g data-gift="flowers" display="none">
+              <path d="M-3 24Q2 11 14 -4M3 24Q0 11 -14 -4M0 22V-14" stroke="#38522b" stroke-width="4"/>
+              <path d="M-1 16Q-21 20 -25 7Q-11 5 -1 16ZM1 16Q19 20 25 6Q10 6 1 16Z" fill="#79b93b" stroke-width="2"/>
+              <path d="M0 15Q-15 6 -13 17Q-12 22 -5 19L-10 25L-4 24L0 19L4 24L10 25L5 19Q14 22 13 16Q13 8 0 15Z" fill="#ef5241" stroke-width="2"/>
+              <g stroke-width="2.2">
+                <path d="M-21 -11C-21 -20 -8 -20 -8 -12C0 -14 2 -3 -5 -1C-1 7 -10 11 -15 5C-20 11 -30 5 -25 -1C-33 -4 -29 -15 -21 -11Z" fill="#ff7257"/>
+                <path d="M8 -12C8 -20 21 -20 21 -11C29 -15 33 -4 25 -1C30 5 20 11 15 5C10 11 1 7 5 -1C-2 -3 0 -14 8 -12Z" fill="#ffda43"/>
+                <path d="M-6 -23C-6 -32 6 -32 6 -23C15 -25 18 -14 10 -12C14 -4 5 0 0 -6C-5 0 -14 -4 -10 -12C-18 -14 -15 -25 -6 -23Z" fill="#fffdf1"/>
+              </g>
+              <g stroke-width="1.6" fill="#ffb52b">
+                <circle cx="-15" cy="-5" r="4.8"/>
+                <circle cx="15" cy="-5" r="4.8" fill="#bf5425"/>
+                <circle cy="-16" r="5.2"/>
+                <circle cy="17" r="3.6"/>
+              </g>
             </g>
           </g>
           <path d="M6 151Q22 153 13 133Q25 135 29 148Q38 140 51 159Q37 155 28 162Z" fill="#7ce2eb" stroke="#367190" stroke-width="2.5"/>
@@ -313,7 +338,7 @@
       <div id="quay-controls">
         <p id="quay-layout" class="mill-sr"></p>
         <svg id="quay-postmark" viewBox="0 0 200 96" aria-hidden="true">
-          <g stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" fill="none">
+          <g id="quay-print" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" fill="none">
             <g transform="translate(140 47) rotate(10)">
               <circle r="41" stroke-width="2.5"/>
               <circle r="36" stroke-dasharray="1 4" stroke-width="2.5"/>
@@ -332,6 +357,7 @@
         <div id="quay-actions">
           <button id="quay-help" type="button" aria-expanded="false">Help</button>
           <button id="quay-free" type="button" aria-pressed="false">My card</button>
+          <svg id="quay-ink" viewBox="0 0 200 96" aria-hidden="true"><use href="#quay-print"/></svg>
           <button id="quay-kept" type="button" hidden>Last picture</button>
           <button id="quay-next" type="button">Next</button>
         </div>

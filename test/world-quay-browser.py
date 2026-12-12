@@ -28,6 +28,54 @@ def arrive(page):
     tap(page, 'Travel to Les Saules')
 
 
+def compact_inputs(browser, origin):
+    page = browser.new_page(viewport={'width': 568, 'height': 320}, is_mobile=True, has_touch=True, service_workers='block')
+    farm['begin'](page, origin)
+    farm['explore'](page)
+    arrive(page)
+    tap(page, 'Deliver a picture')
+    kept = page.locator('#quay-kept')
+    title = page.locator('#quay-title')
+
+    # A held Enter follows focus from the boat to the first window.
+    tap(page, 'My card')
+    page.locator('#quay-card').focus()
+    page.keyboard.down('Enter')
+    page.keyboard.down('Enter')
+    page.keyboard.up('Enter')
+    expect(page.get_by_role('button', name='Above the loaf', exact=True)).to_be_focused()
+    expect(kept).to_be_hidden()
+    tap(page, 'Requests')
+
+    # A press that began in practice cannot deliver the live request on release.
+    cdp = page.context.new_cdp_session(page)
+    target = page.get_by_role('button', name='Above the flower', exact=True)
+    for finger in (False, True):
+        tap(page, 'Help')
+        expect(title).to_contain_text('Practice')
+        if finger:
+            touch(cdp, 'touchStart', (0, *centre(target)))
+        else:
+            page.mouse.move(*centre(target))
+            page.mouse.down()
+        page.keyboard.press('Escape')
+        expect(title).to_have_text('Above the flower')
+        if finger:
+            touch(cdp, 'touchEnd')
+        else:
+            page.mouse.up()
+        expect(kept).to_be_hidden()
+    cdp.detach()
+
+    next_spot = centre(page.locator('#quay-next'))
+    target.tap()
+    result(page, 'gift')
+    expect(kept).to_be_visible()
+    page.touchscreen.tap(*next_spot)
+    expect(title).to_have_text('Below the moon')
+    page.close()
+
+
 def competing_inputs(page, cdp, target, before):
     card = page.locator('#quay-card')
     address = page.locator('#quay-address')
@@ -211,7 +259,20 @@ def morning(page, original, rescued):
         farm['reload_farm'](page, picture)
         expect(page.locator('#mail-bag')).to_be_visible()
         arrive(page)
+        name = 'pinwheel' if picture == 'Bee' else 'paper star'
+        bell = 1176 if picture == 'Bee' else 784
+        replay = f'Ring the bell. Your {name} {address.lower()}.'
+        normal = page.viewport_size
+        page.set_viewport_size({'width': 568, 'height': 320})
+        counters['play_outside'](page, replay, 840 + 128, [bell, bell * 2.01], '#quay-open')
+        street = page.locator('#paper-quay')
+        expect(street).to_be_in_viewport(ratio=.99)
+        box = street.bounding_box()
+        assert box['y'] + box['height'] <= page.locator('#valley').bounding_box()['y']
+        assert saved(page) == both
+        page.set_viewport_size(normal)
         tap(page, 'Deliver a picture')
+        expect(street).to_have_count(0)
         expect(page.locator('#quay-title')).to_have_text('Above the flower')
         tap(page, 'Last picture')
         expect(page.locator('#quay-address')).to_be_hidden()
@@ -232,6 +293,7 @@ def main():
         origin = f'http://127.0.0.1:{server.server_port}'
         try:
             with pw.chromium.launch(args=['--enable-unsafe-swiftshader'], **options) as browser:
+                compact_inputs(browser, origin)
                 context = browser.new_context(has_touch=True, viewport={'width': 1024, 'height': 768})
                 page = context.new_page()
                 page.set_default_timeout(15000)
