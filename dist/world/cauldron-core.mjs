@@ -1,12 +1,12 @@
 import {BUSINESSES, COLOURS, INGREDIENTS, SCHOOLS, SITES, brew as prototypeBrew} from './core.mjs';
 
+import valley from './content/valley.json' with {type: 'json'};
+
 export const ingredients = Object.freeze(Object.keys(INGREDIENTS));
 export const recipes = Object.freeze(Object.fromEntries(SITES.map(({id, recipe}) => [id, recipe])));
 
 export const pickups = Object.freeze([
-  {id: 'petal-farm', item: 'petal', x: 312, y: 312},
-  {id: 'acorn-path', item: 'acorn', x: 456, y: 408},
-  {id: 'petal-path', item: 'petal', x: 552, y: 312},
+  ...valley.barn.pickups,
   {id: 'petal-meadow', item: 'petal', x: 648, y: 408},
   {id: 'acorn-meadow', item: 'acorn', x: 744, y: 312},
   ...[

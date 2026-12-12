@@ -1,0 +1,187 @@
+{
+  "barn": {
+    "ask": "The dragons knocked our barn down!",
+    "request": "Can you mend my barn?",
+    "recipe": {
+      "items": {
+        "petal": 2,
+        "acorn": 1
+      },
+      "water": [
+        1,
+        2
+      ],
+      "jug": 2
+    },
+    "position": {
+      "x": 264,
+      "y": 408
+    },
+    "pot": {
+      "x": 360,
+      "y": 408
+    },
+    "pickups": [
+      {
+        "id": "petal-farm",
+        "item": "petal",
+        "x": 312,
+        "y": 312
+      },
+      {
+        "id": "acorn-path",
+        "item": "acorn",
+        "x": 456,
+        "y": 408
+      },
+      {
+        "id": "petal-path",
+        "item": "petal",
+        "x": 552,
+        "y": 312
+      }
+    ]
+  },
+  "colours": {
+    "coral": "#db594f",
+    "blue": "#3b77b6",
+    "leaf": "#429365"
+  },
+  "stops": [
+    {
+      "id": "farm",
+      "name": "Farm",
+      "icon": "🏡",
+      "x": 216,
+      "y": 360,
+      "story": "Pip has paper for a lantern.",
+      "route": "#living/plants",
+      "room": "Seedlings"
+    },
+    {
+      "id": "woods",
+      "name": "North woods",
+      "icon": "🌲",
+      "x": 1752,
+      "y": 216,
+      "story": "Look for mushrooms under the trees.",
+      "route": "#living/notebook",
+      "room": "Field Notebook"
+    },
+    {
+      "id": "cafe",
+      "name": "Willowbank",
+      "icon": "☕",
+      "x": 1896,
+      "y": 504,
+      "story": "The café is setting out plates.",
+      "route": "#cafe",
+      "room": "Café"
+    },
+    {
+      "id": "mill",
+      "name": "Brook mill",
+      "icon": "🛞",
+      "x": 1032,
+      "y": 648,
+      "story": "Dot is sewing flags for the ferry.",
+      "route": "#mill/energy",
+      "room": "The Mill’s Energy Book"
+    },
+    {
+      "id": "ribbon",
+      "name": "Bramble’s gate",
+      "icon": "🎀",
+      "x": 1512,
+      "y": 456,
+      "story": "Bramble has ribbons to sort.",
+      "route": "#post/groups",
+      "room": "Ribbon bench"
+    },
+    {
+      "id": "ferry",
+      "name": "Lake ferry",
+      "icon": "⛵",
+      "x": 1272,
+      "y": 936,
+      "story": "Cross the lake to look for an egg.",
+      "route": "#post/ferry",
+      "room": "Ferry"
+    },
+    {
+      "id": "marsh",
+      "name": "Old marsh",
+      "icon": "🌿",
+      "x": 792,
+      "y": 792,
+      "story": "Look for the waterline in the reeds.",
+      "route": "#science/evidence",
+      "room": "Water Evidence Shelf"
+    },
+    {
+      "id": "vadoalto",
+      "name": "Vadoalto",
+      "icon": "🧺",
+      "x": 408,
+      "y": 888,
+      "story": "The river market is open.",
+      "route": "#mercado",
+      "room": "River Market"
+    },
+    {
+      "id": "saules",
+      "name": "Les Saules",
+      "icon": "🌳",
+      "x": 168,
+      "y": 840,
+      "story": "A boat is leaving for the far bank.",
+      "route": "#bac",
+      "room": "French ferry"
+    },
+    {
+      "id": "paris",
+      "name": "Paris archive",
+      "icon": "📜",
+      "x": 1848,
+      "y": 600,
+      "story": "Find the flood stories in the Library.",
+      "route": "#archive",
+      "room": "Travelers’ Archive"
+    }
+  ],
+  "steps": {
+    "paper": [
+      "farm",
+      "Pip needs a lantern for the café. Pick a sheet of paper."
+    ],
+    "candle": [
+      "farm",
+      "Fold the paper around the candle.",
+      "Light the lantern"
+    ],
+    "hang": [
+      "cafe",
+      "Carry your lantern to the café.",
+      "Hang the lantern"
+    ],
+    "cloth": [
+      "mill",
+      "Dot needs a flag for the ferry. Pick a cloth."
+    ],
+    "trim": [
+      "mill",
+      "Sew a gold edge along the cloth.",
+      "Add gold trim"
+    ],
+    "fly": [
+      "ferry",
+      "Bring the pennant to the ferry.",
+      "Raise the pennant"
+    ],
+    "dusk": [
+      "farm",
+      "The last boat is home. The lantern shines across the water.",
+      "Sleep until morning"
+    ]
+  }
+}
