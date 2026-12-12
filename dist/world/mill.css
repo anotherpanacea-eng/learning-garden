@@ -6,15 +6,15 @@
 }
 #nearby-place .stamp { height: 32px; }
 #nearby-place::after { content: '›'; font: bold 1.4rem Georgia, serif; }
-#mill-open {
+.local-toy {
   background: #246357; color: #fff7d8; font-weight: 600; padding: 6px 10px;
   border-color: #1c4a40;
 }
-#local-stop:has(#mill-open:not([hidden])) { flex-wrap: wrap; justify-content: space-between; gap: 3px; }
-#local-stop:has(#mill-open:not([hidden])) #stop-story { flex: 1; }
+#local-stop:has(.local-toy:not([hidden])) { flex-wrap: wrap; justify-content: space-between; gap: 3px; }
+#local-stop:has(.local-toy:not([hidden])) #stop-story { flex: 1; }
 @media (max-width: 535px) {
-  #local-stop:has(#mill-open:not([hidden])) #stop-story { flex-basis: 100%; }
-  #local-stop:has(#mill-open:not([hidden])) #visit-room { font-size: .84rem; flex: 1; }
+  #local-stop:has(.local-toy:not([hidden])) #stop-story { flex-basis: 100%; }
+  #local-stop:has(.local-toy:not([hidden])) #visit-room { font-size: .84rem; flex: 1; }
   #nearby-place { font-size: .84rem; padding-inline: 6px; gap: 4px; }
   #nearby-place .stamp { height: 24px; }
 }

@@ -1,0 +1,33 @@
+{
+  "guest": "Ember",
+  "dish": "Cloud puffs",
+  "orders": [
+    {
+      "guests": 2,
+      "bites": 2
+    },
+    {
+      "guests": 3,
+      "bites": 2
+    },
+    {
+      "guests": 2,
+      "bites": 3
+    },
+    {
+      "guests": 4,
+      "bites": 3
+    }
+  ],
+  "ask": "puffs each",
+  "empty": "Air soup! Achoo!",
+  "short": "Grumble, grumble. Someone’s still hungry!",
+  "over": "That’s a lot of cream. I’ve grown a moustache!",
+  "uneven": "Enough for everyone! Can we share them evenly?",
+  "served": "Toasty!",
+  "full": "That scoop won’t fit. Take one back.",
+  "lesson": [
+    "Two puffs. Both on one plate!",
+    "One each. Still two puffs!"
+  ]
+}

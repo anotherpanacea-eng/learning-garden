@@ -575,15 +575,15 @@ body:has(#valley[open][data-view=caption]) #header-buttons { visibility: hidden;
     gap: 3px 10px;
   }
   #valley[data-view=caption] #local-stop { display: contents; }
-  #valley[open][data-view=caption]:has(#local-stop #mill-open:not([hidden])) {
+  #valley[open][data-view=caption]:has(#local-stop .local-toy:not([hidden])) {
     grid-template-columns: auto minmax(0,1fr) minmax(96px,auto); column-gap: 5px;
   }
-  #valley[data-view=caption] #local-stop #mill-open {
+  #valley[data-view=caption] #local-stop .local-toy {
     grid-area: 1 / 3; font-size: .86rem; padding-inline: 4px; max-width: 120px;
   }
   #valley[data-view=caption] #craft.invitation { display: block; width: min(13%, 84px); }
-  #valley[data-view=caption] #local-stop:has(#mill-open:not([hidden])) #visit-room { font-size: .82rem; }
-  #valley[data-view=caption]:has(#local-stop #mill-open:not([hidden])) #valley-title { font-size: 1.05rem; }
+  #valley[data-view=caption] #local-stop:has(.local-toy:not([hidden])) #visit-room { font-size: .82rem; }
+  #valley[data-view=caption]:has(#local-stop .local-toy:not([hidden])) #valley-title { font-size: 1.05rem; }
   #valley[data-view=caption] #errand:has(.invitation) #day-text { font-size: .9rem; }
   #valley[data-view=caption] #errand:has(.invitation) #day-actions {
     flex-wrap: nowrap; font-size: .9rem; max-width: 58%;

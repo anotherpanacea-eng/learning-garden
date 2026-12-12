@@ -1,0 +1,65 @@
+{
+  "ask": "Mend the pattern",
+  "cases": [
+    {
+      "part": [
+        "red",
+        "blue"
+      ],
+      "repeats": 4,
+      "row": [
+        "red",
+        "blue",
+        "red",
+        "blue",
+        "blue",
+        "blue",
+        "red",
+        "blue"
+      ]
+    },
+    {
+      "part": [
+        "red",
+        "red",
+        "blue"
+      ],
+      "repeats": 3,
+      "row": [
+        "red",
+        "red",
+        "red",
+        "red",
+        "red",
+        "blue",
+        "red",
+        "red",
+        "blue"
+      ]
+    },
+    {
+      "part": [
+        "red",
+        "gold",
+        "blue"
+      ],
+      "repeats": 2,
+      "row": [
+        "red",
+        "gold",
+        "blue",
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "empty": "There’s a bare post!",
+  "tangle": "My hat! Listen for the different note.",
+  "tied": "Every bow in place! The magpie takes a bow.",
+  "song": "Bramble hums your tune.",
+  "lesson": [
+    "Blue, gold. That little part repeats.",
+    "Swap the last two. Listen for the change."
+  ]
+}
