@@ -1,6 +1,8 @@
 import {valley as content} from './core.mjs';
 import {advanceDay} from './valley-core.mjs';
-import {hasArt, sprite, stamp} from './paint.mjs';
+import {envelope, hatInMarsh, hasArt, sprite, stamp} from './paint.mjs';
+import {giveToDot} from './reed-core.mjs';
+import {attachReed} from './reed.mjs';
 import {attachMill} from './mill.mjs';
 import {attachCounter} from './counter.mjs';
 import {repeatPart} from './ribbon-core.mjs';
@@ -112,6 +114,10 @@ export function attachValley(scene, round, farms, library, audio) {
   const carried = scene.add.graphics();
   scene.hero.add(carried);
   const cafe = places.get('cafe'), ferry = places.get('ferry');
+  const marsh = places.get('marsh');
+  const reed = attachReed(round, farms, () => { refresh(); mailStrip(); }, audio, () => travel(ferry));
+  const toReed = byId('reed-open'), give = byId('give-mail');
+  byId('mail-strip').prepend(stamp(scene, 'dot', '🐞'));
   const pip = landmark(scene, 'fox', cafe.x - 49, cafe.y + 6, 41, '🦊');
   pip.setFlipX(true);
   landmark(scene, 'dot', ferry.x + 55, ferry.y - 31, 37, '🐞');
@@ -130,6 +136,8 @@ export function attachValley(scene, round, farms, library, audio) {
     const {lantern: light, pennant: flag, phase, colour} = round.day ?? {};
     painting.clear();
     decorations.clear();
+    if (round.marsh) hatInMarsh(decorations, round.marsh, marsh.x - 27, marsh.y + 21);
+    if (round.mail?.delivered) envelope(decorations, ferry.x + 48, ferry.y - 11, round.mail.delivered);
     if (round.supper) setTable(decorations, round.supper, cafe.x - 22, cafe.y + 33);
     if (round.ribbons) tieGate(decorations, repeatPart(round.ribbons), gate.x - 58, gate.y + 23);
     crossing.clear();
@@ -146,6 +154,8 @@ export function attachValley(scene, round, farms, library, audio) {
       }
     }
     carried.clear();
+    byId('mail-bag').hidden = !round.mail?.carried;
+    if (round.mail?.carried) envelope(carried, -20, -14, round.mail.carried);
     document.body.classList.toggle('dusk', phase === 'dusk');
     if (phase === 'hang') {
       carried.lineStyle(1.5, 0x55372a).lineBetween(17, -32, 20, -24);
@@ -179,6 +189,31 @@ export function attachValley(scene, round, farms, library, audio) {
     playSound(390);
     draw('arrival');
   }
+
+  // Dot can take a letter on any visit, even while the pennant or a
+  // lantern is in hand. Leave both the day prompt and its action alone.
+  function mailStrip() {
+    const {carried, delivered} = round.mail ?? {};
+    const atDock = here() === ferry;
+    byId('mail-strip').hidden = !carried && !(atDock && delivered);
+    give.hidden = !carried;
+    give.textContent = atDock ? 'Hand to Dot' : 'Take to Dot';
+    byId('mail-info').textContent = carried ? 'Nuria’s ' + carried + ' letter · Lake ferry' :
+      atDock && delivered ? 'Dot tucks it away. “A ' + delivered + ' seal from Nuria!”' : '';
+  }
+
+  give.addEventListener('click', () => {
+    if (!round.mail?.carried) return;
+    if (here() !== ferry) return travel(ferry);
+    const mail = giveToDot(round.mail, here().id);
+    if (!mail) return;
+    round.mail = mail;
+    farms.changed();
+    refresh();
+    mailStrip();
+    playSound(410, 730, .32);
+    actions.firstElementChild.focus({preventScroll: true});
+  });
 
   function draw(view, reaction = '') {
     stopScene();
@@ -246,6 +281,9 @@ export function attachValley(scene, round, farms, library, audio) {
       day.pennant && 'Ferry · ' + day.pennant + ' pennant',
     ].filter(Boolean).join('   /   ');
     byId('stop-story').textContent = current ? current.story : 'Choose a place to travel there.';
+    mailStrip();
+    toReed.hidden = !['marsh', 'vadoalto'].includes(current?.id);
+    toReed.textContent = current === marsh ? 'Find the hat' : 'Pack a parcel';
     toMill.hidden = current?.id !== 'mill';
     toCounter.hidden = !['cafe', 'ribbon'].includes(current?.id);
     toCounter.textContent = current?.id === 'cafe' ? 'Serve Ember' : 'Tie ribbons';
@@ -286,6 +324,7 @@ export function attachValley(scene, round, farms, library, audio) {
   function reset() {
     mill.close();
     counter.close();
+    reed.close();
     stopScene();
     if (panel.open) panel.close();
   }
@@ -310,6 +349,10 @@ export function attachValley(scene, round, farms, library, audio) {
     panel.scrollTop = 0;
   }
   toMill.addEventListener('click', () => { if (here()?.id === 'mill') void mill.open(); });
+  toReed.addEventListener('click', () => {
+    const id = here()?.id;
+    if (id === 'marsh' || id === 'vadoalto') void reed.open(id);
+  });
   toCounter.addEventListener('click', () => {
     const id = here()?.id;
     if (id === 'cafe' || id === 'ribbon') void counter.open(id);

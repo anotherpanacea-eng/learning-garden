@@ -3,6 +3,7 @@ import {nextRequest} from './cauldron-core.mjs';
 import {readBridge} from './mill-core.mjs';
 import {readSupper} from './supper-core.mjs';
 import {readRibbons} from './ribbon-core.mjs';
+import {readMail, readMarsh} from './reed-core.mjs';
 import {readDay} from './valley-core.mjs';
 
 export const farmVersion = 1;
@@ -43,6 +44,7 @@ export function applyRound(previous, round) {
   }
   return {...previous, ...(round.day && {day: round.day}), ...(round.bridge && {bridge: round.bridge}),
     ...(round.supper && {supper: round.supper}), ...(round.ribbons && {ribbons: round.ribbons}),
+    ...(round.marsh && {marsh: round.marsh}), ...(round.mail && {mail: round.mail}),
     bag, picked: [...round.picked], potion: round.potion, places: {...previous.places, ...round.places},
     job: round.job, school: round.school ?? previous.school ?? null, broom: round.broom, egg: round.egg};
 }
@@ -53,6 +55,8 @@ export function loadRound(round, progress) {
   round.bridge = readBridge(progress.bridge);
   round.supper = readSupper(progress.supper);
   round.ribbons = readRibbons(progress.ribbons);
+  round.marsh = readMarsh(progress.marsh);
+  round.mail = readMail(progress.mail);
   round.bag = {petal: 0, acorn: 0};
   for (const id of bagIds) if (count(progress.bag?.[id])) round.bag[id] = progress.bag[id];
   round.picked = new Set(progress.picked ?? []);
@@ -90,7 +94,9 @@ function portableProgress(progress) {
   }
   const bridge = readBridge(progress.bridge);
   const supper = readSupper(progress.supper), ribbons = readRibbons(progress.ribbons);
+  const marsh = readMarsh(progress.marsh), mail = readMail(progress.mail);
   return {day: readDay(progress.day), ...(bridge && {bridge}), ...(supper && {supper}), ...(ribbons && {ribbons}),
+    ...(marsh && {marsh}), ...(mail && {mail}),
     bag, places, picked: [...new Set(progress.picked ?? [])], potion: progress.potion === true,
     school: schoolIds.includes(progress.school) ? progress.school : null,
     job: siteIds.includes(progress.job) ? progress.job : null,
