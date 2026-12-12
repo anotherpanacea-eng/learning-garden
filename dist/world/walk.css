@@ -244,3 +244,44 @@ button[aria-pressed='true'] { background: #c1d9e6; }
 #paint-colours button[aria-pressed='true'] { outline: 3px solid #3d3141; outline-offset: 2px; }
 #paint-panel h2, #school-choice h2 { margin-top: 12px; }
 #finish-repair { margin-top: 8px; }
+
+#valley-map { min-width: 44px; padding-inline: 7px; background: #ffdf87; }
+#valley { background: #fff8e9; }
+#valley::backdrop { background: #21382e55; }
+#errand {
+  display: flex; gap: 16px; align-items: center; padding: 16px;
+  border-radius: 14px; background: #dbeadd; color: #203d38;
+}
+#errand h2 { font: bold 1.2rem Georgia, serif; }
+#day-text { margin: 6px 0 12px; }
+#day-actions button, #visit-room { background: #fff9e8; border-color: #426552; font-weight: 600; }
+#day-actions button[style] { border-bottom: 7px solid var(--swatch); }
+#craft { flex: none; width: 60px; font-size: 40px; text-align: center; }
+#craft.candle, #craft.hang { height: 68px; background: var(--paper); border-block: 8px solid #543d37; border-radius: 35%; }
+#craft.hang { box-shadow: inset 0 0 22px #ffe78e, 0 0 18px #ffd870; }
+#craft.hang::before { content: '✦'; color: #fff3a6; }
+#craft.trim, #craft.fly { height: 48px; background: var(--paper); clip-path: polygon(0 0,100% 50%,0 100%); }
+#craft.fly { background: linear-gradient(-22deg,#ffe374 37%,var(--paper) 38%); }
+#valley-stops { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 14px; }
+#valley-stops button {
+  text-align: left; padding: 6px 9px; background: #f3e7cb; border: 2px solid transparent;
+  box-shadow: inset -7px 0 var(--placed);
+}
+#valley-stops button[aria-current=true] { background: #ffdf87; border-color: #544631; }
+#day-placements { margin: 10px 0; color: #384c40; font-size: .9rem; }
+#day-placements:empty { display: none; }
+#stop-story { margin: 14px 0 8px; }
+.dusk #game::after {
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(#573f8766,#e47c3840);
+}
+.dusk #errand { color: #fff6dc; background: linear-gradient(145deg,#393455,#82506a); }
+@media (max-width: 540px) {
+  #header-buttons { gap: 3px; }
+  #header-buttons details { padding-inline: 5px; }
+  #visit-line { font-size: .75rem; display: block; overflow: hidden; max-height: 50px; }
+  #visit-line p:not(:empty) { padding: 3px; overflow-wrap: anywhere; }
+  #errand { gap: 8px; padding: 10px; }
+  #craft { width: 42px; font-size: 32px; }
+  #valley-stops button { font-size: .9rem; padding-inline: 5px; }
+}

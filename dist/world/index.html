@@ -11,12 +11,13 @@
   <header>
     <div id="visit-line"><p id="visit-status" role="status">This visit isn’t saved.</p><p id="farm-hero-name"></p></div>
     <div id="header-buttons">
+      <button id="valley-map" aria-label="Open valley map" hidden>🗺️</button>
       <button id="broom-mode" type="button" aria-label="Fly on the broom" aria-pressed="false" hidden>🧹</button>
       <button id="mute-world" data-mute-world type="button" aria-label="Mute world sounds" aria-pressed="false" hidden><span aria-hidden="true">🔊</span></button>
       <button id="open-farm-panel" type="button" aria-label="Open grown-up panel"><span aria-hidden="true">⚙️</span></button>
       <details>
         <summary>Help</summary>
-        <p>Move with the thumbstick on the left, tap the path, or use the arrow keys. When something is close, press the big button on the right. The line at the top says what to do next.</p>
+        <p>Open the map to help Pip and Dot or visit a place. Move with the thumbstick on the left, tap the path, or use the arrow keys. When something is close, press the big button on the right. The line at the top says what to do next.</p>
       </details>
     </div>
   </header>
@@ -113,6 +114,25 @@
       </div>
       <p id="library-door-status" role="status"></p>
     </details>
+  </dialog>
+
+  <dialog id="valley" aria-labelledby="valley-title">
+    <form method="dialog" class="dialog-heading">
+      <h1 id="valley-title">Willowbank</h1>
+      <button>Back to the path</button>
+    </form>
+    <section id="errand" aria-live="polite">
+      <div id="craft" aria-hidden="true"></div>
+      <div>
+        <h2 id="where"></h2>
+        <p id="day-text"></p>
+        <div id="day-actions" class="dialog-actions"></div>
+      </div>
+    </section>
+    <p id="day-placements" role="status"></p>
+    <div id="valley-stops" aria-label="Travel around the valley"></div>
+    <p id="stop-story"></p>
+    <button id="visit-room"></button>
   </dialog>
 
   <dialog id="barn-request" aria-labelledby="barn-title">

@@ -16,6 +16,7 @@ export function attachLibraryDoor(farms, stopWalking) {
   const standalone = window.navigator.standalone === true || window.matchMedia('(display-mode: standalone)').matches;
   let attempt = null;
   let navigating = false;
+  let fragment = '';
 
   function checkBackup() {
     const needed = farms.visitNeedsCopy();
@@ -67,7 +68,7 @@ export function attachLibraryDoor(farms, stopWalking) {
         ['/library.html', '/library'].includes(address.pathname);
       if (!response.ok || !libraryEntry || !(await response.text()).includes(entryMarker)) throw new Error(connectionMessage);
       if (attempt !== controller || !dialog.open) return;
-      window.location.assign(entry);
+      window.location.assign(entry + fragment);
       navigating = true;
       stay.disabled = true;
       copy.disabled = true;
@@ -106,7 +107,10 @@ export function attachLibraryDoor(farms, stopWalking) {
 
   return {
     get open() { return dialog.open; },
-    show() {
+    show(stop) {
+      fragment = stop?.route ?? '';
+      byId('library-title').textContent = stop ? stop.room : 'Library';
+      addressField.value = new URL(entry + fragment, window.location.origin).href;
       grownUp.open = false;
       status.textContent = '';
       checkBackup();

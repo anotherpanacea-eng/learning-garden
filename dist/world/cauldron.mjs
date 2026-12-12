@@ -1,7 +1,8 @@
-import {BUSINESSES, COLOURS, INGREDIENTS, SCHOOLS, SITES} from './core.mjs';
+import {BUSINESSES, COLOURS, INGREDIENTS, SCHOOLS, SITES, valley} from './core.mjs';
 import {CauldronRound, availablePickups, ingredients, nextRequest, nextStep} from './cauldron-core.mjs';
 import {attachFarmPanel} from './farm-panel.mjs';
 import {attachLibraryDoor} from './library-door.mjs';
+import {attachValley} from './valley.mjs';
 
 const byId = id => document.getElementById(id);
 const names = {barn: 'barn', shopA: 'first shop', cottage: 'cottage', shopB: 'second shop', boat: 'boat'};
@@ -135,10 +136,10 @@ function paintSite(actor, stage) {
 export function attachCauldron(scene) {
   const round = new CauldronRound();
   const markers = scene.farm.markers;
-  const positions = {barn: {x: 264, y: 408}, shopA: markers.ShopA, cottage: markers.Cottage,
+  const positions = {barn: valley.barn.position, shopA: markers.ShopA, cottage: markers.Cottage,
     shopB: markers.ShopB, boat: markers.Boatkeeper};
   const actors = [
-    {id: 'cauldron', x: 360, y: 408, icon: '🥣', label: 'Open the cauldron'},
+    {id: 'cauldron', ...valley.barn.pot, icon: '🥣', label: 'Open the cauldron'},
     {id: 'ferry-island', ...markers.MainlandFerry, crossing: markers.IslandArrival, icon: '⛵', label: 'Sail to the island', arrival: 'You reached the island.'},
     {id: 'ferry-mainland', ...markers.IslandFerry, crossing: markers.MainlandArrival, icon: '⛵', label: 'Sail to the mainland', arrival: 'You reached the mainland.'},
     {id: 'library', ...markers.LibraryDoor, icon: '📚', label: 'Open the Library'},
@@ -291,7 +292,7 @@ export function attachCauldron(scene) {
     if (!requestId) return;
     const site = siteById[requestId];
     const mended = round.isMended(requestId);
-    const title = requestId === 'barn' ? (mended ? 'The barn is mended!' : 'Can you mend my barn?') :
+    const title = requestId === 'barn' ? (mended ? 'The barn is mended!' : valley.barn.request) :
       mended ? `The ${names[requestId]} is mended!` : site.ask;
     byId('barn-title').textContent = title;
     byId('barn-pictures').hidden = mended || Boolean(decision);
@@ -658,9 +659,11 @@ export function attachCauldron(scene) {
   window.speechSynthesis?.addEventListener('voiceschanged', () => { renderRequest(); renderGuide(); hearHelp.hidden = !localVoice(); });
   byId('mute-world').hidden = false;
   render();
+  let day;
   const farms = attachFarmPanel(round, () => {
     // Another farm (or a fresh visit) starts its own guide: no request opened yet.
     seen.clear();
+    day?.refresh();
     describe(worldMessage, '');
     render();
   }, reset => {
@@ -669,6 +672,7 @@ export function attachCauldron(scene) {
   });
 
   const library = attachLibraryDoor(farms, () => scene.stopWalking());
+  day = attachValley(scene, round, farms, library, playSound);
 
   return {
     setNearby,
@@ -676,7 +680,7 @@ export function attachCauldron(scene) {
     guideTarget,
     // The arrow hands over to the action button once its target is in reach.
     actionable: actor => actor !== null && actor === nearby,
-    modalOpen: () => request.open || panel.open || library.open || farms.modalOpen(),
+    modalOpen: () => day.open || request.open || panel.open || library.open || farms.modalOpen(),
     target(point, hero) {
       const matches = actor => actor.marker.visible && Math.abs(point.x - actor.x) < 23 &&
         point.y > actor.y - 36 && point.y < actor.y + 17;

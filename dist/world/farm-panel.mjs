@@ -40,8 +40,9 @@ function earlierTown() {
 function progressPreview(progress) {
   const places = Object.values(progress.places ?? {}).filter(place => place?.state === 'mended').length;
   const plants = Object.values(progress.bag ?? {}).reduce((total, count) => total + count, 0);
-  if (!places && !plants && !progress.potion && !progress.school && !progress.broom && !progress.egg) return 'No progress in this town.';
-  return `${places} repaired ${places === 1 ? 'place' : 'places'} · ${plants} ${plants === 1 ? 'ingredient' : 'ingredients'}${progress.potion ? ' · a potion' : ''}`;
+  const day = progress.day?.phase === 'paper' ? ' · Morning in Willowbank' : progress.day ? ' · Willowbank day in progress' : '';
+  if (!day && !places && !plants && !progress.potion && !progress.school && !progress.broom && !progress.egg) return 'No progress in this town.';
+  return `${places} repaired ${places === 1 ? 'place' : 'places'} · ${plants} ${plants === 1 ? 'ingredient' : 'ingredients'}${progress.potion ? ' · a potion' : ''}${day}`;
 }
 
 export function attachFarmPanel(round, refreshRound, resetWalk) {
@@ -317,7 +318,7 @@ export function attachFarmPanel(round, refreshRound, resetWalk) {
     visitNeedsCopy() {
       if (trouble) return true;
       if (owner) return false;
-      return Boolean(round.picked.size || round.potion || round.school || round.broom || round.egg ||
+      return Boolean(round.day || round.picked.size || round.potion || round.school || round.broom || round.egg ||
         round.job !== 'barn' || Object.keys(round.places).length ||
         Object.values(round.bag).some(count => count > 0) || Object.values(round.pot).some(count => count > 0));
     },

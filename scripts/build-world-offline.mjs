@@ -8,9 +8,9 @@ const workerPath = new URL('./offline-worker.js', world);
 const placeholder = '/* Insert the generated generation here. */ null';
 
 export const runtimePaths = Object.freeze([
-  'cauldron-core.mjs', 'cauldron.mjs', 'core.mjs', 'farm-data.mjs', 'farm-panel.mjs', 'farm-store.mjs',
+  'cauldron-core.mjs', 'cauldron.mjs', 'content/valley.json', 'core.mjs', 'farm-data.mjs', 'farm-panel.mjs', 'farm-store.mjs',
   'index.html', 'library-door.mjs', 'maps/farm-tiles.png', 'maps/farm.json', 'offline.mjs', 'vendor/phaser.esm.min.js',
-  'walk-core.mjs', 'walk.css', 'walk.mjs',
+  'valley-core.mjs', 'valley.mjs', 'walk-core.mjs', 'walk.css', 'walk.mjs',
 ]);
 
 const sha256 = value => createHash('sha256').update(value).digest('hex');
