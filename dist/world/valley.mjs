@@ -269,6 +269,9 @@ export function attachValley(scene, round, farms, library, audio) {
     if (stop.id === 'vadoalto') {
       return round.mail?.carried ? 'Nuria can print another letter.' : 'Help Nuria mail her storm sketch.';
     }
+    if (stop.id === 'saules' && round.quay) {
+      return 'Léon kept your picture ' + round.quay.level + ' the ' + round.quay.sign + '.';
+    }
     return stop.story;
   }
 
@@ -278,6 +281,7 @@ export function attachValley(scene, round, farms, library, audio) {
     ribbon: [toCounter, 'bramble-visit'],
     marsh: [toReed, 'frog-visit'],
     vadoalto: [toReed, 'nuria-visit'],
+    saules: [toQuay, 'leon-visit'],
   };
   function draw(view, reaction = '') {
     byId('header-buttons').querySelector('details').open = false;

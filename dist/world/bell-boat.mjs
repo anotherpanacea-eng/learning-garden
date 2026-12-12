@@ -155,9 +155,19 @@ function drop(c, x, y, radius, angle) {
   });
 }
 
-export function paintBoat(ctx, x, y, {splash = 0, lean = 0} = {}) {
+export function paintBoat(ctx, x, y, {splash = 0, lean = 0, wake = 0} = {}) {
   at(ctx,x,y,1,0, () => {
     ctx.setLineDash([]);
+    if (wake) {
+      ctx.save();
+      ctx.scale(Math.sign(wake),1);
+      ctx.globalAlpha *= Math.abs(wake);
+      path(ctx,'M-69 99Q-214 114 -306 80Q-216 97 -244 71Q-185 94 -206 66Q-157 87 -93 77Z',
+        wash(ctx,66,106,'#edfddd','#79e4e2','#1985ad'),white,3);
+      line(ctx,'M-119 98Q-178 105 -250 89M-279 74L-307 66M-198 106L-232 102',white,4);
+      for (let i = 0; i < 4; i++) drop(ctx,-172 - i * 19,51 + i * 6,5 - i * .6,-.65);
+      ctx.restore();
+    }
     oval(ctx,1,90,151,15,'#1b696488');
     line(ctx,'M-156 93Q-130 105 -59 104M14 106L48 105M83 102Q138 99 154 91','#b5f7ed',4);
     at(ctx,0,0,1,.047 * lean, () => {
@@ -227,14 +237,19 @@ function pinwheel(c, t) {
 
 function paperStar(c, t) {
   const pop = sin(PI * t);
-  at(c,0,3,(.67 + t * .33 + .135 * pop),.24 * pop, () => {
-    path(c,'M0 -47L14 -16L46 -14L22 9L29 41L0 25L-29 41L-22 9L-46 -14L-14 -16Z',
-      wash(c,-45,41,'#fff788','#ffca2f','#ed802f'),ink,3.4);
-    for (let i = 0; i < 5; i++) {
-      at(c,0,0,1,i * 2 * PI / 5, () => {
-        path(c,'M0 1L0 -43L12 -16Z',i % 2 ? '#f08c34' : '#e17629');
-        line(c,'M0 -40V-3','#9d4b21',1.7);
-        line(c,'M-3 -31L-3 -7','#fff6a6',3);
+  // Open five pleats like a fan. The inner corners of adjacent points
+  // meet, leaving a bright face and a shadow on either side of each crease.
+  const fold = .2 * PI * (.09 + .91 * t * t * (3 - 2 * t));
+  const x = 23 * sin(fold), y = -23 * cos(fold);
+  at(c,0,3,1 + .1 * pop,.18 * pop, () => {
+    const gold = wash(c,-49,0,'#fff997','#ffce32','#ef922a');
+    for (let i = -2; i <= 2; i++) {
+      at(c,0,0,1,i * 2 * fold, () => {
+        path(c,`M0 0L${-x} ${y}L0 -48L${x} ${y}Z`,gold);
+        path(c,`M0 1L0 -48L${x} ${y}Z`,i % 2 ? '#f08c34' : '#e17629');
+        line(c,'M0 -43V-3','#9d4b21',1.7);
+        line(c,'M-3 -31L-3 -7','#fff6a6',2.5);
+        line(c,`M${-x} ${y}L0 -48L${x} ${y}`,ink,3.4);
       });
     }
     oval(c,0,0,4.8,4.8,'#ff8528',ink,1.7);
@@ -245,23 +260,31 @@ function paperStar(c, t) {
 }
 
 function flowers(c, t) {
-  const stems = 'M4 44Q2 19 -25 1M-1 40L2 -28M-7 41L26 -4';
-  line(c,stems,ink,6);
-  line(c,stems,'#80ae3d',3.2);
+  const blossoms = [[-26,-3,'#ff8569'],[25,-3,'#ffda43'],[0,-25,'#fff6d6']];
+  // The three stems uncoil from the knot in succession, carrying their buds.
+  const buds = blossoms.map(([x,y,colour],i) => {
+    const open = Math.min(1,Math.max(0,1.5 * t - i * .25));
+    const spring = 1 - (1 - open) ** 2 * cos(open * 2 * PI);
+    const tipX = x * spring, tipY = 30 + (y - 30) * spring;
+    const stem = `M${4 - i * 4} 43Q0 21 ${tipX} ${tipY}`;
+    line(c,stem,ink,6);
+    line(c,stem,'#80ae3d',3.2);
+    return {tipX,tipY,colour,open};
+  });
   for (const dir of [-1,1]) {
     c.save();
     c.scale(dir,1);
-    path(c,'M3 28Q17 5 42 15Q31 35 3 28ZM1 -4Q7 -30 27 -37Q29 -14 1 -4Z',
-      wash(c,-30,28,'#cfeb72','#57a83f','#258060'),'#2f5433',2.2);
-    line(c,'M9 25L31 18M9 -10L22 -29','#39733d',2);
+    at(c,0,28,1 - .85 * (1 - t) ** 2,0, () => {
+      path(c,'M3 0Q17 -23 42 -13Q31 7 3 0ZM1 -32Q7 -58 27 -65Q29 -42 1 -32Z',
+        wash(c,-58,0,'#cfeb72','#57a83f','#258060'),'#2f5433',2.2);
+      line(c,'M9 -3L31 -10M9 -38L22 -57','#39733d',2);
+    });
     path(c,'M0 27Q23 17 22 29Q22 38 10 33L19 44L7 42L0 32Z','#ef6547',ink,2.2);
     c.restore();
   }
   oval(c,0,29,6,5,'#ffc759',ink,1.8);
-  const blossoms = [[-26,-3,'#ff8569'],[25,-3,'#ffda43'],[0,-25,'#fff6d6']];
-  blossoms.forEach(([x,y,colour],i) => {
-    const open = Math.min(1,Math.max(0,1.5 * t - i * .25));
-    at(c,x * open,y + 13 * (1 - open),.14 + .86 * open + .15 * sin(open * PI),open - 1, () => {
+  buds.forEach(({tipX,tipY,colour,open},i) => {
+    at(c,tipX,tipY,.14 + .86 * open + .15 * sin(open * PI),open - 1, () => {
       for (let petal = 0; petal < 5; petal++) {
         at(c,0,0,1,petal * PI * .4, () => {
           oval(c,0,-11,9,10,colour,ink,2);
@@ -283,11 +306,21 @@ export function paintGift(ctx, gift, x, y, size, t = 1) {
   });
 }
 
-export function paintCard(ctx, gift, x, y, size) {
-  at(ctx,x,y,size / 100,0, () => {
+export function paintCard(ctx, gift, x, y, size, held = 0) {
+  at(ctx,x,y,size / 100,-.13 * held, () => {
     ctx.setLineDash([]);
+    const trim = 'M-48 -44Q-48 -48 -42 -48H44Q48 -48 48 -43V33L34 48H-43Q-48 48 -48 43Z';
+    if (held) {
+      ctx.save();
+      ctx.globalAlpha *= held;
+      line(ctx,trim,'#713823',14);
+      line(ctx,trim,'#fff78b',10);
+      sparkle(ctx,47,-46,1.1);
+      sparkle(ctx,-47,26,.74);
+      ctx.restore();
+    }
     // Folded corner, short stitching and two damp spots in the paper.
-    path(ctx,'M-48 -44Q-48 -48 -42 -48H44Q48 -48 48 -43V33L34 48H-43Q-48 48 -48 43Z',
+    path(ctx,trim,
       wash(ctx,-47,47,'#fffcde','#fff1c4','#edd397'),ink,3);
     path(ctx,'M47 32Q40 36 31 32Q35 39 33 48Z','#f6b65f',ink,2.1);
     ctx.setLineDash([4,4]);

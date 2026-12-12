@@ -1,6 +1,6 @@
 /* Generated for dist/world by scripts/build-world-offline.mjs. */
 const generation = {
-  "fingerprint": "33f589cad9279b76be06233254b489542a26ec88290b1f4754737fd35d78c0ea",
+  "fingerprint": "390c7b1d7fe861a0d1ca8734a4d87f79e1da6f4a455410dba1a9b0d8810830f8",
   "assets": [
     [
       "art/willowbank.json",
@@ -12,7 +12,7 @@ const generation = {
     ],
     [
       "bell-boat.mjs",
-      "0713e3debdbb58bb4437eca665c374dc669334531756077d218adf105751142d"
+      "83359c5cec7707d8931dea504dfb0b920c2d8b6117441d28865b3292a9202698"
     ],
     [
       "cauldron-core.mjs",
@@ -84,7 +84,7 @@ const generation = {
     ],
     [
       "index.html",
-      "43dc202c65636b1aafd75e743a9112ede6925448b7afeb7717f07cee627f9457"
+      "697be28fe1fe1c58cf843b10175e23c656ba92fcf83973cfc32ab7428c497250"
     ],
     [
       "landscape.mjs",
@@ -148,15 +148,15 @@ const generation = {
     ],
     [
       "quay-scene.mjs",
-      "3f5156b8218d76c0fdc51edc8d1d79af0742db7db21b35c74d4f0969b545bc4b"
+      "2e387f7e4cdc509907687901494cc9a35468d6988af09de6108f51d794a46f21"
     ],
     [
       "quay.css",
-      "9ea28e84c96ab8898a7291e753b5aafc2b27d2f32db2ef8cfb2768073867fd58"
+      "8489312c01af45ad8ced4600ef092454240a4e48fd4e2dbbefa959da437318de"
     ],
     [
       "quay.mjs",
-      "bcf812d0a292e74ed93fcdae29b2b3c1607d1ba6c7e516be11cce144d552eeca"
+      "49745b6588e6f79566f23d2e0627ede7a026101ceb48101ea7346c8f7993e0ac"
     ],
     [
       "reed-core.mjs",
@@ -192,7 +192,7 @@ const generation = {
     ],
     [
       "valley.mjs",
-      "eb4c79676d7c6364e82f0a634acf59cc9f35b25ce6bafea6d5ca1da2989ecf21"
+      "240c7bbf65d25eec352e741b331a0cff6f6f30dde7e3ca78fd4394f588fc542a"
     ],
     [
       "vendor/phaser.esm.min.js",

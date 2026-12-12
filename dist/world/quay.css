@@ -37,19 +37,19 @@
     display: block; color: #945735; transform: rotate(-8deg);
     width: 78%; margin: 0 auto 2px; opacity: .67;
   }
-  #quay-address, #quay-gifts {
+  :is(#quay-address, #quay-kept-address), #quay-gifts {
     min-height: 93px; box-shadow: 0 4px 0 #ddb879, 0 6px 8px #8052222e;
   }
   #quay-actions { margin-top: 8px; }
 }
-#quay-address, #quay-gifts {
+:is(#quay-address, #quay-kept-address), #quay-gifts {
   display: flex; align-items: center; justify-content: center; gap: 5px;
   padding: 7px; background: #fffbdf;
   border: 2px dashed #985632; border-radius: 14px; transform: rotate(-1.4deg);
 }
-#quay-address { font: bold 1.9rem/1.2 system-ui, sans-serif; white-space: nowrap; }
-#quay-address canvas { width: 52px; }
-#quay-address canvas:first-child { margin-right: 7px; }
+:is(#quay-address, #quay-kept-address) { font: bold 1.9rem/1.2 system-ui, sans-serif; white-space: nowrap; }
+:is(#quay-address, #quay-kept-address) canvas { width: 52px; }
+:is(#quay-address, #quay-kept-address) canvas:first-child { margin-right: 7px; }
 #quay-gifts button { min-width: 44px; padding: 3px; border-radius: 10px; }
 #quay-gifts canvas { display: block; width: 43px; }
 #quay-gifts [aria-pressed=true] { background: #fffbe9; border-color: #176456; box-shadow: 0 0 0 2px #176456; }
@@ -67,8 +67,8 @@
   #quay-controls { gap: 7px; }
   #quay-feedback { text-align: center; font-size: .94rem; }
   #quay-actions { gap: 5px; }
-  #quay-gifts, #quay-address { transform: none; padding: 3px; }
-  #quay-address canvas, #quay-gifts canvas { width: 37px; }
+  #quay-gifts, :is(#quay-address, #quay-kept-address) { transform: none; padding: 3px; }
+  :is(#quay-address, #quay-kept-address) canvas, #quay-gifts canvas { width: 37px; }
   #quay .dialog-heading { gap: 4px; }
 }
 @media (max-width: 390px) {
@@ -81,10 +81,29 @@
   #quay-title { font-size: clamp(1.04rem, 3.2vw, 1.27rem); }
   #quay-play { grid-template-columns: 1fr 212px; gap: 9px; }
   #quay-controls { gap: 6px; }
-  #quay-address { padding: 2px; font-size: 1.5rem; }
-  #quay-address canvas { width: 38px; }
+  :is(#quay-address, #quay-kept-address) { padding: 2px; font-size: 1.5rem; }
+  :is(#quay-address, #quay-kept-address) canvas { width: 38px; }
   #quay-gifts { padding: 3px; }
   #quay-gifts canvas { width: 35px; }
   #quay-feedback { font-size: .9rem; }
   #quay-actions button { font-size: .87rem; padding-inline: 6px; }
+}
+
+#quay-wait { display: none; }
+#quay-away:empty + #quay-wait:has(+ [hidden]) {
+  display: block; width: min(60%, 260px); margin: 0 auto 10px;
+}
+#quay-wait svg { display: block; width: 100%; }
+#quay-address {
+  min-height: 44px;
+  cursor: grab;
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+#quay-address canvas { pointer-events: none; }
+#quay-address:active { cursor: grabbing; }
+#quay-pull {
+  position: fixed; z-index: 1;
+  pointer-events: none; touch-action: none;
 }

@@ -6,12 +6,15 @@ import runpy
 
 from playwright.sync_api import expect, sync_playwright
 
-counters = runpy.run_path(str(Path(__file__).with_name('world-counter-browser.py')))
+reed = runpy.run_path(str(Path(__file__).with_name('world-reed-browser.py')))
+counters = reed['counters']
 valley = counters['valley']
 farm = counters['farm']
 walking = counters['walking']
 tap = counters['tap']
 saved = counters['saved']
+centre = farm['cauldron']['centre']
+touch = walking['touch']
 
 
 def result(page, outcome):
@@ -25,12 +28,74 @@ def arrive(page):
     tap(page, 'Travel to Les Saules')
 
 
+def competing_inputs(page, cdp, target, before):
+    card = page.locator('#quay-card')
+    address = page.locator('#quay-address')
+    feedback = page.locator('#quay-feedback')
+    result(page, 'washing')
+    previous = feedback.inner_text()
+    for grip in (card, address):
+        grip.press('Enter')
+        expect(page.get_by_role('button', name='Above the loaf', exact=True)).to_be_focused()
+        expect(feedback).to_have_text(previous)
+
+    stage = page.locator('#quay-stage').bounding_box()
+    sky = (0, stage['x'] + 24, stage['y'] + 24)
+    # A second finger pressing Help cannot take over the first finger's drag.
+    touch(cdp, 'touchStart', (0, *centre(card)))
+    touch(cdp, 'touchMove', sky)
+    touch(cdp, 'touchStart', sky, (1, *centre(page.locator('#quay-help'))))
+    touch(cdp, 'touchEnd')
+    expect(page.locator('#quay-title')).to_have_text('Above the flower')
+    expect(feedback).to_have_text(previous)
+
+    # Even repeated Escape cancellations keep the quay open for another try.
+    for _ in range(3):
+        page.mouse.move(*centre(card))
+        page.mouse.down()
+        page.mouse.move(*centre(target))
+        expect(page.locator('#quay-pull')).to_be_visible()
+        page.keyboard.press('Escape')
+        page.mouse.up()
+        expect(card).to_be_visible()
+        expect(feedback).to_have_text(previous)
+    # The mouse starts while the card is held but releases after the finger misses.
+    touch(cdp, 'touchStart', (0, *centre(card)))
+    touch(cdp, 'touchMove', (0, *centre(target)))
+    page.mouse.move(*centre(target))
+    page.mouse.down()
+    touch(cdp, 'touchMove', sky)
+    touch(cdp, 'touchEnd')
+    page.mouse.up()
+    expect(feedback).to_have_text(previous)
+    assert saved(page) == before
+
+    # An idle thumb on the sky leaves the second finger free to pull the printed address.
+    x, y = centre(address)
+    touch(cdp, 'touchStart', sky)
+    touch(cdp, 'touchStart', sky, (1, x, y))
+    touch(cdp, 'touchMove', sky, (1, x - 24, y))
+    pull = page.locator('#quay-pull')
+    expect(pull).to_be_visible()
+    for control in ('#quay-next', '#quay-help', '#quay-free'):
+        page.locator(control).press('Enter')
+        expect(page.locator('#quay-title')).to_have_text('Above the flower')
+        expect(pull).to_be_visible()
+    touch(cdp, 'touchMove', sky, (1, *centre(target)))
+    touch(cdp, 'touchEnd')
+    expect(pull).to_be_hidden()
+    result(page, 'gift')
+
+
 def first_round(page):
     before = saved(page)
     counters['walk_in'](page, 168, 840, 'Les Saules')
     expect(page.locator('#stop-story')).to_contain_text('postcard for Léon')
-    tap(page, 'Deliver a picture')
+    reed['short_arrival'](page, 'Deliver a picture', 'Visit Pip’s Copy online', 'Take to Dot', 'Go to Lake ferry')
+    page.locator('#quay-open').tap()
     expect(page.locator('#quay-windows button')).to_have_count(6)
+    page.locator('#quay-card').tap()
+    expect(page.get_by_role('button', name='Above the loaf', exact=True)).to_be_focused()
     tap(page, 'Below the moon')  # Both coordinates wrong. The house comes first.
     result(page, 'pigeon')
     expect(page.locator('#quay-feedback')).to_contain_text('Start at the flower')
@@ -42,9 +107,7 @@ def first_round(page):
     counters['drag'](cdp, card, target, cancel=True)
     expect(page.locator('#quay-kept')).to_be_hidden()
     assert saved(page) == before
-    counters['drag'](cdp, card, target)
-    cdp.detach()
-    result(page, 'gift')
+    competing_inputs(page, cdp, target, before)
     assert saved(page)[0]['progress'] == {**before[0]['progress'],
                                           'quay': {'gift': 'pinwheel', 'sign': 'flower', 'level': 'above'}}
 
@@ -58,11 +121,19 @@ def first_round(page):
     tap(page, 'Make flowers')
     placed = saved(page)
     tap(page, 'Help')
+    page.locator('#quay-address').tap()
+    expect(page.get_by_role('button', name='Above the loaf', exact=True)).to_be_focused()
     tap(page, 'Above the flower')
     result(page, 'gift')
     tap(page, 'Back')
     assert saved(page) == placed
-    tap(page, 'Below the moon')
+    touch(cdp, 'touchStart', (0, *centre(card)))
+    moon = page.get_by_role('button', name='Below the moon', exact=True)
+    touch(cdp, 'touchMove', (0, *centre(moon)))
+    page.locator('#quay-gifts [data-gift=star]').press('Enter')
+    expect(page.locator('#quay-gifts [data-gift=flowers]')).to_have_attribute('aria-pressed', 'true')
+    touch(cdp, 'touchEnd')
+    cdp.detach()
     result(page, 'gift')
     free = saved(page)
     assert free[0]['progress'] == {**before[0]['progress'],
@@ -143,6 +214,8 @@ def morning(page, original, rescued):
         tap(page, 'Deliver a picture')
         expect(page.locator('#quay-title')).to_have_text('Above the flower')
         tap(page, 'Last picture')
+        expect(page.locator('#quay-address')).to_be_hidden()
+        expect(page.locator('#quay-kept-address')).to_be_visible()
         reply = page.locator('#quay-feedback')
         expect(reply).to_contain_text(gift)
         expect(page.locator('#quay-title')).to_have_text(address)

@@ -12,8 +12,12 @@ export function attachQuay(round, farms, refresh, audio) {
   const help = byId('quay-help'), free = byId('quay-free'), kept = byId('quay-kept'), next = byId('quay-next');
   const pictures = byId('quay-gifts'), label = byId('quay-address'), reply = byId('quay-feedback');
   const handle = byId('quay-card'), windows = byId('quay-windows'), board = byId('quay-stage');
-  const layout = byId('quay-layout');
+  const layout = byId('quay-layout'), keepsake = byId('quay-kept-address');
   let stage, art, pack, request, own, overlay, practice, index, grip, hover;
+  const pullLayer = document.createElement('canvas');
+  pullLayer.id = 'quay-pull';
+  pullLayer.hidden = true;
+  pullLayer.setAttribute('aria-hidden', 'true');
   let visit = 0;
   const current = () => overlay === 'help' ? practice : own || request;
   const looking = () => overlay === 'kept';
@@ -53,19 +57,21 @@ export function attachQuay(round, farms, refresh, audio) {
     title.textContent = looking() ? windowName(round.quay) : playingFree() ? 'Pick a window' :
       (guiding ? 'Practice · ' : '') + directions(card);
     layout.textContent = capital(pack.gifts[gift]) + '. ' + title.textContent + '. ' + pack.layout + ' ' +
-      (looking() ? '' : 'Tap a window or pull the card from the boat.');
-    label.hidden = pictures.hidden = true;
+      (looking() ? '' : playingFree() ? 'Tap a window or pull the card from the boat.' :
+        'Tap a window. You can pick up the same card from the boat or the printed address.');
+    label.hidden = pictures.hidden = keepsake.hidden = true;
     if (playingFree()) {
       pictures.hidden = false;
       for (const button of pictures.children) {
         button.setAttribute('aria-pressed', String(gift === button.dataset.gift));
       }
     } else {
-      label.hidden = false;
+      const slip = looking() ? keepsake : label;
+      slip.hidden = false;
       const {from, across, level} = card;
-      label.replaceChildren(art.token(gift), art.token(from, true));
-      if (across) label.append(across > 0 ? '→' : '←');
-      label.append(level === 'above' ? '↑' : '↓');
+      slip.replaceChildren(art.token(gift), art.token(from, true));
+      if (across) slip.append(across > 0 ? '→' : '←');
+      slip.append(level === 'above' ? '↑' : '↓');
     }
     reply.dataset.outcome = arrival?.result || '';
     if (looking()) {
@@ -77,10 +83,10 @@ export function attachQuay(round, farms, refresh, audio) {
     } else if (guiding) {
       const dest = address(card);
       reply.textContent = 'From the ' + card.from + ' to the ' + dest.sign + '. ' + windowName(dest) + '.';
-    } else reply.textContent = !round.quay && !own && !index ? 'Pull the card.' : '';
+    } else reply.textContent = !round.quay && !own && !index ? 'Tap a window.' : '';
   }
 
-  function show(animate = true) {
+  function show(animate = true, drop = null) {
     const replay = looking(), sheet = current();
     const card = replay ? {...round.quay, from: round.quay.sign, across: 0} : sheet.card;
     const gift = replay ? round.quay.gift : sheet.gift;
@@ -97,11 +103,11 @@ export function attachQuay(round, farms, refresh, audio) {
     next.hidden = !!overlay || !!own;
     kept.hidden = !round.quay || overlay === 'help';
     kept.textContent = replay ? 'Back' : 'Last picture';
-    stage.show({gift, fromSign: card?.from, reply: arrival, example: overlay === 'help' ? card : null,
+    stage.show({gift, drop, fromSign: card?.from, reply: arrival, example: overlay === 'help' ? card : null,
       last: overlay ? null : round.quay}, animate);
   }
 
-  function ring(sign, level) {
+  function ring(sign, level, drop) {
     if (!stage || looking()) return;
     startAction();
     const sheet = current(), gift = sheet.gift;
@@ -114,69 +120,100 @@ export function attachQuay(round, farms, refresh, audio) {
       farms.changed();
       refresh();
     }
-    show();
+    show(true, drop);
     const bell = [523.25, 659.25, 784][signs.indexOf(sign)] * (level === 'above' ? 1.5 : 1);
     audio.playSound(bell, bell, .48);
     audio.playSound(bell * 2.01, bell * 2, .27);
     if (result !== 'gift') audio.playSound(315, result === 'washing' ? 130 : 525, .39);
   }
 
-  // Keep the captured pointer on the card. Hit-test the actual window
-  // buttons on release too, so a fast throw rings the last window seen.
+  // Both pictures lift the same card. Follow the original finger, even
+  // with a resting thumb elsewhere. The printed address stays readable.
+  function held(e) {
+    if (grip?.id !== e.pointerId || !aligned()) return false;
+    grip.moved ||= Math.hypot(e.clientX - grip.x, e.clientY - grip.y) >= 7;
+    return true;
+  }
+  function aligned() {
+    if (!grip) return false;
+    const box = board.getBoundingClientRect();
+    if (['x', 'y', 'width', 'height'].every(k => grip.box[k] === box[k])) return true;
+    release(true);
+    return false;
+  }
+  function point(e) {
+    const box = grip.box;
+    return {x: 1080 * (e.clientX - box.left) / box.width, y: 800 * (e.clientY - box.top) / box.height};
+  }
   function target(e) {
     const hit = document.elementFromPoint(e.clientX, e.clientY);
     return hit?.parentElement === windows ? hit : null;
   }
   function drag(e) {
-    if (!grip || e.pointerId !== grip.id) return;
-    if (!grip.moved && Math.hypot(e.clientX - grip.x, e.clientY - grip.y) < 4) return;
-    grip.moved = true;
-    const box = board.getBoundingClientRect();
+    if (!held(e) || !grip.moved) return;
     const button = target(e);
     if (hover !== button) {
       hover?.classList.remove('landing');
       hover = button;
       hover?.classList.add('landing');
     }
-    stage.pull({x: 1080 * (e.clientX - box.left) / box.width, y: 800 * (e.clientY - box.top) / box.height});
+    stage.pull(point(e));
   }
   function release(restore) {
     if (!grip) return;
-    const {id} = grip;
+    const {id, tool, moved} = grip;
     grip = null;
     hover?.classList.remove('landing');
     hover = null;
-    if (handle.hasPointerCapture(id)) handle.releasePointerCapture(id);
-    if (restore && stage) show(false);
+    if (tool.hasPointerCapture(id)) tool.releasePointerCapture(id);
+    if (restore && stage && moved) show(false);
   }
   function pick() {
-    if (!stage || looking()) return;
+    if (grip || !stage || looking()) return;
     board.classList.add('choosing');
-    reply.textContent = 'Tap a window.';
+    if (!reply.textContent) reply.textContent = 'Tap a window.';
     focus(windows.firstElementChild);
   }
-  handle.addEventListener('pointerdown', e => {
-    if (!stage || grip || !e.isPrimary || e.button !== 0 || looking()) return;
-    e.preventDefault();
-    audio.stopHearing();
-    handle.setPointerCapture(e.pointerId);
-    grip = {id: e.pointerId, x: e.clientX, y: e.clientY};
-  });
-  handle.addEventListener('pointermove', drag);
-  handle.addEventListener('pointerup', e => {
-    if (grip?.id !== e.pointerId) return;
-    const button = target(e);
-    const moved = grip.moved || Math.hypot(e.clientX - grip.x, e.clientY - grip.y) >= 4;
+  function land(e) {
+    if (!held(e)) return;
+    const {moved} = grip;
+    // A fast release may be at a different window from the last move.
+    const button = moved && target(e);
+    const drop = button && point(e);
     release(!button);
-    if (button) ring(button.dataset.sign, button.dataset.level);
+    if (button) ring(button.dataset.sign, button.dataset.level, drop);
     else if (!moved) pick();
-  });
-  handle.addEventListener('click', e => { if (!e.detail) pick(); });
-  for (const type of ['pointercancel', 'lostpointercapture']) {
-    handle.addEventListener(type, e => { if (grip?.id === e.pointerId) release(true); });
+  }
+
+  // Capture a competing press on the dialog itself so that a late
+  // mouse-up or finger lift cannot ring a window after a missed drag.
+  for (const type of ['pointerdown', 'click', 'keydown']) {
+    dialog.addEventListener(type, e => {
+      if (!grip || e.key === 'Escape' || e.key === 'Tab' || !e.target.closest('#quay-play')) return;
+      if (type === 'pointerdown') dialog.setPointerCapture(e.pointerId);
+      e.preventDefault();
+      e.stopPropagation();
+    }, true);
+  }
+  for (const tool of [handle, label]) {
+    tool.addEventListener('pointerdown', e => {
+      if (!stage || grip || e.button !== 0 || looking()) return;
+      e.preventDefault();
+      audio.stopHearing();
+      tool.setPointerCapture(e.pointerId);
+      grip = {id: e.pointerId, tool, x: e.clientX, y: e.clientY, box: board.getBoundingClientRect()};
+    });
+    tool.addEventListener('pointermove', drag);
+    tool.addEventListener('pointerup', land);
+    tool.addEventListener('click', e => { if (!e.detail) pick(); });
+    for (const type of ['pointercancel', 'lostpointercapture']) {
+      tool.addEventListener(type, e => { if (grip?.id === e.pointerId) release(true); });
+    }
   }
   window.addEventListener('blur', () => release(true));
-  window.addEventListener('resize', () => release(true));
+  window.addEventListener('resize', aligned);
+  dialog.addEventListener('scroll', aligned);
+  document.addEventListener('visibilitychange', () => { if (document.hidden) release(true); });
 
   function startAction() {
     audio.stopHearing();
@@ -227,9 +264,11 @@ export function attachQuay(round, farms, refresh, audio) {
     audio.stopNotes();
     stage?.destroy();
     stage = null;
+    pullLayer.remove();
     windows.replaceChildren();
     pictures.replaceChildren();
     label.replaceChildren();
+    keepsake.replaceChildren();
     byId('quay-picture').replaceChildren();
     byId('quay-play').hidden = true;
     window.speechSynthesis?.removeEventListener('voiceschanged', voice);
@@ -240,12 +279,23 @@ export function attachQuay(round, farms, refresh, audio) {
     dialog.close();
   }
   byId('quay-close').addEventListener('click', close);
-  dialog.addEventListener('cancel', e => {
-    e.preventDefault();
+  function back() {
     if (grip) release(true);
     else if (stage && overlay) toggle(overlay);
     else if (stage && own) toggleFree();
     else close();
+  }
+  // Escape is a local undo while holding a card. Repeated native dialog
+  // cancellations can become non-cancelable, closing the entire quay.
+  dialog.addEventListener('keydown', e => {
+    if (e.key !== 'Escape' || !(grip || overlay || own)) return;
+    e.preventDefault();
+    back();
+  });
+  dialog.addEventListener('cancel', e => {
+    if (!e.cancelable) return cleanUp();
+    e.preventDefault();
+    back();
   });
 
   async function open() {
@@ -268,7 +318,8 @@ export function attachQuay(round, farms, refresh, audio) {
       if (currentVisit !== visit || !dialog.open) return;
       const canvas = document.createElement('canvas');
       byId('quay-picture').append(canvas);
-      stage = art.createQuayScene(canvas, handle);
+      dialog.append(pullLayer);
+      stage = art.createQuayScene(canvas, handle, pullLayer);
       overlay = own = null;
       requestAt(0);
       buildControls();
