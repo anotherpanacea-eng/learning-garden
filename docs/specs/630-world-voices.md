@@ -18,9 +18,11 @@ The player's first question sounds different across devices. A device without an
 
 Pronounce moonpetal as “moon petal”. Keep the current on-screen spelling. All the pictures, help and controls work in silence. No autoplay. Use the existing world mute. A second Hear starts the line over. Stop playback, including a pending load, when the player mutes, closes the relevant view, leaves the request to paint, backgrounds the page or starts another line. Never resume on unmute or return. Keep other effects usable. After a missing, blocked or undecodable clip, try the same words through a device-local English voice, preferring a higher quality option where available. No remote speech. If neither path works, show a brief message and leave the recipe and retry available. A loading or playback failure cannot stall play.
 
+Give each Hear button a name that identifies its line. On the tap, create or resume the same AudioContext used by the world effects. Fetch the complete local clip and use decodeAudioData and a buffer source. This avoids byte range requests against a whole-file cache and starts audio activation before the first await. On interruption abort a pending fetch and stop an active source. Discard the result of any superseded decode, including an error. Never assume a later speech fallback will be permitted.
+
 ## Production and scope
 
-Use the owner's paid ElevenLabs route for the fixed scripts above. Premade adult English voices only. No cloning, impersonation, real people in the script, learner speech, phonics, personal text or recording devices. List the source, model, cast, treatment and rights basis for the selected audio. Confirm redistribution and editing terms before publication. No API key, SDK, analytics, generation or voice service in the game. Ship only the selected compact local audio and include it in the existing offline generation. Keep saves, game logic and Library preferences unchanged. This does not decide any new languages, assessed speech, or characters' voices for the rest of the game.
+Use the owner's paid ElevenLabs route for the fixed scripts above. Premade adult English voices only. No cloning, impersonation, real people in the script, learner speech, phonics, personal text or recording devices. List the source, model, cast, treatment and rights basis for the selected audio in NOTICE. Confirm redistribution and editing terms before publication. No API key, SDK, analytics, generation or voice service in the game. Ship only the selected compact local audio and include it in the existing offline generation. Keep saves, game logic and Library preferences unchanged. This does not decide any new languages, assessed speech, or characters' voices for the rest of the game.
 
 ## Teaching fit
 
@@ -34,6 +36,6 @@ December 12 study of [Jane](https://github.com/kentlangley/Jane/blob/a5c5a7384cb
 
 ## Proof before release
 
-- Compare every reading against the actual recipes and help. Listen through the selected files for intelligibility, warmth, numbers, names, pauses, starts and endings. Check levels and clipping. Verify the visible and audible amounts agree. Do not claim a physical speaker test from a browser test.
+- Compare every reading against the actual recipes and help. Listen through the selected files for intelligibility, warmth, numbers, names, pauses, starts and endings. Check levels and clipping. Verify the visible and audible amounts agree. Browser emulation does not qualify iPad speakers or Safari. Ask the owner to try a door by ear after an offline reload on the tablet.
 - Use a clean browser with no installed voices exposed. Verify real non-silent playback at the correct doors and in Help, including after an offline reload. Check mute, replay, interruption during a delayed load, cancellation, failed decoding, local-only fallback, no-voice recovery and unchanged saves. Recheck touch, keyboard, small screens, repairs and the ordinary offline update.
 - Follow the existing release checks. Verify the hosted bytes, Home and the world Hear action after deployment. Keep the larger preview separate.
