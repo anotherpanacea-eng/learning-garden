@@ -1,7 +1,7 @@
 import {valley as content} from './core.mjs';
 import {advanceDay} from './valley-core.mjs';
 import {paintCraft} from './craft-picture.mjs';
-import {hasArt, showPicture, sprite, stamp} from './paint.mjs';
+import {hasArt, millCat, showPicture, sprite, stamp} from './paint.mjs';
 import {attachMill} from './mill.mjs';
 import {attachCounter} from './counter.mjs';
 import {repeatPart} from './ribbon-core.mjs';
@@ -77,6 +77,44 @@ function setTable(g, {guests, bites}, x, y) {
   }
 }
 
+// The little ford always spans 44 world units. A span of two gives two
+// broad timbers, a span of four gives four narrow ones on the same banks.
+function paintBridge(g, bridge) {
+  g.clear();
+  if (!bridge) return;
+  const {span, length} = bridge;
+  const unit = 44 / span, width = length * unit;
+  const bark = 0x5e3423, brass = 0xffe28a;
+  g.fillStyle(0x3d2b1b, .25).fillRoundedRect(1, -6, width + 1, 22, 3);
+  g.fillStyle(bark).fillRoundedRect(0, -11, width, 23, 2);
+  for (let i = 0; i < length; i++) {
+    const x = i * unit, extra = i >= span;
+    g.fillStyle(extra ? 0xf6c35c : 0xc0793a).fillRoundedRect(x + .6, -10, unit - 1.2, 19, 1);
+    g.fillStyle(extra ? 0xffda7b : 0xe69c50).fillRect(x + 1, -9, unit - 2, 15);
+    g.lineStyle(1.3, 0xffecaa).lineBetween(x + 1, -9, x + unit - 1, -9);
+    // Repeated chevrons echo the saw marks on the extra wood at the bench.
+    const mid = x + unit / 2;
+    if (extra) {
+      for (const y of [-2, 1]) {
+        g.lineStyle(1.3, 0xa45a29).lineBetween(mid - 3, y - 1, mid, y + 1).lineBetween(mid, y + 1, mid + 3, y - 1);
+      }
+    } else {
+      g.lineStyle(.8, 0xab5d32).lineBetween(x + 2, 2, x + unit - 3, 1)
+        .strokeEllipse(mid, -1, Math.min(7, unit - 4), 2);
+    }
+    for (const y of [-6, 6]) {
+      g.fillStyle(bark).fillCircle(mid, y, 1.6).fillStyle(brass).fillCircle(mid - .3, y - .35, .8);
+    }
+  }
+  // Paired bank pegs bracket the gap, even on a long runway.
+  for (const x of [0, 44]) {
+    for (const y of [-9, 10]) {
+      g.fillStyle(bark).fillRoundedRect(x - 2.5, y - 3, 5, 5, 1);
+      g.fillStyle(brass).fillEllipse(x, y - 2, 4, 2.5);
+    }
+  }
+}
+
 function tieGate(g, line, x, y) {
   const width = (line.length - 1) * 12 + 22;
   for (const side of [-1, 1]) {
@@ -104,7 +142,8 @@ export function attachValley(scene, round, farms, library, audio) {
   const toCounter = byId('counter-open');
   const decorations = scene.add.graphics().setDepth(-.22);
   const toMill = byId('mill-open'), near = byId('nearby-place');
-  const crossing = scene.add.graphics().setDepth(-.65).setPosition(973, 628).setRotation(.35);
+  const crossing = scene.add.graphics().setDepth(-.65).setPosition(973, 668);
+  const cat = millCat(scene, 922, 616);
   const map = byId('valley-map'), panel = byId('valley');
   const actions = byId('day-actions'), craft = byId('craft'), visit = byId('visit-room');
   const unfold = byId('unfold'), evening = byId('evening');
@@ -149,19 +188,8 @@ export function attachValley(scene, round, farms, library, audio) {
     decorations.clear();
     if (round.supper) setTable(decorations, round.supper, cafe.x - 22, cafe.y + 33);
     if (round.ribbons) tieGate(decorations, repeatPart(round.ribbons), gate.x - 58, gate.y + 23);
-    crossing.clear();
-    if (round.bridge) {
-      // The map's ford is fixed in world units. Divide that same bank-to-bank
-      // distance by the saved span. Any extra board rests on the far bank.
-      const unit = 44 / round.bridge.span;
-      for (let i = 0; i < round.bridge.length; i++) {
-        const x = unit * i;
-        crossing.fillStyle(0x573822).fillRoundedRect(x, -10, unit, 24, 2);
-        crossing.fillStyle(i >= round.bridge.span ? 0xf2bd62 : 0xc68649).fillRoundedRect(x + .6, -10, unit - 1.2, 21, 2);
-        crossing.lineStyle(1, 0xffdb90).lineBetween(x + 2, -7, x + 2, 8);
-        for (const y of [-6, 7]) crossing.fillStyle(0x70432c).fillCircle(x + unit / 2, y, 1.5);
-      }
-    }
+    paintBridge(crossing, round.bridge);
+    cat.setVisible(Boolean(round.bridge));
     carried.clear();
     document.body.classList.toggle('dusk', phase === 'dusk');
     destination.textContent = phase === 'hang' ? 'Café' : phase === 'fly' ? 'Ferry' : '';

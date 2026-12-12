@@ -1,6 +1,6 @@
 /* Generated for dist/world by scripts/build-world-offline.mjs. */
 const generation = {
-  "fingerprint": "b7e141bca9c346cd16cc0409883a60edaec6fc7f6f9f960ecfa0a9ff144abd92",
+  "fingerprint": "933cf5972cd1e04de04a43c8df069e21fa4673122ce14eceea297df1d3d6cf21",
   "assets": [
     [
       "art/willowbank.json",
@@ -16,7 +16,7 @@ const generation = {
     ],
     [
       "cauldron.mjs",
-      "6eaf7ae646e5a4922a857c427a529aa8a04e18c15d8d5cc6ec6a3e9b0045b045"
+      "375be133b8636d571fca98d12c619596dad9295d88b66d7ce4f165dd39bc8eb2"
     ],
     [
       "content/mill.json",
@@ -76,7 +76,7 @@ const generation = {
     ],
     [
       "landscape.mjs",
-      "95b446d3bd982c3c8cf400f3d00d3874c8e8a5e8483d71a3aa37e5bcd1c299b9"
+      "54e21f60b28484d301745ea8b7749e292b88f301ab37ddf6f9ac49ac74f6dd5d"
     ],
     [
       "library-door.mjs",
@@ -96,11 +96,11 @@ const generation = {
     ],
     [
       "mill-scene.mjs",
-      "f7ed66650b31d77aa73790bcdd0bd4c9a7e34d73754ab31b393e2b6e540f7318"
+      "d34e31f88efb3e09076376cd31870133ed0c473788dea3dace79d8c5ecc4f7db"
     ],
     [
       "mill.css",
-      "46b83b6ee64e004ff399ff870418d44e06cf624bcee24a6b69d3bbe91ca7c754"
+      "c44c066585d39d353de2cf694bee390be54a60b79ffa7cafa1951dcaf8374386"
     ],
     [
       "mill.mjs",
@@ -112,7 +112,7 @@ const generation = {
     ],
     [
       "paint.mjs",
-      "98bbea703778852f4f79410cb181d67c75b3b9d26bb526619131b69e9c4f9410"
+      "d1e13e210becfac4ad21b328f9ddc632765fe14c0558e2696ef867964eb4617a"
     ],
     [
       "pot-picture.mjs",
@@ -140,7 +140,7 @@ const generation = {
     ],
     [
       "valley.mjs",
-      "3d1c67503221b6544dd65d775435efa259b7d4c1a8f659f80f680a89ea3d0714"
+      "6842d717a2d289689b57b6a099aae131cc237316c085bd4cb95455d686f5cc2d"
     ],
     [
       "vendor/phaser.esm.min.js",
@@ -152,11 +152,11 @@ const generation = {
     ],
     [
       "walk.css",
-      "05040e819de75baab7cac2cc71c7c8a8e662dc671ad4651109c1e5e543108760"
+      "1427e768a18e7a15d1805a61e37c15e2c4adee68992e86ccd79a38643e8b62b6"
     ],
     [
       "walk.mjs",
-      "d847df1b954e57ac2a5497e43689b7f653dca2b9edd2e3e8a2c1f382bf0a324d"
+      "4e23a253855ab1674b850925f10998a5029e397563a4efa2700afb3b61324ced"
     ]
   ]
 };

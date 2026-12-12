@@ -36,6 +36,7 @@ header, footer {
 }
 header > *, footer > * { pointer-events: auto; }
 header {
+  z-index: 3;
   top: 0;
   align-items: flex-start;
   padding-top: max(8px, env(safe-area-inset-top));
@@ -49,7 +50,8 @@ header p, footer p { margin: 0; }
   padding: 5px 11px;
   font-weight: 600;
 }
-#header-buttons { display: flex; align-items: flex-start; gap: 7px; }
+#header-buttons { display: flex; align-items: flex-start; gap: 7px; pointer-events: none; }
+#header-buttons > * { pointer-events: auto; }
 #header-buttons button, #header-buttons summary, #hear-guide, [data-mute-world] {
   width: 46px; height: 46px; display: grid; place-items: center;
   padding: 0; background: var(--parchment);
@@ -491,7 +493,7 @@ body:has(#valley[open][data-view=caption]) :is(#guide,footer) { visibility: hidd
 }
 #delivery-destination { font-size: .9rem; font-weight: 700; color: #493020; }
 #delivery-destination::before { content: '› '; }
-@media (max-width: 600px) {
+@media (max-width: 600px), (orientation: landscape) and (max-height: 480px) {
   #header-buttons #valley-map:has(#delivery-destination:not(:empty)) {
     gap: 0; flex-direction: column; width: 46px; padding: 0;
     border-radius: 14px; justify-content: center;
@@ -567,7 +569,7 @@ body:has(#valley[open][data-view=caption]) #header-buttons { visibility: hidden;
   #valley[data-view=caption] #errand:has(.workbench) #day-text { margin: 0; flex: 1; }
 }
 
-@media (min-width: 500px) and (max-height: 480px) {
+@media (min-width: 480px) and (max-height: 480px) {
   /* Keep the activity link reachable without covering the traveller. */
   #valley[open][data-view=caption] {
     display: grid;
@@ -597,4 +599,36 @@ body:has(#valley[open][data-view=caption]) #header-buttons { visibility: hidden;
   #valley[data-view=caption] #leave-map span { display: none; }
   #valley[data-view=caption] #leave-map::after { content: '×'; font-size: 1.4rem; font-weight: bold; }
   #valley[data-view=caption] #leave-map { min-width: 44px; }
+}
+
+/* In short landscape the last flower lies under a single row of controls.
+   Stack those buttons on the right and tuck the hint above the path. */
+@media (orientation: landscape) and (max-height: 480px) {
+  header { padding-top: max(5px, env(safe-area-inset-top)); }
+  #header-buttons { display: grid; grid-template-columns: repeat(2, 46px); gap: 4px; }
+  #header-buttons button, #header-buttons summary { width: 46px; height: 46px; }
+  #header-buttons details { padding: 0; }
+  #header-buttons details p {
+    right: max(10px, env(safe-area-inset-right));
+    max-height: calc(100svh - 174px); overflow: auto; overscroll-behavior: contain;
+    font-size: .9rem; line-height: 1.35; padding: 10px;
+  }
+  header #visit-line { display: flex; gap: 4px; font-size: .8rem; }
+  #visit-line p:not(:empty) { padding: 4px 9px; }
+  #guide {
+    left: max(8px, env(safe-area-inset-left)); transform: none;
+    top: calc(max(5px, env(safe-area-inset-top)) + 32px);
+    max-width: min(46vw, 268px); padding: 3px 12px 3px 4px; gap: 7px;
+    font-size: .9rem; line-height: 1.25;
+  }
+  #guide:not([data-step="gather"]) { max-width: min(64vw, 356px); }
+  footer {
+    padding: 0 max(10px, env(safe-area-inset-right)) max(8px, env(safe-area-inset-bottom)) max(7px, env(safe-area-inset-left));
+    gap: 7px;
+  }
+  #thumbstick { width: 72px; height: 72px; }
+  #knob { inset: 17px; }
+  #farm-action { width: 96px; height: 96px; padding: 5px; font-size: .9rem; }
+  #bag-bits { gap: 5px; padding: 3px 8px; }
+  #field-actions p { font-size: .85rem; padding: 3px 8px; }
 }

@@ -2,7 +2,7 @@ import {BUSINESSES, COLOURS, INGREDIENTS, SCHOOLS, SITES, valley} from './core.m
 import {CauldronRound, availablePickups, ingredients, nextRequest, nextStep} from './cauldron-core.mjs';
 import {attachFarmPanel} from './farm-panel.mjs';
 import {attachLibraryDoor} from './library-door.mjs';
-import {hasArt, paintActor, paintBarn, portrait, showPicture, stamp, townFront} from './paint.mjs';
+import {hasArt, paintActor, paintBarn, portrait, showPicture, signpost, stamp, townFront} from './paint.mjs';
 import {paintPot} from './pot-picture.mjs';
 import {attachValley} from './valley.mjs';
 
@@ -166,12 +166,9 @@ export function attachCauldron(scene) {
   const markerStyle = {fontFamily: 'system-ui', fontSize: '30px', resolution: textResolution};
   const buildMarker = actor => paintActor(scene, actor) ?? scene.add.text(actor.x, actor.y, actor.icon, markerStyle).setOrigin(.5, 1).setDepth(1);
   const itemActors = new Map();
-  for (const [label, point] of [['Woods', markers.Woods], ['Willowbank', markers.TownSquare], ['Library', markers.LibraryDoor]]) {
-    const x = point.x + (point === markers.LibraryDoor ? -69 : -8);
-    const y = point.y - (point === markers.LibraryDoor ? 30 : 95);
-    scene.add.text(x, y, label, {color: '#fff4d2', backgroundColor: '#59432b',
-      fontFamily: 'Georgia, serif', padding: {x: 7, y: 4}, fontSize: '13px', resolution: textResolution}).setOrigin(.5, 1);
-  }
+  signpost(scene, markers.Woods.x + 48, markers.Woods.y - 92, 'Woods', textResolution);
+  signpost(scene, markers.TownSquare.x - 8, markers.TownSquare.y - 95, 'Willowbank', textResolution);
+  signpost(scene, markers.LibraryDoor.x - 71, markers.LibraryDoor.y - 30, 'Library', textResolution);
   for (const actor of actors) {
     actor.town = hasArt(scene, 'farmhouse');
     actor.marker = buildMarker(actor);
@@ -329,6 +326,8 @@ export function attachCauldron(scene) {
         const side = actor.id === 'coven' || actor.id === 'library' ? -1 : 1;
         const gap = Math.max(0, 1 - distance / 45);
         actor.marker.x = actor.x + side * gap * 37;
+        actor.greet?.(distance <= reach && !scene.flying, gap);
+        actor.showRoof?.(hero);
       }
       if (distance > best) continue;
       best = distance;
