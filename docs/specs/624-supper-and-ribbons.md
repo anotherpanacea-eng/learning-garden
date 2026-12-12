@@ -53,3 +53,27 @@ Closing, page hide or changing farms releases pointers, speech, pending notes an
 ## Evidence
 
 Cross-check the orders with the old café. Verify each row and each changed position from the supplied part. Check overshoots, incomplete rows, same-total wrong orders, an original tune, retries, older saves, no writes on load, recovery and copied visits. Walk and map to the counters in Chromium. Try taps, drag, cancel, keyboard, mute, live changes to reduced motion, help during play, offline reload, night, new farm and return. Inspect phone and tablet frames and the actual decorations. Exercise the mill, first repair and day again. Repair the older playtest recorder's expectation of an opening dialog so it measures today's direct entry and the guide separately, matching the engine and cauldron tests. Retain its timing and touch checks. Keep automated evidence separate from home play and device verification. No deployment.
+
+## Follow-up from the kitchen table and the gate
+
+Playing with four puffs on one plate uncovered a missing gesture. Ember asks us to share, yet we have to return a puff to the bowl and take a new one. At the gate the little ribbon sample suggests a tune but does not sing when touched. These additions let the hands and ears try out the two relationships in the existing lessons. The two examples, same four orders and three puzzles, story jobs, topics and prerequisite crosswalk above still apply. Keep the same save fields and the same commitments on **Ring** and **Play**.
+
+### Pass one puff
+
+Drag from a plate with puffs to a different plate with room. Pick up exactly one, even with the double scoop selected. Leave the original counts in place during a drag. Give a visible puff to carry and a clear landing place. Moving back, dropping outside the plates, dropping onto a full plate or starting empty must not change either pile. Retain the ordinary tap to scoop, the separate take-back tool and both scoop sizes. Add a pictorial share tool to make the same transfer with two taps or keyboard activations. Make the chosen source clear, including to a nonvisual player. Touch that source again to cancel. On a failed move, clear the selection and leave both counts intact. On success keep the tool and clear the source. A changed tool, Help, Last table, Ring, a new order, close or interruption clears the pending selection. No held gesture can serve a table, submit a tune or act on a later draft. Do not let a second pointer or key edit a held gesture. Keep sound, close and Escape available.
+
+On a valid move, put the puff on the new plate and show the two counts changing together. Give it a short, lively hop across the counter with the guests looking on. Leave the addition and sum readable. Do not draw the travelling puff on both plates or let a plate hold six. Stop a flourish on the next interaction. Keep a clear still result. Let Help show the same sharing motion in the existing example. The moved puff changes no farm data until a correct serving.
+
+At the window, give the lamp the actual shade of the last lantern delivered to Pip, including after sleep. Keep warm kitchen light if there is no delivery. Leave the café outside as it is.
+
+### Play me the little part
+
+Make the repeating part at the top of the gate a real, tappable button with a play mark. Give the button an accessible name that includes the sequence. In a puzzle play the target part once. In Help play the example part. In a saved replay play that part. In **My tune** play the player's three choices once, including a quiet space for each empty slot. Show the sounding ribbon or rest in the sample, in order, even with sound off. Let Bramble or the magpie respond to the little phrase. Keep the distinct pitches and give the gate a light, plucked sound. The big **Play** still walks the actual row. The sample neither grades nor saves nor gives away a position. Keep partly tied rows just as they were and do not cut an existing reply short.
+
+Allow immediate interruption. Stop earlier playback on a new phrase, edit, Help, Next, close or page exit. Do not save a sample or alter the stored melody when playing only the example. Muting mid-phrase silences the notes. Respect reduced motion while preserving the visible beat. Use the same local audio and mute path as the rest of the valley. No music files, external sounds or autoplay on arrival.
+
+### Arrival and proof
+
+Lead a local visit with the guest’s picture, a short request and the action. Use the same distinction as Brook mill between passing through and working on a current errand. Keep lantern work and Pip's immediate reaction first. After a table or melody is placed, let the invitation acknowledge the change. Use the picture during loading too. Preserve the map, path, delivery and online room on a short landscape screen.
+
+Check that total puffs stay constant through each possible exchange, including boundary cases. In play, compare a four-and-zero table with the two-and-two one made from it. Test cancellation, interrupted play, saved and worked examples, empty notes and a complete custom phrase, with both touch and keyboard. Check the actual order of notes, mute, slow and failed openings, phone and tablet controls and offline return. No household or physical-device claims.
