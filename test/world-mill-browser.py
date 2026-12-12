@@ -51,6 +51,9 @@ def push_bridge(page, cdp, cart, cut, before):
         touch(cdp, 'touchMove', *other, ahead)
         assert pose() != parked, 'the held cart did not move'
         if gesture == 'reverse':
+            # The blocked mouse press ends after the finger reverses.
+            page.mouse.move(*farm['cauldron']['centre'](page.locator('#roll-cart')))
+            page.mouse.down()
             touch(cdp, 'touchMove', start)
         elif gesture == 'cancel':
             # A second finger tries a different cut. Roll cannot steal the first finger's turn.
@@ -61,6 +64,8 @@ def push_bridge(page, cdp, cart, cut, before):
         expect(page.locator('#mill-reply')).to_be_empty()
         assert farm['get_farms'](page) == before
         touch(cdp, 'touchCancel' if gesture == 'cancel' else 'touchEnd')
+        if gesture == 'reverse':
+            page.mouse.up()
         if gesture != 'release':
             expect(cart).to_be_visible()
             expect(cut).to_have_value('3')

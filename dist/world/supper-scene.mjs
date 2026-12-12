@@ -544,7 +544,7 @@ export function createSupperScene(canvas, lanternColour) {
       });
     }
     if (start) passPuff(start, end, scale, flight);
-    if (p < 1) frame = requestAnimationFrame(draw);
+    frame = p < 1 ? requestAnimationFrame(draw) : null;
   }
 
   function settle() {
@@ -556,6 +556,11 @@ export function createSupperScene(canvas, lanternColour) {
   bakehouse();
   reduced.addEventListener('change', settle);
   return {
+    finishPass() {
+      if (frame == null || scene?.from == null) return;
+      cancelAnimationFrame(frame);
+      draw(Infinity);
+    },
     show(next) {
       if (destroyed) return;
       cancelAnimationFrame(frame);

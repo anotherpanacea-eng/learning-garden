@@ -30,6 +30,7 @@ export function attachCounter(round, farms, refresh, audio) {
     hear.hidden = !audio.localVoice();
   }
   function quiet() {
+    if (kitchen) stage?.finishPass();
     if (timer) {
       clearTimeout(timer);
       timer = null;
@@ -196,6 +197,8 @@ export function attachCounter(round, farms, refresh, audio) {
     dialog.addEventListener(type, e => {
       if (!drag || e.key === 'Escape' || e.key === 'Tab') return;
       if (e.target.closest('#counter-play, #play-part')) {
+        // Keep a blocked press off its button even if it ends after the drag.
+        if (type === 'pointerdown') dialog.setPointerCapture(e.pointerId);
         e.preventDefault();
         e.stopPropagation();
       }
@@ -206,6 +209,7 @@ export function attachCounter(round, farms, refresh, audio) {
     if (!stage || example || !source || e.button !== 0) return;
     const dish = targets.contains(source);
     if (dish && !kitchen) return;
+    if (kitchen) stage.finishPass();
     source.setPointerCapture(e.pointerId);
     drag = {source, dish, id: e.pointerId, x: e.clientX, y: e.clientY};
   });

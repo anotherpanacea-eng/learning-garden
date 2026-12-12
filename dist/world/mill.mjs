@@ -100,6 +100,8 @@ export function attachMill(round, farms, refresh, audio) {
     dialog.addEventListener(type, e => {
       if (!e.target.closest(controls) || e.key === 'Escape' || e.key === 'Tab') return;
       if (busy()) {
+        // Keep a blocked press off its button even if it ends after the drag.
+        if (type === 'pointerdown') dialog.setPointerCapture(e.pointerId);
         e.preventDefault();
         e.stopPropagation();
       }

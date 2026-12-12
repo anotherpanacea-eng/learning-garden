@@ -88,6 +88,18 @@ def kitchen(page, cdp):
     expect(page.locator('#counter-reply')).to_contain_text('2 + 2 = 4')
     assert saved(page) == before  # Equal helpings still need the bell.
 
+    # A mouse button held across a touch drag must not ring on release.
+    centre = farm['cauldron']['centre']
+    x, y = centre(left)
+    walking['touch'](cdp, 'touchStart', (0, x, y))
+    walking['touch'](cdp, 'touchMove', (0, x + 18, y))
+    page.mouse.move(*centre(page.locator('#counter-go')))
+    page.mouse.down()
+    walking['touch'](cdp, 'touchEnd')
+    page.mouse.up()
+    expect(page.locator('#counter-memory')).to_be_hidden()
+    assert saved(page) == before
+
     right.tap()
     left.tap()
     check_row(page, 3, 1)
