@@ -2,6 +2,7 @@ import {changeAtPost, frameMark, pinClip, sealLetter} from './reed-core.mjs';
 
 const byId = id => document.getElementById(id);
 const focus = button => button.focus({preventScroll: true});
+const pitch = n => 215 + 68 * n;
 const morning = pair => ({pair, marker: 0});
 
 export function attachReed(round, farms, refresh, audio, toDock) {
@@ -11,7 +12,9 @@ export function attachReed(round, farms, refresh, audio, toDock) {
   const reply = byId('reed-feedback'), hear = byId('reed-hear'), note = byId('reed-note');
   const next = byId('reed-next'), kept = byId('reed-kept'), compare = byId('reed-compare');
   const wax = byId('wax'), slip = note.querySelector('p');
-  let post, pack, stage, index, draft, practice, grip;
+  const picture = byId('reed-stage'), call = byId('call-frog'), reading = byId('frog-level');
+  const impression = byId('held-seal');
+  let post, pack, stage, index, draft, practice, grip, stopCroak;
   const page = () => practice || draft;
   const dash = () => practice ? 1.5 : pack.post.estimate / pack.post.step;
   const movable = () => post ? !page().printed : !page().pinned;
@@ -21,6 +24,8 @@ export function attachReed(round, farms, refresh, audio, toDock) {
     const {pair, marker, later, result, found, pinned} = page();
     const {morning, later: end} = pair;
     const level = later ? end : morning;
+    // The frog rides his pad. The measuring stick stays put.
+    call.style.top = (552 - 43 * level - 220) / 620 * 100 + '%';
     const lines = pack.taglines;
     const change = changeAtPost(pair);
     title.textContent = practice ? 'Practice · Look at the clip' :
@@ -52,6 +57,26 @@ export function attachReed(round, farms, refresh, audio, toDock) {
     stage.show({level, clip: marker, later: !!later, paired: !!(found || practice || result === 'leaf'),
       result: pinned && !later ? null : result || null});
   }
+
+  let announce;
+  function quietFrog() {
+    stopCroak?.();
+    stopCroak = null;
+    cancelAnimationFrame(announce);
+    reading.textContent = '';
+  }
+  call.addEventListener('click', () => {
+    if (!stage || post || grip) return;
+    const {pair, later} = page();
+    const level = later ? pair.later : pair.morning;
+    audio.stopHearing();
+    quietFrog();
+    audio.stopNotes();
+    stage.croak();
+    // A second call at the same level must make a fresh announcement.
+    announce = requestAnimationFrame(() => { reading.textContent = 'Water at ' + level + '.'; });
+    stopCroak = audio.playSound(pitch(level), pitch(level) * .73, .38, 'croak');
+  });
 
   function showPost() {
     const {marker, result, seal, printed} = page();
@@ -90,6 +115,8 @@ export function attachReed(round, farms, refresh, audio, toDock) {
   }
 
   function show() {
+    quietFrog();
+    call.hidden = post;
     const move = movable();
     help.textContent = practice ? 'Back' : 'Help';
     help.setAttribute('aria-expanded', String(!!practice));
@@ -114,7 +141,7 @@ export function attachReed(round, farms, refresh, audio, toDock) {
     page().marker = n;
     page().result = null;
     show();
-    audio.playSound(215 + 68 * n, 166 + 32 * n);
+    audio.playSound(pitch(n), 166 + 32 * n);
   }
 
   // Touch the painted track, leaving the range to keys and assistive
@@ -123,21 +150,34 @@ export function attachReed(round, farms, refresh, audio, toDock) {
   // Both artists use the same upright. Its foot runs below the zero
   // point. Snap the centre of a frame or a clip to the nearest position.
   function track(e) {
-    if (grip?.id !== e.pointerId) return;
-    const box = byId('reed-stage').getBoundingClientRect();
+    if (grip?.id !== e.pointerId || grip.seal || !stillAligned()) return;
+    const {box} = grip;
     const y = (e.clientY - box.top) / box.height * 620;
     moveTo((520 - y) / 76 - (post ? .5 : 0));
   }
   function release(cancel) {
     if (!grip) return;
-    const {id, start} = grip;
+    const {id, start, tool, seal} = grip;
     grip = undefined;
     controls.style.minHeight = '';
-    if (trackArea.hasPointerCapture(id)) trackArea.releasePointerCapture(id);
-    if (cancel && stage) {
+    if (tool.hasPointerCapture(id)) tool.releasePointerCapture(id);
+    if (seal) {
+      impression.replaceChildren();
+      picture.classList.remove('stamping', 'on-letter');
+    } else if (cancel && stage) {
       Object.assign(page(), start);
       show();
     }
+  }
+  // Claim a tool, never an idle finger on the scenery. Capture a blocked
+  // second press on the dialog so a late release cannot click the button.
+  for (const type of ['pointerdown', 'keydown', 'click']) {
+    dialog.addEventListener(type, e => {
+      if (!grip || e.key === 'Escape' || e.key === 'Tab' || !e.target.closest('#reed-play')) return;
+      if (type === 'pointerdown') dialog.setPointerCapture(e.pointerId);
+      e.preventDefault();
+      e.stopPropagation();
+    }, true);
   }
   trackArea.addEventListener('pointerdown', e => {
     if (e.button !== 0 || grip || !stage || !movable()) return;
@@ -147,7 +187,7 @@ export function attachReed(round, farms, refresh, audio, toDock) {
     // until release so the centred dialog can't move under a finger.
     controls.style.minHeight = controls.getBoundingClientRect().height + 'px';
     trackArea.setPointerCapture(e.pointerId);
-    grip = {id: e.pointerId, start: {...page()}};
+    grip = {id: e.pointerId, tool: trackArea, start: {...page()}, box: picture.getBoundingClientRect()};
     track(e);
   });
   trackArea.addEventListener('pointermove', track);
@@ -157,10 +197,25 @@ export function attachReed(round, farms, refresh, audio, toDock) {
     release(false);
   });
   for (const type of ['pointercancel', 'lostpointercapture']) {
-    trackArea.addEventListener(type, e => { if (grip?.id === e.pointerId) release(true); });
+    dialog.addEventListener(type, e => { if (grip?.id === e.pointerId) release(true); });
   }
   window.addEventListener('blur', () => release(true));
-  input.addEventListener('input', () => moveTo(input.valueAsNumber));
+  // Opening the long slip on a short screen allows the dialog itself
+  // to scroll. Guard the release too, before a queued scroll or resize.
+  function stillAligned() {
+    if (!grip) return false;
+    const box = picture.getBoundingClientRect();
+    if (['x', 'y', 'width', 'height'].every(key => grip.box[key] === box[key])) return true;
+    release(true);
+    return false;
+  }
+  window.addEventListener('resize', stillAligned);
+  dialog.addEventListener('scroll', stillAligned);
+  document.addEventListener('visibilitychange', () => { if (document.hidden) release(true); });
+  input.addEventListener('input', () => {
+    if (grip) input.value = String(page().marker);
+    else moveTo(input.valueAsNumber);
+  });
   for (const [name, step] of [['up', 1], ['down', -1]]) {
     byId('reed-' + name).addEventListener('click', () => {
       release(false);
@@ -262,22 +317,58 @@ export function attachReed(round, farms, refresh, audio, toDock) {
       if (draft.found) focus(next);
     });
   }
-  for (const button of wax.children) {
-    button.addEventListener('click', () => {
-      if (practice || !draft.printed || draft.seal) return;
-      startAction();
-      draft.seal = button.dataset.seal;
-      const mail = sealLetter(round.mail, draft.seal);
-      if (mail) {
-        round.mail = mail;
-        farms.changed();
-        refresh();
-      }
-      draft.result = 'sealed';
-      audio.playSound(520, 165, .23);
-      show();
-      focus(main);
+  function press(seal) {
+    if (!stage || !post || practice || !draft.printed || draft.seal || grip) return;
+    startAction();
+    draft.seal = seal;
+    const mail = sealLetter(round.mail, seal);
+    if (mail) {
+      round.mail = mail;
+      farms.changed();
+      refresh();
+    }
+    draft.result = 'sealed';
+    audio.playSound(520, 165, .23);
+    show();
+    focus(main);
+  }
+
+  function moveSeal(e) {
+    const {box, x, y} = grip;
+    grip.moved ||= Math.hypot(e.clientX - x, e.clientY - y) >= 7;
+    impression.style.left = e.clientX + 'px';
+    impression.style.top = e.clientY + 'px';
+    // The open flap, both paws and the paper as it comes up to meet them.
+    const u = (e.clientX - box.left) / box.width;
+    const v = (e.clientY - box.top) / box.height;
+    const onLetter = u >= .49 && u <= .84 && v >= .53 && v <= .97;
+    picture.classList.toggle('on-letter', onLetter);
+    return onLetter;
+  }
+  for (const tool of wax.children) {
+    const seal = tool.dataset.seal;
+    tool.addEventListener('pointerdown', e => {
+      if (e.button !== 0 || grip || practice || !draft.printed || draft.seal) return;
+      e.preventDefault();
+      focus(tool);
+      tool.setPointerCapture(e.pointerId);
+      grip = {id: e.pointerId, tool, seal, x: e.clientX, y: e.clientY, box: picture.getBoundingClientRect()};
+      impression.append(tool.firstElementChild.cloneNode(true));
+      picture.classList.add('stamping');
+      moveSeal(e);
     });
+    tool.addEventListener('pointermove', e => {
+      if (grip?.id === e.pointerId && grip.tool === tool && stillAligned()) moveSeal(e);
+    });
+    tool.addEventListener('pointerup', e => {
+      if (grip?.id !== e.pointerId || grip.tool !== tool || !stillAligned()) return;
+      const stamp = moveSeal(e) || !grip.moved;
+      release(false);
+      if (stamp) press(seal);
+    });
+    // Pointer releases have already landed or missed. Keyboard and
+    // assistive activations arrive as clicks without a pointer count.
+    tool.addEventListener('click', e => { if (!e.detail) press(seal); });
   }
 
   const voice = () => { hear.hidden = !audio.localVoice(); };
@@ -289,6 +380,7 @@ export function attachReed(round, farms, refresh, audio, toDock) {
   function cleanUp() {
     release(false);
     audio.stopHearing();
+    quietFrog();
     audio.stopNotes();
     stage?.destroy();
     stage = null;
@@ -313,6 +405,7 @@ export function attachReed(round, farms, refresh, audio, toDock) {
     if (dialog.open) return;
     const current = ++visit;
     post = id === 'vadoalto';
+    dialog.dataset.mode = post ? 'post' : 'marsh';
     title.textContent = post ? 'Vadoalto' : 'Old marsh';
     byId('reed-close').setAttribute('aria-label', 'Back to ' + title.textContent);
     byId('reed-away').textContent = '';

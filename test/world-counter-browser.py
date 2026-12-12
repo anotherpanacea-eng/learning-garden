@@ -50,6 +50,7 @@ def kitchen(page, cdp):
     tap(page, 'Serve Ember')
     check_row(page, 0, 0)
     expect(page.locator('#order-sample')).to_have_accessible_name('2 plates, 2 puffs each')
+    expect(page.locator('#play-part')).to_be_hidden()
     submit(page, 'Ring', 'empty', 'Air soup')
     two = page.get_by_role('button', name='Scoop two')
     left, right = page.locator('#counter-spots button').all()
@@ -67,6 +68,44 @@ def kitchen(page, cdp):
     check_row(page, 1, 1)
     page.keyboard.press('Escape')
     check_row(page, 4, 0)
+
+    # Dragging from the plate shares one even with the double scoop selected.
+    expect(two).to_have_attribute('aria-pressed', 'true')
+    drag(cdp, left, right, cancel=True)
+    check_row(page, 4, 0)
+    drag(cdp, left, right)
+    check_row(page, 3, 1)
+    expect(page.locator('#counter-reply')).to_contain_text('3 + 1 = 4')
+    tap(page, 'Share a puff')
+    left.tap()
+    expect(left).to_have_attribute('aria-pressed', 'true')
+    check_row(page, 3, 1)
+    left.tap()
+    expect(left).not_to_have_attribute('aria-pressed', 'true')
+    left.press('Space')
+    right.press('Enter')
+    check_row(page, 2, 2)
+    expect(page.locator('#counter-reply')).to_contain_text('2 + 2 = 4')
+    assert saved(page) == before  # Equal helpings still need the bell.
+
+    # A mouse button held across a touch drag must not ring on release.
+    centre = farm['cauldron']['centre']
+    x, y = centre(left)
+    walking['touch'](cdp, 'touchStart', (0, x, y))
+    walking['touch'](cdp, 'touchMove', (0, x + 18, y))
+    page.mouse.move(*centre(page.locator('#counter-go')))
+    page.mouse.down()
+    walking['touch'](cdp, 'touchEnd')
+    page.mouse.up()
+    expect(page.locator('#counter-memory')).to_be_hidden()
+    assert saved(page) == before
+
+    right.tap()
+    left.tap()
+    check_row(page, 3, 1)
+    drag(cdp, right, left)
+    check_row(page, 4, 0)
+    two.tap()
     right.tap()
     submit(page, 'Ring', 'over', '4 + 2 = 6')
     assert saved(page) == before
@@ -102,12 +141,29 @@ def kitchen(page, cdp):
     print('Willowbank served equal groups and kept the table through a new draft and replay.')
 
 
+def play_sample(page, *notes, keyboard=False):
+    sample = page.locator('#play-part')
+    expect(sample).to_have_accessible_name('Play sample, ' + ', '.join(notes))
+    reply = page.locator('#counter-reply')
+    before = reply.text_content()
+    if keyboard:
+        sample.press('Enter')
+    else:
+        sample.tap()
+    expect(reply).to_have_text(before)
+
+
 def gate(page, cdp):
     before = saved(page)
     walk_in(page, 1512, 456, GATE)
     tap(page, 'Tie ribbons')
     submit(page, 'Play', 'tangle', 'Bar 5.')
+    play_sample(page, 'red', 'blue')
+    expect(page.locator('#counter-spots .tangled')).to_have_accessible_name('Bar 5, blue')
+    check_row(page, 'red', 'blue', 'red', 'blue', 'blue', 'blue', 'red', 'blue')
+    assert saved(page) == before
     tap(page, 'Replay saved ribbons')
+    play_sample(page, 'gold', keyboard=True)
     check_row(page, 'gold', 'gold', 'gold')
     tap(page, 'Back')
     red = page.get_by_role('button', name='red ribbon', exact=True)
@@ -122,6 +178,7 @@ def gate(page, cdp):
     assert placed[0]['progress'] == {**before[0]['progress'], 'ribbons': {'part': ['red', 'blue'], 'repeats': 4}}
     submit(page, 'Play', 'tied', 'Every bow')
     tap(page, 'Help')
+    play_sample(page, 'blue', 'gold')
     check_row(page, 'blue', 'gold', 'blue', 'gold')
     tap(page, 'Swap')
     check_row(page, 'blue', 'gold', 'gold', 'blue')
@@ -139,8 +196,12 @@ def gate(page, cdp):
         page.get_by_role('button', name=colour + ' ribbon').press('Enter')
         page.get_by_role('button', name=f'Bar {bar}, empty').press('Space')
     submit(page, 'Play', 'tangle', 'Bar 3.')
+    play_sample(page, 'gold', 'blue', 'empty')
+    expect(page.locator('#counter-spots .tangled')).to_have_accessible_name('Bar 3, empty')
+    check_row(page, 'gold', 'blue', 'empty', 'gold', 'blue', 'empty')
     tap(page, 'red ribbon')
     tap(page, 'Bar 6, empty')
+    play_sample(page, *TUNE['part'], keyboard=True)
     check_row(page, *(TUNE['part'] * 2))
     assert saved(page) == placed
     return placed

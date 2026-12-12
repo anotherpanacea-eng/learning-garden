@@ -298,11 +298,16 @@ export function createMarshScene(canvas) {
     });
   }
 
-  function frog(x, y, result, look, lift, later) {
+  function frog(x, y, result, look, lift, later, puff) {
     const pleased = result === 'hat';
     const leaf = result === 'leaf';
     const startled = leaf || result === 'above';
     pad(x, y, .99, false);
+    at(x - 107 - puff * 25, y - 113 - lift, 1 + .26 * puff, () => {
+      const call = 'M0 -14Q-14 0 0 14M-15 -25Q-37 0 -15 25';
+      line(call, ink, 11);
+      line(call, '#fff7ac', 6);
+    });
     at(x, y - 6 - lift, 1, () => {
       oval(0, 4, 101, 18, '#35673884');
       for (const s of [-1, 1]) {
@@ -347,11 +352,22 @@ export function createMarshScene(canvas) {
               oval(dx - 5, dy + 7, 2.5, 2.5, '#b39675');
             }
           });
-          oval(65 * side, 8, 14, 7, '#f6a068');
+          if (puff > .12) {
+            at(side * 84, 17, puff, () => {
+              c.scale(side, 1);
+              path('M-15 -18C31 -44 49 15 15 31Q-5 40 -26 20',
+                wash(-22, 34, '#b9e55a', '#f6ea83', cream), ink, 4);
+              line('M14 -15Q23 -11 23 -2', cream, 5);
+            });
+          }
+          oval((65 + 15 * puff) * side, 8 + 5 * puff, 14, 7, '#f6a068');
           oval(10 * side, -2, 3.5, 4.4, '#385132', null, side * .5);
           oval(80 * side, -6, 4.1, 3.4, '#e4db64');
         }
-        if (pleased) {
+        if (puff > .12) {
+          oval(0, 25, 12 + 3 * puff, 8 + 10 * puff, '#762f39', ink);
+          oval(0, 28 + 6 * puff, 9, 3 + 3 * puff, '#ff9180');
+        } else if (pleased) {
           path('M-41 13Q0 24 41 13Q1 77 -41 13Z', '#763038', ink, 4);
           path('M-20 33Q0 24 20 33Q0 52 -20 33Z', '#ff9180');
         } else if (startled) {
@@ -434,19 +450,49 @@ export function createMarshScene(canvas) {
     c = display;
   }
 
-  let scene, previous, frame, started, destroyed = false;
+  // The glints travel only in open water. A still point marks the exact surface.
+  function reflection(y, pinned, progress) {
+    const tip = pinned ? 438 : 359;
+    const travel = Math.max(0, Math.min(1, (progress - .2) / .68));
+    if (travel > 0 && travel < 1) {
+      const x = 546 + (tip + 36 - 546) * travel;
+      c.save();
+      c.globalAlpha = sin(PI * travel);
+      halo(x, y + 6, 36, '#fffba9');
+      oval(x + 12, y, 40, 4, '#fffede');
+      oval(x + 22, y + 9, 28, 2, gold);
+      oval(x + 1, y + 16, 15, 2, cream);
+      sparkle(x, y, 1);
+      c.restore();
+    }
+    if (travel > .8) {
+      at(tip, y, Math.min(1, 5 * (travel - .8)), () => {
+        path('M0 0L32 -20L28 -6H65Q74 0 65 6H28L32 20Z', '#fffcd1', '#1a4553', 5);
+        line('M17 0H60', '#f4ad36', 5);
+      });
+    }
+  }
+
+  let scene, previous, frame, started, called, destroyed = false;
   function draw(now) {
     const {level, clip, later, paired, result} = scene;
     const breeze = later && previous && !previous.later;
     const duration = result || breeze ? 940 : 320;
-    const t = reduced.matches ? 1 : Math.max(0, Math.min(1, (now - started) / duration));
+    if (reduced.matches) {
+      started = -Infinity;
+      if (called != null) called = -Infinity;
+    }
+    const t = Math.max(0, Math.min(1, (now - started) / duration));
+    const call = called == null ? null : Math.max(0, Math.min(1, (now - called) / 920));
+    const puff = call != null && call < .6 ? sin(PI * call / .6) : 0;
     const pulse = sin(PI * t);
     const edge = heightOf(level), mark = heightOf(clip);
-    const padY = 552 - 43 * level;
+    const padY = 552 - 43 * level + 9 * puff;
     const jump = pulse * (result === 'hat' ? 27 : 10);
     const frogX = 657;
     c.drawImage(background, 0, 0, 1000, 620);
-    frog(frogX, padY, result, Math.max(-1, Math.min(1, (mark - padY + 158) / 126)), jump, later);
+    if (call != null) reflection(edge, mark === edge, call);
+    frog(frogX, padY, result, Math.max(-1, Math.min(1, (mark - padY + 158) / 126)), jump, later, puff);
     const headY = padY - 194 - jump;
     const flying = result === 'hat' ? 1 - t : breeze ? t : later ? 1 : 0;
     const arc = sin(PI * flying);
@@ -473,7 +519,7 @@ export function createMarshScene(canvas) {
     redClip(clipX, clipY);
     if (result === 'above') dragonfly(clipX + 54, clipY - 56, t);
     if (result === 'below') fish(480, mark + 32, t);
-    if (t < 1) frame = requestAnimationFrame(draw);
+    if (t < 1 || (call != null && call < 1)) frame = requestAnimationFrame(draw);
   }
 
   function settle() {
@@ -491,8 +537,17 @@ export function createMarshScene(canvas) {
       if (!previous || previous.level !== next.level || previous.later !== next.later) {
         landscapeAt(next.level, next.later);
       }
-      started = performance.now();
-      draw(!previous && !scene.result ? Infinity : started);
+      called = null;
+      const now = performance.now();
+      started = !previous && !scene.result ? -Infinity : now;
+      draw(now);
+    },
+    croak() {
+      if (!scene) return;
+      // Keep the original clock running for any reaction already in progress.
+      cancelAnimationFrame(frame);
+      called = performance.now();
+      draw(called);
     },
     destroy() {
       destroyed = true;

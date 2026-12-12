@@ -43,10 +43,26 @@ def painted(page, point, rgb):
 
 def play(page):
     walking['start_visit'](page)
+    help_menu = page.locator('#header-buttons details')
+    help_menu.locator('summary').tap()
+    expect(help_menu.locator('p')).to_be_visible()
     press(page, 'Open valley map')
+    assert not help_menu.evaluate('d => d.open')
     expect(page.locator('#valley-stops button')).to_have_count(10)
-    for label in ('Blue', 'Light the lantern', 'Go to Willowbank', 'Hang the lantern'):
-        press(page, label)
+    press(page, 'Blue')
+    craft = page.locator('#craft canvas')
+    expect(craft).to_be_visible()
+    dark = craft.screenshot()
+    press(page, 'Light the lantern')
+    assert craft.screenshot() != dark
+    press(page, 'Back to the path')
+    expect(craft).to_have_count(0)
+    expect(page.locator('#delivery-destination')).to_have_text('Café')
+    press(page, 'Open valley map')
+    press(page, 'Travel to Old marsh')
+    expect(page.locator('#day-text')).to_contain_text('reeds')
+    press(page, 'Go to Willowbank')
+    press(page, 'Hang the lantern')
     expect(page.get_by_role('button', name='Go to Brook mill')).to_be_focused()
     walking['assert_still'](page)
     painted(page, (1830, 453), [59, 119, 182])
@@ -68,10 +84,20 @@ def play(page):
     assert boat.screenshot() != first
     press(page, 'Map')
     expect(boat).to_have_count(0)
+    expect(page.locator('#stop-story')).not_to_contain_text('paper')
     press(page, 'Watch the boat')
     press(page, 'Sleep until morning')
     expect(boat).to_have_count(0)
     expect(page.locator('#day-text')).to_contain_text('morning')
+    # Both markers used to move their buttons out of the phone grid,
+    # covering other stops. Exercise taps, which fail on obscured buttons.
+    page.set_viewport_size({'width': 320, 'height': 568})
+    for stop in ('Farm', 'North woods', 'Willowbank', 'Brook mill', 'Bramble’s gate',
+                 'Lake ferry', 'Old marsh', 'Vadoalto', 'Les Saules', 'Paris archive'):
+        press(page, 'Map')
+        assert page.locator('#valley').evaluate('d => d.scrollWidth <= d.clientWidth')
+        page.get_by_role('button', name='Travel to ' + stop, exact=True).tap()
+        expect(page.locator('#valley-title')).to_have_text(stop)
     page.set_viewport_size({'width': 390, 'height': 680})
     for label, point, colour in [('Lake ferry', (1255, 869), [66, 147, 101]),
                                   ('Willowbank', (1830, 453), [59, 119, 182])]:
@@ -90,7 +116,7 @@ def main():
     with walking['serve_world']() as server, sync_playwright() as pw:
         try:
             with pw.chromium.launch(args=['--enable-unsafe-swiftshader'], **options) as browser:
-                page = browser.new_page(viewport={'width': 1024, 'height': 768}, reduced_motion='reduce')
+                page = browser.new_page(has_touch=True, viewport={'width': 1024, 'height': 768}, reduced_motion='reduce')
                 page.set_default_timeout(9500)
                 errors = []
                 page.on('pageerror', lambda error: errors.append(str(error)))

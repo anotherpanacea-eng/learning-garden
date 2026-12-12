@@ -1,5 +1,7 @@
+import {crossing} from './mill-core.mjs';
+
 // The ruler lives immediately below this picture. One space is 110 units on both.
-const zero = 220, space = 110, road = 345;
+const zero = 220, space = 110, road = 345, parked = 110, axle = 56;
 const ink = '#593732', cream = '#fff0c3', gold = '#ffcf5b';
 const {sin, cos, PI} = Math;
 
@@ -110,8 +112,38 @@ export function createMillScene(canvas) {
     }
     path('M-8 187H134V197H-8Z', '#c09872', ink, 2);
     oval(177, 155, 53, 56, '#633f32');
-    wheel(177, 155, 54, .14, 12);
-    path('M119 204Q132 195 147 201Q152 188 165 201Q180 196 205 204Z', '#d7f8e4');
+  }
+
+  function paddles(now) {
+    // The lower paddles travel with the brook. Each one lifts a little
+    // spray as it emerges on the left. Keep the spray behind the wagon.
+    const step = reduced.matches ? 0 : now / 780;
+    const angle = (.26 + step) * PI / 6;
+    at(437, 147, .96, () => {
+      c.save();
+      c.beginPath();
+      c.rect(-65, -65, 130, 117);
+      c.clip();
+      at(0, 0, 1, () => {
+        c.rotate(angle);
+        for (let i = 0; i < 12; i++) {
+          c.rotate(PI / 6);
+          path('M-9 -51L-8 -59H7L10 -51Z', '#b76235', ink, 2);
+          line('M-6 -57H6', '#efac62', 2);
+        }
+      });
+      wheel(0, 0, 54, angle, 12);
+      c.restore();
+      path('M-44 53Q-36 44 -28 48Q-24 39 -16 48Q-10 45 1 49Q12 42 20 49Q27 44 36 53Q-10 58 -44 53Z', '#e6fff1');
+      for (let i = 0; i < 6; i++) {
+        const p = (step + i * .16) % 1;
+        const x = -27 - (14 + i * 4) * p;
+        const y = 51 - (12 + 6 * (i % 3)) * 4 * p * (1 - p);
+        oval(x, y, 1.7 + i % 2, 3.6, '#b0f5ef', '#f7ffec', 1.2 - 2.4 * p);
+      }
+      const wave = (step % 1) * 8;
+      line('M' + (-19 - wave) + ' 58h21m7 0h6', '#faffef', 2.6);
+    });
   }
 
   function tree(x, y, size, fruit) {
@@ -459,9 +491,9 @@ export function createMillScene(canvas) {
   }
 
   function cart(x, cargo, tilt, bounce, surprised, happy, sway) {
-    at(x - 56, road - 29, 1, () => {
+    at(x - axle, road - 29, 1, () => {
       c.rotate(tilt);
-      c.translate(56, 0);
+      c.translate(axle, 0);
       at(0, -bounce, 1, () => {
         loadCart(cargo);
         at(23, -158, 1, () => {
@@ -475,7 +507,7 @@ export function createMillScene(canvas) {
         path('M-86 -9H86V2H-86Z', '#83432d', ink, 3);
         for (const dx of [-66, 66]) oval(dx, -55, 3, 3, ink);
       });
-      for (const dx of [-56, 56]) wheel(dx, 0, 29, (x - 110) / 29 - tilt, 8);
+      for (const dx of [-axle, axle]) wheel(dx, 0, 29, (x - parked) / 29 - tilt, 8);
     });
   }
 
@@ -537,19 +569,33 @@ export function createMillScene(canvas) {
     });
   }
 
-  let scene, frame, started, destroyed = false;
+  let scene, frame, started, lastTurn, destroyed = false;
+
+  // While parked, repaint just the wheel and spray at about 24 fps.
+  function idle(now) {
+    if (document.hidden || reduced.matches) return;
+    if (now - lastTurn >= 40) {
+      c.drawImage(background, 734, 158, 280, 280, 367, 79, 140, 140);
+      paddles(now);
+      lastTurn = now;
+    }
+    frame = requestAnimationFrame(idle);
+  }
+
   function draw(now) {
-    const {span, length, cargo, result, hint} = scene;
-    const t = reduced.matches ? Infinity : Math.max(0, (now - started) / 1000);
-    const end = zero + length * space;
+    const {span, length, cargo, result, hint, end, from, travel} = scene;
+    const t = Math.max(0, (now - started) / 1000);
     c.drawImage(background, 0, 0, 1000, 560);
+    paddles(now);
     bridge(length, span, hint);
 
+    // Roll only the distance still to go. A short roll continues just
+    // past the supported position before pivoting around the rear wheel.
     const short = result === 'short';
-    const duration = short ? .25 + length * .08 : .78 + length * .13;
-    const p = result ? Math.min(1, t / duration) : 0;
-    const travel = short ? end - 8 - 110 : end + 99 - 110;
-    const x = 110 + travel * (short ? p * p : p * p * (3 - 2 * p));
+    const remaining = travel - from;
+    const duration = (short ? .25 + length * .08 : .78 + length * .13) * Math.sqrt(remaining / travel);
+    const p = !result ? 0 : duration ? Math.min(1, t / duration) : 1;
+    const x = parked + from + remaining * (short ? p * p : p * p * (3 - 2 * p));
     const tip = short ? Math.min(1, Math.max(0, (t - duration) / .18)) : 0;
     const after = t - duration - (short ? .15 : 0);
     const tilt = tip * .62 + (short && after > 0 ? .08 * sin(Math.min(1, after / .36) * PI * 2) : 0);
@@ -562,15 +608,22 @@ export function createMillScene(canvas) {
       if (short) splash(end, after);
       else arrival(x, after);
     }
+    if (document.hidden || reduced.matches) return;
     if (result && after < 1.16) frame = requestAnimationFrame(draw);
+    if (!result && !hint && !from) {
+      lastTurn = now;
+      frame = requestAnimationFrame(idle);
+    }
   }
 
-  function settle() {
-    if (!scene || !reduced.matches) return;
+  function refresh() {
     cancelAnimationFrame(frame);
+    if (!scene || document.hidden) return;
+    if (reduced.matches) started = -Infinity;
     draw(performance.now());
   }
-  reduced.addEventListener('change', settle);
+  reduced.addEventListener('change', refresh);
+  document.addEventListener('visibilitychange', refresh);
   return {
     show(next) {
       if (destroyed) return;
@@ -582,15 +635,31 @@ export function createMillScene(canvas) {
         postbox(next.cargo);
         c = display;
       }
-      scene = {...next};
-      started = performance.now();
-      draw(started);
+      const end = zero + next.length * space;
+      const short = crossing(next.span, next.length) === 'short';
+      const travel = end - parked + (short ? -8 : 99);
+      const limit = short ? end - parked - axle : travel;
+      const from = next.result ? Math.max(0, Math.min(next.from ?? 0, limit)) : 0;
+      scene = {...next, end, travel, limit, from};
+      const now = performance.now();
+      started = reduced.matches ? -Infinity : now;
+      draw(now);
+    },
+    preview(dx) {
+      if (!scene || scene.result || scene.hint) return 0;
+      const offset = Math.max(0, Math.min(dx, scene.limit));
+      if (scene.from !== offset) {
+        scene.from = offset;
+        refresh();
+      }
+      return offset;
     },
     destroy() {
       destroyed = true;
       scene = null;
       cancelAnimationFrame(frame);
-      reduced.removeEventListener('change', settle);
+      reduced.removeEventListener('change', refresh);
+      document.removeEventListener('visibilitychange', refresh);
       background.width = 0;
     }
   };

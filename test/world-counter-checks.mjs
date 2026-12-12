@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {readSupper, scoop, serve} from '../dist/world/supper-core.mjs';
+import {readSupper, scoop, move, serve} from '../dist/world/supper-core.mjs';
 import {colours, readRibbons, firstTangle, repeatPart} from '../dist/world/ribbon-core.mjs';
 import {applyRound, emptyProgress, loadRound, makeCopy, previewCopy} from '../dist/world/farm-data.mjs';
 import {CauldronRound} from '../dist/world/cauldron-core.mjs';
@@ -29,6 +29,29 @@ assert.deepEqual(scoop([4, 2], 0, 2), [4, 2]);
 assert.deepEqual(scoop([0, 3], 0, -1), [0, 3]);
 assert.deepEqual(scoop([3, 5], 1, 1), [3, 5]);
 assert.deepEqual(scoop([3, 5], 0, 2), [5, 5]);
+
+// Only the two chosen plates can change. Check both boundaries at each
+// seat, including the case where there is nowhere to put the puff.
+for (let seats = 2; seats <= 4; seats++) {
+  for (let from = 0; from < seats; from++) for (let to = 0; to < seats; to++) {
+    for (let left = 0; left <= 5; left++) for (let right = 0; right <= 5; right++) {
+      const table = Object.freeze(Array.from({length: seats}, (_, i) => i === from ? left : i === to ? right : 2));
+      const after = move(table, from, to);
+      if (from === to || !left || right === 5) assert.equal(after, table);
+      else {
+        const expected = [...table];
+        expected[from] = left - 1;
+        expected[to] = right + 1;
+        assert.deepEqual(after, expected);
+      }
+    }
+  }
+}
+for (const invalid of [-1, 2, 1.5, '1', null]) {
+  assert.deepEqual(move([4, 0], 0, invalid), [4, 0]);
+  assert.deepEqual(move([0, 4], invalid, 0), [0, 4]);
+}
+assert.equal(serve(move(move([4, 0], 0, 1), 0, 1), 2), 'served');
 
 const rows = pack('ribbons').cases;
 const answers = ['rbrbrbrb', 'rrbrrbrrb', 'rgbrgb'];

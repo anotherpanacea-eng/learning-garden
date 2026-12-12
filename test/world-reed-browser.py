@@ -14,6 +14,30 @@ tap = counters['tap']
 saved = counters['saved']
 
 
+def short_arrival(page, *actions):
+    # Check before tapping. Playwright would otherwise scroll clipped buttons into view.
+    normal = page.viewport_size
+    page.set_viewport_size({'width': 568, 'height': 320})
+    panel = page.locator('#valley')
+    expect(panel).to_have_attribute('data-view', 'caption')
+    assert panel.evaluate('el => el.scrollHeight <= el.clientHeight && el.scrollWidth <= el.clientWidth')
+    for name in ('Map', 'Back to the path', *actions):
+        button = panel.get_by_role('button', name=name, exact=True)
+        expect(button).to_be_in_viewport(ratio=.99)
+        assert button.bounding_box()['height'] >= 44, name
+    page.set_viewport_size(normal)
+
+
+def call_frog(page, level, keyboard=False):
+    frog = page.locator('#call-frog')
+    if keyboard:
+        frog.press('Enter')
+    else:
+        frog.tap()
+    expect(page.locator('#frog-level')).to_contain_text(f'Water at {level}')
+    expect(page.locator('#reed-detail')).to_contain_text(f'water is at {level}')
+
+
 def drag(page, start, end, cancel=False):
     # Drive a finger along the painted post, using half steps for the brass frame.
     box = page.locator('#reed-picture canvas').bounding_box()
@@ -24,6 +48,11 @@ def drag(page, start, end, cancel=False):
         walking['touch'](cdp, action, (0, x, y))
         # The native slider used to fight the scale while held, then snap back on release.
         expect(page.locator('#reed-marker')).to_have_value(str(int(mark)))
+    if cancel:
+        # A competing keyboard activation cannot pin or replace a held clip.
+        page.locator('#reed-main').press('Enter')
+        expect(page.locator('#reed-marker')).to_have_value(str(end))
+        expect(page.locator('#reed-feedback')).to_be_empty()
     walking['touch'](cdp, 'touchCancel' if cancel else 'touchEnd')
     cdp.detach()
 
@@ -31,10 +60,14 @@ def drag(page, start, end, cancel=False):
 def marsh(page):
     before = saved(page)
     counters['walk_in'](page, 792, 792, 'Old marsh')
+    short_arrival(page, 'Find the hat', 'Visit Water Evidence Shelf online', 'Take to Dot', 'Go to Lake ferry')
     tap(page, 'Find the hat')
     marker = page.locator('#reed-marker')
     reply = page.locator('#reed-feedback[role=status]')
+    call_frog(page, 1)
+    call_frog(page, 1, keyboard=True)
     expect(marker).to_have_value('0')
+    assert saved(page) == before
     tap(page, 'Pin')
     expect(reply).to_contain_text('Fish bubbles', timeout=1000)
     # On a narrow screen the disappearing reply used to re-centre the
@@ -50,6 +83,7 @@ def marsh(page):
     expect(reply).to_contain_text('dragonfly', timeout=1000)
     tap(page, 'Help')
     tap(page, 'Later')
+    call_frog(page, 3)
     expect(reply).to_contain_text('one mark')
     tap(page, 'Back')
     expect(marker).to_have_value('2')
@@ -60,6 +94,8 @@ def marsh(page):
     tap(page, 'Later')
     tap(page, 'Same')
     expect(reply).to_contain_text('You chose same', timeout=1000)
+    call_frog(page, 4, keyboard=True)
+    expect(reply).to_contain_text('You chose same')
     assert saved(page) == before
 
     for morning, later, choice in ((1, 4, 'Higher'), (4, 2, 'Lower'), (3, 3, 'Same')):
@@ -70,6 +106,7 @@ def marsh(page):
                 marker.press('ArrowDown')
             expect(marker).to_have_value(str(morning))
             tap(page, 'Pin')
+            call_frog(page, later)
         tap(page, choice)
         expect(reply).to_contain_text('hat is back')
         placed = saved(page)
@@ -86,8 +123,50 @@ def marsh(page):
     return placed
 
 
+def scroll_while_holding(page):
+    # The expanded slip can move the letter while a stamp is above it.
+    normal = page.viewport_size
+    page.set_viewport_size({'width': 480, 'height': 380})
+    dialog = page.locator('#reed')
+    dialog.evaluate('d => d.scrollTop = d.scrollHeight')
+    assert dialog.evaluate('d => d.scrollTop > 0')
+    star = page.locator('#wax button[data-seal=star]')
+    page.mouse.move(*farm['cauldron']['centre'](star))
+    page.mouse.down()
+    expect(page.locator('#held-seal svg')).to_have_count(1)
+    dialog.evaluate('d => d.scrollTop = 0')
+    expect(page.locator('#held-seal svg')).to_have_count(0)
+    page.mouse.up()
+    expect(star).to_be_visible()
+    page.set_viewport_size(normal)
+
+
+def stamp_letter(page, placed):
+    star = page.locator('#wax button[data-seal=star]')
+    cdp = page.context.new_cdp_session(page)
+    touch = walking['touch']
+    for gesture in ('cancel', 'reverse', 'miss', 'seal'):
+        box = page.locator('#reed-stage').bounding_box()
+        start = (0, *farm['cauldron']['centre'](star))
+        envelope = (0, box['x'] + .665 * box['width'], box['y'] + .755 * box['height'])
+        touch(cdp, 'touchStart', start)
+        touch(cdp, 'touchMove', envelope)
+        assert saved(page) == placed
+        if gesture == 'reverse':
+            touch(cdp, 'touchMove', start)
+        elif gesture == 'miss':
+            touch(cdp, 'touchMove', (0, box['x'] + 25, box['y'] + 25))
+        touch(cdp, 'touchCancel' if gesture == 'cancel' else 'touchEnd')
+        if gesture != 'seal':
+            expect(star).to_be_visible()
+            expect(page.locator('#reed-note')).to_be_visible()
+            assert saved(page) == placed
+    cdp.detach()
+
+
 def post(page, placed):
     counters['walk_in'](page, 408, 888, 'Vadoalto')
+    short_arrival(page, 'Pack a parcel', 'Visit River Market online', 'Take to Dot', 'Go to Lake ferry')
     tap(page, 'Pack a parcel')
     marker = page.locator('#reed-marker')
     expect(marker).to_have_value('0')
@@ -111,18 +190,28 @@ def post(page, placed):
     expect(reply).to_contain_text('replaces the shell letter')
     page.locator('#reed-note summary').tap()
     expect(page.locator('#reed-note p')).to_contain_text('between 200 and 250 cm')
+    scroll_while_holding(page)
+    page.locator('#reed-note summary').tap()
     assert saved(page) == placed
-    tap(page, 'Star')
+    stamp_letter(page, placed)
     mailed = saved(page)
+    assert mailed[0]['revision'] == placed[0]['revision'] + 1
     assert mailed[0]['progress'] == {**placed[0]['progress'], 'mail': {'delivered': 'leaf', 'carried': 'star'}}
-    tap(page, 'Again')
-    marker.press('End')
-    tap(page, 'Print')
-    tap(page, 'Star')
-    assert saved(page) == mailed  # The same seal leaves the revision alone.
+    star = page.get_by_role('button', name='Star', exact=True)
+    for keyboard in (False, True):
+        tap(page, 'Again')
+        marker.press('End')
+        tap(page, 'Print')
+        if keyboard:
+            star.press('Enter')
+        else:
+            star.tap()
+        expect(page.locator('#reed-main')).to_have_text('Go to Dot')
+        assert saved(page) == mailed  # The same seal leaves the revision alone.
     tap(page, 'Go to Dot')
     expect(page.locator('#valley-title')).to_have_text('Lake ferry')
     expect(page.locator('#give-mail')).to_have_text('Hand to Dot')
+    short_arrival(page, 'Hand to Dot', 'Raise the pennant', 'Visit Ferry online')
     assert saved(page) == mailed
     return mailed
 
@@ -181,6 +270,7 @@ def morning(page, mailed, delivered):
     tap(page, 'Find the hat')
     expect(page.locator('#reed-marker')).to_have_value('0')
     page.locator('#reed-kept').tap()
+    call_frog(page, 3, keyboard=True)
     expect(page.locator('#reed-detail')).to_contain_text('water is at 3 later')
     expect(page.locator('#reed-detail')).to_contain_text('morning clip is at 3')
     assert saved(page) == both
