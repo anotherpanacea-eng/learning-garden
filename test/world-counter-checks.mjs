@@ -1,0 +1,93 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {readSupper, scoop, serve} from '../dist/world/supper-core.mjs';
+import {colours, readRibbons, firstTangle, repeatPart} from '../dist/world/ribbon-core.mjs';
+import {applyRound, emptyProgress, loadRound, makeCopy, previewCopy} from '../dist/world/farm-data.mjs';
+import {CauldronRound} from '../dist/world/cauldron-core.mjs';
+
+const pack = name => JSON.parse(readFileSync(new URL('../dist/world/content/' + name + '.json', import.meta.url)));
+const orders = pack('supper').orders;
+assert.deepEqual(orders.map(o => [o.guests, o.bites]), [[2, 2], [3, 2], [2, 3], [4, 3]]);
+for (const {guests, bites} of orders) {
+  const empty = Array(guests).fill(0);
+  const plates = Array(guests).fill(bites);
+  assert.equal(serve(empty, bites), 'empty');
+  assert.equal(serve(plates, bites), 'served');
+  for (let i = 0; i < guests; i++) {
+    const short = scoop(plates, i, -1);
+    assert.equal(serve(short, bites), 'short');
+    assert.equal(serve(scoop(short, (i + 1) % guests, 1), bites), 'uneven');
+    assert.equal(serve(scoop(short, i, 2), bites), 'over');
+    assert.deepEqual(scoop(short, i, 1), plates);
+    assert.equal(plates[i], bites);
+  }
+}
+assert.equal(serve([3, 3], 3), 'served');
+assert.equal(serve([4, 2], 3), 'uneven');
+assert.equal(serve([1, 1, 4], 2), 'uneven');
+assert.deepEqual(scoop([4, 2], 0, 2), [4, 2]);
+assert.deepEqual(scoop([0, 3], 0, -1), [0, 3]);
+assert.deepEqual(scoop([3, 5], 1, 1), [3, 5]);
+assert.deepEqual(scoop([3, 5], 0, 2), [5, 5]);
+
+const rows = pack('ribbons').cases;
+const answers = ['rbrbrbrb', 'rrbrrbrrb', 'rgbrgb'];
+assert.equal(rows.length, answers.length);
+for (const [n, puzzle] of rows.entries()) {
+  const solution = repeatPart(puzzle);
+  assert.equal(solution.map(c => c[0]).join(''), answers[n]);
+  assert.equal(firstTangle(puzzle.row, puzzle), [4, 2, 3][n]);
+  assert.equal(firstTangle(solution, puzzle), -1);
+  assert.equal(firstTangle(solution.slice(0, -1), puzzle), solution.length - 1);
+  assert.equal(firstTangle([...solution, 'red'], puzzle), solution.length);
+  for (const [i, ribbon] of solution.entries()) {
+    for (const c of [...colours, null]) {
+      const draft = [...solution];
+      draft[i] = c;
+      assert.equal(firstTangle(draft, puzzle), c === ribbon ? -1 : i);
+    }
+  }
+}
+for (const a of colours) for (const b of colours) for (const c of colours) {
+  const phrase = {part: [a, b, c], repeats: 2};
+  assert.deepEqual(readRibbons(phrase), phrase);
+  assert.deepEqual(repeatPart(phrase), [a, b, c, a, b, c]);
+}
+
+const supper = {guests: 1, bites: 5};
+const ribbons = {part: ['gold'], repeats: 9};
+const progress = {...emptyProgress(), bridge: {span: 4, length: 5}, day: {phase: 'paper'}, supper, ribbons};
+const round = new CauldronRound();
+const restore = raw => previewCopy(JSON.stringify({format: 'learning-garden-world-farm', version: 1, progress: raw})).progress;
+const old = structuredClone(progress);
+loadRound(round, progress);
+assert.deepEqual(progress, old);
+assert.deepEqual(round.supper, supper);
+assert.deepEqual(round.ribbons, ribbons);
+assert.notEqual(round.ribbons.part, ribbons.part);
+assert.deepEqual(readRibbons({...ribbons, attempts: 4}), ribbons);
+assert.deepEqual(readSupper({...supper, guestName: 'omit'}), supper);
+const copy = previewCopy(makeCopy(applyRound(progress, round))).progress;
+for (const field of ['supper', 'ribbons', 'day', 'bridge']) assert.deepEqual(copy[field], progress[field]);
+const bad = [null, 0, 1, false, 'red', {}, []];
+for (const invalid of [...bad, {part: ['blue'], repeats: -1}, {part: ['gold', 'red'], repeats: 5},
+  {part: [], repeats: 1}, {part: ['red'], repeats: '3'}, {part: ['red'], repeats: 1.5},
+  {part: ['red', 'green'], repeats: 1}, {part: Array(1), repeats: 1}, {part: Array(4).fill('red'), repeats: 1}]) {
+  assert.equal(readRibbons(invalid), undefined);
+  const result = restore({...progress, ribbons: invalid});
+  assert.deepEqual(result.supper, supper);
+  assert.deepEqual(result.bridge, progress.bridge);
+  assert.ok(!('ribbons' in result));
+}
+for (const invalid of [...bad, {guests: 5, bites: 1}, {guests: '1', bites: 3}, {guests: 1, bites: 0},
+  {guests: 0, bites: 2}, {guests: 2, bites: 6}, {guests: 2, bites: .5}]) {
+  assert.equal(readSupper(invalid), undefined);
+  const result = restore({...progress, supper: invalid});
+  assert.deepEqual(result.ribbons, ribbons);
+  assert.deepEqual(result.day, progress.day);
+  assert.ok(!('supper' in result));
+}
+loadRound(round, emptyProgress());
+assert.equal(round.ribbons, undefined);
+assert.equal(round.supper, undefined);
+console.log('Counters: four tables, equal totals, every ribbon position, 27 songs and independent farm recovery passed.');

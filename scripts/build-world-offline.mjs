@@ -10,6 +10,8 @@ const placeholder = '/* Insert the generated generation here. */ null';
 export const runtimePaths = Object.freeze([
   'art/willowbank.json', 'art/willowbank.png', 'paint.mjs', 'landscape.mjs', 'evening.mjs',
   'cauldron-core.mjs', 'cauldron.mjs', 'content/valley.json', 'core.mjs', 'farm-data.mjs', 'farm-panel.mjs', 'farm-store.mjs',
+  'content/supper.json', 'supper-core.mjs', 'supper-scene.mjs', 'counter.css', 'counter.mjs',
+  'content/ribbons.json', 'ribbon-core.mjs', 'ribbon-scene.mjs',
   'content/mill.json', 'mill-core.mjs', 'mill.mjs', 'mill-scene.mjs', 'mill.css',
   'index.html', 'library-door.mjs', 'maps/farm-tiles.png', 'maps/farm.json', 'offline.mjs', 'vendor/phaser.esm.min.js',
   'valley-core.mjs', 'valley.mjs', 'walk-core.mjs', 'walk.css', 'walk.mjs',

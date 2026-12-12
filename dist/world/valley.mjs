@@ -2,6 +2,8 @@ import {valley as content} from './core.mjs';
 import {advanceDay} from './valley-core.mjs';
 import {hasArt, sprite, stamp} from './paint.mjs';
 import {attachMill} from './mill.mjs';
+import {attachCounter} from './counter.mjs';
+import {repeatPart} from './ribbon-core.mjs';
 import {playEvening} from './evening.mjs';
 
 const byId = id => document.getElementById(id);
@@ -44,9 +46,62 @@ function pennant(g, colour, x, y, width) {
   g.lineStyle(2, 0xffd869).lineBetween(x + 1, y + h - 1, x + width - 1, y + h / 2);
 }
 
+// A meal beside Pip and the actual phrase at the gate stay on the ground
+// when the player walks away. Neither one changes the navigation mesh.
+function setTable(g, {guests, bites}, x, y) {
+  const w = guests * 24 + 10;
+  g.fillStyle(0x453123, .23).fillEllipse(x, y + 19, w + 6, 15);
+  for (const side of [-1, 1]) {
+    const left = x + side * (w / 2 - 8) - 3;
+    g.fillStyle(0x653821).fillRoundedRect(left, y, 6, 19, 2);
+    g.fillStyle(0xc38542).fillRect(left + 1, y + 2, 3, 14);
+  }
+  g.fillStyle(0x623825).fillRoundedRect(x - w / 2, y - 9, w, 20, 5);
+  g.fillStyle(0xbd4936).fillRoundedRect(x - w / 2 + 1, y - 8, w - 2, 17, 5);
+  g.fillStyle(0xffeed0).fillRoundedRect(x - w / 2 + 1, y - 8, w - 2, 13, 5);
+  for (let k = 3; k < w - 2; k += 6) {
+    g.fillStyle(0xffe5aa).fillCircle(x - w / 2 + k, y + 7, 1);
+  }
+  for (let i = 0; i < guests; i++) {
+    const cx = x + (i - (guests - 1) / 2) * 24;
+    g.fillStyle(0x245156).fillEllipse(cx, y - 1, 22, 12);
+    g.fillStyle(0x99e0d6).fillEllipse(cx, y - 1, 20, 9);
+    for (let n = 0; n < bites; n++) {
+      const width = n >= 3 ? bites - 3 : Math.min(3, bites);
+      const bx = cx + (n % 3 - (width - 1) / 2) * 6, by = y - (n < 3 ? 3 : 8);
+      g.fillStyle(0x7c3d22).fillCircle(bx, by, 3.6);
+      g.fillStyle(0xf7ad43).fillCircle(bx, by, 2.7);
+      g.fillStyle(0xfff9df).fillEllipse(bx, by - 1, 5, 3.5);
+    }
+  }
+}
+
+function tieGate(g, line, x, y) {
+  const width = (line.length - 1) * 12 + 22;
+  for (const side of [-1, 1]) {
+    const post = x + width / 2 * side;
+    g.fillStyle(0x673b26).fillRoundedRect(post - 3, y - 5, 6, 24, 2);
+    g.fillStyle(0xf8bd4e).fillCircle(post, y - 5, 3);
+  }
+  g.fillStyle(0x633825).fillRect(x - width / 2, y - 2, width, 4);
+  g.fillStyle(0xe4ac57).fillRect(x - width / 2, y - 1, width, 1);
+  line.forEach((colour, i) => {
+    const cx = x + (i - (line.length - 1) / 2) * 12;
+    g.fillStyle(0x64372a).fillRoundedRect(cx - 5, y - 4, 10, 18, 2);
+    g.fillStyle({red: 0xd44143, blue: 0x286bbb, gold: 0xffbc35}[colour]).fillRoundedRect(cx - 4, y - 3, 8, 16, 2);
+    g.fillStyle(0xfff5da);
+    if (colour === 'red') g.fillCircle(cx, y + 3, 1.5).fillCircle(cx, y + 9, 1.5);
+    if (colour === 'blue') g.fillRect(cx - 4, y + 3, 8, 2).fillRect(cx - 4, y + 8, 8, 2);
+    if (colour === 'gold') g.fillRect(cx - 1, y + 2, 2, 8).fillRect(cx - 3, y + 5, 6, 2);
+  });
+}
+
 export function attachValley(scene, round, farms, library, audio) {
   const {playSound} = audio;
   const mill = attachMill(round, farms, refresh, audio);
+  const counter = attachCounter(round, farms, refresh, audio);
+  const toCounter = byId('counter-open');
+  const decorations = scene.add.graphics().setDepth(-.22);
   const toMill = byId('mill-open'), near = byId('nearby-place');
   const crossing = scene.add.graphics().setDepth(-.65).setPosition(973, 628).setRotation(.35);
   const map = byId('valley-map'), panel = byId('valley');
@@ -74,6 +129,9 @@ export function attachValley(scene, round, farms, library, audio) {
   function refresh() {
     const {lantern: light, pennant: flag, phase, colour} = round.day ?? {};
     painting.clear();
+    decorations.clear();
+    if (round.supper) setTable(decorations, round.supper, cafe.x - 22, cafe.y + 33);
+    if (round.ribbons) tieGate(decorations, repeatPart(round.ribbons), gate.x - 58, gate.y + 23);
     crossing.clear();
     if (round.bridge) {
       // The map's ford is fixed in world units. Divide that same bank-to-bank
@@ -189,6 +247,8 @@ export function attachValley(scene, round, farms, library, audio) {
     ].filter(Boolean).join('   /   ');
     byId('stop-story').textContent = current ? current.story : 'Choose a place to travel there.';
     toMill.hidden = current?.id !== 'mill';
+    toCounter.hidden = !['cafe', 'ribbon'].includes(current?.id);
+    toCounter.textContent = current?.id === 'cafe' ? 'Serve Ember' : 'Tie ribbons';
     visit.hidden = !current;
     if (current) visit.textContent = 'Visit ' + current.room + ' online';
     panel.scrollTop = 0;
@@ -225,6 +285,7 @@ export function attachValley(scene, round, farms, library, audio) {
   });
   function reset() {
     mill.close();
+    counter.close();
     stopScene();
     if (panel.open) panel.close();
   }
@@ -249,6 +310,10 @@ export function attachValley(scene, round, farms, library, audio) {
     panel.scrollTop = 0;
   }
   toMill.addEventListener('click', () => { if (here()?.id === 'mill') void mill.open(); });
+  toCounter.addEventListener('click', () => {
+    const id = here()?.id;
+    if (id === 'cafe' || id === 'ribbon') void counter.open(id);
+  });
   near.addEventListener('click', () => { if (here()) open('arrival'); });
   map.hidden = false;
   map.addEventListener('click', () => {

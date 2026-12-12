@@ -1,6 +1,8 @@
 import {BUSINESSES, COLOURS, INGREDIENTS, SCHOOLS, SITES, readSave} from './core.mjs';
 import {nextRequest} from './cauldron-core.mjs';
 import {readBridge} from './mill-core.mjs';
+import {readSupper} from './supper-core.mjs';
+import {readRibbons} from './ribbon-core.mjs';
 import {readDay} from './valley-core.mjs';
 
 export const farmVersion = 1;
@@ -40,6 +42,7 @@ export function applyRound(previous, round) {
     if (id in round.bag || id in round.pot) bag[id] = (round.bag[id] ?? 0) + (round.pot[id] ?? 0);
   }
   return {...previous, ...(round.day && {day: round.day}), ...(round.bridge && {bridge: round.bridge}),
+    ...(round.supper && {supper: round.supper}), ...(round.ribbons && {ribbons: round.ribbons}),
     bag, picked: [...round.picked], potion: round.potion, places: {...previous.places, ...round.places},
     job: round.job, school: round.school ?? previous.school ?? null, broom: round.broom, egg: round.egg};
 }
@@ -48,6 +51,8 @@ export function loadRound(round, progress) {
   round.close();
   round.day = readDay(progress.day);
   round.bridge = readBridge(progress.bridge);
+  round.supper = readSupper(progress.supper);
+  round.ribbons = readRibbons(progress.ribbons);
   round.bag = {petal: 0, acorn: 0};
   for (const id of bagIds) if (count(progress.bag?.[id])) round.bag[id] = progress.bag[id];
   round.picked = new Set(progress.picked ?? []);
@@ -84,7 +89,9 @@ function portableProgress(progress) {
     places[id] = repair;
   }
   const bridge = readBridge(progress.bridge);
-  return {day: readDay(progress.day), ...(bridge && {bridge}), bag, places, picked: [...new Set(progress.picked ?? [])], potion: progress.potion === true,
+  const supper = readSupper(progress.supper), ribbons = readRibbons(progress.ribbons);
+  return {day: readDay(progress.day), ...(bridge && {bridge}), ...(supper && {supper}), ...(ribbons && {ribbons}),
+    bag, places, picked: [...new Set(progress.picked ?? [])], potion: progress.potion === true,
     school: schoolIds.includes(progress.school) ? progress.school : null,
     job: siteIds.includes(progress.job) ? progress.job : null,
     broom: progress.broom === true, egg: progress.egg === true};
