@@ -65,6 +65,7 @@ def marsh(page):
     marker = page.locator('#reed-marker')
     reply = page.locator('#reed-feedback[role=status]')
     call_frog(page, 1)
+    call_frog(page, 1, keyboard=True)
     expect(marker).to_have_value('0')
     assert saved(page) == before
     tap(page, 'Pin')
@@ -122,6 +123,24 @@ def marsh(page):
     return placed
 
 
+def scroll_while_holding(page):
+    # The expanded slip can move the letter while a stamp is above it.
+    normal = page.viewport_size
+    page.set_viewport_size({'width': 480, 'height': 380})
+    dialog = page.locator('#reed')
+    dialog.evaluate('d => d.scrollTop = d.scrollHeight')
+    assert dialog.evaluate('d => d.scrollTop > 0')
+    star = page.locator('#wax button[data-seal=star]')
+    page.mouse.move(*farm['cauldron']['centre'](star))
+    page.mouse.down()
+    expect(page.locator('#held-seal svg')).to_have_count(1)
+    dialog.evaluate('d => d.scrollTop = 0')
+    expect(page.locator('#held-seal svg')).to_have_count(0)
+    page.mouse.up()
+    expect(star).to_be_visible()
+    page.set_viewport_size(normal)
+
+
 def stamp_letter(page, placed):
     star = page.locator('#wax button[data-seal=star]')
     cdp = page.context.new_cdp_session(page)
@@ -171,6 +190,7 @@ def post(page, placed):
     expect(reply).to_contain_text('replaces the shell letter')
     page.locator('#reed-note summary').tap()
     expect(page.locator('#reed-note p')).to_contain_text('between 200 and 250 cm')
+    scroll_while_holding(page)
     page.locator('#reed-note summary').tap()
     assert saved(page) == placed
     stamp_letter(page, placed)

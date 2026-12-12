@@ -58,14 +58,23 @@ export function attachReed(round, farms, refresh, audio, toDock) {
       result: pinned && !later ? null : result || null});
   }
 
+  let announce;
+  function quietFrog() {
+    stopCroak?.();
+    stopCroak = null;
+    cancelAnimationFrame(announce);
+    reading.textContent = '';
+  }
   call.addEventListener('click', () => {
     if (!stage || post || grip) return;
     const {pair, later} = page();
     const level = later ? pair.later : pair.morning;
     audio.stopHearing();
+    quietFrog();
     audio.stopNotes();
     stage.croak();
-    reading.textContent = 'Water at ' + level + '.';
+    // A second call at the same level must make a fresh announcement.
+    announce = requestAnimationFrame(() => { reading.textContent = 'Water at ' + level + '.'; });
     stopCroak = audio.playSound(pitch(level), pitch(level) * .73, .38, 'croak');
   });
 
@@ -106,10 +115,8 @@ export function attachReed(round, farms, refresh, audio, toDock) {
   }
 
   function show() {
-    stopCroak?.();
-    stopCroak = null;
+    quietFrog();
     call.hidden = post;
-    reading.textContent = '';
     const move = movable();
     help.textContent = practice ? 'Back' : 'Help';
     help.setAttribute('aria-expanded', String(!!practice));
@@ -143,8 +150,8 @@ export function attachReed(round, farms, refresh, audio, toDock) {
   // Both artists use the same upright. Its foot runs below the zero
   // point. Snap the centre of a frame or a clip to the nearest position.
   function track(e) {
-    if (grip?.id !== e.pointerId || grip.seal) return;
-    const box = picture.getBoundingClientRect();
+    if (grip?.id !== e.pointerId || grip.seal || !stillAligned()) return;
+    const {box} = grip;
     const y = (e.clientY - box.top) / box.height * 620;
     moveTo((520 - y) / 76 - (post ? .5 : 0));
   }
@@ -193,11 +200,17 @@ export function attachReed(round, farms, refresh, audio, toDock) {
     dialog.addEventListener(type, e => { if (grip?.id === e.pointerId) release(true); });
   }
   window.addEventListener('blur', () => release(true));
-  window.addEventListener('resize', () => {
-    if (!grip) return;
+  // Opening the long slip on a short screen allows the dialog itself
+  // to scroll. Guard the release too, before a queued scroll or resize.
+  function stillAligned() {
+    if (!grip) return false;
     const box = picture.getBoundingClientRect();
-    if (['x', 'y', 'width', 'height'].some(key => grip.box[key] !== box[key])) release(true);
-  });
+    if (['x', 'y', 'width', 'height'].every(key => grip.box[key] === box[key])) return true;
+    release(true);
+    return false;
+  }
+  window.addEventListener('resize', stillAligned);
+  dialog.addEventListener('scroll', stillAligned);
   document.addEventListener('visibilitychange', () => { if (document.hidden) release(true); });
   input.addEventListener('input', () => {
     if (grip) input.value = String(page().marker);
@@ -345,10 +358,10 @@ export function attachReed(round, farms, refresh, audio, toDock) {
       moveSeal(e);
     });
     tool.addEventListener('pointermove', e => {
-      if (grip?.id === e.pointerId && grip.tool === tool) moveSeal(e);
+      if (grip?.id === e.pointerId && grip.tool === tool && stillAligned()) moveSeal(e);
     });
     tool.addEventListener('pointerup', e => {
-      if (grip?.id !== e.pointerId || grip.tool !== tool) return;
+      if (grip?.id !== e.pointerId || grip.tool !== tool || !stillAligned()) return;
       const stamp = moveSeal(e) || !grip.moved;
       release(false);
       if (stamp) press(seal);
@@ -367,8 +380,8 @@ export function attachReed(round, farms, refresh, audio, toDock) {
   function cleanUp() {
     release(false);
     audio.stopHearing();
+    quietFrog();
     audio.stopNotes();
-    stopCroak = null;
     stage?.destroy();
     stage = null;
     byId('reed-picture').replaceChildren();

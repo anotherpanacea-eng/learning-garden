@@ -258,7 +258,7 @@ export function attachValley(scene, round, farms, library, audio) {
       return round.ribbons ? 'The magpie remembers your tune!' : 'Can you fix the magpie’s tune?';
     }
     if (stop.id === 'marsh') {
-      return round.marsh ? 'The frog kept your last pair of marks!' : 'A gust! Where did his hat go?';
+      return round.marsh ? 'The frog kept your last pair of marks!' : stop.story;
     }
     if (stop.id === 'vadoalto') {
       return round.mail?.carried ? 'Nuria can print another letter.' : 'Help Nuria mail her storm sketch.';
