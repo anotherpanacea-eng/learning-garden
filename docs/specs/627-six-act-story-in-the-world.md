@@ -11,7 +11,15 @@ The six-act story of [spec 49](49-six-act-curriculum.md) and [spec 120](120-keep
 - **Old app.** Acts I to V are built end to end. Act VI has chapters 1 and 2 ([606](606-act-six-opening.md)). Chapter 3 (the long rain), chapter 4 (the first journey) and the ending are written with tests in draft PRs [526](https://github.com/anotherpanacea-eng/learning-garden/pull/526), [527](https://github.com/anotherpanacea-eng/learning-garden/pull/527) and [528](https://github.com/anotherpanacea-eng/learning-garden/pull/528) (specs 607 to 609), unmerged since 2026-11-08.
 - **World.** The LG-91 build followed the ten-stop plan in [PR 565](https://github.com/anotherpanacea-eng/learning-garden/pull/565). It added six stacked drafts, [566](https://github.com/anotherpanacea-eng/learning-garden/pull/566) to [572](https://github.com/anotherpanacea-eng/learning-garden/pull/572) (specs 621 to 626). They hold a map with ten stops, one full day, and six toys. Every one is framed as an Act I errand or an early glimpse that "decides nothing". The world keeps no story state: no parcel, no Keeper's Pages, no chapters and no endings.
 
-**Estimate.** Bringing all six acts into the world as native scenes is about **36 to 44 PR-sized slices**. At the LG-91 pace (six encounter PRs of 1,800 to 4,000 lines, with tests, in about four hours) that is roughly **5 to 7 ten-hour agent days**, plus review, art generation, language panels, merging and owner play. A doors-only version, where story stops open the old act screens, is about **5 slices**, but it works only online (§5).
+**Estimate.** The subtotals below are additive and do not overlap. Act sizes (§3) count only the scenes and places for that act. Shared work (§4) counts the pieces every act uses, once. Neither includes film production or language and source review, which are calendar time rather than slices.
+
+| Scope | Acts (§3) | Shared (§4) | Total in the world | Plus old app |
+| --- | --- | --- | --- | --- |
+| **Native**, all six acts built as world scenes | 32 to 36 | 11 to 12 | **43 to 48** | 3 (Act VI, PRs 526 to 528) |
+| **Native with the Act V desk shortcut** (Act V opens the old project page, online only) | 28 to 31 | 11 to 12 | **39 to 43** | 3 |
+| **Doors only**, story stops open the old act screens (§5, option C) | about 3 | about 2 | **about 5** | 3 |
+
+**From slices to agent days.** On 2026-12-12 the LG-91 build produced six encounter PRs (1,800 to 4,000 lines each, with tests) in about four hours. Story slices carry more scene and art work, so this spec assumes **7 to 9 slices per ten-hour agent day**. That gives about **5 to 7 days** for the full native scope and **4 to 6 days** with the Act V shortcut, plus review, art generation, language panels, merging and owner play. The doors-only version works only online (§5).
 
 ## 2. What the LG-91 stack adds
 
@@ -72,7 +80,7 @@ Sizes are PR-sized slices to stage the act natively in the world. They are estim
 - **World has.** Nothing yet, though the map already holds the river, the ferry, Vadoalto and Les Saules.
 - **Missing.** The three Ways drawn on the map; rain and rising water that damage nothing the explorer mended; three plan-specific flood scenes plus spec 120's missing-plan fallback; the journey upriver, Hollis's arrival, Bramble's ribbons and the apprentice; the ending and page 6.
 
-## 4. Shared work every act needs (9 to 12 slices)
+## 4. Shared work every act needs (11 to 12 slices)
 
 | Piece | Why | Size |
 | --- | --- | --- |
@@ -81,7 +89,7 @@ Sizes are PR-sized slices to stage the act natively in the world. They are estim
 | Dialogue and cutscene format | [Spec 620](https://github.com/anotherpanacea-eng/learning-garden/pull/564)'s Ink and JSON cutscenes, so scenes stop being bespoke code | 2 |
 | Arriving later | [Spec 249](249-story-arrivals.md)'s three entrances (storm, after the mending, with the letter) | 1 |
 | Seasons, festivals, Storm Day | Spec 120 §6; unbuilt in both the old app and the world | 3 to 4 |
-| Film playback in the world | Act endings carry films | 1, then per film |
+| Film playback in the world | Act endings carry films. Each film's own production is outside the slice count | 1 |
 
 ## 5. Open owner decision: which save owns the story
 
@@ -89,9 +97,21 @@ The world keeps farms under `lg-world-prototype-v1`, and spec 621 says "no match
 
 | Option | What happens | Cost |
 | --- | --- | --- |
-| **A. The world farm owns the story** (recommended) | Story state (arrival, acts, chapters, plans, Storm Day) is stored on the farm. When a farm starts its story, it can offer a one-time local copy of story progress from an explorer on the same device. The old act screens keep working on the explorer save for anyone who visits through the Library. | 2 slices. One save to test offline. Story progress may diverge between the two places after the copy. |
+| **A. The world farm owns the story** (recommended) | Story state (arrival, acts, chapters, plans, Storm Day) is stored on the farm. A farm whose story has not started can offer a one-time local copy of story progress from one chosen explorer on the same device (rules below). The old act screens keep working on the explorer save for anyone who visits through the Library. | 2 slices. One save to test offline. Story progress may diverge between the two places after the copy. |
 | **B. A farm links to an explorer** | A farm is linked once, on the device, to one explorer. The world reads and writes that explorer's `story` record. | 2 slices. The world then depends on the old save's shape and loader, and two codebases write one record. |
 | **C. Doors only** | Story stops in the world open the old act screens through the Library handoff. No world story state. | About 5 slices in all. Fails offline, because the handoff needs a connection. Keeps the story in the old interface. |
+
+**Rules for option A's one-time copy.** Explorer saves are per explorer: the old app keeps a roster under `learning-garden-explorers` and one save per explorer under `number-garden-v1:<id>`. So the copy must never guess.
+
+- **Explicit source and destination.** The player picks one source explorer by name from the roster and one destination farm. The roster's active explorer is never used as a default.
+- **Story only.** Copy only the source's `story` record. No answers, notes, support or attempt records, and no explorer id, name or other identifier is stored on the farm.
+- **Empty destinations only.** The copy is offered only for a farm whose story has not started. A farm with any story state is never overwritten and is not offered the copy.
+- **Source untouched.** The explorer save is read, never written.
+- **Once, and not a link.** After the copy, the farm and the explorer are independent. There is no profile matching, no later sync and no record of which explorer was copied.
+- **No-copy fallback.** If the roster or saves cannot be read (another browser origin, such as a private preview, storage off, or no explorers), no copy is offered and the farm begins its story through spec 249's arrivals. Nothing is written until the player chooses.
+- **Unreadable story.** A source story the world cannot read is not copied, and the farm starts its story as above, per AGENTS.md's rule to keep the rest of the game open.
+
+**Acceptance for the slice that builds the copy:** two explorers and two farms on one device. Change the active explorer before copying. Copy the non-active explorer's story into one empty farm. Verify that only the selected story landed in only the selected farm, that the other farm and both explorer saves are byte-for-byte unchanged, that a farm with a started story is not offered the copy, and that the copied story survives an offline reload.
 
 **Recommendation: A.** The world is now Home and works offline. Story progress is not learning evidence (spec 120 §11), so a one-time copy carries no assessment risk. The old act cores (`act-two-core.mjs` to `act-six-core.mjs`) are already engine-free, so their rules can be reused against the farm's record rather than rewritten. Whichever option is chosen, the decision is recorded here before the first story-layer slice is specced.
 
@@ -118,7 +138,7 @@ The world keeps farms under `lg-world-prototype-v1`, and spec 621 says "no match
 
 ## 7. Suggested order
 
-1. **Owner decides §5.**
+1. **Owner decides §5.** If it is A, the copy rules above become part of the story-layer slice's spec.
 2. **Land Act VI in the old app** by reviving PRs 526 to 528, so the whole story exists somewhere playable. About 3 hours.
 3. **First agent day: story layer plus Act I in the world.** Story state, the Keeper's Pages, the storm and dragon opening, the parcel, the supper and page 1. Adopt spec 620's dialogue and cutscene format here, before scenes multiply.
 4. **Then about one act per agent day:** II, III, IV (about a day and a half, for the three map variants), V, VI (about a day and a half).
