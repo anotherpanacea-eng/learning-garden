@@ -47,6 +47,7 @@ function progressPreview(progress) {
     progress.ribbons && 'ribbons at the gate',
     progress.story?.page ? 'the old map' : progress.story?.parcel && 'Pip’s parcel',
     progress.story?.market && 'a market idea',
+    progress.story?.garden && 'a garden plan',
     progress.story?.tables && progress.story.tables + ' of 6 supper tables',
     progress.bookmark && 'a bookmark in Paris',
     progress.quay && 'a picture in Les Saules',

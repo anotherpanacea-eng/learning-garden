@@ -1,0 +1,22 @@
+{
+  "spring": {
+    "title": "Spring",
+    "caption": "White blossom drifts into the peas. A tendril has caught the bottom rail.",
+    "week": [[0,1,4], [1,2,2], [null,4,1], [2,0,2], [1,3,4], [1,5,0], [2,3,2]]
+  },
+  "summer": {
+    "title": "Summer",
+    "caption": "A bean flower opens in the shade. Dot has moved her desk under a leaf.",
+    "week": [[0,2,2], [2,0,1], [3,4,0], [1,2,1], [null,2,5], [3,4,2], [2,2,4]]
+  },
+  "autumn": {
+    "title": "Autumn",
+    "caption": "Dry pods rattle on the bean poles. One leaf lands in Dot’s ink.",
+    "week": [[0,1,3], [null,5,2], [2,4,1], [1,3,2], [2,1,1], [1,0,3], [0,3,4]]
+  },
+  "winter": {
+    "title": "Winter",
+    "caption": "Frost edges the beds. The bean poles are bare. The lantern is still swinging.",
+    "week": [[0,1,2], [1,2,1], [0,0,1], [1,1,3], [1,3,2], [null,2,0], [0,1,1]]
+  }
+}

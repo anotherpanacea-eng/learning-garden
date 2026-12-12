@@ -4,6 +4,7 @@ import {attachRiverbank} from './riverbank.mjs';
 import {attachMooring, windowStory} from './mooring.mjs';
 import {envelope, hasArt, millCat, sprite, stamp} from './paint.mjs';
 import {giveToDot} from './reed-core.mjs';
+import {attachGarden} from './garden-book.mjs';
 import {attachMarket} from './orchard.mjs';
 import {attachFirstPage} from './first-page.mjs';
 import {attachBookstall} from './bookstall.mjs';
@@ -118,13 +119,14 @@ export function attachValley(scene, round, farms, library, audio) {
   const marsh = places.get('marsh');
   const river = attachRiverbank(scene, places.get('vadoalto'), marsh, ferry, audio);
   const reed = attachReed(round, farms, () => { refresh(); mailStrip(); }, audio, () => travel(ferry));
+  const garden = attachGarden(scene, round, farms, refresh, audio);
   const market = attachMarket(scene, round, farms, refresh, audio);
   const story = attachFirstPage(scene, round, farms, refresh, audio, () => {
     if (!scene.travelTo(cafe)) return;
     if (panel.open) draw('arrival');
     else open('arrival');
     void counter.open('cafe', () => story.open());
-  }, market.open);
+  }, market.open, garden.open);
   const landing = places.get('saules');
   const mooring = attachMooring(scene, landing, panel, audio);
   const quay = attachQuay(round, farms, refresh, audio);
@@ -462,6 +464,7 @@ export function attachValley(scene, round, farms, library, audio) {
     toReed.textContent = current === marsh ? 'Find the hat' : 'Pack a parcel';
     byId('stop-story').textContent = localStory(current, day);
     toMill.hidden = current?.id !== 'mill';
+    byId('garden-open').hidden = current?.id !== 'farm';
     byId('market-open').hidden = current !== cafe;
     toCounter.hidden = !['cafe', 'ribbon'].includes(current?.id);
     toCounter.textContent = current?.id === 'cafe' ? 'Serve Ember' : 'Tie ribbons';
@@ -513,6 +516,7 @@ export function attachValley(scene, round, farms, library, audio) {
     mill.close();
     counter.close();
     reed.close();
+    garden.close();
     market.close();
     story.close();
     book.close();
