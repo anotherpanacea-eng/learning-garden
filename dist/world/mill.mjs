@@ -99,7 +99,7 @@ export function attachMill(round, farms, refresh, audio) {
   for (const type of ['click', 'pointerdown', 'keydown']) {
     dialog.addEventListener(type, e => {
       if (!e.target.closest(controls) || e.key === 'Escape' || e.key === 'Tab') return;
-      if (busy() || (type === 'pointerdown' && !e.isPrimary)) {
+      if (busy()) {
         e.preventDefault();
         e.stopPropagation();
       }

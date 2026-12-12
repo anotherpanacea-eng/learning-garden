@@ -34,8 +34,6 @@ def push_bridge(page, cdp, cart, cut, before):
     touch = walking['touch']
     canvas = page.locator('#mill-stage canvas')
     x, y = farm['cauldron']['centre'](cart)
-    start = (0, x, y)
-    ahead = (0, x + canvas.bounding_box()['width'] * .25, y)
 
     def pose():
         # Compare the painting independently of the keyboard focus ring.
@@ -43,8 +41,14 @@ def push_bridge(page, cdp, cart, cut, before):
 
     parked = pose()
     for gesture in ('reverse', 'cancel', 'release'):
-        touch(cdp, 'touchStart', start)
-        touch(cdp, 'touchMove', ahead)
+        # A resting thumb on the backdrop has not claimed either control.
+        other = [(0, 6, 620)] if gesture == 'release' else []
+        if other:
+            touch(cdp, 'touchStart', *other)
+        start = (len(other), x, y)
+        ahead = (len(other), x + canvas.bounding_box()['width'] * .25, y)
+        touch(cdp, 'touchStart', *other, start)
+        touch(cdp, 'touchMove', *other, ahead)
         assert pose() != parked, 'the held cart did not move'
         if gesture == 'reverse':
             touch(cdp, 'touchMove', start)

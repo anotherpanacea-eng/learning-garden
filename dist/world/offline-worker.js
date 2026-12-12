@@ -1,6 +1,6 @@
 /* Generated for dist/world by scripts/build-world-offline.mjs. */
 const generation = {
-  "fingerprint": "abd620ca827b0e9712b05f2f4e394271f1dcfa248f52e6b13557309bbc27b456",
+  "fingerprint": "fb7553066ac95bce032c6c5dcf26609d4243c5fd3b5aa67cd8e14272e5dd4589",
   "assets": [
     [
       "art/willowbank.json",
@@ -88,7 +88,7 @@ const generation = {
     ],
     [
       "mill.mjs",
-      "123c6182dbf09c99ff1559a778d085a8cda114cb7373b6e9ddf7390bfb94a8ca"
+      "1ac9a7be37ed08e6a56ddac343f850b0ce7b363686f27da448f98c69d5085c2c"
     ],
     [
       "offline.mjs",
