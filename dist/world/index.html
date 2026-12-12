@@ -9,6 +9,7 @@
   <link rel="stylesheet" href="./mill.css">
   <link rel="stylesheet" href="./counter.css">
   <link rel="stylesheet" href="./reed.css">
+  <link rel="stylesheet" href="./quay.css">
 </head>
 <body>
   <header>
@@ -196,9 +197,52 @@
     <div id="local-stop">
       <p id="stop-story"></p>
       <button class="local-toy" id="mill-open" type="button" hidden>Build a bridge</button>
+      <button class="local-toy" id="quay-open" type="button" hidden>Deliver a picture</button>
       <button class="local-toy" id="reed-open" type="button" hidden></button>
       <button class="local-toy" id="counter-open" type="button" hidden></button>
       <button id="visit-room"></button>
+    </div>
+  </dialog>
+
+  <dialog id="quay" aria-labelledby="quay-title">
+    <div class="dialog-heading">
+      <h1 id="quay-title">Les Saules</h1>
+      <button id="quay-hear" type="button" aria-label="Hear the address" hidden>Hear</button>
+      <button id="quay-sound" type="button" data-mute-world aria-label="Mute world sounds" aria-pressed="false"></button>
+      <button id="quay-close" type="button" aria-label="Back to Les Saules">×</button>
+    </div>
+    <p id="quay-away" role="status"></p>
+    <div id="quay-play" hidden>
+      <div id="quay-stage">
+        <div id="quay-picture" aria-hidden="true"></div>
+        <div id="quay-windows" role="group" aria-label="Six windows" aria-describedby="quay-layout"></div>
+        <button id="quay-card" type="button" aria-label="Pick up the card" aria-describedby="quay-layout"></button>
+      </div>
+      <div id="quay-controls">
+        <p id="quay-layout" class="mill-sr"></p>
+        <svg id="quay-postmark" viewBox="0 0 200 96" aria-hidden="true">
+          <g stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" fill="none">
+            <g transform="translate(140 47) rotate(10)">
+              <circle r="41" stroke-width="2.5"/>
+              <circle r="36" stroke-dasharray="1 4" stroke-width="2.5"/>
+              <circle r="30"/>
+              <path d="M-18 12H19L12 20H-10Q-17 18-18 12ZM0 11V-22L17 5H0M-4-14L-17 6H-4Z" stroke-width="2.5"/>
+              <path d="M0 -23h10l-3 3 3 3H0Z" fill="currentColor"/>
+              <path d="M-19 -14h8m-4-4v8M-20 0q0 5-4 5" stroke-width="2"/>
+            </g>
+            <path d="M9 37q13-11 27 0t27 0t27 0t27 0M9 48q13-11 27 0t27 0t27 0t27 0M9 59q13-11 27 0t27 0t27 0t27 0" stroke-width="2.5"/>
+          </g>
+        </svg>
+        <div id="quay-address" aria-hidden="true"></div>
+        <div id="quay-gifts" role="group" aria-label="Choose a picture" hidden></div>
+        <p id="quay-feedback" role="status" aria-atomic="true"></p>
+        <div id="quay-actions">
+          <button id="quay-help" type="button" aria-expanded="false">Help</button>
+          <button id="quay-free" type="button" aria-pressed="false">My card</button>
+          <button id="quay-kept" type="button" hidden>Last picture</button>
+          <button id="quay-next" type="button">Next</button>
+        </div>
+      </div>
     </div>
   </dialog>
 

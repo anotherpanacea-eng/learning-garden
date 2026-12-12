@@ -238,6 +238,39 @@ export function paintBarn(scene, actor) {
   };
 }
 
+// The boat is a small painting on the lake. Reuse the actual paper
+// artwork at each scale, with at most four textures for the whole game.
+export function bellBoat(scene, x, y) {
+  const mooring = scene.add.container(x, y).setDepth(-.36);
+  let gift, art, ship;
+  function update() {
+    const key = 'quay-' + (gift ?? 'empty');
+    if (!art || !mooring.scene || ship?.texture.key === key) return;
+    if (!scene.textures.exists(key)) {
+      const canvas = document.createElement('canvas');
+      canvas.width = 360;
+      canvas.height = 260;
+      const c = canvas.getContext('2d');
+      art.paintBoat(c, 180, 135);
+      if (gift) art.paintCard(c, gift, 260, 129, 159);
+      scene.textures.addCanvas(key, canvas);
+    }
+    if (ship) ship.setTexture(key);
+    else {
+      ship = scene.add.image(0, 0, key).setScale(.21);
+      mooring.add(ship);
+      const bob = scene.tweens.add({targets: mooring, y: y - 2, duration: 1200, ease: 'Sine.InOut',
+        repeat: -1, yoyo: true});
+      animateWhenAllowed(scene, mooring, bob);
+    }
+  }
+  import('./bell-boat.mjs').then(module => {
+    art = module;
+    update();
+  }).catch(() => { /* Keep walking if the illustration is away. */ });
+  return next => { gift = next; update(); };
+}
+
 export function envelope(g, x, y, seal) {
   g.fillStyle(0x523128).fillRoundedRect(x - 15, y - 10, 30, 21, 3);
   g.fillStyle(0xffedb3).fillRoundedRect(x - 13.5, y - 8.5, 27, 18, 2);

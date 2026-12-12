@@ -1,0 +1,90 @@
+#quay {
+  width: min(66rem, calc(100vw - 16px), max(535px, calc((100svh - 110px) * 1.35 + 260px)));
+  max-height: calc(100svh - 12px); padding: 12px 14px 14px;
+  background: linear-gradient(135deg, #ffe7a7, #fff5d7 60%, #f3cf8a);
+  border: 3px solid #603824; border-radius: 22px; color: #4b2d20;
+  box-shadow: inset 0 0 0 4px #d4994f, inset 0 0 0 6px #fff3d1, 0 7px 10px #301c285e;
+}
+#quay::backdrop { background: #112c32b0; }
+#quay .dialog-heading { margin: 0 0 8px; gap: 6px; }
+#quay-title { flex: 1; padding-left: 4px; font-size: clamp(1.05rem, 3.2vw, 1.75rem); }
+#quay-close { font: 700 1.55rem/1 system-ui, sans-serif; }
+#quay-away:empty, #quay-feedback:empty { display: none; }
+#quay-play {
+  display: grid; grid-template-columns: minmax(0, 1fr) 224px; align-items: center; gap: 13px;
+}
+#quay-stage { position: relative; border-radius: 15px; overflow: hidden; isolation: isolate; }
+#quay-picture canvas { display: block; width: 100%; }
+#quay-stage button {
+  position: absolute; transform: translate(-50%,-50%); padding: 0; min-width: 44px;
+  border: 0; border-radius: 12px; background: transparent; box-shadow: none;
+  touch-action: manipulation;
+}
+#quay-windows button { width: 27.6%; height: 24.5%; }
+#quay-stage #quay-card { width: 16%; height: 22%; touch-action: none; cursor: grab; }
+#quay-stage #quay-card:active { cursor: grabbing; }
+#quay-stage.choosing #quay-windows button {
+  box-shadow: inset 0 0 0 3px #ffebb4; background: #ffce611c;
+}
+#quay-stage button:focus-visible, #quay-stage #quay-windows button.landing {
+  outline: 3px dashed #fff298; outline-offset: -5px;
+  box-shadow: inset 0 0 0 5px #693527, 0 0 11px 5px #ffdc64ba;
+}
+#quay-controls { display: grid; gap: 14px; }
+#quay-postmark { display: none; }
+@media (min-width: 845px) and (min-height: 670px) {
+  #quay-postmark {
+    display: block; color: #945735; transform: rotate(-8deg);
+    width: 78%; margin: 0 auto 2px; opacity: .67;
+  }
+  #quay-address, #quay-gifts {
+    min-height: 93px; box-shadow: 0 4px 0 #ddb879, 0 6px 8px #8052222e;
+  }
+  #quay-actions { margin-top: 8px; }
+}
+#quay-address, #quay-gifts {
+  display: flex; align-items: center; justify-content: center; gap: 5px;
+  padding: 7px; background: #fffbdf;
+  border: 2px dashed #985632; border-radius: 14px; transform: rotate(-1.4deg);
+}
+#quay-address { font: bold 1.9rem/1.2 system-ui, sans-serif; white-space: nowrap; }
+#quay-address canvas { width: 52px; }
+#quay-address canvas:first-child { margin-right: 7px; }
+#quay-gifts button { min-width: 44px; padding: 3px; border-radius: 10px; }
+#quay-gifts canvas { display: block; width: 43px; }
+#quay-gifts [aria-pressed=true] { background: #fffbe9; border-color: #176456; box-shadow: 0 0 0 2px #176456; }
+#quay-feedback { margin: 0; font-size: 1.04rem; font-weight: 600; line-height: 1.28; }
+#quay-actions { display: flex; gap: 7px; flex-wrap: wrap; }
+#quay-actions button { flex: 1 1 auto; min-width: 44px; font-weight: 600; padding: 4px 9px; }
+#quay-next { color: #fffbe7; background: #1e5c54; border-color: #174942; }
+@media (max-width: 805px) and (min-height: 610px), (max-width: 531px) {
+  #quay {
+    width: min(calc(100vw - 14px), max(340px, calc((100svh - 288px) * 1.35)));
+    padding: 10px;
+  }
+  #quay-play { display: flex; flex-direction: column; gap: 7px; }
+  #quay-stage, #quay-controls { width: 100%; }
+  #quay-controls { gap: 7px; }
+  #quay-feedback { text-align: center; font-size: .94rem; }
+  #quay-actions { gap: 5px; }
+  #quay-gifts, #quay-address { transform: none; padding: 3px; }
+  #quay-address canvas, #quay-gifts canvas { width: 37px; }
+  #quay .dialog-heading { gap: 4px; }
+}
+@media (max-width: 390px) {
+  #quay-title { font-size: .98rem; }
+  #quay-actions button, #quay-hear { font-size: .85rem; padding-inline: 6px; }
+}
+@media (min-width: 532px) and (max-height: 609px) {
+  #quay { padding: 8px 10px 10px; width: min(calc(100vw - 10px), calc((100svh - 108px) * 1.35 + 246px)); }
+  #quay .dialog-heading { margin-bottom: 4px; }
+  #quay-title { font-size: clamp(1.04rem, 3.2vw, 1.27rem); }
+  #quay-play { grid-template-columns: 1fr 212px; gap: 9px; }
+  #quay-controls { gap: 6px; }
+  #quay-address { padding: 2px; font-size: 1.5rem; }
+  #quay-address canvas { width: 38px; }
+  #quay-gifts { padding: 3px; }
+  #quay-gifts canvas { width: 35px; }
+  #quay-feedback { font-size: .9rem; }
+  #quay-actions button { font-size: .87rem; padding-inline: 6px; }
+}

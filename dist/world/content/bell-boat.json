@@ -1,0 +1,67 @@
+{
+  "requests": [
+    {
+      "from": "flower",
+      "across": 0,
+      "level": "above",
+      "gift": "pinwheel"
+    },
+    {
+      "from": "moon",
+      "across": 0,
+      "level": "below",
+      "gift": "star"
+    },
+    {
+      "from": "loaf",
+      "across": 0,
+      "level": "below",
+      "gift": "flowers"
+    },
+    {
+      "from": "flower",
+      "across": 1,
+      "level": "above",
+      "gift": "pinwheel"
+    },
+    {
+      "from": "moon",
+      "across": -1,
+      "level": "below",
+      "gift": "flowers"
+    },
+    {
+      "from": "flower",
+      "across": -1,
+      "level": "above",
+      "gift": "star"
+    }
+  ],
+  "examples": [
+    {
+      "from": "loaf",
+      "across": 1,
+      "level": "above",
+      "gift": "star"
+    },
+    {
+      "from": "flower",
+      "across": -1,
+      "level": "below",
+      "gift": "pinwheel"
+    }
+  ],
+  "layout": "Three houses. From left to right, a loaf, a flower and a moon. Each has one window above its sign and one below.",
+  "gifts": {
+    "pinwheel": "a pinwheel",
+    "star": "a paper star",
+    "flowers": "flowers"
+  },
+  "lines": {
+    "pinwheel": "The wind catches it!",
+    "star": "A star before dark!",
+    "flowers": "The window’s in bloom!",
+    "washing": "A sock! Try the other window here.",
+    "pigeon": "Pigeon post! Try another house."
+  }
+}
