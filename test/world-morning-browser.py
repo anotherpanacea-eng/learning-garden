@@ -39,7 +39,7 @@ def picture_choice(page):
     expect(page.locator('#valley')).to_be_visible()
     pictures = page.locator('#new-farm-pictures button:enabled')
     expect(pictures.first).to_be_visible()
-    assert pictures.evaluate_all('items => items.some(item => item === document.activeElement)'), 'picture choice receives focus'
+    expect(pictures.first).to_be_focused()
     expect(page.locator('#choose-farm')).to_be_hidden()
     expect(page.locator('#load-farm-copy')).to_be_hidden()
     expect(page.locator('#save-farm-copy')).to_be_visible()
@@ -145,7 +145,7 @@ def kept_at_dusk(browser, origin):
     expect(page.locator('#valley')).to_be_hidden()
     read_note(page, 'blue', 'coral')
 
-    # A real cold offline return uses the normal farm picker and same saved day.
+    # Offline reload uses the normal farm picker and same saved day.
     farm['panel'](page)
     expect(page.locator('#offline-message')).to_have_text('This world is ready offline.', timeout=15000)
     tap(page, 'Close grown-up panel')
@@ -176,7 +176,13 @@ def temporary_then_kept_morning(browser, origin):
     tap(page, 'Sleep until morning')
     expect(keep_offer(page)).to_be_visible()
     assert rows(page) == [], 'sleep does not create a farm'
-    sail_twice(page, 'coral', 'leaf')
+    page.emulate_media(reduced_motion='no-preference')
+    boat = page.locator('#paper-boat')
+    start = boat.screenshot()
+    boat.tap()
+    expect(page.locator('#day-text')).to_contain_text('wins by a beak', timeout=7000)
+    assert boat.screenshot() != start, 'sailing changes the painting'
+    page.emulate_media(reduced_motion='reduce')
     tap(page, 'Keep walking')
     # Temporary progress ends on reload; there is no note or saved owner to infer.
     page.reload()
@@ -210,7 +216,7 @@ def main():
             with pw.chromium.launch(args=['--enable-unsafe-swiftshader'], **options) as browser:
                 kept_at_dusk(browser, origin)
                 temporary_then_kept_morning(browser, origin)
-                print('Morning: anonymous day, voluntary dusk/morning saves, cancel/Escape, same-visit ownership, immediate sleep, repeatable note and actual colours offline passed.')
+                print('Morning: anonymous day, voluntary dusk/morning saves, cancel/Escape, same-visit ownership, immediate sleep, repeatable note and remembered colours offline passed.')
         finally:
             server.shutdown()
 

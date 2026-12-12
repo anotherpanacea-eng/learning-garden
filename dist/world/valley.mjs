@@ -367,7 +367,7 @@ export function attachValley(scene, round, farms, library, audio) {
   }
   function wake(day) {
     const note = day.lantern && day.pennant
-      ? '“Your ' + day.lantern + ' light and ' + day.pennant + ' flag got me home. I folded you a boat!” — Rabbit'
+      ? '“Good morning! Your ' + day.lantern + ' light and ' + day.pennant + ' flag got me home. I folded you a boat!” — Rabbit'
       : 'Good morning! The last boat made it home.';
     draw('morning', note);
   }
