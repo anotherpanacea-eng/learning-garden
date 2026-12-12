@@ -1,6 +1,6 @@
 /* Generated for dist/world by scripts/build-world-offline.mjs. */
 const generation = {
-  "fingerprint": "390c7b1d7fe861a0d1ca8734a4d87f79e1da6f4a455410dba1a9b0d8810830f8",
+  "fingerprint": "bf6a35c65830894c4c323b566a86da4e06d987632a25c73cb38fdb43b8adeecc",
   "assets": [
     [
       "art/willowbank.json",
@@ -20,7 +20,7 @@ const generation = {
     ],
     [
       "cauldron.mjs",
-      "4813a76c0527da5455271ba3ea1936cb2685694cf14f72446e86518aa71c0671"
+      "c7592983d24f052c5a301d0f2e18aabfbcd2322c8a8b2ea6dad2ccf809b47bdd"
     ],
     [
       "content/bell-boat.json",
@@ -52,11 +52,11 @@ const generation = {
     ],
     [
       "counter.css",
-      "072ac87c223660cd1883b00ce6cb5b601a3ba93178b60641be006572ad6bd9ce"
+      "c207f665a43e6fd90daeabe5485644e4ecf5948c79eeb0ffcfabbb69f2021d5a"
     ],
     [
       "counter.mjs",
-      "0e2618e1b08cfe059755086ff474952d01277d29f624c3934ccdb05f52f77faa"
+      "1994fb04ad6017368d55ce7393e0f74b22068404343b77881369f7904292dd44"
     ],
     [
       "craft-picture.mjs",
@@ -84,11 +84,11 @@ const generation = {
     ],
     [
       "index.html",
-      "697be28fe1fe1c58cf843b10175e23c656ba92fcf83973cfc32ab7428c497250"
+      "939caff9748f2a5a6abc0b31587c2a0a7a0ad455fd5ff36b93481263fb611a61"
     ],
     [
       "landscape.mjs",
-      "95b446d3bd982c3c8cf400f3d00d3874c8e8a5e8483d71a3aa37e5bcd1c299b9"
+      "54e21f60b28484d301745ea8b7749e292b88f301ab37ddf6f9ac49ac74f6dd5d"
     ],
     [
       "library-door.mjs",
@@ -112,11 +112,11 @@ const generation = {
     ],
     [
       "mill-scene.mjs",
-      "f7ed66650b31d77aa73790bcdd0bd4c9a7e34d73754ab31b393e2b6e540f7318"
+      "d34e31f88efb3e09076376cd31870133ed0c473788dea3dace79d8c5ecc4f7db"
     ],
     [
       "mill.css",
-      "46b83b6ee64e004ff399ff870418d44e06cf624bcee24a6b69d3bbe91ca7c754"
+      "404c62c14fa3d67dbda58d6591920ccf9bec664269ef12fa439c4168afe84e35"
     ],
     [
       "mill.mjs",
@@ -128,11 +128,11 @@ const generation = {
     ],
     [
       "paint.mjs",
-      "1e3ccc72704e7d653a261ee5eafc48e9c50ab3c3011bc8f613e5b4337eb31455"
+      "f2387945a076cd5830b4500c96a6a47d924193751c664e09416914e5fad960b1"
     ],
     [
       "post-scene.mjs",
-      "6934b8b00bf3b3829c112aac42deed3f694b090cacc1a775ba763417c3825dbe"
+      "57c0db7cc44dd89a6632f881e8b6ac7e80e7d32ae0a41a7119a39588b5bd42e9"
     ],
     [
       "pot-picture.mjs",
@@ -164,19 +164,27 @@ const generation = {
     ],
     [
       "reed.css",
-      "1759ed336b7a932f967e70258cdafcb281e075048dbbd42cfbe568c532333e39"
+      "3697222e094e20da76b402234f752c9b32cdcdbe869f2d3da7e53f90df5e0deb"
     ],
     [
       "reed.mjs",
-      "36fbb5509ea3f8fd5b186c50c283794f7d40459b8a2423b63e0fcb193b8cc538"
+      "dcddbdb7f2566d23ff64423feba22b4415dea05607f02551b8f6b42de59467f0"
     ],
     [
       "ribbon-core.mjs",
-      "dd09c84f06354d2562288fc55b49777e5ddf16fad0446f611ac7954491ff6c63"
+      "161c5736828dd98272136b02b2261b2342d18e24a67b60eb6c767d05cc75c661"
     ],
     [
       "ribbon-scene.mjs",
       "7da940ab90d8249ca8d15b12f7b52baa3fdc7727d3d9ae6fed84854c9fa88a8f"
+    ],
+    [
+      "riverbank.mjs",
+      "a61d5eed9bfd0a053db59b7f9f8e18c90866a204aac14a8d4ff142b85226f3b1"
+    ],
+    [
+      "square.mjs",
+      "3f05fc0a532096a50c9365ac0d85f9eff2fabc7b493769cb0dfcba22deb37f0f"
     ],
     [
       "supper-core.mjs",
@@ -192,7 +200,7 @@ const generation = {
     ],
     [
       "valley.mjs",
-      "240c7bbf65d25eec352e741b331a0cff6f6f30dde7e3ca78fd4394f588fc542a"
+      "46f4a9742b27b3654c8d7828b7baa56d02a44ebbde50fc01a17e7c0d9bffa751"
     ],
     [
       "vendor/phaser.esm.min.js",
@@ -204,11 +212,11 @@ const generation = {
     ],
     [
       "walk.css",
-      "05040e819de75baab7cac2cc71c7c8a8e662dc671ad4651109c1e5e543108760"
+      "1427e768a18e7a15d1805a61e37c15e2c4adee68992e86ccd79a38643e8b62b6"
     ],
     [
       "walk.mjs",
-      "d847df1b954e57ac2a5497e43689b7f653dca2b9edd2e3e8a2c1f382bf0a324d"
+      "3b3a231f0fb7f450ec93d52534421d0c6e63a314f03cf0e2d38ebf432f285036"
     ]
   ]
 };

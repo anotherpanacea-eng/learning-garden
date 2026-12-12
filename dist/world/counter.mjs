@@ -1,9 +1,8 @@
 import {valley} from './core.mjs';
 import {scoop, move, serve} from './supper-core.mjs';
-import {colours, repeatPart, firstTangle} from './ribbon-core.mjs';
+import {colours, pitches, repeatPart, firstTangle} from './ribbon-core.mjs';
 
 const byId = id => document.getElementById(id);
-const pitches = {red: 392, blue: 523.25, gold: 659.25};
 const puff = '<svg aria-hidden="true" viewBox="-36 -32 72 64" stroke="#69382b"><path fill="#ffb641" stroke-width="4" d="M-31 0C-31 -31 31 -31 31 0C31 31 -31 31 -31 0Z"/><path fill="#fff8dc" stroke-width="3" d="M-28 -3Q-34 -17 -15 -19C-12 -34 12 -34 15 -19Q33 -18 28 -3Q21 5 10 0Q0 9 -10 0Q-21 5 -28 -3Z"/></svg>';
 const passing = '<svg aria-hidden="true" viewBox="0 0 56 38" stroke="#653428" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"><path d="M2 28H24Q15 42 2 28ZM32 28H54Q44 42 32 28Z" fill="#63beba"/><circle cx="13" cy="21" r="7" fill="#ffbc59"/><path d="M6 20Q6 14 10 15Q13 9 16 15Q19 13 20 19Q17 24 6 20Z" fill="#fff7d7"/><path d="M20 9Q36 -3 43 19L46 11M43 19L34 16" fill="none" stroke-width="3.6"/></svg>';
 const bell = '<svg aria-hidden="true" viewBox="0 0 32 32" stroke="#54351e" stroke-width="1.6" stroke-linejoin="round"><circle cx="16" cy="5" r="3" fill="#ffcd52"/><circle cx="16" cy="25" r="4" fill="#fff0a2"/><path d="M4 24C11 19 3 6 16 6S21 19 28 24Z" fill="#ffca52"/><path d="M11 16Q11 10 16 9" fill="none" stroke="#fffaca"/><path d="M5 22H27L29 25H3Z" fill="#ffad36"/></svg>';

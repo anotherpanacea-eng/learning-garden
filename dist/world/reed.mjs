@@ -2,7 +2,7 @@ import {changeAtPost, frameMark, pinClip, sealLetter} from './reed-core.mjs';
 
 const byId = id => document.getElementById(id);
 const focus = button => button.focus({preventScroll: true});
-const pitch = n => 215 + 68 * n;
+export const reedPitch = n => 215 + 68 * n;
 const morning = pair => ({pair, marker: 0});
 
 export function attachReed(round, farms, refresh, audio, toDock) {
@@ -29,7 +29,7 @@ export function attachReed(round, farms, refresh, audio, toDock) {
     const lines = pack.taglines;
     const change = changeAtPost(pair);
     title.textContent = practice ? 'Practice · Look at the clip' :
-      found ? 'A very fine hat!' : later ? 'What changed?' : 'Mark the morning water';
+      found ? 'A very fine hat!' : later ? 'What changed?' : pinned ? 'Morning' : 'Slide the clip to morning’s waterline';
     main.textContent = later ? 'Morning' : pinned ? 'Later' : 'Pin';
     next.hidden = false;
     next.textContent = practice ? change === 'same' ? 'A rise' : 'No change' : 'Next';
@@ -75,7 +75,7 @@ export function attachReed(round, farms, refresh, audio, toDock) {
     stage.croak();
     // A second call at the same level must make a fresh announcement.
     announce = requestAnimationFrame(() => { reading.textContent = 'Water at ' + level + '.'; });
-    stopCroak = audio.playSound(pitch(level), pitch(level) * .73, .38, 'croak');
+    stopCroak = audio.playSound(reedPitch(level), reedPitch(level) * .73, .38, 'croak');
   });
 
   function showPost() {
@@ -84,7 +84,7 @@ export function attachReed(round, farms, refresh, audio, toDock) {
     const band = marker * step + '–' + (marker + 1) * step + ' ' + unit;
     const bounds = practice ? '50 and 100' : '200 and 250';
     title.textContent = practice ? 'Practice · Frame the dash' :
-      seal ? 'Nuria’s letter for Dot' : printed ? 'Seal the letter for Dot' : 'Nuria’s sketch · Frame the storm mark';
+      seal ? 'Nuria’s letter for Dot' : printed ? 'Seal the letter for Dot' : 'Nuria’s sketch · Frame the red dashes';
     input.setAttribute('aria-label', 'Slide the frame');
     input.setAttribute('aria-valuetext', 'Frame from ' + marker * step + ' to ' + (marker + 1) * step + ' cm');
     byId('reed-value').textContent = band;
@@ -103,7 +103,7 @@ export function attachReed(round, farms, refresh, audio, toDock) {
       reply.textContent = 'A ' + seal + ' seal for Dot at Lake ferry. In your bag!';
     } else if (printed) {
       reply.textContent = pack.parcel + (round.mail?.carried ?
-        ' Your new seal replaces the ' + round.mail.carried + ' letter in your bag.' : '');
+        ' A different seal replaces the ' + round.mail.carried + ' letter in your bag.' : '');
     } else if (result === 'print') {
       reply.textContent = 'The dash fits between 50 and 100 cm. Try the letter now.';
     } else if (result) {
@@ -141,7 +141,7 @@ export function attachReed(round, farms, refresh, audio, toDock) {
     page().marker = n;
     page().result = null;
     show();
-    audio.playSound(pitch(n), 166 + 32 * n);
+    audio.playSound(reedPitch(n), 166 + 32 * n);
   }
 
   // Touch the painted track, leaving the range to keys and assistive
@@ -345,6 +345,14 @@ export function attachReed(round, farms, refresh, audio, toDock) {
     picture.classList.toggle('on-letter', onLetter);
     return onLetter;
   }
+  // A stamp lands on pointerup. A touch click may hit the new Help or
+  // Go to Dot button now under the finger. End this touch at the seal.
+  wax.addEventListener('touchend', e => e.preventDefault(), {passive: false});
+  // Printing and sealing move focus. A held key must not also activate
+  // the next button. Arrow repeats still move the frame one mark at a time.
+  dialog.addEventListener('keydown', e => {
+    if (e.repeat && e.key === 'Enter') e.preventDefault();
+  });
   for (const tool of wax.children) {
     const seal = tool.dataset.seal;
     tool.addEventListener('pointerdown', e => {

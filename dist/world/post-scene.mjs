@@ -245,13 +245,17 @@ export function createPostScene(canvas) {
     }
     const y = level(mark);
     c.save();
-    c.setLineDash([20,13]);
-    c.lineWidth = 9;
+    // A pale edge separates the four dashes from the solid scale marks.
+    c.setLineDash([21,12]);
     c.lineCap = 'butt';
-    c.strokeStyle = '#ae123c';
     c.beginPath();
-    c.moveTo(251,y);
-    c.lineTo(369,y);
+    c.moveTo(250,y);
+    c.lineTo(370,y);
+    c.lineWidth = 16;
+    c.strokeStyle = '#fffbe3';
+    c.stroke();
+    c.lineWidth = 10;
+    c.strokeStyle = '#ae123c';
     c.stroke();
     c.restore();
   }

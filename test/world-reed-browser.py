@@ -126,7 +126,7 @@ def marsh(page):
 def scroll_while_holding(page):
     # The expanded slip can move the letter while a stamp is above it.
     normal = page.viewport_size
-    page.set_viewport_size({'width': 480, 'height': 380})
+    page.set_viewport_size({'width': 360, 'height': 380})
     dialog = page.locator('#reed')
     dialog.evaluate('d => d.scrollTop = d.scrollHeight')
     assert dialog.evaluate('d => d.scrollTop > 0')
@@ -139,6 +139,55 @@ def scroll_while_holding(page):
     page.mouse.up()
     expect(star).to_be_visible()
     page.set_viewport_size(normal)
+
+
+def compact_seals(browser, origin):
+    page = browser.new_page(viewport={'width': 568, 'height': 320}, is_mobile=True, has_touch=True, service_workers='block')
+    farm['begin'](page, origin)
+    farm['explore'](page)
+    # On the smallest illustrated map, the heron used to intercept taps
+    # at the left of Bramble’s label even though the pictures were clear.
+    page.set_viewport_size({'width': 661, 'height': 480})
+    tap(page, 'Open valley map')
+    gate = page.get_by_role('button', name='Travel to Bramble’s gate', exact=True)
+    label = gate.locator('span').last
+    label.scroll_into_view_if_needed()
+    box = label.bounding_box()
+    page.touchscreen.tap(box['x'] + 12, box['y'] + box['height'] * .68)
+    expect(page.locator('#valley-title')).to_have_text('Bramble’s gate')
+    page.set_viewport_size({'width': 568, 'height': 320})
+    for action in ('Map', 'Travel to Vadoalto', 'Pack a parcel'):
+        tap(page, action)
+    reply = page.locator('#reed-feedback')
+    travel = page.get_by_role('button', name='Go to Dot', exact=True)
+    for seal, width in (('Star', 568), ('Shell', 568), ('Star', 390), ('Leaf', 568)):
+        page.set_viewport_size({'width': width, 'height': 844 if width == 390 else 320})
+        for _ in range(4):
+            tap(page, 'Move up')
+        tap(page, 'Print')
+        tap(page, seal)
+        expect(travel).to_be_visible()
+        expect(reply).to_contain_text(seal.lower() + ' seal')
+        tap(page, 'Again')
+
+    # A repeated keydown must not activate the button that just received focus.
+    def hold_enter():
+        page.keyboard.down('Enter')
+        page.keyboard.down('Enter')
+        page.keyboard.up('Enter')
+
+    page.locator('#reed-marker').press('End')
+    page.get_by_role('button', name='Print', exact=True).focus()
+    hold_enter()
+    expect(page.get_by_role('button', name='Shell', exact=True)).to_be_focused()
+    expect(page.locator('#mail-info')).to_contain_text('leaf letter')
+    hold_enter()
+    expect(travel).to_be_focused()
+    expect(reply).to_contain_text('shell seal')
+    page.keyboard.press('Enter')
+    expect(page.locator('#give-mail')).to_have_text('Hand to Dot')
+    expect(page.locator('#mail-info')).to_contain_text('shell letter')
+    page.close()
 
 
 def stamp_letter(page, placed):
@@ -267,6 +316,10 @@ def morning(page, mailed, delivered):
     expect(page.locator('#give-mail')).to_be_hidden()
     tap(page, 'Map')
     tap(page, 'Travel to Old marsh')
+    normal = page.viewport_size
+    page.set_viewport_size({'width': 568, 'height': 320})
+    counters['play_outside'](page, 'Play frog calls, morning 3, later 3', 792 + 44, [419, 419], '#reed-open')
+    page.set_viewport_size(normal)
     tap(page, 'Find the hat')
     expect(page.locator('#reed-marker')).to_have_value('0')
     page.locator('#reed-kept').tap()
@@ -287,7 +340,9 @@ def main():
                 page.set_default_timeout(15000)
                 errors = []
                 page.on('pageerror', lambda error: errors.append(str(error)))
-                farm['begin'](page, f'http://127.0.0.1:{server.server_port}')
+                origin = f'http://127.0.0.1:{server.server_port}'
+                compact_seals(browser, origin)
+                farm['begin'](page, origin)
                 farm['explore'](page)
                 farm['panel'](page)
                 expect(page.locator('#offline-message')).to_have_text('This world is ready offline.', timeout=15000)

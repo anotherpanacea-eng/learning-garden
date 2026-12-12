@@ -75,11 +75,11 @@
   #reed-controls > div { gap: 4px; }
   #reed-actions button { padding-inline: 5px; }
 }
-@media (min-width: 538px) and (max-height: 609px) {
+@media (min-width: 480px) and (max-height: 609px) {
   #reed { width: min(950px, calc(100vw - 12px)); padding: 9px 11px; }
   #reed .dialog-heading { margin-bottom: 5px; }
   #reed-play { display: flex; align-items: center; gap: 10px; }
-  #reed-stage { flex: none; width: min(67%, calc((100svh - 95px) * 1.61), calc(100% - 259px)); }
+  #reed-stage { flex: none; width: min(67%, calc((100svh - 95px) * 1.61), calc(100% - 216px)); }
   #reed-controls { margin: 0; flex: 1; gap: 6px; justify-content: center; }
   #reed-controls > div { flex: 1 1 100%; gap: 5px; }
   #reed-controls button { padding-inline: 6px; font-size: .88rem; }
@@ -88,20 +88,28 @@
   #reed-move button { font-size: 1.2rem; }
   #wax button { flex-direction: column; gap: 0; padding-block: 1px; }
 }
-@media (max-height: 500px) and (max-width: 537px) {
+@media (max-height: 500px) and (max-width: 479px) {
   #reed { padding: 8px; }
   #reed-stage { max-width: 345px; margin: auto; }
 }
-@media (min-width: 538px) and (max-height: 409px) {
+@media (min-width: 480px) and (max-height: 409px) {
   #reed-controls { gap: 3px; }
+  #reed-actions:has(#reed-kept:not([hidden])) {
+    display: grid; grid-template-columns: 1fr 1fr;
+  }
   #reed-controls > div { gap: 4px; }
   #reed-controls button { font-size: .83rem; padding-inline: 5px; }
   #reed-feedback, #reed-note { font-size: .86rem; line-height: 1.15; }
-  #reed-controls:has(#wax:not([hidden])) { display: grid; grid-template-columns: 1fr auto; }
-  #reed-controls:has(#wax:not([hidden])) :is(#reed-feedback, #reed-note) { grid-column: span 2; }
   #reed-note summary { padding-block: 12px; }
 }
 
+@media (min-width: 480px) and (max-height: 409px), (max-width: 479px) and (max-height: 560px) {
+  #reed-controls:has(#wax:not([hidden])) { display: grid; grid-template-columns: 1fr auto; gap: 3px; }
+  #reed-controls:has(#wax:not([hidden])) :is(#reed-feedback, #reed-note) { grid-column: span 2; }
+}
+@media (max-width: 479px) and (max-height: 560px) {
+  #wax button { flex-direction: column; gap: 2px; padding-block: 2px; }
+}
 #reed-wait { display: none; }
 #reed-away:empty + #reed-wait:has(+ [hidden]) {
   display: block;
