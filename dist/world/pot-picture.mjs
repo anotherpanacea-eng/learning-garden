@@ -121,7 +121,7 @@ export function paintPot(c, view, t) {
         }
       });
     }
-    // Gingham by the mixing spoon, lavender in an old clay crock.
+    // Gingham and a slice of lemon, lavender in an old clay crock.
     box(0, 154, 185, 82, '#ffe6b4');
     for (let x = 0; x < 185; x += 22) box(x, 154, 9, 82, '#dd534758');
     for (let y = 157; y < 236; y += 22) box(0, y, 185, 10, '#dd534758');
@@ -130,12 +130,11 @@ export function paintPot(c, view, t) {
       oval(0, 0, 87, 26, '#fef1b9', ink);
       oval(0, -2, 83, 23, '#4b91a0', ink);
       oval(0, -1, 71, 17, '#ffecbb', ink);
-      c.rotate(-.28);
-      line('M-27 0H105', ink, 14);
-      line('M-27 0H105', copper, 10);
-      line('M-21 -2H103', '#f4bf70', 3);
-      oval(-29, 0, 29, 15, '#e09a50', ink);
-      oval(-29, 0, 21, 10, '#aa5a37', metal);
+      oval(-22, 0, 30, 13, gold, metal);
+      oval(-22, 0, 25, 10, '#f8bd30', cream);
+      line('M-46 0H2M-22 -10V10M-38 -7L-6 7M-38 7L-6 -7', cream, 1.8);
+      oval(24, 0, 19, 6, '#639449', '#335736', -.4);
+      line('M10 6L36 -5', '#bfda6e', 2);
     });
     at(609, 170, 1, () => {
       oval(3, 19, 55, 10, '#77402d61');
@@ -266,10 +265,40 @@ export function paintPot(c, view, t) {
     }
   }
 
+  function spoon() {
+    const hand = view.spoon;
+    const angle = hand ? Math.atan2((hand.y - 89) * 2.6, hand.x - 360) : 0;
+    const x = hand ? Math.max(-71, Math.min(71, hand.x - 360)) : -45;
+    const y = hand ? Math.max(-16, Math.min(16, hand.y - 89)) : -1;
+    if (hand) {
+      at(360, 89, 1, () => {
+        c.scale(1, .31);
+        c.rotate(angle);
+        line('M76 0A76 76 0 0 0 -53 -54M-67 -35A76 76 0 0 0 -72 24', '#9eeafa', 6);
+        line('M54 -4A54 54 0 0 1 -51 17', cream, 5);
+      });
+    }
+    at(360 + x, 89 + y, 1, () => {
+      oval(0, 2, 21, 6, '#06172d64');
+      c.rotate(hand ? -.88 + .48 * cos(angle) : -2.28);
+      if (hand) c.scale(.83, .83);
+      line('M0 0H76', ink, 15);
+      line('M0 0H76', '#bf683c', 10);
+      line('M13 -2H74', '#ffcf77', 3);
+      oval(0, 0, 17, 10, '#e8a450', ink);
+      oval(-1, -1, 12, 6, '#a55434', metal);
+      line('M46 -5V5M54 -5V5', gold, 4);
+      oval(79, 0, 14, 12, '#b9463b', ink);
+      oval(79, 0, 8, 7, '#ffcb55', metal);
+      oval(79, 0, 3.4, 3.4, '#8b342b');
+      oval(75, -7, 3, 1.5, cream);
+    });
+  }
+
   function pour() {
-    const p = Math.min(1, t * 6, (1 - t) * 5);
-    at(405, 90, p, () => {
-      const stream = 'M73 -66Q20 -70 0 0';
+    const p = Math.min(1, t * 5, (1 - t) * 5);
+    at(411, 96, p, () => {
+      const stream = 'M29 -30Q5 -29 0 0';
       line(stream, '#196ca1', 14);
       line(stream, '#5ad3ed', 9);
       line(stream, '#dffff7', 3);
@@ -278,10 +307,17 @@ export function paintPot(c, view, t) {
       for (let i = 0; i < 7; i++) {
         oval(21 * sin(i * 4), -7 - 16 * Math.abs(sin(i + t * 10)), 2, 3, cream);
       }
-      // Only the spout is in frame. The calibrated jug remains in the controls.
-      path('M43 -72L89 -105L128 -63L96 -28Q69 -48 45 -52Z', '#bcdfdb', ink, 3);
-      line('M47 -70L47 -54M57 -75L58 -50', '#427e9c', 4);
-      line('M68 -63L97 -84', cream, 4);
+      at(29, -30, .91, () => {
+        c.rotate(-.73 - .9 * pulse);
+        const handle = 'M39 6H49Q56 6 56 13V26Q56 32 40 32';
+        line(handle, ink, 7);
+        line(handle, '#b0e3dd', 3);
+        box(0, 0, 40, 55, '#e5fcf8', ink, 3, 5);
+        const level = view.fill / view.divisions * (1 - t) * 50;
+        box(2, 53 - level, 36, level, '#48badc');
+        for (let i = 0; i < view.divisions; i++) line('M1 ' + i * 55 / view.divisions + 'H39', '#4b5365', 2);
+        line('M6 5V44', '#ffffffcc', 3);
+      });
     });
   }
 
@@ -398,6 +434,7 @@ export function paintPot(c, view, t) {
 
   yard();
   cauldron();
+  if (!potion && (!stirring || t === 1)) spoon();
   if (!potion && !stirring) ingredients();
   if (event === 'pour' && wet && t > 0 && t < 1) pour();
   if (stirring && t < 1) swirl();

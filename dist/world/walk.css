@@ -504,21 +504,6 @@ body:has(#valley[open][data-view=caption]) :is(#guide,footer) { visibility: hidd
 }
 body:has(#valley[open][data-view=caption]) #header-buttons { visibility: hidden; }
 
-#craft.workbench {
-  width: 40%;
-  max-width: 246px;
-  zoom: 1;
-  display: block;
-  overflow: hidden;
-  border-radius: 9px;
-  box-shadow: 0 0 0 2px #845136, 0 3px 0 #8f6642;
-}
-#craft.workbench canvas { display: block; width: 100%; height: auto; }
-#valley[data-view=caption] #errand:has(.workbench) {
-  background: linear-gradient(102deg,#e0cb8f, #ffedbf 66%);
-  color: #4b3320;
-  padding: 10px;
-}
 #valley.detour #day-actions button {
   background: #fff3d4; color: #28584f; border-color: #6c805e;
 }
@@ -548,26 +533,9 @@ body:has(#valley[open][data-view=caption]) #header-buttons { visibility: hidden;
   #valley-stops button:is(.has-lantern,.has-pennant)::after {
     left: 18px; top: -3px; transform-origin: top left; transform: scale(.67);
   }
-  #valley[data-view=caption] #errand:has(.workbench) {
-    display: grid; grid-template-columns: 42% 1fr; gap: 8px 12px;
-  }
-  #valley[data-view=caption] #errand:has(.workbench) > div:last-child { display: contents; }
-  #craft.workbench { width: 100%; }
-  #valley[data-view=caption] #errand:has(.workbench) #day-actions {
-    grid-row: 2; grid-column: 1 / -1; justify-content: center;
-  }
-  #valley[data-view=caption] #errand:has(.workbench) #day-text { margin: 0; }
-}
-@media (max-height: 520px) {
-  #valley[data-view=caption] #errand:has(.workbench) {
-    display: flex; padding: 6px; min-height: 0;
-  }
-  #valley[data-view=caption] #errand:has(.workbench) > div:last-child { display: flex; flex: 1; align-items: center; gap: 8px; }
-  #valley[data-view=caption] #craft.workbench { display: block; width: min(21%, 136px); }
-  #valley[data-view=caption] #errand:has(.workbench) #day-text { margin: 0; flex: 1; }
 }
 
-@media (min-width: 500px) and (max-height: 480px) {
+@media (min-width: 480px) and (max-height: 480px) {
   /* Keep the activity link reachable without covering the traveller. */
   #valley[open][data-view=caption] {
     display: grid;
