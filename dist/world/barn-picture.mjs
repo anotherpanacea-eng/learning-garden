@@ -80,40 +80,26 @@ export function paintMending(c, {stamp, color, repaint}, t) {
   c.save();
   c.translate(101, 10);
   oval(110, 155, 115, 29, '#57371e62');
-  function building(whole) {
-    const ok = whole ? stamp('repaired', 105, 93.5, 210) : stamp('barn', 105, 99, 210);
-    if (ok) return;
-    // A timber silhouette keeps the paint and open doors grounded without the atlas.
+  // The player has already mended and painted the barn. Set the last
+  // caps on the sound roof without ever flashing the old broken one.
+  if (!stamp('repaired', 105, 93.5, 210)) {
     path('M12 79L31 51L66 107L198 76V141L66 180L12 145Z', '#bf4f30');
-    path('M0 86L31 42L167 11L209 82L65 119L31 56L7 90Z', whole ? '#98532f' : '#82604c');
+    path('M0 86L31 42L167 11L209 82L65 119L31 56L7 90Z', '#98532f');
     path('M114 118L157 106V156L114 170Z', '#663c24');
   }
-
-  // The courses settle one beside the next. Complementary clips keep
-  // broken shingles from showing through transparent gaps in the new roof.
-  if (repaint || t >= .58) building(true);
-  else {
-    const steps = new Path2D();
-    const sparks = [];
-    for (let i = 0; i < 6; i++) {
-      const rise = ease(i * .046, .35 + i * .046);
-      const y = 187 * (1 - rise);
-      steps.rect(35 * i, y, 35, 187 - y);
-      if (rise > .1 && rise < .92) sparks.push([35 * i + 17, y]);
-    }
+  for (let i = 0; i < 5; i++) {
+    const land = repaint ? 1 : ease(.065 * i, .28 + .065 * i);
+    const x = 109 + i * 12, y = 29 - 3.6 * i;
     c.save();
-    c.clip(steps);
-    building(true);
+    c.translate(x, y - (1 - land) * 17);
+    c.rotate((1 - land) * .36);
+    path('M-1 0L10 -4L15 1L3 5Z', '#bd6b3a', ink, 1.3);
+    path('M2 1L10 -2', null, '#ffdb8a', 1.6);
     c.restore();
-    steps.rect(0, 0, 210, 187);
-    c.save();
-    c.clip(steps, 'evenodd');
-    building(false);
-    c.restore();
-    for (const [x,y] of sparks) gleam(x,y,.87);
+    if (!repaint) gleam(x + 5, y + 7, .95 * sin(PI * ease(.17 + .065 * i, .46 + .065 * i)));
   }
 
-  const brush = repaint ? ease(.02, .76) : ease(.33, .79);
+  const brush = repaint ? ease(.02, .76) : 1;
   const edge = 7 + 198 * brush;
   function boards(pigment, start, width) {
     c.save();
@@ -135,13 +121,11 @@ export function paintMending(c, {stamp, color, repaint}, t) {
   if (brush > 0 && brush < 1) {
     c.save();
     c.translate(edge, 129 - 16 * brush + 24 * sin(brush * PI * 5));
-    if (repaint) {
-      c.rotate(.53);
-      path('M-10 -16L-6 -30Q-5 -44 -3 -52Q1 -58 4 -51L7 -31L10 -16Z', '#ac5334');
-      path('M-12 -1L-10 -22H10L12 -1L3 -4L0 0Z', color);
-      path('M-11 -22H11V-12H-11Z', '#efb957');
-      path('M-6 -9L-7 -3M1 -9V-6', null, cream, 1.5);
-    }
+    c.rotate(.53);
+    path('M-10 -16L-6 -30Q-5 -44 -3 -52Q1 -58 4 -51L7 -31L10 -16Z', '#ac5334');
+    path('M-12 -1L-10 -22H10L12 -1L3 -4L0 0Z', color);
+    path('M-11 -22H11V-12H-11Z', '#efb957');
+    path('M-6 -9L-7 -3M1 -9V-6', null, cream, 1.5);
     gleam(0, 0, 1.3);
     gleam(-12, 18, .54);
     c.restore();

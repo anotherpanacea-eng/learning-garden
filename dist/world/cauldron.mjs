@@ -211,6 +211,10 @@ function countedNames(needs) {
   return parts.length > 1 ? `${parts.slice(0, -1).join(', ')} and ${parts.at(-1)}` : parts[0];
 }
 
+function delivery(site) {
+  return site === 'barn' ? 'Take the barn potion to the neighbour.' : `Take the mending potion to the ${names[site]}.`;
+}
+
 // What the guide line says for each step code from nextStep. `spoken` drops
 // the pictures so the read-aloud voice doesn't name emoji.
 function stepWords(step, spoken) {
@@ -225,7 +229,7 @@ function stepWords(step, spoken) {
       return `Find ${list} for the ${place} potion.`;
     }
     case 'mix': return `You have everything! Mix the potion at the cauldron${spoken ? '' : ' 🥣'}.`;
-    case 'deliver': return `Take the mending potion to the ${place}.`;
+    case 'deliver': return delivery(step.site);
     case 'coven': return `Every place is mended! Find the coven${spoken ? '' : ' 🧙'} in town.`;
     case 'egg': return `Fly your broom over the water to the island. Something is waiting.`;
     default: return 'The town is mended. Explore, and repaint anything you like.';
@@ -518,7 +522,7 @@ export function attachCauldron(scene) {
     mixControls.hidden = round.potion || !recipe;
     stirButton.hidden = mixControls.hidden;
     byId('mix-done').hidden = !mixControls.hidden;
-    byId('mix-done').textContent = round.potion && round.job ? `Take the potion to the ${names[round.job]}.` : 'The town is mended!';
+    byId('mix-done').textContent = round.potion && round.job ? delivery(round.job) : 'The town is mended!';
     byId('school-choice').hidden = Boolean(round.school || (!round.potion && !SITES.some(site => round.isMended(site.id))));
     hearHelp.hidden = !localVoice();
     if (!recipe) return;

@@ -189,11 +189,12 @@ def play_round(browser, server, origin):
     expect(page.locator('#potion-bag')).to_be_visible()
     expect(page.locator('#bag-petal')).to_have_text('0')
     tap(page, 'Open the cauldron')
-    expect(page.locator('#mix-done')).to_contain_text('Take the potion to the barn')
+    expect(page.locator('#mix-done')).to_contain_text('neighbour')
     assert pot_still(picture) == fire, 'the carried bottle changed on reopening'
     tap(page, 'Close cauldron')
     page.emulate_media(reduced_motion='no-preference')
 
+    expect(page.locator('#guide-line')).to_contain_text('neighbour')
     tap_world(page, 264, 408)
     neighbour = page.get_by_role('button', name='Talk to the neighbour')
     expect(neighbour).to_be_visible()
@@ -210,6 +211,7 @@ def play_round(browser, server, origin):
     tap(page, 'Colour 1')
     tap(page, 'Finish repair')
     expect(page.locator('#barn-result')).to_contain_text('The barn is mended!')
+    expect(page.locator('#guide')).to_be_hidden()
     expect(page.locator('#potion-bag')).to_be_hidden()
     tap(page, 'Close request')
     assert page.screenshot(clip=barn_view) != broken_barn, 'barn pixels did not change'
