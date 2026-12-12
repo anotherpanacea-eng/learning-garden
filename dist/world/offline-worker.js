@@ -1,6 +1,6 @@
 /* Generated for dist/world by scripts/build-world-offline.mjs. */
 const generation = {
-  "fingerprint": "e9cfd805555dfdb4f4ad5c39e058c1d1a2c1fc906d9b71d3bbe294349ec9603b",
+  "fingerprint": "abd620ca827b0e9712b05f2f4e394271f1dcfa248f52e6b13557309bbc27b456",
   "assets": [
     [
       "art/willowbank.json",
@@ -56,7 +56,7 @@ const generation = {
     ],
     [
       "index.html",
-      "b3adba71e08b46ec58fb72a6277f31d646c686576eae92426f3edac0a2b4c7a3"
+      "8c81406eba27235c245d57a6ee245a93fbda62bb99739e8f789f01876d0ea63a"
     ],
     [
       "landscape.mjs",
@@ -80,15 +80,15 @@ const generation = {
     ],
     [
       "mill-scene.mjs",
-      "da5ae5fcd17fa8b626f60f7aa7f0a49497ca9f06e6ecac29d264f769e394a39a"
+      "f7ed66650b31d77aa73790bcdd0bd4c9a7e34d73754ab31b393e2b6e540f7318"
     ],
     [
       "mill.css",
-      "34c412347fc6f83fb41b32b49bcca51c28eb91c192d61c5cf7c8e659f327b425"
+      "d93c5f22e8901fdd3b8280e7b2047762f815995a8ddbb326d99552a26a68b85f"
     ],
     [
       "mill.mjs",
-      "8acc3a590d6c4b18adef25cc815fd7910c59189ed5f2d55fa15b03c15d072465"
+      "123c6182dbf09c99ff1559a778d085a8cda114cb7373b6e9ddf7390bfb94a8ca"
     ],
     [
       "offline.mjs",
@@ -108,7 +108,7 @@ const generation = {
     ],
     [
       "valley.mjs",
-      "3c10d1e5bd368f7359f9dcfe2407baf374f057dfed0547e847d98771dca89743"
+      "71da462b77fc2a552f0030f5b2215aef2040296ce4d49799ee3bbb1e9c962627"
     ],
     [
       "vendor/phaser.esm.min.js",
@@ -120,7 +120,7 @@ const generation = {
     ],
     [
       "walk.css",
-      "9aaf2b552e659ba6ef665e30934a6e7dc3680097b72c666c1f396e58fd36df32"
+      "9367ef8044ed1000beed252b18fe88383da071c7ab56053661483b55808375a4"
     ],
     [
       "walk.mjs",

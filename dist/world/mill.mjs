@@ -7,13 +7,14 @@ export function attachMill(round, farms, refresh, audio) {
   const dialog = byId('mill'), input = byId('board-length'), message = byId('mill-message');
   const help = byId('mill-help'), reply = byId('mill-reply'), hear = byId('mill-hear');
   const kept = byId('kept-board'), example = byId('example-board');
-  let pack, stage, index, cut, demo, grip;
+  const cart = byId('push-cart'), picture = byId('mill-stage');
+  let pack, stage, index, cut, demo, grip, push;
   const load = () => pack.loads[index];
 
   function updateVoice() {
     hear.hidden = !audio.localVoice();
   }
-  function show(result = null) {
+  function show(result = null, from = 0) {
     const {span, cargo, ask} = load();
     const width = demo ? 1 : span;
     const length = demo || cut;
@@ -44,7 +45,8 @@ export function attachMill(round, farms, refresh, audio) {
     else if (result === 'fit') reply.textContent = load().cheer;
     else if (result === 'long') reply.textContent = pack.long + ' ' + spaces(cut - span) + ' over.';
     else reply.textContent = '';
-    stage.show({span: width, length, cargo: demo ? 'flour' : cargo, result, hint: Boolean(demo)});
+    cart.hidden = Boolean(demo || result);
+    stage.show({span: width, length, cargo: demo ? 'flour' : cargo, result, hint: Boolean(demo), from});
   }
 
   function size(value) {
@@ -78,7 +80,7 @@ export function attachMill(round, farms, refresh, audio) {
     e.preventDefault();
     input.focus({preventScroll: true});
     input.setPointerCapture(e.pointerId);
-    grip = {id: e.pointerId, start: cut};
+    grip = {id: e.pointerId, start: cut, width: picture.getBoundingClientRect().width};
     track(e);
   });
   input.addEventListener('pointermove', track);
@@ -90,19 +92,76 @@ export function attachMill(round, farms, refresh, audio) {
   for (const type of ['pointercancel', 'lostpointercapture']) {
     input.addEventListener(type, e => { if (grip?.id === e.pointerId) release(true); });
   }
-  input.addEventListener('input', () => size(input.valueAsNumber));
-  window.addEventListener('blur', () => release(true));
+  // Ruler and cart previews are provisional. Only their owner can finish
+  // them. Keep the close, sound and voice controls available throughout.
+  function busy() { return Boolean(grip || push); }
+  const controls = '#mill-play button, #board-length';
+  for (const type of ['click', 'pointerdown', 'keydown']) {
+    dialog.addEventListener(type, e => {
+      if (!e.target.closest(controls) || e.key === 'Escape' || e.key === 'Tab') return;
+      if (busy() || (type === 'pointerdown' && !e.isPrimary)) {
+        e.preventDefault();
+        e.stopPropagation();
+      }
+    }, true);
+  }
+  input.addEventListener('input', () => {
+    if (busy()) input.value = String(cut);
+    else size(input.valueAsNumber);
+  });
+
+  function moveCart(e) {
+    if (push?.id !== e.pointerId) return;
+    const dx = e.clientX - push.x;
+    if (Math.hypot(dx, e.clientY - push.y) > 7) push.moved = true;
+    if (push.moved) push.from = stage.preview(dx * 1000 / push.width);
+  }
+  function finishPush(e) {
+    if (!push) return;
+    if (e) moveCart(e);
+    const {id, x, moved, from} = push;
+    push = undefined;
+    cart.classList.remove('held');
+    if (cart.hasPointerCapture(id)) cart.releasePointerCapture(id);
+    const box = picture.getBoundingClientRect();
+    if (e && e.clientX >= box.left && e.clientX <= box.right &&
+        e.clientY >= box.top && e.clientY <= box.bottom && (!moved || e.clientX > x + 7)) {
+      roll(from);
+    } else if (stage) show();
+  }
+  cart.addEventListener('pointerdown', e => {
+    if (e.button !== 0 || !stage || demo || cart.hidden) return;
+    cart.setPointerCapture(e.pointerId);
+    cart.classList.add('held');
+    push = {id: e.pointerId, x: e.clientX, y: e.clientY, width: picture.getBoundingClientRect().width, from: 0};
+  });
+  cart.addEventListener('pointermove', moveCart);
+  cart.addEventListener('pointerup', e => { if (push?.id === e.pointerId) finishPush(e); });
+  for (const type of ['pointercancel', 'lostpointercapture']) {
+    cart.addEventListener(type, e => { if (push?.id === e.pointerId) finishPush(); });
+  }
+  // Pointer activation was already handled on release, even on reversal.
+  cart.addEventListener('click', e => { if (!e.detail && !cart.hidden) roll(); });
+
+  function cancelGesture() {
+    release(true);
+    finishPush();
+  }
+  window.addEventListener('blur', cancelGesture);
+  window.addEventListener('resize', () => {
+    const width = push?.width ?? grip?.width;
+    if (width && picture.getBoundingClientRect().width !== width) cancelGesture();
+  });
+  document.addEventListener('visibilitychange', () => { if (document.hidden) cancelGesture(); });
 
   for (const [name, step] of [['shorten', -1], ['lengthen', 1]]) {
     byId(name).addEventListener('click', () => {
-      release(false);
       size(Math.max(0, Math.min(5, cut + step)));
       byId('cut-count').textContent = 'Plank length: ' + spaces(cut);
     });
   }
 
   function toggleHelp() {
-    release(true);
     audio.stopHearing();
     demo = demo ? 0 : 1;
     show();
@@ -117,22 +176,23 @@ export function attachMill(round, farms, refresh, audio) {
     audio.playSound(310 + demo * 90);
   });
   kept.addEventListener('click', () => {
-    release(true);
     audio.stopHearing();
     cut = round.bridge.length;
     show();
     audio.playSound(440);
   });
   byId('next-load').addEventListener('click', () => {
-    release(true);
     audio.stopHearing();
     index = (index + 1) % pack.loads.length;
     cut = 0;
     show();
     audio.playSound(390, 590);
   });
-  byId('roll-cart').addEventListener('click', () => {
-    release(false);
+  const send = byId('roll-cart');
+  send.addEventListener('click', () => roll());
+  function roll(from = 0) {
+    if (!stage || demo || busy()) return;
+    if (document.activeElement === cart) send.focus({preventScroll: true});
     audio.stopHearing();
     const {span} = load();
     const result = crossing(span, cut);
@@ -142,10 +202,10 @@ export function attachMill(round, farms, refresh, audio) {
       farms.changed();
       refresh();
     }
-    show(result);
+    show(result, from);
     if (result === 'short') audio.playSound(460, 90, .37);
     else audio.playSound(330, result === 'fit' ? 660 : 495, .28);
-  });
+  }
 
   hear.addEventListener('click', () => {
     const words = [byId('mill-ask').textContent, byId('mill-width').textContent,
@@ -153,11 +213,11 @@ export function attachMill(round, farms, refresh, audio) {
     audio.speak(words.join(' '));
   });
   function cleanUp() {
-    release(false);
+    cancelGesture();
     audio.stopHearing();
     stage?.destroy();
     stage = null;
-    byId('mill-stage').replaceChildren();
+    picture.replaceChildren();
     byId('mill-play').hidden = true;
     window.speechSynthesis?.removeEventListener('voiceschanged', updateVoice);
   }
@@ -196,7 +256,7 @@ export function attachMill(round, farms, refresh, audio) {
       if (!dialog.open || current !== visit) return;
       index = cut = demo = 0;
       const canvas = document.createElement('canvas');
-      byId('mill-stage').append(canvas);
+      picture.append(canvas);
       stage = createMillScene(canvas);
       byId('mill-play').hidden = false;
       show();
