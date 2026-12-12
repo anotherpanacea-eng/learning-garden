@@ -403,7 +403,7 @@ export function attachCauldron(scene) {
   const reader = createReader(() => sound ??= new AudioContext());
   const stopHearing = () => reader.stop();
   function read(id, text, status) {
-    if (!muted) return reader.read(id, text, status);
+    return reader.read(id, text, status, muted);
   }
   function speak(text) {
     void read(null, text);
@@ -898,10 +898,8 @@ export function attachCauldron(scene) {
       for (const control of muteButtons) {
         control.setAttribute('aria-pressed', String(muted));
       }
-      if (muted) {
-        stopNotes();
-        stopHearing();
-      }
+      stopHearing();
+      if (muted) stopNotes();
     });
   }
   hear.addEventListener('click', () => {

@@ -1,6 +1,6 @@
 /* Generated for dist/world by scripts/build-world-offline.mjs. */
 const generation = {
-  "fingerprint": "940b2c8f3a2c6eb8a2cc12bcae181ad8612b636d093fa3144cf2d9405e5b91bc",
+  "fingerprint": "420ea5e2b12726247af90071a10c02a9288bce8a5497309bb0b2eed7a12fafd4",
   "assets": [
     [
       "archive-core.mjs",
@@ -44,7 +44,7 @@ const generation = {
     ],
     [
       "cauldron.mjs",
-      "19bbf54ca9616d14c909b10c5b08fb3e13dc3b84782366165adf434284d94387"
+      "5d600e79387489a23f377445e2e254a17cc2c7a6e756e033420b32d61de7fd37"
     ],
     [
       "content/bell-boat.json",
@@ -144,7 +144,7 @@ const generation = {
     ],
     [
       "index.html",
-      "423ac36cbcf057ea81fddeacd8bdff1bb4f70e242acc11d15838210ad424fc26"
+      "a4b98e5dcbbc1c0e731f4b1eed69e5e86b6cd18c8f1eb366e70e3cce999e44ae"
     ],
     [
       "keepers-map.mjs",
@@ -192,7 +192,7 @@ const generation = {
     ],
     [
       "narration.mjs",
-      "a3bf60716e56b2a44ee355d128b9555aac806763469ce3ab21c795f2326cf8b5"
+      "8b050003eca36e0d55b3e7a873e058db57a03fa0bcd2ab1687ba074118f6e4ff"
     ],
     [
       "offline.mjs",

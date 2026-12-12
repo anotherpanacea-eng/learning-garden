@@ -35,10 +35,14 @@ export function createReader(getContext) {
     silence(last);
     if (last.status) last.status.textContent = '';
   }
-  async function read(id, text, status) {
+  async function read(id, text, status, muted) {
     stop();
     const reading = {controller: new AbortController(), sources: [], status};
     active = reading;
+    if (muted) {
+      if (status) status.textContent = 'Sound is off.';
+      return;
+    }
     if (id) {
       try {
         // Unlock on tap, then decode only the tracks for this reading.
