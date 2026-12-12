@@ -394,3 +394,44 @@ export function millCat(scene, x, y) {
   g.fillStyle(0xe77d69).fillCircle(17, -13.5, 1.7);
   return g;
 }
+
+// Ember's paws rest on the far edge of the table.
+export function paintEmber(g, x, y) {
+  const ink = 0x512e33, mint = 0x8bd6ae, teal = 0x499d80, gold = 0xffd35b;
+  g.fillStyle(ink).fillTriangle(x - 5, y - 23, x, y - 31, x + 5, y - 23);
+  g.fillStyle(teal).fillTriangle(x - 4, y - 23, x, y - 29, x + 4, y - 23);
+  for (const side of [-1, 1]) {
+    const part = (colour, points) => {
+      const shape = points.map(([dx, dy]) => ({x: x + side * dx, y: y + dy}));
+      g.fillStyle(colour).fillPoints(shape, true).lineStyle(1.2, ink).strokePoints(shape, true);
+    };
+    // Scalloped wings, the little ear below each horn, and its gold ridge.
+    part(0xffb339, [[10,-8],[16,-14],[18,-20],[22,-16],[23,-11],[23,-6],[19,-7],[17,-4],[13,-5],[9,-2]]);
+    g.lineStyle(1, 0xbc632d).lineBetween(x + 18 * side, y - 18, x + 19 * side, y - 7);
+    g.lineStyle(1.3, 0xffefa3).lineBetween(x + 19 * side, y - 17, x + 21 * side, y - 13);
+    part(gold, [[5,-23],[9,-26],[12,-30],[13,-25],[11,-20]]);
+    g.lineStyle(1, 0xbe6a31).lineBetween(x + 9 * side, y - 25, x + 12 * side, y - 24);
+    part(teal, [[10,-20],[16,-22],[15,-17],[11,-14]]);
+  }
+  g.fillStyle(ink).fillEllipse(x, y - 15, 27, 23).fillEllipse(x, y - 4, 21, 11);
+  g.fillStyle(teal).fillEllipse(x, y - 4, 18, 9);
+  g.fillStyle(0xffe7a6).fillEllipse(x, y - 3, 11, 7);
+  g.fillStyle(mint).fillEllipse(x, y - 15, 24.5, 20.5);
+  g.fillStyle(0xb5e9b3).fillEllipse(x, y - 21, 17, 6);
+  g.fillStyle(ink).fillEllipse(x, y - 10, 18, 11);
+  g.fillStyle(0xfff4c9).fillEllipse(x, y - 10, 16, 9);
+  g.fillStyle(ink).fillEllipse(x, y - 9, 7, 4);
+  g.fillStyle(0xff9678).fillEllipse(x, y - 8, 4, 1.8);
+  for (const side of [-1, 1]) {
+    const eye = x + side * 6, paw = x + side * 10;
+    g.fillStyle(teal).fillEllipse(x + 2 * side, y - 22, 1.8, 3).fillCircle(x + 2.3 * side, y - 12.4, .85);
+    g.lineStyle(1.8, ink).strokePoints([
+      {x: eye - 2.5, y: y - 16.5}, {x: eye, y: y - 18.6}, {x: eye + 2.5, y: y - 16.5}
+    ], false);
+    g.fillStyle(0xff9680).fillEllipse(x + side * 9.4, y - 14, 4, 2.3);
+    g.fillStyle(ink).fillEllipse(paw, y - 2, 10, 8);
+    g.fillStyle(mint).fillEllipse(paw, y - 2, 7.7, 5.8);
+    g.fillStyle(0xffad7e).fillEllipse(paw, y - 1.1, 3.6, 2.1);
+    for (const toe of [-1, 0, 1]) g.fillStyle(0xffe595).fillCircle(paw + toe * 2, y - 3.4 + .5 * Math.abs(toe), .8);
+  }
+}

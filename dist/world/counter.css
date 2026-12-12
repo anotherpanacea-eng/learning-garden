@@ -211,3 +211,39 @@
   #counter-actions button { font-size: .8rem; padding-inline: 0; }
   #counter-reply { font-size: .8rem; }
 }
+
+/* The portrait becomes a playable memento after the first service or tune. */
+#valley[data-view=caption] #craft:has(.play-portrait) { display: block; min-width: 44px; }
+#valley #craft .play-portrait {
+  position: relative; width: 100%; padding: 0; border-radius: 16px;
+  background: #fff0b8; border: 2px solid #79502c; box-shadow: 0 2px #966634;
+}
+#craft .play-portrait::after {
+  content: ''; position: absolute; right: -4px; bottom: -3px;
+  width: 22px; height: 22px; border-radius: 50%; background: #165c51;
+  box-shadow: 0 0 0 1.5px #fff3ce, 0 1px 2px 2px #663c2994;
+}
+#craft .play-portrait::before {
+  content: ''; position: absolute; z-index: 1; right: 1px; bottom: 2.5px;
+  border-left: 9px solid #fff6d6; border-block: 5.5px solid transparent;
+}
+#valley #craft .play-portrait.counting { background: #ffce53; box-shadow: 0 0 0 3px #fbe583; }
+#craft .play-portrait.counting::after { background: #a13726; }
+
+@media (min-width: 480px) and (min-height: 481px) and (max-height: 580px) {
+  #valley[data-view=caption]:has(#counter-open:not([hidden])) { padding-block: 6px; }
+  #valley[data-view=caption] #errand:has(#counter-open) { padding-block: 4px; min-height: 0; }
+  #valley[data-view=caption] #errand:has(#counter-open) #craft.invitation { width: 80px; }
+}
+@media (max-width: 479px) and (max-height: 680px) {
+  #valley[data-view=caption] #errand:has(#counter-open) {
+    display: grid; grid-template-columns: 64px 1fr; gap: 5px 12px; padding: 3px 6px;
+  }
+  #valley[data-view=caption] #errand:has(#counter-open) #craft.invitation { width: 100%; }
+  #valley[data-view=caption] #errand:has(#counter-open) > div:last-child { display: contents; }
+  #valley[data-view=caption] #errand:has(#counter-open) #day-text { margin: 0; }
+  #valley[data-view=caption] #errand:has(#counter-open) #day-actions {
+    grid-row: 2; grid-column: 1 / -1; justify-content: center; max-width: none; flex-wrap: nowrap;
+  }
+  #valley[data-view=caption] #errand:has(#counter-open) button { padding-inline: 8px; }
+}

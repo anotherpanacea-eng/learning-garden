@@ -144,28 +144,28 @@
   #mill-example button { width: 100%; }
 }
 
-/* A bridge fits above the mill caption in short landscape, including
+/* Keep the bridge and square visible in short landscape, including
    the full overhang. Keep both rows of touch controls 44px tall. */
 @media (min-width: 480px) and (max-height: 380px) {
-  #valley[open][data-view=caption]:has(#mill-open:not([hidden])) {
+  #valley[open][data-view=caption]:has(:is(#mill-open, #counter-open):not([hidden])) {
     row-gap: 2px; margin-bottom: 5px; padding: 3px 8px;
   }
-  #valley[data-view=caption]:has(#mill-open:not([hidden])) #errand {
+  #valley[data-view=caption]:has(:is(#mill-open, #counter-open):not([hidden])) #errand {
     gap: 6px; padding: 2px 5px;
   }
-  #valley[data-view=caption]:has(#mill-open:not([hidden])) #craft.invitation { width: 56px; }
-  #valley[data-view=caption]:has(#mill-open:not([hidden])) #craft.workbench { width: 88px; }
-  #valley[data-view=caption]:has(#mill-open:not([hidden])) #day-text { line-height: 1.15; font-size: .88rem; }
-  #valley[data-view=caption]:has(#mill-open:not([hidden])) #day-actions { font-size: .86rem; }
-  #valley[data-view=caption]:has(#mill-open:not([hidden])) #day-actions button { padding: 2px 6px; }
+  #valley[data-view=caption]:has(:is(#mill-open, #counter-open):not([hidden])) #craft.invitation { width: 56px; }
+  #valley[data-view=caption]:has(:is(#mill-open, #counter-open):not([hidden])) #craft.workbench { width: 88px; }
+  #valley[data-view=caption]:has(:is(#mill-open, #counter-open):not([hidden])) #day-text { line-height: 1.15; font-size: .88rem; }
+  #valley[data-view=caption]:has(:is(#mill-open, #counter-open):not([hidden])) #day-actions { font-size: .86rem; }
+  #valley[data-view=caption]:has(:is(#mill-open, #counter-open):not([hidden])) #day-actions button { padding: 2px 6px; }
 }
 @media (min-width: 480px) and (max-width: 535px) and (max-height: 380px) {
-  #valley[open][data-view=caption]:has(#local-stop #mill-open:not([hidden])) {
+  #valley[open][data-view=caption]:has(#local-stop :is(#mill-open, #counter-open):not([hidden])) {
     grid-template-columns: auto 1fr 80px;
   }
-  #valley[data-view=caption] #local-stop:has(#mill-open:not([hidden])) #visit-room {
+  #valley[data-view=caption] #local-stop:has(:is(#mill-open, #counter-open):not([hidden])) #visit-room {
     padding: 0; line-height: 1;
   }
-  #valley[data-view=caption] #local-stop #mill-open { padding-block: 1px; line-height: 1.1; }
-  #valley[data-view=caption]:has(#mill-open:not([hidden])) #day-actions button { padding-inline: 4px; }
+  #valley[data-view=caption] #local-stop :is(#mill-open, #counter-open) { padding-block: 1px; line-height: 1.1; }
+  #valley[data-view=caption]:has(:is(#mill-open, #counter-open):not([hidden])) #day-actions button { padding-inline: 4px; }
 }

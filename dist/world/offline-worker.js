@@ -1,6 +1,6 @@
 /* Generated for dist/world by scripts/build-world-offline.mjs. */
 const generation = {
-  "fingerprint": "933cf5972cd1e04de04a43c8df069e21fa4673122ce14eceea297df1d3d6cf21",
+  "fingerprint": "f1a684944e77340c4e787e2bb3fe2d279d1b343a52589ec922ee921390fa91f3",
   "assets": [
     [
       "art/willowbank.json",
@@ -40,11 +40,11 @@ const generation = {
     ],
     [
       "counter.css",
-      "072ac87c223660cd1883b00ce6cb5b601a3ba93178b60641be006572ad6bd9ce"
+      "c207f665a43e6fd90daeabe5485644e4ecf5948c79eeb0ffcfabbb69f2021d5a"
     ],
     [
       "counter.mjs",
-      "0e2618e1b08cfe059755086ff474952d01277d29f624c3934ccdb05f52f77faa"
+      "1994fb04ad6017368d55ce7393e0f74b22068404343b77881369f7904292dd44"
     ],
     [
       "craft-picture.mjs",
@@ -72,7 +72,7 @@ const generation = {
     ],
     [
       "index.html",
-      "144e2bad9139be3a3053ae8666203e808f2416629a57c0f983182a6b0da3c67c"
+      "6085bf615196e26fed6c0ef5ceacd715ecbbb8e6b4060bd6cb21e7b383d238bf"
     ],
     [
       "landscape.mjs",
@@ -100,7 +100,7 @@ const generation = {
     ],
     [
       "mill.css",
-      "c44c066585d39d353de2cf694bee390be54a60b79ffa7cafa1951dcaf8374386"
+      "404c62c14fa3d67dbda58d6591920ccf9bec664269ef12fa439c4168afe84e35"
     ],
     [
       "mill.mjs",
@@ -112,7 +112,7 @@ const generation = {
     ],
     [
       "paint.mjs",
-      "d1e13e210becfac4ad21b328f9ddc632765fe14c0558e2696ef867964eb4617a"
+      "e380132d4a5527a45024b9205e01758629c0aa3208469ee352828d1dc774bcc4"
     ],
     [
       "pot-picture.mjs",
@@ -120,11 +120,15 @@ const generation = {
     ],
     [
       "ribbon-core.mjs",
-      "dd09c84f06354d2562288fc55b49777e5ddf16fad0446f611ac7954491ff6c63"
+      "161c5736828dd98272136b02b2261b2342d18e24a67b60eb6c767d05cc75c661"
     ],
     [
       "ribbon-scene.mjs",
       "7da940ab90d8249ca8d15b12f7b52baa3fdc7727d3d9ae6fed84854c9fa88a8f"
+    ],
+    [
+      "square.mjs",
+      "3f05fc0a532096a50c9365ac0d85f9eff2fabc7b493769cb0dfcba22deb37f0f"
     ],
     [
       "supper-core.mjs",
@@ -140,7 +144,7 @@ const generation = {
     ],
     [
       "valley.mjs",
-      "6842d717a2d289689b57b6a099aae131cc237316c085bd4cb95455d686f5cc2d"
+      "f30b14656aba473745d6f991552246266bfa3b32d3f0ab0029eca1fe36ac6755"
     ],
     [
       "vendor/phaser.esm.min.js",
@@ -156,7 +160,7 @@ const generation = {
     ],
     [
       "walk.mjs",
-      "4e23a253855ab1674b850925f10998a5029e397563a4efa2700afb3b61324ced"
+      "057b2d40c4142c2c544c6fb5d1f3d8897aa98d779dfd5986f4327a916799df35"
     ]
   ]
 };

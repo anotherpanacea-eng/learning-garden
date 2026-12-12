@@ -142,15 +142,31 @@ class FarmScene extends Phaser.Scene {
     });
   }
 
+  // Reserve room below the landmark for anything left by the player.
+  // The caption can change height after a delivery without a screen rotation.
+  frameVisit(place, panel) {
+    this.visit = place && {place, panel};
+    this.fitCamera();
+  }
+
   fitCamera() {
     const ratio = density();
     const {width, height} = this.scale.gameSize;
     const camera = this.cameras.main;
     const w = width / ratio, h = height / ratio;
-    camera.setZoom(ratio * closeness(w, h));
+    const zoom = closeness(w, h);
+    camera.setZoom(ratio * zoom);
     // A little extra room on the left keeps the pot beside the stick.
     const short = w > h && h <= 480;
-    camera.setFollowOffset(short ? Math.min(36, Math.max(0, (608 - w) / 3)) : 0, short ? 10 : 0);
+    let x = short ? Math.min(36, Math.max(0, (608 - w) / 3)) : 0;
+    let y = short ? 10 : 0;
+    if (this.visit?.panel.open) {
+      const {place, panel} = this.visit;
+      const bottom = panel.getBoundingClientRect().top - gameHost.getBoundingClientRect().top;
+      x = Math.max(x, 145 - w / (2 * zoom) + this.hero.x - place.x);
+      y = Math.min(y, (bottom - h / 2) / zoom + this.hero.y - place.y - 65);
+    }
+    camera.setFollowOffset(x, y);
   }
 
   drawPointer(point, time) {
