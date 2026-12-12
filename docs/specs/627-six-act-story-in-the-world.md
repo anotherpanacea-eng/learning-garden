@@ -93,9 +93,13 @@ Sizes are PR-sized slices to stage the act natively in the world. They are estim
 | Seasons, festivals, Storm Day | Spec 120 §6; unbuilt in both the old app and the world | 3 to 4 |
 | Film playback in the world | Act endings carry films. Each film's own production is outside the slice count | 1 |
 
-## 5. Open owner decision: which save owns the story
+## 5. Owner decision: which save owns the story
 
-The world keeps farms in IndexedDB (`lg-world-farms`, store `farms`; the `lg-world-prototype-v1` key is legacy input only), and spec 621 says "no matching farms to explorers". All story progress lives in the old explorer save (`number-garden-v1`). The world cannot see where an explorer is in the story, and the old act screens cannot see the world. Every slice in §3 depends on settling this.
+**Decided 2026-12-12 by the owner: option A, the world farm owns the story.** The Library keeps its own independent story on the explorer save.
+
+**What already exists.** Checked on `main` (`6f6e0b5`) and the LG-91 stack (`36e7306`): every world farm is already one record in IndexedDB (`lg-world-farms` / `farms`, `farm-store.mjs`), with readable progress, a copy and preview path, and a one-way read of the legacy `lg-world-prototype-v1` key. So the farm is already the owner of all world progress. **No story state is stored on farms yet,** and nothing reads the explorer saves. The story-layer slice adds story fields to the farm record through the existing `readableFarm` and copy paths, and the one-time copy below. No conflict with the LG-91 stack was found: none of its encounters writes story, acts or pages.
+
+The world keeps farms in IndexedDB (`lg-world-farms`, store `farms`; the `lg-world-prototype-v1` key is legacy input only), and spec 621 says "no matching farms to explorers". All story progress lives in the old explorer save (`number-garden-v1`). The world cannot see where an explorer is in the story, and the old act screens cannot see the world. Every slice in §3 depended on settling this.
 
 | Option | What happens | Cost |
 | --- | --- | --- |
@@ -115,7 +119,7 @@ The world keeps farms in IndexedDB (`lg-world-farms`, store `farms`; the `lg-wor
 
 **Acceptance for the slice that builds the copy:** two explorers and two farms on one device. Change the active explorer before copying. Copy the non-active explorer's story into one empty farm. Verify that only the selected story landed in only the selected farm, that the other farm and both explorer saves are byte-for-byte unchanged, that the destination farm's ordinary progress is unchanged, that a farm with a started story is not offered the copy, and that the copied story survives an offline reload. Also: a source story with an extra unknown field under `acts` arrives without it; and another tab beginning that farm's story after the preview makes the copy write nothing. Spec 249's no-copy route stays available throughout.
 
-**Recommendation: A.** The world is now Home and works offline. Story progress is not learning evidence (spec 120 §11), so a one-time copy carries no assessment risk. The old act cores (`act-two-core.mjs` to `act-six-core.mjs`) are already engine-free, so their rules can be reused against the farm's record rather than rewritten. Whichever option is chosen, the decision is recorded here before the first story-layer slice is specced.
+**Why A** (recommended by Claude and by Codex's review before the owner chose it). The world is now Home and works offline. Story progress is not learning evidence (spec 120 §11), so a one-time copy carries no assessment risk. The old act cores (`act-two-core.mjs` to `act-six-core.mjs`) are already engine-free, so their rules can be reused against the farm's record rather than rewritten.
 
 ## 6. What the LG-91 choices make easier or harder
 
@@ -140,7 +144,7 @@ The world keeps farms in IndexedDB (`lg-world-farms`, store `farms`; the `lg-wor
 
 ## 7. Suggested order
 
-1. **Owner decides §5.** If it is A, the copy rules above become part of the story-layer slice's spec.
+1. **Done: the owner chose A (§5).** The copy rules above become part of the story-layer slice's spec.
 2. **Land Act VI in the old app** by reviving PRs 526 to 528, so the whole story exists somewhere playable. About 3 hours.
 3. **First milestone: the story save on one farm.** Save (2 slices) and story layer (2): prove the parcel, a sleep, a reopen and the Keeper's Pages on one farm, offline. About half a day.
 4. **Second milestone: Act I.** Contribution rule (1), dialogue and cutscene format (2, once spec 620 is decided), Act I (4) and arrivals (1). About a day.
@@ -163,6 +167,6 @@ Spec 120 §11 applies unchanged: no locks, no re-breaking the town, no score for
 
 ## 10. Done when
 
-- The owner has read the per-act sizes and the order, and chosen an option in §5, recorded in this spec.
+- The owner has read the per-act sizes and the order. The §5 choice (A) is recorded.
 - Independent review finds the per-act inventory accurate against `main` and the LG-91 stack.
 - No runtime, save or deployment file changes in this PR.
