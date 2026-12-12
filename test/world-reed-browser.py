@@ -303,7 +303,7 @@ def deliver(page, mailed):
 
 
 def morning(page, mailed, delivered):
-    for action in ('Open valley map', 'Go to Lake ferry', 'Raise the pennant', 'Go to Farm', 'Sleep until morning'):
+    for action in ('Open valley map', 'Go to Lake ferry', 'Raise the pennant', 'Watch the boat', 'Sleep until morning'):
         tap(page, action)
     both = saved(page)
     assert len(both) == 2 and mailed[0] in both

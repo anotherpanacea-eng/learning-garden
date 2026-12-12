@@ -249,7 +249,7 @@ def postcard(page, origin):
 
 def morning(page, original, rescued):
     page.context.set_offline(True)
-    for label in ('Open valley map', 'Go to Lake ferry', 'Raise the pennant', 'Go to Farm', 'Sleep until morning'):
+    for label in ('Open valley map', 'Go to Lake ferry', 'Raise the pennant', 'Watch the boat', 'Sleep until morning'):
         tap(page, label)
     both = saved(page)
     assert len(both) == 2 and original in both
