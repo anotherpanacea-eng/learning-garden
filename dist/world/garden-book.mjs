@@ -109,7 +109,7 @@ export function attachGarden(scene, round, farms, refresh, audio) {
       cell.classList.toggle('busiest', busy);
       cell.setAttribute('aria-label', when(d, hour) + '. ' + description(item) + (busy ? '. Busiest' : ''));
     }));
-    const peak = schedule[plan] + ' · Most at once, ' + birds(best.count) + ' on ' + when(best.day, best.time) + '.';
+    const peak = schedule[plan] + ' · Most at once, ' + birds(best.count) + '. First seen ' + when(best.day, best.time) + '.';
     const old = previous && busiest(week, previous);
     el('best').textContent = peak + (old ? ' Before, ' + schedule[previous].toLowerCase() + ' gave ' + old.count + ' at most.' : '');
     el('zero').textContent = title + ' · Monday morning. Dot looked and saw 0 sparrows.';
