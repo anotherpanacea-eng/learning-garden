@@ -10,7 +10,7 @@ valley = runpy.run_path(str(Path(__file__).with_name('world-valley-browser.py'))
 farm = valley['farm']
 walking = farm['walking']
 tap = farm['tap']
-drag = farm['cauldron']['ingredient_drag']
+drag = farm['cauldron']['drag_to_pot']
 GATE = 'Bramble’s gate'
 TUNE = {'part': ['gold', 'blue', 'red'], 'repeats': 2}
 
