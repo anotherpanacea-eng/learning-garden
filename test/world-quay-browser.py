@@ -33,6 +33,7 @@ def first_round(page):
     expect(page.locator('#quay-windows button')).to_have_count(6)
     tap(page, 'Below the moon')  # Both coordinates wrong. The house comes first.
     result(page, 'pigeon')
+    expect(page.locator('#quay-feedback')).to_contain_text('Start at the flower')
     page.get_by_role('button', name='Below the flower', exact=True).press('Enter')
     result(page, 'washing')
     card = page.locator('#quay-card')
@@ -50,6 +51,9 @@ def first_round(page):
     # Request four starts at the flower and moves right. Its practice card ends above the flower.
     for _ in range(3):
         tap(page, 'Next')
+    tap(page, 'Above the loaf')
+    result(page, 'pigeon')
+    expect(page.locator('#quay-feedback')).to_contain_text('Start at the flower')
     tap(page, 'My card')
     tap(page, 'Make flowers')
     placed = saved(page)
@@ -68,7 +72,7 @@ def first_round(page):
     tap(page, 'Requests')
     expect(page.locator('#quay-title')).to_have_text('One right of the flower, then up')
     assert saved(page) == free
-    print('Two misses, a cancelled drag and practice left the farm alone. Repeating a free card kept its revision.')
+    print('Misses, a cancelled drag and practice left the farm alone. Repeating a free card kept its revision.')
 
 
 def rescue(page, origin):

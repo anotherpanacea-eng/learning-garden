@@ -95,6 +95,21 @@ export function createQuayScene(canvas, handle) {
       paintGift(c, last.gift, houseX(last.sign) + 93, windowY(last.level) + 35, 87);
     }
     if (example && !reply) route(c, example, ease(time));
+    // A pigeon sends the reader back to the first symbol on the card.
+    // With a sideways arrow this can be a different house from the goal.
+    if (reply?.result === 'pigeon' && !pulling) {
+      c.save();
+      c.beginPath();
+      c.arc(houseX(state.fromSign), 320, 79 + 6 * sin(PI * ring), 0, 2 * PI);
+      c.lineWidth = 15;
+      c.strokeStyle = '#6b3027';
+      c.stroke();
+      c.lineWidth = 9;
+      c.setLineDash([13, 14]);
+      c.strokeStyle = '#fff297';
+      c.stroke();
+      c.restore();
+    }
     if (reply && ring > 0) {
       paintVisitor(c, target, end, reply.result, ring);
       if (reply.result === 'gift') {

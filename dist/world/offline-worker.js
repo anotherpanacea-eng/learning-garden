@@ -1,6 +1,6 @@
 /* Generated for dist/world by scripts/build-world-offline.mjs. */
 const generation = {
-  "fingerprint": "490e7e6b9668d7f274db0f829685913ad4aef4021fbc723f78915cabad9f535c",
+  "fingerprint": "5688a6db0f302b71053f89e5484c64b01ae1bffd4628d537e94842907e133a9a",
   "assets": [
     [
       "art/willowbank.json",
@@ -24,7 +24,7 @@ const generation = {
     ],
     [
       "content/bell-boat.json",
-      "5a7edaa999586251869df74cb84da28f0afe0308b8905f4b6457a3d2eeec9537"
+      "6a856d86f4f644b08ba858010e0e20f9b5738e8b98a6a05b9f2e651e2d0d0d55"
     ],
     [
       "content/mill.json",
@@ -136,7 +136,7 @@ const generation = {
     ],
     [
       "quay-scene.mjs",
-      "afa5aec2847bb350d669303f8bd1a00c7076a5913310574ec4dda1f4ee47f55c"
+      "3f5156b8218d76c0fdc51edc8d1d79af0742db7db21b35c74d4f0969b545bc4b"
     ],
     [
       "quay.css",
@@ -144,7 +144,7 @@ const generation = {
     ],
     [
       "quay.mjs",
-      "1ce092040e8cf1c38bbfc9fa7c4fc1aab25dc0ed4feb3e34dbdbbe59fc85689c"
+      "bcf812d0a292e74ed93fcdae29b2b3c1607d1ba6c7e516be11cce144d552eeca"
     ],
     [
       "reed-core.mjs",

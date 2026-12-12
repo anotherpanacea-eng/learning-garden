@@ -72,7 +72,8 @@ export function attachQuay(round, farms, refresh, audio) {
       reply.textContent = capital(pack.gifts[gift]) + ' on the sill.';
     } else if (arrival) {
       const line = pack.lines[arrival.result === 'gift' ? gift : arrival.result];
-      reply.textContent = windowName(arrival) + '. ' + line;
+      reply.textContent = windowName(arrival) + '. ' + (arrival.result === 'pigeon' ?
+        line.replace('{sign}', card.from) : line);
     } else if (guiding) {
       const dest = address(card);
       reply.textContent = 'From the ' + card.from + ' to the ' + dest.sign + '. ' + windowName(dest) + '.';
@@ -96,7 +97,7 @@ export function attachQuay(round, farms, refresh, audio) {
     next.hidden = !!overlay || !!own;
     kept.hidden = !round.quay || overlay === 'help';
     kept.textContent = replay ? 'Back' : 'Last picture';
-    stage.show({gift, reply: arrival, example: overlay === 'help' ? card : null,
+    stage.show({gift, fromSign: card?.from, reply: arrival, example: overlay === 'help' ? card : null,
       last: overlay ? null : round.quay}, animate);
   }
 
