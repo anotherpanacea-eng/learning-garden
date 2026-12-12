@@ -1,0 +1,28 @@
+import assert from 'node:assert/strict';
+import {SITES} from '../dist/world/core.mjs';
+import {requestWords, localVoice} from '../dist/world/narration.mjs';
+import {runtimePaths} from '../scripts/build-world-offline.mjs';
+
+// Transcribed from the selected recordings. A recipe edit must not leave
+// a child hearing a different number or amount from the pictured request.
+const recorded = {
+  barn: 'The dragons knocked our barn down! I need two moon petals, one acorn, and half a jug of water.',
+  shopA: 'My shop is rubble! Can magic mend it? I need three moon petals, one mushroom, and half a jug of water.',
+  cottage: 'My little house! Where will I sleep? I need two mushrooms, two acorns, and two thirds of a jug of water.',
+  shopB: 'A dragon sat on my shop. Help! I need two shells, two moon petals, one mushroom, and three quarters of a jug of water.',
+  boat: 'My boat is in bits! The island is waiting. I need three shells, two acorns, and one third of a jug of water.',
+};
+for (const site of SITES) assert.equal(requestWords(site), recorded[site.id], site.id);
+for (const name of [...Object.keys(recorded), 'half', 'level']) {
+  assert.ok(runtimePaths.includes('voices/' + name + '.mp3'), name);
+}
+
+const voices = [{localService: false, name: 'Online Natural', lang: 'en-US'},
+  {localService: true, name: 'Premium', lang: 'es'}];
+globalThis.window = {speechSynthesis: {getVoices: () => voices}};
+assert.equal(localVoice(), undefined);
+voices.push({localService: true, name: 'Standard', lang: 'en-US', default: true});
+assert.equal(localVoice(), voices[2]);
+voices.push({localService: true, name: 'Enhanced', lang: 'en-GB'});
+assert.equal(localVoice(), voices[3]);
+console.log('Recorded quantities agree with all five orders. Seven offline paths and local English fallback passed.');
