@@ -826,7 +826,7 @@ export function attachCauldron(scene) {
     paintMix('stir', result);
     announceStir(text, result.ok && school ? school.spark[0] : picture);
     playSound(result.ok ? 520 + 30 * Math.max(0, SCHOOLS.indexOf(school)) : 230);
-    if (result.ok) byId('close-cauldron').focus();
+    if (result.ok) byId('carry-potion').focus();
   });
   for (const school of SCHOOLS) {
     byId('school-options').append(choice(`${school.icon} ${school.name}`, `Choose ${school.name} magic`, () => {
@@ -836,7 +836,7 @@ export function attachCauldron(scene) {
       paintMix('school');
       describe(message, `${school.name} magic.`, school.spark[0]);
       playSound(490 + SCHOOLS.indexOf(school) * 31);
-      byId('close-cauldron').focus();
+      byId(round.potion ? 'carry-potion' : 'close-cauldron').focus();
     }));
   }
   byId('help-neighbour').addEventListener('click', () => { stopHearing(); request.close(); });

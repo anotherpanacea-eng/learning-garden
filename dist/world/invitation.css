@@ -1,5 +1,6 @@
 /* Keep the action under a thumb. Echo the thing the player approached. */
 #farm-action .stamp {
+  pointer-events: none;
   display: block; margin: -4px auto 1px; height: 29px; max-width: 42px;
   filter: drop-shadow(0 2px 1px #845b3a52);
 }
@@ -93,8 +94,8 @@
     grid-template-rows: auto auto 1fr; gap: 3px 8px;
     width: calc(100% - 12px); padding: 7px; max-height: calc(100svh - 12px);
   }
-  #cauldron-panel h1 { font-size: 1rem; }
-  #cauldron-panel .dialog-heading { gap: 2px; margin-bottom: 0; }
+  #cauldron-panel:has(#carry-potion:not([hidden])) h1 { font-size: 1rem; }
+  #cauldron-panel:has(#carry-potion:not([hidden])) .dialog-heading { gap: 2px; margin-bottom: 0; }
   #cauldron-panel:has(#carry-potion:not([hidden])) #pot-picture { height: 127px; }
   #mix-done { grid-column: 2; grid-row: 1; }
   #carry-potion { width: auto; }

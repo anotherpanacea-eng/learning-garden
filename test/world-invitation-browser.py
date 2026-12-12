@@ -65,7 +65,8 @@ def play(page, context, origin):
     assert ready['progress']['potion'] is True
     assert not ready['progress'].get('school')
     assert 'barn' not in ready['progress']['places']
-    tap(page, 'Carry the potion')
+    expect(page.locator('#carry-potion')).to_be_focused()
+    page.keyboard.press('Enter')
     expect(page.locator('#cauldron-panel')).to_be_hidden()
     expect(page.locator('#potion-bag')).to_be_visible()
     assert saved(page)[0] == ready, 'carrying neither delivers nor chooses a school'
