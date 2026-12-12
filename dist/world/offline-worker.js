@@ -1,14 +1,14 @@
 /* Generated for dist/world by scripts/build-world-offline.mjs. */
 const generation = {
-  "fingerprint": "1dd2b0ddf4b71980d9f2a7959c55707ca5bfe29f70d7a413c6f69d47ced30593",
+  "fingerprint": "992b5dc8112d62aab270fd4dae7b32c2e31783f51abc907f15d023c815c93fef",
   "assets": [
     [
       "cauldron-core.mjs",
-      "3b47f65d167b787d0b9f06b6f5e01a924f9d68e02d2872ddd51641da6b262d75"
+      "33b4b4976fe5e22fec7196a5ab430e8b702aeb3f52fd1ae6b19038614fd57738"
     ],
     [
       "cauldron.mjs",
-      "afc92209c1f736fb7724c083fb9fbf99672d48006196b2e1463184715285db0a"
+      "1e6febdf404043f78866809a45bcd5747a6b826ef861724a43b7827f0008d292"
     ],
     [
       "content/valley.json",
@@ -16,15 +16,15 @@ const generation = {
     ],
     [
       "core.mjs",
-      "d71e284ee5a9a549414cc1689e53179651faf2742354baeeedf728362ba10bbf"
+      "364e0efa20fddd1ad98f8dee976199fa88f305336693f4a79772043be2557d6e"
     ],
     [
       "farm-data.mjs",
-      "99185dc3a0b9661e4d796ba8b7edbc956cd26ce1e63d930be7b9935c40d0b97b"
+      "b5858a42f1bd21b0c5c382c8d31fd40078ae89e4db8b7134b00a639d3fdb2b76"
     ],
     [
       "farm-panel.mjs",
-      "0a7cf6f2a15ac19276a29a8c9feba2ca3b47f68a9681cd848c7fe50cee7bb1d7"
+      "c01e9080e2cb460f49f7171527203f91d06a6923fc42252574ca9b0a7c68d4e4"
     ],
     [
       "farm-store.mjs",
@@ -56,7 +56,7 @@ const generation = {
     ],
     [
       "valley.mjs",
-      "c38ce604a9c3996b2b784c5ce402b67c636972a7c02033914a98ca2192222cfc"
+      "2207794e28fce6007f4cdad9bce1b05c12d2ffea1721f42aada1e59fc3facd59"
     ],
     [
       "vendor/phaser.esm.min.js",

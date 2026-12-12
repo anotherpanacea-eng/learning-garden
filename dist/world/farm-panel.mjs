@@ -40,9 +40,9 @@ function earlierTown() {
 function progressPreview(progress) {
   const places = Object.values(progress.places ?? {}).filter(place => place?.state === 'mended').length;
   const plants = Object.values(progress.bag ?? {}).reduce((total, count) => total + count, 0);
-  if (progress.day) return `${places} repaired · Willowbank day in progress`;
-  if (!places && !plants && !progress.potion && !progress.school && !progress.broom && !progress.egg) return 'No progress in this town.';
-  return `${places} repaired ${places === 1 ? 'place' : 'places'} · ${plants} ${plants === 1 ? 'ingredient' : 'ingredients'}${progress.potion ? ' · a potion' : ''}`;
+  const day = progress.day?.phase === 'paper' ? ' · Morning in Willowbank' : progress.day ? ' · Willowbank day in progress' : '';
+  if (!day && !places && !plants && !progress.potion && !progress.school && !progress.broom && !progress.egg) return 'No progress in this town.';
+  return `${places} repaired ${places === 1 ? 'place' : 'places'} · ${plants} ${plants === 1 ? 'ingredient' : 'ingredients'}${progress.potion ? ' · a potion' : ''}${day}`;
 }
 
 export function attachFarmPanel(round, refreshRound, resetWalk) {

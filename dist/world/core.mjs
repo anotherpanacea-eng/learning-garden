@@ -1,8 +1,16 @@
-// Walkable world prototype: pure rules, no DOM. Throwaway play-first prototype.
-// The map, the recipes, the brew check and path finding live here so that
-// test/world-checks.mjs can check them without a browser.
-
-import valley from './content/valley.json' with {type: 'json'};
+// Load one portable data source for the installed world and the Node replay.
+// Static JSON import attributes would exclude older Safari versions at parse time.
+const source = new URL('./content/valley.json', import.meta.url);
+async function readContent(url) {
+  if (url.protocol === 'file:' && typeof window === 'undefined') {
+    const {readFile} = await import('node:fs/promises');
+    return JSON.parse(await readFile(url, 'utf8'));
+  }
+  const response = await fetch(url);
+  if (!response.ok) throw new Error('The valley could not be loaded.');
+  return response.json();
+}
+export const valley = await readContent(source);
 
 export const TILE = 48;
 export const W = 36;

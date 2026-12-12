@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import content from '../dist/world/content/valley.json' with {type: 'json'};
+import {valley as content} from '../dist/world/core.mjs';
 import {farmFromTiled, routeTo} from '../dist/world/walk-core.mjs';
 import {CauldronRound} from '../dist/world/cauldron-core.mjs';
 import {applyRound, emptyProgress, loadRound, makeCopy, previewCopy, readableFarm} from '../dist/world/farm-data.mjs';

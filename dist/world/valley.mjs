@@ -1,4 +1,4 @@
-import content from './content/valley.json' with {type: 'json'};
+import {valley as content} from './core.mjs';
 import {advanceDay} from './valley-core.mjs';
 
 const byId = id => document.getElementById(id);

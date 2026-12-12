@@ -1,6 +1,4 @@
-import {BUSINESSES, COLOURS, INGREDIENTS, SCHOOLS, SITES, brew as prototypeBrew} from './core.mjs';
-
-import valley from './content/valley.json' with {type: 'json'};
+import {BUSINESSES, COLOURS, INGREDIENTS, SCHOOLS, SITES, valley, brew as prototypeBrew} from './core.mjs';
 
 export const ingredients = Object.freeze(Object.keys(INGREDIENTS));
 export const recipes = Object.freeze(Object.fromEntries(SITES.map(({id, recipe}) => [id, recipe])));

@@ -1,6 +1,5 @@
 import {BUSINESSES, COLOURS, INGREDIENTS, SCHOOLS, SITES, readSave} from './core.mjs';
 import {nextRequest} from './cauldron-core.mjs';
-
 import {readDay} from './valley-core.mjs';
 
 export const farmVersion = 1;
@@ -39,7 +38,7 @@ export function applyRound(previous, round) {
   for (const id of bagIds) {
     if (id in round.bag || id in round.pot) bag[id] = (round.bag[id] ?? 0) + (round.pot[id] ?? 0);
   }
-  return {...previous, day: round.day, bag, picked: [...round.picked], potion: round.potion, places: {...previous.places, ...round.places},
+  return {...previous, ...(round.day && {day: round.day}), bag, picked: [...round.picked], potion: round.potion, places: {...previous.places, ...round.places},
     job: round.job, school: round.school ?? previous.school ?? null, broom: round.broom, egg: round.egg};
 }
 
