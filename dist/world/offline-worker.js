@@ -1,6 +1,6 @@
 /* Generated for dist/world by scripts/build-world-offline.mjs. */
 const generation = {
-  "fingerprint": "8110eb22c6b492b2ff72ffe0f6b4490d5a2cde7bb7782ea05bac52470dd339b3",
+  "fingerprint": "f093ef023dbd0f41757b519310dfcf9f6bf445941495417e2414fa2e4f107cad",
   "assets": [
     [
       "art/willowbank.json",
@@ -16,7 +16,7 @@ const generation = {
     ],
     [
       "cauldron.mjs",
-      "723b9b9f15baf3dd4d519b1b32cde0b9eb9fe7a3d54e261b3ac0bd43733c5515"
+      "dbb427282ba26c6a8ac595be439f5f52c6d7ff3b30abd8272f94ea60815cc06e"
     ],
     [
       "content/mill.json",
@@ -44,11 +44,11 @@ const generation = {
     ],
     [
       "counter.css",
-      "072ac87c223660cd1883b00ce6cb5b601a3ba93178b60641be006572ad6bd9ce"
+      "c207f665a43e6fd90daeabe5485644e4ecf5948c79eeb0ffcfabbb69f2021d5a"
     ],
     [
       "counter.mjs",
-      "0e2618e1b08cfe059755086ff474952d01277d29f624c3934ccdb05f52f77faa"
+      "1994fb04ad6017368d55ce7393e0f74b22068404343b77881369f7904292dd44"
     ],
     [
       "craft-picture.mjs",
@@ -76,11 +76,11 @@ const generation = {
     ],
     [
       "index.html",
-      "fe40ba33a065a97a1e1cc253fe153dcdb576eb2083c2db6fcd22240a0bd18b65"
+      "ce001cc5d7b53b2a92da9c3393986d0f29b7e1e01c4f4a6f54b477451cb6e601"
     ],
     [
       "landscape.mjs",
-      "95b446d3bd982c3c8cf400f3d00d3874c8e8a5e8483d71a3aa37e5bcd1c299b9"
+      "54e21f60b28484d301745ea8b7749e292b88f301ab37ddf6f9ac49ac74f6dd5d"
     ],
     [
       "library-door.mjs",
@@ -104,11 +104,11 @@ const generation = {
     ],
     [
       "mill-scene.mjs",
-      "f7ed66650b31d77aa73790bcdd0bd4c9a7e34d73754ab31b393e2b6e540f7318"
+      "d34e31f88efb3e09076376cd31870133ed0c473788dea3dace79d8c5ecc4f7db"
     ],
     [
       "mill.css",
-      "46b83b6ee64e004ff399ff870418d44e06cf624bcee24a6b69d3bbe91ca7c754"
+      "404c62c14fa3d67dbda58d6591920ccf9bec664269ef12fa439c4168afe84e35"
     ],
     [
       "mill.mjs",
@@ -120,7 +120,7 @@ const generation = {
     ],
     [
       "paint.mjs",
-      "4799de110388becd62499b2e376395a4b08611bf7cd9fe77d54de4905ce61d3e"
+      "33b216094f18a4b166d6a14ad339c41c726369f0d47d19583c64ce2b0d3d0d35"
     ],
     [
       "post-scene.mjs",
@@ -144,11 +144,15 @@ const generation = {
     ],
     [
       "ribbon-core.mjs",
-      "dd09c84f06354d2562288fc55b49777e5ddf16fad0446f611ac7954491ff6c63"
+      "161c5736828dd98272136b02b2261b2342d18e24a67b60eb6c767d05cc75c661"
     ],
     [
       "ribbon-scene.mjs",
       "7da940ab90d8249ca8d15b12f7b52baa3fdc7727d3d9ae6fed84854c9fa88a8f"
+    ],
+    [
+      "square.mjs",
+      "3f05fc0a532096a50c9365ac0d85f9eff2fabc7b493769cb0dfcba22deb37f0f"
     ],
     [
       "supper-core.mjs",
@@ -164,7 +168,7 @@ const generation = {
     ],
     [
       "valley.mjs",
-      "48904a8c5688148a501e2f989cdbce44a4102f5605946e4c16616df46719c32e"
+      "0acdcee175a56d331e0cc39b63d6e36bc6b4cd4f6df252734d728652c889c664"
     ],
     [
       "vendor/phaser.esm.min.js",
@@ -176,11 +180,11 @@ const generation = {
     ],
     [
       "walk.css",
-      "05040e819de75baab7cac2cc71c7c8a8e662dc671ad4651109c1e5e543108760"
+      "1427e768a18e7a15d1805a61e37c15e2c4adee68992e86ccd79a38643e8b62b6"
     ],
     [
       "walk.mjs",
-      "d847df1b954e57ac2a5497e43689b7f653dca2b9edd2e3e8a2c1f382bf0a324d"
+      "057b2d40c4142c2c544c6fb5d1f3d8897aa98d779dfd5986f4327a916799df35"
     ]
   ]
 };

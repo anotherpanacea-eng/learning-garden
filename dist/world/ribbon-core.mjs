@@ -1,3 +1,4 @@
+export const pitches = {red: 392, blue: 523.25, gold: 659.25};
 export const colours = ['red', 'blue', 'gold'];
 
 export function repeatPart({part, repeats}) {

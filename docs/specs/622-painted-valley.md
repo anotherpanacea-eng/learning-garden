@@ -45,3 +45,22 @@ Keep [612](612-world-first-cauldron-round.md)’s request, bag, removable conten
 ### Checks on this pass
 
 All art is local and original. A missing illustration cannot block a control. Keep the pictures separate from game state. Still mode responds to the live preference. Closing, page exit and switching farms end any effect. No sound when muted. Keep controls at least 44 CSS pixels in both orientations. Check the smallest phone layout, tablet and keyboard, with no horizontal overflow or hidden required action. Preserve the guide, the separate copy and recovery path, and the portable rules. Exercise a drop into the picture, a cancel, refund and retry, different jug and school, all craft colour choices, a detour with a delivery, visible finished colours at dusk, and the next morning offline. This pass adds no new learning capability. The same curriculum crosswalk and study above apply.
+
+## Clear paths on a small screen
+
+Walking the painted preview on a short phone exposed two intercepted taps. At 568 × 320 the map takes the last moonpetal and the thumbstick takes the pot. A walk to the northern boundary can hide the traveller's whole face. And a visitor following the mushroom errand can arrive in North woods without seeing a tree.
+
+### Walking and finding the way
+
+- Keep the opening guide, save status, arrow and action handoff of [the first walk](611-engine-world-foundation.md) and 621. Use the shorter opening already tested in the later preview, “Broken barn? Go talk to the neighbour.” Keep the dragons in the request. Count the whole opening including the guide in the separate recorder. A first visit goes straight to play. Keep the twelve-word limit. Use actual input and keep testing the stick’s range, release and fine movement away from a neighbour’s hit area.
+- Fit the guide, buttons, bag and stick around a clear path in short landscape. Keep the guide readable, buttons at least 44 CSS pixels each, the full stick excursion and a clear view of the traveller’s face at rest. Keep the separate cues for a delivery and a repair and leave room for the later nearby-place button. Check the broom, Help, save status and sound with these controls present. Keep the action and stick in stable positions during play.
+- Retain the same Tiled map, world coordinates, movement, arrival and pickup rules. A small camera adjustment is fine. Where 611 clamps the camera to the playable map, allow it to see a narrow, painted margin of scenery beyond the boundary so that a walker at the northern edge stays in view. Keep the camera bounded, tied to walking and still when stopped. No new walkable or flyable space. An out-of-bounds walking tap remains blocked. The original ground and controls must still work if decorative art is unavailable.
+- Keep a directional arrow in sight during the approach, clear of the guide and controls, pointing to the right actor or ingredient. Let the action take over in reach. Keep point translation correct after resize and preserve the keyboard, cancellation, touch capture and Help behavior. With a flat screen some faraway targets may still take a walk before a direct tap, as in portrait.
+
+### A glade under the leaves
+
+Use the existing obstacle footprints and atlas to give North woods a canopy. Frame a sunlit trail with broken leaf shade and ferns. Show trees from the phone arrival. Keep mushrooms distinct and reachable, with readable edges to the blocked ground. Let the barn roof soften when the traveller crosses it, then restore its paint, damage or pennant intact. Give Pip a small greeting if it reads naturally. Use only local, original artwork and simple presentation effects. Keep foliage and ground static, with no new loading step or per-frame terrain work. Respect live reduced motion. No changes to the travel map, saves, story, curriculum or actor identities. The 622 study and crosswalk above still apply.
+
+### Play checks
+
+From a fresh farm at 568 × 320, tap Pip and the centres of the first flower, acorn and last flower. Check that the middle and foot of the pot are on open canvas at the last pickup. Open it, finish and reopen a saved repair. Sample the same approaches at 640 × 360 and 667 × 375 and check a narrow portrait, tablet and rotation. Look at the actual scene at the woods, on the northern edge, over the barn and with a delivery in hand. Exercise a blocked tap, a missing illustration and still mode. Recheck the opening recording, relevant browser journeys, source checks and offline generation. Recheck the later place button and its portraits on integration.

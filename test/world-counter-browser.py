@@ -233,6 +233,36 @@ def recover_tune(page, placed):
     return restored
 
 
+def play_outside(page, label, lowest, pitches):
+    # At 568 × 320 the old caption covered the whole table. Wait for the
+    # resized camera and test that the decoration fits above the real panel.
+    expect(page.locator('#counter-open')).to_be_focused()
+    page.wait_for_function("""y => {
+      const {camera} = window.__worldWalk();
+      const screen = document.querySelector('#game canvas').getBoundingClientRect();
+      return camera.height === 320 && screen.y + (y - camera.y) * screen.height / camera.height <
+        document.querySelector('#valley').getBoundingClientRect().top;
+    }""", arg=lowest)
+    # Record the notes scheduled through Web Audio, including repeated pitches.
+    page.evaluate("""() => {
+      window.notes = [];
+      const set = AudioParam.prototype.setValueAtTime;
+      window.releaseAudio = () => { AudioParam.prototype.setValueAtTime = set; };
+      AudioParam.prototype.setValueAtTime = function(value, ...args) {
+        if (value > 20) window.notes.push(value);
+        return set.call(this, value, ...args);
+      };
+    }""")
+    try:
+        play = page.get_by_role('button', name=label, exact=True)
+        play.press('Enter')
+        expect(page.locator('#craft .counting')).to_be_visible()
+        expect(page.locator('#craft .counting')).to_have_count(0)
+        assert page.evaluate('window.notes') == pitches
+    finally:
+        page.evaluate('window.releaseAudio()')
+
+
 def morning(page, placed, restored):
     page.context.set_offline(True)
     farm['reload_farm'](page, 'Bee')
@@ -246,6 +276,8 @@ def morning(page, placed, restored):
     farm['reload_farm'](page, 'Bee')
     tap(page, 'Open valley map')
     tap(page, 'Travel to Willowbank')
+    page.set_viewport_size({'width': 568, 'height': 320})
+    play_outside(page, 'Count 3 plates of 2 puffs, 6 in all', 504 + 56, [392, 493.88] * 3)
     tap(page, 'Serve Ember')
     check_row(page, 0, 0)
     tap(page, 'Last table, 3 plates of 2')
@@ -253,6 +285,8 @@ def morning(page, placed, restored):
     tap(page, 'Back to Willowbank')
     tap(page, 'Map')
     tap(page, 'Travel to ' + GATE)
+    play_outside(page, 'Play gold, blue, red 2 times', 456 + 44, [659.25, 523.25, 392] * 2)
+    page.set_viewport_size({'width': 1024, 'height': 768})
     tap(page, 'Tie ribbons')
     submit(page, 'Play', 'tangle', 'Bar 5.')
     tap(page, 'Replay saved ribbons')
@@ -278,6 +312,8 @@ def temporary_visits(page):
         farm['explore'](page)
         for action in ('Open valley map', 'Travel to ' + place, *actions, 'Back to ' + place):
             tap(page, action)
+        expect(page.locator('#craft button')).to_be_visible()
+        expect(page.locator('#counter-open')).to_be_focused()
         page.locator('#visit-room').tap()
         page.locator('#library-grown-up summary').tap()
         expect(page.locator('#library-backup-note')).to_be_visible()

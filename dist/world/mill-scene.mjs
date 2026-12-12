@@ -330,17 +330,37 @@ export function createMillScene(canvas) {
     }
   }
 
-  function bridge(length, span, hint) {
+  function bridge(length, span, hint, lit) {
     for (let i = 0; i < length; i++) {
       at(zero + i * space, road, 1, () => {
-        path('M0 0H110V43H0Z', wash(0, 43, '#ffe99c', '#e99c48', '#c47436'), ink, 4);
+        const extra = i >= span;
+        const timber = extra ? wash(0, 43, '#fff3b0', '#ffda69', '#de9833')
+          : wash(0, 43, '#ffe99c', '#e99c48', '#c47436');
+        path('M0 0H110V43H0Z', timber, ink, 4);
         line('M4 4H106', '#fff3b5', 5);
-        line('M4 37Q24 33 58 36T106 34M3 12Q42 17 68 12T106 14M27 26Q47 22 79 26', '#ab5f314e', 3);
-        oval(48 + i % 2 * 15, 19, 10, 3, '#b162384f');
+        line('M4 37Q24 33 58 36T106 34M3 12Q42 17 68 12T106 14', '#ab5f314e', 3);
+        if (extra) line('M36 12L55 21L74 12M36 23L55 32L74 23', '#9e5228', 4);
+        else {
+          line('M27 26Q47 22 79 26', '#ab5f314e', 3);
+          oval(48 + i % 2 * 15, 19, 10, 3, '#b162384f');
+        }
+        if (i === lit) {
+          path('M5 5H105V38H5Z', '#fff8c745', '#fffdd4', 6);
+          line('M9 41H101', '#fffdae', 4);
+        }
         for (const x of [13, 97]) {
           oval(x, 22, 5.5, 5.5, '#683e33');
           oval(x, 21, 3, 3, '#ffdd77');
         }
+      });
+    }
+    if (length >= span) {
+      // Keep the far bank aligned with the ruler through a long overhang.
+      at(zero + span * space, road, 1, () => {
+        line('M0 0V44', ink, 6);
+        line('M0 0V44', '#ffef94', 3);
+        oval(0, 39, 6, 6, gold, ink);
+        oval(-1, 37, 2, 2, '#fffac5');
       });
     }
     if (hint) {
@@ -587,7 +607,11 @@ export function createMillScene(canvas) {
     const t = Math.max(0, (now - started) / 1000);
     c.drawImage(background, 0, 0, 1000, 560);
     paddles(now);
-    bridge(length, span, hint);
+    // During a push the leading wheel can sit on the very last edge.
+    // Once it rolls off the plank there is no wood under it to light up.
+    const front = parked + from + axle;
+    const lit = !result && front <= end ? Math.min(length - 1, Math.floor((front - zero) / space)) : -1;
+    bridge(length, span, hint, lit);
 
     // Roll only the distance still to go. A short roll continues just
     // past the supported position before pivoting around the rear wheel.

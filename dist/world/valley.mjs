@@ -1,12 +1,12 @@
 import {valley as content} from './core.mjs';
 import {advanceDay} from './valley-core.mjs';
-import {envelope, hatInMarsh, hasArt, showPicture, sprite, stamp} from './paint.mjs';
+import {envelope, hatInMarsh, hasArt, millCat, showPicture, sprite, stamp} from './paint.mjs';
 import {giveToDot} from './reed-core.mjs';
 import {attachReed} from './reed.mjs';
 import {paintCraft} from './craft-picture.mjs';
 import {attachMill} from './mill.mjs';
 import {attachCounter} from './counter.mjs';
-import {repeatPart} from './ribbon-core.mjs';
+import {attachSquare} from './square.mjs';
 import {playEvening} from './evening.mjs';
 
 const byId = id => document.getElementById(id);
@@ -49,54 +49,42 @@ function pennant(g, colour, x, y, width) {
   g.lineStyle(2, 0xffd869).lineBetween(x + 1, y + h - 1, x + width - 1, y + h / 2);
 }
 
-// A meal beside Pip and the actual phrase at the gate stay on the ground
-// when the player walks away. Neither one changes the navigation mesh.
-function setTable(g, {guests, bites}, x, y) {
-  const w = guests * 24 + 10;
-  g.fillStyle(0x453123, .23).fillEllipse(x, y + 19, w + 6, 15);
-  for (const side of [-1, 1]) {
-    const left = x + side * (w / 2 - 8) - 3;
-    g.fillStyle(0x653821).fillRoundedRect(left, y, 6, 19, 2);
-    g.fillStyle(0xc38542).fillRect(left + 1, y + 2, 3, 14);
-  }
-  g.fillStyle(0x623825).fillRoundedRect(x - w / 2, y - 9, w, 20, 5);
-  g.fillStyle(0xbd4936).fillRoundedRect(x - w / 2 + 1, y - 8, w - 2, 17, 5);
-  g.fillStyle(0xffeed0).fillRoundedRect(x - w / 2 + 1, y - 8, w - 2, 13, 5);
-  for (let k = 3; k < w - 2; k += 6) {
-    g.fillStyle(0xffe5aa).fillCircle(x - w / 2 + k, y + 7, 1);
-  }
-  for (let i = 0; i < guests; i++) {
-    const cx = x + (i - (guests - 1) / 2) * 24;
-    g.fillStyle(0x245156).fillEllipse(cx, y - 1, 22, 12);
-    g.fillStyle(0x99e0d6).fillEllipse(cx, y - 1, 20, 9);
-    for (let n = 0; n < bites; n++) {
-      const width = n >= 3 ? bites - 3 : Math.min(3, bites);
-      const bx = cx + (n % 3 - (width - 1) / 2) * 6, by = y - (n < 3 ? 3 : 8);
-      g.fillStyle(0x7c3d22).fillCircle(bx, by, 3.6);
-      g.fillStyle(0xf7ad43).fillCircle(bx, by, 2.7);
-      g.fillStyle(0xfff9df).fillEllipse(bx, by - 1, 5, 3.5);
+// The little ford always spans 44 world units. A span of two gives two
+// broad timbers, a span of four gives four narrow ones on the same banks.
+function paintBridge(g, bridge) {
+  g.clear();
+  if (!bridge) return;
+  const {span, length} = bridge;
+  const unit = 44 / span, width = length * unit;
+  const bark = 0x5e3423, brass = 0xffe28a;
+  g.fillStyle(0x3d2b1b, .25).fillRoundedRect(1, -6, width + 1, 22, 3);
+  g.fillStyle(bark).fillRoundedRect(0, -11, width, 23, 2);
+  for (let i = 0; i < length; i++) {
+    const x = i * unit, extra = i >= span;
+    g.fillStyle(extra ? 0xf6c35c : 0xc0793a).fillRoundedRect(x + .6, -10, unit - 1.2, 19, 1);
+    g.fillStyle(extra ? 0xffda7b : 0xe69c50).fillRect(x + 1, -9, unit - 2, 15);
+    g.lineStyle(1.3, 0xffecaa).lineBetween(x + 1, -9, x + unit - 1, -9);
+    // Repeated chevrons echo the saw marks on the extra wood at the bench.
+    const mid = x + unit / 2;
+    if (extra) {
+      for (const y of [-2, 1]) {
+        g.lineStyle(1.3, 0xa45a29).lineBetween(mid - 3, y - 1, mid, y + 1).lineBetween(mid, y + 1, mid + 3, y - 1);
+      }
+    } else {
+      g.lineStyle(.8, 0xab5d32).lineBetween(x + 2, 2, x + unit - 3, 1)
+        .strokeEllipse(mid, -1, Math.min(7, unit - 4), 2);
+    }
+    for (const y of [-6, 6]) {
+      g.fillStyle(bark).fillCircle(mid, y, 1.6).fillStyle(brass).fillCircle(mid - .3, y - .35, .8);
     }
   }
-}
-
-function tieGate(g, line, x, y) {
-  const width = (line.length - 1) * 12 + 22;
-  for (const side of [-1, 1]) {
-    const post = x + width / 2 * side;
-    g.fillStyle(0x673b26).fillRoundedRect(post - 3, y - 5, 6, 24, 2);
-    g.fillStyle(0xf8bd4e).fillCircle(post, y - 5, 3);
+  // Paired bank pegs bracket the gap, even on a long runway.
+  for (const x of [0, 44]) {
+    for (const y of [-9, 10]) {
+      g.fillStyle(bark).fillRoundedRect(x - 2.5, y - 3, 5, 5, 1);
+      g.fillStyle(brass).fillEllipse(x, y - 2, 4, 2.5);
+    }
   }
-  g.fillStyle(0x633825).fillRect(x - width / 2, y - 2, width, 4);
-  g.fillStyle(0xe4ac57).fillRect(x - width / 2, y - 1, width, 1);
-  line.forEach((colour, i) => {
-    const cx = x + (i - (line.length - 1) / 2) * 12;
-    g.fillStyle(0x64372a).fillRoundedRect(cx - 5, y - 4, 10, 18, 2);
-    g.fillStyle({red: 0xd44143, blue: 0x286bbb, gold: 0xffbc35}[colour]).fillRoundedRect(cx - 4, y - 3, 8, 16, 2);
-    g.fillStyle(0xfff5da);
-    if (colour === 'red') g.fillCircle(cx, y + 3, 1.5).fillCircle(cx, y + 9, 1.5);
-    if (colour === 'blue') g.fillRect(cx - 4, y + 3, 8, 2).fillRect(cx - 4, y + 8, 8, 2);
-    if (colour === 'gold') g.fillRect(cx - 1, y + 2, 2, 8).fillRect(cx - 3, y + 5, 6, 2);
-  });
 }
 
 export function attachValley(scene, round, farms, library, audio) {
@@ -104,9 +92,9 @@ export function attachValley(scene, round, farms, library, audio) {
   const mill = attachMill(round, farms, refresh, audio);
   const counter = attachCounter(round, farms, refresh, audio);
   const toCounter = byId('counter-open');
-  const decorations = scene.add.graphics().setDepth(-.22);
   const toMill = byId('mill-open'), near = byId('nearby-place');
-  const crossing = scene.add.graphics().setDepth(-.65).setPosition(973, 628).setRotation(.35);
+  const crossing = scene.add.graphics().setDepth(-.65).setPosition(973, 668);
+  const cat = millCat(scene, 922, 616);
   const map = byId('valley-map'), panel = byId('valley');
   const actions = byId('day-actions'), craft = byId('craft'), visit = byId('visit-room');
   const unfold = byId('unfold'), evening = byId('evening');
@@ -116,6 +104,7 @@ export function attachValley(scene, round, farms, library, audio) {
   scene.hero.add(carried);
   const cafe = places.get('cafe'), ferry = places.get('ferry');
   const marsh = places.get('marsh');
+  const decorations = scene.add.graphics().setDepth(-.22);
   const reed = attachReed(round, farms, () => { refresh(); mailStrip(); }, audio, () => travel(ferry));
   const toReed = byId('reed-open'), give = byId('give-mail');
   byId('mail-strip').prepend(stamp(scene, 'dot', '🐞'));
@@ -125,7 +114,9 @@ export function attachValley(scene, round, farms, library, audio) {
 
   const gate = places.get('ribbon');
   landmark(scene, 'bramble', gate.x - 51, gate.y + 10, 40, '🧙').setDepth(-.3);
-  landmark(scene, 'magpie', gate.x - 85, gate.y + 9, 25, '🐦').setDepth(-.3);
+  const bird = landmark(scene, 'magpie', gate.x - 85, gate.y + 9, 25, '🐦').setDepth(-.3);
+  const square = attachSquare(scene, cafe, gate, bird, audio);
+  new ResizeObserver(() => { if (scene.visit) scene.fitCamera(); }).observe(panel);
 
   const destination = document.createElement('span');
   destination.id = 'delivery-destination';
@@ -136,6 +127,8 @@ export function attachValley(scene, round, farms, library, audio) {
   workbench.height = 480;
   let stopCraft, stopEvening;
   function stopScene() {
+    square.stop();
+    if (scene.visit) scene.frameVisit(null);
     stopCraft?.();
     stopCraft = undefined;
     workbench.remove();
@@ -149,27 +142,18 @@ export function attachValley(scene, round, farms, library, audio) {
     if (stop && invitations[stop.id]) {
       const line = localStory(stop, round.day ?? {phase: 'paper'});
       byId('stop-story').textContent = line;
-      if (craft.classList.contains('invitation')) byId('day-text').textContent = line;
+      if (craft.classList.contains('invitation')) {
+        byId('day-text').textContent = line;
+        invite(stop);
+      }
     }
     painting.clear();
     decorations.clear();
     if (round.marsh) hatInMarsh(decorations, round.marsh, marsh.x - 27, marsh.y + 21);
     if (round.mail?.delivered) envelope(decorations, ferry.x + 48, ferry.y - 11, round.mail.delivered);
-    if (round.supper) setTable(decorations, round.supper, cafe.x - 22, cafe.y + 33);
-    if (round.ribbons) tieGate(decorations, repeatPart(round.ribbons), gate.x - 58, gate.y + 23);
-    crossing.clear();
-    if (round.bridge) {
-      // The map's ford is fixed in world units. Divide that same bank-to-bank
-      // distance by the saved span. Any extra board rests on the far bank.
-      const unit = 44 / round.bridge.span;
-      for (let i = 0; i < round.bridge.length; i++) {
-        const x = unit * i;
-        crossing.fillStyle(0x573822).fillRoundedRect(x, -10, unit, 24, 2);
-        crossing.fillStyle(i >= round.bridge.span ? 0xf2bd62 : 0xc68649).fillRoundedRect(x + .6, -10, unit - 1.2, 21, 2);
-        crossing.lineStyle(1, 0xffdb90).lineBetween(x + 2, -7, x + 2, 8);
-        for (const y of [-6, 7]) crossing.fillStyle(0x70432c).fillCircle(x + unit / 2, y, 1.5);
-      }
-    }
+    square.place(round);
+    paintBridge(crossing, round.bridge);
+    cat.setVisible(Boolean(round.bridge));
     carried.clear();
     byId('mail-bag').hidden = !round.mail?.carried;
     if (round.mail?.carried) envelope(carried, -20, -14, round.mail.carried);
@@ -252,10 +236,13 @@ export function attachValley(scene, round, farms, library, audio) {
       return round.bridge ? 'The cat is back with another load!' : 'Can you get the miller’s cart across?';
     }
     if (stop.id === 'cafe') {
-      return round.supper ? 'Ember kept your table. Who’s hungry now?' : 'Help Ember share the cloud puffs.';
+      if (!round.supper) return 'Help Ember share the cloud puffs.';
+      const {guests, bites} = round.supper;
+      const sum = guests > 1 ? Array(guests).fill(bites).join('\u202f+\u202f') + '\u202f=\u202f' : '';
+      return 'Count with Ember! ' + sum + (guests * bites);
     }
     if (stop.id === 'ribbon') {
-      return round.ribbons ? 'The magpie remembers your tune!' : 'Can you fix the magpie’s tune?';
+      return round.ribbons ? 'Play your tune!' : 'Can you fix the magpie’s tune?';
     }
     if (stop.id === 'marsh') {
       return round.marsh ? 'The frog kept your last pair of marks!' : stop.story;
@@ -273,6 +260,39 @@ export function attachValley(scene, round, farms, library, audio) {
     marsh: [toReed, 'frog-visit'],
     vadoalto: [toReed, 'nuria-visit'],
   };
+  function invite(stop) {
+    const guest = byId(invitations[stop.id][1]).firstElementChild.cloneNode(true);
+    const meal = stop === cafe && round.supper, row = stop === gate && round.ribbons;
+    if (!meal && !row) {
+      craft.replaceChildren(guest);
+      return;
+    }
+    if (meal) {
+      // The invitation shows a single helping, as it does at the counter.
+      const helping = guest.querySelector('.helping');
+      const puff = helping.firstElementChild;
+      const scale = Math.min(1, 2 / meal.bites);
+      helping.replaceChildren();
+      for (let i = 0; i < meal.bites; i++) {
+        const piece = puff.cloneNode(true);
+        const x = 130 + (i - (meal.bites - 1) / 2) * 66 * scale;
+        piece.setAttribute('transform', 'translate(' + x + ' 143) scale(' + scale + ')');
+        helping.append(piece);
+      }
+    }
+    const play = document.createElement('button');
+    play.type = 'button';
+    play.className = 'play-portrait';
+    const label = meal
+      ? 'Count ' + meal.guests + (meal.guests === 1 ? ' plate' : ' plates') + ' of ' + meal.bites +
+        (meal.bites === 1 ? ' puff, ' : ' puffs, ') + (meal.guests * meal.bites) + ' in all'
+      : 'Play ' + row.part.join(', ') + (row.repeats === 1 ? ' once' : ' ' + row.repeats + ' times');
+    play.setAttribute('aria-label', label);
+    play.append(guest);
+    play.addEventListener('click', () => square.play(stop.id, play));
+    craft.removeAttribute('aria-hidden');
+    craft.replaceChildren(play);
+  }
   function draw(view, reaction = '') {
     byId('header-buttons').querySelector('details').open = false;
     stopScene();
@@ -293,6 +313,7 @@ export function attachValley(scene, round, farms, library, audio) {
     if (watching) stopEvening = playEvening(evening, day);
     byId('where').textContent = folded ? '' : day.phase === 'dusk' ? 'Evening in Willowbank' : next.name;
     byId('day-text').textContent = reaction || (visiting ? localStory(current, day) : instruction);
+    craft.setAttribute('aria-hidden', 'true');
     craft.className = day.phase;
     craft.style.setProperty('--paper', content.colours[day.colour] ?? '#ffe1aa');
     craft.replaceChildren();
@@ -307,7 +328,7 @@ export function attachValley(scene, round, farms, library, audio) {
       stopCraft = showPicture(scene, workbench, paintCraft, {phase: illustrated, color: content.colours[colour] ?? null}, 850);
     } else if (invitation) {
       craft.className = 'invitation';
-      craft.append(byId(invitation[1]).firstElementChild.cloneNode(true));
+      invite(current);
     } else if (reaction || visiting) {
       const key = reaction ? {cafe: 'fox', ferry: 'dot', farm: 'farmhouse'}[current.id] : pins[current.id][0];
       craft.append(stamp(scene, key, current.icon));
@@ -370,6 +391,7 @@ export function attachValley(scene, round, farms, library, audio) {
     toCounter.textContent = current?.id === 'cafe' ? 'Serve Ember' : 'Tie ribbons';
     visit.hidden = !current;
     if (current) visit.textContent = 'Visit ' + current.room + ' online';
+    if (folded && (current === cafe || current === gate)) scene.frameVisit(current, panel);
     panel.scrollTop = 0;
     if (panel.open) actions.firstElementChild.focus({preventScroll: true});
   }
@@ -435,6 +457,7 @@ export function attachValley(scene, round, farms, library, audio) {
     if (id === 'marsh' || id === 'vadoalto') void reed.open(id);
   });
   toCounter.addEventListener('click', () => {
+    square.stop();
     const id = here()?.id;
     if (id === 'cafe' || id === 'ribbon') void counter.open(id);
   });

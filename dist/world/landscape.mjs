@@ -2,7 +2,7 @@
 // where feet can go. The paint is baked once, including the varied brushwork.
 import {rng} from './core.mjs';
 
-const tau = Math.PI * 2;
+const tau = Math.PI * 2, north = -224;
 const flowers = 3, sand = 4, waterTile = 5, tree = 7, soil = 8, lightGrass = 9;
 const petalColours = ['#ef8586', '#f5b5a4', '#f1c84a', '#fff8d9', '#fffdf1', '#c192b2'];
 
@@ -17,7 +17,7 @@ const lanes = [
   [28, 'M332 360 Q361 364 366 403'],
   [22, 'M1085 350 C1230 285 1345 417 1454 358 S1547 334 1588 356 Q1689 388 1700 312 T1752 216'],
   [22, 'M1500 341 C1490 425 1510 528 1631 559 S1810 565 1881 539'],
-  [24, 'M890 597 C953 583 991 665 1059 653 S1154 651 1198 732 S1243 844 1277 916'],
+  [24, 'M890 597 C950 597 928 668 973 668 H1193 C1247 668 1217 842 1277 916'],
   [20, 'M97 410 C37 460 89 508 63 550 S106 621 114 670 Q76 818 168 840 T408 888'],
   [19, 'M886 730 Q864 786 792 792'],
   [21, 'M1772 644 C1708 668 1718 774 1753 823 S1874 868 1877 927'],
@@ -143,6 +143,113 @@ function meadow(c, x, y, gid, rand) {
     if (i < 2) blades(c, a, b, 3 + rand() * 6, rand() < .85 ? '#576f42ab' : '#fff1a780', rand);
   }
   if (gid === flowers || rand() < .095) blossoms(c, x + rand() * 23 - 11, y + rand() * 22 - 11, rand);
+}
+
+// A frond curls out of the leaf mould. A pale ridge runs along each pair
+// of leaflets, leaving the shadow between neighbouring fans unbroken.
+function fern(c, x, y, size, r) {
+  dab(c, '#234c3d68', x + size * .22, y, size, size * .26);
+  c.save();
+  c.translate(x, y);
+  c.scale(size / 20, size / 20);
+  for (const side of [-1, 1, -.5, .5, 0]) {
+    const spread = side * (14 + 6 * r()), h = 21 + 7 * r() - Math.abs(side) * 13;
+    const frond = new Path2D();
+    frond.moveTo(0, 0);
+    frond.quadraticCurveTo(spread * .44, -h - 4, spread, -h);
+    stroke(c, frond, '#345837', 1.8);
+    for (let i = 1; i <= 5; i++) {
+      const t = i / 6, a = spread * t, b = -h * t * (2 - t) - 8 * t * (1 - t);
+      const tilt = Math.atan2(spread, 2 * h * (1 - t) + 8 * (1 - 2 * t));
+      for (const d of [-1, 1]) {
+        const angle = tilt + d * .88;
+        const u = a + 2 * Math.sin(angle), v = b - 2 * Math.cos(angle);
+        dab(c, '#34613c', u, v, 1.9, 5 - .5 * i, angle);
+        dab(c, d < 0 ? '#94bc50' : '#689c48', u - .4, v - .9, 1.35, 4.4 - .5 * i, angle);
+      }
+    }
+    dab(c, '#c5d968', spread, -h - .7, 1.5, 3.5, side * 1.56);
+  }
+  c.restore();
+}
+
+// At the camera's northern limit the woods disappear into blue-green
+// mist. The far bank is just paint, with no extra tiles or live sprites.
+function treeline(c, width, frame, visible) {
+  const r = rng(416);
+  const shade = c.createLinearGradient(0, north, 0, 65);
+  for (const [s, colour] of [[0, '#78a18d'], [.4, '#375f54'], [.72, '#1e453e'], [1, '#335b4200']]) {
+    shade.addColorStop(s, colour);
+  }
+  c.fillStyle = shade;
+  c.fillRect(0, north, width + 2, 65 - north);
+  if (frame) {
+    const {source, cutX, cutY, cutWidth: w, cutHeight: h} = frame;
+    for (const [y, span, haze] of [[-161, 90, '#638f81b0'], [-117, 112, '#315f52ad'], [-58, 130, '#234b45a1'], [-4, 122, '#1a42383a']]) {
+      for (let x = -45; x < width + 85; x += span * (.38 + r() * .28)) {
+        const wide = span * (.83 + r() * .44), tall = wide * (.75 + r() * .28);
+        const root = y - r() * 31, flip = r() < .5;
+        if (!visible(x - wide * .5, 0) && !visible(x + wide * .5, 0)) continue;
+        dab(c, '#102e3082', x + 6, root - 3, wide * .33, 10);
+        c.save();
+        c.translate(x, root);
+        if (flip) c.scale(-1, 1);
+        c.drawImage(source.image, cutX, cutY, w, h, -wide * .5, -tall, wide, tall);
+        c.restore();
+      }
+      c.fillStyle = haze;
+      c.fillRect(0, north, width + 2, -north);
+    }
+  }
+  for (let x = -14; x < width + 32; x += 18 + r() * 20) {
+    const y = 1 - 11 * r(), seed = rng(x * 137);
+    if (!visible(x, 0)) continue;
+    const rise = 6 + 14 * seed() + 9 * Math.sin(x * .025);
+    swatch(c, x, y - 6, 30, 10, '#29523eae', seed);
+    for (let i = 0; i < 8 + rise * .53; i++) {
+      const a = x + 45 * seed() - 22, angle = seed() * 2 - 1;
+      const b = y - seed() * rise * (1 - Math.abs(a - x) / 30);
+      dab(c, '#25553b', a, b + 1, 4, 7, angle);
+      dab(c, i % 4 ? '#598b47' : '#96af48', a - 1, b - 1, 3, 6, angle);
+      dab(c, '#c2d56185', a - 2, b - 4, 1.2, 2.5, angle);
+    }
+    if (seed() < .46) fern(c, x, y + 7, 13 + 14 * seed(), seed);
+  }
+}
+
+function glade(c) {
+  const r = rng(973);
+  // The eastern spur catches a shaft of morning light. Keep the clearing
+  // open even after the mushrooms have been carried home.
+  wash(c, 1840, 111, 358, '#154f48b5');
+  wash(c, 1568, 149, 217, '#205945ab');
+  for (const [x, y, radius] of [[1607, 210, 79], [1718, 227, 133], [1823, 211, 122], [1697, 313, 95]]) {
+    wash(c, x, y, radius, '#fff190a5');
+  }
+  for (const [x, y] of [[1509, 98], [1587, 133], [1622, 71], [1703, 118], [1778, 71],
+    [1869, 102], [1953, 174], [2026, 134], [2080, 241], [1942, 293], [1883, 265],
+    [1785, 298], [1656, 231], [1585, 281], [1519, 230], [2027, 335], [1870, 31], [1972, 62], [2092, 46]]) {
+    swatch(c, x, y, 66, 32, '#184e4440', r);
+    for (let i = 0; i < 34; i++) {
+      const a = x + r() * 136 - 66, b = y + r() * 62 - 32 - (a - x) * .22;
+      const tint = i % 4 ? '#15493b3b' : '#f8eb8a65';
+      dab(c, tint, a, b, 4 + r() * 12, 2 + r() * 4, -.37);
+      dab(c, tint, a + 9, b + 4, 2 + r() * 4, 1.5, -.4);
+      if (i % 4 === 0) blades(c, a, b, 4 + r() * 7, '#41643bc4', r);
+      if (i % 9 === 0) {
+        const angle = r() * 2 - 1;
+        dab(c, '#844d3299', a, b + 1.3, 5, 2.1, angle);
+        dab(c, i % 2 ? '#da9640' : '#e1be56', a, b, 4.5, 1.8, angle);
+      }
+    }
+  }
+  for (const [x, y, size] of [[1547, 101, 21], [1600, 114, 14], [1637, 119, 23],
+    [1717, 151, 16], [1789, 115, 18], [1824, 127, 11], [1860, 160, 20], [1932, 202, 24],
+    [1992, 140, 21], [2088, 90, 17], [2016, 277, 15], [1901, 252, 23], [1881, 262, 11],
+    [1833, 299, 19], [1624, 291, 16], [1640, 285, 11], [1501, 232, 14], [1551, 220, 20],
+    [1821, 61, 12], [1969, 79, 17], [1990, 82, 11], [2085, 39, 16]]) {
+    fern(c, x, y, size, r);
+  }
 }
 
 function kitchenGarden(c, x, y, rand) {
@@ -435,7 +542,7 @@ function millRace(c) {
     dab(c, '#fffadc91', x + 5, y + 4, 4, .8);
   }
   const r = rng(517);
-  for (const [x,y] of [[1020,607],[977,672],[795,767],[764,822],[855,814],[1047,720],[947,791]]) {
+  for (const [x,y] of [[1020,607],[964,644],[795,767],[764,822],[855,814],[1047,720],[947,791]]) {
     reeds(c, x, y, r);
   }
   pads(c, 824, 803, r);
@@ -482,12 +589,47 @@ function watersidePaths(c) {
   c.restore();
 }
 
+// A few rows of the miller's wheat follow the high bank. Leave the path
+// itself open for the longest boards, right through to the bend.
+function wheat(c) {
+  const r = rng(704);
+  for (const [x, y, width] of [[1084, 594, 65], [1079, 607, 96], [1072, 620, 112], [1087, 633, 76],
+    [1152, 633, 42], [1103, 643, 25], [1144, 715, 39], [1149, 725, 50], [1173, 735, 26]]) {
+    swatch(c, x + width / 2, y, width * .58, 8, '#65481e55', r);
+    for (let i = 0; i < width; i += 3 + r() * 2) {
+      const u = x + i, v = y + Math.sin(i * .12) * 3 + 3 * r();
+      const h = 11 + r() * 10;
+      blades(c, u, v, h * .6, '#94713d', r);
+      c.save();
+      c.translate(u, v);
+      c.rotate(.22 + .21 * Math.sin(u / 17) + r() * .22);
+      dab(c, '#806333', 0, -h / 2, 1, h * .59);
+      dab(c, '#ffe47a', -.25, -h / 2, .45, h * .6);
+      dab(c, '#966135', 0, -h, 2.8, 5.8);
+      for (let j = 0; j < 4; j++) {
+        const d = j % 2 ? 1 : -1;
+        dab(c, d < 0 ? '#fff09a' : '#ffb944', d * 1.15, -h + 3 - j * 2, 1.2, 2.6, d * .47);
+      }
+      c.restore();
+    }
+  }
+  for (const [x,y] of [[1073,627], [1101,644], [1198,635], [1144,725]]) blossoms(c, x, y, r);
+}
+
 function ford(c) {
+  // The new lane crosses the brook head-on. Run water beneath the stones
+  // instead of covering the stream with the full width of the painted road.
+  c.save();
+  c.beginPath();
+  c.rect(969, 641, 65, 54);
+  c.clip();
+  millRace(c);
+  c.restore();
   for (let i = 0; i < 5; i++) {
-    const x = 974 + 11 * i, y = 628 + i * 4 + Math.sin(i * 2.4) * 4;
-    dab(c, '#674f39', x, y + 2, 6, 8, -.32);
-    dab(c, '#c8b792', x, y, 5.5, 7, -.32);
-    dab(c, '#fff3c3', x - 1, y - 3, 3.5, 2, -.32);
+    const x = 978 + 8.5 * i, y = 668 + Math.sin(i * 2.4) * 2, tilt = Math.cos(i) * .32;
+    dab(c, '#564432', x, y + 2, 5.2, 7, tilt);
+    dab(c, '#cec39c', x, y, 5, 6.5, tilt);
+    dab(c, '#fff3ce', x - 1, y - 3, 3, 2, tilt);
   }
 }
 
@@ -511,6 +653,7 @@ function paint(c, eachTile, map, features, visible) {
   eachTile((x, y, gid, r) => {
     if (gid !== waterTile) meadow(c, x, y, gid, r);
   });
+  if (visible(1752, 216)) glade(c);
   stroke(c, shore, '#a69754', 116);
   stroke(c, shore, '#e4bb77', 107);
   stroke(c, shore, '#f7d894', 94);
@@ -529,6 +672,7 @@ function paint(c, eachTile, map, features, visible) {
   millRace(c);
   roads(c, tracks, visible);
   ford(c);
+  wheat(c);
   watersidePaths(c);
   square(c);
   beds(c, eachTile);
@@ -568,19 +712,22 @@ export function paintLandscape(scene, farmData) {
   }
   grain.putImageData(tooth, 0, 0);
   const features = {width: w, height: h, ...coastline(farmData, ground), tracks: cartTracks()};
-  // Four textures for the 44 × 29 valley, at most 1587 × 1083 apiece.
+  const atlas = scene.textures.exists('willowbank') && scene.textures.get('willowbank');
+  const crown = atlas && atlas.has('tree') && atlas.get('tree');
+  // Four textures for the 44 × 29 valley, at most 1587 × 1419 apiece.
   const columns = 22, rows = 15, scale = 1.5;
   const chunkW = columns * size, chunkH = rows * size;
   for (let y = 0; y < h; y += chunkH) {
+    const top = y === 0 ? north : y;
     for (let x = 0; x < w; x += chunkW) {
       const key = 'valley-' + x + '-' + y;
       if (!scene.textures.exists(key)) {
         const canvas = document.createElement('canvas');
         // Two pixels of shared scenery prevent filtering seams under camera zoom.
         canvas.width = (Math.min(w - x, chunkW) + 2) * scale;
-        canvas.height = (Math.min(h - y, chunkH) + 2) * scale;
+        canvas.height = (Math.min(h - y, chunkH) + y - top + 2) * scale;
         const c = canvas.getContext('2d', {alpha: false});
-        c.setTransform(scale, 0, 0, scale, -x * scale, -y * scale);
+        c.setTransform(scale, 0, 0, scale, -x * scale, -top * scale);
         // Seed each tile separately so an overhanging stroke is identical in
         // both chunks and no chunk needs to draw the rest of the world.
         function eachTile(draw) {
@@ -593,12 +740,13 @@ export function paintLandscape(scene, farmData) {
         }
         const visible = (a, b) => a >= x - 70 && b >= y - 70 && a < x + chunkW + 70 && b < y + chunkH + 70;
         paint(c, eachTile, map, features, visible);
+        if (y === 0) treeline(c, w, crown, visible);
         c.fillStyle = c.createPattern(paper, 'repeat');
-        c.fillRect(x, y, chunkW + 2, chunkH + 2);
+        c.fillRect(x, top, chunkW + 2, chunkH + y - top + 2);
         // Static image textures avoid keeping a second mutable RGBA copy.
         scene.textures.addImage(key, canvas);
       }
-      scene.add.image(x, y, key).setOrigin(0).setScale(1 / scale).setDepth(-3);
+      scene.add.image(x, top, key).setOrigin(0).setScale(1 / scale).setDepth(-3);
     }
   }
   return sunOnWater(scene, ground, map);
