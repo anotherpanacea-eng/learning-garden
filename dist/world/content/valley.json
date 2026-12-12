@@ -150,8 +150,8 @@
     }
   ],
   "placing": {
-    "hang": "Lift the lantern onto the hook.",
-    "fly": "Pull the rope down to raise the flag."
+    "hang": "Tap the lantern or lift it to the hook.",
+    "fly": "Tap the rope or tug it down."
   },
   "steps": {
     "paper": [
@@ -160,7 +160,7 @@
     ],
     "candle": [
       "farm",
-      "Bring the spark to the wick.",
+      "Tap the spark or bring it to the wick.",
       "Light the lantern"
     ],
     "hang": [
@@ -174,7 +174,7 @@
     ],
     "trim": [
       "mill",
-      "Pull the needle to the point.",
+      "Tap the needle or pull it to the point.",
       "Add gold trim"
     ],
     "fly": [

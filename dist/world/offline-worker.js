@@ -1,6 +1,6 @@
 /* Generated for dist/world by scripts/build-world-offline.mjs. */
 const generation = {
-  "fingerprint": "412721e1541434bdb893bc182cdc0fe567f0dd09f0bf66b2c9f350a412731410",
+  "fingerprint": "f194f526cea536eda89ff7885b96cb1aef5092963ee543d11e62a143b4c76936",
   "assets": [
     [
       "art/willowbank.json",
@@ -12,7 +12,7 @@ const generation = {
     ],
     [
       "barn-picture.mjs",
-      "324d298c71a04351178681d5268b143978faaec3cf1a057504319d8c73d3bc14"
+      "3730b9d25b2d16d40c2918ce29459c6e922efdebcb96aa83baea835ae38d3e17"
     ],
     [
       "cauldron-core.mjs",
@@ -20,7 +20,7 @@ const generation = {
     ],
     [
       "cauldron.mjs",
-      "47721150b9327039d822f765c6738d127b05e933b1ed3fe33cafd1f8681d7e81"
+      "49221666123bfe06b31d8f2cec40d832722e67ef178dcd7205b826d4c7c682f7"
     ],
     [
       "content/mill.json",
@@ -40,7 +40,7 @@ const generation = {
     ],
     [
       "content/valley.json",
-      "7c7d883f0a5d800d63ee3d0da4bac0c7c4da1294b70223cc28456e2023e1990e"
+      "8bea4ee538b624a196fe80e46eb4fcb13aea23799317adebc8a22293979d0356"
     ],
     [
       "core.mjs",
@@ -184,7 +184,7 @@ const generation = {
     ],
     [
       "valley.mjs",
-      "800a1daf4c3f51921f781c9bb313358fa4ac9ea1ec02b672f131247fdd2305be"
+      "3bc19f0d1b77da48b3e35e8522e975ff8dbb01fc72794e071f64228cd53c35b5"
     ],
     [
       "vendor/phaser.esm.min.js",
@@ -196,7 +196,7 @@ const generation = {
     ],
     [
       "walk.css",
-      "babb959b35b477f03256e9d0edd13d5d81d73ed0aa36a1b95472b0e4533d7368"
+      "4b298c2f1ceeebae3da05cf99e8882733d2b49b013c50e768bfc1121b3982568"
     ],
     [
       "walk.mjs",
