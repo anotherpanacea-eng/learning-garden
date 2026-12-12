@@ -118,6 +118,7 @@ export const copyScopes = [
   ],quotations:[]},
   {path:'dist/market-signs-content.mjs', adultBlocks:[
     {start:' "grownup": "This room explores',end:'\n "glossary":',reason:'Shown only in For grown-ups and Notes.'},
+    {start:' "checkPlanGuide":',end:' "offscreen": "Try a real sign together.',reason:'Spec618 E6 guide, shown only under For grown-ups inside the Tell a grown-up panel.'},
     {start:'  "grownup": "This bench explores',end:'export const marketEndingCopy=Object.freeze({',reason:'Shown only in the ending For grown-ups panel.'},
     {start:'  "grownup": "This is guided written-pattern',end:'export const marketPatternCopy=Object.freeze({',reason:'Shown only in the Pattern Stall For grown-ups panel.'},
     {start:'  "grownup": "This collection offers printed spelling',end:'export const marketCrateCopy=Object.freeze({',reason:'Shown only in the Word-List Crate For grown-ups panel.'},

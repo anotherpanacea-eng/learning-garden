@@ -63,6 +63,20 @@ function ownJobs(r){
  const counts=new Map();for(const s of a)if(object(s)&&id(s.id))counts.set(s.id,(counts.get(s.id)||0)+1);
  return a.filter(s=>validMarketJob(s)&&counts.get(s.id)===1);
 }
+// Spec618: catalog jobs written after 325's first collection. Only these are ever offered by the explicit
+// add; a notebook that lacks an original job keeps lacking it.
+const LATER_JOBS=['E5'];
+// The later jobs a readable retained collection lacks. An id already used by any retained job (readable or
+// not) or record is never offered, so nothing earlier is replaced. Pure.
+const jobRoom=r=>rootOK(r)&&Array.isArray(r.source.jobs)&&r.source.jobs.length<=64&&(!own(r,'records')||object(r.records)&&Object.keys(r.records).length<64);
+function laterJobs(r){
+ if(!rootOK(r)||!Array.isArray(r.source.jobs)||own(r,'records')&&!object(r.records))return [];
+ const have=new Set(r.source.jobs.filter(s=>object(s)&&typeof s.id==='string').map(s=>s.id));
+ if(object(r.records))for(const k of Object.keys(r.records))have.add(k);
+ return marketSignsCollection().jobs.filter(s=>LATER_JOBS.includes(s.id)&&!have.has(s.id));
+}
+// Offered only when the add would succeed, so the button never leads to a refusal.
+function missingJobs(r){const add=laterJobs(r);return add.length&&jobRoom(r)&&r.source.jobs.length+add.length<=64?add:[];}
 export function marketSignsView(state){
  if(!own(state,'signs'))return {status:'new',root:null,record:null,records:[],jobs:[],practiceGroup:'prefix',endings:marketEndingView(state),patterns:marketPatternView(state),crates:marketCrateView(state)};
  const r=state.signs;if(!rootOK(r))return {status:'unsupported',root:r,record:null,records:[],jobs:[],practiceGroup:'prefix',endings:marketEndingView(state),patterns:marketPatternView(state),crates:marketCrateView(state)};
@@ -71,7 +85,7 @@ export function marketSignsView(state){
  const current=records.find(x=>x.id===r.currentId&&x.readable),prefixSource=validMarketPrefix(r.source.prefix)?r.source.prefix:null,book=marketBook(r.source.dictionary);
  const prefixDraft=prefixSource?(own(r,'prefix')?validMarketPrefixDraft(prefixSource,r.prefix)?r.prefix:null:emptyPrefix()):null;
  const dictionaryDraft=book?(own(r,'dictionary')?validBookDraft(book,r.dictionary)?r.dictionary:null:defaultBook(book)):null;
- return {status:'ready',root:r,record:practiceGroup==='crates'?crates.record:practiceGroup==='patterns'?patterns.record:practiceGroup==='endings'?endings.record:current?.record??null,practiceGroup,endings,patterns,crates,records,jobs:ownJobs(r),prefixSource,prefixDraft,book,dictionaryDraft,view:['prefix','dictionary','practice','endings','patterns','crates'].includes(r.view)?r.view:'choose'};
+ return {status:'ready',root:r,record:practiceGroup==='crates'?crates.record:practiceGroup==='patterns'?patterns.record:practiceGroup==='endings'?endings.record:current?.record??null,practiceGroup,endings,patterns,crates,records,jobs:ownJobs(r),missingJobs:missingJobs(r),prefixSource,prefixDraft,book,dictionaryDraft,view:['prefix','dictionary','practice','endings','patterns','crates'].includes(r.view)?r.view:'choose'};
 }
 const failure=error=>({ok:false,error});
 function mutate(state,fn,options={}){
@@ -94,6 +108,13 @@ export function openMarketBench(state,view,options){if(view==='choose'&&object(s
  if(view==='prefix'){if(!validMarketPrefix(r.source.prefix))return failure('unavailable');if(!own(r,'prefix')){r.prefix=emptyPrefix();created=true;}if(!validMarketPrefixDraft(r.source.prefix,r.prefix))return failure('unavailable');}
  if(view==='dictionary'){const book=marketBook(r.source.dictionary);if(!book)return failure('unavailable');if(!own(r,'dictionary')){r.dictionary=defaultBook(book);created=true;}if(!validBookDraft(book,r.dictionary))return failure('unavailable');}
  if(r.view===view&&!created)return {ok:true,changed:false};r.view=view;return {ok:true};
+ },options);}
+// Spec618: the explicit add. Appends today's missing jobs, in catalog order, to the end of the retained
+// collection, all or nothing, through the same preflighted mutate path. Never called on load, render or Next.
+export function addMarketJobs(state,options){if(!object(state)||!own(state,'signs'))return {ok:true,changed:false};return mutate(state,r=>{
+ if(!Array.isArray(r.source.jobs)||own(r,'records')&&!object(r.records))return failure('unavailable');
+ const add=laterJobs(r);if(!add.length)return {ok:true,changed:false};if(!jobRoom(r)||r.source.jobs.length+add.length>64)return failure('full');
+ r.source.jobs.push(...add);return {ok:true};
  },options);}
 export function marketPrefixResult(source,draft){
  if(!validMarketPrefixDraft(source,draft))return null;

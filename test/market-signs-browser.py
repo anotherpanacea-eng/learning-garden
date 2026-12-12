@@ -9,17 +9,18 @@ from playwright.sync_api import sync_playwright
 ROOT=Path(__file__).resolve().parents[1]
 OUT=Path(os.environ.get('MARKET_SIGNS_ARTIFACTS',tempfile.mkdtemp(prefix='market-signs-')));OUT.mkdir(parents=True,exist_ok=True)
 spec=importlib.util.spec_from_file_location('writing_helpers',ROOT/'test/writing-table-browser.py');h=importlib.util.module_from_spec(spec);spec.loader.exec_module(h);h.OUT=OUT
-IDS=['B1','B2','B3','B4','B5','B6','E1','E2','E3','E4']
+IDS=['B1','B2','B3','B4','B5','B6','E1','E2','E3','E4','E5']
 CHOICES={'B1':'a','B2':'c','B3':'b','B4':'c','B6':'a','E1':'a','E3':'c','E4':'b'}
 MATCH={'re':'again','pre':'before','un':'not','dis':'not','mis':'wrongly','anti':'against','auto':'self','super':'more'}
 def fixture(name='fresh'):
- code="import {signsSeed,fullSignsNotebook,fullEndingSignsNotebook} from './test/market-signs-checks.mjs';import * as c from './dist/market-signs-core.mjs';const o={canExport:()=>true};let s=signsSeed();"
+ code="import {signsSeed,fullSignsNotebook,fullEndingSignsNotebook,tenJobSignsNotebook} from './test/market-signs-checks.mjs';import * as c from './dist/market-signs-core.mjs';const o={canExport:()=>true};let s=signsSeed();"
  if name=='ending-full':code+='s=fullEndingSignsNotebook();'
  if name.startswith('ending-bad-'):
   code+="c.openMarketEndingJob(s,'C1',o);c.openMarketBench(s,'endings',o);"
   damage={'hint':"s.signs.endings.source.hints[0].text=99;",'draft':"s.signs.endings.draft.rootId='missing';",'kept':"s.signs.endings.kept=[{rootId:'missing',endingId:'ly',toolId:'just-add'}];",'section':"s.signs.endings={v:99,opaque:['keep']};",'join':"s.signs.endings.source.joins[0].word='freshley';"}
   code+=damage[name.removeprefix('ending-bad-')]
  if name=='full':code+='s=fullSignsNotebook();'
+ if name=='ten-job':code+='s=tenJobSignsNotebook();'
  if name=='seven':code+="c.openMarketBench(s,'prefix',o);c.setMarketPrefix(s,{prefixId:'re'},o);for(const part of s.signs.source.prefix.parts.slice(0,7)){c.setMarketPrefix(s,{partId:part.id},o);c.keepMarketSign(s,o);}"
  if name=='earlier-only':code+="c.openMarketJob(s,'B1',o);s.signs.source.jobs=[];"
  if name=='words-unknown':code+="s.words={v:99,opaque:['earlier word work']};"
@@ -66,6 +67,7 @@ def play(browser,base,seed,w,hgt):
   action(p,'clear-sign');h.ok(state(p)['prefix']['kept'][:1]==first and state(p)['prefix']['prefixId'] is None,'clear preserves kept discoveries');drawer(p,'kept');p.locator('[data-ms-kept="1"]').tap();h.ok(state(p)['prefix']==prefix,'reopen kept pair restores waiting sign')
   bench(p,'dictionary');h.ok(p.locator('[data-ms-action=check-page]').is_disabled(),'no free default fit');p.locator('[data-ms-target]').select_option('friend');p.locator('[data-ms-book=bench][data-ms-page=page-2]').tap();action(p,'check-page');h.ok(state(p)['dictionary']['last']['outcome']=='different' and p.locator('[data-ms-target]').input_value()=='friend','wrong page preserves target');p.locator('[data-ms-book=bench][data-ms-page=page-1]').tap();action(p,'check-page');h.ok(state(p)['dictionary']['last']['outcome']=='fit','fitting page accepted');h.ok(p.evaluate('document.activeElement.id')=='ms-bench-entry-friend','found entry receives focus');h.ok(p.locator('#ms-bench-entry-friend').get_attribute('class').endswith('ms-found'),'found word visibly marked');h.ok(state(p)['prefix']==prefix,'book preserves waiting sign');p.locator('[data-ms-target]').select_option('honey')
   for page in ['page-1','page-2','page-3','page-4','page-5']:p.locator('[data-ms-book=bench][data-ms-page='+page+']').tap()
+  writes=p.evaluate('marketWrites');before=copy.deepcopy(h.book(p));drawer(p,'check-plan');plan=p.locator('[data-ms-panel="check-plan"]').inner_text();h.ok('how you would check a spelling' in plan and 'For grown-ups' in plan and 'A strong answer' in plan,'E6 panel shows prompt and labelled guide');h.ok(p.locator('[data-ms-panel="check-plan"] [data-ms-action],[data-ms-panel="check-plan"] input,[data-ms-panel="check-plan"] select').count()==0,'E6 panel has no controls');layout(p);drawer(p,'check-plan',False);h.ok(h.book(p)==before and p.evaluate('marketWrites')==writes,'E6 open and close write nothing')
   heldBook=copy.deepcopy(state(p)['dictionary']);layout(p);p.screenshot(path=str(OUT/f'book-{w}.png'),full_page=True);p.reload(wait_until='networkidle');ready(p);h.ok(state(p)['dictionary']==heldBook and state(p)['prefix']==prefix,'reload keeps separate book and sign drafts')
   choose(p,'B5')
   for part,dest in MATCH.items():p.locator('[data-ms-match='+part+']').tap();p.locator('[data-ms-destination='+dest+']').tap()
@@ -74,12 +76,16 @@ def play(browser,base,seed,w,hgt):
   for pos,word in enumerate(target):
    while record(p)['work']['order'].index(word)>pos:p.locator('[data-ms-move='+word+'][data-ms-direction="-1"]').tap()
   action(p,'check-job');h.ok(record(p)['checks'][-1]['outcome']=='fit','ABC ordering with native move controls');p.locator('[data-ms-move=fig][data-ms-direction="1"]').focus();p.keyboard.press('Enter');h.ok(record(p)['work']['order'][1]=='fig','keyboard moves same word');h.ok(p.evaluate('document.activeElement.dataset.msMove')=='fig','moved card retains focus');action(p,'keep-version')
+  choose(p,'E5');h.ok('A true thing about language' in p.locator('.ms-job').inner_text() and p.locator('.ms-job .ms-abc').count()==1,'E5 language label and ABC strip');target=['word','work','world']
+  for pos,word in enumerate(target):
+   while record(p)['work']['order'].index(word)>pos:p.locator('[data-ms-move='+word+'][data-ms-direction="-1"]').tap()
+  action(p,'check-job');h.ok(record(p)['checks'][-1]['outcome']=='fit','E5 fourth-letter order with native move controls');action(p,'keep-version')
   for id,key in CHOICES.items():
    choose(p,id);p.locator('[data-ms-choice='+key+']').focus();p.keyboard.press('Enter');action(p,'check-job');h.ok(record(p)['checks'][-1]['outcome']=='fit','own supplied answer '+id);action(p,'keep-version')
    if id=='E1':
     writes=p.evaluate('marketWrites');p.locator('[data-ms-book=practice][data-ms-page=page-5]').tap();h.ok(p.evaluate('marketWrites')==writes,'practice book browsing writes no learner evidence');h.ok(state(p)['dictionary']==heldBook,'practice browsing leaves separate book draft exact')
-  choose(p,'B1');drawer(p,'help');action(p,'hint');h.ok(record(p)['help']['hint'] and p.locator('#ms-hint').is_visible(),'hint recorded before displayed');drawer(p,'help',False);before=copy.deepcopy(h.book(p));writes=p.evaluate('marketWrites');drawer(p,'teaching');p.locator('[data-ms-action=step-next][data-ms-card="0"]').tap();h.ok(p.locator('.ms-steps li').count()==1,'one manual worked step');p.locator('[data-ms-action=step-next][data-ms-card="0"]').tap();p.locator('[data-ms-action=step-next][data-ms-card="0"]').tap();h.ok(p.locator('.ms-steps li').count()==3 and p.evaluate('document.activeElement.dataset.msAction')=='step-prev','last teaching step keeps usable focus');h.ok(h.book(p)==before and p.evaluate('marketWrites')==writes,'teaching is presentation-only');drawer(p,'teaching',False);layout(p);h.ok(len(state(p)['records'])==10,'all ten jobs reachable');p.screenshot(path=str(OUT/f'job-{w}.png'),full_page=True)
-  choose(p,'E4');action(p,'next-job');h.ok(state(p)['currentId']=='B1','Next wraps retained collection');h.ok(h.book(p)['syntheticOther']==other,'other game data exact')
+  choose(p,'B1');drawer(p,'help');action(p,'hint');h.ok(record(p)['help']['hint'] and p.locator('#ms-hint').is_visible(),'hint recorded before displayed');drawer(p,'help',False);before=copy.deepcopy(h.book(p));writes=p.evaluate('marketWrites');drawer(p,'teaching');p.locator('[data-ms-action=step-next][data-ms-card="0"]').tap();h.ok(p.locator('.ms-steps li').count()==1,'one manual worked step');p.locator('[data-ms-action=step-next][data-ms-card="0"]').tap();p.locator('[data-ms-action=step-next][data-ms-card="0"]').tap();h.ok(p.locator('.ms-steps li').count()==3 and p.evaluate('document.activeElement.dataset.msAction')=='step-prev','last teaching step keeps usable focus');h.ok(h.book(p)==before and p.evaluate('marketWrites')==writes,'teaching is presentation-only');drawer(p,'teaching',False);layout(p);h.ok(len(state(p)['records'])==11,'all eleven jobs reachable');p.screenshot(path=str(OUT/f'job-{w}.png'),full_page=True)
+  choose(p,'E4');action(p,'next-job');h.ok(state(p)['currentId']=='E5','Next from E4 reaches E5');action(p,'next-job');h.ok(state(p)['currentId']=='B1','Next wraps retained collection');h.ok(h.book(p)['syntheticOther']==other,'other game data exact')
   p.evaluate('window.oldMarket=document.querySelector("[data-ms-action=check-job]");location.hash="#notes"');p.locator('#download').wait_for();held=copy.deepcopy(h.book(p));p.evaluate('oldMarket.click()');h.ok(h.book(p)==held,'departed control cannot write');report=h.export_notes(p,'market-'+str(w));h.ok(report['signs']==held['signs'],'actual Notes download exact');p.locator('#progress-file').set_input_files({'name':'synthetic-market.json','mimeType':'application/json','buffer':json.dumps(report).encode()});p.locator('#progress-import-confirm').wait_for();p.locator('#progress-import-confirm').tap();p.locator('#progress-import-status').filter(has_text='Notebook brought').wait_for();p.evaluate('location.hash="#words/signs"');ready(p);h.ok(state(p)==report['signs'],'actual Notes import retains frozen source, work and keeps');p.evaluate('oldMarket.click()');h.ok(state(p)==report['signs'],'pre-import callback stays inert')
  finally:c.close()
 def edges(browser,base):
@@ -250,7 +256,7 @@ def viewport_shot(p,name,w):
 def patterns_play(browser,base,w,hgt):
  c,p=setup(browser,base,fixture(),w,hgt)
  try:
-  h.ok('signs' not in h.book(p),'Pattern visit allocates nothing');choose(p,'E4');action(p,'next-job');h.ok(state(p)['currentId']=='B1' and 'patterns' not in state(p),'old Next does not allocate Pattern section')
+  h.ok('signs' not in h.book(p),'Pattern visit allocates nothing');choose(p,'E5');action(p,'next-job');h.ok(state(p)['currentId']=='B1' and 'patterns' not in state(p),'old Next does not allocate Pattern section')
   choose(p,'A1');h.ok(state(p)['practiceGroup']=='patterns' and pattern_state(p)['currentId']=='A1','named A1 first opening selects pattern practice');h.ok([x.inner_text() for x in p.locator('.ms-guided li').all()]==['Honey is in the Monday family: o.','It ends like key: -ey.'],'both A1 supported steps shown first');choose(p,'C1');choose(p,'B1');choose(p,'A1');pointers=(state(p)['currentId'],state(p)['endings']['currentId'],pattern_state(p)['currentId']);h.ok(pointers==('B1','C1','A1'),'three independent practice pointers')
   bench(p,'patterns');h.ok(pattern_state(p)['currentCaseId'] is None and pattern_state(p)['drafts']=={},'bench has no default case or draft');drawer(p,'pattern-chooser');layout(p);viewport_shot(p,'pattern-chooser',w);h.ok(p.locator('[data-ms-case] figure').count()==0,'chooser buttons contain valid phrasing content');h.ok(p.get_by_role('button',name='Steam rises from freshly baked bread. Warm bread',exact=True).count()==1,'picture caption names chooser once without duplicated SVG alternative')
   pattern_case(p,'warm');h.ok(p.get_by_role('img',name='gap',exact=True).is_visible(),'uniform gap has a semantic accessible name');h.ok(p.locator('[data-ms-action=pattern-keep]').is_disabled() and p.locator('[data-ms-family][aria-pressed=true]').count()==0 and p.locator('[data-ms-letters][aria-pressed=true]').count()==0,'case has no default family or letters');pattern_button(p,'letters','ar',True);h.ok(p.locator('.ms-pattern-board .ms-painted').inner_text()=='WARM BREAD' and 'a fitting clue' not in p.locator('#ms-pattern-feedback').inner_text(),'letters alone paint literal board without premature fit lines');h.ok(p.evaluate('document.activeElement.dataset.msLetters')=='ar','native letter Enter retains focus');pattern_button(p,'family','after-w',True);h.ok(p.evaluate('document.activeElement.dataset.msFamily')=='after-w','native family Enter retains focus');h.ok(p.locator('.ms-family-words li').all_text_contents()==['watch','want','swan','war','warm','swarm','word','work','world','worm'],'after-w examples remain flat and ordered')
@@ -482,6 +488,15 @@ def crates_edges(browser,base):
   p.evaluate('window.oldCrate=document.querySelector("[data-ms-action=crate-mark]")');p.locator('#explorer-switch').tap();p.locator('[data-select-explorer="explorer-2"]').tap();ready(p);held=copy.deepcopy(h.book(p));p.evaluate('oldCrate.click()');h.ok(h.book(p)==held and crate_state(p)['shelf']['marks']=={},'stale crate marker cannot write another explorer');p.evaluate('location.hash="#notes"');p.locator('#reset').tap();p.locator('#confirm-reset').tap();p.wait_for_function('location.hash==="#home"');p.evaluate('location.hash="#words/signs"');ready(p);p.evaluate('oldCrate.click()');h.ok('signs' not in h.book(p),'reset-era crate marker cannot resurrect work')
  finally:c.close()
 
+def added_journey(browser,base):
+ seed=fixture('ten-job');c,p=setup(browser,base,seed)
+ try:
+  bench(p,'practice');h.ok([j['id'] for j in state(p)['source']['jobs']]==IDS[:10],'ten-job notebook loads unchanged');other=copy.deepcopy(h.book(p)['syntheticOther']);before=copy.deepcopy(state(p))
+  if p.locator('[data-ms-panel=jobs]').count():drawer(p,'jobs')
+  h.ok(p.locator('[data-ms-action=add-jobs]').is_visible() and 'Fourth letters' in p.locator('.ms-add-jobs').inner_text(),'add button names the new job');layout(p)
+  action(p,'add-jobs');after=state(p);h.ok([j['id'] for j in after['source']['jobs']]==IDS,'E5 appended at the end');trimmed=copy.deepcopy(after);trimmed['source']['jobs']=trimmed['source']['jobs'][:10];h.ok(trimmed==before,'nothing else in the notebook changes');h.ok(h.book(p)['syntheticOther']==other,'other game data exact');h.ok('Added to the shelf' in p.locator('#ms-status').inner_text(),'status names the add')
+  h.ok(p.locator('[data-ms-action=add-jobs]').count()==0,'button gone after the add');choose(p,'E5');h.ok(state(p)['currentId']=='E5','added job opens');p.reload(wait_until='networkidle');ready(p);h.ok(len(state(p)['source']['jobs'])==11,'add persists across reload')
+ finally:c.close()
 class Quiet(http.server.SimpleHTTPRequestHandler):
  protocol_version='HTTP/1.1'
  def log_message(self,*args):pass
@@ -497,6 +512,7 @@ def main():
     seed=fixture()
     for w,hgt in [(320,600),(820,1000),(1024,768)]:play(b,base,seed,w,hgt);print('Market Signs viewport',w,'passed',flush=True)
     edges(b,base)
+    added_journey(b,base);print('Stall Dictionary add journey passed',flush=True)
     for w,hgt in [(320,600),(820,1000),(1024,768)]:endings_play(b,base,w,hgt);print('Ending Signs viewport',w,'passed',flush=True)
     endings_edges(b,base)
     for w,hgt in [(320,600),(820,1000),(1024,768)]:patterns_play(b,base,w,hgt);print('Pattern Stall viewport',w,'passed',flush=True)
