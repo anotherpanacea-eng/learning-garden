@@ -217,7 +217,7 @@ def morning(page, placed):
     page.context.set_offline(True)
     farm['reload_farm'](page, 'Bee')
     for label in ('Open valley map', 'Go to Brook mill', 'Coral', 'Add gold trim',
-                  'Go to Lake ferry', 'Raise the pennant', 'Go to Farm', 'Sleep until morning'):
+                  'Go to Lake ferry', 'Raise the pennant', 'Watch the boat', 'Sleep until morning'):
         tap(page, label)
     expect(page.locator('#visit-status')).to_have_text('Farm saved.')
     farm['reload_farm'](page, 'Bee')

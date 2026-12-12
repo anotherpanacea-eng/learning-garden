@@ -275,7 +275,7 @@ export function attachValley(scene, round, farms, library, audio) {
     else visit.before(toMill);
     if ((visiting && !carrying) || (reaction && day.phase === 'paper')) {
       if (!invitation) button('Keep walking', () => panel.close());
-    } else if (!ready) button('Go to ' + next.name, () => travel(next));
+    } else if (!ready) button(day.phase === 'dusk' ? 'Watch the boat' : 'Go to ' + next.name, () => travel(next));
     else if (day.phase === 'dusk' && !watching) button('Watch the boat', () => draw('arrival'));
     else if (action) button(action, () => make());
     else for (const colour of Object.keys(content.colours)) {

@@ -67,15 +67,17 @@ def play(page):
     walking['assert_still'](page)
     painted(page, (1830, 453), [59, 119, 182])
     for label in ('Go to Brook mill', 'Leaf', 'Add gold trim', 'Go to Lake ferry',
-                  'Raise the pennant', 'Go to Farm'):
+                  'Raise the pennant', 'Watch the boat'):
         press(page, label)
     boat = page.locator('#evening canvas')
     expect(boat).to_be_visible()
+    expect(page.locator('#guide')).to_be_hidden()
     still = boat.screenshot()
     page.wait_for_timeout(220)
     assert boat.screenshot() == still
     page.keyboard.press('Escape')
     expect(boat).to_have_count(0)
+    expect(page.locator('#guide')).to_be_visible()
     expect(page.get_by_role('button', name='Open valley map')).to_be_focused()
     press(page, 'Open valley map')
     page.emulate_media(reduced_motion='no-preference')
@@ -192,9 +194,9 @@ def by_hand(page):
     here('Go to Lake ferry')
     press(page, 'Go to Lake ferry')
     sweep((300, 78), (300, 201))
-    here('Go to Farm')
+    here('Watch the boat')
     expect(page.locator('#delivery-destination')).to_be_empty()
-    press(page, 'Go to Farm')
+    press(page, 'Watch the boat')
     press(page, 'Sleep until morning')
     expect(page.locator('#visit-status')).to_have_text('Farm saved.')
     made = farm['get_farms'](page)[0]['progress']
@@ -212,7 +214,7 @@ def by_hand(page):
     page.keyboard.up('Enter')
     here('Light the lantern')
     for label in ('Light the lantern', 'Go to Willowbank', 'Hang the lantern', 'Go to Brook mill',
-                  'Coral', 'Add gold trim', 'Go to Lake ferry', 'Raise the pennant', 'Go to Farm',
+                  'Coral', 'Add gold trim', 'Go to Lake ferry', 'Raise the pennant', 'Watch the boat',
                   'Sleep until morning'):
         press(page, label)
     expect(page.locator('#visit-status')).to_have_text('Farm saved.')
