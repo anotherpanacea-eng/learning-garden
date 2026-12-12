@@ -1,0 +1,106 @@
+/* Keep the action under a thumb. Echo the thing the player approached. */
+#farm-action .stamp {
+  display: block; margin: -4px auto 1px; height: 29px; max-width: 42px;
+  filter: drop-shadow(0 2px 1px #845b3a52);
+}
+@media (prefers-reduced-motion: no-preference) {
+  #farm-action .stamp { animation: pip-hello .38s ease-out; }
+  @keyframes pip-hello {
+    from { transform: translateY(5px) scale(.85); }
+    48% { transform: translateY(-5px) scale(1.08); }
+  }
+}
+@media (max-width: 460px), (max-height: 500px) {
+  #farm-action:has(.stamp) { font-size: .84rem; padding: 6px; }
+  #farm-action .stamp { height: 25px; }
+}
+#barn-request:has(#pip-leak:not([hidden])) {
+  width: min(38rem, calc(100% - 18px)); padding: clamp(10px, 2vw, 18px);
+  max-height: calc(100svh - 16px);
+  background: linear-gradient(136deg,#fff3cf,#f8dda7);
+}
+#pip-window {
+  position: relative; border-radius: 15px; background: #724229; overflow: hidden;
+  padding-bottom: 29px; box-shadow: 0 2px 0 #51331b3d;
+}
+#pip-window canvas { display: block; width: 100%; }
+#pip-window button {
+  position: absolute; top: 0; bottom: 0; width: 50%; background: transparent;
+  box-shadow: none; border: none; padding: 0; display: flex; align-items: flex-end;
+  justify-content: center; touch-action: manipulation;
+}
+#pip-window button:focus-visible { outline-offset: -5px; outline-color: #fff2a1; }
+#pip-window button span {
+  background: #fff1c7; border: 2px solid #743d20; border-radius: 24px;
+  display: grid; place-items: center; min-height: 37px; padding: 4px 14px; margin: 0 0 5px;
+  box-shadow: inset 0 -3px #d8af73;
+}
+#pip-window button:is(:active,:hover) span { background: #ffcf6c; }
+#pip-nose { left: 0; }
+#pip-bucket { right: 0; }
+#pip-aside, #pip-thanks {
+  margin: 10px auto; font: bold 1.12rem/1.26 Georgia, serif;
+  text-align: center; color: #5f3624;
+}
+#barn-request:has(#pip-leak:not([hidden])) > .dialog-actions { justify-content: center; }
+#barn-request:has(#pip-leak:not([hidden])) #barn-pictures {
+  background: #fff9e8; border: 2px solid #d9ad6b; padding-block: 6px;
+}
+#mix-done {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px;
+}
+#mix-message { flex: 1 1 13rem; }
+#carry-potion {
+  font: 650 1rem/1.2 'Avenir Next','Trebuchet MS',system-ui,sans-serif;
+  color: #fff6d9; background: #205748; border-color: #153f35; box-shadow: 0 2px #9b713b;
+  padding: 5px 15px;
+}
+#school-choice h2 span { font-weight: 500; }
+@media (max-width: 480px) {
+  #pip-window button span { font-size: .9rem; padding-inline: 10px; }
+  #pip-aside, #pip-thanks { font-size: 1rem; }
+  #carry-potion { width: 100%; }
+  #mix-done { font-size: 1.08rem; }
+}
+@media (max-height: 545px) and (orientation: landscape) {
+  #barn-request[open]:has(#pip-leak:not([hidden])) {
+    display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(205px, 1fr);
+    gap: 4px 12px; width: min(54rem, calc(100% - 14px)); padding: 9px;
+  }
+  #barn-request:has(#pip-leak:not([hidden])) .dialog-heading {
+    grid-column: 1/-1; gap: 4px; margin-bottom: 2px;
+  }
+  #pip-leak { display: contents; }
+  #pip-window { grid-column: 1; grid-row: 2 / 6; align-self: center; }
+  #pip-window button span { font-size: .86rem; padding-inline: 8px; }
+  #pip-aside { font-size: 1rem; margin-block: 4px; }
+  #barn-request:has(#pip-leak:not([hidden])) :is(#barn-pictures, #pip-aside, #potion-target, .dialog-actions) {
+    grid-column: 2; justify-content: center;
+  }
+  #barn-request:has(#pip-leak:not([hidden])) #barn-pictures { padding: 4px; gap: 8px; margin: 0; }
+  #barn-request:has(#pip-leak:not([hidden])) > .dialog-actions button { padding-inline: 9px; }
+  #mix-done { font-size: 1rem; margin: 0 0 5px; gap: 5px; }
+  #mix-message { flex-basis: 9rem; }
+  #carry-potion { font-size: .9rem; padding: 3px 5px; }
+}
+@media (max-height: 420px) {
+  #barn-request:has(#pip-thanks:not([hidden])) #barn-reveal { width: min(100%, 81svh); margin-bottom: 4px; }
+  #pip-thanks { margin-block: 5px; font-size: 1rem; }
+}
+@media (max-height: 540px) and (min-width: 450px) and (max-width: 539px) {
+  #cauldron-panel[open]:has(#carry-potion:not([hidden])) {
+    display: grid; grid-template-columns: 43% minmax(0,1fr);
+    grid-template-rows: auto auto 1fr; gap: 3px 8px;
+    width: calc(100% - 12px); padding: 7px; max-height: calc(100svh - 12px);
+  }
+  #cauldron-panel h1 { font-size: 1rem; }
+  #cauldron-panel .dialog-heading { gap: 2px; margin-bottom: 0; }
+  #cauldron-panel:has(#carry-potion:not([hidden])) #pot-picture { height: 127px; }
+  #mix-done { grid-column: 2; grid-row: 1; }
+  #carry-potion { width: auto; }
+  #school-choice { grid-column: 2; grid-row: 2 / 4; }
+  #school-choice h2 { margin-top: 0; }
+  #school-options { gap: 4px; }
+  #school-options button { padding-inline: 4px; font-size: .88rem; }
+  #round-message { grid-column: 1; grid-row: 3; }
+}

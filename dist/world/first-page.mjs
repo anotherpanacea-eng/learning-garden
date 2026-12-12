@@ -23,7 +23,7 @@ function button(parent, label, act) {
 
 // The same parcel, unwrapped and finally opened to the bend in the brook.
 const covers = {
-  parcel: '<path d="M3 10 21 5 33 12 16 18Z" fill="#ffdfa2"/><path d="M3 10 16 18 33 12V26L16 32 3 24Z" fill="#d99651"/><path d="M10 28V15L26 8M10 8 24 15V29" stroke="#b03830" stroke-width="3"/><path d="M15 12C3 10 11 -2 16 10Q26 -1 22 9Z" fill="#d85235"/>',
+  parcel: '<path d="M2 8q8-4 16 1 8-5 16-1v22q-8-3-16 1-8-4-16-1Z" fill="#a84e38"/><path d="M4 5q8-2 14 2 6-4 14-2v22q-7-2-14 2-7-4-14-2Z" fill="#fff5c8"/><path d="M18 8v20M8 19l6 1M8 23l5 1m9-4 6-2m-6 6 6-2" stroke-width="1.5"/><path d="M15 7q-1-9-7-4-3 6 7 4-6 2-5 8m5-8q7-9 10-4 2 5-10 4 8 2 10 8" fill="#ed7852" stroke="#a53921" stroke-width="3"/>',
   drying: '<path d="M7 5H27V30H4Q9 20 7 5Z" fill="#cc9348"/><path d="M10 4 32 7 28 32 7 28Z" fill="#fff2ab"/><path d="M15 11 26 13M14 16 22 17"/><path d="M24 17Q14 27 23 28Q32 28 24 17Z" fill="#61b3bc"/>',
   map: '<path d="M2 6Q11 3 18 8Q26 3 34 6V29Q27 26 18 31Q11 26 2 29Z" fill="#fff0af"/><path d="M18 8V31"/><path d="M7 10Q17 12 9 17T12 24" fill="none" stroke="#217784" stroke-width="3"/><path d="M22 20 26 10 31 20Z" fill="#71ab60"/>',
 };

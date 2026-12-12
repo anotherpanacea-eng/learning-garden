@@ -2,8 +2,9 @@ import {BUSINESSES, COLOURS, INGREDIENTS, SCHOOLS, SITES, valley} from './core.m
 import {CauldronRound, availablePickups, ingredients, nextRequest, nextStep} from './cauldron-core.mjs';
 import {attachFarmPanel} from './farm-panel.mjs';
 import {attachLibraryDoor} from './library-door.mjs';
-import {hasArt, paintActor, paintBarn, portrait, showPicture, signpost, stamp, townFront} from './paint.mjs';
+import {hasArt, heldFlask, paintActor, paintBarn, portrait, showPicture, signpost, stamp, townFront} from './paint.mjs';
 import {paintPot} from './pot-picture.mjs';
+import {paintLeak} from './pip.mjs';
 import {paintMending} from './barn-picture.mjs';
 import {createReader, localVoice, requestWords} from './narration.mjs';
 import {guideCues} from './guide-voice.mjs';
@@ -311,6 +312,7 @@ export function attachCauldron(scene) {
   const request = byId('barn-request');
   const panel = byId('cauldron-panel');
   const action = byId('farm-action');
+  const flask = heldFlask(scene);
   const yard = byId('hearth');
   const picture = document.createElement('canvas');
   picture.id = 'pot-picture';
@@ -486,7 +488,10 @@ export function attachCauldron(scene) {
       nearby = actor;
     }
     const label = nearby?.label ?? '';
-    if (action.textContent !== label) action.textContent = label;
+    if (action.textContent !== label) {
+      action.replaceChildren();
+      if (nearby) action.append(portrait(scene, nearby.item ?? nearby.id), label);
+    }
     const hidden = !nearby;
     if (action.hidden !== hidden) action.hidden = hidden;
   }
@@ -494,6 +499,51 @@ export function attachCauldron(scene) {
   function keepFocus(hadFocus) {
     if (hadFocus && action.hidden) byId('farm').focus({preventScroll: true});
   }
+
+  const drip = byId('pip-leak'), aside = byId('pip-aside');
+  const leakCanvas = drip.querySelector('canvas');
+  let stopLeak, stopDrop, dropTimer;
+
+  function quietDrip() {
+    clearTimeout(dropTimer);
+    stopDrop?.();
+    stopDrop = undefined;
+  }
+  function endLeak() {
+    quietDrip();
+    stopLeak?.();
+    stopLeak = undefined;
+    drip.hidden = true;
+  }
+  function splash(event) {
+    if (drip.hidden || (event !== 'arrive' && !request.open)) return;
+    quietDrip();
+    stopLeak?.();
+    stopLeak = showPicture(scene, leakCanvas, paintLeak, {event}, 1500);
+    if (event === 'arrive') {
+      aside.textContent = '“My lantern paper’s getting wet!”';
+      return;
+    }
+    reader.stop(requestStatus);
+    const caught = event === 'catch';
+    aside.textContent = caught ? 'Plink! “My nose is saved!”' :
+      '“Ah… AH… CHOO! That’s my nose!”';
+    if (muted) return;
+    const soundDrop = () => {
+      if (!request.open || drip.hidden || document.hidden) return;
+      stopDrop = caught ? playSound(1046, 880, .46, 'pluck') : playSound(570, 116, .28, 'croak');
+    };
+    if (scene.still.matches) soundDrop();
+    else {
+      stopDrop = playSound(740, 390, .34, 'pluck');
+      dropTimer = setTimeout(soundDrop, caught ? 485 : 685);
+    }
+  }
+  byId('pip-nose').onclick = () => splash('sneeze');
+  byId('pip-bucket').onclick = () => splash('catch');
+  hear.addEventListener('click', quietDrip);
+  window.addEventListener('pagehide', quietDrip);
+  document.addEventListener('visibilitychange', () => { if (document.hidden) quietDrip(); });
 
   const reveal = byId('barn-reveal');
   const invitation = byId('make-with-pip');
@@ -522,9 +572,15 @@ export function attachCauldron(scene) {
       mended ? `The ${names[requestId]} is mended!` : site.ask;
     byId('barn-title').textContent = title;
     const show = requestId === 'barn' && mended && !decision;
-    byId('neighbour').hidden = show;
-    if (!show) byId('neighbour').replaceChildren(portrait(scene, requestId));
+    const leaking = requestId === 'barn' && !mended && !decision && !round.potion;
+    byId('neighbour').hidden = show || leaking;
+    if (leaking && drip.hidden) {
+      drip.hidden = false;
+      splash('arrive');
+    } else if (!leaking) endLeak();
+    if (!show && !leaking) byId('neighbour').replaceChildren(portrait(scene, requestId));
     invitation.hidden = !show || (round.day?.phase ?? 'paper') !== 'paper';
+    byId('pip-thanks').hidden = invitation.hidden;
     if (!show) clearBarn();
     else if (reveal.hidden) {
       reveal.hidden = false;
@@ -547,7 +603,8 @@ export function attachCauldron(scene) {
     if (mixControls.hidden && panel.open && help.open) reader.stop(helpStatus);
     stirButton.hidden = mixControls.hidden;
     byId('mix-done').hidden = !mixControls.hidden;
-    byId('mix-done').textContent = round.potion && round.job ? delivery(round.job) : 'The town is mended!';
+    byId('mix-message').textContent = round.potion && round.job ? delivery(round.job) : 'The town is mended!';
+    byId('carry-potion').hidden = !round.potion;
     byId('school-choice').hidden = Boolean(round.school || (!round.potion && !SITES.some(site => round.isMended(site.id))));
     hearHelp.hidden = false;
     if (!recipe) return;
@@ -610,6 +667,7 @@ export function attachCauldron(scene) {
       else actor.marker.setText(shop ? `${actor.icon}${shop.icon}` : actor.icon);
     }
     byId('potion-bag').hidden = !round.potion;
+    flask(round.potion, SCHOOLS.find(school => school.id === round.school)?.color ?? null);
     broom.hidden = !round.broom;
     broom.setAttribute('aria-pressed', String(Boolean(scene.flying)));
     renderRequest();
@@ -876,6 +934,7 @@ export function attachCauldron(scene) {
     if (request.open) return;
     decision = requestId = null;
     clearBarn();
+    endLeak();
     reader.stop(requestStatus);
   });
   request.addEventListener('keydown', e => {
@@ -900,7 +959,10 @@ export function attachCauldron(scene) {
         control.setAttribute('aria-pressed', String(muted));
       }
       stopHearing();
-      if (muted) stopNotes();
+      if (muted) {
+        quietDrip();
+        stopNotes();
+      }
     });
   }
   hear.addEventListener('click', () => {

@@ -15,6 +15,7 @@
   <link rel="stylesheet" href="./bookstall.css">
   <link rel="stylesheet" href="./first-page.css">
   <link rel="stylesheet" href="./morning.css">
+  <link rel="stylesheet" href="./invitation.css">
 </head>
 <body>
   <header>
@@ -1015,9 +1016,18 @@
         <button id="close-request" type="submit" aria-label="Close request">×</button>
       </div>
     </form>
+    <section id="pip-leak" aria-label="The hole in Pip’s roof" hidden>
+      <div id="pip-window">
+        <canvas width="1280" height="570" aria-hidden="true"></canvas>
+        <button id="pip-nose" type="button"><span>Pip’s nose</span></button>
+        <button id="pip-bucket" type="button"><span>Catch a drip</span></button>
+      </div>
+      <p id="pip-aside" role="status"></p>
+    </section>
     <div id="neighbour" aria-hidden="true"></div>
     <div id="barn-reveal" aria-hidden="true" hidden></div>
     <div id="barn-pictures" class="recipe-pictures" role="group" aria-label="The barn recipe"></div>
+    <p id="pip-thanks" hidden>“The paper’s dry! Let’s light the way for the last boat.”</p>
     <p id="potion-target"></p>
     <div class="dialog-actions">
       <button id="help-neighbour" type="button">I’ll help</button>
@@ -1039,7 +1049,7 @@
     <p id="barn-result" class="reaction" role="status"><span data-picture aria-hidden="true"></span><span data-message></span></p>
   </dialog>
   <dialog id="cauldron-panel" aria-labelledby="cauldron-title">
-    <form method="dialog" class="dialog-heading">
+    <form id="leave-cauldron" method="dialog" class="dialog-heading">
       <h1 id="cauldron-title">Cauldron</h1>
       <div class="dialog-actions">
         <button data-mute-world type="button" aria-label="Mute world sounds" aria-pressed="false"><svg viewBox="0 0 32 32" aria-hidden="true"><g stroke="#523921" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><path d="M3 12h6l9-7v22l-9-7H3z" fill="#ebae48"/><path class="sound" d="M22 11q5 5 0 10M26 7q8 9 0 18" fill="none"/><path class="quiet" d="M22 12l7 8m0-8l-7 8" stroke="#933224"/></g></svg></button>
@@ -1081,9 +1091,12 @@
       </details>
       <button id="stir" type="button" aria-label="Stir">Stir</button>
     </div>
-    <p id="mix-done" hidden></p>
+    <div id="mix-done" hidden>
+      <span id="mix-message"></span>
+      <button type="submit" form="leave-cauldron" id="carry-potion" hidden>Carry the potion</button>
+    </div>
     <section id="school-choice" hidden>
-      <h2>Choose your magic</h2>
+      <h2>Choose your magic <span>now or later</span></h2>
       <div id="school-options" class="dialog-actions"></div>
     </section>
     <p id="round-message" class="reaction" role="status"><span data-picture aria-hidden="true"></span><span data-message></span></p>

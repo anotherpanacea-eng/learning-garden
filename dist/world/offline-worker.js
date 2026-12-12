@@ -1,6 +1,6 @@
 /* Generated for dist/world by scripts/build-world-offline.mjs. */
 const generation = {
-  "fingerprint": "31bcebe60faadb143b5badac8e7c4ecde1d58e693d2a725f23b48f67b85b52c6",
+  "fingerprint": "d924f7fd92db48dbc0880f74b3b74fae05b06ccf0c8ff7d31adc9c183b66cbc6",
   "assets": [
     [
       "archive-core.mjs",
@@ -60,7 +60,7 @@ const generation = {
     ],
     [
       "cauldron.mjs",
-      "3cc396bb5e941f4a03574366ad9ed2520182c2d2df75ef4dcc694e227db356bc"
+      "87083cbdc7ba17a604e12b2357dc21880f4139d30a0a8ec211496424645347ce"
     ],
     [
       "content/bell-boat.json",
@@ -92,7 +92,7 @@ const generation = {
     ],
     [
       "content/valley.json",
-      "80d656ad9b0e9150eaf1172fd894a4af3dc4f78d30bc68c8892400cfba4fcbdf"
+      "fa7f9ae044fbc21ac039321794c2c58741cf6a266be292125cb4210113009ec7"
     ],
     [
       "core.mjs",
@@ -136,7 +136,7 @@ const generation = {
     ],
     [
       "first-page.mjs",
-      "da112c31b93f288b99a3154c279fd6ada9cb4b144554c3e3cfcf4d191d14f011"
+      "186f2162f3937764b8dca7cf1262833f27cc3a1c8c44a3f36d6e643b91af4d4f"
     ],
     [
       "glass.mjs",
@@ -160,7 +160,11 @@ const generation = {
     ],
     [
       "index.html",
-      "ae70e5cd52f8bcf61b6c94b7cccae3cfc575460c2ba0478c5be0ce03724ca88b"
+      "52721f3a603dca61fb61f04a68a5b7919c8e89b89edf619eb4006b53a21d1938"
+    ],
+    [
+      "invitation.css",
+      "76d1725470de9cfcb2ccdbe9bc8aa4b0f99826ebebd9e6084143a83a95c04c83"
     ],
     [
       "keepers-map.mjs",
@@ -224,11 +228,15 @@ const generation = {
     ],
     [
       "paint.mjs",
-      "ae686db774c402d4468948f7816c818ddf5e8c390b3494db2b05e92b714a3336"
+      "786c0912ded8ebc81f98adf956b00a0d7060786806be8b83dcb8bbdfce781a7f"
     ],
     [
       "paper-quay.mjs",
       "43fe29db3e5343b093f73843d964155217a5b7c8f504e62b4d343d4bca5223e7"
+    ],
+    [
+      "pip.mjs",
+      "c4546e6d9de113e497958b8a32cab8b737ed9d973a2ebc11757c3436e39e11b3"
     ],
     [
       "post-scene.mjs",
