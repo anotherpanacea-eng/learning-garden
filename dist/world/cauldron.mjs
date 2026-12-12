@@ -1,6 +1,7 @@
 import {BUSINESSES, COLOURS, INGREDIENTS, SCHOOLS, SITES} from './core.mjs';
 import {CauldronRound, availablePickups, ingredients, nextRequest} from './cauldron-core.mjs';
 import {attachFarmPanel} from './farm-panel.mjs';
+import {createReader, requestWords} from './narration.mjs';
 import {attachLibraryDoor} from './library-door.mjs';
 
 const byId = id => document.getElementById(id);
@@ -147,7 +148,7 @@ export function attachCauldron(scene) {
   const worldMessage = byId('round-world-message');
   const suppressedClicks = new Set();
   const controls = new Map();
-  let nearby, drag, sound, hearing, requestId, decision, markedJob;
+  let nearby, drag, sound, requestId, decision, markedJob;
   let muted = false;
 
   function playSound(frequency) {
@@ -168,24 +169,19 @@ export function attachCauldron(scene) {
     }
   }
 
-  function localVoice() {
-    const voices = window.speechSynthesis?.getVoices() ?? [];
-    return voices.find(voice => voice.localService && /^en(?:-|$)/i.test(voice.lang));
+  const {read, stop: stopHearing} = createReader(() => sound ??= new AudioContext());
+  function voiceStatus(button, name, label) {
+    button.setAttribute('aria-label', label);
+    const status = document.createElement('span');
+    status.id = 'voice-' + name + '-status';
+    status.setAttribute('role', 'status');
+    button.parentElement.after(status);
+    return status;
   }
-
-  function stopHearing() {
-    if (hearing) window.speechSynthesis.cancel();
-    hearing = null;
-  }
-
-  function speak(text) {
-    const voice = localVoice();
-    if (!voice || muted) return;
-    stopHearing();
-    hearing = new SpeechSynthesisUtterance(text);
-    hearing.voice = voice;
-    window.speechSynthesis.speak(hearing);
-  }
+  const requestStatus = voiceStatus(hear, 'request', 'Hear the request');
+  const helpStatus = voiceStatus(hearHelp, 'help', 'Hear the jug hint');
+  window.addEventListener('pagehide', stopHearing);
+  document.addEventListener('visibilitychange', () => { if (document.hidden) stopHearing(); });
 
   function cancelDrag() {
     if (!drag) return;
@@ -263,7 +259,7 @@ export function attachCauldron(scene) {
     byId('barn-pictures').hidden = mended || Boolean(decision);
     byId('barn-pictures').setAttribute('aria-label', `The ${names[requestId]} recipe`);
     if (!mended) showRecipe(byId('barn-pictures'), site.recipe, round);
-    hear.hidden = !localVoice() || mended || Boolean(decision);
+    hear.hidden = mended || Boolean(decision);
     byId('deliver-potion').hidden = mended || Boolean(decision) || !round.potion || round.job !== requestId;
     byId('select-request').hidden = mended || Boolean(decision) || round.potion || round.job === requestId;
     byId('repaint-site').hidden = !mended || site.kind === 'boat' || Boolean(decision);
@@ -273,11 +269,12 @@ export function attachCauldron(scene) {
   function renderRecipe() {
     const recipe = round.recipe;
     mixControls.hidden = round.potion || !recipe;
+    if (mixControls.hidden && panel.open && byId('cauldron-help').open) stopHearing();
     stirButton.hidden = mixControls.hidden;
     byId('mix-done').hidden = !mixControls.hidden;
     byId('mix-done').textContent = round.potion && round.job ? `Take the potion to the ${names[round.job]}.` : 'The town is mended!';
     byId('school-choice').hidden = Boolean(round.school || (!round.potion && !SITES.some(site => round.isMended(site.id))));
-    hearHelp.hidden = !localVoice();
+    hearHelp.hidden = false;
     if (!recipe) return;
     const divisions = recipe.jug;
     showRecipe(byId('recipe-pictures'), recipe, round);
@@ -527,6 +524,7 @@ export function attachCauldron(scene) {
   }
 
   function beginRepair(repaint) {
+    stopHearing();
     decision = {repaint, colour: null, business: null};
     if (siteById[requestId].kind === 'boat') {
       decision.colour = 0;
@@ -569,7 +567,15 @@ export function attachCauldron(scene) {
   }
   panel.querySelector('form').addEventListener('submit', closeMixing);
   panel.addEventListener('cancel', closeMixing);
-  request.addEventListener('close', () => { decision = null; stopHearing(); });
+  // The close event is queued. Don't let a pending decode speak between
+  // the player dismissing the request and that event being delivered.
+  request.querySelector('form').addEventListener('submit', stopHearing);
+  request.addEventListener('cancel', stopHearing);
+  request.addEventListener('close', () => {
+    if (request.open) return;
+    decision = null;
+    stopHearing();
+  });
   action.addEventListener('click', () => activate(nearby));
   broom.addEventListener('click', () => {
     if (!round.broom) return;
@@ -590,13 +596,16 @@ export function attachCauldron(scene) {
   }
   hear.addEventListener('click', () => {
     const site = siteById[requestId];
-    if (!site) return;
-    const items = Object.entries(site.recipe.items).map(([item, count]) => `${count} ${count === 1 ? INGREDIENTS[item].name : INGREDIENTS[item].many}`);
-    speak(`${site.ask} I need ${items.join(', ')} and ${waterName(...site.recipe.water).toLowerCase()} of water.`);
+    if (!muted && request.open && !hear.hidden && site) void read(site.id, requestWords(site), requestStatus);
   });
-  hearHelp.addEventListener('click', () => speak(byId('help-jug-explanation').textContent));
-  byId('cauldron-help').addEventListener('toggle', event => { if (!event.currentTarget.open) stopHearing(); });
-  window.speechSynthesis?.addEventListener('voiceschanged', () => { renderRequest(); hearHelp.hidden = !localVoice(); });
+  const help = byId('cauldron-help');
+  hearHelp.addEventListener('click', () => {
+    if (muted || !panel.open || !help.open || !round.recipe) return;
+    void read(round.recipe.jug === 2 ? 'half' : 'level', byId('help-jug-explanation').textContent, helpStatus);
+  });
+  help.querySelector('summary').addEventListener('click', () => { if (help.open) stopHearing(); });
+  help.addEventListener('toggle', () => { if (!help.open && panel.open) stopHearing(); });
+
   byId('mute-world').hidden = false;
   render();
   const farms = attachFarmPanel(round, () => {

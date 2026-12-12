@@ -1,5 +1,17 @@
 Third-party material
 
+World repair narration
+The seven spoken readings in dist/world/voices/ are synthetic English
+performances of original game text. ElevenLabs eleven_v4 premade voices
+Sarah (barn, cottage, second shop), Roger (first shop and boat) and Bella
+(jug help), generated on a paid plan, 12 December 2026. Selected takes
+were cut into complete readings, levelled, peak limited and encoded in mono
+as MP3. No voice model, cloned voice or learner recording is distributed.
+The project uses and distributes these readings with the game under the
+paid-use and output provisions of the ElevenLabs Terms of Service.
+https://elevenlabs.io/terms-of-use
+https://elevenlabs.io/text-to-speech
+
 Phaser 4.3.0
 Copyright (c) 2026 Richard Davey, Phaser Studio Inc.
 https://github.com/phaserjs/phaser/releases/tag/v4.3.0
