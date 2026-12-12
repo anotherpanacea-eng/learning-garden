@@ -441,6 +441,47 @@ function millRace(c) {
   pads(c, 824, 803, r);
 }
 
+// Broad stones support both boots at the end of the marsh track. At the
+// beach a few planks carry the shell walk across the shallow mill race.
+function watersidePaths(c) {
+  const stone = (x, y, w, h, angle) => {
+    dab(c, '#36585566', x + 2, y + 5, w + 2, h + 1, angle);
+    dab(c, '#79593c', x, y + 3, w, h, angle);
+    dab(c, '#f2ddae', x, y, w, h, angle);
+    dab(c, '#ccb994', x, y + 1, w - 1, h - 1, angle);
+    dab(c, '#fbeac1', x - w * .29, y - h * .29, w * .51, h * .4, angle);
+  };
+  stone(843, 779, 10, 6, -.48);
+  stone(826, 787, 11, 7, -.25);
+  stone(811, 791, 9, 8, .07);
+  stone(791, 791, 19, 12, -.12);
+
+  const timber = rng(841);
+  c.save();
+  c.translate(1018, 886);
+  c.rotate(-.045);
+  c.fillStyle = '#453c3466';
+  c.fillRect(-42, -12, 84, 33);
+  c.fillStyle = '#63442b';
+  c.fillRect(-42, -13, 84, 30);
+  for (let i = 0; i < 8; i++) {
+    const x = -41 + i * 10.3, y = -15 + 2 * timber();
+    c.fillStyle = i % 3 === 0 ? '#c98b50' : '#e7ad69';
+    c.fillRect(x, y, 9.6, 30);
+    c.fillStyle = '#ffdc96';
+    c.fillRect(x, y, 9.6, 1.3);
+    c.fillStyle = '#95572f88';
+    c.fillRect(x + 2 + 4 * timber(), y + 5 + 8 * timber(), 1, 10);
+    for (const offset of [3, 27]) dab(c, '#75462c', x + 5, y + offset, 1.1, 1.1);
+  }
+  for (const x of [-40, 40]) for (const y of [-14, 16]) {
+    dab(c, '#724125', x, y, 4, 4);
+    dab(c, '#f7cf8e', x, y - 2, 3.8, 2.7);
+    dab(c, '#ac7142', x + .5, y - 2, 1.9, 1.2);
+  }
+  c.restore();
+}
+
 function ford(c) {
   for (let i = 0; i < 5; i++) {
     const x = 974 + 11 * i, y = 628 + i * 4 + Math.sin(i * 2.4) * 4;
@@ -488,6 +529,7 @@ function paint(c, eachTile, map, features, visible) {
   millRace(c);
   roads(c, tracks, visible);
   ford(c);
+  watersidePaths(c);
   square(c);
   beds(c, eachTile);
   eachTile((x, y, gid, r, obstacle) => {
