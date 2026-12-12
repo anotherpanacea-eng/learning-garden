@@ -87,14 +87,6 @@ class Tape:
         (self.folder / 'report.md').write_text('\n'.join(lines) + '\n', encoding='utf-8')
 
 
-def explore(page):
-    # A first visit opens straight into the world; the picker appears only with saved farms.
-    page.wait_for_function('() => document.body.dataset.visit')
-    if page.evaluate('() => document.body.dataset.visit') == 'picking':
-        page.get_by_role('button', name='Just explore', exact=True).tap()
-    page.wait_for_function("() => document.body.dataset.visit === 'playing'")
-
-
 def feel(tape, cdp, name, direction, reach=21):
     page = tape.page
     page.evaluate(MOTION_WATCH)
@@ -124,12 +116,28 @@ def controls(tape, origin):
     page = tape.page
     started = time.time()
     farm['begin'](page, origin)
+    # A fresh visit goes straight to play. No picker action belongs in the timed opening.
+    body = page.locator('body')
+    expect(body).to_have_attribute('data-visit', 'playing')
+    expect(page.get_by_role('dialog')).to_have_count(0)
+    guide = page.locator('#guide-line')
+    expect(guide).to_be_visible()
+    expect(guide).to_contain_text('barn')
     tape.frame('open')
-    text = page.get_by_role('dialog').inner_text()
-    tape.metrics['visible words at open'] = len(text.split())
-    tape.require(len(text.split()) <= 12, 'words', f'The opening shows {len(text.split())} words.')
+    # Report the full reading load, including the guide. Retain the engine
+    # suite's separate count of all non-guide tokens (icons and counts too).
+    tokens = body.inner_text().split()
+    guide_tokens = page.locator('#guide').inner_text().split()
+    outside = len(tokens) - len(guide_tokens)
+    words = sum(any(c.isalpha() for c in token) for token in tokens)
+    tape.metrics['visible words at open'] = words
+    tape.metrics['visible guide at open'] = guide.inner_text()
+    tape.metrics['guide words at open'] = len(guide_tokens)
+    tape.metrics['all tokens at open'] = len(tokens)
+    tape.metrics['tokens outside the guide at open'] = outside
+    tape.require(words <= 12, 'words', f'The opening shows {words} words including the guide.')
+    tape.require(outside <= 12, 'words', f'The opening shows {outside} tokens outside the guide.')
     tape.require(not page.locator('select').count(), 'select', 'The opening contains a select menu.')
-    explore(page)
     cdp = page.context.new_cdp_session(page)
     first_move = feel(tape, cdp, 'right', (1, 0))
     moved_in = first_move - started if first_move is not None else None
@@ -140,9 +148,9 @@ def controls(tape, origin):
     for name, direction, reach in (
         ('down', (0, 1), 21), ('left', (-1, 0), 21), ('up', (0, -1), 21), ('small', (1, 0), 7),
     ):
-        # Level, open ground near the farmhouse gives each direction the same starting point.
-        walking['tap_world'](page, 216, 408)
-        walking['wait_for_position'](page, 216, 408)
+        # The neighbour steps sideways to greet us. Reset a tile below that moving hit area.
+        walking['tap_world'](page, 312, 456)
+        walking['wait_for_position'](page, 312, 456)
         feel(tape, cdp, name, direction, reach)
 
     measure = '''min => [...document.querySelectorAll('button, summary')]

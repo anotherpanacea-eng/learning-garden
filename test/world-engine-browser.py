@@ -155,7 +155,9 @@ def walk_landscape(page, context, origin, server):
     assert position(page) == (216, 360)
     # Beyond the guide line, the first screen stays nearly wordless.
     expect(page.locator('#guide-line')).to_contain_text('barn')
-    assert len(page.locator('body').inner_text().split()) - len(page.locator('#guide').inner_text().split()) <= 12
+    tokens = page.locator('body').inner_text().split()
+    assert sum(any(c.isalpha() for c in token) for token in tokens) <= 12, tokens
+    assert len(tokens) - len(page.locator('#guide').inner_text().split()) <= 12
     assert page.locator('select').count() == 0
     cdp = context.new_cdp_session(page)
     cx, cy = thumb_center(page)
@@ -293,7 +295,23 @@ def walk_small_portrait(browser, origin):
     guide = page.locator('#guide').bounding_box()
     assert walk['pointer']['y'] - walk['camera']['y'] < walk['camera']['height'] / 3 and abs(walk['pointer']['x'] - 264) < 20, walk
     assert arrow_top > guide['y'] + guide['height'], (arrow_top, guide)
-    print('Canvas small portrait: retry, controls, touch, and tap arrival passed.')
+
+    # The painted margin is behind the path. It lets the walker reach the
+    # north edge without disappearing into the guide or walking off the map.
+    for label in ('Open valley map', 'Travel to North woods', 'Back to the path'):
+        page.get_by_role('button', name=label, exact=True).tap()
+    assert_still(page)
+    tap_visible(page, 1848, 24)
+    wait_for_position(page, 1848, 24)
+    assert_still(page)
+    view = state(page)['camera']
+    hat = canvas['y'] + (24 - 65 - view['y']) * canvas['height'] / view['height']
+    assert hat > guide['y'] + guide['height'], (hat, guide)
+    tap_visible(page, 1848, -38)
+    expect(page.locator('#walk-message')).to_have_text('Can’t walk there.', timeout=1000)
+    assert_still(page)
+    assert position(page) == (1848, 24)
+    print('Canvas small portrait: retry, controls, touch, tap arrival and the northern boundary passed.')
 
 
 def main():
