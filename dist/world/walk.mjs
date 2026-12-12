@@ -162,8 +162,8 @@ class FarmScene extends Phaser.Scene {
     if (this.visit?.panel.open) {
       const {place, panel, below, above} = this.visit;
       const bottom = panel.getBoundingClientRect().top - gameHost.getBoundingClientRect().top;
-      // At Les Saules include both the walker on the bank and the hull
-      // well below it. Return to walking scale as soon as the caption shuts.
+      // Keep the traveller and the hull or craft in view above the caption,
+      // including with mail. Restore walking scale on close.
       if (above) zoom = Math.min(zoom, Math.max(.56, bottom / (above + below)));
       x = Math.max(x, 145 - w / (2 * zoom) + this.hero.x - place.x);
       const needed = Math.max(9, place.y + below - this.hero.y);

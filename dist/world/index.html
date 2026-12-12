@@ -7,6 +7,7 @@
   <link rel="icon" href="../garden.svg" type="image/svg+xml">
   <link rel="stylesheet" href="./walk.css">
   <link rel="stylesheet" href="./hearth.css">
+  <link rel="stylesheet" href="./handwork.css">
   <link rel="stylesheet" href="./mill.css">
   <link rel="stylesheet" href="./counter.css">
   <link rel="stylesheet" href="./reed.css">
@@ -79,7 +80,9 @@
     </div>
     <p id="farm-message" role="status"></p>
     <div class="dialog-actions">
-      <p id="offline-message" role="status"></p>
+      <p role="status"><span id="offline-message"></span>
+        <span id="offline-first" hidden>Save your farm or a copy, then reopen the world for your first offline visit. Library visits need a connection.</span>
+      </p>
       <button id="try-offline" type="button" hidden>Retry offline download</button>
     </div>
     <p id="farm-device-note" hidden>This farm stays in this browser on this device.</p>
@@ -879,6 +882,7 @@
       </div>
     </form>
     <div id="neighbour" aria-hidden="true"></div>
+    <div id="barn-reveal" aria-hidden="true" hidden></div>
     <div id="barn-pictures" class="recipe-pictures" role="group" aria-label="The barn recipe"></div>
     <p id="potion-target"></p>
     <div class="dialog-actions">
@@ -887,6 +891,7 @@
       <button id="select-request" type="button" hidden>Use this recipe</button>
       <button id="deliver-potion" type="button" hidden>Offer potion</button>
       <button id="repaint-site" type="button" hidden>Paint it</button>
+      <button id="make-with-pip" type="button" hidden>Make a lantern with Pip</button>
     </div>
     <section id="paint-panel" hidden>
       <h2>Choose a colour</h2>

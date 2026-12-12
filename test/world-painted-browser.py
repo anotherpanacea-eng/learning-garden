@@ -110,6 +110,122 @@ def play(page):
     print('Visible blue lantern and green flag, still and moving boat, keyboard focus and morning passed.')
 
 
+def by_hand(page):
+    """One day on the pictures, the same day by button. Compare real stored progress."""
+    farm = runpy.run_path(str(Path(__file__).with_name('world-farm-browser.py')))
+    page.set_viewport_size({'width': 568, 'height': 320})
+    farm['panel'](page)
+    farm['create'](page, 'Sunflower')
+    cdp = page.context.new_cdp_session(page)
+    touch = walking['touch']
+    picture = page.locator('#craft canvas')
+    dialog = page.locator('#valley')
+
+    def point(x, y):
+        box = picture.bounding_box()
+        return box['x'] + x * box['width'] / 520, box['y'] + y * box['height'] / 240
+
+    def sweep(start, end, cancel=False):
+        x, y = point(*start)
+        u, v = point(*end)
+        touch(cdp, 'touchStart', (0, x, y))
+        for i in range(1, 6):
+            touch(cdp, 'touchMove', (0, x + (u - x) * i / 5, y + (v - y) * i / 5))
+        touch(cdp, 'touchCancel' if cancel else 'touchEnd')
+
+    def here(label):
+        expect(page.get_by_role('button', name=label, exact=True)).to_be_visible()
+        assert dialog.evaluate('d => d.scrollWidth <= d.clientWidth && d.scrollHeight <= d.clientHeight')
+
+    press(page, 'Open valley map')
+    press(page, 'Travel to Farm')
+    paper, neighbour = (181, 125), (419, 116)
+    sweep(paper, (64, 185))
+    sweep(paper, neighbour, cancel=True)
+    here('Blue')
+    # A reversal, two fingers, Escape and a focus loss each leave the paper on the table.
+    x, y = point(*paper)
+    u, v = point(*neighbour)
+    touch(cdp, 'touchStart', (0, x, y))
+    touch(cdp, 'touchMove', (0, u, v))
+    touch(cdp, 'touchMove', (0, x, y))
+    touch(cdp, 'touchEnd')
+    here('Blue')
+    touch(cdp, 'touchStart', (0, x, y))
+    touch(cdp, 'touchStart', (0, x, y), (1, u, v))
+    touch(cdp, 'touchEnd')
+    here('Blue')
+    # A touch and a mouse can each report themselves as the primary pointer.
+    page.mouse.move(x, y)
+    page.mouse.down()
+    page.mouse.move(u, v)
+    page.get_by_role('button', name='Coral', exact=True).tap()
+    page.mouse.up()
+    here('Blue')
+    for reason in ('Escape', 'blur'):
+        page.mouse.move(x, y)
+        page.mouse.down()
+        page.mouse.move(u, v)
+        if reason == 'Escape':
+            page.keyboard.press('Escape')
+        else:
+            page.evaluate("window.dispatchEvent(new Event('blur'))")
+        page.mouse.up()
+        here('Blue')
+
+    # A thumb already resting on the backdrop leaves the other hand free.
+    thumb = (0, 12, 24)
+    touch(cdp, 'touchStart', thumb)
+    touch(cdp, 'touchStart', thumb, (1, x, y))
+    touch(cdp, 'touchMove', thumb, (1, u, v))
+    touch(cdp, 'touchEnd')
+    here('Light the lantern')
+    press(page, 'Back to the path')
+    press(page, 'Open valley map')
+    sweep((304, 123), (174, 114))
+    here('Go to Willowbank')
+    page.touchscreen.tap(*point(184, 143))
+    here('Go to Willowbank')
+    press(page, 'Go to Willowbank')
+    sweep((186, 143), (186, 41))
+    expect(page.locator('#delivery-destination')).to_have_text('Mill')
+    here('Go to Brook mill')
+    press(page, 'Go to Brook mill')
+    page.touchscreen.tap(*point(76, 125))
+    here('Add gold trim')
+    sweep((89, 174), (290, 140))
+    here('Go to Lake ferry')
+    press(page, 'Go to Lake ferry')
+    sweep((300, 78), (300, 201))
+    here('Go to Farm')
+    expect(page.locator('#delivery-destination')).to_be_empty()
+    press(page, 'Go to Farm')
+    press(page, 'Sleep until morning')
+    expect(page.locator('#visit-status')).to_have_text('Farm saved.')
+    made = farm['get_farms'](page)[0]['progress']
+    assert made['day'] == {'phase': 'paper', 'lantern': 'blue', 'pennant': 'coral'}
+    press(page, 'Back to the path')
+    farm['panel'](page)
+    press(page, 'Choose a farm')
+    farm['explore'](page)
+    farm['panel'](page)
+    farm['create'](page, 'Bee')
+    press(page, 'Open valley map')
+    page.get_by_role('button', name='Blue', exact=True).focus()
+    page.keyboard.down('Enter')
+    page.keyboard.down('Enter')
+    page.keyboard.up('Enter')
+    here('Light the lantern')
+    for label in ('Light the lantern', 'Go to Willowbank', 'Hang the lantern', 'Go to Brook mill',
+                  'Coral', 'Add gold trim', 'Go to Lake ferry', 'Raise the pennant', 'Go to Farm',
+                  'Sleep until morning'):
+        press(page, label)
+    expect(page.locator('#visit-status')).to_have_text('Farm saved.')
+    saved = farm['get_farms'](page)
+    assert len(saved) == 2 and all(row['progress'] == made for row in saved)
+    print('Matching picture and button days, missed drops, cancellation and held keys passed.')
+
+
 def main():
     chrome = os.environ.get('CHROME_PATH')
     options = {'executable_path': chrome} if chrome else {'channel': 'chromium'}
@@ -122,6 +238,9 @@ def main():
                 page.on('pageerror', lambda error: errors.append(str(error)))
                 page.goto(f'http://127.0.0.1:{server.server_port}/world/')
                 play(page)
+                page.reload()
+                walking['start_visit'](page)
+                by_hand(page)
                 assert not errors, errors
         finally:
             server.shutdown()

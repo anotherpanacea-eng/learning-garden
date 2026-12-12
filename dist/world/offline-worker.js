@@ -1,6 +1,6 @@
 /* Generated for dist/world by scripts/build-world-offline.mjs. */
 const generation = {
-  "fingerprint": "16eca11328554753e12bda0571feab3a9058219f521608ad67e76287736e270e",
+  "fingerprint": "329bc037d0a747c695ade2fb8018e1b05aa6a7bce2e5727153bb2de4a0c32311",
   "assets": [
     [
       "art/willowbank.json",
@@ -9,6 +9,10 @@ const generation = {
     [
       "art/willowbank.png",
       "896981fc37f629a338bcdc698ab30540976a896fbce3195187f0a6921395ef42"
+    ],
+    [
+      "barn-picture.mjs",
+      "324d298c71a04351178681d5268b143978faaec3cf1a057504319d8c73d3bc14"
     ],
     [
       "bell-boat.mjs",
@@ -20,7 +24,7 @@ const generation = {
     ],
     [
       "cauldron.mjs",
-      "c7592983d24f052c5a301d0f2e18aabfbcd2322c8a8b2ea6dad2ccf809b47bdd"
+      "4b3c845724e4d0581efcad40b6ef3bc77f8502263f7d8dcbcc629c3b38aba55b"
     ],
     [
       "content/bell-boat.json",
@@ -44,7 +48,7 @@ const generation = {
     ],
     [
       "content/valley.json",
-      "9acf7ca8aa14e76bd866b7751968dc5f89493abc692721abbf35b3c33bb6892c"
+      "8d3b3373f513b77c510743a6d7acd5454545530e88cd04f637c7da0565b336b6"
     ],
     [
       "core.mjs",
@@ -60,7 +64,7 @@ const generation = {
     ],
     [
       "craft-picture.mjs",
-      "d825b74b98684108a978f7335b117136fd310a448efd48c7335f09d636637317"
+      "2c01c89851c3d582125781c65fddd613b8ca3b0e346bab4f27d9245a354da0c4"
     ],
     [
       "evening.mjs",
@@ -79,12 +83,20 @@ const generation = {
       "62edea03bf4a23c13eb5337ec7bfaaabb07ffbde57e2255d85a461e061d20b49"
     ],
     [
+      "handwork.css",
+      "1600448543f79e040f384b944f71744ced3931a9e8ccaa3d211daf788b60d46f"
+    ],
+    [
+      "handwork.mjs",
+      "37ae1fa70b74b7b6cd845c13ea531ccb2108d28364c71729c6a0cdcb0c576b5c"
+    ],
+    [
       "hearth.css",
-      "6e12523e621c041268f1df89b9592a05287a44b3058c09cede0ec22a05c04d4b"
+      "db5a36644e2282c1254f7d7a998122705909dd940a0790e6bd425a8a2654e09f"
     ],
     [
       "index.html",
-      "cfe6b240a570d510d9717f618cf0a8ffdd4834e5189831091b416078a57b3400"
+      "8936682836a3c04315c52daa372b1e7c8d5b28b8897ad7145fdbbc64529e0d3f"
     ],
     [
       "landscape.mjs",
@@ -116,7 +128,7 @@ const generation = {
     ],
     [
       "mill.css",
-      "404c62c14fa3d67dbda58d6591920ccf9bec664269ef12fa439c4168afe84e35"
+      "81d8cec8809c0fb67776d7386f2a9306bcf99758cccffd0ba219ca4d150ec85d"
     ],
     [
       "mill.mjs",
@@ -128,11 +140,11 @@ const generation = {
     ],
     [
       "offline.mjs",
-      "f52a48f60b4d72af1eee6878d734eb77f7ba77db17dc985e1fc37d33f9562b26"
+      "91349a4ff6c853c9262f15d7807ad3f4d42fb6d37971d17170c0c7c94663d693"
     ],
     [
       "paint.mjs",
-      "f2387945a076cd5830b4500c96a6a47d924193751c664e09416914e5fad960b1"
+      "ae686db774c402d4468948f7816c818ddf5e8c390b3494db2b05e92b714a3336"
     ],
     [
       "paper-quay.mjs",
@@ -144,7 +156,7 @@ const generation = {
     ],
     [
       "pot-picture.mjs",
-      "33d1273400364c6d0aff95b268df182fa8128381cf1289bfbc73f1a4ef3c2894"
+      "2621218993024255ddec6cc5083cc413cf37296d2741f48618d35e846906d6d0"
     ],
     [
       "quay-core.mjs",
@@ -172,7 +184,7 @@ const generation = {
     ],
     [
       "reed.css",
-      "3697222e094e20da76b402234f752c9b32cdcdbe869f2d3da7e53f90df5e0deb"
+      "91319cb50862eec803fe3f67f91607f5b3f7d95f34afca48ddc31c098456cf9e"
     ],
     [
       "reed.mjs",
@@ -208,7 +220,7 @@ const generation = {
     ],
     [
       "valley.mjs",
-      "91ab2c3dc2754e96d823e255b74bda0dbb750f7c2b9672ebd28956323daec923"
+      "e5f6075644ae20c76971c5f0093a72aaf13b44b0a2b24bc1cfcdb290384f6f49"
     ],
     [
       "vendor/phaser.esm.min.js",
@@ -220,11 +232,11 @@ const generation = {
     ],
     [
       "walk.css",
-      "1427e768a18e7a15d1805a61e37c15e2c4adee68992e86ccd79a38643e8b62b6"
+      "babb959b35b477f03256e9d0edd13d5d81d73ed0aa36a1b95472b0e4533d7368"
     ],
     [
       "walk.mjs",
-      "ee5d63a0fadb87bc956246242f6007e93a936792582862dd9a363a67bc9ae1c6"
+      "9589dd764e27a68eaff8a2ccbe746c04370b3b6bddd5348e3d6215378c9906fd"
     ]
   ]
 };

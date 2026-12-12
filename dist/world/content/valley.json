@@ -149,6 +149,10 @@
       "room": "Travelers’ Archive"
     }
   ],
+  "placing": {
+    "hang": "Lift the lantern onto the hook.",
+    "fly": "Pull the rope down to raise the flag."
+  },
   "steps": {
     "paper": [
       "farm",
@@ -156,7 +160,7 @@
     ],
     "candle": [
       "farm",
-      "Fold the paper around the candle.",
+      "Bring the spark to the wick.",
       "Light the lantern"
     ],
     "hang": [
@@ -170,7 +174,7 @@
     ],
     "trim": [
       "mill",
-      "Sew a gold edge along the cloth.",
+      "Pull the needle to the point.",
       "Add gold trim"
     ],
     "fly": [
