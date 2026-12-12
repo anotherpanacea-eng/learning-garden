@@ -94,11 +94,11 @@ Home now opens the world. The Willowbank Library opens the earlier After the Sto
 
 #### Willowbank on December 12
 
-[Play Willowbank](https://after-the-storm-learning.anotherpanacea.workers.dev/world/). Open the parcel to follow Pip from the storm to the welcome-back supper. Ask around town with the label, serve six tables and read the first Keeper’s Page. Pick the same farm after sleep to find the page again. A separate day’s work takes a lantern to the café and a pennant to the ferry.
+[Play Willowbank](https://after-the-storm-learning.anotherpanacea.workers.dev/world/). Open the parcel to follow Pip from the storm to the welcome-back supper. Choose **Ask around** to show the neighbours the label. Serve six tables to reach the first Keeper’s Page. Pick the same farm after sleep to find the page again. A separate day’s work takes a lantern to the café and a pennant to the ferry.
 
-[Repair requests and jug hints](https://github.com/anotherpanacea-eng/learning-garden/pull/576#issuecomment-7659644509) have local recordings. The [Willowbank release](https://github.com/anotherpanacea-eng/learning-garden/pull/578#issuecomment-7660750615) includes the guide, story and visits, and keeps the Paris photograph and date cards available offline. The farm owns its story. The Library still opens online and uses its own explorer records. No story has been copied between them.
+[Repair requests and jug hints](https://github.com/anotherpanacea-eng/learning-garden/pull/576#issuecomment-7659644509) have local recordings. The [Willowbank release](https://github.com/anotherpanacea-eng/learning-garden/pull/578#issuecomment-7660750615) includes the [spoken guide and story](specs/631-story-and-guide-voices.md), Pip’s visits and [Lucie’s offline Paris bookstall](specs/628-lucies-bookstall.md). The farm owns its story. The Library keeps its own explorer records. No story has been copied between them.
 
-The [six-act plan](specs/627-six-act-story-in-the-world.md) describes the earlier preview. The first page is now playable in the world, and [Act VI is complete in the Library](https://github.com/anotherpanacea-eng/learning-garden/pull/528#issuecomment-7660595997). The next town chapter follows Pip’s map to the orchard keeper’s stall. Physical iPad and household play remain to be checked.
+The [six-act plan](specs/627-six-act-story-in-the-world.md) describes the earlier preview. The first page is now playable in the world, and [Act VI is complete in the Library](https://github.com/anotherpanacea-eng/learning-garden/pull/528#issuecomment-7660595997). A proposed next stop is the orchard keeper’s stall. Final art selection, physical iPad checks, VoiceOver and household play remain open.
 
 ## Guide errands and story chapters · November 8 release
 
