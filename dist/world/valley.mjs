@@ -1,6 +1,7 @@
 import {valley as content} from './core.mjs';
 import {advanceDay} from './valley-core.mjs';
-import {hasArt, sprite, stamp} from './paint.mjs';
+import {paintCraft} from './craft-picture.mjs';
+import {hasArt, showPicture, sprite, stamp} from './paint.mjs';
 import {attachMill} from './mill.mjs';
 import {attachCounter} from './counter.mjs';
 import {repeatPart} from './ribbon-core.mjs';
@@ -120,14 +121,29 @@ export function attachValley(scene, round, farms, library, audio) {
   landmark(scene, 'bramble', gate.x - 51, gate.y + 10, 40, '🧙').setDepth(-.3);
   landmark(scene, 'magpie', gate.x - 85, gate.y + 9, 25, '🐦').setDepth(-.3);
 
-  let stopEvening;
+  const destination = document.createElement('span');
+  destination.id = 'delivery-destination';
+  map.append(destination);
+  map.setAttribute('aria-describedby', destination.id);
+  const workbench = document.createElement('canvas');
+  workbench.width = 1040;
+  workbench.height = 480;
+  let stopCraft, stopEvening;
   function stopScene() {
+    stopCraft?.();
+    stopCraft = undefined;
+    workbench.remove();
     stopEvening?.();
     stopEvening = undefined;
   }
 
   function refresh() {
     const {lantern: light, pennant: flag, phase, colour} = round.day ?? {};
+    if (panel.open && here()?.id === 'mill') {
+      const line = localStory(here(), round.day ?? {phase: 'paper'});
+      byId('stop-story').textContent = line;
+      if (craft.classList.contains('invitation')) byId('day-text').textContent = line;
+    }
     painting.clear();
     decorations.clear();
     if (round.supper) setTable(decorations, round.supper, cafe.x - 22, cafe.y + 33);
@@ -147,6 +163,7 @@ export function attachValley(scene, round, farms, library, audio) {
     }
     carried.clear();
     document.body.classList.toggle('dusk', phase === 'dusk');
+    destination.textContent = phase === 'hang' ? 'Café' : phase === 'fly' ? 'Ferry' : '';
     if (phase === 'hang') {
       carried.lineStyle(1.5, 0x55372a).lineBetween(17, -32, 20, -24);
       lantern(carried, colour, 20, -16, .55);
@@ -180,7 +197,21 @@ export function attachValley(scene, round, farms, library, audio) {
     draw('arrival');
   }
 
+  function localStory(stop, day) {
+    if (!stop) return 'Choose a place to travel there.';
+    if (stop.id === 'farm' && day.phase !== 'paper') {
+      if (day.phase === 'dusk') return 'The last boat is coming home.';
+      if (day.phase === 'candle') return 'Your paper is ready for the candle.';
+      return day.phase === 'hang' ? 'Pip is waiting at the café.' : 'Look for the new light at the café.';
+    }
+    if (stop.id === 'mill' && !['cloth', 'trim'].includes(day.phase)) {
+      return round.bridge ? 'The cat is back with another load!' : 'Can you get the miller’s cart across?';
+    }
+    return stop.story;
+  }
+
   function draw(view, reaction = '') {
+    byId('header-buttons').querySelector('details').open = false;
     stopScene();
     const day = round.day ?? {phase: 'paper'};
     const [destination, instruction, action] = content.steps[day.phase];
@@ -188,18 +219,33 @@ export function attachValley(scene, round, farms, library, audio) {
     const ready = current === next;
     const watching = day.phase === 'dusk' && ready && view !== 'map';
     const folded = view !== 'map' && !watching;
-    const visiting = folded && !ready && !reaction && !['hang', 'fly'].includes(day.phase);
+    const carrying = day.phase === 'hang' || day.phase === 'fly';
+    const visiting = folded && !ready && !reaction && view !== 'made';
+    const invitation = visiting && current.id === 'mill';
+    panel.classList.toggle('detour', visiting && carrying);
     panel.dataset.view = watching ? 'evening' : folded ? 'caption' : 'map';
     byId('valley-title').textContent = watching ? 'The last boat' : folded ? current.name : 'Willowbank Valley';
     unfold.hidden = !folded && !watching;
     evening.hidden = !watching;
     if (watching) stopEvening = playEvening(evening, day);
     byId('where').textContent = folded ? '' : day.phase === 'dusk' ? 'Evening in Willowbank' : next.name;
-    byId('day-text').textContent = reaction || (visiting ? current.story : instruction);
+    byId('day-text').textContent = reaction || (visiting ? localStory(current, day) : instruction);
     craft.className = day.phase;
     craft.style.setProperty('--paper', content.colours[day.colour] ?? '#ffe1aa');
     craft.replaceChildren();
-    if (reaction || visiting) {
+    // A freshly lit lantern and a greeting still belong to the place
+    // where they happened, even when the next task has moved elsewhere.
+    const illustrated = reaction ? {cafe: 'lit', ferry: 'raised'}[current.id] :
+      folded && !visiting ? day.phase : null;
+    if (illustrated && illustrated !== 'dusk') {
+      const colour = illustrated === 'lit' ? day.lantern : illustrated === 'raised' ? day.pennant : day.colour;
+      craft.className = 'workbench';
+      craft.append(workbench);
+      stopCraft = showPicture(scene, workbench, paintCraft, {phase: illustrated, color: content.colours[colour] ?? null}, 850);
+    } else if (invitation) {
+      craft.className = 'invitation';
+      craft.append(byId('mill-wait').firstElementChild.cloneNode(true));
+    } else if (reaction || visiting) {
       const key = reaction ? {cafe: 'fox', ferry: 'dot', farm: 'farmhouse'}[current.id] : pins[current.id][0];
       craft.append(stamp(scene, key, current.icon));
       craft.className = 'portrait';
@@ -226,10 +272,13 @@ export function attachValley(scene, round, farms, library, audio) {
         fly: 'Dot points. “The ' + day.colour + ' flag is flying! Look, a boat!”',
         dusk: 'Good morning! The light and the flag are still up.',
       };
-      draw('arrival', replies[day.phase]);
+      draw('made', replies[day.phase]);
     }
-    if (visiting || (reaction && day.phase === 'paper')) button('Keep walking', () => panel.close());
-    else if (!ready) button('Go to ' + next.name, () => travel(next));
+    if (invitation) actions.append(toMill);
+    else visit.before(toMill);
+    if ((visiting && !carrying) || (reaction && day.phase === 'paper')) {
+      if (!invitation) button('Keep walking', () => panel.close());
+    } else if (!ready) button('Go to ' + next.name, () => travel(next));
     else if (day.phase === 'dusk' && !watching) button('Watch the boat', () => draw('arrival'));
     else if (action) button(action, () => make());
     else for (const colour of Object.keys(content.colours)) {
@@ -239,13 +288,17 @@ export function attachValley(scene, round, farms, library, audio) {
       control.setAttribute('aria-current', String(current === stop));
       const placed = stop === cafe ? day.lantern : stop === ferry ? day.pennant : null;
       control.style.setProperty('--placed', placed ? content.colours[placed] : 'transparent');
+      control.classList.toggle('has-lantern', Boolean(placed) && stop === cafe);
+      control.classList.toggle('has-pennant', Boolean(placed) && stop === ferry);
       control.title = placed ? placed + (stop === cafe ? ' lantern' : ' pennant') : stop.name;
+      if (placed) control.setAttribute('aria-description', control.title);
+      else control.removeAttribute('aria-description');
     }
     byId('day-placements').textContent = [
       day.lantern && 'Café · ' + day.lantern + ' lantern',
       day.pennant && 'Ferry · ' + day.pennant + ' pennant',
     ].filter(Boolean).join('   /   ');
-    byId('stop-story').textContent = current ? current.story : 'Choose a place to travel there.';
+    byId('stop-story').textContent = localStory(current, day);
     toMill.hidden = current?.id !== 'mill';
     toCounter.hidden = !['cafe', 'ribbon'].includes(current?.id);
     toCounter.textContent = current?.id === 'cafe' ? 'Serve Ember' : 'Tie ribbons';

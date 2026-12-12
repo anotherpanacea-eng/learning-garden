@@ -35,6 +35,23 @@
 #mill-ask { flex: 1; padding-left: 4px; font-size: clamp(1.05rem, 3.2vw, 1.7rem); }
 #mill-close { font-size: 1.55rem; line-height: 1; }
 #mill-message:empty { display: none; }
+#mill-wait { display: none; }
+#mill-message:empty + #mill-wait:has(+ [hidden]) { display: block; width: min(60%, 260px); margin: 0 auto 10px; }
+#mill-wait svg, #craft.invitation svg { display: block; width: 100%; }
+#mill-scene { position: relative; }
+#push-cart {
+  position: absolute; top: 10.71%; left: 1%; width: 20%; height: 53.57%;
+  min-width: 44px; padding: 0; border: 0; background: none; box-shadow: none;
+  touch-action: pan-y; cursor: grab; user-select: none; -webkit-tap-highlight-color: transparent;
+}
+#push-cart svg {
+  position: absolute; left: 96%; top: 55%; width: 41%; min-width: 24px;
+  filter: drop-shadow(0 2px 0 #fff8ce); pointer-events: all;
+}
+#push-cart:focus-visible { outline-offset: 0; box-shadow: 0 0 0 5px #fff9ca; }
+#push-cart.held { cursor: grabbing; }
+/* Keep the tapped arrow in WebKit’s hit test until pointerup. */
+#push-cart.held svg { opacity: 0; }
 #mill-picture { position: relative; isolation: isolate; }
 #mill-stage { background: #ffeeaf; border-radius: 12px 12px 0 0; overflow: hidden; }
 #mill-stage canvas { width: 100%; height: auto; display: block; }

@@ -14,6 +14,11 @@ tap = farm['tap']
 
 def roll(page, outcome):
     tap(page, 'Roll')
+    result(page, outcome)
+
+
+def result(page, outcome):
+    expect(page.locator('#push-cart')).to_be_hidden()
     reply = page.locator('#mill-reply[role=status]')
     expect(reply).to_have_attribute('data-outcome', outcome)
     expect(reply).not_to_be_empty()
@@ -22,6 +27,46 @@ def roll(page, outcome):
 def next_load(page):
     tap(page, 'Next load')
     expect(page.locator('#board-length')).to_have_value('0')
+
+
+def push_bridge(page, cdp, cart, cut, before):
+    # Hold a winning cut. With the mill wheel still, only hand movement changes the picture.
+    touch = walking['touch']
+    canvas = page.locator('#mill-stage canvas')
+    x, y = farm['cauldron']['centre'](cart)
+
+    def pose():
+        # Compare the painting independently of the keyboard focus ring.
+        return canvas.evaluate('node => node.toDataURL()')
+
+    parked = pose()
+    for gesture in ('reverse', 'cancel', 'release'):
+        # A resting thumb on the backdrop has not claimed either control.
+        other = [(0, 6, 620)] if gesture == 'release' else []
+        if other:
+            touch(cdp, 'touchStart', *other)
+        start = (len(other), x, y)
+        ahead = (len(other), x + canvas.bounding_box()['width'] * .25, y)
+        touch(cdp, 'touchStart', *other, start)
+        touch(cdp, 'touchMove', *other, ahead)
+        assert pose() != parked, 'the held cart did not move'
+        if gesture == 'reverse':
+            touch(cdp, 'touchMove', start)
+        elif gesture == 'cancel':
+            # A second finger tries a different cut. Roll cannot steal the first finger's turn.
+            ruler = cut.bounding_box()
+            touch(cdp, 'touchStart', ahead, (1, ruler['x'] + 5, ruler['y'] + ruler['height'] / 2))
+            page.locator('#roll-cart').evaluate('button => button.click()')
+        expect(cut).to_have_value('3')
+        expect(page.locator('#mill-reply')).to_be_empty()
+        assert farm['get_farms'](page) == before
+        touch(cdp, 'touchCancel' if gesture == 'cancel' else 'touchEnd')
+        if gesture != 'release':
+            expect(cart).to_be_visible()
+            expect(cut).to_have_value('3')
+            assert pose() == parked, gesture
+            assert farm['get_farms'](page) == before
+    result(page, 'long')
 
 
 def walk_to_mill(page):
@@ -46,6 +91,9 @@ def walk_to_mill(page):
     expect(page.locator('#mill')).to_be_visible()
     cut = page.locator('#board-length')
     expect(cut).to_have_value('0')
+    cart = page.get_by_role('button', name='Push the cart', exact=True)
+    cart.tap()
+    result(page, 'short')
     roll(page, 'short')
     cut.press('ArrowRight')
     expect(cut).to_have_value('1')
@@ -53,22 +101,41 @@ def walk_to_mill(page):
     help_button.tap()
     example = page.locator('#example-board')
     expect(example).to_be_visible()
+    expect(page.locator('#push-cart')).to_be_hidden()
     example.tap()
     help_button.tap()
     expect(example).to_be_hidden()
     expect(cut).to_have_value('1')
+    cart.press('Enter')
+    expect(page.locator('#roll-cart')).to_be_focused()
+    result(page, 'short')
     roll(page, 'short')
     assert farm['get_farms'](page) == before
 
-    # Three spaces cross a two-space gap. A fresh cut interrupts the roll.
+    # Three spaces cross a two-space gap. A fresh cut interrupts the replay.
+    page.emulate_media(reduced_motion='reduce')
     cut.press('ArrowRight')
     cut.press('ArrowRight')
+    cdp = page.context.new_cdp_session(page)
+    # The ruler owns a held cut too, including against keyboard input.
+    ruler = cut.bounding_box()
+    walking['touch'](cdp, 'touchStart', (0, ruler['x'] + ruler['width'] * .4, ruler['y'] + ruler['height'] / 2))
+    expect(cut).to_have_value('2')
+    page.keyboard.press('ArrowRight')
+    page.locator('#roll-cart').evaluate('button => button.click()')
+    expect(cut).to_have_value('2')
+    expect(page.locator('#mill-reply')).to_be_empty()
+    walking['touch'](cdp, 'touchCancel')
+    expect(cut).to_have_value('3')
+    push_bridge(page, cdp, cart, cut, before)
+    expect(page.locator('#visit-status')).to_have_text('Farm saved.')
+    placed = farm['get_farms'](page)
+    assert placed[0]['revision'] == before[0]['revision'] + 1
+    assert placed[0]['progress'] == {**before[0]['progress'], 'bridge': {'span': 2, 'length': 3}}
+    page.emulate_media(reduced_motion='no-preference')
     roll(page, 'long')
     cut.press('ArrowLeft')
     expect(cut).to_have_value('2')
-    expect(page.locator('#visit-status')).to_have_text('Farm saved.')
-    placed = farm['get_farms'](page)
-    assert placed[0]['progress'] == {**before[0]['progress'], 'bridge': {'span': 2, 'length': 3}}
     cut.press('ArrowRight')
     roll(page, 'long')
     next_load(page)
@@ -77,7 +144,6 @@ def walk_to_mill(page):
     cut.tap(position={'x': box['width'] * .6, 'y': box['height'] / 2})
     expect(cut).to_have_value('3')
     roll(page, 'short')
-    cdp = page.context.new_cdp_session(page)
     box = cut.bounding_box()
     y = box['y'] + box['height'] / 2
     walking['touch'](cdp, 'touchStart', (0, box['x'] + .6 * box['width'], y))
@@ -157,6 +223,11 @@ def temporary_visit(page):
     page.emulate_media(reduced_motion='reduce')
     tap(page, 'Open valley map')
     tap(page, 'Travel to Brook mill')
+    expect(page.locator('#mill-open')).to_be_focused()
+    expect(page.locator('#craft svg')).to_be_visible()
+    page.set_viewport_size({'width': 568, 'height': 320})
+    assert page.locator('#valley').evaluate('el => el.scrollHeight <= el.clientHeight')
+    page.set_viewport_size({'width': 390, 'height': 650})
     tap(page, 'Build a bridge')
     assert page.locator('#mill').evaluate('el => el.scrollWidth <= el.clientWidth')
     expect(page.locator('#kept-board')).to_be_hidden()
