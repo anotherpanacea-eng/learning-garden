@@ -2,6 +2,8 @@ import {BUSINESSES, COLOURS, INGREDIENTS, SCHOOLS, SITES, valley} from './core.m
 import {CauldronRound, availablePickups, ingredients, nextRequest, nextStep} from './cauldron-core.mjs';
 import {attachFarmPanel} from './farm-panel.mjs';
 import {attachLibraryDoor} from './library-door.mjs';
+import {hasArt, paintActor, paintBarn, portrait, showPicture, stamp, townFront} from './paint.mjs';
+import {paintPot} from './pot-picture.mjs';
 import {attachValley} from './valley.mjs';
 
 const byId = id => document.getElementById(id);
@@ -54,11 +56,11 @@ function choice(text, label, action) {
   return button;
 }
 
-function showRecipe(element, recipe, round) {
+function showRecipe(scene, element, recipe, round) {
   const items = Object.entries(recipe.items).map(([item, count]) => {
     const picture = document.createElement('span');
     const ingredient = INGREDIENTS[item];
-    picture.textContent = `${ingredient.icon.repeat(count)} (${round.bag[item] ?? 0})`;
+    for (let i = 0; i < count; i++) picture.append(stamp(scene, item, ingredient.icon));
     picture.setAttribute('role', 'img');
     picture.setAttribute('aria-label', `${count} ${count === 1 ? ingredient.name : ingredient.many} needed, ${round.bag[item] ?? 0} in the bag`);
     return picture;
@@ -92,10 +94,9 @@ function countedNames(needs) {
 function stepWords(step, spoken) {
   const site = siteById[step.site];
   const place = site && names[site.id];
-  const who = site && !spoken ? ` ${site.who}` : '';
   switch (step.code) {
-    case 'first-visit': return `Dragons knocked the barn down! Go and talk to the neighbour${who}.`;
-    case 'visit': return `Someone at the ${place} needs help. Go and talk to them${who}.`;
+    case 'first-visit': return `Dragons broke the barn. Go talk to the neighbour.`;
+    case 'visit': return `Someone at the ${place} needs help. Go and talk to them.`;
     case 'gather': {
       const list = spoken ? countedNames(step.missing)
         : step.missing.map(({item, count}) => INGREDIENTS[item].icon.repeat(count)).join(' ');
@@ -115,11 +116,23 @@ function paintSite(actor, stage) {
   const repaired = stage?.state === 'mended';
   const savedColour = Number.isInteger(stage?.colour) ? COLOURS[stage.colour] : null;
   const colour = Number.parseInt((savedColour ?? COLOURS[0]).slice(1), 16);
+  if (actor.changeBarn) {
+    actor.changeBarn(repaired, colour);
+    return;
+  }
+  if (actor.changeHull) {
+    actor.changeHull(repaired);
+    return;
+  }
   if (actor.site.kind === 'boat') {
     drawing.fillStyle(repaired ? colour : 0x766850).fillPoints([
       {x: -25, y: -6}, {x: 26, y: -6}, {x: 15, y: 8}, {x: -14, y: 8},
     ], true);
     if (repaired) drawing.fillStyle(0xe7e4c7).fillTriangle(-1, -25, -1, -8, 16, -8);
+    return;
+  }
+  if (actor.town) {
+    townFront(drawing, repaired, colour);
     return;
   }
   drawing.fillStyle(repaired ? colour : 0x887367).fillRect(-29, -34, 58, 35);
@@ -151,24 +164,51 @@ export function attachCauldron(scene) {
   // Text draws at a higher resolution so it stays sharp under the camera zoom.
   const textResolution = Math.min(4, Math.ceil((window.devicePixelRatio || 1) * 1.4));
   const markerStyle = {fontFamily: 'system-ui', fontSize: '30px', resolution: textResolution};
-  const buildMarker = actor => scene.add.text(actor.x, actor.y, actor.icon, markerStyle).setOrigin(.5, 1).setDepth(1);
+  const buildMarker = actor => paintActor(scene, actor) ?? scene.add.text(actor.x, actor.y, actor.icon, markerStyle).setOrigin(.5, 1).setDepth(1);
   const itemActors = new Map();
   for (const [label, point] of [['Woods', markers.Woods], ['Willowbank', markers.TownSquare], ['Library', markers.LibraryDoor]]) {
-    scene.add.text(point.x, point.y - (point === markers.LibraryDoor ? 34 : 20), label, {color: '#362e36', backgroundColor: '#fbefd9',
-      padding: {x: 7, y: 4}, fontSize: '16px', resolution: textResolution}).setOrigin(.5, 1);
+    const x = point.x + (point === markers.LibraryDoor ? -69 : -8);
+    const y = point.y - (point === markers.LibraryDoor ? 30 : 95);
+    scene.add.text(x, y, label, {color: '#fff4d2', backgroundColor: '#59432b',
+      fontFamily: 'Georgia, serif', padding: {x: 7, y: 4}, fontSize: '13px', resolution: textResolution}).setOrigin(.5, 1);
   }
   for (const actor of actors) {
+    actor.town = hasArt(scene, 'farmhouse');
     actor.marker = buildMarker(actor);
-    if (actor.site) actor.building = scene.add.graphics().setPosition(actor.x, actor.y - (actor.id === 'barn' ? 33 : 38));
+    if (actor.id === 'barn') paintBarn(scene, actor);
+    if (actor.site) actor.building = scene.add.graphics().setPosition(actor.x, actor.y - (actor.id === 'barn' ? 33 : actor.town && actor.id !== 'boat' ? 64 : 38));
   }
 
+  if (hasArt(scene, 'pot')) byId('stir').prepend(stamp(scene, 'pot', ''));
   const request = byId('barn-request');
   const panel = byId('cauldron-panel');
   const action = byId('farm-action');
+  const yard = byId('hearth');
+  const picture = document.createElement('canvas');
+  picture.id = 'pot-picture';
+  picture.width = 1440;
+  picture.height = 472;
+  let endPicture;
+  function paintMix(event = 'idle', item, problem) {
+    endPicture?.();
+    if (!round.recipe && !round.potion) return;
+    if (!picture.isConnected) yard.append(picture);
+    endPicture = showPicture(scene, picture, paintPot, {
+      pot: {...round.pot}, water: round.water > 0, potion: round.potion,
+      color: SCHOOLS.find(school => school.id === round.school)?.color ?? null,
+      event, item, problem,
+    }, event === 'idle' || event === 'fill' ? 0 : event === 'add' ? 420 : 720);
+  }
+  function clearMix() {
+    endPicture?.();
+    picture.remove();
+  }
+  panel.addEventListener('close', () => { if (!panel.open) clearMix(); });
   const potDrop = byId('pot-drop');
   const mixControls = byId('mix-controls');
   const marks = byId('jug-marks');
   const stirButton = byId('stir');
+  byId('map-sound').append(byId('mute-world').querySelector('svg').cloneNode(true));
   const muteButtons = document.querySelectorAll('[data-mute-world]');
   const hear = byId('hear-request');
   const hearHelp = byId('hear-help');
@@ -268,6 +308,12 @@ export function attachCauldron(scene) {
     for (const actor of actors) {
       if (!actor.marker.visible) continue;
       const distance = Math.hypot(actor.x - hero.x, actor.y - hero.y);
+      // Leave the feet on the action point. Give the two figures room to meet.
+      if (!actor.moored) {
+        const side = actor.id === 'coven' || actor.id === 'library' ? -1 : 1;
+        const gap = Math.max(0, 1 - distance / 45);
+        actor.marker.x = actor.x + side * gap * 37;
+      }
       if (distance > best) continue;
       best = distance;
       nearby = actor;
@@ -295,9 +341,11 @@ export function attachCauldron(scene) {
     const title = requestId === 'barn' ? (mended ? 'The barn is mended!' : valley.barn.request) :
       mended ? `The ${names[requestId]} is mended!` : site.ask;
     byId('barn-title').textContent = title;
+    byId('neighbour').replaceChildren(portrait(scene, requestId));
     byId('barn-pictures').hidden = mended || Boolean(decision);
     byId('barn-pictures').setAttribute('aria-label', `The ${names[requestId]} recipe`);
-    if (!mended) showRecipe(byId('barn-pictures'), site.recipe, round);
+    if (!mended) showRecipe(scene, byId('barn-pictures'), site.recipe, round);
+    byId('help-neighbour').hidden = mended || Boolean(decision) || round.potion || round.job !== requestId;
     hear.hidden = !localVoice() || mended || Boolean(decision);
     byId('deliver-potion').hidden = mended || Boolean(decision) || !round.potion || round.job !== requestId;
     byId('select-request').hidden = mended || Boolean(decision) || round.potion || round.job === requestId;
@@ -315,7 +363,7 @@ export function attachCauldron(scene) {
     hearHelp.hidden = !localVoice();
     if (!recipe) return;
     const divisions = recipe.jug;
-    showRecipe(byId('recipe-pictures'), recipe, round);
+    showRecipe(scene, byId('recipe-pictures'), recipe, round);
     if (markedJob !== round.job) {
       markedJob = round.job;
       const [parts, whole] = recipe.water;
@@ -330,6 +378,7 @@ export function attachCauldron(scene) {
         const button = choice(text, label, () => {
           if (!round.fill(units)) return;
           render();
+          paintMix('fill');
           describe(message, `${waterName(units, divisions)} ready to pour.`, '💧');
           playSound(410);
         });
@@ -354,7 +403,9 @@ export function attachCauldron(scene) {
       add.querySelector('[data-count]').textContent = count;
       add.disabled = !count;
       add.setAttribute('aria-description', `${count} in the bag`);
-      remove.querySelector('[data-items]').textContent = names.icon.repeat(Math.min(inPot, 8));
+      const pictures = remove.querySelector('[data-items]');
+      pictures.replaceChildren();
+      for (let i = 0; i < Math.min(inPot, 8); i++) pictures.append(stamp(scene, item, names.icon));
       remove.querySelector('[data-count]').textContent = inPot;
       remove.disabled = !inPot;
       remove.setAttribute('aria-description', `${inPot} in the pot`);
@@ -366,7 +417,8 @@ export function attachCauldron(scene) {
       const stage = round.places[actor.id];
       paintSite(actor, stage);
       const shop = BUSINESSES.find(business => business.id === stage?.business);
-      actor.marker.setText(shop ? `${actor.icon}${shop.icon}` : actor.icon);
+      if (actor.showShop) actor.showShop(shop);
+      else actor.marker.setText(shop ? `${actor.icon}${shop.icon}` : actor.icon);
     }
     byId('potion-bag').hidden = !round.potion;
     broom.hidden = !round.broom;
@@ -379,7 +431,15 @@ export function attachCauldron(scene) {
   function renderGuide() {
     step = nextStep(round, seen);
     const text = stepWords(step, false);
-    if (guideLine.textContent !== text) guideLine.textContent = text;
+    guide.dataset.step = step.code;
+    if (guideLine.textContent !== text) {
+      guideLine.replaceChildren();
+      for (const token of Array.from(text)) {
+        const item = ingredients.find(key => INGREDIENTS[key].icon === token);
+        guideLine.append(item ? stamp(scene, item, token) : token);
+      }
+      guideLine.normalize();
+    }
     guide.hidden = false;
     hearGuide.hidden = !localVoice();
   }
@@ -437,6 +497,7 @@ export function attachCauldron(scene) {
         describe(byId('barn-result'), '');
       }
       render();
+      if (!actor.site) paintMix();
       (actor.site ? request : panel).showModal();
       playSound(450);
     }
@@ -445,6 +506,7 @@ export function attachCauldron(scene) {
   function addItem(item) {
     if (!round.add(item)) return;
     render();
+    paintMix('add', item);
     describe(message, `Added ${INGREDIENTS[item].name}.`, INGREDIENTS[item].icon);
     playSound(350);
   }
@@ -458,7 +520,7 @@ export function attachCauldron(scene) {
     inner.setAttribute('aria-hidden', 'true');
     const pictures = document.createElement('span');
     pictures.dataset.items = '';
-    if (kind === 'Add') pictures.textContent = ingredient.icon;
+    if (kind === 'Add') pictures.append(stamp(scene, item, ingredient.icon));
     const count = document.createElement('span');
     count.dataset.count = '';
     inner.append(pictures, ' ', count);
@@ -489,7 +551,8 @@ export function attachCauldron(scene) {
       potDrop.classList.remove('ready-to-drop');
       if (!moved) return;
       suppressedClicks.add(source);
-      if (potDrop.contains(document.elementFromPoint(event.clientX, event.clientY))) addItem(item);
+      const target = document.elementFromPoint(event.clientX, event.clientY);
+      if (target === picture || potDrop.contains(target)) addItem(item);
     });
     for (const type of ['pointercancel', 'lostpointercapture']) {
       source.addEventListener(type, event => { if (drag?.id === event.pointerId) cancelDrag(); });
@@ -497,11 +560,14 @@ export function attachCauldron(scene) {
   }
 
   for (const item of ingredients) {
+    const bag = byId('bag-' + item);
+    bag.parentElement.replaceChildren(stamp(scene, item, INGREDIENTS[item].icon), ' ', bag);
     const add = itemControl(item, 'Add', event => { if (!event.detail || !suppressedClicks.has(add)) addItem(item); });
     bindIngredientDrag(add, item);
     const remove = itemControl(item, 'Return', () => {
       if (!round.takeOut(item)) return;
       render();
+      paintMix('remove', item);
       describe(message, `Returned ${INGREDIENTS[item].name}.`, INGREDIENTS[item].icon);
       playSound(300);
     });
@@ -527,6 +593,7 @@ export function attachCauldron(scene) {
   byId('pour').addEventListener('click', () => {
     const poured = round.pour();
     render();
+    if (poured) paintMix('pour');
     describe(message, poured ? 'Water in the pot.' : 'Fill the jug first.', '💧');
     playSound(poured ? 280 : 210);
   });
@@ -537,6 +604,7 @@ export function attachCauldron(scene) {
     const [picture, text] = reaction(result);
     if (result.ok) farms.changed();
     render();
+    paintMix('stir', result.item, result.problem);
     announceStir(text, result.ok && school ? school.spark[0] : picture);
     playSound(result.ok ? 520 + 30 * Math.max(0, SCHOOLS.indexOf(school)) : 230);
     if (result.ok) byId('close-cauldron').focus();
@@ -546,11 +614,13 @@ export function attachCauldron(scene) {
       if (!round.chooseSchool(school.id)) return;
       farms.changed();
       render();
+      paintMix('school');
       describe(message, `${school.name} magic.`, school.spark[0]);
       playSound(490 + SCHOOLS.indexOf(school) * 31);
       byId('close-cauldron').focus();
     }));
   }
+  byId('help-neighbour').addEventListener('click', () => request.close());
   byId('select-request').addEventListener('click', () => {
     if (!round.chooseRequest(requestId)) return;
     farms.changed();
@@ -608,11 +678,13 @@ export function attachCauldron(scene) {
     byId('paint-colours').append(button);
   });
   for (const business of BUSINESSES) {
-    byId('paint-businesses').append(choice(`${business.icon} ${business.name}`, business.name, () => {
+    const button = choice('', business.name, () => {
       decision.business = business.id;
       refreshDecision();
       playSound(460);
-    }));
+    });
+    button.append(stamp(scene, business.id, business.icon), ' ', business.name);
+    byId('paint-businesses').append(button);
   }
   byId('deliver-potion').addEventListener('click', () => beginRepair(false));
   byId('repaint-site').addEventListener('click', () => beginRepair(true));
@@ -621,6 +693,7 @@ export function attachCauldron(scene) {
   function closeMixing() {
     cancelDrag();
     stopHearing();
+    clearMix();
     round.close();
     byId('cauldron-help').open = false;
     describe(message, '');
@@ -633,7 +706,6 @@ export function attachCauldron(scene) {
   broom.addEventListener('click', () => {
     if (!round.broom) return;
     scene.setFlying(!scene.flying);
-    broom.setAttribute('aria-pressed', String(scene.flying));
     describe(worldMessage, scene.flying ? 'You are flying.' : 'Back on the ground.', '🧹');
     playSound(550);
   });
@@ -642,7 +714,6 @@ export function attachCauldron(scene) {
       muted = !muted;
       for (const control of muteButtons) {
         control.setAttribute('aria-pressed', String(muted));
-        control.querySelector('span').textContent = muted ? '🔇' : '🔊';
       }
       if (muted) stopHearing();
     });
@@ -684,7 +755,9 @@ export function attachCauldron(scene) {
     target(point, hero) {
       const matches = actor => actor.marker.visible && Math.abs(point.x - actor.x) < 23 &&
         point.y > actor.y - 36 && point.y < actor.y + 17;
-      const actor = actors.find(matches) ?? [...itemActors.values()].find(matches);
+      const actor = actors.find(matches) ?? [...itemActors.values()].find(matches) ??
+        actors.find(a => !scene.flying && a.marker.visible && (a.onBuilding?.(point) ||
+          (Math.abs(point.x - a.marker.x) < (a.moored ? 28 : 21) && point.y > a.marker.y - 45 && point.y < a.marker.y + 10)));
       if (!actor) return point;
       if (Math.hypot(actor.x - hero.x, actor.y - hero.y) > reach) return actor;
       activate(actor);

@@ -40,6 +40,12 @@ def tap(page, label):
     page.get_by_role('button', name=label, exact=True).tap()
 
 
+def pot_still(picture):
+    # Compare this visit's reduced-motion drawings independently of the dialog's position.
+    expect(picture).to_be_visible()
+    return picture.evaluate('canvas => canvas.toDataURL()')
+
+
 def play_round(browser, server, origin):
     context = browser.new_context(viewport={'width': 1024, 'height': 768}, service_workers='block', has_touch=True, device_scale_factor=2)
     page = context.new_page()
@@ -74,6 +80,7 @@ def play_round(browser, server, origin):
     page.wait_for_function('() => window.__worldWalk().pointer?.x === 456')
     reach(page, 456, 408, 'Pick an acorn')
     reach(page, 552, 312, 'Pick a moonpetal')
+    page.emulate_media(reduced_motion='reduce')
     reach(page, 360, 408, 'Open the cauldron')
     panel = page.get_by_role('dialog', name='Cauldron')
     expect(panel).to_be_visible()
@@ -82,8 +89,17 @@ def play_round(browser, server, origin):
     expect(mute).to_have_attribute('aria-pressed', 'true')
     tap(page, 'Pour')
     expect(page.locator('#round-message')).to_have_text('💧Fill the jug first.')
+    picture = panel.locator('#pot-picture')
+    empty = pot_still(picture)
     tap(page, 'Fill halfway')
+    expect(page.locator('#mix-jug .filled')).to_have_count(1)
+    expect(page.locator('#poured-jug .filled')).to_have_count(0)
+    assert pot_still(picture) == empty, 'selecting a jug fill changed the painted pot'
     tap(page, 'Pour')
+    expect(page.locator('#mix-jug .filled')).to_have_count(0)
+    expect(page.locator('#poured-jug .filled')).to_have_count(1)
+    assert pot_still(picture) != empty, 'pouring left the painted pot empty'
+    page.emulate_media(reduced_motion='no-preference')
     tap(page, 'Fill halfway')
     tap(page, 'Pour')
     expect(page.locator('#poured-jug .filled')).to_have_count(2)
@@ -91,19 +107,31 @@ def play_round(browser, server, origin):
     tap(page, 'Pour')
     expect(page.locator('#poured-jug .jug-picture')).to_have_count(2)
     expect(page.locator('#poured-jug .filled')).to_have_count(3)
+    cdp = context.new_cdp_session(page)
+    acorn = panel.get_by_role('button', name='Add an acorn')
+    in_pot = panel.locator('#remove-acorn [data-count]')
+    ingredient_drag(cdp, acorn, picture, cancel=True)
+    expect(in_pot).to_have_text('0')
+    expect(page.locator('#bag-acorn')).to_have_text('1')
+    ingredient_drag(cdp, acorn, picture)
+    expect(in_pot).to_have_text('1')
+    expect(page.locator('#bag-acorn')).to_have_text('0')
     tap(page, 'Stir')
     expect(page.locator('#round-message')).to_contain_text('Too much water', timeout=1000)
     expect(page.locator('#poured-label')).to_have_text('You poured')
     expect(page.locator('#poured-jug .filled')).to_have_count(3)
     expect(page.locator('#recipe-jug .filled')).to_have_count(1)
+    expect(in_pot).to_have_text('0')
+    expect(page.locator('#bag-acorn')).to_have_text('1')
 
     add_petal = panel.get_by_role('button', name='Add a moonpetal')
     pot = page.locator('#pot-drop')
-    cdp = context.new_cdp_session(page)
     ingredient_drag(cdp, add_petal, pot, cancel=True)
     expect(page.locator('#bag-petal')).to_have_text('2')
     ingredient_drag(cdp, add_petal, pot)
     expect(page.locator('#bag-petal')).to_have_text('1')
+    expect(page.locator('#poured-label')).to_have_text('In the pot')
+    expect(page.locator('#poured-jug .filled')).to_have_count(0)
     add_petal.press('Enter')
     expect(page.locator('#remove-petal [data-items]')).to_have_text('🌸🌸')
     tap(page, 'Add an acorn')
@@ -114,13 +142,23 @@ def play_round(browser, server, origin):
     expect(page.locator('#remove-petal [data-count]')).to_have_text('2')
     expect(page.locator('#mix-jug .filled')).to_have_count(1)
     panel.get_by_role('button', name='Pour', exact=True).press('Enter')
+    page.emulate_media(reduced_motion='reduce')
     tap(page, 'Stir')
     expect(page.locator('#round-message')).to_contain_text('A mending potion!', timeout=1000)
+    bottle = pot_still(picture)
+    tap(page, 'Choose Fire magic')
+    fire = pot_still(picture)
+    assert fire != bottle, 'choosing Fire did not change the bottle'
     page.keyboard.press('Escape')
     expect(panel).to_have_count(0)
     expect(page.get_by_role('button', name='Mute world sounds')).to_have_attribute('aria-pressed', 'true')
     expect(page.locator('#potion-bag')).to_be_visible()
     expect(page.locator('#bag-petal')).to_have_text('0')
+    tap(page, 'Open the cauldron')
+    expect(page.locator('#mix-done')).to_contain_text('Take the potion to the barn')
+    assert pot_still(picture) == fire, 'the carried bottle changed on reopening'
+    tap(page, 'Close cauldron')
+    page.emulate_media(reduced_motion='no-preference')
 
     tap_world(page, 264, 408)
     neighbour = page.get_by_role('button', name='Talk to the neighbour')
@@ -129,7 +167,8 @@ def play_round(browser, server, origin):
     camera = walking['state'](page)['camera']
     canvas = page.locator('canvas').bounding_box()
     scale = canvas['width'] / camera['width']
-    barn_view = {'x': canvas['x'] + (230 - camera['x']) * scale, 'y': canvas['y'] + (315 - camera['y']) * scale,
+    # Check the repaired roof and hayloft beside Pip, clear of the guide and traveller.
+    barn_view = {'x': canvas['x'] + (155 - camera['x']) * scale, 'y': canvas['y'] + (399 - camera['y']) * scale,
                  'width': 68 * scale, 'height': 60 * scale}
     broken_barn = page.screenshot(clip=barn_view)
     neighbour.tap()

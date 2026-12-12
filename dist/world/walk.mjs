@@ -1,4 +1,6 @@
 import Phaser from './vendor/phaser.esm.min.js';
+import {paintLandscape} from './landscape.mjs';
+import {hasArt, paintObstacles, paintedHero} from './paint.mjs';
 import {attachCauldron} from './cauldron.mjs';
 import {canStand, farmFromTiled, flightPoint, landingPoint, routeTo, walkBy} from './walk-core.mjs';
 
@@ -53,6 +55,7 @@ function drawHero(scene, x, y) {
 class FarmScene extends Phaser.Scene {
   preload() {
     this.load.tilemapTiledJSON('farm', './maps/farm.json');
+    this.load.atlas('willowbank', './art/willowbank.png', './art/willowbank.json');
     this.load.image('farm-tiles', './maps/farm-tiles.png');
   }
 
@@ -63,14 +66,22 @@ class FarmScene extends Phaser.Scene {
       this.farm = farmFromTiled(farmData);
       const farmTiles = this.make.tilemap({key: 'farm'});
       const tileset = farmTiles.addTilesetImage('Farm', 'farm-tiles');
-      farmTiles.createLayer('Ground', tileset);
-      farmTiles.createLayer('Obstacles', tileset);
+      this.still = window.matchMedia('(prefers-reduced-motion: reduce)');
+      farmTiles.createLayer('Ground', tileset).setDepth(-3);
+      try {
+        this.glints = paintLandscape(this, farmData);
+      } catch {
+        // The tiled ground remains playable if a canvas allocation fails.
+      }
+      if (hasArt(this, 'farmhouse')) paintObstacles(this, farmData);
+      else farmTiles.createLayer('Obstacles', tileset).setDepth(-1);
       this.target = this.add.graphics();
       // The guide arrow, drawn once pointing down; drawPointer moves and turns it.
       const tip = [{x: -13, y: -13}, {x: 13, y: -13}, {x: 0, y: 13}];
       this.pointer = this.add.graphics().setDepth(3).setVisible(false)
         .fillStyle(0xffd360).lineStyle(4, 0x504229).strokePoints(tip, true).fillPoints(tip, true);
-      this.hero = drawHero(this, this.farm.spawn.x, this.farm.spawn.y).setDepth(.5);
+      const draw = hasArt(this, 'hero') ? paintedHero : drawHero;
+      this.hero = draw(this, this.farm.spawn.x, this.farm.spawn.y).setDepth(.5);
       const camera = this.cameras.main;
       camera.setBackgroundColor('#94b873');
       camera.setBounds(0, 0, farmTiles.widthInPixels, farmTiles.heightInPixels);
@@ -145,9 +156,9 @@ class FarmScene extends Phaser.Scene {
     const perCss = view.height / Math.max(1, canvasBox.height);
     const top = view.y + Math.max(34, ((guideBox?.bottom ?? canvasBox.top) - canvasBox.top) * perCss + 22);
     const left = view.x + 34, right = view.right - 34, bottom = view.bottom - 74;
-    if (point.x > left && point.x < right && point.y - 74 > top && point.y < bottom) {
+    if (point.x > left && point.x < right && point.y - 86 > top && point.y < bottom) {
       // A bouncing arrow above the next place to go.
-      arrow.setPosition(point.x, point.y - 52 - Math.abs(Math.sin(time / 260)) * 9).setRotation(0);
+      arrow.setPosition(point.x, point.y - 64 - (this.still.matches ? 0 : Math.abs(Math.sin(time / 260)) * 6)).setRotation(0);
       return;
     }
     // Off screen: an arrow on the edge of that area, pointing the way.
@@ -232,6 +243,7 @@ class FarmScene extends Phaser.Scene {
   setFlying(active) {
     this.stopWalking();
     this.flying = active;
+    document.getElementById('broom-mode').setAttribute('aria-pressed', String(active));
     this.hero.setAlpha(active ? .8 : 1);
     if (!active) {
       const land = landingPoint(this.farm, this.hero);
@@ -270,6 +282,8 @@ class FarmScene extends Phaser.Scene {
 
   update(time, elapsed) {
     if (!this.cauldron) return;
+    this.glints?.(time);
+    this.hero.step?.(time, this.flying, this.still.matches);
     this.cauldron.setNearby(this.hero);
     this.drawPointer(this.cauldron.guideTarget(this.hero), time);
     let budget = WALK_SPEED * Math.min(elapsed, 90) / 1000;
