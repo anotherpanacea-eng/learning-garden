@@ -6,6 +6,7 @@
   <title>Willowbank · After the Storm</title>
   <link rel="icon" href="../garden.svg" type="image/svg+xml">
   <link rel="stylesheet" href="./walk.css">
+  <link rel="stylesheet" href="./mill.css">
 </head>
 <body>
   <header>
@@ -37,6 +38,7 @@
       <div id="knob" aria-hidden="true"></div>
     </div>
     <div id="field-actions">
+      <button id="nearby-place" type="button" hidden></button>
       <div id="bag-bits" role="group" aria-label="Bag">
         <span role="img" aria-label="0 moonpetals">🌸 <span id="bag-petal">0</span></span>
         <span role="img" aria-label="0 acorns">🌰 <span id="bag-acorn">0</span></span>
@@ -186,7 +188,54 @@
     </div>
     <div id="local-stop">
       <p id="stop-story"></p>
+      <button id="mill-open" type="button" hidden>Build a bridge</button>
       <button id="visit-room"></button>
+    </div>
+  </dialog>
+
+  <dialog id="mill" aria-labelledby="mill-ask">
+    <div class="dialog-heading">
+      <h1 id="mill-ask">Brook mill</h1>
+      <button id="mill-hear" type="button" aria-label="Hear the request" hidden>Hear</button>
+      <button id="mill-sound" data-mute-world type="button" aria-label="Mute world sounds" aria-pressed="false"></button>
+      <button id="mill-close" type="button" aria-label="Back to Brook mill">×</button>
+    </div>
+    <p id="mill-message" role="status"></p>
+    <div id="mill-play" hidden>
+      <div id="mill-picture">
+        <div id="mill-stage" aria-hidden="true"></div>
+        <div id="measure">
+          <div id="rule" aria-hidden="true">
+            <span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span>
+          </div>
+          <svg aria-hidden="true" id="wood-tool" viewBox="0 0 58 55">
+            <g stroke="#4b342b" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+              <path d="M29 2v12" stroke="#a52b23" stroke-width="3"/>
+              <path fill="#e4e9e6" d="M8 22l41 2v10l-5 5-3-4-5 4-3-4-5 4-3-4-5 4-3-4-5 4-4-5z"/>
+              <path d="M15 28h23" stroke="#fff"/>
+              <path fill="#da7140" fill-rule="evenodd" d="M12 28l-1 7-9-1 1-18q1-6 8-6h14l5 5-4 13zM9 16v6h12l1-6z"/>
+              <circle cx="26" cy="20" r="1.5" fill="#efcf7c"/>
+            </g>
+          </svg>
+          <button type="button" id="shorten" aria-label="One space shorter">−</button>
+          <button type="button" id="lengthen" aria-label="One space longer">+</button>
+          <output class="mill-sr" id="cut-count" for="board-length"></output>
+          <input id="board-length" type="range" min="0" max="5" step="1" value="0" aria-label="Cut plank" aria-describedby="mill-width">
+        </div>
+      </div>
+      <p class="mill-sr" id="mill-width"></p>
+      <p id="mill-reply" role="status"></p>
+      <div id="mill-tools">
+        <button id="mill-help" type="button" aria-expanded="false" aria-controls="mill-example">Help</button>
+        <div id="cart-tools">
+          <button id="kept-board" type="button" hidden></button>
+          <button id="next-load" type="button">Next load</button>
+          <button id="roll-cart" type="button">Roll</button>
+        </div>
+        <div id="mill-example" hidden>
+          <button id="example-board" type="button"></button>
+        </div>
+      </div>
     </div>
   </dialog>
 

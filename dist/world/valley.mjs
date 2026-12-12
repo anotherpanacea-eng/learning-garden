@@ -1,6 +1,7 @@
 import {valley as content} from './core.mjs';
 import {advanceDay} from './valley-core.mjs';
 import {hasArt, sprite, stamp} from './paint.mjs';
+import {attachMill} from './mill.mjs';
 import {playEvening} from './evening.mjs';
 
 const byId = id => document.getElementById(id);
@@ -43,7 +44,11 @@ function pennant(g, colour, x, y, width) {
   g.lineStyle(2, 0xffd869).lineBetween(x + 1, y + h - 1, x + width - 1, y + h / 2);
 }
 
-export function attachValley(scene, round, farms, library, playSound) {
+export function attachValley(scene, round, farms, library, audio) {
+  const {playSound} = audio;
+  const mill = attachMill(round, farms, refresh, audio);
+  const toMill = byId('mill-open'), near = byId('nearby-place');
+  const crossing = scene.add.graphics().setDepth(-.65).setPosition(973, 628).setRotation(.35);
   const map = byId('valley-map'), panel = byId('valley');
   const actions = byId('day-actions'), craft = byId('craft'), visit = byId('visit-room');
   const unfold = byId('unfold'), evening = byId('evening');
@@ -69,6 +74,19 @@ export function attachValley(scene, round, farms, library, playSound) {
   function refresh() {
     const {lantern: light, pennant: flag, phase, colour} = round.day ?? {};
     painting.clear();
+    crossing.clear();
+    if (round.bridge) {
+      // The map's ford is fixed in world units. Divide that same bank-to-bank
+      // distance by the saved span. Any extra board rests on the far bank.
+      const unit = 44 / round.bridge.span;
+      for (let i = 0; i < round.bridge.length; i++) {
+        const x = unit * i;
+        crossing.fillStyle(0x573822).fillRoundedRect(x, -10, unit, 24, 2);
+        crossing.fillStyle(i >= round.bridge.span ? 0xf2bd62 : 0xc68649).fillRoundedRect(x + .6, -10, unit - 1.2, 21, 2);
+        crossing.lineStyle(1, 0xffdb90).lineBetween(x + 2, -7, x + 2, 8);
+        for (const y of [-6, 7]) crossing.fillStyle(0x70432c).fillCircle(x + unit / 2, y, 1.5);
+      }
+    }
     carried.clear();
     document.body.classList.toggle('dusk', phase === 'dusk');
     if (phase === 'hang') {
@@ -170,6 +188,7 @@ export function attachValley(scene, round, farms, library, playSound) {
       day.pennant && 'Ferry · ' + day.pennant + ' pennant',
     ].filter(Boolean).join('   /   ');
     byId('stop-story').textContent = current ? current.story : 'Choose a place to travel there.';
+    toMill.hidden = current?.id !== 'mill';
     visit.hidden = !current;
     if (current) visit.textContent = 'Visit ' + current.room + ' online';
     panel.scrollTop = 0;
@@ -205,18 +224,36 @@ export function attachValley(scene, round, farms, library, playSound) {
     if (!document.querySelector('dialog[open]')) map.focus({preventScroll: true});
   });
   function reset() {
+    mill.close();
     stopScene();
     if (panel.open) panel.close();
   }
   window.addEventListener('pagehide', reset);
-  map.hidden = false;
-  map.addEventListener('click', () => {
+  let lastStop;
+  function nearby() {
+    const stop = here();
+    if (stop === lastStop) return;
+    lastStop = stop;
+    near.hidden = !stop;
+    if (!stop) return;
+    const label = document.createElement('span');
+    label.textContent = stop.name;
+    near.setAttribute('aria-label', 'Explore ' + stop.name);
+    near.replaceChildren(stamp(scene, pins[stop.id][0], stop.icon), label);
+  }
+  function open(view) {
     scene.stopWalking();
-    draw(round.day?.phase === 'dusk' && here()?.id === 'farm' ? 'arrival' : 'map');
+    draw(view);
     panel.showModal();
     actions.firstElementChild.focus({preventScroll: true});
     panel.scrollTop = 0;
+  }
+  toMill.addEventListener('click', () => { if (here()?.id === 'mill') void mill.open(); });
+  near.addEventListener('click', () => { if (here()) open('arrival'); });
+  map.hidden = false;
+  map.addEventListener('click', () => {
+    open(round.day?.phase === 'dusk' && here()?.id === 'farm' ? 'arrival' : 'map');
   });
   refresh();
-  return {refresh() { reset(); refresh(); }, get open() { return panel.open; }};
+  return {nearby, refresh() { reset(); refresh(); }, get open() { return panel.open; }};
 }

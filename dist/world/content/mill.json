@@ -1,0 +1,27 @@
+{
+  "loads": [
+    {
+      "cargo": "flour",
+      "span": 2,
+      "ask": "Can my flour cross?",
+      "cheer": "Perfect fit! The flour is dry."
+    },
+    {
+      "cargo": "apples",
+      "span": 4,
+      "ask": "Can my apples cross?",
+      "cheer": "Right to the edge! No bruises."
+    },
+    {
+      "cargo": "parcels",
+      "span": 3,
+      "ask": "Can my parcels cross?",
+      "cheer": "A perfect fit. The letters are dry!"
+    }
+  ],
+  "none": "No board! A fish caught the wheel.",
+  "short": "Too short! The wheel got a bath.",
+  "long": "A runway! The cart made it across.",
+  "hint": "Start at zero. Count the spaces between marks.",
+  "example": "A little puddle is one space wide."
+}
