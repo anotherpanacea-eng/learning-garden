@@ -52,3 +52,24 @@ The painted cart looks touchable. Let a player tap the waiting cart to send it, 
 - A moving mill wheel and a little water kicked up by the turning paddles can bring the scene to life. Keep the water behind the measurement and cargo. No continuous repaint when the page is hidden, no changing feedback on its own and no animation requirement to play. Keep an unmoving view for reduced motion.
 
 Test real touch and keyboard with the picture and the existing Roll button, a short, exact and long board, a reversal, cancelled and competing gestures, Help and interrupts. Check placement and the lack of a save before release. Inspect the initial pose, the hand-held pose, splash, greeting and return at tablet and phone sizes including 568 × 320. Verify a slow, failed and retried opening and online and offline travel. Work on the private draft only. No new score, chapter, recorded attempt or storage field.
+
+## The bridge from the path
+
+A second walk back from the workbench shows the two-space gap bridged by a five-space plank slipping off the path. The traveller’s boots hide part of the first extra space. The planks are hard to count from the path, and at the workbench the extra length looks like the span itself.
+
+### A little woodwork
+
+Use the same warm finish, nailheads and visible joins at both scales. Give the portion beyond the far bank a light gold end grain, including a distinctive mark or texture so that its colour is never the only cue. Keep the bank edge visible in front of the plank. Every unit on one board has the same width, including any extra over the bank. It’s one plank cut to a number of spaces. A long plank still works. Keep the gap, ruler and starting zero together. Preserve both worked examples, the empty crossing, the text response and the visible splash.
+
+As the child pushes the cart by hand, let the current space catch the light beneath the leading wheel. Use the actual wheel and the plank from the picture. Keep registration in both directions, distinguish the edge from the next space, and leave nothing lit beyond the last board. No marks for an empty plank. This is touch feedback. Do not count a preview as a roll, change a result or give a success cue before release. A still view follows the child’s hand without autonomous animation. A tap or Roll can still play the whole crossing, with the current immediate sound and caption. Release, interruption, reversal and another go must leave no trace of a previous highlight.
+
+### At the mill door
+
+- Seat the crossing squarely on the painted track. The ford, water and the two end points where the plank meets land must agree. Adjust local brushwork if necessary. Keep arrival, movement, all ten destinations and their interaction points unchanged. On map arrival the traveller’s feet must be clear of the full board. It is fine to walk over it on foot.
+- Keep the same fixed distance between the banks on the path. Divide it into the saved number of equal spaces. This view is a miniature of each job. The workbench remains the common scale for comparing the length of different jobs. Preserve all valid earlier bridges, including a one-space span under a five-space plank.
+- Let the ginger cat from the cart greet a returning player at the mill after a successful crossing. A little raised paw beside the flour sacks or door is enough. Use the established original character design. Keep it separate from the board, an errand in hand, the traveller and the reach of actual controls. No new action, text prompt or waiting step. Show a still pose under reduced motion and an empty doorstep on a farm without a bridge. The crossing must remain visible even if the cat picture fails to load.
+- Keep the current optional v1 bridge record and restore handling. No new state in the farm, load-specific claim the saved data could not support, score, performance record or change to teaching scope. The same 623 M5 study, endpoints, comparison and optional Help apply.
+
+### Play checks
+
+Compare short, exact and long pieces on the bench and look for the matching finish on the path. Inspect the two-space gap with five spaces of wood and a close four-space fit, the one-space older bridge, and a farm with no bridge. Check the real wheel positions on push and reversal, the unchanged controls and absence of writes before release, still mode, a change of farm, return after sleep and a real offline reload. Exercise keyboard and touch, the smallest landscape and narrow portrait with the place button and bag, and a detour while carrying the lantern. Recheck the integrated first walk, source tests and offline generation.
