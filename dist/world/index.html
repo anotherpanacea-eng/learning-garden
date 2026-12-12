@@ -234,7 +234,10 @@
     <p id="keeper-wait" role="status"></p>
     <div id="keeper-book" hidden>
       <div id="keeper-picture">
-        <canvas width="1440" height="920" id="keeper-scene" role="img"></canvas>
+        <div id="keeper-frame">
+          <canvas width="1440" height="920" id="keeper-scene" role="img"></canvas>
+          <div id="keeper-doors" hidden></div>
+        </div>
         <div id="keeper-overlay" hidden>
           <button id="keeper-river">Follow the brook</button>
           <button id="keeper-orchard" aria-pressed="false">Orchard now</button>

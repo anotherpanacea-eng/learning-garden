@@ -1,6 +1,6 @@
 /* Generated for dist/world by scripts/build-world-offline.mjs. */
 const generation = {
-  "fingerprint": "420ea5e2b12726247af90071a10c02a9288bce8a5497309bb0b2eed7a12fafd4",
+  "fingerprint": "15581751cb227e9803499b4904694bb31835da03e442fb7ebeb906648f93acee",
   "assets": [
     [
       "archive-core.mjs",
@@ -17,6 +17,22 @@ const generation = {
     [
       "art/willowbank.png",
       "896981fc37f629a338bcdc698ab30540976a896fbce3195187f0a6921395ef42"
+    ],
+    [
+      "ask-around.mjs",
+      "6ad1ecca4434a1b310713da52bc040e7a6fc0df8c7ef2995668365618f236712"
+    ],
+    [
+      "ask-houses.mjs",
+      "a626377819b21a4b09a741af638d125c3df026df22e95995a264d3b69c8ad52a"
+    ],
+    [
+      "ask-places.mjs",
+      "33aa4cda7804f6d49b0a0f39db1df15f21dab1430135e329e9dc3edd1228711a"
+    ],
+    [
+      "ask-street.mjs",
+      "a387f749a209fa570963c168b67b3b1c41e3d0689b45a5010c769774f89da27c"
     ],
     [
       "barn-picture.mjs",
@@ -56,7 +72,7 @@ const generation = {
     ],
     [
       "content/first-page.json",
-      "4a21ddaebf38a235c9ca21c9a576ff459945b87ef8f2de271436921664cca46d"
+      "9eea67c8d28f4feacdac83bc778f6c4d99d7bec6972b2f8656d7c68a02c876a8"
     ],
     [
       "content/mill.json",
@@ -112,15 +128,15 @@ const generation = {
     ],
     [
       "first-page-core.mjs",
-      "e8a6a6e5ab23cdccbf767a0249400b827f80f192a4a3d00bb3d28194a35073b1"
+      "295f220e5cc0e73d48a9b8372e34a0dd4b9eb938a91ae4becd27b89eaba769eb"
     ],
     [
       "first-page.css",
-      "3b6f2f3e7c54b363e888a48aea0b640944dd7c368b2944847d4d479dada58a48"
+      "c65425a1926de8c6e615d5d54edc7a741051472faf30970fd21e2cbeb8efc193"
     ],
     [
       "first-page.mjs",
-      "6f7c3f829576798a060685f7e7d83b3b2d11b7db177191b371bb24ddd0f5a8a7"
+      "da112c31b93f288b99a3154c279fd6ada9cb4b144554c3e3cfcf4d191d14f011"
     ],
     [
       "glass.mjs",
@@ -144,7 +160,7 @@ const generation = {
     ],
     [
       "index.html",
-      "a4b98e5dcbbc1c0e731f4b1eed69e5e86b6cd18c8f1eb366e70e3cce999e44ae"
+      "db0e890f9f31d6e4eb0ab870de03077300fbbff5dfcc379a2b6a75b3dc22005f"
     ],
     [
       "keepers-map.mjs",
@@ -280,7 +296,7 @@ const generation = {
     ],
     [
       "valley.mjs",
-      "502ce913aa633920a154570c7aef625da147a6e9a86274780a71dbcc28721be5"
+      "f7aae4cc2cf6b3ecd658c0c09867323c5a241c6d023126a2a5c2a91507df5787"
     ],
     [
       "vendor/phaser.esm.min.js",
@@ -304,7 +320,7 @@ const generation = {
     ],
     [
       "voices/cues.mjs",
-      "1bc54b29b52fc1f9ee50059a8970de6abe5295d7bc1c1dda584d029daa3d77b0"
+      "27b6eb1e67869ec110662d410e4000add95d970707eb957b93bd1f1c4ea478b9"
     ],
     [
       "voices/guide.mp3",
@@ -337,6 +353,10 @@ const generation = {
     [
       "voices/stage.mp3",
       "40ace9c2495bacee2ba84eb059ade54faae4fea079c881cd22620a969fda851b"
+    ],
+    [
+      "voices/visits.mp3",
+      "19485c6097096b670f8ba19981a54247b5b0c20a5663f2d3cc4df79cbd2e3800"
     ],
     [
       "walk-core.mjs",

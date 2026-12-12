@@ -452,7 +452,8 @@ export function attachValley(scene, round, farms, library, audio) {
       day.pennant && 'Ferry · ' + day.pennant + ' pennant',
     ].filter(Boolean).join('   /   ');
     mailStrip();
-    byId('story-map').hidden = watching || (folded && current.id !== 'farm' && current !== cafe);
+    story.entrance(folded ? current.id : null,
+      !watching && (!folded || current.id === 'farm' || current === cafe));
     toBook.hidden = current?.id !== 'paris';
     toQuay.hidden = current !== landing;
     toReed.hidden = !['marsh', 'vadoalto'].includes(current?.id);

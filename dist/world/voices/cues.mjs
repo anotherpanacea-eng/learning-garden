@@ -49,4 +49,11 @@ export const cues = {
   "tables-3": ["counts", 4.965, 2.565],
   "tables-4": ["counts", 7.57, 2.61],
   "tables-5": ["counts", 10.22, 2.67],
+  "ask-question": ["visits", 0, 3.147],
+  "ask-cafe": ["visits", 3.187, 3.361],
+  "ask-bakery": ["visits", 6.588, 3.527],
+  "ask-library": ["visits", 10.155, 2.147],
+  "ask-post": ["visits", 12.342, 3.88],
+  "ask-gate": ["visits", 16.262, 3.553],
+  "ask-mill": ["visits", 19.855, 6.635],
 };

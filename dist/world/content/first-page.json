@@ -115,5 +115,92 @@
   "back": "Back to the old map",
   "away": "Put the map away",
   "words": "Two river words",
-  "served": "Tables served"
+  "served": "Tables served",
+  "visits": {
+    "label": "Ask around",
+    "street": "Who keeps the Ways?",
+    "chapter": "Pip’s rounds",
+    "memory": "Pip remembers · Before supper",
+    "caption": "Choose a place to knock.",
+    "alt": "Six places on a winding street. The little red seals show where Pip has asked.",
+    "prompt": "Pip tucks the label under his paw. One of these neighbours might know who it belongs to.",
+    "address": [
+      "To the Keeper of the Ways",
+      "Willowbank, by Willow Brook"
+    ],
+    "question": "Pip asks, “Are you the Keeper of the Ways?”",
+    "wonder": "Pip wonders",
+    "again": "Watch again",
+    "back": "Back to the book",
+    "around": "Back to the street",
+    "places": [
+      {
+        "id": "cafe",
+        "name": "Café",
+        "who": "Ember",
+        "play": "Ask Ember",
+        "answer": "“I’d remember a title like that. I’d want one!”",
+        "clue": "I’d want one",
+        "thought": "Wanting a title isn’t the same as having it. What would you put on Ember’s crown?",
+        "caption": "A title fit for a dragon.",
+        "alt": "Ember stands on a stool and tries on a napkin crown while Pip holds the label."
+      },
+      {
+        "id": "bakery",
+        "name": "Bakery",
+        "who": "The baker",
+        "play": "Ask the baker",
+        "answer": "“I keep bread. Your pages are drying nicely.”",
+        "clue": "I keep bread",
+        "thought": "The baker keeps bread. What might a Keeper of the Ways look after?",
+        "caption": "The warmest sill in Willowbank.",
+        "alt": "A rabbit baker holds a loaf beneath the warm windowsill where the damp pages curl. Pip holds the wrapper."
+      },
+      {
+        "id": "library",
+        "name": "Library",
+        "who": "The librarian",
+        "play": "Ask the librarian",
+        "answer": "“I’ve seen those words somewhere.”",
+        "clue": "somewhere",
+        "thought": "That could have been a book. Or a street sign. Did the librarian say which?",
+        "caption": "Somewhere on these shelves?",
+        "alt": "Behind a big book, the librarian peers over slipping spectacles at the label. A ladder leans against the high shelves."
+      },
+      {
+        "id": "post",
+        "name": "Post office",
+        "who": "Dot",
+        "play": "Ask Dot",
+        "answer": "“Two Keenes and a Mrs Keeping, who says it isn’t her.”",
+        "clue": "Mrs Keeping",
+        "thought": "Keeping sounds a lot like Keeper. What does Mrs Keeping herself say?",
+        "caption": "Special delivery for Dot’s hat.",
+        "alt": "Dot sorts the letters. One lands on her cap as Pip watches."
+      },
+      {
+        "id": "gate",
+        "name": "Ribbon gate",
+        "who": "Bramble",
+        "play": "Ask Bramble",
+        "answer": "“I keep a gate. That’s different. Probably.”",
+        "clue": "Probably",
+        "thought": "Did Bramble sound certain? Try saying the last word with a long pause before it.",
+        "caption": "Keep an eye on that string.",
+        "alt": "Bramble pauses at her gate. A magpie reaches for the string on Pip’s wrapper."
+      },
+      {
+        "id": "mill",
+        "name": "Mill",
+        "who": "The miller",
+        "play": "Ask the miller",
+        "answer": "“An old grey heron read the flood post here. Very patient with the cat. I never knew their name.”",
+        "clue": "read the flood post",
+        "thought": "The miller remembers a bird reading the marks. Did she say the heron was the Keeper?",
+        "caption": "The marks on the post show how high the water was.",
+        "alt": "Pip holds the wrapper beside a turning mill wheel. The miller remembers a tall grey heron reading a marked post with a cat curled at its feet."
+      }
+    ],
+    "asked": "Pip has already asked here."
+  }
 }

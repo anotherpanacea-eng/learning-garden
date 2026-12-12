@@ -2,6 +2,7 @@ import {valley} from './core.mjs';
 import {openAt, readings} from './first-page-core.mjs';
 import {showPicture} from './paint.mjs';
 import {paintMap} from './keepers-map.mjs';
+import {askingAround} from './ask-around.mjs';
 import {paintWindow} from './storm-window.mjs';
 
 const byId = id => document.getElementById(id);
@@ -44,7 +45,8 @@ export function attachFirstPage(scene, round, farms, refresh, audio, serve) {
     tag.innerHTML = '<svg viewBox="0 0 36 36" aria-hidden="true" stroke="#61391c" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round">' + covers[cover] + '</svg>';
     const label = cover === 'map' ? 'The Keeper’s Pages' : cover === 'drying' ? 'Pip’s pages' : 'Pip’s parcel';
     tag.setAttribute('aria-label', label);
-    tag.title = link.textContent = label;
+    tag.title = label;
+    if (!link.dataset.ask) link.textContent = label;
     tag.hidden = false;
   }
   function keep(change) {
@@ -159,6 +161,9 @@ export function attachFirstPage(scene, round, farms, refresh, audio, serve) {
         button(actions, pack.away, close);
         break;
     }
+    if ((parcel || page) && ['drying', 'supper', 'feast', 'map'].includes(name)) {
+      button(actions, pack.visits.label, () => showVisit());
+    }
     if (page && !map) go(pack.back, 'map');
     if (map || name === 'drying' || name === 'supper' || (name === 'feast' && parcel)) go(pack.replay, 'storm');
     picture(map ? 0 : 2800);
@@ -166,7 +171,47 @@ export function attachFirstPage(scene, round, farms, refresh, audio, serve) {
     el('title').focus({preventScroll: true});
     dialog.scrollTop = 0;
   }
-  async function open() {
+  function showVisit(place) {
+    if (!dialog.open) return;
+    audio.stopHearing();
+    stop?.();
+    const text = pack.visits;
+    const answer = text.places.find(item => item.id === place);
+    let asked = round.story?.asked ?? [];
+    if (answer && !asked.includes(place)) {
+      asked = [...asked, place];
+      keep({asked});
+    }
+    el('chapter').textContent = round.story?.page ? text.memory : text.chapter;
+    el('title').textContent = answer?.who ?? text.street;
+    el('wait').hidden = true;
+    el('book').hidden = false;
+    el('overlay').hidden = amounts.hidden = el('words').hidden = true;
+    el('notes').replaceChildren();
+    actions.replaceChildren();
+    cues = ['ask-question'];
+    narration = text.question;
+    if (answer) {
+      cues.push('ask-' + place);
+      narration += ' ' + answer.answer;
+      button(actions, text.around, () => showVisit());
+    }
+    button(actions, text.back, () => show(current));
+    stop = askingAround(scene, text, place, asked, showVisit);
+    updateVoice();
+    el('title').focus({preventScroll: true});
+    dialog.scrollTop = 0;
+  }
+  // The street and the three matching stops lead to the same conversations.
+  function entrance(stop, normal) {
+    const id = stop === 'ribbon' ? 'gate' : stop;
+    const asks = {mill: 'Ask the miller', cafe: 'Ask Ember', gate: 'Ask Bramble'};
+    const direct = (round.story?.parcel || round.story?.page) && asks[id];
+    link.hidden = !normal && !direct;
+    link.textContent = direct || tag.title;
+    link.dataset.ask = direct ? id : '';
+  }
+  async function open(place) {
     if (dialog.open) return;
     const turn = ++visit;
     scene.stopWalking();
@@ -189,7 +234,9 @@ export function attachFirstPage(scene, round, farms, refresh, audio, serve) {
         return;
       }
     }
-    show(openAt(round.story));
+    current = openAt(round.story);
+    if (place && (round.story?.parcel || round.story?.page)) showVisit(place);
+    else show(current);
   }
   function close() {
     if (!dialog.open) return;
@@ -207,7 +254,7 @@ export function attachFirstPage(scene, round, farms, refresh, audio, serve) {
     if (!dialog.open || el('book').hidden) return;
     void audio.read(cues, narration, voiceStatus);
   });
-  tag.addEventListener('click', open);
-  link.addEventListener('click', open);
-  return {open, close, refresh: reminder, active: () => dialog.open};
+  tag.addEventListener('click', () => open());
+  link.addEventListener('click', () => open(link.dataset.ask));
+  return {open, close, entrance, refresh: reminder, active: () => dialog.open};
 }
