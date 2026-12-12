@@ -200,7 +200,7 @@ def play_round(browser, server, origin):
     expect(neighbour).to_be_visible()
     walking['wait_for_position'](page, 264, 408)
     camera = walking['state'](page)['camera']
-    canvas = page.locator('canvas').bounding_box()
+    canvas = page.locator('#game canvas').bounding_box()
     scale = canvas['width'] / camera['width']
     # Check the repaired roof and hayloft beside Pip, clear of the guide and traveller.
     barn_view = {'x': canvas['x'] + (155 - camera['x']) * scale, 'y': canvas['y'] + (399 - camera['y']) * scale,

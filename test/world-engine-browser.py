@@ -195,7 +195,7 @@ def walk_landscape(page, context, origin, server):
     assert_still(page)
     assert page.locator('#knob').evaluate('knob => knob.style.transform') == ''
 
-    canvas = page.locator('canvas').bounding_box()
+    canvas = page.locator('#game canvas').bounding_box()
     x, y = canvas['width'] * .55, canvas['y'] + canvas['height'] * .4
     touch(cdp, 'touchStart', (0, x, y))
     touch(cdp, 'touchMove', (0, x + 42, y + 27))
@@ -232,7 +232,7 @@ def walk_landscape(page, context, origin, server):
     page.set_viewport_size({'width': 820, 'height': 1180})
     page.wait_for_function('''() => {
         const {camera, routeSteps} = window.__worldWalk();
-        const canvas = document.querySelector('canvas').getBoundingClientRect();
+        const canvas = document.querySelector('#game canvas').getBoundingClientRect();
         return canvas.width === 820 && canvas.height === 1180 && Math.abs(camera.width / camera.height - 820 / 1180) < 1e-3 && !routeSteps;
     }''')
     assert math.dist(position(page), (552, 432)) > 1, 'the old route finished instead of stopping'
@@ -271,7 +271,7 @@ def walk_small_portrait(browser, origin):
     page.get_by_role('button', name='Try again').tap()
     start_visit(page)
     assert state(page)['renderer'] == 1, state(page)
-    canvas = page.locator('canvas').bounding_box()
+    canvas = page.locator('#game canvas').bounding_box()
     stick = page.locator('#thumbstick').bounding_box()
     # The controls float over a full-screen map: thumbstick bottom-left.
     assert canvas['width'] == 390 and canvas['height'] == 650
@@ -290,7 +290,7 @@ def walk_small_portrait(browser, origin):
     wait_for_position(page, 264, 936)
     page.wait_for_function('() => window.__worldWalk().pointer')
     walk = state(page)
-    canvas = page.locator('canvas').bounding_box()
+    canvas = page.locator('#game canvas').bounding_box()
     arrow_top = canvas['y'] + (walk['pointer']['y'] - 16 - walk['camera']['y']) * canvas['height'] / walk['camera']['height']
     guide = page.locator('#guide').bounding_box()
     assert walk['pointer']['y'] - walk['camera']['y'] < walk['camera']['height'] / 3 and abs(walk['pointer']['x'] - 264) < 20, walk

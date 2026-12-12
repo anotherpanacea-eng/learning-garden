@@ -21,7 +21,7 @@ route_help = '''async target => {
   const {hero, camera} = window.__worldWalk();
   const route = routeTo(map, hero, {x:target[0],y:target[1]}) ?? [];
   // The controls float over the map, so skip points a control covers.
-  const canvas = document.querySelector('canvas');
+  const canvas = document.querySelector('#game canvas');
   const box = canvas.getBoundingClientRect();
   const open = point => document.elementFromPoint(box.x + (point.x - camera.x) * box.width / camera.width,
     box.y + (point.y - camera.y) * box.height / camera.height) === canvas;
