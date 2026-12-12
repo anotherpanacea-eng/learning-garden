@@ -10,13 +10,17 @@ Keep Phaser 4 as the presenter; the game should be mostly engine independent. Fo
 
 ## Schedule
 
-Astra 6.3 leads, with Sol 6.2 as the fallback. Claude independently reviews new Codex-authored specs and changes. Take normal Fleet custody before edits. Assign disjoint work; one integration lead owns map, save and offline surfaces.
+The integration lead coordinates the work and delegates bounded builds and reviews. Claude independently reviews new Codex-authored specs and changes. Take normal Fleet custody before edits. Assign disjoint work; one integration lead owns map, save and offline surfaces.
 
 | Elapsed | Checkpoint |
 | --- | --- |
 | 0–2 hours | Pin live main, take custody, get the short build specification reviewed, and fix or carry forward the reviewed corrections from [PR 562](https://github.com/anotherpanacea-eng/learning-garden/pull/562). A new player gets the barn prompt and the arrow until the matching action appears. Confirm touch and keyboard. |
 | 2–4 hours | Extract the barn slice's request, recipe, positions and mend event into portable data and rules. Finish one round both headless and through Phaser, with a matching result after reload. |
 | 4–8 hours | Build toward ten reachable stops, with one usable interaction at each: farm brewing; meadow and woods ingredients; Willowbank request/café; brook and mill plank crossing; Bramble's ribbon pattern; lake ferry and egg; marsh water comparison; Vadoalto flood-post parcel; Les Saules illustrated delivery; Paris archive comparison. Give one prose-light day a complete arc: request, make, deliver, reaction, dusk, sleep and the consequence still present tomorrow. Reuse existing art and use refillable props where a new task could otherwise consume an ingredient for the five repairs. |
-| 8–10 hours | Stop adding features. Test fresh and older farms, offline reload, closures and return paths, existing Library links and the full day. Run the applicable browser suites and Node checks; verify the refreshed offline manifest and report the exact tested head. Save a local preview and a short route recording. Distinguish Chromium results from physical iPad Safari results. |
+| 8–10 hours | Stop adding features. Test fresh and older farms, offline reload, closures and return paths, existing Library links and the full day. Run the applicable browser suites and Node checks; verify the refreshed offline manifest and report the exact tested head. Save a local preview and a short recording of the game with a synthetic farm, without a camera or microphone. Distinguish Chromium results from physical iPad Safari results. |
 
-If scope slips, cut bespoke art, extra dialogue and secondary rounds before cutting return paths, save recovery or the test window. Deliver the verified complete day and name any missing stops. If that day does not pass, deliver the repaired opening and leave wider content in the candidate. Do not count a Library chapter as staged in the valley. No production deployment is part of this plan.
+If scope slips, cut bespoke art, extra dialogue and secondary rounds before cutting return paths, save recovery or the test window. Deliver the verified complete day and name any missing stops. If that day does not pass, deliver the repaired opening and leave wider content in the candidate. Do not count a Library chapter as staged in the valley. The original ten-hour build ended at a private preview.
+
+## Release decision, December 12
+
+The owner subsequently approved review, repairs, merge and deployment of the 21 open pull requests through #578. Follow the [release procedure](../../AGENTS.md#landing-codexs-merge-and-deploy-procedure) on the integrated candidate. Publish only the tested game files. Keep the local play copies and recordings private. The preview includes the first Keeper’s Page. The later Library chapters still use their own explorer records.
