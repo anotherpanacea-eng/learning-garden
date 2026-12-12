@@ -23,15 +23,15 @@ Keep the three stamp labels **Photo**, **Dates** and **Neither** in fixed positi
 | Slip | Stamp | Reason to check |
 | --- | --- | --- |
 | Can I see boats beside the buildings? | Photo | Boats are visible in this view. The dated events don’t show the street. |
-| Which day did the river reach its highest mark? | Dates | The January 28 card gives the day at the Austerlitz gauge. |
+| Which day did the river reach its highest mark at the Austerlitz gauge? | Dates | The January 28 card gives the day at the Austerlitz gauge. |
 | How did everyone in this street feel? | Neither | A pose or coat can suggest a feeling. Neither source gives everyone’s thoughts. |
 | When did the Seine return to its bed? | Dates | March 15 is later than the peak. That leaves open when a particular street dried. |
 | Can I see windows above the water? | Photo | Enlarge the upper floors. A date cannot show a window. |
-| How deep was the water right beside that boat? | Neither | The picture has no depth scale at the boat. The gauge was elsewhere. |
+| Exactly how deep was the water in this street? | Neither | The picture has no depth scale in this street. The gauge was elsewhere. |
 
 **Model and practice.** A child can visit Help and go back without losing the current question. Questions and practice are local to the open panel. A separate fictional example shows a drawing of an envelope with a green seal and a dated card recording its arrival. Let the child put a finger on the seal, try the date stamp for arrival and discover why the sender’s favourite colour is still unknown. Keep those illustrations and labels unmistakably apart from the real flood material. Back restores the original slip, lens, source, response and date. Contrast one view and a sequence, then try another question with a different answer. A later visit can compare a different detail, inspect a favourite or continue through the existing Library door. No step depends on a previous answer.
 
-**A page to keep.** The three named lens stops can each tuck a corresponding bookmark into the blue book, before or after a question. Show which is kept and let the visitor reopen that view or replace it. Keep one optional value for the last detail chosen, with the existing farm copy and restore. Do not save answers. A bookmark is a choice, never a record of a correct answer. Give it a small echo back at the Paris stop. A removable magnifier, still photo and plain text keep the print legible even with reduced motion.
+**A page to keep.** The three named lens stops can each tuck a corresponding bookmark into the blue book, before or after a question. Show which is kept and let the visitor reopen that view or replace it. Each farm has one bookmark. A new choice replaces the old one. Include it in farm copy and restore. Do not save answers. A bookmark is a choice, never a record of a correct answer. Give it a small echo back at the Paris stop. A removable magnifier, still photo and plain text keep the print legible even with reduced motion.
 
 ## Teaching and story
 
@@ -52,4 +52,4 @@ Keep the same unmodified full [PH8646 photograph](https://www.parismuseescollect
 
 - Separate portable detail coordinates and slips, rules, painting, input and saved state. Save only an optional stable bookmark code on the existing version 1 farm. Keep old farms readable. Ignore a malformed optional code on its own. No save on opening, practice, answering, a repeated choice, failed load or cancelled gesture. No change to Library records. Independent of any lantern, flag, letter, shop, earlier toy or sleep phase.
 - Test all three choices on every slip against independent expectations, the example, Back, source changes, credit, wrong turns and unrestricted access. Inspect the real image, lens at all edges and named stops, drag, second finger, cancel, resize, keyboard use and focus, phone and tablet. Use controls at least 44 CSS pixels, restrained audio, mute and reduced motion. Handle a missing photo without a blank magnifier, and ignore late assets after exit.
-- Verify offline install with the exact local image, repeat visits and independent bookmarks after export, restore, sleep and stale or failed writes. Keep the prior door usable. Test a real transition there and back. No evidence of household learning or physical tablet behavior is assumed. Private preview only.
+- Verify offline install with the exact local image, repeat visits and different farms’ bookmarks after export, restore, sleep and stale or failed writes. Keep the prior door usable. Test a real transition there and back. No evidence of household learning or physical tablet behavior is assumed. Private preview only.

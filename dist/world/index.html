@@ -12,6 +12,7 @@
   <link rel="stylesheet" href="./counter.css">
   <link rel="stylesheet" href="./reed.css">
   <link rel="stylesheet" href="./quay.css">
+  <link rel="stylesheet" href="./bookstall.css">
 </head>
 <body>
   <header>
@@ -202,10 +203,95 @@
     <div id="local-stop">
       <p id="stop-story"></p>
       <button class="local-toy" id="mill-open" type="button" hidden>Build a bridge</button>
+      <button class="local-toy" id="book-open" type="button" hidden>Look closer</button>
       <button class="local-toy" id="quay-open" type="button" hidden>Deliver a picture</button>
       <button class="local-toy" id="reed-open" type="button" hidden></button>
       <button class="local-toy" id="counter-open" type="button" hidden></button>
       <button id="visit-room"></button>
+    </div>
+  </dialog>
+
+  <dialog id="bookstall" aria-labelledby="book-title">
+    <div class="dialog-heading">
+      <h1 id="book-title">Lucie’s bookstall</h1>
+      <button id="book-hear" hidden>Hear</button>
+      <button id="book-sound" data-mute-world aria-label="Mute world sounds" aria-pressed="false"></button>
+      <button id="book-close" aria-label="Back to Paris archive">×</button>
+    </div>
+    <p id="book-wait" role="status"></p>
+    <div id="book-desk" hidden>
+      <div id="book-rack">
+        <button id="book-print" aria-pressed="true">Photo</button>
+        <button id="book-dates" aria-pressed="false">Dates</button>
+        <button id="book-sources">Sources</button>
+        <button id="book-back" hidden>Back</button>
+      </div>
+      <div id="book-page">
+        <div id="book-view">
+          <div id="book-mat">
+            <div id="book-plate" tabindex="0" role="group" aria-label="Magnifying glass" aria-describedby="book-detail"></div>
+            <div id="book-caption">Quai des Grands-Augustins · Paris, 1910</div>
+          </div>
+          <div id="book-points" role="group" aria-label="Look closer">
+            <button id="book-boat">Boat</button>
+            <button id="book-windows">Windows</button>
+            <button id="book-rail">Railing</button>
+          </div>
+          <p id="book-detail" role="status"></p>
+          <div id="book-tools">
+            <button id="book-lens">Put glass away</button>
+            <button id="book-keep">Bookmark</button>
+          </div>
+        </div>
+        <div id="book-calendar" hidden>
+          <h2>The Seine in 1910</h2>
+          <p>Two moments in the Paris flood</p>
+          <div id="book-leaves">
+            <button id="book-first"></button>
+            <button id="book-last"></button>
+          </div>
+          <p id="book-fact" role="status"></p>
+          <small>Modern summary based on the Archives de Paris</small>
+        </div>
+        <div id="book-example" hidden>
+          <h2>An imaginary delivery</h2>
+          <p>Point to the seal. The picture shows its colour.</p>
+          <button id="book-seal" aria-label="Find the green seal"></button>
+          <p id="book-arrival"></p>
+          <small>The card tells us when. Which questions can we answer?</small>
+        </div>
+        <div id="book-label" hidden></div>
+      </div>
+      <div id="book-post">
+        <div id="book-stall" aria-hidden="true"></div>
+        <div id="book-intro">
+          <h2>A letter for Lucie</h2>
+          <p>Can you find a boat, a face at a window and a wooden railing?</p>
+          <p>Drag the glass or use the arrow keys. Help the cat sort the mail!</p>
+        </div>
+        <div id="book-mail" hidden>
+          <div id="book-turn">
+            <button id="book-prev" aria-label="Previous question">‹</button>
+            <span id="book-count"></span>
+            <button id="book-next" aria-label="Next question">›</button>
+          </div>
+          <div id="book-slip">
+            <span id="book-sketch"></span>
+            <h2 id="book-question" aria-live="polite"></h2>
+          </div>
+          <p id="book-ask">Which clue can tell us?</p>
+          <div id="book-stamps" role="group" aria-labelledby="book-ask" aria-describedby="book-question">
+            <button data-stamp="photo"></button>
+            <button data-stamp="dates"></button>
+            <button data-stamp="neither"></button>
+          </div>
+          <p id="book-response" role="status" aria-atomic="true"></p>
+        </div>
+        <div id="book-actions">
+          <button id="book-questions" aria-expanded="false" aria-controls="book-mail">Questions</button>
+          <button id="book-help">Help</button>
+        </div>
+      </div>
     </div>
   </dialog>
 

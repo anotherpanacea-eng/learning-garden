@@ -1,7 +1,15 @@
 /* Generated for dist/world by scripts/build-world-offline.mjs. */
 const generation = {
-  "fingerprint": "fbe0e063542d40a37af4fde29be3f0b356b62667172ff25fd27f5b362f8eeada",
+  "fingerprint": "e12042762195cd2388470a03e604a56db3601f42afdc454b4e9bee31c08cbf04",
   "assets": [
+    [
+      "archive-core.mjs",
+      "e3d10acd4c104d94fcdf09b67219e184ab6b931d6ac81b36672ff78dceb3b983"
+    ],
+    [
+      "art/archive-paris-1910-ph8646.jpg",
+      "4c4e40076777f764f74477c907808e017c15e518e469448b2c4c2fd88af142ef"
+    ],
     [
       "art/willowbank.json",
       "176af058884b988ecd0e5ab9a9480db343d4809f726012ffec69c02b1523e3aa"
@@ -19,16 +27,32 @@ const generation = {
       "83359c5cec7707d8931dea504dfb0b920c2d8b6117441d28865b3292a9202698"
     ],
     [
+      "bookstall-scene.mjs",
+      "d795906c7f0e61861906e6969ff8614f7b1b37f9d0872f17e34f0df0bc2df494"
+    ],
+    [
+      "bookstall.css",
+      "7af8cf49494c7f3c83fe4a6b70cb823501b5abbfa54f9efc2bed8583c55f4bde"
+    ],
+    [
+      "bookstall.mjs",
+      "69993fc9a7c4c79b7234c47d3e449a391899aafedd89bf8d53bc365fee110fb3"
+    ],
+    [
       "cauldron-core.mjs",
       "33b4b4976fe5e22fec7196a5ab430e8b702aeb3f52fd1ae6b19038614fd57738"
     ],
     [
       "cauldron.mjs",
-      "1c21fed9e2922337a9e88efd21c6cb0d56c200a9767db5c6c8888a50aad06128"
+      "8392221268cab6999ca61fdd6082dcc0c09cf29701ddf3773c3e53ff81d5a437"
     ],
     [
       "content/bell-boat.json",
       "6a856d86f4f644b08ba858010e0e20f9b5738e8b98a6a05b9f2e651e2d0d0d55"
+    ],
+    [
+      "content/bookstall.json",
+      "4b3f5cf0d1c816aa16837f5eda8ad17bd0323d6132d2b76d14e58b1194d19e97"
     ],
     [
       "content/mill.json",
@@ -48,7 +72,7 @@ const generation = {
     ],
     [
       "content/valley.json",
-      "68209969dd457102a5bfbce6ba5662b3433a61e800795a86d9131c58eccf4115"
+      "80d656ad9b0e9150eaf1172fd894a4af3dc4f78d30bc68c8892400cfba4fcbdf"
     ],
     [
       "core.mjs",
@@ -72,15 +96,19 @@ const generation = {
     ],
     [
       "farm-data.mjs",
-      "829bdad6431db98aaa5d24251cf05aa91b6c5b7ce7f37fe1bc4748b1a5377586"
+      "706f8519ba5e90751676235c6832854c9ee7ac79d72a8b1638b60c57a2a848c3"
     ],
     [
       "farm-panel.mjs",
-      "246c23300f8cc882accdbe95ef4c974d778e6ae2ed144cb90f9ccb490cc66f59"
+      "1aa5efc433ff20028b185fc46c1386a1ff30ad7e7a96a1ab883a25e31ce31621"
     ],
     [
       "farm-store.mjs",
       "62edea03bf4a23c13eb5337ec7bfaaabb07ffbde57e2255d85a461e061d20b49"
+    ],
+    [
+      "glass.mjs",
+      "444f80e88fecf0c278cc172902d0c31771e0e54885edb9cf1c05f98c09afa3c5"
     ],
     [
       "handwork.css",
@@ -96,7 +124,7 @@ const generation = {
     ],
     [
       "index.html",
-      "8936682836a3c04315c52daa372b1e7c8d5b28b8897ad7145fdbbc64529e0d3f"
+      "b71ed8abe6743eada2445a137fd02c6be04c51c0c2b5abfe105e846a140854d2"
     ],
     [
       "landscape.mjs",
@@ -220,7 +248,7 @@ const generation = {
     ],
     [
       "valley.mjs",
-      "48505d4e90806bf0e330bfc3ce7915253d038a46d3d2fd3d03f620a8d699aafb"
+      "3d80d83f813db22b53159b5de31ffc6474e9a877dc7d1d81a459ea83badf849b"
     ],
     [
       "vendor/phaser.esm.min.js",

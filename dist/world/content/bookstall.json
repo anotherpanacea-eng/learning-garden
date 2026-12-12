@@ -1,0 +1,140 @@
+{
+  "alt": "Black-and-white photograph of the flooded Quai des Grands-Augustins in Paris. Boats sit beside buildings. A boat rests at the wet foreground edge, a person leans from an upper window, and crossed wooden boards form a railing on the left.",
+  "details": [
+    {
+      "id": "boat",
+      "label": "Boat at the front",
+      "x": 0.335,
+      "y": 0.815,
+      "text": "Look at the curved side of the boat in front. Can you find more boats by the buildings?"
+    },
+    {
+      "id": "windows",
+      "label": "Upper windows",
+      "x": 0.315,
+      "y": 0.295,
+      "text": "Look up! A person leans out of an upper window. Other windows line the buildings above the water."
+    },
+    {
+      "id": "rail",
+      "label": "Wooden railing",
+      "x": 0.105,
+      "y": 0.685,
+      "text": "On the left, wooden boards cross to make a railing. Follow the slanting boards with your eyes."
+    }
+  ],
+  "dates": [
+    {
+      "date": "January 28, 1910",
+      "label": "Highest river mark",
+      "text": "The Seine reached its highest mark during this flood at the Austerlitz gauge, a river measuring scale."
+    },
+    {
+      "date": "March 15, 1910",
+      "label": "Back in the riverbed",
+      "text": "The Seine returned to its riverbed. This does not tell us the day each street dried."
+    }
+  ],
+  "sources": [
+    "This is a real photograph of the Quai des Grands-Augustins, Paris: PH8646. Credit: CC0 Paris Musées / Musée Carnavalet - Histoire de Paris. The museum attributes it to Identité judiciaire.",
+    "The museum catalogue gives January 29, 1910 as its production date. That record does not establish the exact moment the photograph was taken. It is not another event on our date cards.",
+    "The date cards are modern summaries based on Archives de Paris, La crue de 1910. They describe the highest mark at the Austerlitz gauge and the return to the riverbed. They cannot tell us the depth in this street or when every street dried.",
+    "The photograph is unchanged. The bookstall, cat, guide and practice envelope are fictional game pictures and characters, outside the historical photograph."
+  ],
+  "slips": [
+    {
+      "id": "boat",
+      "question": "Can I see boats beside the buildings?",
+      "answer": "photo",
+      "reasons": {
+        "photo": "Yes. The photograph shows boats beside the buildings.",
+        "dates": "The date cards tell us when two events happened. They do not show boats beside buildings.",
+        "neither": "Look beside the buildings: boats are visible in the photograph, so we do have a source for this."
+      }
+    },
+    {
+      "id": "peak",
+      "question": "Which day did the river reach its highest mark at the Austerlitz gauge?",
+      "answer": "dates",
+      "reasons": {
+        "photo": "This view has no dated reading from the Austerlitz gauge. A photograph alone cannot give that day.",
+        "dates": "The first date card gives January 28, 1910 for the highest mark at the Austerlitz gauge.",
+        "neither": "The first date card does give the day and names the Austerlitz gauge."
+      }
+    },
+    {
+      "id": "feelings",
+      "question": "How did everyone in this street feel?",
+      "answer": "neither",
+      "reasons": {
+        "photo": "A pose might suggest a feeling, but the photograph cannot tell us everyone’s thoughts.",
+        "dates": "The cards describe river events, not how everyone in this street felt.",
+        "neither": "Neither source gives everyone’s thoughts. We can wonder without pretending to know."
+      }
+    },
+    {
+      "id": "return",
+      "question": "When did the Seine return to its bed?",
+      "answer": "dates",
+      "reasons": {
+        "photo": "One street view cannot tell us the day the Seine returned to its bed.",
+        "dates": "The second date card gives March 15, 1910, after the highest mark. It does not say when each street dried.",
+        "neither": "The second date card does give a return date for the Seine."
+      }
+    },
+    {
+      "id": "windows",
+      "question": "Can I see windows above the water?",
+      "answer": "photo",
+      "reasons": {
+        "photo": "Yes. Look at the upper floors: windows are visible above the water.",
+        "dates": "The cards name events and dates. They do not show the windows.",
+        "neither": "The photograph shows windows above the water, so this question can be answered."
+      }
+    },
+    {
+      "id": "depth",
+      "question": "Exactly how deep was the water in this street?",
+      "answer": "neither",
+      "reasons": {
+        "photo": "We can see the water. There is no scale here to measure its depth.",
+        "dates": "The gauge was somewhere else. These dates give no measurement for this street.",
+        "neither": "We need a measurement from this street. Neither source gives one."
+      }
+    }
+  ],
+  "practice": [
+    {
+      "id": "seal",
+      "question": "What colour is the seal on this envelope?",
+      "answer": "photo",
+      "reasons": {
+        "photo": "The drawing shows a green seal. Point to it!",
+        "dates": "The arrival card gives a date, not the seal’s colour.",
+        "neither": "The green seal is visible in the drawing, so we can tell its colour."
+      }
+    },
+    {
+      "id": "arrival",
+      "question": "On which day did this envelope arrive?",
+      "answer": "dates",
+      "reasons": {
+        "photo": "The drawing shows the envelope and seal, but no arrival day.",
+        "dates": "The arrival card records May 6 as the day the envelope arrived.",
+        "neither": "We have an arrival card that gives the day: May 6."
+      }
+    },
+    {
+      "id": "colour",
+      "question": "What is the sender’s favourite colour?",
+      "answer": "neither",
+      "reasons": {
+        "photo": "A green seal does not tell us the sender’s favourite colour.",
+        "dates": "An arrival date tells us when the envelope arrived, not the sender’s favourite colour.",
+        "neither": "Neither the drawing nor the arrival card tells us the sender’s favourite colour."
+      }
+    }
+  ],
+  "exampleDate": "May 6",
+  "exampleText": "In our fictional example, the envelope arrived on May 6."
+}

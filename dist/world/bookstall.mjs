@@ -1,0 +1,264 @@
+import {stamp} from './archive-core.mjs';
+import {mountStall, markArt, envelopeArt} from './bookstall-scene.mjs';
+import {attachGlass} from './glass.mjs';
+
+const el = name => document.getElementById('book-' + name);
+const pressed = (name, value) => el(name).setAttribute('aria-pressed', String(value));
+
+export function attachBookstall(round, farms, refresh, audio) {
+  const dialog = document.getElementById('bookstall');
+  const react = mountStall(el('stall'));
+  const stamps = [...el('stamps').children];
+  const hint = 'Tap the photo, drag the glass or use the arrow keys.';
+  let visit = 0, pack, glass, selected, visible, dates, overlay, questions;
+  let slip, practice, returnTop, returnButton;
+  const current = () => overlay === 'help' ? practice : slip;
+  const letters = () => overlay === 'help' ? pack.practice : pack.slips;
+  const hearing = () => { el('hear').hidden = !pack || !glass || !audio.localVoice(); };
+  const button = (id, action) => el(id).addEventListener('click', action);
+
+  function tools() {
+    el('lens').textContent = visible ? 'Put glass away' : 'Show glass';
+    for (const {id} of pack.details) pressed(id, id === selected?.id);
+    el('detail').textContent = selected?.text ?? hint;
+    el('keep').disabled = !selected;
+    el('keep').textContent = selected && selected.id === round.bookmark ? 'Bookmarked' :
+      round.bookmark ? 'Move bookmark' : 'Bookmark';
+  }
+  function aim(detail) {
+    selected = detail;
+    visible = true;
+    glass.aim(detail.x, detail.y);
+    tools();
+  }
+  function moving() {
+    if (!selected && visible) return;
+    selected = null;
+    visible = true;
+    tools();
+  }
+  for (const id of ['boat', 'windows', 'rail']) {
+    button(id, () => aim(pack.details.find(detail => detail.id === id)));
+  }
+  button('lens', () => {
+    visible = !visible;
+    glass.show(visible);
+    tools();
+  });
+  button('keep', () => {
+    if (!glass || !selected || overlay || dates) return;
+    if (selected.id !== round.bookmark) {
+      round.bookmark = selected.id;
+      farms.changed();
+      refresh();
+    }
+    react('keep');
+    tools();
+    audio.playSound(420, 690, .24, 'pluck');
+  });
+
+  function leaf(index) {
+    pressed('first', index === 0);
+    pressed('last', index === 1);
+    el('fact').textContent = pack.dates[index].text;
+  }
+  for (const [index, id] of ['first', 'last'].entries()) {
+    button(id, () => {
+      leaf(index);
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        el('fact').animate([{transform: 'rotateX(-50deg)'}, {transform: 'rotateX(0)'}], {duration: 260});
+      }
+    });
+  }
+  button('print', () => { dates = false; show(); });
+  button('dates', () => { dates = true; show(); });
+
+  function response() {
+    const {reply, choice} = current();
+    for (const item of stamps) item.setAttribute('aria-pressed', String(choice === item.dataset.stamp));
+    el('response').dataset.outcome = reply ? (reply.fits ? 'fit' : 'try') : '';
+    el('response').textContent = reply ? (reply.fits ? 'It fits! ' : 'Look again. ') + reply.reason : '';
+  }
+  function post() {
+    const {index} = current(), pages = letters(), item = pages[index];
+    el('count').textContent = (overlay === 'help' ? 'Try ' : 'Letter ') + (index + 1) + ' of ' + pages.length;
+    el('question').textContent = item.question;
+    el('sketch').replaceChildren(overlay === 'help' ? envelopeArt() : markArt(item.id));
+    const names = overlay === 'help' ? ['Picture', 'Dates', 'Neither'] : ['Photo', 'Dates', 'Neither'];
+    stamps.forEach((control, i) => control.replaceChildren(markArt(control.dataset.stamp), names[i]));
+    response();
+  }
+  for (const control of stamps) {
+    control.addEventListener('click', () => {
+      const state = current();
+      state.choice = control.dataset.stamp;
+      state.reply = stamp(letters()[state.index], state.choice);
+      response();
+      el('response').scrollIntoView({block: 'nearest'});
+      react(state.reply.fits ? 'fit' : 'try');
+      audio.stopNotes();
+      audio.playSound(200, 72, .12, 'pluck');
+    });
+  }
+  function turn(step) {
+    const size = letters().length;
+    const next = {index: (current().index + step + size) % size};
+    if (overlay === 'help') practice = next;
+    else slip = next;
+    post();
+    react('wake');
+    el('question').scrollIntoView({block: 'nearest'});
+    audio.playSound(350, 220, .09);
+  }
+  button('prev', () => turn(-1));
+  button('next', () => turn(1));
+  button('questions', () => {
+    questions = !questions;
+    show();
+    if (questions) el('next').focus({preventScroll: true});
+  });
+  button('seal', () => {
+    el('seal').setAttribute('aria-pressed', 'true');
+    el('seal').lastChild.textContent = 'A green seal!';
+    el('seal').setAttribute('aria-label', 'A green seal!');
+    audio.playSound(380, 550, .19);
+  });
+
+  function show() {
+    glass.cancel();
+    const help = overlay === 'help', source = overlay === 'sources';
+    const sorting = help || questions;
+    el('title').textContent = help ? 'Practice' : source ? 'Our sources' : 'Lucie’s bookstall';
+    el('back').hidden = !overlay;
+    for (const id of ['print', 'dates', 'sources', 'actions']) el(id).hidden = !!overlay;
+    pressed('print', !dates);
+    pressed('dates', dates);
+    el('view').hidden = !!overlay || dates;
+    el('calendar').hidden = !!overlay || !dates;
+    el('example').hidden = !help;
+    el('label').hidden = !source;
+    el('post').hidden = source;
+    el('intro').hidden = sorting;
+    el('mail').hidden = !sorting;
+    el('questions').setAttribute('aria-expanded', String(questions));
+    el('questions').textContent = questions ? 'Close letters' : 'Questions';
+    if (sorting && !source) post();
+    dialog.scrollTop = 0;
+  }
+  function aside(name) {
+    returnTop = dialog.scrollTop;
+    returnButton = el(name);
+    overlay = name;
+    practice = {index: 0};
+    pressed('seal', false);
+    el('seal').setAttribute('aria-label', 'Find the green seal');
+    el('seal').replaceChildren(envelopeArt(), document.createElement('span'));
+    react('wake');
+    show();
+    el('back').focus({preventScroll: true});
+    dialog.scrollTop = 0;
+  }
+  function back() {
+    overlay = null;
+    show();
+    if (slip.reply) react(slip.reply.fits ? 'fit' : 'try');
+    else react('wake');
+    returnButton.focus({preventScroll: true});
+    dialog.scrollTop = returnTop;
+  }
+  button('back', back);
+  button('sources', () => aside('sources'));
+  button('help', () => aside('help'));
+  button('hear', () => {
+    const words = overlay === 'sources' ? pack.sources.join(' ') : [
+      overlay === 'help' ? 'An imaginary envelope with a green seal. ' + pack.exampleText :
+        dates ? el('calendar').innerText : selected?.text ?? pack.alt,
+      el('mail').hidden ? el('intro').innerText : el('question').innerText + ' ' + el('response').innerText,
+    ].join(' ');
+    audio.speak(words);
+  });
+
+  function cleanUp() {
+    ++visit;
+    audio.stopHearing();
+    audio.stopNotes();
+    window.speechSynthesis?.removeEventListener('voiceschanged', hearing);
+    glass?.destroy();
+    glass = null;
+    el('plate').replaceChildren();
+    react('rest');
+    el('hear').hidden = el('desk').hidden = true;
+  }
+  function close() {
+    if (!dialog.open) return;
+    cleanUp();
+    dialog.close();
+  }
+  button('close', close);
+  dialog.addEventListener('cancel', event => {
+    if (!event.cancelable) return cleanUp();
+    event.preventDefault();
+    if (overlay) back();
+    else close();
+  });
+  dialog.addEventListener('keydown', event => {
+    if (event.repeat && ['Enter', 'Escape'].includes(event.key)) event.preventDefault();
+  });
+  dialog.addEventListener('click', () => audio.stopHearing(), true);
+
+  async function open() {
+    if (dialog.open) return;
+    const ticket = ++visit;
+    el('title').textContent = 'Lucie’s bookstall';
+    el('wait').textContent = 'Opening the blue book…';
+    overlay = null;
+    dialog.showModal();
+    try {
+      if (!pack) {
+        const res = await fetch(new URL('./content/bookstall.json', import.meta.url));
+        if (!res.ok) throw new Error('Missing letters');
+        const data = await res.json();
+        if (visit !== ticket) return;
+        pack = data;
+      }
+      const photo = new Image();
+      photo.id = 'book-photo';
+      photo.draggable = false;
+      photo.alt = pack.alt;
+      photo.src = new URL('./art/archive-paris-1910-ph8646.jpg', import.meta.url);
+      await photo.decode();
+      if (visit !== ticket || !dialog.open) return;
+      el('plate').append(photo);
+      glass = attachGlass(el('plate'), photo, moving);
+      el('label').replaceChildren(...pack.sources.map(text => {
+        const p = document.createElement('p');
+        p.textContent = text;
+        return p;
+      }));
+      pack.dates.forEach(({date, label}, i) => {
+        const when = document.createElement('strong');
+        when.textContent = date;
+        el(i ? 'last' : 'first').replaceChildren(when, label);
+      });
+      el('arrival').textContent = 'Arrived · ' + pack.exampleDate;
+      slip = {index: 0};
+      questions = dates = false;
+      leaf(0);
+      show();
+      el('wait').textContent = '';
+      el('desk').hidden = false;
+      aim(pack.details.find(item => item.id === round.bookmark) ?? pack.details[0]);
+      react('wake');
+      hearing();
+      window.speechSynthesis?.addEventListener('voiceschanged', hearing);
+      el('plate').focus({preventScroll: true});
+      dialog.scrollTop = 0;
+      audio.playSound(520, 610, .24, 'pluck');
+    } catch {
+      if (visit !== ticket) return;
+      cleanUp();
+      el('wait').textContent = 'The print didn’t arrive. Close the book and try again.';
+    }
+  }
+  return {open, close};
+}

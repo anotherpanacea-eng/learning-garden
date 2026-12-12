@@ -4,6 +4,8 @@ import {attachRiverbank} from './riverbank.mjs';
 import {attachMooring, windowStory} from './mooring.mjs';
 import {envelope, hasArt, millCat, sprite, stamp} from './paint.mjs';
 import {giveToDot} from './reed-core.mjs';
+import {attachBookstall} from './bookstall.mjs';
+import {mountStall} from './bookstall-scene.mjs';
 import {attachQuay} from './quay.mjs';
 import {attachReed} from './reed.mjs';
 import {showHandwork} from './handwork.mjs';
@@ -117,6 +119,8 @@ export function attachValley(scene, round, farms, library, audio) {
   const landing = places.get('saules');
   const mooring = attachMooring(scene, landing, panel, audio);
   const quay = attachQuay(round, farms, refresh, audio);
+  const book = attachBookstall(round, farms, refresh, audio);
+  const toBook = byId('book-open');
   const toQuay = byId('quay-open');
   const toReed = byId('reed-open'), give = byId('give-mail');
   byId('mail-strip').prepend(stamp(scene, 'dot', '🐞'));
@@ -286,6 +290,9 @@ export function attachValley(scene, round, farms, library, audio) {
     if (stop.id === 'vadoalto') {
       return round.mail?.carried ? 'Nuria can print another letter.' : 'Help Nuria mail her storm sketch.';
     }
+    if (stop.id === 'paris' && round.bookmark) {
+      return 'Your bookmark is at the ' + {boat: 'boat', windows: 'windows', rail: 'railing'}[round.bookmark] + '.';
+    }
     if (stop.id === 'saules' && round.quay) {
       return windowStory(round.quay) + ' ' + stop.story;
     }
@@ -299,8 +306,13 @@ export function attachValley(scene, round, farms, library, audio) {
     marsh: [toReed, 'frog-visit'],
     vadoalto: [toReed, 'nuria-visit'],
     saules: [toQuay, 'leon-visit'],
+    paris: [toBook],
   };
   function invite(stop) {
+    if (stop.id === 'paris') {
+      mountStall(craft);
+      return;
+    }
     const guest = byId(invitations[stop.id][1]).firstElementChild.cloneNode(true);
     const picture = stop === landing && round.quay;
     const pair = stop === marsh && round.marsh;
@@ -432,6 +444,7 @@ export function attachValley(scene, round, farms, library, audio) {
       day.pennant && 'Ferry · ' + day.pennant + ' pennant',
     ].filter(Boolean).join('   /   ');
     mailStrip();
+    toBook.hidden = current?.id !== 'paris';
     toQuay.hidden = current !== landing;
     toReed.hidden = !['marsh', 'vadoalto'].includes(current?.id);
     toReed.textContent = current === marsh ? 'Find the hat' : 'Pack a parcel';
@@ -487,6 +500,7 @@ export function attachValley(scene, round, farms, library, audio) {
     mill.close();
     counter.close();
     reed.close();
+    book.close();
     quay.close();
     stopScene();
     if (panel.open) panel.close();
@@ -518,6 +532,7 @@ export function attachValley(scene, round, farms, library, audio) {
     event.target.closest('.local-toy')?.focus({preventScroll: true});
   }, true);
   toMill.addEventListener('click', () => { if (here()?.id === 'mill') void mill.open(); });
+  toBook.addEventListener('click', () => { if (here()?.id === 'paris') void book.open(); });
   toQuay.addEventListener('click', () => {
     mooring.stop();
     if (here() === landing) void quay.open();
