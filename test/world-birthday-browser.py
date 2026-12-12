@@ -100,6 +100,9 @@ def free_party(page):
         less.press('Enter')
     amounts(page, 0, 250)
     expect(cloud).to_be_focused()
+    page.locator('#birthday-empty').press('Enter')
+    amounts(page, 0, 0)
+    expect(cloud).to_be_focused()
     assert records(page) == before, 'play, checks and worked help do not offer an idea'
     close_party(page, 'birthday-open')
     expect(plate).to_have_accessible_name('Plate 1, 1 puff')

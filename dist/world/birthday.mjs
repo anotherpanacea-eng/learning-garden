@@ -131,7 +131,10 @@ export function attachBirthday(scene, round, farms, refresh, audio) {
     el('less-' + kind).onclick = () => update(adjust(tray, kind, -1));
   }
   el('add').onclick = () => update(addBatch(tray));
-  el('empty').onclick = () => update(empty());
+  el('empty').onclick = () => {
+    update(empty());
+    el('cloud').focus({preventScroll: true});
+  };
   el('check').onclick = () => {
     const {cloud, star, matches} = checkTray(tray, party);
     reply.dataset.state = matches ? 'match' : 'adjust';
