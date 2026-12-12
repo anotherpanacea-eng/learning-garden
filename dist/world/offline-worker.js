@@ -1,6 +1,6 @@
 /* Generated for dist/world by scripts/build-world-offline.mjs. */
 const generation = {
-  "fingerprint": "c2f8fb55551300cffdf80723e06197fe6380bcc92e38eb67a6fe7e01d60f9acf",
+  "fingerprint": "d24fd6eb36eec8e6e2bab129807523af9f9196d73f3e11ac57e80b340df74729",
   "assets": [
     [
       "art/willowbank.json",
@@ -16,7 +16,7 @@ const generation = {
     ],
     [
       "cauldron.mjs",
-      "a532039ef3000e6888efa9ba601a32a3c280203b243126d93268e97614c3b3a1"
+      "723b9b9f15baf3dd4d519b1b32cde0b9eb9fe7a3d54e261b3ac0bd43733c5515"
     ],
     [
       "content/mill.json",
@@ -76,7 +76,7 @@ const generation = {
     ],
     [
       "index.html",
-      "7a019cf8736c5d705dd9256d3651a6527f06c1c7a420cb59743f2edebff1102b"
+      "fe40ba33a065a97a1e1cc253fe153dcdb576eb2083c2db6fcd22240a0bd18b65"
     ],
     [
       "landscape.mjs",
@@ -96,7 +96,7 @@ const generation = {
     ],
     [
       "marsh-scene.mjs",
-      "1094313ff89ccc8f0ecc202d7a64e74d4de00160605d3cad2bbf71476c7bfbe5"
+      "348b1f8054b7541cc7ebe763860a20cd13b6a9f6ce4ecd1163da71548030b38c"
     ],
     [
       "mill-core.mjs",
@@ -124,7 +124,7 @@ const generation = {
     ],
     [
       "post-scene.mjs",
-      "a5a4cdc582b7792b9f23eeb46211bd669a6d7ecfaee4c72c9566cdefd6219f4d"
+      "6934b8b00bf3b3829c112aac42deed3f694b090cacc1a775ba763417c3825dbe"
     ],
     [
       "pot-picture.mjs",
@@ -136,11 +136,11 @@ const generation = {
     ],
     [
       "reed.css",
-      "4b0e41d187f2b9f057358745d6174dec8fa0d47fd9a0988211ea636c3c602693"
+      "1759ed336b7a932f967e70258cdafcb281e075048dbbd42cfbe568c532333e39"
     ],
     [
       "reed.mjs",
-      "9d1863160eaf6f3f4294b93f7d53b21b111fefda04b25b3a95166d1800d50cfe"
+      "61b3b1658108162f4a53763c3d5994b4a68097c03edf1643f70cd70ba2def9c8"
     ],
     [
       "ribbon-core.mjs",
@@ -164,7 +164,7 @@ const generation = {
     ],
     [
       "valley.mjs",
-      "45372649ca72f3f962d4a8dd0b221316b1865147cf993d7bc455a2f4921310af"
+      "7c930e95527476cf23d431ce2d6934050f77309e433146f4b41075570385800d"
     ],
     [
       "vendor/phaser.esm.min.js",

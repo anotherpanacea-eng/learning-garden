@@ -521,8 +521,12 @@ export function createPostScene(canvas) {
       path('M635 385Q552 400 551 513Q557 548 592 533L646 465',
         wash(401,530,'#cc753d','#843a25'),ink,4.5);
       line('M611 399Q573 414 565 459','#f4ac5a',4);
-      at(665 + (sealed ? 31 * progress : 0),issued ? 521 - progress * 52 - bounce * 19 : 530,
-        issued ? .74 + progress * .29 : .72,issued ? -.12 : -.08, () => {
+      // Press down on the very same sheet that's waiting in her paws.
+      const lift = sealed ? 1 : progress;
+      const press = sealed ? sin(PI * clamp(t / .21)) : 0;
+      at(665 + (sealed ? 31 * progress : 0),
+        issued ? 521 - lift * 52 - bounce * 19 + press * 19 : 530,
+        issued ? .74 + lift * .29 - press * .065 : .72,issued ? -.12 : -.08, () => {
           letter(issued && sealed ? seal : null,issued && printed,bounce);
           at(-113,20,.87,-.25,paw);
           at(113,20,.87,.26,paw);

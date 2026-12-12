@@ -23,7 +23,7 @@
   display: block; width: 100%; height: 100%;
   margin: 0; padding: 0; pointer-events: none; opacity: 0;
 }
-#reed-stage:has(:focus-visible)::after {
+#reed-stage:has(#reed-marker:focus-visible)::after {
   content: ''; pointer-events: none; position: absolute; inset: 4px 55% 4px 4px;
   border-radius: 10px; border: 3px dashed #fff5ac; box-shadow: 0 0 0 2px #644036;
 }
@@ -42,8 +42,8 @@
 #reed-move button[aria-disabled=true] { color: #785c42; background: #f1ddbc; box-shadow: none; }
 #reed-value { min-width: 32px; font-weight: 700; text-align: center; font-variant-numeric: tabular-nums; }
 #reed-compare button { background: #ffd47b; }
-#wax button { display: flex; align-items: center; justify-content: center; gap: 4px; }
-#wax svg {
+#wax button { touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none; display: flex; align-items: center; justify-content: center; gap: 4px; }
+#wax svg, #held-seal svg, #mail-seal svg {
   padding: 3px; width: 29px; height: 29px; border-radius: 50%;
   border: 2px solid #872c23; background: #c54534; fill: #fff1bc;
   stroke: #852b1e; stroke-linecap: round; stroke-width: 1.35;
@@ -54,7 +54,7 @@
   font-weight: 600;
 }
 #mail-strip .stamp { height: 34px; }
-#mail-info { flex: 1; }
+#mail-info { flex: 1; padding-left: 3px; }
 #mail-bag { color: #6b3028; font-size: .88rem; }
 
 @media (max-width: 680px) {
@@ -100,4 +100,72 @@
   #reed-controls:has(#wax:not([hidden])) { display: grid; grid-template-columns: 1fr auto; }
   #reed-controls:has(#wax:not([hidden])) :is(#reed-feedback, #reed-note) { grid-column: span 2; }
   #reed-note summary { padding-block: 12px; }
+}
+
+#reed-wait { display: none; }
+#reed-away:empty + #reed-wait:has(+ [hidden]) {
+  display: block;
+  width: min(60%, 260px);
+  margin: 0 auto 10px;
+}
+#reed-wait svg { display: block; width: 100%; }
+#reed[data-mode=marsh] #nuria-visit, #reed[data-mode=post] #frog-visit { display: none; }
+#call-frog {
+  position: absolute; left: 51%; width: 29%; height: 39.35%;
+  padding: 0; border: none; border-radius: 45%; background: transparent; box-shadow: none;
+}
+#call-frog:focus-visible { outline: 3px dashed #fff8cf; box-shadow: 0 0 0 6px #6a432b; }
+#held-seal {
+  position: fixed; pointer-events: none; z-index: 1;
+  transform: translate(-50%, -87%); filter: drop-shadow(1px 5px 2px #461b2ab8);
+}
+#held-seal svg, #mail-seal svg {
+  display: block; width: 46px; height: 46px; padding: 6px;
+  box-shadow: inset 0 2px 1px #ff9f6c, inset 0 -3px 1px #90262b;
+}
+#reed-stage.stamping::before {
+  content: ''; position: absolute; pointer-events: none;
+  left: 49%; top: 53%; width: 35%; height: 44%;
+  border: 3px dashed #fff6a6; border-radius: 20%;
+  box-shadow: 0 0 0 2px #612d27;
+  box-sizing: border-box;
+}
+#reed-stage.on-letter::before {
+  border-style: solid;
+  box-shadow: 0 0 0 2px #612d27, 0 0 12px 4px #ffd06a, inset 0 0 15px #ffc054;
+}
+
+/* Dot has a pocket just for post. Keep her separate from the flag. */
+#mail-seal {
+  display: grid; place-items: center; flex: none; position: relative;
+  width: 56px; height: 41px; transform: rotate(-5deg); border-radius: 5px;
+  border: 2px solid #8e4c31; background: linear-gradient(153deg, transparent 48%,#da9950 49% 52%,transparent 53%) right/51% 70%,
+    linear-gradient(-153deg, transparent 48%,#da9950 49% 52%,transparent 53%) left/51% 70%, #fff8d5;
+  background-repeat: no-repeat;
+  box-shadow: 0 2px 1px #b37844;
+}
+#mail-seal.tucked::after {
+  content: ''; position: absolute; inset: auto -6px -5px; height: 13px;
+  border-radius: 3px 3px 8px 8px; background: #436c7b;
+  border: 2px solid #344151; box-shadow: inset 0 2px #86c7bc;
+}
+#mail-seal svg { width: 34px; height: 34px; padding: 4px; z-index: 1; }
+@media (prefers-reduced-motion: no-preference) {
+  #mail-seal.tucked { animation: tuck-letter .48s ease-out; }
+  @keyframes tuck-letter {
+    0% { transform: translateY(-3px) rotate(6deg) scale(.85); }
+    40% { transform: translateY(-7px) rotate(-8deg); }
+  }
+}
+#valley[open][data-view=caption]:has(#mail-strip:not([hidden])) { max-height: 67svh; }
+#mail-strip { grid-column: 1 / -1; }
+@media (max-width: 430px) {
+  #mail-strip { padding: 4px 6px; gap: 6px; }
+  #mail-strip .stamp { height: 29px; }
+  #mail-seal { width: 42px; height: 34px; }
+  #mail-seal svg { width: 28px; height: 28px; }
+  #give-mail { padding-inline: 6px; max-width: 78px; }
+}
+@media (max-height: 480px) {
+  #mail-strip { margin-top: 0; padding-block: 3px; }
 }

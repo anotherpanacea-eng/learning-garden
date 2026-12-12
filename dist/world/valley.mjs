@@ -213,7 +213,15 @@ export function attachValley(scene, round, farms, library, audio) {
   function mailStrip() {
     const {carried, delivered} = round.mail ?? {};
     const atDock = here() === ferry;
-    byId('mail-strip').hidden = !carried && !(atDock && delivered);
+    const mark = byId('mail-seal');
+    const seal = carried || (atDock && delivered);
+    byId('mail-strip').hidden = !seal;
+    if (seal && (seal !== mark.dataset.seal || mark.classList.contains('tucked') !== !carried)) {
+      const wax = document.querySelector('#wax [data-seal="' + seal + '"] svg');
+      mark.dataset.seal = seal;
+      mark.classList.toggle('tucked', !carried);
+      mark.replaceChildren(wax.cloneNode(true));
+    }
     give.hidden = !carried;
     give.textContent = atDock ? 'Hand to Dot' : 'Take to Dot';
     byId('mail-info').textContent = carried ? 'Nuria’s ' + carried + ' letter · Lake ferry' :
@@ -249,6 +257,12 @@ export function attachValley(scene, round, farms, library, audio) {
     if (stop.id === 'ribbon') {
       return round.ribbons ? 'The magpie remembers your tune!' : 'Can you fix the magpie’s tune?';
     }
+    if (stop.id === 'marsh') {
+      return round.marsh ? 'The frog kept your last pair of marks!' : 'A gust! Where did his hat go?';
+    }
+    if (stop.id === 'vadoalto') {
+      return round.mail?.carried ? 'Nuria can print another letter.' : 'Help Nuria mail her storm sketch.';
+    }
     return stop.story;
   }
 
@@ -256,6 +270,8 @@ export function attachValley(scene, round, farms, library, audio) {
     mill: [toMill, 'mill-wait'],
     cafe: [toCounter, 'ember-visit'],
     ribbon: [toCounter, 'bramble-visit'],
+    marsh: [toReed, 'frog-visit'],
+    vadoalto: [toReed, 'nuria-visit'],
   };
   function draw(view, reaction = '') {
     byId('header-buttons').querySelector('details').open = false;
