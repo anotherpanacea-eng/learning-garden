@@ -1,6 +1,6 @@
 /* Generated for dist/world by scripts/build-world-offline.mjs. */
 const generation = {
-  "fingerprint": "619862e2b482573c3276e08e351e6e8417eeba8c9315b8b18c3d1ac7745a0afe",
+  "fingerprint": "248052f01408fd0c1ee0e73e68ec6cb23c985b50a0f2e1faabaccc481f391c84",
   "assets": [
     [
       "art/willowbank.json",
@@ -11,12 +11,16 @@ const generation = {
       "896981fc37f629a338bcdc698ab30540976a896fbce3195187f0a6921395ef42"
     ],
     [
+      "barn-picture.mjs",
+      "324d298c71a04351178681d5268b143978faaec3cf1a057504319d8c73d3bc14"
+    ],
+    [
       "cauldron-core.mjs",
       "33b4b4976fe5e22fec7196a5ab430e8b702aeb3f52fd1ae6b19038614fd57738"
     ],
     [
       "cauldron.mjs",
-      "dbb427282ba26c6a8ac595be439f5f52c6d7ff3b30abd8272f94ea60815cc06e"
+      "47721150b9327039d822f765c6738d127b05e933b1ed3fe33cafd1f8681d7e81"
     ],
     [
       "content/mill.json",
@@ -36,7 +40,7 @@ const generation = {
     ],
     [
       "content/valley.json",
-      "19ba69906a03b8d424f7dcf1bdaad082d34e3387ef6d5c47911015e5cd09743d"
+      "7c7d883f0a5d800d63ee3d0da4bac0c7c4da1294b70223cc28456e2023e1990e"
     ],
     [
       "core.mjs",
@@ -52,7 +56,7 @@ const generation = {
     ],
     [
       "craft-picture.mjs",
-      "d825b74b98684108a978f7335b117136fd310a448efd48c7335f09d636637317"
+      "2c01c89851c3d582125781c65fddd613b8ca3b0e346bab4f27d9245a354da0c4"
     ],
     [
       "evening.mjs",
@@ -71,12 +75,20 @@ const generation = {
       "62edea03bf4a23c13eb5337ec7bfaaabb07ffbde57e2255d85a461e061d20b49"
     ],
     [
+      "handwork.css",
+      "1600448543f79e040f384b944f71744ced3931a9e8ccaa3d211daf788b60d46f"
+    ],
+    [
+      "handwork.mjs",
+      "6e92d035d8875dcfbc51d5cbff2310dc1576a9383e2901d6bb385bd7f4e7d46a"
+    ],
+    [
       "hearth.css",
-      "6e12523e621c041268f1df89b9592a05287a44b3058c09cede0ec22a05c04d4b"
+      "db5a36644e2282c1254f7d7a998122705909dd940a0790e6bd425a8a2654e09f"
     ],
     [
       "index.html",
-      "afc8f819b6a76ee7d8e9aaec65eac51aa242b07bd71561afcfd007250769ab35"
+      "2165786ea106953b1f05e26ff456aa061e47e1427eda9120dc7fda93e0c6e19a"
     ],
     [
       "landscape.mjs",
@@ -108,7 +120,7 @@ const generation = {
     ],
     [
       "mill.css",
-      "404c62c14fa3d67dbda58d6591920ccf9bec664269ef12fa439c4168afe84e35"
+      "81d8cec8809c0fb67776d7386f2a9306bcf99758cccffd0ba219ca4d150ec85d"
     ],
     [
       "mill.mjs",
@@ -116,11 +128,11 @@ const generation = {
     ],
     [
       "offline.mjs",
-      "f52a48f60b4d72af1eee6878d734eb77f7ba77db17dc985e1fc37d33f9562b26"
+      "91349a4ff6c853c9262f15d7807ad3f4d42fb6d37971d17170c0c7c94663d693"
     ],
     [
       "paint.mjs",
-      "83b02f3962ce4a76b9064e000aa7b9449f3a98407a7c3a81228f19b2a52eaf5f"
+      "1f6b46a032d286520e89045562415b363dbf8c2efadd64b5175a4357de960512"
     ],
     [
       "post-scene.mjs",
@@ -128,7 +140,7 @@ const generation = {
     ],
     [
       "pot-picture.mjs",
-      "33d1273400364c6d0aff95b268df182fa8128381cf1289bfbc73f1a4ef3c2894"
+      "2621218993024255ddec6cc5083cc413cf37296d2741f48618d35e846906d6d0"
     ],
     [
       "reed-core.mjs",
@@ -136,7 +148,7 @@ const generation = {
     ],
     [
       "reed.css",
-      "3697222e094e20da76b402234f752c9b32cdcdbe869f2d3da7e53f90df5e0deb"
+      "91319cb50862eec803fe3f67f91607f5b3f7d95f34afca48ddc31c098456cf9e"
     ],
     [
       "reed.mjs",
@@ -172,7 +184,7 @@ const generation = {
     ],
     [
       "valley.mjs",
-      "18e90f7686e2aa30a8d605244603ecb766112a6943910d11d79cf14f32b74d3e"
+      "800a1daf4c3f51921f781c9bb313358fa4ac9ea1ec02b672f131247fdd2305be"
     ],
     [
       "vendor/phaser.esm.min.js",
@@ -184,11 +196,11 @@ const generation = {
     ],
     [
       "walk.css",
-      "1427e768a18e7a15d1805a61e37c15e2c4adee68992e86ccd79a38643e8b62b6"
+      "babb959b35b477f03256e9d0edd13d5d81d73ed0aa36a1b95472b0e4533d7368"
     ],
     [
       "walk.mjs",
-      "3b3a231f0fb7f450ec93d52534421d0c6e63a314f03cf0e2d38ebf432f285036"
+      "3a62e53637b383930e1e5987f8a3bfc8b89c3344c8a4b5c6ed9300b83d9405a3"
     ]
   ]
 };

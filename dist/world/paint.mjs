@@ -326,24 +326,75 @@ export function townFront(drawing, repaired, colour) {
   }
 }
 
+// In the repaired 210 × 187 atlas frame, leave the hay and the open
+// threshold untouched. The yard and Pip's close-up use the same brushwork.
+export function barnTrim(colour, draw) {
+  const ink = 0x623423, cream = 0xffedbb;
+  const siding = [[16,91],[60,114],[60,171],[16,143]];
+  draw(siding, colour, 0, .93);
+  draw(siding, ink, 0, .32);
+  for (let i = 1; i < 6; i++) {
+    const x = 16 + 7.4 * i;
+    draw([[x,92 + 3.8 * i],[x,142 + 4.7 * i]], ink, 1.4, .48);
+    draw([[x + 1,93 + 3.8 * i],[x + 1,141 + 4.7 * i]], cream, 1, .42);
+    const knot = 104 + i * 7;
+    draw([[x - 4,knot - 6],[x - 3,knot],[x - 4,knot + 9]], ink, 1.4, .24);
+  }
+  draw([[16,91],[60,114],[60,120],[16,97]], ink, 0, .28);
+  draw([[70,121],[110,111],[110,123],[91,130],[90,169],[70,175]], colour);
+  draw([[164,96],[195,88],[195,138],[184,141],[184,110],[164,108]], colour);
+  draw([[70,121],[110,111],[110,117],[70,129]], ink, 0, .22);
+  draw([[164,96],[195,88],[195,95],[164,102]], ink, 0, .22);
+  for (const [x, top, end] of [[77,120,172],[84,118,170],[93,116,128],[102,115,123],[174,94,108],[188,91,138]]) {
+    draw([[x,top],[x,end]], ink, 1.6, .34);
+    draw([[x + 1,top],[x + 1,end]], cream, 1, .8);
+  }
+  // The two open doors have different angles and raised cream cross-braces.
+  for (const [leaf, rails] of [
+    [[[94,131],[115,122],[115,170],[94,181]], [[96,139],[113,131],[113,162],[96,171]]],
+    [[[157,109],[182,111],[182,161],[157,158]], [[159,119],[180,121],[180,152],[159,150]]],
+  ]) {
+    draw(leaf, colour);
+    for (const offset of [7, 14]) {
+      const x = leaf[0][0] + offset;
+      draw([[x,leaf[0][1] + 2],[x,leaf[2][1] - 2]], ink, 1.3, .37);
+    }
+    draw([...leaf, leaf[0]], ink, 1.8);
+    const [a,b,c,d] = rails;
+    for (const [tone, width] of [[ink,5.2],[cream,3.3]]) draw([a,b,d,c,a], tone, width);
+    draw([[a[0],a[1] + 5],[a[0] + 4,a[1] + 4]], ink, 2);
+  }
+  draw([[110,119],[159,105]], ink, 6);
+  draw([[110,118],[159,104]], colour, 4);
+}
+
 export function paintBarn(scene, actor) {
   if (!hasArt(scene, 'barn') || !hasArt(scene, 'repaired')) return;
   const x = actor.x - 74, y = actor.y + 65;
   shadow(scene, x + 2, y - 10, 111, 29, -.8);
   actor.onBuilding = p => Math.abs(p.x - x) < 44 && p.y < y && p.y > y - 72;
   const building = sprite(scene, 'barn', x, y, 104, -.65);
+  const scale = 104 / 210;
+  const trim = scene.add.graphics().setDepth(-.62).setPosition(x - 52, y - 187 * scale).setScale(scale);
   const flag = scene.add.graphics().setDepth(-.6).setPosition(x + 31, y - 57);
   // The painted barn sits beside Pip on open ground. A walker can pass
   // behind its roof, so let the ground show through without moving the door.
   actor.showRoof = hero => {
     const behind = Math.abs(hero.x - x) < 60 && hero.y > y - 91 && hero.y < y + 21;
     building.setAlpha(behind ? .38 : 1);
+    trim.setAlpha(behind ? .19 : 1);
     flag.setAlpha(behind ? .38 : 1);
   };
   actor.changeBarn = (mended, colour) => {
     building.setFrame(mended ? 'repaired' : 'barn');
+    trim.clear();
     flag.clear();
     if (!mended) return;
+    barnTrim(colour, (points, tone, width, alpha = 1) => {
+      const path = points.map(([x,y]) => ({x,y}));
+      if (width) trim.lineStyle(width, tone, alpha).strokePoints(path, false);
+      else trim.fillStyle(tone, alpha).fillPoints(path, true);
+    });
     flag.lineStyle(2, 0x543622).lineBetween(0, 1, 0, -29);
     flag.fillStyle(colour).fillTriangle(1, -29, 29, -21, 1, -13);
     flag.lineStyle(1.5, 0x613e28).strokeTriangle(1, -29, 29, -21, 1, -13);

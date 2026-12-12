@@ -144,8 +144,8 @@ class FarmScene extends Phaser.Scene {
 
   // Reserve room below the landmark for anything left by the player.
   // The caption can change height after a delivery without a screen rotation.
-  frameVisit(place, panel, below) {
-    this.visit = place && {place, panel, below};
+  frameVisit(place, panel, below, above) {
+    this.visit = place && {place, panel, below, above};
     this.fitCamera();
   }
 
@@ -154,19 +154,22 @@ class FarmScene extends Phaser.Scene {
     const {width, height} = this.scale.gameSize;
     const camera = this.cameras.main;
     const w = width / ratio, h = height / ratio;
-    const zoom = closeness(w, h);
-    camera.setZoom(ratio * zoom);
+    let zoom = closeness(w, h);
     // A little extra room on the left keeps the pot beside the stick.
     const short = w > h && h <= 480;
     let x = short ? Math.min(36, Math.max(0, (608 - w) / 3)) : 0;
     let y = short ? 10 : 0;
     if (this.visit?.panel.open) {
-      const {place, panel, below} = this.visit;
+      const {place, panel, below, above} = this.visit;
       const bottom = panel.getBoundingClientRect().top - gameHost.getBoundingClientRect().top;
+      // With both a craft and a letter, leave space for the traveller
+      // and the work left on the bank. Restore walking scale on close.
+      if (above) zoom = Math.min(zoom, Math.max(.56, bottom / (above + below)));
       x = Math.max(x, 145 - w / (2 * zoom) + this.hero.x - place.x);
       const needed = Math.max(9, place.y + below - this.hero.y);
       y = Math.min(y, (bottom - h / 2) / zoom - needed);
     }
+    camera.setZoom(ratio * zoom);
     camera.setFollowOffset(x, y);
   }
 

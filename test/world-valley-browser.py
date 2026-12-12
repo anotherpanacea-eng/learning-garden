@@ -51,7 +51,30 @@ def saved_barn(page):
     barn = progress['places']['barn']
     assert barn['state'] == 'mended' and barn['colour'] == 0
     expect(page.locator('#guide-line')).to_contain_text('first shop')
-    print('Barn in Phaser: wrong pour refunded, repair persisted, next job ready.')
+    expect(page.locator('#delivery-destination')).to_have_text('Farm')
+    reach(page, 264, 408, 'Talk to the neighbour')
+    page.emulate_media(reduced_motion='reduce')
+    reveal = page.locator('#barn-reveal canvas')
+    expect(reveal).to_be_visible()
+    original = reveal.screenshot()
+    for text in ('Paint it', 'Colour 4', 'Finish repair'):
+        tap(page, text)
+    assert reveal.screenshot() != original
+    expect(page.locator('#barn-result')).to_contain_text('new colour')
+    expect(page.locator('#visit-status')).to_have_text('Farm saved.')
+    farm['reload_farm'](page, 'Sunflower')
+    assert farm['get_farms'](page)[0]['progress']['places']['barn']['colour'] == 3
+    reach(page, 264, 408, 'Talk to the neighbour')
+    expect(reveal).to_be_visible()
+    tap(page, 'Make a lantern with Pip')
+    expect(page.locator('#craft canvas')).to_be_visible()
+    expect(page.get_by_role('button', name='Coral', exact=True)).to_be_focused()
+    expect(page.locator('#barn-request')).to_be_hidden()
+    tap(page, 'Back to the path')
+    expect(page.locator('#round-world-message')).to_be_hidden()
+    expect(page.locator('#guide-line')).to_contain_text('first shop')
+    page.emulate_media(reduced_motion='no-preference')
+    print('Barn in Phaser: refund, paint, repaint, return to Pip and next job ready.')
 
 
 def offline_day(page):

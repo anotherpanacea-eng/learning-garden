@@ -115,7 +115,7 @@ def tap_world(page, x, y):
 
 def tap_visible(page, x, y):
     camera = state(page)['camera']
-    canvas = page.locator('canvas').bounding_box()
+    canvas = page.locator('#game canvas').bounding_box()
     local_x, local_y = (x - camera['x']) * canvas['width'] / camera['width'], (y - camera['y']) * canvas['height'] / camera['height']
     assert 0 < local_x < canvas['width'] and 0 < local_y < canvas['height'], (x, y, camera)
     hit = page.evaluate('([x, y]) => document.elementFromPoint(x, y)?.tagName', [canvas['x'] + local_x, canvas['y'] + local_y])
