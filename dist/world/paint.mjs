@@ -74,19 +74,25 @@ export function paintObstacles(scene, data) {
   objects.data.forEach((tile, index) => {
     const col = index % width, row = Math.floor(index / width);
     const x = (col + .5) * size, y = (row + 1) * size - 5;
+    // Leave the stone at the head of the path low, below the last cap.
+    const grove = tile === 6 && col >= 33 && (row < 6 || (row === 6 && col === 42)) && hasArt(scene, 'tree');
     if (tile === 10) {
       const name = ['farmhouse', 'cafe', 'cottage', 'shop'][house++];
       const cx = x + size * 1.5, bottom = y + 2 * size;
       shadow(scene, cx + 6, bottom - 17, 199, 52, -1.5);
       sprite(scene, hasArt(scene, name) ? name : 'farmhouse', cx, bottom + 7, 192, -1);
-    } else if (tile === 7) {
+    } else if (tile === 7 || grove) {
       const river = row >= 14;
       const frame = river ? 'willow' : 'tree';
-      const w = (river ? 98 : 76) + (index * 37 % 23);
+      // The trees on the south lip of the clearing stand between, and just
+      // below, the mushrooms. Keep those crowns low enough to see the caps.
+      const w = grove ? (row === 4 ? 68 : row === 5 && col === 37 ? 83 : 100 + index * 29 % 34)
+        : (river ? 98 : 76) + (index * 37 % 23);
       shadow(scene, x + 7, y - 4, w * .8, 22, -1.5);
       const crown = sprite(scene, frame, x, y, w, -1.2);
       crown.setFlipX(index % 3 === 0);
-      if (index % 5 === 1) crown.setTint(0xf0fbd5);
+      if (grove && col % 2) crown.setTint(0xcce5da);
+      else if (index % 5 === 1) crown.setTint(0xf0fbd5);
     } else if (tile === 6) {
       shadow(scene, x + 3, y - 7, 47, 17, -1.7);
       const stone = (dx, dy, scale) => {
@@ -106,11 +112,56 @@ export function paintObstacles(scene, data) {
   });
 }
 
+// A pair of brass pins holds each name on its own plank. Like the old
+// labels, signs sit behind passers-by and never take a tap.
+export function signpost(scene, x, y, label, resolution) {
+  const text = scene.add.text(x, y, label, {
+    color: '#fff2c9', fontFamily: 'Georgia, serif', fontSize: '14px', resolution,
+  }).setOrigin(.5, 1);
+  const half = Math.ceil(text.width / 2) + 12;
+  const g = scene.add.graphics().setPosition(x, y).setDepth(-.1);
+  const ink = 0x452818;
+  g.fillStyle(0x382819, .22).fillEllipse(4, 18, 36, 8);
+  g.fillStyle(ink).fillRoundedRect(-5, -27, 10, 46, 2);
+  g.fillStyle(0xaa6837).fillRect(-3, -25, 6, 42).fillStyle(0xdb9b56).fillRect(-3, 2, 2, 14);
+  g.fillStyle(ink).fillRoundedRect(-half, -22, half * 2, 28, 5);
+  g.fillStyle(0x925429).fillRoundedRect(2 - half, -20, 2 * half - 4, 24, 4);
+  g.fillStyle(0x66381f).fillRoundedRect(2 - half, -18, 2 * half - 4, 20, 3);
+  g.lineStyle(1, 0xe8a95b).lineBetween(5 - half, -20, half - 5, -20);
+  for (const pin of [7 - half, half - 7]) {
+    g.fillStyle(ink).fillCircle(pin, -7, 2.7);
+    g.fillStyle(0xe9a64b).fillCircle(pin, -8, 1.8);
+    g.fillStyle(0xffed9f).fillCircle(pin - .5, -8.6, 1);
+  }
+}
+
+function birchBroom(scene) {
+  // A bent ash stick, gold bindings and a fan of twigs behind the coat.
+  const broom = scene.add.graphics().setVisible(false);
+  for (const [width, ink] of [[5.5, 0x462938], [3, 0xcd7c42], [1, 0xffde8e]]) {
+    broom.lineStyle(width, ink).lineBetween(-30, -8, 14, -19)
+      .lineBetween(14, -19, 33, -26).lineBetween(33, -26, 37, -25);
+  }
+  broom.fillStyle(0x4d2934).fillTriangle(-55, -14, -50, 4, -18, -10);
+  for (let i = 0; i <= 8; i++) {
+    const x = -57 + i * .7 + i % 3 * 1.4, y = -14 + i * 2.2;
+    broom.lineStyle(2.3, 0x512c31).lineBetween(x, y, -25, -9)
+      .lineStyle(1.5, [0xe99d4c, 0xffdc76, 0xac5636][i % 3]).lineBetween(x + 1, y, -26, -9);
+  }
+  for (const x of [-34, -29]) {
+    broom.lineStyle(4, 0x44242b).lineBetween(x, -12, x + 2, -5)
+      .lineStyle(2.5, 0x49b5aa).lineBetween(x, -12, x + 2, -5)
+      .fillStyle(0xffe392).fillCircle(x + .7, -10, 1.5);
+  }
+  return broom;
+}
+
 export function paintedHero(scene, x, y) {
   const shade = shadow(scene, 1, -1, 35, 11, 0);
   const legs = scene.add.graphics().setVisible(false);
   const person = sprite(scene, 'hero', 0, 0, 40);
-  const group = scene.add.container(x, y, [shade, legs, person]);
+  const broom = birchBroom(scene);
+  const group = scene.add.container(x, y, [shade, broom, legs, person]);
   let distance = 0, beforeX = x, beforeY = y;
 
   // During a stride draw articulated knees and boots behind the blue coat.
@@ -153,6 +204,8 @@ export function paintedHero(scene, x, y) {
     } else {
       person.y = flying ? -12 - (still ? 0 : Math.sin(time / 330) * 2) : 0;
     }
+    broom.setVisible(flying);
+    broom.y = person.y;
     shade.setAlpha(flying ? .5 : 1);
   };
   return group;
@@ -222,6 +275,21 @@ export function paintActor(scene, actor) {
       duration: 850 + actor.x % 500, repeat: -1});
     animateWhenAllowed(scene, marker, glimmer);
   }
+  if (actor.id === 'barn') {
+    // Pip's ears prick up as the traveller draws near. The marks follow
+    // the same approach as the little step aside, with no running tween.
+    const flick = scene.add.graphics().setPosition(13, -49);
+    for (const [weight, ink] of [[4, 0x793922], [2, 0xffeb89]]) {
+      flick.lineStyle(weight, ink).lineBetween(4, -4, 6, -11)
+        .lineBetween(9, -1, 15, -6).lineBetween(11, 4, 17, 4);
+    }
+    marker.add(flick);
+    actor.greet = (near, gap) => {
+      flick.setVisible(near);
+      if (!near) return;
+      flick.setScale(scene.still.matches ? 1 : .68 + gap * .32);
+    };
+  }
   if (actor.id === 'cauldron') {
     for (let i = 0; i < 3; i++) {
       const bubble = scene.add.circle(i * 6 - 7, -32, i === 1 ? 3 : 2, 0xbdfbf4, .9).setStrokeStyle(1, 0x418490);
@@ -265,6 +333,13 @@ export function paintBarn(scene, actor) {
   actor.onBuilding = p => Math.abs(p.x - x) < 44 && p.y < y && p.y > y - 72;
   const building = sprite(scene, 'barn', x, y, 104, -.65);
   const flag = scene.add.graphics().setDepth(-.6).setPosition(x + 31, y - 57);
+  // The painted barn sits beside Pip on open ground. A walker can pass
+  // behind its roof, so let the ground show through without moving the door.
+  actor.showRoof = hero => {
+    const behind = Math.abs(hero.x - x) < 60 && hero.y > y - 91 && hero.y < y + 21;
+    building.setAlpha(behind ? .38 : 1);
+    flag.setAlpha(behind ? .38 : 1);
+  };
   actor.changeBarn = (mended, colour) => {
     building.setFrame(mended ? 'repaired' : 'barn');
     flag.clear();

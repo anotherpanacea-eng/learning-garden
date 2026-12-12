@@ -197,6 +197,38 @@ def play_round(browser, server, origin):
     context.close()
 
 
+def check_short_landscape(browser, origin):
+    page = browser.new_page(viewport={'width': 568, 'height': 320}, service_workers='block', has_touch=True)
+    page.add_init_script("speechSynthesis.getVoices = () => [{localService: true, lang: 'en-US'}]")
+    page.goto(origin + '/world/')
+    walking['start_visit'](page)
+    expect(page.locator('#hear-guide')).to_be_visible()
+
+    # Tap the painted centres, then let each walk finish before using the action.
+    for x, y, action in ((264, 408, 'Talk to the neighbour'), (312, 312, 'Pick a moonpetal'),
+                         (456, 408, 'Pick an acorn'), (552, 312, 'Pick a moonpetal')):
+        walking['tap_visible'](page, x, y - 19)
+        walking['wait_for_position'](page, x, y)
+        tap(page, action)
+        if action == 'Talk to the neighbour':
+            tap(page, 'Close request')
+    expect(page.locator('#bag-petal')).to_have_text('2')
+    expect(page.locator('#bag-acorn')).to_have_text('1')
+
+    # Check the foot before the centre tap moves the camera away from the last flower.
+    camera = walking['state'](page)['camera']
+    assert page.locator('#game canvas').evaluate("""(canvas, view) => {
+        const box = canvas.getBoundingClientRect();
+        return document.elementFromPoint(box.x + (360 - view.x) * box.width / view.width,
+            box.y + (408 - view.y) * box.height / view.height) === canvas;
+    }""", camera), ('a control covers the foot of the pot', camera)
+    walking['tap_visible'](page, 360, 388)
+    tap(page, 'Open the cauldron')
+    expect(page.get_by_role('dialog', name='Cauldron')).to_be_visible()
+    page.close()
+    print('Short landscape: clear taps on Pip, ingredients and cauldron passed.')
+
+
 def check_portrait(browser, origin):
     page = browser.new_page(viewport={'width': 390, 'height': 650}, service_workers='block', has_touch=True, reduced_motion='reduce')
     page.goto(origin + '/world/')
@@ -221,6 +253,7 @@ def main():
         try:
             with pw.chromium.launch(args=['--enable-unsafe-swiftshader'], **options) as browser:
                 play_round(browser, server, origin)
+                check_short_landscape(browser, origin)
             with pw.chromium.launch(args=['--disable-webgl'], **options) as browser:
                 check_portrait(browser, origin)
         finally:

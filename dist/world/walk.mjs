@@ -10,6 +10,7 @@ const thumbstick = document.querySelector('#thumbstick');
 const knob = document.querySelector('#knob');
 const walkMessage = document.querySelector('#walk-message');
 const guideBar = document.querySelector('#guide');
+const controls = document.querySelector('#header-buttons');
 const arrowKeys = new Set(['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight']);
 const WALK_SPEED = 245;
 const THUMB_REACH = 23;
@@ -77,14 +78,16 @@ class FarmScene extends Phaser.Scene {
       else farmTiles.createLayer('Obstacles', tileset).setDepth(-1);
       this.target = this.add.graphics();
       // The guide arrow, drawn once pointing down; drawPointer moves and turns it.
-      const tip = [{x: -13, y: -13}, {x: 13, y: -13}, {x: 0, y: 13}];
+      const tip = [[-5,-14],[5,-14],[5,-3],[13,-3],[0,14],[-13,-3],[-5,-3]].map(([x, y]) => ({x, y}));
       this.pointer = this.add.graphics().setDepth(3).setVisible(false)
-        .fillStyle(0xffd360).lineStyle(4, 0x504229).strokePoints(tip, true).fillPoints(tip, true);
+        .lineStyle(4, 0x573620).strokePoints(tip, true).fillStyle(0xffce4e).fillPoints(tip, true)
+        .fillStyle(0xfff2aa).fillTriangle(-10, -2, 0, -2, 0, 11).fillRect(-4, -13, 4, 11);
       const draw = hasArt(this, 'hero') ? paintedHero : drawHero;
       this.hero = draw(this, this.farm.spawn.x, this.farm.spawn.y).setDepth(.5);
       const camera = this.cameras.main;
       camera.setBackgroundColor('#94b873');
-      camera.setBounds(0, 0, farmTiles.widthInPixels, farmTiles.heightInPixels);
+      // The northern treeline frames the path. Only the camera can see past it.
+      camera.setBounds(0, -220, farmTiles.widthInPixels, farmTiles.heightInPixels + 220);
       camera.startFollow(this.hero, true);
       this.fitCamera();
       this.route = [];
@@ -137,7 +140,12 @@ class FarmScene extends Phaser.Scene {
   fitCamera() {
     const ratio = density();
     const {width, height} = this.scale.gameSize;
-    this.cameras.main.setZoom(ratio * closeness(width / ratio, height / ratio));
+    const camera = this.cameras.main;
+    const w = width / ratio, h = height / ratio;
+    camera.setZoom(ratio * closeness(w, h));
+    // A little extra room on the left keeps the pot beside the stick.
+    const short = w > h && h <= 480;
+    camera.setFollowOffset(short ? Math.min(36, Math.max(0, (608 - w) / 3)) : 0, short ? 10 : 0);
   }
 
   drawPointer(point, time) {
@@ -149,22 +157,43 @@ class FarmScene extends Phaser.Scene {
     }
     arrow.setVisible(true);
     const view = this.cameras.main.worldView;
-    // Keep the arrow clear of the floating guide line: its rendered bottom edge,
-    // turned into world units, is the top of the area the arrow may use.
-    const canvasBox = this.game.canvas.getBoundingClientRect();
-    const guideBox = guideBar.hidden ? null : guideBar.getBoundingClientRect();
-    const perCss = view.height / Math.max(1, canvasBox.height);
-    const top = view.y + Math.max(34, ((guideBox?.bottom ?? canvasBox.top) - canvasBox.top) * perCss + 22);
-    const left = view.x + 34, right = view.right - 34, bottom = view.bottom - 74;
-    if (point.x > left && point.x < right && point.y - 86 > top && point.y < bottom) {
-      // A bouncing arrow above the next place to go.
-      arrow.setPosition(point.x, point.y - 64 - (this.still.matches ? 0 : Math.abs(Math.sin(time / 260)) * 6)).setRotation(0);
-      return;
+    const canvas = this.game.canvas.getBoundingClientRect();
+    const unit = view.height / Math.max(1, canvas.height);
+    const hint = guideBar.getBoundingClientRect(), buttons = controls.getBoundingClientRect();
+    const above = Math.max(hint.bottom, buttons.bottom);
+    const below = thumbstick.parentElement.getBoundingClientRect().top;
+    const top = view.y + (above - canvas.top) * unit + 21;
+    const bottom = view.y + (below - canvas.top) * unit - 21;
+    const left = view.x + 24, right = view.right - 24;
+    const bounce = this.still.matches ? 0 : Math.abs(Math.sin(time / 260)) * 5;
+    if (point.x >= left && point.x <= right && point.y > view.y && point.y < view.bottom + 12) {
+      // Prefer the space above the actor. Point up from below a high flower
+      // rather than sending the traveller to the middle of the guide bar.
+      const between = point.x > view.x + (hint.right - canvas.left) * unit + 21 &&
+        point.x < view.x + (buttons.left - canvas.left) * unit - 21;
+      const clear = between ? view.y + 22 : top;
+      const y = point.y - (point.item ? 51 : 70);
+      if (y - 5 >= clear && y <= bottom) {
+        arrow.setPosition(point.x, y - bounce).setRotation(0);
+        return;
+      }
+      if (point.y + 27 >= clear && point.y + 32 <= bottom) {
+        arrow.setPosition(point.x, point.y + 27 + bounce).setRotation(Math.PI);
+        return;
+      }
+      const side = point.x < this.hero.x ? -1 : 1;
+      const x = point.x + side * (44 + bounce);
+      if (point.y - 18 >= top && point.y - 18 <= bottom && x >= left && x <= right) {
+        arrow.setPosition(x, point.y - 18).setRotation(side * Math.PI / 2);
+        return;
+      }
     }
-    // Off screen: an arrow on the edge of that area, pointing the way.
+    // Aim along a ray from the middle of the clear strip to the actual
+    // target. Leave room for the action and the longest visible message.
     const cx = (left + right) / 2, cy = (top + bottom) / 2;
-    const angle = Math.atan2(point.y - cy, point.x - cx);
-    const reach = Math.min(Math.abs((right - left) / 2 / Math.cos(angle)), Math.abs((bottom - top) / 2 / Math.sin(angle)));
+    const angle = Math.atan2(point.y - 16 - cy, point.x - cx);
+    const reach = Math.min(Math.abs((right - left) / 2 / Math.cos(angle)),
+      Math.abs(Math.max(1, bottom - top) / 2 / Math.sin(angle)));
     arrow.setPosition(cx + Math.cos(angle) * reach, cy + Math.sin(angle) * reach).setRotation(angle - Math.PI / 2);
   }
 

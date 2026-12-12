@@ -1,6 +1,6 @@
 /* Generated for dist/world by scripts/build-world-offline.mjs. */
 const generation = {
-  "fingerprint": "fb7553066ac95bce032c6c5dcf26609d4243c5fd3b5aa67cd8e14272e5dd4589",
+  "fingerprint": "e65e9bbe5ba582c2c4fd6eb106dd9fb343202cdc3d6f5e28003588aa2f979fb8",
   "assets": [
     [
       "art/willowbank.json",
@@ -16,7 +16,7 @@ const generation = {
     ],
     [
       "cauldron.mjs",
-      "9f47e43fc80f29be8ddf3f76dc16fa1e1195548f3a43e08cca40848ccdbd1e15"
+      "1efb7918e6ec60fb8b057d38b8516cced904cf5e310251bc3e22ab17f1930ab5"
     ],
     [
       "content/mill.json",
@@ -60,7 +60,7 @@ const generation = {
     ],
     [
       "landscape.mjs",
-      "95b446d3bd982c3c8cf400f3d00d3874c8e8a5e8483d71a3aa37e5bcd1c299b9"
+      "6a57983f66df106239af56224a321fda66441514bdc13fc7cef2a9a4f88639a1"
     ],
     [
       "library-door.mjs",
@@ -96,7 +96,7 @@ const generation = {
     ],
     [
       "paint.mjs",
-      "98bbea703778852f4f79410cb181d67c75b3b9d26bb526619131b69e9c4f9410"
+      "63d9cd0b23075132ddbdc0689b5ef8d0be7d5da4ff498808684113a43bea69f4"
     ],
     [
       "pot-picture.mjs",
@@ -120,11 +120,11 @@ const generation = {
     ],
     [
       "walk.css",
-      "9367ef8044ed1000beed252b18fe88383da071c7ab56053661483b55808375a4"
+      "8c0321dd7ef328f60a31e26f833166c500e6b34be2d297583a02ec573723749e"
     ],
     [
       "walk.mjs",
-      "d847df1b954e57ac2a5497e43689b7f653dca2b9edd2e3e8a2c1f382bf0a324d"
+      "2f1392ec889a0e1e77f345a95f7b38b66c5245ff11f460c78d8e679df0e204e3"
     ]
   ]
 };
