@@ -1,0 +1,44 @@
+{
+  "visits": [
+    {
+      "morning": 1,
+      "later": 4
+    },
+    {
+      "morning": 4,
+      "later": 2
+    },
+    {
+      "morning": 3,
+      "later": 3
+    }
+  ],
+  "example": {
+    "morning": 2,
+    "later": 3
+  },
+  "post": {
+    "reference": "ordinary level",
+    "unit": "cm",
+    "step": 50,
+    "max": 250,
+    "estimate": 240,
+    "approximate": true
+  },
+  "sketch": "Vadoalto · Story sketch",
+  "parcel": "Nuria estimates this storm’s highest mark at about 240 cm above Vadoalto’s fixed ordinary level.",
+  "scope": "Her drawing shows the space between 200 and 250 cm. Nuria estimated the number inside it.",
+  "taglines": {
+    "above": "A dragonfly! The clip is above the water.",
+    "below": "Fish bubbles! The clip is under water.",
+    "pin": "Hold on to your hat!",
+    "leaf": "A leaf! Look at the clip again.",
+    "higher": "Up it went! The hat is back.",
+    "same": "Same place! The hat is back.",
+    "lower": "Down it went! The hat is back.",
+    "emptyAbove": "A snail! Move down to the dash.",
+    "emptyBelow": "A snail! Move up to the dash.",
+    "teach": "The water rose one mark. The clip stayed put.",
+    "still": "The water stayed right at the clip."
+  }
+}

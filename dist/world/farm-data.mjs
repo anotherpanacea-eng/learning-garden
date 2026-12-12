@@ -1,5 +1,13 @@
 import {BUSINESSES, COLOURS, INGREDIENTS, SCHOOLS, SITES, readSave} from './core.mjs';
 import {nextRequest} from './cauldron-core.mjs';
+import {readBridge} from './mill-core.mjs';
+import {readSupper} from './supper-core.mjs';
+import {readRibbons} from './ribbon-core.mjs';
+import {readStory} from './first-page-core.mjs';
+import {readBookmark} from './archive-core.mjs';
+import {readQuay} from './quay-core.mjs';
+import {readMail, readMarsh} from './reed-core.mjs';
+import {readDay} from './valley-core.mjs';
 
 export const farmVersion = 1;
 export const copyFormat = 'learning-garden-world-farm';
@@ -37,12 +45,26 @@ export function applyRound(previous, round) {
   for (const id of bagIds) {
     if (id in round.bag || id in round.pot) bag[id] = (round.bag[id] ?? 0) + (round.pot[id] ?? 0);
   }
-  return {...previous, bag, picked: [...round.picked], potion: round.potion, places: {...previous.places, ...round.places},
+  return {...previous, ...(round.day && {day: round.day}), ...(round.bridge && {bridge: round.bridge}),
+    ...(round.supper && {supper: round.supper}), ...(round.ribbons && {ribbons: round.ribbons}),
+    ...(round.marsh && {marsh: round.marsh}), ...(round.mail && {mail: round.mail}),
+    ...(round.quay && {quay: round.quay}), ...(round.bookmark && {bookmark: round.bookmark}),
+    ...(round.story && {story: round.story}),
+    bag, picked: [...round.picked], potion: round.potion, places: {...previous.places, ...round.places},
     job: round.job, school: round.school ?? previous.school ?? null, broom: round.broom, egg: round.egg};
 }
 
 export function loadRound(round, progress) {
   round.close();
+  round.day = readDay(progress.day);
+  round.bridge = readBridge(progress.bridge);
+  round.supper = readSupper(progress.supper);
+  round.ribbons = readRibbons(progress.ribbons);
+  round.marsh = readMarsh(progress.marsh);
+  round.mail = readMail(progress.mail);
+  round.story = readStory(progress.story);
+  round.bookmark = readBookmark(progress.bookmark);
+  round.quay = readQuay(progress.quay);
   round.bag = {petal: 0, acorn: 0};
   for (const id of bagIds) if (count(progress.bag?.[id])) round.bag[id] = progress.bag[id];
   round.picked = new Set(progress.picked ?? []);
@@ -78,7 +100,16 @@ function portableProgress(progress) {
     if (businessIds.includes(place.business)) repair.business = place.business;
     places[id] = repair;
   }
-  return {bag, places, picked: [...new Set(progress.picked ?? [])], potion: progress.potion === true,
+  const bridge = readBridge(progress.bridge);
+  const supper = readSupper(progress.supper), ribbons = readRibbons(progress.ribbons);
+  const story = readStory(progress.story);
+  const bookmark = readBookmark(progress.bookmark);
+  const quay = readQuay(progress.quay);
+  const marsh = readMarsh(progress.marsh), mail = readMail(progress.mail);
+  return {day: readDay(progress.day), ...(bridge && {bridge}), ...(supper && {supper}), ...(ribbons && {ribbons}),
+    ...(marsh && {marsh}), ...(mail && {mail}), ...(quay && {quay}), ...(bookmark && {bookmark}),
+    ...(story && {story}),
+    bag, places, picked: [...new Set(progress.picked ?? [])], potion: progress.potion === true,
     school: schoolIds.includes(progress.school) ? progress.school : null,
     job: siteIds.includes(progress.job) ? progress.job : null,
     broom: progress.broom === true, egg: progress.egg === true};

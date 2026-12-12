@@ -1,6 +1,16 @@
-// Walkable world prototype: pure rules, no DOM. Throwaway play-first prototype.
-// The map, the recipes, the brew check and path finding live here so that
-// test/world-checks.mjs can check them without a browser.
+// Load one portable data source for the installed world and the Node replay.
+// Static JSON import attributes would exclude older Safari versions at parse time.
+const source = new URL('./content/valley.json', import.meta.url);
+async function readContent(url) {
+  if (url.protocol === 'file:' && typeof window === 'undefined') {
+    const {readFile} = await import('node:fs/promises');
+    return JSON.parse(await readFile(url, 'utf8'));
+  }
+  const response = await fetch(url);
+  if (!response.ok) throw new Error('The valley could not be loaded.');
+  return response.json();
+}
+export const valley = await readContent(source);
 
 export const TILE = 48;
 export const W = 36;
@@ -37,8 +47,8 @@ export const BUSINESSES = [
 // the recipe's amount of the jug. jug is how many equal parts the jug's marks
 // split it into, so a recipe can ask for a half with a jug marked in quarters.
 export const SITES = [
-  {id: 'barn', kind: 'barn', x: 9, y: 3, w: 3, h: 3, who: '👩', ask: 'The dragons knocked our barn down!',
-    recipe: {items: {petal: 2, acorn: 1}, water: [1, 2], jug: 2}},
+  {id: 'barn', kind: 'barn', x: 9, y: 3, w: 3, h: 3, who: '👩', ask: valley.barn.ask,
+    recipe: valley.barn.recipe},
   {id: 'shopA', kind: 'shop', x: 23, y: 3, w: 4, h: 3, who: '👨‍🍳', ask: 'My shop is rubble! Can magic mend it?',
     recipe: {items: {petal: 3, mushroom: 1}, water: [1, 2], jug: 4}},
   {id: 'cottage', kind: 'house', x: 29, y: 3, w: 4, h: 3, who: '👵', ask: 'My little house! Where will I sleep?',

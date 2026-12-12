@@ -19,6 +19,14 @@ MAP = 'maps/farm.json'
 TILES = 'maps/farm-tiles.png'
 
 
+def explore(page):
+    # A first visit opens straight into the world; the picker appears only with saved farms.
+    page.wait_for_function('() => document.body.dataset.visit')
+    if page.evaluate('() => document.body.dataset.visit') == 'picking':
+        page.get_by_role('button', name='Just explore', exact=True).tap()
+    page.wait_for_function("() => document.body.dataset.visit === 'playing'")
+
+
 def synthetic_tree(name, marker, spawn):
     files = {
         'index.html': b'<!doctype html><title>Offline world fixture</title><main>The world</main>',
@@ -280,10 +288,11 @@ def verify_actual_world(browser):
             context = browser.new_context(has_touch=True, viewport={'width': 1024, 'height': 768})
             page = context.new_page()
             farm['begin'](page, origin)
-            farm['tap'](page, 'Just explore')
+            explore(page)
             farm['panel'](page)
             status = page.locator('#offline-message')
             expect(status).to_have_text('This world is ready offline.', timeout=15000)
+            expect(page.locator('#offline-first')).to_be_visible()
             generation = worker_info(page, 'active')['fingerprint']
             cached = set(page.evaluate('''async fingerprint => (await (await caches.open('lg-world-offline-' + fingerprint)).keys())
               .map(request => new URL(request.url).pathname)''', generation))
@@ -294,6 +303,7 @@ def verify_actual_world(browser):
             farm['tap'](page, 'Close grown-up panel')
             farm['panel'](page)
             expect(status).to_contain_text('Offline play is unavailable')
+            expect(page.locator('#offline-first')).to_be_hidden()
             farm['tap'](page, 'Retry offline download')
             expect(status).to_have_text('This world is ready offline.', timeout=15000)
             farm['create'](page, 'Sunflower')
@@ -321,6 +331,8 @@ def verify_actual_world(browser):
             expect(page.get_by_role('dialog', name='The barn is mended!')).to_be_visible()
             farm['tap'](page, 'Close request')
             farm['panel'](page)
+            expect(page.locator('#offline-message')).to_have_text('This world is ready offline.')
+            expect(page.locator('#offline-first')).to_be_hidden()
             assert json.loads(farm['download'](page, 'Save a copy'))['progress']['places']['barn']['state'] == 'mended'
             assert len(requests) == before, requests[before:]
             context.close()

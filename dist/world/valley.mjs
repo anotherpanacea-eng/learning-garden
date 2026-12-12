@@ -1,0 +1,571 @@
+import {valley as content} from './core.mjs';
+import {advanceDay} from './valley-core.mjs';
+import {attachRiverbank} from './riverbank.mjs';
+import {attachMooring, windowStory} from './mooring.mjs';
+import {envelope, hasArt, millCat, sprite, stamp} from './paint.mjs';
+import {giveToDot} from './reed-core.mjs';
+import {attachFirstPage} from './first-page.mjs';
+import {attachBookstall} from './bookstall.mjs';
+import {mountStall} from './bookstall-scene.mjs';
+import {attachQuay} from './quay.mjs';
+import {attachReed} from './reed.mjs';
+import {showHandwork} from './handwork.mjs';
+import {attachMill} from './mill.mjs';
+import {attachCounter} from './counter.mjs';
+import {attachSquare} from './square.mjs';
+import {playEvening} from './evening.mjs';
+
+const byId = id => document.getElementById(id);
+const places = new Map(content.stops.map(stop => [stop.id, stop]));
+const tint = colour => Number.parseInt(content.colours[colour].slice(1), 16);
+
+// Positions on the 800 × 360 fold-out map. Travel uses the actual Tiled
+// coordinates in the shared content, including when this map is folded.
+const pins = {
+  farm: ['farmhouse', 121, 94], woods: ['tree', 527, 68], cafe: ['cafe', 697, 148],
+  mill: ['mill', 303, 118], ribbon: ['ribbon', 485, 164], ferry: ['ferry', 548, 291],
+  marsh: ['marsh', 368, 260], vadoalto: ['market', 213, 292], saules: ['landing', 84, 200],
+  paris: ['book', 703, 259],
+};
+
+function landmark(scene, frame, x, y, width, fallback) {
+  if (!hasArt(scene, frame)) {
+    return scene.add.text(x, y - 4, fallback, {fontFamily: 'system-ui', fontSize: '32px'}).setOrigin(.5, 1);
+  }
+  scene.add.ellipse(x + 3, y - 1, width * .87, width * .23, 0x443e28, .24).setDepth(-.55);
+  return sprite(scene, frame, x, y, width, -.5);
+}
+
+function lantern(g, colour, x, y, size) {
+  const ink = 0x543129;
+  g.fillStyle(0xffdb6e, .22).fillCircle(x, y, 29 * size).fillCircle(x, y, 22 * size);
+  g.fillStyle(tint(colour)).fillRoundedRect(x - 12 * size, y - 14 * size, 24 * size, 28 * size, 8 * size);
+  g.lineStyle(1.5, ink).strokeRoundedRect(x - 12 * size, y - 14 * size, 24 * size, 28 * size, 8 * size);
+  g.fillStyle(0xffe8a5, .92).fillEllipse(x, y, 12 * size, 23 * size);
+  g.fillStyle(0xfffee0).fillEllipse(x, y + size, 6 * size, 16 * size);
+  g.lineStyle(1, ink, .52);
+  for (const dy of [-7, 0, 7]) g.lineBetween(x - 11 * size, y + dy * size, x + 11 * size, y + dy * size);
+  for (const end of [-1, 1]) {
+    g.fillStyle(ink).fillRoundedRect(x - 9 * size, y + (end * 14 - 2) * size, 18 * size, size * 4, 2);
+  }
+}
+
+function pennant(g, colour, x, y, width) {
+  const h = width * .64;
+  g.fillStyle(tint(colour)).fillTriangle(x, y, x + width, y + h / 2, x, y + h);
+  g.lineStyle(1.8, 0x573623).strokeTriangle(x, y, x + width, y + h / 2, x, y + h);
+  g.lineStyle(2, 0xffd869);
+  for (let i = 2; i < width - 3; i += 6) {
+    g.lineBetween(x + i, y + h - 2 - i * .32, x + i + 4, y + h - 3.28 - i * .32);
+  }
+}
+
+// The little ford always spans 44 world units. A span of two gives two
+// broad timbers, a span of four gives four narrow ones on the same banks.
+function paintBridge(g, bridge) {
+  g.clear();
+  if (!bridge) return;
+  const {span, length} = bridge;
+  const unit = 44 / span, width = length * unit;
+  const bark = 0x5e3423, brass = 0xffe28a;
+  g.fillStyle(0x3d2b1b, .25).fillRoundedRect(1, -6, width + 1, 22, 3);
+  g.fillStyle(bark).fillRoundedRect(0, -11, width, 23, 2);
+  for (let i = 0; i < length; i++) {
+    const x = i * unit, extra = i >= span;
+    g.fillStyle(extra ? 0xf6c35c : 0xc0793a).fillRoundedRect(x + .6, -10, unit - 1.2, 19, 1);
+    g.fillStyle(extra ? 0xffda7b : 0xe69c50).fillRect(x + 1, -9, unit - 2, 15);
+    g.lineStyle(1.3, 0xffecaa).lineBetween(x + 1, -9, x + unit - 1, -9);
+    // Repeated chevrons echo the saw marks on the extra wood at the bench.
+    const mid = x + unit / 2;
+    if (extra) {
+      for (const y of [-2, 1]) {
+        g.lineStyle(1.3, 0xa45a29).lineBetween(mid - 3, y - 1, mid, y + 1).lineBetween(mid, y + 1, mid + 3, y - 1);
+      }
+    } else {
+      g.lineStyle(.8, 0xab5d32).lineBetween(x + 2, 2, x + unit - 3, 1)
+        .strokeEllipse(mid, -1, Math.min(7, unit - 4), 2);
+    }
+    for (const y of [-6, 6]) {
+      g.fillStyle(bark).fillCircle(mid, y, 1.6).fillStyle(brass).fillCircle(mid - .3, y - .35, .8);
+    }
+  }
+  // Paired bank pegs bracket the gap, even on a long runway.
+  for (const x of [0, 44]) {
+    for (const y of [-9, 10]) {
+      g.fillStyle(bark).fillRoundedRect(x - 2.5, y - 3, 5, 5, 1);
+      g.fillStyle(brass).fillEllipse(x, y - 2, 4, 2.5);
+    }
+  }
+}
+
+export function attachValley(scene, round, farms, library, audio) {
+  const {playSound} = audio;
+  const mill = attachMill(round, farms, refresh, audio);
+  const counter = attachCounter(round, farms, refresh, audio);
+  const toCounter = byId('counter-open');
+  const toMill = byId('mill-open'), near = byId('nearby-place');
+  const crossing = scene.add.graphics().setDepth(-.65).setPosition(973, 668);
+  const cat = millCat(scene, 922, 616);
+  const map = byId('valley-map'), panel = byId('valley');
+  const actions = byId('day-actions'), craft = byId('craft'), visit = byId('visit-room');
+  const unfold = byId('unfold'), evening = byId('evening');
+  const buttons = new Map();
+  const painting = scene.add.graphics().setDepth(.1);
+  const carried = scene.add.graphics();
+  scene.hero.add(carried);
+  const cafe = places.get('cafe'), ferry = places.get('ferry');
+  const marsh = places.get('marsh');
+  const river = attachRiverbank(scene, places.get('vadoalto'), marsh, ferry, audio);
+  const reed = attachReed(round, farms, () => { refresh(); mailStrip(); }, audio, () => travel(ferry));
+  const story = attachFirstPage(scene, round, farms, refresh, audio, () => {
+    if (!scene.travelTo(cafe)) return;
+    if (panel.open) draw('arrival');
+    else open('arrival');
+    void counter.open('cafe', () => story.open());
+  });
+  const landing = places.get('saules');
+  const mooring = attachMooring(scene, landing, panel, audio);
+  const quay = attachQuay(round, farms, refresh, audio);
+  const book = attachBookstall(round, farms, refresh, audio);
+  const toBook = byId('book-open');
+  const toQuay = byId('quay-open');
+  const toReed = byId('reed-open'), give = byId('give-mail');
+  byId('mail-strip').prepend(stamp(scene, 'dot', '🐞'));
+  const pip = landmark(scene, 'fox', cafe.x - 49, cafe.y + 6, 41, '🦊');
+  pip.setFlipX(true);
+  landmark(scene, 'dot', ferry.x + 55, ferry.y - 31, 37, '🐞');
+
+  const gate = places.get('ribbon');
+  landmark(scene, 'bramble', gate.x - 51, gate.y + 10, 40, '🧙').setDepth(-.3);
+  const bird = landmark(scene, 'magpie', gate.x - 85, gate.y + 9, 25, '🐦').setDepth(-.3);
+  const square = attachSquare(scene, cafe, gate, bird, audio);
+  new ResizeObserver(() => {
+    if (scene.visit) scene.fitCamera();
+    mooring.fit();
+  }).observe(panel);
+
+  const destination = document.createElement('span');
+  destination.id = 'delivery-destination';
+  map.append(destination);
+  map.setAttribute('aria-describedby', destination.id);
+  const workbench = document.createElement('canvas');
+  workbench.width = 1040;
+  workbench.height = 480;
+  // A release can replace the canvas with another step under the finger.
+  // Only a new press on an actual button may generate a pointer click there.
+  let pressed;
+  panel.addEventListener('pointerdown', e => {
+    pressed = e.isPrimary && !e.defaultPrevented ? e.target.closest('button, summary') : null;
+  });
+  workbench.addEventListener('touchend', e => e.preventDefault(), {passive: false});
+  panel.addEventListener('click', e => {
+    if (e.detail && (!pressed || pressed !== e.target.closest('button, summary'))) {
+      e.preventDefault();
+      e.stopPropagation();
+    }
+    pressed = null;
+  }, true);
+  panel.addEventListener('keydown', e => {
+    if (e.repeat && e.key === 'Enter') e.preventDefault();
+  });
+  let stopCraft, stopEvening;
+  function stopScene() {
+    square.stop();
+    river.stop();
+    mooring.stop();
+    if (scene.visit) scene.frameVisit(null);
+    stopCraft?.();
+    stopCraft = undefined;
+    workbench.remove();
+    stopEvening?.();
+    stopEvening = undefined;
+  }
+
+  function refresh(handingOver = false) {
+    const {lantern: light, pennant: flag, phase, colour} = round.day ?? {};
+    story.refresh();
+    mooring.place(round.quay);
+    const stop = panel.open && here();
+    if (stop && invitations[stop.id]) {
+      const line = localStory(stop, round.day ?? {phase: 'paper'});
+      byId('stop-story').textContent = line;
+      if (craft.classList.contains('invitation')) {
+        byId('day-text').textContent = line;
+        invite(stop);
+      }
+    }
+    painting.clear();
+    river.place(round, handingOver);
+    square.place(round);
+    paintBridge(crossing, round.bridge);
+    cat.setVisible(Boolean(round.bridge));
+    carried.clear();
+    byId('mail-bag').hidden = !round.mail?.carried;
+    if (round.mail?.carried) envelope(carried, -20, -14, round.mail.carried);
+    document.body.classList.toggle('dusk', phase === 'dusk');
+    const cues = {paper: round.isMended('barn') ? 'Farm' : '', candle: 'Farm', hang: 'Café',
+      cloth: 'Mill', trim: 'Mill', fly: 'Ferry'};
+    destination.textContent = cues[phase ?? 'paper'] ?? '';
+    if (phase === 'hang') {
+      carried.lineStyle(1.5, 0x55372a).lineBetween(17, -32, 20, -24);
+      lantern(carried, colour, 20, -16, .55);
+    } else if (phase === 'fly') {
+      carried.lineStyle(2, 0x55372a).lineBetween(16, -20, 16, -58);
+      pennant(carried, colour, 16, -58, 25);
+    }
+    if (light) {
+      const x = cafe.x - 87, y = cafe.y;
+      painting.lineStyle(6, 0x51382e).lineBetween(x, y, x, y - 77).lineBetween(x, y - 73, x + 25, y - 73);
+      painting.lineStyle(2, 0xad7b42).lineBetween(x - 1, y - 4, x - 1, y - 72);
+      painting.lineStyle(2, 0x51382e).lineBetween(x + 21, y - 73, x + 21, y - 65);
+      painting.fillStyle(0xf8c55b).fillCircle(x, y - 78, 4);
+      lantern(painting, light, x + 21, y - 51, 1);
+    }
+    if (flag) {
+      const x = ferry.x - 31, y = ferry.y - 80;
+      painting.lineStyle(5, 0x473334).lineBetween(x, y + 81, x, y - 5);
+      painting.fillStyle(0xf8c55b).fillCircle(x, y - 5, 4);
+      pennant(painting, flag, x, y, 43);
+    }
+  }
+
+  function here() {
+    return content.stops.find(stop => Math.hypot(scene.hero.x - stop.x, scene.hero.y - stop.y) < 40);
+  }
+
+  function travel(stop) {
+    if (!scene.travelTo(stop)) return;
+    playSound(390);
+    draw('arrival');
+  }
+
+  // Dot can take a letter on any visit, even while the pennant or a
+  // lantern is in hand. Leave both the day prompt and its action alone.
+  function mailStrip() {
+    const {carried, delivered} = round.mail ?? {};
+    const atDock = here() === ferry;
+    const mark = byId('mail-seal');
+    const seal = carried || (atDock && delivered);
+    byId('mail-strip').hidden = !seal;
+    if (seal && (seal !== mark.dataset.seal || mark.classList.contains('tucked') !== !carried)) {
+      const wax = document.querySelector('#wax [data-seal="' + seal + '"] svg');
+      mark.dataset.seal = seal;
+      mark.classList.toggle('tucked', !carried);
+      mark.replaceChildren(wax.cloneNode(true));
+    }
+    give.hidden = !carried;
+    give.textContent = atDock ? 'Hand to Dot' : 'Take to Dot';
+    byId('mail-info').textContent = carried ? 'Nuria’s ' + carried + ' letter · Lake ferry' :
+      atDock && delivered ? 'Dot tucks it away. “A ' + delivered + ' seal from Nuria!”' : '';
+  }
+
+  give.addEventListener('click', () => {
+    if (!round.mail?.carried) return;
+    if (here() !== ferry) return travel(ferry);
+    const mail = giveToDot(round.mail, here().id);
+    if (!mail) return;
+    round.mail = mail;
+    farms.changed();
+    refresh(true);
+    mailStrip();
+    if (scene.visit) scene.fitCamera();
+    playSound(410, 730, .32);
+    actions.firstElementChild.focus({preventScroll: true});
+  });
+
+  function localStory(stop, day) {
+    if (!stop) return 'Choose a place to travel there.';
+    if (stop.id === 'farm' && day.phase !== 'paper') {
+      if (day.phase === 'dusk') return 'The last boat is coming home.';
+      if (day.phase === 'candle') return 'Your paper is ready for the candle.';
+      return day.phase === 'hang' ? 'Pip is waiting at the café.' : 'Look for the new light at the café.';
+    }
+    if (stop.id === 'mill' && !['cloth', 'trim'].includes(day.phase)) {
+      return round.bridge ? 'The cat is back with another load!' : 'Can you get the miller’s cart across?';
+    }
+    if (stop.id === 'cafe') {
+      if (!round.supper) return 'Help Ember share the cloud puffs.';
+      const {guests, bites} = round.supper;
+      const sum = guests > 1 ? Array(guests).fill(bites).join('\u202f+\u202f') + '\u202f=\u202f' : '';
+      return 'Count with Ember! ' + sum + (guests * bites);
+    }
+    if (stop.id === 'ribbon') {
+      return round.ribbons ? 'Play your tune!' : 'Can you fix the magpie’s tune?';
+    }
+    if (stop.id === 'marsh') {
+      return round.marsh ? 'Morning ' + round.marsh.morning + ' · Later ' + round.marsh.later : stop.story;
+    }
+    if (stop.id === 'vadoalto') {
+      return round.mail?.carried ? 'Nuria can print another letter.' : 'Help Nuria mail her storm sketch.';
+    }
+    if (stop.id === 'paris' && round.bookmark) {
+      return 'Your bookmark is at the ' + {boat: 'boat', windows: 'windows', rail: 'railing'}[round.bookmark] + '.';
+    }
+    if (stop.id === 'saules' && round.quay) {
+      return windowStory(round.quay) + ' ' + stop.story;
+    }
+    return stop.story;
+  }
+
+  const invitations = {
+    mill: [toMill, 'mill-wait'],
+    cafe: [toCounter, 'ember-visit'],
+    ribbon: [toCounter, 'bramble-visit'],
+    marsh: [toReed, 'frog-visit'],
+    vadoalto: [toReed, 'nuria-visit'],
+    saules: [toQuay, 'leon-visit'],
+    paris: [toBook],
+  };
+  function invite(stop) {
+    if (stop.id === 'paris') {
+      mountStall(craft);
+      return;
+    }
+    const guest = byId(invitations[stop.id][1]).firstElementChild.cloneNode(true);
+    const picture = stop === landing && round.quay;
+    const pair = stop === marsh && round.marsh;
+    const meal = stop === cafe && round.supper, row = stop === gate && round.ribbons;
+    if (!meal && !row && !pair && !picture) {
+      craft.replaceChildren(guest);
+      return;
+    }
+    if (meal) {
+      // The invitation shows a single helping, as it does at the counter.
+      const helping = guest.querySelector('.helping');
+      const puff = helping.firstElementChild;
+      const scale = Math.min(1, 2 / meal.bites);
+      helping.replaceChildren();
+      for (let i = 0; i < meal.bites; i++) {
+        const piece = puff.cloneNode(true);
+        const x = 130 + (i - (meal.bites - 1) / 2) * 66 * scale;
+        piece.setAttribute('transform', 'translate(' + x + ' 143) scale(' + scale + ')');
+        helping.append(piece);
+      }
+    }
+    const play = document.createElement('button');
+    play.type = 'button';
+    play.className = 'play-portrait';
+    const label = picture ? 'Ring the bell. ' + windowStory(picture) : pair ? 'Play frog calls, morning ' + pair.morning + ', later ' + pair.later : meal
+      ? 'Count ' + meal.guests + (meal.guests === 1 ? ' plate' : ' plates') + ' of ' + meal.bites +
+        (meal.bites === 1 ? ' puff, ' : ' puffs, ') + (meal.guests * meal.bites) + ' in all'
+      : 'Play ' + row.part.join(', ') + (row.repeats === 1 ? ' once' : ' ' + row.repeats + ' times');
+    play.setAttribute('aria-label', label);
+    play.append(guest);
+    play.addEventListener('click', () => {
+      if (picture) void mooring.play(play, picture);
+      else if (pair) river.listen(play);
+      else square.play(stop.id, play);
+    });
+    craft.removeAttribute('aria-hidden');
+    craft.replaceChildren(play);
+  }
+  function draw(view, reaction = '') {
+    byId('header-buttons').querySelector('details').open = false;
+    stopScene();
+    const day = round.day ?? {phase: 'paper'};
+    const [destination, instruction, action] = content.steps[day.phase];
+    const current = here(), next = places.get(destination);
+    const ready = current === next;
+    const watching = day.phase === 'dusk' && ready && view !== 'map';
+    const folded = view !== 'map' && !watching;
+    const carrying = day.phase === 'hang' || day.phase === 'fly';
+    const visiting = folded && !ready && !reaction && view !== 'made';
+    const invitation = visiting && invitations[current.id];
+    panel.classList.toggle('detour', visiting && carrying);
+    panel.dataset.view = watching ? 'evening' : folded ? 'caption' : 'map';
+    byId('valley-title').textContent = watching ? 'The last boat' : folded ? current.name : 'Willowbank Valley';
+    unfold.hidden = !folded && !watching;
+    evening.hidden = !watching;
+    if (watching) stopEvening = playEvening(evening, day);
+    byId('where').textContent = folded ? '' : day.phase === 'dusk' ? 'Evening in Willowbank' : next.name;
+    const placing = ready && content.placing[day.phase];
+    byId('day-text').textContent = reaction || (visiting ? localStory(current, day) : placing || instruction);
+    craft.setAttribute('aria-hidden', 'true');
+    craft.className = day.phase;
+    craft.style.setProperty('--paper', content.colours[day.colour] ?? '#ffe1aa');
+    craft.replaceChildren();
+    // A freshly lit lantern and a greeting still belong to the place
+    // where they happened, even when the next task has moved elsewhere.
+    const illustrated = reaction ? {cafe: 'lit', ferry: 'raised'}[current.id] :
+      (folded || ready) && !visiting ? day.phase : null;
+    if (illustrated && illustrated !== 'dusk') {
+      const colour = illustrated === 'lit' ? day.lantern : illustrated === 'raised' ? day.pennant : day.colour;
+      craft.className = 'workbench';
+      craft.append(workbench);
+      stopCraft = showHandwork(scene, panel, workbench, {
+        phase: illustrated, color: content.colours[colour] ?? null, ready: ready && !reaction,
+      }, index => make(action ? undefined : Object.keys(content.colours)[index]));
+    } else if (invitation) {
+      craft.className = 'invitation';
+      invite(current);
+    } else if (reaction || visiting) {
+      const key = reaction ? {cafe: 'fox', ferry: 'dot', farm: 'farmhouse'}[current.id] : pins[current.id][0];
+      craft.append(stamp(scene, key, current.icon));
+      craft.className = 'portrait';
+    }
+    for (const play of actions.querySelectorAll('.local-toy')) visit.before(play);
+    actions.replaceChildren();
+
+    function button(label, run, colour) {
+      const control = document.createElement('button');
+      control.textContent = label;
+      if (colour) control.style.setProperty('--swatch', content.colours[colour]);
+      control.addEventListener('click', run);
+      actions.append(control);
+    }
+
+    function make(colour) {
+      const changed = advanceDay(round.day, day.phase, colour);
+      if (!changed) return;
+      round.day = changed;
+      farms.changed();
+      refresh();
+      playSound(620);
+      const replies = {
+        hang: 'Pip grins. “I can see the ' + day.colour + ' light from the bridge!”',
+        fly: 'Dot points. “The ' + day.colour + ' flag is flying! Look, a boat!”',
+        dusk: 'Good morning! The light and the flag are still up.',
+      };
+      draw('made', replies[day.phase]);
+    }
+    if (invitation) actions.append(invitation[0]);
+    if ((visiting && !carrying) || (reaction && day.phase === 'paper')) {
+      if (!invitation) button('Keep walking', () => panel.close());
+    } else if (!ready) button(day.phase === 'dusk' ? 'Watch the boat' : 'Go to ' + next.name, () => travel(next));
+    else if (day.phase === 'dusk' && !watching) button('Watch the boat', () => draw('arrival'));
+    else if (action) button(action, () => make());
+    else for (const colour of Object.keys(content.colours)) {
+      button(colour[0].toUpperCase() + colour.slice(1), () => make(colour), colour);
+    }
+    for (const [stop, control] of buttons) {
+      control.setAttribute('aria-current', String(current === stop));
+      const placed = stop === cafe ? day.lantern : stop === ferry ? day.pennant : null;
+      control.style.setProperty('--placed', placed ? content.colours[placed] : 'transparent');
+      control.classList.toggle('has-lantern', Boolean(placed) && stop === cafe);
+      control.classList.toggle('has-pennant', Boolean(placed) && stop === ferry);
+      control.title = placed ? placed + (stop === cafe ? ' lantern' : ' pennant') : stop.name;
+      if (placed) control.setAttribute('aria-description', control.title);
+      else control.removeAttribute('aria-description');
+    }
+    byId('day-placements').textContent = [
+      day.lantern && 'Café · ' + day.lantern + ' lantern',
+      day.pennant && 'Ferry · ' + day.pennant + ' pennant',
+    ].filter(Boolean).join('   /   ');
+    mailStrip();
+    story.entrance(folded ? current.id : null,
+      !watching && (!folded || current.id === 'farm' || current === cafe));
+    toBook.hidden = current?.id !== 'paris';
+    toQuay.hidden = current !== landing;
+    toReed.hidden = !['marsh', 'vadoalto'].includes(current?.id);
+    toReed.textContent = current === marsh ? 'Find the hat' : 'Pack a parcel';
+    byId('stop-story').textContent = localStory(current, day);
+    toMill.hidden = current?.id !== 'mill';
+    toCounter.hidden = !['cafe', 'ribbon'].includes(current?.id);
+    toCounter.textContent = current?.id === 'cafe' ? 'Serve Ember' : 'Tie ribbons';
+    visit.hidden = !current;
+    if (current) visit.textContent = 'Visit ' + current.room + ' online';
+    if (folded) {
+      // The mail strip takes up an extra row, even on a detour.
+      const making = craft.classList.contains('workbench');
+      const extra = making || round.mail?.carried;
+      const foot = {cafe: 65, ribbon: 54, ferry: 19, marsh: 49, vadoalto: 32,
+        mill: extra ? 42 : 0}[current.id] ?? (extra ? 12 : 0);
+      const above = current === ferry ? 92 : 72;
+      if (current === landing) scene.frameVisit(current, panel, 134, 74);
+      else if (foot) scene.frameVisit(current, panel, foot, making ? above : 0);
+    }
+    panel.scrollTop = 0;
+    if (panel.open) actions.firstElementChild.focus({preventScroll: true});
+  }
+
+  for (const stop of content.stops) {
+    const [frame, x, y] = pins[stop.id];
+    const control = document.createElement('button');
+    const label = document.createElement('span');
+    label.textContent = stop.name;
+    control.append(stamp(scene, frame, stop.icon), label);
+    control.style.left = x / 8 + '%';
+    control.style.top = y / 3.6 + '%';
+    control.setAttribute('aria-label', 'Travel to ' + stop.name);
+    control.addEventListener('click', () => travel(stop));
+    buttons.set(stop, control);
+    byId('valley-stops').append(control);
+    const offset = {mill: [-82, -34, 133], ribbon: [-48, -20, 78], marsh: [46, 3, 58],
+      vadoalto: [-66, -15, 104], saules: [-57, -17, 93]}[stop.id];
+    if (offset) landmark(scene, frame, stop.x + offset[0], stop.y + offset[1], offset[2], stop.icon);
+  }
+  visit.addEventListener('click', () => {
+    const stop = here();
+    if (!stop) return;
+    panel.close();
+    library.show(stop);
+  });
+  unfold.addEventListener('click', () => draw('map'));
+  panel.addEventListener('close', () => {
+    if (panel.open) return;
+    stopScene();
+    if (!document.querySelector('dialog[open]')) map.focus({preventScroll: true});
+  });
+  function reset() {
+    mill.close();
+    counter.close();
+    reed.close();
+    story.close();
+    book.close();
+    quay.close();
+    stopScene();
+    if (panel.open) panel.close();
+  }
+  window.addEventListener('pagehide', reset);
+  let lastStop;
+  function nearby() {
+    const stop = here();
+    if (stop === lastStop) return;
+    lastStop = stop;
+    near.hidden = !stop;
+    if (!stop) return;
+    const label = document.createElement('span');
+    label.textContent = stop.name;
+    near.setAttribute('aria-label', 'Explore ' + stop.name);
+    near.replaceChildren(stamp(scene, pins[stop.id][0], stop.icon), label);
+  }
+  function open(view) {
+    scene.stopWalking();
+    draw(view);
+    panel.showModal();
+    if (scene.visit) scene.fitCamera();
+    actions.firstElementChild.focus({preventScroll: true});
+    panel.scrollTop = 0;
+  }
+  // A touch in WebKit can leave focus on the outer dialog. Give the
+  // nested activity a stable button to return to, including after replay.
+  panel.addEventListener('click', event => {
+    event.target.closest('.local-toy')?.focus({preventScroll: true});
+  }, true);
+  toMill.addEventListener('click', () => { if (here()?.id === 'mill') void mill.open(); });
+  toBook.addEventListener('click', () => { if (here()?.id === 'paris') void book.open(); });
+  toQuay.addEventListener('click', () => {
+    mooring.stop();
+    if (here() === landing) void quay.open();
+  });
+  toReed.addEventListener('click', () => {
+    river.stop();
+    const id = here()?.id;
+    if (id === 'marsh' || id === 'vadoalto') void reed.open(id);
+  });
+  toCounter.addEventListener('click', () => {
+    square.stop();
+    const id = here()?.id;
+    if (id === 'cafe' || id === 'ribbon') void counter.open(id);
+  });
+  near.addEventListener('click', () => { if (here()) open('arrival'); });
+  map.hidden = false;
+  map.addEventListener('click', () => {
+    open(round.day?.phase === 'dusk' && here()?.id === 'farm' ? 'arrival' : 'map');
+  });
+  function startPaper() {
+    if (scene.travelTo(places.get('farm'))) open('arrival');
+  }
+  refresh();
+  return {nearby, startPaper, refresh() { reset(); refresh(); }, get open() { return panel.open || story.active(); }};
+}

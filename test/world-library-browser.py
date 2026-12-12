@@ -12,6 +12,14 @@ walking = farm['walking']
 tap = farm['tap']
 
 
+def explore(page):
+    # A first visit opens straight into the world; the picker appears only with saved farms.
+    page.wait_for_function('() => document.body.dataset.visit')
+    if page.evaluate('() => document.body.dataset.visit') == 'picking':
+        page.get_by_role('button', name='Just explore', exact=True).tap()
+    page.wait_for_function("() => document.body.dataset.visit === 'playing'")
+
+
 def doorway(page, keyboard=False):
     action = page.get_by_role('button', name='Open the Library', exact=True)
     dialog = page.get_by_role('dialog', name='Library', exact=True)
@@ -66,14 +74,14 @@ def saved_return(browser, origin):
       localStorage.setItem(explorers, JSON.stringify(registry));
       localStorage.setItem(learner, '{ "synthetic": true }');
     }''', [farm['WORLD_SAVE'], raw, farm['REGISTRY'], registry, learner])
-    tap(page, 'Just explore')
+    explore(page)
     farm['reach'](page, 312, 312, 'Pick a moonpetal')
     farm['panel'](page)
     expect(page.locator('#offline-message')).to_have_text('This world is ready offline.')
     farm['create'](page, 'Sunflower')
     farm['panel'](page)
     tap(page, 'Choose a farm')
-    tap(page, 'Just explore')
+    explore(page)
     farm['panel'](page)
     farm['create'](page, 'Bee')
     farm['reload_farm'](page, 'Sunflower')
@@ -143,7 +151,7 @@ def temporary_and_offline(browser, origin):
     page = context.new_page()
     page.set_default_timeout(18000)
     farm['begin'](page, origin)
-    tap(page, 'Just explore')
+    explore(page)
     farm['panel'](page)
     expect(page.locator('#offline-message')).to_have_text('This world is ready offline.')
     page.evaluate('() => navigator.serviceWorker.ready.then(() => true)')
@@ -153,7 +161,7 @@ def temporary_and_offline(browser, origin):
     page.set_default_timeout(18000)
     farm['begin'](page, origin)
     assert page.evaluate('() => Boolean(navigator.serviceWorker.controller)')
-    tap(page, 'Just explore')
+    explore(page)
     farm['reach'](page, 312, 312, 'Pick a moonpetal')
     doorway(page)
     expect(page.get_by_role('textbox', name='Library address')).to_have_value(origin + '/library.html?from=world')
@@ -173,7 +181,7 @@ def failed_save(browser, origin):
     page = context.new_page()
     page.set_default_timeout(18000)
     farm['begin'](page, origin)
-    tap(page, 'Just explore')
+    explore(page)
     farm['panel'](page)
     farm['create'](page, 'Sunflower')
     frozen = farm['get_farms'](page)

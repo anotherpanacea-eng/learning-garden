@@ -46,6 +46,9 @@ export function attachOffline() {
     else if (result.ready) status.textContent = failed ? 'This world is ready offline. An update could not finish.' : 'This world is ready offline.';
     else if (registration?.installing && !failed) status.textContent = 'Downloading offline files…';
     else status.textContent = 'Offline play is unavailable. Try again online.';
+    // A first download can finish before this tab uses the world worker.
+    document.getElementById('offline-first').hidden = busy || !result.ready ||
+      Boolean(registration.waiting) || workers.controller === registration.active;
     retry.hidden = busy || Boolean(registration?.installing) || (result.ready && !failed);
   }
 

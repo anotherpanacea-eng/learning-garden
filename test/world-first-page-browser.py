@@ -1,0 +1,312 @@
+"""Keep the storm parcel, serve six real tables and carry the first page offline."""
+import json
+import os
+from pathlib import Path
+import runpy
+
+from playwright.sync_api import expect, sync_playwright
+
+valley = runpy.run_path(str(Path(__file__).with_name('world-valley-browser.py')))
+farm = valley['farm']
+walking = farm['walking']
+tap = farm['tap']
+ORDERS = ((2, 2), (3, 2), (2, 3), (2, 2), (3, 2), (4, 3))
+
+
+def records(page):
+    expect(page.locator('#visit-status')).to_have_text('Farm saved.')
+    return farm['get_farms'](page)
+
+
+def row(page, picture='0'):
+    return next(item for item in records(page) if item['picture'] == picture)
+
+
+def story_action(page, label):
+    page.locator('#keeper-buttons').get_by_role('button', name=label, exact=True).tap()
+
+
+def back_to_path(page):
+    if page.locator('#valley').is_visible():
+        tap(page, 'Back to the path')
+    expect(page.locator('#valley')).to_be_hidden()
+
+
+def open_story(page, from_map=False):
+    back_to_path(page)
+    if from_map:
+        tap(page, 'Open valley map')
+        expect(page.locator('#story-map')).to_be_visible()
+        page.locator('#story-map').tap()
+    else:
+        # The global story entrance must never be clicked through the valley panel.
+        expect(page.locator('#valley')).to_be_hidden()
+        page.locator('#story-tag').tap()
+    expect(page.locator('#keeper-title')).to_be_visible()
+
+
+def close_story(page):
+    page.locator('#keeper-close').tap()
+    expect(page.locator('#keeper-title')).to_be_hidden()
+
+
+def table(page, number, manual=False):
+    guests, bites = ORDERS[number - 1]
+    expect(page.locator('#counter')).to_be_visible()
+    expect(page.locator('#counter-spots button')).to_have_count(guests)
+    expect(page.locator('#order-sample')).to_have_accessible_name(f'{guests} plates, {bites} puffs each')
+    expect(page.locator('#counter-next')).to_be_hidden()
+    before = records(page)
+    if manual:
+        page.get_by_role('button', name='Scoop two', exact=True).tap()
+        for plate in page.locator('#counter-spots button').all():
+            plate.tap()
+    else:
+        # Support replaces even an unfinished, uneven arrangement without serving it.
+        page.locator('#counter-spots button').first.tap()
+        page.locator('#counter-together').tap()
+        for i, plate in enumerate(page.locator('#counter-spots button').all(), 1):
+            expect(plate).to_have_accessible_name(f'Plate {i}, {bites} puffs')
+    assert records(page) == before
+    bell = page.locator('#counter-go')
+    bell.focus()
+    page.keyboard.down('Enter')
+    page.keyboard.down('Enter')
+    page.keyboard.up('Enter')
+    expect(page.locator('#counter-reply')).to_have_attribute('data-result', 'served')
+    expect(page.locator('#counter-reply')).not_to_be_empty()
+    expect(bell).to_be_disabled()
+    for plate in page.locator('#counter-spots button').all():
+        expect(plate).to_be_disabled()
+    assert row(page)['progress']['story']['tables'] == number
+    kept = records(page)
+    # A retained control cannot count this sitting twice, even with a synthetic late click.
+    bell.evaluate("button => button.dispatchEvent(new MouseEvent('click', {bubbles: true}))")
+    assert records(page) == kept
+    expect(page.locator('#supper-tables [data-state=served]')).to_have_count(number)
+    expect(page.locator('#counter-next')).to_have_text('See the supper' if number == 6 else 'Next table')
+
+
+def parcel_first(page):
+    before = records(page)
+    open_story(page, from_map=True)
+    story_action(page, 'Morning at the farm')
+    story_action(page, 'Read the label')
+    expect(page.locator('#keeper-copy')).to_contain_text('Keeper of the Ways')
+    close_story(page)
+    assert records(page) == before
+    open_story(page)
+    story_action(page, 'Morning at the farm')
+    story_action(page, 'Read the label')
+    story_action(page, 'Keep it safe')
+    assert row(page)['progress']['story'] == {'parcel': True}
+    expect(page.locator('#keeper-copy')).to_contain_text('bakery windowsill')
+    story_action(page, 'Welcome-back supper')
+    story_action(page, 'Serve supper')
+    table(page, 1, manual=True)
+    page.locator('#counter-next').tap()
+    table(page, 2)
+    page.locator('#counter-close').tap()
+    expect(page.locator('#counter')).to_be_hidden()
+    kept = records(page)
+    open_story(page)
+    story_action(page, 'Serve supper')
+    assert records(page) == kept
+    for number in range(3, 7):
+        if number > 3:
+            page.locator('#counter-next').tap()
+        table(page, number)
+    page.locator('#counter-next').tap()
+    expect(page.locator('#counter')).to_be_hidden()
+    assert row(page)['progress']['story'] == {'parcel': True, 'tables': 6}
+    story_action(page, 'Follow Dot')
+    before_read = records(page)
+    expect(page.locator('#keeper-copy')).to_contain_text('map')
+    close_story(page)
+    assert records(page) == before_read
+    # A closed invitation has not read the map; the supper remains finished.
+    open_story(page)
+    story_action(page, 'Follow Dot')
+    story_action(page, 'Read the old map')
+    assert row(page)['progress']['story'] == {'parcel': True, 'tables': 6, 'page': True}
+
+
+def read_map(page):
+    expect(page.locator('#keeper-title')).to_contain_text('old map')
+    expect(page.locator('#keeper-copy')).to_contain_text('Sponge')
+    for name, code, excerpt in (
+        ('Longer', 'longer', 'orchard'),
+        ('Water-stained original · story', 'original', 'one of them me'),
+        ('Short', 'short', 'Sponge'),
+    ):
+        page.locator('#keeper-readings').get_by_role('button', name=name, exact=True).tap()
+        expect(page.locator('#keeper-copy')).to_contain_text(excerpt)
+        assert row(page)['progress']['story']['reading'] == code
+    before = records(page)
+    page.locator('#keeper-river').tap()
+    page.locator('#keeper-orchard').tap()
+    expect(page.locator('#keeper-orchard')).to_have_attribute('aria-pressed', 'true')
+    page.locator('#keeper-orchard').tap()
+    expect(page.locator('#keeper-orchard')).to_have_attribute('aria-pressed', 'false')
+    assert records(page) == before
+    story_action(page, 'Read the parcel scene again')
+    close_story(page)
+    open_story(page)
+    expect(page.locator('#keeper-title')).to_contain_text('old map')
+    assert records(page) == before
+    close_story(page)
+
+
+def sleep_and_copy(page, other, library):
+    # Ordinary errands still lead to the last boat; no real calendar wait.
+    back_to_path(page)
+    tap(page, 'Open valley map')
+    for label in ('Go to Farm', 'Blue', 'Light the lantern', 'Go to Willowbank', 'Hang the lantern',
+                  'Go to Brook mill', 'Coral', 'Add gold trim', 'Go to Lake ferry',
+                  'Raise the pennant', 'Watch the boat', 'Sleep until morning'):
+        tap(page, label)
+    before = records(page)
+    assert other in before
+    kept_story = row(page)['progress']['story']
+    assert row(page)['progress']['day'] == {'phase': 'paper', 'lantern': 'blue', 'pennant': 'coral'}
+    page.context.set_offline(True)
+    farm['reload_farm'](page, 'Sunflower')
+    open_story(page)
+    expect(page.locator('#keeper-title')).to_contain_text('old map')
+    page.locator('#keeper-river').tap()
+    page.locator('#keeper-orchard').tap()
+    assert records(page) == before
+    close_story(page)
+    farm['panel'](page)
+    copy = farm['download'](page, 'Save a copy')
+    assert json.loads(copy)['progress']['story'] == kept_story
+    tap(page, 'Close grown-up panel')
+    valley['import_copy'](page, copy, 'Snail')
+    restored = row(page, '2')
+    assert restored['progress']['story'] == kept_story
+    assert all(item in records(page) for item in before)
+    open_story(page)
+    page.locator('#keeper-readings').get_by_role('button', name='Longer', exact=True).tap()
+    assert row(page, '2')['progress']['story']['reading'] == 'longer'
+    assert next(item for item in records(page) if item['picture'] == '0') in before
+    assert other in records(page)
+    assert page.evaluate("localStorage.getItem('number-garden-v1')") == library
+    close_story(page)
+    farm['reload_farm'](page, 'Bee')
+    assert 'story' not in row(page, '1')['progress']
+    farm['reload_farm'](page, 'Snail')
+    open_story(page)
+    expect(page.locator('#keeper-copy')).to_contain_text('orchard')
+    assert row(page, '2')['progress']['story']['reading'] == 'longer'
+    close_story(page)
+    page.context.set_offline(False)
+
+
+def supper_first(browser, origin):
+    context = browser.new_context(has_touch=True, service_workers='block', viewport={'width': 1024, 'height': 768})
+    page = context.new_page()
+    farm['begin'](page, origin)
+    farm['explore'](page)
+    farm['panel'](page)
+    farm['create'](page, 'Sunflower')
+    open_story(page)
+    story_action(page, 'Welcome-back supper')
+    story_action(page, 'Serve supper')
+    for number in range(1, 7):
+        if number > 1:
+            page.locator('#counter-next').tap()
+        table(page, number)
+    page.locator('#counter-next').tap()
+    assert row(page)['progress']['story'] == {'tables': 6}
+    story_action(page, 'Find the parcel')
+    story_action(page, 'Read the label')
+    story_action(page, 'Keep it safe')
+    story_action(page, 'Back to supper')
+    story_action(page, 'Follow Dot')
+    story_action(page, 'Read the old map')
+    assert row(page)['progress']['story'] == {'parcel': True, 'tables': 6, 'page': True}
+    context.close()
+
+
+
+def interrupted_write(browser, origin):
+    context = browser.new_context(has_touch=True, service_workers='block', viewport={'width': 1024, 'height': 768})
+    page = context.new_page()
+    farm['begin'](page, origin)
+    farm['explore'](page)
+    farm['panel'](page)
+    farm['create'](page, 'Sunflower')
+    before = records(page)
+    open_story(page)
+    story_action(page, 'Morning at the farm')
+    story_action(page, 'Read the label')
+    # Abort only the next ordinary farm write, preserving the recoverable visit.
+    page.evaluate("""() => {
+      const put = IDBObjectStore.prototype.put;
+      IDBObjectStore.prototype.put = function(...args) {
+        IDBObjectStore.prototype.put = put;
+        const request = put.apply(this, args);
+        request.addEventListener('success', () => this.transaction.abort(), {once: true});
+        return request;
+      };
+    }""")
+    story_action(page, 'Keep it safe')
+    expect(page.locator('#visit-status')).to_have_text('This visit isn’t saved.')
+    assert farm['get_farms'](page) == before
+    close_story(page)
+    open_story(page)
+    expect(page.locator('#keeper-buttons').get_by_role('button', name='Welcome-back supper', exact=True)).to_be_visible()
+    close_story(page)
+    farm['panel'](page)
+    copy = farm['download'](page, 'Save a copy')
+    assert json.loads(copy)['progress']['story'] == {'parcel': True}
+    assert farm['get_farms'](page) == before
+    context.close()
+
+
+def main():
+    chrome = os.environ.get('CHROME_PATH')
+    options = {'executable_path': chrome} if chrome else {'channel': 'chromium'}
+    with walking['serve_world']() as server, sync_playwright() as pw:
+        origin = f'http://127.0.0.1:{server.server_port}'
+        try:
+            with pw.chromium.launch(args=['--enable-unsafe-swiftshader'], **options) as browser:
+                context = browser.new_context(has_touch=True, viewport={'width': 1024, 'height': 768})
+                page = context.new_page()
+                page.set_default_timeout(15000)
+                errors = []
+                context.on('weberror', lambda event: errors.append(str(event.error)))
+                farm['begin'](page, origin)
+                farm['explore'](page)
+                # A synthetic Library notebook must survive every world story operation unchanged.
+                library = page.evaluate("""async () => {
+                  const {freshState} = await import('../core.mjs');
+                  const state = freshState();
+                  state.story = {version: 1, opening: 'returning', acts: {}, seenScenes: ['synthetic-library-scene']};
+                  const text = JSON.stringify(state);
+                  localStorage.setItem('number-garden-v1', text);
+                  return text;
+                }""")
+                farm['panel'](page)
+                expect(page.locator('#offline-message')).to_have_text('This world is ready offline.', timeout=15000)
+                farm['create'](page, 'Sunflower')
+                page.reload()
+                farm['explore'](page)
+                farm['panel'](page)
+                farm['create'](page, 'Bee')
+                other = row(page, '1')
+                farm['reload_farm'](page, 'Sunflower')
+                parcel_first(page)
+                read_map(page)
+                sleep_and_copy(page, other, library)
+                assert not errors, errors
+                context.close()
+                supper_first(browser, origin)
+                interrupted_write(browser, origin)
+                print('First page: parcel, six separate services, support, interruption, supper-first, map, offline morning, copy, aborted write and isolated farms passed.')
+        finally:
+            server.shutdown()
+
+
+if __name__ == '__main__':
+    main()

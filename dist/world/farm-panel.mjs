@@ -40,8 +40,22 @@ function earlierTown() {
 function progressPreview(progress) {
   const places = Object.values(progress.places ?? {}).filter(place => place?.state === 'mended').length;
   const plants = Object.values(progress.bag ?? {}).reduce((total, count) => total + count, 0);
-  if (!places && !plants && !progress.potion && !progress.school && !progress.broom && !progress.egg) return 'No progress in this town.';
-  return `${places} repaired ${places === 1 ? 'place' : 'places'} · ${plants} ${plants === 1 ? 'ingredient' : 'ingredients'}${progress.potion ? ' · a potion' : ''}`;
+  const day = progress.day?.phase === 'paper' ? ' · Morning in Willowbank' : progress.day ? ' · Willowbank day in progress' : '';
+  const objects = [
+    progress.bridge && 'a bridge at the mill',
+    progress.supper && 'a table at the café',
+    progress.ribbons && 'ribbons at the gate',
+    progress.story?.page ? 'the old map' : progress.story?.parcel && 'Pip’s parcel',
+    progress.story?.tables && progress.story.tables + ' of 6 supper tables',
+    progress.bookmark && 'a bookmark in Paris',
+    progress.quay && 'a picture in Les Saules',
+    progress.marsh && 'the frog’s hat',
+    progress.mail?.carried && 'a parcel for Dot',
+    progress.mail?.delivered && 'a parcel delivered',
+  ].filter(Boolean);
+  if (!objects.length && !day && !places && !plants && !progress.potion && !progress.school && !progress.broom && !progress.egg) return 'No progress in this town.';
+  const work = `${places} repaired ${places === 1 ? 'place' : 'places'} · ${plants} ${plants === 1 ? 'ingredient' : 'ingredients'}${progress.potion ? ' · a potion' : ''}${day}`;
+  return [work, ...objects].join(' · ');
 }
 
 export function attachFarmPanel(round, refreshRound, resetWalk) {
@@ -112,6 +126,7 @@ export function attachFarmPanel(round, refreshRound, resetWalk) {
   }
 
   function enter(farm) {
+    document.body.dataset.visit = 'playing';
     owner = farm;
     trouble = '';
     name.value = typeof farm?.heroName === 'string' ? farm.heroName : '';
@@ -139,6 +154,7 @@ export function attachFarmPanel(round, refreshRound, resetWalk) {
     canReturnToVisit = fromVisit;
     backToVisit.hidden = !fromVisit;
     picker.showModal();
+    document.body.dataset.visit = 'picking';
     const farms = await listFarms();
     if (!picker.open) return;
     if (!farms) {
@@ -215,6 +231,8 @@ export function attachFarmPanel(round, refreshRound, resetWalk) {
 
   byId('just-explore').addEventListener('click', () => enter(null));
   backToVisit.addEventListener('click', () => picker.close());
+  // Browser checks wait on this to know whether the picker or the world is up.
+  picker.addEventListener('close', () => { document.body.dataset.visit = 'playing'; });
   picker.addEventListener('cancel', event => {
     event.preventDefault();
     if (canReturnToVisit) picker.close();
@@ -298,7 +316,13 @@ export function attachFarmPanel(round, refreshRound, resetWalk) {
   });
 
   status();
-  void openPicker();
+  // A first visit goes straight into the world; the picker only opens when
+  // there are saved farms to choose from or the farm list could not be read.
+  void listFarms().then(farms => {
+    if (owner || picker.open || panel.open) return;
+    if (farms?.length === 0) enter(null);
+    else void openPicker();
+  });
   return {
     changed() { if (owner) queueSave({progress: applyRound(owner.progress, round)}); },
     modalOpen() { return panel.open || picker.open; },
@@ -307,7 +331,8 @@ export function attachFarmPanel(round, refreshRound, resetWalk) {
     visitNeedsCopy() {
       if (trouble) return true;
       if (owner) return false;
-      return Boolean(round.picked.size || round.potion || round.school || round.broom || round.egg ||
+      return Boolean(round.day || round.bridge || round.supper || round.ribbons || round.marsh || round.mail || round.quay || round.bookmark || round.story ||
+        round.picked.size || round.potion || round.school || round.broom || round.egg ||
         round.job !== 'barn' || Object.keys(round.places).length ||
         Object.values(round.bag).some(count => count > 0) || Object.values(round.pot).some(count => count > 0));
     },

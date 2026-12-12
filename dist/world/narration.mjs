@@ -1,5 +1,6 @@
 // Read the same quantities shown by the pictures. A third of the jug may
 // require two marks on the player's jug. Don't give away the conversion.
+import {cues} from './voices/cues.mjs';
 import {INGREDIENTS} from './core.mjs';
 
 export function requestWords(site) {
@@ -17,45 +18,68 @@ export function localVoice() {
   return voices.find(v => /premium|enhanced|natural|neural/i.test(v.name)) ?? voices.find(v => v.default) ?? voices[0];
 }
 
-// A single tap owns the pending load, any playing source and its fallback.
-// Stopping a read also disowns a decode that can't be aborted.
+// A tap owns its fetches, scheduled phrases and any local fallback. A
+// superseded decode can finish but must never start speaking.
 export function createReader(getContext) {
   let active;
-  function stop() {
+  function silence(reading) {
+    reading.controller.abort();
+    for (const source of reading.sources) source.stop();
+    reading.sources.length = 0;
+    if (reading.utterance) window.speechSynthesis.cancel();
+  }
+  function stop(status) {
+    if (!active || (status && active.status !== status)) return;
     const last = active;
     active = null;
-    if (!last) return;
-    last.controller.abort();
-    last.source?.stop();
-    if (last.utterance) window.speechSynthesis.cancel();
-    last.status.textContent = '';
+    silence(last);
+    if (last.status) last.status.textContent = '';
   }
-  async function read(id, text, status) {
+  async function read(id, text, status, muted) {
     stop();
-    const reading = {controller: new AbortController(), status};
+    const reading = {controller: new AbortController(), sources: [], status};
     active = reading;
-    try {
-      // Unlock in the click itself. Fetch whole files even on browsers
-      // whose media elements would request byte ranges from the worker.
-      const context = getContext();
-      if (context.state !== 'running') await context.resume();
-      if (active !== reading) return;
-      const response = await fetch(new URL('./voices/' + id + '.mp3', import.meta.url), {signal: reading.controller.signal});
-      if (!response.ok) throw new Error('Missing narration');
-      const buffer = await context.decodeAudioData(await response.arrayBuffer());
-      if (active !== reading) return;
-      const source = context.createBufferSource();
-      source.buffer = buffer;
-      source.connect(context.destination);
-      source.onended = () => { if (active === reading) active = null; };
-      source.start();
-      reading.source = source;
+    if (muted) {
+      if (status) status.textContent = 'Sound is off.';
       return;
-    } catch {
-      if (active !== reading) return;
+    }
+    if (id) {
+      try {
+        // Unlock on tap, then decode only the tracks for this reading.
+        const context = getContext();
+        if (context.state !== 'running') await context.resume();
+        if (active !== reading) return;
+        const parts = Array.isArray(id) ? id.map(key => cues[key]) : [[id, 0]];
+        const tracks = new Map();
+        for (const [name] of parts) {
+          if (tracks.has(name)) continue;
+          const url = new URL('./voices/' + name + '.mp3', import.meta.url);
+          const response = await fetch(url, {signal: reading.controller.signal});
+          if (!response.ok) throw new Error('Missing narration');
+          tracks.set(name, await context.decodeAudioData(await response.arrayBuffer()));
+          if (active !== reading) return;
+        }
+        // Schedule only after we have the entire passage, including counts.
+        let when = context.currentTime;
+        for (const [name, offset, duration] of parts) {
+          const source = context.createBufferSource();
+          source.buffer = tracks.get(name);
+          const length = duration ?? source.buffer.duration;
+          if (offset + length > source.buffer.duration + .04) throw new Error('Incomplete narration');
+          source.connect(context.destination);
+          source.start(when, offset, length);
+          reading.sources.push(source);
+          when += length;
+        }
+        reading.sources.at(-1).onended = () => { if (active === reading) active = null; };
+        return;
+      } catch {
+        if (active !== reading) return;
+        silence(reading);
+      }
     }
     function unavailable() {
-      if (active === reading) status.textContent = 'Couldn’t play the voice. Try Hear again.';
+      if (active === reading && status) status.textContent = text + ' Couldn’t play the voice. Try Hear again.';
     }
     try {
       const voice = localVoice();
@@ -64,7 +88,7 @@ export function createReader(getContext) {
       line.voice = voice;
       line.lang = voice.lang;
       line.onerror = unavailable;
-      line.onend = () => { if (active === reading && !status.textContent) active = null; };
+      line.onend = () => { if (active === reading && !status?.textContent) active = null; };
       reading.utterance = line;
       window.speechSynthesis.speak(line);
     } catch {

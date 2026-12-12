@@ -1,0 +1,260 @@
+import {valley} from './core.mjs';
+import {openAt, readings} from './first-page-core.mjs';
+import {showPicture} from './paint.mjs';
+import {paintMap} from './keepers-map.mjs';
+import {askingAround} from './ask-around.mjs';
+import {paintWindow} from './storm-window.mjs';
+
+const byId = id => document.getElementById(id);
+const el = name => byId('keeper-' + name);
+function paragraph(words) {
+  const p = document.createElement('p');
+  p.textContent = words;
+  return p;
+}
+function button(parent, label, act) {
+  const b = document.createElement('button');
+  b.type = 'button';
+  b.textContent = label;
+  b.addEventListener('click', act);
+  parent.append(b);
+  return b;
+}
+
+// The same parcel, unwrapped and finally opened to the bend in the brook.
+const covers = {
+  parcel: '<path d="M3 10 21 5 33 12 16 18Z" fill="#ffdfa2"/><path d="M3 10 16 18 33 12V26L16 32 3 24Z" fill="#d99651"/><path d="M10 28V15L26 8M10 8 24 15V29" stroke="#b03830" stroke-width="3"/><path d="M15 12C3 10 11 -2 16 10Q26 -1 22 9Z" fill="#d85235"/>',
+  drying: '<path d="M7 5H27V30H4Q9 20 7 5Z" fill="#cc9348"/><path d="M10 4 32 7 28 32 7 28Z" fill="#fff2ab"/><path d="M15 11 26 13M14 16 22 17"/><path d="M24 17Q14 27 23 28Q32 28 24 17Z" fill="#61b3bc"/>',
+  map: '<path d="M2 6Q11 3 18 8Q26 3 34 6V29Q27 26 18 31Q11 26 2 29Z" fill="#fff0af"/><path d="M18 8V31"/><path d="M7 10Q17 12 9 17T12 24" fill="none" stroke="#217784" stroke-width="3"/><path d="M22 20 26 10 31 20Z" fill="#71ab60"/>',
+};
+
+export function attachFirstPage(scene, round, farms, refresh, audio, serve) {
+  const dialog = byId('keeper'), tag = byId('story-tag'), link = byId('story-map');
+  const hear = el('hear'), actions = el('buttons'), amounts = el('readings');
+  const voiceStatus = document.createElement('p');
+  voiceStatus.id = 'voice-keeper-status';
+  voiceStatus.setAttribute('role', 'status');
+  voiceStatus.setAttribute('aria-live', 'polite');
+  el('wait').before(voiceStatus);
+  let pack, stop, current, orchard, trace, narration, cues, visit = 0;
+
+  function reminder() {
+    const cover = round.story?.page ? 'map' : round.story?.parcel ? 'drying' : 'parcel';
+    if (tag.dataset.cover === cover) return;
+    tag.dataset.cover = cover;
+    tag.innerHTML = '<svg viewBox="0 0 36 36" aria-hidden="true" stroke="#61391c" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round">' + covers[cover] + '</svg>';
+    const label = cover === 'map' ? 'The Keeper’s Pages' : cover === 'drying' ? 'Pip’s pages' : 'Pip’s parcel';
+    tag.setAttribute('aria-label', label);
+    tag.title = label;
+    if (!link.dataset.ask) link.textContent = label;
+    tag.hidden = false;
+  }
+  function keep(change) {
+    round.story = {...round.story, ...change};
+    farms.changed();
+    refresh();
+  }
+  function picture(duration) {
+    stop?.();
+    const map = current === 'map';
+    stop = showPicture(scene, el('scene'), map ? paintMap : paintWindow, {
+      scene: current === 'feast' ? 'supper' : current,
+      tables: round.story?.tables ?? 0, lantern: valley.colours[round.day?.lantern], trace, orchard,
+    }, duration);
+    el('orchard').setAttribute('aria-pressed', String(orchard));
+    el('caption').textContent = trace ? pack.map.trace : orchard ? pack.map.overlay : pack[current].caption;
+  }
+  function readPage() {
+    const code = round.story.reading ?? 'short';
+    const lines = pack.map.readings[code].paragraphs;
+    for (const b of amounts.children) b.setAttribute('aria-pressed', String(b.dataset.code === code));
+    el('copy').replaceChildren(...lines.map(paragraph), paragraph(pack.map.question));
+    cues = [code, 'question', 'limit'];
+    narration = [...lines.map(line => line.replaceAll('[smudged word]', 'smudged word')),
+      pack.map.question.replace(/^Mira:/, 'Mira asks:'), pack.map.limit].join(' ');
+  }
+  function mapControls() {
+    for (const code of readings) {
+      const b = button(amounts, pack.map.readings[code].label, () => {
+        if ((round.story.reading ?? 'short') === code) return;
+        audio.stopHearing();
+        keep({reading: code});
+        readPage();
+      });
+      b.dataset.code = code;
+    }
+    readPage();
+    const words = document.createElement('details');
+    const label = document.createElement('summary');
+    label.textContent = pack.words;
+    words.append(label);
+    for (const [word, meaning] of Object.entries(pack.map.glossary)) words.append(paragraph(word + ' · ' + meaning));
+    el('words').replaceChildren(words);
+    el('notes').append(paragraph(pack.map.limit));
+  }
+  function updateVoice() {
+    hear.hidden = !dialog.open || el('book').hidden;
+    hear.setAttribute('aria-label', 'Hear ' + el('title').textContent);
+  }
+  function show(name) {
+    audio.stopHearing();
+    current = name;
+    trace = orchard = false;
+    const section = pack[name], map = name === 'map';
+    const {parcel, tables = 0, page} = round.story ?? {};
+    el('chapter').textContent = map ? section.caption : 'After the Storm';
+    el('title').textContent = section.title;
+    el('wait').hidden = true;
+    el('book').hidden = false;
+    el('scene').setAttribute('aria-label', section.alt);
+    el('overlay').hidden = amounts.hidden = el('words').hidden = !map;
+    actions.replaceChildren();
+    amounts.replaceChildren();
+    el('notes').replaceChildren();
+    const lines = [...section.lines];
+    if (name === 'feast' && !parcel) lines.splice(1, 1, pack.leftBehind);
+    if (name === 'supper' && tables) lines.push(pack.served + ' · ' + tables + ' / 6');
+    if (name === 'drying' && tables === 6) lines.push(pack.afterSix);
+    el('copy').replaceChildren(...lines.map(paragraph));
+    cues = name === 'feast' ? ['feast', parcel ? 'withParcel' : 'withoutParcel'] : [name];
+    const spoken = [...lines];
+    if (name === 'supper' && tables > 0 && tables < 6) {
+      cues.push('tables-' + tables);
+      const number = ['Zero', 'One', 'Two', 'Three', 'Four', 'Five'][tables];
+      spoken[spoken.length - 1] = number + (tables === 1 ? ' table' : ' tables') + ' served out of six.';
+    }
+    if (name === 'drying' && tables === 6) cues.push('afterSix');
+    narration = (name === 'storm' ? section.caption + ' ' : '') + spoken.join(' ');
+    const go = (label, to) => button(actions, label, () => show(to));
+    switch (name) {
+      case 'storm':
+        go(pack.morning, 'parcel');
+        if (!page && tables < 6) go(pack.supper.title, 'supper');
+        break;
+      case 'parcel':
+        go(pack.uncover, 'label');
+        break;
+      case 'label':
+        button(actions, pack.keep, () => {
+          if (!parcel && !page) keep({parcel: true});
+          show('drying');
+        });
+        break;
+      case 'drying':
+        if (!page) go(tables === 6 ? pack.return : pack.supper.title, tables === 6 ? 'feast' : 'supper');
+        break;
+      case 'supper':
+        button(actions, pack.serve, () => { close(); serve(); });
+        if (parcel) el('notes').append(paragraph(pack.reminder));
+        break;
+      case 'feast':
+        go(parcel ? pack.dot : pack.find, parcel ? 'reveal' : 'parcel');
+        break;
+      case 'reveal':
+        button(actions, pack.read, () => {
+          keep({page: true});
+          show('map');
+        });
+        break;
+      case 'map':
+        mapControls();
+        button(actions, pack.away, close);
+        break;
+    }
+    if ((parcel || page) && ['drying', 'supper', 'feast', 'map'].includes(name)) {
+      button(actions, pack.visits.label, () => showVisit());
+    }
+    if (page && !map) go(pack.back, 'map');
+    if (map || name === 'drying' || name === 'supper' || (name === 'feast' && parcel)) go(pack.replay, 'storm');
+    picture(map ? 0 : 2800);
+    updateVoice();
+    el('title').focus({preventScroll: true});
+    dialog.scrollTop = 0;
+  }
+  function showVisit(place) {
+    if (!dialog.open) return;
+    audio.stopHearing();
+    stop?.();
+    const text = pack.visits;
+    const answer = text.places.find(item => item.id === place);
+    let asked = round.story?.asked ?? [];
+    if (answer && !asked.includes(place)) {
+      asked = [...asked, place];
+      keep({asked});
+    }
+    el('chapter').textContent = round.story?.page ? text.memory : text.chapter;
+    el('title').textContent = answer?.who ?? text.street;
+    el('wait').hidden = true;
+    el('book').hidden = false;
+    el('overlay').hidden = amounts.hidden = el('words').hidden = true;
+    el('notes').replaceChildren();
+    actions.replaceChildren();
+    cues = ['ask-question'];
+    narration = text.question;
+    if (answer) {
+      cues.push('ask-' + place);
+      narration += ' ' + answer.answer;
+      button(actions, text.around, () => showVisit());
+    }
+    button(actions, text.back, () => show(current));
+    stop = askingAround(scene, text, place, asked, showVisit);
+    updateVoice();
+    el('title').focus({preventScroll: true});
+    dialog.scrollTop = 0;
+  }
+  // The street and the three matching stops lead to the same conversations.
+  function entrance(stop, normal) {
+    const id = stop === 'ribbon' ? 'gate' : stop;
+    const asks = {mill: 'Ask the miller', cafe: 'Ask Ember', gate: 'Ask Bramble'};
+    const direct = (round.story?.parcel || round.story?.page) && asks[id];
+    link.hidden = !normal && !direct;
+    link.textContent = direct || tag.title;
+    link.dataset.ask = direct ? id : '';
+  }
+  async function open(place) {
+    if (dialog.open) return;
+    const turn = ++visit;
+    scene.stopWalking();
+    byId('header-buttons').querySelector('details').open = false;
+    audio.stopHearing();
+    el('title').textContent = tag.title;
+    el('wait').textContent = 'Opening…';
+    el('wait').hidden = false;
+    el('book').hidden = hear.hidden = true;
+    dialog.showModal();
+    if (!pack) {
+      try {
+        const response = await fetch(new URL('./content/first-page.json', import.meta.url));
+        if (!response.ok) throw new Error('Missing story');
+        const data = await response.json();
+        if (turn !== visit) return;
+        pack = data;
+      } catch {
+        if (turn === visit) el('wait').textContent = 'The pages are still drying. Try again soon.';
+        return;
+      }
+    }
+    current = openAt(round.story);
+    if (place && (round.story?.parcel || round.story?.page)) showVisit(place);
+    else show(current);
+  }
+  function close() {
+    if (!dialog.open) return;
+    ++visit;
+    stop?.();
+    audio.stopHearing();
+    dialog.close();
+  }
+  dialog.addEventListener('cancel', e => { e.preventDefault(); close(); });
+  dialog.addEventListener('keydown', e => { if (e.key === 'Enter' && e.repeat) e.preventDefault(); });
+  el('close').addEventListener('click', close);
+  el('river').addEventListener('click', () => { trace = true; picture(3000); });
+  el('orchard').addEventListener('click', () => { trace = false; orchard = !orchard; picture(orchard ? 550 : 0); });
+  hear.addEventListener('click', () => {
+    if (!dialog.open || el('book').hidden) return;
+    void audio.read(cues, narration, voiceStatus);
+  });
+  tag.addEventListener('click', () => open());
+  link.addEventListener('click', () => open(link.dataset.ask));
+  return {open, close, entrance, refresh: reminder, active: () => dialog.open};
+}

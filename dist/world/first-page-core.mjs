@@ -1,0 +1,24 @@
+// The story belongs to this farm. Free play and the Library have their own records.
+export const readings = ['short', 'longer', 'original'];
+const neighbours = ['cafe', 'bakery', 'library', 'post', 'gate', 'mill'];
+export function readStory(value) {
+  if (!value || typeof value !== 'object' || Array.isArray(value)) return;
+  const story = {};
+  if (value.parcel === true) story.parcel = true;
+  if (Number.isInteger(value.tables) && value.tables > 0 && value.tables <= 6) story.tables = value.tables;
+  if (value.page === true) story.page = true;
+  if (readings.includes(value.reading)) story.reading = value.reading;
+  if (Array.isArray(value.asked)) {
+    const asked = [...new Set(value.asked.filter(id => neighbours.includes(id)))];
+    if (asked.length) story.asked = asked;
+  }
+  if (Object.keys(story).length) return story;
+}
+
+// Return to a kept page directly. No time, repair, or question check.
+export function openAt(story) {
+  if (story?.page) return 'map';
+  if (story?.tables === 6) return 'feast';
+  if (story?.tables) return 'supper';
+  return story?.parcel ? 'drying' : 'storm';
+}

@@ -1,12 +1,10 @@
-import {BUSINESSES, COLOURS, INGREDIENTS, SCHOOLS, SITES, brew as prototypeBrew} from './core.mjs';
+import {BUSINESSES, COLOURS, INGREDIENTS, SCHOOLS, SITES, valley, brew as prototypeBrew} from './core.mjs';
 
 export const ingredients = Object.freeze(Object.keys(INGREDIENTS));
 export const recipes = Object.freeze(Object.fromEntries(SITES.map(({id, recipe}) => [id, recipe])));
 
 export const pickups = Object.freeze([
-  {id: 'petal-farm', item: 'petal', x: 312, y: 312},
-  {id: 'acorn-path', item: 'acorn', x: 456, y: 408},
-  {id: 'petal-path', item: 'petal', x: 552, y: 312},
+  ...valley.barn.pickups,
   {id: 'petal-meadow', item: 'petal', x: 648, y: 408},
   {id: 'acorn-meadow', item: 'acorn', x: 744, y: 312},
   ...[
@@ -183,4 +181,23 @@ export class CauldronRound {
     this.egg = true;
     return true;
   }
+}
+
+// The guide line's next step, as a code the UI turns into words. `seen` holds
+// the places whose request the player has opened during this visit.
+export function nextStep(round, seen = new Set()) {
+  const job = round.job;
+  if (!job) {
+    if (!round.broom) return {code: 'coven', target: 'coven'};
+    if (!round.egg) return {code: 'egg', target: 'egg'};
+    return {code: 'free', target: null};
+  }
+  if (round.potion) return {code: 'deliver', site: job, target: job};
+  if (!seen.has(job)) return {code: job === 'barn' ? 'first-visit' : 'visit', site: job, target: job};
+  const missing = Object.entries(recipes[job].items)
+    .map(([item, count]) => ({item, count: count - (round.bag[item] ?? 0) - (round.pot[item] ?? 0)}))
+    .filter(need => need.count > 0);
+  // The arrow goes to the nearest pickup of any missing kind (see guideTarget).
+  if (missing.length) return {code: 'gather', site: job, missing, target: 'ingredients'};
+  return {code: 'mix', site: job, target: 'cauldron'};
 }

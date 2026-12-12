@@ -1,4 +1,6 @@
 import Phaser from './vendor/phaser.esm.min.js';
+import {paintLandscape} from './landscape.mjs';
+import {hasArt, paintObstacles, paintedHero} from './paint.mjs';
 import {attachCauldron} from './cauldron.mjs';
 import {canStand, farmFromTiled, flightPoint, landingPoint, routeTo, walkBy} from './walk-core.mjs';
 
@@ -7,9 +9,29 @@ const loadPanel = document.querySelector('#load-panel');
 const thumbstick = document.querySelector('#thumbstick');
 const knob = document.querySelector('#knob');
 const walkMessage = document.querySelector('#walk-message');
+const guideBar = document.querySelector('#guide');
+const controls = document.querySelector('#header-buttons');
 const arrowKeys = new Set(['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight']);
 const WALK_SPEED = 245;
 const THUMB_REACH = 23;
+// The canvas draws at the screen's own pixel density so shapes and labels stay
+// sharp on Retina screens; the camera zoom keeps world sizes in CSS pixels.
+// A software renderer (no graphics chip) can't fill that many pixels, so it
+// stays at one canvas pixel per CSS pixel.
+const softwareRenderer = (() => {
+  try {
+    const gl = document.createElement('canvas').getContext('webgl');
+    const info = gl?.getExtension('WEBGL_debug_renderer_info');
+    const name = info ? gl.getParameter(info.UNMASKED_RENDERER_WEBGL) : '';
+    gl?.getExtension('WEBGL_lose_context')?.loseContext();
+    return !gl || /swiftshader|llvmpipe|software/i.test(name);
+  } catch {
+    return true;
+  }
+})();
+const density = () => softwareRenderer ? 1 : Math.min(2, Math.max(1, window.devicePixelRatio || 1));
+// Large screens show the world a little closer, so the hero isn't tiny.
+const closeness = (width, height) => Math.min(1.4, Math.max(1, Math.min(width, height) / 560));
 
 function failToLoad() {
   document.querySelector('#load-message').textContent = 'The path didn’t open.';
@@ -34,6 +56,7 @@ function drawHero(scene, x, y) {
 class FarmScene extends Phaser.Scene {
   preload() {
     this.load.tilemapTiledJSON('farm', './maps/farm.json');
+    this.load.atlas('willowbank', './art/willowbank.png', './art/willowbank.json');
     this.load.image('farm-tiles', './maps/farm-tiles.png');
   }
 
@@ -44,20 +67,40 @@ class FarmScene extends Phaser.Scene {
       this.farm = farmFromTiled(farmData);
       const farmTiles = this.make.tilemap({key: 'farm'});
       const tileset = farmTiles.addTilesetImage('Farm', 'farm-tiles');
-      farmTiles.createLayer('Ground', tileset);
-      farmTiles.createLayer('Obstacles', tileset);
+      this.still = window.matchMedia('(prefers-reduced-motion: reduce)');
+      farmTiles.createLayer('Ground', tileset).setDepth(-3);
+      try {
+        this.glints = paintLandscape(this, farmData);
+      } catch {
+        // The tiled ground remains playable if a canvas allocation fails.
+      }
+      if (hasArt(this, 'farmhouse')) paintObstacles(this, farmData);
+      else farmTiles.createLayer('Obstacles', tileset).setDepth(-1);
       this.target = this.add.graphics();
-      this.hero = drawHero(this, this.farm.spawn.x, this.farm.spawn.y);
+      // The guide arrow, drawn once pointing down; drawPointer moves and turns it.
+      const tip = [[-5,-14],[5,-14],[5,-3],[13,-3],[0,14],[-13,-3],[-5,-3]].map(([x, y]) => ({x, y}));
+      this.pointer = this.add.graphics().setDepth(3).setVisible(false)
+        .lineStyle(4, 0x573620).strokePoints(tip, true).fillStyle(0xffce4e).fillPoints(tip, true)
+        .fillStyle(0xfff2aa).fillTriangle(-10, -2, 0, -2, 0, 11).fillRect(-4, -13, 4, 11);
+      const draw = hasArt(this, 'hero') ? paintedHero : drawHero;
+      this.hero = draw(this, this.farm.spawn.x, this.farm.spawn.y).setDepth(.5);
       const camera = this.cameras.main;
       camera.setBackgroundColor('#94b873');
-      camera.setBounds(0, 0, farmTiles.widthInPixels, farmTiles.heightInPixels);
+      // The northern treeline frames the path. Only the camera can see past it.
+      camera.setBounds(0, -220, farmTiles.widthInPixels, farmTiles.heightInPixels + 220);
       camera.startFollow(this.hero, true);
+      this.fitCamera();
       this.route = [];
       this.keysHeld = new Set();
       this.stick = {x: 0, y: 0};
       this.gesture = null;
       this.flying = false;
       this.cauldron = attachCauldron(this);
+      // Follow updates the view just before rendering. After rotation the
+      // previous view can land the arrow on the nearby-place button.
+      camera.on(Phaser.Cameras.Scene2D.Events.FOLLOW_UPDATE, () => {
+        this.drawPointer(this.cauldron.guideTarget(this.hero), this.time.now);
+      });
       this.bindWalking();
       loadPanel.hidden = true;
       gameHost.dataset.ready = 'true';
@@ -91,11 +134,92 @@ class FarmScene extends Phaser.Scene {
     else window.addEventListener('orientationchange', reset);
     let {width, height} = this.scale.gameSize;
     this.scale.on(Phaser.Scale.Events.RESIZE, size => {
+      this.fitCamera();
       if (width === size.width && height === size.height) return;
       width = size.width;
       height = size.height;
       reset();
     });
+  }
+
+  // Reserve room below the landmark for anything left by the player.
+  // The caption can change height after a delivery without a screen rotation.
+  frameVisit(place, panel, below, above) {
+    this.visit = place && {place, panel, below, above};
+    this.fitCamera();
+  }
+
+  fitCamera() {
+    const ratio = density();
+    const {width, height} = this.scale.gameSize;
+    const camera = this.cameras.main;
+    const w = width / ratio, h = height / ratio;
+    let zoom = closeness(w, h);
+    // A little extra room on the left keeps the pot beside the stick.
+    const short = w > h && h <= 480;
+    let x = short ? Math.min(36, Math.max(0, (608 - w) / 3)) : 0;
+    let y = short ? 10 : 0;
+    if (this.visit?.panel.open) {
+      const {place, panel, below, above} = this.visit;
+      const bottom = panel.getBoundingClientRect().top - gameHost.getBoundingClientRect().top;
+      // Keep the traveller and the hull or craft in view above the caption,
+      // including with mail. Restore walking scale on close.
+      if (above) zoom = Math.min(zoom, Math.max(.56, bottom / (above + below)));
+      x = Math.max(x, 145 - w / (2 * zoom) + this.hero.x - place.x);
+      const needed = Math.max(9, place.y + below - this.hero.y);
+      y = Math.min(y, (bottom - h / 2) / zoom - needed);
+    }
+    camera.setZoom(ratio * zoom);
+    camera.setFollowOffset(x, y);
+  }
+
+  drawPointer(point, time) {
+    const arrow = this.pointer;
+    // Hide the arrow once its target is in reach, where the action button takes over.
+    if (!point || this.cauldron.modalOpen() || this.cauldron.actionable(point)) {
+      arrow.setVisible(false);
+      return;
+    }
+    arrow.setVisible(true);
+    const view = this.cameras.main.worldView;
+    const canvas = this.game.canvas.getBoundingClientRect();
+    const unit = view.height / Math.max(1, canvas.height);
+    const hint = guideBar.getBoundingClientRect(), buttons = controls.getBoundingClientRect();
+    const above = Math.max(hint.bottom, buttons.bottom);
+    const below = thumbstick.parentElement.getBoundingClientRect().top;
+    const top = view.y + (above - canvas.top) * unit + 21;
+    const bottom = view.y + (below - canvas.top) * unit - 21;
+    const left = view.x + 24, right = view.right - 24;
+    const bounce = this.still.matches ? 0 : Math.abs(Math.sin(time / 260)) * 5;
+    if (point.x >= left && point.x <= right && point.y > view.y && point.y < view.bottom + 12) {
+      // Prefer the space above the actor. Point up from below a high flower
+      // rather than sending the traveller to the middle of the guide bar.
+      const between = point.x > view.x + (hint.right - canvas.left) * unit + 21 &&
+        point.x < view.x + (buttons.left - canvas.left) * unit - 21;
+      const clear = between ? view.y + 22 : top;
+      const y = point.y - (point.item ? 51 : 70);
+      if (y - 5 >= clear && y <= bottom) {
+        arrow.setPosition(point.x, y - bounce).setRotation(0);
+        return;
+      }
+      if (point.y + 27 >= clear && point.y + 32 <= bottom) {
+        arrow.setPosition(point.x, point.y + 27 + bounce).setRotation(Math.PI);
+        return;
+      }
+      const side = point.x < this.hero.x ? -1 : 1;
+      const x = point.x + side * (44 + bounce);
+      if (point.y - 18 >= top && point.y - 18 <= bottom && x >= left && x <= right) {
+        arrow.setPosition(x, point.y - 18).setRotation(side * Math.PI / 2);
+        return;
+      }
+    }
+    // Aim along a ray from the middle of the clear strip to the actual
+    // target. Leave room for the action and the longest visible message.
+    const cx = (left + right) / 2, cy = (top + bottom) / 2;
+    const angle = Math.atan2(point.y - 16 - cy, point.x - cx);
+    const reach = Math.min(Math.abs((right - left) / 2 / Math.cos(angle)),
+      Math.abs(Math.max(1, bottom - top) / 2 / Math.sin(angle)));
+    arrow.setPosition(cx + Math.cos(angle) * reach, cy + Math.sin(angle) * reach).setRotation(angle - Math.PI / 2);
   }
 
   press(e, element) {
@@ -173,6 +297,7 @@ class FarmScene extends Phaser.Scene {
   setFlying(active) {
     this.stopWalking();
     this.flying = active;
+    document.getElementById('broom-mode').setAttribute('aria-pressed', String(active));
     this.hero.setAlpha(active ? .8 : 1);
     if (!active) {
       const land = landingPoint(this.farm, this.hero);
@@ -209,8 +334,10 @@ class FarmScene extends Phaser.Scene {
     this.hero.setPosition(next.x, next.y);
   }
 
-  update(_time, elapsed) {
+  update(time, elapsed) {
     if (!this.cauldron) return;
+    this.glints?.(time);
+    this.hero.step?.(time, this.flying, this.still.matches);
     this.cauldron.setNearby(this.hero);
     let budget = WALK_SPEED * Math.min(elapsed, 90) / 1000;
     const x = Number(this.keysHeld.has('ArrowRight')) - Number(this.keysHeld.has('ArrowLeft'));
@@ -240,15 +367,27 @@ class FarmScene extends Phaser.Scene {
 
   snapshot() {
     const camera = this.cameras.main;
+    const view = camera.worldView;
     return {hero: {x: this.hero.x, y: this.hero.y}, routeSteps: this.route.length,
-      camera: {x: camera.scrollX, y: camera.scrollY, width: camera.width, height: camera.height},
+      camera: {x: view.x, y: view.y, width: view.width, height: view.height, zoom: camera.zoom},
+      pointer: this.pointer.visible ? {x: this.pointer.x, y: this.pointer.y} : null,
       renderer: this.game.renderer.type};
   }
 }
 
 const scene = new FarmScene();
-new Phaser.Game({type: Phaser.AUTO, parent: gameHost, scene,
+const startRatio = density();
+const game = new Phaser.Game({type: Phaser.AUTO, parent: gameHost, scene,
   input: {mouse: false, touch: false, keyboard: false, gamepad: false}, audio: {noAudio: true},
-  scale: {mode: Phaser.Scale.RESIZE, width: gameHost.clientWidth, height: gameHost.clientHeight}});
+  scale: {mode: Phaser.Scale.NONE, width: Math.max(1, gameHost.clientWidth) * startRatio,
+    height: Math.max(1, gameHost.clientHeight) * startRatio, zoom: 1 / startRatio}});
+// Follow the host's CSS size at device pixel density.
+new ResizeObserver(() => {
+  const ratio = density();
+  const width = Math.max(1, Math.round(gameHost.clientWidth * ratio));
+  const height = Math.max(1, Math.round(gameHost.clientHeight * ratio));
+  if (game.scale.zoom !== 1 / ratio) game.scale.setZoom(1 / ratio);
+  if (width !== game.scale.width || height !== game.scale.height) game.scale.resize(width, height);
+}).observe(gameHost);
 // Browser checks read the position and route without driving the game through internals.
 window.__worldWalk = () => gameHost.dataset.ready ? scene.snapshot() : null;

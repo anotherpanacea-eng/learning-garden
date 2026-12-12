@@ -1,0 +1,197 @@
+/* Lucie’s blue album: the print and the little post office have separate pages. */
+#bookstall {
+  --book-ink: #194946;
+  color: #352e22;
+  width: min(66rem, calc(100vw - 14px), max(44rem, calc(126svh - 30px)));
+  max-height: calc(100svh - 12px);
+  background: #285475;
+  border: 3px solid #193750;
+  border-radius: 19px;
+  padding: 9px 12px 16px;
+  box-shadow: inset 0 0 0 2px #95b5bb, 0 10px 20px #20243466;
+}
+#bookstall::backdrop { background: #112f30b8; }
+#bookstall .dialog-heading {
+  color: #ffedbd; gap: 6px; margin: 0 0 8px; padding-inline: 4px;
+}
+#book-title { flex: 1; font-size: clamp(1.2rem,3.5vw,1.85rem); }
+#bookstall button {
+  font-weight: 650; font-size: 1rem; line-height: 1.1; padding: 4px 8px;
+  color: #44341e; background: #ffe5aa; border-color: #946840;
+  min-width: 44px; touch-action: manipulation;
+}
+#bookstall :is(button, #book-plate):focus-visible { outline: 3px solid #993568; outline-offset: 1px; }
+#bookstall .dialog-heading button:focus-visible { outline-color: white; }
+#bookstall #book-close { font-size: 1.5rem; }
+#bookstall button[aria-pressed=true], #bookstall #book-questions[aria-expanded=false] {
+  background: var(--book-ink); color: #fffbe9; border-color: #113632;
+}
+#book-wait { color: #fffbe9; }
+#book-wait:empty { display: none; }
+#book-desk {
+  display: grid; grid-template-columns: minmax(0, 1.44fr) minmax(17rem, 1fr);
+  grid-template-areas: 'rack post' 'page post';
+  grid-template-rows: auto 1fr;
+  border: 2px solid #805836;
+  border-radius: 8px 12px 12px 8px;
+  background: #fdf0cc;
+  box-shadow: 0 3px #d4b484, 0 4px #936645, 0 6px #edce97;
+}
+#book-rack, #book-points, #book-actions, #book-tools, #book-turn, #book-stamps, #book-leaves {
+  display: flex; align-items: stretch; gap: 6px; justify-content: center;
+}
+#book-rack { grid-area: rack; padding: 10px 12px 0; }
+#book-page { grid-area: page; padding: 10px 14px 13px; text-align: center; }
+#book-stall { width: 100%; max-width: 24rem; margin-inline: auto; }
+#book-post {
+  grid-area: post; min-width: 0; text-align: center;
+  border-left: 1px solid #93663c85; border-radius: 0 10px 10px 0;
+  padding: 12px clamp(12px, 2vw, 24px);
+  background: linear-gradient(90deg,#c3a37170,transparent 6%,#fff6dc 36%,#f9e7bd);
+  box-shadow: -5px 0 12px #83512920;
+  display: flex; flex-direction: column; justify-content: center; gap: 10px;
+}
+#book-desk:has(#book-label:not([hidden])) { display: block; }
+#book-label { text-align: left; max-width: 42rem; margin: auto; line-height: 1.5; }
+#book-label p { margin: 8px 0 14px; }
+#book-stamps button, #book-leaves button, #book-points button, #book-rack button, #book-tools button { flex: 1; }
+#book-rack #book-sources { background: transparent; box-shadow: none; text-decoration: underline; border: none; }
+#book-rack #book-back { max-width: 12rem; }
+#book-mat {
+  background: #fffdf2; padding: 9px 9px 6px; color: #35372f;
+  box-shadow: 1px 3px 7px #5c321e40, 0 0 0 1px #a091765c; margin-bottom: 10px;
+}
+#book-plate { position: relative; cursor: crosshair; user-select: none; -webkit-touch-callout: none; }
+#book-photo { display: block; width: 100%; height: auto; }
+#book-caption { padding-top: 5px; font: italic 1rem/1.15 Georgia,serif; }
+#book-detail {
+  margin: 7px 0; min-height: 2.5em; line-height: 1.25;
+  display: flex; align-items: center; justify-content: center;
+}
+#book-tools #book-keep { background: #f5c6a8; border-color: #8a432c; }
+#book-keep::before { content: ''; display: inline-block; width: 11px; height: 16px; margin-right: 6px; background: #963d32; clip-path: polygon(0 0,100% 0,100% 100%,50% 74%,0 100%); vertical-align: middle; }
+#book-intro, #book-slip {
+  background: #fffdf1; border-radius: 6px; padding: 16px;
+  box-shadow: 0 2px 4px #7b56372b; border: 1px solid #ddc698;
+}
+#book-intro { transform: rotate(-1deg); }
+#bookstall h2 { font: bold clamp(1.2rem, 2.2vw, 1.5rem)/1.16 Georgia,serif; color: var(--book-ink); margin: 0; }
+#book-intro p { margin: 10px 0 0; line-height: 1.4; }
+#book-intro::before { content: ''; display: block; margin-bottom: 14px; height: 6px; background: repeating-linear-gradient(120deg,#bb5448 0 10px,transparent 10px 21px,#457696 21px 31px,transparent 31px 42px); }
+#book-turn { align-items: center; justify-content: space-between; margin-bottom: 7px; }
+#book-count { font-weight: bold; color: var(--book-ink); }
+#book-turn button { font: bold 1.8rem/1 Georgia,serif; border-radius: 50%; }
+#book-slip { display: flex; align-items: center; gap: 6px; padding: 10px 8px; min-height: 100px; }
+#book-sketch { flex: 0 0 18%; }
+#book-slip #book-question { font-size: clamp(1rem, 2.15vw, 1.35rem); }
+#book-ask { margin: 8px 0 4px; font-weight: 600; }
+#book-stamps button { flex-basis: 0; padding: 4px 1px 6px; background: #fff6d4; border: 2px solid #986a3e; box-shadow: inset 0 -4px #76472b28, 0 3px #83522f; }
+#book-stamps svg { max-width: 42px; margin-inline: auto; }
+#book-stamps button[aria-pressed=true] { color: #183f41; background: #c5e2d0; border-color: #266054; box-shadow: 0 2px #194946; }
+#book-response { margin: 10px 0 0; min-height: 4.8em; line-height: 1.2; display: grid; align-content: center; }
+#book-response[data-outcome=fit] { color: #155246; }
+#book-response[data-outcome=try] { color: #793727; }
+#book-actions button { flex: auto; }
+#book-calendar, #book-example { padding: 5% 1% 2%; }
+#book-calendar p, #book-example p { margin: 12px auto; line-height: 1.4; }
+#book-leaves { margin: 9% 0 6%; gap: 12px; }
+#book-leaves button {
+  padding: 0 0 14px; font: bold 1.1rem/1.2 Georgia,serif;
+  border: 1px solid #aa7d51; background: #fffef1;
+  border-radius: 6px; box-shadow: 0 3px #e1bd87, 0 5px #b08355;
+}
+#book-leaves strong { display: block; background: #994331; color: #fffbec; padding: 12px 4px; margin-bottom: 12px; }
+#book-leaves button[aria-pressed=true] { border-color: #124840; outline: 3px solid #124840; }
+#book-leaves button[aria-pressed=true] strong { background: #19544b; }
+#book-fact, #book-arrival { font: 1.25rem Georgia,serif; color: var(--book-ink); transform-origin: center top; }
+#bookstall small { display: block; font-size: .95rem; }
+#bookstall #book-seal { background: #fff8dc; color: #165645; width: 66%; max-width: 230px; padding: 5px; }
+#book-seal span { display: block; min-height: 1.2em; }
+
+@media (max-width: 800px), (max-height: 690px) {
+  #bookstall { padding: 6px 7px 11px; font-size: .9rem; }
+  #bookstall .dialog-heading { margin-bottom: 5px; }
+  #bookstall button { font-size: .9rem; padding-inline: 4px; }
+  #book-page, #book-post { padding: 7px; }
+  #book-rack { padding: 7px 7px 0; }
+  #book-post { gap: 6px; }
+  #book-mat { padding: 5px; margin: 0 auto 8px; }
+  #book-caption { font-size: .85rem; }
+  #book-desk { grid-template-columns: minmax(0,1.28fr) minmax(15rem,1fr); }
+  #book-stamps svg { max-width: 32px; }
+  #book-detail { min-height: 3.75em; }
+}
+@media (max-width: 599px) and (orientation: portrait), (max-width: 479px) {
+  #bookstall { width: min(26rem,calc(100vw - 8px)); }
+  #book-desk { display: block; }
+  #book-post { flex-direction: row; flex-wrap: wrap; align-items: center; border-top: 1px solid #bf9c75; border-left: none; background: #fae6bc; }
+  #book-post #book-stall { max-width: 44%; margin: 0; }
+  #book-intro { display: none; }
+  #book-actions { flex: 1; flex-wrap: wrap; }
+  #book-mail { order: 3; flex-basis: 100%; }
+  #book-questions { flex-basis: 100%; }
+  #book-slip { min-height: 70px; }
+  #book-detail { min-height: 0; }
+}
+@media (min-width: 480px) and (max-height: 570px) {
+  #bookstall { width: min(850px,calc(100vw - 8px)); }
+  #book-page { align-self: start; }
+  #book-stall { max-width: 220px; }
+  #book-intro { padding: 6px; }
+  #book-intro::before { display: none; }
+  #book-intro p { margin-top: 4px; }
+  #book-slip { min-height: 65px; }
+  #book-post { justify-content: start; }
+}
+
+/* Small screens put the letter next to the print. The glass and
+   bookmark stay available beneath it. The back button stays in reach. */
+@media (max-height: 730px), (max-width: 599px) {
+  #bookstall { scroll-padding-top: 54px; }
+  #bookstall .dialog-heading {
+    position: sticky; top: -7px; z-index: 4; background: #285475; padding-block: 3px;
+  }
+  #book-tools button { min-width: 0; }
+  #book-actions { order: -1; }
+  #book-response { min-height: 3.6em; }
+}
+@media (max-width: 599px) and (orientation: portrait), (max-width: 479px) {
+  #book-desk:has(#book-mail:not([hidden])) { display: grid; grid-template-columns: 100%; grid-template-areas: none; }
+  #book-desk:has(#book-label:not([hidden])) { display: block; }
+  #book-desk:has(#book-mail:not([hidden])) :is(#book-post, #book-page, #book-view) { display: contents; }
+  #book-desk #book-rack { grid-area: auto; }
+  #book-desk:has(#book-mail:not([hidden])) #book-mat { width: calc(100% - 14px); max-width: min(340px, 43svh); margin: 6px auto; }
+  #book-desk:has(#book-mail:not([hidden])) :is(#book-points, #book-detail, #book-tools, #book-actions) {
+    order: 4; margin: 4px 7px;
+  }
+  #book-desk:has(#book-mail:not([hidden])) :is(#book-post, #book-page) > * { text-align: center; }
+  #book-desk:has(#book-mail:not([hidden])) #book-stall { display: none; }
+  #book-mail { padding: 0 7px 4px; }
+  #book-stamps svg { max-width: 28px; }
+  #book-turn { margin-bottom: 3px; }
+  #book-detail { text-align: center; }
+  #book-slip { padding: 4px; min-height: 64px; }
+  #book-ask { margin: 4px 0; }
+  #book-response { margin-top: 6px; }
+  #book-example, #book-calendar { padding: 10px; text-align: center; }
+  #book-calendar p, #book-example p { margin: 5px auto; }
+  #book-leaves { margin: 14px 0; }
+  #book-seal { max-width: 145px !important; }
+  #book-desk:has(#book-label:not([hidden])) #book-page { display: block; }
+}
+@media (min-width: 480px) and (max-height: 570px) {
+  #book-post:has(#book-mail:not([hidden])) #book-stall { order: 2; max-width: 150px; }
+  #book-post:has(#book-mail:not([hidden])) #book-actions { order: 1; }
+  #book-mat { max-width: max(228px,calc(125svh - 182px)); }
+  #book-turn { margin-bottom: 3px; }
+  #book-stamps svg { max-width: 24px; }
+  #book-slip { padding: 3px; }
+  #book-ask { margin: 3px 0; }
+  #book-response { margin: 6px 0 0; }
+  #book-desk:has(#book-mail:not([hidden])) #book-count { font-size: .85rem; }
+  #book-desk:has(#book-mail:not([hidden])) #book-slip { min-height: 0; }
+  #book-desk:has(#book-mail:not([hidden])) #book-question { font-size: .95rem; }
+  #book-calendar, #book-example { padding: 0 3px; }
+  #book-leaves { margin: 12px 0; gap: 8px; }
+  #book-leaves strong { padding: 6px; margin-bottom: 5px; }
+}

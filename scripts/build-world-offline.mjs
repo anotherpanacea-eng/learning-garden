@@ -8,11 +8,25 @@ const workerPath = new URL('./offline-worker.js', world);
 const placeholder = '/* Insert the generated generation here. */ null';
 
 export const runtimePaths = Object.freeze([
-  'cauldron-core.mjs', 'cauldron.mjs', 'core.mjs', 'farm-data.mjs', 'farm-panel.mjs', 'farm-store.mjs',
-  'index.html', 'library-door.mjs', 'maps/farm-tiles.png', 'maps/farm.json', 'offline.mjs', 'vendor/phaser.esm.min.js',
+  'art/willowbank.json', 'art/willowbank.png', 'paint.mjs', 'landscape.mjs', 'evening.mjs',
+  'cauldron-core.mjs', 'cauldron.mjs', 'content/valley.json', 'core.mjs', 'farm-data.mjs', 'farm-panel.mjs', 'farm-store.mjs',
+  'content/supper.json', 'supper-core.mjs', 'supper-scene.mjs', 'counter.css', 'counter.mjs', 'square.mjs',
+  'content/ribbons.json', 'ribbon-core.mjs', 'ribbon-scene.mjs',
+  'content/bell-boat.json', 'quay-core.mjs', 'quay.mjs', 'quay.css', 'quay-scene.mjs', 'quay-houses.mjs', 'bell-boat.mjs',
   'narration.mjs', 'voices/barn.mp3', 'voices/shopA.mp3', 'voices/cottage.mp3', 'voices/shopB.mp3',
   'voices/boat.mp3', 'voices/half.mp3', 'voices/level.mp3',
-  'walk-core.mjs', 'walk.css', 'walk.mjs',
+  'guide-voice.mjs', 'voices/cues.mjs', 'voices/stage.mp3', 'voices/map.mp3',
+  'voices/guide.mp3', 'voices/hints.mp3', 'voices/counts.mp3',
+  'ask-around.mjs', 'ask-houses.mjs', 'ask-places.mjs', 'ask-street.mjs', 'voices/visits.mp3',
+  'content/first-page.json', 'first-page-core.mjs', 'first-page.mjs', 'first-page.css', 'storm-window.mjs', 'keepers-map.mjs',
+  'content/bookstall.json', 'archive-core.mjs', 'bookstall.mjs', 'bookstall.css', 'bookstall-scene.mjs', 'glass.mjs',
+  'art/archive-paris-1910-ph8646.jpg',
+  'mooring.mjs', 'paper-quay.mjs',
+  'content/reed-post.json', 'reed-core.mjs', 'reed.mjs', 'riverbank.mjs', 'reed.css', 'post-scene.mjs', 'marsh-scene.mjs',
+  'hearth.css', 'pot-picture.mjs', 'craft-picture.mjs', 'handwork.css', 'handwork.mjs', 'barn-picture.mjs',
+  'content/mill.json', 'mill-core.mjs', 'mill.mjs', 'mill-scene.mjs', 'mill.css',
+  'index.html', 'library-door.mjs', 'maps/farm-tiles.png', 'maps/farm.json', 'offline.mjs', 'vendor/phaser.esm.min.js',
+  'valley-core.mjs', 'valley.mjs', 'walk-core.mjs', 'walk.css', 'walk.mjs',
 ]);
 
 const sha256 = value => createHash('sha256').update(value).digest('hex');
