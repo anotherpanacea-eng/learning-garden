@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Mending Hollow · World preview</title>
+  <title>Willowbank · After the Storm</title>
   <link rel="icon" href="../garden.svg" type="image/svg+xml">
   <link rel="stylesheet" href="./walk.css">
 </head>
@@ -11,18 +11,18 @@
   <header>
     <div id="visit-line"><p id="visit-status" role="status">This visit isn’t saved.</p><p id="farm-hero-name"></p></div>
     <div id="header-buttons">
-      <button id="valley-map" aria-label="Open valley map" hidden>🗺️</button>
+      <button id="valley-map" aria-label="Open valley map" hidden><svg viewBox="0 0 36 34" aria-hidden="true"><g fill="#fff2b4" stroke="#533822" stroke-width="1.9" stroke-linejoin="round"><path d="M2 7l10-4 12 4 10-4-1 24-9 4-12-4-10 4z"/><path d="M12 4l12 4v22l-12-4z" fill="#e1bb6d" stroke-width="1.2"/></g><path d="M4 14q3 7 10 2t9 3 9-3" fill="none" stroke="#438c97" stroke-width="3"/><path d="M7 23Q17 37 25 11" fill="none" stroke="#623820" stroke-width="2" stroke-dasharray="3 3"/><path d="M22 8l7 6m-7 0l7-6" stroke="#c74231" stroke-width="3" stroke-linecap="round"/></svg></button>
       <button id="broom-mode" type="button" aria-label="Fly on the broom" aria-pressed="false" hidden>🧹</button>
-      <button id="mute-world" data-mute-world type="button" aria-label="Mute world sounds" aria-pressed="false" hidden><span aria-hidden="true">🔊</span></button>
-      <button id="open-farm-panel" type="button" aria-label="Open grown-up panel"><span aria-hidden="true">⚙️</span></button>
+      <button id="mute-world" data-mute-world type="button" aria-label="Mute world sounds" aria-pressed="false" hidden><svg viewBox="0 0 32 32" aria-hidden="true"><g stroke="#523921" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><path d="M3 12h6l9-7v22l-9-7H3z" fill="#ebae48"/><path class="sound" d="M22 11q5 5 0 10M26 7q8 9 0 18" fill="none"/><path class="quiet" d="M22 12l7 8m0-8l-7 8" stroke="#933224"/></g></svg></button>
+      <button id="open-farm-panel" type="button" aria-label="Open grown-up panel"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M13 3h6l1 4 3 1 4-1 3 5-4 3v3l3 3-3 5-4-1-3 1-1 4h-5l-1-4-3-1-4 1-3-5 4-3v-3l-4-3 3-5 4 1 3-1z" fill="#ae8753" stroke="#503422" stroke-width="2" stroke-linejoin="round"/><circle cx="16" cy="16" r="5" fill="#ffe8ad" stroke="#503422" stroke-width="2"/></svg></button>
       <details>
-        <summary>Help</summary>
+        <summary aria-label="Help">?</summary>
         <p>Open the map to help Pip and Dot or visit a place. Move with the thumbstick on the left, tap the path, or use the arrow keys. When something is close, press the big button on the right. The line at the top says what to do next.</p>
       </details>
     </div>
   </header>
   <div id="guide" hidden>
-    <button id="hear-guide" type="button" aria-label="Hear the next step" hidden><span aria-hidden="true">🗣️</span></button>
+    <button id="hear-guide" type="button" aria-label="Hear the next step" hidden><svg viewBox="0 0 32 32" aria-hidden="true"><g stroke="#523921" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><path d="M3 12h6l9-7v22l-9-7H3z" fill="#ebae48"/><path class="sound" d="M22 11q5 5 0 10M26 7q8 9 0 18" fill="none"/><path class="quiet" d="M22 12l7 8m0-8l-7 8" stroke="#933224"/></g></svg></button>
     <p id="guide-line" role="status"></p>
   </div>
   <main id="farm" tabindex="-1" aria-label="Farmhouse, woods, Willowbank, shore and island">
@@ -119,8 +119,10 @@
   <dialog id="valley" aria-labelledby="valley-title">
     <form method="dialog" class="dialog-heading">
       <h1 id="valley-title">Willowbank</h1>
+      <button type="button" id="unfold" hidden>Map</button>
       <button>Back to the path</button>
     </form>
+    <div id="evening" hidden></div>
     <section id="errand" aria-live="polite">
       <div id="craft" aria-hidden="true"></div>
       <div>
@@ -130,22 +132,76 @@
       </div>
     </section>
     <p id="day-placements" role="status"></p>
-    <div id="valley-stops" aria-label="Travel around the valley"></div>
-    <p id="stop-story"></p>
-    <button id="visit-room"></button>
+    <div id="valley-stops" aria-label="Travel around the valley">
+      <svg viewBox="0 0 800 360" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="sward" x1="0" x2=".3" y1="0" y2="1">
+            <stop stop-color="#9fb57a"/><stop offset="1" stop-color="#f0d991"/>
+          </linearGradient>
+          <linearGradient id="river" x1="0" x2="0" y1="0" y2="1">
+            <stop stop-color="#a9d5c2"/><stop offset="1" stop-color="#5ea6ab"/>
+          </linearGradient>
+          <g id="bow" stroke="#586242" stroke-linejoin="round" stroke-width="1.6">
+            <path d="M0 4v-11" stroke-width="3"/>
+            <path d="M-11-4l7-11h-4l8-15 8 15H5l6 11Z" fill="#647e54"/>
+            <path d="M-10-5l7-10h-3l6-12-1 12-3 10Z" fill="#a5b455" stroke="none"/>
+          </g>
+          <g id="grove">
+            <use href="#bow" x="15" y="-10"/><use href="#bow"/>
+            <use href="#bow" x="28" y="1"/><use href="#bow" x="12" y="5"/>
+          </g>
+          <g id="ripples" fill="none" stroke="#fffdce" stroke-width="2" stroke-linecap="round">
+            <path d="M0 0q9-5 18 0t18 0 M17 7h6m21-7h5"/>
+          </g>
+        </defs>
+        <path fill="url(#sward)" d="M0 0h800v360H0z"/>
+        <path fill="#bfd08a" d="M0 100Q99 19 143 27T320 14T540 44T800 6v107Q696 46 608 74T421 85T218 81T0 173Z"/>
+        <path fill="#f6df9e" opacity=".7" d="M-10 177Q105 132 161 154T333 151T536 184T800 139v109L487 326 87 309Z"/>
+        <g stroke="#7e8050" stroke-linejoin="round" stroke-width="2">
+          <path fill="#bba673" d="M122 53L201-20l58 68-35 7-52-9ZM239 51l83-65 52 63-25 9-68-10Z"/>
+          <path fill="#a58d65" d="M169 59L249-16l65 81-44-6-24 8-34-8Z"/>
+          <path fill="#f6ebc4" d="M167 11l34-31 29 34-19-6-10 8-13-9ZM208 22l41-38 35 43-23-12-13 13-17-13Z"/>
+        </g>
+        <path fill="url(#river)" stroke="#ffedb4" stroke-width="7" d="M-14 238Q81 261 132 295T289 277Q329 263 356 270Q427 286 461 250Q487 222 551 236Q598 243 621 275T820 286v86H-20Z"/>
+        <path fill="none" stroke="#68abb0" stroke-width="16" d="M370 285Q429 247 351 194T336 86Q397 46 389-8"/>
+        <path fill="none" stroke="#bae2d0" stroke-width="5" d="M370 285Q429 247 351 194T336 86Q397 46 389-8"/>
+        <use href="#ripples" x="26" y="288"/><use href="#ripples" x="90" y="331"/>
+        <use href="#ripples" x="367" y="315"/><use href="#ripples" x="589" y="339"/>
+        <use href="#ripples" x="713" y="323"/><use href="#ripples" x="473" y="273"/>
+        <use href="#grove" x="9" y="70"/><use href="#grove" x="50" y="55"/>
+        <use href="#grove" x="202" y="99"/><use href="#grove" x="240" y="125"/>
+        <use href="#grove" x="409" y="62"/><use href="#grove" x="461" y="34"/>
+        <use href="#grove" x="587" y="85"/><use href="#grove" x="613" y="59"/>
+        <use href="#grove" x="139" y="243"/><use href="#grove" x="263" y="212"/>
+        <use href="#grove" x="618" y="238"/><use href="#grove" x="773" y="110"/>
+        <path fill="none" stroke="#8b592f" stroke-width="4" stroke-dasharray="2 9" stroke-linecap="round" d="M84 200Q50 145 121 94C168 60 165 180 303 118Q363 103 485 160Q526 192 527 68C630 20 580 206 697 148L703 259Q657 318 548 291T368 232Q244 216 213 292Q192 194 84 200M485 160Q504 199 548 291M303 118Q289 183 368 232"/>
+        <g transform="translate(724 53)" stroke="#754729" stroke-width="1.8">
+          <circle r="25" fill="#fcf1c4"/><circle r="20" fill="none" stroke-dasharray="2 4"/>
+          <path fill="#fff4c4" d="M-34 0l27-6 7-30 6 30 26 6-26 6-6 30-7-30Z"/>
+          <path fill="#c46040" d="M0-36L6-6 0 0zM0 36L-7 6 0 0zM0 0l32 0-26 6zM0 0h-34l27-6z"/>
+          <circle r="4" fill="#eab34a"/>
+        </g>
+      </svg>
+    </div>
+    <div id="local-stop">
+      <p id="stop-story"></p>
+      <button id="visit-room"></button>
+    </div>
   </dialog>
 
   <dialog id="barn-request" aria-labelledby="barn-title">
     <form method="dialog" class="dialog-heading">
       <h1 id="barn-title">Can you mend my barn?</h1>
       <div class="dialog-actions">
-        <button data-mute-world type="button" aria-label="Mute world sounds" aria-pressed="false"><span aria-hidden="true">🔊</span></button>
+        <button data-mute-world type="button" aria-label="Mute world sounds" aria-pressed="false"><svg viewBox="0 0 32 32" aria-hidden="true"><g stroke="#523921" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><path d="M3 12h6l9-7v22l-9-7H3z" fill="#ebae48"/><path class="sound" d="M22 11q5 5 0 10M26 7q8 9 0 18" fill="none"/><path class="quiet" d="M22 12l7 8m0-8l-7 8" stroke="#933224"/></g></svg></button>
         <button id="close-request" type="submit" aria-label="Close request">×</button>
       </div>
     </form>
+    <div id="neighbour" aria-hidden="true"></div>
     <div id="barn-pictures" class="recipe-pictures" role="group" aria-label="The barn recipe"></div>
     <p id="potion-target"></p>
     <div class="dialog-actions">
+      <button id="help-neighbour" type="button">I’ll help</button>
       <button id="hear-request" type="button" hidden>Hear</button>
       <button id="select-request" type="button" hidden>Use this recipe</button>
       <button id="deliver-potion" type="button" hidden>Offer potion</button>
@@ -166,7 +222,7 @@
     <form method="dialog" class="dialog-heading">
       <h1 id="cauldron-title">Cauldron</h1>
       <div class="dialog-actions">
-        <button data-mute-world type="button" aria-label="Mute world sounds" aria-pressed="false"><span aria-hidden="true">🔊</span></button>
+        <button data-mute-world type="button" aria-label="Mute world sounds" aria-pressed="false"><svg viewBox="0 0 32 32" aria-hidden="true"><g stroke="#523921" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><path d="M3 12h6l9-7v22l-9-7H3z" fill="#ebae48"/><path class="sound" d="M22 11q5 5 0 10M26 7q8 9 0 18" fill="none"/><path class="quiet" d="M22 12l7 8m0-8l-7 8" stroke="#933224"/></g></svg></button>
         <button id="close-cauldron" type="submit" aria-label="Close cauldron">×</button>
       </div>
     </form>
@@ -203,7 +259,7 @@
         <div class="worked-jug"><span id="help-request-jug" class="jug-row" role="img"></span><span id="help-jug" class="jug-row" role="img"></span><p id="help-jug-explanation"></p><button id="hear-help" type="button" hidden>Hear</button></div>
       </details>
     </div>
-    <button id="stir" type="button">Stir</button>
+    <button id="stir" type="button" aria-label="Stir">Stir</button>
     <p id="mix-done" hidden></p>
     <section id="school-choice" hidden>
       <h2>Choose your magic</h2>

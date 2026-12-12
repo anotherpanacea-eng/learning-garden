@@ -129,7 +129,8 @@ def play_round(browser, server, origin):
     camera = walking['state'](page)['camera']
     canvas = page.locator('canvas').bounding_box()
     scale = canvas['width'] / camera['width']
-    barn_view = {'x': canvas['x'] + (230 - camera['x']) * scale, 'y': canvas['y'] + (315 - camera['y']) * scale,
+    # Check the repaired roof and hayloft beside Pip, clear of the guide and traveller.
+    barn_view = {'x': canvas['x'] + (155 - camera['x']) * scale, 'y': canvas['y'] + (399 - camera['y']) * scale,
                  'width': 68 * scale, 'height': 60 * scale}
     broken_barn = page.screenshot(clip=barn_view)
     neighbour.tap()

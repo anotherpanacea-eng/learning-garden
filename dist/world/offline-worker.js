@@ -1,22 +1,34 @@
 /* Generated for dist/world by scripts/build-world-offline.mjs. */
 const generation = {
-  "fingerprint": "992b5dc8112d62aab270fd4dae7b32c2e31783f51abc907f15d023c815c93fef",
+  "fingerprint": "57f1a2e38e7b8ccace4f799c18c6c5af9d0378f61d125fbc3ca21c4f4e256dbe",
   "assets": [
+    [
+      "art/willowbank.json",
+      "176af058884b988ecd0e5ab9a9480db343d4809f726012ffec69c02b1523e3aa"
+    ],
+    [
+      "art/willowbank.png",
+      "896981fc37f629a338bcdc698ab30540976a896fbce3195187f0a6921395ef42"
+    ],
     [
       "cauldron-core.mjs",
       "33b4b4976fe5e22fec7196a5ab430e8b702aeb3f52fd1ae6b19038614fd57738"
     ],
     [
       "cauldron.mjs",
-      "1e6febdf404043f78866809a45bcd5747a6b826ef861724a43b7827f0008d292"
+      "a4c6d6806823f88d645f2519893a461caaf1e3c9479de6422fca695577ab9f72"
     ],
     [
       "content/valley.json",
-      "176a75f156cb98e3a9c413654a889e63ae6fda998981c4e0633cf4e1698f2696"
+      "19ba69906a03b8d424f7dcf1bdaad082d34e3387ef6d5c47911015e5cd09743d"
     ],
     [
       "core.mjs",
       "364e0efa20fddd1ad98f8dee976199fa88f305336693f4a79772043be2557d6e"
+    ],
+    [
+      "evening.mjs",
+      "1f0cd86a6041385b0de5169d87bf426dd0650e46b010fa43e1647af8f010d6c9"
     ],
     [
       "farm-data.mjs",
@@ -32,7 +44,11 @@ const generation = {
     ],
     [
       "index.html",
-      "e764684a24e4788c783c085353faafdcb00229b293407890fcee8514ac62ed8e"
+      "2ac7357d9752d91c2c523ca1da3ac2a66ae07afa7b80abcc72596f1fefb11955"
+    ],
+    [
+      "landscape.mjs",
+      "b021cc195f11e1ca98854749bb431b228eb0acaa65c145b5d72af18eb00fbc70"
     ],
     [
       "library-door.mjs",
@@ -51,12 +67,16 @@ const generation = {
       "f52a48f60b4d72af1eee6878d734eb77f7ba77db17dc985e1fc37d33f9562b26"
     ],
     [
+      "paint.mjs",
+      "ba8633ab4b374f7c9a1bf461a062ddb2acac1ac3b74e9f65cd10bf79970aae57"
+    ],
+    [
       "valley-core.mjs",
       "e66b2bc2c25231d15210d05f092d333a30e84b8d3b66b1334175e96e773a48d4"
     ],
     [
       "valley.mjs",
-      "2207794e28fce6007f4cdad9bce1b05c12d2ffea1721f42aada1e59fc3facd59"
+      "4ceb73d59ee304beab4d2862abba6aa246aa9d0a89bf0569a1aa197082b71095"
     ],
     [
       "vendor/phaser.esm.min.js",
@@ -68,11 +88,11 @@ const generation = {
     ],
     [
       "walk.css",
-      "5d70ae58cac6a960bcb840d4f5110d9c8144f9362ef41438ba63d11f444cc794"
+      "8475f30fc51d07232c0be3219250786320f633eb97530f86417c29f713f515c6"
     ],
     [
       "walk.mjs",
-      "93c60b91f7ead38bf3d3e01b369a855d57de774c83b96c8f6aeb4efe9a88902c"
+      "743a92d95bfccdd1986ad20886636fad5f11d9d58630cfd11630a11ff4ef6911"
     ]
   ]
 };

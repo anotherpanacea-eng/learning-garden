@@ -1,0 +1,17 @@
+# Willowbank art
+
+The [painted preview](../../../docs/specs/622-painted-valley.md) uses a local sprite sheet. The atlas is a selection for play and review. Publication still needs the owner's art decision.
+
+- The farmhouse, traveller, broken and repaired barn, apple tree, willow, acorn, moonpetal, fox, cauldron, shell, mushroom and café are original Gemini illustrations for this world. The prompts asked for Nano Banana 3 in Gemini and used the [project art brief](../../../docs/world-art-pass.md). No personal reference material was used. The image interface did not label the underlying model version separately.
+- The remaining neighbours, buildings, business signs, boats, egg, books and landmarks were drawn as original SVGs for this game and rendered to transparent PNG in Chromium. The landscape, walk cycle, chart, repaired details and evening scene are drawn in code.
+- The original and intermediate art stays outside this checkout. The artwork has no runtime generation or online dependency.
+
+## Packing
+
+Use `scripts/world-art-key.py sprite IN.png OUT.png --width WIDTH` on the magenta illustrations. Combine those cutouts and the rendered SVGs in a local folder. The sheet uses a separate whole-pixel bottom-centre anchor for each source. The preview uses the [world packer at e2ec0e6](https://github.com/anotherpanacea-eng/learning-garden/blob/e2ec0e6da7609554041e60d67e184fbc77684b53/scripts/world-art-pack.py) from #557.
+
+```sh
+python3 world-art-pack.py atlas keyed willowbank-anchors.json packed
+```
+
+Copy the resulting sprites.png and sprites.json here as willowbank.png and willowbank.json. Update the image basename in the JSON metadata to match. Keep each edge at or below 2048 px. Rebuild the world worker from the repository root with `node scripts/build-world-offline.mjs`.
