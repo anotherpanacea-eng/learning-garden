@@ -208,7 +208,7 @@ export function attachCauldron(scene) {
   const mixControls = byId('mix-controls');
   const marks = byId('jug-marks');
   const stirButton = byId('stir');
-  for (const id of ['map-sound', 'mill-sound', 'counter-sound']) byId(id).append(byId('mute-world').querySelector('svg').cloneNode(true));
+  for (const id of ['map-sound', 'mill-sound', 'counter-sound', 'reed-sound']) byId(id).append(byId('mute-world').querySelector('svg').cloneNode(true));
   const muteButtons = document.querySelectorAll('[data-mute-world]');
   const hear = byId('hear-request');
   const hearHelp = byId('hear-help');
@@ -230,7 +230,7 @@ export function attachCauldron(scene) {
     voices.clear();
   }
 
-  let plucked;
+  let plucked, throat;
   function playSound(frequency, end = frequency, duration = .13, instrument) {
     if (muted || !window.AudioContext) return;
     try {
@@ -246,6 +246,14 @@ export function attachCauldron(scene) {
         tone.setPeriodicWave(plucked);
         volume.gain.setValueAtTime(.0001, now);
         volume.gain.linearRampToValueAtTime(.052, now + .006);
+      } else if (instrument === 'croak') {
+        // Two pulses of one falling note, starting at the clip's pitch.
+        throat ??= sound.createPeriodicWave(new Float32Array(6), new Float32Array([0, 1, .38, .6, .19, .1]));
+        tone.setPeriodicWave(throat);
+        volume.gain.setValueAtTime(.0001, now);
+        volume.gain.linearRampToValueAtTime(.073, now + .024);
+        volume.gain.linearRampToValueAtTime(.013, now + .105);
+        volume.gain.linearRampToValueAtTime(.058, now + .15);
       } else volume.gain.setValueAtTime(.04, now);
       volume.gain.exponentialRampToValueAtTime(.001, now + duration);
       tone.connect(volume).connect(sound.destination);
@@ -253,6 +261,7 @@ export function attachCauldron(scene) {
       tone.start(now);
       voices.add(tone);
       tone.stop(now + duration + .01);
+      return () => tone.stop();
     } catch {
       // Pictures and status text provide feedback when audio is unavailable.
     }

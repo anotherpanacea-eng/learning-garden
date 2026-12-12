@@ -274,3 +274,45 @@ export function paintBarn(scene, actor) {
     flag.lineStyle(1.5, 0x613e28).strokeTriangle(1, -29, 29, -21, 1, -13);
   };
 }
+
+export function envelope(g, x, y, seal) {
+  g.fillStyle(0x523128).fillRoundedRect(x - 15, y - 10, 30, 21, 3);
+  g.fillStyle(0xffedb3).fillRoundedRect(x - 13.5, y - 8.5, 27, 18, 2);
+  g.lineStyle(1, 0xa67a42).lineBetween(x - 13, y - 8, x, y + 1).lineBetween(x + 13, y - 8, x, y + 1);
+  g.fillStyle(0x9b3930).fillCircle(x, y + 1, 6);
+  g.fillStyle(0xe66242).fillCircle(x, y, 5);
+  g.fillStyle(0xffefaa);
+  if (seal === 'shell') {
+    g.fillEllipse(x, y, 7, 5).fillRect(x - 2, y + 2, 4, 1);
+    g.lineStyle(1, 0xc25c35).lineBetween(x, y - 2, x, y + 1);
+  } else if (seal === 'leaf') {
+    g.fillTriangle(x - 3, y + 3, x + 2, y + 2, x + 3, y - 3);
+    g.fillTriangle(x - 3, y + 3, x - 2, y - 2, x + 3, y - 3);
+  } else {
+    g.fillTriangle(x, y - 4, x + 3, y + 3, x - 3, y + 3);
+    g.fillTriangle(x - 4, y - 1, x + 4, y - 1, x, y + 2);
+  }
+}
+
+export function hatInMarsh(g, {morning, later}, x, y) {
+  g.fillStyle(0x62452a).fillRoundedRect(x - 26, y - 29, 7, 37, 2);
+  g.fillStyle(0xe6c075).fillRect(x - 25, y - 28, 5, 35);
+  for (let i = 0; i <= 5; i++) g.fillStyle(0x634220).fillRect(x - 25, y - 3 - i * 4, 3, 1);
+  g.fillStyle(0xc84432).fillRoundedRect(x - 31, y - 5 - morning * 4, 10, 4, 1);
+  g.fillStyle(0x6b4b2b).fillCircle(x - 18, y - 3 - later * 4, 3.5);
+  g.fillStyle(0xffdb56).fillCircle(x - 18, y - 3 - later * 4, 2.5);
+  g.fillStyle(0x1a5848).fillEllipse(x, y + 4, 31, 12);
+  g.fillStyle(0x83b751).fillEllipse(x - 1, y + 2, 29, 10);
+  g.fillStyle(0x33562f).fillEllipse(x, y - 5, 23, 17);
+  g.fillStyle(0x96c951).fillEllipse(x, y - 5, 20, 14);
+  g.fillStyle(0xffeaac).fillEllipse(x, y - 2, 13, 8);
+  for (const side of [-6, 6]) {
+    g.fillStyle(0x3e692f).fillCircle(x + side, y - 11, 5.3);
+    g.fillStyle(0xfff6d4).fillCircle(x + side, y - 11, 4);
+    g.fillStyle(0x2c2322).fillCircle(x + side + 1, y - 11, 2.4);
+  }
+  g.fillStyle(0x703220).fillRoundedRect(x - 7, y - 23, 14, 9, 3);
+  g.fillStyle(0xf9b849).fillRoundedRect(x - 6, y - 22, 12, 8, 2);
+  g.fillStyle(0xc75035).fillRect(x - 6, y - 18, 12, 3);
+  g.fillStyle(0xf9bd50).fillEllipse(x, y - 15, 22, 3);
+}

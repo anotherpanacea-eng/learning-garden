@@ -12,6 +12,7 @@ export const runtimePaths = Object.freeze([
   'cauldron-core.mjs', 'cauldron.mjs', 'content/valley.json', 'core.mjs', 'farm-data.mjs', 'farm-panel.mjs', 'farm-store.mjs',
   'content/supper.json', 'supper-core.mjs', 'supper-scene.mjs', 'counter.css', 'counter.mjs',
   'content/ribbons.json', 'ribbon-core.mjs', 'ribbon-scene.mjs',
+  'content/reed-post.json', 'reed-core.mjs', 'reed.mjs', 'reed.css', 'post-scene.mjs', 'marsh-scene.mjs',
   'hearth.css', 'pot-picture.mjs', 'craft-picture.mjs',
   'content/mill.json', 'mill-core.mjs', 'mill.mjs', 'mill-scene.mjs', 'mill.css',
   'index.html', 'library-door.mjs', 'maps/farm-tiles.png', 'maps/farm.json', 'offline.mjs', 'vendor/phaser.esm.min.js',
