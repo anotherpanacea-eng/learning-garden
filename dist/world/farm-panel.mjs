@@ -45,6 +45,8 @@ function progressPreview(progress) {
     progress.bridge && 'a bridge at the mill',
     progress.supper && 'a table at the café',
     progress.ribbons && 'ribbons at the gate',
+    progress.story?.page ? 'the old map' : progress.story?.parcel && 'Pip’s parcel',
+    progress.story?.tables && progress.story.tables + ' of 6 supper tables',
     progress.bookmark && 'a bookmark in Paris',
     progress.quay && 'a picture in Les Saules',
     progress.marsh && 'the frog’s hat',
@@ -329,7 +331,7 @@ export function attachFarmPanel(round, refreshRound, resetWalk) {
     visitNeedsCopy() {
       if (trouble) return true;
       if (owner) return false;
-      return Boolean(round.day || round.bridge || round.supper || round.ribbons || round.marsh || round.mail || round.quay || round.bookmark ||
+      return Boolean(round.day || round.bridge || round.supper || round.ribbons || round.marsh || round.mail || round.quay || round.bookmark || round.story ||
         round.picked.size || round.potion || round.school || round.broom || round.egg ||
         round.job !== 'barn' || Object.keys(round.places).length ||
         Object.values(round.bag).some(count => count > 0) || Object.values(round.pot).some(count => count > 0));

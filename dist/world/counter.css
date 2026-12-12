@@ -247,3 +247,22 @@
   }
   #valley[data-view=caption] #errand:has(#counter-open) button { padding-inline: 8px; }
 }
+
+/* The welcome-back sitting has six tables; the kitchen remains a free toy too. */
+#supper-gathering { grid-column: 1 / -1; margin: 0 0 7px; }
+#supper-gathering[hidden], #counter-together[hidden] { display: none; }
+#supper-table-title { margin: 0 0 5px; font-weight: 750; text-align: center; }
+#supper-tables { display: flex; justify-content: center; gap: 9px; list-style: none; margin: 0; padding: 0; }
+#supper-tables li {
+  width: 35px; height: 26px; display: grid; place-items: center; position: relative;
+  color: #694733; background: #ead0a0; border: 2px solid #815732; border-radius: 7px 7px 3px 3px;
+  box-shadow: 0 4px 0 -1px #815732; font-size: .85rem; font-weight: 750;
+}
+#supper-tables [data-state=current] { outline: 2px dashed #623023; outline-offset: 2px; background: #fff8dc; }
+#supper-tables [data-state=served] { color: #164d3d; background: #ffe47e; border-color: #326b4f; box-shadow: 0 4px 0 -1px #326b4f; }
+#supper-tables [data-state=served]::after { content: '✓'; position: absolute; right: -4px; top: -6px; background: #fff8dc; border-radius: 50%; padding: 0 2px; }
+#counter-together { background: #fff1c3; border-color: #865928; }
+#counter-actions button { min-height: 44px; }
+#counter button:disabled { cursor: default; }
+#counter-together:focus-visible, #counter-next:focus-visible { outline: 3px solid #21584c; outline-offset: 2px; }
+@media (max-width: 398px) { #supper-tables { gap: 7px; } #supper-table-title { font-size: .9rem; } }

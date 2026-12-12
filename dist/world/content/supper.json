@@ -29,5 +29,49 @@
   "lesson": [
     "Two puffs. Both on one plate!",
     "One each. Still two puffs!"
-  ]
+  ],
+  "sitting": [
+    {
+      "title": "By the door",
+      "guests": 2,
+      "bites": 2
+    },
+    {
+      "title": "The sunny window",
+      "guests": 3,
+      "bites": 2
+    },
+    {
+      "title": "The little nook",
+      "guests": 2,
+      "bites": 3
+    },
+    {
+      "title": "Pip’s seconds",
+      "guests": 2,
+      "bites": 2
+    },
+    {
+      "title": "By the stove",
+      "guests": 3,
+      "bites": 2
+    },
+    {
+      "title": "The long table",
+      "guests": 4,
+      "bites": 3
+    }
+  ],
+  "welcome": {
+    "title": "Welcome-back supper",
+    "together": "Serve together",
+    "next": "Next table",
+    "finish": "See the supper",
+    "served": "A happy table! Everyone has their cloud puffs.",
+    "helped": "Ember helps: {guests} plates with {bites} puffs each. Ring when everyone is ready.",
+    "table": "Table {number} of 6 · {title}",
+    "kept": "Served",
+    "waiting": "Waiting",
+    "current": "Sitting down"
+  }
 }

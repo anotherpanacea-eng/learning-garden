@@ -4,6 +4,7 @@ import {attachRiverbank} from './riverbank.mjs';
 import {attachMooring, windowStory} from './mooring.mjs';
 import {envelope, hasArt, millCat, sprite, stamp} from './paint.mjs';
 import {giveToDot} from './reed-core.mjs';
+import {attachFirstPage} from './first-page.mjs';
 import {attachBookstall} from './bookstall.mjs';
 import {mountStall} from './bookstall-scene.mjs';
 import {attachQuay} from './quay.mjs';
@@ -116,6 +117,12 @@ export function attachValley(scene, round, farms, library, audio) {
   const marsh = places.get('marsh');
   const river = attachRiverbank(scene, places.get('vadoalto'), marsh, ferry, audio);
   const reed = attachReed(round, farms, () => { refresh(); mailStrip(); }, audio, () => travel(ferry));
+  const story = attachFirstPage(scene, round, farms, refresh, audio, () => {
+    if (!scene.travelTo(cafe)) return;
+    if (panel.open) draw('arrival');
+    else open('arrival');
+    void counter.open('cafe', () => story.open());
+  });
   const landing = places.get('saules');
   const mooring = attachMooring(scene, landing, panel, audio);
   const quay = attachQuay(round, farms, refresh, audio);
@@ -176,6 +183,7 @@ export function attachValley(scene, round, farms, library, audio) {
 
   function refresh(handingOver = false) {
     const {lantern: light, pennant: flag, phase, colour} = round.day ?? {};
+    story.refresh();
     mooring.place(round.quay);
     const stop = panel.open && here();
     if (stop && invitations[stop.id]) {
@@ -444,6 +452,7 @@ export function attachValley(scene, round, farms, library, audio) {
       day.pennant && 'Ferry · ' + day.pennant + ' pennant',
     ].filter(Boolean).join('   /   ');
     mailStrip();
+    byId('story-map').hidden = watching || (folded && current.id !== 'farm' && current !== cafe);
     toBook.hidden = current?.id !== 'paris';
     toQuay.hidden = current !== landing;
     toReed.hidden = !['marsh', 'vadoalto'].includes(current?.id);
@@ -500,6 +509,7 @@ export function attachValley(scene, round, farms, library, audio) {
     mill.close();
     counter.close();
     reed.close();
+    story.close();
     book.close();
     quay.close();
     stopScene();
@@ -556,5 +566,5 @@ export function attachValley(scene, round, farms, library, audio) {
     if (scene.travelTo(places.get('farm'))) open('arrival');
   }
   refresh();
-  return {nearby, startPaper, refresh() { reset(); refresh(); }, get open() { return panel.open; }};
+  return {nearby, startPaper, refresh() { reset(); refresh(); }, get open() { return panel.open || story.active(); }};
 }

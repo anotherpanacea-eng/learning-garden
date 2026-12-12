@@ -1,0 +1,119 @@
+{
+  "storm": {
+    "title": "The night the dragons ran",
+    "caption": "Pip remembers the morning after the storm.",
+    "alt": "Floodwater covers an island. A family of dragons heads for the lights of Willowbank.",
+    "lines": [
+      "You’d come from the city to a little farm above Willowbank. That night floodwater covered the dragons’ last dry roost on the island.",
+      "They ran through town in a fright. “The dragons knocked our barn down!” cried a neighbour.",
+      "Ember, their tiny cousin from the café, went out into the rain and hummed until they settled."
+    ]
+  },
+  "parcel": {
+    "title": "A very wet parcel",
+    "caption": "The next morning · The farm",
+    "alt": "Pip the fox tugs at a soggy parcel beside a flowerpot. Dot, a ladybug, looks on.",
+    "lines": [
+      "The rain has stopped. Everything drips.",
+      "Pip is tugging at something wedged against the flowerpot. “It’s a parcel,” says Dot. “A very wet parcel.”",
+      "Mira closes her sketchbook. “Can you read the label?”"
+    ]
+  },
+  "label": {
+    "title": "A smudge of ink",
+    "caption": "A long, thin H on the string.",
+    "alt": "Wet brown paper, string and a smudged label.",
+    "lines": [
+      "The label is smudged, but you can still read it: To the Keeper of the Ways, Willowbank, by Willow Brook.",
+      "“Who’s the Keeper of the Ways?” asks Pip.",
+      "Mira turns the parcel over. “I don’t know. Somebody sent this a long way to find them.”",
+      "Inside, the pages are stuck together in one damp lump. “We dry them,” says Dot. “Slowly. Nobody is peeling anything.”"
+    ]
+  },
+  "drying": {
+    "title": "The warmest windowsill",
+    "caption": "Drying on the bakery windowsill.",
+    "alt": "A damp page stuck to the others, with one readable word: Sponge",
+    "lines": [
+      "Pip tucks the wrapper, label and all, into his satchel. Dot carries the damp pages to the bakery windowsill. “Warmest one in Willowbank,” she says.",
+      "One word shows through the paper. Sponge."
+    ]
+  },
+  "supper": {
+    "title": "Welcome-back supper",
+    "caption": "Willowbank · The café",
+    "alt": "Six little tables in the café. The lights come on as the neighbours eat.",
+    "lines": [
+      "“Six tables,” says Pip. “I can count them.”",
+      "“Good,” says Dot. “You can stop eating off them.”",
+      "Help Ember share the cloud puffs. Ring the bell when each plate is ready."
+    ]
+  },
+  "feast": {
+    "title": "Welcome back, neighbours!",
+    "caption": "Six tables served · The café",
+    "alt": "All six tables are full and lit. Little Ember sleeps by the supper tables.",
+    "lines": [
+      "The supper goes on around you. The miller is arguing with the baker about bread. Ember is asleep under a table.",
+      "Through the café window, Pip catches sight of Dot. She’s coming back from the bakery."
+    ]
+  },
+  "reveal": {
+    "title": "A page comes free",
+    "caption": "One page is dry. The rest are still stuck.",
+    "alt": "Dot holds up a single sheet by its corners. One dry page has come loose.",
+    "lines": [
+      "A little later, Dot comes back from the bakery holding one page by its corners. “This one came free,” she says. “It’s a map.”"
+    ]
+  },
+  "map": {
+    "title": "The old map",
+    "caption": "The Keeper’s Pages · Page 1",
+    "alt": "High ford, Willow Brook, bridge road and mill. The Sponge: a marsh, drawn with tiny reeds. The old brook loops through it. The orchard occupies that part of the valley now.",
+    "lines": [],
+    "readings": {
+      "short": {
+        "label": "Short",
+        "paragraphs": [
+          "An old map of our valley. The brook wanders through a big green patch called the Sponge. The orchard is there now."
+        ]
+      },
+      "longer": {
+        "label": "Longer",
+        "paragraphs": [
+          "It is a map of the whole valley, drawn by hand. Willow Brook doesn’t run straight the way it does now. It wanders in loops through a wide green patch with tiny reeds drawn all over it. Someone has written the Sponge across the middle. Pip puts his paw on the spot. “That’s where the orchard is,” he says. “There’s no Sponge there now.” Dot looks at the map for a long time. “Then where did it go?”"
+        ]
+      },
+      "original": {
+        "label": "Water-stained original · story",
+        "paragraphs": [
+          "The valley, drawn in my second year of keeping. Willow Brook from the high ford to the mill. The Sponge holds the spring water and lets it go [smudged word], so the mill boards are seldom needed. Reeds, frogs, a great many herons, one of them me. The bridge road runs on the dry side. Scale: one finger to a [smudged word] walk."
+        ]
+      }
+    },
+    "question": "Mira: A map shows how someone drew a place. What might have changed?",
+    "limit": "A fictional sketch, not to scale or real geography. This comparison alone does not show when, why or how the landscape changed.",
+    "overlay": "Orchard now · shown over the old map",
+    "trace": "From the high ford, the brook loops through the Sponge on its way to the mill.",
+    "glossary": {
+      "marsh": "wet ground where reeds and other plants can grow",
+      "brook": "a small stream"
+    }
+  },
+  "replay": "Read the parcel scene again",
+  "reminder": "The wrapper is safe in Pip’s satchel. The damp pages are drying on the bakery windowsill.",
+  "keep": "Keep it safe",
+  "read": "Read the old map",
+  "leftBehind": "“There’s a parcel by the flowerpot,” says Pip. “I think you ought to see it.”",
+  "afterSix": "At the café, the neighbours are eating their supper.",
+  "morning": "Morning at the farm",
+  "uncover": "Read the label",
+  "serve": "Serve supper",
+  "return": "Back to supper",
+  "dot": "Follow Dot",
+  "find": "Find the parcel",
+  "back": "Back to the old map",
+  "away": "Put the map away",
+  "words": "Two river words",
+  "served": "Tables served"
+}
