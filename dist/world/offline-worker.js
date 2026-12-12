@@ -1,6 +1,6 @@
 /* Generated for dist/world by scripts/build-world-offline.mjs. */
 const generation = {
-  "fingerprint": "ca636a4f74b67da9b9f27e11e4bcb2464d02b394320df26b7e14cc13472537c9",
+  "fingerprint": "d6539a0c8b3e4f17c4313f958b7d2adaa430e38e2cc4bf4c17a7fc3289ec29f1",
   "assets": [
     [
       "archive-core.mjs",
@@ -43,6 +43,26 @@ const generation = {
       "83359c5cec7707d8931dea504dfb0b920c2d8b6117441d28865b3292a9202698"
     ],
     [
+      "birthday-core.mjs",
+      "dcb3ce19cabea6c9531d5e0dd89397900a0eb51cf1b5216eb2a6217b30d7215f"
+    ],
+    [
+      "birthday-jars.mjs",
+      "bf6a5250421104052ed57aaf04d450d95a4d7f220f696309004ec9ffa9ec2f8e"
+    ],
+    [
+      "birthday-scene.mjs",
+      "0cb3ede2524acfa0909a31f9e1be48e2c5f2e2173dc7c44fea92674df212f014"
+    ],
+    [
+      "birthday.css",
+      "beda76b48cbf61acbca79e1f569a98db118bd7d0a585c1a190b3c10ec62f120e"
+    ],
+    [
+      "birthday.mjs",
+      "528e8caf62dacbf3749d76ef84deaeca02595ecc08dc39847d860e3806c8430d"
+    ],
+    [
       "bookstall-scene.mjs",
       "d795906c7f0e61861906e6969ff8614f7b1b37f9d0872f17e34f0df0bc2df494"
     ],
@@ -65,6 +85,10 @@ const generation = {
     [
       "content/bell-boat.json",
       "6a856d86f4f644b08ba858010e0e20f9b5738e8b98a6a05b9f2e651e2d0d0d55"
+    ],
+    [
+      "content/birthday.json",
+      "517bc85dbd9849c0e4db23e9865801d00f20ae13e66db14234652356c3db8a69"
     ],
     [
       "content/bookstall.json",
@@ -112,7 +136,7 @@ const generation = {
     ],
     [
       "counter.mjs",
-      "e9afa001ffa1f97c26c95482f5af74b5faeb33e38f180966ec53df49fa0e10f0"
+      "f080bf70424426bf504223a8c55d955c25bb90ae337a1ae19f051af351211ae0"
     ],
     [
       "craft-picture.mjs",
@@ -128,7 +152,7 @@ const generation = {
     ],
     [
       "farm-panel.mjs",
-      "e362eb8b236c605c008ab3efda1ee9f801dd78dc14c84f0f17b5793099c5d3ba"
+      "525a599771f50f2eb23ce68be9a3d62aca8380dc01d81f9fe4d3861342a993dd"
     ],
     [
       "farm-store.mjs",
@@ -136,7 +160,7 @@ const generation = {
     ],
     [
       "first-page-core.mjs",
-      "fa9e2ab307a041941108179fa942107d15b4eab32598e47ae10dca45b049f09f"
+      "df5c080dce24783d0bd68d5e483afd11b7c9728c38a35108e9ce36c36188e13e"
     ],
     [
       "first-page.css",
@@ -144,7 +168,7 @@ const generation = {
     ],
     [
       "first-page.mjs",
-      "43ba8c64f68b8488a66e4d0b94ab96d74f0879b7192219922bbc2a89c765f3e9"
+      "32bcf8e86008a7e64943edfea958c29a0e1e3736cb5e949924b875fad0f8a8c6"
     ],
     [
       "garden-book.mjs",
@@ -188,7 +212,7 @@ const generation = {
     ],
     [
       "index.html",
-      "29220675358836bc0562ac98fdeeabf5d171e75bb9988c8aff2b382892dfc943"
+      "0f40edfc1d8a75b07bc07a3cd32355058657986e3b143dce880c78f3467b55bf"
     ],
     [
       "keepers-map.mjs",
@@ -344,7 +368,7 @@ const generation = {
     ],
     [
       "valley.mjs",
-      "d0c2f649b1f4b7d27015d2e91a1dc8c3a0e8f00f001532d74f2486e43fa825c1"
+      "59fb3596820bf4dcd43253d7151d5649113ded794751ef2421ab5c5adb104f4e"
     ],
     [
       "vendor/phaser.esm.min.js",

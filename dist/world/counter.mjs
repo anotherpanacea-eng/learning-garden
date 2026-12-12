@@ -12,7 +12,7 @@ const group = line => line.join(' + ') + ' = ' + line.reduce((sum, n) => sum + n
 const onePuff = n => n + (n === 1 ? ' puff' : ' puffs');
 const dishes = n => n + (n === 1 ? ' plate' : ' plates');
 
-export function attachCounter(round, farms, refresh, audio) {
+export function attachCounter(round, farms, refresh, audio, openBirthday) {
   const dialog = byId('counter'), view = byId('counter-play'), title = byId('counter-title');
   const tray = byId('counter-tools'), targets = byId('counter-spots'), sample = byId('order-sample');
   const picture = byId('counter-picture'), reply = byId('counter-reply'), hear = byId('counter-hear');
@@ -31,6 +31,12 @@ export function attachCounter(round, farms, refresh, audio) {
   tables.id = 'supper-tables';
   gathering.append(tableTitle, tables);
   view.prepend(gathering);
+  const birthday = byId('birthday-open');
+  birthday.onclick = e => {
+    if (!stage || !kitchen || welcome() || example || drag) return;
+    interrupt();
+    openBirthday(e);
+  };
   const together = document.createElement('button');
   together.id = 'counter-together';
   together.type = 'button';
@@ -176,6 +182,7 @@ export function attachCounter(round, farms, refresh, audio) {
     next.hidden = Boolean(example) || welcome() && !tableServed;
     next.textContent = welcome() ? (round.story?.tables >= 6 ? pack.welcome.finish : pack.welcome.next) : 'Next';
     go.disabled = welcome() && tableServed && !example;
+    birthday.hidden = !kitchen || welcome() || Boolean(example);
     tune.hidden = kitchen || Boolean(example);
     tune.textContent = composing ? 'Puzzle' : 'My tune';
     help.setAttribute('aria-expanded', String(teaching()));

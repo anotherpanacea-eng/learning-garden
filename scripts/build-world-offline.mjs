@@ -18,6 +18,7 @@ export const runtimePaths = Object.freeze([
   'guide-voice.mjs', 'voices/cues.mjs', 'voices/stage.mp3', 'voices/map.mp3',
   'voices/guide.mp3', 'voices/hints.mp3', 'voices/counts.mp3',
   'ask-around.mjs', 'ask-houses.mjs', 'ask-places.mjs', 'ask-street.mjs', 'voices/visits.mp3',
+  'content/birthday.json', 'birthday-core.mjs', 'birthday.mjs', 'birthday-scene.mjs', 'birthday-jars.mjs', 'birthday.css',
   'content/garden-book.json', 'garden-core.mjs', 'garden-book.mjs', 'garden-scene.mjs', 'garden-plants.mjs', 'garden.css',
   'content/orchard.json', 'orchard-core.mjs', 'orchard.mjs', 'orchard-scene.mjs', 'orchard-coins.mjs', 'orchard.css',
   'content/first-page.json', 'first-page-core.mjs', 'first-page.mjs', 'first-page.css', 'storm-window.mjs', 'keepers-map.mjs',
