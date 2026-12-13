@@ -1,6 +1,6 @@
 /* Generated for dist/world by scripts/build-world-offline.mjs. */
 const generation = {
-  "fingerprint": "576851ef04fe76adc6f0752a77cddc80bd8dd6fe5f5b9235d90d80b444d182a6",
+  "fingerprint": "acee20320b5da965c92a673b86a3869c8d64f2be6a370f8a27096afbb9d8397f",
   "assets": [
     [
       "archive-core.mjs",
@@ -9,6 +9,10 @@ const generation = {
     [
       "art/archive-paris-1910-ph8646.jpg",
       "4c4e40076777f764f74477c907808e017c15e518e469448b2c4c2fd88af142ef"
+    ],
+    [
+      "art/shop-bear.png",
+      "93771edcaec91b1f1281d60e39143609aea8eb130292d4323f4d30d3e8a7bcd9"
     ],
     [
       "art/willowbank.json",
@@ -60,7 +64,27 @@ const generation = {
     ],
     [
       "cauldron.mjs",
-      "42008c7cb87ec2e02b64893b7e4007b2d94d01563b1f06615d2842511e9e76b2"
+      "61050f72762903e3907e7d8a01bd55347e1f836826182c0e9f6dc9f77be54d14"
+    ],
+    [
+      "clockwork-core.mjs",
+      "627172fb4d2027b7a9be90b2e2dceff9cfa9dc4d50716e53623c602d3945c8e3"
+    ],
+    [
+      "clockwork-stage.mjs",
+      "07e5b82b58578738885623a8dc37b31c592f4dd5a413991818085c93d2edb9ba"
+    ],
+    [
+      "clockwork-toys.mjs",
+      "99352460690fb0db47a5b8427550db3df7f3f6baba6d431d110ae3a20bf8d08c"
+    ],
+    [
+      "clockwork.css",
+      "61d7e2870e9349cc30e41f78ac4ef14eb6861272d9afdea1689974b607f9aae5"
+    ],
+    [
+      "clockwork.mjs",
+      "ba515d5bbbb1bd02f3afaf5ac78bbc0be83a49a20fc2300072cabbc4c484f641"
     ],
     [
       "content/bell-boat.json",
@@ -93,6 +117,10 @@ const generation = {
     [
       "content/valley.json",
       "fa7f9ae044fbc21ac039321794c2c58741cf6a266be292125cb4210113009ec7"
+    ],
+    [
+      "content/window.json",
+      "d318cdea33fa64ce666efe64033cb04525af769a9755c84deccf78606f80979a"
     ],
     [
       "core.mjs",
@@ -164,7 +192,7 @@ const generation = {
     ],
     [
       "index.html",
-      "2bcf5ff08c89eb52b5b3088129201a5aa25bec08f5fd3f1d4907768beb28ed97"
+      "1a87876391b4e2d63773e94c96dc0828ba598a48039c70afed4f0dbc8e8c0920"
     ],
     [
       "invitation.css",

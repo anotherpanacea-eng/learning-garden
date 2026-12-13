@@ -4,6 +4,7 @@ import {attachFarmPanel} from './farm-panel.mjs';
 import {attachLibraryDoor} from './library-door.mjs';
 import {hasArt, heldFlask, paintActor, paintBarn, portrait, showPicture, signpost, stamp, townFront} from './paint.mjs';
 import {paintPot} from './pot-picture.mjs';
+import {attachClockwork} from './clockwork.mjs';
 import {paintLeak} from './pip.mjs';
 import {paintMending} from './barn-picture.mjs';
 import {createReader, localVoice, requestWords} from './narration.mjs';
@@ -344,7 +345,7 @@ export function attachCauldron(scene) {
   const mixControls = byId('mix-controls');
   const marks = byId('jug-marks');
   const stirButton = byId('stir');
-  for (const id of ['map-sound', 'mill-sound', 'counter-sound', 'reed-sound', 'quay-sound', 'book-sound', 'keeper-sound']) byId(id).append(byId('mute-world').querySelector('svg').cloneNode(true));
+  for (const id of ['map-sound', 'mill-sound', 'counter-sound', 'reed-sound', 'quay-sound', 'book-sound', 'keeper-sound', 'clockwork-sound']) byId(id).append(byId('mute-world').querySelector('svg').cloneNode(true));
   const muteButtons = document.querySelectorAll('[data-mute-world]');
   const hear = byId('hear-request');
   const hearHelp = byId('hear-help');
@@ -567,10 +568,13 @@ export function attachCauldron(scene) {
     reveal.hidden = true;
   }
 
+  const showShopToy = attachClockwork({playSound, stopNotes, stopHearing});
+
   function renderRequest() {
     if (!requestId) return;
     const site = siteById[requestId];
     const mended = round.isMended(requestId);
+    showShopToy(site.kind === 'shop' && !decision, mended ? round.places[requestId] : null);
     const title = requestId === 'barn' ? (mended ? 'The barn is mended!' : valley.barn.request) :
       mended ? `The ${names[requestId]} is mended!` : site.ask;
     byId('barn-title').textContent = title;
@@ -941,6 +945,7 @@ export function attachCauldron(scene) {
   request.addEventListener('close', () => {
     if (request.open) return;
     decision = requestId = null;
+    showShopToy(false);
     clearBarn();
     endLeak();
     reader.stop(requestStatus);
