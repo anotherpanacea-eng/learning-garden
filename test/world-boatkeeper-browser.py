@@ -83,8 +83,7 @@ def detour(page):
     missing_shell(page)
     assert saved(page) == chosen
 
-    valley['parity']['move_close'](page, 1128, 888, 'Pick a shell')
-    tap(page, 'Pick a shell')
+    farm['reach'](page, 1128, 888, 'Pick a shell')
     expect(page.locator('#guide-line')).to_contain_text('cauldron')
     travel(page, 'Farm')
     use(page, 360, 408, 'Open the cauldron')

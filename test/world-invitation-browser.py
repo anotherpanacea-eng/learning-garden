@@ -48,7 +48,7 @@ def play(page, context, origin):
     mute.tap()
     tap(page, 'I’ll help')
     for x, y, action in ((312, 312, 'Pick a moonpetal'), (456, 408, 'Pick an acorn'), (552, 312, 'Pick a moonpetal')):
-        use(page, x, y, action)
+        farm['reach'](page, x, y, action)
     use(page, 360, 408, 'Open the cauldron')
     for action in ('Add a moonpetal', 'Add a moonpetal', 'Add an acorn', 'Fill halfway'):
         tap(page, action)

@@ -1,6 +1,6 @@
 /* Generated for dist/world by scripts/build-world-offline.mjs. */
 const generation = {
-  "fingerprint": "1cf679a5c648934070b51173d1445af7c1392bfd6bea99c5420a612788c11225",
+  "fingerprint": "44f5a6f1a2f536a046c6beb891f0c17c07bec898f0728a3fa86db7b5657e8bdd",
   "assets": [
     [
       "archive-core.mjs",
@@ -92,7 +92,7 @@ const generation = {
     ],
     [
       "cauldron.mjs",
-      "e4f541be46eb26b96573d1f8aac4f5d414884f56bc8b50b0ffc18c807002320f"
+      "422313ed77d80e04d231796a96dbc75f8bb6426369a8963dc6331384fd4da578"
     ],
     [
       "clockwork-core.mjs",
@@ -220,7 +220,7 @@ const generation = {
     ],
     [
       "index.html",
-      "452b966000a696157a76bc49ad5dfdf5908d92c45f1ef032dd2a1c22b92e4175"
+      "1c54d0842d7f664818ee185e77f3b67b2c4f90e1645d874d787f8d34e88b04da"
     ],
     [
       "invitation.css",
@@ -504,11 +504,11 @@ const generation = {
     ],
     [
       "walk.css",
-      "d35ce99f3e1526c8cebc809d3eea5e303a1e88e816259e8d2049468362c0107b"
+      "fb4fa77d3cc43b69fb7c8f8c61ea7cd40a2aa7e3a438cf39270dcd62f7cb9697"
     ],
     [
       "walk.mjs",
-      "f78ac77552096540941827b8e030187b25c8eba91e673ffc11cbeddc0661455a"
+      "c3d0d79aede53dffbac2523f1ba2b058413e5db8dec085c1c0ec4920ab164f86"
     ],
     [
       "wick.mjs",

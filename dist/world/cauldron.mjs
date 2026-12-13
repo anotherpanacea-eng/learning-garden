@@ -465,7 +465,9 @@ export function attachCauldron(scene) {
 
   const nest = attachNest({playSound, stopNotes});
   let showingPickup = false, showingEgg = false;
+  let lastCount;
   function announce(text, picture, kind) {
+    lastCount?.classList.remove('just-picked');
     showingPickup = kind === 'pickup';
     showingEgg = kind === 'egg';
     describe(worldMessage, text, picture);
@@ -489,6 +491,11 @@ export function attachCauldron(scene) {
         itemActors.delete(id);
       }
     }
+  }
+
+  function hits(actor, point) {
+    return actor.marker.visible && Math.abs(point.x - actor.x) < 23 &&
+      point.y > actor.y - 36 && point.y < actor.y + 17;
   }
 
   function enabled(actor) {
@@ -791,6 +798,11 @@ export function attachCauldron(scene) {
       setNearby(scene.hero);
       keepFocus(hadFocus);
       announce(`Picked ${actor.portion}.`, actor.icon, 'pickup');
+      lastCount = byId('bag-' + actor.item).parentElement;
+      lastCount.classList.add('just-picked');
+      if (!scene.still.matches) lastCount.animate?.([
+        {transform:'translateY(0)'}, {transform:'translateY(-7px)',offset:.32}, {transform:'translateY(0)'},
+      ], {duration:360, easing:'ease-out'});
       playSound(480);
     } else if (actor.id === 'egg' && round.egg) {
       announce('');
@@ -1053,10 +1065,20 @@ export function attachCauldron(scene) {
     request.close();
     day.startPaper();
   });
+  // The action button can change under a held finger as the hero moves.
+  let pressed;
+  action.addEventListener('pointerdown', () => { pressed = nearby; });
+  action.addEventListener('pointercancel', () => { pressed = null; });
   action.addEventListener('keydown', e => {
-    if (nearby?.id === 'egg' && e.repeat && (e.key === 'Enter' || e.key === ' ')) e.preventDefault();
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    if (e.repeat) e.preventDefault();
+    else pressed = nearby;
   });
-  action.addEventListener('click', () => activate(nearby));
+  action.addEventListener('click', () => {
+    const original = pressed;
+    pressed = null;
+    if (!original || original === nearby) activate(nearby);
+  });
   broom.addEventListener('click', () => {
     if (!round.broom) return;
     scene.setFlying(!scene.flying);
@@ -1122,10 +1144,16 @@ export function attachCauldron(scene) {
     // The arrow hands over to the action button once its target is in reach.
     actionable: actor => actor !== null && actor === nearby,
     modalOpen: () => day.open || request.open || panel.open || library.open || nest.open || farms.modalOpen(),
-    target(point, hero) {
-      const matches = actor => actor.marker.visible && Math.abs(point.x - actor.x) < 23 &&
-        point.y > actor.y - 36 && point.y < actor.y + 17;
-      const actor = actors.find(matches) ?? [...itemActors.values()].find(matches) ??
+    itemAt(point) {
+      return [...itemActors.values()].find(actor => hits(actor, point));
+    },
+    arrive(pickup, hero) {
+      if (document.body.dataset.visit !== 'playing' || itemActors.get(pickup.id) !== pickup ||
+          Math.hypot(pickup.x - hero.x, pickup.y - hero.y) > reach) return;
+      activate(pickup);
+    },
+    target(point, hero, pickup) {
+      const actor = actors.find(actor => hits(actor, point)) ?? pickup ??
         actors.find(a => (!scene.flying || a.id === 'egg') && a.marker.visible && (a.onBuilding?.(point) ||
           (Math.abs(point.x - a.marker.x) < (a.moored ? 28 : 21) && point.y > a.marker.y - 45 && point.y < a.marker.y + 10)));
       if (!actor) return point;

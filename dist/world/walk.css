@@ -230,6 +230,11 @@ dialog h2 { font-size: .9rem; margin: 0 0 6px; }
   background-image: url(./art/willowbank.png);
   background-repeat: no-repeat;
 }
+#bag-bits .just-picked {
+  border-radius: .6em; background: #ffe886;
+  box-shadow: 0 0 0 2px #ffe886, 0 0 0 4px #975521;
+  color: #442416;
+}
 #bag-bits .stamp, #guide-line .stamp { height: 20px; }
 #neighbour { float: left; margin: 0 20px 15px 0; }
 #neighbour:empty { display: none; }
