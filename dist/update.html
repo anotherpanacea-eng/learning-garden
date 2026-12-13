@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fff1cf">
+  <title>Update Willowbank · After the Storm</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 1rem; color: #493527; background: #f9e6c1;
+      font: 1.08rem/1.5 system-ui, sans-serif; }
+    main { max-width: 31rem; margin: 6vh auto; padding: clamp(1.2rem,5vw,2rem);
+      background: #fff8e4; border: 2px solid #85542d; border-radius: 1.4rem;
+      box-shadow: inset 0 0 0 4px #f6cc82, 0 6px 0 #7b481e29; }
+    h1 { color: #174f45; font: bold 2rem/1.1 Georgia,serif; margin: .3rem 0; }
+    small { color: #843d25; font-weight: 700; }
+    a, button { font: inherit; font-weight: 700; padding: .65rem 1rem; cursor: pointer;
+      display: inline-block; color: #174f45; border-radius: 1rem; border: 2px solid;
+      background: #fff5d6; margin: 0 .2rem .5rem 0; text-decoration: none; }
+    a { background: #174f45; color: white; border-color: #174f45; }
+    button:disabled { opacity: .65; cursor: wait; }
+    :focus-visible { outline: 3px solid #863a78; outline-offset: 2px; }
+    aside { border-top: 1px solid #ddbd87; padding-top: .8rem; font-size: .95rem; }
+  </style>
+</head>
+<body>
+  <main>
+    <small>After the Storm</small>
+    <h1>Update Willowbank</h1>
+    <p role="status">Checking for the latest world…</p>
+    <a href="/world/">Open Willowbank</a>
+    <button type="button" disabled>Check again</button>
+    <aside>Your farms stay in the browser where you saved them. Keep this page open for the check. You don’t need to clear website data.</aside>
+  </main>
+  <script>
+    const statusLine = document.querySelector('[role=status]');
+    const button = document.querySelector('button');
+    const workerPath = '/world/offline-worker.js';
+    const pause = ms => new Promise(resolve => setTimeout(resolve, ms));
+
+    function checkFiles(worker, action = 'status') {
+      return new Promise((resolve, reject) => {
+        const channel = new MessageChannel();
+        const timer = setTimeout(() => { channel.port1.close(); reject(); }, action === 'retry' ? 35000 : 8000);
+        channel.port1.onmessage = event => {
+          clearTimeout(timer);
+          channel.port1.close();
+          resolve(event.data);
+        };
+        worker.postMessage({action}, [channel.port2]);
+      });
+    }
+
+    async function check() {
+      const registration = await navigator.serviceWorker?.getRegistration('/world/');
+      // A broader home registration can match the address, too. Leave it alone.
+      if (registration?.scope !== new URL('/world/', location.origin).href) {
+        return 'There’s no offline world to update here. Open Willowbank while connected.';
+      }
+      const response = await fetch(workerPath, {cache: 'no-store', redirect: 'error'});
+      if (!response.ok) throw new Error();
+      const published = (await response.text()).match(/"fingerprint"\s*:\s*"([a-f0-9]{64})"/)?.[1];
+      if (!published) throw new Error();
+      await registration.update();
+      for (let tries = 0; registration.installing || registration.active?.state === 'activating'; tries++) {
+        if (tries >= 180) throw new Error();
+        await pause(300);
+      }
+      const worker = registration.waiting || registration.active;
+      let files = await checkFiles(worker);
+      if (files.fingerprint !== published) throw new Error();
+      if (!files.ready) files = await checkFiles(worker, 'retry');
+      if (!files.ready || files.fingerprint !== published) throw new Error();
+      if (registration.waiting === worker) {
+        return 'Update downloaded. Check every other Willowbank tab for “Farm saved.” or save a copy before closing it. A copy may miss newer progress. Close those game tabs, keep this page open, then tap Check again.';
+      }
+      if (registration.active !== worker || worker.state !== 'activated') throw new Error();
+      return 'Willowbank is up to date and ready offline. Open the world to play.';
+    }
+
+    async function start() {
+      button.disabled = true;
+      statusLine.textContent = 'Checking for the latest world…';
+      let timer;
+      try {
+        const timeout = new Promise((_, reject) => { timer = setTimeout(reject, 60000); });
+        statusLine.textContent = await Promise.race([check(), timeout]);
+      } catch {
+        statusLine.textContent = 'Couldn’t confirm the update. Check your connection and try again. Opening Willowbank now may show the older world.';
+      } finally {
+        clearTimeout(timer);
+        button.disabled = false;
+      }
+    }
+    button.onclick = start;
+    start();
+  </script>
+</body>
+</html>

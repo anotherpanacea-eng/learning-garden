@@ -64,6 +64,8 @@ def fixture_server():
                     self.send_error(503)
                     return
             data = tree.get(file)
+            if path == '/update.html':
+                data = (ROOT / 'dist/update.html').read_bytes()
             if path == '/play/':
                 data = b'<title>Play shelf</title>'
             if data is None:
@@ -267,6 +269,47 @@ def verify_interruption(chromium, options):
     print('Offline interruption: an abandoned partial install never served; verified retry completed.')
 
 
+def verify_update_link(browser):
+    with fixture_server() as (server, origin):
+        context = browser.new_context(viewport={'width': 320, 'height': 480}, has_touch=True)
+        helper = context.new_page()
+        helper.goto(origin + '/update.html')
+        status = helper.get_by_role('status')
+        again = helper.get_by_role('button', name='Check again')
+        expect(status).to_contain_text('no offline world')
+        page = open_amber(context, origin)
+        server.generation, server.fault = 'blue', 'missing'
+        again.tap()
+        expect(status).to_contain_text('Couldn’t confirm', timeout=15000)
+        assert worker_info(page)['fingerprint'] == AMBER
+        server.fault = None
+        again.tap()
+        expect(status).to_contain_text('Farm saved.', timeout=15000)
+        assert worker_info(page)['fingerprint'] == AMBER
+        page.close()
+        helper.wait_for_function("""async () => {
+          const r = await navigator.serviceWorker.getRegistration('/world/');
+          return !r.waiting && r.active?.state === 'activated';
+        }""")
+        again.tap()
+        expect(status).to_contain_text('up to date', timeout=15000)
+        # Even with the current worker installed a cached tile can go missing.
+        assert helper.evaluate("""async name =>
+            (await caches.open(name)).delete('/world/maps/farm-tiles.png')""", 'lg-world-offline-' + BLUE)
+        server.fault = 'missing'
+        again.tap()
+        expect(status).to_contain_text('Couldn’t confirm', timeout=15000)
+        server.fault = None
+        again.tap()
+        expect(status).to_contain_text('up to date', timeout=15000)
+        context.set_offline(True)
+        helper.get_by_role('link', name='Open Willowbank').tap()
+        helper.wait_for_url(origin + '/world/')
+        assert_pair(helper, BLUE, 'blue', 'teal', [6, 2])
+        context.close()
+    print('Update link: fresh, incomplete, waiting, close and offline return passed.')
+
+
 def verify_actual_world(browser):
     with walking['serve_world']() as server:
         requests = []
@@ -343,6 +386,7 @@ def main():
         with pw.chromium.launch(args=['--enable-unsafe-swiftshader'], **options) as browser:
             verify_first_install(browser)
             verify_updates(browser)
+            verify_update_link(browser)
             verify_actual_world(browser)
         verify_interruption(pw.chromium, options)
 
