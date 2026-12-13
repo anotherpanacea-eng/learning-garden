@@ -1,0 +1,144 @@
+# 666 · Learning that lives in the world
+
+Draft for review. Planning spec only, proposed 2026-12-13 by Claude. It sets a definition of done for learning encounters in the world at `/world/`, makes Act II the milestone that proves the curriculum can live there, and gives the five strands with no home in the world a first place to live. It changes no game code, adds no saved state and deploys nothing. Each slice it names needs its own spec and review before it is built. Its companion, [667](667-task-factory.md), turns the work here into task types that several models can pick up.
+
+Checked against `main` at `33a98b7` (PR 616) and the open Act II drafts [581](https://github.com/anotherpanacea-eng/learning-garden/pull/581), [582](https://github.com/anotherpanacea-eng/learning-garden/pull/582) and [583](https://github.com/anotherpanacea-eng/learning-garden/pull/583) (specs 633, 635 and 636, stacked on `codex/lg91-embers-birthday-20261212`).
+
+## 1. The finding
+
+On 2026-12-12 the owner audited the world against the original Learning Garden. The audit and its two inventories are kept outside the repo. Its conclusion: the world now plays well, and its teaching has barely started. The figures below are the audit's, except where this spec rechecked them.
+
+- **Rooms.** All 125 registered activity rooms are kept behind the Library door. Seven are linked from a world stop.
+- **New toys.** Three of the five principal world toys have a playable first version (cauldron, mill workbench, café counter). The sign shop and post office are still ideas.
+- **Topics.** Rechecked here from [`curriculum/topic-coverage.csv`](../../curriculum/topic-coverage.csv): 109 of the 1,590 pinned Marble topics carry a reference (68 scoped practice, 25 authored task, 16 explanation). The audit found 60 mentioned in world specs and 21 in both. A mention is weaker than teaching.
+- **Strands.** 21 of the 26 strands in [six-act-strands](../six-act-strands.md) have a proposed home in the world design. Five have none: S4 biomes and ocean, S8 deep time, fossils, Earth and space, H2 historical worlds, C1 computing and AI literacy, and L2 learning practices. Rechecked here: those five own 270 pinned topics and 2 of them carry a reference.
+- **Proposals.** About 119 curriculum proposal packs and eleven proposed kinds of play were never reconciled against the world.
+- **Design risk.** Recent world slices are charming single visits. A child meets an idea once, in one form, and nothing in the town remembers it.
+
+Nothing was decided away. The exclusions that were decided stay: no compulsory progression, mastery locks, points, medals, automatic transfer of learning records or gates on exploration.
+
+## 2. Definition of done for a learning encounter
+
+A world encounter that claims to teach is done when a child can find all five of these in play. They are the world-facing reading of [spec 49](49-six-act-curriculum.md) §5. A bundle meets both: spec 49 says what the authoring must supply, this section says what the child must be able to find.
+
+| Test | The child can find | Spec 49 §5 | Fails when |
+| --- | --- | --- | --- |
+| **1. A need** | Someone in the world needs this done, for a reason in the story or the town | (new) | The task arrives from nowhere, or the only reason is the game asking |
+| **2. Something to handle** | A thing they move, build, measure, pour, arrange or say, whose changes they control | 2, 3 | The idea is read or watched only, or every move is a multiple-choice tap |
+| **3. A demonstration when wanted** | A worked example or a shown move, at the child's request, that leaves their own attempt untouched | 2, 4 | Help replaces the child's draft, or help exists only as a text hint |
+| **4. A different use** | The same idea again with a changed representation, quantity, person, place or purpose, in another toy or visit | 5 | The second case only changes numbers inside the same screen |
+| **5. A consequence that lasts** | Something in the town is different on a later day because of what they did | 6 | Nothing survives a sleep, or the survival is a counter or score |
+
+**Test 5 has two levels.** A **mark** is a visible token that survives a sleep (a red apple on the stall, a ribbon on Ember's chair). A **reaction** is a character or place acting differently because of it (the orchard keeper plants where the child said, the show's ticket table uses the change the child worked out). A mark is the minimum. Each act ending needs at least one reaction that crosses chapters.
+
+**What never counts toward done.** Correctness, speed, independence or a number of attempts. A consequence records that a child shared, made or offered something, never that it was right. Help is always available and never reduces a consequence. Story progress is not learning evidence ([spec 120](120-keeper-of-the-ways.md) §11). The five tests apply to the encounter's design. Nothing in the game checks them against the child.
+
+**Where the tests apply.** Every encounter that names a Marble topic or strand family as a candidate. Pure play, story scenes and festivals are exempt, and may still carry a need and a consequence.
+
+**How a slice spec shows it.** Every slice spec that claims a strand family adds a short block, in its own words:
+
+```text
+Five tests:
+1 need: <who needs it, and why>
+2 handle: <what the child moves>
+3 demonstration: <the shown move; what it leaves untouched>
+4 different use: <where else the idea comes back, by spec or planned slice>
+5 lasts: mark <token> | reaction <who acts differently, when>
+```
+
+A test may be marked "later, slice N" when another planned slice supplies it. Test 4 usually lives in a different slice. A reviewer checks the block against the spec text, and the block against the build.
+
+## 3. Act II as the curriculum milestone
+
+[Spec 627](627-six-act-story-in-the-world.md) §7 put the story save first and then planned about an act a day. This spec replaces "an act a day" as the proof of the world's direction. The proof is one act whose chapters teach by all five tests and leave the town changed. Act II carries it, because its four chapters span mathematics, science, literacy and performance, and all happen in town.
+
+The story save that 627 §7 put first exists in a first form. Since [629](629-first-keepers-page.md) the world farm holds `story` (`readStory` in `dist/world/farm-data.mjs`), and later slices keep it through reload and resume. The Act II drafts already write their chapter contributions into it. What the milestone still needs from 627 §4 is the story layer (acts, chapters and endings as world state) and the shared contribution rule.
+
+### Where each chapter stands
+
+Scored from the draft specs, before owner play. "Later" means the test needs a slice that does not exist yet.
+
+| Chapter | Draft | Strand families claimed | 1 need | 2 handle | 3 demo | 4 different use | 5 lasts |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Market | 633, PR 581 | M5-II, L1-II, M1-II | Orchard keeper, Pip's dime | Coins | Count-on tap by tap, own dish untouched | Three goods, one changed way at Bramble's stall; weak | Mark: red apple. Reaction: later |
+| Garden | 635, PR 582 | S1-II, S7-II, M6-II | The town should write down what it sees | Bean rail, Dot's columns | Yes | Seasons change what turns up | Mark: Dot's paper bird. Reaction: later |
+| Birthday | 636, PR 583 | M2-II, M5-II | Ember's party | Tray, jars | Join two guest pairs first | Supper tables share; the tray makes copies | Mark: ribbon on Ember's chair. Reaction: later |
+| First show | none | E5-II, E4-II, L2-II proposed | Dot is asked to stay for the show | (to design) | (to design) | (to design) | (to design) |
+
+### What the milestone adds
+
+1. **The first show** (new slice, Story Loft). Spec 49's Act II asks for a first show. Proposed design: the child helps Dot put on a short show for the town in a small loft over the café. The child arranges three or four picture cards into an order that makes sense, chooses a line for each, rehearses, notices something that does not work, changes it and performs it to a chosen person in the room. Candidate families: E5-II (speaking and performance), E4-II (composition: sequence and revise), and L2-II (plan steps, explain a method). This is L2's first home (§4). No recording, no upload, no stored free text beyond the existing rules of spec 49 §5.7.
+2. **Three reactions across chapters.** One slice that reads the Act II marks and makes the town respond on a later day:
+   - The show needs a ticket table. Pip runs it with the coins from the market, so making change returns in a new place and for a new reader (market test 4 and test 5).
+   - Dot's kept garden plan decides which seedlings the orchard keeper offers at the stall next season (garden test 5, market test 4).
+   - Ember's birthday tray idea comes back as the interval snack at the show, for a different number of guests (birthday test 4).
+3. **The Act II ending.** Page 2 (the flood ledger), the courier's letter from Vadoalto and the Act II film playback, as 627 §3 lists them. The ending opens when the four chapter marks are present, with no correctness condition.
+4. **Owner play.** The milestone is done when the owner has played Act II on one farm across at least two days and judged that it teaches.
+
+**Order.** Story layer and contribution rule (627 §4, about 3 slices). Land 581 to 583 after review and owner play. First show (about 2). Cross-chapter reactions (1). Act II ending (2). About 8 slices, roughly one agent day plus review, art and owner play. The other acts follow the same pattern afterwards, each judged by §2.
+
+## 4. Homes for the five strands
+
+Each strand below gets a place, a recurring character or toy, and one first encounter that a slice spec can pick up. Most homes reuse places that recent world slices already built for play. The acts come from each strand's families in [six-act-strands](../six-act-strands.md). Entry topics are pinned topics with no hard prerequisite.
+
+**Crosswalk result.** Against the pinned [`dependencies.json`](../../curriculum/marble/dependencies.json), four of the five strands have no hard prerequisite outside themselves. Only S8 reaches out: to three S7 topics (How fossils form, Types of rocks, Preventing erosion), one S6 topic (Mass vs weight) and one S2 topic (Evolution vocabulary). None of those five is mapped today. So S4, H2, C1 and L2 can start at their own entry topics without waiting for any mathematics or English work. S8's fossil and rock line needs S7's rock and fossil topics first.
+
+### S4 · Biomes and ocean connections
+
+- **Home.** The whale over Willowbank ([656](656-a-whale-over-willowbank.md), [662](662-the-whales-hat.md)) and the coast it came from. The whale can carry a visitor to three far places in turn: open ocean, polar ice and rainforest canopy.
+- **First encounter (S4-I).** The whale is homesick and asks where it lives. The child sorts pictured animals and what they need into the three places, then finds the one that fits two places. Demonstration: Dot sorts one animal aloud. Lasting mark: a postcard from that place on the farm wall. Different use: the same needs return in Dot's garden book (S3).
+- **Entry topics** (9): What Is the Ocean? `mt_oAg79ju344`, What Ocean Animals Need `mt_m31_gPS8F1`, Whales & Dolphins Are Mammals `mt_mRCPP_Ab2W`, Ocean Food Chains `mt_l6OpmOKMuT`, What Is a Rainforest? `mt_FZ_ixwU1p1`, Where Are the Poles? `mt_4uPnLieBPN`, and three more.
+- **Open question for investigation.** How far places stay honest in a cosy valley, without caricaturing the people who live there (S4-VI).
+
+### S8 · Deep time, fossils, Earth and space
+
+- **Home, deep time.** The island roost and the dragon egg ([649](649-a-hum-from-the-island.md)) and what the storm washed up ([652](652-what-washed-up.md)). Dragons are fiction and dinosaurs were real, which is S8-I's first contrast ("real vs fictional dinosaurs"). The storm-cut bank below the roost shows layers.
+- **Home, sky.** Wick's night walks ([639](639-follow-the-moth.md)) and the shadow theatre ([646](646-wicks-shadow-theatre.md)). The lantern already moves a shadow, which is the start of sun position and day length.
+- **First encounter (S8-I).** Something washed out of the bank. Is it a dragon bone? The child compares it with one of Ember's shed scales and with a picture of a real fossil, and decides what kind of trace it is. Demonstration: the miller shows how a leaf print forms in mud. Lasting mark: the find goes on a shelf in the Library, labelled by the child. Reaction later: after the S7 rock slice, the bank shows which layer it came from.
+- **Entry topics** (9 roots): Dinosaurs Were Real `mt_dpM1l5IOk6`, Sun, Moon & Stars `mt_PiWZA8Z0ZJ`, Why seasons change `mt_K0mZxY2AM8`, Changing Scientific Knowledge `mt_0T0Zf0YG6k`, How Telescopes Work `mt_-SZU6cVB_-`, and four more.
+- **Prerequisite work first.** S7's How fossils form `mt_mwirOvigWD` and Types of rocks before any rock-layer or fossil-formation encounter.
+
+### H2 · Historical worlds and encounters
+
+- **Home.** Lucie's bookstall and the Paris archive ([628](628-lucies-bookstall.md), [654](654-one-for-the-cat.md), [655](655-two-at-their-windows.md)), whose glass already examines real photographs. The Ways of spec 120 give the frame: Bramble's grandmother marked old paths, and old paths lead to old places.
+- **First encounter (H2-I).** A book at Lucie's stall has a picture of the Nile and a story about a god. Which parts are about real people's lives and which are a story they told? The child sorts picture cards of real objects (a reed boat, a loaf mould, a writing palette) from scenes of myth, and finds one card that could be both. Demonstration: Lucie sorts one card aloud. Lasting mark: the object card goes into the archive drawer. Different use: Act IV's "whose sources survive" (H2-IV) reopens the drawer.
+- **Entry topics** (13 roots): Egypt, the Nile, and the Desert `mt_8UL1opbJEt`, Everyday Life in Ancient Egypt `mt_P0HBNfp46z`, Ancient Greece and Rome on the Map `mt_mMMXD4v9Sh`, Evidence for Greek and Roman Life `mt_N1744276Zu`, What Is a Castle? `mt_oN7fI4d_kU`, Village Life `mt_PThM5P7Umd`, and seven more.
+- **Rotation.** Adapt Jane's history rotation: two visits on one world at most, then switch place or subject, with the map matching the world. Fiction and history labelled, as spec 120 §11 requires.
+- **Open question for investigation.** Historical worlds beyond Europe and the Mediterranean (H2-VI), which the pinned topics do not cover.
+
+### C1 · Computing, algorithms and AI literacy
+
+- **Home.** The clockwork window in the toy shop ([642](642-the-clockwork-window.md)). Bobbin already winds up **one step at a time** and does exactly what the key says, which is C1-I's literal step-by-step instructions.
+- **First encounter (C1-I).** Bobbin has to take a parcel to Bear, and this time the child writes the steps first: a row of picture cards (forward, turn, pick up, give). Bobbin follows them exactly, including the funny mistake. The child finds the wrong step and fixes it. Demonstration: the shopkeeper lays out a two-step route. Lasting mark: the working card row stays pinned in the window. Different use: the same card row steers Léon's bell boat ([626](626-leons-bell-boat.md)) along a new route.
+- **Entry topic.** Computers in Everyday Life `mt_XbGfVhfiUz` is the only root among the 21 pinned C1 topics, all of them in the Artificial Intelligence domain. Step-by-step instructions appear in the pin only as C1-I's family text.
+- **Pin gap.** Marble at `d0e6832` has 52 Computing topics in seven domains, including Algorithms & Programming (9, among them Step-by-Step Instructions `mt__p5n8z5soJ`). Our pin at `96a7933` has none of those. A pin refresh needs its own diff and review ([strand map](../strand-map.md)); spec 667 lists it as an investigation task. Until then, C1 slices cite the upstream topic as a design reference only.
+
+### L2 · Learning practices
+
+- **Home.** Two places. The first show (§3) is L2's chapter: rehearsing, noticing what does not work and changing it is the act itself. Across the world, Mira's sketchbook becomes the place where the guide shows how she figured something out.
+- **First encounter (L2-II, in the first show).** Before the show, Dot asks the child to plan the order and say why. After the rehearsal, Mira shows a page of her own sketchbook where she got something wrong and changed it. The child may add a drawing of what they changed.
+- **Cross-world pattern.** Every encounter's demonstration (test 3) can end with the guide's "I checked it again" or "I asked Dot". That is L2-I (ask for help, check and try again) carried by the cast. Nothing measures it.
+- **Entry topics** (4 roots): Asking for Help `mt_mvXufozy2s`, Checking Your Own Work `mt_8dstvf-KKb`, Persisting When It's Hard `mt_S4G6GLKr1-`, Spotting Patterns `mt_wvcFlwOrDl`.
+- **Guard.** No grit score, persistence count or effort label (L2-VI). The sketchbook holds the guide's pages and the child's optional drawings, nothing measured.
+
+## 5. The other 21 strands and the 119 packs
+
+The 21 strands with a proposed home and the unreconciled proposal packs need the same treatment: each claimed pack is scored against §2 and given a place, a character and a first encounter. That is a large reading job with a determinate output per pack. Spec 667 defines it as a task type (pack reconciliation) so that it can run in parallel across seats.
+
+## 6. Rules every slice keeps
+
+Spec 120 §11 and spec 627 §8 apply unchanged. Spec 49 §5.7's data boundary applies to the first show and the sketchbook drawings. Offline, single device, no accounts, no network calls for play, no names or ages. No gates, mastery locks, points, medals, streaks or timers.
+
+## 7. Pre-spec checks
+
+- **Jane.** [`LESSONS.md` at `c29aa5a`](https://github.com/kentlangley/Jane/blob/c29aa5a6132b3e0857ce68d4eb0439f570350f77/LESSONS.md), refreshed 2026-12-13. The latest change (`58b0436`) adds limited-time Market drops, which this project does not adopt. Studied only: teach, then guided practice, then a new case (§2 tests 3 and 4); the stuck ladder of hint, worked example and skip without loss (§2 test 3); research-led misconception choices (spec 667's check list); the history rotation (§4 H2); and the publisher that refuses a pack failing its rules (spec 667's acceptance checks). Bosses, medals, hearts, streaks and quest locks are not adopted.
+- **Marble.** [`teaching-research.json` at `d0e6832`](https://github.com/withmarbleapp/os-taxonomy/blob/d0e68328407b5c60a45f1e40bc0ef3a4e601284e/data/teaching-research.json), unchanged since 2026-11-30. Of the 270 pinned topics in the five strands, 263 still exist upstream and every one of them has a research record there (S4 75, S8 66, H2 83, C1 21, L2 18). Nothing imported. Topic ids above are candidates, not coverage claims.
+- **Hard-prerequisite crosswalk.** Run against the pinned `curriculum/marble/topics.json` and `dependencies.json` at `96a7933` (1,590 topics, 3,221 edges). Result in §4: only S8 has hard prerequisites outside its strand. Each first-encounter slice redoes the crosswalk for its own topics.
+- **Strand families.** S4-I, S8-I, H2-I, C1-I, L2-I and L2-II for the five homes; E5-II and E4-II for the first show; the Act II drafts' own claims as listed in §3.
+- **Reconciliation with specs 49 and 120.** Act II's four chapters, page 2, the courier's letter and the film come from spec 49 §4 and spec 120 §§5 to 7 without change. The Story Loft and Dot staying for the show are spec 627 §3's. The dragons and the roost follow spec 610 §§4 and 7. The fossil encounter keeps the dragons labelled as fiction.
+
+## 8. Done when
+
+- The owner accepts or amends the five tests (§2) and Act II as the milestone (§3).
+- Independent review finds the Act II scoring and the crosswalk accurate against `main` and the drafts.
+- No runtime, save or deployment file changes in this PR.
