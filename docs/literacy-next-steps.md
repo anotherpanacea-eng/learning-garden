@@ -13,7 +13,7 @@ The omnibus proposals describe their original starting point. Their “nothing o
 | Proposal | Built slice and action | Remaining boundary |
 | --- | --- | --- |
 | Brief55 foundation | [Prop Box320](specs/320-word-room.md), `#words/props`: twelve CVC labels, manual three-position pointing/building, onset comparisons and three adult-supported miniatures. | Displayed models and tile matching do not establish decoding or dictated spelling. Only onset substitutions exist in this inventory. |
-| 263 Prefix Signs and dictionary | [325](specs/325-prefix-signs-and-dictionary.md): prefix constructions, dictionary pages, B1–B6 and E1–E4. [618](specs/618-stall-dictionary-fourth-letter-and-checking-plan.md) (proposed 2026-12-12, after the owner lifted the moratorium) adds E5 and the spoken E6 panel. | No general dictionary proficiency claim. |
+| 263 Prefix Signs and dictionary | [325](specs/325-prefix-signs-and-dictionary.md): prefix constructions, dictionary pages, B1–B6 and E1–E4. [669](specs/669-stall-dictionary-fourth-letter-and-checking-plan.md) (proposed 2026-12-12, after the owner lifted the moratorium) adds E5 and the spoken E6 panel. | No general dictionary proficiency claim. |
 | 263 Ending Signs | [338](specs/338-ending-signs.md): literal letter tools for -ly, -ous and -ation; C1–C7. | Printed forms and adult reading do not supply the missing sound contrasts. |
 | 263 Pattern Stall | [339](specs/339-pattern-stall.md): sign meanings, family clues, letter tiles, A1–A5. | Unexpected forms remain discoveries to discuss; this is not free spelling. |
 | 263 Word-List Crate | [340](specs/340-word-list-crate.md): printed cards, flexible grouping, letter marking, D1–D4. | Memory-strategy exploration does not demonstrate recall from memory. |
@@ -30,12 +30,12 @@ Checked implementation entry points: `dist/app.mjs` and the word-room, market-si
 
 | Unbuilt item | Purpose and priority | Gate before implementation |
 | --- | --- | --- |
-| 263 E5 and E6 | Specified in [618](specs/618-stall-dictionary-fourth-letter-and-checking-plan.md) on 2026-12-12; built on its branch, awaiting independent review and landing. | 618's review and Codex build review. |
+| 263 E5 and E6 | Specified in [669](specs/669-stall-dictionary-fourth-letter-and-checking-plan.md) on 2026-12-12; built on its branch, awaiting independent review and landing. | 669's review and Codex build review. |
 | 263 scene4: the bilingual trader | Add when the market chapter needs that scene; it is not missing core spelling mechanics. | Finite language/source review and a separately commissioned story adapter. |
 | 268 original page-bound scenes and chapter contributions | Later story adapters, when their chapters need them. | Actual page/readiness checks and separate contribution design. Standalone map/glossary work must not be counted as canonical-page work. |
 | Post Office transfer from335/336: delivered345 | Explicitly chosen frozen reference, optional original message, human-reader question and elected revision already ship in345/PR367. | Extra purposes/references, including357 page-copy carry, remain deferred. Do not rebuild the delivered bridge or treat it as independent spelling evidence. |
 
-The original finite items are in [263’s text](content/263-market-signs-text.md) and [268’s text](content/268-old-keepers-spellings-text.md). The unselected adapters remain proposals; this audit does not silently commission them. E5/E6 are commissioned separately by 618.
+The original finite items are in [263’s text](content/263-market-signs-text.md) and [268’s text](content/268-old-keepers-spellings-text.md). The unselected adapters remain proposals; this audit does not silently commission them. E5/E6 are commissioned separately by 669.
 
 ## The more important prerequisite gaps
 

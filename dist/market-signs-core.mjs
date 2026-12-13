@@ -63,7 +63,7 @@ function ownJobs(r){
  const counts=new Map();for(const s of a)if(object(s)&&id(s.id))counts.set(s.id,(counts.get(s.id)||0)+1);
  return a.filter(s=>validMarketJob(s)&&counts.get(s.id)===1);
 }
-// Spec618: catalog jobs written after 325's first collection. Only these are ever offered by the explicit
+// Spec669: catalog jobs written after 325's first collection. Only these are ever offered by the explicit
 // add; a notebook that lacks an original job keeps lacking it.
 const LATER_JOBS=['E5'];
 // The later jobs a readable retained collection lacks. An id already used by any retained job (readable or
@@ -109,7 +109,7 @@ export function openMarketBench(state,view,options){if(view==='choose'&&object(s
  if(view==='dictionary'){const book=marketBook(r.source.dictionary);if(!book)return failure('unavailable');if(!own(r,'dictionary')){r.dictionary=defaultBook(book);created=true;}if(!validBookDraft(book,r.dictionary))return failure('unavailable');}
  if(r.view===view&&!created)return {ok:true,changed:false};r.view=view;return {ok:true};
  },options);}
-// Spec618: the explicit add. Appends today's missing jobs, in catalog order, to the end of the retained
+// Spec669: the explicit add. Appends today's missing jobs, in catalog order, to the end of the retained
 // collection, all or nothing, through the same preflighted mutate path. Never called on load, render or Next.
 export function addMarketJobs(state,options){if(!object(state)||!own(state,'signs'))return {ok:true,changed:false};return mutate(state,r=>{
  if(!Array.isArray(r.source.jobs)||own(r,'records')&&!object(r.records))return failure('unavailable');

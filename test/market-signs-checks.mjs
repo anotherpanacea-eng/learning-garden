@@ -480,7 +480,7 @@ export function runMarketCrateChecks(){
  const trace=seed();c.openMarketCrateJob(trace,'D1',light);const chronological=[];for(let i=0;i<16;i++){c.setMarketWork(trace,{choice:['a','b','c'][i%3]},light);trace.signs.crates.records.D1.work.iteration=i;c.checkMarketJob(trace,light);chronological.push(copy(trace.signs.crates.records.D1.checks.at(-1)));}eq(trace.signs.crates.records.D1.checks,[chronological[0],...chronological.slice(-11)],'D history preserves first and eleven latest checks');
  console.log(`Word-List Crate: ${n} checks passed (76 placements:20 listed/56 discuss;19 unplaced;all letter positions;4 D jobs;16 arrangement checks;combined Notes ${bytes} bytes).`);return n;
 }
-// Spec618: E5 in the catalog, the explicit add for notebooks frozen before it, and the write-free E6 panel.
+// Spec669: E5 in the catalog, the explicit add for notebooks frozen before it, and the write-free E6 panel.
 export function tenJobSignsNotebook(){const s=signsSeed();c.openMarketBench(s,'prefix',{canExport:()=>true});s.signs.source.jobs=s.signs.source.jobs.filter(j=>j.id!=='E5');return s;}
 export function runStallDictionaryAddChecks(){
  let n=0;const ok=(v,m)=>{assert.ok(v,m);n++;},eq=(a,b,m)=>{assert.deepEqual(a,b,m);n++;};

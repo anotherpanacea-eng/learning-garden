@@ -1,4 +1,4 @@
-# 618 · Stall Dictionary: fourth-letter order (E5) and a spoken checking plan (E6)
+# 669 · Stall Dictionary: fourth-letter order (E5) and a spoken checking plan (E6)
 
 Proposed 2026-12-12 on main `6f6e0b54`, under admitted LG-10 / LG-G1. **Bounded commission.** One independent specification review (Claude Fable, a fresh context, 2026-12-12: accept with fixes, no blocker) is folded in below; the repo's cross-vendor rule still calls for a Codex review of the build. It selects the two items that [325](325-prefix-signs-and-dictionary.md) left out of 263's set E. Finite text: [263's text](../content/263-market-signs-text.md), set E, items E5 and E6, used unchanged except where this spec names an adaptation.
 
@@ -20,7 +20,7 @@ Commission exactly:
   - `different.general`: "The first three letters match. Look at the fourth." (263 code `stopped-too-soon`; codes are not stored, as for E2.)
   - Hint: "Look at the fourth letters: l, d, k."
   - Explanation: "d, k, l: word, work, world."
-  - Adaptations: title **Fourth letters**; the "I'm stuck" example is the existing dictionary-item line ("Try this one first: apple, bread, cake. ..."), as for E1 to E4; teach card 17 (ABC order), as for E2; no steps; the context label is "A true thing about language", as for B5 and E2. 263 marks E5 "Keeper's Desk"; levels are not displayed in 325's shelf and are not added here.
+  - Adaptations: title **Fourth letters**; the optional example compares stay, star and stag at their first differing letter, showing how to use the same method without supplying the target order; teach card 17 (ABC order), as for E2; no steps; the context label is "A true thing about language", as for B5 and E2. 263 marks E5 "Keeper's Desk"; levels are not displayed in 325's shelf and are not added here.
   - No dictionary page beside E5. All three words are on page 4 (`wall to world`), consecutively and in answer order, so showing the page would show the answer. As for E2, only the ABC strip and the word cards are beside the job.
 - **E6** as a folded panel titled **Tell a grown-up**, on the Stall Dictionary bench only. Inside it: 263's prompt ("Tell a grown-up how you would check a spelling you're not sure of."), then a visible **For grown-ups** heading, then 263's grown-up guide unchanged. It is not a job: it has no Check, Keep, choice, record, help flag, button, input or select, is never graded, and stores nothing. Opening or closing it is local view state, like 325's other folded panels.
 - New child-facing strings, exactly: the add button **Add a new job**; its note "This notebook started before this job was written. Adding it changes none of your work. New job:" followed by the job title(s) and a full stop; the status after the add, "Added to the shelf. Your earlier work is unchanged."
@@ -54,11 +54,15 @@ E5 records use the existing job record shape unchanged (`work:{order:[...]}`, ch
 
 ## 6. Sources, prerequisites and revisits
 
-Jane `a5c5a7384cbb6decff698eb0b386067444a33dde` and Marble `d0e68328407b5c60a45f1e40bc0ef3a4e601284e`, head commits read 2026-12-12. The files 325 studied were not re-read and the hard-prerequisite crosswalk was not recomputed against current `curriculum/marble/dependencies.json`; that refresh is a build-review step. As in 325, stable current items, stepwise examples and optional help are design references, not incorporated text or code. Nothing new is reused.
+On 2026-12-13 we refreshed [Jane’s lesson format](https://github.com/kentlangley/Jane/blob/c29aa5a6132b3e0857ce68d4eb0439f570350f77/LESSONS.md) and [Marble’s topics](https://github.com/withmarbleapp/os-taxonomy/blob/d0e68328407b5c60a45f1e40bc0ef3a4e601284e/data/topics.json). Jane’s optional hint and worked example informed the separate letter clue and a demonstration on a different trio. Marble’s spelling check involves locating a word and comparing its spelling. E5 isolates the ordering step. A person can observe an actual lookup following E6. No upstream text, code, grading, access gates or learner records are incorporated.
 
-Marble candidates, unchanged from 325: Dictionary spelling checks `mt_6W5zzDIGZH`; strand E1-IV (checking and revision). No coverage or attainment claim. Hard-prerequisite crosswalk: Knowing all letters `mt_frDIaXzWbx` → Dictionary, as in 325 (ABC strip supplied; all-letter knowledge not assessed). No new edges.
+Marble candidates, unchanged from 325: Dictionary spelling checks `mt_6W5zzDIGZH`; strand E1-IV (checking and revision). No coverage or attainment claim. Hard-prerequisite crosswalk: Knowing all letters `mt_frDIaXzWbx` → Dictionary, as in 325 (ABC strip supplied; all-letter knowledge not assessed). Rechecked against the pinned `curriculum/marble/dependencies.json`. The other incoming prerequisite, `mt_ZhUuT__i2H` (reference features), is soft.
 
 Spec 49 encounter: card 17 teaches; E2 (second letter) contrasts with E5 (fourth letter); E5 is supported practice on this bench (263 calls it a new application; on 325's bench it follows E2 directly); E6 is the new use, spoken to a person and followed by a real dictionary check off screen; return is the existing bench and 325's off-screen invitation.
+
+### Later use in Willowbank (proposal only)
+
+Dot needs two stall signs filed under the same three letters. Let the child slide the cards into order. If asked, Dot models the first difference on another pair without moving the child’s cards. Reuse the idea later to arrange labels for the Loft programme, then show that order after sleeping and reloading offline. Keep the conversation optional and local. No recording, notebook transfer, phonics claim or automatic chapter credit. A later world spec must define that encounter before implementation.
 
 ## 7. Acceptance and review
 
