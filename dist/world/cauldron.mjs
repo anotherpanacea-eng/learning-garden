@@ -1,5 +1,6 @@
 import {BUSINESSES, COLOURS, INGREDIENTS, SCHOOLS, SITES, valley} from './core.mjs';
 import {CauldronRound, availablePickups, ingredients, nextRequest, nextStep} from './cauldron-core.mjs';
+import {attachWelcome} from './welcome.mjs';
 import {attachFarmPanel} from './farm-panel.mjs';
 import {attachLibraryDoor} from './library-door.mjs';
 import {hasArt, heldFlask, paintActor, paintBarn, portrait, showPicture, signpost, stamp, townFront} from './paint.mjs';
@@ -1159,7 +1160,12 @@ export function attachCauldron(scene) {
   byId('mute-world').hidden = false;
   render();
   let day;
-  const farms = attachFarmPanel(round, () => {
+  const welcome = attachWelcome(scene, () => {
+    scene.stopWalking();
+    stopHearing();
+    stopNotes();
+  });
+  const farms = attachFarmPanel(round, welcome, () => {
     nest.reset();
     breakfast.offer(false);
     sky.reset();

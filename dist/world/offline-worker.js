@@ -1,7 +1,27 @@
 /* Generated for dist/world by scripts/build-world-offline.mjs. */
 const generation = {
-  "fingerprint": "9b378b0e3d1f75c02db58a4664d3ecf1d2f67ff307d878dbada7c706200e3018",
+  "fingerprint": "44199c3def0cdda3ca003b509c05cc55beb27d271ea3d982634e3ca58b5df5b0",
   "assets": [
+    [
+      "../act-two-content.mjs",
+      "7972c72a89d4251d29085bfdad922787123183a48a6392ec4582fc460e315287"
+    ],
+    [
+      "../assets/town-film-poster.jpg",
+      "26ecf5ade5090c0eb72cf84b9cc14c0407f2670566c24b75fefcbe1e9f3c428e"
+    ],
+    [
+      "../assets/town-film-take2.mp4",
+      "ddee2778aacc7e1e5fb07e55d6f79edfb76241338d1cdd7c33e2ea97bbd4b8ab"
+    ],
+    [
+      "../assets/town-film-take2.vtt",
+      "c4a3390d119a25538df5a01f11ff2ded1c80c32bd5e6d683ceab03b9f8845fe2"
+    ],
+    [
+      "../town-film.mjs",
+      "7deee4a7d81fe266135de8bb21e1a84991787b337fc1e5662b332cf027b57cf3"
+    ],
     [
       "archive-core.mjs",
       "e3d10acd4c104d94fcdf09b67219e184ab6b931d6ac81b36672ff78dceb3b983"
@@ -128,7 +148,15 @@ const generation = {
     ],
     [
       "cauldron.mjs",
-      "a2af08c0cdaf971223cc69c4df2961289491974c0e3074e8de4afff77b1c3e5f"
+      "e2bf14908b90cf2276f02129393be3237d1178f049e4268745aad45bcb84438e"
+    ],
+    [
+      "celebration.css",
+      "b522f9ee6dba61532a203ef2d079d295ec70ee509c1687654598e4453360b318"
+    ],
+    [
+      "celebration.mjs",
+      "0ee044545aab9d0cd3ba42374cf829da738361c17871d653bc854520949fd880"
     ],
     [
       "clockwork-core.mjs",
@@ -164,7 +192,7 @@ const generation = {
     ],
     [
       "content/first-page.json",
-      "fb86f118eb566d92ba05faf5d6594c69a254aba8b29f7f8be2d1310dc2d880d3"
+      "4b6f6199869386727feb4aaf8a7750c70eb25d78be5a5b7675b3501fca81dff3"
     ],
     [
       "content/garden-book.json",
@@ -232,7 +260,7 @@ const generation = {
     ],
     [
       "farm-panel.mjs",
-      "0a0193ef07618919e125c481d71cf3ca891f7a1da6b7dbd050060a0d0dde2a0e"
+      "5065c2f5d3f55b3da33b009b29727f2d20316b52955fd99c36d53a2195b46131"
     ],
     [
       "farm-store.mjs",
@@ -240,7 +268,7 @@ const generation = {
     ],
     [
       "first-page-core.mjs",
-      "df5c080dce24783d0bd68d5e483afd11b7c9728c38a35108e9ce36c36188e13e"
+      "1e4d982df71557beb08ba69a09f093c7d6883f88caa800be4fb5889edf79bd32"
     ],
     [
       "first-page.css",
@@ -248,7 +276,7 @@ const generation = {
     ],
     [
       "first-page.mjs",
-      "6dda1c2bcf9749533f7a73a40ce9749f27204113b8460dd00e78c115f27565e4"
+      "c92f76ddf2aa7375ed6b184cb6b6c15300f0d6730b81bfc7b86b9730d620c87c"
     ],
     [
       "garden-book.mjs",
@@ -308,7 +336,7 @@ const generation = {
     ],
     [
       "index.html",
-      "bf9172f9f40e9fde18fd568da742e39c08ab7d0b8eb5733c025a566ed4ca2559"
+      "46a7a5db336d3d09099e1e700e8d796a06e1f4eee11cebf4151b1bf9c57b5369"
     ],
     [
       "invitation.css",
@@ -341,6 +369,22 @@ const generation = {
     [
       "little-dragon.mjs",
       "1cf72055e40ec4385120d4186daf609790e8bfe4e0ac35b3c862eb7dff0b7541"
+    ],
+    [
+      "loft-core.mjs",
+      "de88033055d3094e834c982f3478d585d17ea0171b9c7d4573550082b089f930"
+    ],
+    [
+      "loft-stage.mjs",
+      "98b4b440b5c312dc48d227f3564b2b505404273db17813736726ed24603e3d69"
+    ],
+    [
+      "loft.css",
+      "32f3626af7a58c82bd3ba85d4973a3f8562741e91c3f20c626319f9064fcad06"
+    ],
+    [
+      "loft.mjs",
+      "a0094cf746f49331f99e81ddb1b5f8c117cf630bd331274cc092926dcd9b45de"
     ],
     [
       "maps/farm-tiles.png",
@@ -572,7 +616,7 @@ const generation = {
     ],
     [
       "valley.mjs",
-      "59f6d19d8715e13e52fdb06a89bb258bbfad4730b62c694a1aa43a1a18800110"
+      "5e2e362c495571eaf4dc0a87a0dbbf509ed94d88c0a2cfe28935999eb8dad0fd"
     ],
     [
       "vendor/phaser.esm.min.js",
@@ -645,6 +689,14 @@ const generation = {
     [
       "walk.mjs",
       "d8328a163d3c1edbba4ecd90d99243504b1f71c2814aedefd6619fb9ae52d910"
+    ],
+    [
+      "welcome.css",
+      "eab05b11b0a04881b52a7689e8d3ea4eef13e030551798dacc7f1a3585ccf32b"
+    ],
+    [
+      "welcome.mjs",
+      "bac5693b83955fcb14503c38332c1c6062d13f7138fd703859bbbe3706720e93"
     ],
     [
       "whale.css",

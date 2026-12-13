@@ -34,12 +34,7 @@ route_help = '''async target => {
 }'''
 
 
-def explore(page):
-    # A first visit opens straight into the world; the picker appears only with saved farms.
-    page.wait_for_function('() => document.body.dataset.visit')
-    if page.evaluate('() => document.body.dataset.visit') == 'picking':
-        page.get_by_role('button', name='Just explore', exact=True).tap()
-    page.wait_for_function("() => document.body.dataset.visit === 'playing'")
+explore = farm['explore']
 
 
 def move_close(page, x, y, label=None):

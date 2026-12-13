@@ -1,4 +1,5 @@
 import {readContent, valley} from './core.mjs';
+import {canCelebrate, offers} from './loft-core.mjs';
 import {openAt, readings} from './first-page-core.mjs';
 import {showPicture} from './paint.mjs';
 import {paintMap} from './keepers-map.mjs';
@@ -68,7 +69,27 @@ export function attachFirstPage(scene, round, farms, refresh, audio, serve, town
   const size = new ResizeObserver(() => requestAnimationFrame(bookmark));
   for (const part of [book, voiceStatus, el('leaf'), el('picture')]) size.observe(part);
 
+  function updateOffers() {
+    const status = byId('page-offers');
+    if (!status) return;
+    const given = offers(round.story);
+    const done = round.story?.celebrated;
+    const celebrate = byId('page-celebrate');
+    celebrate.hidden = !canCelebrate(round.story);
+    celebrate.textContent = done ? 'Replay celebration' : 'Celebrate';
+    byId('page-ledger').hidden = byId('page-letter').hidden = !done;
+    for (const key of ['market', 'garden', 'birthday', 'show']) {
+      const b = byId('page-' + key);
+      b.dataset.offered = String(given.includes(key));
+      b.setAttribute('aria-description', given.includes(key) ? 'Idea offered' : 'Open invitation');
+    }
+    status.textContent = done ? 'The lanterns are still lit. Come back and play any time.' :
+      celebrate.hidden ? 'Offer ideas from three places to celebrate. So far you’ve offered ' + given.length + '.' :
+      'The gathering is ready! You can keep playing, too.';
+    bookmark();
+  }
   function reminder() {
+    updateOffers();
     const at = openAt(round.story);
     const cover = at === 'map' ? 'map' : round.story?.parcel ? 'drying' : 'parcel';
     const tables = at === 'supper' || at === 'feast' ? round.story.tables : 0;
@@ -149,7 +170,6 @@ export function attachFirstPage(scene, round, farms, refresh, audio, serve, town
       if (words.open && words.isConnected) words.scrollIntoView({block: 'nearest'});
     });
     el('words').replaceChildren(words);
-    if (pack.map.continuation) el('words').append(paragraph(pack.map.continuation));
     el('notes').append(paragraph(pack.map.limit));
   }
   function updateVoice() {
@@ -236,9 +256,23 @@ export function attachFirstPage(scene, round, farms, refresh, audio, serve, town
         break;
       case 'map':
         mapControls();
+        actions.append(Object.assign(document.createElement('h3'), {textContent: 'A Town of Our Own'}));
+        const status = paragraph('');
+        status.id = 'page-offers';
+        status.setAttribute('role', 'status');
+        actions.append(status);
         button(actions, 'Weekly market', town.market.open).id = 'page-market';
         button(actions, 'Garden book', town.garden.open).id = 'page-garden';
         button(actions, 'Ember’s birthday', town.birthday.open).id = 'page-birthday';
+        button(actions, 'First show', town.loft.open).id = 'page-show';
+        button(actions, 'Celebrate', event => {
+          if (!canCelebrate(round.story)) return;
+          if (!round.story.celebrated) keep({celebrated: true});
+          town.ending.open(event);
+        }).id = 'page-celebrate';
+        button(actions, 'Page 2', event => town.ending.open(event, 'ledger')).id = 'page-ledger';
+        button(actions, 'Nuria’s letter', event => town.ending.open(event, 'letter')).id = 'page-letter';
+        updateOffers();
         putAwayOrKeep();
         break;
     }

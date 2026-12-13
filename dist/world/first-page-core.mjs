@@ -9,6 +9,8 @@ export function readStory(value) {
   if (value.parcel === true) story.parcel = true;
   if (Number.isInteger(value.tables) && value.tables > 0 && value.tables <= 6) story.tables = value.tables;
   if (value.page === true) story.page = true;
+  if (value.show === true) story.show = true;
+  if (value.celebrated === true) story.celebrated = true;
   if (value.birthday === true) story.birthday = true;
   if (value.market === true) story.market = true;
   if (gardenPlans.includes(value.garden)) story.garden = value.garden;
@@ -22,7 +24,7 @@ export function readStory(value) {
 
 // Return to a kept page directly. No time, repair, or question check.
 export function openAt(story) {
-  if (story?.page) return 'map';
+  if (story?.page || story?.celebrated) return 'map';
   if (story?.tables === 6) return 'feast';
   if (story?.tables) return 'supper';
   return story?.parcel ? 'drying' : 'storm';

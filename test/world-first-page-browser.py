@@ -252,21 +252,21 @@ def parcel_first(page):
     assert row(page)['progress']['story'] == {'parcel': True, 'tables': 6, 'page': True}
 
 
-def check_pause(page):
-    expect(page.locator('#keeper-title')).to_have_accessible_description(re.compile('Page 1.*To be continued'))
+def check_invitations(page):
+    expect(page.locator('#keeper-title')).to_have_accessible_description(re.compile('Page 1'))
     expect(page.locator('#keeper-chapter')).to_be_in_viewport(ratio=1)
-    expect(page.locator('#keeper-words')).to_contain_text('keep exploring Willowbank')
-    for activity in ('market', 'garden', 'birthday'):
+    expect(page.locator('#keeper')).not_to_contain_text('To be continued')
+    for activity in ('market', 'garden', 'birthday', 'show'):
         expect(page.locator('#page-' + activity)).to_be_visible()
 
 
 def read_map(page):
-    check_pause(page)
+    check_invitations(page)
     story_action(page, 'Ask around')
     expect(page.locator('#keeper-chapter')).not_to_contain_text('To be continued')
     expect(page.locator('#keeper-words')).to_be_hidden()
     story_action(page, 'Back to the book')
-    check_pause(page)
+    check_invitations(page)
     expect(page.locator('#keeper-title')).to_contain_text('old map')
     expect(page.locator('#keeper-copy')).to_contain_text('Sponge')
     for name, code, excerpt in (
@@ -280,7 +280,7 @@ def read_map(page):
     before = records(page)
     original = page.viewport_size
     page.set_viewport_size({'width': 320, 'height': 568})
-    check_pause(page)
+    check_invitations(page)
     page.set_viewport_size({'width': 568, 'height': 320})
     page.locator('#keeper-river').tap()
     expect(page.locator('#keeper-caption')).to_be_in_viewport(ratio=1)
@@ -334,7 +334,7 @@ def sleep_and_copy(page, other, library):
     farm['reload_farm'](page, 'Sunflower')
     open_story(page)
     expect(page.locator('#keeper-title')).to_contain_text('old map')
-    check_pause(page)
+    check_invitations(page)
     page.locator('#keeper-river').tap()
     page.locator('#keeper-orchard').tap()
     assert records(page) == before

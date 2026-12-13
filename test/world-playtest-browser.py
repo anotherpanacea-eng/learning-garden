@@ -116,7 +116,7 @@ def controls(tape, origin):
     page = tape.page
     started = time.time()
     farm['begin'](page, origin)
-    # A fresh visit goes straight to play. No picker action belongs in the timed opening.
+    # The timed opening includes Start on the first-visit illustration.
     body = page.locator('body')
     expect(body).to_have_attribute('data-visit', 'playing')
     expect(page.get_by_role('dialog')).to_have_count(0)

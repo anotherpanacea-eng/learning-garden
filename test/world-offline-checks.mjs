@@ -12,5 +12,8 @@ const changed = files.map(([path, data]) => [path, path === 'maps/farm-tiles.png
 assert.notEqual(renderWorker(template, changed), original, 'changing only the tileset must change worker bytes');
 assert.notEqual(renderWorker(`${template}\n// new worker behavior`, files), original);
 assert.equal(new Set(runtimePaths).size, runtimePaths.length);
-assert.ok(runtimePaths.every(path => new URL(path, base).href.startsWith(base.href)));
+assert.deepEqual(runtimePaths.filter(path => !new URL(path, base).href.startsWith(base.href)).sort(), [
+  '../act-two-content.mjs', '../assets/town-film-poster.jpg', '../assets/town-film-take2.mp4',
+  '../assets/town-film-take2.vtt', '../town-film.mjs',
+]);
 console.log('Offline generation: current worker bytes, stable ordering, manifest scope and changed asset detection passed.');

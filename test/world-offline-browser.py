@@ -19,12 +19,7 @@ MAP = 'maps/farm.json'
 TILES = 'maps/farm-tiles.png'
 
 
-def explore(page):
-    # A first visit opens straight into the world; the picker appears only with saved farms.
-    page.wait_for_function('() => document.body.dataset.visit')
-    if page.evaluate('() => document.body.dataset.visit') == 'picking':
-        page.get_by_role('button', name='Just explore', exact=True).tap()
-    page.wait_for_function("() => document.body.dataset.visit === 'playing'")
+explore = farm['explore']
 
 
 def synthetic_tree(name, marker, spawn):
