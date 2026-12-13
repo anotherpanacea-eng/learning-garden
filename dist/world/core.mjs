@@ -1,7 +1,7 @@
 // Load one portable data source for the installed world and the Node replay.
 // Static JSON import attributes would exclude older Safari versions at parse time.
 const source = new URL('./content/valley.json', import.meta.url);
-async function readContent(url) {
+export async function readContent(url) {
   if (url.protocol === 'file:' && typeof window === 'undefined') {
     const {readFile} = await import('node:fs/promises');
     return JSON.parse(await readFile(url, 'utf8'));

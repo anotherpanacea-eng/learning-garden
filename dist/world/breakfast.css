@@ -1,0 +1,78 @@
+/* A separate, silent aside above the spoken direction. */
+#guide #duck-trail { color: #7b351a; font: bold 1.1em/1.18 Georgia, serif; }
+@media (max-height: 400px), (max-width: 360px) {
+  #guide #duck-trail { font-size: .95rem; }
+}
+#shop-games { display: contents; }
+#shop-games:has(#breakfast-open:not([hidden])) {
+  clear: both; padding-top: 10px; display: grid; grid-template-columns: 3fr 4fr; gap: 10px;
+}
+#breakfast-open {
+  display: flex; align-items: center; justify-content: center; gap: 6px;
+  padding: 5px 8px;
+  background: linear-gradient(110deg,#ffdf80,#fff2bd);
+  box-shadow: inset 0 0 0 3px #e09033, inset 0 0 0 4px #ffe9a4, 0 3px #75452c;
+  color: #4f2919; border-radius: 18px;
+}
+#breakfast-open canvas { width: min(42%,115px); height: auto; }
+#breakfast-open:not([hidden]) + #clockwork-open {
+  margin: 0; gap: 7px;
+}
+#breakfast-open:not([hidden]) + #clockwork-open strong { font-size: 1.15em; }
+#breakfast-open:not([hidden]) + #clockwork-open, #breakfast-open { min-height: 76px; }
+#barn-request:has(#breakfast-open:not([hidden])) > .dialog-actions { min-height: 44px; }
+#breakfast {
+  width: min(56rem,100vw - 12px, 200svh - 300px);
+  max-height: calc(100svh - 12px);
+  padding: 14px; background: #fff4d8;
+}
+#breakfast .dialog-heading { margin-bottom: 10px; gap: 8px; }
+/* A press can cross the speaker and a painted sound wave inside one button. */
+#breakfast-sound svg { pointer-events: none; }
+#breakfast-title { margin-right: auto; }
+#breakfast-stage {
+  position: relative; overflow: hidden; border-radius: 12px; isolation: isolate;
+  background: url(art/breakfast.webp) center / cover no-repeat,
+    linear-gradient(#abdbe8,#fff3b5 52%,#ffc46a 52%,#db8740);
+}
+#breakfast-stage canvas { display: block; width: 100%; height: auto; pointer-events: none; }
+#breakfast-stage [role=group] { display: flex; position: absolute; inset: 40% 0 0; }
+#breakfast-stage button {
+  flex: 1; min-width: 44px; padding: 0; background: transparent;
+  border: 0; box-shadow: none; touch-action: manipulation;
+}
+#breakfast-stage button:focus-visible { outline: 4px solid #432065; outline-offset: -5px; box-shadow: inset 0 0 0 7px #fff4ac; }
+#breakfast-stage button[aria-disabled] { cursor: default; }
+#breakfast-footer { display: flex; min-height: 44px; align-items: center; gap: 8px; margin-top: 10px; }
+#breakfast-words { flex: 1; text-align: center; margin: 0; font: bold 1.3rem/1.2 Georgia, serif; text-wrap: balance; }
+#breakfast-again { color: #fff8d0; background: #135658; border-color: #113c43; font-weight: 600; }
+@media (max-width: 540px), (max-height: 510px) {
+  #breakfast { padding: 9px; }
+  #breakfast-title { font-size: 1.2rem; }
+  #breakfast-words { font-size: 1.05rem; }
+  #breakfast-again { padding-inline: 9px; }
+  #breakfast .dialog-heading { margin-bottom: 6px; }
+  #breakfast-footer { margin-top: 6px; }
+  #breakfast-open:not([hidden]) + #clockwork-open, #breakfast-open {
+    padding: 4px 7px; min-height: 58px; font-size: .92rem; gap: 3px;
+  }
+  #breakfast-open canvas { width: min(38%,74px); }
+  #breakfast-open:not([hidden]) + #clockwork-open canvas { width: min(31%,72px); }
+  #breakfast-open:not([hidden]) + #clockwork-open strong { font-size: 1rem; }
+}
+@media (max-width: 430px) and (min-height: 520px) {
+  #shop-games:has(#breakfast-open:not([hidden])) { grid-template-columns: 1fr; }
+  #breakfast-open:not([hidden]) + #clockwork-open, #breakfast-open {
+    font-size: 1rem; gap: 10px;
+  }
+}
+@media (max-height: 430px) {
+  #barn-request:has(#breakfast-open:not([hidden])) {
+    padding: 9px 12px 12px; max-height: calc(100svh - 12px);
+  }
+  #barn-request:has(#breakfast-open:not([hidden])) h1 { font-size: clamp(1.1rem, 3.9vw, 1.5rem); }
+  #barn-request:has(#breakfast-open:not([hidden])) #neighbour { margin: 0 10px 3px 0; }
+  #barn-request:has(#breakfast-open:not([hidden])) #neighbour .stamp { height: 78px; }
+  #barn-request:has(#breakfast-open:not([hidden])) #barn-pictures { min-height: 50px; margin-bottom: 5px; padding: 5px; gap: 11px; }
+  #shop-games:has(#breakfast-open:not([hidden])) { padding-top: 5px; gap: 6px; }
+}

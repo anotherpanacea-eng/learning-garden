@@ -1,0 +1,22 @@
+{
+  "rounds": [
+    {"start": 0, "bear": 3},
+    {"start": 5, "bear": 1},
+    {"start": 1, "bear": 2},
+    {"start": 4, "bear": 2},
+    {"start": 0, "bear": 5}
+  ],
+  "sample": {"start": 0, "bear": 2},
+  "deliveries": {
+    "toys": {"item": "duck", "finish": "A duck parade!"},
+    "bakery": {"item": "cake", "finish": "A cake with a wobble!"},
+    "flowers": {"item": "bouquet", "finish": "A bouquet blooms into a parasol!"},
+    "books": {"item": "book", "finish": "A paper dragon unfolds!"},
+    "sweets": {"item": "lolly", "finish": "A lolly takes a spin!"}
+  },
+  "mishaps": {
+    "sleep": "Bobbin snoozes. Try turning the key!",
+    "short": "Hic! Bear is still waiting.",
+    "past": "Whoosh! Past Bear and facing back."
+  }
+}

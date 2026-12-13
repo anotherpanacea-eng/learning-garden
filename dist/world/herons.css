@@ -1,0 +1,126 @@
+#herons {
+  width: min(55rem, 100vw - 12px, max(290px, 150svh - 390px));
+  max-height: calc(100svh - 12px);
+  padding: 9px 12px 12px;
+  background: linear-gradient(135deg, #ffefbd, #fff7df 47%, #f8dc9f);
+  color: #1d4946;
+}
+#herons::backdrop { background: #0a302dc4; }
+#herons .dialog-heading { gap: 7px; margin-bottom: 8px; }
+#heron-title { flex: 1; font-size: clamp(1.2rem, 4vw, 1.86rem); }
+#heron-close { font-size: 1.65rem; border-radius: 50%; }
+#heron-pool {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  border-radius: 12px;
+  background: url('./art/heron-pool.webp') center / cover, linear-gradient(#ffd6b6, #ffefb7 18%, #a2daca 50%, #4f978b);
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+  user-select: none;
+}
+#heron-pool canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  pointer-events: none;
+}
+#heron-pool button {
+  position: absolute;
+  inset: 0 auto auto 0;
+  width: 28%;
+  height: 50%;
+  min-width: 44px;
+  padding: 0;
+  background: none;
+  border: none;
+  box-shadow: none;
+  touch-action: none;
+}
+#heron-birds button:first-child { left: 36%; }
+#heron-birds button:nth-child(2) { left: 8%; }
+#heron-birds button:last-child { left: 64%; }
+#heron-pool #heron-water { inset: 50% auto auto 0; width: 100%; }
+#heron-pool button:focus-visible {
+  outline: 3px solid #37306d;
+  outline-offset: -4px;
+  box-shadow: inset 0 0 0 6px #fff9ca;
+}
+#heron-play { text-align: center; }
+#heron-reply {
+  display: grid;
+  place-items: center;
+  margin: 4px auto;
+  min-height: 2.5em;
+  font-weight: 600;
+  line-height: 1.25;
+  text-wrap: balance;
+}
+#heron-moves, #heron-tools {
+  display: flex;
+  gap: 6px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+#heron-tools { margin-top: 7px; }
+#heron-play button {
+  font-size: 1rem;
+  padding: 3px 12px;
+  font-weight: 650;
+  line-height: 1.1;
+}
+#heron-moves button {
+  flex: 1;
+  max-width: 150px;
+  background: #255e59;
+  color: #fffbe5;
+  border-color: #133b3a;
+  box-shadow: inset 0 2px #44827c, 0 2px #163c38;
+}
+#heron-moves button[aria-pressed=true] {
+  background: #ffd575;
+  border-color: #8e4f19;
+  color: #56331c;
+  box-shadow: inset 0 2px #ffecba, 0 2px #8e4f19;
+}
+#heron-moves #heron-splash { background: #215479; border-color: #193953; box-shadow: inset 0 2px #507b95, 0 2px #193953; }
+#heron-tools button { background: #fff1cf; }
+#heron-tools #heron-page { background: #ffdb86; }
+#herons #heron-play button:active { box-shadow: inset 0 2px 6px #42250f88; }
+#heron-memory {
+  font: bold 1.05rem/1.2 Georgia, serif;
+  color: #72402a;
+  text-align: center;
+  margin: 11px 0 0;
+}
+@media (max-width: 430px), (max-height: 600px) {
+  #herons { padding: 6px 8px 9px; }
+  #herons .dialog-heading { gap: 4px; margin-bottom: 5px; }
+  #heron-reply { font-size: .92rem; min-height: 3.75em; }
+  #heron-moves, #heron-tools { gap: 4px; }
+  #heron-play button { padding-inline: 3px; font-size: .88rem; }
+  #heron-tools button { flex: 1; }
+  #heron-memory { margin-top: 7px; font-size: .94rem; }
+}
+@media (max-width: 355px) {
+  #heron-title { font-size: 1.06rem; }
+  #heron-play button { font-size: .81rem; }
+}
+@media (min-width: 420px) and (max-height: 620px) {
+  #herons[open] {
+    display: grid;
+    width: min(100vw - 12px, 60rem);
+    grid-template-columns: minmax(0, 1fr) clamp(177px, 34vw, 259px);
+    gap: 5px 9px;
+    align-items: center;
+  }
+  #herons .dialog-heading, #heron-memory { grid-column: 1 / -1; margin: 0; }
+  #heron-title { font-size: 1.27rem; }
+  #heron-pool { width: min(100%, 150svh - 171px); justify-self: center; }
+  #heron-reply { min-height: 3.75em; margin: 0 0 5px; }
+  #heron-moves { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  #heron-tools { flex-wrap: nowrap; }
+  #heron-tools button { flex: 1; padding-inline: 1px; }
+}

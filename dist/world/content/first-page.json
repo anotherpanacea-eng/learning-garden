@@ -3,6 +3,18 @@
     "title": "The night the dragons ran",
     "caption": "Pip remembers the morning after the storm.",
     "alt": "Floodwater covers an island. A family of dragons heads for the lights of Willowbank.",
+    "song": {
+      "tap": "Tap a dragon",
+      "again": "Tap Ember",
+      "ember": "Ember · Hear a little tune",
+      "againLabel": "Ember · Sing my tune back",
+      "low": "Lilac dragon · Low note",
+      "middle": "Honey dragon · Middle note",
+      "high": "Blue dragon · High note",
+      "tune": "My tune ·",
+      "reply": "Ember sings ·",
+      "pitch": {"low": "low", "middle": "middle", "high": "high"}
+    },
     "lines": [
       "You’d come from the city to a little farm above Willowbank. That night floodwater covered the dragons’ last dry roost on the island.",
       "They ran through town in a fright. “The dragons knocked our barn down!” cried a neighbour.",

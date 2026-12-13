@@ -23,6 +23,16 @@ export function serve(plates, bites) {
   return plates.every(n => n === bites) ? 'served' : 'uneven';
 }
 
+// Prefer swapping the number of plates and the size of each share.
+// For two pairs, try four friends with one apiece.
+export function anotherTable({guests, bites}) {
+  for (const count of [bites, 4, 3, 2, 1]) {
+    if (count === guests) continue;
+    const other = readSupper({guests: count, bites: guests * bites / count});
+    if (other) return other;
+  }
+}
+
 // Keep a table, independent of today's orders.
 export function readSupper(value) {
   if (!value || typeof value !== 'object' || Array.isArray(value)) return;

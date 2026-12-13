@@ -178,11 +178,34 @@ def cafe_return(page, origin):
     print('Café: keyboard travel, real activity and explicit return with independent farms.')
 
 
+def map_targets(page):
+    # Inspect without focusing or tapping anything that could scroll the panel.
+    targets = page.locator('#valley-stops button').evaluate_all('''buttons => {
+      const panel = document.querySelector('#valley').getBoundingClientRect();
+      return buttons.map(button => {
+        const r = button.getBoundingClientRect();
+        const hit = document.elementFromPoint(r.x + r.width/2, r.y + r.height/2);
+        return {name: button.getAttribute('aria-label'), x: r.x, y: r.y, width: r.width, height: r.height,
+          inside: r.x >= Math.max(0, panel.x) && r.y >= Math.max(0, panel.y)
+            && r.right <= Math.min(innerWidth, panel.right) && r.bottom <= Math.min(innerHeight, panel.bottom),
+          clickable: button.contains(hit)};
+      });
+    }''')
+    assert len(targets) == 10, targets
+    assert all(t['inside'] and t['clickable'] and t['width'] >= 44 and t['height'] >= 44 for t in targets), targets
+    return targets
+
+
 def temporary_visit(page):
     # A day-only change must trigger the backup offer even without a pickup or a repair.
     farm['panel'](page)
     tap(page, 'Choose a farm')
     farm['explore'](page)
+    page.set_viewport_size({'width': 844, 'height': 390})
+    tap(page, 'Open valley map')
+    expect(page.get_by_role('button', name='Travel to Farm', exact=True)).to_be_focused()
+    morning_targets = map_targets(page)
+    tap(page, 'Back to the path')
     page.set_viewport_size({'width': 390, 'height': 650})
     tap(page, 'Open valley map')
     expect(page.locator('#day-placements')).to_be_empty()
@@ -195,8 +218,27 @@ def temporary_visit(page):
     assert not data['places'] and not data['picked']
     tap(page, 'Stay')
     tap(page, 'Open valley map')
-    expect(page.get_by_role('button', name='Light the lantern')).to_be_visible()
-    print('Phone portrait: a temporary craft survives the activity door and can be backed up.')
+    tap(page, 'Light the lantern')
+    tap(page, 'Back to the path')
+    # Between landmarks there is no current stop, even with a delivery in hand.
+    near = page.locator('#nearby-place')
+    expect(near).to_be_visible()
+    page.keyboard.down('ArrowDown')
+    expect(near).to_be_hidden()
+    page.keyboard.up('ArrowDown')
+    page.set_viewport_size({'width': 844, 'height': 390})
+    tap(page, 'Open valley map')
+    expect(page.locator('#valley-stops [aria-current=true]')).to_have_count(0)
+    expect(page.get_by_role('button', name='Travel to Willowbank', exact=True)).to_be_focused()
+    street_targets = map_targets(page)
+    for first, later in zip(morning_targets, street_targets):
+        assert first['name'] == later['name']
+        assert all(abs(first[k] - later[k]) <= 1 for k in ('x', 'y', 'width', 'height')), (first, later)
+    page.set_viewport_size({'width': 390, 'height': 650})
+    tap(page, 'Go to Willowbank')
+    tap(page, 'Hang the lantern')
+    expect(page.locator('#day-text')).to_contain_text('leaf')
+    print('Phone portrait: a temporary craft survives the activity door, backup and a detour on foot.')
 
 
 def main():

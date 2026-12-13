@@ -1,5 +1,5 @@
-import {valley} from './core.mjs';
-import {scoop, move, serve} from './supper-core.mjs';
+import {readContent, valley} from './core.mjs';
+import {scoop, move, serve, anotherTable} from './supper-core.mjs';
 import {colours, pitches, repeatPart, firstTangle} from './ribbon-core.mjs';
 
 const byId = id => document.getElementById(id);
@@ -12,12 +12,23 @@ const group = line => line.join(' + ') + ' = ' + line.reduce((sum, n) => sum + n
 const onePuff = n => n + (n === 1 ? ' puff' : ' puffs');
 const dishes = n => n + (n === 1 ? ' plate' : ' plates');
 
+function loadCounter(kitchen) {
+  const path = kitchen ? './content/supper.json' : './content/ribbons.json';
+  return Promise.all([readContent(new URL(path, import.meta.url)),
+    kitchen ? import('./supper-scene.mjs') : import('./ribbon-scene.mjs')]);
+}
+
 export function attachCounter(round, farms, refresh, audio) {
+  // Bring supper along for this visit, independently of the book and gate.
+  const firstLoad = loadCounter(true).catch(() => null);
+  let supper;
   const dialog = byId('counter'), view = byId('counter-play'), title = byId('counter-title');
+  const faces = byId('counter-faces');
   const tray = byId('counter-tools'), targets = byId('counter-spots'), sample = byId('order-sample');
   const picture = byId('counter-picture'), reply = byId('counter-reply'), hear = byId('counter-hear');
   const help = byId('counter-help'), next = byId('counter-next'), go = byId('counter-go');
   const tune = byId('counter-tune'), memory = byId('counter-memory');
+  const compare = byId('counter-compare');
   let visit = 0, stage, pack, kitchen, index, draft, tool, composing, example, timer;
   const model = byId('play-part');
   let sourcePlate, phrase, afterSupper, tableServed = false;
@@ -38,7 +49,7 @@ export function attachCounter(round, farms, refresh, audio) {
   go.before(together);
   const words = (text, values) => text.replace(/\{(\w+)\}/g, (_, key) => values[key]);
   function showGathering() {
-    gathering.hidden = !welcome();
+    gathering.hidden = !welcome() || Boolean(example);
     together.hidden = !welcome() || Boolean(example) || tableServed;
     if (!welcome()) return;
     together.textContent = pack.welcome.together;
@@ -59,7 +70,7 @@ export function attachCounter(round, farms, refresh, audio) {
   const last = () => kitchen ? round.supper : round.ribbons;
   const order = () => kitchen ? (welcome() ? pack.sitting : pack.orders)[index] : pack.cases[index];
   const teaching = () => example === 'help';
-  const replay = () => example === 'saved';
+  const replay = () => example === 'saved' || example === 'what-if';
   function updateVoice() {
     hear.hidden = !audio.localVoice();
   }
@@ -74,9 +85,21 @@ export function attachCounter(round, farms, refresh, audio) {
     audio.stopHearing();
     for (const button of targets.children) button.classList.remove('playing');
   }
-  function text(words = '', state = '') {
+  function text(words = '', state = '', plates) {
     reply.dataset.result = state;
     reply.textContent = words;
+    if (plates) {
+      // Only after a successful bell, or looking back at a complete table.
+      if (state === 'served' || replay()) {
+        const product = document.createElement('span');
+        product.className = 'equal-groups';
+        product.textContent = plates.length + ' × ' + plates[0] + ' =';
+        reply.append(words ? ' ' : '', product);
+      }
+      const sum = document.createElement('span');
+      sum.textContent = plates.length === 1 ? String(plates[0]) : group(plates);
+      reply.append(' ', sum);
+    }
   }
   function remember(value) {
     if (kitchen) {
@@ -104,9 +127,31 @@ export function attachCounter(round, farms, refresh, audio) {
     example = null;
     tableServed = welcome() && (round.story?.tables ?? 0) >= 6;
     const current = order();
+    if (kitchen) {
+      const guests = stage.seat(current.guests, welcome() ? index : -1);
+      faces.replaceChildren(...guests.map((name, i) => {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.setAttribute('aria-label', 'Cream moustache for ' + name);
+        button.setAttribute('aria-pressed', String(stage.hasCream(i)));
+        return button;
+      }));
+    }
     draft = kitchen ? Array(current.guests).fill(tableServed ? current.bites : 0) : composing ? Array(6).fill(null) : [...current.row];
     tool = kitchen ? '1' : 'red';
   }
+  faces.addEventListener('click', e => {
+    if (!stage || !kitchen || example) return;
+    const i = Array.from(faces.children).indexOf(e.target);
+    if (i < 0) return;
+    quiet();
+    stage.tickle(i);
+    const wearing = stage.hasCream(i);
+    e.target.setAttribute('aria-pressed', String(wearing));
+    if (i === 0 && reply.textContent === pack.seconds) text('Tap a plate.');
+    audio.playSound(wearing ? 250 : 720, wearing ? 900 : 320, .22);
+  });
+
   function drawTools() {
     tray.hidden = Boolean(example);
     tray.replaceChildren();
@@ -183,20 +228,38 @@ export function attachCounter(round, farms, refresh, audio) {
     hear.setAttribute('aria-label', kitchen ? 'Hear the order' : 'Hear the pattern');
     sample.replaceChildren();
     model.hidden = kitchen;
+    faces.hidden = !kitchen || Boolean(example);
+    dialog.classList.toggle('practice', kitchen && teaching());
     sample.hidden = !kitchen;
+    const other = kitchen && replay() && anotherTable(last());
+    const imagined = example === 'what-if';
+    compare.hidden = !other;
+    if (other) compare.textContent = imagined ? 'My ' + dishes(last().guests) : 'Try ' + dishes(other.guests);
     if (kitchen) {
-      const {bites, guests} = teaching() ? {guests: 2, bites: 1} : replay() ? last() : order();
+      const table = imagined ? other : replay() ? last() : order();
+      const {bites, guests} = teaching() ? {guests: 2, bites: 1} : table;
       const plates = teaching() ? [2, 0] : replay() ? Array(guests).fill(bites) : draft;
-      title.textContent = bites === 1 ? '1 puff each' : bites + ' ' + pack.ask;
+      const tag = teaching() ? pack.practice : imagined ? pack.imagine : replay() ? pack.last : '';
+      title.textContent = tag;
+      if (tag) {
+        const dot = document.createElement('span');
+        dot.textContent = ' · ';
+        title.append(dot);
+      }
+      title.append(onePuff(bites) + ' each');
       sample.innerHTML = puff.repeat(bites);
       sample.setAttribute('aria-label', dishes(guests) + ', ' + onePuff(bites) + ' each');
-      targets.setAttribute('aria-label', 'Place puffs on ' + dishes(guests));
+      targets.setAttribute('aria-label', (replay() ? tag + ', ' : 'Place puffs on ') + dishes(guests));
       if (example) go.textContent = teaching() ? 'Move one' : 'Done';
       else go.innerHTML = bell + 'Ring';
-      stage.show({plates, bites, focus: null, result: welcome() && tableServed && !example ? 'served' : null});
+      const served = welcome() && tableServed && !example;
+      stage.show({plates, bites, focus: null, result: served ? 'served' : null, example});
       showRow(plates);
-      const display = plates.some(Boolean) ? group(plates) : 'Tap a plate.';
-      text(teaching() ? pack.lesson[0] : welcome() && tableServed && !example ? pack.welcome.served + '  ' + group(plates) : display, welcome() && tableServed && !example ? 'served' : '');
+      if (teaching()) text(pack.lesson[0]);
+      else if (replay()) text('', '', plates);
+      else if (served) text(pack.welcome.served, 'served', plates);
+      else if (plates.some(Boolean)) text(group(plates));
+      else text(welcome() && index === 3 && stage.hasCream(0) ? pack.seconds : 'Tap a plate.');
     } else {
       const puzzle = teaching() ? {part: ['blue', 'gold'], repeats: 2} : replay() ? last() : order();
       const row = example ? repeatPart(puzzle) : draft;
@@ -441,7 +504,11 @@ export function attachCounter(round, farms, refresh, audio) {
       }
     }
     stage.show({plates: draft, bites, focus: null, result});
-    text((welcome() && result === 'served' ? pack.welcome.served : pack[result]) + '  ' + group(draft), result);
+    const alike = result === 'short' && draft.every(n => n === draft[0]);
+    const message = welcome() && result === 'served' ? pack.welcome.served :
+      alike ? pack.sameShort : pack[result];
+    const plate = draft.findIndex(n => result === 'short' ? n < bites : n > bites) + 1;
+    text(words(message, {bites, plate, given: draft[0]}), result, draft);
     audio.playSound(result === 'served' ? 830 : 380, result === 'served' ? 990 : 140, .35);
   }
   function tie() {
@@ -465,7 +532,7 @@ export function attachCounter(round, farms, refresh, audio) {
     if (kitchen) {
       const plates = moved ? [1, 1] : [2, 0];
       showRow(plates);
-      stage.show({plates, bites: 1, focus: moved ? 1 : 0, from: moved ? 0 : 1, result: null});
+      stage.show({plates, example, bites: 1, focus: moved ? 1 : 0, from: moved ? 0 : 1, result: null});
       audio.playSound(moved ? 620 : 390);
     } else {
       const line = moved ? ['blue', 'gold', 'gold', 'blue'] : ['blue', 'gold', 'blue', 'gold'];
@@ -497,10 +564,16 @@ export function attachCounter(round, farms, refresh, audio) {
     audio.playSound(480);
   });
   memory.addEventListener('click', () => {
-    if (!last()) return;
+    if (!last() || welcome() || example) return;
     example = 'saved';
     render();
     help.focus({preventScroll: true});
+  });
+  compare.addEventListener('click', () => {
+    if (!stage || !kitchen || !replay() || compare.hidden) return;
+    example = example === 'saved' ? 'what-if' : 'saved';
+    render();
+    audio.playSound(430, example === 'what-if' ? 860 : 645, .27);
   });
   together.addEventListener('click', () => {
     if (!stage || !welcome() || example || tableServed) return;
@@ -511,7 +584,7 @@ export function attachCounter(round, farms, refresh, audio) {
     draft = Array(guests).fill(bites);
     showRow(draft);
     stage.show({plates: draft, bites, focus: null, result: null});
-    text(words(pack.welcome.helped, {guests, bites}) + ' ' + group(draft));
+    text(words(pack.welcome.helped, {guests, bites}), '', draft);
     audio.playSound(520, 700);
   });
   next.addEventListener('click', () => {
@@ -544,7 +617,8 @@ export function attachCounter(round, farms, refresh, audio) {
   });
   hear.addEventListener('click', () => {
     const state = Array.from(targets.children, b => b.getAttribute('aria-label')).join('. ');
-    audio.speak([title.textContent, kitchen ? sample.getAttribute('aria-label') : notes(phrase), state, reply.textContent].join('. '));
+    const answer = kitchen ? reply.textContent.replace('×', 'times').replaceAll('=', 'equals').replaceAll('+', 'plus') : reply.textContent;
+    audio.speak([title.textContent, kitchen ? sample.getAttribute('aria-label') : notes(phrase), state, answer].join('. '));
   });
 
   function clear() {
@@ -553,6 +627,7 @@ export function attachCounter(round, farms, refresh, audio) {
     stage?.destroy();
     stage = null;
     picture.replaceChildren();
+    faces.replaceChildren();
     view.hidden = true;
     window.speechSynthesis?.removeEventListener('voiceschanged', updateVoice);
   }
@@ -574,6 +649,8 @@ export function attachCounter(round, farms, refresh, audio) {
     afterSupper = kitchen && typeof onSupper === 'function' ? onSupper : null;
     tableServed = false;
     gathering.hidden = true;
+    dialog.classList.remove('practice');
+    faces.hidden = true;
     together.hidden = true;
     go.disabled = false;
     const away = byId('counter-away');
@@ -588,11 +665,9 @@ export function attachCounter(round, farms, refresh, audio) {
     dialog.showModal();
     audio.playSound(380);
     try {
-      const path = kitchen ? './content/supper.json' : './content/ribbons.json';
-      const [response, module] = await Promise.all([fetch(new URL(path, import.meta.url)),
-        kitchen ? import('./supper-scene.mjs') : import('./ribbon-scene.mjs')]);
-      if (!response.ok) throw new Error('No pack');
-      const data = await response.json();
+      const [data, module] = kitchen
+        ? (supper ??= await firstLoad ?? await loadCounter(true))
+        : await loadCounter(false);
       if (!dialog.open || request !== visit) return;
       const canvas = document.createElement('canvas');
       picture.append(canvas);
