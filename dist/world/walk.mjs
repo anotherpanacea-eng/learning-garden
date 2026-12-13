@@ -11,6 +11,15 @@ const knob = document.querySelector('#knob');
 const walkMessage = document.querySelector('#walk-message');
 const guideBar = document.querySelector('#guide');
 const controls = document.querySelector('#header-buttons');
+// The captions let ground taps through, but they cover anything beneath them.
+const captions = document.querySelectorAll('#guide, #visit-line, #bag-bits, #field-actions p');
+function covered(e) {
+  for (const el of captions) {
+    const r = el.getBoundingClientRect();
+    if (e.clientX >= r.left && e.clientX < r.right && e.clientY >= r.top && e.clientY < r.bottom) return true;
+  }
+  return false;
+}
 const arrowKeys = new Set(['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight']);
 const WALK_SPEED = 245;
 const THUMB_REACH = 23;
@@ -50,7 +59,10 @@ function drawHero(scene, x, y) {
   drawing.fillStyle(0xe8b95c).fillRoundedRect(-12, -52, 24, 9, 4).fillRoundedRect(-16, -47, 33, 5, 2);
   drawing.fillStyle(0xf9e3a2).fillCircle(-6, -48, 3);
   drawing.fillStyle(0xf7dd89).fillCircle(2, -25, 3);
-  return scene.add.container(x, y, [drawing]);
+  const brim = scene.add.container(0, -47);
+  const group = scene.add.container(x, y, [drawing, brim]);
+  group.brim = brim;
+  return group;
 }
 
 class FarmScene extends Phaser.Scene {
@@ -77,6 +89,7 @@ class FarmScene extends Phaser.Scene {
       if (hasArt(this, 'farmhouse')) paintObstacles(this, farmData);
       else farmTiles.createLayer('Obstacles', tileset).setDepth(-1);
       this.target = this.add.graphics();
+      this.paws = this.add.graphics().setDepth(.1).setVisible(false);
       // The guide arrow, drawn once pointing down; drawPointer moves and turns it.
       const tip = [[-5,-14],[5,-14],[5,-3],[13,-3],[0,14],[-13,-3],[-5,-3]].map(([x, y]) => ({x, y}));
       this.pointer = this.add.graphics().setDepth(3).setVisible(false)
@@ -99,7 +112,7 @@ class FarmScene extends Phaser.Scene {
       // Follow updates the view just before rendering. After rotation the
       // previous view can land the arrow on the nearby-place button.
       camera.on(Phaser.Cameras.Scene2D.Events.FOLLOW_UPDATE, () => {
-        this.drawPointer(this.cauldron.guideTarget(this.hero), this.time.now);
+        this.drawPointer(this.route.at(-1)?.guide ?? this.cauldron.guideTarget(this.hero), this.time.now);
       });
       this.bindWalking();
       loadPanel.hidden = true;
@@ -124,10 +137,19 @@ class FarmScene extends Phaser.Scene {
       if (e.repeat && !this.keysHeld.has(e.key)) return;
       this.route = [];
       this.clearTarget();
+      if (this.gesture?.direct || this.gesture?.guide) this.gesture.dragged = true;
       this.keysHeld.add(e.key);
     });
     window.addEventListener('keyup', e => this.keysHeld.delete(e.key));
     const reset = () => this.stopWalking();
+    // A new press can interrupt a guided walk or a directed pickup.
+    window.addEventListener('pointerdown', () => {
+      if (this.route.at(-1)?.pickup || this.route.at(-1)?.guide) reset();
+      if (this.gesture?.direct || this.gesture?.guide) this.gesture.dragged = true;
+    }, true);
+    controls.querySelector('details').addEventListener('toggle', e => {
+      if (e.target.open && (this.route.at(-1)?.pickup || this.route.at(-1)?.guide)) reset();
+    });
     window.addEventListener('blur', reset);
     document.addEventListener('visibilitychange', () => { if (document.hidden) reset(); });
     if (screen.orientation) screen.orientation.addEventListener('change', reset);
@@ -159,6 +181,8 @@ class FarmScene extends Phaser.Scene {
     const short = w > h && h <= 480;
     let x = short ? Math.min(36, Math.max(0, (608 - w) / 3)) : 0;
     let y = short ? 10 : 0;
+    // Leave space above the hat for Wick on the shortest paths.
+    if (short && guideBar.classList.contains('lit-path')) y = Math.max(y, 198 - h / 2);
     if (this.visit?.panel.open) {
       const {place, panel, below, above} = this.visit;
       const bottom = panel.getBoundingClientRect().top - gameHost.getBoundingClientRect().top;
@@ -190,6 +214,18 @@ class FarmScene extends Phaser.Scene {
     const top = view.y + (above - canvas.top) * unit + 21;
     const bottom = view.y + (below - canvas.top) * unit - 21;
     const left = view.x + 24, right = view.right - 24;
+    // An edge arrow can land on a shell at the ferry, or on a shop
+    // door in town. Leave the picture tappable and aim from beside it.
+    const wand = document.getElementById('whale-wand').getBoundingClientRect();
+    const room = (x, y) => {
+      if (wand.width && x < view.x + (wand.right - canvas.left + 22) * unit &&
+          y > view.y + (wand.top - canvas.top - 22) * unit) return false;
+      const r = 14 * unit;
+      return [[0, 0], [-r, 0], [r, 0], [0, -r], [0, r]].every(([a, b]) => {
+        const p = {x: x + a, y: y + b};
+        return !this.cauldron.directAt(p) && !this.cauldron.actorAt(p);
+      });
+    };
     const bounce = this.still.matches ? 0 : Math.abs(Math.sin(time / 260)) * 5;
     if (point.x >= left && point.x <= right && point.y > view.y && point.y < view.bottom + 12) {
       // Prefer the space above the actor. Point up from below a high flower
@@ -198,17 +234,17 @@ class FarmScene extends Phaser.Scene {
         point.x < view.x + (buttons.left - canvas.left) * unit - 21;
       const clear = between ? view.y + 22 : top;
       const y = point.y - (point.item ? 51 : 70);
-      if (y - 5 >= clear && y <= bottom) {
+      if (y - 5 >= clear && y <= bottom && room(point.x, y)) {
         arrow.setPosition(point.x, y - bounce).setRotation(0);
         return;
       }
-      if (point.y + 27 >= clear && point.y + 32 <= bottom) {
+      if (point.y + 27 >= clear && point.y + 32 <= bottom && room(point.x, point.y + 31)) {
         arrow.setPosition(point.x, point.y + 27 + bounce).setRotation(Math.PI);
         return;
       }
       const side = point.x < this.hero.x ? -1 : 1;
       const x = point.x + side * (44 + bounce);
-      if (point.y - 18 >= top && point.y - 18 <= bottom && x >= left && x <= right) {
+      if (point.y - 18 >= top && point.y - 18 <= bottom && x >= left && x <= right && room(x, point.y - 18)) {
         arrow.setPosition(x, point.y - 18).setRotation(side * Math.PI / 2);
         return;
       }
@@ -219,11 +255,91 @@ class FarmScene extends Phaser.Scene {
     const angle = Math.atan2(point.y - 16 - cy, point.x - cx);
     const reach = Math.min(Math.abs((right - left) / 2 / Math.cos(angle)),
       Math.abs(Math.max(1, bottom - top) / 2 / Math.sin(angle)));
-    arrow.setPosition(cx + Math.cos(angle) * reach, cy + Math.sin(angle) * reach).setRotation(angle - Math.PI / 2);
+    let x = cx + Math.cos(angle) * reach, y = cy + Math.sin(angle) * reach;
+    if (!room(x, y)) {
+      const step = 48 * unit;
+      const moves = [[0, -1], [0, 1], [-1, 0], [1, 0], [-2, 0], [2, 0], [0, -2], [0, 2]];
+      for (const [dx, dy] of moves) {
+        const a = x + dx * step, b = y + dy * step;
+        if (a >= left && a <= right && b >= top && b <= bottom && room(a, b)) {
+          x = a;
+          y = b;
+          break;
+        }
+      }
+    }
+    arrow.setPosition(x, y).setRotation(Math.atan2(point.y - 16 - y, point.x - x) - Math.PI / 2);
+  }
+
+  // Plant the paws on the path in world space, so a corner stays put
+  // as we round it. Leave gaps at both the traveller and the target.
+  drawPaws() {
+    const paws = this.paws;
+    if (!this.route.at(-1)?.guide) {
+      if (paws.visible) paws.clear().setVisible(false);
+      return;
+    }
+    paws.clear().setVisible(true);
+    let previous = this.hero;
+    for (const p of this.route.slice(0, 7)) {
+      const dx = p.x - previous.x, dy = p.y - previous.y;
+      const length = Math.hypot(dx, dy);
+      previous = p;
+      if (length < 1) continue;
+      const ux = dx / length, uy = dy / length;
+      const first = Math.max(0, Math.floor((length - 300) / 24));
+      for (let d = first * 24 + 12; d < length; d += 24) {
+        const side = d % 48 === 12 ? 4 : -4;
+        const x = p.x - ux * d - uy * side, y = p.y - uy * d + ux * side;
+        if (Math.hypot(x - this.hero.x, y - this.hero.y) < 20 || (p.guide && d < 28)) continue;
+        paws.fillStyle(0x5d361b, .82).fillCircle(x, y, 5);
+        paws.fillStyle(0xffd34e).fillCircle(x, y, 3.5);
+        for (const toe of [-1, 0, 1]) {
+          const a = x + (7 - Math.abs(toe)) * ux - uy * toe * 4;
+          const b = y + (7 - Math.abs(toe)) * uy + ux * toe * 4;
+          paws.fillStyle(0x5d361b).fillCircle(a, b, 2.45);
+          paws.fillStyle(0xffef99).fillCircle(a, b, 1.55);
+        }
+      }
+    }
+  }
+
+  followArrow(actor) {
+    if (this.cauldron.modalOpen() || actor !== this.cauldron.guideTarget(this.hero)) return;
+    this.stopWalking();
+    if (this.cauldron.actionable(actor)) {
+      document.getElementById('farm-action').focus({preventScroll: true});
+      return;
+    }
+    const route = this.flying ? [flightPoint(this.farm, actor)] : routeTo(this.farm, this.hero, actor);
+    if (route === null) {
+      walkMessage.textContent = 'Across the water! Take the ferry.';
+      return;
+    }
+    // A shared open tile can still have another action closer to our feet.
+    if (!route.length) route.push({x: actor.x, y: actor.y});
+    // Follow to the ordinary action button. Never set the pickup flag.
+    this.route = route;
+    route.at(-1).guide = actor;
+  }
+
+  arrowAt(point, direct) {
+    if (!this.pointer.visible || direct) return;
+    const unit = this.cameras.main.worldView.height / this.game.canvas.getBoundingClientRect().height;
+    if (Math.abs(point.x - this.pointer.x) > 22 * unit || Math.abs(point.y - this.pointer.y) > 22 * unit) return;
+    if (this.cauldron.actorAt(point)) return;
+    return this.cauldron.guideTarget(this.hero);
+  }
+
+  point(e) {
+    const rect = this.game.canvas.getBoundingClientRect();
+    const {width,height} = this.scale.gameSize;
+    return this.cameras.main.getWorldPoint((e.clientX - rect.left) * width / rect.width,
+      (e.clientY - rect.top) * height / rect.height);
   }
 
   press(e, element) {
-    if (e.button !== 0) return;
+    if (e.button !== 0 || (!e.isPrimary && element !== thumbstick)) return;
     if (this.gesture) {
       if (this.gesture.element === thumbstick || element !== thumbstick) return;
       const previous = this.gesture;
@@ -231,6 +347,11 @@ class FarmScene extends Phaser.Scene {
       if (previous.element.hasPointerCapture(previous.id)) previous.element.releasePointerCapture(previous.id);
     }
     this.gesture = {id: e.pointerId, element, x: e.clientX, y: e.clientY, dragged: false};
+    if (element !== thumbstick && e.isPrimary && !covered(e)) {
+      const point = this.point(e);
+      this.gesture.direct = this.cauldron.directAt(point);
+      this.gesture.guide = this.arrowAt(point, this.gesture.direct);
+    }
     element.setPointerCapture(e.pointerId);
     if (element === thumbstick) {
       this.route = [];
@@ -267,14 +388,24 @@ class FarmScene extends Phaser.Scene {
     if (!completed || gesture.dragged || Math.hypot(e.clientX - gesture.x, e.clientY - gesture.y) > 10) return;
     const rect = gesture.element.getBoundingClientRect();
     if (e.clientX < rect.left || e.clientX >= rect.right || e.clientY < rect.top || e.clientY >= rect.bottom) return;
-    const {width, height} = this.scale.gameSize;
-    const point = this.cameras.main.getWorldPoint((e.clientX - rect.left) * width / rect.width,
-      (e.clientY - rect.top) * height / rect.height);
-    if (this.keysHeld.size) return;
-    const destination = this.cauldron.target(point, this.hero);
+    if (this.keysHeld.size || this.cauldron.modalOpen()) return;
+    const point = this.point(e);
+    const direct = covered(e) ? undefined : this.cauldron.directAt(point);
+    if (gesture.direct !== direct || (direct && document.elementFromPoint(e.clientX, e.clientY) !== gesture.element)) return;
+    const guide = !covered(e) && this.arrowAt(point, direct);
+    if (guide || gesture.guide) {
+      if (gesture.guide === guide && document.elementFromPoint(e.clientX, e.clientY) === gesture.element) {
+        this.followArrow(guide);
+      }
+      return;
+    }
+    const destination = this.cauldron.target(point, this.hero, direct);
     if (!destination) return;
     const route = this.flying ? [flightPoint(this.farm, destination)] : routeTo(this.farm, this.hero, destination);
     this.route = route ?? [];
+    // Only this route owns this pick. Ground walks and Wick can pass
+    // through the very same coordinates with no effect.
+    if (route?.length && destination.item) route.at(-1).pickup = destination;
     this.showTarget(route?.at(-1) ?? destination, route !== null);
   }
 
@@ -284,6 +415,7 @@ class FarmScene extends Phaser.Scene {
   }
 
   stopWalking() {
+    this.cauldron?.interrupt();
     this.cauldron?.cancelDrag();
     this.keysHeld.clear();
     this.route = [];
@@ -313,13 +445,21 @@ class FarmScene extends Phaser.Scene {
   }
 
   clearTarget() {
+    this.targetTimer?.remove();
     this.target.clear();
     walkMessage.textContent = '';
   }
 
-  showTarget({x, y}, reachable) {
+  showTarget({x, y, pickup}, reachable) {
     this.targetTimer?.remove();
     this.target.clear();
+    if (pickup && reachable) {
+      this.target.fillStyle(0xffee85, .64).fillCircle(x, y-15, 22)
+        .lineStyle(5, 0x965629).strokeCircle(x, y-15, 23)
+        .lineStyle(3, 0xfffbc7).strokeCircle(x, y-15, 23);
+      walkMessage.textContent = '';
+      return;
+    }
     this.target.lineStyle(6, reachable ? 0x504229 : 0x743943).strokeCircle(x, y, 12);
     this.target.lineStyle(3, reachable ? 0xffe4a0 : 0xffd3d2).strokeCircle(x, y, 12);
     if (!reachable) this.target.lineBetween(x - 5, y - 5, x + 5, y + 5).lineBetween(x + 5, y - 5, x - 5, y + 5);
@@ -338,7 +478,9 @@ class FarmScene extends Phaser.Scene {
     if (!this.cauldron) return;
     this.glints?.(time);
     this.hero.step?.(time, this.flying, this.still.matches);
-    this.cauldron.setNearby(this.hero);
+    if (this.route.at(-1)?.guide && this.cauldron.modalOpen()) this.stopWalking();
+    this.drawPaws();
+    this.cauldron.setNearby(this.hero, !!this.route.at(-1)?.pickup);
     let budget = WALK_SPEED * Math.min(elapsed, 90) / 1000;
     const x = Number(this.keysHeld.has('ArrowRight')) - Number(this.keysHeld.has('ArrowLeft'));
     const y = Number(this.keysHeld.has('ArrowDown')) - Number(this.keysHeld.has('ArrowUp'));
@@ -351,16 +493,30 @@ class FarmScene extends Phaser.Scene {
       this.advance(x * budget / distance, y * budget / distance, true);
       return;
     }
+    if (this.route.at(-1)?.pickup && this.cauldron.modalOpen()) this.stopWalking();
     while (budget > 0 && this.route.length) {
       const point = this.route[0];
       const dx = point.x - this.hero.x, dy = point.y - this.hero.y;
       const length = Math.hypot(dx, dy);
       if (length < .01) {
         this.route.shift();
+        if (point.pickup && !this.route.length) {
+          this.clearTarget();
+          if (!this.cauldron.modalOpen()) this.cauldron.arrive(point.pickup, this.hero);
+        }
         continue;
       }
+      // After a turn, rounding can leave less than a trillionth of a
+      // pixel. That can't move the hero and would look like a collision.
+      if (budget < .01) break;
       const step = Math.min(budget, length);
+      const {x, y} = this.hero;
       this.advance(dx * step / length, dy * step / length, false);
+      if (this.hero.x === x && this.hero.y === y) {
+        this.route = [];
+        this.showTarget(point, false);
+        break;
+      }
       budget -= step;
     }
   }

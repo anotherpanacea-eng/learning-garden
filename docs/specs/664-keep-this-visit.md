@@ -1,0 +1,20 @@
+# 664 · Keep this visit
+
+[LG-91](https://github.com/anotherpanacea-eng/fleet-coordination/issues/1940) · [Farm pictures](613-world-farm-recovery.md) · [Rabbit’s note](637-a-note-from-the-last-boat.md) · [The old map](629-first-keepers-page.md)
+
+A simulated visitor on a 390 × 844 phone tried to save before leaving Pip. They tapped “This visit isn’t saved.” The traveller walked into the trees. They eventually tried the gear. Once they had a farm picture, the story came back at the windowsill and later at table four.
+
+## I need to go
+
+- Make the **unsaved notice on the path** a single, obvious action. The whole notice takes the tap. Show that the visit is temporary and that the player can keep it. Keep the full warning for assistive technology. On a very small screen a compact unsaved symbol and short action are fine if there isn’t room for the sentence. Keep the touch target at least 44 CSS pixels in both directions. Use a native button with a clear name and visible keyboard focus.
+- When there is no farm yet, open the same picture choice as at bedtime. Stop the walk. No underlying tap, travel, pickup, delivery or change of farm. Focus the choices. Escape or cancel brings the player and focus back to the offer. Selecting a picture alone makes no save. Require the existing deliberate **Create farm**. Keep the choice to download a copy. On success keep this visit, location and things being carried, show the existing saved status and leave keyboard focus on a usable nearby control. No automatic prompts. Keep the gear and the offers in the book and by the river.
+- If a farm already owns the visit and a write failed, the notice should take me to the **normal recovery panel** with its explanation and copy option. Never treat a troubled farm as a fresh visitor. Keep healthy saved and saving messages quiet. No duplicate offer. No change to the storage rules, permission requests, name, copies, record shape, visit-only toys, old saves, Library or story rules.
+- Leave room for the map, story, sound, broom, gear, help, Wick, mail, guide, thumbstick and path. Use the existing controls even on a short screen. Respect other open panels. A held key or interruption must not choose a picture or create a farm for me.
+
+## Return to the story
+
+This is an access fix to the existing Act I return in [120](120-keeper-of-the-ways.md) and [49](49-six-act-curriculum.md) §5. It protects getting back to a new supper table or comparing the brook with today’s orchard. Keep the [café](663-room-for-one-more.md) and [map](659-turn-the-page.md) studies, including their pinned Jane and Marble references, M2, M5 and H1 candidates and §8 prerequisites. No new lesson, evidence of learning or upstream material.
+
+## Try it
+
+Use a new phone visit. Press the actual notice with a finger and keyboard. Check the ground under it, cancellation, choosing without confirming, then keeping something worth reopening. Try an interrupted walk, rotation, the narrow header with a broom and destination, Wick on a short screen, a stale write, unavailable storage and a second farm. Check an offline restart, the original gear route and the other keep offers.

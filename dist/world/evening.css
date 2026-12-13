@@ -1,0 +1,70 @@
+/* Keep the signalling hands together and bedtime a deliberate reach away. */
+#evening canvas.send-sign { touch-action: none; cursor: grab; }
+#evening canvas.send-sign:active { cursor: grabbing; }
+#valley:has(#river-controls:not([hidden])) {
+  background: linear-gradient(#252442 14%, #483551 68%, #322940);
+  border-color: #dea36d; max-height: calc(100svh - 16px);
+}
+#river-controls { text-align: center; color: #fff5d9; }
+#river-message {
+  margin: 0 auto 8px; font: 600 1.18rem/1.2 Georgia, serif;
+  min-height: 2.4em; display: grid; align-content: center; text-wrap: balance;
+}
+#river-controls > div { display: flex; justify-content: center; gap: 10px; }
+#river-controls button {
+  display: flex; align-items: center; justify-content: center; gap: 6px;
+  min-width: 7.8rem; min-height: 52px; padding: 2px 12px;
+  font-size: 1.08rem; font-weight: 700; border-radius: 22px;
+  background: linear-gradient(#fff8cf, #ffd585); border-color: #823f35; color: #4b3027;
+  box-shadow: inset 0 -4px #f4ae57, 0 3px #321e32;
+}
+#river-controls button:active { transform: translateY(2px); }
+#river-controls svg { width: 40px; height: 40px; }
+#river-controls button.hint { box-shadow: inset 0 -3px #eeb978, 0 0 0 3px #ffeca9, 0 0 16px #ffe28b; }
+#river-controls button:focus-visible { outline: 3px solid #9ffdee; outline-offset: 3px; }
+#river-controls #river-again { min-width: 11rem; }
+#valley:has(#river-controls:not([hidden])) #errand {
+  clear: both; margin-top: 16px; padding: 12px 0 0;
+  border-top: 1px solid #daae877d; background: none; box-shadow: none; border-radius: 0;
+}
+#valley:has(#river-controls:not([hidden])) #errand > div:last-child { display: block; }
+#river-controls:not([hidden]) ~ #errand :is(#craft, #where, #day-text) { display: none; }
+#river-controls:not([hidden]) ~ #errand #day-actions { justify-content: center; }
+#valley:has(#river-controls:not([hidden])) #day-actions button {
+  font-size: .94rem; line-height: 1.16; min-height: 44px; padding: 5px 10px;
+  border: 1.6px solid #eaccac; color: #fff4db; box-shadow: none; background: #4c3a55;
+}
+#river-controls:not([hidden]) ~ #day-placements { text-align: center; font-size: .92rem; }
+@media (max-width: 480px), (max-height: 520px) {
+  #river-message { font-size: 1rem; margin-block: 3px 7px; }
+  #river-controls button { min-height: 46px; min-width: 6.5rem; padding-inline: 7px; font-size: 1rem; }
+  #river-controls svg { width: 32px; height: 32px; }
+  #valley:has(#river-controls:not([hidden])) #day-actions button { padding: 3px 6px; font-size: .9rem; }
+}
+#valley:has(#river-controls:not([hidden])) #evening {
+  /* Reserve space for the heading, two lines, commands and footer. */
+  width: clamp(270px, 200svh - 750px, 100%);
+}
+@media (orientation: landscape) and (max-height: 600px) {
+  #valley[open]:has(#river-controls:not([hidden])) {
+    display: grid; grid-template-columns: 52% minmax(0, 1fr); column-gap: 8px;
+    padding: 5px 9px; align-items: center;
+  }
+  #valley:has(#river-controls:not([hidden])) :is(.dialog-heading, #mail-strip) { grid-column: 1 / -1; }
+  #valley:has(#river-controls:not([hidden])) #evening {
+    grid-area: 2 / 1 / 4 / 2; width: 100%; max-width: min(100%, 200svh - 304px); margin: auto;
+  }
+  #river-controls { padding-inline: 4px; }
+  #river-controls > div { gap: 9px; }
+  #river-controls button { min-width: 0; flex: 1; font-size: 1rem; gap: 3px; padding-inline: 3px; }
+  #river-controls #river-again { min-width: 0; max-width: 13rem; }
+  #valley:has(#river-controls:not([hidden])) #errand { margin-top: 10px; padding-top: 8px; }
+  #valley:has(#river-controls:not([hidden])) #day-actions { gap: 6px; flex-wrap: nowrap; }
+  #valley:has(#river-controls:not([hidden])) #day-actions button { flex: 1; padding-inline: 3px; }
+  #river-controls:not([hidden]) ~ #day-placements { margin-block: 5px; }
+}
+@media (orientation: landscape) and (max-width: 600px) {
+  #river-controls button { font-size: .92rem; }
+  #river-controls svg { width: 26px; }
+  #river-message { min-height: 3.6em; }
+}

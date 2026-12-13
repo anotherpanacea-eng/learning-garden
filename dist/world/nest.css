@@ -1,0 +1,71 @@
+/* The island at dusk. The picture is also the instrument. */
+#island-nest {
+  width: min(31rem, 100vw - 14px, 100svh - 279px);
+  max-height: calc(100svh - 12px);
+  padding: 12px;
+  color: #fff3cf;
+  background: linear-gradient(150deg, #183f50, #173551 42%, #312445);
+  border-color: #603926;
+  box-shadow: inset 0 0 0 3px #efbf6a,0 6px 0 #381c2466;
+}
+#island-nest::backdrop { background: #081630a6; }
+#island-nest[open] { display: grid; gap: 11px; }
+#island-nest .dialog-heading { gap: 7px; margin: 0; }
+#nest-title { font-size: clamp(1.18rem,5.1vw,1.8rem); padding-left: 4px; margin-right: auto; }
+#island-nest button:focus-visible { outline-color: #ffc144; }
+#nest-field {
+  position: relative; width: 100%; aspect-ratio: 1; padding: 0; border: 0;
+  overflow: hidden; border-radius: 12px; align-self: center;
+  background: radial-gradient(ellipse 34% 43% at 49% 46%,#ffeb8a 48%,#97dbc1 84%,#25607d 87%,#142b46 88%) center / cover;
+  touch-action: none; user-select: none; -webkit-user-select: none; cursor: crosshair;
+}
+#nest-song {
+  width: 100%; height: 100%; display: block; pointer-events: none;
+  background: url(art/island-nest.webp) center / cover no-repeat;
+}
+#nest-verse { display: grid; gap: 9px; text-align: center; align-content: center; }
+#nest-verse p { font: 1.13rem/1.22 Georgia,serif; margin: 0; text-wrap: balance; }
+#nest-hint strong { display: block; }
+#nest-keys { display: grid; grid-template-columns: repeat(2,1fr); gap: 8px; }
+#nest-keys button {
+  display: flex; align-items: center; justify-content: center; gap: 7px;
+  padding: 3px; background: #b9ece1; color: #143344;
+  border-color: #5eaaac; font-weight: bold;
+}
+#nest-keys span { font-size: 1.45rem; line-height: 1; }
+#nest-low span { margin-top: 9px; }
+#nest-high span { margin-bottom: 9px; }
+#nest-keys #nest-ember { grid-column: span 2; background: #ffe49c; border-color: #ec9747; color: #512419; }
+#nest-verse #nest-reply { min-height: 1.3em; color: #ffdb83; font-style: italic; }
+@media (max-width: 420px), (max-height: 680px) {
+  #island-nest { padding: 9px; }
+  #island-nest[open], #nest-verse { gap: 7px; }
+  #nest-verse p { font-size: 1rem; }
+  #nest-keys button { font-size: .94rem; }
+}
+@media (min-width: 500px) and (min-aspect-ratio: 1/1), (min-width: 375px) and (max-height: 560px) {
+  #island-nest {
+    --size: min(30rem, 100svh - 96px, 63vw - 26px);
+    width: min(calc(var(--size) + 19rem), 100vw - 12px);
+    grid-template-columns: minmax(0, var(--size)) minmax(0,1fr);
+  }
+  #island-nest .dialog-heading { grid-column: 1 / -1; }
+  #nest-keys { margin: 5px 0; }
+  #nest-hint strong { margin-top: 7px; }
+  #nest-verse #nest-reply { min-height: 2.5em; }
+}
+@media (max-width: 620px) and (max-height: 560px) {
+  #nest-keys { gap: 4px; }
+  #nest-keys span { display: none; }
+  #nest-keys button { font-size: .87rem; }
+  #nest-verse p { font-size: .93rem; }
+  #nest-hint strong { margin: 0; }
+}
+@media (max-width: 374px) and (max-height: 575px) {
+  #island-nest { width: min(100vw - 12px, 100svh - 261px); }
+  #nest-title { font-size: 1.05rem; }
+  #island-nest[open], #nest-verse { gap: 4px; }
+  #nest-verse p { font-size: .94rem; }
+  #nest-keys span { display: none; }
+  #nest-hint strong { display: inline; }
+}

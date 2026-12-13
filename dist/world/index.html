@@ -16,10 +16,34 @@
   <link rel="stylesheet" href="./first-page.css">
   <link rel="stylesheet" href="./orchard.css">
   <link rel="stylesheet" href="./garden.css">
+  <link rel="stylesheet" href="./morning.css">
+  <link rel="stylesheet" href="./invitation.css">
+  <link rel="stylesheet" href="./moth.css">
+  <link rel="stylesheet" href="./evening.css">
+  <link rel="stylesheet" href="./clockwork.css">
+  <link rel="stylesheet" href="./shadow.css">
+  <link rel="stylesheet" href="./whale.css">
+  <link rel="stylesheet" href="./herons.css">
+  <link rel="stylesheet" href="./letter-cat.css">
+  <link rel="stylesheet" href="./windows.css">
+  <link rel="stylesheet" href="./nest.css">
+  <link rel="stylesheet" href="./breakfast.css">
 </head>
 <body>
   <header>
-    <div id="visit-line"><p id="visit-status" role="status">This visit isn’t saved.</p><p id="farm-hero-name"></p></div>
+    <div id="visit-line">
+      <button type="button" id="visit-keep" aria-describedby="visit-status" aria-haspopup="dialog" hidden>
+        <svg viewBox="0 0 36 36" aria-hidden="true" stroke="#583521" stroke-width="2.1" stroke-linejoin="round">
+          <path fill="#ffdc8a" d="M6 15v16h24V15L18 5Z"/>
+          <path fill="#ed8660" d="M2 15 18 2l16 13-3 4L18 9 5 19Z"/>
+          <path fill="#fff9dc" d="M18 28c-3-2-8-5-7-9 1-3 5-3 7 0 2-3 6-3 7 0 1 4-4 7-7 9Z"/>
+        </svg>
+        <strong>Keep farm</strong>
+        <small aria-hidden="true">Unsaved</small>
+      </button>
+      <p id="visit-status" role="status">This visit isn’t saved.</p>
+      <p id="farm-hero-name"></p>
+    </div>
     <div id="header-buttons">
       <button id="valley-map" aria-label="Open valley map" hidden><svg viewBox="0 0 36 34" aria-hidden="true"><g fill="#fff2b4" stroke="#533822" stroke-width="1.9" stroke-linejoin="round"><path d="M2 7l10-4 12 4 10-4-1 24-9 4-12-4-10 4z"/><path d="M12 4l12 4v22l-12-4z" fill="#e1bb6d" stroke-width="1.2"/></g><path d="M4 14q3 7 10 2t9 3 9-3" fill="none" stroke="#438c97" stroke-width="3"/><path d="M7 23Q17 37 25 11" fill="none" stroke="#623820" stroke-width="2" stroke-dasharray="3 3"/><path d="M22 8l7 6m-7 0l7-6" stroke="#c74231" stroke-width="3" stroke-linecap="round"/></svg></button>
       <button id="story-tag" class="keeper-tag" type="button" aria-label="Pip’s parcel" hidden></button>
@@ -28,7 +52,7 @@
       <button id="open-farm-panel" type="button" aria-label="Open grown-up panel"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M13 3h6l1 4 3 1 4-1 3 5-4 3v3l3 3-3 5-4-1-3 1-1 4h-5l-1-4-3-1-4 1-3-5 4-3v-3l-4-3 3-5 4 1 3-1z" fill="#ae8753" stroke="#503422" stroke-width="2" stroke-linejoin="round"/><circle cx="16" cy="16" r="5" fill="#ffe8ad" stroke="#503422" stroke-width="2"/></svg></button>
       <details>
         <summary aria-label="Help">?</summary>
-        <p>Open the parcel for Pip’s story. Open the map to help Pip and Dot or visit a place. Move with the thumbstick on the left, tap the path, or use the arrow keys. When something is close, press the big button on the right. Follow the arrow for repairs. For a delivery, use the map.</p>
+        <p>Open the parcel for Pip’s story. Open the map to help Pip and Dot or visit a place. Move with the thumbstick on the left, tap the path, or use the arrow keys. Tap an ingredient to walk over and pick it. When something is close, you can use the big button on the right. Tap the yellow arrow to walk to a repair or ingredient. You can follow the same arrow on the map. After picking paper, walk with Wick the moth or use the map. Ring the bell to play. Switch between Repairs and Wick whenever you like.</p>
       </details>
     </div>
   </header>
@@ -38,10 +62,26 @@
         <path d="M10 3h12a8 8 0 0 1 8 8v5a8 8 0 0 1-8 8h-6l-8 6 1-6a8 8 0 0 1-7-8v-5a8 8 0 0 1 8-8Z" fill="#226154" stroke="#47331d" stroke-width="2" stroke-linejoin="round"/>
         <path d="M13 8l9 5.5-9 5.5Z" fill="#fff6ce" stroke="#fff6ce" stroke-width="1.4" stroke-linejoin="round"/>
       </svg></button>
-    <div>
+    <div id="repair-words">
+      <p id="duck-trail" hidden>“Duckling?” calls the baker.</p>
       <p id="guide-line" role="status"></p>
       <p id="voice-guide-status" role="status"></p>
     </div>
+    <button id="wick-go" type="button" hidden><canvas width="96" height="96" aria-hidden="true"></canvas><span></span></button>
+    <button id="wick-bell" type="button" hidden aria-label="Ring Wick’s bell">
+      <svg viewBox="0 0 44 44" aria-hidden="true" fill="#ffba39" stroke="#613b2b" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.3">
+        <g transform="rotate(16 22 22)">
+          <circle cx="22" cy="35" r="5" fill="#d88126"/>
+          <circle cx="22" cy="8" r="4" fill="none"/>
+          <path d="M8 31C16 24 7 11 22 10C37 11 28 24 36 31Z"/>
+          <path d="M17 24Q17 15 21 15" fill="none" stroke="#fff6be" stroke-width="3"/>
+          <rect x="7" y="29" width="30" height="6" rx="3" fill="#ffe985"/>
+        </g>
+        <path d="M6 10L10 14M3 18L8 19M37 10L34 14M41 17L36 19" fill="none"/>
+      </svg>
+    </button>
+    <button id="wick-toggle" type="button" hidden></button>
+    <p id="wick-answer" role="status"></p>
   </div>
   <main id="farm" tabindex="-1" aria-label="Farmhouse, woods, Willowbank, shore and island">
     <div id="game"></div>
@@ -51,6 +91,16 @@
     </div>
   </main>
   <footer>
+    <button id="whale-wand" type="button" aria-label="Whale spell" hidden>
+      <svg viewBox="0 0 40 40" aria-hidden="true">
+        <g stroke="#ffefb3" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 33L25 12L29 16L8 37Z" fill="#77ded2" stroke-width="2"/>
+          <path d="M7 30L12 31M11 26L16 27M15 22L20 23" stroke="#27448a" stroke-width="2.5"/>
+          <path d="M24 2L29 8L37 7L33 14L36 21L28 19L22 24L21 16L14 12L22 9Z" fill="#ffbd32" stroke-width="2"/>
+          <path d="M7 11V19M3 15H11M27 28V36M23 32H31" stroke-width="2"/>
+        </g>
+      </svg>Whale
+    </button>
     <div id="thumbstick" role="group" aria-label="Walk with the thumbstick">
       <div id="knob" aria-hidden="true"></div>
     </div>
@@ -93,7 +143,7 @@
     <p id="farm-message" role="status"></p>
     <div class="dialog-actions">
       <p role="status"><span id="offline-message"></span>
-        <span id="offline-first" hidden>Save your farm or a copy, then reopen the world for your first offline visit. Library visits need a connection.</span>
+        <span id="offline-first" hidden><strong>Save your farm or a copy, then reopen the world.</strong> That first restart gives you the full offline game, including recorded stories. Library visits need a connection.</span>
       </p>
       <button id="try-offline" type="button" hidden>Retry offline download</button>
     </div>
@@ -147,20 +197,54 @@
       <button id="leave-map" aria-label="Back to the path"><span>Back to the path</span></button>
     </form>
     <div id="evening" hidden></div>
-    <section id="errand" aria-live="polite">
-      <div id="craft" aria-hidden="true"></div>
+    <section id="river-controls" aria-label="Answer Rabbit" hidden>
+      <p id="river-message" role="status"></p>
       <div>
-        <h2 id="where"></h2>
-        <p id="day-text"></p>
-        <div id="day-actions" class="dialog-actions"></div>
+        <button type="button" id="river-wave">
+          <svg viewBox="0 0 44 44" aria-hidden="true" stroke="#573140" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round">
+            <path d="M37 39L33 5" stroke-width="4.5"/><path d="M37 39L33 5" stroke="#f0b14d" stroke-width="2"/>
+            <circle cx="33" cy="5" r="3" fill="#ffd166"/>
+            <path d="M33 9C19 5 19 18 3 12Q21 28 35 29Z" fill="var(--flag)"/>
+            <path d="M9 16Q21 25 34 26" stroke="#ffe079" fill="none" stroke-width="2"/>
+          </svg>Wave
+        </button>
+        <button type="button" id="river-shine">
+          <svg viewBox="0 0 44 44" aria-hidden="true" stroke="#573140" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round">
+            <path d="M16 11Q22 -4 28 11Z" fill="none"/>
+            <rect x="9" y="10" width="26" height="26" rx="11" fill="var(--lamp)"/>
+            <path d="M16 11H28M15 36H29M22 37V41" stroke-width="4"/>
+            <ellipse cx="22" cy="23" rx="6" ry="11" fill="#fff5b2" stroke="#fdab37"/>
+            <path d="M2 25L6 24M4 13L8 16M38 24L42 25M37 16L40 13" stroke="#b56432"/>
+          </svg>Shine
+        </button>
+        <button type="button" id="river-again" hidden>Sail again</button>
       </div>
     </section>
-    <div id="mail-strip" hidden>
-      <span id="mail-seal" aria-hidden="true"></span>
-      <span id="mail-info" role="status"></span>
-      <button id="give-mail" type="button"></button>
-    </div>
-    <p id="day-placements" role="status"></p>
+    <section id="regatta" aria-label="Rabbit’s paper boat" hidden>
+      <button id="paper-boat" type="button" aria-label="Sail the paper boat" aria-describedby="wind-tip">
+        <canvas width="1600" height="760" aria-hidden="true"></canvas>
+        <span id="wind-preview" aria-hidden="true" hidden></span>
+        <span id="sail-label" aria-hidden="true">Sail the paper boat</span>
+      </button>
+      <div role="group" id="wind-choices" aria-label="Push with the wind">
+        <button type="button" id="wind-puff" aria-pressed="false">
+          <svg viewBox="0 0 44 38" aria-hidden="true">
+            <path d="M5 19H29C44 19 39 1 29 8Q26 10 26 12"/>
+          </svg>Puff
+        </button>
+        <button type="button" id="wind-breeze" aria-pressed="false">
+          <svg viewBox="0 0 44 38" aria-hidden="true">
+            <path d="M4 15H23C36 15 33 0 24 4L21 7M8 24H31C44 24 40 38 30 34L27 31"/>
+          </svg>Breeze
+        </button>
+        <button type="button" id="wind-gust" aria-pressed="false">
+          <svg viewBox="0 0 44 38" aria-hidden="true">
+            <path d="M4 14H21C34 14 32 0 22 4L20 6M2 20H33Q44 20 40 11Q38 8 35 10M9 26H23C36 26 36 38 26 35L24 33"/>
+          </svg>Gust!
+        </button>
+      </div>
+      <p id="wind-tip">Slide or pick a wind.</p>
+    </section>
     <div id="valley-stops" aria-label="Travel around the valley">
       <svg viewBox="0 0 800 360" preserveAspectRatio="none" aria-hidden="true">
         <defs>
@@ -212,12 +296,35 @@
         </g>
       </svg>
     </div>
+    <div id="map-jobs">
+      <button id="repair-walk" type="button" hidden>
+        <svg viewBox="0 0 36 36" aria-hidden="true">
+          <path d="M4 12H18V4L33 18L18 32V24H4Z" stroke="#573620" stroke-width="3" stroke-linejoin="round" fill="#ffcd37"/>
+          <path d="M7 16H22V12L28 18L22 20V18H7Z" fill="#fff4ad"/>
+        </svg>
+      </button>
+      <section id="errand" aria-live="polite">
+      <div id="craft" aria-hidden="true"></div>
+      <div>
+        <h2 id="where"></h2>
+        <p id="day-text"></p>
+        <div id="day-actions" class="dialog-actions"></div>
+      </div>
+      </section>
+    </div>
+    <div id="mail-strip" hidden>
+      <span id="mail-seal" aria-hidden="true"></span>
+      <span id="mail-info" role="status"></span>
+      <button id="give-mail" type="button"></button>
+    </div>
+    <p id="day-placements" role="status"></p>
     <div id="local-stop">
       <p id="stop-story"></p>
       <button class="local-toy" id="mill-open" type="button" hidden>Build a bridge</button>
       <button class="local-toy" id="book-open" type="button" hidden>Look closer</button>
       <button class="local-toy" id="quay-open" type="button" hidden>Deliver a picture</button>
       <button class="local-toy" id="reed-open" type="button" hidden></button>
+      <button id="heron-open" type="button" class="local-toy" hidden>Watch the heron</button>
       <button class="local-toy" id="counter-open" type="button" hidden></button>
       <button class="local-toy" id="market-open" type="button" hidden>Market</button>
       <button class="local-toy" id="garden-open" type="button" hidden>Garden book</button>
@@ -330,12 +437,51 @@
     </div>
   </dialog>
 
+  <dialog id="herons" aria-labelledby="heron-title">
+    <div class="dialog-heading">
+      <h1 id="heron-title" tabindex="-1">How many herons?</h1>
+      <button type="button" id="heron-sound" data-mute-world aria-label="Mute world sounds" aria-pressed="false"></button>
+      <button type="button" id="heron-close" aria-label="Leave the pool">×</button>
+    </div>
+    <div id="heron-pool">
+      <canvas width="1536" height="1024" aria-hidden="true"></canvas>
+      <div id="heron-birds" role="group" aria-label="Pick a leader">
+        <button type="button" aria-label="Let the tall heron lead"></button>
+        <button type="button" aria-label="Let the heron on the left lead" hidden></button>
+        <button type="button" aria-label="Let the little heron lead" hidden></button>
+      </div>
+      <button type="button" id="heron-water" aria-label="Touch the reflection"></button>
+    </div>
+    <div id="heron-play">
+      <p id="heron-reply" role="status"></p>
+      <div id="heron-moves">
+        <button type="button" data-pose="bow">Bow</button>
+        <button type="button" data-pose="leg">One leg</button>
+        <button type="button" data-pose="wings">Wings</button>
+        <button type="button" id="heron-splash">Splash</button>
+      </div>
+      <div id="heron-tools">
+        <button type="button" id="heron-restart">Start again</button>
+        <button type="button" id="heron-still">Still water</button>
+        <button type="button" id="heron-page" hidden>The old map</button>
+      </div>
+    </div>
+    <p id="heron-memory" hidden>Pip asks, “Which heron read the flood post?”</p>
+  </dialog>
+
   <dialog id="keeper" aria-labelledby="keeper-title">
     <div class="dialog-heading">
       <div>
         <span id="keeper-chapter">After the Storm</span>
         <h1 id="keeper-title" tabindex="-1">Pip’s parcel</h1>
       </div>
+      <button id="keeper-turn" type="button" aria-label="Read on" aria-controls="keeper-book" hidden>
+        <svg aria-hidden="true" viewBox="0 0 44 50">
+          <path d="M3 2H41V47L22 40L3 47Z" fill="#ad4228" stroke="#713421" stroke-width="2"/>
+          <path d="M7 3V40M37 3V40" stroke="#ffcb84" stroke-width="2" stroke-dasharray="3 2"/>
+          <path d="M22 9V31M12 21L22 31L32 21" fill="none" stroke="#fff6c9" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
       <button id="keeper-hear" type="button" hidden>Hear</button>
       <button id="keeper-sound" data-mute-world aria-label="Mute world sounds" aria-pressed="false"></button>
       <button id="keeper-close" aria-label="Close the story">×</button>
@@ -363,9 +509,71 @@
     </div>
   </dialog>
 
+  <dialog id="letter-cat" aria-labelledby="cat-title">
+    <div class="dialog-heading">
+      <h1 id="cat-title" tabindex="-1">One for the cat</h1>
+      <button type="button" id="cat-sound" data-mute-world aria-label="Mute world sounds" aria-pressed="false"></button>
+      <button type="button" id="cat-close" aria-label="Leave the cat">×</button>
+    </div>
+    <div id="cat-counter">
+      <canvas width="1536" height="1024" aria-hidden="true"></canvas>
+      <button type="button" id="cat-pet" aria-label="Pet the cat"></button>
+      <button type="button" id="cat-toy" aria-label="Open the little envelope"></button>
+    </div>
+    <div id="cat-play">
+      <p id="cat-reply" role="status"></p>
+      <div id="cat-controls">
+        <button type="button" id="cat-open">Open letter</button>
+        <button type="button" id="cat-stroke">Stroke</button>
+        <button type="button" id="cat-on" hidden>On the book</button>
+        <button type="button" id="cat-behind" hidden>Behind it</button>
+        <button type="button" id="cat-high" hidden>Up high</button>
+        <button type="button" id="cat-nap">Nap</button>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="paris-windows" aria-labelledby="window-title">
+    <div class="dialog-heading">
+      <h1 id="window-title" tabindex="-1">At the windows</h1>
+      <button type="button" id="window-sound" data-mute-world aria-label="Mute world sounds" aria-pressed="false"></button>
+      <button type="button" id="window-close" aria-label="Back to the bookstall">×</button>
+    </div>
+    <div id="window-desk">
+      <figure>
+        <div id="window-frame" tabindex="0" role="group" aria-label="Look for two people at their windows"
+             aria-describedby="window-directions window-reply"></div>
+        <figcaption>Quai des Grands-Augustins · Paris, 1910</figcaption>
+      </figure>
+      <div id="window-folio">
+        <p id="window-reply" role="status"></p>
+        <div id="window-pair">
+          <button type="button" id="window-high" aria-expanded="false">
+            <span class="shutters" aria-hidden="true">
+              <canvas width="256" height="256"></canvas>
+              <i></i><i></i>
+            </span>
+            <span>By the roof</span>
+          </button>
+          <button type="button" id="window-low" aria-expanded="false">
+            <span class="shutters" aria-hidden="true">
+              <canvas width="256" height="256"></canvas>
+              <i></i><i></i>
+            </span>
+            <span>By the sign</span>
+          </button>
+        </div>
+        <p id="window-help">Open a shutter for a closer look.</p>
+        <button type="button" id="window-again">Start again</button>
+        <span id="window-directions">Tap or drag on the photo. Or use arrow keys, then Enter.</span>
+      </div>
+    </div>
+  </dialog>
+
   <dialog id="bookstall" aria-labelledby="book-title">
     <div class="dialog-heading">
       <h1 id="book-title">Lucie’s bookstall</h1>
+      <button type="button" id="book-cat" aria-label="Play with the cat" hidden></button>
       <button id="book-hear" hidden>Hear</button>
       <button id="book-sound" data-mute-world aria-label="Mute world sounds" aria-pressed="false"></button>
       <button id="book-close" aria-label="Back to Paris archive">×</button>
@@ -393,6 +601,7 @@
           <div id="book-tools">
             <button id="book-lens">Put glass away</button>
             <button id="book-keep">Bookmark</button>
+            <button type="button" id="book-seek" hidden>Find two people</button>
           </div>
         </div>
         <div id="book-calendar" hidden>
@@ -415,7 +624,7 @@
         <div id="book-label" hidden></div>
       </div>
       <div id="book-post">
-        <div id="book-stall" aria-hidden="true"></div>
+        <button type="button" id="book-stall" aria-label="Visit the cat"></button>
         <div id="book-intro">
           <h2>A letter for Lucie</h2>
           <p>Can you find a boat, a face at a window and a wooden railing?</p>
@@ -430,6 +639,7 @@
           <div id="book-slip">
             <span id="book-sketch"></span>
             <h2 id="book-question" aria-live="polite"></h2>
+            <button type="button" id="book-find" hidden>Look closer</button>
           </div>
           <p id="book-ask">Which clue can tell us?</p>
           <div id="book-stamps" role="group" aria-labelledby="book-ask" aria-describedby="book-question">
@@ -790,7 +1000,7 @@
   <dialog id="counter" aria-labelledby="counter-title">
     <div class="dialog-heading">
       <div id="counter-ask">
-        <h1 id="counter-title"></h1>
+        <h1 id="counter-title" aria-live="polite"></h1>
         <div id="order-sample" role="img"></div>
         <button id="play-part" type="button" hidden></button>
       </div>
@@ -961,6 +1171,7 @@
       <div id="counter-work">
         <div id="counter-stage">
           <div id="counter-picture" aria-hidden="true"></div>
+          <div id="counter-faces" role="group" aria-label="Cream moustaches" hidden></div>
           <div id="counter-spots" role="group"></div>
         </div>
         <div id="counter-tools" role="group"></div>
@@ -972,6 +1183,7 @@
           <button id="counter-next" type="button">Next</button>
           <button id="counter-tune" type="button" hidden>My tune</button>
           <button id="counter-memory" type="button" hidden></button>
+          <button id="counter-compare" type="button" hidden></button>
           <button id="counter-go" type="button"></button>
         </div>
       </div>
@@ -1111,6 +1323,73 @@
     </div>
   </dialog>
 
+  <dialog id="breakfast" aria-labelledby="breakfast-title" aria-describedby="breakfast-words">
+    <div class="dialog-heading">
+      <h1 id="breakfast-title">Where’s Duckling?</h1>
+      <button id="breakfast-sound" data-mute-world type="button" aria-label="Mute world sounds" aria-pressed="false"></button>
+      <button id="breakfast-close" type="button" aria-label="Close breakfast">×</button>
+    </div>
+    <div id="breakfast-stage">
+      <canvas width="1920" height="960" aria-hidden="true"></canvas>
+      <div role="group" aria-label="On the baker’s counter">
+        <button type="button" aria-label="Look under the bowl"></button>
+        <button type="button" aria-label="Look behind the tin"></button>
+        <button type="button" aria-label="Look in the hat"></button>
+      </div>
+    </div>
+    <div id="breakfast-footer">
+      <p id="breakfast-words" role="status"></p>
+      <button id="breakfast-again" type="button" hidden>Hide again</button>
+    </div>
+  </dialog>
+
+  <dialog id="clockwork" aria-labelledby="clockwork-title" aria-describedby="clockwork-status">
+    <form method="dialog" class="dialog-heading">
+      <h1 id="clockwork-title">Bobbin’s box</h1>
+      <div class="dialog-actions">
+        <button id="clockwork-help" type="button" aria-expanded="false">Show me</button>
+        <button id="clockwork-sound" data-mute-world type="button" aria-label="Mute world sounds" aria-pressed="false"></button>
+        <button type="submit" aria-label="Close toy">×</button>
+      </div>
+    </form>
+    <canvas id="clockwork-track" aria-hidden="true" width="1800" height="940"></canvas>
+    <p id="clockwork-status" role="status" aria-atomic="true"><span></span> <span class="spoken"></span></p>
+    <div id="clockwork-tools">
+      <button id="clockwork-undo" type="button">Undo</button>
+      <button id="clockwork-wind" type="button" aria-label="Wind">
+        <svg viewBox="0 0 44 44" aria-hidden="true">
+          <g fill="#f9c654" stroke="#5d331e" stroke-width="2.6">
+            <path fill-rule="evenodd" d="M22 15C14 -3 1 3 2 14C2 22 10 25 17 22L17 38Q22 42 27 38V22C34 25 42 22 42 14C43 3 30 -3 22 15ZM9 14A3.6 3.6 0 1 0 16.2 14A3.6 3.6 0 1 0 9 14M28 14A3.6 3.6 0 1 0 35.2 14A3.6 3.6 0 1 0 28 14"/>
+            <circle cx="22" cy="22" r="5.6" fill="#fff7b3"/>
+          </g>
+        </svg>
+        Wind <span id="clockwork-count">0</span>
+      </button>
+      <button id="clockwork-go" type="button">Go</button>
+      <button id="clockwork-again" type="button" hidden>Again</button>
+    </div>
+  </dialog>
+
+  <dialog id="island-nest" aria-labelledby="nest-title" aria-describedby="nest-hint">
+    <div class="dialog-heading">
+      <h1 id="nest-title">A dragon’s lullaby</h1>
+      <button id="nest-sound" type="button" data-mute-world aria-label="Mute world sounds" aria-pressed="false"></button>
+      <button id="nest-close" type="button" aria-label="Close nest">×</button>
+    </div>
+    <button type="button" id="nest-field" aria-label="Hum to the little dragon" aria-describedby="nest-hint" autofocus>
+      <canvas id="nest-song" width="1080" height="1080"></canvas>
+    </button>
+    <div id="nest-verse">
+      <p id="nest-hint">Ember hummed to the dragons. <strong>Draw a tune on the egg.</strong></p>
+      <div id="nest-keys">
+        <button type="button" id="nest-low"><span aria-hidden="true">♪</span>Low hum</button>
+        <button type="button" id="nest-high"><span aria-hidden="true">♪</span>High hum</button>
+        <button type="button" id="nest-ember"><span aria-hidden="true">♫</span>Ember’s hum</button>
+      </div>
+      <p id="nest-reply" role="status"></p>
+    </div>
+  </dialog>
+
   <dialog id="barn-request" aria-labelledby="barn-title">
     <form method="dialog" class="dialog-heading">
       <h1 id="barn-title">Can you mend my barn?</h1>
@@ -1119,9 +1398,29 @@
         <button id="close-request" type="submit" aria-label="Close request">×</button>
       </div>
     </form>
+    <section id="pip-leak" aria-label="The hole in Pip’s roof" hidden>
+      <div id="pip-window">
+        <canvas width="1280" height="570" aria-hidden="true"></canvas>
+        <button id="pip-nose" type="button"><span>Pip’s nose</span></button>
+        <button id="pip-bucket" type="button"><span>Catch a drip</span></button>
+      </div>
+      <p id="pip-aside" role="status"></p>
+    </section>
+    <section id="skiff-welcome" hidden>
+      <img id="skiff-seat" src="./art/island-crossing.webp" width="1440" height="600"
+        alt="Otter offers you a seat in the blue-striped boat. A path of sunlight leads to the island.">
+      <div>
+        <p>“She floats! I saved you the front seat.”</p>
+        <div class="dialog-actions">
+          <button type="button" id="skiff-board">Sail to the island</button>
+          <button type="button" id="skiff-stay">Stay ashore</button>
+        </div>
+      </div>
+    </section>
     <div id="neighbour" aria-hidden="true"></div>
     <div id="barn-reveal" aria-hidden="true" hidden></div>
     <div id="barn-pictures" class="recipe-pictures" role="group" aria-label="The barn recipe"></div>
+    <p id="pip-thanks" hidden></p>
     <p id="potion-target"></p>
     <div class="dialog-actions">
       <button id="help-neighbour" type="button">I’ll help</button>
@@ -1130,6 +1429,30 @@
       <button id="deliver-potion" type="button" hidden>Offer potion</button>
       <button id="repaint-site" type="button" hidden>Paint it</button>
       <button id="make-with-pip" type="button" hidden>Make a lantern with Pip</button>
+    </div>
+    <button id="pip-story" type="button" aria-labelledby="pip-book" hidden>
+      <svg viewBox="0 0 68 48" aria-hidden="true" fill="none" stroke="#69412c" stroke-width="2" stroke-linejoin="round">
+        <path d="M3 13 12 4 60 6 66 14 62 42 8 45Z" fill="#d09c5e"/>
+        <path d="M4 13 57 15 54 44 8 45Z" fill="#f2cc8a"/>
+        <path d="M3 13 12 4 60 6 57 15Z" fill="#ffebc0"/>
+        <path d="M14 40Q17 33 22 37T31 43H12M50 30Q49 39 39 43L53 42Z" fill="#d5ad73" stroke="none"/>
+        <path d="M34 6 29 15 30 44M6 27 55 28 65 22M57 15 54 43"/>
+        <path d="M30 27Q7 3 13 23Q14 30 30 27Q53 5 46 24Q44 29 30 27M27 26 19 34M31 26 35 35" stroke="#814126" stroke-width="2.8"/>
+        <circle cx="30" cy="26" r="5.5" fill="#bf4932"/>
+        <path d="M44 14 50 11 63 22 54 32 42 21Z" fill="#fff4d8"/>
+        <path d="M41 21Q36 18 32 22M52 17l-6 6m10-3-6 6m-1-6 4 3"/>
+      </svg>
+      <span><span id="pip-book"></span><small id="pip-line">“Look what washed up!”</small></span>
+    </button>
+    <div id="shop-games">
+      <button id="breakfast-open" type="button" hidden>
+        <canvas width="400" height="240" aria-hidden="true"></canvas>
+        <span>Find Duckling</span>
+      </button>
+      <button id="clockwork-open" type="button" aria-label="Wind up the mouse" hidden>
+        <canvas width="332" height="190" aria-hidden="true"></canvas>
+        <span><strong id="clockwork-business"></strong>Wind up the mouse</span>
+      </button>
     </div>
     <section id="paint-panel" hidden>
       <h2>Choose a colour</h2>
@@ -1142,8 +1465,61 @@
     </section>
     <p id="barn-result" class="reaction" role="status"><span data-picture aria-hidden="true"></span><span data-message></span></p>
   </dialog>
+  <dialog id="whale-sky" aria-label="A whale over Willowbank" aria-describedby="whale-status">
+    <canvas id="whale-picture" aria-hidden="true"></canvas>
+    <div id="whale-tools">
+      <button type="button" id="whale-school"><canvas width="96" height="96" aria-hidden="true"></canvas><span></span></button>
+      <h1>A whale over Willowbank</h1>
+      <button type="button" id="whale-show" aria-label="Show me how the stars lend hats">?</button>
+      <button type="button" id="whale-sound" data-mute-world aria-label="Mute world sounds" aria-pressed="false"></button>
+      <button type="button" id="whale-close" aria-label="Back to the path">×</button>
+    </div>
+    <div id="whale-field" role="group" aria-label="Draw a trail or choose a star">
+      <button type="button" id="crown-star" aria-label="Crown star" aria-pressed="false"></button>
+      <button type="button" id="flower-star" aria-label="Flower star" aria-pressed="false"></button>
+      <button type="button" id="bow-star" aria-label="Bow star" aria-pressed="false"></button>
+    </div>
+    <div id="whale-feet">
+      <button type="button" id="whale-turn" disabled><svg viewBox="0 0 28 24" aria-hidden="true"><path d="M6 9H19A6 6 0 0 1 19 21H12M11 2L4 9L11 16" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></svg> Turn back</button>
+      <p role="status" id="whale-status"></p>
+      <button type="button" id="whale-new"><span aria-hidden="true">✦</span> New sky</button>
+    </div>
+    <dialog id="whale-hint" aria-labelledby="whale-hint-title">
+      <h1 id="whale-hint-title">Who lends the hat?</h1>
+      <canvas width="960" height="546" role="img" aria-label="Swim from the crown star to the bow star and wear a bow. Swim back and wear a crown."></canvas>
+      <p>The last star you visit! Close to wear it. To take it off, pick New sky and close.</p>
+      <p>Try any trail. You keep your school.</p>
+      <button type="button" id="whale-continue">Try it</button>
+    </dialog>
+  </dialog>
+  <dialog id="shadow-theatre" aria-labelledby="shadow-title" aria-describedby="shadow-school shadow-status shadow-cast">
+    <div class="dialog-heading">
+      <h1 id="shadow-title">Wick’s hat trick</h1>
+      <button id="shadow-sound" type="button" data-mute-world aria-label="Mute world sounds" aria-pressed="false"></button>
+      <button id="shadow-close" type="button" aria-label="Back to the cauldron">×</button>
+    </div>
+    <div id="shadow-show">
+      <canvas id="shadow-stage" width="1920" height="1160" aria-hidden="true"></canvas>
+      <div id="shadow-lamps" role="group" aria-label="Slide the lamp">
+        <button type="button" id="shadow-left" aria-label="Lamp left">Left</button>
+        <button type="button" id="shadow-middle" aria-label="Lamp middle">Middle</button>
+        <button type="button" id="shadow-right" aria-label="Lamp right">Right</button>
+      </div>
+    </div>
+    <div id="shadow-programme">
+      <div id="shadow-school"></div>
+      <p id="shadow-status" role="status"></p>
+      <p id="shadow-cast"></p>
+      <div id="shadow-tools">
+        <button id="shadow-wick" type="button">Lift Wick</button>
+        <button id="shadow-help" aria-expanded="false" type="button">Show me</button>
+        <button id="shadow-loan" type="button"></button>
+      </div>
+    </div>
+  </dialog>
+
   <dialog id="cauldron-panel" aria-labelledby="cauldron-title">
-    <form method="dialog" class="dialog-heading">
+    <form id="leave-cauldron" method="dialog" class="dialog-heading">
       <h1 id="cauldron-title">Cauldron</h1>
       <div class="dialog-actions">
         <button data-mute-world type="button" aria-label="Mute world sounds" aria-pressed="false"><svg viewBox="0 0 32 32" aria-hidden="true"><g stroke="#523921" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><path d="M3 12h6l9-7v22l-9-7H3z" fill="#ebae48"/><path class="sound" d="M22 11q5 5 0 10M26 7q8 9 0 18" fill="none"/><path class="quiet" d="M22 12l7 8m0-8l-7 8" stroke="#933224"/></g></svg></button>
@@ -1185,12 +1561,16 @@
       </details>
       <button id="stir" type="button" aria-label="Stir">Stir</button>
     </div>
-    <p id="mix-done" hidden></p>
+    <div id="mix-done" hidden>
+      <span id="mix-message"></span>
+      <button type="submit" form="leave-cauldron" id="carry-potion" hidden>Carry the potion</button>
+      <button type="button" id="cast-spell" hidden></button>
+    </div>
+    <p id="round-message" class="reaction" role="status"><span data-picture aria-hidden="true"></span><span data-message></span></p>
     <section id="school-choice" hidden>
-      <h2>Choose your magic</h2>
+      <h2>Choose your magic <span>now or later</span></h2>
       <div id="school-options" class="dialog-actions"></div>
     </section>
-    <p id="round-message" class="reaction" role="status"><span data-picture aria-hidden="true"></span><span data-message></span></p>
   </dialog>
 
   <script type="module">
