@@ -78,6 +78,7 @@ def play(page, context, origin):
     use(page, 1656, 552, 'Visit the first shop')
     expect(page.get_by_role('button', name='Paint it', exact=True)).to_be_visible()
     before = farm['get_farms'](page)
+    expect(invitation).to_have_accessible_description('Toy shop')
     invitation.tap()
     expect(page.locator('#clockwork-title')).to_contain_text(re.compile('Toy shop', re.I))
     expect(wind).to_be_focused()
@@ -109,8 +110,11 @@ def play(page, context, origin):
     expect(count).to_have_text('0')
     for _ in range(4):
         wind.tap()
-    tap(page, 'Go')
+    page.emulate_media(reduced_motion='no-preference')
+    toy.get_by_role('button', name='Go', exact=True).press('Enter')
+    page.keyboard.press('Shift+Tab')
     expect(toy).to_have_attribute('data-result', 'catch')
+    expect(toy.get_by_role('button', name='Again', exact=True)).to_be_focused()
     tap(page, 'Close toy')
     expect(invitation).to_be_focused()
     assert farm['get_farms'](page) == before, 'toy outcomes, help and replay must not write the farm'

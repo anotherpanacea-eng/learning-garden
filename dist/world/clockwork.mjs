@@ -110,7 +110,7 @@ export function attachClockwork({playSound, stopNotes, stopHearing}) {
     at = move.end;
     wind = 0;
     running = false;
-    const focusAgain = document.activeElement === go;
+    const focusAgain = tools.contains(document.activeElement);
     result = move.result;
     if (result === 'past') direction *= -1;
     controls();
@@ -282,6 +282,8 @@ export function attachClockwork({playSound, stopNotes, stopHearing}) {
     trim = COLOURS[place?.colour] ?? '#e96349';
     open.style.setProperty('--trim', trim);
     open.querySelector('strong').textContent = shop?.name ?? '';
+    if (shop) open.setAttribute('aria-describedby', 'clockwork-business');
+    else open.removeAttribute('aria-describedby');
     part('title').textContent = shop?.name ?? 'Bobbin’s box';
     shopSign(open.querySelector('canvas'), business);
   };
