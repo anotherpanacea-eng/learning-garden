@@ -195,8 +195,20 @@ def temporary_visit(page):
     assert not data['places'] and not data['picked']
     tap(page, 'Stay')
     tap(page, 'Open valley map')
-    expect(page.get_by_role('button', name='Light the lantern')).to_be_visible()
-    print('Phone portrait: a temporary craft survives the activity door and can be backed up.')
+    tap(page, 'Light the lantern')
+    tap(page, 'Back to the path')
+    # Between landmarks there is no current stop, even with a delivery in hand.
+    near = page.locator('#nearby-place')
+    expect(near).to_be_visible()
+    page.keyboard.down('ArrowDown')
+    expect(near).to_be_hidden()
+    page.keyboard.up('ArrowDown')
+    tap(page, 'Open valley map')
+    expect(page.locator('#valley-stops [aria-current=true]')).to_have_count(0)
+    tap(page, 'Go to Willowbank')
+    tap(page, 'Hang the lantern')
+    expect(page.locator('#day-text')).to_contain_text('leaf')
+    print('Phone portrait: a temporary craft survives the activity door, backup and a detour on foot.')
 
 
 def main():

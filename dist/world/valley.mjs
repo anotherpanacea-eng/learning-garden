@@ -532,7 +532,7 @@ export function attachValley(scene, round, farms, library, audio) {
       }
     }
     const leaving = {hang: 'farm', cloth: 'cafe', fly: 'mill', dusk: 'ferry'};
-    const settingOut = kept || (current.id === leaving[day.phase] && (view === 'made' || carrying));
+    const settingOut = kept || (current && current.id === leaving[day.phase] && (view === 'made' || carrying));
     if (!scene.flying && folded && settingOut) {
       const walk = button(day.phase === 'dusk' ? 'Walk home' : 'Walk with Wick', () => {
         panel.close();
