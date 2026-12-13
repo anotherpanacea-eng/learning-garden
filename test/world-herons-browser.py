@@ -103,7 +103,8 @@ def play(page):
     assert book['records'](page) == before
 
     story.update(tables=6, page=True, reading='original')
-    copy['progress']['marsh'] = {'morning': 1, 'later': 4}
+    copy['progress'].update(marsh={'morning': 1, 'later': 4}, mail={'carried': 'shell'},
+                            day={'phase': 'fly', 'lantern': 'blue', 'colour': 'coral'})
     book['valley']['import_copy'](page, json.dumps(copy).encode(), 'Snail')
     before = book['records'](page)
     page.context.set_offline(True)
@@ -112,6 +113,7 @@ def play(page):
     tap(page, 'Back to the path')
     walk['assert_still'](page)
     walk['tap_visible'](page, 778, 813)
+    expect(page.locator('#mail-info')).to_contain_text('shell')
     portrait = page.get_by_role('button', name='Play frog calls, morning 1, later 4')
     expect(portrait).to_have_class(re.compile('counting'))
     invite.tap()

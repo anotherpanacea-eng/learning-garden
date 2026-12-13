@@ -290,7 +290,7 @@ export function attachValley(scene, round, farms, library, audio) {
   const approachFrog = () => marsh;
   function hearFrog() {
     open('arrival');
-    river.listen(craft.querySelector('.play-portrait'));
+    craft.querySelector('.play-portrait')?.click();
   }
   function marshAt(point) {
     if (scene.flying) return;
