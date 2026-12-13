@@ -33,6 +33,7 @@ export function attachFirstPage(scene, round, farms, refresh, audio, serve, town
   const dialog = byId('keeper'), tag = byId('story-tag'), link = byId('story-map');
   const barn = byId('pip-story'), barnLabel = byId('pip-book');
   const hear = el('hear'), actions = el('buttons'), amounts = el('readings');
+  el('title').setAttribute('aria-describedby', 'keeper-chapter');
   const voiceStatus = document.createElement('p');
   voiceStatus.id = 'voice-keeper-status';
   voiceStatus.setAttribute('role', 'status');
@@ -148,6 +149,7 @@ export function attachFirstPage(scene, round, farms, refresh, audio, serve, town
       if (words.open && words.isConnected) words.scrollIntoView({block: 'nearest'});
     });
     el('words').replaceChildren(words);
+    if (pack.map.continuation) el('words').append(paragraph(pack.map.continuation));
     el('notes').append(paragraph(pack.map.limit));
   }
   function updateVoice() {
@@ -299,6 +301,7 @@ export function attachFirstPage(scene, round, farms, refresh, audio, serve, town
     scene.stopWalking();
     byId('header-buttons').querySelector('details').open = false;
     audio.stopHearing();
+    el('chapter').textContent = '';
     el('title').textContent = barnLabel.textContent;
     el('wait').textContent = 'Opening…';
     el('wait').hidden = false;

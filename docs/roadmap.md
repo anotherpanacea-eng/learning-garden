@@ -98,6 +98,8 @@ Home now opens the world. The Willowbank Library opens the earlier After the Sto
 
 #### Willowbank on December 12
 
+The [story bookmark](https://github.com/anotherpanacea-eng/learning-garden/pull/620#issuecomment-7674014798) marks the latest published Keeper’s Page with “To be continued…” while the other activities stay open.
+
 [Play Willowbank](https://after-the-storm-learning.anotherpanacea.workers.dev/world/). Open **Story** to follow Pip from the storm to the welcome-back supper. Choose **Ask around** to show the neighbours the label. Serve six tables to reach the first Keeper’s Page. Pick the same farm after sleep to find the page again. A separate day’s work takes a lantern to the café and a pennant to the ferry.
 
 The [December 13 release](https://github.com/anotherpanacea-eng/learning-garden/pull/615#issuecomment-7671401269) lets you guide Rabbit home and race a paper boat in the morning. On the path, choose **Keep farm**, pick a picture and press **Create farm**. When you return, **Story** shows how many supper tables you served until you read the old map.
