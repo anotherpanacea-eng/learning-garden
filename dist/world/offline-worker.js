@@ -1,6 +1,6 @@
 /* Generated for dist/world by scripts/build-world-offline.mjs. */
 const generation = {
-  "fingerprint": "ab396436e68f760fad321765c0f73fbd8d097245284eea2dfd52be56030b99d0",
+  "fingerprint": "cfda1297b30ab34cb16695b90b766a5aba385b775058358d8a6cc7af4f25233c",
   "assets": [
     [
       "archive-core.mjs",
@@ -111,8 +111,12 @@ const generation = {
       "2c01c89851c3d582125781c65fddd613b8ca3b0e346bab4f27d9245a354da0c4"
     ],
     [
+      "evening.css",
+      "002a279dcabf947bbe0eb15907cffd12839bbff264c2683ce00b3160610b037d"
+    ],
+    [
       "evening.mjs",
-      "1f0cd86a6041385b0de5169d87bf426dd0650e46b010fa43e1647af8f010d6c9"
+      "0e1c0705f8d88a083c5ab8e552e382b181f2c169838167666c737cbae564eb73"
     ],
     [
       "farm-data.mjs",
@@ -160,7 +164,7 @@ const generation = {
     ],
     [
       "index.html",
-      "50c290e4ef84bb2c1c2580a217ab0e1107a6c237c6d7af5bf022c9ba60901529"
+      "904c5a9db8b9eee6ee4e2394a31afa4b997adea02e24df7efa42fe2f28daeed5"
     ],
     [
       "invitation.css",
@@ -173,6 +177,10 @@ const generation = {
     [
       "landscape.mjs",
       "54e21f60b28484d301745ea8b7749e292b88f301ab37ddf6f9ac49ac74f6dd5d"
+    ],
+    [
+      "lantern-river.mjs",
+      "6fbfd9ba2280e8eaf4e60ed4f17586a3a2c373bd6ea73f1b8c59f97b5ab65b1d"
     ],
     [
       "library-door.mjs",
@@ -295,6 +303,10 @@ const generation = {
       "7da940ab90d8249ca8d15b12f7b52baa3fdc7727d3d9ae6fed84854c9fa88a8f"
     ],
     [
+      "river-picture.mjs",
+      "0c0861711b57b512a5fe8ba6ef651798ed4e7f2c825a1bdf6df051863c13ab17"
+    ],
+    [
       "riverbank.mjs",
       "a61d5eed9bfd0a053db59b7f9f8e18c90866a204aac14a8d4ff142b85226f3b1"
     ],
@@ -320,7 +332,7 @@ const generation = {
     ],
     [
       "valley.mjs",
-      "47df4857d6e7924e451ee757519bc8f022fd258e88b5aa0ce95362a07b81c41c"
+      "a5992f3cc5321b5f14b5ec3e143ced66f5f9f93172c5979c786d23b9b174aa22"
     ],
     [
       "vendor/phaser.esm.min.js",

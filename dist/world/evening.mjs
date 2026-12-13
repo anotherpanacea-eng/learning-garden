@@ -1,4 +1,7 @@
 import {valley} from './core.mjs';
+import {drawWick} from './wick.mjs';
+import {boatPoint, riverSignals} from './lantern-river.mjs';
+import {drawDucklings, drawFrog} from './river-picture.mjs';
 
 const ink = '#4a3041';
 const cream = '#fff1b7';
@@ -6,7 +9,7 @@ const {sin, cos, PI} = Math;
 
 // A painted bank and a moving river, viewed from the opposite shore.
 // Coordinates are on an 800 x 400 spread, with two device pixels per unit.
-export function playEvening(host, day) {
+export function playEvening(host, day, audio) {
   const lantern = valley.colours[day.lantern] ?? valley.colours.coral;
   const pennant = valley.colours[day.pennant] ?? valley.colours.blue;
   const canvas = document.createElement('canvas');
@@ -206,7 +209,7 @@ export function playEvening(host, day) {
     c.restore();
   }
 
-  function lights(t, progress) {
+  function lights(t, progress, answer) {
     const fade = offset => Math.min(1, Math.max(0, progress * 5 - offset));
     windowLight(688, 125, 23, 23, fade(2));
     windowLight(714, 180, 26, 35, fade(3));
@@ -223,7 +226,8 @@ export function playEvening(host, day) {
       line('M-11 15h22m-22 49h22', ink, 6);
       line('M-10 15H9M-10 64H9M-2 71l-2 8m6 -8l2 8', '#f3b24d', 3);
     });
-    const wave = 5 * sin(t * 3.2), tip = 8 * sin(t * 3.2 - .95);
+    const gust = answer?.sent === 'flag' ? Math.max(0, 1 - answer.age / 1.5) : 0;
+    const wave = (5 + gust * 9) * sin(t * 3.2), tip = (8 + gust * 14) * sin(t * 3.2 - .95);
     path(`M476 101C452 ${95 + wave} 433 ${120 - wave} 399 ${112 + tip}
       Q439 ${142 - wave} 476 146Z`, pennant, ink, 2.5);
     line(`M474 141Q442 ${138 - wave} 407 ${115 + tip}`, '#ffcf58', 4);
@@ -231,12 +235,12 @@ export function playEvening(host, day) {
   }
 
   // A small, laden visiting boat. Its passenger steers by the café light.
-  function crossing(t, progress) {
-    const ease = 1 - (1 - progress) ** 2;
-    const x = 67 + 267 * ease, y = 231 + 50 * ease + 1.9 * sin(2.5 * t);
+  function crossing(t, progress, answer) {
+    const ease = answer ? progress : 1 - (1 - progress) ** 2;
+    const {x, y} = boatPoint(ease);
     const stroke = 2 * PI * 3 * progress;
     const pull = sin(stroke) * (1 - progress ** 8), lift = 1 - cos(stroke);
-    at(x, y, .62 + .38 * ease, () => {
+    at(x, y + 1.9 * sin(2.5 * t), .62 + .38 * ease, () => {
       oval(0, 6, 93, 7, '#172f50a6');
       for (let i = 0; i < 5; i++) {
         const drift = sin(t * 2 + i * 4) * 8;
@@ -246,20 +250,21 @@ export function playEvening(host, day) {
       line('M-75 1q-19 -6 -38 0m56 4q-29 2 -42 7m140 -8q22 5 46 -5', '#c3d0bf', 2);
       c.rotate(.026 * sin(2.5 * t + .6));
       path('M-83 -31Q-15 -47 86 -39L71 -8L-65 -7Z', '#754340', ink, 2.5);
+      const shaded = answer && !answer.lit;
       for (const [cx, cy] of [[-52, -28], [-30, -39], [-11, -26]]) {
         at(cx, cy, 1, () => {
-          path('M-12 8L-12 -8L8 -10L12 6Z', '#cb8652', ink);
-          line('M-12 -2L10 -4M-3 -9L-2 8', '#ffdc8d', 2);
+          path('M-12 8L-12 -8L8 -10L12 6Z', shaded ? '#715267' : '#cb8652', ink);
+          line('M-12 -2L10 -4M-3 -9L-2 8', shaded ? '#967583' : '#ffdc8d', 2);
         });
       }
       // Rabbit ears and a scarf that settles as the boat slows down.
       at(12, -57, 1, () => {
-        path('M-17 35Q-24 3 0 2Q18 3 18 33Z', '#3967a0', ink, 2.2);
+        path('M-17 35Q-24 3 0 2Q18 3 18 33Z', shaded ? '#2f4268' : '#3967a0', ink, 2.2);
         path(`M-6 8Q-22 ${-1 + sin(t * 5) * 3} -37 ${8 + ease * 9}L-30 18Q-20 9 -3 16Z`, '#e9724e', ink, 2);
         oval(-12 - pull * 2, -23, 6, 20, '#ffdfab', ink, -.4 - pull * .13);
         oval(1, -22, 6, 22, '#fff1c9', ink, -.13);
         oval(1, -25, 2.6, 14, '#df927c', null, -.13);
-        path('M-16 -3C-15 -26 10 -24 14 -9Q29 -5 17 4Q-8 15 -16 -3Z', '#ffecc3', ink, 2);
+        path('M-16 -3C-15 -26 10 -24 14 -9Q29 -5 17 4Q-8 15 -16 -3Z', shaded ? '#d5aca2' : '#ffecc3', ink, 2);
         if (t % 4.2 < .16 && t > 1) line('M5 -8q3 3 6 0', ink, 2);
         else oval(8, -8, 2.3, 2.8, ink);
         oval(19, -5, 3, 2, ink);
@@ -280,6 +285,7 @@ export function playEvening(host, day) {
       oval(grip, -39, 6, 5, '#ffecc3', ink);
       oval(blade, depth, 14, 4.5, '#c87841', ink, Math.atan2(-39 - depth, grip - blade));
       if (depth > 9) oval(blade, depth + 2, 18, 1.6, '#a9cdda');
+      if (answer) return;
       line('M68 -38L67 -65L52 -65V-59', ink, 3);
       halo(52, -50, 35, '#ffc052df');
       path('M45 -56H59L57 -42H47Z', cream, '#824731', 2);
@@ -298,6 +304,122 @@ export function playEvening(host, day) {
         }
       });
     }
+  }
+
+  // Light is an answer the other bank can see. A short trail on the river
+  // points from the working lamp to the newly illuminated cargo.
+  function replyOnWater(t, state) {
+    const {x, y} = boatPoint(state.progress);
+    if (state.lit) {
+      const beam = c.createLinearGradient(520, 160, x, y);
+      beam.addColorStop(0, '#ffeb8a50');
+      beam.addColorStop(1, '#ffb45c0a');
+      path(`M538 164L${x - 65} ${y + 12}L${x - 42} ${y - 103}Z`, beam);
+      halo(x + 12, y - 47, 106, '#ffe89799');
+      for (let i = 0; i < 22; i++) {
+        const mix = i / 22;
+        const dx = x + (515 - x) * mix + 16 * sin(i + t);
+        oval(dx, y + 10 + 38 * mix + 6 * cos(4 * i + t), 4 + 3 * sin(i + t), 1.3, '#ffd78d99');
+      }
+    }
+    if (state.sent === 'flag' && state.age < 1.65) {
+      c.save();
+      c.globalAlpha = 1 - state.age / 1.65;
+      for (let i = 0; i < 3; i++) {
+        const reach = 30 + state.age * 165 + i * 21;
+        line(`M${445 - reach} ${270 + 9 * i}q${reach / 2} 21 ${reach} 3`, '#d7ebdf', 2);
+      }
+      c.restore();
+    }
+  }
+
+  function signalPicture(sign, t, x, y, size) {
+    at(x, y, size, () => {
+      if (sign === 'light') {
+        halo(0, 0, 77, '#ffdb64e8');
+        for (let i = 0; i < 8; i++) {
+          const a = i * PI / 4;
+          const r = 48 + 5 * sin(t * 4);
+          line(`M${34 * cos(a)} ${34 * sin(a)}L${r * cos(a)} ${r * sin(a)}`, cream, 3);
+        }
+        line('M-10 -22Q0 -47 10 -22', ink, 4);
+        oval(0, 0, 23, 25, lantern, ink);
+        oval(0, 0, 10, 23, '#fff1a3');
+        line('M-12 -24H12 M-12 24H12', ink, 6);
+        line('M-11 -24H11 M-11 24H11', '#eebb6e', 2);
+      } else {
+        const h = 5 * sin(t * 4);
+        line('M-18 -26L-10 39', ink, 6);
+        line('M-18 -26L-10 39', '#f5ab52', 3);
+        path(`M-17 -24C8 -11 21 ${-34 + h} 58 ${-20 + h}Q19 ${8 + h} -13 17Z`, pennant, ink, 3);
+        line(`M-13 12Q19 ${3 + h} 51 ${-17 + h}`, '#ffdc7c', 4);
+        line(`M-14 -21C8 -10 26 ${-29 + h} 51 ${-20 + h}`, '#fff5d8', 2);
+        oval(-18, -28, 5, 5, cream, ink);
+      }
+    });
+  }
+
+  function passenger(t, state) {
+    const {x, y} = boatPoint(state.progress);
+    const sign = state.call ?? (state.step === 3 ? state.sent : null);
+    if (sign) {
+      const wave = sign === 'flag' ? 5 * sin(t * 4) : 0;
+      const dx = (sign === 'flag' ? 41 : 29) + wave + 11 * state.progress;
+      const dy = -97 - 9 * state.progress + 2 * sin(t * 2.5);
+      const gripY = -34 - 16 * state.progress;
+      const pole = sign === 'flag' ? dx - 10 : dx;
+      at(x, y, 1, () => {
+        line(`M${pole} -28L${pole} ${dy + 23}`, ink, 5);
+        line(`M${pole} -28L${pole} ${dy + 23}`, '#df9254', 2);
+        const arm = `M${10 + 6 * state.progress} ${-27 - 14 * state.progress}Q24 ${gripY + 15} ${pole} ${gripY}`;
+        line(arm, ink, 12);
+        line(arm, '#4779aa', 8);
+        oval(pole, gripY, 6, 7, '#fff0ba', ink);
+      });
+      signalPicture(sign, t, x + dx, y + dy, 1);
+    } else {
+      // A hand to the ear. Now the shore gets to call first.
+      at(x + 38, y - 56 + 3 * sin(4 * t), 1, () => {
+        line('M-22 18Q-5 28 1 1', ink, 12);
+        line('M-22 18Q-5 28 1 1', '#38649d', 8);
+        oval(0, -4, 8, 12, '#fff0bc', ink, .4);
+        line('M12 -14l12 -7M12 -5l13 1M10 3l7 7', cream, 3);
+      });
+    }
+  }
+
+  function procession(t, age) {
+    for (let i = 0; i < 5; i++) {
+      const p = Math.max(0, Math.min(1, (age - .16 * i) / 1.6));
+      if (!p) continue;
+      const x = 18 + (274 - i * 52) * (1 - (1 - p) ** 2);
+      const y = 115 - 49 * sin(p * PI) + 25 * cos(i * .95) + 6 * sin(t * 2 - i);
+      const size = i ? .42 : .7;
+      at(x, y, size, () => {
+        halo(0, 14, 80, '#ffd86fa3');
+        line('M0 16V53', ink, 3);
+        oval(0, 55, 12, 15, lantern, ink);
+        oval(0, 55, 6, 13, cream);
+        line('M-7 41H7 M-7 68H7', ink, 4);
+        c.translate(-48, -48);
+        drawWick(c, lantern, .68 + .32 * sin(13 * t - i));
+      });
+      oval(x, 238 + 7 * i + 6 * cos(t + i), 14, 2, '#ffdf9280');
+    }
+  }
+
+  function carry(t, {x, y, sign}) {
+    const light = sign === 'light';
+    const homeX = light ? 538 : 447, homeY = light ? 165 : 125;
+    const curl = (x + homeX) / 2;
+    line(`M${homeX} ${homeY}Q${curl} ${y + 75} ${x} ${y}`, light ? '#fff4acb8' : '#b0eefccb', 4);
+    if (y > 180) {
+      halo(x, y, 96, light ? '#ffdc73b5' : '#7fccc492');
+      for (let i = 1; i <= 3; i++) {
+        oval(x, y, i * 18, i * 4, null, light ? cream : '#addcde');
+      }
+    }
+    signalPicture(sign, t, x, y - 42, .94);
   }
 
   function reeds() {
@@ -388,12 +510,25 @@ export function playEvening(host, day) {
   startPage();
 
   function draw(t) {
-    const progress = Math.min(1, t / 5.4);
+    const state = game?.frame();
+    const progress = state?.progress ?? Math.min(1, t / 5.4);
     c.drawImage(bank, 0, 0, 800, 400);
     river(t, progress);
-    lights(t, progress);
-    crossing(t, progress);
+    lights(t, progress, state);
+    if (state) replyOnWater(t, state);
+    if (state?.step === 3) {
+      if (state.sent === 'light') procession(t, state.age);
+      else drawDucklings(c, pennant, t, Math.min(1, state.age / 2));
+    }
+    crossing(t, progress, state);
+    if (state) passenger(t, state);
+    c.save();
+    if (state?.sent === 'flag' && state.age < 1.7) {
+      const bend = .09 * sin(state.age * 8) * (1 - state.age / 1.7);
+      c.transform(1, 0, bend, 1, -400 * bend, 0);
+    }
     c.drawImage(foreground, 0, 0, 800, 400);
+    c.restore();
     for (let i = 0; i < 6; i++) {
       const age = (i + 2 * t) % 6, x = 597 - age * 8 + 4 * sin(t + age);
       c.globalAlpha = sin(PI * age / 6);
@@ -412,11 +547,20 @@ export function playEvening(host, day) {
       halo(edge, y, glow * 6, '#ffda5c80');
       oval(edge, y, glow, glow, cream);
     }
+    if (state?.frog) drawFrog(c, state.frog, t, Math.min(1, state.age * 2.7));
+    if (state?.drag) carry(t, state.drag);
   }
 
   host.replaceChildren(canvas);
   const still = matchMedia('(prefers-reduced-motion: reduce)');
   let frame, start, last;
+  let game;
+  if (day.lantern && day.pennant) {
+    const controls = document.getElementById('river-controls');
+    controls.style.setProperty('--flag', pennant);
+    controls.style.setProperty('--lamp', lantern);
+    game = riverSignals(canvas, audio, still, () => draw(still.matches ? 6 : (performance.now() - start) / 1000));
+  }
   function tick(now) {
     if (now - last >= 1000 / 24) {
       draw((now - start) / 1000);
@@ -435,6 +579,7 @@ export function playEvening(host, day) {
   return () => {
     cancelAnimationFrame(frame);
     still.removeEventListener('change', play);
+    game?.stop();
     canvas.remove();
   };
 }

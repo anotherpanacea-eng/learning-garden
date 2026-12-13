@@ -425,10 +425,11 @@ export function attachValley(scene, round, farms, library, audio) {
     if (dawn && souvenir) floatBoat(day);
     unfold.hidden = !folded && !watching;
     evening.hidden = !watching;
-    if (watching) stopEvening = playEvening(evening, day);
+    if (watching) stopEvening = playEvening(evening, day, audio);
     byId('where').textContent = folded ? '' : day.phase === 'dusk' ? 'Evening in Willowbank' : next.name;
     const placing = ready && content.placing[day.phase];
-    byId('day-text').textContent = reaction || (visiting ? localStory(current, day) : placing || instruction);
+    const cue = day.phase === 'dusk' && !day.lantern ? 'The café light guides the boat home.' : instruction;
+    byId('day-text').textContent = reaction || (visiting ? localStory(current, day) : placing || cue);
     craft.setAttribute('aria-hidden', 'true');
     craft.className = day.phase;
     craft.style.setProperty('--paper', content.colours[day.colour] ?? '#ffe1aa');
@@ -547,7 +548,12 @@ export function attachValley(scene, round, farms, library, audio) {
       else if (foot) scene.frameVisit(current, panel, foot, making ? above : 0);
     }
     panel.scrollTop = 0;
-    if (panel.open) actions.firstElementChild.focus({preventScroll: true});
+    if (panel.open) focusPlay();
+  }
+
+  function focusPlay() {
+    const first = byId('river-controls').hidden ? actions.firstElementChild : byId('river-wave');
+    first.focus({preventScroll: true});
   }
 
   for (const stop of content.stops) {
@@ -607,7 +613,7 @@ export function attachValley(scene, round, farms, library, audio) {
     draw(view);
     panel.showModal();
     if (scene.visit) scene.fitCamera();
-    actions.firstElementChild.focus({preventScroll: true});
+    focusPlay();
     panel.scrollTop = 0;
   }
   // A touch in WebKit can leave focus on the outer dialog. Give the

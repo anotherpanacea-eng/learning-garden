@@ -8,7 +8,7 @@ const workerPath = new URL('./offline-worker.js', world);
 const placeholder = '/* Insert the generated generation here. */ null';
 
 export const runtimePaths = Object.freeze([
-  'art/willowbank.json', 'art/willowbank.png', 'paint.mjs', 'landscape.mjs', 'evening.mjs', 'morning.mjs', 'morning.css',
+  'art/willowbank.json', 'art/willowbank.png', 'paint.mjs', 'landscape.mjs', 'evening.mjs', 'evening.css', 'lantern-river.mjs', 'river-picture.mjs', 'morning.mjs', 'morning.css',
   'cauldron-core.mjs', 'cauldron.mjs', 'content/valley.json', 'core.mjs', 'farm-data.mjs', 'farm-panel.mjs', 'farm-store.mjs',
   'content/supper.json', 'supper-core.mjs', 'supper-scene.mjs', 'counter.css', 'counter.mjs', 'square.mjs',
   'content/ribbons.json', 'ribbon-core.mjs', 'ribbon-scene.mjs',
