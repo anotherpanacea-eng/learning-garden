@@ -81,7 +81,7 @@ Scored from the draft specs, before owner play. "Later" means the test needs a s
    Accept offers explicitly made in the chapter after Page 1. Free play before it gives no automatic credit. Preserve the two booleans and the garden plan already on proposed farms. Replacing a plan counts once. The fourth offer never resets an ending. Try all four triples, two offers plus a repeat, help, a skipped show and an unavailable film. Resume before and after Celebrate offline. Export a farm and restore it separately. Check that a different farm and the Library explorer stay untouched.
 4. **Owner play.** The milestone is done when the owner has played Act II on one farm across at least two days and judged that it teaches.
 
-**Build order.** First reconcile 581 → 582 → 583 with current main. Preserve the current counter, resume controls and offline files. Regenerate the combined offline manifest. Prove one farm can offer all three, sleep and reload offline. Then prove the ticket return and the first show before scaling out the two other returns and the ending. Check all four chapter designs for development, even though a player can celebrate after three. The optional broom repair in #618 can use the party setting independently. Estimate the rest after the first playable return.
+**Build order.** First implement 627 §4’s minimal farm story layer and shared contribution rule for Act II. Keep offers explicit and separate from free play. Then reconcile 581 → 582 → 583 with current main. Preserve the current counter, resume controls and offline files. Regenerate the combined offline manifest. Prove one farm can offer all three, sleep and reload offline. Then prove the ticket return and the first show before scaling out the two other returns and the ending. Check all four chapter designs for development, even though a player can celebrate after three. The optional broom repair in #618 can use the party setting independently. Estimate the rest after the first playable return.
 
 ## 4. Homes for the five strands
 
@@ -130,7 +130,7 @@ Each strand below gets a place, a recurring character or toy, and one first enco
 - **Cross-world pattern.** Every encounter's demonstration (test 3) can end with the guide's "I checked it again" or "I asked Dot". That is L2-I (ask for help, check and try again) carried by the cast. Nothing measures it.
 - **Entry topics** (4 roots): Asking for Help `mt_mvXufozy2s`, Checking Your Own Work `mt_8dstvf-KKb`, Persisting When It's Hard `mt_S4G6GLKr1-`, Spotting Patterns `mt_wvcFlwOrDl`.
 - **Existing work.** Only the Games Table proposal ([121](121-games-table.md)) names L2 topics. L2 is the strand with least prior design, so it is brief I1's first question in spec 667.
-- **Guard.** No grit score, persistence count or effort label (L2-VI). The sketchbook holds the guide's pages and the child's optional drawings, nothing measured.
+- **Guard.** No grit score, persistence count or effort label (L2-VI). The sketchbook holds the guide's pages and the child's optional drawings. Drawings last only for the open rehearsal and are never saved or exported. Tell the player before drawing.
 
 ## 5. The other 21 strands and the 119 packs
 

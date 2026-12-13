@@ -6,7 +6,7 @@ Checked against `main` at `33a98b7`.
 
 ## 1. Why
 
-Spec 666 leaves a lot of work: the Act II milestone, five strand homes, four later acts, about 119 proposal packs and eleven kinds of play to reconcile, a world art library, and language and copy review throughout. Today nearly all of it passes through Codex and Claude, as specs, builds and cross-vendor review. Much of it has a determinate shape. A manifest entry needs a picture. A proposal pack needs a verdict against the five tests. A batch of topics needs a proposed place in the world. A string needs a language panel. Those jobs can be described so precisely that a smaller model, or a model without repository access, can do them and a script can check most of the result.
+Spec 666 leaves a lot of work: the Act II milestone, five strand homes, four later acts, about 119 proposal packs and eleven kinds of play to reconcile, a world art library, and language and copy review throughout. Today nearly all of it passes through Codex and Claude, as specs, builds and cross-vendor review. Much of it has a determinate shape. A manifest entry needs a picture. A proposal pack needs a verdict against the five tests. A batch of topics needs a proposed place in the world. Use smaller models for bounded proposals and advisory copy checks. Reserve complete language companions for the independent frontier panel in §4.
 
 The factory is three things: a list of task types (§3), a work order format (§4) and a rule for who checks what (§5). It reuses what already works here: Fleet custody for claiming files, fleet backlog cards for owner admission, the art manifest and its `check` command, the child-copy checker, the multi-model language panel and cross-vendor review.
 
@@ -31,7 +31,7 @@ Each type has a fixed input, a fixed output and its checks. "Script" checks run 
 | Id | Task | Tier | Input | Output | Checks | Accept |
 | --- | --- | --- | --- | --- | --- | --- |
 | **ART-GEN** | Generate one manifest image | M | One entry of [`content/world/art-manifest.json`](../../content/world/art-manifest.json) and its prompt in [world-art-prompts](../world-art-prompts.md) | 1 to 4 originals in Dropbox `learning-garden-media/world-art/originals/`, named `<asset>-<n>.png` | Owner picks one | Owner |
-| **ART-CUT** | Cut and key a picked original | C | The picked original, the manifest | `world-art/keyed/<asset>.png` | Confirm the requested file exists and passes the size check. Inspect its anchors on the sheet. A partial check may succeed with missing files. | Art reviewer |
+| **ART-CUT** | Cut and key a picked original | B | The picked original, the manifest | `world-art/keyed/<asset>.png` | Confirm the requested file exists and passes the size check. Inspect its anchors on the sheet. A partial check may succeed with missing files. | Art reviewer |
 | **ART-WIRE** | Load keyed art in the world | A | Keyed files, manifest | Code PR under `dist/world/art/` | Existing checks and browser suite; cross-vendor review | Review |
 | **TOPIC-TRIAGE** | Propose a world home for a batch of 20 pinned topics | C, B | Topic rows from `curriculum/six-act-topic-plan.csv`, the place list (§4) | One JSON row per topic: place, character, family, fit 0 to 2, one-line reason | Script: ids pinned, place and family in the closed lists, no ages | Tier A spot-check of one row in five |
 | **PACK-RECON** | Reconcile one proposal pack with the world | B | One pack (spec and its child-facing text), spec 666 §2, the place list | One JSON record: families, topic ids, world home, five-test block, verdict (`fold` into a named slice, `keep` in the Library, `merge` with another pack, `retire` candidate), open questions | Script: schema, ids, place list, verdict vocabulary; every `fold` names a slice | Tier A review; owner for any `retire` |
@@ -75,13 +75,13 @@ A work order is one unit of one task type. It is small enough for one seat in on
 - **Language review.** Tier C string lint is advisory. Follow [117](117-spanish-river-market.md) for the full companion. At least three current frontier models from different providers review it independently. Record prompts, revision, reports and resolution of each finding in docs/reviews. Resolve disagreements or drop disputed lines under 117. Re-panel changed lines. Transcribe recorded or generated audio back against the exact script and block mismatches. No child recordings.
 - **Proposals, never decisions.** No lower-tier output changes the game, a spec or a save. A tier A seat or the owner turns accepted outputs into slices.
 - **Uncertainty is allowed.** Every output type has an `unsure` or `open_questions` field, and using it is never a failure.
-- **Two runs for C.** For consequential ambiguous cases, get a second independent reading from another vendor. Use one pass for deterministic lookups. Disagreements go to tier A.
+- **Second opinions.** For consequential ambiguous cases, get a second independent reading from another vendor. Use one pass for deterministic lookups. Disagreements go to tier A.
 
-**Where orders live.** Proposed: `factory/orders/<batch>/<id>.json` for open orders and `factory/out/<type>/` for outputs, in this repository, so that scripts can check them. A batch of orders is admitted as one fleet backlog card, so the owner admits whole batches at once.
+**Where orders live after the pilot.** Proposed: `factory/orders/<batch>/<id>.json` for open orders and `factory/out/<type>/` for outputs, in this repository, so that scripts can check them. A batch of orders is admitted as one fleet backlog card, so the owner admits whole batches at once.
 
 ## 5. Who checks what
 
-- **Scripts first.** Every output type has a schema, and `scripts/factory-check.mjs` (§7) checks schema, ids against the pinned Marble files, vocabularies, privacy words (ages, names, family terms) and evidence paths. Adapted from Jane's publisher, which refuses a pack that breaks its rules before anyone reads it.
+- **After F1.** Each automated output type has a schema, and `scripts/factory-check.mjs` (§7) checks schema, ids against the pinned Marble files, vocabularies, possible personal identifiers (flag for inspection, allow fictional cast names) and evidence paths. Adapted from Jane's publisher, which refuses a pack that breaks its rules before anyone reads it.
 - **Then one tier up.** A tier A seat reviews tier B outputs, and samples tier C outputs. Review records the order id and output commit.
 - **Cross-vendor where the game changes.** Specs and builds keep the existing rule: a Claude-authored PR is reviewed by Codex, Codex's own work needs Claude clearance.
 - **The owner decides** retirements, investigations' recommendations, art picks and anything that changes an act.
@@ -101,10 +101,10 @@ I4 runs after a first TOPIC-TRIAGE pass, because it reads its results.
 
 ## 7. Build slices for the factory itself
 
-1. **F1 · Order and output schemas, and the checker.** `factory/README.md` (the one page a seat reads first), JSON schemas for each output type, and `scripts/factory-check.mjs`. About 1 slice.
+1. **F1 · After the manual pilot in §8, if useful.** Order and output schemas, and the checker.** `factory/README.md` (the one page a seat reads first), JSON schemas for each output type, and `scripts/factory-check.mjs`. About 1 slice.
 2. **F2 · Pack inventory. Done in this PR.** [`factory/packs.json`](../../factory/packs.json), derived by [`scripts/factory-packs.py`](../../scripts/factory-packs.py) (`--check` fails when it is stale). One row per proposal spec in the four merged batches (history and science 133 to 180 and 227 to 236, mathematics 181 to 212, English 250 to 278) and per kind of play in [new-game-kinds](../new-game-kinds.md): 119 packs (58, 32 and 29) and 11 kinds, matching the owner's audit. Each row lists the spec, companion texts and source audits, the pinned topic ids the spec names, their strands, and a stable ID for joining separate decisions.
 3. **F3 · Art orders from the manifest.** A `check`-driven generator: every manifest asset that `world-art-sheet.py check` reports missing becomes an ART-GEN order with its prompt filled in, grouped in the prompt doc's order (hero walk first). The owner can then hand a whole batch to Gemini. About half a slice.
-4. **F4 · First batches.** Act II packs (PACK-RECON for every pack claiming an Act II family), the five strands' topics (TOPIC-TRIAGE, 270 topics in 14 batches), and briefs I1 to I3.
+4. **F4 · After the pilot and F1, if warranted.** Act II packs (PACK-RECON only after a human selects relevant packs from their actual text), the five strands' topics (TOPIC-TRIAGE, 270 topics in 14 batches), and briefs I1 to I3.
 
 ## 8. First batch, proposed
 
