@@ -101,7 +101,7 @@ I4 runs after a first TOPIC-TRIAGE pass, because it reads its results.
 
 ## 7. Build slices for the factory itself
 
-1. **F1 · After the manual pilot in §8, if useful.** Order and output schemas, and the checker.** `factory/README.md` (the one page a seat reads first), JSON schemas for each output type, and `scripts/factory-check.mjs`. About 1 slice.
+1. **F1 · After the manual pilot in §8, if useful.** Order and output schemas, and the checker. `factory/README.md` (the one page a seat reads first), JSON schemas for each output type, and `scripts/factory-check.mjs`. About 1 slice.
 2. **F2 · Pack inventory. Done in this PR.** [`factory/packs.json`](../../factory/packs.json), derived by [`scripts/factory-packs.py`](../../scripts/factory-packs.py) (`--check` fails when it is stale). One row per proposal spec in the four merged batches (history and science 133 to 180 and 227 to 236, mathematics 181 to 212, English 250 to 278) and per kind of play in [new-game-kinds](../new-game-kinds.md): 119 packs (58, 32 and 29) and 11 kinds, matching the owner's audit. Each row lists the spec, companion texts and source audits, the pinned topic ids the spec names, their strands, and a stable ID for joining separate decisions.
 3. **F3 · Art orders from the manifest.** A `check`-driven generator: every manifest asset that `world-art-sheet.py check` reports missing becomes an ART-GEN order with its prompt filled in, grouped in the prompt doc's order (hero walk first). The owner can then hand a whole batch to Gemini. About half a slice.
 4. **F4 · After the pilot and F1, if warranted.** Act II packs (PACK-RECON only after a human selects relevant packs from their actual text), the five strands' topics (TOPIC-TRIAGE, 270 topics in 14 batches), and briefs I1 to I3.
