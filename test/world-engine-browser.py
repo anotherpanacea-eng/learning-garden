@@ -17,9 +17,14 @@ WORLD_SAVE = 'lg-world-prototype-v1'
 SAVED_TOWN = '{"school":"fire","repaired":{"barn":{"colour":2}},"bag":{"petal":3},"future":{"keep":true}}'
 
 
-def explore(page):
-    # A first visit opens straight into the world; the picker appears only with saved farms.
+def start_opening(page):
     page.wait_for_function('() => document.body.dataset.visit')
+    if page.evaluate('() => document.body.dataset.visit') == 'welcoming':
+        page.locator('#welcome button').click()
+
+
+def explore(page):
+    start_opening(page)
     if page.evaluate('() => document.body.dataset.visit') == 'picking':
         page.get_by_role('button', name='Just explore', exact=True).tap()
     page.wait_for_function("() => document.body.dataset.visit === 'playing'")

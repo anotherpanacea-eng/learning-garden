@@ -1,0 +1,83 @@
+#welcome {
+  --pad: clamp(14px, 2.3vmin, 26px);
+  width: min(96vw, 74svh, 650px);
+  max-height: 96svh;
+  padding: 0;
+  text-align: center;
+  background: radial-gradient(ellipse at 50% 50%, #fffbed, #fff0cc 81%, #ffdfaa);
+  border: 3px solid #553824;
+  border-radius: 26px;
+  box-shadow: inset 0 0 0 4px #ffde97, inset 0 0 0 6px #be8243, 0 12px 54px #162b3385;
+}
+#welcome::backdrop {
+  background: radial-gradient(ellipse, #13443b66, #122e37cf);
+  backdrop-filter: blur(5px);
+}
+#welcome canvas {
+  width: calc(100% - 20px);
+  display: block;
+  margin: 10px auto 0;
+  border-radius: 17px 17px 50% 50% / 17px 17px 8% 8%;
+  border-bottom: 3px solid #b57935;
+}
+#welcome section { padding: var(--pad); padding-bottom: calc(var(--pad) + 7px); }
+#welcome section div {
+  text-transform: uppercase;
+  letter-spacing: .19em;
+  font-weight: 800;
+  color: #85511e;
+  font-size: clamp(.74rem, 1.8vmin, .93rem);
+}
+#welcome h1 {
+  font: bold clamp(1.9rem, 5.7vmin, 3.55rem)/1.07 Georgia, serif;
+  color: #164e49;
+  text-shadow: 0 2px #fff, 0 4px #e9c27a;
+  letter-spacing: -.03em;
+  margin: .12em 0 .28em;
+}
+#welcome p {
+  font-size: clamp(.94rem, 2vmin, 1.1rem);
+  line-height: 1.38;
+  margin: .5em auto;
+  max-width: 43ch;
+  text-wrap: pretty;
+}
+#welcome-tip { color: #1d5047; font-weight: 600; }
+#welcome button {
+  background: linear-gradient(#307867, #185549);
+  color: #fff9de;
+  border: 2px solid #133d38;
+  box-shadow: 0 3px #113834, inset 0 0 0 2px #edce84;
+  border-radius: 100px;
+  padding: 8px 22px;
+  min-width: min(68%, 14rem);
+  margin-top: .25em;
+  font-weight: 800;
+  font-size: 1.12rem;
+}
+#header-buttons #replay-welcome {
+  display: block;
+  width: 100%;
+  border-radius: 10px;
+  margin-bottom: 10px;
+  font-weight: 700;
+}
+@media (orientation: landscape) and (max-height: 830px) {
+  #welcome { width: min(96vw, 68rem, 193svh); }
+  #welcome[open] { display: grid; grid-template-columns: 56fr 44fr; align-items: center; }
+  #welcome canvas { margin: 11px auto; border-radius: 16px; }
+  #welcome section { padding-left: 4px; }
+}
+@media (max-height: 440px) {
+  #welcome h1 { font-size: 1.65rem; }
+  #welcome p { line-height: 1.23; margin: .36em auto; font-size: .89rem; }
+  #welcome section div { letter-spacing: .1em; }
+}
+@media (max-height: 510px) and (orientation: portrait) {
+  #welcome canvas { max-height: 30svh; object-fit: cover; }
+}
+@media (max-height: 360px) and (orientation: landscape) {
+  #welcome[open] { grid-template-columns: 44fr 56fr; }
+  #welcome section { padding-block: 10px; }
+  #welcome section div { display: none; }
+}

@@ -5,6 +5,8 @@ import {attachMooring, windowStory} from './mooring.mjs';
 import {envelope, hasArt, millCat, sprite, stamp} from './paint.mjs';
 import {giveToDot} from './reed-core.mjs';
 import {attachGarden} from './garden-book.mjs';
+import {attachLoft} from './loft.mjs';
+import {attachCelebration} from './celebration.mjs';
 import {attachBirthday} from './birthday.mjs';
 import {attachMarket} from './orchard.mjs';
 import {attachFirstPage} from './first-page.mjs';
@@ -156,13 +158,16 @@ export function attachValley(scene, round, farms, library, audio) {
   const reed = attachReed(round, farms, () => { refresh(); mailStrip(); }, audio, () => travel(ferry));
   const garden = attachGarden(scene, round, farms, refresh, audio);
   const market = attachMarket(scene, round, farms, refresh, audio);
+  const loft = attachLoft(scene, round, farms, refresh, audio);
+  const ending = attachCelebration(scene, round, farms, refresh, audio);
+  byId('loft-open').onclick = loft.open;
   const story = attachFirstPage(scene, round, farms, refresh, audio, () => {
     if (!scene.travelTo(cafe)) return;
     byId('barn-request').close();
     if (panel.open) draw('arrival');
     else open('arrival');
     void counter.open('cafe', () => story.open());
-  }, {market, garden, birthday});
+  }, {market, garden, birthday, loft, ending});
   const herons = attachHerons(round, audio, () => story.open());
   const toHeron = byId('heron-open');
   const heron = landmark(scene, 'marsh', marsh.x + 46, marsh.y + 3, 58, '🐦');
@@ -627,6 +632,7 @@ export function attachValley(scene, round, farms, library, audio) {
     byId('stop-story').textContent = localStory(current, day);
     toMill.hidden = current?.id !== 'mill';
     byId('garden-open').hidden = current?.id !== 'farm';
+    byId('loft-open').hidden = current !== cafe;
     byId('market-open').hidden = current !== cafe;
     toCounter.hidden = !['cafe', 'ribbon'].includes(current?.id);
     toCounter.textContent = current?.id === 'cafe' ? 'Serve Ember' : 'Tie ribbons';
@@ -700,6 +706,8 @@ export function attachValley(scene, round, farms, library, audio) {
     counter.close();
     reed.close();
     garden.close();
+    ending.close();
+    loft.close();
     market.close();
     story.close();
     herons.close();

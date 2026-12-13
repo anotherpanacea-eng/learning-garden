@@ -13,7 +13,7 @@ export function townFilm(){return `<section class="town-film" data-town-film ari
  <button type="button" class="secondary" data-town-watch aria-expanded="false" aria-controls="town-film-picture">Watch the celebration film</button>
  <div id="town-film-picture" data-town-picture hidden>
  <p>A silent illustrated town evening, with cake, ribbons, a puppet show and neighbors under lanterns. A sealed letter arrives from Vadoalto.</p>
- <video controls playsinline preload="none" poster="./assets/town-film-poster.jpg" aria-label="A Town of Our Own, silent celebration film" aria-describedby="town-film-caption"></video>
+ <video controls playsinline preload="none" poster="${new URL('./assets/town-film-poster.jpg',import.meta.url)}" aria-label="A Town of Our Own, silent celebration film" aria-describedby="town-film-caption"></video>
  <p class="town-film-caption" id="town-film-caption" data-town-caption>Captions appear here during the film.</p>
  <div class="act-two-controls"><button type="button" class="secondary" data-town-play disabled>Play</button><button type="button" class="secondary" data-town-replay disabled>Replay</button><button type="button" class="secondary" data-town-hide>Hide film</button></div>
  <p data-town-status role="status"></p></div>
@@ -38,12 +38,12 @@ export function bindTownFilm(root,live){
   if(loading)return loading;
   controller=new AbortController();status.textContent='Loading the film…';
   loading=(async()=>{
-   const response=await fetch('./assets/town-film-take2.mp4',{signal:controller.signal});
+   const response=await fetch(new URL('./assets/town-film-take2.mp4',import.meta.url),{signal:controller.signal});
    if(!response.ok)throw new Error('Film unavailable');
    const blob=await response.blob();
    if(!current()){if(!disposed){loading=null;status.textContent='';}return false;}
    sourceURL=URL.createObjectURL(new Blob([blob],{type:'video/mp4'}));
-   track=document.createElement('track');track.kind='captions';track.srclang='en';track.label='English';track.src='./assets/town-film-take2.vtt';track.default=true;video.append(track);track.track.mode='hidden';
+   track=document.createElement('track');track.kind='captions';track.srclang='en';track.label='English';track.src=new URL('./assets/town-film-take2.vtt',import.meta.url);track.default=true;video.append(track);track.track.mode='hidden';
    on(track,'load',()=>{if(current()){track.track.mode='hidden';updateCaption();}});on(track,'error',()=>{trackFailed=true;updateCaption();});
    video.src=sourceURL;play.disabled=false;replay.disabled=false;status.textContent='';return true;
   })().catch(error=>{loading=null;if(!disposed){status.textContent='';if(error?.name!=='AbortError')failure();}return false;});

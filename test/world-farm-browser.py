@@ -21,17 +21,13 @@ AFTER_RESET = "{\"version\":1,\"activeId\":\"explorer-1\",\"explorers\":[{\"id\"
 WORLD_SAVE = walking['WORLD_SAVE']
 
 
-def explore(page):
-    # A first visit opens straight into the world; the picker appears only with saved farms.
-    page.wait_for_function('() => document.body.dataset.visit')
-    if page.evaluate('() => document.body.dataset.visit') == 'picking':
-        page.get_by_role('button', name='Just explore', exact=True).tap()
-    page.wait_for_function("() => document.body.dataset.visit === 'playing'")
+explore = walking['explore']
 
 
 def begin(page, origin):
     page.goto(origin + '/world/')
     page.wait_for_function('() => window.__worldWalk?.()')
+    walking['start_opening'](page)
 
 
 def pick_farm(page, picture):

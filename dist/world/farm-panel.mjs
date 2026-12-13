@@ -61,7 +61,7 @@ function progressPreview(progress) {
   return [work, ...objects].join(' · ');
 }
 
-export function attachFarmPanel(round, refreshRound, resetWalk) {
+export function attachFarmPanel(round, welcome, refreshRound, resetWalk) {
   const offline = attachOffline();
   const picker = byId('farm-picker');
   const panel = byId('grown-up-panel');
@@ -366,18 +366,19 @@ export function attachFarmPanel(round, refreshRound, resetWalk) {
   });
 
   status();
-  // A first visit goes straight into the world; the picker only opens when
-  // there are saved farms to choose from or the farm list could not be read.
+  // A replay must never start a new visit or replace an existing farm.
   void listFarms().then(farms => {
     if (owner || picker.open || panel.open) return;
-    if (farms?.length === 0) enter(null);
-    else void openPicker();
+    if (farms?.length !== 0) return void openPicker();
+    if (earlierTown() !== null) return enter(null);
+    document.body.dataset.visit = 'welcoming';
+    welcome.open(() => enter(null));
   });
   return {
     changed() { if (owner) queueSave({progress: applyRound(owner.progress, round)}); },
     get temporary() { return !owner; },
     keepHere,
-    modalOpen() { return panel.open || picker.open; },
+    modalOpen() { return panel.open || picker.open || welcome.visible; },
     finishWrites() { return writes; },
     downloadCopy,
     visitNeedsCopy() {

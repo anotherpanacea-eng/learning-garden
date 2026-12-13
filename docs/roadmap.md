@@ -98,7 +98,7 @@ Home now opens the world. The Willowbank Library opens the earlier After the Sto
 
 #### Willowbank on December 12
 
-The [story bookmark](https://github.com/anotherpanacea-eng/learning-garden/pull/620#issuecomment-7674014798) marks the latest published Keeper’s Page with “To be continued…” while the other activities stay open.
+[One hat, two pages](https://github.com/anotherpanacea-eng/learning-garden/pull/621#issuecomment-7674515641) opens with the storm and brings the first show to the Story Loft. Offer ideas from any three of the four invitations on the old map to celebrate, read the flood ledger and open Nuria’s letter. The [story bookmark](https://github.com/anotherpanacea-eng/learning-garden/pull/620#issuecomment-7674014798) marks the latest published Keeper’s Page with “To be continued…” while the other activities stay open.
 
 [Play Willowbank](https://after-the-storm-learning.anotherpanacea.workers.dev/world/). Open **Story** to follow Pip from the storm to the welcome-back supper. Choose **Ask around** to show the neighbours the label. Serve six tables to reach the first Keeper’s Page. Pick the same farm after sleep to find the page again. A separate day’s work takes a lantern to the café and a pennant to the ferry.
 
