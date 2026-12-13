@@ -32,7 +32,7 @@ export function attachShadowTheatre(scene, {playSound, stopNotes, stopHearing, c
     stopPainting?.();
     if (!dialog.open) return;
     stopPainting = showPicture(scene, canvas, paintStage, {
-      players, lamp: example && !drag ? stops[0] : x, hats, blocked, active, example: example && !drag,
+      players, school, lamp: example && !drag ? stops[0] : x, hats, blocked, active, example: example && !drag,
     }, active < 0 ? 0 : 1200);
   }
   players.onload = () => { if (dialog.open) paint(drag?.x); };
@@ -51,7 +51,7 @@ export function attachShadowTheatre(scene, {playSound, stopNotes, stopHearing, c
     lamps.forEach((button, i) => button.setAttribute('aria-pressed', String(i === (example ? 0 : lamp))));
     const borrowed = school.id !== own;
     find('school').textContent = (borrowed ? 'Borrowed ' : 'My ') + school.name;
-    find('loan').textContent = (next().id === own ? 'My ' : 'Try ') + next().name;
+    find('loan').textContent = (next().id === own ? 'Use my ' : 'Borrow ') + next().name;
     find('wick').textContent = blocked ? 'Lift Wick' : 'Put Wick back';
     find('help').textContent = example ? 'Back' : 'Show me';
     find('help').setAttribute('aria-expanded', String(example));
@@ -63,8 +63,8 @@ export function attachShadowTheatre(scene, {playSound, stopNotes, stopHearing, c
   }
   function next() { return SCHOOLS[(SCHOOLS.indexOf(school) + 1) % SCHOOLS.length]; }
   function aim() {
-    if (!blocked) return `Lamp ${sides[lamp]}. Light gets through. No shadow!`;
-    return `Lamp ${sides[lamp]}. Wick’s shadow is on ${friends[2 - lamp]}.`;
+    if (!blocked) return `Lamp ${sides[lamp]}. No shadow. Put Wick back!`;
+    return `Lamp ${sides[lamp]}. Shadow on ${friends[2 - lamp]}. Tap the lamp!`;
   }
   function perform(index) {
     if (!dialog.open) return;
@@ -89,14 +89,14 @@ export function attachShadowTheatre(scene, {playSound, stopNotes, stopHearing, c
     stop();
     example = false;
     school = next();
-    describe(`${school.name}! ${aim()}`);
+    describe(`${school.name} ready! ${aim()}`);
     paint();
   });
   find('wick').addEventListener('click', () => {
     stop();
     example = false;
     blocked = !blocked;
-    describe(blocked ? `Wick blocks the light. ${aim()}` : aim());
+    describe(blocked ? aim() : 'Light gets through. No shadow! Put Wick back.');
     paint();
   });
   let previous;

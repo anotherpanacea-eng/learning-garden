@@ -45,6 +45,8 @@
 }
 @media (max-width: 369px) {
   #shadow-title { font-size: 1rem; }
+  /* Leave room for the two rows of tools on a short portrait screen. */
+  #shadow-show { max-width: max(240px, (100svh - 320px) * 1.65); margin-inline: auto; }
 }
 @media (max-width: 400px) {
   #shadow-tools { display: grid; grid-template-columns: 1fr 1fr; }

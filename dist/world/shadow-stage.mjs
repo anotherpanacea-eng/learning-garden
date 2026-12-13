@@ -23,7 +23,7 @@ function cutout() {
 }
 let wick;
 
-export function paintStage(c, {players, lamp, hats, blocked, active, example}, t) {
+export function paintStage(c, {players, school, lamp, hats, blocked, active, example}, t) {
   wick ??= cutout();
   const ink = '#49253b', gold = '#f6bf54', cream = '#fff3b1';
   c.lineCap = c.lineJoin = 'round';
@@ -176,8 +176,39 @@ export function paintStage(c, {players, lamp, hats, blocked, active, example}, t
   path('M-26 -39C-67 -107 67 -107 26 -39', null, ink, 17);
   path('M-26 -39C-67 -107 67 -107 26 -39', null, gold, 9);
   path('M-53 -34L-42 40H42L53 -34Z', '#ffd14c', ink, 7);
-  oval(0, 1, 33, 34, '#fffcd9', '#eb8c29');
-  star(0, 0, 28, '#ffbf34');
+  // Enamel pictures on the lamp. Leave the rail stars and Wick's silhouette alone.
+  oval(0, 1, 40, 37, '#fffbe1', ink, 4);
+  switch (school.id) {
+    case 'music':
+      path('M-13 13V-15L16 -22V7', null, ink, 8);
+      oval(-19, 15, 11, 9, school.color, ink);
+      oval(10, 10, 11, 9, school.color, ink);
+      break;
+    case 'fire':
+      path('M-4 -28C1 -12 -30 -5 -19 15C-9 33 32 27 20 -9L13 -1Q13 -20 -4 -28Z', '#ee4933', ink);
+      path('M2 0Q-16 21 0 22Q14 22 2 0Z', '#ffe34e');
+      break;
+    case 'earth':
+      path('M0 23Q3 -3 -12 -7M0 12L12 -6', null, '#305135', 6);
+      path('M-2 3Q-25 5 -28 -16Q-4 -21 -2 3ZM4 3Q-2 -20 26 -23Q28 -3 4 3Z', school.color, '#244835');
+      break;
+    case 'air':
+      path('M-20 -11H6C22 -11 13 -32 2 -22M-27 1H20Q32 1 25 -10M-16 13H6C18 13 14 31 3 24', null, '#116184', 6);
+      break;
+    case 'water':
+      path('M0 -27C-7 -13 -21 -7 -20 8A20 20 0 0 0 20 8C21 -7 7 -13 0 -27Z', school.color, ink);
+      path('M-8 0Q-15 11 -6 14', null, '#ebffff', 6);
+      break;
+    case 'visions':
+      oval(0, -3, 22, 22, school.color, ink);
+      star(-4, -6, 15, '#fffcd9');
+      path('M-14 15H14L21 24H-21Z', gold, ink);
+      break;
+    case 'invisible':
+      path('M-22 23V-2A22 22 0 0 1 22 -2V23L11 15L0 24L-11 15Z', '#dfdeff', ink, 5);
+      for (const x of [-8, 8]) oval(x, -3, 4, 7, ink);
+      break;
+  }
   const copper = wash(-66, -30, '#ffd56c', '#ee7440', '#bd3732');
   path('M-59 -31Q-56 -51 -20 -55L-14 -66H14L20 -55Q56 -51 59 -31Z', copper, ink, 6);
   path('M-46 34H46L58 51Q0 62 -58 51Z', '#dc5231', ink, 6);

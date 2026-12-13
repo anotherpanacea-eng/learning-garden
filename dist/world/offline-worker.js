@@ -1,6 +1,6 @@
 /* Generated for dist/world by scripts/build-world-offline.mjs. */
 const generation = {
-  "fingerprint": "202cfd028a55e247f819469520f009180c81bd5e3b2bdb23626f2c4591432747",
+  "fingerprint": "3826081b1f2690e28d374b69a69974ec0c3ea0b30527c533cd181ffcee1d4536",
   "assets": [
     [
       "archive-core.mjs",
@@ -404,15 +404,15 @@ const generation = {
     ],
     [
       "shadow-stage.mjs",
-      "3f160d32c6e34733ce6d2d2667d2741c69338195e2f31573e7e4a1773e91f56b"
+      "7f4356a9756b32b2e7997e5f940c412d1496f91f712febaecfdd19c5f377fd39"
     ],
     [
       "shadow.css",
-      "a4da45ed19a922178aeba4e851dcd20ad729a4063393fa0ad513786ebbd28453"
+      "028ad693e53fc8e494bf8ea0dc27ce1032fbc66513bd2b46beb38f505b60c919"
     ],
     [
       "shadow.mjs",
-      "89cf0afbb6768b98a38cc095cee6d6989d7626ba90f3b692804b4a99a1ee0a56"
+      "ec2ade8acf13d37155e23088ab910d6cef3d65c469b044ded3ada15eb02f40a5"
     ],
     [
       "square.mjs",

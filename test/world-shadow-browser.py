@@ -30,20 +30,56 @@ def lamp_drag(page, cdp, start, end, cancel=False):
     walking['touch'](cdp, 'touchCancel' if cancel else 'touchEnd')
 
 
-def play(page, context, origin):
-    farm['begin'](page, origin)
-    farm['explore'](page)
+def choose_school(page, picture, school):
     farm['panel'](page)
     seed = json.dumps({'format': 'learning-garden-world-farm', 'version': 1, 'progress': {
         'bag': {'petal': 3, 'mushroom': 1}, 'picked': [], 'potion': True, 'job': 'barn', 'places': {},
     }}).encode()
     page.locator('#farm-file').set_input_files({'name': 'first-potion.json', 'mimeType': 'application/json', 'buffer': seed})
-    tap(page, 'Choose Sunflower')
+    tap(page, f'Choose {picture}')
     tap(page, 'Create farm')
     expect(page.locator('#visit-status')).to_have_text('Farm saved.')
     use(page, 360, 408, 'Open the cauldron')
-    tap(page, 'Choose Invisibility magic')
+    tap(page, f'Choose {school} magic')
     expect(page.locator('#visit-status')).to_have_text('Farm saved.')
+
+
+def portrait(page):
+    page.set_viewport_size({'width': 390, 'height': 650})
+    choose_school(page, 'Bee', 'Visions')
+    before = farm['get_farms'](page)
+    tap(page, 'Cast Visions')
+    stage, status, cast = (page.locator('#shadow-' + key) for key in ('stage', 'status', 'cast'))
+    tap(page, 'Lamp middle')
+    expect(status).to_contain_text('Duck sees a teapot')
+    friends = cast.text_content()
+    tap(page, 'Lift Wick')
+    visions = stage.screenshot()
+    tap(page, 'Borrow Invisibility')
+    expect(status).to_contain_text('Put Wick back')
+    expect(cast).to_have_text(friends)
+    borrowed = stage.screenshot()
+    assert borrowed != visions, 'the lamp must visibly change even with Wick lifted'
+    tap(page, 'Show me')
+    tap(page, 'Back')
+    expect(status).to_contain_text('Put Wick back')
+    assert stage.screenshot() == borrowed
+    tap(page, 'Put Wick back')
+    expect(status).to_contain_text('Shadow on Duck. Tap the lamp!')
+    expect(cast).to_have_text(friends)
+    box = stage.bounding_box()
+    for joke in ('Where’s Duck?', 'Peekaboo, Duck!'):
+        stage.tap(position={'x': box['width'] / 2, 'y': box['height'] * 505 / 580})
+        expect(status).to_contain_text(joke)
+    tap(page, 'Back to the cauldron')
+    expect(page.get_by_role('button', name='Cast Visions')).to_be_focused()
+    assert farm['get_farms'](page) == before
+
+
+def play(page, context, origin):
+    farm['begin'](page, origin)
+    farm['explore'](page)
+    choose_school(page, 'Sunflower', 'Invisibility')
     before = farm['get_farms'](page)
     assert before[0]['progress']['potion'] is True
     own_school = before[0]['progress']['school']
@@ -131,6 +167,8 @@ def play(page, context, origin):
     assert farm['get_farms'](page) == before
     assert before[0]['progress']['school'] == own_school
     expect(cast).to_have_text('Cast Invisibility')
+    tap(page, 'Close cauldron')
+    portrait(page)
 
 
 def main():
