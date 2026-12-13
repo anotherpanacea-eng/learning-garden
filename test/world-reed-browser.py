@@ -60,7 +60,7 @@ def drag(page, start, end, cancel=False):
 def marsh(page):
     before = saved(page)
     counters['walk_in'](page, 792, 792, 'Old marsh')
-    short_arrival(page, 'Find the hat', 'Visit Water Evidence Shelf online', 'Take to Dot', 'Go to Lake ferry')
+    short_arrival(page, 'Find the hat', 'Watch the heron', 'Visit Water Evidence Shelf online', 'Take to Dot', 'Go to Lake ferry')
     tap(page, 'Find the hat')
     marker = page.locator('#reed-marker')
     reply = page.locator('#reed-feedback[role=status]')

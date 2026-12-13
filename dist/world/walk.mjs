@@ -133,6 +133,7 @@ class FarmScene extends Phaser.Scene {
       if (e.repeat && !this.keysHeld.has(e.key)) return;
       this.route = [];
       this.clearTarget();
+      if (this.gesture?.direct) this.gesture.dragged = true;
       this.keysHeld.add(e.key);
     });
     window.addEventListener('keyup', e => this.keysHeld.delete(e.key));
@@ -140,7 +141,7 @@ class FarmScene extends Phaser.Scene {
     // Cancel a directed pickup before a new pointer can reach another control.
     window.addEventListener('pointerdown', () => {
       if (this.route.at(-1)?.pickup) reset();
-      if (this.gesture?.pickup) this.gesture.dragged = true;
+      if (this.gesture?.direct) this.gesture.dragged = true;
     }, true);
     controls.querySelector('details').addEventListener('toggle', e => {
       if (e.target.open && this.route.at(-1)?.pickup) reset();
@@ -258,7 +259,7 @@ class FarmScene extends Phaser.Scene {
     }
     this.gesture = {id: e.pointerId, element, x: e.clientX, y: e.clientY, dragged: false};
     if (element !== thumbstick && e.isPrimary && !covered(e)) {
-      this.gesture.pickup = this.cauldron.itemAt(this.point(e));
+      this.gesture.direct = this.cauldron.directAt(this.point(e));
     }
     element.setPointerCapture(e.pointerId);
     if (element === thumbstick) {
@@ -298,9 +299,9 @@ class FarmScene extends Phaser.Scene {
     if (e.clientX < rect.left || e.clientX >= rect.right || e.clientY < rect.top || e.clientY >= rect.bottom) return;
     if (this.keysHeld.size || this.cauldron.modalOpen()) return;
     const point = this.point(e);
-    const pickup = covered(e) ? undefined : this.cauldron.itemAt(point);
-    if (gesture.pickup !== pickup || (pickup && document.elementFromPoint(e.clientX, e.clientY) !== gesture.element)) return;
-    const destination = this.cauldron.target(point, this.hero, pickup);
+    const direct = covered(e) ? undefined : this.cauldron.directAt(point);
+    if (gesture.direct !== direct || (direct && document.elementFromPoint(e.clientX, e.clientY) !== gesture.element)) return;
+    const destination = this.cauldron.target(point, this.hero, direct);
     if (!destination) return;
     const route = this.flying ? [flightPoint(this.farm, destination)] : routeTo(this.farm, this.hero, destination);
     this.route = route ?? [];

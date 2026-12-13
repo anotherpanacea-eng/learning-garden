@@ -36,6 +36,10 @@ The [three wooden players](../../../docs/specs/646-wicks-shadow-theatre.md) are 
 
 [The baker's counter](../../../docs/specs/650-where-is-duckling.md) is an original OpenAI image generation illustration from a written description without reference images. Scaled to 1440 by 720 and encoded as WebP at quality 85. Duckling, her hiding places and the breakfast surprises are drawn and animated for this game in code.
 
+## How many herons?
+
+[Old marsh](../../../docs/specs/653-how-many-herons.md) uses an original OpenAI image generation painting from a description of a sunrise, willows, irises and open water. No reference images. Encoded at 1536 by 1024 as WebP at quality 83. The birds, their reflections and the fish are drawn in code.
+
 ## Paris
 
 [PH8646](https://www.parismuseescollections.paris.fr/fr/musee-carnavalet/oeuvres/crue-de-la-seine-janvier-1910-quai-des-grands-augustins), CC0 Paris Musées / Musée Carnavalet - Histoire de Paris. The offline bookstall uses the original copy from [Travelers’ Archive](../../assets/archive-paris-1910-ph8646.jpg) unchanged. The magnifier enlarges the same pixels. The fictional bookstall, cat and slips are original vector drawings in [bookstall-scene.mjs](../bookstall-scene.mjs).

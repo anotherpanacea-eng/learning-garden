@@ -360,7 +360,7 @@ export function attachCauldron(scene) {
   const mixControls = byId('mix-controls');
   const marks = byId('jug-marks');
   const stirButton = byId('stir');
-  for (const id of ['map-sound', 'mill-sound', 'counter-sound', 'reed-sound', 'quay-sound', 'book-sound', 'keeper-sound', 'clockwork-sound', 'shadow-sound', 'nest-sound', 'breakfast-sound']) byId(id).append(byId('mute-world').querySelector('svg').cloneNode(true));
+  for (const id of ['map-sound', 'mill-sound', 'counter-sound', 'reed-sound', 'quay-sound', 'book-sound', 'keeper-sound', 'clockwork-sound', 'shadow-sound', 'nest-sound', 'breakfast-sound', 'heron-sound']) byId(id).append(byId('mute-world').querySelector('svg').cloneNode(true));
   const muteButtons = document.querySelectorAll('[data-mute-world]');
   const hear = byId('hear-request');
   const hearHelp = byId('hear-help');
@@ -1101,6 +1101,7 @@ export function attachCauldron(scene) {
       stopHearing();
       if (muted) {
         theatre.quiet();
+        day.stopCalls();
         quietDrip();
         stopNotes();
       }
@@ -1146,21 +1147,22 @@ export function attachCauldron(scene) {
   return {
     setNearby,
     cancelDrag,
-    interrupt() { day.moth.interrupt(); nest.pause(); breakfast.pause(); },
+    interrupt() { day.moth.interrupt(); day.herons.pause(); day.stopCalls(); nest.pause(); breakfast.pause(); },
     guideTarget,
     // The arrow hands over to the action button once its target is in reach.
     actionable: actor => actor !== null && actor === nearby,
     modalOpen: () => day.open || request.open || panel.open || library.open || nest.open || farms.modalOpen(),
-    itemAt(point) {
-      return [...itemActors.values()].find(actor => hits(actor, point));
+    directAt(point) {
+      return [...itemActors.values()].find(actor => hits(actor, point)) ?? day.marshAt(point);
     },
     arrive(pickup, hero) {
       if (document.body.dataset.visit !== 'playing' || itemActors.get(pickup.id) !== pickup ||
           Math.hypot(pickup.x - hero.x, pickup.y - hero.y) > reach) return;
       activate(pickup);
     },
-    target(point, hero, pickup) {
-      const actor = actors.find(actor => hits(actor, point)) ?? pickup ??
+    target(point, hero, direct) {
+      if (typeof direct === 'function') return direct();
+      const actor = actors.find(actor => hits(actor, point)) ?? direct ??
         actors.find(a => (!scene.flying || a.id === 'egg') && a.marker.visible && (a.onBuilding?.(point) ||
           (Math.abs(point.x - a.marker.x) < (a.moored ? 28 : 21) && point.y > a.marker.y - 45 && point.y < a.marker.y + 10)));
       if (!actor) return point;

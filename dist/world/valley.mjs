@@ -9,6 +9,7 @@ import {attachBookstall} from './bookstall.mjs';
 import {mountStall} from './bookstall-scene.mjs';
 import {attachQuay} from './quay.mjs';
 import {attachReed} from './reed.mjs';
+import {attachHerons} from './herons.mjs';
 import {showHandwork} from './handwork.mjs';
 import {attachMill} from './mill.mjs';
 import {attachCounter} from './counter.mjs';
@@ -156,6 +157,9 @@ export function attachValley(scene, round, farms, library, audio) {
     else open('arrival');
     void counter.open('cafe', () => story.open());
   });
+  const herons = attachHerons(round, audio, () => story.open());
+  const toHeron = byId('heron-open');
+  const heron = landmark(scene, 'marsh', marsh.x + 46, marsh.y + 3, 58, '🐦');
   const landing = places.get('saules');
   const mooring = attachMooring(scene, landing, panel, audio);
   const quay = attachQuay(round, farms, refresh, audio);
@@ -263,7 +267,44 @@ export function attachValley(scene, round, farms, library, audio) {
   }
 
   function here() {
-    return content.stops.find(stop => Math.hypot(scene.hero.x - stop.x, scene.hero.y - stop.y) < 40);
+    const {x, y} = scene.hero;
+    if (round.marsh && Math.hypot(x - (marsh.x - 31), y - (marsh.y + 17)) < 50) return marsh;
+    if (Math.hypot(x - heron.x, y - (heron.y - heron.displayHeight / 2)) < 48) return marsh;
+    return content.stops.find(stop => Math.hypot(x - stop.x, y - stop.y) < 40);
+  }
+
+  function watchHeron() {
+    if (here() !== marsh) return;
+    if (scene.flying) {
+      if (!scene.travelTo(marsh)) return;
+    } else scene.stopWalking();
+    river.stop();
+    byId('header-buttons').querySelector('details').open = false;
+    if (!panel.open) byId('farm').focus({preventScroll: true});
+    herons.open();
+  }
+
+  // Press and release must agree on the action. Even if the camera carries
+  // the player into reach while a finger is down, arrival never opens the pool.
+  const approachHeron = () => marsh;
+  const approachFrog = () => marsh;
+  function hearFrog() {
+    open('arrival');
+    river.listen(craft.querySelector('.play-portrait'));
+  }
+  function marshAt(point) {
+    if (scene.flying) return;
+    const nearby = !scene.route.length && !scene.keysHeld.size && here() === marsh;
+    // The rescued frog and the two marks drawn by hatInMarsh.
+    if (round.marsh && Math.abs(point.x - (marsh.x - 31)) <= 40 && Math.abs(point.y - (marsh.y + 17)) <= 22) {
+      return nearby ? hearFrog : approachFrog;
+    }
+    const dx = point.x - heron.x, up = heron.y - point.y;
+    if (Math.abs(dx) > Math.max(22, heron.displayWidth / 2) ||
+        up < 0 || up > Math.max(44, heron.displayHeight)) return;
+    // Leave the space behind the narrow head clear for Wick and the path.
+    if (up > 42 && dx > 6) return;
+    return nearby ? watchHeron : approachHeron;
   }
 
   function travel(stop) {
@@ -496,6 +537,7 @@ export function attachValley(scene, round, farms, library, audio) {
       else draw('made', replies[day.phase]);
     }
     if (invitation) actions.append(invitation[0]);
+    if (invitation && current === marsh) actions.append(toHeron);
     if ((visiting && !carrying) || (reaction && day.phase === 'paper')) {
       if (!invitation) button('Keep walking', () => panel.close());
     } else if (!ready) button(day.phase === 'dusk' ? 'Watch the boat' : 'Go to ' + next.name, () => travel(next));
@@ -557,6 +599,7 @@ export function attachValley(scene, round, farms, library, audio) {
       !watching && !dawn && (!folded || current.id === 'farm' || current === cafe));
     toBook.hidden = current?.id !== 'paris';
     toQuay.hidden = current !== landing;
+    toHeron.hidden = current !== marsh;
     toReed.hidden = !['marsh', 'vadoalto'].includes(current?.id);
     toReed.textContent = current === marsh ? 'Find the hat' : 'Pack a parcel';
     byId('stop-story').textContent = localStory(current, day);
@@ -601,7 +644,7 @@ export function attachValley(scene, round, farms, library, audio) {
     control.addEventListener('click', () => travel(stop));
     buttons.set(stop, control);
     byId('valley-stops').append(control);
-    const offset = {mill: [-82, -34, 133], ribbon: [-48, -20, 78], marsh: [46, 3, 58],
+    const offset = {mill: [-82, -34, 133], ribbon: [-48, -20, 78],
       vadoalto: [-66, -15, 104], saules: [-57, -17, 93]}[stop.id];
     if (offset) landmark(scene, frame, stop.x + offset[0], stop.y + offset[1], offset[2], stop.icon);
   }
@@ -622,6 +665,7 @@ export function attachValley(scene, round, farms, library, audio) {
     counter.close();
     reed.close();
     story.close();
+    herons.close();
     book.close();
     quay.close();
     stopScene();
@@ -660,6 +704,7 @@ export function attachValley(scene, round, farms, library, audio) {
     mooring.stop();
     if (here() === landing) void quay.open();
   });
+  toHeron.addEventListener('click', watchHeron);
   toReed.addEventListener('click', () => {
     river.stop();
     const id = here()?.id;
@@ -680,5 +725,9 @@ export function attachValley(scene, round, farms, library, audio) {
   }
   lead(round.potion);
   refresh();
-  return {nearby, startPaper, moth, refresh() { reset(); lead(round.potion); refresh(); }, get open() { return panel.open || story.active(); }};
+  return {
+    nearby, startPaper, moth, herons, marshAt, stopCalls: river.stopCalls,
+    refresh() { reset(); lead(round.potion); refresh(); },
+    get open() { return panel.open || story.active() || herons.active; },
+  };
 }

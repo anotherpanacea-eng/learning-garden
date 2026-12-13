@@ -1,6 +1,6 @@
 /* Generated for dist/world by scripts/build-world-offline.mjs. */
 const generation = {
-  "fingerprint": "f354903eb19e5cdca4d2a2a9b1132fedb128dc666343cc51c3eb1620eda63a5f",
+  "fingerprint": "15b6e6e05800cb97e5ad5fb35523346859d0a3c432148a5a83dd863ca232db44",
   "assets": [
     [
       "archive-core.mjs",
@@ -13,6 +13,10 @@ const generation = {
     [
       "art/breakfast.webp",
       "650ec1f1c88d66bef92867c23efe50418386772499e8c3edc452363c4629f0c0"
+    ],
+    [
+      "art/heron-pool.webp",
+      "df8bb60edfe9f6159c36eaa0ddcaa56e24c7ecd8634ef05e0fe4845e566a2b59"
     ],
     [
       "art/island-crossing.webp",
@@ -92,7 +96,7 @@ const generation = {
     ],
     [
       "cauldron.mjs",
-      "e8b09a87ee9a87ffd3ec3dc62525c790467a6187184acb0f1e0af2e71ac8bcd8"
+      "50611bbbf82f0b1c0cb62f2c98f0554f8ea3ce9fe9ee6cc628b2cd0d65ad9d9e"
     ],
     [
       "clockwork-core.mjs",
@@ -219,8 +223,24 @@ const generation = {
       "7bba939e22008bde0560312015443e262aa990a6618c30d076bb7684c8036ef6"
     ],
     [
+      "heron-pond.mjs",
+      "ea35fb7a307fdfdf235d560fba1476ce6d7e9e8a6447df1551bf3a238d69545e"
+    ],
+    [
+      "heron.mjs",
+      "4906f0d60f7e7f7694ef954088afbbd158a673cbc5cc6ab50296638b4ea9a8d9"
+    ],
+    [
+      "herons.css",
+      "0d8ad8c5dae7e01fccbe0cd1880f6ac2e5eb3a81fcab2a525874735e70400d03"
+    ],
+    [
+      "herons.mjs",
+      "d9c9695fd4963028dd391809e62be3a7e1933a450c20b95e1d048d55078cb0ee"
+    ],
+    [
       "index.html",
-      "b7035d3017afbeedbf8c9d0e044625cc3e9877fc9da631bfc9c2b93a6ef0f361"
+      "aa9ff8d9540b8fb1a83d30a6a71a3ec9294f9bb9df50be5d247b09bb25d1ba45"
     ],
     [
       "invitation.css",
@@ -388,7 +408,7 @@ const generation = {
     ],
     [
       "riverbank.mjs",
-      "a61d5eed9bfd0a053db59b7f9f8e18c90866a204aac14a8d4ff142b85226f3b1"
+      "5c66b522b942f1804931ff85f96baf16b11f6832b4bac1508a703fadac36921c"
     ],
     [
       "shadow-core.mjs",
@@ -436,7 +456,7 @@ const generation = {
     ],
     [
       "valley.mjs",
-      "f9dd8cbc940a42620c2d66570d20ff8e4648dba330edb524ae012f3295a06e92"
+      "abb4153042e2535bdfcda1be6fbb994349fb15809d78b50bf928d29e274e54e3"
     ],
     [
       "vendor/phaser.esm.min.js",
@@ -508,7 +528,7 @@ const generation = {
     ],
     [
       "walk.mjs",
-      "1cf649d1ba7f5eaaad2be682ab1575eb579c78c3842d0f1a7ed2c3c1a4a1ae1d"
+      "2bcd38fd07c1fd23951f961c353ee47762b685dc2d2e38db267f3388b6b8d11c"
     ],
     [
       "wick.mjs",

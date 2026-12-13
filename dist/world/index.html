@@ -20,6 +20,7 @@
   <link rel="stylesheet" href="./evening.css">
   <link rel="stylesheet" href="./clockwork.css">
   <link rel="stylesheet" href="./shadow.css">
+  <link rel="stylesheet" href="./herons.css">
   <link rel="stylesheet" href="./nest.css">
   <link rel="stylesheet" href="./breakfast.css">
 </head>
@@ -288,9 +289,42 @@
       <button class="local-toy" id="book-open" type="button" hidden>Look closer</button>
       <button class="local-toy" id="quay-open" type="button" hidden>Deliver a picture</button>
       <button class="local-toy" id="reed-open" type="button" hidden></button>
+      <button id="heron-open" type="button" class="local-toy" hidden>Watch the heron</button>
       <button class="local-toy" id="counter-open" type="button" hidden></button>
       <button id="visit-room"></button>
     </div>
+  </dialog>
+
+  <dialog id="herons" aria-labelledby="heron-title">
+    <div class="dialog-heading">
+      <h1 id="heron-title" tabindex="-1">How many herons?</h1>
+      <button type="button" id="heron-sound" data-mute-world aria-label="Mute world sounds" aria-pressed="false"></button>
+      <button type="button" id="heron-close" aria-label="Leave the pool">×</button>
+    </div>
+    <div id="heron-pool">
+      <canvas width="1536" height="1024" aria-hidden="true"></canvas>
+      <div id="heron-birds" role="group" aria-label="Pick a leader">
+        <button type="button" aria-label="Let the tall heron lead"></button>
+        <button type="button" aria-label="Let the heron on the left lead" hidden></button>
+        <button type="button" aria-label="Let the little heron lead" hidden></button>
+      </div>
+      <button type="button" id="heron-water" aria-label="Touch the reflection"></button>
+    </div>
+    <div id="heron-play">
+      <p id="heron-reply" role="status"></p>
+      <div id="heron-moves">
+        <button type="button" data-pose="bow">Bow</button>
+        <button type="button" data-pose="leg">One leg</button>
+        <button type="button" data-pose="wings">Wings</button>
+        <button type="button" id="heron-splash">Splash</button>
+      </div>
+      <div id="heron-tools">
+        <button type="button" id="heron-restart">Start again</button>
+        <button type="button" id="heron-still">Still water</button>
+        <button type="button" id="heron-page" hidden>The old map</button>
+      </div>
+    </div>
+    <p id="heron-memory" hidden>Pip asks, “Which heron read the flood post?”</p>
   </dialog>
 
   <dialog id="keeper" aria-labelledby="keeper-title">
