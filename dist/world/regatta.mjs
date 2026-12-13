@@ -3,7 +3,7 @@ import {paintMorning} from './morning.mjs';
 import {raceTime, windChoice} from './regatta-core.mjs';
 
 const byId = id => document.getElementById(id);
-const winds = ['Sail', 'Puff', 'Breeze', 'Gust!'];
+const winds = ['Sail', 'Puff', 'Breeze', 'Gust'];
 const results = [
   '',
   'Duckling wins! She waits for you.',
@@ -41,7 +41,7 @@ export function showRegatta(scene, colours, audio) {
     audio.stopNotes();
     trip = trip === 1 ? 2 : 1;
     const out = trip === 1, side = out ? 'right' : 'left';
-    const note = strength ? winds[strength] + ' Wind pushes the boat ' + side + '.' :
+    const note = strength ? `${winds[strength]}! The wind pushes the boat ${side}.` :
       out ? 'A challenger! Who’ll reach the reeds first?' : 'Back we go. Where’s that duckling?';
     const finish = results[strength] || (out ? 'The duckling wins by a beak! Back the other way?' :
       'The boat wins! The duckling is looking for breakfast.');

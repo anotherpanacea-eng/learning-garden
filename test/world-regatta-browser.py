@@ -47,6 +47,8 @@ def gestures(page):
     touch = walk['touch']
     text = page.locator('#day-text')
     before = text.inner_text()
+    preview = page.locator('#wind-preview')
+    expect(preview).to_be_hidden()
     for gesture in ('cancel', 'outside', 'vertical', 'two fingers', 'release'):
         box = page.locator('#paper-boat canvas').bounding_box()
 
@@ -56,11 +58,14 @@ def gestures(page):
         touch(cdp, 'touchStart', point(.2))
         end = point(.24, .88) if gesture == 'vertical' else point(.8)
         touch(cdp, 'touchMove', end)
+        if gesture != 'vertical':
+            expect(preview).to_be_visible()
         if gesture == 'outside':
             touch(cdp, 'touchMove', point(1.04))
         elif gesture == 'two fingers':
             touch(cdp, 'touchStart', end, point(.4, finger=1))
         touch(cdp, 'touchCancel' if gesture == 'cancel' else 'touchEnd')
+        expect(preview).to_be_hidden()
         if gesture != 'release':
             expect(text).to_have_text(before)
             selected(page, None)
