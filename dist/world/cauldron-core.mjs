@@ -72,6 +72,7 @@ export class CauldronRound {
 
   chooseRequest(id) {
     if (this.potion || this.job === id || !Object.hasOwn(recipes, id) || this.isMended(id)) return false;
+    this.close();
     this.job = id;
     return true;
   }
@@ -138,6 +139,8 @@ export class CauldronRound {
   stir() {
     if (this.potion || !this.recipe) return null;
     const result = brew(this.pot, this.water, this.job);
+    // Excess is checked first. A short mix can still be finished by adding to it.
+    if (result.problem === 'less' || result.problem === 'water-less') return result;
     this.attemptedWater = this.water;
     this.emptyPot(!result.ok);
     this.potion = result.ok;

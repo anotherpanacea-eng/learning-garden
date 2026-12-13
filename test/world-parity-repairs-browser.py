@@ -139,7 +139,38 @@ def journey(browser, origin):
     expect(page.locator('#barn-pictures')).to_be_hidden()
     tap(page, 'Close request')
 
-    mix(page, ['Add a moonpetal'] * 3 + ['Add a mushroom'], ['Fill to mark 1 of 4'] * 2)
+    # A short stir must let the player finish the same mix with just one more quarter.
+    use(page, 360, 408, 'Open the cauldron')
+    for item in ['Add a moonpetal'] * 3 + ['Add a mushroom']:
+        tap(page, item)
+    tap(page, 'Fill to mark 1 of 4')
+    tap(page, 'Pour')
+    tap(page, 'Stir')
+    expect(page.locator('#round-message')).to_contain_text('It needs more water.', timeout=1000)
+
+    def quarter_in_pot():
+        expect(page.locator('#poured-label')).to_have_text('In the pot')
+        expect(page.locator('#poured-jug .filled')).to_have_count(1)
+        # The request shows one half, the pot a single quarter.
+        expect(page.locator('#recipe-jug')).to_have_attribute('aria-label', 'One half jug')
+        expect(page.locator('#poured-jug')).to_have_attribute('aria-label', '1 section of 4')
+        expect(page.locator('#mix-jug .filled')).to_have_count(0)
+        for item, count in {'petal': 3, 'mushroom': 1, 'acorn': 0, 'shell': 0}.items():
+            expect(page.locator(f'#remove-{item} [data-count]')).to_have_text(str(count))
+        expect(page.locator('#bag-petal')).to_have_text('2')
+        expect(page.locator('#bag-mushroom')).to_have_text('3')
+
+    quarter_in_pot()
+    page.locator('#cauldron-help summary').tap()
+    expect(page.locator('#help-jug .filled')).to_have_count(2)
+    page.locator('#cauldron-help summary').tap()
+    quarter_in_pot()
+    tap(page, 'Fill to mark 1 of 4')
+    tap(page, 'Pour')
+    expect(page.locator('#poured-jug .filled')).to_have_count(2)
+    tap(page, 'Stir')
+    expect(page.locator('#round-message')).to_contain_text('A mending potion!', timeout=1000)
+    expect(page.locator('#visit-status')).to_have_text('Farm saved.')
     tap(page, 'Close cauldron')
     use(page, 1992, 648, 'Visit the cottage')
     expect(page.locator('#potion-target')).to_have_text('Your potion is for the first shop.')

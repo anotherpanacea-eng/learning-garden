@@ -25,10 +25,23 @@ assert.equal(shortMixture.pick('petal-farm'), true);
 assert.equal(shortMixture.add('petal'), true);
 assert.equal(shortMixture.fill(1), true);
 assert.equal(shortMixture.pour(), true);
-assert.equal(shortMixture.stir().ok, false);
-assert.equal(shortMixture.attemptedWater, 1, 'show what was poured even when only the ingredients were wrong');
-assert.equal(shortMixture.water, 0);
+for (let i = 0; i < 2; i++) {
+  assert.deepEqual(shortMixture.stir(), {ok: false, problem: 'less', item: 'petal'});
+  assert.equal(shortMixture.attemptedWater, null);
+  assert.equal(shortMixture.water, 1);
+  assert.equal(shortMixture.bag.petal, 0);
+  assert.equal(shortMixture.pot.petal, 1);
+}
+const restored = new CauldronRound();
+loadRound(restored, applyRound(emptyProgress(), shortMixture));
+assert.equal(restored.bag.petal, 1);
+assert.equal(restored.pot.petal, 0);
+assert.equal(restored.water, 0);
+assert.equal(shortMixture.chooseRequest('shopA'), true);
 assert.equal(shortMixture.bag.petal, 1);
+assert.equal(shortMixture.pot.petal, 0);
+assert.equal(shortMixture.water, 0);
+
 for (const site of SITES) {
   assert.equal(round.job, site.id);
   for (const [item, amount] of Object.entries(site.recipe.items)) {
@@ -39,6 +52,11 @@ for (const site of SITES) {
   for (let i = 0; i < portions; i++) {
     assert.equal(round.fill(1), true);
     assert.equal(round.pour(), true);
+    if (i + 1 < portions) {
+      assert.deepEqual(round.stir(), {ok: false, problem: 'water-less'});
+      assert.equal(round.water, i + 1);
+      assert.equal(round.potion, false);
+    }
   }
   assert.deepEqual(round.stir(), {ok: true});
   assert.equal(round.chooseRequest(site.id === 'boat' ? 'barn' : 'boat'), false);

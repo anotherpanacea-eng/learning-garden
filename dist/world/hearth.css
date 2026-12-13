@@ -17,7 +17,7 @@
 #pot-picture {
   display: block;
   width: 100%;
-  height: clamp(130px, 29svh, 231px);
+  height: auto;
   max-height: 46vw;
   object-fit: cover;
 }
@@ -136,12 +136,14 @@
   #cauldron-panel h2 { margin-bottom: 3px; }
   #cauldron-panel .recipe-pictures { min-height: 44px; }
 }
-@media (max-height: 540px) and (min-width: 450px) {
+@media (max-height: 540px) and (min-width: 450px), (max-height: 640px) and (min-width: 671px) {
   #cauldron-panel { padding: 8px; max-height: calc(100svh - 12px); }
   #cauldron-panel[open]:has(#pot-picture) {
     display: grid;
     grid-template-columns: 39% minmax(0, 1fr);
-    grid-template-rows: auto auto 1fr;
+    /* When a school is still unchosen, it takes a fourth row below the mix. */
+    grid-template-rows: auto auto auto;
+    align-items: start;
     column-gap: 8px;
   }
   #cauldron-panel h1 { font-size: 1.18rem; }
@@ -152,17 +154,19 @@
   #cauldron-panel #pot-ingredients { gap: 3px; }
   #cauldron-panel #pot-ingredients button > span { gap: 2px; }
   #cauldron-panel #stir .stamp { height: 34px; }
-  #mix-controls { grid-column: 2; grid-row: 1 / 4; align-self: center; }
-  #cauldron-panel .mix-tools { grid-template-columns: 1fr; }
+  #mix-controls { grid-column: 2; grid-row: 1 / 4; }
+  #cauldron-panel .compare-water h2 { margin-bottom: 2px; }
+  #cauldron-panel .mix-tools { grid-template-columns: 1fr; gap: 4px; }
   #cauldron-panel .mix-tools section { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
   #cauldron-panel .mix-tools h2 { margin: 0; }
-  #cauldron-panel .mix-tools section, #cauldron-panel .compare-water section { padding: 5px; }
+  #cauldron-panel .mix-tools section, #cauldron-panel .compare-water section { padding: 3px 5px; }
   #cauldron-panel #recipe-pictures .stamp { height: 23px; }
   #cauldron-panel :is(#mix-ingredients,#pot-ingredients) button { padding-inline: 4px; }
   #mix-ingredients .stamp { height: 22px; }
   #pot-picture { height: 136px; }
   #cauldron-panel:has(#pot-picture) #mix-done { grid-column: 2; grid-row: 1; font-size: 1.06rem; }
-  #cauldron-panel:has(#pot-picture) #school-choice { grid-column: 2; grid-row: 2 / 4; }
+  #cauldron-panel:has(#mix-controls[hidden]) #school-choice { grid-column: 2; grid-row: 2 / 4; }
+  #cauldron-panel:has(#mix-controls:not([hidden])) #school-choice { grid-column: 1 / -1; grid-row: 4; margin-top: 10px; }
   #cauldron-panel:has(#pot-picture) #round-message { grid-column: 1; grid-row: 3; }
   #school-choice h2 { margin-top: 0; }
   #school-options button { padding-inline: 6px; }
@@ -181,4 +185,23 @@
   #cauldron-panel .mix-tools section { gap: 3px; padding-inline: 3px; }
   #pot-picture { height: 127px; }
   #school-options button { padding-inline: 4px; font-size: .88rem; }
+}
+@media (max-height: 540px) and (min-width: 450px) and (max-width: 620px), (max-width: 365px) {
+  #cauldron-panel #mix-controls :is(.dialog-actions,.recipe-pictures) { gap: 3px; }
+  #cauldron-panel #mix-controls :is(#pour, #jug-marks button, #pot-ingredients button) { padding-inline: 2px; }
+  #cauldron-panel #mix-controls #pot-ingredients .stamp { height: 17px; }
+  #cauldron-panel #mix-controls #recipe-pictures .stamp { height: 20px; }
+  #cauldron-panel #mix-controls :is(.mix-tools,.compare-water) section { padding: 3px; gap: 3px; }
+  #cauldron-panel #mix-controls .mix-tools { gap: 4px; }
+}
+@media (max-height: 540px) and (min-width: 450px) and (max-width: 620px) {
+  #cauldron-panel[open]:has(#mix-controls:not([hidden])):has(#pot-picture) { grid-template-columns: 1fr max(300px, 60%); }
+  #cauldron-panel .dialog-heading { flex-wrap: wrap; }
+  #cauldron-panel #mix-controls .mix-tools section:has(#mix-jug) h2 { position: absolute; clip-path: inset(100%); }
+  #cauldron-panel #pot-picture { height: min(20vw, 118px); }
+}
+@media (max-width: 365px) {
+  #cauldron-panel { width: calc(100% - 8px); padding: 7px; }
+  #cauldron-panel #mix-controls h2 { margin-bottom: 1px; }
+  #cauldron-panel #pot-picture { height: 96px; }
 }

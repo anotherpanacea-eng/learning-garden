@@ -820,6 +820,7 @@ export function attachCauldron(scene) {
     playSound(poured ? 280 : 210);
   });
   stirButton.addEventListener('click', () => {
+    const hadIngredients = Object.values(round.pot).some(count => count > 0);
     const result = round.stir();
     if (!result) return;
     const school = SCHOOLS.find(choice => choice.id === round.school);
@@ -830,7 +831,8 @@ export function attachCauldron(scene) {
     }
     render();
     paintMix('stir', result);
-    announceStir(text, result.ok && school ? school.spark[0] : picture);
+    const refunded = hadIngredients && (result.problem === 'more' || result.problem === 'water-more');
+    announceStir(refunded ? text + ' Back in the bag.' : text, result.ok && school ? school.spark[0] : picture);
     playSound(result.ok ? 520 + 30 * Math.max(0, SCHOOLS.indexOf(school)) : 230);
     if (result.ok) byId('carry-potion').focus();
   });
