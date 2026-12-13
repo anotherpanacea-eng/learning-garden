@@ -13,7 +13,7 @@ The Act I day ends by teaching flight, and the game then gives a child little wa
 - **The first flight is easy to miss.** [walk.mjs](../../dist/world/walk.mjs) drives the painted hero in [paint.mjs](../../dist/world/paint.mjs). Flying already reveals a broom, lifts the figure, fades the shadow and adds a bob unless motion is reduced. Keep those cues. Make the handover and the destination legible even to a player who missed that animation.
 - **Nothing needs a broom.** The only flight goal is the island egg. The boat the player mended one errand earlier already sails there. After the egg, the guide says "The town is mended. Explore," without pointing to a flight destination.
 
-So the promise is made at the end of Act I and its payoff belongs to a later act. The owner chose (2026-12-13) to pay it off inside the planned slice, so this spec writes that slice with the replay's three findings as requirements: a broom handed over, a control a child finds unaided, and a place only a broom reaches. The owner also asked (2026-12-13) that any wait for flight have a reason in the story and a plan to end it. Here the broom arrives storm-worn in Act I, is mended in Act II and takes the child up to the tower and lessons in Act III.
+So the promise is made at the end of Act I and its payoff belongs to a later act. The owner chose (2026-12-13) to pay it off inside the planned slice, so this spec writes that slice with the replay's three findings as requirements: a broom handed over, a control a child finds unaided, and a place only a broom reaches. The owner also asked (2026-12-13) that any wait for flight have a reason in the story and a plan to end it. Here the broom arrives storm-worn in Act I, is mended in Act II and opens the roof immediately after mending, with lessons in Act III.
 
 ## 2. Where it sits
 
@@ -76,7 +76,7 @@ Bramble, who wants to fly better than anyone and now suspects whose broom the ch
 ```text
 Five tests:
 1 need: Bramble wants to fly well and asks to learn with the child; in Act III she needs the faded ribbons found
-2 handle: the broom's nose, turn controls and Fly; the magpie's direction cards
+2 handle: the broom's nose, turn controls and Forward; the magpie's direction cards
 3 demonstration: "Show me" flies the witch's own broom through the same step; the child's broom and cards stay as they were
 4 different use: the magpie (giving directions, not following them); later, the high-ford walk on foot (spec 627 Act III) and map coordinates (M5-III, later slice)
 5 lasts: mark ribbons on the posts the child flew to | reaction Bramble walks to the matching ground sign next morning and finds the next faded one
@@ -89,16 +89,16 @@ Sections 3.1 to 3.3 are play and story and claim no topic. The mending reuses th
 Spec 627 §5 option A applies: the world farm owns the story. The broom is already saved (`progress.broom`, [`farm-data.mjs`](../../dist/world/farm-data.mjs)). The slice adds one optional field to farm progress:
 
 ```json
-"sky": {"broom": "mended", "ribbons": [{"post": "mill-post", "colour": 2}], "tower": true}
+"sky": {"broom": "mended", "ribbons": [{"post": "mill-post", "colour": 2}], "tower": true, "morningPost": "mill-post"}
 ```
 
-Keep ownership in progress.broom. A false value means no broom. True with no recognised sky.broom keeps legacy flight. A new handover writes ownership and worn together. Once B2 is enabled use just three stages inside sky.broom.
+Keep ownership in progress.broom. A false value means no broom. True with no recognised sky.broom keeps legacy flight. B1 and B2 release together. A new handover writes ownership and worn together only with a playable repair route. Once B2 is enabled use just three stages inside sky.broom.
 
-- **worn** allows hopping. Use stable pickup IDs in picked for the scattered bristles. Point to the nearest missing one. Return visits never require repeating a chapter.
+- **worn** allows hopping. Use stable pickup IDs in picked for the scattered bristles. Collect one each at the market, garden and café before brewing lift. Until all three are present, show where to find the next one and spend nothing. Return visits never require repeating a chapter.
 - **brewed** means the lift recipe is ready for binding. Consume the ingredients and set this stage together. A mistake refunds as usual. Restore the invitation to visit Bramble after sleep or reload. No second charge.
 - **mended** allows full flight. Never downgrade a flying farm. Track the roof visit with tower. Move a retied post to the end of ribbons, keeping only its latest palette code. Ignore an unreadable ribbon locally. On sleep set sky.morningPost to the latest post for Bramble’s morning walk, separately from later ties. The walk can be revisited. No flight history, timings, attempts or learner evidence.
 
-Round-trip the known sky fields through both the live save and the explicit portableProgress copy allowlist in [farm-data](../../dist/world/farm-data.mjs). Preserve other farm work. Do not export arbitrary nested data. Save no in-flight coordinates. Leaving a lesson or reloading returns to a safe landing with a clear way back.
+Round-trip the known sky fields including morningPost through both the live save and the explicit portableProgress copy allowlist in [farm-data](../../dist/world/farm-data.mjs). Preserve other farm work. Do not export arbitrary nested data. A missing or unknown morningPost falls back to the gate without losing other fields. Save no in-flight coordinates. Leaving a lesson or reloading returns to a safe landing with a clear way back.
 
 ## 6. Build slices
 
@@ -108,9 +108,9 @@ Round-trip the known sky fields through both the live save and the explicit port
 | **B2** | Bristle pickups, the lift recipe, Bramble's binding at the birthday, real flight pose and shadow, first-flight guide line (§3.2) | B1; Act II birthday chapter (spec 636, PR 583) and the story layer (spec 627 §4) |
 | **B3** | The tower roof, telescope travel, faded ribbons seen from the air, guide pointer after the mending, `sky.tower` (§3.3) | B2; tower and roof art (spec 667 ART-GEN) |
 | **B4** | Lessons with the witch, Show me, magpie cards, position calls, ribbons and `sky.ribbons` (§3.4, §3.5 mark) | B3; the story layer to open it with Act III |
-| **B5** | Bramble's morning walk and the start of the high-ford route (§3.5 reaction) | B4; spec 627 Act III route slice |
+| **B5** | At sleep snapshot sky.morningPost and include it in portable copies. Bramble's morning walk and the start of the high-ford route (§3.5 reaction) | B4; spec 627 Act III route slice |
 
-B1 can be previewed now. For a separate public B1, ship the handover and discoverable Fly control with current full flight until the repair path exists. Introduce worn handovers for new recipients only when B2 is playable. B1 and B2 together can ship before Act III. B3 adds the optional destination. B4 and B5 depend on the Act III story and route respectively.
+Preview B1 privately. Release B1 and B2 together before Act III so a new farm always has a way to finish the repair. Keep today’s flight intact on production until then. B3 adds the optional destination. B4 and B5 depend on the Act III story and route respectively.
 
 ### Play checks before each release
 
