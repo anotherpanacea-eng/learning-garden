@@ -1,204 +1,140 @@
-# Investigation I1 · Five Strands Across Six Acts (Merged Synthesis: Claude PR 626 + Neon)
+# I1 · Five strands across six acts
 
-- **Task type:** `INVESTIGATE` synthesis (Tier A-deep, [spec 667](../../../docs/specs/667-task-factory.md) §6) — prepared for Astra / Codex adjudication and owner decisions
-- **Inputs synthesized:**
-  - **Claude independent pass:** [PR 626](https://github.com/anotherpanacea-eng/learning-garden/pull/626) (`factory/out/investigate/I1-five-strands-claude.md`, 30 encounters, 115 valid pinned IDs, 32 packs/kinds)
-  - **Neon independent pass:** [`I1-five-strands-neon.md`](I1-five-strands-neon.md) (26 encounters, 243 valid pinned IDs, 32 packs/kinds)
-  - Both passes ran blind off `origin/main` at `7a52511f` (2026-12-13) against Marble pin `96a7933754af672e1bfdbf7ecb05c325860c6e0d` and upstream research `d0e68328407b5c60a45f1e40bc0ef3a4e601284e`, plus Jane `LESSONS.md` (`c29aa5a`, design study only).
-- **Status:** Draft synthesis memo and slice list only. Changes no game code, adds no saved state, deploys nothing, and makes no coverage or mastery claim. Every slice still needs its own reviewed spec, Fleet custody and cross-vendor review before build.
+**Planning decision, 13 December 2026.** Joshua selected [Claude’s six encounters per strand](I1-five-strands-claude.md) as the starting sequence. Keep [Neon’s longer investigations](I1-five-strands-neon.md) for alternatives. Both original memos stand as written. Where the proposals differ, use this decision record. Only the direction is accepted. Each build still needs a reviewed slice spec. No new farm field, act change, topic retirement or lesson credit follows from this memo.
 
----
+## First playtest · Can the magpie take Pip’s part?
 
-## 1. Bakeoff findings: where the two passes converged and how they compose
+Start with **L2-E1 in the Story Loft**. [The first show](../../../docs/specs/670-the-first-show.md) already offers a separate rehearsal, an invitation for the magpie and a saved show. [Mira currently promises to move the bow](../../../dist/world/loft.mjs#L122-L149). The new bit is watching her actually do it, then finding a use for that trick on a later visit. Reuse the player’s line and cues without touching their arrangement during the demonstration.
 
-### 1.1 High-confidence convergence (independent agreement)
-- **Overlap:** **112 of Claude's 115 valid Marble IDs (97.4%)** and **31 of 32 proposal packs/kinds** appeared identically in Neon's blind pass. **L2 matched 18/18 topics.**
-- **No new benches:** Both rejected new museum rooms or one-home-per-strand repetition and converged on reusing built world toys across stops: Lucie's brass glass (`glass.mjs`), Bobbin's card row (`642`), Wick's lamp (`646`), Léon's bell boat (`626`), the mill workbench (`mill-core.mjs`), Bramble's Games Table (`kind-121`), Coven Tower roof (strictly optional / never flight-gated, `668`), and the Guide's Sketchbook (`666`, `670`).
-- **Same graph hazards:** Both diagnosed all 7 unmatched topics as upstream merges/consolidations, caught the misleading title on `mt_K0mZxY2AM8` (*Why seasons change* = daylight-length observation, not axial tilt), caught the triple duplicate naming hazard around *How fossils form* (`mt_mwirOvigWD`, `mt_iycQEai3dK`, `mt_GheLsWvrJ4`), and flagged the Eurocentric hard-prerequisite chain forcing `mt_eosO26KE-Z` (*Medieval Worlds Beyond Europe*) through `mt_Zy-CKUkq34` (*The Crusades*).
-- **Same story couplings:** Act IV town meeting ↔ H2 Athenian inclusion/exclusion (`mt_EHiM4_qg1R`); Act IV Gazette ↔ C1 filter bubbles (`mt_EedcpioR0v`); Act IV wet orchard corner ↔ S4 food-web cascades (`mt_OnV_DTp5i8`); Act IV Guide changes their mind (`366`) ↔ L2 learning from mistakes; Act VI new apprentice ↔ L2 teach it back (`mt_6eTZUwKQZr`, `mt_Y6P9y1Rz-u`).
+```text
+Five tests:
+1 need: The magpie keeps bowing before the joke. Dot asks how the new actor could find its cue.
+2 handle: Tap two cue buttons to swap them, play them, ask for help or keep the joke exactly as it is.
+3 demonstration: On a separate strip Mira tries bow, light, hat. She moves the bow last and replays. Skip or close at either step. The player's strip and line stay put.
+4 different use: After the offer and an offline reopen, direct the magpie. Choose where its bow lands, play it and see which part gets interrupted. An early bow can be funny.
+5 lasts: mark the farm’s existing show offer | reaction on return Dot calls the magpie for a rehearsal and invites the player to try the timing with the new actor.
+```
 
-### 1.2 The merged recommendation: Wave 1 playable spine + Wave 2 depth packs
-Rather than choosing between Claude's compact, PR-sized 30-encounter spine (88 encounter topics, zero external prerequisites) and Neon's full-horizon 243-topic longitudinal plan (all 21/21 C1, deep Act IV–VI science/history, explicit S7/S2/S6 bridges), **compose them as two waves on the exact same carriers and shared mark surfaces**:
+The [original topic and prerequisite notes](I1-five-strands-claude.md#L585-L602) apply. Check the running order before planning the next take. Help stays optional throughout. Test a pre-existing offered show, a fresh saved visit and a temporary visit. Compare the player’s draft before and after Mira’s turn, then verify the saved offer and changed invitation offline. Promise no persisted cue layout without a save contract. Do not infer who checked, asked for help or understood the idea. Defer a separate sketchbook mark. Before adding a second lasting mark, check what existing story state can express. Revisit a shared code map only if multiple places need one.
 
-1. **Wave 1 (Playable Spine — adopts Claude's structure & story fixes):**
-   - **Story whale stays a story whale:** The whale asks questions; real oceans, poles, and rainforests arrive by post, parcel, picture book, and Hollis's Act VI coast return — matching S8's "story dragon vs. real dinosaur" rule and avoiding a Spec 120 spoiler (Léon forwards unsigned coast postcards in Act III; Hollis stays offstage until Act VI).
-   - **Four shared lasting-mark surfaces** across the valley so marks from multiple strands collect visibly in public places:
-     1. **Globe & postcard wall** at `ferry` · Dot's landing (`S4`, `H2`, `C1`)
-     2. **Lucie's archive drawer** at `paris` · Lucie's bookstall (`H2`, `S4`, `S8`)
-     3. **Library stone shelf** at `cafe` · Library (`S8`)
-     4. **The Guide's Sketchbook** carried with the familiar (`L2`, cross-world Test 3 micro-loop for all five strands)
-   - **One shared `kept` code map** on the world farm (proposal: `kept: {globe: [...], shelf: [...], drawer: [...], sketch: [...]}`), holding short closed-vocabulary codes only — never correctness, speed, attempts, or help — with any child freehand drawings remaining strictly ephemeral per [spec 666](../../../docs/specs/666-learning-in-the-world.md) §4.
-   - **Hybrid C1 carrier:** Put Claude's tactile clockwork **Guessing Owl** in the `cafe` toy-shop window (and travelling box) **powered under the hood by Neon's reuse of [spec 243](../../../docs/specs/243-borrowed-sorter.md)'s tested finite exact-match/majority-vote lookup core**, labelled "a made-up machine" with an inspectable tally.
-   - **Zero external hard prerequisites in Wave 1:** Every Wave 1 slice can ship independently without waiting on S7, S2, or S6 builds.
+## Playable sequence
 
-2. **Wave 2 (Longitudinal Depth Packs — adopts Neon's upper-act curriculum & inline bridges):**
-   - Layers deeper Act III–VI content packs onto the **exact same carriers and shared mark surfaces** (never new one-visit benches) so older/returning explorers reach the full 270-topic horizon: rainforest supply chains & contemporary indigenous ecological knowledge (gated on Brief I3), ocean heat conveyor/deep-sea chemosynthesis/acidification, radiometric dating/exoplanets/orbits/cladograms/palaeoart confidence, Rosetta Stone/Giza workers' village/Magna Carta/Paston letters/Goryeo movable type/archaeology ethics, full 21/21 C1 (voice assistants, synthetic-media provenance, AI energy/water costs, future of work), and L2's rereading-vs.-retrieval pratfall + voluntary `Solid / Shaky / Not Yet` project gap map.
-   - Explicitly closes S8's 5 external hard prerequisites via four compact inline bridges (`S7-A`, `S7-B`, `S2-A`, `S6-A`) rather than leaving upper S8 permanently stranded.
+Each entry links to the original candidate topics, prerequisite notes and five tests. The Loft block above replaces L2-E1’s proposed test block. The teaching adjustments below apply to later specs. Reading order within each strand follows the dependency audit. The acts indicate opportunities for play, never access locks.
 
-### 1.3 Shared carriers table (only `valley.json` stops)
+| Encounter and five tests | Act | Candidate IDs |
+| --- | --- | --- |
+| [S4-E1 · Where does the whale live?](https://github.com/anotherpanacea-eng/learning-garden/blob/6af965f681aa7114de2f61cdf98e2de1e2831455/factory/out/investigate/I1-five-strands-claude.md#L100-L117) | II | `mt_oAg79ju344`, `mt_m31_gPS8F1`, `mt_mRCPP_Ab2W`, `mt_4uPnLieBPN`, `mt_FZ_ixwU1p1` |
+| [S4-E2 · Up through the canopy](https://github.com/anotherpanacea-eng/learning-garden/blob/6af965f681aa7114de2f61cdf98e2de1e2831455/factory/out/investigate/I1-five-strands-claude.md#L121-L138) | III | `mt_-0cjwyYhce`, `mt_0u3QNroZ34` |
+| [S4-E3 · Two ends of the world](https://github.com/anotherpanacea-eng/learning-garden/blob/6af965f681aa7114de2f61cdf98e2de1e2831455/factory/out/investigate/I1-five-strands-claude.md#L140-L157) | III | `mt_aO018DkCun`, `mt_7OJjLOl0fz`, `mt_CK2orHetl3`, `mt_O9dH94NFae` |
+| [S4-E4 · Letters from the coast](https://github.com/anotherpanacea-eng/learning-garden/blob/6af965f681aa7114de2f61cdf98e2de1e2831455/factory/out/investigate/I1-five-strands-claude.md#L159-L176) | III | `mt_ytUG3yjCYt`, `mt_l6OpmOKMuT`, `mt_yxL1v4LuqR` |
+| [S4-E5 · Pull one thread](https://github.com/anotherpanacea-eng/learning-garden/blob/6af965f681aa7114de2f61cdf98e2de1e2831455/factory/out/investigate/I1-five-strands-claude.md#L178-L195) | IV | `mt_OnV_DTp5i8`, `mt_7nduoLvoB1` |
+| [S4-E6 · Where the whales go](https://github.com/anotherpanacea-eng/learning-garden/blob/6af965f681aa7114de2f61cdf98e2de1e2831455/factory/out/investigate/I1-five-strands-claude.md#L197-L214) | VI | `mt_8QOeG3CuKc`, `mt_9EoS35vaYB`, `mt_Te-ulgYMUd` |
+| [S8-E1 · Dragon bones at the market](https://github.com/anotherpanacea-eng/learning-garden/blob/6af965f681aa7114de2f61cdf98e2de1e2831455/factory/out/investigate/I1-five-strands-claude.md#L220-L237) | II | `mt_dpM1l5IOk6`, `mt_bKlnc7dyVK`, `mt_BnabTHkNIp`, `mt_JednrdYqpt` |
+| [S8-E2 · The solar system on the lane](https://github.com/anotherpanacea-eng/learning-garden/blob/6af965f681aa7114de2f61cdf98e2de1e2831455/factory/out/investigate/I1-five-strands-claude.md#L241-L258) | III | `mt_PiWZA8Z0ZJ`, `mt_XlyF294bPR`, `mt_u3Y3Tb-G_n`, `mt_AVk2EmSULC`, `mt_aulwq39aj8` |
+| [S8-E3 · A print in the mill mud](https://github.com/anotherpanacea-eng/learning-garden/blob/6af965f681aa7114de2f61cdf98e2de1e2831455/factory/out/investigate/I1-five-strands-claude.md#L260-L277) | III | `mt_iycQEai3dK`, `mt_1VSFoM44JU`, `mt_Wpvuz3mvBq` |
+| [S8-E4 · Which layer is older?](https://github.com/anotherpanacea-eng/learning-garden/blob/6af965f681aa7114de2f61cdf98e2de1e2831455/factory/out/investigate/I1-five-strands-claude.md#L280-L297) | IV | `mt_EGIlsfHxb6`, `mt_0T0Zf0YG6k` |
+| [S8-E5 · The sky-watching night](https://github.com/anotherpanacea-eng/learning-garden/blob/6af965f681aa7114de2f61cdf98e2de1e2831455/factory/out/investigate/I1-five-strands-claude.md#L299-L316) | V | `mt_w2xiMNkyyX`, `mt_ByXgbTld6R`, `mt_-SZU6cVB_-` |
+| [S8-E6 · What does a hatchling eat?](https://github.com/anotherpanacea-eng/learning-garden/blob/6af965f681aa7114de2f61cdf98e2de1e2831455/factory/out/investigate/I1-five-strands-claude.md#L318-L335) | VI | `mt_DJh2JPwTf6`, `mt_yrSdVrXrsF`, `mt_T8JGTJ-oNI` |
+| [H2-E1 · Life or story by the Nile](https://github.com/anotherpanacea-eng/learning-garden/blob/6af965f681aa7114de2f61cdf98e2de1e2831455/factory/out/investigate/I1-five-strands-claude.md#L343-L360) | II | `mt_8UL1opbJEt`, `mt_P0HBNfp46z`, `mt_szw1Ln490b`, `mt_bvxkT1nepy` |
+| [H2-E2 · Who gets the grain?](https://github.com/anotherpanacea-eng/learning-garden/blob/6af965f681aa7114de2f61cdf98e2de1e2831455/factory/out/investigate/I1-five-strands-claude.md#L362-L379) | III | `mt_E7avIa-tcE`, `mt_lSFwVU7V9g`, `mt_bEvMBUv4eG`, `mt_5OxKnrGEMP` |
+| [H2-E3 · Is the old bridge Roman?](https://github.com/anotherpanacea-eng/learning-garden/blob/6af965f681aa7114de2f61cdf98e2de1e2831455/factory/out/investigate/I1-five-strands-claude.md#L381-L398) | III | `mt_mMMXD4v9Sh`, `mt_VjxyJLtIbT`, `mt_N1744276Zu` |
+| [H2-E4 · Who got a voice?](https://github.com/anotherpanacea-eng/learning-garden/blob/6af965f681aa7114de2f61cdf98e2de1e2831455/factory/out/investigate/I1-five-strands-claude.md#L400-L417) | IV | `mt_CSGqz245rV`, `mt_8ad4U6msea`, `mt_EHiM4_qg1R` |
+| [H2-E5 · A shell behind the flood boards](https://github.com/anotherpanacea-eng/learning-garden/blob/6af965f681aa7114de2f61cdf98e2de1e2831455/factory/out/investigate/I1-five-strands-claude.md#L421-L438) | V | `mt_PThM5P7Umd`, `mt_LuwHnQItF_` |
+| [H2-E6 · Books that crossed the world](https://github.com/anotherpanacea-eng/learning-garden/blob/6af965f681aa7114de2f61cdf98e2de1e2831455/factory/out/investigate/I1-five-strands-claude.md#L442-L459) | VI | `mt_Zy-CKUkq34`, `mt_eosO26KE-Z` |
+| [C1-E1 · Bobbin's parcel](https://github.com/anotherpanacea-eng/learning-garden/blob/6af965f681aa7114de2f61cdf98e2de1e2831455/factory/out/investigate/I1-five-strands-claude.md#L467-L484) | II | `mt_XbGfVhfiUz`, `mt__p5n8z5soJ`, `mt_WRRv1ABECC` |
+| [C1-E2 · Rules for the seed packets](https://github.com/anotherpanacea-eng/learning-garden/blob/6af965f681aa7114de2f61cdf98e2de1e2831455/factory/out/investigate/I1-five-strands-claude.md#L486-L503) | III | `mt_kH1DzOPsXG`, `mt_ofOGCQ7FWj` |
+| [C1-E3 · The owl calls every wet thing a reed](https://github.com/anotherpanacea-eng/learning-garden/blob/6af965f681aa7114de2f61cdf98e2de1e2831455/factory/out/investigate/I1-five-strands-claude.md#L505-L522) | IV | `mt_K6qtan847r`, `mt_bPFToj0OhZ`, `mt_oajUvqAiBJ` |
+| [C1-E4 · Stories you will like](https://github.com/anotherpanacea-eng/learning-garden/blob/6af965f681aa7114de2f61cdf98e2de1e2831455/factory/out/investigate/I1-five-strands-claude.md#L524-L541) | IV | `mt_EedcpioR0v`, `mt_HopZomN12L` |
+| [C1-E5 · The owl goes upstream](https://github.com/anotherpanacea-eng/learning-garden/blob/6af965f681aa7114de2f61cdf98e2de1e2831455/factory/out/investigate/I1-five-strands-claude.md#L543-L560) | V | `mt__BbOjiY5A5`, `mt_cVp_nop-5L` |
+| [C1-E6 · A fair rule for the crates](https://github.com/anotherpanacea-eng/learning-garden/blob/6af965f681aa7114de2f61cdf98e2de1e2831455/factory/out/investigate/I1-five-strands-claude.md#L562-L579) | VI | `mt_1z-gJBJFlM` |
+| [L2-E1 · Check the order before the curtain](https://github.com/anotherpanacea-eng/learning-garden/blob/6af965f681aa7114de2f61cdf98e2de1e2831455/factory/out/investigate/I1-five-strands-claude.md#L585-L602) | II | `mt_mvXufozy2s`, `mt_8dstvf-KKb`, `mt_QR3vxbN1o4` |
+| [L2-E2 · The ribbon pattern in the game box](https://github.com/anotherpanacea-eng/learning-garden/blob/6af965f681aa7114de2f61cdf98e2de1e2831455/factory/out/investigate/I1-five-strands-claude.md#L604-L621) | III | `mt_wvcFlwOrDl`, `mt_hbe_kdE_7C`, `mt_S4G6GLKr1-`, `mt_LE7nFEwS12` |
+| [L2-E3 · Same idea, new boat](https://github.com/anotherpanacea-eng/learning-garden/blob/6af965f681aa7114de2f61cdf98e2de1e2831455/factory/out/investigate/I1-five-strands-claude.md#L623-L640) | III | `mt_32B7xjUPwF`, `mt_99G6Msdzw-` |
+| [L2-E4 · The guide was wrong about the map](https://github.com/anotherpanacea-eng/learning-garden/blob/6af965f681aa7114de2f61cdf98e2de1e2831455/factory/out/investigate/I1-five-strands-claude.md#L642-L659) | IV | `mt_klyw-tdlhP`, `mt_95zxYqpP7m`, `mt_TDUpy57QVM` |
+| [L2-E5 · For the next Keeper](https://github.com/anotherpanacea-eng/learning-garden/blob/6af965f681aa7114de2f61cdf98e2de1e2831455/factory/out/investigate/I1-five-strands-claude.md#L661-L678) | V | `mt_q7zxOloj_L`, `mt_v5yDTWEiyQ`, `mt_2uHYdoxD0H`, `mt_jIszRCO2ij` |
+| [L2-E6 · Teach it back](https://github.com/anotherpanacea-eng/learning-garden/blob/6af965f681aa7114de2f61cdf98e2de1e2831455/factory/out/investigate/I1-five-strands-claude.md#L680-L697) | VI | `mt_6eTZUwKQZr`, `mt_Y6P9y1Rz-u` |
 
-| Carrier | `valley.json` stop (sublocation) | Built / specced base | Strands carried | Core tactile move |
-| --- | --- | --- | --- | --- |
-| **Brass glass & stamps** | `paris` · Lucie's bookstall (lent anywhere) | [628](../../../docs/specs/628-lucies-bookstall.md), [654](../../../docs/specs/654-one-for-the-cat.md), [655](../../../docs/specs/655-two-at-their-windows.md), `glass.mjs` | H2, S8 | Inspect clue/source closely, stamp Life/Story/Both or Real/Story, check provenance |
-| **Globe & postcard wall** | `ferry` · Dot's landing *(new prop on existing stop)* | Spec 666 §4 S4-I + Claude synthesis | S4, H2, C1 | Pin places, trace migration/book/trade routes, hang postcards & trade-off cards |
-| **Library stone shelf & Desk** | `cafe` · Library | Spec 666 §4 S8-I | S8, H2, S4, C1 | Label specimens & strata, compare cladograms/palaeoart, keep Act V project limits |
-| **Bobbin's card row & Guessing Owl** | `cafe` · Toy Shop window (owl travels to `marsh`, `vadoalto`, `cafe` Gazette) | [642](../../../docs/specs/642-the-clockwork-window.md) + [243](../../../docs/specs/243-borrowed-sorter.md) lookup core | C1, L2 | Lay/fix instruction cards; train owl on example cards, open tally, test held-out bias |
-| **Wick's lamp & Coven Tower roof** | `farm` · by cauldron; `woods` · night path; `ribbon` · tower roof | [646](../../../docs/specs/646-wicks-shadow-theatre.md), [668](../../../docs/specs/668-the-coven-tower.md) B3/B4 | S8, S4 | Move light, turn globe/Moon ball, walk scaled lane, optional roof telescope (never flight-gated) |
-| **Léon's bell boat** | `saules` · quay | [626](../../../docs/specs/626-leons-bell-boat.md) | S4, C1, L2 | Sounding-line seabed depth, forward coast postcards, transfer Bobbin's card row |
-| **Mill workbench & mould tray** | `mill` · workbench & flood wall | `mill-core.mjs`, [123](../../../docs/specs/123-clockwork-mill.md) | S8, H2, C1 | Press/cast fossils, stack Roman road/arch stones, test Trundle sack loops |
-| **Story Loft & Bramble's Games Table** | `cafe` · Story Loft; `ribbon` · Bramble's gate | [670](../../../docs/specs/670-the-first-show.md), [121](../../../docs/specs/121-games-table.md) | L2, S4 | Hang canopy flats, plan/check show order, swap strategies & hunt counterexamples |
-| **The Guide's Sketchbook** | Travels with Guide familiar | Spec 666 §4 L2 | L2 (all 5) | Guide's worked checking/revision pages + voluntary closed-code craft cards; child drawings stay ephemeral |
+**Build order.** Try the Loft first. Then test Lucie’s evidence cards (H2-E1), Bobbin’s parcel (C1-E1), the market tooth (S8-E1) and the globe (S4-E1). Use the [later act order](I1-five-strands-claude.md#L707-L714) when the corresponding story hooks exist. A tower view remains optional. Review actual pack text before borrowing anything. Treat pack references as suggestions.
 
----
+### Decisions to carry into slice specs
 
-## 2. Merged unmatched-topic, REPIN, and external-prerequisite audit
+- **Whale and letters.** Recommend the globe at Dot’s landing. Let the story whale ask questions and let labelled pictures and parcels bring real places to the valley. Léon can forward unsigned postcards in Act III. Keep Hollis offstage until Act VI. Confirm the whale premise and the wall location before the globe slice.
+- **The owl.** Keep the clockwork toy. [The parcel sorter](../../../dist/borrowed-sorter-core.mjs#L83-L91) counts exact matches on features chosen by a person. For C1-E3 try two wet reeds, one wet boot and two dry boots. With “wet” selected, a wet boot gets two reed votes and one boot vote. With “has laces” selected, the same laced boot gets three boot votes if every boot has laces and no reed does. Show who chose the feature and let the player inspect the tally. Use a separate demonstration set. Adding a dry reed alone cannot change the wet tally. Prototype with cards before promising code reuse or a claim about feature learning.
+- **Learning habits.** In L2-E5 let the Keeper reread to find an exact phrase, then try a sketch from memory to spot a missing step. Let the player decide what helps next. Keep private drawings ephemeral and any self-check voluntary.
+- **History.** Keep Rome and Greece in separate acts with different questions. For H2-E6 the pin runs from medieval church to Crusades to medieval worlds beyond Europe. Preserve that chain in the audit. Recommend a [documented instructional exception](../../../docs/specs/49-six-act-curriculum.md) so a book route can introduce Baghdad, Mali and Song China directly. Seek the owner’s decision before changing this route. Give I3 the source, viewpoint, translation and community review for that material and for Indigenous knowledge in S4 before drafting child-facing copy.
+- **Act V.** Sky night, courier route, travelling show and Keeper’s Page are project options. Ask which paths to keep once there is evidence that players return. Avoid promising four separate builds.
+- **Pin changes.** Keep the [seven unmatched records and merge trace](I1-five-strands-claude.md#L54-L90) with the existing pin. Check daylight duration separately from axial tilt and distinguish the fossil topics by ID. Recheck the rock and Egyptian vocabulary changes before S8-E3 and H2-E2 if the pin moves. Revisit programming IDs at that point. No repin is needed for the Loft.
 
-### 2.1 The 7 unmatched pinned topics (combining Claude's `d0e6832` retirement-map trace + Neon's bottleneck analysis)
+## What the comparison measures
 
-All 270 five-strand topics in `96a7933` (`H2`: 83, `S4`: 77, `S8`: 71, `C1`: 21, `L2`: 18) map to **263 matched** and **7 unmatched** records in `teaching-research.json` (`d0e6832`). All 7 unmatched IDs were **merged upstream** in Waves 3 and 5 (2026-11-29 / 11-30); none lacks research for content reasons.
+[Spec 667, I1](../../../docs/specs/667-task-factory.md#L98-L107) calls for 4–6 encounters per strand. The originals supply 30 and 26 five-test blocks respectively. Against [the 270 topics in these strands](../../../curriculum/six-act-topic-plan.csv), the following counts use distinct IDs on the encounters’ **Topics** lines only.
 
-| Pinned ID | Strand | Pinned name | Exact upstream merge target (`d0e6832`) | Graph hazard | Wave 1 / Wave 2 handling before `REPIN` |
-| --- | --- | --- | --- | --- | --- |
-| `mt_cMmG8VLbAp` | S4 | Earth's Frozen Water | Merged into `mt_5_kErPeeNu` (*Glaciers, Ice Sheets & the Cryosphere*) | Sink (no dependents) | Wave 1: omit. Wave 2 (`S4-D2`): cite `mt_5_kErPeeNu` and borrow its cryosphere/sea-level research. |
-| `mt_ntxlccnYzB` | S4 | Inside a Rainforest | Merged into `mt_FZ_ixwU1p1` (*What Is a Rainforest?*) | Sink | Wave 1: cite `mt_FZ_ixwU1p1` (`S4-E1`) and `mt_-0cjwyYhce` (`S4-E2`). |
-| `mt_6Z42wJaKYG` | S8 | Fossils as Evidence | Merged into `mt_gTDqxYkLs9` (*Fossils as Evidence of Change Over Time*) | **Hard-prereq bottleneck** for `mt_gTDqxYkLs9`; hard-needs S7 `mt_mwirOvigWD` | Wave 1: omit; teach fossil evidence via `mt_iycQEai3dK` (`S8-E3`). Wave 2 (`S8-D2`): pair `mt_6Z42wJaKYG` with `mt_fKwgN61ttR` after Bridge S7-A. |
-| `mt_TlGhXAqC4p` | S8 | Scale of the Solar System | Merged into `mt_aulwq39aj8` (*The Vast Scale of Space*) | Sink (hard-needs `mt_AVk2EmSULC`) | Wave 1 (`S8-E2`): cite `mt_aulwq39aj8` directly. |
-| `mt_K0mZxY2AM8` | S8 | Why seasons change | Merged into S7 `mt_go5i87u2b9` (*Seasonal changes*) | **Misleading title + bottleneck:** pinned description is *daylight duration*, not axial tilt (`mt_lFiDFPkVmH`); hard-prereq of `mt_fk33IEGP-T` & `mt_q15w--Fb5H` | Wave 1: omit; `S8-E5` uses `mt_w2xiMNkyyX` instead. Wave 2 (`S8-D1`): teach daylight-length observation explicitly before `mt_q15w--Fb5H` & `mt_lFiDFPkVmH`, referencing `mt_go5i87u2b9` research. |
-| `mt_ZJu8s-Q1xa` | S8 | Rapid earth changes | Merged into S7 `mt_adpdEaKEBC` (*Fast & Slow Earth Changes*) | **Bottleneck:** hard-prereq of `mt_GheLsWvrJ4` (misleading duplicate titled *How fossils form*, upstream *Rock Strata & Landscape Change*) & S7 `mt_cpDpjJaE5u` | Wave 1: omit; `S8-E4` uses `mt_EGIlsfHxb6` (internal S8 only). Wave 2 (`S8-D1`): pair with Bridge S7-B (`mt_m6UaSmrQVG` / `mt_adpdEaKEBC`) for rock strata. |
-| `mt_ZhKuYCbXz1` | S8 | Star Brightness & Distance | Merged into `mt_ae-cHHFR76` (pin *Why the Sun Looks Brightest*, upstream *Star Brightness & Distance*) | **Bottleneck:** hard-prereq of `mt_v9uYnIY5-B` (*Galaxies and the universe*) | Wave 1: omit. Wave 2 (`S8-D3`): pair `mt_ae-cHHFR76` with `mt_ZhKuYCbXz1` before `mt_v9uYnIY5-B`. |
+| Strand | Pin | Claude | Neon | Shared |
+| --- | ---: | ---: | ---: | ---: |
+| S4 | 77 | 19 | 46 | 9 |
+| S8 | 71 | 20 | 57 | 14 |
+| H2 | 83 | 18 | 45 | 11 |
+| C1 | 21 | 13 | 19 | 11 |
+| L2 | 18 | 18 | 18 | 18 |
+| Total | 270 | 88 | 185 | 63 |
 
-**Key REPIN deltas to track (from Claude's `d0e6832` check):**
-- `mt_iycQEai3dK` (*How Fossils Form*) gains an upstream hard prerequisite from S7 `mt_R6YoRXkRxS` (pin *Properties of materials*, upstream *Properties of Rocks*) → show packed sedimentary grains inline in `S8-E3`.
-- `mt_szw1Ln490b` (*Vocabulary: ancient egypt*) splits upstream into Basic vs. Developing, shifting `mt_lSFwVU7V9g` and `mt_bEvMBUv4eG` → keep the picture-glossary rail inline in `H2-E1`/`H2-E2`.
-- `mt__p5n8z5soJ` (*Step-by-Step Instructions*) drops its hard edge from `mt_XbGfVhfiUz` to soft upstream, and upstream adds an **Algorithms & Programming** domain covering `kind-123` (Clockwork Mill).
-- `mt_mvXufozy2s` retitles to *Knowing When to Seek Help*; `mt_TDUpy57QVM` retitles to *Error Analysis: Learning from Mistakes* (and `mt_v5yDTWEiyQ` drops its hard edge from it).
+Including Neon’s separate anchor bullets brings the shared count to 74. Searching entire memos, including audit notes and prerequisites, yields 112 shared IDs out of Claude’s 115 and Neon’s 243, and 31 common pack or kind references out of 32 each. These measures describe selection. [Spec 666](../../../docs/specs/666-learning-in-the-world.md#L44-L51) requires observing the return before counting a teaching claim. The 88 starting candidates have 83 direct hard edges, all accounted for within the same or an earlier encounter of that strand.
 
-### 2.2 External hard prerequisites (all 6 edges belong to S8)
-- **Wave 1** cites **0** topics with external hard prerequisites.
-- **Wave 2** unlocks the remaining S8 topics via four compact inline bridges (none requires a separate standalone bench):
-  1. **Bridge S7-A** (`mt_bqL8DD1SbV` *Types of rocks* + `mt_mwirOvigWD` *How fossils form*): sedimentary vs. volcanic rock + rapid burial vs. decay inside the mill/bank mould tray (`S8-E3` / `S8-D1`).
-  2. **Bridge S7-B** (`mt_m6UaSmrQVG` *Preventing Erosion*): brook/marsh root-holding soil vs. runoff wear before fast-vs.-slow Earth changes (`S8-D1`).
-  3. **Bridge S2-A** (`mt_lWqmKn5Jvr` *Evolution vocabulary*): four inspectable glossary tabs (*trait, variation, ancestor, fossil record*) beside the Library cladogram (`S8-D2`).
-  4. **Bridge S6-A** (`mt_sUVeVXzRuq` *Mass vs Weight*): inline pan-balance vs. spring-scale toggle across Earth, Moon, and Mars inside the optional orbital exhibit (`S8-D3`).
+## Reserve ideas from Neon
 
----
+The nine D labels below identify alternatives from the first synthesis. They are outside the 30-encounter sequence. Each row suggests a small move to try, and points back to the original proposal. Select a move only if the existing toy needs it. Give a changed encounter its own five tests, topic subset and prerequisite check before admission. No large bundle inherits clearance from its source.
 
-## 3. Unified strand progressions (Wave 1 Spine + Wave 2 Depth Packs)
-
-Every Wave 1 encounter (`E1`–`E6`) is a compact, PR-sized slice (2–5 topics, zero external prereqs). Wave 2 depth packs (`D1`–`D3`) attach to the **same carriers and stops** to extend Acts III–VI across the broader 270-topic horizon.
-
----
-
-### 3.1 S4 · Biomes and Ocean Connections
-- **Carriers:** Globe & postcard wall (`ferry` · Dot's landing), Story Loft flats (`cafe`), Bramble's reading log (`woods`), Léon's bell boat (`saules`), frog post (`marsh`), and `vadoalto` market crates (Wave 2). **Story whale stays a story whale that asks questions.**
-- **Packs folded:** `pack-143`, `pack-144`, `pack-152`, `pack-153`, `pack-171`, `pack-227`, `pack-228`, `pack-229`, `pack-231`.
-
-| Slice | Wave | Act & beat | Stop & carrier | Candidate pinned topics (hard prereqs) | Pratfall & lasting mark / reaction |
-| --- | --- | --- | --- | --- | --- |
-| **S4-E1 · Where does the whale live?** | W1 | Act II ch2 (666 S4-I) | `ferry` · globe wall (Story Whale, Dot, Pip) | `mt_oAg79ju344`, `mt_m31_gPS8F1`, `mt_mRCPP_Ab2W`, `mt_4uPnLieBPN`, `mt_FZ_ixwU1p1` (all roots) | Pip files whale under "fish" → whale spouts air over Pip's hat; offers seawater to drink. **Mark:** `globe:first` \| **Reaction:** whale circles that pin & asks about the card fitting two places. |
-| **S4-E2 · Up through the canopy** | W1 | Act III ch2 (Seed Exchange) | `cafe` · Story Loft flats (Dot, Guide, Nuria by letter) | `mt_-0cjwyYhce`, `mt_0u3QNroZ34` (prereq: `mt_FZ_ixwU1p1` in E1) | Pip paints the forest floor bright sunny; Loft lamp through hung flats leaves floor dark. **Mark:** `loft:canopy` \| **Reaction:** Dot rehearses in front of the hung backdrop. |
-| **S4-E3 · Two ends of the world** | W1 | Act III ch3 (High Ford) | `woods` · Bramble's log (Bramble, Ember) | `mt_aO018DkCun`, `mt_7OJjLOl0fz`, `mt_CK2orHetl3`, `mt_O9dH94NFae` (prereq: `mt_4uPnLieBPN` in E1) | Polar bear & penguin drawn on one floe → split globe waves from opposite ends; Pip says flightless penguin isn't a bird. **Mark:** `globe:poles` \| **Reaction:** Bramble reads corrected page to Ember. |
-| **S4-E4 · Letters from the coast** | W1 | Act III ch4 (Letters — **unsigned via Léon**, keeping Hollis offstage) | `saules` · Léon's bell boat (Léon, Pip, Guide) | `mt_ytUG3yjCYt`, `mt_l6OpmOKMuT`, `mt_yxL1v4LuqR` (prereq: `mt_oAg79ju344` in E1) | Pip claims flat bath-bottom seabed → knotted sounding line hits ridge & trench; reversed arrow sends fish chasing seal. **Mark:** `globe:seabed` \| **Reaction:** Léon's next letter names the chain. |
-| **S4-E5 · Pull one thread** | W1 | Act IV ch2 (Wet Orchard Corner) | `marsh` · frog post (Dot, Heron, Frog) | `mt_OnV_DTp5i8`, `mt_7nduoLvoB1` (prereqs: `mt_l6OpmOKMuT` E4, `mt_7OJjLOl0fz` E3) | Chasing the heron off loosens unexpected threads across the web (labelled a model). **Mark:** `web:marsh` \| **Reaction:** Dot holds up the board at the Act IV meeting. |
-| **S4-E6 · Where the whales go** | W1 | Act VI ch4 (Hollis returns from coast) | `ferry` · globe wall (Hollis, Story Whale, Dot) | `mt_8QOeG3CuKc`, `mt_9EoS35vaYB`, `mt_Te-ulgYMUd` (prereqs: E1, E4) | Pip says whale "decided" to grow blubber; Hollis asks how long a whale would decide. **Mark:** `globe:route` \| **Reaction:** Hollis pins coast postcards naming oceans on that route. |
-| **S4-D1 · From canopy & tide pool to market crate** | W2 | Act III ch1–2 (Floating Market) | `vadoalto` · market crates & `ferry` · globe wall (Nuria, Pip) | `mt_s08-QxASd2`, `mt_4bJiGiMPmy`, `mt_w2u9bXP9n7`, `mt_kCSy3Lsgme`, `mt_Wx5m6mwkpj`, `mt_1LFVPjdGg-`, `mt_rqalOvjkj3`, `mt_m43jiOAOCt` *(gated on Brief I3 source review)* (prereqs: E1–E3 + inline `mt_x5ZrQMAZ5v`/`mt_xVW5U41tbp`/`mt_z9jn9HogfE`/`mt_2zJ1NrGgYm`) | Tracing chocolate to "shop" pops a cacao pod on a trunk; wind waves bob a cork while Moon slider moves the tide. **Mark:** `globe:origins` \| **Reaction:** Pip uses land-to-sea runoff clue in Act IV. |
-| **S4-D2 · Global water engine, deep vents & trade-offs** | W2 | Act IV–VI (Meeting, Act V Expedition, Act VI Charter) | `marsh` · frog post, `ferry` · globe wall, `cafe` · Library (Hollis, Librarian, Bramble) | `mt_sQpIV0-qY7`, `mt_ZWTk6eP1qF`, `mt_JcfP1hWKa_`, `mt_scbDHJZZHK`, `mt_5_kErPeeNu`, `mt_KRNU0IOKfO`, `mt_g1qgxmlJQ2`, `mt_w4OYcWJs6H`, `mt_J6uccv2Bo4`, `mt_NPTjGJIyb3`, `mt_dRCnJEIwk4`, `mt_6Wx--Du8j3`, `mt_1m5ItPiwUK`, `mt_kKxbPHi5Db`, `mt_Mp_CpVK6e-`, `mt_EXO1bJ3G_v`, `mt_Fqna9qHffr`, `mt_50SdpkNH49`, `mt_itldWmVItr`, `mt_7QeiS95TRC`, `mt_2OSTHTWDpa`, `mt_HJd-8EEC6N`, `mt_kON8bYEHYl`, `mt_ZM7u9m-gS4` (prereqs: E1–E6, D1 + inline `mt_v6CBCMuvz1`/`mt_SrmHaJXKrX`/`mt_pPGaf8bR8r`) | Melting floating sea ice barely moves the waterline while land glacier raises it; radio ping fizzles underwater (switch to sonar); removing sea otters triggers urchin boom; "ban everything" triggers smallholder livelihood trade-off. **Mark:** `globe:charter` \| **Reaction:** Hollis cites the named trade-off when greeting the new apprentice. |
-
-*(Complete Five-Test blocks for `S4-E1`–`S4-E6` are in PR 626 §3.1; Wave 2 Five-Test blocks for `S4-D1`/`S4-D2` are in [`I1-five-strands-neon.md`](I1-five-strands-neon.md) S4.2–S4.5, updated to keep the whale as a story whale and Hollis offstage until Act VI.)*
-
----
-
-### 3.2 S8 · Deep Time, Fossils, Earth and Space
-- **Carriers:** Lucie's brass glass (lent), Library stone shelf (`cafe`), mill mould tray (`mill`), island bank (`ferry`), lane pebble strip & optional Coven Tower roof (`ribbon`), and Wick's lamp (`farm`). Dragons remain explicitly labelled *fiction* beside real dinosaurs.
-- **Packs folded:** `pack-133`, `pack-139`, `pack-141`, `pack-142`, `pack-164`, `pack-170`, `pack-172`, `pack-173`, `pack-177`, `pack-233`, `pack-236`, `kind-116`.
-
-| Slice | Wave | Act & beat | Stop & carrier | Candidate pinned topics (hard prereqs) | Pratfall & lasting mark / reaction |
-| --- | --- | --- | --- | --- | --- |
-| **S8-E1 · Dragon bones at the market** | W1 | Act II ch1 (Weekly Market — split of 666 S8-I) | `cafe` · market green & Library shelf (Bramble, Ember, Librarian) | `mt_dpM1l5IOk6`, `mt_bKlnc7dyVK`, `mt_BnabTHkNIp`, `mt_JednrdYqpt` (internal chain inside E1) | Bramble sells "dragon bones"; Ember is offended ("I'm in a story!"); pterosaur bounces to "flying reptile". **Mark:** `shelf:tooth` \| **Reaction:** Bramble's next sign says "dinosaur? ask the Library". |
-| **S8-E2 · The solar system on the lane** | W1 | Act III ch3 (High Ford) | `ribbon` · foot of Coven Tower (Coven Witch, Bramble; optional `668` B3 roof view) | `mt_PiWZA8Z0ZJ`, `mt_XlyF294bPR`, `mt_u3Y3Tb-G_n`, `mt_AVk2EmSULC`, `mt_aulwq39aj8` (internal chain inside E2) | Witch paints 8 planets a stride apart; walking the paced pebble line reveals vast empty gaps; Pip learns Sun is a star. **Mark:** `lane:planets` \| **Reaction:** Coven sets name stones by each placed pebble. |
-| **S8-E3 · A print in the mill mud** | W1 | Act III ch4 (Letters from Nuria) | `mill` · millpond mud & workbench (Miller, Pip, Nuria by letter) | `mt_iycQEai3dK`, `mt_1VSFoM44JU`, `mt_Wpvuz3mvBq` (prereq: `mt_bKlnc7dyVK` E1; inline packed-grains note for REPIN `mt_R6YoRXkRxS`) | Pip thinks fossils are unchanged bone and confuses footprint size with stride spacing (speed vs. size). **Mark:** `mill:print` \| **Reaction:** Pip's reply to Nuria carries a sketch of the print. |
-| **S8-E4 · Which layer is older?** | W1 | Act IV ch1 & ch3 (Old Map & Gazette) | `ferry` · island bank (Guide, Librarian, Pip) | `mt_EGIlsfHxb6`, `mt_0T0Zf0YG6k` (prereq: `mt_iycQEai3dK` E3) | Guide spots a folded layer overturning bottom-is-oldest and changes their mind out loud (`366`). **Mark:** `shelf:layer` \| **Reaction:** Next week's Gazette prints a correction box. |
-| **S8-E5 · The sky-watching night** | W1 | Act V (Sky-Watching Night path) | `farm` · Wick's theatre (`646`) (Wick, Guide, Coven Witch) | `mt_w2xiMNkyyX`, `mt_ByXgbTld6R`, `mt_-SZU6cVB_-` (prereqs: E2) | Pip blames Earth's shadow for Moon phases and thinks bigger scopes only zoom; Wick's lamp + mirror bucket show light-gathering & sunlit half. **Mark:** `theatre:moon` \| **Reaction:** Dot asks which card tonight's Moon matches. |
-| **S8-E6 · What does a hatchling eat?** | W1 | Act VI ch4 (Egg hatches, Hollis home) | `ferry` · island roost & `cafe` · Library shelf (Ember, Hatchling, Hollis, Librarian) | `mt_DJh2JPwTf6`, `mt_yrSdVrXrsF`, `mt_T8JGTJ-oNI` (prereqs: E1) | Pip claims all dinosaurs ate meat and birds stopped being dinosaurs → Dot's sparrows take offence! **Mark:** `shelf:tree` \| **Reaction:** Dot calls the garden sparrows "my dinosaurs". |
-| **S8-D1 · Daylight, tilt, seasons & rock strata (+ Bridges S7-A/B)** | W2 | Act III–IV (Coven Roof & High Ford) | `ribbon` · tower roof / `woods` · meadow; `mill` · ford bank | `mt_15FduGRf5c`, `mt_W8Eq3CqWJf`, `mt_uoTBeyMhGm`, `mt_BVpB5wyijZ`, `mt_9VZem2vUqk`, `mt_KiRn5lnRgj`, `mt_lFiDFPkVmH`, `mt_tMLsTPQHwF`, `mt_fKwgN61ttR`, `mt_1dXhJp6qLJ`, `mt_JBWMqZVO7S`, `mt_excSPNHJWZ`, `mt_uQljqc0J5j`, plus Bridge S7-A/B unlocking `mt_GheLsWvrJ4` & `mt_ZJu8s-Q1xa` (with `mt_K0mZxY2AM8` / `mt_go5i87u2b9` daylight strip before `mt_q15w--Fb5H`) | Moving Earth closer to Sun makes opposite hemispheres disagree; comet tail points away from Sun; Stegosaurus vs. T. rex separated by 80 My; marine ammonite high above the ford flips ancient landscape. **Mark:** `shelf:strata` \| **Reaction:** Bramble checks Jupiter's shifting moons next night. |
-| **S8-D2 · Cladograms, palaeoart & K-Pg boundary (+ Bridge S2-A)** | W2 | Act IV–V (Library fossil shelf) | `cafe` · Library shelf & Desk (Librarian, Guide, Ember) | `mt_cSPtyLF3q1`, `mt_M8UQTURODF`, `mt_mqQ-DtH5m-`, `mt_QHKqckBdAk`, `mt_8_BxtNDrLZ`, `mt_gTDqxYkLs9` (via Bridge S2-A `mt_lWqmKn5Jvr` + `mt_6Z42wJaKYG`) | Swivelling cladogram nodes shows relatedness comes from shared ancestors, not page adjacency; neon dinosaur flips palaeoart confidence to "speculated". **Mark:** `shelf:palaeoart` \| **Reaction:** Ember reminds Pip dragons stay stories while birds are dinosaurs. |
-| **S8-D3 · Deep clocks, starlight & orbits (+ Bridge S6-A)** | W2 | Act V–VI (Optional Exhibition) | `ribbon` · tower roof & `cafe` · Library (Coven Witch, Librarian, Hollis) | `mt_bHbpLW1HUg`, `mt_IP0PTVfTXp`, `mt_tGZ2sMzMGz`, `mt_ae-cHHFR76`, `mt_ZhKuYCbXz1`, `mt_v9uYnIY5-B`, `mt_iTjrKEdAOj`, `mt_KYx0m4OyZv`, `mt_rbY77m8_s1`, `mt_UjuriPLVgT`, `mt_Y2WcY2lOTK`, `mt_1nl396BaVa`, `mt_oLjz18CxDg` (via Bridge S6-A `mt_sUVeVXzRuq`), `mt_7GwWplh-48`, `mt_EIbltgXRWR` | Carbon-14 flatlines on 66 My dinosaur bone (switch to U-Pb); turning gravity off shoots the Moon away in a straight line; periodic starlight dip reveals unseen exoplanet. **Mark:** `shelf:deepclocks` \| **Reaction:** Hollis shows the new apprentice how the same sky connects every town. |
-
----
-
-### 3.3 H2 · Historical Worlds and Encounters
-- **Carriers:** Lucie's brass glass, stamps & archive drawer (`paris`), café scoops at `vadoalto`, mill workbench & flood wall (`mill`), meeting room (`cafe`), globe route ribbons (`ferry`). **Jane two-visit rotation:** Egypt, Egypt, Rome, Greece *(or insert Medieval `H2-E5` between Rome and Greece if owner prefers strict non-Mediterranean switch)*, Medieval Europe, Beyond Europe. Every history card cites a source; Willowbank/Vadoalto/Les Saules stay labelled fiction (spec 120 §11).
-- **Packs folded:** `pack-133`, `pack-134`, `pack-135`, `pack-136`, `pack-137`, `pack-138`, `pack-156`, `pack-157`, `pack-158`, `pack-165`, `pack-180`.
-
-| Slice | Wave | Act & beat | Stop & carrier | Candidate pinned topics (hard prereqs) | Pratfall & lasting mark / reaction |
-| --- | --- | --- | --- | --- | --- |
-| **H2-E1 · Life or story by the Nile** | W1 | Act II ch2 (666 H2-I) | `paris` · Lucie's bookstall (Lucie, Guide) | `mt_8UL1opbJEt`, `mt_P0HBNfp46z`, `mt_szw1Ln490b` (glossary rail), `mt_bvxkT1nepy` | Pip thinks everyone lived in palaces and reads heart-weighing myth as a news report. **Mark:** `drawer:egypt-life` \| **Reaction:** Lucie puts the child's "Both" card in her window with a question tag. |
-| **H2-E2 · Who gets the grain?** | W1 | Act III ch1 (Floating Market) | `vadoalto` · river market (Nuria, trader; café scoops) | `mt_E7avIa-tcE`, `mt_lSFwVU7V9g`, `mt_bEvMBUv4eG`, `mt_5OxKnrGEMP` (prereqs: E1; inline REPIN note on Developing vocab) | Pip puts Lower Egypt at the bottom of the map; the Nile flows south-to-north ("Upper = upstream!"). **Mark:** `drawer:egypt-trade` \| **Reaction:** Nuria's next letter mentions the first jar filled. |
-| **H2-E3 · Is the old bridge Roman?** | W1 | Act III ch4 (Letters from Léon) | `mill` · workbench & glass (Miller, Léon by letter) | `mt_mMMXD4v9Sh`, `mt_VjxyJLtIbT`, `mt_N1744276Zu` (internal chain inside E3) | Pip calls any old stone bridge Roman; glass spots a much later mason's mark; dry-stone arch stands once keystone locks. **Mark:** `mill:arch` \| **Reaction:** Léon's reply cites the chosen evidence card. |
-| **H2-E4 · Who got a voice?** | W1 | Act IV ch4 (Before Town Meeting) | `cafe` · meeting room (Bramble, Librarian, Pip) | `mt_CSGqz245rV`, `mt_8ad4U6msea`, `mt_EHiM4_qg1R` (prereq: `mt_mMMXD4v9Sh` E3) | Pip wants to "run the meeting like Athens" → eligibility door turns away women, enslaved workers, and metics (~70% of adults). **Mark:** `meeting:pebbles` \| **Reaction:** Pip asks at the meeting whether everyone had a turn. |
-| **H2-E5 · A shell behind the flood boards** | W1 | Act V (Courier Route path) | `mill` · flood-board wall (Miller, Pip) | `mt_PThM5P7Umd`, `mt_LuwHnQItF_` (internal chain inside E5) | Pip dismisses a monk's chronicle completely because the monk took sides; glass shows how biased sources still yield clues. **Mark:** `mill:shell` \| **Reaction:** Courier's next route card shows a shell beside the old way. |
-| **H2-E6 · Books that crossed the world** | W1 | Act VI ch2 (Exchange Routes) | `paris` · archive & `ferry` · globe wall (Lucie, Léon) | `mt_Zy-CKUkq34` *(or spec 49 §8 design exception — Owner Q5)*, `mt_eosO26KE-Z` (prereq: `mt_LuwHnQItF_` E5) | Pip tells the Crusades as goodies vs. baddies (3 accounts disagree) and draws the Silk Road as one straight line; parallel timeline links Baghdad, Mali/Timbuktu, Song China & Europe. **Mark:** `globe:books` \| **Reaction:** Lucie's window opens a book from the route's starting city. |
-| **H2-D1 · Aqueducts, timelines & hidden voices** | W2 | Act III–IV | `paris` · bookstall & `mill` · workbench | `mt_C3eNLQJlgt`, `mt_pTz6u49fQt`, `mt_iFkd0CTwlA`, `mt_19qy2uuaKp`, `mt_6nqVnVdexe`, `mt_vFYFvgrPgD`, `mt_c-F__Qe23X`, `mt_aXNlkbAeIk`, `mt_X5fdB4haHf`, `mt_UMOjbmLcbM` (prereqs: E1–E5 + inline `mt_MlD0gwLSw9`/`mt_PhIZNl2230`/`mt_bjlY5TE1y-`) | Uphill aqueduct pools at the spring; horned Viking helmet bounces to "19th-c. stage costume" beside iron Gjermundbu helmet; "made by vs. made about" reveals silent groups. **Mark:** `drawer:silences` \| **Reaction:** Librarian checks missing voices at Act IV Gazette. |
-| **H2-D2 · Checking the stones, printing & museum ethics** | W2 | Act IV–VI | `paris` · bookstall & `cafe` · Library Desk *(ethics/beyond-Europe gated on Brief I3)* | `mt_mmudyxf7bT`, `mt_kgTN6yk4oE`, `mt_xAG0aMeAIN`, `mt_V_kAitNbLN`, `mt_bhEuF-CCuY`, `mt_IR8kIjZn_V`, `mt_yNGrY9xJ8Y`, `mt_8ShghTx0jd`, `mt_uuB3owTqNY`, `mt_rf23aL6KwH`, `mt_B1LdSGMP66`, `mt_JdAnBKIDnw`, `mt_Nj32xtOhno`, `mt_Ik-WC2ARPf` (prereqs: E1–E6, D1 + inline `mt_pitjUcaAdy`/`mt_HZyUwycFvf`/`mt_cUMUYkDqZp`/`mt_lzCcQzPJZi`/`mt_uzk7qs4KxE`) | Giza bakeries/worker graffiti debunk slave/alien pyramid myths; Gutenberg alone pops up Goryeo Korea (1377) movable metal type; Magna Carta "who benefits?" narrows to barons first; CT-scan vs. display ethics map has no single forced answer. **Mark:** `drawer:keepers` \| **Reaction:** Hollis shares the transmission chain with the new apprentice. |
-
----
-
-### 3.4 C1 · Computing, Algorithms and AI Literacy
-- **Carriers:** Bobbin's picture-card row (`cafe` · Toy Shop window, `642`, transferring to Léon's bell boat `626`, magpie cards `668` B4, and Trundle `kind-123`) + the **Clockwork Guessing Owl** (Claude's Toy Shop window / travelling box character, powered by Neon's reuse of [spec 243](../../../docs/specs/243-borrowed-sorter.md)'s finite exact-match/majority-vote lookup core!). Fictional data only; nothing collects child data.
-- **Full 21/21 C1 coverage across Wave 1 (13 topics) + Wave 2 (remaining 8 topics).**
-
-| Slice | Wave | Act & beat | Stop & carrier | Candidate pinned topics (hard prereqs) | Pratfall & lasting mark / reaction |
-| --- | --- | --- | --- | --- | --- |
-| **C1-E1 · Bobbin's parcel** | W1 | Act II ch1 (666 C1-I) | `cafe` · Toy Shop window (Shopkeeper Bear, Bobbin) | `mt_XbGfVhfiUz`, `mt__p5n8z5soJ`, `mt_WRRv1ABECC` (prereq: `mt_XbGfVhfiUz` inside E1) | Bobbin spins in place because "go round the shelf" wasn't on a card; Pip calls a plain music box "smart". **Mark:** `window:row` \| **Reaction:** Bear waves the delivered parcel from the shelf. |
-| **C1-E2 · Rules for the seed packets** | W1 | Act III ch2 (Seed Exchange) | `cafe` · Toy Shop window (Guessing Owl / `243` core, Shopkeeper, Dot) | `mt_kH1DzOPsXG`, `mt_ofOGCQ7FWj` (prereq: `mt__p5n8z5soJ` E1) | Pip's rule "red packets are apples" misfires on red beans. **Mark:** `window:rule` \| **Reaction:** Vadoalto parcel arrives in the child's order; Nuria mentions a packet. |
-| **C1-E3 · The owl calls every wet thing a reed** | W1 | Act IV ch2 (Wet Orchard Corner) | `marsh` · frog post (Guessing Owl in box, Dot, Shopkeeper) | `mt_K6qtan847r`, `mt_bPFToj0OhZ`, `mt_oajUvqAiBJ` (prereqs: E2) | Owl trained on reeds with water behind them calls a wet boot a reed; opening its tally exposes the shortcut! **Mark:** `owl:mistake` \| **Reaction:** Dot double-checks the owl's guesses herself. |
-| **C1-E4 · Stories you will like** | W1 | Act IV ch3 (Gazette's two stories) | `cafe` · Gazette notice board (Pip, Bramble) | `mt_EedcpioR0v`, `mt_HopZomN12L` (prereq: `mt_kH1DzOPsXG` E2) | "More of what you clicked" fills Bramble's board with one story for a week and hides the rest. **Mark:** `gazette:both` \| **Reaction:** Next Gazette prints both explanations side by side for everyone. |
-| **C1-E5 · The owl goes upstream** | W1 | Act V (Travelling Show to Vadoalto) | `vadoalto` · river market (Guessing Owl, Nuria) | `mt__BbOjiY5A5`, `mt_cVp_nop-5L` (prereqs: E3) | Overall accuracy looks fine, but splitting the tally by town reveals Vadoalto's reed baskets are constantly mislabelled! **Mark:** `owl:vadoalto` \| **Reaction:** Nuria lends one more basket to test edge cases. |
-| **C1-E6 · A fair rule for the crates** | W1 | Act VI ch2 (Exchange Plan) | `ferry` · Dot's landing (Dot, Léon) | `mt_1z-gJBJFlM` (prereqs: E5) | Pip writes "be fair" + Approve button; test crates show who still waits until concrete checks and human override are added. **Mark:** `landing:rule` \| **Reaction:** Courier loads crates by the child's rule in the long rain. |
-| **C1-D1 · Talking birds, real robots & game rules** | W2 | Act II–III | `cafe` · Toy Shop & `mill` · Trundle floor (`kind-123`) | `mt_AzTrT5ySCx`, `mt_jvJ35MmCvK`, `mt_u6SYiVx7FX`, `mt_fT4G0QloX5` (prereqs: E1) | Polite talking brass bird mishears "pear" as "bear" in rain and opens its back panel (`heard words → rule → chime`: tool, not alive). **Mark:** `window:how` \| **Reaction:** Pip tests the bird with a rhyme and laughs. |
-| **C1-D2 · Synthetic prints, tool energy & future work** | W2 | Act IV–VI | `cafe` · Gazette & `mill` · Energy Book | `mt_tzMr83pS8v`, `mt_ZpCcTU8j_o`, `mt__AWSThGJ0d`, `mt__LiAEHt9nk` (prereqs: E3, E6) | Polished synthetic flood drawing fails origin/corroboration check; digital tool's hidden electricity/water cost appears beside Mill Energy Book; job tasks split into automated / shared / human-led. **Mark:** `gazette:charter` \| **Reaction:** Apprentice reads the Clever Tools Charter at the finale. |
-
----
-
-### 3.5 L2 · Learning Practices
-- **Carriers:** **The Guide's Sketchbook** (travels everywhere; holds the Guide's pages + closed-code craft cards; child drawings stay strictly ephemeral) + **Story Loft** (`cafe`, `670`) + **Bramble's Games Table** (`ribbon`, `kind-121`) + **Léon's bell boat** (`saules`, `626`).
-- **Complete 18/18 L2 coverage inside Wave 1**, enriched directly with Neon's Act IV rereading-vs.-retrieval pratfall and Act V `Solid / Shaky / Not Yet` visual gap map. **Zero grit scores, effort badges, or persistence counters.**
-
-| Slice | Wave | Act & beat | Stop & carrier | Candidate pinned topics (hard prereqs) | Pratfall & lasting mark / reaction |
-| --- | --- | --- | --- | --- | --- |
-| **L2-E1 · Check the order before the curtain** | W1 | Act II ch4 (First Show, `670`, 666 L2-II) | `cafe` · Story Loft (Dot, Guide, Pip) | `mt_mvXufozy2s`, `mt_8dstvf-KKb`, `mt_QR3vxbN1o4` (`mt_8dstvf-KKb` inside E1) | Pip calls the show done without checking → bow lands before the joke; asks Dot to fix it before looking himself. Starts the cross-world Guide micro-loop ("I checked it again"). **Mark:** `sketch:checked` \| **Reaction:** Dot invites checking the order together next visit. |
-| **L2-E2 · The ribbon pattern in the game box** | W1 | Act III ch3 (High Ford) | `ribbon` · Bramble's gate (`kind-121`, Bramble, Guide) | `mt_wvcFlwOrDl`, `mt_hbe_kdE_7C`, `mt_S4G6GLKr1-`, `mt_LE7nFEwS12` (internal chain inside E2) | Bramble lays the same wrong tile three times saying "try harder"; Guide models pausing to pick a new plan & hunting a counterexample. **Mark:** `box:rule` \| **Reaction:** Bramble uses the rule on her morning walk (`668` B5). |
-| **L2-E3 · Same idea, new boat** | W1 | Act III ch4 (Letters) | `saules` · Léon's quay (`626` + Bobbin's card row, Léon, Guide) | `mt_32B7xjUPwF`, `mt_99G6Msdzw-` (prereq: `mt_LE7nFEwS12` E2) | Léon thinks a boat needs a brand-new planning system from scratch until Bobbin's card row is laid beside the quay addresses. **Mark:** `sketch:transfer` \| **Reaction:** Léon names the carried-over card row next delivery. |
-| **L2-E4 · The guide was wrong about the map** | W1 | Act IV ch1 (Guide changes mind, `366`) | `cafe` · Library door (`kind-121`, Guide, Librarian, Pip) | `mt_klyw-tdlhP`, `mt_95zxYqpP7m`, `mt_TDUpy57QVM` (prereqs: E1; plus Neon's Act IV rereading-vs.-explaining preview with Pip) | Pip keeps turning the map the same way ("look harder"); Guide admits confusion ("not yet"), swaps strategy, and stays trusted. **Mark:** `sketch:changed` \| **Reaction:** Guide points back to that page when someone changes their mind at the meeting. |
-| **L2-E5 · For the next Keeper** | W1 | Act V (Page 5 project start) | `cafe` · café/Library table (Guide, Dot, Pip) | `mt_q7zxOloj_L`, `mt_v5yDTWEiyQ`, `mt_2uHYdoxD0H`, `mt_jIszRCO2ij` (prereqs: E1, E4) | Pip's plan is "learn everything about the sky" and "re-read it three times fast" → closed-book check shows why testing/drawing beats passive rereading, and a voluntary **Solid / Shaky / Not Yet** tray shrinks the goal to one good step. **Mark:** `page:plan` \| **Reaction:** Bound Act V page keeps the "Not sure yet" tag as its stated limit. |
-| **L2-E6 · Teach it back** | W1 | Act VI ending (New Apprentice arrives) | `ferry` · Dot's landing & `cafe` · Library (Apprentice, Dot, Guide) | `mt_6eTZUwKQZr`, `mt_Y6P9y1Rz-u` (prereq: `mt_LE7nFEwS12` E2) | Pip repeats Dot's exact words without knowing *why*, or hands over the finished answer; choosing a "show one small example + because" card lets the apprentice try their own move. **Mark:** `page:apprentice` \| **Reaction:** Dot repeats the child's "because" on the next visit. |
-
----
-
-## 4. Recommended build order & owner decision packet
-
-### 4.1 Build order
-1. **Wave 1 Act II starter pack (can start immediately after owner decisions below; zero REPIN or story-layer blocker):**
-   1. `L2-E1` sketchbook page inside built [670](../../../docs/specs/670-the-first-show.md) (smallest slice; starts the sketchbook carrier & cross-world Guide micro-loop).
-   2. `H2-E1` at Lucie's bookstall (reuses `attachGlass` & stamps from `628`/`654`/`655`).
-   3. `C1-E1` Bobbin's parcel (extends `642` window with picture-card row).
-   4. `S8-E1` market curiosity tray (pairs `633` market + lent glass + Library stone shelf).
-   5. `S4-E1` globe & postcard wall at `ferry` · Dot's landing (after Owner Q1, Q2, Q4).
-   6. Shared `kept` code map on the world farm (after Owner Q7, before a second mark lands).
-2. **Wave 1 Acts III–VI** once [spec 627](../../../docs/specs/627-six-act-story-in-the-world.md)'s story layer lands: Act III (`S8-E2`, `L2-E2`, `S4-E2`, `C1-E2`, `H2-E2`, `S4-E3`, `S4-E4`, `S8-E3`, `H2-E3`, `L2-E3`) → Act IV (`S8-E4`, `L2-E4`, `S4-E5`, `C1-E3`, `C1-E4`, `H2-E4`) → Act V (`S8-E5`, `H2-E5`, `C1-E5`, `L2-E5`) → Act VI (`C1-E6`, `H2-E6`, `S4-E6`, `S8-E6`, `L2-E6`).
-3. **Wave 2 Depth Packs** (`S4-D1/D2`, `S8-D1/D2/D3`, `H2-D1/D2`, `C1-D1/D2`) layered onto those exact same carriers after Brief **I3** (*Far places, honestly*) clears indigenous/non-Eurocentric source rules and after the optional Marble `REPIN`.
-
-### 4.2 Owner decisions needed (consolidating PR 626's 9 questions + Neon's open items)
-
-| # | Question | Recommended answer | Why |
+| Ref | Source | Try one change | Leave for later |
 | --- | --- | --- | --- |
-| **Q1** | Keep the whale as a **story whale** that asks questions (PR 626), or have it fly the child to real places (spec 666 §4)? | **Keep it a story whale** | Preserves "story whale vs. real whale" (matching S8's story dragon vs. real dinosaur) and keeps far places honest. |
-| **Q2** | Who sends the Act III coast postcards? | **Léon forwards them unsigned in Act III; Hollis brings the coast home in Act VI** | Keeps Hollis offstage until Act VI per spec 120 §4. |
-| **Q3** | What carries C1's AI lessons? | **Clockwork Guessing Owl in the Toy Shop window, powered by [243](../../../docs/specs/243-borrowed-sorter.md)'s lookup core** | Combines Claude's playful world character with Neon's reuse of existing tested `*-core.mjs` mechanics. |
-| **Q4** | Shared mark surface for S4/H2/C1: **globe wall at `ferry` · Dot's landing** (Claude) or `farm` wall (Neon)? | **Globe wall at `ferry` · Dot's landing** | Public town landmark shared visibly across three strands instead of tucked away at the farm. |
-| **Q5** | `mt_eosO26KE-Z` (*Medieval Worlds Beyond Europe*) hard-needs `mt_Zy-CKUkq34` (*The Crusades*). Teach with 3 viewpoints or take a spec 49 §8 design exception? | **Owner call** (default: **spec 49 §8 design exception** in Wave 1 so non-European medieval worlds enter through book trade/Silk Road directly; offer 3-viewpoint Crusades card optionally in Wave 2 / Brief I3) | Avoids routing Baghdad, Mali, and Song China exclusively through a European war. |
-| **Q6** | Run Marble `REPIN` before or after the first S8/C1 slices? | **After Wave 1 Act II slices (`E1`s), before Wave 1 Act III / Wave 2** | None of the five Act II `E1` slices is blocked by the 7 unmatched IDs; doing `REPIN` before Act III cleanly unlocks upstream S8 merges and C1's Algorithms & Programming domain. |
-| **Q7** | Farm save persistence: one shared `kept` code map or one field per slice? | **One shared `kept` code map** (codes only, unknown codes ignored, round-tripped in portable copy; child drawings remain ephemeral) | Prevents 25+ scattered top-level farm fields while preserving AGENTS.md save-safety rules. |
-| **Q8** | Which Act V project paths host strands? | **Sky-watching night (`S8`, `L2`), courier route (`H2`), travelling show (`C1`), Keeper's Page (`L2`), plus optional expedition (`S4-D2`)** | Reuses spec 120 Act V's authored paths without inventing new ones. |
-| **Q9** | Does Rome → Greece (`H2-E3` → `H2-E4`) count as a Jane history-rotation switch? | **Yes if separated across acts, or swap `H2-E5` (Medieval) into Act III/IV if a stricter non-Mediterranean break is wanted** | Both keep at most two consecutive visits in any single historical world. |
-| **Q10** | Handoff to **Brief I3** (*Far places, honestly*)? | **Gate `S4-D1/D2` (Inuit, Sámi, Yanomami) and `H2-E6/D2` (Baghdad, Mali, Song China, museum ethics) on I3's source-review protocol before child copy** | Ensures substantive, respectful, source-checked representation beyond Europe. |
+| S4-D1 | [S4.2](https://github.com/anotherpanacea-eng/learning-garden/blob/493964476bfa1de176e6eee20b02bd95215c0419/factory/out/investigate/I1-five-strands-neon.md#L109) | Trace a crate to its habitat on the globe | Supply chains and locally sourced testimony |
+| S4-D2 | [S4.4](https://github.com/anotherpanacea-eng/learning-garden/blob/493964476bfa1de176e6eee20b02bd95215c0419/factory/out/investigate/I1-five-strands-neon.md#L141) | Lower a sounding line until a clue changes | Ocean circulation, chemistry and conservation choices |
+| S8-D1 | [S8.2](https://github.com/anotherpanacea-eng/learning-garden/blob/493964476bfa1de176e6eee20b02bd95215c0419/factory/out/investigate/I1-five-strands-neon.md#L202) | Move Wick’s lamp and compare two shadow lengths | Axial tilt and a separate bank erosion trial |
+| S8-D2 | [S8.5](https://github.com/anotherpanacea-eng/learning-garden/blob/493964476bfa1de176e6eee20b02bd95215c0419/factory/out/investigate/I1-five-strands-neon.md#L250) | Turn over one feather card and revise a family tree | Extinction chronology and reconstruction confidence |
+| S8-D3 | [S8.6](https://github.com/anotherpanacea-eng/learning-garden/blob/493964476bfa1de176e6eee20b02bd95215c0419/factory/out/investigate/I1-five-strands-neon.md#L268) | Compare two star cards at different distances | Orbital models, dating and the scale experiment |
+| H2-D1 | [H2.2](https://github.com/anotherpanacea-eng/learning-garden/blob/493964476bfa1de176e6eee20b02bd95215c0419/factory/out/investigate/I1-five-strands-neon.md#L311) | Trace who used one old route on the mill map | A second period and a second source |
+| H2-D2 | [H2.4](https://github.com/anotherpanacea-eng/learning-garden/blob/493964476bfa1de176e6eee20b02bd95215c0419/factory/out/investigate/I1-five-strands-neon.md#L343) | Compare a worker’s mark with a palace claim under Lucie’s glass | A separate book route and museum ethics review with I3 |
+| C1-D1 | [C1.1](https://github.com/anotherpanacea-eng/learning-garden/blob/493964476bfa1de176e6eee20b02bd95215c0419/factory/out/investigate/I1-five-strands-neon.md#L385) | Change the input to Bobbin’s mechanical bird | A voice interface or robot |
+| C1-D2 | [C1.3](https://github.com/anotherpanacea-eng/learning-garden/blob/493964476bfa1de176e6eee20b02bd95215c0419/factory/out/investigate/I1-five-strands-neon.md#L417) | Find the source of one flood print in the Gazette | Energy, water and future work |
+
+## Prerequisite repairs for the reserve
+
+The [pin](../../../curriculum/marble/dependencies.json) runs from a topic to the idea it needs. The [initial combination](https://github.com/anotherpanacea-eng/learning-garden/blob/493964476bfa1de176e6eee20b02bd95215c0419/factory/out/investigate/I1-five-strands-synthesis.md#L86-L175) omitted 12 distinct prerequisites across 16 direct edges, including edges from supporting ideas. Follow those 12 back and nine more supports enter the picture. Here is where to put each missing idea if its dependent topic is picked.
+
+| Ref | Show this first | Before using it for |
+| --- | --- | --- |
+| S4-D2 | Classifying Rainforest Organisms `mt_OtShuvs3x8` | Rainforest Biodiversity `mt_pPGaf8bR8r` |
+| S8-D1 | Earth & Space Vocabulary `mt_LQt4vnKeB4` | Why We Have Seasons `mt_lFiDFPkVmH`, Earth's rotation and day/night `mt_q15w--Fb5H` |
+| S8-D1 | The solar system `mt_5l7iGkf1Tp` | Earth's rotation and day/night `mt_q15w--Fb5H` |
+| S8-D3 | What Astronauts Do `mt_oiqsIP97V3` | Space Robots & Rovers `mt_7GwWplh-48` |
+| S8-D3 | Space Exploration Milestones `mt_H9RAGGiHBL` | Journey to Mars `mt_EIbltgXRWR` |
+| S8-D3 | The solar system `mt_5l7iGkf1Tp` | Star Brightness & Distance `mt_ZhKuYCbXz1` |
+| S8-D3 | The solar system, advanced model `mt_33RrpbceZE` | Universal Gravitation `mt_oLjz18CxDg` |
+| S8-D3 | Gravity & Falling Objects `mt_AvrQauS_zX` | Mass vs Weight `mt_sUVeVXzRuq` |
+| H2-D1 | Greek gods & Mount Olympus `mt_H1pAi4F_Oh` | Greek Myths and Heroes `mt_PhIZNl2230` |
+| H2-D1 | Kings & Queens `mt_2DBPJ38iWl` | Medieval Pyramid of Power `mt_bjlY5TE1y-` |
+| H2-D1 | Knights & Armour `mt_M_xcaRcvSo` | Medieval Pyramid of Power `mt_bjlY5TE1y-` |
+| H2-D2 | Kings & Queens `mt_2DBPJ38iWl` | Magna Carta and Limiting Royal Power `mt_8ShghTx0jd` |
+| H2-D2 | The Pharaoh as Living God `mt_PCX1jZZnf9` | Cleopatra and the End of Egypt `mt_HZyUwycFvf`, Ancient Egypt's Lasting Legacy `mt_JdAnBKIDnw` |
+| S8-D1 | Shapes of land and water `mt_KsKLVW_ssY` | Preventing Erosion `mt_m6UaSmrQVG` |
+
+For the nine further supports, use the following order. Check each chain against the selected lesson. A source edge can be handled in the same scene or by pointing to earlier play. If a source relation is inappropriate, record why in the slice spec.
+
+- S8 sky. Start by naming the planets `mt_EHuU1ZeUFA`. Use the daylight observation `mt_K0mZxY2AM8` and that naming exercise for Sun, Moon and stars `mt_fk33IEGP-T`. Build the simpler solar system model before the more detailed one.
+- S8 forces. Introduce pushes and pulls `mt_B3W5EfimJw` and forces vocabulary `mt_GBY8enpzO0` before friction `mt_-p_xp4hMvh`, then contact and non-contact forces `mt_lcf8lx-LkZ`. Include drawing force diagrams `mt_k7GOtslF-x` before gravity. A scale toggle alone cannot carry all of this. Hold that extension until these supports are available.
+- H2. Introduce castles `mt_oN7fI4d_kU` before rulers and knights. Use the Egyptian afterlife material from H2-E1 before Egyptian gods and goddesses `mt_B1ATUEVNPz`, then use the social hierarchy from H2-E2 before introducing divine kingship.
+
+**The four proposed bridges.** The five strands have six outbound hard edges into five external topics, all from S8. Pair rock types `mt_bqL8DD1SbV` with material properties `mt_R6YoRXkRxS` before the S7 fossil process `mt_mwirOvigWD`. Use the landform comparison below the ford before preventing erosion `mt_m6UaSmrQVG`. Provide evolution vocabulary `mt_lWqmKn5Jvr` before reading the tree. Introduce mass versus weight `mt_sUVeVXzRuq` only after the forces chain above.
+
+### Reference index for the nine alternatives
+
+These IDs retain the earlier candidate pools, including inline supports. They have no implied teaching order. A link to an original encounter supplies the actual action. Use the [topic descriptions](../../../curriculum/marble/topics.json) and the hard edges when narrowing a pool. The 30 linked encounters, the reserve pools and the supports above together include the prerequisites of every listed topic under pin `96a7933754af672e1bfdbf7ecb05c325860c6e0d`.
+
+- **S4-D1** · `mt_s08-QxASd2`, `mt_4bJiGiMPmy`, `mt_w2u9bXP9n7`, `mt_kCSy3Lsgme`, `mt_Wx5m6mwkpj`, `mt_1LFVPjdGg-`, `mt_rqalOvjkj3`, `mt_m43jiOAOCt`, `mt_x5ZrQMAZ5v`, `mt_xVW5U41tbp`, `mt_z9jn9HogfE`, `mt_2zJ1NrGgYm`
+- **S4-D2** · `mt_sQpIV0-qY7`, `mt_ZWTk6eP1qF`, `mt_JcfP1hWKa_`, `mt_scbDHJZZHK`, `mt_5_kErPeeNu`, `mt_KRNU0IOKfO`, `mt_g1qgxmlJQ2`, `mt_w4OYcWJs6H`, `mt_J6uccv2Bo4`, `mt_NPTjGJIyb3`, `mt_dRCnJEIwk4`, `mt_6Wx--Du8j3`, `mt_1m5ItPiwUK`, `mt_kKxbPHi5Db`, `mt_Mp_CpVK6e-`, `mt_EXO1bJ3G_v`, `mt_Fqna9qHffr`, `mt_50SdpkNH49`, `mt_itldWmVItr`, `mt_7QeiS95TRC`, `mt_2OSTHTWDpa`, `mt_HJd-8EEC6N`, `mt_kON8bYEHYl`, `mt_ZM7u9m-gS4`, `mt_v6CBCMuvz1`, `mt_SrmHaJXKrX`, `mt_pPGaf8bR8r`
+- **S8-D1** · `mt_15FduGRf5c`, `mt_W8Eq3CqWJf`, `mt_uoTBeyMhGm`, `mt_BVpB5wyijZ`, `mt_9VZem2vUqk`, `mt_KiRn5lnRgj`, `mt_lFiDFPkVmH`, `mt_tMLsTPQHwF`, `mt_fKwgN61ttR`, `mt_1dXhJp6qLJ`, `mt_JBWMqZVO7S`, `mt_excSPNHJWZ`, `mt_uQljqc0J5j`, `mt_GheLsWvrJ4`, `mt_ZJu8s-Q1xa`, `mt_K0mZxY2AM8`, `mt_go5i87u2b9`, `mt_q15w--Fb5H`
+- **S8-D2** · `mt_cSPtyLF3q1`, `mt_M8UQTURODF`, `mt_mqQ-DtH5m-`, `mt_QHKqckBdAk`, `mt_8_BxtNDrLZ`, `mt_gTDqxYkLs9`, `mt_lWqmKn5Jvr`, `mt_6Z42wJaKYG`
+- **S8-D3** · `mt_bHbpLW1HUg`, `mt_IP0PTVfTXp`, `mt_tGZ2sMzMGz`, `mt_ae-cHHFR76`, `mt_ZhKuYCbXz1`, `mt_v9uYnIY5-B`, `mt_iTjrKEdAOj`, `mt_KYx0m4OyZv`, `mt_rbY77m8_s1`, `mt_UjuriPLVgT`, `mt_Y2WcY2lOTK`, `mt_1nl396BaVa`, `mt_oLjz18CxDg`, `mt_sUVeVXzRuq`, `mt_7GwWplh-48`, `mt_EIbltgXRWR`
+- **H2-D1** · `mt_C3eNLQJlgt`, `mt_pTz6u49fQt`, `mt_iFkd0CTwlA`, `mt_19qy2uuaKp`, `mt_6nqVnVdexe`, `mt_vFYFvgrPgD`, `mt_c-F__Qe23X`, `mt_aXNlkbAeIk`, `mt_X5fdB4haHf`, `mt_UMOjbmLcbM`, `mt_MlD0gwLSw9`, `mt_PhIZNl2230`, `mt_bjlY5TE1y-`
+- **H2-D2** · `mt_mmudyxf7bT`, `mt_kgTN6yk4oE`, `mt_xAG0aMeAIN`, `mt_V_kAitNbLN`, `mt_bhEuF-CCuY`, `mt_IR8kIjZn_V`, `mt_yNGrY9xJ8Y`, `mt_8ShghTx0jd`, `mt_uuB3owTqNY`, `mt_rf23aL6KwH`, `mt_B1LdSGMP66`, `mt_JdAnBKIDnw`, `mt_Nj32xtOhno`, `mt_Ik-WC2ARPf`, `mt_pitjUcaAdy`, `mt_HZyUwycFvf`, `mt_cUMUYkDqZp`, `mt_lzCcQzPJZi`, `mt_uzk7qs4KxE`
+- **C1-D1** · `mt_AzTrT5ySCx`, `mt_jvJ35MmCvK`, `mt_u6SYiVx7FX`, `mt_fT4G0QloX5`
+- **C1-D2** · `mt_tzMr83pS8v`, `mt_ZpCcTU8j_o`, `mt__AWSThGJ0d`, `mt__LiAEHt9nk`
