@@ -44,7 +44,7 @@ export function showRegatta(scene, colours, audio) {
     const note = strength ? `${winds[strength]}! The wind pushes the boat ${side}.` :
       out ? 'A challenger! Who’ll reach the reeds first?' : 'Back we go. Where’s that duckling?';
     const finish = results[strength] || (out ? 'The duckling wins by a beak! Back the other way?' :
-      'The boat wins! The duckling is looking for breakfast.');
+      'The boat wins! Duckling’s off to the baker at the first shop for breakfast.');
     words.textContent = note;
     invite(strength);
     tip.textContent = strength === 1 ? 'A soft push. More wind?' :

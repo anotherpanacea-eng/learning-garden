@@ -1,6 +1,6 @@
 /* Generated for dist/world by scripts/build-world-offline.mjs. */
 const generation = {
-  "fingerprint": "38433f6a4bc1fd0de48e390c41e730ed8da8e939fe6ec3271901dc6b9530b5ef",
+  "fingerprint": "5454d52bf48efb1087f0efa70b51cee9e8515dd133fde99461bb802cdd242a2b",
   "assets": [
     [
       "archive-core.mjs",
@@ -9,6 +9,10 @@ const generation = {
     [
       "art/archive-paris-1910-ph8646.jpg",
       "4c4e40076777f764f74477c907808e017c15e518e469448b2c4c2fd88af142ef"
+    ],
+    [
+      "art/breakfast.webp",
+      "650ec1f1c88d66bef92867c23efe50418386772499e8c3edc452363c4629f0c0"
     ],
     [
       "art/island-crossing.webp",
@@ -71,12 +75,24 @@ const generation = {
       "69993fc9a7c4c79b7234c47d3e449a391899aafedd89bf8d53bc365fee110fb3"
     ],
     [
+      "breakfast-stage.mjs",
+      "2df4e4127808fc5c93dbfe1b68e0234fc97a1d44d624384c69389b48f18cad75"
+    ],
+    [
+      "breakfast.css",
+      "1c2c6092ebaae7ec902faa20d5c8535a8ede5fdc76181b58db695754f70a352c"
+    ],
+    [
+      "breakfast.mjs",
+      "11024325ba506f2c84fbdcaf735db670a447181246c0dfa68a8031f8edad731b"
+    ],
+    [
       "cauldron-core.mjs",
       "49b85aeef8384b3bcc10ce914cc22fdaedd70c04585c639f7ed5225c7900265d"
     ],
     [
       "cauldron.mjs",
-      "b043f78626b6f5d7828ff7b848235828dddc9dd7767700e588476c13b846482f"
+      "e4f541be46eb26b96573d1f8aac4f5d414884f56bc8b50b0ffc18c807002320f"
     ],
     [
       "clockwork-core.mjs",
@@ -204,7 +220,7 @@ const generation = {
     ],
     [
       "index.html",
-      "346d945f518d4919e8298b76d8c57054e450459c7201e1bf0b8d13a0a1c04b11"
+      "452b966000a696157a76bc49ad5dfdf5908d92c45f1ef032dd2a1c22b92e4175"
     ],
     [
       "invitation.css",
@@ -356,7 +372,7 @@ const generation = {
     ],
     [
       "regatta.mjs",
-      "dc307872a1b982726951ef7e35edc02b3969c20adb538ec96f888bdcfd8ad055"
+      "a3c9211dd8b54bd68d4f7f2d3b7ca4f4c0c865da8b0cdea6c1f620020d6d17ca"
     ],
     [
       "ribbon-core.mjs",

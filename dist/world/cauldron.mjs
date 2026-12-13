@@ -6,6 +6,7 @@ import {hasArt, heldFlask, paintActor, paintBarn, portrait, showPicture, signpos
 import {paintPot} from './pot-picture.mjs';
 import {attachShadowTheatre} from './shadow.mjs';
 import {attachNest} from './nest.mjs';
+import {attachBreakfast} from './breakfast.mjs';
 import {attachClockwork} from './clockwork.mjs';
 import {paintLeak} from './pip.mjs';
 import {paintMending} from './barn-picture.mjs';
@@ -359,7 +360,7 @@ export function attachCauldron(scene) {
   const mixControls = byId('mix-controls');
   const marks = byId('jug-marks');
   const stirButton = byId('stir');
-  for (const id of ['map-sound', 'mill-sound', 'counter-sound', 'reed-sound', 'quay-sound', 'book-sound', 'keeper-sound', 'clockwork-sound', 'shadow-sound', 'nest-sound']) byId(id).append(byId('mute-world').querySelector('svg').cloneNode(true));
+  for (const id of ['map-sound', 'mill-sound', 'counter-sound', 'reed-sound', 'quay-sound', 'book-sound', 'keeper-sound', 'clockwork-sound', 'shadow-sound', 'nest-sound', 'breakfast-sound']) byId(id).append(byId('mute-world').querySelector('svg').cloneNode(true));
   const muteButtons = document.querySelectorAll('[data-mute-world]');
   const hear = byId('hear-request');
   const hearHelp = byId('hear-help');
@@ -601,12 +602,14 @@ export function attachCauldron(scene) {
   const theatre = attachShadowTheatre(scene, {playSound, stopNotes, stopHearing, cancelDrag});
   const spell = byId('cast-spell');
   spell.addEventListener('click', () => theatre.open(round.school));
+  const breakfast = attachBreakfast({playSound, stopNotes, stopHearing});
   const showShopToy = attachClockwork({playSound, stopNotes, stopHearing});
 
   function renderRequest() {
     if (!requestId) return;
     const site = siteById[requestId];
     const mended = round.isMended(requestId);
+    breakfast.offer(requestId === 'shopA' && !decision);
     showShopToy(site.kind === 'shop' && !decision, mended ? round.places[requestId] : null);
     const title = requestId === 'barn' ? (mended ? 'The barn is mended!' : valley.barn.request) :
       mended ? `The ${names[requestId]} is mended!` : site.ask;
@@ -741,6 +744,7 @@ export function attachCauldron(scene) {
     if (previous !== stepWords(step, true)) reader.stop(guideStatus);
     const text = stepWords(step, false);
     guide.dataset.step = step.code;
+    byId('duck-trail').hidden = step.code !== 'visit' || step.site !== 'shopA';
     if (guideLine.textContent !== text) {
       guideLine.replaceChildren();
       for (const token of Array.from(text)) {
@@ -993,7 +997,6 @@ export function attachCauldron(scene) {
   byId('finish-repair').addEventListener('click', finishRepair);
 
   function closeMixing() {
-    nest.reset();
     theatre.reset();
     stopHearing();
     clearMix();
@@ -1009,6 +1012,7 @@ export function attachCauldron(scene) {
   request.addEventListener('close', () => {
     if (request.open) return;
     decision = requestId = null;
+    breakfast.offer(false);
     showShopToy(false);
     clearBarn();
     endLeak();
@@ -1092,6 +1096,8 @@ export function attachCauldron(scene) {
   render();
   let day;
   const farms = attachFarmPanel(round, () => {
+    nest.reset();
+    breakfast.offer(false);
     theatre.reset();
     stopHearing();
     cancelDrag();
@@ -1111,7 +1117,7 @@ export function attachCauldron(scene) {
   return {
     setNearby,
     cancelDrag,
-    interrupt() { day.moth.interrupt(); nest.pause(); },
+    interrupt() { day.moth.interrupt(); nest.pause(); breakfast.pause(); },
     guideTarget,
     // The arrow hands over to the action button once its target is in reach.
     actionable: actor => actor !== null && actor === nearby,
