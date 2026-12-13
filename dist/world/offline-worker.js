@@ -1,6 +1,6 @@
 /* Generated for dist/world by scripts/build-world-offline.mjs. */
 const generation = {
-  "fingerprint": "85b844b664f9f419a2cd1acb504cd913657c1cd543143ae4388ad265521d78bd",
+  "fingerprint": "e8668950e90b119df635bb993d3c89ddca03db79b56c8524d47a101a2a21cf0e",
   "assets": [
     [
       "archive-core.mjs",
@@ -180,7 +180,7 @@ const generation = {
     ],
     [
       "handwork.css",
-      "347c6a4e47b4053edf6cf91698cc5cc357fdf420bf8ca44fbc7c2e4809abbb25"
+      "001b58370798a8cbcd202a6bbbd41ef3396e6024cce0aa470b46fe4fc111dc50"
     ],
     [
       "handwork.mjs",
@@ -192,7 +192,7 @@ const generation = {
     ],
     [
       "index.html",
-      "87f5522530f992d82c5cb50e3ec3c6d10801051f3f0d7ca7b93ab6343642be76"
+      "be5a5f02551e495c9964bb7c373efbfd57d41a1aaab59a4dd6f5b42b049395ae"
     ],
     [
       "invitation.css",
@@ -360,7 +360,7 @@ const generation = {
     ],
     [
       "valley.mjs",
-      "f7292b8a9c8dbf95d08c985dcfdadf47f48ab038ec42371c15bf0a9f6eacd1fc"
+      "6611eff312ef5ab2c48c378f35651bfeb29cc3220fe8c228ed0e8ef6e0217a9e"
     ],
     [
       "vendor/phaser.esm.min.js",
@@ -428,7 +428,7 @@ const generation = {
     ],
     [
       "walk.css",
-      "7e9748d2c51408fefcd06597e9fffac93c2894f17f94615ea500106f55017048"
+      "d35ce99f3e1526c8cebc809d3eea5e303a1e88e816259e8d2049468362c0107b"
     ],
     [
       "walk.mjs",

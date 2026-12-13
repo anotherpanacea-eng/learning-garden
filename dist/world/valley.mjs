@@ -444,6 +444,12 @@ export function attachValley(scene, round, farms, library, audio) {
     panel.dataset.view = dawn ? 'morning' : watching ? 'evening' : folded ? 'caption' : 'map';
     byId('valley-title').textContent = dawn ? (souvenir ? 'Rabbit’s note' : 'Good morning') :
       watching ? 'The last boat' : folded ? current.name : 'Willowbank Valley';
+    if (view === 'map') {
+      const cue = document.createElement('span');
+      cue.id = 'map-next';
+      cue.textContent = 'Next · ' + next.name;
+      byId('valley-title').append(cue);
+    }
     if (dawn && souvenir) floatBoat(day);
     unfold.hidden = !folded && !watching;
     evening.hidden = !watching;
@@ -595,6 +601,11 @@ export function attachValley(scene, round, farms, library, audio) {
   }
 
   function focusPlay() {
+    if (panel.dataset.view === 'map') {
+      const [next] = content.steps[round.day?.phase ?? 'paper'];
+      buttons.get(places.get(next)).focus({preventScroll: true});
+      return;
+    }
     const first = byId('river-controls').hidden ? actions.firstElementChild : byId('river-shine');
     first.focus({preventScroll: true});
   }
