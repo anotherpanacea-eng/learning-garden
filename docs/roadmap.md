@@ -18,6 +18,8 @@ This section is written from the fleet cards and from the review answer the plan
 
 **Lifted by the owner on 2026-12-12.** His ruling, recorded on fleet card LG-10: "Lift the moratorium". New specs and benches of the earlier kind may go ahead again, each with the usual spec, independent review and custody. The play-first cards (LG-75 to LG-88) and their gates are unchanged by this ruling. The first slice after the lift is [669](specs/669-stall-dictionary-fourth-letter-and-checking-plan.md) (263 E5 and E6). The original text is kept below as a record.
 
+The [December 13 Act II and dictionary release record](https://github.com/anotherpanacea-eng/learning-garden/pull/619#issuecomment-7673899437) covers the weekly market, Dot’s garden book and Ember’s birthday in Willowbank, plus the fourth-letter job and spoken checking prompt in the Library. The farm keeps explicit offers after Page 1. The first show and Page 2 remain planned.
+
 *Original text (2026-11-09 to 2026-12-12):* No new benches and no new specs of the earlier kind until one toy has passed the home test in Phase 1 (card LG-81). That covers the consolidation priorities, the consolidation lanes, the earlier build queue, the owner priority order and the next build queue below. The moratorium names new benches and new specs. Bug fixes, review repairs and publication in the [release and maintenance queue](#release-and-maintenance-queue) are not named by it.
 
 ### Phases and gates
