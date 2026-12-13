@@ -309,10 +309,12 @@ class FarmScene extends Phaser.Scene {
       return;
     }
     const route = this.flying ? [flightPoint(this.farm, actor)] : routeTo(this.farm, this.hero, actor);
-    if (!route?.length) {
-      walkMessage.textContent = 'Across the water! Take the ferry or use the map.';
+    if (route === null) {
+      walkMessage.textContent = 'Across the water! Take the ferry.';
       return;
     }
+    // A shared open tile can still have another action closer to our feet.
+    if (!route.length) route.push({x: actor.x, y: actor.y});
     // Follow to the ordinary action button. Never set the pickup flag.
     this.route = route;
     route.at(-1).guide = actor;
@@ -440,6 +442,7 @@ class FarmScene extends Phaser.Scene {
   }
 
   clearTarget() {
+    this.targetTimer?.remove();
     this.target.clear();
     walkMessage.textContent = '';
   }

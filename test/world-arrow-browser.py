@@ -38,6 +38,7 @@ def detour(page):
     tap(page, 'Open valley map')
     expect(route).to_contain_text('Walk to Pip')
     expect(page.locator('#where')).to_contain_text('Last boat')
+    assert route.bounding_box()['height'] >= 44
     expect(page.locator('#valley-stops button')).to_have_count(10)
     tap(page, 'Travel to Old marsh')
     expect(route).to_be_hidden()
@@ -168,6 +169,19 @@ def ferry(page):
     expect(page.locator('#walk-message')).to_contain_text('ferry')
     walk['assert_still'](page)
     assert walk['position'](page) == (1320, 1128)
+    assert saved(page) == before
+    page.set_viewport_size({'width': 320, 'height': 568})
+    tap(page, 'Open valley map')
+    route = page.locator('#repair-walk')
+    expect(route).to_be_visible()
+    assert route.bounding_box()['height'] >= 44
+    route.tap()
+    expect(page.locator('#walk-message')).to_contain_text('ferry')
+    walk['assert_still'](page)
+    walk['tap_world'](page, 1272, 1080)
+    tap(page, 'Sail to the mainland')
+    walk['wait_for_position'](page, 1320, 888)
+    expect(page.locator('#walk-message')).to_be_empty()
     assert saved(page) == before
 
 
