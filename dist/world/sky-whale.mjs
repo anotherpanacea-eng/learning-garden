@@ -267,10 +267,16 @@ export function attachSkyWhale(scene, {playSound, stopHearing, stopNotes}) {
 
   // Look the way we're going, including at the very end of a trip.
   function aim() {
-    const ahead = route.at(distance + direction * 24);
-    const behind = route.at(distance - direction * 24);
+    const reach = 78 * size;
+    const ahead = route.at(distance + direction * reach);
+    const behind = route.at(distance - direction * reach);
     const dx = ahead.x - behind.x, dy = ahead.y - behind.y;
-    return {turn: Math.abs(dx) < 1 ? 0 : Math.sign(dx), tip: -dy / (Math.hypot(dx, dy) || 1)};
+    const length = Math.hypot(dx, dy) || 1;
+    // Curl towards us if the outside of this bend leaves no room
+    // behind the nose. A small sideways wobble isn't a half turn.
+    const space = dx > 0 ? light.x : width - light.x;
+    const room = clamp((space - 180 * size) / (228 * size + radius), 0, 1);
+    return {turn: clamp(dx / length * 2, -1, 1) * room, tip: -dy / length};
   }
 
   function swim(dt) {
@@ -346,7 +352,7 @@ export function attachSkyWhale(scene, {playSound, stopHearing, stopNotes}) {
       return star;
     });
     head = null;
-    if (!route) light = {x: Math.max(.6 * width, 416 * size + radius + 4), y: .80 * height};
+    if (!route) light = {x: Math.max(.6 * width, 416 * size + radius + 4), y: .8 * height};
     else {
       // Rotation stretches each segment differently. Keep our place on
       // this particular segment, including at self-crossings.
@@ -384,10 +390,11 @@ export function attachSkyWhale(scene, {playSound, stopHearing, stopNotes}) {
       }
     }
 
-    // Allow the flukes to slip off the edge but keep the eyes and hat
-    // clear of the toolbar. At a tight corner, dive below the light.
+    // Leave room for both fins when looking out at the player.
     const edge = 101 * size;
-    const x = clamp(light.x - facing * (edge + radius + 4), edge, width - edge);
+    const left = (178 + 124 * Math.max(0, facing)) * size;
+    const right = (178 + 124 * Math.max(0, -facing)) * size;
+    const x = clamp(light.x - facing * (edge + radius + 4), left, width - right);
     const vertical = 1 - Math.abs(facing);
     const y = clamp(light.y + vertical * (155 * size + radius), 162 * size, height - 84 * size);
     if (!head || still) head = {x, y};
@@ -396,7 +403,7 @@ export function attachSkyWhale(scene, {playSound, stopHearing, stopNotes}) {
       head.x += (x - head.x) * follow;
       head.y += (y - head.y) * follow;
     }
-    const px = head.x, py = head.y + 7 * size * Math.sin(still ? 0 : beat);
+    const px = clamp(head.x, left, width - right), py = head.y + 7 * size * Math.sin(still ? 0 : beat);
     const gaze = gesture?.points.at(-1) ?? light;
     const lookX = clamp((gaze.x - px) / (edge + radius), -1, 1);
     const lookY = clamp((gaze.y - py) / edge, -1, 1);

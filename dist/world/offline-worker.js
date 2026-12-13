@@ -1,6 +1,6 @@
 /* Generated for dist/world by scripts/build-world-offline.mjs. */
 const generation = {
-  "fingerprint": "74da80644867831d2600836cac9cbce6f9decb01f95383d45072ddae8225cf40",
+  "fingerprint": "96900b876ccfcbb9fbbf5a4ebc157e70a70e49f0d893d4d4cf7563a6d40538bb",
   "assets": [
     [
       "archive-core.mjs",
@@ -104,7 +104,7 @@ const generation = {
     ],
     [
       "cauldron.mjs",
-      "165c617826775610c56dfe35033ee9806b4287cafc6c429297113a1b19e3131d"
+      "61705a79a418338bd5ef6e8501adf721eb1fc77e2e119f7df984dbfd4b732ec7"
     ],
     [
       "clockwork-core.mjs",
@@ -248,7 +248,7 @@ const generation = {
     ],
     [
       "index.html",
-      "10e6c361e7ada8941300657378318370979cbe862f4264200852c386ec19cb58"
+      "9ad0d89dd7c743d97b3142ebe0364dd3fd2f0af806c6c1dd253f4d9b8ca39e76"
     ],
     [
       "invitation.css",
@@ -460,7 +460,7 @@ const generation = {
     ],
     [
       "sky-whale.mjs",
-      "7e8b9cde5a74e3cc1ebf925cb138fe16196b8b2ce4d7410e60796e98437a4f9c"
+      "e24bea1539ea2180446ba206dcfc752a7e6a3db69207ed4702377cf2a33aaf8a"
     ],
     [
       "square.mjs",
@@ -564,7 +564,7 @@ const generation = {
     ],
     [
       "whale.css",
-      "c2f5f746e44c95f1ca974390503bff58beb40453a5e1f194c49aa1b0e996aa92"
+      "6cae8ba3fccff7dff1538c22bdd07ebe5ac31671fa15c7dfc1324fa6b1588c18"
     ],
     [
       "whale.mjs",

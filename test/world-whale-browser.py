@@ -84,6 +84,12 @@ def strokes(page, cdp):
     touch(cdp, 'touchStart', start)
     touch(cdp, 'touchStart', start, finish)
     touch(cdp, 'touchEnd')
+    # Ending outside the sky (over a control) leaves the old sky alone.
+    page.mouse.move(*centre(left))
+    page.mouse.down()
+    page.mouse.move(*centre(page.locator('#whale-close')))
+    page.mouse.up()
+    expect(page.locator('#whale-sky')).to_be_visible()
     expect(turn).to_be_disabled()
     for star in stars.all():
         expect(star).to_have_attribute('aria-pressed', 'false')
@@ -124,7 +130,7 @@ def visit(page, origin):
     use(page, 360, 408, 'Open the cauldron')
     tap(page, 'Choose Visions magic')
     expect(page.locator('#visit-status')).to_have_text('Farm saved.')
-    expect(page.get_by_role('button', name='Cast Visions')).to_be_visible()
+    expect(page.get_by_role('button', name='Cast shadows · Visions')).to_be_visible()
     tap(page, 'Carry the potion')
     before = farm['get_farms'](page)
     assert before[0]['progress']['potion']
@@ -168,6 +174,7 @@ def broom(page):
     page.mouse.move(*centre(right))
     page.mouse.up()
     expect(left).to_have_attribute('aria-pressed', 'true')
+    page.set_viewport_size({'width': 680, 'height': 390})
     expect(status).to_contain_text('…')
     turn.tap()
     expect(status).to_contain_text('Back')

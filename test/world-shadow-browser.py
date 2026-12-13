@@ -48,7 +48,7 @@ def portrait(page):
     page.set_viewport_size({'width': 390, 'height': 650})
     choose_school(page, 'Bee', 'Visions')
     before = farm['get_farms'](page)
-    tap(page, 'Cast Visions')
+    tap(page, 'Cast shadows · Visions')
     stage, status, cast = (page.locator('#shadow-' + key) for key in ('stage', 'status', 'cast'))
     tap(page, 'Lamp middle')
     expect(status).to_contain_text('Duck sees a teapot')
@@ -72,7 +72,7 @@ def portrait(page):
         stage.tap(position={'x': box['width'] / 2, 'y': box['height'] * 505 / 580})
         expect(status).to_contain_text(joke)
     tap(page, 'Back to the cauldron')
-    expect(page.get_by_role('button', name='Cast Visions')).to_be_focused()
+    expect(page.get_by_role('button', name='Cast shadows · Visions')).to_be_focused()
     assert farm['get_farms'](page) == before
 
 
@@ -84,7 +84,7 @@ def play(page, context, origin):
     assert before[0]['progress']['potion'] is True
     own_school = before[0]['progress']['school']
     pot_before = pot_state(page)
-    cast = page.get_by_role('button', name='Cast Invisibility', exact=True)
+    cast = page.get_by_role('button', name='Cast shadows · Invisibility', exact=True)
     expect(cast).to_be_visible()
     cast.tap()
     theatre, stage = page.locator('#shadow-theatre'), page.locator('#shadow-stage')
@@ -155,7 +155,7 @@ def play(page, context, origin):
     for action in ('Add a moonpetal', 'Add a moonpetal', 'Add a mushroom', 'Fill to mark 1 of 4', 'Pour', 'Fill halfway'):
         tap(page, action)
     pot_before, before = pot_state(page), farm['get_farms'](page)
-    expect(cast).to_have_text('Cast Invisibility')
+    expect(cast).to_have_text('Cast shadows · Invisibility')
     cast.tap()
     page.locator('#shadow-loan').tap()
     page.locator('#shadow-left').tap()
@@ -166,7 +166,7 @@ def play(page, context, origin):
     assert pot_state(page) == pot_before, 'borrowed magic must preserve all bag, pot and jug amounts'
     assert farm['get_farms'](page) == before
     assert before[0]['progress']['school'] == own_school
-    expect(cast).to_have_text('Cast Invisibility')
+    expect(cast).to_have_text('Cast shadows · Invisibility')
     tap(page, 'Close cauldron')
     portrait(page)
 

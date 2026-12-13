@@ -687,7 +687,7 @@ export function attachCauldron(scene) {
     if (school) {
       const parent = mixControls.hidden ? byId('mix-done') : panel;
       if (spell.parentElement !== parent) parent.append(spell);
-      spell.textContent = `Cast ${school.name}`;
+      spell.textContent = `Cast shadows · ${school.name}`;
     }
     byId('school-choice').hidden = Boolean(round.school || (!round.potion && !SITES.some(site => round.isMended(site.id))));
     hearHelp.hidden = false;
@@ -937,7 +937,7 @@ export function attachCauldron(scene) {
       farms.changed();
       render();
       paintMix('school');
-      describe(message, `${school.name} magic. On the path, tap the wand to call a sky whale!`, school.spark[0]);
+      describe(message, `${school.name} magic. Tap Whale on the path to call a sky whale!`, school.spark[0]);
       playSound(490 + SCHOOLS.indexOf(school) * 31);
       spell.focus();
     }));
