@@ -91,6 +91,7 @@ export function attachFarmPanel(round, refreshRound, resetWalk) {
 
   function status() {
     panel.classList.toggle('keep-from-day', Boolean(afterKeeping));
+    visit.classList.toggle('save-failed', Boolean(trouble));
     visit.textContent = owner && !trouble ? pending ? 'Saving farm…' : 'Farm saved.' : 'This visit isn’t saved.';
     shortcut.hidden = Boolean(owner && !trouble);
     shortcut.querySelector('strong').textContent = trouble ? 'Save help' : 'Keep farm';
