@@ -281,11 +281,13 @@ def verify_update_link(browser):
         server.generation, server.fault = 'blue', 'missing'
         again.tap()
         expect(status).to_contain_text('Couldn’t confirm', timeout=15000)
+        expect(helper.locator('a[href="/world/"]')).to_be_hidden()
         assert worker_info(page)['fingerprint'] == AMBER
         server.fault = None
         again.tap()
         expect(status).to_contain_text('Farm saved.', timeout=15000)
         assert worker_info(page)['fingerprint'] == AMBER
+        expect(helper.locator('a[href="/world/"]')).to_be_hidden()
         page.close()
         helper.wait_for_function("""async () => {
           const r = await navigator.serviceWorker.getRegistration('/world/');
@@ -299,6 +301,7 @@ def verify_update_link(browser):
         server.fault = 'missing'
         again.tap()
         expect(status).to_contain_text('Couldn’t confirm', timeout=15000)
+        expect(helper.locator('a[href="/world/"]')).to_be_hidden()
         server.fault = None
         again.tap()
         expect(status).to_contain_text('up to date', timeout=15000)
@@ -308,6 +311,40 @@ def verify_update_link(browser):
         assert_pair(helper, BLUE, 'blue', 'teal', [6, 2])
         context.close()
     print('Update link: fresh, incomplete, waiting, close and offline return passed.')
+
+
+def verify_reopen(browser):
+    with fixture_server() as (server, origin):
+        context = browser.new_context(viewport={'width': 320, 'height': 480}, has_touch=True)
+        first = open_amber(context, origin)
+        second = context.new_page()
+        second.goto(origin + '/world/')
+        assert_pair(second, AMBER, 'amber', 'gold', [2, 4])
+        server.generation, server.fault = 'blue', None
+        helper = context.new_page()
+        helper.goto(origin + '/update.html')
+        reopen = helper.get_by_role('button', name='Update and reopen')
+        expect(reopen).to_be_visible(timeout=15000)
+        expect(helper.locator('a[href="/world/"]')).to_be_hidden()
+        assert helper.evaluate('document.documentElement.scrollWidth <= innerWidth')
+        reopen.tap()
+        expect(helper.get_by_role('status')).to_contain_text('Waiting')
+        first.close()
+        assert_pair(second, AMBER, 'amber', 'gold', [2, 4])
+        helper.get_by_role('button', name='Cancel').tap()
+        second.close()
+        helper.wait_for_function("""async () => {
+          const r = await navigator.serviceWorker.getRegistration('/world/');
+          return !r.waiting && r.active?.state === 'activated';
+        }""")
+        expect(helper.get_by_role('status')).to_contain_text('cancelled')
+        expect(helper).to_have_url(origin + '/update.html')
+        context.set_offline(True)
+        reopen.tap()
+        helper.wait_for_url(origin + '/world/', timeout=12000)
+        assert_pair(helper, BLUE, 'blue', 'teal', [6, 2])
+        context.close()
+    print('Update and reopen: two old tabs, cancel, offline activation and verified return passed.')
 
 
 def verify_actual_world(browser):
@@ -387,6 +424,7 @@ def main():
             verify_first_install(browser)
             verify_updates(browser)
             verify_update_link(browser)
+            verify_reopen(browser)
             verify_actual_world(browser)
         verify_interruption(pw.chromium, options)
 

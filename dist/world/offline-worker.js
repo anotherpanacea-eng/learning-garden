@@ -1,6 +1,6 @@
 /* Generated for dist/world by scripts/build-world-offline.mjs. */
 const generation = {
-  "fingerprint": "7d4ad40d8644081d36a09df219ff132e8a942e961693d1d63defff5feaa6c9da",
+  "fingerprint": "79d837a2cac2713c6f0acad26f3212b627ea60f3efc8ada72339b2ccad7a8c1c",
   "assets": [
     [
       "../act-two-content.mjs",
@@ -745,10 +745,13 @@ async function complete() {
 
 async function fill(onlyMissing) {
   const cache = await caches.open(cacheName);
+  // WebKit can lose entries on retry if a failed download already wrote part of the cache.
+  const downloads = [];
   for (const [url, hash] of assets) {
     if (onlyMissing && await cache.match(url)) continue;
-    await cache.put(url, await verifiedFile(url, hash));
+    downloads.push([url, await verifiedFile(url, hash)]);
   }
+  for (const [url, response] of downloads) await cache.put(url, response);
   if (!await complete()) throw new Error('Offline download did not finish.');
 }
 

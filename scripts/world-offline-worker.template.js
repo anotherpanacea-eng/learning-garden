@@ -25,10 +25,13 @@ async function complete() {
 
 async function fill(onlyMissing) {
   const cache = await caches.open(cacheName);
+  // WebKit can lose entries on retry if a failed download already wrote part of the cache.
+  const downloads = [];
   for (const [url, hash] of assets) {
     if (onlyMissing && await cache.match(url)) continue;
-    await cache.put(url, await verifiedFile(url, hash));
+    downloads.push([url, await verifiedFile(url, hash)]);
   }
+  for (const [url, response] of downloads) await cache.put(url, response);
   if (!await complete()) throw new Error('Offline download did not finish.');
 }
 
