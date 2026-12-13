@@ -50,12 +50,12 @@
   border: 2px solid #133d38;
   box-shadow: 0 3px #113834, inset 0 0 0 2px #edce84;
   border-radius: 100px;
-  padding: 8px 22px;
-  min-width: min(68%, 14rem);
   margin-top: .25em;
   font-weight: 800;
-  font-size: 1.12rem;
 }
+#welcome #welcome-save { font-size: .9rem; font-weight: 650; margin: .25em auto; }
+#welcome button { min-width: 0; min-height: 44px; padding: 5px 11px; font-size: 1rem; }
+#welcome #welcome-explore { background: #fff5d3; color: #164e49; }
 #header-buttons #replay-welcome {
   display: block;
   width: 100%;
@@ -79,6 +79,7 @@
 }
 @media (max-height: 360px) and (orientation: landscape) {
   #welcome[open] { grid-template-columns: 44fr 56fr; }
-  #welcome section { padding-block: 10px; }
+  #welcome section { padding-block: 8px; }
+  #welcome button { font-size: .89rem; padding-inline: 7px; }
   #welcome section div { display: none; }
 }

@@ -49,7 +49,9 @@ export function applyRound(previous, round) {
     ...(round.supper && {supper: round.supper}), ...(round.ribbons && {ribbons: round.ribbons}),
     ...(round.marsh && {marsh: round.marsh}), ...(round.mail && {mail: round.mail}),
     ...(round.quay && {quay: round.quay}), ...(round.bookmark && {bookmark: round.bookmark}),
-    ...(round.story && {story: round.story}),
+    // An offline build may know only part of a later farm's story. Keep
+    // those milestones locally. portableProgress still exports known keys only.
+    ...(round.story && {story: {...(object(previous.story) ? previous.story : {}), ...round.story}}),
     bag, picked: [...round.picked], potion: round.potion, places: {...previous.places, ...round.places},
     job: round.job, school: round.school ?? previous.school ?? null, broom: round.broom, egg: round.egg};
 }
