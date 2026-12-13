@@ -1,0 +1,34 @@
+[
+  {
+    "id": "apples",
+    "title": "Three red apples",
+    "price": 7,
+    "paid": 10,
+    "ask": "“Seven cents for all three,” says the keeper. Pip hands her a dime. How much goes back to Pip?",
+    "alt": "Pip waits beside three red apples and the orchard keeper’s striped stall.",
+    "trade": "“An extra apple for the road, Pip!” She looks down. “Oh. You’ve eaten it.”",
+    "tale": "“One extra apple for the road,” says the keeper. “You can put it in your satchel.” Pip offers her a small, damp core. “It’s lighter this way.”",
+    "map": "Pip unfolds the map. The keeper turns it round. Then round again.\n“A marsh? Under my trees? Grandad planted the first ones. He never said a word about a marsh.”\nHer finger stops. “He did say this low corner was always wet. I thought he meant it rained a lot.”\nThe map calls this place the Sponge. What fits Grandad’s story? Can either one tell us when it changed?"
+  },
+  {
+    "id": "spoon",
+    "title": "A wooden spoon",
+    "price": 4,
+    "paid": 0,
+    "ask": "“Four cents for one spoon. Pay me exactly, please. I have no change. I have only spoons.”",
+    "alt": "A man in a blue cap has a whole row of wooden spoons for Pip.",
+    "trade": "He slips Pip another spoon. “For luck.”",
+    "tale": "“What do you eat your soup with?” asks Pip.\n“A spoon.”\n“And your peas?”\n“A spoon.”\n“And your spaghetti?”\nThe spoon seller looks both ways. “Two spoons.”"
+  },
+  {
+    "id": "ribbon",
+    "title": "Bramble’s ribbon",
+    "price": 5,
+    "paid": 10,
+    "ask": "“A ribbon costs five cents.” Pip pays with a dime. Can you help Bramble give him his change?",
+    "alt": "Bramble unrolls her ribbons as Pip waits at the stall.",
+    "trade": "A butterfly bow for one nickel. Can you make the same amount with pennies?",
+    "many": "Five loops for five pennies. Can a single coin do the same job?",
+    "tale": "“I can tie a bow with my eyes shut,” says Bramble.\n“Me too,” says Pip.\n“Pip, that’s your tail.”"
+  }
+]

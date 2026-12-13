@@ -7,6 +7,7 @@ export function readStory(value) {
   if (value.parcel === true) story.parcel = true;
   if (Number.isInteger(value.tables) && value.tables > 0 && value.tables <= 6) story.tables = value.tables;
   if (value.page === true) story.page = true;
+  if (value.market === true) story.market = true;
   if (readings.includes(value.reading)) story.reading = value.reading;
   if (Array.isArray(value.asked)) {
     const asked = [...new Set(value.asked.filter(id => neighbours.includes(id)))];

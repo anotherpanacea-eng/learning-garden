@@ -1,6 +1,6 @@
 /* Generated for dist/world by scripts/build-world-offline.mjs. */
 const generation = {
-  "fingerprint": "27739336148ff9e1d8a2f3b265dcd939685dcbb9262b899139d75cadcafeb1bf",
+  "fingerprint": "130bf998b3203fe6630b3088908508445e76e3dca93d5a6fa0dadb0e120da1fc",
   "assets": [
     [
       "archive-core.mjs",
@@ -147,6 +147,10 @@ const generation = {
       "12b2774c291ebd55cbe9c2d6ec3583dd236151776aadcde3cbe786277f47ba07"
     ],
     [
+      "content/orchard.json",
+      "40d212a8d064447cd1dd3998f671c1c00b7968977117c18d7bf34f4f1e8631e6"
+    ],
+    [
       "content/reed-post.json",
       "c6eeb35dea80c645fdd2522eb805a3edef762c4a58982cd6438441144fb118de"
     ],
@@ -200,7 +204,7 @@ const generation = {
     ],
     [
       "farm-panel.mjs",
-      "e3d14ec41fcb1459928f8b389b36ca1d56c0fc9ac20e560e6275bf3d5f84c3a2"
+      "6836a1567ad670efbcd0c4dab6fdb0abfb724b6338b2ee903befe17f527e8c8a"
     ],
     [
       "farm-store.mjs",
@@ -208,7 +212,7 @@ const generation = {
     ],
     [
       "first-page-core.mjs",
-      "295f220e5cc0e73d48a9b8372e34a0dd4b9eb938a91ae4becd27b89eaba769eb"
+      "b475275e5536f9fc4b4eca9957db8c7a6d27868cb43b50b3e65aa631067f673e"
     ],
     [
       "first-page.css",
@@ -216,7 +220,7 @@ const generation = {
     ],
     [
       "first-page.mjs",
-      "9c12a107476fd33ed7c30047f5ba105c9c71d93fea5e1cc55728268a99126476"
+      "a8995fe947cdc6a902ed9da5c07b202c52d8b86d12c0a6522dc4b22e3d6cc33d"
     ],
     [
       "glass.mjs",
@@ -256,7 +260,7 @@ const generation = {
     ],
     [
       "index.html",
-      "289cef593e61d69fd0066d9e6ca60b7de0d81651ca1df127809ed2903287cec0"
+      "43705579fd721327329942a7e03ecea15578a305e3f80a590b5cbe8c2f8d5ccf"
     ],
     [
       "invitation.css",
@@ -353,6 +357,26 @@ const generation = {
     [
       "offline.mjs",
       "91349a4ff6c853c9262f15d7807ad3f4d42fb6d37971d17170c0c7c94663d693"
+    ],
+    [
+      "orchard-coins.mjs",
+      "a8361c5dcab2102c2ae091cdea39dd7b9999395bfdd7c432452bc1df11438760"
+    ],
+    [
+      "orchard-core.mjs",
+      "b71c999e859843066bb4d3508989d6169147c96f519ee514c763c3c047909a67"
+    ],
+    [
+      "orchard-scene.mjs",
+      "4b5b2f4986260c459eb13dfdf5128c1c01fdb2638ceecab329d723061f74c9ef"
+    ],
+    [
+      "orchard.css",
+      "2fccbd6def45beb5cda055bbd9d6a30b13499e6394e6134ba3c713f74b3e99dc"
+    ],
+    [
+      "orchard.mjs",
+      "3de842b046ed414e3531cdfbd72d8ae0925d9fbbd89545b2a3f732e955d4b222"
     ],
     [
       "paint.mjs",
@@ -500,7 +524,7 @@ const generation = {
     ],
     [
       "valley.mjs",
-      "88f432b43db4142cba77ee8f112493802687ee5ea7da00790eaa357ef15c5232"
+      "3aa76382a305cbc801a37f01133af2b1f1ee8ed0e973849639e3fa7118331f1b"
     ],
     [
       "vendor/phaser.esm.min.js",

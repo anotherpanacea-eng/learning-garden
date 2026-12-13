@@ -21,6 +21,7 @@ export const runtimePaths = Object.freeze([
   'guide-voice.mjs', 'voices/cues.mjs', 'voices/stage.mp3', 'voices/map.mp3',
   'voices/guide.mp3', 'voices/hints.mp3', 'voices/counts.mp3',
   'ask-around.mjs', 'ask-houses.mjs', 'ask-places.mjs', 'ask-street.mjs', 'voices/visits.mp3',
+  'content/orchard.json', 'orchard-core.mjs', 'orchard.mjs', 'orchard-scene.mjs', 'orchard-coins.mjs', 'orchard.css',
   'content/first-page.json', 'first-page-core.mjs', 'first-page.mjs', 'first-page.css', 'storm-window.mjs', 'keepers-map.mjs',
   'storm-song.mjs', 'dragon-family.mjs', 'art/flooded-island.webp',
   'content/bookstall.json', 'archive-core.mjs', 'bookstall.mjs', 'bookstall.css', 'bookstall-scene.mjs', 'glass.mjs', 'windows.mjs', 'windows.css',
