@@ -45,7 +45,9 @@ export function attachClockwork({playSound, stopNotes, stopHearing}) {
     finish = () => tick(start + ms);
     tick(start);
   }
-  reduced.addEventListener('change', () => finish?.());
+  // Turning motion back on can be reported after a new trip has begun.
+  // Only a request for still play should jump to the final pose.
+  reduced.addEventListener('change', () => { if (reduced.matches) finish?.(); });
 
   function paint(changes) {
     paintStage(track, {business, trim, teddy, at, bear, wind, direction, result, ...changes});
