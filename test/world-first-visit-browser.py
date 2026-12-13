@@ -1,4 +1,5 @@
 """Lose the network after the first download, before opening Pip’s parcel."""
+from contextlib import ExitStack
 import os
 from pathlib import Path
 import runpy
@@ -85,19 +86,14 @@ def retries(browser, origin):
     page = context.new_page()
     errors = []
     page.on('pageerror', lambda error: errors.append(str(error)))
-    failed = []
-
-    def miss(route):
-        failed.append(route.request.url.split('/')[-1])
-        route.abort()
-
-    for name in ('first-page.json', 'supper.json', 'supper-scene.mjs'):
-        page.route('**/' + name, miss, times=1)
-    farm['begin'](page, origin)
+    with ExitStack() as aborted:
+        for name in ('first-page.json', 'supper.json', 'supper-scene.mjs'):
+            page.route('**/' + name, lambda route: route.abort(), times=1)
+            aborted.enter_context(page.expect_event('requestfailed',
+                                  predicate=lambda request, path=name: request.url.endswith('/' + path)))
+        farm['begin'](page, origin)
     farm['explore'](page)
     tag = page.locator('#story-tag')
-    expect(tag).to_be_visible()
-    assert sorted(failed) == ['first-page.json', 'supper-scene.mjs', 'supper.json']
     context.set_offline(True)
     tag.tap()
     wait = page.locator('#keeper-wait')
@@ -126,9 +122,11 @@ def retries(browser, origin):
     expect(page.locator('#keeper')).to_be_hidden()
     expect(wait).to_have_text('Opening…')
     assert page.locator('#keeper-book').evaluate('book => book.hidden')
+    context.set_offline(True)
     tag.tap()
     expect(page.locator('#keeper-copy')).to_contain_text('Ember')
     page.keyboard.press('Escape')
+    context.set_offline(False)
     tap(page, 'Open valley map')
     tap(page, 'Travel to Willowbank')
     with page.expect_request('**/supper.json'):

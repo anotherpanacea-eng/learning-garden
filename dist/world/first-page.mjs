@@ -278,9 +278,8 @@ export function attachFirstPage(scene, round, farms, refresh, audio, serve) {
     dialog.showModal();
     if (!pack) {
       try {
-        const data = await firstLoad ?? await readContent(url);
+        pack ??= await firstLoad ?? await readContent(url);
         if (request !== visit) return;
-        pack = data;
       } catch {
         if (request === visit) el('wait').textContent = 'The pages are still drying. Try again soon.';
         return;
