@@ -56,7 +56,7 @@ const markup = `
     <p id="loft-birthday"></p>
     <p>Four ducks are thirsty. Set out a cup for each.</p>
     <div class="loft-row"><button id="loft-pour">Add a cup</button><button id="loft-empty">Take one back</button></div>
-    <p id="loft-tray" role="status"></p>
+    <p id="loft-tray" role="status"><span aria-hidden="true"></span><span></span></p>
     <details><summary>Show me with pairs</summary>Two ducks make a pair. Set two cups together for them. Two pairs need four cups. A third pair will need two more.</details>
   </section>`;
 
@@ -141,7 +141,7 @@ export function attachLoft(scene, round, farms, refresh, audio) {
         round.story?.page ? 'Even a first try can go to the gathering.' : 'Read the old map in Story to offer a show.';
     }
     get('share').onclick = () => {
-      if (!round.story?.page || round.story.show) return;
+      if (round.story?.page !== true || round.story.show === true) return;
       round.story = {...round.story, show: true};
       farms.changed();
       refresh();
@@ -184,7 +184,8 @@ export function attachLoft(scene, round, farms, refresh, audio) {
     function pour(n) {
       cups += n;
       if (cups === 4) late = true;
-      get('tray').textContent = '☕ '.repeat(cups) + cups + ' cups. ' + (!late ? 'Four seats.' :
+      get('tray').firstElementChild.textContent = '☕ '.repeat(cups);
+      get('tray').lastElementChild.textContent = (cups === 1 ? '1 cup. ' : cups + ' cups. ') + (!late ? 'Four seats.' :
         cups === 6 ? 'All six ducks have a drink!' : 'A late pair waddles in. Now there are six seats.');
       get('empty').disabled = !cups;
       get('pour').disabled = cups >= 8;

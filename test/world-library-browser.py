@@ -131,7 +131,11 @@ def saved_return(browser, origin):
     assert page.evaluate('''async () => {
       for (const key of await caches.keys()) {
         const urls = (await (await caches.open(key)).keys()).map(request => new URL(request.url));
-        if (key.startsWith('lg-world-offline-') && urls.some(url => !url.pathname.startsWith('/world/'))) return false;
+        if (!key.startsWith('lg-world-offline-')) continue;
+        const shared = new Set(['/act-two-content.mjs', '/town-film.mjs', '/assets/town-film-poster.jpg',
+          '/assets/town-film-take2.mp4', '/assets/town-film-take2.vtt']);
+        if (urls.some(url => url.origin !== location.origin ||
+          (!url.pathname.startsWith('/world/') && !shared.has(url.pathname + url.search)))) return false;
       }
       return true;
     }''')
