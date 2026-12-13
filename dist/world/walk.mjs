@@ -379,7 +379,7 @@ class FarmScene extends Phaser.Scene {
     if (!this.cauldron) return;
     this.glints?.(time);
     this.hero.step?.(time, this.flying, this.still.matches);
-    this.cauldron.setNearby(this.hero);
+    this.cauldron.setNearby(this.hero, !!this.route.at(-1)?.pickup);
     let budget = WALK_SPEED * Math.min(elapsed, 90) / 1000;
     const x = Number(this.keysHeld.has('ArrowRight')) - Number(this.keysHeld.has('ArrowLeft'));
     const y = Number(this.keysHeld.has('ArrowDown')) - Number(this.keysHeld.has('ArrowUp'));

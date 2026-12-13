@@ -39,10 +39,23 @@ def play(page):
     first = records(page)
     assert first[0]['progress']['picked'] == ['petal-farm']
 
-    # The straight walk passes a flower at 552 and a different acorn at 648.
+    # Watch the whole approach, including the flower at 552, the other acorn
+    # at 648 and the last few frames before the automatic pick at 744.
+    page.evaluate("""() => {
+        const action = document.getElementById('farm-action');
+        window.pickPrompts = [];
+        window.watchPicks = new MutationObserver(() => {
+            if (!action.hidden && action.textContent.startsWith('Pick ')) {
+                window.pickPrompts.push(action.textContent);
+            }
+        });
+        window.watchPicks.observe(action, {attributes: true, childList: true});
+    }""")
     set_out(page, 744, 312)
     assert records(page) == first, 'starting a walk must not save a pickup'
     expect(acorns).to_have_text('1')
+    prompts = page.evaluate('() => { watchPicks.disconnect(); return pickPrompts; }')
+    assert not prompts, prompts
     expect(petals).to_have_text('1')
     expect(page.locator('.just-picked #bag-acorn')).to_have_text('1')
     expect(page.locator('.just-picked')).to_have_count(1)

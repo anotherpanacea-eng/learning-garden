@@ -513,7 +513,7 @@ export function attachCauldron(scene) {
     return true;
   }
 
-  function setNearby(hero) {
+  function setNearby(hero, autoPick = false) {
     day?.nearby();
     let best = reach;
     nearby = null;
@@ -532,11 +532,15 @@ export function attachCauldron(scene) {
       best = distance;
       nearby = actor;
     }
-    for (const actor of itemActors.values()) {
-      const distance = Math.hypot(actor.x - hero.x, actor.y - hero.y);
-      if (distance >= best) continue;
-      best = distance;
-      nearby = actor;
+    // The tap already chose an ingredient. Don't offer another Pick
+    // on the way past a flower or just before the bag changes.
+    if (!autoPick) {
+      for (const actor of itemActors.values()) {
+        const distance = Math.hypot(actor.x - hero.x, actor.y - hero.y);
+        if (distance >= best) continue;
+        best = distance;
+        nearby = actor;
+      }
     }
     if (showingEgg && nearby?.id !== 'egg') announce('');
     const label = nearby?.label ?? '';
