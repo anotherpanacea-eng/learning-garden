@@ -3,7 +3,7 @@
   font: bold 1rem/1.18 system-ui, sans-serif;
   border-color: #32244b; padding-inline: 10px;
 }
-#cast-spell::before { content: '✦'; margin-right: 5px; color: #ffe488; }
+#cast-spell::before { content: '✦' / ''; margin-right: 5px; color: #ffe488; }
 #mix-done #cast-spell { flex-basis: 100%; }
 #cauldron-panel > #cast-spell { grid-column: 1; grid-row: 4; width: 100%; }
 

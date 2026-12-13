@@ -205,7 +205,7 @@ export function attachShadowTheatre(scene, {playSound, stopNotes, stopHearing, c
       lamp = 1;
       blocked = true;
       example = false;
-      describe('Slide the lamp. Give Bear a hat!');
+      describe('Lamp in the middle. Slide it to give Bear a hat!');
       dialog.showModal();
       paint();
       lamps[1].focus({preventScroll: true});

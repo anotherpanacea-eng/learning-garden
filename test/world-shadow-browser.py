@@ -48,8 +48,8 @@ def play(page, context, origin):
     assert before[0]['progress']['potion'] is True
     own_school = before[0]['progress']['school']
     pot_before = pot_state(page)
-    cast = page.locator('#cast-spell')
-    expect(cast).to_have_text('Cast Invisibility')
+    cast = page.get_by_role('button', name='Cast Invisibility', exact=True)
+    expect(cast).to_be_visible()
     cast.tap()
     theatre, stage = page.locator('#shadow-theatre'), page.locator('#shadow-stage')
     status = page.locator('#shadow-status')
@@ -73,6 +73,14 @@ def play(page, context, origin):
     lamp_drag(page, cdp, (480, 505), (208, 505), cancel=True)
     expect(status).to_have_text(before_message)
     assert stage.evaluate('canvas => canvas.toDataURL()') == before_drag, 'cancel must restore the lamp and hats'
+    # A second finger on the opposite stop must not cast either trick.
+    rect = stage.bounding_box()
+    left = (0, rect['x'] + rect['width'] * 208 / 960, rect['y'] + rect['height'] * 505 / 580)
+    right = (1, rect['x'] + rect['width'] * 752 / 960, left[2])
+    walking['touch'](cdp, 'touchStart', left)
+    walking['touch'](cdp, 'touchStart', left, right)
+    walking['touch'](cdp, 'touchEnd')
+    assert stage.evaluate('canvas => canvas.toDataURL()') == before_drag
     lamp_drag(page, cdp, (480, 505), (752, 505))
     expect(status).to_contain_text('Frog')
     page.locator('#shadow-left').tap()

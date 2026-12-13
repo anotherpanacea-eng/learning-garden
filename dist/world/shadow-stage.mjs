@@ -114,8 +114,23 @@ export function paintStage(c, {players, lamp, hats, blocked, active, example}, t
       }
       if (players.naturalWidth) c.drawImage(players, i * 384, 0, 384, 384, -size / 2, -size, size, size);
       else {
-        c.font = '122px system-ui'; c.textAlign = 'center';
-        c.fillText(['🐸','🦆','🐻'][i], 0, -23);
+        // Painted stand-ins keep the brim on each head even without the sheet.
+        const fur = ['#98bd53', '#ffcd46', '#c18153'][i];
+        oval(0, -47, 47, 44, fur, ink);
+        if (i === 2) for (const x of [-46, 46]) oval(x, -119, 21, 21, fur, ink);
+        oval(0, -95, 60, 52, fur, ink);
+        for (const x of [-26, 26]) {
+          const y = i ? -102 : -125;
+          if (!i) oval(x, y, 22, 23, cream, ink);
+          oval(x, y, 8, 10, ink);
+          oval(x - 2, y - 3, 3, 3, '#fff');
+        }
+        if (!i) path('M-34 -93Q0 -60 34 -93', null, ink, 5);
+        if (i === 1) oval(0, -78, 35, 14, '#ed8632', ink);
+        if (i === 2) {
+          oval(0, -80, 29, 22, '#fdd596');
+          oval(0, -89, 12, 8, ink);
+        }
       }
       c.restore();
     }
