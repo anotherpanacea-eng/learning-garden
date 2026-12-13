@@ -1,0 +1,4156 @@
+{
+ "$comment": "Derived by scripts/factory-packs.py (spec 667 F2). Do not edit by hand. 'topics' are pinned Marble ids the spec names: candidates, not coverage. Join separate PACK-RECON decisions by row id.",
+ "marble_pin": "96a7933754af672e1bfdbf7ecb05c325860c6e0d",
+ "counts": {
+  "packs": 119,
+  "by_batch": {
+   "english": 29,
+   "history-science": 58,
+   "mathematics": 32
+  },
+  "kinds_of_play": 11
+ },
+ "packs": [
+  {
+   "id": "pack-133",
+   "spec": "docs/specs/133-long-line.md",
+   "title": "133. The Long Line: a timeline bench",
+   "batch": "history-science",
+   "texts": [
+    "docs/content/133-long-line-text.md"
+   ],
+   "audits": [
+    "docs/source-audits/133-long-line.md"
+   ],
+   "topics": [
+    "mt_19j_5AuuQI",
+    "mt_1badik7iKJ",
+    "mt_9REmUc8r4D",
+    "mt_C3eNLQJlgt",
+    "mt_E7avIa-tcE",
+    "mt_EGIlsfHxb6",
+    "mt_MHaiUd2FLA",
+    "mt_VXcua6-txq",
+    "mt_dpM1l5IOk6",
+    "mt_iycQEai3dK",
+    "mt_jY7uf0Cb7o",
+    "mt_pTz6u49fQt",
+    "mt_uQljqc0J5j",
+    "mt_vXRzMbiPff",
+    "mt_xMt1TLTs--"
+   ],
+   "strands": {
+    "M1": 5,
+    "S8": 4,
+    "H2": 3,
+    "H1": 2,
+    "M3": 1
+   }
+  },
+  {
+   "id": "pack-134",
+   "spec": "docs/specs/134-nile-year.md",
+   "title": "134. The Nile Year: a river that set the calendar",
+   "batch": "history-science",
+   "texts": [
+    "docs/content/134-nile-year-text.md"
+   ],
+   "audits": [
+    "docs/source-audits/134-nile-year.md"
+   ],
+   "topics": [
+    "mt_8UL1opbJEt",
+    "mt_B1LdSGMP66",
+    "mt_EXlmTURK_o",
+    "mt_IR8kIjZn_V",
+    "mt_KsKLVW_ssY",
+    "mt_P0HBNfp46z",
+    "mt_PPNDO7BUrY",
+    "mt_V_kAitNbLN",
+    "mt_bhEuF-CCuY",
+    "mt_iFkd0CTwlA",
+    "mt_kgTN6yk4oE",
+    "mt_lSFwVU7V9g",
+    "mt_szw1Ln490b",
+    "mt_xAG0aMeAIN",
+    "mt_yNGrY9xJ8Y"
+   ],
+   "strands": {
+    "H2": 13,
+    "M5": 1,
+    "S7": 1
+   }
+  },
+  {
+   "id": "pack-135",
+   "spec": "docs/specs/135-roads-and-water.md",
+   "title": "135. Roads and Water: how the Romans kept their ways",
+   "batch": "history-science",
+   "texts": [
+    "docs/content/135-roads-and-water-text.md"
+   ],
+   "audits": [
+    "docs/source-audits/135-roads-and-water.md"
+   ],
+   "topics": [
+    "mt_3tPI0HqqcN",
+    "mt_6nqVnVdexe",
+    "mt_MewIRdzpzz",
+    "mt_MlD0gwLSw9",
+    "mt_N1744276Zu",
+    "mt_To9HdLy8vq",
+    "mt_VjxyJLtIbT",
+    "mt_Zks8xyInSG",
+    "mt_d8al9JcajP",
+    "mt_lzCcQzPJZi",
+    "mt_mMMXD4v9Sh",
+    "mt_p6MhZJYYPN"
+   ],
+   "strands": {
+    "H2": 6,
+    "M5": 4,
+    "M1": 2
+   }
+  },
+  {
+   "id": "pack-136",
+   "spec": "docs/specs/136-who-gets-a-voice.md",
+   "title": "136. Who Gets a Voice? The assembly at Athens",
+   "batch": "history-science",
+   "texts": [
+    "docs/content/136-who-gets-a-voice-text.md"
+   ],
+   "audits": [
+    "docs/source-audits/136-who-gets-a-voice.md"
+   ],
+   "topics": [
+    "mt_2GDBmKCJxs",
+    "mt_8ad4U6msea",
+    "mt_9REmUc8r4D",
+    "mt_CSGqz245rV",
+    "mt_EHiM4_qg1R",
+    "mt_H1pAi4F_Oh",
+    "mt_N1744276Zu",
+    "mt_PhIZNl2230",
+    "mt_VXcua6-txq",
+    "mt_aXNlkbAeIk",
+    "mt_bKV2JYNwf7",
+    "mt_c-F__Qe23X",
+    "mt_f4O__f3OU4",
+    "mt_mMMXD4v9Sh",
+    "mt_vFYFvgrPgD"
+   ],
+   "strands": {
+    "H2": 12,
+    "H1": 3
+   }
+  },
+  {
+   "id": "pack-137",
+   "spec": "docs/specs/137-mills-bridges-pilgrims.md",
+   "title": "137. Mills, Bridges and Pilgrims: a medieval valley",
+   "batch": "history-science",
+   "texts": [
+    "docs/content/137-mills-bridges-pilgrims-text.md"
+   ],
+   "audits": [
+    "docs/source-audits/137-mills-bridges-pilgrims.md"
+   ],
+   "topics": [
+    "mt_0FYFiLTqx4",
+    "mt_2DBPJ38iWl",
+    "mt_2NKzPeLzIm",
+    "mt_8ShghTx0jd",
+    "mt_Ik-WC2ARPf",
+    "mt_LuwHnQItF_",
+    "mt_M_xcaRcvSo",
+    "mt_PThM5P7Umd",
+    "mt_UMOjbmLcbM",
+    "mt_bjlY5TE1y-",
+    "mt_oN7fI4d_kU",
+    "mt_pitjUcaAdy",
+    "mt_rf23aL6KwH",
+    "mt_uuB3owTqNY"
+   ],
+   "strands": {
+    "H2": 14
+   }
+  },
+  {
+   "id": "pack-138",
+   "spec": "docs/specs/138-keepers-of-books.md",
+   "title": "138. Keepers of Books: medieval worlds beyond Europe",
+   "batch": "history-science",
+   "texts": [
+    "docs/content/138-keepers-of-books-text.md"
+   ],
+   "audits": [
+    "docs/source-audits/138-keepers-of-books.md"
+   ],
+   "topics": [
+    "mt_2GDBmKCJxs",
+    "mt_98c2qwEF7Q",
+    "mt_MewIRdzpzz",
+    "mt_TTzJTF-OkG",
+    "mt_To9HdLy8vq",
+    "mt_UMOjbmLcbM",
+    "mt_VXcua6-txq",
+    "mt_Zy-CKUkq34",
+    "mt__p5n8z5soJ",
+    "mt_bjlY5TE1y-",
+    "mt_eosO26KE-Z",
+    "mt_jY7uf0Cb7o",
+    "mt_pitjUcaAdy",
+    "mt_rf23aL6KwH",
+    "mt_wWlZoLQBR6"
+   ],
+   "strands": {
+    "H2": 6,
+    "H1": 4,
+    "M1": 4,
+    "C1": 1
+   }
+  },
+  {
+   "id": "pack-139",
+   "spec": "docs/specs/139-how-the-mountains-got-here.md",
+   "title": "139. How the Mountains Got Here: rocks, plates and the Pyrenees",
+   "batch": "history-science",
+   "texts": [
+    "docs/content/139-how-the-mountains-got-here-text.md"
+   ],
+   "audits": [
+    "docs/source-audits/139-how-the-mountains-got-here.md"
+   ],
+   "topics": [
+    "mt_0_K-GrKQpd",
+    "mt_EGIlsfHxb6",
+    "mt_NVr4AhsvIq",
+    "mt_NYA50DFcOO",
+    "mt_NckKLZ3uCE",
+    "mt_R6YoRXkRxS",
+    "mt_S9SKah-yi_",
+    "mt_XrvPx5kUfO",
+    "mt_ZJu8s-Q1xa",
+    "mt__pMF-Xb0TE",
+    "mt_adpdEaKEBC",
+    "mt_bKlnc7dyVK",
+    "mt_bhwf_rDXQL",
+    "mt_bqL8DD1SbV",
+    "mt_dSeFrAWE4v",
+    "mt_e29VrLfmYt",
+    "mt_fKwgN61ttR",
+    "mt_jwElFY7Syd",
+    "mt_m6UaSmrQVG",
+    "mt_uUa6cgv8zV",
+    "mt_vAP_A986IQ",
+    "mt_yhhprm7dZK",
+    "mt_z7AJZapsJj"
+   ],
+   "strands": {
+    "S7": 18,
+    "S8": 4,
+    "S5": 1
+   }
+  },
+  {
+   "id": "pack-140",
+   "spec": "docs/specs/140-weather-station.md",
+   "title": "140. The Old Weather Station: instruments, the water cycle, and weather versus climate",
+   "batch": "history-science",
+   "texts": [
+    "docs/content/140-weather-station-text.md"
+   ],
+   "audits": [
+    "docs/source-audits/140-weather-station.md"
+   ],
+   "topics": [
+    "mt_-G6erQvLig",
+    "mt_-UAxilUtUt",
+    "mt_AB-TEMXSGJ",
+    "mt_Cg8VPguS_V",
+    "mt_DbI1kNg_0R",
+    "mt_Gm12BzcCfX",
+    "mt_IhWzO4sQPg",
+    "mt_JH_6RpNWjr",
+    "mt_PrWc-HZzDl",
+    "mt_TlLE4cZgOr",
+    "mt_fhqVdj4BYr",
+    "mt_fmm-P17Vka",
+    "mt_hjJkBWruO6",
+    "mt_j7cj9eWN7w",
+    "mt_jc9k_HJQGd",
+    "mt_lU-2aTRB9f",
+    "mt_sA0RvWXSYY",
+    "mt_zCGwH1OQZa"
+   ],
+   "strands": {
+    "S7": 14,
+    "M6": 2,
+    "M1": 1,
+    "M2": 1
+   }
+  },
+  {
+   "id": "pack-141",
+   "spec": "docs/specs/141-sky-watching-night.md",
+   "title": "141. The Sky-Watching Night: Earth, Moon, Sun and the planets",
+   "batch": "history-science",
+   "texts": [
+    "docs/content/141-sky-watching-night-text.md"
+   ],
+   "audits": [
+    "docs/source-audits/141-sky-watching-night.md"
+   ],
+   "topics": [
+    "mt_-SZU6cVB_-",
+    "mt_4V-vYhFUcm",
+    "mt_5l7iGkf1Tp",
+    "mt_7GwWplh-48",
+    "mt_AVk2EmSULC",
+    "mt_BVpB5wyijZ",
+    "mt_ByXgbTld6R",
+    "mt_H9RAGGiHBL",
+    "mt_K0mZxY2AM8",
+    "mt_KiRn5lnRgj",
+    "mt_LQt4vnKeB4",
+    "mt_PiWZA8Z0ZJ",
+    "mt_TlGhXAqC4p",
+    "mt_XlyF294bPR",
+    "mt_lFiDFPkVmH",
+    "mt_oiqsIP97V3",
+    "mt_q15w--Fb5H",
+    "mt_u3Y3Tb-G_n",
+    "mt_w2xiMNkyyX"
+   ],
+   "strands": {
+    "S8": 19
+   }
+  },
+  {
+   "id": "pack-142",
+   "spec": "docs/specs/142-footprints-by-the-ford.md",
+   "title": "142. Footprints by the Ford: dinosaurs, tracks and deep time",
+   "batch": "history-science",
+   "texts": [
+    "docs/content/142-footprints-by-the-ford-text.md"
+   ],
+   "audits": [
+    "docs/source-audits/142-footprints-by-the-ford.md"
+   ],
+   "topics": [
+    "mt_0T0Zf0YG6k",
+    "mt_1VSFoM44JU",
+    "mt_BnabTHkNIp",
+    "mt_DJh2JPwTf6",
+    "mt_JednrdYqpt",
+    "mt_QHKqckBdAk",
+    "mt_T8JGTJ-oNI",
+    "mt_Wpvuz3mvBq",
+    "mt_bKlnc7dyVK",
+    "mt_dpM1l5IOk6",
+    "mt_excSPNHJWZ",
+    "mt_iycQEai3dK",
+    "mt_uQljqc0J5j",
+    "mt_yrSdVrXrsF"
+   ],
+   "strands": {
+    "S8": 14
+   }
+  },
+  {
+   "id": "pack-143",
+   "spec": "docs/specs/143-letters-from-the-coast.md",
+   "title": "143. Letters from the Coast: tides, rock pools and the ocean",
+   "batch": "history-science",
+   "texts": [
+    "docs/content/143-letters-from-the-coast-text.md"
+   ],
+   "audits": [
+    "docs/source-audits/143-letters-from-the-coast.md"
+   ],
+   "topics": [
+    "mt_4bJiGiMPmy",
+    "mt_50SdpkNH49",
+    "mt_8QOeG3CuKc",
+    "mt_9EoS35vaYB",
+    "mt_OnV_DTp5i8",
+    "mt_kCSy3Lsgme",
+    "mt_l6OpmOKMuT",
+    "mt_mRCPP_Ab2W",
+    "mt_oAg79ju344",
+    "mt_sQpIV0-qY7",
+    "mt_w2u9bXP9n7",
+    "mt_ytUG3yjCYt"
+   ],
+   "strands": {
+    "S4": 12
+   }
+  },
+  {
+   "id": "pack-144",
+   "spec": "docs/specs/144-ways-of-the-birds.md",
+   "title": "144. The Ways of the Birds: migration over the mountains",
+   "batch": "history-science",
+   "texts": [
+    "docs/content/144-ways-of-the-birds-text.md"
+   ],
+   "audits": [
+    "docs/source-audits/144-ways-of-the-birds.md"
+   ],
+   "topics": [
+    "mt_0zqOTjjW2k",
+    "mt_1J5fwxNDxL",
+    "mt_4uPnLieBPN",
+    "mt_7IFpDVNsmt",
+    "mt_Bztatrv-_v",
+    "mt_D4lyx0iYyB",
+    "mt_DCelLx_H1A",
+    "mt_EaWjCyn8W2",
+    "mt_NDZYiLvApW",
+    "mt_YynJoQcm_M",
+    "mt_ZFwPZaDJ0_",
+    "mt_aO018DkCun",
+    "mt_bK84sPehyP",
+    "mt_brgde1Vx0P",
+    "mt_f9syMry-0S",
+    "mt_nUnowllzaN",
+    "mt_pwo81ls_J-",
+    "mt_v3Vz_Pgjjv"
+   ],
+   "strands": {
+    "S3": 11,
+    "S1": 3,
+    "S4": 3,
+    "S2": 1
+   }
+  },
+  {
+   "id": "pack-145",
+   "spec": "docs/specs/145-bakers-window.md",
+   "title": "145. The Baker's Window: changes you can undo and changes you can't",
+   "batch": "history-science",
+   "texts": [
+    "docs/content/145-bakers-window-text.md"
+   ],
+   "audits": [
+    "docs/source-audits/145-bakers-window.md"
+   ],
+   "topics": [
+    "mt_1JFUNQDwAJ",
+    "mt_2b6CB0w3Yx",
+    "mt_Ge4Wtg6QMM",
+    "mt_Mf-T-fYRLX",
+    "mt_Pl-nsjYGZ3",
+    "mt_Qkewo5M3_c",
+    "mt_SwaNNdm_Ks",
+    "mt_UKmtuAsSLN",
+    "mt_YQkUdIHO8L",
+    "mt_ahSqW_kK1b",
+    "mt_ehC1wsdmUz",
+    "mt_htAYR-iCFF",
+    "mt_rbPioPELM1",
+    "mt_ylruY6VhOf"
+   ],
+   "strands": {
+    "S5": 14
+   }
+  },
+  {
+   "id": "pack-146",
+   "spec": "docs/specs/146-bell-and-drum.md",
+   "title": "146. The Bell and the Drum: how sound travels",
+   "batch": "history-science",
+   "texts": [
+    "docs/content/146-bell-and-drum-text.md"
+   ],
+   "audits": [
+    "docs/source-audits/146-bell-and-drum.md"
+   ],
+   "topics": [
+    "mt_DQk9oDE7gr",
+    "mt_KTSoXcO7OL",
+    "mt_LxK9OKZQZX",
+    "mt_Pau0aqLNgp",
+    "mt_VBl1T1sFCM",
+    "mt_YPSx5pbpVl",
+    "mt_ZL9qVVnpwN",
+    "mt__00ZSLnB7p",
+    "mt_ph4xZVMiVq",
+    "mt_ydtcIBwHB9"
+   ],
+   "strands": {
+    "S6": 10
+   }
+  },
+  {
+   "id": "pack-147",
+   "spec": "docs/specs/147-mills-energy.md",
+   "title": "147. Where the Mill's Energy Goes: stores, transfers and the brook",
+   "batch": "history-science",
+   "texts": [
+    "docs/content/147-mills-energy-text.md"
+   ],
+   "audits": [
+    "docs/source-audits/147-mills-energy.md"
+   ],
+   "topics": [
+    "mt_-p_xp4hMvh",
+    "mt_2Um22lTBZV",
+    "mt_68pIoiiG4g",
+    "mt_B3W5EfimJw",
+    "mt_GBY8enpzO0",
+    "mt_Jvg_r4yWaY",
+    "mt_JyfLtl_nhw",
+    "mt_K1-HopEJAB",
+    "mt_X_aDUBh-HF",
+    "mt_akBotspaf2",
+    "mt_w2A8D76ymp"
+   ],
+   "strands": {
+    "S6": 11
+   }
+  },
+  {
+   "id": "pack-148",
+   "spec": "docs/specs/148-where-pips-supper-goes.md",
+   "title": "148. Where Pip's Supper Goes: a journey through the body",
+   "batch": "history-science",
+   "texts": [
+    "docs/content/148-where-pips-supper-goes-text.md"
+   ],
+   "audits": [
+    "docs/source-audits/148-where-pips-supper-goes.md"
+   ],
+   "topics": [
+    "mt_C7FNeIDGc6",
+    "mt_DbXWivdJFB",
+    "mt_I047mKeeaq",
+    "mt_JpQUM1129q",
+    "mt_QK-ZZb7UUN",
+    "mt_QhLAeAlHI0",
+    "mt_Ruk2-lyGPZ",
+    "mt_cxJRc15osy",
+    "mt_g_M4Vh_pK7",
+    "mt_lp1eTsQen7",
+    "mt_tiPyEkm4cU",
+    "mt_zPDDJLAl-J"
+   ],
+   "strands": {
+    "S2": 12
+   }
+  },
+  {
+   "id": "pack-149",
+   "spec": "docs/specs/149-orchard-year.md",
+   "title": "149. The Orchard Year: how plants work, through one orchard's seasons",
+   "batch": "history-science",
+   "texts": [
+    "docs/content/149-orchard-year-text.md"
+   ],
+   "audits": [
+    "docs/source-audits/149-orchard-year.md"
+   ],
+   "topics": [
+    "mt_0B64gfJf7j",
+    "mt_3-ii06P4YS",
+    "mt_3v0VNkwquK",
+    "mt_6xsEXxKdUX",
+    "mt_GF6L7J4MNN",
+    "mt_L1469gt34A",
+    "mt_WNBHZ1d94L",
+    "mt_ck57CDFGet",
+    "mt_fhqBH9scsU",
+    "mt_j7cer_Nmor",
+    "mt_lutxvMlkwS",
+    "mt_xT6jPzyj92",
+    "mt_zM5vu31jgl"
+   ],
+   "strands": {
+    "S2": 13
+   }
+  },
+  {
+   "id": "pack-150",
+   "spec": "docs/specs/150-bee-meadow.md",
+   "title": "150. The Bee Meadow: insects, hives and the flowers they need",
+   "batch": "history-science",
+   "texts": [
+    "docs/content/150-bee-meadow-text.md"
+   ],
+   "audits": [
+    "docs/source-audits/150-bee-meadow.md"
+   ],
+   "topics": [
+    "mt_07Geg7LITa",
+    "mt_SZJ1mN7Vfk",
+    "mt_ShAptVcQR3",
+    "mt_Wr6DDgr_kH",
+    "mt__EL7DHjf5R",
+    "mt_a9VnPBhoYs",
+    "mt_guaaD6Dn2M",
+    "mt_hsN-YvCNQY",
+    "mt_oNWXXAn3cn",
+    "mt_r6oKXpN0er",
+    "mt_yR1moI5kX1"
+   ],
+   "strands": {
+    "S3": 11
+   }
+  },
+  {
+   "id": "pack-151",
+   "spec": "docs/specs/151-meadow-comes-back.md",
+   "title": "151. The Meadow Comes Back: a flooded water-meadow recovers, one survey at a time",
+   "batch": "history-science",
+   "texts": [
+    "docs/content/151-meadow-comes-back-text.md"
+   ],
+   "audits": [
+    "docs/source-audits/151-meadow-comes-back.md"
+   ],
+   "topics": [
+    "mt_0ajzcoKAKw",
+    "mt_7e-lG7YOWa",
+    "mt_BOG5zRYtQz",
+    "mt_M7XhBBzYof",
+    "mt_Sa48W7KXB5",
+    "mt_URTJbS3hhs",
+    "mt_Wyd-l-6H7G",
+    "mt_YB0qF5KX9C",
+    "mt_cM8YS6NXqi",
+    "mt_oB-L8EVdIP",
+    "mt_uVaS12lN1i",
+    "mt_xSs0xAd6i1",
+    "mt_zexbopQjG0"
+   ],
+   "strands": {
+    "S3": 12,
+    "S2": 1
+   }
+  },
+  {
+   "id": "pack-152",
+   "spec": "docs/specs/152-up-through-the-canopy.md",
+   "title": "152. Up Through the Canopy: rainforests from the floor to the sky",
+   "batch": "history-science",
+   "texts": [
+    "docs/content/152-up-through-the-canopy-text.md"
+   ],
+   "audits": [
+    "docs/source-audits/152-up-through-the-canopy.md"
+   ],
+   "topics": [
+    "mt_-0cjwyYhce",
+    "mt_0u3QNroZ34",
+    "mt_1LFVPjdGg-",
+    "mt_2OSTHTWDpa",
+    "mt_2zJ1NrGgYm",
+    "mt_DCelLx_H1A",
+    "mt_FZ_ixwU1p1",
+    "mt_JcfP1hWKa_",
+    "mt_Wx5m6mwkpj",
+    "mt_ZM7u9m-gS4",
+    "mt_ZWTk6eP1qF",
+    "mt_hbDflQfW-U",
+    "mt_kON8bYEHYl",
+    "mt_m43jiOAOCt",
+    "mt_s08-QxASd2",
+    "mt_v6CBCMuvz1",
+    "mt_x5ZrQMAZ5v",
+    "mt_xVW5U41tbp"
+   ],
+   "strands": {
+    "S4": 17,
+    "S3": 1
+   }
+  },
+  {
+   "id": "pack-153",
+   "spec": "docs/specs/153-cold-shelf.md",
+   "title": "153. The Cold Shelf: the Arctic, the Antarctic and the people of the North",
+   "batch": "history-science",
+   "texts": [
+    "docs/content/153-cold-shelf-text.md"
+   ],
+   "audits": [
+    "docs/source-audits/153-cold-shelf.md"
+   ],
+   "topics": [
+    "mt_22XbXTRq50",
+    "mt_3duNkf6Qmr",
+    "mt_4uPnLieBPN",
+    "mt_5_kErPeeNu",
+    "mt_7OJjLOl0fz",
+    "mt_7nduoLvoB1",
+    "mt_Fqna9qHffr",
+    "mt_O9dH94NFae",
+    "mt_aO018DkCun",
+    "mt_f9syMry-0S",
+    "mt_islVn_P28Z",
+    "mt_itldWmVItr",
+    "mt_kDKo4lxRKi",
+    "mt_rqalOvjkj3",
+    "mt_scbDHJZZHK",
+    "mt_z9jn9HogfE"
+   ],
+   "strands": {
+    "S4": 16
+   }
+  },
+  {
+   "id": "pack-154",
+   "spec": "docs/specs/154-ramps-levers-hoist.md",
+   "title": "154. Ramps, Levers and the Mill Hoist: forces you can see and forces from afar",
+   "batch": "history-science",
+   "texts": [
+    "docs/content/154-ramps-levers-hoist-text.md"
+   ],
+   "audits": [
+    "docs/source-audits/154-ramps-levers-hoist.md"
+   ],
+   "topics": [
+    "mt_-p_xp4hMvh",
+    "mt_3WMADSy0mA",
+    "mt_9NvuqZKNiV",
+    "mt_AvrQauS_zX",
+    "mt_B3W5EfimJw",
+    "mt_GBY8enpzO0",
+    "mt_Q2k3fSwyzQ",
+    "mt_Y9k86G8BBT",
+    "mt_jgNB2752b9",
+    "mt_k7GOtslF-x",
+    "mt_lcf8lx-LkZ",
+    "mt_sUVeVXzRuq",
+    "mt_vuNjYx3qOy"
+   ],
+   "strands": {
+    "S6": 13
+   }
+  },
+  {
+   "id": "pack-155",
+   "spec": "docs/specs/155-question-bench.md",
+   "title": "155. The Question Bench: a thinking toolkit for asking, testing and changing your mind",
+   "batch": "history-science",
+   "texts": [
+    "docs/content/155-question-bench-text.md"
+   ],
+   "audits": [
+    "docs/source-audits/155-question-bench.md"
+   ],
+   "topics": [
+    "mt_1GVAmcwAiO",
+    "mt_7IFpDVNsmt",
+    "mt_7VrR1GzhrN",
+    "mt_ArVBEpMAPk",
+    "mt_Hw70LI5xza",
+    "mt_Psun-u_lPf",
+    "mt_QrVF5n7vci",
+    "mt_X0Tr8IYaEd",
+    "mt_XirhnAB6Ye",
+    "mt_YHsUhi4Prc",
+    "mt_auJqTemMpI",
+    "mt_eoPcc4nrBE",
+    "mt_obF-6VYRya",
+    "mt_qgb76wHN2X"
+   ],
+   "strands": {
+    "S1": 14
+   }
+  },
+  {
+   "id": "pack-156",
+   "spec": "docs/specs/156-houses-of-forever.md",
+   "title": "156. Houses of Forever: pyramids, beliefs and the people of ancient Egypt",
+   "batch": "history-science",
+   "texts": [
+    "docs/content/156-houses-of-forever-text.md"
+   ],
+   "audits": [
+    "docs/source-audits/156-houses-of-forever.md"
+   ],
+   "topics": [
+    "mt_-p_xp4hMvh",
+    "mt_5OxKnrGEMP",
+    "mt_8qQ2IosZZw",
+    "mt_B1ATUEVNPz",
+    "mt_E7avIa-tcE",
+    "mt_P0HBNfp46z",
+    "mt_PCX1jZZnf9",
+    "mt__qlBYNP62H",
+    "mt_bEvMBUv4eG",
+    "mt_bvxkT1nepy",
+    "mt_cJ8CeyRKKs",
+    "mt_g4YSiOCS8g",
+    "mt_kgTN6yk4oE",
+    "mt_lSFwVU7V9g",
+    "mt_mmudyxf7bT",
+    "mt_szw1Ln490b",
+    "mt_xAG0aMeAIN",
+    "mt_yNGrY9xJ8Y"
+   ],
+   "strands": {
+    "H2": 16,
+    "S2": 1,
+    "S6": 1
+   }
+  },
+  {
+   "id": "pack-157",
+   "spec": "docs/specs/157-myth-ash-empire.md",
+   "title": "157. Myth, Ash and Empire: stories, records and endings in Greece and Rome",
+   "batch": "history-science",
+   "texts": [
+    "docs/content/157-myth-ash-empire-text.md"
+   ],
+   "audits": [
+    "docs/source-audits/157-myth-ash-empire.md"
+   ],
+   "topics": [
+    "mt_CSGqz245rV",
+    "mt_FDKd7I79JZ",
+    "mt_H1pAi4F_Oh",
+    "mt_H4bLNkDrGJ",
+    "mt_Nj32xtOhno",
+    "mt_VP9yZJ1xeP",
+    "mt_W_CNRTBgYR",
+    "mt_cUMUYkDqZp",
+    "mt_lzCcQzPJZi",
+    "mt_mMMXD4v9Sh",
+    "mt_uzk7qs4KxE",
+    "mt_vFYFvgrPgD",
+    "mt_zh_RyesCgZ"
+   ],
+   "strands": {
+    "H2": 13
+   }
+  },
+  {
+   "id": "pack-158",
+   "spec": "docs/specs/158-castles-and-longships.md",
+   "title": "158. Castles and Longships: medieval Europe beyond the valley",
+   "batch": "history-science",
+   "texts": [
+    "docs/content/158-castles-and-longships-text.md"
+   ],
+   "audits": [
+    "docs/source-audits/158-castles-and-longships.md"
+   ],
+   "topics": [
+    "mt_26OJ9MetR9",
+    "mt_2GDBmKCJxs",
+    "mt_6XnezHOcM3",
+    "mt_8oAzr0WxRb",
+    "mt_CqzsM0BDFP",
+    "mt_IlyE-Sm8k5",
+    "mt_OiDHqtLoln",
+    "mt_PThM5P7Umd",
+    "mt_R1xLS1c2Pg",
+    "mt_X5fdB4haHf",
+    "mt_bjlY5TE1y-",
+    "mt_doVAdMqfJg",
+    "mt_oN7fI4d_kU"
+   ],
+   "strands": {
+    "H2": 11,
+    "H1": 2
+   }
+  },
+  {
+   "id": "pack-159",
+   "spec": "docs/specs/159-puppets-bones.md",
+   "title": "159. The Puppet's Bones: frame, strings and messages",
+   "batch": "history-science",
+   "texts": [
+    "docs/content/159-puppets-bones-text.md"
+   ],
+   "audits": [
+    "docs/source-audits/159-puppets-bones.md"
+   ],
+   "topics": [
+    "mt_6N-4TqCleR",
+    "mt_Qkl46lyris",
+    "mt_SdIWVjzopp",
+    "mt_fDoE-pL6Jv",
+    "mt_g4YSiOCS8g",
+    "mt_lm0usBAF53",
+    "mt_nwSWPTENmv",
+    "mt_pJ5zsocdNx",
+    "mt_yefw2CQT4x",
+    "mt_zPDDJLAl-J"
+   ],
+   "strands": {
+    "S2": 10
+   }
+  },
+  {
+   "id": "pack-160",
+   "spec": "docs/specs/160-small-worlds.md",
+   "title": "160. Small Worlds: microscopes and cells at the librarian's brass microscope",
+   "batch": "history-science",
+   "texts": [
+    "docs/content/160-small-worlds-text.md"
+   ],
+   "audits": [
+    "docs/source-audits/160-small-worlds.md"
+   ],
+   "topics": [
+    "mt_1VIE8FlZvL",
+    "mt_7hB8s5eOP1",
+    "mt_C7FNeIDGc6",
+    "mt_VfA4xo4kUv",
+    "mt_bABr-c2DfV",
+    "mt_fhqBH9scsU",
+    "mt_g9RcQOhU5d",
+    "mt_lMLeNLDRO8"
+   ],
+   "strands": {
+    "S2": 8
+   }
+  },
+  {
+   "id": "pack-161",
+   "spec": "docs/specs/161-like-and-unlike.md",
+   "title": "161. Like and Unlike: life cycles, inheritance, variation and adaptation",
+   "batch": "history-science",
+   "texts": [
+    "docs/content/161-like-and-unlike-text.md"
+   ],
+   "audits": [
+    "docs/source-audits/161-like-and-unlike.md"
+   ],
+   "topics": [
+    "mt_1J5fwxNDxL",
+    "mt_1wxwg782yX",
+    "mt_4IVWRAZoNC",
+    "mt_7EqhgErJyU",
+    "mt_A1Xfu5p5KT",
+    "mt_FuVEZ1Ac9s",
+    "mt_LRzjbo1Fn6",
+    "mt_Tls5qJ4p0L",
+    "mt_UR5LvBeyF1",
+    "mt_cEzX5r7kp0",
+    "mt_h4abSktujo",
+    "mt_k1HXbEwG8f",
+    "mt_lWqmKn5Jvr",
+    "mt_oR6dwRj2Ll"
+   ],
+   "strands": {
+    "S2": 11,
+    "S3": 3
+   }
+  },
+  {
+   "id": "pack-162",
+   "spec": "docs/specs/162-light-room.md",
+   "title": "162. The Light Room: how light gets to your eyes",
+   "batch": "history-science",
+   "texts": [
+    "docs/content/162-light-room-text.md"
+   ],
+   "audits": [
+    "docs/source-audits/162-light-room.md"
+   ],
+   "topics": [
+    "mt_-gkJdxJUQT",
+    "mt_3yuqKww2tU",
+    "mt_4i-FKXDDXh",
+    "mt_6w2g7aoPgz",
+    "mt_Oru08pKlxd",
+    "mt_PifbJOuXrG",
+    "mt_SFOSbVnrJ8",
+    "mt_YPSx5pbpVl",
+    "mt_gLy3ZgZWiN",
+    "mt_nwSWPTENmv",
+    "mt_qZro923zvz",
+    "mt_qzGADV-NGe"
+   ],
+   "strands": {
+    "S6": 10,
+    "S2": 2
+   }
+  },
+  {
+   "id": "pack-163",
+   "spec": "docs/specs/163-sparks-and-switches.md",
+   "title": "163. Sparks and Switches: rewiring the lanterns after the storm",
+   "batch": "history-science",
+   "texts": [
+    "docs/content/163-sparks-and-switches-text.md"
+   ],
+   "audits": [
+    "docs/source-audits/163-sparks-and-switches.md"
+   ],
+   "topics": [
+    "mt_-QY08-88rw",
+    "mt_2_YoprauaJ",
+    "mt_2bnXrfS4Iq",
+    "mt_2qkn8Lhc8e",
+    "mt_56aspHjU19",
+    "mt_DA7-JYRvtP",
+    "mt_H3ZDK0EYNV",
+    "mt_Hah24nbToi",
+    "mt_NNNbPccwB4",
+    "mt_NzCNuABT3E",
+    "mt_d-EKO-pKkP",
+    "mt_loEMaQ8kFA",
+    "mt_loYPGHJ8lm"
+   ],
+   "strands": {
+    "S6": 13
+   }
+  },
+  {
+   "id": "pack-164",
+   "spec": "docs/specs/164-rockets-and-rovers.md",
+   "title": "164. Rockets, Rovers and the Long Way Up: how people and robots explore space",
+   "batch": "history-science",
+   "texts": [
+    "docs/content/164-rockets-and-rovers-text.md"
+   ],
+   "audits": [
+    "docs/source-audits/164-rockets-and-rovers.md"
+   ],
+   "topics": [
+    "mt_-SZU6cVB_-",
+    "mt_7GwWplh-48",
+    "mt_EIbltgXRWR",
+    "mt_H9RAGGiHBL",
+    "mt_KiRn5lnRgj",
+    "mt_aulwq39aj8",
+    "mt_fbYbe3YSVj",
+    "mt_oiqsIP97V3",
+    "mt_tXxxCFl32J"
+   ],
+   "strands": {
+    "S8": 7,
+    "S6": 2
+   }
+  },
+  {
+   "id": "pack-165",
+   "spec": "docs/specs/165-lighthouse-and-library.md",
+   "title": "165. The Lighthouse and the Library: Alexandria, where Egypt, Greece and Rome meet",
+   "batch": "history-science",
+   "texts": [
+    "docs/content/165-lighthouse-and-library-text.md"
+   ],
+   "audits": [
+    "docs/source-audits/165-lighthouse-and-library.md"
+   ],
+   "topics": [
+    "mt_14F_x1Xwwp",
+    "mt_3S10OOGPqu",
+    "mt_5qNMVZi3dQ",
+    "mt_HZyUwycFvf",
+    "mt_JdAnBKIDnw",
+    "mt_Lu4H4mbsqO",
+    "mt_NnlnxCx1DO",
+    "mt_PCX1jZZnf9",
+    "mt_XMz_ohNjYO",
+    "mt_pTz6u49fQt",
+    "mt_qUGMyMYn9m",
+    "mt_qZro923zvz"
+   ],
+   "strands": {
+    "H2": 8,
+    "M5": 2,
+    "H1": 1,
+    "S6": 1
+   }
+  },
+  {
+   "id": "pack-166",
+   "spec": "docs/specs/166-valley-animal-book.md",
+   "title": "166. The Valley Animal Book: homes, nights, signals and keeping animals safe",
+   "batch": "history-science",
+   "texts": [
+    "docs/content/166-valley-animal-book-text.md"
+   ],
+   "audits": [
+    "docs/source-audits/166-valley-animal-book.md"
+   ],
+   "topics": [
+    "mt_5S4byWDX6n",
+    "mt_CBxOcjh69x",
+    "mt_EaWjCyn8W2",
+    "mt_V_wIdRZLsG",
+    "mt_muxjw0fxxN",
+    "mt_oLHXfLujmh",
+    "mt_pWwV_8OgXD",
+    "mt_v3Vz_Pgjjv",
+    "mt_wHN14Unk7h"
+   ],
+   "strands": {
+    "S3": 9
+   }
+  },
+  {
+   "id": "pack-167",
+   "spec": "docs/specs/167-mending-shed.md",
+   "title": "167. The Mending Shed: materials for every job",
+   "batch": "history-science",
+   "texts": [
+    "docs/content/167-mending-shed-text.md"
+   ],
+   "audits": [
+    "docs/source-audits/167-mending-shed.md"
+   ],
+   "topics": [
+    "mt_0e5rZxbAeR",
+    "mt_5r47Pvstyn",
+    "mt_GQpqoR5YOc",
+    "mt_MVovx37Xct",
+    "mt_SwaNNdm_Ks",
+    "mt_auVZZEuXjs",
+    "mt_e3-_toGuWf",
+    "mt_mTpV-0rtkO",
+    "mt_rTn43s8RNX",
+    "mt_wf-SJhZ1kC",
+    "mt_zHnOGwHIEz",
+    "mt_zsYW61cn_q"
+   ],
+   "strands": {
+    "S5": 12
+   }
+  },
+  {
+   "id": "pack-168",
+   "spec": "docs/specs/168-little-drawers.md",
+   "title": "168. The Cabinet of Little Drawers: tiny pieces of everything",
+   "batch": "history-science",
+   "texts": [
+    "docs/content/168-little-drawers-text.md"
+   ],
+   "audits": [
+    "docs/source-audits/168-little-drawers.md"
+   ],
+   "topics": [
+    "mt_1hgck6ucII",
+    "mt_AN2kJE6I0s",
+    "mt_CyV7crZ8hl",
+    "mt_MBTVB-E-S7",
+    "mt_Pl-nsjYGZ3",
+    "mt_Sc_SorJhXW",
+    "mt_UKmtuAsSLN",
+    "mt_UoqUPI_uNz",
+    "mt_YQkUdIHO8L",
+    "mt_Z_Wu_77ybI",
+    "mt_b6kZgqolEd",
+    "mt_ehC1wsdmUz",
+    "mt_htAYR-iCFF",
+    "mt_rbPioPELM1",
+    "mt_wfEfQuHOG-",
+    "mt_ylruY6VhOf"
+   ],
+   "strands": {
+    "S5": 16
+   }
+  },
+  {
+   "id": "pack-169",
+   "spec": "docs/specs/169-reading-the-sky-ahead.md",
+   "title": "169. Reading the Sky Ahead: forecasts, weather maps, the Sun's engine and building for weather",
+   "batch": "history-science",
+   "texts": [
+    "docs/content/169-reading-the-sky-ahead-text.md"
+   ],
+   "audits": [
+    "docs/source-audits/169-reading-the-sky-ahead.md"
+   ],
+   "topics": [
+    "mt_-UAxilUtUt",
+    "mt_-YYnLLIZh5",
+    "mt_3pgTpuetKi",
+    "mt_4pLvMN8uzL",
+    "mt_6EfevRyeFW",
+    "mt_AghN5YcCHX",
+    "mt_BO_AHGLCk0",
+    "mt_Dj2xr8CoI0",
+    "mt_IhWzO4sQPg",
+    "mt_JmMtZCifJB",
+    "mt_URezjbU-6f",
+    "mt_fhqVdj4BYr",
+    "mt_iiUdDUEEGY",
+    "mt_sA0RvWXSYY"
+   ],
+   "strands": {
+    "S7": 14
+   }
+  },
+  {
+   "id": "pack-170",
+   "spec": "docs/specs/170-restless-ground.md",
+   "title": "170. The Restless Ground: how people measure, watch and build",
+   "batch": "history-science",
+   "texts": [
+    "docs/content/170-restless-ground-text.md"
+   ],
+   "audits": [
+    "docs/source-audits/170-restless-ground.md"
+   ],
+   "topics": [
+    "mt_-JnOhdei6F",
+    "mt_BLQ2_OXPod",
+    "mt_JmMtZCifJB",
+    "mt_NVr4AhsvIq",
+    "mt_QtIAWOcoQT",
+    "mt_S9SKah-yi_",
+    "mt_W4j7T_PnGH",
+    "mt_Wu-ftkzoiE",
+    "mt_XrvPx5kUfO",
+    "mt_ZJu8s-Q1xa",
+    "mt_ZRoQVXf_aD",
+    "mt__kFxuAgs6d",
+    "mt_cpDpjJaE5u",
+    "mt_dSeFrAWE4v",
+    "mt_e29VrLfmYt",
+    "mt_edaoZRkK6M",
+    "mt_jwElFY7Syd",
+    "mt_mdZ3nBWChW",
+    "mt_rML9unnd9x",
+    "mt_yDZbQODIwp"
+   ],
+   "strands": {
+    "S7": 19,
+    "S8": 1
+   }
+  },
+  {
+   "id": "pack-171",
+   "spec": "docs/specs/171-down-to-the-deep.md",
+   "title": "171. Down to the Deep: the open ocean, the sea floor and how we know",
+   "batch": "history-science",
+   "texts": [
+    "docs/content/171-down-to-the-deep-text.md"
+   ],
+   "audits": [
+    "docs/source-audits/171-down-to-the-deep.md"
+   ],
+   "topics": [
+    "mt_1m5ItPiwUK",
+    "mt_9EoS35vaYB",
+    "mt_AxGPeVRm__",
+    "mt_J6uccv2Bo4",
+    "mt_OnV_DTp5i8",
+    "mt_dRCnJEIwk4",
+    "mt_m31_gPS8F1",
+    "mt_oAg79ju344",
+    "mt_sQpIV0-qY7",
+    "mt_w4OYcWJs6H",
+    "mt_ytUG3yjCYt",
+    "mt_yxL1v4LuqR"
+   ],
+   "strands": {
+    "S4": 12
+   }
+  },
+  {
+   "id": "pack-172",
+   "spec": "docs/specs/172-beyond-the-planets.md",
+   "title": "172. Beyond the Planets: stars, the solar system's scale and galaxies",
+   "batch": "history-science",
+   "texts": [
+    "docs/content/172-beyond-the-planets-text.md"
+   ],
+   "audits": [
+    "docs/source-audits/172-beyond-the-planets.md"
+   ],
+   "topics": [
+    "mt_33RrpbceZE",
+    "mt_5l7iGkf1Tp",
+    "mt_EHuU1ZeUFA",
+    "mt_ZhKuYCbXz1",
+    "mt_aulwq39aj8",
+    "mt_fk33IEGP-T",
+    "mt_lHasFmgvnT",
+    "mt_oLjz18CxDg",
+    "mt_sUVeVXzRuq",
+    "mt_v9uYnIY5-B"
+   ],
+   "strands": {
+    "S8": 9,
+    "S6": 1
+   }
+  },
+  {
+   "id": "pack-173",
+   "spec": "docs/specs/173-stones-that-remember.md",
+   "title": "173. Stones that Remember: fossils, fieldwork and the long story of life",
+   "batch": "history-science",
+   "texts": [
+    "docs/content/173-stones-that-remember-text.md"
+   ],
+   "audits": [
+    "docs/source-audits/173-stones-that-remember.md"
+   ],
+   "topics": [
+    "mt_1VSFoM44JU",
+    "mt_1dXhJp6qLJ",
+    "mt_6Z42wJaKYG",
+    "mt_BnabTHkNIp",
+    "mt_GheLsWvrJ4",
+    "mt_IP0PTVfTXp",
+    "mt_JBWMqZVO7S",
+    "mt_QHKqckBdAk",
+    "mt_T8JGTJ-oNI",
+    "mt_ZJu8s-Q1xa",
+    "mt_bqL8DD1SbV",
+    "mt_dpM1l5IOk6",
+    "mt_gTDqxYkLs9",
+    "mt_iycQEai3dK",
+    "mt_lWqmKn5Jvr",
+    "mt_mqQ-DtH5m-",
+    "mt_mwirOvigWD",
+    "mt_oH1XC8aQYn",
+    "mt_u0TeRwRII_"
+   ],
+   "strands": {
+    "S8": 16,
+    "S7": 2,
+    "S2": 1
+   }
+  },
+  {
+   "id": "pack-174",
+   "spec": "docs/specs/174-breath-and-heartbeat.md",
+   "title": "174. Breath and Heartbeat: how a body moves air and blood",
+   "batch": "history-science",
+   "texts": [
+    "docs/content/174-breath-and-heartbeat-text.md"
+   ],
+   "audits": [
+    "docs/source-audits/174-breath-and-heartbeat.md"
+   ],
+   "topics": [
+    "mt_BX4D8cCFtQ",
+    "mt_IzlVK0Eony",
+    "mt_K8DJzqbksM",
+    "mt_Ruk2-lyGPZ",
+    "mt_TR2oTy9c2M",
+    "mt_V9SQS9gLFw",
+    "mt_YSyjTZfjvv",
+    "mt_bABr-c2DfV",
+    "mt_i80I-1MLP2",
+    "mt_mquPi2IP-J",
+    "mt_zaXr5wcJD2"
+   ],
+   "strands": {
+    "S2": 11
+   }
+  },
+  {
+   "id": "pack-175",
+   "spec": "docs/specs/175-sorting-life.md",
+   "title": "175. Sorting Life: names, groups, keys and the long change",
+   "batch": "history-science",
+   "texts": [
+    "docs/content/175-sorting-life-text.md"
+   ],
+   "audits": [
+    "docs/source-audits/175-sorting-life.md"
+   ],
+   "topics": [
+    "mt_6aJUzBYGNs",
+    "mt_7IFpDVNsmt",
+    "mt_AylKwhbDWM",
+    "mt_B8lX8OCzGu",
+    "mt_IY3KwGLZgk",
+    "mt_JSUGQ5Repv",
+    "mt_VfA4xo4kUv",
+    "mt_Wyd-l-6H7G",
+    "mt_brgde1Vx0P",
+    "mt_ohUnzoI_nx",
+    "mt_rDjtmDogJr",
+    "mt_zVLOm6U7bh"
+   ],
+   "strands": {
+    "S3": 8,
+    "S1": 2,
+    "S2": 2
+   }
+  },
+  {
+   "id": "pack-176",
+   "spec": "docs/specs/176-design-table.md",
+   "title": "176. The Design Table: criteria, trade-offs, tests and reports",
+   "batch": "history-science",
+   "texts": [
+    "docs/content/176-design-table-text.md"
+   ],
+   "audits": [
+    "docs/source-audits/176-design-table.md"
+   ],
+   "topics": [
+    "mt_3jmBpEepYX",
+    "mt_5PgQB0QkWi",
+    "mt_7VrR1GzhrN",
+    "mt_Ae56umVlTT",
+    "mt_ArVBEpMAPk",
+    "mt_AstzvYDU2m",
+    "mt_HveO1bOXpJ",
+    "mt_ThTbUuNb3p",
+    "mt_XirhnAB6Ye",
+    "mt_Z5-fSCOBep",
+    "mt_ZFwPZaDJ0_",
+    "mt_hi8cVycbwn",
+    "mt_nNYo5A-7Bl",
+    "mt_nyPMkeHlVJ",
+    "mt_rDjtmDogJr"
+   ],
+   "strands": {
+    "S1": 15
+   }
+  },
+  {
+   "id": "pack-177",
+   "spec": "docs/specs/177-moons-comets-other-suns.md",
+   "title": "177. Moons, Comets and Other Suns' Planets: the Orrery Room",
+   "batch": "history-science",
+   "texts": [
+    "docs/content/177-moons-comets-other-suns-text.md"
+   ],
+   "audits": [
+    "docs/source-audits/177-moons-comets-other-suns.md"
+   ],
+   "topics": [
+    "mt_15FduGRf5c",
+    "mt_1nl396BaVa",
+    "mt_AVk2EmSULC",
+    "mt_ByXgbTld6R",
+    "mt_UjuriPLVgT",
+    "mt_W8Eq3CqWJf",
+    "mt_Y2WcY2lOTK",
+    "mt_ae-cHHFR76",
+    "mt_aulwq39aj8",
+    "mt_rbY77m8_s1",
+    "mt_uoTBeyMhGm"
+   ],
+   "strands": {
+    "S8": 11
+   }
+  },
+  {
+   "id": "pack-178",
+   "spec": "docs/specs/178-how-fast-which-way.md",
+   "title": "178. How Fast, Which Way: speed, motion graphs and combined forces",
+   "batch": "history-science",
+   "texts": [
+    "docs/content/178-how-fast-which-way-text.md"
+   ],
+   "audits": [
+    "docs/source-audits/178-how-fast-which-way.md"
+   ],
+   "topics": [
+    "mt_-OndzpVsrv",
+    "mt_3WMADSy0mA",
+    "mt_AiWlJfvC3O",
+    "mt_AlLYwCm92a",
+    "mt_B3W5EfimJw",
+    "mt_F3ATPTCYm6",
+    "mt_OUv-QXmW7_",
+    "mt_RlILL2sccX",
+    "mt_k7GOtslF-x",
+    "mt_lcf8lx-LkZ",
+    "mt_q-1a86ydgU"
+   ],
+   "strands": {
+    "S6": 11
+   }
+  },
+  {
+   "id": "pack-179",
+   "spec": "docs/specs/179-where-the-warmth-goes.md",
+   "title": "179. Where the Warmth Goes: sun, shade and heat on the move",
+   "batch": "history-science",
+   "texts": [
+    "docs/content/179-where-the-warmth-goes-text.md"
+   ],
+   "audits": [
+    "docs/source-audits/179-where-the-warmth-goes.md"
+   ],
+   "topics": [
+    "mt_1MLi55bPnt",
+    "mt_2Um22lTBZV",
+    "mt_2agkUcdah9",
+    "mt_68pIoiiG4g",
+    "mt_Jvg_r4yWaY",
+    "mt_LKagN9GJPX",
+    "mt_NzNLYDb9CZ",
+    "mt_ckpA3oZQ44",
+    "mt_go5i87u2b9",
+    "mt_iGSfQg3g5c",
+    "mt_vFT_GbkP9m",
+    "mt_ySnOkVIu22"
+   ],
+   "strands": {
+    "S6": 10,
+    "S7": 2
+   }
+  },
+  {
+   "id": "pack-180",
+   "spec": "docs/specs/180-rules-rulers-rebels.md",
+   "title": "180. Rules, Rulers and Rebels: who makes the rules, who keeps them, and who tells the story",
+   "batch": "history-science",
+   "texts": [
+    "docs/content/180-rules-rulers-rebels-text.md"
+   ],
+   "audits": [
+    "docs/source-audits/180-rules-rulers-rebels.md"
+   ],
+   "topics": [
+    "mt_19qy2uuaKp",
+    "mt_3tQXH9GwIa",
+    "mt_6nqVnVdexe",
+    "mt_8ShghTx0jd",
+    "mt_8ad4U6msea",
+    "mt_MlD0gwLSw9",
+    "mt__o3TCmfomv",
+    "mt_bjlY5TE1y-",
+    "mt_e1Yr6rhRNW",
+    "mt_mMMXD4v9Sh",
+    "mt_vFYFvgrPgD"
+   ],
+   "strands": {
+    "H2": 11
+   }
+  },
+  {
+   "id": "pack-181",
+   "spec": "docs/specs/181-turning-tower.md",
+   "title": "181. The Turning Tower: angles as turns, lines and the protractor",
+   "batch": "mathematics",
+   "texts": [
+    "docs/content/181-turning-tower-text.md"
+   ],
+   "audits": [
+    "docs/source-audits/181-turning-tower.md"
+   ],
+   "topics": [
+    "mt_1VmTUxBrNd",
+    "mt_4MFUAsbx_6",
+    "mt_89riIKwGYp",
+    "mt_8OAGVdeTJ_",
+    "mt_GzcJEVkNRn",
+    "mt_Jf8xcX4UTq",
+    "mt_KFKUR_gBg_",
+    "mt_MFfYcnv6Tv",
+    "mt_QDTO3GAgcq",
+    "mt_QysgF57dxh",
+    "mt_TdV9YGJEoY",
+    "mt_WtIFJSCQIT",
+    "mt_Xt1cRqaBOW",
+    "mt_YUJ5pwalqL",
+    "mt_ZrsqGVG-Wt",
+    "mt_e4V6hvcuEJ",
+    "mt_h0CVtqI2xo",
+    "mt_hdrMoiTgqu",
+    "mt_oqziWKry-L",
+    "mt_qUGMyMYn9m",
+    "mt_tedML_iu4Y",
+    "mt_u23IGDxOpk"
+   ],
+   "strands": {
+    "M5": 22
+   }
+  },
+  {
+   "id": "pack-182",
+   "spec": "docs/specs/182-angle-rules.md",
+   "title": "182. The Truss Yard: angle facts, triangles and parallel beams",
+   "batch": "mathematics",
+   "texts": [
+    "docs/content/182-angle-rules-text.md"
+   ],
+   "audits": [
+    "docs/source-audits/182-angle-rules.md"
+   ],
+   "topics": [
+    "mt_167X6Ax8P7",
+    "mt_89riIKwGYp",
+    "mt_H_pNJ3ZI_S",
+    "mt_J03RFlVdas",
+    "mt_Jf8xcX4UTq",
+    "mt_KFKUR_gBg_",
+    "mt_KJeEeTutJI",
+    "mt_QDTO3GAgcq",
+    "mt_WtIFJSCQIT",
+    "mt_Xt1cRqaBOW",
+    "mt_bfhng6mOuy",
+    "mt_cdMlC7EpTJ",
+    "mt_e4V6hvcuEJ",
+    "mt_liIW336odh",
+    "mt_oqziWKry-L",
+    "mt_qUGMyMYn9m",
+    "mt_sBcRdUfAzV",
+    "mt_tAJH5BrpOx",
+    "mt_tedML_iu4Y",
+    "mt_yGv8doDAmp",
+    "mt_zuOGOGFAKb"
+   ],
+   "strands": {
+    "M5": 21
+   }
+  },
+  {
+   "id": "pack-183",
+   "spec": "docs/specs/183-stamp-drawer.md",
+   "title": "183. The Stamp Drawer: sorting shapes by what they have",
+   "batch": "mathematics",
+   "texts": [
+    "docs/content/183-stamp-drawer-text.md"
+   ],
+   "audits": [
+    "docs/source-audits/183-stamp-drawer.md"
+   ],
+   "topics": [
+    "mt_2VR963szuk",
+    "mt_4MFUAsbx_6",
+    "mt_8H2kO4k2B9",
+    "mt_DNYQLahbfa",
+    "mt_Mnodea7mG_",
+    "mt_QysgF57dxh",
+    "mt_WtIFJSCQIT",
+    "mt_Xt1cRqaBOW",
+    "mt_hdrMoiTgqu",
+    "mt_liIW336odh",
+    "mt_r8c43QB6wx",
+    "mt_sBcRdUfAzV",
+    "mt_vJUa62bxeR",
+    "mt_xq3YHZ2zeR",
+    "mt_yGv8doDAmp",
+    "mt_zuOGOGFAKb"
+   ],
+   "strands": {
+    "M5": 16
+   }
+  },
+  {
+   "id": "pack-184",
+   "spec": "docs/specs/184-grain-loft.md",
+   "title": "184. The Grain Loft: solids, their faces and how much they hold",
+   "batch": "mathematics",
+   "texts": [
+    "docs/content/184-grain-loft-text.md"
+   ],
+   "audits": [
+    "docs/source-audits/184-grain-loft.md"
+   ],
+   "topics": [
+    "mt_5TBUFnCy5-",
+    "mt_IuHa5UI5od",
+    "mt_KJeEeTutJI",
+    "mt_Mnodea7mG_",
+    "mt_NSC3LT_-ch",
+    "mt_QNxFnxikCN",
+    "mt_Qcp2d_kuta",
+    "mt_REwgr0d_ss",
+    "mt_UooUHC_V7U",
+    "mt_d7XktBQPxm",
+    "mt_fEuoBYw6bU",
+    "mt_mnEVZNkX3p",
+    "mt_nRksLqt-iR",
+    "mt_nTL-owFJTF",
+    "mt_sBcRdUfAzV",
+    "mt_vJUa62bxeR",
+    "mt_vnJEztczji",
+    "mt_wUSbRt3-qw",
+    "mt_yGv8doDAmp"
+   ],
+   "strands": {
+    "M5": 19
+   }
+  },
+  {
+   "id": "pack-185",
+   "spec": "docs/specs/185-fences-and-plots.md",
+   "title": "185. Fences and Plots: covering, going around, and sharing land fairly",
+   "batch": "mathematics",
+   "texts": [
+    "docs/content/185-fences-and-plots-text.md"
+   ],
+   "audits": [
+    "docs/source-audits/185-fences-and-plots.md"
+   ],
+   "topics": [
+    "mt_6oxQPNLHNv",
+    "mt_6xNmQLzuqm",
+    "mt_AQo4u7O4sM",
+    "mt_GzcJEVkNRn",
+    "mt_Jvvh5P06NV",
+    "mt_MJZA90uc6H",
+    "mt_WtcFrxGOgw",
+    "mt_eMtV6tBSJm",
+    "mt_eiB3-6pu6a",
+    "mt_n0AlyLQwC9",
+    "mt_wE7-Gs9ENL",
+    "mt_y1n0Zwhoca"
+   ],
+   "strands": {
+    "M5": 12
+   }
+  },
+  {
+   "id": "pack-186",
+   "spec": "docs/specs/186-wheel-and-stones.md",
+   "title": "186. The Wheel and the Stones: leaning shapes, fraction sides, pi and prisms",
+   "batch": "mathematics",
+   "texts": [
+    "docs/content/186-wheel-and-stones-text.md"
+   ],
+   "audits": [
+    "docs/source-audits/186-wheel-and-stones.md"
+   ],
+   "topics": [
+    "mt_AabJisinfi",
+    "mt_ML5t7n2-U8",
+    "mt_eiB3-6pu6a",
+    "mt_gx6KQK5-Kx",
+    "mt_nTL-owFJTF",
+    "mt_svFa6_mjO_",
+    "mt_tAJH5BrpOx",
+    "mt_xq3YHZ2zeR"
+   ],
+   "strands": {
+    "M5": 6,
+    "M3": 2
+   }
+  },
+  {
+   "id": "pack-187",
+   "spec": "docs/specs/187-grid-and-compass.md",
+   "title": "187. Grid and Compass: position, turns, coordinates and moving shapes",
+   "batch": "mathematics",
+   "texts": [
+    "docs/content/187-grid-and-compass-text.md"
+   ],
+   "audits": [
+    "docs/source-audits/187-grid-and-compass.md"
+   ],
+   "topics": [
+    "mt_K0Y15w48SY",
+    "mt_R4AY0LKxfl",
+    "mt_RVK655t391",
+    "mt_SH7QgFl8-v",
+    "mt_TdV9YGJEoY",
+    "mt_Uq5vYqboCR",
+    "mt_Y9XKzLrUAZ",
+    "mt_efOeaGFyGM",
+    "mt_hR2Y7NhMSY",
+    "mt_hVpGOEz2kG",
+    "mt_i5_HnoFOYw",
+    "mt_jBQS-CicNn",
+    "mt_lxaM6iVpdr",
+    "mt_qeZYF6HZ4o",
+    "mt_snlqRCiA1R",
+    "mt_uDJY0X0hgo",
+    "mt_y-BuQAfw4B"
+   ],
+   "strands": {
+    "M5": 14,
+    "M1": 2,
+    "M4": 1
+   }
+  },
+  {
+   "id": "pack-188",
+   "spec": "docs/specs/188-long-count.md",
+   "title": "188. The Long Count: big numbers in the town ledger",
+   "batch": "mathematics",
+   "texts": [
+    "docs/content/188-long-count-text.md"
+   ],
+   "audits": [
+    "docs/source-audits/188-long-count.md"
+   ],
+   "topics": [
+    "mt_5NwqN6pf_A",
+    "mt_933BohS9BH",
+    "mt_9L3NQqgqRd",
+    "mt_9XVFje6Tyr",
+    "mt_AQcVRBddko",
+    "mt_Ac7oMWhyPw",
+    "mt_EDgw64OmfA",
+    "mt_Gag_h98jWP",
+    "mt_HLUqHJ9Y7n",
+    "mt_JwP9QFv6gQ",
+    "mt_LlMl2PbaZe",
+    "mt_MHaiUd2FLA",
+    "mt_NLSfvB9vUl",
+    "mt_QqG6IdmTSE",
+    "mt_U9sme87C32",
+    "mt_VVn1IXjkzn",
+    "mt_XNmGwNggdU",
+    "mt__casygEB85",
+    "mt__sMrmOv3bx",
+    "mt_aPBzD28_mT",
+    "mt_b4lbTOJYwI",
+    "mt_bO-njVOige",
+    "mt_hCVPYlF-7Y",
+    "mt_izien3ZX51",
+    "mt_jY7uf0Cb7o",
+    "mt_kdWoAel3Zl",
+    "mt_lC_Q5mSL_I",
+    "mt_tAtMET4EIU"
+   ],
+   "strands": {
+    "M1": 25,
+    "M3": 2,
+    "M2": 1
+   }
+  },
+  {
+   "id": "pack-189",
+   "spec": "docs/specs/189-below-zero.md",
+   "title": "189. Below Zero: negative numbers at the flood post",
+   "batch": "mathematics",
+   "texts": [
+    "docs/content/189-below-zero-text.md"
+   ],
+   "audits": [
+    "docs/source-audits/189-below-zero.md"
+   ],
+   "topics": [
+    "mt_1KkvzwYxbR",
+    "mt_4emC463IyW",
+    "mt_9QzSnn8m80",
+    "mt_IL86kadLSS",
+    "mt_RVK655t391",
+    "mt_RWUY7_IXvw",
+    "mt_UNzojLkNdm",
+    "mt_rxInpOQ74w",
+    "mt_vXRzMbiPff"
+   ],
+   "strands": {
+    "M1": 5,
+    "M5": 3,
+    "M2": 1
+   }
+  },
+  {
+   "id": "pack-190",
+   "spec": "docs/specs/190-planting-rows.md",
+   "title": "190. Planting Rows: factors, multiples and primes in the orchard",
+   "batch": "mathematics",
+   "texts": [
+    "docs/content/190-planting-rows-text.md"
+   ],
+   "audits": [
+    "docs/source-audits/190-planting-rows.md"
+   ],
+   "topics": [
+    "mt_0Wg5F97osg",
+    "mt_0u4KLbvBa1",
+    "mt_2jbUekyTu4",
+    "mt_7rJM8eWUfw",
+    "mt_B1zj1RwQ3a",
+    "mt_C9ZfT-4cgn",
+    "mt_FHIAv6dfhU",
+    "mt_IzQvs7k_sE",
+    "mt_K5jM7vlVhA",
+    "mt_Lb2ZnMdkYR",
+    "mt_LpSuPgL31x",
+    "mt_PZ909yPrEC",
+    "mt_UTnDKQkVX5",
+    "mt_WX30dzi4dt",
+    "mt_X5cypSGoGU",
+    "mt_aivrWs6jrS",
+    "mt_gxCIASSezX",
+    "mt_hCVPYlF-7Y",
+    "mt_hniI4E-OCE",
+    "mt_nZkL5-XjRX",
+    "mt_nvdpxAJTBG",
+    "mt_w6MxaaoMXZ",
+    "mt_xhoOWnhtHq",
+    "mt_y1XCVsIelg"
+   ],
+   "strands": {
+    "M2": 17,
+    "M1": 5,
+    "M7": 2
+   }
+  },
+  {
+   "id": "pack-191",
+   "spec": "docs/specs/191-long-orders.md",
+   "title": "191. Long Orders: multiplying and dividing for the river exchange",
+   "batch": "mathematics",
+   "texts": [
+    "docs/content/191-long-orders-text.md"
+   ],
+   "audits": [
+    "docs/source-audits/191-long-orders.md"
+   ],
+   "topics": [
+    "mt_6-j1NO2ZUH",
+    "mt_8A3pZNOp7Z",
+    "mt_C9ZfT-4cgn",
+    "mt_FvEq4heNBx",
+    "mt_G3sVFQNCme",
+    "mt_K5jM7vlVhA",
+    "mt_Lb2ZnMdkYR",
+    "mt_LlMl2PbaZe",
+    "mt_MCu_SNg_OW",
+    "mt_QU5R7Aajy9",
+    "mt_QqG6IdmTSE",
+    "mt_SoDP1fSQEB",
+    "mt_U4cIBXVug4",
+    "mt_WX30dzi4dt",
+    "mt_WsM4EmdOLe",
+    "mt_XLP1IM3Qbb",
+    "mt_Zdv-b-iW5K",
+    "mt__casygEB85",
+    "mt_gtTl3R5buH",
+    "mt_ilPrU0cbtT",
+    "mt_isojCL9yy-",
+    "mt_kDMKJ5Ztt6",
+    "mt_lNGpnILM5C",
+    "mt_lU-2aTRB9f",
+    "mt_pjfmCMMPjO",
+    "mt_q9EaJc2FP8",
+    "mt_wPgpMJ0-PA"
+   ],
+   "strands": {
+    "M2": 22,
+    "M1": 4,
+    "M3": 1
+   }
+  },
+  {
+   "id": "pack-192",
+   "spec": "docs/specs/192-order-of-the-day.md",
+   "title": "192. The Order of the Day: number sentences, brackets and the agreed order",
+   "batch": "mathematics",
+   "texts": [
+    "docs/content/192-order-of-the-day-text.md"
+   ],
+   "audits": [
+    "docs/source-audits/192-order-of-the-day.md"
+   ],
+   "topics": [
+    "mt_4WaKWECpcv",
+    "mt_8jFSnXxqQD",
+    "mt_RXnyhCRYXA",
+    "mt_VUQNveSYjQ",
+    "mt_WsM4EmdOLe",
+    "mt_X5cypSGoGU",
+    "mt_hImiKNiaNh",
+    "mt_i9rJbuFO3p",
+    "mt_jHgRQ4hR0g",
+    "mt_p-nbe0w_lf"
+   ],
+   "strands": {
+    "M2": 8,
+    "M4": 1,
+    "M7": 1
+   }
+  },
+  {
+   "id": "pack-193",
+   "spec": "docs/specs/193-letters-for-numbers.md",
+   "title": "193. Letters for Numbers: formulas, like terms, brackets and pairs",
+   "batch": "mathematics",
+   "texts": [
+    "docs/content/193-letters-for-numbers-text.md"
+   ],
+   "audits": [
+    "docs/source-audits/193-letters-for-numbers.md"
+   ],
+   "topics": [
+    "mt_3qrCtdoVAU",
+    "mt_FX4a2Q8XXN",
+    "mt_Jvg8X0N5u0",
+    "mt_KwdjWEmMNo",
+    "mt_QhFEDyIwSO",
+    "mt_VUQNveSYjQ",
+    "mt_YFS7JFk64p",
+    "mt_Yw27nweoTj",
+    "mt_g_fkAqmz72",
+    "mt_i9rJbuFO3p",
+    "mt_jHgRQ4hR0g",
+    "mt_nNNVrLqPW3",
+    "mt_uESbzWCZIq",
+    "mt_vHzVa3SURC"
+   ],
+   "strands": {
+    "M4": 12,
+    "M2": 2
+   }
+  },
+  {
+   "id": "pack-194",
+   "spec": "docs/specs/194-ribbon-patterns.md",
+   "title": "194. Ribbon Patterns: repeats, growing patterns, sequences and every way to choose",
+   "batch": "mathematics",
+   "texts": [
+    "docs/content/194-ribbon-patterns-text.md"
+   ],
+   "audits": [
+    "docs/source-audits/194-ribbon-patterns.md"
+   ],
+   "topics": [
+    "mt_2jbUekyTu4",
+    "mt_A-FyLLLLzy",
+    "mt_DW2D1c0fKx",
+    "mt_FAXjFkgG6X",
+    "mt_HRKzwEQJgO",
+    "mt_RFeVlw0QvX",
+    "mt_WXW0hjNhph",
+    "mt_fZTn0W_iZR",
+    "mt_fxPtngwUfz",
+    "mt_gu0NPDvlhY",
+    "mt_hBZwbst0ow",
+    "mt_i5_HnoFOYw",
+    "mt_iyovKgZC1q",
+    "mt_uG2mjHFOlO",
+    "mt_yXO7lQ9Yn7"
+   ],
+   "strands": {
+    "M7": 7,
+    "M4": 5,
+    "M5": 2,
+    "M2": 1
+   }
+  },
+  {
+   "id": "pack-195",
+   "spec": "docs/specs/195-lines-and-graphs.md",
+   "title": "195. Lines and Graphs: straight lines, crossings, two brackets and the U",
+   "batch": "mathematics",
+   "texts": [
+    "docs/content/195-lines-and-graphs-text.md"
+   ],
+   "audits": [
+    "docs/source-audits/195-lines-and-graphs.md"
+   ],
+   "topics": [
+    "mt_-3udyo6VyB",
+    "mt_3qrCtdoVAU",
+    "mt_FX4a2Q8XXN",
+    "mt_GZuoYaDdWd",
+    "mt_KhS7K1Mgrw",
+    "mt_QhFEDyIwSO",
+    "mt_WBdHkc2HTf",
+    "mt_YFS7JFk64p",
+    "mt_Yw27nweoTj",
+    "mt_hVpGOEz2kG",
+    "mt_mqgu72aCMz",
+    "mt_nNNVrLqPW3",
+    "mt_vHzVa3SURC",
+    "mt_z5iwdZyeDr"
+   ],
+   "strands": {
+    "M4": 14
+   }
+  },
+  {
+   "id": "pack-196",
+   "spec": "docs/specs/196-fair-shares.md",
+   "title": "196. Fair Shares: fractions as numbers at the pie counter",
+   "batch": "mathematics",
+   "texts": [
+    "docs/content/196-fair-shares-text.md"
+   ],
+   "audits": [
+    "docs/source-audits/196-fair-shares.md"
+   ],
+   "topics": [
+    "mt_09sySPqM9Z",
+    "mt_14T5yPXUq_",
+    "mt_2ESZh70NyS",
+    "mt_3VmBdlAeOZ",
+    "mt_42QD6nYjiZ",
+    "mt_4Km38F4L-6",
+    "mt_6-j1NO2ZUH",
+    "mt_9KmVWCuh5_",
+    "mt_9QzSnn8m80",
+    "mt_AYzE1EAvI0",
+    "mt_CUmjcE7W6c",
+    "mt_EBYGhd8X3x",
+    "mt_ESgc4YBw-a",
+    "mt_FnUJMXPUZX",
+    "mt_Gag_h98jWP",
+    "mt_HJA2Oz-Zh1",
+    "mt_HY8Yycu_rz",
+    "mt_HnKbuCliNS",
+    "mt_IHipFGTFEY",
+    "mt_IfEgu0X449",
+    "mt_PL9VkDwXfh",
+    "mt_PsylzZ9lHW",
+    "mt_RVK655t391",
+    "mt_SXbZ3bC9z7",
+    "mt_SsLWS_APM7",
+    "mt_TMoHjMhRS2",
+    "mt_TgHxujL81r",
+    "mt_Xp-rj46S2w",
+    "mt_ZOJ6EbdPOb",
+    "mt_a1FdAsRKOF",
+    "mt_a3dov8CZkq",
+    "mt_b7T-CjOYUR",
+    "mt_dXq9VWm31W",
+    "mt_ePXg_XyCKU",
+    "mt_ebPelt-qAl",
+    "mt_ghK1mnEstc",
+    "mt_h0gJcSuwdL",
+    "mt_idbKDrf9qZ",
+    "mt_k2WE0-22-4",
+    "mt_mayItsxMUu",
+    "mt_ndGqFPWyen",
+    "mt_uDJY0X0hgo"
+   ],
+   "strands": {
+    "M3": 22,
+    "M7": 9,
+    "M1": 5,
+    "M5": 3,
+    "M2": 2,
+    "M6": 1
+   }
+  },
+  {
+   "id": "pack-197",
+   "spec": "docs/specs/197-joining-fractions.md",
+   "title": "197. Joining Fractions: new names, wholes and pieces, and adding with a common cut",
+   "batch": "mathematics",
+   "texts": [
+    "docs/content/197-joining-fractions-text.md"
+   ],
+   "audits": [
+    "docs/source-audits/197-joining-fractions.md"
+   ],
+   "topics": [
+    "mt_-V7EnqU7gG",
+    "mt_09sySPqM9Z",
+    "mt_14T5yPXUq_",
+    "mt_70qDTI14td",
+    "mt_AYzE1EAvI0",
+    "mt_CBHwluE6Lp",
+    "mt_Ep7TDFuYUa",
+    "mt_FHIAv6dfhU",
+    "mt_FP-mjXaq3B",
+    "mt_Kr3IyA6m-O",
+    "mt_VgOePicFYK",
+    "mt_ZLqYE7la4Z",
+    "mt_a1FdAsRKOF",
+    "mt_b7T-CjOYUR",
+    "mt_e7filQgayF",
+    "mt_ebPelt-qAl",
+    "mt_gNUE4B3vuk",
+    "mt_o_p-3tCxiM",
+    "mt_vKcxX6iNOA"
+   ],
+   "strands": {
+    "M3": 18,
+    "M2": 1
+   }
+  },
+  {
+   "id": "pack-198",
+   "spec": "docs/specs/198-parts-of-parts.md",
+   "title": "198. Parts of Parts: multiplying and dividing fractions",
+   "batch": "mathematics",
+   "texts": [
+    "docs/content/198-parts-of-parts-text.md"
+   ],
+   "audits": [
+    "docs/source-audits/198-parts-of-parts.md"
+   ],
+   "topics": [
+    "mt_09sySPqM9Z",
+    "mt_1PAWhRhpdg",
+    "mt_4Km38F4L-6",
+    "mt_9Y96vxG_LH",
+    "mt_ALUrJpY0cZ",
+    "mt_AabJisinfi",
+    "mt_J339bO7qLe",
+    "mt_K3R0yaHVcx",
+    "mt_TgHxujL81r",
+    "mt_VKW8lOcFaw",
+    "mt_b7T-CjOYUR",
+    "mt_ebPelt-qAl",
+    "mt_gNUE4B3vuk",
+    "mt_gx6KQK5-Kx",
+    "mt_iQYPw8bMfN",
+    "mt_ifPDOYvUqm",
+    "mt_lvaSGHwvQ5",
+    "mt_rCMdwG-YOE"
+   ],
+   "strands": {
+    "M3": 16,
+    "M7": 2
+   }
+  },
+  {
+   "id": "pack-199",
+   "spec": "docs/specs/199-decimal-scales.md",
+   "title": "199. Decimal Scales: tenths to thousandths at the river market",
+   "batch": "mathematics",
+   "texts": [
+    "docs/content/199-decimal-scales-text.md"
+   ],
+   "audits": [
+    "docs/source-audits/199-decimal-scales.md"
+   ],
+   "topics": [
+    "mt_2VpdPjvewx",
+    "mt_4K1dr204Hi",
+    "mt_4Km38F4L-6",
+    "mt_4ubP_RMg9o",
+    "mt_5NwqN6pf_A",
+    "mt_933BohS9BH",
+    "mt_Ac7oMWhyPw",
+    "mt_DRlbMok2lT",
+    "mt_Fl7b8q9pI1",
+    "mt_IegHBHERVa",
+    "mt_Ii1hV4V5ql",
+    "mt_NaqEP8xDhZ",
+    "mt_SBkTGjiZjZ",
+    "mt_TqDq6jyOmL",
+    "mt_U9sme87C32",
+    "mt_Vi4Vo5xs_g",
+    "mt_W17Kbwm0-u",
+    "mt_YzM5goBctT",
+    "mt_Zks8xyInSG",
+    "mt__casygEB85",
+    "mt_b4lbTOJYwI",
+    "mt_cFltwUQi-d",
+    "mt_doX1BhmFgk",
+    "mt_ebPelt-qAl",
+    "mt_hCVPYlF-7Y",
+    "mt_kDMKJ5Ztt6",
+    "mt_kdWoAel3Zl",
+    "mt_lNGpnILM5C",
+    "mt_sA2OvTiech",
+    "mt_wB-GBDkoNr",
+    "mt_wPgpMJ0-PA"
+   ],
+   "strands": {
+    "M3": 21,
+    "M1": 7,
+    "M5": 2,
+    "M2": 1
+   }
+  },
+  {
+   "id": "pack-200",
+   "spec": "docs/specs/200-out-of-a-hundred.md",
+   "title": "200. Out of a Hundred: percent, three names for one amount, and honest percent claims",
+   "batch": "mathematics",
+   "texts": [
+    "docs/content/200-out-of-a-hundred-text.md"
+   ],
+   "audits": [
+    "docs/source-audits/200-out-of-a-hundred.md"
+   ],
+   "topics": [
+    "mt_4K1dr204Hi",
+    "mt_4ubP_RMg9o",
+    "mt_ALUrJpY0cZ",
+    "mt_ESgc4YBw-a",
+    "mt_PNSyfH56eQ",
+    "mt_Vi4Vo5xs_g",
+    "mt_W17Kbwm0-u",
+    "mt_XWSGuFW7It",
+    "mt_ZM9mhHsyYZ",
+    "mt__Itf4aQZUj",
+    "mt_hlGKg5M7qJ",
+    "mt_iEXqN48w3x",
+    "mt_xAf2bu9wYK"
+   ],
+   "strands": {
+    "M3": 11,
+    "M7": 2
+   }
+  },
+  {
+   "id": "pack-201",
+   "spec": "docs/specs/201-mixing-and-matching.md",
+   "title": "201. Mixing and Matching: ratio, proportion and the units between",
+   "batch": "mathematics",
+   "texts": [
+    "docs/content/201-mixing-and-matching-text.md"
+   ],
+   "audits": [
+    "docs/source-audits/201-mixing-and-matching.md"
+   ],
+   "topics": [
+    "mt_2VpdPjvewx",
+    "mt_5HV4mbgSGH",
+    "mt_5mIcmKRCgA",
+    "mt_ATYLKt0je-",
+    "mt_ESgc4YBw-a",
+    "mt_FnUJMXPUZX",
+    "mt_FspV_imUGK",
+    "mt_SqhXQhAEUf",
+    "mt_X5cypSGoGU",
+    "mt_XWSGuFW7It",
+    "mt_ePXg_XyCKU",
+    "mt_kLQOzZYrd5",
+    "mt_nOCPx5qw0Z",
+    "mt_p6MhZJYYPN",
+    "mt_tpT9brpI6D",
+    "mt_vmW2cb5c7A",
+    "mt_xAf2bu9wYK",
+    "mt_yK51ZnKA8m"
+   ],
+   "strands": {
+    "M3": 12,
+    "M5": 4,
+    "M2": 2
+   }
+  },
+  {
+   "id": "pack-202",
+   "spec": "docs/specs/202-chance-scale.md",
+   "title": "202. The Chance Window: likelihood words, the 0-to-1 line and counting with circles",
+   "batch": "mathematics",
+   "texts": [
+    "docs/content/202-chance-scale-text.md"
+   ],
+   "audits": [
+    "docs/source-audits/202-chance-scale.md"
+   ],
+   "topics": [
+    "mt_-bMnJcPJy8",
+    "mt_-c4Ca_nBzX",
+    "mt_1YwOCMMwD8",
+    "mt_3fwYu7imd4",
+    "mt_GDtFU5fyUv",
+    "mt_IfEgu0X449",
+    "mt_J4j7d3iAfg",
+    "mt_UcGn2hjhYU",
+    "mt_XfyqXLqzpx",
+    "mt_Zt30Gxi-qp",
+    "mt_eSv_w46u6H",
+    "mt_iFFKZd-Vgv",
+    "mt_k2WE0-22-4",
+    "mt_sHJqh6UUya",
+    "mt_t0g2SlP404",
+    "mt_vmQJAtAFuy",
+    "mt_xAf2bu9wYK",
+    "mt_xSgAgg9Ej_"
+   ],
+   "strands": {
+    "M6": 15,
+    "M3": 3
+   }
+  },
+  {
+   "id": "pack-203",
+   "spec": "docs/specs/203-reading-the-record.md",
+   "title": "203. Reading the Record: sorting, tables, charts and scatter graphs in the flood record room",
+   "batch": "mathematics",
+   "texts": [
+    "docs/content/203-reading-the-record-text.md"
+   ],
+   "audits": [
+    "docs/source-audits/203-reading-the-record.md"
+   ],
+   "topics": [
+    "mt_1VSfm9yiLn",
+    "mt_42QD6nYjiZ",
+    "mt_8atyuvPUZc",
+    "mt_BdAeZJUOir",
+    "mt_Cg8VPguS_V",
+    "mt_ChjMU2GDJa",
+    "mt_Cqm8iy48UI",
+    "mt_H6LlpWgEYS",
+    "mt_XSXnTQoQ4l",
+    "mt_bESTSBB0wK",
+    "mt_e4x3l2JeLI",
+    "mt_eKJG-0eC6D",
+    "mt_fmm-P17Vka",
+    "mt_ghK1mnEstc",
+    "mt_mayItsxMUu",
+    "mt_oqziWKry-L",
+    "mt_r8XnXwRA6g",
+    "mt_u5HkSxZECM",
+    "mt_xppl18avyY",
+    "mt_ylXdiVRAYv"
+   ],
+   "strands": {
+    "M6": 15,
+    "M5": 5
+   }
+  },
+  {
+   "id": "pack-204",
+   "spec": "docs/specs/204-first-problems.md",
+   "title": "204. First Problems: Pip's puzzle basket of town jobs",
+   "batch": "mathematics",
+   "texts": [
+    "docs/content/204-first-problems-text.md"
+   ],
+   "audits": [
+    "docs/source-audits/204-first-problems.md"
+   ],
+   "topics": [
+    "mt_20WfHhnL39",
+    "mt_DW2D1c0fKx",
+    "mt_EBYGhd8X3x",
+    "mt_FAXjFkgG6X",
+    "mt_IM1G_7QzTa",
+    "mt_O_UOTiMvT_",
+    "mt_RFeVlw0QvX",
+    "mt_WkKkb7W9Qd",
+    "mt_f67qGDhyfi",
+    "mt_fLOkq-HfPB",
+    "mt_kJ5wYzO8qC",
+    "mt_nyK25mNOeR",
+    "mt_uG2mjHFOlO"
+   ],
+   "strands": {
+    "M7": 13
+   }
+  },
+  {
+   "id": "pack-205",
+   "spec": "docs/specs/205-hard-problems.md",
+   "title": "205. The Problem Shelf: multi-step problems, reasons, precision, tools, structure and models",
+   "batch": "mathematics",
+   "texts": [
+    "docs/content/205-hard-problems-text.md"
+   ],
+   "audits": [
+    "docs/source-audits/205-hard-problems.md"
+   ],
+   "topics": [
+    "mt_3rTIyJDw7-",
+    "mt_8xVHooT4aI",
+    "mt_9KmVWCuh5_",
+    "mt_CUmjcE7W6c",
+    "mt_FAXjFkgG6X",
+    "mt_FieL-vVTI_",
+    "mt_GpltXPoaoc",
+    "mt_HY8Yycu_rz",
+    "mt_IwEOCN6bL1",
+    "mt_K3R0yaHVcx",
+    "mt_O_UOTiMvT_",
+    "mt_RKeheOL9uo",
+    "mt_SmghasIvbT",
+    "mt_ZJC7JnnPCu",
+    "mt__Itf4aQZUj",
+    "mt_a3dov8CZkq",
+    "mt_d-WZC2OyMB",
+    "mt_hImiKNiaNh",
+    "mt_hlGKg5M7qJ",
+    "mt_mQcWGh02no",
+    "mt_mywsN77hGZ",
+    "mt_pyMD_SIiYO",
+    "mt_xfwv0M83mJ",
+    "mt_yqZiX6vS7D"
+   ],
+   "strands": {
+    "M7": 24
+   }
+  },
+  {
+   "id": "pack-206",
+   "spec": "docs/specs/206-surveyors-triangle.md",
+   "title": "206. The Surveyor's Triangle: similar shapes, Pythagoras and first trigonometry",
+   "batch": "mathematics",
+   "texts": [
+    "docs/content/206-surveyors-triangle-text.md"
+   ],
+   "audits": [
+    "docs/source-audits/206-surveyors-triangle.md"
+   ],
+   "topics": [
+    "mt_1VmTUxBrNd",
+    "mt_2OtRUM_0zW",
+    "mt_3qrCtdoVAU",
+    "mt_ESgc4YBw-a",
+    "mt_J03RFlVdas",
+    "mt_K0Y15w48SY",
+    "mt_KB_Czd7RQH",
+    "mt_h0gJcSuwdL",
+    "mt_liIW336odh",
+    "mt_y-BuQAfw4B"
+   ],
+   "strands": {
+    "M5": 6,
+    "M3": 3,
+    "M4": 1
+   }
+  },
+  {
+   "id": "pack-207",
+   "spec": "docs/specs/207-bells-and-calendars.md",
+   "title": "207. Bells and Calendars: order, duration, the calendar, the clock to the minute and timetables",
+   "batch": "mathematics",
+   "texts": [
+    "docs/content/207-bells-and-calendars-text.md"
+   ],
+   "audits": [
+    "docs/source-audits/207-bells-and-calendars.md"
+   ],
+   "topics": [
+    "mt_-vvVxpOHG2",
+    "mt_0XxyaQLRhn",
+    "mt_2yas4Unc8o",
+    "mt_3XJkeIn6J6",
+    "mt_4emC463IyW",
+    "mt_4m8BimI4G5",
+    "mt_6XCURuNwPw",
+    "mt_EXlmTURK_o",
+    "mt_HNOPGJYiRK",
+    "mt_IL86kadLSS",
+    "mt_TcG90kS8nu",
+    "mt_UNzojLkNdm",
+    "mt_WfrE_4r-kY",
+    "mt__N55B7u7HD",
+    "mt_bj1YCgNWUx",
+    "mt_d8al9JcajP",
+    "mt_nvdpxAJTBG"
+   ],
+   "strands": {
+    "M5": 16,
+    "M1": 1
+   }
+  },
+  {
+   "id": "pack-208",
+   "spec": "docs/specs/208-measuring-walk.md",
+   "title": "208. The Measuring Walk: lengths, weights and good guesses",
+   "batch": "mathematics",
+   "texts": [
+    "docs/content/208-measuring-walk-text.md"
+   ],
+   "audits": [
+    "docs/source-audits/208-measuring-walk.md"
+   ],
+   "topics": [
+    "mt_-P1kdZhHbL",
+    "mt_3XJkeIn6J6",
+    "mt_IuHa5UI5od",
+    "mt_KaF0SQvaiu",
+    "mt_NtJYlJdUe9",
+    "mt_OzRZ89GrQW",
+    "mt_cqSf213hSa",
+    "mt_e4x3l2JeLI",
+    "mt_eiB3-6pu6a",
+    "mt_jHv4BgRK8B",
+    "mt_nTL-owFJTF",
+    "mt_skYly2Qm01",
+    "mt_uhuxX8sg9f",
+    "mt_xWg0lI_gG4",
+    "mt_zd0YkB3xNj"
+   ],
+   "strands": {
+    "M5": 15
+   }
+  },
+  {
+   "id": "pack-209",
+   "spec": "docs/specs/209-market-till.md",
+   "title": "209. Market Till: dollars and cents, bills, change and best buys",
+   "batch": "mathematics",
+   "texts": [
+    "docs/content/209-market-till-text.md"
+   ],
+   "audits": [
+    "docs/source-audits/209-market-till.md"
+   ],
+   "topics": [
+    "mt_3tz3Otap5j",
+    "mt_6J1wmCWf41",
+    "mt_6_O6THdEDK",
+    "mt_6oxQPNLHNv",
+    "mt_AF2BeFQwfX",
+    "mt_cPZwlUk8Nd",
+    "mt_f67qGDhyfi",
+    "mt_iQYPw8bMfN",
+    "mt_mFJ-2ZF6Tk",
+    "mt_pbuhUQJjtt",
+    "mt_zuKAX6lcYR"
+   ],
+   "strands": {
+    "M5": 8,
+    "M7": 2,
+    "M1": 1
+   }
+  },
+  {
+   "id": "pack-210",
+   "spec": "docs/specs/210-pairs-and-bonds.md",
+   "title": "210. Pairs and Bonds: matching, partners of ten and \"the same as\" at the duck pond",
+   "batch": "mathematics",
+   "texts": [
+    "docs/content/210-pairs-and-bonds-text.md"
+   ],
+   "audits": [
+    "docs/source-audits/210-pairs-and-bonds.md"
+   ],
+   "topics": [
+    "mt_3e_PQxwC12",
+    "mt_7XcCG43ZZW",
+    "mt_8RmpkDxT9L",
+    "mt_9IzhGUZ30z",
+    "mt_AKAtWEwpcj",
+    "mt_OkSJfrmFb_",
+    "mt_OvyoRo47K-",
+    "mt_PgsHGYJMH-",
+    "mt_QCgbiVrwnp",
+    "mt_T76hKqXf0z",
+    "mt_THl9GLxwoL",
+    "mt_VAWV_l7J0D",
+    "mt_WcfaSfVT33",
+    "mt_Zx1xZM-RbX",
+    "mt__KHQttMde3",
+    "mt__h7hvT4tEb",
+    "mt__t4afSyZRm",
+    "mt__we2TDqnJx",
+    "mt_aHAM29nidj",
+    "mt_dmNvjroCPT",
+    "mt_e8CZ7E5qW7",
+    "mt_ehGS_uVSJv",
+    "mt_ezc2m_0dzN",
+    "mt_fR0UtsSREU",
+    "mt_ghF3Vv6taM",
+    "mt_m1W6nTQJ2b",
+    "mt_mr_Vk7FGzK",
+    "mt_nvdpxAJTBG",
+    "mt_oAK9GXSfqV",
+    "mt_oIzycTBeE4",
+    "mt_s2mfRBoTal",
+    "mt_yJmvUCCym7",
+    "mt_yqAL6O5i_v",
+    "mt_zuKAX6lcYR"
+   ],
+   "strands": {
+    "M1": 32,
+    "E1": 2
+   }
+  },
+  {
+   "id": "pack-211",
+   "spec": "docs/specs/211-hundreds-house.md",
+   "title": "211. The Hundreds House: place value to 1000",
+   "batch": "mathematics",
+   "texts": [
+    "docs/content/211-hundreds-house-text.md"
+   ],
+   "audits": [
+    "docs/source-audits/211-hundreds-house.md"
+   ],
+   "topics": [
+    "mt_76SPWvdI7r",
+    "mt_8gy7uxRlF6",
+    "mt_9IzhGUZ30z",
+    "mt_9L3NQqgqRd",
+    "mt_AQcVRBddko",
+    "mt_M2v1A9OEuM",
+    "mt_M5PPDJStGm",
+    "mt_R2ccrI-nKD",
+    "mt_THl9GLxwoL",
+    "mt_U0waNfD8PB",
+    "mt_VFsuftfvYM",
+    "mt_XV0B4kWwqL",
+    "mt_aPBzD28_mT",
+    "mt_fR0UtsSREU",
+    "mt_izien3ZX51",
+    "mt_kJGCjnuelW",
+    "mt_kw7xmp68rU",
+    "mt_nvdpxAJTBG",
+    "mt_pAcaehday5",
+    "mt_r0VXbfAmsH",
+    "mt_x8TshvbbQT",
+    "mt_zfy1gOEewd"
+   ],
+   "strands": {
+    "M1": 22
+   }
+  },
+  {
+   "id": "pack-212",
+   "spec": "docs/specs/212-quick-sums.md",
+   "title": "212. Quick Sums: adding and taking away at the crossings ledger",
+   "batch": "mathematics",
+   "texts": [
+    "docs/content/212-quick-sums-text.md"
+   ],
+   "audits": [
+    "docs/source-audits/212-quick-sums.md"
+   ],
+   "topics": [
+    "mt_-F_Lv_apzH",
+    "mt_5NwqN6pf_A",
+    "mt_AKAtWEwpcj",
+    "mt_CDa5AVakLE",
+    "mt_DLcEzmmj2r",
+    "mt_G3sVFQNCme",
+    "mt_Gag_h98jWP",
+    "mt_HFRYjTb-Z5",
+    "mt_HJTuIGHvcR",
+    "mt_I5j1ZWo2cn",
+    "mt_M1tnXqmYbn",
+    "mt_MWXPiaTnEu",
+    "mt_PpWSHA-0kv",
+    "mt_QaYfeVL-0C",
+    "mt_SrrsLiJkr3",
+    "mt_THl9GLxwoL",
+    "mt_TiQbi027PE",
+    "mt_UQnAFPs83F",
+    "mt_XuHmIn2xje",
+    "mt_Yw1_4Nfsql",
+    "mt_Zx1xZM-RbX",
+    "mt__t4afSyZRm",
+    "mt_aHQ9kNt3is",
+    "mt_aPBzD28_mT",
+    "mt_cChv2j_-Da",
+    "mt_ehGS_uVSJv",
+    "mt_ewmuMMPAzP",
+    "mt_glPPG-kTQY",
+    "mt_izien3ZX51",
+    "mt_jY7uf0Cb7o",
+    "mt_kw7xmp68rU",
+    "mt_m1W6nTQJ2b",
+    "mt_mpS-JK_p_m",
+    "mt_oDU_8zMZjp",
+    "mt_vmW2cb5c7A",
+    "mt_wzAZ8qFDc4",
+    "mt_xPqczp7zPX",
+    "mt_xWg0lI_gG4",
+    "mt_yTWxkzzoOZ",
+    "mt_zfy1gOEewd",
+    "mt_zuKAX6lcYR",
+    "mt_zxST3MarI9"
+   ],
+   "strands": {
+    "M1": 39,
+    "M5": 2,
+    "M2": 1
+   }
+  },
+  {
+   "id": "pack-227",
+   "spec": "docs/specs/227-ice-world.md",
+   "title": "227. Ice World: the polar regions",
+   "batch": "history-science",
+   "texts": [
+    "docs/content/227-ice-world-text.md"
+   ],
+   "audits": [
+    "docs/source-audits/227-ice-world.md"
+   ],
+   "topics": [
+    "mt_4uPnLieBPN",
+    "mt_5_kErPeeNu",
+    "mt_7QeiS95TRC",
+    "mt_7nduoLvoB1",
+    "mt_CK2orHetl3",
+    "mt_Fqna9qHffr",
+    "mt_GbZFuGDFsa",
+    "mt_I_c57p0aGN",
+    "mt_SrmHaJXKrX",
+    "mt_X4CJpPRxae",
+    "mt_aO018DkCun",
+    "mt_cMmG8VLbAp",
+    "mt_g1qgxmlJQ2",
+    "mt_islVn_P28Z",
+    "mt_itldWmVItr",
+    "mt_kOYw43NPzr",
+    "mt_scbDHJZZHK",
+    "mt_z9jn9HogfE"
+   ],
+   "strands": {
+    "S4": 18
+   }
+  },
+  {
+   "id": "pack-228",
+   "spec": "docs/specs/228-water-and-air.md",
+   "title": "228. Water and Air: Earth's water, air and climate zones",
+   "batch": "history-science",
+   "texts": [
+    "docs/content/228-water-and-air-text.md"
+   ],
+   "audits": [
+    "docs/source-audits/228-water-and-air.md"
+   ],
+   "topics": [
+    "mt_-UAxilUtUt",
+    "mt_0ajzcoKAKw",
+    "mt_2OSTHTWDpa",
+    "mt_AB-TEMXSGJ",
+    "mt_Be1A88GUpu",
+    "mt_HJd-8EEC6N",
+    "mt_KRNU0IOKfO",
+    "mt_KsKLVW_ssY",
+    "mt_LsY4-T2fU7",
+    "mt_TMOzMCE17H",
+    "mt_VI5kdtf28e",
+    "mt_X_aDUBh-HF",
+    "mt_YB0qF5KX9C",
+    "mt_ZWTk6eP1qF",
+    "mt_fkcxpeYP85",
+    "mt_hjJkBWruO6",
+    "mt_kCSy3Lsgme",
+    "mt_mquPi2IP-J",
+    "mt_nRF_VRntrW",
+    "mt_w4OYcWJs6H",
+    "mt_zM5vu31jgl"
+   ],
+   "strands": {
+    "S7": 9,
+    "S4": 6,
+    "S3": 3,
+    "S2": 2,
+    "S6": 1
+   }
+  },
+  {
+   "id": "pack-229",
+   "spec": "docs/specs/229-under-the-canopy.md",
+   "title": "229. Under the Canopy: inside the rainforest, its crowds and its reach",
+   "batch": "history-science",
+   "texts": [
+    "docs/content/229-under-the-canopy-text.md"
+   ],
+   "audits": [
+    "docs/source-audits/229-under-the-canopy.md"
+   ],
+   "topics": [
+    "mt_-0cjwyYhce",
+    "mt_0u3QNroZ34",
+    "mt_2OSTHTWDpa",
+    "mt_38d-k-dJPa",
+    "mt_DCelLx_H1A",
+    "mt_FZ_ixwU1p1",
+    "mt_OtShuvs3x8",
+    "mt_XL2gqdKJfu",
+    "mt_XxgU_91AXg",
+    "mt_ntxlccnYzB",
+    "mt_pPGaf8bR8r",
+    "mt_s08-QxASd2",
+    "mt_x5ZrQMAZ5v",
+    "mt_xE_b3JiDZU",
+    "mt_xVW5U41tbp"
+   ],
+   "strands": {
+    "S4": 14,
+    "S3": 1
+   }
+  },
+  {
+   "id": "pack-230",
+   "spec": "docs/specs/230-small-and-many.md",
+   "title": "230. Small and Many: minibeasts and insects",
+   "batch": "history-science",
+   "texts": [
+    "docs/content/230-small-and-many-text.md"
+   ],
+   "audits": [
+    "docs/source-audits/230-small-and-many.md"
+   ],
+   "topics": [
+    "mt_07Geg7LITa",
+    "mt_4vHa3I5bNj",
+    "mt_5_Zr9xXDNH",
+    "mt_7_XXh9NCp0",
+    "mt_BI6oGIO-xM",
+    "mt_LTb0ZReMR2",
+    "mt_M7YrfAZk8u",
+    "mt_Oz8yNPNtub",
+    "mt_R7LEuZjTmx",
+    "mt_WNBHZ1d94L",
+    "mt_oNWXXAn3cn",
+    "mt_v3Vz_Pgjjv",
+    "mt_wWpa5fFDZP",
+    "mt_yR1moI5kX1",
+    "mt_zir5yyAzUB"
+   ],
+   "strands": {
+    "S3": 14,
+    "S2": 1
+   }
+  },
+  {
+   "id": "pack-231",
+   "spec": "docs/specs/231-animal-lives.md",
+   "title": "231. Animal Lives: records, minds, partners, groups and ocean travelers",
+   "batch": "history-science",
+   "texts": [
+    "docs/content/231-animal-lives-text.md"
+   ],
+   "audits": [
+    "docs/source-audits/231-animal-lives.md"
+   ],
+   "topics": [
+    "mt_8QOeG3CuKc",
+    "mt_9EoS35vaYB",
+    "mt_EaWjCyn8W2",
+    "mt_H8OgKZbgGe",
+    "mt_Te-ulgYMUd",
+    "mt__aHSZTm5k5",
+    "mt_cM8YS6NXqi",
+    "mt_fpPLWFIRVo",
+    "mt_goZW_hQUa4",
+    "mt_i4bDqjyglj",
+    "mt_mRCPP_Ab2W",
+    "mt_v3Vz_Pgjjv",
+    "mt_wHN14Unk7h",
+    "mt_ytUG3yjCYt"
+   ],
+   "strands": {
+    "S3": 8,
+    "S4": 6
+   }
+  },
+  {
+   "id": "pack-232",
+   "spec": "docs/specs/232-who-eats-what.md",
+   "title": "232. Who Eats What: feeding, sunlight energy and changed habitats",
+   "batch": "history-science",
+   "texts": [
+    "docs/content/232-who-eats-what-text.md"
+   ],
+   "audits": [
+    "docs/source-audits/232-who-eats-what.md"
+   ],
+   "topics": [
+    "mt_13CtLTcWUB",
+    "mt_3-ii06P4YS",
+    "mt_6xsEXxKdUX",
+    "mt_8VA40Tumth",
+    "mt_C7FNeIDGc6",
+    "mt_E1wR8IfCV6",
+    "mt_L1469gt34A",
+    "mt_PYPs2yD2sn",
+    "mt_URTJbS3hhs",
+    "mt_YvCgDM0Scg",
+    "mt_g4YSiOCS8g",
+    "mt_qixeaiswFP",
+    "mt_zVLOm6U7bh"
+   ],
+   "strands": {
+    "S2": 10,
+    "S3": 2,
+    "S7": 1
+   }
+  },
+  {
+   "id": "pack-233",
+   "spec": "docs/specs/233-deep-time-and-genes.md",
+   "title": "233. Deep Time and Genes: clocks in rocks, branching trees, peas and lost giants",
+   "batch": "history-science",
+   "texts": [
+    "docs/content/233-deep-time-and-genes-text.md"
+   ],
+   "audits": [
+    "docs/source-audits/233-deep-time-and-genes.md"
+   ],
+   "topics": [
+    "mt_-r3B4FQyX3",
+    "mt_0sELh0MYWb",
+    "mt_6aJUzBYGNs",
+    "mt_8_BxtNDrLZ",
+    "mt_BLQ2_OXPod",
+    "mt_EGIlsfHxb6",
+    "mt_FuVEZ1Ac9s",
+    "mt_IP0PTVfTXp",
+    "mt_S9SKah-yi_",
+    "mt_XG4RqUIXm8",
+    "mt_bHbpLW1HUg",
+    "mt_cSPtyLF3q1",
+    "mt_o7FJPDsHiW",
+    "mt_rOqo-8GeKt",
+    "mt_tGZ2sMzMGz",
+    "mt_yrSdVrXrsF"
+   ],
+   "strands": {
+    "S8": 7,
+    "S3": 5,
+    "S7": 3,
+    "S2": 1
+   }
+  },
+  {
+   "id": "pack-234",
+   "spec": "docs/specs/234-body-signals.md",
+   "title": "234. Body Signals: senses, bones, nerves, balance and digestion",
+   "batch": "history-science",
+   "texts": [
+    "docs/content/234-body-signals-text.md"
+   ],
+   "audits": [
+    "docs/source-audits/234-body-signals.md"
+   ],
+   "topics": [
+    "mt_-gkJdxJUQT",
+    "mt_0NlbulkB5P",
+    "mt_83gRQ9OPkc",
+    "mt_IzlVK0Eony",
+    "mt_J40cOn7VWn",
+    "mt_OMmiuv9ZLH",
+    "mt_Ruk2-lyGPZ",
+    "mt_SdIWVjzopp",
+    "mt_TKZefYXaVS",
+    "mt_mquPi2IP-J",
+    "mt_okUMpHsV-P",
+    "mt_pJ5zsocdNx",
+    "mt_pu2mmK27UA",
+    "mt_qzbgwaUQOA"
+   ],
+   "strands": {
+    "S2": 14
+   }
+  },
+  {
+   "id": "pack-235",
+   "spec": "docs/specs/235-changing-materials.md",
+   "title": "235. Changing Materials: mixtures, reactions, new materials and forces",
+   "batch": "history-science",
+   "texts": [
+    "docs/content/235-changing-materials-text.md"
+   ],
+   "audits": [
+    "docs/source-audits/235-changing-materials.md"
+   ],
+   "topics": [
+    "mt_1hgck6ucII",
+    "mt_2b6CB0w3Yx",
+    "mt_2qkn8Lhc8e",
+    "mt_AN2kJE6I0s",
+    "mt_MBTVB-E-S7",
+    "mt_QKRYLwaOU8",
+    "mt_U_tJvy3cbB",
+    "mt__7BVYUN180",
+    "mt_fkwcCB5px7",
+    "mt_v0K6GRi4ZL",
+    "mt_vuNjYx3qOy",
+    "mt_w83U-_noVR",
+    "mt_xkn2sf93WJ"
+   ],
+   "strands": {
+    "S5": 8,
+    "S6": 5
+   }
+  },
+  {
+   "id": "pack-236",
+   "spec": "docs/specs/236-light-stars-signals.md",
+   "title": "236. Light, Stars and Signals: rays, the spectrum, codes and the lives of stars",
+   "batch": "history-science",
+   "texts": [
+    "docs/content/236-light-stars-signals-text.md"
+   ],
+   "audits": [
+    "docs/source-audits/236-light-stars-signals.md"
+   ],
+   "topics": [
+    "mt_9VZem2vUqk",
+    "mt_BVpB5wyijZ",
+    "mt_FVERuBoCD1",
+    "mt_KYx0m4OyZv",
+    "mt_LxK9OKZQZX",
+    "mt_PifbJOuXrG",
+    "mt_XSp-S0wter",
+    "mt_ZL9qVVnpwN",
+    "mt_iTjrKEdAOj",
+    "mt_n5_Jt4ExUd",
+    "mt_u3Y3Tb-G_n",
+    "mt_w2xiMNkyyX",
+    "mt_w5HzPpOUmj"
+   ],
+   "strands": {
+    "S6": 7,
+    "S8": 6
+   }
+  },
+  {
+   "id": "pack-250",
+   "spec": "docs/specs/250-sounds-in-the-seed-packets.md",
+   "title": "250. Sounds in the Seed Packets: letter teams, the end e, r-controlled vowels and other spellings for known sounds",
+   "batch": "english",
+   "texts": [
+    "docs/content/250-sounds-in-the-seed-packets-text.md"
+   ],
+   "audits": [
+    "docs/source-audits/250-sounds-in-the-seed-packets.md"
+   ],
+   "topics": [
+    "mt_9-OHslmt1g",
+    "mt_BtMbZibZUj",
+    "mt_C7abt7pRr6",
+    "mt_F978c32kDr",
+    "mt_OgJPbGkrYk",
+    "mt__KHQttMde3",
+    "mt_a6m7PqTuJN",
+    "mt_fMd7v87IiI",
+    "mt_p_jxNLdus4",
+    "mt_roAgL1rQRF"
+   ],
+   "strands": {
+    "E1": 10
+   }
+  },
+  {
+   "id": "pack-251",
+   "spec": "docs/specs/251-dots-first-postcards.md",
+   "title": "251. Dot's First Postcards: spaces, capitals for names, days and I, letter families, tricky words and a line from dictation",
+   "batch": "english",
+   "texts": [
+    "docs/content/251-dots-first-postcards-text.md"
+   ],
+   "audits": [
+    "docs/source-audits/251-dots-first-postcards.md"
+   ],
+   "topics": [
+    "mt_AhfyJoTQtY",
+    "mt_BhYJZUsErp",
+    "mt_DMvKfP4uGC",
+    "mt_EqXlZfB4jp",
+    "mt_H7DquwQi_F",
+    "mt_Jq0MjURrRC",
+    "mt_N8CpN1EJrP",
+    "mt_QEr24lqzvH",
+    "mt_TfOiog-ALs",
+    "mt_WBfj79OqXz",
+    "mt_frDIaXzWbx",
+    "mt_of2GggtxFl",
+    "mt_uM6q_KBWKy"
+   ],
+   "strands": {
+    "E1": 8,
+    "E2": 5
+   }
+  },
+  {
+   "id": "pack-252",
+   "spec": "docs/specs/252-pips-library-cushions.md",
+   "title": "252. Pip's Library Cushions: sight words, endings, compound words, syllable chunks, rereading and puzzle words",
+   "batch": "english",
+   "texts": [
+    "docs/content/252-pips-library-cushions-text.md"
+   ],
+   "audits": [
+    "docs/source-audits/252-pips-library-cushions.md"
+   ],
+   "topics": [
+    "mt_14OR-MhGJ9",
+    "mt_70Ys4i1AB1",
+    "mt_UvNrOXny1i",
+    "mt_YKkCM63fSC",
+    "mt_ZhvwM6LMBL",
+    "mt__CMXZiPfTV",
+    "mt__KHQttMde3",
+    "mt_frDIaXzWbx",
+    "mt_kVzAFMuFc4"
+   ],
+   "strands": {
+    "E1": 9
+   }
+  },
+  {
+   "id": "pack-253",
+   "spec": "docs/specs/253-supper-table-talk.md",
+   "title": "253. Supper-Table Talk: describing, wondering, opinions with reasons, turns, listeners and retelling",
+   "batch": "english",
+   "texts": [
+    "docs/content/253-supper-table-talk-text.md"
+   ],
+   "audits": [
+    "docs/source-audits/253-supper-table-talk.md"
+   ],
+   "topics": [
+    "mt_4A7FYmvVhA",
+    "mt_S0hzjAeLSK",
+    "mt_ds2TOtP8I1",
+    "mt_mB7DVai-Uf",
+    "mt_n6GhzDPllD",
+    "mt_sXRHr7tfS5",
+    "mt_wwdRhPyz6s"
+   ],
+   "strands": {
+    "E5": 7
+   }
+  },
+  {
+   "id": "pack-254",
+   "spec": "docs/specs/254-one-seed-many-words.md",
+   "title": "254. One Seed, Many Words: plurals, verb endings, spelling changes, odd plurals and root words",
+   "batch": "english",
+   "texts": [
+    "docs/content/254-one-seed-many-words-text.md"
+   ],
+   "audits": [
+    "docs/source-audits/254-one-seed-many-words.md"
+   ],
+   "topics": [
+    "mt_18qkgxr_-T",
+    "mt_BhYJZUsErp",
+    "mt_EqXlZfB4jp",
+    "mt_FYK8m6eHQm",
+    "mt_QdMMLRYWhn",
+    "mt_UEe3MC5RZc",
+    "mt_aw0PldeT_L",
+    "mt_nFBLNoChD0"
+   ],
+   "strands": {
+    "E1": 4,
+    "E2": 4
+   }
+  },
+  {
+   "id": "pack-255",
+   "spec": "docs/specs/255-puppets-sentence-cards.md",
+   "title": "255. The Puppet's Sentence Cards: nouns, verbs, determiners, pronouns, agreement and the Year 2 terms",
+   "batch": "english",
+   "texts": [
+    "docs/content/255-puppets-sentence-cards-text.md"
+   ],
+   "audits": [
+    "docs/source-audits/255-puppets-sentence-cards.md"
+   ],
+   "topics": [
+    "mt_18qkgxr_-T",
+    "mt_2l06snztdP",
+    "mt_RioBUxHz1X",
+    "mt_TfOiog-ALs",
+    "mt_cU3LcEVkBQ",
+    "mt_qzwQAOfurw",
+    "mt_sZXPK1FnRB",
+    "mt_u7Jxjjatkh",
+    "mt_yBJyCfhtem"
+   ],
+   "strands": {
+    "E2": 9
+   }
+  },
+  {
+   "id": "pack-256",
+   "spec": "docs/specs/256-whose-parcel.md",
+   "title": "256. Whose Parcel?: contractions, possessive apostrophes and plural or possessive",
+   "batch": "english",
+   "texts": [
+    "docs/content/256-whose-parcel-text.md"
+   ],
+   "audits": [
+    "docs/source-audits/256-whose-parcel.md"
+   ],
+   "topics": [
+    "mt_18qkgxr_-T",
+    "mt_BhYJZUsErp",
+    "mt_HdI1y5KsBl",
+    "mt_IntmJBg4VQ",
+    "mt_Z3G_97fnha",
+    "mt__KHQttMde3",
+    "mt_bn5ggh84qD",
+    "mt_mKAZTqItRG",
+    "mt_nFBLNoChD0",
+    "mt_t1JXeNgKcu"
+   ],
+   "strands": {
+    "E1": 6,
+    "E2": 4
+   }
+  },
+  {
+   "id": "pack-257",
+   "spec": "docs/specs/257-reshelving-the-library.md",
+   "title": "257. Re-shelving the Library: book parts, kinds of texts, main topics, notes, linked ideas and why authors write",
+   "batch": "english",
+   "texts": [
+    "docs/content/257-reshelving-the-library-text.md"
+   ],
+   "audits": [
+    "docs/source-audits/257-reshelving-the-library.md"
+   ],
+   "topics": [
+    "mt_1KCwbGvm1F",
+    "mt_OltpfaX7l6",
+    "mt_QCWWmDMYZR",
+    "mt_VEwM7ClYYE",
+    "mt_XeMZdf2Y9W",
+    "mt_ZhUuT__i2H",
+    "mt_aFvsj35QzC",
+    "mt_gZIo5oiBMt",
+    "mt_mLPEMpYb_R",
+    "mt_sMAcZW6vWM",
+    "mt_w4wKFP3jud"
+   ],
+   "strands": {
+    "E3": 10,
+    "E1": 1
+   }
+  },
+  {
+   "id": "pack-258",
+   "spec": "docs/specs/258-town-noticeboard.md",
+   "title": "258. The Town Noticeboard: opinions with reasons, recounts, saying it first, reading aloud and a shared question",
+   "batch": "english",
+   "texts": [
+    "docs/content/258-town-noticeboard-text.md"
+   ],
+   "audits": [
+    "docs/source-audits/258-town-noticeboard.md"
+   ],
+   "topics": [
+    "mt_4A4RpX-Go9",
+    "mt_91f1XFvGZq",
+    "mt_FGCFUCqJBB",
+    "mt_PJyCGJz5Hv",
+    "mt_WKxX-b86Vr",
+    "mt_lIs10UMkPG",
+    "mt_nDAcXoPa0c",
+    "mt_nYU6x2E2T8",
+    "mt_o8ciHks8t2"
+   ],
+   "strands": {
+    "E4": 9
+   }
+  },
+  {
+   "id": "pack-259",
+   "spec": "docs/specs/259-word-stall.md",
+   "title": "259. The Word Stall: sorting, opposites, shades of meaning, defining, the thesaurus and the vivid word",
+   "batch": "english",
+   "texts": [
+    "docs/content/259-word-stall-text.md"
+   ],
+   "audits": [
+    "docs/source-audits/259-word-stall.md"
+   ],
+   "topics": [
+    "mt_6-MYToNZ39",
+    "mt_E5YbLvMgLL",
+    "mt_FGCFUCqJBB",
+    "mt_LMX-nZETLM",
+    "mt_NP101Zl-4g",
+    "mt_VLu59hpQ4T",
+    "mt_f_dMmvzxwo",
+    "mt_oL9s_bufDp",
+    "mt_saW7PxtPxw"
+   ],
+   "strands": {
+    "E2": 7,
+    "E4": 2
+   }
+  },
+  {
+   "id": "pack-260",
+   "spec": "docs/specs/260-then-now-and-next.md",
+   "title": "260. Then, Now and Next: tense in the town's weather log",
+   "batch": "english",
+   "texts": [
+    "docs/content/260-then-now-and-next-text.md"
+   ],
+   "audits": [
+    "docs/source-audits/260-then-now-and-next.md"
+   ],
+   "topics": [
+    "mt_7D-vlii8F-",
+    "mt_KIG5FQI5fC",
+    "mt_Of-WsrRQ8B",
+    "mt_enj1sMcfOT",
+    "mt_mkDqmejLMw",
+    "mt_mpktt3wj1M",
+    "mt_npRaYRhU2V",
+    "mt_yBJyCfhtem"
+   ],
+   "strands": {
+    "E2": 8
+   }
+  },
+  {
+   "id": "pack-261",
+   "spec": "docs/specs/261-fable-shelf.md",
+   "title": "261. The Fable Shelf: morals, themes, patterns across traditions, and chapter, scene and stanza",
+   "batch": "english",
+   "texts": [
+    "docs/content/261-fable-shelf-text.md"
+   ],
+   "audits": [
+    "docs/source-audits/261-fable-shelf.md"
+   ],
+   "topics": [
+    "mt_A0htaNaK7b",
+    "mt_H0ajATAlus",
+    "mt_gZIo5oiBMt",
+    "mt_sSQlLOnAow",
+    "mt_tX0R4-4WXy",
+    "mt_ujwtRoYJ34",
+    "mt_v33BwiyRnd",
+    "mt_yHQacItlhf",
+    "mt_zlSoIKPyId"
+   ],
+   "strands": {
+    "E3": 9
+   }
+  },
+  {
+   "id": "pack-262",
+   "spec": "docs/specs/262-which-hat.md",
+   "title": "262. Which Hat?: describing words, comparisons, noun phrases and clear pronouns",
+   "batch": "english",
+   "texts": [
+    "docs/content/262-which-hat-text.md"
+   ],
+   "audits": [
+    "docs/source-audits/262-which-hat.md"
+   ],
+   "topics": [
+    "mt_7SfQuXgNtd",
+    "mt_8bIXVKTdtK",
+    "mt_9yFAtUkoYr",
+    "mt_B8JOz79O6t",
+    "mt_EbiGRVK8uR",
+    "mt_J5cx6S_eT9",
+    "mt_VVx0hPPSKi",
+    "mt_VY3rBq8RyP",
+    "mt_X1L9DoUwjF",
+    "mt_cU3LcEVkBQ",
+    "mt_j351evNNnB",
+    "mt_p1imGSFgJT",
+    "mt_qzwQAOfurw",
+    "mt_sZXPK1FnRB",
+    "mt_yBJyCfhtem"
+   ],
+   "strands": {
+    "E2": 15
+   }
+  },
+  {
+   "id": "pack-263",
+   "spec": "docs/specs/263-market-signs.md",
+   "title": "263. Market Signs: other spellings for known sounds, prefixes, suffixes, a pattern word set and the dictionary",
+   "batch": "english",
+   "texts": [
+    "docs/content/263-market-signs-text.md"
+   ],
+   "audits": [
+    "docs/source-audits/263-market-signs.md"
+   ],
+   "topics": [
+    "mt_6W5zzDIGZH",
+    "mt_BhYJZUsErp",
+    "mt_EqXlZfB4jp",
+    "mt_F978c32kDr",
+    "mt_FYK8m6eHQm",
+    "mt_Jq0MjURrRC",
+    "mt_O2dS6gvClw",
+    "mt_T6nrrf2K43",
+    "mt_frDIaXzWbx",
+    "mt_p_jxNLdus4",
+    "mt_tHtjfjjFrl",
+    "mt_zBUcAPDRPM"
+   ],
+   "strands": {
+    "E1": 12
+   }
+  },
+  {
+   "id": "pack-264",
+   "spec": "docs/specs/264-speech-marks.md",
+   "title": "264. Speech Marks for the Puppets: direct speech, commas, parenthesis and hyphens",
+   "batch": "english",
+   "texts": [
+    "docs/content/264-speech-marks-text.md"
+   ],
+   "audits": [
+    "docs/source-audits/264-speech-marks.md"
+   ],
+   "topics": [
+    "mt_-mw3JeIjhU",
+    "mt_0QJoKWABdC",
+    "mt_0wUwxyBs5y",
+    "mt_70Ys4i1AB1",
+    "mt_AfIzLRvMgW",
+    "mt_QEr24lqzvH",
+    "mt_QpmVikVaqY",
+    "mt_VMS3kDQ8sA",
+    "mt_m3-eXac3aP",
+    "mt_ntqNLHsj5n",
+    "mt_u1-UfD0rTH",
+    "mt_uorNrPTh6U"
+   ],
+   "strands": {
+    "E2": 11,
+    "E1": 1
+   }
+  },
+  {
+   "id": "pack-265",
+   "spec": "docs/specs/265-magpie-takes-it-literally.md",
+   "title": "265. The Magpie Takes It Literally: figurative language, idioms, allusion and effect",
+   "batch": "english",
+   "texts": [
+    "docs/content/265-magpie-takes-it-literally-text.md"
+   ],
+   "audits": [
+    "docs/source-audits/265-magpie-takes-it-literally.md"
+   ],
+   "topics": [
+    "mt_DVSHx3YMkN",
+    "mt_E5YbLvMgLL",
+    "mt_IoGOSAQ8bz",
+    "mt_MlmIrLb_7x",
+    "mt_SUOhjmRqv9",
+    "mt_ZanQuV90qi",
+    "mt_fL1Xz8ostr",
+    "mt_furAIwoO9t",
+    "mt_hJW7hVflm3",
+    "mt_mLPEMpYb_R"
+   ],
+   "strands": {
+    "E2": 5,
+    "E3": 5
+   }
+  },
+  {
+   "id": "pack-266",
+   "spec": "docs/specs/266-grafting-bench.md",
+   "title": "266. The Grafting Bench: word families, verb prefixes, verb endings, Latin and Greek roots, and unknown words",
+   "batch": "english",
+   "texts": [
+    "docs/content/266-grafting-bench-text.md"
+   ],
+   "audits": [
+    "docs/source-audits/266-grafting-bench.md"
+   ],
+   "topics": [
+    "mt_T6nrrf2K43",
+    "mt_UEe3MC5RZc",
+    "mt_WZnwITSWr8",
+    "mt_p1imGSFgJT",
+    "mt_p3tZiUaWAa",
+    "mt_qw6mhOl-Qy",
+    "mt_saW7PxtPxw",
+    "mt_tHtjfjjFrl",
+    "mt_x_Lg4RASVU",
+    "mt_y8sicbhMci",
+    "mt_yBJyCfhtem"
+   ],
+   "strands": {
+    "E2": 8,
+    "E1": 3
+   }
+  },
+  {
+   "id": "pack-267",
+   "spec": "docs/specs/267-lending-shelf.md",
+   "title": "267. The Lending Shelf: book talk, recommending, comparing books, two stories on one topic, and reading wide",
+   "batch": "english",
+   "texts": [
+    "docs/content/267-lending-shelf-text.md"
+   ],
+   "audits": [
+    "docs/source-audits/267-lending-shelf.md"
+   ],
+   "topics": [
+    "mt_0MfpLj0Uhb",
+    "mt_9k1qcpvVi_",
+    "mt_jO0gHMk7Ti",
+    "mt_sUVOS2jH3J",
+    "mt_tX0R4-4WXy",
+    "mt_thsY1ZesaU",
+    "mt_yHQacItlhf"
+   ],
+   "strands": {
+    "E3": 7
+   }
+  },
+  {
+   "id": "pack-268",
+   "spec": "docs/specs/268-old-keepers-spellings.md",
+   "title": "268. The Old Keeper's Spellings: silent letters, Latin and French endings, -able and -ible, doubling after -fer, homophones, the Years 5-6 word list and long words by rule",
+   "batch": "english",
+   "texts": [
+    "docs/content/268-old-keepers-spellings-text.md"
+   ],
+   "audits": [
+    "docs/source-audits/268-old-keepers-spellings.md"
+   ],
+   "topics": [
+    "mt_2X9Cd38eSJ",
+    "mt_37QCuGOxFe",
+    "mt_4PA9IrxtCQ",
+    "mt_9hBs430cU4",
+    "mt_O2dS6gvClw",
+    "mt_U_HQXCnAaG",
+    "mt_XK7NYt61cO",
+    "mt_sJyZW4qYUG",
+    "mt_tHtjfjjFrl",
+    "mt_u3OuIXqmAo",
+    "mt_y8sicbhMci"
+   ],
+   "strands": {
+    "E1": 11
+   }
+  },
+  {
+   "id": "pack-269",
+   "spec": "docs/specs/269-clauses-and-joins.md",
+   "title": "269. Clauses and Joins: word jobs, relative clauses, sentence shapes and how sure",
+   "batch": "english",
+   "texts": [
+    "docs/content/269-clauses-and-joins-text.md"
+   ],
+   "audits": [
+    "docs/source-audits/269-clauses-and-joins.md"
+   ],
+   "topics": [
+    "mt_-tcJeAhK5k",
+    "mt_7oZ2YenzhX",
+    "mt_EbiGRVK8uR",
+    "mt_IdFxLz-UW9",
+    "mt_J5cx6S_eT9",
+    "mt_LN_g2b3d34",
+    "mt_N8CpN1EJrP",
+    "mt_N9zffZxuu5",
+    "mt_Of-WsrRQ8B",
+    "mt_S7CnyZCnxg",
+    "mt_T9IXrlxfx2",
+    "mt_VY3rBq8RyP",
+    "mt_YQ64pzcLDl",
+    "mt_ZO2iP89cld",
+    "mt_enj1sMcfOT",
+    "mt_uorNrPTh6U",
+    "mt_wq-1OJ_8s5"
+   ],
+   "strands": {
+    "E2": 17
+   }
+  },
+  {
+   "id": "pack-270",
+   "spec": "docs/specs/270-archive-reading-room.md",
+   "title": "270. The Archive Reading Room: two texts on one flood",
+   "batch": "english",
+   "texts": [
+    "docs/content/270-archive-reading-room-text.md"
+   ],
+   "audits": [
+    "docs/source-audits/270-archive-reading-room.md"
+   ],
+   "topics": [
+    "mt_-1okUh0Jdv",
+    "mt_8FwtdJzeDh",
+    "mt_KbCCmLmxYN",
+    "mt_OlhMP7ShFT",
+    "mt_OltpfaX7l6",
+    "mt_V6456X6pJE",
+    "mt_XnRhhEqJLJ",
+    "mt_aVZJhPbc_1",
+    "mt_fL1Xz8ostr",
+    "mt_iv-BJS9W60",
+    "mt_k-V37x3zsF",
+    "mt_kJ4xXKL_nO",
+    "mt_nKS_vCYrg3",
+    "mt_oVwNnjYPUY",
+    "mt_sMAcZW6vWM",
+    "mt_ujwtRoYJ34",
+    "mt_w4wKFP3jud"
+   ],
+   "strands": {
+    "E3": 17
+   }
+  },
+  {
+   "id": "pack-271",
+   "spec": "docs/specs/271-council-and-friend.md",
+   "title": "271. To the Council, To a Friend: register, formal words, standard forms, dialect in stories and a short speech",
+   "batch": "english",
+   "texts": [
+    "docs/content/271-council-and-friend-text.md"
+   ],
+   "audits": [
+    "docs/source-audits/271-council-and-friend.md"
+   ],
+   "topics": [
+    "mt_1ro8W1cZYn",
+    "mt_86DyHo9zO3",
+    "mt_OLwNsTI6C7",
+    "mt_S2fP8rUwrl",
+    "mt_U_8iVFZuHH",
+    "mt_WZnwITSWr8",
+    "mt_ay0qkGj0jg",
+    "mt_bkvB7QYKwg",
+    "mt_enj1sMcfOT",
+    "mt_h3vmvQW5Wa",
+    "mt_haNr13NIuN",
+    "mt_z07UNAIsNc"
+   ],
+   "strands": {
+    "E2": 8,
+    "E3": 2,
+    "E5": 2
+   }
+  },
+  {
+   "id": "pack-272",
+   "spec": "docs/specs/272-long-story.md",
+   "title": "272. The Long Story: character, structure, theme and evidence across two public-domain novels",
+   "batch": "english",
+   "texts": [
+    "docs/content/272-long-story-text.md"
+   ],
+   "audits": [
+    "docs/source-audits/272-long-story.md"
+   ],
+   "topics": [
+    "mt_1GF5MeNZPA",
+    "mt_Eehl12cSnN",
+    "mt_Hqz5y_tWz2",
+    "mt_II6iw4BmJI",
+    "mt_IX37F4rNed",
+    "mt_KmPZ5diLEP",
+    "mt_PetJM-AYz9",
+    "mt_WRlJ0-hAOG",
+    "mt_aVZJhPbc_1",
+    "mt_dmFnJzxKwz",
+    "mt_sMAcZW6vWM",
+    "mt_sUVOS2jH3J",
+    "mt_ujwtRoYJ34",
+    "mt_ukLvUD8DFA",
+    "mt_wGxq92Na5g",
+    "mt_yHQacItlhf"
+   ],
+   "strands": {
+    "E3": 16
+   }
+  },
+  {
+   "id": "pack-273",
+   "spec": "docs/specs/273-two-stories-of-one-flood.md",
+   "title": "273. Two Stories of One Flood: accounts, narrators, purpose and audience",
+   "batch": "english",
+   "texts": [
+    "docs/content/273-two-stories-of-one-flood-text.md"
+   ],
+   "audits": [
+    "docs/source-audits/273-two-stories-of-one-flood.md"
+   ],
+   "topics": [
+    "mt_5FREdVoS8s",
+    "mt_E_OryWIYkn",
+    "mt_Hqz5y_tWz2",
+    "mt_LCJNRaRXtW",
+    "mt_OltpfaX7l6",
+    "mt_V6456X6pJE",
+    "mt_aVZJhPbc_1",
+    "mt_dmFnJzxKwz",
+    "mt_j32D5DZX7x",
+    "mt_jIcgbCmziD",
+    "mt_x2sWtfTeYT"
+   ],
+   "strands": {
+    "E3": 11
+   }
+  },
+  {
+   "id": "pack-274",
+   "spec": "docs/specs/274-gazette-grammar.md",
+   "title": "274. The Gazette's Grammar: active and passive voice, the subjunctive, verb moods and the words for language",
+   "batch": "english",
+   "texts": [
+    "docs/content/274-gazette-grammar-text.md"
+   ],
+   "audits": [
+    "docs/source-audits/274-gazette-grammar.md"
+   ],
+   "topics": [
+    "mt_-tcJeAhK5k",
+    "mt_HCweOHWSiu",
+    "mt_IdFxLz-UW9",
+    "mt_N5tciHU8cE",
+    "mt_N5tiL3uIeq",
+    "mt_T9IXrlxfx2",
+    "mt_aVZJhPbc_1",
+    "mt_enj1sMcfOT",
+    "mt_gbTyzvnWzr",
+    "mt_hzkNpp2PdV",
+    "mt_k7VtbWdfDO",
+    "mt_u7Jxjjatkh",
+    "mt_wq-1OJ_8s5"
+   ],
+   "strands": {
+    "E2": 12,
+    "E3": 1
+   }
+  },
+  {
+   "id": "pack-275",
+   "spec": "docs/specs/275-listening-at-the-meeting.md",
+   "title": "275. Listening at the Meeting: reasons, paraphrase, building on, conclusions and a picture show",
+   "batch": "english",
+   "texts": [
+    "docs/content/275-listening-at-the-meeting-text.md"
+   ],
+   "audits": [
+    "docs/source-audits/275-listening-at-the-meeting.md"
+   ],
+   "topics": [
+    "mt_-DuXzMVVXQ",
+    "mt_A4YUbzUFan",
+    "mt_Cc-QHVo747",
+    "mt_LNYTNpJOGT",
+    "mt_VtqvUORa8K",
+    "mt_f8n4txtLej",
+    "mt_iodbOOmEQs",
+    "mt_on7FHCDmi-",
+    "mt_sMAcZW6vWM",
+    "mt_sXRHr7tfS5",
+    "mt_wwdRhPyz6s",
+    "mt_yrMniCJu_S"
+   ],
+   "strands": {
+    "E5": 11,
+    "E3": 1
+   }
+  },
+  {
+   "id": "pack-276",
+   "spec": "docs/specs/276-summer-show.md",
+   "title": "276. The Summer Show: poems, scripts and the stage",
+   "batch": "english",
+   "texts": [
+    "docs/content/276-summer-show-text.md"
+   ],
+   "audits": [
+    "docs/source-audits/276-summer-show.md"
+   ],
+   "topics": [
+    "mt_4A7FYmvVhA",
+    "mt_4GiE83rJF_",
+    "mt_4IxR66uGLc",
+    "mt_DVSHx3YMkN",
+    "mt_Hqz5y_tWz2",
+    "mt_OlhMP7ShFT",
+    "mt_V-ldQp56bF",
+    "mt_YNe6siFTFq",
+    "mt_ZBMcX2oRor",
+    "mt_aClzPBiS9k",
+    "mt_gR5_n99Ntt",
+    "mt_t06dHX2ZYw",
+    "mt_tIi6L1n7kF",
+    "mt_ujwtRoYJ34",
+    "mt_xsk3iuNVVI",
+    "mt_ylFTYS80d1"
+   ],
+   "strands": {
+    "E3": 10,
+    "E5": 3,
+    "E1": 2,
+    "E4": 1
+   }
+  },
+  {
+   "id": "pack-277",
+   "spec": "docs/specs/277-for-the-next-keeper.md",
+   "title": "277. For the Next Keeper: paragraphs, linking, revising, research, evidence, form and effect",
+   "batch": "english",
+   "texts": [
+    "docs/content/277-for-the-next-keeper-text.md"
+   ],
+   "audits": [
+    "docs/source-audits/277-for-the-next-keeper.md"
+   ],
+   "topics": [
+    "mt_4-vfMgmCVB",
+    "mt_4A4RpX-Go9",
+    "mt_82KKv0Fca3",
+    "mt_9lN0SpKlEH",
+    "mt_AvJMWQbDsr",
+    "mt_DVSHx3YMkN",
+    "mt_FW9_8F52bw",
+    "mt_HWYAspz-LK",
+    "mt_LMX-nZETLM",
+    "mt_OyOYHlZ2_T",
+    "mt_av-uRBrhwT",
+    "mt_hjtbA3g-Nn",
+    "mt_lIs10UMkPG",
+    "mt_nDAcXoPa0c",
+    "mt_nYU6x2E2T8",
+    "mt_o8ciHks8t2",
+    "mt_pis4novXWQ",
+    "mt_s6-6FYb5UQ",
+    "mt_sdmm_m60qX",
+    "mt_ukLvUD8DFA",
+    "mt_uvILgZq9HN",
+    "mt_v5DyOEpbbr"
+   ],
+   "strands": {
+    "E4": 17,
+    "E2": 3,
+    "E3": 2
+   }
+  },
+  {
+   "id": "pack-278",
+   "spec": "docs/specs/278-exchange-manifest.md",
+   "title": "278. The Exchange Manifest: lists, bullets, joined clauses, titles and layout",
+   "batch": "english",
+   "texts": [
+    "docs/content/278-exchange-manifest-text.md"
+   ],
+   "audits": [
+    "docs/source-audits/278-exchange-manifest.md"
+   ],
+   "topics": [
+    "mt_AHAFw-atka",
+    "mt_AvJMWQbDsr",
+    "mt_Q2Eud_PPz6",
+    "mt_lsO9O-_eZH",
+    "mt_m3-eXac3aP",
+    "mt_ntqNLHsj5n",
+    "mt_uycuqPaiJ1",
+    "mt_wUyAZJikAA",
+    "mt_wq-1OJ_8s5",
+    "mt_xYjD_kA70s"
+   ],
+   "strands": {
+    "E2": 8,
+    "E4": 2
+   }
+  }
+ ],
+ "kinds_of_play": [
+  {
+   "id": "kind-115",
+   "spec": "docs/specs/115-rhythm-studio.md",
+   "title": "Rhythm Studio",
+   "batch": "kind-of-play",
+   "texts": [
+    "docs/content/115-rhythm-studio-text.md"
+   ],
+   "audits": [],
+   "topics": [
+    "mt_k2WE0-22-4"
+   ],
+   "strands": {
+    "M3": 1
+   }
+  },
+  {
+   "id": "kind-116",
+   "spec": "docs/specs/116-field-guide-almanac.md",
+   "title": "Field Guide Almanac",
+   "batch": "kind-of-play",
+   "texts": [
+    "docs/content/116-field-guide-almanac-text.md"
+   ],
+   "audits": [],
+   "topics": [
+    "mt_1J5fwxNDxL",
+    "mt_4V-vYhFUcm",
+    "mt_5l7iGkf1Tp",
+    "mt_AylKwhbDWM",
+    "mt_BI6oGIO-xM",
+    "mt_ByXgbTld6R",
+    "mt_ChjMU2GDJa",
+    "mt_Gm12BzcCfX",
+    "mt_HZvTriQWTh",
+    "mt_LQt4vnKeB4",
+    "mt_NYsz6QgaaE",
+    "mt_PiWZA8Z0ZJ",
+    "mt_Wa44s-f8Ws",
+    "mt_ZFwPZaDJ0_",
+    "mt_brgde1Vx0P",
+    "mt_c29FaCTNsx",
+    "mt_go5i87u2b9",
+    "mt_r8XnXwRA6g",
+    "mt_u5HkSxZECM",
+    "mt_xppl18avyY",
+    "mt_yR1moI5kX1"
+   ],
+   "strands": {
+    "M6": 5,
+    "S8": 5,
+    "S3": 4,
+    "S7": 4,
+    "S1": 2,
+    "S2": 1
+   }
+  },
+  {
+   "id": "kind-117",
+   "spec": "docs/specs/117-spanish-river-market.md",
+   "title": "The River Market (Spanish)",
+   "batch": "kind-of-play",
+   "texts": [
+    "docs/content/117-river-market-text.md"
+   ],
+   "audits": [],
+   "topics": [],
+   "strands": {}
+  },
+  {
+   "id": "kind-121",
+   "spec": "docs/specs/121-games-table.md",
+   "title": "The Games Table",
+   "batch": "kind-of-play",
+   "texts": [
+    "docs/content/121-games-table-text.md"
+   ],
+   "audits": [],
+   "topics": [
+    "mt_95zxYqpP7m",
+    "mt_IwEOCN6bL1",
+    "mt_PpWSHA-0kv",
+    "mt_TDUpy57QVM",
+    "mt_iyovKgZC1q",
+    "mt_jCy07DyBNU",
+    "mt_mQcWGh02no",
+    "mt_q7zxOloj_L",
+    "mt_zMEvtigoM3",
+    "mt_zxST3MarI9"
+   ],
+   "strands": {
+    "M7": 5,
+    "L2": 3,
+    "M1": 2
+   }
+  },
+  {
+   "id": "kind-122",
+   "spec": "docs/specs/122-lost-and-found-mysteries.md",
+   "title": "The Lost and Found Board (mysteries)",
+   "batch": "kind-of-play",
+   "texts": [
+    "docs/content/122-lost-and-found-text.md"
+   ],
+   "audits": [],
+   "topics": [
+    "mt_GugVunb2lI",
+    "mt_Hw70LI5xza",
+    "mt_QrVF5n7vci",
+    "mt_lp3qyEujIv",
+    "mt_obF-6VYRya"
+   ],
+   "strands": {
+    "S1": 3,
+    "E3": 2
+   }
+  },
+  {
+   "id": "kind-123",
+   "spec": "docs/specs/123-clockwork-mill.md",
+   "title": "The Clockwork Mill",
+   "batch": "kind-of-play",
+   "texts": [
+    "docs/content/123-clockwork-mill-text.md"
+   ],
+   "audits": [],
+   "topics": [
+    "mt_XbGfVhfiUz",
+    "mt__p5n8z5soJ"
+   ],
+   "strands": {
+    "C1": 2
+   }
+  },
+  {
+   "id": "kind-124",
+   "spec": "docs/specs/124-bank-builder.md",
+   "title": "The Bank Builder",
+   "batch": "kind-of-play",
+   "texts": [
+    "docs/content/124-bank-builder-text.md"
+   ],
+   "audits": [],
+   "topics": [
+    "mt_6EfevRyeFW",
+    "mt_JmMtZCifJB",
+    "mt_KsKLVW_ssY",
+    "mt_URezjbU-6f",
+    "mt_iiUdDUEEGY",
+    "mt_m6UaSmrQVG"
+   ],
+   "strands": {
+    "S7": 6
+   }
+  },
+  {
+   "id": "kind-125",
+   "spec": "docs/specs/125-sign-painter.md",
+   "title": "The Sign Painter",
+   "batch": "kind-of-play",
+   "texts": [
+    "docs/content/125-sign-painter-text.md"
+   ],
+   "audits": [],
+   "topics": [
+    "mt_KJeEeTutJI",
+    "mt_MqqR7VUoz1",
+    "mt_PifbJOuXrG",
+    "mt_SH7QgFl8-v",
+    "mt_WXW0hjNhph",
+    "mt_XjwUlmxdCT",
+    "mt_gLy3ZgZWiN",
+    "mt_hR2Y7NhMSY",
+    "mt_hRZyKvz1KN",
+    "mt_lxaM6iVpdr",
+    "mt_qzGADV-NGe"
+   ],
+   "strands": {
+    "M5": 8,
+    "S6": 3
+   }
+  },
+  {
+   "id": "kind-126",
+   "spec": "docs/specs/126-shape-puzzles.md",
+   "title": "The Shape Bench",
+   "batch": "kind-of-play",
+   "texts": [
+    "docs/content/126-shape-puzzles-text.md"
+   ],
+   "audits": [],
+   "topics": [
+    "mt_KJeEeTutJI",
+    "mt_MqqR7VUoz1",
+    "mt_Qcp2d_kuta",
+    "mt_XjwUlmxdCT",
+    "mt_mnEVZNkX3p",
+    "mt_vnJEztczji"
+   ],
+   "strands": {
+    "M5": 6
+   }
+  },
+  {
+   "id": "kind-127",
+   "spec": "docs/specs/127-four-beds.md",
+   "title": "The Four Beds",
+   "batch": "kind-of-play",
+   "texts": [
+    "docs/content/127-four-beds-text.md"
+   ],
+   "audits": [],
+   "topics": [
+    "mt_0ajzcoKAKw",
+    "mt_3v0VNkwquK",
+    "mt_R6YoRXkRxS",
+    "mt_lutxvMlkwS",
+    "mt_yhhprm7dZK"
+   ],
+   "strands": {
+    "S2": 2,
+    "S7": 2,
+    "S3": 1
+   }
+  },
+  {
+   "id": "kind-128",
+   "spec": "docs/specs/128-out-and-about.md",
+   "title": "Out and About (off-screen missions)",
+   "batch": "kind-of-play",
+   "texts": [
+    "docs/content/128-out-and-about-text.md"
+   ],
+   "audits": [],
+   "topics": [
+    "mt_e3-_toGuWf",
+    "mt_yhhprm7dZK"
+   ],
+   "strands": {
+    "S5": 1,
+    "S7": 1
+   }
+  }
+ ]
+}
