@@ -1,6 +1,6 @@
 # 634 · Both Ways film text and picture contract
 
-Owner-picked Motion film, *Both Ways Across Willow Bridge*, take A (LG-33, picked 2026-11-09). Six captions, copied from its companion SRT; times below are seconds. Use the same text for the readable transcript and the VTT. The film is silent. Burned-in captions match these lines character for character (LG-33 receipt).
+Owner-picked Motion film, *Both Ways Across Willow Bridge*, take A (LG-33, picked 2026-11-09). Six captions, copied from its companion SRT; times below are seconds. Use the same text for the readable transcript and the VTT. The film is silent. Burned-in captions match these lines character for character (LG-33 receipt). This text serves both homes in [634](../specs/634-both-ways-film.md): the Library ending and the world's Act III ending. The world copies the same wording into its content pack, keyed by code; the VTT is one shared file.
 
 | Start | End | Caption |
 | --- | --- | --- |
