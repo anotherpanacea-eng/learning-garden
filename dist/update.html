@@ -17,7 +17,8 @@
     a, button { font: inherit; font-weight: 700; padding: .65rem 1rem; cursor: pointer;
       display: inline-block; color: #174f45; border-radius: 1rem; border: 2px solid;
       background: #fff5d6; margin: 0 .2rem .5rem 0; text-decoration: none; }
-    a { background: #174f45; color: white; border-color: #174f45; }
+    [hidden] { display: none; }
+    a, #reopen { background: #174f45; color: white; border-color: #174f45; }
     button:disabled { opacity: .65; cursor: wait; }
     :focus-visible { outline: 3px solid #863a78; outline-offset: 2px; }
     aside { border-top: 1px solid #ddbd87; padding-top: .8rem; font-size: .95rem; }
@@ -28,13 +29,16 @@
     <small>After the Storm</small>
     <h1>Update Willowbank</h1>
     <p role="status">Checking for the latest world…</p>
-    <a href="/world/">Open Willowbank</a>
+    <a href="/world/" hidden>Open Willowbank</a>
+    <button id="reopen" type="button" hidden>Update and reopen</button>
     <button type="button" disabled>Check again</button>
     <aside>Your farms stay in the browser where you saved them. Keep this page open for the check. You don’t need to clear website data.</aside>
   </main>
   <script>
     const statusLine = document.querySelector('[role=status]');
-    const button = document.querySelector('button');
+    const openGame = document.querySelector('a');
+    const reopen = document.getElementById('reopen');
+    const button = document.querySelector('button:not(#reopen)');
     const workerPath = '/world/offline-worker.js';
     const pause = ms => new Promise(resolve => setTimeout(resolve, ms));
 
@@ -55,7 +59,7 @@
       const registration = await navigator.serviceWorker?.getRegistration('/world/');
       // A broader home registration can match the address, too. Leave it alone.
       if (registration?.scope !== new URL('/world/', location.origin).href) {
-        return 'There’s no offline world to update here. Open Willowbank while connected.';
+        return {message: 'There’s no offline world to update here. Open Willowbank while connected.'};
       }
       const response = await fetch(workerPath, {cache: 'no-store', redirect: 'error'});
       if (!response.ok) throw new Error();
@@ -71,28 +75,86 @@
       if (files.fingerprint !== published) throw new Error();
       if (!files.ready) files = await checkFiles(worker, 'retry');
       if (!files.ready || files.fingerprint !== published) throw new Error();
-      if (registration.waiting === worker) {
-        return 'Update downloaded. Check every other Willowbank tab for “Farm saved.” or save a copy before closing it. A copy may miss newer progress. Close those game tabs, keep this page open, then tap Check again.';
-      }
-      if (registration.active !== worker || worker.state !== 'activated') throw new Error();
-      return 'Willowbank is up to date and ready offline. Open the world to play.';
+      if (registration.waiting === worker) return {registration, worker, published};
+      if (registration.active !== worker || worker.state !== 'activated' ||
+          registration.waiting || registration.installing) throw new Error();
+      return {message: 'Willowbank is up to date and ready offline. Open the world to play.'};
+    }
+
+    let pending;
+    let waiting = null;
+    const guide = 'Keep this page open. In each other Willowbank tab, check for “Farm saved.” or save a copy before closing it. A copy may miss newer progress.';
+
+    function failed() {
+      pending = null;
+      reopen.hidden = openGame.hidden = true;
+      statusLine.textContent = 'Couldn’t confirm the latest world. Check your connection and try again.';
     }
 
     async function start() {
+      pending = null;
+      reopen.hidden = openGame.hidden = true;
       button.disabled = true;
       statusLine.textContent = 'Checking for the latest world…';
       let timer;
       try {
         const timeout = new Promise((_, reject) => { timer = setTimeout(reject, 60000); });
-        statusLine.textContent = await Promise.race([check(), timeout]);
+        const result = await Promise.race([check(), timeout]);
+        if (result.worker) {
+          pending = result;
+          statusLine.textContent = 'Update downloaded. Choose Update and reopen to switch when your other game tabs close. ' + guide;
+          reopen.hidden = false;
+        } else {
+          statusLine.textContent = result.message;
+          openGame.hidden = false;
+        }
       } catch {
-        statusLine.textContent = 'Couldn’t confirm the update. Check your connection and try again. Opening Willowbank now may show the older world.';
+        failed();
       } finally {
         clearTimeout(timer);
         button.disabled = false;
       }
     }
-    button.onclick = start;
+
+    async function updateAndReopen() {
+      if (!pending || waiting) return;
+      const request = new AbortController();
+      const {registration, worker, published} = pending;
+      waiting = request;
+      reopen.hidden = true;
+      button.textContent = 'Cancel';
+      button.focus();
+      statusLine.textContent = 'Waiting for the other game tabs to close. Willowbank will open here automatically. ' + guide;
+      try {
+        // Old tabs keep their own files and unsaved work until the player closes them.
+        while (worker.state === 'installed' || worker.state === 'activating') {
+          await pause(400);
+          if (request.signal.aborted) return;
+        }
+        if (worker.state !== 'activated') throw new Error();
+        statusLine.textContent = 'Checking the new world before opening…';
+        const files = await checkFiles(worker);
+        if (request.signal.aborted) return;
+        if (!files.ready || files.fingerprint !== published || registration.active !== worker ||
+            worker.state !== 'activated' || registration.waiting || registration.installing) throw new Error();
+        location.replace('/world/');
+      } catch {
+        if (request.signal.aborted) return;
+        waiting = null;
+        button.textContent = 'Check again';
+        failed();
+      }
+    }
+
+    reopen.onclick = updateAndReopen;
+    button.onclick = () => {
+      if (!waiting) return start();
+      waiting.abort();
+      waiting = null;
+      button.textContent = 'Check again';
+      reopen.hidden = false;
+      statusLine.textContent = 'Reopening cancelled. Choose Update and reopen when you’re ready. ' + guide;
+    };
     start();
   </script>
 </body>

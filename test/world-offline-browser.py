@@ -4,6 +4,7 @@ import hashlib
 import http.server
 import json
 import os
+import re
 from pathlib import Path
 import runpy
 from tempfile import TemporaryDirectory
@@ -281,24 +282,25 @@ def verify_update_link(browser):
         server.generation, server.fault = 'blue', 'missing'
         again.tap()
         expect(status).to_contain_text('Couldn’t confirm', timeout=15000)
+        expect(helper.locator('a[href="/world/"]')).to_be_hidden()
         assert worker_info(page)['fingerprint'] == AMBER
         server.fault = None
         again.tap()
         expect(status).to_contain_text('Farm saved.', timeout=15000)
         assert worker_info(page)['fingerprint'] == AMBER
-        page.close()
-        helper.wait_for_function("""async () => {
-          const r = await navigator.serviceWorker.getRegistration('/world/');
-          return !r.waiting && r.active?.state === 'activated';
-        }""")
-        again.tap()
-        expect(status).to_contain_text('up to date', timeout=15000)
-        # Even with the current worker installed a cached tile can go missing.
+        expect(helper.locator('a[href="/world/"]')).to_be_hidden()
+        helper.get_by_role('button', name='Update and reopen').tap()
+        expect(status).to_contain_text('Waiting')
+        # Losing a tile while waiting must prevent automatic navigation after activation.
         assert helper.evaluate("""async name =>
             (await caches.open(name)).delete('/world/maps/farm-tiles.png')""", 'lg-world-offline-' + BLUE)
+        page.close()
+        expect(status).to_contain_text('Couldn’t confirm', timeout=15000)
+        expect(helper).to_have_url(origin + '/update.html')
         server.fault = 'missing'
         again.tap()
         expect(status).to_contain_text('Couldn’t confirm', timeout=15000)
+        expect(helper.locator('a[href="/world/"]')).to_be_hidden()
         server.fault = None
         again.tap()
         expect(status).to_contain_text('up to date', timeout=15000)
@@ -310,14 +312,62 @@ def verify_update_link(browser):
     print('Update link: fresh, incomplete, waiting, close and offline return passed.')
 
 
+def verify_reopen(browser):
+    with fixture_server() as (server, origin):
+        context = browser.new_context(viewport={'width': 320, 'height': 480}, has_touch=True)
+        first = open_amber(context, origin)
+        second = context.new_page()
+        second.goto(origin + '/world/')
+        assert_pair(second, AMBER, 'amber', 'gold', [2, 4])
+        server.generation, server.fault = 'blue', None
+        helper = context.new_page()
+        helper.goto(origin + '/update.html')
+        reopen = helper.get_by_role('button', name='Update and reopen')
+        expect(reopen).to_be_visible(timeout=15000)
+        expect(helper.locator('a[href="/world/"]')).to_be_hidden()
+        assert helper.evaluate('document.documentElement.scrollWidth <= innerWidth')
+        reopen.tap()
+        expect(helper.get_by_role('status')).to_contain_text('Waiting')
+        first.close()
+        assert_pair(second, AMBER, 'amber', 'gold', [2, 4])
+        helper.get_by_role('button', name='Cancel').tap()
+        second.close()
+        helper.wait_for_function("""async () => {
+          const r = await navigator.serviceWorker.getRegistration('/world/');
+          return !r.waiting && r.active?.state === 'activated';
+        }""")
+        expect(helper.get_by_role('status')).to_contain_text('cancelled')
+        expect(helper).to_have_url(origin + '/update.html')
+        context.set_offline(True)
+        reopen.tap()
+        helper.wait_for_url(origin + '/world/', timeout=12000)
+        assert_pair(helper, BLUE, 'blue', 'teal', [6, 2])
+        context.close()
+    print('Update and reopen: two old tabs, cancel, offline activation and verified return passed.')
+
+
 def verify_actual_world(browser):
     with walking['serve_world']() as server:
         requests = []
         handler = server.RequestHandlerClass
 
+        # Give the first install its own generation while keeping all real game files.
+        prior = True
+        worker = (ROOT / 'dist/world/offline-worker.js').read_bytes()
+        previous = hashlib.sha256(worker).hexdigest().encode()
+
         class Observed(handler):
             def do_GET(self):
-                requests.append(urlsplit(self.path).path)
+                path = urlsplit(self.path).path
+                requests.append(path)
+                if prior and path == '/world/offline-worker.js':
+                    data = re.sub(rb'"fingerprint": *"[0-9a-f]{64}"', b'"fingerprint": "' + previous + b'"', worker, count=1)
+                    self.send_response(200)
+                    self.send_header('Content-Type', 'text/javascript')
+                    self.send_header('Cache-Control', 'no-store')
+                    self.end_headers()
+                    self.wfile.write(data)
+                    return
                 super().do_GET()
 
         server.RequestHandlerClass = Observed
@@ -345,14 +395,26 @@ def verify_actual_world(browser):
             farm['tap'](page, 'Retry offline download')
             expect(status).to_have_text('This world is ready offline.', timeout=15000)
             farm['create'](page, 'Sunflower')
-            page.close()
-
+            saved = farm['get_farms'](page)
+            page.reload()
+            assert worker_info(page)['fingerprint'] == previous.decode()
+            prior = False
+            helper = context.new_page()
+            helper.goto(origin + '/update.html')
+            helper.get_by_role('button', name='Update and reopen').tap(timeout=20000)
+            expect(helper.get_by_role('status')).to_contain_text('Waiting')
+            assert farm['get_farms'](page) == saved
             server.shutdown()
             server.server_close()
             context.set_offline(True)
             before = len(requests)
-            page = context.new_page()
-            farm['begin'](page, origin)
+            page.close()
+            page = helper
+            page.wait_for_url(origin + '/world/', timeout=15000)
+            assert worker_info(page)['fingerprint'] != generation
+            page.wait_for_function('() => window.__worldWalk?.()')
+            walking['start_opening'](page)
+            assert farm['get_farms'](page) == saved
             farm['pick_farm'](page, 'Sunflower')
             for x, y, name in [(312, 312, 'Pick a moonpetal'), (552, 312, 'Pick a moonpetal'), (456, 408, 'Pick an acorn')]:
                 farm['reach'](page, x, y, name)
@@ -387,6 +449,7 @@ def main():
             verify_first_install(browser)
             verify_updates(browser)
             verify_update_link(browser)
+            verify_reopen(browser)
             verify_actual_world(browser)
         verify_interruption(pw.chromium, options)
 
