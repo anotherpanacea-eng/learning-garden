@@ -47,7 +47,9 @@ export function attachWelcome(scene, pause) {
       <h1 id="welcome-title">After the Storm</h1>
       <p id="welcome-story">A storm flooded the dragons’ island. They fled through Willowbank and knocked down the barn. Now Pip the fox has found a soggy parcel.</p>
       <p id="welcome-tip">Follow the yellow arrow to help fix the barn. Tap <strong>Story</strong> to open Pip’s parcel.</p>
-      <button type="button" autofocus>Start</button>
+      <p id="welcome-save">Only farms save your progress.</p>
+      <button type="button" autofocus aria-describedby="welcome-save">Start a farm</button>
+      <button type="button" id="welcome-explore" aria-describedby="welcome-save">Just explore</button>
     </section>`;
   document.body.append(dialog);
   const button = dialog.querySelector('button');
@@ -56,7 +58,10 @@ export function attachWelcome(scene, pause) {
     if (dialog.open) return;
     pause();
     finish = start;
-    button.textContent = start ? 'Start' : 'Back to the valley';
+    button.textContent = start ? 'Start a farm' : 'Back to the valley';
+    explore.hidden = dialog.querySelector('#welcome-save').hidden = !start;
+    if (start) button.setAttribute('aria-describedby', 'welcome-save');
+    else button.removeAttribute('aria-describedby');
     dialog.showModal();
     const art = new Image();
     art.src = new URL('./art/flooded-island.webp', import.meta.url);
@@ -67,15 +72,17 @@ export function attachWelcome(scene, pause) {
     };
     stop = showPicture(scene, dialog.querySelector('canvas'), opening, {scene: 'storm', song}, 4700);
   }
-  function close() {
+  function close(keep = false) {
     if (!dialog.open) return;
     stop?.();
     dialog.close();
-    finish?.();
+    finish?.(keep);
     finish = undefined;
     document.getElementById('farm').focus({preventScroll: true});
   }
-  button.onclick = close;
+  const explore = dialog.querySelector('#welcome-explore');
+  button.onclick = () => close(true);
+  explore.onclick = () => close();
   dialog.oncancel = e => { e.preventDefault(); close(); };
   replay.onclick = () => {
     if (document.body.dataset.visit !== 'playing') return;

@@ -20,7 +20,7 @@ SAVED_TOWN = '{"school":"fire","repaired":{"barn":{"colour":2}},"bag":{"petal":3
 def start_opening(page):
     page.wait_for_function('() => document.body.dataset.visit')
     if page.evaluate('() => document.body.dataset.visit') == 'welcoming':
-        page.locator('#welcome button').click()
+        page.locator('#welcome-explore').click()
 
 
 def explore(page):

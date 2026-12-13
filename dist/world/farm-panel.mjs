@@ -372,7 +372,10 @@ export function attachFarmPanel(round, welcome, refreshRound, resetWalk) {
     if (farms?.length !== 0) return void openPicker();
     if (earlierTown() !== null) return enter(null);
     document.body.dataset.visit = 'welcoming';
-    welcome.open(() => enter(null));
+    welcome.open(keep => {
+      enter(null);
+      if (keep) void keepHere(() => gear.focus({preventScroll: true}));
+    });
   });
   return {
     changed() { if (owner) queueSave({progress: applyRound(owner.progress, round)}); },

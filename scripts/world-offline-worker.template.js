@@ -45,8 +45,8 @@ async function serve(url, navigation) {
   } catch {
     if (!navigation) return new Response('This world file is unavailable.', {status: 503});
     return new Response('<!doctype html><html lang="en"><meta charset="utf-8"><title>World unavailable</title>' +
-      '<h1>The world could not open.</h1><p>Reconnect and try again. If a world update is waiting, close the world ' +
-      'in your other tabs and reopen it. Saved farms are kept separately from the world files.</p><a href="./">Try again</a></html>',
+      '<h1>The world could not open.</h1><p>Reconnect and try again. Before closing other world tabs for an update, ' +
+      'check for “Farm saved.” or save a copy in each one. A copy may miss newer progress. Then reopen the world.</p><a href="./">Try again</a></html>',
     {status: 503, headers: {'Content-Type': 'text/html; charset=utf-8'}});
   }
 }

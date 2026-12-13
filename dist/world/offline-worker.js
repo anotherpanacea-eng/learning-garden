@@ -1,6 +1,6 @@
 /* Generated for dist/world by scripts/build-world-offline.mjs. */
 const generation = {
-  "fingerprint": "44199c3def0cdda3ca003b509c05cc55beb27d271ea3d982634e3ca58b5df5b0",
+  "fingerprint": "7d4ad40d8644081d36a09df219ff132e8a942e961693d1d63defff5feaa6c9da",
   "assets": [
     [
       "../act-two-content.mjs",
@@ -256,11 +256,11 @@ const generation = {
     ],
     [
       "farm-data.mjs",
-      "ab49a870d83698df4d422bf76e3a6124257522fc7847731334f8f532efb6b6ca"
+      "06ea818a3a4272c2c247e324f97ccef1337de3c49afb1dc381db43cca093b681"
     ],
     [
       "farm-panel.mjs",
-      "5065c2f5d3f55b3da33b009b29727f2d20316b52955fd99c36d53a2195b46131"
+      "18fc3bade89231962e17a4e4a332789df0271d43c4cb1146c56d87af552da394"
     ],
     [
       "farm-store.mjs",
@@ -448,7 +448,7 @@ const generation = {
     ],
     [
       "offline.mjs",
-      "91349a4ff6c853c9262f15d7807ad3f4d42fb6d37971d17170c0c7c94663d693"
+      "2f65dcce8829de6178b2a307787eae1d6d21f66aa62e90f158d3a5109467322b"
     ],
     [
       "orchard-coins.mjs",
@@ -692,11 +692,11 @@ const generation = {
     ],
     [
       "welcome.css",
-      "eab05b11b0a04881b52a7689e8d3ea4eef13e030551798dacc7f1a3585ccf32b"
+      "a4db8c3495e786a884d7a92ca74d0ca5ade2c283b8b574cb591b073f273b61ff"
     ],
     [
       "welcome.mjs",
-      "bac5693b83955fcb14503c38332c1c6062d13f7138fd703859bbbe3706720e93"
+      "1ea3dc1675b128c2ec2850d62713680c9a6f332cb27ea19ac7050c4ff59e90d7"
     ],
     [
       "whale.css",
@@ -765,8 +765,8 @@ async function serve(url, navigation) {
   } catch {
     if (!navigation) return new Response('This world file is unavailable.', {status: 503});
     return new Response('<!doctype html><html lang="en"><meta charset="utf-8"><title>World unavailable</title>' +
-      '<h1>The world could not open.</h1><p>Reconnect and try again. If a world update is waiting, close the world ' +
-      'in your other tabs and reopen it. Saved farms are kept separately from the world files.</p><a href="./">Try again</a></html>',
+      '<h1>The world could not open.</h1><p>Reconnect and try again. Before closing other world tabs for an update, ' +
+      'check for “Farm saved.” or save a copy in each one. A copy may miss newer progress. Then reopen the world.</p><a href="./">Try again</a></html>',
     {status: 503, headers: {'Content-Type': 'text/html; charset=utf-8'}});
   }
 }

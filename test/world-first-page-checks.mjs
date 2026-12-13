@@ -77,6 +77,18 @@ assert.equal(previewCopy(makeCopy(emptyProgress())).progress.story, undefined);
 const library = {keeperStory: {act: 4, page: 2}, notes: ['synthetic fixture']};
 const libraryBefore = structuredClone(library);
 const round = new CauldronRound();
+// Open a farm from a newer build, collect something, then advance a known
+// story choice. Future fields survive locally and stay out of portable copies.
+const future = {...base, story: {page: true, futurePage: {found: true}, futureOffer: true}};
+loadRound(round, future);
+assert.deepEqual(round.story, {page: true});
+round.bag.petal++;
+const picked = applyRound(future, round);
+assert.deepEqual(picked.story, future.story);
+round.story.reading = 'longer';
+const resumed = applyRound(picked, round);
+assert.deepEqual(resumed.story, {...future.story, reading: 'longer'});
+assert.deepEqual(JSON.parse(makeCopy(resumed)).progress.story, {page: true, reading: 'longer'});
 const source = {...base, story: {parcel: true, tables: 5, reading: 'original'}};
 loadRound(round, source);
 round.story = {...round.story, tables: 6};
