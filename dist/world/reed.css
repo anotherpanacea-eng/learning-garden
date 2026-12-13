@@ -42,6 +42,8 @@
 #reed-move button[aria-disabled=true] { color: #785c42; background: #f1ddbc; box-shadow: none; }
 #reed-value { min-width: 32px; font-weight: 700; text-align: center; font-variant-numeric: tabular-nums; }
 #reed-compare button { background: #ffd47b; }
+#reed-compare button:disabled { background: #f9ebc7; opacity: .8; box-shadow: none; }
+#reed-compare button[aria-pressed=true] { color: #fffbe2; background: #215c54; border-color: #184640; opacity: 1; }
 #wax button { touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none; display: flex; align-items: center; justify-content: center; gap: 4px; }
 #wax svg, #held-seal svg, #mail-seal svg {
   padding: 3px; width: 29px; height: 29px; border-radius: 50%;

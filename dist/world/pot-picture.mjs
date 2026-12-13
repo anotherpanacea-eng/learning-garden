@@ -8,7 +8,7 @@ export function paintPot(c, view, t) {
   const colour = view.color || '#ffb628';
   const pulse = sin(t * PI);
   const stirring = event === 'stir';
-  const wet = view.water && !stirring && !potion;
+  const wet = view.water && !potion;
   const metal = '#652f29';
   const copper = '#d28044';
   c.save();
@@ -379,6 +379,42 @@ export function paintPot(c, view, t) {
     });
   }
 
+  // The puff looks towards one thing the player can add. The request is
+  // above the rim so it can't be mistaken for an item already in the mix.
+  function askForMore() {
+    const rise = Math.min(1, t * 2.5);
+    const bounce = sin(PI * rise);
+    at(366, 79 - 42 * rise - 5 * bounce, rise + .1 * bounce, () => {
+      halo(8, 1, 66, '#ffe594bd');
+      const edge = '#714442';
+      // Cool shadows on the billows and a curl coming up from the copper lip.
+      path('M-8 20Q-22 25 -9 32Q-25 31 -21 22Q-39 25 -39 10Q-55 -9 -32 -15Q-25 -34 -8 -23Q10 -43 22 -19Q44 -21 41 -2Q55 10 37 18Q28 30 14 21Q1 29 -8 20Z',
+        wash(-26, 30, '#ffffea', '#fff4c7', '#edb287'), edge, 2.5);
+      line('M-33 -7Q-30 -13 -25 -11Q-23 -23 -13 -19M-4 -17Q5 -28 14 -18', 'white', 4);
+      for (const x of [-7, 17]) {
+        oval(x, -3, 7, 9.5, '#fffef2', edge, .08);
+        oval(x + 2, -3, 4.8, 7, '#402b41');
+        oval(x + 3, -6, 1.7, 2, 'white');
+        oval(x < 0 ? x - 10 : x + 10, 7, 7, 3.6, '#ff9b7a');
+      }
+      oval(7, 12, 5, 6, '#642d39', ink);
+      oval(6, 15, 3, 2, '#f6927a');
+      line('M-31 13q-15 8-23-9m-1 1l-6 0m6 0-3-7', edge, 3);
+      oval(48, 5, 3.5, 3.5, cream, edge);
+      oval(60, 1, 5, 5, cream, edge);
+      at(99, 0, Math.min(1, t * 3), () => {
+        oval(0, 0, 31, 31, '#fff9df', edge);
+        oval(0, 0, 28, 28, '#fff4cc', '#ecb657');
+        if (problem === 'water-less') {
+          path('M0 -23C-6 -11 -16 -2 -16 6A16 16 0 0 0 16 6C16 -2 6 -11 0 -23Z',
+            wash(-21, 22, '#affdff', '#4dcaee', '#3282ca'), '#294e80', 2.5);
+          line('M-10 6q-1-4 4-9', '#fafffb', 4);
+          shine(8, -7, .53);
+        } else ingredient(item, 0, 0, 39);
+      });
+    });
+  }
+
   function surprise() {
     const extra = problem === 'more';
     const frog = extra && item === 'mushroom', squirrel = extra && item === 'acorn';
@@ -420,7 +456,6 @@ export function paintPot(c, view, t) {
       path('M-30 13C-49 9 -44 -15 -28 -13Q-25 -33 -8 -24Q5 -46 20 -22Q41 -21 34 -3Q49 16 21 22Q9 31 -9 22Q-30 29 -30 13Z',
         '#fff4d8', '#92604d', 2);
       line('M-42 -17Q-63 -11 -71 -24M41 1Q61 10 69 -3', cream, 4);
-      if (problem === 'water-less') path('M34 -19Q57 8 38 9Q20 8 34 -19', '#6ed4fd', '#2a6c9b', 2);
     }
     for (const s of [-1, 1]) {
       const y = crab || frog ? -20 : -5;
@@ -434,14 +469,17 @@ export function paintPot(c, view, t) {
 
   yard();
   cauldron();
-  if (!potion && (!stirring || t === 1)) spoon();
-  if (!potion && !stirring) ingredients();
+  if (!potion && (!stirring || t === 1)) {
+    spoon();
+    ingredients();
+  }
   if (event === 'pour' && wet && t > 0 && t < 1) pour();
   if (stirring && t < 1) swirl();
   if (potion) bottle();
   else if (stirring && problem && t > 0) {
     const pop = Math.min(1, t * 3);
     if (problem === 'water-more') splash(pop);
+    else if (problem === 'water-less' || problem === 'less') askForMore();
     else at(360, 76 - pop * 18 - pulse * 11, pop, () => {
       c.rotate(.085 * sin(t * PI * 3));
       surprise();

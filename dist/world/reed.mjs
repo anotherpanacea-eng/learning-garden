@@ -33,8 +33,15 @@ export function attachReed(round, farms, refresh, audio, toDock) {
     main.textContent = later ? 'Morning' : pinned ? 'Later' : 'Pin';
     next.hidden = false;
     next.textContent = practice ? change === 'same' ? 'A rise' : 'No change' : 'Next';
-    kept.hidden = !!practice || !round.marsh;
-    compare.hidden = !later || found || !!practice;
+    // Leave the comparison under the player's finger. On a double tap,
+    // Help or Next used to jump into its place as the hat came back.
+    kept.hidden = !!practice || !round.marsh || !!found;
+    compare.hidden = !later || !!practice;
+    for (const b of compare.children) {
+      b.disabled = !!found;
+      if (found) b.setAttribute('aria-pressed', String(b.dataset.level === change));
+      else b.removeAttribute('aria-pressed');
+    }
     input.setAttribute('aria-label', 'Slide the clip');
     input.setAttribute('aria-valuetext', 'Clip at ' + marker);
     byId('reed-value').textContent = marker;

@@ -2,8 +2,14 @@ import {BUSINESSES, COLOURS, INGREDIENTS, SCHOOLS, SITES, valley} from './core.m
 import {CauldronRound, availablePickups, ingredients, nextRequest, nextStep} from './cauldron-core.mjs';
 import {attachFarmPanel} from './farm-panel.mjs';
 import {attachLibraryDoor} from './library-door.mjs';
-import {hasArt, paintActor, paintBarn, portrait, showPicture, signpost, stamp, townFront} from './paint.mjs';
+import {hasArt, heldFlask, paintActor, paintBarn, portrait, showPicture, signpost, stamp, townFront} from './paint.mjs';
 import {paintPot} from './pot-picture.mjs';
+import {attachSkyWhale} from './sky-whale.mjs';
+import {attachShadowTheatre} from './shadow.mjs';
+import {attachNest} from './nest.mjs';
+import {attachBreakfast} from './breakfast.mjs';
+import {attachClockwork} from './clockwork.mjs';
+import {paintLeak} from './pip.mjs';
 import {paintMending} from './barn-picture.mjs';
 import {createReader, localVoice, requestWords} from './narration.mjs';
 import {guideCues} from './guide-voice.mjs';
@@ -303,7 +309,19 @@ export function attachCauldron(scene) {
   for (const actor of actors) {
     actor.town = hasArt(scene, 'farmhouse');
     actor.marker = buildMarker(actor);
+    if (actor.id === 'egg') {
+      // The nest sits beside its approach tile, even when the hero is flying.
+      actor.moored = true;
+      actor.marker.setPosition(actor.x - 28, actor.y + 12).setDepth(.55);
+      actor.song = scene.add.text(actor.x - 66, actor.y - 45, '♫', {
+        fontSize: '24px', color: '#4b2853', stroke: '#fff7bd', strokeThickness: 4, resolution: textResolution,
+      }).setDepth(.6);
+    }
     if (actor.id === 'barn') paintBarn(scene, actor);
+    if (actor.town && actor.site?.kind === 'shop') {
+      // The boards come down, but the door stays put as the keeper steps aside.
+      actor.onBuilding = p => Math.abs(p.x - actor.x - 41) <= 24 && p.y >= actor.y - 87 && p.y <= actor.y - 27;
+    }
     if (actor.site) actor.building = scene.add.graphics().setPosition(actor.x, actor.y - (actor.id === 'barn' ? 33 : actor.town && actor.id !== 'boat' ? 64 : 38));
   }
 
@@ -311,6 +329,7 @@ export function attachCauldron(scene) {
   const request = byId('barn-request');
   const panel = byId('cauldron-panel');
   const action = byId('farm-action');
+  const flask = heldFlask(scene);
   const yard = byId('hearth');
   const picture = document.createElement('canvas');
   picture.id = 'pot-picture';
@@ -342,7 +361,7 @@ export function attachCauldron(scene) {
   const mixControls = byId('mix-controls');
   const marks = byId('jug-marks');
   const stirButton = byId('stir');
-  for (const id of ['map-sound', 'mill-sound', 'counter-sound', 'reed-sound', 'quay-sound', 'book-sound', 'keeper-sound']) byId(id).append(byId('mute-world').querySelector('svg').cloneNode(true));
+  for (const id of ['map-sound', 'mill-sound', 'counter-sound', 'reed-sound', 'quay-sound', 'book-sound', 'keeper-sound', 'clockwork-sound', 'shadow-sound', 'nest-sound', 'breakfast-sound', 'heron-sound', 'cat-sound', 'window-sound', 'whale-sound']) byId(id).append(byId('mute-world').querySelector('svg').cloneNode(true));
   const muteButtons = document.querySelectorAll('[data-mute-world]');
   const hear = byId('hear-request');
   const hearHelp = byId('hear-help');
@@ -363,7 +382,7 @@ export function attachCauldron(scene) {
     voices.clear();
   }
 
-  let plucked, throat;
+  let plucked, throat, hum, peep, purr;
   function playSound(frequency, end = frequency, duration = .13, instrument) {
     if (muted || !window.AudioContext) return;
     try {
@@ -379,6 +398,24 @@ export function attachCauldron(scene) {
         tone.setPeriodicWave(plucked);
         volume.gain.setValueAtTime(.0001, now);
         volume.gain.linearRampToValueAtTime(.052, now + .006);
+      } else if (instrument === 'hum' || instrument === 'peep') {
+        // The same pitch and envelope, first round and soft, then reedy.
+        hum ??= sound.createPeriodicWave(new Float32Array(4), new Float32Array([0, 1, .24, .08]));
+        peep ??= sound.createPeriodicWave(new Float32Array(4), new Float32Array([0, 1, .07, .42]));
+        tone.setPeriodicWave(instrument === 'hum' ? hum : peep);
+        volume.gain.setValueAtTime(.0001, now);
+        volume.gain.linearRampToValueAtTime(.058, now + .031);
+        volume.gain.linearRampToValueAtTime(.04, now + .143);
+      } else if (instrument === 'purr') {
+        // Two warm breaths with the rumble high enough to hear on a phone.
+        purr ??= sound.createPeriodicWave(new Float32Array(13),
+          new Float32Array([0, .1, .2, .36, .67, .65, .42, .28, .21, .16, .13, .07, .05]));
+        tone.setPeriodicWave(purr);
+        volume.gain.setValueAtTime(.0001, now);
+        volume.gain.linearRampToValueAtTime(.1, now + .15);
+        volume.gain.linearRampToValueAtTime(.022, now + .53);
+        volume.gain.linearRampToValueAtTime(.084, now + .73);
+        volume.gain.linearRampToValueAtTime(.045, now + 1.06);
       } else if (instrument === 'croak') {
         // Two pulses of one falling note, starting at the clip's pitch.
         throat ??= sound.createPeriodicWave(new Float32Array(6), new Float32Array([0, 1, .38, .6, .19, .1]));
@@ -423,7 +460,10 @@ export function attachCauldron(scene) {
   document.addEventListener('visibilitychange', () => { if (document.hidden) stopHearing(); });
   // A dialog covers the guide, even if the ingredients didn't change.
   const opened = new MutationObserver(changes => {
-    if (changes.some(change => change.target.open)) reader.stop(guideStatus);
+    if (changes.some(change => change.target.open)) {
+      reader.stop(guideStatus);
+      day?.moth.interrupt();
+    }
   });
   for (const dialog of document.querySelectorAll('dialog')) {
     opened.observe(dialog, {attributeFilter: ['open']});
@@ -432,6 +472,16 @@ export function attachCauldron(scene) {
   function describe(element, text, picture = '') {
     element.querySelector('[data-picture]').textContent = picture;
     element.querySelector('[data-message]').textContent = text;
+  }
+
+  const nest = attachNest({playSound, stopNotes});
+  let pickupAt, showingEgg = false;
+  let lastCount;
+  function announce(text, picture, kind) {
+    lastCount?.classList.remove('just-picked');
+    pickupAt = kind === 'pickup' ? {x: scene.hero.x, y: scene.hero.y} : null;
+    showingEgg = kind === 'egg';
+    describe(worldMessage, text, picture);
   }
 
   function syncPickups() {
@@ -454,13 +504,17 @@ export function attachCauldron(scene) {
     }
   }
 
+  function hits(actor, point) {
+    return actor.marker.visible && Math.abs(point.x - actor.x) < 23 &&
+      point.y > actor.y - 36 && point.y < actor.y + 17;
+  }
+
   function enabled(actor) {
-    if (actor.id === 'egg') return !round.egg;
     if (actor.id === 'coven') return !nextRequest(round.places) && !round.broom;
     return true;
   }
 
-  function setNearby(hero) {
+  function setNearby(hero, autoPick = false) {
     day?.nearby();
     let best = reach;
     nearby = null;
@@ -479,14 +533,23 @@ export function attachCauldron(scene) {
       best = distance;
       nearby = actor;
     }
-    for (const actor of itemActors.values()) {
-      const distance = Math.hypot(actor.x - hero.x, actor.y - hero.y);
-      if (distance >= best) continue;
-      best = distance;
-      nearby = actor;
+    // The tap already chose an ingredient. Don't offer another Pick
+    // on the way past a flower or just before the bag changes.
+    if (!autoPick) {
+      for (const actor of itemActors.values()) {
+        const distance = Math.hypot(actor.x - hero.x, actor.y - hero.y);
+        if (distance >= best) continue;
+        best = distance;
+        nearby = actor;
+      }
     }
+    if (pickupAt && (day?.open || Math.hypot(hero.x - pickupAt.x, hero.y - pickupAt.y) > scene.farm.size)) announce('');
+    if (showingEgg && nearby?.id !== 'egg') announce('');
     const label = nearby?.label ?? '';
-    if (action.textContent !== label) action.textContent = label;
+    if (action.textContent !== label) {
+      action.replaceChildren();
+      if (nearby) action.append(portrait(scene, nearby.item ?? nearby.id), label);
+    }
     const hidden = !nearby;
     if (action.hidden !== hidden) action.hidden = hidden;
   }
@@ -494,6 +557,51 @@ export function attachCauldron(scene) {
   function keepFocus(hadFocus) {
     if (hadFocus && action.hidden) byId('farm').focus({preventScroll: true});
   }
+
+  const drip = byId('pip-leak'), aside = byId('pip-aside');
+  const leakCanvas = drip.querySelector('canvas');
+  let stopLeak, stopDrop, dropTimer;
+
+  function quietDrip() {
+    clearTimeout(dropTimer);
+    stopDrop?.();
+    stopDrop = undefined;
+  }
+  function endLeak() {
+    quietDrip();
+    stopLeak?.();
+    stopLeak = undefined;
+    drip.hidden = true;
+  }
+  function splash(event) {
+    if (drip.hidden || (event !== 'arrive' && !request.open)) return;
+    quietDrip();
+    stopLeak?.();
+    stopLeak = showPicture(scene, leakCanvas, paintLeak, {event}, 1500);
+    if (event === 'arrive') {
+      aside.textContent = '“My lantern paper’s getting wet!”';
+      return;
+    }
+    reader.stop(requestStatus);
+    const caught = event === 'catch';
+    aside.textContent = caught ? 'Plink! “My nose is saved!”' :
+      '“Ah… AH… CHOO! That’s my nose!”';
+    if (muted) return;
+    const soundDrop = () => {
+      if (!request.open || drip.hidden || document.hidden) return;
+      stopDrop = caught ? playSound(1046, 880, .46, 'pluck') : playSound(570, 116, .28, 'croak');
+    };
+    if (scene.still.matches) soundDrop();
+    else {
+      stopDrop = playSound(740, 390, .34, 'pluck');
+      dropTimer = setTimeout(soundDrop, caught ? 485 : 685);
+    }
+  }
+  byId('pip-nose').onclick = () => splash('sneeze');
+  byId('pip-bucket').onclick = () => splash('catch');
+  hear.addEventListener('click', quietDrip);
+  window.addEventListener('pagehide', quietDrip);
+  document.addEventListener('visibilitychange', () => { if (document.hidden) quietDrip(); });
 
   const reveal = byId('barn-reveal');
   const invitation = byId('make-with-pip');
@@ -514,17 +622,42 @@ export function attachCauldron(scene) {
     reveal.hidden = true;
   }
 
+  const sky = attachSkyWhale(scene, {playSound, stopNotes, stopHearing});
+  const theatre = attachShadowTheatre(scene, {playSound, stopNotes, stopHearing, cancelDrag});
+  const spell = byId('cast-spell');
+  spell.addEventListener('click', () => theatre.open(round.school));
+  const breakfast = attachBreakfast({playSound, stopNotes, stopHearing});
+  const showShopToy = attachClockwork({playSound, stopNotes, stopHearing});
+
   function renderRequest() {
     if (!requestId) return;
     const site = siteById[requestId];
     const mended = round.isMended(requestId);
+    breakfast.offer(requestId === 'shopA' && !decision);
+    showShopToy(site.kind === 'shop' && !decision, mended ? round.places[requestId] : null);
     const title = requestId === 'barn' ? (mended ? 'The barn is mended!' : valley.barn.request) :
       mended ? `The ${names[requestId]} is mended!` : site.ask;
-    byId('barn-title').textContent = title;
+    const afloat = requestId === 'boat' && mended;
+    byId('skiff-welcome').hidden = !afloat;
+    byId('barn-title').textContent = afloat ? 'Otter’s skiff' : title;
     const show = requestId === 'barn' && mended && !decision;
-    byId('neighbour').hidden = show;
-    if (!show) byId('neighbour').replaceChildren(portrait(scene, requestId));
+    const leaking = requestId === 'barn' && !mended && !decision && !round.potion;
+    byId('neighbour').hidden = show || leaking || afloat;
+    if (leaking && drip.hidden) {
+      drip.hidden = false;
+      splash('arrive');
+    } else if (!leaking) endLeak();
+    if (!show && !leaking && !afloat) byId('neighbour').replaceChildren(portrait(scene, requestId));
     invitation.hidden = !show || (round.day?.phase ?? 'paper') !== 'paper';
+    byId('pip-story').hidden = !show;
+    byId('pip-thanks').hidden = invitation.hidden;
+    if (!invitation.hidden) {
+      const light = round.day?.lantern;
+      byId('pip-thanks').textContent = light ?
+        '“Shall we keep your ' + light + ' lantern for tonight?”' :
+        '“My lantern paper will stay dry! The last boat needs a light.”';
+      invitation.textContent = light ? 'Choose with Pip' : 'Make a lantern with Pip';
+    }
     if (!show) clearBarn();
     else if (reveal.hidden) {
       reveal.hidden = false;
@@ -547,7 +680,16 @@ export function attachCauldron(scene) {
     if (mixControls.hidden && panel.open && help.open) reader.stop(helpStatus);
     stirButton.hidden = mixControls.hidden;
     byId('mix-done').hidden = !mixControls.hidden;
-    byId('mix-done').textContent = round.potion && round.job ? delivery(round.job) : 'The town is mended!';
+    byId('mix-message').textContent = round.potion && round.job ? delivery(round.job) : 'The town is mended!';
+    byId('carry-potion').hidden = !round.potion;
+    const school = SCHOOLS.find(s => s.id === round.school);
+    sky.offer(school);
+    spell.hidden = !school;
+    if (school) {
+      const parent = mixControls.hidden ? byId('mix-done') : panel;
+      if (spell.parentElement !== parent) parent.append(spell);
+      spell.textContent = `Cast shadows · ${school.name}`;
+    }
     byId('school-choice').hidden = Boolean(round.school || (!round.potion && !SITES.some(site => round.isMended(site.id))));
     hearHelp.hidden = false;
     if (!recipe) return;
@@ -602,6 +744,10 @@ export function attachCauldron(scene) {
     syncPickups();
     for (const actor of actors) {
       actor.marker.setVisible(enabled(actor));
+      if (actor.id === 'egg') {
+        actor.label = round.egg ? 'Hum to the egg' : 'Look at the egg';
+        actor.song.setVisible(round.egg);
+      }
       if (!actor.site) continue;
       const stage = round.places[actor.id];
       paintSite(actor, stage);
@@ -610,6 +756,7 @@ export function attachCauldron(scene) {
       else actor.marker.setText(shop ? `${actor.icon}${shop.icon}` : actor.icon);
     }
     byId('potion-bag').hidden = !round.potion;
+    flask(round.potion, SCHOOLS.find(school => school.id === round.school)?.color ?? null);
     broom.hidden = !round.broom;
     broom.setAttribute('aria-pressed', String(Boolean(scene.flying)));
     renderRequest();
@@ -623,6 +770,7 @@ export function attachCauldron(scene) {
     if (previous !== stepWords(step, true)) reader.stop(guideStatus);
     const text = stepWords(step, false);
     guide.dataset.step = step.code;
+    byId('duck-trail').hidden = step.code !== 'visit' || step.site !== 'shopA';
     if (guideLine.textContent !== text) {
       guideLine.replaceChildren();
       for (const token of Array.from(text)) {
@@ -636,7 +784,7 @@ export function attachCauldron(scene) {
   }
 
   function guideTarget(hero) {
-    if (!step.target) return null;
+    if (day?.moth.leading || !step.target) return null;
     const fixed = actors.find(actor => actor.id === step.target);
     if (fixed) return fixed.marker.visible ? fixed : null;
     const wanted = new Set(step.missing?.map(need => need.item));
@@ -649,8 +797,24 @@ export function attachCauldron(scene) {
     return best;
   }
 
+  function repairButton(button) {
+    const target = guideTarget(scene.hero);
+    button.hidden = !target;
+    if (!target) return;
+    const name = target.portion ?? (target.id === 'barn' ? 'Pip' : 'the ' + (names[target.id] ?? target.id));
+    const verb = nearby === target ? 'Back to ' : scene.flying ? 'Fly to ' : 'Walk to ';
+    button.replaceChildren(button.querySelector('svg'), 'Repairs · ' + verb + name,
+      portrait(scene, target.item ?? target.id));
+  }
+
+  function actorAt(point, direct) {
+    return actors.find(actor => hits(actor, point)) ?? direct ??
+      actors.find(a => (!scene.flying || a.id === 'egg') && a.marker.visible && (a.onBuilding?.(point) ||
+        (Math.abs(point.x - a.marker.x) < (a.moored ? 28 : 21) && point.y > a.marker.y - 45 && point.y < a.marker.y + 10)));
+  }
+
   function activate(actor) {
-    if (!actor || !actor.marker.visible || request.open || panel.open || library.open || farms.modalOpen()) return;
+    if (!actor || !actor.marker.visible || request.open || panel.open || library.open || nest.open || farms.modalOpen()) return;
     const hadFocus = document.activeElement === action;
     scene.stopWalking();
     if (actor.id === 'library') {
@@ -660,7 +824,7 @@ export function attachCauldron(scene) {
       render();
       setNearby(scene.hero);
       keepFocus(hadFocus);
-      describe(worldMessage, actor.arrival, actor.icon);
+      announce(actor.arrival, actor.icon);
       playSound(340);
     } else if (actor.item) {
       if (!round.pick(actor.id)) return;
@@ -668,8 +832,16 @@ export function attachCauldron(scene) {
       render();
       setNearby(scene.hero);
       keepFocus(hadFocus);
-      describe(worldMessage, `Picked ${actor.portion}.`, actor.icon);
+      announce(`Picked ${actor.portion}.`, actor.icon, 'pickup');
+      lastCount = byId('bag-' + actor.item).parentElement;
+      lastCount.classList.add('just-picked');
+      if (!scene.still.matches) lastCount.animate?.([
+        {transform:'translateY(0)'}, {transform:'translateY(-7px)',offset:.32}, {transform:'translateY(0)'},
+      ], {duration:360, easing:'ease-out'});
       playSound(480);
+    } else if (actor.id === 'egg' && round.egg) {
+      announce('');
+      nest.show();
     } else if (actor.id === 'coven' || actor.id === 'egg') {
       const broomLesson = actor.id === 'coven';
       if (!(broomLesson ? round.learnBroom() : round.discoverEgg())) return;
@@ -677,9 +849,10 @@ export function attachCauldron(scene) {
       render();
       setNearby(scene.hero);
       keepFocus(hadFocus);
-      describe(worldMessage, broomLesson ? 'The coven taught you to fly.' : 'You found a warm dragon egg!', actor.icon);
+      announce(broomLesson ? 'The coven taught you to fly.' : 'You found a warm dragon egg!', actor.icon, broomLesson ? null : 'egg');
       playSound(630);
     } else {
+      if (pickupAt) announce('');
       if (actor.site) {
         requestId = actor.id;
         seen.add(actor.id);
@@ -759,16 +932,21 @@ export function attachCauldron(scene) {
     playSound(poured ? 280 : 210);
   });
   stirButton.addEventListener('click', () => {
+    const hadIngredients = Object.values(round.pot).some(count => count > 0);
     const result = round.stir();
     if (!result) return;
     const school = SCHOOLS.find(choice => choice.id === round.school);
     const [picture, text] = reaction(result);
-    if (result.ok) farms.changed();
+    if (result.ok) {
+      farms.changed();
+      day.moth.repairs();
+    }
     render();
     paintMix('stir', result);
-    announceStir(text, result.ok && school ? school.spark[0] : picture);
+    const refunded = hadIngredients && (result.problem === 'more' || result.problem === 'water-more');
+    announceStir(refunded ? text + ' Back in the bag.' : text, result.ok && school ? school.spark[0] : picture);
     playSound(result.ok ? 520 + 30 * Math.max(0, SCHOOLS.indexOf(school)) : 230);
-    if (result.ok) byId('close-cauldron').focus();
+    if (result.ok) byId('carry-potion').focus();
   });
   for (const school of SCHOOLS) {
     byId('school-options').append(choice(`${school.icon} ${school.name}`, `Choose ${school.name} magic`, () => {
@@ -776,14 +954,19 @@ export function attachCauldron(scene) {
       farms.changed();
       render();
       paintMix('school');
-      describe(message, `${school.name} magic.`, school.spark[0]);
+      describe(message, `${school.name} magic. Tap Whale on the path to call a sky whale!`, school.spark[0]);
       playSound(490 + SCHOOLS.indexOf(school) * 31);
-      byId('close-cauldron').focus();
+      spell.focus();
     }));
   }
-  byId('help-neighbour').addEventListener('click', () => { stopHearing(); request.close(); });
+  byId('help-neighbour').addEventListener('click', () => {
+    stopHearing();
+    day.moth.repairs();
+    request.close();
+  });
   byId('select-request').addEventListener('click', () => {
     if (!round.chooseRequest(requestId)) return;
+    day.moth.repairs();
     farms.changed();
     render();
     describe(byId('barn-result'), `Recipe chosen for the ${names[requestId]}.`);
@@ -801,12 +984,12 @@ export function attachCauldron(scene) {
     farms.changed();
     render();
     const text = repaint ? 'The new colour is ready!' : `The ${names[requestId]} is mended!`;
-    describe(worldMessage, '');
+    announce('');
     if (requestId === 'barn') {
       day.refresh();
       showBarn(1300, previous);
     }
-    byId('barn-title').textContent = text;
+    if (requestId !== 'boat') byId('barn-title').textContent = text;
     byId('barn-result').classList.add('confirmed');
     describe(byId('barn-result'), text, '✨');
     playSound(660);
@@ -861,6 +1044,7 @@ export function attachCauldron(scene) {
   byId('finish-repair').addEventListener('click', finishRepair);
 
   function closeMixing() {
+    theatre.reset();
     stopHearing();
     clearMix();
     round.close();
@@ -875,22 +1059,71 @@ export function attachCauldron(scene) {
   request.addEventListener('close', () => {
     if (request.open) return;
     decision = requestId = null;
+    breakfast.offer(false);
+    showShopToy(false);
     clearBarn();
+    endLeak();
     reader.stop(requestStatus);
   });
   request.addEventListener('keydown', e => {
-    if (e.key === 'Enter' && e.repeat) e.preventDefault();
+    if ((e.key === 'Enter' || e.key === ' ') && e.repeat) e.preventDefault();
   });
+  const seat = byId('skiff-seat'), board = byId('skiff-board');
+  function showSeat() { seat.hidden = seat.complete && !seat.naturalWidth; }
+  seat.addEventListener('error', showSeat);
+  seat.addEventListener('load', showSeat);
+  showSeat();
+
+  // A touch can stay captured on a button after the finger slides off it.
+  // Only a fresh press and release on this same invitation may set sail.
+  let boarding;
+  request.addEventListener('pointerdown', e => {
+    boarding = e.target === board && e.isPrimary && e.button === 0 ? e.pointerId : null;
+  });
+  request.addEventListener('pointercancel', () => { boarding = null; });
+  window.addEventListener('blur', () => { boarding = null; });
+  board.addEventListener('pointerup', e => {
+    boarding = boarding === e.pointerId && document.elementFromPoint(e.clientX, e.clientY) === board;
+  });
+  board.addEventListener('click', e => {
+    if ((e.detail && boarding !== true) || !request.open || requestId !== 'boat' || !round.isMended('boat')) return;
+    boarding = null;
+    stopHearing();
+    request.close();
+    activate(actors.find(actor => actor.id === 'ferry-island'));
+    (action.hidden ? byId('farm') : action).focus({preventScroll: true});
+  });
+  byId('skiff-stay').addEventListener('click', () => request.close());
+
   invitation.addEventListener('click', () => {
     if (!request.open || invitation.hidden) return;
     request.close();
     day.startPaper();
   });
-  action.addEventListener('click', () => activate(nearby));
+  // The action button can change under a held finger as the hero moves.
+  let pressed;
+  action.addEventListener('pointerdown', () => { pressed = nearby; });
+  action.addEventListener('pointercancel', () => { pressed = null; });
+  action.addEventListener('blur', () => { pressed = null; });
+  // An abandoned mouse press ends elsewhere without a click. A touch can
+  // send pointerleave even on a successful tap, so check the release.
+  window.addEventListener('pointerup', e => {
+    if (pressed && !action.contains(e.target)) pressed = null;
+  });
+  action.addEventListener('keydown', e => {
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    if (e.repeat) e.preventDefault();
+    else pressed = nearby;
+  });
+  action.addEventListener('click', () => {
+    const original = pressed;
+    pressed = null;
+    if (!original || original === nearby) activate(nearby);
+  });
   broom.addEventListener('click', () => {
     if (!round.broom) return;
     scene.setFlying(!scene.flying);
-    describe(worldMessage, scene.flying ? 'You are flying.' : 'Back on the ground.', '🧹');
+    announce(scene.flying ? 'You are flying.' : 'Back on the ground.', '🧹');
     playSound(550);
   });
   for (const button of muteButtons) {
@@ -900,7 +1133,12 @@ export function attachCauldron(scene) {
         control.setAttribute('aria-pressed', String(muted));
       }
       stopHearing();
-      if (muted) stopNotes();
+      if (muted) {
+        theatre.quiet();
+        day.stopCalls();
+        quietDrip();
+        stopNotes();
+      }
     });
   }
   hear.addEventListener('click', () => {
@@ -914,6 +1152,7 @@ export function attachCauldron(scene) {
   });
   help.querySelector('summary').addEventListener('click', () => { if (help.open) reader.stop(helpStatus); });
   help.addEventListener('toggle', () => { if (!help.open) reader.stop(helpStatus); });
+  byId('carry-potion').addEventListener('click', () => day.moth.repairs());
   hearGuide.addEventListener('click', () => {
     void read(guideCues(step), stepWords(step, true), guideStatus);
   });
@@ -921,12 +1160,16 @@ export function attachCauldron(scene) {
   render();
   let day;
   const farms = attachFarmPanel(round, () => {
+    nest.reset();
+    breakfast.offer(false);
+    sky.reset();
+    theatre.reset();
     stopHearing();
     cancelDrag();
     // Another farm (or a fresh visit) starts its own guide: no request opened yet.
     seen.clear();
     day?.refresh();
-    describe(worldMessage, '');
+    announce('');
     render();
   }, reset => {
     if (reset === false) scene.stopWalking();
@@ -939,16 +1182,22 @@ export function attachCauldron(scene) {
   return {
     setNearby,
     cancelDrag,
-    guideTarget,
+    interrupt() { day.moth.interrupt(); day.herons.pause(); day.stopCalls(); nest.pause(); breakfast.pause(); },
+    guideTarget, repairButton, actorAt,
     // The arrow hands over to the action button once its target is in reach.
     actionable: actor => actor !== null && actor === nearby,
-    modalOpen: () => day.open || request.open || panel.open || library.open || farms.modalOpen(),
-    target(point, hero) {
-      const matches = actor => actor.marker.visible && Math.abs(point.x - actor.x) < 23 &&
-        point.y > actor.y - 36 && point.y < actor.y + 17;
-      const actor = actors.find(matches) ?? [...itemActors.values()].find(matches) ??
-        actors.find(a => !scene.flying && a.marker.visible && (a.onBuilding?.(point) ||
-          (Math.abs(point.x - a.marker.x) < (a.moored ? 28 : 21) && point.y > a.marker.y - 45 && point.y < a.marker.y + 10)));
+    modalOpen: () => sky.open || day.open || request.open || panel.open || library.open || nest.open || farms.modalOpen(),
+    directAt(point) {
+      return [...itemActors.values()].find(actor => hits(actor, point)) ?? day.marshAt(point);
+    },
+    arrive(pickup, hero) {
+      if (document.body.dataset.visit !== 'playing' || itemActors.get(pickup.id) !== pickup ||
+          Math.hypot(pickup.x - hero.x, pickup.y - hero.y) > reach) return;
+      activate(pickup);
+    },
+    target(point, hero, direct) {
+      if (typeof direct === 'function') return direct();
+      const actor = actorAt(point, direct);
       if (!actor) return point;
       if (Math.hypot(actor.x - hero.x, actor.y - hero.y) > reach) return actor;
       activate(actor);

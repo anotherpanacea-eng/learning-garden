@@ -98,3 +98,11 @@ Set Nuria at her own market stall, close enough to recognise her from the book. 
 Fit the visitors and the saved work above the captions on small screens, including with both letter and craft carried. Keep the walking controls, camera on departure, local invitation and optional online door usable. Honour live mute and reduced motion. In a still view show each beat without movement, and show the delivered envelope immediately. End a song or flourish cleanly on departure, a new action, hiding the page or changing farms. Leave the final picture intact. Avoid motion delaying any input.
 
 Check the actual marsh pair in both directions and at equal levels including the ends, the three delivered seals and replacement, the ferryside greeting in both orders, overnight return, second farm, mail while playing a tune, keyboard and compact touch travel. Recheck the shared walking view and offline manifest.
+
+## Keep the hat in sight · [LG-91](https://github.com/anotherpanacea-eng/fleet-coordination/issues/1928)
+
+A phone visitor pinned at 1, tapped **Higher** twice and landed in practice. The first tap brought back the hat. **Help** moved under the same fingertip. The player walked away unsure whether the frog was safe.
+
+Keep the comparison in view after a rescue. A second tap in the same spot should leave the player with the same happy frog and its pair of marks. Let me use **Morning**, **Later**, **Help** and **Next** immediately, with no waiting period. Preserve retry, the last pair, the separate example, voices and keyboard focus. No change to the comparison, farm or post office.
+
+Try a double tap on all three changes, including a narrow phone and a short landscape screen. Revisit practice deliberately, then come back. Check the offline morning and the calls at [Old marsh](653-how-many-herons.md).

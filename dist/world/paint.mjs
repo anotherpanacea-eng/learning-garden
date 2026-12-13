@@ -161,7 +161,9 @@ export function paintedHero(scene, x, y) {
   const legs = scene.add.graphics().setVisible(false);
   const person = sprite(scene, 'hero', 0, 0, 40);
   const broom = birchBroom(scene);
-  const group = scene.add.container(x, y, [shade, broom, legs, person]);
+  const brim = scene.add.container(-2, -51);
+  const group = scene.add.container(x, y, [shade, broom, legs, person, brim]);
+  group.brim = brim;
   let distance = 0, beforeX = x, beforeY = y;
 
   // During a stride draw articulated knees and boots behind the blue coat.
@@ -206,6 +208,7 @@ export function paintedHero(scene, x, y) {
     }
     broom.setVisible(flying);
     broom.y = person.y;
+    brim.y = person.y - 51;
     shade.setAlpha(flying ? .5 : 1);
   };
   return group;
@@ -234,6 +237,55 @@ export function portrait(scene, id) {
   return frame && hasArt(scene, frame) ? stamp(scene, frame, '') : '';
 }
 
+// The cork, round glass, gold collar and red tie echo the cauldron's bottle.
+// This high left-pack position leaves the letter at (-20,-14) unobscured.
+export function heldFlask(scene) {
+  const flask = scene.add.graphics().setName('held-flask').setVisible(false);
+  scene.hero.add(flask);
+  let painted;
+  return (visible, color) => {
+    flask.setVisible(Boolean(visible));
+    if (!visible) return;
+    const tint = color ? Number.parseInt(color.slice(1), 16) : 0xffb628;
+    if (painted === tint) return;
+    painted = tint;
+    flask.clear();
+    const x = -27, y = -37;
+    // Soft concentric washes are static, so the keepsake stays legible in still mode.
+    flask.fillStyle(tint, .075).fillCircle(x, y, 14);
+    flask.fillStyle(0xffefb1, .14).fillCircle(x, y, 11);
+    // The little pack strap and loop end at the neck, not at the glass belly.
+    flask.lineStyle(3.6, 0x533c30).lineBetween(-8, -41, -23, -49)
+      .lineBetween(-23, -49, -28, -46);
+    flask.lineStyle(1.4, 0xc39557).lineBetween(-8, -41.7, -23, -49.7);
+    // Dark contours survive the bright grass and the hero's hat at phone scale.
+    flask.fillStyle(0x4b3032).fillRoundedRect(x - 3.7, y - 17, 7.4, 10, 2.3)
+      .fillEllipse(x, y, 18, 20);
+    flask.fillStyle(0xdbf6e8, .94).fillRoundedRect(x - 2.4, y - 15, 4.8, 9, 1.5)
+      .fillEllipse(x, y, 15, 17);
+    flask.fillStyle(tint).fillEllipse(x, y + 1.7, 12.5, 12.2);
+    flask.fillStyle(0xfff6bf, .43).fillEllipse(x, y - 1.5, 11.5, 3.6);
+    flask.fillStyle(0x82265e, .23).fillEllipse(x + 1.7, y + 5.2, 8.5, 4.3);
+    // Cork, raised glass lip and collar remain distinct from the coloured liquid.
+    flask.fillStyle(0x4b3032).fillRoundedRect(x - 3.8, y - 20, 7.6, 5.7, 1.5);
+    flask.fillStyle(0xb9703d).fillRoundedRect(x - 2.8, y - 19.3, 5.6, 4.4, 1);
+    flask.fillStyle(0xeaaa58).fillEllipse(x, y - 19.3, 5.6, 1.9);
+    flask.lineStyle(1, 0x7e4931).lineBetween(x - .8, y - 17.8, x - .8, y - 16);
+    flask.fillStyle(0x4b3032).fillRoundedRect(x - 4.6, y - 14.6, 9.2, 3.1, 1.2);
+    flask.fillStyle(0xd7eee0).fillRoundedRect(x - 3.6, y - 14.1, 7.2, 1.8, .8);
+    flask.lineStyle(3, 0x4b3032).lineBetween(x - 3.5, y - 9.2, x + 3.5, y - 9.2);
+    flask.lineStyle(1.7, 0xffce56).lineBetween(x - 3.5, y - 9.2, x + 3.5, y - 9.2);
+    flask.fillStyle(0xdb4d3c).fillTriangle(x + 2, y - 9, x + 7.5, y - 12, x + 6, y - 7)
+      .fillTriangle(x + 3, y - 8.5, x + 7, y - 4, x + 3, y - 5);
+    flask.fillStyle(0xf48445).fillCircle(x + 2.8, y - 8.8, 1.6);
+    // A glass highlight and one crisp sparkle describe a glowing potion without motion.
+    flask.fillStyle(0xffffff, .86).fillEllipse(x - 4.4, y - .8, 2.1, 5.6);
+    flask.fillStyle(0xfff9d7).fillCircle(x - 3.5, y + 4.2, 1.1);
+    flask.lineStyle(1.3, 0xfff7b0).lineBetween(x + 1, y - 1, x + 1, y + 5)
+      .lineBetween(x - 2, y + 2, x + 4, y + 2);
+  };
+}
+
 export function paintActor(scene, actor) {
   const [name, width] = actorFrames[actor.item ?? actor.id] ?? [];
   if (!name || !hasArt(scene, name)) return null;
@@ -241,6 +293,10 @@ export function paintActor(scene, actor) {
   const shade = shadow(scene, 2, 0, width * .94, width * .32, 0);
   const picture = sprite(scene, name, 0, item ? -3 : 1, width);
   const marker = scene.add.container(actor.x, actor.y, [shade, picture]).setDepth(.25);
+  if (actor.id === 'egg' && hasArt(scene, 'willow')) {
+    shadow(scene, actor.x - 19, actor.y - 12, 86, 23, -.48);
+    sprite(scene, 'willow', actor.x - 19, actor.y - 12, 104, -.45);
+  }
   if (actor.crossing) {
     // Moor beside the steps, out of the way of the traveller and postmaster.
     marker.x += actor.id === 'ferry-island' ? 42 : -44;

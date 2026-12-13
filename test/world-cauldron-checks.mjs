@@ -43,10 +43,16 @@ assert.deepEqual(visit.bag, {petal: 3, acorn: 2});
 visit.add('petal');
 assert.equal(visit.attemptedWater, null);
 assert.deepEqual(visit.stir(), {ok: false, problem: 'less', item: 'petal'});
-assert.equal(visit.attemptedWater, 0, 'preserve the water comparison even when an ingredient takes priority');
+assert.equal(visit.attemptedWater, null);
+assert.equal(visit.water, 0);
+assert.equal(visit.pot.petal, 1);
+assert.equal(visit.bag.petal, 2);
 
 visit.add('acorn');
 visit.fill(2);
+assert.deepEqual(visit.stir(), {ok: false, problem: 'less', item: 'petal'});
+assert.equal(visit.jug, 2, 'a selected jug is still waiting to be poured');
+assert.equal(visit.water, 0);
 visit.close();
 visit.close();
 assert.equal(visit.jug, 0);

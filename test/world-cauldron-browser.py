@@ -14,6 +14,16 @@ touch = walking['touch']
 
 
 def reach(page, x, y, label):
+    """Perform the named action, using the nearby button only if the tap did not already do it."""
+    item = {'Pick a moonpetal': 'petal', 'Pick an acorn': 'acorn',
+            'Pick a mushroom': 'mushroom', 'Pick a shell': 'shell'}.get(label)
+    if item:
+        # Consecutive flowers share a message. Wait for this tap's own increment.
+        count = page.locator('#bag-' + item)
+        before = int(count.text_content())
+        tap_world(page, x, y)
+        expect(count).to_have_text(str(before + 1))
+        return
     tap_world(page, x, y)
     action = page.get_by_role('button', name=label, exact=True)
     if page.locator('dialog[open]').count():
@@ -90,12 +100,18 @@ def play_round(browser, server, origin):
     reach(page, 312, 312, 'Pick a moonpetal')
     # A petal and an acorn are still missing; the nearer acorn gets the arrow.
     page.wait_for_function('() => window.__worldWalk().pointer?.x === 456')
+    expect(page.locator('#round-world-message')).to_contain_text('Picked a moonpetal')
+    reach(page, 264, 408, 'Talk to the neighbour')
+    expect(page.locator('#round-world-message')).not_to_contain_text('Picked')
+    tap(page, 'Close request')
     reach(page, 456, 408, 'Pick an acorn')
     reach(page, 552, 312, 'Pick a moonpetal')
+    expect(page.locator('#round-world-message')).to_contain_text('Picked a moonpetal')
     page.emulate_media(reduced_motion='reduce')
     reach(page, 360, 408, 'Open the cauldron')
     panel = page.get_by_role('dialog', name='Cauldron')
     expect(panel).to_be_visible()
+    expect(page.locator('#round-world-message')).not_to_contain_text('Picked')
     mute = panel.get_by_role('button', name='Mute world sounds')
     mute.tap()
     expect(mute).to_have_attribute('aria-pressed', 'true')
@@ -240,16 +256,15 @@ def check_short_landscape(browser, origin):
     walking['start_visit'](page)
     expect(page.locator('#hear-guide')).to_be_visible()
 
-    # Tap the painted centres, then let each walk finish before using the action.
-    for x, y, action in ((264, 408, 'Talk to the neighbour'), (312, 312, 'Pick a moonpetal'),
-                         (456, 408, 'Pick an acorn'), (552, 312, 'Pick a moonpetal')):
+    # Pip still waits for a conversation. Each painted ingredient takes one tap.
+    walking['tap_visible'](page, 264, 408 - 19)
+    walking['wait_for_position'](page, 264, 408)
+    tap(page, 'Talk to the neighbour')
+    tap(page, 'Close request')
+    for x, y, item, total in ((312, 312, 'petal', 1), (456, 408, 'acorn', 1), (552, 312, 'petal', 2)):
         walking['tap_visible'](page, x, y - 19)
         walking['wait_for_position'](page, x, y)
-        tap(page, action)
-        if action == 'Talk to the neighbour':
-            tap(page, 'Close request')
-    expect(page.locator('#bag-petal')).to_have_text('2')
-    expect(page.locator('#bag-acorn')).to_have_text('1')
+        expect(page.locator('#bag-' + item)).to_have_text(str(total))
 
     # Check the foot before the centre tap moves the camera away from the last flower.
     camera = walking['state'](page)['camera']

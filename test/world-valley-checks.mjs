@@ -75,6 +75,23 @@ for (const [action, colour, next] of [
 }
 assert.deepEqual(reload.day, {phase: 'paper', lantern: 'blue', pennant: 'coral'});
 assert.equal(advanceDay(reload.day, 'paper', 'leaf').phase, 'candle');
+// An installed colour may be kept only at the corresponding choice.
+const keptLight = advanceDay(reload.day, 'keep-lantern');
+assert.deepEqual(keptLight, {phase: 'cloth', lantern: 'blue', pennant: 'coral'});
+assert.equal(advanceDay(keptLight, 'keep-lantern'), null);
+assert.equal(advanceDay(reload.day, 'keep-pennant'), null);
+assert.equal(advanceDay({phase: 'paper'}, 'keep-lantern'), null);
+assert.equal(advanceDay({phase: 'cloth', lantern: 'leaf'}, 'keep-pennant'), null);
+assert.equal(advanceDay({...reload.day, lantern: 'lost'}, 'keep-lantern'), null);
+assert.equal(advanceDay(advanceDay(reload.day, 'paper', 'leaf'), 'keep-lantern'), null);
+assert.equal(advanceDay(advanceDay(keptLight, 'cloth', 'blue'), 'keep-pennant'), null);
+const keptBoth = advanceDay(keptLight, 'keep-pennant');
+assert.deepEqual(keptBoth, {phase: 'dusk', lantern: 'blue', pennant: 'coral'});
+assert.equal(advanceDay(keptBoth, 'keep-pennant'), null);
+assert.deepEqual(advanceDay(keptBoth, 'dusk'), reload.day);
+assert.deepEqual(advanceDay({phase: 'cloth', pennant: 'leaf'}, 'keep-pennant'),
+  {phase: 'dusk', pennant: 'leaf'});
+
 const malformed = {...old, day: {phase: 'missing'}};
 assert.ok(readableFarm({id: 'one', picture: '0', version: 1, revision: 0, progress: malformed}));
 loadRound(reload, malformed);
