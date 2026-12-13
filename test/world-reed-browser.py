@@ -107,8 +107,21 @@ def marsh(page):
             expect(marker).to_have_value(str(morning))
             tap(page, 'Pin')
             call_frog(page, later)
-        tap(page, choice)
+        # A second tap on Higher used to hit Help and skip the rescue.
+        normal = page.viewport_size
+        width, height = {1: (844, 390), 4: (568, 320), 3: (320, 568)}[morning]
+        page.set_viewport_size({'width': width, 'height': height})
+        answer = page.get_by_role('button', name=choice, exact=True)
+        answer.scroll_into_view_if_needed()
+        box = answer.bounding_box()
+        point = (box['x'] + box['width'] / 2, box['y'] + box['height'] / 2)
+        page.touchscreen.tap(*point)
+        expect(page.locator('#reed-next')).to_be_focused()
+        page.touchscreen.tap(*point)
         expect(reply).to_contain_text('hat is back')
+        expect(answer).to_be_disabled()
+        expect(answer).to_have_attribute('aria-pressed', 'true')
+        page.set_viewport_size(normal)
         placed = saved(page)
         assert placed[0]['progress'] == {**before[0]['progress'], 'marsh': {'morning': morning, 'later': later}}
     tap(page, 'Next')
