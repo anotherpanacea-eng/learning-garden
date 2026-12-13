@@ -588,6 +588,13 @@ export function attachCauldron(scene) {
     if (!show && !leaking) byId('neighbour').replaceChildren(portrait(scene, requestId));
     invitation.hidden = !show || (round.day?.phase ?? 'paper') !== 'paper';
     byId('pip-thanks').hidden = invitation.hidden;
+    if (!invitation.hidden) {
+      const light = round.day?.lantern;
+      byId('pip-thanks').textContent = light ?
+        '“Shall we keep your ' + light + ' lantern for tonight?”' :
+        '“The paper’s dry! Let’s light the way for the last boat.”';
+      invitation.textContent = light ? 'Choose with Pip' : 'Make a lantern with Pip';
+    }
     if (!show) clearBarn();
     else if (reveal.hidden) {
       reveal.hidden = false;

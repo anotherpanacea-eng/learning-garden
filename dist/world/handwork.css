@@ -26,6 +26,16 @@
 #valley #errand:has(.workbench) #day-text { margin: 0 0 9px; }
 #valley #errand:has(.workbench) #day-actions { max-width: none; }
 #valley #day-actions button { min-height: 44px; }
+#valley #day-actions .use-again {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 2px 9px;
+  flex-basis: 100%;
+  background: #295c56;
+}
+.use-again svg { width: 33px; height: 33px; flex: none; }
 @media (max-width: 724px) {
   #valley #errand:has(.workbench) { gap: 10px; padding: 7px; }
   #valley #day-actions button[style] { padding: 3px 6px; gap: 3px; }
@@ -53,6 +63,24 @@
   #valley[data-view=caption]:has(.workbench) { max-height: 74svh; }
   #valley #errand:has(.workbench) { grid-template-columns: clamp(min(234px, 50%), 74svh, 48%) 1fr; padding: 6px; }
   #valley #errand:has(.workbench) #day-text { margin-bottom: 5px; }
+}
+
+/* In a shallow view, leave the choice of a fresh colour in sight
+   alongside the existing light or flag. The map still scrolls to places. */
+@media (min-width: 420px) and (max-height: 400px) {
+  #valley[data-view=map]:has(.use-again) { max-height: calc(100svh - 12px); padding-block: 6px; }
+  #valley[data-view=caption]:has(.use-again) { max-height: calc(100svh - 16px); }
+  #valley #errand:has(.use-again) {
+    grid-template-columns: minmax(0, 1fr) minmax(190px, 51%);
+    gap: 7px;
+    padding: 6px;
+    text-align: left;
+  }
+  #valley #errand:has(.use-again) #day-text { margin-bottom: 4px; font-size: .9rem; }
+  #valley #errand:has(.use-again) #day-actions { gap: 4px; }
+  #valley #errand:has(.use-again) button { padding-inline: 4px; font-size: .86rem; }
+  #valley #errand:has(.use-again) button[style] { gap: 3px; }
+  #valley #errand:has(.use-again) button[style]::before { width: 11px; height: 17px; }
 }
 
 #barn-reveal canvas { display: block; width: 100%; height: auto; }

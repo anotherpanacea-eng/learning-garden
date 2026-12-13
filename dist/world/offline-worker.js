@@ -1,6 +1,6 @@
 /* Generated for dist/world by scripts/build-world-offline.mjs. */
 const generation = {
-  "fingerprint": "b0f219c3f7655f3df26f806b185595153c83577464e1abc338df7113a32a5048",
+  "fingerprint": "1a80beb2a8867161daf722020540c5a4f6b38f32ae7cbdbd1b3f87fc64904780",
   "assets": [
     [
       "archive-core.mjs",
@@ -64,7 +64,7 @@ const generation = {
     ],
     [
       "cauldron.mjs",
-      "61050f72762903e3907e7d8a01bd55347e1f836826182c0e9f6dc9f77be54d14"
+      "6b86ebd0da59604258699e4f9775537c6d93720ca429c6adc935a9b38a5ecd9b"
     ],
     [
       "clockwork-core.mjs",
@@ -180,7 +180,7 @@ const generation = {
     ],
     [
       "handwork.css",
-      "1600448543f79e040f384b944f71744ced3931a9e8ccaa3d211daf788b60d46f"
+      "347c6a4e47b4053edf6cf91698cc5cc357fdf420bf8ca44fbc7c2e4809abbb25"
     ],
     [
       "handwork.mjs",
@@ -332,7 +332,7 @@ const generation = {
     ],
     [
       "river-picture.mjs",
-      "0c0861711b57b512a5fe8ba6ef651798ed4e7f2c825a1bdf6df051863c13ab17"
+      "7360b78916fee9943bf64ebd08ea37911cb015b9434adc0c1ffe5e920218abdc"
     ],
     [
       "riverbank.mjs",
@@ -356,11 +356,11 @@ const generation = {
     ],
     [
       "valley-core.mjs",
-      "e66b2bc2c25231d15210d05f092d333a30e84b8d3b66b1334175e96e773a48d4"
+      "0ed53955029ab0495540e418efedf1e66d58487944e104ae44c0d74f9d6cdb9b"
     ],
     [
       "valley.mjs",
-      "5afb19f676670ec888364ca535ac717486546a72ebfa5c7d27b93a77b1be96c0"
+      "1d9e5665e9bc1dbad72bb1eb4cce5737522e7f7b19ba5669c26968e6244c96af"
     ],
     [
       "vendor/phaser.esm.min.js",

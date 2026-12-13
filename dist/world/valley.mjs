@@ -21,6 +21,28 @@ const byId = id => document.getElementById(id);
 const places = new Map(content.stops.map(stop => [stop.id, stop]));
 const tint = colour => Number.parseInt(content.colours[colour].slice(1), 16);
 
+function dayCue(day, ready, instruction) {
+  const {phase, lantern, pennant, colour} = day;
+  if (phase === 'paper' && lantern) {
+    return ready ? 'Keep your ' + lantern + ' lantern or pick paper to replace it.' :
+      'At the Farm, keep or replace your ' + lantern + ' lantern.';
+  }
+  if (phase === 'cloth' && pennant) {
+    return ready ? 'Keep your ' + pennant + ' pennant or pick cloth to replace it.' :
+      'At Brook mill, keep or replace your ' + pennant + ' pennant.';
+  }
+  if (ready && phase === 'hang' && lantern) {
+    return colour === lantern ? 'Tap or lift to hang a fresh ' + colour + ' lantern.' :
+      'Tap or lift the ' + colour + ' lantern to replace the ' + lantern + ' one.';
+  }
+  if (ready && phase === 'fly' && pennant) {
+    return colour === pennant ? 'Tug the rope to raise a fresh ' + colour + ' pennant.' :
+      'Tug to replace the ' + pennant + ' pennant with the ' + colour + ' one.';
+  }
+  if (phase === 'dusk' && !lantern) return 'The café light guides the boat home.';
+  return (ready && content.placing[phase]) || instruction;
+}
+
 // Positions on the 800 × 360 fold-out map. Travel uses the actual Tiled
 // coordinates in the shared content, including when this map is folded.
 const pins = {
@@ -293,7 +315,7 @@ export function attachValley(scene, round, farms, library, audio) {
     if (stop.id === 'farm' && day.phase !== 'paper') {
       if (day.phase === 'dusk') return 'The last boat is coming home.';
       if (day.phase === 'candle') return 'Your paper is ready for the candle.';
-      return day.phase === 'hang' ? 'Pip is waiting at the café.' : 'Look for the new light at the café.';
+      return day.phase === 'hang' ? 'Pip is waiting at the café.' : 'Look for the light at the café.';
     }
     if (stop.id === 'mill' && day.phase === 'hang') return 'Wick waves at the sails. “Mum?”';
     if (stop.id === 'mill' && !['cloth', 'trim'].includes(day.phase)) {
@@ -427,17 +449,18 @@ export function attachValley(scene, round, farms, library, audio) {
     evening.hidden = !watching;
     if (watching) stopEvening = playEvening(evening, day, audio);
     byId('where').textContent = folded ? '' : day.phase === 'dusk' ? 'Evening in Willowbank' : next.name;
-    const placing = ready && content.placing[day.phase];
-    const cue = day.phase === 'dusk' && !day.lantern ? 'The café light guides the boat home.' : instruction;
-    byId('day-text').textContent = reaction || (visiting ? localStory(current, day) : placing || cue);
+    const kept = view === 'kept';
+    byId('day-text').textContent = reaction ||
+      (visiting ? localStory(current, day) : dayCue(day, ready, instruction));
     craft.setAttribute('aria-hidden', 'true');
     craft.className = day.phase;
     craft.style.setProperty('--paper', content.colours[day.colour] ?? '#ffe1aa');
     craft.replaceChildren();
     // A freshly lit lantern and a greeting still belong to the place
     // where they happened, even when the next task has moved elsewhere.
-    const illustrated = reaction ? {cafe: 'lit', ferry: 'raised'}[current.id] :
-      (folded || ready) && !visiting ? day.phase : null;
+    let illustrated = (folded || ready) && !visiting ? day.phase : null;
+    if (reaction) illustrated = {cafe: 'lit', ferry: 'raised'}[current.id];
+    if (kept) illustrated = day.phase === 'cloth' ? 'lit' : 'raised';
     if (illustrated && illustrated !== 'dusk') {
       const colour = illustrated === 'lit' ? day.lantern : illustrated === 'raised' ? day.pennant : day.colour;
       craft.className = 'workbench';
@@ -465,14 +488,21 @@ export function attachValley(scene, round, farms, library, audio) {
       return control;
     }
 
-    function make(colour) {
-      const changed = advanceDay(round.day, day.phase, colour);
+    function make(colour, keep) {
+      if (!panel.open || (round.day && round.day !== day)) return;
+      const changed = advanceDay(round.day, keep ?? day.phase, colour);
       if (!changed) return;
       round.day = changed;
       farms.changed();
       lead();
       refresh();
       playSound(620);
+      if (keep) {
+        draw('kept', keep === 'keep-lantern' ?
+          'Pip smiles. “Your ' + day.lantern + ' light is still shining!”' :
+          'Dot waves. “Your ' + day.pennant + ' pennant is still flying!”');
+        return;
+      }
       const replies = {
         hang: 'Pip grins. “I can see the ' + day.colour + ' light from the bridge!”',
         fly: 'Dot points. “The ' + day.colour + ' flag is flying! Look, a boat!”',
@@ -486,11 +516,24 @@ export function attachValley(scene, round, farms, library, audio) {
     } else if (!ready) button(day.phase === 'dusk' ? 'Watch the boat' : 'Go to ' + next.name, () => travel(next));
     else if (day.phase === 'dusk' && !watching) button('Watch the boat', () => draw('arrival'));
     else if (action) button(action, () => make());
-    else for (const colour of Object.keys(content.colours)) {
-      button(colour[0].toUpperCase() + colour.slice(1), () => make(colour), colour);
+    else {
+      const lamp = day.phase === 'paper';
+      const item = lamp ? 'lantern' : 'pennant';
+      const placed = day[item];
+      if (placed) {
+        const keep = button('Keep the ' + placed + ' ' + item, () => make(undefined, 'keep-' + item));
+        keep.className = 'use-again';
+        const icon = byId(lamp ? 'river-shine' : 'river-wave').querySelector('svg').cloneNode(true);
+        icon.style.setProperty(lamp ? '--lamp' : '--flag', content.colours[placed]);
+        keep.prepend(icon);
+      }
+      for (const colour of Object.keys(content.colours)) {
+        button(colour[0].toUpperCase() + colour.slice(1), () => make(colour), colour);
+      }
     }
     const leaving = {hang: 'farm', cloth: 'cafe', fly: 'mill', dusk: 'ferry'};
-    if (!scene.flying && folded && current.id === leaving[day.phase] && (view === 'made' || carrying)) {
+    const settingOut = kept || (current.id === leaving[day.phase] && (view === 'made' || carrying));
+    if (!scene.flying && folded && settingOut) {
       const walk = button(day.phase === 'dusk' ? 'Walk home' : 'Walk with Wick', () => {
         panel.close();
         moth.walk();

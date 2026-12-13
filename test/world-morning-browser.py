@@ -161,6 +161,50 @@ def kept_at_dusk(browser, origin):
     assert rows(page)[0]['progress']['day'] == {'phase': 'paper', 'lantern': 'leaf', 'pennant': 'blue'}
     tap(page, 'Keep walking')
     read_note(page, 'leaf', 'blue')
+
+    # Keep both favourites for another night; neither choice is a journey.
+    tap(page, 'Open valley map')
+    expect(page.get_by_role('button', name='Keep the blue pennant', exact=True)).to_be_hidden()
+    hero = walking['state'](page)['hero']
+    tap(page, 'Keep the leaf lantern')
+    expect(page.locator('#visit-status')).to_have_text('Farm saved.')
+    assert walking['state'](page)['hero'] == hero
+    assert rows(page)[0]['progress']['day'] == {'phase': 'cloth', 'lantern': 'leaf', 'pennant': 'blue'}
+    expect(page.get_by_role('button', name='Keep the leaf lantern', exact=True)).to_be_hidden()
+    before = rows(page)
+    farm['reload_farm'](page, 'Sunflower')
+    assert rows(page) == before, 'offline reload must preserve the keep without a new write'
+    tap(page, 'Open valley map')
+    expect(page.get_by_role('button', name='Keep the blue pennant', exact=True)).to_be_hidden()
+    tap(page, 'Go to Brook mill')
+    expect(page.get_by_role('button', name='Keep the leaf lantern', exact=True)).to_be_hidden()
+    hero = walking['state'](page)['hero']
+    tap(page, 'Keep the blue pennant')
+    expect(page.locator('#visit-status')).to_have_text('Farm saved.')
+    assert walking['state'](page)['hero'] == hero
+    assert rows(page)[0]['progress']['day'] == {'phase': 'dusk', 'lantern': 'leaf', 'pennant': 'blue'}
+    expect(page.get_by_role('button', name='Keep the blue pennant', exact=True)).to_be_hidden()
+    expect(page.locator('#valley-title')).not_to_have_text('The last boat')
+    tap(page, 'Watch the boat')
+    tap(page, 'Sleep until morning')
+    sail_twice(page, 'leaf', 'blue')
+    tap(page, 'Keep walking')
+
+    # A new paper choice replaces just the light; the old flag can still stay.
+    tap(page, 'Open valley map')
+    tap(page, 'Coral')
+    expect(page.get_by_role('button', name='Keep the leaf lantern', exact=True)).to_be_hidden()
+    expect(page.locator('#day-placements')).to_contain_text('leaf lantern')
+    for label in ('Light the lantern', 'Go to Willowbank', 'Hang the lantern', 'Go to Brook mill'):
+        tap(page, label)
+    expect(page.locator('#day-placements')).to_contain_text('coral lantern')
+    tap(page, 'Keep the blue pennant')
+    tap(page, 'Watch the boat')
+    tap(page, 'Sleep until morning')
+    sail_twice(page, 'coral', 'blue')
+    assert rows(page)[0]['progress']['day'] == {'phase': 'paper', 'lantern': 'coral', 'pennant': 'blue'}
+    tap(page, 'Keep walking')
+    read_note(page, 'coral', 'blue')
     assert len(rows(page)) == 1
     assert not errors, errors
     context.close()

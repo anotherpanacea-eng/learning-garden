@@ -145,16 +145,35 @@ export function drawDucklings(c, pennant, t, arrival) {
   c.globalAlpha = a;
 
   // Swim to the right, in the open water left of Rabbit's docked hull.
-  // Final centers 87,146.5,206 keep the family within roughly x55..256.
+  // Give each cloth its own strip of sky, even on a narrow screen.
   for (let i = 0; i < 3; i++) {
-    const x = 87 + i * 59.5 - 80 * (1 - a), y = 304 + (i === 1 ? 10 : 0) + rhythm * (i % 2 ? 1.6 : -1.6);
+    const x = 46 + i * 77 - 80 * (1 - a), y = 304 + (i === 1 ? 16 : 0) + rhythm * (i % 2 ? 1.6 : -1.6);
     const flipped = i === 1;
     oval(x, y + 20, 30, 4.7, '#b7c6a82c');
     path(`M${x-32} ${y+21}q-14-4-26 0m25 5q-14-2-23 0`, null, '#c5d2b46b', 1.2);
     at(x, y, .87, 0, () => {
       path('M-19 3Q-37 0-36-16Q-27-9-16-10Z', '#dfb66f', '#9b8053', 1);
       path('M-26-1Q-22-24 4-20Q24-17 25 4Q24 25-3 25Q-25 24-26-1Z', wash(-19, -23, 15, 24, '#f4d99a', '#d2a85f'), '#957e51', 1.3);
-      path('M-15-2Q0-14 11 0Q4 13-12 8Z', '#efd18d', '#b49a63', 1);
+      // Tuck the staff under the wing. The wind is the same for all
+      // three. Only the middle duck has tied the gold hem on top.
+      const top = -123 + rhythm * 2;
+      const staff = `M-9 0L-12 ${top - 5}`;
+      path(staff, null, '#42283a', 6.5);
+      path(staff, null, '#efb451', 3.7);
+      at(-12, top, 1, rhythm * .06, () => {
+        oval(0, -6, 5.8, 5.8, '#ffcf61', '#492c36', 2.8);
+        oval(-1.6, -7.5, 2.4, 2.4, '#fffae5');
+        if (flipped) {
+          c.translate(0, 45);
+          c.scale(1, -1);
+        }
+        const flag = 'M1 0C21 -8 36 4 67 -13Q44 27 1 45Z';
+        path(flag, cloth, '#342337', 8);
+        path(flag, null, '#fff2c2', 3);
+        path('M3 40Q37 26 60 -4', null, '#ffca4f', 6);
+        path('M7 5Q20 2 30 4', null, '#fff5d375', 3);
+      });
+      path('M-17-3Q-3-15 11 0Q4 13-12 8Z', '#efd18d', '#b49a63', 1);
       path('M-11 1q9 5 17 0', null, '#ffe5ac', 1.1);
       path('M4-13Q-2-33 12-40Q29-47 38-32Q48-16 32-5Q18 4 9-5Z', wash(5, -42, 34, 1, '#ffe8ae', '#e2bf79'), '#9b8354', 1.3);
       path('M10-38 9-46 17-42 23-48 25-39', null, '#e8c57c', 1.7);
@@ -166,24 +185,6 @@ export function drawDucklings(c, pennant, t, arrival) {
       path('M37-24q18-3 20 5-7 7-19 4Z', '#dfad5c', '#a18450', 1);
       path('M42-18q6 1 10-1', null, '#ffe9b3', .8);
       path('M-3 24l-6 4m16-5 8 4', null, '#b78e52', 1.8);
-
-      // Each pennant is carried separately; only the middle cloth is inverted.
-      const poleX = -5, top = flipped ? -110 : -77;
-      path(`M${poleX} 8V${top}`, null, '#9e8e5b', 2.2);
-      path(`M${poleX-1} 7V${top}`, null, '#e6cd8d', .8);
-      oval(poleX, top - 2, 2.2, 2.2, '#f0d28f', '#9e8854', .7);
-      c.save();
-      c.translate(poleX + 1, top + 1);
-      if (flipped) {
-        c.translate(0, 22);
-        c.rotate(Math.PI);
-      }
-      c.scale(1.24, 1.18);
-      path('M0 0Q16-2 31 8L0 21Z', cloth, '#8c8257', 1);
-      path('M1 19 29 8', null, '#f8d68b', 2);
-      path('M3 3q10-1 20 4', null, '#fff0be70', .9);
-      c.restore();
-      oval(-5, 4, 4.5, 3.3, '#f9dea3', '#a88e5d', .7);
     });
     path(`M${x-17} ${y+22}q19 4 37-1`, null, '#e4dfb780', 1);
   }
