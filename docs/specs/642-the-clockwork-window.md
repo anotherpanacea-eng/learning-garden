@@ -1,0 +1,35 @@
+# 642 · The clockwork window
+
+[LG-91](https://github.com/anotherpanacea-eng/fleet-coordination/issues/1915) · [The day](610-world-on-an-engine.md) · [Two shops](615-world-prototype-parity.md) · [Willowbank](622-painted-valley.md)
+
+A simulated player made a green Toy shop. They walked straight back in to play. The owner offered paint.
+
+Give the shop a working window. Inside, a little brass mouse called Bobbin takes a parcel to a threadbare bear. Turning the key winds up **one step at a time**. I can stop early to hear a squeak, fly past Bear on purpose, or put something wonderful in those paws.
+
+## What did you open?
+
+- Keep both shopkeepers, repairs, paint and the rest of the valley. At either shop, offer **Wind up the mouse**. A repaired shop shows the name of the actual business and a picture of the toy in the chosen trim. Leave the owner and Paint it available. A visitor can play a free sample out of a travelling box even beside a broken shop, with no potion, school, account or completed job. Keep the recipe actions first and visible. Hide the invitation while deciding a repair or repaint. Keep a plain sign and the free sample if an old shop has no business. Choosing one while repainting still works.
+- Open the same little theatre from the invitation. Use the existing business and paint only. A toy shop sends a wooden duck that starts a parade, a bakery a wobbling cake, a bookshop a book that opens into a paper dragon, a flower shop a bouquet that opens like a parasol, a sweet shop a spinning lolly. The free sample uses the duck. Let the shop's business change both what travels and what comes alive on delivery. Keep the delight visible at rest. One customer and one track stay legible under the paint.
+- Original local art. A stitched, expectant face above the right stop, the rod and wheels under the mouse, a key that turns in clicks, a spring that spends them, the parcel in motion. Give the brass highlights and the shop its own little stage lights. No HUD over the world. Reuse the world mute switch and local sounds. A click on the key, a squeak, a small fanfare. No new speech or reading required for a delivery. This is play with a mechanical toy, not a new spoken request or a replacement for 610’s sign shop.
+
+## Wind, let go, find out
+
+1. Use six stops with five equal gaps. Start on the left. Bear sits three steps away. Bobbin faces Bear. Make the next step and the destination obvious even with colour and sound gone. Show the steps to come below the wheels. Leave the starting spot out of the count.
+2. **Wind** adds a click. Turn the key, light the next step and show the running total. **Undo** removes a click. Wind only as far as the end of the track, even if Bear is closer. Also let a finger draw a trip from the mouse along the rail. Preview the steps and set them on release. Releasing offstage or cancelling the gesture restores the previous choice. Never launch by dragging.
+3. **Go** spends the whole wind. Run exactly that many stops, one little wheel-turn and note per step. A tap with no wind gives a sleepy response and points to the key. A short run stops with a hiccup. Add to the trip from there. Too far makes a comic gust as the mouse passes Bear and comes to rest *beyond* the parcel stop. Turn round to face the customer. Keep the parcel aboard for another try. Arrive exactly and let Bear catch the parcel. **Again** starts another delivery with a different distance, including travel from the right. No penalty or prize.
+4. **Help** shows an optional worked example of two clicks carrying the mouse two steps. Do not change the live trip. Keep a short visible live description of the current distance, direction, wind and result as appropriate. Touch, pointer and native buttons with keyboard operation. Avoid repeated actions from a held key, racing launches or gestures left behind by another action. Give the toy a clear way out at all times. Escape or Close returns focus to the shop invitation. Stop its animation and sounds on exit. Closing, reloading or changing farms drops the toy.
+5. Respect [610](610-world-on-an-engine.md) §10. At least 44 CSS pixels per control, at most twelve words of instruction to start, movement within five seconds, audible actions unless muted, visible consequences within one second and a round playable in under two minutes. No deadline. Live reduced motion with immediate still poses for the same outcomes. Work offline after installation. A missing illustration still leaves an obvious customer at the right spot.
+6. Keep rounds, deliveries, the worked example and comic results in a small local pack like the [bell boat](../../dist/world/content/bell-boat.json). Pure movement rules. Read existing shop fields. No coins, progress record, inventory change, farm write, new unlock or cross-farm state. Keep the rest of the shop usable without touching the toy.
+
+## Counting on wheels
+
+Act I of [120](120-keeper-of-the-ways.md) gives the town back its shops. This is a reason to revisit one. For [49](49-six-act-curriculum.md) §§5 and 8 and [M1-I](../six-act-strands.md), teach one step with one click and light, contrast a stopped mouse with one click more, offer the two-step example and undo, try delivering from the opposite side, then revisit another shop with a different parcel. No learner evidence or coverage claim.
+
+Refreshed [Jane](https://github.com/kentlangley/Jane/blob/c29aa5a6132b3e0857ce68d4eb0439f570350f77/LESSONS.md) and [Marble research](https://github.com/withmarbleapp/os-taxonomy/blob/d0e68328407b5c60a45f1e40bc0ef3a4e601284e/data/teaching-research.json) and [dependencies](https://github.com/withmarbleapp/os-taxonomy/blob/d0e68328407b5c60a45f1e40bc0ef3a4e601284e/data/dependencies.json). Study only. Let the player pick a direction to explore and act again on the result. A persistent, countable trail and a physical overrun suit this question better than selecting an answer. No upstream text or code incorporated.
+
+In the [local graph](../../curriculum/marble/dependencies.json), one more each time mt_sYpKWbq5ra needs total quantity mt_dmNvjroCPT, which needs one-to-one counting mt_WcfaSfVT33. Counting objects mt_yqAL6O5i_v needs both of those prerequisites. Pair one mark with each click before showing how the last count gives the whole journey. Use only one through five, in a row. This says nothing about counting to twenty, general addition or independent attainment.
+
+## Try it
+
+- Play the sample before committing a repair, leave with a potion held, interrupt a business decision and come back. Repair a green toy shop. Walk back inside and try the mouse. Repaint. Return offline. Check the second shop, an older plain sign, all five deliveries and an unchanged farm after play.
+- Try no wind, a short run then one more, a run through Bear then back, undo, both track ends, the example, replay, holding Enter, cancelling a drag, rapid input and closing during motion. Test a moving run as well as the stills. Try a muted phone in both orientations, a tablet and keyboard play. Verify placement and control size. Keep the repair, invitation, farm and offline trips passing.
