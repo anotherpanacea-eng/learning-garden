@@ -24,3 +24,76 @@ assert.equal(openAt({celebrated:true}),'map');
 const ended = {...old,show:true,celebrated:true};
 assert.deepEqual(readStory(ended),ended);
 console.log('All four gatherings, partial offers, plan changes and saved endings passed.');
+
+// The magpie's two jokes, read from the painted stage without a browser.
+// A stub canvas tracks the transform: where the bird stands, how far it
+// leans and where every cap is drawn, for all six cue orders.
+import {paintShow} from '../dist/world/loft-stage.mjs';
+globalThis.Path2D ??= class {};
+function stage(order, t, magpie = true, extra = {}) {
+  let m = [1,0,0,1,0,0];
+  const stack = [], caps = [], birds = [], plaques = [];
+  const g = {addColorStop() {}};
+  const c = new Proxy({
+    save() { stack.push(m); }, restore() { m = stack.pop(); },
+    translate(x, y) { m = [m[0],m[1],m[2],m[3],m[4]+m[0]*x+m[2]*y,m[5]+m[1]*x+m[3]*y]; },
+    rotate(a) {
+      const [cos, sin] = [Math.cos(a), Math.sin(a)];
+      m = [m[0]*cos+m[2]*sin, m[1]*cos+m[3]*sin, m[2]*cos-m[0]*sin, m[3]*cos-m[1]*sin, m[4], m[5]];
+    },
+    scale(x, y) { m = [m[0]*x,m[1]*x,m[2]*y,m[3]*y,m[4],m[5]]; },
+    createLinearGradient(...a) {
+      // The plaque's small cap on the apron is not the actor's.
+      if (a.join() === '-20,-39,16,8' && m[5] < 395) caps.push({x: m[4], y: m[5]});
+      return g;
+    },
+    createRadialGradient() { return g; },
+    ellipse(x, y, rx, ry) { if (rx === 35 && ry === 32) plaques.push(m[4]); },
+  }, {get: (o, k) => k in o ? o[k] : () => {}, set: () => true});
+  paintShow(c, {mode: 'play', order, magpie, ...extra,
+    stamp(key) {
+      if (key === 'magpie') birds.push({y: m[5], lean: Math.atan2(m[1], m[0]), head: {x: m[4] - 160*m[2], y: m[5] - 160*m[3]}});
+      return true;
+    }}, t);
+  return {caps, bird: birds[0], plaques};
+}
+const orders = [['bow','light','hat'],['bow','hat','light'],['light','bow','hat'],
+  ['hat','light','bow'],['hat','bow','light'],['light','hat','bow']];
+const dot = cap => cap.x < 420, beak = cap => cap.x > 420;
+for (const order of orders) {
+  const early = order.indexOf('bow') < order.indexOf('hat');
+  const start = order.indexOf('bow') / 3, hat = order.indexOf('hat') / 3;
+  const upright = stage(order, 0).bird;
+  const end = stage(order, 1);
+  // Both endings leave a still that says which joke it was.
+  assert.equal(end.caps.length, 1, order.join());
+  assert.ok(early ? dot(end.caps[0]) : beak(end.caps[0]), order.join());
+  assert.ok(Math.abs(end.bird.y - upright.y) < 1, order.join());
+  if (early) {
+    // Low from the bow until the cap has crossed, even with the lamp between.
+    for (const t of [start + .2, (start + hat + 1/3) / 2, hat + .1, hat + .2]) {
+      const {bird} = stage(order, t);
+      assert.ok(bird.y > upright.y + 30 && bird.lean < -.5, order.join() + ' low at ' + t);
+    }
+    // Every airborne cap that crosses the bowed head passes above it. (On the
+    // pond the cap floats past at water level, below the stage.)
+    for (let f = 0; f <= .8; f += .02) {
+      const {bird, caps} = stage(order, hat + f / 3);
+      for (const cap of caps) if (cap.y < 320 && Math.abs(cap.x - bird.head.x) < 50) assert.ok(cap.y < bird.head.y - 20, order.join() + ' over at ' + f);
+    }
+  } else {
+    // Caught on the hat cue and held in the beak through the bow.
+    for (const t of [hat + .2, (hat + start + 1/3) / 2, start + .15, start + .3]) {
+      const {caps} = stage(order, t);
+      assert.ok(caps.length === 1 && beak(caps[0]), order.join() + ' beak at ' + t);
+    }
+  }
+}
+// Pip's own show and Mira's runs keep the original splash and return.
+for (const order of orders) assert.ok(dot(stage(order, 1, false).caps[0]));
+// Mira's check slides only the bow plaque from first to last.
+const before = stage(['light','hat','bow'], 0, false, {mode: 'move', from: ['bow','light','hat']}).plaques;
+const after = stage(['light','hat','bow'], 1, false, {mode: 'move', from: ['bow','light','hat']}).plaques;
+assert.deepEqual(before.map(Math.round), [420, 512, 328]);
+assert.deepEqual(after.map(Math.round), [328, 420, 512]);
+console.log('Magpie: both bows in all six orders, Pip unchanged and Mira’s moving bow passed.');
