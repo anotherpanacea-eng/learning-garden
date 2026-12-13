@@ -1,6 +1,6 @@
 /* Generated for dist/world by scripts/build-world-offline.mjs. */
 const generation = {
-  "fingerprint": "3b30c11d59f52ecf5e5e990a24b6bc31b726745f85641b46fb07e5c38695f7fa",
+  "fingerprint": "eaa684cf94af65066ccfdfcc7ff0771fe044af81335e94ba88da43d86f186bb9",
   "assets": [
     [
       "archive-core.mjs",
@@ -9,6 +9,10 @@ const generation = {
     [
       "art/archive-paris-1910-ph8646.jpg",
       "4c4e40076777f764f74477c907808e017c15e518e469448b2c4c2fd88af142ef"
+    ],
+    [
+      "art/island-crossing.webp",
+      "776a4f95848963022eb45eb4b6ea49e63eb40f81e9e79f6277fcc4d44f7f0c49"
     ],
     [
       "art/shadow-players.png",
@@ -68,7 +72,7 @@ const generation = {
     ],
     [
       "cauldron.mjs",
-      "4c26dd872ffbdedd408d4e0ac2c26634e633b8ca3a6a84688dc2fc9259ed1b3a"
+      "82cb0eb883f8ab51ecc00e4c25fc200be6e28832556695b1eb9b6b54bfae1dbd"
     ],
     [
       "clockwork-core.mjs",
@@ -196,11 +200,11 @@ const generation = {
     ],
     [
       "index.html",
-      "cdbbe0da51d986d70d2816a164973ffd0169781366a3020ac76f455c0ba91c24"
+      "b562ff65d4a9de9ae86c38050341dd3c4227386f77c93f0f41765e2794905332"
     ],
     [
       "invitation.css",
-      "71cf206447c3464e2c475cc2b3a724e04e0a83e1dc9c000f2bffe7daf49f23b3"
+      "8ae41d6cf7a8df83470b0e0bd9bbea470adb21e9e667b8f3ba35b5d37479b81a"
     ],
     [
       "keepers-map.mjs",

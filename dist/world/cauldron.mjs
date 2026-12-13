@@ -591,15 +591,17 @@ export function attachCauldron(scene) {
     showShopToy(site.kind === 'shop' && !decision, mended ? round.places[requestId] : null);
     const title = requestId === 'barn' ? (mended ? 'The barn is mended!' : valley.barn.request) :
       mended ? `The ${names[requestId]} is mended!` : site.ask;
-    byId('barn-title').textContent = title;
+    const afloat = requestId === 'boat' && mended;
+    byId('skiff-welcome').hidden = !afloat;
+    byId('barn-title').textContent = afloat ? 'Otter’s skiff' : title;
     const show = requestId === 'barn' && mended && !decision;
     const leaking = requestId === 'barn' && !mended && !decision && !round.potion;
-    byId('neighbour').hidden = show || leaking;
+    byId('neighbour').hidden = show || leaking || afloat;
     if (leaking && drip.hidden) {
       drip.hidden = false;
       splash('arrive');
     } else if (!leaking) endLeak();
-    if (!show && !leaking) byId('neighbour').replaceChildren(portrait(scene, requestId));
+    if (!show && !leaking && !afloat) byId('neighbour').replaceChildren(portrait(scene, requestId));
     invitation.hidden = !show || (round.day?.phase ?? 'paper') !== 'paper';
     byId('pip-thanks').hidden = invitation.hidden;
     if (!invitation.hidden) {
@@ -880,9 +882,14 @@ export function attachCauldron(scene) {
       spell.focus();
     }));
   }
-  byId('help-neighbour').addEventListener('click', () => { stopHearing(); request.close(); });
+  byId('help-neighbour').addEventListener('click', () => {
+    stopHearing();
+    day.moth.repairs();
+    request.close();
+  });
   byId('select-request').addEventListener('click', () => {
     if (!round.chooseRequest(requestId)) return;
+    day.moth.repairs();
     farms.changed();
     render();
     describe(byId('barn-result'), `Recipe chosen for the ${names[requestId]}.`);
@@ -905,7 +912,7 @@ export function attachCauldron(scene) {
       day.refresh();
       showBarn(1300, previous);
     }
-    byId('barn-title').textContent = text;
+    if (requestId !== 'boat') byId('barn-title').textContent = text;
     byId('barn-result').classList.add('confirmed');
     describe(byId('barn-result'), text, '✨');
     playSound(660);
@@ -981,8 +988,35 @@ export function attachCauldron(scene) {
     reader.stop(requestStatus);
   });
   request.addEventListener('keydown', e => {
-    if (e.key === 'Enter' && e.repeat) e.preventDefault();
+    if ((e.key === 'Enter' || e.key === ' ') && e.repeat) e.preventDefault();
   });
+  const seat = byId('skiff-seat'), board = byId('skiff-board');
+  function showSeat() { seat.hidden = seat.complete && !seat.naturalWidth; }
+  seat.addEventListener('error', showSeat);
+  seat.addEventListener('load', showSeat);
+  showSeat();
+
+  // A touch can stay captured on a button after the finger slides off it.
+  // Only a fresh press and release on this same invitation may set sail.
+  let boarding;
+  request.addEventListener('pointerdown', e => {
+    boarding = e.target === board && e.isPrimary && e.button === 0 ? e.pointerId : null;
+  });
+  request.addEventListener('pointercancel', () => { boarding = null; });
+  window.addEventListener('blur', () => { boarding = null; });
+  board.addEventListener('pointerup', e => {
+    boarding = boarding === e.pointerId && document.elementFromPoint(e.clientX, e.clientY) === board;
+  });
+  board.addEventListener('click', e => {
+    if ((e.detail && boarding !== true) || !request.open || requestId !== 'boat' || !round.isMended('boat')) return;
+    boarding = null;
+    stopHearing();
+    request.close();
+    activate(actors.find(actor => actor.id === 'ferry-island'));
+    (action.hidden ? byId('farm') : action).focus({preventScroll: true});
+  });
+  byId('skiff-stay').addEventListener('click', () => request.close());
+
   invitation.addEventListener('click', () => {
     if (!request.open || invitation.hidden) return;
     request.close();

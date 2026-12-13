@@ -24,6 +24,10 @@ The [shop bear](../../../docs/specs/642-the-clockwork-window.md) is an original 
 
 The [three wooden players](../../../docs/specs/646-wicks-shadow-theatre.md) are original OpenAI image generation illustrations for this game, from a written description with no reference images. Scaled and packed as three 384 px transparent squares and indexed with pngquant. The theatre, lantern, Wick and all seven hats are drawn in code.
 
+## Otter’s skiff
+
+[The boatkeeper’s first passenger](../../../docs/specs/648-the-boatkeepers-first-passenger.md) uses an original OpenAI image generation illustration of the island crossing. The written brief described this game’s otter, clothes, blue-striped boat and an empty seat. No reference images. Scaled to 1440 px wide and encoded as WebP at quality 85.
+
 ## Paris
 
 [PH8646](https://www.parismuseescollections.paris.fr/fr/musee-carnavalet/oeuvres/crue-de-la-seine-janvier-1910-quai-des-grands-augustins), CC0 Paris Musées / Musée Carnavalet - Histoire de Paris. The offline bookstall uses the original copy from [Travelers’ Archive](../../assets/archive-paris-1910-ph8646.jpg) unchanged. The magnifier enlarges the same pixels. The fictional bookstall, cat and slips are original vector drawings in [bookstall-scene.mjs](../bookstall-scene.mjs).

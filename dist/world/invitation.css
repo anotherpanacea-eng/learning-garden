@@ -92,3 +92,44 @@
   #carry-potion { width: auto; }
   #cauldron-panel:has(#school-choice[hidden]) #mix-done { grid-row: 1 / 4; align-content: center; }
 }
+
+/* The mended skiff has an invitation of its own. */
+#barn-request:has(#skiff-welcome:not([hidden])) {
+  width: min(47rem, 100vw - 16px);
+  max-height: calc(100svh - 16px); padding: 14px;
+  background: linear-gradient(#fff5d8,#ffebbe);
+}
+#skiff-seat {
+  width: 100%; height: auto; display: block;
+  border-radius: 13px; border: 2px solid #81512b;
+}
+#skiff-welcome p {
+  text-align: center; color: #613624; font: bold 1.27rem/1.21 Georgia, serif;
+  margin: 14px auto;
+}
+#skiff-welcome .dialog-actions { justify-content: center; }
+#skiff-board { background: #145866; color: #fff7ce; border-color: #153b4c; padding-inline: 16px; }
+#barn-request:has(#skiff-welcome:not([hidden])) > .dialog-actions { display: none; }
+@media (max-width: 450px), (max-height: 500px) {
+  #barn-request:has(#skiff-welcome:not([hidden])) { padding: 8px; }
+  #skiff-welcome p { font-size: 1.08rem; margin: 9px auto; }
+  #skiff-welcome .dialog-actions { gap: 6px; }
+  #skiff-welcome button { padding-inline: 6px; }
+}
+#barn-request:has(#skiff-welcome:not([hidden])) #potion-target { margin: 5px 0 0; text-align: center; }
+@media (max-height: 560px) and (min-width: 375px) {
+  #skiff-welcome:has(#skiff-seat:not([hidden])) {
+    display: grid; grid-template-columns: minmax(0,1fr) max(122px,26%); gap: 8px; align-items: center;
+  }
+  #skiff-welcome p { margin-top: 0; }
+  #skiff-seat { max-width: calc(225svh - 255px); justify-self: center; }
+  #skiff-welcome button { width: 100%; }
+  #skiff-welcome .dialog-actions { flex-direction: column; }
+  #barn-request:has(#skiff-welcome:not([hidden])) .dialog-heading { margin-bottom: 5px; }
+}
+
+@media (max-height: 355px) and (max-width: 600px) {
+  #skiff-welcome p { font-size: 1rem; margin-bottom: 5px; }
+  #skiff-welcome button { font-size: .93rem; }
+  #barn-request:has(#skiff-welcome:not([hidden])) #potion-target { font-size: .88rem; }
+}
