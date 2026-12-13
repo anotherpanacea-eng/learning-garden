@@ -79,6 +79,92 @@ def journey(browser, origin):
     context.close()
 
 
+def retries(browser, origin):
+    # Fail the three page requests independently of any installed worker.
+    context = browser.new_context(has_touch=True, service_workers='block')
+    page = context.new_page()
+    errors = []
+    page.on('pageerror', lambda error: errors.append(str(error)))
+    failed = []
+
+    def miss(route):
+        failed.append(route.request.url.split('/')[-1])
+        route.abort()
+
+    for name in ('first-page.json', 'supper.json', 'supper-scene.mjs'):
+        page.route('**/' + name, miss, times=1)
+    farm['begin'](page, origin)
+    farm['explore'](page)
+    tag = page.locator('#story-tag')
+    expect(tag).to_be_visible()
+    assert sorted(failed) == ['first-page.json', 'supper-scene.mjs', 'supper.json']
+    context.set_offline(True)
+    tag.tap()
+    wait = page.locator('#keeper-wait')
+    expect(wait).to_have_text('The pages are still drying. Try again soon.')
+    page.keyboard.press('Escape')
+    tap(page, 'Open valley map')
+    tap(page, 'Travel to Willowbank')
+    tap(page, 'Serve Ember')
+    away = page.locator('#counter-away')
+    expect(away).to_have_text('The neighbours are out. Try again soon.')
+    tap(page, 'Back to Willowbank')
+    tap(page, 'Back to the path')
+
+    # Leave two slow retries. Let the book arrive after closing, and the
+    # café failure after a successful re-entry. Neither may change the panel.
+    context.set_offline(False)
+    held = []
+    page.route('**/first-page.json', lambda route: held.append(route), times=1)
+    page.route('**/supper.json', lambda route: held.append(route), times=1)
+    with page.expect_request('**/first-page.json'):
+        tag.tap()
+    expect(wait).to_have_text('Opening…')
+    page.keyboard.press('Escape')
+    with page.expect_event('requestfinished', predicate=lambda r: r.url.endswith('first-page.json')):
+        held.pop().continue_()
+    expect(page.locator('#keeper')).to_be_hidden()
+    expect(wait).to_have_text('Opening…')
+    assert page.locator('#keeper-book').evaluate('book => book.hidden')
+    tag.tap()
+    expect(page.locator('#keeper-copy')).to_contain_text('Ember')
+    page.keyboard.press('Escape')
+    tap(page, 'Open valley map')
+    tap(page, 'Travel to Willowbank')
+    with page.expect_request('**/supper.json'):
+        tap(page, 'Serve Ember')
+    expect(page.locator('#counter')).to_be_visible()
+    tap(page, 'Back to Willowbank')
+    tap(page, 'Serve Ember')
+    plates = page.locator('#counter-spots button')
+    expect(plates).to_have_count(2)
+    with page.expect_event('requestfailed', predicate=lambda r: r.url.endswith('supper.json')):
+        held.pop().abort()
+    expect(away).to_be_empty()
+    expect(page.locator('#counter-play')).to_be_visible()
+    tap(page, 'Back to Willowbank')
+    tap(page, 'Back to the path')
+
+    # A cold ribbon gate cannot borrow supper. Supper still works afterwards.
+    context.set_offline(True)
+    tap(page, 'Open valley map')
+    tap(page, 'Travel to Bramble’s gate')
+    tap(page, 'Tie ribbons')
+    expect(away).to_have_text('The neighbours are out. Try again soon.')
+    tap(page, 'Back to Bramble’s gate')
+    tap(page, 'Back to the path')
+    tag.tap()
+    expect(page.locator('#keeper-copy')).to_contain_text('Ember')
+    page.keyboard.press('Escape')
+    tap(page, 'Open valley map')
+    tap(page, 'Travel to Willowbank')
+    tap(page, 'Serve Ember')
+    expect(plates).to_have_count(2)
+    expect(page.locator('#counter-play')).to_be_visible()
+    assert not errors, errors
+    context.close()
+
+
 if __name__ == '__main__':
     chrome = os.environ.get('CHROME_PATH')
     options = {'executable_path': chrome} if chrome else {'channel': 'chromium'}
@@ -86,6 +172,7 @@ if __name__ == '__main__':
         try:
             with pw.chromium.launch(args=['--enable-unsafe-swiftshader'], **options) as browser:
                 journey(browser, f'http://127.0.0.1:{server.server_port}')
-                print('First tab offline: parcel, miller, six tables, readings, orchard, café and saved return passed.')
+                retries(browser, f'http://127.0.0.1:{server.server_port}')
+                print('First tab offline: retry, interruption, gate separation, parcel, miller, six tables, readings, orchard, café and saved return passed.')
         finally:
             server.shutdown()
