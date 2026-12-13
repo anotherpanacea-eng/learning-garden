@@ -198,8 +198,11 @@ def temporary_visit(page):
     tap(page, 'Light the lantern')
     tap(page, 'Back to the path')
     # Between landmarks there is no current stop, even with a delivery in hand.
-    walking['tap_world'](page, 216, 504)
-    walking['wait_for_position'](page, 216, 504)
+    near = page.locator('#nearby-place')
+    expect(near).to_be_visible()
+    page.keyboard.down('ArrowDown')
+    expect(near).to_be_hidden()
+    page.keyboard.up('ArrowDown')
     tap(page, 'Open valley map')
     expect(page.locator('#valley-stops [aria-current=true]')).to_have_count(0)
     tap(page, 'Go to Willowbank')
