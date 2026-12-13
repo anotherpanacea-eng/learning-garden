@@ -25,3 +25,13 @@ Under §8 the [local graph](../../curriculum/marble/dependencies.json) lists one
 ## Take the long way
 
 Try a direct tap from far away, one while close, a same-tile ground tap, a manual pick and a walk past something else. Cancel or change direction during a long walk, open a panel, change farms and return, try adjacent shells and fly to an ingredient. Try a displaced finger, a real resize and a harmless same-size notice. On the stored farm check the exact picked IDs and bag before and after an offline reload. Exercise the first repair, voices, guide, keyboard, interruption, dusk, offline and older copies. Update the shared walk helpers to wait for the actual increment. Two consecutive flowers can show the same message.
+
+## The last step · 13 December
+
+[LG-91](https://github.com/anotherpanacea-eng/fleet-coordination/issues/1930)
+
+A player at Pip’s barn tapped the moonpetal and started walking to it. Just before the flower went into the bag, **Pick a moonpetal** flashed up. By the time the player tapped that spot the button was gone. The tap sent them walking back down the path.
+
+While an ingredient tap is still taking me to an automatic pick, keep manual **Pick** prompts out of the way. That includes other ingredients I pass. Show the same target and let me change direction or choose another item as before. Restore the usual nearby controls as soon as I stop or the route ends. Don’t suppress other kinds of actions. Keep the ground and keys live. No delay, invisible button or new save state.
+
+On a phone, watch the entire approach past a flower and an acorn, right up to the bag changing. Try a ground walk ending beside the same flower and use the manual action with the keyboard. Interrupt a directed approach while within reach and check that I can still gather the thing I stopped by. Keep the existing rule for an interrupted walk and verify the picked items offline. The one-at-a-time counting and sources above still apply.
