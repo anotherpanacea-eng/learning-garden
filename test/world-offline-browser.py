@@ -293,6 +293,15 @@ def verify_update_link(browser):
         }""")
         again.tap()
         expect(status).to_contain_text('up to date', timeout=15000)
+        # Even with the current worker installed a cached tile can go missing.
+        assert helper.evaluate("""async name =>
+            (await caches.open(name)).delete('/world/maps/farm-tiles.png')""", 'lg-world-offline-' + BLUE)
+        server.fault = 'missing'
+        again.tap()
+        expect(status).to_contain_text('Couldn’t confirm', timeout=15000)
+        server.fault = None
+        again.tap()
+        expect(status).to_contain_text('up to date', timeout=15000)
         context.set_offline(True)
         helper.get_by_role('link', name='Open Willowbank').tap()
         helper.wait_for_url(origin + '/world/')

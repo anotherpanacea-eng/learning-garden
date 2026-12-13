@@ -38,16 +38,16 @@
     const workerPath = '/world/offline-worker.js';
     const pause = ms => new Promise(resolve => setTimeout(resolve, ms));
 
-    function checkFiles(worker) {
+    function checkFiles(worker, action = 'status') {
       return new Promise((resolve, reject) => {
         const channel = new MessageChannel();
-        const timer = setTimeout(() => { channel.port1.close(); reject(); }, 8000);
+        const timer = setTimeout(() => { channel.port1.close(); reject(); }, action === 'retry' ? 35000 : 8000);
         channel.port1.onmessage = event => {
           clearTimeout(timer);
           channel.port1.close();
           resolve(event.data);
         };
-        worker.postMessage({action: 'status'}, [channel.port2]);
+        worker.postMessage({action}, [channel.port2]);
       });
     }
 
@@ -66,11 +66,15 @@
         if (tries >= 180) throw new Error();
         await pause(300);
       }
-      if (registration.waiting) {
+      const worker = registration.waiting || registration.active;
+      let files = await checkFiles(worker);
+      if (files.fingerprint !== published) throw new Error();
+      if (!files.ready) files = await checkFiles(worker, 'retry');
+      if (!files.ready || files.fingerprint !== published) throw new Error();
+      if (registration.waiting === worker) {
         return 'Update downloaded. Check every other Willowbank tab for “Farm saved.” or save a copy before closing it. A copy may miss newer progress. Close those game tabs, keep this page open, then tap Check again.';
       }
-      const active = await checkFiles(registration.active);
-      if (!active.ready || active.fingerprint !== published) throw new Error();
+      if (registration.active !== worker || worker.state !== 'activated') throw new Error();
       return 'Willowbank is up to date and ready offline. Open the world to play.';
     }
 
