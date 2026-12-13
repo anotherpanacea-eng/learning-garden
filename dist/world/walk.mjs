@@ -405,6 +405,9 @@ class FarmScene extends Phaser.Scene {
         }
         continue;
       }
+      // After a turn, rounding can leave less than a trillionth of a
+      // pixel. That can't move the hero and would look like a collision.
+      if (budget < .01) break;
       const step = Math.min(budget, length);
       const {x, y} = this.hero;
       this.advance(dx * step / length, dy * step / length, false);
