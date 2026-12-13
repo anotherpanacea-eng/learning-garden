@@ -15,6 +15,7 @@ import {attachCounter} from './counter.mjs';
 import {attachSquare} from './square.mjs';
 import {paintMorning} from './morning.mjs';
 import {playEvening} from './evening.mjs';
+import {attachMoth} from './moth.mjs';
 
 const byId = id => document.getElementById(id);
 const places = new Map(content.stops.map(stop => [stop.id, stop]));
@@ -116,6 +117,14 @@ export function attachValley(scene, round, farms, library, audio) {
   scene.hero.add(carried);
   const cafe = places.get('cafe'), ferry = places.get('ferry');
   const marsh = places.get('marsh');
+  const moth = attachMoth(scene, audio, here, open);
+
+  function lead(repairs = false) {
+    const {phase = 'paper', colour, lantern} = round.day ?? {};
+    const target = phase === 'paper' ? null : places.get(content.steps[phase][0]);
+    const paper = ['hang', 'candle'].includes(phase) ? colour : lantern;
+    moth.guide(target, content.colours[paper], repairs);
+  }
   const river = attachRiverbank(scene, places.get('vadoalto'), marsh, ferry, audio);
   const reed = attachReed(round, farms, () => { refresh(); mailStrip(); }, audio, () => travel(ferry));
   const story = attachFirstPage(scene, round, farms, refresh, audio, () => {
@@ -286,6 +295,7 @@ export function attachValley(scene, round, farms, library, audio) {
       if (day.phase === 'candle') return 'Your paper is ready for the candle.';
       return day.phase === 'hang' ? 'Pip is waiting at the café.' : 'Look for the new light at the café.';
     }
+    if (stop.id === 'mill' && day.phase === 'hang') return 'Wick waves at the sails. “Mum?”';
     if (stop.id === 'mill' && !['cloth', 'trim'].includes(day.phase)) {
       return round.bridge ? 'The cat is back with another load!' : 'Can you get the miller’s cart across?';
     }
@@ -459,6 +469,7 @@ export function attachValley(scene, round, farms, library, audio) {
       if (!changed) return;
       round.day = changed;
       farms.changed();
+      lead();
       refresh();
       playSound(620);
       const replies = {
@@ -476,6 +487,16 @@ export function attachValley(scene, round, farms, library, audio) {
     else if (action) button(action, () => make());
     else for (const colour of Object.keys(content.colours)) {
       button(colour[0].toUpperCase() + colour.slice(1), () => make(colour), colour);
+    }
+    const leaving = {hang: 'farm', cloth: 'cafe', fly: 'mill', dusk: 'ferry'};
+    if (!scene.flying && folded && current.id === leaving[day.phase] && (view === 'made' || carrying)) {
+      const walk = button(day.phase === 'dusk' ? 'Walk home' : 'Walk with Wick', () => {
+        panel.close();
+        moth.walk();
+      });
+      walk.className = 'walk-with-wick';
+      moth.portrait(walk);
+      if (day.phase === 'hang') actions.prepend(walk);
     }
     if (souvenir && !dawn) button('Read Rabbit’s note', () => wake(day));
     if (farms.temporary && (watching || dawn)) {
@@ -555,7 +576,7 @@ export function attachValley(scene, round, farms, library, audio) {
   panel.addEventListener('close', () => {
     if (panel.open) return;
     stopScene();
-    if (!document.querySelector('dialog[open]')) map.focus({preventScroll: true});
+    if (!document.querySelector('dialog[open]') && document.activeElement !== byId('wick-go')) map.focus({preventScroll: true});
   });
   function reset() {
     mill.close();
@@ -571,6 +592,7 @@ export function attachValley(scene, round, farms, library, audio) {
   let lastStop;
   function nearby() {
     const stop = here();
+    moth.update(stop);
     if (stop === lastStop) return;
     lastStop = stop;
     near.hidden = !stop;
@@ -617,6 +639,7 @@ export function attachValley(scene, round, farms, library, audio) {
   function startPaper() {
     if (scene.travelTo(places.get('farm'))) open('arrival');
   }
+  lead(round.potion);
   refresh();
-  return {nearby, startPaper, refresh() { reset(); refresh(); }, get open() { return panel.open || story.active(); }};
+  return {nearby, startPaper, moth, refresh() { reset(); lead(round.potion); refresh(); }, get open() { return panel.open || story.active(); }};
 }

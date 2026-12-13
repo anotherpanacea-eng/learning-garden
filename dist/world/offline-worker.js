@@ -1,6 +1,6 @@
 /* Generated for dist/world by scripts/build-world-offline.mjs. */
 const generation = {
-  "fingerprint": "b6f4c5b787f672d3870913797d4c8d6cc4d0533cca367fde08ec71d6603d6bf6",
+  "fingerprint": "ab396436e68f760fad321765c0f73fbd8d097245284eea2dfd52be56030b99d0",
   "assets": [
     [
       "archive-core.mjs",
@@ -60,7 +60,7 @@ const generation = {
     ],
     [
       "cauldron.mjs",
-      "d6023f70d9f9a5c3b6827f29574d6d9142d457181ce70884b5b8ecdc651482b5"
+      "2fd9dd05c7582541f9f2bbf8b0cc94311931974ccbf0bea1746f3be6564b8d78"
     ],
     [
       "content/bell-boat.json",
@@ -160,7 +160,7 @@ const generation = {
     ],
     [
       "index.html",
-      "52721f3a603dca61fb61f04a68a5b7919c8e89b89edf619eb4006b53a21d1938"
+      "50c290e4ef84bb2c1c2580a217ab0e1107a6c237c6d7af5bf022c9ba60901529"
     ],
     [
       "invitation.css",
@@ -217,6 +217,14 @@ const generation = {
     [
       "morning.mjs",
       "0bf32d7974983c8a5c9fab8472f81e378a89d1bdea05f834f34eb02c6d7542b7"
+    ],
+    [
+      "moth.css",
+      "6c822c2e6264ce67aaf3a7c65cc8132fd0e9e0f1ce0c3d8a63378c627563f619"
+    ],
+    [
+      "moth.mjs",
+      "3996974da9e2aea124f06b119a3fdf0a41aaf56afd6eda2053a678f1932a4a4e"
     ],
     [
       "narration.mjs",
@@ -312,7 +320,7 @@ const generation = {
     ],
     [
       "valley.mjs",
-      "33343999c4059b034442ad47a133213f3f3e06587ea70d77c81d08931a6dfc03"
+      "47df4857d6e7924e451ee757519bc8f022fd258e88b5aa0ce95362a07b81c41c"
     ],
     [
       "vendor/phaser.esm.min.js",
@@ -376,7 +384,7 @@ const generation = {
     ],
     [
       "walk-core.mjs",
-      "e9fe0bef953ceb155ba50e29dca4aed9885a020a4749bf9bbec9c6c65411e8aa"
+      "593c00c914d2ede0ced2eb572bff47158fe1a308a804ab5dc6e9783085ac0d0a"
     ],
     [
       "walk.css",
@@ -384,7 +392,11 @@ const generation = {
     ],
     [
       "walk.mjs",
-      "9589dd764e27a68eaff8a2ccbe746c04370b3b6bddd5348e3d6215378c9906fd"
+      "f78ac77552096540941827b8e030187b25c8eba91e673ffc11cbeddc0661455a"
+    ],
+    [
+      "wick.mjs",
+      "2c27397e374a9836eb751d0fb53ced73bb15c51011547fe1a885ed472fd35816"
     ]
   ]
 };

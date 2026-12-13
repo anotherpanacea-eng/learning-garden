@@ -425,7 +425,10 @@ export function attachCauldron(scene) {
   document.addEventListener('visibilitychange', () => { if (document.hidden) stopHearing(); });
   // A dialog covers the guide, even if the ingredients didn't change.
   const opened = new MutationObserver(changes => {
-    if (changes.some(change => change.target.open)) reader.stop(guideStatus);
+    if (changes.some(change => change.target.open)) {
+      reader.stop(guideStatus);
+      day?.moth.interrupt();
+    }
   });
   for (const dialog of document.querySelectorAll('dialog')) {
     opened.observe(dialog, {attributeFilter: ['open']});
@@ -694,7 +697,7 @@ export function attachCauldron(scene) {
   }
 
   function guideTarget(hero) {
-    if (!step.target) return null;
+    if (day?.moth.leading || !step.target) return null;
     const fixed = actors.find(actor => actor.id === step.target);
     if (fixed) return fixed.marker.visible ? fixed : null;
     const wanted = new Set(step.missing?.map(need => need.item));
@@ -821,7 +824,10 @@ export function attachCauldron(scene) {
     if (!result) return;
     const school = SCHOOLS.find(choice => choice.id === round.school);
     const [picture, text] = reaction(result);
-    if (result.ok) farms.changed();
+    if (result.ok) {
+      farms.changed();
+      day.moth.repairs();
+    }
     render();
     paintMix('stir', result);
     announceStir(text, result.ok && school ? school.spark[0] : picture);
@@ -976,6 +982,7 @@ export function attachCauldron(scene) {
   });
   help.querySelector('summary').addEventListener('click', () => { if (help.open) reader.stop(helpStatus); });
   help.addEventListener('toggle', () => { if (!help.open) reader.stop(helpStatus); });
+  byId('carry-potion').addEventListener('click', () => day.moth.repairs());
   hearGuide.addEventListener('click', () => {
     void read(guideCues(step), stepWords(step, true), guideStatus);
   });
@@ -1001,6 +1008,7 @@ export function attachCauldron(scene) {
   return {
     setNearby,
     cancelDrag,
+    interrupt: day.moth.interrupt,
     guideTarget,
     // The arrow hands over to the action button once its target is in reach.
     actionable: actor => actor !== null && actor === nearby,

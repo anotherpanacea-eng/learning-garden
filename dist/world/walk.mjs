@@ -159,6 +159,8 @@ class FarmScene extends Phaser.Scene {
     const short = w > h && h <= 480;
     let x = short ? Math.min(36, Math.max(0, (608 - w) / 3)) : 0;
     let y = short ? 10 : 0;
+    // Leave space above the hat for Wick on the shortest paths.
+    if (short && guideBar.classList.contains('lit-path')) y = Math.max(y, 198 - h / 2);
     if (this.visit?.panel.open) {
       const {place, panel, below, above} = this.visit;
       const bottom = panel.getBoundingClientRect().top - gameHost.getBoundingClientRect().top;
@@ -284,6 +286,7 @@ class FarmScene extends Phaser.Scene {
   }
 
   stopWalking() {
+    this.cauldron?.interrupt();
     this.cauldron?.cancelDrag();
     this.keysHeld.clear();
     this.route = [];
@@ -360,7 +363,13 @@ class FarmScene extends Phaser.Scene {
         continue;
       }
       const step = Math.min(budget, length);
+      const {x, y} = this.hero;
       this.advance(dx * step / length, dy * step / length, false);
+      if (this.hero.x === x && this.hero.y === y) {
+        this.route = [];
+        this.showTarget(point, false);
+        break;
+      }
       budget -= step;
     }
   }
