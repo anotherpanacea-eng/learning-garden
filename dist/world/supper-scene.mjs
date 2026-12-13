@@ -499,13 +499,21 @@ export function createSupperScene(canvas, lanternColour) {
     }
   }
 
-  function passPuff(start, end, scale, p) {
+  const dishScale = count => count === 4 ? 1 : 1.14;
+  function positions(plates) {
+    const scale = dishScale(plates.length);
+    return plates.flatMap((n, i) => places[n].map(([x, y]) =>
+      [centre(i, plates.length) + x * scale, 390 + y * scale]
+    )).sort(([a], [b]) => a - b);
+  }
+
+  function passPuff(start, end, scale, p, peak = 248) {
     const [sx, sy] = start, [ex, ey] = end;
     const lift = 4 * p * (1 - p);
     const x = sx + (ex - sx) * p;
     const y = sy + (ey - sy) * p;
     const direction = Math.sign(ex - sx);
-    const height = (sy + ey) / 2 - 248;
+    const height = (sy + ey) / 2 - peak;
     oval(x, y + 15, 27 * scale * (1 - .36 * lift), 10, '#59302d5c');
     at(x, y - height * lift, scale * (1 + .17 * lift), () => {
       c.rotate(-.26 * direction * sin(2 * PI * p));
@@ -526,10 +534,10 @@ export function createSupperScene(canvas, lanternColour) {
   function draw(now) {
     const {plates, focus, result, from} = scene;
     const count = plates.length;
-    const guests = scene.example ? seats[count] : party;
+    const guests = scene.guests;
     const passing = Number.isInteger(from);
     const splat = scene.tickle != null;
-    const duration = splat ? 430 : result ? 880 : passing ? 540 : 320;
+    const duration = scene.leap ? 820 : splat ? 430 : result ? 880 : passing ? 540 : 320;
     const progress = reduced.matches ? 1 : Math.min(1, Math.max(0, (now - started) / duration));
     const p = splat ? 1 : progress;
     const pulse = sin(PI * p);
@@ -542,11 +550,18 @@ export function createSupperScene(canvas, lanternColour) {
       : result === 'uneven' ? high + (low - high) * turn : result ? null : focus;
     c.drawImage(background, 0, 0, 1000, 510);
     for (const [i, guest] of guests.entries()) {
-      const x = centre(i, count);
+      let x = centre(i, count);
+      // Make room for new friends without crossing the two already here.
+      const oldSeat = scene.leap?.guests.indexOf(guest);
+      if (oldSeat >= 0) x += (centre(oldSeat, scene.leap.guests.length) - x) * (1 - flight);
       const look = target == null ? 0 : (target - i) / Math.max(1, i, count - 1 - i);
       const scale = count === 4 ? .98 : 1.1;
       const cream = !scene.example && frosted.has(i);
       at(x, 267, scale, () => {
+        if (scene.leap) {
+          if (oldSeat === -1) c.globalAlpha = flight;
+          c.translate(0, -12 * pulse);
+        }
         if (passing) c.rotate(look * pulse * .105);
         if (scene.tickle === i) {
           const shake = sin(PI * progress);
@@ -561,7 +576,20 @@ export function createSupperScene(canvas, lanternColour) {
         }
       });
     }
-    const scale = count === 4 ? 1 : 1.14;
+    const scale = dishScale(count);
+    if (scene.leap && p < 1) {
+      // Match puffs left to right. Stagger their hops so each can be followed.
+      const {starts, ends, size} = scene.leap;
+      for (let i = 0; i < count; i++) {
+        at(centre(i, count), 390, scale, () => plate([], false, 0, null, p, pulse, scene.bites, false));
+      }
+      starts.forEach((point, i) => {
+        const t = Math.max(0, Math.min(1, (p - .36 * i / (starts.length - 1)) / .64));
+        passPuff(point, ends[i], size + (scale - size) * t, t, i % 2 ? 279 : 210);
+      });
+      frame = requestAnimationFrame(draw);
+      return;
+    }
     const layout = plates.map(n => places[n]);
     let start, end;
     if (passing && p < 1) {
@@ -618,9 +646,18 @@ export function createSupperScene(canvas, lanternColour) {
       if (destroyed) return;
       cancelAnimationFrame(frame);
       previous = scene?.plates.length === next.plates.length ? scene : null;
-      scene = {...next, plates: [...next.plates]};
+      const regroup = next.example === 'what-if' || next.example === 'saved' && scene?.example === 'what-if';
+      const leap = regroup ? {
+        starts: positions(scene.plates), ends: positions(next.plates),
+        size: dishScale(scene.plates.length), guests: scene.guests
+      } : null;
+      const row = next.example ? seats[next.plates.length] : party;
+      const guests = next.example === 'what-if'
+        ? [...scene.guests.filter(g => row.includes(g)), ...row.filter(g => !scene.guests.includes(g))]
+        : row;
+      scene = {...next, plates: [...next.plates], leap, guests};
       started = performance.now();
-      draw(!previous && !next.result && next.from == null ? Infinity : started);
+      draw(!previous && !leap && !next.result && next.from == null ? Infinity : started);
     },
     destroy() {
       destroyed = true;

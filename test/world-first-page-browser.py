@@ -85,6 +85,7 @@ def first_helpings(page):
     expect(reply).to_have_attribute('data-result', 'short')
     expect(reply).to_contain_text('We have 1 each. We need 2 each.')
     expect(reply).to_contain_text('1 + 1 = 2')
+    expect(reply).not_to_contain_text('×')
     expect(page.locator('#counter-next')).to_be_hidden()
     tap(page, 'Scoop one')
     left.tap()
@@ -119,13 +120,18 @@ def table(page, number, manual=False):
         for i, plate in enumerate(page.locator('#counter-spots button').all(), 1):
             expect(plate).to_have_accessible_name(f'Plate {i}, {bites} puffs')
     assert records(page) == before
+    reply = page.locator('#counter-reply')
+    expect(reply).not_to_contain_text('×')
+    expect(page.locator('#counter-compare')).to_be_hidden()
     bell = page.locator('#counter-go')
     bell.focus()
     page.keyboard.down('Enter')
     page.keyboard.down('Enter')
     page.keyboard.up('Enter')
-    expect(page.locator('#counter-reply')).to_have_attribute('data-result', 'served')
-    expect(page.locator('#counter-reply')).not_to_be_empty()
+    expect(reply).to_have_attribute('data-result', 'served')
+    addends = ' + '.join([str(bites)] * guests)
+    expect(reply).to_contain_text(f'{guests} × {bites} = {addends} = {guests * bites}')
+    expect(page.locator('#counter-compare')).to_be_hidden()
     expect(bell).to_be_disabled()
     for plate in page.locator('#counter-spots button').all():
         expect(plate).to_be_disabled()
@@ -137,8 +143,8 @@ def table(page, number, manual=False):
         expect(ember).to_have_attribute('aria-pressed', 'true')
         tap(page, 'Help')
         page.keyboard.press('Escape')
-        expect(page.locator('#counter-reply')).to_have_attribute('data-result', 'served')
-        expect(page.locator('#counter-reply')).to_contain_text('3 + 3 + 3 + 3 = 12')
+        expect(reply).to_have_attribute('data-result', 'served')
+        expect(reply).to_contain_text('4 × 3 = 3 + 3 + 3 + 3 = 12')
         expect(bell).to_be_disabled()
     # A retained control cannot count this sitting twice, even with a synthetic late click.
     bell.evaluate("button => button.dispatchEvent(new MouseEvent('click', {bubbles: true}))")
@@ -263,8 +269,20 @@ def sleep_and_copy(page, other, library):
     # Ordinary errands still lead to the last boat; no real calendar wait.
     back_to_path(page)
     tap(page, 'Open valley map')
-    for label in ('Go to Farm', 'Blue', 'Light the lantern', 'Go to Willowbank', 'Hang the lantern',
-                  'Go to Brook mill', 'Coral', 'Add gold trim', 'Go to Lake ferry',
+    for label in ('Go to Farm', 'Blue', 'Light the lantern', 'Go to Willowbank'):
+        tap(page, label)
+    # The final sitting can be regrouped at the café without rewriting the story.
+    after_supper = records(page)
+    tap(page, 'Serve Ember')
+    tap(page, 'Last table, 4 plates of 3')
+    expect(page.locator('#counter-reply')).to_contain_text('4 × 3 = 3 + 3 + 3 + 3 = 12')
+    tap(page, 'Try 3 plates')
+    expect(page.locator('#order-sample')).to_have_accessible_name('3 plates, 4 puffs each')
+    expect(page.locator('#counter-reply')).to_contain_text('3 × 4 = 4 + 4 + 4 = 12')
+    tap(page, 'Back')
+    tap(page, 'Back to Willowbank')
+    assert records(page) == after_supper
+    for label in ('Hang the lantern', 'Go to Brook mill', 'Coral', 'Add gold trim', 'Go to Lake ferry',
                   'Raise the pennant', 'Watch the boat', 'Sleep until morning'):
         tap(page, label)
     before = records(page)

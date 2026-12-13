@@ -1,5 +1,5 @@
 import {readContent, valley} from './core.mjs';
-import {scoop, move, serve} from './supper-core.mjs';
+import {scoop, move, serve, anotherTable} from './supper-core.mjs';
 import {colours, pitches, repeatPart, firstTangle} from './ribbon-core.mjs';
 
 const byId = id => document.getElementById(id);
@@ -28,6 +28,7 @@ export function attachCounter(round, farms, refresh, audio) {
   const picture = byId('counter-picture'), reply = byId('counter-reply'), hear = byId('counter-hear');
   const help = byId('counter-help'), next = byId('counter-next'), go = byId('counter-go');
   const tune = byId('counter-tune'), memory = byId('counter-memory');
+  const compare = byId('counter-compare');
   let visit = 0, stage, pack, kitchen, index, draft, tool, composing, example, timer;
   const model = byId('play-part');
   let sourcePlate, phrase, afterSupper, tableServed = false;
@@ -69,7 +70,7 @@ export function attachCounter(round, farms, refresh, audio) {
   const last = () => kitchen ? round.supper : round.ribbons;
   const order = () => kitchen ? (welcome() ? pack.sitting : pack.orders)[index] : pack.cases[index];
   const teaching = () => example === 'help';
-  const replay = () => example === 'saved';
+  const replay = () => example === 'saved' || example === 'what-if';
   function updateVoice() {
     hear.hidden = !audio.localVoice();
   }
@@ -88,8 +89,15 @@ export function attachCounter(round, farms, refresh, audio) {
     reply.dataset.result = state;
     reply.textContent = words;
     if (plates) {
+      // Only after a successful bell, or looking back at a complete table.
+      if (state === 'served' || replay()) {
+        const product = document.createElement('span');
+        product.className = 'equal-groups';
+        product.textContent = plates.length + ' × ' + plates[0] + ' =';
+        reply.append(words ? ' ' : '', product);
+      }
       const sum = document.createElement('span');
-      sum.textContent = group(plates);
+      sum.textContent = plates.length === 1 ? String(plates[0]) : group(plates);
       reply.append(' ', sum);
     }
   }
@@ -223,20 +231,32 @@ export function attachCounter(round, farms, refresh, audio) {
     faces.hidden = !kitchen || Boolean(example);
     dialog.classList.toggle('practice', kitchen && teaching());
     sample.hidden = !kitchen;
+    const other = kitchen && replay() && anotherTable(last());
+    const imagined = example === 'what-if';
+    compare.hidden = !other;
+    if (other) compare.textContent = imagined ? 'My ' + dishes(last().guests) : 'Try ' + dishes(other.guests);
     if (kitchen) {
-      const {bites, guests} = teaching() ? {guests: 2, bites: 1} : replay() ? last() : order();
+      const table = imagined ? other : replay() ? last() : order();
+      const {bites, guests} = teaching() ? {guests: 2, bites: 1} : table;
       const plates = teaching() ? [2, 0] : replay() ? Array(guests).fill(bites) : draft;
-      const tag = teaching() ? pack.practice : replay() ? pack.last : '';
-      title.textContent = (tag ? tag + ' · ' : '') + onePuff(bites) + ' each';
+      const tag = teaching() ? pack.practice : imagined ? pack.imagine : replay() ? pack.last : '';
+      title.textContent = tag;
+      if (tag) {
+        const dot = document.createElement('span');
+        dot.textContent = ' · ';
+        title.append(dot);
+      }
+      title.append(onePuff(bites) + ' each');
       sample.innerHTML = puff.repeat(bites);
       sample.setAttribute('aria-label', dishes(guests) + ', ' + onePuff(bites) + ' each');
-      targets.setAttribute('aria-label', 'Place puffs on ' + dishes(guests));
+      targets.setAttribute('aria-label', (replay() ? tag + ', ' : 'Place puffs on ') + dishes(guests));
       if (example) go.textContent = teaching() ? 'Move one' : 'Done';
       else go.innerHTML = bell + 'Ring';
       const served = welcome() && tableServed && !example;
       stage.show({plates, bites, focus: null, result: served ? 'served' : null, example});
       showRow(plates);
       if (teaching()) text(pack.lesson[0]);
+      else if (replay()) text('', '', plates);
       else if (served) text(pack.welcome.served, 'served', plates);
       else if (plates.some(Boolean)) text(group(plates));
       else text(welcome() && index === 3 && stage.hasCream(0) ? pack.seconds : 'Tap a plate.');
@@ -544,10 +564,16 @@ export function attachCounter(round, farms, refresh, audio) {
     audio.playSound(480);
   });
   memory.addEventListener('click', () => {
-    if (!last()) return;
+    if (!last() || welcome() || example) return;
     example = 'saved';
     render();
     help.focus({preventScroll: true});
+  });
+  compare.addEventListener('click', () => {
+    if (!stage || !kitchen || !replay() || compare.hidden) return;
+    example = example === 'saved' ? 'what-if' : 'saved';
+    render();
+    audio.playSound(430, example === 'what-if' ? 860 : 645, .27);
   });
   together.addEventListener('click', () => {
     if (!stage || !welcome() || example || tableServed) return;
@@ -591,7 +617,8 @@ export function attachCounter(round, farms, refresh, audio) {
   });
   hear.addEventListener('click', () => {
     const state = Array.from(targets.children, b => b.getAttribute('aria-label')).join('. ');
-    audio.speak([title.textContent, kitchen ? sample.getAttribute('aria-label') : notes(phrase), state, reply.textContent].join('. '));
+    const answer = kitchen ? reply.textContent.replace('×', 'times').replaceAll('=', 'equals').replaceAll('+', 'plus') : reply.textContent;
+    audio.speak([title.textContent, kitchen ? sample.getAttribute('aria-label') : notes(phrase), state, answer].join('. '));
   });
 
   function clear() {

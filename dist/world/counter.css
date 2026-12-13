@@ -143,6 +143,17 @@
   box-shadow: 0 2px #173b33, inset 0 2px #518b70;
 }
 #counter-memory, #counter-help { background: #fff5db; }
+#counter-compare { background: #ffda74; border-color: #835021; }
+#counter-reply .equal-groups { color: #88401e; font-weight: 800; }
+#counter[data-mode=supper] #counter-stage:has(+ #counter-tools[hidden]) { border-radius: 14px; }
+#counter:has(#counter-compare:not([hidden])) #counter-reply { font-size: clamp(1rem, 2.5vw, 1.5rem); }
+@media (max-width: 460px) {
+  #counter[data-mode=supper] #counter-title span { display: block; font-size: 0; }
+}
+@media (max-height: 540px) and (min-width: 535px) {
+  #counter:has(#counter-compare:not([hidden])) #counter-reply { min-height: 2.7em; font-size: .94rem; }
+  #counter-actions:has(#counter-compare:not([hidden])) { grid-template-columns: 1fr 1.7fr; }
+}
 @media (max-width: 590px) {
   #counter { padding: 10px; }
   #counter .dialog-heading { gap: 4px; }
@@ -191,6 +202,7 @@
 @media (max-width: 344px) {
   #counter .dialog-heading { flex-wrap: wrap; }
   #counter-title { font-size: .96rem; }
+  #order-sample:has(svg:nth-child(5)) svg { width: 17px; height: 17px; }
   #counter-actions { gap: 3px; }
   #counter-actions button { font-size: .8rem; padding-inline: 4px; }
   #counter-actions #counter-go { min-width: 45px; }
