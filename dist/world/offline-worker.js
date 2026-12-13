@@ -1,6 +1,6 @@
 /* Generated for dist/world by scripts/build-world-offline.mjs. */
 const generation = {
-  "fingerprint": "3826081b1f2690e28d374b69a69974ec0c3ea0b30527c533cd181ffcee1d4536",
+  "fingerprint": "f354903eb19e5cdca4d2a2a9b1132fedb128dc666343cc51c3eb1620eda63a5f",
   "assets": [
     [
       "archive-core.mjs",
@@ -92,7 +92,7 @@ const generation = {
     ],
     [
       "cauldron.mjs",
-      "0022b4bec9cd93017e57154bcfe7fa99ce0bfde569841f3b6f25deb09bb64e83"
+      "e8b09a87ee9a87ffd3ec3dc62525c790467a6187184acb0f1e0af2e71ac8bcd8"
     ],
     [
       "clockwork-core.mjs",
@@ -192,11 +192,11 @@ const generation = {
     ],
     [
       "first-page.css",
-      "c65425a1926de8c6e615d5d54edc7a741051472faf30970fd21e2cbeb8efc193"
+      "580dd800dd5ac3e3a056c046d0c808f898c5ee29fd556207f73aabc08cef5f01"
     ],
     [
       "first-page.mjs",
-      "186f2162f3937764b8dca7cf1262833f27cc3a1c8c44a3f36d6e643b91af4d4f"
+      "8b95d5fd4c43c5de964b42467547a7db5581d32596cda0eec50a1586ad650bbb"
     ],
     [
       "glass.mjs",
@@ -220,11 +220,11 @@ const generation = {
     ],
     [
       "index.html",
-      "1c54d0842d7f664818ee185e77f3b67b2c4f90e1645d874d787f8d34e88b04da"
+      "b7035d3017afbeedbf8c9d0e044625cc3e9877fc9da631bfc9c2b93a6ef0f361"
     ],
     [
       "invitation.css",
-      "8ae41d6cf7a8df83470b0e0bd9bbea470adb21e9e667b8f3ba35b5d37479b81a"
+      "e1c85afb58448d5ebc60fe02770f63d5f1a7a0350780a066c597088b8a793636"
     ],
     [
       "keepers-map.mjs",
@@ -436,7 +436,7 @@ const generation = {
     ],
     [
       "valley.mjs",
-      "0d59fa339c69d88dc23631bd4db581d22f9e50926f26909271070ec5498d8e0b"
+      "f9dd8cbc940a42620c2d66570d20ff8e4648dba330edb524ae012f3295a06e92"
     ],
     [
       "vendor/phaser.esm.min.js",

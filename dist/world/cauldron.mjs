@@ -632,12 +632,13 @@ export function attachCauldron(scene) {
     } else if (!leaking) endLeak();
     if (!show && !leaking && !afloat) byId('neighbour').replaceChildren(portrait(scene, requestId));
     invitation.hidden = !show || (round.day?.phase ?? 'paper') !== 'paper';
+    byId('pip-story').hidden = !show;
     byId('pip-thanks').hidden = invitation.hidden;
     if (!invitation.hidden) {
       const light = round.day?.lantern;
       byId('pip-thanks').textContent = light ?
         '“Shall we keep your ' + light + ' lantern for tonight?”' :
-        '“The paper’s dry! Let’s light the way for the last boat.”';
+        '“My lantern paper will stay dry! The last boat needs a light.”';
       invitation.textContent = light ? 'Choose with Pip' : 'Make a lantern with Pip';
     }
     if (!show) clearBarn();

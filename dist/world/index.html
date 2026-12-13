@@ -1171,7 +1171,7 @@
     <div id="neighbour" aria-hidden="true"></div>
     <div id="barn-reveal" aria-hidden="true" hidden></div>
     <div id="barn-pictures" class="recipe-pictures" role="group" aria-label="The barn recipe"></div>
-    <p id="pip-thanks" hidden>“The paper’s dry! Let’s light the way for the last boat.”</p>
+    <p id="pip-thanks" hidden></p>
     <p id="potion-target"></p>
     <div class="dialog-actions">
       <button id="help-neighbour" type="button">I’ll help</button>
@@ -1181,6 +1181,20 @@
       <button id="repaint-site" type="button" hidden>Paint it</button>
       <button id="make-with-pip" type="button" hidden>Make a lantern with Pip</button>
     </div>
+    <button id="pip-story" type="button" aria-labelledby="pip-book" hidden>
+      <svg viewBox="0 0 68 48" aria-hidden="true" fill="none" stroke="#69412c" stroke-width="2" stroke-linejoin="round">
+        <path d="M3 13 12 4 60 6 66 14 62 42 8 45Z" fill="#d09c5e"/>
+        <path d="M4 13 57 15 54 44 8 45Z" fill="#f2cc8a"/>
+        <path d="M3 13 12 4 60 6 57 15Z" fill="#ffebc0"/>
+        <path d="M14 40Q17 33 22 37T31 43H12M50 30Q49 39 39 43L53 42Z" fill="#d5ad73" stroke="none"/>
+        <path d="M34 6 29 15 30 44M6 27 55 28 65 22M57 15 54 43"/>
+        <path d="M30 27Q7 3 13 23Q14 30 30 27Q53 5 46 24Q44 29 30 27M27 26 19 34M31 26 35 35" stroke="#814126" stroke-width="2.8"/>
+        <circle cx="30" cy="26" r="5.5" fill="#bf4932"/>
+        <path d="M44 14 50 11 63 22 54 32 42 21Z" fill="#fff4d8"/>
+        <path d="M41 21Q36 18 32 22M52 17l-6 6m10-3-6 6m-1-6 4 3"/>
+      </svg>
+      <span><span id="pip-book"></span><small id="pip-line">“Look what washed up!”</small></span>
+    </button>
     <div id="shop-games">
       <button id="breakfast-open" type="button" hidden>
         <canvas width="400" height="240" aria-hidden="true"></canvas>

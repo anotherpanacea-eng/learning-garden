@@ -151,6 +151,7 @@ export function attachValley(scene, round, farms, library, audio) {
   const reed = attachReed(round, farms, () => { refresh(); mailStrip(); }, audio, () => travel(ferry));
   const story = attachFirstPage(scene, round, farms, refresh, audio, () => {
     if (!scene.travelTo(cafe)) return;
+    byId('barn-request').close();
     if (panel.open) draw('arrival');
     else open('arrival');
     void counter.open('cafe', () => story.open());

@@ -93,6 +93,34 @@
   #cauldron-panel:has(#school-choice[hidden]) #mix-done { grid-row: 1 / 4; align-content: center; }
 }
 
+/* Pip can open the book without giving up the lantern invitation. */
+#barn-request:has(#pip-story:not([hidden])) {
+  max-height: calc(100svh - 12px);
+}
+#barn-request:has(#pip-story:not([hidden])) > .dialog-actions { flex-wrap: nowrap; }
+#barn-request:has(#pip-story:not([hidden])) #repaint-site { flex: none; }
+#barn-request:has(#pip-story:not([hidden])) #potion-target { margin: 6px auto; font-size: .91rem; text-align: center; }
+#pip-story {
+  display: flex; align-items: center; gap: 8px; margin: 10px auto 0;
+  padding: 4px 12px; background: #fff1cb; color: #603623;
+  border-color: #b2824d; font: bold 1.04rem/1.1 Georgia, serif;
+}
+#pip-story svg { width: 51px; transform: rotate(-7deg); }
+#pip-story small { display: block; font: italic .94rem Georgia, serif; margin-top: 2px; }
+@media (min-width: 410px) and (max-height: 540px) {
+  #barn-request[open]:has(#pip-story:not([hidden])) {
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(216px, 46%); align-items: center;
+    gap: 6px; width: min(52rem, 97vw); padding: 9px;
+  }
+  #barn-request:has(#pip-story:not([hidden])) .dialog-heading { grid-column: 1 / -1; margin: 0; }
+  #barn-request:has(#pip-story:not([hidden])) #barn-reveal { grid-column: 1; grid-row: 2 / 6; width: 100%; margin: 0; }
+  #barn-request:has(#pip-story:not([hidden])) > :is(.dialog-actions, #pip-thanks, #potion-target, #pip-story) {
+    grid-column: 2; margin-block: 0; gap: 5px;
+  }
+  #pip-thanks { font-size: 1rem; }
+  #pip-story { padding-inline: 6px; }
+}
+
 /* The mended skiff has an invitation of its own. */
 #barn-request:has(#skiff-welcome:not([hidden])) {
   width: min(47rem, 100vw - 16px);

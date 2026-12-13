@@ -30,6 +30,7 @@ const covers = {
 
 export function attachFirstPage(scene, round, farms, refresh, audio, serve) {
   const dialog = byId('keeper'), tag = byId('story-tag'), link = byId('story-map');
+  const barn = byId('pip-story');
   const hear = el('hear'), actions = el('buttons'), amounts = el('readings');
   const voiceStatus = document.createElement('p');
   voiceStatus.id = 'voice-keeper-status';
@@ -46,6 +47,10 @@ export function attachFirstPage(scene, round, farms, refresh, audio, serve) {
     const label = cover === 'map' ? 'The Keeper’s Pages' : cover === 'drying' ? 'Pip’s pages' : 'Pip’s parcel';
     tag.setAttribute('aria-label', label);
     tag.title = label;
+    byId('pip-book').textContent = label;
+    byId('pip-line').hidden = cover !== 'parcel';
+    if (cover === 'parcel') barn.setAttribute('aria-describedby', 'pip-line');
+    else barn.removeAttribute('aria-describedby');
     if (!link.dataset.ask) link.textContent = label;
     tag.hidden = false;
   }
@@ -96,6 +101,21 @@ export function attachFirstPage(scene, round, farms, refresh, audio, serve) {
     hear.hidden = !dialog.open || el('book').hidden;
     hear.setAttribute('aria-label', 'Hear ' + el('title').textContent);
   }
+  function putAwayOrKeep() {
+    const away = button(actions, pack.away, close);
+    if (!farms.temporary) return;
+    const offer = button(actions, 'Keep this farm', () => {
+      audio.stopHearing();
+      offer.focus({preventScroll: true});
+      farms.keepHere(() => {
+        const note = paragraph('Farm saved with Page 1.');
+        note.setAttribute('role', 'status');
+        offer.replaceWith(note);
+        away.focus();
+      });
+    });
+  }
+
   function show(name) {
     audio.stopHearing();
     current = name;
@@ -158,7 +178,7 @@ export function attachFirstPage(scene, round, farms, refresh, audio, serve) {
         break;
       case 'map':
         mapControls();
-        button(actions, pack.away, close);
+        putAwayOrKeep();
         break;
     }
     if ((parcel || page) && ['drying', 'supper', 'feast', 'map'].includes(name)) {
@@ -253,6 +273,10 @@ export function attachFirstPage(scene, round, farms, refresh, audio, serve) {
   hear.addEventListener('click', () => {
     if (!dialog.open || el('book').hidden) return;
     void audio.read(cues, narration, voiceStatus);
+  });
+  barn.addEventListener('click', () => {
+    barn.focus({preventScroll: true});
+    void open();
   });
   tag.addEventListener('click', () => open());
   link.addEventListener('click', () => open(link.dataset.ask));
