@@ -27,6 +27,8 @@
   padding: 14px; background: #fff4d8;
 }
 #breakfast .dialog-heading { margin-bottom: 10px; gap: 8px; }
+/* A press can cross the speaker and a painted sound wave inside one button. */
+#breakfast-sound svg { pointer-events: none; }
 #breakfast-title { margin-right: auto; }
 #breakfast-stage {
   position: relative; overflow: hidden; border-radius: 12px; isolation: isolate;
