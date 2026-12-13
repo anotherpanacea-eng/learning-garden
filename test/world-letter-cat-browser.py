@@ -43,8 +43,16 @@ def arrival(page):
         if release == 'touchCancel':
             expect(reply).to_have_text(asleep)
             assert toy.bounding_box() == fish
-    cdp.detach()
     expect(reply).to_contain_text('Above')
+    # Brush the kitten's back. Petting once earlier means one more stroke
+    # should get the second response, even on a browser that sends a click too.
+    back = page.locator('#cat-pet').bounding_box()
+    y = back['y'] + back['height'] / 2
+    walk['touch'](cdp, 'touchStart', (0, back['x'] + back['width'] * .4, y))
+    walk['touch'](cdp, 'touchMove', (0, back['x'] + back['width'] * .7, y))
+    walk['touch'](cdp, 'touchEnd')
+    expect(reply).to_contain_text('Prrrr')
+    cdp.detach()
     page.keyboard.press('Escape')
     expect(cat).to_be_hidden()
     expect(trigger).to_be_focused()

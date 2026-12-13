@@ -53,12 +53,14 @@ export function attachLetterCat(round, audio) {
     const coil = leap ? arc(clamp(t / .37)) : 0;
     const land = leap ? arc(clamp((t - .86) / .14)) : 0;
     cat = {...to, jump: (leap || 0) * arc(jump)};
-    for (const key of ['x', 'y', 'sleep', 'reach', 'stretch', 'crouch']) {
+    cat.x = mix(from.x, to.x, weight);
+    cat.y = mix(from.y, to.y, weight);
+    for (const key of ['sleep', 'reach', 'stretch', 'crouch']) {
       cat[key] = mix(mix(from[key], to[key], weight), Number(key === 'crouch'), coil);
     }
     cat.x += Math.sin(t * 53) * coil * 6;
     cat.y = Math.max(321, cat.y - cat.jump) + 6 * land;
-    if (leap && t >= .89 && !move.landed && !finish) {
+    if (leap && t >= .89 && !move.landed && !finish && !quiet.matches) {
       move.landed = true;
       audio.playSound(206, 98, .14, 'pluck');
     }
@@ -175,10 +177,14 @@ export function attachLetterCat(round, audio) {
     const button = hit(e);
     if (!button) return;
     press = {id: e.pointerId, button, x: e.clientX, y: e.clientY};
-    if (button === target) target.setPointerCapture(e.pointerId);
+    if (button === target || button === pet) button.setPointerCapture(e.pointerId);
   });
   dialog.addEventListener('pointermove', e => {
     if (press?.id !== e.pointerId || (!press.held && drift(e) < 9)) return;
+    if (press.button === pet) {
+      press.brushed = true;
+      return;
+    }
     if (press.button !== target || !toy) return cancel();
     if (!press.held) {
       animate(0, true);
@@ -196,7 +202,13 @@ export function attachLetterCat(round, audio) {
   });
   window.addEventListener('pointerup', e => {
     if (!down.delete(e.pointerId) || press?.id !== e.pointerId) return;
-    if (press.held) {
+    if (press.brushed) {
+      // A little rub across the back is one stroke. Cancel if the hand
+      // leaves the cat, and swallow the click synthesized on release.
+      const r = pet.getBoundingClientRect();
+      press = null;
+      if (e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom) stroke();
+    } else if (press.held) {
       const point = where(e);
       if (point.x < 0 || point.x > 960 || point.y < 0 || point.y > 640) return cancel();
       press = null;
@@ -209,7 +221,7 @@ export function attachLetterCat(round, audio) {
   window.addEventListener('pointercancel', e => {
     if (down.delete(e.pointerId)) cancel();
   }, true);
-  target.addEventListener('lostpointercapture', e => {
+  dialog.addEventListener('lostpointercapture', e => {
     if (press?.id === e.pointerId) cancel();
   });
   dialog.addEventListener('click', e => {
