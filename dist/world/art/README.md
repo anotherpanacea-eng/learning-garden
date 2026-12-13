@@ -20,6 +20,10 @@ Copy the resulting sprites.png and sprites.json here as willowbank.png and willo
 
 The [shop bear](../../../docs/specs/642-the-clockwork-window.md) is an original Gemini illustration for this game. The prompt requested Nano Banana 3 and described the character and palette in words. The image interface did not separately confirm that model. No personal references. The same sprite tool above prepared the local 368 px cutout from the square magenta original. Bobbin, the stage, the five parcels and their antics are drawn in code.
 
+## Wick’s shadow theatre
+
+The [three wooden players](../../../docs/specs/646-wicks-shadow-theatre.md) are original OpenAI image generation illustrations for this game, from a written description with no reference images. Scaled and packed as three 384 px transparent squares and indexed with pngquant. The theatre, lantern, Wick and all seven hats are drawn in code.
+
 ## Paris
 
 [PH8646](https://www.parismuseescollections.paris.fr/fr/musee-carnavalet/oeuvres/crue-de-la-seine-janvier-1910-quai-des-grands-augustins), CC0 Paris Musées / Musée Carnavalet - Histoire de Paris. The offline bookstall uses the original copy from [Travelers’ Archive](../../assets/archive-paris-1910-ph8646.jpg) unchanged. The magnifier enlarges the same pixels. The fictional bookstall, cat and slips are original vector drawings in [bookstall-scene.mjs](../bookstall-scene.mjs).

@@ -4,6 +4,7 @@ import {attachFarmPanel} from './farm-panel.mjs';
 import {attachLibraryDoor} from './library-door.mjs';
 import {hasArt, heldFlask, paintActor, paintBarn, portrait, showPicture, signpost, stamp, townFront} from './paint.mjs';
 import {paintPot} from './pot-picture.mjs';
+import {attachShadowTheatre} from './shadow.mjs';
 import {attachClockwork} from './clockwork.mjs';
 import {paintLeak} from './pip.mjs';
 import {paintMending} from './barn-picture.mjs';
@@ -349,7 +350,7 @@ export function attachCauldron(scene) {
   const mixControls = byId('mix-controls');
   const marks = byId('jug-marks');
   const stirButton = byId('stir');
-  for (const id of ['map-sound', 'mill-sound', 'counter-sound', 'reed-sound', 'quay-sound', 'book-sound', 'keeper-sound', 'clockwork-sound']) byId(id).append(byId('mute-world').querySelector('svg').cloneNode(true));
+  for (const id of ['map-sound', 'mill-sound', 'counter-sound', 'reed-sound', 'quay-sound', 'book-sound', 'keeper-sound', 'clockwork-sound', 'shadow-sound']) byId(id).append(byId('mute-world').querySelector('svg').cloneNode(true));
   const muteButtons = document.querySelectorAll('[data-mute-world]');
   const hear = byId('hear-request');
   const hearHelp = byId('hear-help');
@@ -578,6 +579,9 @@ export function attachCauldron(scene) {
     reveal.hidden = true;
   }
 
+  const theatre = attachShadowTheatre(scene, {playSound, stopNotes, stopHearing, cancelDrag});
+  const spell = byId('cast-spell');
+  spell.addEventListener('click', () => theatre.open(round.school));
   const showShopToy = attachClockwork({playSound, stopNotes, stopHearing});
 
   function renderRequest() {
@@ -629,6 +633,13 @@ export function attachCauldron(scene) {
     byId('mix-done').hidden = !mixControls.hidden;
     byId('mix-message').textContent = round.potion && round.job ? delivery(round.job) : 'The town is mended!';
     byId('carry-potion').hidden = !round.potion;
+    const school = SCHOOLS.find(s => s.id === round.school);
+    spell.hidden = !school;
+    if (school) {
+      const parent = mixControls.hidden ? byId('mix-done') : panel;
+      if (spell.parentElement !== parent) parent.append(spell);
+      spell.textContent = `Cast ${school.name}`;
+    }
     byId('school-choice').hidden = Boolean(round.school || (!round.potion && !SITES.some(site => round.isMended(site.id))));
     hearHelp.hidden = false;
     if (!recipe) return;
@@ -866,7 +877,7 @@ export function attachCauldron(scene) {
       paintMix('school');
       describe(message, `${school.name} magic.`, school.spark[0]);
       playSound(490 + SCHOOLS.indexOf(school) * 31);
-      byId(round.potion ? 'carry-potion' : 'close-cauldron').focus();
+      spell.focus();
     }));
   }
   byId('help-neighbour').addEventListener('click', () => { stopHearing(); request.close(); });
@@ -949,6 +960,7 @@ export function attachCauldron(scene) {
   byId('finish-repair').addEventListener('click', finishRepair);
 
   function closeMixing() {
+    theatre.reset();
     stopHearing();
     clearMix();
     round.close();
@@ -991,6 +1003,7 @@ export function attachCauldron(scene) {
       }
       stopHearing();
       if (muted) {
+        theatre.quiet();
         quietDrip();
         stopNotes();
       }
@@ -1015,6 +1028,7 @@ export function attachCauldron(scene) {
   render();
   let day;
   const farms = attachFarmPanel(round, () => {
+    theatre.reset();
     stopHearing();
     cancelDrag();
     // Another farm (or a fresh visit) starts its own guide: no request opened yet.

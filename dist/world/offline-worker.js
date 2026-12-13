@@ -1,6 +1,6 @@
 /* Generated for dist/world by scripts/build-world-offline.mjs. */
 const generation = {
-  "fingerprint": "e8668950e90b119df635bb993d3c89ddca03db79b56c8524d47a101a2a21cf0e",
+  "fingerprint": "abbb99ed3c142a461ed1722eee65e3bba5673b50e95517d799eee32fad0b5faf",
   "assets": [
     [
       "archive-core.mjs",
@@ -9,6 +9,10 @@ const generation = {
     [
       "art/archive-paris-1910-ph8646.jpg",
       "4c4e40076777f764f74477c907808e017c15e518e469448b2c4c2fd88af142ef"
+    ],
+    [
+      "art/shadow-players.png",
+      "70be838ac38d513603f87d1845724dd16ddbdc1cb8c00a1fce0efa84ba146f4c"
     ],
     [
       "art/shop-bear.png",
@@ -64,7 +68,7 @@ const generation = {
     ],
     [
       "cauldron.mjs",
-      "c659dcfd66efbcfdc10c93f713c415c0ca79bf5f5aa12b59a93074e551679c82"
+      "4c26dd872ffbdedd408d4e0ac2c26634e633b8ca3a6a84688dc2fc9259ed1b3a"
     ],
     [
       "clockwork-core.mjs",
@@ -192,7 +196,7 @@ const generation = {
     ],
     [
       "index.html",
-      "be5a5f02551e495c9964bb7c373efbfd57d41a1aaab59a4dd6f5b42b049395ae"
+      "2764144eb78fabc3287edbc80daa2d99c7d356cae468e616805e2aea0dd8715a"
     ],
     [
       "invitation.css",
@@ -337,6 +341,30 @@ const generation = {
     [
       "riverbank.mjs",
       "a61d5eed9bfd0a053db59b7f9f8e18c90866a204aac14a8d4ff142b85226f3b1"
+    ],
+    [
+      "shadow-core.mjs",
+      "d7800f6bc4c78a9dab7cee07eaf5f14d9ef5f0132950f43b6927e7d36b61b2b3"
+    ],
+    [
+      "shadow-hats.mjs",
+      "391da8a542633f343d64a7300cd4015e84085856957c8e9da615dfafa7d6d264"
+    ],
+    [
+      "shadow-players.mjs",
+      "63d2f00239fc568ce7e179b5228e80dfe095baf21520dc8b7c02725971961eb3"
+    ],
+    [
+      "shadow-stage.mjs",
+      "8868a26e05aa22c9d31a96237d3e63f6a8e4d2b0977988f02d4bd56794cca462"
+    ],
+    [
+      "shadow.css",
+      "6c6ff292c8918000aac7cfa1acaf4f9a4a125af030534e831d74f0c686d8f1e8"
+    ],
+    [
+      "shadow.mjs",
+      "48ec82eaafcfe74e293372dadf85f06ecc21b5992e34117a29631f0f527ee44f"
     ],
     [
       "square.mjs",

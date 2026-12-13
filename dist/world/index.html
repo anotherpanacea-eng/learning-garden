@@ -19,6 +19,7 @@
   <link rel="stylesheet" href="./moth.css">
   <link rel="stylesheet" href="./evening.css">
   <link rel="stylesheet" href="./clockwork.css">
+  <link rel="stylesheet" href="./shadow.css">
 </head>
 <body>
   <header>
@@ -1120,6 +1121,32 @@
     </section>
     <p id="barn-result" class="reaction" role="status"><span data-picture aria-hidden="true"></span><span data-message></span></p>
   </dialog>
+  <dialog id="shadow-theatre" aria-labelledby="shadow-title" aria-describedby="shadow-school shadow-status shadow-cast">
+    <div class="dialog-heading">
+      <h1 id="shadow-title">Wick’s hat trick</h1>
+      <button id="shadow-sound" type="button" data-mute-world aria-label="Mute world sounds" aria-pressed="false"></button>
+      <button id="shadow-close" type="button" aria-label="Back to the cauldron">×</button>
+    </div>
+    <div id="shadow-show">
+      <canvas id="shadow-stage" width="1920" height="1160" aria-hidden="true"></canvas>
+      <div id="shadow-lamps" role="group" aria-label="Slide the lamp">
+        <button type="button" id="shadow-left" aria-label="Lamp left">Left</button>
+        <button type="button" id="shadow-middle" aria-label="Lamp middle">Middle</button>
+        <button type="button" id="shadow-right" aria-label="Lamp right">Right</button>
+      </div>
+    </div>
+    <div id="shadow-programme">
+      <div id="shadow-school"></div>
+      <p id="shadow-status" role="status"></p>
+      <p id="shadow-cast"></p>
+      <div id="shadow-tools">
+        <button id="shadow-wick" type="button">Lift Wick</button>
+        <button id="shadow-help" aria-expanded="false" type="button">Show me</button>
+        <button id="shadow-loan" type="button"></button>
+      </div>
+    </div>
+  </dialog>
+
   <dialog id="cauldron-panel" aria-labelledby="cauldron-title">
     <form id="leave-cauldron" method="dialog" class="dialog-heading">
       <h1 id="cauldron-title">Cauldron</h1>
@@ -1166,6 +1193,7 @@
     <div id="mix-done" hidden>
       <span id="mix-message"></span>
       <button type="submit" form="leave-cauldron" id="carry-potion" hidden>Carry the potion</button>
+      <button type="button" id="cast-spell" hidden></button>
     </div>
     <p id="round-message" class="reaction" role="status"><span data-picture aria-hidden="true"></span><span data-message></span></p>
     <section id="school-choice" hidden>
