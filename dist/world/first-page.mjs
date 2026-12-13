@@ -4,6 +4,7 @@ import {showPicture} from './paint.mjs';
 import {paintMap} from './keepers-map.mjs';
 import {askingAround} from './ask-around.mjs';
 import {paintWindow} from './storm-window.mjs';
+import {singInRain} from './storm-song.mjs';
 
 const byId = id => document.getElementById(id);
 const el = name => byId('keeper-' + name);
@@ -42,6 +43,8 @@ export function attachFirstPage(scene, round, farms, refresh, audio, serve) {
   // The first tab can lose its connection before the new worker serves it.
   const url = new URL('./content/first-page.json', import.meta.url);
   const firstLoad = readContent(url).catch(() => null);
+  const island = new Image();
+  island.src = new URL('./art/flooded-island.webp', import.meta.url);
   let pack, stop, current, orchard, trace, narration, cues, visit = 0;
 
   const book = el('book'), turn = el('turn');
@@ -87,6 +90,11 @@ export function attachFirstPage(scene, round, farms, refresh, audio, serve) {
   function picture(duration) {
     stop?.();
     const map = current === 'map';
+    if (current === 'storm') {
+      el('caption').textContent = pack.storm.caption;
+      stop = singInRain(scene, el('scene'), island, valley.colours[round.day?.lantern], audio, pack.storm.song);
+      return;
+    }
     stop = showPicture(scene, el('scene'), map ? paintMap : paintWindow, {
       scene: current === 'feast' ? 'supper' : current,
       tables: round.story?.tables ?? 0, lantern: valley.colours[round.day?.lantern], trace, orchard,

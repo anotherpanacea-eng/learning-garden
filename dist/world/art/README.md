@@ -47,3 +47,7 @@ The [three wooden players](../../../docs/specs/646-wicks-shadow-theatre.md) are 
 ## One for the cat
 
 [Lucie’s counter](../../../docs/specs/654-one-for-the-cat.md) uses an original OpenAI image generation illustration made from a written description of a fictional summer evening at a bookstall. No image inputs. Encoded as WebP at 1536 by 1024, quality 84. The book, letters, ginger cat and folded fish are drawn in code. The historical photograph remains on the separate source page.
+
+## Sing in the rain
+
+[The flooded island](../../../docs/specs/661-sing-in-the-rain.md) is an original OpenAI image generation painting of Willowbank in the rain, generated from a written description without reference images. Encoded at 1536 by 1024 as WebP at quality 84. The four dragons, lantern, weather, bubbles and the player's tune are drawn in code.

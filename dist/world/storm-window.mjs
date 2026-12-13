@@ -1,3 +1,5 @@
+import {paintFamily} from './dragon-family.mjs';
+
 // Original paper-theatre sets. The neighbours are the same local atlas cast
 // seen in Willowbank; this painter never owns time, input or story state.
 const {PI, sin, cos, max, min} = Math;
@@ -122,40 +124,24 @@ export function paintWindow(c, v, t) {
     path('M-20 335Q142 270 360 325Q519 288 740 322V460H-20Z', '#d4d59d', null);
   }
   function storm() {
-    landscape(false);
-    const lift = ease(.02, .94);
-    c.save(); c.globalAlpha = .65 * (1 - lift);
-    c.fillStyle = '#4e6476'; c.fillRect(0, 0, 720, 460); c.restore();
-    glow(105, 115, 220, '#ffe2a376');
-    path('M0 286Q160 256 330 288T720 278V460H0Z', '#729ca4', '#587f8d', 2);
-    for (let j = 0; j < 9; j++) {
-      const y = 295 + j * 17;
-      path(`M${(j*73)%140-60} ${y}q63 -9 119 0t115 0 114 0 115 0 115 0 115 0`, null, j % 2 ? '#cae0ce88' : '#476f8555', 2);
+    if (v.song.art.complete && v.song.art.naturalWidth) {
+      c.drawImage(v.song.art, 0, -10, 720, 480);
+    } else {
+      landscape(false);
+      path('M0 260Q160 243 301 263T720 251V460H0Z', '#547c99', null);
+      for (let i=0;i<10;i++) {
+        const y = 270 + i*19;
+        path('M-10 '+y+'q60-12 120 0t120 0 120 0 120 0 120 0 130 0',null,'#bbdef482',2);
+      }
+      clouds(9, '#586981');
+      actor('farmhouse',106,218,135);
+      path('M176 243v-29l27-24 32 31v23M172 214l26-26 16 20 27 11-30-4-15-17', '#9b7966', '#6f6457', 2);
+      path('M551 262Q613 227 720 251V284L551 271Z', '#507365');
+      actor('willow',650,156,158);
+      path('M0 395Q109 368 221 396L276 460H0Z', '#748957');
+      sprigs(28,392,.9);
     }
-    // The roost is now an island of reeds, not a dangerous adversary.
-    path('M492 301Q550 261 675 291L720 320Q619 336 492 314Z', '#607e65', '#4e6b65', 2);
-    path('M552 298q25-42 59-9 37-32 66 7', null, '#b69e70', 6);
-    for (let i = 0; i < 10; i++) sprigs(500+i*21, 308+(i%2)*5, .6);
-    actor('willow', 642, 202, 143);
-    actor('farmhouse', 111, 238, 144);
-    // A small silhouette of the damaged barn belongs only to this memory.
-    path('M205 273v-29l27-24 32 31v23M201 244l26-26 16 20 27 11-30-4-15-17', '#9b7966', '#6f6457', 2);
-    const drift = 63 * lift;
-    dragon(405-drift, 258-19*settle, .93, '#c5c1c3', 'worried', 18*settle);
-    dragon(483-drift, 309-12*settle, .56, '#d4c7a4', 'worried', 12*settle);
-    dragon(339-drift, 314-16*settle, .57, '#9fb9b4', 'worried', 15*settle);
-    path('M-20 391Q111 321 240 372L332 460H-20Z', '#71866b', '#51695c', 2);
-    dragon(132, 361-5*settle, .64, '#a7cfb0', 'calm');
-    path('M148 371Q166 370 181 358', null, '#523a38', 5);
-    path('M148 371Q166 370 181 358', null, '#a7cfb0', 3);
-    lamp(190, 355, true, v.lantern || '#efbd64', .64);
-    // Three receding paper cloud layers open a warm way home.
-    clouds(34, '#6b7d8f', -100*lift); clouds(-12, '#8294a0', 380+80*lift);
-    clouds(-34, '#a6b2b3', -30-90*lift);
-    c.save(); c.globalAlpha = .58 * (1-lift);
-    for (let i=0;i<42;i++) { const x=(i*79)%760-20+18*t, y=(i*113)%330; path(`M${x} ${y}l-9 18`, null, '#d4e5df', 1.6); }
-    c.restore();
-    path('M18 404q12-15 25-4m-2 7 19-10m-3 16 18-9', null, '#d2d9a8', 2);
+    paintFamily(c, v.song, t, v.lantern);
   }
   function parcel() {
     landscape();
