@@ -6,7 +6,7 @@ Checked against `main` at `33a98b7` (PR 616) and the open Act II drafts [581](ht
 
 ## 1. The finding
 
-On 2026-12-12 the owner audited the world against the original Learning Garden. The audit and its two inventories are kept outside the repo. Its conclusion: the world now plays well, and its teaching has barely started. The figures below are the audit's, except where this spec rechecked them.
+On 2026-12-13 the owner audited the world against the original Learning Garden. The audit and its two inventories are kept outside the repo. Its conclusion: the world now plays well, and its teaching has barely started. The figures below are the audit's, except where this spec rechecked them.
 
 - **Rooms.** All 125 registered activity rooms are kept behind the Library door. Seven are linked from a world stop.
 - **New toys.** Three of the five principal world toys have a playable first version (cauldron, mill workbench, café counter). The sign shop and post office are still ideas.
@@ -14,7 +14,7 @@ On 2026-12-12 the owner audited the world against the original Learning Garden. 
 - **Strands.** 21 of the 26 strands in [six-act-strands](../six-act-strands.md) have a candidate home in [spec 610](610-world-on-an-engine.md) §11's table. Five do not: S4 biomes and ocean, S8 deep time, fossils, Earth and space, H2 historical worlds, C1 computing and AI literacy (a tentative link in [626](626-leons-bell-boat.md) only), and L2 learning practices. Rechecked here: those five own 270 pinned topics and 2 of them carry a reference.
 - **Homes on paper.** A home in 610's table is still only a candidate. The audit's strand ledger finds eight more strands with a home there and no topic mentioned by id in any merged world spec (610 to 665): M4, E4, E5, S2, S3, S5, L1 and L3.
 - **Proposals.** 119 merged curriculum proposal packs (history and science 58, mathematics 32, English 29) and eleven proposed kinds of play were never reconciled against the world. This PR lists them in [`factory/packs.json`](../../factory/packs.json) (spec 667 F2), with the pinned topics each names and the strands those topics belong to.
-- **The homeless strands have proposals.** From that inventory: S4 is the main subject of 9 packs (among them 143, 152, 153, 171, 227 and 229), S8 of 11 (among them 141, 142, 173 and 233), and H2 of 11 (134 to 138 and 156 to 158 among them). C1 appears only in the Clockwork Mill kind of play ([123](123-clockwork-mill.md)) and one pack, and L2 only in the Games Table ([121](121-games-table.md)). The world lacks homes for these strands. The project already has much of the teaching design.
+- **The homeless strands have proposals.** From that inventory: S4 has a topic mentioned in 9 packs (among them 143, 152, 153, 171, 227 and 229), S8 in 11 (among them 141, 142, 173 and 233), and H2 in 11 (134 to 138 and 156 to 158 among them). C1 appears only in the Clockwork Mill kind of play ([123](123-clockwork-mill.md)) and one pack, and L2 only in the Games Table ([121](121-games-table.md)). The world lacks homes for these strands. The project already has much of the teaching design.
 - **Design risk.** Recent world slices are charming single visits. A child meets an idea once, in one form, and nothing in the town remembers it.
 
 Nothing was decided away. The exclusions that were decided stay: no compulsory progression, mastery locks, points, medals, automatic transfer of learning records or gates on exploration.
@@ -31,7 +31,7 @@ A world encounter that claims to teach is done when a child can find all five of
 | **4. A different use** | The same idea again with a changed representation, quantity, person, place or purpose, in another toy or visit | 5 | The second case only changes numbers inside the same screen |
 | **5. A consequence that lasts** | Something in the town is different on a later day because of what they did | 6 | Nothing survives a sleep, or the survival is a counter or score |
 
-**Test 5 has two levels.** A **mark** is a visible token that survives a sleep (a red apple on the stall, a ribbon on Ember's chair). A **reaction** is a character or place acting differently because of it (the orchard keeper plants where the child said, the show's ticket table uses the change the child worked out). A mark is the minimum. Each act ending needs at least one reaction that crosses chapters.
+**A mark and a reaction do different work.** The red apple survives sleep. A reaction gives the player a reason to come back, as when Dot invites a market helper to run the ticket table. A mark proves persistence alone. Each teaching sequence needs a playable return under spec 49 §5.6 and each act needs at least one reaction across chapters. These are design checks only.
 
 **What never counts toward done.** Correctness, speed, independence or a number of attempts. A consequence records that a child shared, made or offered something, never that it was right. Help is always available and never reduces a consequence. Story progress is not learning evidence ([spec 120](120-keeper-of-the-ways.md) §11). The five tests apply to the encounter's design. Nothing in the game checks them against the child.
 
@@ -48,13 +48,13 @@ Five tests:
 5 lasts: mark <token> | reaction <who acts differently, when>
 ```
 
-A test may be marked "later, slice N" when another planned slice supplies it. Test 4 usually lives in a different slice. A reviewer checks the block against the spec text, and the block against the build.
+A test may be marked "later, slice N" when another planned slice supplies it. Test 4 usually lives in a different slice. A reviewer checks the block against the spec text, and the block against the build. Any deferred test keeps the teaching claim partial until a reviewer plays the linked return. Record the two places, the change in what the child does and the observed consequence. Count an ID or a prerequisite mention separately from an implemented encounter.
 
 ## 3. Act II as the curriculum milestone
 
 [Spec 627](627-six-act-story-in-the-world.md) §7 put the story save first and then planned about an act a day. This spec replaces "an act a day" as the proof of the world's direction. The proof is one act whose chapters teach by all five tests and leave the town changed. Act II carries it, because its four chapters span mathematics, science, literacy and performance, and all happen in town.
 
-The story save that 627 §7 put first exists in a first form. Since [629](629-first-keepers-page.md) the world farm holds `story` (`readStory` in `dist/world/farm-data.mjs`), and later slices keep it through reload and resume. The Act II drafts already write their chapter contributions into it. What the milestone still needs from 627 §4 is the story layer (acts, chapters and endings as world state) and the shared contribution rule.
+The story save that 627 §7 put first exists in a first form. Since [629](629-first-keepers-page.md) the world farm holds `story` (`readStory` in `dist/world/first-page-core.mjs`), and later slices keep it through reload and resume. The Act II drafts already write their chapter contributions into it. What the milestone still needs from 627 §4 is the story layer (acts, chapters and endings as world state) and the shared contribution rule.
 
 ### Where each chapter stands
 
@@ -63,21 +63,25 @@ Scored from the draft specs, before owner play. "Later" means the test needs a s
 | Chapter | Draft | Strand families claimed | 1 need | 2 handle | 3 demo | 4 different use | 5 lasts |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | Market | 633, PR 581 | M5-II, L1-II, M1-II | Orchard keeper, Pip's dime | Coins | Count-on tap by tap, own dish untouched | Three goods, one changed way at Bramble's stall; weak | Mark: red apple. Reaction: later |
-| Garden | 635, PR 582 | S1-II, S7-II, M6-II | The town should write down what it sees | Bean rail, Dot's columns | Yes | Seasons change what turns up | Mark: Dot's paper bird. Reaction: later |
-| Birthday | 636, PR 583 | M2-II, M5-II | Ember's party | Tray, jars | Join two guest pairs first | Supper tables share; the tray makes copies | Mark: ribbon on Ember's chair. Reaction: later |
-| First show | none | E5-II, E4-II, L2-II proposed | Dot is asked to stay for the show | (to design) | (to design) | (to design) | (to design) |
+| Garden | 635, PR 582 | S1-II, S7-II, M6-II | The town should write down what it sees | Bean rail, Dot's columns | Yes | Later, apply the schedule at the show. Turning a page alone is insufficient | Mark: Dot's paper bird. Reaction: later |
+| Birthday | 636, PR 583 | M2-II, M5-II | Ember's party | Tray, jars | Join two guest pairs first | Related supper work. Later, adapt the tray at the interval | Mark: ribbon on Ember's chair. Reaction: later |
+| First show | proposed below | E5-II, E4-II, L2-II | Dot needs a running order | Picture cards and spoken lines | Mira rehearses her own pair | Direct the magpie from a cue card on the next visit | Dot returns to rehearse a different opening |
 
 ### What the milestone adds
 
-1. **The first show** (new slice, Story Loft). Spec 49's Act II asks for a first show. Adapt pack [276, The Summer Show](276-summer-show.md), whose binding rule already fits: performing is spoken to a grown-up and nothing is recorded or typed. Proposed design: the child helps Dot put on a short show for the town in a small loft over the café. The child arranges three or four picture cards into an order that makes sense, chooses a line for each, rehearses, notices something that does not work, changes it and performs it to a chosen person in the room. Candidate families: E5-II (speaking and performance), E4-II (composition: sequence and revise), and L2-II (plan steps, explain a method). This is L2's first home (§4). No recording, no upload, no stored free text beyond the existing rules of spec 49 §5.7.
-2. **Three reactions across chapters.** One slice that reads the Act II marks and makes the town respond on a later day. The first is the owner audit's own "highest-value next test": change at the market, the same idea in a different purchase later, and Dot remembering it at the show after an offline reload.
-   - The show needs a ticket table. Pip runs it with the coins from the market, so making change returns in a new place and for a new reader (market test 4 and test 5).
-   - Dot's kept garden plan decides which seedlings the orchard keeper offers at the stall next season (garden test 5, market test 4).
-   - Ember's birthday tray idea comes back as the interval snack at the show, for a different number of guests (birthday test 4).
-3. **The Act II ending.** Page 2 (the flood ledger), the courier's letter from Vadoalto and the Act II film playback, as 627 §3 lists them. The ending opens when the four chapter marks are present, with no correctness condition.
+1. **The first show** (new slice, Story Loft). Spec 49's Act II asks for a first show. Adapt pack [276, The Summer Show](276-summer-show.md), whose binding rule already fits: performing is spoken to a grown-up and nothing is recorded or typed. Proposed design: the child helps Dot put on a short show for the town in a small loft over the café. The child arranges three or four picture cards into an order that makes sense, chooses a line for each, rehearses, notices something that does not work, changes it or keeps it for a reason and can perform it to someone nearby or play it silently for the cast. Candidate families: E5-II (speaking and performance), E4-II (composition: sequence and revise), and L2-II (plan steps, explain a method). This is L2's first home (§4). No recording, no upload, no stored free text beyond the existing rules of spec 49 §5.7.
+
+   Start with a surprise. The curtain drops before Pip can take a bow. Mira tries two cards on her own miniature stage, leaving the player's order alone. Replay, move a card or keep the joke. Offer the programme even if unfinished. After a sleep Dot asks the player to cue the magpie from a different entrance. Keep just the offer, with no claim about speech, confidence or whether anyone listened.
+2. **Three returns at the Loft.** Use the existing offers on this farm. Refresh on a new visit, including after sleep offline. No date checks, new outcome log or replay of private attempts. Without a mark, use an ordinary invitation and the same props.
+   - **Market.** When market is true Dot remembers that Pip had help at the stall. A ticket costs 6¢. Pip hands over 10¢. Can he make change with four pennies? Show counting on from six in a separate dish and let the child change the arrangement or pass. The ticket table supplies fresh coins.
+   - **Garden.** Dot brings the chosen schedule (morning, tea, both or all) to a new sheet of audience observations. Compare two plans on the same sheet. A true zero, an unobserved teatime and a lost note must look and sound different. Offer another plan and see it used next visit. No season wait or inference about seedlings.
+   - **Birthday.** Ember remembers the offer, never how many guests or what was poured. At the interval lay out four places, then two late arrivals. Make a pair of drinks, use a supplied pair or leave the tray unfinished. Preserve the ordinary café plate.
+3. **Ending.** Retain [248](248-a-town-of-our-own.md) and spec 120. After **any three distinct offers of four**, make Celebrate available. Only an explicit celebration opens the ending with Dot staying, Page 2 (the flood ledger) and the courier’s letter. Keep the film optional with readable fallback. The omitted chapter stays open, including the show. Broom repair, a season, an audience and correct answers are never conditions.
+
+   Accept offers explicitly made in the chapter after Page 1. Free play before it gives no automatic credit. Preserve the two booleans and the garden plan already on proposed farms. Replacing a plan counts once. The fourth offer never resets an ending. Try all four triples, two offers plus a repeat, help, a skipped show and an unavailable film. Resume before and after Celebrate offline. Export a farm and restore it separately. Check that a different farm and the Library explorer stay untouched.
 4. **Owner play.** The milestone is done when the owner has played Act II on one farm across at least two days and judged that it teaches.
 
-**Order.** Story layer and contribution rule (627 §4, about 3 slices). Land 581 to 583 after review and owner play. First show (about 2). Cross-chapter reactions (1). Act II ending (2). About 8 slices, roughly one agent day plus review, art and owner play. The other acts follow the same pattern afterwards, each judged by §2.
+**Build order.** First reconcile 581 → 582 → 583 with current main. Preserve the current counter, resume controls and offline files. Regenerate the combined offline manifest. Prove one farm can offer all three, sleep and reload offline. Then prove the ticket return and the first show before scaling out the two other returns and the ending. Check all four chapter designs for development, even though a player can celebrate after three. The optional broom repair in #618 can use the party setting independently. Estimate the rest after the first playable return.
 
 ## 4. Homes for the five strands
 
@@ -116,8 +120,8 @@ Each strand below gets a place, a recurring character or toy, and one first enco
 - **Home.** The clockwork window in the toy shop ([642](642-the-clockwork-window.md)). Bobbin already winds up **one step at a time** and does exactly what the key says, which is C1-I's literal step-by-step instructions.
 - **First encounter (C1-I).** Bobbin has to take a parcel to Bear, and this time the child writes the steps first: a row of picture cards (forward, turn, pick up, give). Bobbin follows them exactly, including the funny mistake. The child finds the wrong step and fixes it. Demonstration: the shopkeeper lays out a two-step route. Lasting mark: the working card row stays pinned in the window. Different use: the same card row steers Léon's bell boat ([626](626-leons-bell-boat.md)) along a new route.
 - **Existing work.** The Library already teaches literal instructions ([54](54-instructions-for-a-reader.md)), repeats ([71](71-repeat-delivery-block.md)) and one condition ([84](84-willow-sorting-desk.md)). The Clockwork Mill proposal ([123](123-clockwork-mill.md)) adds relative turns, named moves and debugging. The clockwork window is the world home for that sequence.
-- **Entry topic.** Computers in Everyday Life `mt_XbGfVhfiUz` is the only root among the 21 pinned C1 topics, all of them in the Artificial Intelligence domain. Step-by-step instructions appear in the pin only as C1-I's family text.
-- **Pin gap.** Marble at `d0e6832` has 52 Computing topics in seven domains, including Algorithms & Programming (9, among them Step-by-Step Instructions `mt__p5n8z5soJ`). Our pin at `96a7933` has none of those. A pin refresh needs its own diff and review ([strand map](../strand-map.md)); spec 667 lists it as an investigation task. Until then, C1 slices cite the upstream topic as a design reference only.
+- **Entry topic.** At the pin, Computers in Everyday Life mt_XbGfVhfiUz is the hard prerequisite of Step-by-Step Instructions mt__p5n8z5soJ. Show a familiar device following one command before Bobbin follows a sequence. Contrast turning on the spot with moving ahead.
+- **Pin and upstream.** The pin groups those instructions under Artificial Intelligence. The newer taxonomy groups them under Algorithms & Programming. Use the existing pinned ID, as in spec 626. Review wider programming coverage separately before any repin.
 
 ### L2 · Learning practices
 

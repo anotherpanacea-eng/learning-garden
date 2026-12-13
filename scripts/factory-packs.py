@@ -23,7 +23,7 @@ BATCHES = [
 ]
 KINDS_DOC = ROOT / "docs" / "new-game-kinds.md"
 OUT = ROOT / "factory" / "packs.json"
-TOPIC_ID = re.compile(r"\bmt_[A-Za-z0-9_-]{10}\b")
+TOPIC_ID = re.compile(r"(?<![A-Za-z0-9_-])mt_[A-Za-z0-9_-]{10}(?![A-Za-z0-9_-])")
 
 
 def spec_file(n):
@@ -56,7 +56,6 @@ def row(n, batch, plan):
         "audits": companion("source-audits", n),
         "topics": ids,
         "strands": dict(sorted(strands.items(), key=lambda kv: (-kv[1], kv[0]))),
-        "recon": None,
     }
 
 
@@ -75,7 +74,7 @@ def build():
     return {
         "$comment": "Derived by scripts/factory-packs.py (spec 667 F2). Do not edit by hand. "
                     "'topics' are pinned Marble ids the spec names: candidates, not coverage. "
-                    "'recon' is filled by PACK-RECON outputs in factory/out/pack-recon/.",
+                    "Join separate PACK-RECON decisions by row id.",
         "marble_pin": "96a7933754af672e1bfdbf7ecb05c325860c6e0d",
         "counts": {
             "packs": len(packs),

@@ -1,5 +1,5 @@
 {
- "$comment": "Derived by scripts/factory-packs.py (spec 667 F2). Do not edit by hand. 'topics' are pinned Marble ids the spec names: candidates, not coverage. 'recon' is filled by PACK-RECON outputs in factory/out/pack-recon/.",
+ "$comment": "Derived by scripts/factory-packs.py (spec 667 F2). Do not edit by hand. 'topics' are pinned Marble ids the spec names: candidates, not coverage. Join separate PACK-RECON decisions by row id.",
  "marble_pin": "96a7933754af672e1bfdbf7ecb05c325860c6e0d",
  "counts": {
   "packs": 119,
@@ -36,16 +36,16 @@
     "mt_jY7uf0Cb7o",
     "mt_pTz6u49fQt",
     "mt_uQljqc0J5j",
-    "mt_vXRzMbiPff"
+    "mt_vXRzMbiPff",
+    "mt_xMt1TLTs--"
    ],
    "strands": {
-    "M1": 4,
+    "M1": 5,
     "S8": 4,
     "H2": 3,
     "H1": 2,
     "M3": 1
-   },
-   "recon": null
+   }
   },
   {
    "id": "pack-134",
@@ -79,8 +79,7 @@
     "H2": 13,
     "M5": 1,
     "S7": 1
-   },
-   "recon": null
+   }
   },
   {
    "id": "pack-135",
@@ -111,8 +110,7 @@
     "H2": 6,
     "M5": 4,
     "M1": 2
-   },
-   "recon": null
+   }
   },
   {
    "id": "pack-136",
@@ -145,8 +143,7 @@
    "strands": {
     "H2": 12,
     "H1": 3
-   },
-   "recon": null
+   }
   },
   {
    "id": "pack-137",
@@ -169,15 +166,15 @@
     "mt_M_xcaRcvSo",
     "mt_PThM5P7Umd",
     "mt_UMOjbmLcbM",
+    "mt_bjlY5TE1y-",
     "mt_oN7fI4d_kU",
     "mt_pitjUcaAdy",
     "mt_rf23aL6KwH",
     "mt_uuB3owTqNY"
    ],
    "strands": {
-    "H2": 13
-   },
-   "recon": null
+    "H2": 14
+   }
   },
   {
    "id": "pack-138",
@@ -200,6 +197,7 @@
     "mt_VXcua6-txq",
     "mt_Zy-CKUkq34",
     "mt__p5n8z5soJ",
+    "mt_bjlY5TE1y-",
     "mt_eosO26KE-Z",
     "mt_jY7uf0Cb7o",
     "mt_pitjUcaAdy",
@@ -207,12 +205,11 @@
     "mt_wWlZoLQBR6"
    ],
    "strands": {
-    "H2": 5,
+    "H2": 6,
     "H1": 4,
     "M1": 4,
     "C1": 1
-   },
-   "recon": null
+   }
   },
   {
    "id": "pack-139",
@@ -254,8 +251,7 @@
     "S7": 18,
     "S8": 4,
     "S5": 1
-   },
-   "recon": null
+   }
   },
   {
    "id": "pack-140",
@@ -293,8 +289,7 @@
     "M6": 2,
     "M1": 1,
     "M2": 1
-   },
-   "recon": null
+   }
   },
   {
    "id": "pack-141",
@@ -308,6 +303,7 @@
     "docs/source-audits/141-sky-watching-night.md"
    ],
    "topics": [
+    "mt_-SZU6cVB_-",
     "mt_4V-vYhFUcm",
     "mt_5l7iGkf1Tp",
     "mt_7GwWplh-48",
@@ -328,9 +324,8 @@
     "mt_w2xiMNkyyX"
    ],
    "strands": {
-    "S8": 18
-   },
-   "recon": null
+    "S8": 19
+   }
   },
   {
    "id": "pack-142",
@@ -361,8 +356,7 @@
    ],
    "strands": {
     "S8": 14
-   },
-   "recon": null
+   }
   },
   {
    "id": "pack-143",
@@ -391,8 +385,7 @@
    ],
    "strands": {
     "S4": 12
-   },
-   "recon": null
+   }
   },
   {
    "id": "pack-144",
@@ -422,15 +415,15 @@
     "mt_brgde1Vx0P",
     "mt_f9syMry-0S",
     "mt_nUnowllzaN",
+    "mt_pwo81ls_J-",
     "mt_v3Vz_Pgjjv"
    ],
    "strands": {
-    "S3": 10,
+    "S3": 11,
     "S1": 3,
     "S4": 3,
     "S2": 1
-   },
-   "recon": null
+   }
   },
   {
    "id": "pack-145",
@@ -461,8 +454,7 @@
    ],
    "strands": {
     "S5": 14
-   },
-   "recon": null
+   }
   },
   {
    "id": "pack-146",
@@ -489,8 +481,7 @@
    ],
    "strands": {
     "S6": 10
-   },
-   "recon": null
+   }
   },
   {
    "id": "pack-147",
@@ -518,8 +509,7 @@
    ],
    "strands": {
     "S6": 11
-   },
-   "recon": null
+   }
   },
   {
    "id": "pack-148",
@@ -548,8 +538,7 @@
    ],
    "strands": {
     "S2": 12
-   },
-   "recon": null
+   }
   },
   {
    "id": "pack-149",
@@ -579,8 +568,7 @@
    ],
    "strands": {
     "S2": 13
-   },
-   "recon": null
+   }
   },
   {
    "id": "pack-150",
@@ -608,8 +596,7 @@
    ],
    "strands": {
     "S3": 11
-   },
-   "recon": null
+   }
   },
   {
    "id": "pack-151",
@@ -640,8 +627,7 @@
    "strands": {
     "S3": 12,
     "S2": 1
-   },
-   "recon": null
+   }
   },
   {
    "id": "pack-152",
@@ -657,6 +643,7 @@
    "topics": [
     "mt_-0cjwyYhce",
     "mt_0u3QNroZ34",
+    "mt_1LFVPjdGg-",
     "mt_2OSTHTWDpa",
     "mt_2zJ1NrGgYm",
     "mt_DCelLx_H1A",
@@ -674,10 +661,9 @@
     "mt_xVW5U41tbp"
    ],
    "strands": {
-    "S4": 16,
+    "S4": 17,
     "S3": 1
-   },
-   "recon": null
+   }
   },
   {
    "id": "pack-153",
@@ -710,8 +696,7 @@
    ],
    "strands": {
     "S4": 16
-   },
-   "recon": null
+   }
   },
   {
    "id": "pack-154",
@@ -741,8 +726,7 @@
    ],
    "strands": {
     "S6": 13
-   },
-   "recon": null
+   }
   },
   {
    "id": "pack-155",
@@ -773,8 +757,7 @@
    ],
    "strands": {
     "S1": 14
-   },
-   "recon": null
+   }
   },
   {
    "id": "pack-156",
@@ -811,8 +794,7 @@
     "H2": 16,
     "S2": 1,
     "S6": 1
-   },
-   "recon": null
+   }
   },
   {
    "id": "pack-157",
@@ -842,8 +824,7 @@
    ],
    "strands": {
     "H2": 13
-   },
-   "recon": null
+   }
   },
   {
    "id": "pack-158",
@@ -867,14 +848,14 @@
     "mt_PThM5P7Umd",
     "mt_R1xLS1c2Pg",
     "mt_X5fdB4haHf",
+    "mt_bjlY5TE1y-",
     "mt_doVAdMqfJg",
     "mt_oN7fI4d_kU"
    ],
    "strands": {
-    "H2": 10,
+    "H2": 11,
     "H1": 2
-   },
-   "recon": null
+   }
   },
   {
    "id": "pack-159",
@@ -901,8 +882,7 @@
    ],
    "strands": {
     "S2": 10
-   },
-   "recon": null
+   }
   },
   {
    "id": "pack-160",
@@ -927,8 +907,7 @@
    ],
    "strands": {
     "S2": 8
-   },
-   "recon": null
+   }
   },
   {
    "id": "pack-161",
@@ -960,8 +939,7 @@
    "strands": {
     "S2": 11,
     "S3": 3
-   },
-   "recon": null
+   }
   },
   {
    "id": "pack-162",
@@ -991,8 +969,7 @@
    "strands": {
     "S6": 10,
     "S2": 2
-   },
-   "recon": null
+   }
   },
   {
    "id": "pack-163",
@@ -1022,8 +999,7 @@
    ],
    "strands": {
     "S6": 13
-   },
-   "recon": null
+   }
   },
   {
    "id": "pack-164",
@@ -1037,6 +1013,7 @@
     "docs/source-audits/164-rockets-and-rovers.md"
    ],
    "topics": [
+    "mt_-SZU6cVB_-",
     "mt_7GwWplh-48",
     "mt_EIbltgXRWR",
     "mt_H9RAGGiHBL",
@@ -1047,10 +1024,9 @@
     "mt_tXxxCFl32J"
    ],
    "strands": {
-    "S8": 6,
+    "S8": 7,
     "S6": 2
-   },
-   "recon": null
+   }
   },
   {
    "id": "pack-165",
@@ -1082,8 +1058,7 @@
     "M5": 2,
     "H1": 1,
     "S6": 1
-   },
-   "recon": null
+   }
   },
   {
    "id": "pack-166",
@@ -1109,8 +1084,7 @@
    ],
    "strands": {
     "S3": 9
-   },
-   "recon": null
+   }
   },
   {
    "id": "pack-167",
@@ -1139,8 +1113,7 @@
    ],
    "strands": {
     "S5": 12
-   },
-   "recon": null
+   }
   },
   {
    "id": "pack-168",
@@ -1168,12 +1141,12 @@
     "mt_ehC1wsdmUz",
     "mt_htAYR-iCFF",
     "mt_rbPioPELM1",
+    "mt_wfEfQuHOG-",
     "mt_ylruY6VhOf"
    ],
    "strands": {
-    "S5": 15
-   },
-   "recon": null
+    "S5": 16
+   }
   },
   {
    "id": "pack-169",
@@ -1204,8 +1177,7 @@
    ],
    "strands": {
     "S7": 14
-   },
-   "recon": null
+   }
   },
   {
    "id": "pack-170",
@@ -1243,8 +1215,7 @@
    "strands": {
     "S7": 19,
     "S8": 1
-   },
-   "recon": null
+   }
   },
   {
    "id": "pack-171",
@@ -1273,8 +1244,7 @@
    ],
    "strands": {
     "S4": 12
-   },
-   "recon": null
+   }
   },
   {
    "id": "pack-172",
@@ -1302,8 +1272,7 @@
    "strands": {
     "S8": 9,
     "S6": 1
-   },
-   "recon": null
+   }
   },
   {
    "id": "pack-173",
@@ -1332,16 +1301,16 @@
     "mt_gTDqxYkLs9",
     "mt_iycQEai3dK",
     "mt_lWqmKn5Jvr",
+    "mt_mqQ-DtH5m-",
     "mt_mwirOvigWD",
     "mt_oH1XC8aQYn",
     "mt_u0TeRwRII_"
    ],
    "strands": {
-    "S8": 15,
+    "S8": 16,
     "S7": 2,
     "S2": 1
-   },
-   "recon": null
+   }
   },
   {
    "id": "pack-174",
@@ -1369,8 +1338,7 @@
    ],
    "strands": {
     "S2": 11
-   },
-   "recon": null
+   }
   },
   {
    "id": "pack-175",
@@ -1401,8 +1369,7 @@
     "S3": 8,
     "S1": 2,
     "S2": 2
-   },
-   "recon": null
+   }
   },
   {
    "id": "pack-176",
@@ -1434,8 +1401,7 @@
    ],
    "strands": {
     "S1": 15
-   },
-   "recon": null
+   }
   },
   {
    "id": "pack-177",
@@ -1463,8 +1429,7 @@
    ],
    "strands": {
     "S8": 11
-   },
-   "recon": null
+   }
   },
   {
    "id": "pack-178",
@@ -1492,8 +1457,7 @@
    ],
    "strands": {
     "S6": 11
-   },
-   "recon": null
+   }
   },
   {
    "id": "pack-179",
@@ -1523,8 +1487,7 @@
    "strands": {
     "S6": 10,
     "S7": 2
-   },
-   "recon": null
+   }
   },
   {
    "id": "pack-180",
@@ -1545,14 +1508,14 @@
     "mt_8ad4U6msea",
     "mt_MlD0gwLSw9",
     "mt__o3TCmfomv",
+    "mt_bjlY5TE1y-",
     "mt_e1Yr6rhRNW",
     "mt_mMMXD4v9Sh",
     "mt_vFYFvgrPgD"
    ],
    "strands": {
-    "H2": 10
-   },
-   "recon": null
+    "H2": 11
+   }
   },
   {
    "id": "pack-181",
@@ -1591,8 +1554,7 @@
    ],
    "strands": {
     "M5": 22
-   },
-   "recon": null
+   }
   },
   {
    "id": "pack-182",
@@ -1630,8 +1592,7 @@
    ],
    "strands": {
     "M5": 21
-   },
-   "recon": null
+   }
   },
   {
    "id": "pack-183",
@@ -1664,8 +1625,7 @@
    ],
    "strands": {
     "M5": 16
-   },
-   "recon": null
+   }
   },
   {
    "id": "pack-184",
@@ -1679,6 +1639,7 @@
     "docs/source-audits/184-grain-loft.md"
    ],
    "topics": [
+    "mt_5TBUFnCy5-",
     "mt_IuHa5UI5od",
     "mt_KJeEeTutJI",
     "mt_Mnodea7mG_",
@@ -1699,9 +1660,8 @@
     "mt_yGv8doDAmp"
    ],
    "strands": {
-    "M5": 18
-   },
-   "recon": null
+    "M5": 19
+   }
   },
   {
    "id": "pack-185",
@@ -1730,8 +1690,7 @@
    ],
    "strands": {
     "M5": 12
-   },
-   "recon": null
+   }
   },
   {
    "id": "pack-186",
@@ -1757,8 +1716,7 @@
    "strands": {
     "M5": 6,
     "M3": 2
-   },
-   "recon": null
+   }
   },
   {
    "id": "pack-187",
@@ -1794,8 +1752,7 @@
     "M5": 14,
     "M1": 2,
     "M4": 1
-   },
-   "recon": null
+   }
   },
   {
    "id": "pack-188",
@@ -1842,8 +1799,7 @@
     "M1": 25,
     "M3": 2,
     "M2": 1
-   },
-   "recon": null
+   }
   },
   {
    "id": "pack-189",
@@ -1871,8 +1827,7 @@
     "M1": 5,
     "M5": 3,
     "M2": 1
-   },
-   "recon": null
+   }
   },
   {
    "id": "pack-190",
@@ -1915,8 +1870,7 @@
     "M2": 17,
     "M1": 5,
     "M7": 2
-   },
-   "recon": null
+   }
   },
   {
    "id": "pack-191",
@@ -1950,6 +1904,7 @@
     "mt__casygEB85",
     "mt_gtTl3R5buH",
     "mt_ilPrU0cbtT",
+    "mt_isojCL9yy-",
     "mt_kDMKJ5Ztt6",
     "mt_lNGpnILM5C",
     "mt_lU-2aTRB9f",
@@ -1958,11 +1913,10 @@
     "mt_wPgpMJ0-PA"
    ],
    "strands": {
-    "M2": 21,
+    "M2": 22,
     "M1": 4,
     "M3": 1
-   },
-   "recon": null
+   }
   },
   {
    "id": "pack-192",
@@ -1991,8 +1945,7 @@
     "M2": 8,
     "M4": 1,
     "M7": 1
-   },
-   "recon": null
+   }
   },
   {
    "id": "pack-193",
@@ -2024,8 +1977,7 @@
    "strands": {
     "M4": 12,
     "M2": 2
-   },
-   "recon": null
+   }
   },
   {
    "id": "pack-194",
@@ -2060,8 +2012,7 @@
     "M4": 5,
     "M5": 2,
     "M2": 1
-   },
-   "recon": null
+   }
   },
   {
    "id": "pack-195",
@@ -2092,8 +2043,7 @@
    ],
    "strands": {
     "M4": 14
-   },
-   "recon": null
+   }
   },
   {
    "id": "pack-196",
@@ -2157,8 +2107,7 @@
     "M5": 3,
     "M2": 2,
     "M6": 1
-   },
-   "recon": null
+   }
   },
   {
    "id": "pack-197",
@@ -2195,8 +2144,7 @@
    "strands": {
     "M3": 18,
     "M2": 1
-   },
-   "recon": null
+   }
   },
   {
    "id": "pack-198",
@@ -2232,8 +2180,7 @@
    "strands": {
     "M3": 16,
     "M7": 2
-   },
-   "recon": null
+   }
   },
   {
    "id": "pack-199",
@@ -2284,8 +2231,7 @@
     "M1": 7,
     "M5": 2,
     "M2": 1
-   },
-   "recon": null
+   }
   },
   {
    "id": "pack-200",
@@ -2316,8 +2262,7 @@
    "strands": {
     "M3": 11,
     "M7": 2
-   },
-   "recon": null
+   }
   },
   {
    "id": "pack-201",
@@ -2334,6 +2279,7 @@
     "mt_2VpdPjvewx",
     "mt_5HV4mbgSGH",
     "mt_5mIcmKRCgA",
+    "mt_ATYLKt0je-",
     "mt_ESgc4YBw-a",
     "mt_FnUJMXPUZX",
     "mt_FspV_imUGK",
@@ -2350,11 +2296,10 @@
     "mt_yK51ZnKA8m"
    ],
    "strands": {
-    "M3": 11,
+    "M3": 12,
     "M5": 4,
     "M2": 2
-   },
-   "recon": null
+   }
   },
   {
    "id": "pack-202",
@@ -2390,8 +2335,7 @@
    "strands": {
     "M6": 15,
     "M3": 3
-   },
-   "recon": null
+   }
   },
   {
    "id": "pack-203",
@@ -2429,8 +2373,7 @@
    "strands": {
     "M6": 15,
     "M5": 5
-   },
-   "recon": null
+   }
   },
   {
    "id": "pack-204",
@@ -2460,8 +2403,7 @@
    ],
    "strands": {
     "M7": 13
-   },
-   "recon": null
+   }
   },
   {
    "id": "pack-205",
@@ -2475,6 +2417,7 @@
     "docs/source-audits/205-hard-problems.md"
    ],
    "topics": [
+    "mt_3rTIyJDw7-",
     "mt_8xVHooT4aI",
     "mt_9KmVWCuh5_",
     "mt_CUmjcE7W6c",
@@ -2500,9 +2443,8 @@
     "mt_yqZiX6vS7D"
    ],
    "strands": {
-    "M7": 23
-   },
-   "recon": null
+    "M7": 24
+   }
   },
   {
    "id": "pack-206",
@@ -2531,8 +2473,7 @@
     "M5": 6,
     "M3": 3,
     "M4": 1
-   },
-   "recon": null
+   }
   },
   {
    "id": "pack-207",
@@ -2567,8 +2508,7 @@
    "strands": {
     "M5": 16,
     "M1": 1
-   },
-   "recon": null
+   }
   },
   {
    "id": "pack-208",
@@ -2600,8 +2540,7 @@
    ],
    "strands": {
     "M5": 15
-   },
-   "recon": null
+   }
   },
   {
    "id": "pack-209",
@@ -2631,8 +2570,7 @@
     "M5": 8,
     "M7": 2,
     "M1": 1
-   },
-   "recon": null
+   }
   },
   {
    "id": "pack-210",
@@ -2652,6 +2590,8 @@
     "mt_9IzhGUZ30z",
     "mt_AKAtWEwpcj",
     "mt_OkSJfrmFb_",
+    "mt_OvyoRo47K-",
+    "mt_PgsHGYJMH-",
     "mt_QCgbiVrwnp",
     "mt_T76hKqXf0z",
     "mt_THl9GLxwoL",
@@ -2680,10 +2620,9 @@
     "mt_zuKAX6lcYR"
    ],
    "strands": {
-    "M1": 30,
+    "M1": 32,
     "E1": 2
-   },
-   "recon": null
+   }
   },
   {
    "id": "pack-211",
@@ -2722,8 +2661,7 @@
    ],
    "strands": {
     "M1": 22
-   },
-   "recon": null
+   }
   },
   {
    "id": "pack-212",
@@ -2784,8 +2722,7 @@
     "M1": 39,
     "M5": 2,
     "M2": 1
-   },
-   "recon": null
+   }
   },
   {
    "id": "pack-227",
@@ -2820,8 +2757,7 @@
    ],
    "strands": {
     "S4": 18
-   },
-   "recon": null
+   }
   },
   {
    "id": "pack-228",
@@ -2863,8 +2799,7 @@
     "S3": 3,
     "S2": 2,
     "S6": 1
-   },
-   "recon": null
+   }
   },
   {
    "id": "pack-229",
@@ -2897,8 +2832,7 @@
    "strands": {
     "S4": 14,
     "S3": 1
-   },
-   "recon": null
+   }
   },
   {
    "id": "pack-230",
@@ -2931,8 +2865,7 @@
    "strands": {
     "S3": 14,
     "S2": 1
-   },
-   "recon": null
+   }
   },
   {
    "id": "pack-231",
@@ -2964,8 +2897,7 @@
    "strands": {
     "S3": 8,
     "S4": 6
-   },
-   "recon": null
+   }
   },
   {
    "id": "pack-232",
@@ -2997,8 +2929,7 @@
     "S2": 10,
     "S3": 2,
     "S7": 1
-   },
-   "recon": null
+   }
   },
   {
    "id": "pack-233",
@@ -3034,8 +2965,7 @@
     "S3": 5,
     "S7": 3,
     "S2": 1
-   },
-   "recon": null
+   }
   },
   {
    "id": "pack-234",
@@ -3066,8 +2996,7 @@
    ],
    "strands": {
     "S2": 14
-   },
-   "recon": null
+   }
   },
   {
    "id": "pack-235",
@@ -3098,8 +3027,7 @@
    "strands": {
     "S5": 8,
     "S6": 5
-   },
-   "recon": null
+   }
   },
   {
    "id": "pack-236",
@@ -3130,8 +3058,7 @@
    "strands": {
     "S6": 7,
     "S8": 6
-   },
-   "recon": null
+   }
   },
   {
    "id": "pack-250",
@@ -3158,8 +3085,7 @@
    ],
    "strands": {
     "E1": 10
-   },
-   "recon": null
+   }
   },
   {
    "id": "pack-251",
@@ -3190,8 +3116,7 @@
    "strands": {
     "E1": 8,
     "E2": 5
-   },
-   "recon": null
+   }
   },
   {
    "id": "pack-252",
@@ -3217,8 +3142,7 @@
    ],
    "strands": {
     "E1": 9
-   },
-   "recon": null
+   }
   },
   {
    "id": "pack-253",
@@ -3242,8 +3166,7 @@
    ],
    "strands": {
     "E5": 7
-   },
-   "recon": null
+   }
   },
   {
    "id": "pack-254",
@@ -3269,8 +3192,7 @@
    "strands": {
     "E1": 4,
     "E2": 4
-   },
-   "recon": null
+   }
   },
   {
    "id": "pack-255",
@@ -3296,8 +3218,7 @@
    ],
    "strands": {
     "E2": 9
-   },
-   "recon": null
+   }
   },
   {
    "id": "pack-256",
@@ -3325,8 +3246,7 @@
    "strands": {
     "E1": 6,
     "E2": 4
-   },
-   "recon": null
+   }
   },
   {
    "id": "pack-257",
@@ -3355,8 +3275,7 @@
    "strands": {
     "E3": 10,
     "E1": 1
-   },
-   "recon": null
+   }
   },
   {
    "id": "pack-258",
@@ -3382,8 +3301,7 @@
    ],
    "strands": {
     "E4": 9
-   },
-   "recon": null
+   }
   },
   {
    "id": "pack-259",
@@ -3410,8 +3328,7 @@
    "strands": {
     "E2": 7,
     "E4": 2
-   },
-   "recon": null
+   }
   },
   {
    "id": "pack-260",
@@ -3425,6 +3342,7 @@
     "docs/source-audits/260-then-now-and-next.md"
    ],
    "topics": [
+    "mt_7D-vlii8F-",
     "mt_KIG5FQI5fC",
     "mt_Of-WsrRQ8B",
     "mt_enj1sMcfOT",
@@ -3434,9 +3352,8 @@
     "mt_yBJyCfhtem"
    ],
    "strands": {
-    "E2": 7
-   },
-   "recon": null
+    "E2": 8
+   }
   },
   {
    "id": "pack-261",
@@ -3462,8 +3379,7 @@
    ],
    "strands": {
     "E3": 9
-   },
-   "recon": null
+   }
   },
   {
    "id": "pack-262",
@@ -3495,8 +3411,7 @@
    ],
    "strands": {
     "E2": 15
-   },
-   "recon": null
+   }
   },
   {
    "id": "pack-263",
@@ -3525,8 +3440,7 @@
    ],
    "strands": {
     "E1": 12
-   },
-   "recon": null
+   }
   },
   {
    "id": "pack-264",
@@ -3556,8 +3470,7 @@
    "strands": {
     "E2": 11,
     "E1": 1
-   },
-   "recon": null
+   }
   },
   {
    "id": "pack-265",
@@ -3585,8 +3498,7 @@
    "strands": {
     "E2": 5,
     "E3": 5
-   },
-   "recon": null
+   }
   },
   {
    "id": "pack-266",
@@ -3615,8 +3527,7 @@
    "strands": {
     "E2": 8,
     "E1": 3
-   },
-   "recon": null
+   }
   },
   {
    "id": "pack-267",
@@ -3640,8 +3551,7 @@
    ],
    "strands": {
     "E3": 7
-   },
-   "recon": null
+   }
   },
   {
    "id": "pack-268",
@@ -3669,8 +3579,7 @@
    ],
    "strands": {
     "E1": 11
-   },
-   "recon": null
+   }
   },
   {
    "id": "pack-269",
@@ -3704,8 +3613,7 @@
    ],
    "strands": {
     "E2": 17
-   },
-   "recon": null
+   }
   },
   {
    "id": "pack-270",
@@ -3739,8 +3647,7 @@
    ],
    "strands": {
     "E3": 17
-   },
-   "recon": null
+   }
   },
   {
    "id": "pack-271",
@@ -3771,8 +3678,7 @@
     "E2": 8,
     "E3": 2,
     "E5": 2
-   },
-   "recon": null
+   }
   },
   {
    "id": "pack-272",
@@ -3805,8 +3711,7 @@
    ],
    "strands": {
     "E3": 16
-   },
-   "recon": null
+   }
   },
   {
    "id": "pack-273",
@@ -3834,8 +3739,7 @@
    ],
    "strands": {
     "E3": 11
-   },
-   "recon": null
+   }
   },
   {
    "id": "pack-274",
@@ -3866,8 +3770,7 @@
    "strands": {
     "E2": 12,
     "E3": 1
-   },
-   "recon": null
+   }
   },
   {
    "id": "pack-275",
@@ -3888,16 +3791,16 @@
     "mt_VtqvUORa8K",
     "mt_f8n4txtLej",
     "mt_iodbOOmEQs",
+    "mt_on7FHCDmi-",
     "mt_sMAcZW6vWM",
     "mt_sXRHr7tfS5",
     "mt_wwdRhPyz6s",
     "mt_yrMniCJu_S"
    ],
    "strands": {
-    "E5": 10,
+    "E5": 11,
     "E3": 1
-   },
-   "recon": null
+   }
   },
   {
    "id": "pack-276",
@@ -3933,8 +3836,7 @@
     "E5": 3,
     "E1": 2,
     "E4": 1
-   },
-   "recon": null
+   }
   },
   {
    "id": "pack-277",
@@ -3975,8 +3877,7 @@
     "E4": 17,
     "E2": 3,
     "E3": 2
-   },
-   "recon": null
+   }
   },
   {
    "id": "pack-278",
@@ -4004,8 +3905,7 @@
    "strands": {
     "E2": 8,
     "E4": 2
-   },
-   "recon": null
+   }
   }
  ],
  "kinds_of_play": [
@@ -4023,8 +3923,7 @@
    ],
    "strands": {
     "M3": 1
-   },
-   "recon": null
+   }
   },
   {
    "id": "kind-116",
@@ -4065,8 +3964,7 @@
     "S7": 4,
     "S1": 2,
     "S2": 1
-   },
-   "recon": null
+   }
   },
   {
    "id": "kind-117",
@@ -4078,8 +3976,7 @@
    ],
    "audits": [],
    "topics": [],
-   "strands": {},
-   "recon": null
+   "strands": {}
   },
   {
    "id": "kind-121",
@@ -4106,8 +4003,7 @@
     "M7": 5,
     "L2": 3,
     "M1": 2
-   },
-   "recon": null
+   }
   },
   {
    "id": "kind-122",
@@ -4128,8 +4024,7 @@
    "strands": {
     "S1": 3,
     "E3": 2
-   },
-   "recon": null
+   }
   },
   {
    "id": "kind-123",
@@ -4146,8 +4041,7 @@
    ],
    "strands": {
     "C1": 2
-   },
-   "recon": null
+   }
   },
   {
    "id": "kind-124",
@@ -4168,8 +4062,7 @@
    ],
    "strands": {
     "S7": 6
-   },
-   "recon": null
+   }
   },
   {
    "id": "kind-125",
@@ -4196,8 +4089,7 @@
    "strands": {
     "M5": 8,
     "S6": 3
-   },
-   "recon": null
+   }
   },
   {
    "id": "kind-126",
@@ -4218,8 +4110,7 @@
    ],
    "strands": {
     "M5": 6
-   },
-   "recon": null
+   }
   },
   {
    "id": "kind-127",
@@ -4241,8 +4132,7 @@
     "S2": 2,
     "S7": 2,
     "S3": 1
-   },
-   "recon": null
+   }
   },
   {
    "id": "kind-128",
@@ -4260,8 +4150,7 @@
    "strands": {
     "S5": 1,
     "S7": 1
-   },
-   "recon": null
+   }
   }
  ]
 }
