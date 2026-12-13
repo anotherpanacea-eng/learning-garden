@@ -96,6 +96,8 @@ The foundation and walking specs landed in [PR538](https://github.com/anotherpan
 
 [Keeping a farm through updates](https://github.com/anotherpanacea-eng/learning-garden/pull/622#issuecomment-7674857703) covers the first save choice and preserving later story milestones on local writes.
 
+If an old world keeps opening, [check for an update](https://after-the-storm-learning.anotherpanacea.workers.dev/update.html) in the same browser. [Update check and release record](https://github.com/anotherpanacea-eng/learning-garden/pull/623#issuecomment-7675401835).
+
 Home now opens the world. The Willowbank Library opens the earlier After the Storm app, and legacy bookmarks still reach their activities. Production replaced the earlier site after parity and save recovery were verified, at the owner's direction. [Production release receipt](https://github.com/anotherpanacea-eng/learning-garden/pull/559#issuecomment-7620398463)
 
 #### Willowbank on December 12
