@@ -306,6 +306,10 @@ export function attachCauldron(scene) {
     actor.town = hasArt(scene, 'farmhouse');
     actor.marker = buildMarker(actor);
     if (actor.id === 'barn') paintBarn(scene, actor);
+    if (actor.town && actor.site?.kind === 'shop') {
+      // The boards come down, but the door stays put as the keeper steps aside.
+      actor.onBuilding = p => Math.abs(p.x - actor.x - 41) <= 24 && p.y >= actor.y - 87 && p.y <= actor.y - 27;
+    }
     if (actor.site) actor.building = scene.add.graphics().setPosition(actor.x, actor.y - (actor.id === 'barn' ? 33 : actor.town && actor.id !== 'boat' ? 64 : 38));
   }
 
@@ -438,6 +442,12 @@ export function attachCauldron(scene) {
   function describe(element, text, picture = '') {
     element.querySelector('[data-picture]').textContent = picture;
     element.querySelector('[data-message]').textContent = text;
+  }
+
+  let showingPickup = false;
+  function announce(text, picture, kind) {
+    showingPickup = kind === 'pickup';
+    describe(worldMessage, text, picture);
   }
 
   function syncPickups() {
@@ -732,7 +742,7 @@ export function attachCauldron(scene) {
       render();
       setNearby(scene.hero);
       keepFocus(hadFocus);
-      describe(worldMessage, actor.arrival, actor.icon);
+      announce(actor.arrival, actor.icon);
       playSound(340);
     } else if (actor.item) {
       if (!round.pick(actor.id)) return;
@@ -740,7 +750,7 @@ export function attachCauldron(scene) {
       render();
       setNearby(scene.hero);
       keepFocus(hadFocus);
-      describe(worldMessage, `Picked ${actor.portion}.`, actor.icon);
+      announce(`Picked ${actor.portion}.`, actor.icon, 'pickup');
       playSound(480);
     } else if (actor.id === 'coven' || actor.id === 'egg') {
       const broomLesson = actor.id === 'coven';
@@ -749,9 +759,10 @@ export function attachCauldron(scene) {
       render();
       setNearby(scene.hero);
       keepFocus(hadFocus);
-      describe(worldMessage, broomLesson ? 'The coven taught you to fly.' : 'You found a warm dragon egg!', actor.icon);
+      announce(broomLesson ? 'The coven taught you to fly.' : 'You found a warm dragon egg!', actor.icon);
       playSound(630);
     } else {
+      if (showingPickup) announce('');
       if (actor.site) {
         requestId = actor.id;
         seen.add(actor.id);
@@ -878,7 +889,7 @@ export function attachCauldron(scene) {
     farms.changed();
     render();
     const text = repaint ? 'The new colour is ready!' : `The ${names[requestId]} is mended!`;
-    describe(worldMessage, '');
+    announce('');
     if (requestId === 'barn') {
       day.refresh();
       showBarn(1300, previous);
@@ -969,7 +980,7 @@ export function attachCauldron(scene) {
   broom.addEventListener('click', () => {
     if (!round.broom) return;
     scene.setFlying(!scene.flying);
-    describe(worldMessage, scene.flying ? 'You are flying.' : 'Back on the ground.', '🧹');
+    announce(scene.flying ? 'You are flying.' : 'Back on the ground.', '🧹');
     playSound(550);
   });
   for (const button of muteButtons) {
@@ -1009,7 +1020,7 @@ export function attachCauldron(scene) {
     // Another farm (or a fresh visit) starts its own guide: no request opened yet.
     seen.clear();
     day?.refresh();
-    describe(worldMessage, '');
+    announce('');
     render();
   }, reset => {
     if (reset === false) scene.stopWalking();

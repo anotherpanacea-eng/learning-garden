@@ -315,6 +315,35 @@ button[aria-pressed='true'] { background: #c1d9e6; }
 #paint-panel h2, #school-choice h2 { margin-top: 12px; }
 #finish-repair { margin-top: 8px; }
 
+/* The fifth business leaves a place for the last step in a short window. */
+@media (min-width: 400px) and (max-height: 540px) {
+  #barn-request:has(#paint-panel:not([hidden]) #choose-business:not([hidden])) {
+    width: min(43rem, calc(100% - 20px));
+    max-height: calc(100svh - 20px);
+    padding: 10px 14px 14px;
+  }
+  #barn-request:has(#paint-panel:not([hidden])) .dialog-heading { margin-bottom: 5px; }
+  #barn-request:has(#paint-panel:not([hidden])) h1 { font-size: clamp(1.06rem, 3vw, 1.5rem); }
+  #paint-panel:has(#choose-business:not([hidden])) {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 7px;
+  }
+  #paint-panel :is(#choose-business, #paint-businesses) { display: contents; }
+  #paint-panel h2, #paint-colours { grid-column: 1 / -1; margin: 0; }
+  #paint-panel :is(#finish-repair, #paint-businesses button) {
+    margin: 0;
+    font-size: clamp(.875rem, 2.7vw, 1rem);
+    padding-inline: 3px;
+  }
+  #paint-panel:not(:has(#choose-business:not([hidden]))) #finish-repair { margin-top: 10px; }
+  #barn-request:has(#paint-panel:not([hidden])) #neighbour { margin: 5px 12px 0 0; }
+  @media (max-width: 539px) {
+    #barn-request:has(#paint-panel:not([hidden]) #choose-business:not([hidden])) #neighbour { display: none; }
+    #paint-businesses .stamp { height: 19px; }
+  }
+}
+
 
 #valley { width: min(52rem, calc(100% - 24px)); padding: 16px; background: #fff3d5; }
 #valley .dialog-heading { gap: 6px; margin-bottom: 9px; }

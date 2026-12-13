@@ -82,6 +82,18 @@ def use(page, x, y, label):
         tap(page, label)
 
 
+def open_shop_door(page, x, y):
+    # Start on the street, outside keeper reach; the boards must route to them.
+    move_close(page, x, y + 96)
+    assert math.dist(walking['position'](page), (x, y)) > 39
+    walking['tap_visible'](page, x + 41, y - 64)
+    walking['wait_for_position'](page, x, y)
+    expect(page.locator('#barn-request')).to_be_hidden()
+    expect(page.locator('#walk-message')).not_to_have_text('Can’t walk there.')
+    walking['tap_visible'](page, x + 41, y - 64)
+    expect(page.locator('#barn-request')).to_be_visible()
+
+
 def mix(page, items, marks):
     use(page, 360, 408, 'Open the cauldron')
     for item in items:
@@ -176,15 +188,32 @@ def journey(browser, origin):
     expect(page.locator('#potion-target')).to_have_text('Your potion is for the first shop.')
     expect(page.get_by_role('button', name='Offer potion')).to_have_count(0)
     tap(page, 'Close request')
-    use(page, 1656, 552, 'Visit the first shop')
+    open_shop_door(page, 1656, 552)
+    page.set_viewport_size({'width': 844, 'height': 390})
     tap(page, 'Offer potion')
+    # Read the initial viewport before a tap/focus can scroll a clipped choice into view.
+    clipped = page.locator('#barn-request').evaluate('''dialog => {
+      const controls = [...dialog.querySelectorAll('#paint-panel h2, #paint-colours button, '
+        + '#paint-businesses button, #finish-repair, #close-request')];
+      const bounds = dialog.getBoundingClientRect();
+      return controls.filter(el => {
+        const r = el.getBoundingClientRect(), hit = document.elementFromPoint(r.x + r.width/2, r.y + r.height/2);
+        return r.left < bounds.left || r.top < bounds.top || r.right > bounds.right || r.bottom > bounds.bottom
+          || !hit || !el.contains(hit)
+          || (el.tagName === 'BUTTON' && (r.width < 44 || r.height < 44));
+      }).map(el => el.getAttribute('aria-label') || el.textContent.trim());
+    }''')
+    assert clipped == [], ('repair choices clipped before scrolling at 844×390', clipped)
+    expect(page.locator('#paint-colours button')).to_have_count(6)
+    expect(page.locator('#paint-businesses button')).to_have_count(5)
     tap(page, 'Colour 2')
     expect(page.get_by_role('button', name='Finish repair')).to_be_disabled()
+    page.set_viewport_size({'width': 1024, 'height': 768})
     farm['reload_farm'](page, 'Sunflower')
     expect(page.locator('#potion-bag')).to_be_visible()
     use(page, 1656, 552, 'Visit the first shop')
     finish_building(page, 2, 'Bookshop')
-    use(page, 1656, 552, 'Visit the first shop')
+    open_shop_door(page, 1656, 552)
     tap(page, 'Paint it')
     tap(page, 'Colour 5')
     tap(page, 'Finish repair')
@@ -198,8 +227,11 @@ def journey(browser, origin):
 
     mix(page, ['Add a shell'] * 2 + ['Add a moonpetal'] * 2 + ['Add a mushroom'], ['Fill to mark 3 of 4'])
     tap(page, 'Close cauldron')
-    use(page, 1848, 840, 'Visit the second shop')
+    open_shop_door(page, 1848, 840)
     finish_building(page, 6, 'Flower shop')
+    open_shop_door(page, 1848, 840)
+    expect(page.get_by_role('button', name='Paint it', exact=True)).to_be_visible()
+    tap(page, 'Close request')
 
     mix(page, ['Add a shell'] * 3 + ['Add an acorn'] * 2, ['Fill to mark 2 of 6'])
     tap(page, 'Close cauldron')
