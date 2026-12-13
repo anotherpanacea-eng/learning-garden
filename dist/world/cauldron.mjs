@@ -360,7 +360,7 @@ export function attachCauldron(scene) {
   const mixControls = byId('mix-controls');
   const marks = byId('jug-marks');
   const stirButton = byId('stir');
-  for (const id of ['map-sound', 'mill-sound', 'counter-sound', 'reed-sound', 'quay-sound', 'book-sound', 'keeper-sound', 'clockwork-sound', 'shadow-sound', 'nest-sound', 'breakfast-sound', 'heron-sound']) byId(id).append(byId('mute-world').querySelector('svg').cloneNode(true));
+  for (const id of ['map-sound', 'mill-sound', 'counter-sound', 'reed-sound', 'quay-sound', 'book-sound', 'keeper-sound', 'clockwork-sound', 'shadow-sound', 'nest-sound', 'breakfast-sound', 'heron-sound', 'cat-sound']) byId(id).append(byId('mute-world').querySelector('svg').cloneNode(true));
   const muteButtons = document.querySelectorAll('[data-mute-world]');
   const hear = byId('hear-request');
   const hearHelp = byId('hear-help');
@@ -381,7 +381,7 @@ export function attachCauldron(scene) {
     voices.clear();
   }
 
-  let plucked, throat, hum, peep;
+  let plucked, throat, hum, peep, purr;
   function playSound(frequency, end = frequency, duration = .13, instrument) {
     if (muted || !window.AudioContext) return;
     try {
@@ -405,6 +405,16 @@ export function attachCauldron(scene) {
         volume.gain.setValueAtTime(.0001, now);
         volume.gain.linearRampToValueAtTime(.058, now + .031);
         volume.gain.linearRampToValueAtTime(.04, now + .143);
+      } else if (instrument === 'purr') {
+        // Two warm breaths with the rumble high enough to hear on a phone.
+        purr ??= sound.createPeriodicWave(new Float32Array(13),
+          new Float32Array([0, .1, .2, .36, .67, .65, .42, .28, .21, .16, .13, .07, .05]));
+        tone.setPeriodicWave(purr);
+        volume.gain.setValueAtTime(.0001, now);
+        volume.gain.linearRampToValueAtTime(.1, now + .15);
+        volume.gain.linearRampToValueAtTime(.022, now + .53);
+        volume.gain.linearRampToValueAtTime(.084, now + .73);
+        volume.gain.linearRampToValueAtTime(.045, now + 1.06);
       } else if (instrument === 'croak') {
         // Two pulses of one falling note, starting at the clip's pitch.
         throat ??= sound.createPeriodicWave(new Float32Array(6), new Float32Array([0, 1, .38, .6, .19, .1]));

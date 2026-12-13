@@ -21,6 +21,7 @@
   <link rel="stylesheet" href="./clockwork.css">
   <link rel="stylesheet" href="./shadow.css">
   <link rel="stylesheet" href="./herons.css">
+  <link rel="stylesheet" href="./letter-cat.css">
   <link rel="stylesheet" href="./nest.css">
   <link rel="stylesheet" href="./breakfast.css">
 </head>
@@ -360,9 +361,34 @@
     </div>
   </dialog>
 
+  <dialog id="letter-cat" aria-labelledby="cat-title">
+    <div class="dialog-heading">
+      <h1 id="cat-title" tabindex="-1">One for the cat</h1>
+      <button type="button" id="cat-sound" data-mute-world aria-label="Mute world sounds" aria-pressed="false"></button>
+      <button type="button" id="cat-close" aria-label="Leave the cat">×</button>
+    </div>
+    <div id="cat-counter">
+      <canvas width="1536" height="1024" aria-hidden="true"></canvas>
+      <button type="button" id="cat-pet" aria-label="Pet the cat"></button>
+      <button type="button" id="cat-toy" aria-label="Open the little envelope"></button>
+    </div>
+    <div id="cat-play">
+      <p id="cat-reply" role="status"></p>
+      <div id="cat-controls">
+        <button type="button" id="cat-open">Open letter</button>
+        <button type="button" id="cat-stroke">Stroke</button>
+        <button type="button" id="cat-on" hidden>On the book</button>
+        <button type="button" id="cat-behind" hidden>Behind it</button>
+        <button type="button" id="cat-high" hidden>Up high</button>
+        <button type="button" id="cat-nap">Nap</button>
+      </div>
+    </div>
+  </dialog>
+
   <dialog id="bookstall" aria-labelledby="book-title">
     <div class="dialog-heading">
       <h1 id="book-title">Lucie’s bookstall</h1>
+      <button type="button" id="book-cat" aria-label="Play with the cat" hidden></button>
       <button id="book-hear" hidden>Hear</button>
       <button id="book-sound" data-mute-world aria-label="Mute world sounds" aria-pressed="false"></button>
       <button id="book-close" aria-label="Back to Paris archive">×</button>
@@ -412,7 +438,7 @@
         <div id="book-label" hidden></div>
       </div>
       <div id="book-post">
-        <div id="book-stall" aria-hidden="true"></div>
+        <button type="button" id="book-stall" aria-label="Visit the cat"></button>
         <div id="book-intro">
           <h2>A letter for Lucie</h2>
           <p>Can you find a boat, a face at a window and a wooden railing?</p>

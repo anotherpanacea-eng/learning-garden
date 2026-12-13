@@ -1,6 +1,6 @@
 /* Generated for dist/world by scripts/build-world-offline.mjs. */
 const generation = {
-  "fingerprint": "6202bebe0813179f1f916ae2f249e46b45343dbc38599341912231d26adf5cd7",
+  "fingerprint": "e8fc018fe7a177d50b4fdd2ab03fae82b710552a8c8c08766e0b26ee32de796c",
   "assets": [
     [
       "archive-core.mjs",
@@ -25,6 +25,10 @@ const generation = {
     [
       "art/island-nest.webp",
       "d361b4cba04488d57528bc758e2d40588fe16f19d3a397a687ec0279c679f1fd"
+    ],
+    [
+      "art/lucies-counter.webp",
+      "f001844304ca22d6f9353af82b25e28f221d31e92242eb2b3d993b5e9d812f90"
     ],
     [
       "art/shadow-players.png",
@@ -68,15 +72,15 @@ const generation = {
     ],
     [
       "bookstall-scene.mjs",
-      "d795906c7f0e61861906e6969ff8614f7b1b37f9d0872f17e34f0df0bc2df494"
+      "f30cec35c8fcde57264593faef337abf90635e680357e66acf68ca0ec1e29c30"
     ],
     [
       "bookstall.css",
-      "7af8cf49494c7f3c83fe4a6b70cb823501b5abbfa54f9efc2bed8583c55f4bde"
+      "19087ec3a532257ab217a7534e25295b741a5327081d1552facf20e5a97cb91f"
     ],
     [
       "bookstall.mjs",
-      "69993fc9a7c4c79b7234c47d3e449a391899aafedd89bf8d53bc365fee110fb3"
+      "33ca62d23bb068482216289054f427c13f772b2bb6e9f2a7f0874148044a6389"
     ],
     [
       "breakfast-stage.mjs",
@@ -91,12 +95,16 @@ const generation = {
       "11024325ba506f2c84fbdcaf735db670a447181246c0dfa68a8031f8edad731b"
     ],
     [
+      "cat-counter.mjs",
+      "7fc5dfb8be8976fa1fcf855786abfae6f94357364a05c4b4c0d0ce41db40f83c"
+    ],
+    [
       "cauldron-core.mjs",
       "49b85aeef8384b3bcc10ce914cc22fdaedd70c04585c639f7ed5225c7900265d"
     ],
     [
       "cauldron.mjs",
-      "50611bbbf82f0b1c0cb62f2c98f0554f8ea3ce9fe9ee6cc628b2cd0d65ad9d9e"
+      "b42850de22afb900d3a7e4549802f21401d41b4d289b0762c27dce869ae0583d"
     ],
     [
       "clockwork-core.mjs",
@@ -240,11 +248,11 @@ const generation = {
     ],
     [
       "index.html",
-      "aa9ff8d9540b8fb1a83d30a6a71a3ec9294f9bb9df50be5d247b09bb25d1ba45"
+      "dff942ecb76ee198945c56426f2006894ed3a394331d6c63814881794fe46899"
     ],
     [
       "invitation.css",
-      "e1c85afb58448d5ebc60fe02770f63d5f1a7a0350780a066c597088b8a793636"
+      "69e82d22dae17e7cbbffb52e0a2c5fcbe5e8d2953a33e3c3ff11735ff155c40d"
     ],
     [
       "keepers-map.mjs",
@@ -257,6 +265,14 @@ const generation = {
     [
       "lantern-river.mjs",
       "3fc93a5ebd0b3cf1fcd1f35a9eb3bf8297d924b5f5a4fe46c82448947764d9e6"
+    ],
+    [
+      "letter-cat.css",
+      "db791be154afbfc445abbae6afdab93406374ff6470d59d22cf8bc9a53a62c23"
+    ],
+    [
+      "letter-cat.mjs",
+      "9043831bba60cca8c008b034154527761fc4b6e68b640834f58bf665602f2827"
     ],
     [
       "library-door.mjs",
@@ -333,6 +349,10 @@ const generation = {
     [
       "paint.mjs",
       "744ab72b44d9fd23f90894d2745f6ab440c662f002ff352644013843f2851a09"
+    ],
+    [
+      "paper-fish.mjs",
+      "bd4ee0eefa85298f585736ff64e72e271b78534174e9ac5ad926031778e73a53"
     ],
     [
       "paper-quay.mjs",
@@ -456,7 +476,7 @@ const generation = {
     ],
     [
       "valley.mjs",
-      "10468695325d1159bbe68b00a3e1a10bbceee14801e67e578e81c3c9cb40fd51"
+      "4e786b13481bc213361125a9c9abbce50f91b743d0f04c59f97eace0c40310ce"
     ],
     [
       "vendor/phaser.esm.min.js",

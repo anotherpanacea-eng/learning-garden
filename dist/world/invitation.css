@@ -161,3 +161,17 @@
   #skiff-welcome button { font-size: .93rem; }
   #barn-request:has(#skiff-welcome:not([hidden])) #potion-target { font-size: .88rem; }
 }
+
+/* The arrival picture is a close view of the cat's end of Lucie's stall. */
+#valley[data-view=caption] #craft:has(#arrival-cat) {
+  display: block; width: clamp(90px, 28%, 116px);
+}
+#valley #errand #craft #arrival-cat {
+  display: block; overflow: hidden; width: 100%; padding: 0;
+  font-size: .88rem; font-weight: 650; line-height: 1.45;
+}
+#arrival-cat svg { background: #fff2c6; }
+@media (max-height: 480px) {
+  #valley[data-view=caption] #craft:has(#arrival-cat) { width: 78px; }
+  #arrival-cat span { display: none; }
+}

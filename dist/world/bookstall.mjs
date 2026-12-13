@@ -1,6 +1,7 @@
 import {stamp} from './archive-core.mjs';
-import {mountStall, markArt, envelopeArt} from './bookstall-scene.mjs';
+import {mountStall, markArt, envelopeArt, catArt} from './bookstall-scene.mjs';
 import {attachGlass} from './glass.mjs';
+import {attachLetterCat} from './paper-fish.mjs';
 
 const el = name => document.getElementById('book-' + name);
 const pressed = (name, value) => el(name).setAttribute('aria-pressed', String(value));
@@ -8,6 +9,12 @@ const pressed = (name, value) => el(name).setAttribute('aria-pressed', String(va
 export function attachBookstall(round, farms, refresh, audio) {
   const dialog = document.getElementById('bookstall');
   const react = mountStall(el('stall'));
+  const cat = attachLetterCat(round, audio);
+  const stamped = new Set();
+  const note = document.createElement('span');
+  note.textContent = 'One for the cat!';
+  note.hidden = true;
+  el('cat').append(catArt(), note);
   const stamps = [...el('stamps').children];
   const hint = 'Tap the photo, drag the glass or use the arrow keys.';
   let visit = 0, pack, glass, selected, visible, dates, overlay, questions;
@@ -16,6 +23,18 @@ export function attachBookstall(round, farms, refresh, audio) {
   const letters = () => overlay === 'help' ? pack.practice : pack.slips;
   const hearing = () => { el('hear').hidden = !pack || !glass || !audio.localVoice(); };
   const button = (id, action) => el(id).addEventListener('click', action);
+
+  function visitCat(event) {
+    glass?.cancel();
+    event.currentTarget.focus({preventScroll: true});
+    cat.open(dialog.open ? stamped.size : 0);
+  }
+  button('cat', visitCat);
+  button('stall', visitCat);
+  // Turning the phone can hide the large stall while the cat is visiting.
+  document.getElementById('letter-cat').addEventListener('close', () => {
+    if (dialog.open && !dialog.contains(document.activeElement)) el('cat').focus({preventScroll: true});
+  });
 
   function tools() {
     el('lens').textContent = visible ? 'Put glass away' : 'Show glass';
@@ -92,7 +111,15 @@ export function attachBookstall(round, farms, refresh, audio) {
     control.addEventListener('click', () => {
       const state = current();
       state.choice = control.dataset.stamp;
-      state.reply = stamp(letters()[state.index], state.choice);
+      const letter = letters()[state.index];
+      state.reply = stamp(letter, state.choice);
+      if (!overlay && state.reply) {
+        stamped.add(letter.id);
+        if (note.hidden && stamped.size === pack.slips.length) {
+          note.hidden = false;
+          el('cat').setAttribute('aria-label', note.textContent);
+        }
+      }
       response();
       el('response').scrollIntoView({block: 'nearest'});
       react(state.reply.fits ? 'fit' : 'try');
@@ -130,7 +157,7 @@ export function attachBookstall(round, farms, refresh, audio) {
     const sorting = help || questions;
     el('title').textContent = help ? 'Practice' : source ? 'Our sources' : 'Lucie’s bookstall';
     el('back').hidden = !overlay;
-    for (const id of ['print', 'dates', 'sources', 'actions']) el(id).hidden = !!overlay;
+    for (const id of ['cat', 'stall', 'print', 'dates', 'sources', 'actions']) el(id).hidden = !!overlay;
     pressed('print', !dates);
     pressed('dates', dates);
     el('view').hidden = !!overlay || dates;
@@ -187,9 +214,13 @@ export function attachBookstall(round, farms, refresh, audio) {
     glass = null;
     el('plate').replaceChildren();
     react('rest');
+    stamped.clear();
+    note.hidden = el('cat').hidden = true;
+    el('cat').setAttribute('aria-label', 'Play with the cat');
     el('hear').hidden = el('desk').hidden = true;
   }
   function close() {
+    cat.close();
     if (!dialog.open) return;
     cleanUp();
     dialog.close();
@@ -204,7 +235,21 @@ export function attachBookstall(round, farms, refresh, audio) {
   dialog.addEventListener('keydown', event => {
     if (event.repeat && ['Enter', 'Escape'].includes(event.key)) event.preventDefault();
   });
-  dialog.addEventListener('click', () => audio.stopHearing(), true);
+  // A second finger on the desk mustn't turn a letter beneath the cat.
+  let pressedButton;
+  dialog.addEventListener('pointerdown', event => {
+    pressedButton = event.isPrimary ? event.target.closest('button') : null;
+    if (!event.isPrimary) glass?.cancel();
+  });
+  dialog.addEventListener('pointercancel', () => { pressedButton = null; });
+  dialog.addEventListener('click', event => {
+    audio.stopHearing();
+    if (event.detail && pressedButton !== event.target.closest('button')) {
+      event.preventDefault();
+      event.stopPropagation();
+    }
+    pressedButton = null;
+  }, true);
 
   async function open() {
     if (dialog.open) return;
@@ -260,5 +305,5 @@ export function attachBookstall(round, farms, refresh, audio) {
       el('wait').textContent = 'The print didn’t arrive. Close the book and try again.';
     }
   }
-  return {open, close};
+  return {open, close, visitCat};
 }

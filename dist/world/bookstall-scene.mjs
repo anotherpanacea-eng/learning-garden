@@ -12,8 +12,24 @@ function drawing(viewBox, body) {
 }
 const envelope = `<path d="M-24-14h48v31h-48z" fill="#fff5d9" stroke="${ink}" stroke-width="2" stroke-linejoin="round"/><path d="m-24-14 24 18 24-18M-24 17l17-15m31 15L7 2" fill="none" stroke="#b6ac8c" stroke-width="1.5"/><circle cy="4" r="7" fill="#38836d" stroke="${ink}" stroke-width="1.5"/><path d="m-3 4 2 2 4-5" fill="none" stroke="#fff5d9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>`;
 
-export function mountStall(element) {
-  const svg = drawing('0 0 420 190', `
+// A small portrait for the desk. The sealed letter slides under the paw.
+export function catArt() {
+  return drawing('0 0 56 48', `
+  <g stroke="${ink}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+    <path fill="#e99843" d="M7 22 6 4q1-3 4-1l12 8q6-2 12 0l12-8q3-2 4 1l-1 18c10 23-50 23-42 0Z"/>
+    <path fill="#ffb3a1" stroke="none" d="m10 8 8 6-7 5Zm36 0-8 6 7 5Z"/>
+    <path d="m22 12 2 5m4-6v6m6-5-2 5M8 24l5 1m35-1-5 1" stroke="#a75024" fill="none"/>
+    <path fill="#fff0cb" stroke="none" d="M15 29q3-8 13-3 10-5 13 3-1 9-13 9t-13-9"/>
+    <ellipse cx="19" cy="23" rx="2" ry="3"/><ellipse cx="37" cy="23" rx="2" ry="3"/>
+    <path d="M25 26h6l-3 3Z" fill="#9f4d3a" stroke-width="1"/>
+    <path d="M28 29q-2 4-5 2m5-2q2 4 5 2M3 29l11 1M6 35l8-2m39-4-11 1m8 5-8-2" fill="none" stroke-width="1.6"/>
+    <g data-letter transform="translate(28 37) scale(.56)">${envelope}</g>
+    <path fill="#ffebc6" d="M5 39c0-9 13-10 13 0q-7 6-13 0Zm33 0c0-9 13-10 13 0q-7 6-13 0Z"/>
+  </g>`);
+}
+
+export function mountStall(element, portrait = false) {
+  const svg = drawing(portrait ? '242 62 164 122' : '0 0 420 190', `
   <g stroke-linecap="round" stroke-linejoin="round">
     <path d="M18 163c78-9 244-10 384 2" fill="none" stroke="#dad6bf" stroke-width="9"/>
     <g fill="#e9e5d3" stroke="#c3c5b2" stroke-width="1.5">
@@ -39,7 +55,7 @@ export function mountStall(element) {
     <path d="M66 117h26m-24 6h19" stroke="#907e55" stroke-width="2"/>
     <path d="M285 113h19v8h-19z" fill="#c59b48" stroke="${ink}" stroke-width="2"/>
     <path d="m286 113 3-5h11l3 5" fill="none" stroke="#c59b48" stroke-width="3"/>
-    <g transform="translate(137 153)">
+    <g transform="${portrait ? 'translate(314 164) scale(1.28)' : 'translate(137 153)'}">
       <g data-part="closed" transform="rotate(-6)">
         <path d="m-45-14 94-4 4 22-94 4Z" fill="#306b87" stroke="${ink}" stroke-width="2.5"/>
         <path d="m-38-9 79-3 2 11-79 4Z" fill="#f8e9c6" stroke="#b5ab8c" stroke-width="1.2"/>
@@ -53,14 +69,14 @@ export function mountStall(element) {
         <path d="M6-24 9 9l7-6 7 4-6-34" fill="#b75e53" stroke="#914e45" stroke-width="1"/>
       </g>
     </g>
-    <g transform="translate(245 141) rotate(24)">
+    <g transform="translate(245 141) rotate(24)" opacity="${portrait ? 0 : 1}">
       <path d="M0 7v29" stroke="${ink}" stroke-width="11"/>
       <path d="M0 7v27" stroke="#b68a39" stroke-width="7"/>
       <circle cy="-9" r="20" fill="#c8e6dc" fill-opacity=".72" stroke="${ink}" stroke-width="3"/>
       <circle cy="-9" r="16.5" fill="none" stroke="#c79b49" stroke-width="4"/>
       <path d="M-11-14q2-7 8-7" fill="none" stroke="#fff9df" stroke-width="3"/>
     </g>
-    <g transform="translate(326 135)">
+    <g transform="translate(328 134) scale(1.24)">
       <g data-part="tail"><path d="M10 12c45 14 43-28 25-26-12 1-5 15 1 9" fill="none" stroke="${ink}" stroke-width="15"/><path d="M10 12c45 14 43-28 25-26-12 1-5 15 1 9" fill="none" stroke="#d98545" stroke-width="10"/></g>
       <path d="M-39 6c-3-27 11-41 33-38 20 2 37 20 31 39-7 19-51 21-64-1Z" fill="#e7a252" stroke="${ink}" stroke-width="2.5"/>
       <path d="M-26 2c8-12 23-16 36-9 11 5 8 15-3 19" fill="none" stroke="#c47538" stroke-width="5"/>

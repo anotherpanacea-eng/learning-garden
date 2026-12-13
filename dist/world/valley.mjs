@@ -394,7 +394,17 @@ export function attachValley(scene, round, farms, library, audio) {
   };
   function invite(stop) {
     if (stop.id === 'paris') {
-      mountStall(craft);
+      const cat = document.createElement('button');
+      cat.type = 'button';
+      cat.id = 'arrival-cat';
+      cat.setAttribute('aria-label', 'Visit the cat');
+      mountStall(cat, true);
+      const label = document.createElement('span');
+      label.textContent = 'Visit the cat';
+      cat.append(label);
+      cat.addEventListener('click', book.visitCat);
+      craft.removeAttribute('aria-hidden');
+      craft.replaceChildren(cat);
       return;
     }
     const guest = byId(invitations[stop.id][1]).firstElementChild.cloneNode(true);
