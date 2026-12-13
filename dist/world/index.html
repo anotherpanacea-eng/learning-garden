@@ -189,10 +189,31 @@
         <button type="button" id="river-again" hidden>Sail again</button>
       </div>
     </section>
-    <button id="paper-boat" type="button" hidden>
-      <canvas width="1600" height="760" aria-hidden="true"></canvas>
-      <span>Sail the paper boat</span>
-    </button>
+    <section id="regatta" aria-label="Rabbit’s paper boat" hidden>
+      <button id="paper-boat" type="button" aria-label="Sail the paper boat" aria-describedby="wind-tip">
+        <canvas width="1600" height="760" aria-hidden="true"></canvas>
+        <span id="wind-preview" aria-hidden="true" hidden></span>
+        <span id="sail-label" aria-hidden="true">Sail the paper boat</span>
+      </button>
+      <div role="group" id="wind-choices" aria-label="Push with the wind">
+        <button type="button" id="wind-puff" aria-pressed="false">
+          <svg viewBox="0 0 44 38" aria-hidden="true">
+            <path d="M5 19H29C44 19 39 1 29 8Q26 10 26 12"/>
+          </svg>Puff
+        </button>
+        <button type="button" id="wind-breeze" aria-pressed="false">
+          <svg viewBox="0 0 44 38" aria-hidden="true">
+            <path d="M4 15H23C36 15 33 0 24 4L21 7M8 24H31C44 24 40 38 30 34L27 31"/>
+          </svg>Breeze
+        </button>
+        <button type="button" id="wind-gust" aria-pressed="false">
+          <svg viewBox="0 0 44 38" aria-hidden="true">
+            <path d="M4 14H21C34 14 32 0 22 4L20 6M2 20H33Q44 20 40 11Q38 8 35 10M9 26H23C36 26 36 38 26 35L24 33"/>
+          </svg>Gust!
+        </button>
+      </div>
+      <p id="wind-tip">Slide or pick a wind.</p>
+    </section>
     <div id="valley-stops" aria-label="Travel around the valley">
       <svg viewBox="0 0 800 360" preserveAspectRatio="none" aria-hidden="true">
         <defs>

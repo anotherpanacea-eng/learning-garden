@@ -1,6 +1,6 @@
 /* Generated for dist/world by scripts/build-world-offline.mjs. */
 const generation = {
-  "fingerprint": "c293eddc70166442ab855e99a23321eb6c6d586217b2131d96e9f4684f8bf94d",
+  "fingerprint": "217e312e8e287e3fb9b423e5d3485825ae6b6487892d38f29fb711a327c057bb",
   "assets": [
     [
       "archive-core.mjs",
@@ -196,7 +196,7 @@ const generation = {
     ],
     [
       "index.html",
-      "2764144eb78fabc3287edbc80daa2d99c7d356cae468e616805e2aea0dd8715a"
+      "cdbbe0da51d986d70d2816a164973ffd0169781366a3020ac76f455c0ba91c24"
     ],
     [
       "invitation.css",
@@ -252,11 +252,11 @@ const generation = {
     ],
     [
       "morning.css",
-      "45e89e9fdf386273af5bcef149498e61cbaf3982536eee76809475b1bb150e18"
+      "6a4085ea23f934068bdea12f9f7cfd5a3a80904891b343ce2f6a28b8c48e227f"
     ],
     [
       "morning.mjs",
-      "0bf32d7974983c8a5c9fab8472f81e378a89d1bdea05f834f34eb02c6d7542b7"
+      "42bd3c4ec2256c33f95de71a3b82737a6e22d765d6af6def40b5548c7840880b"
     ],
     [
       "moth.css",
@@ -327,6 +327,18 @@ const generation = {
       "dcddbdb7f2566d23ff64423feba22b4415dea05607f02551b8f6b42de59467f0"
     ],
     [
+      "regatta-core.mjs",
+      "ace8ec50d997382bf337e0c7ece7a7bae7cf9e59fc76f8b99e517017f12a0f55"
+    ],
+    [
+      "regatta-picture.mjs",
+      "6c041922b0e76457235036697bb02b8f959adebfd369a0e5a1d97f8afe642ec7"
+    ],
+    [
+      "regatta.mjs",
+      "65d23f8309bda1024c6f2ec36035e56ddc0d3729e3ac55eaa646d7f0caca36b7"
+    ],
+    [
       "ribbon-core.mjs",
       "161c5736828dd98272136b02b2261b2342d18e24a67b60eb6c767d05cc75c661"
     ],
@@ -388,7 +400,7 @@ const generation = {
     ],
     [
       "valley.mjs",
-      "6611eff312ef5ab2c48c378f35651bfeb29cc3220fe8c228ed0e8ef6e0217a9e"
+      "0d9a811c95cf54c2022a295881225105774915d0d071a72fe2577eb7a6174620"
     ],
     [
       "vendor/phaser.esm.min.js",

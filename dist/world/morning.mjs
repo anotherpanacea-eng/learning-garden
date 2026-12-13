@@ -1,5 +1,7 @@
 // Original thank-you miniature: an origami boat, the traveller's cinnamon
 // paw-print and a duckling with priorities of its own. No clock or input here.
+import {drawWind, drawGift} from './regatta-picture.mjs';
+import {raceAt, raceTime} from './regatta-core.mjs';
 const TAU = Math.PI * 2;
 const ink = '#4d655d';
 const clamp = n => Math.max(0, Math.min(1, n));
@@ -11,8 +13,14 @@ export function paintMorning(c,view,t) {
   const p=trip===1?ease(clamp(t*1.25)):trip===2?ease(t):0;
   const moving=trip?Math.sin(Math.PI*t):0;
   const breath=trip?Math.sin(t*TAU*2.1)*(1-t):0;
-  const boatX=trip===1?225+350*p:trip===2?575-350*p:225;
-  const duckX=trip===1?431+283*ease(clamp((t-.42)/.58)):trip===2?714-302*ease(clamp(t*1.7)):431;
+  const direction = trip === 2 ? -1 : 1;
+  const {strength} = view;
+  const race = strength && raceAt(direction, strength, t * raceTime(strength));
+  // The bow projects 123 units from the fold. The beak projects 66 from
+  // the duck's centre. Race the tips from the same mark in separate lanes.
+  const scale = race ? .84 : 1;
+  const boatX = race ? race.bow - direction * 123 * scale : trip===1?225+350*p:trip===2?575-350*p:225;
+  const duckX = race ? race.beak - direction * 66 : trip===1?431+283*ease(clamp((t-.42)/.58)):trip===2?714-302*ease(clamp(t*1.7)):431;
   const lantern=view.lantern||'#e7bc68',pennant=view.pennant||'#88aaa4';
   c.save();c.clearRect(0,0,800,380);c.lineJoin=c.lineCap='round';
   function path(d,fill,stroke=ink,width=1.6) {
@@ -128,18 +136,37 @@ export function paintMorning(c,view,t) {
     const drift=moving*Math.sin(t*TAU+i)*2.6;
     ripple(x+drift,y,8+(i*7%27),i%3===0?'#eaf2cf5a':'#3f8f9445',.8+(i%2)*.4);
   }
+  if (race) {
+    drawWind(c, direction, strength, t);
+    // Both lanes finish at the same pair of little mooring floats.
+    const x = race.finish;
+    c.save(); c.setLineDash([9, 7]);
+    path(`M${x} 136V339`, null, '#306770', 6);
+    path(`M${x} 136V339`, null, '#fff4b8', 3.5);
+    c.restore();
+    for (const y of [136, 339]) {
+      oval(x,y+4,17,5,'#3468686e');
+      oval(x,y-4,12,12,'#eb7053','#835142',2);
+      oval(x-3,y-8,5,4,'#fff4be');
+      ripple(x, y+6, 29);
+    }
+  }
+
   // Soft, immersed reflections under the moving souvenirs.
+  c.save();
+  c.translate(boatX, race ? 186 : 253);
+  c.scale(direction * scale, scale);
+  c.translate(-boatX, -253);
   oval(boatX+2,270,111,15,'#3c797d29');
   for(let i=0;i<4;i++) {
     c.save();c.globalAlpha=.13;
     oval(boatX-27,283+i*8,38-i*6,2.6-i*.3,lantern);
     c.globalAlpha=.11;oval(boatX+41,285+i*8,23-i*3,1.8,pennant);c.restore();
   }
-  const travelDir=trip===2?-1:1;
-  if(trip) for(let i=0;i<4;i++) {
-    const length=34+i*15,back=boatX-travelDir*(64+i*13);
+  if(trip) for(let i=0;i<(race ? 1 + 2 * strength : 4);i++) {
+    const length=34+i*15,back=boatX-(64+i*13);
     c.save();c.globalAlpha=.2+.35*moving;
-    path(`M${back} ${267+i*4}q${-travelDir*length*.4} ${-4-i*.3} ${-travelDir*length} ${-2-i*.5}`,null,'#e7f1d0',1.3);
+    path(`M${back} ${267+i*4}q${-length*.4} ${-4-i*.3} ${-length} ${-2-i*.5}`,null,'#e7f1d0',1.3);
     c.restore();
   }
   // Thick cream paper, sharply folded planes and a warm ink paw-print. The
@@ -163,7 +190,7 @@ export function paintMorning(c,view,t) {
     path('M18-29 18-133',null,'#74664a',4);
     path('M17-30 17-132',null,'#cfb578',1.2);
     oval(18,-135,4.1,4.1,'#ebc672','#a28d57',1);
-    const flagTurn=breath*3.2;
+    const flagTurn=breath*3.2*(strength || 1);
     path(`M20-131Q47 ${-134+flagTurn} 77-118L62-107 80-94Q49 ${-103-flagTurn} 20-104Z`,pennant,'#776a4c',1.3);
     path(`M21-105Q48 ${-103-flagTurn} 78-95`,null,'#f4d17a',3.4);
     path(`M24-127Q49 ${-127+flagTurn} 69-119`,null,'#fff2bf55',1.2);
@@ -185,6 +212,7 @@ export function paintMorning(c,view,t) {
   ripple(boatX,276,92,'#e6efc4b0',1.7);
   ripple(boatX+8,287,58,'#b7d8bd7a',1);
 
+  c.restore();
   function duck(x,y,dabble) {
     oval(x+2,y+16,45,8,'#397b7c35');
     if(dabble) {
@@ -212,12 +240,14 @@ export function paintMorning(c,view,t) {
       path('M-18 0q10 7 20 1',null,'#d2b16a',1);
       path('M2-13Q-2-34 12-42Q30-52 43-37Q55-20 39-6Q25 5 10-6Z',wash(8,-43,36,1,'#fff2b3','#e6c97a'),'#9d8c54',1.6);
       path('M9-39 10-48 17-44 23-50 26-41',null,'#d6b86b',2);
-      oval(31,-28,6.8,8.1,'#fff5cb');oval(33,-27,3.7,5.8,'#495b47');oval(34,-29,1.3,1.8,'#fffbe4');
+      const glance = strength === 1 ? ease(race.reveal) * 5 : 0;
+      oval(31,-28,6.8,8.1,'#fff5cb');oval(33-glance,-27,3.7,5.8,'#495b47');oval(34-glance,-29,1.3,1.8,'#fffbe4');
       path('M24-39q6-5 13-1',null,'#9b854a',1.5);
       oval(39,-16,6.7,4.2,'#e8aa81');
       path('M43-24Q62-28 66-20Q61-10 43-15Z','#dca64e','#9c7d42',1.2);
       path('M47-19q7 2 13-1',null,'#fff1b5',1);
-      if(trip===1) {
+      if(race) drawGift(c, strength, race.reveal);
+      if(race ? strength === 1 : trip===1) {
         path('M-21 7Q-44-18-43-28Q-24-26-10 1Z','#f2d78e','#aa9459',1.3);
         path('M-39-23-25-7',null,'#fff0b5',1.4);
       }
@@ -226,20 +256,20 @@ export function paintMorning(c,view,t) {
       path(`M-8 24l${-10+kick*4} 4m24-5 9 4`,null,'#bd9950',2);
     });
     ripple(x-3,y+23,45,'#e9f2cb',1.5);
-    if(trip===1&&t>.82) {
+    if((race ? strength === 1 : trip===1)&&t>.82) {
       const a=ease((t-.82)/.18);
       c.save();c.globalAlpha=a;
       path(`M${x+5} ${y-65}l-2-9m19 12 6-7`,null,'#e8d598',1.8);
       c.restore();
     }
   }
-  const dabble=trip===2?ease((t-.33)/.23):0;
-  const duckY=trip===2?267+18*dabble:267+(trip===1?Math.sin(t*Math.PI)*35:0);
+  const dabble=!race&&trip===2?ease((t-.33)/.23):0;
+  const duckY=race?300:trip===2?267+18*dabble:267+(trip===1?Math.sin(t*Math.PI)*35:0);
   // A brief crossfade makes the duck turn into its dive rather than pop.
   if(dabble<1){c.save();c.globalAlpha=1-dabble;duck(duckX,duckY,false);c.restore();}
   if(dabble>0){c.save();c.globalAlpha=dabble;duck(duckX,duckY,true);c.restore();}
-  if(trip===1&&moving>.1) for(let i=0;i<3;i++) {
-    const x=duckX-55-i*15,y=290+i*2;
+  if((race || trip===1)&&moving>.1) for(let i=0;i<3;i++) {
+    const x=duckX-direction*(55+i*15),y=duckY+23+i*2;
     path(`M${x} ${y}q-11-5-20-1`,null,'#e8efc29c',1.2);
   }
 
@@ -255,7 +285,11 @@ export function paintMorning(c,view,t) {
       }
     });
   }
-  lily(104,331,.92,true);lily(58,296,.62);lily(665,326,.82,true);lily(716,304,.58);
+  if (race) {
+    lily(52,297,.84,true); lily(738,283,.87,true);
+  } else {
+    lily(104,331,.92,true);lily(58,296,.62);lily(665,326,.82,true);lily(716,304,.58);
+  }
   for(const side of [0,800]) at(side,380,1,0,()=>{
     c.scale(side?-1:1,1);
     path('M-5 4 84-1Q68-20 29-19L-4-29Z','#5c8a78',null);

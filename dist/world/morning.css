@@ -27,14 +27,15 @@ body:has(#valley[open][data-view=morning]) #guide,
 #valley[data-view=morning] #errand {
   background: #fff9e9; box-shadow: inset 0 0 0 2px #dbb985;
 }
+#regatta { width: min(100%, 94svh); margin: 0 auto 6px; }
 #paper-boat {
-  position: relative; display: block; width: min(100%, 101svh); padding: 0; margin: 0 auto 10px;
+  position: relative; display: block; width: 100%; padding: 0; margin: 0;
   background: #467676; color: #fffbe6; border: none; border-radius: 15px; overflow: hidden;
-  touch-action: manipulation; box-shadow: 0 2px 0 #4e4b3780;
+  touch-action: pan-y; -webkit-tap-highlight-color: transparent; box-shadow: 0 2px 0 #4e4b3780;
 }
 #paper-boat canvas { width: 100%; height: auto; display: block; }
-#paper-boat span {
-  position: absolute; left: 50%; bottom: 5%; transform: translateX(-50%);
+#sail-label {
+  position: absolute; pointer-events: none; left: 50%; bottom: 2%; transform: translateX(-50%);
   background: #164b48ed; color: #fffbea; border: 1.5px solid #fff7c6; border-radius: 24px;
   white-space: nowrap; padding: 4px 13px; font-size: clamp(.86rem, 2vw, 1.04rem); font-weight: 650;
 }
@@ -48,7 +49,7 @@ body:has(#valley[open][data-view=morning]) #guide,
 }
 @media (orientation: landscape) and (max-height: 490px) {
   #valley[data-view=morning] { width: min(790px, 97vw); padding: 10px; }
-  #paper-boat { float: left; width: 52%; margin: 0 12px 8px 0; }
+  #regatta { float: left; width: 52%; margin: 0 12px 8px 0; }
   #valley[data-view=morning] #errand > div:last-child { display: block; }
   #valley[data-view=morning] #day-text { font-size: 1rem; margin-bottom: 6px; }
   #valley:is([data-view=morning], [data-view=evening]) #day-actions button {
@@ -68,5 +69,69 @@ body:has(#valley[open][data-view=morning]) #guide,
   #valley[data-view=evening] #where { display: none; }
   #valley:is([data-view=morning], [data-view=evening]) #day-placements { clear: both; margin-block: 4px; }
   #valley:is([data-view=morning], [data-view=evening]) #errand { padding: 8px; }
-  #paper-boat span { bottom: 2%; padding: 1px 10px; }
+  #sail-label { padding: 1px 10px; }
+}
+
+#wind-preview {
+  position: absolute; left: 50%; top: 14%; transform: translateX(-50%); color: #fff5cc;
+  background: #284556; padding: 4px 13px; font-weight: 700; border-radius: 12px;
+}
+#wind-choices {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 7px;
+}
+#wind-choices button {
+  display: flex; align-items: center; justify-content: center; gap: 5px; padding: 3px;
+  background: #fff8d9; color: #185354; border-color: #3c7061;
+  min-width: 44px; font-weight: 700;
+}
+#wind-choices button[aria-pressed=true] { background: #225d5a; color: #ffefb8; border-color: #174543; }
+#wind-preview svg, #wind-choices svg {
+  width: 39px; height: 32px; fill: none; stroke: currentColor; stroke-width: 3.4; stroke-linecap: round;
+}
+.returning #wind-choices svg, .returning #wind-preview svg { transform: scaleX(-1); }
+#wind-preview { display: flex; align-items: center; gap: 6px; white-space: nowrap; }
+#wind-preview svg { width: 30px; height: 25px; }
+#wind-tip { text-align: center; font-size: .96rem; font-weight: 600; color: #385345; margin: 5px 0 0; }
+#valley[data-view=morning] { max-height: calc(100svh - 14px); }
+#valley[data-view=morning] #day-text { min-height: 2.6em; }
+@media (max-width: 555px), (max-height: 536px) {
+  #wind-choices { gap: 4px; margin-top: 5px; }
+  #wind-choices button { font-size: .9rem; gap: 3px; }
+  #wind-choices svg { width: 27px; height: 25px; }
+  #wind-tip { font-size: .86rem; }
+  #valley[data-view=morning] #day-text { font-size: 1rem; margin-bottom: 7px; }
+  #sail-label { padding: 1px 8px; font-size: .8rem; }
+}
+@media (max-width: 365px), (max-width: 600px) and (max-height: 500px) {
+  #wind-choices button { flex-direction: column; padding: 1px; gap: 0; font-size: .84rem; }
+  #wind-choices svg { height: 21px; }
+}
+@media (max-height: 620px) and (min-width: 480px) {
+  #regatta { float: left; margin: 0 10px 0 0; width: min(55%, 200svh - 315px); }
+  #valley[data-view=morning] #errand > div:last-child { display: block; }
+  #valley[data-view=morning] #day-placements { clear: none; }
+  #valley[data-view=morning] #local-stop { margin-top: 0; }
+  #valley[data-view=morning] #day-actions { gap: 4px; }
+}
+
+@media (max-height: 390px) and (min-width: 410px) and (max-width: 650px) {
+  #valley[open][data-view=morning]:has(#regatta:not([hidden])) {
+    display: grid; grid-template-columns: minmax(0, 51%) minmax(0, 1fr); gap: 3px 7px;
+    max-height: calc(100svh - 8px); padding: 6px 8px;
+  }
+  #valley[data-view=morning] .dialog-heading { grid-column: 1 / -1; margin: 0; }
+  #valley[data-view=morning] #regatta { width: 100%; margin: 0; }
+  #valley[data-view=morning] #errand { align-self: start; }
+  #valley[data-view=morning] #day-text { line-height: 1.17; font-size: .94rem; }
+  #valley[data-view=morning] #day-placements { align-self: center; font-size: .82rem; margin: 0; }
+  #valley[data-view=morning] #local-stop { margin-top: 0; }
+  #valley[data-view=morning] #mail-strip:not([hidden]) { grid-column: 1 / -1; }
+  #valley[data-view=morning] #wind-tip { margin-top: 2px; font-size: .8rem; }
+  #valley[data-view=morning] #wind-choices { margin-top: 3px; }
+}
+@media (max-height: 350px) and (min-width: 540px) and (max-width: 650px) {
+  #valley[data-view=morning] #regatta { max-width: calc(205svh - 382px); justify-self: center; }
+}
+@media (max-width: 380px), (max-height: 400px) and (max-width: 620px) {
+  #sail-label { top: 4px; left: 5px; bottom: auto; transform: none; font-size: .75rem; }
 }
