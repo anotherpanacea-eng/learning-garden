@@ -3,6 +3,7 @@ import json
 import math
 import os
 from pathlib import Path
+import re
 import runpy
 
 from playwright.sync_api import expect, sync_playwright
@@ -20,6 +21,11 @@ def restore(page, picture, **progress):
 def centre(button):
     box = button.bounding_box()
     return box['x'] + box['width'] / 2, box['y'] + box['height'] / 2
+
+
+def wearing(wand, hat=None):
+    expect(wand).to_have_accessible_name('Whale spell')
+    expect(wand).to_have_accessible_description(re.compile(hat) if hat else '')
 
 
 def taps(page, cdp):
@@ -118,6 +124,7 @@ def strokes(page, cdp):
     page.mouse.move(x + (x - x0) * scale, y + (y - y0) * scale + 12)
     page.mouse.up()
     expect(star).to_have_attribute('aria-pressed', 'true')
+    return star.get_attribute('id').split('-')[0]
 
 
 def visit(page, origin):
@@ -139,15 +146,49 @@ def visit(page, origin):
     expect(sky).to_be_visible()
     cdp = page.context.new_cdp_session(page)
     taps(page, cdp)
-    strokes(page, cdp)
+    page.locator('#whale-close').tap()
+    wearing(wand, 'flower')
+
+    # A return to an already awake star replaces the last loan.
+    wand.tap()
+    page.locator('#crown-star').tap()
+    page.locator('#bow-star').press('Enter')
+    page.locator('#whale-turn').press('Enter')
+    page.keyboard.press('Escape')
+    expect(wand).to_be_focused()
+    wearing(wand, 'crown')
+
+    # A miss after reaching the bow leaves it on the whale.
+    wand.tap()
+    page.locator('#bow-star').tap()
+    field = page.locator('#whale-field')
+    box = field.bounding_box()
+    field.tap(position={'x': box['width'] * .9, 'y': box['height'] * .85})
+    page.locator('#whale-close').tap()
+    wearing(wand, 'bow')
+
+    # The demonstration can't put a hat back on a fresh sky.
+    wand.tap()
+    page.locator('#flower-star').tap()
+    expect(page.locator('#whale-status')).to_contain_text('flower')
+    page.locator('#whale-new').tap()
+    page.locator('#whale-show').tap()
+    page.locator('#whale-continue').tap()
+    page.locator('#whale-close').tap()
+    wearing(wand)
+
+    wand.tap()
+    hat = strokes(page, cdp)
     cdp.detach()
     page.locator('#whale-close').tap()
     expect(wand).to_be_focused()
+    wearing(wand, hat)
     expect(page.locator('#potion-bag')).to_be_visible()
     assert walk['position'](page) == here
     assert farm['get_farms'](page) == before
     use(page, 264, 408, 'Talk to the neighbour')
     valley['parity']['finish_building'](page, 3)
+    wearing(wand, hat)
 
 
 def broom(page):
@@ -156,8 +197,9 @@ def broom(page):
     restore(page, 'Bee', school='fire', broom=True, mail={'carried': 'shell'}, job='shopA',
             places={'barn': {'state': 'mended', 'version': 1, 'colour': 0}})
     before = farm['get_farms'](page)
-    tap(page, 'Fly on the broom')
     wand, sky, turn, status = (page.locator('#whale-' + name) for name in ('wand', 'sky', 'turn', 'status'))
+    wearing(wand)
+    tap(page, 'Fly on the broom')
     origin = walk['position'](page)
     page.keyboard.down('ArrowRight')
     walk['wait_for_motion'](page, origin)
@@ -182,11 +224,14 @@ def broom(page):
     expect(right).to_have_attribute('aria-pressed', 'false')
     turn.tap()
     expect(right).to_have_attribute('aria-pressed', 'true', timeout=10000)
+    # Escape mid-swim lends the last star reached, never the new destination.
+    reached = right.get_attribute('id').split('-')[0]
     left.tap()
     expect(status).to_contain_text('…')
     page.keyboard.press('Escape')
     expect(sky).to_be_hidden()
     expect(wand).to_be_focused()
+    wearing(wand, reached)
     expect(page.locator('#broom-mode')).to_have_attribute('aria-pressed', 'true')
     expect(page.locator('#mail-bag')).to_be_visible()
     assert walk['position'](page) == here

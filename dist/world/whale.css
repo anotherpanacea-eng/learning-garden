@@ -77,7 +77,7 @@ body:has(#whale-sky[open]) > :is(header, footer, #guide) { visibility: hidden; }
 }
 #whale-school.own-magic span::before { content: 'My '; }
 #whale-feet svg { width: 1.28em; vertical-align: middle; }
-#whale-school span::after { display: block; content: 'Borrow ›'; color: #ffda8e; font-size: .8rem; }
+#whale-school span::after { display: block; content: attr(data-next); color: #ffda8e; font-size: .8rem; }
 #whale-tools #whale-show { font: bold 1.7rem Georgia, serif; margin-left: auto; }
 #whale-tools #whale-close { font-size: 1.7rem; }
 #whale-feet button { flex: none; padding-inline: 16px; }
@@ -106,6 +106,6 @@ body:has(#whale-sky[open]) > :is(header, footer, #guide) { visibility: hidden; }
   #whale-tools { padding-top: max(4px, env(safe-area-inset-top)); }
   #whale-feet { padding-bottom: max(6px, env(safe-area-inset-bottom)); }
   #whale-hint { padding: 6px; }
-  #whale-hint p { margin: 0 0 4px; }
-  #whale-hint canvas { width: min(100%, 175svh - 237px); }
+  #whale-hint p { margin: 0 0 4px; font-size: .94rem; line-height: 1.23; }
+  #whale-hint canvas { width: clamp(135px, 175svh - 335px, 100%); }
 }

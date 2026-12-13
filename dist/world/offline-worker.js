@@ -1,6 +1,6 @@
 /* Generated for dist/world by scripts/build-world-offline.mjs. */
 const generation = {
-  "fingerprint": "081e094bc9568b3956bb95ee0afa8c67d240d96ef15559fca2dc397ff96f7ed3",
+  "fingerprint": "a1444c9de94c68a9f2ec2a347078dc37b325b6522dda9efab4e567a8deeb944a",
   "assets": [
     [
       "archive-core.mjs",
@@ -256,7 +256,7 @@ const generation = {
     ],
     [
       "index.html",
-      "fca6849f9e756fbd5a066e62f8e70509787c66caf44a33fa3dfb0ab158bedc9a"
+      "6772507237a3a599d3973ea11893c1a5ecca6e6dc7d216943a2d215696e9b89a"
     ],
     [
       "invitation.css",
@@ -356,7 +356,7 @@ const generation = {
     ],
     [
       "paint.mjs",
-      "744ab72b44d9fd23f90894d2745f6ab440c662f002ff352644013843f2851a09"
+      "eb4661054805c5ff6c3738b159346aa204f2a40f560c5fc1db94cccdf6a5a607"
     ],
     [
       "paper-fish.mjs",
@@ -468,7 +468,7 @@ const generation = {
     ],
     [
       "sky-whale.mjs",
-      "e24bea1539ea2180446ba206dcfc752a7e6a3db69207ed4702377cf2a33aaf8a"
+      "979f2cd9a33e9401e5675d39127ab2ec6a0e45bc8b35719caad5612b761f5368"
     ],
     [
       "square.mjs",
@@ -572,11 +572,11 @@ const generation = {
     ],
     [
       "walk.mjs",
-      "b60550c8d82ff04bfca98fe60667adefc4e5f70da825f0462ca67330899a26b8"
+      "d8328a163d3c1edbba4ecd90d99243504b1f71c2814aedefd6619fb9ae52d910"
     ],
     [
       "whale.css",
-      "6cae8ba3fccff7dff1538c22bdd07ebe5ac31671fa15c7dfc1324fa6b1588c18"
+      "5bce5fd7d027da2dfa4dd836c1580a370c6fdf0e6a869586239bb5ed5d986af3"
     ],
     [
       "whale.mjs",

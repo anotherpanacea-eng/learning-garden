@@ -59,7 +59,10 @@ function drawHero(scene, x, y) {
   drawing.fillStyle(0xe8b95c).fillRoundedRect(-12, -52, 24, 9, 4).fillRoundedRect(-16, -47, 33, 5, 2);
   drawing.fillStyle(0xf9e3a2).fillCircle(-6, -48, 3);
   drawing.fillStyle(0xf7dd89).fillCircle(2, -25, 3);
-  return scene.add.container(x, y, [drawing]);
+  const brim = scene.add.container(0, -47);
+  const group = scene.add.container(x, y, [drawing, brim]);
+  group.brim = brim;
+  return group;
 }
 
 class FarmScene extends Phaser.Scene {

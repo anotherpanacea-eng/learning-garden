@@ -176,9 +176,53 @@ function example(c) {
   c.restore();
 }
 
+// The hat rides on the same brim as the traveller, even on the broom.
+// Draw the whale's three originals once and keep this loan out of the farm.
+function lendHats(scene) {
+  const sheet = scene.textures.createCanvas('star-hats', 144 * hats.length, 96);
+  const brush = sheet.getContext();
+  hats.forEach((hat, i) => {
+    sheet.add(hat, 0, 144*i, 0, 144, 96);
+    brush.save();
+    brush.translate(144*i + 72, 82);
+    drawHat(brush, hat);
+    brush.restore();
+  });
+  sheet.refresh();
+  const trim = scene.add.image(0, 0, 'star-hats', 'crown').setOrigin(.5, 82/96).setScale(.23).setVisible(false);
+  const stars = scene.add.graphics().setVisible(false);
+  for (const [x,y,r] of [[-19,-6,5],[17,-14,4],[9,-24,3],[-11,-21,3]]) {
+    stars.fillStyle(0xffed85).fillPoints([[0,-1.6],[.26,-.3],[1,0],[.26,.3],[0,1.6],[-.26,.3],[-1,0],[-.26,-.3]]
+      .map(([dx,dy]) => ({x:x+r*dx,y:y+r*dy})), true);
+    stars.fillStyle(0xfffdf1).fillCircle(x,y,r*.44);
+  }
+  scene.hero.brim.add([trim, stars]);
+
+  let bounce, puff;
+  function settle() {
+    bounce?.stop();
+    puff?.stop();
+    trim.setY(0).setAngle(0);
+    stars.setVisible(false);
+  }
+  scene.still.addEventListener('change', settle);
+  return hat => {
+    settle();
+    trim.setVisible(!!hat);
+    if (!hat) return;
+    trim.setFrame(hat);
+    if (scene.still.matches) return;
+    trim.setY(-27).setAngle(-21);
+    stars.setVisible(true).setY(4).setAlpha(1);
+    bounce = scene.tweens.add({targets: trim, y: 0, angle: 0, duration: 650, ease: 'Bounce.Out'});
+    puff = scene.tweens.add({targets: stars, y: -13, alpha: 0, delay: 180, duration: 660});
+  };
+}
+
 // The leading light is the point that follows the line. The whale chases
 // it at nose distance. It can turn around without tracing a second path.
 export function attachSkyWhale(scene, {playSound, stopHearing, stopNotes}) {
+  const wear = lendHats(scene);
   const wand = byId('whale-wand'), sky = byId('whale-sky'), field = byId('whale-field');
   const hint = byId('whale-hint'), turnButton = byId('whale-turn');
   const schoolButton = byId('whale-school'), status = byId('whale-status');
@@ -208,9 +252,11 @@ export function attachSkyWhale(scene, {playSound, stopHearing, stopNotes}) {
     icon.setTransform(2, 0, 0, 2, 48, 48);
     icon.clearRect(-24, -24, 48, 48);
     drawCharm(icon, school.id);
-    schoolButton.querySelector('span').textContent = school.name;
+    const label = schoolButton.querySelector('span');
+    label.textContent = school.name;
     schoolButton.classList.toggle('own-magic', school === own);
     const next = SCHOOLS[(SCHOOLS.indexOf(school) + 1) % SCHOOLS.length];
+    label.dataset.next = (next === own ? 'My ' : 'Try ') + next.name + ' ›';
     const current = (school === own ? 'My ' : 'Borrowed ') + school.name;
     schoolButton.setAttribute('aria-label', current + '. ' + (next === own ? 'Return to my ' : 'Borrow ') + next.name);
   }
@@ -558,7 +604,10 @@ export function attachSkyWhale(scene, {playSound, stopHearing, stopNotes}) {
   byId('whale-continue').addEventListener('click', () => hint.close());
   hint.addEventListener('close', resume);
 
-  function reset() {
+  function close(loan) {
+    wear(loan);
+    if (loan) wand.setAttribute('aria-description', 'Wearing a ' + loan + ' from the whale.');
+    else wand.removeAttribute('aria-description');
     if (!sky.open) return;
     interrupt();
     hint.close();
@@ -577,11 +626,11 @@ export function attachSkyWhale(scene, {playSound, stopHearing, stopNotes}) {
     fresh();
     resume();
   });
-  byId('whale-close').addEventListener('click', reset);
+  byId('whale-close').addEventListener('click', () => close(hat));
   sky.addEventListener('cancel', e => {
     if (e.target !== sky) return;
     e.preventDefault();
-    reset();
+    close(hat);
   });
   motion.addEventListener('change', resume);
   window.addEventListener('resize', () => {
@@ -604,6 +653,6 @@ export function attachSkyWhale(scene, {playSound, stopHearing, stopNotes}) {
   return {
     get open() { return sky.open; },
     offer(magic) { own = magic; wand.hidden = !own; },
-    reset,
+    reset() { close(null); },
   };
 }

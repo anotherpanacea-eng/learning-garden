@@ -161,7 +161,9 @@ export function paintedHero(scene, x, y) {
   const legs = scene.add.graphics().setVisible(false);
   const person = sprite(scene, 'hero', 0, 0, 40);
   const broom = birchBroom(scene);
-  const group = scene.add.container(x, y, [shade, broom, legs, person]);
+  const brim = scene.add.container(-2, -51);
+  const group = scene.add.container(x, y, [shade, broom, legs, person, brim]);
+  group.brim = brim;
   let distance = 0, beforeX = x, beforeY = y;
 
   // During a stride draw articulated knees and boots behind the blue coat.
@@ -206,6 +208,7 @@ export function paintedHero(scene, x, y) {
     }
     broom.setVisible(flying);
     broom.y = person.y;
+    brim.y = person.y - 51;
     shade.setAlpha(flying ? .5 : 1);
   };
   return group;
