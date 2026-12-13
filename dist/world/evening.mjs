@@ -295,7 +295,10 @@ export function playEvening(host, day, audio) {
 
   function willow() {
     path('M807 78C776 122 790 160 754 189Q787 187 800 173L817 170Z', '#644350', ink, 3);
-    for (const [x, y, size] of [[752, 1, .8], [712, -28, .64], [796, 33, 1.4], [771, 6, .96]]) {
+    for (const [x, y, size] of [
+      [752, 1, .8], [712, -28, .64], [796, 33, 1.4], [771, 6, .96],
+      [10, 35, .87], [48, 15, .71],
+    ]) {
       at(x, y, size, () => {
         path('M-39 96Q-54 -3 6 -24C46 -20 53 13 44 66Q40 51 35 44Q34 71 24 80Q28 47 23 38Q17 82 4 93Q11 77 5 50Q0 68 -11 80Q-15 19 -39 96Z', '#335159', ink);
         for (let i = -3; i <= 3; i++) {
@@ -495,11 +498,11 @@ export function playEvening(host, day, audio) {
   sky();
   shore();
   cafe();
-  willow();
   dock();
   for (const [x, y, r] of [[4, 25, 1.7], [89, -19, 1.4], [13, 100, 1.4], [71, 53, 1], [140, 4, .7]]) {
     leaves(x, y, r, '#273b50', '#485962');
   }
+  willow();
   c = reedsLayer;
   startPage();
   reflections();

@@ -1,6 +1,6 @@
 /* Generated for dist/world by scripts/build-world-offline.mjs. */
 const generation = {
-  "fingerprint": "cfda1297b30ab34cb16695b90b766a5aba385b775058358d8a6cc7af4f25233c",
+  "fingerprint": "6ee9c456395b99acfa8ed49d3f8b212eef5adc87a2057c34786e0c2322521773",
   "assets": [
     [
       "archive-core.mjs",
@@ -116,7 +116,7 @@ const generation = {
     ],
     [
       "evening.mjs",
-      "0e1c0705f8d88a083c5ab8e552e382b181f2c169838167666c737cbae564eb73"
+      "24c4cb1bc8a30d7e52f1e6ce2d5a84107f136b7849451feba3bd4abd92db30bd"
     ],
     [
       "farm-data.mjs",
@@ -180,7 +180,7 @@ const generation = {
     ],
     [
       "lantern-river.mjs",
-      "6fbfd9ba2280e8eaf4e60ed4f17586a3a2c373bd6ea73f1b8c59f97b5ab65b1d"
+      "3fc93a5ebd0b3cf1fcd1f35a9eb3bf8297d924b5f5a4fe46c82448947764d9e6"
     ],
     [
       "library-door.mjs",
@@ -332,7 +332,7 @@ const generation = {
     ],
     [
       "valley.mjs",
-      "a5992f3cc5321b5f14b5ec3e143ced66f5f9f93172c5979c786d23b9b174aa22"
+      "5afb19f676670ec888364ca535ac717486546a72ebfa5c7d27b93a77b1be96c0"
     ],
     [
       "vendor/phaser.esm.min.js",

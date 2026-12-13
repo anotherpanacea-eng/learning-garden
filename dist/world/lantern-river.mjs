@@ -88,7 +88,8 @@ export function riverSignals(canvas, audio, still, repaint) {
     sent = frog = null;
     show();
     repaint();
-    wave.focus({preventScroll: true});
+    const requested = first === 'light' ? shine : wave;
+    requested.focus({preventScroll: true});
   });
 
   // The two hit areas meet between the mast and the lantern. Grow them

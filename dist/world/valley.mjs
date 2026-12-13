@@ -552,7 +552,7 @@ export function attachValley(scene, round, farms, library, audio) {
   }
 
   function focusPlay() {
-    const first = byId('river-controls').hidden ? actions.firstElementChild : byId('river-wave');
+    const first = byId('river-controls').hidden ? actions.firstElementChild : byId('river-shine');
     first.focus({preventScroll: true});
   }
 
