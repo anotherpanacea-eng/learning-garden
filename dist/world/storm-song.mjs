@@ -90,7 +90,10 @@ export function singInRain(scene, canvas, art, lantern, audio, words) {
   const events = new AbortController();
   const options = {signal: events.signal};
   sound.addEventListener('click', quiet, options);
-  document.getElementById('keeper-hear').addEventListener('click', pause, options);
+  document.getElementById('keeper-hear').addEventListener('click', () => {
+    // Stop a reply for the reader, but let the rain fall during the opening.
+    if (song.notes.length) pause();
+  }, options);
   document.addEventListener('visibilitychange', () => { if (document.hidden) pause(); }, options);
   window.addEventListener('pagehide', pause, options);
   // Slow artwork can finish after the still frame, even with motion off.

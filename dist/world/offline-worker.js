@@ -1,6 +1,6 @@
 /* Generated for dist/world by scripts/build-world-offline.mjs. */
 const generation = {
-  "fingerprint": "d83cf1c632ab0086c3e16b522be1b6e59c201dbaa10701194fb04edf18a9e53e",
+  "fingerprint": "081e094bc9568b3956bb95ee0afa8c67d240d96ef15559fca2dc397ff96f7ed3",
   "assets": [
     [
       "archive-core.mjs",
@@ -480,7 +480,7 @@ const generation = {
     ],
     [
       "storm-song.mjs",
-      "e84a241c337274fd40eed9fa30a0e950a9fffd95c43a17e86e4c14a366208738"
+      "78cc9badd8e9098fc686e3dc243d177dfea7942292494dec0fb8cf33440a42e0"
     ],
     [
       "storm-window.mjs",

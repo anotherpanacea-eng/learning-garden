@@ -31,14 +31,16 @@ def open_song(page):
 
 
 def targets(keys):
-    boxes = []
     for button in keys.values():
         expect(button).to_be_in_viewport(ratio=1)
         expect(button).to_have_accessible_name(re.compile(r'\S'))
         assert button.evaluate('b => !b.disabled && b.tabIndex >= 0')
-        box = button.bounding_box()
+    # The bookmark can move the entire frame as the device rotates.
+    # Measure every button in the same layout rather than across that shift.
+    boxes = keys['ember'].page.locator('#storm-song button').evaluate_all(
+        'buttons => buttons.map(b => b.getBoundingClientRect().toJSON())')
+    for box in boxes:
         assert min(box['width'], box['height']) >= 44, box
-        boxes.append(box)
     for a, b in combinations(boxes, 2):
         assert (a['x'] + a['width'] <= b['x'] or b['x'] + b['width'] <= a['x'] or
                 a['y'] + a['height'] <= b['y'] or b['y'] + b['height'] <= a['y']), (a, b)
