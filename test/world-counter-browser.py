@@ -49,6 +49,9 @@ def kitchen(page, cdp):
     walk_in(page, 1896, 504, 'Willowbank')
     tap(page, 'Serve Ember')
     check_row(page, 0, 0)
+    faces = page.locator('#counter-faces')
+    ember = faces.get_by_role('button', name='Ember')
+    expect(ember).to_have_attribute('aria-pressed', 'false')
     expect(page.locator('#order-sample')).to_have_accessible_name('2 plates, 2 puffs each')
     expect(page.locator('#play-part')).to_be_hidden()
     submit(page, 'Ring', 'empty', 'Air soup')
@@ -63,11 +66,15 @@ def kitchen(page, cdp):
     left.tap()  # A double scoop cannot split to fill just the fifth space.
     check_row(page, 4, 0)
     tap(page, 'Help')
+    expect(page.locator('#counter-title')).to_contain_text('Practice')
+    expect(faces.locator('button:visible')).to_have_count(0)
     check_row(page, 2, 0)
     tap(page, 'Move one')
     check_row(page, 1, 1)
     page.keyboard.press('Escape')
     check_row(page, 4, 0)
+    expect(page.locator('#counter-title')).not_to_contain_text('Practice')
+    expect(page.locator('#order-sample')).to_have_accessible_name('2 plates, 2 puffs each')
 
     # Dragging from the plate shares one even with the double scoop selected.
     expect(two).to_have_attribute('aria-pressed', 'true')
@@ -83,6 +90,9 @@ def kitchen(page, cdp):
     left.tap()
     expect(left).not_to_have_attribute('aria-pressed', 'true')
     left.press('Space')
+    ember.tap()  # Whiskers must not cancel a pass waiting for its destination.
+    expect(ember).to_have_attribute('aria-pressed', 'true')
+    expect(left).to_have_attribute('aria-pressed', 'true')
     right.press('Enter')
     check_row(page, 2, 2)
     expect(page.locator('#counter-reply')).to_contain_text('2 + 2 = 4')
@@ -115,12 +125,18 @@ def kitchen(page, cdp):
     submit(page, 'Ring', 'served', '2 + 2 = 4')
     placed = saved(page)
     assert placed[0]['progress'] == {**before[0]['progress'], 'supper': {'guests': 2, 'bites': 2}}
+    pip = faces.get_by_role('button', name='Pip')
+    pip.press('Enter')
+    expect(pip).to_have_attribute('aria-pressed', 'true')
+    expect(page.locator('#counter-reply')).to_have_attribute('data-result', 'served')
+    expect(page.locator('#counter-reply')).to_contain_text('2 + 2 = 4')
     submit(page, 'Ring', 'served', '2 + 2 = 4')
     assert saved(page) == placed
 
     # Two six-puff orders use different groups. Only the one actually served survives.
     tap(page, 'Next')
     check_row(page, 0, 0, 0)
+    expect(pip).to_have_attribute('aria-pressed', 'false')
     tap(page, 'Scoop two')
     for plate in page.locator('#counter-spots button').all():
         plate.tap()
@@ -133,8 +149,10 @@ def kitchen(page, cdp):
     left.tap()
     tap(page, 'Last table, 3 plates of 2')
     check_row(page, 2, 2, 2)
+    expect(faces.locator('button:visible')).to_have_count(0)
     tap(page, 'Done')
     check_row(page, 1, 0)
+    expect(ember).to_be_visible()
     tap(page, 'Back to Willowbank')
     tap(page, 'Back to the path')
     assert saved(page) == table
@@ -158,6 +176,7 @@ def gate(page, cdp):
     walk_in(page, 1512, 456, GATE)
     tap(page, 'Tie ribbons')
     submit(page, 'Play', 'tangle', 'Bar 5.')
+    expect(page.locator('#counter-faces button:visible')).to_have_count(0)
     play_sample(page, 'red', 'blue')
     expect(page.locator('#counter-spots .tangled')).to_have_accessible_name('Bar 5, blue')
     check_row(page, 'red', 'blue', 'red', 'blue', 'blue', 'blue', 'red', 'blue')

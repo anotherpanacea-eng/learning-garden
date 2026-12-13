@@ -50,6 +50,49 @@ def close_story(page):
     expect(page.locator('#keeper-title')).to_be_hidden()
 
 
+def first_helpings(page):
+    place = page.locator('#supper-table-title')
+    sitting = place.inner_text()
+    left, right = page.locator('#counter-spots button').all()
+    two = page.get_by_role('button', name='Scoop two', exact=True)
+    two.tap()
+    left.tap()
+    tap(page, 'Help')
+    expect(page.locator('#supper-gathering')).to_be_hidden()
+    expect(page.locator('#counter-title')).to_contain_text('Practice')
+    expect(page.locator('#order-sample')).to_have_accessible_name('2 plates, 1 puff each')
+    expect(page.locator('#counter-faces button:visible')).to_have_count(0)
+    expect(page.locator('#counter-together')).to_be_hidden()
+    tap(page, 'Move one')
+    tap(page, 'Back')
+    expect(place).to_be_visible()
+    expect(place).to_have_text(sitting)
+    expect(page.locator('#counter-title')).not_to_contain_text('Practice')
+    expect(page.locator('#order-sample')).to_have_accessible_name('2 plates, 2 puffs each')
+    expect(two).to_have_attribute('aria-pressed', 'true')
+    expect(left).to_have_accessible_name('Plate 1, 2 puffs')
+    expect(right).to_have_accessible_name('Plate 2, 0 puffs')
+
+    # One each worked in Practice. The same split here leaves both guests hungry.
+    tap(page, 'Share a puff')
+    left.tap()
+    right.tap()
+    tap(page, 'Ring')
+    pip = page.locator('#counter-faces').get_by_role('button', name='Pip')
+    pip.tap()
+    expect(pip).to_have_attribute('aria-pressed', 'true')
+    reply = page.locator('#counter-reply')
+    expect(reply).to_have_attribute('data-result', 'short')
+    expect(reply).to_contain_text('We have 1 each. We need 2 each.')
+    expect(reply).to_contain_text('1 + 1 = 2')
+    expect(page.locator('#counter-next')).to_be_hidden()
+    tap(page, 'Scoop one')
+    left.tap()
+    expect(reply).to_contain_text('2 + 1 = 3')
+    expect(reply).not_to_contain_text('2 each')
+    right.tap()
+
+
 def table(page, number, manual=False):
     guests, bites = ORDERS[number - 1]
     expect(page.locator('#counter')).to_be_visible()
@@ -57,13 +100,19 @@ def table(page, number, manual=False):
     expect(page.locator('#order-sample')).to_have_accessible_name(f'{guests} plates, {bites} puffs each')
     expect(page.locator('#counter-next')).to_be_hidden()
     before = records(page)
+    faces = page.locator('#counter-faces')
+    expect(faces.locator('button[aria-pressed]:visible')).to_have_count(guests)
+    if number == 4:
+        pip = faces.get_by_role('button', name='Pip')
+        expect(pip).to_have_attribute('aria-pressed', 'true')
+        pip.press('Space')
+        expect(pip).to_have_attribute('aria-pressed', 'false')
     if manual:
-        page.get_by_role('button', name='Scoop two', exact=True).tap()
-        for plate in page.locator('#counter-spots button').all():
-            plate.tap()
+        first_helpings(page)
     else:
         # Support replaces even an unfinished, uneven arrangement without serving it.
         page.locator('#counter-spots button').first.tap()
+        expect(page.locator('#counter-together')).to_have_accessible_name('Fill all plates')
         page.locator('#counter-together').tap()
         for i, plate in enumerate(page.locator('#counter-spots button').all(), 1):
             expect(plate).to_have_accessible_name(f'Plate {i}, {bites} puffs')
@@ -80,6 +129,15 @@ def table(page, number, manual=False):
         expect(plate).to_be_disabled()
     assert row(page)['progress']['story']['tables'] == number
     kept = records(page)
+    if number == 6:
+        ember = faces.get_by_role('button', name='Ember')
+        ember.tap()
+        expect(ember).to_have_attribute('aria-pressed', 'true')
+        tap(page, 'Help')
+        page.keyboard.press('Escape')
+        expect(page.locator('#counter-reply')).to_have_attribute('data-result', 'served')
+        expect(page.locator('#counter-reply')).to_contain_text('3 + 3 + 3 + 3 = 12')
+        expect(bell).to_be_disabled()
     # A retained control cannot count this sitting twice, even with a synthetic late click.
     bell.evaluate("button => button.dispatchEvent(new MouseEvent('click', {bubbles: true}))")
     assert records(page) == kept
@@ -103,7 +161,12 @@ def parcel_first(page):
     expect(page.locator('#keeper-copy')).to_contain_text('bakery windowsill')
     story_action(page, 'Welcome-back supper')
     story_action(page, 'Serve supper')
+    original = page.viewport_size
+    page.set_viewport_size({'width': 568, 'height': 320})
+    expect(page.locator('#counter-go')).to_be_in_viewport(ratio=1)
     table(page, 1, manual=True)
+    expect(page.locator('#counter-next')).to_be_in_viewport(ratio=1)
+    page.set_viewport_size(original)
     page.locator('#counter-next').tap()
     table(page, 2)
     page.locator('#counter-close').tap()

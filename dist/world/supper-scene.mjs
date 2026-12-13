@@ -3,10 +3,10 @@ const centre = (index, count) => 1000 * (index + .5) / count;
 const ink = '#533136', cream = '#fff2cd', gold = '#ffca54';
 const {sin, cos, PI} = Math;
 const seats = {
-  1: ['ember'],
-  2: ['ember', 'pip'],
-  3: ['pip', 'ember', 'puff'],
-  4: ['pip', 'ember', 'puff', 'clover']
+  1: ['Ember'],
+  2: ['Ember', 'Pip'],
+  3: ['Pip', 'Ember', 'Puff'],
+  4: ['Pip', 'Ember', 'Puff', 'Clover']
 };
 const places = [
   [], [[0, 0]], [[-39, 0], [39, 0]],
@@ -226,9 +226,21 @@ export function createSupperScene(canvas, lanternColour) {
     });
   }
 
-  function friend(kind, look, happy, jump) {
-    const clover = kind === 'clover';
-    const pip = kind === 'pip';
+  function whiskers(x, y, scale) {
+    at(x, y, scale, () => {
+      for (const side of [-1, 1]) {
+        c.save();
+        c.scale(side, 1);
+        path('M0 8C-3 -7 11 -10 22 -6Q45 11 64 -9Q62 16 37 18Q19 24 0 8Z', '#fffaea', '#71412f', 3);
+        line('M12 8Q26 17 41 10', '#f4cf91', 3);
+        c.restore();
+      }
+    });
+  }
+
+  function friend(kind, look, happy, jump, frosted) {
+    const clover = kind === 'Clover';
+    const pip = kind === 'Pip';
     const fur = clover ? '#fff2d3' : pip ? '#e87932' : '#9dbddd';
     at(0, -76 - jump, 1, () => {
       c.scale(1, 1 + jump / 420);
@@ -276,6 +288,7 @@ export function createSupperScene(canvas, lanternColour) {
       }
       path('M-9 8Q0 3 9 8Q2 24 -9 8Z', pip ? ink : '#ab5553', ink, 2);
       line('M-15 18Q-9 27 0 16Q8 27 15 18', ink, 3);
+      if (frosted) whiskers(0, 24, 1.22);
     });
     for (const s of [-1, 1]) {
       at(s * 32, -3 - jump * .6, 1, () => {
@@ -310,7 +323,7 @@ export function createSupperScene(canvas, lanternColour) {
     });
   }
 
-  function emberFace(result, look, acted) {
+  function emberFace(result, look, acted, frosted) {
     const sneeze = result === 'empty', hungry = result === 'short', happy = result === 'served';
     const creamBeard = result === 'over';
     path('M-21 -50Q-15 -81 -1 -94Q17 -78 18 -51Z', '#39825d', ink, 4);
@@ -349,17 +362,9 @@ export function createSupperScene(canvas, lanternColour) {
       line('M-26 31Q0 53 26 31', ink, 4);
       path('M-18 36L-13 48L-7 40M15 37L11 47L5 41', '#fffcdd', ink, 2);
     }
-    if (creamBeard) {
-      at(0, 32, .76 + .24 * acted, () => {
-        for (const s of [-1, 1]) {
-          c.save();
-          c.scale(s, 1);
-          path('M0 8C-3 -7 11 -10 22 -6Q45 11 64 -9Q62 16 37 18Q19 24 0 8Z', '#fffaea', '#87503c', 2.5);
-          line('M12 8Q26 17 41 10', '#f4cf91', 3);
-          c.restore();
-        }
-      });
-    }
+    if (creamBeard) whiskers(0, 34, .76 + .24 * acted);
+    // Two helpings of cream? One ends up on her eyebrows.
+    if (frosted) whiskers(0, creamBeard ? -46 : 29, 1.22);
   }
 
   function breath(sneeze, p) {
@@ -384,7 +389,7 @@ export function createSupperScene(canvas, lanternColour) {
     });
   }
 
-  function ember(result, look, p, pulse) {
+  function ember(result, look, p, pulse, frosted) {
     const hungry = result === 'short', sneeze = result === 'empty';
     const curious = result === 'uneven', happy = result === 'served';
     const wobble = sin(p * PI * 6) * pulse;
@@ -406,7 +411,7 @@ export function createSupperScene(canvas, lanternColour) {
       c.restore();
       at((hungry ? wobble * 6 : 0) + look * 6, -125 + (sneeze ? pulse * 11 : 0), 1, () => {
         c.rotate((curious ? .25 : .085) * look + (sneeze ? .14 : 0) + wobble * .064);
-        emberFace(result, look, p);
+        emberFace(result, look, p, frosted);
       });
     });
     for (const s of [-1, 1]) {
@@ -439,8 +444,10 @@ export function createSupperScene(canvas, lanternColour) {
     oval(11, 10, 5, 2, '#ef9234', null, -.4);
   }
 
-  function plate(points, focus, added, result, p, pulse, tall) {
+  function plate(points, focus, added, result, p, pulse, bites, practice) {
     const n = points.length;
+    const tall = n > bites;
+    const hint = result && result !== 'served';
     const w = n === 5 ? .96 : 1;
     oval(0, 8, 112, 87, '#67333184');
     if (focus) {
@@ -449,9 +456,25 @@ export function createSupperScene(canvas, lanternColour) {
     }
     oval(0, 0, 113, 90, ink);
     oval(0, -2, 109, 85, wash(-82, 89, '#fffde9', '#f4e2ab', '#ffedc3'));
-    oval(0, -1, 104, 80, '#327788');
+    oval(0, -1, 104, 80, practice ? '#91455b' : '#327788');
     oval(0, -1, 100, 76, '#fff8cc');
-    oval(0, 0, 97, 73, wash(-68, 64, '#2b6275', '#448d98', '#6bbdb3'));
+    oval(0, 0, 97, 73, practice ? wash(-68, 64, '#74334d', '#b15973', '#e38e8d')
+      : wash(-68, 64, '#2b6275', '#448d98', '#6bbdb3'));
+    if (practice) {
+      for (let i = 0; i < 20; i++) oval(87 * cos(i * PI / 10), 63 * sin(i * PI / 10), 4, 4, cream);
+    }
+    // Space the real buns and empty outlines together, never paint an
+    // outline on top of a real bun in a smaller, centred arrangement.
+    if (hint && n < bites) {
+      points = places[bites];
+      for (const [x, y] of points.slice(n)) {
+        at(x, y, 1, () => {
+          c.setLineDash([9, 6]);
+          path('M-31 0Q-34 -18 -15 -19C-12 -34 12 -34 15 -19Q34 -18 31 0C31 31 -31 31 -31 0Z',
+            '#14374855', '#fff9d9', 5);
+        });
+      }
+    }
     for (let slot = 0; slot < n; slot++) {
       const [x, y] = points[slot];
       const fresh = slot >= n - added;
@@ -461,10 +484,15 @@ export function createSupperScene(canvas, lanternColour) {
       at(x + 4 * shake, y - hop, w + (fresh ? .08 * pulse : 0), () => {
         c.rotate(shake * .25);
         bun();
+        if (hint && slot >= bites) {
+          // A little minus tag on the extra puff matches Take one back.
+          oval(22, -15, 15, 15, '#993e31', '#fff7d7');
+          line('M14 -15H30', '#fff7d7', 5);
+        }
       });
     }
     if (n) {
-      const y = n >= 3 ? -67 : -36;
+      const y = points.length >= 3 ? -67 : -36;
       at(0, y, 1, () => {
         line('M-13 -3C-28 -15 -5 -21 -15 -31M10 -6C-1 -17 23 -20 14 -36', '#fff6c594', 4);
       });
@@ -493,13 +521,17 @@ export function createSupperScene(canvas, lanternColour) {
   }
 
   let scene, previous, frame, started, destroyed = false;
+  let party;
+  const frosted = new Set();
   function draw(now) {
     const {plates, focus, result, from} = scene;
     const count = plates.length;
-    const guests = seats[count];
+    const guests = scene.example ? seats[count] : party;
     const passing = Number.isInteger(from);
-    const duration = result ? 880 : passing ? 540 : 320;
-    const p = reduced.matches ? 1 : Math.min(1, Math.max(0, (now - started) / duration));
+    const splat = scene.tickle != null;
+    const duration = splat ? 430 : result ? 880 : passing ? 540 : 320;
+    const progress = reduced.matches ? 1 : Math.min(1, Math.max(0, (now - started) / duration));
+    const p = splat ? 1 : progress;
     const pulse = sin(PI * p);
     const high = plates.indexOf(Math.max(...plates));
     const low = plates.indexOf(Math.min(...plates));
@@ -513,13 +545,19 @@ export function createSupperScene(canvas, lanternColour) {
       const x = centre(i, count);
       const look = target == null ? 0 : (target - i) / Math.max(1, i, count - 1 - i);
       const scale = count === 4 ? .98 : 1.1;
+      const cream = !scene.example && frosted.has(i);
       at(x, 267, scale, () => {
         if (passing) c.rotate(look * pulse * .105);
-        if (guest === 'ember') ember(result, look, p, pulse);
+        if (scene.tickle === i) {
+          const shake = sin(PI * progress);
+          c.rotate(.14 * shake * sin(5 * PI * progress));
+          c.scale(1 + .08 * shake, 1 - .1 * shake);
+        }
+        if (guest === 'Ember') ember(result, look, p, pulse, cream);
         else {
           const happy = result === 'served';
           const jump = happy ? 16 * Math.abs(sin(2 * PI * p)) : i === focus ? 8 * pulse : 0;
-          friend(guest, look, happy, jump);
+          friend(guest, look, happy, jump, cream);
         }
       });
     }
@@ -540,11 +578,11 @@ export function createSupperScene(canvas, lanternColour) {
     for (const [i, n] of plates.entries()) {
       const added = previous && !result && !passing ? n - previous.plates[i] : 0;
       at(centre(i, count), 390, scale, () => {
-        plate(layout[i], i === focus, added, result, p, pulse, n > scene.bites);
+        plate(layout[i], i === focus, added, result, p, pulse, scene.bites, scene.example === 'help');
       });
     }
     if (start) passPuff(start, end, scale, flight);
-    frame = p < 1 ? requestAnimationFrame(draw) : null;
+    frame = progress < 1 ? requestAnimationFrame(draw) : null;
   }
 
   function settle() {
@@ -556,6 +594,21 @@ export function createSupperScene(canvas, lanternColour) {
   bakehouse();
   reduced.addEventListener('change', settle);
   return {
+    seat(count, table) {
+      frosted.clear();
+      party = seats[count];
+      if (table === 3) {
+        party = ['Pip', 'Ember'];
+        frosted.add(0);
+      } else if (table === 4) party = ['Clover', 'Ember', 'Puff'];
+      return party;
+    },
+    hasCream(i) { return frosted.has(i); },
+    tickle(i) {
+      if (frosted.has(i)) frosted.delete(i);
+      else frosted.add(i);
+      this.show({...scene, from: null, tickle: i});
+    },
     finishPass() {
       if (frame == null || scene?.from == null) return;
       cancelAnimationFrame(frame);

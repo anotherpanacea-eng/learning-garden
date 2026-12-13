@@ -872,7 +872,7 @@
   <dialog id="counter" aria-labelledby="counter-title">
     <div class="dialog-heading">
       <div id="counter-ask">
-        <h1 id="counter-title"></h1>
+        <h1 id="counter-title" aria-live="polite"></h1>
         <div id="order-sample" role="img"></div>
         <button id="play-part" type="button" hidden></button>
       </div>
@@ -1043,6 +1043,7 @@
       <div id="counter-work">
         <div id="counter-stage">
           <div id="counter-picture" aria-hidden="true"></div>
+          <div id="counter-faces" role="group" aria-label="Cream moustaches" hidden></div>
           <div id="counter-spots" role="group"></div>
         </div>
         <div id="counter-tools" role="group"></div>

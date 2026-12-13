@@ -47,7 +47,7 @@ def barn_first(page):
     expect(page.locator('#counter')).to_be_visible()
     expect(page.locator('#barn-request')).to_be_hidden()
     for number in range(1, 7):
-        tap(page, 'Serve together')
+        tap(page, 'Fill all plates')
         page.locator('#counter-go').tap()
         expect(page.locator('#supper-tables [data-state=served]')).to_have_count(number)
         page.locator('#counter-next').tap()
