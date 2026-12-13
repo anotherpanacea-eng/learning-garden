@@ -1,4 +1,4 @@
-import {valley} from './core.mjs';
+import {readContent, valley} from './core.mjs';
 import {scoop, move, serve} from './supper-core.mjs';
 import {colours, pitches, repeatPart, firstTangle} from './ribbon-core.mjs';
 
@@ -12,7 +12,16 @@ const group = line => line.join(' + ') + ' = ' + line.reduce((sum, n) => sum + n
 const onePuff = n => n + (n === 1 ? ' puff' : ' puffs');
 const dishes = n => n + (n === 1 ? ' plate' : ' plates');
 
+function loadCounter(kitchen) {
+  const path = kitchen ? './content/supper.json' : './content/ribbons.json';
+  return Promise.all([readContent(new URL(path, import.meta.url)),
+    kitchen ? import('./supper-scene.mjs') : import('./ribbon-scene.mjs')]);
+}
+
 export function attachCounter(round, farms, refresh, audio) {
+  // Bring supper along for this visit, independently of the book and gate.
+  const firstLoad = loadCounter(true).catch(() => null);
+  let supper;
   const dialog = byId('counter'), view = byId('counter-play'), title = byId('counter-title');
   const faces = byId('counter-faces');
   const tray = byId('counter-tools'), targets = byId('counter-spots'), sample = byId('order-sample');
@@ -629,11 +638,9 @@ export function attachCounter(round, farms, refresh, audio) {
     dialog.showModal();
     audio.playSound(380);
     try {
-      const path = kitchen ? './content/supper.json' : './content/ribbons.json';
-      const [response, module] = await Promise.all([fetch(new URL(path, import.meta.url)),
-        kitchen ? import('./supper-scene.mjs') : import('./ribbon-scene.mjs')]);
-      if (!response.ok) throw new Error('No pack');
-      const data = await response.json();
+      const [data, module] = kitchen
+        ? (supper ??= await firstLoad ?? await loadCounter(true))
+        : await loadCounter(false);
       if (!dialog.open || request !== visit) return;
       const canvas = document.createElement('canvas');
       picture.append(canvas);

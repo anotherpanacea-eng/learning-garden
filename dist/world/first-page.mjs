@@ -1,4 +1,4 @@
-import {valley} from './core.mjs';
+import {readContent, valley} from './core.mjs';
 import {openAt, readings} from './first-page-core.mjs';
 import {showPicture} from './paint.mjs';
 import {paintMap} from './keepers-map.mjs';
@@ -36,7 +36,12 @@ export function attachFirstPage(scene, round, farms, refresh, audio, serve) {
   voiceStatus.id = 'voice-keeper-status';
   voiceStatus.setAttribute('role', 'status');
   voiceStatus.setAttribute('aria-live', 'polite');
-  el('wait').before(voiceStatus);
+  // A voice fallback can be a full passage. Let it scroll with the book.
+  voiceStatus.style.gridColumn = '1 / -1';
+  el('book').prepend(voiceStatus);
+  // The first tab can lose its connection before the new worker serves it.
+  const url = new URL('./content/first-page.json', import.meta.url);
+  const firstLoad = readContent(url).catch(() => null);
   let pack, stop, current, orchard, trace, narration, cues, visit = 0;
 
   const book = el('book'), turn = el('turn');
@@ -57,7 +62,7 @@ export function attachFirstPage(scene, round, farms, refresh, audio, serve) {
   book.addEventListener('scroll', bookmark);
   // Showing the bookmark can itself reflow the title and resize the book.
   const size = new ResizeObserver(() => requestAnimationFrame(bookmark));
-  for (const part of [book, el('leaf'), el('picture')]) size.observe(part);
+  for (const part of [book, voiceStatus, el('leaf'), el('picture')]) size.observe(part);
 
   function reminder() {
     const cover = round.story?.page ? 'map' : round.story?.parcel ? 'drying' : 'parcel';
@@ -273,9 +278,7 @@ export function attachFirstPage(scene, round, farms, refresh, audio, serve) {
     dialog.showModal();
     if (!pack) {
       try {
-        const response = await fetch(new URL('./content/first-page.json', import.meta.url));
-        if (!response.ok) throw new Error('Missing story');
-        const data = await response.json();
+        const data = await firstLoad ?? await readContent(url);
         if (request !== visit) return;
         pack = data;
       } catch {

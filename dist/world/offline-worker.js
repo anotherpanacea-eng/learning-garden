@@ -1,6 +1,6 @@
 /* Generated for dist/world by scripts/build-world-offline.mjs. */
 const generation = {
-  "fingerprint": "0a52b69a9c68ee2076002864be28537485f5db834cc82542ba8a2393426111aa",
+  "fingerprint": "af04262913980fdb3c60fe6db701e7cd3783e3db3f7bbc49a51e9844f7ec7230",
   "assets": [
     [
       "archive-core.mjs",
@@ -164,7 +164,7 @@ const generation = {
     ],
     [
       "core.mjs",
-      "364e0efa20fddd1ad98f8dee976199fa88f305336693f4a79772043be2557d6e"
+      "3b85932a651d1a5a85ee899a876409c4130fe8354e1ca542ce433789b74e0091"
     ],
     [
       "counter.css",
@@ -172,7 +172,7 @@ const generation = {
     ],
     [
       "counter.mjs",
-      "7ed73974ee21f09e0c49434cb66ae1fa4d49ea01dd39db06d6c8727120e1445c"
+      "99baf10fab55f6385da57a46f0fbdac681af621a1123ea66f6ba7ac97e78bf10"
     ],
     [
       "craft-picture.mjs",
@@ -208,7 +208,7 @@ const generation = {
     ],
     [
       "first-page.mjs",
-      "4c457ba0ad969969bf35d30924622ac3ce921f2fa68012ddfb323915c3d442b0"
+      "97e91854490718959d2f880a8288162e134ae7c494f5ec39976f0cc38625cf74"
     ],
     [
       "glass.mjs",
@@ -248,7 +248,7 @@ const generation = {
     ],
     [
       "index.html",
-      "cecbf560b60fa70ad87adf518f4a5b12333bce1ef04c23925b1d924c1e1e6c9a"
+      "fca6849f9e756fbd5a066e62f8e70509787c66caf44a33fa3dfb0ab158bedc9a"
     ],
     [
       "invitation.css",
