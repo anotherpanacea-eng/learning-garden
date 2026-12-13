@@ -105,8 +105,10 @@ def table(page, number, manual=False):
     if number == 4:
         pip = faces.get_by_role('button', name='Pip')
         expect(pip).to_have_attribute('aria-pressed', 'true')
+        expect(page.locator('#counter-reply')).to_contain_text('whiskers')
         pip.press('Space')
         expect(pip).to_have_attribute('aria-pressed', 'false')
+        expect(page.locator('#counter-reply')).to_have_text('Tap a plate.')
     if manual:
         first_helpings(page)
     else:

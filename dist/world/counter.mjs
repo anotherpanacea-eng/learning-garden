@@ -129,8 +129,10 @@ export function attachCounter(round, farms, refresh, audio) {
     if (i < 0) return;
     quiet();
     stage.tickle(i);
-    e.target.setAttribute('aria-pressed', String(stage.hasCream(i)));
-    audio.playSound(stage.hasCream(i) ? 250 : 720, stage.hasCream(i) ? 900 : 320, .22);
+    const wearing = stage.hasCream(i);
+    e.target.setAttribute('aria-pressed', String(wearing));
+    if (i === 0 && reply.textContent === pack.seconds) text('Tap a plate.');
+    audio.playSound(wearing ? 250 : 720, wearing ? 900 : 320, .22);
   });
 
   function drawTools() {
@@ -589,6 +591,7 @@ export function attachCounter(round, farms, refresh, audio) {
     stage?.destroy();
     stage = null;
     picture.replaceChildren();
+    faces.replaceChildren();
     view.hidden = true;
     window.speechSynthesis?.removeEventListener('voiceschanged', updateVoice);
   }

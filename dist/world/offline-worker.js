@@ -1,6 +1,6 @@
 /* Generated for dist/world by scripts/build-world-offline.mjs. */
 const generation = {
-  "fingerprint": "4999353857e36c9a18a8700a565b4b144bba5b0adb82c7081362054a63eea8bc",
+  "fingerprint": "4ae13c874e6ca1bc45c4f27549c7157ea3c768f6aa273bf4e3491aee07eb09da",
   "assets": [
     [
       "archive-core.mjs",
@@ -172,7 +172,7 @@ const generation = {
     ],
     [
       "counter.mjs",
-      "1da089a6e4b62f08a0c6e42729115f8902148896e911170cac73222ccbd17e47"
+      "7ed73974ee21f09e0c49434cb66ae1fa4d49ea01dd39db06d6c8727120e1445c"
     ],
     [
       "craft-picture.mjs",
