@@ -12,6 +12,15 @@ The factory is three things: a list of task types (§3), a work order format (§
 
 ## 2. Seats
 
+**Codex orchestrates the work.** The owner sets priorities and retains the owner decisions in §5. The root Codex session on the owner’s machine owns the active plan, integration, verification and release. Other models can investigate, write specs, build assigned slices or review independently. No worker delegates, expands scope, pays for services, merges or deploys on its own.
+
+1. Codex selects a small question from admitted work, checks the source revision and assigns one writer per path. In the dispatch brief name the expected output, evidence, budget and stop condition. Read-only reviewers need no write grant.
+2. Use scripts for exact counts, a small model for a bounded classification, and a stronger independent model for disputed judgments. Use the available approved model for the role. Record the actual reviewer and revision. If the required review is unavailable, keep that change pending and advance independent work.
+3. A worker returns its result, sources, checks and unresolved questions to Codex. If evidence is missing or scope collides, stop that assignment and return the conflict. Codex verifies the claim against the pinned input, reconciles differences and narrows or reroutes only the unresolved part. An author cannot clear their own work.
+4. Codex decides what to integrate under the existing admission and review rules, tests the combined tree and records the outcome in the PR. Keep rejected proposals out of the game. A passing schema alone never authorizes a change.
+
+Use the pilot in §8 to test this division of work.
+
 A seat is a model in a setting. A task type names the lowest tier that may take it. A higher tier may always take a lower task.
 
 | Tier | Seats today | Can | Cannot |
@@ -66,7 +75,7 @@ A work order is one unit of one task type. It is small enough for one seat in on
 }
 ```
 
-**Rules for every order.**
+**Rules for every order.** Send the evidence required, effort limit and stop condition alongside the order in the Codex brief. For the example above, return cited lines from the spec and text in one read-only analysis pass. Stop and flag missing inputs.
 
 - **Pinned inputs.** An order names commits and files. A seat reads nothing else it needs to judge. The output records the commit it read.
 - **Places.** Use stop IDs from dist/world/content/valley.json and an optional sublocation such as the Loft. SITES lists only repairs. A proposed home can cite 666 §4. For no fit use a null place, fit 0 and an open question. Do not invent a stop. Families come from the strand plan.
@@ -108,7 +117,7 @@ I4 runs after a first TOPIC-TRIAGE pass, because it reads its results.
 
 ## 8. First batch, proposed
 
-**Run a small pilot first.** On an admitted task try a single PACK-RECON on pack-276 and FIVE-TEST on the actual market draft. Ask for one decision the Loft builder can use, the evidence for it and the unresolved gaps. Compare one pinned topic with a real home and one without a fit. Check manually against §5 before investing in generalized schemas. A missing research record stays unresolved. A pack’s act needs human review because the generated strand counts alone cannot assign it to Act II.
+**Run a small pilot first.** On an admitted task try a single PACK-RECON on pack-276 and FIVE-TEST on the actual market draft. Compare a rehearsal idea and the ticket table proposed in spec 666 §3 against the farm reader and synthetic fixtures only. Never send player saves to a model. Ask for one decision the Loft builder can use, the evidence for it and the unresolved gaps. Compare one pinned topic with a real home and one without a fit. Check manually against §5 before investing in generalized schemas. A missing research record stays unresolved. A pack’s act needs human review because the generated strand counts alone cannot assign it to Act II.
 
 Expand only if that pilot changes or verifies the playable plan. After F1, possible parallel work includes
 
@@ -116,7 +125,8 @@ Expand only if that pilot changes or verifies the playable plan. After F1, possi
 - **Tier C:** TOPIC-TRIAGE over the five strands' 270 topics.
 - **Tier B:** PACK-RECON for the Act II packs; FIVE-TEST on drafts 633, 635 and 636.
 - **Fable and Astra:** I1, I2, I3.
-- **Codex and Claude:** the Act II milestone slices of spec 666 §3, and review of everything above.
+- **Tier A peers:** write assigned specs or builds and independently review work by a different author under §5.
+- **Codex:** orchestrate the Act II milestone, assign builds and independent reviews, and integrate accepted results.
 
 ## 9. Pre-spec checks
 
