@@ -143,7 +143,7 @@ Cost if API use were ever approved for adult-only work (for example, batch-makin
 
 ## 9. Done when
 
-Both record sheets are filled (§4 steps 0 to 5 and §4a), the frames and clips are in the media folder, and a short follow-up PR adds a findings section to this spec with the owner's choice from §7. That closes fleet card LG-90.
+Both record sheets are filled (§4 steps 0 to 5 and §4a), the frames and clips are in the media folder, and a short follow-up PR adds a findings section to this spec with the owner's choice from §7. Fleet card LG-90 closed on the desk work (this spec plus the 2026-12-13 fact refresh; owner, 2026-12-13); the owner runs the test himself, with no new card.
 
 ## 10. Review
 
