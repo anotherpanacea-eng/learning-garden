@@ -32,6 +32,8 @@ def play(page):
     expect(petals).to_have_text('0')
     assert records(page) == empty
     page.get_by_role('button', name='Pick a moonpetal', exact=True).press('Enter')
+    expect(page.locator('.just-picked #bag-petal')).to_have_text('1')
+    assert not page.locator('.just-picked').evaluate('el => el.getAnimations().length')
     expect(petals).to_have_text('1')
     expect(page.locator('#visit-status')).to_have_text('Farm saved.')
     first = records(page)
@@ -42,6 +44,8 @@ def play(page):
     assert records(page) == first, 'starting a walk must not save a pickup'
     expect(acorns).to_have_text('1')
     expect(petals).to_have_text('1')
+    expect(page.locator('.just-picked #bag-acorn')).to_have_text('1')
+    expect(page.locator('.just-picked')).to_have_count(1)
     expect(page.locator('#round-world-message')).to_contain_text('Picked an acorn.')
     expect(page.locator('#visit-status')).to_have_text('Farm saved.')
     picked = records(page)

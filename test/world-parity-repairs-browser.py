@@ -18,14 +18,17 @@ route_help = '''async target => {
     window.testMap = {map, routeTo, canStand};
   }
   const {map, routeTo} = window.testMap;
+  const {pickups} = await import('./cauldron-core.mjs');
   const {hero, camera} = window.__worldWalk();
   const route = routeTo(map, hero, {x:target[0],y:target[1]}) ?? [];
-  // The controls float over the map, so skip points a control covers.
+  // Travel needs bare ground. A tap on the flower halfway to the Library
+  // would gather it and correctly trigger the unsaved-visit warning.
   const canvas = document.querySelector('#game canvas');
   const box = canvas.getBoundingClientRect();
   const open = point => document.elementFromPoint(box.x + (point.x - camera.x) * box.width / camera.width,
     box.y + (point.y - camera.y) * box.height / camera.height) === canvas;
-  return route.filter(point => Math.hypot(point.x - hero.x, point.y - hero.y) > 39 &&
+  return route.filter(point => !pickups.some(p => p.x === point.x && p.y === point.y) &&
+    Math.hypot(point.x - hero.x, point.y - hero.y) > 39 &&
     point.x > camera.x + 4 && point.x < camera.x + camera.width - 4 &&
     point.y > camera.y + 4 && point.y < camera.y + camera.height - 4 && open(point)).at(-1);
 }'''

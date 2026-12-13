@@ -14,6 +14,7 @@ touch = walking['touch']
 
 
 def reach(page, x, y, label):
+    """Perform the named action, using the nearby button only if the tap did not already do it."""
     item = {'Pick a moonpetal': 'petal', 'Pick an acorn': 'acorn',
             'Pick a mushroom': 'mushroom', 'Pick a shell': 'shell'}.get(label)
     if item:

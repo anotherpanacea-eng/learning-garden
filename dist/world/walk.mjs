@@ -353,7 +353,7 @@ class FarmScene extends Phaser.Scene {
   showTarget({x, y, pickup}, reachable) {
     this.targetTimer?.remove();
     this.target.clear();
-    if (pickup) {
+    if (pickup && reachable) {
       this.target.fillStyle(0xffee85, .64).fillCircle(x, y-15, 22)
         .lineStyle(5, 0x965629).strokeCircle(x, y-15, 23)
         .lineStyle(3, 0xfffbc7).strokeCircle(x, y-15, 23);
@@ -391,6 +391,7 @@ class FarmScene extends Phaser.Scene {
       this.advance(x * budget / distance, y * budget / distance, true);
       return;
     }
+    if (this.route.at(-1)?.pickup && this.cauldron.modalOpen()) this.stopWalking();
     while (budget > 0 && this.route.length) {
       const point = this.route[0];
       const dx = point.x - this.hero.x, dy = point.y - this.hero.y;

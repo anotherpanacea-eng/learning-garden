@@ -1069,6 +1069,12 @@ export function attachCauldron(scene) {
   let pressed;
   action.addEventListener('pointerdown', () => { pressed = nearby; });
   action.addEventListener('pointercancel', () => { pressed = null; });
+  action.addEventListener('blur', () => { pressed = null; });
+  // An abandoned mouse press ends elsewhere without a click. A touch can
+  // send pointerleave even on a successful tap, so check the release.
+  window.addEventListener('pointerup', e => {
+    if (pressed && !action.contains(e.target)) pressed = null;
+  });
   action.addEventListener('keydown', e => {
     if (e.key !== 'Enter' && e.key !== ' ') return;
     if (e.repeat) e.preventDefault();
