@@ -191,3 +191,24 @@
   #valley[data-view=map] #errand:has(.use-again) #where { margin: 0; }
   #valley[data-view=map] #errand:has(.use-again) #day-actions { grid-area: auto / 1 / auto / -1; }
 }
+
+/* Keep the two errands together on the map. In short landscape this
+   fills the facing page without moving a single travel destination. */
+#map-jobs { display: contents; }
+#valley[data-view=map] #map-jobs { display: grid; align-content: start; gap: 7px; }
+#repair-walk {
+  display: flex; gap: 8px; align-items: center; justify-content: center;
+  padding: 3px 7px; color: #4d2a17;
+  border: 2px solid #995525; border-radius: 16px;
+  background: linear-gradient(110deg,#ffd16b,#fff3c5 80%);
+  font-weight: 700; line-height: 1.12;
+}
+#repair-walk svg { flex: none; width: 30px; height: 30px; }
+#repair-walk .stamp { flex: none; height: 32px; max-width: 44px; }
+#repair-walk span:not(.stamp) { font-size: .85em; }
+@media (max-width: 479px), (max-height: 450px) {
+  #valley[data-view=map] #map-jobs { gap: 4px; }
+  #repair-walk { gap: 4px; font-size: .9rem; padding: 2px 4px; }
+  #repair-walk .stamp { height: 29px; }
+  #valley[data-view=map] #where { font-size: 1rem; }
+}

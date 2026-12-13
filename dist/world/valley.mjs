@@ -140,7 +140,7 @@ export function attachValley(scene, round, farms, library, audio) {
   scene.hero.add(carried);
   const cafe = places.get('cafe'), ferry = places.get('ferry');
   const marsh = places.get('marsh');
-  const moth = attachMoth(scene, audio, here, open);
+  const moth = attachMoth(scene, audio, here, open, showDestination);
 
   function lead(repairs = false) {
     const {phase = 'paper', colour, lantern} = round.day ?? {};
@@ -185,6 +185,12 @@ export function attachValley(scene, round, farms, library, audio) {
   destination.id = 'delivery-destination';
   map.append(destination);
   map.setAttribute('aria-describedby', destination.id);
+  function showDestination() {
+    const phase = round.day?.phase ?? 'paper';
+    const cues = {paper: round.isMended('barn') ? 'Farm' : '', candle: 'Farm', hang: 'Café',
+      cloth: 'Mill', trim: 'Mill', fly: 'Ferry'};
+    destination.textContent = phase === 'paper' || moth.leading ? cues[phase] ?? '' : '';
+  }
   const workbench = document.createElement('canvas');
   workbench.width = 1040;
   workbench.height = 480;
@@ -240,9 +246,7 @@ export function attachValley(scene, round, farms, library, audio) {
     byId('mail-bag').hidden = !round.mail?.carried;
     if (round.mail?.carried) envelope(carried, -20, -14, round.mail.carried);
     document.body.classList.toggle('dusk', phase === 'dusk');
-    const cues = {paper: round.isMended('barn') ? 'Farm' : '', candle: 'Farm', hang: 'Café',
-      cloth: 'Mill', trim: 'Mill', fly: 'Ferry'};
-    destination.textContent = cues[phase ?? 'paper'] ?? '';
+    showDestination();
     if (phase === 'hang') {
       carried.lineStyle(1.5, 0x55372a).lineBetween(17, -32, 20, -24);
       lantern(carried, colour, 20, -16, .55);
@@ -470,10 +474,12 @@ export function attachValley(scene, round, farms, library, audio) {
     panel.dataset.view = dawn ? 'morning' : watching ? 'evening' : folded ? 'caption' : 'map';
     byId('valley-title').textContent = dawn ? (souvenir ? 'Rabbit’s note' : 'Good morning') :
       watching ? 'The last boat' : folded ? current.name : 'Willowbank Valley';
+    repair.hidden = true;
     if (view === 'map') {
+      scene.cauldron.repairButton(repair);
       const cue = document.createElement('span');
       cue.id = 'map-next';
-      cue.textContent = 'Next · ' + next.name;
+      cue.textContent = repair.hidden ? 'Boat · ' + next.name : 'Repairs ↓';
       byId('valley-title').append(cue);
     }
     if (dawn && souvenir) {
@@ -484,7 +490,7 @@ export function attachValley(scene, round, farms, library, audio) {
     unfold.hidden = !folded && !watching;
     evening.hidden = !watching;
     if (watching) stopEvening = playEvening(evening, day, audio);
-    byId('where').textContent = folded ? '' : day.phase === 'dusk' ? 'Evening in Willowbank' : next.name;
+    byId('where').textContent = folded ? '' : day.phase === 'dusk' ? 'Evening in Willowbank' : 'Last boat · ' + next.name;
     const kept = view === 'kept';
     byId('day-text').textContent = reaction ||
       (visiting ? localStory(current, day) : dayCue(day, ready, instruction));
@@ -632,10 +638,19 @@ export function attachValley(scene, round, farms, library, audio) {
     if (panel.open) focusPlay();
   }
 
+  const repair = byId('repair-walk');
+  repair.addEventListener('click', () => {
+    const target = scene.cauldron.guideTarget(scene.hero);
+    if (!target || repair.hidden || panel.dataset.view !== 'map') return;
+    panel.close();
+    scene.followArrow(target);
+  });
+
   function focusPlay() {
     if (panel.dataset.view === 'map') {
       const [next] = content.steps[round.day?.phase ?? 'paper'];
-      buttons.get(places.get(next)).focus({preventScroll: true});
+      const focus = repair.hidden ? places.get(next) : here() ?? places.get('farm');
+      buttons.get(focus).focus({preventScroll: true});
       return;
     }
     const first = byId('river-controls').hidden ? actions.firstElementChild : byId('river-shine');
@@ -668,7 +683,8 @@ export function attachValley(scene, round, farms, library, audio) {
   panel.addEventListener('close', () => {
     if (panel.open) return;
     stopScene();
-    if (!document.querySelector('dialog[open]') && document.activeElement !== byId('wick-go')) map.focus({preventScroll: true});
+    if (!document.querySelector('dialog[open]') && document.activeElement !== byId('wick-go') &&
+        document.activeElement !== byId('farm-action')) map.focus({preventScroll: true});
   });
   function reset() {
     mill.close();

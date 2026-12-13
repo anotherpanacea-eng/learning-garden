@@ -475,11 +475,11 @@ export function attachCauldron(scene) {
   }
 
   const nest = attachNest({playSound, stopNotes});
-  let showingPickup = false, showingEgg = false;
+  let pickupAt, showingEgg = false;
   let lastCount;
   function announce(text, picture, kind) {
     lastCount?.classList.remove('just-picked');
-    showingPickup = kind === 'pickup';
+    pickupAt = kind === 'pickup' ? {x: scene.hero.x, y: scene.hero.y} : null;
     showingEgg = kind === 'egg';
     describe(worldMessage, text, picture);
   }
@@ -543,6 +543,7 @@ export function attachCauldron(scene) {
         nearby = actor;
       }
     }
+    if (pickupAt && (day?.open || Math.hypot(hero.x - pickupAt.x, hero.y - pickupAt.y) > scene.farm.size)) announce('');
     if (showingEgg && nearby?.id !== 'egg') announce('');
     const label = nearby?.label ?? '';
     if (action.textContent !== label) {
@@ -796,6 +797,22 @@ export function attachCauldron(scene) {
     return best;
   }
 
+  function repairButton(button) {
+    const target = guideTarget(scene.hero);
+    button.hidden = !target;
+    if (!target) return;
+    const name = target.portion ?? (target.id === 'barn' ? 'Pip' : 'the ' + (names[target.id] ?? target.id));
+    const verb = nearby === target ? 'Back to ' : scene.flying ? 'Fly to ' : 'Walk to ';
+    button.replaceChildren(button.querySelector('svg'), 'Repairs · ' + verb + name,
+      portrait(scene, target.item ?? target.id));
+  }
+
+  function actorAt(point, direct) {
+    return actors.find(actor => hits(actor, point)) ?? direct ??
+      actors.find(a => (!scene.flying || a.id === 'egg') && a.marker.visible && (a.onBuilding?.(point) ||
+        (Math.abs(point.x - a.marker.x) < (a.moored ? 28 : 21) && point.y > a.marker.y - 45 && point.y < a.marker.y + 10)));
+  }
+
   function activate(actor) {
     if (!actor || !actor.marker.visible || request.open || panel.open || library.open || nest.open || farms.modalOpen()) return;
     const hadFocus = document.activeElement === action;
@@ -835,7 +852,7 @@ export function attachCauldron(scene) {
       announce(broomLesson ? 'The coven taught you to fly.' : 'You found a warm dragon egg!', actor.icon, broomLesson ? null : 'egg');
       playSound(630);
     } else {
-      if (showingPickup) announce('');
+      if (pickupAt) announce('');
       if (actor.site) {
         requestId = actor.id;
         seen.add(actor.id);
@@ -1166,7 +1183,7 @@ export function attachCauldron(scene) {
     setNearby,
     cancelDrag,
     interrupt() { day.moth.interrupt(); day.herons.pause(); day.stopCalls(); nest.pause(); breakfast.pause(); },
-    guideTarget,
+    guideTarget, repairButton, actorAt,
     // The arrow hands over to the action button once its target is in reach.
     actionable: actor => actor !== null && actor === nearby,
     modalOpen: () => sky.open || day.open || request.open || panel.open || library.open || nest.open || farms.modalOpen(),
@@ -1180,9 +1197,7 @@ export function attachCauldron(scene) {
     },
     target(point, hero, direct) {
       if (typeof direct === 'function') return direct();
-      const actor = actors.find(actor => hits(actor, point)) ?? direct ??
-        actors.find(a => (!scene.flying || a.id === 'egg') && a.marker.visible && (a.onBuilding?.(point) ||
-          (Math.abs(point.x - a.marker.x) < (a.moored ? 28 : 21) && point.y > a.marker.y - 45 && point.y < a.marker.y + 10)));
+      const actor = actorAt(point, direct);
       if (!actor) return point;
       if (Math.hypot(actor.x - hero.x, actor.y - hero.y) > reach) return actor;
       activate(actor);

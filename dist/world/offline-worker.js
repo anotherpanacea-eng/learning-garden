@@ -1,6 +1,6 @@
 /* Generated for dist/world by scripts/build-world-offline.mjs. */
 const generation = {
-  "fingerprint": "96900b876ccfcbb9fbbf5a4ebc157e70a70e49f0d893d4d4cf7563a6d40538bb",
+  "fingerprint": "c1510264f9e103828427e75f2cf6d721f9b911105360ffca362a97cb78fb2b69",
   "assets": [
     [
       "archive-core.mjs",
@@ -104,7 +104,7 @@ const generation = {
     ],
     [
       "cauldron.mjs",
-      "61705a79a418338bd5ef6e8501adf721eb1fc77e2e119f7df984dbfd4b732ec7"
+      "a2af08c0cdaf971223cc69c4df2961289491974c0e3074e8de4afff77b1c3e5f"
     ],
     [
       "clockwork-core.mjs",
@@ -220,7 +220,7 @@ const generation = {
     ],
     [
       "handwork.css",
-      "001b58370798a8cbcd202a6bbbd41ef3396e6024cce0aa470b46fe4fc111dc50"
+      "28dc3639536ea07304bb2b93be7a55d70146599e693df9e48723cffa14266194"
     ],
     [
       "handwork.mjs",
@@ -248,7 +248,7 @@ const generation = {
     ],
     [
       "index.html",
-      "9ad0d89dd7c743d97b3142ebe0364dd3fd2f0af806c6c1dd253f4d9b8ca39e76"
+      "eeef4ae345d0f3c33e93728808f9fd16f8f77ef27370b90ba0cd0350961bef7f"
     ],
     [
       "invitation.css",
@@ -328,7 +328,7 @@ const generation = {
     ],
     [
       "moth.mjs",
-      "3996974da9e2aea124f06b119a3fdf0a41aaf56afd6eda2053a678f1932a4a4e"
+      "49b9583c0e6888c3960f600432c0b17c899523c3796563d82f2d56a45c311e84"
     ],
     [
       "narration.mjs",
@@ -488,7 +488,7 @@ const generation = {
     ],
     [
       "valley.mjs",
-      "4e786b13481bc213361125a9c9abbce50f91b743d0f04c59f97eace0c40310ce"
+      "88f432b43db4142cba77ee8f112493802687ee5ea7da00790eaa357ef15c5232"
     ],
     [
       "vendor/phaser.esm.min.js",
@@ -560,7 +560,7 @@ const generation = {
     ],
     [
       "walk.mjs",
-      "dd6407110725c45a795e22cb721ddad5b3d5caa4e87fece0767f99c5ecd36504"
+      "8ca54a9e6e78f89fe6c9f3378684c66506505febe8190a076b3857436ef1d8c0"
     ],
     [
       "whale.css",

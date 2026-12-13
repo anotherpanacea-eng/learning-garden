@@ -72,7 +72,7 @@ function makeWick(scene) {
   return {paint, show, hide, ring};
 }
 
-export function attachMoth(scene, audio, here, open) {
+export function attachMoth(scene, audio, here, open, showDestination) {
   const go = byId('wick-go'), toggle = byId('wick-toggle'), bell = byId('wick-bell');
   const answer = byId('wick-answer'), label = go.querySelector('span');
   const wick = makeWick(scene);
@@ -96,9 +96,11 @@ export function attachMoth(scene, audio, here, open) {
     if (!icon.parentElement) button.prepend(icon);
   }
   function select(useMoth) {
+    if (scene.route.at(-1)?.guide) scene.stopWalking();
     interrupt();
     leading = Boolean(useMoth && target);
     if (leading) audio.stopHearing();
+    showDestination();
     byId('guide').classList.toggle('lit-path', leading);
     scene.fitCamera();
     toggle.hidden = !target;
