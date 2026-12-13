@@ -1,6 +1,6 @@
 /* Generated for dist/world by scripts/build-world-offline.mjs. */
 const generation = {
-  "fingerprint": "88741c2d5a803925f182f8568523108c54e670dceba00e235463991888590fcb",
+  "fingerprint": "3bc6eda22edeca1a4062d7828377cc2138d41e04c5490498912720d29c02972c",
   "assets": [
     [
       "archive-core.mjs",
@@ -76,11 +76,11 @@ const generation = {
     ],
     [
       "bookstall.css",
-      "19087ec3a532257ab217a7534e25295b741a5327081d1552facf20e5a97cb91f"
+      "4baf7a59a888f33de6dc8c946f8464c933f553d7423635a38f345ea3be2b4d93"
     ],
     [
       "bookstall.mjs",
-      "33ca62d23bb068482216289054f427c13f772b2bb6e9f2a7f0874148044a6389"
+      "5b6bdb9db0b5516c8109fb0ab150e376f44c81c2b24a6d8e8c659de9986c1113"
     ],
     [
       "breakfast-stage.mjs",
@@ -104,7 +104,7 @@ const generation = {
     ],
     [
       "cauldron.mjs",
-      "a1a27801f8abf0798005eb15ffcf9b9b8512fd8dc62d9f64aa6d33db23ff06c0"
+      "4e863c898829933261baec602f1f181bcc17df6faf207d56ecc00cd3e9cf2674"
     ],
     [
       "clockwork-core.mjs",
@@ -132,7 +132,7 @@ const generation = {
     ],
     [
       "content/bookstall.json",
-      "4b3f5cf0d1c816aa16837f5eda8ad17bd0323d6132d2b76d14e58b1194d19e97"
+      "a62e27f27bb394b1e12aa32535b1a5c69c836deefd7d2c3d5793068a94d21082"
     ],
     [
       "content/first-page.json",
@@ -212,7 +212,7 @@ const generation = {
     ],
     [
       "glass.mjs",
-      "444f80e88fecf0c278cc172902d0c31771e0e54885edb9cf1c05f98c09afa3c5"
+      "fd5a2546f992296970e1be2479c838495364d0fb05cd35da91661b179b698888"
     ],
     [
       "guide-voice.mjs",
@@ -248,7 +248,7 @@ const generation = {
     ],
     [
       "index.html",
-      "dff942ecb76ee198945c56426f2006894ed3a394331d6c63814881794fe46899"
+      "ade66ce20bf5901465405aea8cba1a2b7548afface09bbf83c40460214a82379"
     ],
     [
       "invitation.css",
@@ -553,6 +553,14 @@ const generation = {
     [
       "wick.mjs",
       "2c27397e374a9836eb751d0fb53ced73bb15c51011547fe1a885ed472fd35816"
+    ],
+    [
+      "windows.css",
+      "3c57cca025c7ab508f91a80cc57d8f7d3fd8ab70552d71e51eada50b2935615c"
+    ],
+    [
+      "windows.mjs",
+      "116fc72f35286555feb93016e9c1612c35aab42aead8cee1d51809f95c88bf19"
     ]
   ]
 };

@@ -22,6 +22,7 @@
   <link rel="stylesheet" href="./shadow.css">
   <link rel="stylesheet" href="./herons.css">
   <link rel="stylesheet" href="./letter-cat.css">
+  <link rel="stylesheet" href="./windows.css">
   <link rel="stylesheet" href="./nest.css">
   <link rel="stylesheet" href="./breakfast.css">
 </head>
@@ -385,6 +386,43 @@
     </div>
   </dialog>
 
+  <dialog id="paris-windows" aria-labelledby="window-title">
+    <div class="dialog-heading">
+      <h1 id="window-title" tabindex="-1">At the windows</h1>
+      <button type="button" id="window-sound" data-mute-world aria-label="Mute world sounds" aria-pressed="false"></button>
+      <button type="button" id="window-close" aria-label="Back to the bookstall">×</button>
+    </div>
+    <div id="window-desk">
+      <figure>
+        <div id="window-frame" tabindex="0" role="group" aria-label="Look for two people at their windows"
+             aria-describedby="window-directions window-reply"></div>
+        <figcaption>Quai des Grands-Augustins · Paris, 1910</figcaption>
+      </figure>
+      <div id="window-folio">
+        <p id="window-reply" role="status"></p>
+        <div id="window-pair">
+          <button type="button" id="window-high" aria-expanded="false">
+            <span class="shutters" aria-hidden="true">
+              <canvas width="256" height="256"></canvas>
+              <i></i><i></i>
+            </span>
+            <span>By the roof</span>
+          </button>
+          <button type="button" id="window-low" aria-expanded="false">
+            <span class="shutters" aria-hidden="true">
+              <canvas width="256" height="256"></canvas>
+              <i></i><i></i>
+            </span>
+            <span>By the sign</span>
+          </button>
+        </div>
+        <p id="window-help">Open a shutter for a closer look.</p>
+        <button type="button" id="window-again">Start again</button>
+        <span id="window-directions">Tap or drag on the photo. Or use arrow keys, then Enter.</span>
+      </div>
+    </div>
+  </dialog>
+
   <dialog id="bookstall" aria-labelledby="book-title">
     <div class="dialog-heading">
       <h1 id="book-title">Lucie’s bookstall</h1>
@@ -416,6 +454,7 @@
           <div id="book-tools">
             <button id="book-lens">Put glass away</button>
             <button id="book-keep">Bookmark</button>
+            <button type="button" id="book-seek" hidden>Find two people</button>
           </div>
         </div>
         <div id="book-calendar" hidden>
@@ -453,6 +492,7 @@
           <div id="book-slip">
             <span id="book-sketch"></span>
             <h2 id="book-question" aria-live="polite"></h2>
+            <button type="button" id="book-find" hidden>Look closer</button>
           </div>
           <p id="book-ask">Which clue can tell us?</p>
           <div id="book-stamps" role="group" aria-labelledby="book-ask" aria-describedby="book-question">

@@ -360,7 +360,7 @@ export function attachCauldron(scene) {
   const mixControls = byId('mix-controls');
   const marks = byId('jug-marks');
   const stirButton = byId('stir');
-  for (const id of ['map-sound', 'mill-sound', 'counter-sound', 'reed-sound', 'quay-sound', 'book-sound', 'keeper-sound', 'clockwork-sound', 'shadow-sound', 'nest-sound', 'breakfast-sound', 'heron-sound', 'cat-sound']) byId(id).append(byId('mute-world').querySelector('svg').cloneNode(true));
+  for (const id of ['map-sound', 'mill-sound', 'counter-sound', 'reed-sound', 'quay-sound', 'book-sound', 'keeper-sound', 'clockwork-sound', 'shadow-sound', 'nest-sound', 'breakfast-sound', 'heron-sound', 'cat-sound', 'window-sound']) byId(id).append(byId('mute-world').querySelector('svg').cloneNode(true));
   const muteButtons = document.querySelectorAll('[data-mute-world]');
   const hear = byId('hear-request');
   const hearHelp = byId('hear-help');

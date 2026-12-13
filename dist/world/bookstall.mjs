@@ -2,6 +2,7 @@ import {stamp} from './archive-core.mjs';
 import {mountStall, markArt, envelopeArt, catArt} from './bookstall-scene.mjs';
 import {attachGlass} from './glass.mjs';
 import {attachLetterCat} from './paper-fish.mjs';
+import {attachWindows} from './windows.mjs';
 
 const el = name => document.getElementById('book-' + name);
 const pressed = (name, value) => el(name).setAttribute('aria-pressed', String(value));
@@ -10,13 +11,14 @@ export function attachBookstall(round, farms, refresh, audio) {
   const dialog = document.getElementById('bookstall');
   const react = mountStall(el('stall'));
   const cat = attachLetterCat(round, audio);
+  const windows = attachWindows(audio);
   const stamped = new Set();
   const note = document.createElement('span');
   note.textContent = 'One for the cat!';
   note.hidden = true;
   el('cat').append(catArt(), note);
   const stamps = [...el('stamps').children];
-  const hint = 'Tap the photo, drag the glass or use the arrow keys.';
+  const hint = 'Drag or use the arrow keys. To bookmark a view, choose Boat, Windows or Railing.';
   let visit = 0, pack, glass, selected, visible, dates, overlay, questions;
   let slip, practice, returnTop, returnButton;
   const current = () => overlay === 'help' ? practice : slip;
@@ -36,7 +38,20 @@ export function attachBookstall(round, farms, refresh, audio) {
     if (dialog.open && !dialog.contains(document.activeElement)) el('cat').focus({preventScroll: true});
   });
 
+  function offerSearch() {
+    const inLetter = !overlay && questions && pack.slips[slip.index].id === 'windows';
+    el('find').hidden = !inLetter;
+    el('seek').hidden = !!overlay || dates || inLetter || selected?.id !== 'windows';
+  }
+  function search(event) {
+    glass.cancel();
+    windows.open(el('photo'), event.currentTarget);
+  }
+  button('seek', search);
+  button('find', search);
+
   function tools() {
+    offerSearch();
     el('lens').textContent = visible ? 'Put glass away' : 'Show glass';
     for (const {id} of pack.details) pressed(id, id === selected?.id);
     el('detail').textContent = selected?.text ?? hint;
@@ -102,6 +117,7 @@ export function attachBookstall(round, farms, refresh, audio) {
     const {index} = current(), pages = letters(), item = pages[index];
     el('count').textContent = (overlay === 'help' ? 'Try ' : 'Letter ') + (index + 1) + ' of ' + pages.length;
     el('question').textContent = item.question;
+    offerSearch();
     el('sketch').replaceChildren(overlay === 'help' ? envelopeArt() : markArt(item.id));
     const names = overlay === 'help' ? ['Picture', 'Dates', 'Neither'] : ['Photo', 'Dates', 'Neither'];
     stamps.forEach((control, i) => control.replaceChildren(markArt(control.dataset.stamp), names[i]));
@@ -134,7 +150,7 @@ export function attachBookstall(round, farms, refresh, audio) {
     else slip = next;
     post();
     react('wake');
-    el('question').scrollIntoView({block: 'nearest'});
+    el('slip').scrollIntoView({block: 'nearest'});
     audio.playSound(350, 220, .09);
   }
   button('prev', () => turn(-1));
@@ -170,6 +186,7 @@ export function attachBookstall(round, farms, refresh, audio) {
     el('questions').setAttribute('aria-expanded', String(questions));
     el('questions').textContent = questions ? 'Close letters' : 'Questions';
     if (sorting && !source) post();
+    else offerSearch();
     dialog.scrollTop = 0;
   }
   function aside(name) {
@@ -207,6 +224,7 @@ export function attachBookstall(round, farms, refresh, audio) {
 
   function cleanUp() {
     ++visit;
+    windows.close();
     audio.stopHearing();
     audio.stopNotes();
     window.speechSynthesis?.removeEventListener('voiceschanged', hearing);

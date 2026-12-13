@@ -22,7 +22,7 @@ export const runtimePaths = Object.freeze([
   'voices/guide.mp3', 'voices/hints.mp3', 'voices/counts.mp3',
   'ask-around.mjs', 'ask-houses.mjs', 'ask-places.mjs', 'ask-street.mjs', 'voices/visits.mp3',
   'content/first-page.json', 'first-page-core.mjs', 'first-page.mjs', 'first-page.css', 'storm-window.mjs', 'keepers-map.mjs',
-  'content/bookstall.json', 'archive-core.mjs', 'bookstall.mjs', 'bookstall.css', 'bookstall-scene.mjs', 'glass.mjs',
+  'content/bookstall.json', 'archive-core.mjs', 'bookstall.mjs', 'bookstall.css', 'bookstall-scene.mjs', 'glass.mjs', 'windows.mjs', 'windows.css',
   'art/archive-paris-1910-ph8646.jpg',
   'letter-cat.mjs', 'cat-counter.mjs', 'paper-fish.mjs', 'letter-cat.css', 'art/lucies-counter.webp',
   'mooring.mjs', 'paper-quay.mjs',
