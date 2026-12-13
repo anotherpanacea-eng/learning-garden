@@ -16,6 +16,7 @@
   <link rel="stylesheet" href="./first-page.css">
   <link rel="stylesheet" href="./orchard.css">
   <link rel="stylesheet" href="./garden.css">
+  <link rel="stylesheet" href="./birthday.css">
   <link rel="stylesheet" href="./morning.css">
   <link rel="stylesheet" href="./invitation.css">
   <link rel="stylesheet" href="./moth.css">
@@ -329,6 +330,85 @@
       <button class="local-toy" id="market-open" type="button" hidden>Market</button>
       <button class="local-toy" id="garden-open" type="button" hidden>Garden book</button>
       <button id="visit-room"></button>
+    </div>
+  </dialog>
+
+  <dialog id="birthday" aria-labelledby="birthday-title">
+    <div class="dialog-heading">
+      <div>
+        <span>The autumn gathering · Willowbank café</span>
+        <h1 id="birthday-title" tabindex="-1">Ember’s birthday</h1>
+      </div>
+      <button id="birthday-sound" data-mute-world aria-label="Mute world sounds" aria-pressed="false"></button>
+      <button id="birthday-close" aria-label="Leave the birthday party">×</button>
+    </div>
+    <p id="birthday-wait" role="status"></p>
+    <div id="birthday-party" hidden>
+      <section id="party-window" aria-label="The birthday cake">
+        <div id="birthday-picture">
+          <canvas id="birthday-scene" width="1680" height="892" role="img"></canvas>
+          <button id="birthday-candle" aria-label="Blow on the candle"></button>
+          <button id="birthday-bell" aria-label="Ring the cake bell for a wish"></button>
+        </div>
+        <p id="birthday-words" role="status"></p>
+        <div id="party-ties" role="group" aria-label="Tie a bow on Pip">
+          <button id="birthday-wish">Make a wish</button>
+          <button id="birthday-blue">Blue bow</button>
+          <button id="birthday-gold">Gold bow</button>
+        </div>
+        <button id="birthday-story" aria-controls="birthday-tale" aria-expanded="false">Ask about the knots</button>
+        <p id="birthday-tale" hidden></p>
+        <div id="birthday-invite">
+          <h2>How many guests?</h2>
+          <div id="birthday-guests" role="group" aria-label="Invite guests"></div>
+        </div>
+        <p id="birthday-kept" role="status" hidden>Ember tied a ribbon to her chair for your idea.</p>
+      </section>
+      <section id="party-kitchen" aria-label="Pretend drinks tray">
+        <h2 id="birthday-recipe">One batch for two guests</h2>
+        <p id="birthday-portions">100 mL of cloud-water and 150 mL of star-water. Keep them in separate jars.</p>
+        <div id="birthday-jars">
+          <div class="party-glass">
+            <button id="birthday-cloud" class="birthday-scoop" type="button">
+              <strong>Cloud-water</strong>
+              <canvas width="420" height="356" aria-hidden="true"></canvas>
+              <b id="birthday-cloud-ml"></b>
+              <span>+ 50 mL</span>
+            </button>
+            <button id="birthday-less-cloud" aria-label="Take 50 mL of cloud-water back">− 50 mL</button>
+          </div>
+          <div class="party-glass">
+            <button id="birthday-star" class="birthday-scoop" type="button">
+              <strong>Star-water</strong>
+              <canvas width="420" height="356" aria-hidden="true"></canvas>
+              <b id="birthday-star-ml"></b>
+              <span>+ 50 mL</span>
+            </button>
+            <button id="birthday-less-star" aria-label="Take 50 mL of star-water back">− 50 mL</button>
+          </div>
+        </div>
+        <p id="birthday-limit">Each jar holds up to 500 mL.</p>
+        <div id="birthday-live">
+          <div class="party-row">
+            <button id="birthday-add">Add one batch</button>
+            <button id="birthday-empty">Empty jars</button>
+          </div>
+          <button id="birthday-check">Set out the tray</button>
+          <p id="birthday-reply" role="status"></p>
+          <div class="party-row">
+            <button id="birthday-help">Make one together</button>
+            <button id="birthday-share" hidden>Offer my tray idea</button>
+          </div>
+        </div>
+        <div id="birthday-example" hidden>
+          <div id="birthday-pairs"><div></div><div></div></div>
+          <p id="birthday-step" role="status"></p>
+          <div class="party-row">
+            <button id="birthday-back">Back to my tray</button>
+            <button id="birthday-next">Next scoop</button>
+          </div>
+        </div>
+      </section>
     </div>
   </dialog>
 
@@ -1183,6 +1263,7 @@
           <button id="counter-next" type="button">Next</button>
           <button id="counter-tune" type="button" hidden>My tune</button>
           <button id="counter-memory" type="button" hidden></button>
+          <button id="birthday-open" type="button" hidden>Ember’s birthday</button>
           <button id="counter-compare" type="button" hidden></button>
           <button id="counter-go" type="button"></button>
         </div>

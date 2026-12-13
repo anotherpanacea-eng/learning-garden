@@ -5,6 +5,7 @@ import {attachMooring, windowStory} from './mooring.mjs';
 import {envelope, hasArt, millCat, sprite, stamp} from './paint.mjs';
 import {giveToDot} from './reed-core.mjs';
 import {attachGarden} from './garden-book.mjs';
+import {attachBirthday} from './birthday.mjs';
 import {attachMarket} from './orchard.mjs';
 import {attachFirstPage} from './first-page.mjs';
 import {attachBookstall} from './bookstall.mjs';
@@ -128,7 +129,8 @@ function paintBridge(g, bridge) {
 export function attachValley(scene, round, farms, library, audio) {
   const {playSound} = audio;
   const mill = attachMill(round, farms, refresh, audio);
-  const counter = attachCounter(round, farms, refresh, audio);
+  const birthday = attachBirthday(scene, round, farms, refresh, audio);
+  const counter = attachCounter(round, farms, refresh, audio, birthday.open);
   const toCounter = byId('counter-open');
   const toMill = byId('mill-open'), near = byId('nearby-place');
   const crossing = scene.add.graphics().setDepth(-.65).setPosition(973, 668);
@@ -160,7 +162,7 @@ export function attachValley(scene, round, farms, library, audio) {
     if (panel.open) draw('arrival');
     else open('arrival');
     void counter.open('cafe', () => story.open());
-  }, market.open, garden.open);
+  }, {market, garden, birthday});
   const herons = attachHerons(round, audio, () => story.open());
   const toHeron = byId('heron-open');
   const heron = landmark(scene, 'marsh', marsh.x + 46, marsh.y + 3, 58, '🐦');
@@ -694,6 +696,7 @@ export function attachValley(scene, round, farms, library, audio) {
   });
   function reset() {
     mill.close();
+    birthday.close();
     counter.close();
     reed.close();
     garden.close();

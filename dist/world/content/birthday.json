@@ -1,0 +1,58 @@
+{
+  "arrival": "Ember has mentioned her birthday eleven times this week. “By accident,” she says.",
+  "wish": "Ember blows. The flame gets bigger. “I’m getting better at the wishing part.”",
+  "blue": "Bramble ties a blue bow on Pip. “Wasn’t that ribbon for the chairs?”",
+  "gold": "A golden rosette. Two long tails. Pip looks round. “Now I have three.”",
+  "tale": "“Who taught you those knots?” asks Pip.\n“My grandmother. She tied ribbons on the old paths so nobody got lost. Blue for one way, gold for another.”\nBramble goes a bit pink. “I just like the colors.”\nShe smooths Pip’s bow. “Mostly.”",
+  "match": "Ember counts the guests in pairs, then counts them again. Where did that dab of icing come from?",
+  "lesson": [
+    [
+      0,
+      0,
+      "The two jars are the same size. Each holds up to 500 mL. We measure how much liquid is inside in millilitres, or mL.",
+      "Start with cloud"
+    ],
+    [
+      50,
+      0,
+      "One scoop brings the cloud-water up to 50 mL. We need two scoops of cloud-water.",
+      "Another 50 mL"
+    ],
+    [
+      100,
+      0,
+      "50 + 50 = 100 mL of cloud-water. Now for the other jar.",
+      "Start with star"
+    ],
+    [
+      100,
+      50,
+      "One scoop of star-water. It needs three scoops in all.",
+      "Another 50 mL"
+    ],
+    [
+      100,
+      100,
+      "Two scoops in each jar. They look even. But star-water needs one more.",
+      "Another 50 mL"
+    ],
+    [
+      100,
+      150,
+      "One whole batch for two guests. Cloud has 100 mL. Star has 150 mL. Now let’s invite two more.",
+      "Add 100 mL to each"
+    ],
+    [
+      200,
+      250,
+      "Two pairs make four guests. We added 100 mL to each jar. Cloud has 100 + 100 = 200 mL. Star has only 250 mL. What’s missing?",
+      "One more star scoop"
+    ],
+    [
+      200,
+      300,
+      "Two whole batches for four guests. Cloud has 100 + 100 = 200 mL. Star has 150 + 150 = 300 mL. Try six guests on your own tray!",
+      "Try my tray"
+    ]
+  ]
+}

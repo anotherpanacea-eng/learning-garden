@@ -18,7 +18,7 @@ function loadCounter(kitchen) {
     kitchen ? import('./supper-scene.mjs') : import('./ribbon-scene.mjs')]);
 }
 
-export function attachCounter(round, farms, refresh, audio) {
+export function attachCounter(round, farms, refresh, audio, openBirthday) {
   // Bring supper along for this visit, independently of the book and gate.
   const firstLoad = loadCounter(true).catch(() => null);
   let supper;
@@ -42,6 +42,12 @@ export function attachCounter(round, farms, refresh, audio) {
   tables.id = 'supper-tables';
   gathering.append(tableTitle, tables);
   view.prepend(gathering);
+  const birthday = byId('birthday-open');
+  birthday.onclick = e => {
+    if (!stage || !kitchen || welcome() || example || drag) return;
+    interrupt();
+    openBirthday(e);
+  };
   const together = document.createElement('button');
   together.id = 'counter-together';
   together.type = 'button';
@@ -221,6 +227,7 @@ export function attachCounter(round, farms, refresh, audio) {
     next.hidden = Boolean(example) || welcome() && !tableServed;
     next.textContent = welcome() ? (round.story?.tables >= 6 ? pack.welcome.finish : pack.welcome.next) : 'Next';
     go.disabled = welcome() && tableServed && !example;
+    birthday.hidden = !kitchen || welcome() || Boolean(example);
     tune.hidden = kitchen || Boolean(example);
     tune.textContent = composing ? 'Puzzle' : 'My tune';
     help.setAttribute('aria-expanded', String(teaching()));
