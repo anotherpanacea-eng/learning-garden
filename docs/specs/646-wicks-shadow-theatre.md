@@ -48,3 +48,15 @@ For §8, in the [local graph](../../curriculum/marble/dependencies.json), mt_Oru
 ## Put a hat on Bear
 
 Start with the first potion. Defer and deliver once, come back, choose Invisibility and play. Try every trick twice, the left and right reversal, free movement, a missed release, a cancelled drag, two touches, a held key, a second cast during animation, a different loan, the cutout and help. Watch the stills. Listen for distinct notes and test mute during a phrase. Return to a held potion and an unfinished mix. Compare farm records. Try an old school, reload offline, change farms, rotate, check keyboard return and leave the game mid-cast. Replay the original cauldron, voice, invitation, repair, farm and offline journeys. Give a fresh player an errand without mentioning the theatre and see what they do twice.
+
+## Playtest correction · What’s in the lamp?
+
+[LG-91](https://github.com/anotherpanacea-eng/fleet-coordination/issues/1925). A phone visitor played Visions, lifted Wick and pressed **Try Invisibility**. They expected something to vanish. They saw the label change, put the moth back and tried Music instead. Neither choice cast a trick. The game had kept its rules but lost its audience.
+
+Let me see new magic *in the lamp* the moment I borrow it. Give each school its own little picture that reads in the still, including when there is no shadow. Keep it distinct from the solid cutout and from the stars on the rail. Carry it with the lamp. Keep the effect on the lamp, without making it look as if a picture alone casts the moth shadow.
+
+- Call the choice **Borrow Invisibility** or the corresponding school name. Make it clear how to return to my own magic. No automatic cast or replacement of a hat, even on the friend directly under the shadow.
+- With Wick lifted, tell me how to get the shadow back. With the moth in place, let me know that tapping the lamp or choosing a stop now gives the friend under the shadow the new trick. Keep the action obvious on the very next screen, including after putting Wick back. Keep the three positions, drag, keyboard and cutout experiment above. A peek at the example must give me my own show back.
+- Reproduce the visitor’s exact sequence in portrait. See what is ready, put Wick back and make Duck vanish and reappear with the lamp. Switch schools without disturbing anyone else’s hat. Check the seven little pictures, stills, sound off, touch, keyboard and short landscape. Protect the first repair, the unfinished potion and the farm record. No new school, assets to fetch, lesson, score or save fields.
+
+Same Act I encounter and study as above. The most useful contrast is the same lamp, the same position and the same magic, first with the light path clear, then with Wick in the way.
