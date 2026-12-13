@@ -1,4 +1,6 @@
 // The story belongs to this farm. Free play and the Library have their own records.
+import {plans as gardenPlans} from './garden-core.mjs';
+
 export const readings = ['short', 'longer', 'original'];
 const neighbours = ['cafe', 'bakery', 'library', 'post', 'gate', 'mill'];
 export function readStory(value) {
@@ -8,6 +10,7 @@ export function readStory(value) {
   if (Number.isInteger(value.tables) && value.tables > 0 && value.tables <= 6) story.tables = value.tables;
   if (value.page === true) story.page = true;
   if (value.market === true) story.market = true;
+  if (gardenPlans.includes(value.garden)) story.garden = value.garden;
   if (readings.includes(value.reading)) story.reading = value.reading;
   if (Array.isArray(value.asked)) {
     const asked = [...new Set(value.asked.filter(id => neighbours.includes(id)))];

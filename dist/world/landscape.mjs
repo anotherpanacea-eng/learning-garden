@@ -1,6 +1,7 @@
 // Willowbank, over the original 48 px Tiled grid. Only the walk model decides
 // where feet can go. The paint is baked once, including the varied brushwork.
 import {rng} from './core.mjs';
+import {seasonForMonth} from './garden-core.mjs';
 
 const tau = Math.PI * 2, north = -224;
 const flowers = 3, sand = 4, waterTile = 5, tree = 7, soil = 8, lightGrass = 9;
@@ -252,7 +253,11 @@ function glade(c) {
   }
 }
 
-function kitchenGarden(c, x, y, rand) {
+function kitchenGarden(c, x, y, rand, season) {
+  if (season !== 'summer') {
+    seasonalPlants(c, x, y, rand, season);
+    return;
+  }
   const row = Math.floor(y / 48);
   const shade = ['#457340', '#668541', '#527a44'][row % 3];
   for (let i = -1; i <= 1; i++) {
@@ -279,18 +284,71 @@ function kitchenGarden(c, x, y, rand) {
   }
 }
 
-function beds(c, eachTile) {
+// Small painted changes stay inside the original beds. The surrounding
+// evergreen valley and every walkable/pickable object retain their own season.
+function seasonalPlants(c, x, y, rand, season) {
+  for (const dy of [-11, 6, 22]) {
+    dab(c, season === 'winter' ? '#736b5a55' : '#66422d50', x, y + dy, 27, 2.4);
+    dab(c, season === 'winter' ? '#dce7d5bb' : '#efc17b55', x, y + dy - 2, 25, 1.3);
+  }
+  for (const dx of [-12, 11]) for (const dy of [-7, 13]) {
+    const a = x + dx + rand() * 4 - 2, b = y + dy + rand() * 3 - 1;
+    dab(c, '#62442d68', a + 1, b + 2, 7.5, 3);
+    if (season === 'spring') {
+      // Pea shoots uncurl around short twig supports; pale blossom catches light.
+      const stem = new Path2D(`M${a} ${b}q-3 -8 1 -16q6 -7 8 -1q-1 5 -5 2`);
+      stroke(c, stem, '#487453', 1.7);
+      dab(c, '#609c65', a - 4, b - 7, 3.5, 5.5, -.8);
+      dab(c, '#a3c97d', a - 4.8, b - 8.1, 2, 3.6, -.8);
+      dab(c, '#83b470', a + 3, b - 4, 3.3, 5, .9);
+      if (dy < 0 && rand() > .35) {
+        dab(c, '#bf8f7d66', a + 2, b - 15, 3, 2);
+        dab(c, '#fff2cf', a + 1, b - 16, 2.8, 2.1, -.4);
+        dab(c, '#e5b2ba', a + 3, b - 14.5, 1.8, 1.8);
+      }
+    } else if (season === 'autumn') {
+      // Dry stems, little rattling pods and copper leaves; a late green shoot remains.
+      const stem = new Path2D(`M${a} ${b}q-2 -8 1 -18m0 6 5-4m-5 9-6-5`);
+      stroke(c, stem, '#8b6946', 1.7);
+      dab(c, '#a55f3f', a - 5, b - 7, 3.5, 6, -.95);
+      dab(c, '#dba14d', a - 5.8, b - 8, 2.4, 4.5, -.95);
+      dab(c, '#b57840', a + 6, b - 10, 2.8, 6.5, .2);
+      dab(c, '#efca83', a + 5.2, b - 10.8, 1, 5, .2);
+      for (let seed = 0; seed < 3; seed++) dab(c, '#815634', a + 6, b - 13 + seed * 3, .9, .8);
+      if (dx < 0 && dy > 0) {
+        dab(c, '#587f4a', a + 3, b - 3, 2, 4, .8);
+        dab(c, '#a8b86b', a + 2.5, b - 4, .9, 2.8, .8);
+      }
+      dab(c, '#d69a54', a - 6, b + 2, 4, 2, -.3);
+    } else {
+      // Frost rims the furrows rather than whitening the whole green world.
+      dab(c, '#cbdad0', a, b + 1, 8, 3.2, -.1);
+      dab(c, '#f3f2db', a - 1.5, b - .2, 6, 1.7, -.1);
+      const stalk = new Path2D(`M${a+3} ${b}l-1-9m0 3-3-3m3 1 3-3`);
+      stroke(c, stalk, '#95836a', 1.6);
+      dab(c, '#e5ead8', a + 2, b - 9, 2.4, 1.5);
+      // A tiny hardy leaf is visibly alive even in the quiet winter bed.
+      if (dx < 0 && dy > 0) {
+        dab(c, '#497b64', a - 3, b - 3, 2.8, 4.5, -.6);
+        dab(c, '#91b998', a - 3.5, b - 4, 1.3, 3, -.6);
+        dab(c, '#f6f3d9', a - 4.6, b - 5.5, .8, 2, -.6);
+      }
+    }
+  }
+}
+
+function beds(c, eachTile, season) {
   for (const y of [480, 528, 576]) {
     const bed = new Path2D();
     bed.roundRect(97, y + 3, 238, 42, 15);
     stroke(c, bed, '#697332', 5);
     stroke(c, bed, '#f8d391', 2);
-    c.fillStyle = '#b48255';
+    c.fillStyle = {spring: '#a67f53', summer: '#b48255', autumn: '#aa754d', winter: '#a39b7b'}[season];
     c.fill(bed);
     c.save();
     c.clip(bed);
     eachTile((x, py, gid, rand) => {
-      if (gid === soil && py > y && py < y + 48) kitchenGarden(c, x, py, rand);
+      if (gid === soil && py > y && py < y + 48) kitchenGarden(c, x, py, rand, season);
     });
     c.restore();
   }
@@ -633,7 +691,7 @@ function ford(c) {
   }
 }
 
-function paint(c, eachTile, map, features, visible) {
+function paint(c, eachTile, map, features, visible, season) {
   const {width, height, land, shore, tracks} = features;
   c.lineCap = c.lineJoin = 'round';
   water(c, width, height, eachTile, shore);
@@ -675,7 +733,7 @@ function paint(c, eachTile, map, features, visible) {
   wheat(c);
   watersidePaths(c);
   square(c);
-  beds(c, eachTile);
+  beds(c, eachTile, season);
   eachTile((x, y, gid, r, obstacle) => {
     if (obstacle !== tree) return;
     swatch(c, x + 18, y + 24, 54, 20, '#335a423a', r);
@@ -696,6 +754,7 @@ function paint(c, eachTile, map, features, visible) {
 }
 
 export function paintLandscape(scene, farmData) {
+  const season = seasonForMonth(new Date().getMonth());
   const map = scene.farm;
   const {size, width, height} = map;
   const ground = farmData.layers.find(layer => layer.name === 'Ground').data;
@@ -739,7 +798,7 @@ export function paintLandscape(scene, farmData) {
           }
         }
         const visible = (a, b) => a >= x - 70 && b >= y - 70 && a < x + chunkW + 70 && b < y + chunkH + 70;
-        paint(c, eachTile, map, features, visible);
+        paint(c, eachTile, map, features, visible, season);
         if (y === 0) treeline(c, w, crown, visible);
         c.fillStyle = c.createPattern(paper, 'repeat');
         c.fillRect(x, top, chunkW + 2, chunkH + y - top + 2);

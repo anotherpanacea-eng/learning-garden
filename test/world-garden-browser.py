@@ -1,0 +1,184 @@
+"""Choose when Dot visits the bean rail, compare schedules, and offer a plan."""
+import json
+import os
+from pathlib import Path
+import runpy
+
+from playwright.sync_api import expect, sync_playwright
+
+story = runpy.run_path(str(Path(__file__).with_name('world-first-page-browser.py')))
+farm = story['farm']
+tap, row, records = story['tap'], story['row'], story['records']
+
+
+def open_garden(page):
+    story['back_to_path'](page)
+    tap(page, 'Open valley map')
+    tap(page, 'Travel to Farm')
+    page.locator('#garden-open').tap()
+    expect(page.locator('#garden-picture')).to_be_visible()
+
+
+def close_garden(page, opener='garden-open'):
+    page.locator('#garden-close').tap()
+    expect(page.locator('#' + opener)).to_be_focused()
+
+
+def try_plans(page):
+    before = records(page)
+    open_garden(page)
+    expect(page.locator('#garden-share')).to_be_hidden()
+    page.locator('#garden-seasons [data-season=summer]').tap()
+    expect(page.locator('#garden-caption')).to_contain_text('Monday morning · 0 sparrows')
+    page.locator('.garden-pencil').tap()
+    expect(page.locator('#garden-best')).to_contain_text('3 sparrows')
+    # In this summer week Friday morning was lost. At teatime there are five.
+    friday = page.locator('#garden-table tbody tr').nth(4).locator('button')
+    friday.first.tap()
+    expect(page.locator('#garden-caption')).to_contain_text('note is missing')
+    expect(page.locator('#garden-birds button')).to_have_count(0)
+    friday.last.tap()
+    expect(page.locator('#garden-caption')).to_contain_text('didn’t plan to look')
+    page.locator('[data-plan=both]').tap()
+    expect(page.locator('#garden-best')).to_contain_text('5 sparrows')
+    expect(page.locator('#garden-best')).to_contain_text('3 at most')
+    page.locator('#garden-find').tap()
+    expect(page.locator('#garden-caption')).to_contain_text('Friday teatime · 5 sparrows')
+    targets = page.locator('#garden-birds button')
+    expect(targets).to_have_count(5)
+    # Play the pictured birds by location, including both ends of the rail.
+    rect = page.locator('#garden-scene').bounding_box()
+    for i in (0, 2, 4):
+        page.touchscreen.tap(rect['x'] + rect['width'] * (420 + (i - 2) * 146) / 840,
+                             rect['y'] + rect['height'] * 242 / 480)
+        expect(targets.nth(i)).to_be_focused()
+    targets.nth(1).press('Enter')
+    expect(page.locator('#garden-hint')).to_contain_text('Sparrow 2 sings')
+    expect(friday.last).to_have_text('5')
+    page.locator('#garden-sound').tap()
+    expect(page.locator('#garden-sound')).to_have_attribute('aria-pressed', 'true')
+    targets.last.tap()
+    page.locator('#garden-sound').tap()
+    page.locator('[data-plan=tea]').tap()
+    expect(friday.first).to_have_attribute('data-state', 'skipped')
+    page.locator('[data-plan=all]').press('Enter')
+    expect(friday.first).to_have_attribute('data-state', 'lost')
+    page.locator('#garden-help').tap()
+    expect(page.locator('#garden-example')).to_contain_text('Friday morning')
+    expect(page.locator('#garden-example')).to_contain_text('skips nothing')
+    page.locator('#garden-back').tap()
+    expect(page.locator('[data-plan=all]')).to_have_attribute('aria-pressed', 'true')
+    expect(page.locator('#garden-caption')).to_contain_text('Monday morning · 0 sparrows')
+    for season in ('autumn', 'winter', 'spring'):
+        page.locator(f'#garden-seasons [data-season={season}]').tap()
+        expect(page.locator('#garden-best')).not_to_contain_text('Before')
+        expect(page.locator('#garden-table [data-state=lost]')).to_have_count(1)
+    page.set_viewport_size({'width': 320, 'height': 568})
+    expect(page.locator('#garden')).to_be_visible()
+    assert page.locator('#garden').evaluate('d => d.scrollWidth <= d.clientWidth')
+    small = page.locator('#garden-table button, #garden-plans button, #garden-seasons button')
+    expect(small).to_have_count(29)
+    assert small.evaluate_all('buttons => buttons.every(b => b.offsetHeight >= 44 && b.offsetWidth >= 44)')
+    close_garden(page)
+    page.set_viewport_size({'width': 480, 'height': 320})
+    expect(page.locator('#visit-room')).to_be_in_viewport()
+    assert page.locator('#visit-room').evaluate("""b => {
+        const r = b.getBoundingClientRect()
+        return b.contains(document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2))
+    }""")
+    page.emulate_media(reduced_motion='no-preference')
+    page.locator('#garden-open').tap()
+    page.locator('[data-plan=both]').tap()
+    page.locator('#garden-find').tap()
+    page.locator('#garden-birds button').first.tap()
+    expect(page.locator('#garden-hint')).to_contain_text('Sparrow 1 sings')
+    close_garden(page)
+    page.emulate_media(reduced_motion='reduce')
+    page.set_viewport_size({'width': 1024, 'height': 768})
+    assert records(page) == before
+    story['back_to_path'](page)
+
+
+def offer_plan(page, context, origin):
+    story['parcel_first'](page)
+    saved = row(page)
+    page.locator('#page-garden').tap()
+    page.locator('[data-plan=both]').tap()
+    assert row(page) == saved
+    page.locator('#garden-share').tap()
+    expected = {**saved['progress'], 'story': {**saved['progress']['story'], 'garden': 'both'}}
+    assert row(page)['progress'] == expected
+    expect(page.locator('#garden-share')).to_be_disabled()
+    page.locator('[data-plan=tea]').tap()
+    close_garden(page, 'page-garden')
+    story['close_story'](page)
+    open_garden(page)
+    expect(page.locator('[data-plan=both]')).to_have_attribute('aria-pressed', 'true')
+    # A second visit can keep its changes in a copy but cannot overwrite a newer plan.
+    other = context.new_page()
+    farm['begin'](other, origin)
+    farm['pick_farm'](other, 'Sunflower')
+    open_garden(other)
+    page.bring_to_front()
+    page.locator('[data-plan=all]').tap()
+    page.locator('#garden-share').tap()
+    kept = row(page)
+    assert kept['progress']['story'] == {**expected['story'], 'garden': 'all'}
+    other.bring_to_front()
+    other.locator('[data-plan=tea]').tap()
+    other.locator('#garden-share').tap()
+    expect(other.locator('#visit-status')).to_have_text('This visit isn’t saved.')
+    close_garden(other)
+    story['back_to_path'](other)
+    farm['panel'](other)
+    draft = json.loads(farm['download'](other, 'Save a copy'))
+    assert draft['progress']['story']['garden'] == 'tea'
+    other.close()
+    page.bring_to_front()
+    assert row(page) == kept
+    close_garden(page)
+    story['back_to_path'](page)
+    context.set_offline(True)
+    farm['reload_farm'](page, 'Sunflower')
+    farm['panel'](page)
+    copy = farm['download'](page, 'Save a copy')
+    tap(page, 'Close grown-up panel')
+    story['valley']['import_copy'](page, copy, 'Bee')
+    assert row(page, '1')['progress']['story'] == kept['progress']['story']
+    open_garden(page)
+    expect(page.locator('[data-plan=all]')).to_have_attribute('aria-pressed', 'true')
+    expect(page.locator('#garden-kept')).to_contain_text('All three times')
+    page.locator('[data-plan=morning]').tap()
+    page.locator('#garden-share').tap()
+    assert row(page, '1')['progress']['story']['garden'] == 'morning'
+    assert row(page) == kept
+
+
+def main():
+    chrome = os.environ.get('CHROME_PATH')
+    options = {'executable_path': chrome} if chrome else {'channel': 'chromium'}
+    with story['walking']['serve_world']() as server, sync_playwright() as pw:
+        origin = f'http://127.0.0.1:{server.server_port}'
+        try:
+            with pw.chromium.launch(args=['--enable-unsafe-swiftshader'], **options) as browser:
+                context = browser.new_context(has_touch=True, reduced_motion='reduce', viewport={'width': 1024, 'height': 768})
+                errors = []
+                context.on('weberror', lambda event: errors.append(str(event.error)))
+                page = context.new_page()
+                page.set_default_timeout(15000)
+                farm['begin'](page, origin)
+                farm['explore'](page)
+                farm['panel'](page)
+                expect(page.locator('#offline-message')).to_have_text('This world is ready offline.', timeout=15000)
+                farm['create'](page, 'Sunflower')
+                try_plans(page)
+                offer_plan(page, context, origin)
+                assert not errors, errors
+                context.close()
+                print('Garden: four seasons, notes, time plans, played birds, farm mark, stale tab and offline copy passed.')
+        finally:
+            server.shutdown()
+
+
+if __name__ == '__main__':
+    main()

@@ -29,7 +29,7 @@ const covers = {
   map: '<path d="M2 6Q11 3 18 8Q26 3 34 6V29Q27 26 18 31Q11 26 2 29Z" fill="#fff0af"/><path d="M18 8V31"/><path d="M7 10Q17 12 9 17T12 24" fill="none" stroke="#217784" stroke-width="3"/><path d="M22 20 26 10 31 20Z" fill="#71ab60"/>',
 };
 
-export function attachFirstPage(scene, round, farms, refresh, audio, serve, openMarket) {
+export function attachFirstPage(scene, round, farms, refresh, audio, serve, openMarket, openGarden) {
   const dialog = byId('keeper'), tag = byId('story-tag'), link = byId('story-map');
   const barn = byId('pip-story'), barnLabel = byId('pip-book');
   const hear = el('hear'), actions = el('buttons'), amounts = el('readings');
@@ -235,6 +235,7 @@ export function attachFirstPage(scene, round, farms, refresh, audio, serve, open
       case 'map':
         mapControls();
         button(actions, 'Weekly market', openMarket).id = 'page-market';
+        button(actions, 'Garden book', openGarden).id = 'page-garden';
         putAwayOrKeep();
         break;
     }

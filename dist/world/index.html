@@ -15,6 +15,7 @@
   <link rel="stylesheet" href="./bookstall.css">
   <link rel="stylesheet" href="./first-page.css">
   <link rel="stylesheet" href="./orchard.css">
+  <link rel="stylesheet" href="./garden.css">
   <link rel="stylesheet" href="./morning.css">
   <link rel="stylesheet" href="./invitation.css">
   <link rel="stylesheet" href="./moth.css">
@@ -326,7 +327,59 @@
       <button id="heron-open" type="button" class="local-toy" hidden>Watch the heron</button>
       <button class="local-toy" id="counter-open" type="button" hidden></button>
       <button class="local-toy" id="market-open" type="button" hidden>Market</button>
+      <button class="local-toy" id="garden-open" type="button" hidden>Garden book</button>
       <button id="visit-room"></button>
+    </div>
+  </dialog>
+
+  <dialog id="garden" aria-labelledby="garden-title">
+    <div class="dialog-heading">
+      <div>
+        <span>Willowbank · A make-believe week</span>
+        <h1 id="garden-title" tabindex="-1">Dot’s garden book</h1>
+      </div>
+      <button id="garden-sound" data-mute-world aria-label="Mute world sounds" aria-pressed="false"></button>
+      <button id="garden-close" aria-label="Close the garden book">×</button>
+    </div>
+    <p id="garden-wait" role="status"></p>
+    <div id="garden-pages" hidden>
+      <section id="garden-view" aria-label="The bean rail">
+        <div id="garden-seasons" role="group" aria-label="Turn to a season"></div>
+        <div id="garden-picture">
+          <canvas id="garden-scene" width="1680" height="960" role="img"></canvas>
+          <div id="garden-birds"></div>
+        </div>
+        <p id="garden-caption" role="status"></p>
+        <p id="garden-hint"></p>
+        <button id="garden-jump">Choose a time to look</button>
+        <p id="garden-line"></p>
+        <p id="garden-words">“No sparrows on the rail on Monday morning,” reads Dot. Pip points. “Then who was there at teatime?”</p>
+        <div id="garden-tools">
+          <button id="garden-help" aria-expanded="false" aria-controls="garden-example">Try it with Dot</button>
+          <button id="garden-share" hidden>Offer my plan</button>
+        </div>
+        <p id="garden-kept" role="status" hidden></p>
+        <div id="garden-example" hidden>
+          <h2>Dot’s example · Mornings only</h2>
+          <p id="garden-zero"></p>
+          <p>— &nbsp; Monday teatime. We skip every noon and teatime on this plan.</p>
+          <p id="garden-lost"></p>
+          <p id="garden-extra"></p>
+          <p>One week can’t tell us why the birds came or what the weather is usually like.</p>
+          <button id="garden-back">Back to my plan</button>
+        </div>
+      </section>
+      <section id="garden-record" aria-label="Sparrow notes">
+        <h2>When shall we look?</h2>
+        <div id="garden-plans" role="group" aria-label="Choose a plan"></div>
+        <table id="garden-table" aria-label="Sparrows at each visit">
+          <thead><tr><th scope="col">Day</th><th scope="col">Morning</th><th scope="col">Noon</th><th scope="col">Teatime</th></tr></thead>
+          <tbody></tbody>
+        </table>
+        <p id="garden-key">0 &nbsp; None seen &nbsp; · &nbsp; — &nbsp; Skipped &nbsp; · &nbsp; ◩ &nbsp; Lost note</p>
+        <p id="garden-best" role="status"></p>
+        <button id="garden-find">Find the most sparrows</button>
+      </section>
     </div>
   </dialog>
 
