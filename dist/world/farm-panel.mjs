@@ -67,6 +67,8 @@ export function attachFarmPanel(round, refreshRound, resetWalk) {
   const panel = byId('grown-up-panel');
   const message = byId('farm-message');
   const visit = byId('visit-status');
+  const shortcut = byId('visit-keep');
+  const gear = byId('open-farm-panel');
   const pictures = byId('farm-pictures');
   const choices = byId('new-farm-pictures');
   const persistence = byId('persistence-note');
@@ -88,9 +90,15 @@ export function attachFarmPanel(round, refreshRound, resetWalk) {
   let selectedPicture = null;
   let working = false;
   let canReturnToVisit = false;
+  let afterKeeping;
 
   function status() {
+    panel.classList.toggle('keep-from-day', Boolean(afterKeeping));
+    visit.classList.toggle('save-failed', Boolean(trouble));
     visit.textContent = owner && !trouble ? pending ? 'Saving farm…' : 'Farm saved.' : 'This visit isn’t saved.';
+    shortcut.hidden = Boolean(owner && !trouble);
+    shortcut.querySelector('strong').textContent = trouble ? 'Save help' : 'Keep farm';
+    shortcut.disabled = working || pending > 0;
     message.textContent = trouble;
     byId('choose-farm').disabled = working || pending > 0;
     byId('keep-farm').hidden = Boolean(owner && !trouble);
@@ -128,7 +136,7 @@ export function attachFarmPanel(round, refreshRound, resetWalk) {
     status();
   }
 
-  function enter(farm) {
+  function enter(farm, stayHere = false) {
     document.body.dataset.visit = 'playing';
     owner = farm;
     trouble = '';
@@ -137,9 +145,12 @@ export function attachFarmPanel(round, refreshRound, resetWalk) {
     clearSelection();
     if (picker.open) picker.close();
     if (panel.open) panel.close();
-    loadRound(round, farm?.progress ?? emptyProgress());
-    resetWalk();
-    refreshRound();
+    // A picture chosen at bedtime belongs to the visit already on screen.
+    if (!stayHere) {
+      loadRound(round, farm?.progress ?? emptyProgress());
+      resetWalk();
+      refreshRound();
+    }
     status();
   }
 
@@ -241,21 +252,52 @@ export function attachFarmPanel(round, refreshRound, resetWalk) {
     if (canReturnToVisit) picker.close();
     else enter(null);
   });
-  byId('open-farm-panel').addEventListener('click', () => {
+  function openPanel() {
+    afterKeeping = undefined;
     resetWalk(false);
     byId('recover-town').hidden = earlierTown() === null;
     panel.showModal();
     void offline.refresh();
     status();
     if (owner) void checkPersistence();
+  }
+  gear.addEventListener('click', openPanel);
+  shortcut.addEventListener('click', () => {
+    if (document.body.dataset.visit !== 'playing' || document.querySelector('dialog[open]') ||
+        shortcut.hidden || working || pending) return;
+    shortcut.focus({preventScroll: true});
+    if (owner) return openPanel();
+    resetWalk(false);
+    void keepHere(() => gear.focus({preventScroll: true}));
   });
-  panel.addEventListener('close', () => { if (!working && !panel.open) clearSelection(); });
+  // Opening with Enter moves focus straight to a picture. Wait for a new press.
+  panel.addEventListener('keydown', event => {
+    if (event.repeat && event.target.matches('button') && (event.key === 'Enter' || event.key === ' ')) event.preventDefault();
+  });
+  panel.addEventListener('close', () => {
+    if (panel.open) return;
+    afterKeeping = undefined;
+    if (!working) clearSelection();
+  });
   panel.addEventListener('cancel', event => { if (working) event.preventDefault(); });
   byId('choose-farm').addEventListener('click', () => openPicker(true));
-  byId('keep-farm').addEventListener('click', () => {
+  function keepVisit() {
     const progress = applyRound(owner?.progress ?? emptyProgress(), round);
-    void choosePicture({progress}, 'Keep this visit. Choose a farm picture.');
-  });
+    return choosePicture({progress}, afterKeeping
+      ? 'Choose a picture for this farm. It stays in this browser on this device.'
+      : 'Keep this visit. Choose a farm picture.');
+  }
+  byId('keep-farm').addEventListener('click', keepVisit);
+
+  async function keepHere(done) {
+    if (owner || working || panel.open) return;
+    afterKeeping = done;
+    const choosing = keepVisit();
+    panel.showModal();
+    panel.scrollTop = 0;
+    await choosing;
+    if (panel.open && afterKeeping === done) choices.firstElementChild?.focus();
+  }
   byId('recover-town').addEventListener('click', () => {
     const recovery = earlierTown();
     const preview = previewLegacy(recovery);
@@ -278,7 +320,10 @@ export function attachFarmPanel(round, refreshRound, resetWalk) {
       if (panel.open) void choosePicture({}, 'This copy could not be read.');
     }
   });
-  byId('cancel-farm').addEventListener('click', clearSelection);
+  byId('cancel-farm').addEventListener('click', () => {
+    if (afterKeeping) panel.close();
+    else clearSelection();
+  });
   confirm.addEventListener('click', async () => {
     if (working || pending || !staged?.progress || selectedPicture === null) return;
     working = true;
@@ -288,7 +333,9 @@ export function attachFarmPanel(round, refreshRound, resetWalk) {
       if (!store) throw new Error('No farm storage');
       const result = await store.create({...staged, id: crypto.randomUUID(), picture: selectedPicture});
       if (result.status === 'saved') {
-        enter(result.farm);
+        const done = afterKeeping;
+        enter(result.farm, Boolean(done));
+        done?.();
         void checkPersistence(result.first);
       } else if (result.status === 'occupied') {
         byId('farm-preview').textContent = 'That picture is taken. Choose another picture.';
@@ -328,6 +375,8 @@ export function attachFarmPanel(round, refreshRound, resetWalk) {
   });
   return {
     changed() { if (owner) queueSave({progress: applyRound(owner.progress, round)}); },
+    get temporary() { return !owner; },
+    keepHere,
     modalOpen() { return panel.open || picker.open; },
     finishWrites() { return writes; },
     downloadCopy,

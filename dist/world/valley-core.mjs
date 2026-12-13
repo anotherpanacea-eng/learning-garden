@@ -16,8 +16,16 @@ export function readDay(value) {
 }
 
 export function advanceDay(day = {phase: 'paper'}, action, colour) {
-  if (day.phase !== action) return null;
   const {lantern, pennant} = day;
+  // Keep is a decision about one object already in the world. It never
+  // stands in for choosing a colour halfway through making another one.
+  if (action === 'keep-lantern' && day.phase === 'paper' && colours.has(lantern)) {
+    return {...day, phase: 'cloth'};
+  }
+  if (action === 'keep-pennant' && day.phase === 'cloth' && colours.has(pennant)) {
+    return {...day, phase: 'dusk'};
+  }
+  if (day.phase !== action) return null;
   switch (action) {
     case 'paper':
     case 'cloth':

@@ -2,6 +2,7 @@
 import json
 import os
 from pathlib import Path
+import re
 import runpy
 
 from playwright.sync_api import expect, sync_playwright
@@ -24,6 +25,20 @@ def row(page, picture='0'):
 
 def story_action(page, label):
     page.locator('#keeper-buttons').get_by_role('button', name=label, exact=True).tap()
+
+
+def story_on_path(page, served=0):
+    back_to_path(page)
+    tag = page.locator('#story-tag')
+    expect(tag).to_be_visible()
+    expect(tag).to_contain_text('Story', use_inner_text=True)
+    expect(tag).to_have_accessible_name(re.compile('Story'))
+    if served:
+        expect(tag).to_contain_text(f'{served}/6', use_inner_text=True)
+        expect(tag).to_have_accessible_name(re.compile(f'{served} of 6 tables served'))
+    else:
+        expect(tag).not_to_contain_text('/6', use_inner_text=True)
+        expect(tag).not_to_have_accessible_name(re.compile('of 6 tables? served'))
 
 
 def back_to_path(page):
@@ -50,6 +65,51 @@ def close_story(page):
     expect(page.locator('#keeper-title')).to_be_hidden()
 
 
+def first_helpings(page):
+    place = page.locator('#supper-table-title')
+    sitting = place.inner_text()
+    left, right = page.locator('#counter-spots button').all()
+    two = page.get_by_role('button', name='Scoop two', exact=True)
+    two.tap()
+    left.tap()
+    tap(page, 'Help')
+    expect(page.locator('#supper-gathering')).to_be_hidden()
+    expect(page.locator('#counter-title')).to_contain_text('Practice')
+    expect(page.locator('#order-sample')).to_have_accessible_name('2 plates, 1 puff each')
+    expect(page.locator('#counter-faces button:visible')).to_have_count(0)
+    expect(page.locator('#counter-together')).to_be_hidden()
+    tap(page, 'Move one')
+    tap(page, 'Back')
+    expect(place).to_be_visible()
+    expect(place).to_have_text(sitting)
+    expect(page.locator('#counter-title')).not_to_contain_text('Practice')
+    expect(page.locator('#order-sample')).to_have_accessible_name('2 plates, 2 puffs each')
+    expect(two).to_have_attribute('aria-pressed', 'true')
+    expect(left).to_have_accessible_name('Plate 1, 2 puffs')
+    expect(right).to_have_accessible_name('Plate 2, 0 puffs')
+
+    # One each worked in Practice. The same split here leaves both guests hungry.
+    tap(page, 'Share a puff')
+    left.tap()
+    right.tap()
+    tap(page, 'Ring')
+    pip = page.locator('#counter-faces').get_by_role('button', name='Pip')
+    pip.tap()
+    expect(pip).to_have_attribute('aria-pressed', 'true')
+    reply = page.locator('#counter-reply')
+    expect(reply).to_have_attribute('data-result', 'short')
+    expect(reply).to_contain_text('We have 1 each. We need 2 each.')
+    expect(reply).to_contain_text('1 + 1 = 2')
+    expect(reply).not_to_contain_text('×')
+    expect(page.locator('#story-tag')).not_to_contain_text('/6')
+    expect(page.locator('#counter-next')).to_be_hidden()
+    tap(page, 'Scoop one')
+    left.tap()
+    expect(reply).to_contain_text('2 + 1 = 3')
+    expect(reply).not_to_contain_text('2 each')
+    right.tap()
+
+
 def table(page, number, manual=False):
     guests, bites = ORDERS[number - 1]
     expect(page.locator('#counter')).to_be_visible()
@@ -57,29 +117,53 @@ def table(page, number, manual=False):
     expect(page.locator('#order-sample')).to_have_accessible_name(f'{guests} plates, {bites} puffs each')
     expect(page.locator('#counter-next')).to_be_hidden()
     before = records(page)
+    faces = page.locator('#counter-faces')
+    expect(faces.locator('button[aria-pressed]:visible')).to_have_count(guests)
+    if number == 4:
+        pip = faces.get_by_role('button', name='Pip')
+        expect(pip).to_have_attribute('aria-pressed', 'true')
+        expect(page.locator('#counter-reply')).to_contain_text('whiskers')
+        pip.press('Space')
+        expect(pip).to_have_attribute('aria-pressed', 'false')
+        expect(page.locator('#counter-reply')).to_have_text('Tap a plate.')
     if manual:
-        page.get_by_role('button', name='Scoop two', exact=True).tap()
-        for plate in page.locator('#counter-spots button').all():
-            plate.tap()
+        first_helpings(page)
     else:
         # Support replaces even an unfinished, uneven arrangement without serving it.
         page.locator('#counter-spots button').first.tap()
+        expect(page.locator('#counter-together')).to_have_accessible_name('Fill all plates')
         page.locator('#counter-together').tap()
         for i, plate in enumerate(page.locator('#counter-spots button').all(), 1):
             expect(plate).to_have_accessible_name(f'Plate {i}, {bites} puffs')
     assert records(page) == before
+    reply = page.locator('#counter-reply')
+    expect(reply).not_to_contain_text('×')
+    expect(page.locator('#counter-compare')).to_be_hidden()
     bell = page.locator('#counter-go')
     bell.focus()
     page.keyboard.down('Enter')
     page.keyboard.down('Enter')
     page.keyboard.up('Enter')
-    expect(page.locator('#counter-reply')).to_have_attribute('data-result', 'served')
-    expect(page.locator('#counter-reply')).not_to_be_empty()
+    expect(reply).to_have_attribute('data-result', 'served')
+    addends = ' + '.join([str(bites)] * guests)
+    expect(reply).to_contain_text(f'{guests} × {bites} = {addends} = {guests * bites}')
+    expect(page.locator('#counter-compare')).to_be_hidden()
     expect(bell).to_be_disabled()
     for plate in page.locator('#counter-spots button').all():
         expect(plate).to_be_disabled()
     assert row(page)['progress']['story']['tables'] == number
+    # The path is hidden while serving. Check the text now and its visibility on return.
+    expect(page.locator('#story-tag')).to_contain_text(f'{number}/6')
     kept = records(page)
+    if number == 6:
+        ember = faces.get_by_role('button', name='Ember')
+        ember.tap()
+        expect(ember).to_have_attribute('aria-pressed', 'true')
+        tap(page, 'Help')
+        page.keyboard.press('Escape')
+        expect(reply).to_have_attribute('data-result', 'served')
+        expect(reply).to_contain_text('4 × 3 = 3 + 3 + 3 + 3 = 12')
+        expect(bell).to_be_disabled()
     # A retained control cannot count this sitting twice, even with a synthetic late click.
     bell.evaluate("button => button.dispatchEvent(new MouseEvent('click', {bubbles: true}))")
     assert records(page) == kept
@@ -87,15 +171,44 @@ def table(page, number, manual=False):
     expect(page.locator('#counter-next')).to_have_text('See the supper' if number == 6 else 'Next table')
 
 
+def phone_opening(page):
+    original = page.viewport_size
+    page.set_viewport_size({'width': 390, 'height': 740})
+    open_story(page)
+    choices = page.locator('#keeper-buttons button')
+    expect(choices).to_have_count(2)
+    for choice in choices.all():
+        expect(choice).to_be_in_viewport(ratio=1)
+
+    page.set_viewport_size({'width': 320, 'height': 568})
+    turn = page.locator('button#keeper-turn')
+    expect(turn).to_have_accessible_name('Read on')
+    expect(turn).to_be_in_viewport(ratio=1)
+    book = page.locator('#keeper-book')
+    while book.evaluate('b => b.scrollTop + b.clientHeight < b.scrollHeight - 1'):
+        previous = book.evaluate('b => b.scrollTop')
+        turn.press('Enter')
+        page.wait_for_function("y => document.querySelector('#keeper-book').scrollTop > y", arg=previous)
+    expect(turn).to_have_accessible_name('Back to picture')
+    for control in ('hear', 'sound', 'close', 'buttons'):
+        expect(page.locator('#keeper-' + control)).to_be_in_viewport(ratio=1)
+    turn.press('Space')
+    expect(book).to_have_js_property('scrollTop', 0)
+    expect(page.locator('#keeper-scene')).to_be_in_viewport(ratio=1)
+    page.set_viewport_size(original)
+
+
 def parcel_first(page):
     before = records(page)
+    story_on_path(page)
     open_story(page, from_map=True)
     story_action(page, 'Morning at the farm')
     story_action(page, 'Read the label')
     expect(page.locator('#keeper-copy')).to_contain_text('Keeper of the Ways')
     close_story(page)
     assert records(page) == before
-    open_story(page)
+    phone_opening(page)
+    assert records(page) == before
     story_action(page, 'Morning at the farm')
     story_action(page, 'Read the label')
     story_action(page, 'Keep it safe')
@@ -103,11 +216,17 @@ def parcel_first(page):
     expect(page.locator('#keeper-copy')).to_contain_text('bakery windowsill')
     story_action(page, 'Welcome-back supper')
     story_action(page, 'Serve supper')
+    original = page.viewport_size
+    page.set_viewport_size({'width': 568, 'height': 320})
+    expect(page.locator('#counter-go')).to_be_in_viewport(ratio=1)
     table(page, 1, manual=True)
+    expect(page.locator('#counter-next')).to_be_in_viewport(ratio=1)
+    page.set_viewport_size(original)
     page.locator('#counter-next').tap()
     table(page, 2)
     page.locator('#counter-close').tap()
     expect(page.locator('#counter')).to_be_hidden()
+    story_on_path(page, 2)
     kept = records(page)
     open_story(page)
     story_action(page, 'Serve supper')
@@ -124,6 +243,7 @@ def parcel_first(page):
     expect(page.locator('#keeper-copy')).to_contain_text('map')
     close_story(page)
     assert records(page) == before_read
+    story_on_path(page, 6)
     # A closed invitation has not read the map; the supper remains finished.
     open_story(page)
     story_action(page, 'Follow Dot')
@@ -143,14 +263,24 @@ def read_map(page):
         expect(page.locator('#keeper-copy')).to_contain_text(excerpt)
         assert row(page)['progress']['story']['reading'] == code
     before = records(page)
+    original = page.viewport_size
+    page.set_viewport_size({'width': 568, 'height': 320})
     page.locator('#keeper-river').tap()
+    expect(page.locator('#keeper-caption')).to_be_in_viewport(ratio=1)
+    expect(page.locator('#keeper-scene')).to_be_in_viewport(ratio=1)
+    page.locator('#keeper-words summary').tap()
+    expect(page.locator('#keeper-words details')).to_be_in_viewport(ratio=1)
+    expect(page.locator('#keeper-scene')).to_be_in_viewport(ratio=1)
     page.locator('#keeper-orchard').tap()
+    expect(page.locator('#keeper-caption')).to_be_in_viewport(ratio=1)
+    page.set_viewport_size(original)
     expect(page.locator('#keeper-orchard')).to_have_attribute('aria-pressed', 'true')
     page.locator('#keeper-orchard').tap()
     expect(page.locator('#keeper-orchard')).to_have_attribute('aria-pressed', 'false')
     assert records(page) == before
     story_action(page, 'Read the parcel scene again')
     close_story(page)
+    story_on_path(page)
     open_story(page)
     expect(page.locator('#keeper-title')).to_contain_text('old map')
     assert records(page) == before
@@ -161,8 +291,20 @@ def sleep_and_copy(page, other, library):
     # Ordinary errands still lead to the last boat; no real calendar wait.
     back_to_path(page)
     tap(page, 'Open valley map')
-    for label in ('Go to Farm', 'Blue', 'Light the lantern', 'Go to Willowbank', 'Hang the lantern',
-                  'Go to Brook mill', 'Coral', 'Add gold trim', 'Go to Lake ferry',
+    for label in ('Go to Farm', 'Blue', 'Light the lantern', 'Go to Willowbank'):
+        tap(page, label)
+    # The final sitting can be regrouped at the café without rewriting the story.
+    after_supper = records(page)
+    tap(page, 'Serve Ember')
+    tap(page, 'Last table, 4 plates of 3')
+    expect(page.locator('#counter-reply')).to_contain_text('4 × 3 = 3 + 3 + 3 + 3 = 12')
+    tap(page, 'Try 3 plates')
+    expect(page.locator('#order-sample')).to_have_accessible_name('3 plates, 4 puffs each')
+    expect(page.locator('#counter-reply')).to_contain_text('3 × 4 = 4 + 4 + 4 = 12')
+    tap(page, 'Back')
+    tap(page, 'Back to Willowbank')
+    assert records(page) == after_supper
+    for label in ('Hang the lantern', 'Go to Brook mill', 'Coral', 'Add gold trim', 'Go to Lake ferry',
                   'Raise the pennant', 'Watch the boat', 'Sleep until morning'):
         tap(page, label)
     before = records(page)
@@ -194,6 +336,7 @@ def sleep_and_copy(page, other, library):
     close_story(page)
     farm['reload_farm'](page, 'Bee')
     assert 'story' not in row(page, '1')['progress']
+    story_on_path(page)
     farm['reload_farm'](page, 'Snail')
     open_story(page)
     expect(page.locator('#keeper-copy')).to_contain_text('orchard')
@@ -212,8 +355,13 @@ def supper_first(browser, origin):
     open_story(page)
     story_action(page, 'Welcome-back supper')
     story_action(page, 'Serve supper')
-    for number in range(1, 7):
-        if number > 1:
+    table(page, 1)
+    page.locator('#counter-close').tap()
+    story_on_path(page, 1)
+    open_story(page)
+    story_action(page, 'Serve supper')
+    for number in range(2, 7):
+        if number > 2:
             page.locator('#counter-next').tap()
         table(page, number)
     page.locator('#counter-next').tap()
@@ -222,9 +370,11 @@ def supper_first(browser, origin):
     story_action(page, 'Read the label')
     story_action(page, 'Keep it safe')
     story_action(page, 'Back to supper')
+    expect(page.locator('#story-tag')).to_contain_text('6/6')
     story_action(page, 'Follow Dot')
     story_action(page, 'Read the old map')
     assert row(page)['progress']['story'] == {'parcel': True, 'tables': 6, 'page': True}
+    expect(page.locator('#story-tag')).not_to_contain_text('/6')
     context.close()
 
 

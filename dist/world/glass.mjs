@@ -1,5 +1,5 @@
 // A removable glass over the original print; no altered or generated image detail.
-export function attachGlass(frame, photo, onMove = () => {}) {
+export function attachGlass(frame, photo, onMove = () => {}, onChoose) {
   const lens = document.createElement('div');
   lens.className = 'book-glass';
   lens.setAttribute('aria-hidden', 'true');
@@ -103,7 +103,19 @@ export function attachGlass(frame, photo, onMove = () => {}) {
 
   function finish(event) {
     pointers.delete(event.pointerId);
-    if (active === event.pointerId) cancel();
+    if (active === event.pointerId) {
+      cancel();
+      // Moving the glass is exploration. Only a release on the print
+      // can choose a detail, never a cancelled or competing touch.
+      if (onChoose && event.type === 'pointerup') {
+        const r = photo.getBoundingClientRect();
+        if (event.clientX >= r.left && event.clientX < r.right &&
+            event.clientY >= r.top && event.clientY < r.bottom) {
+          directMove(event);
+          onChoose(x, y);
+        }
+      }
+    }
     if (frame.hasPointerCapture?.(event.pointerId)) frame.releasePointerCapture(event.pointerId);
     if (!pointers.size) blocked = false;
   }
@@ -125,6 +137,11 @@ export function attachGlass(frame, photo, onMove = () => {}) {
 
   function keyboard(event) {
     if (event.target !== frame || event.altKey || event.ctrlKey || event.metaKey) return;
+    if (onChoose && (event.key === 'Enter' || event.key === ' ')) {
+      event.preventDefault();
+      if (!event.repeat && !pointers.size) onChoose(x, y);
+      return;
+    }
     const direction = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[event.key];
     if (!direction) return;
     event.preventDefault();

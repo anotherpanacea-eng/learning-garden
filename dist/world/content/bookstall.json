@@ -64,12 +64,12 @@
     },
     {
       "id": "feelings",
-      "question": "How did everyone in this street feel?",
+      "question": "What were the people in this street feeling?",
       "answer": "neither",
       "reasons": {
-        "photo": "A pose might suggest a feeling, but the photograph cannot tell us everyone’s thoughts.",
-        "dates": "The cards describe river events, not how everyone in this street felt.",
-        "neither": "Neither source gives everyone’s thoughts. We can wonder without pretending to know."
+        "photo": "We can see how people stand. We can only guess how they felt.",
+        "dates": "The cards tell us what the river did. They say nothing about feelings.",
+        "neither": "Neither source tells us how they felt. We can wonder without pretending to know."
       }
     },
     {
@@ -84,12 +84,12 @@
     },
     {
       "id": "windows",
-      "question": "Can I see windows above the water?",
+      "question": "What is happening at the windows above the water?",
       "answer": "photo",
       "reasons": {
-        "photo": "Yes. Look at the upper floors: windows are visible above the water.",
-        "dates": "The cards name events and dates. They do not show the windows.",
-        "neither": "The photograph shows windows above the water, so this question can be answered."
+        "photo": "Look above the hotel sign. A person leans out of a window.",
+        "dates": "The cards tell us about two days on the river. They don’t show the windows.",
+        "neither": "Try the glass. We can see people at the windows in the photograph."
       }
     },
     {

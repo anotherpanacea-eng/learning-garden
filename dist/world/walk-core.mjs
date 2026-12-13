@@ -88,6 +88,31 @@ export function routeTo(map, from, target) {
   return route.reverse();
 }
 
+
+// Optional lane-following walks between the four consecutive delivery stops.
+// The caller supplies the stop actually in reach; wandering elsewhere uses the
+// ordinary search. Every leg still belongs to the same collision/path rules.
+export function deliveryRoute(map, from, destination, startId) {
+  const corners = {
+    'farm:cafe': [[9,7],[9,6],[13,6],[13,7],[31,7],[31,10],[32,10],[32,11],[39,11]],
+    'cafe:mill': [[39,11],[32,11],[32,10],[31,10],[31,7],[18,7],[18,13]],
+    'mill:ferry': [[25,13],[25,17],[26,17]],
+    'ferry:farm': [[26,17],[25,17],[25,13],[18,13],[18,7],[13,7],[13,6],[9,6],[9,7]],
+  }[startId + ':' + destination.id];
+  if (!corners) return routeTo(map, from, destination);
+  const route = [];
+  let feet = from;
+  const targets = corners.map(([col, row]) => ({x: (col + .5) * map.size, y: (row + .5) * map.size}));
+  for (const target of [...targets, destination]) {
+    const leg = routeTo(map, feet, target);
+    if (leg === null) return routeTo(map, from, destination);
+    // Every leg starts in the centre of the preceding leg’s final tile.
+    route.push(...(route.length ? leg.slice(1) : leg));
+    feet = target;
+  }
+  return route;
+}
+
 export function flightPoint(map, point) {
   const x = Math.max(FOOT_RADIUS, Math.min(point.x, map.width * map.size - FOOT_RADIUS));
   const y = Math.max(FOOT_RADIUS, Math.min(point.y, map.height * map.size - FOOT_RADIUS));

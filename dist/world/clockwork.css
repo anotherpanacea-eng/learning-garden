@@ -1,0 +1,107 @@
+/* The same toy comes out of a travelling box or a painted shop. */
+#clockwork-open {
+  clear: both;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  width: 100%;
+  margin-top: 12px;
+  padding: 5px 10px;
+  border-radius: 18px;
+  background: radial-gradient(ellipse at 24% 25%, #397b76, #193e41 70%);
+  color: #fff5d3;
+  box-shadow: inset 0 0 0 3px var(--trim), inset 0 0 0 4px #e7b565, 0 3px #75452c;
+  text-align: left;
+}
+#clockwork-open canvas { width: min(31%, 142px); height: auto; }
+#clockwork-open strong { display: block; color: #ffe297; font: bold 1.45em Georgia, serif; }
+#clockwork-open strong:empty { display: none; }
+#clockwork-open span::after { content: '  ›'; color: #ffe297; }
+#clockwork-open:active { background: #244549; }
+#clockwork {
+  width: min(54rem, calc(100% - 16px));
+  max-height: calc(100svh - 16px);
+  background: linear-gradient(#fff4d0, #f5d89d);
+  border: 3px solid #70402b;
+  padding: clamp(8px, 1.75vw, 16px);
+  border-radius: 22px;
+  box-shadow: inset 0 0 0 3px #ddac63, inset 0 0 0 5px #ffefbd, 0 4px #55331e;
+}
+#clockwork::backdrop { background: #162e32df; }
+#clockwork .dialog-heading { gap: 6px; margin: 0 0 10px; }
+#clockwork .dialog-actions { flex: none; align-items: center; gap: 8px; }
+#clockwork button { min-width: 44px; font-weight: bold; touch-action: manipulation; user-select: none; }
+#clockwork h1 { font-size: clamp(1.18rem, 3.6vw, 1.96rem); }
+#clockwork-track {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: auto;
+  border-radius: 13px;
+  background: #194443;
+  touch-action: none;
+  cursor: grab;
+}
+#clockwork-track:active { cursor: grabbing; }
+#clockwork-status {
+  font: bold clamp(1rem, 2.3vw, 1.32rem)/1.25 Georgia, serif;
+  text-align: center;
+  margin: .6em 0;
+}
+#clockwork-status .spoken { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+#clockwork-tools { display: flex; align-items: center; justify-content: center; gap: clamp(6px, 2vw, 18px); }
+#clockwork-tools button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px clamp(9px, 3vw, 26px);
+  min-height: clamp(48px, 7.5vw, 64px);
+  font-size: clamp(1rem, 2.5vw, 1.35rem);
+  border-radius: 16px;
+}
+#clockwork-tools button[aria-disabled=true] { opacity: .62; cursor: default; }
+#clockwork-wind { gap: 7px; background: linear-gradient(#fff4b7, #ffc754); }
+#clockwork-wind svg { width: clamp(32px, 5.5vw, 48px); }
+#clockwork-count { min-width: 1.6em; line-height: 1.6em; border-radius: 50%; color: #ffedaa; background: #693f29; }
+#clockwork-go, #clockwork-again { background: #226153; border-color: #203f36; color: #fff7d7; min-width: 19%; }
+#clockwork-tools #clockwork-again { min-width: min(225px, 75%); }
+@media (prefers-reduced-motion: no-preference) {
+  #clockwork-wind svg { transition: transform .17s ease-out; }
+}
+@media (max-width: 550px), (max-height: 580px) {
+  #clockwork .dialog-heading { margin-bottom: 6px; }
+  #clockwork .dialog-actions { gap: 5px; }
+  #clockwork .dialog-actions button { font-size: .92rem; padding-inline: 5px; }
+  #clockwork .dialog-actions #clockwork-sound { padding: 0; }
+  #clockwork h1 { font-size: 1.05rem; }
+  #clockwork-open { gap: 8px; }
+  #clockwork-open strong { font-size: 1.18em; }
+  #clockwork-status { min-height: 2.5em; display: grid; place-items: center; }
+}
+@media (max-width: 370px) {
+  #clockwork #clockwork-tools button { padding-inline: 7px; }
+  #clockwork-wind { gap: 4px; }
+}
+@media (max-height: 675px) and (orientation: landscape) {
+  #clockwork[open] {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) clamp(126px, 22vw, 184px);
+    gap: 6px 9px;
+    width: min(100% - 12px, 213svh + 32px, 60rem);
+    max-height: calc(100svh - 10px);
+    padding: 8px;
+  }
+  #clockwork .dialog-heading { grid-column: 1 / -1; margin: 0; }
+  #clockwork-track { max-width: calc((100svh - 120px) * 1.91); }
+  #clockwork:has(#clockwork-tools[hidden]) #clockwork-track { grid-column: 1 / -1; }
+  #clockwork-tools { flex-direction: column-reverse; gap: 6px; }
+  #clockwork-tools button { width: 100%; min-height: 45px; padding: 2px; font-size: 1rem; }
+  #clockwork-tools #clockwork-again { min-width: 100%; }
+  #clockwork-tools #clockwork-wind { order: 1; gap: 4px; }
+  #clockwork-wind svg { width: 34px; }
+  #clockwork-status { grid-column: 1 / -1; grid-row: 3; min-height: 1.3em; margin: 2px 0; font-size: 1rem; }
+  #clockwork-open { margin-top: 7px; padding: 4px 12px; }
+  #clockwork-open canvas { width: 72px; }
+  #clockwork-open strong { display: inline; margin-right: .8em; font-size: 1.05rem; }
+}

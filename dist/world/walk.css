@@ -230,6 +230,11 @@ dialog h2 { font-size: .9rem; margin: 0 0 6px; }
   background-image: url(./art/willowbank.png);
   background-repeat: no-repeat;
 }
+#bag-bits .just-picked {
+  border-radius: .6em; background: #ffe886;
+  box-shadow: 0 0 0 2px #ffe886, 0 0 0 4px #975521;
+  color: #442416;
+}
 #bag-bits .stamp, #guide-line .stamp { height: 20px; }
 #neighbour { float: left; margin: 0 20px 15px 0; }
 #neighbour:empty { display: none; }
@@ -300,6 +305,38 @@ button[aria-pressed='true'] { background: #c1d9e6; }
 
 #visit-line, #farm-panel-links { display: flex; align-items: center; gap: 10px; }
 #farm-hero-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 32vw; }
+
+/* Keep the full warning as the button's accessible description.
+   The short label and picture share one touch target. */
+#visit-line:has(#visit-keep:not([hidden])) {
+  flex: 0 1 142px; min-width: 44px; container-type: inline-size;
+}
+#visit-keep {
+  pointer-events: auto; display: grid; place-content: center; align-items: center;
+  grid-template-rows: auto auto; grid-auto-flow: column; column-gap: 7px;
+  width: 100%; height: 46px; padding: 0 4px; text-align: left;
+  background: linear-gradient(#23655c, #16443f); border-color: #ffdf91; border-radius: 16px;
+  color: #ffefb9; box-shadow: inset 0 2px #639382, 0 2px #503224, 0 3px 6px #3623205e;
+}
+#visit-keep svg { width: 32px; height: 32px; grid-row: 1 / 3; }
+#visit-keep strong { font-size: .93rem; line-height: 1.12; }
+#visit-keep small { font-size: .75rem; line-height: 1.2; color: #fffbea; }
+#visit-keep:focus-visible { outline: 3px solid white; outline-offset: -4px; }
+#visit-keep:not([hidden]) ~ p:not(.save-failed) { display: none; }
+/* A failed write changes an existing live status. Keep it in the accessibility tree. */
+#visit-status.save-failed {
+  position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%);
+}
+@container (width < 132px) {
+  #visit-keep svg { display: none; }
+  #visit-keep { text-align: center; }
+  #visit-keep strong { font-size: .82rem; }
+}
+@container (width < 84px) {
+  #visit-keep { padding: 0 1px; }
+  #visit-keep strong { font-size: .74rem; }
+  #visit-keep small { display: none; }
+}
 #open-farm-panel { min-width: 44px; padding-inline: 8px; }
 .farm-pictures { display: flex; gap: 8px; flex-wrap: wrap; margin-block: 8px; }
 .farm-pictures button { font-size: 1.7rem; padding-inline: 10px; min-width: 56px; }
@@ -314,6 +351,35 @@ button[aria-pressed='true'] { background: #c1d9e6; }
 #paint-colours button[aria-pressed='true'] { outline: 3px solid #3d3141; outline-offset: 2px; }
 #paint-panel h2, #school-choice h2 { margin-top: 12px; }
 #finish-repair { margin-top: 8px; }
+
+/* The fifth business leaves a place for the last step in a short window. */
+@media (min-width: 400px) and (max-height: 540px) {
+  #barn-request:has(#paint-panel:not([hidden]) #choose-business:not([hidden])) {
+    width: min(43rem, calc(100% - 20px));
+    max-height: calc(100svh - 20px);
+    padding: 10px 14px 14px;
+  }
+  #barn-request:has(#paint-panel:not([hidden])) .dialog-heading { margin-bottom: 5px; }
+  #barn-request:has(#paint-panel:not([hidden])) h1 { font-size: clamp(1.06rem, 3vw, 1.5rem); }
+  #paint-panel:has(#choose-business:not([hidden])) {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 7px;
+  }
+  #paint-panel :is(#choose-business, #paint-businesses) { display: contents; }
+  #paint-panel h2, #paint-colours { grid-column: 1 / -1; margin: 0; }
+  #paint-panel :is(#finish-repair, #paint-businesses button) {
+    margin: 0;
+    font-size: clamp(.875rem, 2.7vw, 1rem);
+    padding-inline: 3px;
+  }
+  #paint-panel:not(:has(#choose-business:not([hidden]))) #finish-repair { margin-top: 10px; }
+  #barn-request:has(#paint-panel:not([hidden])) #neighbour { margin: 5px 12px 0 0; }
+  @media (max-width: 539px) {
+    #barn-request:has(#paint-panel:not([hidden]) #choose-business:not([hidden])) #neighbour { display: none; }
+    #paint-businesses .stamp { height: 19px; }
+  }
+}
 
 
 #valley { width: min(52rem, calc(100% - 24px)); padding: 16px; background: #fff3d5; }
@@ -364,20 +430,21 @@ button[aria-pressed='true'] { background: #c1d9e6; }
   box-shadow: inset 15px -8px #ffe6a8; transform: rotate(-14deg);
 }
 #valley-stops {
-  position: relative; height: clamp(275px, 43svh, 360px); margin-top: 10px;
+  position: relative; height: clamp(275px, 43svh, 360px);
   border-radius: 12px; border: 2px solid #84532f; isolation: isolate;
   background: #ecdcab;
 }
 #valley-stops svg { position: absolute; width: 100%; height: 100%; z-index: -1; border-radius: 9px; }
 #valley-stops button {
-  position: absolute; display: flex; flex-direction: column; align-items: center; justify-content: end; width: max-content;
+  position: absolute; display: flex; flex-direction: column; align-items: center; justify-content: end;
+  width: max-content; min-width: 44px;
   gap: 1px; box-shadow: none; transform: translate(-50%, -50%);
   font-weight: 600; font-size: .91rem; background: transparent; border: none; padding: 0;
 }
 #valley-stops button > :first-child { height: 45px; font-size: 2rem; filter: drop-shadow(0 2px 1px #3b261853); }
 #valley-stops button > :last-child {
   background: #fff2c8; border: 1.5px solid #6b4126; border-radius: 11px;
-  padding: 2px 9px; line-height: 1.18; box-shadow: 0 2px #63371d77, inset -7px 0 var(--placed);
+  padding: 2px 9px; line-height: 1.18; box-shadow: 0 2px #63371d77;
 }
 #valley-stops button[aria-current=true] > :last-child { background: #205345; color: white; }
 #valley-stops button:hover > :last-child { background: #ffce66; color: #4e301f; }
@@ -415,9 +482,8 @@ body:has(#barn-request[open], #valley[open][data-view=evening]) #guide { visibil
   #valley[data-view=caption] #errand > div:last-child { display: block; }
   #valley[data-view=caption] #day-text { margin-bottom: 8px; }
 }
-@media (max-width: 660px) {
-  #valley, #valley[data-view=caption] { padding: 10px 10px 6px; }
-  #valley-stops { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; height: auto; border: none; background: none; }
+@media (max-width: 660px), (max-width: 779px) and (max-height: 600px) {
+  #valley-stops { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px; height: auto; border: none; background: none; }
   #valley-stops svg { display: none; }
   #valley-stops button {
     position: static; transform: none; width: auto; background: #e9d7a6; border: 1px solid #b79560;
@@ -427,6 +493,10 @@ body:has(#barn-request[open], #valley[open][data-view=evening]) #guide { visibil
   #valley-stops button > :first-child { height: 30px; font-size: 1.3rem; }
   #valley-stops button > :last-child { background: none !important; color: inherit !important; border: none; box-shadow: none; padding: 0; }
   #valley-stops button[aria-current=true] { background: #285147; color: #fff6dc; }
+}
+@media (max-width: 660px) {
+  #valley, #valley[data-view=caption] { padding: 10px 10px 6px; }
+  #valley[data-view=caption] #errand:has(.invitation) { padding-block: 5px; }
   #leave-map { min-width: 44px; }
   #leave-map span { display: none; }
   #leave-map::after { content: '×'; font-size: 1.4rem; font-weight: bold; }
@@ -481,6 +551,7 @@ body:has(#barn-request[open], #valley[open][data-view=evening]) #guide { visibil
 @media (max-width: 360px) {
   #visit-line #farm-hero-name { display: none; }
   #header-buttons { gap: 0; }
+  header:has(#visit-keep:not([hidden])) { gap: 2px; padding-inline: 4px; }
 }
 
 /* The repair arrow and a delivery can be active at the same time. */
@@ -526,14 +597,14 @@ body:has(#valley[open][data-view=caption]) #header-buttons { visibility: hidden;
   background: radial-gradient(ellipse 38% 50%, #fff4b2 55%, transparent 72%), var(--placed);
 }
 #valley-stops button.has-pennant::after {
-  width: 28px; height: 26px;
+  left: calc(50% + 10px);
+  width: 24px; height: 26px;
   background: linear-gradient(-18deg,#f9c53a 40%,var(--placed) 41%);
   border-width: 0 0 0 3px;
   clip-path: polygon(0 0,100% 39%, 10% 80%,10% 100%,0 100%);
 }
-@media (max-width: 660px) {
-  #valley[data-view=caption] #errand:has(.invitation) { padding-block: 5px; }
-  #valley-stops button:is(.has-lantern,.has-pennant) { position: relative; inset: auto !important; }
+@media (max-width: 660px), (max-width: 779px) and (max-height: 600px) {
+  #valley-stops button:is(.has-lantern,.has-pennant) { position: relative; padding-right: 8px; inset: auto !important; }
   #valley-stops button:is(.has-lantern,.has-pennant)::after {
     left: 18px; top: -3px; transform-origin: top left; transform: scale(.67);
   }
@@ -576,6 +647,10 @@ body:has(#valley[open][data-view=caption]) #header-buttons { visibility: hidden;
 @media (orientation: landscape) and (max-height: 480px) {
   header { padding-top: max(5px, env(safe-area-inset-top)); }
   #header-buttons { display: grid; grid-template-columns: repeat(2, 46px); gap: 4px; }
+  header #visit-line:has(#visit-keep:not([hidden])) { max-width: calc(100vw - 184px); }
+  body:has(#visit-keep:not([hidden])) #guide:not(.lit-path) {
+    top: calc(max(5px, env(safe-area-inset-top)) + 51px);
+  }
   #header-buttons button, #header-buttons summary { width: 46px; height: 46px; }
   #header-buttons details { padding: 0; }
   #header-buttons details p {

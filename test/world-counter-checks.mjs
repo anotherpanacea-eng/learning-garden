@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {readSupper, scoop, move, serve} from '../dist/world/supper-core.mjs';
+import {readSupper, scoop, move, serve, anotherTable} from '../dist/world/supper-core.mjs';
 import {colours, readRibbons, firstTangle, repeatPart} from '../dist/world/ribbon-core.mjs';
 import {applyRound, emptyProgress, loadRound, makeCopy, previewCopy} from '../dist/world/farm-data.mjs';
 import {CauldronRound} from '../dist/world/cauldron-core.mjs';
@@ -52,6 +52,22 @@ for (const invalid of [-1, 2, 1.5, '1', null]) {
   assert.deepEqual(move([0, 4], invalid, 0), [0, 4]);
 }
 assert.equal(serve(move(move([4, 0], 0, 1), 0, 1), 2), 'served');
+
+// Saved tables may predate today's orders. Only offer a different, possible split.
+for (let guests = 1; guests <= 4; guests++) for (let bites = 1; bites <= 5; bites++) {
+  const total = guests * bites;
+  const other = anotherTable(Object.freeze({guests, bites}));
+  if (!other) {
+    for (let n = 1; n <= 4; n++) if (n !== guests) assert.ok(total % n || total / n > 5);
+  } else {
+    assert.deepEqual(readSupper(other), other);
+    assert.notEqual(other.guests, guests);
+    assert.equal(other.guests * other.bites, total);
+  }
+}
+assert.deepEqual(orders.map(anotherTable), [
+  {guests: 4, bites: 1}, {guests: 2, bites: 3}, {guests: 3, bites: 2}, {guests: 3, bites: 4}
+]);
 
 const rows = pack('ribbons').cases;
 const answers = ['rbrbrbrb', 'rrbrrbrrb', 'rgbrgb'];

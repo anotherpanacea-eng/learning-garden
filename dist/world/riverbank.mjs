@@ -53,6 +53,10 @@ export function attachRiverbank(scene, market, marsh, ferry, audio) {
 
   function stop() {
     if (flight !== null) land();
+    stopCalls();
+  }
+
+  function stopCalls() {
     if (!calling) return;
     clearTimeout(timer);
     audio.stopNotes();
@@ -107,5 +111,5 @@ export function attachRiverbank(scene, market, marsh, ferry, audio) {
   }
   scene.still.addEventListener('change', () => { if (flight !== null) land(); });
   document.addEventListener('visibilitychange', () => { if (document.hidden) stop(); });
-  return {place, listen, stop};
+  return {place, listen, stopCalls, stop};
 }

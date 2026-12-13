@@ -130,6 +130,7 @@
   min-height: 1.5em; margin: 7px 0; text-align: center; color: #613620;
   font-size: 1.06rem; font-weight: 650; line-height: 1.35;
 }
+#counter-reply span { display: inline-block; color: #175346; font-variant-numeric: tabular-nums; }
 #counter-reply:is([data-result=served],[data-result=tied],[data-result=song]) { color: #1a594a; }
 #counter-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 #counter button { font-weight: 700; }
@@ -142,6 +143,17 @@
   box-shadow: 0 2px #173b33, inset 0 2px #518b70;
 }
 #counter-memory, #counter-help { background: #fff5db; }
+#counter-compare { background: #ffda74; border-color: #835021; }
+#counter-reply .equal-groups { color: #88401e; font-weight: 800; }
+#counter[data-mode=supper] #counter-stage:has(+ #counter-tools[hidden]) { border-radius: 14px; }
+#counter:has(#counter-compare:not([hidden])) #counter-reply { font-size: clamp(1rem, 2.5vw, 1.5rem); }
+@media (max-width: 460px) {
+  #counter[data-mode=supper] #counter-title span { display: block; font-size: 0; }
+}
+@media (max-height: 540px) and (min-width: 535px) {
+  #counter:has(#counter-compare:not([hidden])) #counter-reply { min-height: 2.7em; font-size: .94rem; }
+  #counter-actions:has(#counter-compare:not([hidden])) { grid-template-columns: 1fr 1.7fr; }
+}
 @media (max-width: 590px) {
   #counter { padding: 10px; }
   #counter .dialog-heading { gap: 4px; }
@@ -190,6 +202,7 @@
 @media (max-width: 344px) {
   #counter .dialog-heading { flex-wrap: wrap; }
   #counter-title { font-size: .96rem; }
+  #order-sample:has(svg:nth-child(5)) svg { width: 17px; height: 17px; }
   #counter-actions { gap: 3px; }
   #counter-actions button { font-size: .8rem; padding-inline: 4px; }
   #counter-actions #counter-go { min-width: 45px; }
@@ -266,3 +279,32 @@
 #counter button:disabled { cursor: default; }
 #counter-together:focus-visible, #counter-next:focus-visible { outline: 3px solid #21584c; outline-offset: 2px; }
 @media (max-width: 398px) { #supper-tables { gap: 7px; } #supper-table-title { font-size: .9rem; } }
+
+#counter-faces:not([hidden]) {
+  position: absolute; inset: 0 0 47%; display: flex;
+}
+#counter-faces button {
+  min-width: 44px; min-height: 44px; flex: 1; background: none; border: 0;
+  box-shadow: none; padding: 0; border-radius: 16px;
+}
+#counter-faces button:focus-visible {
+  outline: 3px dashed #fff5ac; outline-offset: -6px;
+  box-shadow: inset 0 0 0 4px #653548;
+}
+#counter.practice { background: linear-gradient(155deg, #ffcbac, #fff5df 49%, #f8bdb7); }
+#counter.practice #counter-title { color: #822f48; }
+
+/* In a short window put the table number with the bell, so that
+   neither the scoops nor Ring falls below the edge of the counter. */
+@media (max-height: 540px) and (min-width: 535px) {
+  #counter-play:has(#supper-gathering:not([hidden])) {
+    grid-template-columns: minmax(0, 1fr) 182px;
+    grid-template-rows: auto 1fr;
+    row-gap: 6px;
+  }
+  #supper-gathering { grid-column: 2; margin: 0; }
+  #supper-table-title { font-size: .85rem; line-height: 1.15; }
+  #supper-tables { gap: 6px; }
+  #supper-tables li { height: 22px; width: 22px; font-size: .8rem; }
+  #supper-gathering:not([hidden]) + #counter-work { grid-area: 1 / 1 / 3 / 2; }
+}

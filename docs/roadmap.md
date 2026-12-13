@@ -94,7 +94,9 @@ Home now opens the world. The Willowbank Library opens the earlier After the Sto
 
 #### Willowbank on December 12
 
-[Play Willowbank](https://after-the-storm-learning.anotherpanacea.workers.dev/world/). Open the parcel to follow Pip from the storm to the welcome-back supper. Choose **Ask around** to show the neighbours the label. Serve six tables to reach the first Keeper’s Page. Pick the same farm after sleep to find the page again. A separate day’s work takes a lantern to the café and a pennant to the ferry.
+[Play Willowbank](https://after-the-storm-learning.anotherpanacea.workers.dev/world/). Open **Story** to follow Pip from the storm to the welcome-back supper. Choose **Ask around** to show the neighbours the label. Serve six tables to reach the first Keeper’s Page. Pick the same farm after sleep to find the page again. A separate day’s work takes a lantern to the café and a pennant to the ferry.
+
+The [December 13 release](https://github.com/anotherpanacea-eng/learning-garden/pull/615#issuecomment-7671401269) lets you guide Rabbit home and race a paper boat in the morning. On the path, choose **Keep farm**, pick a picture and press **Create farm**. When you return, **Story** shows how many supper tables you served until you read the old map.
 
 [Repair requests and jug hints](https://github.com/anotherpanacea-eng/learning-garden/pull/576#issuecomment-7659644509) have local recordings. On December 12 the owner approved releasing the full valley stack through PR 578, lifting the preview hold on the guide, story and neighbour recordings. See [recording credits and terms](../NOTICE). The [Willowbank release](https://github.com/anotherpanacea-eng/learning-garden/pull/578#issuecomment-7660750615) includes the [spoken guide and story](specs/631-story-and-guide-voices.md), Pip’s visits and [Lucie’s offline Paris bookstall](specs/628-lucies-bookstall.md). The farm owns its story. The Library keeps its own explorer records. No story has been copied between them.
 

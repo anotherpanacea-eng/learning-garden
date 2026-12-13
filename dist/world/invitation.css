@@ -1,0 +1,177 @@
+/* Keep the action under a thumb. Echo the thing the player approached. */
+#farm-action .stamp {
+  pointer-events: none;
+  display: block; margin: -4px auto 1px; height: 29px; max-width: 42px;
+  filter: drop-shadow(0 2px 1px #845b3a52);
+}
+@media (prefers-reduced-motion: no-preference) {
+  #farm-action .stamp { animation: pip-hello .38s ease-out; }
+  @keyframes pip-hello {
+    from { transform: translateY(5px) scale(.85); }
+    48% { transform: translateY(-5px) scale(1.08); }
+  }
+}
+@media (max-width: 460px), (max-height: 500px) {
+  #farm-action:has(.stamp) { font-size: .84rem; padding: 6px; }
+  #farm-action .stamp { height: 25px; }
+}
+#barn-request:has(#pip-leak:not([hidden])) {
+  width: min(38rem, calc(100% - 18px)); padding: clamp(10px, 2vw, 18px);
+  max-height: calc(100svh - 16px);
+  background: linear-gradient(136deg,#fff3cf,#f8dda7);
+}
+#pip-window {
+  position: relative; border-radius: 15px; background: #724229; overflow: hidden;
+  padding-bottom: 29px; box-shadow: 0 2px 0 #51331b3d;
+}
+#pip-window canvas { display: block; width: 100%; }
+#pip-window button {
+  position: absolute; top: 0; bottom: 0; width: 50%; background: transparent;
+  box-shadow: none; border: none; padding: 0; display: flex; align-items: flex-end;
+  justify-content: center; touch-action: manipulation;
+}
+#pip-window button:focus-visible { outline-offset: -5px; outline-color: #fff2a1; }
+#pip-window button span {
+  background: #fff1c7; border: 2px solid #743d20; border-radius: 24px;
+  display: grid; place-items: center; min-height: 37px; padding: 4px 14px; margin: 0 0 5px;
+  box-shadow: inset 0 -3px #d8af73;
+}
+#pip-window button:is(:active,:hover) span { background: #ffcf6c; }
+#pip-nose { left: 0; }
+#pip-bucket { right: 0; }
+#pip-aside, #pip-thanks {
+  margin: 10px auto; font: bold 1.12rem/1.26 Georgia, serif;
+  text-align: center; color: #5f3624;
+}
+#barn-request:has(#pip-leak:not([hidden])) > .dialog-actions { justify-content: center; }
+#barn-request:has(#pip-leak:not([hidden])) #barn-pictures {
+  background: #fff9e8; border: 2px solid #d9ad6b; padding-block: 6px;
+}
+#mix-done {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px;
+}
+#mix-message { flex: 1 1 13rem; }
+#carry-potion {
+  font: 650 1rem/1.2 'Avenir Next','Trebuchet MS',system-ui,sans-serif;
+  color: #fff6d9; background: #205748; border-color: #153f35; box-shadow: 0 2px #9b713b;
+  padding: 5px 15px;
+}
+#school-choice h2 span { font-weight: 500; }
+@media (max-width: 480px) {
+  #pip-window button span { font-size: .9rem; padding-inline: 10px; }
+  #pip-aside, #pip-thanks { font-size: 1rem; }
+  #carry-potion { width: 100%; }
+  #mix-done { font-size: 1.08rem; }
+}
+@media (max-height: 545px) and (orientation: landscape) {
+  #barn-request[open]:has(#pip-leak:not([hidden])) {
+    display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(205px, 1fr);
+    gap: 4px 12px; width: min(54rem, calc(100% - 14px)); padding: 9px;
+  }
+  #barn-request:has(#pip-leak:not([hidden])) .dialog-heading {
+    grid-column: 1/-1; gap: 4px; margin-bottom: 2px;
+  }
+  #pip-leak { display: contents; }
+  #pip-window { grid-column: 1; grid-row: 2 / 6; align-self: center; }
+  #pip-window button span { font-size: .86rem; padding-inline: 8px; }
+  #pip-aside { font-size: 1rem; margin-block: 4px; }
+  #barn-request:has(#pip-leak:not([hidden])) :is(#barn-pictures, #pip-aside, #potion-target, .dialog-actions) {
+    grid-column: 2; justify-content: center;
+  }
+  #barn-request:has(#pip-leak:not([hidden])) #barn-pictures { padding: 4px; gap: 8px; margin: 0; }
+  #barn-request:has(#pip-leak:not([hidden])) > .dialog-actions button { padding-inline: 9px; }
+  #mix-done { font-size: 1rem; margin: 0 0 5px; gap: 5px; }
+  #mix-message { flex-basis: 9rem; }
+  #carry-potion { font-size: .9rem; padding: 3px 5px; }
+}
+@media (max-height: 420px) {
+  #barn-request:has(#pip-thanks:not([hidden])) #barn-reveal { width: min(100%, 81svh); margin-bottom: 4px; }
+  #pip-thanks { margin-block: 5px; font-size: 1rem; }
+}
+@media (max-height: 540px) and (min-width: 450px) {
+  #carry-potion { width: auto; }
+  #cauldron-panel:has(#school-choice[hidden]) #mix-done { grid-row: 1 / 4; align-content: center; }
+}
+
+/* Pip can open the book without giving up the lantern invitation. */
+#barn-request:has(#pip-story:not([hidden])) {
+  max-height: calc(100svh - 12px);
+}
+#barn-request:has(#pip-story:not([hidden])) > .dialog-actions { flex-wrap: nowrap; }
+#barn-request:has(#pip-story:not([hidden])) #repaint-site { flex: none; }
+#barn-request:has(#pip-story:not([hidden])) #potion-target { margin: 6px auto; font-size: .91rem; text-align: center; }
+#pip-story {
+  display: flex; align-items: center; gap: 8px; margin: 10px auto 0;
+  padding: 4px 12px; background: #fff1cb; color: #603623;
+  border-color: #b2824d; font: bold 1.04rem/1.1 Georgia, serif;
+}
+#pip-story svg { width: 51px; transform: rotate(-7deg); }
+#pip-story small { display: block; font: italic .94rem Georgia, serif; margin-top: 2px; }
+@media (min-width: 410px) and (max-height: 540px) {
+  #barn-request[open]:has(#pip-story:not([hidden])) {
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(216px, 46%); align-items: center;
+    gap: 6px; width: min(52rem, 97vw); padding: 9px;
+  }
+  #barn-request:has(#pip-story:not([hidden])) .dialog-heading { grid-column: 1 / -1; margin: 0; }
+  #barn-request:has(#pip-story:not([hidden])) #barn-reveal { grid-column: 1; grid-row: 2 / 6; width: 100%; margin: 0; }
+  #barn-request:has(#pip-story:not([hidden])) > :is(.dialog-actions, #pip-thanks, #potion-target, #pip-story) {
+    grid-column: 2; margin-block: 0; gap: 5px;
+  }
+  #pip-thanks { font-size: 1rem; }
+  #pip-story { padding-inline: 6px; }
+}
+
+/* The mended skiff has an invitation of its own. */
+#barn-request:has(#skiff-welcome:not([hidden])) {
+  width: min(47rem, 100vw - 16px);
+  max-height: calc(100svh - 16px); padding: 14px;
+  background: linear-gradient(#fff5d8,#ffebbe);
+}
+#skiff-seat {
+  width: 100%; height: auto; display: block;
+  border-radius: 13px; border: 2px solid #81512b;
+}
+#skiff-welcome p {
+  text-align: center; color: #613624; font: bold 1.27rem/1.21 Georgia, serif;
+  margin: 14px auto;
+}
+#skiff-welcome .dialog-actions { justify-content: center; }
+#skiff-board { background: #145866; color: #fff7ce; border-color: #153b4c; padding-inline: 16px; }
+#barn-request:has(#skiff-welcome:not([hidden])) > .dialog-actions { display: none; }
+@media (max-width: 450px), (max-height: 500px) {
+  #barn-request:has(#skiff-welcome:not([hidden])) { padding: 8px; }
+  #skiff-welcome p { font-size: 1.08rem; margin: 9px auto; }
+  #skiff-welcome .dialog-actions { gap: 6px; }
+  #skiff-welcome button { padding-inline: 6px; }
+}
+#barn-request:has(#skiff-welcome:not([hidden])) #potion-target { margin: 5px 0 0; text-align: center; }
+@media (max-height: 560px) and (min-width: 375px) {
+  #skiff-welcome:has(#skiff-seat:not([hidden])) {
+    display: grid; grid-template-columns: minmax(0,1fr) max(122px,26%); gap: 8px; align-items: center;
+  }
+  #skiff-welcome p { margin-top: 0; }
+  #skiff-seat { max-width: calc(225svh - 255px); justify-self: center; }
+  #skiff-welcome button { width: 100%; }
+  #skiff-welcome .dialog-actions { flex-direction: column; }
+  #barn-request:has(#skiff-welcome:not([hidden])) .dialog-heading { margin-bottom: 5px; }
+}
+
+@media (max-height: 355px) and (max-width: 600px) {
+  #skiff-welcome p { font-size: 1rem; margin-bottom: 5px; }
+  #skiff-welcome button { font-size: .93rem; }
+  #barn-request:has(#skiff-welcome:not([hidden])) #potion-target { font-size: .88rem; }
+}
+
+/* The arrival picture is a close view of the cat's end of Lucie's stall. */
+#valley[data-view=caption] #craft:has(#arrival-cat) {
+  display: block; width: clamp(90px, 28%, 116px);
+}
+#valley #errand #craft #arrival-cat {
+  display: block; overflow: hidden; width: 100%; padding: 0;
+  font-size: .88rem; font-weight: 650; line-height: 1.45;
+}
+#arrival-cat svg { background: #fff2c6; }
+@media (max-height: 480px) {
+  #valley[data-view=caption] #craft:has(#arrival-cat) { width: 78px; }
+  #arrival-cat span { display: none; }
+}
