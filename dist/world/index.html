@@ -29,7 +29,19 @@
 </head>
 <body>
   <header>
-    <div id="visit-line"><p id="visit-status" role="status">This visit isn’t saved.</p><p id="farm-hero-name"></p></div>
+    <div id="visit-line">
+      <button type="button" id="visit-keep" aria-describedby="visit-status" aria-haspopup="dialog" hidden>
+        <svg viewBox="0 0 36 36" aria-hidden="true" stroke="#583521" stroke-width="2.1" stroke-linejoin="round">
+          <path fill="#ffdc8a" d="M6 15v16h24V15L18 5Z"/>
+          <path fill="#ed8660" d="M2 15 18 2l16 13-3 4L18 9 5 19Z"/>
+          <path fill="#fff9dc" d="M18 28c-3-2-8-5-7-9 1-3 5-3 7 0 2-3 6-3 7 0 1 4-4 7-7 9Z"/>
+        </svg>
+        <strong>Keep farm</strong>
+        <small aria-hidden="true">Unsaved</small>
+      </button>
+      <p id="visit-status" role="status">This visit isn’t saved.</p>
+      <p id="farm-hero-name"></p>
+    </div>
     <div id="header-buttons">
       <button id="valley-map" aria-label="Open valley map" hidden><svg viewBox="0 0 36 34" aria-hidden="true"><g fill="#fff2b4" stroke="#533822" stroke-width="1.9" stroke-linejoin="round"><path d="M2 7l10-4 12 4 10-4-1 24-9 4-12-4-10 4z"/><path d="M12 4l12 4v22l-12-4z" fill="#e1bb6d" stroke-width="1.2"/></g><path d="M4 14q3 7 10 2t9 3 9-3" fill="none" stroke="#438c97" stroke-width="3"/><path d="M7 23Q17 37 25 11" fill="none" stroke="#623820" stroke-width="2" stroke-dasharray="3 3"/><path d="M22 8l7 6m-7 0l7-6" stroke="#c74231" stroke-width="3" stroke-linecap="round"/></svg></button>
       <button id="story-tag" class="keeper-tag" type="button" aria-label="Pip’s parcel" hidden></button>

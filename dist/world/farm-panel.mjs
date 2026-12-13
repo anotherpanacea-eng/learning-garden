@@ -64,6 +64,8 @@ export function attachFarmPanel(round, refreshRound, resetWalk) {
   const panel = byId('grown-up-panel');
   const message = byId('farm-message');
   const visit = byId('visit-status');
+  const shortcut = byId('visit-keep');
+  const gear = byId('open-farm-panel');
   const pictures = byId('farm-pictures');
   const choices = byId('new-farm-pictures');
   const persistence = byId('persistence-note');
@@ -90,6 +92,9 @@ export function attachFarmPanel(round, refreshRound, resetWalk) {
   function status() {
     panel.classList.toggle('keep-from-day', Boolean(afterKeeping));
     visit.textContent = owner && !trouble ? pending ? 'Saving farm…' : 'Farm saved.' : 'This visit isn’t saved.';
+    shortcut.hidden = Boolean(owner && !trouble);
+    shortcut.querySelector('strong').textContent = trouble ? 'Save help' : 'Keep farm';
+    shortcut.disabled = working || pending > 0;
     message.textContent = trouble;
     byId('choose-farm').disabled = working || pending > 0;
     byId('keep-farm').hidden = Boolean(owner && !trouble);
@@ -243,7 +248,7 @@ export function attachFarmPanel(round, refreshRound, resetWalk) {
     if (canReturnToVisit) picker.close();
     else enter(null);
   });
-  byId('open-farm-panel').addEventListener('click', () => {
+  function openPanel() {
     afterKeeping = undefined;
     resetWalk(false);
     byId('recover-town').hidden = earlierTown() === null;
@@ -251,6 +256,19 @@ export function attachFarmPanel(round, refreshRound, resetWalk) {
     void offline.refresh();
     status();
     if (owner) void checkPersistence();
+  }
+  gear.addEventListener('click', openPanel);
+  shortcut.addEventListener('click', () => {
+    if (document.body.dataset.visit !== 'playing' || document.querySelector('dialog[open]') ||
+        shortcut.hidden || working || pending) return;
+    shortcut.focus({preventScroll: true});
+    if (owner) return openPanel();
+    resetWalk(false);
+    void keepHere(() => gear.focus({preventScroll: true}));
+  });
+  // Opening with Enter moves focus straight to a picture. Wait for a new press.
+  panel.addEventListener('keydown', event => {
+    if (event.repeat && event.target.matches('button') && (event.key === 'Enter' || event.key === ' ')) event.preventDefault();
   });
   panel.addEventListener('close', () => {
     if (panel.open) return;

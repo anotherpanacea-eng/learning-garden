@@ -1,6 +1,6 @@
 /* Generated for dist/world by scripts/build-world-offline.mjs. */
 const generation = {
-  "fingerprint": "1f007671501934392149c93e721c0ef3c2f2569e413d1e201bad40e9a5d4b035",
+  "fingerprint": "11bf329ceccba4ce9c4758a1016d77928d002a9347ec670d9ca7886c6e5b5dfb",
   "assets": [
     [
       "archive-core.mjs",
@@ -200,7 +200,7 @@ const generation = {
     ],
     [
       "farm-panel.mjs",
-      "0b71ded1bb29730e50f057d2a94382b411769b718321f1f34fb204811993afac"
+      "5bea446da58c6a7e1fabd3c96e42cd933b47421ef2284b7ead95cfc0d0aae2ba"
     ],
     [
       "farm-store.mjs",
@@ -256,7 +256,7 @@ const generation = {
     ],
     [
       "index.html",
-      "10e6ba85b12ddb3c89a9592c96da78e1cac9385faef082b6cab14e80dc947278"
+      "289cef593e61d69fd0066d9e6ca60b7de0d81651ca1df127809ed2903287cec0"
     ],
     [
       "invitation.css",
@@ -332,7 +332,7 @@ const generation = {
     ],
     [
       "moth.css",
-      "6c822c2e6264ce67aaf3a7c65cc8132fd0e9e0f1ce0c3d8a63378c627563f619"
+      "38a2774de83f2a8dd5d3b28af7890f8d34d4b055821a7e8c07de9f05d014f4e3"
     ],
     [
       "moth.mjs",
@@ -568,7 +568,7 @@ const generation = {
     ],
     [
       "walk.css",
-      "fb4fa77d3cc43b69fb7c8f8c61ea7cd40a2aa7e3a438cf39270dcd62f7cb9697"
+      "d1649db938d6248df2cd38cfffa8b846e87471e6dccc573756f5cd0f48682d96"
     ],
     [
       "walk.mjs",

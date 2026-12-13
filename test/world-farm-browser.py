@@ -144,7 +144,9 @@ def save_repair_and_race(browser, origin):
     reach(other, 744, 312, 'Pick an acorn')
     expect(other.locator('#visit-status')).to_have_text('This visit isn’t saved.')
     expect(other.locator('#bag-acorn')).to_have_text('1')
-    panel(other)
+    other.locator('button#visit-keep').tap()
+    expect(other.locator('#new-farm')).to_be_hidden()
+    expect(other.locator('#choose-farm')).to_be_visible()
     expect(other.locator('#farm-message')).to_contain_text('Save a copy of this visit')
     unsaved = json.loads(download(other, 'Save a copy'))
     assert unsaved['progress']['bag']['acorn'] == 1
@@ -260,13 +262,50 @@ def unavailable(browser, origin):
     print('Unavailable IndexedDB: temporary play and local export stayed available.')
 
 
+def keep_from_path(page):
+    reach(page, 312, 312, 'Pick a moonpetal')
+    here = walking['position'](page)
+    keep = page.locator('button#visit-keep')
+    confirm = page.locator('#confirm-farm')
+    expect(page.locator('#visit-status')).to_have_text('This visit isn’t saved.')
+    keep.focus()
+    page.keyboard.down('Enter')
+    # The next repeat lands on the first picture after the choices load.
+    expect(page.locator('#new-farm-pictures button').first).to_be_focused()
+    page.keyboard.down('Enter')
+    page.keyboard.up('Enter')
+    expect(confirm).to_be_disabled()
+    expect(page.locator('#new-farm-pictures [aria-pressed=true]')).to_have_count(0)
+    expect(page.locator('#choose-farm')).to_be_hidden()
+    expect(page.locator('#save-farm-copy')).to_be_visible()
+    page.keyboard.press('Escape')
+    expect(keep).to_be_focused()
+
+    keep.tap()
+    tap(page, 'Choose Sunflower')
+    expect(confirm).to_be_enabled()
+    assert get_farms(page) == []
+    tap(page, 'Cancel')
+    expect(keep).to_be_focused()
+    assert walking['position'](page) == here
+
+    keep.tap()
+    tap(page, 'Choose Sunflower')
+    tap(page, 'Create farm')
+    expect(page.locator('#visit-status')).to_have_text('Farm saved.')
+    expect(keep).to_be_hidden()
+    expect(page.locator('#open-farm-panel')).to_be_focused()
+    assert walking['position'](page) == here
+    expect(page.locator('#bag-petal')).to_have_text('1')
+    assert get_farms(page)[0]['progress']['picked'] == ['petal-farm']
+
+
 def persistence_granted(browser, origin):
     context = context_for(browser, 'return true;')
     page = context.new_page()
     begin(page, origin)
     explore(page)
-    panel(page)
-    create(page, 'Sunflower')
+    keep_from_path(page)
     page.wait_for_function('() => navigator.storage.persisted()')
     panel(page)
     expect(page.locator('#persistence-note')).to_be_hidden()

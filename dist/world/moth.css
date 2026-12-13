@@ -45,6 +45,19 @@
   }
   body:has(#guide.lit-path) #header-buttons { margin-left: auto; }
   #wick-answer:not(:empty) { top: calc(100% + 33px); font-size: .82rem; left: 0; transform: none; padding: 3px 7px; }
+  body:has(#guide.lit-path) #visit-line:has(#visit-keep:not([hidden])) { width: 138px; }
+}
+@media (orientation: landscape) and (max-height: 480px) and (min-width: 411px) {
+  body:has(#visit-keep:not([hidden])) #wick-answer:not(:empty) {
+    top: calc(100% + 14px); left: 144px; max-width: calc(100vw - 270px);
+  }
+}
+@media (orientation: landscape) and (max-height: 480px) and (max-width: 410px) {
+  body:has(#guide.lit-path) #visit-line { position: relative; top: auto; }
+  #guide.lit-path { top: calc(max(5px, env(safe-area-inset-top)) + 51px); max-width: calc(100vw - 114px); }
+  #guide #wick-go { min-width: 70px; font-size: .83rem; }
+  #wick-go canvas { width: 22px; height: 22px; }
+  #guide #wick-answer:not(:empty) { top: calc(100% + 7px); }
 }
 @media (max-width: 479px) and (max-height: 420px) {
   #valley[data-view=caption]:has(.walk-with-wick) { max-height: calc(100svh - 12px); }
