@@ -57,12 +57,20 @@ def barn_first(page):
 
 
 def keep_page(page, other):
+    original = page.viewport_size
+    page.set_viewport_size({'width': 390, 'height': 740})
     offer = page.locator('#keeper-buttons').get_by_role('button', name='Keep this farm', exact=True)
     longer = page.locator('#keeper-readings').get_by_role('button', name='Longer', exact=True)
     orchard = page.locator('#keeper-orchard')
     longer.tap()
     orchard.tap()
-    page.locator('#keeper-words summary').tap()
+    words = page.locator('#keeper-words details')
+    summary = words.locator('summary')
+    # Start at the lower edge. Playwright would otherwise centre the tap for us.
+    summary.evaluate("s => s.scrollIntoView({block: 'end'})")
+    summary.tap()
+    expect(words.locator('p:visible')).to_have_count(2)
+    expect(words).to_be_in_viewport(ratio=1)
     here = walk['position'](page)
     offer.tap()
     tap(page, 'Choose Bee')
@@ -70,8 +78,10 @@ def keep_page(page, other):
     expect(offer).to_be_focused()
     expect(longer).to_have_attribute('aria-pressed', 'true')
     expect(orchard).to_have_attribute('aria-pressed', 'true')
-    expect(page.locator('#keeper-words details')).to_have_js_property('open', True)
+    expect(words).to_have_js_property('open', True)
+    expect(words).to_be_in_viewport(ratio=1)
     assert farm['get_farms'](page) == [other]
+    page.set_viewport_size(original)
 
     offer.press('Enter')
     tap(page, 'Choose Bee')

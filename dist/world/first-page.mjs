@@ -39,6 +39,26 @@ export function attachFirstPage(scene, round, farms, refresh, audio, serve) {
   el('wait').before(voiceStatus);
   let pack, stop, current, orchard, trace, narration, cues, visit = 0;
 
+  const book = el('book'), turn = el('turn');
+  function bookmark() {
+    const end = book.scrollHeight - book.clientHeight;
+    const back = book.scrollTop >= end - 1;
+    if (end <= 1 && document.activeElement === turn) el('title').focus({preventScroll: true});
+    turn.hidden = end <= 1;
+    turn.classList.toggle('up', back);
+    turn.setAttribute('aria-label', back ? 'Back to picture' : 'Read on');
+  }
+  turn.addEventListener('click', () => {
+    const end = book.scrollHeight - book.clientHeight;
+    // Keep a little of the last paragraph in sight to continue the line.
+    book.scrollTop = book.scrollTop >= end - 1 ? 0 : book.scrollTop + book.clientHeight * .85;
+    bookmark();
+  });
+  book.addEventListener('scroll', bookmark);
+  // Showing the bookmark can itself reflow the title and resize the book.
+  const size = new ResizeObserver(() => requestAnimationFrame(bookmark));
+  for (const part of [book, el('leaf'), el('picture')]) size.observe(part);
+
   function reminder() {
     const cover = round.story?.page ? 'map' : round.story?.parcel ? 'drying' : 'parcel';
     if (tag.dataset.cover === cover) return;
@@ -67,7 +87,7 @@ export function attachFirstPage(scene, round, farms, refresh, audio, serve) {
       tables: round.story?.tables ?? 0, lantern: valley.colours[round.day?.lantern], trace, orchard,
     }, duration);
     el('orchard').setAttribute('aria-pressed', String(orchard));
-    el('caption').textContent = trace ? pack.map.trace : orchard ? pack.map.overlay : pack[current].caption;
+    el('caption').textContent = trace ? pack.map.trace : orchard ? pack.map.overlay : map ? '' : pack[current].caption;
   }
   function readPage() {
     const code = round.story.reading ?? 'short';
@@ -94,11 +114,14 @@ export function attachFirstPage(scene, round, farms, refresh, audio, serve) {
     label.textContent = pack.words;
     words.append(label);
     for (const [word, meaning] of Object.entries(pack.map.glossary)) words.append(paragraph(word + ' · ' + meaning));
+    words.addEventListener('toggle', () => {
+      if (words.open && words.isConnected) words.scrollIntoView({block: 'nearest'});
+    });
     el('words').replaceChildren(words);
     el('notes').append(paragraph(pack.map.limit));
   }
   function updateVoice() {
-    hear.hidden = !dialog.open || el('book').hidden;
+    hear.hidden = !dialog.open || book.hidden;
     hear.setAttribute('aria-label', 'Hear ' + el('title').textContent);
   }
   function putAwayOrKeep() {
@@ -122,10 +145,13 @@ export function attachFirstPage(scene, round, farms, refresh, audio, serve) {
     trace = orchard = false;
     const section = pack[name], map = name === 'map';
     const {parcel, tables = 0, page} = round.story ?? {};
+    // Keep a trace or orchard caption beside the drawing on a short screen.
+    if (map) el('leaf').prepend(el('caption'));
+    else el('picture').append(el('caption'));
     el('chapter').textContent = map ? section.caption : 'After the Storm';
     el('title').textContent = section.title;
     el('wait').hidden = true;
-    el('book').hidden = false;
+    book.hidden = false;
     el('scene').setAttribute('aria-label', section.alt);
     el('overlay').hidden = amounts.hidden = el('words').hidden = !map;
     actions.replaceChildren();
@@ -189,12 +215,14 @@ export function attachFirstPage(scene, round, farms, refresh, audio, serve) {
     picture(map ? 0 : 2800);
     updateVoice();
     el('title').focus({preventScroll: true});
-    dialog.scrollTop = 0;
+    book.scrollTop = 0;
+    bookmark();
   }
   function showVisit(place) {
     if (!dialog.open) return;
     audio.stopHearing();
     stop?.();
+    el('picture').append(el('caption'));
     const text = pack.visits;
     const answer = text.places.find(item => item.id === place);
     let asked = round.story?.asked ?? [];
@@ -205,7 +233,7 @@ export function attachFirstPage(scene, round, farms, refresh, audio, serve) {
     el('chapter').textContent = round.story?.page ? text.memory : text.chapter;
     el('title').textContent = answer?.who ?? text.street;
     el('wait').hidden = true;
-    el('book').hidden = false;
+    book.hidden = false;
     el('overlay').hidden = amounts.hidden = el('words').hidden = true;
     el('notes').replaceChildren();
     actions.replaceChildren();
@@ -220,7 +248,8 @@ export function attachFirstPage(scene, round, farms, refresh, audio, serve) {
     stop = askingAround(scene, text, place, asked, showVisit);
     updateVoice();
     el('title').focus({preventScroll: true});
-    dialog.scrollTop = 0;
+    book.scrollTop = 0;
+    bookmark();
   }
   // The street and the three matching stops lead to the same conversations.
   function entrance(stop, normal) {
@@ -233,24 +262,24 @@ export function attachFirstPage(scene, round, farms, refresh, audio, serve) {
   }
   async function open(place) {
     if (dialog.open) return;
-    const turn = ++visit;
+    const request = ++visit;
     scene.stopWalking();
     byId('header-buttons').querySelector('details').open = false;
     audio.stopHearing();
     el('title').textContent = tag.title;
     el('wait').textContent = 'Opening…';
     el('wait').hidden = false;
-    el('book').hidden = hear.hidden = true;
+    book.hidden = hear.hidden = turn.hidden = true;
     dialog.showModal();
     if (!pack) {
       try {
         const response = await fetch(new URL('./content/first-page.json', import.meta.url));
         if (!response.ok) throw new Error('Missing story');
         const data = await response.json();
-        if (turn !== visit) return;
+        if (request !== visit) return;
         pack = data;
       } catch {
-        if (turn === visit) el('wait').textContent = 'The pages are still drying. Try again soon.';
+        if (request === visit) el('wait').textContent = 'The pages are still drying. Try again soon.';
         return;
       }
     }
@@ -268,10 +297,19 @@ export function attachFirstPage(scene, round, farms, refresh, audio, serve) {
   dialog.addEventListener('cancel', e => { e.preventDefault(); close(); });
   dialog.addEventListener('keydown', e => { if (e.key === 'Enter' && e.repeat) e.preventDefault(); });
   el('close').addEventListener('click', close);
-  el('river').addEventListener('click', () => { trace = true; picture(3000); });
-  el('orchard').addEventListener('click', () => { trace = false; orchard = !orchard; picture(orchard ? 550 : 0); });
+  el('river').addEventListener('click', () => {
+    trace = true;
+    picture(3000);
+    book.scrollTop = 0;
+  });
+  el('orchard').addEventListener('click', () => {
+    trace = false;
+    orchard = !orchard;
+    picture(orchard ? 550 : 0);
+    book.scrollTop = 0;
+  });
   hear.addEventListener('click', () => {
-    if (!dialog.open || el('book').hidden) return;
+    if (!dialog.open || book.hidden) return;
     void audio.read(cues, narration, voiceStatus);
   });
   barn.addEventListener('click', () => {

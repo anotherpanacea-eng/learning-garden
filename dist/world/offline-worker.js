@@ -1,6 +1,6 @@
 /* Generated for dist/world by scripts/build-world-offline.mjs. */
 const generation = {
-  "fingerprint": "4ae13c874e6ca1bc45c4f27549c7157ea3c768f6aa273bf4e3491aee07eb09da",
+  "fingerprint": "0a52b69a9c68ee2076002864be28537485f5db834cc82542ba8a2393426111aa",
   "assets": [
     [
       "archive-core.mjs",
@@ -204,11 +204,11 @@ const generation = {
     ],
     [
       "first-page.css",
-      "580dd800dd5ac3e3a056c046d0c808f898c5ee29fd556207f73aabc08cef5f01"
+      "1b98645aad898d85b684112fde98bf099b48dfcfc0e40b799f2a36f5090b63b9"
     ],
     [
       "first-page.mjs",
-      "8b95d5fd4c43c5de964b42467547a7db5581d32596cda0eec50a1586ad650bbb"
+      "4c457ba0ad969969bf35d30924622ac3ce921f2fa68012ddfb323915c3d442b0"
     ],
     [
       "glass.mjs",
@@ -248,7 +248,7 @@ const generation = {
     ],
     [
       "index.html",
-      "5d718e8202a5360a6d1801e94bafde098b2127f8ff12638ab90b434ec3783c2e"
+      "cecbf560b60fa70ad87adf518f4a5b12333bce1ef04c23925b1d924c1e1e6c9a"
     ],
     [
       "invitation.css",
@@ -472,7 +472,7 @@ const generation = {
     ],
     [
       "storm-window.mjs",
-      "6f13dc4cab4cb0d4200856bbb614db3307e5a7fb2f6d84fd17385e93bdc45e2a"
+      "8e21e57e3137c85b5a64b0369d6f8a38d8f896064f2da297e90e00e062ffacb7"
     ],
     [
       "supper-core.mjs",

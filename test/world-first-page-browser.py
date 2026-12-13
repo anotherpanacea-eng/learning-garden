@@ -147,6 +147,33 @@ def table(page, number, manual=False):
     expect(page.locator('#counter-next')).to_have_text('See the supper' if number == 6 else 'Next table')
 
 
+def phone_opening(page):
+    original = page.viewport_size
+    page.set_viewport_size({'width': 390, 'height': 740})
+    open_story(page)
+    choices = page.locator('#keeper-buttons button')
+    expect(choices).to_have_count(2)
+    for choice in choices.all():
+        expect(choice).to_be_in_viewport(ratio=1)
+
+    page.set_viewport_size({'width': 320, 'height': 568})
+    turn = page.locator('button#keeper-turn')
+    expect(turn).to_have_accessible_name('Read on')
+    expect(turn).to_be_in_viewport(ratio=1)
+    book = page.locator('#keeper-book')
+    while book.evaluate('b => b.scrollTop + b.clientHeight < b.scrollHeight - 1'):
+        previous = book.evaluate('b => b.scrollTop')
+        turn.press('Enter')
+        page.wait_for_function("y => document.querySelector('#keeper-book').scrollTop > y", arg=previous)
+    expect(turn).to_have_accessible_name('Back to picture')
+    for control in ('hear', 'sound', 'close', 'buttons'):
+        expect(page.locator('#keeper-' + control)).to_be_in_viewport(ratio=1)
+    turn.press('Space')
+    expect(book).to_have_js_property('scrollTop', 0)
+    expect(page.locator('#keeper-scene')).to_be_in_viewport(ratio=1)
+    page.set_viewport_size(original)
+
+
 def parcel_first(page):
     before = records(page)
     open_story(page, from_map=True)
@@ -155,7 +182,8 @@ def parcel_first(page):
     expect(page.locator('#keeper-copy')).to_contain_text('Keeper of the Ways')
     close_story(page)
     assert records(page) == before
-    open_story(page)
+    phone_opening(page)
+    assert records(page) == before
     story_action(page, 'Morning at the farm')
     story_action(page, 'Read the label')
     story_action(page, 'Keep it safe')
@@ -208,8 +236,17 @@ def read_map(page):
         expect(page.locator('#keeper-copy')).to_contain_text(excerpt)
         assert row(page)['progress']['story']['reading'] == code
     before = records(page)
+    original = page.viewport_size
+    page.set_viewport_size({'width': 568, 'height': 320})
     page.locator('#keeper-river').tap()
+    expect(page.locator('#keeper-caption')).to_be_in_viewport(ratio=1)
+    expect(page.locator('#keeper-scene')).to_be_in_viewport(ratio=1)
+    page.locator('#keeper-words summary').tap()
+    expect(page.locator('#keeper-words details')).to_be_in_viewport(ratio=1)
+    expect(page.locator('#keeper-scene')).to_be_in_viewport(ratio=1)
     page.locator('#keeper-orchard').tap()
+    expect(page.locator('#keeper-caption')).to_be_in_viewport(ratio=1)
+    page.set_viewport_size(original)
     expect(page.locator('#keeper-orchard')).to_have_attribute('aria-pressed', 'true')
     page.locator('#keeper-orchard').tap()
     expect(page.locator('#keeper-orchard')).to_have_attribute('aria-pressed', 'false')

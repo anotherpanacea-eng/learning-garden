@@ -194,8 +194,8 @@ export function paintWindow(c, v, t) {
     for(let i=0;i<11;i++) path(`M${156+i*39} 185l43 214`,null,'#c6b48744',1);
     c.save(); c.translate(361,260-7*settle);c.rotate(-.075+.025*settle);
     wrapped(0,0,2.05,0,true);c.restore();
-    actor('fox',58,342,150,.1);
-    actor('dot',664,318,117,-.12);
+    actor('fox',91,335-6*settle,126,.08-.09*settle);
+    actor('dot',642,313-10*settle,105,-.12+.08*settle);
     sprigs(585,431,1.3);
     for(let i=0;i<5;i++) ellipse(207+i*71,399+sin(i*4)*11,3+i%2,1.5,'#8c9e9760');
   }
