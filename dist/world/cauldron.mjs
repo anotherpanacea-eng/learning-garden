@@ -5,6 +5,7 @@ import {attachLibraryDoor} from './library-door.mjs';
 import {hasArt, heldFlask, paintActor, paintBarn, portrait, showPicture, signpost, stamp, townFront} from './paint.mjs';
 import {paintPot} from './pot-picture.mjs';
 import {attachShadowTheatre} from './shadow.mjs';
+import {attachNest} from './nest.mjs';
 import {attachClockwork} from './clockwork.mjs';
 import {paintLeak} from './pip.mjs';
 import {paintMending} from './barn-picture.mjs';
@@ -306,6 +307,14 @@ export function attachCauldron(scene) {
   for (const actor of actors) {
     actor.town = hasArt(scene, 'farmhouse');
     actor.marker = buildMarker(actor);
+    if (actor.id === 'egg') {
+      // The nest sits beside its approach tile, even when the hero is flying.
+      actor.moored = true;
+      actor.marker.setPosition(actor.x - 28, actor.y + 12).setDepth(.55);
+      actor.song = scene.add.text(actor.x - 66, actor.y - 45, '♫', {
+        fontSize: '24px', color: '#4b2853', stroke: '#fff7bd', strokeThickness: 4, resolution: textResolution,
+      }).setDepth(.6);
+    }
     if (actor.id === 'barn') paintBarn(scene, actor);
     if (actor.town && actor.site?.kind === 'shop') {
       // The boards come down, but the door stays put as the keeper steps aside.
@@ -350,7 +359,7 @@ export function attachCauldron(scene) {
   const mixControls = byId('mix-controls');
   const marks = byId('jug-marks');
   const stirButton = byId('stir');
-  for (const id of ['map-sound', 'mill-sound', 'counter-sound', 'reed-sound', 'quay-sound', 'book-sound', 'keeper-sound', 'clockwork-sound', 'shadow-sound']) byId(id).append(byId('mute-world').querySelector('svg').cloneNode(true));
+  for (const id of ['map-sound', 'mill-sound', 'counter-sound', 'reed-sound', 'quay-sound', 'book-sound', 'keeper-sound', 'clockwork-sound', 'shadow-sound', 'nest-sound']) byId(id).append(byId('mute-world').querySelector('svg').cloneNode(true));
   const muteButtons = document.querySelectorAll('[data-mute-world]');
   const hear = byId('hear-request');
   const hearHelp = byId('hear-help');
@@ -371,7 +380,7 @@ export function attachCauldron(scene) {
     voices.clear();
   }
 
-  let plucked, throat;
+  let plucked, throat, hum, peep;
   function playSound(frequency, end = frequency, duration = .13, instrument) {
     if (muted || !window.AudioContext) return;
     try {
@@ -387,6 +396,14 @@ export function attachCauldron(scene) {
         tone.setPeriodicWave(plucked);
         volume.gain.setValueAtTime(.0001, now);
         volume.gain.linearRampToValueAtTime(.052, now + .006);
+      } else if (instrument === 'hum' || instrument === 'peep') {
+        // The same pitch and envelope, first round and soft, then reedy.
+        hum ??= sound.createPeriodicWave(new Float32Array(4), new Float32Array([0, 1, .24, .08]));
+        peep ??= sound.createPeriodicWave(new Float32Array(4), new Float32Array([0, 1, .07, .42]));
+        tone.setPeriodicWave(instrument === 'hum' ? hum : peep);
+        volume.gain.setValueAtTime(.0001, now);
+        volume.gain.linearRampToValueAtTime(.058, now + .031);
+        volume.gain.linearRampToValueAtTime(.04, now + .143);
       } else if (instrument === 'croak') {
         // Two pulses of one falling note, starting at the clip's pitch.
         throat ??= sound.createPeriodicWave(new Float32Array(6), new Float32Array([0, 1, .38, .6, .19, .1]));
@@ -445,9 +462,11 @@ export function attachCauldron(scene) {
     element.querySelector('[data-message]').textContent = text;
   }
 
-  let showingPickup = false;
+  const nest = attachNest({playSound, stopNotes});
+  let showingPickup = false, showingEgg = false;
   function announce(text, picture, kind) {
     showingPickup = kind === 'pickup';
+    showingEgg = kind === 'egg';
     describe(worldMessage, text, picture);
   }
 
@@ -472,7 +491,6 @@ export function attachCauldron(scene) {
   }
 
   function enabled(actor) {
-    if (actor.id === 'egg') return !round.egg;
     if (actor.id === 'coven') return !nextRequest(round.places) && !round.broom;
     return true;
   }
@@ -502,6 +520,7 @@ export function attachCauldron(scene) {
       best = distance;
       nearby = actor;
     }
+    if (showingEgg && nearby?.id !== 'egg') announce('');
     const label = nearby?.label ?? '';
     if (action.textContent !== label) {
       action.replaceChildren();
@@ -696,6 +715,10 @@ export function attachCauldron(scene) {
     syncPickups();
     for (const actor of actors) {
       actor.marker.setVisible(enabled(actor));
+      if (actor.id === 'egg') {
+        actor.label = round.egg ? 'Hum to the egg' : 'Look at the egg';
+        actor.song.setVisible(round.egg);
+      }
       if (!actor.site) continue;
       const stage = round.places[actor.id];
       paintSite(actor, stage);
@@ -745,7 +768,7 @@ export function attachCauldron(scene) {
   }
 
   function activate(actor) {
-    if (!actor || !actor.marker.visible || request.open || panel.open || library.open || farms.modalOpen()) return;
+    if (!actor || !actor.marker.visible || request.open || panel.open || library.open || nest.open || farms.modalOpen()) return;
     const hadFocus = document.activeElement === action;
     scene.stopWalking();
     if (actor.id === 'library') {
@@ -765,6 +788,9 @@ export function attachCauldron(scene) {
       keepFocus(hadFocus);
       announce(`Picked ${actor.portion}.`, actor.icon, 'pickup');
       playSound(480);
+    } else if (actor.id === 'egg' && round.egg) {
+      announce('');
+      nest.show();
     } else if (actor.id === 'coven' || actor.id === 'egg') {
       const broomLesson = actor.id === 'coven';
       if (!(broomLesson ? round.learnBroom() : round.discoverEgg())) return;
@@ -772,7 +798,7 @@ export function attachCauldron(scene) {
       render();
       setNearby(scene.hero);
       keepFocus(hadFocus);
-      announce(broomLesson ? 'The coven taught you to fly.' : 'You found a warm dragon egg!', actor.icon);
+      announce(broomLesson ? 'The coven taught you to fly.' : 'You found a warm dragon egg!', actor.icon, broomLesson ? null : 'egg');
       playSound(630);
     } else {
       if (showingPickup) announce('');
@@ -967,6 +993,7 @@ export function attachCauldron(scene) {
   byId('finish-repair').addEventListener('click', finishRepair);
 
   function closeMixing() {
+    nest.reset();
     theatre.reset();
     stopHearing();
     clearMix();
@@ -1021,6 +1048,9 @@ export function attachCauldron(scene) {
     if (!request.open || invitation.hidden) return;
     request.close();
     day.startPaper();
+  });
+  action.addEventListener('keydown', e => {
+    if (nearby?.id === 'egg' && e.repeat && (e.key === 'Enter' || e.key === ' ')) e.preventDefault();
   });
   action.addEventListener('click', () => activate(nearby));
   broom.addEventListener('click', () => {
@@ -1081,16 +1111,16 @@ export function attachCauldron(scene) {
   return {
     setNearby,
     cancelDrag,
-    interrupt: day.moth.interrupt,
+    interrupt() { day.moth.interrupt(); nest.pause(); },
     guideTarget,
     // The arrow hands over to the action button once its target is in reach.
     actionable: actor => actor !== null && actor === nearby,
-    modalOpen: () => day.open || request.open || panel.open || library.open || farms.modalOpen(),
+    modalOpen: () => day.open || request.open || panel.open || library.open || nest.open || farms.modalOpen(),
     target(point, hero) {
       const matches = actor => actor.marker.visible && Math.abs(point.x - actor.x) < 23 &&
         point.y > actor.y - 36 && point.y < actor.y + 17;
       const actor = actors.find(matches) ?? [...itemActors.values()].find(matches) ??
-        actors.find(a => !scene.flying && a.marker.visible && (a.onBuilding?.(point) ||
+        actors.find(a => (!scene.flying || a.id === 'egg') && a.marker.visible && (a.onBuilding?.(point) ||
           (Math.abs(point.x - a.marker.x) < (a.moored ? 28 : 21) && point.y > a.marker.y - 45 && point.y < a.marker.y + 10)));
       if (!actor) return point;
       if (Math.hypot(actor.x - hero.x, actor.y - hero.y) > reach) return actor;

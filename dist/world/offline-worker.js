@@ -1,6 +1,6 @@
 /* Generated for dist/world by scripts/build-world-offline.mjs. */
 const generation = {
-  "fingerprint": "eaa684cf94af65066ccfdfcc7ff0771fe044af81335e94ba88da43d86f186bb9",
+  "fingerprint": "38433f6a4bc1fd0de48e390c41e730ed8da8e939fe6ec3271901dc6b9530b5ef",
   "assets": [
     [
       "archive-core.mjs",
@@ -13,6 +13,10 @@ const generation = {
     [
       "art/island-crossing.webp",
       "776a4f95848963022eb45eb4b6ea49e63eb40f81e9e79f6277fcc4d44f7f0c49"
+    ],
+    [
+      "art/island-nest.webp",
+      "d361b4cba04488d57528bc758e2d40588fe16f19d3a397a687ec0279c679f1fd"
     ],
     [
       "art/shadow-players.png",
@@ -72,7 +76,7 @@ const generation = {
     ],
     [
       "cauldron.mjs",
-      "82cb0eb883f8ab51ecc00e4c25fc200be6e28832556695b1eb9b6b54bfae1dbd"
+      "b043f78626b6f5d7828ff7b848235828dddc9dd7767700e588476c13b846482f"
     ],
     [
       "clockwork-core.mjs",
@@ -200,7 +204,7 @@ const generation = {
     ],
     [
       "index.html",
-      "b562ff65d4a9de9ae86c38050341dd3c4227386f77c93f0f41765e2794905332"
+      "346d945f518d4919e8298b76d8c57054e450459c7201e1bf0b8d13a0a1c04b11"
     ],
     [
       "invitation.css",
@@ -221,6 +225,10 @@ const generation = {
     [
       "library-door.mjs",
       "5098a9308a5f0fe01904cdfb82943c713d1258eed001bbc85a9b2524e65bd18d"
+    ],
+    [
+      "little-dragon.mjs",
+      "1cf72055e40ec4385120d4186daf609790e8bfe4e0ac35b3c862eb7dff0b7541"
     ],
     [
       "maps/farm-tiles.png",
@@ -275,12 +283,20 @@ const generation = {
       "8b050003eca36e0d55b3e7a873e058db57a03fa0bcd2ab1687ba074118f6e4ff"
     ],
     [
+      "nest.css",
+      "8b22325b44b36bfa1647801859b59c5adbafd60b6b0258e571e6920d0b958c1f"
+    ],
+    [
+      "nest.mjs",
+      "b9982dd46441fb5646a5c5059692dc0cd69ecffaf3f193a2c0fcb9484cfc2602"
+    ],
+    [
       "offline.mjs",
       "91349a4ff6c853c9262f15d7807ad3f4d42fb6d37971d17170c0c7c94663d693"
     ],
     [
       "paint.mjs",
-      "786c0912ded8ebc81f98adf956b00a0d7060786806be8b83dcb8bbdfce781a7f"
+      "744ab72b44d9fd23f90894d2745f6ab440c662f002ff352644013843f2851a09"
     ],
     [
       "paper-quay.mjs",
@@ -404,7 +420,7 @@ const generation = {
     ],
     [
       "valley.mjs",
-      "0d9a811c95cf54c2022a295881225105774915d0d071a72fe2577eb7a6174620"
+      "0d59fa339c69d88dc23631bd4db581d22f9e50926f26909271070ec5498d8e0b"
     ],
     [
       "vendor/phaser.esm.min.js",

@@ -290,6 +290,10 @@ export function paintActor(scene, actor) {
   const shade = shadow(scene, 2, 0, width * .94, width * .32, 0);
   const picture = sprite(scene, name, 0, item ? -3 : 1, width);
   const marker = scene.add.container(actor.x, actor.y, [shade, picture]).setDepth(.25);
+  if (actor.id === 'egg' && hasArt(scene, 'willow')) {
+    shadow(scene, actor.x - 19, actor.y - 12, 86, 23, -.48);
+    sprite(scene, 'willow', actor.x - 19, actor.y - 12, 104, -.45);
+  }
   if (actor.crossing) {
     // Moor beside the steps, out of the way of the traveller and postmaster.
     marker.x += actor.id === 'ferry-island' ? 42 : -44;

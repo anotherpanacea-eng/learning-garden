@@ -9,6 +9,7 @@ const placeholder = '/* Insert the generated generation here. */ null';
 
 export const runtimePaths = Object.freeze([
   'art/willowbank.json', 'art/willowbank.png', 'paint.mjs', 'landscape.mjs', 'evening.mjs', 'evening.css', 'lantern-river.mjs', 'river-picture.mjs', 'morning.mjs', 'morning.css',
+  'nest.mjs', 'nest.css', 'little-dragon.mjs', 'art/island-nest.webp',
   'regatta.mjs', 'regatta-core.mjs', 'regatta-picture.mjs',
   'cauldron-core.mjs', 'cauldron.mjs', 'content/valley.json', 'core.mjs', 'farm-data.mjs', 'farm-panel.mjs', 'farm-store.mjs',
   'content/supper.json', 'supper-core.mjs', 'supper-scene.mjs', 'counter.css', 'counter.mjs', 'square.mjs',

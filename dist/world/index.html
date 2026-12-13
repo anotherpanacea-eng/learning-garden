@@ -20,6 +20,7 @@
   <link rel="stylesheet" href="./evening.css">
   <link rel="stylesheet" href="./clockwork.css">
   <link rel="stylesheet" href="./shadow.css">
+  <link rel="stylesheet" href="./nest.css">
 </head>
 <body>
   <header>
@@ -1095,6 +1096,26 @@
       </button>
       <button id="clockwork-go" type="button">Go</button>
       <button id="clockwork-again" type="button" hidden>Again</button>
+    </div>
+  </dialog>
+
+  <dialog id="island-nest" aria-labelledby="nest-title" aria-describedby="nest-hint">
+    <div class="dialog-heading">
+      <h1 id="nest-title">A dragon’s lullaby</h1>
+      <button id="nest-sound" type="button" data-mute-world aria-label="Mute world sounds" aria-pressed="false"></button>
+      <button id="nest-close" type="button" aria-label="Close nest">×</button>
+    </div>
+    <button type="button" id="nest-field" aria-label="Hum to the little dragon" aria-describedby="nest-hint" autofocus>
+      <canvas id="nest-song" width="1080" height="1080"></canvas>
+    </button>
+    <div id="nest-verse">
+      <p id="nest-hint">Ember hummed to the dragons. <strong>Draw a tune on the egg.</strong></p>
+      <div id="nest-keys">
+        <button type="button" id="nest-low"><span aria-hidden="true">♪</span>Low hum</button>
+        <button type="button" id="nest-high"><span aria-hidden="true">♪</span>High hum</button>
+        <button type="button" id="nest-ember"><span aria-hidden="true">♫</span>Ember’s hum</button>
+      </div>
+      <p id="nest-reply" role="status"></p>
     </div>
   </dialog>
 

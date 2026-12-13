@@ -322,6 +322,7 @@ export function attachValley(scene, round, farms, library, audio) {
       const sum = guests > 1 ? Array(guests).fill(bites).join('\u202f+\u202f') + '\u202f=\u202f' : '';
       return 'Count with Ember! ' + sum + (guests * bites);
     }
+    if (stop.id === 'ferry' && round.egg) return 'Sail to the island. Hum to the egg in its nest.';
     if (stop.id === 'ribbon') {
       return round.ribbons ? 'Play your tune!' : 'Can you fix the magpie’s tune?';
     }
