@@ -2,6 +2,7 @@
 import json
 import os
 from pathlib import Path
+import re
 import runpy
 
 from playwright.sync_api import expect, sync_playwright
@@ -24,6 +25,20 @@ def row(page, picture='0'):
 
 def story_action(page, label):
     page.locator('#keeper-buttons').get_by_role('button', name=label, exact=True).tap()
+
+
+def story_on_path(page, served=0):
+    back_to_path(page)
+    tag = page.locator('#story-tag')
+    expect(tag).to_be_visible()
+    expect(tag).to_contain_text('Story', use_inner_text=True)
+    expect(tag).to_have_accessible_name(re.compile('Story'))
+    if served:
+        expect(tag).to_contain_text(f'{served}/6', use_inner_text=True)
+        expect(tag).to_have_accessible_name(re.compile(f'{served} of 6 tables served'))
+    else:
+        expect(tag).not_to_contain_text('/6', use_inner_text=True)
+        expect(tag).not_to_have_accessible_name(re.compile('of 6 tables? served'))
 
 
 def back_to_path(page):
@@ -86,6 +101,7 @@ def first_helpings(page):
     expect(reply).to_contain_text('We have 1 each. We need 2 each.')
     expect(reply).to_contain_text('1 + 1 = 2')
     expect(reply).not_to_contain_text('×')
+    expect(page.locator('#story-tag')).not_to_contain_text('/6')
     expect(page.locator('#counter-next')).to_be_hidden()
     tap(page, 'Scoop one')
     left.tap()
@@ -136,6 +152,8 @@ def table(page, number, manual=False):
     for plate in page.locator('#counter-spots button').all():
         expect(plate).to_be_disabled()
     assert row(page)['progress']['story']['tables'] == number
+    # The path is hidden while serving. Check the text now and its visibility on return.
+    expect(page.locator('#story-tag')).to_contain_text(f'{number}/6')
     kept = records(page)
     if number == 6:
         ember = faces.get_by_role('button', name='Ember')
@@ -182,6 +200,7 @@ def phone_opening(page):
 
 def parcel_first(page):
     before = records(page)
+    story_on_path(page)
     open_story(page, from_map=True)
     story_action(page, 'Morning at the farm')
     story_action(page, 'Read the label')
@@ -207,6 +226,7 @@ def parcel_first(page):
     table(page, 2)
     page.locator('#counter-close').tap()
     expect(page.locator('#counter')).to_be_hidden()
+    story_on_path(page, 2)
     kept = records(page)
     open_story(page)
     story_action(page, 'Serve supper')
@@ -223,6 +243,7 @@ def parcel_first(page):
     expect(page.locator('#keeper-copy')).to_contain_text('map')
     close_story(page)
     assert records(page) == before_read
+    story_on_path(page, 6)
     # A closed invitation has not read the map; the supper remains finished.
     open_story(page)
     story_action(page, 'Follow Dot')
@@ -259,6 +280,7 @@ def read_map(page):
     assert records(page) == before
     story_action(page, 'Read the parcel scene again')
     close_story(page)
+    story_on_path(page)
     open_story(page)
     expect(page.locator('#keeper-title')).to_contain_text('old map')
     assert records(page) == before
@@ -314,6 +336,7 @@ def sleep_and_copy(page, other, library):
     close_story(page)
     farm['reload_farm'](page, 'Bee')
     assert 'story' not in row(page, '1')['progress']
+    story_on_path(page)
     farm['reload_farm'](page, 'Snail')
     open_story(page)
     expect(page.locator('#keeper-copy')).to_contain_text('orchard')
@@ -332,8 +355,13 @@ def supper_first(browser, origin):
     open_story(page)
     story_action(page, 'Welcome-back supper')
     story_action(page, 'Serve supper')
-    for number in range(1, 7):
-        if number > 1:
+    table(page, 1)
+    page.locator('#counter-close').tap()
+    story_on_path(page, 1)
+    open_story(page)
+    story_action(page, 'Serve supper')
+    for number in range(2, 7):
+        if number > 2:
             page.locator('#counter-next').tap()
         table(page, number)
     page.locator('#counter-next').tap()
@@ -342,9 +370,11 @@ def supper_first(browser, origin):
     story_action(page, 'Read the label')
     story_action(page, 'Keep it safe')
     story_action(page, 'Back to supper')
+    expect(page.locator('#story-tag')).to_contain_text('6/6')
     story_action(page, 'Follow Dot')
     story_action(page, 'Read the old map')
     assert row(page)['progress']['story'] == {'parcel': True, 'tables': 6, 'page': True}
+    expect(page.locator('#story-tag')).not_to_contain_text('/6')
     context.close()
 
 

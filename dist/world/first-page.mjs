@@ -31,7 +31,7 @@ const covers = {
 
 export function attachFirstPage(scene, round, farms, refresh, audio, serve) {
   const dialog = byId('keeper'), tag = byId('story-tag'), link = byId('story-map');
-  const barn = byId('pip-story');
+  const barn = byId('pip-story'), barnLabel = byId('pip-book');
   const hear = el('hear'), actions = el('buttons'), amounts = el('readings');
   const voiceStatus = document.createElement('p');
   voiceStatus.id = 'voice-keeper-status';
@@ -68,14 +68,31 @@ export function attachFirstPage(scene, round, farms, refresh, audio, serve) {
   for (const part of [book, voiceStatus, el('leaf'), el('picture')]) size.observe(part);
 
   function reminder() {
-    const cover = round.story?.page ? 'map' : round.story?.parcel ? 'drying' : 'parcel';
-    if (tag.dataset.cover === cover) return;
-    tag.dataset.cover = cover;
-    tag.innerHTML = '<svg viewBox="0 0 36 36" aria-hidden="true" stroke="#61391c" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round">' + covers[cover] + '</svg>';
+    const at = openAt(round.story);
+    const cover = at === 'map' ? 'map' : round.story?.parcel ? 'drying' : 'parcel';
+    const tables = at === 'supper' || at === 'feast' ? round.story.tables : 0;
+    const mark = cover + tables;
+    if (tag.dataset.cover === mark) return;
+    tag.dataset.cover = mark;
+
+    // The barn still names the parcel. The path shows where the book opens.
     const label = cover === 'map' ? 'The Keeper’s Pages' : cover === 'drying' ? 'Pip’s pages' : 'Pip’s parcel';
-    tag.setAttribute('aria-label', label);
-    tag.title = label;
-    byId('pip-book').textContent = label;
+    let destination = at === 'map' ? 'The old map, Page 1' : at === 'drying' ? 'The warmest windowsill' : label;
+    if (tables) {
+      const plate = document.createElement('span');
+      plate.textContent = tables + '/6';
+      tag.replaceChildren(plate);
+      const next = at === 'supper' ? 'Welcome-back supper' : round.story.parcel ? 'Follow Dot' : 'Find the parcel';
+      destination = next + ', ' + tables + ' of 6 tables served';
+    } else {
+      tag.innerHTML = '<svg viewBox="0 0 36 36" aria-hidden="true" stroke="#61391c" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round">' + covers[cover] + '</svg>';
+    }
+    const title = document.createElement('strong');
+    title.textContent = 'Story';
+    tag.append(title);
+    tag.setAttribute('aria-label', 'Story · ' + destination);
+    tag.title = destination;
+    barnLabel.textContent = label;
     byId('pip-line').hidden = cover !== 'parcel';
     if (cover === 'parcel') barn.setAttribute('aria-describedby', 'pip-line');
     else barn.removeAttribute('aria-describedby');
@@ -270,7 +287,7 @@ export function attachFirstPage(scene, round, farms, refresh, audio, serve) {
     const asks = {mill: 'Ask the miller', cafe: 'Ask Ember', gate: 'Ask Bramble'};
     const direct = (round.story?.parcel || round.story?.page) && asks[id];
     link.hidden = !normal && !direct;
-    link.textContent = direct || tag.title;
+    link.textContent = direct || barnLabel.textContent;
     link.dataset.ask = direct ? id : '';
   }
   async function open(place) {
@@ -279,7 +296,7 @@ export function attachFirstPage(scene, round, farms, refresh, audio, serve) {
     scene.stopWalking();
     byId('header-buttons').querySelector('details').open = false;
     audio.stopHearing();
-    el('title').textContent = tag.title;
+    el('title').textContent = barnLabel.textContent;
     el('wait').textContent = 'Opening…';
     el('wait').hidden = false;
     book.hidden = hear.hidden = turn.hidden = true;
