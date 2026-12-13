@@ -1,6 +1,6 @@
 /* Generated for dist/world by scripts/build-world-offline.mjs. */
 const generation = {
-  "fingerprint": "3bc6eda22edeca1a4062d7828377cc2138d41e04c5490498912720d29c02972c",
+  "fingerprint": "74da80644867831d2600836cac9cbce6f9decb01f95383d45072ddae8225cf40",
   "assets": [
     [
       "archive-core.mjs",
@@ -104,7 +104,7 @@ const generation = {
     ],
     [
       "cauldron.mjs",
-      "4e863c898829933261baec602f1f181bcc17df6faf207d56ecc00cd3e9cf2674"
+      "165c617826775610c56dfe35033ee9806b4287cafc6c429297113a1b19e3131d"
     ],
     [
       "clockwork-core.mjs",
@@ -248,7 +248,7 @@ const generation = {
     ],
     [
       "index.html",
-      "ade66ce20bf5901465405aea8cba1a2b7548afface09bbf83c40460214a82379"
+      "10e6c361e7ada8941300657378318370979cbe862f4264200852c386ec19cb58"
     ],
     [
       "invitation.css",
@@ -455,8 +455,20 @@ const generation = {
       "ec2ade8acf13d37155e23088ab910d6cef3d65c469b044ded3ada15eb02f40a5"
     ],
     [
+      "sky-loom.mjs",
+      "d4fa45e71566f4bf3a4b6948730430d63e80624606f53148e031632f8b68f26f"
+    ],
+    [
+      "sky-whale.mjs",
+      "7e8b9cde5a74e3cc1ebf925cb138fe16196b8b2ce4d7410e60796e98437a4f9c"
+    ],
+    [
       "square.mjs",
       "3f05fc0a532096a50c9365ac0d85f9eff2fabc7b493769cb0dfcba22deb37f0f"
+    ],
+    [
+      "star-trail.mjs",
+      "8ce0609a0f06b2f235afff49bce057bbff04477085ec29a93a85b400e498955f"
     ],
     [
       "storm-window.mjs",
@@ -549,6 +561,14 @@ const generation = {
     [
       "walk.mjs",
       "dd6407110725c45a795e22cb721ddad5b3d5caa4e87fece0767f99c5ecd36504"
+    ],
+    [
+      "whale.css",
+      "c2f5f746e44c95f1ca974390503bff58beb40453a5e1f194c49aa1b0e996aa92"
+    ],
+    [
+      "whale.mjs",
+      "51fe7f58f4a8a974698c1991bccba7a2d092305cd50a6b6ca3267eeb773426bc"
     ],
     [
       "wick.mjs",

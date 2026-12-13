@@ -20,6 +20,7 @@
   <link rel="stylesheet" href="./evening.css">
   <link rel="stylesheet" href="./clockwork.css">
   <link rel="stylesheet" href="./shadow.css">
+  <link rel="stylesheet" href="./whale.css">
   <link rel="stylesheet" href="./herons.css">
   <link rel="stylesheet" href="./letter-cat.css">
   <link rel="stylesheet" href="./windows.css">
@@ -76,6 +77,16 @@
     </div>
   </main>
   <footer>
+    <button id="whale-wand" type="button" aria-label="Cast a sky whale spell" hidden>
+      <svg viewBox="0 0 40 40" aria-hidden="true">
+        <g stroke="#ffefb3" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 33L25 12L29 16L8 37Z" fill="#77ded2" stroke-width="2"/>
+          <path d="M7 30L12 31M11 26L16 27M15 22L20 23" stroke="#27448a" stroke-width="2.5"/>
+          <path d="M24 2L29 8L37 7L33 14L36 21L28 19L22 24L21 16L14 12L22 9Z" fill="#ffbd32" stroke-width="2"/>
+          <path d="M7 11V19M3 15H11M27 28V36M23 32H31" stroke-width="2"/>
+        </g>
+      </svg>Cast
+    </button>
     <div id="thumbstick" role="group" aria-label="Walk with the thumbstick">
       <div id="knob" aria-hidden="true"></div>
     </div>
@@ -1315,6 +1326,32 @@
       <button id="finish-repair" type="button">Finish repair</button>
     </section>
     <p id="barn-result" class="reaction" role="status"><span data-picture aria-hidden="true"></span><span data-message></span></p>
+  </dialog>
+  <dialog id="whale-sky" aria-label="A whale over Willowbank" aria-describedby="whale-status">
+    <canvas id="whale-picture" aria-hidden="true"></canvas>
+    <div id="whale-tools">
+      <button type="button" id="whale-school"><canvas width="96" height="96" aria-hidden="true"></canvas><span></span></button>
+      <h1>A whale over Willowbank</h1>
+      <button type="button" id="whale-show" aria-label="Show me how the stars lend hats">?</button>
+      <button type="button" id="whale-sound" data-mute-world aria-label="Mute world sounds" aria-pressed="false"></button>
+      <button type="button" id="whale-close" aria-label="Back to the path">×</button>
+    </div>
+    <div id="whale-field" role="group" aria-label="Draw a trail or choose a star">
+      <button type="button" id="crown-star" aria-label="Crown star awake" aria-pressed="false"></button>
+      <button type="button" id="flower-star" aria-label="Flower star awake" aria-pressed="false"></button>
+      <button type="button" id="bow-star" aria-label="Bow star awake" aria-pressed="false"></button>
+    </div>
+    <div id="whale-feet">
+      <button type="button" id="whale-turn" disabled><svg viewBox="0 0 28 24" aria-hidden="true"><path d="M6 9H19A6 6 0 0 1 19 21H12M11 2L4 9L11 16" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></svg> Turn back</button>
+      <p role="status" id="whale-status"></p>
+      <button type="button" id="whale-new"><span aria-hidden="true">✦</span> New sky</button>
+    </div>
+    <dialog id="whale-hint" aria-labelledby="whale-hint-title">
+      <h1 id="whale-hint-title">Who lends the hat?</h1>
+      <canvas width="960" height="546" role="img" aria-label="Swim from the crown star to the bow star and wear a bow. Swim back and wear a crown."></canvas>
+      <p>The last star you visit!</p>
+      <button type="button" id="whale-continue">Try it</button>
+    </dialog>
   </dialog>
   <dialog id="shadow-theatre" aria-labelledby="shadow-title" aria-describedby="shadow-school shadow-status shadow-cast">
     <div class="dialog-heading">

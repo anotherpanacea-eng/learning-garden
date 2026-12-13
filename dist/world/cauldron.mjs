@@ -4,6 +4,7 @@ import {attachFarmPanel} from './farm-panel.mjs';
 import {attachLibraryDoor} from './library-door.mjs';
 import {hasArt, heldFlask, paintActor, paintBarn, portrait, showPicture, signpost, stamp, townFront} from './paint.mjs';
 import {paintPot} from './pot-picture.mjs';
+import {attachSkyWhale} from './sky-whale.mjs';
 import {attachShadowTheatre} from './shadow.mjs';
 import {attachNest} from './nest.mjs';
 import {attachBreakfast} from './breakfast.mjs';
@@ -360,7 +361,7 @@ export function attachCauldron(scene) {
   const mixControls = byId('mix-controls');
   const marks = byId('jug-marks');
   const stirButton = byId('stir');
-  for (const id of ['map-sound', 'mill-sound', 'counter-sound', 'reed-sound', 'quay-sound', 'book-sound', 'keeper-sound', 'clockwork-sound', 'shadow-sound', 'nest-sound', 'breakfast-sound', 'heron-sound', 'cat-sound', 'window-sound']) byId(id).append(byId('mute-world').querySelector('svg').cloneNode(true));
+  for (const id of ['map-sound', 'mill-sound', 'counter-sound', 'reed-sound', 'quay-sound', 'book-sound', 'keeper-sound', 'clockwork-sound', 'shadow-sound', 'nest-sound', 'breakfast-sound', 'heron-sound', 'cat-sound', 'window-sound', 'whale-sound']) byId(id).append(byId('mute-world').querySelector('svg').cloneNode(true));
   const muteButtons = document.querySelectorAll('[data-mute-world]');
   const hear = byId('hear-request');
   const hearHelp = byId('hear-help');
@@ -620,6 +621,7 @@ export function attachCauldron(scene) {
     reveal.hidden = true;
   }
 
+  const sky = attachSkyWhale(scene, {playSound, stopNotes, stopHearing});
   const theatre = attachShadowTheatre(scene, {playSound, stopNotes, stopHearing, cancelDrag});
   const spell = byId('cast-spell');
   spell.addEventListener('click', () => theatre.open(round.school));
@@ -680,6 +682,7 @@ export function attachCauldron(scene) {
     byId('mix-message').textContent = round.potion && round.job ? delivery(round.job) : 'The town is mended!';
     byId('carry-potion').hidden = !round.potion;
     const school = SCHOOLS.find(s => s.id === round.school);
+    sky.offer(school);
     spell.hidden = !school;
     if (school) {
       const parent = mixControls.hidden ? byId('mix-done') : panel;
@@ -934,7 +937,7 @@ export function attachCauldron(scene) {
       farms.changed();
       render();
       paintMix('school');
-      describe(message, `${school.name} magic.`, school.spark[0]);
+      describe(message, `${school.name} magic. On the path, tap the wand to call a sky whale!`, school.spark[0]);
       playSound(490 + SCHOOLS.indexOf(school) * 31);
       spell.focus();
     }));
@@ -1142,6 +1145,7 @@ export function attachCauldron(scene) {
   const farms = attachFarmPanel(round, () => {
     nest.reset();
     breakfast.offer(false);
+    sky.reset();
     theatre.reset();
     stopHearing();
     cancelDrag();
@@ -1165,7 +1169,7 @@ export function attachCauldron(scene) {
     guideTarget,
     // The arrow hands over to the action button once its target is in reach.
     actionable: actor => actor !== null && actor === nearby,
-    modalOpen: () => day.open || request.open || panel.open || library.open || nest.open || farms.modalOpen(),
+    modalOpen: () => sky.open || day.open || request.open || panel.open || library.open || nest.open || farms.modalOpen(),
     directAt(point) {
       return [...itemActors.values()].find(actor => hits(actor, point)) ?? day.marshAt(point);
     },
