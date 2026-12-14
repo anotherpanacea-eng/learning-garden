@@ -4,11 +4,12 @@
   "tier": "B",
   "inputs": {
     "pins": {
-      "main": "3bd5a0a80d61f660d0c131c87e4ccce5e35f054c",
+      "main": "0d4dd95342c194edfc8cd839ae55b701eb3e8625",
       "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
     },
     "seat": "Neon",
     "files": [
+      "factory/lesson-brief.md",
       "docs/specs/667-task-factory.md",
       "docs/specs/666-learning-in-the-world.md",
       "docs/specs/49-six-act-curriculum.md",
@@ -26,7 +27,8 @@
       "docs/specs/123-clockwork-mill.md",
       "dist/world/cauldron.mjs",
       "dist/world/clockwork-core.mjs",
-      "dist/world/clockwork.mjs"
+      "dist/world/clockwork.mjs",
+      "docs/specs/620-world-core-split.md"
     ],
     "topic_ids": [
       "mt_AzTrT5ySCx",
@@ -44,7 +46,8 @@
   "checks": [
     "One row per supplied pinned ID with character, place, family, fit and a specific action grounded in a file or spec. Use null place, fit 0 and an open question for no fit.",
     "Use existing stop IDs and the six-act strand families. Separate playable actions, proposals and gaps. Check prerequisites and do not infer learning from taps.",
-    "Explicitly separate predictable mechanisms, robots and learned behaviour. Defer topics that need external services."
+    "Explicitly separate predictable mechanisms, robots and learned behaviour. Defer topics that need external services.",
+    "Per row, say whether changing the parcel or prompt suffices, a new rule is needed, or the window is unsuitable. Cite the action behind the judgment. Keep case-specific data separate from winding rules."
   ],
   "accept": "Codex checks all IDs and reviews at least two rows, plus every disputed claim.",
   "forbid": [
