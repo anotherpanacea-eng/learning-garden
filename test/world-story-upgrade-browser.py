@@ -3,8 +3,8 @@
 The 13 December release rehearsal made permanent. One origin and one browser
 profile serve two real builds: the earlier release installs its offline world,
 keeps two farms and earns Page 1, two offers and the first show on Sunflower.
-The updater waits behind the open game tab, the tab closes, and the new worker
-reopens the world. Offline, Sunflower keeps its offers, the magpie plays both
+The updater waits behind the open game tab, the server stops, then the tab closes
+and the new worker reopens the world offline. Sunflower keeps its offers, the magpie plays both
 bows without writing the farm, Page 2, the letter, sleep and reload follow, and
 an imported copy still finds the magpie. Bee never changes.
 
@@ -117,7 +117,7 @@ def keep_with_prior(page, origin):
     return saved, kept
 
 
-def update(context, old, origin, fingerprints):
+def update(context, old, origin, fingerprints, server, browser_type):
     """Wait behind the open game tab, close it, and reopen under the new worker."""
     helper = context.new_page()
     helper.set_default_timeout(20000)
@@ -129,6 +129,7 @@ def update(context, old, origin, fingerprints):
       return !!registration.waiting && !!registration.active;
     }""")
     assert generation(old) == {'ready': True, 'fingerprint': fingerprints['prior']}
+    go_offline(context, server, browser_type)
     old.close()
     helper.wait_for_url(origin + '/world/')
     helper.wait_for_function('() => window.__worldWalk?.()')
@@ -149,19 +150,32 @@ def go_offline(context, server, browser_type):
         context.set_offline(True)
 
 
-def ending_without_film(page, kept):
-    """WebKit here cannot decode the film from a blob, even online and without an update.
-
-    The story must carry on regardless: the film says so, and the ledger, the
-    letter and the fourth offer follow as in Chromium.
-    """
+def webkit_ending(page, kept):
+    """Require the cached film even where WebKit cannot play MP4 blob URLs."""
     page.locator('#page-celebrate').press('Enter')
     expect(page.locator('#celebration')).to_contain_text('I already unpacked')
     kept['celebrated'] = True
     assert row(page)['progress']['story'] == kept
     before = records(page)
     page.locator('[data-town-watch]').tap()
-    expect(page.locator('[data-town-status]')).to_contain_text('read its transcript and continue the story')
+    expect(page.locator('[data-town-play]')).to_be_enabled()
+    video = page.locator('#celebration video')
+    assert video.evaluate("v => v.src.startsWith('blob:')")
+    size = video.evaluate("async v => (await (await fetch(v.src)).blob()).size")
+    assert size == (ROOT / 'dist/assets/town-film-take2.mp4').stat().st_size, size
+    page.wait_for_function("""() => {
+      const v = document.querySelector('#celebration video');
+      return v.error || (!v.paused && v.currentTime > 0);
+    }""")
+    error = video.evaluate('v => v.error?.code')
+    if error is not None:
+        assert error == 4, error  # MEDIA_ERR_SRC_NOT_SUPPORTED
+        expect(page.locator('[data-town-status]')).to_contain_text('read its transcript and continue the story')
+        print('WebKit retrieved the offline film but needed the transcript.')
+    else:
+        print('WebKit played the offline film.')
+    page.locator('[data-town-hide]').tap()
+    expect(video).to_have_js_property('paused', True)
     page.locator('[data-town-transcript] summary').tap()
     expect(page.locator('[data-town-transcript] li')).to_have_count(8)
     page.locator('#celebration-ledger').tap()
@@ -192,8 +206,7 @@ def rehearse(browser_type, launch):
         bee = next(item for item in saved if item['picture'] == '1')
 
         server.release = 'current'
-        page = update(context, old, origin, fingerprints)
-        go_offline(context, server, browser_type)
+        page = update(context, old, origin, fingerprints, server, browser_type)
         walking['start_opening'](page)
         assert farm['get_farms'](page) == saved
         farm['pick_farm'](page, 'Sunflower')
@@ -207,7 +220,7 @@ def rehearse(browser_type, launch):
         assert records(page) == saved
         # Celebrate, Page 2 and the letter, the fourth offer, sleep, reload, copy and import as Snail.
         if browser_type.name == 'webkit':
-            ending_without_film(page, kept)
+            webkit_ending(page, kept)
         else:
             loft['ending'](page, kept)
         loft['morning'](page, kept)
@@ -228,7 +241,9 @@ def rehearse(browser_type, launch):
 
 def main():
     chrome = os.environ.get('CHROME_PATH')
-    engines = os.environ.get('LG_UPGRADE_BROWSERS', 'chromium,webkit').split(',')
+    engines = {name.strip() for name in os.environ.get('LG_UPGRADE_BROWSERS', 'chromium,webkit').split(',')}
+    if not engines <= {'chromium', 'webkit'}:
+        raise SystemExit('LG_UPGRADE_BROWSERS must list chromium, webkit or both')
     with sync_playwright() as pw:
         if 'chromium' in engines:
             rehearse(pw.chromium, {'args': ['--enable-unsafe-swiftshader'],
