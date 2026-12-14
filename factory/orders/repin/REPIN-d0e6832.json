@@ -1,0 +1,35 @@
+{
+  "id": "REPIN-d0e6832",
+  "type": "REPIN",
+  "tier": "B",
+  "inputs": {
+    "pins": {
+      "marble_current": "96a7933754af672e1bfdbf7ecb05c325860c6e0d",
+      "marble_target": "d0e68328407b5c60a45f1e40bc0ef3a4e601284e",
+      "main": "3bd5a0a"
+    },
+    "files": [
+      "curriculum/marble/topics.json",
+      "curriculum/marble/dependencies.json",
+      "curriculum/six-act-topic-plan.csv",
+      "docs/six-act-strands.md",
+      "factory/out/investigate/I1-five-strands-synthesis.md",
+      "upstream data/topics.json, data/dependencies.json, data/teaching-research.json (ids only), reports/*retire*.json at marble_target"
+    ],
+    "seat": "Claude Opus",
+    "status": "Output ready for tier A review",
+    "brief": "Measure the Marble refresh: added, retired and changed topics and edges per six-act strand, which local references move, what is new from the middle and upper primary range, and the I1 decision 6 recheck of science, Egypt and programming topics. Recommend whether and how to repin."
+  },
+  "output": "factory/out/repin/REPIN-d0e6832.md",
+  "checks": [
+    "python3 scripts/marble-repin-diff.py --upstream <full os-taxonomy clone> --check"
+  ],
+  "accept": "Tier A review (Codex), then the owner decides whether to repin",
+  "forbid": [
+    "Moving the pin",
+    "dist/ or save changes",
+    "Copying teaching-research or standards text",
+    "ages or personal identifiers"
+  ],
+  "batch": "repin"
+}

@@ -18,6 +18,10 @@ An edge means `topicId` **depends on** `prerequisiteId`. Source hard/soft prereq
 
 Age fields and age suffixes remain original reference metadata. They are not placement, grade or access rules. Some source evidence is empty or bibliographic; a topic needs reviewed learning activities and task criteria before it can support useful observations. A declared reference describes only the named task or explanation. No reference means **not yet mapped**, rather than a finding about the child or proof that no related material exists.
 
+## Upstream refresh
+
+Upstream `main` has moved to [`d0e6832`](https://github.com/withmarbleapp/os-taxonomy/tree/d0e68328407b5c60a45f1e40bc0ef3a4e601284e) (1,810 topics, 3,796 edges, 12 subjects). The [REPIN report](../factory/out/repin/REPIN-d0e6832.md) lists what changed by strand, every retired id with its destination and the local files that cite it, and the steps a repin would take. Until the owner accepts a repin, the files above stay at `96a7933`. Regenerate the report with `python3 scripts/marble-repin-diff.py --upstream <os-taxonomy clone>`.
+
 ## Licenses
 
 The complete database and source-derived graph/mapping index, including `marble/*.json`, the mapping data in `atlas.json` and `topic-coverage.csv`, are available under [Open Database License 1.0](https://opendatacommons.org/licenses/odbl/1-0/). Marble-authored content, including topic names/descriptions/evidence and prerequisite reasons, and source-derived text/tables in the atlas and CSV are under [Creative Commons Attribution-ShareAlike 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Original pattern descriptions and priorities are project planning; application code retains its MIT license. See [NOTICE](../NOTICE). The root MIT license does not replace these data/content licenses.
