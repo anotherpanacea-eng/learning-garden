@@ -12,11 +12,11 @@ For a real place, historical claim or living community, apply [I3](out/investiga
 
 ## Challenge the move
 
-When a new lesson depends on a choice about play, give Gemini the central action from Opus’s draft before settling the spec. Ask for one more surprising way to use the same toy within the same asset, time and save limits. What can the player try, what visibly changes and what might tempt them to try the opposite?
+Only when a new mechanic is unsettled, invite Gemini to challenge the central action in Opus’s draft. Ask for one more surprising way to use the same toy within the same asset, time and save limits. What can the player try, what visibly changes and what might tempt them to try the opposite?
 
 Have Opus check the alternative in the scene. Would this character want it? Can the player discover the idea by doing it? What happens if they skip help or return with no saved work? For a genuinely new mechanic collect the first ideas independently before this exchange.
 
-Codex keeps the stronger move or combines details that work together. Put the choice and one playtest question in the existing spec or PR. Preserve a good original without rewriting it for house style. Keep this exchange separate from the independent review. A wording fix or a known regression needs no creative round.
+Codex keeps the stronger move or combines details that work together. Put the choice and one playtest question in the existing spec or PR. Preserve a good original without rewriting it for house style. If Codex combines drafts, an uninvolved Claude reviewer must clear the result under [the factory rules](../docs/specs/667-task-factory.md). A wording fix or a known regression needs no creative round.
 
 ## A brief another writer can use
 

@@ -21,21 +21,21 @@ The factory is three things: a list of task types (§3), a work order format (§
 
 ### Who leads the next assignment
 
-Use these starting assignments within the tiers below. They draw on prior assignments and the [Willowbank comparison](../../factory/out/investigate/Willowbank-model-trial.md). Adjust when a different worker produces stronger evidence.
+Use these starting assignments within the tiers below. They draw on prior assignments and the [Willowbank comparison](../../factory/out/investigate/Willowbank-model-trial.md). Codex can reroute individual assignments within approved scope. The owner retains the decisions in §5.
 
-| Work | Lead | Independent check |
+| Work | Lead | Collaboration and verification |
 | --- | --- | --- |
 | Curriculum discovery and topic mapping | Gemini Neon, in bounded batches | Codex checks the join, gaps and actual playable actions. Use scripts for the counts. |
-| Alternative architectures and unfamiliar mechanics | Gemini proposes a competing use of an existing toy. For a genuine design fork, give Opus the same problem independently. | Claude tests a proposed architecture against the story and a concrete visit. Codex settles the tradeoff between independent designs. |
-| Scene, dialogue and teaching sequence | Claude Opus | Gemini tries the [creative challenge](../../factory/lesson-brief.md) on the central move. Codex reviews the resulting spec. |
+| Alternative architectures and unfamiliar mechanics | Gemini proposes a competing use of an existing toy. For a genuine design fork, give Opus the same problem independently. | Claude tests a proposed architecture against the story and a concrete visit. Codex compares the options. Refer changes to an act to the owner. |
+| Scene, dialogue and teaching sequence | Claude Opus | For an unsettled mechanic, Gemini can offer an advisory [creative challenge](../../factory/lesson-brief.md). A separate reviewer clears the final spec under §5. |
 | Gameplay implementation | Claude or Codex, one writer per slice | Give Claude a bounded interaction with a reviewed contract. Try Gemini on isolated prototypes when the interaction is unsettled. Use Codex for shared host, save, offline and integration changes. The other vendor reviews the final head. |
 | Regressions and play audits | Claude looks for a failing journey. Give Gemini cases that vary the farm, the visit or the input method. | Codex reproduces the finding. Prefer a test that fails with the defect and passes after repair. |
 | Art | Nano Banana through the existing media orders | Codex checks continuity, silhouettes and motion in context. Owner picks remain with the owner. |
 | Integration and release | Codex | Preserve independent clearance, custody and release checks in [AGENTS.md](../../AGENTS.md). |
 
-A creative suggestion is advisory. A worker who contributes to the chosen solution cannot clear that work. If both vendors contributed, obtain a fresh independent review context from the vendor opposite the final author. Keep the review separate from generation.
+Keep invention and clearance separate. The reviewer must have had no part in drafting, choosing or combining the solution. When Codex combines drafts, treat the result as Codex-authored and assign an uninvolved Claude reviewer. For Claude-authored work use an uninvolved Codex reviewer. If no eligible reviewer is available, hold the change.
 
-**When comparing workers.** Use a real unresolved decision. Give each the same brief, revision, tools and limits where possible. Keep the first submissions separate. Hide author names from the reader, run unchanged code against common examples and check findings before ranking. Note elapsed time, usable ideas, corrections, integration work and any differences in conditions in the existing PR or memo. Keep the best move even if a different draft wins. Stop once the decision is clear. Routine work needs one author and its normal review.
+For comparisons, use the same brief and revision, preserve separate first drafts and hide author names from the reader. Ask the reviewer to challenge the synthesis against the pinned evidence. Record the outcome and limitations in the existing memo or PR. Routine work needs one writer and its normal review.
 
 A seat is a model in a setting. A task type names the lowest tier that may take it. A higher tier may always take a lower task.
 
@@ -121,9 +121,7 @@ Codex uses the [lesson brief](../../factory/lesson-brief.md) for new lesson orde
 - **Cross-vendor where the game changes.** Specs and builds keep the existing rule: a Claude-authored PR is reviewed by Codex, Codex's own work needs Claude clearance.
 - **The owner decides** retirements, investigations' recommendations, art picks and anything that changes an act.
 
-**Play review.** For a new encounter, name one observable reason a player might try again. Check that the second move changes something the player can perceive, including silently. Describe what happened in a real playtest only when observed. If nobody has played it, leave the question open. Automated checks cannot establish preference. Keep any observations anonymous and out of game storage.
-
-**Lesson review.** Verify the named action in the pinned source. Return an assignment for revision if it counts a proposed interaction as built, treats an inventory match as instruction, assumes a prerequisite was taught because it was planned, or attributes a real claim to an invented voice. Check source and permission evidence for any assets in scope. Preserve open questions for the owner on the relevant Fleet card.
+**Lesson review.** When assessing replay value, distinguish observed play from predictions. Keep observations anonymous and out of game storage. Verify the named action in the pinned source. Return an assignment for revision if it counts a proposed interaction as built, treats an inventory match as instruction, assumes a prerequisite was taught because it was planned, or attributes a real claim to an invented voice. Check source and permission evidence for any assets in scope. Preserve open questions for the owner on the relevant Fleet card.
 
 ## 6. First investigation briefs
 
