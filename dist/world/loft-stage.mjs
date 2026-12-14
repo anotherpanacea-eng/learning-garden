@@ -1,5 +1,8 @@
 // The Story Loft is a painted toy theatre. Each cue gets one third of the
 // rehearsal. The brass plaques along the apron remember the order in a still.
+// With the magpie in Pip's place, the bow's timing decides the joke: an early
+// bow keeps the bird low while the cap sails over, a late one catches it.
+// Mode 'move' slides the plaques from v.from to v.order for Mira's check.
 const ink = '#482631', gold = '#ffc661', ivory = '#fff0c1', tau = 2 * Math.PI;
 const clamp = x => Math.min(1, Math.max(0, x));
 function ease(x) {
@@ -11,11 +14,15 @@ export function paintShow(c, v, t) {
   const bird = !party && v.magpie, order = v.order ?? ['light', 'hat', 'bow'];
   const cue = id => playing ? clamp(3 * t - order.indexOf(id)) : 0;
   const flight = cue('hat'), light = cue('light');
+  const early = bird && order.indexOf('bow') < order.indexOf('hat');
+  const caught = bird && !early && flight >= .45;
   const sunset = party ? 1 : ease(light * 2);
   const bow = party ? clamp((t - .36) * 1.8) : cue('bow');
   const dip = x => Math.sin(Math.PI * ease(x));
   const nod = dip(bow * 1.25), reply = dip((bow - .2) * 1.25);
   const hop = dip((flight - .22) * 2.6);
+  // Down quickly on the bow, still down while a lamp cue passes, up after the cap.
+  const crouch = early ? ease(bow * 3) * (1 - ease((flight - .8) * 5)) : 0;
   const beat = party ? Math.sin(t * tau * 4) : 0;
 
   c.save();
@@ -119,7 +126,7 @@ export function paintShow(c, v, t) {
   // Dot is a jointed puppet here. Her atlas portrait cannot take off its cap.
   const xDot = 297, yDot = 306, xHead = 7, yHead = -149;
   const lean = .43 * nod - .085 * hop;
-  const damp = flight > .92;
+  const damp = flight > .92 && !(bird && !early);
   oval(xDot, yDot, 65, 9, '#48202d66');
   at(xDot, yDot, lean, () => {
     shape('M-14 16V-57H-5V16Z', '#b2774e', ink);
@@ -159,21 +166,35 @@ export function paintShow(c, v, t) {
     }
     if (hop > .25) oval(18,-96,6,7,ink);
     else shape('M9 -96Q17 -79 26 -96Z','#c64c45',ink,2.5);
-    if (flight === 0 || flight === 1) at(xHead,yHead,damp ? .14 : .025,cap);
+    if (flight === 0 || (flight === 1 && !(bird && !early))) at(xHead,yHead,damp ? .14 : .025,cap);
     if (damp) oval(57,-133,3.8,6,'#baeefc',ink,1.5);
   });
 
-  const xFriend = 535 + 30 * hop;
+  const jump = early ? 0 : hop;
+  const xFriend = 535 + 30 * jump, yFriend = 309 - 38 * jump + 44 * crouch;
+  const turn = -.46 * reply + .17 * jump - .8 * crouch;
+  // The magpie's beak in its own frame, from the willowbank atlas cut.
+  const beak = [-58, -112];
   oval(xFriend, 306, 75, 10, '#48202d66');
-  at(xFriend, 309 - 38 * hop, -.46 * reply + .17 * hop, () => {
+  at(xFriend, yFriend, turn, () => {
     shape('M-5 70V-50H5V70Z', '#bb8051', ink);
     if (bird) v.stamp?.('magpie', 0, -84, 142);
     else v.stamp?.('fox', 0, -88, 139);
+    if (caught) at(beak[0] - 6, beak[1] - 4, -.35, () => { c.scale(.72, .72); cap(); });
   });
   if (party) v.stamp?.('magpie', 675, 270 - 19 * dip((t-.67)*3), 104);
 
   // The cap clears the actor, floats for a beat, then springs back.
-  if (flight > 0 && flight < 1) {
+  if (bird && !early && flight > 0 && flight < .45) {
+    // A short arc from Dot's head straight into the magpie's beak.
+    const u = flight / .45;
+    const bx = xFriend + Math.cos(turn) * beak[0] - Math.sin(turn) * beak[1];
+    const by = yFriend + Math.sin(turn) * beak[0] + Math.cos(turn) * beak[1];
+    at(304 + (bx - 304) * u, 157 + (by - 157) * u - 90 * Math.sin(Math.PI * u), u * Math.PI * 2, cap);
+  } else if (flight > 0 && flight < 1 && !(bird && !early)) {
+    // Over a bowed magpie the cap floats less far back and returns on a
+    // higher arc, so it clears the bird's head both ways.
+    const back = early ? 560 : 465;
     let x, y, angle;
     if (flight < .54) {
       const u = flight / .54;
@@ -182,13 +203,13 @@ export function paintShow(c, v, t) {
       angle = u * Math.PI;
     } else if (flight < .72) {
       const u = (flight - .54) / .18;
-      x = 609 - 144 * u;
+      x = 609 - (609 - back) * u;
       y = 335 + 5 * Math.sin(u * tau);
       angle = Math.PI + .17 * Math.sin(u * tau);
     } else {
       const u = (flight - .72) / .28;
-      x = 465 - 161 * u;
-      y = 335 - 178 * u - 95 * Math.sin(Math.PI * u);
+      x = back - (back - 304) * u;
+      y = 335 - 178 * u - (early ? 150 : 95) * Math.sin(Math.PI * u);
       angle = Math.PI + (Math.PI + .14) * u;
     }
     at(x, y, angle, cap);
@@ -254,9 +275,13 @@ export function paintShow(c, v, t) {
       at(-13,22,-.36 - bob*1.2,() => oval(-9,0,25,12,'#ffdb62','#a45f35',2));
     });
   }
+  const moving = v.mode === 'move' && v.from;
   if (!party) order.forEach((id,i) => {
     const done = cue(id) === 1, active = cue(id) > 0 && !done;
-    at(420+(i-1)*92,410,0,() => {
+    const from = moving ? v.from.indexOf(id) : i, slide = moving ? ease(t) : 1;
+    const lift = moving && id === 'bow' ? 46 * Math.sin(Math.PI * slide) : 0;
+    at(420+(from + (i - from) * slide - 1)*92,410 - lift,0,() => {
+      if (lift) glow(0,0,69,'#fffca7');
       if (active) glow(0,0,69,'#fffca7');
       oval(0,0,35,32,active ? ivory : done ? '#206564' : '#422945',gold,4);
       if (id === 'light') {
