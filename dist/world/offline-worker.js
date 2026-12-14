@@ -1,6 +1,6 @@
 /* Generated for dist/world by scripts/build-world-offline.mjs. */
 const generation = {
-  "fingerprint": "1a9f45504cc7d6e877e1d90651bc469cf0f107a546ba12118ff11621ea88cd5f",
+  "fingerprint": "cc996ebe2d82ee8ddba7ecb55d558fcbad225f8681b808fccbe458fdd58b1d4a",
   "assets": [
     [
       "../act-two-content.mjs",
@@ -376,7 +376,7 @@ const generation = {
     ],
     [
       "loft-core.mjs",
-      "de88033055d3094e834c982f3478d585d17ea0171b9c7d4573550082b089f930"
+      "16516db5ef44bf6ce689ac8f286393a1ac9b3a3d26a56940ebd91abc1df4e9f6"
     ],
     [
       "loft-stage.mjs",
@@ -384,11 +384,11 @@ const generation = {
     ],
     [
       "loft.css",
-      "32f3626af7a58c82bd3ba85d4973a3f8562741e91c3f20c626319f9064fcad06"
+      "058e3515793476ba56c59a09f0e985ca4a4afea4452636194d48484ad413e9e2"
     ],
     [
       "loft.mjs",
-      "b1190a5d1a790596702d16de12ad53c163096ee7274922675ee0e65b3e25c091"
+      "063959cac224724c75f571aeaac10329aebe92ff054434b63d106e5ef5ed0e4f"
     ],
     [
       "maps/farm-tiles.png",

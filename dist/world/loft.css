@@ -49,6 +49,22 @@
 #loft table { border-collapse:collapse; width:100%; margin-top:12px; }
 #loft :is(th,td) { text-align:center; border:1px solid #94623a; padding:6px 2px; background:#fffaec; }
 #loft th { background:#f6d396; }
+#loft #loft-card { margin-top:4px; width:100%; background:#fff0c9; border-color:#c28b42; }
+#loft-late { margin-top:10px; padding:10px; border-radius:16px; background:#fff9e7; box-shadow:inset 0 0 0 2px #e2bd84; }
+#loft #loft-late-title { font:bold 1.12rem Georgia,serif; margin:0; color:#782437; outline:0; }
+#loft-jars .loft-jar { flex:1 1 0; min-width:0; display:grid; justify-items:center; gap:2px; text-align:center; }
+#loft-jars canvas { width:min(100%,164px); height:auto; }
+#loft-jars .loft-row { width:100%; }
+#loft #loft-serve { background:#853650; color:#fff9db; border-color:#682740; }
+#loft-fold span { display:inline-flex; gap:4px; margin-right:8px; vertical-align:middle; }
+#loft-fold i { width:22px; height:14px; border-radius:3px; background:linear-gradient(90deg,#4797bd 45%,#e8bd56 55%); }
+#loft-fold i:nth-child(-n+2) { background:#e7cfa0; box-shadow:inset 0 0 0 1px #9b6a49; }
+#loft-late-reply.filled::before, #loft-late-reply.filled::after {
+  content:""; display:inline-block; vertical-align:middle; margin:0 5px; width:20px; height:26px;
+  border:2px solid #694226; border-radius:3px 3px 8px 8px;
+  background:linear-gradient(#fffdf1 16%,#f9d56f 16% 66%,#6ebadc 66%);
+}
+#loft-late-reply, #loft-late-step { font-weight:650; }
 @media (max-width:720px) {
   #loft-stage { grid-template-columns:100%; gap:12px; }
   #loft-stage canvas { max-width:420px; margin:auto; }
