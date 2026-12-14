@@ -4,7 +4,7 @@
   "tier": "B",
   "inputs": {
     "pins": {
-      "main": "3bd5a0a80d61f660d0c131c87e4ccce5e35f054c",
+      "main": "4f9e7d210a660c564ecf44af94a2bc3d4c5c8304",
       "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
     },
     "seat": "Neon",
@@ -26,7 +26,8 @@
       "docs/specs/670-the-first-show.md",
       "dist/world/orchard.mjs",
       "dist/world/orchard-core.mjs",
-      "dist/world/loft.mjs"
+      "dist/world/loft.mjs",
+      "docs/specs/620-world-core-split.md"
     ],
     "topic_ids": [
       "mt_SbEaQnMQoD",
@@ -46,7 +47,8 @@
   "checks": [
     "One row per supplied pinned ID with character, place, family, fit and a specific action grounded in a file or spec. Use null place, fit 0 and an open question for no fit.",
     "Use existing stop IDs and the six-act strand families. Separate playable actions, proposals and gaps. Check prerequisites and do not infer learning from taps.",
-    "Trace one concrete correct and one overpaid or short dish. Explain why the player would care."
+    "Trace one concrete correct and one overpaid or short dish. Explain why the player would care.",
+    "Per row, distinguish a change of goods, prices or dialogue from a change to coin rules or a poor fit. For the returned dish, identify what can be reused across the orchard and Loft and what needs a new action."
   ],
   "accept": "Codex checks all IDs and reviews at least two rows, plus every disputed claim.",
   "forbid": [

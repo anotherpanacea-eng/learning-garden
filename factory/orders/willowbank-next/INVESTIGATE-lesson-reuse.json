@@ -1,0 +1,39 @@
+{
+  "id": "INVESTIGATE-lesson-reuse",
+  "type": "INVESTIGATE",
+  "tier": "A-deep",
+  "inputs": {
+    "pins": {
+      "main": "4f9e7d210a660c564ecf44af94a2bc3d4c5c8304"
+    },
+    "seat": "Independent reader selected by Codex after both trials",
+    "files": [
+      "docs/specs/667-task-factory.md",
+      "docs/specs/620-world-core-split.md",
+      "dist/world/glass.mjs",
+      "dist/world/archive-core.mjs",
+      "dist/world/birthday-core.mjs",
+      "dist/world/birthday-jars.mjs",
+      "dist/world/valley.mjs",
+      "dist/world/farm-data.mjs"
+    ],
+    "requires": [
+      "Deferred beyond the five planning outputs. Wait for separate authorization and two tested builds. Codex supplies the exact reviewed specs, build revisions, diffs, browser results and the current lesson brief. Stop if either trial lacks evidence."
+    ],
+    "brief": "Compare the actual Nile and late-ducks changes with the original desk and birthday visits. Identify what a third lesson writer can change independently. Distinguish shared authoring needs from toy-specific code."
+  },
+  "output": "factory/out/investigate/lesson-reuse.md",
+  "checks": [
+    "Report one before-and-after example per trial covering content, toy rules, presentation, host wiring, offline assets and saved facts. Cite test outcomes and actual changed paths.",
+    "Have a writer sketch one additional variation per toy using only the brief. Record what would still require engineering and any repeated edits to shared world files.",
+    "Return a short revised authoring example, options and one recommendation. Recommend an extraction only for observed duplication with the same behavior and a specific regression check. Keeping the existing modules is a valid outcome."
+  ],
+  "accept": "Codex checks both builds against the evidence. Owner chooses any follow-up.",
+  "forbid": [
+    "Runtime or board changes",
+    "Creating a framework, new registry or save schema",
+    "Counting a proposal as tested behavior",
+    "Personal data or spending"
+  ],
+  "batch": "willowbank-next"
+}

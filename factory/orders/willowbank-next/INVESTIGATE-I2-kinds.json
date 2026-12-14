@@ -4,7 +4,7 @@
   "tier": "A-deep",
   "inputs": {
     "pins": {
-      "main": "3bd5a0a80d61f660d0c131c87e4ccce5e35f054c",
+      "main": "4f9e7d210a660c564ecf44af94a2bc3d4c5c8304",
       "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
     },
     "seat": "Independent deep reader selected by Codex",
@@ -20,7 +20,9 @@
       "docs/six-act-strands.md",
       "dist/world/index.html",
       "dist/world/cauldron.mjs",
-      "dist/app.mjs"
+      "dist/app.mjs",
+      "docs/specs/620-world-core-split.md",
+      "dist/world/valley.mjs"
     ],
     "related": "Read all eleven kinds_of_play rows in factory/packs.json and follow their spec and texts paths at the same revision. Follow the relevant imports from the world and Library entry points.",
     "brief": "Complete brief I2. For each kind, identify the playable action and what is still proposed. Recommend an existing toy, a Library or language destination, an off-screen activity or a deferred item. Prioritize value to the next playable visit."
@@ -28,7 +30,8 @@
   "output": "factory/out/investigate/I2-kinds-of-play.md",
   "checks": [
     "Eleven unique rows with supporting file references. Distinguish the Sign Painter, River Market and Out and About from systematic Library instruction.",
-    "Rank three experiments with a five-test block each, required evidence and a reason to return. Explain what each can reuse and any source or language review needed."
+    "Rank three experiments with a five-test block each, required evidence and a reason to return. Explain what each can reuse and any source or language review needed.",
+    "For each of the three recommendations, apply the factory lesson brief. Cite a reusable action in code, show a content variation and identify the smallest missing behavior. If an existing toy is a poor fit, explain where the activity belongs instead."
   ],
   "accept": "Codex verifies each proposed home. Owner chooses recommendations.",
   "forbid": [

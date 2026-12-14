@@ -14,6 +14,25 @@
 
 Before dispatch Codex confirms the admitted scope, assigns one writer per path and reserves an unused number for each spec. Use [project custody and review](../../../AGENTS.md). Each order gets one pass. Return the input revision, checks and open questions. Escalate a missing source, competing assignment or new storage decision. The two spec drafts stay independent. The I2 reader can start from the files listed in the order without waiting for topic triage.
 
+## How to reuse a toy
+
+Use the [lesson brief](../../lesson-brief.md) with these orders. Read the brief and order together at the dispatched revision. Each order’s input pin fixes the game and curriculum baseline. For topic triage give a short reuse judgment per row. For I2 apply the brief to the top three ideas. For the two specs show the original interaction and one variation side by side.
+
+The Nile cards and late ducks are the first two tests. Each can proceed independently through spec review. Any later build needs its own authorization and independent review. Once both builds have working evidence, the [follow-up comparison](INVESTIGATE-lesson-reuse.json) asks which parts a third lesson can reuse. Keep that follow-up outside the planning batch’s completion criteria.
+
+## How this batch fits Fleet
+
+Proposed handoff under [Fleet’s existing card rules](https://github.com/anotherpanacea-eng/fleet-coordination/blob/main/docs/backlog-state.md). Codex coordinates one card for the planning batch. The five orders retain their own writers and output paths here. Check for an existing card before intake. The following is a proposed scope, with no admission implied.
+
+| Card field | Suggested content |
+| --- | --- |
+| Title | Plan two reusable Willowbank lessons and check the next curriculum candidates |
+| Goal and seat | LG-G4 · Codex |
+| Links | [This batch](https://github.com/anotherpanacea-eng/learning-garden/tree/main/factory/orders/willowbank-next) and the PRs that deliver its outputs |
+| Done when | Two independently reviewed lesson specs name a reusable toy and a variation, I2 compares eleven kinds of play, and the two topic passes account for eighteen distinct IDs. Codex records unresolved choices. |
+
+When the card exists, include its ID in the dispatch and output PRs. Keep the batch stage, owner questions and outcome on that card. Only the owner admits work. Admitted cards appear on the board in build, review or landing. Each writing branch still needs its own custody grant. Review the complete batch before closing it, even when one PR lands early. Keep the film orders separate.
+
 ## How the first 18 topics were chosen
 
 At `3bd5a0a`, join on topic ID. Start with the 1,590 rows of [the six-act plan](../../../curriculum/six-act-topic-plan.csv). Remove the union of the topic lists in both arrays of [the pack inventory](../../packs.json), leaving 283. Of those, 32 already have a [mapping status](../../../curriculum/topic-coverage.csv) other than `not yet mapped`. A further 26 appear in the 30 encounter rows of the [I1 sequence](../../out/investigate/I1-five-strands-synthesis.md). That leaves **225 candidates** for investigation against the game. This calculation measures references in those three lists. It says nothing about mastery or the absence of a working activity.
