@@ -20,7 +20,7 @@ Age fields and age suffixes remain original reference metadata. They are not pla
 
 ## Supplement from upstream d0e6832
 
-[`marble-supplement/`](marble-supplement/README.md) adds 335 newer Marble topics (programming, data, design and technology, geography, music, art, French and more), their 770 upstream edges and their teaching-research records **beside** this pin. The files above stay at `96a7933`, so every existing id, link and save is unchanged. Specs may cite supplement topics and run the prerequisite crosswalk against both edge files. `python3 scripts/marble-supplement.py` validates the supplement offline.
+[`marble-supplement/`](marble-supplement/README.md) adds 335 newer Marble topics (programming, data, design and technology, geography, music, art, French and more), their upstream edges, separate upstream suggestions for pinned topics, a prerequisite-drift review list and teaching-research records **beside** this pin. The files above stay at `96a7933`, so every existing id, link and save is unchanged. Specs may cite supplement topics after the checks in its README, and run the prerequisite crosswalk against both edge files. `python3 scripts/marble-supplement.py` validates the supplement offline.
 
 ## Licenses
 

@@ -2,6 +2,7 @@
  "schemaVersion": 2,
  "version": "v1",
  "sourceCommit": "d0e68328407b5c60a45f1e40bc0ef3a4e601284e",
+ "basePin": "96a7933754af672e1bfdbf7ecb05c325860c6e0d",
  "notes": [
   "Agent-authored proposed teaching guidance, not empirically validated interventions.",
   "Confidence and source-verification flags remain historical; edited-source checks are not a fresh whole-library audit.",
