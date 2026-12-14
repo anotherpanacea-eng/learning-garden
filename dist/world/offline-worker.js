@@ -1,6 +1,6 @@
 /* Generated for dist/world by scripts/build-world-offline.mjs. */
 const generation = {
-  "fingerprint": "37b8b507ec00487f42a4a6c6c193d9c24c8b903ac254fc5695071dcacb7a3108",
+  "fingerprint": "1a9f45504cc7d6e877e1d90651bc469cf0f107a546ba12118ff11621ea88cd5f",
   "assets": [
     [
       "../act-two-content.mjs",
@@ -37,6 +37,10 @@ const generation = {
     [
       "art/flooded-island.webp",
       "fcdccbe93413bbcc905380b09fcc34ab0f5804c239a896a3613dd30bab954ce5"
+    ],
+    [
+      "art/hero-walk.png",
+      "bb9b533856dac6a21de149a48d66dcd599646aaf99546c1a0091f32fd50e1b6d"
     ],
     [
       "art/heron-pool.webp",
@@ -472,7 +476,7 @@ const generation = {
     ],
     [
       "paint.mjs",
-      "eb4661054805c5ff6c3738b159346aa204f2a40f560c5fc1db94cccdf6a5a607"
+      "066d9ed3160146be3a4ced172782c92fa429c9d3fb97b8a579b8e9dd5033e9fb"
     ],
     [
       "paper-fish.mjs",
@@ -688,7 +692,7 @@ const generation = {
     ],
     [
       "walk.mjs",
-      "d8328a163d3c1edbba4ecd90d99243504b1f71c2814aedefd6619fb9ae52d910"
+      "f91aadd68eeba65b53c5a5163038e8dbb70a11454523122447f4e7de3018d906"
     ],
     [
       "welcome.css",

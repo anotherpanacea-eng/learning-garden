@@ -69,6 +69,7 @@ class FarmScene extends Phaser.Scene {
   preload() {
     this.load.tilemapTiledJSON('farm', './maps/farm.json');
     this.load.atlas('willowbank', './art/willowbank.png', './art/willowbank.json');
+    this.load.spritesheet('hero-walk', './art/hero-walk.png', {frameWidth: 96, frameHeight: 144});
     this.load.image('farm-tiles', './maps/farm-tiles.png');
   }
 
@@ -477,10 +478,14 @@ class FarmScene extends Phaser.Scene {
   update(time, elapsed) {
     if (!this.cauldron) return;
     this.glints?.(time);
-    this.hero.step?.(time, this.flying, this.still.matches);
     if (this.route.at(-1)?.guide && this.cauldron.modalOpen()) this.stopWalking();
     this.drawPaws();
     this.cauldron.setNearby(this.hero, !!this.route.at(-1)?.pickup);
+    this.moveHero(elapsed);
+    this.hero.step?.(time, this.flying, this.still.matches);
+  }
+
+  moveHero(elapsed) {
     let budget = WALK_SPEED * Math.min(elapsed, 90) / 1000;
     const x = Number(this.keysHeld.has('ArrowRight')) - Number(this.keysHeld.has('ArrowLeft'));
     const y = Number(this.keysHeld.has('ArrowDown')) - Number(this.keysHeld.has('ArrowUp'));
@@ -527,6 +532,7 @@ class FarmScene extends Phaser.Scene {
     return {hero: {x: this.hero.x, y: this.hero.y}, routeSteps: this.route.length,
       camera: {x: view.x, y: view.y, width: view.width, height: view.height, zoom: camera.zoom},
       pointer: this.pointer.visible ? {x: this.pointer.x, y: this.pointer.y} : null,
+      walkFrame: this.hero.walk?.visible ? this.hero.walk.frame.name : null,
       renderer: this.game.renderer.type};
   }
 }
