@@ -18,9 +18,9 @@ An edge means `topicId` **depends on** `prerequisiteId`. Source hard/soft prereq
 
 Age fields and age suffixes remain original reference metadata. They are not placement, grade or access rules. Some source evidence is empty or bibliographic; a topic needs reviewed learning activities and task criteria before it can support useful observations. A declared reference describes only the named task or explanation. No reference means **not yet mapped**, rather than a finding about the child or proof that no related material exists.
 
-## Upstream refresh
+## Supplement from upstream d0e6832
 
-Upstream `main` has moved to [`d0e6832`](https://github.com/withmarbleapp/os-taxonomy/tree/d0e68328407b5c60a45f1e40bc0ef3a4e601284e) (1,810 topics, 3,796 edges, 12 subjects). The [REPIN report](../factory/out/repin/REPIN-d0e6832.md) lists what changed by strand, every retired id with its destination and the local files that cite it, and the steps a repin would take. Until the owner accepts a repin, the files above stay at `96a7933`. Regenerate the report with `python3 scripts/marble-repin-diff.py --upstream <os-taxonomy clone>`.
+[`marble-supplement/`](marble-supplement/README.md) adds 335 newer Marble topics (programming, data, design and technology, geography, music, art, French and more), their 770 upstream edges and their teaching-research records **beside** this pin. The files above stay at `96a7933`, so every existing id, link and save is unchanged. Specs may cite supplement topics and run the prerequisite crosswalk against both edge files. `python3 scripts/marble-supplement.py` validates the supplement offline.
 
 ## Licenses
 
