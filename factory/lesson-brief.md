@@ -25,4 +25,4 @@ Follow the [content, rules and presentation split](../docs/specs/620-world-core-
 
 In each spec, show one variation by changing only lesson material. Identify the source files that should remain untouched. For a later authorized build, exercise the original and new visits, switch between them, and check an offline return. In the PR, report what actually changed in the toy, the host and the save alongside the lesson. Mention any new asset size or startup work. Keep this evidence in the PR.
 
-After both visits work, [compare the actual changes](orders/willowbank-next/INVESTIGATE-lesson-reuse.json). Keep shared behavior where it earns its place. If all the glass and the jars share is a useful way to describe a lesson, keep that common brief and their separate implementations.
+After both visits work, [compare the actual changes](orders/lesson-reuse/INVESTIGATE-lesson-reuse.json). Keep shared behavior where it earns its place. If all the glass and the jars share is a useful way to describe a lesson, keep that common brief and their separate implementations.

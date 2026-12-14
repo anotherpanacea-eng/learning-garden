@@ -16,9 +16,9 @@ Before dispatch Codex confirms the admitted scope, assigns one writer per path a
 
 ## How to reuse a toy
 
-Use the [lesson brief](../../lesson-brief.md) with these orders. Read the brief and order together at the dispatched revision. Each order’s input pin fixes the game and curriculum baseline. For topic triage give a short reuse judgment per row. For I2 apply the brief to the top three ideas. For the two specs show the original interaction and one variation side by side.
+Use the [lesson brief](../../lesson-brief.md) with these orders. Read the brief, game and curriculum at the revision pinned in each order. For topic triage give a short reuse judgment per row. For I2 apply the brief to the top three ideas. For the two specs show the original interaction and one variation side by side.
 
-The Nile cards and late ducks are the first two tests. Each can proceed independently through spec review. Any later build needs its own authorization and independent review. Once both builds have working evidence, the [follow-up comparison](INVESTIGATE-lesson-reuse.json) asks which parts a third lesson can reuse. Keep that follow-up outside the planning batch’s completion criteria.
+The Nile cards and late ducks are the first two tests. Each can proceed independently through spec review. Any later build needs its own authorization and independent review. Once both builds have working evidence, the [separate follow-up batch](../lesson-reuse/INVESTIGATE-lesson-reuse.json) asks which parts a third lesson can reuse. Keep that follow-up outside the planning batch’s completion criteria.
 
 ## How this batch fits Fleet
 
@@ -31,7 +31,7 @@ Proposed handoff under [Fleet’s existing card rules](https://github.com/anothe
 | Links | [This batch](https://github.com/anotherpanacea-eng/learning-garden/tree/main/factory/orders/willowbank-next) and the PRs that deliver its outputs |
 | Done when | Two independently reviewed lesson specs name a reusable toy and a variation, I2 compares eleven kinds of play, and the two topic passes account for eighteen distinct IDs. Codex records unresolved choices. |
 
-When the card exists, include its ID in the dispatch and output PRs. Keep the batch stage, owner questions and outcome on that card. Only the owner admits work. Admitted cards appear on the board in build, review or landing. Each writing branch still needs its own custody grant. Review the complete batch before closing it, even when one PR lands early. Keep the film orders separate.
+When the card exists, include its ID in the dispatch and output PRs. Keep the batch stage, owner questions and outcome on that card. Only the owner admits work. Admitted cards appear on the board in build, review or landing. Each writing branch still needs its own custody grant. Review all five planning outputs before closing the card, even when one PR lands early. Keep the film orders separate.
 
 ## How the first 18 topics were chosen
 
