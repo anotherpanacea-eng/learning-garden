@@ -4,10 +4,11 @@
   "tier": "A-deep",
   "inputs": {
     "pins": {
-      "main": "4f9e7d210a660c564ecf44af94a2bc3d4c5c8304"
+      "main": "0d4dd95342c194edfc8cd839ae55b701eb3e8625"
     },
     "seat": "Independent reader selected by Codex after both trials",
     "files": [
+      "factory/lesson-brief.md",
       "docs/specs/667-task-factory.md",
       "docs/specs/620-world-core-split.md",
       "dist/world/glass.mjs",

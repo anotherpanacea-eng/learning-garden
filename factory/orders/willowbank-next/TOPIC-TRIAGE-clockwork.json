@@ -4,11 +4,12 @@
   "tier": "B",
   "inputs": {
     "pins": {
-      "main": "4f9e7d210a660c564ecf44af94a2bc3d4c5c8304",
+      "main": "0d4dd95342c194edfc8cd839ae55b701eb3e8625",
       "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
     },
     "seat": "Neon",
     "files": [
+      "factory/lesson-brief.md",
       "docs/specs/667-task-factory.md",
       "docs/specs/666-learning-in-the-world.md",
       "docs/specs/49-six-act-curriculum.md",
