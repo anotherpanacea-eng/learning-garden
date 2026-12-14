@@ -281,8 +281,14 @@ def early_play(browser, origin):
     expect(page.locator('#loft-share')).to_be_hidden()
     expect(page.locator('#loft-magpie')).to_be_hidden()
     page.locator('#loft-lines button').last.press('Enter')
+    # Playing our own draft interrupts Mira, including her navigation.
+    page.locator('#loft-demo').tap()
+    expect(page.locator('#loft-next')).to_be_visible()
     page.locator('#loft-play').tap()
     expect(page.locator('#loft-caption')).to_contain_text('Encore!')
+    expect(page.locator('#loft-next')).to_be_hidden()
+    page.locator('#loft-skip').tap()
+    expect(page.locator('#loft-play')).to_be_focused()
     page.set_viewport_size({'width': 320, 'height': 568})
     # Mira's steps fit a narrow phone and keep the stage draft.
     page.locator('#loft-demo').tap()

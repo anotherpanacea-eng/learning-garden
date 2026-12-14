@@ -140,6 +140,7 @@ export function attachLoft(scene, round, farms, refresh, audio) {
     each('[data-line]', (b,i) => b.onclick = () => { line = i; direct(); });
     function later(ms, fn) { timers.push(setTimeout(fn, ms)); }
     function play() {
+      step = -1;
       const said = '“' + lines[line] + '”';
       const early = order.indexOf('bow') < order.indexOf('hat');
       const actions = !magpie ? {light: 'The lamp glows.', hat: 'Splash! ' + said, bow: 'A deep bow.'} :
