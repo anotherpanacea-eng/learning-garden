@@ -283,12 +283,15 @@ export function attachLoft(scene, round, farms, refresh, audio) {
         cups === 7 ? 'All six have a drink. One spare cup!' : 'All six have a drink. Two spare cups!';
       get('tray').firstElementChild.textContent = '☕ '.repeat(cups);
       get('tray').lastElementChild.textContent = (cups === 1 ? '1 cup. ' : cups + ' cups. ') + message;
+      cupControls();
+      if (focus === get('empty') && !cups) get('pour').focus();
+      if (focus === get('pour') && cups === 8) get('empty').focus();
+    }
+    function cupControls() {
       // Cups pause while Ember's card is out. The card stays for the rest of the visit.
       get('empty').disabled = !cups || Boolean(mix);
       get('pour').disabled = cups >= 8 || Boolean(mix);
       get('card').hidden = !late || Boolean(mix);
-      if (!mix && focus === get('empty') && !cups) get('pour').focus();
-      if (!mix && focus === get('pour') && cups === 8) get('empty').focus();
     }
     get('pour').onclick = () => pour(1);
     get('empty').onclick = () => pour(-1);
@@ -341,7 +344,7 @@ export function attachLoft(scene, round, farms, refresh, audio) {
       reply.textContent = '';
       get('example').hidden = true;
       get('late').hidden = false;
-      pour(0);
+      cupControls();
       fill(mix, false);
       get('late-title').focus();
       get('late').scrollIntoView({block: 'nearest'});
@@ -383,7 +386,7 @@ export function attachLoft(scene, round, farms, refresh, audio) {
       get('late').hidden = true;
       get('example').hidden = true;
       get('late-exits').hidden = reply.hidden = false;
-      pour(0);
+      cupControls();
       if (refocus) get('card').focus();
     }
     get('leave').onclick = () => leave(true);
