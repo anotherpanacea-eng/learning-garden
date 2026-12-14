@@ -111,7 +111,8 @@ def build(up):
         scored = sorted(((len(w & pw[i]) / len(w | pw[i]), i) for i in pin if pin[i]['subject'] == t['subject'] and w | pw[i]),
                         reverse=True)[:3]
         best = scored[0][0] if scored else 0
-        linked = sorted({e['prerequisiteId'] if e['topicId'] == t['id'] else e['topicId'] for e in edges
+        # Count neighbours in both directions for the report only. Incoming links remain suggestions.
+        linked = sorted({e['prerequisiteId'] if e['topicId'] == t['id'] else e['topicId'] for e in edges + suggested
                          if t['id'] in (e['topicId'], e['prerequisiteId'])} & pin.keys())
         preds = sorted(pred.get(t['id'], ()))
         rows.append([t['id'], t['name'], t['subject'], t['domain'], t.get('ageRangeStart', ''), t.get('ageRangeEnd', ''),
@@ -180,7 +181,9 @@ def validate():
     assert len(rows) == len(set(rows)) == len(ids) and set(rows) == ids, 'overlaps.csv needs exactly one row per supplement topic'
     with open(DIR / 'prerequisite-drift.csv', newline='', encoding='utf8') as f:
         drift = [(r['pinned_prerequisite_id'], r['topic_id']) for r in csv.DictReader(f)]
-    assert len(drift) == len(set(drift)) and set(drift) <= own and all(p in pin for p, _ in drift), 'drift rows must be supplement hard edges to pinned ids'
+    hard_to_pin = {(e['prerequisiteId'], e['topicId']) for e in E['dependencies']
+                   if e['strength'] == 'hard' and e['prerequisiteId'] in pin}
+    assert len(drift) == len(set(drift)) and set(drift) <= hard_to_pin, 'drift rows must be supplement hard edges to pinned ids'
     # Acyclic with the pin and the supplement's own edges. Suggested edges are not requirements, so they
     # are checked separately: pin + supplement + suggestions must also stay acyclic if an author adopts them.
     for label, extra in (('pin plus supplement', own), ('pin plus supplement plus suggestions', own | suggested)):
