@@ -1,0 +1,59 @@
+{
+  "id": "TOPIC-TRIAGE-market",
+  "type": "TOPIC-TRIAGE",
+  "tier": "B",
+  "inputs": {
+    "pins": {
+      "main": "3bd5a0a80d61f660d0c131c87e4ccce5e35f054c",
+      "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+    },
+    "seat": "Neon",
+    "files": [
+      "docs/specs/667-task-factory.md",
+      "docs/specs/666-learning-in-the-world.md",
+      "docs/specs/49-six-act-curriculum.md",
+      "docs/specs/120-keeper-of-the-ways.md",
+      "factory/out/investigate/I1-five-strands-synthesis.md",
+      "dist/world/content/valley.json",
+      "curriculum/marble/topics.json",
+      "curriculum/marble/dependencies.json",
+      "docs/six-act-strands.md",
+      "curriculum/six-act-topic-plan.csv",
+      "curriculum/topic-coverage.csv",
+      "factory/packs.json",
+      "factory/out/investigate/I1-five-strands-claude.md",
+      "docs/specs/633-the-orchard-stall.md",
+      "docs/specs/670-the-first-show.md",
+      "dist/world/orchard.mjs",
+      "dist/world/orchard-core.mjs",
+      "dist/world/loft.mjs"
+    ],
+    "topic_ids": [
+      "mt_SbEaQnMQoD",
+      "mt_RgQxPddV8v",
+      "mt_CrGnpVjnk8",
+      "mt_vpMDMbx4pc",
+      "mt_cq711F7ruL",
+      "mt_9gpUHWVKMR",
+      "mt_RNRymbz5SO",
+      "mt_FIkqA0qhnj",
+      "mt__ab4knIaSL",
+      "mt_aWOK1npO5s"
+    ],
+    "brief": "Check ten L1 topics against the orchard and theatre. Examine the direction in which money moves. For Making Change propose one new use such as checking a dish the baker offers back. Distinguish this from changing only the ticket price."
+  },
+  "output": "factory/out/topic-triage/market.json",
+  "checks": [
+    "One row per supplied pinned ID with character, place, family, fit and a specific action grounded in a file or spec. Use null place, fit 0 and an open question for no fit.",
+    "Use existing stop IDs and the six-act strand families. Separate playable actions, proposals and gaps. Check prerequisites and do not infer learning from taps.",
+    "Trace one concrete correct and one overpaid or short dish. Explain why the player would care."
+  ],
+  "accept": "Codex checks all IDs and reviews at least two rows, plus every disputed claim.",
+  "forbid": [
+    "Work outside the assigned output",
+    "Game, save or curriculum changes",
+    "Personal data, charges or publication",
+    "Real transactions or questions about family finances"
+  ],
+  "batch": "willowbank-next"
+}
