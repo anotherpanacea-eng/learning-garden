@@ -96,6 +96,8 @@ The foundation and walking specs landed in [PR538](https://github.com/anotherpan
 
 #### Engine world in production
 
+[Ember’s recipe for the late ducks](https://github.com/anotherpanacea-eng/learning-garden/pull/641#issuecomment-7707252826) opens in the Story Loft under Drinks after four cups. Players can make one batch for the pair without changing the cup count or saving a pour.
+
 [Keeping a farm through updates](https://github.com/anotherpanacea-eng/learning-garden/pull/622#issuecomment-7674857703) covers the first save choice and preserving later story milestones on local writes.
 
 If an old world keeps opening, [check for an update](https://after-the-storm-learning.anotherpanacea.workers.dev/update.html) in the same browser. If a download is waiting, choose [Update and reopen](https://github.com/anotherpanacea-eng/learning-garden/pull/625#issuecomment-7675661597) and close the other game tabs after saving. [Update check and release record](https://github.com/anotherpanacea-eng/learning-garden/pull/623#issuecomment-7675401835).
