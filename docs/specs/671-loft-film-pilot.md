@@ -1,6 +1,6 @@
 # 671 · Eight seconds at the Story Loft
 
-Pilot spec for factory order [SLICE-SPEC-loft-eight-seconds](../../factory/orders/loft-reshoot/SLICE-SPEC-loft-eight-seconds.json) in the [loft-reshoot batch](../../factory/orders/loft-reshoot/README.md). Claude Opus seat, written 2026-12-14. Fleet custody 1976. **Number 671 is provisional:** the order asks Codex to reserve the number, and none was reserved on `main` (`3bd5a0a`) or any open branch when this was written. Codex may renumber.
+Pilot spec for factory order [SLICE-SPEC-loft-eight-seconds](../../factory/orders/loft-reshoot/SLICE-SPEC-loft-eight-seconds.json) in the [loft-reshoot batch](../../factory/orders/loft-reshoot/README.md). Claude Opus seat, written 2026-12-14. Fleet custody 1976. Number 671 was the next free number on `main` (`3bd5a0a`) and open branches. Codex's review kept it.
 
 Inputs read at `3bd5a0a`. None of the order's input files changed since its pin `ead2721`: [take 2](../../dist/assets/town-film-take2.mp4), its [captions](../../dist/assets/town-film-take2.vtt), [loft-stage.mjs](../../dist/world/loft-stage.mjs), [celebration.mjs](../../dist/world/celebration.mjs), [670](670-the-first-show.md), [299](299-town-film.md) and the [art pass](../world-art-pass.md).
 
@@ -28,13 +28,23 @@ The game's own stage, in the painted Willowbank look, playing the town's first s
 
 ### Frame plan
 
-Local frames f = 0 to 239 at 30 fps (source frame = 540 + f). `t` is the `paintShow` timeline in `play` mode. Its three cues take a third each, so t = 0 to 1/3 is the light, 1/3 to 2/3 the hat, 2/3 to 1 the bow.
+Local frames f = 0 to 239 at 30 fps (source frame = 540 + f). `t` is the `paintShow` timeline in `play` mode. Its three cues take a third each, so t = 0 to 1/3 is the light, 1/3 to 2/3 the hat, 2/3 to 1 the bow. The driver sets `t` per frame by linear interpolation within each segment:
+
+```
+t(f) = 0                      for f ≤ 30
+     = (f − 30) / 87          for 30 < f < 59    (light, reaches 1/3 at 59)
+     = 1/3 + (f − 59) / 180   for 59 ≤ f < 119   (hat: flight = (f − 59) / 60)
+     = 2/3 + (f − 119) / 180  for 119 ≤ f < 179  (bow: bow = (f − 119) / 60)
+     = 1                      for f ≥ 179
+```
+
+With the painter's own breakpoints this gives: cap in the air 60 to 91, on the water 92 to 102, returning 103 to 118, back on Dot from 119. Pip's hop 73 to 95. Droplets 91 to 102. Bow 120 to 179.
 
 | Frames | Time | Action | `t` |
 | --- | --- | --- | --- |
 | 0 to 29 | 0.00 to 1.00 | Hard cut in. Night backdrop, lamp unlit. Dot (cap on) and Pip in place. Front row empty. Caption fades in from frame 9. | 0 |
 | 30 to 59 | 1.00 to 2.00 | **Light.** The lamp swings and glows, the backdrop cross-fades to sunset, the beam comes down. | 0 to 1/3 |
-| 60 to 119 | 2.00 to 4.00 | **Hat.** The cap leaves Dot's head (60 to 92), arcs right and splashes into the river by the footbridge (droplets 91 to 103), while Pip hops (73 to 96), floats as a boat (92 to 103), then springs back on a higher arc to Dot's head (103 to 119). **First duck** waddles in from the right edge to the outer right seat (64 to 94), arriving as the cap floats. **Second duck** to the outer left seat (90 to 120). | 1/3 to 2/3 |
+| 60 to 119 | 2.00 to 4.00 | **Hat.** The cap leaves Dot's head (60 to 91), arcs right and splashes into the river by the footbridge (droplets 91 to 102), while Pip hops (73 to 95). It floats as a boat (92 to 102), then springs back on a higher arc (103 to 118) and is on Dot's head from 119. **First duck** waddles in from the right edge to the outer right seat (64 to 94), seated just as the cap lands. **Second duck** to the outer left seat (90 to 120). | 1/3 to 2/3 |
 | 120 to 179 | 4.00 to 6.00 | **Bow.** Dot bows, Pip answers, confetti falls. **Third duck** (smaller) to the inner right seat (116 to 146). Seated ducks bob once in turn. | 2/3 to 1 |
 | 180 to 227 | 6.00 to 7.57 | **Delight.** The smallest duck comes in late (186 to 212) and squeezes into the inner left seat, as the stage code's own comment promises. All four bob and flap twice, offset by 0.18 as now. Confetti keeps falling. | 1 |
 | 228 to 239 | 7.60 to 8.00 | Hold the settled stage for the cut. Caption fades out 227 to 238. Hard cut out at source 780. | 1 |
@@ -43,9 +53,9 @@ Seat positions, sizes and wing motion are the painter's own: x = 420 ± (319 −
 
 ### Framing at 1280 × 720
 
-The stage canvas is 840 × 446 units. Draw it at **scale 1.4, offset (52, 80)**, so it fills x 52 to 1228, y 80 to 704. Fill the 52-pixel side bands and the 80-pixel top band with the auditorium dark (`#3e1d30`) and a 16-pixel band at the bottom with the apron colour.
+The stage canvas is 840 × 446 units. Draw it at **scale 1.4, offset (52, 85)**, so it fills x 52 to 1228, y 85 to 709. Fill the 52-pixel side bands and the 85-pixel top band with the auditorium dark (`#3e1d30`) and the 11-pixel band at the bottom with the apron colour.
 
-This keeps the caption box clear. The box ends at y 98; above y 104 the frame holds only the dark wall and the velvet valance. The lamp body sits at about y 110 to 205 (only its cord and soft glow reach the top band). The cap's highest point is about y 252 going out and y 268 coming back. The ducks sit at about y 580 to 704. The cap, the ducks and the lamp body never pass under the caption box.
+This keeps the caption box clear. The text box ends at y 98, and the exclusion zone runs to y 104. The lamp body, gold rim included, reaches no higher than about y 106.9, at the top of its swing near frame 43 (with offset 80 it would reach 101.9, inside the zone). Only its cord and soft glow pass behind the box. The cap's centre peaks at about y 257 going out and y 273 coming back, and its top edge never rises above about y 195. The ducks sit at about y 585 to 709. The cap, the ducks and the lamp body never pass under the caption box.
 
 ### Copy changes to the painter
 
@@ -79,7 +89,7 @@ Reproduce caption 4 exactly once in the pilot, burned in like the original, so a
 
 **Missing inputs.** None for the pilot itself. Before ART-GEN dispatch, Codex owes the reviewed prompt revision and manifest entry the order names.
 
-**Reference still.** Since the pilot can be drawn entirely from approved game art, a generated keyframe is optional. A render of local frame 96 (cap floating, first duck arriving) can serve as the style reference. If Codex still wants a Nano Banana 3 composition for the owner to choose from, use this prompt with the art-pass rules (no real child, no named games, one take, keep the original):
+**Reference still.** Since the pilot can be drawn entirely from approved game art, a generated keyframe is optional. A render of local frame 96 (cap floating as a boat, first duck just seated) can serve as the style reference. If Codex still wants a Nano Banana 3 composition for the owner to choose from, use this prompt with the art-pass rules (no real child, no named games, one take, keep the original):
 
 > Match the style of the attached image exactly. A painted toy puppet theatre seen straight on, in cozy storybook game art: deep red velvet curtains with gold trim, a turned wooden apron, a hanging brass lantern glowing warm. On stage, a sunset backdrop over a river and an arched wooden footbridge. Left: a ladybug puppet in a blue postmaster's cap with a gold envelope badge, holding a letter. Right: a fox puppet in a blue scarf on a stick, mid-hop. The ladybug's cap floats upside down on the river like a little boat. Front row at the bottom: one yellow duckling waddling in from the right edge, three empty seats. The top fifth of the image is plain dark theatre wall with nothing in it. 16:9. No text, no border, no people.
 
@@ -108,8 +118,8 @@ Review questions for the owner, as the batch README asks: does the hat's flight 
 ## 6. Checks for the SLICE-BUILD order
 
 - 240 frames, 1280 × 720, 30 fps, no audio stream, H.264 yuv420p (decode a frame, do not trust the header alone).
-- Caption 4 present once, fading in over local 9 to 20 and out over 227 to 238. Cap, ducks and lamp body clear of x 428 to 1240, y 20 to 104 on every frame (a mask check on the rendered frames).
-- Cap leaves Dot by frame 62, is on the water at frame 92, back on Dot by frame 119. First duck seated by 94. Smallest duck enters after 180.
+- Caption 4 present once, fading in over local 9 to 20 and out over 227 to 238. Cap, ducks and lamp body (gold rim included, cord and glow excepted) clear of x 428 to 1240, y 20 to 104 on every frame. Verify with a mask check on the rendered frames, looking especially at the lamp near frame 43.
+- Cap leaves Dot at frame 60, is on the water from frame 92 to 102, back on Dot at frame 119. First duck seated by 94. Smallest duck enters after 180.
 - The painter-copy diff contains only the four allowed changes.
 - Take 2 master, poster, VTT, transcript, credits and source project untouched (checksums before and after).
 
@@ -117,10 +127,14 @@ Review questions for the owner, as the batch README asks: does the hat's flight 
 
 Refreshed 2026-12-14: Jane `LESSONS.md` head [`c29aa5a`](https://github.com/kentlangley/Jane/blob/c29aa5a6132b3e0857ce68d4eb0439f570350f77/LESSONS.md) and Marble [`teaching-research.json` at `d0e6832`](https://github.com/withmarbleapp/os-taxonomy/blob/d0e68328407b5c60a45f1e40bc0ef3a4e601284e/data/teaching-research.json). Both are unchanged since 666 and 670. This film teaches nothing and claims no topic, so no Marble topic is a candidate and the hard-prerequisite crosswalk against the pin `96a7933` (and the supplement in PR 635) has nothing to check. Spec 49 §5: the film is not a teaching encounter. It is an optional town scene, watched explicitly, with zero saves ([299](299-town-film.md)). The Loft's five tests stay in the game ([670](670-the-first-show.md)). Spec 120: the first show stays Act II chapter 4, and Dot is asked to stay at the curtain call, which is the next shot. The heron keeps its unexplained part.
 
-## 8. Open questions for Codex
+## 8. Decisions and open items
 
-1. Confirm or replace the provisional number 671.
-2. Generate the optional Nano Banana keyframe, or use the frame-96 render as the reference and skip the ART-GEN spend?
-3. Settle "Pip has one hat" against the drawing (Dot's cap) in a separate copy fix, or leave it?
-4. The pilot shows four ducks, take 2 shows five. Keep the game's four?
-5. Should a later Act II pass restyle the neighbouring shots, so the cut in and out is not the only style change? The batch's follow-up table suggests yes if the pilot is chosen.
+Codex's review of `c42c2fa` (2026-12-14) recommended:
+
+1. Keep number 671.
+2. Use a frame-96 render as the reference before commissioning any keyframe.
+3. Keep Dot's cap as drawn. Track the "Pip has one hat" copy as a separate fix.
+4. Keep the game's four ducks.
+5. Leave the neighbouring shots for the decision after the comparison.
+
+These are planning recommendations. The owner still chooses after the comparison.
