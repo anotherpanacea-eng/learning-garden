@@ -37,6 +37,20 @@ def offers(page):
     page.locator('#page-show').tap()
     tap(page, 'Audience')
     expect(page.locator('#loft [data-plan-id="2"]')).to_have_attribute('aria-pressed', 'true')
+    tap(page, 'Drinks')
+    for _ in range(5):
+        tap(page, 'Add a cup')
+    expect(page.locator('#loft-tray')).to_contain_text('5 cups. Six seats.')
+    late_pair(page, kept=False)
+    page.locator('#loft-leave').tap()
+    for _ in range(2):
+        tap(page, 'Take one back')
+    expect(page.locator('#loft-card')).to_be_visible()
+    expect(page.locator('#loft-tray')).to_contain_text('3 cups. Six seats.')
+    page.locator('#loft-close').tap()
+    assert row(page)['progress']['story'] == kept
+    assert page.locator('#page-celebrate:visible:enabled').count() == 0
+    page.locator('#page-show').tap()
     tap(page, 'Stage')
     mira(page)
     assert row(page)['progress']['story'] == kept
@@ -149,6 +163,10 @@ def late_pair(page, kept):
     expect(page.locator('#loft-serve')).to_have_text('Set out the tray for 2')
     assert ml(page) == ['0 mL', '0 mL']
     expect(page.locator('#loft [data-scoop=cloud][data-delta="-1"]')).to_be_disabled()
+    strip.locator('summary').tap()
+    expect(strip.locator('details')).to_contain_text('100 + 100 + 100 = 300 mL')
+    expect(strip.locator('details')).to_contain_text('150 + 150 + 150 = 450 mL')
+    strip.locator('summary').tap()
     # The uneven pour swaps the portions; the check names each jar in scoops.
     scoop(page, 'cloud', 3)
     scoop(page, 'star', 2)
@@ -172,6 +190,8 @@ def late_pair(page, kept):
     # Leaving the example midway also restores the tray.
     page.locator('#loft-ember').tap()
     nxt.tap()
+    tap(page, 'Drinks')
+    expect(nxt).to_be_visible()
     page.locator('#loft-late-back').tap()
     expect(page.locator('#loft-ember')).to_be_focused()
     assert ml(page) == ['150 mL', '100 mL']
@@ -179,8 +199,11 @@ def late_pair(page, kept):
     scoop(page, 'star', 1)
     page.locator('#loft-serve').tap()
     expect(reply).to_contain_text('Save those two')
+    for side in ('before', 'after'):
+        assert reply.evaluate("(p, side) => parseFloat(getComputedStyle(p, '::' + side).width) > 0", side)
     expect(cups).to_have_text(cups_before)
     page.locator('#loft-clear').tap()
+    expect(reply).to_have_text('')
     page.locator('#loft-batch').tap()
     assert ml(page) == ['100 mL', '150 mL']
     page.locator('#loft-leave').tap()
@@ -192,6 +215,8 @@ def late_pair(page, kept):
     card.tap()
     assert ml(page) == ['0 mL', '0 mL']
     scoop(page, 'star', 3)
+    tap(page, 'Drinks')
+    assert ml(page) == ['0 mL', '150 mL']
     tap(page, 'Stage')
     tap(page, 'Drinks')
     expect(strip).to_be_hidden()
@@ -423,6 +448,12 @@ def early_play(browser, origin):
             for _ in range(2):
                 tap(page, 'Add a cup')
             expect(page.locator('#loft-tray')).to_contain_text('All six')
+            for spare in ('One spare', 'Two spare'):
+                page.locator('#loft-pour').press('Enter')
+                expect(page.locator('#loft-tray')).to_contain_text(spare)
+            expect(page.locator('#loft-empty')).to_be_focused()
+            for _ in range(2):
+                tap(page, 'Take one back')
             late_pair(page, kept=False)
     page.keyboard.press('Escape')
     expect(page.locator('#loft-open')).to_be_focused()

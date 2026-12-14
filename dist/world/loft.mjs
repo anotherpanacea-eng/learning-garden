@@ -57,7 +57,7 @@ const markup = `
   <section hidden>
     <h2>Drinks at the interval</h2>
     <p id="loft-birthday"></p>
-    <p>Four ducks are thirsty. Set out a cup for each.</p>
+    <p id="loft-thirst">Four ducks are thirsty. Set out a cup for each.</p>
     <div class="loft-row"><button id="loft-pour">Add a cup</button><button id="loft-empty">Take one back</button></div>
     <p id="loft-tray" role="status"><span aria-hidden="true"></span><span></span></p>
     <button id="loft-card" hidden>Use Ember’s card for the late pair</button>
@@ -66,6 +66,10 @@ const markup = `
       <p id="loft-late-words"></p>
       <p id="loft-fold" hidden><span aria-hidden="true"><i></i><i></i><i></i></span>Dot folds your party card so only one of its three batches shows.</p>
       <p>One batch is 100 mL of cloud-water and 150 mL of star-water, in separate jars.</p>
+      <details><summary>What about all six ducks?</summary>
+        Three pairs need three batches. Cloud-water takes 100 + 100 + 100 = 300 mL.
+        Star-water takes 150 + 150 + 150 = 450 mL. The late pair needs just one batch.
+      </details>
       <div class="loft-row" id="loft-jars">${['cloud', 'star'].map(kind => `
         <div class="loft-jar">
           <strong>${kind === 'cloud' ? 'Cloud-water' : 'Star-water'}</strong>
@@ -265,15 +269,26 @@ export function attachLoft(scene, round, farms, refresh, audio) {
     get('birthday').textContent = given.includes('birthday') ? '“I remember your birthday plan. Can you help with drinks?”' : '';
     let cups = 0, late = false;
     function pour(n) {
+      const focus = document.activeElement;
       cups += n;
-      if (cups === 4) late = true;
+      const arriving = !late && cups === 4;
+      if (arriving) {
+        late = true;
+        get('thirst').textContent = 'Six ducks are thirsty. Set out a cup for each.';
+      }
+      const message = !late ? 'Four seats.' :
+        arriving ? 'A late pair waddles in. Now there are six seats.' :
+        cups < 6 ? 'Six seats.' :
+        cups === 6 ? 'All six ducks have a drink!' :
+        cups === 7 ? 'All six have a drink. One spare cup!' : 'All six have a drink. Two spare cups!';
       get('tray').firstElementChild.textContent = '☕ '.repeat(cups);
-      get('tray').lastElementChild.textContent = (cups === 1 ? '1 cup. ' : cups + ' cups. ') + (!late ? 'Four seats.' :
-        cups === 6 ? 'All six ducks have a drink!' : 'A late pair waddles in. Now there are six seats.');
+      get('tray').lastElementChild.textContent = (cups === 1 ? '1 cup. ' : cups + ' cups. ') + message;
       // Cups pause while Ember's card is out. The card stays for the rest of the visit.
       get('empty').disabled = !cups || Boolean(mix);
       get('pour').disabled = cups >= 8 || Boolean(mix);
       get('card').hidden = !late || Boolean(mix);
+      if (!mix && focus === get('empty') && !cups) get('pour').focus();
+      if (!mix && focus === get('pour') && cups === 8) get('empty').focus();
     }
     get('pour').onclick = () => pour(1);
     get('empty').onclick = () => pour(-1);
@@ -300,6 +315,7 @@ export function attachLoft(scene, round, farms, refresh, audio) {
       get('clear').disabled ||= !mix.cloud && !mix.star;
     }
     function change(next) {
+      reply.classList.remove('filled');
       reply.textContent = '';
       if (!next) {
         reply.textContent = 'A whole batch won’t fit. Both portions must fit, so nothing went in.';
@@ -321,6 +337,7 @@ export function attachLoft(scene, round, farms, refresh, audio) {
         '“Ember left this card at the counter,” says Dot. “One batch is one pair.”';
       get('fold').hidden = !kept;
       get('serve').textContent = 'Set out the tray for ' + lateGuests;
+      reply.classList.remove('filled');
       reply.textContent = '';
       get('example').hidden = true;
       get('late').hidden = false;
@@ -334,6 +351,7 @@ export function attachLoft(scene, round, farms, refresh, audio) {
     get('clear').onclick = () => { change({cloud: 0, star: 0}); get('batch').focus(); };
     get('serve').onclick = () => {
       const check = checkTray(mix, lateGuests);
+      reply.classList.toggle('filled', check.matches);
       reply.textContent = lateReply(check);
       if (check.matches) audio.playSound(523, 784, .24, 'pluck');
     };
@@ -373,7 +391,7 @@ export function attachLoft(scene, round, farms, refresh, audio) {
     function visit(index) {
       each('section', (panel,i) => panel.hidden = i !== index);
       each('[data-door]', (b,i) => b.setAttribute('aria-pressed', i === index));
-      leave(false);
+      if (counters[index] !== 'Drinks') leave(false);
       if (index === 0) direct();
       else { stop?.(); hush(); step = -1; }
     }
