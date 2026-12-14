@@ -131,13 +131,23 @@ def arrange(page, want):
     assert [cues.nth(j).get_attribute('data-cue') for j in range(3)] == list(want)
 
 
-def stage_still(page):
-    """The painted stage above the apron, where the two jokes end differently."""
-    return page.locator('#loft canvas').evaluate("""c => {
-      const d = c.getContext('2d').getImageData(0, 0, c.width, 760).data;
-      let h = 0; for (let i = 0; i < d.length; i += 4) h = (h * 31 + d[i] + d[i+1] * 3 + d[i+2] * 7) >>> 0;
-      return h;
+def check_cap(page, early):
+    """Look for the blue cap at Dot's head and the beak, independent of canvas antialiasing."""
+    counts = page.locator('#loft canvas').evaluate("""c => {
+      const ctx = c.getContext('2d');
+      function blue(x, y) {
+        const pixels = ctx.getImageData(2*x - 49, 2*y - 50, 98, 60).data;
+        let count = 0;
+        for (let i = 0; i < pixels.length; i += 4) {
+          if (pixels[i+2] > pixels[i] + 40 && pixels[i+2] > pixels[i+1] + 10) count++;
+        }
+        return count;
+      }
+      return [blue(304, 157), blue(471, 193)];
     }""")
+    # A cap fills over 2,400 pixels in either window. The bare beak has a few blue feathers.
+    on_cap, bare = counts if early else counts[::-1]
+    assert on_cap > 1500 and bare < 250, (early, counts)
 
 
 def magpie(page, kept):
@@ -150,7 +160,6 @@ def magpie(page, kept):
     expect(bird).to_have_attribute('aria-pressed', 'true')
     expect(caption).to_have_text('The magpie flutters in. Swap two cards to move its bow.')
     texts = {'light': 'The lamp glows.'}
-    endings = {True: set(), False: set()}
     for order in permutations(('light', 'hat', 'bow')):
         early = order.index('bow') < order.index('hat')
         arrange(page, order)
@@ -162,17 +171,13 @@ def magpie(page, kept):
         expect(caption).to_have_text(' '.join(parts[cue] for cue in order) +
                                      ' The ducks laugh. Try the bow the other way?')
         page.wait_for_timeout(5800)
-        endings[early].add(stage_still(page))
-    # Every early order ends on one picture and every late order on another.
-    assert len(endings[True]) == 1 and len(endings[False]) == 1, endings
-    assert endings[True] != endings[False]
-    # Reduced motion goes straight to the same two stills.
+        check_cap(page, early)
+    # Reduced motion goes straight to the same cap locations.
     page.emulate_media(reduced_motion='reduce')
-    for order, early in ((('bow', 'light', 'hat'), True), (('hat', 'light', 'bow'), False)):
+    for order in permutations(('light', 'hat', 'bow')):
         arrange(page, order)
         page.locator('#loft-play').tap()
-        page.wait_for_timeout(300)
-        assert stage_still(page) in endings[early], order
+        check_cap(page, order.index('bow') < order.index('hat'))
     page.emulate_media(reduced_motion='no-preference')
     page.locator('#loft-close').tap()
     assert first['records'](page) == before
