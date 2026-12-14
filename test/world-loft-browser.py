@@ -144,6 +144,104 @@ def scoop(page, kind, times, delta='1'):
         page.locator(f'#loft [data-scoop={kind}][data-delta="{delta}"]').tap()
 
 
+def bun_dish(page):
+    return page.locator('#loft-bun-total').inner_text()
+
+
+def bakers_change(page, kept):
+    """Spec 674: Pip checks the baker's change on his own dish, writing nothing."""
+    opener, strip = page.locator('#loft-bun'), page.locator('#loft-buns')
+    reply, ticket = page.locator('#loft-bun-reply'), page.locator('#loft-dish')
+    ticket_before = ticket.inner_text()
+    expect(opener).to_be_visible()
+    opener.press('Enter')
+    expect(strip).to_be_visible()
+    expect(page.locator('#loft-buns-title')).to_be_focused()
+    fits(page, '#loft')
+    for marker in ('#loft-apple', '#loft-bun-pin'):
+        expect(page.locator(marker)).to_be_visible() if kept else expect(page.locator(marker)).to_be_hidden()
+    expect(page.locator('#loft-buns-words')).to_contain_text('back from the market' if kept else 'in a hurry')
+    # Each opening starts one penny short; Another bun cycles exact, over, short.
+    expect(page.locator('#loft-bun-total')).to_have_text('3 coins, 3¢ in the dish.')
+    check = page.locator('#loft-bun-check')
+    check.tap()
+    expect(reply).to_have_text('6¢ and 3¢ make only 9¢. Pip needs 1¢ more.')
+    page.locator('#loft-bun-next').tap()
+    expect(reply).to_have_text('')
+    expect(page.locator('#loft-bun-total')).to_have_text('4 coins, 4¢ in the dish.')
+    check.press('Enter')
+    expect(reply).to_contain_text('Pip thanks the baker')
+    page.locator('#loft-bun-next').tap()
+    expect(page.locator('#loft-bun-total')).to_have_text('1 coin, 5¢ in the dish.')
+    check.tap()
+    expect(reply).to_contain_text('The baker has given 1¢ too much.')
+    page.locator('#loft-bun-next').tap()
+    expect(page.locator('#loft-bun-total')).to_have_text('3 coins, 3¢ in the dish.')
+    # Tap removes the chosen coin; Take one back removes the last.
+    page.locator('#loft-bun-undo').tap()
+    page.locator('#loft-bun-undo').tap()
+    page.locator('[data-bun-coin="5"]').tap()
+    expect(page.locator('#loft-bun-total')).to_have_text('2 coins, 6¢ in the dish.')
+    check.tap()
+    expect(reply).to_have_text('6¢ and 6¢ make 12¢. That’s 2¢ more than Pip paid. The baker has given 2¢ too much.')
+    page.locator('#loft-bun-coins button', has_text='penny 1').press('Enter')
+    expect(reply).to_have_text('')
+    expect(page.locator('#loft-bun-total')).to_have_text('1 coin, 5¢ in the dish.')
+    page.locator('#loft-bun-undo').tap()
+    page.locator('[data-bun-coin="1"]').tap()
+    page.locator('[data-bun-coin="5"]').tap()
+    box = page.locator('#loft-bun-dish').bounding_box()
+    hits = page.locator('#loft-bun-dish').evaluate("""async (canvas) => {
+      const {coinAt} = await import('./orchard-coins.mjs');
+      for (let y = 0; y < 146; y += 4) for (let x = 0; x < 480; x += 4)
+        if (coinAt([1, 5], x, y) === 0) return [x, y];
+      return null;
+    }""")
+    page.locator('#loft-bun-dish').click(position={'x': hits[0] / 480 * box['width'], 'y': hits[1] / 146 * box['height']})
+    expect(page.locator('#loft-bun-total')).to_have_text('1 coin, 5¢ in the dish.')
+    page.locator('#loft-bun-undo').tap()
+    for _ in range(8):
+        page.locator('[data-bun-coin="1"]').tap()
+    expect(page.locator('[data-bun-coin]:enabled')).to_have_count(0)
+    expect(page.locator('#loft-bun-undo')).to_be_enabled()
+    for _ in range(7):
+        page.locator('#loft-bun-undo').tap()
+    page.locator('[data-bun-coin="5"]').tap()
+    mine = bun_dish(page)
+    # Pip's example plays on its own dish and gives the player's mixed dish back.
+    page.locator('#loft-bun-show').press('Enter')
+    nxt = page.locator('#loft-bun-step-next')
+    expect(nxt).to_be_focused()
+    fits(page, '#loft')
+    for i, want in enumerate(['3 coins, 3¢', '3 coins, 3¢', '4 coins, 4¢']):
+        expect(page.locator('#loft-bun-total')).to_contain_text(want)
+        expect(page.locator('#loft-bun-leave')).to_be_visible()
+        expect(page.locator('[data-bun-coin]:enabled')).to_have_count(0)
+        expect(nxt).to_have_text('Done' if i == 2 else 'Next')
+        nxt.press('Enter')
+    expect(page.locator('#loft-bun-show')).to_be_focused()
+    assert bun_dish(page) == mine
+    page.locator('#loft-bun-show').tap()
+    page.locator('#loft-bun-back').tap()
+    assert bun_dish(page) == mine
+    expect(ticket).to_have_text(ticket_before)
+    page.locator('#loft-bun-leave').tap()
+    expect(strip).to_be_hidden()
+    expect(opener).to_be_focused()
+    # Reselecting Tickets keeps the strip; another door drops it, and reopening starts short.
+    opener.tap()
+    page.locator('[data-bun-coin="1"]').tap()
+    tap(page, 'Tickets')
+    expect(strip).to_be_visible()
+    tap(page, 'Stage')
+    tap(page, 'Tickets')
+    expect(strip).to_be_hidden()
+    opener.tap()
+    expect(page.locator('#loft-bun-total')).to_have_text('3 coins, 3¢ in the dish.')
+    expect(ticket).to_have_text(ticket_before)
+    page.locator('[data-bun-coin="5"]').tap()
+
+
 def late_pair(page, kept):
     """Spec 673: Ember's card for the two late ducks, after four cups, writing nothing."""
     card, strip = page.locator('#loft-card'), page.locator('#loft-late')
@@ -358,6 +456,9 @@ def morning(page, kept):
     page.locator('#page-show').tap()
     expect(page.locator('#loft-magpie')).to_be_visible()
     before = first['records'](page)
+    tap(page, 'Tickets')
+    page.locator('[data-coin="1"]').tap()
+    bakers_change(page, kept=True)
     tap(page, 'Drinks')
     expect(page.locator('#loft-card')).to_be_hidden()
     for _ in range(4):
@@ -442,6 +543,7 @@ def early_play(browser, origin):
             for _ in range(4):
                 page.locator('[data-coin="1"]').tap()
             expect(page.locator('#loft-dish')).to_contain_text('Just right')
+            bakers_change(page, kept=False)
         if door == 'Audience':
             expect(page.locator('#loft tbody td')).to_have_text([
                 '0 seen', '– No check', '– No check', '? Lost', '– No check', '– No check'])

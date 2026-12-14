@@ -131,8 +131,10 @@ Making Change has no teaching record at `d0e6832`. No upstream prose, code or da
 
 No game, save or curriculum change in this draft. No new room, separate Loft dialog, saved coins, attendance requirement, medals, gates or mastery labels. No paper notes. No orchard stall changes.
 
-Open for review:
+Decided by the owner on 2026-12-14, with Codex's build clarifications on PR 643:
 
-1. Should the strip open always, as proposed, or only after the ticket dish has been offered once? Always keeps it from depending on getting the ticket right.
-2. Is the orchard dish enough of a visible memory for test 5 in still mode, or should Pip also carry the pinned red apple from spec 633?
-3. Should the three supplied dishes rotate, as proposed, or should the first dish always be the short one with the other two behind “Another bun”?
+1. The bun is available from the start of every Tickets visit. The ticket task is not a prerequisite.
+2. With the market offer, a red apple pin sits on the dish handle, and the text says so. Both farms get the same playable dish.
+3. Each opening starts one penny short. “Another bun” cycles short, exact, over, then short again. No index is saved. Reselecting Tickets is not a new visit.
+
+Replies are worked out from the current dish after any edit. Tapping a coin removes that coin, “Take one back” removes the last, and a named button for each coin in the dish gives the same choice by keyboard. The strip has its own coin buttons, separate from the ticket table's handler.
