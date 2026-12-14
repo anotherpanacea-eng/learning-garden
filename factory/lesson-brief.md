@@ -2,6 +2,14 @@
 
 Start with a moment in the story. What does the player want to do, and which familiar object lets them try? Put the answers below in the existing slice spec. Keep any answer already in the [five tests](../docs/specs/666-learning-in-the-world.md) there and point to it. This is a writing aid for the [factory](../docs/specs/667-task-factory.md). No new file format or runtime is required.
 
+## Before assigning a lesson
+
+Use the [I4 map](out/investigate/I4-recurring-carriers-synthesis.md) to find an action and [I2](out/investigate/I2-kinds-of-play.md) to check where its instruction belongs. Look at the actual stop and source on the assigned revision. State what works today, what a change of material can do and which new behavior, if any, the lesson needs. A Library activity can remain there while a character in Willowbank gives the player a different reason to use it.
+
+For example, the [market](out/topic-triage/market.json) already lets a player give change. Change the price and the player still makes change. Hand Pip a dish from the baker and let him check it before he leaves. That needs a supplied dish and a way to correct it. The [existing rule](../dist/world/orchard-core.mjs) can still tell whether the return balances.
+
+For a real place, historical claim or living community, apply [I3](out/investigate/I3-far-places-synthesis.md). Include the source, what it can establish, what it leaves uncertain and the review still owed. Keep invented neighbours separate from attributed accounts. Offer a way in for someone who skipped the earlier lesson.
+
 ## A brief another writer can use
 
 | Part | What to give the next person |
@@ -17,9 +25,9 @@ Follow the [content, rules and presentation split](../docs/specs/620-world-core-
 
 ## Two tests of the idea
 
-**Lucie’s desk.** A Paris photograph and a Nile object can both use [the glass](../dist/world/glass.mjs). The source credit, image, target positions, lens limits and replies belong to the encounter. Paris asks which source answers a question. The Nile cards can support two interpretations. Keep [Paris’s single-answer check](../dist/world/archive-core.mjs) local. Show how the next object could change the evidence and replies without a new lens or menu.
+**[Lucie’s desk](../docs/specs/672-nile-cards.md) · proposed.** A Paris photograph and a Nile object can both use [the glass](../dist/world/glass.mjs). The source credit, image, target positions, lens limits and replies belong to the encounter. Paris asks which source answers a question. The Nile cards can support two interpretations. Keep [Paris’s single-answer check](../dist/world/archive-core.mjs) local. Show how the next object could change the evidence and replies without a new lens or menu.
 
-**Ember’s jars.** At the birthday, fill jars for a whole party. In the Loft, serve just the two late arrivals. The guest count and reason to pour change. [The recipe and capacity checks](../dist/world/birthday-core.mjs) and [jar drawing](../dist/world/birthday-jars.mjs) can serve both. Each visit owns its own tray. Test the same pour in both places, then close one and verify the other is undisturbed.
+**[Ember’s jars](../docs/specs/673-late-ducks.md) · proposed.** At the birthday, fill jars for a whole party. In the Loft, check the recipe for just the two late arrivals without changing the cup count. The guest count and reason to pour change. [The recipe and capacity checks](../dist/world/birthday-core.mjs) and [jar drawing](../dist/world/birthday-jars.mjs) can serve both. Each visit owns its own tray. Test the same pour in both places, then close one and verify the other is undisturbed.
 
 ## From a proposal to evidence
 

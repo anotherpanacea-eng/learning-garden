@@ -2,7 +2,7 @@
 
 Draft for review. Planning spec only, proposed 2026-12-13 by Claude, companion to [666](666-learning-in-the-world.md). It proposes a small set of determinate task types, each with fixed inputs, a fixed output and acceptance checks, so that several models can contribute in parallel: the two frontier seats that do most of the work today, deep-investigation seats, an image model, and smaller models that can do bounded work well when the task is narrow enough. It changes no game code and adds no saved state. The factory's own tooling (§7) needs build slices with their own specs.
 
-Checked against `main` at `33a98b7`.
+Original proposal checked at `33a98b7`. The manual lesson workflow below incorporates the [first Fleet batch](../../factory/orders/willowbank-next/README.md) on `269285f2`. The automation in §7 remains a proposal.
 
 ## 1. Why
 
@@ -19,7 +19,7 @@ The factory is three things: a list of task types (§3), a work order format (§
 3. A worker returns its result, sources, checks and unresolved questions to Codex. If evidence is missing or scope collides, stop that assignment and return the conflict. Codex verifies the claim against the pinned input, reconciles differences and narrows or reroutes only the unresolved part. An author cannot clear their own work.
 4. Codex decides what to integrate under the existing admission and review rules, tests the combined tree and records the outcome in the PR. Keep rejected proposals out of the game. A passing schema alone never authorizes a change.
 
-Use the pilot in §8 to test this division of work.
+For lesson work, start with Neon for topic routing, alternatives and comparisons, Opus for scenes and teaching sequences, and Codex for adjudication, implementation and release. Match the task tier below and keep independent review. The two blind investigations remain separate inputs. Give the reviewer the pinned evidence and ask them to challenge the synthesis.
 
 A seat is a model in a setting. A task type names the lowest tier that may take it. A higher tier may always take a lower task.
 
@@ -42,7 +42,7 @@ Each type has a fixed input, a fixed output and its checks. "Script" checks run 
 | **ART-GEN** | Generate one manifest image | M | One entry of [`content/world/art-manifest.json`](../../content/world/art-manifest.json) and its prompt in [world-art-prompts](../world-art-prompts.md) | 1 to 4 originals in Dropbox `learning-garden-media/world-art/originals/`, named `<asset>-<n>.png` | Owner picks one | Owner |
 | **ART-CUT** | Cut and key a picked original | B | The picked original, the manifest | `world-art/keyed/<asset>.png` | Confirm the requested file exists and passes the size check. Inspect its anchors on the sheet. A partial check may succeed with missing files. | Art reviewer |
 | **ART-WIRE** | Load keyed art in the world | A | Keyed files, manifest | Code PR under `dist/world/art/` | Existing checks and browser suite; cross-vendor review | Review |
-| **TOPIC-TRIAGE** | Propose a world home for a batch of 20 pinned topics | C, B | Topic rows from `curriculum/six-act-topic-plan.csv`, the place list (§4) | One JSON row per topic: place, character, family, fit 0 to 2, one-line reason | Script: ids pinned, place and family in the closed lists, no ages | Tier A spot-check of one row in five |
+| **TOPIC-TRIAGE** | Propose a world home for a batch of up to 20 pinned topics | C, B | Topic rows from `curriculum/six-act-topic-plan.csv`, the place list (§4) | One JSON row per topic: place, character, family, fit 0 to 2, one-line reason | Script: ids pinned, place and family in the closed lists, no ages | Tier A spot-check of one row in five |
 | **PACK-RECON** | Reconcile one proposal pack with the world | B | One pack (spec and its child-facing text), spec 666 §2, the place list | One JSON record: families, topic ids, world home, five-test block, verdict (`fold` into a named slice, `keep` in the Library, `merge` with another pack, `retire` candidate), open questions | Script: schema, ids, place list, verdict vocabulary; every `fold` names a slice | Tier A review; owner for any `retire` |
 | **FIVE-TEST** | Audit an encounter against spec 666 §2 | B | One slice spec, and its build if merged | The five-test block, each test `met`, `mark only`, `later, slice N` or `missing`, with a quoted line of spec or file path as evidence | Script: every `met` has evidence; evidence paths exist | Tier A review |
 | **COPY-LINT** | Check child-facing strings | C | Strings from one content file | Per string: `ok` or a finding from the [glossary](../child-copy-glossary.md) and house rules | Script: `scripts/check-child-copy.mjs` first; the model only judges what it passes | Tier A fixes |
@@ -75,6 +75,16 @@ A work order is one unit of one task type. It is small enough for one seat in on
 }
 ```
 
+### Lesson assignments
+
+Codex uses the [lesson brief](../../factory/lesson-brief.md) for new lesson orders. Pin the applicable records with the game sources in the existing input list. Keep completed orders at their original revisions.
+
+- **TOPIC-TRIAGE and PACK-RECON.** Start with the [I4 reuse map](../../factory/out/investigate/I4-recurring-carriers-synthesis.md) and [I2 destinations](../../factory/out/investigate/I2-kinds-of-play.md). In the existing reason or world home, cite a playable action and its stop, distinguish a content change from a new rule and explain a poor fit. Require a named slice for a fold. Keep language destinations, visual extensions and off-screen invitations distinct. If the verdict list cannot express the destination, leave the decision open for Codex. No extra room follows from a topic count.
+- **SLICE-SPEC.** Show the original use beside the variation, the smallest missing behavior and what survives a return. Check every direct hard prerequisite against the pin and provide entry after a skipped visit. For history, real places and living communities include [I3’s source review](../../factory/out/investigate/I3-far-places-synthesis.md) and the relevant source audit. Keep proposed exceptions and release decisions explicit.
+- **SLICE-BUILD and FIVE-TEST.** Use the reviewed brief and evidence from the actual build. Exercise both visits, switching, offline return and the unaffected farm. Report a missing reaction as missing even if a mark survives. Keep the [reuse comparison](../../factory/orders/lesson-reuse/INVESTIGATE-lesson-reuse.json) deferred until both trials have tested builds and separate authorization.
+
+### Common rules
+
 **Rules for every order.** Send the evidence required, effort limit and stop condition alongside the order in the Codex brief. For the example above, return cited lines from the spec and text in one read-only analysis pass. Stop and flag missing inputs.
 
 - **Pinned inputs.** An order names commits and files. A seat reads nothing else it needs to judge. The output records the commit it read.
@@ -86,7 +96,7 @@ A work order is one unit of one task type. It is small enough for one seat in on
 - **Uncertainty is allowed.** Every output type has an `unsure` or `open_questions` field, and using it is never a failure.
 - **Second opinions.** For consequential ambiguous cases, get a second independent reading from another vendor. Use one pass for deterministic lookups. Disagreements go to tier A.
 
-**Where orders live after the pilot.** Proposed: `factory/orders/<batch>/<id>.json` for open orders and `factory/out/<type>/` for outputs, in this repository, so that scripts can check them. A batch of orders is admitted as one fleet backlog card, so the owner admits whole batches at once.
+**Where orders live.** Use `factory/orders/<batch>/<id>.json` for orders. Put investigation and triage results under `factory/out/<type>/` and lesson specs under `docs/specs/`. Follow the [Willowbank example](../../factory/orders/willowbank-next/README.md). One Fleet card records the whole batch, its admission, owner questions and delivery PRs. Link the card from the batch and its PRs. Only the owner admits a batch. Each writing branch needs separate custody.
 
 ## 5. Who checks what
 
@@ -94,6 +104,8 @@ A work order is one unit of one task type. It is small enough for one seat in on
 - **Then one tier up.** A tier A seat reviews tier B outputs, and samples tier C outputs. Review records the order id and output commit.
 - **Cross-vendor where the game changes.** Specs and builds keep the existing rule: a Claude-authored PR is reviewed by Codex, Codex's own work needs Claude clearance.
 - **The owner decides** retirements, investigations' recommendations, art picks and anything that changes an act.
+
+**Lesson review.** Verify the named action in the pinned source. Return an assignment for revision if it counts a proposed interaction as built, treats an inventory match as instruction, assumes a prerequisite was taught because it was planned, or attributes a real claim to an invented voice. Check source and permission evidence for any assets in scope. Preserve open questions for the owner on the relevant Fleet card.
 
 ## 6. First investigation briefs
 
@@ -106,7 +118,7 @@ Each brief is one INVESTIGATE order. A brief names the question, the inputs and 
 | **I3 · Far places, honestly** | How do the whale's far places (S4) and the archive's historical worlds (H2) stay accurate and respectful, beyond Europe included, in a cosy valley story? | Spec 666 §4, spec 120 §11, Jane's history rotation | Design rules, a source-review method that fits the multi-model panel, and three first encounters | Fable |
 | **I4 · Recurring toys as carriers** | Which five to eight toys and situations can carry the most topics across acts, so the world needs fewer new screens? | Spec 666 §2, `factory/packs.json`, the owner's audit ledgers (kept outside the repo), the TOPIC-TRIAGE outputs | A carrier map: toy, strands, families per act, and the gaps no carrier covers | Astra or Fable |
 
-I4 runs after a first TOPIC-TRIAGE pass, because it reads its results.
+Use the [I1 sequence](../../factory/out/investigate/I1-five-strands-synthesis.md), [I2 activity audit](../../factory/out/investigate/I2-kinds-of-play.md), [I3 source guidance](../../factory/out/investigate/I3-far-places-synthesis.md) and [I4 reuse map](../../factory/out/investigate/I4-recurring-carriers-synthesis.md) for new dispatches. The independent I4 drafts predated TOPIC-TRIAGE. The synthesis incorporates the [eight computing](../../factory/out/topic-triage/clockwork.json) and [ten money](../../factory/out/topic-triage/market.json) rows. Use the syntheses for decisions and the original investigations for alternatives.
 
 ## 7. Build slices for the factory itself
 
