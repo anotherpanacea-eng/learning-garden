@@ -1,0 +1,53 @@
+{
+  "id": "SLICE-SPEC-late-ducks",
+  "type": "SLICE-SPEC",
+  "tier": "A",
+  "inputs": {
+    "pins": {
+      "main": "0d4dd95342c194edfc8cd839ae55b701eb3e8625",
+      "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+    },
+    "seat": "Claude Opus",
+    "files": [
+      "factory/lesson-brief.md",
+      "docs/specs/667-task-factory.md",
+      "docs/specs/666-learning-in-the-world.md",
+      "docs/specs/49-six-act-curriculum.md",
+      "docs/specs/120-keeper-of-the-ways.md",
+      "factory/out/investigate/I1-five-strands-synthesis.md",
+      "dist/world/content/valley.json",
+      "curriculum/marble/topics.json",
+      "curriculum/marble/dependencies.json",
+      "docs/six-act-strands.md",
+      "docs/specs/636-embers-birthday.md",
+      "docs/specs/670-the-first-show.md",
+      "dist/world/birthday.mjs",
+      "dist/world/birthday-core.mjs",
+      "dist/world/loft.mjs",
+      "dist/world/loft-core.mjs",
+      "test/world-loft-browser.py",
+      "docs/specs/620-world-core-split.md",
+      "dist/world/birthday-jars.mjs",
+      "test/world-birthday-browser.py"
+    ],
+    "brief": "Act II interval. Four drinks are ready when two late ducks arrive. Can the player adapt Ember’s recipe to make just the extra pair? Specify a small optional extension inside Drinks with the existing jars, a supplied pair and a way to leave. Preserve play on farms with no birthday offer."
+  },
+  "output": "docs/specs/<reserved-number>-late-ducks.md",
+  "checks": [
+    "Show one extra batch of 100 mL cloud-water and 150 mL star-water in separate jars. Include an uneven pour, correction and optional demonstration that leaves the tray unchanged.",
+    "Compare two synthetic farms with and without a birthday offer. Neither must earn credit or need this activity to finish. Keep the existing celebration and transcript accessible.",
+    "Include all five tests from spec 666 and document each direct hard prerequisite as covered, supported, proposed exception or open.",
+    "Include synthetic checks for keyboard, touch, motion off, offline return and leaving midway. Stop at a draft spec.",
+    "Use the factory lesson brief to refine spec 670 test 4. Contrast a whole party with just the late pair. Identify which guest counts, lines and reactions can change without editing the recipe.",
+    "Trace adjust, addBatch, checkTray and paintJar for both visits. Keep the same portion and capacity rules. Give a renderer-free example for an uneven tray and a correction. Avoid starting the birthday chapter inside the Loft.",
+    "Plan a switch between the two visits with independent trays, then an offline return. Check existing birthday help, focus, and no cross-visit or cross-farm changes."
+  ],
+  "accept": "Independent Codex review of the exact draft. Owner resolves disputed scope before build.",
+  "forbid": [
+    "Work outside the assigned output",
+    "Game, save or curriculum changes",
+    "Personal data, charges or publication",
+    "Saving pours, mandatory attendance or a separate room"
+  ],
+  "batch": "willowbank-next"
+}

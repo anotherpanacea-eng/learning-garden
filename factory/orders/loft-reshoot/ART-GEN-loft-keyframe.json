@@ -1,0 +1,35 @@
+{
+  "id": "ART-GEN-loft-keyframe",
+  "type": "ART-GEN",
+  "tier": "M",
+  "inputs": {
+    "pins": {
+      "main": "ead2721754fc71c706a1b227a2d066a0857a230f"
+    },
+    "files": [
+      "dist/world/loft-stage.mjs",
+      "docs/world-art-pass.md",
+      "docs/world-art-prompts.md",
+      "content/world/art-manifest.json"
+    ],
+    "requires": [
+      "Codex must supply a reviewed spec revision, an approved repository prompt and matching manifest entry for the keyframe before dispatch. These inputs are not yet commissioned."
+    ],
+    "seat": "Nano Banana 3 in Gemini under Codex art direction",
+    "status": "Waiting for the reviewed pilot and art inputs",
+    "brief": "One still for the instant the ducks arrive. Match Pip, the blue hat, warm footlights, curtain and duck silhouettes to the approved Loft references. Start with one take. Stop for selection."
+  },
+  "output": "Dropbox learning-garden-media/world-art/originals/<approved-asset>-1.<original-extension>",
+  "checks": [
+    "Keep the original bytes and record the prompt revision, model and take.",
+    "Check silhouettes, hat path, screen direction and caption space at phone size."
+  ],
+  "accept": "Owner selects the image after Codex comparison",
+  "forbid": [
+    "Repository edits",
+    "Personal references",
+    "Unapproved spend",
+    "Batch generation"
+  ],
+  "batch": "loft-reshoot"
+}

@@ -20,7 +20,8 @@ const markup = `
       <div class="loft-row">
         <button id="loft-play">Play my show</button>
         <button id="loft-demo">Show me Mira’s</button>
-        <button id="loft-skip" hidden>Back to cues</button>
+        <button id="loft-next" hidden>Next</button>
+        <button id="loft-skip" hidden>Back to my cues</button>
       </div>
     </div>
     <div>
@@ -30,7 +31,7 @@ const markup = `
       <div class="loft-row" id="loft-lines">${lines.map((line,i) => `<button data-line="${i}">${line}</button>`).join('')}</div>
       <p id="loft-invite"></p>
       <div class="loft-row"><button id="loft-share">Offer this idea</button>
-      <button id="loft-magpie">Magpie encore</button></div>
+      <button id="loft-magpie" hidden>Bring in the magpie</button></div>
     </div>
   </section>
   <section hidden>
@@ -61,10 +62,11 @@ const markup = `
   </section>`;
 
 export function attachLoft(scene, round, farms, refresh, audio) {
-  let dialog, stop, opener;
+  let dialog, stop, opener, hush;
   function close() {
     if (!dialog) return;
     stop?.();
+    hush?.();
     dialog.close();
     dialog.remove();
     dialog = null;
@@ -86,19 +88,35 @@ export function attachLoft(scene, round, farms, refresh, audio) {
     const canvas = dialog.querySelector('canvas');
     const given = offers(round.story);
     const order = ['hat', 'light', 'bow'];
-    let selected = -1, line = 0, magpie = false;
+    // A return is decided once, as the Loft opens on a kept farm that already
+    // offered its show. Changing counters inside this visit never adds one.
+    const returning = !farms.temporary && round.story?.page === true && round.story?.show === true;
+    let selected = -1, line = 0, magpie = false, step = -1, timers = [];
     const caption = get('caption');
+    const mira = ['bow', 'light', 'hat'], fixed = ['light', 'hat', 'bow'];
+    const steps = [
+      'Mira’s rehearsal. A deep bow. The lamp glows. Splash! “A boat for a duck!” Pip says “Too soon!”',
+      'Mira checks her order. “The bow came before the joke. I’ll move it last.”',
+      'Mira tries again. The lamp glows. Splash! “A boat for a duck!” A deep bow. Pip laughs.',
+    ];
 
-    function draw(sequence = order, play = false, bird = magpie) {
+    hush = () => {
+      timers.forEach(clearTimeout);
+      timers = [];
+    };
+    function draw(sequence = order, play = false, bird = magpie, extra = {}) {
       stop?.();
+      hush();
       stop = showPicture(scene, canvas, paintShow, {
-        mode: play ? 'play' : 'still', order: [...sequence], magpie: bird,
-      }, play ? 5400 : 0);
-      get('skip').hidden = !play;
+        mode: play ? 'play' : 'still', order: [...sequence], magpie: bird, ...extra,
+      }, play ? 5400 : extra.mode === 'move' ? 1800 : 0);
+      get('skip').hidden = !play && step < 0;
+      get('next').hidden = step < 0;
       canvas.setAttribute('aria-label', 'Dot and ' + (bird ? 'a magpie' : 'Pip') + ' on stage. ' +
         sequence.map(cue => cues[cue]).join(', '));
     }
     function direct() {
+      step = -1;
       each('[data-slot]', (b,i) => {
         b.textContent = (i+1) + ' · ' + cues[order[i]];
         b.dataset.cue = order[i];
@@ -108,7 +126,8 @@ export function attachLoft(scene, round, farms, refresh, audio) {
       get('magpie').setAttribute('aria-pressed', magpie);
       draw();
       caption.textContent = selected >= 0 ? cues[order[selected]] + ' picked. Choose its partner.' :
-        (magpie ? 'The magpie flutters in. ' : 'Pip has one hat. The ducks are seated. ') + 'Dot says “' + lines[line] + '”';
+        magpie ? 'The magpie flutters in. Swap two cards to move its bow.' :
+        'Pip has one hat. The ducks are seated. Dot says “' + lines[line] + '”';
     }
     each('[data-slot]', (b,i) => b.onclick = () => {
       if (selected === -1) selected = i;
@@ -119,25 +138,62 @@ export function attachLoft(scene, round, farms, refresh, audio) {
       direct();
     });
     each('[data-line]', (b,i) => b.onclick = () => { line = i; direct(); });
-    function play(demo) {
-      const sequence = demo ? ['bow','light','hat'] : order;
-      const actions = {light: 'The lamp glows.', hat: 'Splash! “' + lines[demo ? 1 : line] + '”', bow: 'A deep bow.'};
-      draw(sequence, true, !demo && magpie);
+    function later(ms, fn) { timers.push(setTimeout(fn, ms)); }
+    function play() {
+      step = -1;
+      const said = '“' + lines[line] + '”';
+      const early = order.indexOf('bow') < order.indexOf('hat');
+      const actions = !magpie ? {light: 'The lamp glows.', hat: 'Splash! ' + said, bow: 'A deep bow.'} :
+        early ? {light: 'The lamp glows.', bow: 'The magpie bows early.',
+          hat: 'Whoosh! The hat sails right over its head. ' + said} :
+          {light: 'The lamp glows.', hat: 'Snap! The magpie catches the hat. ' + said,
+            bow: 'It bows with the hat in its beak.'};
+      draw(order, true, magpie);
       audio.playSound(392, 659, .21, 'pluck');
-      caption.textContent = (demo ? 'Mira’s rehearsal. ' : '') + sequence.map(cue => actions[cue]).join(' ') +
-        (demo ? ' Pip says “Too soon!” Mira checks the bow. “I’ll move it last next time.”' :
-          ' Keep the joke or try a new order?');
+      caption.textContent = order.map(cue => actions[cue]).join(' ') +
+        (magpie ? ' The ducks laugh. Try the bow the other way?' : ' Keep the joke or try a new order?');
+      if (magpie) {
+        // The sound follows the cap: a long rising whoosh over the bowed bird,
+        // or one short snap where the beak closes. Both end in applause.
+        const at = order.indexOf('hat') * 1800;
+        if (early) later(at + 300, () => audio.playSound(220, 880, .7, 'hum'));
+        else later(at + 800, () => audio.playSound(1175, 1568, .07, 'pluck'));
+        for (let i = 0; i < 4; i++) later(5400 + i * 160, () => audio.playSound(523 + 60 * i, 587 + 60 * i, .12, 'peep'));
+      }
       canvas.scrollIntoView({block: 'nearest'});
     }
-    get('demo').onclick = () => play(true);
-    get('play').onclick = () => play(false);
-    get('skip').onclick = () => { direct(); get('play').focus(); };
+    // Mira's three steps each wait for Next, so every caption stays readable.
+    function show(next) {
+      step = next;
+      if (step > 2) {
+        direct();
+        caption.textContent = 'Your cues are just as you left them.';
+        get('demo').focus();
+        return;
+      }
+      if (step === 1) draw(fixed, false, false, {mode: 'move', from: mira});
+      else draw(step ? fixed : mira, true, false);
+      if (step !== 1) audio.playSound(392, 659, .21, 'pluck');
+      get('next').textContent = step === 2 ? 'Done' : 'Next';
+      caption.textContent = steps[step];
+      canvas.scrollIntoView({block: 'nearest'});
+    }
+    get('demo').onclick = () => { show(0); get('next').focus(); };
+    get('next').onclick = () => show(step + 1);
+    get('play').onclick = play;
+    get('skip').onclick = () => {
+      const demo = step >= 0;
+      direct();
+      get(demo ? 'demo' : 'play').focus();
+    };
     get('magpie').onclick = () => { magpie = !magpie; direct(); };
     function invite() {
       const shared = round.story?.show === true;
-      get('magpie').hidden = !shared;
+      get('magpie').hidden = !returning;
       get('share').hidden = !round.story?.page || shared;
-      get('invite').textContent = shared ? '“Your show’s on the bill! A magpie wants Pip’s part.”' :
+      get('invite').textContent = returning ?
+        '“Your show’s on the bill,” says Dot. “Bramble’s magpie wants Pip’s part. Where should it bow?”' :
+        shared ? '“Your show’s on the bill! Come back and see who wants Pip’s part.”' :
         round.story?.page ? 'Even a first try can go to the gathering.' : 'Read the old map in Story to offer a show.';
     }
     get('share').onclick = () => {
@@ -146,7 +202,7 @@ export function attachLoft(scene, round, farms, refresh, audio) {
       farms.changed();
       refresh();
       invite();
-      get('magpie').focus();
+      get('play').focus();
       audio.playSound(523, 784, .24, 'pluck');
     };
 
@@ -197,7 +253,7 @@ export function attachLoft(scene, round, farms, refresh, audio) {
       each('section', (panel,i) => panel.hidden = i !== index);
       each('[data-door]', (b,i) => b.setAttribute('aria-pressed', i === index));
       if (index === 0) direct();
-      else stop?.();
+      else { stop?.(); hush(); step = -1; }
     }
     each('[data-door]', (b,i) => b.onclick = () => visit(i));
     dialog.oncancel = e => { e.preventDefault(); close(); };

@@ -1,0 +1,192 @@
+{
+  "order": "TOPIC-TRIAGE-market",
+  "fleet": "LG-92",
+  "pins": {
+    "main": "0d4dd95342c194edfc8cd839ae55b701eb3e8625",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "review": "Neon Medium pass with Codex revisions. Candidate homes only. Hard edges need support before a coverage claim. Soft edges are suggestions. Neither restricts access.",
+  "fit": "2 close reuse, 1 partial fit, 0 no suitable action identified. Family is an authoring suggestion.",
+  "open_questions": [
+    "Should the first change-making variation let Pip check the baker’s dish as a buyer?"
+  ],
+  "rows": [
+    {
+      "topic_id": "mt_SbEaQnMQoD",
+      "name": "Buyers & Sellers",
+      "place": "cafe",
+      "character": "Pip",
+      "family": "L1-I",
+      "fit": 1,
+      "hard": [
+        "mt_RgQxPddV8v"
+      ],
+      "soft": [
+        "mt_SsS7GptD_o"
+      ],
+      "action": "Pay 4¢ for Pip’s spoon, then give him 3¢ back from a dime for the apples. Ask who hands over the goods and which way the coins move each time.",
+      "reuse": "Change the request and reply in the stall. Keep offer. Distinguish the customer’s payment from the seller returning change.",
+      "source": "dist/world/orchard.mjs, dist/world/orchard-core.mjs, dist/world/loft.mjs",
+      "question": null
+    },
+    {
+      "topic_id": "mt_RgQxPddV8v",
+      "name": "Goods & Services",
+      "place": "cafe",
+      "character": "Dot",
+      "family": "L1-I",
+      "fit": 1,
+      "hard": [],
+      "soft": [],
+      "action": "Compare carrying away the wooden spoon with paying to see Dot’s show. Ask what the baker gets to do after handing over her dime.",
+      "reuse": "Prompt only for this contrast. The existing dish settles a price without asking about a service.",
+      "source": "dist/world/orchard.mjs, dist/world/loft.mjs",
+      "question": null
+    },
+    {
+      "topic_id": "mt_CrGnpVjnk8",
+      "name": "Making Something to Sell",
+      "place": null,
+      "character": "Pip",
+      "family": "L1-I",
+      "fit": 0,
+      "hard": [
+        "mt_RgQxPddV8v",
+        "mt_SbEaQnMQoD"
+      ],
+      "soft": [
+        "mt__ab4knIaSL"
+      ],
+      "action": "Pip buys a finished spoon. Neither counter lets him choose a design, make it and find out whether a customer wants it.",
+      "reuse": "Unsuitable. Repricing a spoon cannot give the player a making decision.",
+      "source": "dist/world/orchard.mjs, dist/world/loft.mjs",
+      "question": "Could Bramble take a pretend commission for a ribbon the player has already designed?"
+    },
+    {
+      "topic_id": "mt_vpMDMbx4pc",
+      "name": "Who Is a Customer?",
+      "place": "cafe",
+      "character": "Dot",
+      "family": "L1-I",
+      "fit": 1,
+      "hard": [
+        "mt_SbEaQnMQoD"
+      ],
+      "soft": [
+        "mt_CrGnpVjnk8"
+      ],
+      "action": "Pip buys a spoon and the baker buys a seat. Ask whose need each purchase serves before moving any coins.",
+      "reuse": "Vary the opening lines and reply. Keep the direction of payment fixed per case. A correct dish says little about customer motives.",
+      "source": "dist/world/orchard.mjs, dist/world/loft.mjs",
+      "question": null
+    },
+    {
+      "topic_id": "mt_cq711F7ruL",
+      "name": "Being a Good Seller",
+      "place": "cafe",
+      "character": "Dot",
+      "family": "L1-I",
+      "fit": 1,
+      "hard": [
+        "mt_vpMDMbx4pc"
+      ],
+      "soft": [
+        "mt_CrGnpVjnk8"
+      ],
+      "action": "The dish already reports a mismatch. Let Dot notice the baker is about to leave a penny behind. Invite a correction and explain why the baker might trust the stall again.",
+      "reuse": "Change the reply to connect the existing correction to fair dealing. A lasting reputation would need a different task.",
+      "source": "dist/world/orchard.mjs, dist/world/loft.mjs, dist/world/orchard-core.mjs",
+      "question": null
+    },
+    {
+      "topic_id": "mt_9gpUHWVKMR",
+      "name": "Costs & Revenue",
+      "place": null,
+      "character": "Dot",
+      "family": "L1-II",
+      "fit": 0,
+      "hard": [
+        "mt_phpn6KhCAv",
+        "mt_SbEaQnMQoD"
+      ],
+      "soft": [
+        "mt_aWOK1npO5s"
+      ],
+      "action": "The ticket calculation gives change. Try asking what remains after the show has paid for lamp oil. Neither stall tracks that cost.",
+      "reuse": "Unsuitable for the current dish. A separate comparison of sales and expenses needs a new rule. Change given back is neither a cost nor revenue.",
+      "source": "dist/world/orchard-core.mjs, dist/world/loft.mjs",
+      "question": "Where could Dot compare ticket receipts to the price of lamp oil?"
+    },
+    {
+      "topic_id": "mt_RNRymbz5SO",
+      "name": "Buying Things",
+      "place": "cafe",
+      "character": "Pip",
+      "family": "L1-I",
+      "fit": 2,
+      "hard": [
+        "mt_FIkqA0qhnj",
+        "mt_SsS7GptD_o"
+      ],
+      "soft": [],
+      "action": "Pay the spoon seller four pennies. Switch to the apple stall and return three pennies to Pip from a dime. Let Pip explain why his hand changes sides.",
+      "reuse": "New prompts can reuse both directions in offer. Keep the illustrated goods and amounts consistent with the host’s fixed descriptions.",
+      "source": "dist/world/orchard.mjs, dist/world/orchard-core.mjs, dist/world/loft.mjs",
+      "question": null
+    },
+    {
+      "topic_id": "mt_FIkqA0qhnj",
+      "name": "Coins & Notes",
+      "place": "cafe",
+      "character": "Pip",
+      "family": "L1-I",
+      "fit": 2,
+      "hard": [
+        "mt_SsS7GptD_o"
+      ],
+      "soft": [
+        "mt_cPZwlUk8Nd"
+      ],
+      "action": "Make Bramble’s 5¢ return with a nickel, then five pennies. Contrast the orchard’s dime with the Loft’s penny and nickel buttons.",
+      "reuse": "A new coin prompt fits. Paper notes would need new denominations, labels and art. Leave them open.",
+      "source": "dist/world/orchard.mjs, dist/world/orchard-core.mjs, dist/world/loft.mjs",
+      "question": null
+    },
+    {
+      "topic_id": "mt__ab4knIaSL",
+      "name": "Needs & Wants",
+      "place": null,
+      "character": "Pip",
+      "family": "L1-I",
+      "fit": 0,
+      "hard": [
+        "mt_SsS7GptD_o"
+      ],
+      "soft": [],
+      "action": "At separate stalls Pip can pay without ever choosing between them. Imagine a spoon for his soup and a ribbon when only one fits his pretend purse.",
+      "reuse": "Unsuitable. The existing dish has no spending limit carried between choices. A comparison needs a new constraint.",
+      "source": "dist/world/orchard.mjs, dist/world/loft.mjs",
+      "question": "Where could Pip decide between a needed supply and a treat without asking about household money?"
+    },
+    {
+      "topic_id": "mt_aWOK1npO5s",
+      "name": "Making Change",
+      "place": "cafe",
+      "character": "Pip",
+      "family": "L1-II",
+      "fit": 2,
+      "hard": [
+        "mt_FIkqA0qhnj",
+        "mt_RNRymbz5SO"
+      ],
+      "soft": [
+        "mt_6J1wmCWf41",
+        "mt_AF2BeFQwfX"
+      ],
+      "action": "Today the baker pays 10¢ for a 6¢ seat and the player returns 4¢. Reverse roles at the interval. Pip pays the baker 10¢ for a 6¢ bun. Check her dish before leaving. Four pennies make 10¢ with the bun. Three leave Pip 1¢ short. A nickel costs the baker 1¢ too much.",
+      "reuse": "Add a supplied dish and a keep-or-correct action. Use orchard offer({price:6,paid:10}, coins) and its coin drawing. The Loft currently sums coins locally. Reuse its undo control for corrections. A price edit alone still makes the player the seller.",
+      "source": "dist/world/orchard-core.mjs (offer), dist/world/orchard-coins.mjs (drawDish), dist/world/loft.mjs (pay)",
+      "question": null
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "id": "SLICE-SPEC-nile-cards",
+  "type": "SLICE-SPEC",
+  "tier": "A",
+  "inputs": {
+    "pins": {
+      "main": "0d4dd95342c194edfc8cd839ae55b701eb3e8625",
+      "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+    },
+    "seat": "Claude Opus",
+    "files": [
+      "factory/lesson-brief.md",
+      "docs/specs/667-task-factory.md",
+      "docs/specs/666-learning-in-the-world.md",
+      "docs/specs/49-six-act-curriculum.md",
+      "docs/specs/120-keeper-of-the-ways.md",
+      "factory/out/investigate/I1-five-strands-synthesis.md",
+      "dist/world/content/valley.json",
+      "curriculum/marble/topics.json",
+      "curriculum/marble/dependencies.json",
+      "docs/six-act-strands.md",
+      "docs/specs/628-lucies-bookstall.md",
+      "docs/specs/655-two-at-their-windows.md",
+      "docs/specs/134-nile-year.md",
+      "docs/specs/156-houses-of-forever.md",
+      "dist/world/archive-core.mjs",
+      "dist/world/glass.mjs",
+      "dist/world/first-page-core.mjs",
+      "dist/world/farm-data.mjs",
+      "dist/world/loft-core.mjs",
+      "docs/specs/620-world-core-split.md",
+      "dist/world/bookstall.mjs",
+      "dist/world/windows.mjs",
+      "test/world-bookstall-browser.py",
+      "test/world-windows-browser.py"
+    ],
+    "sources": [
+      "https://www.metmuseum.org/art/collection/search/544126",
+      "https://www.metmuseum.org/art/collection/search/548344"
+    ],
+    "brief": "H2-E1 at paris. Compare Meketre’s model marsh boat with Nauny’s weighing scene. Let Pip mistake a picture for a report. Offer Lucie’s label revision as a demonstration. On return, ask what people did and what they hoped for. Both strips can apply for distinct reasons even if nobody stamped Both. Reuse the lens and keep the single-answer checker out of this task."
+  },
+  "output": "docs/specs/<reserved-number>-nile-cards.md",
+  "checks": [
+    "Verify object numbers, dates, attribution and lens positions against the museum sources. Keep the lens on the balance, away from wrapped figures. Show Maat wearing a feather in the pan.",
+    "Distinguish elite leisure from everyday life. Keep geography, vocabulary and daily life partial. Name what the later Egypt encounter still needs. Do not claim Tomb Paintings and Artefacts.",
+    "Evaluate one optional story.nile flag on seeing the revised label. No stamp history, visit counter, reused Paris bookmark or new Act II offer. Test a skipped demonstration, an old farm, copy and an untouched second farm.",
+    "Include all five tests from spec 666 and document each direct hard prerequisite as covered, supported, proposed exception or open.",
+    "Include synthetic checks for keyboard, touch, motion off, offline return and leaving midway. Stop at a draft spec.",
+    "Use the factory lesson brief. Show two object records with image, source, target, lens bounds and replies. Identify the content-only changes for a third object.",
+    "Trace both through attachGlass. Keep Paris free movement and its one-answer stamps intact. Specify how limits apply to the whole lens for touch and keyboard without forking the glass or adding Nile branches to the valley.",
+    "Plan a switch from Paris to the Nile and back, including an offline reopen. Check the old bookmark, focus, event cleanup and absence of leftover limits. Name any required host or farm edits."
+  ],
+  "accept": "Independent Codex review of the exact draft. Owner resolves disputed scope before build.",
+  "forbid": [
+    "Work outside the assigned output",
+    "Game, save or curriculum changes",
+    "Personal data, charges or publication"
+  ],
+  "batch": "willowbank-next"
+}

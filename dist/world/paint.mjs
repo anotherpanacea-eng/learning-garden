@@ -158,57 +158,43 @@ function birchBroom(scene) {
 
 export function paintedHero(scene, x, y) {
   const shade = shadow(scene, 1, -1, 35, 11, 0);
-  const legs = scene.add.graphics().setVisible(false);
   const person = sprite(scene, 'hero', 0, 0, 40);
+  // The four 96 × 144 rows have their feet at (48, 140). Keep the standing
+  // portrait available for rest, flight, reduced motion and a missing sheet.
+  const walk = scene.textures.exists('hero-walk')
+    ? scene.add.image(0, 0, 'hero-walk', 0).setOrigin(.5, 140 / 144).setScale(.5).setVisible(false)
+    : null;
   const broom = birchBroom(scene);
   const brim = scene.add.container(-2, -51);
-  const group = scene.add.container(x, y, [shade, broom, legs, person, brim]);
+  const group = scene.add.container(x, y, [shade, broom, person, brim]);
+  if (walk) group.addAt(walk, 3);
   group.brim = brim;
-  let distance = 0, beforeX = x, beforeY = y;
+  group.walk = walk;
+  let started = 0, beforeX = x, beforeY = y;
 
-  // During a stride draw articulated knees and boots behind the blue coat.
-  // The leading boot plants while the other comes through. A jump to a
-  // destination has no intervening footsteps.
-  function stride(phase, side, across, forward) {
-    const hip = 1 + 3.5 * side, base = -15 - side;
-    const swing = Math.max(0, Math.sin(phase));
-    const foot = hip + across * 8 * Math.cos(phase);
-    const ground = -1 - side - 4 * swing + forward * 5 * Math.cos(phase);
-    const knee = (hip + foot) / 2 + 3 * swing, bend = (base + ground) / 2 - swing;
-    for (const [width, colour] of [[5, 0x492e28], [3.6, side === 1 ? 0x443437 : 0x5a4943]]) {
-      legs.lineStyle(width, colour).lineBetween(hip, base, knee, bend).lineBetween(knee, bend, foot, ground - 3);
-    }
-    legs.fillStyle(0x452926).fillRoundedRect(foot - 2.6, ground - 6.5, 5.3, 6, 1)
-      .fillRoundedRect(foot - 2.6, ground - 3.7, 8.1, 4, 1.7);
-    legs.fillStyle(side === 1 ? 0x815039 : 0xa7633f).fillRoundedRect(foot - 1.9, ground - 5.8, 4, 4.7, 1)
-      .fillRoundedRect(foot - 1.8, ground - 3, 6.6, 2.2, 1);
-    legs.lineStyle(1, 0xeaab68).lineBetween(foot - 1.5, ground - 4.8, foot + 1.2, ground - 4.8);
-  }
   group.step = (time, flying, still) => {
     const dx = group.x - beforeX, dy = group.y - beforeY;
     const travel = Math.hypot(dx, dy);
     beforeX = group.x;
     beforeY = group.y;
-    const walking = !still && !flying && travel > .01 && travel < 25;
-    if (walking !== legs.visible) {
-      legs.setVisible(walking);
-      if (walking) person.setCrop(0, 0, person.width, 135);
-      else person.setCrop();
-    }
+    // Even a capped 90 ms step is only 22 px. Don't stride across map jumps.
+    const walking = !!walk && !still && !flying && travel > .01 && travel < 25;
+    let lift = 0;
     if (walking) {
-      distance += travel;
-      const phase = distance * Math.PI / 25;
-      legs.clear();
-      for (const side of [1, -1]) {
-        stride(phase + (side < 0 ? Math.PI : 0), side, Math.abs(dx) / travel, dy / travel);
-      }
-      person.y = -1.7 * Math.sin(phase) ** 2;
-    } else {
-      person.y = flying ? -12 - (still ? 0 : Math.sin(time / 330) * 2) : 0;
+      if (!walk.visible) started = time;
+      const horizontal = Math.abs(dx) >= Math.abs(dy);
+      const row = horizontal ? (dx < 0 ? 1 : 2) : (dy < 0 ? 3 : 0);
+      const pose = Math.floor((time - started) / 125) % 4;
+      // The container turns the carried props. The sheet already faces left.
+      walk.setFlipX(group.scaleX < 0).setFrame(row * 4 + pose);
+      lift = pose % 2 ? 3 : 0;
     }
+    walk?.setVisible(walking);
+    person.setVisible(!walking);
+    person.y = flying ? -12 - (still ? 0 : Math.sin(time / 330) * 2) : 0;
     broom.setVisible(flying);
     broom.y = person.y;
-    brim.y = person.y - 51;
+    brim.y = person.y - 51 - lift;
     shade.setAlpha(flying ? .5 : 1);
   };
   return group;

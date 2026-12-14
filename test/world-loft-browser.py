@@ -1,4 +1,6 @@
 """Reach the second page in play, keep it overnight and carry it to another farm offline."""
+import hashlib
+from itertools import permutations
 import json
 import os
 from pathlib import Path
@@ -36,31 +38,150 @@ def offers(page):
     tap(page, 'Audience')
     expect(page.locator('#loft [data-plan-id="2"]')).to_have_attribute('aria-pressed', 'true')
     tap(page, 'Stage')
-    cues = page.locator('#loft-cues button')
-    expect(cues).to_have_count(3)
-    original = cues.all_inner_texts()
-    cues.first.tap()
-    cues.last.tap()
-    changed = cues.all_inner_texts()
-    assert changed != original
-    page.locator('#loft-demo').press('Enter')
-    page.locator('#loft-skip').tap()
-    expect(cues).to_have_text(changed)
+    mira(page)
     assert row(page)['progress']['story'] == kept
-    # No rehearsal or spoken line is required to offer this draft.
+    # No rehearsal or spoken line is required to offer this draft. The magpie
+    # waits for a return; the invitation says so.
     page.locator('#loft-share').tap()
     kept['show'] = True
     assert row(page)['progress']['story'] == kept
+    expect(page.locator('#loft-play')).to_be_focused()
+    expect(page.locator('#loft-magpie')).to_be_hidden()
+    expect(page.locator('#loft-invite')).to_contain_text('Come back and see who wants Pip’s part.')
+    tap(page, 'Tickets')
+    tap(page, 'Stage')
+    expect(page.locator('#loft-magpie')).to_be_hidden()
     page.locator('#loft-close').tap()
     expect(page.locator('#page-show')).to_be_focused()
     expect(page.locator('#page-celebrate')).to_be_enabled()
+    # Closing and reopening the Loft is already a return.
+    page.locator('#page-show').tap()
+    expect(page.locator('#loft-invite')).to_have_text(
+        '“Your show’s on the bill,” says Dot. “Bramble’s magpie wants Pip’s part. Where should it bow?”')
+    expect(page.locator('#loft-magpie')).to_be_visible()
+    page.keyboard.press('Escape')
+    expect(page.locator('#page-show')).to_be_focused()
     first['close_story'](page)
     page.context.set_offline(True)
     farm['reload_farm'](page, 'Sunflower')
     first['open_story'](page)
     assert row(page)['progress']['story'] == kept
     expect(page.locator('#page-ledger')).to_be_hidden()
+    magpie(page, kept)
     return kept
+
+
+MIRA = ['Mira’s rehearsal. A deep bow. The lamp glows. Splash! “A boat for a duck!” Pip says “Too soon!”',
+        'Mira checks her order. “The bow came before the joke. I’ll move it last.”',
+        'Mira tries again. The lamp glows. Splash! “A boat for a duck!” A deep bow. Pip laughs.']
+
+
+def mira(page):
+    """Mira's example never touches a deliberately odd draft, whenever it is left."""
+    cues = page.locator('#loft-cues button')
+    expect(cues).to_have_count(3)
+    original = cues.all_inner_texts()
+    lines = page.locator('#loft-lines button')
+    # Bow first, the last line and a swap left half made.
+    cues.first.tap()
+    cues.last.tap()
+    lines.last.tap()
+    cues.nth(1).tap()
+    draft = cues.all_inner_texts()
+    assert draft != original and draft[0].endswith('Bow'), draft
+
+    def unchanged():
+        expect(cues).to_have_text(draft)
+        expect(cues.nth(1)).to_have_attribute('aria-pressed', 'true')
+        expect(lines.last).to_have_attribute('aria-pressed', 'true')
+
+    demo, step = page.locator('#loft-demo'), page.locator('#loft-next')
+    caption = page.locator('#loft-caption')
+    demo.press('Enter')
+    expect(step).to_be_focused()
+    for i, words in enumerate(MIRA):
+        expect(caption).to_have_text(words)
+        expect(step).to_have_text('Done' if i == 2 else 'Next')
+        # No timer moves her on: the caption waits for the player.
+        page.wait_for_timeout(2500)
+        expect(caption).to_have_text(words)
+        unchanged()
+        step.press('Enter')
+    expect(caption).to_have_text('Your cues are just as you left them.')
+    expect(demo).to_be_focused()
+    expect(step).to_be_hidden()
+    unchanged()
+    for left in range(3):
+        demo.tap()
+        for _ in range(left):
+            step.tap()
+        expect(caption).to_have_text(MIRA[left])
+        page.locator('#loft-skip').tap()
+        expect(demo).to_be_focused()
+        unchanged()
+
+
+def arrange(page, want):
+    cues = page.locator('#loft-cues button')
+    for i, cue in enumerate(want):
+        now = [cues.nth(j).get_attribute('data-cue') for j in range(3)]
+        if now[i] != cue:
+            cues.nth(i).tap()
+            cues.nth(now.index(cue)).tap()
+    assert [cues.nth(j).get_attribute('data-cue') for j in range(3)] == list(want)
+
+
+def check_cap(page, early):
+    """Look for the blue cap at Dot's head and the beak, independent of canvas antialiasing."""
+    counts = page.locator('#loft canvas').evaluate("""c => {
+      const ctx = c.getContext('2d');
+      function blue(x, y) {
+        const pixels = ctx.getImageData(2*x - 49, 2*y - 50, 98, 60).data;
+        let count = 0;
+        for (let i = 0; i < pixels.length; i += 4) {
+          if (pixels[i+2] > pixels[i] + 40 && pixels[i+2] > pixels[i+1] + 10) count++;
+        }
+        return count;
+      }
+      return [blue(304, 157), blue(471, 193)];
+    }""")
+    # A cap fills over 2,400 pixels in either window. The bare beak has a few blue feathers.
+    on_cap, bare = counts if early else counts[::-1]
+    assert on_cap > 1500 and bare < 250, (early, counts)
+
+
+def magpie(page, kept):
+    """Offline, the magpie's early and late bows give two different jokes in all six orders."""
+    before = first['records'](page)
+    page.locator('#page-show').tap()
+    bird, caption = page.locator('#loft-magpie'), page.locator('#loft-caption')
+    expect(bird).to_be_visible()
+    bird.press('Enter')
+    expect(bird).to_have_attribute('aria-pressed', 'true')
+    expect(caption).to_have_text('The magpie flutters in. Swap two cards to move its bow.')
+    texts = {'light': 'The lamp glows.'}
+    for order in permutations(('light', 'hat', 'bow')):
+        early = order.index('bow') < order.index('hat')
+        arrange(page, order)
+        page.locator('#loft-play').tap()
+        said = '“That’s my best hat!”'
+        parts = {**texts, **({'bow': 'The magpie bows early.', 'hat': 'Whoosh! The hat sails right over its head. ' + said}
+                            if early else {'hat': 'Snap! The magpie catches the hat. ' + said,
+                                           'bow': 'It bows with the hat in its beak.'})}
+        expect(caption).to_have_text(' '.join(parts[cue] for cue in order) +
+                                     ' The ducks laugh. Try the bow the other way?')
+        page.wait_for_timeout(5800)
+        check_cap(page, early)
+    # Reduced motion goes straight to the same cap locations.
+    page.emulate_media(reduced_motion='reduce')
+    for order in permutations(('light', 'hat', 'bow')):
+        arrange(page, order)
+        page.locator('#loft-play').tap()
+        check_cap(page, order.index('bow') < order.index('hat'))
+    page.emulate_media(reduced_motion='no-preference')
+    page.locator('#loft-close').tap()
+    assert first['records'](page) == before
+    assert row(page)['progress']['story'] == kept
 
 
 def ending(page, kept):
@@ -147,6 +268,14 @@ def early_play(browser, origin):
     page.set_default_timeout(10000)
     farm['begin'](page, origin)
     farm['explore'](page)
+    # A temporary visit sees neither the offer nor the magpie, and keeps nothing.
+    tap(page, 'Open valley map')
+    tap(page, 'Travel to Willowbank')
+    page.locator('#loft-open').tap()
+    expect(page.locator('#loft-magpie')).to_be_hidden()
+    expect(page.locator('#loft-share')).to_be_hidden()
+    page.keyboard.press('Escape')
+    tap(page, 'Back to the path')
     farm['panel'](page)
     farm['create'](page, 'Sunflower')
     before = first['records'](page)
@@ -155,10 +284,24 @@ def early_play(browser, origin):
     page.locator('#loft-open').tap()
     fits(page, '#loft')
     expect(page.locator('#loft-share')).to_be_hidden()
+    expect(page.locator('#loft-magpie')).to_be_hidden()
     page.locator('#loft-lines button').last.press('Enter')
+    # Playing our own draft interrupts Mira, including her navigation.
+    page.locator('#loft-demo').tap()
+    expect(page.locator('#loft-next')).to_be_visible()
     page.locator('#loft-play').tap()
     expect(page.locator('#loft-caption')).to_contain_text('Encore!')
+    expect(page.locator('#loft-next')).to_be_hidden()
+    page.locator('#loft-skip').tap()
+    expect(page.locator('#loft-play')).to_be_focused()
     page.set_viewport_size({'width': 320, 'height': 568})
+    # Mira's steps fit a narrow phone and keep the stage draft.
+    page.locator('#loft-demo').tap()
+    for words in MIRA:
+        expect(page.locator('#loft-caption')).to_have_text(words)
+        fits(page, '#loft')
+        page.locator('#loft-next').tap()
+    expect(page.locator('#loft-lines button').last).to_have_attribute('aria-pressed', 'true')
     for door in ('Tickets', 'Audience', 'Drinks'):
         tap(page, door)
         fits(page, '#loft')

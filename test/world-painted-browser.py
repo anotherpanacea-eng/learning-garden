@@ -41,6 +41,29 @@ def painted(page, point, rgb):
     assert pixels >= 38, (point, pixels, rgb)
 
 
+def traveller(page):
+    walking['start_visit'](page)
+    assert walking['state'](page)['walkFrame'] is None
+    # Real movement, including turns while the container is facing left.
+    page.emulate_media(reduced_motion='no-preference')
+    for key, first in [('Left', 4), ('Down', 0), ('Up', 12), ('Right', 8)]:
+        page.keyboard.down('Arrow' + key)
+        page.wait_for_function("""first => {
+            const frame = window.__worldWalk().walkFrame;
+            return frame !== null && frame >= first && frame < first + 4;
+        }""", arg=first)
+        if key == 'Left':
+            page.wait_for_function('() => window.__worldWalk().walkFrame === 6')
+        if key == 'Right':
+            page.emulate_media(reduced_motion='reduce')
+            page.wait_for_function('() => window.__worldWalk().walkFrame === null')
+            walking['wait_for_motion'](page, walking['position'](page))
+            assert walking['state'](page)['walkFrame'] is None
+        page.keyboard.up('Arrow' + key)
+        page.wait_for_function('() => window.__worldWalk().walkFrame === null')
+    print('Four walk directions, steps, rest and live reduced motion passed.')
+
+
 def play(page):
     walking['start_visit'](page)
     help_menu = page.locator('#header-buttons details')
@@ -239,6 +262,8 @@ def main():
                 errors = []
                 page.on('pageerror', lambda error: errors.append(str(error)))
                 page.goto(f'http://127.0.0.1:{server.server_port}/world/')
+                traveller(page)
+                page.reload()
                 play(page)
                 page.reload()
                 walking['start_visit'](page)
