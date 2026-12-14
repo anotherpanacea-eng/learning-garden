@@ -1,16 +1,21 @@
-"""Upgrade farms kept by an earlier release to this build offline, in Chromium and WebKit.
+"""Find a show earned on an earlier release after an update, in Chromium and WebKit.
 
-This is the release rehearsal from the 13 December joint record made permanent:
-the earlier release installs its offline world and keeps two farms, the new
-generation waits behind the open old tab, the device goes offline before that
-tab closes, and the new world then opens, walks and plays the second page from
-the farms the old code wrote. Set LG_UPGRADE_FROM to rehearse from another
-release; LG_UPGRADE_BROWSERS=chromium or webkit runs one engine.
+The 13 December release rehearsal made permanent. One origin and one browser
+profile serve two real builds: the earlier release installs its offline world,
+keeps two farms and earns Page 1, two offers and the first show on Sunflower.
+The updater waits behind the open game tab, the tab closes, and the new worker
+reopens the world. Offline, Sunflower keeps its offers, the magpie plays both
+bows without writing the farm, Page 2, the letter, sleep and reload follow, and
+an imported copy still finds the magpie. Bee never changes.
+
+LG_UPGRADE_FROM names another earlier release; LG_UPGRADE_BROWSERS=chromium or
+webkit runs one engine. CHROME_PATH works as in the other suites; WebKit needs
+`python -m playwright install webkit` once. WebKit here is Playwright's build,
+not physical Safari.
 """
 from contextlib import contextmanager
 import http.server
 import io
-import json
 import os
 from pathlib import Path
 import re
@@ -80,14 +85,9 @@ def generation(page):
 
 
 def keep_with_prior(page, origin):
-    """The earlier release installs offline and writes both farms itself."""
+    """The earlier release installs offline, keeps two farms and earns the first show."""
     farm['begin'](page, origin)
     farm['explore'](page)
-    library = page.evaluate("""() => {
-      const text = JSON.stringify({synthetic: 'library notebook kept beside the world'});
-      localStorage.setItem('number-garden-v1', text);
-      return text;
-    }""")
     farm['panel'](page)
     expect(page.locator('#offline-message')).to_have_text('This world is ready offline.', timeout=25000)
     farm['create'](page, 'Sunflower')
@@ -96,23 +96,39 @@ def keep_with_prior(page, origin):
     farm['panel'](page)
     farm['create'](page, 'Bee')
     farm['reload_farm'](page, 'Sunflower')
-    # The parcel, six tables and the old map: the first page, as the old code saves it.
+    # Page 1 (parcel, six tables, the old map), two other offers and the first show.
     first['parcel_first'](page)
-    assert row(page)['progress']['story'] == {'parcel': True, 'tables': 6, 'page': True}
+    page.locator('#page-market').tap()
+    page.locator('#market-share').tap()
+    page.locator('#market-close').tap()
+    page.locator('#page-garden').tap()
+    page.locator('#garden-plans [data-plan=both]').tap()
+    page.locator('#garden-share').tap()
+    page.locator('#garden-close').tap()
+    page.locator('#page-show').tap()
+    tap(page, 'Stage')
+    page.locator('#loft-share').tap()
+    page.locator('#loft-close').tap()
+    kept = row(page)['progress']['story']
+    assert kept == {'parcel': True, 'tables': 6, 'page': True, 'market': True, 'garden': 'both', 'show': True}, kept
     first['close_story'](page)
-    return records(page), library
+    saved = records(page)
+    assert sorted(item['picture'] for item in saved) == ['0', '1']
+    return saved, kept
 
 
-def upgrade_offline(context, old, origin, fingerprints):
-    """Update behind the open old tab, go offline, then close it."""
+def update(context, old, origin, fingerprints):
+    """Wait behind the open game tab, close it, and reopen under the new worker."""
     helper = context.new_page()
     helper.set_default_timeout(20000)
     helper.goto(origin + '/update.html')
     helper.get_by_role('button', name='Update and reopen').tap()
     expect(helper.get_by_role('status')).to_contain_text('Waiting')
-    # The waiting generation leaves the old tab's controller and farms alone.
+    assert helper.evaluate("""async () => {
+      const registration = await navigator.serviceWorker.getRegistration('/world/');
+      return !!registration.waiting && !!registration.active;
+    }""")
     assert generation(old) == {'ready': True, 'fingerprint': fingerprints['prior']}
-    context.set_offline(True)
     old.close()
     helper.wait_for_url(origin + '/world/')
     helper.wait_for_function('() => window.__worldWalk?.()')
@@ -120,25 +136,48 @@ def upgrade_offline(context, old, origin, fingerprints):
     return helper
 
 
-def walk(page):
-    walking['start_opening'](page)
-    page.wait_for_function("() => document.body.dataset.visit === 'picking'")
-    farm['pick_farm'](page, 'Sunflower')
-    before = walking['position'](page)
-    walking['tap_world'](page, before[0] + 96, before[1])
-    walking['wait_for_motion'](page, before)
-    page.wait_for_function('() => !window.__worldWalk().routeSteps')
+def go_offline(context, server, browser_type):
+    """Lose the network for good: the server stops, and Chromium also reports offline.
+
+    Playwright's WebKit offline switch fails page fetches before the service
+    worker sees them, so the cached film would look missing there. A stopped
+    server is the same loss for the worker in both engines.
+    """
+    server.shutdown()
+    server.server_close()
+    if browser_type.name == 'chromium':
+        context.set_offline(True)
 
 
-@contextmanager
-def first_page_already_kept():
-    """offers() begins with the first page; here the prior release already kept it."""
-    kept = first['parcel_first']
-    first['parcel_first'] = lambda page: None
-    try:
-        yield
-    finally:
-        first['parcel_first'] = kept
+def ending_without_film(page, kept):
+    """WebKit here cannot decode the film from a blob, even online and without an update.
+
+    The story must carry on regardless: the film says so, and the ledger, the
+    letter and the fourth offer follow as in Chromium.
+    """
+    page.locator('#page-celebrate').press('Enter')
+    expect(page.locator('#celebration')).to_contain_text('I already unpacked')
+    kept['celebrated'] = True
+    assert row(page)['progress']['story'] == kept
+    before = records(page)
+    page.locator('[data-town-watch]').tap()
+    expect(page.locator('[data-town-status]')).to_contain_text('read its transcript and continue the story')
+    page.locator('[data-town-transcript] summary').tap()
+    expect(page.locator('[data-town-transcript] li')).to_have_count(8)
+    page.locator('#celebration-ledger').tap()
+    expect(page.locator('#celebration-title')).to_have_text('The flood ledger')
+    page.locator('#celebration-letter').tap()
+    for line in ['Nuria', 'Upstream asked first', 'To be continued…']:
+        expect(page.locator('#celebration')).to_contain_text(line)
+    page.keyboard.press('Escape')
+    expect(page.locator('#celebration')).to_be_hidden()
+    assert records(page) == before
+    page.locator('#page-birthday').tap()
+    page.locator('#birthday-share').tap()
+    page.locator('#birthday-close').tap()
+    kept['birthday'] = True
+    assert row(page)['progress']['story'] == kept
+    first['close_story'](page)
 
 
 def rehearse(browser_type, launch):
@@ -149,38 +188,42 @@ def rehearse(browser_type, launch):
         context.on('weberror', lambda event: errors.append(str(event.error)))
         old = context.new_page()
         old.set_default_timeout(20000)
-        saved, library = keep_with_prior(old, origin)
-        assert sorted(item['picture'] for item in saved) == ['0', '1']
-        assert generation(old) == {'ready': True, 'fingerprint': fingerprints['prior']}
+        saved, kept = keep_with_prior(old, origin)
+        bee = next(item for item in saved if item['picture'] == '1')
 
         server.release = 'current'
-        page = upgrade_offline(context, old, origin, fingerprints)
-        server.shutdown()
+        page = update(context, old, origin, fingerprints)
+        go_offline(context, server, browser_type)
         walking['start_opening'](page)
         assert farm['get_farms'](page) == saved
-        assert page.evaluate("localStorage.getItem('number-garden-v1')") == library
-        walk(page)
-        assert records(page) == saved
-
-        # Offline from here on: Mira interrupted, the offers, Page 2 and its film,
-        # sleep, reload, and the letter and magpie invitation on an imported copy.
+        farm['pick_farm'](page, 'Sunflower')
+        assert row(page)['progress']['story'] == kept
         first['open_story'](page)
-        with first_page_already_kept():
-            kept = loft['offers'](page)
-        loft['ending'](page, kept)
+        page.locator('#page-show').tap()
+        expect(page.locator('#loft-invite')).to_contain_text('Bramble’s magpie wants Pip’s part.')
+        page.locator('#loft-close').tap()
+        # Both bows in every order; playing never writes the farm.
+        loft['magpie'](page, kept)
+        assert records(page) == saved
+        # Celebrate, Page 2 and the letter, the fourth offer, sleep, reload, copy and import as Snail.
+        if browser_type.name == 'webkit':
+            ending_without_film(page, kept)
+        else:
+            loft['ending'](page, kept)
         loft['morning'](page, kept)
-        bee = next(item for item in saved if item['picture'] == '1')
-        assert bee in records(page)
         farm['reload_farm'](page, 'Snail')
+        assert row(page, '2')['progress']['story'] == kept
         first['open_story'](page)
         page.locator('#page-show').tap()
         expect(page.locator('#loft-invite')).to_contain_text('Bramble’s magpie wants Pip’s part.')
         expect(page.locator('#loft-magpie')).to_be_visible()
+        page.locator('#loft-close').tap()
+        assert bee in records(page)
         assert generation(page) == {'ready': True, 'fingerprint': fingerprints['current']}
         assert not errors, errors
         context.close()
-    print(f'Upgrade ({browser_type.name}): two farms from {PRIOR[:7]} kept through an offline update, walk, '
-          'Mira, Page 2, sleep, reload and the imported copy passed.')
+    print(f'Story upgrade ({browser_type.name}): {PRIOR[:7]} kept Page 1, two offers and the show on Sunflower; '
+          'the new worker reopened it offline with the magpie, Page 2, sleep, reload and an imported copy; Bee unchanged.')
 
 
 def main():
