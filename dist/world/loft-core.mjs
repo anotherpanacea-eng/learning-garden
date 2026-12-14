@@ -36,3 +36,38 @@ export function lateReply({cloud, star, matches}) {
   if (matches) return 'Two glasses filled. “Save those two for us!” say the late ducks.';
   return scoops('Cloud-water', cloud) + ' ' + scoops('Star-water', star);
 }
+
+// Spec 674. At the interval Pip buys a bun with a dime and the player helps
+// him check the change the baker counts out. Pip is the buyer, the baker the
+// seller. The rule is the market's own; these are only the props and words.
+import {offer} from './orchard-core.mjs';
+export const bun = {price: 6, paid: 10};
+// Each opening starts one penny short, then just right, then a nickel over.
+export const bunDishes = [[1, 1, 1], [1, 1, 1, 1], [5]];
+export const bunLimit = 8;
+
+export const bunDemo = [
+  {coins: [1, 1, 1], words: 'The baker hands Pip three pennies. Pip starts at 6¢, the price of his bun.'},
+  {coins: [1, 1, 1], words: 'He counts on with each penny: seven, eight, nine. Only 9¢, but he paid with a dime, 10¢.'},
+  {coins: [1, 1, 1, 1], words: 'The baker drops in one more penny. Ten! Now the change is right.'},
+];
+
+const cents = n => n + '¢';
+export function bunTotal(coins) {
+  const total = coins.reduce((sum, coin) => sum + coin, 0);
+  if (!coins.length) return 'The dish is empty.';
+  return (coins.length === 1 ? '1 coin, ' : coins.length + ' coins, ') + cents(total) + ' in the dish.';
+}
+
+// Words for the current dish, worked out from the rule after any edit.
+export function bunReply(coins, item = bun) {
+  const {total, difference, result} = offer(item, coins);
+  const sum = item.price + total;
+  if (result === 'empty') return 'The dish is empty. Pip paid ' + cents(item.paid) + ' and the bun is ' + cents(item.price) + '.';
+  if (result === 'exact') return cents(item.price) + ' for the bun and ' + cents(total) + ' back make ' + cents(item.paid) +
+    '. Pip thanks the baker and takes his bun.';
+  if (result === 'short') return cents(item.price) + ' and ' + cents(total) + ' make only ' + cents(sum) +
+    '. Pip needs ' + cents(-difference) + ' more.';
+  return cents(item.price) + ' and ' + cents(total) + ' make ' + cents(sum) + '. That’s ' + cents(difference) +
+    ' more than Pip paid. The baker has given ' + cents(difference) + ' too much.';
+}

@@ -129,3 +129,40 @@ assert.equal(addBatch({cloud: 100, star: 400}), null);
 for (const words of [...lateDemo.map(s => s.words), lateReply(late(fixed)), lateReply(late(uneven))])
   assert.doesNotMatch(words, /Mira|Pip|magpie|guest/i, words);
 console.log('Late pair: uneven pour, correction, example tray, party contrast and jar limits passed.');
+
+// Spec 674: Pip checks the baker's change, with the market's own rule.
+import {bun, bunDishes, bunDemo, bunReply, bunTotal, bunLimit} from '../dist/world/loft-core.mjs';
+import {offer} from '../dist/world/orchard-core.mjs';
+assert.deepEqual(bun, {price: 6, paid: 10});
+assert.deepEqual(bunDishes.map(d => offer(bun, d).result), ['short', 'exact', 'over']);
+assert.deepEqual(offer(bun, [1, 1, 1]), {total: 3, difference: -1, result: 'short'});
+assert.deepEqual(offer(bun, [1, 1, 1, 1]), {total: 4, difference: 0, result: 'exact'});
+assert.deepEqual(offer(bun, [5]), {total: 5, difference: 1, result: 'over'});
+assert.equal(offer(bun, []).result, 'empty');
+assert.equal(bunReply([1, 1, 1]), '6¢ and 3¢ make only 9¢. Pip needs 1¢ more.');
+assert.equal(bunReply([1, 1, 1, 1]), '6¢ for the bun and 4¢ back make 10¢. Pip thanks the baker and takes his bun.');
+assert.equal(bunReply([5]), '6¢ and 5¢ make 11¢. That’s 1¢ more than Pip paid. The baker has given 1¢ too much.');
+assert.equal(bunReply([]), 'The dish is empty. Pip paid 10¢ and the bun is 6¢.');
+// Replies follow edits rather than the supplied lines.
+assert.equal(bunReply([1, 1]), '6¢ and 2¢ make only 8¢. Pip needs 2¢ more.');
+assert.equal(bunReply([1, 5]), '6¢ and 6¢ make 12¢. That’s 2¢ more than Pip paid. The baker has given 2¢ too much.');
+assert.equal(bunReply([5, 5, 5, 5, 5, 5, 5, 5]), '6¢ and 40¢ make 46¢. That’s 36¢ more than Pip paid. The baker has given 36¢ too much.');
+assert.equal(bunTotal([1, 5]), '2 coins, 6¢ in the dish.');
+assert.equal(bunTotal([]), 'The dish is empty.');
+assert.equal(bunLimit, 8);
+// Every ordered penny/nickel dish up to the limit gets a reply that balances.
+for (let n = 0; n <= bunLimit; n++) for (let mask = 0; mask < 2 ** n; mask++) {
+  const coins = [...Array(n)].map((_, i) => mask >> i & 1 ? 5 : 1);
+  const {total, result} = offer(bun, coins);
+  const words = bunReply(coins);
+  if (result !== 'empty') assert.ok(words.includes(bun.price + total + '¢') || result === 'exact', words);
+  assert.equal(words.includes('thanks'), result === 'exact');
+}
+// A third variation is content only: a 7¢ bun with a dime.
+assert.equal(bunReply([1, 1, 1], {price: 7, paid: 10}), '7¢ for the bun and 3¢ back make 10¢. Pip thanks the baker and takes his bun.');
+// Pip's example: counting on from 6 finds the missing penny, on its own dish.
+assert.deepEqual(bunDemo.map(s => offer(bun, s.coins).result), ['short', 'short', 'exact']);
+// Pip buys and the baker sells. No line swaps those roles.
+for (const words of [...bunDemo.map(s => s.words), ...bunDishes.map(d => bunReply(d)), bunReply([])])
+  assert.doesNotMatch(words, /Pip (is|as) (the )?seller|baker('s| is)? (the )?(customer|buyer)/i, words);
+console.log('Baker’s change: three dishes, edited replies, all 511 dishes, a 7¢ variation, Pip’s example and roles passed.');

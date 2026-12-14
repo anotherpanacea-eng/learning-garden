@@ -1,7 +1,8 @@
 import {showPicture} from './paint.mjs';
 import {paintShow} from './loft-stage.mjs';
 import {plans, sighting} from './garden-core.mjs';
-import {offers, lateGuests, lateDemo, lateReply} from './loft-core.mjs';
+import {offers, lateGuests, lateDemo, lateReply, bunDishes, bunDemo, bunLimit, bunReply, bunTotal} from './loft-core.mjs';
+import {drawDish, coinAt} from './orchard-coins.mjs';
 import {adjust, addBatch, checkTray} from './birthday-core.mjs';
 import {paintJar} from './birthday-jars.mjs';
 
@@ -43,6 +44,26 @@ const markup = `
     <div class="loft-row"><button data-coin="1">Penny · 1¢</button><button data-coin="5">Nickel · 5¢</button><button id="loft-undo">Take one back</button></div>
     <p id="loft-dish" role="status"></p>
     <details><summary>Show me how to count on</summary>Start at 6¢. Slide a penny over each time. Seven, eight, nine, ten. Four pennies bring us back to a dime.</details>
+    <button id="loft-bun">At the interval: Pip buys a bun</button>
+    <div id="loft-buns" hidden>
+      <h3 id="loft-buns-title" tabindex="-1">Pip buys a honey bun</h3>
+      <p id="loft-buns-words"></p>
+      <p id="loft-apple" hidden>Pip brought your orchard dish. See the apple on the handle?</p>
+      <p class="loft-sum">Bun 6¢ · Pip paid a dime, 10¢ · Change in the dish</p>
+      <div id="loft-bun-plate"><canvas id="loft-bun-dish" width="960" height="292" aria-hidden="true"></canvas>
+      <span id="loft-bun-pin" hidden aria-hidden="true"></span></div>
+      <p id="loft-bun-total" role="status"></p>
+      <div class="loft-row" id="loft-bun-coins" aria-label="Coins in Pip’s dish"></div>
+      <div class="loft-row" id="loft-bun-add"><button data-bun-coin="1">Penny · 1¢</button><button data-bun-coin="5">Nickel · 5¢</button>
+      <button id="loft-bun-undo">Take one back</button></div>
+      <div class="loft-row"><button id="loft-bun-check">Pip checks his change</button><button id="loft-bun-next">Another bun</button></div>
+      <p id="loft-bun-reply" role="status"></p>
+      <div id="loft-bun-example" hidden>
+        <p id="loft-bun-step" role="status"></p>
+        <div class="loft-row"><button id="loft-bun-step-next">Next</button><button id="loft-bun-back">Back to my dish</button></div>
+      </div>
+      <div class="loft-row"><button id="loft-bun-show">Show me how Pip checks</button><button id="loft-bun-leave">Leave it</button></div>
+    </div>
   </section>
   <section hidden>
     <h2>When do the ducks come?</h2>
@@ -92,12 +113,13 @@ const markup = `
   </section>`;
 
 export function attachLoft(scene, round, farms, refresh, audio) {
-  let dialog, stop, opener, hush, drop;
+  let dialog, stop, opener, hush, drop, dropBun;
   function close() {
     if (!dialog) return;
     stop?.();
     hush?.();
     drop?.();
+    dropBun?.();
     dialog.close();
     dialog.remove();
     dialog = null;
@@ -250,6 +272,103 @@ export function attachLoft(scene, round, farms, refresh, audio) {
     get('undo').onclick = () => { coins.pop(); pay(); };
     pay();
 
+    // Spec 674. Pip buys a bun with a dime and the player checks the baker's
+    // change. Its own dish, separate from the ticket dish, gone on leaving.
+    let purse = null, bunAt = 0, bunStep = -1, bunStop;
+    const bunReplyEl = get('bun-reply');
+    dropBun = () => bunStop?.();
+    function showDish(values, drop) {
+      bunStop?.();
+      bunStop = showPicture(scene, get('bun-dish'), (c, v, t) => drawDish(c, values, t), {}, drop ? 280 : 0);
+      get('bun-total').textContent = bunTotal(values);
+      const guided = bunStep >= 0;
+      get('bun-coins').replaceChildren(...(guided ? [] : values.map((coin, i) => {
+        const b = document.createElement('button');
+        const name = coin === 5 ? 'nickel' : 'penny', nth = values.slice(0, i + 1).filter(c => c === coin).length;
+        b.textContent = 'Take back ' + name + ' ' + nth + ' · ' + coin + '¢';
+        b.dataset.bunIndex = i;
+        b.onclick = () => takeBack(i);
+        return b;
+      })));
+      each('[data-bun-coin]', b => b.disabled = guided || values.length >= bunLimit);
+      get('bun-undo').disabled = guided || !values.length;
+      for (const id of ['bun-check', 'bun-next', 'bun-show']) get(id).disabled = guided;
+    }
+    function edit(next) {
+      const focus = document.activeElement;
+      purse = next;
+      bunReplyEl.textContent = '';
+      showDish(purse, true);
+      // A coin button that just went away hands focus to the next sensible control.
+      if (!focus?.isConnected || focus.disabled) (purse.length ? get('bun-undo') : dialog.querySelector('[data-bun-coin]')).focus();
+      audio.playSound(330 + purse.length * 20, 430 + purse.length * 20, .14, 'pluck');
+    }
+    function takeBack(i) { edit(purse.filter((_, j) => j !== i)); }
+    function serve(index) {
+      bunAt = index % bunDishes.length;
+      purse = [...bunDishes[bunAt]];
+      bunReplyEl.textContent = '';
+      showDish(purse, false);
+    }
+    get('bun').onclick = () => {
+      bunStep = -1;
+      const kept = given.includes('market');
+      get('buns-words').textContent = kept ? '“Pip’s back from the market,” says Dot. “Can you help him check his change like you did there?”' :
+        '“The baker’s in a hurry,” says Dot. “Can you help Pip check his change?”';
+      get('apple').hidden = get('bun-pin').hidden = !kept;
+      get('bun-example').hidden = true;
+      get('buns').hidden = false;
+      get('bun').hidden = true;
+      serve(0);
+      get('buns-title').focus();
+      get('buns').scrollIntoView({block: 'nearest'});
+    };
+    each('[data-bun-coin]', b => b.onclick = () => { if (purse.length < bunLimit) edit([...purse, Number(b.dataset.bunCoin)]); });
+    get('bun-undo').onclick = () => edit(purse.slice(0, -1));
+    get('bun-dish').onclick = e => {
+      if (bunStep >= 0) return;
+      const box = e.currentTarget.getBoundingClientRect();
+      const index = coinAt(purse, (e.clientX - box.left) / box.width * 480, (e.clientY - box.top) / box.height * 146);
+      if (index >= 0) takeBack(index);
+    };
+    get('bun-check').onclick = () => {
+      bunReplyEl.textContent = bunReply(purse);
+      if (bunReplyEl.textContent.includes('thanks')) audio.playSound(523, 784, .24, 'pluck');
+    };
+    get('bun-next').onclick = () => serve(bunAt + 1);
+    // Pip's example uses its own dish and gives the player's dish back.
+    function bunExample(index) {
+      bunStep = index < bunDemo.length ? index : -1;
+      const guided = bunStep >= 0;
+      get('bun-example').hidden = !guided;
+      get('bun-show').hidden = guided;
+      bunReplyEl.hidden = guided;
+      if (guided) {
+        get('bun-step').textContent = bunDemo[bunStep].words;
+        get('bun-step-next').textContent = bunStep === bunDemo.length - 1 ? 'Done' : 'Next';
+        showDish(bunDemo[bunStep].coins, bunStep === 2);
+        get('bun-step-next').focus();
+      } else {
+        showDish(purse, false);
+        get('bun-show').focus();
+      }
+    }
+    get('bun-show').onclick = () => bunExample(0);
+    get('bun-step-next').onclick = () => bunExample(bunStep + 1);
+    get('bun-back').onclick = () => bunExample(bunDemo.length);
+    function leaveBuns(refocus) {
+      if (!purse) return;
+      bunStop?.();
+      purse = null;
+      bunStep = -1;
+      get('buns').hidden = true;
+      get('bun-example').hidden = true;
+      get('bun-show').hidden = bunReplyEl.hidden = false;
+      get('bun').hidden = false;
+      if (refocus) get('bun').focus();
+    }
+    get('bun-leave').onclick = () => leaveBuns(true);
+
     const plan = given.includes('garden') ? plans.indexOf(round.story.garden) : 0;
     get('garden').textContent = given.includes('garden') ?
       'Dot opens your Garden book. “Let’s use your plan for the ducks.”' : 'Dot starts with a morning check.';
@@ -395,6 +514,7 @@ export function attachLoft(scene, round, farms, refresh, audio) {
       each('section', (panel,i) => panel.hidden = i !== index);
       each('[data-door]', (b,i) => b.setAttribute('aria-pressed', i === index));
       if (counters[index] !== 'Drinks') leave(false);
+      if (counters[index] !== 'Tickets') leaveBuns(false);
       if (index === 0) direct();
       else { stop?.(); hush(); step = -1; }
     }

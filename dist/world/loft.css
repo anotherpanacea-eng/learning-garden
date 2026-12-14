@@ -65,6 +65,18 @@
   background:linear-gradient(#fffdf1 16%,#f9d56f 16% 66%,#6ebadc 66%);
 }
 #loft-late-reply, #loft-late-step { font-weight:650; }
+#loft #loft-bun { margin-top:4px; width:100%; background:#fff0c9; border-color:#c28b42; }
+#loft-buns { margin-top:10px; padding:10px; border-radius:16px; background:#fff9e7; box-shadow:inset 0 0 0 2px #e2bd84; }
+#loft #loft-buns-title { font:bold 1.12rem Georgia,serif; margin:0; color:#782437; outline:0; }
+#loft-buns .loft-sum { font-size:.92rem; color:#235655; }
+#loft-bun-plate { position:relative; width:min(100%,420px); margin:4px auto; }
+#loft-bun-dish { display:block; width:100%; height:auto; cursor:pointer; }
+#loft-bun-pin { position:absolute; left:-1%; top:36%; width:6%; aspect-ratio:1; pointer-events:none; }
+#loft #loft-bun-coins button { flex:0 1 auto; font-size:.86rem; background:#f6ead0; }
+#loft #loft-bun-check { background:#853650; color:#fff9db; border-color:#682740; }
+#loft-bun-pin:not([hidden]) { display:block; border-radius:50% 50% 45% 45%;
+  background:radial-gradient(circle at 35% 35%,#ff9a8a 0 18%,#c8312b 42%,#8e1d1d); box-shadow:2px -4px 0 -2px #5c8a3a; }
+#loft-bun-reply, #loft-bun-step { font-weight:650; }
 @media (max-width:720px) {
   #loft-stage { grid-template-columns:100%; gap:12px; }
   #loft-stage canvas { max-width:420px; margin:auto; }
