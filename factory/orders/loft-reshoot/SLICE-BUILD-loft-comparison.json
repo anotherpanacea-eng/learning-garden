@@ -1,0 +1,38 @@
+{
+  "id": "SLICE-BUILD-loft-comparison",
+  "type": "SLICE-BUILD",
+  "tier": "A",
+  "inputs": {
+    "pins": {
+      "main": "ead2721754fc71c706a1b227a2d066a0857a230f"
+    },
+    "files": [
+      "dist/assets/town-film-take2.mp4",
+      "dist/assets/town-film-take2.vtt",
+      "dist/world/loft-stage.mjs",
+      "dist/world/celebration.mjs",
+      "docs/specs/670-the-first-show.md"
+    ],
+    "requires": [
+      "Codex supplies the approved pilot spec commit and selected artwork with its provenance."
+    ],
+    "seat": "Codex",
+    "status": "Waiting for reviewed spec and selected references",
+    "brief": "Render a silent eight-second pilot only. Animate the stage, Pip, hat, ducks and crowd as distinct moving elements. Match take 2 at 1280 by 720 and 30 fps. Compare the original interval and pilot in sync."
+  },
+  "output": "Private media archive / loft-reshoot / pilot-01, with source, two separate clips and a synchronized comparison",
+  "checks": [
+    "Check 240 frames per clip and no audio. Match caption 4 and its local timing on both versions without double lettering.",
+    "Review flight, landing, duck entrance, audience response, mobile framing and transitions into and out of the existing film.",
+    "Report original and candidate revisions, evidence, limitations and open questions. Stop at the comparison."
+  ],
+  "accept": "Claude reviews the exact candidate independently. Owner decides whether to extend, revise or retain take 2.",
+  "forbid": [
+    "Overwriting originals",
+    "Flattened still used as the entire animation",
+    "Runtime edits or deploy",
+    "Full film production",
+    "Voice generation"
+  ],
+  "batch": "loft-reshoot"
+}
