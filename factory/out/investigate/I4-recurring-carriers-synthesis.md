@@ -1,85 +1,59 @@
-# I4 · Recurring toys as carriers (draft synthesis)
+# I4 · Which Willowbank toy can carry the next lesson?
 
-**Status:** Draft synthesis of two independent Tier A-deep blind passes off `origin/main` (`a37581d5`, 2026-12-13): [Neon's pass](I4-recurring-carriers-neon.md) (`f2a4ebde`) and [Claude Opus 5.5's pass](https://github.com/anotherpanacea-eng/learning-garden/blob/f21cebeb1ffbff0fe59996f50f303d01d02d9a58/factory/out/investigate/I4-recurring-carriers-claude.md) (`f21cebeb`). Both original memos stand untouched. **All open owner questions (§5) remain open for discussion with Astra and Joshua — nothing here is pre-decided, built, or claimed as taught.**
+**Factory guidance · 14 December 2026.** Start with an action a player can already take. Six groups of interactions give writers a place to look. They share neither a single implementation nor a fixed limit on future toys. [Spec 667](../../../docs/specs/667-task-factory.md) governs dispatch. This record resolves differences between the [Claude](I4-recurring-carriers-claude.md) and [Neon](I4-recurring-carriers-neon.md) investigations at `a37581d5`, using the [first topic passes](../../orders/willowbank-next/README.md) and [I2](I2-kinds-of-play.md) on `269285f2`. Use it in preference to either original map. All new visits below are proposals.
 
-**Missing input noted by both passes:** [Spec 667 §6](../../../docs/specs/667-task-factory.md) expects I4 to read `TOPIC-TRIAGE` outputs, which do not yet exist on `main` at `a37581d5`. Both passes independently grounded their maps in [`factory/packs.json`](../../../factory/packs.json) (119 packs + 11 kinds = 130 rows), [`curriculum/six-act-topic-plan.csv`](../../../curriculum/six-act-topic-plan.csv) (1,590 topics, 26 strands), [`curriculum/topic-coverage.csv`](../../../curriculum/topic-coverage.csv) (109 mapped), `dist/world/` code, and aggregate counts from the owner's external audit ledgers (kept outside the repo). Routing a pack to a carrier is a planning hypothesis, not a teaching claim; future `TOPIC-TRIAGE` should test it topic by topic rather than blindly inherit it.
+## Choose the action before the room
 
----
+Check the [valley controls](../../../dist/world/valley.mjs#L627-L638) and [yard](../../../dist/world/cauldron.mjs#L631-L638). A family is a starting point for a writer. The middle column identifies a working action. The right column names the extra work.
 
-## 1. Verified quantitative baseline and codebase correction
+| Starting point | What works now | What a variation would need |
+| --- | --- | --- |
+| Pour, combine or pay · M1, M2, M3, M5, S5, L1 | At `farm` use the [cauldron](../../../dist/world/cauldron-core.mjs). At `cafe` measure [birthday portions](../../../dist/world/birthday-core.mjs), pay or return [market coins](../../../dist/world/orchard-core.mjs) and count Loft cups. | [673](../../../docs/specs/673-late-ducks.md) proposes one pair’s batch in Drinks. Reuse the recipe and jar drawing. The Loft needs its own temporary tray. Never start the birthday chapter there. |
+| Measure and fit · M5, S6, S7 | At `mill` compare a length with a gap using [crossing](../../../dist/world/mill-core.mjs). | A rock section needs ordered layers and evidence of relative age. A length check alone cannot model erosion, levers or circuits. |
+| Inspect a source · H1, H2, E3, S8 | At `paris` move [Lucie’s glass](../../../dist/world/glass.mjs) and [bookmark the print](../../../dist/world/bookstall.mjs). | [672](../../../docs/specs/672-nile-cards.md) proposes bounded magnification and more than one defensible interpretation. Keep Paris’s single-answer checker local. No general archive drawer exists yet. |
+| Observe and record · S1, S2, S3, S7, M6 | Dot’s [garden book](../../../dist/world/garden-core.mjs) at `farm` distinguishes zero, skipped and lost observations. At `marsh` inspect [water levels](../../../dist/world/reed-core.mjs) and [herons](../../../dist/world/herons.mjs). | I2 proposes tallying checks at the Loft instead of counting birds. Food webs and identification keys would need their own actions. |
+| Order, repeat or predict · C1, M4, M5, M7, L2 | At `farm` [wind Bobbin](../../../dist/world/clockwork-core.mjs). At `ribbon` [repeat a tune](../../../dist/world/ribbon-core.mjs). | A missing tile can use a saved tune. A sensor or opponent needs a rule. The [Borrowed Sorter](../../../dist/borrowed-sorter-core.mjs) is Library code. The mouse cannot learn, sort features or execute an editable program. |
+| Rehearse and project · E4, E5, S6, S8, L2 | Sequence cues in the [Loft](../../../dist/world/loft.mjs) at `cafe` and move [Wick’s lamp](../../../dist/world/shadow.mjs) by the cauldron at `farm`. | A quiet beat needs local duration arithmetic and a silent display. A moving shadow alone cannot model seasons or orbits. |
 
-Both passes independently reproduced the exact same structural figures at `a37581d5` (Marble pin `96a7933`):
+For act-by-act ideas use [Claude §2.2](I4-recurring-carriers-claude.md) by **name**, as its numbers differ from Neon’s. Retain the [strand families](../../../docs/six-act-strands.md) separately from stop IDs. The [I1 sequence](I1-five-strands-synthesis.md) supplies story order. A topic can have more than one use.
 
-- **1,590** pinned topics across **26 strands / 54 domains**; **109** mapped in `topic-coverage.csv`.
-- **1,307** distinct pinned topics referenced across the **130** rows of `factory/packs.json` (1,292 in 119 packs; 65 in 11 kinds).
-- **283** pinned topics appear in **zero** packs or kinds — and **159 of those 283 (56%)** sit in just four strands: **L3** (88/88), **L1** (37/37), **C1** (19/21), and **L2** (15/18).
-- **Verified codebase correction (Claude catch, confirmed in [`dist/world/cauldron.mjs`](../../../dist/world/cauldron.mjs#L631)):** Bobbin's clockwork window (`attachClockwork`) is mounted in the walkable **`farm`** yard on `main`, not at `cafe`. Both I1's C1 place lines and Neon's I4 table should update that stop to `farm` once confirmed (§5).
+- **Acts I–II.** Keep simple payments, measures and patterns available. Use the archive and jar visits as the first reuse trials. Only Bobbin’s shop-window proposals C1-E1 and C1-E2 move from `cafe` to `farm`. Keep L2-E2 at `ribbon`.
+- **Acts III–IV.** Keep C1-E3 at `marsh` and C1-E4 at `cafe`. Try [I3’s source comparisons](I3-far-places-synthesis.md) at the desk. For S8, try the glass for close evidence, the bank or mill for layers and the lamp or stage for the sky. State the model’s limits before proposing a new room.
+- **Acts V–VI.** Keep C1-E5 at `vadoalto` and C1-E6 at `ferry`. Fairness comparisons need evidence across cases. Advanced measurement, physics and historical research can stay in specialist activities when the world supplies only a prompt.
 
----
+**Spaces to defer.** Try the globe as a prop at `ferry` in I1 S4-E1 (Act II). Moving its introduction to Act III would change the plan. [Léon’s bell boat](../../../dist/world/quay.mjs) plays at `saules`. The reed post also handles parcels at `vadoalto`. Neither supplies a globe. Defer a separate Post Office. Try Bramble’s border before a Sign Shop. For the Act IV Meeting and Gazette, first test whether existing stage or page controls can hold two accounts and let the player revise a reason. Bring a specific missing interaction to the owner before committing to another room.
 
-## 2. How Neon's 7 carriers and Claude's 8 carriers align
+## What changed after the first two topic passes
 
-Remarkably, both blind passes converged on the **exact same six built-toy foundations** already running in `dist/world/`. Every difference between the two maps comes down to **how to bundle the remaining two unbuilt/planned surfaces** (Post/Globe and Act IV Meeting/Gazette) and **whether systematic literacy/fluency/body packs belong in a world Sign Shop or behind the Library door**.
+- [Computing](../topic-triage/clockwork.json) returned **two partial fits at the farm, one at the archive and five without a home**. Repeating a wind predicts a distance. A reacting opponent can still follow a fixed rule. Keep later evidence about learning separate. A print’s credit can inform a discussion of provenance, but a lens cannot authenticate it.
+- [Money](../topic-triage/market.json) returned **three close, four partial and three without a home**. Try reversing the transaction. Currently the baker pays a dime for a six-cent seat and the player returns four cents. Let Pip instead buy a six-cent bun and check what comes back. Four pennies settle it, three leave Pip short, a nickel costs the baker a penny. Reuse `offer` from the orchard. The Loft currently sums coins locally. Supply the dish and let the player accept or correct it. A new ticket price alone leaves the role unchanged.
+- [I2](I2-kinds-of-play.md) ranks a border repaired from the saved ribbon tune, a tally of visits for Dot, then a quiet beat for the magpie. Keep systematic rhythm work in the Library. Its offline dependencies need checking before any stage adaptation. The owner chooses the next experiment.
 
-| Unified slot | Built status on `main` | Stops (`valley.json`) | Neon pass (7 carriers) | Claude pass (8 carriers) | Core tactile verbs & primary strands |
-| --- | --- | --- | --- | --- | --- |
-| **1. Counter, Cauldron & Market Till** | **Built** (`cauldron.mjs`, `counter.mjs`, `orchard.mjs`, `birthday.mjs`, `supper-scene.mjs`) | `farm`, `cafe`, `vadoalto` / `ribbon` | **C1** Counter/Cauldron/Till | **C1** Jug, scoop and coin | Scoop, pour, partition, scale, mix/heat, pay & make change → **M1, M2, M3, S5, L1** |
-| **2. Mill Workbench, Cart & Flood Post** | **Built** (`mill.mjs`, `mill-core.mjs`, `reed.mjs`) | `mill`, `marsh` | **C2** Mill Workbench, Flood Post & Sky Lamp | **C2** Mill workbench and cart | Measure, saw, fit, build/test ramps, circuits, levers, bank & rock models → **M5, S6, S7, S1** |
-| **3. Lucie's Bookstall, Brass Glass & Archive Drawer** | **Built** (`bookstall.mjs`, `glass.mjs`, `archive-core.mjs`) | `paris`, `cafe` | **C6** Bookstall, Glass & Archive | **C3** Brass glass and archive drawer | Inspect photos/objects, stamp provenance, file, compare two accounts, read at 3 lengths → **H1, H2, E3** (+ fossil/object close looks in **S8**) |
-| **4. Field Records: Garden Book, Beds & Reed/Heron Logs** | **Built** (`garden-book.mjs`, `garden-scene.mjs`, `marsh-scene.mjs`, `reed.mjs`, `herons.mjs`) | `farm`, `woods`, `marsh`, `vadoalto` | **C3** Field Notebook, Garden Beds & Globe Wall *(local half)* | **C7** Records: garden book and reed post | Observe, slide markers, tally (true zero vs. blank), classify keys, food webs, local seasonal/weather logs → **S2, S3, M6, S1, S7** (+ negative numbers on flood post) |
-| **5. Clockwork Window, Bell Boat & Ribbon Gate** | **Built** (`clockwork.mjs`, `bell-boat.mjs`, `ribbon-scene.mjs`, `borrowed-sorter-core.mjs`) | **`farm`** *(corrected)*, `ribbon`, `ferry` | **C4** Clockwork Window, Bell Boat & Ribbon Gate | **C6** Card row and ribbon gate | Lay step/rule cards, wind & trace, debug mistakes, feature-sort tallies, ribbon patterns & formulas → **C1, M4, M7** (+ **L2** debugging, Programming ext.) |
-| **6. Story Loft & Wick's Shadow Lamp** | **Built** (`loft.mjs`, `shadow.mjs`, `moth.mjs`, `wick.mjs`) | `cafe` · Loft, `farm` · yard, `woods` | **C7** Story Loft *(+ lamp in C2)* | **C5** Stage and lamp | Order picture/cue cards, rehearse & perform aloud, move lamp/light to test shadows, seasons & waves → **E5, L2, S6** (light/sound), **S8** (sky/space) |
-| **7. Post, Parcels & Globe Wall** | **Partly built** (`bell-boat.mjs`, `reed.mjs`, `post-scene.mjs`, `quay.mjs`; **globe prop not built**) | `ferry`, `vadoalto`, `saules` | Split across **C3** (globe) & **C5** (Sign Shop/Post) | **C4** Post, parcels and the globe | Pin far places & biomes to globe, trace routes, address & pack parcels, cross-river correspondence → **S4** (70/77 topics!), **E4**, **M5** maps, **French/Spanish** notes |
-| **8a / 8b. The Two Architectural Forks (Open for Astra & Joshua)** | **Unbuilt** | `cafe` · square | **Fork A (Neon C5):** Keep **Sign Shop** in world for E1/E2/E4 (`119/119` packs routed). **Fork B (Neon C7):** Fold Act IV Meeting into Loft/Sketchbook (**7 total**). | **Fork A (Claude §3):** **Drop Sign Shop**; keep 17 systematic E1/E2/M1/S2 packs in the **Library** (`113/130` rows / `1,170` topics in world). **Fork B (Claude C8):** Separate **Meeting Table & Gazette** as **8th carrier** for Act IV (`L3`, `E5`, `H2-IV`). | See §4 and §5 below — deliberately left unresolved for owner + Astra review. |
+## Reproduce the inventory boundary
 
-**Key structural takeaway from Claude's Option D check:** What costs engineering and art maintenance is **built interactive bases**, not carrier umbrella labels. Because **six bases already play on `main`**, both Neon's 7-carrier map and Claude's 8-carrier map require **zero new screens for Act II**, **one new prop** (`ferry` globe wall) to unlock S4's 70+ topics in Act III, and **one Act IV situation** (meeting table / Gazette) when Act IV is specified.
+At Marble `96a7933`, join by topic ID across both arrays of [packs.json](../../packs.json). Claude §2.1 assigned 113 of 130 rows to possible homes, including proposed ones. Those rows name **1,170** distinct IDs. The other **17** name **197**, including 60 shared with the first group. The difference is **137** exclusive IDs. Neon’s wider routing gives ideas for application. Neither map establishes instruction or retires a pack.
 
----
+| Strand | Exclusive IDs | Contributing rows among the 17 |
+| --- | ---: | --- |
+| M1 | 49 | packs 210, 212 |
+| E1 | 32 | packs 210, 250, 252, 254, 263, 266, 268 |
+| E2 | 28 | packs 254, 259, 262, 266, 269 |
+| S2 | 26 | packs 148, 174, 234 |
+| M5 | 2 | pack 212 and kind 125 |
 
-## 3. Consolidated "Gaps no carrier covers" (two layers)
+These are **14 packs and three kinds**. Keep systematic reading, grammar, fluency and body instruction in the Library. Use a sign or letter for a different purpose in the valley. Preserve River Market (117) as a language destination, Sign Painter (125) as a visual extension and Out and About (128) as optional off-screen activity. The M5 references do not make a complete art course.
 
-Combining both passes reveals **two distinct layers of gaps** — one where both models agree 100%, and one genuine policy choice for Astra and Joshua:
+## What remains to investigate
 
-### Layer A · Hard off-screen / non-toy boundaries (100% consensus across both passes)
-No recurring world toy should pretend to teach or score these:
-1. **Physical handwriting & paper transcription (`E1`, 5 topics):** Adult-observed paper work via `kind-128` (*Out and About*); never a story gate.
-2. **Live human conversation, debate & community performance (`E5`, 21 topics & spoken *say-why*):** World Loft/Meeting can cue and rehearse, never record or grade speech; real audience at home (`pack-276`, Spec 666 §3).
-3. **Personal emotional, social & health reflection (`L3`, 88 un-specced topics & `S2` personal health):** Fictional town dilemmas stay in story scenes; never infer empathy, personality, or personal health from taps (`L3-VI`, `S2-VI`).
-4. **Real physical fieldwork, microscopy, wet chemistry & hazard safety (`S1`, `S2`, `S5-VI`, `S7-VI`, `kind-128`):** Model outputs never substitute for field evidence, physical microscopes, lab apparatus, or flood-safety advice.
-5. **Sustained whole-book reading & long-form composition (`E3-V/VI`, `E4-V/VI`):** Real books, paper/keyboard drafts, and human response (exceeds the world's 2-minute play budget).
-6. **Beyond-pin extensions (`H2-VI` non-European worlds, `C1` full programming, fluent `French`/`Spanish` destinations `kind-117`, `Music` `kind-115`, `Visual Art` `kind-125`, `Keyboarding`):** World toys can host a single different-use slice, not the full course.
-7. **Specialist advanced math & physics stretches (`M1` infinity, `M4` quadratics, `M5` trigonometry, `S6-V` quantitative circuits, `S8` radiometric dating/orbital math):** Calm Keeper's Desk / Library specialist rooms.
-8. **The 283 topics named by no pack (`L3` 88, `L1` 37, `C1` 19, `L2` 15, plus 124 across other strands):** Wait for `TOPIC-TRIAGE` before any carrier claims them (except `C1`/`L2` candidates already mapped in I1).
+Start with the 1,590 distinct IDs in the [six-act plan](../../../curriculum/six-act-topic-plan.csv). Subtract sets in this order, always from the remainder.
 
-### Layer B · The Library-vs-World boundary choice (17 packs / 137 topics — open in §5)
-Claude explicitly separated **17 systematic-instruction packs** (137 topics) out of the world carriers and kept them behind the **Library door**, whereas Neon routed them into world carriers (`C1`, `C3`, `C5`):
-- **Systematic phonics & spelling (`E1`, 32 topics):** `pack-250`, `pack-252`, `pack-254`, `pack-263`, `pack-266`, `pack-268` → Claude keeps in **Word Workshop** (Spec 49 §8 priority), using world signs/post only as Test 4 *different uses*.
-- **Explicit grammar & vocabulary (`E2`, 28 topics):** `pack-259`, `pack-262`, `pack-269` → Claude keeps lessons in Library, uses world letters/Gazette for application.
-- **Number fluency practice (`M1`, 49 topics):** `pack-210`, `pack-212` (+ `M2-II` table practice) → Claude keeps untimed in Library so world toys don't turn into covert drills.
-- **Human body systems (`S2`, 26 topics):** `pack-148`, `pack-174`, `pack-234` → Claude keeps in reviewed Library body rooms (leaving only the puppet frame `pack-159` on stage).
+| Remove | Removed | Left |
+| --- | ---: | ---: |
+| All IDs in either inventory array | 1,307 | 283 |
+| [Coverage rows](../../../curriculum/topic-coverage.csv) with status other than `not yet mapped` | 32 | 251 |
+| IDs in the 30 I1 playable-sequence rows only, excluding reserve notes | 26 | 225 |
+| IDs reviewed in the clockwork and market passes, including poor fits | 18 | **207** |
 
----
+Of the 207, L3 has 88, L1 has 26 and other strands have 93. C1 and L2 have none left **in this filter**. The eight no-fit rows from the two passes remain open design gaps. Keep L3 situations fictional and unscored. Start future triage with a bounded story need. Never translate this count into topics taught, mastered or deployed. Keep proposed upstream additions outside the pin.
 
-## 4. Converged build and consolidation sequence
-
-Both passes agree on the exact same **zero-new-screen-first** build order:
-
-1. **Prove the Act II milestone on built bases first (0 new screens):** Counter/Till (**#1**), Garden Book/Records (**#4**), and Story Loft (**#6**, I1's `L2-E1` playtest).
-2. **Unlock the remaining built bases for homeless strands (0 new screens):** Lucie's Brass Glass & Archive Drawer (**#3** → `H2-E1`, `S8-E1`, I3 Egypt treaty), Clockwork Window & Ribbon Gate (**#5** at `farm` → `C1-E1`, `M4`, `M7`), and Mill Workbench (**#2** → S7 rock/fossil bridge for S8, plus M5/S6/S7).
-3. **Add one new world prop (`ferry` globe wall) for Carrier #7:** Unlocks `S4` (70+ topics) alongside already-built Léon's boat and Nuria's parcel table before deciding whether a separate Post Office screen is ever needed.
-4. **Defer Act IV Meeting Table / Gazette (#8) until Act IV is specified**, and fold `PACK-RECON` decisions directly into Spec 667's existing `world_home` field rather than creating a new registry.
-5. **Author world-native packs for un-specced life/computing strands** (`C1`, `L1`, `L2`, and strictly non-scoring `L3` town dilemmas) only after `TOPIC-TRIAGE` runs on the 283 unnamed topics.
-
----
-
-## 5. Open questions for Astra and Joshua (unresolved by design)
-
-1. **Carrier count (6 built now vs. 7 vs. 8):** Adopt the **6 built bases** now and add **#7 (Globe/Post)** in Act III and **#8 (Meeting Table/Gazette)** in Act IV (Claude)? Or merge Meeting/Gazette into Loft/Sketchbook to stay at **7 carriers** (Neon)?
-2. **Sign Shop & the 17 Library-kept packs (Layer B):** Drop the Sign Shop as a world carrier and keep systematic `E1` phonics (Word Workshop), `E2` grammar, `M1` fluency, and `S2` human-body packs behind the **Library door** — using world signs/post strictly as Test 4 *different uses* (Claude)? Or build the Sign Shop (`Spec 610`) as a world literacy carrier (Neon)?
-3. **Dedicated Post Office screen:** Is a separate Post Office screen needed at all once Léon's bell boat (`ferry`/`saules`), Nuria's parcel table (`vadoalto`), and the `ferry` globe wall already carry letters and parcels?
-4. **Carrier ceiling rule for `PACK-RECON`:** Require every future `PACK-RECON` output to map into the approved carrier set, `kind-128` (off-screen), or the Library door — requiring owner sign-off before adding any new world toy?
-5. **`TOPIC-TRIAGE` priority:** Run `TOPIC-TRIAGE` first on the **283 unreferenced topics** (especially `L1`, `L2`, `L3`, `C1`) before triaging the 1,307 topics already covered by `factory/packs.json`?
-6. **Two placement confirmations:**
-   - Confirm **`farm`** as the stop for Bobbin's clockwork window (matching `dist/world/cauldron.mjs:631`), amending I1's `cafe` line.
-   - Confirm splitting **`S8`** across built bases (sky/space on lamp/stage + fossils on glass/bank) rather than creating an extra observatory or dig toy.
-   - Keep `kind-115` (Bell Studio / Rhythm) behind the Library door with only a sound/stage bridge in the world until I2 rules on all eleven kinds of play?
+For each new assignment use the [lesson brief](../../lesson-brief.md). Compare the two reuse trials [only after both have tested builds](../../orders/lesson-reuse/INVESTIGATE-lesson-reuse.json). Do not infer shared runtime code from a shared way of describing a lesson.

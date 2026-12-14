@@ -1,6 +1,6 @@
 # I4 · Recurring toys as carriers
 
-**Investigation brief:** [Spec 667 §6](../../../docs/specs/667-task-factory.md) · **Seat:** Neon (independent Tier A-deep pass)  
+**Investigation brief:** [Spec 667 §6](../../../docs/specs/667-task-factory.md) · **Seat:** Neon (independent Tier A-deep pass)\
 **Pinned repo revision:** `a37581d5` (`origin/main`, 2026-12-13) · **Marble pin:** `96a7933` (1,590 topics across 26 strands / 54 domains) · **Pack inventory:** [`factory/packs.json`](../../../factory/packs.json) (119 packs + 11 kinds of play) · **Owner external audit checked:** transfer audit and strand/topic ledgers (kept outside the repo; aggregate counts cross-checked against `main`, no private notes imported).
 
 **Input gap stated upfront:** [Spec 667 §6](../../../docs/specs/667-task-factory.md) notes that I4 normally reads `TOPIC-TRIAGE` outputs. At `a37581d5`, no `factory/out/topic-triage/` outputs exist on `main`. Rather than block or fabricate triage records, this memo derives a reproducible structural triage directly from [`curriculum/six-act-topic-plan.csv`](../../../curriculum/six-act-topic-plan.csv), [`curriculum/topic-coverage.csv`](../../../curriculum/topic-coverage.csv), [`factory/packs.json`](../../../factory/packs.json), the built world scenes in `dist/world/`, and the owner's external audit counts. When `TOPIC-TRIAGE` batches later run, their per-topic placements should bind directly into the seven carrier slots below.

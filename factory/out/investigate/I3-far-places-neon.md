@@ -1,6 +1,6 @@
 # I3 · Far places, honestly
 
-**Investigation brief:** [Spec 667 §6](../../../docs/specs/667-task-factory.md) · **Seat:** Neon (independent Tier A-deep pass)  
+**Investigation brief:** [Spec 667 §6](../../../docs/specs/667-task-factory.md) · **Seat:** Neon (independent Tier A-deep pass)\
 **Pinned repo revision:** `a37581d5` (`origin/main`, 2026-12-13) · **Marble pin:** `96a7933` (`curriculum/marble/topics.json`, 1,590 topics; `dependencies.json`, 3,221 edges) · **Upstream research checked:** `teaching-research.json` at `d0e6832` (paraphrased only, CC BY-SA 4.0) · **Jane checked:** `LESSONS.md` at `c29aa5a` (studied only; no code, prose, bosses, medals, points, streaks or locks adopted).
 
 **Scope boundary:** Investigation memo only. Changes no runtime code, saved state, existing specs, or deployments. Every encounter below proposes candidate Marble IDs and design rules; nothing claims topic coverage until a slice spec is independently reviewed, cleared through the source panel, and observed in play under [Spec 666 §2](../../../docs/specs/666-learning-in-the-world.md).

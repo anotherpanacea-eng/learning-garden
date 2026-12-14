@@ -1,91 +1,80 @@
-# I3 · Far places, honestly (draft synthesis)
+# I3 · How the world reaches Willowbank
 
-**Status:** Draft synthesis of two independent Tier A-deep blind passes off `origin/main` (`a37581d5`, 2026-12-13): [Neon's pass](I3-far-places-neon.md) (`f2a4ebde`) and [Claude Opus 5.5's pass](https://github.com/anotherpanacea-eng/learning-garden/blob/f21cebeb1ffbff0fe59996f50f303d01d02d9a58/factory/out/investigate/I3-far-places-claude.md) (`f21cebeb`). Both original memos stand untouched. **All open owner questions (§5) remain open for discussion with Astra and Joshua — nothing here is pre-decided, built, or claimed as taught.**
+**Factory guidance · 14 December 2026.** Use this record with the [lesson brief](../../lesson-brief.md) and [I4 reuse map](I4-recurring-carriers-synthesis.md). It reconciles [Claude’s investigation](I3-far-places-claude.md) and [Neon’s investigation](I3-far-places-neon.md) at `a37581d5` against the [I1 sequence](I1-five-strands-synthesis.md) and [Nile proposal](../../../docs/specs/672-nile-cards.md) on `269285f2`. The examples are planning candidates. No act moves, permissions to use images, new farm fields or curriculum completions follow from this record.
 
-Docs only: changes no runtime code, saved state, existing specs, or deployments. Pinned Marble files at `96a7933` (`topics.json`, `dependencies.json`), upstream `teaching-research.json` at `d0e6832` (paraphrased only, CC BY-SA 4.0), Jane `LESSONS.md` at `c29aa5a` (studied only; no bosses, medals, points, streaks, timers, or locks adopted).
+## Twelve decisions for writers
 
----
+### Far places and people today
 
-## 1. Where both passes converged (high-confidence core)
+1. **Let the world arrive at the valley.** The story whale asks a question. A named map, photograph, parcel or book helps answer it. Label Willowbank fiction, real evidence and simplified models separately. A fictional port never stands in for a real location.
+2. **Identify the speaker.** Real communities speak through attributed, published material. Never invent a first-person letter or recruit a neighbour to impersonate someone from a living community.
+3. **Use the community’s own names.** Check spelling, diacritics, pronunciation and translation against a named source. Place the account in a particular time and place. Include contemporary life and differences within communities.
+4. **Show knowledge as human work.** People test, choose, invent and share. Keep that knowledge out of magic schools, recipes for spells and animal adaptation puzzles.
+5. **Keep people out of dress-up and collection games.** No sacred objects, patterned costumes or ceremonies as rewards or props. Credit local expertise in exploration stories. Let the player handle evidence rather than sort people.
+6. **Start from a fictional need.** Trace a food from Ember’s table or compare daylight with the valley’s. Never solicit a household’s diet, location or routine. Show local agency in conservation. Rewrite research prompts for this setting.
 
-Running blind against [Spec 667 §6](../../../docs/specs/667-task-factory.md), [Spec 666 §4](../../../docs/specs/666-learning-in-the-world.md), [Spec 120 §11](../../../docs/specs/120-keeper-of-the-ways.md), and the landed [I1 synthesis](I1-five-strands-synthesis.md), both models independently reached the same structural core:
+### History and evidence
 
-1. **The hard provenance membrane:** Willowbank, its cast, Vadoalto, Les Saules, and the sky whale stay explicitly fictional. The whale asks questions and never flies the child to real communities or eras. Real places and historical worlds arrive only through labelled artefacts (postcards, parcels, maps, museum objects, and traveling books) carrying explicit provenance lines. Nobody in the cast belongs to a real living people, and no slice invents first-person dialogue or diaries for real people.
-2. **A Spec 49 §8 exception for Medieval Worlds Beyond Europe (`mt_eosO26KE-Z`):** Both passes flagged that pin `96a7933` gates `mt_eosO26KE-Z` behind `mt_Zy-CKUkq34` (*The Crusades*) → `mt_LuwHnQItF_` (*The Medieval Church*) → `mt_PThM5P7Umd` (*Village Life*), forcing non-European medieval history to wait on European religious wars. Claude additionally noted that Marble's own Crusades research points to Iberian and Sicilian translation centres — not battlefield encounters — as the primary bridge for Arabic scholarship into Latin Europe. Both recommend preserving the pinned edge transparently in audits and requesting a [Spec 49 §8](../../../docs/specs/49-six-act-curriculum.md) documented exception (kept open in §5).
-3. **Extending Spec 117's multi-model panel — with hard honesty limits:** Both adapt [`docs/specs/117-spanish-river-market.md`](../../../docs/specs/117-spanish-river-market.md) and [`docs/reviews/117-spanish-panel/resolution.md`](../../../docs/reviews/117-spanish-panel/resolution.md) (3+ independent frontier providers, bound to text blob SHAs, recorded in `docs/reviews/`), add a **single-reviewer non-outvote rule** for factual/representation flags, require a human/Tier-A pass to open cited sources and confirm image rights, and state plainly that **three models are not three communities**.
+7. **Keep dates visible.** Place objects and accounts on a shared timeline. Compare different regions on their own terms. Never imply that two records describe the same moment merely because they appear together.
+8. **Orient before comparing.** Show location, direction and scale. Mark disputed boundaries and uncertain dates. Drop unsupported rankings and superlatives.
+9. **Attribute the claim.** Separate what someone did, what someone hoped and what a source says. Respect living religions. Avoid sacred enactments, depictions of the Prophet Muhammad and staged violence.
+10. **Ask what the object can show.** Name its maker or source where known, audience, date, present collection and limits. Identify replicas. Keep human remains out of the activity and wrapped figures out of Lucie’s magnified view. Never encode peoples by colour.
+11. **Give regions outside Europe substantive questions.** Do not force an encounter into the nearest unrelated Marble topic. Label extensions openly. Keep any prerequisite exception visible until the owner decides.
+12. **Vary the invitation.** After two consecutive history invitations about one region, offer another place or question. Keep previous visits open. Retain I1’s distinct Roman and Greek encounters. Any change to act order stays with the owner.
 
----
+## Source review before release
 
-## 2. Combined design rules (12 rules for S4 and H2)
+Adapt [117’s independent language review](../../../docs/specs/117-spanish-river-market.md) and [resolution record](../../../docs/reviews/117-spanish-panel/resolution.md) for factual and representation risks. This is a separate use of that method. A language review does not independently establish accuracy, permission or community endorsement.
 
-Each rule below merges the sharpest concrete clauses from both blind passes without inventing new mechanics.
+1. In the [existing source audit](../../../docs/source-audits/), pair each claim, label, translation and image with its scope and source. Use primary, museum or scholarly evidence. For a living community include material that community publishes for outsiders. Verify the specific group, location and date. Record rights and credit for each asset separately.
+2. Check pinned IDs, direct prerequisites, arithmetic, dates, copy and answer cues before sending the same revision and source list to three independent frontier reviewers from different providers. Ask each about facts, attribution and reuse, representation, and what the player can infer. Keep reports independent until all are in.
+3. Record the reviewed revision, prompt, findings by line and resolutions under [reviews](../../../docs/reviews/). A single serious representation objection stops that line. Revise or drop it. An override needs specific refuting evidence and an owner rationale. Resolve disputed facts from sources, qualify uncertainty or omit the claim. Recheck changed lines with context. Follow 117 separately for complete language companions and audio.
+4. Codex verifies that cited sources open and support the claims, and checks actual image rights before integration. Flag missing evidence. A working link or a low text-overlap count cannot establish either. For living-community material recommend a community-connected or specialist reader before broad release. The owner has not accepted residual risk from a model-only review. Keep those cards in planning pending that decision.
 
-### 2.1 S4 far places and living communities
+## Three candidate encounters and one reserve
 
-| # | Rule | Provenance |
+The five steps in each row follow [666 §2](../../../docs/specs/666-learning-in-the-world.md). The last column describes a proposed visible response on a later visit. A later slice must show how it survives sleep and an offline return. No generic collection of marks is assumed.
+
+| Visit and need | Handle | Optional demonstration, leaving the attempt alone | Different use | Lasting reaction to test |
+| --- | --- | --- | --- | --- |
+| **A · What can the agreement tell us?** Act IV, `paris`, H2-IV. Pip wants to print a victory headline. | Use the glass and place a claim and an agreement on a timeline. Label who says what. | Lucie distinguishes the date of a replica from the agreement it reproduces on a spare card. | Check two flood reports before proposing a Gazette headline. | After a player offers a caption, the librarian brings back a question about the source of the next headline. |
+| **B · Books over the mountains.** H2-III/VI and H1-II/III. Nuria has mixed up the labels for Baghdad, Mali and Song China. | Pair each record with a place and time, then inspect the source at `paris`. | Nuria matches one spare dated page to a timeline. | Find what two accounts of a single event agree on. Do not count three unrelated pages as corroboration. | After the player shares the display, Lucie brings a new page and offers a fresh choice of starting place. No city is inferred from a generic mark. |
+| **C · The two ends of the world.** Act III, `ferry`, S4-II/III. Bramble wonders if a page describing both poles alike is reliable. | Turn the proposed globe and compare sea and land cross-sections. Read separate, present-day accounts of Inuit and Sámi homelands. | Dot locates one labelled map feature on a spare copy. | Check how a photograph of a research station differs from a record of a homeland. | After the player offers a revised page, Bramble brings a question from another reader at the café. |
+| **Reserve · The seed box.** Act III, `farm` or `cafe`, S4-II/III. Ember needs to label ingredients. | Trace foods to plants and a region. | Show one worked plant-to-food match separately. | Ask what a food label cannot establish about ecological knowledge. Use separately sourced Yanomami and Baka accounts. | After a label is shared, Ember brings another ingredient with an incomplete label. |
+
+**A first for source work, not a shortcut past the Nile.** Start from [audit 165](../../../docs/source-audits/165-lighthouse-and-library.md). The [British Museum guide, Sallier III](https://www.britishmuseum.org/sites/default/files/2019-12/Large%20print%20guide_Troy.pdf#page=156) describes an Egyptian victory claim. The [UN catalogue](https://www.un.org/ungifts/en/replica-peace-treaty-between-hattusilis-and-ramses-ii) describes a copper replica of the later peace treaty. Ask which records an agreement and whether it establishes who won. Two treaty copies do not supply independent battle accounts. A genuine comparison of rival accounts needs another independently sourced account. Recheck the catalogue directly before production. These leads grant no image rights.
+
+**B depends on an owner decision.** Keep [audit 138](../../../docs/source-audits/138-keepers-of-books.md) and I1 H2-E6’s Act VI route by default. The proposed [49 §8](../../../docs/specs/49-six-act-curriculum.md) exception would introduce the records at `vadoalto` in Act III and compare them at `paris` in Act IV. A dated map and source lesson can orient the reader without using European religious history as the introduction. No exception has been granted and no prerequisite is a travel lock.
+
+**C and the reserve.** Start with [audit 153](../../../docs/source-audits/153-cold-shelf.md) and [audit 152](../../../docs/source-audits/152-up-through-the-canopy.md). Keep the two communities in each comparison distinct. Use credited real objects and photographs for evidence. Clearly identified diagrams of terrain, tools or plants can explain a model. Avoid invented portraits. The globe, new returns and specialist review are all outstanding.
+
+## Prerequisites are plans until the evidence exists
+
+[Marble dependencies](../../../curriculum/marble/dependencies.json) at `96a7933` give 16 direct hard edges for the 17 primary and recap topics below. Every right-hand ID is required by the left-hand topic. A dash means no direct hard edge. Each row is a candidate. None of the proposed support is counted as taught.
+
+| Visit | Topic | Direct hard prerequisites |
 | --- | --- | --- |
-| **S4-1** | **The valley never travels; the world arrives labelled.** Every card, map, and model carries an explicit provenance pill (*A story from Willowbank*, *A true thing about the world*, *A true thing about people today*, *A true thing from history*, *A made-up model*, *A simplified map, not to scale*) plus a source line naming maker and date. | Both passes; Spec 120 §11; `pack-138`, `pack-152` |
-| **S4-2** | **No cast member belongs to or voices a real living people.** Living peoples appear only in attributed, sourced non-fiction text; never invent first-person letters, diaries, or valley characters standing in for real communities. | Both passes; `pack-153` audit |
-| **S4-3** | **Present tense, authentic endonyms, modern life beside tradition.** Name each people in their own current terms (Inuit / Inuk, Sámi / Sápmi, Yanomami, Baka; never pejorative exonyms). Show contemporary towns, schools, languages, and self-led organizations alongside tested ecological knowledge; avoid flattening generalizations ("all Sámi herd reindeer", "everyone lives in snow houses"). | Both passes; `mt_rqalOvjkj3`, `mt_2zJ1NrGgYm` research (paraphrased) |
-| **S4-4** | **Knowledge, not magic — and people are not an adaptation.** Because Willowbank has spells and seven magic schools, Indigenous knowledge is **never** framed as a spell, magic school, potion ingredient, or mystery. Pair human tools with animal adaptations only to show the difference: people invent, choose, and share tools; animals inherit body features over generations. | Claude pass (unique catch) + Neon pass |
-| **S4-5** | **No costumes, sacred props, or colonial roleplay.** Traditional clothing, patterns, drums, joik, or ceremonies never become hats for the whale or Pip, dress-up games, or "pack your explorer kit" roleplay. Explorer stories name whose knowledge explorers relied on (e.g., Amundsen and the Netsilik Inuit) and never call inhabited places "discovered". *(Photo-only vs. tool/landscape art rule stays open in §5.)* | Both passes; `pack-153` audit; [Spec 662](../../../docs/specs/662-the-whales-hat.md) |
-| **S4-6** | **Willowbank anchors, calm agency, and scope-not-copy discipline.** Anchor food, daylight, and habitat prompts in Willowbank (Ember's café table, Bramble's orchard, Willowbank's June day) — never ask about a child's home, diet, bedtime, or location. Frame conservation calmly with communities as actors, never doom or rescue. Treat Marble's pinned topic descriptions as scope lists, not copy (e.g., `mt_rqalOvjkj3`'s description leans on the snow-house cliché its own research warns against). | Neon pass (Willowbank anchors) + Claude pass (scope-not-copy catch) |
+| A | Egyptian timelines and maps `mt_C3eNLQJlgt` | — |
+| A | Egypt and its neighbours `mt_NnlnxCx1DO` | `mt_5OxKnrGEMP` |
+| B | Medieval worlds beyond Europe `mt_eosO26KE-Z` | `mt_Zy-CKUkq34` (exception pending) |
+| B | Historical vocabulary `mt_VXcua6-txq` | — |
+| B | Evidence from the past `mt_9REmUc8r4D` | `mt_VXcua6-txq` |
+| B | Different accounts `mt_2GDBmKCJxs` | `mt_9REmUc8r4D`, `mt_VXcua6-txq` |
+| B | Questioning sources `mt_TTzJTF-OkG` | `mt_2GDBmKCJxs`, `mt_VXcua6-txq` |
+| B | Checking sources together `mt_wWlZoLQBR6` | `mt_TTzJTF-OkG`, `mt_VXcua6-txq` |
+| C | Locate poles `mt_4uPnLieBPN` | — |
+| C | Arctic and Antarctic `mt_aO018DkCun` | `mt_4uPnLieBPN` |
+| C | Comparing poles `mt_z9jn9HogfE` | `mt_aO018DkCun` |
+| C | Inuit and Sámi `mt_rqalOvjkj3` | `mt_z9jn9HogfE` |
+| Reserve | Rainforest definition `mt_FZ_ixwU1p1` | — |
+| Reserve | Location `mt_0u3QNroZ34` | `mt_FZ_ixwU1p1` |
+| Reserve | Foods `mt_s08-QxASd2` | `mt_FZ_ixwU1p1` |
+| Reserve | Peoples `mt_2zJ1NrGgYm` | `mt_FZ_ixwU1p1` |
+| Reserve | Ecological knowledge `mt_m43jiOAOCt` | `mt_2zJ1NrGgYm` |
 
-### 2.2 H2 historical worlds (beyond Europe included)
+**Entry after a skip.** Offer the support on the spot. Keep exploration open if the reader declines.
 
-| # | Rule | Provenance |
-| --- | --- | --- |
-| **H2-1** | **History stays in history; contemporaries on a shared timeline.** The cast reads, asks, and compares, never enters a historical scene. Place every society on a shared timeline alongside other regions (e.g., 800s Abbasid Baghdad, 960–1279 Song China, 1300s Mali/Timbuktu, 1377 Korea *Jikji*, 1450s Mainz) — never primitive-to-advanced stages. | Both passes; Spec 120 §11; `mt_eosO26KE-Z` research |
-| **H2-2** | **Orient the map first; preserve scholarly uncertainty and strip superlatives.** Locate Egypt in northeast Africa and show river flow direction before sites. State unknowns plainly ("early 1300s", Punt's exact location unknown, debate over *Bayt al-Ḥikma*'s building form) and reject folklore superlatives ("richest person ever", "first university", "Gutenberg invented printing"). | Both passes; `pack-134`, `pack-138`, `pack-156` |
-| **H2-3** | **Attribute beliefs and show two sides; respect living religions and keep violence off the page.** Use attributive voice ("People in Egypt believed…", "The king's wall claims…") for ancient beliefs and living religions alike. Living-religion rituals are never staged as play, sacred texts are never props, and the Prophet Muhammad is never depicted. Wars, conquests, and treaties show at least two attributed accounts without ranking peoples or religions; combat imagery and casualty counts stay out; sensitive notes stay brief and optional (`Keeper's note`). | Claude pass (living-religion & two-sides rules) + Neon pass (`pack-138`/`pack-153` gentle framing) |
-| **H2-4** | **Source before claim; object stewardship and zero colour-coding of people.** Show *who made it, when, for whom, how they knew, and where the object is kept today* before asking what it proves. No images of human remains or mummified bodies (never toys or jokes; respectful wording only). Never use skin colour to sort sides; royal captive imagery appears only as a labelled royal claim, never decoration. | Both passes; `pack-134`, `pack-229`; H2-V |
-| **H2-5** | **Beyond-Europe on its own footing + explicit beyond-pin extension path.** Do not force non-pinned societies (Indus Valley, Mesopotamia, Benin, Maya/Inca, Al-Andalus, Edo Japan, Pacific wayfinding) under mismatched Marble IDs. Keep the Crusades exception and beyond-pin H2-VI extension pathway explicit for owner decision (§5). | Both passes; [six-act-strands](../../../docs/six-act-strands.md) H2-VI |
-| **H2-6** | **Jane's history rotation adapted softly (no locks).** Offer at most two consecutive H2 visits on one world before rotating world or question, matching the map to the region and interleaving non-European worlds. Map Jane's "Your Place" thread onto the real Pyrenees/Spain/France archive packs of [Spec 120 §9](../../../docs/specs/120-keeper-of-the-ways.md) (Valencia 1957, Toulouse/Garonne flood marks, Paris 1910), never fictional Willowbank. Never lock earlier drawers. *(Whether Greece & Rome count as 1 region or 2 separate worlds remains open in §5.)* | Both passes; Jane `LESSONS.md` (`c29aa5a`) |
-
----
-
-## 3. Combined source-review method (`docs/reviews/<slice>-source-panel/`)
-
-This merges Neon's four-lens + automated pre-lint protocol with Claude's community-source floor and source-backed finding discipline onto Spec 117's existing directory layout.
-
-1. **Claim table & source floor (slice author, in `docs/source-audits/<slice>.md`):** Every factual claim, date, quantity, place name, translated term, and real image links to a primary, museum, or scholarly source (Wikipedia/commercial summaries may point the way but never stand alone). **For living communities, require at least one source published by the community itself** (own organization, parliament, or cultural body). Keep unfamiliar-language words few, copied verbatim from the cited source, with plain English beside each and full scholarly diacritics (`al-Khwārizmī`, `Ibn Baṭṭūṭa`, `al-ʿUmarī`) in the glossary/grown-up notes.
-2. **Automated pre-panel lint:** Deterministic scratch check before model runs: arithmetic and date spans, pinned Marble IDs, `dependencies.json` crosswalk closure, prompt ≤15 words / feedback ≤20 words, balanced option positions/lengths, zero age/grade/personal-identifier hits, and zero ≥8-word overlap with `teaching-research.json`.
-3. **Independent three-provider panel (`prompt.md`, `claude.md`, `openai.md`, `google.md`):** Three current frontier providers review the frozen text blob SHA + claim table + §2 checklist blind across four lenses: *(1) factual/chronological/numerical integrity*, *(2) provenance & CC BY-SA hygiene*, *(3) cultural/beyond-Europe/Indigenous representation*, *(4) child-copy & pedagogical alignment*. Every finding lists location, lens/kind, severity (`hard-block` vs. `advisory`), exact fix or drop, confidence, **and the cited source behind the finding** ("from memory" starts a source lookup, never a blind edit).
-4. **Resolution rules (`resolution.md`, bound to resolved SHA):**
-   - Consensus fixes apply directly.
-   - Factual disputes settle by primary/museum source; if scholarship is genuinely uncertain, adopt the more modest hedged wording or drop the claim.
-   - **Single-reviewer representation veto:** Any `hard-block` or representation flag from **even one provider** must be resolved by editing or dropping the line — never outvoted by the other two — unless a cited primary source refutes it AND an explicit owner note records the reason.
-   - Any later edit to a checked claim, date, map label, or cultural line re-triggers a targeted re-panel pass (as in Spec 117's second pass).
-5. **Two mandatory human gates models cannot clear alone:**
-   - **Live URL & rights verification:** A human or web-enabled Tier-A pass opens every source a reviewer cites and verifies public-domain/CC0/consent rights before art commits.
-   - **Community / specialist review limit:** Three frontier models share training biases and are **not** three communities; public community material is not endorsement. Whether living-peoples cards ship locally after the model panel or hold until a community-connected reader signs off stays open for Astra and Joshua (§5).
-
----
-
-## 4. Combined four-encounter sequence (zero overlap waste)
-
-Neon and Claude overlapped on two themes (Polar living peoples; Medieval Worlds Beyond Europe) and each contributed one distinct third encounter (Claude: **Egypt & neighbours — Two sides, one treaty**; Neon: **Rainforest ecological knowledge & everyday foods**). Together they form a clean **four-encounter sequence** covering all four hard honesty threads, ordered by build friction:
-
-| Order | Encounter (merged title) | Act & stop | Source pass(es) | Primary pinned IDs | Packs folded | Hard prereq status |
-| --- | --- | --- | --- | --- | --- | --- |
-| **1** | **Two sides, one treaty** (Egypt, Nubia, Punt & Kadesh) | Act IV · `paris` | Claude `I3-E2` | `mt_C3eNLQJlgt`, `mt_NnlnxCx1DO` | `pack-165`, `pack-156`, `pack-134`, `pack-133` | **Closed** via I1 `H2-E1`–`H2-E2` (0 exceptions; reuses built glass & drawer) |
-| **2** | **Books over the mountains / Three cities that kept the record** (Baghdad, Mali/Timbuktu & Song China) | Act III · `vadoalto` → `paris` (or Act IV–VI if §8 declined) | Claude `I3-E3` + Neon `I3-3` | `mt_eosO26KE-Z` + H1 sourcing (`mt_VXcua6-txq`, `mt_9REmUc8r4D`, `mt_2GDBmKCJxs`, `mt_TTzJTF-OkG`, `mt_wWlZoLQBR6`) | `pack-138`, `pack-133` | H1 chain **closed**; `mt_eosO26KE-Z → mt_Zy-CKUkq34` (*Crusades*) awaits **owner decision on §8 exception** |
-| **3** | **Who lives at the top of the world?** (Arctic homelands vs. Antarctic visitors) | Act III · `ferry` → `cafe` | Claude `I3-E1` + Neon `I3-1` | `mt_z9jn9HogfE`, `mt_rqalOvjkj3` (recapping `mt_4uPnLieBPN`, `mt_aO018DkCun`) | `pack-153`, `pack-227` | **Closed** via I1 `S4-E1`, `S4-E3` (needs globe prop + living-peoples review decision) |
-| **4** | **The seed box from the warm belt** (Rainforest foods & Yanomami/Baka ecological knowledge) | Act III · `farm`/`cafe` → `ferry` | Neon `I3-2` | `mt_s08-QxASd2`, `mt_2zJ1NrGgYm`, `mt_m43jiOAOCt` (recapping `mt_FZ_ixwU1p1`, `mt_0u3QNroZ34`) | `pack-152`, `pack-229` | **Closed** via I1 `S4-E1`, `S4-E2` (needs globe prop + living-peoples review decision) |
-
-**How the two overlapping encounters combine cleanly:**
-- **Books over the mountains + Keepers of Books (#2):** Use Claude's Act III `vadoalto` reed-post hook (Nuria's Spanish-side translation page carrying Arabic learning over the Pyrenees — matching Marble's own Crusades research!) as the entry beat, paired with Neon's `paris` follow-up (Lucie's magnifying glass over al-Umari, Ibn Battuta, and the Catalan Atlas + Shen Kuo's explicitly labelled made-up copying slider and `mill` algorithm/place-value link).
-- **Who lives at the top of the world? (#3):** Use Claude's story hook (Bramble's grandmother's book claiming nobody lives at either pole + present-day Nunavut and Sápmi photo cards) paired with Neon's structural cross-sections and tool-to-problem cards (*qajaq*, *qamutik*, *inuksuk*, herding as one livelihood among many) with a revisit at `cafe` Library stone shelf (`mt_itldWmVItr`).
-
-Full Five-Test blocks and line-by-line crosswalks stay verbatim in [Neon's pass](I3-far-places-neon.md) and [Claude's pass](https://github.com/anotherpanacea-eng/learning-garden/blob/f21cebeb1ffbff0fe59996f50f303d01d02d9a58/factory/out/investigate/I3-far-places-claude.md) for slice specs to draw from once §5 is decided.
-
----
-
-## 5. Open questions for Astra and Joshua (unresolved by design)
-
-1. **Living-community review gate (I3 #3 & #4):** After the 3-provider source panel + community-published source floor, hold Inuit/Sámi and Yanomami/Baka homeland cards at `household-draft-only` until a community-connected or specialist reader signs off before broad release (Neon's default), or accept the model panel with a stated residual risk as Spec 117 did for beginner Spanish?
-2. **Spec 49 §8 exception for `mt_eosO26KE-Z` (I3 #2):** Approve breaking the pinned `mt_eosO26KE-Z → mt_Zy-CKUkq34` (*The Crusades*) edge so Baghdad, Mali, and Song China enter in **Act III at `vadoalto`** (Claude) / **Act IV at `paris`** (Neon), leaving multi-side Crusades accounts as optional Act VI depth? Or keep the pinned chain in Act VI?
-3. **Greece & Rome in history rotation:** Treat Greece and Rome as **separate worlds in separate acts** (Neon, aligning with [I1 synthesis](I1-five-strands-synthesis.md)), or count Greece and Rome as **one Mediterranean region** under a 2-visit cap (Claude, matching Jane's example)?
-4. **Beyond-pin H2-VI historical worlds:** Open an explicit H2 extension pathway now (no invented Marble IDs; e.g., Al-Andalus/Pyrenees scholarship, Indus Valley/Mesopotamia, or Andes), or wait for a Marble `REPIN` first?
-5. **Imagery for real places and living peoples:** Restrict real living peoples, sacred sites, and museum artefacts strictly to credited real photographs/open-access museum images framed inside fictional postcards/pages (Claude — avoiding drawn portraits as higher caricature risk), or default to landscape/plant/tool art with no portraits of living people until consent is verified (Neon)?
-6. **Three vs. four first encounters:** Adopt all four combined encounters (putting Claude's Egypt treaty #1 first as lowest build friction, keeping Neon's Rainforest/Yanomami #4 alongside Polar #3), or pick a narrower subset of three?
+- A needs trade and economy. Follow the [full chain in Claude’s I3-E2](I3-far-places-claude.md) as a list of dependencies only. Neither proposed H2-E2 nor 672 closes it. Offer a labelled river map, an ordinary household contrasted with an elite outing, vocabulary, social roles and an example of trade. Keep the broader history topic open until these and the remaining links have been taught or explicitly supported.
+- B needs a dated map and a small example tracing vocabulary, evidence, accounts, authorship and comparison. Keep the Crusades edge open. A proposed exception covers only that edge.
+- C needs pole location, land and sea, then a side-by-side comparison. Offer labelled cross-sections even if S4-E1 or S4-E3 was skipped. A separate Antarctic research extension `mt_itldWmVItr` would add one edge to `mt_z9jn9HogfE` beyond the table.
+- The reserve needs a rainforest definition and map, then distinct accounts of people before any examples of knowledge. A food match alone cannot provide this support.
