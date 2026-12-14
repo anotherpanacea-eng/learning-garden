@@ -1,0 +1,482 @@
+{
+ "version": "v1",
+ "sourceCommit": "d0e68328407b5c60a45f1e40bc0ef3a4e601284e",
+ "basePin": "96a7933754af672e1bfdbf7ecb05c325860c6e0d",
+ "note": "Upstream edges whose topicId is pinned and whose prerequisiteId is a supplement topic. Suggestions only: they are not requirements of the pinned topics, and curriculum/marble/ is unchanged.",
+ "edgeCount": 79,
+ "dependencies": [
+  {
+   "topicId": "mt_167X6Ax8P7",
+   "prerequisiteId": "mt_4bc3EAxhlY",
+   "strength": "hard",
+   "reason": "Congruence criteria are exactly the sets of conditions that determine a unique triangle, and explaining why SSA fails uses the two-triangle case"
+  },
+  {
+   "topicId": "mt_167X6Ax8P7",
+   "prerequisiteId": "mt_B1lPmwJz0h",
+   "strength": "soft",
+   "reason": "formal triangle congruence criteria build on matching corresponding sides and angles"
+  },
+  {
+   "topicId": "mt_-1okUh0Jdv",
+   "prerequisiteId": "mt_yIk_4o0MOa",
+   "strength": "soft",
+   "reason": "Comparing information-text structures is supported by knowing text stages across subjects (re-pointed from retired Stages of texts across subjects)"
+  },
+  {
+   "topicId": "mt_1YwOCMMwD8",
+   "prerequisiteId": "mt_JEtvvsAQjQ",
+   "strength": "soft",
+   "reason": "probability enumeration with Venn/two-way tables and set notation builds on two-attribute sorting; enumeration/notation stay in 1YwO"
+  },
+  {
+   "topicId": "mt_2b6CB0w3Yx",
+   "prerequisiteId": "mt_w3_dissovoc",
+   "strength": "hard",
+   "reason": "Separating mixtures by filtering, sieving, and evaporating requires all three separation process terms"
+  },
+  {
+   "topicId": "mt_2bnXrfS4Iq",
+   "prerequisiteId": "mt_w3_elecvoc1",
+   "strength": "hard",
+   "reason": "Understanding current as charge flow and voltage as energy per charge requires these exact technical terms"
+  },
+  {
+   "topicId": "mt_2GDBmKCJxs",
+   "prerequisiteId": "mt_w4_histvoc1",
+   "strength": "hard",
+   "reason": "Recognising that different accounts exist requires 'source', 'perspective', and 'interpretation' vocabulary"
+  },
+  {
+   "topicId": "mt_3JgrHY221M",
+   "prerequisiteId": "mt_H4BfdHIdhD",
+   "strength": "soft",
+   "reason": "solving for an unknown builds on knowing what the symbol stands for"
+  },
+  {
+   "topicId": "mt_4IVWRAZoNC",
+   "prerequisiteId": "mt_w3_lifecycl",
+   "strength": "hard",
+   "reason": "Describing unique and diverse life cycles requires metamorphosis, gestation, larva, pupa vocabulary"
+  },
+  {
+   "topicId": "mt_4MFUAsbx_6",
+   "prerequisiteId": "mt_LBT-9jz7kR",
+   "strength": "soft",
+   "reason": "Naming straight and reflex angles supports measuring them in degrees"
+  },
+  {
+   "topicId": "mt_4V-vYhFUcm",
+   "prerequisiteId": "mt_w3_astrovoc",
+   "strength": "hard",
+   "reason": "Explaining moon phases requires 'lunar phases', 'waxing', 'waning', and 'eclipse' vocabulary"
+  },
+  {
+   "topicId": "mt_83KkBCtVyR",
+   "prerequisiteId": "mt_CCJpSSS3l8",
+   "strength": "soft",
+   "reason": "Reading nutrition labels supports dietary energy calculation (no reverse gate: label reading never depends on energy calculation)"
+  },
+  {
+   "topicId": "mt_8H2kO4k2B9",
+   "prerequisiteId": "mt_B1lPmwJz0h",
+   "strength": "soft",
+   "reason": "matching sides and angles within a shape supports judging equality (soft: B1lP has no GB context and is a supporting route)"
+  },
+  {
+   "topicId": "mt_8H2kO4k2B9",
+   "prerequisiteId": "mt_LBT-9jz7kR",
+   "strength": "soft",
+   "reason": "Classifying regular/irregular polygons benefits from angle estimation skills"
+  },
+  {
+   "topicId": "mt_9KmVWCuh5_",
+   "prerequisiteId": "mt_HlNSurPVDp",
+   "strength": "soft",
+   "reason": "Line graphs are one of the representation types referenced by Y6 representation fluency"
+  },
+  {
+   "topicId": "mt_9REmUc8r4D",
+   "prerequisiteId": "mt__F_i67waLN",
+   "strength": "soft",
+   "reason": "'Childhood then and now' supports 'Comparing old and new objects'"
+  },
+  {
+   "topicId": "mt_9REmUc8r4D",
+   "prerequisiteId": "mt_w4_histvoc1",
+   "strength": "hard",
+   "reason": "Understanding that everything we know comes from evidence requires 'evidence' and 'source' vocabulary"
+  },
+  {
+   "topicId": "mt_A1Xfu5p5KT",
+   "prerequisiteId": "mt_w3_lifecycl",
+   "strength": "hard",
+   "reason": "Comparing life cycles of mammals, amphibians, insects, and birds requires metamorphosis vocabulary"
+  },
+  {
+   "topicId": "mt_6oxQPNLHNv",
+   "prerequisiteId": "mt_bnwHo5wfCD",
+   "strength": "soft",
+   "reason": "Comparing mass and capacity indirectly precedes measuring them with scaled instruments"
+  },
+  {
+   "topicId": "mt_6oxQPNLHNv",
+   "prerequisiteId": "mt_e7tLi9SCIE",
+   "strength": "soft",
+   "reason": "Choosing smaller units for accuracy prepares for reading finer scale markings"
+  },
+  {
+   "topicId": "mt_AHAFw-atka",
+   "prerequisiteId": "mt_AHXePdicRf",
+   "strength": "soft",
+   "reason": "'Making multimodal texts' supports 'Layout and Formatting in Informational Writing'"
+  },
+  {
+   "topicId": "mt_anAe11HAEH",
+   "prerequisiteId": "mt_H4BfdHIdhD",
+   "strength": "soft",
+   "reason": "letters for unknowns build on symbol meaning"
+  },
+  {
+   "topicId": "mt_ArVBEpMAPk",
+   "prerequisiteId": "mt_TTH2ouwyTW",
+   "strength": "soft",
+   "reason": "Controlling variables is supported by planning safe test steps (re-pointed from retired Using equipment safely in tests)"
+  },
+  {
+   "topicId": "mt_AvrQauS_zX",
+   "prerequisiteId": "mt_w3_namforce",
+   "strength": "hard",
+   "reason": "Explaining gravity requires the force vocabulary: gravity, weight, non-contact force"
+  },
+  {
+   "topicId": "mt_b7T-CjOYUR",
+   "prerequisiteId": "mt_w1_advfract",
+   "strength": "hard",
+   "reason": "Simplifying fractions to simplest form requires 'simplest form' and 'common factor' vocabulary"
+  },
+  {
+   "topicId": "mt_bEvMBUv4eG",
+   "prerequisiteId": "mt_w4_egvocab2",
+   "strength": "hard",
+   "reason": "Describing Egyptian social hierarchy requires 'scribe', 'vizier', 'pharaoh', and related terms"
+  },
+  {
+   "topicId": "mt_C3eNLQJlgt",
+   "prerequisiteId": "mt_w4cUnN_SsQ",
+   "strength": "soft",
+   "reason": "Egyptian maps apply general map-reading skills"
+  },
+  {
+   "topicId": "mt_cJ8CeyRKKs",
+   "prerequisiteId": "mt_w4_egvocab2",
+   "strength": "hard",
+   "reason": "Describing mummification requires 'natron', 'canopic jar', 'sarcophagus', 'linen' vocabulary"
+  },
+  {
+   "topicId": "mt_Cqm8iy48UI",
+   "prerequisiteId": "mt_JEtvvsAQjQ",
+   "strength": "soft",
+   "reason": "completing/reading two-way tables (alongside timetables) builds on two-attribute organisation; timetable and journey-time calculation stay in Cqm8"
+  },
+  {
+   "topicId": "mt_DNYQLahbfa",
+   "prerequisiteId": "mt_3sE6fcAvkl",
+   "strength": "soft",
+   "reason": "the KS3 property-derivation bundle (incl. diagonals) builds on the focused diagonal investigation (focused extraction; DNYQ kept whole, soft back-reference only)"
+  },
+  {
+   "topicId": "mt_ds2TOtP8I1",
+   "prerequisiteId": "mt_w2_oralvis1",
+   "strength": "soft",
+   "reason": "Oral reporting connects to recitation and spoken presentation skills"
+  },
+  {
+   "topicId": "mt_ewmuMMPAzP",
+   "prerequisiteId": "mt_Bt-iORUzdO",
+   "strength": "soft",
+   "reason": "Renaming tens as ones underpins regrouping in addition and subtraction"
+  },
+  {
+   "topicId": "mt_fmm-P17Vka",
+   "prerequisiteId": "mt_qwFJvRRucu",
+   "strength": "soft",
+   "reason": "the statistics vocabulary claim defines and calculates the median"
+  },
+  {
+   "topicId": "mt_fmm-P17Vka",
+   "prerequisiteId": "mt_ryyJWULiP5",
+   "strength": "soft",
+   "reason": "statistics vocabulary builds on the mode concept"
+  },
+  {
+   "topicId": "mt_gv_uoHkdjR",
+   "prerequisiteId": "mt_w3_pangaea1",
+   "strength": "hard",
+   "reason": "Advanced plate tectonics depends on famous eruptions and Pangaea context"
+  },
+  {
+   "topicId": "mt_hBZwbst0ow",
+   "prerequisiteId": "mt_W3VOAuFwVw",
+   "strength": "hard",
+   "reason": "Constant-step sequences with negative or decimal steps extend the whole-number constant-step rule (find, state, continue)"
+  },
+  {
+   "topicId": "mt_hJW7hVflm3",
+   "prerequisiteId": "mt_A8pSrj0E-D",
+   "strength": "hard",
+   "reason": "The combined Similes & Metaphors goal includes identifying similes and explaining the shared quality and imagery (its evidence 1); the focused simile claim is that component and must be held first"
+  },
+  {
+   "topicId": "mt_i9rJbuFO3p",
+   "prerequisiteId": "mt_H4BfdHIdhD",
+   "strength": "soft",
+   "reason": "algebraic letters for unknowns build on symbol meaning"
+  },
+  {
+   "topicId": "mt_jIcgbCmziD",
+   "prerequisiteId": "mt_HF1t82HCJu",
+   "strength": "soft",
+   "reason": "Knowing text purposes supports reasoning about audience (from retired JWjS; soft because HF1t is AU-only and jIcg also serves GB)"
+  },
+  {
+   "topicId": "mt_JVVKT-_AD9",
+   "prerequisiteId": "mt_YrDlg_J4kQ",
+   "strength": "soft",
+   "reason": "Locating information across sources uses navigation of print and screen texts (re-pointed from retired Headlines, menus and links online)"
+  },
+  {
+   "topicId": "mt_K0Y15w48SY",
+   "prerequisiteId": "mt_B1lPmwJz0h",
+   "strength": "soft",
+   "reason": "understanding transformations preserve congruence builds on the concept"
+  },
+  {
+   "topicId": "mt_cFltwUQi-d",
+   "prerequisiteId": "mt_gC-6JXAG5S",
+   "strength": "soft",
+   "reason": "Halves, quarters and eighths by repeated halving lead into unit fractions"
+  },
+  {
+   "topicId": "mt_k7GOtslF-x",
+   "prerequisiteId": "mt_w3_namforce",
+   "strength": "soft",
+   "reason": "Force diagrams use labelled arrows, so learners need the names of forces (gravity, friction, air resistance, upthrust, contact/non-contact) to label them correctly"
+  },
+  {
+   "topicId": "mt_KbCCmLmxYN",
+   "prerequisiteId": "mt_HlNSurPVDp",
+   "strength": "soft",
+   "reason": "Interpreting visual information in non-fiction texts draws on line graph reading skills from Math"
+  },
+  {
+   "topicId": "mt_kgTN6yk4oE",
+   "prerequisiteId": "mt_w4_egvocab2",
+   "strength": "hard",
+   "reason": "Explaining how the pyramids were built requires pyramid, obelisk, and engineering vocabulary"
+  },
+  {
+   "topicId": "mt_KsKLVW_ssY",
+   "prerequisiteId": "mt_61Pa4Eksva",
+   "strength": "soft",
+   "reason": "Locating places on maps supports describing landforms (re-pointed from retired Picture maps)"
+  },
+  {
+   "topicId": "mt_lC_Q5mSL_I",
+   "prerequisiteId": "mt_F_zEAJ8VIo",
+   "strength": "hard",
+   "reason": "Representing numbers to 10,000 extends representing three-digit numbers to 1000"
+  },
+  {
+   "topicId": "mt_lFiDFPkVmH",
+   "prerequisiteId": "mt_w3_astrovoc",
+   "strength": "hard",
+   "reason": "Explaining seasons through axial tilt requires 'axis', 'tilt', 'orbit', 'solstice', and 'equinox' vocabulary"
+  },
+  {
+   "topicId": "mt_LMX-nZETLM",
+   "prerequisiteId": "mt_vPmPulZtJG",
+   "strength": "soft",
+   "reason": "'Words that show characters and places' supports 'Vivid Word Choices'"
+  },
+  {
+   "topicId": "mt_loEMaQ8kFA",
+   "prerequisiteId": "mt_w3_elecvoc1",
+   "strength": "hard",
+   "reason": "Applying rules for current, voltage, and resistance in series and parallel circuits requires all this vocabulary"
+  },
+  {
+   "topicId": "mt_lSFwVU7V9g",
+   "prerequisiteId": "mt_w4_egvocab2",
+   "strength": "hard",
+   "reason": "Explaining irrigation and the Nile delta requires 'delta', 'irrigation', 'shaduf' vocabulary"
+  },
+  {
+   "topicId": "mt_MewIRdzpzz",
+   "prerequisiteId": "mt_5J2quSTspi",
+   "strength": "soft",
+   "reason": "Reading I to XII on clock faces introduces the symbols I, V and X and the subtractive forms IV and IX before Roman numerals to 100"
+  },
+  {
+   "topicId": "mt_Mf-T-fYRLX",
+   "prerequisiteId": "mt_w3_dissovoc",
+   "strength": "hard",
+   "reason": "Understanding dissolving and solutions requires 'dissolve', 'solution', 'soluble', 'insoluble' from the process vocabulary node"
+  },
+  {
+   "topicId": "mt_HNOPGJYiRK",
+   "prerequisiteId": "mt_gC-6JXAG5S",
+   "strength": "soft",
+   "reason": "Quarter past/to links to a quarter of an hour (re-pointed from retired Fractions of time and events)"
+  },
+  {
+   "topicId": "mt_N1744276Zu",
+   "prerequisiteId": "mt_w4_pompeii1",
+   "strength": "soft",
+   "reason": "Pompeii is a key source of evidence discussed in this topic"
+  },
+  {
+   "topicId": "mt_obF-6VYRya",
+   "prerequisiteId": "mt_MRQcEvyPJv",
+   "strength": "soft",
+   "reason": "'Did it happen as predicted?' supports 'Changing Your Mind with Evidence'"
+  },
+  {
+   "topicId": "mt_OltpfaX7l6",
+   "prerequisiteId": "mt_w2_authreas",
+   "strength": "soft",
+   "reason": "Recognising purpose/stance from a text's words does not require mastering book anatomy or every reason-finding clause, especially for messages without covers; helpful context only"
+  },
+  {
+   "topicId": "mt_o_p-3tCxiM",
+   "prerequisiteId": "mt_w1_advfract",
+   "strength": "hard",
+   "reason": "Converting between mixed numbers and improper fractions requires both terms"
+  },
+  {
+   "topicId": "mt_pTz6u49fQt",
+   "prerequisiteId": "mt_69w5GVudJl",
+   "strength": "soft",
+   "reason": "Placing ancient Egypt on a timeline uses general timeline skills"
+  },
+  {
+   "topicId": "mt_Qcsl1Z1x0l",
+   "prerequisiteId": "mt_Amojd_oviu",
+   "strength": "soft",
+   "reason": "Judging source reliability supports assessing credibility in research writing"
+  },
+  {
+   "topicId": "mt_rxInpOQ74w",
+   "prerequisiteId": "mt_w1_intaddsb",
+   "strength": "hard",
+   "reason": "Multiplying/dividing negatives requires adding/subtracting negatives first"
+  },
+  {
+   "topicId": "mt_SH7QgFl8-v",
+   "prerequisiteId": "mt_B1lPmwJz0h",
+   "strength": "soft",
+   "reason": "checking an image is congruent builds on the congruence concept; grid transformations stay in SH7Q"
+  },
+  {
+   "topicId": "mt_snlqRCiA1R",
+   "prerequisiteId": "mt_ejht12jhm2",
+   "strength": "soft",
+   "reason": "Grid references that name cells precede plotting points with coordinates"
+  },
+  {
+   "topicId": "mt_SqhXQhAEUf",
+   "prerequisiteId": "mt_w1_convdec1",
+   "strength": "hard",
+   "reason": "Selecting and sequencing a conversion inside a problem draws on the unit-conversion procedure."
+  },
+  {
+   "topicId": "mt_U0waNfD8PB",
+   "prerequisiteId": "mt_dJOKkYMsCv",
+   "strength": "soft",
+   "reason": "Ordering numbers to 20 precedes comparing and ordering numbers to 120"
+  },
+  {
+   "topicId": "mt_UKmtuAsSLN",
+   "prerequisiteId": "mt_w3_dissovoc",
+   "strength": "soft",
+   "reason": "Describing dissolving and changes of state as reversible requires the vocabulary from the process terms node"
+  },
+  {
+   "topicId": "mt_v9uYnIY5-B",
+   "prerequisiteId": "mt_w3_astrovoc",
+   "strength": "soft",
+   "reason": "Describing the scale of the universe using light years and galaxies draws on this vocabulary"
+  },
+  {
+   "topicId": "mt_VtqvUORa8K",
+   "prerequisiteId": "mt_AHXePdicRf",
+   "strength": "soft",
+   "reason": "'Making multimodal texts' supports 'Multimedia Presentations'"
+  },
+  {
+   "topicId": "mt_VtqvUORa8K",
+   "prerequisiteId": "mt_w2_oralvis1",
+   "strength": "soft",
+   "reason": "Multimedia presentations builds on visual displays"
+  },
+  {
+   "topicId": "mt_Wzj1RETm9A",
+   "prerequisiteId": "mt_w3_climmods",
+   "strength": "hard",
+   "reason": "Evaluating decarbonisation pathways and geoengineering depends on climate science methodology and proxy evidence"
+  },
+  {
+   "topicId": "mt_xkn2sf93WJ",
+   "prerequisiteId": "mt_w3_hookelaw",
+   "strength": "hard",
+   "reason": "The Hooke's Law investigation requires knowing the law before planning the experiment"
+  },
+  {
+   "topicId": "mt_xsk3iuNVVI",
+   "prerequisiteId": "mt_oX753JF2Ub",
+   "strength": "soft",
+   "reason": "'How images are framed' supports 'Multimedia elements in texts'"
+  },
+  {
+   "topicId": "mt_XSXnTQoQ4l",
+   "prerequisiteId": "mt_qwFJvRRucu",
+   "strength": "soft",
+   "reason": "the averages-and-range bundle uses the focused median procedure (extracted foundation, soft as in G2 extractions)"
+  },
+  {
+   "topicId": "mt_XSXnTQoQ4l",
+   "prerequisiteId": "mt_ryyJWULiP5",
+   "strength": "soft",
+   "reason": "choosing among mean/median/mode builds on finding the mode; integrated use stays"
+  },
+  {
+   "topicId": "mt_Xt1cRqaBOW",
+   "prerequisiteId": "mt_JEtvvsAQjQ",
+   "strength": "soft",
+   "reason": "Venn sorting of quadrilateral classes builds on two-attribute sorting; shape hierarchy stays in Xt1c"
+  },
+  {
+   "topicId": "mt_Y9k86G8BBT",
+   "prerequisiteId": "mt_w3_namforce",
+   "strength": "hard",
+   "reason": "Identifying air resistance, water resistance, and friction requires these force terms"
+  },
+  {
+   "topicId": "mt_yNGrY9xJ8Y",
+   "prerequisiteId": "mt_w4_egvocab2",
+   "strength": "hard",
+   "reason": "Using tomb paintings and artefacts as evidence requires 'artefact', 'tomb', 'archaeologist' vocabulary"
+  },
+  {
+   "topicId": "mt_yTWxkzzoOZ",
+   "prerequisiteId": "mt_H4BfdHIdhD",
+   "strength": "soft",
+   "reason": "writing an equation with a symbol for the unknown builds on its meaning"
+  },
+  {
+   "topicId": "mt_Nj32xtOhno",
+   "prerequisiteId": "mt_w4_romchr01",
+   "strength": "hard"
+  }
+ ]
+}
