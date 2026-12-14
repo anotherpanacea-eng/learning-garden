@@ -1,7 +1,9 @@
 import {showPicture} from './paint.mjs';
 import {paintShow} from './loft-stage.mjs';
 import {plans, sighting} from './garden-core.mjs';
-import {offers} from './loft-core.mjs';
+import {offers, lateGuests, lateDemo, lateReply} from './loft-core.mjs';
+import {adjust, addBatch, checkTray} from './birthday-core.mjs';
+import {paintJar} from './birthday-jars.mjs';
 
 const cues = {light: 'Light', hat: 'Hat', bow: 'Bow'};
 const lines = ['That’s my best hat!', 'A boat for a duck!', 'Encore!'];
@@ -58,15 +60,40 @@ const markup = `
     <p>Four ducks are thirsty. Set out a cup for each.</p>
     <div class="loft-row"><button id="loft-pour">Add a cup</button><button id="loft-empty">Take one back</button></div>
     <p id="loft-tray" role="status"><span aria-hidden="true"></span><span></span></p>
+    <button id="loft-card" hidden>Use Ember’s card for the late pair</button>
+    <div id="loft-late" hidden>
+      <h3 id="loft-late-title" tabindex="-1">Ember’s card · one batch for a pair</h3>
+      <p id="loft-late-words"></p>
+      <p id="loft-fold" hidden><span aria-hidden="true"><i></i><i></i><i></i></span>Dot folds your party card so only one of its three batches shows.</p>
+      <p>One batch is 100 mL of cloud-water and 150 mL of star-water, in separate jars.</p>
+      <div class="loft-row" id="loft-jars">${['cloud', 'star'].map(kind => `
+        <div class="loft-jar">
+          <strong>${kind === 'cloud' ? 'Cloud-water' : 'Star-water'}</strong>
+          <canvas width="420" height="356" aria-hidden="true"></canvas>
+          <b id="loft-${kind}-ml"></b>
+          <div class="loft-row"><button data-scoop="${kind}" data-delta="1" aria-label="Add 50 mL of ${kind}-water">+ 50 mL</button>
+          <button data-scoop="${kind}" data-delta="-1" aria-label="Take 50 mL of ${kind}-water back">− 50 mL</button></div>
+        </div>`).join('')}
+      </div>
+      <div class="loft-row" id="loft-mix"><button id="loft-batch">Add one batch</button><button id="loft-clear">Empty</button>
+      <button id="loft-serve">Set out the tray for 2</button></div>
+      <p id="loft-late-reply" role="status"></p>
+      <div id="loft-example" hidden>
+        <p id="loft-late-step" role="status"></p>
+        <div class="loft-row"><button id="loft-late-next">Next</button><button id="loft-late-back">Back to my jars</button></div>
+      </div>
+      <div class="loft-row" id="loft-late-exits"><button id="loft-ember">Show me with Ember’s card</button><button id="loft-leave">Leave it</button></div>
+    </div>
     <details><summary>Show me with pairs</summary>Two ducks make a pair. Set two cups together for them. Two pairs need four cups. A third pair will need two more.</details>
   </section>`;
 
 export function attachLoft(scene, round, farms, refresh, audio) {
-  let dialog, stop, opener, hush;
+  let dialog, stop, opener, hush, drop;
   function close() {
     if (!dialog) return;
     stop?.();
     hush?.();
+    drop?.();
     dialog.close();
     dialog.remove();
     dialog = null;
@@ -243,15 +270,110 @@ export function attachLoft(scene, round, farms, refresh, audio) {
       get('tray').firstElementChild.textContent = '☕ '.repeat(cups);
       get('tray').lastElementChild.textContent = (cups === 1 ? '1 cup. ' : cups + ' cups. ') + (!late ? 'Four seats.' :
         cups === 6 ? 'All six ducks have a drink!' : 'A late pair waddles in. Now there are six seats.');
-      get('empty').disabled = !cups;
-      get('pour').disabled = cups >= 8;
+      // Cups pause while Ember's card is out. The card stays for the rest of the visit.
+      get('empty').disabled = !cups || Boolean(mix);
+      get('pour').disabled = cups >= 8 || Boolean(mix);
+      get('card').hidden = !late || Boolean(mix);
     }
     get('pour').onclick = () => pour(1);
     get('empty').onclick = () => pour(-1);
+
+    // Spec 673. Ember's recipe for the two late ducks, on a tray that lives
+    // only while the strip is open. Nothing here is saved or counted.
+    let mix = null, lesson = -1, shown = {cloud: 0, star: 0};
+    const jars = {}, reply = get('late-reply');
+    drop = () => Object.values(jars).forEach(end => end?.());
+    function fill(amounts, animate) {
+      dialog.querySelectorAll('.loft-jar canvas').forEach((jar, i) => {
+        const kind = i ? 'star' : 'cloud', amount = amounts[kind], from = shown[kind];
+        jars[kind]?.();
+        jars[kind] = showPicture(scene, jar, paintJar, {kind, amount, from}, animate && from !== amount ? 520 : 0);
+        get(kind + '-ml').textContent = amount + ' mL';
+      });
+      shown = amounts;
+      const guided = lesson >= 0;
+      each('[data-scoop]', b => {
+        const amount = mix[b.dataset.scoop];
+        b.disabled = guided || (b.dataset.delta === '1' ? amount === 500 : amount === 0);
+      });
+      for (const id of ['batch', 'clear', 'serve', 'ember']) get(id).disabled = guided;
+      get('clear').disabled ||= !mix.cloud && !mix.star;
+    }
+    function change(next) {
+      reply.textContent = '';
+      if (!next) {
+        reply.textContent = 'A whole batch won’t fit. Both portions must fit, so nothing went in.';
+        return;
+      }
+      const focus = document.activeElement;
+      mix = next;
+      fill(mix, true);
+      if (focus?.disabled) focus.closest('.loft-row').querySelector('button:not(:disabled)')?.focus();
+      const note = 330 + (mix.cloud + mix.star) / 2;
+      audio.playSound(note, note + 100, .18, 'pluck');
+    }
+    get('card').onclick = () => {
+      mix = {cloud: 0, star: 0};
+      shown = mix;
+      lesson = -1;
+      const kept = given.includes('birthday');
+      get('late-words').textContent = kept ? '“I kept your birthday plan!” says Dot. “Can we use it just for these two?”' :
+        '“Ember left this card at the counter,” says Dot. “One batch is one pair.”';
+      get('fold').hidden = !kept;
+      get('serve').textContent = 'Set out the tray for ' + lateGuests;
+      reply.textContent = '';
+      get('example').hidden = true;
+      get('late').hidden = false;
+      pour(0);
+      fill(mix, false);
+      get('late-title').focus();
+      get('late').scrollIntoView({block: 'nearest'});
+    };
+    each('[data-scoop]', b => b.onclick = () => change(adjust(mix, b.dataset.scoop, Number(b.dataset.delta))));
+    get('batch').onclick = () => change(addBatch(mix));
+    get('clear').onclick = () => { change({cloud: 0, star: 0}); get('batch').focus(); };
+    get('serve').onclick = () => {
+      const check = checkTray(mix, lateGuests);
+      reply.textContent = lateReply(check);
+      if (check.matches) audio.playSound(523, 784, .24, 'pluck');
+    };
+    // Ember's example uses its own tray. Leaving it puts the player's jars back.
+    function example(index) {
+      lesson = index < lateDemo.length ? index : -1;
+      const guided = lesson >= 0;
+      get('example').hidden = !guided;
+      get('late-exits').hidden = guided;
+      reply.hidden = guided;
+      if (guided) {
+        get('late-step').textContent = lateDemo[lesson].words;
+        get('late-next').textContent = lesson === lateDemo.length - 1 ? 'Done' : 'Next';
+        fill(lateDemo[lesson].tray, lesson > 0);
+        get('late-next').focus();
+      } else {
+        fill(mix, false);
+        get('ember').focus();
+      }
+    }
+    get('ember').onclick = () => example(0);
+    get('late-next').onclick = () => example(lesson + 1);
+    get('late-back').onclick = () => example(lateDemo.length);
+    function leave(refocus) {
+      if (!mix) return;
+      drop();
+      mix = null;
+      lesson = -1;
+      get('late').hidden = true;
+      get('example').hidden = true;
+      get('late-exits').hidden = reply.hidden = false;
+      pour(0);
+      if (refocus) get('card').focus();
+    }
+    get('leave').onclick = () => leave(true);
     pour(0);
     function visit(index) {
       each('section', (panel,i) => panel.hidden = i !== index);
       each('[data-door]', (b,i) => b.setAttribute('aria-pressed', i === index));
+      leave(false);
       if (index === 0) direct();
       else { stop?.(); hush(); step = -1; }
     }

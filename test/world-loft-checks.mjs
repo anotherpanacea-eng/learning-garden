@@ -97,3 +97,35 @@ const after = stage(['light','hat','bow'], 1, false, {mode: 'move', from: ['bow'
 assert.deepEqual(before.map(Math.round), [420, 512, 328]);
 assert.deepEqual(after.map(Math.round), [328, 420, 512]);
 console.log('Magpie: both bows in all six orders, Pip unchanged and Mira’s moving bow passed.');
+
+// Spec 673: Ember's recipe for the two late ducks, without a renderer.
+import {lateGuests, lateDemo, lateReply} from '../dist/world/loft-core.mjs';
+import {adjust, addBatch, checkTray} from '../dist/world/birthday-core.mjs';
+const zero = {cloud: 0, star: 0};
+const late = tray => checkTray(tray, lateGuests);
+assert.equal(lateGuests, 2);
+assert.deepEqual(late(zero), {cloud: -100, star: -150, matches: false});
+let uneven = zero;
+for (const kind of ['cloud', 'cloud', 'cloud', 'star', 'star']) uneven = adjust(uneven, kind, 1);
+assert.deepEqual(uneven, {cloud: 150, star: 100});
+assert.deepEqual(late(uneven), {cloud: 50, star: -50, matches: false});
+assert.equal(lateReply(late(uneven)), 'Cloud-water is 1 scoop over. Star-water is 1 scoop short.');
+const fixed = adjust(adjust(uneven, 'cloud', -1), 'star', 1);
+assert.deepEqual(late(fixed), {cloud: 0, star: 0, matches: true});
+assert.deepEqual(addBatch(zero), fixed);
+assert.match(lateReply(late(fixed)), /Save those two/);
+assert.equal(lateReply(late(adjust(zero, 'star', 2))), 'Cloud-water is 2 scoops short. Star-water is 1 scoop short.');
+// The example plays exactly that sequence on its own tray.
+assert.deepEqual(lateDemo.map(s => s.tray), [zero, uneven, fixed]);
+// Same recipe, different count: the whole café party of six needs three batches.
+assert.deepEqual(checkTray(uneven, 6), {cloud: -150, star: -350, matches: false});
+assert.deepEqual(checkTray(fixed, 6), {cloud: -200, star: -300, matches: false});
+assert.equal(checkTray(addBatch(addBatch(fixed)), 6).matches, true);
+// Jar limits: no scoop past 500 mL, and a batch that overflows one jar adds nothing.
+assert.equal(adjust({cloud: 500, star: 0}, 'cloud', 1), null);
+assert.equal(adjust(zero, 'star', -1), null);
+assert.equal(addBatch({cloud: 100, star: 400}), null);
+// Guests are audience ducks only. No line counts a performer.
+for (const words of [...lateDemo.map(s => s.words), lateReply(late(fixed)), lateReply(late(uneven))])
+  assert.doesNotMatch(words, /Mira|Pip|magpie|guest/i, words);
+console.log('Late pair: uneven pour, correction, example tray, party contrast and jar limits passed.');

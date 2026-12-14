@@ -121,6 +121,86 @@ def mira(page):
         unchanged()
 
 
+def ml(page):
+    return [page.locator('#loft-cloud-ml').inner_text(), page.locator('#loft-star-ml').inner_text()]
+
+
+def scoop(page, kind, times, delta='1'):
+    for _ in range(times):
+        page.locator(f'#loft [data-scoop={kind}][data-delta="{delta}"]').tap()
+
+
+def late_pair(page, kept):
+    """Spec 673: Ember's card for the two late ducks, after four cups, writing nothing."""
+    card, strip = page.locator('#loft-card'), page.locator('#loft-late')
+    reply, cups = page.locator('#loft-late-reply'), page.locator('#loft-tray')
+    expect(card).to_be_visible()
+    cups_before = cups.inner_text()
+    card.press('Enter')
+    expect(strip).to_be_visible()
+    expect(page.locator('#loft-late-title')).to_be_focused()
+    fits(page, '#loft')
+    expect(card).to_be_hidden()
+    expect(page.locator('#loft-pour')).to_be_disabled()
+    expect(page.locator('#loft-empty')).to_be_disabled()
+    expect(page.locator('#loft-fold')).to_be_visible() if kept else expect(page.locator('#loft-fold')).to_be_hidden()
+    expect(page.locator('#loft-late-words')).to_contain_text(
+        'I kept your birthday plan' if kept else 'Ember left this card at the counter')
+    expect(page.locator('#loft-serve')).to_have_text('Set out the tray for 2')
+    assert ml(page) == ['0 mL', '0 mL']
+    expect(page.locator('#loft [data-scoop=cloud][data-delta="-1"]')).to_be_disabled()
+    # The uneven pour swaps the portions; the check names each jar in scoops.
+    scoop(page, 'cloud', 3)
+    scoop(page, 'star', 2)
+    assert ml(page) == ['150 mL', '100 mL']
+    page.locator('#loft-serve').tap()
+    expect(reply).to_have_text('Cloud-water is 1 scoop over. Star-water is 1 scoop short.')
+    # Ember's example plays on its own tray, then gives the player's jars back.
+    page.locator('#loft-ember').press('Enter')
+    step, nxt = page.locator('#loft-late-step'), page.locator('#loft-late-next')
+    expect(nxt).to_be_focused()
+    fits(page, '#loft')
+    for i, want in enumerate([['0 mL', '0 mL'], ['150 mL', '100 mL'], ['100 mL', '150 mL']]):
+        expect(page.locator('#loft-cloud-ml')).to_have_text(want[0])
+        expect(page.locator('#loft-star-ml')).to_have_text(want[1])
+        expect(page.locator('#loft [data-scoop]:enabled')).to_have_count(0)
+        expect(reply).to_be_hidden()
+        expect(nxt).to_have_text('Done' if i == 2 else 'Next')
+        nxt.press('Enter')
+    expect(page.locator('#loft-ember')).to_be_focused()
+    assert ml(page) == ['150 mL', '100 mL']
+    # Leaving the example midway also restores the tray.
+    page.locator('#loft-ember').tap()
+    nxt.tap()
+    page.locator('#loft-late-back').tap()
+    expect(page.locator('#loft-ember')).to_be_focused()
+    assert ml(page) == ['150 mL', '100 mL']
+    scoop(page, 'cloud', 1, '-1')
+    scoop(page, 'star', 1)
+    page.locator('#loft-serve').tap()
+    expect(reply).to_contain_text('Save those two')
+    expect(cups).to_have_text(cups_before)
+    page.locator('#loft-clear').tap()
+    page.locator('#loft-batch').tap()
+    assert ml(page) == ['100 mL', '150 mL']
+    page.locator('#loft-leave').tap()
+    expect(strip).to_be_hidden()
+    expect(card).to_be_focused()
+    expect(cups).to_have_text(cups_before)
+    expect(page.locator('#loft-empty')).to_be_enabled()
+    # Each opening is fresh, and a door change drops an unfinished tray.
+    card.tap()
+    assert ml(page) == ['0 mL', '0 mL']
+    scoop(page, 'star', 3)
+    tap(page, 'Stage')
+    tap(page, 'Drinks')
+    expect(strip).to_be_hidden()
+    card.tap()
+    assert ml(page) == ['0 mL', '0 mL']
+    expect(reply).to_have_text('')
+    scoop(page, 'cloud', 2)
+
+
 def arrange(page, want):
     cues = page.locator('#loft-cues button')
     for i, cue in enumerate(want):
@@ -133,7 +213,7 @@ def arrange(page, want):
 
 def check_cap(page, early):
     """Look for the blue cap at Dot's head and the beak, independent of canvas antialiasing."""
-    counts = page.locator('#loft canvas').evaluate("""c => {
+    counts = page.locator('#loft-stage canvas').evaluate("""c => {
       const ctx = c.getContext('2d');
       function blue(x, y) {
         const pixels = ctx.getImageData(2*x - 49, 2*y - 50, 98, 60).data;
@@ -245,6 +325,23 @@ def morning(page, kept):
     expect(page.locator('#page-ledger')).to_be_focused()
     page.locator('#page-show').tap()
     expect(page.locator('#loft-magpie')).to_be_visible()
+    before = first['records'](page)
+    tap(page, 'Drinks')
+    expect(page.locator('#loft-card')).to_be_hidden()
+    for _ in range(4):
+        tap(page, 'Add a cup')
+    late_pair(page, kept=True)
+    page.locator('#loft-close').tap()
+    assert first['records'](page) == before
+    assert row(page)['progress']['story'] == kept
+    # The café keeps its own tray: the Loft's pour never reaches it.
+    page.locator('#page-birthday').tap()
+    expect(page.locator('#birthday-cloud-ml')).to_have_text('0 mL')
+    expect(page.locator('#birthday-star-ml')).to_have_text('0 mL')
+    page.locator('#birthday-close').tap()
+    page.locator('#page-show').tap()
+    tap(page, 'Drinks')
+    expect(page.locator('#loft-late')).to_be_hidden()
     page.locator('#loft-close').tap()
     first['close_story'](page)
     first['back_to_path'](page)
@@ -326,6 +423,7 @@ def early_play(browser, origin):
             for _ in range(2):
                 tap(page, 'Add a cup')
             expect(page.locator('#loft-tray')).to_contain_text('All six')
+            late_pair(page, kept=False)
     page.keyboard.press('Escape')
     expect(page.locator('#loft-open')).to_be_focused()
     assert first['records'](page) == before
