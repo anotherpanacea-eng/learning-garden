@@ -1,0 +1,57 @@
+{
+  "id": "TOPIC-TRIAGE-clockwork",
+  "type": "TOPIC-TRIAGE",
+  "tier": "B",
+  "inputs": {
+    "pins": {
+      "main": "3bd5a0a80d61f660d0c131c87e4ccce5e35f054c",
+      "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+    },
+    "seat": "Neon",
+    "files": [
+      "docs/specs/667-task-factory.md",
+      "docs/specs/666-learning-in-the-world.md",
+      "docs/specs/49-six-act-curriculum.md",
+      "docs/specs/120-keeper-of-the-ways.md",
+      "factory/out/investigate/I1-five-strands-synthesis.md",
+      "dist/world/content/valley.json",
+      "curriculum/marble/topics.json",
+      "curriculum/marble/dependencies.json",
+      "docs/six-act-strands.md",
+      "curriculum/six-act-topic-plan.csv",
+      "curriculum/topic-coverage.csv",
+      "factory/packs.json",
+      "factory/out/investigate/I1-five-strands-claude.md",
+      "docs/specs/642-the-clockwork-window.md",
+      "docs/specs/123-clockwork-mill.md",
+      "dist/world/cauldron.mjs",
+      "dist/world/clockwork-core.mjs",
+      "dist/world/clockwork.mjs"
+    ],
+    "topic_ids": [
+      "mt_AzTrT5ySCx",
+      "mt_jvJ35MmCvK",
+      "mt_u6SYiVx7FX",
+      "mt_fT4G0QloX5",
+      "mt_ZpCcTU8j_o",
+      "mt__AWSThGJ0d",
+      "mt_tzMr83pS8v",
+      "mt__LiAEHt9nk"
+    ],
+    "brief": "Check these eight C1 topics against the actual clockwork window at farm and other existing homes. Explain where winding a mouse illustrates a fixed instruction and where a different example is needed. Protect later I1 locations."
+  },
+  "output": "factory/out/topic-triage/clockwork.json",
+  "checks": [
+    "One row per supplied pinned ID with character, place, family, fit and a specific action grounded in a file or spec. Use null place, fit 0 and an open question for no fit.",
+    "Use existing stop IDs and the six-act strand families. Separate playable actions, proposals and gaps. Check prerequisites and do not infer learning from taps.",
+    "Explicitly separate predictable mechanisms, robots and learned behaviour. Defer topics that need external services."
+  ],
+  "accept": "Codex checks all IDs and reviews at least two rows, plus every disputed claim.",
+  "forbid": [
+    "Work outside the assigned output",
+    "Game, save or curriculum changes",
+    "Personal data, charges or publication",
+    "New AI services, recording or invented ids"
+  ],
+  "batch": "willowbank-next"
+}
