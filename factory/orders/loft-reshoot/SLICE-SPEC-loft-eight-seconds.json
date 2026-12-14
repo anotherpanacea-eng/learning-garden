@@ -1,0 +1,38 @@
+{
+  "id": "SLICE-SPEC-loft-eight-seconds",
+  "type": "SLICE-SPEC",
+  "tier": "A",
+  "inputs": {
+    "pins": {
+      "main": "ead2721754fc71c706a1b227a2d066a0857a230f"
+    },
+    "files": [
+      "dist/assets/town-film-take2.mp4",
+      "dist/assets/town-film-take2.vtt",
+      "dist/world/loft-stage.mjs",
+      "docs/specs/670-the-first-show.md",
+      "dist/world/celebration.mjs",
+      "docs/specs/299-town-film.md",
+      "docs/world-art-pass.md"
+    ],
+    "requires": [
+      "Codex confirms the comparison brief and reserves an unused spec number before writing."
+    ],
+    "seat": "Claude Opus",
+    "status": "Queued first for Codex dispatch",
+    "brief": "One eight-second shot plan and storyboard for the interval from 18 seconds inclusive to 26 exclusive. Show Pip performing, the hat flying, the ducks arriving and the audience reacting. Include framing, action, timing, continuity and one reference prompt. Stop at the pilot spec."
+  },
+  "output": "docs/specs/<reserved-number>-loft-film-pilot.md",
+  "checks": [
+    "Time the silent action to 240 frames at 30 fps, starting at source frame 540 and ending before 780.",
+    "Place the existing fourth caption at local 0.30 to 7.90 seconds. Keep the hat and ducks clear of the text.",
+    "Show how to compare at phone size and identify assets to reuse, missing inputs and open questions."
+  ],
+  "accept": "Independent Codex review of the exact revision",
+  "forbid": [
+    "Full film rewrite",
+    "Media generation",
+    "Game or save changes"
+  ],
+  "batch": "loft-reshoot"
+}
