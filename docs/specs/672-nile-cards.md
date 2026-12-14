@@ -42,11 +42,11 @@ Observed at the pin. `attachGlass(frame, photo, onMove, onChoose)` in `dist/worl
 
 Give `attachGlass` an optional region in source coordinates, converted proportionally if a local image is resized. **Limit the pixels sampled by the canvas.** The visible brass rim stays inside the photograph as today. In bounded mode take the smaller of the ordinary source side, the content cap and both region dimensions. Inset each source edge by half that side and clamp the aim to that inset before sampling. Never expand a tiny region. Apply this on first paint, programmatic aim, pointer, arrow keys, resize and before either callback. Use the resulting position for the rim, spoken detail and selection. Without bounds, preserve Paris and the boat exactly, including the Paris one-answer check.
 
-For the scroll at side 110 the legal centre ranges are 1155–2465 and 1115–2325. A drag to the lower right samples x 2410–2520 and y 2270–2380. Both pans and the baboon are reachable. Exercise all four corners and visually check every edge at phone and desktop sizes to exclude wrapped figures. Offer named target buttons, text descriptions, arrow keys, touch and optional local narration. Keep the exchange usable silently and without motion.
+For the scroll at side 110 the legal centre ranges are 1155–2465 and 1115–2325. A drag to the lower right samples x 2410–2520 and y 2270–2380. Both pans and the baboon are reachable. Exercise all four corners and visually check every edge at phone and desktop sizes to exclude wrapped figures. Offer named target buttons, text descriptions, arrow keys, touch and an optional local voice if available. Keep the exchange usable silently and without motion.
 
 ## Save
 
-One optional field, `story.nile: true`, is written only when the revised label has actually been displayed. That includes the reduced-motion route, which shows the finished label as a still. Opening the desk, or leaving before the label is shown, leaves the field absent. Free exploration can show the label without saving anything. A return on the same farm brings back the revised label and the strips.
+Only a selected, saved farm can keep `story.nile: true`, and only when the revised label has actually been displayed. That includes the reduced-motion route, which shows the finished label as a still. Opening the desk, or leaving before the label is shown, leaves the field absent. Free exploration can show the label without saving anything. A return on the same farm brings back the revised label and the strips.
 
 The Paris bookmark stays separate. The slice adds no stamp log, visit counter, generic key map, contribution, score or Act II unlock.
 
@@ -60,7 +60,7 @@ Keep the existing Paris slip and bookmark separate. Disable stale image callback
 
 ## A third object, content only
 
-A third card needs one new record in `nile-cards.json` and its image file. The record holds the image, the credit, the target points, the bounds or none, Lucie's replies and the reason for each strip. No change is needed in `glass.mjs`, `bookstall.mjs`, the save reader, the valley, or any menu. The PR would exercise the original cards, the new card, switching among them, and an offline return.
+A third card needs one new record in `nile-cards.json` and its local image. List the image in the offline build alongside the first two. The record holds the image, the credit, the target points, the bounds or none, Lucie's replies and the reason for each strip. No change is needed in `glass.mjs`, `bookstall.mjs`, the save reader, the valley, or any menu. The PR would exercise the original cards, the new card, switching among them, and an offline return.
 
 ## Five tests
 
@@ -82,7 +82,7 @@ H2-I introduces picture and inference. H2-II supplies the later geography and so
 | mt_8UL1opbJEt Egypt, the Nile, and the Desert | Partial. The river appears, but there is no map | None |
 | mt_P0HBNfp46z Everyday Life in Ancient Egypt | Partial. Fishing appears, framed as a noble's outing | None |
 | mt_szw1Ln490b Vocabulary, ancient Egypt | Partial. Tomb, papyrus, Nile and scroll come up when needed | None |
-| mt_bvxkT1nepy Egyptian Gods and the Afterlife | Supported introduction through Maat and the burial hopes | mt_szw1Ln490b, supported here and partial |
+| mt_bvxkT1nepy Egyptian Gods and the Afterlife | Partial introduction through Maat and the burial hopes | mt_szw1Ln490b, supported inline for this scene. Full vocabulary stays open |
 | mt_yNGrY9xJ8Y Egyptian Tomb Paintings and Artefacts | Unclaimed | mt_IR8kIjZn_V Discovering Tutankhamun's Tomb, open. mt_szw1Ln490b, partial |
 | mt_Lu4H4mbsqO Evidence Versus Interpretation | H1 look ahead only, unclaimed | mt_TTzJTF-OkG, mt_VXcua6-txq, mt_wWlZoLQBR6, all open |
 
