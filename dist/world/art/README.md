@@ -3,7 +3,7 @@
 The [painted preview](../../../docs/specs/622-painted-valley.md) uses a local sprite sheet. The atlas is a selection for play and review. Publication still needs the owner's art decision.
 
 - The farmhouse, traveller, broken and repaired barn, apple tree, willow, acorn, moonpetal, fox, cauldron, shell, mushroom and café are original Gemini illustrations for this world. The prompts asked for Nano Banana 3 in Gemini and used the [project art brief](../../../docs/world-art-pass.md). No personal reference material was used. The image interface did not label the underlying model version separately.
-- The remaining neighbours, buildings, business signs, boats, egg, books and landmarks were drawn as original SVGs for this game and rendered to transparent PNG in Chromium. The landscape, walk cycle, chart, repaired details and evening scene are drawn in code.
+- The remaining neighbours, buildings, business signs, boats, egg, books and landmarks were drawn as original SVGs for this game and rendered to transparent PNG in Chromium. The landscape, chart, repaired details and evening scene are drawn in code.
 - The original and intermediate art stays outside this checkout. The artwork has no runtime generation or online dependency.
 
 ## Packing
@@ -15,6 +15,12 @@ python3 world-art-pack.py atlas keyed willowbank-anchors.json packed
 ```
 
 Copy the resulting sprites.png and sprites.json here as willowbank.png and willowbank.json. Update the image basename in the JSON metadata to match. Keep each edge at or below 2048 px. Rebuild the world worker from the repository root with `node scripts/build-world-offline.mjs`.
+
+## The traveller’s walk
+
+The owner selected three original Gemini strips made with the Willowbank character and style references. The front uses take 1, the right profile take 3 and the rear take 2. The left profile mirrors the right, including the satchel.
+
+Use `scripts/world-art-sheet.py cut` with the manifest frame names for each direction. Assign the front strip to frames 1, 4, 3, 2 in source order so each boot bears weight after landing. Assign the other two in order. The `sheets` command writes the hero grid before the separate townsfolk pass. Copy `hero-walk@2x.png` here as `hero-walk.png`. Rows run down, left, right, up at eight frames per second. Rebuild the offline worker as above.
 
 ## The clockwork window
 
