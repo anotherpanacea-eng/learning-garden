@@ -224,6 +224,13 @@ def late_pair(page, kept):
     assert ml(page) == ['0 mL', '0 mL']
     expect(reply).to_have_text('')
     scoop(page, 'cloud', 2)
+    page.locator('#loft-ember').tap()
+    page.locator('#loft-leave').tap()
+    expect(card).to_be_focused()
+    card.tap()
+    expect(page.locator('#loft-ember')).to_be_visible()
+    assert ml(page) == ['0 mL', '0 mL']
+    scoop(page, 'cloud', 2)
 
 
 def arrange(page, want):

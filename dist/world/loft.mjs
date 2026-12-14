@@ -74,7 +74,7 @@ const markup = `
         <div class="loft-jar">
           <strong>${kind === 'cloud' ? 'Cloud-water' : 'Star-water'}</strong>
           <canvas width="420" height="356" aria-hidden="true"></canvas>
-          <b id="loft-${kind}-ml"></b>
+          <b id="loft-${kind}-ml" aria-live="polite" aria-atomic="true"></b>
           <div class="loft-row"><button data-scoop="${kind}" data-delta="1" aria-label="Add 50 mL of ${kind}-water">+ 50 mL</button>
           <button data-scoop="${kind}" data-delta="-1" aria-label="Take 50 mL of ${kind}-water back">− 50 mL</button></div>
         </div>`).join('')}
@@ -86,7 +86,7 @@ const markup = `
         <p id="loft-late-step" role="status"></p>
         <div class="loft-row"><button id="loft-late-next">Next</button><button id="loft-late-back">Back to my jars</button></div>
       </div>
-      <div class="loft-row" id="loft-late-exits"><button id="loft-ember">Show me with Ember’s card</button><button id="loft-leave">Leave it</button></div>
+      <div class="loft-row"><button id="loft-ember">Show me with Ember’s card</button><button id="loft-leave">Leave it</button></div>
     </div>
     <details><summary>Show me with pairs</summary>Two ducks make a pair. Set two cups together for them. Two pairs need four cups. A third pair will need two more.</details>
   </section>`;
@@ -303,10 +303,10 @@ export function attachLoft(scene, round, farms, refresh, audio) {
     drop = () => Object.values(jars).forEach(end => end?.());
     function fill(amounts, animate) {
       dialog.querySelectorAll('.loft-jar canvas').forEach((jar, i) => {
-        const kind = i ? 'star' : 'cloud', amount = amounts[kind], from = shown[kind];
+        const kind = i ? 'star' : 'cloud', amount = amounts[kind], from = shown[kind] ?? 0;
         jars[kind]?.();
         jars[kind] = showPicture(scene, jar, paintJar, {kind, amount, from}, animate && from !== amount ? 520 : 0);
-        get(kind + '-ml').textContent = amount + ' mL';
+        if (amount !== shown[kind]) get(kind + '-ml').textContent = amount + ' mL';
       });
       shown = amounts;
       const guided = lesson >= 0;
@@ -333,7 +333,7 @@ export function attachLoft(scene, round, farms, refresh, audio) {
     }
     get('card').onclick = () => {
       mix = {cloud: 0, star: 0};
-      shown = mix;
+      shown = {};
       lesson = -1;
       const kept = given.includes('birthday');
       get('late-words').textContent = kept ? '“I kept your birthday plan!” says Dot. “Can we use it just for these two?”' :
@@ -363,7 +363,7 @@ export function attachLoft(scene, round, farms, refresh, audio) {
       lesson = index < lateDemo.length ? index : -1;
       const guided = lesson >= 0;
       get('example').hidden = !guided;
-      get('late-exits').hidden = guided;
+      get('ember').hidden = guided;
       reply.hidden = guided;
       if (guided) {
         get('late-step').textContent = lateDemo[lesson].words;
@@ -385,7 +385,7 @@ export function attachLoft(scene, round, farms, refresh, audio) {
       lesson = -1;
       get('late').hidden = true;
       get('example').hidden = true;
-      get('late-exits').hidden = reply.hidden = false;
+      get('ember').hidden = reply.hidden = false;
       cupControls();
       if (refocus) get('card').focus();
     }
