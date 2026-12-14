@@ -1,0 +1,160 @@
+{
+  "order": "TOPIC-TRIAGE-clockwork",
+  "fleet": "LG-92",
+  "pins": {
+    "main": "0d4dd95342c194edfc8cd839ae55b701eb3e8625",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "review": "Neon Medium pass with Codex revisions. Candidate homes only. Hard edges need support before a coverage claim. Soft edges are suggestions. Neither restricts access.",
+  "fit": "2 close reuse, 1 partial fit, 0 no suitable action identified. Family is an authoring suggestion.",
+  "open_questions": [
+    "Which proposed offline comparison, if any, merits a brief after C1-E1?"
+  ],
+  "rows": [
+    {
+      "topic_id": "mt_AzTrT5ySCx",
+      "name": "AI in Daily Life",
+      "place": null,
+      "character": "Bobbin",
+      "family": "C1-I",
+      "fit": 0,
+      "hard": [
+        "mt_WRRv1ABECC"
+      ],
+      "soft": [
+        "mt_u6SYiVx7FX"
+      ],
+      "action": "Wind the mouse twice from stop 4 towards Bear at 2. The same input always lands at 2. A later card could ask which of two devices changes its suggestions with experience.",
+      "reuse": "A parcel swap gives a new delivery but no evidence of learning. Use the spring as a contrast only. C1-E1 is still proposed.",
+      "source": "dist/world/clockwork.mjs (attachClockwork), dist/world/clockwork-core.mjs (trip), dist/world/cauldron.mjs",
+      "question": "Where could two offline examples show what an everyday recommender uses?"
+    },
+    {
+      "topic_id": "mt_jvJ35MmCvK",
+      "name": "Real-World Robots",
+      "place": "farm",
+      "character": "Bobbin",
+      "family": "C1-I",
+      "fit": 1,
+      "hard": [
+        "mt_XbGfVhfiUz"
+      ],
+      "soft": [],
+      "action": "Bobbin follows the count even when it takes him past Bear. Compare that with a warehouse robot told to stop when a sensor finds a crate.",
+      "reuse": "Partial contrast. Model the sensor and stop condition separately from trip. A programmed robot can react without learning. Keep the parcel and starting stops in the case.",
+      "source": "dist/world/clockwork.mjs (attachClockwork, choose, launch), dist/world/clockwork-core.mjs (trip), dist/world/cauldron.mjs",
+      "question": "Would a pair of printed robot traces be clearer than a second moving toy?"
+    },
+    {
+      "topic_id": "mt_u6SYiVx7FX",
+      "name": "Voice Assistants and How They Work",
+      "place": null,
+      "character": "Bobbin",
+      "family": "C1-I",
+      "fit": 0,
+      "hard": [
+        "mt_WRRv1ABECC"
+      ],
+      "soft": [
+        "mt__p5n8z5soJ"
+      ],
+      "action": "Launch the mouse from the same place twice. It receives a fixed instruction. A different activity could match a fictional request to two possible transcripts, then test what each lookup returns.",
+      "reuse": "Unsuitable. A parcel carries no spoken request. Defer live assistants and recording. Printed examples need neither.",
+      "source": "dist/world/clockwork.mjs (attachClockwork, launch), dist/world/clockwork-core.mjs (trip), factory/out/investigate/I1-five-strands-synthesis.md",
+      "question": "Which later visit could model a misheard word without asking anyone to speak?"
+    },
+    {
+      "topic_id": "mt_fT4G0QloX5",
+      "name": "AI in Computer Games",
+      "place": "farm",
+      "character": "Bobbin",
+      "family": "C1-II",
+      "fit": 1,
+      "hard": [
+        "mt__p5n8z5soJ"
+      ],
+      "soft": [
+        "mt_ofOGCQ7FWj"
+      ],
+      "action": "Bear waits while the mouse moves. Compare a proposed opponent that always moves left with one that follows the last move, then ask what evidence would show learning.",
+      "reuse": "New opponent behavior. Both examples use fixed rules, even the one that reacts. Leave trip alone. Preserve the later I1 example of learning from data.",
+      "source": "dist/world/clockwork-core.mjs (trip), dist/world/clockwork.mjs (choose, launch, land), docs/specs/620-world-core-split.md",
+      "question": "Would a replay of two opponents suffice before introducing a learned pattern?"
+    },
+    {
+      "topic_id": "mt_ZpCcTU8j_o",
+      "name": "AI and the Environment",
+      "place": null,
+      "character": "Bobbin",
+      "family": "C1-V",
+      "fit": 0,
+      "hard": [
+        "mt_K6qtan847r"
+      ],
+      "soft": [
+        "mt_1z-gJBJFlM",
+        "mt_DbI1kNg_0R"
+      ],
+      "action": "Counting six stops tells us nothing about computing costs. Compare two fictional town services that solve the same problem with different electricity and water needs.",
+      "reuse": "Unsuitable. Wind counts cannot stand in for resource use. A later comparison needs reviewed data and a shared unit of work.",
+      "source": "dist/world/clockwork.mjs (attachClockwork), dist/world/clockwork-core.mjs (trip), factory/out/investigate/I1-five-strands-synthesis.md",
+      "question": "Where could the town weigh environmental costs against benefits without displacing C1-E5 or C1-E6?"
+    },
+    {
+      "topic_id": "mt__AWSThGJ0d",
+      "name": "AI and the Future of Work",
+      "place": null,
+      "character": "Bobbin",
+      "family": "C1-V",
+      "fit": 0,
+      "hard": [
+        "mt_oajUvqAiBJ"
+      ],
+      "soft": [
+        "mt_asRwlPZXC3",
+        "mt__BbOjiY5A5"
+      ],
+      "action": "Bobbin delivers a parcel. Ask who chooses its destination, checks a mistake and helps the customer if a sorting tool changes.",
+      "reuse": "Unsuitable. Swapping the parcel misses how one job contains several tasks. A new workplace example needs a human decision and a consequence.",
+      "source": "dist/world/clockwork.mjs (attachClockwork, begin), dist/world/clockwork-core.mjs (trip), factory/out/investigate/I1-five-strands-synthesis.md",
+      "question": "Which later shop story can show a job changing while a person retains responsibility?"
+    },
+    {
+      "topic_id": "mt_tzMr83pS8v",
+      "name": "Deepfakes and AI-Generated Content",
+      "place": "paris",
+      "character": "Lucie",
+      "family": "C1-IV",
+      "fit": 1,
+      "hard": [
+        "mt_bPFToj0OhZ"
+      ],
+      "soft": [
+        "mt_K6qtan847r"
+      ],
+      "action": "Lucie can inspect a print at the archive. Propose comparing two conflicting captions with the original credit and a disclosure that one version was generated. Allow uncertainty when the record is missing.",
+      "reuse": "The window is unsuitable. Reuse attachGlass for inspection. Add source records and replies that weigh provenance. Magnification alone cannot authenticate an image or explain how it was made.",
+      "source": "factory/lesson-brief.md, dist/world/glass.mjs, dist/world/archive-core.mjs, dist/world/clockwork-core.mjs (trip)",
+      "question": "Could the proposed Gazette investigation supply the second account without another desk?"
+    },
+    {
+      "topic_id": "mt__LiAEHt9nk",
+      "name": "The Future of AI",
+      "place": null,
+      "character": "Bobbin",
+      "family": "C1-VI",
+      "fit": 0,
+      "hard": [
+        "mt_1z-gJBJFlM",
+        "mt__AWSThGJ0d"
+      ],
+      "soft": [
+        "mt_ZpCcTU8j_o"
+      ],
+      "action": "The wind-up delivery has a fixed destination. In a later council scene compare two possible uses of an automated sorter, identify who benefits and revise the plan after a complaint.",
+      "reuse": "Unsuitable. A new parcel changes the picture but gives nobody a decision about deployment. Leave space for C1-E6 and the work topic first.",
+      "source": "dist/world/clockwork.mjs (attachClockwork), dist/world/clockwork-core.mjs (trip), docs/six-act-strands.md",
+      "question": "Which decision should remain with a person in a future Willowbank?"
+    }
+  ]
+}

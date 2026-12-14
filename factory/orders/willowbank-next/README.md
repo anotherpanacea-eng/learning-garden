@@ -1,18 +1,18 @@
 # Willowbank · Next factory orders
 
-**Manual queue, 14 December 2026.** Codex coordinates [spec 667](../../../docs/specs/667-task-factory.md). These are assignments for review. No work has been dispatched by this batch. It grants no production, spending, admission or release authority. The open curriculum proposals [#633](https://github.com/anotherpanacea-eng/learning-garden/pull/633), [#634](https://github.com/anotherpanacea-eng/learning-garden/pull/634) and [#635](https://github.com/anotherpanacea-eng/learning-garden/pull/635) can change without invalidating the orders.
+**[Fleet LG-92](https://github.com/anotherpanacea-eng/fleet-coordination/blob/fleet-custody-state/backlog/cards/LG-92.json) · Admitted 14 December 2026.** Codex coordinates these five planning orders under [spec 667](../../../docs/specs/667-task-factory.md). Each order links to the evidence and acceptance checks for its output. The batch covers planning only. The open curriculum proposals [#633](https://github.com/anotherpanacea-eng/learning-garden/pull/633), [#634](https://github.com/anotherpanacea-eng/learning-garden/pull/634) and [#635](https://github.com/anotherpanacea-eng/learning-garden/pull/635) can change without invalidating the orders.
 
-## What to pick up
+## LG-92 dispatch
 
-| Seat | Assignment and stopping point |
-| --- | --- |
-| Claude Opus, first | [Lucie’s two Nile cards](SLICE-SPEC-nile-cards.json). Draft one spec for a visit and a changed return. Show how the same object supports two different claims. Stop for Codex review. |
-| Neon, first | [Bobbin and computing](TOPIC-TRIAGE-clockwork.json). Find plausible homes for eight computing topics. Show which go beyond Bobbin’s actual toy. |
-| Neon, next | [Market and money](TOPIC-TRIAGE-market.json). Check ten concepts against the orchard and theatre. Pick one way to put change-making to a different use. |
-| Independent deep reader | [I2 · Eleven kinds of play](INVESTIGATE-I2-kinds.json). Check real activities before proposing another room. Return three small experiments. |
-| Claude Opus, next | [The two late ducks](SLICE-SPEC-late-ducks.json). Specify one optional way to reuse the birthday recipe at the show. Stop before code. |
+| Seat | Assignment and stopping point | Output |
+| --- | --- | --- |
+| Claude Opus, first | [Lucie’s two Nile cards](SLICE-SPEC-nile-cards.json). Draft one spec for a visit and a changed return. Show how the same object supports two different claims. Stop for Codex review. | [672 · Nile cards](../../../docs/specs/672-nile-cards.md) |
+| Neon, first | [Bobbin and computing](TOPIC-TRIAGE-clockwork.json). Find plausible homes for eight computing topics. Show which go beyond Bobbin’s actual toy. | [8 computing topics](../../out/topic-triage/clockwork.json) |
+| Neon, next | [Market and money](TOPIC-TRIAGE-market.json). Check ten concepts against the orchard and theatre. Pick one way to put change-making to a different use. | [10 money topics](../../out/topic-triage/market.json) |
+| Independent deep reader | [I2 · Eleven kinds of play](INVESTIGATE-I2-kinds.json). Check real activities before proposing another room. Return three small experiments. | [I2 memo](../../out/investigate/I2-kinds-of-play.md) |
+| Claude Opus, next | [The two late ducks](SLICE-SPEC-late-ducks.json). Specify one optional way to reuse the birthday recipe at the show. Stop before code. | [673 · Late ducks](../../../docs/specs/673-late-ducks.md) |
 
-Before dispatch Codex confirms the admitted scope, assigns one writer per path and reserves an unused number for each spec. Use [project custody and review](../../../AGENTS.md). Each order gets one pass. Return the input revision, checks and open questions. Escalate a missing source, competing assignment or new storage decision. The two spec drafts stay independent. The I2 reader can start from the files listed in the order without waiting for topic triage.
+Codex reserved [one writing branch](https://github.com/anotherpanacea-eng/fleet-coordination/issues/1981) for these five distinct outputs. Each order gets one pass. Return the input revision, checks and open questions. Escalate a missing source, competing assignment or new storage decision. The two spec drafts stay independent. The I2 reader can start from the files listed in the order without waiting for topic triage.
 
 ## How to reuse a toy
 
@@ -22,16 +22,9 @@ The Nile cards and late ducks are the first two tests. Each can proceed independ
 
 ## How this batch fits Fleet
 
-Proposed handoff under [Fleet’s existing card rules](https://github.com/anotherpanacea-eng/fleet-coordination/blob/main/docs/backlog-state.md). Codex coordinates one card for the planning batch. The five orders retain their own writers and output paths here. Check for an existing card before intake. The following is a proposed scope, with no admission implied.
+[LG-92](https://github.com/anotherpanacea-eng/fleet-coordination/blob/fleet-custody-state/backlog/cards/LG-92.json) holds the stage, owner questions, delivery PRs and outcome for LG-G4. Use the Fleet board for admitted work and this directory for the individual orders. Link LG-92 in each delivery PR. Follow [Fleet’s card rules](https://github.com/anotherpanacea-eng/fleet-coordination/blob/main/docs/backlog-state.md) and take separate custody for any further writing branch.
 
-| Card field | Suggested content |
-| --- | --- |
-| Title | Plan two reusable Willowbank lessons and check the next curriculum candidates |
-| Goal and seat | LG-G4 · Codex |
-| Links | [This batch](https://github.com/anotherpanacea-eng/learning-garden/tree/main/factory/orders/willowbank-next) and the PRs that deliver its outputs |
-| Done when | Two independently reviewed lesson specs name a reusable toy and a variation, I2 compares eleven kinds of play, and the two topic passes account for eighteen distinct IDs. Codex records unresolved choices. |
-
-When the card exists, include its ID in the dispatch and output PRs. Keep the batch stage, owner questions and outcome on that card. Only the owner admits work. Admitted cards appear on the board in build, review or landing. Each writing branch still needs its own custody grant. Review all five planning outputs before closing the card, even when one PR lands early. Keep the film orders separate.
+Before closing LG-92, review both lesson specs independently, check all eleven kinds of play and all eighteen distinct topic IDs, and record any unresolved choices on the card. The owner chooses which experiments to pursue.
 
 ## How the first 18 topics were chosen
 
