@@ -93,7 +93,7 @@
    ],
    "chain": "missing immediate prerequisite",
    "map": "Act IV · L3_story",
-   "action": "Mira and Pip disagree, but no third neighbour helps them settle it.",
+   "action": "Pip gives Mira feedback on the bow. The rehearsal shows neither competing wishes nor a third neighbour helping them reach agreement.",
    "reuse": "Unsuitable today. Mediation needs two sides and a helper.",
    "source": "dist/world/loft.mjs",
    "question": "Could the weave's turn before the curtain let the player suggest a swap of roles, with no preferred answer?"
