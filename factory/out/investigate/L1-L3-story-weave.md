@@ -1,13 +1,13 @@
-# Story-Weaving `L3` (88) and `L1` (37) Across Spec 120’s Six Acts
+# Money, enterprise and community across six acts
 
-**Planning proposal · 14 December 2026.** Pinned at `main` `fc1a42ba` and Marble `96a7933754af672e1bfdbf7ecb05c325860c6e0d`. Companion to [`six-act-pack-map.md`](./six-act-pack-map.md) and [`I4-recurring-carriers-synthesis.md`](./I4-recurring-carriers-synthesis.md).
+Companion to the [six-act map](./six-act-pack-map.md). This proposal covers the 37 L1 and 88 L3 IDs at Marble `96a7933`. The sources, licensing and review order are in that map. Each beat groups topics by story purpose. For prerequisite order within a beat use `review_order` in the [JSON](./six-act-pack-map.json).
 
-**Why these two strands come first.** Out of the `207` pinned topics that sit outside all `119` packs, `11` kinds, `topic-coverage.csv`, `I1`, and existing `topic-triage`, **55%** (`114 / 207`) belong to just two pack-less strands: **`L3` (`88` / `88`)** and the remaining **`L1` (`26` / `37`)**. Every hard prerequisite edge inside both strands is **100% self-contained** (`0` cross-strand dependencies), and the placement below has **`0` backward hard-prerequisite inversions** across all `125` topics (`88` `L3` + `37` `L1`).
+**Why these strands belong together.** A market visit can ask both “What can Pip buy?” and “Whose turn is it to speak?” The money question has checkable quantities. The conversation can have more than one generous outcome. Keep the evidence separate. No new screen, scoring, personal questionnaire or inferred character trait is needed.
 
 **Standing guardrails (Spec 120, Spec 666, I3, I4):**
 - **Zero scoring, points, grit scores, or empathy inference.** `L3` scenes are fictional neighbour moments with open choices and natural story consequences — never quizzes or personal questionnaires.
-- **Zero new dedicated `L3` rooms.** Every in-world `L3` beat rides inside existing Spec 120 story scenes, Story Loft rehearsals, town meeting exchanges, and optional sketchbook notes.
-- **Honest off-screen boundary.** `14` sensitive/real-world `L3` topics and `1` online-safety `L1` topic are routed explicitly to **Family / Off-Screen Discussion** rather than pretended into a whimsical town game.
+- **Zero new dedicated `L3` rooms.** Every in-world `L3` beat rides inside current or proposed spec 120 scenes, Story Loft rehearsals, town meeting exchanges, and optional sketchbook notes.
+- **Family discussion.** Keep 14 L3 topics and one L1 topic for optional conversations with a grown-up.
 - **Hollis stays offstage until Act VI.** Exact [`dist/world/content/valley.json`](../../../dist/world/content/valley.json) stop IDs only (`farm`, `woods`, `cafe`, `mill`, `ribbon`, `ferry`, `marsh`, `vadoalto`, `saules`, `paris`).
 
 ---
@@ -16,7 +16,7 @@
 
 Every `L3` topic in [`six-act-topic-plan.csv`](../../../curriculum/six-act-topic-plan.csv) is already flagged `human-discussion-performance-candidate`. Rather than building 88 separate activities, **74 topics** map onto **six recurring fictional neighbour arcs** (one per Act, I–VI) and **14 topics** sit cleanly in an **off-screen family conversation companion** (optional grown-up prompts, never scored or simulated on screen).
 
-### Six fictional neighbour arcs (74 in-world story topics, zero new screens)
+### Six fictional neighbour arcs (74 in-world story topics, no dedicated screens proposed)
 
 #### L3-I · After the Storm: Big Feelings & Asking for Help
 - **Stops:** `farm`, `cafe` (existing storm-recovery visits)
@@ -86,7 +86,7 @@ Every `L3` topic in [`six-act-topic-plan.csv`](../../../curriculum/six-act-topic
 | Act | Topic ID | Topic | Domain | Why off-screen / family-guided |
 | --- | --- | --- | --- | --- |
 | I | `mt_q3vRl4dddK` | Everyday Safety Awareness | Responsible Decision-Making | Real-world physical safety belongs with a child’s actual caregivers and home rules. |
-| III | `mt_zIzJGkaj0Q` | Basic digital citizenship | Responsible Decision-Making | Willowbank has no accounts, chat, or internet — digital citizenship needs real-device family context. |
+| III | `mt_zIzJGkaj0Q` | Basic digital citizenship | Responsible Decision-Making | Willowbank has no player accounts or in-game chat — digital citizenship needs real-device family context. |
 | III | `mt_yCmYV9ruQu` | Bystanders and Upstanders | Responsible Decision-Making | Real-world upstander safety requires caregiver guidance on when to get an adult. |
 | III | `mt_I9iSzpGRn5` | Understanding Bullying | Responsible Decision-Making | Bullying dynamics are too serious to gamify; offer a gentle parent discussion prompt beside Act III–IV conflict scenes. |
 | IV | `mt_JivEBTD_KV` | Peer Pressure and Resisting It | Responsible Decision-Making | Peer-pressure refusal is best practised in real family role-play, not multiple-choice dialogues. |
@@ -104,46 +104,36 @@ Every `L3` topic in [`six-act-topic-plan.csv`](../../../curriculum/six-act-topic
 
 ## Part 2 · `L1` — Money, Economy & Entrepreneurship (37 / 37 topics; spotlighting the 26 newly placed)
 
-Ten `L1` topics were triaged in [`market.json`](../topic-triage/market.json) and one (`mt_Qzbh-_v0Gq` *Budgeting Pocket Money*) is already mapped in `topic-coverage.csv`, leaving **26 unplaced `L1` topics**. Checking Marble’s hard-prerequisite graph across all `37` topics reveals **two critical ordering fixes** that `market.json`’s 10-topic sample could not see alone:
+[Market triage](../topic-triage/market.json) covers ten L1 topics. Budgeting Pocket Money (`mt_Qzbh-_v0Gq`) has a [current reference](../../../curriculum/topic-coverage.csv). The other 26 come from the wider plan.
 
-1. **`mt_SsS7GptD_o` (*What Money Is*) is a hard prerequisite** for three topics already triaged in `market.json` (`mt_FIkqA0qhnj` *Coins & Notes*, `mt_RNRymbz5SO` *Buying Things*, `mt__ab4knIaSL` *Needs & Wants*) → placed in **Act I (`L1-M1`)** right before Act II’s market opens.
-2. **`mt_9gpUHWVKMR` (*Costs & Revenue*, triaged in `market.json`) hard-requires `mt_phpn6KhCAv` (*Making a Simple Plan*) → `mt_RTwmvr9R7V` (*Having a Business Idea*) → `mt_CrGnpVjnk8` (*Making Something to Sell*) & `mt_vpMDMbx4pc` (*Who Is a Customer?*)** → keeping the basic stall exchange in **Act II (`L1-E1`)** and placing the idea → plan → costs & revenue loop together in **Act III (`L1-E2`)** gives **`0` prerequisite inversions**.
+1. Start with what money does before comparing coins in Act I. Buying, needs and wants, and saving also depend on that idea.
+2. In II, distinguish buyers and sellers, who the customer is and what someone might make. In III, use the latter two to develop an idea, then plan it. Costs and revenue (`mt_9gpUHWVKMR`) need **both** the plan (`mt_phpn6KhCAv`) and buyers and sellers (`mt_SbEaQnMQoD`). A coin counter alone supplies neither decision.
 
-### Two prerequisite-ordered `L1` story spines across Acts I–VI
+### Money and enterprise grouped by story beat
 
 | Beat | Act | Spine | Stops & surface | Topics (`*` = newly placed among the 26; `m` = in `market.json`; `c` = mapped in coverage) | Story & toy fit |
 | --- | --- | --- | --- | --- | --- |
-| **L1-M1** | Act I | Money spine | `farm`, `cafe` (World: Orchard / Counter) | `mt_FIkqA0qhnj` (m) Coins & Notes; `mt_asRwlPZXC3` (*) Jobs People Do; `mt_SsS7GptD_o` (*) What Money Is | Why neighbours use tokens/coins instead of hauling sacks of flour; noticing the distinct jobs around Willowbank. |
+| **L1-M1** | Act I | Money spine | `farm`, `cafe` (World: Orchard / Counter) | `mt_SsS7GptD_o` (*) What Money Is, `mt_FIkqA0qhnj` (m) Coins & Notes, `mt_asRwlPZXC3` (*) Jobs People Do | Why neighbours use tokens/coins instead of hauling sacks of flour; noticing the distinct jobs around Willowbank. |
 | **L1-M2** | Act II | Money spine | `cafe` (Market & Loft) (World: Orchard coins + Loft (`Spec 674`) + Library budget) | `mt_Qzbh-_v0Gq` (c) Budgeting Pocket Money; `mt_RNRymbz5SO` (m) Buying Things; `mt_uP9faJlnRq` (*) Earning Money; `mt_FNSeo9_T2Z` (*) Looking After Money; `mt_aWOK1npO5s` (m) Making Change; `mt__ab4knIaSL` (m) Needs & Wants; `mt_zrCyqhngYm` (*) Saving Money | Paying, making change (and reversing the role so Pip checks change back), separating needs from wants, earning, looking after & saving coins. |
 | **L1-M3** | Act III | Money spine | `saules`, `vadoalto`, `ferry` (World: River exchange + Parcel post) | `mt_My0OL6fhGL` (*) Advertising & Spending; `mt_uSUqTjOl8m` (*) Banks & Saving; `mt_HPf-dVtA3p` (*) Fair Trade & Ethics; `mt_udgPy5oAvR` (*) How the Economy Works; `mt_K8_RYIvrTV` (*) Ways to Pay | Different ways to pay across the bridge, keeping savings safe, spotting persuasive stall posters vs. real value, fair trade & how valley jobs connect. |
 | **L1-M4** | Act IV | Money spine | `cafe` (Meeting), `mill` (World: Town meeting ledger) | `mt_bAy4dmP1-A` (*) Borrowing & Debt; `mt_cSz7XTxVAx` (*) Taxes & Public Services | How the town pools resources for shared bridges and lanterns (taxes & public services), and what it means to borrow and repay fairly. |
 | **L1-M5** | Act V | Money spine | `farm`, `cafe` (World: Project ledger) | `mt_r1hw-KenpK` (*) Financial Planning | Planning a multi-step budget for an Act V project, weighing savings against expenses. |
 | **L1-M6** | Act VI | Money spine | `ferry`, `paris` (World: Globe + Lucie’s archive) | `mt_0Rx1ISxXFE` (*) Global Trade | How far-off regions exchange goods by sea and post (`Global Trade`), tied to I3’s real-world provenance rules. |
-| **L1-OFF** | Act V | Money spine | Off-screen (Family) (Off-screen / Family guide) | `mt_W5euSyU2sO` (*) Scams & Online Safety | Scams & online safety stay outside Willowbank because the game has no accounts, shops, or online messages. |
+| **L1-OFF** | Act V | Money spine | Optional family discussion | `mt_W5euSyU2sO` (*) Scams & Online Safety | Scams & online safety stay outside Willowbank because the game has no real-world purchases or online messaging. |
 | **L1-E1** | Act II | Enterprise spine | `cafe` (Weekly market) (World: Market stalls + Orchard) | `mt_cq711F7ruL` (m) Being a Good Seller; `mt_SbEaQnMQoD` (m) Buyers & Sellers; `mt_RgQxPddV8v` (m) Goods & Services; `mt_CrGnpVjnk8` (m) Making Something to Sell; `mt_pOstrrS763` (*) Teamwork in Business; `mt_vpMDMbx4pc` (m) Who Is a Customer? | Goods vs. services, buyers vs. sellers, knowing what a customer needs, being a fair seller, making something to offer, and sharing stall work. |
-| **L1-E2** | Act III | Enterprise spine | `cafe`, `mill`, `saules` (World: Stall planning card (new light variation)) | `mt_9gpUHWVKMR` (m) Costs & Revenue; `mt_RTwmvr9R7V` (*) Having a Business Idea; `mt_dknMcCqvoY` (*) Learning from Failure; `mt_phpn6KhCAv` (*) Making a Simple Plan; `mt_M2Gou3O6qT` (*) Marketing Basics | Completes the hard-prerequisite chain for `Costs & Revenue`: picking an idea (`Having a Business Idea`), telling neighbours (`Marketing Basics`), writing a 3-step plan (`Making a Simple Plan`), comparing costs vs. takings, and adjusting when a batch flops (`Learning from Failure`). |
+| **L1-E2** | Act III | Enterprise spine | `cafe`, `mill`, `saules` (World: Stall planning card (new light variation)) | `mt_9gpUHWVKMR` (m) Costs & Revenue; `mt_RTwmvr9R7V` (*) Having a Business Idea; `mt_dknMcCqvoY` (*) Learning from Failure; `mt_phpn6KhCAv` (*) Making a Simple Plan; `mt_M2Gou3O6qT` (*) Marketing Basics | After buyers and sellers, try picking an idea (`Having a Business Idea`), telling neighbours (`Marketing Basics`), writing a 3-step plan (`Making a Simple Plan`), comparing costs vs. takings, and adjusting when a batch flops (`Learning from Failure`). |
 | **L1-E3** | Act IV | Enterprise spine | `cafe` (Meeting), `mill`, `vadoalto` (World: Meeting + Exchange manifest) | `mt_b0sXYFblDL` (*) Ethics in Business; `mt_QepALf3bin` (*) Social Enterprise; `mt_tqgZH11cP5` (*) Supply Chains | Honest stall promises (`Ethics in Business`), projects that help the valley (`Social Enterprise`), and tracing where flour, ink, and cloth come from (`Supply Chains`). |
 | **L1-E4** | Act V | Enterprise spine | `cafe` (Loft / Market) (World: Act V project pitch) | `mt_bAYy0ytbfC` (*) Pitching an Idea; `mt_7SsduPB2tP` (*) Scaling Up | Explaining an Act V plan clearly to neighbours (`Pitching an Idea`) and seeing what changes when one batch becomes six (`Scaling Up`). |
 | **L1-E5** | Act VI | Enterprise spine | `paris` (Lucie’s desk) (World: Lucie’s archive (I3)) | `mt_rxJ2O_9Lkr` (*) Real Entrepreneurs | Attributed real-world portraits of builders, makers, and shopkeepers (`Real Entrepreneurs`) — kept strictly separate from fictional neighbours per I3. |
 
-### What `L1` can reuse now vs. what still needs a small new interaction
+### Two small trials to consider after the opening
 
-- **Already carried by built Willowbank toys (`16` topics across `L1-M1`, `L1-M2`, `L1-E1`):** `dist/world/orchard-core.mjs`, `dist/world/orchard.mjs`, and `Spec 674` (`dist/world/loft.mjs` baker’s change) already handle coins, buying, making change, reversed buyer/seller roles, goods/services, and customer choice with content variations only.
-- **Needs one compact recurring "Stall / Project Ledger" variation (`18` topics across Acts III–V):** A simple 3-line plan & cost/takings slip (reusing the ledger/card surface — no full business simulator needed!) carries `Having a Business Idea → Making a Simple Plan → Costs & Revenue → Learning from Failure`, plus Act IV town-commons budgeting (`Taxes & Public Services`, `Borrowing & Debt`, `Supply Chains`) and Act V’s `Financial Planning`, `Pitching an Idea`, and `Scaling Up`.
-- **Carried by Lucie’s archive (`2` topics in Act VI):** `mt_rxJ2O_9Lkr` (*Real Entrepreneurs*) and `mt_0Rx1ISxXFE` (*Global Trade*) use attributed real-world sources at `paris` / `ferry` per [`I3`](./I3-far-places-synthesis.md).
-- **Stays off-screen (`1` topic):** `mt_W5euSyU2sO` (*Scams & Online Safety*) belongs in the family guide because Willowbank is offline with zero accounts.
+**A stall at the landing.** The [orchard](../../../dist/world/orchard.mjs) already supports payment and change. The [Loft](../../../dist/world/loft.mjs) lets a buyer check a dish. For a new paper trial, give Pip six coins for supplies. Making two baskets costs four coins altogether. He sells one for three coins. Put the remaining stock beside the cash. Five coins remain, three came in from sales and one basket is unsold. Can he afford another four-coin batch? Would he rather wait for a buyer? On return change the number sold. Keep the worked example on a separate slip. This tests a possible new action. It cannot carry the rest of enterprise, borrowing or taxes by itself.
 
----
+**A turn before the curtain.** In the proposed Act II rehearsal, Mira wants another try while Pip wants a turn. Let the player offer either the next cue, watch how the other helps and switch roles on replay. The player can skip the conversation. Do not score the order, ask for a personal story or infer empathy. Check whether the player notices whose turn changes without being told the preferred answer.
 
-## Open decisions for Codex and owner
+### Boundaries for authors
 
-1. **Confirm the 14 off-screen `L3` + 1 off-screen `L1` boundaries:** Do you want these 15 topics explicitly marked as grown-up / family conversation notes in the curriculum plan so future factory batches never try to turn them into scored in-game screens?
-2. **First `L1` build after Spec 674:** Should `L1-M1` (*What Money Is* / *Jobs People Do* — clearing the hard prerequisite under `market.json`) or `L1-E2` (the lightweight Act III 3-line stall plan for *Having a Business Idea → Making a Simple Plan → Costs & Revenue*) go to a slice spec next?
-3. **First `L3` story-weave pilot:** Should Act II’s `L3-II` (*Taking Turns*, *Listening*, *Rules & Agreements* inside existing Market & Story Loft dialogue) be woven in as unscored story lines during the next Act II pass, or wait for Act IV’s *The Town Has Two Stories* meeting?
-
-## Verification
-
-- Verified **88 / 88** `L3` pinned IDs and **37 / 37** `L1` pinned IDs against `curriculum/marble/topics.json` (`96a7933`).
-- Verified **`0`** backward hard-prerequisite inversions across all `L3` hard edges and all `L1` hard edges in `curriculum/marble/dependencies.json`.
-- Verified `26` newly placed `L1` topics + `10` `market.json` topics + `1` mapped `L1` topic = `37 / 37`.
-- Verified exact `valley.json` stop IDs, Hollis offstage until Act VI, zero scoring/empathy-inference/grit claims, zero age/grade wording, zero verbatim research copying, and zero `dist/` changes.
+- The 14 L3 and one L1 family suggestions remain optional. Their placement in a review list supplies no evidence of prior learning. In particular, Habits and Motivation (`mt_0ewYhTSHtP`) depends on Good Stress and Bad Stress (`mt_0VOZSVjo6c`) in the family list. Keep the on-screen project fictional and playable without it. Defer the teaching claim until the prerequisite has separate support or a reviewed exception.
+- Retain the [I3 source review](./I3-far-places-synthesis.md) before introducing real entrepreneurs or trade examples. Proposed meetings, the globe and the project ledger are design suggestions. No new build or farm fact is authorized.
+- The two strands have 155 direct hard edges in total. Both endpoints of each are in the same strand. Check the order within each act as well as across acts. A choice of story beat never restricts where the player goes.
