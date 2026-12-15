@@ -41,7 +41,7 @@ Neon authors the memo. A separate Opus reader critiques agency, narrative fit, d
 
 Ember is planning a new encore for eight guests. Each balcony gets its own tray. The player moves four pairs of seats, then pours by 50 mL scoops. A batch serves two and takes 100 mL cloud-water and 150 mL star-water. Each tray has one jar of each kind, each holding 500 mL. These limits come from `dist/world/birthday-core.mjs`. The balconies and refill prices are proposals. Leave the existing interval and its special pair alone.
 
-| Pairs downstairs and upstairs | Downstairs cloud / star (mL) | Upstairs cloud / star (mL) | Heaviest trip |
+| Pairs downstairs and upstairs | Downstairs cloud / star (mL) | Upstairs cloud / star (mL) | Largest volume per trip |
 | --- | --- | --- | --- |
 | 1 and 3 | 100 / 150 | 300 / 450 | 750 mL |
 | 2 and 2 | 200 / 300 | 200 / 300 | 500 mL |
