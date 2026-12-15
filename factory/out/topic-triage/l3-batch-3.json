@@ -282,8 +282,8 @@
    ],
    "chain": "no hard prerequisite",
    "map": "Act I · L3_story",
-   "action": "Mira's bow comes too early, so she checks her order and moves it last. Ask what the mistake showed her.",
-   "reuse": "Partial. A reply on the existing rehearsal. Retrying is free in every toy, so a mistake costs nothing.",
+   "action": "Mira's bow comes too early, so she checks her order and moves it last. Mira wants the bow after the joke. What changed when she moved it?",
+   "reuse": "Partial. A later example: the Story Loft rehearsal is not available on the storm morning. A reply on the existing rehearsal. Retrying is free in every toy, so a mistake costs nothing.",
    "source": "dist/world/loft.mjs",
    "question": null
   },
@@ -398,7 +398,7 @@
    ],
    "chain": "missing immediate prerequisite",
    "map": "Act II · L3_story",
-   "action": "When the bow goes wrong, Mira could take a breath and check her order, while Pip needs a quick walk round the Loft first.",
+   "action": "When the show doesn’t go as Mira hoped, she could take a breath and check her order, while Pip needs a quick walk round the Loft first.",
    "reuse": "Partial. Two neighbours, two ways to settle. The player is not asked which suits them.",
    "source": "dist/world/loft.mjs",
    "question": null
