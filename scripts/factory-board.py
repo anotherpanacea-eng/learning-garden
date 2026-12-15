@@ -172,6 +172,28 @@ def scan_factory(root: Path) -> dict:
     }
 
 
+def strip_js_comments(text: str) -> str:
+    text = re.sub(r"/\*[\s\S]*?\*/", " ", text)
+    return re.sub(r"//[^\n]*", "", text)
+
+
+def atlas_covers_frames(dims: tuple[int, int] | None, atlas_data: dict) -> bool:
+    if dims is None:
+        return False
+    width, height = dims
+    frames = atlas_data.get("frames", atlas_data)
+    if not isinstance(frames, dict) or not frames:
+        return False
+    for entry in frames.values():
+        rect = entry.get("frame", entry) if isinstance(entry, dict) else None
+        if not isinstance(rect, dict):
+            return False
+        x, y, w, h = rect.get("x", 0), rect.get("y", 0), rect.get("w", 0), rect.get("h", 0)
+        if w <= 0 or h <= 0 or x < 0 or y < 0 or x + w > width or y + h > height:
+            return False
+    return True
+
+
 def scan_narrative_and_dialogue(root: Path) -> dict:
     story_dir = root / "docs" / "content" / "120-story"
     story_files = {}
@@ -182,8 +204,10 @@ def scan_narrative_and_dialogue(root: Path) -> dict:
     old_act_cores = sorted(f.name for f in (root / "dist").glob("act-*-core.mjs"))
     old_act_content = sorted(f.name for f in (root / "dist").glob("act-*-content.mjs"))
 
-    first_page_core = (root / "dist" / "world" / "first-page-core.mjs").read_text(encoding="utf-8")
-    # Match property assignments on `story.<key> =` (excluding === / !== comparisons)
+    first_page_core = strip_js_comments(
+        (root / "dist" / "world" / "first-page-core.mjs").read_text(encoding="utf-8")
+    )
+    # Match live property assignments on `story.<key> =` (comments stripped, comparisons excluded)
     story_keys = sorted(set(re.findall(r"\bstory\.([a-zA-Z0-9_]+)\s*=(?!=)", first_page_core)))
 
     key_set = set(story_keys)
@@ -201,18 +225,29 @@ def scan_narrative_and_dialogue(root: Path) -> dict:
     dialogue_dir = root / "content" / "world" / "dialogue"
     compiled_dialogue_dir = root / "dist" / "world" / "content" / "dialogue"
     cutscenes_dir = root / "dist" / "world" / "content" / "cutscenes"
+    ink_stems = {p.stem for p in dialogue_dir.glob("*.ink")} if dialogue_dir.is_dir() else set()
+    compiled_stems = (
+        {p.name[: -len(".ink.json")] for p in compiled_dialogue_dir.glob("*.ink.json")}
+        if compiled_dialogue_dir.is_dir()
+        else set()
+    )
+    paired_stems = sorted(ink_stems & compiled_stems)
     dialogue_spine = {
-        "ink_sources_count": len(list(dialogue_dir.glob("*.ink"))) if dialogue_dir.is_dir() else 0,
-        "compiled_ink_count": len(list(compiled_dialogue_dir.glob("*.ink.json"))) if compiled_dialogue_dir.is_dir() else 0,
+        "ink_sources_count": len(ink_stems),
+        "compiled_ink_count": len(compiled_stems),
+        "paired_ink_stems": paired_stems,
         "cutscene_json_count": len(list(cutscenes_dir.glob("*.json"))) if cutscenes_dir.is_dir() else 0,
         "inkjs_vendored": (root / "dist" / "world" / "vendor" / "ink.js").is_file(),
+        "dialogue_core": (root / "dist" / "world" / "dialogue-core.mjs").is_file(),
+        "cutscene_core": (root / "dist" / "world" / "cutscene-core.mjs").is_file(),
         "strings_en_json": (root / "dist" / "world" / "content" / "strings.en.json").is_file(),
     }
     dialogue_spine_ready = (
-        dialogue_spine["ink_sources_count"] > 0
-        and dialogue_spine["compiled_ink_count"] > 0
+        len(paired_stems) > 0
         and dialogue_spine["cutscene_json_count"] > 0
         and dialogue_spine["inkjs_vendored"]
+        and dialogue_spine["dialogue_core"]
+        and dialogue_spine["cutscene_core"]
         and dialogue_spine["strings_en_json"]
     )
 
@@ -246,10 +281,13 @@ def scan_art(root: Path) -> dict:
         "townsfolk.png": png_dimensions(art_dir / "townsfolk.png"),
     }
 
-    hero_walk_ready = sheets["hero-walk.png"] is not None
-    townsfolk_ready = sheets["townsfolk.png"] is not None
-    scenery_ready = sheets["scenery.png"] is not None
-    willowbank_ready = sheets["willowbank.png"] is not None
+    # Runtime sprite frames require 96x144: hero-walk = 4x4 (384x576), townsfolk = 5x2 (480x288)
+    hw = sheets["hero-walk.png"]
+    tf = sheets["townsfolk.png"]
+    hero_walk_ready = hw is not None and hw[0] >= 384 and hw[1] >= 576
+    townsfolk_ready = tf is not None and tf[0] >= 480 and tf[1] >= 288
+    scenery_ready = atlas_covers_frames(sheets["scenery.png"], scenery)
+    willowbank_ready = atlas_covers_frames(sheets["willowbank.png"], willowbank)
 
     commissioned_packed = []
     fallback_atlas = []

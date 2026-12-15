@@ -1,4 +1,4 @@
-import {existsSync, readdirSync, readFileSync, statSync} from 'node:fs';
+import {existsSync, readdirSync, readFileSync, realpathSync, statSync} from 'node:fs';
 import {basename, dirname, extname, isAbsolute, join, relative, resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
 
@@ -31,8 +31,25 @@ const PLACE_RE = /^([a-z][a-z0-9-]*)(?:\/[a-z][a-z0-9-]+|\s+\([A-Za-z0-9][A-Za-z
 const FIVE_TEST_STATUS_RE = /^(?:met|mark only|missing|later,\s*slice\s+[1-9]\d*)$/;
 const LOCAL_PATH_RE = /(?:^|[\s"'`(])(?:[A-Za-z]:[/\\]|\\\\[^\\\s]+\\[^\\\s]+|\/Users\/|\/home\/)/;
 const EMAIL_RE = /\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b/g;
-const PRIVACY_KEY_RE = /^(?:age|ages|child_age|student_age|grade|dob|birth_date|child_name|student_name|real_name|email)$/i;
-const AGE_VALUE_RE = /\b(?:aged?\s+\d{1,2}\b|\d{1,2}\s*(?:years?\s+old|y\/o|yo)\b|grade\s*(?:k|\d{1,2})\b)/i;
+const PRIVACY_KEY_RE = /^(?:age|ages|grade|dob|birth_date|child_name|student_name|real_name|email|(?:child|student|kid|learner|user)_(?:age|grade|name|email|dob))$/i;
+const AGE_VALUE_RE = /\b(?:aged?\s+\d{1,2}\b|\d{1,2}[-\s]+(?:years?[-\s]+old|y\/o|yo)\b|grade\s*(?:k|\d{1,2})\b|(?:1st|2nd|3rd|[4-9]th|1[0-2]th)[-\s]+grade\b|kindergarten\b)/i;
+
+const FIVE_TEST_ENTRY_SCHEMA = Object.freeze({
+  type: 'object',
+  required: ['status'],
+  properties: {
+    status: {type: 'string', pattern: FIVE_TEST_STATUS_RE.source},
+    evidence: {type: 'string'},
+    path: {type: 'string', minLength: 1},
+    evidence_path: {type: 'string', minLength: 1},
+  },
+});
+
+const FIVE_TEST_BLOCK_SCHEMA = Object.freeze({
+  type: 'object',
+  required: FIVE_TEST_KEYS,
+  properties: Object.fromEntries(FIVE_TEST_KEYS.map(k => [k, FIVE_TEST_ENTRY_SCHEMA])),
+});
 
 // Spec 667 §7 F1 — exported JSON Schema Draft 2020-12 definitions
 export const SCHEMAS = Object.freeze({
@@ -46,7 +63,24 @@ export const SCHEMAS = Object.freeze({
       type: {type: 'string', enum: [...TASK_TYPES]},
       tier: {type: 'string', enum: [...TIERS]},
       batch: {type: 'string', minLength: 1},
-      inputs: {type: 'object', required: ['pins']},
+      inputs: {
+        type: 'object',
+        required: ['pins'],
+        properties: {
+          pins: {
+            type: 'object',
+            required: ['main'],
+            properties: {
+              main: {type: 'string', pattern: HEX_PIN_RE.source},
+              marble: {type: 'string', pattern: HEX_PIN_RE.source},
+            },
+          },
+          files: {type: 'array', items: {type: 'string', minLength: 1}},
+          topic_ids: {type: 'array', minItems: 1, maxItems: MAX_TRIAGE_ROWS, uniqueItems: true, items: {type: 'string', minLength: 1}},
+          assets: {type: 'array', minItems: 1, items: {type: 'string', minLength: 1}},
+          requires: {type: 'array', minItems: 1, items: {type: 'string', minLength: 1}},
+        },
+      },
       output: {type: 'string', minLength: 1},
       checks: {type: 'array', minItems: 1, items: {type: 'string', minLength: 1}},
       accept: {type: 'string', minLength: 1},
@@ -60,7 +94,14 @@ export const SCHEMAS = Object.freeze({
     required: ['order', 'pins', 'open_questions', 'rows'],
     properties: {
       order: {type: 'string', minLength: 1},
-      pins: {type: 'object', required: ['main', 'marble']},
+      pins: {
+        type: 'object',
+        required: ['main', 'marble'],
+        properties: {
+          main: {type: 'string', pattern: HEX_PIN_RE.source},
+          marble: {type: 'string', pattern: HEX_PIN_RE.source},
+        },
+      },
       open_questions: {type: 'array', items: {type: 'string'}},
       rows: {
         type: 'array',
@@ -69,6 +110,16 @@ export const SCHEMAS = Object.freeze({
         items: {
           type: 'object',
           required: ['topic_id', 'place', 'character', 'family', 'fit', 'hard', 'soft'],
+          properties: {
+            topic_id: {type: 'string', minLength: 1},
+            place: {type: ['string', 'null']},
+            character: {type: 'string', minLength: 1},
+            family: {type: 'string', minLength: 1},
+            fit: {type: 'integer', minimum: 0, maximum: 2},
+            hard: {type: 'array', uniqueItems: true, items: {type: 'string', minLength: 1}},
+            soft: {type: 'array', uniqueItems: true, items: {type: 'string', minLength: 1}},
+            question: {type: 'string'},
+          },
         },
       },
     },
@@ -78,12 +129,42 @@ export const SCHEMAS = Object.freeze({
     title: 'PACK-RECON Output',
     type: 'object',
     required: ['inventory_id', 'pins', 'families', 'topic_ids', 'world_home', 'five_tests', 'verdict', 'open_questions'],
+    properties: {
+      inventory_id: {type: 'string', minLength: 1},
+      pins: {
+        type: 'object',
+        required: ['main'],
+        properties: {
+          main: {type: 'string', pattern: HEX_PIN_RE.source},
+          marble: {type: 'string', pattern: HEX_PIN_RE.source},
+        },
+      },
+      families: {type: 'array', minItems: 1, items: {type: 'string', minLength: 1}},
+      topic_ids: {type: 'array', items: {type: 'string', minLength: 1}},
+      world_home: {type: ['string', 'null']},
+      five_tests: FIVE_TEST_BLOCK_SCHEMA,
+      verdict: {type: 'string', enum: [...PACK_VERDICTS]},
+      slice: {type: 'string', minLength: 1},
+      open_questions: {type: 'array', items: {type: 'string'}},
+    },
   },
   fiveTest: {
     $schema: 'https://json-schema.org/draft/2020-12/schema',
     title: 'FIVE-TEST Output',
     type: 'object',
     required: ['spec', 'pins', 'tests'],
+    properties: {
+      spec: {type: 'string', minLength: 1},
+      pins: {
+        type: 'object',
+        required: ['main'],
+        properties: {
+          main: {type: 'string', pattern: HEX_PIN_RE.source},
+          marble: {type: 'string', pattern: HEX_PIN_RE.source},
+        },
+      },
+      tests: FIVE_TEST_BLOCK_SCHEMA,
+    },
   },
 });
 
@@ -109,7 +190,11 @@ export function isRepoRegularFile(relPath, root) {
   const rel = relative(root, abs);
   if (!rel || rel.startsWith('..') || isAbsolute(rel)) return false;
   try {
-    return statSync(abs).isFile();
+    const realRoot = realpathSync(root);
+    const realAbs = realpathSync(abs);
+    const realRel = relative(realRoot, realAbs);
+    if (!realRel || realRel.startsWith('..') || isAbsolute(realRel)) return false;
+    return statSync(realAbs).isFile();
   } catch {
     return false;
   }
@@ -130,25 +215,32 @@ function walkEntries(value, path = '', out = []) {
   return out;
 }
 
+function checkTextPrivacy(text, where, skipAgeCheck, label, errors) {
+  if (LOCAL_PATH_RE.test(text)) {
+    errors.push(`${label}: ${where} contains a machine-local or UNC path`);
+  }
+  for (const match of text.matchAll(EMAIL_RE)) {
+    const email = match[0].toLowerCase();
+    if (!email.endsWith('.invalid') && !email.endsWith('@example.com') && !email.endsWith('@example.org')) {
+      errors.push(`${label}: ${where} contains an email-like identifier ("${match[0]}")`);
+    }
+  }
+  if (!skipAgeCheck && AGE_VALUE_RE.test(text)) {
+    errors.push(`${label}: ${where} contains an age or grade disclosure`);
+  }
+}
+
 function checkPrivacy(data, label, errors) {
   for (const entry of walkEntries(data)) {
-    if (entry.key !== null && PRIVACY_KEY_RE.test(entry.key)) {
-      errors.push(`${label}: disallowed personal/age field "${entry.path}"`);
-    }
-    if (entry.text === null) continue;
-    const text = entry.text;
-    if (LOCAL_PATH_RE.test(text)) {
-      errors.push(`${label}: ${entry.path} contains a machine-local or UNC path`);
-    }
-    for (const match of text.matchAll(EMAIL_RE)) {
-      const email = match[0].toLowerCase();
-      if (!email.endsWith('.invalid') && !email.endsWith('@example.com') && !email.endsWith('@example.org')) {
-        errors.push(`${label}: ${entry.path} contains an email-like identifier ("${match[0]}")`);
+    if (entry.key !== null) {
+      if (PRIVACY_KEY_RE.test(entry.key)) {
+        errors.push(`${label}: disallowed personal/age field "${entry.path}"`);
       }
+      checkTextPrivacy(entry.key, `key "${entry.path}"`, false, label, errors);
     }
-    // Check for child age/grade disclosures outside explicit prohibition lists and Marble topic names
-    if (!entry.path.startsWith('forbid[') && !entry.path.endsWith('.name') && AGE_VALUE_RE.test(text)) {
-      errors.push(`${label}: ${entry.path} contains an age or grade disclosure`);
+    if (entry.text !== null) {
+      const skipAgeCheck = entry.path.startsWith('forbid[');
+      checkTextPrivacy(entry.text, entry.path, skipAgeCheck, label, errors);
     }
   }
 }
@@ -229,17 +321,17 @@ export function validateFiveTests(tests, label, ctx, errors) {
       errors.push(`${label}: ${key} has invalid status "${rawStatus}"`);
     }
     const hasEvidenceText = isNonEmptyString(entry.evidence);
-    const hasPathField = Object.hasOwn(entry, 'path') && entry.path !== undefined && entry.path !== null && entry.path !== '';
-    const hasEvidencePathField = Object.hasOwn(entry, 'evidence_path') && entry.evidence_path !== undefined && entry.evidence_path !== null && entry.evidence_path !== '';
+    const hasPathKey = Object.hasOwn(entry, 'path') && entry.path !== undefined && entry.path !== null;
+    const hasEvidencePathKey = Object.hasOwn(entry, 'evidence_path') && entry.evidence_path !== undefined && entry.evidence_path !== null;
     let validPathEvidence = false;
-    if (hasPathField) {
+    if (hasPathKey) {
       if (!isRepoRegularFile(entry.path, ctx.root)) {
         errors.push(`${label}: ${key} path "${entry.path}" is not a repo-contained regular file`);
       } else {
         validPathEvidence = true;
       }
     }
-    if (hasEvidencePathField) {
+    if (hasEvidencePathKey) {
       if (!isRepoRegularFile(entry.evidence_path, ctx.root)) {
         errors.push(`${label}: ${key} evidence_path "${entry.evidence_path}" is not a repo-contained regular file`);
       } else {
@@ -297,14 +389,23 @@ export function checkOrder(data, filePath, ctx) {
     if (isObject(pins) && pins.marble !== undefined && !isHexPin(pins.marble)) {
       errors.push(`${label}: inputs.pins.marble must be a 7-40 char lowercase hex commit pin`);
     }
+    if (['TOPIC-TRIAGE', 'PACK-RECON', 'REPIN'].includes(data.type) && !isHexPin(pins?.marble)) {
+      errors.push(`${label}: ${data.type} requires valid inputs.pins.marble`);
+    }
     if (data.type === 'TOPIC-TRIAGE') {
-      if (!isHexPin(pins?.marble)) errors.push(`${label}: TOPIC-TRIAGE requires valid inputs.pins.marble`);
       const tids = data.inputs.topic_ids;
       if (!Array.isArray(tids) || !tids.length || tids.length > MAX_TRIAGE_ROWS) {
         errors.push(`${label}: TOPIC-TRIAGE requires 1-${MAX_TRIAGE_ROWS} inputs.topic_ids`);
       } else {
+        const seenOrdered = new Set();
         for (const tid of tids) {
-          if (!ctx.topicIds.has(tid)) errors.push(`${label}: ordered topic_id "${tid}" is not pinned in topics.json`);
+          if (!ctx.topicIds.has(tid)) {
+            errors.push(`${label}: ordered topic_id "${tid}" is not pinned in topics.json`);
+          } else if (seenOrdered.has(tid)) {
+            errors.push(`${label}: duplicate ordered topic_id "${tid}" in inputs.topic_ids`);
+          } else {
+            seenOrdered.add(tid);
+          }
         }
       }
     }
@@ -332,7 +433,13 @@ export function checkOrder(data, filePath, ctx) {
             }
           }
         }
-      } else if (!Array.isArray(requires) || !requires.length || requires.some(r => !isNonEmptyString(r))) {
+      }
+      if (requires !== undefined) {
+        if (!Array.isArray(requires) || !requires.length || requires.some(r => !isNonEmptyString(r))) {
+          errors.push(`${label}: ART-GEN inputs.requires must be a non-empty array of non-empty strings`);
+        }
+      }
+      if (assets === undefined && requires === undefined) {
         errors.push(`${label}: ART-GEN requires non-empty inputs.assets or non-empty string inputs.requires hold`);
       }
     }
@@ -423,11 +530,24 @@ export function checkTopicTriage(data, filePath, ctx) {
         errors.push(`${loc} missing required array "${edgeField}"`);
         continue;
       }
+      const seenPrereqs = new Set();
       for (const prereq of row[edgeField]) {
+        if (seenPrereqs.has(prereq)) {
+          errors.push(`${loc} duplicates ${edgeField} prerequisite "${prereq}"`);
+          continue;
+        }
+        seenPrereqs.add(prereq);
         if (!ctx.topicIds.has(prereq)) {
           errors.push(`${loc} ${edgeField} prerequisite "${prereq}" is not in topics.json`);
         } else if (ctx.topicIds.has(id) && !expected.has(prereq)) {
           errors.push(`${loc} ${edgeField} prerequisite "${prereq}" is not a direct ${edgeField} edge of "${id}"`);
+        }
+      }
+      if (ctx.topicIds.has(id)) {
+        for (const requiredEdge of expected) {
+          if (!seenPrereqs.has(requiredEdge)) {
+            errors.push(`${loc} missing direct ${edgeField} prerequisite "${requiredEdge}" for "${id}"`);
+          }
         }
       }
     }

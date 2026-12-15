@@ -13,6 +13,8 @@ const ctx = loadContext(ROOT);
 assert.equal(TASK_TYPES.size, 12, 'Spec 667 §3 defines 12 task types including ART-CUT');
 assert.ok(TASK_TYPES.has('ART-CUT'), 'ART-CUT must be registered');
 assert.ok(SCHEMAS.order && SCHEMAS.topicTriage && SCHEMAS.packRecon && SCHEMAS.fiveTest, 'SCHEMAS exported');
+assert.equal(SCHEMAS.packRecon.properties.five_tests.type, 'object', 'packRecon schema defines five_tests object');
+assert.equal(SCHEMAS.fiveTest.properties.tests.type, 'object', 'fiveTest schema defines tests object');
 
 const live = checkAll(ROOT);
 assert.equal(live.ok, true, `Expected live factory files to pass:\n${live.errors.join('\n')}`);
@@ -78,18 +80,44 @@ const badHold = checkOrder({
   id: 'ART-GEN-missing',
   type: 'ART-GEN',
   tier: 'M',
-  inputs: {pins: {main: '14e2a811'}, requires: [null]},
+  inputs: {pins: {main: '14e2a811'}, assets: ['bush'], requires: [null]},
 }, badArtPath, ctx);
-assert.ok(badHold.some(e => e.includes('inputs.requires')), 'should reject [null] art hold');
+assert.ok(badHold.some(e => e.includes('inputs.requires')), 'should reject [null] requires even when assets present');
 
-// Privacy regressions: forward-slash Windows path, UNC path, age key/disclosure, mixed email exemption
+const badPackReconOrder = checkOrder({
+  ...baseOrder,
+  id: 'PACK-RECON-sample',
+  type: 'PACK-RECON',
+  tier: 'B',
+  inputs: {pins: {main: '14e2a811'}},
+}, join(ROOT, 'factory/orders/sample-batch/PACK-RECON-sample.json'), ctx);
+assert.ok(badPackReconOrder.some(e => e.includes('PACK-RECON requires valid inputs.pins.marble')), 'curriculum order needs marble pin');
+
+const dupOrderedTopics = checkOrder({
+  ...baseOrder,
+  id: 'TOPIC-TRIAGE-dup',
+  type: 'TOPIC-TRIAGE',
+  tier: 'B',
+  inputs: {pins: {main: '14e2a811', marble: '96a7933'}, topic_ids: ['mt_AzTrT5ySCx', 'mt_AzTrT5ySCx']},
+}, join(ROOT, 'factory/orders/sample-batch/TOPIC-TRIAGE-dup.json'), ctx);
+assert.ok(dupOrderedTopics.some(e => e.includes('duplicate ordered topic_id')), 'should reject duplicate ordered topic_ids');
+
+// Privacy regressions: keys, forward-slash/UNC paths, child_grade, 8-year-old, 2nd grade, nested name, mixed email
 const privacyBad = checkOrder({
   ...baseOrder,
   age: 7,
+  child_grade: '2',
+  'owner@person.org': 'ok',
+  'C:/key/path': 'ok',
+  nested: {name: '8-year-old in 2nd grade'},
   output: 'C:/private/file.md',
   accept: 'Contact real@person.org and dummy@test.invalid for age 8 kid on \\\\server\\share\\x',
 }, goodOrderPath, ctx);
-assert.ok(privacyBad.some(e => e.includes('disallowed personal/age field')), 'should reject age key');
+assert.ok(privacyBad.some(e => e.includes('disallowed personal/age field "age"')), 'should reject age key');
+assert.ok(privacyBad.some(e => e.includes('disallowed personal/age field "child_grade"')), 'should reject child_grade key');
+assert.ok(privacyBad.some(e => e.includes('key "owner@person.org"')), 'should reject email in object key');
+assert.ok(privacyBad.some(e => e.includes('key "C:/key/path"')), 'should reject local path in object key');
+assert.ok(privacyBad.some(e => e.includes('nested.name')), 'should reject age/grade inside nested name');
 assert.ok(privacyBad.some(e => e.includes('machine-local or UNC path')), 'should reject forward-slash/UNC paths');
 assert.ok(privacyBad.some(e => e.includes('real@person.org')), 'should reject real email even alongside .invalid');
 assert.ok(privacyBad.some(e => e.includes('age or grade disclosure')), 'should reject age disclosure in values');
@@ -146,6 +174,16 @@ assert.ok(badTriage.some(e => e.includes('unknown family')), 'should reject fabr
 assert.ok(badTriage.some(e => e.includes('without a row question')), 'should require question on fit 0 / null place');
 assert.ok(badTriage.some(e => e.includes('missing required array "hard"')), 'should require hard array');
 assert.ok(badTriage.some(e => e.includes('missing ordered topic_id "mt_LpSuPgL31x"')), 'should catch truncated batch');
+
+const badPrereqTriage = checkTopicTriage({
+  ...goodTriage,
+  rows: [
+    {...goodTriage.rows[0], hard: [], soft: ['mt_u6SYiVx7FX', 'mt_u6SYiVx7FX']},
+    goodTriage.rows[1],
+  ],
+}, triagePath, ctxWithSampleOrder);
+assert.ok(badPrereqTriage.some(e => e.includes('missing direct hard prerequisite "mt_WRRv1ABECC"')), 'should catch missing hard prereq');
+assert.ok(badPrereqTriage.some(e => e.includes('duplicates soft prerequisite "mt_u6SYiVx7FX"')), 'should catch duplicate soft prereq');
 
 const over20 = checkTopicTriage({
   ...goodTriage,
@@ -207,12 +245,14 @@ const badFive = checkFiveTest({
     ...validFiveBlock,
     need: {status: ' met ', evidence: ''},
     handle: {status: 'met', path: 'dist/world'},
+    demonstration: {status: 'met', evidence: 'ok', path: ''},
     different_use: {status: 'later, slice ???', evidence: ''},
   },
 }, fivePath, ctx);
 assert.ok(badFive.some(e => e.includes('docs/specs/')), 'should reject traversal/non-spec path');
 assert.ok(badFive.some(e => e.includes('without evidence text or a valid repo file path')), 'should catch padded " met "');
-assert.ok(badFive.some(e => e.includes('not a repo-contained regular file')), 'should reject directory as evidence path');
+assert.ok(badFive.some(e => e.includes('handle path "dist/world" is not a repo-contained regular file')), 'should reject directory as evidence path');
+assert.ok(badFive.some(e => e.includes('demonstration path "" is not a repo-contained regular file')), 'should reject empty path even alongside evidence text');
 assert.ok(badFive.some(e => e.includes('invalid status "later, slice ???"')), 'should require numbered slice deferral');
 
 console.log(`factory-checks ok (${live.counts.orders} live orders, ${live.counts.topicTriage} triage files, all boundary regressions passed).`);
