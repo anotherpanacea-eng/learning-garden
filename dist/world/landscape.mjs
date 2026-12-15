@@ -337,7 +337,7 @@ function seasonalPlants(c, x, y, rand, season) {
   }
 }
 
-function beds(c, eachTile, season) {
+function beds(c, eachTile, season, earth) {
   for (const y of [480, 528, 576]) {
     const bed = new Path2D();
     bed.roundRect(97, y + 3, 238, 42, 15);
@@ -345,6 +345,13 @@ function beds(c, eachTile, season) {
     stroke(c, bed, '#f8d391', 2);
     c.fillStyle = {spring: '#a67f53', summer: '#b48255', autumn: '#aa754d', winter: '#a39b7b'}[season];
     c.fill(bed);
+    if (earth) {
+      c.save();
+      c.globalAlpha = season === 'winter' ? .38 : .72;
+      c.fillStyle = earth;
+      c.fill(bed);
+      c.restore();
+    }
     c.save();
     c.clip(bed);
     eachTile((x, py, gid, rand) => {
@@ -386,7 +393,7 @@ function cartTracks() {
   return tracks;
 }
 
-function roads(c, tracks, visible) {
+function roads(c, tracks, visible, path) {
   for (const [size, colour] of [[9, '#8c813a67'], [4, '#916841a1'], [2, '#e3b671']]) {
     for (const track of tracks) stroke(c, track.rim, colour, size);
   }
@@ -394,7 +401,7 @@ function roads(c, tracks, visible) {
   earth.addColorStop(0, '#f4cf95');
   earth.addColorStop(.42, '#f7d599');
   earth.addColorStop(1, '#eac088');
-  c.fillStyle = earth;
+  c.fillStyle = path ?? earth;
   for (const track of tracks) c.fill(track.rim);
   for (const {details} of tracks) {
     for (const {x, y, a, b, angle, seed} of details) {
@@ -424,11 +431,12 @@ function roads(c, tracks, visible) {
   dab(c, '#ffdb9f', 360, 398, 26, 17);
 }
 
-function square(c) {
+function square(c, cobbles) {
   const plaza = new Path2D('M1610 520 Q1670 478 1875 469 Q1970 462 2035 527 Q2069 595 2025 650 Q1900 676 1795 667 Q1666 676 1637 622 Z');
   stroke(c, plaza, '#9e825e', 2);
-  c.fillStyle = '#ba9670';
+  c.fillStyle = cobbles ?? '#ba9670';
   c.fill(plaza);
+  if (cobbles) return;
   c.save();
   c.clip(plaza);
   const rand = rng(73);
@@ -556,7 +564,7 @@ function water(c, width, height, eachTile, shore) {
   c.setLineDash([]);
 }
 
-function landing(c, x, y, direction) {
+function landing(c, x, y, direction, decking) {
   c.save();
   c.translate(x, y);
   c.scale(1, direction);
@@ -565,7 +573,7 @@ function landing(c, x, y, direction) {
   for (let i = -3; i <= 1; i++) {
     const board = new Path2D();
     board.roundRect(-22, i * 12, 44, 12, 2);
-    c.fillStyle = i % 2 ? '#c68e5c' : '#dba66a';
+    c.fillStyle = decking ?? (i % 2 ? '#c68e5c' : '#dba66a');
     c.fill(board);
     stroke(c, board, '#71513b', 1.6);
     dab(c, '#ffe0a5', -5, i * 12 + 3, 10, .8);
@@ -691,8 +699,33 @@ function ford(c) {
   }
 }
 
+// A repeating fill needs a single frame without the atlas gutters.
+// Share these little canvases across the four landscape chunks.
+function groundPatterns(scene) {
+  const patterns = {};
+  if (!scene.textures.exists('scenery')) return patterns;
+  const sheet = scene.textures.get('scenery');
+  for (const material of ['grass', 'path', 'sand', 'soil', 'plaza', 'dock']) {
+    const name = 'ground-' + material;
+    if (!sheet.has(name)) continue;
+    const {source, cutX, cutY, cutWidth, cutHeight} = sheet.get(name);
+    const tile = document.createElement('canvas');
+    tile.width = cutWidth;
+    tile.height = cutHeight;
+    const ctx = tile.getContext('2d');
+    ctx.drawImage(source.image, cutX, cutY, cutWidth, cutHeight, 0, 0, cutWidth, cutHeight);
+    const pattern = ctx.createPattern(tile, 'repeat');
+    // The landing runs north-south, with its planks across the walkway.
+    const matrix = new DOMMatrix().scale(.5);
+    if (material === 'dock') matrix.translateSelf(0, -12).rotateSelf(90);
+    pattern.setTransform(matrix);
+    patterns[material] = pattern;
+  }
+  return patterns;
+}
+
 function paint(c, eachTile, map, features, visible, season) {
-  const {width, height, land, shore, tracks} = features;
+  const {width, height, land, shore, tracks, ground} = features;
   c.lineCap = c.lineJoin = 'round';
   water(c, width, height, eachTile, shore);
   c.save();
@@ -703,6 +736,12 @@ function paint(c, eachTile, map, features, visible, season) {
   }
   c.fillStyle = grass;
   c.fillRect(0, 0, width, height);
+  if (ground.grass) {
+    c.fillStyle = ground.grass;
+    c.globalAlpha = .65;
+    c.fillRect(0, 0, width, height);
+    c.globalAlpha = 1;
+  }
   wash(c, 215, 363, 338, '#ffe79677');
   wash(c, 1747, 131, 420, '#326b4fb0');
   wash(c, 750, 800, 307, '#407e64ad');
@@ -714,7 +753,7 @@ function paint(c, eachTile, map, features, visible, season) {
   if (visible(1752, 216)) glade(c);
   stroke(c, shore, '#a69754', 116);
   stroke(c, shore, '#e4bb77', 107);
-  stroke(c, shore, '#f7d894', 94);
+  stroke(c, shore, ground.sand ?? '#f7d894', 94);
   stroke(c, shore, '#fff1b4', 28);
   beach(c, eachTile, map.markers.MainlandFerry);
   const island = new Path2D('M1223 1107 Q1278 1073 1338 1096 C1380 1112 1376 1198 1331 1216 S1316 1269 1248 1250 Q1211 1239 1190 1204 T1223 1107Z');
@@ -728,12 +767,12 @@ function paint(c, eachTile, map, features, visible, season) {
   reeds(c, 1326, 1232, rng(216));
   blossoms(c, 1241, 1155, rng(711));
   millRace(c);
-  roads(c, tracks, visible);
+  roads(c, tracks, visible, ground.path);
   ford(c);
   wheat(c);
   watersidePaths(c);
-  square(c);
-  beds(c, eachTile, season);
+  square(c, ground.plaza);
+  beds(c, eachTile, season, ground.soil);
   eachTile((x, y, gid, r, obstacle) => {
     if (obstacle !== tree) return;
     swatch(c, x + 18, y + 24, 54, 20, '#335a423a', r);
@@ -749,7 +788,7 @@ function paint(c, eachTile, map, features, visible, season) {
   c.restore();
   for (const [key, direction] of [['MainlandFerry', 1], ['IslandFerry', -1]]) {
     const point = map.markers[key];
-    landing(c, point.x, point.y, direction);
+    landing(c, point.x, point.y, direction, ground.dock);
   }
 }
 
@@ -770,7 +809,7 @@ export function paintLandscape(scene, farmData) {
     tooth.data[k + 3] = rand() * 13;
   }
   grain.putImageData(tooth, 0, 0);
-  const features = {width: w, height: h, ...coastline(farmData, ground), tracks: cartTracks()};
+  const features = {width: w, height: h, ...coastline(farmData, ground), tracks: cartTracks(), ground: groundPatterns(scene)};
   const atlas = scene.textures.exists('willowbank') && scene.textures.get('willowbank');
   const crown = atlas && atlas.has('tree') && atlas.get('tree');
   // Four textures for the 44 × 29 valley, at most 1587 × 1419 apiece.
@@ -808,7 +847,30 @@ export function paintLandscape(scene, farmData) {
       scene.add.image(x, top, key).setOrigin(0).setScale(1 / scale).setDepth(-3);
     }
   }
+  if (scene.textures.exists('scenery')) dressBanks(scene);
   return sunOnWater(scene, ground, map);
+}
+
+// Clumps are scenery. Keep them away from single, sparkling ingredients
+// and from the approaches to the ferry, garden and mill.
+function dressBanks(scene) {
+  function place(name, x, y, width) {
+    if (!scene.textures.get('scenery').has(name)) return;
+    scene.add.image(x, y, 'scenery', name).setOrigin(.5, 1).setDisplaySize(width, width).setDepth(-1.8);
+  }
+  for (const [x, y] of [[185, 990], [436, 1026], [632, 959], [1090, 1045],
+    [1185, 1012], [1481, 974], [1841, 1040], [1411, 1212]]) place('lily-pads', x, y, 46);
+  for (const [x, y] of [[323, 936], [457, 905], [736, 902], [845, 830],
+    [1067, 727], [1197, 927], [1379, 899], [1741, 922]]) place('reeds', x, y, 38);
+  for (const [x, y] of [[186, 898], [494, 891], [758, 898], [1210, 944],
+    [1442, 901], [1786, 943]]) place('rock-small', x, y, 32);
+  for (const [x, y] of [[55, 291], [432, 271], [695, 815], [1104, 858],
+    [1415, 848], [1550, 801], [1960, 746]]) place('bush', x, y, 46);
+  for (const [x, y] of [[399, 266], [729, 816], [1370, 850]]) place('stump', x, y, 38);
+  for (const [x, y] of [[85, 298], [465, 283], [346, 638], [1349, 854]]) place('flowers-pink', x, y, 23);
+  for (const x of [361, 711, 1143, 1461]) place('mushrooms', x, 44, 22);
+  // Overlap the end posts to make a single timber fence with a central opening.
+  for (const x of [120, 162, 268, 310]) place('fence-h', x, 644, 47);
 }
 
 function sunOnWater(scene, ground, {width, size}) {

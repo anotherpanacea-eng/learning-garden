@@ -69,6 +69,7 @@ class FarmScene extends Phaser.Scene {
   preload() {
     this.load.tilemapTiledJSON('farm', './maps/farm.json');
     this.load.atlas('willowbank', './art/willowbank.png', './art/willowbank.json');
+    this.load.atlas('scenery', './art/scenery.png', './art/scenery.json');
     this.load.spritesheet('hero-walk', './art/hero-walk.png', {frameWidth: 96, frameHeight: 144});
     this.load.spritesheet('townsfolk', './art/townsfolk.png', {frameWidth: 96, frameHeight: 144});
     this.load.image('farm-tiles', './maps/farm-tiles.png');

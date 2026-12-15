@@ -63,3 +63,13 @@ The [three wooden players](../../../docs/specs/646-wicks-shadow-theatre.md) are 
 ## Sing in the rain
 
 [The flooded island](../../../docs/specs/661-sing-in-the-rain.md) is an original OpenAI image generation painting of Willowbank in the rain, generated from a written description without reference images. Encoded at 1536 by 1024 as WebP at quality 84. The four dragons, lantern, weather, bubbles and the player's tune are drawn in code.
+
+## Willowbank landscape
+
+The owner selected 18 original Gemini illustrations from the pond and library orders. The landscape still follows the Tiled movement grid. The old lake water stays in use. The Library drawing marks the existing entrance in the square, leaving space for the supper table. Small flower and mushroom clusters are decoration. The sparkling single ingredients still count one apiece.
+
+- Take 3 — library, stump
+- Take 2 — ground-grass, ground-path, ground-plaza, tree-oak, rock-small, bush
+- Take 1 — ground-sand, ground-soil, ground-dock, rock, tree-pine, flowers-pink, mushrooms, fence-h, reeds, lily-pads
+
+For each selected original, run `python3 scripts/world-art-sheet.py cut originals/NAME-N.jpg --as NAME --keyed landscape` in a fresh staging folder with just this set. Check each name and size and run the partial manifest check. Generate anchors with `python3 scripts/world-art-sheet.py anchors landscape anchors.json`, then `python3 scripts/world-art-pack.py atlas landscape anchors.json packed`. Copy the packed sprites pair as scenery.png and scenery.json, set the metadata image to scenery.png and rebuild the world offline worker. Retain the keyed originals outside the repository.

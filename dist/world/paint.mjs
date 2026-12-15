@@ -1,6 +1,6 @@
 // Ground points stay in world units. The atlas is drawn at twice game size.
 const atlas = 'willowbank';
-export const hasArt = (scene, name) => scene.textures.exists(atlas) && scene.textures.get(atlas).has(name);
+export const hasArt = (scene, name, sheet = atlas) => scene.textures.exists(sheet) && scene.textures.get(sheet).has(name);
 
 // Same printed pictures in a recipe, on the ground and inside the bag.
 export function stamp(scene, key, fallback) {
@@ -18,8 +18,8 @@ export function stamp(scene, key, fallback) {
   return icon;
 }
 
-export function sprite(scene, name, x, y, width, depth = 0) {
-  const art = scene.add.image(x, y, atlas, name).setOrigin(.5, 1).setDepth(depth);
+export function sprite(scene, name, x, y, width, depth = 0, sheet = atlas) {
+  const art = scene.add.image(x, y, sheet, name).setOrigin(.5, 1).setDepth(depth);
   art.setScale(width / art.width);
   return art;
 }
@@ -83,18 +83,27 @@ export function paintObstacles(scene, data) {
       sprite(scene, hasArt(scene, name) ? name : 'farmhouse', cx, bottom + 7, 192, -1);
     } else if (tile === 7 || grove) {
       const river = row >= 14;
-      const frame = river ? 'willow' : 'tree';
+      // Alternate evergreens and oaks on existing solid tiles. Keep the
+      // riverside willows and some of the original orchard trees.
+      const species = (col + row) % 3 === 0 ? 'tree-pine' : 'tree-oak';
+      const painted = !river && (grove || index % 4 !== 0) && hasArt(scene, species, 'scenery');
+      const frame = painted ? species : river ? 'willow' : 'tree';
       // The trees on the south lip of the clearing stand between, and just
       // below, the mushrooms. Keep those crowns low enough to see the caps.
       const w = grove ? (row === 4 ? 68 : row === 5 && col === 37 ? 83 : 100 + index * 29 % 34)
         : (river ? 98 : 76) + (index * 37 % 23);
       shadow(scene, x + 7, y - 4, w * .8, 22, -1.5);
-      const crown = sprite(scene, frame, x, y, w, -1.2);
+      const crown = sprite(scene, frame, x, y, frame === 'tree-pine' ? w * .84 : w,
+        -1.2, painted ? 'scenery' : atlas);
       crown.setFlipX(index % 3 === 0);
       if (grove && col % 2) crown.setTint(0xcce5da);
       else if (index % 5 === 1) crown.setTint(0xf0fbd5);
     } else if (tile === 6) {
       shadow(scene, x + 3, y - 7, 47, 17, -1.7);
+      if (hasArt(scene, 'rock', 'scenery')) {
+        sprite(scene, 'rock', x, y, index % 2 ? 41 : 46, -1.6, 'scenery');
+        return;
+      }
       const stone = (dx, dy, scale) => {
         function facet(c, pairs) {
           ground.fillStyle(c).fillPoints(pairs.map(([a, b]) =>
@@ -292,6 +301,15 @@ export function heldFlask(scene) {
 }
 
 export function paintActor(scene, actor) {
+  // Keep the Library on its original action point, below the supper
+  // table. The door stays put when the traveller approaches.
+  if (actor.id === 'library' && hasArt(scene, 'library', 'scenery')) {
+    actor.moored = true;
+    const base = actor.y + 30;
+    shadow(scene, actor.x, base - 5, 108, 20, -1.5);
+    actor.onBuilding = p => Math.abs(p.x - actor.x) < 48 && p.y > base - 56 && p.y <= base;
+    return sprite(scene, 'library', actor.x, base, 104, -.3, 'scenery');
+  }
   const [name, width] = actorFrames[actor.item ?? actor.id] ?? [];
   if (!name || !hasArt(scene, name)) return null;
   const item = Boolean(actor.item);
