@@ -1,0 +1,44 @@
+{
+  "id": "ART-GEN-magpie",
+  "type": "ART-GEN",
+  "tier": "M",
+  "batch": "willowbank-reactions",
+  "inputs": {
+    "pins": {
+      "main": "dc9263845b0f49aa1079e257c85ea53ef8f2ee20"
+    },
+    "files": [
+      "content/world/art-manifest.json",
+      "docs/world-art-pass.md",
+      "docs/world-art-prompts.md",
+      "dist/world/paint.mjs",
+      "dist/world/art/willowbank.json",
+      "dist/world/art/willowbank.png"
+    ],
+    "seat": "Gemini · Nano Banana 3",
+    "role": "shopB",
+    "frame": "magpie",
+    "assets": [
+      "folk-shopkeeper-ask",
+      "folk-shopkeeper-cheer"
+    ],
+    "references": [
+      "magpie.png",
+      "Willowbank-style-key.png"
+    ],
+    "prompt": "Match the style of the attached images exactly. The single character PNG controls identity and clothing. The Willowbank style key controls only light, palette and brushwork.\n\nDraw a single 4:3 landscape sprite strip, two full-body poses of the same neighbour. Face the viewer at the same slight three-quarter angle in both poses. Use a gentle overhead view, warm upper-left light, fine warm-brown ink (#5a3d2b), rounded shapes and two or three soft colour tones. Keep a clear silhouette and simple readable eyes.\n\nThe magpie has a glossy navy crest, white cheeks, teal wing feathers, fine orange feet, a mustard waistcoat and one brass key. Keep the key held in the beak as in the picture.\n\nLEFT · Asking for help. The head tilts in a question, wings fold in and the key hangs down against the vest.\n\nRIGHT · Cheering after a repair. The bird stands tall with both wings raised in a narrow V, bright eyes and a proud crest. Keep the key visibly gripped in the beak and both feet planted.\n\nKeep identical head size, costume, body scale and floor line. Use a solid flat #FF00FF background edge to edge. Centre the figures at one-quarter and three-quarters of the width. Leave clear margins on every side and an uninterrupted vertical magenta gap between the figures. Each silhouette should be narrower than 70% of the taller figure’s height. Keep raised limbs close to the head. Make the emotion read through the pose at thumbnail size. No shadows, scenery, extra objects, lettering, labels, cast sheet, dividers or decorative marks."
+  },
+  "output": "Dropbox learning-garden-media/world-art/originals/folk-shopkeeper-pair-1.<original-extension>",
+  "checks": [
+    "One 4:3 strip, two distinct poses left to right. Preserve the original bytes and actual extension.",
+    "Compare with the magpie frame at 36 px wide and 68 px tall in separate previews. Keep the baseline steady and the face readable.",
+    "After selection, shared scale to 136 px maximum height. Both poses must fit 96 × 144 at (48, 140)."
+  ],
+  "accept": "Codex compares the take with the current game. The owner selects the artwork.",
+  "forbid": [
+    "Personal references or save data",
+    "New spending or model substitution",
+    "Batch generation or overwrites",
+    "Keying, repository edits and deployment by the media seat"
+  ]
+}
