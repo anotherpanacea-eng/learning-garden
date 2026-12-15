@@ -35,8 +35,8 @@ Ink's internal `story.state.ToJson()` breaks whenever an `.ink` script is edited
 | `school` | `string` | `typeof round.school === 'string' ? round.school : ''` | `''` | Active in Spine PR |
 | `story_page` | `boolean` | `round.story?.page === true` | `false` | Active in Spine PR |
 | `story_celebrated` | `boolean` | `round.story?.celebrated === true` | `false` | Active in Spine PR |
-| `mail_delivered` | `boolean` | `Boolean(round.mail?.done?.length)` | `false` | Active in Spine PR |
-| `quay_kept` | `boolean` | `Boolean(round.quay?.kept?.length)` | `false` | Active in Spine PR |
+| `mail_delivered` | `boolean` | `Boolean(round.mail?.delivered)` (`reed-core.mjs:32–50`) | `false` | Active in Spine PR |
+| `quay_kept` | `boolean` | `Boolean(round.quay)` (`quay-core.mjs:9–13`) | `false` | Active in Spine PR |
 | `story_market` | `boolean` | `round.story?.market === true` | `false` | Active in Spine PR |
 | `story_birthday` | `boolean` | `round.story?.birthday === true` | `false` | Active in Spine PR |
 | `act3_started`, `act4_plan`, etc. | — | Deferred until Spec 681 story-layer lands | — | **Deferred dependency** |
@@ -72,7 +72,7 @@ Every cutscene marker must exist in `dist/world/maps/farm.json` (`Markers` layer
   "steps": [
     {"type": "camera", "target": "Barn", "ms": 700},
     {"type": "walk", "actor": "barn", "to": "BarnDoor", "ms": 1200},
-    {"type": "line", "speaker": "barn", "line": "barn.thanks"},
+    {"type": "line", "speaker": "barn", "line": "barn.thanks", "text": "The roof holds tight. Thank you!"},
     {"type": "react", "actor": "barn", "pose": "cheer", "ms": 800},
     {"type": "wait", "ms": 600}
   ]
@@ -80,12 +80,12 @@ Every cutscene marker must exist in `dist/world/maps/farm.json` (`Markers` layer
 ```
 
 - **Step vocabulary & required timing fields (`620 §7` — strictly `< 20000` ms automatic budget):**
-  - `camera`: `{type: 'camera', target, ms}` — finite `0 <= ms <= 5000`; counts toward automatic duration budget.
-  - `walk`: `{type: 'walk', actor, to, ms}` — finite `0 < ms <= 8000`; deterministic duration counting toward automatic budget.
-  - `react`: `{type: 'react', actor, pose, ms?}` — optional finite `0 <= ms <= 3000` (default `0`); counts toward automatic budget.
-  - `wait`: `{type: 'wait', ms}` — finite `0 < ms <= 5000`; counts toward automatic budget.
-  - `sound`: `{type: 'sound', cue}` — `0` ms automatic budget; non-blocking local audio cue.
-  - `line`: `{type: 'line', speaker, line}` — player-controlled reading step; **excluded** from automatic duration budget; advances only on explicit **Next** / Space / Enter.
+  - `camera`: `{type: 'camera', target, ms}` — required finite `0 <= ms <= 5000`; counts toward automatic duration budget.
+  - `walk`: `{type: 'walk', actor, to, ms}` — required finite `0 < ms <= 8000`; deterministic duration counting toward automatic budget.
+  - `react`: `{type: 'react', actor, pose, ms}` — required finite `0 <= ms <= 3000`; counts toward automatic budget.
+  - `wait`: `{type: 'wait', ms}` — required finite `0 < ms <= 5000`; counts toward automatic budget.
+  - `sound`: `{type: 'sound', cue, ms}` — required explicit `ms === 0` (non-blocking local audio cue; missing or nonzero `ms` fails validation).
+  - `line`: `{type: 'line', speaker, line, text}` — required non-empty English `text` (authoritative English source for cutscene lines, validated for exact parity against `strings.en.json` and scanned through `scanCopySource`); player-controlled reading step **excluded** from automatic duration budget, advancing only on explicit **Next** / Space / Enter.
   - `film`: **reserved vocabulary only** — rejected as an executable step by `validateCutscene` until separately authorized (PR 225 merged as integration notes; `dist/town-film.mjs` handles native town video; Spec 634:5,12,56 holds its 52-second film and explicitly excludes it from cutscenes).
 - **Enforced invariants (`validateCutscene`):**
   - `skippable === true` (visible **Skip** button + Escape always available).
@@ -159,7 +159,7 @@ Once the Spine PR (`barn.ink` + `barn-mended.json` + runtime + checks) merges, d
 | **Act III–VI narrative scenes** (4 shards, 1 per act) | `content/world/dialogue/act-<n>-<scene>.ink` + `dist/world/content/dialogue/act-<n>-<scene>.ink.json` + `dist/world/content/cutscenes/act-<n>-*.json` | Spine PR + **deferred** Spec 681 story-layer variables | Exhaustive branch walk + `validateCutscene` + `scanCopySource` + cross-vendor review |
 | **Bilingual companions (ES / FR)** | `dist/world/content/strings.es.json`, `strings.fr.json` keyed by `#line:<id>` | English lines merged | Full `LANG-PANEL` per Spec 667:110 and Spec 117:124–129 (complete companion revisions, 3 independent providers, recorded resolutions, changed-line re-review, and audio verification) |
 
-**Serialized integration owner:** One integration step per merged shard (or batch) regenerates `dist/world/content/strings.en.json`, registers new `.ink.json` / cutscene JSON files in `scripts/build-world-offline.mjs`, and runs `node scripts/build-world-offline.mjs` + `--check` so parallel shards never contend on `strings.en.json` or `offline-worker.js`.
+**Serialized integration owner (before merge):** Parallel authoring shards own only their disjoint `.ink`, `.ink.json`, and cutscene `.json` files (verified in isolation by shard-local syntax/acyclic/copy checks). Before merging any shard (or batch) to `main`, the serialized integration owner combines the candidate shard(s), regenerates `dist/world/content/strings.en.json`, registers new `.ink.json` / cutscene JSON files in `scripts/build-world-offline.mjs`, regenerates `dist/world/offline-worker.js`, and runs the full bidirectional `check-world-dialogue.mjs` and `build-world-offline.mjs --check` gates on the combined candidate prior to merge so no uncatalogued line ever reaches `main` or fails its own gate.
 
 ## 8. Presentation, accessibility, audio, and offline
 
@@ -175,7 +175,7 @@ Once the Spine PR (`barn.ink` + `barn-mended.json` + runtime + checks) merges, d
 
 ## 10. Acceptance checks (planned for the build slice)
 
-- **Unit (`test/world-dialogue-checks.mjs`):** All §4 trace rows, `projectWorldVars` across live repairs / temporary visits / failed saves / farm switches, `check-world-dialogue.mjs` compile parity + bidirectional `strings.en.json` + acyclic + `scanCopySource` checks, `validateCutscene` positive (against live `farm.json` + `markers.json`) and negative (`>= 20000` ms, negative/NaN, executable `film`, missing marker) cases, layer-boundary check verifying `dialogue-core.mjs` and `cutscene-core.mjs` never reference DOM/Phaser/`fetch`, and save-equality check proving zero Ink state enters `farm.progress`.
+- **Unit (`test/world-dialogue-checks.mjs`):** All §4 trace rows, `projectWorldVars` across live repairs / temporary visits / failed saves / farm switches (including positive, absent, carried-only `mail`, and `quay` regression cases), `check-world-dialogue.mjs` compile parity + bidirectional `strings.en.json` + acyclic + `scanCopySource` checks, `validateCutscene` positive (against live `farm.json` + `markers.json`) and negative (`>= 20000` ms, missing `ms`, nonzero `sound.ms`, negative/NaN, executable `film`, missing marker, missing cutscene `text`) cases, layer-boundary check verifying `dialogue-core.mjs` and `cutscene-core.mjs` never reference DOM/Phaser/`fetch`, and save-equality check proving zero Ink state enters `farm.progress`.
 - **Browser, Chromium (`test/world-dialogue-browser.py`):** Optional `#barn-talk` plays both branches and focuses barn recipe on `open.barn_request`; initial barn delivery plays `barn-mended` cutscene while repaint and revisit do not; mid-cutscene Skip cancels playback and restores input with zero state loss; passes at 320 / 390 / 820 px with keyboard-only, reduced motion, mute, and offline reload; existing `test/world-cauldron-browser.py` and `test/world-valley-browser.py` pass unchanged.
 - Standing caveat: Chromium checks do not qualify physical iPad, Safari, audible speech, or VoiceOver, and infrastructure establishes no learning claims.
 
