@@ -26,7 +26,7 @@ Key findings from code-verified player actions (separating what the player does 
 
 Codex compared the audited revision with [main at e7fa3c53](https://github.com/anotherpanacea-eng/learning-garden/commit/e7fa3c53e0ade617e84b64b30d22db219abe6aa3). The 17 core files and the pinned graph are unchanged. The Loft now clarifies the Morning example, returns keyboard focus after removing the last coin and avoids promising a future magpie in temporary play. The atlas check and all 27 world source suites passed again. Browser journeys below are pointers for the next check.
 
-**Keep the official count at 109.** Start with four small inspections. Eight proposals need a narrower claim, two support an explanation at most, and three lack the proposed evidence. The 17 additions and the ceiling of 126 describe the original scenario for checking prerequisites. The JSON preserves that graph and records the decision on each addition. A held claim has no proposed registration kind.
+**Keep the official count at 109 distinct topics with 192 references.** Start with four small inspections. Eight proposals need a narrower claim, two support an explanation at most, and three lack the proposed evidence. The 17 additions and the ceiling of 126 describe the original scenario for checking prerequisites. The JSON preserves that graph and records the decision on each addition. A held claim has no proposed registration kind.
 
 | Candidate | Activity | Decision | What to try or verify |
 | --- | --- | --- | --- |
@@ -50,9 +50,30 @@ Codex compared the audited revision with [main at e7fa3c53](https://github.com/a
 
 ### What changes if we count only possible practice?
 
-If the four first inspections and eight narrower claims all qualify, the reference count could reach **121**. Within those twelve, four have all hard ancestors referenced, four lack earlier ancestors and four have a direct gap. Only four existing topics would gain a direct prerequisite reference. Holding the regatta experiment claim removes the proposed support for Recording Data and Fair testing. A view of the boat race cannot stand in for either.
+If the four first inspections and eight narrower claims all qualify, the number of distinct topics with references could reach **121**. Within those twelve, four have all hard ancestors referenced, four lack earlier ancestors and four have a direct gap. Only four existing topics would gain a direct prerequisite reference. Holding the regatta experiment claim removes the proposed support for Recording Data and Fair testing. A view of the boat race cannot stand in for either.
 
 The JSON field `practice_scenario` records this subset. The tables below retain all seventeen for comparison. Recompute the graph for the actual selection before changing the atlas.
+
+### What about the fourteen topics already in the atlas?
+
+Existing references stay as they are. Every proposed Willowbank overlap still needs an evidence check before registration. None increases the distinct topic count. Apply the following limits to the proposed world references only.
+
+| Topic | Decision | Check before registration |
+| --- | --- | --- |
+| `mt_-hTTat0mBR` What Is a Half? | Narrow | Try a different jug after the barn. Check whether the player identifies the equal parts. |
+| `mt_4lp_b5Pzik` Capacity and volume | Narrow | Compare a café pour and the Loft pair. Look for reading a marked volume before feedback. |
+| `mt_AF2BeFQwfX` Adding money and giving change | Narrow | Ask for a different coin combination and check the change independently. |
+| `mt_FbDKeLfBCo` Equivalent fractions | Narrow | Compare equal-sized jugs marked in halves and quarters without the guide filling them. |
+| `mt_Hw70LI5xza` Observation vs Interpretation | Example only | Ask which conclusion the marks alone cannot support. A caption may supply it. |
+| `mt_LpSuPgL31x` Division as equal sharing | Narrow | Move a puff between uneven plates while keeping the total fixed. |
+| `mt_Lu4H4mbsqO` Evidence Versus Interpretation | Narrow | Ask which detail rules out a stamp. Separate a justified answer from replay. |
+| `mt_Oru08pKlxd` How Shadows Form | Example only | Show what happens with and without the puppet. A moving shadow alone leaves the explanation and size relationship open. |
+| `mt_PZ909yPrEC` Multiplication as repeated addition | Narrow | Ask the player to show equal groups before the equation appears. Repeating a scoop alone is insufficient. |
+| `mt_TTzJTF-OkG` Questioning Historical Sources | Example only | Ask what the source credit can and cannot establish. The source panel provides the example. |
+| `mt_cFltwUQi-d` Fractions of amounts | Narrow | Ask the player to show what counts as a whole. Restrict any claim to the marked jug. |
+| `mt_cPZwlUk8Nd` Coin Values | Example only | Ask for an equivalent value without reading it from the coin label. |
+| `mt_cqSf213hSa` Measuring length | Narrow | Ask the player to show which spaces they measured from the shared zero. |
+| `mt_qgb76wHN2X` Fair testing | Hold | The game fixes the race conditions. Ask the player which variables must stay the same and let them choose a comparison. |
 
 ### What to test when the player returns
 

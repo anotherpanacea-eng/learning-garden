@@ -610,9 +610,9 @@
         },
         {
           "topic_id": "mt_qgb76wHN2X",
-          "proposed_kind": "scoped-practice",
-          "proposed_mapping_status": "scoped practice reference",
-          "rationale": "Across the three controlled wind pushes, holds start/finish marks, duck speed (2,250 ms crossing), and clock constant while changing only push strength."
+          "proposed_kind": null,
+          "proposed_mapping_status": null,
+          "rationale": "The game controls both marks and the duck speed. Selecting a push does not establish independent control of variables."
         }
       ],
       "candidates_supplement": [],
@@ -701,8 +701,8 @@
         },
         {
           "topic_id": "mt_Oru08pKlxd",
-          "proposed_kind": "scoped-practice",
-          "proposed_mapping_status": "scoped practice reference",
+          "proposed_kind": "explanation",
+          "proposed_mapping_status": "explanation reference",
           "rationale": "Demonstrates that blocking a point lamp with an opaque puppet casts a shadow directly opposite the light source."
         }
       ],
@@ -857,7 +857,7 @@
       "domain": "Fractions",
       "existing_mapping_status": "authored task reference",
       "existing_declared_references": "numbers: authored-task (dist/broad-content.mjs; #checkin/fractions) | sharing-counter: scoped-practice (dist/sharing-counter-ui.mjs; #cafe/sharing)",
-      "coverage_effect": "reinforced",
+      "coverage_effect": "overlap",
       "world_cores": [
         {
           "core": "dist/world/cauldron-core.mjs",
@@ -892,7 +892,11 @@
       "paths_to_first_missing_prerequisites": [
         "What Is a Half? <- Division as equal sharing <- Subtraction as taking away or separating <- How Many in Total?"
       ],
-      "prerequisite_chain_status": "missing_earlier_prerequisites"
+      "prerequisite_chain_status": "missing_earlier_prerequisites",
+      "evidence_review": {
+        "decision": "Narrow",
+        "probe": "Try a different jug after the barn. Check whether the player identifies the equal parts."
+      }
     },
     {
       "topic_id": "mt_19j_5AuuQI",
@@ -930,7 +934,7 @@
       "domain": "Measurement",
       "existing_mapping_status": "scoped practice reference",
       "existing_declared_references": "measuring-kitchen: scoped-practice (dist/measuring-recipes-ui.mjs; #cafe/recipes) | whole-batches: scoped-practice (dist/whole-batches-ui.mjs; #cafe/batches)",
-      "coverage_effect": "reinforced",
+      "coverage_effect": "overlap",
       "world_cores": [
         {
           "core": "dist/world/birthday-core.mjs",
@@ -979,7 +983,11 @@
       "paths_to_first_missing_prerequisites": [
         "Capacity and volume <- Comparing Capacity"
       ],
-      "prerequisite_chain_status": "missing_immediate_prerequisites"
+      "prerequisite_chain_status": "missing_immediate_prerequisites",
+      "evidence_review": {
+        "decision": "Narrow",
+        "probe": "Compare a caf\u00e9 pour and the Loft pair. Look for reading a marked volume before feedback."
+      }
     },
     {
       "topic_id": "mt_6J1wmCWf41",
@@ -1113,7 +1121,7 @@
       "domain": "Measurement",
       "existing_mapping_status": "scoped practice reference",
       "existing_declared_references": "coin-counter: scoped-practice (dist/coin-counter-ui.mjs; #workshop/coins)",
-      "coverage_effect": "reinforced",
+      "coverage_effect": "overlap",
       "world_cores": [
         {
           "core": "dist/world/orchard-core.mjs",
@@ -1166,7 +1174,11 @@
       "paths_to_first_missing_prerequisites": [
         "Adding money and giving change <- Pounds & Pence Notation"
       ],
-      "prerequisite_chain_status": "missing_immediate_prerequisites"
+      "prerequisite_chain_status": "missing_immediate_prerequisites",
+      "evidence_review": {
+        "decision": "Narrow",
+        "probe": "Ask for a different coin combination and check the change independently."
+      }
     },
     {
       "topic_id": "mt_B3W5EfimJw",
@@ -1373,7 +1385,7 @@
       "domain": "Fractions",
       "existing_mapping_status": "scoped practice reference",
       "existing_declared_references": "ribbon-matches: scoped-practice (dist/ribbon-matches-content.mjs; #workshop/fractions) | ribbon-recut: explanation (dist/ribbon-recut-ui.mjs; #workshop/recut)",
-      "coverage_effect": "reinforced",
+      "coverage_effect": "overlap",
       "world_cores": [
         {
           "core": "dist/world/cauldron-core.mjs",
@@ -1416,7 +1428,11 @@
         "Equivalent fractions <- Understanding fractions <- Fractions of amounts <- Finding halves and quarters <- What Is a Half? <- Division as equal sharing <- Subtraction as taking away or separating <- How Many in Total?",
         "Equivalent fractions <- Understanding fractions <- Fractions of amounts <- What Is a Half? <- Division as equal sharing <- Subtraction as taking away or separating <- How Many in Total?"
       ],
-      "prerequisite_chain_status": "missing_earlier_prerequisites"
+      "prerequisite_chain_status": "missing_earlier_prerequisites",
+      "evidence_review": {
+        "decision": "Narrow",
+        "probe": "Compare equal-sized jugs marked in halves and quarters without the guide filling them."
+      }
     },
     {
       "topic_id": "mt_Hw70LI5xza",
@@ -1425,7 +1441,7 @@
       "domain": "Scientific Inquiry",
       "existing_mapping_status": "scoped practice reference",
       "existing_declared_references": "plants: scoped-practice (dist/plant-study-ui.mjs; #living/plants) | rain-paths: explanation (dist/rain-paths-ui.mjs; #science/rain) | fair-test: scoped-practice (dist/fair-test-ui.mjs; #workshop/fair) | water-evidence: scoped-practice (dist/water-evidence-ui.mjs; #science/evidence) | lost-found-board: scoped-practice (dist/lost-found-content.mjs; #post/lost-and-found)",
-      "coverage_effect": "reinforced",
+      "coverage_effect": "overlap",
       "world_cores": [
         {
           "core": "dist/world/reed-core.mjs",
@@ -1441,7 +1457,11 @@
       "indirect_hard_gaps_with_all_proposals": [],
       "direct_hard_gaps_if_only_zero_direct_added": [],
       "paths_to_first_missing_prerequisites": [],
-      "prerequisite_chain_status": "complete_prerequisite_chain"
+      "prerequisite_chain_status": "complete_prerequisite_chain",
+      "evidence_review": {
+        "decision": "Example only",
+        "probe": "Ask which conclusion the marks alone cannot support. A caption may supply it."
+      }
     },
     {
       "topic_id": "mt_KaF0SQvaiu",
@@ -1499,7 +1519,7 @@
       "domain": "Multiplication & Division",
       "existing_mapping_status": "scoped practice reference",
       "existing_declared_references": "cafe: scoped-practice (dist/equal-groups-ui.mjs; #cafe) | bramble: scoped-practice (dist/equal-groups-ui.mjs; #post) | sharing-counter: scoped-practice (dist/sharing-counter-ui.mjs; #cafe/sharing) | parcel-packing: scoped-practice (dist/parcel-packing-ui.mjs; #post/packing)",
-      "coverage_effect": "reinforced",
+      "coverage_effect": "overlap",
       "world_cores": [
         {
           "core": "dist/world/supper-core.mjs",
@@ -1534,7 +1554,11 @@
       "paths_to_first_missing_prerequisites": [
         "Division as equal sharing <- Subtraction as taking away or separating <- How Many in Total?"
       ],
-      "prerequisite_chain_status": "missing_earlier_prerequisites"
+      "prerequisite_chain_status": "missing_earlier_prerequisites",
+      "evidence_review": {
+        "decision": "Narrow",
+        "probe": "Move a puff between uneven plates while keeping the total fixed."
+      }
     },
     {
       "topic_id": "mt_Lu4H4mbsqO",
@@ -1543,7 +1567,7 @@
       "domain": "Historical Thinking",
       "existing_mapping_status": "scoped practice reference",
       "existing_declared_references": "travelers-archive: scoped-practice (dist/travelers-archive-ui.mjs; #archive)",
-      "coverage_effect": "reinforced",
+      "coverage_effect": "overlap",
       "world_cores": [
         {
           "core": "dist/world/archive-core.mjs",
@@ -1603,7 +1627,11 @@
         "Evidence Versus Interpretation <- Questioning Historical Sources <- Vocabulary: historical thinking",
         "Evidence Versus Interpretation <- Vocabulary: historical thinking"
       ],
-      "prerequisite_chain_status": "missing_immediate_prerequisites"
+      "prerequisite_chain_status": "missing_immediate_prerequisites",
+      "evidence_review": {
+        "decision": "Narrow",
+        "probe": "Ask which detail rules out a stamp. Separate a justified answer from replay."
+      }
     },
     {
       "topic_id": "mt_Oru08pKlxd",
@@ -1612,13 +1640,13 @@
       "domain": "Waves, Light & Sound",
       "existing_mapping_status": "explanation reference",
       "existing_declared_references": "shadow-theatre: explanation (dist/shadow-theatre-ui.mjs; #loft/shadows)",
-      "coverage_effect": "reinforced",
+      "coverage_effect": "overlap",
       "world_cores": [
         {
           "core": "dist/world/shadow-core.mjs",
           "stop_id": "farm",
-          "proposed_kind": "scoped-practice",
-          "proposed_mapping_status": "scoped practice reference",
+          "proposed_kind": "explanation",
+          "proposed_mapping_status": "explanation reference",
           "rationale": "Demonstrates that blocking a point lamp with an opaque puppet casts a shadow directly opposite the light source.",
           "scope_limits": "Three discrete lateral lamp stops with fixed puppet position and opaque hat/puppet; does not vary object-to-lamp distance (shadow size), material transparency, or daily/seasonal sun motion."
         }
@@ -1680,7 +1708,11 @@
         "How Shadows Form <- Light & Sound Vocabulary",
         "How Shadows Form <- Transparent, Translucent & Opaque"
       ],
-      "prerequisite_chain_status": "missing_immediate_prerequisites"
+      "prerequisite_chain_status": "missing_immediate_prerequisites",
+      "evidence_review": {
+        "decision": "Example only",
+        "probe": "Show what happens with and without the puppet. A moving shadow alone leaves the explanation and size relationship open."
+      }
     },
     {
       "topic_id": "mt_PZ909yPrEC",
@@ -1689,7 +1721,7 @@
       "domain": "Multiplication & Division",
       "existing_mapping_status": "scoped practice reference",
       "existing_declared_references": "living: scoped-practice (dist/living-adaptive-content.mjs; #living) | cafe: scoped-practice (dist/cafe-core.mjs; #cafe) | bramble: scoped-practice (dist/post-rival-generator.mjs; #post) | cafe: explanation (dist/equal-groups-ui.mjs; #cafe) | bramble: explanation (dist/equal-groups-ui.mjs; #post) | whole-batches: scoped-practice (dist/whole-batches-ui.mjs; #cafe/batches)",
-      "coverage_effect": "reinforced",
+      "coverage_effect": "overlap",
       "world_cores": [
         {
           "core": "dist/world/birthday-core.mjs",
@@ -1732,7 +1764,11 @@
       "paths_to_first_missing_prerequisites": [
         "Multiplication as repeated addition <- Addition as combining or putting together two <- How Many in Total?"
       ],
-      "prerequisite_chain_status": "missing_earlier_prerequisites"
+      "prerequisite_chain_status": "missing_earlier_prerequisites",
+      "evidence_review": {
+        "decision": "Narrow",
+        "probe": "Ask the player to show equal groups before the equation appears. Repeating a scoop alone is insufficient."
+      }
     },
     {
       "topic_id": "mt_PpWSHA-0kv",
@@ -1815,7 +1851,7 @@
       "domain": "Historical Thinking",
       "existing_mapping_status": "scoped practice reference",
       "existing_declared_references": "travelers-archive: scoped-practice (dist/travelers-archive-ui.mjs; #archive) | source-trail: scoped-practice (dist/source-trail-content.mjs; #workshop/sources)",
-      "coverage_effect": "reinforced",
+      "coverage_effect": "overlap",
       "world_cores": [
         {
           "core": "dist/world/archive-core.mjs",
@@ -1867,7 +1903,11 @@
         "Questioning Historical Sources <- Different Accounts of the Same Event",
         "Questioning Historical Sources <- Vocabulary: historical thinking"
       ],
-      "prerequisite_chain_status": "missing_immediate_prerequisites"
+      "prerequisite_chain_status": "missing_immediate_prerequisites",
+      "evidence_review": {
+        "decision": "Example only",
+        "probe": "Ask what the source credit can and cannot establish. The source panel provides the example."
+      }
     },
     {
       "topic_id": "mt_WXW0hjNhph",
@@ -1959,7 +1999,7 @@
       "domain": "Fractions",
       "existing_mapping_status": "scoped practice reference",
       "existing_declared_references": "sharing-counter: scoped-practice (dist/sharing-counter-ui.mjs; #cafe/sharing)",
-      "coverage_effect": "reinforced",
+      "coverage_effect": "overlap",
       "world_cores": [
         {
           "core": "dist/world/cauldron-core.mjs",
@@ -2009,7 +2049,11 @@
         "Fractions of amounts <- Finding halves and quarters <- What Is a Half? <- Division as equal sharing <- Subtraction as taking away or separating <- How Many in Total?",
         "Fractions of amounts <- What Is a Half? <- Division as equal sharing <- Subtraction as taking away or separating <- How Many in Total?"
       ],
-      "prerequisite_chain_status": "missing_earlier_prerequisites"
+      "prerequisite_chain_status": "missing_earlier_prerequisites",
+      "evidence_review": {
+        "decision": "Narrow",
+        "probe": "Ask the player to show what counts as a whole. Restrict any claim to the marked jug."
+      }
     },
     {
       "topic_id": "mt_cPZwlUk8Nd",
@@ -2018,7 +2062,7 @@
       "domain": "Measurement",
       "existing_mapping_status": "explanation reference",
       "existing_declared_references": "coin-counter: explanation (dist/coin-counter-ui.mjs; #workshop/coins)",
-      "coverage_effect": "reinforced",
+      "coverage_effect": "overlap",
       "world_cores": [
         {
           "core": "dist/world/orchard-core.mjs",
@@ -2067,7 +2111,11 @@
       "paths_to_first_missing_prerequisites": [
         "Coin Values <- Reading and writing numbers to 20"
       ],
-      "prerequisite_chain_status": "missing_immediate_prerequisites"
+      "prerequisite_chain_status": "missing_immediate_prerequisites",
+      "evidence_review": {
+        "decision": "Example only",
+        "probe": "Ask for an equivalent value without reading it from the coin label."
+      }
     },
     {
       "topic_id": "mt_cqSf213hSa",
@@ -2076,7 +2124,7 @@
       "domain": "Measurement",
       "existing_mapping_status": "authored task reference",
       "existing_declared_references": "numbers: authored-task (dist/broad-content.mjs; #checkin/measurement) | cartographer: scoped-practice (dist/cartographer-ui.mjs; #workshop/maps)",
-      "coverage_effect": "reinforced",
+      "coverage_effect": "overlap",
       "world_cores": [
         {
           "core": "dist/world/mill-core.mjs",
@@ -2107,7 +2155,11 @@
       "paths_to_first_missing_prerequisites": [
         "Measuring length <- Measuring length and height <- Comparing Lengths & Heights <- Measurable Attributes of Objects"
       ],
-      "prerequisite_chain_status": "missing_earlier_prerequisites"
+      "prerequisite_chain_status": "missing_earlier_prerequisites",
+      "evidence_review": {
+        "decision": "Narrow",
+        "probe": "Ask the player to show which spaces they measured from the shared zero."
+      }
     },
     {
       "topic_id": "mt_ezc2m_0dzN",
@@ -2383,14 +2435,14 @@
       "domain": "Scientific Inquiry",
       "existing_mapping_status": "scoped practice reference",
       "existing_declared_references": "workshop: scoped-practice (dist/learning-invitations.mjs; #workshop) | plants: scoped-practice (dist/plant-study-ui.mjs; #living/plants) | rain-paths: scoped-practice (dist/rain-paths-ui.mjs; #science/rain) | fair-test: scoped-practice (dist/fair-test-ui.mjs; #workshop/fair)",
-      "coverage_effect": "reinforced",
+      "coverage_effect": "overlap",
       "world_cores": [
         {
           "core": "dist/world/regatta-core.mjs",
           "stop_id": "farm",
-          "proposed_kind": "scoped-practice",
-          "proposed_mapping_status": "scoped practice reference",
-          "rationale": "Across the three controlled wind pushes, holds start/finish marks, duck speed (2,250 ms crossing), and clock constant while changing only push strength.",
+          "proposed_kind": null,
+          "proposed_mapping_status": null,
+          "rationale": "The game controls both marks and the duck speed. Selecting a push does not establish independent control of variables.",
           "scope_limits": "Three controlled push levels (Puff trails, Breeze ties, Gust wins) on a deterministic straight track opened at farm (Sail runs a separate 2,800 ms directional story trip, not a resting control); no friction, mass, direction-of-force changes, force-arrow diagrams, or learner-authored experimental design."
         }
       ],
@@ -2423,7 +2475,11 @@
       "paths_to_first_missing_prerequisites": [
         "Fair testing <- Simple tests and experiments <- Observing with simple equipment"
       ],
-      "prerequisite_chain_status": "missing_earlier_prerequisites"
+      "prerequisite_chain_status": "missing_earlier_prerequisites",
+      "evidence_review": {
+        "decision": "Hold",
+        "probe": "The game fixes the race conditions. Ask the player which variables must stay the same and let them choose a comparison."
+      }
     },
     {
       "topic_id": "mt_uhuxX8sg9f",
@@ -2772,7 +2828,8 @@
   "evidence_review": {
     "checked_against_main": "e7fa3c53e0ade617e84b64b30d22db219abe6aa3",
     "scope": "No registration. Four first inspections, eight narrower checks, two worked examples and three held claims. Proposed kinds are hypotheses. Use the per-topic evidence review before considering registration. The graph models all 17 original proposals, including holds.",
-    "browser_scope": "Listed journeys are pointers. This review ran the atlas and 27 world source suites only."
+    "browser_scope": "Listed journeys are pointers. This review ran the atlas and 27 world source suites only.",
+    "overlap_scope": "All 14 overlaps are hypotheses about new evidence at an existing topic. No change to earlier references. No practice upgrade for shadow formation or fair testing."
   },
   "practice_scenario": {
     "scope": "Only the four first inspections and eight narrower checks, if all qualify. Excludes both example-only and held claims. No registry change.",
