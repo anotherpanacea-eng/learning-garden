@@ -6,9 +6,9 @@
   "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
  },
  "review": "Claude Opus pass for independent Codex review. Candidate homes only. Hard edges need support before a coverage claim. Soft edges are suggestions. Neither restricts access. Strictly fictional and unscored. The owner has ruled that feelings topics may appear on screen if handled gently, so this revision brings the weave's in-world topics on screen. Gently means: a feelings moment belongs to an invented neighbour first, usually Pip; the player may join in (breathe along, offer a word for Pip, look back through the storybook) or skip; nothing asks the player to say, pick or type how they feel; nothing is recorded, checked or used to infer empathy, kindness or any trait; no household or family data. The weave's family-companion topics stay off screen, as the weave proposes, and topics that would need real groups or lives stay under I3. map repeats the merged L1-L3 story weave's proposed act and beat for comparison; it is not a placement decision.",
- "fit": "0 close reuse, 15 partial fit, 19 no suitable action identified. Family is an authoring suggestion.",
+ "fit": "0 close reuse, 14 partial fit, 20 no suitable action identified. Family is an authoring suggestion.",
  "open_questions": [
-  "Mira's rehearsal carries four partial fits here (feedback, disagreement, group work, roles). Should the weave's proposed turn before the curtain be specced before any of them is used?",
+  "Mira's rehearsal carries three partial fits here (feedback, group work, roles), and disagreement waits on it. Should the weave's proposed turn before the curtain be specced before any of them is used?",
   "Bullying, peer pressure, bystanders, digital citizenship and everyday safety stay off screen, as the weave also proposes. Should the Library hold a grown-up's prompt sheet for them, or nothing at all?"
  ],
  "remaining": "L3 batch 2 of 3: the 17 Friendship & Cooperation and 17 Responsible Decision-Making IDs, grouped by Marble domain, from the 88 L3 IDs in the I4 remainder at the main pin. No L3 prerequisite has support, so every chain is incomplete or has no hard prerequisite.",
@@ -490,10 +490,10 @@
   {
    "topic_id": "mt_iWGnyUyN2j",
    "name": "Resolving Disagreements with Friends",
-   "place": "cafe",
-   "character": "Mira",
+   "place": null,
+   "character": null,
    "family": "L3-III",
-   "fit": 1,
+   "fit": 0,
    "hard": [
     "mt_Ag9NSWJu-X",
     "mt_HBcvu0UxYe",
@@ -505,10 +505,10 @@
    ],
    "chain": "missing immediate prerequisite",
    "map": "Act III · L3_story",
-   "action": "Pip wanted the bow later. Mira moves it last and the show goes on. Ask what each of them got.",
-   "reuse": "Partial. A settled disagreement on the existing rehearsal. Neither side is marked right.",
+   "action": "In Mira's rehearsal Pip calls “Too soon!” and Mira moves the bow last. That is feedback taken, not two wishes worked out.",
+   "reuse": "Unsuitable today. A disagreement needs each neighbour to say what they want and try an order together. Personal situations stay outside the valley.",
    "source": "dist/world/loft.mjs",
-   "question": null
+   "question": "Could the weave's turn before the curtain have Mira and Pip each say what they want and try an order together? That turn needs its own spec before players negotiate roles or turns."
   },
   {
    "topic_id": "mt_nqM2OW0Qlm",
