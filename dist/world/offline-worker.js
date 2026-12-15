@@ -1,6 +1,6 @@
 /* Generated for dist/world by scripts/build-world-offline.mjs. */
 const generation = {
-  "fingerprint": "925f547c9aa6897057e73c7b196027b86272ca02538c1d5b2fbf8e719a93bf3a",
+  "fingerprint": "54546bf98a744c82e6a81624eb53061329cd170f402a4dab78eafbfb7b1881af",
   "assets": [
     [
       "../act-two-content.mjs",
@@ -65,6 +65,10 @@ const generation = {
     [
       "art/shop-bear.png",
       "93771edcaec91b1f1281d60e39143609aea8eb130292d4323f4d30d3e8a7bcd9"
+    ],
+    [
+      "art/townsfolk.png",
+      "61f4230dd21f273d8c65cf81ff4fbbb6cc142c8cf52adc8fe1073bbc1eaf2edc"
     ],
     [
       "art/willowbank.json",
@@ -152,7 +156,7 @@ const generation = {
     ],
     [
       "cauldron.mjs",
-      "e2bf14908b90cf2276f02129393be3237d1178f049e4268745aad45bcb84438e"
+      "0a3731c90c0296079ae30a6021607e24a8c2d6ae78468a3eba5028ec196ddd2f"
     ],
     [
       "celebration.css",
@@ -476,7 +480,7 @@ const generation = {
     ],
     [
       "paint.mjs",
-      "066d9ed3160146be3a4ced172782c92fa429c9d3fb97b8a579b8e9dd5033e9fb"
+      "44b6bb6cc2a55eca2b585f6ff125e43536f7fb0ae64545c7eb3566234d11af96"
     ],
     [
       "paper-fish.mjs",
@@ -692,7 +696,7 @@ const generation = {
     ],
     [
       "walk.mjs",
-      "f91aadd68eeba65b53c5a5163038e8dbb70a11454523122447f4e7de3018d906"
+      "02a4b9908c5245aadcbd7363f16496d36167e351335cf597ddcb06b79e2af240"
     ],
     [
       "welcome.css",
