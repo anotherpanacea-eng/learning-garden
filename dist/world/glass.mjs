@@ -1,7 +1,7 @@
 // A removable glass over the original print; no altered or generated image detail.
 // `bounds` (spec 672) limits the pixels the glass samples: {width, height} of
 // the original, x and y ranges in its pixels, and a cap on the sampled side.
-export function attachGlass(frame, photo, onMove = () => {}, onChoose, {bounds} = {}) {
+export function attachGlass(frame, photo, onMove = () => {}, onChoose, {bounds, onSample} = {}) {
   const lens = document.createElement('div');
   lens.className = 'book-glass';
   lens.setAttribute('aria-hidden', 'true');
@@ -74,6 +74,9 @@ export function attachGlass(frame, photo, onMove = () => {}, onChoose, {bounds} 
     context.fillStyle = '#fffdf2';
     context.fillRect(0, 0, pixels, pixels);
     context.drawImage(photo, sourceX, sourceY, sourceSide, sourceSide, 0, 0, pixels, pixels);
+    // Report the visible circle in image pixels, including after a resize.
+    const half = sourceSide / 2;
+    onSample?.(sourceX + half, sourceY + half, half);
   }
 
   function aim(nextX, nextY) {

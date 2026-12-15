@@ -199,18 +199,19 @@ export function attachBookstall(round, farms, refresh, audio) {
     else tools();
     el('nile').focus({preventScroll: true});
   }
-  button('nile', async () => {
+  button('nile', () => {
     if (nileOn) return backToParis();
-    if (!glass) return;
+    if (!glass || questions || overlay) return;
     glass.destroy();
     glass = null;
     el('plate').replaceChildren();
     nileOn = true;
     desk();
     el('nile').focus({preventScroll: true});
-    if (await nile.enter(el('plate')) || !nileOn) return;
-    backToParis();
-    el('detail').textContent = 'The Nile cards didn’t arrive. Try again soon.';
+    void nile.enter(el('plate'), () => {
+      backToParis();
+      el('detail').textContent = 'The Nile cards didn’t arrive. Try again soon.';
+    });
   });
 
   function show() {
@@ -220,7 +221,9 @@ export function attachBookstall(round, farms, refresh, audio) {
     const sorting = help || questions;
     el('title').textContent = help ? 'Practice' : source ? 'Our sources' : 'Lucie’s bookstall';
     el('back').hidden = !overlay;
-    for (const id of ['cat', 'stall', 'print', 'dates', 'sources', 'actions', 'nile']) el(id).hidden = !!overlay;
+    for (const id of ['cat', 'stall', 'print', 'dates', 'sources', 'actions']) el(id).hidden = !!overlay;
+    // Close letters first. Their phone layout uses the same space as the cards.
+    el('nile').hidden = !!overlay || questions;
     pressed('print', !dates);
     pressed('dates', dates);
     el('view').hidden = !!overlay || dates;

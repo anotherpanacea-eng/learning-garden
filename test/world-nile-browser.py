@@ -89,6 +89,10 @@ def bounds(page):
         page.touchscreen.tap(box['x'] + box['width'] * fx, box['y'] + box['height'] * fy)
         named = {'l': 'left', 'r': 'right', 't': 'top', 'b': 'bottom'}
         inside(page, [named[c] for c in edge])
+    # Nearby is not the same as inside the glass. The heart is at (1213, 2240).
+    page.touchscreen.tap(box['x'] + box['width'] * 1400 / 3811, box['y'] + box['height'] * 2240 / 2828)
+    assert inside(page)['x'] > 1213
+    expect(page.locator('#book-detail')).not_to_contain_text('heart')
     # Each named target is in view: both pans and the baboon are reachable.
     for name, x, y in (('Maat', 2461, 2215), ('Baboon', 1769, 1223), ('Heart', 1213, 2240)):
         page.locator('#book-targets').get_by_role('button', name=name).tap()
@@ -138,7 +142,12 @@ def first_visit(page):
     to_nile(page, keyboard=False)
     bounds(page)
     # Readings are free and stay put when the cards change.
-    page.locator('#book-nile-readings [data-reading=life]').tap()
+    life = page.locator('#book-nile-readings [data-reading=life]')
+    life.tap()
+    life.press('Enter')
+    expect(life).to_have_attribute('aria-pressed', 'false')
+    expect(page.locator('#book-nile-reply')).to_be_empty()
+    life.tap()
     expect(page.locator('#book-nile-reply')).to_contain_text('belief too?')
     card(page, 'boat')
     expect(page.locator('#book-nile-lucie')).to_contain_text('Who’s doing the work?')
@@ -247,9 +256,46 @@ def failed_save(browser, origin):
     page.locator('#book-nile-revise').tap()
     expect(page.locator('#book-nile-text')).to_have_text(REVISED)
     expect(page.locator('#visit-status')).to_have_text('This visit isn’t saved.')
-    expect(page.locator('#bookstall')).not_to_contain_text('remember')
+    page.keyboard.press('Escape')
+    open_book(page)
+    to_nile(page)
+    expect(page.locator('#book-nile-text')).to_have_text(LABEL)
+    expect(page.locator('#book-nile-strips')).to_be_hidden()
     assert farm['get_farms'](page) == before
     context.close()
+
+
+def slow_desk(page):
+    """A late response must not close a newer desk. Exercise the narrow letter layout too."""
+    page.set_viewport_size({'width': 320, 'height': 740})
+    switch = page.locator('#book-nile')
+    questions = page.locator('#book-questions')
+    questions.tap()
+    expect(switch).to_be_hidden()
+    questions.tap()
+    page.evaluate("""() => {
+      const fetch = window.fetch;
+      window.fetch = (url, ...args) => {
+        if (!String(url).endsWith('/nile-cards.json')) return fetch(url, ...args);
+        window.fetch = fetch;
+        return new Promise(resolve => {
+          window.finishFirst = () => resolve(new Response('unavailable', {status: 503}));
+        });
+      };
+    }""")
+    switch.press('Enter')
+    # No local voice is required to exercise Hear while there is no card yet.
+    page.locator('#book-hear').evaluate('button => button.click()')
+    switch.press('Enter')
+    to_nile(page)
+    page.evaluate('() => window.finishFirst()')
+    inside(page)
+    expect(switch).to_have_text('Back to Paris')
+    expect(page.locator('#book-nile-post')).to_be_visible()
+    for width in (320, 390):
+        page.set_viewport_size({'width': width, 'height': 740})
+        assert page.locator('#bookstall').evaluate('e => e.scrollWidth <= e.clientWidth + 1')
+    page.set_viewport_size({'width': 1024, 'height': 768})
 
 
 def still_and_temporary(browser, origin):
@@ -266,8 +312,11 @@ def still_and_temporary(browser, origin):
     page.wait_for_function('() => window.__worldWalk?.()')
     farm['explore'](page)
     page.locator('#mute-world').press('Enter')
+    errors = []
+    page.on('pageerror', lambda error: errors.append(str(error)))
     open_book(page)
-    to_nile(page)
+    slow_desk(page)
+    assert not errors, errors
     page.locator('#book-nile-revise').press('Enter')
     # The finished label, with no fade in progress.
     expect(page.locator('#book-nile-text')).to_have_text(REVISED)

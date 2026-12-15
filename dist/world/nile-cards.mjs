@@ -19,21 +19,18 @@ export function nileDesk(round, farms, refresh, audio) {
     return b;
   }
 
-  function near(x, y) {
-    // The target closest to the glass, within about a lens width of source pixels.
-    let best = null, gap = 260;
+  function describe(x, y, radius) {
+    const scale = card.width / el('photo').naturalWidth;
+    let best = null, gap = radius;
     for (const target of card.targets) {
-      const d = Math.hypot(x * card.width - target.x, y * card.height - target.y);
+      const d = Math.hypot(x - target.x / scale, y - target.y / scale);
       if (d < gap) { best = target; gap = d; }
     }
-    return best;
-  }
-  function moved(x, y) {
-    el('detail').textContent = near(x, y)?.text ?? hint;
+    const text = best?.text ?? hint;
+    if (el('detail').textContent !== text) el('detail').textContent = text;
   }
   function aim(target) {
     glass?.aim(target.x / card.width, target.y / card.height);
-    el('detail').textContent = target.text;
   }
 
   function label() {
@@ -74,6 +71,7 @@ export function nileDesk(round, farms, refresh, audio) {
   }
 
   function words() {
+    if (!card) return 'Opening the Nile cards…';
     return [el('detail').textContent, el('nile-lucie').textContent, card.label ? el('nile-text').textContent : '',
       el('nile-pip').hidden ? '' : card.pip, el('nile-answer').textContent, el('nile-reply').textContent]
       .filter(Boolean).join(' ');
@@ -119,7 +117,7 @@ export function nileDesk(round, farms, refresh, audio) {
     if (ticket !== token) return;
     plate.append(image);
     const bounds = card.bounds && {...card.bounds, width: card.width, height: card.height};
-    glass = attachGlass(plate, image, moved, undefined, {bounds});
+    glass = attachGlass(plate, image, undefined, undefined, {bounds, onSample: describe});
     aim(card.targets[0]);
   }
 
@@ -147,7 +145,8 @@ export function nileDesk(round, farms, refresh, audio) {
     for (const item of pack.cards) button(el('cards'), item.name, () => show(item.id)).dataset.card = item.id;
     for (const [key, name] of Object.entries(pack.readings)) {
       button(el('nile-readings'), name, () => {
-        readings[card.id] = key;
+        if (readings[card.id] === key) delete readings[card.id];
+        else readings[card.id] = key;
         reading();
         audio.playSound(300, 200, .12, 'pluck');
       }).dataset.reading = key;
@@ -174,27 +173,27 @@ export function nileDesk(round, farms, refresh, audio) {
       readings = {};
       strips = {};
       answered = false;
-      returning = revised = !farms.temporary && round.story?.nile === true;
+      returning = revised = farms.savedNileLabel;
       card = null;
     },
-    async enter(frame) {
+    async enter(frame, failed) {
       plate = frame;
       const ticket = ++token;
       if (!pack) {
+        el('detail').textContent = 'Opening the Nile cards…';
         try {
           const response = await fetch(new URL('./content/nile-cards.json', import.meta.url));
           if (!response.ok) throw new Error('Missing Nile cards');
           const data = await response.json();
-          if (ticket !== token) return false;
+          if (ticket !== token) return;
           pack = data;
           build();
         } catch {
-          return false;
+          if (ticket === token) failed();
+          return;
         }
       }
-      if (ticket !== token) return false;
       void show(card?.id ?? pack.cards[0].id);
-      return true;
     },
     leave() {
       ++token;
