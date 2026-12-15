@@ -73,7 +73,7 @@ const markup = `
     <table><caption>Ducks at rehearsal</caption>
       <thead><tr><th>Day</th><th>Morning</th><th>Noon</th><th>Tea</th></tr></thead>
       <tbody aria-live="polite"></tbody></table>
-    <details><summary>Show me the difference</summary>At the first morning check Dot saw zero ducks. If she looks only in the morning, the dash at tea means nobody checked. On day two the morning note blew away. A question mark means she looked but lost the count.</details>
+    <details><summary>Show me the difference</summary>This example uses the Morning plan. At the first morning check Dot saw zero ducks. With only morning checks, the dash at tea means nobody checked. On day two the morning note blew away. A question mark means she looked but lost the count.</details>
   </section>
   <section hidden>
     <h2>Drinks at the interval</h2>
@@ -244,8 +244,10 @@ export function attachLoft(scene, round, farms, refresh, audio) {
       const shared = round.story?.show === true;
       get('magpie').hidden = !returning;
       get('share').hidden = !round.story?.page || shared;
+      // A temporary visit keeps nothing, so it never promises the magpie's return.
       get('invite').textContent = returning ?
         '“Your show’s on the bill,” says Dot. “Bramble’s magpie wants Pip’s part. Where should it bow?”' :
+        shared && farms.temporary ? '“Your show’s on the bill for tonight!” says Dot. “Play it as often as you like.”' :
         shared ? '“Your show’s on the bill! Come back and see who wants Pip’s part.”' :
         round.story?.page ? 'Even a first try can go to the gathering.' : 'Read the old map in Story to offer a show.';
     }
@@ -269,7 +271,13 @@ export function attachLoft(scene, round, farms, refresh, audio) {
       get('undo').disabled = !coins.length;
     }
     each('[data-coin]', b => b.onclick = () => { coins.push(Number(b.dataset.coin)); pay(); });
-    get('undo').onclick = () => { coins.pop(); pay(); };
+    // Undo disables itself on the last coin. Move focus before it does, or the
+    // browser drops focus to the page after its next paint.
+    get('undo').onclick = () => {
+      coins.pop();
+      if (!coins.length && document.activeElement === get('undo')) dialog.querySelector('[data-coin]').focus();
+      pay();
+    };
     pay();
 
     // Spec 674. Pip buys a bun with a dime and the player checks the baker's
