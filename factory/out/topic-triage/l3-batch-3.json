@@ -1,0 +1,491 @@
+{
+ "order": "TOPIC-TRIAGE-l3-batch-3",
+ "fleet": "fleet-coordination#2014",
+ "pins": {
+  "main": "e369ed7765f78856ec2e188baf0de0795df2e47e",
+  "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+ },
+ "review": "Claude Opus pass for independent Codex review. Candidate homes only. Hard edges need support before a coverage claim. Soft edges are suggestions. Neither restricts access. Strictly fictional and unscored: every action is about an invented neighbour; no prompt asks the player how they feel or felt; no row infers empathy, kindness or any trait from a choice; no household or family data. Topics about the player's own feelings, habits or identity stay off screen as an optional talk with a grown-up, never recorded. map repeats the merged L1-L3 story weave's proposed act and beat for comparison; it is not a placement decision.",
+ "fit": "1 close reuse, 7 partial fit, 16 no suitable action identified. Family is an authoring suggestion.",
+ "open_questions": [
+  "The story weave puts calming strategies, coping and goal-setting into on-screen beats. This pass keeps every topic about the player's own feelings, habits or goals off screen. Which reading should the owner ratify?",
+  "Habits and Motivation hard-depends on Good Stress and Bad Stress, which both this pass and the weave keep off screen. Should Dot's garden schedule stay a fictional habit with no teaching claim, as the weave's boundary note suggests?"
+ ],
+ "remaining": "L3 batch 3 of 3: the 7 Self-Awareness and 17 Self-Regulation & Resilience IDs, grouped by Marble domain, from the 88 L3 IDs in the I4 remainder at the main pin. No L3 prerequisite has support. Partition check across the six Wave 2 files (life-skills 26, science 46, math-english 47, l3-batch-1 30, l3-batch-2 34, l3-batch-3 24): 207 rows, 207 distinct IDs, 0 duplicates, 0 IDs missing from Marble, 0 missing from and 0 extra to the I4 remainder recomputed at the main pin, which matches 622779c0.",
+ "rows": [
+  {
+   "topic_id": "mt_0VOZSVjo6c",
+   "name": "Good Stress and Bad Stress",
+   "place": null,
+   "character": null,
+   "family": "L3-V",
+   "fit": 0,
+   "hard": [
+    "mt_Amw5ikSSQI",
+    "mt_j8Pv3s7TZR"
+   ],
+   "soft": [],
+   "chain": "missing immediate prerequisite",
+   "map": "Act V · L3_family",
+   "action": "No action involves stress responses.",
+   "reuse": "Unsuitable on screen. Keep it for an optional talk with a grown-up, never recorded.",
+   "source": "factory/out/investigate/L1-L3-story-weave.md",
+   "question": null
+  },
+  {
+   "topic_id": "mt_0ewYhTSHtP",
+   "name": "Habits and Motivation",
+   "place": "farm",
+   "character": "Dot",
+   "family": "L3-V",
+   "fit": 1,
+   "hard": [
+    "mt_0VOZSVjo6c",
+    "mt_cJjnPjuvCU"
+   ],
+   "soft": [],
+   "chain": "missing immediate prerequisite",
+   "map": "Act V · L3_story",
+   "action": "Dot's garden book lets the player compare observation schedules: morning, tea, both or all. Ask which plan Dot could keep every day.",
+   "reuse": "Partial. A fictional habit for Dot only. Its hard prerequisite, Good Stress and Bad Stress, stays off screen, so no teaching claim follows.",
+   "source": "dist/world/garden-core.mjs, dist/world/garden-book.mjs",
+   "question": null
+  },
+  {
+   "topic_id": "mt_35-DhMh_Yr",
+   "name": "Positive Self-Talk",
+   "place": null,
+   "character": null,
+   "family": "L3-II",
+   "fit": 0,
+   "hard": [
+    "mt_i1kk9HDctI",
+    "mt_Iwg2diBSyW"
+   ],
+   "soft": [
+    "mt_MOY_2Cqalz",
+    "mt_pAuo9Op89t"
+   ],
+   "chain": "missing immediate prerequisite",
+   "map": "Act II · L3_story",
+   "action": "The topic asks the player to change their own inner talk.",
+   "reuse": "Unsuitable on screen. Keep it for an optional talk with a grown-up, never recorded.",
+   "source": "factory/out/investigate/L1-L3-story-weave.md",
+   "question": null
+  },
+  {
+   "topic_id": "mt_69hFD2NgGe",
+   "name": "Naming Your Feelings",
+   "place": null,
+   "character": null,
+   "family": "L3-I",
+   "fit": 0,
+   "hard": [
+    "mt_H4YZ1rSKP3"
+   ],
+   "soft": [
+    "mt_klyw-tdlhP"
+   ],
+   "chain": "missing immediate prerequisite",
+   "map": "Act I · L3_story",
+   "action": "The topic asks the player to name their own feelings.",
+   "reuse": "Unsuitable on screen. Keep it for an optional talk with a grown-up, never recorded.",
+   "source": "factory/out/investigate/L1-L3-story-weave.md",
+   "question": null
+  },
+  {
+   "topic_id": "mt_Amw5ikSSQI",
+   "name": "Resilience and Bouncing Back",
+   "place": null,
+   "character": null,
+   "family": "L3-V",
+   "fit": 0,
+   "hard": [
+    "mt_aS-Gdh-MHx",
+    "mt_i1kk9HDctI",
+    "mt_j8Pv3s7TZR"
+   ],
+   "soft": [
+    "mt_KA5j5OeGvw"
+   ],
+   "chain": "missing immediate prerequisite",
+   "map": "Act V · L3_story",
+   "action": "Spec 120 has Willowbank recover from the storm across Act I, but no scene shows a neighbour adapting after a setback.",
+   "reuse": "Unsuitable today. The player's own setbacks stay off screen.",
+   "source": "docs/specs/120-keeper-of-the-ways.md",
+   "question": null
+  },
+  {
+   "topic_id": "mt_H4YZ1rSKP3",
+   "name": "Vocabulary: self",
+   "place": null,
+   "character": null,
+   "family": "L3-I",
+   "fit": 0,
+   "hard": [],
+   "soft": [],
+   "chain": "no hard prerequisite",
+   "map": "Act I · L3_story",
+   "action": "No action defines words like reflect or assumption.",
+   "reuse": "Unsuitable. Vocabulary stays in the Library.",
+   "source": "docs/six-act-strands.md",
+   "question": null
+  },
+  {
+   "topic_id": "mt_H8dEMH_wik",
+   "name": "Patterns in Your Own Reactions",
+   "place": null,
+   "character": null,
+   "family": "L3-III",
+   "fit": 0,
+   "hard": [
+    "mt_H4YZ1rSKP3",
+    "mt_TU3BcLOgiV"
+   ],
+   "soft": [
+    "mt_wvcFlwOrDl"
+   ],
+   "chain": "missing immediate prerequisite",
+   "map": "Act III · L3_story",
+   "action": "The topic asks about the player's own reactions.",
+   "reuse": "Unsuitable on screen. Keep it for an optional talk with a grown-up, never recorded.",
+   "source": "factory/out/investigate/L1-L3-story-weave.md",
+   "question": null
+  },
+  {
+   "topic_id": "mt_HoJGVsMO7H",
+   "name": "Time and Attention Management",
+   "place": null,
+   "character": null,
+   "family": "L3-V",
+   "fit": 0,
+   "hard": [
+    "mt_miGrca8zaS"
+   ],
+   "soft": [],
+   "chain": "missing immediate prerequisite",
+   "map": "Act V · L3_story",
+   "action": "No action manages time, and the valley has no timers.",
+   "reuse": "Unsuitable. Keep timers out of play.",
+   "source": "docs/six-act-strands.md",
+   "question": null
+  },
+  {
+   "topic_id": "mt_Iwg2diBSyW",
+   "name": "Simple Calming Strategies",
+   "place": null,
+   "character": null,
+   "family": "L3-I",
+   "fit": 0,
+   "hard": [
+    "mt_SeNxOZTHCN"
+   ],
+   "soft": [
+    "mt_LhkP_KKIRS"
+   ],
+   "chain": "missing immediate prerequisite",
+   "map": "Act I · L3_story",
+   "action": "The weave proposes a calming pause in Act I. Prompting the player to calm down would be a personal-feelings prompt.",
+   "reuse": "Unsuitable on screen. Keep it for an optional talk with a grown-up, never recorded.",
+   "source": "factory/out/investigate/L1-L3-story-weave.md",
+   "question": null
+  },
+  {
+   "topic_id": "mt_Jd2aWEUJ9G",
+   "name": "Personal Coping Toolkit",
+   "place": null,
+   "character": null,
+   "family": "L3-V",
+   "fit": 0,
+   "hard": [
+    "mt_Amw5ikSSQI"
+   ],
+   "soft": [
+    "mt_cJjnPjuvCU",
+    "mt_H8dEMH_wik",
+    "mt_q7zxOloj_L"
+   ],
+   "chain": "missing immediate prerequisite",
+   "map": "Act V · L3_story",
+   "action": "The topic asks what works for the player personally.",
+   "reuse": "Unsuitable on screen. Keep it for an optional talk with a grown-up, never recorded.",
+   "source": "factory/out/investigate/L1-L3-story-weave.md",
+   "question": null
+  },
+  {
+   "topic_id": "mt_Mb1JUJmnbX",
+   "name": "Questioning First Impressions",
+   "place": "farm",
+   "character": "Pip",
+   "family": "L3-IV",
+   "fit": 2,
+   "hard": [
+    "mt_H4YZ1rSKP3",
+    "mt_rpug2tkYhb"
+   ],
+   "soft": [
+    "mt_H8dEMH_wik",
+    "mt_Y6P9y1Rz-u"
+   ],
+   "chain": "missing immediate prerequisite",
+   "map": "Act IV · L3_story",
+   "action": "In Ask around, Dot's list includes a Mrs Keeping, and the book asks what Mrs Keeping herself says. A name that sounds like Keeper is a first impression, not a fact.",
+   "reuse": "Close reuse. The prompt exists. New thought lines in first-page.json can add cases without touching askingAround. The Keeper mystery stays unchanged.",
+   "source": "dist/world/ask-around.mjs, dist/world/content/first-page.json (visits)",
+   "question": null
+  },
+  {
+   "topic_id": "mt_SeNxOZTHCN",
+   "name": "Words for Big Feelings",
+   "place": null,
+   "character": null,
+   "family": "L3-I",
+   "fit": 0,
+   "hard": [],
+   "soft": [],
+   "chain": "no hard prerequisite",
+   "map": "Act I · L3_story",
+   "action": "No action defines words like cope or overwhelmed.",
+   "reuse": "Unsuitable. Vocabulary stays in the Library.",
+   "source": "docs/six-act-strands.md",
+   "question": null
+  },
+  {
+   "topic_id": "mt_TU3BcLOgiV",
+   "name": "Feelings Versus Actions",
+   "place": "farm",
+   "character": "Ember",
+   "family": "L3-II",
+   "fit": 1,
+   "hard": [
+    "mt_69hFD2NgGe",
+    "mt_H4YZ1rSKP3"
+   ],
+   "soft": [],
+   "chain": "missing immediate prerequisite",
+   "map": "Act II · L3_story",
+   "action": "In Ask around, Ember wants a title like Keeper and says so, but does not claim the parcel. The book notes that wanting a title is not having it.",
+   "reuse": "Partial. A fictional neighbour separates a wish from an act. The player's own feelings stay off screen.",
+   "source": "dist/world/ask-around.mjs, dist/world/content/first-page.json (visits)",
+   "question": null
+  },
+  {
+   "topic_id": "mt_UGf6jICEhs",
+   "name": "Learning from Mistakes",
+   "place": "cafe",
+   "character": "Mira",
+   "family": "L3-I",
+   "fit": 1,
+   "hard": [],
+   "soft": [
+    "mt_SeNxOZTHCN"
+   ],
+   "chain": "no hard prerequisite",
+   "map": "Act I · L3_story",
+   "action": "Mira's bow comes too early, so she checks her order and moves it last. Ask what the mistake showed her.",
+   "reuse": "Partial. A reply on the existing rehearsal. Retrying is free in every toy, so a mistake costs nothing.",
+   "source": "dist/world/loft.mjs",
+   "question": null
+  },
+  {
+   "topic_id": "mt__J2BO4V95l",
+   "name": "Growth Through Adversity",
+   "place": null,
+   "character": null,
+   "family": "L3-VI",
+   "fit": 0,
+   "hard": [
+    "mt_0ewYhTSHtP",
+    "mt_Jd2aWEUJ9G"
+   ],
+   "soft": [],
+   "chain": "missing immediate prerequisite",
+   "map": "Act VI · L3_story",
+   "action": "The topic concerns serious personal hardship.",
+   "reuse": "Unsuitable on screen. Keep it for an optional talk with a grown-up, never recorded.",
+   "source": "factory/out/investigate/L1-L3-story-weave.md",
+   "question": null
+  },
+  {
+   "topic_id": "mt_aS-Gdh-MHx",
+   "name": "Coping with Life Changes",
+   "place": null,
+   "character": null,
+   "family": "L3-I",
+   "fit": 0,
+   "hard": [],
+   "soft": [
+    "mt_SeNxOZTHCN"
+   ],
+   "chain": "no hard prerequisite",
+   "map": "Act I · L3_story",
+   "action": "The source's examples are the player's own changes at school or home.",
+   "reuse": "Unsuitable on screen. Keep it for an optional talk with a grown-up, never recorded. Never ask about the player's home.",
+   "source": "factory/out/investigate/L1-L3-story-weave.md",
+   "question": null
+  },
+  {
+   "topic_id": "mt_bkMDDstwwG",
+   "name": "Personal Growth Over Time",
+   "place": null,
+   "character": null,
+   "family": "L3-VI",
+   "fit": 0,
+   "hard": [
+    "mt_Mb1JUJmnbX"
+   ],
+   "soft": [
+    "mt_H8dEMH_wik",
+    "mt_v5yDTWEiyQ"
+   ],
+   "chain": "missing immediate prerequisite",
+   "map": "Act VI · L3_story",
+   "action": "The topic asks the player to reflect on their own growth.",
+   "reuse": "Unsuitable on screen. Keep it for an optional talk with a grown-up, never recorded.",
+   "source": "factory/out/investigate/L1-L3-story-weave.md",
+   "question": null
+  },
+  {
+   "topic_id": "mt_cJjnPjuvCU",
+   "name": "Personal Goal-Setting",
+   "place": null,
+   "character": null,
+   "family": "L3-V",
+   "fit": 0,
+   "hard": [
+    "mt_miGrca8zaS"
+   ],
+   "soft": [
+    "mt_i1kk9HDctI",
+    "mt_jIszRCO2ij"
+   ],
+   "chain": "missing immediate prerequisite",
+   "map": "Act V · L3_story",
+   "action": "Dot's garden plan is her goal, not the player's.",
+   "reuse": "Unsuitable on screen. Keep it for an optional talk with a grown-up, never recorded.",
+   "source": "dist/world/garden-core.mjs, factory/out/investigate/L1-L3-story-weave.md",
+   "question": null
+  },
+  {
+   "topic_id": "mt_i1kk9HDctI",
+   "name": "Vocabulary: resilience and self",
+   "place": null,
+   "character": null,
+   "family": "L3-II",
+   "fit": 0,
+   "hard": [],
+   "soft": [],
+   "chain": "no hard prerequisite",
+   "map": "Act II · L3_story",
+   "action": "No action defines words like setback or persevere.",
+   "reuse": "Unsuitable. Vocabulary stays in the Library.",
+   "source": "docs/six-act-strands.md",
+   "question": null
+  },
+  {
+   "topic_id": "mt_j8Pv3s7TZR",
+   "name": "Choosing the Right Coping Strategy",
+   "place": null,
+   "character": null,
+   "family": "L3-II",
+   "fit": 0,
+   "hard": [
+    "mt_i1kk9HDctI",
+    "mt_Iwg2diBSyW"
+   ],
+   "soft": [
+    "mt_Ytd8XC3eQr"
+   ],
+   "chain": "missing immediate prerequisite",
+   "map": "Act II · L3_story",
+   "action": "The topic asks which strategy suits the player.",
+   "reuse": "Unsuitable on screen. Keep it for an optional talk with a grown-up, never recorded.",
+   "source": "factory/out/investigate/L1-L3-story-weave.md",
+   "question": null
+  },
+  {
+   "topic_id": "mt_miGrca8zaS",
+   "name": "Breaking Tasks into Steps",
+   "place": "farm",
+   "character": null,
+   "family": "L3-V",
+   "fit": 1,
+   "hard": [
+    "mt_pAuo9Op89t"
+   ],
+   "soft": [
+    "mt_i1kk9HDctI",
+    "mt_O_UOTiMvT_"
+   ],
+   "chain": "missing immediate prerequisite",
+   "map": "Act V · L3_story",
+   "action": "Mending the barn takes several steps: gather petals and an acorn, add them, fill the jug to the mark, pour and stir. Ask which step comes next.",
+   "reuse": "Partial. The cauldron already orders the steps. Prompt only. Its hard prerequisite, Growth Mindset, has no support.",
+   "source": "dist/world/cauldron-core.mjs, dist/world/content/valley.json (barn)",
+   "question": null
+  },
+  {
+   "topic_id": "mt_nNDX_jZ-cb",
+   "name": "Patience and Delayed Gratification",
+   "place": "cafe",
+   "character": "Ember",
+   "family": "L3-II",
+   "fit": 1,
+   "hard": [
+    "mt_SeNxOZTHCN"
+   ],
+   "soft": [
+    "mt_Iwg2diBSyW"
+   ],
+   "chain": "missing immediate prerequisite",
+   "map": "Act II · L3_story",
+   "action": "Ember has mentioned her birthday eleven times this week. Ask what Ember is waiting for and how she passes the days.",
+   "reuse": "Partial. A fictional wait. Never ask what the player is waiting for.",
+   "source": "dist/world/content/birthday.json (arrival)",
+   "question": null
+  },
+  {
+   "topic_id": "mt_pAuo9Op89t",
+   "name": "Growth Mindset",
+   "place": "cafe",
+   "character": "Ember",
+   "family": "L3-II",
+   "fit": 1,
+   "hard": [
+    "mt_i1kk9HDctI",
+    "mt_UGf6jICEhs"
+   ],
+   "soft": [
+    "mt_WkKkb7W9Qd"
+   ],
+   "chain": "missing immediate prerequisite",
+   "map": "Act II · L3_story",
+   "action": "When Ember blows, the flame gets bigger: “I'm getting better at the wishing part.” Ask how she got better.",
+   "reuse": "Partial. A neighbour's practice line only. Nothing compares fixed and growing ability.",
+   "source": "dist/world/content/birthday.json (wish)",
+   "question": null
+  },
+  {
+   "topic_id": "mt_rpug2tkYhb",
+   "name": "Your Impact on Others",
+   "place": "cafe",
+   "character": "Pip",
+   "family": "L3-IV",
+   "fit": 1,
+   "hard": [
+    "mt_H4YZ1rSKP3",
+    "mt_H8dEMH_wik"
+   ],
+   "soft": [
+    "mt_6eTZUwKQZr",
+    "mt_TU3BcLOgiV"
+   ],
+   "chain": "missing immediate prerequisite",
+   "map": "Act III · L3_story",
+   "action": "Pip ate the extra apple meant for the road and offers back the core. Ask what the orchard keeper expected and what she found.",
+   "reuse": "Partial. Intention versus effect for a fictional Pip. The player's own behaviour is not reviewed.",
+   "source": "dist/world/content/orchard.json (apples trade, tale)",
+   "question": null
+  }
+ ]
+}
