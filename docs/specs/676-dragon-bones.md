@@ -6,7 +6,7 @@ Fleet custody [#2005](https://github.com/anotherpanacea-eng/fleet-coordination/i
 
 Market week, Act II of [spec 120](120-keeper-of-the-ways.md), the chapter of the weekly market ([633](633-the-orchard-stall.md)). At Willowbank (`cafe`), open the market and choose **Bramble’s ribbon**. Beside the ribbons Bramble has set out a little curiosity tray. Its hand-painted sign reads “Dragon bones, 2¢. From the time when dragons and people lived together!”
 
-On the tray: a pale stone that the storm washed out of the bank at the Old marsh (`marsh`), which Bramble is sure is a dragon’s tooth; one of Ember’s shed scales, which Ember would like back, thank you; and, borrowed from the Library, a plaster copy of a real fossil tooth with a museum card tied to it.
+On the tray: a pale stone that the storm washed out of the bank at the Old marsh (`marsh`), which Bramble is sure is a dragon’s tooth; one of Ember’s shed scales, which Ember would like back, thank you; and, borrowed from the Library, a museum photograph of a real fossil tooth with a museum card tied to it. The photograph shows a cast or the original, whichever the verified Smithsonian picture shows (§8).
 
 Ember is offended. Dragons do not leave bones lying about, and anyway Ember is in a story. Bramble wants to know what to put on the sign. The player can look closely with Lucie’s brass glass, which Bramble has borrowed too, and help her sort out what is real, what is story, and what nobody can tell just by looking.
 
@@ -20,7 +20,7 @@ Stated before any design, as I4 asks for S8 work.
 
 **The glass cannot** tell the age of anything, test whether something has turned to stone, tell a tooth from a tooth-shaped pebble when the picture does not show the difference, name a species, or show the rock layer something came from. Those claims come from **sources**: the museum card on the cast, the Library’s book and, in a later slice, the bank itself.
 
-**The cast is a copy.** It is a replica of a real fossil tooth. The card says so, says what animal the original came from, where it was found and roughly when that animal lived, and who looks after the original. The player handles the copy and the card, never the original.
+**The tooth is a photograph, and the card says only what the record confirms.** The tray holds one verified Smithsonian photograph of a real fossil tooth, which may show a cast or the original (§8). The card says which it shows, and states only facts confirmed in the verified object record or a named source: what animal, roughly when it lived, who looks after it, and where it was found only if the record says. The player handles the picture and the card, never the object. “The tooth copy” is this spec’s working name; if the verified photograph shows the original, the label becomes “the museum tooth” and every “copy” line changes to match (§8).
 
 **The ribbon timeline is not to scale.** Bramble’s ribbon (§4 step 5) shows order and a very large gap, using fold marks to say “much, much longer than this”. It does not show millions of years at any constant length, and it says so.
 
@@ -52,14 +52,14 @@ One optional strip inside Bramble’s ribbon stall. It adds no room, stall or ch
    - Scale, *Story*: Ember: “Thank you. I am in a story, and so is my scale.”
    - Scale, *Real animal*: Ember: “I’m real in Willowbank. But you won’t find dragon scales in a museum anywhere. Dragons are story.”
    - Scale, *Can’t tell*: Ember: “You can tell. I’m right here. I’m a story dragon.”
-   - Tooth copy, *Real animal*: the librarian reads the card: what animal, that it is a copy, where the original was found and who looks after it.
+   - Tooth copy, *Real animal*: the librarian reads the card: what animal, whether the picture shows a copy or the original, and what the verified record says about who looks after it and where it was found.
    - Tooth copy, *Story*: the librarian: “This one has a card. Someone dug up the real tooth, and it’s kept in a museum. Read it with me?”
    - Tooth copy, *Can’t tell*: the librarian: “Looking alone, fair enough. But the card tells us where it came from. Shall we read it?”
    - Stone, *Can’t tell*: Bramble: “Hmm. Let’s put it beside the tooth copy.” This opens the side-by-side (step 6).
    - Stone, *Real animal* or *Story*: Bramble: “Is it a tooth at all? Let’s put it beside the tooth copy.” Also opens the side-by-side.
 
    The stone is the case where withholding judgement makes sense, and the reply moves the player to evidence they can check. No stamp is scored or recorded.
-5. **Bramble’s ribbon.** After the tooth copy’s card has been read, by stamp or by its **Read the card** button, Bramble unrolls a ribbon along the tray. Tags hang on it in order: “last market day”, “the storm”, “Bramble’s grandmother tied her ribbons”, “the first people”, then fold, fold, fold, then the tooth copy’s animal. The player drags the tooth tag, or moves it with arrow keys, to where they think it goes. Then Bramble unrolls the ribbon to the true place, beyond all three folds. If the player put the tag nearer than that, Bramble says “Further. Much further. Long before any people.” If the player already put it beyond all three folds, Bramble does not say “Further”; she says “Yes, way out there. Long before any people.” A note on the ribbon reads “Not to scale. Each fold is much, much longer than the whole ribbon.” This is where Bramble’s sign meets the evidence.
+5. **Bramble’s ribbon.** After the tooth copy’s card has been read, by stamp or by its **Read the card** button, Bramble unrolls a ribbon along the tray. Tags hang on it in order: “last market day”, “the storm”, “the first market at Willowbank”, “the first people”, then fold, fold, fold, then the tooth copy’s animal. The player drags the tooth tag, or moves it with arrow keys, to where they think it goes. Then Bramble unrolls the ribbon to the true place, beyond all three folds. If the player put the tag nearer than that, Bramble says “Further. Much further. Long before any people.” If the player already put it beyond all three folds, Bramble does not say “Further”; she says “Yes, way out there. Long before any people.” A note on the ribbon reads “Not to scale. Each fold is much, much longer than the whole ribbon.” This is where Bramble’s sign meets the evidence.
 6. **Side by side.** The stone and the tooth copy appear in two frames. The glass moves on either. Named looks pair up from features visible in the chosen crop, for example “edge of the tooth, edge of the stone”. Bramble decides aloud: “It doesn’t look like this tooth. Let’s call it a lovely stone for now.” The stone stays uncertain: no one claims to know what it is. The player is never asked to say this.
 7. **A new sign.** **Help Bramble with her sign** offers three wordings, any of which the player can choose or skip:
    - “Real tooth? Ask at the Library.”
@@ -87,7 +87,9 @@ One optional strip inside Bramble’s ribbon stall. It adds no room, stall or ch
 
 - `story.sign`: one of `ask-library`, `lovely-stones`, `dinosaurs-real`. `readStory` keeps it only if it is one of these codes and otherwise drops it. It is not an Act II offer: `offers` and `canCelebrate` in `loft-core.mjs` do not read it. Choosing another sign replaces it. Nothing records stamps, ribbon placements or the order of looks.
 - **Why a code and not a boolean.** The town shows the player’s own sign on later visits (the reaction in test 5). The three codes map to text in content, so a later copy edit changes the wording without touching saves.
-- **Lenient read.** A missing or unknown code is read as no sign. The rest of the farm opens. Export and restore carry it through `readStory` as they do every story field.
+- **Write.** Offering a sign runs `round.story = {...round.story, sign}; farms.changed();`, the same non-destructive spread as `story.market` (`orchard.mjs:151-152`), so every other story key stays as it was.
+- **Lenient read.** A missing or unknown code is read as no sign. The rest of the farm opens. Export and restore carry it through `readStory` as they do every story field. An invalid code is only read as absent; nothing promises to physically erase a prior stored key under `applyRound`. The next valid offer replaces it.
+- **Temporary visits.** On a farm with no owner, `farms.changed()` saves nothing (`farm-panel.mjs:381-382`). The offered sign stays in `round` for the rest of that visit, so the tray and the marsh line react within the visit, but nothing promises it survives a reload unless the player keeps the farm or saves a copy.
 - **Host change.** Two files plus the `readStory` code list. `orchard.mjs` writes the sign and shows the tray reaction; it already has `round`, `farms.changed()` and `refresh()` (`:150-153`). `valley.mjs` gets the marsh line: in the marsh branch of the stop text (`:386-388`), when `round.story?.sign` is set, “Bramble is looking for more stones by the bank.” is appended after whichever water text it returns now. Neither water observation is replaced: the “Morning … · Later …” reading and “Look for the waterline in the reeds.” both stay in full. Nothing else in the valley changes. If review prefers a smaller host change, drop the marsh line and keep the whole reaction at the stall; `valley.mjs` is then untouched.
 
 **Reaction.** On the next market visit the tray shows the offered sign. Bramble has a new line for each sign. With `ask-library` the librarian has left a second card on the tray, for a fossil footprint, so there is a new thing to look at. At the Old marsh, the stop text adds “Bramble is looking for more stones by the bank.” after the existing water text. Without a sign, the tray opens as on a first visit and the marsh text is unchanged.
@@ -101,7 +103,7 @@ One optional strip inside Bramble’s ribbon stall. It adds no room, stall or ch
 - **Reduced motion.** The ribbon appears fully unrolled with the fold marks; the glass jumps to named looks without easing.
 - **Silent.** No reply needs sound. Stamps thump, the ribbon rustles, under the world mute switch.
 - **Offline.** One new local image (the tooth photograph), plus the footprint card’s image for the return, verified the same way (§8), and one content file (`tray.json`: things, looks, replies, ribbon tags, signs). The scale and stone are drawn in code. List every new file in the offline build and regenerate the worker (`node scripts/build-world-offline.mjs`). Check an offline reopen with and without a saved sign.
-- **Leaving.** Closing the stall, the market or the farm drops stamps, glass position and ribbon. Only the offered sign survives.
+- **Leaving.** Closing the stall, the market or the farm drops stamps, glass position and ribbon. Only the offered sign survives (on a kept farm or in a saved copy, §6).
 
 ## 8. Sources and representation
 
@@ -111,8 +113,8 @@ Following [I3](../../factory/out/investigate/I3-far-places-synthesis.md) decisio
   - Smithsonian `PAL603855` ([object record](https://www.si.edu/object/nmnhpaleobiology_11769142)) has an image marked public domain. The specimen is a **partial tooth**. Use it only if the named looks (§4 step 3) match what the actual crop shows, and promise no long root from the fragment.
   - Smithsonian `EO53203`, a cast ([object record](https://www.si.edu/object/nmnheducation_10023390)), has CC0 **metadata** only. That does not establish rights in the photograph, so it cannot be used on that basis.
 
-  Before the build, verify the selected image, its credit and its visible details together: the image’s own rights statement, the credit line as the museum gives it, and that every named look and every line of look text describes something visible in the chosen crop. If the photograph shows the original rather than a cast, the “tooth copy” wording and the card’s “this is a copy” line change to match. The footprint card on the return goes through the same check.
-- **The card text** says, in plain words: what animal; that this is a copy; where the original was found (region and country); roughly when the animal lived, as “long before any people”, with the number in the grown-up note only; who looks after the original. Every claim on the card comes from the object record or a named museum or scholarly source, logged in a new [source audit](../source-audits/) entry before the build.
+  Before the build, verify the selected image, its credit and its visible details together: the image’s own rights statement, the credit line as the museum gives it, and that every named look and every line of look text describes something visible in the chosen crop. If the photograph shows the original rather than a cast, the “tooth copy” label becomes “the museum tooth” and the card says it shows the original (§2). The footprint card on the return goes through the same check.
+- **The card text** says, in plain words: what animal; whether the photograph shows a cast or the original, matching the verified image; roughly when the animal lived, as “long before any people”, with the number in the grown-up note only; who looks after the tooth; and where it was found (region and country) only if the verified record states it. The card names no finder unless the verified record does. Every claim on the card comes from the verified object record or a named museum or scholarly source, logged in a new [source audit](../source-audits/) entry before the build; anything those sources do not confirm is left off.
 - **No human remains.** The tray holds no bone that could be read as human.
 - **Dragons are labelled fiction** every time they appear, as spec 666 §7 already requires for the roost. Ember says it herself.
 - **Model-only review.** I3 asks for three independent frontier reviewers on facts and representation before release. Fossils raise no living-community questions, so a specialist reader is not required, but a palaeontology fact check of the card text is recommended.
@@ -122,7 +124,7 @@ Following [I3](../../factory/out/investigate/I3-far-places-synthesis.md) decisio
 ```text
 Five tests:
 1 need: Bramble's sign says "dragon bones" and that dragons and people lived together; Ember is offended and Bramble wants a better sign
-2 handle: move the glass over a marsh stone, Ember's scale and a copy of a real fossil tooth; stamp each Real animal, Story or Can't tell by looking; hang the tooth's tag on Bramble's ribbon; compare stone and tooth side by side
+2 handle: move the glass over a marsh stone, Ember's scale and a museum photograph of a real fossil tooth (cast or original, per §8); stamp each Real animal, Story or Can't tell by looking; hang the tooth's tag on Bramble's ribbon; compare stone and tooth side by side
 3 demonstration: the librarian stamps a heron Real and a dragon egg Story on a spare card, then says to ask who knows when looking is not enough. The tray and the player's stamps stay as they were
 4 different use: existing, the Library's fossil close-up (#living/fossils). Later, slice: S8-E3 a print in the mill mud, and the glass's two-reading Nile cards (672) at Lucie's desk
 5 lasts: mark story.sign (the offered sign) | reaction next market visit the sign hangs on the tray, Bramble reacts to it, and with "ask at the Library" a fossil footprint card waits on the tray
@@ -134,25 +136,26 @@ Candidates, checked against the pinned `curriculum/marble/dependencies.json`. **
 
 | Candidate | Strand family | Direct hard prerequisites | All hard ancestors | Class | Status here |
 | --- | --- | --- | --- | --- | --- |
-| Dinosaurs Were Real `mt_dpM1l5IOk6` | S8-I | none | none | Complete chain (root) | **Primary.** A copy of a real tooth with its card, the real/story contrast with Ember, and the ribbon gap that answers Bramble’s “lived together” sign. |
-| Fossils & Palaeontologists `mt_bKlnc7dyVK` | S8-I | Dinosaurs Were Real `mt_dpM1l5IOk6` | the same | Complete chain (prerequisite taught in this encounter) | **Primary.** The card names who found and looks after the original. A tooth is one kind of fossil; the second card on return adds a footprint. |
-| Famous Dinosaur Species `mt_BnabTHkNIp` | S8-I | Dinosaurs Were Real `mt_dpM1l5IOk6` | the same | Complete chain, topic **partial** | **Touched.** One species named with one visible feature (its saw-edged teeth). The topic asks for several species; the rest stay open. |
+| Dinosaurs Were Real `mt_dpM1l5IOk6` | S8-I | none | none | Complete chain (root) | **Primary.** A museum photograph of a real tooth with its card, the real/story contrast with Ember, and the ribbon gap that answers Bramble’s “lived together” sign. |
+| Fossils & Palaeontologists `mt_bKlnc7dyVK` | S8-I | Dinosaurs Were Real `mt_dpM1l5IOk6` | the same | Complete chain (prerequisite taught in this encounter) | **Primary.** The card names the museum that looks after the tooth, and names a finder only if the verified record does. A tooth is one kind of fossil; the second card on return adds a footprint. |
+| Famous Dinosaur Species `mt_BnabTHkNIp` | S8-I | Dinosaurs Were Real `mt_dpM1l5IOk6` | the same | Complete chain, topic **partial** | **Touched, if the crop allows.** One species named with one feature visible in the verified crop (for example its saw-edged rim, only if the crop shows the serrations). If the crop shows no such feature, this row is not claimed. The topic asks for several species; the rest stay open. |
 | Real Dinosaurs vs Fiction `mt_JednrdYqpt` | S8-I | Famous Dinosaur Species `mt_BnabTHkNIp` | `mt_BnabTHkNIp`, `mt_dpM1l5IOk6` | **Missing immediate prerequisite** (partly supported) | **Not claimed.** Its immediate prerequisite is only partly taught here, and its own evidence concerns flying and swimming reptiles and screen dinosaurs, not dragons. Bramble’s sign touches the screen-dinosaur half only. |
 
 All four sit in S8 and none reaches outside it. Spec 666 §4’s S8 bridges (How fossils form `mt_mwirOvigWD`, which needs Properties of materials `mt_R6YoRXkRxS`) are **not** touched: this slice says a fossil is a trace of an animal from long ago, and never explains how fossils form. That stays with S8-E3 after the S7 rock work.
 
-**Spec 49 §5 encounter.** The teaching is the tooth copy with its card. The contrast is Ember’s scale (story) and the stone (it doesn’t look like the tooth, and looking cannot say what it is). Supported practice is the player’s own stamps with Show me on hand. The new use is the side-by-side and the ribbon, and on return a fossil footprint card. The return is the sign, the only lasting choice. Placement: Act II, market week, Bramble’s stall at the café green, with the find’s origin at the marsh.
+**Spec 49 §5 encounter.** The teaching is the museum tooth photograph (cast or original, per §8) with its card. The contrast is Ember’s scale (story) and the stone (it doesn’t look like the tooth, and looking cannot say what it is). Supported practice is the player’s own stamps with Show me on hand. The new use is the side-by-side and the ribbon, and on return a fossil footprint card. The return is the sign, the only lasting choice. Placement: Act II, market week, Bramble’s stall at the café green, with the find’s origin at the marsh.
 
 ## 10. Checks (planned, synthetic farms only)
 
 1. **Replies.** For each of the nine thing-and-stamp pairs, the authored reply appears and no stamp is stored after leaving. A content check confirms every reply exists and none contains “wrong” or a score word.
 2. **Show me.** Snapshot tray, stamps and glass target; open Show me; leave at each step; compare. Focus returns to Show me.
-3. **Two farms.** Farm A offers `ask-library`; farm B offers nothing. Reload offline. A shows the sign, Bramble’s line, the footprint card and the marsh line; B shows the first-visit tray and the marsh text unchanged. On A, check the marsh stop text both with and without a saved water reading (`round.marsh`): the line is appended after “Morning … · Later …” and after “Look for the waterline in the reeds.”, and both water texts stay in full. Neither farm’s `market`, offers or `canCelebrate` changes. Export A and restore it; the sign returns.
-4. **Lenient read.** `story.sign` of an unknown string, a number or an array loads as no sign, and the rest of the farm opens.
-5. **Ribbon.** Every tag position by keyboard and by drag; the final unroll is the same wherever the tag was placed; reduced motion shows it settled. **Direct hit:** a tag placed beyond all three folds gets “Yes, way out there. Long before any people.” and never “Further”. **Nearer guess:** a tag at every nearer position, including between the folds, gets “Further. Much further. Long before any people.”
-6. **Ribbon stall unchanged.** The existing ribbon purchase, change and tale work before, during and after the tray, on both farms.
-7. **Access.** Keyboard-only through every look and stamp; screen-reader text for each look; 320 px portrait and short landscape; muted.
-8. **Gate.** `git diff --check`, `node scripts/build-learning-atlas.mjs --check`, world Node checks, the orchard and bookstall browser journeys (to prove the shared glass is unchanged), and `node scripts/build-world-offline.mjs --check` after regenerating the worker.
+3. **Two farms.** Farm A offers `ask-library`; farm B offers nothing. Reload offline. A shows the sign, Bramble’s line, the footprint card and the marsh line; B shows the first-visit tray and the marsh text unchanged. On A, check the marsh stop text both with and without a saved water reading (`round.marsh`): the line is appended after “Morning … · Later …” and after “Look for the waterline in the reeds.”, and both water texts stay in full. Neither farm’s `market`, offers or `canCelebrate` changes. Export A and restore it; the sign returns. Offering the sign leaves A’s other story keys (`page`, `market`, `parcel`) unchanged.
+4. **Temporary visit.** On a farm with no owner, offer `lovely-stones`: no save is queued, and a later market visit in the same visit shows the sign and Bramble’s line. Reload without keeping the farm: the tray opens as on a first visit. Save a copy before reloading and restore it: the sign returns.
+5. **Lenient read.** `story.sign` of an unknown string, a number or an array loads as no sign, and the rest of the farm opens.
+6. **Ribbon.** Every tag position by keyboard and by drag; the final unroll is the same wherever the tag was placed; reduced motion shows it settled. **Direct hit:** a tag placed beyond all three folds gets “Yes, way out there. Long before any people.” and never “Further”. **Nearer guess:** a tag at every nearer position, including between the folds, gets “Further. Much further. Long before any people.”
+7. **Ribbon stall unchanged.** The existing ribbon purchase, change and tale work before, during and after the tray, on both farms.
+8. **Access.** Keyboard-only through every look and stamp; screen-reader text for each look; 320 px portrait and short landscape; muted.
+9. **Gate.** `git diff --check`, `node scripts/build-learning-atlas.mjs --check`, world Node checks, the orchard and bookstall browser journeys (to prove the shared glass is unchanged), and `node scripts/build-world-offline.mjs --check` after regenerating the worker.
 
 ## 11. Research, pins and open questions
 
@@ -160,7 +163,7 @@ Refreshed 2026-12-15. Jane [`LESSONS.md` at `58b0436`](https://github.com/kentla
 
 - **Dinosaurs Were Real.** Anchors “real” in fossils and sets it against made-up creatures like dragons. It names the belief that people and dinosaurs shared the world as a misconception to face directly, and suggests a time ribbon that puts people and dinosaurs far apart in relative words, not numbers. That is Bramble’s sign and Bramble’s ribbon.
 - **Fossils & Palaeontologists.** Recognition before mechanism; fossils as things found and looked after by people; a “fossil or not?” picture set. The stone-beside-tooth comparison is a small version of the last.
-- **Famous Dinosaur Species.** One name, one visible feature, kept apart from diet and size. The tooth’s saw edge is that feature for one species.
+- **Famous Dinosaur Species.** One name, one visible feature, kept apart from diet and size. The feature is whatever the verified crop shows (the saw edge, if the serrations are visible); with no such feature in the crop, the topic is not touched.
 - **Real Dinosaurs vs Fiction.** Focuses on reptiles that fly or swim and on film dinosaurs. Hence not claimed.
 
 No upstream prose, code or data is incorporated. **Reused:** the market dialog and Bramble’s stall, `glass.mjs`, Ember’s drawing colours, atlas stamps. **Adapted:** the stall gains a strip. **Studied:** specs 633, 652, 666 and 672, the I1, I3 and I4 syntheses and the [lesson brief](../../factory/lesson-brief.md).
@@ -175,4 +178,4 @@ Changed from the I1 draft: the stall is at the market (`cafe`) with the find’s
 2. **The second card on return.** Settled: a footprint (a trace fossil), because it sets up S8-E3’s print in the mill mud.
 3. **The sign field.** Keep `story.sign` (recommended) or use the no-save fallback.
 
-Playtest question: when the stone sits beside the tooth copy, does a player go looking for the edge and root without being pointed to them?
+Playtest question: when the stone sits beside the tooth copy, does a player go looking for the features the verified crop shows (its named looks) without being pointed to them?
