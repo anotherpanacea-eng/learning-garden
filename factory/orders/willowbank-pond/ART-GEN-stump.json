@@ -1,0 +1,40 @@
+{
+  "id": "ART-GEN-stump",
+  "type": "ART-GEN",
+  "tier": "M",
+  "batch": "willowbank-pond",
+  "inputs": {
+    "pins": {
+      "main": "dc9263845b0f49aa1079e257c85ea53ef8f2ee20"
+    },
+    "files": [
+      "content/world/art-manifest.json",
+      "docs/world-art-pass.md",
+      "docs/world-art-prompts.md",
+      "dist/world/art/willowbank.json",
+      "dist/world/art/willowbank.png"
+    ],
+    "seat": "Gemini · Nano Banana 3",
+    "assets": [
+      "stump"
+    ],
+    "references": [
+      "Willowbank-style-key.png",
+      "tree.png"
+    ],
+    "prompt": "Match the style of the attached image exactly. Use the Willowbank style key for light, palette and brushwork. Draw a single isolated storybook game object. Look down at about 45 degrees from the south, with warm light from the upper left. Use rounded shapes, thin warm-brown ink (#5a3d2b), gentle shading in two or three tones and a clear silhouette at 48 pixels. No texture noise, pixel art or photorealism.\n\nA squat old tree stump with three flared roots tucked close, a softly uneven cut rim and two bold growth rings on a honey-coloured oval top. Match the tree reference’s chestnut bark and branching roots. Give it one short branch nub on the right. Omit the canopy, fruit and leaves. No axe or other tools.\n\nOne square image. Centre the whole object on solid flat #FF00FF magenta from edge to edge. Leave a clear margin of about a tenth of the canvas on all sides. Keep the bottom contact centred. Show the same magenta in every open gap. No magenta inside the painted object. No water, ground patch, cast shadow, scenery, characters, labels, borders, grid, extra variants or decorative marks."
+  },
+  "output": "Dropbox learning-garden-media/world-art/originals/stump-1.<original-extension>",
+  "checks": [
+    "One square image on flat magenta. Keep the full silhouette clear of every edge.",
+    "Check at 48 px. A broad oval top with two rings and a rooted base distinguish the stump from a barrel.",
+    "After selection, Codex checks stump.png as one 96 × 96 transparent tile, bottom centre anchored, with no fringe."
+  ],
+  "accept": "Codex compares the take at map size. The owner selects the artwork.",
+  "forbid": [
+    "Personal references or save data",
+    "New spending or model substitution",
+    "Batch generation or overwrites",
+    "Keying, repository edits and deployment by the media seat"
+  ]
+}

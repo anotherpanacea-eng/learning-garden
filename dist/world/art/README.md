@@ -22,6 +22,12 @@ The owner selected three original Gemini strips made with the Willowbank charact
 
 Use `scripts/world-art-sheet.py cut` with the manifest frame names for each direction. Assign the front strip to frames 1, 4, 3, 2 in source order so each boot bears weight after landing. Assign the other two in order. The `sheets` command writes the hero grid before the separate townsfolk pass. Copy `hero-walk@2x.png` here as `hero-walk.png`. Rows run down, left, right, up at eight frames per second. Rebuild the offline worker as above.
 
+## Five neighbours
+
+The owner selected Gemini’s first pair for Pip, the baker, the magpie and the otter, plus the second mouse pair with the green skirt. The tool did not separately confirm a model version. Only the game’s own characters and style key were used.
+
+For `townsfolk.png`, use a working copy of the [manifest](../../../content/world/art-manifest.json) with the three witch pairs omitted and a height of 108 for the five remaining pairs. Run `world-art-sheet.py cut` on each strip with its ask and cheer names together so the wider gestures fit without squeezing. With the walk frames also in the keyed folder, run `sheets` and copy `townsfolk@2x.png`. Columns are farmer, baker, granny, shopkeeper and fisher. The second row shows each neighbour after repair. The original atlas still supplies small navigation icons and fallback portraits. Rebuild the offline worker as above.
+
 ## The clockwork window
 
 The [shop bear](../../../docs/specs/642-the-clockwork-window.md) is an original Gemini illustration for this game. The prompt requested Nano Banana 3 and described the character and palette in words. The image interface did not separately confirm that model. No personal references. The same sprite tool above prepared the local 368 px cutout from the square magenta original. Bobbin, the stage, the five parcels and their antics are drawn in code.

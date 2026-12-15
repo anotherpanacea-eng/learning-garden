@@ -218,7 +218,26 @@ function animateWhenAllowed(scene, marker, tween) {
   });
 }
 
-export function portrait(scene, id) {
+// Columns in manifest order. The second row celebrates the same five repairs.
+const neighbours = ['barn', 'shopA', 'cottage', 'shopB', 'boat'];
+
+export function portrait(scene, id, mended) {
+  const col = neighbours.indexOf(id);
+  if (mended !== undefined && col >= 0 && scene.textures.exists('townsfolk')) {
+    // Show the bottom 112 px of each cell, skipping the transparent headroom.
+    const icon = document.createElement('span');
+    icon.className = 'stamp';
+    icon.setAttribute('aria-hidden', 'true');
+    icon.style.aspectRatio = '96 / 112';
+    icon.style.backgroundImage = 'url(./art/townsfolk.png)';
+    const sheetHeight = 2 * 144;
+    const cropTop = 144 - 112;
+    const x = 100 * col / (neighbours.length - 1);
+    const y = mended ? 100 : 100 * cropTop / (sheetHeight - 112);
+    icon.style.backgroundSize = (100 * neighbours.length) + '% ' + (100 * sheetHeight / 112) + '%';
+    icon.style.backgroundPosition = x + '% ' + y + '%';
+    return icon;
+  }
   const frame = actorFrames[id]?.[0];
   return frame && hasArt(scene, frame) ? stamp(scene, frame, '') : '';
 }
@@ -277,7 +296,23 @@ export function paintActor(scene, actor) {
   if (!name || !hasArt(scene, name)) return null;
   const item = Boolean(actor.item);
   const shade = shadow(scene, 2, 0, width * .94, width * .32, 0);
-  const picture = sprite(scene, name, 0, item ? -3 : 1, width);
+  const col = neighbours.indexOf(actor.id);
+  const reacts = col >= 0 && scene.textures.exists('townsfolk');
+  const picture = reacts
+    ? scene.add.image(0, 1, 'townsfolk', col).setOrigin(.5, 140 / 144).setScale(.5)
+    : sprite(scene, name, 0, item ? -3 : 1, width);
+  if (reacts) {
+    let timer;
+    actor.settle = () => {
+      timer?.remove();
+      picture.setFrame(col);
+    };
+    actor.cheer = () => {
+      timer?.remove();
+      picture.setFrame(col + neighbours.length);
+      timer = scene.time.delayedCall(2000, actor.settle);
+    };
+  }
   const marker = scene.add.container(actor.x, actor.y, [shade, picture]).setDepth(.25);
   if (actor.id === 'egg' && hasArt(scene, 'willow')) {
     shadow(scene, actor.x - 19, actor.y - 12, 86, 23, -.48);

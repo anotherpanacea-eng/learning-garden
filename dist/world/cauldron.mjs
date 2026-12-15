@@ -648,7 +648,7 @@ export function attachCauldron(scene) {
       drip.hidden = false;
       splash('arrive');
     } else if (!leaking) endLeak();
-    if (!show && !leaking && !afloat) byId('neighbour').replaceChildren(portrait(scene, requestId));
+    if (!show && !leaking && !afloat) byId('neighbour').replaceChildren(portrait(scene, requestId, mended));
     invitation.hidden = !show || (round.day?.phase ?? 'paper') !== 'paper';
     byId('pip-story').hidden = !show;
     byId('pip-thanks').hidden = invitation.hidden;
@@ -1059,6 +1059,10 @@ export function attachCauldron(scene) {
   request.addEventListener('cancel', stopHearing);
   request.addEventListener('close', () => {
     if (request.open) return;
+    // Wait until the dialog is out of the way before the neighbour waves.
+    if (byId('barn-result').classList.contains('confirmed')) {
+      actors.find(actor => actor.id === requestId)?.cheer?.();
+    }
     decision = requestId = null;
     breakfast.offer(false);
     showShopToy(false);
@@ -1166,6 +1170,7 @@ export function attachCauldron(scene) {
     stopNotes();
   });
   const farms = attachFarmPanel(round, welcome, () => {
+    for (const actor of actors) actor.settle?.();
     nest.reset();
     breakfast.offer(false);
     sky.reset();
