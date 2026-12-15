@@ -5,8 +5,8 @@
   "main": "e369ed7765f78856ec2e188baf0de0795df2e47e",
   "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
  },
- "review": "Claude Opus pass for independent Codex review. Candidate homes only. Hard edges need support before a coverage claim. Soft edges are suggestions. Neither restricts access. Strictly fictional and unscored: every action is about an invented neighbour; no prompt asks the player how they feel or felt; no row infers empathy, kindness or any trait from a choice; no household or family data. Topics about the player's own feelings, habits or identity stay off screen as an optional talk with a grown-up, never recorded. map repeats the merged L1-L3 story weave's proposed act and beat for comparison; it is not a placement decision.",
- "fit": "0 close reuse, 12 partial fit, 18 no suitable action identified. Family is an authoring suggestion.",
+ "review": "Claude Opus pass for independent Codex review. Candidate homes only. Hard edges need support before a coverage claim. Soft edges are suggestions. Neither restricts access. Strictly fictional and unscored. The owner has ruled that feelings topics may appear on screen if handled gently, so this revision brings the weave's in-world topics on screen. Gently means: a feelings moment belongs to an invented neighbour first, usually Pip; the player may join in (breathe along, offer a word for Pip, look back through the storybook) or skip; nothing asks the player to say, pick or type how they feel; nothing is recorded, checked or used to infer empathy, kindness or any trait; no household or family data. The weave's family-companion topics stay off screen, as the weave proposes, and topics that would need real groups or lives stay under I3. map repeats the merged L1-L3 story weave's proposed act and beat for comparison; it is not a placement decision.",
+ "fit": "0 close reuse, 15 partial fit, 15 no suitable action identified. Family is an authoring suggestion.",
  "open_questions": [
   "Several partial fits reuse one line (Bramble going pink, Ember's birthday mentions). Is one neighbour moment enough to carry more than one topic, or should each topic get its own?",
   "The story weave puts stereotypes, prejudice and different lives into Act III neighbour scenes. I3 forbids allegorising real-world inequality onto animals. Should those rows stay off screen, as this pass recommends?"
@@ -74,17 +74,17 @@
   {
    "topic_id": "mt_LhkP_KKIRS",
    "name": "Naming Basic Emotions",
-   "place": null,
-   "character": null,
+   "place": "farm",
+   "character": "Pip",
    "family": "L3-I",
-   "fit": 0,
+   "fit": 1,
    "hard": [],
    "soft": [],
    "chain": "no hard prerequisite",
    "map": "Act I · L3_story",
-   "action": "No action asks the player to name a face. The Paris feelings question warns that how people stand is only a guess.",
-   "reuse": "Unsuitable as a naming task. Matching faces to labels would be a quiz. Keep with a grown-up and picture books.",
-   "source": "dist/world/content/bookstall.json (feelings), dist/world/archive-core.mjs",
+   "action": "In Ask around, Ember stands on a stool trying on a napkin crown. Pip could say he thinks she looks excited, and the player may offer another word for Ember or tap on.",
+   "reuse": "Partial. A gentle line on an existing picture. Any word is welcome and none is checked, so it never becomes a face-matching quiz. The Paris feelings question still reminds that a picture only lets us guess.",
+   "source": "dist/world/ask-around.mjs, dist/world/content/first-page.json (visits), dist/world/content/bookstall.json (feelings), dist/world/archive-core.mjs",
    "question": null
   },
   {
@@ -127,7 +127,7 @@
    "topic_id": "mt_cEQqskOaoo",
    "name": "Emotional Patterns Over Time",
    "place": null,
-   "character": null,
+   "character": "Pip",
    "family": "L3-V",
    "fit": 0,
    "hard": [
@@ -141,10 +141,10 @@
    ],
    "chain": "missing immediate prerequisite",
    "map": "Act V · L3_story",
-   "action": "The topic asks the player to reflect on their own patterns.",
-   "reuse": "Unsuitable on screen. Keep it for an optional talk with a grown-up, never recorded.",
-   "source": "docs/six-act-strands.md",
-   "question": null
+   "action": "No scene looks back over a neighbour's moods. In the weave's Act V beat, Pip could notice in his sketchbook that he gets grumbly before supper most days.",
+   "reuse": "Proposed, gently. Pip notices his own pattern aloud. The player is never asked about theirs, and nothing is kept.",
+   "source": "factory/out/investigate/L1-L3-story-weave.md",
+   "question": "Could Pip's Act V sketchbook carry his own small mood notes, with no page for the player's?"
   },
   {
    "topic_id": "mt_dlm3NspUyy",
@@ -283,19 +283,19 @@
   {
    "topic_id": "mt_rymBfJmvFl",
    "name": "Mild to Strong Emotions",
-   "place": null,
-   "character": null,
+   "place": "cafe",
+   "character": "Ember",
    "family": "L3-II",
-   "fit": 0,
+   "fit": 1,
    "hard": [
     "mt_LhkP_KKIRS"
    ],
    "soft": [],
    "chain": "missing immediate prerequisite",
    "map": "Act II · L3_story",
-   "action": "No neighbour shows the same feeling at different strengths.",
-   "reuse": "Unsuitable today. The regatta's Puff, Breeze and Gust are wind, not feelings.",
-   "source": "dist/world/regatta-core.mjs",
+   "action": "Supper replies already range from “We need two each” to “Grumble!”. The guest's reply could grow from a little peckish to properly grumbly as the gap widens.",
+   "reuse": "Partial. A content change to existing replies. The intensity belongs to a fictional guest and nothing is asked of the player.",
+   "source": "dist/world/content/supper.json, dist/world/supper-core.mjs",
    "question": null
   },
   {
@@ -476,10 +476,10 @@
   {
    "topic_id": "mt_cOknxrYhwL",
    "name": "Questioning Your Own Biases",
-   "place": null,
-   "character": null,
+   "place": "farm",
+   "character": "Pip",
    "family": "L3-IV",
-   "fit": 0,
+   "fit": 1,
    "hard": [
     "mt_2oswCNuapH"
    ],
@@ -489,9 +489,9 @@
    ],
    "chain": "missing immediate prerequisite",
    "map": "Act IV · L3_story",
-   "action": "The archive models restraint: neither source shows how people felt, and the book says to wonder without pretending to know. Questioning one's own bias is still personal.",
-   "reuse": "Unsuitable on screen. Keep it for an optional talk with a grown-up, never recorded.",
-   "source": "dist/world/content/bookstall.json (feelings), dist/world/archive-core.mjs",
+   "action": "After Mrs Keeping says the parcel isn't hers, Pip can say aloud that he guessed from her name. The archive models the same restraint: wonder without pretending to know.",
+   "reuse": "Partial. Pip questions his own assumption on screen. The player is never asked about theirs.",
+   "source": "dist/world/ask-around.mjs, dist/world/content/first-page.json (visits), dist/world/content/bookstall.json (feelings), dist/world/archive-core.mjs",
    "question": null
   },
   {
