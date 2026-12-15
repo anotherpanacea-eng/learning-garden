@@ -1,0 +1,43 @@
+{
+  "id": "ART-GEN-shop-ruin-a",
+  "type": "ART-GEN",
+  "tier": "M",
+  "batch": "willowbank-library",
+  "inputs": {
+    "pins": {
+      "main": "dc9263845b0f49aa1079e257c85ea53ef8f2ee20"
+    },
+    "files": [
+      "content/world/art-manifest.json",
+      "docs/world-art-pass.md",
+      "docs/world-art-prompts.md",
+      "dist/world/art/willowbank.json",
+      "dist/world/art/willowbank.png"
+    ],
+    "seat": "Gemini · Nano Banana 3",
+    "assets": [
+      "shop-ruin-a"
+    ],
+    "references": [
+      "Willowbank-style-key.png",
+      "shop.png"
+    ],
+    "prompt": "Match the attached Willowbank style key. Warm upper-left light, clean warm brown ink, rounded storybook forms and two or three soft tones. Make the silhouette legible at map size. One isolated building, seen from a little above, front facing the viewer, bottom edge centred. Landscape 4:3. Narrow two-storey timber shop. Keep the reference awning stripe and green roof tiles. Fold one corner of the roof inwards, split the front plaster, hang the awning crooked and lean two boards against the door. Gentle, no flames. Flat solid #FF00FF behind the whole silhouette and in every open gap. Leave a clear margin all round. No magenta on the subject, ground, scenery, cast shadow, labels, lettering, border, stray marks or additional versions.",
+    "requires": [
+      "Compare the existing game artwork first. Hold unless the owner wants a separate full-size version."
+    ]
+  },
+  "output": "Dropbox learning-garden-media/world-art/originals/shop-ruin-a-1.<original-extension>",
+  "checks": [
+    "Inspect all edges and magenta gaps before cutting.",
+    "Tall profile, visibly repairable, with a clear approach to the door.",
+    "After selection, cut to 384 px wide. Check base anchor, edges and silhouette at 192 px."
+  ],
+  "accept": "Codex compares the take at map size. The owner selects the artwork.",
+  "forbid": [
+    "Personal references or save data",
+    "New spending or model substitution",
+    "Batch generation or overwrites",
+    "Keying, repository edits and deployment by the media seat"
+  ]
+}

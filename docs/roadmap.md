@@ -96,6 +96,8 @@ The foundation and walking specs landed in [PR538](https://github.com/anotherpan
 
 #### Engine world in production
 
+[Five Willowbank neighbours](https://github.com/anotherpanacea-eng/learning-garden/pull/646#issuecomment-7719322322) now wave when a repair closes. The [pond](../factory/orders/willowbank-pond/README.md) and [remaining world art](../factory/orders/willowbank-library/README.md) are queued. The [curriculum design orders](../factory/orders/willowbank-depth/README.md) ask how players can change the problem and keep their chosen help, starting with the farm, first repair and show.
+
 [Ember’s recipe for the late ducks](https://github.com/anotherpanacea-eng/learning-garden/pull/641#issuecomment-7707252826) opens in the Story Loft under Drinks after four cups. Players can make one batch for the pair without changing the cup count or saving a pour.
 
 [Keeping a farm through updates](https://github.com/anotherpanacea-eng/learning-garden/pull/622#issuecomment-7674857703) covers the first save choice and preserving later story milestones on local writes.

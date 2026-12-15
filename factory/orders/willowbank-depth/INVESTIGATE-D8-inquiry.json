@@ -1,0 +1,56 @@
+{
+  "id": "INVESTIGATE-D8-inquiry",
+  "type": "INVESTIGATE",
+  "tier": "A-deep",
+  "batch": "willowbank-depth",
+  "inputs": {
+    "pins": {
+      "main": "dc9263845b0f49aa1079e257c85ea53ef8f2ee20",
+      "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+    },
+    "seat": "Gemini Neon High, independent design author",
+    "files": [
+      "factory/lesson-brief.md",
+      "docs/specs/667-task-factory.md",
+      "docs/specs/666-learning-in-the-world.md",
+      "docs/specs/49-six-act-curriculum.md",
+      "docs/specs/120-keeper-of-the-ways.md",
+      "docs/specs/620-world-core-split.md",
+      "factory/out/investigate/I1-five-strands-synthesis.md",
+      "factory/out/investigate/I2-kinds-of-play.md",
+      "factory/out/investigate/I4-recurring-carriers-synthesis.md",
+      "dist/world/content/valley.json",
+      "dist/world/valley.mjs",
+      "docs/six-act-strands.md",
+      "curriculum/six-act-topic-plan.csv",
+      "curriculum/marble/topics.json",
+      "curriculum/marble/dependencies.json",
+      "docs/specs/635-dots-garden-book.md",
+      "dist/world/garden-core.mjs",
+      "dist/world/content/garden-book.json",
+      "dist/world/garden-book.mjs",
+      "dist/field-notebook-core.mjs",
+      "dist/act-five-content.mjs",
+      "dist/world/marsh-scene.mjs"
+    ],
+    "brief": "Dot’s watch begins again · V → VI · farm → marsh\n\nDesign an investigation and defend the limits of its conclusion.\n\nOne design pass. Compare two competing ways to play the same scene, select one and explain the loss. Begin with a real dilemma in the ordinary visit. Make the whole range of challenge available immediately through what the player changes in the world. Give independent control over supports and ways to express an answer. No prescribed order, mandatory warm-up, levels or inferred placement. A separate quiz, bigger numbers alone and longer instructions do not count as depth.\n\nOrdinary visit. Choose between a rare crowd and a reliably busy shift. Use the same week to explain why Dot might prefer either.\n\nDot can staff a garden watch only twice a day. One neighbour wants the largest single gathering. Another wants the greatest chance of seeing any birds. Do these lead to the same advice? Let the player formulate a question, choose a comparison, make a prediction, and reveal a week in a different season to test it. Summarise the same observations with movable counters and a bar display. A missing note, an unplanned check and a zero mean different things.\n\nChoices to mix freely, in any order. These are design probes. Find a way to vary the dilemma in play without rebuilding the scene.\n\n• Choose a useful question, build a graph from the spring week and distinguish the tallest gathering from the most occupied visits.\n\n• Defend the comparison by matching observation days across two shifts. Ask how changing the threshold changes the advice.\n\n• Compare rates with unequal denominators. Bound the result with and without a lost observation. Design one follow-up plan to reduce uncertainty and defend its limits on another season.\n\nChanged use. In a later visit the marsh keeper has only one lookout shift. The new question is how often two or more birds appear. Use the observations the keeper could actually have made. Choose a plan before revealing another complete set of permitted observations. Invite the player to identify the most valuable missing measurement. Revisit the recommendation if it arrives. Keep invented examples clearly distinct from the actual Garden Book and from real wildlife observations.\n\nCandidate topics to test against the pin. mt_H6LlpWgEYS, mt_7VrR1GzhrN. Reject poor fits explicitly.\n\nVariation check. Walk the same opening twice. One player needs a demonstration and little reading but wants a difficult decision. Another can explain fluently and wants to challenge the obvious answer. Show the first meaningful choice each gets, what changes immediately, and how either can simplify or complicate an unfinished plan without losing it. Identify one interaction that currently gives the answer away. Replace it with a consequence the player can interpret. Show what remains interesting after the first solution."
+  },
+  "output": "factory/out/investigate/D8-inquiry-neon.md",
+  "checks": [
+    "Work two complete seasonal examples using garden-book.json. Compare frequencies with their observed denominators. Test whether a lost reading could reverse or tie the recommendation. If it cannot, show why. Include a fair comparison on matching days and a conclusion the data cannot justify. Do not turn a scripted sample into a forecast or count every sighting as a distinct bird. Go beyond I2’s tally by letting the player choose what to measure. End with a player-authored investigation that can be tried silently without recording a child.",
+    "Return a design memo of about 1,200–1,800 words with the input revisions, options, recommendation and one or two small candidate slices. Cite exact file paths and functions or lines. Separate playable behaviour today from proposed changes. State one way this improves on the closest existing experiment.",
+    "Give each slice the five tests from spec 666 §2. Name the need, something to handle, a worked demonstration on separate material, an independent different use, and a later visible consequence. Show what the player does, what the character does in response and why someone would try a different approach. Include an entry that works after skipping the earlier story.",
+    "Design a strong default dilemma, an immediate hands-on entry and a demanding ceiling in the same scene. These describe the design range, never levels. Give at least two independent, reversible choices of constraint, uncertainty, representation or strategy. Show how a player starts with the toughest question and all supports, and how another explores a concrete case unaided. Include a mixed-strength route that changes one choice mid-attempt and preserves work. Describe starting state, moves, competing explanations, plausible misconception and checkable outcome. Accept distinct valid solutions.",
+    "Give a hands-on entry, a visual or spoken scaffold and a worked example that leaves the attempt untouched. Let players dismiss help, undo and exit. Give a fresh problem in a different context on a return, without a prefilled answer. Explain the independent reasoning an observer might see, what a lucky result could conceal and what would disprove transfer. Separate supported performance from independent evidence. No mastery claim.",
+    "Read each candidate’s description at the pin and justify, narrow or reject the fit. Check every direct hard edge from topicId to prerequisiteId against the stated inputs. For each provide prior evidence, an actionable in-scene bridge or a deferral. Mark unresolved deeper dependencies and unclaimed scope. Map strand and act against spec 49 §8. Cite IDs and paraphrase in original words.",
+    "Identify the existing action and host, lesson material a writer could swap, one second example, smallest new behaviour and its independently checkable rule. Cover touch, keyboard, still, silent and offline play. Preserve the original route and save. Use an existing farm fact only where honest. Otherwise label the lasting consequence as proposed or missing and describe the smallest decision owed. Include older, temporary and second-farm outcomes.",
+    "Stop after one memo. Flag missing inputs or unresolved choices to Codex. No implementation, PR, deployment or approval is implied."
+  ],
+  "accept": "Separate Opus critique. Codex checks the mechanics, facts, direct hard edges and transfer evidence. The owner selects any follow-up.",
+  "forbid": [
+    "Writing outside the assigned memo, repository changes without separate custody, implementation, commits, external services, publication or spending",
+    "Private data, child profiles, copied research text, prior conversations, model transcripts or learner work",
+    "New locks, ability or demographic labels, learner profiles, saved assessment, timers, rewards or inferred completion",
+    "Invented topics, evidence or source quotations, new rooms, mandatory prerequisites or save migrations"
+  ]
+}

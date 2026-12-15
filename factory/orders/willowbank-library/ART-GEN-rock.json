@@ -1,0 +1,39 @@
+{
+  "id": "ART-GEN-rock",
+  "type": "ART-GEN",
+  "tier": "M",
+  "batch": "willowbank-library",
+  "inputs": {
+    "pins": {
+      "main": "dc9263845b0f49aa1079e257c85ea53ef8f2ee20"
+    },
+    "files": [
+      "content/world/art-manifest.json",
+      "docs/world-art-pass.md",
+      "docs/world-art-prompts.md",
+      "dist/world/art/willowbank.json",
+      "dist/world/art/willowbank.png"
+    ],
+    "seat": "Gemini · Nano Banana 3",
+    "assets": [
+      "rock"
+    ],
+    "references": [
+      "Willowbank-style-key.png"
+    ],
+    "prompt": "Match the style of the attached image exactly. Use the Willowbank style key for light, palette and brushwork. Paint one isolated storybook game object. Look down at about 45 degrees from the south, with warm light from the upper left. Use rounded shapes, fine warm-brown ink (#5a3d2b) and gentle shading in two or three tones. Keep a clear silhouette at 48 pixels. No texture noise, pixel art or photorealism.\n\nOne substantial rounded boulder with a broad flat base. Give it three large angular faces, a pale sunlit top, a warm grey front and a muted plum-grey right side. A small patch of olive moss hugs one shoulder. Keep it nearly as tall as it is wide. No loose chips, crystals or sparkles.\n\nOne square image. Centre the entire object on solid flat #FF00FF magenta from edge to edge with a clear margin of about a tenth of the canvas all around. Keep the bottom contact centred. Show the same magenta in every open gap. No magenta inside the painted object. No ground patch, cast shadow, scene, characters, labels, border, grid, additional versions or stray marks."
+  },
+  "output": "Dropbox learning-garden-media/world-art/originals/rock-1.<original-extension>",
+  "checks": [
+    "One square image on flat magenta. Keep every part of the silhouette clear of every edge.",
+    "Check at 48 px on a phone. The high shoulder makes the boulder visibly bulkier than a flat river pebble.",
+    "After selection, Codex checks rock.png as one 96 × 96 transparent tile, bottom centre anchored, with no fringe."
+  ],
+  "accept": "Codex compares the take at map size. The owner selects the artwork.",
+  "forbid": [
+    "Personal references or save data",
+    "New spending or model substitution",
+    "Batch generation or overwrites",
+    "Keying, repository edits and deployment by the media seat"
+  ]
+}

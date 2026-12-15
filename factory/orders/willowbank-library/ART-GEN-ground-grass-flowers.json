@@ -1,0 +1,42 @@
+{
+  "id": "ART-GEN-ground-grass-flowers",
+  "type": "ART-GEN",
+  "tier": "M",
+  "batch": "willowbank-library",
+  "inputs": {
+    "pins": {
+      "main": "dc9263845b0f49aa1079e257c85ea53ef8f2ee20"
+    },
+    "files": [
+      "content/world/art-manifest.json",
+      "docs/world-art-pass.md",
+      "docs/world-art-prompts.md",
+      "dist/world/art/willowbank.json",
+      "dist/world/art/willowbank.png"
+    ],
+    "seat": "Gemini · Nano Banana 3",
+    "assets": [
+      "ground-grass-flowers"
+    ],
+    "references": [
+      "Willowbank-style-key.png"
+    ],
+    "prompt": "Match the style of the attached image exactly. Use the Willowbank style key for palette and brushwork. Make one seamless, fully opaque square texture for a storybook game, seen from directly above. Fill every pixel with the same material at a constant scale. Paint soft, flat shapes in two or three quiet tones with a hint of upper-left light on small details. The surface must stay calm under a walking character at 48 pixels.\n\nFollow the selected meadow tile for green, blade size and spacing. Scatter just a few tiny white, pale pink and butter-yellow wildflowers irregularly among the blades. Keep each flower smaller than a pebble. Leave most of the grass open. No large blossoms, bouquets or distinct clusters.\n\nJoin opposite edges perfectly on both axes. Carry marks across each seam. Keep brightness even from corner to corner. No border, grid, central motif, perspective, scenery, figures, writing, photographic noise, transparency or magenta. Return one tile only.",
+    "requires": [
+      "Hold until the owner selects ground-grass and Codex supplies that original as an additional reference."
+    ]
+  },
+  "output": "Dropbox learning-garden-media/world-art/originals/ground-grass-flowers-1.<original-extension>",
+  "checks": [
+    "One opaque square texture. Inspect four copies in a 2 × 2 repeat for seams or conspicuous repetition.",
+    "Check at 48 px per tile on a phone. The meadow remains dominant. The flower flecks look smaller than the collectible moonpetal.",
+    "After selection, Codex checks ground-grass-flowers.png as one 96 × 96 opaque tile before edge blending."
+  ],
+  "accept": "Codex compares the take at map size. The owner selects the artwork.",
+  "forbid": [
+    "Personal references or save data",
+    "New spending or model substitution",
+    "Batch generation or overwrites",
+    "Keying, repository edits and deployment by the media seat"
+  ]
+}
