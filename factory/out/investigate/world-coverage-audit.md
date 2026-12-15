@@ -4,7 +4,7 @@
 - **Audited codebase:** `main` at `1826bf97` (all `17` `dist/world/*-core.mjs` modules plus paired UI callers and content JSONs). Local checks verified: `node scripts/build-learning-atlas.mjs --check` plus `27` source suites (`26` `test/world-*-checks.mjs` suites plus [`test/world-checks.mjs`](../../../test/world-checks.mjs)). These suites exercise game behaviour and atlas integrity; they do not validate the prose in this memo.
 - **Reference taxonomies:** Marble Skill Taxonomy (v1), © Generative Spark, Inc. (Marble), pinned at `96a7933` ([`curriculum/marble/topics.json`](../../../curriculum/marble/topics.json), [`curriculum/marble/dependencies.json`](../../../curriculum/marble/dependencies.json)); upstream supplement `d0e6832` ([`curriculum/marble-supplement/topics.json`](../../../curriculum/marble-supplement/topics.json)) tracked separately beside the pin.
 
-## Executive summary
+## Original proposal and prerequisite scenario
 
 At `1826bf97`, [`curriculum/topic-coverage.csv`](../../../curriculum/topic-coverage.csv) maps **109 / 1590** pinned Marble topics (68 scoped practice, 25 authored task, 16 explanation) and records **0** references to Willowbank's playable `dist/world/*-core.mjs` modules. Auditing the runtime code and UI callers of all **17** `dist/world/*-core.mjs` files separates **14 playable learning cores** from **3 infrastructure cores** (`first-page-core.mjs`, `valley-core.mjs`, `walk-core.mjs`, which carry no curriculum claim).
 
@@ -12,7 +12,7 @@ Key findings from code-verified player actions (separating what the player does 
 
 - **31 unique pinned (`96a7933`) candidate topics** across the 14 playable cores:
   - **17 proposed additions** currently marked `not yet mapped` (reaching `126` only if every proposed addition survives evidence review).
-  - **14 overlapping references** already referenced by older screens, now backed by playable Willowbank routines.
+  - **14 overlapping references** already referenced by older screens, with related actions in Willowbank.
 - **Transitive hard-prerequisite crosswalk (`96a7933` hard edges only, over existing + all proposed references):**
   - **Complete prerequisite chains:** **4** proposed additions have no missing hard ancestor anywhere in the pinned graph.
   - **Missing earlier prerequisites:** **6** proposed additions have all immediate hard prerequisites represented under the full proposed set, yet still have earlier unmapped ancestors (and `mt_KaF0SQvaiu` *Measuring length and height* also depends on `mt_uhuxX8sg9f` from the third bucket, so a zero-direct-gap subset alone cannot support it).
@@ -22,16 +22,54 @@ Key findings from code-verified player actions (separating what the player does 
 
 > **Planning diagnostic note:** Transitive prerequisite gaps are planning diagnostics rather than access gates. Per Spec 49 §8, explicit support or a documented exception can cover a gap while keeping learner access open.
 
+## Evidence review on 15 December
+
+Codex compared the audited revision with [main at e7fa3c53](https://github.com/anotherpanacea-eng/learning-garden/commit/e7fa3c53e0ade617e84b64b30d22db219abe6aa3). The 17 core files and the pinned graph are unchanged. The Loft now clarifies the Morning example, returns keyboard focus after removing the last coin and avoids promising a future magpie in temporary play. The atlas check and all 27 world source suites passed again. Browser journeys below are pointers for the next check.
+
+**Keep the official count at 109.** Start with four small inspections. Eight proposals need a narrower claim, two support an explanation at most, and three lack the proposed evidence. The 17 additions and the ceiling of 126 describe the original scenario for checking prerequisites. The JSON preserves that graph and records the decision on each addition. A held claim has no proposed registration kind.
+
+| Candidate | Activity | Decision | What to try or verify |
+| --- | --- | --- | --- |
+| `mt_19j_5AuuQI` | Bobbin | Inspect first | Choose a wind before release in both directions. Check whether counting intervals explains a miss. Restrict the claim to the 0–5 track. |
+| `mt_B3W5EfimJw` | Regatta | Inspect first | Compare two pushes going the same way. Ask which would tie the duck before replay. Exclude Sail and any claim about pulls. |
+| `mt_WXW0hjNhph` | Ribbon | Inspect first | Repair a tangle and continue a different repeat. Check whether the player can indicate the repeating part before feedback. |
+| `mt_qeZYF6HZ4o` | Postcard | Inspect first | Identify the destination from a different starting sign. Separate following a direction from describing a position. |
+| `mt_6J1wmCWf41` | Bun | Narrow | Have Pip check a short dish and an overpayment. Limit the claim to cents and the displayed prices. |
+| `mt_9REmUc8r4D` | Paris | Narrow | Ask what a date card can settle that a photograph cannot. Require an example of something neither source settles. |
+| `mt_BFJ-ch_8QU` | Marsh | Narrow | Compare two readings against the same clip. Leave ordering several measures and recording symbolic inequalities open. |
+| `mt_Cqm8iy48UI` | Garden | Narrow | Find a seen zero, a lost count and an unchecked cell. The program finds the busiest slot. |
+| `mt_KaF0SQvaiu` | Mill | Narrow | Measure spaces from zero. Leave recording and using standard units open. |
+| `mt_h0gJcSuwdL` | Birthday | Narrow | Change the guest count before pouring. Ask for a prediction before feedback. A single late pair cannot demonstrate scaling. |
+| `mt_uhuxX8sg9f` | Mill | Narrow | Compare a fitting plank with one that overhangs. Both cross. Ask the player to show which extends farther. |
+| `mt_yqAL6O5i_v` | Cauldron | Narrow | Build an ingredient set by type. Check whether counts still make sense after one item is removed. |
+| `mt_C9ZfT-4cgn` | Supper | Example only | Predict whether the same six puffs suffice before rearranging them. The displayed swap alone leaves the general rule and division open. |
+| `mt_ezc2m_0dzN` | Bun | Example only | The count-on example supplies the reasoning. Ask for the amount needed from a new starting price before showing it. |
+| `mt_PpWSHA-0kv` | Bobbin | Hold | Ask for a forward and backward trace. A successful release alone does not identify the strategy. |
+| `mt_Wa44s-f8Ws` | Regatta | Hold | Let the player select two comparable trials and use the result to answer a question. Running a race alone is insufficient. |
+| `mt_qZro923zvz` | Shadow | Hold | Predict a landing before the lamp moves and trace a ray. The projection formula belongs to the program. |
+
+### What changes if we count only possible practice?
+
+If the four first inspections and eight narrower claims all qualify, the reference count could reach **121**. Within those twelve, four have all hard ancestors referenced, four lack earlier ancestors and four have a direct gap. Only four existing topics would gain a direct prerequisite reference. Holding the regatta experiment claim removes the proposed support for Recording Data and Fair testing. A view of the boat race cannot stand in for either.
+
+The JSON field `practice_scenario` records this subset. The tables below retain all seventeen for comparison. Recompute the graph for the actual selection before changing the atlas.
+
+### What to test when the player returns
+
+The [Loft](../../../dist/world/loft.mjs) already lets the player check the baker’s dish for Pip and use Ember’s recipe for two late ducks. Compare a kept farm with both relevant offers against one with neither. Check whether the earlier work changes a decision the player can make. A greeting or a pin alone establishes recognition. Leave transfer open until someone uses the prior idea in a fresh situation.
+
+Keep upcoming work out of this count. The pump trial asks for two orders in one jug. The current repair uses one recipe at a time. The proposed mill pen asks about area and perimeter. Today’s plank only compares lengths. Wick’s proposed prediction test would require choosing evidence before the reveal. Today’s lamp shows the result. Review each again only when playable.
+
 ## 17-Core ledger (`dist/world/*-core.mjs`)
 
-| Core module | Role | Stop ID | Verified checks | Candidate pinned topics (`96a7933`) | Key scope limit |
+| Core module | Role | Stop ID | Related tests | Candidate pinned topics (`96a7933`) | Key scope limit |
 | --- | --- | --- | --- | --- | --- |
 | [`archive-core.mjs`](../../../dist/world/archive-core.mjs) | playable | `paris` | [`world-bookstall-checks.mjs`](../../../test/world-bookstall-checks.mjs), [`world-bookstall-browser.py`](../../../test/world-bookstall-browser.py) | `mt_9REmUc8r4D` Evidence from the Past (**NEW**); `mt_Lu4H4mbsqO` Evidence Versus Interpretation (overlaps); `mt_TTzJTF-OkG` Questioning Historical Sources (overlaps) | One historical photograph paired with two modern summary date cards and one fictional envelope. |
 | [`birthday-core.mjs`](../../../dist/world/birthday-core.mjs) | playable | `cafe` | [`world-birthday-checks.mjs`](../../../test/world-birthday-checks.mjs), [`world-birthday-browser.py`](../../../test/world-birthday-browser.py) | `mt_4lp_b5Pzik` Capacity and volume (overlaps); `mt_PZ909yPrEC` Multiplication as repeated addition (overlaps); `mt_h0gJcSuwdL` Ratio Problems (**NEW**) | Even guest counts (2, 4, 6), fixed 100 mL / 150 mL pair batch, 50 mL increments, and 500 mL ceiling. |
 | [`cauldron-core.mjs`](../../../dist/world/cauldron-core.mjs) | playable | `farm` | [`world-cauldron-checks.mjs`](../../../test/world-cauldron-checks.mjs), [`world-cauldron-browser.py`](../../../test/world-cauldron-browser.py) | `mt_yqAL6O5i_v` Counting objects to 20 (**NEW**); `mt_-hTTat0mBR` What Is a Half? (overlaps); `mt_cFltwUQi-d` Fractions of amounts (overlaps); `mt_FbDKeLfBCo` Equivalent fractions (overlaps) | Small ingredient counts (at most 5 per recipe) and five fixed proper fractions on marked jugs. |
 | [`clockwork-core.mjs`](../../../dist/world/clockwork-core.mjs) | playable | `farm` | [`world-clockwork-checks.mjs`](../../../test/world-clockwork-checks.mjs), [`world-clockwork-browser.py`](../../../test/world-clockwork-browser.py) | `mt_PpWSHA-0kv` Addition and subtraction strategies (**NEW**); `mt_19j_5AuuQI` Numbers on a number line (**NEW**) | Integer gaps from 1 to 5 on a 0..5 track with one turn-count scalar per round. |
 | [`garden-core.mjs`](../../../dist/world/garden-core.mjs) | playable | `farm` | [`world-garden-checks.mjs`](../../../test/world-garden-checks.mjs), [`world-garden-browser.py`](../../../test/world-garden-browser.py) | `mt_Cqm8iy48UI` Reading tables (**NEW**) | Pre-populated small-integer tables (0..5 sparrows) where the program computes the peak and the player reads cells and selects a schedule. |
-| [`loft-core.mjs`](../../../dist/world/loft-core.mjs) | playable | `cafe` | [`world-loft-checks.mjs`](../../../test/world-loft-checks.mjs), [`world-loft-browser.py`](../../../test/world-loft-browser.py) | `mt_4lp_b5Pzik` Capacity and volume (overlaps); `mt_6J1wmCWf41` Money Addition & Subtraction (**NEW**); `mt_ezc2m_0dzN` Finding a missing number in addition (**NEW**) | Two fixed single-instance transfer checks (one 100/150 mL pair and one 6c-from-10c change scenario with 1c/5c coins). |
+| [`loft-core.mjs`](../../../dist/world/loft-core.mjs) | playable | `cafe` | [`world-loft-checks.mjs`](../../../test/world-loft-checks.mjs), [`world-loft-browser.py`](../../../test/world-loft-browser.py) | `mt_4lp_b5Pzik` Capacity and volume (overlaps); `mt_6J1wmCWf41` Money Addition & Subtraction (**NEW**); `mt_ezc2m_0dzN` Finding a missing number in addition (**NEW**) | Two fixed transfer opportunities (one 100/150 mL pair and one 6c-from-10c change scenario with 1c/5c coins). |
 | [`mill-core.mjs`](../../../dist/world/mill-core.mjs) | playable | `mill` | [`world-mill-checks.mjs`](../../../test/world-mill-checks.mjs), [`world-mill-browser.py`](../../../test/world-mill-browser.py) | `mt_uhuxX8sg9f` Comparing Lengths & Heights (**NEW**); `mt_KaF0SQvaiu` Measuring length and height (**NEW**); `mt_cqSf213hSa` Measuring length (overlaps) | Whole-number unit spaces (1..5) pre-aligned at zero. |
 | [`orchard-core.mjs`](../../../dist/world/orchard-core.mjs) | playable | `cafe` | [`world-orchard-checks.mjs`](../../../test/world-orchard-checks.mjs), [`world-orchard-browser.py`](../../../test/world-orchard-browser.py) | `mt_AF2BeFQwfX` Adding money and giving change (overlaps); `mt_6J1wmCWf41` Money Addition & Subtraction (**NEW**); `mt_cPZwlUk8Nd` Coin Values (overlaps) | Three fixed single-item stalls within 10c using 1c, 5c, and 10c cent coins. |
 | [`quay-core.mjs`](../../../dist/world/quay-core.mjs) | playable | `saules` | [`world-quay-checks.mjs`](../../../test/world-quay-checks.mjs), [`world-quay-browser.py`](../../../test/world-quay-browser.py) | `mt_qeZYF6HZ4o` Positional Language (**NEW**) | Viewer-relative 3x2 landmark addressing only. |
@@ -140,9 +178,9 @@ Six existing mapped topics gain at least one immediate hard prerequisite referen
 
 ### `loft-core.mjs` (`cafe`)
 - **Exports:** `offers`, `canCelebrate`, `lateGuests`, `lateDemo`, `lateReply`, `bun`, `bunDishes`, `bunLimit`, `bunDemo`, `bunTotal`, `bunReply`
-- **Player action:** Completes two Act II transfer checks in the Story Loft: (1) pours one 100 mL cloud / 150 mL star batch for two late ducks (reusing birthday-core controls, with a worked swapped-jar example 150/100 -> 100/150 mL) and (2) checks or edits three starting change dishes ([1,1,1], [1,1,1,1], [5], up to bunLimit=8 coins using 1c/5c coins) for Pip’s 6c bun paid with a 10c dime (reusing orchard-core rule, with a count-on demo from 6c to 10c).
+- **Player action:** Can try two optional Act II variations in the Story Loft: (1) pours one 100 mL cloud / 150 mL star batch for two late ducks (reusing birthday-core controls, with a worked swapped-jar example 150/100 -> 100/150 mL) and (2) checks or edits one of three starting change dishes ([1,1,1], [1,1,1,1], [5], up to bunLimit=8 coins using 1c/5c coins) for Pip’s 6c bun paid with a 10c dime (reusing orchard-core rule, with a count-on demo from 6c to 10c).
 - **Program computation:** lateReply() formats scoop-count feedback from birthday-core checkTray(tray, 2); bunTotal() and bunReply() compute coin sum and price + return = paid feedback via orchard-core offer(); offers() and canCelebrate() are story-gating helpers (requiring >= 3 Act II offers or prior celebration) with no curriculum claim.
-- **Scope limits:** Two fixed single-instance transfer checks (one 100/150 mL pair and one 6c-from-10c change scenario with 1c/5c coins); offers() and canCelebrate() are story infrastructure.
+- **Scope limits:** Two fixed transfer opportunities (one 100/150 mL pair and one 6c-from-10c change scenario with 1c/5c coins); offers() and canCelebrate() are story infrastructure.
 - **Explicitly excluded near-misses:** mt_6_O6THdEDK (Giving Change): source description specifies pounds and pence (£ and p), whereas loft-core uses cent coins (1c, 5c, 10c).
 
 ### `mill-core.mjs` (`mill`)
@@ -223,6 +261,6 @@ Other interactive/companion modules without dedicated `*-core.mjs` files (`heron
 
 ## Registration notes and licensing
 
-- **Atlas shape and routing gate:** Register one Willowbank destination with separate narrow-scope evidence entries per activity only after resolving Willowbank hash routes. [`scripts/build-learning-atlas.mjs`](../../../scripts/build-learning-atlas.mjs) (lines 22–27) checks that every declared game route starts with `#` and every reference carries a valid route; placeholder links would mislead readers.
+- **Atlas shape and routing gate:** Register one Willowbank destination with separate narrow-scope evidence entries per activity only after resolving Willowbank hash routes. [`scripts/build-learning-atlas.mjs`](../../../scripts/build-learning-atlas.mjs) (lines 22–27) checks that every declared game route starts with `#` and each reference has a nonempty route. Neither check follows the link. Verify the intended activity opens before registering it.
 - **Supplement separation:** Keep the two `d0e6832` supplement matches separate from [`curriculum/atlas.json`](../../../curriculum/atlas.json) and [`curriculum/topic-coverage.csv`](../../../curriculum/topic-coverage.csv) until the Marble pin changes.
 - **Attribution and licenses:** Reference topic IDs, names, and hard prerequisite edges come from the Marble Skill Taxonomy (v1), © Generative Spark, Inc. (Marble), pinned at `96a7933`. Database, graph, and derived index remain under `ODbL-1.0`; Marble-authored names, descriptions, evidence, and source-derived text remain under `CC-BY-SA-4.0`. Preserve [`curriculum/README.md`](../../../curriculum/README.md) and [`NOTICE`](../../../NOTICE).

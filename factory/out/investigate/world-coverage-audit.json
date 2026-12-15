@@ -1,6 +1,6 @@
 {
   "audit_id": "world-coverage-audit-20261214",
-  "revision": "20261215-rev3",
+  "revision": "20261215-rev4",
   "status": "candidate_proposal_only",
   "repo_commit_audited": "1826bf97",
   "marble_pin_commit": "96a7933754af672e1bfdbf7ecb05c325860c6e0d",
@@ -37,7 +37,7 @@
   },
   "registration_notes": {
     "destination_structure": "One Willowbank destination with separate narrow-scope evidence entries per activity.",
-    "routing_gate": "Resolve Willowbank hash routes before atlas registration; scripts/build-learning-atlas.mjs (lines 22\u201327) asserts g.route.startsWith(\"#\") and valid r.route, and placeholder links would mislead readers.",
+    "routing_gate": "The atlas checks a hash prefix for game routes and a truthy reference route. Verify the destination actually opens the intended activity before registration.",
     "supplement_boundary": "Keep the two d0e6832 supplement topics separate until the Marble pin changes.",
     "open_access_policy": "Prerequisite diagnostics are planning aids only; Spec 49 \u00a78 allows explicit support or documented exceptions and keeps child access open."
   },
@@ -263,9 +263,9 @@
       "candidates_pinned": [
         {
           "topic_id": "mt_PpWSHA-0kv",
-          "proposed_kind": "scoped-practice",
-          "proposed_mapping_status": "scoped practice reference",
-          "rationale": "Counts forward (0->3, 1->2, 0->5) and backward (5->1, 4->2) along numbered stops to match gap distance."
+          "proposed_kind": null,
+          "proposed_mapping_status": null,
+          "rationale": "The key moves along numbered stops in either direction. Counting on or back is one possible strategy."
         },
         {
           "topic_id": "mt_19j_5AuuQI",
@@ -349,9 +349,9 @@
         "bunTotal",
         "bunReply"
       ],
-      "player_action": "Completes two Act II transfer checks in the Story Loft: (1) pours one 100 mL cloud / 150 mL star batch for two late ducks (reusing birthday-core controls, with a worked swapped-jar example 150/100 -> 100/150 mL) and (2) checks or edits three starting change dishes ([1,1,1], [1,1,1,1], [5], up to bunLimit=8 coins using 1c/5c coins) for Pip\u2019s 6c bun paid with a 10c dime (reusing orchard-core rule, with a count-on demo from 6c to 10c).",
+      "player_action": "Can try two optional Act II variations in the Story Loft: (1) pours one 100 mL cloud / 150 mL star batch for two late ducks (reusing birthday-core controls, with a worked swapped-jar example 150/100 -> 100/150 mL) and (2) checks or edits one of three starting change dishes ([1,1,1], [1,1,1,1], [5], up to bunLimit=8 coins using 1c/5c coins) for Pip\u2019s 6c bun paid with a 10c dime (reusing orchard-core rule, with a count-on demo from 6c to 10c).",
       "program_computation": "lateReply() formats scoop-count feedback from birthday-core checkTray(tray, 2); bunTotal() and bunReply() compute coin sum and price + return = paid feedback via orchard-core offer(); offers() and canCelebrate() are story-gating helpers (requiring >= 3 Act II offers or prior celebration) with no curriculum claim.",
-      "scope_limits": "Two fixed single-instance transfer checks (one 100/150 mL pair and one 6c-from-10c change scenario with 1c/5c coins); offers() and canCelebrate() are story infrastructure.",
+      "scope_limits": "Two fixed transfer opportunities (one 100/150 mL pair and one 6c-from-10c change scenario with 1c/5c coins); offers() and canCelebrate() are story infrastructure.",
       "candidates_pinned": [
         {
           "topic_id": "mt_4lp_b5Pzik",
@@ -367,8 +367,8 @@
         },
         {
           "topic_id": "mt_ezc2m_0dzN",
-          "proposed_kind": "scoped-practice",
-          "proposed_mapping_status": "scoped practice reference",
+          "proposed_kind": "explanation",
+          "proposed_mapping_status": "explanation reference",
           "rationale": "Worked demo (bunDemo) and reply lines explicitly model making change as finding the missing addend from 6c to 10c."
         }
       ],
@@ -604,9 +604,9 @@
         },
         {
           "topic_id": "mt_Wa44s-f8Ws",
-          "proposed_kind": "scoped-practice",
-          "proposed_mapping_status": "scoped practice reference",
-          "rationale": "Performs simple comparative trials across three wind pushes (Puff, Breeze, Gust) and uses observed outcomes to choose a matching or winning push."
+          "proposed_kind": null,
+          "proposed_mapping_status": null,
+          "rationale": "The player can vary push strength and compare outcomes. The game supplies the race conditions and displays the result."
         },
         {
           "topic_id": "mt_qgb76wHN2X",
@@ -695,9 +695,9 @@
       "candidates_pinned": [
         {
           "topic_id": "mt_qZro923zvz",
-          "proposed_kind": "scoped-practice",
-          "proposed_mapping_status": "scoped practice reference",
-          "rationale": "Positions the lamp at left, middle, or right behind the fixed puppet to project a straight-line shadow onto the opposite friend (friend = 2 - lamp)."
+          "proposed_kind": null,
+          "proposed_mapping_status": null,
+          "rationale": "The player positions a lamp. The game computes the opposite landing point without requiring an explanation of light travel."
         },
         {
           "topic_id": "mt_Oru08pKlxd",
@@ -752,8 +752,8 @@
         },
         {
           "topic_id": "mt_C9ZfT-4cgn",
-          "proposed_kind": "scoped-practice",
-          "proposed_mapping_status": "scoped practice reference",
+          "proposed_kind": "explanation",
+          "proposed_mapping_status": "explanation reference",
           "rationale": "anotherTable (\"What if?\") offers concrete swapped-factor examples (3 \u00d7 2 <-> 2 \u00d7 3 and 4 \u00d7 3 <-> 3 \u00d7 4; 2 \u00d7 2 -> 4 \u00d7 1 is regrouping only) while keeping the total constant, illustrating examples rather than demonstrating a general rule."
         }
       ],
@@ -917,7 +917,11 @@
       "indirect_hard_gaps_with_all_proposals": [],
       "direct_hard_gaps_if_only_zero_direct_added": [],
       "paths_to_first_missing_prerequisites": [],
-      "prerequisite_chain_status": "complete_prerequisite_chain"
+      "prerequisite_chain_status": "complete_prerequisite_chain",
+      "evidence_review": {
+        "decision": "Inspect first",
+        "probe": "Choose a wind before release in both directions. Check whether counting intervals explains a miss. Restrict the claim to the 0\u20135 track."
+      }
     },
     {
       "topic_id": "mt_4lp_b5Pzik",
@@ -942,7 +946,7 @@
           "proposed_kind": "scoped-practice",
           "proposed_mapping_status": "scoped practice reference",
           "rationale": "Fills two labelled mL jars to 100 mL and 150 mL and corrects swapped-jar quantities via lateDemo/lateReply.",
-          "scope_limits": "Two fixed single-instance transfer checks (one 100/150 mL pair and one 6c-from-10c change scenario with 1c/5c coins); offers() and canCelebrate() are story infrastructure."
+          "scope_limits": "Two fixed transfer opportunities (one 100/150 mL pair and one 6c-from-10c change scenario with 1c/5c coins); offers() and canCelebrate() are story infrastructure."
         }
       ],
       "hard_prerequisites": [
@@ -992,7 +996,7 @@
           "proposed_kind": "scoped-practice",
           "proposed_mapping_status": "scoped practice reference",
           "rationale": "Checks and edits 4c change from a 10c dime on a 6c bun across three opening dish states.",
-          "scope_limits": "Two fixed single-instance transfer checks (one 100/150 mL pair and one 6c-from-10c change scenario with 1c/5c coins); offers() and canCelebrate() are story infrastructure."
+          "scope_limits": "Two fixed transfer opportunities (one 100/150 mL pair and one 6c-from-10c change scenario with 1c/5c coins); offers() and canCelebrate() are story infrastructure."
         },
         {
           "core": "dist/world/orchard-core.mjs",
@@ -1047,7 +1051,11 @@
         "Money Addition & Subtraction <- Adding money and giving change <- Pounds & Pence Notation",
         "Money Addition & Subtraction <- Subtraction as taking away or separating <- How Many in Total?"
       ],
-      "prerequisite_chain_status": "missing_earlier_prerequisites"
+      "prerequisite_chain_status": "missing_earlier_prerequisites",
+      "evidence_review": {
+        "decision": "Narrow",
+        "probe": "Have Pip check a short dish and an overpayment. Limit the claim to cents and the displayed prices."
+      }
     },
     {
       "topic_id": "mt_9REmUc8r4D",
@@ -1092,7 +1100,11 @@
       "paths_to_first_missing_prerequisites": [
         "Evidence from the Past <- Vocabulary: historical thinking"
       ],
-      "prerequisite_chain_status": "missing_immediate_prerequisites"
+      "prerequisite_chain_status": "missing_immediate_prerequisites",
+      "evidence_review": {
+        "decision": "Narrow",
+        "probe": "Ask what a date card can settle that a photograph cannot. Require an example of something neither source settles."
+      }
     },
     {
       "topic_id": "mt_AF2BeFQwfX",
@@ -1179,7 +1191,11 @@
       "indirect_hard_gaps_with_all_proposals": [],
       "direct_hard_gaps_if_only_zero_direct_added": [],
       "paths_to_first_missing_prerequisites": [],
-      "prerequisite_chain_status": "complete_prerequisite_chain"
+      "prerequisite_chain_status": "complete_prerequisite_chain",
+      "evidence_review": {
+        "decision": "Inspect first",
+        "probe": "Compare two pushes going the same way. Ask which would tie the duck before replay. Exclude Sail and any claim about pulls."
+      }
     },
     {
       "topic_id": "mt_BFJ-ch_8QU",
@@ -1233,7 +1249,11 @@
         "Comparing and ordering measurements <- Choosing measurement units <- Measuring length and height <- Comparing Lengths & Heights <- Measurable Attributes of Objects",
         "Comparing and ordering measurements <- Choosing measurement units <- Measuring mass and weight"
       ],
-      "prerequisite_chain_status": "missing_earlier_prerequisites"
+      "prerequisite_chain_status": "missing_earlier_prerequisites",
+      "evidence_review": {
+        "decision": "Narrow",
+        "probe": "Compare two readings against the same clip. Leave ordering several measures and recording symbolic inequalities open."
+      }
     },
     {
       "topic_id": "mt_C9ZfT-4cgn",
@@ -1247,8 +1267,8 @@
         {
           "core": "dist/world/supper-core.mjs",
           "stop_id": "cafe",
-          "proposed_kind": "scoped-practice",
-          "proposed_mapping_status": "scoped practice reference",
+          "proposed_kind": "explanation",
+          "proposed_mapping_status": "explanation reference",
           "rationale": "anotherTable (\"What if?\") offers concrete swapped-factor examples (3 \u00d7 2 <-> 2 \u00d7 3 and 4 \u00d7 3 <-> 3 \u00d7 4; 2 \u00d7 2 -> 4 \u00d7 1 is regrouping only) while keeping the total constant, illustrating examples rather than demonstrating a general rule.",
           "scope_limits": "At most 5 puffs per plate across 1..4 plates (authored orders up to total 12); the game displays multiplication and repeated-addition notation after successful serving or during replay while the child arranges plates without typing an equation; anotherTable() shows concrete factor swaps for 3 \u00d7 2 / 2 \u00d7 3 and 4 \u00d7 3 / 3 \u00d7 4 (while 2 \u00d7 2 to 4 \u00d7 1 is regrouping only), which illustrates examples rather than proving a general rule; no remainders or non-commutativity of division contrast."
         }
@@ -1277,7 +1297,11 @@
       "paths_to_first_missing_prerequisites": [
         "Commutative Multiplication <- Multiplication as repeated addition <- Addition as combining or putting together two <- How Many in Total?"
       ],
-      "prerequisite_chain_status": "missing_earlier_prerequisites"
+      "prerequisite_chain_status": "missing_earlier_prerequisites",
+      "evidence_review": {
+        "decision": "Example only",
+        "probe": "Predict whether the same six puffs suffice before rearranging them. The displayed swap alone leaves the general rule and division open."
+      }
     },
     {
       "topic_id": "mt_Cqm8iy48UI",
@@ -1336,7 +1360,11 @@
         "Reading tables <- Representing numbers with objects <- Pictograms and tally charts <- Sorting into categories",
         "Reading tables <- Representing numbers with objects <- Picture & Bar Graphs <- Sorting Data into Categories"
       ],
-      "prerequisite_chain_status": "missing_earlier_prerequisites"
+      "prerequisite_chain_status": "missing_earlier_prerequisites",
+      "evidence_review": {
+        "decision": "Narrow",
+        "probe": "Find a seen zero, a lost count and an unchecked cell. The program finds the busiest slot."
+      }
     },
     {
       "topic_id": "mt_FbDKeLfBCo",
@@ -1458,7 +1486,11 @@
       "paths_to_first_missing_prerequisites": [
         "Measuring length and height <- Comparing Lengths & Heights <- Measurable Attributes of Objects"
       ],
-      "prerequisite_chain_status": "missing_earlier_prerequisites"
+      "prerequisite_chain_status": "missing_earlier_prerequisites",
+      "evidence_review": {
+        "decision": "Narrow",
+        "probe": "Measure spaces from zero. Leave recording and using standard units open."
+      }
     },
     {
       "topic_id": "mt_LpSuPgL31x",
@@ -1714,9 +1746,9 @@
         {
           "core": "dist/world/clockwork-core.mjs",
           "stop_id": "farm",
-          "proposed_kind": "scoped-practice",
-          "proposed_mapping_status": "scoped practice reference",
-          "rationale": "Counts forward (0->3, 1->2, 0->5) and backward (5->1, 4->2) along numbered stops to match gap distance.",
+          "proposed_kind": null,
+          "proposed_mapping_status": null,
+          "rationale": "The key moves along numbered stops in either direction. Counting on or back is one possible strategy.",
           "scope_limits": "Integer gaps from 1 to 5 on a 0..5 track with one turn-count scalar per round; no symbolic equations, no multi-step command list, loops, or editable program (do not map to Computing/programming topics)."
         }
       ],
@@ -1770,7 +1802,11 @@
         "Addition and subtraction strategies <- One More Each Time",
         "Addition and subtraction strategies <- Subtraction as taking away or separating <- How Many in Total?"
       ],
-      "prerequisite_chain_status": "missing_immediate_prerequisites"
+      "prerequisite_chain_status": "missing_immediate_prerequisites",
+      "evidence_review": {
+        "decision": "Hold",
+        "probe": "Ask for a forward and backward trace. A successful release alone does not identify the strategy."
+      }
     },
     {
       "topic_id": "mt_TTzJTF-OkG",
@@ -1856,7 +1892,11 @@
       "indirect_hard_gaps_with_all_proposals": [],
       "direct_hard_gaps_if_only_zero_direct_added": [],
       "paths_to_first_missing_prerequisites": [],
-      "prerequisite_chain_status": "complete_prerequisite_chain"
+      "prerequisite_chain_status": "complete_prerequisite_chain",
+      "evidence_review": {
+        "decision": "Inspect first",
+        "probe": "Repair a tangle and continue a different repeat. Check whether the player can indicate the repeating part before feedback."
+      }
     },
     {
       "topic_id": "mt_Wa44s-f8Ws",
@@ -1870,9 +1910,9 @@
         {
           "core": "dist/world/regatta-core.mjs",
           "stop_id": "farm",
-          "proposed_kind": "scoped-practice",
-          "proposed_mapping_status": "scoped practice reference",
-          "rationale": "Performs simple comparative trials across three wind pushes (Puff, Breeze, Gust) and uses observed outcomes to choose a matching or winning push.",
+          "proposed_kind": null,
+          "proposed_mapping_status": null,
+          "rationale": "The player can vary push strength and compare outcomes. The game supplies the race conditions and displays the result.",
           "scope_limits": "Three controlled push levels (Puff trails, Breeze ties, Gust wins) on a deterministic straight track opened at farm (Sail runs a separate 2,800 ms directional story trip, not a resting control); no friction, mass, direction-of-force changes, force-arrow diagrams, or learner-authored experimental design."
         }
       ],
@@ -1906,7 +1946,11 @@
       "paths_to_first_missing_prerequisites": [
         "Simple tests and experiments <- Observing with simple equipment"
       ],
-      "prerequisite_chain_status": "missing_immediate_prerequisites"
+      "prerequisite_chain_status": "missing_immediate_prerequisites",
+      "evidence_review": {
+        "decision": "Hold",
+        "probe": "Let the player select two comparable trials and use the result to answer a question. Running a race alone is insufficient."
+      }
     },
     {
       "topic_id": "mt_cFltwUQi-d",
@@ -2077,10 +2121,10 @@
         {
           "core": "dist/world/loft-core.mjs",
           "stop_id": "cafe",
-          "proposed_kind": "scoped-practice",
-          "proposed_mapping_status": "scoped practice reference",
+          "proposed_kind": "explanation",
+          "proposed_mapping_status": "explanation reference",
           "rationale": "Worked demo (bunDemo) and reply lines explicitly model making change as finding the missing addend from 6c to 10c.",
-          "scope_limits": "Two fixed single-instance transfer checks (one 100/150 mL pair and one 6c-from-10c change scenario with 1c/5c coins); offers() and canCelebrate() are story infrastructure."
+          "scope_limits": "Two fixed transfer opportunities (one 100/150 mL pair and one 6c-from-10c change scenario with 1c/5c coins); offers() and canCelebrate() are story infrastructure."
         }
       ],
       "hard_prerequisites": [
@@ -2115,7 +2159,11 @@
         "Finding a missing number in addition <- Addition as combining or putting together two <- How Many in Total?",
         "Finding a missing number in addition <- Subtraction as taking away or separating <- How Many in Total?"
       ],
-      "prerequisite_chain_status": "missing_earlier_prerequisites"
+      "prerequisite_chain_status": "missing_earlier_prerequisites",
+      "evidence_review": {
+        "decision": "Example only",
+        "probe": "The count-on example supplies the reasoning. Ask for the amount needed from a new starting price before showing it."
+      }
     },
     {
       "topic_id": "mt_h0gJcSuwdL",
@@ -2201,7 +2249,11 @@
         "Ratio Problems <- Multiplicative Comparison <- What Multiplication Means",
         "Ratio Problems <- Percentages"
       ],
-      "prerequisite_chain_status": "missing_immediate_prerequisites"
+      "prerequisite_chain_status": "missing_immediate_prerequisites",
+      "evidence_review": {
+        "decision": "Narrow",
+        "probe": "Change the guest count before pouring. Ask for a prediction before feedback. A single late pair cannot demonstrate scaling."
+      }
     },
     {
       "topic_id": "mt_qZro923zvz",
@@ -2215,9 +2267,9 @@
         {
           "core": "dist/world/shadow-core.mjs",
           "stop_id": "farm",
-          "proposed_kind": "scoped-practice",
-          "proposed_mapping_status": "scoped practice reference",
-          "rationale": "Positions the lamp at left, middle, or right behind the fixed puppet to project a straight-line shadow onto the opposite friend (friend = 2 - lamp).",
+          "proposed_kind": null,
+          "proposed_mapping_status": null,
+          "rationale": "The player positions a lamp. The game computes the opposite landing point without requiring an explanation of light travel.",
           "scope_limits": "Three discrete lateral lamp stops with fixed puppet position and opaque hat/puppet; does not vary object-to-lamp distance (shadow size), material transparency, or daily/seasonal sun motion."
         }
       ],
@@ -2289,7 +2341,11 @@
         "Light Travels in Straight Lines <- How We See Objects",
         "Light Travels in Straight Lines <- Wave Behaviour Vocabulary"
       ],
-      "prerequisite_chain_status": "missing_immediate_prerequisites"
+      "prerequisite_chain_status": "missing_immediate_prerequisites",
+      "evidence_review": {
+        "decision": "Hold",
+        "probe": "Predict a landing before the lamp moves and trace a ray. The projection formula belongs to the program."
+      }
     },
     {
       "topic_id": "mt_qeZYF6HZ4o",
@@ -2314,7 +2370,11 @@
       "indirect_hard_gaps_with_all_proposals": [],
       "direct_hard_gaps_if_only_zero_direct_added": [],
       "paths_to_first_missing_prerequisites": [],
-      "prerequisite_chain_status": "complete_prerequisite_chain"
+      "prerequisite_chain_status": "complete_prerequisite_chain",
+      "evidence_review": {
+        "decision": "Inspect first",
+        "probe": "Identify the destination from a different starting sign. Separate following a direction from describing a position."
+      }
     },
     {
       "topic_id": "mt_qgb76wHN2X",
@@ -2408,7 +2468,11 @@
       "paths_to_first_missing_prerequisites": [
         "Comparing Lengths & Heights <- Measurable Attributes of Objects"
       ],
-      "prerequisite_chain_status": "missing_immediate_prerequisites"
+      "prerequisite_chain_status": "missing_immediate_prerequisites",
+      "evidence_review": {
+        "decision": "Narrow",
+        "probe": "Compare a fitting plank with one that overhangs. Both cross. Ask the player to show which extends farther."
+      }
     },
     {
       "topic_id": "mt_yqAL6O5i_v",
@@ -2469,7 +2533,11 @@
         "Counting objects to 20 <- How Many in Total?",
         "Counting objects to 20 <- One-to-one counting"
       ],
-      "prerequisite_chain_status": "missing_immediate_prerequisites"
+      "prerequisite_chain_status": "missing_immediate_prerequisites",
+      "evidence_review": {
+        "decision": "Narrow",
+        "probe": "Build an ingredient set by type. Check whether counts still make sense after one item is removed."
+      }
     }
   ],
   "candidate_topics_supplement": [
@@ -2700,5 +2768,37 @@
         "Fair testing <- Simple tests and experiments <- Observing with simple equipment"
       ]
     }
-  ]
+  ],
+  "evidence_review": {
+    "checked_against_main": "e7fa3c53e0ade617e84b64b30d22db219abe6aa3",
+    "scope": "No registration. Four first inspections, eight narrower checks, two worked examples and three held claims. Proposed kinds are hypotheses. Use the per-topic evidence review before considering registration. The graph models all 17 original proposals, including holds.",
+    "browser_scope": "Listed journeys are pointers. This review ran the atlas and 27 world source suites only."
+  },
+  "practice_scenario": {
+    "scope": "Only the four first inspections and eight narrower checks, if all qualify. Excludes both example-only and held claims. No registry change.",
+    "candidate_topic_ids": [
+      "mt_19j_5AuuQI",
+      "mt_6J1wmCWf41",
+      "mt_9REmUc8r4D",
+      "mt_B3W5EfimJw",
+      "mt_BFJ-ch_8QU",
+      "mt_Cqm8iy48UI",
+      "mt_KaF0SQvaiu",
+      "mt_WXW0hjNhph",
+      "mt_h0gJcSuwdL",
+      "mt_qeZYF6HZ4o",
+      "mt_uhuxX8sg9f",
+      "mt_yqAL6O5i_v"
+    ],
+    "conditional_total": 121,
+    "chains_represented": 4,
+    "earlier_gap": 4,
+    "immediate_gap": 4,
+    "existing_topics_gaining_direct_reference": [
+      "mt_-p_xp4hMvh",
+      "mt_6oxQPNLHNv",
+      "mt_DOe893F6gN",
+      "mt_cqSf213hSa"
+    ]
+  }
 }
