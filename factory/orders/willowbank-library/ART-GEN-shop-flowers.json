@@ -1,0 +1,45 @@
+{
+  "id": "ART-GEN-shop-flowers",
+  "type": "ART-GEN",
+  "tier": "M",
+  "batch": "willowbank-library",
+  "inputs": {
+    "pins": {
+      "main": "dc9263845b0f49aa1079e257c85ea53ef8f2ee20"
+    },
+    "files": [
+      "content/world/art-manifest.json",
+      "docs/world-art-pass.md",
+      "docs/world-art-prompts.md",
+      "dist/world/art/willowbank.json",
+      "dist/world/art/willowbank.png"
+    ],
+    "seat": "Gemini · Nano Banana 3",
+    "assets": [
+      "shop-flowers"
+    ],
+    "references": [
+      "Willowbank-style-key.png",
+      "shop.png",
+      "flowers.png"
+    ],
+    "prompt": "Match the attached Willowbank style key. Warm upper-left light, clean warm brown ink, rounded storybook forms and two or three soft tones. Make the silhouette legible at map size. One isolated building, seen from a little above, front facing the viewer, bottom edge centred. Landscape 4:3. A florist with a leaf-green awning, low buckets of flowers, overflowing window boxes and tulip sign. Match the attached picture sign. Use the reference shop for footprint, door position and view. Leave only the paintable walls plain neutral white. Keep every other detail distinctly coloured, including trim, highlights and glass, so a local mask can isolate the walls. Flat solid #FF00FF behind the whole silhouette and in every open gap. Leave a clear margin all round. No magenta on the subject, ground, scenery, cast shadow, labels, lettering, border, stray marks or additional versions.",
+    "requires": [
+      "Hold until the owner chooses bespoke façades over the current shared shop with changing signs."
+    ]
+  },
+  "output": "Dropbox learning-garden-media/world-art/originals/shop-flowers-1.<original-extension>",
+  "checks": [
+    "Inspect all edges and magenta gaps before cutting.",
+    "Recognisable by silhouette and sign alone. Fit either four by three tile plot.",
+    "After selection, cut to 384 px wide. Check base anchor, edges and silhouette at 192 px.",
+    "Preview the local paint mask in two colours. Only the walls should change."
+  ],
+  "accept": "Codex compares the take at map size. The owner selects the artwork.",
+  "forbid": [
+    "Personal references or save data",
+    "New spending or model substitution",
+    "Batch generation or overwrites",
+    "Keying, repository edits and deployment by the media seat"
+  ]
+}

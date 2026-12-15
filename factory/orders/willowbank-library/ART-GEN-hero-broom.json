@@ -1,0 +1,45 @@
+{
+  "id": "ART-GEN-hero-broom",
+  "type": "ART-GEN",
+  "tier": "M",
+  "batch": "willowbank-library",
+  "inputs": {
+    "pins": {
+      "main": "dc9263845b0f49aa1079e257c85ea53ef8f2ee20"
+    },
+    "files": [
+      "content/world/art-manifest.json",
+      "docs/world-art-pass.md",
+      "docs/world-art-prompts.md",
+      "dist/world/art/willowbank.json",
+      "dist/world/art/willowbank.png",
+      "docs/specs/668-the-coven-tower.md"
+    ],
+    "seat": "Gemini · Nano Banana 3",
+    "assets": [
+      "hero-broom"
+    ],
+    "references": [
+      "Willowbank-style-key.png",
+      "hero.png",
+      "ribbon.png"
+    ],
+    "prompt": "Match the attached Willowbank style key. Warm upper-left light, clean warm brown ink, rounded storybook forms and two or three soft tones. Make the silhouette legible at map size. One full figure in side view. Landscape 4:3. The traveller from the reference sits side-saddle on a flying broom facing right. Keep the floppy gold hat, green sprig, blue coat and brown satchel. Bristles tied with a faded ribbon behind her. Both boots visible on the near side. Natural grip on the shaft. Flat solid #FF00FF behind the whole silhouette and in every open gap. Leave a clear margin all round. No magenta on the subject, ground, scenery, cast shadow, labels, lettering, border, stray marks or additional versions.",
+    "requires": [
+      "Use the currently drawn flight pose until the restored broom design for spec 668 is settled. Attach the approved broom before generation."
+    ]
+  },
+  "output": "Dropbox learning-garden-media/world-art/originals/hero-broom-1.<original-extension>",
+  "checks": [
+    "Inspect all edges and magenta gaps before cutting.",
+    "The seat stays on the shaft, handle points right and feet hang free. No wind marks.",
+    "Check seat and centre alignment. Match the on-foot head size within the 136 px height limit."
+  ],
+  "accept": "Codex compares the take at map size. The owner selects the artwork.",
+  "forbid": [
+    "Personal references or save data",
+    "New spending or model substitution",
+    "Batch generation or overwrites",
+    "Keying, repository edits and deployment by the media seat"
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "id": "INVESTIGATE-D5-routes",
+  "type": "INVESTIGATE",
+  "tier": "A-deep",
+  "batch": "willowbank-depth",
+  "inputs": {
+    "pins": {
+      "main": "dc9263845b0f49aa1079e257c85ea53ef8f2ee20",
+      "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+    },
+    "seat": "Gemini Neon High, independent design author",
+    "files": [
+      "factory/lesson-brief.md",
+      "docs/specs/667-task-factory.md",
+      "docs/specs/666-learning-in-the-world.md",
+      "docs/specs/49-six-act-curriculum.md",
+      "docs/specs/120-keeper-of-the-ways.md",
+      "docs/specs/620-world-core-split.md",
+      "factory/out/investigate/I1-five-strands-synthesis.md",
+      "factory/out/investigate/I2-kinds-of-play.md",
+      "factory/out/investigate/I4-recurring-carriers-synthesis.md",
+      "dist/world/content/valley.json",
+      "dist/world/valley.mjs",
+      "docs/six-act-strands.md",
+      "curriculum/six-act-topic-plan.csv",
+      "curriculum/marble/topics.json",
+      "curriculum/marble/dependencies.json",
+      "docs/specs/626-leons-bell-boat.md",
+      "docs/specs/668-the-coven-tower.md",
+      "dist/world/quay-core.mjs",
+      "dist/world/content/bell-boat.json",
+      "dist/world/quay.mjs",
+      "dist/map-reading-core.mjs",
+      "dist/map-sheet-core.mjs"
+    ],
+    "brief": "Léon’s two charts · III · saules → ferry\n\nTranslate between relative directions and a stable address.\n\nOne design pass. Compare two competing ways to play the same scene, select one and explain the loss. Begin with a real dilemma in the ordinary visit. Make the whole range of challenge available immediately through what the player changes in the world. Give independent control over supports and ways to express an answer. No prescribed order, mandatory warm-up, levels or inferred placement. A separate quiz, bigger numbers alone and longer instructions do not count as depth.\n\nOrdinary visit. Deliver a parcel from two starts without changing its destination. Challenge a second person’s directions.\n\nLéon is drafting a harbour chart. Lay a transparent first-quadrant grid over a simplified practice drawing of the six windows. Put loaf, flower and moon at x = 1, 2 and 3 from left to right, lower and upper windows at y = 1 and 2. From the moon sign, one window left on the lower row is the flower at (2,1). Now start at the loaf. Keep the landing fixed by changing the directions. Let a swapped pair send a parcel to a different real window.\n\nChoices to mix freely, in any order. These are design probes. Find a way to vary the dilemma in play without rebuilding the scene.\n\n• Build the same destination from two different starting signs and test an instruction by moving the parcel.\n\n• Draw a practice route at one square to ten paces, compare detours and explain why equal endpoint does not imply equal distance.\n\n• Switch charts and scale. Encode the same route in ordered pairs, prove a shortest legal route around the blocked edge and defend an equally short alternative or show why none exists.\n\nChanged use. Return at the ferry to direct a rescue of a loose pennant on an invented grid. A rope blocks one edge. Show two routes to the same endpoint, decide which is shorter, then switch the start. Test an author’s route with a second traveller who follows the instructions literally. Offer a way to reject an ambiguous message before attempting the trip.\n\nCandidate topics to test against the pin. mt_jBQS-CicNn, mt_Y9XKzLrUAZ. Reject poor fits explicitly.\n\nVariation check. Walk the same opening twice. One player needs a demonstration and little reading but wants a difficult decision. Another can explain fluently and wants to challenge the obvious answer. Show the first meaningful choice each gets, what changes immediately, and how either can simplify or complicate an unfinished plan without losing it. Identify one interaction that currently gives the answer away. Replace it with a consequence the player can interpret. Show what remains interesting after the first solution."
+  },
+  "output": "factory/out/investigate/D5-routes-neon.md",
+  "checks": [
+    "Provide a labelled diagram, exact moves and an independently checkable shortest route, with any ties allowed. Distinguish absolute coordinates from turns and from a compass bearing. Never present a practice diagram as real geography or a new navigable stop. Keep the existing relative-address rule intact, and identify the smallest step beyond its one-window limit.",
+    "Return a design memo of about 1,200–1,800 words with the input revisions, options, recommendation and one or two small candidate slices. Cite exact file paths and functions or lines. Separate playable behaviour today from proposed changes. State one way this improves on the closest existing experiment.",
+    "Give each slice the five tests from spec 666 §2. Name the need, something to handle, a worked demonstration on separate material, an independent different use, and a later visible consequence. Show what the player does, what the character does in response and why someone would try a different approach. Include an entry that works after skipping the earlier story.",
+    "Design a strong default dilemma, an immediate hands-on entry and a demanding ceiling in the same scene. These describe the design range, never levels. Give at least two independent, reversible choices of constraint, uncertainty, representation or strategy. Show how a player starts with the toughest question and all supports, and how another explores a concrete case unaided. Include a mixed-strength route that changes one choice mid-attempt and preserves work. Describe starting state, moves, competing explanations, plausible misconception and checkable outcome. Accept distinct valid solutions.",
+    "Give a hands-on entry, a visual or spoken scaffold and a worked example that leaves the attempt untouched. Let players dismiss help, undo and exit. Give a fresh problem in a different context on a return, without a prefilled answer. Explain the independent reasoning an observer might see, what a lucky result could conceal and what would disprove transfer. Separate supported performance from independent evidence. No mastery claim.",
+    "Read each candidate’s description at the pin and justify, narrow or reject the fit. Check every direct hard edge from topicId to prerequisiteId against the stated inputs. For each provide prior evidence, an actionable in-scene bridge or a deferral. Mark unresolved deeper dependencies and unclaimed scope. Map strand and act against spec 49 §8. Cite IDs and paraphrase in original words.",
+    "Identify the existing action and host, lesson material a writer could swap, one second example, smallest new behaviour and its independently checkable rule. Cover touch, keyboard, still, silent and offline play. Preserve the original route and save. Use an existing farm fact only where honest. Otherwise label the lasting consequence as proposed or missing and describe the smallest decision owed. Include older, temporary and second-farm outcomes.",
+    "Stop after one memo. Flag missing inputs or unresolved choices to Codex. No implementation, PR, deployment or approval is implied."
+  ],
+  "accept": "Separate Opus critique. Codex checks the mechanics, facts, direct hard edges and transfer evidence. The owner selects any follow-up.",
+  "forbid": [
+    "Writing outside the assigned memo, repository changes without separate custody, implementation, commits, external services, publication or spending",
+    "Private data, child profiles, copied research text, prior conversations, model transcripts or learner work",
+    "New locks, ability or demographic labels, learner profiles, saved assessment, timers, rewards or inferred completion",
+    "Invented topics, evidence or source quotations, new rooms, mandatory prerequisites or save migrations"
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "id": "INVESTIGATE-D2-mill",
+  "type": "INVESTIGATE",
+  "tier": "A-deep",
+  "batch": "willowbank-depth",
+  "inputs": {
+    "pins": {
+      "main": "dc9263845b0f49aa1079e257c85ea53ef8f2ee20",
+      "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+    },
+    "seat": "Gemini Neon High, independent design author",
+    "files": [
+      "factory/lesson-brief.md",
+      "docs/specs/667-task-factory.md",
+      "docs/specs/666-learning-in-the-world.md",
+      "docs/specs/49-six-act-curriculum.md",
+      "docs/specs/120-keeper-of-the-ways.md",
+      "docs/specs/620-world-core-split.md",
+      "factory/out/investigate/I1-five-strands-synthesis.md",
+      "factory/out/investigate/I2-kinds-of-play.md",
+      "factory/out/investigate/I4-recurring-carriers-synthesis.md",
+      "dist/world/content/valley.json",
+      "dist/world/valley.mjs",
+      "docs/six-act-strands.md",
+      "curriculum/six-act-topic-plan.csv",
+      "curriculum/marble/topics.json",
+      "curriculum/marble/dependencies.json",
+      "docs/specs/623-millers-cart.md",
+      "dist/world/mill-core.mjs",
+      "dist/world/content/mill.json",
+      "dist/world/mill.mjs",
+      "dist/world/garden-book.mjs",
+      "dist/equal-groups-core.mjs"
+    ],
+    "brief": "The miller’s moving fence · II · mill → farm\n\nSeparate length around the edge from the number of places inside.\n\nOne design pass. Compare two competing ways to play the same scene, select one and explain the loss. Begin with a real dilemma in the ordinary visit. Make the whole range of challenge available immediately through what the player changes in the world. Give independent control over supports and ways to express an answer. No prescribed order, mandatory warm-up, levels or inferred placement. A separate quiz, bigger numbers alone and longer instructions do not count as depth.\n\nOrdinary visit. Spend the same rails two ways. Which pen will hold tomorrow’s order of eleven crates?\n\nThe miller has fourteen equal rails for a rectangular loading pen. Place corner pegs, stretch each side and pack one crate per square. Does spending all fourteen rails settle how many crates fit? Let the cart test the arrangement. Model a harmless overflow that the player can reverse.\n\nChoices to mix freely, in any order. These are design probes. Find a way to vary the dilemma in play without rebuilding the scene.\n\n• Build a 2 by 5 and a 3 by 4 rectangle with the same 14 rails. Cover each with unit squares and explain why the loads differ.\n\n• Find every allowable rectangle with fourteen rails, justify completeness and distinguish a turned drawing from a new answer.\n\n• Rebuild twelve plots on the larger garden grid. Find and justify a least-border arrangement, then price both a rectangular and a notched layout after matching two exposed sides against an existing corner wall. Model which edges still need fencing.\n\nChanged use. Compare 2 by 5 with 3 by 4. With dimensions limited to one through five grid spaces, can another rectangle with the same boundary fit more? On a later visit Dot needs twelve garden plots but wants the shortest border. Compare 2 by 6 with 3 by 4 on a larger page. Do not silently stretch the mill’s five-space ruler.\n\nCandidate topics to test against the pin. mt_wE7-Gs9ENL, mt_Jvvh5P06NV. Reject poor fits explicitly.\n\nVariation check. Walk the same opening twice. One player needs a demonstration and little reading but wants a difficult decision. Another can explain fluently and wants to challenge the obvious answer. Show the first meaningful choice each gets, what changes immediately, and how either can simplify or complicate an unfinished plan without losing it. Identify one interaction that currently gives the answer away. Replace it with a consequence the player can interpret. Show what remains interesting after the first solution."
+  },
+  "output": "factory/out/investigate/D2-mill-neon.md",
+  "checks": [
+    "Explain the difference between counting posts, gaps and squares. Exhibit a counterexample and a proof using a finite table with rotations addressed. Keep an overlong board usable for crossing. Contrast reusing the ruler with the new rectangle and tiling rules. Identify where an independent drawing conveys more than a number.",
+    "Return a design memo of about 1,200–1,800 words with the input revisions, options, recommendation and one or two small candidate slices. Cite exact file paths and functions or lines. Separate playable behaviour today from proposed changes. State one way this improves on the closest existing experiment.",
+    "Give each slice the five tests from spec 666 §2. Name the need, something to handle, a worked demonstration on separate material, an independent different use, and a later visible consequence. Show what the player does, what the character does in response and why someone would try a different approach. Include an entry that works after skipping the earlier story.",
+    "Design a strong default dilemma, an immediate hands-on entry and a demanding ceiling in the same scene. These describe the design range, never levels. Give at least two independent, reversible choices of constraint, uncertainty, representation or strategy. Show how a player starts with the toughest question and all supports, and how another explores a concrete case unaided. Include a mixed-strength route that changes one choice mid-attempt and preserves work. Describe starting state, moves, competing explanations, plausible misconception and checkable outcome. Accept distinct valid solutions.",
+    "Give a hands-on entry, a visual or spoken scaffold and a worked example that leaves the attempt untouched. Let players dismiss help, undo and exit. Give a fresh problem in a different context on a return, without a prefilled answer. Explain the independent reasoning an observer might see, what a lucky result could conceal and what would disprove transfer. Separate supported performance from independent evidence. No mastery claim.",
+    "Read each candidate’s description at the pin and justify, narrow or reject the fit. Check every direct hard edge from topicId to prerequisiteId against the stated inputs. For each provide prior evidence, an actionable in-scene bridge or a deferral. Mark unresolved deeper dependencies and unclaimed scope. Map strand and act against spec 49 §8. Cite IDs and paraphrase in original words.",
+    "Identify the existing action and host, lesson material a writer could swap, one second example, smallest new behaviour and its independently checkable rule. Cover touch, keyboard, still, silent and offline play. Preserve the original route and save. Use an existing farm fact only where honest. Otherwise label the lasting consequence as proposed or missing and describe the smallest decision owed. Include older, temporary and second-farm outcomes.",
+    "Stop after one memo. Flag missing inputs or unresolved choices to Codex. No implementation, PR, deployment or approval is implied."
+  ],
+  "accept": "Separate Opus critique. Codex checks the mechanics, facts, direct hard edges and transfer evidence. The owner selects any follow-up.",
+  "forbid": [
+    "Writing outside the assigned memo, repository changes without separate custody, implementation, commits, external services, publication or spending",
+    "Private data, child profiles, copied research text, prior conversations, model transcripts or learner work",
+    "New locks, ability or demographic labels, learner profiles, saved assessment, timers, rewards or inferred completion",
+    "Invented topics, evidence or source quotations, new rooms, mandatory prerequisites or save migrations"
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "id": "ART-GEN-flowers-yellow",
+  "type": "ART-GEN",
+  "tier": "M",
+  "batch": "willowbank-library",
+  "inputs": {
+    "pins": {
+      "main": "dc9263845b0f49aa1079e257c85ea53ef8f2ee20"
+    },
+    "files": [
+      "content/world/art-manifest.json",
+      "docs/world-art-pass.md",
+      "docs/world-art-prompts.md",
+      "dist/world/art/willowbank.json",
+      "dist/world/art/willowbank.png"
+    ],
+    "seat": "Gemini · Nano Banana 3",
+    "assets": [
+      "flowers-yellow"
+    ],
+    "references": [
+      "Willowbank-style-key.png"
+    ],
+    "prompt": "Match the style of the attached image exactly. Use the Willowbank style key for light, palette and brushwork. Paint one isolated storybook game object. Look down at about 45 degrees from the south, with warm light from the upper left. Use rounded shapes, fine warm-brown ink (#5a3d2b) and gentle shading in two or three tones. Keep a clear silhouette at 48 pixels. No texture noise, pixel art or photorealism.\n\nFollow the selected pink clump for size, leaf shape and line weight. Draw a single low clump of four small butter-yellow daisies with warm orange centres above one fan of broad green leaves. Let the tallest flower lean right. No pink petals, loose leaves or sparkles.\n\nOne square image. Centre the entire object on solid flat #FF00FF magenta from edge to edge with a clear margin of about a tenth of the canvas all around. Keep the bottom contact centred. Show the same magenta in every open gap. No magenta inside the painted object. No ground patch, cast shadow, scene, characters, labels, border, grid, additional versions or stray marks.",
+    "requires": [
+      "Hold until the owner selects flowers-pink and Codex supplies that original as an additional reference."
+    ]
+  },
+  "output": "Dropbox learning-garden-media/world-art/originals/flowers-yellow-1.<original-extension>",
+  "checks": [
+    "One square image on flat magenta. Keep every part of the silhouette clear of every edge.",
+    "Check at 48 px on a phone. Four golden flower heads and the lean to the right distinguish this clump from the pink one even without colour.",
+    "After selection, Codex checks flowers-yellow.png as one 96 × 96 transparent tile, bottom centre anchored, with no fringe."
+  ],
+  "accept": "Codex compares the take at map size. The owner selects the artwork.",
+  "forbid": [
+    "Personal references or save data",
+    "New spending or model substitution",
+    "Batch generation or overwrites",
+    "Keying, repository edits and deployment by the media seat"
+  ]
+}

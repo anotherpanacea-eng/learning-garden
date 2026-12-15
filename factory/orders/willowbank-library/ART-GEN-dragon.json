@@ -1,0 +1,42 @@
+{
+  "id": "ART-GEN-dragon",
+  "type": "ART-GEN",
+  "tier": "M",
+  "batch": "willowbank-library",
+  "inputs": {
+    "pins": {
+      "main": "dc9263845b0f49aa1079e257c85ea53ef8f2ee20"
+    },
+    "files": [
+      "content/world/art-manifest.json",
+      "docs/world-art-pass.md",
+      "docs/world-art-prompts.md",
+      "dist/world/art/willowbank.json",
+      "dist/world/art/willowbank.png"
+    ],
+    "seat": "Gemini · Nano Banana 3",
+    "assets": [
+      "dragon"
+    ],
+    "references": [
+      "Willowbank-style-key.png"
+    ],
+    "prompt": "Match the attached Willowbank style key. Warm upper-left light, clean warm brown ink, rounded storybook forms and two or three soft tones. Make the silhouette legible at map size. One isolated creature viewed from slightly above and to the side. Landscape 4:3. A small orange-red dragon in a gentle bank, looking back with a cheeky smile. Rounded wide wings and a curved tail, no fire. Flat solid #FF00FF behind the whole silhouette and in every open gap. Leave a clear margin all round. No magenta on the subject, ground, scenery, cast shadow, labels, lettering, border, stray marks or additional versions.",
+    "requires": [
+      "Confirm the role and approved dragon design first. Do not substitute for the hatchling or the four rain dragons."
+    ]
+  },
+  "output": "Dropbox learning-garden-media/world-art/originals/dragon-1.<original-extension>",
+  "checks": [
+    "Inspect all edges and magenta gaps before cutting.",
+    "Both wings and tail read separately at 110 px.",
+    "After selection, cut to 220 px wide. Check center anchor, edges and silhouette at 110 px."
+  ],
+  "accept": "Codex compares the take at map size. The owner selects the artwork.",
+  "forbid": [
+    "Personal references or save data",
+    "New spending or model substitution",
+    "Batch generation or overwrites",
+    "Keying, repository edits and deployment by the media seat"
+  ]
+}

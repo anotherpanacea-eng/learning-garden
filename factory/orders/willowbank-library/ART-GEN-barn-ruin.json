@@ -1,0 +1,43 @@
+{
+  "id": "ART-GEN-barn-ruin",
+  "type": "ART-GEN",
+  "tier": "M",
+  "batch": "willowbank-library",
+  "inputs": {
+    "pins": {
+      "main": "dc9263845b0f49aa1079e257c85ea53ef8f2ee20"
+    },
+    "files": [
+      "content/world/art-manifest.json",
+      "docs/world-art-pass.md",
+      "docs/world-art-prompts.md",
+      "dist/world/art/willowbank.json",
+      "dist/world/art/willowbank.png"
+    ],
+    "seat": "Gemini · Nano Banana 3",
+    "assets": [
+      "barn-ruin"
+    ],
+    "references": [
+      "Willowbank-style-key.png",
+      "barn.png"
+    ],
+    "prompt": "Match the attached Willowbank style key. Warm upper-left light, clean warm brown ink, rounded storybook forms and two or three soft tones. Make the silhouette legible at map size. One isolated building, seen from a little above, front facing the viewer, bottom edge centred. Landscape 4:3. The damaged red barn in the reference. Match the collapsed roof, round loft window, leaning dark double doors, exposed rafters and spilled hay. No flames. Flat solid #FF00FF behind the whole silhouette and in every open gap. Leave a clear margin all round. No magenta on the subject, ground, scenery, cast shadow, labels, lettering, border, stray marks or additional versions.",
+    "requires": [
+      "Use the original damaged barn if suitable. The existing barn.png is damaged. Hold unless a new full-size source is needed."
+    ]
+  },
+  "output": "Dropbox learning-garden-media/world-art/originals/barn-ruin-1.<original-extension>",
+  "checks": [
+    "Inspect all edges and magenta gaps before cutting.",
+    "Compare the roof break and doorway on a three by three footprint.",
+    "After selection, cut to 288 px wide. Check base anchor, edges and silhouette at 144 px."
+  ],
+  "accept": "Codex compares the take at map size. The owner selects the artwork.",
+  "forbid": [
+    "Personal references or save data",
+    "New spending or model substitution",
+    "Batch generation or overwrites",
+    "Keying, repository edits and deployment by the media seat"
+  ]
+}

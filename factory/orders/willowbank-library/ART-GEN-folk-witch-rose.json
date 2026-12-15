@@ -1,0 +1,44 @@
+{
+  "id": "ART-GEN-folk-witch-rose",
+  "type": "ART-GEN",
+  "tier": "M",
+  "batch": "willowbank-library",
+  "inputs": {
+    "pins": {
+      "main": "dc9263845b0f49aa1079e257c85ea53ef8f2ee20"
+    },
+    "files": [
+      "content/world/art-manifest.json",
+      "docs/world-art-pass.md",
+      "docs/world-art-prompts.md",
+      "dist/world/art/willowbank.json",
+      "dist/world/art/willowbank.png"
+    ],
+    "seat": "Gemini · Nano Banana 3",
+    "assets": [
+      "folk-witch-rose-ask",
+      "folk-witch-rose-cheer"
+    ],
+    "references": [
+      "Willowbank-style-key.png",
+      "coven.png"
+    ],
+    "prompt": "Match the attached Willowbank style key. Warm upper-left light, clean warm brown ink, rounded storybook forms and two or three soft tones. Make the silhouette legible at map size. One landscape 4:3 strip of two full-body poses of the same witch. Equal scale, one pose per half, clean vertical gap. Use only the approved rose witch character sheet for identity, costume and props. Match the coven reference only for scale. Left, a hopeful tilt toward the player with one hand open. Right, a delighted wave with a broad smile. Keep the broom planted in the other hand at both poses. Flat solid #FF00FF behind the whole silhouette and in every open gap. Leave a clear margin all round. No magenta on the subject, ground, scenery, cast shadow, labels, lettering, border, stray marks or additional versions.",
+    "requires": [
+      "No approved identity yet. Hold until the owner chooses this cast member and supplies a matching design."
+    ]
+  },
+  "output": "Dropbox learning-garden-media/world-art/originals/folk-witch-rose-pair-1.<original-extension>",
+  "checks": [
+    "Inspect all edges and magenta gaps before cutting.",
+    "Distinct gestures and matching costume, feet and broom on one baseline.",
+    "Both poses must fit 96 × 144 cells at a shared scale, feet at (48, 140). Review at 54 px high."
+  ],
+  "accept": "Codex compares the take at map size. The owner selects the artwork.",
+  "forbid": [
+    "Personal references or save data",
+    "New spending or model substitution",
+    "Batch generation or overwrites",
+    "Keying, repository edits and deployment by the media seat"
+  ]
+}
