@@ -5,10 +5,10 @@
   "main": "e369ed7765f78856ec2e188baf0de0795df2e47e",
   "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
  },
- "review": "Claude Opus pass for independent Codex review. Candidate homes only. Hard edges need support before a coverage claim. Soft edges are suggestions. Neither restricts access. Strictly fictional and unscored: every action is about an invented neighbour; no prompt asks the player how they feel or felt; no row infers empathy, kindness or any trait from a choice; no household or family data. Topics about the player's own feelings, habits or identity stay off screen as an optional talk with a grown-up, never recorded. map repeats the merged L1-L3 story weave's proposed act and beat for comparison; it is not a placement decision.",
- "fit": "1 close reuse, 7 partial fit, 16 no suitable action identified. Family is an authoring suggestion.",
+ "review": "Claude Opus pass for independent Codex review. Candidate homes only. Hard edges need support before a coverage claim. Soft edges are suggestions. Neither restricts access. Strictly fictional and unscored. The owner has ruled that feelings topics may appear on screen if handled gently, so this revision brings the weave's in-world topics on screen. Gently means: a feelings moment belongs to an invented neighbour first, usually Pip; the player may join in (breathe along, offer a word for Pip, look back through the storybook) or skip; nothing asks the player to say, pick or type how they feel; nothing is recorded, checked or used to infer empathy, kindness or any trait; no household or family data. The weave's family-companion topics stay off screen, as the weave proposes, and topics that would need real groups or lives stay under I3. map repeats the merged L1-L3 story weave's proposed act and beat for comparison; it is not a placement decision.",
+ "fit": "1 close reuse, 16 partial fit, 7 no suitable action identified. Family is an authoring suggestion.",
  "open_questions": [
-  "The story weave puts calming strategies, coping and goal-setting into on-screen beats. This pass keeps every topic about the player's own feelings, habits or goals off screen. Which reading should the owner ratify?",
+  "The owner has ruled that feelings topics may appear on screen if handled gently. Is the gentle rule in review (Pip first, join or skip, nothing said, picked, typed or kept) the right reading for the calming pause and the coping rows?",
   "Habits and Motivation hard-depends on Good Stress and Bad Stress, which both this pass and the weave keep off screen. Should Dot's garden schedule stay a fictional habit with no teaching claim, as the weave's boundary note suggests?"
  ],
  "remaining": "L3 batch 3 of 3: the 7 Self-Awareness and 17 Self-Regulation & Resilience IDs, grouped by Marble domain, from the 88 L3 IDs in the I4 remainder at the main pin. No L3 prerequisite has support. Partition check across the six Wave 2 files (life-skills 26, science 46, math-english 47, l3-batch-1 30, l3-batch-2 34, l3-batch-3 24): 207 rows, 207 distinct IDs, 0 duplicates, 0 IDs missing from Marble, 0 missing from and 0 extra to the I4 remainder recomputed at the main pin, which matches 622779c0.",
@@ -54,10 +54,10 @@
   {
    "topic_id": "mt_35-DhMh_Yr",
    "name": "Positive Self-Talk",
-   "place": null,
-   "character": null,
+   "place": "mill",
+   "character": "Pip",
    "family": "L3-II",
-   "fit": 0,
+   "fit": 1,
    "hard": [
     "mt_i1kk9HDctI",
     "mt_Iwg2diBSyW"
@@ -68,18 +68,18 @@
    ],
    "chain": "missing immediate prerequisite",
    "map": "Act II · L3_story",
-   "action": "The topic asks the player to change their own inner talk.",
-   "reuse": "Unsuitable on screen. Keep it for an optional talk with a grown-up, never recorded.",
-   "source": "factory/out/investigate/L1-L3-story-weave.md",
+   "action": "After “Too short! The wheel got a bath.”, Pip could mutter “One more space. I can count it.” before the next try.",
+   "reuse": "Partial. A self-talk line for Pip on the existing retry. The player is not told what to think.",
+   "source": "dist/world/content/mill.json, dist/world/mill-core.mjs",
    "question": null
   },
   {
    "topic_id": "mt_69hFD2NgGe",
    "name": "Naming Your Feelings",
-   "place": null,
-   "character": null,
+   "place": "farm",
+   "character": "Pip",
    "family": "L3-I",
-   "fit": 0,
+   "fit": 1,
    "hard": [
     "mt_H4YZ1rSKP3"
    ],
@@ -88,18 +88,18 @@
    ],
    "chain": "missing immediate prerequisite",
    "map": "Act I · L3_story",
-   "action": "The topic asks the player to name their own feelings.",
-   "reuse": "Unsuitable on screen. Keep it for an optional talk with a grown-up, never recorded.",
-   "source": "factory/out/investigate/L1-L3-story-weave.md",
+   "action": "On the storm morning Pip could look at the knocked-down barn and say “I feel wobbly.” Dot could answer that wobbly is a good word for it.",
+   "reuse": "Partial. Pip names his own feeling as a model. Nothing asks the player to name, pick or type theirs.",
+   "source": "dist/world/content/valley.json (barn), dist/world/first-page.mjs",
    "question": null
   },
   {
    "topic_id": "mt_Amw5ikSSQI",
    "name": "Resilience and Bouncing Back",
-   "place": null,
+   "place": "farm",
    "character": null,
    "family": "L3-V",
-   "fit": 0,
+   "fit": 1,
    "hard": [
     "mt_aS-Gdh-MHx",
     "mt_i1kk9HDctI",
@@ -110,9 +110,9 @@
    ],
    "chain": "missing immediate prerequisite",
    "map": "Act V · L3_story",
-   "action": "Spec 120 has Willowbank recover from the storm across Act I, but no scene shows a neighbour adapting after a setback.",
-   "reuse": "Unsuitable today. The player's own setbacks stay off screen.",
-   "source": "docs/specs/120-keeper-of-the-ways.md",
+   "action": "The dragons knocked the barn down, and the town mends it from what the valley offers. The barn's owner could say they will build it back a little differently.",
+   "reuse": "Partial. A neighbour's line after the existing repair. The player's own setbacks are never asked about.",
+   "source": "dist/world/content/valley.json (barn), dist/world/cauldron-core.mjs, docs/specs/120-keeper-of-the-ways.md",
    "question": null
   },
   {
@@ -134,10 +134,10 @@
   {
    "topic_id": "mt_H8dEMH_wik",
    "name": "Patterns in Your Own Reactions",
-   "place": null,
-   "character": null,
+   "place": "cafe",
+   "character": "Pip",
    "family": "L3-III",
-   "fit": 0,
+   "fit": 1,
    "hard": [
     "mt_H4YZ1rSKP3",
     "mt_TU3BcLOgiV"
@@ -147,9 +147,9 @@
    ],
    "chain": "missing immediate prerequisite",
    "map": "Act III · L3_story",
-   "action": "The topic asks about the player's own reactions.",
-   "reuse": "Unsuitable on screen. Keep it for an optional talk with a grown-up, never recorded.",
-   "source": "factory/out/investigate/L1-L3-story-weave.md",
+   "action": "Pip calls “Too soon!” at Mira's rehearsal. On a later visit he could catch himself: “I always say that when I'm excited.”",
+   "reuse": "Partial. Pip notices his own pattern, gently and with a laugh. The player's reactions are never asked about.",
+   "source": "dist/world/loft.mjs",
    "question": null
   },
   {
@@ -173,10 +173,10 @@
   {
    "topic_id": "mt_Iwg2diBSyW",
    "name": "Simple Calming Strategies",
-   "place": null,
-   "character": null,
+   "place": "farm",
+   "character": "Pip",
    "family": "L3-I",
-   "fit": 0,
+   "fit": 1,
    "hard": [
     "mt_SeNxOZTHCN"
    ],
@@ -185,16 +185,16 @@
    ],
    "chain": "missing immediate prerequisite",
    "map": "Act I · L3_story",
-   "action": "The weave proposes a calming pause in Act I. Prompting the player to calm down would be a personal-feelings prompt.",
-   "reuse": "Unsuitable on screen. Keep it for an optional talk with a grown-up, never recorded.",
-   "source": "factory/out/investigate/L1-L3-story-weave.md",
+   "action": "Before mending the barn, Pip could take three slow breaths while his paper lantern rises and falls. The player can breathe along or tap on.",
+   "reuse": "Partial, as the weave proposes. Optional and skippable, with no timer, no check and nothing recorded. Never told to calm down.",
+   "source": "dist/world/cauldron-core.mjs, dist/world/content/valley.json (farm), factory/out/investigate/L1-L3-story-weave.md",
    "question": null
   },
   {
    "topic_id": "mt_Jd2aWEUJ9G",
    "name": "Personal Coping Toolkit",
    "place": null,
-   "character": null,
+   "character": "Pip",
    "family": "L3-V",
    "fit": 0,
    "hard": [
@@ -207,10 +207,10 @@
    ],
    "chain": "missing immediate prerequisite",
    "map": "Act V · L3_story",
-   "action": "The topic asks what works for the player personally.",
-   "reuse": "Unsuitable on screen. Keep it for an optional talk with a grown-up, never recorded.",
+   "action": "No scene collects what helps a neighbour. In the weave's Act V beat, Pip could keep a small pocket list: three breaths, a walk to the ferry, asking Dot.",
+   "reuse": "Proposed, gently. Pip's list is his own and the player can read it. The player is never asked for theirs.",
    "source": "factory/out/investigate/L1-L3-story-weave.md",
-   "question": null
+   "question": "Should Pip's pocket list live in the Act V sketchbook beside the calming pause?"
   },
   {
    "topic_id": "mt_Mb1JUJmnbX",
@@ -237,17 +237,17 @@
   {
    "topic_id": "mt_SeNxOZTHCN",
    "name": "Words for Big Feelings",
-   "place": null,
-   "character": null,
+   "place": "farm",
+   "character": "Pip",
    "family": "L3-I",
-   "fit": 0,
+   "fit": 1,
    "hard": [],
    "soft": [],
    "chain": "no hard prerequisite",
    "map": "Act I · L3_story",
-   "action": "No action defines words like cope or overwhelmed.",
-   "reuse": "Unsuitable. Vocabulary stays in the Library.",
-   "source": "docs/six-act-strands.md",
+   "action": "In the calming pause, Pip could say the storm was too much at once and the breaths help him settle.",
+   "reuse": "Partial. The words arrive in a fictional line. Definitions and practice stay in the Library.",
+   "source": "dist/world/content/valley.json (barn), factory/out/investigate/L1-L3-story-weave.md",
    "question": null
   },
   {
@@ -301,36 +301,36 @@
    "soft": [],
    "chain": "missing immediate prerequisite",
    "map": "Act VI · L3_story",
-   "action": "The topic concerns serious personal hardship.",
-   "reuse": "Unsuitable on screen. Keep it for an optional talk with a grown-up, never recorded.",
-   "source": "factory/out/investigate/L1-L3-story-weave.md",
+   "action": "Spec 120's Act VI long rain tests the town's plan, and the plan holds. No scene yet shows neighbours changed by the earlier storm.",
+   "reuse": "Proposed, gently, for Act VI. The growth belongs to the town and its neighbours. Never invite the player's own hardship.",
+   "source": "docs/specs/120-keeper-of-the-ways.md",
    "question": null
   },
   {
    "topic_id": "mt_aS-Gdh-MHx",
    "name": "Coping with Life Changes",
-   "place": null,
-   "character": null,
+   "place": "farm",
+   "character": "Dot",
    "family": "L3-I",
-   "fit": 0,
+   "fit": 1,
    "hard": [],
    "soft": [
     "mt_SeNxOZTHCN"
    ],
    "chain": "no hard prerequisite",
    "map": "Act I · L3_story",
-   "action": "The source's examples are the player's own changes at school or home.",
-   "reuse": "Unsuitable on screen. Keep it for an optional talk with a grown-up, never recorded. Never ask about the player's home.",
-   "source": "factory/out/investigate/L1-L3-story-weave.md",
+   "action": "After the storm, the pages dry on the bakery sill and the barn needs mending. Dot could pause before reopening her garden book, then start a fresh page.",
+   "reuse": "Partial. A neighbour copes with a change in the existing storm story. Never ask about the player's school or home.",
+   "source": "dist/world/content/first-page.json, dist/world/garden-core.mjs, factory/out/investigate/L1-L3-story-weave.md",
    "question": null
   },
   {
    "topic_id": "mt_bkMDDstwwG",
    "name": "Personal Growth Over Time",
-   "place": null,
-   "character": null,
+   "place": "farm",
+   "character": "Pip",
    "family": "L3-VI",
-   "fit": 0,
+   "fit": 1,
    "hard": [
     "mt_Mb1JUJmnbX"
    ],
@@ -340,16 +340,16 @@
    ],
    "chain": "missing immediate prerequisite",
    "map": "Act VI · L3_story",
-   "action": "The topic asks the player to reflect on their own growth.",
-   "reuse": "Unsuitable on screen. Keep it for an optional talk with a grown-up, never recorded.",
-   "source": "factory/out/investigate/L1-L3-story-weave.md",
+   "action": "The farm storybook reopens at any kept chapter. Pip can leaf back with the player: “Remember when the barn was flat?”",
+   "reuse": "Partial. The player looks back through their own story without a progress gate, score or question. Nothing new is stored.",
+   "source": "dist/world/first-page-core.mjs, dist/world/first-page.mjs",
    "question": null
   },
   {
    "topic_id": "mt_cJjnPjuvCU",
    "name": "Personal Goal-Setting",
    "place": null,
-   "character": null,
+   "character": "Pip",
    "family": "L3-V",
    "fit": 0,
    "hard": [
@@ -361,10 +361,10 @@
    ],
    "chain": "missing immediate prerequisite",
    "map": "Act V · L3_story",
-   "action": "Dot's garden plan is her goal, not the player's.",
-   "reuse": "Unsuitable on screen. Keep it for an optional talk with a grown-up, never recorded.",
+   "action": "Dot's garden plan is her goal. The weave's Act V project lets the player choose one for Pip's question.",
+   "reuse": "Proposed, gently. A goal for the story project, changeable at any time and never judged. No personal goal is asked for.",
    "source": "dist/world/garden-core.mjs, factory/out/investigate/L1-L3-story-weave.md",
-   "question": null
+   "question": "Should the Act V project bench let the player pick and change a goal for Pip, with no progress bar?"
   },
   {
    "topic_id": "mt_i1kk9HDctI",
@@ -385,10 +385,10 @@
   {
    "topic_id": "mt_j8Pv3s7TZR",
    "name": "Choosing the Right Coping Strategy",
-   "place": null,
-   "character": null,
+   "place": "cafe",
+   "character": "Mira",
    "family": "L3-II",
-   "fit": 0,
+   "fit": 1,
    "hard": [
     "mt_i1kk9HDctI",
     "mt_Iwg2diBSyW"
@@ -398,9 +398,9 @@
    ],
    "chain": "missing immediate prerequisite",
    "map": "Act II · L3_story",
-   "action": "The topic asks which strategy suits the player.",
-   "reuse": "Unsuitable on screen. Keep it for an optional talk with a grown-up, never recorded.",
-   "source": "factory/out/investigate/L1-L3-story-weave.md",
+   "action": "When the bow goes wrong, Mira could take a breath and check her order, while Pip needs a quick walk round the Loft first.",
+   "reuse": "Partial. Two neighbours, two ways to settle. The player is not asked which suits them.",
+   "source": "dist/world/loft.mjs",
    "question": null
   },
   {
