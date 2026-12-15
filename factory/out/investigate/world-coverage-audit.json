@@ -1,0 +1,2028 @@
+{
+  "audit_id": "world-coverage-audit-20261214",
+  "status": "candidate_proposal_only",
+  "repo_commit_audited": "1826bf97",
+  "marble_pin_commit": "96a7933754af672e1bfdbf7ecb05c325860c6e0d",
+  "marble_supplement_commit": "d0e68328407b5c60a45f1e40bc0ef3a4e601284e",
+  "summary": {
+    "world_core_modules_total": 17,
+    "playable_learning_cores": 14,
+    "infrastructure_cores": 3,
+    "world_check_suites_passed": 27,
+    "existing_topic_coverage_csv_rows": 1590,
+    "existing_topic_coverage_csv_mapped": 109,
+    "existing_world_references_in_csv": 0,
+    "candidate_pinned_topics_total": 33,
+    "candidate_pinned_newly_bridged": 18,
+    "candidate_pinned_reinforced": 15,
+    "projected_pinned_mapped_if_all_accepted": 127,
+    "newly_bridged_zero_unmapped_hard_prereqs": 11,
+    "newly_bridged_with_unmapped_hard_prereqs": 7,
+    "existing_mapped_topics_with_prereq_newly_bridged": 6,
+    "candidate_supplement_topics_total": 2
+  },
+  "non_core_world_scenes_out_of_scope": [
+    {
+      "file": "dist/world/herons.mjs",
+      "note": "Interactive pond-heron choreography and sound response; no separate *-core.mjs module."
+    },
+    {
+      "file": "dist/world/ask-around.mjs",
+      "note": "Village street/house exploration menu; no separate *-core.mjs module."
+    },
+    {
+      "file": "dist/world/whale.mjs",
+      "note": "Story whale visual/voice scene; no separate *-core.mjs module."
+    },
+    {
+      "file": "dist/world/moth.mjs",
+      "note": "Wick delivery animation using walk-core.mjs deliveryRoute()."
+    },
+    {
+      "file": "dist/world/handwork.mjs",
+      "note": "Lantern and pennant craft gestures driven by valley-core.mjs."
+    },
+    {
+      "file": "dist/world/letter-cat.mjs",
+      "note": "Animated companion cat on Lucie\u2019s bookstall."
+    },
+    {
+      "file": "dist/world/storm-song.mjs",
+      "note": "Three-pitch rain-window call-and-response scene; no separate *-core.mjs module."
+    },
+    {
+      "file": "dist/world/windows.mjs",
+      "note": "Magnifying-glass crop inspection on PH8646 paired with bookstall.mjs."
+    }
+  ],
+  "cores": [
+    {
+      "core": "dist/world/archive-core.mjs",
+      "role": "playable",
+      "stop_id": "paris",
+      "ui_modules": [
+        "dist/world/bookstall.mjs",
+        "dist/world/bookstall-scene.mjs"
+      ],
+      "content_files": [
+        "dist/world/content/bookstall.json"
+      ],
+      "tests": [
+        "test/world-bookstall-checks.mjs",
+        "test/world-bookstall-browser.py"
+      ],
+      "exports": [
+        "readBookmark",
+        "stamp"
+      ],
+      "actual_mechanic": "Checks single-answer source classification (photo, dates, or neither) across six questions about unaltered 1910 Paris flood photograph PH8646 paired with two Archives de Paris date cards, plus a three-item fictional practice envelope, and persists inspected photograph details (boat, windows, rail).",
+      "scope_limits": "One historical photograph paired with two modern summary date cards and one fictional envelope; does not compare conflicting eyewitness accounts or ask learners to assess author bias independently.",
+      "candidates_pinned": [
+        {
+          "topic_id": "mt_9REmUc8r4D",
+          "proposed_kind": "scoped-practice",
+          "proposed_mapping_status": "scoped practice reference",
+          "rationale": "Inspects an authentic 1910 street photograph and date records to answer what survives about a past event."
+        },
+        {
+          "topic_id": "mt_Lu4H4mbsqO",
+          "proposed_kind": "scoped-practice",
+          "proposed_mapping_status": "scoped practice reference",
+          "rationale": "Separates what the print or date cards directly show from unrecorded feelings or street depth (neither)."
+        },
+        {
+          "topic_id": "mt_TTzJTF-OkG",
+          "proposed_kind": "explanation",
+          "proposed_mapping_status": "explanation reference",
+          "rationale": "Source panel records museum provenance, distinguishes production date from photograph moment, and states each record\u2019s limits."
+        }
+      ],
+      "candidates_supplement": [],
+      "excluded_near_misses": [
+        "mt_wWlZoLQBR6 (Checking Sources Against Each Other): bookstall asks which of two complementary sources answers a question rather than corroborating conflicting accounts."
+      ]
+    },
+    {
+      "core": "dist/world/birthday-core.mjs",
+      "role": "playable",
+      "stop_id": "cafe",
+      "ui_modules": [
+        "dist/world/birthday.mjs",
+        "dist/world/birthday-scene.mjs",
+        "dist/world/birthday-jars.mjs"
+      ],
+      "content_files": [
+        "dist/world/content/birthday.json"
+      ],
+      "tests": [
+        "test/world-birthday-checks.mjs",
+        "test/world-birthday-browser.py"
+      ],
+      "exports": [
+        "portion",
+        "adjust",
+        "addBatch",
+        "checkTray"
+      ],
+      "actual_mechanic": "Scales a two-liquid recipe (100 mL cloud-water and 150 mL star-water per pair of guests) across even guest counts up to 6 using 50 mL scoops on twin 500 mL jars; worked lesson explicitly contrasts adding equal +100 mL to both jars (additive error) against adding one complete 100/150 mL batch.",
+      "scope_limits": "Even guest counts (2, 4, 6), fixed 2:3 batch (100 mL / 150 mL), 50 mL steps, and 500 mL ceiling; does not introduce symbolic ratio notation, non-integer scaling, or litre-to-millilitre conversion.",
+      "candidates_pinned": [
+        {
+          "topic_id": "mt_4lp_b5Pzik",
+          "proposed_kind": "scoped-practice",
+          "proposed_mapping_status": "scoped practice reference",
+          "rationale": "Measures liquid volumes in 50 mL increments inside two labelled 500 mL jars."
+        },
+        {
+          "topic_id": "mt_PZ909yPrEC",
+          "proposed_kind": "scoped-practice",
+          "proposed_mapping_status": "scoped practice reference",
+          "rationale": "Builds target volumes by repeating 50 mL scoops and whole-pair batches (100 + 100, 150 + 150)."
+        },
+        {
+          "topic_id": "mt_h0gJcSuwdL",
+          "proposed_kind": "scoped-practice",
+          "proposed_mapping_status": "scoped practice reference",
+          "rationale": "Preserves the fixed relative size of two quantities (100 mL to 150 mL) across multiple guest pairs and rejects equal-addition scaling."
+        }
+      ],
+      "candidates_supplement": [],
+      "excluded_near_misses": [
+        "mt_XWSGuFW7It (Ratio Notation): no a:b symbolic notation or ratio simplification is taught or checked."
+      ]
+    },
+    {
+      "core": "dist/world/cauldron-core.mjs",
+      "role": "playable",
+      "stop_id": "farm",
+      "ui_modules": [
+        "dist/world/cauldron.mjs",
+        "dist/world/core.mjs"
+      ],
+      "content_files": [
+        "dist/world/content/valley.json"
+      ],
+      "tests": [
+        "test/world-cauldron-checks.mjs",
+        "test/world-cauldron-browser.py",
+        "test/world-farm-checks.mjs",
+        "test/world-parity-repairs-checks.mjs"
+      ],
+      "exports": [
+        "ingredients",
+        "recipes",
+        "pickups",
+        "nextRequest",
+        "brew",
+        "availablePickups",
+        "CauldronRound",
+        "nextStep"
+      ],
+      "actual_mechanic": "Drives five valley repair recipes: counts exact discrete ingredient sets (3 to 5 items across petal, acorn, mushroom, shell) and checks marked-jug liquid fills using cross-multiplied equivalence (jugFill * whole === parts * jug) for 1/2 on a 2-mark jug, 1/2 as 2/4 on a 4-mark jug, 2/3 on a 3-mark jug, 3/4 on a 4-mark jug, and 1/3 as 2/6 on a 6-mark jug.",
+      "scope_limits": "Small ingredient counts (at most 5 per recipe) and five fixed proper fractions on marked jugs; does not require writing symbolic fractions, comparing arbitrary denominators, or fractions above one whole.",
+      "candidates_pinned": [
+        {
+          "topic_id": "mt_yqAL6O5i_v",
+          "proposed_kind": "scoped-practice",
+          "proposed_mapping_status": "scoped practice reference",
+          "rationale": "Collects and counts exact small ingredient quantities (1 to 3 of each type, 3 to 5 total) into the cauldron."
+        },
+        {
+          "topic_id": "mt_-hTTat0mBR",
+          "proposed_kind": "scoped-practice",
+          "proposed_mapping_status": "scoped practice reference",
+          "rationale": "Fills one of two equal jug divisions for the opening barn repair recipe."
+        },
+        {
+          "topic_id": "mt_cFltwUQi-d",
+          "proposed_kind": "scoped-practice",
+          "proposed_mapping_status": "scoped practice reference",
+          "rationale": "Measures unit and non-unit fractions (1/2, 2/3, 3/4, 1/3) of a marked jug capacity."
+        },
+        {
+          "topic_id": "mt_FbDKeLfBCo",
+          "proposed_kind": "scoped-practice",
+          "proposed_mapping_status": "scoped practice reference",
+          "rationale": "Matches 1/2 using 2 of 4 jug marks (shopA) and 1/3 using 2 of 6 marks (boat)."
+        }
+      ],
+      "candidates_supplement": [],
+      "excluded_near_misses": [
+        "mt_Ep7TDFuYUa (Equivalent fractions on a number line): uses vertical jug capacity subdivisions rather than a horizontal 0-to-1 number line."
+      ]
+    },
+    {
+      "core": "dist/world/clockwork-core.mjs",
+      "role": "playable",
+      "stop_id": "farm",
+      "ui_modules": [
+        "dist/world/clockwork.mjs",
+        "dist/world/clockwork-stage.mjs",
+        "dist/world/clockwork-toys.mjs"
+      ],
+      "content_files": [
+        "dist/world/content/window.json"
+      ],
+      "tests": [
+        "test/world-clockwork-checks.mjs",
+        "test/world-clockwork-browser.py"
+      ],
+      "exports": [
+        "trip"
+      ],
+      "actual_mechanic": "Computes signed gap distance |bear - start| on a 0..5 horizontal track across five rounds (0->3, 5->1, 1->2, 4->2, 0->5 plus sample 0->2), checking key turns (0..5) via mill-core crossing() as sleep, short, catch, or past (bouncing back on overshoot).",
+      "scope_limits": "Integer gaps from 1 to 5 on a 0..5 track with one turn-count input per round; no symbolic equations, no multi-step command list, loops, or editable program (do not map to Computing/programming topics).",
+      "candidates_pinned": [
+        {
+          "topic_id": "mt_PpWSHA-0kv",
+          "proposed_kind": "scoped-practice",
+          "proposed_mapping_status": "scoped practice reference",
+          "rationale": "Counts forward (0->3, 1->2, 0->5) and backward (5->1, 4->2) along numbered stops to match gap distance."
+        },
+        {
+          "topic_id": "mt_19j_5AuuQI",
+          "proposed_kind": "scoped-practice",
+          "proposed_mapping_status": "scoped practice reference",
+          "rationale": "Represents whole-number differences as hop counts between start and target positions on a 0..5 number line."
+        }
+      ],
+      "candidates_supplement": [],
+      "excluded_near_misses": [
+        "mt__p5n8z5soJ (Step-by-Step Instructions): single turn-count scalar input rather than an ordered sequence of distinct instructions."
+      ]
+    },
+    {
+      "core": "dist/world/garden-core.mjs",
+      "role": "playable",
+      "stop_id": "farm",
+      "ui_modules": [
+        "dist/world/garden-book.mjs",
+        "dist/world/garden-scene.mjs",
+        "dist/world/garden-plants.mjs"
+      ],
+      "content_files": [
+        "dist/world/content/garden-book.json"
+      ],
+      "tests": [
+        "test/world-garden-checks.mjs",
+        "test/world-garden-browser.py"
+      ],
+      "exports": [
+        "seasonForMonth",
+        "plans",
+        "sighting",
+        "busiest"
+      ],
+      "actual_mechanic": "Maps northern-hemisphere calendar months (0..11) to four seasons; filters 7-day by 3-slot observation tables by schedule (morning, tea, both, all); explicitly distinguishes recorded zero sightings (0 -> zero) from unscheduled days (skipped) and lost entries (null -> lost); identifies the maximum count across valid recorded days only (busiest).",
+      "scope_limits": "Pre-populated small-integer tables (counts 0..5); learner inspects schedule filters and zero-vs-missing semantics rather than plotting charts, computing averages, or recording multi-month outdoor weather data.",
+      "candidates_pinned": [
+        {
+          "topic_id": "mt_Cqm8iy48UI",
+          "proposed_kind": "scoped-practice",
+          "proposed_mapping_status": "scoped practice reference",
+          "rationale": "Reads and filters multi-column weekly observation tables to find the highest recorded count under each schedule."
+        },
+        {
+          "topic_id": "mt_ZFwPZaDJ0_",
+          "proposed_kind": "scoped-practice",
+          "proposed_mapping_status": "scoped practice reference",
+          "rationale": "Distinguishes a true zero observation from skipped schedule slots and lost/missing table records."
+        },
+        {
+          "topic_id": "mt_go5i87u2b9",
+          "proposed_kind": "explanation",
+          "proposed_mapping_status": "explanation reference",
+          "rationale": "Maps calendar months to spring, summer, autumn, and winter pages with brief seasonal plant captions."
+        }
+      ],
+      "candidates_supplement": [],
+      "excluded_near_misses": [
+        "mt_NYsz6QgaaE (Seasonal changes \u2014 tabular weather displays): tables record fictional garden sightings rather than measured weather variables."
+      ]
+    },
+    {
+      "core": "dist/world/loft-core.mjs",
+      "role": "playable",
+      "stop_id": "cafe",
+      "ui_modules": [
+        "dist/world/loft.mjs",
+        "dist/world/loft-stage.mjs",
+        "dist/world/first-page.mjs"
+      ],
+      "content_files": [
+        "dist/world/content/birthday.json",
+        "dist/world/content/orchard.json"
+      ],
+      "tests": [
+        "test/world-loft-checks.mjs",
+        "test/world-loft-browser.py"
+      ],
+      "exports": [
+        "offers",
+        "canCelebrate",
+        "lateGuests",
+        "lateDemo",
+        "lateReply",
+        "bun",
+        "bunDishes",
+        "bunLimit",
+        "bunDemo",
+        "bunTotal",
+        "bunReply"
+      ],
+      "actual_mechanic": "Combines chapter offer gating (infrastructure) with two Act II transfer checks: (1) late-ducks pair batch (lateGuests=2 reusing birthday-core checkTray, with worked swapped-jar contrast 150/100 vs 100/150 mL) and (2) baker\u2019s change (6c bun paid with 10c reusing orchard-core offer in reversed seller role using 1c/5c coins, with count-on demo 6 + 4 = 10).",
+      "scope_limits": "Two fixed single-instance transfer checks (one 100/150 mL pair and one 6c-from-10c change problem with 1c/5c coins); offers() and canCelebrate() are story-gating infrastructure with no curriculum claim.",
+      "candidates_pinned": [
+        {
+          "topic_id": "mt_4lp_b5Pzik",
+          "proposed_kind": "scoped-practice",
+          "proposed_mapping_status": "scoped practice reference",
+          "rationale": "Fills two labelled mL jars to 100 mL and 150 mL and catches swapped-jar quantities via lateDemo/lateReply."
+        },
+        {
+          "topic_id": "mt_6J1wmCWf41",
+          "proposed_kind": "scoped-practice",
+          "proposed_mapping_status": "scoped practice reference",
+          "rationale": "Computes and assembles 4c change from a 10c tender for a 6c bun in a reversed buyer/seller context."
+        },
+        {
+          "topic_id": "mt_ezc2m_0dzN",
+          "proposed_kind": "scoped-practice",
+          "proposed_mapping_status": "scoped practice reference",
+          "rationale": "Worked demo (bunDemo) explicitly models making change as finding the missing addend from 6 to 10."
+        }
+      ],
+      "candidates_supplement": [],
+      "excluded_near_misses": [
+        "mt_6_O6THdEDK (Giving Change): source description specifies pounds and pence (\u00a3 and p), whereas loft-core uses cent coins (1c, 5c, 10c)."
+      ]
+    },
+    {
+      "core": "dist/world/mill-core.mjs",
+      "role": "playable",
+      "stop_id": "mill",
+      "ui_modules": [
+        "dist/world/mill.mjs",
+        "dist/world/mill-scene.mjs"
+      ],
+      "content_files": [
+        "dist/world/content/mill.json"
+      ],
+      "tests": [
+        "test/world-mill-checks.mjs",
+        "test/world-mill-browser.py"
+      ],
+      "exports": [
+        "crossing",
+        "readBridge"
+      ],
+      "actual_mechanic": "Compares integer plank length against brook gap span (spans 2, 4, 3 plus 1-space example, range 1..5) from a shared zero mark, classifying each try as none, short, fit, or long, and guiding the child to count spaces from zero.",
+      "scope_limits": "Whole-number unit spaces (1..5) pre-aligned at zero; does not test non-zero ruler alignment, standard cm/m/inch units, or fractional lengths.",
+      "candidates_pinned": [
+        {
+          "topic_id": "mt_uhuxX8sg9f",
+          "proposed_kind": "scoped-practice",
+          "proposed_mapping_status": "scoped practice reference",
+          "rationale": "Directly compares plank length against gap span as too short, exact fit, or longer than needed."
+        },
+        {
+          "topic_id": "mt_KaF0SQvaiu",
+          "proposed_kind": "scoped-practice",
+          "proposed_mapping_status": "scoped practice reference",
+          "rationale": "Measures discrete brook widths and matching planks in equal marked unit spaces."
+        },
+        {
+          "topic_id": "mt_cqSf213hSa",
+          "proposed_kind": "scoped-practice",
+          "proposed_mapping_status": "scoped practice reference",
+          "rationale": "Counts contiguous equal-sized spaces from a shared zero mark without gaps or overlaps."
+        }
+      ],
+      "candidates_supplement": [],
+      "excluded_near_misses": [
+        "mt_e4x3l2JeLI (Measuring length with standard rulers/tape): no tool selection or standard unit labels (cm/in) appear in mill-core."
+      ]
+    },
+    {
+      "core": "dist/world/orchard-core.mjs",
+      "role": "playable",
+      "stop_id": "cafe",
+      "ui_modules": [
+        "dist/world/orchard.mjs",
+        "dist/world/orchard-scene.mjs",
+        "dist/world/orchard-coins.mjs"
+      ],
+      "content_files": [
+        "dist/world/content/orchard.json"
+      ],
+      "tests": [
+        "test/world-orchard-checks.mjs",
+        "test/world-orchard-browser.py"
+      ],
+      "exports": [
+        "offer"
+      ],
+      "actual_mechanic": "Sums offered coins against either exact price (spoon: 4c) or change due (paid - price: apples 7c from 10c -> 3c; ribbon 5c from 10c -> 5c), returning empty, short, exact, or over, and explicitly invites comparing equivalent coin sets (one 5c nickel vs five 1c pennies).",
+      "scope_limits": "Three fixed single-item stalls within 10c using 1c, 5c, and 10c US cent coins; no multi-item totals, quarters, bills, decimal currency notation, or \u00a3/p currency.",
+      "candidates_pinned": [
+        {
+          "topic_id": "mt_AF2BeFQwfX",
+          "proposed_kind": "scoped-practice",
+          "proposed_mapping_status": "scoped practice reference",
+          "rationale": "Combines 1c and 5c coins for exact payment/change and prompts matching 5c as either one nickel or five pennies."
+        },
+        {
+          "topic_id": "mt_6J1wmCWf41",
+          "proposed_kind": "scoped-practice",
+          "proposed_mapping_status": "scoped practice reference",
+          "rationale": "Solves single-item money payment and giving-change checks within 10c (price + return = paid)."
+        },
+        {
+          "topic_id": "mt_cPZwlUk8Nd",
+          "proposed_kind": "explanation",
+          "proposed_mapping_status": "explanation reference",
+          "rationale": "Displays and names penny (1c), nickel (5c), and dime (10c) values during stall exchanges."
+        }
+      ],
+      "candidates_supplement": [],
+      "excluded_near_misses": [
+        "mt_6_O6THdEDK (Giving Change): specifies \u00a3 and p; mt_3tz3Otap5j (US bills/quarters/dimes/nickels/pennies): orchard-core omits quarters and dollar bills."
+      ]
+    },
+    {
+      "core": "dist/world/quay-core.mjs",
+      "role": "playable",
+      "stop_id": "saules",
+      "ui_modules": [
+        "dist/world/quay.mjs",
+        "dist/world/quay-scene.mjs",
+        "dist/world/quay-houses.mjs",
+        "dist/world/paper-quay.mjs"
+      ],
+      "content_files": [
+        "dist/world/content/bell-boat.json"
+      ],
+      "tests": [
+        "test/world-quay-checks.mjs",
+        "test/world-quay-browser.py"
+      ],
+      "exports": [
+        "signs",
+        "gifts",
+        "levels",
+        "readQuay",
+        "address",
+        "exampleFor",
+        "atWindow",
+        "samePicture"
+      ],
+      "actual_mechanic": "Locates windows across a 3-house by 2-level canal facade (signs: loaf, flower, moon; levels: above, below) from viewer-relative horizontal offsets (across in {-1, 0, 1}) and vertical relation (above/below), then checks target window and gift matches.",
+      "scope_limits": "Viewer-relative 3x2 landmark addressing only; uses neither numeric (x, y) coordinate pairs nor rotation/turn angles.",
+      "candidates_pinned": [
+        {
+          "topic_id": "mt_qeZYF6HZ4o",
+          "proposed_kind": "scoped-practice",
+          "proposed_mapping_status": "scoped practice reference",
+          "rationale": "Locates target windows using above, below, and one-house left/right relative to named facade signs."
+        }
+      ],
+      "candidates_supplement": [],
+      "excluded_near_misses": [
+        "mt_TdV9YGJEoY (Position, direction, and movement): includes rotation and right-angle turns, absent from quay-core.",
+        "mt_jBQS-CicNn (First Quadrant Coordinates): quay-core uses landmark names and relative offsets rather than numeric coordinate pairs."
+      ]
+    },
+    {
+      "core": "dist/world/reed-core.mjs",
+      "role": "playable",
+      "stop_id": "marsh",
+      "ui_modules": [
+        "dist/world/reed.mjs",
+        "dist/world/marsh-scene.mjs",
+        "dist/world/post-scene.mjs",
+        "dist/world/valley.mjs"
+      ],
+      "content_files": [
+        "dist/world/content/reed-post.json"
+      ],
+      "tests": [
+        "test/world-reed-checks.mjs",
+        "test/world-reed-browser.py"
+      ],
+      "exports": [
+        "readMarsh",
+        "pinClip",
+        "changeAtPost",
+        "frameMark",
+        "readMail",
+        "sealLetter",
+        "giveToDot"
+      ],
+      "actual_mechanic": "Pins a baseline clip on a 0..5 reed post, compares later water height against the morning baseline (same, higher, lower across 3 visits plus 1 example), and brackets an unmarked storm height (240 cm) between 50 cm scale ticks (frameMark -> 200..250 cm above ordinary level) while noting that 240 cm is Nuria\u2019s estimate inside the interval.",
+      "scope_limits": "Integer 0..5 post comparisons and one worked 200..250 cm interval-bracketing sketch; does not test symbolic inequalities (<, >, =) or unguided decimal interpolation across varied instruments. sealLetter/giveToDot are story parcel plumbing.",
+      "candidates_pinned": [
+        {
+          "topic_id": "mt_BFJ-ch_8QU",
+          "proposed_kind": "scoped-practice",
+          "proposed_mapping_status": "scoped practice reference",
+          "rationale": "Compares morning and later water heights against a fixed reference clip to report higher, lower, or same."
+        },
+        {
+          "topic_id": "mt_Hw70LI5xza",
+          "proposed_kind": "explanation",
+          "proposed_mapping_status": "explanation reference",
+          "rationale": "Scope note distinguishes what the marked post shows (between 200 and 250 cm) from Nuria\u2019s 240 cm estimate inside that interval."
+        }
+      ],
+      "candidates_supplement": [
+        {
+          "topic_id": "mt_SOM6Imm2sO",
+          "proposed_kind": "explanation",
+          "proposed_mapping_status": "supplement candidate (d0e6832)",
+          "rationale": "frameMark() directly models bracketing an unmarked reading (240 cm) between adjacent 50 cm scale ticks (200 and 250 cm)."
+        }
+      ],
+      "excluded_near_misses": [
+        "mt_nUnowllzaN (Measuring accurately with standard instruments): reed-core compares discrete marsh post marks and shows one pre-measured storm sketch."
+      ]
+    },
+    {
+      "core": "dist/world/regatta-core.mjs",
+      "role": "playable",
+      "stop_id": "ferry",
+      "ui_modules": [
+        "dist/world/regatta.mjs",
+        "dist/world/regatta-picture.mjs",
+        "dist/world/morning.mjs"
+      ],
+      "content_files": [],
+      "tests": [
+        "test/world-regatta-checks.mjs",
+        "test/world-regatta-browser.py"
+      ],
+      "exports": [
+        "raceTime",
+        "raceAt",
+        "windChoice"
+      ],
+      "actual_mechanic": "Runs a deterministic boat race on an identical 0..1 course and clock against a constant-speed duck (4.2 s) while varying only push/wind strength (0, 1, 2, 3 -> speed factors 0, 0.73, 1.0, 1.38), showing stationary, slower, tied, and faster motion outcomes.",
+      "scope_limits": "Single varied push factor across four discrete levels on a straight fixed track; no friction, mass, direction-of-force changes, force-arrow diagrams, or learner-designed experiments.",
+      "candidates_pinned": [
+        {
+          "topic_id": "mt_B3W5EfimJw",
+          "proposed_kind": "scoped-practice",
+          "proposed_mapping_status": "scoped practice reference",
+          "rationale": "Tests four push strengths (0 to 3) to observe how stronger pushes move the boat faster from rest to winning speed."
+        },
+        {
+          "topic_id": "mt_Wa44s-f8Ws",
+          "proposed_kind": "scoped-practice",
+          "proposed_mapping_status": "scoped practice reference",
+          "rationale": "Runs simple comparative wind trials and uses observed race outcomes to choose a winning or matching push."
+        },
+        {
+          "topic_id": "mt_qgb76wHN2X",
+          "proposed_kind": "scoped-practice",
+          "proposed_mapping_status": "scoped practice reference",
+          "rationale": "Holds start line, course distance, duck speed, and clock fixed while changing only wind strength."
+        }
+      ],
+      "candidates_supplement": [],
+      "excluded_near_misses": [
+        "mt_3WMADSy0mA (Balanced & Unbalanced Forces): no opposing forces, net-force reasoning, or learner investigation planning."
+      ]
+    },
+    {
+      "core": "dist/world/ribbon-core.mjs",
+      "role": "playable",
+      "stop_id": "ribbon",
+      "ui_modules": [
+        "dist/world/counter.mjs",
+        "dist/world/ribbon-scene.mjs",
+        "dist/world/square.mjs"
+      ],
+      "content_files": [
+        "dist/world/content/ribbons.json"
+      ],
+      "tests": [
+        "test/world-counter-checks.mjs",
+        "test/world-counter-browser.py"
+      ],
+      "exports": [
+        "pitches",
+        "colours",
+        "repeatPart",
+        "firstTangle",
+        "readRibbons"
+      ],
+      "actual_mechanic": "Constructs repeating colour sequences (ABx4, AABx3, ABCx2), detects the earliest mismatched position (firstTangle) for repair or extension (filling trailing nulls), and maps the three ribbon colours (red, gold, blue) to fixed pitches (261.63, 329.63, 392.00 Hz) for audio replay and free melody arrangement.",
+      "scope_limits": "Fixed three-colour palette and three authored repeating-unit cases plus free play; no numeric sequences, growing patterns, staff notation, or pitch-matching checks.",
+      "candidates_pinned": [
+        {
+          "topic_id": "mt_WXW0hjNhph",
+          "proposed_kind": "scoped-practice",
+          "proposed_mapping_status": "scoped practice reference",
+          "rationale": "Identifies repeating cores (AB, AAB, ABC), spots and repairs the earliest break (firstTangle), and extends missing slots."
+        }
+      ],
+      "candidates_supplement": [
+        {
+          "topic_id": "mt_2mb17lUCPD",
+          "proposed_kind": "explanation",
+          "proposed_mapping_status": "supplement candidate (d0e6832)",
+          "rationale": "Free ribbon composition maps three fixed triad pitches (C4, E4, G4) to ordered colours that Bramble hums back."
+        }
+      ],
+      "excluded_near_misses": [
+        "mt_yXO7lQ9Yn7 (Generating Sequences): algebraic term-to-term and position-to-term numeric rules are not present."
+      ]
+    },
+    {
+      "core": "dist/world/shadow-core.mjs",
+      "role": "playable",
+      "stop_id": "farm",
+      "ui_modules": [
+        "dist/world/shadow.mjs",
+        "dist/world/shadow-stage.mjs",
+        "dist/world/shadow-hats.mjs",
+        "dist/world/shadow-players.mjs"
+      ],
+      "content_files": [],
+      "tests": [
+        "test/world-shadow-checks.mjs",
+        "test/world-shadow-browser.py"
+      ],
+      "exports": [
+        "stops",
+        "lampY",
+        "puppet",
+        "projection",
+        "lampStop",
+        "cast"
+      ],
+      "actual_mechanic": "Moves a point lamp across five horizontal rail stops (0, 0.25, 0.5, 0.75, 1) behind a fixed midpoint puppet (0.5, 0.54) and projects a straight-line shadow onto the wall (projection = 2*puppet.x - lamp, symmetric friend = 2 - lamp) to align with a target within 0.01.",
+      "scope_limits": "Lateral lamp translation only with fixed puppet distance and opaque hat/puppet; does not vary object-to-lamp distance (shadow size), material transparency, or daily/seasonal sun motion.",
+      "candidates_pinned": [
+        {
+          "topic_id": "mt_qZro923zvz",
+          "proposed_kind": "scoped-practice",
+          "proposed_mapping_status": "scoped practice reference",
+          "rationale": "Aligns a cast shadow with a target across a fixed puppet by predicting the opposite-side straight-line ray projection."
+        },
+        {
+          "topic_id": "mt_Oru08pKlxd",
+          "proposed_kind": "scoped-practice",
+          "proposed_mapping_status": "scoped practice reference",
+          "rationale": "Demonstrates that blocking a light source with an opaque puppet casts a shadow directly opposite the lamp."
+        }
+      ],
+      "candidates_supplement": [],
+      "excluded_near_misses": [
+        "mt_tMLsTPQHwF (Shadows \u2014 daily/seasonal Sun patterns): indoor lamp rail only; no Earth-Sun geometry.",
+        "mt_p6frRFuxS6 (Transparent, Translucent & Opaque): no material-comparison mechanic."
+      ]
+    },
+    {
+      "core": "dist/world/supper-core.mjs",
+      "role": "playable",
+      "stop_id": "cafe",
+      "ui_modules": [
+        "dist/world/counter.mjs",
+        "dist/world/supper-scene.mjs"
+      ],
+      "content_files": [
+        "dist/world/content/supper.json"
+      ],
+      "tests": [
+        "test/world-counter-checks.mjs",
+        "test/world-counter-browser.py"
+      ],
+      "exports": [
+        "scoop",
+        "move",
+        "serve",
+        "anotherTable",
+        "readSupper"
+      ],
+      "actual_mechanic": "Builds equal-groups orders (2x2, 3x2, 2x3, 4x3; cap 6 per plate), detects empty/short/uneven/over/served (distinguishing right total with unequal plates so the child redistributes 1-for-1 via move()), and prompts an equal-total alternative seating (anotherTable: swaps guests and bites, or 2x2 <-> 4x1).",
+      "scope_limits": "Small integer products up to 12 across 2..4 plates; no remainders, formal \u00d7/\u00f7 equations, or contrast showing division is non-commutative.",
+      "candidates_pinned": [
+        {
+          "topic_id": "mt_LpSuPgL31x",
+          "proposed_kind": "scoped-practice",
+          "proposed_mapping_status": "scoped practice reference",
+          "rationale": "Shares a total equally across 2 to 4 plates and balances uneven equal-total plates via 1-for-1 moves."
+        },
+        {
+          "topic_id": "mt_PZ909yPrEC",
+          "proposed_kind": "scoped-practice",
+          "proposed_mapping_status": "scoped practice reference",
+          "rationale": "Builds guests equal plates of bites puffs (2x2, 3x2, 2x3, 4x3) by scooping onto each plate."
+        },
+        {
+          "topic_id": "mt_C9ZfT-4cgn",
+          "proposed_kind": "scoped-practice",
+          "proposed_mapping_status": "scoped practice reference",
+          "rationale": "anotherTable (\"What if?\") explicitly swaps guests and bites (3x2 <-> 2x3, 4x3 <-> 3x4) while keeping the total constant."
+        }
+      ],
+      "candidates_supplement": [],
+      "excluded_near_misses": [
+        "mt_nZkL5-XjRX (Factor Pairs & Commutativity for mental calculation): supper-core works visually within total <= 12 rather than mental arithmetic over larger numbers."
+      ]
+    },
+    {
+      "core": "dist/world/first-page-core.mjs",
+      "role": "infrastructure",
+      "stop_id": "farm",
+      "ui_modules": [
+        "dist/world/first-page.mjs",
+        "dist/world/farm-data.mjs"
+      ],
+      "content_files": [
+        "dist/world/content/first-page.json"
+      ],
+      "tests": [
+        "test/world-first-page-checks.mjs",
+        "test/world-first-page-browser.py"
+      ],
+      "exports": [
+        "readings",
+        "readStory",
+        "openAt"
+      ],
+      "actual_mechanic": "Persists and resumes story-book chapter progression and arrival state across repairs, seasons, and return chapters.",
+      "scope_limits": "Story-navigation and save-resume state only; no curriculum coverage claim.",
+      "candidates_pinned": [],
+      "candidates_supplement": [],
+      "excluded_near_misses": []
+    },
+    {
+      "core": "dist/world/valley-core.mjs",
+      "role": "infrastructure",
+      "stop_id": "farm",
+      "ui_modules": [
+        "dist/world/valley.mjs",
+        "dist/world/farm-data.mjs"
+      ],
+      "content_files": [
+        "dist/world/content/valley.json"
+      ],
+      "tests": [
+        "test/world-valley-checks.mjs",
+        "test/world-valley-browser.py"
+      ],
+      "exports": [
+        "readDay",
+        "advanceDay"
+      ],
+      "actual_mechanic": "Tracks the daily lantern and ferry-pennant craft/delivery sequence (paper -> candle -> hang -> cloth -> trim -> fly -> dusk) and day counter.",
+      "scope_limits": "World daily-loop progression and craft choreography only; no curriculum coverage claim.",
+      "candidates_pinned": [],
+      "candidates_supplement": [],
+      "excluded_near_misses": []
+    },
+    {
+      "core": "dist/world/walk-core.mjs",
+      "role": "infrastructure",
+      "stop_id": "farm",
+      "ui_modules": [
+        "dist/world/walk.mjs",
+        "dist/world/moth.mjs"
+      ],
+      "content_files": [
+        "dist/world/maps/farm.json"
+      ],
+      "tests": [
+        "test/world-engine-checks.mjs",
+        "test/world-moth-checks.mjs",
+        "test/world-parity-travel-checks.mjs",
+        "test/world-parity-repairs-checks.mjs"
+      ],
+      "exports": [
+        "farmFromTiled",
+        "canStand",
+        "walkBy",
+        "routeTo",
+        "deliveryRoute",
+        "flightPoint",
+        "landingPoint"
+      ],
+      "actual_mechanic": "Imports the Tiled farm map, checks walkable tiles, executes grid movement, computes BFS walk/delivery routes, and interpolates flight/landing points.",
+      "scope_limits": "2D world map, collision, and pathfinding engine only; no curriculum coverage claim.",
+      "candidates_pinned": [],
+      "candidates_supplement": [],
+      "excluded_near_misses": []
+    }
+  ],
+  "candidate_topics_pinned": [
+    {
+      "topic_id": "mt_-hTTat0mBR",
+      "topic_name_clean": "What Is a Half?",
+      "subject": "Mathematics",
+      "domain": "Fractions",
+      "existing_mapping_status": "authored task reference",
+      "existing_declared_references": "numbers: authored-task (dist/broad-content.mjs; #checkin/fractions) | sharing-counter: scoped-practice (dist/sharing-counter-ui.mjs; #cafe/sharing)",
+      "coverage_effect": "reinforced",
+      "world_cores": [
+        {
+          "core": "dist/world/cauldron-core.mjs",
+          "stop_id": "farm",
+          "proposed_kind": "scoped-practice",
+          "proposed_mapping_status": "scoped practice reference",
+          "rationale": "Fills one of two equal jug divisions for the opening barn repair recipe.",
+          "scope_limits": "Small ingredient counts (at most 5 per recipe) and five fixed proper fractions on marked jugs; does not require writing symbolic fractions, comparing arbitrary denominators, or fractions above one whole."
+        }
+      ],
+      "hard_prerequisites": [
+        {
+          "prerequisite_id": "mt_LpSuPgL31x",
+          "prerequisite_name_clean": "Division as equal sharing",
+          "existing_csv_status": "scoped practice reference",
+          "in_world_proposal": true,
+          "combined_status": "existing_csv"
+        }
+      ],
+      "unmapped_hard_prereq_count_after_world": 0,
+      "prereq_readiness": "prereqs_already_satisfied"
+    },
+    {
+      "topic_id": "mt_19j_5AuuQI",
+      "topic_name_clean": "Numbers on a number line",
+      "subject": "Mathematics",
+      "domain": "Addition & Subtraction",
+      "existing_mapping_status": "not yet mapped",
+      "existing_declared_references": "",
+      "coverage_effect": "newly_bridged",
+      "world_cores": [
+        {
+          "core": "dist/world/clockwork-core.mjs",
+          "stop_id": "farm",
+          "proposed_kind": "scoped-practice",
+          "proposed_mapping_status": "scoped practice reference",
+          "rationale": "Represents whole-number differences as hop counts between start and target positions on a 0..5 number line.",
+          "scope_limits": "Integer gaps from 1 to 5 on a 0..5 track with one turn-count input per round; no symbolic equations, no multi-step command list, loops, or editable program (do not map to Computing/programming topics)."
+        }
+      ],
+      "hard_prerequisites": [],
+      "unmapped_hard_prereq_count_after_world": 0,
+      "prereq_readiness": "root_ready"
+    },
+    {
+      "topic_id": "mt_4lp_b5Pzik",
+      "topic_name_clean": "Capacity and volume",
+      "subject": "Mathematics",
+      "domain": "Measurement",
+      "existing_mapping_status": "scoped practice reference",
+      "existing_declared_references": "measuring-kitchen: scoped-practice (dist/measuring-recipes-ui.mjs; #cafe/recipes) | whole-batches: scoped-practice (dist/whole-batches-ui.mjs; #cafe/batches)",
+      "coverage_effect": "reinforced",
+      "world_cores": [
+        {
+          "core": "dist/world/birthday-core.mjs",
+          "stop_id": "cafe",
+          "proposed_kind": "scoped-practice",
+          "proposed_mapping_status": "scoped practice reference",
+          "rationale": "Measures liquid volumes in 50 mL increments inside two labelled 500 mL jars.",
+          "scope_limits": "Even guest counts (2, 4, 6), fixed 2:3 batch (100 mL / 150 mL), 50 mL steps, and 500 mL ceiling; does not introduce symbolic ratio notation, non-integer scaling, or litre-to-millilitre conversion."
+        },
+        {
+          "core": "dist/world/loft-core.mjs",
+          "stop_id": "cafe",
+          "proposed_kind": "scoped-practice",
+          "proposed_mapping_status": "scoped practice reference",
+          "rationale": "Fills two labelled mL jars to 100 mL and 150 mL and catches swapped-jar quantities via lateDemo/lateReply.",
+          "scope_limits": "Two fixed single-instance transfer checks (one 100/150 mL pair and one 6c-from-10c change problem with 1c/5c coins); offers() and canCelebrate() are story-gating infrastructure with no curriculum claim."
+        }
+      ],
+      "hard_prerequisites": [
+        {
+          "prerequisite_id": "mt_zkFbMLpu3U",
+          "prerequisite_name_clean": "Comparing Capacity",
+          "existing_csv_status": "not yet mapped",
+          "in_world_proposal": false,
+          "combined_status": "unmapped"
+        }
+      ],
+      "unmapped_hard_prereq_count_after_world": 1,
+      "prereq_readiness": "unmapped_hard_prereqs_remain"
+    },
+    {
+      "topic_id": "mt_6J1wmCWf41",
+      "topic_name_clean": "Money Addition & Subtraction",
+      "subject": "Mathematics",
+      "domain": "Measurement",
+      "existing_mapping_status": "not yet mapped",
+      "existing_declared_references": "",
+      "coverage_effect": "newly_bridged",
+      "world_cores": [
+        {
+          "core": "dist/world/loft-core.mjs",
+          "stop_id": "cafe",
+          "proposed_kind": "scoped-practice",
+          "proposed_mapping_status": "scoped practice reference",
+          "rationale": "Computes and assembles 4c change from a 10c tender for a 6c bun in a reversed buyer/seller context.",
+          "scope_limits": "Two fixed single-instance transfer checks (one 100/150 mL pair and one 6c-from-10c change problem with 1c/5c coins); offers() and canCelebrate() are story-gating infrastructure with no curriculum claim."
+        },
+        {
+          "core": "dist/world/orchard-core.mjs",
+          "stop_id": "cafe",
+          "proposed_kind": "scoped-practice",
+          "proposed_mapping_status": "scoped practice reference",
+          "rationale": "Solves single-item money payment and giving-change checks within 10c (price + return = paid).",
+          "scope_limits": "Three fixed single-item stalls within 10c using 1c, 5c, and 10c US cent coins; no multi-item totals, quarters, bills, decimal currency notation, or \u00a3/p currency."
+        }
+      ],
+      "hard_prerequisites": [
+        {
+          "prerequisite_id": "mt_AF2BeFQwfX",
+          "prerequisite_name_clean": "Adding money and giving change",
+          "existing_csv_status": "scoped practice reference",
+          "in_world_proposal": true,
+          "combined_status": "existing_csv"
+        },
+        {
+          "prerequisite_id": "mt_zuKAX6lcYR",
+          "prerequisite_name_clean": "Subtraction as taking away or separating",
+          "existing_csv_status": "scoped practice reference",
+          "in_world_proposal": false,
+          "combined_status": "existing_csv"
+        }
+      ],
+      "unmapped_hard_prereq_count_after_world": 0,
+      "prereq_readiness": "prereqs_already_satisfied"
+    },
+    {
+      "topic_id": "mt_9REmUc8r4D",
+      "topic_name_clean": "Evidence from the Past",
+      "subject": "History",
+      "domain": "Historical Thinking",
+      "existing_mapping_status": "not yet mapped",
+      "existing_declared_references": "",
+      "coverage_effect": "newly_bridged",
+      "world_cores": [
+        {
+          "core": "dist/world/archive-core.mjs",
+          "stop_id": "paris",
+          "proposed_kind": "scoped-practice",
+          "proposed_mapping_status": "scoped practice reference",
+          "rationale": "Inspects an authentic 1910 street photograph and date records to answer what survives about a past event.",
+          "scope_limits": "One historical photograph paired with two modern summary date cards and one fictional envelope; does not compare conflicting eyewitness accounts or ask learners to assess author bias independently."
+        }
+      ],
+      "hard_prerequisites": [
+        {
+          "prerequisite_id": "mt_VXcua6-txq",
+          "prerequisite_name_clean": "Vocabulary: historical thinking",
+          "existing_csv_status": "not yet mapped",
+          "in_world_proposal": false,
+          "combined_status": "unmapped"
+        }
+      ],
+      "unmapped_hard_prereq_count_after_world": 1,
+      "prereq_readiness": "unmapped_hard_prereqs_remain"
+    },
+    {
+      "topic_id": "mt_AF2BeFQwfX",
+      "topic_name_clean": "Adding money and giving change",
+      "subject": "Mathematics",
+      "domain": "Measurement",
+      "existing_mapping_status": "scoped practice reference",
+      "existing_declared_references": "coin-counter: scoped-practice (dist/coin-counter-ui.mjs; #workshop/coins)",
+      "coverage_effect": "reinforced",
+      "world_cores": [
+        {
+          "core": "dist/world/orchard-core.mjs",
+          "stop_id": "cafe",
+          "proposed_kind": "scoped-practice",
+          "proposed_mapping_status": "scoped practice reference",
+          "rationale": "Combines 1c and 5c coins for exact payment/change and prompts matching 5c as either one nickel or five pennies.",
+          "scope_limits": "Three fixed single-item stalls within 10c using 1c, 5c, and 10c US cent coins; no multi-item totals, quarters, bills, decimal currency notation, or \u00a3/p currency."
+        }
+      ],
+      "hard_prerequisites": [
+        {
+          "prerequisite_id": "mt_pbuhUQJjtt",
+          "prerequisite_name_clean": "Pounds & Pence Notation",
+          "existing_csv_status": "not yet mapped",
+          "in_world_proposal": false,
+          "combined_status": "unmapped"
+        }
+      ],
+      "unmapped_hard_prereq_count_after_world": 1,
+      "prereq_readiness": "unmapped_hard_prereqs_remain"
+    },
+    {
+      "topic_id": "mt_B3W5EfimJw",
+      "topic_name_clean": "Pushes & Pulls",
+      "subject": "Science",
+      "domain": "Forces & Motion",
+      "existing_mapping_status": "not yet mapped",
+      "existing_declared_references": "",
+      "coverage_effect": "newly_bridged",
+      "world_cores": [
+        {
+          "core": "dist/world/regatta-core.mjs",
+          "stop_id": "ferry",
+          "proposed_kind": "scoped-practice",
+          "proposed_mapping_status": "scoped practice reference",
+          "rationale": "Tests four push strengths (0 to 3) to observe how stronger pushes move the boat faster from rest to winning speed.",
+          "scope_limits": "Single varied push factor across four discrete levels on a straight fixed track; no friction, mass, direction-of-force changes, force-arrow diagrams, or learner-designed experiments."
+        }
+      ],
+      "hard_prerequisites": [],
+      "unmapped_hard_prereq_count_after_world": 0,
+      "prereq_readiness": "root_ready"
+    },
+    {
+      "topic_id": "mt_BFJ-ch_8QU",
+      "topic_name_clean": "Comparing and ordering measurements",
+      "subject": "Mathematics",
+      "domain": "Measurement",
+      "existing_mapping_status": "not yet mapped",
+      "existing_declared_references": "",
+      "coverage_effect": "newly_bridged",
+      "world_cores": [
+        {
+          "core": "dist/world/reed-core.mjs",
+          "stop_id": "marsh",
+          "proposed_kind": "scoped-practice",
+          "proposed_mapping_status": "scoped practice reference",
+          "rationale": "Compares morning and later water heights against a fixed reference clip to report higher, lower, or same.",
+          "scope_limits": "Integer 0..5 post comparisons and one worked 200..250 cm interval-bracketing sketch; does not test symbolic inequalities (<, >, =) or unguided decimal interpolation across varied instruments. sealLetter/giveToDot are story parcel plumbing."
+        }
+      ],
+      "hard_prerequisites": [
+        {
+          "prerequisite_id": "mt_DOe893F6gN",
+          "prerequisite_name_clean": "Choosing measurement units",
+          "existing_csv_status": "scoped practice reference",
+          "in_world_proposal": false,
+          "combined_status": "existing_csv"
+        }
+      ],
+      "unmapped_hard_prereq_count_after_world": 0,
+      "prereq_readiness": "prereqs_already_satisfied"
+    },
+    {
+      "topic_id": "mt_C9ZfT-4cgn",
+      "topic_name_clean": "Commutative Multiplication",
+      "subject": "Mathematics",
+      "domain": "Multiplication & Division",
+      "existing_mapping_status": "not yet mapped",
+      "existing_declared_references": "",
+      "coverage_effect": "newly_bridged",
+      "world_cores": [
+        {
+          "core": "dist/world/supper-core.mjs",
+          "stop_id": "cafe",
+          "proposed_kind": "scoped-practice",
+          "proposed_mapping_status": "scoped practice reference",
+          "rationale": "anotherTable (\"What if?\") explicitly swaps guests and bites (3x2 <-> 2x3, 4x3 <-> 3x4) while keeping the total constant.",
+          "scope_limits": "Small integer products up to 12 across 2..4 plates; no remainders, formal \u00d7/\u00f7 equations, or contrast showing division is non-commutative."
+        }
+      ],
+      "hard_prerequisites": [
+        {
+          "prerequisite_id": "mt_PZ909yPrEC",
+          "prerequisite_name_clean": "Multiplication as repeated addition",
+          "existing_csv_status": "scoped practice reference",
+          "in_world_proposal": true,
+          "combined_status": "existing_csv"
+        }
+      ],
+      "unmapped_hard_prereq_count_after_world": 0,
+      "prereq_readiness": "prereqs_already_satisfied"
+    },
+    {
+      "topic_id": "mt_Cqm8iy48UI",
+      "topic_name_clean": "Reading tables",
+      "subject": "Mathematics",
+      "domain": "Data & Statistics",
+      "existing_mapping_status": "not yet mapped",
+      "existing_declared_references": "",
+      "coverage_effect": "newly_bridged",
+      "world_cores": [
+        {
+          "core": "dist/world/garden-core.mjs",
+          "stop_id": "farm",
+          "proposed_kind": "scoped-practice",
+          "proposed_mapping_status": "scoped practice reference",
+          "rationale": "Reads and filters multi-column weekly observation tables to find the highest recorded count under each schedule.",
+          "scope_limits": "Pre-populated small-integer tables (counts 0..5); learner inspects schedule filters and zero-vs-missing semantics rather than plotting charts, computing averages, or recording multi-month outdoor weather data."
+        }
+      ],
+      "hard_prerequisites": [
+        {
+          "prerequisite_id": "mt_r8XnXwRA6g",
+          "prerequisite_name_clean": "Representing numbers with objects",
+          "existing_csv_status": "scoped practice reference",
+          "in_world_proposal": false,
+          "combined_status": "existing_csv"
+        }
+      ],
+      "unmapped_hard_prereq_count_after_world": 0,
+      "prereq_readiness": "prereqs_already_satisfied"
+    },
+    {
+      "topic_id": "mt_FbDKeLfBCo",
+      "topic_name_clean": "Equivalent fractions",
+      "subject": "Mathematics",
+      "domain": "Fractions",
+      "existing_mapping_status": "scoped practice reference",
+      "existing_declared_references": "ribbon-matches: scoped-practice (dist/ribbon-matches-content.mjs; #workshop/fractions) | ribbon-recut: explanation (dist/ribbon-recut-ui.mjs; #workshop/recut)",
+      "coverage_effect": "reinforced",
+      "world_cores": [
+        {
+          "core": "dist/world/cauldron-core.mjs",
+          "stop_id": "farm",
+          "proposed_kind": "scoped-practice",
+          "proposed_mapping_status": "scoped practice reference",
+          "rationale": "Matches 1/2 using 2 of 4 jug marks (shopA) and 1/3 using 2 of 6 marks (boat).",
+          "scope_limits": "Small ingredient counts (at most 5 per recipe) and five fixed proper fractions on marked jugs; does not require writing symbolic fractions, comparing arbitrary denominators, or fractions above one whole."
+        }
+      ],
+      "hard_prerequisites": [
+        {
+          "prerequisite_id": "mt_MyGblah2yY",
+          "prerequisite_name_clean": "Understanding fractions",
+          "existing_csv_status": "explanation reference",
+          "in_world_proposal": false,
+          "combined_status": "existing_csv"
+        },
+        {
+          "prerequisite_id": "mt_vKcxX6iNOA",
+          "prerequisite_name_clean": "Fraction Notation",
+          "existing_csv_status": "scoped practice reference",
+          "in_world_proposal": false,
+          "combined_status": "existing_csv"
+        }
+      ],
+      "unmapped_hard_prereq_count_after_world": 0,
+      "prereq_readiness": "prereqs_already_satisfied"
+    },
+    {
+      "topic_id": "mt_Hw70LI5xza",
+      "topic_name_clean": "Observation vs Interpretation",
+      "subject": "Science",
+      "domain": "Scientific Inquiry",
+      "existing_mapping_status": "scoped practice reference",
+      "existing_declared_references": "plants: scoped-practice (dist/plant-study-ui.mjs; #living/plants) | rain-paths: explanation (dist/rain-paths-ui.mjs; #science/rain) | fair-test: scoped-practice (dist/fair-test-ui.mjs; #workshop/fair) | water-evidence: scoped-practice (dist/water-evidence-ui.mjs; #science/evidence) | lost-found-board: scoped-practice (dist/lost-found-content.mjs; #post/lost-and-found)",
+      "coverage_effect": "reinforced",
+      "world_cores": [
+        {
+          "core": "dist/world/reed-core.mjs",
+          "stop_id": "marsh",
+          "proposed_kind": "explanation",
+          "proposed_mapping_status": "explanation reference",
+          "rationale": "Scope note distinguishes what the marked post shows (between 200 and 250 cm) from Nuria\u2019s 240 cm estimate inside that interval.",
+          "scope_limits": "Integer 0..5 post comparisons and one worked 200..250 cm interval-bracketing sketch; does not test symbolic inequalities (<, >, =) or unguided decimal interpolation across varied instruments. sealLetter/giveToDot are story parcel plumbing."
+        }
+      ],
+      "hard_prerequisites": [],
+      "unmapped_hard_prereq_count_after_world": 0,
+      "prereq_readiness": "root_ready"
+    },
+    {
+      "topic_id": "mt_KaF0SQvaiu",
+      "topic_name_clean": "Measuring length and height",
+      "subject": "Mathematics",
+      "domain": "Measurement",
+      "existing_mapping_status": "not yet mapped",
+      "existing_declared_references": "",
+      "coverage_effect": "newly_bridged",
+      "world_cores": [
+        {
+          "core": "dist/world/mill-core.mjs",
+          "stop_id": "mill",
+          "proposed_kind": "scoped-practice",
+          "proposed_mapping_status": "scoped practice reference",
+          "rationale": "Measures discrete brook widths and matching planks in equal marked unit spaces.",
+          "scope_limits": "Whole-number unit spaces (1..5) pre-aligned at zero; does not test non-zero ruler alignment, standard cm/m/inch units, or fractional lengths."
+        }
+      ],
+      "hard_prerequisites": [
+        {
+          "prerequisite_id": "mt_uhuxX8sg9f",
+          "prerequisite_name_clean": "Comparing Lengths & Heights",
+          "existing_csv_status": "not yet mapped",
+          "in_world_proposal": true,
+          "combined_status": "proposed_world"
+        }
+      ],
+      "unmapped_hard_prereq_count_after_world": 0,
+      "prereq_readiness": "prereqs_satisfied_with_world"
+    },
+    {
+      "topic_id": "mt_LpSuPgL31x",
+      "topic_name_clean": "Division as equal sharing",
+      "subject": "Mathematics",
+      "domain": "Multiplication & Division",
+      "existing_mapping_status": "scoped practice reference",
+      "existing_declared_references": "cafe: scoped-practice (dist/equal-groups-ui.mjs; #cafe) | bramble: scoped-practice (dist/equal-groups-ui.mjs; #post) | sharing-counter: scoped-practice (dist/sharing-counter-ui.mjs; #cafe/sharing) | parcel-packing: scoped-practice (dist/parcel-packing-ui.mjs; #post/packing)",
+      "coverage_effect": "reinforced",
+      "world_cores": [
+        {
+          "core": "dist/world/supper-core.mjs",
+          "stop_id": "cafe",
+          "proposed_kind": "scoped-practice",
+          "proposed_mapping_status": "scoped practice reference",
+          "rationale": "Shares a total equally across 2 to 4 plates and balances uneven equal-total plates via 1-for-1 moves.",
+          "scope_limits": "Small integer products up to 12 across 2..4 plates; no remainders, formal \u00d7/\u00f7 equations, or contrast showing division is non-commutative."
+        }
+      ],
+      "hard_prerequisites": [
+        {
+          "prerequisite_id": "mt_zuKAX6lcYR",
+          "prerequisite_name_clean": "Subtraction as taking away or separating",
+          "existing_csv_status": "scoped practice reference",
+          "in_world_proposal": false,
+          "combined_status": "existing_csv"
+        }
+      ],
+      "unmapped_hard_prereq_count_after_world": 0,
+      "prereq_readiness": "prereqs_already_satisfied"
+    },
+    {
+      "topic_id": "mt_Lu4H4mbsqO",
+      "topic_name_clean": "Evidence Versus Interpretation",
+      "subject": "History",
+      "domain": "Historical Thinking",
+      "existing_mapping_status": "scoped practice reference",
+      "existing_declared_references": "travelers-archive: scoped-practice (dist/travelers-archive-ui.mjs; #archive)",
+      "coverage_effect": "reinforced",
+      "world_cores": [
+        {
+          "core": "dist/world/archive-core.mjs",
+          "stop_id": "paris",
+          "proposed_kind": "scoped-practice",
+          "proposed_mapping_status": "scoped practice reference",
+          "rationale": "Separates what the print or date cards directly show from unrecorded feelings or street depth (neither).",
+          "scope_limits": "One historical photograph paired with two modern summary date cards and one fictional envelope; does not compare conflicting eyewitness accounts or ask learners to assess author bias independently."
+        }
+      ],
+      "hard_prerequisites": [
+        {
+          "prerequisite_id": "mt_TTzJTF-OkG",
+          "prerequisite_name_clean": "Questioning Historical Sources",
+          "existing_csv_status": "scoped practice reference",
+          "in_world_proposal": true,
+          "combined_status": "existing_csv"
+        },
+        {
+          "prerequisite_id": "mt_VXcua6-txq",
+          "prerequisite_name_clean": "Vocabulary: historical thinking",
+          "existing_csv_status": "not yet mapped",
+          "in_world_proposal": false,
+          "combined_status": "unmapped"
+        },
+        {
+          "prerequisite_id": "mt_wWlZoLQBR6",
+          "prerequisite_name_clean": "Checking Sources Against Each Other",
+          "existing_csv_status": "scoped practice reference",
+          "in_world_proposal": false,
+          "combined_status": "existing_csv"
+        }
+      ],
+      "unmapped_hard_prereq_count_after_world": 1,
+      "prereq_readiness": "unmapped_hard_prereqs_remain"
+    },
+    {
+      "topic_id": "mt_Oru08pKlxd",
+      "topic_name_clean": "How Shadows Form",
+      "subject": "Science",
+      "domain": "Waves, Light & Sound",
+      "existing_mapping_status": "explanation reference",
+      "existing_declared_references": "shadow-theatre: explanation (dist/shadow-theatre-ui.mjs; #loft/shadows)",
+      "coverage_effect": "reinforced",
+      "world_cores": [
+        {
+          "core": "dist/world/shadow-core.mjs",
+          "stop_id": "farm",
+          "proposed_kind": "scoped-practice",
+          "proposed_mapping_status": "scoped practice reference",
+          "rationale": "Demonstrates that blocking a light source with an opaque puppet casts a shadow directly opposite the lamp.",
+          "scope_limits": "Lateral lamp translation only with fixed puppet distance and opaque hat/puppet; does not vary object-to-lamp distance (shadow size), material transparency, or daily/seasonal sun motion."
+        }
+      ],
+      "hard_prerequisites": [
+        {
+          "prerequisite_id": "mt_4i-FKXDDXh",
+          "prerequisite_name_clean": "Light & Seeing in the Dark",
+          "existing_csv_status": "not yet mapped",
+          "in_world_proposal": false,
+          "combined_status": "unmapped"
+        },
+        {
+          "prerequisite_id": "mt_p6frRFuxS6",
+          "prerequisite_name_clean": "Transparent, Translucent & Opaque",
+          "existing_csv_status": "not yet mapped",
+          "in_world_proposal": false,
+          "combined_status": "unmapped"
+        },
+        {
+          "prerequisite_id": "mt_YPSx5pbpVl",
+          "prerequisite_name_clean": "Light & Sound Vocabulary",
+          "existing_csv_status": "not yet mapped",
+          "in_world_proposal": false,
+          "combined_status": "unmapped"
+        }
+      ],
+      "unmapped_hard_prereq_count_after_world": 3,
+      "prereq_readiness": "unmapped_hard_prereqs_remain"
+    },
+    {
+      "topic_id": "mt_PZ909yPrEC",
+      "topic_name_clean": "Multiplication as repeated addition",
+      "subject": "Mathematics",
+      "domain": "Multiplication & Division",
+      "existing_mapping_status": "scoped practice reference",
+      "existing_declared_references": "living: scoped-practice (dist/living-adaptive-content.mjs; #living) | cafe: scoped-practice (dist/cafe-core.mjs; #cafe) | bramble: scoped-practice (dist/post-rival-generator.mjs; #post) | cafe: explanation (dist/equal-groups-ui.mjs; #cafe) | bramble: explanation (dist/equal-groups-ui.mjs; #post) | whole-batches: scoped-practice (dist/whole-batches-ui.mjs; #cafe/batches)",
+      "coverage_effect": "reinforced",
+      "world_cores": [
+        {
+          "core": "dist/world/birthday-core.mjs",
+          "stop_id": "cafe",
+          "proposed_kind": "scoped-practice",
+          "proposed_mapping_status": "scoped practice reference",
+          "rationale": "Builds target volumes by repeating 50 mL scoops and whole-pair batches (100 + 100, 150 + 150).",
+          "scope_limits": "Even guest counts (2, 4, 6), fixed 2:3 batch (100 mL / 150 mL), 50 mL steps, and 500 mL ceiling; does not introduce symbolic ratio notation, non-integer scaling, or litre-to-millilitre conversion."
+        },
+        {
+          "core": "dist/world/supper-core.mjs",
+          "stop_id": "cafe",
+          "proposed_kind": "scoped-practice",
+          "proposed_mapping_status": "scoped practice reference",
+          "rationale": "Builds guests equal plates of bites puffs (2x2, 3x2, 2x3, 4x3) by scooping onto each plate.",
+          "scope_limits": "Small integer products up to 12 across 2..4 plates; no remainders, formal \u00d7/\u00f7 equations, or contrast showing division is non-commutative."
+        }
+      ],
+      "hard_prerequisites": [
+        {
+          "prerequisite_id": "mt_OvyoRo47K-",
+          "prerequisite_name_clean": "Addition as combining or putting together two",
+          "existing_csv_status": "scoped practice reference",
+          "in_world_proposal": false,
+          "combined_status": "existing_csv"
+        }
+      ],
+      "unmapped_hard_prereq_count_after_world": 0,
+      "prereq_readiness": "prereqs_already_satisfied"
+    },
+    {
+      "topic_id": "mt_PpWSHA-0kv",
+      "topic_name_clean": "Addition and subtraction strategies",
+      "subject": "Mathematics",
+      "domain": "Addition & Subtraction",
+      "existing_mapping_status": "not yet mapped",
+      "existing_declared_references": "",
+      "coverage_effect": "newly_bridged",
+      "world_cores": [
+        {
+          "core": "dist/world/clockwork-core.mjs",
+          "stop_id": "farm",
+          "proposed_kind": "scoped-practice",
+          "proposed_mapping_status": "scoped practice reference",
+          "rationale": "Counts forward (0->3, 1->2, 0->5) and backward (5->1, 4->2) along numbered stops to match gap distance.",
+          "scope_limits": "Integer gaps from 1 to 5 on a 0..5 track with one turn-count input per round; no symbolic equations, no multi-step command list, loops, or editable program (do not map to Computing/programming topics)."
+        }
+      ],
+      "hard_prerequisites": [
+        {
+          "prerequisite_id": "mt_OvyoRo47K-",
+          "prerequisite_name_clean": "Addition as combining or putting together two",
+          "existing_csv_status": "scoped practice reference",
+          "in_world_proposal": false,
+          "combined_status": "existing_csv"
+        },
+        {
+          "prerequisite_id": "mt_sYpKWbq5ra",
+          "prerequisite_name_clean": "One More Each Time",
+          "existing_csv_status": "not yet mapped",
+          "in_world_proposal": false,
+          "combined_status": "unmapped"
+        },
+        {
+          "prerequisite_id": "mt_zuKAX6lcYR",
+          "prerequisite_name_clean": "Subtraction as taking away or separating",
+          "existing_csv_status": "scoped practice reference",
+          "in_world_proposal": false,
+          "combined_status": "existing_csv"
+        }
+      ],
+      "unmapped_hard_prereq_count_after_world": 1,
+      "prereq_readiness": "unmapped_hard_prereqs_remain"
+    },
+    {
+      "topic_id": "mt_TTzJTF-OkG",
+      "topic_name_clean": "Questioning Historical Sources",
+      "subject": "History",
+      "domain": "Historical Thinking",
+      "existing_mapping_status": "scoped practice reference",
+      "existing_declared_references": "travelers-archive: scoped-practice (dist/travelers-archive-ui.mjs; #archive) | source-trail: scoped-practice (dist/source-trail-content.mjs; #workshop/sources)",
+      "coverage_effect": "reinforced",
+      "world_cores": [
+        {
+          "core": "dist/world/archive-core.mjs",
+          "stop_id": "paris",
+          "proposed_kind": "explanation",
+          "proposed_mapping_status": "explanation reference",
+          "rationale": "Source panel records museum provenance, distinguishes production date from photograph moment, and states each record\u2019s limits.",
+          "scope_limits": "One historical photograph paired with two modern summary date cards and one fictional envelope; does not compare conflicting eyewitness accounts or ask learners to assess author bias independently."
+        }
+      ],
+      "hard_prerequisites": [
+        {
+          "prerequisite_id": "mt_2GDBmKCJxs",
+          "prerequisite_name_clean": "Different Accounts of the Same Event",
+          "existing_csv_status": "not yet mapped",
+          "in_world_proposal": false,
+          "combined_status": "unmapped"
+        },
+        {
+          "prerequisite_id": "mt_VXcua6-txq",
+          "prerequisite_name_clean": "Vocabulary: historical thinking",
+          "existing_csv_status": "not yet mapped",
+          "in_world_proposal": false,
+          "combined_status": "unmapped"
+        }
+      ],
+      "unmapped_hard_prereq_count_after_world": 2,
+      "prereq_readiness": "unmapped_hard_prereqs_remain"
+    },
+    {
+      "topic_id": "mt_WXW0hjNhph",
+      "topic_name_clean": "Patterns & Sequences",
+      "subject": "Mathematics",
+      "domain": "Geometry",
+      "existing_mapping_status": "not yet mapped",
+      "existing_declared_references": "",
+      "coverage_effect": "newly_bridged",
+      "world_cores": [
+        {
+          "core": "dist/world/ribbon-core.mjs",
+          "stop_id": "ribbon",
+          "proposed_kind": "scoped-practice",
+          "proposed_mapping_status": "scoped practice reference",
+          "rationale": "Identifies repeating cores (AB, AAB, ABC), spots and repairs the earliest break (firstTangle), and extends missing slots.",
+          "scope_limits": "Fixed three-colour palette and three authored repeating-unit cases plus free play; no numeric sequences, growing patterns, staff notation, or pitch-matching checks."
+        }
+      ],
+      "hard_prerequisites": [],
+      "unmapped_hard_prereq_count_after_world": 0,
+      "prereq_readiness": "root_ready"
+    },
+    {
+      "topic_id": "mt_Wa44s-f8Ws",
+      "topic_name_clean": "Simple tests and experiments",
+      "subject": "Science",
+      "domain": "Scientific Inquiry",
+      "existing_mapping_status": "not yet mapped",
+      "existing_declared_references": "",
+      "coverage_effect": "newly_bridged",
+      "world_cores": [
+        {
+          "core": "dist/world/regatta-core.mjs",
+          "stop_id": "ferry",
+          "proposed_kind": "scoped-practice",
+          "proposed_mapping_status": "scoped practice reference",
+          "rationale": "Runs simple comparative wind trials and uses observed race outcomes to choose a winning or matching push.",
+          "scope_limits": "Single varied push factor across four discrete levels on a straight fixed track; no friction, mass, direction-of-force changes, force-arrow diagrams, or learner-designed experiments."
+        }
+      ],
+      "hard_prerequisites": [
+        {
+          "prerequisite_id": "mt_vJO5Bxk4z-",
+          "prerequisite_name_clean": "Observing with simple equipment",
+          "existing_csv_status": "not yet mapped",
+          "in_world_proposal": false,
+          "combined_status": "unmapped"
+        }
+      ],
+      "unmapped_hard_prereq_count_after_world": 1,
+      "prereq_readiness": "unmapped_hard_prereqs_remain"
+    },
+    {
+      "topic_id": "mt_ZFwPZaDJ0_",
+      "topic_name_clean": "Recording Data",
+      "subject": "Science",
+      "domain": "Scientific Inquiry",
+      "existing_mapping_status": "scoped practice reference",
+      "existing_declared_references": "workshop: scoped-practice (dist/learning-invitations.mjs; #workshop) | plants: scoped-practice (dist/plant-study-ui.mjs; #living/plants) | field-notebook: scoped-practice (dist/field-notebook-ui.mjs; #living/notebook) | rain-paths: scoped-practice (dist/rain-paths-ui.mjs; #science/rain) | rain-notebook: scoped-practice (dist/rain-notebook-ui.mjs; #living/notebook/rain) | fair-test: scoped-practice (dist/fair-test-ui.mjs; #workshop/fair)",
+      "coverage_effect": "reinforced",
+      "world_cores": [
+        {
+          "core": "dist/world/garden-core.mjs",
+          "stop_id": "farm",
+          "proposed_kind": "scoped-practice",
+          "proposed_mapping_status": "scoped practice reference",
+          "rationale": "Distinguishes a true zero observation from skipped schedule slots and lost/missing table records.",
+          "scope_limits": "Pre-populated small-integer tables (counts 0..5); learner inspects schedule filters and zero-vs-missing semantics rather than plotting charts, computing averages, or recording multi-month outdoor weather data."
+        }
+      ],
+      "hard_prerequisites": [
+        {
+          "prerequisite_id": "mt_Wa44s-f8Ws",
+          "prerequisite_name_clean": "Simple tests and experiments",
+          "existing_csv_status": "not yet mapped",
+          "in_world_proposal": true,
+          "combined_status": "proposed_world"
+        }
+      ],
+      "unmapped_hard_prereq_count_after_world": 0,
+      "prereq_readiness": "prereqs_satisfied_with_world"
+    },
+    {
+      "topic_id": "mt_cFltwUQi-d",
+      "topic_name_clean": "Fractions of amounts",
+      "subject": "Mathematics",
+      "domain": "Fractions",
+      "existing_mapping_status": "scoped practice reference",
+      "existing_declared_references": "sharing-counter: scoped-practice (dist/sharing-counter-ui.mjs; #cafe/sharing)",
+      "coverage_effect": "reinforced",
+      "world_cores": [
+        {
+          "core": "dist/world/cauldron-core.mjs",
+          "stop_id": "farm",
+          "proposed_kind": "scoped-practice",
+          "proposed_mapping_status": "scoped practice reference",
+          "rationale": "Measures unit and non-unit fractions (1/2, 2/3, 3/4, 1/3) of a marked jug capacity.",
+          "scope_limits": "Small ingredient counts (at most 5 per recipe) and five fixed proper fractions on marked jugs; does not require writing symbolic fractions, comparing arbitrary denominators, or fractions above one whole."
+        }
+      ],
+      "hard_prerequisites": [
+        {
+          "prerequisite_id": "mt_g3W0mdADVu",
+          "prerequisite_name_clean": "Finding halves and quarters",
+          "existing_csv_status": "authored task reference",
+          "in_world_proposal": false,
+          "combined_status": "existing_csv"
+        },
+        {
+          "prerequisite_id": "mt_-hTTat0mBR",
+          "prerequisite_name_clean": "What Is a Half?",
+          "existing_csv_status": "authored task reference",
+          "in_world_proposal": true,
+          "combined_status": "existing_csv"
+        },
+        {
+          "prerequisite_id": "mt_vKcxX6iNOA",
+          "prerequisite_name_clean": "Fraction Notation",
+          "existing_csv_status": "scoped practice reference",
+          "in_world_proposal": false,
+          "combined_status": "existing_csv"
+        }
+      ],
+      "unmapped_hard_prereq_count_after_world": 0,
+      "prereq_readiness": "prereqs_already_satisfied"
+    },
+    {
+      "topic_id": "mt_cPZwlUk8Nd",
+      "topic_name_clean": "Coin Values",
+      "subject": "Mathematics",
+      "domain": "Measurement",
+      "existing_mapping_status": "explanation reference",
+      "existing_declared_references": "coin-counter: explanation (dist/coin-counter-ui.mjs; #workshop/coins)",
+      "coverage_effect": "reinforced",
+      "world_cores": [
+        {
+          "core": "dist/world/orchard-core.mjs",
+          "stop_id": "cafe",
+          "proposed_kind": "explanation",
+          "proposed_mapping_status": "explanation reference",
+          "rationale": "Displays and names penny (1c), nickel (5c), and dime (10c) values during stall exchanges.",
+          "scope_limits": "Three fixed single-item stalls within 10c using 1c, 5c, and 10c US cent coins; no multi-item totals, quarters, bills, decimal currency notation, or \u00a3/p currency."
+        }
+      ],
+      "hard_prerequisites": [
+        {
+          "prerequisite_id": "mt_fR0UtsSREU",
+          "prerequisite_name_clean": "Reading and writing numbers to 20",
+          "existing_csv_status": "not yet mapped",
+          "in_world_proposal": false,
+          "combined_status": "unmapped"
+        }
+      ],
+      "unmapped_hard_prereq_count_after_world": 1,
+      "prereq_readiness": "unmapped_hard_prereqs_remain"
+    },
+    {
+      "topic_id": "mt_cqSf213hSa",
+      "topic_name_clean": "Measuring length",
+      "subject": "Mathematics",
+      "domain": "Measurement",
+      "existing_mapping_status": "authored task reference",
+      "existing_declared_references": "numbers: authored-task (dist/broad-content.mjs; #checkin/measurement) | cartographer: scoped-practice (dist/cartographer-ui.mjs; #workshop/maps)",
+      "coverage_effect": "reinforced",
+      "world_cores": [
+        {
+          "core": "dist/world/mill-core.mjs",
+          "stop_id": "mill",
+          "proposed_kind": "scoped-practice",
+          "proposed_mapping_status": "scoped practice reference",
+          "rationale": "Counts contiguous equal-sized spaces from a shared zero mark without gaps or overlaps.",
+          "scope_limits": "Whole-number unit spaces (1..5) pre-aligned at zero; does not test non-zero ruler alignment, standard cm/m/inch units, or fractional lengths."
+        }
+      ],
+      "hard_prerequisites": [
+        {
+          "prerequisite_id": "mt_KaF0SQvaiu",
+          "prerequisite_name_clean": "Measuring length and height",
+          "existing_csv_status": "not yet mapped",
+          "in_world_proposal": true,
+          "combined_status": "proposed_world"
+        }
+      ],
+      "unmapped_hard_prereq_count_after_world": 0,
+      "prereq_readiness": "prereqs_satisfied_with_world"
+    },
+    {
+      "topic_id": "mt_ezc2m_0dzN",
+      "topic_name_clean": "Finding a missing number in addition",
+      "subject": "Mathematics",
+      "domain": "Addition & Subtraction",
+      "existing_mapping_status": "not yet mapped",
+      "existing_declared_references": "",
+      "coverage_effect": "newly_bridged",
+      "world_cores": [
+        {
+          "core": "dist/world/loft-core.mjs",
+          "stop_id": "cafe",
+          "proposed_kind": "scoped-practice",
+          "proposed_mapping_status": "scoped practice reference",
+          "rationale": "Worked demo (bunDemo) explicitly models making change as finding the missing addend from 6 to 10.",
+          "scope_limits": "Two fixed single-instance transfer checks (one 100/150 mL pair and one 6c-from-10c change problem with 1c/5c coins); offers() and canCelebrate() are story-gating infrastructure with no curriculum claim."
+        }
+      ],
+      "hard_prerequisites": [
+        {
+          "prerequisite_id": "mt_OvyoRo47K-",
+          "prerequisite_name_clean": "Addition as combining or putting together two",
+          "existing_csv_status": "scoped practice reference",
+          "in_world_proposal": false,
+          "combined_status": "existing_csv"
+        },
+        {
+          "prerequisite_id": "mt_zuKAX6lcYR",
+          "prerequisite_name_clean": "Subtraction as taking away or separating",
+          "existing_csv_status": "scoped practice reference",
+          "in_world_proposal": false,
+          "combined_status": "existing_csv"
+        }
+      ],
+      "unmapped_hard_prereq_count_after_world": 0,
+      "prereq_readiness": "prereqs_already_satisfied"
+    },
+    {
+      "topic_id": "mt_go5i87u2b9",
+      "topic_name_clean": "Seasonal changes",
+      "subject": "Science",
+      "domain": "Earth's Systems",
+      "existing_mapping_status": "not yet mapped",
+      "existing_declared_references": "",
+      "coverage_effect": "newly_bridged",
+      "world_cores": [
+        {
+          "core": "dist/world/garden-core.mjs",
+          "stop_id": "farm",
+          "proposed_kind": "explanation",
+          "proposed_mapping_status": "explanation reference",
+          "rationale": "Maps calendar months to spring, summer, autumn, and winter pages with brief seasonal plant captions.",
+          "scope_limits": "Pre-populated small-integer tables (counts 0..5); learner inspects schedule filters and zero-vs-missing semantics rather than plotting charts, computing averages, or recording multi-month outdoor weather data."
+        }
+      ],
+      "hard_prerequisites": [],
+      "unmapped_hard_prereq_count_after_world": 0,
+      "prereq_readiness": "root_ready"
+    },
+    {
+      "topic_id": "mt_h0gJcSuwdL",
+      "topic_name_clean": "Ratio Problems",
+      "subject": "Mathematics",
+      "domain": "Ratio & Proportion",
+      "existing_mapping_status": "not yet mapped",
+      "existing_declared_references": "",
+      "coverage_effect": "newly_bridged",
+      "world_cores": [
+        {
+          "core": "dist/world/birthday-core.mjs",
+          "stop_id": "cafe",
+          "proposed_kind": "scoped-practice",
+          "proposed_mapping_status": "scoped practice reference",
+          "rationale": "Preserves the fixed relative size of two quantities (100 mL to 150 mL) across multiple guest pairs and rejects equal-addition scaling.",
+          "scope_limits": "Even guest counts (2, 4, 6), fixed 2:3 batch (100 mL / 150 mL), 50 mL steps, and 500 mL ceiling; does not introduce symbolic ratio notation, non-integer scaling, or litre-to-millilitre conversion."
+        }
+      ],
+      "hard_prerequisites": [
+        {
+          "prerequisite_id": "mt_ePXg_XyCKU",
+          "prerequisite_name_clean": "Bar Models for Ratios",
+          "existing_csv_status": "not yet mapped",
+          "in_world_proposal": false,
+          "combined_status": "unmapped"
+        },
+        {
+          "prerequisite_id": "mt_ESgc4YBw-a",
+          "prerequisite_name_clean": "Percentages",
+          "existing_csv_status": "not yet mapped",
+          "in_world_proposal": false,
+          "combined_status": "unmapped"
+        },
+        {
+          "prerequisite_id": "mt_U4cIBXVug4",
+          "prerequisite_name_clean": "Multiplicative Comparison",
+          "existing_csv_status": "scoped practice reference",
+          "in_world_proposal": false,
+          "combined_status": "existing_csv"
+        }
+      ],
+      "unmapped_hard_prereq_count_after_world": 2,
+      "prereq_readiness": "unmapped_hard_prereqs_remain"
+    },
+    {
+      "topic_id": "mt_qZro923zvz",
+      "topic_name_clean": "Light Travels in Straight Lines",
+      "subject": "Science",
+      "domain": "Waves, Light & Sound",
+      "existing_mapping_status": "not yet mapped",
+      "existing_declared_references": "",
+      "coverage_effect": "newly_bridged",
+      "world_cores": [
+        {
+          "core": "dist/world/shadow-core.mjs",
+          "stop_id": "farm",
+          "proposed_kind": "scoped-practice",
+          "proposed_mapping_status": "scoped practice reference",
+          "rationale": "Aligns a cast shadow with a target across a fixed puppet by predicting the opposite-side straight-line ray projection.",
+          "scope_limits": "Lateral lamp translation only with fixed puppet distance and opaque hat/puppet; does not vary object-to-lamp distance (shadow size), material transparency, or daily/seasonal sun motion."
+        }
+      ],
+      "hard_prerequisites": [
+        {
+          "prerequisite_id": "mt_6w2g7aoPgz",
+          "prerequisite_name_clean": "How We See Objects",
+          "existing_csv_status": "not yet mapped",
+          "in_world_proposal": false,
+          "combined_status": "unmapped"
+        },
+        {
+          "prerequisite_id": "mt_Oru08pKlxd",
+          "prerequisite_name_clean": "How Shadows Form",
+          "existing_csv_status": "explanation reference",
+          "in_world_proposal": true,
+          "combined_status": "existing_csv"
+        },
+        {
+          "prerequisite_id": "mt_SFOSbVnrJ8",
+          "prerequisite_name_clean": "Wave Behaviour Vocabulary",
+          "existing_csv_status": "not yet mapped",
+          "in_world_proposal": false,
+          "combined_status": "unmapped"
+        }
+      ],
+      "unmapped_hard_prereq_count_after_world": 2,
+      "prereq_readiness": "unmapped_hard_prereqs_remain"
+    },
+    {
+      "topic_id": "mt_qeZYF6HZ4o",
+      "topic_name_clean": "Positional Language",
+      "subject": "Mathematics",
+      "domain": "Geometry",
+      "existing_mapping_status": "not yet mapped",
+      "existing_declared_references": "",
+      "coverage_effect": "newly_bridged",
+      "world_cores": [
+        {
+          "core": "dist/world/quay-core.mjs",
+          "stop_id": "saules",
+          "proposed_kind": "scoped-practice",
+          "proposed_mapping_status": "scoped practice reference",
+          "rationale": "Locates target windows using above, below, and one-house left/right relative to named facade signs.",
+          "scope_limits": "Viewer-relative 3x2 landmark addressing only; uses neither numeric (x, y) coordinate pairs nor rotation/turn angles."
+        }
+      ],
+      "hard_prerequisites": [],
+      "unmapped_hard_prereq_count_after_world": 0,
+      "prereq_readiness": "root_ready"
+    },
+    {
+      "topic_id": "mt_qgb76wHN2X",
+      "topic_name_clean": "Fair testing",
+      "subject": "Science",
+      "domain": "Scientific Inquiry",
+      "existing_mapping_status": "scoped practice reference",
+      "existing_declared_references": "workshop: scoped-practice (dist/learning-invitations.mjs; #workshop) | plants: scoped-practice (dist/plant-study-ui.mjs; #living/plants) | rain-paths: scoped-practice (dist/rain-paths-ui.mjs; #science/rain) | fair-test: scoped-practice (dist/fair-test-ui.mjs; #workshop/fair)",
+      "coverage_effect": "reinforced",
+      "world_cores": [
+        {
+          "core": "dist/world/regatta-core.mjs",
+          "stop_id": "ferry",
+          "proposed_kind": "scoped-practice",
+          "proposed_mapping_status": "scoped practice reference",
+          "rationale": "Holds start line, course distance, duck speed, and clock fixed while changing only wind strength.",
+          "scope_limits": "Single varied push factor across four discrete levels on a straight fixed track; no friction, mass, direction-of-force changes, force-arrow diagrams, or learner-designed experiments."
+        }
+      ],
+      "hard_prerequisites": [
+        {
+          "prerequisite_id": "mt_Wa44s-f8Ws",
+          "prerequisite_name_clean": "Simple tests and experiments",
+          "existing_csv_status": "not yet mapped",
+          "in_world_proposal": true,
+          "combined_status": "proposed_world"
+        }
+      ],
+      "unmapped_hard_prereq_count_after_world": 0,
+      "prereq_readiness": "prereqs_satisfied_with_world"
+    },
+    {
+      "topic_id": "mt_uhuxX8sg9f",
+      "topic_name_clean": "Comparing Lengths & Heights",
+      "subject": "Mathematics",
+      "domain": "Measurement",
+      "existing_mapping_status": "not yet mapped",
+      "existing_declared_references": "",
+      "coverage_effect": "newly_bridged",
+      "world_cores": [
+        {
+          "core": "dist/world/mill-core.mjs",
+          "stop_id": "mill",
+          "proposed_kind": "scoped-practice",
+          "proposed_mapping_status": "scoped practice reference",
+          "rationale": "Directly compares plank length against gap span as too short, exact fit, or longer than needed.",
+          "scope_limits": "Whole-number unit spaces (1..5) pre-aligned at zero; does not test non-zero ruler alignment, standard cm/m/inch units, or fractional lengths."
+        }
+      ],
+      "hard_prerequisites": [
+        {
+          "prerequisite_id": "mt_NtJYlJdUe9",
+          "prerequisite_name_clean": "Measurable Attributes of Objects",
+          "existing_csv_status": "not yet mapped",
+          "in_world_proposal": false,
+          "combined_status": "unmapped"
+        }
+      ],
+      "unmapped_hard_prereq_count_after_world": 1,
+      "prereq_readiness": "unmapped_hard_prereqs_remain"
+    },
+    {
+      "topic_id": "mt_yqAL6O5i_v",
+      "topic_name_clean": "Counting objects to 20",
+      "subject": "Mathematics",
+      "domain": "Counting & Cardinality",
+      "existing_mapping_status": "not yet mapped",
+      "existing_declared_references": "",
+      "coverage_effect": "newly_bridged",
+      "world_cores": [
+        {
+          "core": "dist/world/cauldron-core.mjs",
+          "stop_id": "farm",
+          "proposed_kind": "scoped-practice",
+          "proposed_mapping_status": "scoped practice reference",
+          "rationale": "Collects and counts exact small ingredient quantities (1 to 3 of each type, 3 to 5 total) into the cauldron.",
+          "scope_limits": "Small ingredient counts (at most 5 per recipe) and five fixed proper fractions on marked jugs; does not require writing symbolic fractions, comparing arbitrary denominators, or fractions above one whole."
+        }
+      ],
+      "hard_prerequisites": [
+        {
+          "prerequisite_id": "mt_dmNvjroCPT",
+          "prerequisite_name_clean": "How Many in Total?",
+          "existing_csv_status": "not yet mapped",
+          "in_world_proposal": false,
+          "combined_status": "unmapped"
+        },
+        {
+          "prerequisite_id": "mt_WcfaSfVT33",
+          "prerequisite_name_clean": "One-to-one counting",
+          "existing_csv_status": "not yet mapped",
+          "in_world_proposal": false,
+          "combined_status": "unmapped"
+        }
+      ],
+      "unmapped_hard_prereq_count_after_world": 2,
+      "prereq_readiness": "unmapped_hard_prereqs_remain"
+    }
+  ],
+  "candidate_topics_supplement": [
+    {
+      "topic_id": "mt_2mb17lUCPD",
+      "topic_name_clean": "Creating and shaping musical sound",
+      "subject": "Performing Arts",
+      "domain": "Music",
+      "taxonomy_source": "marble-supplement (d0e6832)",
+      "world_cores": [
+        {
+          "core": "dist/world/ribbon-core.mjs",
+          "stop_id": "ribbon",
+          "proposed_kind": "explanation",
+          "proposed_mapping_status": "supplement candidate (d0e6832)",
+          "rationale": "Free ribbon composition maps three fixed triad pitches (C4, E4, G4) to ordered colours that Bramble hums back.",
+          "scope_limits": "Fixed three-colour palette and three authored repeating-unit cases plus free play; no numeric sequences, growing patterns, staff notation, or pitch-matching checks."
+        }
+      ],
+      "hard_prerequisites": []
+    },
+    {
+      "topic_id": "mt_SOM6Imm2sO",
+      "topic_name_clean": "Reading between scale marks",
+      "subject": "Mathematics",
+      "domain": "Measurement",
+      "taxonomy_source": "marble-supplement (d0e6832)",
+      "world_cores": [
+        {
+          "core": "dist/world/reed-core.mjs",
+          "stop_id": "marsh",
+          "proposed_kind": "explanation",
+          "proposed_mapping_status": "supplement candidate (d0e6832)",
+          "rationale": "frameMark() directly models bracketing an unmarked reading (240 cm) between adjacent 50 cm scale ticks (200 and 250 cm).",
+          "scope_limits": "Integer 0..5 post comparisons and one worked 200..250 cm interval-bracketing sketch; does not test symbolic inequalities (<, >, =) or unguided decimal interpolation across varied instruments. sealLetter/giveToDot are story parcel plumbing."
+        }
+      ],
+      "hard_prerequisites": [
+        {
+          "prerequisite_id": "mt_6oxQPNLHNv",
+          "prerequisite_name_clean": "Calculating with measurements",
+          "existing_csv_status": "scoped practice reference"
+        },
+        {
+          "prerequisite_id": "mt_DOe893F6gN",
+          "prerequisite_name_clean": "Choosing measurement units",
+          "existing_csv_status": "scoped practice reference"
+        }
+      ]
+    }
+  ],
+  "existing_mapped_topics_helped": [
+    {
+      "existing_topic_id": "mt_-p_xp4hMvh",
+      "existing_topic_name_clean": "Friction & Surfaces",
+      "existing_mapping_status": "scoped practice reference",
+      "newly_bridged_hard_prereqs": [
+        {
+          "topic_id": "mt_B3W5EfimJw",
+          "name_clean": "Pushes & Pulls"
+        }
+      ]
+    },
+    {
+      "existing_topic_id": "mt_6oxQPNLHNv",
+      "existing_topic_name_clean": "Calculating with measurements",
+      "existing_mapping_status": "scoped practice reference",
+      "newly_bridged_hard_prereqs": [
+        {
+          "topic_id": "mt_BFJ-ch_8QU",
+          "name_clean": "Comparing and ordering measurements"
+        }
+      ]
+    },
+    {
+      "existing_topic_id": "mt_DOe893F6gN",
+      "existing_topic_name_clean": "Choosing measurement units",
+      "existing_mapping_status": "scoped practice reference",
+      "newly_bridged_hard_prereqs": [
+        {
+          "topic_id": "mt_KaF0SQvaiu",
+          "name_clean": "Measuring length and height"
+        }
+      ]
+    },
+    {
+      "existing_topic_id": "mt_ZFwPZaDJ0_",
+      "existing_topic_name_clean": "Recording Data",
+      "existing_mapping_status": "scoped practice reference",
+      "newly_bridged_hard_prereqs": [
+        {
+          "topic_id": "mt_Wa44s-f8Ws",
+          "name_clean": "Simple tests and experiments"
+        }
+      ]
+    },
+    {
+      "existing_topic_id": "mt_cqSf213hSa",
+      "existing_topic_name_clean": "Measuring length",
+      "existing_mapping_status": "authored task reference",
+      "newly_bridged_hard_prereqs": [
+        {
+          "topic_id": "mt_KaF0SQvaiu",
+          "name_clean": "Measuring length and height"
+        }
+      ]
+    },
+    {
+      "existing_topic_id": "mt_qgb76wHN2X",
+      "existing_topic_name_clean": "Fair testing",
+      "existing_mapping_status": "scoped practice reference",
+      "newly_bridged_hard_prereqs": [
+        {
+          "topic_id": "mt_Wa44s-f8Ws",
+          "name_clean": "Simple tests and experiments"
+        }
+      ]
+    }
+  ],
+  "open_decisions": [
+    "Should Astra/Codex register the 11 zero-prerequisite-gap newly bridged topics in curriculum/atlas.json first, holding the 7 topics with remaining unmapped hard prerequisites for prerequisite-chain review?",
+    "Should Willowbank world modules be registered in curriculum/atlas.json under one grouped game entry (world) or one entry per valley stop/activity matching existing manualReferences?",
+    "Should the two d0e6832 supplement matches (mt_SOM6Imm2sO for reed-core frameMark and mt_2mb17lUCPD for ribbon-core melody playback) wait for supplement registration tooling or stay tracked in an addendum beside topic-coverage.csv?",
+    "Should non-core interactive scenes (storm-song.mjs, windows.mjs) receive a follow-up audit once their state logic is extracted or kept strictly decorative/sensory?"
+  ]
+}
