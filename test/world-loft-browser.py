@@ -492,6 +492,48 @@ def morning(page, kept):
     assert first['records'](page) == before
 
 
+def repainted(page):
+    """Wait two frames, so the browser has had its chance to move focus."""
+    page.evaluate('() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)))')
+
+
+def temporary_show(browser, origin):
+    """Temporary play reaches Page 1 and offers a show, but never promises the magpie."""
+    context = browser.new_context(has_touch=True, service_workers='block', viewport={'width': 1024, 'height': 768})
+    page = context.new_page()
+    page.set_default_timeout(15000)
+    farm['begin'](page, origin)
+    farm['explore'](page)
+    first['open_story'](page)
+    for label in ('Morning at the farm', 'Read the label', 'Keep it safe', 'Welcome-back supper', 'Serve supper'):
+        first['story_action'](page, label)
+    for number in range(1, 7):
+        if number > 1:
+            page.locator('#counter-next').tap()
+        page.locator('#counter-together').tap()
+        page.locator('#counter-go').tap()
+        expect(page.locator('#counter-reply')).to_have_attribute('data-result', 'served')
+    page.locator('#counter-next').tap()
+    first['story_action'](page, 'Follow Dot')
+    first['story_action'](page, 'Read the old map')
+    tonight = '“Your show’s on the bill for tonight!” says Dot. “Play it as often as you like.”'
+    page.locator('#page-show').tap()
+    page.locator('#loft-share').tap()
+    expect(page.locator('#loft-invite')).to_have_text(tonight)
+    expect(page.locator('#loft-play')).to_be_focused()
+    expect(page.locator('#loft-magpie')).to_be_hidden()
+    page.locator('#loft-close').tap()
+    expect(page.locator('#page-show')).to_be_focused()
+    page.locator('#page-show').tap()
+    expect(page.locator('#loft-invite')).to_have_text(tonight)
+    expect(page.locator('#loft-share')).to_be_hidden()
+    expect(page.locator('#loft-magpie')).to_be_hidden()
+    page.keyboard.press('Escape')
+    expect(page.locator('#page-show')).to_be_focused()
+    assert farm['get_farms'](page) == []
+    context.close()
+
+
 def early_play(browser, origin):
     page = browser.new_page(has_touch=True, viewport={'width': 480, 'height': 320},
                             service_workers='block', reduced_motion='reduce')
@@ -539,14 +581,28 @@ def early_play(browser, origin):
             page.locator('[data-coin="5"]').tap()
             page.locator('#loft summary:visible').tap()
             expect(page.locator('#loft-dish')).to_contain_text('11¢')
-            page.locator('#loft-undo').tap()
+            # Undo disables itself on the last coin; the keyboard keeps its place.
+            page.locator('#loft-undo').press('Enter')
+            repainted(page)
+            expect(page.locator('#loft-undo')).to_be_disabled()
+            expect(page.locator('[data-coin="1"]')).to_be_focused()
             for _ in range(4):
                 page.locator('[data-coin="1"]').tap()
             expect(page.locator('#loft-dish')).to_contain_text('Just right')
             bakers_change(page, kept=False)
+            # Pip's dish is its own: the ticket dish is as the player left it.
+            expect(page.locator('#loft-dish')).to_contain_text('1 + 1 + 1 + 1 = 4¢')
         if door == 'Audience':
             expect(page.locator('#loft tbody td')).to_have_text([
                 '0 seen', '– No check', '– No check', '? Lost', '– No check', '– No check'])
+            # The worked example names its own plan and leaves the chosen one alone.
+            tap(page, 'Tea')
+            tea = ['– No check', '– No check', '6 seen', '– No check', '– No check', '4 seen']
+            expect(page.locator('#loft tbody td')).to_have_text(tea)
+            page.locator('#loft summary:visible').press('Enter')
+            expect(page.locator('#loft details:visible')).to_contain_text('This example uses the Morning plan.')
+            expect(page.locator('#loft [data-plan-id="1"]')).to_have_attribute('aria-pressed', 'true')
+            expect(page.locator('#loft tbody td')).to_have_text(tea)
             tap(page, 'All day')
             expect(page.locator('#loft tbody td')).to_have_text([
                 '0 seen', '2 seen', '6 seen', '? Lost', '3 seen', '4 seen'])
@@ -576,6 +632,7 @@ def main():
     with first['walking']['serve_world']() as server, sync_playwright() as pw:
         try:
             with pw.chromium.launch(args=['--enable-unsafe-swiftshader'], **options) as browser:
+                temporary_show(browser, f'http://127.0.0.1:{server.server_port}')
                 early_play(browser, f'http://127.0.0.1:{server.server_port}')
                 context = browser.new_context(has_touch=True, viewport={'width': 1024, 'height': 768})
                 errors = []
