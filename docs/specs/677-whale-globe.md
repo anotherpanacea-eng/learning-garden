@@ -45,7 +45,7 @@ One optional panel opened from the ferry. It adds no room and no stop.
    - **Flying fish**: breathes water with gills, in warm open ocean. *Babies:* flying fish lay eggs in the sea.
 
    The flying fish card names the species shown in the chosen photograph once its record is verified (§9), and its egg line is stated for flying fish only, never for “fish” in general. Choosing a card and then a pin (or the pin’s list entry) puts the card at that pin. A card can sit at more than one pin. **Take it off** removes it. Nothing stops a card going anywhere.
-5. **Replies.** Each placement gets a short reply from the card’s own facts, by Dot or the whale. The reply never says “wrong”. It says what the card needs and whether this pin has it:
+5. **Replies.** Each placement gets a short reply: Dot speaks from the card’s own facts, or the whale asks a question. The whale only asks; it never states a fact about where an animal lives. The reply never says “wrong”. It says what the card needs and whether this pin has it:
    - Polar bear at Antarctic ice: “There’s lots of ice here. But polar bears live in the far north. Penguins live down here.”
    - Polar bear at Northern seas and ice edge: Dot: “Yes, out on the ice. It waits on the sea ice to catch seals.”
    - Sloth at Open ocean: the whale: “A sloth? Out here? Where would it hang?”
@@ -64,7 +64,7 @@ One optional panel opened from the ferry. It adds no room and no stop.
 
 1. Dot holds up a **walrus** card (not in the player’s stack). “Needs: ice to rest on, in cold northern seas, and air to breathe.” She tips the spare globe until the pin’s north end points at her. (Spinning only turns the globe around the pin and cannot point the pin at her.) “The far north, where the pin comes out.” She puts it at Northern seas and ice edge.
 2. **Next.** She tips the spare globe upside down, so the north end of the pin is now at the bottom, below the south end. “Still the north, down here now. The north is wherever this end of the pin goes.”
-3. **Next.** “I read what it needs, then I look for a place that has it. Sometimes I ask the whale.” She hands the spare globe back to its shelf.
+3. **Next.** “I read what it needs, then I look on the globe for a place that has it. The whale asks; the cards tell.” She hands the spare globe back to its shelf.
 
 **Back to my globe** works at every step and returns focus to Show me. No timer. A check compares the player’s placements and globe angle before and after.
 
@@ -75,8 +75,10 @@ One optional panel opened from the ferry. It adds no room and no stop.
 **Recommended: one story code, written only when the player pins a postcard.**
 
 - `story.globe`: one of `ocean`, `arctic`, `antarctic`, `canopy`. `readStory` keeps it only if it is one of these and otherwise drops it. It is not an Act II offer: `offers` and `canCelebrate` do not read it. Pinning another postcard replaces it. Card placements are never saved.
-- **Lenient read.** A missing or unknown code is read as no postcard; the farm opens as usual. Export and restore carry it through `readStory`.
-- **Host change.** `valley.mjs` gains the “Dot’s globe” button at the ferry and passes `round`, `farms.changed()` and the audio helpers to a new `attachGlobe` module, as other ferry and stop panels already receive them. The sky-whale spell is not changed; the whale in this panel is a small still or gently looping drawing that reuses `sky-whale.mjs`’s colours, not a second spell.
+- **Write.** Pinning a postcard writes `round.story = {...round.story, globe}; farms.changed();` and nothing else. Other story keys are kept as they are.
+- **Lenient read.** A missing or unknown code is read as no postcard; the farm opens as usual. Export and restore carry it through `readStory`. An invalid code is read as absent, not erased: `applyRound` (`farm-data.mjs:54`) merges the round’s story over the saved one, so a local key `readStory` dropped may stay in the local save until a postcard is pinned. Nothing here promises to clear it.
+- **Host change.** `valley.mjs` gains the “Dot’s globe” button at the ferry and passes `round`, `farms.changed()`, `farms.temporary` and the audio helpers to a new `attachGlobe` module, as other ferry and stop panels already receive them. The sky-whale spell is not changed; the whale in this panel is a small still or gently looping drawing that reuses `sky-whale.mjs`’s colours, not a second spell.
+- **Temporary visit.** On a temporary farm (`farms.temporary`, `farm-panel.mjs:381-382`) `changed()` saves nothing. The postcard stays on Dot’s table for the current visit only. The panel makes no promise that it will be there after a reload unless the farm is kept or exported.
 
 **Reaction.** With a postcard pinned, the ferry shows it on the post table behind Dot, and the globe opens with that pin lit and a new question from the whale about it: for `canopy`, “Does it rain there every day?”; for `arctic`, “Is the ice there all year?”; for `antarctic`, “Who lives on that ice?”; for `ocean`, “How deep does it go?”. Each question opens one extra card for that place (chosen at build, from the same source review). Without a postcard the globe opens as on a first visit.
 
@@ -88,8 +90,8 @@ One optional panel opened from the ferry. It adds no room and no stop.
 - **Touch.** Controls at least 44 CSS pixels. On a 320 px phone the cards sit in a scrolling row under the globe.
 - **Reduced motion.** The globe turns in steps with no easing. The whale’s spout is a still picture.
 - **Silent.** No reply needs sound. A soft globe-creak and a spout under the world mute switch.
-- **Offline.** New local files: a small land-outline file for the globe, six card pictures with credits (seven with the walrus), and `globe.json` (pins, cards, replies, postcards, whale questions). List them in the offline build and regenerate the worker (`node scripts/build-world-offline.mjs`). Report the added size in the build PR. Check an offline reopen with and without a postcard.
-- **Leaving.** Closing the panel, leaving the stop, changing farm or reloading drops the globe’s angle, placements and Pip’s columns. Only a postcard survives.
+- **Offline.** New local files: a small land-outline file for the globe, card photographs with credits (the six cards, the walrus and the four return cards from §6: eleven photographs, or fewer only if a return card reuses one of the others, and the build PR states the count), and `globe.json` (pins, cards, replies, postcards, whale questions). List them in the offline build and regenerate the worker (`node scripts/build-world-offline.mjs`). Report the added size in the build PR. Check an offline reopen with and without a postcard.
+- **Leaving.** Closing the panel, leaving the stop, changing farm or reloading drops the globe’s angle, placements and Pip’s columns. Only a postcard survives, and on a temporary farm only until reload (§6).
 
 ## 8. Five tests and the hard-prerequisite crosswalk
 
@@ -136,11 +138,12 @@ Following I3 decisions 1, 8 and 10 and its source review:
 2. **Globe model.** The pin’s north end is labelled North Pole and its south end South Pole at every spin and tip, including when the globe is tipped past upside down and the north end sits below the south end. Spinning alone never changes where the pin’s ends point; only tipping does. The Pins list reaches all four pins by keyboard from any starting angle.
 3. **Show me.** Snapshot the player’s placements and angle; open Show me; leave at each step; compare. Focus returns to Show me. At step 1 the spare globe’s north end points at Dot through a tip, not a spin. At step 2 the north end is below the south end and is still labelled North Pole.
 4. **Evidence is enough.** Using only the text shown on the humpback and flying fish cards (their visible lines and their accessible text, with no reply or Dot line open), a reviewer fills both rows of **Fish or whale?**: breathes air / breathes water, and feeds babies milk / lays eggs. No card line says “fish” lay eggs in general.
-5. **Two farms.** Farm A pins `canopy`; farm B pins nothing. Reload offline. A shows the postcard at the ferry, the lit pin and the canopy question with its new card; B shows the first-visit globe. Neither farm’s mail, egg trip, offers or `canCelebrate` changes. Export A and restore it; the postcard returns.
-6. **Lenient read.** `story.globe` of an unknown string, a number or an object loads as no postcard, and the farm opens.
-7. **Ferry and mail unchanged.** With no letter carried, “Dot’s globe” is present and opens. With a letter carried: hand it to Dot before opening the globe; then, with a fresh letter, open the globe, confirm the parent “Hand to Dot” button is inert while the globe dialog is open, close the globe, and hand the letter over. Both deliveries behave as today. The egg trip and the sky-whale spell behave as today.
-8. **Access.** Keyboard-only through every card and pin; screen-reader view announcements, including both cards’ babies lines; reduced motion; muted; 320 px portrait and short landscape.
-9. **Gate.** `git diff --check`, `node scripts/build-learning-atlas.mjs --check`, world Node checks, a new globe browser journey, the existing ferry and sky-whale journeys, and `node scripts/build-world-offline.mjs --check` after regenerating the worker.
+5. **Two farms.** For each code in `ocean`, `arctic`, `antarctic`, `canopy`: farm A pins it; farm B pins nothing. Reload offline. A shows the postcard at the ferry, that lit pin and that place’s question with its new card, its photograph loaded from the offline worker; B shows the first-visit globe. Neither farm’s mail, egg trip, offers or `canCelebrate` changes, and A’s other story keys are unchanged. Export A and restore it; the postcard returns.
+6. **Temporary visit.** On a temporary farm, pin a postcard: it shows on Dot’s table and in the globe for the rest of the visit, and no copy promises it after a reload. Reload without keeping or exporting: the first-visit globe returns.
+7. **Lenient read.** `story.globe` of an unknown string, a number or an object loads as no postcard, and the farm opens.
+8. **Ferry and mail unchanged.** With no letter carried, “Dot’s globe” is present and opens. With a letter carried: hand it to Dot before opening the globe; then, with a fresh letter, open the globe, confirm the parent “Hand to Dot” button is inert while the globe dialog is open, close the globe, and hand the letter over. Both deliveries behave as today. The egg trip and the sky-whale spell behave as today.
+9. **Access.** Keyboard-only through every card and pin; screen-reader view announcements, including both cards’ babies lines; reduced motion; muted; 320 px portrait and short landscape.
+10. **Gate.** `git diff --check`, `node scripts/build-learning-atlas.mjs --check`, world Node checks, a new globe browser journey, the existing ferry and sky-whale journeys, and `node scripts/build-world-offline.mjs --check` after regenerating the worker.
 
 ## 11. Research, pins and open questions
 
