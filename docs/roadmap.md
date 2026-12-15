@@ -98,6 +98,8 @@ The foundation and walking specs landed in [PR538](https://github.com/anotherpan
 
 [Five Willowbank neighbours](https://github.com/anotherpanacea-eng/learning-garden/pull/646#issuecomment-7719322322) now wave when a repair closes. The [landscape release](https://github.com/anotherpanacea-eng/learning-garden/pull/650#issuecomment-7721228320) brought the [pond illustrations](../factory/orders/willowbank-pond/README.md), the library, six ground textures and six more objects into the valley. The [remaining world art](../factory/orders/willowbank-library/README.md) includes a water retry, two meadow variants, yellow flowers and a vertical fence. The [curriculum design orders](../factory/orders/willowbank-depth/README.md) ask how players can change the problem and keep their chosen help, starting with the farm, first repair and show.
 
+The [Story Loft update](https://github.com/anotherpanacea-eng/learning-garden/pull/653#issuecomment-7730006509) gives temporary visitors an invitation for tonight. Taking back the last ticket coin returns keyboard focus to the penny. Dot names the Morning plan in her example and leaves the player’s selected plan in place.
+
 [Ember’s recipe for the late ducks](https://github.com/anotherpanacea-eng/learning-garden/pull/641#issuecomment-7707252826) opens in the Story Loft under Drinks after four cups. Players can make one batch for the pair without changing the cup count or saving a pour.
 
 [Keeping a farm through updates](https://github.com/anotherpanacea-eng/learning-garden/pull/622#issuecomment-7674857703) covers the first save choice and preserving later story milestones on local writes.
