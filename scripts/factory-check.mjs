@@ -32,7 +32,7 @@ const FIVE_TEST_STATUS_RE = /^(?:met|mark only|missing|later,\s*slice\s+[1-9]\d*
 const LOCAL_PATH_RE = /(?:^|[\s"'`(])(?:[A-Za-z]:[/\\]|\\\\[^\\\s]+\\[^\\\s]+|\/Users\/|\/home\/)/;
 const EMAIL_RE = /\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b/g;
 const PRIVACY_KEY_RE = /^(?:age|ages|grade|dob|birth_date|child_name|student_name|real_name|email|(?:child|student|kid|learner|user)_(?:age|grade|name|email|dob))$/i;
-const AGE_VALUE_RE = /\b(?:aged?\s+\d{1,2}\b|\d{1,2}[-\s]+(?:years?[-\s]+old|y\/o|yo)\b|grade\s*(?:k|\d{1,2})\b|(?:1st|2nd|3rd|[4-9]th|1[0-2]th)[-\s]+grade\b|kindergarten\b)/i;
+const AGE_VALUE_RE = /\b(?:aged?\s+\d{1,2}\b|\d{1,2}[-\s]*(?:years?[-\s]+old|y\/o|yo)\b|grade\s*(?:k|\d{1,2})\b|(?:1st|2nd|3rd|[4-9]th|1[0-2]th)[-\s]+grade\b|kindergarten\b)/i;
 
 const FIVE_TEST_ENTRY_SCHEMA = Object.freeze({
   type: 'object',
@@ -200,16 +200,17 @@ export function isRepoRegularFile(relPath, root) {
   }
 }
 
-function walkEntries(value, path = '', out = []) {
+function walkEntries(value, path = '', out = [], inTopForbid = false) {
   if (typeof value === 'string') {
-    out.push({path, key: null, text: value});
+    out.push({path, key: null, text: value, inTopForbid});
   } else if (Array.isArray(value)) {
-    value.forEach((item, index) => walkEntries(item, `${path}[${index}]`, out));
+    value.forEach((item, index) => walkEntries(item, `${path}[${index}]`, out, inTopForbid));
   } else if (isObject(value)) {
     for (const [key, item] of Object.entries(value)) {
       const next = path ? `${path}.${key}` : key;
-      out.push({path: next, key, text: null});
-      walkEntries(item, next, out);
+      out.push({path: next, key, text: null, inTopForbid: false});
+      const childForbid = path === '' && key === 'forbid' && Array.isArray(item);
+      walkEntries(item, next, out, childForbid);
     }
   }
   return out;
@@ -239,8 +240,7 @@ function checkPrivacy(data, label, errors) {
       checkTextPrivacy(entry.key, `key "${entry.path}"`, false, label, errors);
     }
     if (entry.text !== null) {
-      const skipAgeCheck = entry.path.startsWith('forbid[');
-      checkTextPrivacy(entry.text, entry.path, skipAgeCheck, label, errors);
+      checkTextPrivacy(entry.text, entry.path, entry.inTopForbid, label, errors);
     }
   }
 }
@@ -321,8 +321,8 @@ export function validateFiveTests(tests, label, ctx, errors) {
       errors.push(`${label}: ${key} has invalid status "${rawStatus}"`);
     }
     const hasEvidenceText = isNonEmptyString(entry.evidence);
-    const hasPathKey = Object.hasOwn(entry, 'path') && entry.path !== undefined && entry.path !== null;
-    const hasEvidencePathKey = Object.hasOwn(entry, 'evidence_path') && entry.evidence_path !== undefined && entry.evidence_path !== null;
+    const hasPathKey = Object.hasOwn(entry, 'path') && entry.path !== undefined;
+    const hasEvidencePathKey = Object.hasOwn(entry, 'evidence_path') && entry.evidence_path !== undefined;
     let validPathEvidence = false;
     if (hasPathKey) {
       if (!isRepoRegularFile(entry.path, ctx.root)) {
@@ -460,7 +460,9 @@ export function checkTopicTriage(data, filePath, ctx) {
   if (!isObject(data.pins) || !isHexPin(data.pins.main) || !isHexPin(data.pins.marble)) {
     errors.push(`${label}: pins.main and pins.marble must be valid hex commit pins`);
   }
-  if (!Array.isArray(data.open_questions)) errors.push(`${label}: "open_questions" must be an array`);
+  if (!Array.isArray(data.open_questions) || data.open_questions.some(q => typeof q !== 'string')) {
+    errors.push(`${label}: "open_questions" must be an array of strings`);
+  }
   if (!Array.isArray(data.rows) || !data.rows.length) {
     errors.push(`${label}: "rows" must be a non-empty array`);
     return errors;
@@ -604,8 +606,8 @@ export function checkPackRecon(data, filePath, ctx) {
     }
   }
   validateFiveTests(data.five_tests, `${label}.five_tests`, ctx, errors);
-  if (!Array.isArray(data.open_questions)) {
-    errors.push(`${label}: "open_questions" must be an array`);
+  if (!Array.isArray(data.open_questions) || data.open_questions.some(q => typeof q !== 'string')) {
+    errors.push(`${label}: "open_questions" must be an array of strings`);
   }
 
   checkPrivacy(data, label, errors);

@@ -172,9 +172,17 @@ def scan_factory(root: Path) -> dict:
     }
 
 
-def strip_js_comments(text: str) -> str:
-    text = re.sub(r"/\*[\s\S]*?\*/", " ", text)
-    return re.sub(r"//[^\n]*", "", text)
+def strip_js_comments_and_strings(text: str) -> str:
+    # Single-pass replacement removes strings and comments so URLs never eat code
+    # and quoted text never registers as a live `story.<key> =` assignment.
+    pattern = re.compile(
+        r'"(?:\\.|[^"\\])*"'
+        r"|'(?:\\.|[^'\\])*'"
+        r"|`(?:\\.|[^`\\])*`"
+        r"|/\*[\s\S]*?\*/"
+        r"|//[^\n]*"
+    )
+    return pattern.sub(" ", text)
 
 
 def atlas_covers_frames(dims: tuple[int, int] | None, atlas_data: dict) -> bool:
@@ -204,7 +212,7 @@ def scan_narrative_and_dialogue(root: Path) -> dict:
     old_act_cores = sorted(f.name for f in (root / "dist").glob("act-*-core.mjs"))
     old_act_content = sorted(f.name for f in (root / "dist").glob("act-*-content.mjs"))
 
-    first_page_core = strip_js_comments(
+    first_page_core = strip_js_comments_and_strings(
         (root / "dist" / "world" / "first-page-core.mjs").read_text(encoding="utf-8")
     )
     # Match live property assignments on `story.<key> =` (comments stripped, comparisons excluded)
@@ -225,9 +233,9 @@ def scan_narrative_and_dialogue(root: Path) -> dict:
     dialogue_dir = root / "content" / "world" / "dialogue"
     compiled_dialogue_dir = root / "dist" / "world" / "content" / "dialogue"
     cutscenes_dir = root / "dist" / "world" / "content" / "cutscenes"
-    ink_stems = {p.stem for p in dialogue_dir.glob("*.ink")} if dialogue_dir.is_dir() else set()
+    ink_stems = {p.stem for p in dialogue_dir.glob("*.ink") if p.is_file()} if dialogue_dir.is_dir() else set()
     compiled_stems = (
-        {p.name[: -len(".ink.json")] for p in compiled_dialogue_dir.glob("*.ink.json")}
+        {p.name[: -len(".ink.json")] for p in compiled_dialogue_dir.glob("*.ink.json") if p.is_file()}
         if compiled_dialogue_dir.is_dir()
         else set()
     )
@@ -236,7 +244,7 @@ def scan_narrative_and_dialogue(root: Path) -> dict:
         "ink_sources_count": len(ink_stems),
         "compiled_ink_count": len(compiled_stems),
         "paired_ink_stems": paired_stems,
-        "cutscene_json_count": len(list(cutscenes_dir.glob("*.json"))) if cutscenes_dir.is_dir() else 0,
+        "cutscene_json_count": len([p for p in cutscenes_dir.glob("*.json") if p.is_file()]) if cutscenes_dir.is_dir() else 0,
         "inkjs_vendored": (root / "dist" / "world" / "vendor" / "ink.js").is_file(),
         "dialogue_core": (root / "dist" / "world" / "dialogue-core.mjs").is_file(),
         "cutscene_core": (root / "dist" / "world" / "cutscene-core.mjs").is_file(),
@@ -419,6 +427,10 @@ def run_self_test(root: Path = ROOT) -> int:
 
     assert narrative["dialogue_spine_ready"] is False, "dialogue spine is not built yet at this pin"
     assert "nile" in narrative["world_story_keys"], "world story keys should include nile"
+    sample = 'const u = "https://example.invalid"; const s = "story.act6 = true"; // story.act5 = true\nstory.page = true;'
+    stripped = strip_js_comments_and_strings(sample)
+    found = set(re.findall(r"\bstory\.([a-zA-Z0-9_]+)\s*=(?!=)", stripped))
+    assert found == {"page"}, f"expected only live story.page assignment, got {found}"
     assert factory["packs_count"] == 119 and factory["kinds_of_play_count"] == 11
     print(
         f"factory-board self-test ok ({art['manifest_slots']} art slots: "

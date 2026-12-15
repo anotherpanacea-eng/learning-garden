@@ -109,7 +109,8 @@ const privacyBad = checkOrder({
   child_grade: '2',
   'owner@person.org': 'ok',
   'C:/key/path': 'ok',
-  nested: {name: '8-year-old in 2nd grade'},
+  'forbid[0]': '8yo kid',
+  nested: {name: '8-year-old in 2nd grade (8y/o)'},
   output: 'C:/private/file.md',
   accept: 'Contact real@person.org and dummy@test.invalid for age 8 kid on \\\\server\\share\\x',
 }, goodOrderPath, ctx);
@@ -117,6 +118,7 @@ assert.ok(privacyBad.some(e => e.includes('disallowed personal/age field "age"')
 assert.ok(privacyBad.some(e => e.includes('disallowed personal/age field "child_grade"')), 'should reject child_grade key');
 assert.ok(privacyBad.some(e => e.includes('key "owner@person.org"')), 'should reject email in object key');
 assert.ok(privacyBad.some(e => e.includes('key "C:/key/path"')), 'should reject local path in object key');
+assert.ok(privacyBad.some(e => e.includes('forbid[0] contains an age or grade disclosure')), 'literal key forbid[0] must not bypass age check');
 assert.ok(privacyBad.some(e => e.includes('nested.name')), 'should reject age/grade inside nested name');
 assert.ok(privacyBad.some(e => e.includes('machine-local or UNC path')), 'should reject forward-slash/UNC paths');
 assert.ok(privacyBad.some(e => e.includes('real@person.org')), 'should reject real email even alongside .invalid');
@@ -222,12 +224,13 @@ const badRecon = checkPackRecon({
   five_tests: false,
   verdict: 'fold',
   slice: '',
-  open_questions: [],
+  open_questions: [12],
 }, reconPath, ctx);
 assert.ok(badRecon.some(e => e.includes('world_home')), 'should require explicit world_home');
 assert.ok(badRecon.some(e => e.includes('unknown family')), 'should reject unknown pack family');
 assert.ok(badRecon.some(e => e.includes('five-test block must be an object')), 'should reject five_tests: false');
 assert.ok(badRecon.some(e => e.includes('requires a non-empty "slice"')), 'should require slice on fold');
+assert.ok(badRecon.some(e => e.includes('"open_questions" must be an array of strings')), 'should reject non-string open_questions');
 
 // 6. FIVE-TEST validation (traversal, padded " met ", bad deferral, path-only met)
 const fivePath = join(ROOT, 'factory/out/five-test/sample.json');
@@ -246,6 +249,7 @@ const badFive = checkFiveTest({
     need: {status: ' met ', evidence: ''},
     handle: {status: 'met', path: 'dist/world'},
     demonstration: {status: 'met', evidence: 'ok', path: ''},
+    lasts: {status: 'met', evidence: 'ok', path: null},
     different_use: {status: 'later, slice ???', evidence: ''},
   },
 }, fivePath, ctx);
@@ -253,6 +257,7 @@ assert.ok(badFive.some(e => e.includes('docs/specs/')), 'should reject traversal
 assert.ok(badFive.some(e => e.includes('without evidence text or a valid repo file path')), 'should catch padded " met "');
 assert.ok(badFive.some(e => e.includes('handle path "dist/world" is not a repo-contained regular file')), 'should reject directory as evidence path');
 assert.ok(badFive.some(e => e.includes('demonstration path "" is not a repo-contained regular file')), 'should reject empty path even alongside evidence text');
+assert.ok(badFive.some(e => e.includes('lasts path "null" is not a repo-contained regular file')), 'should reject explicit null path even alongside evidence text');
 assert.ok(badFive.some(e => e.includes('invalid status "later, slice ???"')), 'should require numbered slice deferral');
 
 console.log(`factory-checks ok (${live.counts.orders} live orders, ${live.counts.topicTriage} triage files, all boundary regressions passed).`);
