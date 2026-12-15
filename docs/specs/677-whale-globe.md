@@ -33,24 +33,25 @@ So the globe is a **new prop on an existing stop**. This spec keeps it small eno
 
 One optional panel opened from the ferry. It adds no room and no stop.
 
-1. **Opening.** At the ferry, a button beside Dot reads “Dot’s globe”. It appears from the first visit, with or without a letter, and opens a dialog. Closing returns focus to it.
-2. **Turning the globe.** Drag sideways to spin it on its pin; drag up and down to tip it. Buttons do the same for keyboard and switch players: **Spin left**, **Spin right**, **Tip towards me**, **Tip away**, and **Show the whole globe** (resets the view). Arrow keys on the focused globe spin and tip. The pin stays drawn through the poles at every angle.
-3. **Four pins.** Four flag pins stand on the globe: **Open ocean** (the middle of the Pacific), **Arctic sea ice**, **Antarctic ice** and **Rainforest canopy** (the Amazon). A pin is selectable only when it faces the player; a **Pins** list beside the globe names all four and turns the globe to any of them, so no player has to hunt by dragging.
-4. **Six cards.** Each card is a credited picture of a real animal with one line of what it needs:
-   - **Humpback whale**: comes up to breathe air; eats tiny animals in cold seas, has babies in warm seas.
-   - **Polar bear**: needs sea ice to hunt from, in the far north.
+1. **Opening.** At the ferry, a button beside Dot reads “Dot’s globe”. It appears from the first visit, with or without a letter, and opens a modal dialog. Closing returns focus to it. A carried letter never hides or replaces it, and the globe never hides the mail strip.
+2. **Turning the globe.** Drag sideways to spin it on its pin; drag up and down to tip it. Buttons do the same for keyboard and switch players: **Spin left**, **Spin right**, **Tip towards me**, **Tip away**, and **Show the whole globe** (resets the view). Arrow keys on the focused globe spin and tip. Spinning turns the globe around the pin, so the pin’s ends stay put; only tipping moves where the pin points. The pin stays drawn through the poles at every angle.
+3. **Four pins.** Four flag pins stand on the globe: **Open ocean** (the middle of the Pacific), **Northern seas and ice edge** (cold Arctic water and the edge of the sea ice), **Antarctic ice** and **Rainforest canopy** (the Amazon). A pin is selectable only when it faces the player; a **Pins** list beside the globe names all four and turns the globe to any of them, so no player has to hunt by dragging. The northern pin is named for both the cold open water and the ice edge, so Dot can say truthfully that a humpback feeds in the cold water there while a polar bear hunts from the ice itself.
+4. **Six cards.** Each card is a credited photograph of a real animal with one line of what it needs. The humpback and the flying fish also carry one line on how their babies start, because Pip’s **Fish or whale?** card (step 6) asks for it. That line is printed on the card face and included in the card’s accessible text, so a player who reads only the cards, by eye or by screen reader, can fill both rows:
+   - **Humpback whale**: comes up to breathe air; eats tiny animals in cold seas, has babies in warm seas. *Babies:* a mother humpback feeds her calf milk.
+   - **Polar bear**: needs sea ice to hunt seals from, in the far north.
    - **Emperor penguin**: needs ice to raise chicks on, in the far south.
    - **Leatherback turtle**: swims across open ocean and comes up to breathe air.
    - **Three-toed sloth**: needs tall, warm, wet forest with leaves to eat.
-   - **Flying fish**: breathes water with gills, in warm open ocean.
+   - **Flying fish**: breathes water with gills, in warm open ocean. *Babies:* flying fish lay eggs in the sea.
 
-   Choosing a card and then a pin (or the pin’s list entry) puts the card at that pin. A card can sit at more than one pin. **Take it off** removes it. Nothing stops a card going anywhere.
+   The flying fish card names the species shown in the chosen photograph once its record is verified (§9), and its egg line is stated for flying fish only, never for “fish” in general. Choosing a card and then a pin (or the pin’s list entry) puts the card at that pin. A card can sit at more than one pin. **Take it off** removes it. Nothing stops a card going anywhere.
 5. **Replies.** Each placement gets a short reply from the card’s own facts, by Dot or the whale. The reply never says “wrong”. It says what the card needs and whether this pin has it:
    - Polar bear at Antarctic ice: “There’s lots of ice here. But polar bears live in the far north. Penguins live down here.”
+   - Polar bear at Northern seas and ice edge: Dot: “Yes, out on the ice. It waits on the sea ice to catch seals.”
    - Sloth at Open ocean: the whale: “A sloth? Out here? Where would it hang?”
-   - Humpback at Arctic sea ice, and then at Open ocean: Dot: “Both! It eats in cold seas and swims a long way to warm seas.” This is the card that fits two places.
+   - Humpback at Northern seas and ice edge, and then at Open ocean: Dot: “Both! It eats in the cold open water up north, not on the ice, and swims a long way to warm seas.” This is the card that fits two places.
 6. **Pip’s two pratfalls.** Pip starts with the cards in his paws.
-   - Pip puts the humpback with the flying fish and calls it a fish, because it swims. The whale peeks down and blows a spout of stars over his hat. “Do fish do that?” A small **Fish or whale?** card opens with two columns the player can fill from the card lines: breathes air / breathes water; feeds babies milk / lays eggs. The player may fill it or close it. It never scores.
+   - Pip puts the humpback with the flying fish and calls it a fish, because it swims. The whale peeks down and blows a spout of stars over his hat. “Do fish do that?” A small **Fish or whale?** card opens with two columns (humpback, flying fish) and two rows the player can fill from the two cards’ printed lines alone: breathes air / breathes water; feeds babies milk / lays eggs. Dot explains the second row: “Look at the babies line. A whale mother feeds her calf milk, like a cow or a cat or you. Animals that feed their babies milk are mammals. Most fish lay eggs, and this flying fish does.” The player may fill it or close it. It never scores.
    - Pip offers the whale a cup of water from the globe’s blue. He tastes it first. “Bleh! Salty!” Dot: “Sea water is salty. The lake is fresh water.” The ferry’s lake sits right there, and that is the contrast.
 7. **Show me** opens Dot’s demonstration (§5). **Leave** closes the globe and drops placements, view and Pip’s columns.
 8. **A postcard.** After any placement, **Pin a postcard on Dot’s wall** offers the four places as postcards. The player may choose one. It is an offer to Dot (§6), not an answer.
@@ -61,13 +62,15 @@ One optional panel opened from the ferry. It adds no room and no stop.
 
 **Show me** turns a spare small globe beside the main one, leaving the player’s globe, angle and cards untouched.
 
-1. Dot holds up a **walrus** card (not in the player’s stack). “Needs: ice to rest on, in cold northern seas, and air to breathe.” She spins the spare globe until the pin’s top end faces her. “The far north, where the pin comes out.” She puts it at Arctic sea ice.
-2. **Next.** She tips the spare globe upside down. “Still the north. The pin doesn’t move.”
+1. Dot holds up a **walrus** card (not in the player’s stack). “Needs: ice to rest on, in cold northern seas, and air to breathe.” She tips the spare globe until the pin’s north end points at her. (Spinning only turns the globe around the pin and cannot point the pin at her.) “The far north, where the pin comes out.” She puts it at Northern seas and ice edge.
+2. **Next.** She tips the spare globe upside down, so the north end of the pin is now at the bottom, below the south end. “Still the north, down here now. The north is wherever this end of the pin goes.”
 3. **Next.** “I read what it needs, then I look for a place that has it. Sometimes I ask the whale.” She hands the spare globe back to its shelf.
 
 **Back to my globe** works at every step and returns focus to Show me. No timer. A check compares the player’s placements and globe angle before and after.
 
 ## 6. Host and save boundary
+
+**Mail boundary.** The globe dialog opens over the `valley` dialog, which holds the mail strip and its “Hand to Dot” button (`dist/world/index.html:319-322`). The valley dialog is itself opened with `showModal()` (`valley.mjs:736`). While the globe dialog is open, that parent mail button is therefore inert and cannot be pressed. The globe does not move, hide or rewire it. A letter can be handed to Dot before the globe opens and after it closes, exactly as today.
 
 **Recommended: one story code, written only when the player pins a postcard.**
 
@@ -120,20 +123,24 @@ All five are roots at the pin, so no chain has a missing ancestor. The two soft 
 Following I3 decisions 1, 8 and 10 and its source review:
 
 - **Globe outline.** Candidate: Natural Earth 1:110m land polygons, which are in the public domain. Verify the licence and simplify to a small local file before the build. No borders.
-- **Card pictures.** Real photographs or credited drawings, each with a source line on the card’s back. Prefer openly licensed museum, government science agency or encyclopaedia images. This spec names no specific record, because none was verified for rights. Codex verifies each before integration.
+- **Photographs on cards, drawings on pins.** Every evidence card (the six, the walrus and any extra return card from §6) uses a real photograph with a source line on the card’s back. The flag pins on the globe and the small markers placed there are drawings in the valley’s style. Candidate photographs, all to be checked before integration:
+  - Public domain (US Fish and Wildlife Service): humpback whale <https://www.fws.gov/media/humpback-whale-1>, polar bear <https://www.fws.gov/media/polar-bearjpg>, emperor penguin <https://www.fws.gov/media/emperor-penguin>, leatherback turtle <https://www.fws.gov/media/leatherback-sea-turtle>, walrus <https://www.fws.gov/media/walrus>.
+  - Attribution or licence terms to verify: flying fish <https://commons.wikimedia.org/wiki/File:Flying_Fish_%287609403272%29.jpg> (check the required attribution, and identify the species shown so the card’s name and egg line match it); three-toed sloth <https://commons.wikimedia.org/wiki/File:Brown-throated_three-toed_sloth_male.jpg> (check the share-alike terms and whether they suit a cropped card picture).
+  - Before integration, Codex verifies each record’s licence and credit line, the actual crop used, and the same for every extra return card. A candidate that fails is replaced by another verified photograph, not by a drawing.
 - **Card facts.** Each need line and each reply is logged in a new [source audit](../source-audits/) entry with a named source (a natural history museum, a polar research body or a government science agency) before child-facing copy is final. The humpback’s migration, the polar bear’s use of sea ice and the emperor penguin’s breeding on ice are the claims most worth a specialist check.
 - **Fiction labelled.** The sky whale is a story whale every time it speaks. Its questions are the story’s; the cards and the globe are the evidence.
 
 ## 10. Checks (planned, synthetic farms only)
 
 1. **Replies.** Every card at every pin has an authored reply, none containing “wrong” or a score word. The humpback’s reply names both its places.
-2. **Globe model.** At any spin and tip, the pin’s top end is labelled North Pole and its other end South Pole. The Pins list reaches all four pins by keyboard from any starting angle.
-3. **Show me.** Snapshot the player’s placements and angle; open Show me; leave at each step; compare. Focus returns to Show me.
-4. **Two farms.** Farm A pins `canopy`; farm B pins nothing. Reload offline. A shows the postcard at the ferry, the lit pin and the canopy question with its new card; B shows the first-visit globe. Neither farm’s mail, egg trip, offers or `canCelebrate` changes. Export A and restore it; the postcard returns.
-5. **Lenient read.** `story.globe` of an unknown string, a number or an object loads as no postcard, and the farm opens.
-6. **Ferry unchanged.** Hand a letter to Dot with the globe open and closed; the egg trip and the sky-whale spell behave as today.
-7. **Access.** Keyboard-only through every card and pin; screen-reader view announcements; reduced motion; muted; 320 px portrait and short landscape.
-8. **Gate.** `git diff --check`, `node scripts/build-learning-atlas.mjs --check`, world Node checks, a new globe browser journey, the existing ferry and sky-whale journeys, and `node scripts/build-world-offline.mjs --check` after regenerating the worker.
+2. **Globe model.** The pin’s north end is labelled North Pole and its south end South Pole at every spin and tip, including when the globe is tipped past upside down and the north end sits below the south end. Spinning alone never changes where the pin’s ends point; only tipping does. The Pins list reaches all four pins by keyboard from any starting angle.
+3. **Show me.** Snapshot the player’s placements and angle; open Show me; leave at each step; compare. Focus returns to Show me. At step 1 the spare globe’s north end points at Dot through a tip, not a spin. At step 2 the north end is below the south end and is still labelled North Pole.
+4. **Evidence is enough.** Using only the text shown on the humpback and flying fish cards (their visible lines and their accessible text, with no reply or Dot line open), a reviewer fills both rows of **Fish or whale?**: breathes air / breathes water, and feeds babies milk / lays eggs. No card line says “fish” lay eggs in general.
+5. **Two farms.** Farm A pins `canopy`; farm B pins nothing. Reload offline. A shows the postcard at the ferry, the lit pin and the canopy question with its new card; B shows the first-visit globe. Neither farm’s mail, egg trip, offers or `canCelebrate` changes. Export A and restore it; the postcard returns.
+6. **Lenient read.** `story.globe` of an unknown string, a number or an object loads as no postcard, and the farm opens.
+7. **Ferry and mail unchanged.** With no letter carried, “Dot’s globe” is present and opens. With a letter carried: hand it to Dot before opening the globe; then, with a fresh letter, open the globe, confirm the parent “Hand to Dot” button is inert while the globe dialog is open, close the globe, and hand the letter over. Both deliveries behave as today. The egg trip and the sky-whale spell behave as today.
+8. **Access.** Keyboard-only through every card and pin; screen-reader view announcements, including both cards’ babies lines; reduced motion; muted; 320 px portrait and short landscape.
+9. **Gate.** `git diff --check`, `node scripts/build-learning-atlas.mjs --check`, world Node checks, a new globe browser journey, the existing ferry and sky-whale journeys, and `node scripts/build-world-offline.mjs --check` after regenerating the worker.
 
 ## 11. Research, pins and open questions
 
@@ -155,6 +162,6 @@ Changed from the I1 draft: four pins instead of three, so the two poles are sepa
 
 1. **The whale premise.** I1 asked the owner to confirm it. This spec makes the sky whale a story whale that asks Dot questions and never carries the player. Is that the premise to keep?
 2. **The wall.** The postcard sits on Dot’s post table at the ferry. Is the ferry the right home for the globe in later acts, as I4 recommends?
-3. **Pictures.** Photographs or credited drawings for the cards? Photographs are better evidence; drawings are easier to clear and keep the valley’s look. Recommendation: photographs on the card, a drawing on the globe pin.
+3. **Pictures.** Settled in §9: photographs on the evidence cards, drawings on the globe pins. Open only until each candidate’s licence, credit and crop is verified.
 
 Playtest question: does a player turn the globe to look for the ice, or go straight to the Pins list?
