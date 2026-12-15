@@ -380,6 +380,8 @@ export function attachFarmPanel(round, welcome, refreshRound, resetWalk) {
   return {
     changed() { if (owner) queueSave({progress: applyRound(owner.progress, round)}); },
     get temporary() { return !owner; },
+    // The current round may still be waiting for a write, or need a recovery copy.
+    get savedNileLabel() { return owner?.progress.story?.nile === true; },
     keepHere,
     modalOpen() { return panel.open || picker.open || welcome.visible; },
     finishWrites() { return writes; },

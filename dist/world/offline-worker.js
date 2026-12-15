@@ -1,6 +1,6 @@
 /* Generated for dist/world by scripts/build-world-offline.mjs. */
 const generation = {
-  "fingerprint": "963cb10e06011ce643cfe894838f077562087099ebd99ad5c1581344d9c1eaca",
+  "fingerprint": "9bb7f9c63d34643f631167ed8e94d506ca2286af34bf3e0ae413420adfcd2cd1",
   "assets": [
     [
       "../act-two-content.mjs",
@@ -57,6 +57,14 @@ const generation = {
     [
       "art/lucies-counter.webp",
       "f001844304ca22d6f9353af82b25e28f221d31e92242eb2b3d993b5e9d812f90"
+    ],
+    [
+      "art/nile-boat-dp341852.jpg",
+      "41e83e8f51cbf174d087e85da0b0e4c56bc00e541e1b67b800d331a9be0d6b76"
+    ],
+    [
+      "art/nile-scroll-dt11633.jpg",
+      "ef0fe300bf35aab230a49017c5ec3d7403de8a96ebfd2796a41dea3b4e777972"
     ],
     [
       "art/scenery.json",
@@ -136,11 +144,11 @@ const generation = {
     ],
     [
       "bookstall.css",
-      "4baf7a59a888f33de6dc8c946f8464c933f553d7423635a38f345ea3be2b4d93"
+      "279dc7eb5e02a1268f9b2786d6f5b7b74c1f52e7c2f82ca9a54a005ae6279d6c"
     ],
     [
       "bookstall.mjs",
-      "5b6bdb9db0b5516c8109fb0ab150e376f44c81c2b24a6d8e8c659de9986c1113"
+      "938a1ed6c5de19150d56e732b0a8b46ce1dff96f6f4f89ddf32caa8860fba862"
     ],
     [
       "breakfast-stage.mjs",
@@ -219,6 +227,10 @@ const generation = {
       "12b2774c291ebd55cbe9c2d6ec3583dd236151776aadcde3cbe786277f47ba07"
     ],
     [
+      "content/nile-cards.json",
+      "6e621114f5ae3da52ff180e0163c84536de8c12c840def02a88c868c5ffb5d12"
+    ],
+    [
       "content/orchard.json",
       "40d212a8d064447cd1dd3998f671c1c00b7968977117c18d7bf34f4f1e8631e6"
     ],
@@ -276,7 +288,7 @@ const generation = {
     ],
     [
       "farm-panel.mjs",
-      "18fc3bade89231962e17a4e4a332789df0271d43c4cb1146c56d87af552da394"
+      "e5f9eb3571a8c54dd8470fc6fc54b6783fe373393be127a02ef7b7abe15cef1e"
     ],
     [
       "farm-store.mjs",
@@ -284,7 +296,7 @@ const generation = {
     ],
     [
       "first-page-core.mjs",
-      "1e4d982df71557beb08ba69a09f093c7d6883f88caa800be4fb5889edf79bd32"
+      "5bc35e1bba30f0b4abf950fdefbad0b3426e8b12be3c6ad6f492e0e837a890ad"
     ],
     [
       "first-page.css",
@@ -316,7 +328,7 @@ const generation = {
     ],
     [
       "glass.mjs",
-      "fd5a2546f992296970e1be2479c838495364d0fb05cd35da91661b179b698888"
+      "df707ce9e0f691ebf11807067a1fc8ff16ebd24dc0f00dd0f7e5c0784c8cdef2"
     ],
     [
       "guide-voice.mjs",
@@ -352,7 +364,7 @@ const generation = {
     ],
     [
       "index.html",
-      "46a7a5db336d3d09099e1e700e8d796a06e1f4eee11cebf4151b1bf9c57b5369"
+      "95960534bc6aa5a68e75b6e8dc30ff0c676d6cf3298bea6b1bf6ffd05c1f43b6"
     ],
     [
       "invitation.css",
@@ -461,6 +473,10 @@ const generation = {
     [
       "nest.mjs",
       "b9982dd46441fb5646a5c5059692dc0cd69ecffaf3f193a2c0fcb9484cfc2602"
+    ],
+    [
+      "nile-cards.mjs",
+      "4ba28ca002cafc3c2759027c2f50cf444a13737cf61490e70caecb6cdda42439"
     ],
     [
       "offline.mjs",

@@ -1,0 +1,125 @@
+{
+  "scene": "Rain drums on the awning. Lucie slides the Paris photograph aside and lays down two cards from the Met, a museum in New York. Both come from Egypt, where the Nile river runs. Both were found in tombs, the places where people were buried, about nine hundred years apart.",
+  "question": "What clues can we find?",
+  "readings": {
+    "life": "Life",
+    "belief": "Belief",
+    "both": "Both"
+  },
+  "strips": {
+    "did": "Something people did",
+    "hoped": "Something people hoped for"
+  },
+  "returning": "“I kept the new label,” says Lucie. “Here are two strips. Lay either one, or both, on either card.”",
+  "cards": [
+    {
+      "id": "papyrus",
+      "name": "Nauny’s papyrus",
+      "image": "art/nile-scroll-dt11633.jpg",
+      "width": 3811,
+      "height": 2828,
+      "bounds": {
+        "x": [
+          1100,
+          2520
+        ],
+        "y": [
+          1060,
+          2380
+        ],
+        "cap": 110
+      },
+      "alt": "Photograph of a strip of painted papyrus with columns of hieroglyphs. In the middle a pair of scales hangs from a beam with a baboon on top. One pan holds a heart and the other a small figure with a feather. A figure with a jackal’s head kneels at the scales. Two women stand on the left and a crowned figure sits on a throne on the right.",
+      "caption": "Book of the Dead for Nauny · Egypt, about 1050 BCE",
+      "about": "Papyrus is a kind of paper made from reeds. This strip is one part of a much longer scroll that was buried with Nauny.",
+      "lucie": [
+        "“Look at the little figure wearing a feather,” says Lucie. “That’s Maat.”"
+      ],
+      "label": "Nauny’s heart balances with Maat on the scales.",
+      "pip": "Pip rests his nose on the brass rim and reads the label aloud. “Nauny’s heart balances with Maat on the scales.” His ears prick up. “It balanced! Who saw it happen? I’ll put it in my report!”",
+      "revised": "This picture shows what the people who buried Nauny hoped would happen after she died.",
+      "revision": "“I changed one thing,” says Lucie. “How sure the label sounds.”",
+      "happened": "“The picture alone can’t tell us,” says Lucie.",
+      "targets": [
+        {
+          "id": "heart",
+          "label": "Heart",
+          "x": 1213,
+          "y": 2240,
+          "text": "A heart sits in the left pan of the scales."
+        },
+        {
+          "id": "maat",
+          "label": "Maat",
+          "x": 2461,
+          "y": 2215,
+          "text": "Maat, the little figure wearing a feather, sits in the right pan."
+        },
+        {
+          "id": "baboon",
+          "label": "Baboon",
+          "x": 1769,
+          "y": 1223,
+          "text": "A baboon sits on top of the beam of the scales."
+        }
+      ],
+      "readings": {
+        "life": "A real scroll, made and buried for Nauny. Could this card tell us about belief too?",
+        "belief": "The painting shows what people hoped for Nauny’s heart. Could this card tell us about life too?",
+        "both": "A real burial scroll is different from the hopes painted on it. This card holds both."
+      },
+      "strips": {
+        "did": "People made this scroll and buried it with Nauny.",
+        "hoped": "They hoped her heart would balance."
+      },
+      "credit": "Book of the Dead for the Chantress of Amun, Nauny, 30.3.31. The Metropolitan Museum of Art, Rogers Fund, 1930. Public Domain. Photograph DT11633."
+    },
+    {
+      "id": "boat",
+      "name": "Model boat",
+      "image": "art/nile-boat-dp341852.jpg",
+      "width": 3927,
+      "height": 2212,
+      "alt": "Photograph of a painted wooden model boat against a grey background. Small carved people stand, kneel and work on its deck. Near the back is a little shelter with a patterned cover. Long spears and steering oars hang over the sides.",
+      "caption": "Model sporting boat · Egypt, about 1981–1975 BCE",
+      "about": "A painted wooden model from the tomb of Meketre, a rich official. The shelter is reed. The Met says trips like this were an outing for nobles.",
+      "lucie": [
+        "“Who’s doing the work? Who’s watching?” asks Lucie.",
+        "“People fished from boats,” says Lucie. “Why put a little boat in a tomb?”"
+      ],
+      "targets": [
+        {
+          "id": "fish",
+          "label": "Fish",
+          "x": 2215,
+          "y": 1387,
+          "text": "A fish at the kneeling figure’s hands."
+        },
+        {
+          "id": "kneeling",
+          "label": "Kneeling figure",
+          "x": 2317,
+          "y": 1116,
+          "text": "A figure kneels on the deck, busy at the side of the boat."
+        },
+        {
+          "id": "shelter",
+          "label": "Shelter",
+          "x": 1394,
+          "y": 969,
+          "text": "A woven shelter with a patterned cover. It gives shade on the deck."
+        }
+      ],
+      "readings": {
+        "life": "People really did fish from boats on the Nile. Could this card tell us about belief too?",
+        "belief": "Someone chose to put this little boat in a tomb. Could this card tell us about life too?",
+        "both": "A fishing scene is different from a choice to bury the model. This card holds both."
+      },
+      "strips": {
+        "did": "People fished from boats like this one.",
+        "hoped": "Placing a model in the tomb suggests a hope that it could serve Meketre after death."
+      },
+      "credit": "Model Sporting Boat, 20.3.6. The Metropolitan Museum of Art, Rogers Fund and Edward S. Harkness Gift, 1920. Public Domain. Photograph DP341852."
+    }
+  ]
+}

@@ -33,6 +33,7 @@ export const runtimePaths = Object.freeze([
   'content/bookstall.json', 'archive-core.mjs', 'bookstall.mjs', 'bookstall.css', 'bookstall-scene.mjs', 'glass.mjs', 'windows.mjs', 'windows.css',
   'sky-whale.mjs', 'star-trail.mjs', 'sky-loom.mjs', 'whale.mjs', 'whale.css',
   'art/archive-paris-1910-ph8646.jpg',
+  'content/nile-cards.json', 'nile-cards.mjs', 'art/nile-boat-dp341852.jpg', 'art/nile-scroll-dt11633.jpg',
   'letter-cat.mjs', 'cat-counter.mjs', 'paper-fish.mjs', 'letter-cat.css', 'art/lucies-counter.webp',
   'mooring.mjs', 'paper-quay.mjs',
   'herons.mjs', 'heron.mjs', 'heron-pond.mjs', 'herons.css', 'art/heron-pool.webp',
