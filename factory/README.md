@@ -1,0 +1,78 @@
+# Learning Garden Task Factory
+
+Entry point for the multi-model task factory defined in [spec 667](../docs/specs/667-task-factory.md) (companion to [spec 666](../docs/specs/666-learning-in-the-world.md)). Every order is a bounded, determinate work unit with pinned inputs, explicit checks, and a clear reviewer gate.
+
+## Quick commands
+
+```sh
+# Validate all factory work orders and automated outputs (also runs in scripts/run-checks.mjs)
+node scripts/factory-check.mjs
+
+# Validate specific order or output files
+node scripts/factory-check.mjs factory/orders/willowbank-next/TOPIC-TRIAGE-market.json
+node scripts/factory-check.mjs factory/out/topic-triage/market.json
+
+# Print a live status board across specs, factory orders, Acts I-VI narrative/dialogue, and art slots
+python3 scripts/factory-board.py
+python3 scripts/factory-board.py --json
+
+# Check pack inventory freshness (119 proposal packs + 11 kinds of play)
+python3 scripts/factory-packs.py --check
+
+# Full repository verification suite (atlas, story packs, all test/*checks*.mjs)
+node scripts/run-checks.mjs
+```
+
+## Layout
+
+- `factory/lesson-brief.md` — writing aid for lessons built on existing toys.
+- `factory/packs.json` — derived inventory of proposal specs and kinds of play (`scripts/factory-packs.py`).
+- `factory/orders/<batch>/<ID>.json` — work orders grouped by batch (`<ID>.json` matches the order's `id`, and `<batch>` matches its `batch`).
+- `factory/out/<type>/` — automated and investigation outputs (`investigate/`, `topic-triage/`, `pack-recon/`, `five-test/`).
+- `docs/specs/<NNN>-<slug>.md` — slice specs produced by `SLICE-SPEC` orders.
+
+## Task types and tiers (Spec 667 §3)
+
+| Type | Tier | Purpose | Output |
+|---|---|---|---|
+| `ART-GEN` | `M` | Generate one manifest art take | Untouched original outside git (Dropbox media folder) |
+| `ART-WIRE` | `A` | Pack and load keyed art in the world | Code PR under `dist/world/art/` |
+| `TOPIC-TRIAGE` | `C`, `B` | Propose world homes for pinned Marble topics | `factory/out/topic-triage/<name>.json` |
+| `PACK-RECON` | `B` | Reconcile one proposal pack against the world | `factory/out/pack-recon/<name>.json` |
+| `FIVE-TEST` | `B` | Audit one spec/build against spec 666 §2 | `factory/out/five-test/<name>.json` |
+| `COPY-LINT` | `C` | Check child-facing strings after `check-child-copy.mjs` | Advisory lint findings |
+| `LANG-PANEL` | `A` | Independent multi-vendor Spanish/French review | `docs/reviews/` panel report |
+| `INVESTIGATE` | `A-deep` | Deep design investigation from pinned files | `factory/out/investigate/<name>.md` |
+| `SLICE-SPEC` | `A` | Draft one bounded build-ready slice spec | `docs/specs/<NNN>-<slug>.md` |
+| `SLICE-BUILD` | `A` | Implement one reviewed slice spec | Code + test PR |
+| `REPIN` | `B` | Measure a Marble taxonomy pin refresh | Diff report for owner decision |
+
+## Work order contract (`factory/orders/<batch>/<ID>.json`)
+
+Every order JSON must supply these 9 top-level keys:
+
+| Key | Requirement |
+|---|---|
+| `id` | Non-empty string matching the filename stem (`<id>.json`), unique across all orders |
+| `type` | One of the 11 task types above |
+| `tier` | One of `A`, `A-deep`, `B`, `C`, `M` |
+| `batch` | Non-empty string matching the parent directory name under `factory/orders/` |
+| `inputs` | Object containing `pins` (`main` commit hash; `marble` commit hash when curriculum-facing). `ART-GEN` orders name `assets` present in `content/world/art-manifest.json` (or an explicit `requires` hold before commission) |
+| `output` | Non-empty target path string (never a machine-local absolute path) |
+| `checks` | Non-empty array of check commands or verification requirements |
+| `accept` | Non-empty acceptance rule string |
+| `forbid` | Non-empty array of boundary prohibitions |
+
+## Automated output contracts (`scripts/factory-check.mjs`)
+
+- **`TOPIC-TRIAGE` (`factory/out/topic-triage/*.json`):** Must include `order`, `pins`, `open_questions` (array), and `rows` (array). Each row supplies a pinned `topic_id` from `curriculum/marble/topics.json`, a `place` that is either `null` or a stop ID from `dist/world/content/valley.json` (with an optional `/sublocation` or ` (sublocation)` qualifier), a `fit` in `{0, 1, 2}` (when `place` is `null`, `fit` must be `0`), and `hard` / `soft` prerequisite arrays whose IDs exist in `topics.json` and match direct edges in `curriculum/marble/dependencies.json`.
+- **`PACK-RECON` (`factory/out/pack-recon/*.json`):** Must include `inventory_id` present in `factory/packs.json`, `pins`, `verdict` in `{fold, keep, merge, retire}` (`fold` must name a non-empty `slice`), `topic_ids` pinned in `topics.json`, `world_home` (`null` or valid stop ID), `five_tests`, and `open_questions`.
+- **`FIVE-TEST` (`factory/out/five-test/*.json`):** Must include `spec` (existing file path), `pins`, and `tests` for all five tests (`need`, `handle`, `demonstration`, `different_use`, `lasts`), each with `status` (`met`, `mark only`, `missing`, or `later, slice ...`) and non-empty `evidence` whenever `status === "met"`. Cited repo paths must exist.
+
+## Standing rules
+
+1. **Proposals, never decisions.** Automated outputs never modify the game, specs, saves, or curriculum coverage. A Tier A seat or the owner turns accepted outputs into reviewed slices.
+2. **Fleet custody before writes.** Reserve exclusive paths via Fleet custody before editing, stay inside the granted paths, and release with the full PR URL and exact 40-character head SHA.
+3. **Cross-vendor review at exact head.** An author never clears their own work. Every spec or code change requires independent review from a different vendor naming the exact pushed head SHA.
+4. **Public-repo privacy.** Never include real child names, ages, grades, personal identifiers, learner exports, private paths, credentials, or internal account names in any order, output, spec, commit, or PR.
+5. **No invented stops or topics.** Stops come from `dist/world/content/valley.json`; topic IDs and prerequisite edges come from the pinned Marble files under `curriculum/marble/`.
