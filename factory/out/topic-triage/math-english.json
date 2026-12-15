@@ -7,11 +7,10 @@
  },
  "review": "Claude Opus pass for independent Codex review. Candidate homes only. Hard edges need support before a coverage claim. Soft edges are suggestions. Neither restricts access. Systematic fluency, phonics, handwriting and grammar stay in the Library. The valley has no free-text input, so composition stays off screen or in the Library. map repeats the merged six-act map's proposed act, surface and nearest pack for comparison; it is not a placement decision.",
  "fit": "4 close reuse, 17 partial fit, 26 no suitable action identified. Family is an authoring suggestion.",
- "open_questions": [],
- "decisions": [
-  "mt_BFJ-ch_8QU: Act II's Measuring Walk (pack-208) is the primary home. The marsh clip is partial practice only. topic-coverage.csv keeps the topic as \"not yet mapped\" until evidence and prerequisite gaps are resolved.",
-  "Optional spoken work stays available for the composition, debate and research rows, but it does not award composition coverage.",
-  "Bobbin's track and the reed clip carry no extra vocabulary prompts unless a prompt helps the current action."
+ "open_questions": [
+  "mt_BFJ-ch_8QU: the Codex review recommends Act II's Measuring Walk (pack-208) as the primary home, with the marsh clip as partial practice only, and topic-coverage.csv left as \"not yet mapped\" until evidence and prerequisite gaps are resolved. PR 651 proposed the marsh clip. Does the owner confirm the Measuring Walk?",
+  "The review recommends that optional spoken work stay available for the composition, debate and research rows without awarding composition coverage. Does the owner agree?",
+  "The review recommends no extra vocabulary prompts on Bobbin's track or the reed clip unless a prompt helps the current action. Does the owner agree?"
  ],
  "remaining": "The 16 mathematics and 31 English IDs left by the I4 subtraction filter, recomputed at the main pin after PR 649 merged; the 207-ID set is unchanged from 622779c0 and d257ebc5. Chain uses the same support test for every prerequisite: a Library pack, a mapped coverage row or an I1 playable row. A triage row is not support.",
  "rows": [
