@@ -98,7 +98,7 @@ spareOffered(state, rate)   // bank === 0 && lots > 0 && mat > 0 && mat < rate.b
 | **Pull a lot apart** | `pullApart` | Disabled when `lots === 0`. It reverses a lot that was completed when its third basket auto-converted: the three baskets return to the bank and its two bundles go back aboard. Its label and icon differ from **Take one back** |
 | **Add one more basket** | `bring(state, rate, 1)` | On the first market day, once all nine are in three lots (`bank === 0`, `mat === 0`, `lots === 3`, nothing yet brought). The keeper hands it over: "One more from the cart." |
 | **Fresh market day** | `fresh(9)` | Any time after the first day's spare question is answered or set aside. Clears the mat and lots. It never touches a pending handback |
-| **Bring Pip's three more** | `bring(state, rate, 3)` | On a fresh day, after three lots and Pip's contrast question |
+| **Bring Pip's three more** | `bring(state, rate, 3)` | On a fresh day, **only** when `bank === 0 && mat === 0 && lots === 3 && tally(state, rate).baskets === 9` (all nine in three lots and nothing yet brought on this day), after Pip's contrast question. Disabled once brought (cannot repeat to 15) |
 | **Show me** | opens §3.5 | Always |
 | **A hint** | shows the next hint line (§5 inline support) | Always |
 | **Leave it** | closes the panel | Always |
@@ -121,6 +121,7 @@ The rate is `{baskets: 3, bundles: 2}`. The trace follows act-iii-landing steps 
 | Fresh day, nine | **Fresh market day** → `fresh(9)`, `place` ×9 | 0 | 0 | 3 | 9 | 6 | 0 | no | no |
 | Pip's three | **Bring Pip's three more** → `bring(3)` | 3 | 0 | 3 | 12 | 6 | 3 | no | no |
 | **Twelve** | `place` ×3 | 0 | 0 | 4 | 12 | **8** | 0 | no | no |
+| Twelve, `pullApart` once | `pullApart` | 3 | 0 | 3 | 12 | 6 | 3 | no (bank > 0) | no |
 | Eleven (check only) | `fresh(11)`, `place` ×11 | 0 | 2 | 3 | 11 | 6 | 2 | yes | **no** (waiting ≠ 1) |
 
 - **Pip's contrast.** Before `bring(3)`, Pip asks: "Three more than we started with. Three more bundles?" The table answers through action: three baskets make one lot, and one lot brings two bundles.
@@ -144,7 +145,7 @@ Taking it back consumes the pending handback. The choice is never right or wrong
 
 - **(a) Now: session and paper only. Zero farm fields.** Two lifetimes stay separate:
   1. **The mat and its lots are encounter-local.** They live in the market panel's closure and drop when the panel closes, like the late-ducks tray (673 §3). Reopening starts from `fresh(9)`.
-  2. **The pending handback is farm-visit-local.** It is held in session memory on `round` as `round.spareVisit: 'landing' | 'orchard' | undefined`. It is **not** copied by `applyRound`, not exported by `portableProgress` and not listed in `visitNeedsCopy`, so it is never saved and never makes a temporary farm look unsaved. It survives panel closes, so the player can leave the market, walk to the chosen spot and see the handback. **Take the basket** sets it to `undefined`. `loadRound` sets `round.spareVisit = undefined` as its farm-switch boundary, so choosing another farm, starting a new visit, loading a copy or recovering a town never carries it across farms. Keeping the visit already on screen (**Keep this farm**, `enter(farm, true)` without `loadRound`) is the same visit and keeps it. A reload or `pagehide` loses it.
+  2. **The pending handback is farm-visit-local.** It is held in session memory on `round` as `round.spareVisit: 'landing' | 'orchard' | undefined`. It is **not** copied by `applyRound`, not exported by `portableProgress` and not listed in `visitNeedsCopy`, so it is never saved and never makes a temporary farm look unsaved. It survives panel closes, so the player can leave the market, walk to the chosen spot and see the handback. **Take the basket** sets it to `undefined`. `loadRound` sets `round.spareVisit = undefined` as its farm-switch boundary, so choosing another farm, starting a new visit, loading a copy or recovering a town never carries it across farms. Both ways of keeping the current temporary visit preserve it: `keepHere(done)` (`farm-panel.mjs:292-300`, `enter(farm, true)`, bypassing `loadRound`) **and** the panel's ordinary **Keep this farm** button (`#keep-farm`, `keepVisit()` at `farm-panel.mjs:284-290`, which clears `afterKeeping` in `openPanel()` and calls `enter(farm, false)` at `:336-337`); for `#keep-farm` (`!staged.recovery`), `confirm` preserves `round.spareVisit` across `enter` rather than letting `loadRound` discard it. A `pagehide` handler also explicitly clears `round.spareVisit = undefined` (since `valley.mjs:703-719` only closes panels), and a reload loses it.
 
   In the paper trial, a basket marker is moved to the chosen spot and the scene is turned over. On "return", the facilitator plays the handing-back line. **Test 5 (a consequence that survives sleep, 666 §2) is deferred** until (b) lands. The first build shows a return within a visit only, and claims nothing across a sleep.
 - **(b) Later: once promoted, after the §9 gates clear.** Add the smallest lenient fact, a top-level progress key `spare: 'landing' | 'orchard'`, which replaces `round.spareVisit` (one field, not two).
@@ -192,7 +193,7 @@ The player's own state, `round.spareVisit` and any pending handback are untouche
 3. **Dot's handback.** When `round.spareVisit === 'landing'` and `current === ferry`, `draw` appends Dot's line to the status and a **Take the basket** action. It is its own button with its own label and focus, as 625's ferry rule asks of each letter and pennant action.
 4. **Simultaneous ferry actions.** At the ferry, the pennant workbench or its reaction, **Hand to Dot** (`give-mail`), the floating-market opener, **Take the basket**, the map, the online room and the exit must all be present and usable together, in either order, and the handback must not replace the pennant reaction or the mail greeting. At 568 × 320 they fit without scrolling (625, line 71); adjust the ferry framing (`valley.mjs:645-647`) and the compact grid if needed.
 5. **The keeper's handback** in `attachMarket`'s `open` (`orchard.mjs:176`), covering both Weekly market entries.
-6. **The farm-switch boundary**: one line in `loadRound` clearing `round.spareVisit` (not a farm field).
+6. **The farm-visit lifecycle boundary:** one line in `loadRound` clearing `round.spareVisit` (not a farm field), preservation across `#keep-farm` (`!staged.recovery` in `farm-panel.mjs:335-338`) alongside `keepHere`, and an explicit `round.spareVisit = undefined` on `pagehide`.
 
 ## 4. Parallel prep: high ford and two-way post
 
@@ -232,7 +233,7 @@ The text label reads, for example, "Blue ribbon, Bramble's bow, tied on the left
 - `envelope` (`paint.mjs:532`) for drawing letters.
 - `readQuay` and `windowStory` for Léon's familiar line; `readMail(...).delivered` for Nuria's (§2, with neutral defaults).
 
-**The navigation leg.** Chapter 4 reuses the ford skill, not just its theme. Nuria's reply comes down by land with a courier who has never walked the route. At `vadoalto`, the player tells the courier the way home, post by post, reading the same markers in reverse order: the player's crossing mark first, then the gold post, then the blue one. Going downstream, each turn is the mirror of the way up: the gold post's right turn going up is a left turn coming home. The courier walks the player's directions and uses their crossing mark. A wrong turn shows the same short dead end and `back`, with no failure. This is what Test 4 for Slice 3 points at (§6). The downstream letter to Léon travels by boat from Dot's post.
+**The navigation leg.** Chapter 4 reuses the ford skill, not just its theme. Nuria's reply comes down by land with a courier who has never walked the route. At `vadoalto`, the player tells the courier the way home, post by post, reading the same markers in reverse order: the crossing first, then the gold post, then the blue one. Going downstream, each turn is the mirror of the way up: the gold post's right turn going up is a left turn coming home. When the farm holds a readable Chapter 3 crossing mark (`ribbon`, `cairn` or `guide`), the courier uses that stored mark at the crossing. Because Chapter 3 is optional (§2), when no crossing mark is stored or the stored value is unreadable, the courier falls back to the guide's line across the crossing ("The guide will show the crossing") without granting Chapter 3 credit or writing a ford mark. A wrong turn at a fork shows the same short dead end and `back`, with no failure. This is what Test 4 for Slice 3 points at (§6). The downstream letter to Léon travels by boat from Dot's post.
 
 **Not reused.** `mail` keeps exactly `{carried, delivered}` over `shell | leaf | star`, and `quay` keeps exactly `{sign, level, gift}`. Act III letters must not add a direction, a language or a second letter to either. `sealLetter` replaces `carried`, so mixing would drop the player's 625 parcel.
 
@@ -364,8 +365,8 @@ Nothing is copied: no code, research prose or assets. ODbL and CC BY-SA attribut
 - Open from `ferry` on a plain visit and while `ferry` is the active `fly` destination.
 - Nine, **Add one more basket**, ten: choose the landing, close the panel, walk away, return and see Dot hand the basket back with **Take the basket**. Repeat with the orchard, checking the keeper's handback from both `#market-open` at `cafe` and **Weekly market** on the map page.
 - At the ferry, with pennant, carried letter and pending handback together: each action keeps its own label and focus, works in either order, and everything fits at 568 × 320 without scrolling.
-- Choose a spare, switch farms (and separately load a copy): no handback appears on the other farm, nor on returning to the first. Choose a spare on a temporary farm, **Keep this farm**: the handback is still pending.
-- **Fresh market day**, Pip's question, **Bring Pip's three more**, twelve.
+- Choose a spare, switch farms (and separately load a copy): no handback appears on the other farm, nor on returning to the first. Choose a spare on a temporary farm and test **both** keep paths — the shortcut `keepHere` path and the panel's ordinary **Keep this farm** (`#keep-farm`) button: the handback stays pending through both. Dispatch `pagehide` and verify `round.spareVisit` is cleared.
+- **Fresh market day**, Pip's question, **Bring Pip's three more**, confirm **Bring Pip's three more** disables immediately after activation (cannot repeat to 15), place to twelve, then **Pull a lot apart** once (3 lots, 6 bundles, 3 waiting; **Bring Pip's three more** stays disabled because `tally.baskets === 12`).
 - **Take one back** is disabled on an empty mat; **Pull a lot apart** is disabled with no lots.
 - **A hint** and **Show me**, then back, with the mat unchanged.
 - Leave midway, then reopen fresh.
