@@ -3,10 +3,10 @@
 
 Scans the checked-out repository to report concrete counts and readiness
 indicators across four axes:
-  1. World specs (620+) vs runtime implementation in dist/world/
+  1. World specs (620+) classified honestly by kind and explicit comment citations
   2. Factory orders, outputs, and packs.json inventory
-  3. Six-act narrative prose, old-app act cores, world story state, and Ink/cutscene spine
-  4. Art manifest slots vs packed atlases and queued ART-GEN orders
+  3. Six-act narrative prose, old-app act cores, world story markers, and Ink/cutscene spine
+  4. Art manifest slots classified into commissioned/packed, fallback atlas art, and missing
 
 Usage:
     python3 scripts/factory-board.py
@@ -19,31 +19,86 @@ from collections import Counter
 import json
 from pathlib import Path
 import re
+import struct
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 
-# Planning/architecture specs that are intentionally doc-only (not world runtime slices)
-PLANNING_SPECS = {"620", "627", "666", "667"}
+# Non-world-slice specs in the 620+ range
+SPEC_KINDS = {
+    "620": "planning",
+    "627": "planning",
+    "666": "planning",
+    "667": "planning",
+    "668": "planning",
+    "669": "library-slice",
+    "671": "media-pilot",
+}
+
+# Verified runtime fallback mappings (dist/world/paint.mjs:355-359,467-484 & willowbank.json)
+FALLBACK_FRAME_MAP = {
+    "barn-ruin": ["barn"],
+    "barn": ["repaired"],
+    "boat-broken": ["wreck"],
+    "boat": ["skiff"],
+    "cottage-ruin": ["cottage"],
+    "cottage": ["cottage"],
+    "farmhouse": ["farmhouse"],
+    "hero-stand": ["hero"],
+    "hero-broom": ["hero"],
+    "cauldron": ["pot"],
+    "egg": ["egg"],
+    "tree-round": ["tree"],
+    "shop-ruin-a": ["shop"],
+    "shop-ruin-b": ["shop"],
+    "shop-bakery": ["shop", "bakery"],
+    "shop-books": ["shop", "books"],
+    "shop-flowers": ["shop", "flowers"],
+    "shop-sweets": ["shop", "sweets"],
+    "shop-toys": ["shop", "toys"],
+    "folk-witch-plum-ask": ["coven"],
+    "folk-witch-plum-cheer": ["coven"],
+}
 
 
 def read_json(path: Path) -> dict:
     return json.loads(path.read_text(encoding="utf-8"))
 
 
+def png_dimensions(path: Path) -> tuple[int, int] | None:
+    """Read width and height from a PNG IHDR chunk using stdlib only."""
+    if not path.is_file():
+        return None
+    header = path.read_bytes()[:24]
+    if len(header) < 24 or header[:8] != b"\x89PNG\r\n\x1a\n" or header[12:16] != b"IHDR":
+        return None
+    width, height = struct.unpack(">II", header[16:24])
+    return (width, height) if width > 0 and height > 0 else None
+
+
+def extract_comment_spec_numbers(source: str) -> set[str]:
+    """Match explicit 'Spec NNN' citations inside JS comments only (avoids hex/audio numbers)."""
+    found: set[str] = set()
+    for line in source.splitlines():
+        stripped = line.strip()
+        if not (stripped.startswith("//") or stripped.startswith("/*") or stripped.startswith("*")):
+            continue
+        for match in re.finditer(r"(?i)\bspec\s+(\d{3})\b", stripped):
+            found.add(match.group(1))
+    return found
+
+
 def scan_world_specs(root: Path) -> dict:
     specs_dir = root / "docs" / "specs"
     world_dir = root / "dist" / "world"
     world_files = sorted(world_dir.glob("*.mjs"))
-    world_sources = {
-        f.name: f.read_text(encoding="utf-8", errors="ignore")
+    file_citations = {
+        f.name: extract_comment_spec_numbers(f.read_text(encoding="utf-8", errors="ignore"))
         for f in world_files
         if f.name != "world.mjs"
     }
     test_dir = root / "test"
-    world_tests = sorted(
-        f.name for f in test_dir.glob("world-*") if f.is_file()
-    )
+    world_tests = sorted(f.name for f in test_dir.glob("world-*") if f.is_file())
 
     spec_rows = []
     for path in sorted(specs_dir.glob("*.md")):
@@ -53,24 +108,22 @@ def scan_world_specs(root: Path) -> dict:
         num = int(match.group(1))
         if num < 620:
             continue
-        title = path.read_text(encoding="utf-8").splitlines()[0].lstrip("# ").strip()
         num_str = str(num)
-        # Check explicit comment/spec mentions in dist/world/*.mjs (word-bounded, avoiding hex colours)
-        pattern = re.compile(rf"(?i)\bspec\s+{num_str}\b|\b{num_str}\s*[·:]")
-        matching_files = [name for name, src in world_sources.items() if pattern.search(src)]
-        kind = "planning" if num_str in PLANNING_SPECS else "slice"
+        title = path.read_text(encoding="utf-8").splitlines()[0].lstrip("# ").strip()
+        kind = SPEC_KINDS.get(num_str, "world-slice")
+        matching_files = [name for name, cited in file_citations.items() if num_str in cited]
         spec_rows.append({
             "number": num,
             "file": f"docs/specs/{path.name}",
             "title": title,
             "kind": kind,
-            "referenced_in_world": matching_files,
+            "explicit_world_comment_refs": matching_files,
         })
 
+    by_kind = Counter(r["kind"] for r in spec_rows)
     return {
         "world_spec_count": len(spec_rows),
-        "planning_specs": [r["number"] for r in spec_rows if r["kind"] == "planning"],
-        "slice_specs": [r["number"] for r in spec_rows if r["kind"] == "slice"],
+        "counts_by_kind": dict(sorted(by_kind.items())),
         "latest_spec_number": max((r["number"] for r in spec_rows), default=None),
         "world_mjs_count": len(world_files),
         "world_content_json_count": len(list((world_dir / "content").glob("*.json"))),
@@ -130,26 +183,38 @@ def scan_narrative_and_dialogue(root: Path) -> dict:
     old_act_content = sorted(f.name for f in (root / "dist").glob("act-*-content.mjs"))
 
     first_page_core = (root / "dist" / "world" / "first-page-core.mjs").read_text(encoding="utf-8")
-    story_keys = sorted(set(re.findall(r"story\.([a-zA-Z0-9_]+)\s*=", first_page_core)))
-
-    dialogue_spine = {
-        "ink_dialogue_dir": (root / "content" / "world" / "dialogue").is_dir(),
-        "cutscenes_dir": (root / "content" / "world" / "cutscenes").is_dir(),
-        "inkjs_vendored": (root / "dist" / "world" / "vendor" / "ink.js").is_file(),
-        "strings_en_json": (root / "dist" / "world" / "content" / "strings.en.json").is_file(),
-    }
+    # Match property assignments on `story.<key> =` (excluding === / !== comparisons)
+    story_keys = sorted(set(re.findall(r"\bstory\.([a-zA-Z0-9_]+)\s*=(?!=)", first_page_core)))
 
     key_set = set(story_keys)
     act_markers = [
         ("Act I", bool({"parcel", "tables", "page"} & key_set)),
         ("Act II", bool({"celebrated", "market", "garden", "birthday", "show"} & key_set)),
-        ("Act III", bool({"act3", "actThree", "page3"} & key_set)),
+        ("Act III", bool({"act3", "actThree", "page3", "acts"} & key_set)),
         ("Act IV", bool({"act4", "actFour", "page4"} & key_set)),
         ("Act V", bool({"act5", "actFive", "page5"} & key_set)),
         ("Act VI", bool({"act6", "actSix", "page6"} & key_set)),
     ]
-    world_acts_live = [name for name, present in act_markers if present]
-    world_acts_remaining = [name for name, present in act_markers if not present]
+    observed_act_markers = [name for name, present in act_markers if present]
+    unobserved_act_markers = [name for name, present in act_markers if not present]
+
+    dialogue_dir = root / "content" / "world" / "dialogue"
+    compiled_dialogue_dir = root / "dist" / "world" / "content" / "dialogue"
+    cutscenes_dir = root / "dist" / "world" / "content" / "cutscenes"
+    dialogue_spine = {
+        "ink_sources_count": len(list(dialogue_dir.glob("*.ink"))) if dialogue_dir.is_dir() else 0,
+        "compiled_ink_count": len(list(compiled_dialogue_dir.glob("*.ink.json"))) if compiled_dialogue_dir.is_dir() else 0,
+        "cutscene_json_count": len(list(cutscenes_dir.glob("*.json"))) if cutscenes_dir.is_dir() else 0,
+        "inkjs_vendored": (root / "dist" / "world" / "vendor" / "ink.js").is_file(),
+        "strings_en_json": (root / "dist" / "world" / "content" / "strings.en.json").is_file(),
+    }
+    dialogue_spine_ready = (
+        dialogue_spine["ink_sources_count"] > 0
+        and dialogue_spine["compiled_ink_count"] > 0
+        and dialogue_spine["cutscene_json_count"] > 0
+        and dialogue_spine["inkjs_vendored"]
+        and dialogue_spine["strings_en_json"]
+    )
 
     return {
         "story_docs": story_files,
@@ -157,50 +222,62 @@ def scan_narrative_and_dialogue(root: Path) -> dict:
         "old_app_act_cores": old_act_cores,
         "old_app_act_content": old_act_content,
         "world_story_keys": story_keys,
-        "world_acts_live": world_acts_live,
-        "world_acts_remaining": world_acts_remaining,
+        "observed_act_markers": observed_act_markers,
+        "unobserved_act_markers": unobserved_act_markers,
         "dialogue_spine": dialogue_spine,
-        "dialogue_spine_ready": all(dialogue_spine.values()),
+        "dialogue_spine_ready": dialogue_spine_ready,
     }
 
 
 def scan_art(root: Path) -> dict:
     manifest = read_json(root / "content" / "world" / "art-manifest.json")
     assets = manifest.get("assets", {})
-    scenery = read_json(root / "dist" / "world" / "art" / "scenery.json")
-    willowbank = read_json(root / "dist" / "world" / "art" / "willowbank.json")
+    art_dir = root / "dist" / "world" / "art"
+    scenery = read_json(art_dir / "scenery.json")
+    willowbank = read_json(art_dir / "willowbank.json")
 
     scenery_frames = set((scenery.get("frames", scenery)).keys())
     willowbank_frames = set((willowbank.get("frames", willowbank)).keys())
-    hero_walk_exists = (root / "dist" / "world" / "art" / "hero-walk.png").is_file()
-    townsfolk_exists = (root / "dist" / "world" / "art" / "townsfolk.png").is_file()
 
-    # Classify each manifest slot honestly by observable files on disk
-    packed_in_atlas = []
-    sheet_backed = []
-    reused_direct = []
-    not_yet_wired = []
+    sheets = {
+        "scenery.png": png_dimensions(art_dir / "scenery.png"),
+        "willowbank.png": png_dimensions(art_dir / "willowbank.png"),
+        "hero-walk.png": png_dimensions(art_dir / "hero-walk.png"),
+        "townsfolk.png": png_dimensions(art_dir / "townsfolk.png"),
+    }
 
-    reuse_aliases = {"hero-stand": "hero", "cauldron": "pot"}
+    hero_walk_ready = sheets["hero-walk.png"] is not None
+    townsfolk_ready = sheets["townsfolk.png"] is not None
+    scenery_ready = sheets["scenery.png"] is not None
+    willowbank_ready = sheets["willowbank.png"] is not None
+
+    commissioned_packed = []
+    fallback_atlas = []
+    missing_art = []
+
     for name in sorted(assets):
-        if name in scenery_frames or name in willowbank_frames:
-            packed_in_atlas.append(name)
-        elif name in reuse_aliases and reuse_aliases[name] in willowbank_frames:
-            reused_direct.append(name)
-        elif hero_walk_exists and name.startswith("hero-walk-"):
-            sheet_backed.append(name)
-        elif townsfolk_exists and name.startswith("folk-") and not name.startswith("folk-witch-"):
-            sheet_backed.append(name)
+        if scenery_ready and name in scenery_frames:
+            commissioned_packed.append(name)
+        elif hero_walk_ready and name.startswith("hero-walk-"):
+            commissioned_packed.append(name)
+        elif townsfolk_ready and name.startswith("folk-") and not name.startswith("folk-witch-"):
+            commissioned_packed.append(name)
+        elif willowbank_ready and name in FALLBACK_FRAME_MAP and all(
+            frame in willowbank_frames for frame in FALLBACK_FRAME_MAP[name]
+        ):
+            fallback_atlas.append(name)
         else:
-            not_yet_wired.append(name)
+            missing_art.append(name)
 
     return {
         "manifest_slots": len(assets),
-        "packed_in_atlas": len(packed_in_atlas),
-        "sheet_backed": len(sheet_backed),
-        "reused_direct": len(reused_direct),
-        "not_yet_wired_count": len(not_yet_wired),
-        "not_yet_wired": not_yet_wired,
+        "commissioned_packed_count": len(commissioned_packed),
+        "fallback_atlas_count": len(fallback_atlas),
+        "missing_art_count": len(missing_art),
+        "commissioned_packed": commissioned_packed,
+        "fallback_atlas": fallback_atlas,
+        "missing_art": missing_art,
+        "sheets": {k: (f"{v[0]}x{v[1]}" if v else None) for k, v in sheets.items()},
         "scenery_frame_count": len(scenery_frames),
         "willowbank_frame_count": len(willowbank_frames),
     }
@@ -216,12 +293,12 @@ def build_board(root: Path = ROOT) -> dict:
     if not narrative["dialogue_spine_ready"]:
         indicators.append("Narrative/Dialogue unlock: Spec 620 Ink dialogue & cutscene spine is not built yet.")
     indicators.append(
-        f"World story progress: {', '.join(narrative['world_acts_live'])} live on farm ({len(narrative['world_story_keys'])} story keys); "
-        f"{', '.join(narrative['world_acts_remaining'])} remain to stage in /world/."
+        f"World story markers observed in first-page-core.mjs: {', '.join(narrative['observed_act_markers'])} "
+        f"({len(narrative['world_story_keys'])} keys); unobserved: {', '.join(narrative['unobserved_act_markers'])}."
     )
     indicators.append(
-        f"Art manifest: {art['packed_in_atlas'] + art['sheet_backed'] + art['reused_direct']}/{art['manifest_slots']} slots backed on disk; "
-        f"{art['not_yet_wired_count']} slots not yet wired."
+        f"Art manifest ({art['manifest_slots']} slots): {art['commissioned_packed_count']} commissioned/packed, "
+        f"{art['fallback_atlas_count']} using fallback willowbank atlas art, {art['missing_art_count']} missing."
     )
     indicators.append(
         f"Factory orders: {factory['order_total']} orders across {len(factory['orders_by_batch'])} batches; "
@@ -253,8 +330,9 @@ def format_report(board: dict) -> str:
     lines += [
         "",
         "## 1. World specs and runtime",
-        f"- World specs (620+): {s['world_spec_count']} total "
-        f"({len(s['slice_specs'])} slice specs, {len(s['planning_specs'])} planning specs; latest: {s['latest_spec_number']})",
+        f"- Specs (620+): {s['world_spec_count']} total -> "
+        + ", ".join(f"{k}={v}" for k, v in s["counts_by_kind"].items())
+        + f" (latest: {s['latest_spec_number']})",
         f"- Runtime: {s['world_mjs_count']} world .mjs modules, {s['world_content_json_count']} content JSON files, {s['world_test_count']} world test files",
         "",
         "## 2. Factory orders and outputs",
@@ -270,17 +348,55 @@ def format_report(board: dict) -> str:
         f"- Dialogue/cutscene spine (Spec 620): {'READY' if n['dialogue_spine_ready'] else 'NOT YET BUILT'}",
         "",
         "## 4. Art manifest slots",
-        f"- Total manifest slots: {a['manifest_slots']}",
-        f"- Backed on disk: {a['packed_in_atlas']} atlas frames + {a['sheet_backed']} walk/townsfolk sheet frames + {a['reused_direct']} reused aliases",
-        f"- Not yet wired ({a['not_yet_wired_count']}): {', '.join(a['not_yet_wired'])}",
+        f"- Total manifest slots: {a['manifest_slots']} | Sheets: "
+        + ", ".join(f"{k}={v or 'MISSING'}" for k, v in a["sheets"].items()),
+        f"- Commissioned/packed ({a['commissioned_packed_count']}): scenery atlas + hero-walk + townsfolk sheets",
+        f"- Fallback willowbank atlas ({a['fallback_atlas_count']}): {', '.join(a['fallback_atlas'])}",
+        f"- Missing art ({a['missing_art_count']}): {', '.join(a['missing_art'])}",
     ]
     return "\n".join(lines)
+
+
+def run_self_test(root: Path = ROOT) -> int:
+    board = build_board(root)
+    art = board["art"]
+    specs = board["specs"]
+    narrative = board["narrative"]
+    factory = board["factory"]
+
+    assert art["manifest_slots"] == 76, f"expected 76 manifest slots, got {art['manifest_slots']}"
+    total_classified = art["commissioned_packed_count"] + art["fallback_atlas_count"] + art["missing_art_count"]
+    assert total_classified == art["manifest_slots"], "art buckets must partition manifest slots"
+    for slot in ("barn", "barn-ruin", "boat", "boat-broken"):
+        assert slot in art["fallback_atlas"], f"expected {slot} in fallback_atlas via paint.mjs mapping"
+    for sheet, dims in art["sheets"].items():
+        assert dims is not None, f"expected valid PNG dimensions for {sheet}"
+
+    by_num = {s["number"]: s for s in specs["specs"]}
+    assert by_num[668]["kind"] == "planning", "spec 668 must be classified as planning"
+    assert by_num[669]["kind"] == "library-slice", "spec 669 must be classified as library-slice"
+    assert by_num[671]["kind"] == "media-pilot", "spec 671 must be classified as media-pilot"
+    assert "counter.mjs" not in by_num.get(659, {}).get("explicit_world_comment_refs", []), "audio frequencies must not match spec numbers"
+    assert "mill.mjs" not in by_num.get(660, {}).get("explicit_world_comment_refs", []), "audio frequencies must not match spec numbers"
+
+    assert narrative["dialogue_spine_ready"] is False, "dialogue spine is not built yet at this pin"
+    assert "nile" in narrative["world_story_keys"], "world story keys should include nile"
+    assert factory["packs_count"] == 119 and factory["kinds_of_play_count"] == 11
+    print(
+        f"factory-board self-test ok ({art['manifest_slots']} art slots: "
+        f"{art['commissioned_packed_count']} commissioned, {art['fallback_atlas_count']} fallback, "
+        f"{art['missing_art_count']} missing; {specs['world_spec_count']} specs)."
+    )
+    return 0
 
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Print live Learning Garden factory status board.")
     parser.add_argument("--json", action="store_true", help="Emit machine-readable JSON.")
+    parser.add_argument("--self-test", action="store_true", help="Run board classification self-checks.")
     args = parser.parse_args(argv)
+    if args.self_test:
+        return run_self_test(ROOT)
     board = build_board(ROOT)
     if args.json:
         print(json.dumps(board, indent=2, sort_keys=True))

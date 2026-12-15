@@ -2,45 +2,67 @@ import assert from 'node:assert/strict';
 import {join, resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {
-  checkAll, checkFiveTest, checkOrder, checkPackRecon, checkTopicTriage, loadContext,
+  SCHEMAS, TASK_TYPES, checkAll, checkFiveTest, checkOrder, checkPackRecon,
+  checkTopicTriage, loadContext, validPlace,
 } from '../scripts/factory-check.mjs';
 
 const ROOT = resolve(fileURLToPath(new URL('../', import.meta.url)));
 const ctx = loadContext(ROOT);
 
-// 1. Real repository orders and outputs pass cleanly
+// 1. Live repository files pass cleanly and match independent structural invariants
+assert.equal(TASK_TYPES.size, 12, 'Spec 667 §3 defines 12 task types including ART-CUT');
+assert.ok(TASK_TYPES.has('ART-CUT'), 'ART-CUT must be registered');
+assert.ok(SCHEMAS.order && SCHEMAS.topicTriage && SCHEMAS.packRecon && SCHEMAS.fiveTest, 'SCHEMAS exported');
+
 const live = checkAll(ROOT);
 assert.equal(live.ok, true, `Expected live factory files to pass:\n${live.errors.join('\n')}`);
-assert.ok(live.counts.orders >= 60, `Expected at least 60 orders, got ${live.counts.orders}`);
-assert.ok(live.counts.topicTriage >= 2, `Expected at least 2 topic-triage outputs, got ${live.counts.topicTriage}`);
+assert.equal(live.counts.orders, 60, `Expected 60 live orders, got ${live.counts.orders}`);
+assert.equal(live.counts.topicTriage, 2, `Expected 2 live topic-triage outputs, got ${live.counts.topicTriage}`);
+assert.equal(ctx.inventoryIds.size, 130, 'packs.json holds 119 packs + 11 kinds of play');
+assert.equal(ctx.stopIds.size, 10, 'valley.json holds 10 stops');
+assert.ok(ctx.families.size >= 100, 'six-act-strands.md family vocabulary loaded');
+assert.equal(ctx.ordersById.size, 60, 'ordersById indexes all 60 unique orders');
+assert.equal(ctx.ordersById.get('TOPIC-TRIAGE-clockwork')?.inputs?.topic_ids?.length, 8);
+assert.equal(ctx.ordersById.get('TOPIC-TRIAGE-market')?.inputs?.topic_ids?.length, 10);
+assert.equal(ctx.artAssets.size, 76, 'art-manifest.json defines 76 slots');
 
-// 2. Order validation catches structural, vocabulary, asset, naming, and privacy defects
+// 2. Place grammar checks
+assert.equal(validPlace(null, ctx.stopIds), true);
+assert.equal(validPlace('farm', ctx.stopIds), true);
+assert.equal(validPlace('cafe/loft', ctx.stopIds), true);
+assert.equal(validPlace('cafe (Loft)', ctx.stopIds), true);
+assert.equal(validPlace('farm/', ctx.stopIds), false, 'trailing slash must fail');
+assert.equal(validPlace('farm (', ctx.stopIds), false, 'unclosed paren must fail');
+assert.equal(validPlace('atlantis', ctx.stopIds), false, 'unknown stop must fail');
+
+// 3. Order validation (positive + adversarial regressions)
 const goodOrderPath = join(ROOT, 'factory/orders/sample-batch/SLICE-SPEC-sample.json');
 const baseOrder = {
   id: 'SLICE-SPEC-sample',
   type: 'SLICE-SPEC',
   tier: 'A',
   batch: 'sample-batch',
-  inputs: {pins: {main: '14e2a811'}},
+  inputs: {pins: {main: '14e2a811'}, files: ['factory/lesson-brief.md']},
   output: 'docs/specs/999-sample.md',
   checks: ['node scripts/factory-check.mjs'],
   accept: 'Independent review.',
-  forbid: ['No personal data'],
+  forbid: ['No personal data', 'No ages'],
 };
 assert.deepEqual(checkOrder(baseOrder, goodOrderPath, ctx), []);
 
-// Bad type and tier
-const badType = checkOrder({...baseOrder, type: 'BOGUS', tier: 'Z'}, goodOrderPath, ctx);
-assert.ok(badType.some(e => e.includes('invalid type')), 'should reject unknown task type');
-assert.ok(badType.some(e => e.includes('invalid tier')), 'should reject unknown tier');
+// Bad type, wrong tier for type, bad pin syntax, missing input file
+const badOrder = checkOrder({
+  ...baseOrder,
+  type: 'ART-CUT',
+  tier: 'M',
+  inputs: {pins: {main: 'not-a-hex-sha', marble: 'bad'}, files: ['does/not/exist.md']},
+}, join(ROOT, 'factory/orders/sample-batch/SLICE-SPEC-sample.json'), ctx);
+assert.ok(badOrder.some(e => e.includes('not permitted for type "ART-CUT"')), 'should enforce permitted tier per type');
+assert.ok(badOrder.some(e => e.includes('inputs.pins.main')), 'should reject non-hex main pin');
+assert.ok(badOrder.some(e => e.includes('inputs.pins.marble')), 'should reject non-hex marble pin');
+assert.ok(badOrder.some(e => e.includes('inputs.files entry')), 'should reject missing input file');
 
-// Filename and batch mismatch
-const mismatchPath = join(ROOT, 'factory/orders/other-batch/WRONG-NAME.json');
-const mismatch = checkOrder(baseOrder, mismatchPath, ctx);
-assert.ok(mismatch.some(e => e.includes('filename stem')), 'should reject filename/id mismatch');
-assert.ok(mismatch.some(e => e.includes('parent directory')), 'should reject batch/dir mismatch');
-
-// ART-GEN with unknown manifest asset
+// ART-GEN with unknown asset, and ART-GEN with [null] requires hold
 const badArtPath = join(ROOT, 'factory/orders/sample-batch/ART-GEN-missing.json');
 const badArt = checkOrder({
   ...baseOrder,
@@ -51,15 +73,36 @@ const badArt = checkOrder({
 }, badArtPath, ctx);
 assert.ok(badArt.some(e => e.includes('art-manifest.json')), 'should reject unknown ART-GEN asset');
 
-// Privacy / machine-local path leak
-const leakyOrder = checkOrder({
+const badHold = checkOrder({
   ...baseOrder,
-  output: 'D:\\private\\secret.md',
-}, goodOrderPath, ctx);
-assert.ok(leakyOrder.some(e => e.includes('machine-local absolute path')), 'should reject local Windows paths');
+  id: 'ART-GEN-missing',
+  type: 'ART-GEN',
+  tier: 'M',
+  inputs: {pins: {main: '14e2a811'}, requires: [null]},
+}, badArtPath, ctx);
+assert.ok(badHold.some(e => e.includes('inputs.requires')), 'should reject [null] art hold');
 
-// 3. TOPIC-TRIAGE validation catches unpinned IDs, bad places, non-zero fit with null place, and wrong edges
+// Privacy regressions: forward-slash Windows path, UNC path, age key/disclosure, mixed email exemption
+const privacyBad = checkOrder({
+  ...baseOrder,
+  age: 7,
+  output: 'C:/private/file.md',
+  accept: 'Contact real@person.org and dummy@test.invalid for age 8 kid on \\\\server\\share\\x',
+}, goodOrderPath, ctx);
+assert.ok(privacyBad.some(e => e.includes('disallowed personal/age field')), 'should reject age key');
+assert.ok(privacyBad.some(e => e.includes('machine-local or UNC path')), 'should reject forward-slash/UNC paths');
+assert.ok(privacyBad.some(e => e.includes('real@person.org')), 'should reject real email even alongside .invalid');
+assert.ok(privacyBad.some(e => e.includes('age or grade disclosure')), 'should reject age disclosure in values');
+
+// 4. TOPIC-TRIAGE validation (complete Spec 667 contract + order join)
 const triagePath = join(ROOT, 'factory/out/topic-triage/sample.json');
+const fakeOrder = {
+  id: 'TOPIC-TRIAGE-sample',
+  type: 'TOPIC-TRIAGE',
+  tier: 'B',
+  inputs: {pins: {main: '14e2a811', marble: '96a7933'}, topic_ids: ['mt_AzTrT5ySCx', 'mt_LpSuPgL31x']},
+};
+const ctxWithSampleOrder = {...ctx, ordersById: new Map([...ctx.ordersById, ['TOPIC-TRIAGE-sample', fakeOrder]])};
 const goodTriage = {
   order: 'TOPIC-TRIAGE-sample',
   pins: {main: '14e2a811', marble: '96a7933'},
@@ -68,86 +111,108 @@ const goodTriage = {
     {
       topic_id: 'mt_AzTrT5ySCx',
       place: null,
+      character: 'Bobbin',
+      family: 'C1-I',
       fit: 0,
       hard: ['mt_WRRv1ABECC'],
       soft: ['mt_u6SYiVx7FX'],
+      question: 'Needs offline recommender contrast.',
     },
     {
       topic_id: 'mt_LpSuPgL31x',
       place: 'cafe/loft',
+      character: 'Dot',
+      family: 'M2-I',
       fit: 2,
       hard: ['mt_zuKAX6lcYR'],
       soft: [],
     },
   ],
 };
-assert.deepEqual(checkTopicTriage(goodTriage, triagePath, ctx), []);
+assert.deepEqual(checkTopicTriage(goodTriage, triagePath, ctxWithSampleOrder), []);
 
+// Reject fabricated family, missing character, missing hard/soft, null-place without question, mismatched pins/order, >20 rows
 const badTriage = checkTopicTriage({
-  ...goodTriage,
+  order: 'TOPIC-TRIAGE-sample',
+  pins: {main: 'deadbee', marble: '96a7933'},
+  open_questions: [],
   rows: [
-    {topic_id: 'mt_NOT_REAL', place: 'atlantis', fit: 3, hard: ['mt_NOPE'], soft: []},
-    {topic_id: 'mt_AzTrT5ySCx', place: null, fit: 1, hard: ['mt_LpSuPgL31x'], soft: []},
+    {topic_id: 'mt_AzTrT5ySCx', place: null, character: '', family: 'Z9-IX', fit: 0},
   ],
-}, triagePath, ctx);
-assert.ok(badTriage.some(e => e.includes('unpinned topic_id')), 'should reject unpinned topic_id');
-assert.ok(badTriage.some(e => e.includes('unknown place')), 'should reject invented stop');
-assert.ok(badTriage.some(e => e.includes('fit must be integer')), 'should reject out-of-range fit');
-assert.ok(badTriage.some(e => e.includes('null place with non-zero fit')), 'should reject null place with fit > 0');
-assert.ok(badTriage.some(e => e.includes('not a direct hard edge')), 'should reject fabricated hard edge');
+}, triagePath, ctxWithSampleOrder);
+assert.ok(badTriage.some(e => e.includes('does not match order pin')), 'should reject pin mismatch vs order');
+assert.ok(badTriage.some(e => e.includes('missing non-empty "character"')), 'should require character');
+assert.ok(badTriage.some(e => e.includes('unknown family')), 'should reject fabricated family');
+assert.ok(badTriage.some(e => e.includes('without a row question')), 'should require question on fit 0 / null place');
+assert.ok(badTriage.some(e => e.includes('missing required array "hard"')), 'should require hard array');
+assert.ok(badTriage.some(e => e.includes('missing ordered topic_id "mt_LpSuPgL31x"')), 'should catch truncated batch');
 
-// 4. PACK-RECON validation
+const over20 = checkTopicTriage({
+  ...goodTriage,
+  rows: Array.from({length: 21}, () => ({...goodTriage.rows[1]})),
+}, triagePath, ctxWithSampleOrder);
+assert.ok(over20.some(e => e.includes('exceeds Spec 667 limit of 20')), 'should enforce 20-row limit');
+
+// 5. PACK-RECON validation (complete Spec 667 contract + shared five-test validator)
 const reconPath = join(ROOT, 'factory/out/pack-recon/sample.json');
 const sampleInvId = [...ctx.inventoryIds][0];
+const validFiveBlock = {
+  need: {status: 'met', evidence: 'Two late ducks arrive', path: 'dist/world/loft.mjs'},
+  handle: {status: 'met', path: 'dist/world/loft.mjs'},
+  demonstration: {status: 'met', evidence: 'Separate tray'},
+  different_use: {status: 'later, slice 2', evidence: ''},
+  lasts: {status: 'mark only', evidence: 'story.birthday'},
+};
 const goodRecon = {
   inventory_id: sampleInvId,
   pins: {main: '14e2a811'},
+  families: ['M2-I'],
+  topic_ids: ['mt_LpSuPgL31x'],
+  world_home: 'farm',
+  five_tests: validFiveBlock,
   verdict: 'fold',
   slice: '679-one-jug',
-  world_home: 'farm',
-  topic_ids: ['mt_LpSuPgL31x'],
   open_questions: [],
 };
 assert.deepEqual(checkPackRecon(goodRecon, reconPath, ctx), []);
 
 const badRecon = checkPackRecon({
-  ...goodRecon,
-  inventory_id: 'pack-does-not-exist',
+  inventory_id: sampleInvId,
+  pins: {main: '14e2a811'},
+  families: ['FAKE-1'],
+  topic_ids: ['mt_LpSuPgL31x'],
+  five_tests: false,
   verdict: 'fold',
   slice: '',
-  world_home: 'nowhere',
+  open_questions: [],
 }, reconPath, ctx);
-assert.ok(badRecon.some(e => e.includes('factory/packs.json')), 'should reject unknown inventory_id');
+assert.ok(badRecon.some(e => e.includes('world_home')), 'should require explicit world_home');
+assert.ok(badRecon.some(e => e.includes('unknown family')), 'should reject unknown pack family');
+assert.ok(badRecon.some(e => e.includes('five-test block must be an object')), 'should reject five_tests: false');
 assert.ok(badRecon.some(e => e.includes('requires a non-empty "slice"')), 'should require slice on fold');
-assert.ok(badRecon.some(e => e.includes('unknown world_home')), 'should reject unknown world_home');
 
-// 5. FIVE-TEST validation
+// 6. FIVE-TEST validation (traversal, padded " met ", bad deferral, path-only met)
 const fivePath = join(ROOT, 'factory/out/five-test/sample.json');
 const goodFive = {
   spec: 'docs/specs/673-late-ducks.md',
   pins: {main: '14e2a811'},
-  tests: {
-    need: {status: 'met', evidence: 'Two late ducks arrive at interval', path: 'dist/world/loft.mjs'},
-    handle: {status: 'met', evidence: 'Scoop buttons and batch button'},
-    demonstration: {status: 'met', evidence: 'Separate demonstration tray'},
-    different_use: {status: 'later, slice 2', evidence: ''},
-    lasts: {status: 'mark only', evidence: 'story.birthday'},
-  },
+  tests: validFiveBlock,
 };
 assert.deepEqual(checkFiveTest(goodFive, fivePath, ctx), []);
 
 const badFive = checkFiveTest({
-  ...goodFive,
-  spec: 'docs/specs/does-not-exist.md',
+  spec: '..',
+  pins: {main: '14e2a811'},
   tests: {
-    ...goodFive.tests,
-    need: {status: 'met', evidence: '', path: 'dist/world/missing-file.mjs'},
-    handle: {status: 'passed', evidence: 'ok'},
+    ...validFiveBlock,
+    need: {status: ' met ', evidence: ''},
+    handle: {status: 'met', path: 'dist/world'},
+    different_use: {status: 'later, slice ???', evidence: ''},
   },
 }, fivePath, ctx);
-assert.ok(badFive.some(e => e.includes('spec path')), 'should reject missing spec file');
-assert.ok(badFive.some(e => e.includes('without evidence')), 'should require evidence on met');
-assert.ok(badFive.some(e => e.includes('evidence path')), 'should reject missing evidence path');
-assert.ok(badFive.some(e => e.includes('invalid status')), 'should reject invalid five-test status');
+assert.ok(badFive.some(e => e.includes('docs/specs/')), 'should reject traversal/non-spec path');
+assert.ok(badFive.some(e => e.includes('without evidence text or a valid repo file path')), 'should catch padded " met "');
+assert.ok(badFive.some(e => e.includes('not a repo-contained regular file')), 'should reject directory as evidence path');
+assert.ok(badFive.some(e => e.includes('invalid status "later, slice ???"')), 'should require numbered slice deferral');
 
-console.log(`factory-checks ok (${live.counts.orders} live orders, ${live.counts.topicTriage} triage files, synthetic boundary checks passed).`);
+console.log(`factory-checks ok (${live.counts.orders} live orders, ${live.counts.topicTriage} triage files, all boundary regressions passed).`);

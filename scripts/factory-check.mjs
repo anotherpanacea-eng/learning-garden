@@ -1,21 +1,91 @@
 import {existsSync, readdirSync, readFileSync, statSync} from 'node:fs';
-import {basename, dirname, extname, join, relative, resolve} from 'node:path';
+import {basename, dirname, extname, isAbsolute, join, relative, resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
 
 const ROOT = resolve(fileURLToPath(new URL('../', import.meta.url)));
 
-export const TASK_TYPES = new Set([
-  'ART-GEN', 'ART-WIRE', 'TOPIC-TRIAGE', 'PACK-RECON', 'FIVE-TEST',
-  'COPY-LINT', 'LANG-PANEL', 'INVESTIGATE', 'SLICE-SPEC', 'SLICE-BUILD', 'REPIN',
-]);
+// Spec 667 §3 — all 12 task types and their permitted tiers
+export const TASK_TIERS = Object.freeze({
+  'ART-GEN': new Set(['M']),
+  'ART-CUT': new Set(['B']),
+  'ART-WIRE': new Set(['A']),
+  'TOPIC-TRIAGE': new Set(['C', 'B']),
+  'PACK-RECON': new Set(['B']),
+  'FIVE-TEST': new Set(['B']),
+  'COPY-LINT': new Set(['C']),
+  'LANG-PANEL': new Set(['A']),
+  'INVESTIGATE': new Set(['A-deep', 'A']),
+  'SLICE-SPEC': new Set(['A']),
+  'SLICE-BUILD': new Set(['A']),
+  'REPIN': new Set(['B']),
+});
+export const TASK_TYPES = new Set(Object.keys(TASK_TIERS));
 export const TIERS = new Set(['A', 'A-deep', 'B', 'C', 'M']);
 export const ORDER_KEYS = ['id', 'type', 'tier', 'batch', 'inputs', 'output', 'checks', 'accept', 'forbid'];
 export const PACK_VERDICTS = new Set(['fold', 'keep', 'merge', 'retire']);
 export const FIVE_TEST_KEYS = ['need', 'handle', 'demonstration', 'different_use', 'lasts'];
+export const MAX_TRIAGE_ROWS = 20;
 
-const LOCAL_PATH_RE = /(?:^|[\s"'`(])(?:[A-Za-z]:\\|\/Users\/|\/home\/)/;
-const EMAIL_RE = /\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b/;
-const FIVE_TEST_STATUS_RE = /^(?:met|mark only|missing|later,\s*slice\s+.+)$/;
+const HEX_PIN_RE = /^[0-9a-f]{7,40}$/;
+const PLACE_RE = /^([a-z][a-z0-9-]*)(?:\/[a-z][a-z0-9-]+|\s+\([A-Za-z0-9][A-Za-z0-9\s'-]*\))?$/;
+const FIVE_TEST_STATUS_RE = /^(?:met|mark only|missing|later,\s*slice\s+[1-9]\d*)$/;
+const LOCAL_PATH_RE = /(?:^|[\s"'`(])(?:[A-Za-z]:[/\\]|\\\\[^\\\s]+\\[^\\\s]+|\/Users\/|\/home\/)/;
+const EMAIL_RE = /\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b/g;
+const PRIVACY_KEY_RE = /^(?:age|ages|child_age|student_age|grade|dob|birth_date|child_name|student_name|real_name|email)$/i;
+const AGE_VALUE_RE = /\b(?:aged?\s+\d{1,2}\b|\d{1,2}\s*(?:years?\s+old|y\/o|yo)\b|grade\s*(?:k|\d{1,2})\b)/i;
+
+// Spec 667 §7 F1 — exported JSON Schema Draft 2020-12 definitions
+export const SCHEMAS = Object.freeze({
+  order: {
+    $schema: 'https://json-schema.org/draft/2020-12/schema',
+    title: 'Factory Work Order',
+    type: 'object',
+    required: ORDER_KEYS,
+    properties: {
+      id: {type: 'string', minLength: 1},
+      type: {type: 'string', enum: [...TASK_TYPES]},
+      tier: {type: 'string', enum: [...TIERS]},
+      batch: {type: 'string', minLength: 1},
+      inputs: {type: 'object', required: ['pins']},
+      output: {type: 'string', minLength: 1},
+      checks: {type: 'array', minItems: 1, items: {type: 'string', minLength: 1}},
+      accept: {type: 'string', minLength: 1},
+      forbid: {type: 'array', minItems: 1, items: {type: 'string', minLength: 1}},
+    },
+  },
+  topicTriage: {
+    $schema: 'https://json-schema.org/draft/2020-12/schema',
+    title: 'TOPIC-TRIAGE Output',
+    type: 'object',
+    required: ['order', 'pins', 'open_questions', 'rows'],
+    properties: {
+      order: {type: 'string', minLength: 1},
+      pins: {type: 'object', required: ['main', 'marble']},
+      open_questions: {type: 'array', items: {type: 'string'}},
+      rows: {
+        type: 'array',
+        minItems: 1,
+        maxItems: MAX_TRIAGE_ROWS,
+        items: {
+          type: 'object',
+          required: ['topic_id', 'place', 'character', 'family', 'fit', 'hard', 'soft'],
+        },
+      },
+    },
+  },
+  packRecon: {
+    $schema: 'https://json-schema.org/draft/2020-12/schema',
+    title: 'PACK-RECON Output',
+    type: 'object',
+    required: ['inventory_id', 'pins', 'families', 'topic_ids', 'world_home', 'five_tests', 'verdict', 'open_questions'],
+  },
+  fiveTest: {
+    $schema: 'https://json-schema.org/draft/2020-12/schema',
+    title: 'FIVE-TEST Output',
+    type: 'object',
+    required: ['spec', 'pins', 'tests'],
+  },
+});
 
 function isObject(value) {
   return value !== null && typeof value === 'object' && !Array.isArray(value);
@@ -25,28 +95,73 @@ function isNonEmptyString(value) {
   return typeof value === 'string' && value.trim().length > 0;
 }
 
-function walkStrings(value, path = '', out = []) {
+function isHexPin(value) {
+  return typeof value === 'string' && HEX_PIN_RE.test(value.trim());
+}
+
+export function isRepoRegularFile(relPath, root) {
+  if (!isNonEmptyString(relPath)) return false;
+  const trimmed = relPath.trim();
+  if (isAbsolute(trimmed) || /^[A-Za-z]:[/\\]/.test(trimmed) || trimmed.startsWith('\\\\')) return false;
+  const normalized = trimmed.replaceAll('\\', '/');
+  if (normalized.split('/').includes('..')) return false;
+  const abs = resolve(root, normalized);
+  const rel = relative(root, abs);
+  if (!rel || rel.startsWith('..') || isAbsolute(rel)) return false;
+  try {
+    return statSync(abs).isFile();
+  } catch {
+    return false;
+  }
+}
+
+function walkEntries(value, path = '', out = []) {
   if (typeof value === 'string') {
-    out.push([path, value]);
+    out.push({path, key: null, text: value});
   } else if (Array.isArray(value)) {
-    value.forEach((item, index) => walkStrings(item, `${path}[${index}]`, out));
+    value.forEach((item, index) => walkEntries(item, `${path}[${index}]`, out));
   } else if (isObject(value)) {
     for (const [key, item] of Object.entries(value)) {
-      walkStrings(item, path ? `${path}.${key}` : key, out);
+      const next = path ? `${path}.${key}` : key;
+      out.push({path: next, key, text: null});
+      walkEntries(item, next, out);
     }
   }
   return out;
 }
 
-function checkPrivacyStrings(data, label, errors) {
-  for (const [field, text] of walkStrings(data)) {
-    if (LOCAL_PATH_RE.test(text)) {
-      errors.push(`${label}: ${field} contains a machine-local absolute path`);
+function checkPrivacy(data, label, errors) {
+  for (const entry of walkEntries(data)) {
+    if (entry.key !== null && PRIVACY_KEY_RE.test(entry.key)) {
+      errors.push(`${label}: disallowed personal/age field "${entry.path}"`);
     }
-    if (EMAIL_RE.test(text) && !text.includes('.invalid') && !text.includes('example.com')) {
-      errors.push(`${label}: ${field} contains an email-like identifier`);
+    if (entry.text === null) continue;
+    const text = entry.text;
+    if (LOCAL_PATH_RE.test(text)) {
+      errors.push(`${label}: ${entry.path} contains a machine-local or UNC path`);
+    }
+    for (const match of text.matchAll(EMAIL_RE)) {
+      const email = match[0].toLowerCase();
+      if (!email.endsWith('.invalid') && !email.endsWith('@example.com') && !email.endsWith('@example.org')) {
+        errors.push(`${label}: ${entry.path} contains an email-like identifier ("${match[0]}")`);
+      }
+    }
+    // Check for child age/grade disclosures outside explicit prohibition lists and Marble topic names
+    if (!entry.path.startsWith('forbid[') && !entry.path.endsWith('.name') && AGE_VALUE_RE.test(text)) {
+      errors.push(`${label}: ${entry.path} contains an age or grade disclosure`);
     }
   }
+}
+
+function listJsonFiles(dir) {
+  if (!existsSync(dir)) return [];
+  const out = [];
+  for (const entry of readdirSync(dir, {withFileTypes: true})) {
+    const full = join(dir, entry.name);
+    if (entry.isDirectory()) out.push(...listJsonFiles(full));
+    else if (entry.isFile() && extname(entry.name) === '.json') out.push(full);
+  }
+  return out.sort();
 }
 
 export function loadContext(root = ROOT) {
@@ -68,22 +183,73 @@ export function loadContext(root = ROOT) {
     bucket.get(edge.topicId).add(edge.prerequisiteId);
   }
 
+  const strandsText = readFileSync(join(root, 'docs/six-act-strands.md'), 'utf8');
+  const families = new Set(strandsText.match(/\b[A-Z]\d-(?:I|II|III|IV|V|VI|E\d+)\b/g) ?? []);
+
   const packsDoc = JSON.parse(readFileSync(join(root, 'factory/packs.json'), 'utf8'));
   const inventoryIds = new Set([
     ...(packsDoc.packs ?? []).map(item => item.id),
     ...(packsDoc.kinds_of_play ?? []).map(item => item.id),
   ]);
 
-  return {root, stopIds, artAssets, topicIds, hardEdges, softEdges, inventoryIds};
+  const ordersById = new Map();
+  for (const file of listJsonFiles(join(root, 'factory/orders'))) {
+    try {
+      const order = JSON.parse(readFileSync(file, 'utf8'));
+      if (isObject(order) && isNonEmptyString(order.id)) ordersById.set(order.id, order);
+    } catch {
+      // Invalid order JSON is reported during order validation
+    }
+  }
+
+  return {root, stopIds, artAssets, topicIds, hardEdges, softEdges, families, inventoryIds, ordersById};
 }
 
 export function validPlace(place, stopIds) {
   if (place === null) return true;
   if (!isNonEmptyString(place)) return false;
-  const trimmed = place.trim();
-  if (stopIds.has(trimmed)) return true;
-  const base = trimmed.split(/[\s/(]/)[0];
-  return stopIds.has(base);
+  const match = PLACE_RE.exec(place.trim());
+  return Boolean(match && stopIds.has(match[1]));
+}
+
+export function validateFiveTests(tests, label, ctx, errors) {
+  if (!isObject(tests)) {
+    errors.push(`${label}: five-test block must be an object`);
+    return;
+  }
+  for (const key of FIVE_TEST_KEYS) {
+    const entry = tests[key];
+    if (!isObject(entry)) {
+      errors.push(`${label}: ${key} must be an object`);
+      continue;
+    }
+    const rawStatus = entry.status;
+    const status = typeof rawStatus === 'string' ? rawStatus.trim() : '';
+    if (!status || !FIVE_TEST_STATUS_RE.test(status)) {
+      errors.push(`${label}: ${key} has invalid status "${rawStatus}"`);
+    }
+    const hasEvidenceText = isNonEmptyString(entry.evidence);
+    const hasPathField = Object.hasOwn(entry, 'path') && entry.path !== undefined && entry.path !== null && entry.path !== '';
+    const hasEvidencePathField = Object.hasOwn(entry, 'evidence_path') && entry.evidence_path !== undefined && entry.evidence_path !== null && entry.evidence_path !== '';
+    let validPathEvidence = false;
+    if (hasPathField) {
+      if (!isRepoRegularFile(entry.path, ctx.root)) {
+        errors.push(`${label}: ${key} path "${entry.path}" is not a repo-contained regular file`);
+      } else {
+        validPathEvidence = true;
+      }
+    }
+    if (hasEvidencePathField) {
+      if (!isRepoRegularFile(entry.evidence_path, ctx.root)) {
+        errors.push(`${label}: ${key} evidence_path "${entry.evidence_path}" is not a repo-contained regular file`);
+      } else {
+        validPathEvidence = true;
+      }
+    }
+    if (status === 'met' && !hasEvidenceText && !validPathEvidence) {
+      errors.push(`${label}: ${key} is "met" without evidence text or a valid repo file path`);
+    }
+  }
 }
 
 export function checkOrder(data, filePath, ctx) {
@@ -95,17 +261,21 @@ export function checkOrder(data, filePath, ctx) {
     if (!Object.hasOwn(data, key)) errors.push(`${label}: missing required key "${key}"`);
   }
   if (!isNonEmptyString(data.id)) errors.push(`${label}: "id" must be a non-empty string`);
-  if (!TASK_TYPES.has(data.type)) errors.push(`${label}: invalid type "${data.type}"`);
+  if (!TASK_TYPES.has(data.type)) {
+    errors.push(`${label}: invalid type "${data.type}"`);
+  } else if (!TASK_TIERS[data.type].has(data.tier)) {
+    errors.push(`${label}: tier "${data.tier}" is not permitted for type "${data.type}"`);
+  }
   if (!TIERS.has(data.tier)) errors.push(`${label}: invalid tier "${data.tier}"`);
   if (!isNonEmptyString(data.batch)) errors.push(`${label}: "batch" must be a non-empty string`);
   if (!isNonEmptyString(data.output)) errors.push(`${label}: "output" must be a non-empty string`);
   if (!isNonEmptyString(data.accept)) errors.push(`${label}: "accept" must be a non-empty string`);
 
   if (!Array.isArray(data.checks) || !data.checks.length || data.checks.some(item => !isNonEmptyString(item))) {
-    errors.push(`${label}: "checks" must be a non-empty array of strings`);
+    errors.push(`${label}: "checks" must be a non-empty array of non-empty strings`);
   }
   if (!Array.isArray(data.forbid) || !data.forbid.length || data.forbid.some(item => !isNonEmptyString(item))) {
-    errors.push(`${label}: "forbid" must be a non-empty array of strings`);
+    errors.push(`${label}: "forbid" must be a non-empty array of non-empty strings`);
   }
 
   const stem = basename(filePath, '.json');
@@ -120,18 +290,41 @@ export function checkOrder(data, filePath, ctx) {
   if (!isObject(data.inputs)) {
     errors.push(`${label}: "inputs" must be an object`);
   } else {
-    if (!isObject(data.inputs.pins) || !isNonEmptyString(data.inputs.pins.main)) {
-      errors.push(`${label}: inputs.pins.main must be a non-empty commit pin`);
+    const pins = data.inputs.pins;
+    if (!isObject(pins) || !isHexPin(pins.main)) {
+      errors.push(`${label}: inputs.pins.main must be a 7-40 char lowercase hex commit pin`);
     }
-    if (data.type === 'TOPIC-TRIAGE' && !isNonEmptyString(data.inputs.pins?.marble)) {
-      errors.push(`${label}: TOPIC-TRIAGE requires inputs.pins.marble`);
+    if (isObject(pins) && pins.marble !== undefined && !isHexPin(pins.marble)) {
+      errors.push(`${label}: inputs.pins.marble must be a 7-40 char lowercase hex commit pin`);
+    }
+    if (data.type === 'TOPIC-TRIAGE') {
+      if (!isHexPin(pins?.marble)) errors.push(`${label}: TOPIC-TRIAGE requires valid inputs.pins.marble`);
+      const tids = data.inputs.topic_ids;
+      if (!Array.isArray(tids) || !tids.length || tids.length > MAX_TRIAGE_ROWS) {
+        errors.push(`${label}: TOPIC-TRIAGE requires 1-${MAX_TRIAGE_ROWS} inputs.topic_ids`);
+      } else {
+        for (const tid of tids) {
+          if (!ctx.topicIds.has(tid)) errors.push(`${label}: ordered topic_id "${tid}" is not pinned in topics.json`);
+        }
+      }
+    }
+    if (data.inputs.files !== undefined) {
+      if (!Array.isArray(data.inputs.files) || data.inputs.files.some(f => !isNonEmptyString(f))) {
+        errors.push(`${label}: inputs.files must be an array of non-empty file paths`);
+      } else {
+        for (const rel of data.inputs.files) {
+          if (!isRepoRegularFile(rel, ctx.root)) {
+            errors.push(`${label}: inputs.files entry "${rel}" is not a repo-contained regular file`);
+          }
+        }
+      }
     }
     if (data.type === 'ART-GEN') {
       const assets = data.inputs.assets;
       const requires = data.inputs.requires;
       if (assets !== undefined) {
-        if (!Array.isArray(assets) || !assets.length) {
-          errors.push(`${label}: ART-GEN inputs.assets must be a non-empty array`);
+        if (!Array.isArray(assets) || !assets.length || assets.some(a => !isNonEmptyString(a))) {
+          errors.push(`${label}: ART-GEN inputs.assets must be a non-empty array of strings`);
         } else {
           for (const asset of assets) {
             if (!ctx.artAssets.has(asset)) {
@@ -139,13 +332,13 @@ export function checkOrder(data, filePath, ctx) {
             }
           }
         }
-      } else if (!Array.isArray(requires) || !requires.length) {
-        errors.push(`${label}: ART-GEN requires non-empty inputs.assets or an explicit inputs.requires hold`);
+      } else if (!Array.isArray(requires) || !requires.length || requires.some(r => !isNonEmptyString(r))) {
+        errors.push(`${label}: ART-GEN requires non-empty inputs.assets or non-empty string inputs.requires hold`);
       }
     }
   }
 
-  checkPrivacyStrings(data, label, errors);
+  checkPrivacy(data, label, errors);
   return errors;
 }
 
@@ -154,17 +347,40 @@ export function checkTopicTriage(data, filePath, ctx) {
   const label = relative(ctx.root, filePath).replaceAll('\\', '/');
   if (!isObject(data)) return [`${label}: topic-triage output must be a JSON object`];
 
-  if (!isNonEmptyString(data.order)) errors.push(`${label}: missing non-empty "order"`);
-  if (!isObject(data.pins) || !isNonEmptyString(data.pins.main) || !isNonEmptyString(data.pins.marble)) {
-    errors.push(`${label}: pins.main and pins.marble are required`);
+  if (!isNonEmptyString(data.order)) {
+    errors.push(`${label}: missing non-empty "order"`);
+  }
+  if (!isObject(data.pins) || !isHexPin(data.pins.main) || !isHexPin(data.pins.marble)) {
+    errors.push(`${label}: pins.main and pins.marble must be valid hex commit pins`);
   }
   if (!Array.isArray(data.open_questions)) errors.push(`${label}: "open_questions" must be an array`);
   if (!Array.isArray(data.rows) || !data.rows.length) {
     errors.push(`${label}: "rows" must be a non-empty array`);
     return errors;
   }
+  if (data.rows.length > MAX_TRIAGE_ROWS) {
+    errors.push(`${label}: "rows" exceeds Spec 667 limit of ${MAX_TRIAGE_ROWS} (${data.rows.length})`);
+  }
+
+  // Join to matching order when present in ctx.ordersById
+  const matchedOrder = isNonEmptyString(data.order) ? ctx.ordersById.get(data.order) : undefined;
+  if (isNonEmptyString(data.order) && !matchedOrder) {
+    errors.push(`${label}: referenced order "${data.order}" not found in factory/orders/`);
+  } else if (matchedOrder) {
+    if (matchedOrder.type !== 'TOPIC-TRIAGE') {
+      errors.push(`${label}: referenced order "${data.order}" has type "${matchedOrder.type}", expected TOPIC-TRIAGE`);
+    }
+    const oPins = matchedOrder.inputs?.pins;
+    if (isHexPin(data.pins?.main) && isHexPin(oPins?.main) && data.pins.main !== oPins.main) {
+      errors.push(`${label}: pins.main "${data.pins.main}" does not match order pin "${oPins.main}"`);
+    }
+    if (isHexPin(data.pins?.marble) && isHexPin(oPins?.marble) && data.pins.marble !== oPins.marble) {
+      errors.push(`${label}: pins.marble "${data.pins.marble}" does not match order pin "${oPins.marble}"`);
+    }
+  }
 
   const seenTopics = new Set();
+  const hasTopQuestion = Array.isArray(data.open_questions) && data.open_questions.some(isNonEmptyString);
   data.rows.forEach((row, index) => {
     const loc = `${label}: rows[${index}]`;
     if (!isObject(row)) {
@@ -180,21 +396,31 @@ export function checkTopicTriage(data, filePath, ctx) {
       seenTopics.add(id);
     }
 
-    if (!validPlace(row.place, ctx.stopIds)) {
-      errors.push(`${loc} has unknown place "${row.place}"`);
+    if (!Object.hasOwn(row, 'place') || !validPlace(row.place, ctx.stopIds)) {
+      errors.push(`${loc} has invalid or unknown place "${row.place}"`);
+    }
+    if (!isNonEmptyString(row.character)) {
+      errors.push(`${loc} missing non-empty "character"`);
+    }
+    if (!isNonEmptyString(row.family) || !ctx.families.has(row.family.trim())) {
+      errors.push(`${loc} has unknown family "${row.family}" (not in docs/six-act-strands.md)`);
     }
     if (!Number.isInteger(row.fit) || row.fit < 0 || row.fit > 2) {
       errors.push(`${loc} fit must be integer 0, 1, or 2`);
-    } else if (row.place === null && row.fit !== 0) {
-      errors.push(`${loc} has null place with non-zero fit ${row.fit}`);
+    } else {
+      if (row.place === null && row.fit !== 0) {
+        errors.push(`${loc} has null place with non-zero fit ${row.fit}`);
+      }
+      if ((row.fit === 0 || row.place === null) && !isNonEmptyString(row.question) && !hasTopQuestion) {
+        errors.push(`${loc} has fit 0 / null place without a row question or open_questions entry`);
+      }
     }
 
     const expectedHard = ctx.hardEdges.get(id) ?? new Set();
     const expectedSoft = ctx.softEdges.get(id) ?? new Set();
     for (const [edgeField, expected] of [['hard', expectedHard], ['soft', expectedSoft]]) {
-      if (row[edgeField] === undefined) continue;
       if (!Array.isArray(row[edgeField])) {
-        errors.push(`${loc} "${edgeField}" must be an array`);
+        errors.push(`${loc} missing required array "${edgeField}"`);
         continue;
       }
       for (const prereq of row[edgeField]) {
@@ -207,7 +433,17 @@ export function checkTopicTriage(data, filePath, ctx) {
     }
   });
 
-  checkPrivacyStrings(data, label, errors);
+  if (matchedOrder && Array.isArray(matchedOrder.inputs?.topic_ids)) {
+    const orderedSet = new Set(matchedOrder.inputs.topic_ids);
+    for (const tid of orderedSet) {
+      if (!seenTopics.has(tid)) errors.push(`${label}: missing ordered topic_id "${tid}" from order "${data.order}"`);
+    }
+    for (const tid of seenTopics) {
+      if (!orderedSet.has(tid)) errors.push(`${label}: unexpected topic_id "${tid}" not in order "${data.order}"`);
+    }
+  }
+
+  checkPrivacy(data, label, errors);
   return errors;
 }
 
@@ -219,8 +455,8 @@ export function checkPackRecon(data, filePath, ctx) {
   if (!isNonEmptyString(data.inventory_id) || !ctx.inventoryIds.has(data.inventory_id)) {
     errors.push(`${label}: inventory_id "${data.inventory_id}" is not in factory/packs.json`);
   }
-  if (!isObject(data.pins) || !isNonEmptyString(data.pins.main)) {
-    errors.push(`${label}: pins.main is required`);
+  if (!isObject(data.pins) || !isHexPin(data.pins.main)) {
+    errors.push(`${label}: pins.main must be a valid hex commit pin`);
   }
   if (!PACK_VERDICTS.has(data.verdict)) {
     errors.push(`${label}: invalid verdict "${data.verdict}"`);
@@ -228,8 +464,17 @@ export function checkPackRecon(data, filePath, ctx) {
   if (data.verdict === 'fold' && !isNonEmptyString(data.slice)) {
     errors.push(`${label}: verdict "fold" requires a non-empty "slice"`);
   }
-  if (!validPlace(data.world_home ?? null, ctx.stopIds)) {
-    errors.push(`${label}: unknown world_home "${data.world_home}"`);
+  if (!Object.hasOwn(data, 'world_home') || !validPlace(data.world_home, ctx.stopIds)) {
+    errors.push(`${label}: explicit valid world_home (null or stop ID) is required`);
+  }
+  if (!Array.isArray(data.families) || !data.families.length) {
+    errors.push(`${label}: "families" must be a non-empty array of strand families`);
+  } else {
+    for (const fam of data.families) {
+      if (!isNonEmptyString(fam) || !ctx.families.has(fam.trim())) {
+        errors.push(`${label}: unknown family "${fam}" (not in docs/six-act-strands.md)`);
+      }
+    }
   }
   if (!Array.isArray(data.topic_ids)) {
     errors.push(`${label}: "topic_ids" must be an array`);
@@ -238,11 +483,12 @@ export function checkPackRecon(data, filePath, ctx) {
       if (!ctx.topicIds.has(id)) errors.push(`${label}: unpinned topic_id "${id}"`);
     }
   }
+  validateFiveTests(data.five_tests, `${label}.five_tests`, ctx, errors);
   if (!Array.isArray(data.open_questions)) {
     errors.push(`${label}: "open_questions" must be an array`);
   }
 
-  checkPrivacyStrings(data, label, errors);
+  checkPrivacy(data, label, errors);
   return errors;
 }
 
@@ -251,47 +497,17 @@ export function checkFiveTest(data, filePath, ctx) {
   const label = relative(ctx.root, filePath).replaceAll('\\', '/');
   if (!isObject(data)) return [`${label}: five-test output must be a JSON object`];
 
-  if (!isNonEmptyString(data.spec) || !existsSync(resolve(ctx.root, data.spec))) {
-    errors.push(`${label}: spec path "${data.spec}" does not exist`);
+  const specStr = typeof data.spec === 'string' ? data.spec.trim().replaceAll('\\', '/') : '';
+  if (!specStr.startsWith('docs/specs/') || !specStr.endsWith('.md') || !isRepoRegularFile(specStr, ctx.root)) {
+    errors.push(`${label}: spec "${data.spec}" must be a repo-contained regular file under docs/specs/`);
   }
-  if (!isObject(data.pins) || !isNonEmptyString(data.pins.main)) {
-    errors.push(`${label}: pins.main is required`);
+  if (!isObject(data.pins) || !isHexPin(data.pins.main)) {
+    errors.push(`${label}: pins.main must be a valid hex commit pin`);
   }
-  if (!isObject(data.tests)) {
-    errors.push(`${label}: "tests" must be an object`);
-    return errors;
-  }
+  validateFiveTests(data.tests, `${label}.tests`, ctx, errors);
 
-  for (const key of FIVE_TEST_KEYS) {
-    const entry = data.tests[key];
-    if (!isObject(entry)) {
-      errors.push(`${label}: tests.${key} must be an object`);
-      continue;
-    }
-    if (!isNonEmptyString(entry.status) || !FIVE_TEST_STATUS_RE.test(entry.status.trim())) {
-      errors.push(`${label}: tests.${key} has invalid status "${entry.status}"`);
-    }
-    if (entry.status === 'met' && !isNonEmptyString(entry.evidence)) {
-      errors.push(`${label}: tests.${key} is "met" without evidence`);
-    }
-    if (isNonEmptyString(entry.path) && !existsSync(resolve(ctx.root, entry.path))) {
-      errors.push(`${label}: tests.${key} evidence path "${entry.path}" does not exist`);
-    }
-  }
-
-  checkPrivacyStrings(data, label, errors);
+  checkPrivacy(data, label, errors);
   return errors;
-}
-
-function listJsonFiles(dir) {
-  if (!existsSync(dir)) return [];
-  const out = [];
-  for (const entry of readdirSync(dir, {withFileTypes: true})) {
-    const full = join(dir, entry.name);
-    if (entry.isDirectory()) out.push(...listJsonFiles(full));
-    else if (entry.isFile() && extname(entry.name) === '.json') out.push(full);
-  }
-  return out.sort();
 }
 
 export function classifyFile(filePath, root = ROOT) {
