@@ -8,8 +8,8 @@ After the Act II letter, Pip tries to trade an apple for a cartwheel loaf. The b
 
 1. Nine baskets make three lots and bring six bundles. A demonstration, if requested, uses a separate mat.
 2. Hand over one more basket. Does the player expect another bundle? Ten baskets still bring six. One basket stays on the bank.
-3. Before laying out twelve, Pip says “Three more than we started with. Three more bundles?” Let the player show why the fourth lot brings only two more. Twelve bring eight.
-4. Offer a choice to leave the spare basket at the landing or bring it to the orchard. In the trial, move a basket marker to that spot and turn the scene over. On returning, the character at that spot hands it back. This tests a consequence before choosing any durable farm representation. The rate is an agreement at this stall. It says nothing about the weights of apples and loaves.
+3. With ten baskets still in play, offer a choice to leave the spare basket at the landing or bring it to the orchard. In the trial, move a basket marker to that spot and turn the scene over. On returning, the character at that spot hands it back. This tests a consequence before choosing any durable farm representation. The rate is an agreement at this stall. It says nothing about the weights of apples and loaves.
+4. Start a fresh market day with the original nine baskets. Before adding three, Pip says “Three more than we started with. Three more bundles?” Let the player show why the fourth lot brings only two more. Twelve bring eight and none stay behind.
 
 The short option is to handle one lot, watch, or walk on. No coins or permanent inventory. The first paper check is whether the player can explain the tenth basket through action. A separate Claude read identified this missing case in the original nine-to-twelve trial.
 

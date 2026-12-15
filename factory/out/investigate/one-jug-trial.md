@@ -25,9 +25,9 @@ These use the [barn recipe](../../../dist/world/content/valley.json) and the [fo
 Give a fresh player and a returning player the same opening. First watch whether either discovers the job. Once a pair is down, ask what the water would do. Wait before offering “Can you find another way?” Try the following prompts only after the player's own attempt.
 
 - Barn and boat leave two units of space. Does the player keep one order and replace the other? Barn and baker fit. Cottage and boat also fit.
-- Pip says “The boat fits. The magpie fits. So they can go together!” Try it. The top sticks out by one unit. Can anyone take the magpie's remaining three units exactly? The shortest other strip is four. Accept a second trip.
+- Pip says “The boat fits. The magpie fits. So they can go together!” Try it. The top sticks out by one unit. Place the magpie strip alone. Can anyone fill the three units of space left in the jug exactly? The shortest other strip is four. Accept a second trip.
 - Only on request, show a separate example with a quarter and three quarters. Keep the original untouched. Record whether the example came before the magpie question. It supplies a clue. Never treat a supported demonstration as unaided.
-- At supper give Ember six puffs and three plates. After making three pairs, two plates need three each. Ask whether the oven needs lighting before the player moves anything. Keep the ordinary serving shortcut available.
+- At supper give Ember six puffs and three plates. After making three pairs, take one plate away and keep all six puffs. Now the two remaining plates need three each. Ask whether the oven needs lighting before the player moves anything. Keep the ordinary serving shortcut available.
 
 Across all ten pairs there are two exact fills, two short stacks and six overflows. A correct pair by itself tells us little. Look for a prediction, revision and voluntary replay. If players simply cycle through pairs, try the split-first invitation on a fresh run. If they miss the invitation, change placement first. If they leave, let them.
 
