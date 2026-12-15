@@ -8,7 +8,7 @@ Game pin `dc9263845b0f49aa1079e257c85ea53ef8f2ee20` · Marble pin `96a7933754af6
 
 ## A scene worth replaying
 
-Ember has to get drinks to eight audience members. Four pairs of ducks are choosing seats. Two helpers offer advice. Pip wants neither tray to be too full to carry. Dot has just climbed the steep stairs and wants as little as possible to go up them. Both are right. Who should sit where?
+Ember has to get drinks to eight audience members. Four pairs of ducks are choosing seats. Two helpers offer advice. Pip wants neither tray to be too full to carry. Dot has just climbed the steep stairs and wants to carry as little as possible on the stairs. Both are right. Who should sit where?
 
 Play on two trays side by side in Story Loft → Drinks. Keep the current cups, late ducks and [Ember’s recipe card](../../../dist/world/loft.mjs#L84) intact. The encore has its own invitation and fresh materials. It is available even to a visitor who came straight from Tickets, skipped the birthday or has no saved farm. Give that visitor the recipe on the counter. The ordinary show and celebration remain available under their existing rules.
 
@@ -59,7 +59,7 @@ Borrow the separation of task and help from [Changing stories and readers](../..
 
 * **Need.** There are 400 mL of cloud-water and 550 mL of star-water. Both trays can fit yet the shop is short 50 mL in every seating plan.
 * **Handle.** With 4¢, choose a 50 mL scoop for 4¢ or a 250 mL flask for 3¢. The flask leaves 200 mL, or 0.2 L, in a separate reserve bottle. It saves a penny but someone must take that bottle home. The exact scoop leaves both hands free. Show the actual bottle.
-* **Demonstration.** On a separate order needing 100 mL, take that much from a 250 mL flask and put 150 mL back on the shelf.
+* **Demonstration.** On a separate order needing 100 mL, take that much from a 250 mL flask and show the remaining 150 mL going home in the reserve bottle.
 * **Different use.** The mill needs seven pegs. Loose pegs are 1¢ each. A box of ten costs 6¢. What changes if there are only two spare spaces in the toolbox? No leftover may be discarded. Only the loose option fits unless someone finds more storage.
 * **Return.** Invite the player to test a 3¢ budget. An exact purchase is impossible. Treat this as a short proof. Keep the invitation available without a prior save. Defer any persistent consequence.
 

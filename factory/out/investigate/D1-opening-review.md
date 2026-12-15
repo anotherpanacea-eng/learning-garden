@@ -25,7 +25,7 @@ Pip carries an empty jug. “One trip to the pump. Whose orders can we fill?” 
 
 ### Check against the running game
 
-The [recipes](../../../dist/world/core.mjs#L46) and [barn data](../../../dist/world/content/valley.json#L2) supply the amounts. For each of the ten unordered pairs, compare the sum by cross multiplication. Only the barn with the baker (one half plus two quarters), and the cottage with the otter (two thirds plus two sixths) use a full jug exactly. Barn and boat leave one sixth unused. The magpie needs three quarters and no request needs the remaining quarter. Boat and magpie together need one twelfth more than a jug. This is a reason to ask for another trip even though both orders fit separately.
+The [recipes](../../../dist/world/core.mjs#L46) and [barn data](../../../dist/world/content/valley.json#L2) supply the amounts. For each of the ten unordered pairs, compare the sum by cross multiplication. Only the barn with the baker (one half plus two quarters), and the cottage with the otter (two thirds plus two sixths) use a full jug exactly. Barn and boat leave one sixth unused. The magpie’s order fits alone. It takes three quarters and no other request needs the remaining quarter. Boat and magpie together need one twelfth more than a jug. This is a reason to ask for another trip even though both orders fit separately.
 
 **What would change my mind?** If players simply cycle cards until one lights up, we have made another answer button. Ask them to show the leftover before pouring, then exchange one card and see whether they revise their plan. Accept a gesture or a rearrangement. Distinguish a copied demonstration from an unaided prediction. These are playtest questions, never saved judgements.
 
