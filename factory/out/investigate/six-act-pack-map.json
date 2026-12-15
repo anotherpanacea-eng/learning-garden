@@ -1,0 +1,3362 @@
+{
+  "$comment": "Candidate Six-Act pack, carrier, and unplaced-topic placement map. Planning proposal only; no coverage or build claim.",
+  "pins": {
+    "main": "fc1a42ba",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "counts": {
+    "pinned_topics": 1590,
+    "pack_rows": 119,
+    "kind_rows": 11,
+    "inventory_topics": 1307,
+    "unplaced_core_topics": 93,
+    "l1_topics": 37,
+    "l3_topics": 88,
+    "hard_edges_checked": 2025,
+    "hard_window_inversions": 0
+  },
+  "act_load_summary": [
+    {
+      "act": 1,
+      "roman": "I",
+      "entry_rows": 21,
+      "entry_world": 16,
+      "entry_library": 5,
+      "entry_mixed_other": 0,
+      "revisit_rows": 0,
+      "unplaced_93_topics": 13,
+      "l1_topics": 3,
+      "l3_story_topics": 14,
+      "l3_family_topics": 1
+    },
+    {
+      "act": 2,
+      "roman": "II",
+      "entry_rows": 46,
+      "entry_world": 34,
+      "entry_library": 6,
+      "entry_mixed_other": 6,
+      "revisit_rows": 18,
+      "unplaced_93_topics": 18,
+      "l1_topics": 13,
+      "l3_story_topics": 21,
+      "l3_family_topics": 0
+    },
+    {
+      "act": 3,
+      "roman": "III",
+      "entry_rows": 33,
+      "entry_world": 29,
+      "entry_library": 4,
+      "entry_mixed_other": 0,
+      "revisit_rows": 31,
+      "unplaced_93_topics": 14,
+      "l1_topics": 10,
+      "l3_story_topics": 14,
+      "l3_family_topics": 3
+    },
+    {
+      "act": 4,
+      "roman": "IV",
+      "entry_rows": 19,
+      "entry_world": 17,
+      "entry_library": 2,
+      "entry_mixed_other": 0,
+      "revisit_rows": 44,
+      "unplaced_93_topics": 18,
+      "l1_topics": 5,
+      "l3_story_topics": 13,
+      "l3_family_topics": 1
+    },
+    {
+      "act": 5,
+      "roman": "V",
+      "entry_rows": 6,
+      "entry_world": 6,
+      "entry_library": 0,
+      "entry_mixed_other": 0,
+      "revisit_rows": 41,
+      "unplaced_93_topics": 21,
+      "l1_topics": 4,
+      "l3_story_topics": 9,
+      "l3_family_topics": 4
+    },
+    {
+      "act": 6,
+      "roman": "VI",
+      "entry_rows": 5,
+      "entry_world": 5,
+      "entry_library": 0,
+      "entry_mixed_other": 0,
+      "revisit_rows": 13,
+      "unplaced_93_topics": 9,
+      "l1_topics": 2,
+      "l3_story_topics": 3,
+      "l3_family_topics": 5
+    }
+  ],
+  "rows": [
+    {
+      "id": "pack-133",
+      "title": "133. The Long Line: a timeline bench",
+      "batch": "history-science",
+      "spec": "docs/specs/133-long-line.md",
+      "entry_act": 2,
+      "revisit_acts": [
+        3,
+        4,
+        5
+      ],
+      "carrier": "Inspect a source",
+      "surface": "world",
+      "story_hook": "Long timeline bench tying valley records to Egypt, Greece & deep time (Act V revisit for scale)",
+      "topic_count": 15,
+      "strands": {
+        "M1": 5,
+        "S8": 4,
+        "H2": 3,
+        "H1": 2,
+        "M3": 1
+      }
+    },
+    {
+      "id": "pack-134",
+      "title": "134. The Nile Year: a river that set the calendar",
+      "batch": "history-science",
+      "spec": "docs/specs/134-nile-year.md",
+      "entry_act": 2,
+      "revisit_acts": [
+        3
+      ],
+      "carrier": "Inspect a source",
+      "surface": "world",
+      "story_hook": "Nile Year flood calendar at Lucie\u2019s desk (links H2-E1 Nile cards)",
+      "topic_count": 15,
+      "strands": {
+        "H2": 13,
+        "M5": 1,
+        "S7": 1
+      }
+    },
+    {
+      "id": "pack-135",
+      "title": "135. Roads and Water: how the Romans kept their ways",
+      "batch": "history-science",
+      "spec": "docs/specs/135-roads-and-water.md",
+      "entry_act": 3,
+      "revisit_acts": [],
+      "carrier": "Inspect a source",
+      "surface": "world",
+      "story_hook": "Roman roads & waterworks crossing beyond the bridge (H2-E2/E3)",
+      "topic_count": 12,
+      "strands": {
+        "H2": 6,
+        "M5": 4,
+        "M1": 2
+      }
+    },
+    {
+      "id": "pack-136",
+      "title": "136. Who Gets a Voice? The assembly at Athens",
+      "batch": "history-science",
+      "spec": "docs/specs/136-who-gets-a-voice.md",
+      "entry_act": 4,
+      "revisit_acts": [],
+      "carrier": "Rehearse and project",
+      "surface": "world",
+      "story_hook": "Who Gets a Voice? Athens assembly paired with Act IV town meeting",
+      "topic_count": 15,
+      "strands": {
+        "H2": 12,
+        "H1": 3
+      }
+    },
+    {
+      "id": "pack-137",
+      "title": "137. Mills, Bridges and Pilgrims: a medieval valley",
+      "batch": "history-science",
+      "spec": "docs/specs/137-mills-bridges-pilgrims.md",
+      "entry_act": 3,
+      "revisit_acts": [
+        4
+      ],
+      "carrier": "Inspect a source",
+      "surface": "world",
+      "story_hook": "Medieval mills, bridges & pilgrims compared with Willowbank mill",
+      "topic_count": 14,
+      "strands": {
+        "H2": 14
+      }
+    },
+    {
+      "id": "pack-138",
+      "title": "138. Keepers of Books: medieval worlds beyond Europe",
+      "batch": "history-science",
+      "spec": "docs/specs/138-keepers-of-books.md",
+      "entry_act": 3,
+      "revisit_acts": [
+        4
+      ],
+      "carrier": "Inspect a source",
+      "surface": "world",
+      "story_hook": "Keepers of Books: beyond-Europe manuscripts via vadoalto translation (I3; Spec 49 \u00a78 exception for Crusades)",
+      "topic_count": 15,
+      "strands": {
+        "H2": 6,
+        "H1": 4,
+        "M1": 4,
+        "C1": 1
+      }
+    },
+    {
+      "id": "pack-139",
+      "title": "139. How the Mountains Got Here: rocks, plates and the Pyrenees",
+      "batch": "history-science",
+      "spec": "docs/specs/139-how-the-mountains-got-here.md",
+      "entry_act": 3,
+      "revisit_acts": [
+        5
+      ],
+      "carrier": "Measure and fit",
+      "surface": "world",
+      "story_hook": "How the Mountains Got Here: rocks, plates & Pyrenees beyond the valley",
+      "topic_count": 23,
+      "strands": {
+        "S7": 18,
+        "S8": 4,
+        "S5": 1
+      }
+    },
+    {
+      "id": "pack-140",
+      "title": "140. The Old Weather Station: instruments, the water cycle, and weather versus climate",
+      "batch": "history-science",
+      "spec": "docs/specs/140-weather-station.md",
+      "entry_act": 2,
+      "revisit_acts": [
+        3,
+        4
+      ],
+      "carrier": "Observe and record",
+      "surface": "world",
+      "story_hook": "Old Weather Station: instruments & water cycle (Act IV revisit for climate after Atmosphere)",
+      "topic_count": 18,
+      "strands": {
+        "S7": 14,
+        "M6": 2,
+        "M1": 1,
+        "M2": 1
+      }
+    },
+    {
+      "id": "pack-141",
+      "title": "141. The Sky-Watching Night: Earth, Moon, Sun and the planets",
+      "batch": "history-science",
+      "spec": "docs/specs/141-sky-watching-night.md",
+      "entry_act": 2,
+      "revisit_acts": [
+        3
+      ],
+      "carrier": "Rehearse and project",
+      "surface": "world",
+      "story_hook": "Sky-Watching Night: Earth, Moon, Sun & planets (S8-E2)",
+      "topic_count": 19,
+      "strands": {
+        "S8": 19
+      }
+    },
+    {
+      "id": "pack-142",
+      "title": "142. Footprints by the Ford: dinosaurs, tracks and deep time",
+      "batch": "history-science",
+      "spec": "docs/specs/142-footprints-by-the-ford.md",
+      "entry_act": 2,
+      "revisit_acts": [
+        3
+      ],
+      "carrier": "Inspect a source",
+      "surface": "world",
+      "story_hook": "Footprints by the Ford: dinosaur tracks & deep time (S8-E1)",
+      "topic_count": 14,
+      "strands": {
+        "S8": 14
+      }
+    },
+    {
+      "id": "pack-143",
+      "title": "143. Letters from the Coast: tides, rock pools and the ocean",
+      "batch": "history-science",
+      "spec": "docs/specs/143-letters-from-the-coast.md",
+      "entry_act": 2,
+      "revisit_acts": [
+        3
+      ],
+      "carrier": "Ferry globe + Parcel",
+      "surface": "world",
+      "story_hook": "Letters from the Coast: tides, rock pools & ocean (S4-E1/E2)",
+      "topic_count": 12,
+      "strands": {
+        "S4": 12
+      }
+    },
+    {
+      "id": "pack-144",
+      "title": "144. The Ways of the Birds: migration over the mountains",
+      "batch": "history-science",
+      "spec": "docs/specs/144-ways-of-the-birds.md",
+      "entry_act": 3,
+      "revisit_acts": [],
+      "carrier": "Observe and record",
+      "surface": "world",
+      "story_hook": "Ways of the Birds: migration over the mountains beyond Willow Bridge",
+      "topic_count": 18,
+      "strands": {
+        "S3": 11,
+        "S1": 3,
+        "S4": 3,
+        "S2": 1
+      }
+    },
+    {
+      "id": "pack-145",
+      "title": "145. The Baker's Window: changes you can undo and changes you can't",
+      "batch": "history-science",
+      "spec": "docs/specs/145-bakers-window.md",
+      "entry_act": 1,
+      "revisit_acts": [
+        2
+      ],
+      "carrier": "Pour, combine or pay",
+      "surface": "world",
+      "story_hook": "Baker\u2019s Window: reversible vs irreversible changes during baking",
+      "topic_count": 14,
+      "strands": {
+        "S5": 14
+      }
+    },
+    {
+      "id": "pack-146",
+      "title": "146. The Bell and the Drum: how sound travels",
+      "batch": "history-science",
+      "spec": "docs/specs/146-bell-and-drum.md",
+      "entry_act": 2,
+      "revisit_acts": [
+        3
+      ],
+      "carrier": "Order, repeat or predict",
+      "surface": "world",
+      "story_hook": "Bell and the Drum: how sound travels across the valley & quay",
+      "topic_count": 10,
+      "strands": {
+        "S6": 10
+      }
+    },
+    {
+      "id": "pack-147",
+      "title": "147. Where the Mill's Energy Goes: stores, transfers and the brook",
+      "batch": "history-science",
+      "spec": "docs/specs/147-mills-energy.md",
+      "entry_act": 2,
+      "revisit_acts": [
+        4
+      ],
+      "carrier": "Measure and fit",
+      "surface": "world",
+      "story_hook": "Where the Mill\u2019s Energy Goes: stores, transfers & the brook",
+      "topic_count": 11,
+      "strands": {
+        "S6": 11
+      }
+    },
+    {
+      "id": "pack-148",
+      "title": "148. Where Pip's Supper Goes: a journey through the body",
+      "batch": "history-science",
+      "spec": "docs/specs/148-where-pips-supper-goes.md",
+      "entry_act": 2,
+      "revisit_acts": [
+        3
+      ],
+      "carrier": "Library (S2 Body)",
+      "surface": "library",
+      "story_hook": "Where Pip\u2019s Supper Goes: digestion & body basics in Library",
+      "topic_count": 12,
+      "strands": {
+        "S2": 12
+      }
+    },
+    {
+      "id": "pack-149",
+      "title": "149. The Orchard Year: how plants work, through one orchard's seasons",
+      "batch": "history-science",
+      "spec": "docs/specs/149-orchard-year.md",
+      "entry_act": 1,
+      "revisit_acts": [
+        2,
+        4
+      ],
+      "carrier": "Observe and record",
+      "surface": "world",
+      "story_hook": "Orchard Year: plant parts & seasons from Act I recovery through Act IV",
+      "topic_count": 13,
+      "strands": {
+        "S2": 13
+      }
+    },
+    {
+      "id": "pack-150",
+      "title": "150. The Bee Meadow: insects, hives and the flowers they need",
+      "batch": "history-science",
+      "spec": "docs/specs/150-bee-meadow.md",
+      "entry_act": 2,
+      "revisit_acts": [],
+      "carrier": "Observe and record",
+      "surface": "world",
+      "story_hook": "Bee Meadow: insects, hives & pollination in Act II meadow",
+      "topic_count": 11,
+      "strands": {
+        "S3": 11
+      }
+    },
+    {
+      "id": "pack-151",
+      "title": "151. The Meadow Comes Back: a flooded water-meadow recovers, one survey at a time",
+      "batch": "history-science",
+      "spec": "docs/specs/151-meadow-comes-back.md",
+      "entry_act": 1,
+      "revisit_acts": [
+        2,
+        4
+      ],
+      "carrier": "Observe and record",
+      "surface": "world",
+      "story_hook": "Meadow Comes Back: flooded water-meadow survey across recovery",
+      "topic_count": 13,
+      "strands": {
+        "S3": 12,
+        "S2": 1
+      }
+    },
+    {
+      "id": "pack-152",
+      "title": "152. Up Through the Canopy: rainforests from the floor to the sky",
+      "batch": "history-science",
+      "spec": "docs/specs/152-up-through-the-canopy.md",
+      "entry_act": 3,
+      "revisit_acts": [
+        4
+      ],
+      "carrier": "Ferry globe + Parcel",
+      "surface": "world",
+      "story_hook": "Up Through the Canopy: rainforest layers via parcel/source (S4-E3)",
+      "topic_count": 18,
+      "strands": {
+        "S4": 17,
+        "S3": 1
+      }
+    },
+    {
+      "id": "pack-153",
+      "title": "153. The Cold Shelf: the Arctic, the Antarctic and the people of the North",
+      "batch": "history-science",
+      "spec": "docs/specs/153-cold-shelf.md",
+      "entry_act": 4,
+      "revisit_acts": [
+        5
+      ],
+      "carrier": "Ferry globe + Parcel",
+      "surface": "world",
+      "story_hook": "Cold Shelf: Arctic, Antarctic & northern peoples via attributed sources (S4-E4, I3)",
+      "topic_count": 16,
+      "strands": {
+        "S4": 16
+      }
+    },
+    {
+      "id": "pack-154",
+      "title": "154. Ramps, Levers and the Mill Hoist: forces you can see and forces from afar",
+      "batch": "history-science",
+      "spec": "docs/specs/154-ramps-levers-hoist.md",
+      "entry_act": 2,
+      "revisit_acts": [
+        3
+      ],
+      "carrier": "Measure and fit",
+      "surface": "world",
+      "story_hook": "Ramps, Levers & Mill Hoist: simple machines repairing the mill",
+      "topic_count": 13,
+      "strands": {
+        "S6": 13
+      }
+    },
+    {
+      "id": "pack-155",
+      "title": "155. The Question Bench: a thinking toolkit for asking, testing and changing your mind",
+      "batch": "history-science",
+      "spec": "docs/specs/155-question-bench.md",
+      "entry_act": 1,
+      "revisit_acts": [
+        2,
+        4,
+        5
+      ],
+      "carrier": "Observe and record",
+      "surface": "world",
+      "story_hook": "Question Bench: simple asking/observing (Act I\u2013II) through testing & changing your mind (Act IV\u2013V)",
+      "topic_count": 14,
+      "strands": {
+        "S1": 14
+      }
+    },
+    {
+      "id": "pack-156",
+      "title": "156. Houses of Forever: pyramids, beliefs and the people of ancient Egypt",
+      "batch": "history-science",
+      "spec": "docs/specs/156-houses-of-forever.md",
+      "entry_act": 2,
+      "revisit_acts": [
+        3
+      ],
+      "carrier": "Inspect a source",
+      "surface": "world",
+      "story_hook": "Houses of Forever: pyramids & beliefs in ancient Egypt (H2-E1 extension)",
+      "topic_count": 18,
+      "strands": {
+        "H2": 16,
+        "S2": 1,
+        "S6": 1
+      }
+    },
+    {
+      "id": "pack-157",
+      "title": "157. Myth, Ash and Empire: stories, records and endings in Greece and Rome",
+      "batch": "history-science",
+      "spec": "docs/specs/157-myth-ash-empire.md",
+      "entry_act": 3,
+      "revisit_acts": [
+        4
+      ],
+      "carrier": "Inspect a source",
+      "surface": "world",
+      "story_hook": "Myth, Ash & Empire: stories & records in Greece and Rome (H2-E2/E3)",
+      "topic_count": 13,
+      "strands": {
+        "H2": 13
+      }
+    },
+    {
+      "id": "pack-158",
+      "title": "158. Castles and Longships: medieval Europe beyond the valley",
+      "batch": "history-science",
+      "spec": "docs/specs/158-castles-and-longships.md",
+      "entry_act": 3,
+      "revisit_acts": [
+        4
+      ],
+      "carrier": "Inspect a source",
+      "surface": "world",
+      "story_hook": "Castles and Longships: medieval Europe beyond the valley",
+      "topic_count": 13,
+      "strands": {
+        "H2": 11,
+        "H1": 2
+      }
+    },
+    {
+      "id": "pack-159",
+      "title": "159. The Puppet's Bones: frame, strings and messages",
+      "batch": "history-science",
+      "spec": "docs/specs/159-puppets-bones.md",
+      "entry_act": 2,
+      "revisit_acts": [
+        3
+      ],
+      "carrier": "Rehearse and project",
+      "surface": "world",
+      "story_hook": "Puppet\u2019s Bones: skeleton, strings & movement behind the Loft",
+      "topic_count": 10,
+      "strands": {
+        "S2": 10
+      }
+    },
+    {
+      "id": "pack-160",
+      "title": "160. Small Worlds: microscopes and cells at the librarian's brass microscope",
+      "batch": "history-science",
+      "spec": "docs/specs/160-small-worlds.md",
+      "entry_act": 4,
+      "revisit_acts": [
+        5
+      ],
+      "carrier": "Inspect a source",
+      "surface": "world",
+      "story_hook": "Small Worlds: brass microscope & cells for deeper inquiry",
+      "topic_count": 8,
+      "strands": {
+        "S2": 8
+      }
+    },
+    {
+      "id": "pack-161",
+      "title": "161. Like and Unlike: life cycles, inheritance, variation and adaptation",
+      "batch": "history-science",
+      "spec": "docs/specs/161-like-and-unlike.md",
+      "entry_act": 3,
+      "revisit_acts": [
+        5
+      ],
+      "carrier": "Observe and record",
+      "surface": "world",
+      "story_hook": "Like and Unlike: life cycles, inheritance, variation & adaptation",
+      "topic_count": 14,
+      "strands": {
+        "S2": 11,
+        "S3": 3
+      }
+    },
+    {
+      "id": "pack-162",
+      "title": "162. The Light Room: how light gets to your eyes",
+      "batch": "history-science",
+      "spec": "docs/specs/162-light-room.md",
+      "entry_act": 2,
+      "revisit_acts": [
+        4
+      ],
+      "carrier": "Rehearse and project",
+      "surface": "world",
+      "story_hook": "Light Room: how light gets to your eyes from Wick\u2019s shadow theatre",
+      "topic_count": 12,
+      "strands": {
+        "S6": 10,
+        "S2": 2
+      }
+    },
+    {
+      "id": "pack-163",
+      "title": "163. Sparks and Switches: rewiring the lanterns after the storm",
+      "batch": "history-science",
+      "spec": "docs/specs/163-sparks-and-switches.md",
+      "entry_act": 4,
+      "revisit_acts": [
+        5
+      ],
+      "carrier": "Measure and fit",
+      "surface": "world",
+      "story_hook": "Sparks and Switches: circuits & rewiring storm lanterns",
+      "topic_count": 13,
+      "strands": {
+        "S6": 13
+      }
+    },
+    {
+      "id": "pack-164",
+      "title": "164. Rockets, Rovers and the Long Way Up: how people and robots explore space",
+      "batch": "history-science",
+      "spec": "docs/specs/164-rockets-and-rovers.md",
+      "entry_act": 4,
+      "revisit_acts": [
+        5
+      ],
+      "carrier": "Rehearse and project",
+      "surface": "world",
+      "story_hook": "Rockets, Rovers & the Long Way Up: human & robotic space exploration (S8-E4/E5)",
+      "topic_count": 9,
+      "strands": {
+        "S8": 7,
+        "S6": 2
+      }
+    },
+    {
+      "id": "pack-165",
+      "title": "165. The Lighthouse and the Library: Alexandria, where Egypt, Greece and Rome meet",
+      "batch": "history-science",
+      "spec": "docs/specs/165-lighthouse-and-library.md",
+      "entry_act": 6,
+      "revisit_acts": [],
+      "carrier": "Inspect a source",
+      "surface": "world",
+      "story_hook": "Lighthouse & Library: Alexandria crossroads connecting Egypt, Greece & Rome in Act VI",
+      "topic_count": 12,
+      "strands": {
+        "H2": 8,
+        "M5": 2,
+        "H1": 1,
+        "S6": 1
+      }
+    },
+    {
+      "id": "pack-166",
+      "title": "166. The Valley Animal Book: homes, nights, signals and keeping animals safe",
+      "batch": "history-science",
+      "spec": "docs/specs/166-valley-animal-book.md",
+      "entry_act": 1,
+      "revisit_acts": [
+        2
+      ],
+      "carrier": "Observe and record",
+      "surface": "world",
+      "story_hook": "Valley Animal Book: local homes, nocturnal life & care after the storm",
+      "topic_count": 9,
+      "strands": {
+        "S3": 9
+      }
+    },
+    {
+      "id": "pack-167",
+      "title": "167. The Mending Shed: materials for every job",
+      "batch": "history-science",
+      "spec": "docs/specs/167-mending-shed.md",
+      "entry_act": 1,
+      "revisit_acts": [
+        2,
+        5
+      ],
+      "carrier": "Measure and fit",
+      "surface": "world",
+      "story_hook": "Mending Shed: storm-repair materials (Act V revisit/split for Reactivity Series)",
+      "topic_count": 12,
+      "strands": {
+        "S5": 12
+      }
+    },
+    {
+      "id": "pack-168",
+      "title": "168. The Cabinet of Little Drawers: tiny pieces of everything",
+      "batch": "history-science",
+      "spec": "docs/specs/168-little-drawers.md",
+      "entry_act": 4,
+      "revisit_acts": [
+        5
+      ],
+      "carrier": "Pour, combine or pay",
+      "surface": "world",
+      "story_hook": "Cabinet of Little Drawers: particles, atoms & mixtures",
+      "topic_count": 16,
+      "strands": {
+        "S5": 16
+      }
+    },
+    {
+      "id": "pack-169",
+      "title": "169. Reading the Sky Ahead: forecasts, weather maps, the Sun's engine and building for weather",
+      "batch": "history-science",
+      "spec": "docs/specs/169-reading-the-sky-ahead.md",
+      "entry_act": 3,
+      "revisit_acts": [
+        4
+      ],
+      "carrier": "Observe and record",
+      "surface": "world",
+      "story_hook": "Reading the Sky Ahead: weather maps, Sun\u2019s engine & resilience",
+      "topic_count": 14,
+      "strands": {
+        "S7": 14
+      }
+    },
+    {
+      "id": "pack-170",
+      "title": "170. The Restless Ground: how people measure, watch and build",
+      "batch": "history-science",
+      "spec": "docs/specs/170-restless-ground.md",
+      "entry_act": 3,
+      "revisit_acts": [
+        4,
+        5
+      ],
+      "carrier": "Measure and fit",
+      "surface": "world",
+      "story_hook": "Restless Ground: quakes, volcanoes & building safely (Pompeii link resolved by Act V or Act III split)",
+      "topic_count": 20,
+      "strands": {
+        "S7": 19,
+        "S8": 1
+      }
+    },
+    {
+      "id": "pack-171",
+      "title": "171. Down to the Deep: the open ocean, the sea floor and how we know",
+      "batch": "history-science",
+      "spec": "docs/specs/171-down-to-the-deep.md",
+      "entry_act": 3,
+      "revisit_acts": [
+        5
+      ],
+      "carrier": "Ferry globe + Parcel",
+      "surface": "world",
+      "story_hook": "Down to the Deep: open ocean, sea floor & ocean evidence (S4-E2/E5)",
+      "topic_count": 12,
+      "strands": {
+        "S4": 12
+      }
+    },
+    {
+      "id": "pack-172",
+      "title": "172. Beyond the Planets: stars, the solar system's scale and galaxies",
+      "batch": "history-science",
+      "spec": "docs/specs/172-beyond-the-planets.md",
+      "entry_act": 6,
+      "revisit_acts": [],
+      "carrier": "Rehearse and project",
+      "surface": "world",
+      "story_hook": "Beyond the Planets: stars, solar scale & galaxies capstone (S8-E6)",
+      "topic_count": 10,
+      "strands": {
+        "S8": 9,
+        "S6": 1
+      }
+    },
+    {
+      "id": "pack-173",
+      "title": "173. Stones that Remember: fossils, fieldwork and the long story of life",
+      "batch": "history-science",
+      "spec": "docs/specs/173-stones-that-remember.md",
+      "entry_act": 3,
+      "revisit_acts": [
+        5
+      ],
+      "carrier": "Inspect a source",
+      "surface": "world",
+      "story_hook": "Stones that Remember: fossils, fieldwork & deep-time story of life (S8-E3)",
+      "topic_count": 19,
+      "strands": {
+        "S8": 16,
+        "S7": 2,
+        "S2": 1
+      }
+    },
+    {
+      "id": "pack-174",
+      "title": "174. Breath and Heartbeat: how a body moves air and blood",
+      "batch": "history-science",
+      "spec": "docs/specs/174-breath-and-heartbeat.md",
+      "entry_act": 4,
+      "revisit_acts": [
+        5
+      ],
+      "carrier": "Library (S2 Body)",
+      "surface": "library",
+      "story_hook": "Breath and Heartbeat: lungs & circulation in Library",
+      "topic_count": 11,
+      "strands": {
+        "S2": 11
+      }
+    },
+    {
+      "id": "pack-175",
+      "title": "175. Sorting Life: names, groups, keys and the long change",
+      "batch": "history-science",
+      "spec": "docs/specs/175-sorting-life.md",
+      "entry_act": 2,
+      "revisit_acts": [
+        4
+      ],
+      "carrier": "Observe and record",
+      "surface": "world",
+      "story_hook": "Sorting Life: classification keys & branching trees",
+      "topic_count": 12,
+      "strands": {
+        "S3": 8,
+        "S1": 2,
+        "S2": 2
+      }
+    },
+    {
+      "id": "pack-176",
+      "title": "176. The Design Table: criteria, trade-offs, tests and reports",
+      "batch": "history-science",
+      "spec": "docs/specs/176-design-table.md",
+      "entry_act": 5,
+      "revisit_acts": [
+        6
+      ],
+      "carrier": "Measure and fit",
+      "surface": "world",
+      "story_hook": "Design Table: criteria, trade-offs, tests & reports for Act V\u2013VI projects",
+      "topic_count": 15,
+      "strands": {
+        "S1": 15
+      }
+    },
+    {
+      "id": "pack-177",
+      "title": "177. Moons, Comets and Other Suns' Planets: the Orrery Room",
+      "batch": "history-science",
+      "spec": "docs/specs/177-moons-comets-other-suns.md",
+      "entry_act": 4,
+      "revisit_acts": [
+        5
+      ],
+      "carrier": "Rehearse and project",
+      "surface": "world",
+      "story_hook": "Moons, Comets & Exoplanets: the Orrery Room (S8-E4)",
+      "topic_count": 11,
+      "strands": {
+        "S8": 11
+      }
+    },
+    {
+      "id": "pack-178",
+      "title": "178. How Fast, Which Way: speed, motion graphs and combined forces",
+      "batch": "history-science",
+      "spec": "docs/specs/178-how-fast-which-way.md",
+      "entry_act": 4,
+      "revisit_acts": [
+        5
+      ],
+      "carrier": "Measure and fit",
+      "surface": "world",
+      "story_hook": "How Fast, Which Way: speed, motion graphs & combined forces",
+      "topic_count": 11,
+      "strands": {
+        "S6": 11
+      }
+    },
+    {
+      "id": "pack-179",
+      "title": "179. Where the Warmth Goes: sun, shade and heat on the move",
+      "batch": "history-science",
+      "spec": "docs/specs/179-where-the-warmth-goes.md",
+      "entry_act": 3,
+      "revisit_acts": [
+        4
+      ],
+      "carrier": "Pour, combine or pay",
+      "surface": "world",
+      "story_hook": "Where the Warmth Goes: sun, shade & heat transfer",
+      "topic_count": 12,
+      "strands": {
+        "S6": 10,
+        "S7": 2
+      }
+    },
+    {
+      "id": "pack-180",
+      "title": "180. Rules, Rulers and Rebels: who makes the rules, who keeps them, and who tells the story",
+      "batch": "history-science",
+      "spec": "docs/specs/180-rules-rulers-rebels.md",
+      "entry_act": 6,
+      "revisit_acts": [],
+      "carrier": "Rehearse and project",
+      "surface": "world",
+      "story_hook": "Rules, Rulers & Rebels: governance & perspective capstone across historical worlds",
+      "topic_count": 11,
+      "strands": {
+        "H2": 11
+      }
+    },
+    {
+      "id": "pack-181",
+      "title": "181. The Turning Tower: angles as turns, lines and the protractor",
+      "batch": "mathematics",
+      "spec": "docs/specs/181-turning-tower.md",
+      "entry_act": 2,
+      "revisit_acts": [
+        4
+      ],
+      "carrier": "Measure and fit",
+      "surface": "world",
+      "story_hook": "Turning Tower: angles as turns, lines & protractor",
+      "topic_count": 22,
+      "strands": {
+        "M5": 22
+      }
+    },
+    {
+      "id": "pack-182",
+      "title": "182. The Truss Yard: angle facts, triangles and parallel beams",
+      "batch": "mathematics",
+      "spec": "docs/specs/182-angle-rules.md",
+      "entry_act": 3,
+      "revisit_acts": [
+        5
+      ],
+      "carrier": "Measure and fit",
+      "surface": "world",
+      "story_hook": "Truss Yard: angle rules, triangles & parallel bridge beams",
+      "topic_count": 21,
+      "strands": {
+        "M5": 21
+      }
+    },
+    {
+      "id": "pack-183",
+      "title": "183. The Stamp Drawer: sorting shapes by what they have",
+      "batch": "mathematics",
+      "spec": "docs/specs/183-stamp-drawer.md",
+      "entry_act": 1,
+      "revisit_acts": [
+        2
+      ],
+      "carrier": "Order, repeat or predict",
+      "surface": "world",
+      "story_hook": "Stamp Drawer: sorting 2D shapes by properties",
+      "topic_count": 16,
+      "strands": {
+        "M5": 16
+      }
+    },
+    {
+      "id": "pack-184",
+      "title": "184. The Grain Loft: solids, their faces and how much they hold",
+      "batch": "mathematics",
+      "spec": "docs/specs/184-grain-loft.md",
+      "entry_act": 1,
+      "revisit_acts": [
+        3
+      ],
+      "carrier": "Pour, combine or pay",
+      "surface": "world",
+      "story_hook": "Grain Loft: 3D solids, faces & volume",
+      "topic_count": 19,
+      "strands": {
+        "M5": 19
+      }
+    },
+    {
+      "id": "pack-185",
+      "title": "185. Fences and Plots: covering, going around, and sharing land fairly",
+      "batch": "mathematics",
+      "spec": "docs/specs/185-fences-and-plots.md",
+      "entry_act": 2,
+      "revisit_acts": [
+        4
+      ],
+      "carrier": "Measure and fit",
+      "surface": "world",
+      "story_hook": "Fences and Plots: area, perimeter & fair land sharing",
+      "topic_count": 12,
+      "strands": {
+        "M5": 12
+      }
+    },
+    {
+      "id": "pack-186",
+      "title": "186. The Wheel and the Stones: leaning shapes, fraction sides, pi and prisms",
+      "batch": "mathematics",
+      "spec": "docs/specs/186-wheel-and-stones.md",
+      "entry_act": 5,
+      "revisit_acts": [
+        6
+      ],
+      "carrier": "Measure and fit",
+      "surface": "world",
+      "story_hook": "Wheel and Stones: parallelograms, pi, circles & prisms",
+      "topic_count": 8,
+      "strands": {
+        "M5": 6,
+        "M3": 2
+      }
+    },
+    {
+      "id": "pack-187",
+      "title": "187. Grid and Compass: position, turns, coordinates and moving shapes",
+      "batch": "mathematics",
+      "spec": "docs/specs/187-grid-and-compass.md",
+      "entry_act": 2,
+      "revisit_acts": [
+        4
+      ],
+      "carrier": "Observe and record",
+      "surface": "world",
+      "story_hook": "Grid and Compass: position, turns, coordinates & transformations",
+      "topic_count": 17,
+      "strands": {
+        "M5": 14,
+        "M1": 2,
+        "M4": 1
+      }
+    },
+    {
+      "id": "pack-188",
+      "title": "188. The Long Count: big numbers in the town ledger",
+      "batch": "mathematics",
+      "spec": "docs/specs/188-long-count.md",
+      "entry_act": 2,
+      "revisit_acts": [
+        4,
+        5
+      ],
+      "carrier": "Pour, combine or pay",
+      "surface": "world",
+      "story_hook": "Long Count: big numbers & place value in the town ledger",
+      "topic_count": 28,
+      "strands": {
+        "M1": 25,
+        "M3": 2,
+        "M2": 1
+      }
+    },
+    {
+      "id": "pack-189",
+      "title": "189. Below Zero: negative numbers at the flood post",
+      "batch": "mathematics",
+      "spec": "docs/specs/189-below-zero.md",
+      "entry_act": 3,
+      "revisit_acts": [
+        4
+      ],
+      "carrier": "Observe and record",
+      "surface": "world",
+      "story_hook": "Below Zero: negative numbers on the winter flood post",
+      "topic_count": 9,
+      "strands": {
+        "M1": 5,
+        "M5": 3,
+        "M2": 1
+      }
+    },
+    {
+      "id": "pack-190",
+      "title": "190. Planting Rows: factors, multiples and primes in the orchard",
+      "batch": "mathematics",
+      "spec": "docs/specs/190-planting-rows.md",
+      "entry_act": 2,
+      "revisit_acts": [
+        3,
+        4
+      ],
+      "carrier": "Pour, combine or pay",
+      "surface": "world",
+      "story_hook": "Planting Rows: arrays, factors, multiples & primes in the orchard",
+      "topic_count": 24,
+      "strands": {
+        "M2": 17,
+        "M1": 5,
+        "M7": 2
+      }
+    },
+    {
+      "id": "pack-191",
+      "title": "191. Long Orders: multiplying and dividing for the river exchange",
+      "batch": "mathematics",
+      "spec": "docs/specs/191-long-orders.md",
+      "entry_act": 2,
+      "revisit_acts": [
+        3,
+        4
+      ],
+      "carrier": "Pour, combine or pay",
+      "surface": "world",
+      "story_hook": "Long Orders: multi-digit multiplication & division for river orders",
+      "topic_count": 27,
+      "strands": {
+        "M2": 22,
+        "M1": 4,
+        "M3": 1
+      }
+    },
+    {
+      "id": "pack-192",
+      "title": "192. The Order of the Day: number sentences, brackets and the agreed order",
+      "batch": "mathematics",
+      "spec": "docs/specs/192-order-of-the-day.md",
+      "entry_act": 4,
+      "revisit_acts": [
+        5
+      ],
+      "carrier": "Order, repeat or predict",
+      "surface": "world",
+      "story_hook": "Order of the Day: number sentences, brackets & order of operations",
+      "topic_count": 10,
+      "strands": {
+        "M2": 8,
+        "M4": 1,
+        "M7": 1
+      }
+    },
+    {
+      "id": "pack-193",
+      "title": "193. Letters for Numbers: formulas, like terms, brackets and pairs",
+      "batch": "mathematics",
+      "spec": "docs/specs/193-letters-for-numbers.md",
+      "entry_act": 5,
+      "revisit_acts": [
+        6
+      ],
+      "carrier": "Order, repeat or predict",
+      "surface": "world",
+      "story_hook": "Letters for Numbers: formulas, expressions & equations",
+      "topic_count": 14,
+      "strands": {
+        "M4": 12,
+        "M2": 2
+      }
+    },
+    {
+      "id": "pack-194",
+      "title": "194. Ribbon Patterns: repeats, growing patterns, sequences and every way to choose",
+      "batch": "mathematics",
+      "spec": "docs/specs/194-ribbon-patterns.md",
+      "entry_act": 2,
+      "revisit_acts": [
+        4,
+        5
+      ],
+      "carrier": "Order, repeat or predict",
+      "surface": "world",
+      "story_hook": "Ribbon Patterns: repeating, growing sequences & combinatorics",
+      "topic_count": 15,
+      "strands": {
+        "M7": 7,
+        "M4": 5,
+        "M5": 2,
+        "M2": 1
+      }
+    },
+    {
+      "id": "pack-195",
+      "title": "195. Lines and Graphs: straight lines, crossings, two brackets and the U",
+      "batch": "mathematics",
+      "spec": "docs/specs/195-lines-and-graphs.md",
+      "entry_act": 6,
+      "revisit_acts": [],
+      "carrier": "Observe and record",
+      "surface": "world",
+      "story_hook": "Lines and Graphs: linear graphs, intersections & quadratics capstone",
+      "topic_count": 14,
+      "strands": {
+        "M4": 14
+      }
+    },
+    {
+      "id": "pack-196",
+      "title": "196. Fair Shares: fractions as numbers at the pie counter",
+      "batch": "mathematics",
+      "spec": "docs/specs/196-fair-shares.md",
+      "entry_act": 1,
+      "revisit_acts": [
+        2,
+        3,
+        4
+      ],
+      "carrier": "Pour, combine or pay",
+      "surface": "world",
+      "story_hook": "Fair Shares: fractions as numbers from halves to equivalence",
+      "topic_count": 42,
+      "strands": {
+        "M3": 22,
+        "M7": 9,
+        "M1": 5,
+        "M5": 3,
+        "M2": 2,
+        "M6": 1
+      }
+    },
+    {
+      "id": "pack-197",
+      "title": "197. Joining Fractions: new names, wholes and pieces, and adding with a common cut",
+      "batch": "mathematics",
+      "spec": "docs/specs/197-joining-fractions.md",
+      "entry_act": 3,
+      "revisit_acts": [
+        4
+      ],
+      "carrier": "Pour, combine or pay",
+      "surface": "world",
+      "story_hook": "Joining Fractions: common cuts, mixed numbers & fraction addition",
+      "topic_count": 19,
+      "strands": {
+        "M3": 18,
+        "M2": 1
+      }
+    },
+    {
+      "id": "pack-198",
+      "title": "198. Parts of Parts: multiplying and dividing fractions",
+      "batch": "mathematics",
+      "spec": "docs/specs/198-parts-of-parts.md",
+      "entry_act": 4,
+      "revisit_acts": [
+        5
+      ],
+      "carrier": "Pour, combine or pay",
+      "surface": "world",
+      "story_hook": "Parts of Parts: multiplying & dividing fractions",
+      "topic_count": 18,
+      "strands": {
+        "M3": 16,
+        "M7": 2
+      }
+    },
+    {
+      "id": "pack-199",
+      "title": "199. Decimal Scales: tenths to thousandths at the river market",
+      "batch": "mathematics",
+      "spec": "docs/specs/199-decimal-scales.md",
+      "entry_act": 3,
+      "revisit_acts": [
+        4,
+        5
+      ],
+      "carrier": "Pour, combine or pay",
+      "surface": "world",
+      "story_hook": "Decimal Scales: tenths to thousandths at the river market",
+      "topic_count": 31,
+      "strands": {
+        "M3": 21,
+        "M1": 7,
+        "M5": 2,
+        "M2": 1
+      }
+    },
+    {
+      "id": "pack-200",
+      "title": "200. Out of a Hundred: percent, three names for one amount, and honest percent claims",
+      "batch": "mathematics",
+      "spec": "docs/specs/200-out-of-a-hundred.md",
+      "entry_act": 4,
+      "revisit_acts": [
+        5
+      ],
+      "carrier": "Pour, combine or pay",
+      "surface": "world",
+      "story_hook": "Out of a Hundred: percent, equivalences & honest percent claims",
+      "topic_count": 13,
+      "strands": {
+        "M3": 11,
+        "M7": 2
+      }
+    },
+    {
+      "id": "pack-201",
+      "title": "201. Mixing and Matching: ratio, proportion and the units between",
+      "batch": "mathematics",
+      "spec": "docs/specs/201-mixing-and-matching.md",
+      "entry_act": 4,
+      "revisit_acts": [
+        5
+      ],
+      "carrier": "Pour, combine or pay",
+      "surface": "world",
+      "story_hook": "Mixing and Matching: ratio, proportion & unit scaling",
+      "topic_count": 18,
+      "strands": {
+        "M3": 12,
+        "M5": 4,
+        "M2": 2
+      }
+    },
+    {
+      "id": "pack-202",
+      "title": "202. The Chance Window: likelihood words, the 0-to-1 line and counting with circles",
+      "batch": "mathematics",
+      "spec": "docs/specs/202-chance-scale.md",
+      "entry_act": 3,
+      "revisit_acts": [
+        5
+      ],
+      "carrier": "Observe and record",
+      "surface": "world",
+      "story_hook": "Chance Window: likelihood, 0-to-1 probability & sample spaces",
+      "topic_count": 18,
+      "strands": {
+        "M6": 15,
+        "M3": 3
+      }
+    },
+    {
+      "id": "pack-203",
+      "title": "203. Reading the Record: sorting, tables, charts and scatter graphs in the flood record room",
+      "batch": "mathematics",
+      "spec": "docs/specs/203-reading-the-record.md",
+      "entry_act": 2,
+      "revisit_acts": [
+        4,
+        5
+      ],
+      "carrier": "Observe and record",
+      "surface": "world",
+      "story_hook": "Reading the Record: sorting, tables, charts & scatter graphs",
+      "topic_count": 20,
+      "strands": {
+        "M6": 15,
+        "M5": 5
+      }
+    },
+    {
+      "id": "pack-204",
+      "title": "204. First Problems: Pip's puzzle basket of town jobs",
+      "batch": "mathematics",
+      "spec": "docs/specs/204-first-problems.md",
+      "entry_act": 1,
+      "revisit_acts": [
+        2
+      ],
+      "carrier": "Pour, combine or pay",
+      "surface": "world",
+      "story_hook": "First Problems: short everyday town word problems",
+      "topic_count": 13,
+      "strands": {
+        "M7": 13
+      }
+    },
+    {
+      "id": "pack-205",
+      "title": "205. The Problem Shelf: multi-step problems, reasons, precision, tools, structure and models",
+      "batch": "mathematics",
+      "spec": "docs/specs/205-hard-problems.md",
+      "entry_act": 3,
+      "revisit_acts": [
+        5,
+        6
+      ],
+      "carrier": "Observe and record",
+      "surface": "world",
+      "story_hook": "Problem Shelf: multi-step reasoning, precision & mathematical models",
+      "topic_count": 24,
+      "strands": {
+        "M7": 24
+      }
+    },
+    {
+      "id": "pack-206",
+      "title": "206. The Surveyor's Triangle: similar shapes, Pythagoras and first trigonometry",
+      "batch": "mathematics",
+      "spec": "docs/specs/206-surveyors-triangle.md",
+      "entry_act": 5,
+      "revisit_acts": [
+        6
+      ],
+      "carrier": "Measure and fit",
+      "surface": "world",
+      "story_hook": "Surveyor\u2019s Triangle: similarity, Pythagoras & first trigonometry",
+      "topic_count": 10,
+      "strands": {
+        "M5": 6,
+        "M3": 3,
+        "M4": 1
+      }
+    },
+    {
+      "id": "pack-207",
+      "title": "207. Bells and Calendars: order, duration, the calendar, the clock to the minute and timetables",
+      "batch": "mathematics",
+      "spec": "docs/specs/207-bells-and-calendars.md",
+      "entry_act": 2,
+      "revisit_acts": [
+        3
+      ],
+      "carrier": "Order, repeat or predict",
+      "surface": "world",
+      "story_hook": "Bells and Calendars: duration, clocks, calendars & river timetables",
+      "topic_count": 17,
+      "strands": {
+        "M5": 16,
+        "M1": 1
+      }
+    },
+    {
+      "id": "pack-208",
+      "title": "208. The Measuring Walk: lengths, weights and good guesses",
+      "batch": "mathematics",
+      "spec": "docs/specs/208-measuring-walk.md",
+      "entry_act": 1,
+      "revisit_acts": [
+        2,
+        3
+      ],
+      "carrier": "Measure and fit",
+      "surface": "world",
+      "story_hook": "Measuring Walk: lengths, weights & estimation around the valley",
+      "topic_count": 15,
+      "strands": {
+        "M5": 15
+      }
+    },
+    {
+      "id": "pack-209",
+      "title": "209. Market Till: dollars and cents, bills, change and best buys",
+      "batch": "mathematics",
+      "spec": "docs/specs/209-market-till.md",
+      "entry_act": 1,
+      "revisit_acts": [
+        2
+      ],
+      "carrier": "Pour, combine or pay",
+      "surface": "world",
+      "story_hook": "Market Till: coins, bills, making change & best buys",
+      "topic_count": 11,
+      "strands": {
+        "M5": 8,
+        "M7": 2,
+        "M1": 1
+      }
+    },
+    {
+      "id": "pack-210",
+      "title": "210. Pairs and Bonds: matching, partners of ten and \"the same as\" at the duck pond",
+      "batch": "mathematics",
+      "spec": "docs/specs/210-pairs-and-bonds.md",
+      "entry_act": 1,
+      "revisit_acts": [],
+      "carrier": "Library (M1/E1 Foundations)",
+      "surface": "library",
+      "story_hook": "Pairs and Bonds: number bonds to 10 & matching in Library",
+      "topic_count": 34,
+      "strands": {
+        "M1": 32,
+        "E1": 2
+      }
+    },
+    {
+      "id": "pack-211",
+      "title": "211. The Hundreds House: place value to 1000",
+      "batch": "mathematics",
+      "spec": "docs/specs/211-hundreds-house.md",
+      "entry_act": 1,
+      "revisit_acts": [
+        2
+      ],
+      "carrier": "Pour, combine or pay",
+      "surface": "world",
+      "story_hook": "Hundreds House: place value to 1000",
+      "topic_count": 22,
+      "strands": {
+        "M1": 22
+      }
+    },
+    {
+      "id": "pack-212",
+      "title": "212. Quick Sums: adding and taking away at the crossings ledger",
+      "batch": "mathematics",
+      "spec": "docs/specs/212-quick-sums.md",
+      "entry_act": 1,
+      "revisit_acts": [
+        2,
+        3
+      ],
+      "carrier": "Library (M1 Fluency)",
+      "surface": "library",
+      "story_hook": "Quick Sums: systematic addition & subtraction fluency in Library",
+      "topic_count": 42,
+      "strands": {
+        "M1": 39,
+        "M5": 2,
+        "M2": 1
+      }
+    },
+    {
+      "id": "pack-227",
+      "title": "227. Ice World: the polar regions",
+      "batch": "history-science",
+      "spec": "docs/specs/227-ice-world.md",
+      "entry_act": 4,
+      "revisit_acts": [
+        5
+      ],
+      "carrier": "Ferry globe + Parcel",
+      "surface": "world",
+      "story_hook": "Ice World: polar ecosystems & adaptation (S4-E4 companion)",
+      "topic_count": 18,
+      "strands": {
+        "S4": 18
+      }
+    },
+    {
+      "id": "pack-228",
+      "title": "228. Water and Air: Earth's water, air and climate zones",
+      "batch": "history-science",
+      "spec": "docs/specs/228-water-and-air.md",
+      "entry_act": 3,
+      "revisit_acts": [
+        4,
+        5
+      ],
+      "carrier": "Ferry globe + Observe",
+      "surface": "world",
+      "story_hook": "Water and Air: Earth\u2019s hydrosphere, atmosphere & climate zones",
+      "topic_count": 21,
+      "strands": {
+        "S7": 9,
+        "S4": 6,
+        "S3": 3,
+        "S2": 2,
+        "S6": 1
+      }
+    },
+    {
+      "id": "pack-229",
+      "title": "229. Under the Canopy: inside the rainforest, its crowds and its reach",
+      "batch": "history-science",
+      "spec": "docs/specs/229-under-the-canopy.md",
+      "entry_act": 3,
+      "revisit_acts": [
+        5
+      ],
+      "carrier": "Ferry globe + Parcel",
+      "surface": "world",
+      "story_hook": "Under the Canopy: rainforest interdependence & reach (S4-E3/E5)",
+      "topic_count": 15,
+      "strands": {
+        "S4": 14,
+        "S3": 1
+      }
+    },
+    {
+      "id": "pack-230",
+      "title": "230. Small and Many: minibeasts and insects",
+      "batch": "history-science",
+      "spec": "docs/specs/230-small-and-many.md",
+      "entry_act": 2,
+      "revisit_acts": [
+        3
+      ],
+      "carrier": "Observe and record",
+      "surface": "world",
+      "story_hook": "Small and Many: minibeasts & insects in the valley",
+      "topic_count": 15,
+      "strands": {
+        "S3": 14,
+        "S2": 1
+      }
+    },
+    {
+      "id": "pack-231",
+      "title": "231. Animal Lives: records, minds, partners, groups and ocean travelers",
+      "batch": "history-science",
+      "spec": "docs/specs/231-animal-lives.md",
+      "entry_act": 3,
+      "revisit_acts": [
+        4
+      ],
+      "carrier": "Observe and record",
+      "surface": "world",
+      "story_hook": "Animal Lives: behaviour, groups & ocean travellers",
+      "topic_count": 14,
+      "strands": {
+        "S3": 8,
+        "S4": 6
+      }
+    },
+    {
+      "id": "pack-232",
+      "title": "232. Who Eats What: feeding, sunlight energy and changed habitats",
+      "batch": "history-science",
+      "spec": "docs/specs/232-who-eats-what.md",
+      "entry_act": 2,
+      "revisit_acts": [
+        4
+      ],
+      "carrier": "Observe and record",
+      "surface": "world",
+      "story_hook": "Who Eats What: food chains, sunlight energy & changed habitats",
+      "topic_count": 13,
+      "strands": {
+        "S2": 10,
+        "S3": 2,
+        "S7": 1
+      }
+    },
+    {
+      "id": "pack-233",
+      "title": "233. Deep Time and Genes: clocks in rocks, branching trees, peas and lost giants",
+      "batch": "history-science",
+      "spec": "docs/specs/233-deep-time-and-genes.md",
+      "entry_act": 5,
+      "revisit_acts": [
+        6
+      ],
+      "carrier": "Inspect a source",
+      "surface": "world",
+      "story_hook": "Deep Time and Genes: geological clocks, inheritance & extinction (S8-E6)",
+      "topic_count": 16,
+      "strands": {
+        "S8": 7,
+        "S3": 5,
+        "S7": 3,
+        "S2": 1
+      }
+    },
+    {
+      "id": "pack-234",
+      "title": "234. Body Signals: senses, bones, nerves, balance and digestion",
+      "batch": "history-science",
+      "spec": "docs/specs/234-body-signals.md",
+      "entry_act": 3,
+      "revisit_acts": [
+        5
+      ],
+      "carrier": "Library (S2 Body)",
+      "surface": "library",
+      "story_hook": "Body Signals: senses, nerves, balance & digestion in Library",
+      "topic_count": 14,
+      "strands": {
+        "S2": 14
+      }
+    },
+    {
+      "id": "pack-235",
+      "title": "235. Changing Materials: mixtures, reactions, new materials and forces",
+      "batch": "history-science",
+      "spec": "docs/specs/235-changing-materials.md",
+      "entry_act": 5,
+      "revisit_acts": [
+        6
+      ],
+      "carrier": "Pour, combine or pay",
+      "surface": "world",
+      "story_hook": "Changing Materials: mixtures, chemical reactions & forces",
+      "topic_count": 13,
+      "strands": {
+        "S5": 8,
+        "S6": 5
+      }
+    },
+    {
+      "id": "pack-236",
+      "title": "236. Light, Stars and Signals: rays, the spectrum, codes and the lives of stars",
+      "batch": "history-science",
+      "spec": "docs/specs/236-light-stars-signals.md",
+      "entry_act": 6,
+      "revisit_acts": [],
+      "carrier": "Rehearse and project",
+      "surface": "world",
+      "story_hook": "Light, Stars & Signals: rays, spectrum, codes & star life cycles capstone",
+      "topic_count": 13,
+      "strands": {
+        "S6": 7,
+        "S8": 6
+      }
+    },
+    {
+      "id": "pack-250",
+      "title": "250. Sounds in the Seed Packets: letter teams, the end e, r-controlled vowels and other spellings for known sounds",
+      "batch": "english",
+      "spec": "docs/specs/250-sounds-in-the-seed-packets.md",
+      "entry_act": 1,
+      "revisit_acts": [],
+      "carrier": "Library (E1 Phonics)",
+      "surface": "library",
+      "story_hook": "Sounds in Seed Packets: vowel teams & decoding in Library",
+      "topic_count": 10,
+      "strands": {
+        "E1": 10
+      }
+    },
+    {
+      "id": "pack-251",
+      "title": "251. Dot's First Postcards: spaces, capitals for names, days and I, letter families, tricky words and a line from dictation",
+      "batch": "english",
+      "spec": "docs/specs/251-dots-first-postcards.md",
+      "entry_act": 1,
+      "revisit_acts": [
+        2
+      ],
+      "carrier": "Inspect a source",
+      "surface": "world",
+      "story_hook": "Dot\u2019s First Postcards: spacing, capitals & first sentences",
+      "topic_count": 13,
+      "strands": {
+        "E1": 8,
+        "E2": 5
+      }
+    },
+    {
+      "id": "pack-252",
+      "title": "252. Pip's Library Cushions: sight words, endings, compound words, syllable chunks, rereading and puzzle words",
+      "batch": "english",
+      "spec": "docs/specs/252-pips-library-cushions.md",
+      "entry_act": 1,
+      "revisit_acts": [
+        2
+      ],
+      "carrier": "Library (E1 Word reading)",
+      "surface": "library",
+      "story_hook": "Pip\u2019s Library Cushions: sight words, compounds & syllables in Library",
+      "topic_count": 9,
+      "strands": {
+        "E1": 9
+      }
+    },
+    {
+      "id": "pack-253",
+      "title": "253. Supper-Table Talk: describing, wondering, opinions with reasons, turns, listeners and retelling",
+      "batch": "english",
+      "spec": "docs/specs/253-supper-table-talk.md",
+      "entry_act": 1,
+      "revisit_acts": [
+        2,
+        6
+      ],
+      "carrier": "Rehearse and project",
+      "surface": "world",
+      "story_hook": "Supper-Table Talk: speaking, listening, turns & retelling",
+      "topic_count": 7,
+      "strands": {
+        "E5": 7
+      }
+    },
+    {
+      "id": "pack-254",
+      "title": "254. One Seed, Many Words: plurals, verb endings, spelling changes, odd plurals and root words",
+      "batch": "english",
+      "spec": "docs/specs/254-one-seed-many-words.md",
+      "entry_act": 1,
+      "revisit_acts": [
+        2
+      ],
+      "carrier": "Library (E1/E2 Word study)",
+      "surface": "library",
+      "story_hook": "One Seed, Many Words: plurals, inflections & roots in Library",
+      "topic_count": 8,
+      "strands": {
+        "E1": 4,
+        "E2": 4
+      }
+    },
+    {
+      "id": "pack-255",
+      "title": "255. The Puppet's Sentence Cards: nouns, verbs, determiners, pronouns, agreement and the Year 2 terms",
+      "batch": "english",
+      "spec": "docs/specs/255-puppets-sentence-cards.md",
+      "entry_act": 2,
+      "revisit_acts": [],
+      "carrier": "Rehearse and project",
+      "surface": "world",
+      "story_hook": "Puppet\u2019s Sentence Cards: nouns, verbs, pronouns & agreement",
+      "topic_count": 9,
+      "strands": {
+        "E2": 9
+      }
+    },
+    {
+      "id": "pack-256",
+      "title": "256. Whose Parcel?: contractions, possessive apostrophes and plural or possessive",
+      "batch": "english",
+      "spec": "docs/specs/256-whose-parcel.md",
+      "entry_act": 2,
+      "revisit_acts": [
+        3
+      ],
+      "carrier": "Inspect a source",
+      "surface": "world",
+      "story_hook": "Whose Parcel?: contractions & possessive apostrophes on post labels",
+      "topic_count": 10,
+      "strands": {
+        "E1": 6,
+        "E2": 4
+      }
+    },
+    {
+      "id": "pack-257",
+      "title": "257. Re-shelving the Library: book parts, kinds of texts, main topics, notes, linked ideas and why authors write",
+      "batch": "english",
+      "spec": "docs/specs/257-reshelving-the-library.md",
+      "entry_act": 1,
+      "revisit_acts": [
+        2
+      ],
+      "carrier": "Inspect a source",
+      "surface": "world",
+      "story_hook": "Re-shelving the Library: book parts, main topics & author purpose",
+      "topic_count": 11,
+      "strands": {
+        "E3": 10,
+        "E1": 1
+      }
+    },
+    {
+      "id": "pack-258",
+      "title": "258. The Town Noticeboard: opinions with reasons, recounts, saying it first, reading aloud and a shared question",
+      "batch": "english",
+      "spec": "docs/specs/258-town-noticeboard.md",
+      "entry_act": 2,
+      "revisit_acts": [],
+      "carrier": "Rehearse and project",
+      "surface": "world",
+      "story_hook": "Town Noticeboard: short opinions, recounts & shared questions",
+      "topic_count": 9,
+      "strands": {
+        "E4": 9
+      }
+    },
+    {
+      "id": "pack-259",
+      "title": "259. The Word Stall: sorting, opposites, shades of meaning, defining, the thesaurus and the vivid word",
+      "batch": "english",
+      "spec": "docs/specs/259-word-stall.md",
+      "entry_act": 2,
+      "revisit_acts": [
+        3
+      ],
+      "carrier": "Library (E2 Vocabulary)",
+      "surface": "library",
+      "story_hook": "Word Stall: synonyms, shades of meaning & thesaurus in Library",
+      "topic_count": 9,
+      "strands": {
+        "E2": 7,
+        "E4": 2
+      }
+    },
+    {
+      "id": "pack-260",
+      "title": "260. Then, Now and Next: tense in the town's weather log",
+      "batch": "english",
+      "spec": "docs/specs/260-then-now-and-next.md",
+      "entry_act": 2,
+      "revisit_acts": [
+        3
+      ],
+      "carrier": "Observe and record",
+      "surface": "world",
+      "story_hook": "Then, Now and Next: verb tenses in the town\u2019s weather log",
+      "topic_count": 8,
+      "strands": {
+        "E2": 8
+      }
+    },
+    {
+      "id": "pack-261",
+      "title": "261. The Fable Shelf: morals, themes, patterns across traditions, and chapter, scene and stanza",
+      "batch": "english",
+      "spec": "docs/specs/261-fable-shelf.md",
+      "entry_act": 2,
+      "revisit_acts": [
+        3
+      ],
+      "carrier": "Rehearse and project",
+      "surface": "world",
+      "story_hook": "Fable Shelf: morals, themes & story structure across traditions",
+      "topic_count": 9,
+      "strands": {
+        "E3": 9
+      }
+    },
+    {
+      "id": "pack-262",
+      "title": "262. Which Hat?: describing words, comparisons, noun phrases and clear pronouns",
+      "batch": "english",
+      "spec": "docs/specs/262-which-hat.md",
+      "entry_act": 2,
+      "revisit_acts": [
+        3
+      ],
+      "carrier": "Library (E2 Grammar)",
+      "surface": "library",
+      "story_hook": "Which Hat?: adjectives, comparatives & noun phrases in Library",
+      "topic_count": 15,
+      "strands": {
+        "E2": 15
+      }
+    },
+    {
+      "id": "pack-263",
+      "title": "263. Market Signs: other spellings for known sounds, prefixes, suffixes, a pattern word set and the dictionary",
+      "batch": "english",
+      "spec": "docs/specs/263-market-signs.md",
+      "entry_act": 2,
+      "revisit_acts": [],
+      "carrier": "Library (E1 Spelling)",
+      "surface": "library",
+      "story_hook": "Market Signs: prefixes, suffixes & dictionary skills in Library",
+      "topic_count": 12,
+      "strands": {
+        "E1": 12
+      }
+    },
+    {
+      "id": "pack-264",
+      "title": "264. Speech Marks for the Puppets: direct speech, commas, parenthesis and hyphens",
+      "batch": "english",
+      "spec": "docs/specs/264-speech-marks.md",
+      "entry_act": 3,
+      "revisit_acts": [],
+      "carrier": "Rehearse and project",
+      "surface": "world",
+      "story_hook": "Speech Marks for the Puppets: dialogue punctuation & hyphens",
+      "topic_count": 12,
+      "strands": {
+        "E2": 11,
+        "E1": 1
+      }
+    },
+    {
+      "id": "pack-265",
+      "title": "265. The Magpie Takes It Literally: figurative language, idioms, allusion and effect",
+      "batch": "english",
+      "spec": "docs/specs/265-magpie-takes-it-literally.md",
+      "entry_act": 3,
+      "revisit_acts": [
+        4
+      ],
+      "carrier": "Rehearse and project",
+      "surface": "world",
+      "story_hook": "Magpie Takes It Literally: figurative language, idioms & allusion",
+      "topic_count": 10,
+      "strands": {
+        "E2": 5,
+        "E3": 5
+      }
+    },
+    {
+      "id": "pack-266",
+      "title": "266. The Grafting Bench: word families, verb prefixes, verb endings, Latin and Greek roots, and unknown words",
+      "batch": "english",
+      "spec": "docs/specs/266-grafting-bench.md",
+      "entry_act": 3,
+      "revisit_acts": [
+        4
+      ],
+      "carrier": "Library (E1/E2 Morphology)",
+      "surface": "library",
+      "story_hook": "Grafting Bench: Latin/Greek roots & word families in Library",
+      "topic_count": 11,
+      "strands": {
+        "E2": 8,
+        "E1": 3
+      }
+    },
+    {
+      "id": "pack-267",
+      "title": "267. The Lending Shelf: book talk, recommending, comparing books, two stories on one topic, and reading wide",
+      "batch": "english",
+      "spec": "docs/specs/267-lending-shelf.md",
+      "entry_act": 2,
+      "revisit_acts": [
+        4
+      ],
+      "carrier": "Inspect a source",
+      "surface": "world",
+      "story_hook": "Lending Shelf: recommending & comparing two books on one topic",
+      "topic_count": 7,
+      "strands": {
+        "E3": 7
+      }
+    },
+    {
+      "id": "pack-268",
+      "title": "268. The Old Keeper's Spellings: silent letters, Latin and French endings, -able and -ible, doubling after -fer, homophones, the Years 5-6 word list and long words by rule",
+      "batch": "english",
+      "spec": "docs/specs/268-old-keepers-spellings.md",
+      "entry_act": 3,
+      "revisit_acts": [
+        4,
+        5
+      ],
+      "carrier": "Library (E1 Spelling)",
+      "surface": "library",
+      "story_hook": "Old Keeper\u2019s Spellings: advanced spelling rules in Library",
+      "topic_count": 11,
+      "strands": {
+        "E1": 11
+      }
+    },
+    {
+      "id": "pack-269",
+      "title": "269. Clauses and Joins: word jobs, relative clauses, sentence shapes and how sure",
+      "batch": "english",
+      "spec": "docs/specs/269-clauses-and-joins.md",
+      "entry_act": 4,
+      "revisit_acts": [
+        5
+      ],
+      "carrier": "Library (E2 Clauses)",
+      "surface": "library",
+      "story_hook": "Clauses and Joins: relative clauses & sentence shapes in Library",
+      "topic_count": 17,
+      "strands": {
+        "E2": 17
+      }
+    },
+    {
+      "id": "pack-270",
+      "title": "270. The Archive Reading Room: two texts on one flood",
+      "batch": "english",
+      "spec": "docs/specs/270-archive-reading-room.md",
+      "entry_act": 3,
+      "revisit_acts": [
+        4
+      ],
+      "carrier": "Inspect a source",
+      "surface": "world",
+      "story_hook": "Archive Reading Room: comparing two texts on one flood",
+      "topic_count": 17,
+      "strands": {
+        "E3": 17
+      }
+    },
+    {
+      "id": "pack-271",
+      "title": "271. To the Council, To a Friend: register, formal words, standard forms, dialect in stories and a short speech",
+      "batch": "english",
+      "spec": "docs/specs/271-council-and-friend.md",
+      "entry_act": 4,
+      "revisit_acts": [
+        5
+      ],
+      "carrier": "Rehearse and project",
+      "surface": "world",
+      "story_hook": "To the Council, To a Friend: register, dialect & short speech",
+      "topic_count": 12,
+      "strands": {
+        "E2": 8,
+        "E3": 2,
+        "E5": 2
+      }
+    },
+    {
+      "id": "pack-272",
+      "title": "272. The Long Story: character, structure, theme and evidence across two public-domain novels",
+      "batch": "english",
+      "spec": "docs/specs/272-long-story.md",
+      "entry_act": 3,
+      "revisit_acts": [
+        5,
+        6
+      ],
+      "carrier": "Inspect a source",
+      "surface": "world",
+      "story_hook": "Long Story: character traits (Act III) through full novel structure & theme (Act V\u2013VI)",
+      "topic_count": 16,
+      "strands": {
+        "E3": 16
+      }
+    },
+    {
+      "id": "pack-273",
+      "title": "273. Two Stories of One Flood: accounts, narrators, purpose and audience",
+      "batch": "english",
+      "spec": "docs/specs/273-two-stories-of-one-flood.md",
+      "entry_act": 4,
+      "revisit_acts": [],
+      "carrier": "Inspect a source",
+      "surface": "world",
+      "story_hook": "Two Stories of One Flood: accounts, narrators & audience (Act IV spine)",
+      "topic_count": 11,
+      "strands": {
+        "E3": 11
+      }
+    },
+    {
+      "id": "pack-274",
+      "title": "274. The Gazette's Grammar: active and passive voice, the subjunctive, verb moods and the words for language",
+      "batch": "english",
+      "spec": "docs/specs/274-gazette-grammar.md",
+      "entry_act": 4,
+      "revisit_acts": [
+        5
+      ],
+      "carrier": "Inspect a source",
+      "surface": "world",
+      "story_hook": "Gazette\u2019s Grammar: active/passive voice & verb moods",
+      "topic_count": 13,
+      "strands": {
+        "E2": 12,
+        "E3": 1
+      }
+    },
+    {
+      "id": "pack-275",
+      "title": "275. Listening at the Meeting: reasons, paraphrase, building on, conclusions and a picture show",
+      "batch": "english",
+      "spec": "docs/specs/275-listening-at-the-meeting.md",
+      "entry_act": 4,
+      "revisit_acts": [
+        5
+      ],
+      "carrier": "Rehearse and project",
+      "surface": "world",
+      "story_hook": "Listening at the Meeting: reasons, paraphrase & building on others",
+      "topic_count": 12,
+      "strands": {
+        "E5": 11,
+        "E3": 1
+      }
+    },
+    {
+      "id": "pack-276",
+      "title": "276. The Summer Show: poems, scripts and the stage",
+      "batch": "english",
+      "spec": "docs/specs/276-summer-show.md",
+      "entry_act": 2,
+      "revisit_acts": [
+        3,
+        6
+      ],
+      "carrier": "Rehearse and project",
+      "surface": "world",
+      "story_hook": "Summer Show: poems, scripts & stage rehearsal",
+      "topic_count": 16,
+      "strands": {
+        "E3": 10,
+        "E5": 3,
+        "E1": 2,
+        "E4": 1
+      }
+    },
+    {
+      "id": "pack-277",
+      "title": "277. For the Next Keeper: paragraphs, linking, revising, research, evidence, form and effect",
+      "batch": "english",
+      "spec": "docs/specs/277-for-the-next-keeper.md",
+      "entry_act": 3,
+      "revisit_acts": [
+        5,
+        6
+      ],
+      "carrier": "Observe and record",
+      "surface": "world",
+      "story_hook": "For the Next Keeper: early drafting & notes (Act III) through full research, evidence & revision (Act V\u2013VI)",
+      "topic_count": 22,
+      "strands": {
+        "E4": 17,
+        "E2": 3,
+        "E3": 2
+      }
+    },
+    {
+      "id": "pack-278",
+      "title": "278. The Exchange Manifest: lists, bullets, joined clauses, titles and layout",
+      "batch": "english",
+      "spec": "docs/specs/278-exchange-manifest.md",
+      "entry_act": 3,
+      "revisit_acts": [
+        4
+      ],
+      "carrier": "Inspect a source",
+      "surface": "world",
+      "story_hook": "Exchange Manifest: lists, headings & clear informational layout",
+      "topic_count": 10,
+      "strands": {
+        "E2": 8,
+        "E4": 2
+      }
+    },
+    {
+      "id": "kind-115",
+      "title": "Rhythm Studio",
+      "batch": "kind-of-play",
+      "spec": "docs/specs/115-rhythm-studio.md",
+      "entry_act": 2,
+      "revisit_acts": [
+        3
+      ],
+      "carrier": "Library + Loft count-in",
+      "surface": "mixed",
+      "story_hook": "Rhythm Studio: steady beat & bar arithmetic (I2)",
+      "topic_count": 1,
+      "strands": {
+        "M3": 1
+      }
+    },
+    {
+      "id": "kind-116",
+      "title": "Field Guide Almanac",
+      "batch": "kind-of-play",
+      "spec": "docs/specs/116-field-guide-almanac.md",
+      "entry_act": 2,
+      "revisit_acts": [
+        3,
+        4
+      ],
+      "carrier": "Observe and record",
+      "surface": "world",
+      "story_hook": "Field Guide Almanac: weather, tallies & sky notes",
+      "topic_count": 21,
+      "strands": {
+        "M6": 5,
+        "S8": 5,
+        "S3": 4,
+        "S7": 4,
+        "S1": 2,
+        "S2": 1
+      }
+    },
+    {
+      "id": "kind-117",
+      "title": "The River Market (Spanish)",
+      "batch": "kind-of-play",
+      "spec": "docs/specs/117-spanish-river-market.md",
+      "entry_act": 3,
+      "revisit_acts": [
+        4,
+        6
+      ],
+      "carrier": "Library (Spanish)",
+      "surface": "library",
+      "story_hook": "River Market: Spanish cargo & directions",
+      "topic_count": 0,
+      "strands": {}
+    },
+    {
+      "id": "kind-121",
+      "title": "The Games Table",
+      "batch": "kind-of-play",
+      "spec": "docs/specs/121-games-table.md",
+      "entry_act": 2,
+      "revisit_acts": [
+        3,
+        4
+      ],
+      "carrier": "Library + Bramble invite",
+      "surface": "mixed",
+      "story_hook": "Games Table: nim/shutters/ribbon strategy games",
+      "topic_count": 10,
+      "strands": {
+        "M7": 5,
+        "L2": 3,
+        "M1": 2
+      }
+    },
+    {
+      "id": "kind-122",
+      "title": "The Lost and Found Board (mysteries)",
+      "batch": "kind-of-play",
+      "spec": "docs/specs/122-lost-and-found-mysteries.md",
+      "entry_act": 2,
+      "revisit_acts": [
+        4
+      ],
+      "carrier": "Library (Lost & Found)",
+      "surface": "library",
+      "story_hook": "Lost & Found Board: sorting reports from guesses",
+      "topic_count": 5,
+      "strands": {
+        "S1": 3,
+        "E3": 2
+      }
+    },
+    {
+      "id": "kind-123",
+      "title": "The Clockwork Mill",
+      "batch": "kind-of-play",
+      "spec": "docs/specs/123-clockwork-mill.md",
+      "entry_act": 2,
+      "revisit_acts": [
+        5
+      ],
+      "carrier": "Order, repeat or predict",
+      "surface": "world",
+      "story_hook": "Clockwork Mill: Bobbin winding & step rules",
+      "topic_count": 2,
+      "strands": {
+        "C1": 2
+      }
+    },
+    {
+      "id": "kind-124",
+      "title": "The Bank Builder",
+      "batch": "kind-of-play",
+      "spec": "docs/specs/124-bank-builder.md",
+      "entry_act": 2,
+      "revisit_acts": [
+        4,
+        6
+      ],
+      "carrier": "Observe and record",
+      "surface": "mixed",
+      "story_hook": "Bank Builder: marsh levels & erosion trays (science review needed)",
+      "topic_count": 6,
+      "strands": {
+        "S7": 6
+      }
+    },
+    {
+      "id": "kind-125",
+      "title": "The Sign Painter",
+      "batch": "kind-of-play",
+      "spec": "docs/specs/125-sign-painter.md",
+      "entry_act": 2,
+      "revisit_acts": [],
+      "carrier": "Library (Sign Painter)",
+      "surface": "library",
+      "story_hook": "Sign Painter: border repeat at gate; colour/shape in Library",
+      "topic_count": 11,
+      "strands": {
+        "M5": 8,
+        "S6": 3
+      }
+    },
+    {
+      "id": "kind-126",
+      "title": "The Shape Bench",
+      "batch": "kind-of-play",
+      "spec": "docs/specs/126-shape-puzzles.md",
+      "entry_act": 2,
+      "revisit_acts": [
+        3
+      ],
+      "carrier": "Deferred (Paper / Library)",
+      "surface": "deferred",
+      "story_hook": "Shape Bench: 2D fit & nets deferred from world",
+      "topic_count": 6,
+      "strands": {
+        "M5": 6
+      }
+    },
+    {
+      "id": "kind-127",
+      "title": "The Four Beds",
+      "batch": "kind-of-play",
+      "spec": "docs/specs/127-four-beds.md",
+      "entry_act": 2,
+      "revisit_acts": [
+        3,
+        4,
+        5
+      ],
+      "carrier": "Observe and record",
+      "surface": "mixed",
+      "story_hook": "Four Beds: seasonal garden book + Library light study",
+      "topic_count": 5,
+      "strands": {
+        "S2": 2,
+        "S7": 2,
+        "S3": 1
+      }
+    },
+    {
+      "id": "kind-128",
+      "title": "Out and About (off-screen missions)",
+      "batch": "kind-of-play",
+      "spec": "docs/specs/128-out-and-about.md",
+      "entry_act": 2,
+      "revisit_acts": [
+        3,
+        4,
+        5
+      ],
+      "carrier": "Off-screen (Field Kit)",
+      "surface": "offscreen",
+      "story_hook": "Out and About: optional real-world off-screen invitations",
+      "topic_count": 2,
+      "strands": {
+        "S5": 1,
+        "S7": 1
+      }
+    }
+  ],
+  "unplaced_93": [
+    {
+      "topic_id": "mt_PvU3eoikev",
+      "name": "Onsets & Rimes",
+      "strand": "E1",
+      "domain": "Phonics & Word Reading",
+      "act": 1,
+      "surface": "library",
+      "nearest_home": "pack-250",
+      "note": "Onsets & Rimes \u2014 folds beside Sounds in Seed Packets"
+    },
+    {
+      "topic_id": "mt_02DH7sGXCi",
+      "name": "Joining Letters",
+      "strand": "E1",
+      "domain": "Handwriting & Transcription",
+      "act": 2,
+      "surface": "library",
+      "nearest_home": "pack-251",
+      "note": "Joining Letters \u2014 handwriting/transcription behind Library door"
+    },
+    {
+      "topic_id": "mt_6lHBTwQPrS",
+      "name": "Question Words",
+      "strand": "E2",
+      "domain": "Grammar & Punctuation",
+      "act": 1,
+      "surface": "world",
+      "nearest_home": "pack-251",
+      "note": "Question Words \u2014 Dot\u2019s postcards / asking neighbours"
+    },
+    {
+      "topic_id": "mt_2NfIKEYdbm",
+      "name": "Agreement in sentences",
+      "strand": "E2",
+      "domain": "Grammar & Punctuation",
+      "act": 2,
+      "surface": "world",
+      "nearest_home": "pack-255",
+      "note": "Agreement in sentences \u2014 Puppet\u2019s Sentence Cards"
+    },
+    {
+      "topic_id": "mt_j2idD_jq73",
+      "name": "Commas Before Joining Words",
+      "strand": "E2",
+      "domain": "Grammar & Punctuation",
+      "act": 3,
+      "surface": "library",
+      "nearest_home": "pack-269",
+      "note": "Commas Before Joining Words \u2014 Clauses and Joins prep"
+    },
+    {
+      "topic_id": "mt_WzOyJFKDIu",
+      "name": "Domain Vocabulary Across Subject Areas",
+      "strand": "E2",
+      "domain": "Vocabulary",
+      "act": 3,
+      "surface": "library",
+      "nearest_home": "pack-259",
+      "note": "Domain Vocabulary Across Subject Areas \u2014 Word Stall / archive notes"
+    },
+    {
+      "topic_id": "mt_5n-O41lUgn",
+      "name": "Connecting reading to experience",
+      "strand": "E3",
+      "domain": "Reading Comprehension",
+      "act": 1,
+      "surface": "world",
+      "nearest_home": "pack-257",
+      "note": "Connecting reading to experience \u2014 Library / Supper-Table Talk"
+    },
+    {
+      "topic_id": "mt_LH714Riydn",
+      "name": "Knowing What You Don't Know",
+      "strand": "E3",
+      "domain": "English Thinking",
+      "act": 1,
+      "surface": "world",
+      "nearest_home": "pack-257",
+      "note": "Knowing What You Don\u2019t Know \u2014 pairs with L2 metacognition"
+    },
+    {
+      "topic_id": "mt_8-POYyg7GJ",
+      "name": "Predicting what happens next",
+      "strand": "E3",
+      "domain": "Reading Comprehension",
+      "act": 1,
+      "surface": "world",
+      "nearest_home": "pack-257",
+      "note": "Predicting what happens next \u2014 story strip / Fable Shelf"
+    },
+    {
+      "topic_id": "mt_scBgiMKhG_",
+      "name": "Reading for Meaning",
+      "strand": "E3",
+      "domain": "English Thinking",
+      "act": 1,
+      "surface": "world",
+      "nearest_home": "pack-257",
+      "note": "Reading for Meaning \u2014 early comprehension at Bookstall"
+    },
+    {
+      "topic_id": "mt_E5KC4AnRLW",
+      "name": "Reading between the lines",
+      "strand": "E3",
+      "domain": "Reading Comprehension",
+      "act": 2,
+      "surface": "world",
+      "nearest_home": "pack-261",
+      "note": "Reading between the lines \u2014 Fable Shelf / Archive Reading Room"
+    },
+    {
+      "topic_id": "mt_rQ2YJJi4uh",
+      "name": "Self-Correcting While Reading",
+      "strand": "E3",
+      "domain": "Reading Comprehension",
+      "act": 2,
+      "surface": "library",
+      "nearest_home": "pack-252",
+      "note": "Self-Correcting While Reading \u2014 Pip\u2019s Library Cushions"
+    },
+    {
+      "topic_id": "mt_QB4qIGJIIj",
+      "name": "Author's word choices",
+      "strand": "E3",
+      "domain": "English Thinking",
+      "act": 3,
+      "surface": "world",
+      "nearest_home": "pack-265",
+      "note": "Author\u2019s word choices \u2014 Magpie / Lending Shelf"
+    },
+    {
+      "topic_id": "mt_GLY3R3YSlf",
+      "name": "Comparing Characters Across Stories",
+      "strand": "E3",
+      "domain": "Reading Comprehension",
+      "act": 3,
+      "surface": "world",
+      "nearest_home": "pack-267",
+      "note": "Comparing Characters Across Stories \u2014 Lending Shelf"
+    },
+    {
+      "topic_id": "mt_xjl6AEhnjk",
+      "name": "Characters' Viewpoints and Responses",
+      "strand": "E3",
+      "domain": "Reading Comprehension",
+      "act": 4,
+      "surface": "world",
+      "nearest_home": "pack-273",
+      "note": "Characters\u2019 Viewpoints and Responses \u2014 Two Stories of One Flood"
+    },
+    {
+      "topic_id": "mt_ak_ZgoMKRQ",
+      "name": "Quoting Accurately from Texts",
+      "strand": "E3",
+      "domain": "Reading Comprehension",
+      "act": 4,
+      "surface": "world",
+      "nearest_home": "pack-270",
+      "note": "Quoting Accurately from Texts \u2014 Archive Reading Room"
+    },
+    {
+      "topic_id": "mt_gMSFymQlrW",
+      "name": "Evaluating Arguments in Non-Fiction",
+      "strand": "E3",
+      "domain": "Reading Comprehension",
+      "act": 5,
+      "surface": "world",
+      "nearest_home": "pack-273",
+      "note": "Evaluating Arguments in Non-Fiction \u2014 Meeting / Gazette"
+    },
+    {
+      "topic_id": "mt_j6ENpc8--_",
+      "name": "Planning Narratives",
+      "strand": "E4",
+      "domain": "Writing Composition",
+      "act": 2,
+      "surface": "world",
+      "nearest_home": "pack-258",
+      "note": "Planning Narratives \u2014 Town Noticeboard / Loft script"
+    },
+    {
+      "topic_id": "mt__MDiDU9Vck",
+      "name": "Writing to inform",
+      "strand": "E4",
+      "domain": "Writing Composition",
+      "act": 2,
+      "surface": "world",
+      "nearest_home": "pack-258",
+      "note": "Writing to inform \u2014 Noticeboard / Exchange Manifest"
+    },
+    {
+      "topic_id": "mt_hp2qJ-QRBn",
+      "name": "Basic Informational Writing",
+      "strand": "E4",
+      "domain": "Writing Composition",
+      "act": 3,
+      "surface": "world",
+      "nearest_home": "pack-278",
+      "note": "Basic Informational Writing \u2014 Exchange Manifest"
+    },
+    {
+      "topic_id": "mt_dRLP8g0SAg",
+      "name": "Research & Note-Taking",
+      "strand": "E4",
+      "domain": "Writing Composition",
+      "act": 3,
+      "surface": "world",
+      "nearest_home": "pack-270",
+      "note": "Research & Note-Taking \u2014 Archive Reading Room"
+    },
+    {
+      "topic_id": "mt_I65kFjWwnF",
+      "name": "Revising and editing",
+      "strand": "E4",
+      "domain": "Writing Composition",
+      "act": 3,
+      "surface": "world",
+      "nearest_home": "pack-277",
+      "note": "Revising and editing \u2014 Noticeboard / Keeper\u2019s book"
+    },
+    {
+      "topic_id": "mt_ZxdfRbwkKM",
+      "name": "Evidence-Based Writing",
+      "strand": "E4",
+      "domain": "Writing Composition",
+      "act": 4,
+      "surface": "world",
+      "nearest_home": "pack-270",
+      "note": "Evidence-Based Writing \u2014 Archive / Gazette"
+    },
+    {
+      "topic_id": "mt_cB7hV8sw7X",
+      "name": "Writing for an audience",
+      "strand": "E4",
+      "domain": "Writing Composition",
+      "act": 4,
+      "surface": "world",
+      "nearest_home": "pack-271",
+      "note": "Writing for an audience \u2014 To the Council, To a Friend"
+    },
+    {
+      "topic_id": "mt_tn1rY9GbEZ",
+      "name": "Cohesion and Transitions Across Writing",
+      "strand": "E4",
+      "domain": "Writing Composition",
+      "act": 5,
+      "surface": "world",
+      "nearest_home": "pack-277",
+      "note": "Cohesion and Transitions Across Writing \u2014 For the Next Keeper"
+    },
+    {
+      "topic_id": "mt_zCUIJLdK_s",
+      "name": "Developed Informational and Explanatory Writing",
+      "strand": "E4",
+      "domain": "Writing Composition",
+      "act": 5,
+      "surface": "world",
+      "nearest_home": "pack-277",
+      "note": "Developed Informational and Explanatory Writing \u2014 Act V project report"
+    },
+    {
+      "topic_id": "mt_Qxyikkkzam",
+      "name": "Persuasive Writing",
+      "strand": "E4",
+      "domain": "Writing Composition",
+      "act": 5,
+      "surface": "world",
+      "nearest_home": "pack-271",
+      "note": "Persuasive Writing \u2014 Town Council / Act V pitch"
+    },
+    {
+      "topic_id": "mt_BLzNxSSdWu",
+      "name": "Writing Character & Dialogue",
+      "strand": "E4",
+      "domain": "Writing Composition",
+      "act": 5,
+      "surface": "world",
+      "nearest_home": "pack-276",
+      "note": "Writing Character & Dialogue \u2014 Story Loft scripts"
+    },
+    {
+      "topic_id": "mt_curkA82CmO",
+      "name": "Writing a Pr\u00e9cis",
+      "strand": "E4",
+      "domain": "Writing Composition",
+      "act": 5,
+      "surface": "world",
+      "nearest_home": "pack-277",
+      "note": "Writing a Pr\u00e9cis \u2014 For the Next Keeper"
+    },
+    {
+      "topic_id": "mt_Qcsl1Z1x0l",
+      "name": "Research & Source Evaluation",
+      "strand": "E4",
+      "domain": "Writing Composition",
+      "act": 6,
+      "surface": "world",
+      "nearest_home": "pack-277",
+      "note": "Research & Source Evaluation \u2014 Act VI Keeper\u2019s capstone"
+    },
+    {
+      "topic_id": "mt_Yrjn8jAt1c",
+      "name": "Formal Debates",
+      "strand": "E5",
+      "domain": "Speaking & Listening",
+      "act": 5,
+      "surface": "world",
+      "nearest_home": "pack-275",
+      "note": "Formal Debates \u2014 Act IV/V Town Meeting extension"
+    },
+    {
+      "topic_id": "mt_sYpKWbq5ra",
+      "name": "One More Each Time",
+      "strand": "M1",
+      "domain": "Counting & Cardinality",
+      "act": 1,
+      "surface": "library",
+      "nearest_home": "pack-210",
+      "note": "One More Each Time \u2014 Pairs and Bonds / farm counting"
+    },
+    {
+      "topic_id": "mt__YRJ23GuIK",
+      "name": "Two written numerals between 1 and 10",
+      "strand": "M1",
+      "domain": "Counting & Cardinality",
+      "act": 1,
+      "surface": "library",
+      "nearest_home": "pack-210",
+      "note": "Two written numerals between 1 and 10 \u2014 Pairs and Bonds"
+    },
+    {
+      "topic_id": "mt_wh3UqnWsa7",
+      "name": "Multiplication as repeated addition (age 6+)",
+      "strand": "M2",
+      "domain": "Multiplication & Division",
+      "act": 2,
+      "surface": "world",
+      "nearest_home": "pack-190",
+      "note": "Multiplication as repeated addition \u2014 Planting Rows / Supper"
+    },
+    {
+      "topic_id": "mt_zOWwLxa77y",
+      "name": "Reading \u00d7, \u00f7, and = Symbols",
+      "strand": "M2",
+      "domain": "Multiplication & Division",
+      "act": 2,
+      "surface": "world",
+      "nearest_home": "pack-190",
+      "note": "Reading \u00d7, \u00f7, and = Symbols \u2014 Planting Rows"
+    },
+    {
+      "topic_id": "mt_HhuSDxwDNM",
+      "name": "Times tables",
+      "strand": "M2",
+      "domain": "Multiplication & Division",
+      "act": 2,
+      "surface": "library",
+      "nearest_home": "pack-190",
+      "note": "Times tables (core) \u2014 orchard arrays + Library fluency"
+    },
+    {
+      "topic_id": "mt_wQ89AEXhz3",
+      "name": "Times tables (age 7+)",
+      "strand": "M2",
+      "domain": "Multiplication & Division",
+      "act": 3,
+      "surface": "library",
+      "nearest_home": "pack-190",
+      "note": "Times tables (upper) \u2014 Library fluency beside Planting Rows"
+    },
+    {
+      "topic_id": "mt_DyGBW3ZHh3",
+      "name": "Written Multiplication & Division",
+      "strand": "M2",
+      "domain": "Multiplication & Division",
+      "act": 3,
+      "surface": "world",
+      "nearest_home": "pack-191",
+      "note": "Written Multiplication & Division \u2014 Long Orders"
+    },
+    {
+      "topic_id": "mt_EmR5n58jZt",
+      "name": "Multi-Step Multiply & Divide",
+      "strand": "M2",
+      "domain": "Multiplication & Division",
+      "act": 4,
+      "surface": "world",
+      "nearest_home": "pack-191",
+      "note": "Multi-Step Multiply & Divide \u2014 Long Orders / Problem Shelf"
+    },
+    {
+      "topic_id": "mt_18fK9sQdIz",
+      "name": "Written Multiplication",
+      "strand": "M2",
+      "domain": "Multiplication & Division",
+      "act": 4,
+      "surface": "world",
+      "nearest_home": "pack-191",
+      "note": "Written Multiplication \u2014 Long Orders"
+    },
+    {
+      "topic_id": "mt_hyvHv2BCwb",
+      "name": "Decomposing a shape into more equal shares",
+      "strand": "M3",
+      "domain": "Fractions",
+      "act": 3,
+      "surface": "world",
+      "nearest_home": "pack-196",
+      "note": "Decomposing a shape into more equal shares \u2014 Fair Shares"
+    },
+    {
+      "topic_id": "mt_i2F1nWxJjv",
+      "name": "Numbers on a number line",
+      "strand": "M4",
+      "domain": "Algebra",
+      "act": 6,
+      "surface": "world",
+      "nearest_home": "pack-195",
+      "note": "Numbers on a number line (algebraic/inequalities) \u2014 Lines and Graphs"
+    },
+    {
+      "topic_id": "mt_zkFbMLpu3U",
+      "name": "Comparing Capacity",
+      "strand": "M5",
+      "domain": "Measurement",
+      "act": 1,
+      "surface": "world",
+      "nearest_home": "pack-208",
+      "note": "Comparing Capacity \u2014 Cauldron / Measuring Walk"
+    },
+    {
+      "topic_id": "mt_BFJ-ch_8QU",
+      "name": "Comparing and ordering measurements",
+      "strand": "M5",
+      "domain": "Measurement",
+      "act": 2,
+      "surface": "world",
+      "nearest_home": "pack-208",
+      "note": "Comparing and ordering measurements \u2014 Measuring Walk / Mill"
+    },
+    {
+      "topic_id": "mt_-af65bxfdp",
+      "name": "Measuring Liquids & Masses",
+      "strand": "M5",
+      "domain": "Measurement",
+      "act": 3,
+      "surface": "world",
+      "nearest_home": "pack-208",
+      "note": "Measuring Liquids & Masses \u2014 Kitchen / Grain Loft"
+    },
+    {
+      "topic_id": "mt_lMz9nAs7VO",
+      "name": "Early Maths Vocabulary",
+      "strand": "M7",
+      "domain": "Mathematical Thinking",
+      "act": 1,
+      "surface": "world",
+      "nearest_home": "pack-204",
+      "note": "Early Maths Vocabulary \u2014 First Problems"
+    },
+    {
+      "topic_id": "mt_j5YqQnN6xe",
+      "name": "Constructing mathematical arguments",
+      "strand": "M7",
+      "domain": "Mathematical Thinking",
+      "act": 5,
+      "surface": "world",
+      "nearest_home": "pack-205",
+      "note": "Constructing mathematical arguments \u2014 Problem Shelf"
+    },
+    {
+      "topic_id": "mt_vJO5Bxk4z-",
+      "name": "Observing with simple equipment",
+      "strand": "S1",
+      "domain": "Scientific Inquiry",
+      "act": 1,
+      "surface": "world",
+      "nearest_home": "pack-155",
+      "note": "Observing with simple equipment \u2014 Garden book / Lucie\u2019s glass"
+    },
+    {
+      "topic_id": "mt_CVywzrjT_c",
+      "name": "Using evidence to answer questions",
+      "strand": "S1",
+      "domain": "Scientific Inquiry",
+      "act": 4,
+      "surface": "world",
+      "nearest_home": "pack-155",
+      "note": "Using evidence to answer questions \u2014 Question Bench"
+    },
+    {
+      "topic_id": "mt_OSfCeIeBak",
+      "name": "Human Life Stages",
+      "strand": "S2",
+      "domain": "Organisms & Life Processes",
+      "act": 3,
+      "surface": "library",
+      "nearest_home": "pack-148",
+      "note": "Human Life Stages \u2014 Library S2 Body"
+    },
+    {
+      "topic_id": "mt_sDmrVCfzqt",
+      "name": "Nutrients in a Healthy Diet",
+      "strand": "S2",
+      "domain": "Organisms & Life Processes",
+      "act": 3,
+      "surface": "library",
+      "nearest_home": "pack-148",
+      "note": "Nutrients in a Healthy Diet \u2014 Library S2 Body"
+    },
+    {
+      "topic_id": "mt_NZHFcEtTyI",
+      "name": "Diet Imbalance & Deficiency",
+      "strand": "S2",
+      "domain": "Organisms & Life Processes",
+      "act": 4,
+      "surface": "library",
+      "nearest_home": "pack-148",
+      "note": "Diet Imbalance & Deficiency \u2014 Library S2 Body"
+    },
+    {
+      "topic_id": "mt_2x-EwdBsgl",
+      "name": "Diet, Exercise & Lifestyle",
+      "strand": "S2",
+      "domain": "Organisms & Life Processes",
+      "act": 4,
+      "surface": "library",
+      "nearest_home": "pack-174",
+      "note": "Diet, Exercise & Lifestyle \u2014 Library S2 Body"
+    },
+    {
+      "topic_id": "mt_4k3HGahK2k",
+      "name": "Healthy Lifestyle Choices",
+      "strand": "S2",
+      "domain": "The Human Body",
+      "act": 4,
+      "surface": "library",
+      "nearest_home": "pack-174",
+      "note": "Healthy Lifestyle Choices \u2014 Library S2 Body"
+    },
+    {
+      "topic_id": "mt_4JpMXUIxeD",
+      "name": "The Immune System",
+      "strand": "S2",
+      "domain": "The Human Body",
+      "act": 4,
+      "surface": "library",
+      "nearest_home": "pack-174",
+      "note": "The Immune System \u2014 Library S2 Body"
+    },
+    {
+      "topic_id": "mt_83KkBCtVyR",
+      "name": "Calculating Dietary Energy",
+      "strand": "S2",
+      "domain": "Organisms & Life Processes",
+      "act": 5,
+      "surface": "library",
+      "nearest_home": "pack-148",
+      "note": "Calculating Dietary Energy \u2014 Library S2 Body"
+    },
+    {
+      "topic_id": "mt_fCvmdI6xGO",
+      "name": "Gut Bacteria & Digestion",
+      "strand": "S2",
+      "domain": "Organisms & Life Processes",
+      "act": 5,
+      "surface": "library",
+      "nearest_home": "pack-148",
+      "note": "Gut Bacteria & Digestion \u2014 Library S2 Body"
+    },
+    {
+      "topic_id": "mt_tQkCzRcWG7",
+      "name": "Human Reproduction",
+      "strand": "S2",
+      "domain": "Organisms & Life Processes",
+      "act": 5,
+      "surface": "offscreen",
+      "nearest_home": "family",
+      "note": "Human Reproduction \u2014 family/grown-up guided, off-screen"
+    },
+    {
+      "topic_id": "mt_LkOMijDvL7",
+      "name": "Immunity & Vaccines",
+      "strand": "S2",
+      "domain": "The Human Body",
+      "act": 5,
+      "surface": "library",
+      "nearest_home": "pack-174",
+      "note": "Immunity & Vaccines \u2014 Library S2 Body"
+    },
+    {
+      "topic_id": "mt_roinupb_7L",
+      "name": "Cancer & Stem Cells",
+      "strand": "S2",
+      "domain": "The Human Body",
+      "act": 6,
+      "surface": "library",
+      "nearest_home": "pack-160",
+      "note": "Cancer & Stem Cells \u2014 Library S2 Body / Small Worlds"
+    },
+    {
+      "topic_id": "mt_2R3xRpYhMa",
+      "name": "Effects of Drugs & Alcohol",
+      "strand": "S2",
+      "domain": "Organisms & Life Processes",
+      "act": 6,
+      "surface": "offscreen",
+      "nearest_home": "family",
+      "note": "Effects of Drugs & Alcohol \u2014 family/grown-up guided, off-screen"
+    },
+    {
+      "topic_id": "mt_-vsLvsxp0L",
+      "name": "How Animals Have Babies",
+      "strand": "S3",
+      "domain": "Animals of the World",
+      "act": 2,
+      "surface": "world",
+      "nearest_home": "pack-166",
+      "note": "How Animals Have Babies \u2014 Valley Animal Book / Island nest"
+    },
+    {
+      "topic_id": "mt_e6PP4ip39V",
+      "name": "Plants and animals in their habitats",
+      "strand": "S3",
+      "domain": "Ecosystems & Habitats",
+      "act": 2,
+      "surface": "world",
+      "nearest_home": "pack-151",
+      "note": "Plants and animals in their habitats \u2014 Meadow Comes Back"
+    },
+    {
+      "topic_id": "mt_deexfCHU9m",
+      "name": "Reducing Human Impact",
+      "strand": "S3",
+      "domain": "Ecosystems & Habitats",
+      "act": 2,
+      "surface": "world",
+      "nearest_home": "pack-151",
+      "note": "Reducing Human Impact \u2014 Meadow Comes Back"
+    },
+    {
+      "topic_id": "mt_EygMHKs8Ed",
+      "name": "Simple Food Chains",
+      "strand": "S3",
+      "domain": "Ecosystems & Habitats",
+      "act": 2,
+      "surface": "world",
+      "nearest_home": "pack-232",
+      "note": "Simple Food Chains \u2014 Who Eats What"
+    },
+    {
+      "topic_id": "mt_V2lNzEex_a",
+      "name": "The Water Cycle",
+      "strand": "S3",
+      "domain": "Ecosystems & Habitats",
+      "act": 2,
+      "surface": "world",
+      "nearest_home": "pack-140",
+      "note": "The Water Cycle \u2014 Old Weather Station"
+    },
+    {
+      "topic_id": "mt_ot9rcUwBtK",
+      "name": "Deep-Sea Survival",
+      "strand": "S3",
+      "domain": "Animals of the World",
+      "act": 4,
+      "surface": "world",
+      "nearest_home": "pack-171",
+      "note": "Deep-Sea Survival \u2014 Down to the Deep"
+    },
+    {
+      "topic_id": "mt_yNWt3GQBNp",
+      "name": "Plant & Animal Reproduction",
+      "strand": "S3",
+      "domain": "Ecosystems & Habitats",
+      "act": 4,
+      "surface": "world",
+      "nearest_home": "pack-161",
+      "note": "Plant & Animal Reproduction \u2014 Like and Unlike"
+    },
+    {
+      "topic_id": "mt_44HkROUnzE",
+      "name": "The Biodiversity Crisis",
+      "strand": "S3",
+      "domain": "Animals of the World",
+      "act": 5,
+      "surface": "world",
+      "nearest_home": "pack-232",
+      "note": "The Biodiversity Crisis \u2014 Who Eats What / Act V\u2013VI stewardship"
+    },
+    {
+      "topic_id": "mt_mKNmXqz_Oo",
+      "name": "The Red Queen Hypothesis",
+      "strand": "S3",
+      "domain": "Animals of the World",
+      "act": 5,
+      "surface": "world",
+      "nearest_home": "pack-161",
+      "note": "The Red Queen Hypothesis \u2014 Like and Unlike (Act V extension)"
+    },
+    {
+      "topic_id": "mt_fqAkSv3cUE",
+      "name": "Grouping Species Using DNA",
+      "strand": "S3",
+      "domain": "Animals of the World",
+      "act": 6,
+      "surface": "world",
+      "nearest_home": "pack-233",
+      "note": "Grouping Species Using DNA \u2014 Deep Time and Genes"
+    },
+    {
+      "topic_id": "mt_YNrrNE23dZ",
+      "name": "Sexual Selection",
+      "strand": "S3",
+      "domain": "Animals of the World",
+      "act": 6,
+      "surface": "world",
+      "nearest_home": "pack-161",
+      "note": "Sexual Selection \u2014 Like and Unlike / Deep Time extension"
+    },
+    {
+      "topic_id": "mt_6Wx--Du8j3",
+      "name": "Deep-Sea Life Without Sunlight",
+      "strand": "S4",
+      "domain": "Ocean Life",
+      "act": 4,
+      "surface": "world",
+      "nearest_home": "pack-171",
+      "note": "Deep-Sea Life Without Sunlight \u2014 Down to the Deep"
+    },
+    {
+      "topic_id": "mt_Mp_CpVK6e-",
+      "name": "Ocean Currents and Global Heat",
+      "strand": "S4",
+      "domain": "Ocean Life",
+      "act": 4,
+      "surface": "world",
+      "nearest_home": "pack-228",
+      "note": "Ocean Currents and Global Heat \u2014 Water and Air / Ferry globe"
+    },
+    {
+      "topic_id": "mt_EXO1bJ3G_v",
+      "name": "Coral Bleaching & Acidification",
+      "strand": "S4",
+      "domain": "Ocean Life",
+      "act": 5,
+      "surface": "world",
+      "nearest_home": "pack-171",
+      "note": "Coral Bleaching & Acidification \u2014 Down to the Deep / Act V globe"
+    },
+    {
+      "topic_id": "mt_kKxbPHi5Db",
+      "name": "Deep-Ocean Exploration Technology",
+      "strand": "S4",
+      "domain": "Ocean Life",
+      "act": 5,
+      "surface": "world",
+      "nearest_home": "pack-171",
+      "note": "Deep-Ocean Exploration Technology \u2014 Down to the Deep"
+    },
+    {
+      "topic_id": "mt_NPTjGJIyb3",
+      "name": "Predator Loss and Ecosystem Effects",
+      "strand": "S4",
+      "domain": "Ocean Life",
+      "act": 5,
+      "surface": "world",
+      "nearest_home": "pack-171",
+      "note": "Predator Loss and Ecosystem Effects \u2014 Down to the Deep"
+    },
+    {
+      "topic_id": "mt_ZAJvTcroFO",
+      "name": "Naming Everyday Materials",
+      "strand": "S5",
+      "domain": "Matter & Materials",
+      "act": 1,
+      "surface": "world",
+      "nearest_home": "pack-167",
+      "note": "Naming Everyday Materials \u2014 Mending Shed"
+    },
+    {
+      "topic_id": "mt_p6frRFuxS6",
+      "name": "Transparent, Translucent & Opaque",
+      "strand": "S6",
+      "domain": "Waves, Light & Sound",
+      "act": 2,
+      "surface": "world",
+      "nearest_home": "pack-162",
+      "note": "Transparent, Translucent & Opaque \u2014 Wick\u2019s shadow lamp / Light Room"
+    },
+    {
+      "topic_id": "mt_9nxyFoYD_b",
+      "name": "What uses electricity at home",
+      "strand": "S6",
+      "domain": "Energy",
+      "act": 2,
+      "surface": "world",
+      "nearest_home": "pack-163",
+      "note": "What uses electricity at home \u2014 Sparks and Switches prep"
+    },
+    {
+      "topic_id": "mt_-2VNlwAR5z",
+      "name": "Drawing Ray Diagrams",
+      "strand": "S6",
+      "domain": "Waves, Light & Sound",
+      "act": 6,
+      "surface": "world",
+      "nearest_home": "pack-236",
+      "note": "Drawing Ray Diagrams \u2014 Light, Stars & Signals"
+    },
+    {
+      "topic_id": "mt_DI1cyAyGyN",
+      "name": "Heating experiments and Q = mc\u0394T",
+      "strand": "S6",
+      "domain": "Energy",
+      "act": 6,
+      "surface": "world",
+      "nearest_home": "pack-179",
+      "note": "Heating experiments and Q = mc\u0394T \u2014 Where the Warmth Goes capstone"
+    },
+    {
+      "topic_id": "mt_fI-8iqf_Id",
+      "name": "Seasons & Weather Patterns",
+      "strand": "S7",
+      "domain": "Weather & Climate",
+      "act": 1,
+      "surface": "world",
+      "nearest_home": "pack-140",
+      "note": "Seasons & Weather Patterns \u2014 Dot\u2019s garden book / Weather Station"
+    },
+    {
+      "topic_id": "mt_iYOcfzFqMw",
+      "name": "Global Wind Patterns",
+      "strand": "S7",
+      "domain": "Weather & Climate",
+      "act": 4,
+      "surface": "world",
+      "nearest_home": "pack-228",
+      "note": "Global Wind Patterns \u2014 Water and Air / Ferry globe"
+    },
+    {
+      "topic_id": "mt_gv_uoHkdjR",
+      "name": "How Tectonic Plates Move",
+      "strand": "S7",
+      "domain": "Volcanoes & Earthquakes",
+      "act": 4,
+      "surface": "world",
+      "nearest_home": "pack-139",
+      "note": "How Tectonic Plates Move \u2014 How the Mountains Got Here"
+    },
+    {
+      "topic_id": "mt_olFzbawexJ",
+      "name": "Reading Ancient Climate Records",
+      "strand": "S7",
+      "domain": "Weather & Climate",
+      "act": 4,
+      "surface": "world",
+      "nearest_home": "pack-173",
+      "note": "Reading Ancient Climate Records \u2014 Stones that Remember"
+    },
+    {
+      "topic_id": "mt_EQQWKz03P8",
+      "name": "Greenhouse Gas Science",
+      "strand": "S7",
+      "domain": "Weather & Climate",
+      "act": 5,
+      "surface": "world",
+      "nearest_home": "pack-228",
+      "note": "Greenhouse Gas Science \u2014 Water and Air"
+    },
+    {
+      "topic_id": "mt__wWHVvqMWb",
+      "name": "Hurricanes, Tornadoes & Monsoons",
+      "strand": "S7",
+      "domain": "Weather & Climate",
+      "act": 5,
+      "surface": "world",
+      "nearest_home": "pack-169",
+      "note": "Hurricanes, Tornadoes & Monsoons \u2014 Reading the Sky Ahead"
+    },
+    {
+      "topic_id": "mt_Am_iTzHjoe",
+      "name": "Supervolcanoes & Volcanic Winter",
+      "strand": "S7",
+      "domain": "Volcanoes & Earthquakes",
+      "act": 5,
+      "surface": "world",
+      "nearest_home": "pack-170",
+      "note": "Supervolcanoes & Volcanic Winter \u2014 Restless Ground"
+    },
+    {
+      "topic_id": "mt_QwWo6an9N1",
+      "name": "Volcanoes & Mass Extinctions",
+      "strand": "S7",
+      "domain": "Volcanoes & Earthquakes",
+      "act": 5,
+      "surface": "world",
+      "nearest_home": "pack-170",
+      "note": "Volcanoes & Mass Extinctions \u2014 Restless Ground / Deep Time"
+    },
+    {
+      "topic_id": "mt_Wzj1RETm9A",
+      "name": "Net Zero & Energy Transition",
+      "strand": "S7",
+      "domain": "Weather & Climate",
+      "act": 6,
+      "surface": "world",
+      "nearest_home": "pack-228",
+      "note": "Net Zero & Energy Transition \u2014 Act VI stewardship"
+    },
+    {
+      "topic_id": "mt_tMLsTPQHwF",
+      "name": "Shadows",
+      "strand": "S8",
+      "domain": "Space Systems & Earth's History",
+      "act": 2,
+      "surface": "world",
+      "nearest_home": "pack-141",
+      "note": "Shadows \u2014 Wick\u2019s lamp / Sky-Watching Night"
+    },
+    {
+      "topic_id": "mt_M8UQTURODF",
+      "name": "Palaeoart & Speculation",
+      "strand": "S8",
+      "domain": "Dinosaurs & Paleontology",
+      "act": 3,
+      "surface": "world",
+      "nearest_home": "pack-142",
+      "note": "Palaeoart & Speculation \u2014 Footprints by the Ford / Lucie\u2019s desk"
+    }
+  ]
+}
