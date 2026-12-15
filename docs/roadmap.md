@@ -108,6 +108,10 @@ If an old world keeps opening, [check for an update](https://after-the-storm-lea
 
 Home now opens the world. The Willowbank Library opens the earlier After the Storm app, and legacy bookmarks still reach their activities. Production replaced the earlier site after parity and save recovery were verified, at the owner's direction. [Production release receipt](https://github.com/anotherpanacea-eng/learning-garden/pull/559#issuecomment-7620398463)
 
+#### Willowbank on December 15
+
+At Lucie’s Paris bookstall, compare [two Nile objects](https://github.com/anotherpanacea-eng/learning-garden/pull/655#issuecomment-7750964500) and watch her revise a label. Return to try the two strips. Back in the valley, look for [the new lake water, meadows, yellow flowers and garden fence](https://github.com/anotherpanacea-eng/learning-garden/pull/675#issuecomment-7751170928).
+
 #### Willowbank on December 12
 
 [One hat, two pages](https://github.com/anotherpanacea-eng/learning-garden/pull/621#issuecomment-7674515641) opens with the storm and brings the first show to the Story Loft. Offer ideas from any three of the four invitations on the old map to celebrate, read the flood ledger and open Nuria’s letter. The [story bookmark](https://github.com/anotherpanacea-eng/learning-garden/pull/620#issuecomment-7674014798) marks the latest published Keeper’s Page with “To be continued…” while the other activities stay open.
