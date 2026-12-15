@@ -489,7 +489,7 @@
    ],
    "chain": "missing immediate prerequisite",
    "map": "Act IV · L3_story",
-   "action": "After Mrs Keeping says the parcel isn't hers, Pip can say aloud that he guessed from her name. The archive models the same restraint: wonder without pretending to know.",
+   "action": "Dot says Mrs Keeping isn’t the Keeper. Pip wonders why he guessed from her name. The archive models the same restraint: wonder without pretending to know.",
    "reuse": "Partial. Pip questions his own assumption on screen. The player is never asked about theirs.",
    "source": "dist/world/ask-around.mjs, dist/world/content/first-page.json (visits), dist/world/content/bookstall.json (feelings), dist/world/archive-core.mjs",
    "question": null
@@ -582,7 +582,7 @@
    "soft": [],
    "chain": "missing immediate prerequisite",
    "map": "Act II · L3_story",
-   "action": "In Mira's rehearsal the bow comes early and Pip calls “Too soon!” Mira had it planned. Ask what each of them thought would happen.",
+   "action": "In Mira's rehearsal the bow comes early and Pip calls “Too soon!” What might Mira have expected? What surprised Pip?",
    "reuse": "Partial. Prompt on the existing rehearsal. Thoughts, not feelings, and no right answer.",
    "source": "dist/world/loft.mjs",
    "question": null
