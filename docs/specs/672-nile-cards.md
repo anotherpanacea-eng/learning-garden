@@ -2,7 +2,7 @@
 
 LG-92 · [Nile cards order](../../factory/orders/willowbank-next/SLICE-SPEC-nile-cards.json) · Planning draft by Opus with Codex revisions. Game `0d4dd95342c194edfc8cd839ae55b701eb3e8625`, Marble `96a7933754af672e1bfdbf7ecb05c325860c6e0d`.
 
-In Act II the town starts keeping records for the next flood ([49](49-six-act-curriculum.md), [120](120-keeper-of-the-ways.md)). At Lucie’s bookstall at `paris`, [H2-E1](../../factory/out/investigate/I1-five-strands-synthesis.md) asks what a picture can tell us. Choose **Nile cards**, or leave the desk without affecting any chapter. This narrows the earlier four-card proposal to two objects. No build or save change is authorized here.
+In Act II the town starts keeping records for the next flood ([49](49-six-act-curriculum.md), [120](120-keeper-of-the-ways.md)). At Lucie’s bookstall at `paris`, [H2-E1](../../factory/out/investigate/I1-five-strands-synthesis.md) asks what a picture can tell us. Choose **Nile cards**, or leave the desk without affecting any chapter. This narrows the earlier four-card proposal to two objects. **Built 2026-12-14** after the owner authorized the build, both local plates and the one farm fact `story.nile`.
 
 ## The scene
 
@@ -94,7 +94,7 @@ It still needs a map of the Nile and desert, an ordinary household that is not a
 
 ## Planned checks
 
-None of these have run yet.
+Covered by `test/world-nile-checks.mjs` (flag, copy and card data) and `test/world-nile-browser.py` (the journeys below). Built differences: the desk opens on the papyrus so Pip's question comes first, and Lucie asks the boat's second question after a first reading of that card.
 
 - Old farm with no flag opens the original label. Skip the demonstration entirely and confirm no flag on reload.
 - Farm with a Paris boat bookmark

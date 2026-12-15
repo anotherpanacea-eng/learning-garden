@@ -56,6 +56,13 @@ The [three wooden players](../../../docs/specs/646-wicks-shadow-theatre.md) are 
 
 [PH8646](https://www.parismuseescollections.paris.fr/fr/musee-carnavalet/oeuvres/crue-de-la-seine-janvier-1910-quai-des-grands-augustins), CC0 Paris Musées / Musée Carnavalet - Histoire de Paris. The offline bookstall uses the original copy from [Travelers’ Archive](../../assets/archive-paris-1910-ph8646.jpg) unchanged. The magnifier enlarges the same pixels. The fictional bookstall, cat and slips are original vector drawings in [bookstall-scene.mjs](../bookstall-scene.mjs).
 
+## Nile cards
+
+Two Met photographs, bundled unchanged for offline play (spec 672). The glass enlarges the same pixels and, on the papyrus, samples only inside the scales scene.
+
+- `nile-boat-dp341852.jpg`, 3927×2212, 1,555,116 bytes: [Model Sporting Boat, 20.3.6](https://www.metmuseum.org/art/collection/search/544126), ca. 1981–1975 BCE. The Metropolitan Museum of Art, Rogers Fund and Edward S. Harkness Gift, 1920. Public Domain. Photograph DP341852.
+- `nile-scroll-dt11633.jpg`, 3811×2828, 3,042,180 bytes: [Book of the Dead for the Chantress of Amun, Nauny, 30.3.31](https://www.metmuseum.org/art/collection/search/548344), ca. 1050 BCE. The Metropolitan Museum of Art, Rogers Fund, 1930. Public Domain. Photograph DT11633.
+
 ## One for the cat
 
 [Lucie’s counter](../../../docs/specs/654-one-for-the-cat.md) uses an original OpenAI image generation illustration made from a written description of a fictional summer evening at a bookstall. No image inputs. Encoded as WebP at 1536 by 1024, quality 84. The book, letters, ginger cat and folded fish are drawn in code. The historical photograph remains on the separate source page.

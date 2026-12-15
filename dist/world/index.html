@@ -669,6 +669,8 @@
         <button id="book-dates" aria-pressed="false">Dates</button>
         <button id="book-sources">Sources</button>
         <button id="book-back" hidden>Back</button>
+        <button id="book-nile">Nile cards</button>
+        <div id="book-cards" role="group" aria-label="Nile cards" hidden></div>
       </div>
       <div id="book-page">
         <div id="book-view">
@@ -681,6 +683,7 @@
             <button id="book-windows">Windows</button>
             <button id="book-rail">Railing</button>
           </div>
+          <div id="book-targets" role="group" aria-label="Look closer" hidden></div>
           <p id="book-detail" role="status"></p>
           <div id="book-tools">
             <button id="book-lens">Put glass away</button>
@@ -737,6 +740,30 @@
           <button id="book-questions" aria-expanded="false" aria-controls="book-mail">Questions</button>
           <button id="book-help">Help</button>
         </div>
+      </div>
+      <div id="book-nile-post" hidden>
+        <p id="book-nile-scene"></p>
+        <p id="book-nile-about"></p>
+        <p id="book-nile-lucie" role="status"></p>
+        <div id="book-nile-label" hidden>
+          <p id="book-nile-old" hidden></p>
+          <p id="book-nile-text"></p>
+        </div>
+        <div id="book-nile-pip" hidden>
+          <p id="book-nile-pip-words"></p>
+          <button id="book-nile-revise">Show me how Lucie changes it</button>
+        </div>
+        <button id="book-nile-happened" hidden>Did it happen?</button>
+        <p id="book-nile-answer" role="status"></p>
+        <p id="book-nile-question"></p>
+        <div id="book-nile-readings" role="group" aria-labelledby="book-nile-question"></div>
+        <p id="book-nile-reply" role="status"></p>
+        <div id="book-nile-strips" hidden>
+          <p id="book-nile-strip-words"></p>
+          <div id="book-nile-strip-row" role="group" aria-label="Strips on this card"></div>
+          <ul id="book-nile-reasons" aria-live="polite"></ul>
+        </div>
+        <small id="book-nile-credit"></small>
       </div>
     </div>
   </dialog>

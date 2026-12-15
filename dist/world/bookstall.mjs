@@ -1,6 +1,7 @@
 import {stamp} from './archive-core.mjs';
 import {mountStall, markArt, envelopeArt, catArt} from './bookstall-scene.mjs';
 import {attachGlass} from './glass.mjs';
+import {nileDesk} from './nile-cards.mjs';
 import {attachLetterCat} from './paper-fish.mjs';
 import {attachWindows} from './windows.mjs';
 
@@ -21,13 +22,18 @@ export function attachBookstall(round, farms, refresh, audio) {
   const hint = 'Drag or use the arrow keys. To bookmark a view, choose Boat, Windows or Railing.';
   let visit = 0, pack, glass, selected, visible, dates, overlay, questions;
   let slip, practice, returnTop, returnButton;
+  // Spec 672. Nile cards share the plate. Each side gets a fresh glass.
+  const nile = nileDesk(round, farms, refresh, audio);
+  const paris = el('caption').textContent;
+  let print, nileOn = false;
   const current = () => overlay === 'help' ? practice : slip;
   const letters = () => overlay === 'help' ? pack.practice : pack.slips;
-  const hearing = () => { el('hear').hidden = !pack || !glass || !audio.localVoice(); };
+  const hearing = () => { el('hear').hidden = !pack || !(glass || nileOn) || !audio.localVoice(); };
   const button = (id, action) => el(id).addEventListener('click', action);
 
   function visitCat(event) {
     glass?.cancel();
+    nile.cancel();
     event.currentTarget.focus({preventScroll: true});
     cat.open(dialog.open ? stamped.size : 0);
   }
@@ -167,13 +173,54 @@ export function attachBookstall(round, farms, refresh, audio) {
     audio.playSound(380, 550, .19);
   });
 
+  function desk() {
+    for (const id of ['print', 'dates', 'sources', 'points', 'tools', 'post']) el(id).hidden = nileOn || el(id).hidden;
+    el('cards').hidden = el('targets').hidden = el('nile-post').hidden = !nileOn;
+    el('nile').textContent = nileOn ? 'Back to Paris' : 'Nile cards';
+    if (nileOn) {
+      el('view').hidden = false;
+      el('calendar').hidden = true;
+    }
+  }
+  function parisDesk() {
+    for (const id of ['print', 'dates', 'sources', 'points', 'tools', 'post']) el(id).hidden = false;
+    el('caption').textContent = paris;
+    nileOn = false;
+    desk();
+  }
+  function backToParis() {
+    nile.leave();
+    parisDesk();
+    el('plate').append(print);
+    glass = attachGlass(el('plate'), print, moving);
+    show();
+    // Paris comes back as it was left: the same detail, or the glass put away.
+    if (visible) aim(selected ?? pack.details.find(item => item.id === round.bookmark) ?? pack.details[0]);
+    else tools();
+    el('nile').focus({preventScroll: true});
+  }
+  button('nile', async () => {
+    if (nileOn) return backToParis();
+    if (!glass) return;
+    glass.destroy();
+    glass = null;
+    el('plate').replaceChildren();
+    nileOn = true;
+    desk();
+    el('nile').focus({preventScroll: true});
+    if (await nile.enter(el('plate')) || !nileOn) return;
+    backToParis();
+    el('detail').textContent = 'The Nile cards didn’t arrive. Try again soon.';
+  });
+
   function show() {
-    glass.cancel();
+    glass?.cancel();
+    if (nileOn) return;
     const help = overlay === 'help', source = overlay === 'sources';
     const sorting = help || questions;
     el('title').textContent = help ? 'Practice' : source ? 'Our sources' : 'Lucie’s bookstall';
     el('back').hidden = !overlay;
-    for (const id of ['cat', 'stall', 'print', 'dates', 'sources', 'actions']) el(id).hidden = !!overlay;
+    for (const id of ['cat', 'stall', 'print', 'dates', 'sources', 'actions', 'nile']) el(id).hidden = !!overlay;
     pressed('print', !dates);
     pressed('dates', dates);
     el('view').hidden = !!overlay || dates;
@@ -214,6 +261,7 @@ export function attachBookstall(round, farms, refresh, audio) {
   button('sources', () => aside('sources'));
   button('help', () => aside('help'));
   button('hear', () => {
+    if (nileOn) return audio.speak(nile.words());
     const words = overlay === 'sources' ? pack.sources.join(' ') : [
       overlay === 'help' ? 'An imaginary envelope with a green seal. ' + pack.exampleText :
         dates ? el('calendar').innerText : selected?.text ?? pack.alt,
@@ -230,6 +278,8 @@ export function attachBookstall(round, farms, refresh, audio) {
     window.speechSynthesis?.removeEventListener('voiceschanged', hearing);
     glass?.destroy();
     glass = null;
+    nile.leave();
+    parisDesk();
     el('plate').replaceChildren();
     react('rest');
     stamped.clear();
@@ -291,6 +341,8 @@ export function attachBookstall(round, farms, refresh, audio) {
       photo.src = new URL('./art/archive-paris-1910-ph8646.jpg', import.meta.url);
       await photo.decode();
       if (visit !== ticket || !dialog.open) return;
+      print = photo;
+      nile.reset();
       el('plate').append(photo);
       glass = attachGlass(el('plate'), photo, moving);
       el('label').replaceChildren(...pack.sources.map(text => {

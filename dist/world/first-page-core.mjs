@@ -13,6 +13,8 @@ export function readStory(value) {
   if (value.celebrated === true) story.celebrated = true;
   if (value.birthday === true) story.birthday = true;
   if (value.market === true) story.market = true;
+  // Spec 672: this farm has seen Lucie's new Nile label. Not an offer.
+  if (value.nile === true) story.nile = true;
   if (gardenPlans.includes(value.garden)) story.garden = value.garden;
   if (readings.includes(value.reading)) story.reading = value.reading;
   if (Array.isArray(value.asked)) {
