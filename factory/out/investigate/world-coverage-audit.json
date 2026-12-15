@@ -1,6 +1,6 @@
 {
   "audit_id": "world-coverage-audit-20261214",
-  "revision": "20261214-rev2",
+  "revision": "20261215-rev3",
   "status": "candidate_proposal_only",
   "repo_commit_audited": "1826bf97",
   "marble_pin_commit": "96a7933754af672e1bfdbf7ecb05c325860c6e0d",
@@ -573,13 +573,16 @@
     {
       "core": "dist/world/regatta-core.mjs",
       "role": "playable",
-      "stop_id": "ferry",
+      "stop_id": "farm",
       "ui_modules": [
         "dist/world/regatta.mjs",
         "dist/world/regatta-picture.mjs",
-        "dist/world/morning.mjs"
+        "dist/world/morning.mjs",
+        "dist/world/valley.mjs"
       ],
-      "content_files": [],
+      "content_files": [
+        "dist/world/content/valley.json"
+      ],
       "tests": [
         "test/world-regatta-checks.mjs",
         "test/world-regatta-browser.py"
@@ -589,27 +592,27 @@
         "raceAt",
         "windChoice"
       ],
-      "player_action": "Chooses a push strength on the paper boat via wind buttons or horizontal drag displacement \u2014 Sail (0, tap), Puff (1), Breeze (2), or Gust (3) \u2014 and watches the boat race a steady-speed duck across the same water marks.",
-      "program_computation": "Uses speed factors [0, 0.73, 1, 1.38] and a 2,250 ms reference duck crossing: raceTime(strength) returns 2250 / Math.max(1, factor[strength]) + 700 ms (2,950 ms for strengths 1\u20132; ~2,330.4 ms for strength 3, where race end depends on strength and the finish reveal adds 700 ms; regatta.mjs runs 2,800 ms for tap strength 0). raceAt() interpolates bow/beak positions between x=244 and x=678 (or 556 and 122 on return); windChoice() maps drag displacement to 0..3.",
-      "scope_limits": "Single varied push factor across four discrete levels on a deterministic straight track; no friction, mass, direction-of-force changes, force-arrow diagrams, or learner-authored experimental design.",
+      "player_action": "Opens through Rabbit\u2019s morning note at farm (even though the miniature picture shows water). Chooses one of three controlled wind pushes via buttons or horizontal drag displacement \u2014 Puff (1, trails), Breeze (2, ties), or Gust (3, wins) \u2014 to race a steady-speed duck across the same water marks; Sail (tap, strength 0) runs a separate 2,800 ms scripted trip whose outcome changes with direction (duckling wins going out, boat wins coming back) rather than providing a resting control.",
+      "program_computation": "Uses controlled speed factors [0.73, 1, 1.38] for strengths 1..3 against a 2,250 ms reference duck crossing: raceTime(strength) returns 2250 / Math.max(1, factor[strength]) + 700 ms (2,950 ms for Puff and Breeze; ~2,330.4 ms for Gust, where race end depends on strength and the finish reveal adds 700 ms). Sail (strength 0) skips raceAt() in morning.mjs and runs a separate 2,800 ms scripted trip in regatta.mjs whose winner alternates by trip direction. windChoice() maps horizontal drag displacement to 1..3 (and short taps to 0).",
+      "scope_limits": "Three controlled push levels (Puff trails, Breeze ties, Gust wins) on a deterministic straight track opened at farm (Sail runs a separate 2,800 ms directional story trip, not a resting control); no friction, mass, direction-of-force changes, force-arrow diagrams, or learner-authored experimental design.",
       "candidates_pinned": [
         {
           "topic_id": "mt_B3W5EfimJw",
           "proposed_kind": "scoped-practice",
           "proposed_mapping_status": "scoped practice reference",
-          "rationale": "Tests four push strengths (0 to 3) to observe how stronger pushes move the boat from rest to slower, tied, and faster speeds."
+          "rationale": "Tests three controlled push strengths (Puff trails, Breeze ties, Gust wins) to observe how stronger pushes move the paper boat faster."
         },
         {
           "topic_id": "mt_Wa44s-f8Ws",
           "proposed_kind": "scoped-practice",
           "proposed_mapping_status": "scoped practice reference",
-          "rationale": "Performs simple comparative wind trials and uses observed race outcomes to choose a matching or winning push."
+          "rationale": "Performs simple comparative trials across three wind pushes (Puff, Breeze, Gust) and uses observed outcomes to choose a matching or winning push."
         },
         {
           "topic_id": "mt_qgb76wHN2X",
           "proposed_kind": "scoped-practice",
           "proposed_mapping_status": "scoped practice reference",
-          "rationale": "Holds start/finish marks, duck speed (2,250 ms crossing), and clock constant while changing only push strength."
+          "rationale": "Across the three controlled wind pushes, holds start/finish marks, duck speed (2,250 ms crossing), and clock constant while changing only push strength."
         }
       ],
       "candidates_supplement": [],
@@ -640,9 +643,9 @@
         "firstTangle",
         "readRibbons"
       ],
-      "player_action": "Repairs mismatched bows or fills bare slots across three repeating-unit ribbon cases (ABx4, AABx3, ABCx2) using three colours (red, blue, gold), and optionally composes and saves a short repeating ribbon melody (core length 1..3, total length at most 9) that plays back at red 392 Hz, blue 523.25 Hz, and gold 659.25 Hz.",
-      "program_computation": "repeatPart({part, repeats}) expands the repeating core; firstTangle(row, sample) finds the earliest mismatch index (or -1 if matched); readRibbons(value) validates saved core length (1..3), repeats (>= 1), total length (<= 9), and colour names.",
-      "scope_limits": "Fixed three-colour palette (red, blue, gold) and three authored repair/extension cases plus free play; no numeric sequences, growing patterns, staff notation, or pitch-matching checks.",
+      "player_action": "Repairs mismatched bows or fills bare slots across three repeating-unit ribbon cases (ABx4, AABx3, ABCx2) using three colours (red, blue, gold). Separately, My tune lets the player make three independent colour choices repeated twice to play a six-note ribbon melody at red 392 Hz, blue 523.25 Hz, and gold 659.25 Hz.",
+      "program_computation": "repeatPart({part, repeats}) expands the repeating core; firstTangle(row, sample) finds the earliest mismatch index (or -1 if matched); counter.mjs mirrors the three My tune choices across a 6-bar row (repeats: 2); readRibbons(value) validates saved core length (1..3), repeats (>= 1), and total length (<= 9) for older saves or puzzles, without making nine notes independently composable.",
+      "scope_limits": "Fixed three-colour palette (red, blue, gold) with three authored pattern-repair/extension cases (ABx4, AABx3, ABCx2) and a separate My tune mode offering three independent colour choices repeated twice (six notes played); no numeric sequences, growing patterns, staff notation, or pitch-matching checks.",
       "candidates_pinned": [
         {
           "topic_id": "mt_WXW0hjNhph",
@@ -656,7 +659,7 @@
           "topic_id": "mt_2mb17lUCPD",
           "proposed_kind": "explanation",
           "proposed_mapping_status": "supplement candidate (d0e6832)",
-          "rationale": "Optional ribbon melody creation maps red (392 Hz), blue (523.25 Hz), and gold (659.25 Hz) into repeating sequences up to 9 notes that Bramble hums back (creative exposure only)."
+          "rationale": "Separate from pattern repair, My tune offers three independent colour choices (red 392 Hz, blue 523.25 Hz, gold 659.25 Hz) repeated twice to play six notes that Bramble hums back (creative exposure only; nine-note puzzles or older readable saves do not make nine notes independently composable)."
         }
       ],
       "excluded_near_misses": [
@@ -731,9 +734,9 @@
         "anotherTable",
         "readSupper"
       ],
-      "player_action": "Scoops cloud puffs (+1, +2, or -1 per action, capped at 5 per plate) onto 2 to 4 plates for authored orders (2x2, 3x2, 2x3, 4x3), passes single puffs between plates to balance uneven shares, serves the table, and optionally tries an alternative equal-total seating (\"What if?\").",
-      "program_computation": "scoop() enforces the 0..5 per-plate cap; move() transfers 1 puff between plates when neither cap nor empty check blocks it; serve(plates, bites) classifies empty, short, over, uneven (right total but unequal plates), or served; anotherTable() selects an alternate equal-total pair preferring swapped (bites, guests) or 4x1 for 2x2; readSupper() validates guests in 1..4 and bites in 1..5.",
-      "scope_limits": "At most 5 puffs per plate across 1..4 plates (authored orders up to total 12); no remainders, formal \u00d7/\u00f7 equations, or contrast showing division is non-commutative.",
+      "player_action": "Scoops cloud puffs (+1, +2, or -1 per action, capped at 5 per plate) onto 2 to 4 plates for authored orders (2x2, 3x2, 2x3, 4x3) without having to type an equation, passes single puffs between plates to balance uneven shares, serves the table, and optionally tries a concrete alternative equal-total seating (\"What if?\").",
+      "program_computation": "scoop() enforces the 0..5 per-plate cap; move() transfers 1 puff between plates when neither cap nor empty check blocks it; serve(plates, bites) classifies empty, short, over, uneven (right total but unequal plates), or served; after successful serving or during replay, counter.mjs displays multiplication and repeated-addition notation (e.g. 3 \u00d7 2 = 2 + 2 + 2); anotherTable() swaps 3 \u00d7 2 with 2 \u00d7 3 and 4 \u00d7 3 with 3 \u00d7 4 (while changing 2 \u00d7 2 to 4 \u00d7 1 is regrouping only); readSupper() validates guests in 1..4 and bites in 1..5.",
+      "scope_limits": "At most 5 puffs per plate across 1..4 plates (authored orders up to total 12); the game displays multiplication and repeated-addition notation after successful serving or during replay while the child arranges plates without typing an equation; anotherTable() shows concrete factor swaps for 3 \u00d7 2 / 2 \u00d7 3 and 4 \u00d7 3 / 3 \u00d7 4 (while 2 \u00d7 2 to 4 \u00d7 1 is regrouping only), which illustrates examples rather than proving a general rule; no remainders or non-commutativity of division contrast.",
       "candidates_pinned": [
         {
           "topic_id": "mt_LpSuPgL31x",
@@ -751,7 +754,7 @@
           "topic_id": "mt_C9ZfT-4cgn",
           "proposed_kind": "scoped-practice",
           "proposed_mapping_status": "scoped practice reference",
-          "rationale": "anotherTable (\"What if?\") swaps guests and bites (3x2 <-> 2x3, 4x3 <-> 3x4, and 2x2 <-> 4x1) while keeping the total constant."
+          "rationale": "anotherTable (\"What if?\") offers concrete swapped-factor examples (3 \u00d7 2 <-> 2 \u00d7 3 and 4 \u00d7 3 <-> 3 \u00d7 4; 2 \u00d7 2 -> 4 \u00d7 1 is regrouping only) while keeping the total constant, illustrating examples rather than demonstrating a general rule."
         }
       ],
       "candidates_supplement": [],
@@ -1164,11 +1167,11 @@
       "world_cores": [
         {
           "core": "dist/world/regatta-core.mjs",
-          "stop_id": "ferry",
+          "stop_id": "farm",
           "proposed_kind": "scoped-practice",
           "proposed_mapping_status": "scoped practice reference",
-          "rationale": "Tests four push strengths (0 to 3) to observe how stronger pushes move the boat from rest to slower, tied, and faster speeds.",
-          "scope_limits": "Single varied push factor across four discrete levels on a deterministic straight track; no friction, mass, direction-of-force changes, force-arrow diagrams, or learner-authored experimental design."
+          "rationale": "Tests three controlled push strengths (Puff trails, Breeze ties, Gust wins) to observe how stronger pushes move the paper boat faster.",
+          "scope_limits": "Three controlled push levels (Puff trails, Breeze ties, Gust wins) on a deterministic straight track opened at farm (Sail runs a separate 2,800 ms directional story trip, not a resting control); no friction, mass, direction-of-force changes, force-arrow diagrams, or learner-authored experimental design."
         }
       ],
       "hard_prerequisites": [],
@@ -1246,8 +1249,8 @@
           "stop_id": "cafe",
           "proposed_kind": "scoped-practice",
           "proposed_mapping_status": "scoped practice reference",
-          "rationale": "anotherTable (\"What if?\") swaps guests and bites (3x2 <-> 2x3, 4x3 <-> 3x4, and 2x2 <-> 4x1) while keeping the total constant.",
-          "scope_limits": "At most 5 puffs per plate across 1..4 plates (authored orders up to total 12); no remainders, formal \u00d7/\u00f7 equations, or contrast showing division is non-commutative."
+          "rationale": "anotherTable (\"What if?\") offers concrete swapped-factor examples (3 \u00d7 2 <-> 2 \u00d7 3 and 4 \u00d7 3 <-> 3 \u00d7 4; 2 \u00d7 2 -> 4 \u00d7 1 is regrouping only) while keeping the total constant, illustrating examples rather than demonstrating a general rule.",
+          "scope_limits": "At most 5 puffs per plate across 1..4 plates (authored orders up to total 12); the game displays multiplication and repeated-addition notation after successful serving or during replay while the child arranges plates without typing an equation; anotherTable() shows concrete factor swaps for 3 \u00d7 2 / 2 \u00d7 3 and 4 \u00d7 3 / 3 \u00d7 4 (while 2 \u00d7 2 to 4 \u00d7 1 is regrouping only), which illustrates examples rather than proving a general rule; no remainders or non-commutativity of division contrast."
         }
       ],
       "hard_prerequisites": [
@@ -1472,7 +1475,7 @@
           "proposed_kind": "scoped-practice",
           "proposed_mapping_status": "scoped practice reference",
           "rationale": "Shares a total equally across 2 to 4 plates and balances uneven equal-total plates via 1-for-1 passes.",
-          "scope_limits": "At most 5 puffs per plate across 1..4 plates (authored orders up to total 12); no remainders, formal \u00d7/\u00f7 equations, or contrast showing division is non-commutative."
+          "scope_limits": "At most 5 puffs per plate across 1..4 plates (authored orders up to total 12); the game displays multiplication and repeated-addition notation after successful serving or during replay while the child arranges plates without typing an equation; anotherTable() shows concrete factor swaps for 3 \u00d7 2 / 2 \u00d7 3 and 4 \u00d7 3 / 3 \u00d7 4 (while 2 \u00d7 2 to 4 \u00d7 1 is regrouping only), which illustrates examples rather than proving a general rule; no remainders or non-commutativity of division contrast."
         }
       ],
       "hard_prerequisites": [
@@ -1670,7 +1673,7 @@
           "proposed_kind": "scoped-practice",
           "proposed_mapping_status": "scoped practice reference",
           "rationale": "Builds guests equal plates of bites puffs (2x2, 3x2, 2x3, 4x3) by scooping onto each plate.",
-          "scope_limits": "At most 5 puffs per plate across 1..4 plates (authored orders up to total 12); no remainders, formal \u00d7/\u00f7 equations, or contrast showing division is non-commutative."
+          "scope_limits": "At most 5 puffs per plate across 1..4 plates (authored orders up to total 12); the game displays multiplication and repeated-addition notation after successful serving or during replay while the child arranges plates without typing an equation; anotherTable() shows concrete factor swaps for 3 \u00d7 2 / 2 \u00d7 3 and 4 \u00d7 3 / 3 \u00d7 4 (while 2 \u00d7 2 to 4 \u00d7 1 is regrouping only), which illustrates examples rather than proving a general rule; no remainders or non-commutativity of division contrast."
         }
       ],
       "hard_prerequisites": [
@@ -1845,7 +1848,7 @@
           "proposed_kind": "scoped-practice",
           "proposed_mapping_status": "scoped practice reference",
           "rationale": "Identifies repeating cores (AB, AAB, ABC), repairs the earliest break, and fills missing slots.",
-          "scope_limits": "Fixed three-colour palette (red, blue, gold) and three authored repair/extension cases plus free play; no numeric sequences, growing patterns, staff notation, or pitch-matching checks."
+          "scope_limits": "Fixed three-colour palette (red, blue, gold) with three authored pattern-repair/extension cases (ABx4, AABx3, ABCx2) and a separate My tune mode offering three independent colour choices repeated twice (six notes played); no numeric sequences, growing patterns, staff notation, or pitch-matching checks."
         }
       ],
       "hard_prerequisites": [],
@@ -1866,11 +1869,11 @@
       "world_cores": [
         {
           "core": "dist/world/regatta-core.mjs",
-          "stop_id": "ferry",
+          "stop_id": "farm",
           "proposed_kind": "scoped-practice",
           "proposed_mapping_status": "scoped practice reference",
-          "rationale": "Performs simple comparative wind trials and uses observed race outcomes to choose a matching or winning push.",
-          "scope_limits": "Single varied push factor across four discrete levels on a deterministic straight track; no friction, mass, direction-of-force changes, force-arrow diagrams, or learner-authored experimental design."
+          "rationale": "Performs simple comparative trials across three wind pushes (Puff, Breeze, Gust) and uses observed outcomes to choose a matching or winning push.",
+          "scope_limits": "Three controlled push levels (Puff trails, Breeze ties, Gust wins) on a deterministic straight track opened at farm (Sail runs a separate 2,800 ms directional story trip, not a resting control); no friction, mass, direction-of-force changes, force-arrow diagrams, or learner-authored experimental design."
         }
       ],
       "hard_prerequisites": [
@@ -2324,11 +2327,11 @@
       "world_cores": [
         {
           "core": "dist/world/regatta-core.mjs",
-          "stop_id": "ferry",
+          "stop_id": "farm",
           "proposed_kind": "scoped-practice",
           "proposed_mapping_status": "scoped practice reference",
-          "rationale": "Holds start/finish marks, duck speed (2,250 ms crossing), and clock constant while changing only push strength.",
-          "scope_limits": "Single varied push factor across four discrete levels on a deterministic straight track; no friction, mass, direction-of-force changes, force-arrow diagrams, or learner-authored experimental design."
+          "rationale": "Across the three controlled wind pushes, holds start/finish marks, duck speed (2,250 ms crossing), and clock constant while changing only push strength.",
+          "scope_limits": "Three controlled push levels (Puff trails, Breeze ties, Gust wins) on a deterministic straight track opened at farm (Sail runs a separate 2,800 ms directional story trip, not a resting control); no friction, mass, direction-of-force changes, force-arrow diagrams, or learner-authored experimental design."
         }
       ],
       "hard_prerequisites": [
@@ -2482,8 +2485,8 @@
           "stop_id": "ribbon",
           "proposed_kind": "explanation",
           "proposed_mapping_status": "supplement candidate (d0e6832)",
-          "rationale": "Optional ribbon melody creation maps red (392 Hz), blue (523.25 Hz), and gold (659.25 Hz) into repeating sequences up to 9 notes that Bramble hums back (creative exposure only).",
-          "scope_limits": "Fixed three-colour palette (red, blue, gold) and three authored repair/extension cases plus free play; no numeric sequences, growing patterns, staff notation, or pitch-matching checks."
+          "rationale": "Separate from pattern repair, My tune offers three independent colour choices (red 392 Hz, blue 523.25 Hz, gold 659.25 Hz) repeated twice to play six notes that Bramble hums back (creative exposure only; nine-note puzzles or older readable saves do not make nine notes independently composable).",
+          "scope_limits": "Fixed three-colour palette (red, blue, gold) with three authored pattern-repair/extension cases (ABx4, AABx3, ABCx2) and a separate My tune mode offering three independent colour choices repeated twice (six notes played); no numeric sequences, growing patterns, staff notation, or pitch-matching checks."
         }
       ],
       "hard_prerequisites": []
