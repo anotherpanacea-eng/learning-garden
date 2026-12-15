@@ -1,0 +1,850 @@
+{
+ "order": "TOPIC-TRIAGE-science",
+ "fleet": "fleet-coordination#2010",
+ "pins": {
+  "main": "d257ebc56ea8e38df7df862dd900b2ac7f07e399",
+  "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+ },
+ "review": "Claude Opus pass for independent Codex review. Candidate homes only. Hard edges need support before a coverage claim. Soft edges are suggestions. Neither restricts access. Body, health and reproduction topics stay with the Library and a grown-up: no row asks about a player's own body, food, sleep or family.",
+ "fit": "1 close reuse, 12 partial fit, 33 no suitable action identified. Family is an authoring suggestion.",
+ "open_questions": [
+  "Three rows lean on proposed slice specs that are still drafts (PR 659 dragon bones, PR 660 whale globe). Should they wait for those reviews?",
+  "Should Dot's garden book gain a weather line per season, or should seasons stay with the Library's weather work?",
+  "PR 651 lists Transparent, Translucent & Opaque and Shadows as near misses for Wick's lamp, and Observing with simple equipment as a hard gap under the regatta's simple tests. Is one lamp material swap worth a brief?"
+ ],
+ "remaining": "The 46 science IDs (S1 to S8) left by the I4 subtraction filter, recomputed at the main pin; the set is unchanged from 622779c0. Chain uses the same support test for every prerequisite: a Library pack, a mapped coverage row or an I1 playable row. A triage row is not support. The kickoff named mt_BFJ-ch_8QU for this batch, but its strand is M5, so it is triaged with mathematics.",
+ "rows": [
+  {
+   "topic_id": "mt_CVywzrjT_c",
+   "name": "Using evidence to answer questions",
+   "place": "marsh",
+   "character": null,
+   "family": "S1-II",
+   "fit": 2,
+   "hard": [
+    "mt_7VrR1GzhrN"
+   ],
+   "soft": [
+    "mt_E5KC4AnRLW",
+    "mt_QrVF5n7vci",
+    "mt_wvcFlwOrDl"
+   ],
+   "chain": "missing earlier ancestor",
+   "action": "Pin the morning waterline with the clip, then judge each later level as higher, same or lower. The clip is the evidence that answers whether the water rose.",
+   "reuse": "Close reuse. New visit numbers in reed-post.json change the case without touching pinClip or changeAtPost. Its earlier ancestor, observing with equipment, has no support yet.",
+   "source": "dist/world/reed-core.mjs (pinClip, changeAtPost), dist/world/content/reed-post.json",
+   "question": null
+  },
+  {
+   "topic_id": "mt_vJO5Bxk4z-",
+   "name": "Observing with simple equipment",
+   "place": "paris",
+   "character": "Lucie",
+   "family": "S1-I",
+   "fit": 1,
+   "hard": [
+    "mt_XirhnAB6Ye"
+   ],
+   "soft": [],
+   "chain": "complete chain",
+   "action": "Move Lucie's glass over the flood photograph to find the boat, the windows and the rail, then describe one detail.",
+   "reuse": "Partial. The lens inspects a photograph, not a real object. PR 651 lists this topic as the missing step under the regatta's simple tests. A second object would change the material only.",
+   "source": "dist/world/glass.mjs, dist/world/archive-core.mjs, factory/out/investigate/world-coverage-audit.md",
+   "question": null
+  },
+  {
+   "topic_id": "mt_2R3xRpYhMa",
+   "name": "Effects of Drugs & Alcohol",
+   "place": null,
+   "character": null,
+   "family": "S2-IV",
+   "fit": 0,
+   "hard": [
+    "mt_2x-EwdBsgl"
+   ],
+   "soft": [
+    "mt_0NlbulkB5P"
+   ],
+   "chain": "missing immediate prerequisite",
+   "action": "No valley scene should carry drugs, alcohol or tobacco.",
+   "reuse": "Unsuitable. Keep with the Library and a grown-up.",
+   "source": "curriculum/topic-coverage.csv, factory/packs.json",
+   "question": null
+  },
+  {
+   "topic_id": "mt_2x-EwdBsgl",
+   "name": "Diet, Exercise & Lifestyle",
+   "place": null,
+   "character": null,
+   "family": "S2-III",
+   "fit": 0,
+   "hard": [
+    "mt_BX4D8cCFtQ",
+    "mt_E1wR8IfCV6"
+   ],
+   "soft": [
+    "mt_4k3HGahK2k"
+   ],
+   "chain": "complete chain",
+   "action": "Story food (cloud puffs, cloud-water and star-water) is invented and says nothing about bodies.",
+   "reuse": "Unsuitable. Using invented food to teach real diet would blur story and fact. Library only. Never ask about the player's own diet or exercise.",
+   "source": "dist/world/supper-core.mjs, dist/world/birthday-core.mjs",
+   "question": null
+  },
+  {
+   "topic_id": "mt_4JpMXUIxeD",
+   "name": "The Immune System",
+   "place": null,
+   "character": null,
+   "family": "S2-III",
+   "fit": 0,
+   "hard": [
+    "mt_C7FNeIDGc6"
+   ],
+   "soft": [],
+   "chain": "complete chain",
+   "action": "No action involves germs or illness.",
+   "reuse": "Unsuitable. Library only.",
+   "source": "curriculum/topic-coverage.csv, factory/packs.json",
+   "question": null
+  },
+  {
+   "topic_id": "mt_4k3HGahK2k",
+   "name": "Healthy Lifestyle Choices",
+   "place": null,
+   "character": null,
+   "family": "S2-III",
+   "fit": 0,
+   "hard": [
+    "mt_QhLAeAlHI0",
+    "mt_QK-ZZb7UUN"
+   ],
+   "soft": [
+    "mt_4JpMXUIxeD"
+   ],
+   "chain": "complete chain",
+   "action": "No action models sleep, exercise or food choices, and none should record the player's.",
+   "reuse": "Unsuitable. Library only, with no personal tracking.",
+   "source": "curriculum/topic-coverage.csv, factory/packs.json",
+   "question": null
+  },
+  {
+   "topic_id": "mt_83KkBCtVyR",
+   "name": "Calculating Dietary Energy",
+   "place": null,
+   "character": null,
+   "family": "S2-V",
+   "fit": 0,
+   "hard": [
+    "mt_sDmrVCfzqt"
+   ],
+   "soft": [],
+   "chain": "missing immediate prerequisite",
+   "action": "Ember's jars measure millilitres of story drinks, not energy, and food labels do not exist.",
+   "reuse": "Unsuitable. Needs real nutrition data. Library only.",
+   "source": "dist/world/birthday-core.mjs",
+   "question": null
+  },
+  {
+   "topic_id": "mt_LkOMijDvL7",
+   "name": "Immunity & Vaccines",
+   "place": null,
+   "character": null,
+   "family": "S2-V",
+   "fit": 0,
+   "hard": [
+    "mt_4JpMXUIxeD"
+   ],
+   "soft": [],
+   "chain": "missing immediate prerequisite",
+   "action": "No action involves immunity.",
+   "reuse": "Unsuitable. Library only.",
+   "source": "curriculum/topic-coverage.csv, factory/packs.json",
+   "question": null
+  },
+  {
+   "topic_id": "mt_NZHFcEtTyI",
+   "name": "Diet Imbalance & Deficiency",
+   "place": null,
+   "character": null,
+   "family": "S2-V",
+   "fit": 0,
+   "hard": [
+    "mt_sDmrVCfzqt"
+   ],
+   "soft": [],
+   "chain": "missing immediate prerequisite",
+   "action": "No action involves real diet or deficiency.",
+   "reuse": "Unsuitable. Library only. Keep body size and weight out of play.",
+   "source": "curriculum/topic-coverage.csv, factory/packs.json",
+   "question": null
+  },
+  {
+   "topic_id": "mt_OSfCeIeBak",
+   "name": "Human Life Stages",
+   "place": null,
+   "character": null,
+   "family": "S2-III",
+   "fit": 0,
+   "hard": [
+    "mt_4IVWRAZoNC"
+   ],
+   "soft": [
+    "mt_K8DJzqbksM"
+   ],
+   "chain": "complete chain",
+   "action": "The valley's characters are animals and a dragon. None ages through human life stages.",
+   "reuse": "Unsuitable. Animal life cycles already have Library support. Human stages stay there too.",
+   "source": "curriculum/topic-coverage.csv, factory/packs.json",
+   "question": null
+  },
+  {
+   "topic_id": "mt_fCvmdI6xGO",
+   "name": "Gut Bacteria & Digestion",
+   "place": null,
+   "character": null,
+   "family": "S2-V",
+   "fit": 0,
+   "hard": [
+    "mt_0NlbulkB5P"
+   ],
+   "soft": [],
+   "chain": "complete chain",
+   "action": "No action involves digestion.",
+   "reuse": "Unsuitable. Library only.",
+   "source": "curriculum/topic-coverage.csv, factory/packs.json",
+   "question": null
+  },
+  {
+   "topic_id": "mt_roinupb_7L",
+   "name": "Cancer & Stem Cells",
+   "place": null,
+   "character": null,
+   "family": "S2-VI",
+   "fit": 0,
+   "hard": [
+    "mt_0sELh0MYWb"
+   ],
+   "soft": [
+    "mt_bABr-c2DfV"
+   ],
+   "chain": "complete chain",
+   "action": "No action involves cells or disease.",
+   "reuse": "Unsuitable. Library only, with a grown-up for the ethics.",
+   "source": "curriculum/topic-coverage.csv, factory/packs.json",
+   "question": null
+  },
+  {
+   "topic_id": "mt_sDmrVCfzqt",
+   "name": "Nutrients in a Healthy Diet",
+   "place": null,
+   "character": null,
+   "family": "S2-IV",
+   "fit": 0,
+   "hard": [
+    "mt_E1wR8IfCV6"
+   ],
+   "soft": [],
+   "chain": "complete chain",
+   "action": "Story food is invented. Nothing names a nutrient.",
+   "reuse": "Unsuitable. Library only.",
+   "source": "dist/world/supper-core.mjs",
+   "question": null
+  },
+  {
+   "topic_id": "mt_tQkCzRcWG7",
+   "name": "Human Reproduction",
+   "place": null,
+   "character": null,
+   "family": "S2-V",
+   "fit": 0,
+   "hard": [
+    "mt_oR6dwRj2Ll"
+   ],
+   "soft": [],
+   "chain": "complete chain",
+   "action": "No valley scene should carry human reproduction.",
+   "reuse": "Unsuitable. Keep with the Library and a grown-up.",
+   "source": "curriculum/topic-coverage.csv, factory/packs.json",
+   "question": null
+  },
+  {
+   "topic_id": "mt_-vsLvsxp0L",
+   "name": "How Animals Have Babies",
+   "place": "cafe",
+   "character": "Bramble",
+   "family": "S3-I",
+   "fit": 1,
+   "hard": [
+    "mt_v3Vz_Pgjjv"
+   ],
+   "soft": [],
+   "chain": "complete chain",
+   "action": "Proposed spec 676 adds Real animal and Story stamps to a curiosity tray. A heron's egg and the story dragon egg could sit side by side.",
+   "reuse": "Partial and proposed. Depends on draft PR 659. Live young versus eggs needs a second real animal card.",
+   "source": "dist/world/herons.mjs, dist/world/content/valley.json (ferry story), PR 659 (proposed spec 676)",
+   "question": null
+  },
+  {
+   "topic_id": "mt_44HkROUnzE",
+   "name": "The Biodiversity Crisis",
+   "place": null,
+   "character": null,
+   "family": "S3-VI",
+   "fit": 0,
+   "hard": [
+    "mt_5S4byWDX6n",
+    "mt_NDZYiLvApW",
+    "mt_pWwV_8OgXD"
+   ],
+   "soft": [],
+   "chain": "complete chain",
+   "action": "Nothing counts species or measures loss.",
+   "reuse": "Unsuitable. Specialist Library work.",
+   "source": "curriculum/topic-coverage.csv, factory/packs.json",
+   "question": null
+  },
+  {
+   "topic_id": "mt_EygMHKs8Ed",
+   "name": "Simple Food Chains",
+   "place": "marsh",
+   "character": null,
+   "family": "S3-II",
+   "fit": 1,
+   "hard": [
+    "mt_13CtLTcWUB",
+    "mt_cM8YS6NXqi"
+   ],
+   "soft": [
+    "mt_l6OpmOKMuT",
+    "mt_QH-Fs97twT",
+    "mt_xVW5U41tbp"
+   ],
+   "chain": "complete chain",
+   "action": "At the heron pond a fish jumps and the reflection breaks up. Ask what the herons are waiting for in the shallows.",
+   "reuse": "Partial. A reply line can name heron and fish. No action builds a chain. I1's S8-E6 hatchling meal is the planned home.",
+   "source": "dist/world/herons.mjs, factory/out/investigate/I1-five-strands-synthesis.md",
+   "question": null
+  },
+  {
+   "topic_id": "mt_V2lNzEex_a",
+   "name": "The Water Cycle",
+   "place": "marsh",
+   "character": null,
+   "family": "S3-III",
+   "fit": 1,
+   "hard": [
+    "mt_Qkewo5M3_c"
+   ],
+   "soft": [
+    "mt_fhqVdj4BYr"
+   ],
+   "chain": "complete chain",
+   "action": "The marsh level falls between some visits. Ask where the water could have gone.",
+   "reuse": "Partial. changeAtPost reports lower but not why. Evaporation and transpiration need a new rule or stay with the Library's water cycle work.",
+   "source": "dist/world/reed-core.mjs (changeAtPost), dist/world/content/reed-post.json",
+   "question": null
+  },
+  {
+   "topic_id": "mt_YNrrNE23dZ",
+   "name": "Sexual Selection",
+   "place": null,
+   "character": null,
+   "family": "S3-VI",
+   "fit": 0,
+   "hard": [
+    "mt_fpPLWFIRVo",
+    "mt_mKNmXqz_Oo"
+   ],
+   "soft": [],
+   "chain": "missing immediate prerequisite",
+   "action": "No action models selection.",
+   "reuse": "Unsuitable. Its immediate prerequisite, the Red Queen idea, has no support.",
+   "source": "curriculum/topic-coverage.csv, factory/packs.json",
+   "question": null
+  },
+  {
+   "topic_id": "mt_deexfCHU9m",
+   "name": "Reducing Human Impact",
+   "place": "cafe",
+   "character": null,
+   "family": "S3-IV",
+   "fit": 1,
+   "hard": [],
+   "soft": [
+    "mt_e6PP4ip39V"
+   ],
+   "chain": "no hard prerequisite",
+   "action": "The orchard keeper's map shows her grandad's trees on the drained Sponge. Spec 120 has Act IV argue about a higher wall or giving the brook some marsh back.",
+   "reuse": "Partial. The map reply opens the question. Communicating a solution waits for the Act IV Meeting, which I4 sends to existing stage or page controls first.",
+   "source": "dist/world/content/orchard.json (apples map), docs/specs/120-keeper-of-the-ways.md",
+   "question": null
+  },
+  {
+   "topic_id": "mt_e6PP4ip39V",
+   "name": "Plants and animals in their habitats",
+   "place": null,
+   "character": "Dot",
+   "family": "S3-II",
+   "fit": 0,
+   "hard": [
+    "mt_L1469gt34A"
+   ],
+   "soft": [],
+   "chain": "complete chain",
+   "action": "Dot's book counts sparrows by day and time, but not where they feed or what they need.",
+   "reuse": "Unsuitable without a habitat column. A model of needs and places is a new rule.",
+   "source": "dist/world/garden-core.mjs, dist/world/content/garden-book.json",
+   "question": "Could Dot's book note where each sparrow fed, so the model comes from her own records?"
+  },
+  {
+   "topic_id": "mt_fqAkSv3cUE",
+   "name": "Grouping Species Using DNA",
+   "place": null,
+   "character": null,
+   "family": "S3-VI",
+   "fit": 0,
+   "hard": [
+    "mt_44HkROUnzE",
+    "mt_CBxOcjh69x"
+   ],
+   "soft": [
+    "mt_6aJUzBYGNs"
+   ],
+   "chain": "missing immediate prerequisite",
+   "action": "No action groups organisms by shared traits or DNA.",
+   "reuse": "Unsuitable. Specialist Library work.",
+   "source": "curriculum/topic-coverage.csv, factory/packs.json",
+   "question": null
+  },
+  {
+   "topic_id": "mt_mKNmXqz_Oo",
+   "name": "The Red Queen Hypothesis",
+   "place": null,
+   "character": null,
+   "family": "S3-VI",
+   "fit": 0,
+   "hard": [
+    "mt_Bztatrv-_v",
+    "mt_EaWjCyn8W2"
+   ],
+   "soft": [],
+   "chain": "complete chain",
+   "action": "No predator and prey change over time.",
+   "reuse": "Unsuitable. Library only.",
+   "source": "curriculum/topic-coverage.csv, factory/packs.json",
+   "question": null
+  },
+  {
+   "topic_id": "mt_ot9rcUwBtK",
+   "name": "Deep-Sea Survival",
+   "place": null,
+   "character": null,
+   "family": "S3-VI",
+   "fit": 0,
+   "hard": [
+    "mt_D4lyx0iYyB",
+    "mt_H8OgKZbgGe"
+   ],
+   "soft": [],
+   "chain": "complete chain",
+   "action": "No deep or extreme habitat exists in the valley.",
+   "reuse": "Unsuitable. Library only.",
+   "source": "curriculum/topic-coverage.csv, factory/packs.json",
+   "question": null
+  },
+  {
+   "topic_id": "mt_yNWt3GQBNp",
+   "name": "Plant & Animal Reproduction",
+   "place": "farm",
+   "character": "Dot",
+   "family": "S3-II",
+   "fit": 1,
+   "hard": [
+    "mt_A1Xfu5p5KT",
+    "mt_WNBHZ1d94L"
+   ],
+   "soft": [],
+   "chain": "complete chain",
+   "action": "Dot's garden book turns from spring blossom to a summer bean flower to dry autumn pods. Ask where the pods came from.",
+   "reuse": "Partial. A caption question on the existing pages. Animal reproduction and asexual reproduction stay open.",
+   "source": "dist/world/content/garden-book.json, dist/world/garden-core.mjs",
+   "question": null
+  },
+  {
+   "topic_id": "mt_6Wx--Du8j3",
+   "name": "Deep-Sea Life Without Sunlight",
+   "place": null,
+   "character": null,
+   "family": "S4-VI",
+   "fit": 0,
+   "hard": [
+    "mt_dRCnJEIwk4"
+   ],
+   "soft": [],
+   "chain": "complete chain",
+   "action": "No sunless habitat exists.",
+   "reuse": "Unsuitable. Library only.",
+   "source": "curriculum/topic-coverage.csv, factory/packs.json",
+   "question": null
+  },
+  {
+   "topic_id": "mt_EXO1bJ3G_v",
+   "name": "Coral Bleaching & Acidification",
+   "place": null,
+   "character": null,
+   "family": "S4-VI",
+   "fit": 0,
+   "hard": [
+    "mt_Mp_CpVK6e-",
+    "mt_NPTjGJIyb3",
+    "mt_w4OYcWJs6H"
+   ],
+   "soft": [],
+   "chain": "missing immediate prerequisite",
+   "action": "No reef or chemistry action.",
+   "reuse": "Unsuitable. Two immediate prerequisites have no support.",
+   "source": "curriculum/topic-coverage.csv, factory/packs.json",
+   "question": null
+  },
+  {
+   "topic_id": "mt_Mp_CpVK6e-",
+   "name": "Ocean Currents and Global Heat",
+   "place": "ferry",
+   "character": "Dot",
+   "family": "S4-VI",
+   "fit": 0,
+   "hard": [
+    "mt_KRNU0IOKfO"
+   ],
+   "soft": [],
+   "chain": "complete chain",
+   "action": "Proposed spec 677 puts a globe on Dot's post table. It shows where animals live, not currents.",
+   "reuse": "Unsuitable for currents. A globe overlay would be a new rule. Keep with the Library.",
+   "source": "PR 660 (proposed spec 677), dist/world/content/valley.json (ferry)",
+   "question": null
+  },
+  {
+   "topic_id": "mt_NPTjGJIyb3",
+   "name": "Predator Loss and Ecosystem Effects",
+   "place": null,
+   "character": null,
+   "family": "S4-VI",
+   "fit": 0,
+   "hard": [
+    "mt_J6uccv2Bo4"
+   ],
+   "soft": [],
+   "chain": "complete chain",
+   "action": "No food web or trophic level exists.",
+   "reuse": "Unsuitable. Library only.",
+   "source": "curriculum/topic-coverage.csv, factory/packs.json",
+   "question": null
+  },
+  {
+   "topic_id": "mt_kKxbPHi5Db",
+   "name": "Deep-Ocean Exploration Technology",
+   "place": null,
+   "character": null,
+   "family": "S4-VI",
+   "fit": 0,
+   "hard": [
+    "mt_1m5ItPiwUK",
+    "mt_NPTjGJIyb3"
+   ],
+   "soft": [],
+   "chain": "missing immediate prerequisite",
+   "action": "No exploration vehicle or sonar.",
+   "reuse": "Unsuitable. Library only.",
+   "source": "curriculum/topic-coverage.csv, factory/packs.json",
+   "question": null
+  },
+  {
+   "topic_id": "mt_ZAJvTcroFO",
+   "name": "Naming Everyday Materials",
+   "place": "mill",
+   "character": null,
+   "family": "S5-I",
+   "fit": 1,
+   "hard": [
+    "mt_5r47Pvstyn"
+   ],
+   "soft": [],
+   "chain": "complete chain",
+   "action": "Flour, apples and parcels cross the brook on a plank beside the mill wheel. Ask what the plank and the wheel are made of.",
+   "reuse": "Partial. Prompt only. crossing tests length, not material, and the art does not label materials.",
+   "source": "dist/world/mill-core.mjs, dist/world/content/mill.json",
+   "question": null
+  },
+  {
+   "topic_id": "mt_-2VNlwAR5z",
+   "name": "Drawing Ray Diagrams",
+   "place": null,
+   "character": "Wick",
+   "family": "S6-V",
+   "fit": 0,
+   "hard": [
+    "mt_4MFUAsbx_6"
+   ],
+   "soft": [],
+   "chain": "complete chain",
+   "action": "Wick's lamp sends straight shadows from three stops. Nothing reflects, refracts or measures an angle.",
+   "reuse": "Unsuitable. Ray diagrams need angles and mirrors. PR 651 maps only straight-line light here.",
+   "source": "dist/world/shadow-core.mjs, factory/out/investigate/world-coverage-audit.md",
+   "question": null
+  },
+  {
+   "topic_id": "mt_9nxyFoYD_b",
+   "name": "What uses electricity at home",
+   "place": null,
+   "character": null,
+   "family": "S6-I",
+   "fit": 0,
+   "hard": [],
+   "soft": [],
+   "chain": "no hard prerequisite",
+   "action": "The valley's lamps burn oil and the mill turns by water. No appliance uses electricity.",
+   "reuse": "Unsuitable in story. Never ask what the player has at home. Library only.",
+   "source": "dist/world/shadow-core.mjs, dist/world/mill-core.mjs",
+   "question": null
+  },
+  {
+   "topic_id": "mt_DI1cyAyGyN",
+   "name": "Heating experiments and Q = mcΔT",
+   "place": null,
+   "character": null,
+   "family": "S6-VI",
+   "fit": 0,
+   "hard": [
+    "mt_JyfLtl_nhw"
+   ],
+   "soft": [],
+   "chain": "missing earlier ancestor",
+   "action": "No heating or temperature action.",
+   "reuse": "Unsuitable. Real experiments need a grown-up and equipment off screen.",
+   "source": "curriculum/topic-coverage.csv, factory/packs.json",
+   "question": null
+  },
+  {
+   "topic_id": "mt_p6frRFuxS6",
+   "name": "Transparent, Translucent & Opaque",
+   "place": "farm",
+   "character": "Wick",
+   "family": "S6-II",
+   "fit": 1,
+   "hard": [
+    "mt_4i-FKXDDXh",
+    "mt_YPSx5pbpVl"
+   ],
+   "soft": [
+    "mt_auVZZEuXjs"
+   ],
+   "chain": "complete chain",
+   "action": "Wick's lamp casts the puppet's opaque shadow-hat on a friend. Swapping the puppet for a glass jar or a paper flag would let the player compare shadows.",
+   "reuse": "Partial and needs a new rule for faint and missing shadows plus new art. PR 651 lists this as a near miss with no material comparison.",
+   "source": "dist/world/shadow-core.mjs, dist/world/shadow-hats.mjs, factory/out/investigate/world-coverage-audit.md",
+   "question": null
+  },
+  {
+   "topic_id": "mt_Am_iTzHjoe",
+   "name": "Supervolcanoes & Volcanic Winter",
+   "place": null,
+   "character": null,
+   "family": "S7-VI",
+   "fit": 0,
+   "hard": [
+    "mt_edaoZRkK6M",
+    "mt__kFxuAgs6d",
+    "mt_ZRoQVXf_aD"
+   ],
+   "soft": [],
+   "chain": "complete chain",
+   "action": "No volcano exists in the valley.",
+   "reuse": "Unsuitable. Library only.",
+   "source": "curriculum/topic-coverage.csv, factory/packs.json",
+   "question": null
+  },
+  {
+   "topic_id": "mt_EQQWKz03P8",
+   "name": "Greenhouse Gas Science",
+   "place": null,
+   "character": null,
+   "family": "S7-VI",
+   "fit": 0,
+   "hard": [
+    "mt_iYOcfzFqMw",
+    "mt_-YYnLLIZh5"
+   ],
+   "soft": [],
+   "chain": "missing immediate prerequisite",
+   "action": "No radiation or gas action.",
+   "reuse": "Unsuitable. Its immediate prerequisite, global winds, has no support.",
+   "source": "curriculum/topic-coverage.csv, factory/packs.json",
+   "question": null
+  },
+  {
+   "topic_id": "mt_QwWo6an9N1",
+   "name": "Volcanoes & Mass Extinctions",
+   "place": null,
+   "character": null,
+   "family": "S7-VI",
+   "fit": 0,
+   "hard": [
+    "mt_edaoZRkK6M",
+    "mt_z7AJZapsJj"
+   ],
+   "soft": [],
+   "chain": "complete chain",
+   "action": "No volcano or extinction record.",
+   "reuse": "Unsuitable. Library only.",
+   "source": "curriculum/topic-coverage.csv, factory/packs.json",
+   "question": null
+  },
+  {
+   "topic_id": "mt_Wzj1RETm9A",
+   "name": "Net Zero & Energy Transition",
+   "place": null,
+   "character": null,
+   "family": "S7-VI",
+   "fit": 0,
+   "hard": [
+    "mt_olFzbawexJ"
+   ],
+   "soft": [
+    "mt_w2A8D76ymp"
+   ],
+   "chain": "missing immediate prerequisite",
+   "action": "No energy system to change. The mill's water power is not compared with anything.",
+   "reuse": "Unsuitable. Library only.",
+   "source": "dist/world/mill-core.mjs",
+   "question": null
+  },
+  {
+   "topic_id": "mt__wWHVvqMWb",
+   "name": "Hurricanes, Tornadoes & Monsoons",
+   "place": null,
+   "character": null,
+   "family": "S7-VI",
+   "fit": 0,
+   "hard": [
+    "mt_6EfevRyeFW",
+    "mt_iYOcfzFqMw",
+    "mt_olFzbawexJ"
+   ],
+   "soft": [],
+   "chain": "missing immediate prerequisite",
+   "action": "The storm in the story is a rain window and a song. Nothing models how a storm forms.",
+   "reuse": "Unsuitable. Two immediate prerequisites have no support.",
+   "source": "dist/world/storm-window.mjs, dist/world/storm-song.mjs",
+   "question": null
+  },
+  {
+   "topic_id": "mt_fI-8iqf_Id",
+   "name": "Seasons & Weather Patterns",
+   "place": "farm",
+   "character": "Dot",
+   "family": "S7-I",
+   "fit": 1,
+   "hard": [],
+   "soft": [
+    "mt_go5i87u2b9",
+    "mt_jc9k_HJQGd"
+   ],
+   "chain": "no hard prerequisite",
+   "action": "Dot's garden book has spring, summer, autumn and winter pages: blossom, shade, rattling pods, then frost on bare poles. Ask what changes and what comes back next year.",
+   "reuse": "Partial. Caption prompts only. The pages record sparrows, not weather. A weather line per season would be a content change, not a new rule.",
+   "source": "dist/world/content/garden-book.json, dist/world/garden-core.mjs",
+   "question": null
+  },
+  {
+   "topic_id": "mt_gv_uoHkdjR",
+   "name": "How Tectonic Plates Move",
+   "place": null,
+   "character": null,
+   "family": "S7-VI",
+   "fit": 0,
+   "hard": [
+    "mt__kFxuAgs6d",
+    "mt_rML9unnd9x"
+   ],
+   "soft": [],
+   "chain": "complete chain",
+   "action": "No plate, rock or earthquake action.",
+   "reuse": "Unsuitable. Library only.",
+   "source": "curriculum/topic-coverage.csv, factory/packs.json",
+   "question": null
+  },
+  {
+   "topic_id": "mt_iYOcfzFqMw",
+   "name": "Global Wind Patterns",
+   "place": null,
+   "character": null,
+   "family": "S7-V",
+   "fit": 0,
+   "hard": [
+    "mt_TMOzMCE17H"
+   ],
+   "soft": [],
+   "chain": "missing earlier ancestor",
+   "action": "The regatta's wind pushes are controlled puffs, not weather.",
+   "reuse": "Unsuitable. Global circulation stays with the Library.",
+   "source": "dist/world/regatta-core.mjs",
+   "question": null
+  },
+  {
+   "topic_id": "mt_olFzbawexJ",
+   "name": "Reading Ancient Climate Records",
+   "place": "marsh",
+   "character": "Nuria",
+   "family": "S7-V",
+   "fit": 1,
+   "hard": [
+    "mt_DbI1kNg_0R"
+   ],
+   "soft": [],
+   "chain": "missing earlier ancestor",
+   "action": "In the post mode, frame the storm mark between 200 and 250 cm. The mark is a record of a past flood that someone can read later.",
+   "reuse": "Partial. A reply can call the mark a record. Ice cores, tree rings and models are not modelled. Nuria's 240 cm stays her estimate.",
+   "source": "dist/world/reed-core.mjs (frameMark), dist/world/content/reed-post.json",
+   "question": null
+  },
+  {
+   "topic_id": "mt_M8UQTURODF",
+   "name": "Palaeoart & Speculation",
+   "place": "cafe",
+   "character": "Bramble",
+   "family": "S8-II",
+   "fit": 1,
+   "hard": [
+    "mt_bKlnc7dyVK"
+   ],
+   "soft": [
+    "mt_T8JGTJ-oNI"
+   ],
+   "chain": "complete chain",
+   "action": "Proposed spec 676 gives a curiosity tray a Can't tell by looking stamp. A painted dragon's colour fits that stamp.",
+   "reuse": "Partial and proposed. Depends on draft PR 659. Palaeoart itself needs a reviewed real illustration.",
+   "source": "PR 659 (proposed spec 676), factory/out/investigate/I1-five-strands-synthesis.md",
+   "question": null
+  },
+  {
+   "topic_id": "mt_tMLsTPQHwF",
+   "name": "Shadows",
+   "place": "farm",
+   "character": "Wick",
+   "family": "S8-III",
+   "fit": 1,
+   "hard": [
+    "mt_q15w--Fb5H"
+   ],
+   "soft": [
+    "mt_Oru08pKlxd"
+   ],
+   "chain": "complete chain",
+   "action": "Move Wick's lamp from left to right and the shadow falls the other way. Ask where the shadow would point if the lamp were the sun at morning and evening.",
+   "reuse": "Partial. The lamp rail has three stops at one height. Shadow length and seasons need a sun path. PR 651 lists this as a near miss.",
+   "source": "dist/world/shadow-core.mjs, factory/out/investigate/world-coverage-audit.md",
+   "question": null
+  }
+ ]
+}
