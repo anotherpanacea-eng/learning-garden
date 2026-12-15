@@ -1,6 +1,6 @@
 /* Generated for dist/world by scripts/build-world-offline.mjs. */
 const generation = {
-  "fingerprint": "54546bf98a744c82e6a81624eb53061329cd170f402a4dab78eafbfb7b1881af",
+  "fingerprint": "23a370a60195128795424eb9dac62a531c825b2b6541d68166691cb066854148",
   "assets": [
     [
       "../act-two-content.mjs",
@@ -57,6 +57,14 @@ const generation = {
     [
       "art/lucies-counter.webp",
       "f001844304ca22d6f9353af82b25e28f221d31e92242eb2b3d993b5e9d812f90"
+    ],
+    [
+      "art/scenery.json",
+      "c6a19d5b2af610400d2cd76e24e2c3632cf4615d047da382750921f286388386"
+    ],
+    [
+      "art/scenery.png",
+      "f45e9d1f1ea079b0aa6dbcdbef728a01f0c98de9178eb49d846f5255f49a8eaf"
     ],
     [
       "art/shadow-players.png",
@@ -356,7 +364,7 @@ const generation = {
     ],
     [
       "landscape.mjs",
-      "35c2df2c815bcd2a0d6a21a5459855100dd5c1208dac406d2f005a2bba5e143a"
+      "f93bc2d44acfb089706fb4710ca4672488dbc06af01f79e3eff84ccd3ef7c425"
     ],
     [
       "lantern-river.mjs",
@@ -480,7 +488,7 @@ const generation = {
     ],
     [
       "paint.mjs",
-      "44b6bb6cc2a55eca2b585f6ff125e43536f7fb0ae64545c7eb3566234d11af96"
+      "4e75a7b91a4b6b58932829e73c42619426c7ce709c26054718e84046041b0689"
     ],
     [
       "paper-fish.mjs",
@@ -696,7 +704,7 @@ const generation = {
     ],
     [
       "walk.mjs",
-      "02a4b9908c5245aadcbd7363f16496d36167e351335cf597ddcb06b79e2af240"
+      "bf9171ef071b12ef26520647663ee171e5c3bce0ea91d0517fd02bb951a50cfa"
     ],
     [
       "welcome.css",
