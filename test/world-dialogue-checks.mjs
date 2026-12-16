@@ -401,6 +401,21 @@ Second. #speaker:barn #line:test.b
   assert.deepEqual(openDialogue(starSchoolJson).next(), {type: 'done', events: []});
   assert.deepEqual(openDialogue(starSchoolJson, {school: 'star'}).next(), {type: 'done', events: []});
 
+  // Pass 14 regressions: line-comment-before-block-comment (`// /*`) cannot hide CONST or invalid VAR default,
+  // and gather/knot/stitch labels colliding with reserved world variable names (e.g. `- (barn_mended)`) are rejected!
+  const commentHiddenConst = '// /*\nCONST barn_mended = true\n// */\n{barn_mended: -> fixed}\n-> END\n=== fixed ===\nFixed! #speaker:barn #line:t.fixed\n-> END\n';
+  const chcJson = JSON.parse(compileInkSource(commentHiddenConst));
+  assert.ok(validateDialogue(commentHiddenConst, chcJson, {speakers}).some(e => e.includes("CONST 'barn_mended'")));
+  assert.throws(() => extractDialogueStrings(chcJson, commentHiddenConst), /CONST 'barn_mended'/);
+
+  const commentHiddenSchool = '// /*\nVAR school = "star"\n// */\n{school == "star":\nUncatalogued.\n}\n-> END\n';
+  assert.ok(validateDialogue(commentHiddenSchool, JSON.parse(compileInkSource(commentHiddenSchool)), {speakers}).some(e => e.includes('SCHOOL_DOMAIN')));
+
+  const gatherShadowVar = '- (barn_mended)\n{barn_mended: -> fixed}\n-> END\n=== fixed ===\nFixed! #speaker:barn #line:t.fixed\n-> END\n';
+  const gsvJson = JSON.parse(compileInkSource(gatherShadowVar));
+  assert.ok(validateDialogue(gatherShadowVar, gsvJson, {speakers}).some(e => e.includes("collides with reserved world variable")));
+  assert.throws(() => extractDialogueStrings(gsvJson, gatherShadowVar), /collides with reserved world variable/);
+
   const condRootFallthrough = 'VAR barn_mended = false\nHi. #speaker:barn #line:test.crf #event:open.barn_request\n{barn_mended: -> END}\n';
   assert.ok(validateDialogue(condRootFallthrough, JSON.parse(compileInkSource(condRootFallthrough)), {speakers}).some(e => e.includes("without reaching explicit '-> END'")));
 

@@ -274,6 +274,10 @@ function scanCompiledMutationsAndTags(compiledJson, allowedWorldVars, eventSet, 
       const tail = node[node.length - 1];
       let canon = key;
       if (tail && typeof tail === 'object' && isMetaTail(tail) && typeof tail['#n'] === 'string') {
+        if (allowedWorldVars.includes(tail['#n'])) {
+          errors.push(`Compiled container label '${tail['#n']}' collides with reserved world variable`);
+          compiledUnsafe = true;
+        }
         const parentKey = pathParts.slice(0, -1).join('.');
         canon = parentKey ? `${parentKey}.${tail['#n']}` : tail['#n'];
         containers.set(canon, node);
@@ -285,6 +289,10 @@ function scanCompiledMutationsAndTags(compiledJson, allowedWorldVars, eventSet, 
         for (const [k, v] of Object.entries(tail)) {
           if (k.startsWith('#')) continue;
           if (!Array.isArray(v)) continue;
+          if (allowedWorldVars.includes(k)) {
+            errors.push(`Compiled knot or stitch '${k}' collides with reserved world variable`);
+            compiledUnsafe = true;
+          }
           // At root tail (declDepth === 0), every non-special key is a declared knot;
           // at knot tail (declDepth === 1), every non-compiler key (not c-*/g-*) is a declared stitch (even 'b' or 'f'!).
           const isKnot = declDepth === 0 && k !== 'global decl';
@@ -484,18 +492,55 @@ function scanCompiledMutationsAndTags(compiledJson, allowedWorldVars, eventSet, 
   return {compiledLineCounts, compiledGlobals, compiledUnsafe, namedKnotsAndStitches, emptyWrapperKnots: new Set()};
 }
 
+function stripInkComments(sourceText) {
+  // Single-pass Ink comment scanner matching Ink's exact precedence (`//` consumes `/*` to EOL; `/* ... */` preserves newlines).
+  const s = String(sourceText);
+  let out = '';
+  let i = 0;
+  let inStr = false;
+  while (i < s.length) {
+    const ch = s[i];
+    const nxt = s[i + 1];
+    if (inStr) {
+      out += ch;
+      if (ch === '\\' && i + 1 < s.length) { out += nxt; i += 2; continue; }
+      if (ch === '"') inStr = false;
+      i++;
+      continue;
+    }
+    if (ch === '"') { inStr = true; out += ch; i++; continue; }
+    if (ch === '/' && nxt === '/') {
+      i += 2;
+      while (i < s.length && s[i] !== '\n' && s[i] !== '\r') i++;
+      continue;
+    }
+    if (ch === '/' && nxt === '*') {
+      i += 2;
+      while (i < s.length && !(s[i] === '*' && s[i + 1] === '/')) {
+        if (s[i] === '\n' || s[i] === '\r') out += s[i];
+        i++;
+      }
+      if (i < s.length) i += 2;
+      continue;
+    }
+    out += ch;
+    i++;
+  }
+  return out;
+}
+
 function checkStaticInk(sourceText, allowedWorldVars, eventSet, errors) {
-  // Strip block comments first so /* ... */ ~ var = ... cannot bypass static checks.
+  // Single-pass comment removal so `// /*` cannot swallow following CONST/VAR declarations.
   // Cycle detection, reachability, and explicit '-> END' termination are owned by the compiled
   // instruction-level CFG and exhaustive runtime traversal so Ink weave/gather scoping is exact.
-  const stripped = String(sourceText).replace(/\/\*[\s\S]*?\*\//g, match => match.replace(/[^\r\n]/g, ' '));
+  const stripped = stripInkComments(sourceText);
   const lines = stripped.split(/\r?\n/);
   const declaredVars = new Set();
   const sourceLines = new Map();
   let unsafeFlow = false;
 
   for (let i = 0; i < lines.length; i++) {
-    const raw = lines[i].replace(/\/\/.*$/, '').trim();
+    const raw = lines[i].trim();
     if (!raw) continue;
     // Strip leading weave gather/choice markers including arbitrary Ink gather labels (`- ( g )`, `- (1g)`, etc.).
     const stmt = raw.replace(/^(?:[-+*]+\s*(?:\([^)]*\)\s*)?)+/, '');
