@@ -286,6 +286,34 @@ Hello. #speaker:pip #line:s.ok
   const e32 = [];
   validateCompiledInkExact('cafe-badvar.ink', new Map(), badVarRead, speakers, e32, new Set(['act_3_started']));
   assert.ok(e32.some(e => e.includes("undeclared or disallowed compiled variable read")), 'Must reject undeclared VAR? read');
+
+  // Pass 16 regressions: '#n' alias on real global decl (divert into global decl via alias),
+  // dead/early-ended global decl ('end' prepended before VAR=), and redirected compiled choice routing (c-0 -> meeting_note)!
+  const aliasGd = loadCafe();
+  aliasGd.root[2]['global decl'][aliasGd.root[2]['global decl'].length - 1] = {'#n': 'meeting_note'};
+  aliasGd.root[0][0] = {'->': 'meeting_note'};
+  const e36 = [];
+  validateCompiledInkExact('cafe-alias-gd.ink', new Map(), aliasGd, speakers, e36);
+  assert.ok(
+    e36.some(e => e.includes("'global decl' must not carry '#n' alias") || e.includes('conflicting container') || e.includes("divert into 'global decl'")),
+    `Must reject global decl #n alias overwrite, got ${e36}`,
+  );
+
+  const earlyEndGd = loadCafe();
+  earlyEndGd.root[2]['global decl'].unshift('end');
+  const e37 = [];
+  validateCompiledInkExact('cafe-earlyend-gd.ink', new Map(), earlyEndGd, speakers, e37, new Set(['act_4_started', 'act_4_plan', 'act_5_started', 'act_5_kept', 'act_6_ended']));
+  assert.ok(e37.some(e => e.includes("missing from compiled global decl")), `Must reject early-ended global decl, got ${e37}`);
+
+  const rerouteChoice = loadCafe();
+  rerouteChoice.root[2].act_3[0][rerouteChoice.root[2].act_3[0].length - 1]['c-0'][1]['->'] = 'meeting_note';
+  const cafeSrc = readFileSync(new URL('../content/world/dialogue/acts36/cafe.ink', import.meta.url), 'utf8');
+  const staticErrs = [];
+  const {extracted: cafeExtracted, declaredVars: cafeVars} = checkInkStatic('cafe.ink', cafeSrc, speakers, staticErrs);
+  assert.deepEqual(staticErrs, []);
+  const e38 = [];
+  validateCompiledInkExact('cafe-reroute.ink', cafeExtracted, rerouteChoice, speakers, e38, cafeVars);
+  assert.ok(e38.some(e => e.includes("routes to 'meeting_note' instead of expected 'door_note'")), `Must reject redirected choice c-0 -> meeting_note, got ${e38}`);
 }
 
 // Negative 5: duplicate cutscene ID & invalid marker stop caught.

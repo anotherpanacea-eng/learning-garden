@@ -71,7 +71,17 @@ export function inspectCompiledInkJson(compiledJson) {
               } else if (tok.startsWith('speaker:')) speaker = tok.slice('speaker:'.length).trim();
               else if (tok.startsWith('event:')) events.push(tok.slice('event:'.length).trim());
             }
-            records.push({lineId, text, speaker, events, isChoice, dupLine});
+            let choiceStarTarget = null;
+            if (isChoice) {
+              for (let k = i; k < Math.min(node.length, i + 6); k++) {
+                const nxt = node[k];
+                if (nxt && typeof nxt === 'object' && typeof nxt['*'] === 'string') {
+                  choiceStarTarget = nxt['*'];
+                  break;
+                }
+              }
+            }
+            records.push({lineId, text, speaker, events, isChoice, dupLine, choiceStarTarget, containerNode: node});
           }
           continue;
         }
@@ -134,14 +144,22 @@ export function validateCompiledInkExact(file, extractedOrdered, compiledJson, s
       if (aliasName === 'global decl') {
         errors.push(`${file}: container alias '#n: global decl' is disallowed`);
       }
+      if (node === realGlobalDecl) {
+        errors.push(`${file}: 'global decl' must not carry '#n' alias '${aliasName}'`);
+      }
       const parentKey = pathParts.slice(0, -1).join('.');
       canon = parentKey ? `${parentKey}.${aliasName}` : aliasName;
       if (containers.has(canon) && containers.get(canon) !== node) {
         errors.push(`${file}: conflicting container alias '${canon}'`);
+      } else {
+        containers.set(canon, node);
       }
-      containers.set(canon, node);
     }
-    containers.set(key, node);
+    if (containers.has(key) && containers.get(key) !== node) {
+      errors.push(`${file}: conflicting container path '${key}'`);
+    } else {
+      containers.set(key, node);
+    }
     if (!arrayToCanon.has(node)) arrayToCanon.set(node, canon);
     if (tail && typeof tail === 'object' && isMetaTail(tail)) {
       for (const [k, v] of Object.entries(tail)) {
@@ -156,14 +174,26 @@ export function validateCompiledInkExact(file, extractedOrdered, compiledJson, s
   }
   indexContainers(compiledJson.root, []);
 
-  // Collect exact variables declared in the real structural root['global decl'] container.
+  // Collect exact variables executed in the real structural root['global decl'] container (stopping at 'end').
   const compiledGlobalVars = new Set();
   if (realGlobalDecl) {
+    let sawEnd = false;
     for (let i = 0; i < limitOf(realGlobalDecl); i++) {
       const it = realGlobalDecl[i];
+      if (it === 'end') {
+        sawEnd = true;
+        break;
+      }
+      if (it === 'done') {
+        errors.push(`${file}: compiled 'global decl' terminated with 'done' instead of 'end'`);
+        break;
+      }
       if (it && typeof it === 'object' && typeof it['VAR='] === 'string') {
         compiledGlobalVars.add(it['VAR=']);
       }
+    }
+    if (!sawEnd) {
+      errors.push(`${file}: compiled 'global decl' missing terminating 'end'`);
     }
   }
   if (declaredVars) {
@@ -197,7 +227,7 @@ export function validateCompiledInkExact(file, extractedOrdered, compiledJson, s
     const full = parts.join('.');
     if (containers.has(full)) {
       const arr = containers.get(full);
-      return {container: arrayToCanon.get(arr), idx: 0};
+      return {container: arrayToCanon.get(arr), idx: 0, arr};
     }
     if (parts.length >= 2 && /^\d+$/.test(parts[parts.length - 1])) {
       const idx = Number(parts[parts.length - 1]);
@@ -205,7 +235,7 @@ export function validateCompiledInkExact(file, extractedOrdered, compiledJson, s
       if (containers.has(parent)) {
         const arr = containers.get(parent);
         if (idx >= 0 && idx < limitOf(arr)) {
-          return {container: arrayToCanon.get(arr), idx};
+          return {container: arrayToCanon.get(arr), idx, arr};
         }
       }
     }
@@ -282,8 +312,7 @@ export function validateCompiledInkExact(file, extractedOrdered, compiledJson, s
           }
           const resolved = resolveInkTarget([...cParts, String(i)], item['->']);
           if (resolved) {
-            const targetArr = containers.get(resolved.container);
-            if (arr !== realGlobalDecl && realGlobalDecl && targetArr === realGlobalDecl) {
+            if (arr !== realGlobalDecl && realGlobalDecl && resolved.arr === realGlobalDecl) {
               errors.push(`${file}: divert into 'global decl' is disallowed`);
               continue;
             }
@@ -301,8 +330,7 @@ export function validateCompiledInkExact(file, extractedOrdered, compiledJson, s
           }
           const resolved = resolveInkTarget([...cParts, String(i)], item['*']);
           if (resolved) {
-            const targetArr = containers.get(resolved.container);
-            if (arr !== realGlobalDecl && realGlobalDecl && targetArr === realGlobalDecl) {
+            if (arr !== realGlobalDecl && realGlobalDecl && resolved.arr === realGlobalDecl) {
               errors.push(`${file}: choice divert into 'global decl' is disallowed`);
               continue;
             }
@@ -393,6 +421,32 @@ export function validateCompiledInkExact(file, extractedOrdered, compiledJson, s
         if (JSON.stringify(rec.events) !== JSON.stringify(exp.events ?? [])) {
           errors.push(`${file}: compiled events mismatch for '${lineId}'`);
         }
+        if (exp.isChoice && exp.choiceTarget) {
+          const fromPath = arrayToCanon.get(rec.containerNode) ?? '';
+          const fromParts = fromPath ? fromPath.split('.') : [];
+          const targetRes = rec.choiceStarTarget
+            ? resolveInkTarget([...fromParts, '0'], rec.choiceStarTarget)
+            : null;
+          if (!targetRes) {
+            errors.push(`${file}: compiled choice '${lineId}' missing resolvable target container for '${exp.choiceTarget}'`);
+          } else {
+            const body = targetRes.arr;
+            let actualTarget = null;
+            for (let bi = targetRes.idx; bi < limitOf(body); bi++) {
+              const bit = body[bi];
+              if (bit === '\n' || bit === 'nop') continue;
+              if (bit === 'end') { actualTarget = 'END'; break; }
+              if (bit && typeof bit === 'object' && typeof bit['->'] === 'string') {
+                actualTarget = bit['->'];
+                break;
+              }
+              break;
+            }
+            if (actualTarget !== exp.choiceTarget) {
+              errors.push(`${file}: compiled choice '${lineId}' routes to '${actualTarget}' instead of expected '${exp.choiceTarget}'`);
+            }
+          }
+        }
       }
     }
   }
@@ -466,7 +520,17 @@ export function checkInkStatic(file, src, speakers, errors) {
       const cm = raw.match(/^[+*]\s*\[(.*?)\s+#line:([a-z0-9]+(?:\.[a-z0-9_]+)+)\s*\]$/);
       if (!cm) errors.push(`${file}:${i + 1}: choice missing valid inline #line:<id> inside brackets`);
       else if (extracted.has(cm[2])) errors.push(`${file}:${i + 1}: duplicate line id '${cm[2]}'`);
-      else extracted.set(cm[2], {text: cm[1].trim(), speaker: null, isChoice: true, events: []});
+      else {
+        let choiceTarget = null;
+        for (let j = i + 1; j < lines.length; j++) {
+          const nextRaw = lines[j].trim();
+          if (!nextRaw) continue;
+          const dm = nextRaw.match(/^->\s*([A-Za-z_][A-Za-z0-9_.]*)$/);
+          if (dm) choiceTarget = dm[1];
+          break;
+        }
+        extracted.set(cm[2], {text: cm[1].trim(), speaker: null, isChoice: true, events: [], choiceTarget});
+      }
       continue;
     }
     // Check standalone or inline tags (rejecting unauthorized #speaker or #event even on tag-only lines).
