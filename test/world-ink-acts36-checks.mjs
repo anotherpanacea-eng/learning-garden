@@ -405,6 +405,43 @@ Hello. #speaker:pip #line:s.ok
   const e51 = [];
   validateCompiledInkExact('ribbon-stale-wall.ink', rExt, ribbonJson, speakers, e51, rVars, rModel);
   assert.ok(e51.some(e => e.includes('compiled control-flow/output diverged from source')), `Must catch act_4_plan == "wall" divergence, got ${e51}`);
+
+  // Pass 20 regressions: invalid VAR? metadata tail, malformed relative path '.^..c-0', valid non-empty string literal comparison ("wall"),
+  // unclosed conditional brace, and undeclared variable reference in conditional!
+  const badMetaTail = loadCafe();
+  badMetaTail.root[2].door_note[badMetaTail.root[2].door_note.length - 1] = {'VAR?': 'act_3_started'};
+  const e52 = [];
+  validateCompiledInkExact('cafe-badtail.ink', cafeExtracted, badMetaTail, speakers, e52, cafeVars, cafeModel);
+  assert.ok(e52.some(e => e.includes('missing Ink metadata tail')), `Must reject VAR? object as container metadata tail, got ${e52}`);
+
+  const emptyPathSeg = loadCafe();
+  const c0Star = emptyPathSeg.root[2].act_3[0].find(x => x && typeof x === 'object' && x['*'] === '.^.c-0');
+  c0Star['*'] = '.^..c-0';
+  const e53 = [];
+  validateCompiledInkExact('cafe-emptyseg.ink', cafeExtracted, emptyPathSeg, speakers, e53, cafeVars, cafeModel);
+  assert.ok(e53.some(e => e.includes("unresolved compiled choice target '.^..c-0'")), `Must reject empty path segment '.^..c-0', got ${e53}`);
+
+  const wallCmpJson = loadCafe();
+  const act4Arr = wallCmpJson.root[2].act_4;
+  act4Arr[act4Arr.indexOf('^')] = '^wall';
+  act4Arr[act4Arr.indexOf('!=')] = '==';
+  const wallCmpSrc = cafeSrc.replace('act_4_plan != ""', 'act_4_plan == "wall"');
+  const wStaticErrs = [];
+  const {extracted: wExt, declaredVars: wVars, sourceModel: wModel} = checkInkStatic('cafe-wall.ink', wallCmpSrc, speakers, wStaticErrs);
+  assert.deepEqual(wStaticErrs, []);
+  const e54 = [];
+  validateCompiledInkExact('cafe-wall.ink', wExt, wallCmpJson, speakers, e54, wVars, wModel);
+  assert.deepEqual(e54, [], `Valid string comparison act_4_plan == "wall" must pass cleanly, got ${e54}`);
+
+  const unclosedBraceSrc = cafeSrc.replace('}\n-> END', '\n-> END');
+  const e55 = [];
+  checkInkStatic('cafe-unclosed.ink', unclosedBraceSrc, speakers, e55);
+  assert.ok(e55.some(e => e.includes("unclosed conditional '{'")), `Must reject unclosed conditional brace, got ${e55}`);
+
+  const undeclVarSrc = cafeSrc.replace('=== act_3 ===\n', '=== act_3 ===\n{ act_3_startedd: -> END }\n');
+  const e56 = [];
+  checkInkStatic('cafe-undecl.ink', undeclVarSrc, speakers, e56);
+  assert.ok(e56.some(e => e.includes("undeclared variable 'act_3_startedd'")), `Must reject undeclared conditional variable, got ${e56}`);
 }
 
 // Negative 5: duplicate cutscene ID & invalid marker stop caught.

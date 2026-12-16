@@ -48,7 +48,7 @@ Heavy rain is filling the upper gorge! Send the warning downstream to Willowbank
 -> END
 
 === act_6_warned_beat ===
-The warning boat beat the crest! Once the roads dry, send the first parcel to begin our exchange. #speaker:nuria #line:a36.vadoalto.act6_warned
+The warning runner beat the crest! Once the roads dry, send the first parcel to begin our exchange. #speaker:nuria #line:a36.vadoalto.act6_warned
 -> END
 
 === act_6_exchange ===

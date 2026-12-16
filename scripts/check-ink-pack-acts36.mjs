@@ -61,6 +61,22 @@ export function inspectCompiledInkJson(compiledJson) {
             const tok = buf.trim();
             if (tok) { localTags.push(tok); tagTokens.push(tok); }
           }
+          let choiceStarTarget = null;
+          let choiceFlg = null;
+          if (isChoice) {
+            let k = i;
+            if (node[k] === '/str') k++;
+            if (node[k] === '/ev') k++;
+            const nxt = node[k];
+            if (nxt && typeof nxt === 'object' && typeof nxt['*'] === 'string') {
+              choiceStarTarget = nxt['*'];
+              choiceFlg = nxt.flg ?? null;
+            }
+          }
+          // Expression string literals inside eval mode (e.g. `str`, `^wall`, `/str`, `==`) are NOT choice labels unless followed by `*` (or tagged).
+          if (isChoice && choiceStarTarget === null && localTags.length === 0) {
+            continue;
+          }
           if (text || localTags.length > 0) {
             let lineId = null, speaker = null, dupLine = false;
             const events = [];
@@ -70,18 +86,6 @@ export function inspectCompiledInkJson(compiledJson) {
                 lineId = tok.slice('line:'.length).trim();
               } else if (tok.startsWith('speaker:')) speaker = tok.slice('speaker:'.length).trim();
               else if (tok.startsWith('event:')) events.push(tok.slice('event:'.length).trim());
-            }
-            let choiceStarTarget = null;
-            let choiceFlg = null;
-            if (isChoice) {
-              for (let k = i; k < Math.min(node.length, i + 6); k++) {
-                const nxt = node[k];
-                if (nxt && typeof nxt === 'object' && typeof nxt['*'] === 'string') {
-                  choiceStarTarget = nxt['*'];
-                  choiceFlg = nxt.flg ?? null;
-                  break;
-                }
-              }
             }
             records.push({lineId, text, speaker, events, isChoice, dupLine, choiceStarTarget, choiceFlg, containerNode: node});
           }
@@ -130,8 +134,22 @@ export function validateCompiledInkExact(file, extractedOrdered, compiledJson, s
   const containers = new Map(); // Ink path (including '#n' aliases) -> array
   const arrayToCanon = new Map(); // array identity -> canonical Ink path
   const parentOf = new Map(); // child array -> {arr, nextIdx}
-  const isMetaTail = v => v === null || (Boolean(v) && typeof v === 'object' && !Array.isArray(v)
-    && !('->' in v) && !('*' in v) && !('^->' in v) && !('VAR=' in v) && !('->t->' in v) && !('f()' in v) && !('x()' in v));
+  const isMetaTail = v => {
+    if (v === null) return true;
+    if (!v || typeof v !== 'object' || Array.isArray(v)) return false;
+    for (const [k, val] of Object.entries(v)) {
+      if (k === '#n') {
+        if (typeof val !== 'string') return false;
+      } else if (k === '#f') {
+        if (!Number.isInteger(val)) return false;
+      } else if (k.startsWith('#')) {
+        return false;
+      } else if (!Array.isArray(val)) {
+        return false;
+      }
+    }
+    return true;
+  };
   const limitOf = arr => (arr.length > 0 && isMetaTail(arr[arr.length - 1]) ? arr.length - 1 : arr.length);
   const rootTail = compiledJson.root[compiledJson.root.length - 1];
   const realGlobalDecl = (rootTail && typeof rootTail === 'object' && isMetaTail(rootTail) && Array.isArray(rootTail['global decl']))
@@ -257,8 +275,10 @@ export function validateCompiledInkExact(file, extractedOrdered, compiledJson, s
     if (typeof rawTarget !== 'string' || !rawTarget) return null;
     let parts;
     if (rawTarget.startsWith('.')) {
+      const segs = rawTarget.slice(1).split('.');
+      if (segs.length === 0 || segs.some(s => !s)) return null;
       parts = [...fromParts];
-      for (const seg of rawTarget.split('.').filter(Boolean)) {
+      for (const seg of segs) {
         if (seg === '^') {
           if (parts.length > 0) parts.pop();
         } else {
@@ -266,7 +286,9 @@ export function validateCompiledInkExact(file, extractedOrdered, compiledJson, s
         }
       }
     } else {
-      parts = rawTarget.split('.').filter(Boolean);
+      const segs = rawTarget.split('.');
+      if (segs.length === 0 || segs.some(s => !s)) return null;
+      parts = segs;
     }
     if (parts.length >= 2 && /^[+-]?\d+$/.test(parts[parts.length - 1])) {
       const idx = Number(parts[parts.length - 1]);
@@ -875,6 +897,9 @@ export function checkInkStatic(file, src, speakers, errors) {
     }
     const knotMatch = raw.match(/^={2,}\s*([A-Za-z_][A-Za-z0-9_]*)\s*=*$/);
     if (knotMatch) {
+      if (ifStack.length > 0) {
+        errors.push(`${file}:${i + 1}: unclosed conditional '{' before knot '${knotMatch[1]}'`);
+      }
       currentNode = knotMatch[1];
       knots.add(currentNode);
       if (!adj.has(currentNode)) adj.set(currentNode, new Set());
@@ -896,12 +921,16 @@ export function checkInkStatic(file, src, speakers, errors) {
         continue;
       }
       if (raw === '}') {
-        if (ifStack.length > 0) ifStack.pop();
+        if (ifStack.length === 0) errors.push(`${file}:${i + 1}: unmatched closing '}'`);
+        else ifStack.pop();
         continue;
       }
       if (/^-\s*else\s*:$/.test(raw)) {
-        if (ifStack.length > 0) {
+        if (ifStack.length === 0 || ifStack[ifStack.length - 1].sawElse) {
+          errors.push(`${file}:${i + 1}: unexpected '- else:' without open conditional`);
+        } else {
           const top = ifStack[ifStack.length - 1];
+          top.sawElse = true;
           top.active = top.node.elseStmts;
         }
         continue;
@@ -911,6 +940,9 @@ export function checkInkStatic(file, src, speakers, errors) {
         errors.push(`${file}:${i + 1}: unsupported conditional or inline expression '${raw}'`);
         continue;
       }
+      if (!declaredVars.has(condM[1])) {
+        errors.push(`${file}:${i + 1}: undeclared variable '${condM[1]}' in conditional`);
+      }
       const rhsLit = condM[3] === undefined ? undefined
         : (condM[3] === 'true' ? true : (condM[3] === 'false' ? false : condM[3].slice(1, -1)));
       const ifNode = {type: 'if', varName: condM[1], op: condM[2] ?? null, rhs: rhsLit, thenStmts: [], elseStmts: []};
@@ -919,7 +951,7 @@ export function checkInkStatic(file, src, speakers, errors) {
         ifNode.thenStmts.push({type: 'divert', target: condM[4]});
         if (condM[4] !== 'END' && condM[4] !== 'DONE') adj.get(currentNode).add(condM[4]);
       } else {
-        ifStack.push({node: ifNode, active: ifNode.thenStmts});
+        ifStack.push({node: ifNode, active: ifNode.thenStmts, sawElse: false});
       }
       continue;
     }
@@ -987,6 +1019,10 @@ export function checkInkStatic(file, src, speakers, errors) {
       extracted.set(lineId, {text, speaker, isChoice: false, events, knot: currentNode});
       currentStmts().push({type: 'line', text, speaker, lineId, events});
     }
+  }
+
+  if (ifStack.length > 0) {
+    errors.push(`${file}: unclosed conditional '{' at end of file`);
   }
 
   // Check declared VARs against comment-stripped source!
