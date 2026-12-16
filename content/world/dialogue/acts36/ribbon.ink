@@ -11,11 +11,19 @@ VAR act_6_ended = false
   { act_4_started:
     -> act_4
   - else:
-    -> act_3
+    { act_3_started:
+      -> act_3_active
+    - else:
+      -> act_3_quiet
+    }
   }
 }
 
-=== act_3 ===
+=== act_3_quiet ===
+Faded ribbons still flutter along the high pasture gate, waiting for an upstream walk. #speaker:bramble #line:a36.ribbon.act3_quiet
+-> END
+
+=== act_3_active ===
 My grandmother's ribbons mark the dry high ford — forty-five minutes from the gate if you follow the ridge. #speaker:bramble #line:a36.ribbon.act3_1
 + [Why not take the shortcut by the brook? #line:a36.ribbon.choice.shortcut]
   -> shortcut_note

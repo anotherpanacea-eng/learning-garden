@@ -1,14 +1,19 @@
-// Wave 3 PR D2: standalone Spec-682-conformant validator for Acts III-VI 10-stop Ink dialogue & chapter-beat cutscenes.
+// Wave 3 PR D2: hardened Spec-682-conformant validator for Acts III-VI 10-stop Ink dialogue & chapter-beat cutscenes.
 import {existsSync, readdirSync, readFileSync} from 'node:fs';
 import {resolve} from 'node:path';
 import {fileURLToPath, pathToFileURL} from 'node:url';
 import {scanCopySource} from './check-child-copy.mjs';
 
 const ROOT = fileURLToPath(new URL('../', import.meta.url));
+export const SPEC_682_SPEAKERS = Object.freeze([
+  'pip', 'dot', 'mira', 'ember', 'bramble', 'nuria', 'leon', 'lucie',
+  'barn', 'baker', 'cottage', 'magpie', 'otter', 'guide', 'narrator',
+]);
+const ALLOWED_SPEAKERS = new Set(SPEC_682_SPEAKERS);
 // Deferred Spec 681 story-layer world variables (read-only inside Ink; zero ~ mutations).
 const ALLOWED_ACT36_VARS = new Set([
   'act_3_started', 'act_4_started', 'act_4_plan',
-  'act_5_started', 'act_5_kept', 'act_6_started', 'act_6_warned', 'act_6_ended',
+  'act_5_started', 'act_5_kept', 'act_6_started', 'act_6_warned', 'act_6_journey', 'act_6_ended',
 ]);
 const ALLOWED_EVENTS = new Set(['open.barn_request']);
 const LINE_ID_RE = /^[a-z0-9]+(?:\.[a-z0-9_]+)+$/;
@@ -27,27 +32,107 @@ function sortKeys(v) {
   return v;
 }
 
-function collectStringsInJson(node, out) {
-  if (typeof node === 'string') { out.push(node); return; }
-  if (Array.isArray(node)) { for (const x of node) collectStringsInJson(x, out); return; }
-  if (node && typeof node === 'object') { for (const x of Object.values(node)) collectStringsInJson(x, out); }
+// Extract exact Ink JSON text tokens, tag tokens, and exact (lineId -> paired text) mappings.
+export function inspectCompiledInkJson(compiledJson) {
+  const tagTokens = [];
+  const textTokens = [];
+  const lineTextPairs = new Map();
+
+  function walk(node) {
+    if (Array.isArray(node)) {
+      let inTag = false;
+      let tagBuf = '';
+      let lastText = null;
+      for (const item of node) {
+        if (item === '#') { inTag = true; tagBuf = ''; continue; }
+        if (item === '/#') {
+          if (inTag && tagBuf.trim()) {
+            const tok = tagBuf.trim();
+            tagTokens.push(tok);
+            if (tok.startsWith('line:') && lastText !== null) {
+              lineTextPairs.set(tok.slice('line:'.length).trim(), lastText);
+            }
+          }
+          inTag = false;
+          tagBuf = '';
+          continue;
+        }
+        if (inTag) {
+          if (typeof item === 'string' && item.startsWith('^')) tagBuf += item.slice(1);
+          continue;
+        }
+        if (typeof item === 'string' && item.startsWith('^')) {
+          const t = item.slice(1).trim();
+          if (t) {
+            textTokens.push(t);
+            lastText = t;
+          }
+        } else if (item && typeof item === 'object') {
+          walk(item);
+        }
+      }
+      return;
+    }
+    if (node && typeof node === 'object') {
+      for (const val of Object.values(node)) walk(val);
+    }
+  }
+  walk(compiledJson.root);
+  return {tagTokens, textTokens, lineTextPairs};
+}
+
+export function validateCompiledInkExact(file, extractedOrdered, compiledJson, speakers, errors) {
+  if (!compiledJson || compiledJson.inkVersion !== 21 || !Array.isArray(compiledJson.root)) {
+    errors.push(`${file}: compiled JSON must be Ink v21 with root array`);
+    return;
+  }
+  const {tagTokens, textTokens, lineTextPairs} = inspectCompiledInkJson(compiledJson);
+  const compiledLineIds = [];
+  const seenCompiledLineIds = new Set();
+  for (const tok of tagTokens) {
+    if (tok.startsWith('speaker:')) {
+      const sp = tok.slice('speaker:'.length).trim();
+      if (!speakers.has(sp)) errors.push(`${file}: compiled JSON contains unauthorized speaker '${sp}'`);
+    } else if (tok.startsWith('event:')) {
+      const ev = tok.slice('event:'.length).trim();
+      if (!ALLOWED_EVENTS.has(ev)) errors.push(`${file}: compiled JSON contains unauthorized event '${ev}'`);
+    } else if (tok.startsWith('line:')) {
+      const lid = tok.slice('line:'.length).trim();
+      if (!LINE_ID_RE.test(lid)) errors.push(`${file}: compiled JSON contains invalid line id '${lid}'`);
+      else if (seenCompiledLineIds.has(lid)) errors.push(`${file}: compiled JSON contains duplicate line id '${lid}'`);
+      else { seenCompiledLineIds.add(lid); compiledLineIds.push(lid); }
+    }
+  }
+  const expectedEntries = [...extractedOrdered.entries()];
+  const textSet = new Set(textTokens);
+  for (const [lineId, text] of expectedEntries) {
+    if (!seenCompiledLineIds.has(lineId)) errors.push(`${file}: compiled JSON missing exact tag line:${lineId}`);
+    if (!textSet.has(text)) errors.push(`${file}: compiled JSON missing exact text token for '${lineId}'`);
+    if (lineTextPairs.has(lineId) && lineTextPairs.get(lineId) !== text) {
+      errors.push(`${file}: compiled text mismatch for line:${lineId} (possible swapped label)`);
+    }
+  }
+  for (const lid of compiledLineIds) {
+    if (!extractedOrdered.has(lid)) errors.push(`${file}: compiled JSON has extra undeclared line tag '${lid}'`);
+  }
 }
 
 function checkInkStatic(file, src, speakers, errors) {
-  const lines = src.split(/\r?\n/);
+  const cleanSrc = src.replace(/\/\*[\s\S]*?\*\//g, '');
+  const lines = cleanSrc.split(/\r?\n/);
   const extracted = new Map();
   const adj = new Map([['__root__', new Set()]]);
   let currentNode = '__root__';
   const knots = new Set();
+  const declaredVars = new Set();
 
   for (let i = 0; i < lines.length; i++) {
     const raw = lines[i].replace(/\/\/.*$/, '').trim();
     if (!raw) continue;
     const varDecl = raw.match(/^VAR\s+([A-Za-z_][A-Za-z0-9_]*)\s*=/);
     if (varDecl) {
-      if (!ALLOWED_ACT36_VARS.has(varDecl[1])) {
-        errors.push(`${file}:${i + 1}: disallowed world variable '${varDecl[1]}'`);
-      }
+      if (!ALLOWED_ACT36_VARS.has(varDecl[1])) errors.push(`${file}:${i + 1}: disallowed world variable '${varDecl[1]}'`);
+      else declaredVars.add(varDecl[1]);
       continue;
     }
     const assign = raw.match(/^~\s*([A-Za-z_][A-Za-z0-9_]*)\s*(?:\+|-|\*|\/)?=/);
@@ -71,6 +156,7 @@ function checkInkStatic(file, src, speakers, errors) {
     if (/^[+*]\s*\[/.test(raw)) {
       const cm = raw.match(/^[+*]\s*\[(.*?)\s+#line:([a-z0-9]+(?:\.[a-z0-9_]+)+)\s*\]$/);
       if (!cm) errors.push(`${file}:${i + 1}: choice missing valid inline #line:<id> inside brackets`);
+      else if (extracted.has(cm[2])) errors.push(`${file}:${i + 1}: duplicate line id '${cm[2]}'`);
       else extracted.set(cm[2], cm[1].trim());
       continue;
     }
@@ -89,7 +175,14 @@ function checkInkStatic(file, src, speakers, errors) {
     }
     if (!speaker || !speakers.has(speaker)) errors.push(`${file}:${i + 1}: unknown or missing #speaker '${speaker}'`);
     if (!lineId || !LINE_ID_RE.test(lineId)) errors.push(`${file}:${i + 1}: missing or invalid #line:<id>`);
+    else if (extracted.has(lineId)) errors.push(`${file}:${i + 1}: duplicate line id '${lineId}'`);
     else extracted.set(lineId, text);
+  }
+
+  // Ensure every declared VAR is actually referenced in a condition.
+  for (const v of declaredVars) {
+    const useRe = new RegExp(`\\{\\s*${v}\\b`);
+    if (!useRe.test(cleanSrc)) errors.push(`${file}: declared VAR '${v}' is never consulted`);
   }
 
   for (const [from, targets] of adj.entries()) {
@@ -111,7 +204,14 @@ function checkInkStatic(file, src, speakers, errors) {
   return extracted;
 }
 
-function checkCutscene(file, doc, markers, speakers, catalog, errors) {
+export function validateCutsceneExact(file, doc, markers, speakers, catalog, seenIds, errors) {
+  if (!doc || typeof doc.id !== 'string' || !/^[a-z0-9][a-z0-9-]{0,63}$/.test(doc.id)) {
+    errors.push(`${file}: invalid cutscene id`);
+  } else if (seenIds.has(doc.id)) {
+    errors.push(`${file}: duplicate cutscene id '${doc.id}'`);
+  } else {
+    seenIds.add(doc.id);
+  }
   if (doc.skippable !== true) errors.push(`${file}: skippable must be true`);
   if (!Number.isInteger(doc.maxDurationMs) || doc.maxDurationMs <= 0 || doc.maxDurationMs >= 20000) {
     errors.push(`${file}: maxDurationMs must be integer in (0, 20000)`);
@@ -144,16 +244,33 @@ function checkCutscene(file, doc, markers, speakers, catalog, errors) {
   }
 }
 
+export function validateMarkersAgainstStops(markersDoc, stopSet, errors) {
+  const markers = new Set();
+  for (const [name, def] of Object.entries(markersDoc?.markers ?? {})) {
+    if (!def || typeof def.stop !== 'string' || !stopSet.has(def.stop)) {
+      errors.push(`Marker '${name}' references unknown valley stop '${def?.stop}'`);
+    } else {
+      markers.add(name);
+    }
+  }
+  return markers;
+}
+
 export async function checkActs36InkPack(root = ROOT) {
   const errors = [];
   const valley = JSON.parse(readFileSync(resolve(root, 'dist/world/content/valley.json'), 'utf8'));
   const expectedStops = valley.stops.map(s => s.id).sort();
+  const stopSet = new Set(expectedStops);
   const speakersDoc = JSON.parse(readFileSync(resolve(root, 'dist/world/content/dialogue/acts36-speakers.json'), 'utf8'));
   const markersDoc = JSON.parse(readFileSync(resolve(root, 'dist/world/content/cutscenes/acts36-markers.json'), 'utf8'));
   const catalog = JSON.parse(readFileSync(resolve(root, 'dist/world/content/strings.acts36.en.json'), 'utf8'));
 
-  const speakers = new Set(Object.keys(speakersDoc.speakers ?? {}));
-  const markers = new Set(Object.keys(markersDoc.markers ?? {}));
+  const speakers = new Set();
+  for (const sp of Object.keys(speakersDoc.speakers ?? {})) {
+    if (!ALLOWED_SPEAKERS.has(sp)) errors.push(`acts36-speakers.json: speaker '${sp}' is outside Spec 682 closed registry`);
+    else speakers.add(sp);
+  }
+  const markers = validateMarkersAgainstStops(markersDoc, stopSet, errors);
 
   const inkDir = resolve(root, 'content/world/dialogue/acts36');
   const compiledDir = resolve(root, 'dist/world/content/dialogue/acts36');
@@ -190,19 +307,10 @@ export async function checkActs36InkPack(root = ROOT) {
       errors.push(`${file}: invalid JSON in ${id}.ink.json`);
       continue;
     }
-    if (compiledJson.inkVersion !== 21 || !Array.isArray(compiledJson.root)) {
-      errors.push(`${file}: ${id}.ink.json must be Ink v21 with root array`);
-    }
-    const jsonStrings = [];
-    collectStringsInJson(compiledJson, jsonStrings);
-    const jsonBlob = jsonStrings.join('\n');
+    validateCompiledInkExact(file, extracted, compiledJson, speakers, errors);
     for (const [lineId, text] of extracted.entries()) {
-      if (!jsonBlob.includes(`line:${lineId}`)) errors.push(`${file}: compiled JSON missing tag line:${lineId}`);
-      if (!jsonBlob.includes(text)) errors.push(`${file}: compiled JSON missing text for ${lineId}`);
-      if (expectedCatalog.has(lineId) && expectedCatalog.get(lineId) !== text) {
-        errors.push(`Conflicting duplicate line id '${lineId}'`);
-      }
-      expectedCatalog.set(lineId, text);
+      if (expectedCatalog.has(lineId)) errors.push(`Duplicate line id '${lineId}' across scripts`);
+      else expectedCatalog.set(lineId, text);
     }
     if (LiveCompiler) {
       const recompiled = JSON.stringify(sortKeys(JSON.parse(new LiveCompiler(src).Compile().ToJson())), null, 2) + '\n';
@@ -213,12 +321,16 @@ export async function checkActs36InkPack(root = ROOT) {
   }
 
   const cutsceneFiles = readdirSync(cutsceneDir).filter(f => f.endsWith('.json')).sort();
+  const seenCutsceneIds = new Set();
   for (const file of cutsceneFiles) {
     const doc = JSON.parse(readFileSync(resolve(cutsceneDir, file), 'utf8'));
     for (const step of doc.steps ?? []) {
-      if (step.type === 'line' && step.line && step.text) expectedCatalog.set(step.line, step.text);
+      if (step.type === 'line' && step.line && step.text) {
+        if (expectedCatalog.has(step.line)) errors.push(`Duplicate cutscene line id '${step.line}'`);
+        else expectedCatalog.set(step.line, step.text);
+      }
     }
-    checkCutscene(file, doc, markers, speakers, catalog, errors);
+    validateCutsceneExact(file, doc, markers, speakers, catalog, seenCutsceneIds, errors);
   }
 
   for (const [id, text] of expectedCatalog.entries()) {

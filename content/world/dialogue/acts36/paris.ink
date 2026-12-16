@@ -31,7 +31,7 @@ The Willowbank Gazette printed two loud headlines, yet our real 1910 Paris photo
   -> label_fact
 
 === photo_fact ===
-Only what is visible on the print: flooded street, rowboat, wooden railing, and neighbours watching from upper windows. #speaker:lucie #line:a36.paris.act4_photo
+Only what is visible on the print: flooded street, rowboat, wooden railing, and people watching from upper windows. #speaker:lucie #line:a36.paris.act4_photo
 -> END
 
 === label_fact ===

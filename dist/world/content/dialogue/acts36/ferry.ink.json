@@ -16,7 +16,7 @@
     ],
     "done",
     {
-      "act_3": [
+      "act_3_active": [
         [
           "^Boats from Vadoalto tied up right beside my skiff! Trade rates are written clearly on the wooden tray. ",
           "#",
@@ -69,6 +69,18 @@
         ],
         null
       ],
+      "act_3_quiet": [
+        "^The river landing is calm today; once the upstream boats arrive we can set out the trade tray. ",
+        "#",
+        "^speaker:otter ",
+        "/#",
+        "#",
+        "^line:a36.ferry.act3_quiet",
+        "/#",
+        "\n",
+        "end",
+        null
+      ],
       "act_6_hatched": [
         "^Come quick to the island! After the long rain, the dragon egg has hatched and a tiny dragon is peeking over the reeds! ",
         "#",
@@ -82,7 +94,7 @@
         null
       ],
       "act_6_routes": [
-        "^The courier leaves at nine and needs three hours each way — by fifteen hundred the bridge road brings the parcel home dry. ",
+        "^A courier leaving at nine for three hours each way returns at fifteen hundred — and in heavy rain only the bridge road keeps parcels dry! ",
         "#",
         "^speaker:otter ",
         "/#",
@@ -196,9 +208,48 @@
                 {
                   "b": [
                     "\n",
+                    "ev",
                     {
-                      "->": "act_3"
+                      "VAR?": "act_3_started"
                     },
+                    "/ev",
+                    [
+                      {
+                        "->": ".^.b",
+                        "c": true
+                      },
+                      {
+                        "b": [
+                          "\n",
+                          {
+                            "->": "act_3_active"
+                          },
+                          {
+                            "->": ".^.^.^.6"
+                          },
+                          null
+                        ]
+                      }
+                    ],
+                    [
+                      {
+                        "->": ".^.b"
+                      },
+                      {
+                        "b": [
+                          "\n",
+                          {
+                            "->": "act_3_quiet"
+                          },
+                          {
+                            "->": ".^.^.^.6"
+                          },
+                          null
+                        ]
+                      }
+                    ],
+                    "nop",
+                    "\n",
                     {
                       "->": ".^.^.^.6"
                     },

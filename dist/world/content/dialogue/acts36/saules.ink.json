@@ -16,7 +16,7 @@
     ],
     "done",
     {
-      "act_3": [
+      "act_3_active": [
         [
           "^Letters drift both ways down the river now! Compare our words for water, bridge, and river on the post board. ",
           "#",
@@ -69,8 +69,20 @@
         ],
         null
       ],
-      "act_6_after": [
-        "^Your warning arrived before dawn! After the rain cleared, a tall grey heron walked right along our landing path. ",
+      "act_3_quiet": [
+        "^The stone quay is quiet today; bring a letter downstream whenever Willowbank begins the river exchange. ",
+        "#",
+        "^speaker:leon ",
+        "/#",
+        "#",
+        "^line:a36.saules.act3_quiet",
+        "/#",
+        "\n",
+        "end",
+        null
+      ],
+      "act_6_heron": [
+        "^Your first parcel reached Les Saules! And this morning a tall grey heron walked right along our landing path. ",
         "#",
         "^speaker:leon ",
         "/#",
@@ -88,6 +100,18 @@
         "/#",
         "#",
         "^line:a36.saules.act6_plan",
+        "/#",
+        "\n",
+        "end",
+        null
+      ],
+      "act_6_warned_beat": [
+        "^Your warning arrived before dawn! The boats are tied high and dry until the water drops. ",
+        "#",
+        "^speaker:leon ",
+        "/#",
+        "#",
+        "^line:a36.saules.act6_warned",
         "/#",
         "\n",
         "end",
@@ -119,6 +143,10 @@
         {
           "VAR=": "act_6_warned"
         },
+        false,
+        {
+          "VAR=": "act_6_journey"
+        },
         "/ev",
         "end",
         null
@@ -126,7 +154,7 @@
       "start": [
         "ev",
         {
-          "VAR?": "act_6_warned"
+          "VAR?": "act_6_journey"
         },
         "/ev",
         [
@@ -138,7 +166,7 @@
             "b": [
               "\n",
               {
-                "->": "act_6_after"
+                "->": "act_6_heron"
               },
               {
                 "->": "start.5"
@@ -156,7 +184,7 @@
               "\n",
               "ev",
               {
-                "VAR?": "act_6_started"
+                "VAR?": "act_6_warned"
               },
               "/ev",
               [
@@ -168,7 +196,7 @@
                   "b": [
                     "\n",
                     {
-                      "->": "act_6_plan"
+                      "->": "act_6_warned_beat"
                     },
                     {
                       "->": ".^.^.^.6"
@@ -184,9 +212,87 @@
                 {
                   "b": [
                     "\n",
+                    "ev",
                     {
-                      "->": "act_3"
+                      "VAR?": "act_6_started"
                     },
+                    "/ev",
+                    [
+                      {
+                        "->": ".^.b",
+                        "c": true
+                      },
+                      {
+                        "b": [
+                          "\n",
+                          {
+                            "->": "act_6_plan"
+                          },
+                          {
+                            "->": ".^.^.^.6"
+                          },
+                          null
+                        ]
+                      }
+                    ],
+                    [
+                      {
+                        "->": ".^.b"
+                      },
+                      {
+                        "b": [
+                          "\n",
+                          "ev",
+                          {
+                            "VAR?": "act_3_started"
+                          },
+                          "/ev",
+                          [
+                            {
+                              "->": ".^.b",
+                              "c": true
+                            },
+                            {
+                              "b": [
+                                "\n",
+                                {
+                                  "->": "act_3_active"
+                                },
+                                {
+                                  "->": ".^.^.^.6"
+                                },
+                                null
+                              ]
+                            }
+                          ],
+                          [
+                            {
+                              "->": ".^.b"
+                            },
+                            {
+                              "b": [
+                                "\n",
+                                {
+                                  "->": "act_3_quiet"
+                                },
+                                {
+                                  "->": ".^.^.^.6"
+                                },
+                                null
+                              ]
+                            }
+                          ],
+                          "nop",
+                          "\n",
+                          {
+                            "->": ".^.^.^.6"
+                          },
+                          null
+                        ]
+                      }
+                    ],
+                    "nop",
+                    "\n",
                     {
                       "->": ".^.^.^.6"
                     },

@@ -16,7 +16,7 @@
     ],
     "done",
     {
-      "act_3": [
+      "act_3_active": [
         [
           "^My grandmother's ribbons mark the dry high ford — forty-five minutes from the gate if you follow the ridge. ",
           "#",
@@ -67,6 +67,18 @@
             ]
           }
         ],
+        null
+      ],
+      "act_3_quiet": [
+        "^Faded ribbons still flutter along the high pasture gate, waiting for an upstream walk. ",
+        "#",
+        "^speaker:bramble ",
+        "/#",
+        "#",
+        "^line:a36.ribbon.act3_quiet",
+        "/#",
+        "\n",
+        "end",
         null
       ],
       "act_4": [
@@ -184,9 +196,48 @@
                 {
                   "b": [
                     "\n",
+                    "ev",
                     {
-                      "->": "act_3"
+                      "VAR?": "act_3_started"
                     },
+                    "/ev",
+                    [
+                      {
+                        "->": ".^.b",
+                        "c": true
+                      },
+                      {
+                        "b": [
+                          "\n",
+                          {
+                            "->": "act_3_active"
+                          },
+                          {
+                            "->": ".^.^.^.6"
+                          },
+                          null
+                        ]
+                      }
+                    ],
+                    [
+                      {
+                        "->": ".^.b"
+                      },
+                      {
+                        "b": [
+                          "\n",
+                          {
+                            "->": "act_3_quiet"
+                          },
+                          {
+                            "->": ".^.^.^.6"
+                          },
+                          null
+                        ]
+                      }
+                    ],
+                    "nop",
+                    "\n",
                     {
                       "->": ".^.^.^.6"
                     },

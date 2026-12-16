@@ -10,15 +10,15 @@
     },
     {
       "type": "walk",
-      "actor": "hollis",
+      "actor": "dot",
       "to": "MarshPost",
       "ms": 1200
     },
     {
       "type": "line",
-      "speaker": "hollis",
+      "speaker": "narrator",
       "line": "a36.cutscene.act6.1",
-      "text": "Warned in time. You kept the flood post and read the valley carefully."
+      "text": "Hollis arrives at the flood post after the first parcel sails: warned in time."
     },
     {
       "type": "camera",

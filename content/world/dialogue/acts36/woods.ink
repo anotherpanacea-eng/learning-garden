@@ -20,28 +20,28 @@ VAR act_6_warned = false
 }
 
 === act_3 ===
-The high pine ridge stays dry even when the valley floor turns muddy! #speaker:wick #line:a36.woods.act3_1
+The high pine ridge stays dry even when the valley floor turns muddy! #speaker:guide #line:a36.woods.act3_1
 + [Does the high path meet Bramble's ribbons? #line:a36.woods.choice.ribbons]
   -> ribbon_link
 + [Are the owls watching the brook? #line:a36.woods.choice.owls]
   -> owl_watch
 
 === ribbon_link ===
-Yes! Follow the faded ribbons up from the gate whenever the low ford rises. #speaker:wick #line:a36.woods.act3_ribbons
+Yes! Follow the faded ribbons up from the gate whenever the low ford rises. #speaker:guide #line:a36.woods.act3_ribbons
 -> END
 
 === owl_watch ===
-They hear the rain upstream long before the first drops reach our roof. #speaker:wick #line:a36.woods.act3_owls
+They hear the rain upstream long before the first drops reach our roof. #speaker:guide #line:a36.woods.act3_owls
 -> END
 
 === act_4 ===
-Leaves hold raindrops like tiny cups before the water reaches the slope below. #speaker:wick #line:a36.woods.act4_1
+Leaves hold raindrops like tiny cups before the water reaches the slope below. #speaker:guide #line:a36.woods.act4_1
 -> END
 
 === act_5 ===
-Tonight the sky above the clearing is crisp enough for a sky-watching circle! #speaker:wick #line:a36.woods.act5_1
+Tonight the sky above the clearing is crisp enough for a sky-watching circle! #speaker:guide #line:a36.woods.act5_1
 -> END
 
 === act_6 ===
-After the long rain, the pine trails smell fresh and the brook is singing steadily again. #speaker:wick #line:a36.woods.act6_1
+After the long rain, the pine trails smell fresh and the brook is singing steadily again. #speaker:guide #line:a36.woods.act6_1
 -> END

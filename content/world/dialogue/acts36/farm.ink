@@ -15,20 +15,28 @@ VAR act_6_ended = false
     { act_4_started:
       -> act_4
     - else:
-      -> act_3
+      { act_3_started:
+        -> act_3_active
+      - else:
+        -> act_3_before
+      }
     }
   }
 }
 
-=== act_3 ===
-Three pages are dry on the farmhouse table, and Vadoalto's boats are waiting by the landing! #speaker:pip #line:a36.farm.act3_1
-+ [Who wrote the dry pages? #line:a36.farm.choice.hollis]
-  -> hollis_clue
+=== act_3_before ===
+The upstream letter is sealed on the farmhouse table whenever you feel ready to open Act Three. #speaker:pip #line:a36.farm.act3_before
+-> END
+
+=== act_3_active ===
+Flat wide boats from Vadoalto are waiting by the landing, and Page Three is still folded away until the exchange comes home! #speaker:pip #line:a36.farm.act3_1
++ [Who wrote the Keeper pages? #line:a36.farm.choice.keeper]
+  -> keeper_clue
 + [Let us pack seedlings for the river. #line:a36.farm.choice.pack]
   -> pack_seedlings
 
-=== hollis_clue ===
-Page Three will tell us once the river exchange comes home across Willow Bridge. #speaker:pip #line:a36.farm.act3_hollis
+=== keeper_clue ===
+We will find out the Keeper's name once we share three chapters across Willow Bridge and open Page Three. #speaker:pip #line:a36.farm.act3_keeper
 -> END
 
 === pack_seedlings ===
@@ -40,7 +48,7 @@ The town has two stories about the flood, and everyone keeps checking the low or
 -> END
 
 === act_5 ===
-Now it is our turn to keep a question of our own — make something, change it, and write down its limit. #speaker:pip #line:a36.farm.act5_1
+Now it is our turn to keep a question of our own — make something, decide whether to revise or keep it, and write down its limit. #speaker:pip #line:a36.farm.act5_1
 -> END
 
 === act_6 ===

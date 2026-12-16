@@ -10,7 +10,7 @@
     },
     {
       "type": "walk",
-      "actor": "dot",
+      "actor": "guide",
       "to": "LibraryDoor",
       "ms": 1100
     },
@@ -22,15 +22,15 @@
     },
     {
       "type": "react",
-      "actor": "dot",
+      "actor": "guide",
       "pose": "write",
       "ms": 900
     },
     {
       "type": "line",
-      "speaker": "dot",
+      "speaker": "guide",
       "line": "a36.cutscene.act4.2",
-      "text": "I am keeping my old guess visible and writing underneath: it could be the rain and the Sponge together."
+      "text": "My first guess went past what we had seen. I am leaving it visible and writing underneath: it could be the rain and the Sponge together."
     },
     {
       "type": "wait",

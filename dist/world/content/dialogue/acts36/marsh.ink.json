@@ -93,13 +93,25 @@
         "end",
         null
       ],
-      "act_6": [
-        "^Hollis stood right by this flood post after the long rain and smiled: warned in time. ",
+      "act_6_hollis": [
+        "^After the first parcel sailed, Hollis stood right by this flood post and smiled: warned in time. ",
         "#",
-        "^speaker:hollis ",
+        "^speaker:narrator ",
         "/#",
         "#",
         "^line:a36.marsh.act6_1",
+        "/#",
+        "\n",
+        "end",
+        null
+      ],
+      "act_6_rain": [
+        "^The long rain is easing at last, and our warning reached every landing down the brook. ",
+        "#",
+        "^speaker:dot ",
+        "/#",
+        "#",
+        "^line:a36.marsh.act6_rain",
         "/#",
         "\n",
         "end",
@@ -131,6 +143,10 @@
         {
           "VAR=": "act_6_warned"
         },
+        false,
+        {
+          "VAR=": "act_6_journey"
+        },
         "/ev",
         "end",
         null
@@ -150,7 +166,7 @@
       "start": [
         "ev",
         {
-          "VAR?": "act_6_warned"
+          "VAR?": "act_6_journey"
         },
         "/ev",
         [
@@ -162,7 +178,7 @@
             "b": [
               "\n",
               {
-                "->": "act_6"
+                "->": "act_6_hollis"
               },
               {
                 "->": "start.5"
@@ -180,7 +196,7 @@
               "\n",
               "ev",
               {
-                "VAR?": "act_5_started"
+                "VAR?": "act_6_warned"
               },
               "/ev",
               [
@@ -192,7 +208,7 @@
                   "b": [
                     "\n",
                     {
-                      "->": "act_5"
+                      "->": "act_6_rain"
                     },
                     {
                       "->": ".^.^.^.6"
@@ -210,7 +226,7 @@
                     "\n",
                     "ev",
                     {
-                      "VAR?": "act_4_started"
+                      "VAR?": "act_5_started"
                     },
                     "/ev",
                     [
@@ -222,7 +238,7 @@
                         "b": [
                           "\n",
                           {
-                            "->": "act_4"
+                            "->": "act_5"
                           },
                           {
                             "->": ".^.^.^.6"
@@ -238,9 +254,48 @@
                       {
                         "b": [
                           "\n",
+                          "ev",
                           {
-                            "->": "act_3"
+                            "VAR?": "act_4_started"
                           },
+                          "/ev",
+                          [
+                            {
+                              "->": ".^.b",
+                              "c": true
+                            },
+                            {
+                              "b": [
+                                "\n",
+                                {
+                                  "->": "act_4"
+                                },
+                                {
+                                  "->": ".^.^.^.6"
+                                },
+                                null
+                              ]
+                            }
+                          ],
+                          [
+                            {
+                              "->": ".^.b"
+                            },
+                            {
+                              "b": [
+                                "\n",
+                                {
+                                  "->": "act_3"
+                                },
+                                {
+                                  "->": ".^.^.^.6"
+                                },
+                                null
+                              ]
+                            }
+                          ],
+                          "nop",
+                          "\n",
                           {
                             "->": ".^.^.^.6"
                           },

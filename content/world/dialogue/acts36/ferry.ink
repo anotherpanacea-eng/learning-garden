@@ -11,11 +11,19 @@ VAR act_6_warned = false
   { act_6_started:
     -> act_6_routes
   - else:
-    -> act_3
+    { act_3_started:
+      -> act_3_active
+    - else:
+      -> act_3_quiet
+    }
   }
 }
 
-=== act_3 ===
+=== act_3_quiet ===
+The river landing is calm today; once the upstream boats arrive we can set out the trade tray. #speaker:otter #line:a36.ferry.act3_quiet
+-> END
+
+=== act_3_active ===
 Boats from Vadoalto tied up right beside my skiff! Trade rates are written clearly on the wooden tray. #speaker:otter #line:a36.ferry.act3_1
 + [How many apples trade for a loaf? #line:a36.ferry.choice.rate]
   -> rate_note
@@ -31,7 +39,7 @@ Warm and humming softly through the reeds! Whatever happens in the valley, we wi
 -> END
 
 === act_6_routes ===
-The courier leaves at nine and needs three hours each way — by fifteen hundred the bridge road brings the parcel home dry. #speaker:otter #line:a36.ferry.act6_routes
+A courier leaving at nine for three hours each way returns at fifteen hundred — and in heavy rain only the bridge road keeps parcels dry! #speaker:otter #line:a36.ferry.act6_routes
 -> END
 
 === act_6_hatched ===

@@ -16,9 +16,9 @@
     ],
     "done",
     {
-      "act_3": [
+      "act_3_active": [
         [
-          "^Three pages are dry on the farmhouse table, and Vadoalto's boats are waiting by the landing! ",
+          "^Flat wide boats from Vadoalto are waiting by the landing, and Page Three is still folded away until the exchange comes home! ",
           "#",
           "^speaker:pip ",
           "/#",
@@ -28,9 +28,9 @@
           "\n",
           "ev",
           "str",
-          "^Who wrote the dry pages? ",
+          "^Who wrote the Keeper pages? ",
           "#",
-          "^line:a36.farm.choice.hollis",
+          "^line:a36.farm.choice.keeper",
           "/#",
           "/str",
           "/ev",
@@ -54,7 +54,7 @@
             "c-0": [
               "\n",
               {
-                "->": "hollis_clue"
+                "->": "keeper_clue"
               },
               null
             ],
@@ -67,6 +67,18 @@
             ]
           }
         ],
+        null
+      ],
+      "act_3_before": [
+        "^The upstream letter is sealed on the farmhouse table whenever you feel ready to open Act Three. ",
+        "#",
+        "^speaker:pip ",
+        "/#",
+        "#",
+        "^line:a36.farm.act3_before",
+        "/#",
+        "\n",
+        "end",
         null
       ],
       "act_4": [
@@ -82,7 +94,7 @@
         null
       ],
       "act_5": [
-        "^Now it is our turn to keep a question of our own — make something, change it, and write down its limit. ",
+        "^Now it is our turn to keep a question of our own — make something, decide whether to revise or keep it, and write down its limit. ",
         "#",
         "^speaker:pip ",
         "/#",
@@ -127,13 +139,13 @@
         "end",
         null
       ],
-      "hollis_clue": [
-        "^Page Three will tell us once the river exchange comes home across Willow Bridge. ",
+      "keeper_clue": [
+        "^We will find out the Keeper's name once we share three chapters across Willow Bridge and open Page Three. ",
         "#",
         "^speaker:pip ",
         "/#",
         "#",
-        "^line:a36.farm.act3_hollis",
+        "^line:a36.farm.act3_keeper",
         "/#",
         "\n",
         "end",
@@ -242,9 +254,48 @@
                       {
                         "b": [
                           "\n",
+                          "ev",
                           {
-                            "->": "act_3"
+                            "VAR?": "act_3_started"
                           },
+                          "/ev",
+                          [
+                            {
+                              "->": ".^.b",
+                              "c": true
+                            },
+                            {
+                              "b": [
+                                "\n",
+                                {
+                                  "->": "act_3_active"
+                                },
+                                {
+                                  "->": ".^.^.^.6"
+                                },
+                                null
+                              ]
+                            }
+                          ],
+                          [
+                            {
+                              "->": ".^.b"
+                            },
+                            {
+                              "b": [
+                                "\n",
+                                {
+                                  "->": "act_3_before"
+                                },
+                                {
+                                  "->": ".^.^.^.6"
+                                },
+                                null
+                              ]
+                            }
+                          ],
+                          "nop",
+                          "\n",
                           {
                             "->": ".^.^.^.6"
                           },

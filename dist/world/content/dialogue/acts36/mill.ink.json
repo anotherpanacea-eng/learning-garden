@@ -19,7 +19,7 @@
       "act_3": [
         "^Vadoalto's grain sacks keep the millstones humming every market week. ",
         "#",
-        "^speaker:miller ",
+        "^speaker:dot ",
         "/#",
         "#",
         "^line:a36.mill.act3_1",
@@ -32,7 +32,7 @@
         [
           "^Hollis kept forty years of flood marks on these stone pillars — compare the dates carefully before blaming the rain alone! ",
           "#",
-          "^speaker:miller ",
+          "^speaker:dot ",
           "/#",
           "#",
           "^line:a36.mill.act4_1",
@@ -82,9 +82,9 @@
         null
       ],
       "act_6_after": [
-        "^Warned in time! The flour stayed dry in the loft and the wheel turns clear again. ",
+        "^The warning reached us in time! The flour stayed dry in the loft and the mill wheel turns clear again. ",
         "#",
-        "^speaker:miller ",
+        "^speaker:dot ",
         "/#",
         "#",
         "^line:a36.mill.act6_after",
@@ -94,9 +94,9 @@
         null
       ],
       "act_6_prep": [
-        "^If high water arrives at six, our boards must be bolted in by five! Let us get the flour up to the loft. ",
+        "^High water reaches the mill at six, so we must start setting the timber boards no later than five! Let us lift the flour to the loft. ",
         "#",
-        "^speaker:miller ",
+        "^speaker:dot ",
         "/#",
         "#",
         "^line:a36.mill.act6_prep",
@@ -108,7 +108,7 @@
       "boards_note": [
         "^It takes a full hour to set the timber boards before high water reaches the wheel. ",
         "#",
-        "^speaker:miller ",
+        "^speaker:dot ",
         "/#",
         "#",
         "^line:a36.mill.act4_boards",
@@ -261,7 +261,7 @@
       "year22_note": [
         "^The marsh was drained into the low fields that season, and the water had nowhere soft left to pause. ",
         "#",
-        "^speaker:miller ",
+        "^speaker:dot ",
         "/#",
         "#",
         "^line:a36.mill.act4_year22",

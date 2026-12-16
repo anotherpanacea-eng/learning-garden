@@ -11,12 +11,7 @@
       "dy": 0
     },
     "LibraryDoor": {
-      "stop": "cafe",
-      "dx": -32,
-      "dy": 12
-    },
-    "FarmPorch": {
-      "stop": "farm",
+      "stop": "paris",
       "dx": 0,
       "dy": 0
     },
@@ -27,8 +22,8 @@
     },
     "IslandNest": {
       "stop": "ferry",
-      "dx": 48,
-      "dy": 32
+      "dx": 96,
+      "dy": 240
     },
     "RibbonFork": {
       "stop": "ribbon",
@@ -57,6 +52,11 @@
     },
     "WoodsClearing": {
       "stop": "woods",
+      "dx": 0,
+      "dy": 0
+    },
+    "FarmGate": {
+      "stop": "farm",
       "dx": 0,
       "dy": 0
     }

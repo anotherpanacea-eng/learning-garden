@@ -1,20 +1,25 @@
 VAR act_4_started = false
 VAR act_5_started = false
 VAR act_6_warned = false
+VAR act_6_journey = false
 
 -> start
 
 === start ===
-{ act_6_warned:
-  -> act_6
+{ act_6_journey:
+  -> act_6_hollis
 - else:
-  { act_5_started:
-    -> act_5
+  { act_6_warned:
+    -> act_6_rain
   - else:
-    { act_4_started:
-      -> act_4
+    { act_5_started:
+      -> act_5
     - else:
-      -> act_3
+      { act_4_started:
+        -> act_4
+      - else:
+        -> act_3
+      }
     }
   }
 }
@@ -42,6 +47,10 @@ No — a tray model has no real river or clock. It helps us ask a sharper questi
 Keep watching the water marks and note what our simple notebook still cannot tell us. #speaker:dot #line:a36.marsh.act5_1
 -> END
 
-=== act_6 ===
-Hollis stood right by this flood post after the long rain and smiled: warned in time. #speaker:hollis #line:a36.marsh.act6_1
+=== act_6_rain ===
+The long rain is easing at last, and our warning reached every landing down the brook. #speaker:dot #line:a36.marsh.act6_rain
+-> END
+
+=== act_6_hollis ===
+After the first parcel sailed, Hollis stood right by this flood post and smiled: warned in time. #speaker:narrator #line:a36.marsh.act6_1
 -> END
