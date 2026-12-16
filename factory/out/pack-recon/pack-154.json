@@ -29,7 +29,7 @@
   "five_tests": {
     "need": {
       "status": "met",
-      "evidence": "Storm clean-up at the mill loft needs ramps, levers, and a hoist to lift flour sacks.",
+      "evidence": "For the Act II weekly market, grain sacks must be hoisted up to the mill loft door while Pip tests whether heavy sacks fall faster than light ones (Spec 154 Scene 2).",
       "path": "docs/specs/154-ramps-levers-hoist.md"
     },
     "handle": {

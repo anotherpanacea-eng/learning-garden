@@ -30,7 +30,7 @@
   "five_tests": {
     "need": {
       "status": "met",
-      "evidence": "Sorting pond and marsh creatures by observable traits builds a town field guide.",
+      "evidence": "Re-sorting the librarian's spilled creature cards and correcting Bramble's Act II dolphin poster motivate grouping living things by observable traits (Spec 175).",
       "path": "docs/specs/175-sorting-life.md"
     },
     "handle": {

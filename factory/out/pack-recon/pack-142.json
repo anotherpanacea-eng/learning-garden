@@ -6,7 +6,7 @@
     "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
   },
   "verdict": "fold",
-  "slice": "Act II S8 trackway table at Vadoalto ford (new stride-measurement rule on mud trackway tray)",
+  "slice": "Act II S8 trackway table proposed at Vadoalto ford (new stride-measurement rule on mud trackway tray; distinct from original stone-slab story)",
   "world_home": "vadoalto",
   "families": [
     "S8-II"
@@ -30,12 +30,12 @@
   "five_tests": {
     "need": {
       "status": "met",
-      "evidence": "Tracks in the damp clay by the ford invite measuring stride and inferring the walker.",
+      "evidence": "Three-toed hollows discovered in a stone slab raise how to read trackways (proposed fold adapts the practice mud trackway tray to vadoalto, noting the companion text says Vadoalto has no stone slab).",
       "path": "docs/specs/142-footprints-by-the-ford.md"
     },
     "handle": {
       "status": "met",
-      "evidence": "Top-down mud trackway tray with a movable ruler edge and stride markers.",
+      "evidence": "Top-down mud trackway practice tray with a movable ruler edge and stride markers.",
       "path": "docs/specs/142-footprints-by-the-ford.md"
     },
     "demonstration": {
