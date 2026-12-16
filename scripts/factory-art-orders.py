@@ -303,7 +303,13 @@ def generate_orders(
 
         output_slug = f"{slug}-pair" if len(order_assets) == 2 and slug.startswith("folk-") else slug
         base_id = f"ART-GEN-{slug}"
-        order_id = f"ART-GEN-{batch}-{slug}" if base_id in existing_order_ids else base_id
+        order_id = base_id
+        if order_id in existing_order_ids:
+            order_id = f"ART-GEN-{batch}-{slug}"
+            suffix = 2
+            while order_id in existing_order_ids:
+                order_id = f"ART-GEN-{batch}-{slug}-{suffix}"
+                suffix += 1
         existing_order_ids.add(order_id)
 
         inputs = {

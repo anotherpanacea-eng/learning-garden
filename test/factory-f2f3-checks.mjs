@@ -200,6 +200,15 @@ function runPy(scriptRel, args = []) {
     const rPond = runPy('scripts/factory-art-orders.py', ['--root', tmpOrders, '--batch', 'willowbank-pond', '--ignore-packed', '--out-dir', pondDir]);
     assert.equal(rPond.status, 0, rPond.stderr);
     assert.equal(readFileSync(join(pondDir, 'ART-GEN-reeds.json'), 'utf8'), reedBefore, 'Hand-authored order ART-GEN-reeds.json must never be overwritten');
+
+    // Double collision: when BOTH ART-GEN-reeds AND ART-GEN-pond-reeds already exist, generator allocates unique ART-GEN-pond-reeds-2!
+    const dupOrder = JSON.parse(reedBefore);
+    dupOrder.id = 'ART-GEN-pond-reeds';
+    writeFileSync(join(pondDir, 'ART-GEN-pond-reeds.json'), JSON.stringify(dupOrder));
+    const rDup = runPy('scripts/factory-art-orders.py', ['--root', tmpOrders, '--batch', 'pond', '--ignore-packed', '--dry-run']);
+    assert.equal(rDup.status, 0, rDup.stderr);
+    const reedsDupOrder = JSON.parse(rDup.stdout).orders.find(o => o.inputs.assets.includes('reeds'));
+    assert.equal(reedsDupOrder.id, 'ART-GEN-pond-reeds-2', `Expected globally unique fallback ID, got ${reedsDupOrder.id}`);
   } finally {
     rmSync(tmpOrders, {recursive: true, force: true});
   }
