@@ -139,6 +139,20 @@ def check_responsive_and_dialogue(browser, origin):
     }""")
     assert rot_choice_vis['tag'] == 'BUTTON' and rot_choice_vis['lineId'], rot_choice_vis
     assert rot_choice_vis['top'] >= rot_choice_vis['dTop'] - 2 and rot_choice_vis['bottom'] <= min(rot_choice_vis['dBottom'], rot_choice_vis['vh']) + 2, f'Rotated choice clipped at 568x320: {rot_choice_vis}'
+    # Also verify focusing #close-request outside #dialogue-strip stays visible on rotation (not scrolled offscreen)!
+    l_page.set_viewport_size({'width': 320, 'height': 568})
+    l_page.wait_for_timeout(100)
+    l_page.locator('#close-request').focus()
+    l_page.set_viewport_size({'width': 568, 'height': 320})
+    l_page.wait_for_timeout(150)
+    rot_close_vis = l_page.evaluate("""() => {
+        const d = document.getElementById('barn-request').getBoundingClientRect();
+        const el = document.activeElement;
+        const r = el.getBoundingClientRect();
+        return {id: el.id, top: r.top, bottom: r.bottom, dTop: d.top, dBottom: d.bottom, vh: window.innerHeight};
+    }""")
+    assert rot_close_vis['id'] == 'close-request', rot_close_vis
+    assert rot_close_vis['top'] >= rot_close_vis['dTop'] - 2 and rot_close_vis['bottom'] <= min(rot_close_vis['dBottom'], rot_close_vis['vh']) + 2, f'Focused #close-request scrolled offscreen on rotation: {rot_close_vis}'
     assert not l_errors, l_errors
     l_ctx.close()
 
@@ -309,6 +323,19 @@ def check_reduced_motion_and_offline(browser, origin):
     expect(page.locator('#cutscene-strip')).to_be_visible()
     expect(page.locator('#cutscene-line')).to_contain_text('The roof holds tight. Thank you!')
     assert page.evaluate('() => document.activeElement?.id') == 'cutscene-line'
+    # Focusing #repaint-site during active cutscene must stay visible after rotating to 568x320!
+    page.locator('#repaint-site').focus()
+    page.set_viewport_size({'width': 568, 'height': 320})
+    page.wait_for_timeout(150)
+    rot_repaint_vis = page.evaluate("""() => {
+        const d = document.getElementById('barn-request').getBoundingClientRect();
+        const el = document.activeElement;
+        const r = el.getBoundingClientRect();
+        return {id: el.id, top: r.top, bottom: r.bottom, dTop: d.top, dBottom: d.bottom, vh: window.innerHeight};
+    }""")
+    assert rot_repaint_vis['id'] == 'repaint-site', rot_repaint_vis
+    assert rot_repaint_vis['top'] >= rot_repaint_vis['dTop'] - 2 and rot_repaint_vis['bottom'] <= min(rot_repaint_vis['dBottom'], rot_repaint_vis['vh']) + 2, f'Focused #repaint-site clipped during cutscene rotation: {rot_repaint_vis}'
+    page.locator('#cutscene-line').focus()
     expect(page.locator('#cutscene-next')).to_be_visible()
     page.keyboard.press('Space')
     expect(page.locator('#cutscene-strip')).to_be_hidden()

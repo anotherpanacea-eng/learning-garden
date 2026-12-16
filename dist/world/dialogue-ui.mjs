@@ -176,8 +176,10 @@ export function attachDialogue({
   });
   window.addEventListener('resize', () => {
     if (!openState || !strip || strip.hidden) return;
-    const target = strip.contains(document.activeElement)
-      ? document.activeElement
+    const dialog = strip.closest?.('dialog');
+    const active = document.activeElement;
+    const target = active && active !== document.body && (dialog ? dialog.contains(active) : strip.contains(active))
+      ? active
       : (!choicesEl.hidden ? choicesEl.firstElementChild : textEl);
     target?.scrollIntoView?.({block: 'nearest', inline: 'nearest'});
   });

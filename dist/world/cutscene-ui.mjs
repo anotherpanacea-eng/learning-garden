@@ -197,7 +197,11 @@ export function attachCutscene({
   });
   window.addEventListener('resize', () => {
     if (!playing || !strip || strip.hidden) return;
-    const target = strip.contains(document.activeElement) ? document.activeElement : lineEl;
+    const dialog = strip.closest?.('dialog');
+    const active = document.activeElement;
+    const target = active && active !== document.body && (dialog ? dialog.contains(active) : strip.contains(active))
+      ? active
+      : lineEl;
     target?.scrollIntoView?.({block: 'nearest', inline: 'nearest'});
   });
 
