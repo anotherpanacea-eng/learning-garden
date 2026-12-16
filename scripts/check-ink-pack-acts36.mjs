@@ -112,33 +112,36 @@ export function validateCompiledInkExact(file, extractedOrdered, compiledJson, s
     errors.push(`${file}: compiled JSON must be Ink v21 with root array`);
     return;
   }
-  // Exact instruction-level CFG cycle checker on compiled Ink JSON (syntax-independent, zero heuristic exemptions).
-  // Indexes every container (array) by its exact Ink path so any absolute or relative (`.`/`^`) divert resolves
-  // to an exact container/instruction node, then checks the resulting CFG for any directed cycle via 3-color DFS.
-  const containers = new Map(); // exact Ink path string -> array node
-  const aliasPaths = new Map(); // '#n' named container alias -> full Ink path
-  const isMetaTail = v => v === null || (Boolean(v) && typeof v === 'object' && !Array.isArray(v) && !('->' in v) && !('*' in v) && !('^->' in v) && !('VAR=' in v));
+  // Formal instruction-level CFG cycle & target checker on compiled Ink JSON:
+  // Every unique container array has one canonical ID, explicit entry (C/0) and exit (exit:C) nodes,
+  // recursive multi-level fallthrough edges, strict instruction bounds, and rejection of tunnel/function/external opcodes.
+  const containers = new Map(); // Ink path (including '#n' aliases) -> array
+  const arrayToCanon = new Map(); // array identity -> canonical Ink path
+  const isMetaTail = v => v === null || (Boolean(v) && typeof v === 'object' && !Array.isArray(v)
+    && !('->' in v) && !('*' in v) && !('^->' in v) && !('VAR=' in v) && !('->t->' in v) && !('f()' in v) && !('x()' in v));
+  const limitOf = arr => (arr.length > 0 && isMetaTail(arr[arr.length - 1]) ? arr.length - 1 : arr.length);
+
   function indexContainers(node, pathParts = []) {
-    if (Array.isArray(node)) {
-      const key = pathParts.join('.');
-      containers.set(key, node);
-      const tail = node[node.length - 1];
-      if (tail && typeof tail === 'object' && isMetaTail(tail)) {
-        if (typeof tail['#n'] === 'string') {
-          const parentKey = pathParts.slice(0, -1).join('.');
-          const namedKey = parentKey ? `${parentKey}.${tail['#n']}` : tail['#n'];
-          containers.set(namedKey, node);
-          aliasPaths.set(key, namedKey);
-        }
-        for (const [k, v] of Object.entries(tail)) {
-          if (k.startsWith('#') || k === 'listDefs') continue;
-          if (Array.isArray(v)) indexContainers(v, [...pathParts, k]);
-        }
+    if (!Array.isArray(node)) return;
+    const key = pathParts.join('.');
+    const tail = node[node.length - 1];
+    let canon = key;
+    if (tail && typeof tail === 'object' && isMetaTail(tail) && typeof tail['#n'] === 'string') {
+      const parentKey = pathParts.slice(0, -1).join('.');
+      canon = parentKey ? `${parentKey}.${tail['#n']}` : tail['#n'];
+      containers.set(canon, node);
+    }
+    containers.set(key, node);
+    if (!arrayToCanon.has(node)) arrayToCanon.set(node, canon);
+    if (tail && typeof tail === 'object' && isMetaTail(tail)) {
+      for (const [k, v] of Object.entries(tail)) {
+        if (k.startsWith('#') || k === 'listDefs') continue;
+        if (Array.isArray(v)) indexContainers(v, [...pathParts, k]);
       }
-      const limit = node.length > 0 && isMetaTail(tail) ? node.length - 1 : node.length;
-      for (let i = 0; i < limit; i++) {
-        if (Array.isArray(node[i])) indexContainers(node[i], [...pathParts, String(i)]);
-      }
+    }
+    const limit = limitOf(node);
+    for (let i = 0; i < limit; i++) {
+      if (Array.isArray(node[i])) indexContainers(node[i], [...pathParts, String(i)]);
     }
   }
   indexContainers(compiledJson.root, []);
@@ -159,12 +162,19 @@ export function validateCompiledInkExact(file, extractedOrdered, compiledJson, s
       parts = rawTarget.split('.').filter(Boolean);
     }
     const full = parts.join('.');
-    if (containers.has(full)) return {container: full, idx: 0};
-    // Target may point to an instruction index inside a container (e.g. 'door_note.0' or 'act_4.9').
+    if (containers.has(full)) {
+      const arr = containers.get(full);
+      return {container: arrayToCanon.get(arr), idx: 0};
+    }
     if (parts.length >= 2 && /^\d+$/.test(parts[parts.length - 1])) {
       const idx = Number(parts[parts.length - 1]);
       const parent = parts.slice(0, -1).join('.');
-      if (containers.has(parent)) return {container: parent, idx};
+      if (containers.has(parent)) {
+        const arr = containers.get(parent);
+        if (idx >= 0 && idx < limitOf(arr)) {
+          return {container: arrayToCanon.get(arr), idx};
+        }
+      }
     }
     return null;
   }
@@ -174,57 +184,62 @@ export function validateCompiledInkExact(file, extractedOrdered, compiledJson, s
     if (!cfg.has(u)) cfg.set(u, new Set());
     cfg.get(u).add(v);
   };
-  for (const [cPath, arr] of containers.entries()) {
+  for (const [arr, cPath] of arrayToCanon.entries()) {
     const cParts = cPath ? cPath.split('.') : [];
-    const limit = arr.length > 0 && isMetaTail(arr[arr.length - 1]) ? arr.length - 1 : arr.length;
+    const limit = limitOf(arr);
+    const exitNode = `exit:${cPath}`;
+    if (!cfg.has(exitNode)) cfg.set(exitNode, new Set());
+    if (limit === 0) {
+      addCfgEdge(`${cPath}/0`, exitNode);
+      continue;
+    }
     for (let i = 0; i < limit; i++) {
       const nodeId = `${cPath}/${i}`;
+      const nextNode = i + 1 < limit ? `${cPath}/${i + 1}` : exitNode;
       if (!cfg.has(nodeId)) cfg.set(nodeId, new Set());
       const item = arr[i];
       if (item === 'end' || item === 'done') continue;
-      if (Array.isArray(item)) {
-        const childPath = cPath ? `${cPath}.${i}` : String(i);
-        const canonicalChild = aliasPaths.get(childPath) ?? childPath;
-        const childArr = containers.get(canonicalChild);
-        const childLimit = childArr
-          ? (childArr.length > 0 && isMetaTail(childArr[childArr.length - 1]) ? childArr.length - 1 : childArr.length)
-          : 0;
-        if (childArr && childLimit > 0) {
-          addCfgEdge(nodeId, `${canonicalChild}/0`);
-          // Model child-container fallthrough exit to parent's next instruction!
-          const lastItem = childArr[childLimit - 1];
-          const hardStop = lastItem === 'end' || lastItem === 'done'
-            || (lastItem && typeof lastItem === 'object' && typeof lastItem['->'] === 'string' && !lastItem.c && !lastItem['*']);
-          if (!hardStop && i + 1 < limit) {
-            addCfgEdge(`${canonicalChild}/${childLimit - 1}`, `${cPath}/${i + 1}`);
-          }
-        } else if (i + 1 < limit) {
-          addCfgEdge(nodeId, `${cPath}/${i + 1}`);
-        }
+      if (item === '->->') {
+        errors.push(`${file}: compiled tunnel return '->->' is disallowed`);
         continue;
       }
-      if (item && typeof item === 'object' && typeof item['->'] === 'string') {
-        if (item.var) {
-          errors.push(`${file}: compiled variable divert '${item['->']}' is disallowed`);
+      if (Array.isArray(item)) {
+        const childCanon = arrayToCanon.get(item);
+        addCfgEdge(nodeId, `${childCanon}/0`);
+        addCfgEdge(`exit:${childCanon}`, nextNode);
+        continue;
+      }
+      if (item && typeof item === 'object') {
+        if ('->t->' in item || 'f()' in item || 'x()' in item || '^->' in item) {
+          errors.push(`${file}: unsupported compiled control-flow instruction (${Object.keys(item).join(',')})`);
           continue;
         }
-        const resolved = resolveInkTarget([...cParts, String(i)], item['->']);
-        if (resolved) {
-          addCfgEdge(nodeId, `${resolved.container}/${resolved.idx}`);
-        } else {
-          errors.push(`${file}: unresolved compiled divert target '${item['->']}'`);
+        if (typeof item['->'] === 'string') {
+          if (item.var) {
+            errors.push(`${file}: compiled variable divert '${item['->']}' is disallowed`);
+            continue;
+          }
+          const resolved = resolveInkTarget([...cParts, String(i)], item['->']);
+          if (resolved) {
+            addCfgEdge(nodeId, `${resolved.container}/${resolved.idx}`);
+          } else {
+            errors.push(`${file}: unresolved or out-of-bounds compiled divert target '${item['->']}'`);
+          }
+          if (item.c || item['*']) addCfgEdge(nodeId, nextNode);
+          continue;
         }
-        // Conditional divert (`c: true`) or choice point (`*`) can also fall through to i + 1.
-        if ((item.c || item['*']) && i + 1 < limit) addCfgEdge(nodeId, `${cPath}/${i + 1}`);
-        continue;
+        if (typeof item['*'] === 'string') {
+          const resolved = resolveInkTarget([...cParts, String(i)], item['*']);
+          if (resolved) {
+            addCfgEdge(nodeId, `${resolved.container}/${resolved.idx}`);
+          } else {
+            errors.push(`${file}: unresolved compiled choice target '${item['*']}'`);
+          }
+          addCfgEdge(nodeId, nextNode);
+          continue;
+        }
       }
-      if (item && typeof item === 'object' && typeof item['*'] === 'string') {
-        const resolved = resolveInkTarget([...cParts, String(i)], item['*']);
-        if (resolved) addCfgEdge(nodeId, `${resolved.container}/${resolved.idx}`);
-        if (i + 1 < limit) addCfgEdge(nodeId, `${cPath}/${i + 1}`);
-        continue;
-      }
-      if (i + 1 < limit) addCfgEdge(nodeId, `${cPath}/${i + 1}`);
+      addCfgEdge(nodeId, nextNode);
     }
   }
   const cCol = new Map();

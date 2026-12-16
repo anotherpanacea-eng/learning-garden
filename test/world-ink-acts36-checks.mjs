@@ -164,6 +164,44 @@ Hello. #speaker:pip #line:s.ok
   const e16 = [];
   validateCompiledInkExact('cafe-fallthrough-loop.ink', new Map(), cafeFall, speakers, e16);
   assert.ok(e16.some(e => e.includes('compiled cyclic divert')), 'Must catch nested container fallthrough loop');
+
+  // Deep multi-level nested exit loop, aliased '#n' container loop, out-of-bounds target, missing choice, tunnel & function calls!
+  const loadCafe = () => JSON.parse(readFileSync(fileURLToPath(new URL('../dist/world/content/dialogue/acts36/cafe.ink.json', import.meta.url)), 'utf8'));
+  const deepMut = loadCafe();
+  deepMut.root[2].door_note.splice(8, 1, [['nop', null], null], {'->': 'door_note.8.0'});
+  const e17 = [];
+  validateCompiledInkExact('cafe-deep.ink', new Map(), deepMut, speakers, e17);
+  assert.ok(e17.some(e => e.includes('compiled cyclic divert')), 'Must catch multi-level nested container fallthrough loop');
+
+  const aliasMut = loadCafe();
+  aliasMut.root[2].door_note.splice(8, 1, ['nop', {'#n': 'inner'}], {'->': 'door_note.8'});
+  const e18 = [];
+  validateCompiledInkExact('cafe-alias.ink', new Map(), aliasMut, speakers, e18);
+  assert.ok(e18.some(e => e.includes('compiled cyclic divert')), 'Must catch aliased #n container fallthrough loop');
+
+  const oobMut = loadCafe();
+  oobMut.root[2].door_note[8] = {'->': 'door_note.999'};
+  const e19 = [];
+  validateCompiledInkExact('cafe-oob.ink', new Map(), oobMut, speakers, e19);
+  assert.ok(e19.some(e => e.includes('out-of-bounds')), 'Must reject out-of-bounds compiled divert target');
+
+  const badChoiceMut = loadCafe();
+  badChoiceMut.root[2].door_note[8] = {'*': 'missing_target'};
+  const e20 = [];
+  validateCompiledInkExact('cafe-badchoice.ink', new Map(), badChoiceMut, speakers, e20);
+  assert.ok(e20.some(e => e.includes('unresolved compiled choice target')), 'Must reject unresolved compiled choice target');
+
+  const tunnelMut = loadCafe();
+  tunnelMut.root[2].door_note[8] = {'->t->': 'door_note.8'};
+  const e21 = [];
+  validateCompiledInkExact('cafe-tunnel.ink', new Map(), tunnelMut, speakers, e21);
+  assert.ok(e21.some(e => e.includes('unsupported compiled control-flow')), 'Must reject compiled tunnel divert');
+
+  const funcMut = loadCafe();
+  funcMut.root[2].door_note[8] = {'f()': 'door_note.8'};
+  const e22 = [];
+  validateCompiledInkExact('cafe-func.ink', new Map(), funcMut, speakers, e22);
+  assert.ok(e22.some(e => e.includes('unsupported compiled control-flow')), 'Must reject compiled function call');
 }
 
 // Negative 5: duplicate cutscene ID & invalid marker stop caught.
