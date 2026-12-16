@@ -1,6 +1,6 @@
 /* Generated for dist/world by scripts/build-world-offline.mjs. */
 const generation = {
-  "fingerprint": "cd9bc77a288f87f1527c956272b74bc681dbae3de0f5f762b2a3731753378235",
+  "fingerprint": "42ea33f15a22d2dba4721484dc5d2da3d57a06bab05aa5dd3fb9ee48e300781e",
   "assets": [
     [
       "../act-two-content.mjs",
@@ -312,7 +312,7 @@ const generation = {
     ],
     [
       "dialogue-core.mjs",
-      "3912cbc607eb1ba6e9545116756ebd75f641661f1f20d304d71dae5c076d709f"
+      "d4e32802ca104ffa955932ffe570e73eff58f661fc054fdfda5e1d4f83c12e2c"
     ],
     [
       "dialogue-ui.mjs",

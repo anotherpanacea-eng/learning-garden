@@ -22,9 +22,10 @@ const BOOLEAN_WORLD_VARS = new Set([
 const LINE_ID_RE = /^[a-z0-9]+(?:\.[a-z0-9_]+)+$/;
 
 export function projectWorldVars(round) {
+  const rawSchool = typeof round?.school === 'string' ? round.school : '';
   return Object.freeze({
     barn_mended: round?.isMended?.('barn') === true,
-    school: typeof round?.school === 'string' ? round.school : '',
+    school: SCHOOL_DOMAIN.includes(rawSchool) ? rawSchool : '',
     story_page: round?.story?.page === true,
     story_celebrated: round?.story?.celebrated === true,
     mail_delivered: Boolean(round?.mail?.delivered),
@@ -51,8 +52,13 @@ export function openDialogue(compiledJson, worldVars = {}) {
   const story = new Story(compiledJson);
   const vars = worldVars && typeof worldVars === 'object' ? worldVars : {};
   for (const name of WORLD_VAR_NAMES) {
-    if (story.variablesState.GlobalVariableExistsWithName(name) && Object.hasOwn(vars, name)) {
-      story.variablesState.$(name, vars[name]);
+    if (!story.variablesState.GlobalVariableExistsWithName(name)) continue;
+    if (name === 'school') {
+      const candidate = Object.hasOwn(vars, 'school') && typeof vars.school === 'string' ? vars.school : '';
+      story.variablesState.$('school', SCHOOL_DOMAIN.includes(candidate) ? candidate : '');
+    } else {
+      const candidate = Object.hasOwn(vars, name) ? vars[name] === true : false;
+      story.variablesState.$(name, candidate);
     }
   }
 
@@ -491,30 +497,38 @@ function checkStaticInk(sourceText, allowedWorldVars, eventSet, errors) {
   for (let i = 0; i < lines.length; i++) {
     const raw = lines[i].replace(/\/\/.*$/, '').trim();
     if (!raw) continue;
-    // Strip leading weave gather/choice markers (e.g. `- CONST ...`, `- (g) ~ temp ...`) so weave-prefixed declarations cannot bypass checks.
-    const stmt = raw.replace(/^(?:[-+*]+\s*(?:\([A-Za-z_][A-Za-z0-9_]*\)\s*)?)+/, '');
+    // Strip leading weave gather/choice markers including arbitrary Ink gather labels (`- ( g )`, `- (1g)`, etc.).
+    const stmt = raw.replace(/^(?:[-+*]+\s*(?:\([^)]*\)\s*)?)+/, '');
     const varDecl = stmt.match(/^VAR\s+([A-Za-z_][A-Za-z0-9_]*)\s*=(.*)$/);
     if (varDecl) {
       declaredVars.add(varDecl[1]);
-      if (/->/.test(varDecl[2])) {
+      const rhs = varDecl[2].trim();
+      if (/->/.test(rhs)) {
         errors.push(`Line ${i + 1}: divert-target variable '${varDecl[1]}' is disallowed`);
         unsafeFlow = true;
+      } else if (varDecl[1] === 'school') {
+        const sm = rhs.match(/^"([^"]*)"$/);
+        if (!sm || !SCHOOL_DOMAIN.includes(sm[1])) {
+          errors.push(`Line ${i + 1}: VAR 'school' default ${rhs} is outside validated SCHOOL_DOMAIN`);
+        }
+      } else if (BOOLEAN_WORLD_VARS.has(varDecl[1]) && rhs !== 'false' && rhs !== 'true') {
+        errors.push(`Line ${i + 1}: boolean world VAR '${varDecl[1]}' default ${rhs} must be true or false`);
       }
       continue;
     }
-    const listDecl = stmt.match(/^LIST\s+([A-Za-z_][A-Za-z0-9_]*)\s*=/);
+    const listDecl = stmt.match(/^LIST\s+([A-Za-z_][A-Za-z0-9_]*)\s*=/) ?? raw.match(/\bLIST\s+([A-Za-z_][A-Za-z0-9_]*)\s*=/);
     if (listDecl && allowedWorldVars.includes(listDecl[1])) {
       errors.push(`Line ${i + 1}: LIST '${listDecl[1]}' collides with imported world variable; declare with VAR`);
       unsafeFlow = true;
       continue;
     }
-    const constDecl = stmt.match(/^CONST\s+([A-Za-z_][A-Za-z0-9_]*)\s*=/);
+    const constDecl = stmt.match(/^CONST\s+([A-Za-z_][A-Za-z0-9_]*)\s*=/) ?? raw.match(/\bCONST\s+([A-Za-z_][A-Za-z0-9_]*)\s*=/);
     if (constDecl && allowedWorldVars.includes(constDecl[1])) {
       errors.push(`Line ${i + 1}: CONST '${constDecl[1]}' shadows imported world variable; declare with VAR`);
       unsafeFlow = true;
       continue;
     }
-    const tempDecl = stmt.match(/^~\s*temp\s+([A-Za-z_][A-Za-z0-9_]*)\b/);
+    const tempDecl = stmt.match(/^~\s*temp\s+([A-Za-z_][A-Za-z0-9_]*)\b/) ?? raw.match(/~\s*temp\s+([A-Za-z_][A-Za-z0-9_]*)\b/);
     if (tempDecl && allowedWorldVars.includes(tempDecl[1])) {
       errors.push(`Line ${i + 1}: temp variable '${tempDecl[1]}' shadows imported world variable`);
       unsafeFlow = true;

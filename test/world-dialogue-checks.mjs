@@ -122,14 +122,14 @@ const markers = loadMapMarkers(ROOT);
   // Live temporary mended barn + carried-only mail (not delivered) + quay kept + story flags.
   const live = {
     isMended: id => id === 'barn',
-    school: 'star',
+    school: 'water',
     story: {page: true, celebrated: false, market: true, birthday: false},
     mail: {carried: true, delivered: false},
     quay: {kept: true},
   };
   const vars = projectWorldVars(live);
   assert.equal(vars.barn_mended, true);
-  assert.equal(vars.school, 'star');
+  assert.equal(vars.school, 'water');
   assert.equal(vars.story_page, true);
   assert.equal(vars.story_celebrated, false);
   assert.equal(vars.mail_delivered, false); // carried-only mail stays false
@@ -383,6 +383,23 @@ Second. #speaker:barn #line:test.b
   const guardedKnotJson = JSON.parse(compileInkSource(guardedKnotInk));
   const gkRunner = openDialogue(guardedKnotJson, {barn_mended: true}, 'start');
   assert.deepEqual(gkRunner.next(), {type: 'done', events: []}, 'openDialogue must ignore unvalidated direct knot entry and run strictly from validated root');
+
+  // Pass 13 regressions: spaced/digit-prefixed named-gather CONST declarations (`- ( g )`, `- (1g)`) are rejected,
+  // and out-of-domain world variable defaults / inputs (e.g. school = "star") are rejected in validation and clamped at runtime!
+  for (const labelGatherConst of [
+    '- ( g ) CONST barn_mended = true\n{barn_mended: -> fixed}\n-> END\n=== fixed ===\nFixed! #speaker:barn #line:t.fixed\n-> END\n',
+    '- (1g) CONST barn_mended = true\n{barn_mended: -> fixed}\n-> END\n=== fixed ===\nFixed! #speaker:barn #line:t.fixed\n-> END\n',
+  ]) {
+    const lgcJson = JSON.parse(compileInkSource(labelGatherConst));
+    assert.ok(validateDialogue(labelGatherConst, lgcJson, {speakers}).some(e => e.includes("CONST 'barn_mended'")));
+    assert.throws(() => extractDialogueStrings(lgcJson, labelGatherConst), /CONST 'barn_mended'/);
+  }
+  const starSchoolInk = 'VAR school = "star"\n{school == "star":\nUncatalogued. #event:open.barn_request\n}\n-> END\n';
+  const starSchoolJson = JSON.parse(compileInkSource(starSchoolInk));
+  assert.ok(validateDialogue(starSchoolInk, starSchoolJson, {speakers}).some(e => e.includes('SCHOOL_DOMAIN')));
+  assert.equal(projectWorldVars({school: 'star'}).school, '');
+  assert.deepEqual(openDialogue(starSchoolJson).next(), {type: 'done', events: []});
+  assert.deepEqual(openDialogue(starSchoolJson, {school: 'star'}).next(), {type: 'done', events: []});
 
   const condRootFallthrough = 'VAR barn_mended = false\nHi. #speaker:barn #line:test.crf #event:open.barn_request\n{barn_mended: -> END}\n';
   assert.ok(validateDialogue(condRootFallthrough, JSON.parse(compileInkSource(condRootFallthrough)), {speakers}).some(e => e.includes("without reaching explicit '-> END'")));
