@@ -106,6 +106,24 @@ Hello. #speaker:pip #line:s.ok
   const e10 = [];
   validateCompiledInkExact('compiled-cycle.ink', new Map(), {inkVersion: 21, root: [['ev', '->'], {start: [{'->': 'start'}]}]}, speakers, e10);
   assert.ok(e10.some(e => e.includes('compiled cyclic divert')), 'Must catch cyclic divert in compiled JSON directly');
+
+  // Conditional branch container (`b`) divert back to enclosing knot caught on real compiled cafe.ink.json!
+  const {readFileSync} = await import('node:fs');
+  const {fileURLToPath} = await import('node:url');
+  const cafeMut = JSON.parse(readFileSync(fileURLToPath(new URL('../dist/world/content/dialogue/acts36/cafe.ink.json', import.meta.url)), 'utf8'));
+  // Redirect the conditional `b` branch inside `start` back to `start`.
+  function redirectFirstAct3(node) {
+    if (Array.isArray(node)) { for (const x of node) if (redirectFirstAct3(x)) return true; return false; }
+    if (node && typeof node === 'object') {
+      if (node['->'] === 'act_3') { node['->'] = 'start'; return true; }
+      for (const v of Object.values(node)) if (redirectFirstAct3(v)) return true;
+    }
+    return false;
+  }
+  assert.equal(redirectFirstAct3(cafeMut.root[2].start), true);
+  const e11 = [];
+  validateCompiledInkExact('cafe-branch-cycle.ink', new Map(), cafeMut, speakers, e11);
+  assert.ok(e11.some(e => e.includes('compiled cyclic divert')), 'Must catch compiled cycle inside conditional b container');
 }
 
 // Negative 5: duplicate cutscene ID & invalid marker stop caught.

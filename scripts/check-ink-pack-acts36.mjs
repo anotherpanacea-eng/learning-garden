@@ -129,9 +129,9 @@ export function validateCompiledInkExact(file, extractedOrdered, compiledJson, s
       }
       for (const [k, v] of Object.entries(node)) {
         if (v && typeof v === 'object') {
-          const isNamed = !k.startsWith('#') && !k.startsWith('c-') && !k.startsWith('g-') && k !== 'global decl' && k !== 'listDefs';
-          const nextOwner = isNamed ? (owner === '__root__' ? k : `${owner}.${k}`) : owner;
-          if (isNamed && !cAdj.has(nextOwner)) cAdj.set(nextOwner, new Set());
+          const isInternal = k === 'b' || k === 'f' || k === 'global decl' || k === 'listDefs' || k.startsWith('#') || k.startsWith('c-') || k.startsWith('g-');
+          const nextOwner = !isInternal ? (owner === '__root__' ? k : `${owner}.${k}`) : owner;
+          if (!isInternal && !cAdj.has(nextOwner)) cAdj.set(nextOwner, new Set());
           walkDiverts(v, nextOwner);
         }
       }
