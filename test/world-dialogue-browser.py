@@ -78,16 +78,48 @@ def check_branches_cutscene_and_repaint(browser, origin):
     context = browser.new_context(viewport={'width': 1024, 'height': 768}, service_workers='block', has_touch=True)
     page = context.new_page()
     page.set_default_timeout(12000)
-    page.add_init_script("speechSynthesis.getVoices = () => [{localService: true, lang: 'en-US'}]")
+    page.add_init_script("""
+        window.__speechLog = {started: 0, cancelled: 0};
+        window.SpeechSynthesisUtterance = function(text) { this.text = text; };
+        speechSynthesis.getVoices = () => [{localService: true, lang: 'en-US', name: 'Test Local'}];
+        speechSynthesis.speak = () => { window.__speechLog.started += 1; };
+        speechSynthesis.cancel = () => { window.__speechLog.cancelled += 1; };
+    """)
     errors = []
     page.on('pageerror', lambda err: errors.append(str(err)))
     page.goto(origin + '/world/')
     walking['start_visit'](page)
+    # Keep a real farm in IndexedDB (lg-world-farms) so we can verify dialogue & cutscene leave saved farm records untouched!
+    page.locator('#visit-keep').click()
+    page.locator('#new-farm-pictures').get_by_role('button', name='Choose Sunflower', exact=True).click()
+    page.locator('#confirm-farm').click()
+    expect(page.locator('#visit-status')).to_have_text('Farm saved.')
+
+    def read_saved_farms():
+        return page.evaluate("""async () => {
+            const db = await new Promise((resolve, reject) => {
+                const req = indexedDB.open('lg-world-farms', 1);
+                req.onsuccess = () => resolve(req.result);
+                req.onerror = () => reject(req.error);
+            });
+            try {
+                const rows = await new Promise((resolve, reject) => {
+                    const tx = db.transaction('farms', 'readonly');
+                    const req = tx.objectStore('farms').getAll();
+                    req.onsuccess = () => resolve(req.result);
+                    req.onerror = () => reject(req.error);
+                });
+                return JSON.stringify(rows);
+            } finally {
+                db.close();
+            }
+        }""")
 
     # Open barn dialog and verify resolved display speaker ('Farmer'), keyboard-only progression, Escape, Mute, and Branch B.
     reach(page, 264, 408, 'Talk to the neighbour')
     expect(page.locator('#barn-request')).to_be_visible()
-    saved_before = page.evaluate('() => JSON.stringify(Object.entries(localStorage).sort())')
+    saved_before = read_saved_farms()
+    assert '"progress"' in saved_before, f'Expected kept farm record in IndexedDB: {saved_before}'
     page.locator('#barn-talk').focus()
     page.keyboard.press('Enter')
     expect(page.locator('#dialogue-strip')).to_be_visible()
@@ -95,11 +127,13 @@ def check_branches_cutscene_and_repaint(browser, origin):
     expect(page.locator('#dialogue-text')).to_contain_text('Can you help mend my barn roof')
     assert page.evaluate('() => document.activeElement?.id') == 'dialogue-text'
 
-    # Trigger Hear then verify Mute preserves visible text and cancels active speech cleanly.
+    # Trigger Hear then verify Mute preserves visible text and invokes speechSynthesis.speak + cancel.
     page.locator('#dialogue-hear').click()
     page.locator('#barn-request [data-mute-world]').click()
     expect(page.locator('#dialogue-text')).to_contain_text('Can you help mend my barn roof')
-    assert page.evaluate('() => !speechSynthesis.speaking')
+    speech_log = page.evaluate('() => window.__speechLog')
+    assert speech_log['started'] >= 1, f'Expected Hear to start speechSynthesis.speak: {speech_log}'
+    assert speech_log['cancelled'] >= 1, f'Expected Mute to invoke speechSynthesis.cancel: {speech_log}'
 
     # Escape closes ONLY dialogue strip, returning focus to #barn-talk while #barn-request stays open.
     page.keyboard.press('Escape')
@@ -122,8 +156,8 @@ def check_branches_cutscene_and_repaint(browser, origin):
     expect(page.locator('#dialogue-strip')).to_be_hidden()
     assert page.evaluate('() => document.activeElement?.id') == 'barn-pictures'
 
-    # Dialogue leaves saved progress untouched.
-    assert page.evaluate('() => JSON.stringify(Object.entries(localStorage).sort())') == saved_before
+    # Dialogue leaves saved IndexedDB farm record completely untouched.
+    assert read_saved_farms() == saved_before
 
     # Branch B -> open.barn_request focuses #barn-pictures.
     page.locator('#barn-talk').click()
@@ -147,6 +181,9 @@ def check_branches_cutscene_and_repaint(browser, origin):
     page.locator('#cutscene-skip').click()
     expect(page.locator('#cutscene-strip')).to_be_hidden()
     assert page.evaluate('() => document.activeElement?.id') == 'close-request'
+    # Skipping the cutscene does not mutate or create any new IndexedDB farm field beyond the barn mend itself.
+    saved_after_skip = read_saved_farms()
+    assert 'dialogue' not in saved_after_skip and 'cutscene' not in saved_after_skip, saved_after_skip
 
     # Repaint MUST NOT replay barn-mended cutscene.
     page.locator('#repaint-site').click()

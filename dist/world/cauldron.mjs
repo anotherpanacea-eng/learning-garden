@@ -517,6 +517,8 @@ export function attachCauldron(scene) {
     return true;
   }
 
+  const cutsceneOwnedActors = new Set();
+
   function setNearby(hero, autoPick = false) {
     day?.nearby();
     let best = reach;
@@ -525,7 +527,7 @@ export function attachCauldron(scene) {
       if (!actor.marker.visible) continue;
       const distance = Math.hypot(actor.x - hero.x, actor.y - hero.y);
       // Leave the feet on the action point. Give the two figures room to meet.
-      if (!actor.moored) {
+      if (!actor.moored && !cutsceneOwnedActors.has(actor.id)) {
         const side = actor.id === 'coven' || actor.id === 'library' ? -1 : 1;
         const gap = Math.max(0, 1 - distance / 45);
         actor.marker.x = actor.x + side * gap * 37;
@@ -651,6 +653,7 @@ export function attachCauldron(scene) {
   const cutsceneStage = (() => {
     let walkRaf = 0;
     const savedActorPos = new Map();
+    let savedCameraFollow = null;
     const cueMap = {
       chime: () => playSound(660, 880, .18, 'pluck'),
       supper_bell: () => playSound(523, 784, .22, 'pluck'),
@@ -673,6 +676,15 @@ export function attachCauldron(scene) {
       camera(name, pt, ms) {
         const cam = scene.cameras?.main;
         if (!cam || !pt) return;
+        if (!savedCameraFollow) {
+          savedCameraFollow = {
+            roundPixels: cam.roundPixels ?? true,
+            lerpX: cam.lerp?.x ?? 1,
+            lerpY: cam.lerp?.y ?? 1,
+            offsetX: cam.followOffset?.x ?? 0,
+            offsetY: cam.followOffset?.y ?? 0,
+          };
+        }
         if (ms <= 0 || typeof cam.pan !== 'function') cam.centerOn?.(pt.x, pt.y);
         else cam.pan(pt.x, pt.y, ms, 'Sine.easeInOut', true);
       },
@@ -680,6 +692,7 @@ export function attachCauldron(scene) {
         stopWalk();
         const actor = actors.find(a => a.id === actorId);
         if (!actor?.marker || !pt) return;
+        cutsceneOwnedActors.add(actorId);
         if (!savedActorPos.has(actorId)) savedActorPos.set(actorId, {x: actor.marker.x, y: actor.marker.y});
         if (ms <= 0) {
           actor.marker.setPosition?.(pt.x, pt.y);
@@ -708,10 +721,15 @@ export function attachCauldron(scene) {
           actors.find(a => a.id === actorId)?.marker?.setPosition?.(pos.x, pos.y);
         }
         savedActorPos.clear();
-        if (scene.hero && scene.cameras?.main?.startFollow) {
-          scene.cameras.main.panEffect?.reset?.();
-          scene.cameras.main.startFollow(scene.hero, true, 0.14, 0.14);
+        cutsceneOwnedActors.clear();
+        const cam = scene.cameras?.main;
+        if (scene.hero && cam?.startFollow) {
+          cam.panEffect?.reset?.();
+          const f = savedCameraFollow ?? {roundPixels: true, lerpX: 1, lerpY: 1, offsetX: 0, offsetY: 0};
+          cam.startFollow(scene.hero, f.roundPixels, f.lerpX, f.lerpY);
+          cam.setFollowOffset?.(f.offsetX, f.offsetY);
         }
+        savedCameraFollow = null;
       },
     };
   })();

@@ -74,7 +74,7 @@ export function openDialogue(compiledJson, worldVars = {}, knot = null) {
         type: 'choices',
         options: story.currentChoices.map((choice, index) => {
           const parsed = parseTags(choice.tags);
-          return {index, text: choice.text.trim(), lineId: parsed.lineId};
+          return {index, text: choice.text.trim(), lineId: parsed.lineId, tags: parsed.tags};
         }),
       };
     }
@@ -103,7 +103,7 @@ export function openDialogue(compiledJson, worldVars = {}, knot = null) {
         type: 'choices',
         options: story.currentChoices.map((choice, index) => {
           const parsed = parseTags(choice.tags);
-          return {index, text: choice.text.trim(), lineId: parsed.lineId};
+          return {index, text: choice.text.trim(), lineId: parsed.lineId, tags: parsed.tags};
         }),
       };
     }
@@ -148,16 +148,31 @@ function buildInputCombos(declaredVars, allowedWorldVars) {
 }
 
 function scanCompiledMutationsAndTags(compiledJson, allowedWorldVars, errors) {
-  const compiledLineIds = new Set();
-  function walk(node, inGlobalDecl = false) {
+  const compiledLineCounts = new Map();
+  const compiledDivertEdges = new Map();
+  const rootAdj = new Set();
+  compiledDivertEdges.set('__root__', rootAdj);
+
+  function addEdge(from, target) {
+    if (!target || typeof target !== 'string') return;
+    if (target.startsWith('.^') || target.includes('.c-') || target.includes('.g-')) return;
+    if (!compiledDivertEdges.has(from)) compiledDivertEdges.set(from, new Set());
+    compiledDivertEdges.get(from).add(target);
+  }
+
+  function walk(node, inGlobalDecl = false, owner = '__root__') {
     if (Array.isArray(node)) {
       let inTag = false;
       let tagBuf = '';
       for (const item of node) {
         if (item === '#') { inTag = true; tagBuf = ''; continue; }
         if (item === '/#') {
-          if (inTag && tagBuf.trim().startsWith('line:')) {
-            compiledLineIds.add(tagBuf.trim().slice('line:'.length).trim());
+          if (inTag) {
+            const trimmed = tagBuf.trim();
+            if (/^line\s*:/i.test(trimmed)) {
+              const id = trimmed.replace(/^line\s*:/i, '').trim();
+              if (id) compiledLineCounts.set(id, (compiledLineCounts.get(id) ?? 0) + 1);
+            }
           }
           inTag = false;
           tagBuf = '';
@@ -167,7 +182,7 @@ function scanCompiledMutationsAndTags(compiledJson, allowedWorldVars, errors) {
           if (typeof item === 'string' && item.startsWith('^')) tagBuf += item.slice(1);
           continue;
         }
-        if (item && typeof item === 'object') walk(item, inGlobalDecl);
+        if (item && typeof item === 'object') walk(item, inGlobalDecl, owner);
       }
       return;
     }
@@ -175,13 +190,49 @@ function scanCompiledMutationsAndTags(compiledJson, allowedWorldVars, errors) {
       if (!inGlobalDecl && typeof node['VAR='] === 'string' && allowedWorldVars.includes(node['VAR='])) {
         errors.push(`Compiled JSON contains forbidden assignment to imported world variable '${node['VAR=']}'`);
       }
+      if (!inGlobalDecl && typeof node['->'] === 'string' && !node.var) {
+        addEdge(owner, node['->']);
+      }
       for (const [k, v] of Object.entries(node)) {
-        if (v && typeof v === 'object') walk(v, inGlobalDecl || k === 'global decl');
+        if (v && typeof v === 'object') {
+          const isInternal = k === 'b' || k === 'f' || k === 'global decl' || k === 'listDefs' || k.startsWith('#') || k.startsWith('c-') || k.startsWith('g-');
+          const nextOwner = !isInternal ? (owner === '__root__' ? k : `${owner}.${k}`) : owner;
+          if (!isInternal && !compiledDivertEdges.has(nextOwner)) {
+            compiledDivertEdges.set(nextOwner, new Set());
+            // Ink knots implicitly enter their first stitch when named container has child stitches.
+            if (owner !== '__root__' && !compiledDivertEdges.get(owner).size) {
+              addEdge(owner, nextOwner);
+            }
+          }
+          walk(v, inGlobalDecl || k === 'global decl', nextOwner);
+        }
       }
     }
   }
-  if (compiledJson?.root) walk(compiledJson.root, false);
-  return compiledLineIds;
+  if (compiledJson?.root) walk(compiledJson.root, false, '__root__');
+
+  // Compiled-JSON divert DFS cycle guard (catches cyclic containers independent of source syntax).
+  let compiledCycle = false;
+  const cState = new Map();
+  function cDfs(node, trail) {
+    cState.set(node, 1);
+    for (const rawNext of compiledDivertEdges.get(node) ?? []) {
+      const prefix = node.includes('.') ? node.split('.')[0] : node;
+      const target = compiledDivertEdges.has(rawNext) ? rawNext : `${prefix}.${rawNext}`;
+      if (!compiledDivertEdges.has(target)) continue;
+      if (cState.get(target) === 1) {
+        errors.push(`Cyclic compiled divert detected: ${[...trail, target].join(' -> ')}`);
+        compiledCycle = true;
+      } else if (!cState.get(target)) {
+        cDfs(target, [...trail, target]);
+      }
+    }
+    cState.set(node, 2);
+  }
+  for (const node of compiledDivertEdges.keys()) {
+    if (!cState.get(node)) cDfs(node, [node]);
+  }
+  return {compiledLineCounts, compiledCycle};
 }
 
 function checkStaticInk(sourceText, allowedWorldVars, errors) {
@@ -194,6 +245,7 @@ function checkStaticInk(sourceText, allowedWorldVars, errors) {
   let currentNode = '__root__';
   adj.set(currentNode, new Set());
   let currentKnot = null;
+  let knotHasFirstStitch = false;
   let unsafeFlow = false;
 
   for (let i = 0; i < lines.length; i++) {
@@ -204,13 +256,18 @@ function checkStaticInk(sourceText, allowedWorldVars, errors) {
       declaredVars.add(varDecl[1]);
       continue;
     }
-    if (/^<-/.test(raw) || /->\s*[A-Za-z_][A-Za-z0-9_.]*\s*->/.test(raw)) {
-      errors.push(`Line ${i + 1}: unsupported thread or tunnel flow construct`);
+    if (/^<-/.test(raw) || /->\s*[A-Za-z_][A-Za-z0-9_.]*\s*->/.test(raw) || /->\s*[A-Za-z_][A-Za-z0-9_.]*\s*\(/.test(raw)) {
+      errors.push(`Line ${i + 1}: unsupported thread, tunnel, or parenthesized divert flow construct`);
       unsafeFlow = true;
       continue;
     }
-    if (/^->\s*DONE\b/.test(raw)) {
+    if (/->\s*DONE\b/.test(raw)) {
       errors.push(`Line ${i + 1}: '-> DONE' is disallowed; terminate dialogue knots cleanly with '-> END'`);
+      unsafeFlow = true;
+      continue;
+    }
+    if (/^={2,}\s*function\b/i.test(raw) || /^={1,}\s*[A-Za-z_][A-Za-z0-9_]*\s*\(/.test(raw)) {
+      errors.push(`Line ${i + 1}: parameterized knots, stitches, and Ink functions are disallowed`);
       unsafeFlow = true;
       continue;
     }
@@ -224,13 +281,20 @@ function checkStaticInk(sourceText, allowedWorldVars, errors) {
     if (knotMatch) {
       currentKnot = knotMatch[1];
       currentNode = currentKnot;
+      knotHasFirstStitch = false;
       if (!adj.has(currentNode)) adj.set(currentNode, new Set());
       continue;
     }
     const stitchMatch = raw.match(/^=\s*([A-Za-z_][A-Za-z0-9_]*)\s*$/);
     if (stitchMatch && currentKnot) {
-      currentNode = `${currentKnot}.${stitchMatch[1]}`;
-      if (!adj.has(currentNode)) adj.set(currentNode, new Set());
+      const stitchNode = `${currentKnot}.${stitchMatch[1]}`;
+      if (!adj.has(stitchNode)) adj.set(stitchNode, new Set());
+      // Ink enters a knot's first stitch automatically when diverting to the knot!
+      if (!knotHasFirstStitch) {
+        adj.get(currentKnot).add(stitchNode);
+        knotHasFirstStitch = true;
+      }
+      currentNode = stitchNode;
       continue;
     }
     // Labelled gather e.g. `- (loop_label)` creates a divertable node.
@@ -241,9 +305,9 @@ function checkStaticInk(sourceText, allowedWorldVars, errors) {
       adj.get(currentNode).add(gNode);
       currentNode = gNode;
     }
-    // Choice lines & source line inventory.
+    // Choice lines & source line inventory (normalize whitespace after #line:).
     if (/^[+*]+\s*/.test(raw)) {
-      const cm = raw.match(/#line:([a-z0-9]+(?:\.[a-z0-9_]+)+)/);
+      const cm = raw.match(/#line\s*:\s*([a-z0-9]+(?:\.[a-z0-9_]+)+)/);
       if (!cm) {
         errors.push(`Line ${i + 1}: choice missing required #line:<id> tag`);
       } else {
@@ -251,18 +315,23 @@ function checkStaticInk(sourceText, allowedWorldVars, errors) {
         else sourceLines.set(cm[1], i + 1);
       }
     } else {
-      const lm = raw.match(/#line:([a-z0-9]+(?:\.[a-z0-9_]+)+)/);
+      const lm = raw.match(/#line\s*:\s*([a-z0-9]+(?:\.[a-z0-9_]+)+)/);
       if (lm) {
         if (sourceLines.has(lm[1])) errors.push(`Line ${i + 1}: duplicate #line:${lm[1]}`);
         else sourceLines.set(lm[1], i + 1);
       }
     }
-    // Collect diverts for acyclicity check.
+    // Collect diverts for acyclicity & reachability checks.
     for (const m of raw.matchAll(/->\s*([A-Za-z_][A-Za-z0-9_.]*)/g)) {
       const target = m[1];
       if (target === 'END' || target === 'DONE') continue;
       adj.get(currentNode).add(target);
     }
+  }
+
+  function resolveTarget(node, next) {
+    const prefix = node.includes('.') ? node.split('.')[0] : node;
+    return adj.has(next) ? next : `${prefix}.${next}`;
   }
 
   // Detect any cycle in the knot/stitch/gather divert graph via 3-color DFS BEFORE running Ink!
@@ -272,8 +341,7 @@ function checkStaticInk(sourceText, allowedWorldVars, errors) {
     const nexts = adj.get(node);
     if (nexts) {
       for (const next of nexts) {
-        const prefix = node.includes('.') ? node.split('.')[0] : node;
-        const target = adj.has(next) ? next : `${prefix}.${next}`;
+        const target = resolveTarget(node, next);
         if (!adj.has(target)) continue;
         if (state.get(target) === 1) {
           errors.push(`Cyclic divert detected: ${[...trail, target].join(' -> ')}`);
@@ -288,6 +356,24 @@ function checkStaticInk(sourceText, allowedWorldVars, errors) {
   for (const node of adj.keys()) {
     if (!state.get(node)) dfs(node, [node]);
   }
+
+  // Verify every declared knot/stitch is statically reachable from __root__ (catches untagged unreachable knots).
+  const reachable = new Set();
+  function markReachable(node) {
+    if (reachable.has(node)) return;
+    reachable.add(node);
+    for (const next of adj.get(node) ?? []) {
+      const target = resolveTarget(node, next);
+      if (adj.has(target)) markReachable(target);
+    }
+  }
+  markReachable('__root__');
+  for (const node of adj.keys()) {
+    if (node !== '__root__' && !reachable.has(node)) {
+      errors.push(`Unreachable knot or stitch '${node}' (not reachable from root)`);
+    }
+  }
+
   return {declaredVars, sourceLines, unsafeFlow};
 }
 
@@ -303,7 +389,11 @@ export function validateDialogue(sourceText, compiledJson, {
     : new Set(Array.isArray(speakers) ? speakers : Object.keys(speakers?.speakers ?? speakers ?? {}));
   const eventSet = new Set(allowedEvents);
   const {declaredVars, sourceLines, unsafeFlow} = checkStaticInk(sourceText, allowedWorldVars, errors);
-  const compiledLineIds = scanCompiledMutationsAndTags(compiledJson, allowedWorldVars, errors);
+  const {compiledLineCounts, compiledCycle} = scanCompiledMutationsAndTags(compiledJson, allowedWorldVars, errors);
+
+  for (const [id, count] of compiledLineCounts.entries()) {
+    if (count > 1) errors.push(`Duplicate compiled #line:${id} (${count} occurrences)`);
+  }
 
   for (const v of declaredVars) {
     if (!allowedWorldVars.includes(v)) {
@@ -311,8 +401,8 @@ export function validateDialogue(sourceText, compiledJson, {
     }
   }
 
-  // CRITICAL: Do NOT execute Ink if static flow checks found a cycle or unsupported construct!
-  if (unsafeFlow) {
+  // CRITICAL: Do NOT execute Ink if static or compiled flow checks found a cycle or unsupported construct!
+  if (unsafeFlow || compiledCycle) {
     return errors;
   }
 
@@ -354,6 +444,12 @@ export function validateDialogue(sourceText, compiledJson, {
             }
             seenLines.set(opt.lineId, opt.text);
           }
+          for (const tag of opt.tags ?? []) {
+            if (tag.startsWith('event:')) {
+              const ev = tag.slice('event:'.length).trim();
+              if (!eventSet.has(ev)) errors.push(`Unknown event '${ev}' on choice '${opt.lineId ?? opt.text}'`);
+            }
+          }
         }
         if (choicePos < choicePath.length) {
           const ok = runner.choose(choicePath[choicePos++]);
@@ -387,7 +483,7 @@ export function validateDialogue(sourceText, compiledJson, {
   for (const id of sourceLines.keys()) {
     if (!seenLines.has(id)) errors.push(`Unreachable #line:${id} in source (never reached in exhaustive walk)`);
   }
-  for (const id of compiledLineIds) {
+  for (const id of compiledLineCounts.keys()) {
     if (!seenLines.has(id)) errors.push(`Unreachable or extra #line:${id} in compiled JSON`);
   }
 

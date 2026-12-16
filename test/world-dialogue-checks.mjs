@@ -203,6 +203,39 @@ Second. #speaker:barn #line:test.b
   assert.ok(Date.now() - t0 < 500, 'Silent loop validation must terminate immediately without hanging');
   assert.ok(silentErrors.some(e => e.includes('Cyclic divert')), `Expected silent loop error, got ${silentErrors}`);
 
+  // Implicit knot -> first stitch loop verified in an isolated subprocess with hard timeout!
+  const {spawnSync} = await import('node:child_process');
+  const stitchLoopScript = `
+    import {validateDialogue} from './dist/world/dialogue-core.mjs';
+    import {compileInkSource} from './scripts/check-world-dialogue.mjs';
+    const src = '-> spin\\n=== spin ===\\n= first\\n-> spin\\n';
+    const errs = validateDialogue(src, JSON.parse(compileInkSource(src)), {speakers: ['barn']});
+    if (!errs.some(e => e.includes('Cyclic'))) process.exit(2);
+    console.log('OK');
+  `;
+  const sub = spawnSync(process.execPath, ['--input-type=module', '-e', stitchLoopScript], {
+    cwd: ROOT,
+    timeout: 4000,
+    encoding: 'utf8',
+  });
+  assert.equal(sub.status, 0, `Implicit knot->stitch cycle hung or failed: status=${sub.status} signal=${sub.signal} stderr=${sub.stderr}`);
+
+  // Parameterized knot/function, inline -> DONE, unreachable untagged knot, whitespace-normalized duplicate #line, and choice #event.
+  const paramInk = '-> start\n=== start ===\nHi. #speaker:barn #line:test.p1\n-> END\n=== helper(x) ===\n{x} #speaker:barn #line:test.p2\n-> END\n';
+  assert.ok(validateDialogue(paramInk, JSON.parse(compileInkSource(paramInk)), {speakers}).some(e => e.includes('parameterized')));
+
+  const inlineDoneInk = '-> start\n=== start ===\nHi. #speaker:barn #line:test.id1\n{true: -> DONE}\n';
+  assert.ok(validateDialogue(inlineDoneInk, JSON.parse(compileInkSource(inlineDoneInk)), {speakers}).some(e => e.includes('DONE')));
+
+  const untaggedDeadKnot = '-> start\n=== start ===\nHi. #speaker:barn #line:test.live\n-> END\n=== dead ===\nUnreviewed prose without any line tag.\n-> END\n';
+  assert.ok(validateDialogue(untaggedDeadKnot, JSON.parse(compileInkSource(untaggedDeadKnot)), {speakers}).some(e => e.includes("Unreachable knot or stitch 'dead'")));
+
+  const spacedDupInk = '-> start\n=== start ===\nOne. #speaker:barn #line: test.dup\nTwo. #speaker:barn #line:test.dup\n-> END\n';
+  assert.ok(validateDialogue(spacedDupInk, JSON.parse(compileInkSource(spacedDupInk)), {speakers}).some(e => e.includes('duplicate #line:test.dup') || e.includes('Duplicate compiled #line:test.dup')));
+
+  const choiceEventInk = '-> start\n=== start ===\nPick. #speaker:barn #line:test.ce_ask\n+ [Go #line:test.ce_go #event:secret.admin]\n  Done. #speaker:barn #line:test.ce_done\n  -> END\n';
+  assert.ok(validateDialogue(choiceEventInk, JSON.parse(compileInkSource(choiceEventInk)), {speakers}).some(e => e.includes('secret.admin')));
+
   // Labelled gather loop & unsupported tunnel/thread constructs & -> DONE rejection.
   const gatherLoopInk = `
 -> start
