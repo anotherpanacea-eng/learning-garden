@@ -62,14 +62,16 @@ export function inspectCompiledInkJson(compiledJson) {
             if (tok) { localTags.push(tok); tagTokens.push(tok); }
           }
           if (text || localTags.length > 0) {
-            let lineId = null, speaker = null;
+            let lineId = null, speaker = null, dupLine = false;
             const events = [];
             for (const tok of localTags) {
-              if (tok.startsWith('line:')) lineId = tok.slice('line:'.length).trim();
-              else if (tok.startsWith('speaker:')) speaker = tok.slice('speaker:'.length).trim();
+              if (tok.startsWith('line:')) {
+                if (lineId !== null) dupLine = true;
+                lineId = tok.slice('line:'.length).trim();
+              } else if (tok.startsWith('speaker:')) speaker = tok.slice('speaker:'.length).trim();
               else if (tok.startsWith('event:')) events.push(tok.slice('event:'.length).trim());
             }
-            records.push({lineId, text, speaker, events, isChoice});
+            records.push({lineId, text, speaker, events, isChoice, dupLine});
           }
           continue;
         }
@@ -81,7 +83,13 @@ export function inspectCompiledInkJson(compiledJson) {
             i++;
           }
           if (node[i] === '/#') i++;
-          if (buf.trim()) tagTokens.push(buf.trim());
+          const tok = buf.trim();
+          if (tok) {
+            tagTokens.push(tok);
+            if (tok.startsWith('line:')) {
+              records.push({lineId: tok.slice('line:'.length).trim(), text: '', speaker: null, events: [], isChoice: false, dupLine: false, orphan: true});
+            }
+          }
           continue;
         }
         if (node[i] && typeof node[i] === 'object') walk(node[i]);
@@ -114,6 +122,13 @@ export function validateCompiledInkExact(file, extractedOrdered, compiledJson, s
   }
   const byLine = new Map();
   for (const rec of records) {
+    if (rec.orphan) {
+      errors.push(`${file}: compiled orphan #line tag '${rec.lineId}' without text`);
+      continue;
+    }
+    if (rec.dupLine) {
+      errors.push(`${file}: compiled record contains duplicate #line tag for '${rec.lineId}'`);
+    }
     if (!rec.lineId || !LINE_ID_RE.test(rec.lineId)) {
       if (rec.text || rec.speaker || rec.events.length > 0) {
         errors.push(`${file}: compiled record missing valid line id for ${JSON.stringify(rec.text)}`);
@@ -129,11 +144,25 @@ export function validateCompiledInkExact(file, extractedOrdered, compiledJson, s
     }
     byLine.set(rec.lineId, rec);
   }
-  for (const [lineId, expectedText] of extractedOrdered.entries()) {
+  for (const [lineId, expected] of extractedOrdered.entries()) {
+    const exp = typeof expected === 'string' ? {text: expected, speaker: null, isChoice: false, events: []} : expected;
     const rec = byLine.get(lineId);
     if (!rec) errors.push(`${file}: compiled JSON missing exact tag line:${lineId}`);
-    else if (rec.text !== expectedText) {
-      errors.push(`${file}: compiled text mismatch for '${lineId}' (possible swapped label): expected ${JSON.stringify(expectedText)}, got ${JSON.stringify(rec.text)}`);
+    else {
+      if (rec.text !== exp.text) {
+        errors.push(`${file}: compiled text mismatch for '${lineId}' (possible swapped label): expected ${JSON.stringify(exp.text)}, got ${JSON.stringify(rec.text)}`);
+      }
+      if (typeof expected === 'object') {
+        if (rec.isChoice !== exp.isChoice) {
+          errors.push(`${file}: compiled kind mismatch for '${lineId}': expected isChoice=${exp.isChoice}, got ${rec.isChoice}`);
+        }
+        if ((rec.speaker ?? null) !== (exp.speaker ?? null)) {
+          errors.push(`${file}: compiled speaker mismatch for '${lineId}': expected '${exp.speaker}', got '${rec.speaker}'`);
+        }
+        if (JSON.stringify(rec.events) !== JSON.stringify(exp.events ?? [])) {
+          errors.push(`${file}: compiled events mismatch for '${lineId}'`);
+        }
+      }
     }
   }
   for (const lid of byLine.keys()) {
@@ -181,7 +210,7 @@ export function checkInkStatic(file, src, speakers, errors) {
       const cm = raw.match(/^[+*]\s*\[(.*?)\s+#line:([a-z0-9]+(?:\.[a-z0-9_]+)+)\s*\]$/);
       if (!cm) errors.push(`${file}:${i + 1}: choice missing valid inline #line:<id> inside brackets`);
       else if (extracted.has(cm[2])) errors.push(`${file}:${i + 1}: duplicate line id '${cm[2]}'`);
-      else extracted.set(cm[2], cm[1].trim());
+      else extracted.set(cm[2], {text: cm[1].trim(), speaker: null, isChoice: true, events: []});
       continue;
     }
     // Check standalone or inline tags (rejecting unauthorized #speaker or #event even on tag-only lines).
@@ -189,6 +218,7 @@ export function checkInkStatic(file, src, speakers, errors) {
     const text = tags.shift();
     let speaker = null;
     let lineId = null;
+    const events = [];
     for (const tag of tags) {
       if (tag.startsWith('speaker:')) {
         speaker = tag.slice('speaker:'.length).trim();
@@ -198,13 +228,14 @@ export function checkInkStatic(file, src, speakers, errors) {
       } else if (tag.startsWith('event:')) {
         const ev = tag.slice('event:'.length).trim();
         if (!ALLOWED_EVENTS.has(ev)) errors.push(`${file}:${i + 1}: disallowed event '${ev}'`);
+        events.push(ev);
       }
     }
     if (!text) continue;
     if (!speaker || !speakers.has(speaker)) errors.push(`${file}:${i + 1}: unknown or missing #speaker '${speaker}'`);
     if (!lineId || !LINE_ID_RE.test(lineId)) errors.push(`${file}:${i + 1}: missing or invalid #line:<id>`);
     else if (extracted.has(lineId)) errors.push(`${file}:${i + 1}: duplicate line id '${lineId}'`);
-    else extracted.set(lineId, text);
+    else extracted.set(lineId, {text, speaker, isChoice: false, events});
   }
 
   // Check declared VARs against comment-stripped source!
@@ -336,9 +367,9 @@ export async function checkActs36InkPack(root = ROOT) {
       continue;
     }
     validateCompiledInkExact(file, extracted, compiledJson, speakers, errors);
-    for (const [lineId, text] of extracted.entries()) {
+    for (const [lineId, rec] of extracted.entries()) {
       if (expectedCatalog.has(lineId)) errors.push(`Duplicate line id '${lineId}' across scripts`);
-      else expectedCatalog.set(lineId, text);
+      else expectedCatalog.set(lineId, rec.text);
     }
     if (LiveCompiler) {
       const recompiled = JSON.stringify(sortKeys(JSON.parse(new LiveCompiler(src).Compile().ToJson())), null, 2) + '\n';

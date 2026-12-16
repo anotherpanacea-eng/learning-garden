@@ -62,7 +62,28 @@ Hello. #speaker:pip #line:s.ok
   assert.ok(errs.some(e => e.includes("declared VAR 'act_3_started' is never consulted")), 'Must catch comment-only VAR reference');
 }
 
-// Negative 4: duplicate cutscene ID & invalid marker stop caught.
+// Negative 4: full 5-field metadata drift (wrong authorized speaker, undeclared event, swapped choice/speech, orphan #line tag).
+{
+  const expRec = new Map([['a36.farm.act3_before', {text: 'Rest here.', speaker: 'pip', isChoice: false, events: []}]]);
+  const e1 = [];
+  validateCompiledInkExact('ws.ink', expRec, {inkVersion: 21, root: [['^Rest here.', '#', '^speaker:dot', '/#', '#', '^line:a36.farm.act3_before', '/#']]}, speakers, e1);
+  assert.ok(e1.some(e => e.includes('compiled speaker mismatch')), 'Must reject wrong authorized speaker');
+
+  const e2 = [];
+  validateCompiledInkExact('ev.ink', expRec, {inkVersion: 21, root: [['^Rest here.', '#', '^speaker:pip', '/#', '#', '^line:a36.farm.act3_before', '/#', '#', '^event:open.barn_request', '/#']]}, speakers, e2);
+  assert.ok(e2.some(e => e.includes('compiled events mismatch')), 'Must reject undeclared compiled event');
+
+  const expChoice = new Map([['a36.farm.choice.pack', {text: 'Pack seedlings.', speaker: null, isChoice: true, events: []}]]);
+  const e3 = [];
+  validateCompiledInkExact('kind.ink', expChoice, {inkVersion: 21, root: [['^Pack seedlings.', '#', '^speaker:pip', '/#', '#', '^line:a36.farm.choice.pack', '/#']]}, speakers, e3);
+  assert.ok(e3.some(e => e.includes('compiled kind mismatch')), 'Must reject swapped choice/speech kind');
+
+  const e4 = [];
+  validateCompiledInkExact('orphan.ink', expRec, {inkVersion: 21, root: [['#', '^line:a36.orphan', '/#', '^Rest here.', '#', '^speaker:pip', '/#', '#', '^line:a36.farm.act3_before', '/#']]}, speakers, e4);
+  assert.ok(e4.some(e => e.includes('orphan #line tag')), 'Must reject orphan compiled line tag');
+}
+
+// Negative 5: duplicate cutscene ID & invalid marker stop caught.
 {
   const errs = [];
   validateCutsceneExact('dup.json', {id: 'act-3-both-ways', skippable: true, maxDurationMs: 5000, steps: [{type: 'wait', ms: 500}]}, new Set(), speakers, {}, new Set(['act-3-both-ways']), errs);
