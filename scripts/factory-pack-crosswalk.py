@@ -126,6 +126,54 @@ def run_crosswalk(root: Path) -> dict:
     if unplaced_in_review:
         errors.append(f"review_order omits {len(unplaced_in_review)} pinned topic(s)")
 
+    # 3b. Validate each topic's assigned review_order act against the union of its valid host windows
+    #     (inventory rows' entry_act + revisit_acts, extra_introductions, unplaced_93, other_65, and story_weave).
+    allowed_acts: dict[str, set[int]] = {}
+    for inv_id, inv in inventory_by_id.items():
+        row = map_by_id.get(inv_id)
+        if not row:
+            continue
+        acts = set()
+        if isinstance(row.get("entry_act"), int):
+            acts.add(row["entry_act"])
+        for ra in row.get("revisit_acts") or []:
+            if isinstance(ra, int):
+                acts.add(ra)
+        for tid in inv.get("topics", []):
+            allowed_acts.setdefault(tid, set()).update(acts)
+    for item in map_doc.get("extra_introductions", []):
+        tid, act_n = item.get("topic_id"), item.get("act")
+        if tid and isinstance(act_n, int):
+            allowed_acts.setdefault(tid, set()).add(act_n)
+    for item in map_doc.get("unplaced_93", []):
+        tid, act_n = item.get("topic_id"), item.get("act")
+        if tid and isinstance(act_n, int):
+            allowed_acts.setdefault(tid, set()).add(act_n)
+    for item in map_doc.get("other_65", []):
+        tid, act_n = item.get("topic_id"), item.get("act")
+        if tid and isinstance(act_n, int):
+            allowed_acts.setdefault(tid, set()).add(act_n)
+    for roman, weave in map_doc.get("story_weave", {}).items():
+        act_n = ROMAN_TO_ACT.get(roman)
+        if act_n is None or not isinstance(weave, dict):
+            continue
+        for bucket in weave.values():
+            if isinstance(bucket, list):
+                for tid in bucket:
+                    allowed_acts.setdefault(tid, set()).add(act_n)
+
+    impossible_windows = []
+    for tid, (assigned_act, _) in topic_pos.items():
+        valid_set = allowed_acts.get(tid, set())
+        if assigned_act not in valid_set:
+            impossible_windows.append({"topicId": tid, "assignedAct": assigned_act, "allowedActs": sorted(valid_set)})
+    if impossible_windows:
+        sample = impossible_windows[0]
+        errors.append(
+            f"Found {len(impossible_windows)} topic(s) assigned to an impossible review_order window, "
+            f"e.g. {sample['topicId']} assigned to Act {sample['assignedAct']} outside allowed acts {sample['allowedActs']}"
+        )
+
     hard_edges_checked = 0
     hard_inversions = []
     same_act_inversions = []

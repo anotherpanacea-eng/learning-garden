@@ -90,6 +90,18 @@ function runPy(scriptRel, args = []) {
     assert.notEqual(sameRes.status, 0, 'Same-act reversed hard prerequisite must fail --check');
     assert.ok(sameRes.stdout.includes('same-act hard-prerequisite order inversion'), sameRes.stdout);
 
+    // (a3) Impossible review_order window (moving a pack's entry/revisit away from its unique topic's review_order act) MUST fail!
+    const badWinMap = structuredClone(origMap);
+    const p138 = badWinMap.rows.find(r => r.id === 'pack-138');
+    if (p138) {
+      p138.entry_act = 1;
+      p138.revisit_acts = [];
+      writeFileSync(mapPath, JSON.stringify(badWinMap));
+      const winRes = runPy('scripts/factory-pack-crosswalk.py', ['--root', tmp, '--check', '--json']);
+      assert.notEqual(winRes.status, 0, 'Impossible review_order window must fail --check');
+      assert.ok(winRes.stdout.includes('impossible review_order window'), winRes.stdout);
+    }
+
     // (b) Remove a kind_of_play row from map rows
     const missingKindMap = structuredClone(origMap);
     missingKindMap.rows = missingKindMap.rows.filter(r => !r.id.startsWith('kind-'));
@@ -161,6 +173,30 @@ function runPy(scriptRel, args = []) {
     assert.deepEqual(errs, [], `Order ${order.id} failed checkOrder:\n${errs.join('\n')}`);
   }
 
+  // Verify LG-95 retry holds stay intact on packed assets when regenerating with --ignore-packed,
+  // AND verify same-batch repeated generation is 100% idempotent (zero duplicate files!).
+  const grassLightOrder = fullData.orders.find(o => o.inputs.assets.includes('ground-grass-light'));
+  assert.ok(grassLightOrder && Array.isArray(grassLightOrder.inputs.requires) && grassLightOrder.inputs.requires.length > 0,
+    'Retry order for ground-grass-light must preserve LG-95 requires hold');
+
+  const tmpOrders = mkdtempSync(join(tmpdir(), 'lg-f3-idem-'));
+  try {
+    const batchName = 'f3-idem-test';
+    const outDir = join(tmpOrders, 'factory', 'orders', batchName);
+    cpSync(resolve(ROOT, 'content/world/art-manifest.json'), resolve(tmpOrders, 'content/world/art-manifest.json'));
+    cpSync(resolve(ROOT, 'docs/world-art-prompts.md'), resolve(tmpOrders, 'docs/world-art-prompts.md'));
+    cpSync(resolve(ROOT, 'factory/orders'), resolve(tmpOrders, 'factory/orders'), {recursive: true});
+    const r1 = runPy('scripts/factory-art-orders.py', ['--root', tmpOrders, '--batch', batchName, '--ignore-packed', '--include-held', '--out-dir', outDir]);
+    assert.equal(r1.status, 0, r1.stderr);
+    const r2 = runPy('scripts/factory-art-orders.py', ['--root', tmpOrders, '--batch', batchName, '--ignore-packed', '--include-held', '--out-dir', outDir]);
+    assert.equal(r2.status, 0, r2.stderr);
+    const ids1 = JSON.parse(r1.stdout).orders.map(o => o.id);
+    const ids2 = JSON.parse(r2.stdout).orders.map(o => o.id);
+    assert.deepEqual(ids1, ids2, 'Repeated same-batch generation must produce identical IDs');
+  } finally {
+    rmSync(tmpOrders, {recursive: true, force: true});
+  }
+
   // Partial strip check: if 1 of 4 frames is keyed, generator emits all 4 frames matching the 4-pose prompt.
   const partialDir = mkdtempSync(join(tmpdir(), 'lg-partial-keyed-'));
   try {
@@ -228,6 +264,14 @@ im7.save(d + '/magenta-on-trans.png')
 # 8. Transparent ground tile (must fail ground tile opacity check)
 Image.new('RGBA', (128, 128), (0, 0, 0, 0)).save(d + '/ground-trans.png')
 
+# 9. Valid multi-component object tile (three separate mushrooms on magenta -> must PASS tile QA!)
+im9 = Image.new('RGBA', (200, 200), (255, 0, 255, 255))
+for cx in (45, 100, 155):
+    for y in range(80, 150):
+        for x in range(cx - 12, cx + 12):
+            im9.putpixel((x, y), (180, 50, 40, 255))
+im9.save(d + '/mushrooms-cluster.png')
+
 # 6. Wide 2-pose character strip where pose 1 is wider than 96px cell after scaling to height=136 (120x136)
 im6 = Image.new('RGBA', (400, 200), (255, 0, 255, 255))
 for y in range(32, 168):
@@ -266,6 +310,10 @@ im6.save(d + '/witch-wide.png')
     const groundTransRes = runPy('scripts/world-art-qa.py', ['--item', `ground-grass=${tmp}/ground-trans.png`, '--json']);
     assert.notEqual(groundTransRes.status, 0, 'Transparent ground tile must fail QA');
     assert.ok(groundTransRes.stdout.includes('fully opaque'), groundTransRes.stdout);
+
+    const clusterRes = runPy('scripts/world-art-qa.py', ['--item', `mushrooms=${tmp}/mushrooms-cluster.png`, '--json']);
+    assert.equal(clusterRes.status, 0, `Multi-component object tile must pass QA:\n${clusterRes.stdout}\n${clusterRes.stderr}`);
+    assert.equal(JSON.parse(clusterRes.stdout).ok, true);
 
     const wideRes = runPy('scripts/world-art-qa.py', ['--item', `folk-witch-rose-ask:2=${tmp}/witch-wide.png`, '--json']);
     assert.notEqual(wideRes.status, 0, 'Character pose wider than 96x144 cell must fail QA');

@@ -137,31 +137,42 @@ def qa_candidate(asset_name: str, image_path: Path, manifest: dict, sheet_mod, p
     if bbox[0] == 0 or bbox[1] == 0 or bbox[2] == w or bbox[3] == h:
         errors.append(f"Foreground touches canvas edge (bbox {list(bbox)} in {w}x{h}); needs clear margin")
 
-    # Split poses using the EXACT world-art-sheet.py split_frames() logic!
-    try:
-        frames = sheet_mod.split_frames(keyed, poses)
-    except SystemExit as exc:
-        errors.append(str(exc))
-        return {
-            "asset": asset_name,
-            "kind": kind,
-            "source_size": [w, h],
-            "background_mode": bg_mode,
-            "poses_expected": poses,
-            "poses_found": 0,
-            "ok": False,
-            "errors": errors,
-            "warnings": warnings,
-        }
-
-    # Compute exact manifest-scaled frame dimensions using world-art-sheet.py rules!
+    # Follow scripts/world-art-sheet.py cmd_cut() order: handle square tiles BEFORE pose splitting so
+    # multi-component object tiles (e.g. a ring of three mushrooms) are never falsely split as multiple poses!
     scaled_frames = []
     if "tile" in fit:
         if poses != 1:
             errors.append(f"Tile asset '{asset_name}' expects 1 pose, got {poses}")
+            return {
+                "asset": asset_name,
+                "kind": kind,
+                "source_size": [w, h],
+                "background_mode": bg_mode,
+                "poses_expected": poses,
+                "poses_found": 1,
+                "ok": False,
+                "errors": errors,
+                "warnings": warnings,
+            }
         side = fit["tile"]
-        scaled_frames = [sheet_mod.fit_square(frames[0], side)]
+        scaled_frames = [sheet_mod.fit_square(keyed, side)]
+        poses_found = 1
     else:
+        try:
+            frames = sheet_mod.split_frames(keyed, poses)
+        except SystemExit as exc:
+            errors.append(str(exc))
+            return {
+                "asset": asset_name,
+                "kind": kind,
+                "source_size": [w, h],
+                "background_mode": bg_mode,
+                "poses_expected": poses,
+                "poses_found": 0,
+                "ok": False,
+                "errors": errors,
+                "warnings": warnings,
+            }
         if "height" in fit:
             factor = fit["height"] / max(f.height for f in frames)
         elif "width" in fit:
@@ -169,6 +180,7 @@ def qa_candidate(asset_name: str, image_path: Path, manifest: dict, sheet_mod, p
         else:
             factor = 1.0
         scaled_frames = [sheet_mod.scaled(f, factor) for f in frames]
+        poses_found = len(frames)
 
     frame_reports = []
     cw, ch = sheet_mod.CELL
@@ -203,7 +215,7 @@ def qa_candidate(asset_name: str, image_path: Path, manifest: dict, sheet_mod, p
         "source_size": [w, h],
         "background_mode": bg_mode,
         "poses_expected": poses,
-        "poses_found": len(frames),
+        "poses_found": poses_found,
         "frames": frame_reports,
         "ok": len(errors) == 0,
         "errors": errors,

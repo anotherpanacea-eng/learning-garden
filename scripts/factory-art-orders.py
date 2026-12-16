@@ -245,9 +245,10 @@ def generate_orders(
         if ord_doc.get("inputs", {}).get("requires") and a not in scenery_live
     }
 
-    # Existing order IDs across factory/orders/ so newly generated batch IDs never collide under checkAll().
+    # Existing order IDs in OTHER batches so same-batch regeneration is idempotent while avoiding cross-batch collisions.
     existing_order_ids = {
         p.stem for p in (root / "factory" / "orders").rglob("*.json")
+        if p.parent.name != batch
     } if (root / "factory" / "orders").is_dir() else set()
 
     pin = get_head_pin(root)
@@ -280,10 +281,11 @@ def generate_orders(
             continue
 
         # Prefer authoritative prompt, references, files, checks, accept, forbid, and requires from existing willowbank-library order when present.
+        # Keep LG-95 `requires` holds intact on retries (even when regenerating a packed asset via --ignore-packed or --keyed).
         lib_ref = next((existing_lib[a] for a in order_assets if a in existing_lib), None)
         lib_inputs = lib_ref.get("inputs", {}) if lib_ref else {}
         prompt_text = (lib_inputs.get("prompt") or grp["prompt"]).replace("[style block]", STYLE_BLOCK)
-        requires = lib_inputs.get("requires") if (lib_ref and is_held) else None
+        requires = lib_inputs.get("requires") if lib_ref else None
 
         output_slug = f"{slug}-pair" if len(order_assets) == 2 and slug.startswith("folk-") else slug
         base_id = f"ART-GEN-{slug}"
