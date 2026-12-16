@@ -1339,7 +1339,7 @@ export function attachCauldron(scene) {
   return {
     setNearby,
     cancelDrag,
-    interrupt() { day.moth.interrupt(); day.herons.pause(); day.stopCalls(); nest.pause(); breakfast.pause(); dialogue.close({returnFocus: false}); cutscene.skip(); },
+    interrupt() { day.moth.interrupt(); day.herons.pause(); day.stopCalls(); nest.pause(); breakfast.pause(); },
     guideTarget, repairButton, actorAt,
     // The arrow hands over to the action button once its target is in reach.
     actionable: actor => actor !== null && actor === nearby,

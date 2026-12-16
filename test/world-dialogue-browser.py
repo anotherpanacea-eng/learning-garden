@@ -104,6 +104,19 @@ def check_responsive_and_dialogue(browser, origin):
     }""")
     assert choice_vis['tag'] == 'BUTTON' and choice_vis['lineId'], choice_vis
     assert choice_vis['top'] >= choice_vis['dTop'] - 2 and choice_vis['bottom'] <= min(choice_vis['dBottom'], choice_vis['vh']) + 2, f'Focused choice scrolled out of visible dialog at 568x320: {choice_vis}'
+    # Rotating viewport during an active conversation preserves both the conversation and keyboard focus!
+    l_page.locator('#dialogue-close').click()
+    l_page.set_viewport_size({'width': 320, 'height': 568})
+    l_page.locator('#barn-talk').focus()
+    l_page.keyboard.press('Enter')
+    expect(l_page.locator('#dialogue-strip')).to_be_visible()
+    expect(l_page.locator('#dialogue-text')).to_contain_text('Can you help mend my barn roof')
+    assert l_page.evaluate('() => document.activeElement?.id') == 'dialogue-text'
+    l_page.set_viewport_size({'width': 568, 'height': 320})
+    l_page.wait_for_timeout(150)
+    expect(l_page.locator('#dialogue-strip')).to_be_visible()
+    expect(l_page.locator('#dialogue-text')).to_contain_text('Can you help mend my barn roof')
+    assert l_page.evaluate('() => document.activeElement?.id') == 'dialogue-text'
     assert not l_errors, l_errors
     l_ctx.close()
 
@@ -246,9 +259,9 @@ def check_branches_cutscene_and_repaint(browser, origin):
 
 
 def check_reduced_motion_and_offline(browser, origin):
-    # Reduced motion: cutscene skips straight to line step, waits for Next, finishes cleanly.
+    # Reduced motion: cutscene skips straight to line step, waits for Next, survives viewport resize, finishes cleanly.
     rm_ctx = browser.new_context(
-        viewport={'width': 1024, 'height': 768},
+        viewport={'width': 320, 'height': 568},
         service_workers='block',
         has_touch=True,
         reduced_motion='reduce',
@@ -264,9 +277,14 @@ def check_reduced_motion_and_offline(browser, origin):
     page.locator('#deliver-potion').click()
     page.get_by_role('button', name='Colour 1', exact=True).click()
     page.locator('#finish-repair').click()
-    # Reduced motion: cutscene skips straight to line step with resolved 'Farmer' display name and advances via Space/Enter on focused line.
+    # Reduced motion: cutscene skips straight to line step with resolved 'Farmer' display name and survives resize (320x568 -> 320x580).
     expect(page.locator('#cutscene-strip')).to_be_visible()
     expect(page.locator('#cutscene-speaker')).to_have_text('Farmer')
+    expect(page.locator('#cutscene-line')).to_contain_text('The roof holds tight. Thank you!')
+    assert page.evaluate('() => document.activeElement?.id') == 'cutscene-line'
+    page.set_viewport_size({'width': 320, 'height': 580})
+    page.wait_for_timeout(150)
+    expect(page.locator('#cutscene-strip')).to_be_visible()
     expect(page.locator('#cutscene-line')).to_contain_text('The roof holds tight. Thank you!')
     assert page.evaluate('() => document.activeElement?.id') == 'cutscene-line'
     expect(page.locator('#cutscene-next')).to_be_visible()
