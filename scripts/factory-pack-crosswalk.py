@@ -106,28 +106,29 @@ def run_crosswalk(root: Path) -> dict:
     }
     candidate_covered = sorted(candidate_topics & mapped_all)
 
-    # 3. Independently verify hard-prerequisite act-window order from dependencies.json + review_order.
+    # 3. Independently verify hard-prerequisite order (both act-window AND within-act review_order position!).
     review_order = map_doc.get("review_order", {})
-    topic_act = {}
+    topic_pos = {}
     for roman, tids in review_order.items():
         act_num = ROMAN_TO_ACT.get(roman)
         if act_num is None:
             errors.append(f"six-act-pack-map.json review_order has invalid act key '{roman}'")
             continue
-        for tid in tids:
+        for idx, tid in enumerate(tids):
             if tid not in pinned_topics:
                 errors.append(f"review_order[{roman}] contains unpinned topic '{tid}'")
-            elif tid in topic_act:
-                errors.append(f"review_order duplicates topic '{tid}' across acts {topic_act[tid]} and {act_num}")
+            elif tid in topic_pos:
+                errors.append(f"review_order duplicates topic '{tid}' across acts {topic_pos[tid][0]} and {act_num}")
             else:
-                topic_act[tid] = act_num
+                topic_pos[tid] = (act_num, idx)
 
-    unplaced_in_review = pinned_topics - set(topic_act.keys())
+    unplaced_in_review = pinned_topics - set(topic_pos.keys())
     if unplaced_in_review:
         errors.append(f"review_order omits {len(unplaced_in_review)} pinned topic(s)")
 
     hard_edges_checked = 0
     hard_inversions = []
+    same_act_inversions = []
     for edge in deps_doc.get("dependencies", []):
         if edge.get("strength") != "hard":
             continue
@@ -137,16 +138,25 @@ def run_crosswalk(root: Path) -> dict:
             errors.append(f"dependencies.json hard edge ({tid} <- {pid}) references unpinned topic")
             continue
         hard_edges_checked += 1
-        t_act = topic_act.get(tid)
-        p_act = topic_act.get(pid)
-        if t_act is not None and p_act is not None and p_act > t_act:
-            hard_inversions.append({"topicId": tid, "topicAct": t_act, "prerequisiteId": pid, "prereqAct": p_act})
+        t_pos = topic_pos.get(tid)
+        p_pos = topic_pos.get(pid)
+        if t_pos is not None and p_pos is not None:
+            if p_pos[0] > t_pos[0]:
+                hard_inversions.append({"topicId": tid, "topicAct": t_pos[0], "prerequisiteId": pid, "prereqAct": p_pos[0]})
+            elif p_pos[0] == t_pos[0] and p_pos[1] > t_pos[1]:
+                same_act_inversions.append({"topicId": tid, "act": t_pos[0], "topicIndex": t_pos[1], "prerequisiteId": pid, "prereqIndex": p_pos[1]})
 
     if hard_inversions:
         errors.append(
             f"Found {len(hard_inversions)} hard-prerequisite act-window inversion(s), "
             f"e.g. {hard_inversions[0]['topicId']} (Act {hard_inversions[0]['topicAct']}) "
             f"requires {hard_inversions[0]['prerequisiteId']} (Act {hard_inversions[0]['prereqAct']})"
+        )
+    if same_act_inversions:
+        errors.append(
+            f"Found {len(same_act_inversions)} same-act hard-prerequisite order inversion(s), "
+            f"e.g. {same_act_inversions[0]['topicId']} (Act {same_act_inversions[0]['act']} pos {same_act_inversions[0]['topicIndex']}) "
+            f"precedes prerequisite {same_act_inversions[0]['prerequisiteId']} (pos {same_act_inversions[0]['prereqIndex']})"
         )
 
     stored_inv = map_doc.get("counts", {}).get("hard_window_inversions")
@@ -166,6 +176,7 @@ def run_crosswalk(root: Path) -> dict:
         "total_mapped": len(mapped_all),
         "hard_edges_checked": hard_edges_checked,
         "hard_window_inversions": len(hard_inversions),
+        "same_act_hard_inversions": len(same_act_inversions),
         "errors": errors,
     }
 

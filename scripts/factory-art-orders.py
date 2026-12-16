@@ -89,6 +89,13 @@ def load_existing_library_orders(root: Path) -> dict[str, dict]:
     return by_asset
 
 
+STYLE_BLOCK = (
+    "Use the Willowbank style key for light, palette and brushwork: three-quarter top-down view, "
+    "warm light from the upper left, rounded shapes, fine warm-brown ink (#5a3d2b), gentle shading in two or three tones, "
+    "no texture noise, pixel art or photorealism."
+)
+
+
 def extract_blockquote(section: str) -> str:
     lines = []
     for line in section.splitlines():
@@ -96,7 +103,7 @@ def extract_blockquote(section: str) -> str:
             lines.append(line.lstrip(">").strip())
         elif lines:
             break
-    return " ".join(lines).strip()
+    return " ".join(lines).replace("[style block]", STYLE_BLOCK).strip()
 
 
 def parse_prompt_groups(prompts_text: str, manifest_assets: dict) -> list[dict]:
@@ -238,6 +245,11 @@ def generate_orders(
         if ord_doc.get("inputs", {}).get("requires") and a not in scenery_live
     }
 
+    # Existing order IDs across factory/orders/ so newly generated batch IDs never collide under checkAll().
+    existing_order_ids = {
+        p.stem for p in (root / "factory" / "orders").rglob("*.json")
+    } if (root / "factory" / "orders").is_dir() else set()
+
     pin = get_head_pin(root)
     groups = parse_prompt_groups(prompts_text, assets_map)
 
@@ -254,45 +266,61 @@ def generate_orders(
             skipped_optional.extend(grp_assets)
             continue
         # Filter out assets already keyed or already packed in live dist/world/art/
-        remaining = [a for a in grp_assets if a not in keyed_present and a not in packed]
-        if not remaining:
+        missing_in_group = [a for a in grp_assets if a not in keyed_present and a not in packed]
+        if not missing_in_group:
             skipped_packed.extend(grp_assets)
             continue
+        # Multi-pose strips (hero walk / townsfolk) share one scale across poses per world-art-sheet.py cut,
+        # so if any pose is missing we regenerate the complete strip so inputs.assets matches the strip prompt!
+        order_assets = list(grp_assets) if len(grp_assets) > 1 else missing_in_group
         # Check LG-95 holds
-        is_held = any(a in held_assets for a in remaining)
+        is_held = any(a in held_assets for a in order_assets)
         if is_held and not include_held:
-            skipped_held.extend(remaining)
+            skipped_held.extend(order_assets)
             continue
 
-        # Prefer authoritative prompt/requires from existing willowbank-library order when present.
-        lib_ref = next((existing_lib[a] for a in remaining if a in existing_lib), None)
-        prompt_text = (lib_ref.get("inputs", {}).get("prompt") if lib_ref else None) or grp["prompt"]
-        requires = lib_ref.get("inputs", {}).get("requires") if (lib_ref and is_held) else None
+        # Prefer authoritative prompt, references, files, checks, accept, forbid, and requires from existing willowbank-library order when present.
+        lib_ref = next((existing_lib[a] for a in order_assets if a in existing_lib), None)
+        lib_inputs = lib_ref.get("inputs", {}) if lib_ref else {}
+        prompt_text = (lib_inputs.get("prompt") or grp["prompt"]).replace("[style block]", STYLE_BLOCK)
+        requires = lib_inputs.get("requires") if (lib_ref and is_held) else None
 
-        output_slug = f"{slug}-pair" if len(remaining) == 2 and slug.startswith("folk-") else slug
+        output_slug = f"{slug}-pair" if len(order_assets) == 2 and slug.startswith("folk-") else slug
+        base_id = f"ART-GEN-{slug}"
+        order_id = f"ART-GEN-{batch}-{slug}" if base_id in existing_order_ids else base_id
+        existing_order_ids.add(order_id)
+
         inputs = {
             "pins": {"main": pin},
-            "files": ["content/world/art-manifest.json", "docs/world-art-prompts.md"],
-            "assets": remaining,
+            "files": lib_inputs.get("files") or ["content/world/art-manifest.json", "docs/world-art-prompts.md"],
+            "assets": order_assets,
             "prompt": prompt_text,
         }
+        if lib_inputs.get("seat"):
+            inputs["seat"] = lib_inputs["seat"]
+        if lib_inputs.get("references"):
+            inputs["references"] = lib_inputs["references"]
         if requires:
             inputs["requires"] = requires
 
         order = {
-            "id": f"ART-GEN-{slug}",
+            "id": order_id,
             "type": "ART-GEN",
             "tier": "M",
             "batch": batch,
             "inputs": inputs,
-            "output": f"Dropbox learning-garden-media/world-art/originals/{output_slug}-1.<original-extension>",
-            "checks": [
+            "output": (lib_ref.get("output") if lib_ref else None)
+            or f"Dropbox learning-garden-media/world-art/originals/{output_slug}-1.<original-extension>",
+            "checks": (lib_ref.get("checks") if lib_ref else None) or [
                 "Verify framing, keying, cell fit, and 2048px atlas limit with scripts/world-art-qa.py.",
                 "Verify cut and sheet checks with scripts/world-art-sheet.py check.",
             ],
-            "accept": "Owner selects take at map size; Tier B cuts and Tier A wires after review.",
-            "forbid": [
+            "accept": (lib_ref.get("accept") if lib_ref else None)
+            or "Owner selects take at map size; Tier B cuts and Tier A wires after review.",
+            "forbid": (lib_ref.get("forbid") if lib_ref else None) or [
                 "Personal references or save data",
+                "New spending or model substitution",
+                "Batch generation or overwrites",
                 "Keying, repository edits, or deployment by the media seat",
             ],
         }

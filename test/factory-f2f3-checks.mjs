@@ -71,6 +71,25 @@ function runPy(scriptRel, args = []) {
     assert.notEqual(invRes.status, 0, 'Inverted hard dependency must fail --check');
     assert.ok(invRes.stdout.includes('hard-prerequisite act-window inversion'), invRes.stdout);
 
+    // (a2) Same-act reversed hard prerequisite order MUST also fail --check!
+    const sameActEdge = origDeps.dependencies.find(e => {
+      if (e.strength !== 'hard') return false;
+      const a1 = Object.entries(origMap.review_order).find(([, ids]) => ids.includes(e.topicId))?.[0];
+      const a2 = Object.entries(origMap.review_order).find(([, ids]) => ids.includes(e.prerequisiteId))?.[0];
+      return a1 && a1 === a2;
+    });
+    assert.ok(sameActEdge, 'Expected at least one same-act hard dependency edge');
+    const badSameMap = structuredClone(origMap);
+    const actKey = Object.entries(badSameMap.review_order).find(([, ids]) => ids.includes(sameActEdge.topicId))[0];
+    const arr = badSameMap.review_order[actKey];
+    const iT = arr.indexOf(sameActEdge.topicId);
+    const iP = arr.indexOf(sameActEdge.prerequisiteId);
+    [arr[iT], arr[iP]] = [arr[iP], arr[iT]];
+    writeFileSync(mapPath, JSON.stringify(badSameMap));
+    const sameRes = runPy('scripts/factory-pack-crosswalk.py', ['--root', tmp, '--check', '--json']);
+    assert.notEqual(sameRes.status, 0, 'Same-act reversed hard prerequisite must fail --check');
+    assert.ok(sameRes.stdout.includes('same-act hard-prerequisite order inversion'), sameRes.stdout);
+
     // (b) Remove a kind_of_play row from map rows
     const missingKindMap = structuredClone(origMap);
     missingKindMap.rows = missingKindMap.rows.filter(r => !r.id.startsWith('kind-'));
@@ -124,16 +143,36 @@ function runPy(scriptRel, args = []) {
   assert.equal(fullRes.status, 0, fullRes.stderr);
   const fullData = JSON.parse(fullRes.stdout);
   const ids = fullData.orders.map(o => o.id);
-  assert.equal(ids[0], 'ART-GEN-hero-walk-down', `First order must be hero-walk-down, got ${ids[0]}`);
-  assert.ok(ids.indexOf('ART-GEN-folk-farmer') < ids.indexOf('ART-GEN-barn-ruin'), 'Townsfolk must precede buildings');
-  assert.ok(ids.indexOf('ART-GEN-barn-ruin') < ids.indexOf('ART-GEN-barn'), 'barn-ruin must precede repaired barn');
-  assert.ok(ids.indexOf('ART-GEN-cottage-ruin') < ids.indexOf('ART-GEN-cottage'), 'cottage-ruin must precede cottage');
-  assert.ok(ids.indexOf('ART-GEN-boat-broken') < ids.indexOf('ART-GEN-boat'), 'boat-broken must precede boat');
+  const idxOf = suffix => ids.findIndex(id => id.endsWith(suffix));
+  assert.ok(idxOf('-hero-walk-down') === 0, `First order must be hero-walk-down, got ${ids[0]}`);
+  assert.ok(idxOf('-folk-farmer') >= 0 && idxOf('-barn-ruin') > idxOf('-folk-farmer'), 'Townsfolk must precede buildings');
+  assert.ok(idxOf('-barn-ruin') >= 0 && idxOf('-barn') > idxOf('-barn-ruin'), 'barn-ruin must precede repaired barn');
+  assert.ok(idxOf('-cottage-ruin') >= 0 && idxOf('-cottage') > idxOf('-cottage-ruin'), 'cottage-ruin must precede cottage');
+  assert.ok(idxOf('-boat-broken') >= 0 && idxOf('-boat') > idxOf('-boat-broken'), 'boat-broken must precede boat');
+  // Verify zero duplicate IDs against existing factory/orders/ AND zero literal [style block] placeholders,
+  // plus partial-strip completeness when 1 of 4 walk frames is already keyed!
+  const existingIds = new Set(ctx.ordersById.keys());
   for (const order of fullData.orders) {
+    assert.ok(!existingIds.has(order.id), `Generated order ${order.id} collides with existing factory/orders ID`);
+    assert.ok(!order.inputs.prompt.includes('[style block]'), `Order ${order.id} left literal [style block] placeholder`);
     assert.ok(typeof order.inputs.prompt === 'string' && order.inputs.prompt.length > 20, `Order ${order.id} missing filled prompt`);
     assert.ok(order.output.startsWith('Dropbox learning-garden-media/world-art/originals/'), `Order ${order.id} bad output`);
     const errs = checkOrder(order, resolve(ROOT, 'factory/orders', order.batch, `${order.id}.json`), ctx);
     assert.deepEqual(errs, [], `Order ${order.id} failed checkOrder:\n${errs.join('\n')}`);
+  }
+
+  // Partial strip check: if 1 of 4 frames is keyed, generator emits all 4 frames matching the 4-pose prompt.
+  const partialDir = mkdtempSync(join(tmpdir(), 'lg-partial-keyed-'));
+  try {
+    writeFileSync(join(partialDir, 'hero-walk-down-1.png'), Buffer.from([137, 80, 78, 71]));
+    const pRes = runPy('scripts/factory-art-orders.py', ['--dry-run', '--keyed', partialDir]);
+    assert.equal(pRes.status, 0, pRes.stderr);
+    const pData = JSON.parse(pRes.stdout);
+    const downOrder = pData.orders.find(o => o.id.includes('hero-walk-down'));
+    assert.ok(downOrder);
+    assert.equal(downOrder.inputs.assets.length, 4, 'Partial multi-pose strip must request all 4 poses to match strip prompt');
+  } finally {
+    rmSync(partialDir, {recursive: true, force: true});
   }
 }
 
@@ -172,12 +211,22 @@ for y in range(40, 160):
         im4.putpixel((x, y), (80, 60, 40, 255))
 im4.save(d + '/opaque.png')
 
-# 5. Tall sprite whose manifest width=110 scaling exceeds 2048px atlas limit (10x200 -> 110x2200)
-im5 = Image.new('RGBA', (40, 240), (255, 0, 255, 255))
-for y in range(20, 220):
-    for x in range(15, 25):
+# 5. Tall sprite whose manifest width=110 scaling exceeds 2044px gutter-inclusive atlas limit (11x205 -> 110x2050)
+im5 = Image.new('RGBA', (40, 245), (255, 0, 255, 255))
+for y in range(20, 225):
+    for x in range(15, 26):
         im5.putpixel((x, y), (100, 80, 60, 255))
 im5.save(d + '/well-tall.png')
+
+# 7. Transparent-background magenta sprite (would disappear under world-art-sheet.py key_out!)
+im7 = Image.new('RGBA', (200, 200), (0, 0, 0, 0))
+for y in range(50, 150):
+    for x in range(50, 150):
+        im7.putpixel((x, y), (255, 0, 255, 255))
+im7.save(d + '/magenta-on-trans.png')
+
+# 8. Transparent ground tile (must fail ground tile opacity check)
+Image.new('RGBA', (128, 128), (0, 0, 0, 0)).save(d + '/ground-trans.png')
 
 # 6. Wide 2-pose character strip where pose 1 is wider than 96px cell after scaling to height=136 (120x136)
 im6 = Image.new('RGBA', (400, 200), (255, 0, 255, 255))
@@ -207,8 +256,16 @@ im6.save(d + '/witch-wide.png')
     assert.ok(opaqueRes.stdout.includes('Opaque non-keyed background'), opaqueRes.stdout);
 
     const tallRes = runPy('scripts/world-art-qa.py', ['--item', `well=${tmp}/well-tall.png`, '--json']);
-    assert.notEqual(tallRes.status, 0, 'Sprite scaling above 2048px atlas limit must fail QA');
-    assert.ok(tallRes.stdout.includes('2048px atlas limit'), tallRes.stdout);
+    assert.notEqual(tallRes.status, 0, 'Sprite scaling above 2044px gutter-inclusive atlas limit must fail QA');
+    assert.ok(tallRes.stdout.includes('2044px gutter-inclusive atlas limit'), tallRes.stdout);
+
+    const magTransRes = runPy('scripts/world-art-qa.py', ['--item', `well=${tmp}/magenta-on-trans.png`, '--json']);
+    assert.notEqual(magTransRes.status, 0, 'Transparent-bg magenta sprite must fail QA just like cutter');
+    assert.ok(magTransRes.stdout.includes('empty foreground'), magTransRes.stdout);
+
+    const groundTransRes = runPy('scripts/world-art-qa.py', ['--item', `ground-grass=${tmp}/ground-trans.png`, '--json']);
+    assert.notEqual(groundTransRes.status, 0, 'Transparent ground tile must fail QA');
+    assert.ok(groundTransRes.stdout.includes('fully opaque'), groundTransRes.stdout);
 
     const wideRes = runPy('scripts/world-art-qa.py', ['--item', `folk-witch-rose-ask:2=${tmp}/witch-wide.png`, '--json']);
     assert.notEqual(wideRes.status, 0, 'Character pose wider than 96x144 cell must fail QA');

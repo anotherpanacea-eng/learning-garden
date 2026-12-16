@@ -24,6 +24,8 @@ except ImportError:
 sys.dont_write_bytecode = True
 
 ATLAS_MAX_EDGE = 2048
+ATLAS_GUTTER = 2
+ATLAS_MAX_SPRITE_EDGE = ATLAS_MAX_EDGE - (2 * ATLAS_GUTTER)  # 2044 px max so 2px gutters fit <= 2048px atlas
 
 
 def _load_sheet_module(scripts_dir: Path):
@@ -80,6 +82,9 @@ def qa_candidate(asset_name: str, image_path: Path, manifest: dict, sheet_mod, p
     if kind == "ground":
         if bg_mode == "magenta":
             errors.append("Ground tile must fill square without #FF00FF magenta background")
+        alpha_min, _ = raw.getchannel("A").getextrema()
+        if alpha_min < 250:
+            errors.append("Ground tile must be fully opaque (no transparent pixels)")
         if w < fit.get("tile", 96) or h < fit.get("tile", 96):
             errors.append(f"Ground tile {w}x{h} smaller than target {fit.get('tile', 96)}px")
         return {
@@ -109,8 +114,9 @@ def qa_candidate(asset_name: str, image_path: Path, manifest: dict, sheet_mod, p
             "warnings": warnings,
         }
 
-    # Key using the EXACT world-art-sheet.py / world-art-key.py algorithm.
-    keyed = raw if bg_mode == "transparent" else sheet_mod.keyed_image(image_path)
+    # Always key via the EXACT world-art-sheet.py / world-art-key.py algorithm (even for transparent inputs,
+    # matching cmd_cut so magenta foregrounds that disappear during cut fail QA too!).
+    keyed = sheet_mod.keyed_image(image_path)
     alpha = keyed.getchannel("A").point(lambda a: 255 if a > 24 else 0)
     bbox = alpha.getbbox()
     if bbox is None:
@@ -173,10 +179,10 @@ def qa_candidate(asset_name: str, image_path: Path, manifest: dict, sheet_mod, p
         anchor = sheet_mod.anchor_of(spec, sf)
         frame_reports.append({"pose": idx + 1, "scaled_size": [fw, fh], "anchor": anchor})
 
-        # Atlas packing limit (dist/world/art/README.md: keep each edge <= 2048 px)
-        if fw > ATLAS_MAX_EDGE or fh > ATLAS_MAX_EDGE:
+        # Atlas packing limit (dist/world/art/README.md <= 2048 px including world-art-pack.py 2px gutters -> 2044 px max)
+        if fw > ATLAS_MAX_SPRITE_EDGE or fh > ATLAS_MAX_SPRITE_EDGE:
             errors.append(
-                f"Pose {idx + 1} scaled size {fw}x{fh} exceeds {ATLAS_MAX_EDGE}px atlas limit"
+                f"Pose {idx + 1} scaled size {fw}x{fh} exceeds {ATLAS_MAX_SPRITE_EDGE}px gutter-inclusive atlas limit ({ATLAS_MAX_EDGE}px with {ATLAS_GUTTER}px gutters)"
             )
 
         # Exact character sheet cell bounds check matching world-art-sheet.py place()!
