@@ -110,6 +110,7 @@ const privacyBad = checkOrder({
   'owner@person.org': 'ok',
   'C:/key/path': 'ok',
   'forbid[0]': '8yo kid',
+  '': {forbid: ['8yo nested under empty key']},
   nested: {name: '8-year-old in 2nd grade (8y/o)'},
   output: 'C:/private/file.md',
   accept: 'Contact real@person.org and dummy@test.invalid for age 8 kid on \\\\server\\share\\x',
@@ -119,6 +120,7 @@ assert.ok(privacyBad.some(e => e.includes('disallowed personal/age field "child_
 assert.ok(privacyBad.some(e => e.includes('key "owner@person.org"')), 'should reject email in object key');
 assert.ok(privacyBad.some(e => e.includes('key "C:/key/path"')), 'should reject local path in object key');
 assert.ok(privacyBad.some(e => e.includes('forbid[0] contains an age or grade disclosure')), 'literal key forbid[0] must not bypass age check');
+assert.ok(privacyBad.some(e => e.includes('forbid[0]')), 'empty-key nested forbid must not get top-level exemption');
 assert.ok(privacyBad.some(e => e.includes('nested.name')), 'should reject age/grade inside nested name');
 assert.ok(privacyBad.some(e => e.includes('machine-local or UNC path')), 'should reject forward-slash/UNC paths');
 assert.ok(privacyBad.some(e => e.includes('real@person.org')), 'should reject real email even alongside .invalid');
@@ -259,5 +261,34 @@ assert.ok(badFive.some(e => e.includes('handle path "dist/world" is not a repo-c
 assert.ok(badFive.some(e => e.includes('demonstration path "" is not a repo-contained regular file')), 'should reject empty path even alongside evidence text');
 assert.ok(badFive.some(e => e.includes('lasts path "null" is not a repo-contained regular file')), 'should reject explicit null path even alongside evidence text');
 assert.ok(badFive.some(e => e.includes('invalid status "later, slice ???"')), 'should require numbered slice deferral');
+
+const badSchemaTypesTriage = checkTopicTriage({
+  ...goodTriage,
+  rows: [
+    {...goodTriage.rows[0], question: 123},
+    goodTriage.rows[1],
+  ],
+}, triagePath, ctxWithSampleOrder);
+assert.ok(badSchemaTypesTriage.some(e => e.includes('"question" must be a string')), 'should reject numeric triage question');
+
+const badReconTypes = checkPackRecon({
+  ...goodRecon,
+  pins: {main: '14e2a811', marble: true},
+  verdict: 'keep',
+  slice: 42,
+}, reconPath, ctx);
+assert.ok(badReconTypes.some(e => e.includes('pins.marble')), 'should reject boolean optional pins.marble');
+assert.ok(badReconTypes.some(e => e.includes('"slice" must be a non-empty string')), 'should reject numeric slice on keep');
+
+const badFiveTypes = checkFiveTest({
+  ...goodFive,
+  pins: {main: '14e2a811', marble: false},
+  tests: {
+    ...validFiveBlock,
+    need: {status: 'met', evidence: 99, path: 'dist/world/loft.mjs'},
+  },
+}, fivePath, ctx);
+assert.ok(badFiveTypes.some(e => e.includes('pins.marble')), 'should reject boolean pins.marble on fiveTest');
+assert.ok(badFiveTypes.some(e => e.includes('evidence must be a string')), 'should reject numeric evidence alongside valid path');
 
 console.log(`factory-checks ok (${live.counts.orders} live orders, ${live.counts.topicTriage} triage files, all boundary regressions passed).`);

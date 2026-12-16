@@ -173,16 +173,83 @@ def scan_factory(root: Path) -> dict:
 
 
 def strip_js_comments_and_strings(text: str) -> str:
-    # Single-pass replacement removes strings and comments so URLs never eat code
-    # and quoted text never registers as a live `story.<key> =` assignment.
-    pattern = re.compile(
-        r'"(?:\\.|[^"\\])*"'
-        r"|'(?:\\.|[^'\\])*'"
-        r"|`(?:\\.|[^`\\])*`"
-        r"|/\*[\s\S]*?\*/"
-        r"|//[^\n]*"
-    )
-    return pattern.sub(" ", text)
+    # Stateful lexer strips comments, quoted strings (including escaped line
+    # continuations), and nested template literals while preserving live code.
+    out: list[str] = []
+    i = 0
+    n = len(text)
+    template_braces: list[int] = []
+    while i < n:
+        ch = text[i]
+        nxt = text[i + 1] if i + 1 < n else ""
+        if ch == "/" and nxt == "/":
+            i += 2
+            while i < n and text[i] != "\n":
+                i += 1
+            out.append(" ")
+        elif ch == "/" and nxt == "*":
+            i += 2
+            while i + 1 < n and not (text[i] == "*" and text[i + 1] == "/"):
+                i += 1
+            i = min(n, i + 2)
+            out.append(" ")
+        elif ch in ("'", '"'):
+            quote = ch
+            i += 1
+            while i < n:
+                if text[i] == "\\":
+                    i += 2
+                    continue
+                if text[i] == quote:
+                    i += 1
+                    break
+                i += 1
+            out.append(" ")
+        elif ch == "`":
+            i += 1
+            out.append(" ")
+            while i < n:
+                if text[i] == "\\":
+                    i += 2
+                    continue
+                if text[i] == "`":
+                    i += 1
+                    break
+                if text[i] == "$" and i + 1 < n and text[i + 1] == "{":
+                    template_braces.append(1)
+                    i += 2
+                    out.append(" ")
+                    break
+                i += 1
+        elif template_braces and ch == "{":
+            template_braces[-1] += 1
+            out.append(ch)
+            i += 1
+        elif template_braces and ch == "}":
+            template_braces[-1] -= 1
+            i += 1
+            if template_braces[-1] == 0:
+                template_braces.pop()
+                out.append(" ")
+                while i < n:
+                    if text[i] == "\\":
+                        i += 2
+                        continue
+                    if text[i] == "`":
+                        i += 1
+                        break
+                    if text[i] == "$" and i + 1 < n and text[i + 1] == "{":
+                        template_braces.append(1)
+                        i += 2
+                        out.append(" ")
+                        break
+                    i += 1
+            else:
+                out.append("}")
+        else:
+            out.append(ch)
+            i += 1
+    return "".join(out)
 
 
 def atlas_covers_frames(dims: tuple[int, int] | None, atlas_data: dict) -> bool:
@@ -427,7 +494,12 @@ def run_self_test(root: Path = ROOT) -> int:
 
     assert narrative["dialogue_spine_ready"] is False, "dialogue spine is not built yet at this pin"
     assert "nile" in narrative["world_story_keys"], "world story keys should include nile"
-    sample = 'const u = "https://example.invalid"; const s = "story.act6 = true"; // story.act5 = true\nstory.page = true;'
+    sample = (
+        'const u = "https://example.invalid"; '
+        'const s = "preface\\\nstory.act6 = true"; '
+        'const t = `outer ${`story.act4 = true`}`; // story.act5 = true\n'
+        'story.page = true;'
+    )
     stripped = strip_js_comments_and_strings(sample)
     found = set(re.findall(r"\bstory\.([a-zA-Z0-9_]+)\s*=(?!=)", stripped))
     assert found == {"page"}, f"expected only live story.page assignment, got {found}"

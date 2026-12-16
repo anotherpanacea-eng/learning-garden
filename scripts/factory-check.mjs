@@ -118,7 +118,7 @@ export const SCHEMAS = Object.freeze({
             fit: {type: 'integer', minimum: 0, maximum: 2},
             hard: {type: 'array', uniqueItems: true, items: {type: 'string', minLength: 1}},
             soft: {type: 'array', uniqueItems: true, items: {type: 'string', minLength: 1}},
-            question: {type: 'string'},
+            question: {type: ['string', 'null']},
           },
         },
       },
@@ -200,17 +200,17 @@ export function isRepoRegularFile(relPath, root) {
   }
 }
 
-function walkEntries(value, path = '', out = [], inTopForbid = false) {
+function walkEntries(value, path = '', out = [], inTopForbid = false, depth = 0) {
   if (typeof value === 'string') {
     out.push({path, key: null, text: value, inTopForbid});
   } else if (Array.isArray(value)) {
-    value.forEach((item, index) => walkEntries(item, `${path}[${index}]`, out, inTopForbid));
+    value.forEach((item, index) => walkEntries(item, `${path}[${index}]`, out, inTopForbid, depth + 1));
   } else if (isObject(value)) {
     for (const [key, item] of Object.entries(value)) {
       const next = path ? `${path}.${key}` : key;
       out.push({path: next, key, text: null, inTopForbid: false});
-      const childForbid = path === '' && key === 'forbid' && Array.isArray(item);
-      walkEntries(item, next, out, childForbid);
+      const childForbid = depth === 0 && key === 'forbid' && Array.isArray(item);
+      walkEntries(item, next, out, childForbid, depth + 1);
     }
   }
   return out;
@@ -319,6 +319,9 @@ export function validateFiveTests(tests, label, ctx, errors) {
     const status = typeof rawStatus === 'string' ? rawStatus.trim() : '';
     if (!status || !FIVE_TEST_STATUS_RE.test(status)) {
       errors.push(`${label}: ${key} has invalid status "${rawStatus}"`);
+    }
+    if (Object.hasOwn(entry, 'evidence') && entry.evidence !== undefined && typeof entry.evidence !== 'string') {
+      errors.push(`${label}: ${key} evidence must be a string when present`);
     }
     const hasEvidenceText = isNonEmptyString(entry.evidence);
     const hasPathKey = Object.hasOwn(entry, 'path') && entry.path !== undefined;
@@ -514,6 +517,9 @@ export function checkTopicTriage(data, filePath, ctx) {
     if (!isNonEmptyString(row.family) || !ctx.families.has(row.family.trim())) {
       errors.push(`${loc} has unknown family "${row.family}" (not in docs/six-act-strands.md)`);
     }
+    if (Object.hasOwn(row, 'question') && row.question !== undefined && row.question !== null && typeof row.question !== 'string') {
+      errors.push(`${loc} "question" must be a string or null when present`);
+    }
     if (!Number.isInteger(row.fit) || row.fit < 0 || row.fit > 2) {
       errors.push(`${loc} fit must be integer 0, 1, or 2`);
     } else {
@@ -580,8 +586,14 @@ export function checkPackRecon(data, filePath, ctx) {
   if (!isObject(data.pins) || !isHexPin(data.pins.main)) {
     errors.push(`${label}: pins.main must be a valid hex commit pin`);
   }
+  if (isObject(data.pins) && Object.hasOwn(data.pins, 'marble') && data.pins.marble !== undefined && !isHexPin(data.pins.marble)) {
+    errors.push(`${label}: pins.marble must be a valid hex commit pin when present`);
+  }
   if (!PACK_VERDICTS.has(data.verdict)) {
     errors.push(`${label}: invalid verdict "${data.verdict}"`);
+  }
+  if (Object.hasOwn(data, 'slice') && data.slice !== undefined && !isNonEmptyString(data.slice)) {
+    errors.push(`${label}: "slice" must be a non-empty string when present`);
   }
   if (data.verdict === 'fold' && !isNonEmptyString(data.slice)) {
     errors.push(`${label}: verdict "fold" requires a non-empty "slice"`);
@@ -625,6 +637,9 @@ export function checkFiveTest(data, filePath, ctx) {
   }
   if (!isObject(data.pins) || !isHexPin(data.pins.main)) {
     errors.push(`${label}: pins.main must be a valid hex commit pin`);
+  }
+  if (isObject(data.pins) && Object.hasOwn(data.pins, 'marble') && data.pins.marble !== undefined && !isHexPin(data.pins.marble)) {
+    errors.push(`${label}: pins.marble must be a valid hex commit pin when present`);
   }
   validateFiveTests(data.tests, `${label}.tests`, ctx, errors);
 
