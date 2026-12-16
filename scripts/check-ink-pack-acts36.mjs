@@ -72,16 +72,18 @@ export function inspectCompiledInkJson(compiledJson) {
               else if (tok.startsWith('event:')) events.push(tok.slice('event:'.length).trim());
             }
             let choiceStarTarget = null;
+            let choiceFlg = null;
             if (isChoice) {
               for (let k = i; k < Math.min(node.length, i + 6); k++) {
                 const nxt = node[k];
                 if (nxt && typeof nxt === 'object' && typeof nxt['*'] === 'string') {
                   choiceStarTarget = nxt['*'];
+                  choiceFlg = nxt.flg ?? null;
                   break;
                 }
               }
             }
-            records.push({lineId, text, speaker, events, isChoice, dupLine, choiceStarTarget, containerNode: node});
+            records.push({lineId, text, speaker, events, isChoice, dupLine, choiceStarTarget, choiceFlg, containerNode: node});
           }
           continue;
         }
@@ -144,6 +146,9 @@ export function validateCompiledInkExact(file, extractedOrdered, compiledJson, s
       if (aliasName === 'global decl') {
         errors.push(`${file}: container alias '#n: global decl' is disallowed`);
       }
+      if (/^\d+$/.test(aliasName)) {
+        errors.push(`${file}: numeric container alias '#n: ${aliasName}' is disallowed`);
+      }
       if (node === realGlobalDecl) {
         errors.push(`${file}: 'global decl' must not carry '#n' alias '${aliasName}'`);
       }
@@ -174,23 +179,41 @@ export function validateCompiledInkExact(file, extractedOrdered, compiledJson, s
   }
   indexContainers(compiledJson.root, []);
 
-  // Collect exact variables executed in the real structural root['global decl'] container (stopping at 'end').
+  // Enforce exact straight-line declaration grammar in root['global decl']:
+  // only 'ev', '/ev', 'str', '/str', literal bool/number/^string values, {'VAR=': name}, and one final 'end' (no diverts, no nested arrays).
   const compiledGlobalVars = new Set();
   if (realGlobalDecl) {
+    const gdLim = limitOf(realGlobalDecl);
     let sawEnd = false;
-    for (let i = 0; i < limitOf(realGlobalDecl); i++) {
+    for (let i = 0; i < gdLim; i++) {
       const it = realGlobalDecl[i];
       if (it === 'end') {
+        if (i !== gdLim - 1) {
+          errors.push(`${file}: compiled 'global decl' has early 'end' at index ${i} before end of container`);
+        }
         sawEnd = true;
         break;
       }
-      if (it === 'done') {
-        errors.push(`${file}: compiled 'global decl' terminated with 'done' instead of 'end'`);
-        break;
+      if (Array.isArray(it)) {
+        errors.push(`${file}: compiled 'global decl' must not contain nested arrays`);
+        continue;
       }
-      if (it && typeof it === 'object' && typeof it['VAR='] === 'string') {
-        compiledGlobalVars.add(it['VAR=']);
+      if (typeof it === 'boolean' || typeof it === 'number') continue;
+      if (typeof it === 'string') {
+        if (it === 'ev' || it === '/ev' || it === 'str' || it === '/str' || it.startsWith('^')) continue;
+        errors.push(`${file}: disallowed opcode '${it}' inside compiled 'global decl'`);
+        continue;
       }
+      if (it && typeof it === 'object') {
+        const keys = Object.keys(it);
+        if (keys.length === 1 && keys[0] === 'VAR=' && typeof it['VAR='] === 'string') {
+          compiledGlobalVars.add(it['VAR=']);
+          continue;
+        }
+        errors.push(`${file}: disallowed instruction '${keys.join(',')}' inside compiled 'global decl'`);
+        continue;
+      }
+      errors.push(`${file}: invalid entry inside compiled 'global decl'`);
     }
     if (!sawEnd) {
       errors.push(`${file}: compiled 'global decl' missing terminating 'end'`);
@@ -224,11 +247,6 @@ export function validateCompiledInkExact(file, extractedOrdered, compiledJson, s
     } else {
       parts = rawTarget.split('.').filter(Boolean);
     }
-    const full = parts.join('.');
-    if (containers.has(full)) {
-      const arr = containers.get(full);
-      return {container: arrayToCanon.get(arr), idx: 0, arr};
-    }
     if (parts.length >= 2 && /^\d+$/.test(parts[parts.length - 1])) {
       const idx = Number(parts[parts.length - 1]);
       const parent = parts.slice(0, -1).join('.');
@@ -238,6 +256,11 @@ export function validateCompiledInkExact(file, extractedOrdered, compiledJson, s
           return {container: arrayToCanon.get(arr), idx, arr};
         }
       }
+    }
+    const full = parts.join('.');
+    if (containers.has(full)) {
+      const arr = containers.get(full);
+      return {container: arrayToCanon.get(arr), idx: 0, arr};
     }
     return null;
   }
@@ -421,6 +444,18 @@ export function validateCompiledInkExact(file, extractedOrdered, compiledJson, s
         if (JSON.stringify(rec.events) !== JSON.stringify(exp.events ?? [])) {
           errors.push(`${file}: compiled events mismatch for '${lineId}'`);
         }
+        if (exp.knot && exp.knot !== '__root__') {
+          const recCanon = arrayToCanon.get(rec.containerNode) ?? '';
+          const recKnot = recCanon.split('.')[0];
+          if (recKnot !== exp.knot) {
+            errors.push(`${file}: compiled line '${lineId}' lives in knot '${recKnot}' instead of expected '${exp.knot}'`);
+          }
+        }
+        if (exp.isChoice) {
+          if (rec.choiceFlg !== 4) {
+            errors.push(`${file}: compiled choice '${lineId}' has unexpected flg=${rec.choiceFlg} (expected 4 for visible unconditional choice)`);
+          }
+        }
         if (exp.isChoice && exp.choiceTarget) {
           const fromPath = arrayToCanon.get(rec.containerNode) ?? '';
           const fromParts = fromPath ? fromPath.split('.') : [];
@@ -529,7 +564,7 @@ export function checkInkStatic(file, src, speakers, errors) {
           if (dm) choiceTarget = dm[1];
           break;
         }
-        extracted.set(cm[2], {text: cm[1].trim(), speaker: null, isChoice: true, events: [], choiceTarget});
+        extracted.set(cm[2], {text: cm[1].trim(), speaker: null, isChoice: true, events: [], choiceTarget, knot: currentNode});
       }
       continue;
     }
@@ -562,7 +597,7 @@ export function checkInkStatic(file, src, speakers, errors) {
     if (!speaker || !speakers.has(speaker)) errors.push(`${file}:${i + 1}: unknown or missing #speaker '${speaker}'`);
     if (!lineId || !LINE_ID_RE.test(lineId)) errors.push(`${file}:${i + 1}: missing or invalid #line:<id>`);
     else if (extracted.has(lineId)) errors.push(`${file}:${i + 1}: duplicate line id '${lineId}'`);
-    else extracted.set(lineId, {text, speaker, isChoice: false, events});
+    else extracted.set(lineId, {text, speaker, isChoice: false, events, knot: currentNode});
   }
 
   // Check declared VARs against comment-stripped source!

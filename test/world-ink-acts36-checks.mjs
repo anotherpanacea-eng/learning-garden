@@ -314,6 +314,40 @@ Hello. #speaker:pip #line:s.ok
   const e38 = [];
   validateCompiledInkExact('cafe-reroute.ink', cafeExtracted, rerouteChoice, speakers, e38, cafeVars);
   assert.ok(e38.some(e => e.includes("routes to 'meeting_note' instead of expected 'door_note'")), `Must reject redirected choice c-0 -> meeting_note, got ${e38}`);
+
+  // Pass 17 regressions: numeric alias self-loop, global decl divert / nested-array skip, swapped knot arrays, and choice flg=12!
+  const numAlias = loadCafe();
+  numAlias.root[2].door_note.splice(8, 1, {'->': 'door_note.8'}, ['end', {'#n': '8'}]);
+  const e39 = [];
+  validateCompiledInkExact('cafe-numalias.ink', cafeExtracted, numAlias, speakers, e39, cafeVars);
+  assert.ok(e39.some(e => e.includes("numeric container alias") || e.includes('compiled cyclic divert')), `Must reject numeric alias self-loop, got ${e39}`);
+
+  const gdDivertSkip = loadCafe();
+  gdDivertSkip.root[2]['global decl'].unshift({'->': 'global decl.17'});
+  const e40 = [];
+  validateCompiledInkExact('cafe-gd-divert.ink', cafeExtracted, gdDivertSkip, speakers, e40, cafeVars);
+  assert.ok(e40.some(e => e.includes("disallowed instruction '->' inside compiled 'global decl'")), `Must reject divert inside global decl, got ${e40}`);
+
+  const gdNestedSkip = loadCafe();
+  gdNestedSkip.root[2]['global decl'].unshift(['end', null]);
+  const e41 = [];
+  validateCompiledInkExact('cafe-gd-nested.ink', cafeExtracted, gdNestedSkip, speakers, e41, cafeVars);
+  assert.ok(e41.some(e => e.includes("must not contain nested arrays")), `Must reject nested array inside global decl, got ${e41}`);
+
+  const swapKnots = loadCafe();
+  const tmpDoor = swapKnots.root[2].door_note;
+  swapKnots.root[2].door_note = swapKnots.root[2].meeting_note;
+  swapKnots.root[2].meeting_note = tmpDoor;
+  const e42 = [];
+  validateCompiledInkExact('cafe-swapknots.ink', cafeExtracted, swapKnots, speakers, e42, cafeVars);
+  assert.ok(e42.some(e => e.includes("lives in knot 'meeting_note' instead of expected 'door_note'")), `Must reject swapped door_note/meeting_note arrays, got ${e42}`);
+
+  const hideChoice = loadCafe();
+  const starEntry = hideChoice.root[2].act_3[0].find(x => x && typeof x === 'object' && x['*'] === '.^.c-0');
+  starEntry.flg = 12;
+  const e43 = [];
+  validateCompiledInkExact('cafe-flg12.ink', cafeExtracted, hideChoice, speakers, e43, cafeVars);
+  assert.ok(e43.some(e => e.includes('unexpected flg=12')), `Must reject choice flg=12, got ${e43}`);
 }
 
 // Negative 5: duplicate cutscene ID & invalid marker stop caught.
