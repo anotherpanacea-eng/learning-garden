@@ -3,92 +3,136 @@
   "count": 4,
   "results": [
     {
-      "asset": "well",
-      "ok": true,
+      "asset": "dragon",
+      "kind": "object",
+      "source_size": [
+        1152,
+        864
+      ],
       "background_mode": "magenta",
+      "poses_expected": 1,
+      "poses_found": 1,
+      "frames": [
+        {
+          "pose": 1,
+          "scaled_size": [
+            220,
+            168
+          ],
+          "anchor": [
+            110,
+            84
+          ]
+        }
+      ],
+      "ok": true,
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "asset": "well",
+      "kind": "object",
       "source_size": [
         1024,
         1024
       ],
-      "foreground_bbox": [
-        211,
-        109,
-        806,
-        943
+      "background_mode": "magenta",
+      "poses_expected": 1,
+      "poses_found": 1,
+      "frames": [
+        {
+          "pose": 1,
+          "scaled_size": [
+            110,
+            154
+          ],
+          "anchor": [
+            55,
+            154
+          ]
+        }
       ],
-      "scaled_fit_size": [
-        110,
-        154
-      ],
-      "poses": 1,
+      "ok": true,
       "errors": [],
       "warnings": []
     },
     {
       "asset": "folk-witch-rose-ask",
-      "ok": true,
-      "background_mode": "magenta",
+      "kind": "character",
       "source_size": [
         1152,
         864
       ],
-      "foreground_bbox": [
-        100,
-        101,
-        1052,
-        767
+      "background_mode": "magenta",
+      "poses_expected": 2,
+      "poses_found": 2,
+      "frames": [
+        {
+          "pose": 1,
+          "scaled_size": [
+            85,
+            132
+          ],
+          "anchor": [
+            42,
+            132
+          ]
+        },
+        {
+          "pose": 2,
+          "scaled_size": [
+            87,
+            136
+          ],
+          "anchor": [
+            44,
+            136
+          ]
+        }
       ],
-      "scaled_fit_size": [
-        87,
-        136
-      ],
-      "poses": 2,
+      "ok": true,
       "errors": [],
       "warnings": []
     },
     {
       "asset": "folk-witch-teal-ask",
-      "ok": true,
-      "background_mode": "magenta",
+      "kind": "character",
       "source_size": [
         1152,
         864
       ],
-      "foreground_bbox": [
-        50,
-        55,
-        1097,
-        826
-      ],
-      "scaled_fit_size": [
-        86,
-        136
-      ],
-      "poses": 2,
-      "errors": [],
-      "warnings": []
-    },
-    {
-      "asset": "dragon",
-      "ok": true,
       "background_mode": "magenta",
-      "source_size": [
-        1152,
-        864
+      "poses_expected": 2,
+      "poses_found": 2,
+      "frames": [
+        {
+          "pose": 1,
+          "scaled_size": [
+            86,
+            136
+          ],
+          "anchor": [
+            43,
+            136
+          ]
+        },
+        {
+          "pose": 2,
+          "scaled_size": [
+            86,
+            136
+          ],
+          "anchor": [
+            43,
+            136
+          ]
+        }
       ],
-      "foreground_bbox": [
-        147,
-        105,
-        1004,
-        761
-      ],
-      "scaled_fit_size": [
-        220,
-        168
-      ],
-      "poses": 1,
+      "ok": true,
       "errors": [],
       "warnings": []
     }
-  ]
+  ],
+  "status": "candidate_only_held_pending_owner_decision",
+  "note": "Staged outside repository for owner decision under LG-95; live dist/world/art/ unchanged."
 }

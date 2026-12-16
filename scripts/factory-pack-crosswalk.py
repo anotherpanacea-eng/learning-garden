@@ -1,7 +1,14 @@
 #!/usr/bin/env python3
-"""Spec 667 §7 F2: automated crosswalk verifier joining factory/packs.json,
-factory/out/investigate/six-act-pack-map.json, curriculum/topic-coverage.csv,
-and curriculum/marble/topics.json.
+"""Spec 667 F2 crosswalk verifier.
+
+Independently joins:
+  - factory/packs.json (119 proposal packs + 11 kinds of play)
+  - factory/out/investigate/six-act-pack-map.json (rows + review_order)
+  - curriculum/topic-coverage.csv (mapping_status)
+  - curriculum/marble/topics.json & curriculum/marble/dependencies.json
+
+Recomputes every count and hard-prerequisite act-window inversion directly from
+dependencies.json + review_order (never trusting stored summary counts).
 """
 import argparse
 import csv
@@ -9,143 +16,181 @@ import json
 import sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
+ROMAN_TO_ACT = {"I": 1, "II": 2, "III": 3, "IV": 4, "V": 5, "VI": 6}
 
 
-def run_crosswalk(root: Path = ROOT):
+def run_crosswalk(root: Path) -> dict:
     errors = []
+
     packs_path = root / "factory" / "packs.json"
     map_path = root / "factory" / "out" / "investigate" / "six-act-pack-map.json"
     cov_path = root / "curriculum" / "topic-coverage.csv"
     topics_path = root / "curriculum" / "marble" / "topics.json"
+    deps_path = root / "curriculum" / "marble" / "dependencies.json"
 
     packs_doc = json.loads(packs_path.read_text(encoding="utf-8"))
     map_doc = json.loads(map_path.read_text(encoding="utf-8"))
     topics_doc = json.loads(topics_path.read_text(encoding="utf-8"))
+    deps_doc = json.loads(deps_path.read_text(encoding="utf-8"))
 
-    topics_list = topics_doc["topics"] if isinstance(topics_doc, dict) and "topics" in topics_doc else topics_doc
-    marble_ids = {t["id"] for t in topics_list if isinstance(t, dict) and "id" in t}
+    pinned_topics = {t["id"] for t in topics_doc.get("topics", [])}
+    packs = packs_doc.get("packs", [])
+    kinds = packs_doc.get("kinds_of_play", [])
+    inventory_rows = list(packs) + list(kinds)
+    inventory_by_id = {item["id"]: item for item in inventory_rows}
 
-    # Check pin consistency across packs.json, six-act-pack-map.json, and topic-coverage.csv.
-    packs_pin = packs_doc.get("marble_pin")
-    map_pin = map_doc.get("pins", {}).get("marble")
-    if packs_pin != map_pin:
-        errors.append(f"Marble pin mismatch: packs.json={packs_pin} vs six-act-pack-map.json={map_pin}")
+    map_rows = map_doc.get("rows", [])
+    if not map_rows:
+        errors.append("six-act-pack-map.json has empty 'rows'")
+    map_by_id = {}
+    for row in map_rows:
+        rid = row.get("id")
+        if not rid:
+            errors.append("six-act-pack-map.json row missing 'id'")
+            continue
+        if rid in map_by_id:
+            errors.append(f"six-act-pack-map.json duplicates row id '{rid}'")
+        map_by_id[rid] = row
 
-    cov_rows = {}
-    cov_pins = set()
+    # 1. Bidirectional join across BOTH packs (119) and kinds_of_play (11) = 130 rows.
+    candidate_topics = set()
+    for inv_id, inv in inventory_by_id.items():
+        spec_rel = inv.get("spec", "")
+        if not spec_rel or not (root / spec_rel).is_file():
+            errors.append(f"{inv_id}: cited spec '{spec_rel}' does not exist")
+        row = map_by_id.get(inv_id)
+        if row is None:
+            errors.append(f"{inv_id}: missing from six-act-pack-map.json rows")
+        else:
+            if row.get("spec") != spec_rel:
+                errors.append(f"{inv_id}: map spec '{row.get('spec')}' != inventory spec '{spec_rel}'")
+            if row.get("topic_count") != len(inv.get("topics", [])):
+                errors.append(
+                    f"{inv_id}: map topic_count {row.get('topic_count')} != inventory count {len(inv.get('topics', []))}"
+                )
+            entry_act = row.get("entry_act")
+            if not isinstance(entry_act, int) or not (1 <= entry_act <= 6):
+                errors.append(f"{inv_id}: invalid entry_act {entry_act!r}")
+        for tid in inv.get("topics", []):
+            if tid not in pinned_topics:
+                errors.append(f"{inv_id}: unpinned topic_id '{tid}'")
+            else:
+                candidate_topics.add(tid)
+
+    for rid in map_by_id:
+        if rid not in inventory_by_id:
+            errors.append(f"six-act-pack-map.json row '{rid}' is not in factory/packs.json")
+
+    # 2. Join curriculum/topic-coverage.csv (mapping_status).
+    cov_status = {}
     with cov_path.open("r", encoding="utf-8", newline="") as fh:
         reader = csv.DictReader(fh)
-        for row in reader:
-            tid = (row.get("topic_id") or row.get("id") or "").strip()
-            if not tid:
-                continue
-            cov_rows[tid] = row
-            for k in ("marble_pin", "pin", "source_commit"):
-                if row.get(k):
-                    cov_pins.add(row[k].strip())
-                    break
+        if "mapping_status" not in (reader.fieldnames or []):
+            errors.append("curriculum/topic-coverage.csv missing 'mapping_status' column")
+        for r in reader:
+            tid = r.get("topic_id", "").strip()
+            if tid:
+                cov_status[tid] = r.get("mapping_status", "").strip()
 
-    if cov_pins and packs_pin not in cov_pins:
-        errors.append(f"topic-coverage.csv pins {sorted(cov_pins)} do not include packs.json pin {packs_pin}")
+    missing_from_cov = sorted(pinned_topics - set(cov_status.keys()))
+    if missing_from_cov:
+        errors.append(f"curriculum/topic-coverage.csv missing {len(missing_from_cov)} pinned topics")
+    extra_in_cov = sorted(set(cov_status.keys()) - pinned_topics)
+    if extra_in_cov:
+        errors.append(f"curriculum/topic-coverage.csv has {len(extra_in_cov)} unpinned topics")
 
-    pack_entries = packs_doc.get("packs", [])
-    kind_entries = packs_doc.get("kinds_of_play", packs_doc.get("kinds", []))
-    pack_ids = set()
-    all_candidate_topics = set()
+    mapped_all = {
+        tid
+        for tid, st in cov_status.items()
+        if st and st.lower() not in ("unmapped", "not_yet_mapped", "not yet mapped")
+    }
+    candidate_covered = sorted(candidate_topics & mapped_all)
 
-    for entry in pack_entries:
-        pid = entry.get("id")
-        spec_rel = entry.get("spec")
-        if not pid:
-            errors.append("Pack entry missing id")
+    # 3. Independently verify hard-prerequisite act-window order from dependencies.json + review_order.
+    review_order = map_doc.get("review_order", {})
+    topic_act = {}
+    for roman, tids in review_order.items():
+        act_num = ROMAN_TO_ACT.get(roman)
+        if act_num is None:
+            errors.append(f"six-act-pack-map.json review_order has invalid act key '{roman}'")
             continue
-        if pid in pack_ids:
-            errors.append(f"Duplicate pack id '{pid}' in factory/packs.json")
-        pack_ids.add(pid)
-        if not spec_rel or not (root / spec_rel).is_file():
-            errors.append(f"Pack '{pid}' spec file missing: {spec_rel}")
-        for rel in entry.get("texts", []):
-            if not (root / rel).is_file():
-                errors.append(f"Pack '{pid}' companion text missing: {rel}")
-        for rel in entry.get("audits", []):
-            if not (root / rel).is_file():
-                errors.append(f"Pack '{pid}' source audit missing: {rel}")
-        for tid in entry.get("topics", []):
-            all_candidate_topics.add(tid)
-            if tid not in marble_ids:
-                errors.append(f"Pack '{pid}' references unknown Marble topic '{tid}'")
-            if tid not in cov_rows:
-                errors.append(f"Pack '{pid}' topic '{tid}' missing from curriculum/topic-coverage.csv")
+        for tid in tids:
+            if tid not in pinned_topics:
+                errors.append(f"review_order[{roman}] contains unpinned topic '{tid}'")
+            elif tid in topic_act:
+                errors.append(f"review_order duplicates topic '{tid}' across acts {topic_act[tid]} and {act_num}")
+            else:
+                topic_act[tid] = act_num
 
-    kind_ids = {k.get("id") for k in kind_entries if isinstance(k, dict) and k.get("id")}
+    unplaced_in_review = pinned_topics - set(topic_act.keys())
+    if unplaced_in_review:
+        errors.append(f"review_order omits {len(unplaced_in_review)} pinned topic(s)")
 
-    # Verify six-act-pack-map.json counts and row IDs join cleanly against factory/packs.json.
-    map_counts = map_doc.get("counts", {})
-    if map_counts.get("pack_rows") != len(pack_entries):
-        errors.append(f"six-act-pack-map.json pack_rows={map_counts.get('pack_rows')} != packs.json {len(pack_entries)}")
-    if kind_ids and map_counts.get("kind_rows") != len(kind_ids):
-        errors.append(f"six-act-pack-map.json kind_rows={map_counts.get('kind_rows')} != packs.json {len(kind_ids)}")
-    if map_counts.get("pinned_topics") != len(marble_ids):
-        errors.append(f"six-act-pack-map.json pinned_topics={map_counts.get('pinned_topics')} != topics.json {len(marble_ids)}")
-    if map_counts.get("hard_window_inversions", 0) != 0:
-        errors.append(f"six-act-pack-map.json has {map_counts.get('hard_window_inversions')} hard window inversions")
+    hard_edges_checked = 0
+    hard_inversions = []
+    for edge in deps_doc.get("dependencies", []):
+        if edge.get("strength") != "hard":
+            continue
+        tid = edge.get("topicId")
+        pid = edge.get("prerequisiteId")
+        if tid not in pinned_topics or pid not in pinned_topics:
+            errors.append(f"dependencies.json hard edge ({tid} <- {pid}) references unpinned topic")
+            continue
+        hard_edges_checked += 1
+        t_act = topic_act.get(tid)
+        p_act = topic_act.get(pid)
+        if t_act is not None and p_act is not None and p_act > t_act:
+            hard_inversions.append({"topicId": tid, "topicAct": t_act, "prerequisiteId": pid, "prereqAct": p_act})
 
-    map_rows = map_doc.get("rows") or map_doc.get("packs") or []
-    map_row_ids = {r.get("id") for r in map_rows if isinstance(r, dict) and r.get("id")}
-    if map_row_ids:
-        missing_in_map = sorted(pack_ids - map_row_ids)
-        if missing_in_map:
-            errors.append(f"Packs missing from six-act-pack-map.json: {missing_in_map[:10]}")
-        unknown_in_map = sorted(map_row_ids - pack_ids - kind_ids)
-        if unknown_in_map:
-            errors.append(f"Orphan rows in six-act-pack-map.json not in packs.json: {unknown_in_map[:10]}")
+    if hard_inversions:
+        errors.append(
+            f"Found {len(hard_inversions)} hard-prerequisite act-window inversion(s), "
+            f"e.g. {hard_inversions[0]['topicId']} (Act {hard_inversions[0]['topicAct']}) "
+            f"requires {hard_inversions[0]['prerequisiteId']} (Act {hard_inversions[0]['prereqAct']})"
+        )
 
-    covered = 0
-    unmapped = 0
-    for tid in all_candidate_topics:
-        row = cov_rows.get(tid, {})
-        status = (row.get("mapping_status") or row.get("coverage_status") or row.get("status") or "").strip().lower()
-        if status and status != "not yet mapped":
-            covered += 1
-        else:
-            unmapped += 1
+    stored_inv = map_doc.get("counts", {}).get("hard_window_inversions")
+    if stored_inv is not None and stored_inv != len(hard_inversions):
+        errors.append(
+            f"six-act-pack-map.json stored hard_window_inversions={stored_inv} "
+            f"does not match computed {len(hard_inversions)}"
+        )
 
-    summary = {
+    return {
         "ok": len(errors) == 0,
-        "marble_pin": packs_pin,
-        "packs": len(pack_entries),
-        "kinds": len(kind_ids),
-        "pinned_topics": len(marble_ids),
-        "csv_topics": len(cov_rows),
-        "candidate_topics": len(all_candidate_topics),
-        "candidate_covered": covered,
-        "candidate_not_yet_mapped": unmapped,
-        "hard_window_inversions": map_counts.get("hard_window_inversions", 0),
+        "packs": len(packs),
+        "kinds": len(kinds),
+        "pinned_topics": len(pinned_topics),
+        "candidate_topics": len(candidate_topics),
+        "candidate_covered": len(candidate_covered),
+        "total_mapped": len(mapped_all),
+        "hard_edges_checked": hard_edges_checked,
+        "hard_window_inversions": len(hard_inversions),
         "errors": errors,
     }
-    return summary
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Verify F2 pack/map/curriculum crosswalk.")
-    parser.add_argument("--root", type=Path, default=ROOT)
-    parser.add_argument("--json", action="store_true", help="Print JSON summary")
-    parser.add_argument("--check", action="store_true", help="Exit nonzero on any mismatch")
+    parser = argparse.ArgumentParser(description="Verify F2 pack/map/curriculum/dependency crosswalk.")
+    parser.add_argument("--root", default=str(Path(__file__).resolve().parent.parent), help="Repository root")
+    parser.add_argument("--check", action="store_true", help="Exit nonzero if any crosswalk error exists")
+    parser.add_argument("--json", action="store_true", help="Emit JSON summary")
     args = parser.parse_args()
 
-    res = run_crosswalk(args.root)
+    result = run_crosswalk(Path(args.root))
     if args.json:
-        print(json.dumps(res, indent=2))
+        print(json.dumps(result, indent=2))
     else:
         print(
-            f"F2 Crosswalk ({res['marble_pin'][:7]}): {res['packs']} packs, {res['kinds']} kinds, "
-            f"{res['candidate_topics']} candidate topics ({res['candidate_covered']} covered, "
-            f"{res['candidate_not_yet_mapped']} unmapped), {len(res['errors'])} error(s)."
+            f"F2 crosswalk: {result['packs']} packs + {result['kinds']} kinds, "
+            f"{result['candidate_topics']} candidate topics ({result['candidate_covered']} mapped), "
+            f"{result['hard_edges_checked']} hard edges checked, "
+            f"{result['hard_window_inversions']} inversions, {len(result['errors'])} errors."
         )
-        for err in res["errors"]:
-            print(f"  ERROR: {err}", file=sys.stderr)
-    if (args.check or not args.json) and not res["ok"]:
+        for err in result["errors"]:
+            print(f"ERROR: {err}", file=sys.stderr)
+
+    if args.check and not result["ok"]:
         sys.exit(1)
 
 

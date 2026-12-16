@@ -1,8 +1,17 @@
 #!/usr/bin/env python3
-"""Spec 667 §7 F3: World art QA checker verifying alpha / magenta keyability,
-non-empty bounds, framing margin, target dimensions, and atlas cell fit (96x144 for characters).
+"""World art candidate QA validator (Spec 667 F3 companion to scripts/world-art-sheet.py).
+
+Validates generated art candidates BEFORE keying/packing using the EXACT same
+keying, pose splitting, scaling, anchor, and cell-fit rules as scripts/world-art-sheet.py:
+  - Background mode detection: requires transparent alpha OR flat #FF00FF magenta corners
+    (ground tiles are opaque seamless textures and exempt from keying).
+  - Non-empty foreground & no clipped canvas edges (non-ground assets).
+  - Exact pose count splitting for multi-pose strips (fails on mismatch).
+  - Exact 96x144 character cell bounds check around anchor (fails on overflow, matching place()).
+  - Exact 2048px Phaser/WebGL atlas dimension limit check after manifest scaling (fails on overflow).
 """
 import argparse
+import importlib.util
 import json
 import sys
 from pathlib import Path
@@ -12,185 +21,232 @@ try:
 except ImportError:
     sys.exit("This script needs Pillow: pip install pillow")
 
-ROOT = Path(__file__).resolve().parent.parent
-MANIFEST = ROOT / "content" / "world" / "art-manifest.json"
-PERSON_CELL = (96, 144)
+sys.dont_write_bytecode = True
+
+ATLAS_MAX_EDGE = 2048
 
 
-def is_magenta_pixel(r: int, g: int, b: int) -> bool:
-    return r >= 180 and b >= 180 and g <= 110 and (r - g) >= 70 and (b - g) >= 70
+def _load_sheet_module(scripts_dir: Path):
+    spec = importlib.util.spec_from_file_location("world_art_sheet", scripts_dir / "world-art-sheet.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
 
 
-def key_magenta_bbox(img: Image.Image):
+def detect_background(img: Image.Image) -> str:
     rgba = img.convert("RGBA")
     w, h = rgba.size
-    px = rgba.load()
-    # Check corners for magenta background or transparent alpha.
-    corners = [px[0, 0], px[w - 1, 0], px[0, h - 1], px[w - 1, h - 1]]
-    transparent_corners = sum(1 for c in corners if c[3] < 24)
-    magenta_corners = sum(1 for c in corners if c[3] >= 24 and is_magenta_pixel(c[0], c[1], c[2]))
-
-    if transparent_corners >= 3:
-        mode = "alpha"
-        alpha = rgba.getchannel("A").point(lambda a: 255 if a > 24 else 0)
-        bbox = alpha.getbbox()
-    elif magenta_corners >= 3:
-        mode = "magenta"
-        min_x, min_y, max_x, max_y = w, h, -1, -1
-        for y in range(h):
-            for x in range(w):
-                r, g, b, a = px[x, y]
-                if a > 24 and not is_magenta_pixel(r, g, b):
-                    if x < min_x:
-                        min_x = x
-                    if y < min_y:
-                        min_y = y
-                    if x > max_x:
-                        max_x = x
-                    if y > max_y:
-                        max_y = y
-        bbox = (min_x, min_y, max_x + 1, max_y + 1) if max_x >= min_x else None
-    else:
-        mode = "opaque-bg"
-        bbox = (0, 0, w, h)
-    return mode, bbox, (w, h)
+    corners = [
+        rgba.getpixel((0, 0)),
+        rgba.getpixel((w - 1, 0)),
+        rgba.getpixel((0, h - 1)),
+        rgba.getpixel((w - 1, h - 1)),
+    ]
+    if all(px[3] <= 24 for px in corners):
+        return "transparent"
+    if all(px[3] > 200 and px[0] >= 200 and px[1] <= 80 and px[2] >= 200 for px in corners):
+        return "magenta"
+    return "opaque"
 
 
-def qa_image(image_path: Path, asset_name: str, manifest: dict, poses: int = 1) -> dict:
+def qa_candidate(asset_name: str, image_path: Path, manifest: dict, sheet_mod, poses: int = 1) -> dict:
     errors = []
     warnings = []
     assets = manifest.get("assets", {})
-    spec = assets.get(asset_name)
-    if not spec:
-        return {"asset": asset_name, "ok": False, "errors": [f"Unknown manifest asset '{asset_name}'"], "warnings": []}
+    if asset_name not in assets:
+        return {
+            "asset": asset_name,
+            "ok": False,
+            "errors": [f"Unknown manifest asset '{asset_name}'"],
+            "warnings": [],
+        }
 
-    img = Image.open(image_path)
-    mode, bbox, (w, h) = key_magenta_bbox(img)
-    if mode == "opaque-bg":
-        warnings.append("Opaque non-magenta background detected; requires clean alpha or #FF00FF backdrop before cutting")
-    if bbox is None:
-        errors.append("Image has empty foreground bounding box after alpha/magenta keying")
-        return {"asset": asset_name, "ok": False, "mode": mode, "size": [w, h], "errors": errors, "warnings": warnings}
-
-    bx0, by0, bx1, by1 = bbox
-    bw, bh = bx1 - bx0, by1 - by0
-    if bw < 8 or bh < 8:
-        errors.append(f"Foreground subject too small ({bw}x{bh}px)")
-
-    # Framing margin check: warn if subject touches outer edges (for non-ground tiles).
-    kind = spec.get("kind", "")
-    clipped_edges = []
-    if kind != "ground" and mode != "opaque-bg":
-        if bx0 == 0:
-            clipped_edges.append("left")
-        if by0 == 0:
-            clipped_edges.append("top")
-        if bx1 == w:
-            clipped_edges.append("right")
-        if by1 == h:
-            clipped_edges.append("bottom")
-        if clipped_edges:
-            errors.append(f"Foreground touches canvas edge(s): {', '.join(clipped_edges)}")
-
-    # Compute scaled dimensions at manifest fit & verify atlas packing fit (splitting multi-pose strips by clear columns).
+    spec = assets[asset_name]
     fit = spec.get("fit", {})
-    scaled_w, scaled_h = bw, bh
-    pose_widths = []
-    if "height" in fit:
-        target_h = fit["height"]
-        factor = target_h / max(1, bh)
-        scaled_h = round(bh * factor)
-        if poses > 1 and mode in ("alpha", "magenta"):
-            rgba = img.convert("RGBA")
-            px = rgba.load()
-            col_on = []
-            for x in range(bx0, bx1):
-                found = False
-                for y in range(by0, by1):
-                    r, g, b, a = px[x, y]
-                    if a > 24 and (mode == "alpha" or not is_magenta_pixel(r, g, b)):
-                        found = True
-                        break
-                col_on.append(found)
-            runs, start = [], None
-            for idx, on in enumerate(col_on + [False]):
-                if on and start is None:
-                    start = idx
-                elif not on and start is not None:
-                    runs.append((start, idx))
-                    start = None
-            widest = max((b - a for a, b in runs), default=0)
-            runs = [r for r in runs if (r[1] - r[0]) >= widest * 0.25]
-            if len(runs) != poses:
-                warnings.append(f"Expected {poses} separated poses, found {len(runs)} horizontal run(s)")
-            pose_widths = [round((b - a) * factor) for a, b in runs] or [round((bw / poses) * factor)]
-            scaled_w = max(pose_widths)
+    kind = spec.get("kind", "")
+
+    if not image_path.is_file():
+        return {
+            "asset": asset_name,
+            "ok": False,
+            "errors": [f"Candidate file not found: {image_path.name}"],
+            "warnings": [],
+        }
+
+    raw = Image.open(image_path).convert("RGBA")
+    w, h = raw.size
+    bg_mode = detect_background(raw)
+
+    if kind == "ground":
+        if bg_mode == "magenta":
+            errors.append("Ground tile must fill square without #FF00FF magenta background")
+        if w < fit.get("tile", 96) or h < fit.get("tile", 96):
+            errors.append(f"Ground tile {w}x{h} smaller than target {fit.get('tile', 96)}px")
+        return {
+            "asset": asset_name,
+            "kind": kind,
+            "source_size": [w, h],
+            "background_mode": bg_mode,
+            "poses_expected": 1,
+            "poses_found": 1,
+            "ok": len(errors) == 0,
+            "errors": errors,
+            "warnings": warnings,
+        }
+
+    # Non-ground sprites MUST have transparent or flat #FF00FF magenta corners!
+    if bg_mode == "opaque":
+        errors.append("Opaque non-keyed background detected; expected transparent or flat #FF00FF magenta corners")
+        return {
+            "asset": asset_name,
+            "kind": kind,
+            "source_size": [w, h],
+            "background_mode": bg_mode,
+            "poses_expected": poses,
+            "poses_found": 0,
+            "ok": False,
+            "errors": errors,
+            "warnings": warnings,
+        }
+
+    # Key using the EXACT world-art-sheet.py / world-art-key.py algorithm.
+    keyed = raw if bg_mode == "transparent" else sheet_mod.keyed_image(image_path)
+    alpha = keyed.getchannel("A").point(lambda a: 255 if a > 24 else 0)
+    bbox = alpha.getbbox()
+    if bbox is None:
+        errors.append("Image has empty foreground after keying")
+        return {
+            "asset": asset_name,
+            "kind": kind,
+            "source_size": [w, h],
+            "background_mode": bg_mode,
+            "poses_expected": poses,
+            "poses_found": 0,
+            "ok": False,
+            "errors": errors,
+            "warnings": warnings,
+        }
+
+    # Edge clipping check on original canvas.
+    if bbox[0] == 0 or bbox[1] == 0 or bbox[2] == w or bbox[3] == h:
+        errors.append(f"Foreground touches canvas edge (bbox {list(bbox)} in {w}x{h}); needs clear margin")
+
+    # Split poses using the EXACT world-art-sheet.py split_frames() logic!
+    try:
+        frames = sheet_mod.split_frames(keyed, poses)
+    except SystemExit as exc:
+        errors.append(str(exc))
+        return {
+            "asset": asset_name,
+            "kind": kind,
+            "source_size": [w, h],
+            "background_mode": bg_mode,
+            "poses_expected": poses,
+            "poses_found": 0,
+            "ok": False,
+            "errors": errors,
+            "warnings": warnings,
+        }
+
+    # Compute exact manifest-scaled frame dimensions using world-art-sheet.py rules!
+    scaled_frames = []
+    if "tile" in fit:
+        if poses != 1:
+            errors.append(f"Tile asset '{asset_name}' expects 1 pose, got {poses}")
+        side = fit["tile"]
+        scaled_frames = [sheet_mod.fit_square(frames[0], side)]
+    else:
+        if "height" in fit:
+            factor = fit["height"] / max(f.height for f in frames)
+        elif "width" in fit:
+            factor = fit["width"] / max(f.width for f in frames)
         else:
-            scaled_w = round((bw / max(1, poses)) * factor)
-            pose_widths = [scaled_w]
-        if spec.get("group") in ("hero", "townsfolk"):
-            if scaled_w > PERSON_CELL[0] or scaled_h > PERSON_CELL[1]:
-                warnings.append(
-                    f"Scaled pose {scaled_w}x{scaled_h}px exceeds {PERSON_CELL[0]}x{PERSON_CELL[1]}px sheet cell; narrow pose or crop tighter"
-                )
-    elif "width" in fit:
-        target_w = fit["width"]
-        factor = target_w / max(1, bw)
-        scaled_w = round(bw * factor)
-        scaled_h = round(bh * factor)
-    elif "tile" in fit:
-        tile = fit["tile"]
-        scaled_w = tile
-        scaled_h = tile
-        if w < tile or h < tile:
-            errors.append(f"Source image {w}x{h}px smaller than manifest tile {tile}px")
+            factor = 1.0
+        scaled_frames = [sheet_mod.scaled(f, factor) for f in frames]
+
+    frame_reports = []
+    cw, ch = sheet_mod.CELL
+    foot_pad = sheet_mod.FOOT_PAD
+
+    for idx, sf in enumerate(scaled_frames):
+        fw, fh = sf.size
+        anchor = sheet_mod.anchor_of(spec, sf)
+        frame_reports.append({"pose": idx + 1, "scaled_size": [fw, fh], "anchor": anchor})
+
+        # Atlas packing limit (dist/world/art/README.md: keep each edge <= 2048 px)
+        if fw > ATLAS_MAX_EDGE or fh > ATLAS_MAX_EDGE:
+            errors.append(
+                f"Pose {idx + 1} scaled size {fw}x{fh} exceeds {ATLAS_MAX_EDGE}px atlas limit"
+            )
+
+        # Exact character sheet cell bounds check matching world-art-sheet.py place()!
+        if kind == "character" and asset_name != "hero-broom":
+            sbox = sf.getchannel("A").getbbox()
+            if sbox:
+                x = cw // 2 - anchor[0]
+                y = ch - foot_pad - anchor[1]
+                if x + sbox[0] < 0 or y + sbox[1] < 0 or x + sbox[2] > cw or y + sbox[3] > ch:
+                    errors.append(
+                        f"Pose {idx + 1} spans x={x + sbox[0]}..{x + sbox[2]}, y={y + sbox[1]}..{y + sbox[3]} "
+                        f"around anchor {anchor}, exceeding {cw}x{ch} character cell"
+                    )
 
     return {
         "asset": asset_name,
-        "ok": len(errors) == 0,
-        "background_mode": mode,
+        "kind": kind,
         "source_size": [w, h],
-        "foreground_bbox": [bx0, by0, bx1, by1],
-        "scaled_fit_size": [scaled_w, scaled_h],
-        "poses": poses,
+        "background_mode": bg_mode,
+        "poses_expected": poses,
+        "poses_found": len(frames),
+        "frames": frame_reports,
+        "ok": len(errors) == 0,
         "errors": errors,
         "warnings": warnings,
     }
 
 
 def main():
-    parser = argparse.ArgumentParser(description="QA world art candidates against content/world/art-manifest.json.")
-    parser.add_argument("--manifest", type=Path, default=MANIFEST)
-    parser.add_argument("--item", action="append", default=[], help="Spec as asset_name=path[:poses]")
-    parser.add_argument("--json", action="store_true")
+    parser = argparse.ArgumentParser(description="Run strict F3 QA checks on candidate world art PNGs.")
+    parser.add_argument("--root", default=str(Path(__file__).resolve().parent.parent))
+    parser.add_argument(
+        "--item",
+        action="append",
+        required=True,
+        help="Asset spec as <asset>=<path> or <asset>:<poses>=<path>",
+    )
+    parser.add_argument("--json", action="store_true", help="Emit JSON report (zero local paths)")
     args = parser.parse_args()
 
-    manifest = json.loads(args.manifest.read_text(encoding="utf-8"))
-    results = []
-    for entry in args.item:
-        if "=" not in entry:
-            sys.exit(f"Invalid --item (expected asset=path[:poses]): {entry}")
-        asset, rest = entry.split("=", 1)
-        poses = 1
-        # Split optional :poses suffix carefully on Windows drive paths (e.g. D:\path.png:2)
-        if rest.rfind(":") > 1 and rest[rest.rfind(":") + 1:].isdigit():
-            idx = rest.rfind(":")
-            poses = int(rest[idx + 1:])
-            rest = rest[:idx]
-        results.append(qa_image(Path(rest), asset.strip(), manifest, poses=poses))
+    root = Path(args.root)
+    manifest = json.loads((root / "content" / "world" / "art-manifest.json").read_text(encoding="utf-8"))
+    sheet_mod = _load_sheet_module(root / "scripts")
 
-    all_ok = all(r["ok"] for r in results)
+    results = []
+    for raw_item in args.item:
+        if "=" not in raw_item:
+            sys.exit(f"Invalid --item syntax (expected asset[:poses]=path): {raw_item}")
+        lhs, rhs = raw_item.split("=", 1)
+        if ":" in lhs:
+            asset_name, pose_str = lhs.split(":", 1)
+            poses = int(pose_str)
+        else:
+            asset_name, poses = lhs, 1
+        results.append(qa_candidate(asset_name.strip(), Path(rhs.strip()), manifest, sheet_mod, poses=poses))
+
+    report = {
+        "ok": all(r["ok"] for r in results),
+        "count": len(results),
+        "results": results,
+    }
     if args.json:
-        print(json.dumps({"ok": all_ok, "count": len(results), "results": results}, indent=2))
+        print(json.dumps(report, indent=2))
     else:
         for r in results:
             status = "PASS" if r["ok"] else "FAIL"
-            print(f"[{status}] {r['asset']}: {r.get('source_size')} bg={r.get('background_mode')} scaled={r.get('scaled_fit_size')}")
-            for w in r["warnings"]:
-                print(f"  WARN: {w}")
+            print(f"[{status}] {r['asset']} ({r.get('background_mode')}, poses={r.get('poses_found')}/{r.get('poses_expected')})")
             for e in r["errors"]:
-                print(f"  ERR: {e}")
-    if not all_ok:
+                print(f"  ERROR: {e}")
+    if not report["ok"]:
         sys.exit(1)
 
 

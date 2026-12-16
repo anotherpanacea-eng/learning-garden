@@ -1,7 +1,19 @@
 #!/usr/bin/env python3
-"""Spec 667 §7 F3: Generate schema-valid ART-GEN work orders from content/world/art-manifest.json
-and docs/world-art-prompts.md in prompt-doc order, skipping assets already present in keyed/ or
-packed live sheets (and optionally excluding owner-held fallback slots).
+"""Spec 667 F3 ART-GEN order generator driven by art-manifest.json, docs/world-art-prompts.md,
+existing packed art under dist/world/art/, and LG-95 held orders in factory/orders/willowbank-library/.
+
+Ordering follows docs/world-art-prompts.md strictly:
+  1. Hero walk strips (hero-walk-down, hero-walk-right, hero-walk-up, optional hero-walk-left, hero-stand, hero-broom)
+  2. Townsfolk 2-pose strips (farmer, baker, granny, shopkeeper, fisher, witch-plum, witch-teal, witch-rose)
+  3. Buildings (farmhouse, library, barn-ruin before barn, shop-ruin-a/b, cottage-ruin before cottage, boat-broken before boat, 5 shops)
+  4. Ground tiles & objects, followed by any remaining manifest slots (cauldron, egg, well, dragon)
+
+By default:
+  - Skips assets already packed in dist/world/art/ (unless --keyed or --ignore-packed is passed).
+  - Skips the 20 LG-95 held orders (23 manifest assets with `inputs.requires` in factory/orders/willowbank-library/
+    that are not yet packed in scenery.json), unless --include-held is passed.
+  - Fills `inputs.prompt` from docs/world-art-prompts.md (or existing order prompt) and sets
+    `output` to `Dropbox learning-garden-media/world-art/originals/<slug>-1.<original-extension>`.
 """
 import argparse
 import json
@@ -10,168 +22,324 @@ import subprocess
 import sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
+HERO_PACKED_NAMES = {
+    f"hero-walk-{d}-{i}"
+    for d in ("down", "left", "right", "up")
+    for i in (1, 2, 3, 4)
+}
+TOWNSFOLK_PACKED_NAMES = {
+    f"folk-{who}-{pose}"
+    for who in ("farmer", "baker", "granny", "shopkeeper", "fisher")
+    for pose in ("ask", "cheer")
+}
+WILLOWBANK_REUSE_MAP = {
+    "hero-stand": "hero",
+    "farmhouse": "farmhouse",
+    "cauldron": "pot",
+    "egg": "egg",
+}
 
-# LG-95 decision packet: 20 fallback slots held pending owner generate-vs-reuse call.
-HELD_FALLBACK_SLOTS = frozenset([
-    "hero-walk-left-1", "hero-walk-left-2", "hero-walk-left-3", "hero-walk-left-4",
-    "ground-grass-light", "ground-grass-flowers", "ground-soil", "ground-plaza", "ground-dock",
-    "rock-small", "tree-pine", "tree-oak", "bush", "flowers-pink", "flowers-yellow",
-    "mushrooms", "stump", "fence-h", "fence-v", "lily-pads",
-])
 
-
-def git_head_pin(root: Path) -> str:
+def get_head_pin(root: Path) -> str:
     try:
         out = subprocess.check_output(
-            ["git", "-C", str(root), "rev-parse", "--short=8", "HEAD"],
+            ["git", "-C", str(root), "rev-parse", "HEAD"],
             text=True,
             stderr=subprocess.DEVNULL,
         ).strip()
-        if re.fullmatch(r"[0-9a-f]{7,40}", out):
+        if re.fullmatch(r"[0-9a-f]{40}", out):
             return out
     except Exception:
         pass
-    return "ba15a6ec"
+    return "0000000000000000000000000000000000000000"
 
 
-def parse_prompt_order(prompt_md: Path, manifest_assets: dict) -> list[str]:
-    """Return manifest asset names in the exact order they appear in the numbered prompt sections of docs/world-art-prompts.md (hero walk first)."""
-    text = prompt_md.read_text(encoding="utf-8")
-    sec1 = re.search(r"^##\s+1\.", text, re.MULTILINE)
-    if sec1:
-        text = text[sec1.start():]
-    ordered = []
+def load_packed_assets(root: Path) -> set[str]:
+    packed = set()
+    art_dir = root / "dist" / "world" / "art"
+    scenery = art_dir / "scenery.json"
+    if scenery.is_file():
+        data = json.loads(scenery.read_text(encoding="utf-8"))
+        frames = data.get("frames", {})
+        if isinstance(frames, dict):
+            packed.update(frames.keys())
+    if (art_dir / "hero-walk.png").is_file():
+        packed.update(HERO_PACKED_NAMES)
+    if (art_dir / "townsfolk.png").is_file():
+        packed.update(TOWNSFOLK_PACKED_NAMES)
+    willowbank = art_dir / "willowbank.json"
+    if willowbank.is_file():
+        wframes = json.loads(willowbank.read_text(encoding="utf-8")).get("frames", {})
+        for manifest_name, frame_key in WILLOWBANK_REUSE_MAP.items():
+            if frame_key in wframes:
+                packed.add(manifest_name)
+    return packed
+
+
+def load_existing_library_orders(root: Path) -> dict[str, dict]:
+    """Index existing ART-GEN orders under factory/orders/willowbank-library/ by asset name."""
+    by_asset = {}
+    lib_dir = root / "factory" / "orders" / "willowbank-library"
+    if not lib_dir.is_dir():
+        return by_asset
+    for path in sorted(lib_dir.glob("ART-GEN-*.json")):
+        data = json.loads(path.read_text(encoding="utf-8"))
+        for asset in data.get("inputs", {}).get("assets", []):
+            by_asset[asset] = data
+    return by_asset
+
+
+def extract_blockquote(section: str) -> str:
+    lines = []
+    for line in section.splitlines():
+        if line.startswith(">"):
+            lines.append(line.lstrip(">").strip())
+        elif lines:
+            break
+    return " ".join(lines).strip()
+
+
+def parse_prompt_groups(prompts_text: str, manifest_assets: dict) -> list[dict]:
+    """Parse docs/world-art-prompts.md into ordered generation groups with filled prompts."""
+    m = re.search(r"^##\s+1\.", prompts_text, flags=re.MULTILINE)
+    body = prompts_text[m.start():] if m else prompts_text
+    sections = re.split(r"(?=^##\s+\d+\.)", body, flags=re.MULTILINE)
+    sec_by_num = {}
+    for sec in sections:
+        hdr = re.match(r"^##\s+(\d+)\.", sec)
+        if hdr:
+            sec_by_num[int(hdr.group(1))] = sec
+
+    groups = []
     seen = set()
-    range_re = re.compile(r"`([a-z][a-z0-9-]*)-(\d+)`\s+to\s+`-(\d+)`")
-    token_re = re.compile(r"`([a-z][a-z0-9-]*)`")
 
-    positions = []
-    for m in range_re.finditer(text):
-        prefix, start, end = m.group(1), int(m.group(2)), int(m.group(3))
-        for idx in range(start, end + 1):
-            name = f"{prefix}-{idx}"
-            if name in manifest_assets:
-                positions.append((m.start(), name))
-    for m in token_re.finditer(text):
-        name = m.group(1)
+    def add_group(slug: str, assets: list[str], prompt: str):
+        valid = [a for a in assets if a in manifest_assets and a not in seen]
+        if not valid:
+            return
+        seen.update(valid)
+        groups.append({"slug": slug, "assets": valid, "prompt": prompt.strip()})
+
+    # Section 1: Hero walk strips + stand + broom
+    sec1 = sec_by_num.get(1, "")
+    walk_template = extract_blockquote(sec1)
+    for row in re.findall(r"^\|\s*`([^`|]+)`[^|]*\|\s*([^|]+)\|\s*`([^`|]+)`", sec1, flags=re.MULTILINE):
+        orig, direction, cut_start = row[0].strip(), row[1].strip(), row[2].strip()
+        base = re.sub(r"-1$", "", cut_start)
+        frames = [f"{base}-{i}" for i in (1, 2, 3, 4)]
+        prompt = walk_template.replace("[DIRECTION]", direction) if walk_template else direction
+        add_group(base, frames, prompt)
+    add_group(
+        "hero-stand",
+        ["hero-stand"],
+        "Match the Willowbank style key. Standing three-quarter front pose of the hero girl on flat #FF00FF magenta, clear margin, no ground shadow or text.",
+    )
+    add_group(
+        "hero-broom",
+        ["hero-broom"],
+        "Match the Willowbank style key. The hero girl flying on a worn ribbon-bound broom on flat #FF00FF magenta, clear margin, no ground shadow or text.",
+    )
+
+    # Section 2: Townsfolk 2-pose strips
+    sec2 = sec_by_num.get(2, "")
+    folk_template = extract_blockquote(sec2)
+    for row in re.findall(r"^\|\s*\d+\s*\|\s*`([^`|]+)`\s*\|\s*[^|]*\|\s*([^|]+)\|", sec2, flags=re.MULTILINE):
+        assets = [a.strip() for a in row[0].split(",") if a.strip()]
+        person = row[1].strip()
+        slug = re.sub(r"-ask$", "", assets[0]) if assets else "folk"
+        prompt = folk_template.replace("[PERSON]", person) if folk_template else person
+        add_group(slug, assets, prompt)
+
+    # Section 3: Buildings & shops (strip .png so barn-ruin precedes barn!)
+    sec3 = sec_by_num.get(3, "")
+    for line in sec3.splitlines():
+        if not line.startswith("|"):
+            continue
+        cells = [c.strip() for c in line.strip().strip("|").split("|")]
+        if len(cells) >= 2 and "`" in cells[0]:
+            nm = re.search(r"`([a-z][a-z0-9-]*)(?:\.png)?`", cells[0])
+            if not nm:
+                continue
+            name = nm.group(1)
+            desc = cells[-1]
+            if name in manifest_assets and desc and not desc.startswith("---"):
+                prompt = (
+                    f"Match the Willowbank style key. Flat #FF00FF magenta background, front wall facing the viewer, "
+                    f"whole building in frame with clear margin, no shadow or text: {desc}"
+                )
+                add_group(name, [name], prompt)
+
+    # Section 4: Ground tiles & objects
+    sec4 = sec_by_num.get(4, "")
+    for line in sec4.splitlines():
+        if not line.startswith("|"):
+            continue
+        cells = [c.strip() for c in line.strip().strip("|").split("|")]
+        if len(cells) >= 2 and "`" in cells[0]:
+            nm = re.search(r"`(ground-[a-z0-9-]+)(?:\.png)?`", cells[0])
+            if nm:
+                name = nm.group(1)
+                prompt = (
+                    f"Match the Willowbank style key. Seamless tileable square ground texture seen from above, "
+                    f"no magenta, no objects bigger than a pebble: {cells[1]}"
+                )
+                add_group(name, [name], prompt)
+
+    # Inline objects list in section 4
+    obj_block = sec4.split("Objects, one per image", 1)[1].split("What `tileset` makes", 1)[0] if "Objects, one per image" in sec4 else ""
+    for m_obj in re.finditer(r"`([a-z][a-z0-9-]*)(?:\.png)?`(?:\s*\(([^)]+)\))?", obj_block):
+        name = m_obj.group(1)
+        note = m_obj.group(2) or name.replace("-", " ")
         if name in manifest_assets:
-            positions.append((m.start(), name))
+            prompt = (
+                f"Match the Willowbank style key. Isolated storybook game object on flat #FF00FF magenta with clear margin, "
+                f"96x96 tile standing on bottom centre, no shadow or text: {name} ({note})."
+            )
+            add_group(name, [name], prompt)
 
-    positions.sort(key=lambda pair: pair[0])
-    for _, name in positions:
-        if name not in seen:
-            seen.add(name)
-            ordered.append(name)
-    # Append any remaining manifest assets deterministically after prompt-doc order.
+    # Remaining manifest assets not explicitly named in prompt tables (e.g. cauldron, egg, well, dragon)
     for name in manifest_assets:
         if name not in seen:
-            seen.add(name)
-            ordered.append(name)
-    return ordered
+            prompt = (
+                f"Match the Willowbank style key. Isolated storybook world asset '{name}' on flat #FF00FF magenta "
+                f"with clear margin, no shadow or text."
+            )
+            add_group(name, [name], prompt)
 
-
-def group_key_for(name: str, spec: dict) -> str:
-    if name.startswith("hero-walk-"):
-        parts = name.split("-")
-        return "-".join(parts[:3])  # e.g. hero-walk-down
-    if name.startswith("folk-"):
-        parts = name.split("-")
-        return "-".join(parts[:-1])  # pair -ask and -cheer together
-    return name
+    return groups
 
 
 def generate_orders(
-    root: Path = ROOT,
+    root: Path,
+    batch: str = "world-art-f3",
     keyed_dir: Path | None = None,
     include_held: bool = False,
-    batch: str = "world-art-f3",
-    pin: str | None = None,
-) -> list[dict]:
-    manifest_path = root / "content" / "world" / "art-manifest.json"
-    prompt_path = root / "docs" / "world-art-prompts.md"
-    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
-    assets = manifest.get("assets", {})
-    ordered_names = parse_prompt_order(prompt_path, assets)
-    main_pin = pin or git_head_pin(root)
+    include_optional: bool = False,
+    ignore_packed: bool = False,
+) -> dict:
+    manifest = json.loads((root / "content" / "world" / "art-manifest.json").read_text(encoding="utf-8"))
+    assets_map = manifest.get("assets", {})
+    prompts_text = (root / "docs" / "world-art-prompts.md").read_text(encoding="utf-8")
+    existing_lib = load_existing_library_orders(root)
+    packed = set() if (keyed_dir is not None or ignore_packed) else load_packed_assets(root)
 
-    present = set()
-    if keyed_dir and keyed_dir.is_dir():
-        present = {p.stem for p in keyed_dir.glob("*.png")}
+    # Keyed files present on disk if --keyed supplied.
+    keyed_present = set()
+    if keyed_dir is not None and keyed_dir.is_dir():
+        keyed_present = {p.stem for p in keyed_dir.glob("*.png")}
 
-    groups = []
-    group_map = {}
-    for name in ordered_names:
-        if name in present:
-            continue
-        if not include_held and name in HELD_FALLBACK_SLOTS:
-            continue
-        if assets[name].get("optional") and not include_held:
-            continue
-        gkey = group_key_for(name, assets[name])
-        if gkey not in group_map:
-            group_map[gkey] = []
-            groups.append((gkey, group_map[gkey]))
-        group_map[gkey].append(name)
+    # Active LG-95 held assets = orders in factory/orders/willowbank-library/ with `inputs.requires`
+    # whose assets are not already live in dist/world/art/scenery.json.
+    scenery_path = root / "dist" / "world" / "art" / "scenery.json"
+    scenery_live = set(json.loads(scenery_path.read_text(encoding="utf-8")).get("frames", {}).keys()) if scenery_path.is_file() else set()
+    held_assets = {
+        a
+        for a, ord_doc in existing_lib.items()
+        if ord_doc.get("inputs", {}).get("requires") and a not in scenery_live
+    }
+
+    pin = get_head_pin(root)
+    groups = parse_prompt_groups(prompts_text, assets_map)
 
     orders = []
-    for idx, (gkey, names) in enumerate(groups, start=1):
-        spec = assets[names[0]]
-        fit_desc = json.dumps(spec.get("fit", {}), sort_keys=True)
+    skipped_packed = []
+    skipped_held = []
+    skipped_optional = []
+
+    for grp in groups:
+        slug = grp["slug"]
+        grp_assets = grp["assets"]
+        # Check optional (e.g. hero-walk-left-1..4)
+        if not include_optional and all(assets_map[a].get("optional") for a in grp_assets):
+            skipped_optional.extend(grp_assets)
+            continue
+        # Filter out assets already keyed or already packed in live dist/world/art/
+        remaining = [a for a in grp_assets if a not in keyed_present and a not in packed]
+        if not remaining:
+            skipped_packed.extend(grp_assets)
+            continue
+        # Check LG-95 holds
+        is_held = any(a in held_assets for a in remaining)
+        if is_held and not include_held:
+            skipped_held.extend(remaining)
+            continue
+
+        # Prefer authoritative prompt/requires from existing willowbank-library order when present.
+        lib_ref = next((existing_lib[a] for a in remaining if a in existing_lib), None)
+        prompt_text = (lib_ref.get("inputs", {}).get("prompt") if lib_ref else None) or grp["prompt"]
+        requires = lib_ref.get("inputs", {}).get("requires") if (lib_ref and is_held) else None
+
+        output_slug = f"{slug}-pair" if len(remaining) == 2 and slug.startswith("folk-") else slug
+        inputs = {
+            "pins": {"main": pin},
+            "files": ["content/world/art-manifest.json", "docs/world-art-prompts.md"],
+            "assets": remaining,
+            "prompt": prompt_text,
+        }
+        if requires:
+            inputs["requires"] = requires
+
         order = {
-            "id": f"ART-GEN-{idx:02d}-{gkey}",
+            "id": f"ART-GEN-{slug}",
             "type": "ART-GEN",
             "tier": "M",
             "batch": batch,
-            "inputs": {
-                "pins": {"main": main_pin},
-                "files": [
-                    "content/world/art-manifest.json",
-                    "docs/world-art-prompts.md",
-                ],
-                "assets": names,
-            },
-            "output": f"factory/out/art/{gkey}-candidate.png",
+            "inputs": inputs,
+            "output": f"Dropbox learning-garden-media/world-art/originals/{output_slug}-1.<original-extension>",
             "checks": [
-                f"Generate candidate artwork for {', '.join(names)} matching manifest fit {fit_desc} and docs/world-art-prompts.md style block",
-                "Verify alpha/magenta keying, framing margin, dimensions, and atlas cell fit via scripts/world-art-qa.py",
-                "Keep unapproved candidate artwork out of live dist/world/art/ sheets until owner review",
+                "Verify framing, keying, cell fit, and 2048px atlas limit with scripts/world-art-qa.py.",
+                "Verify cut and sheet checks with scripts/world-art-sheet.py check.",
             ],
-            "accept": "Owner visual review and scripts/world-art-qa.py pass before ART-CUT / ART-WIRE.",
+            "accept": "Owner selects take at map size; Tier B cuts and Tier A wires after review.",
             "forbid": [
-                "No real child photos, names, or external copyrighted game assets",
-                "Do not overwrite live dist/world/art/ atlases or touch held LG-95 fallback slots without owner sign-off",
+                "Personal references or save data",
+                "Keying, repository edits, or deployment by the media seat",
             ],
         }
         orders.append(order)
-    return orders
+
+    return {
+        "batch": batch,
+        "count": len(orders),
+        "held_asset_count": len(held_assets),
+        "held_assets": sorted(held_assets),
+        "skipped_packed_count": len(skipped_packed),
+        "skipped_held_count": len(skipped_held),
+        "skipped_optional_count": len(skipped_optional),
+        "orders": orders,
+    }
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Generate schema-valid ART-GEN orders in prompt-doc order (Spec 667 F3).")
-    parser.add_argument("--root", type=Path, default=ROOT)
-    parser.add_argument("--keyed", type=Path, default=None, help="Directory of existing keyed PNGs to skip")
-    parser.add_argument("--include-held", action="store_true", help="Include the 20 held LG-95 fallback slots")
+    parser = argparse.ArgumentParser(description="Generate schema-valid F3 ART-GEN orders in prompt-doc order.")
+    parser.add_argument("--root", default=str(Path(__file__).resolve().parent.parent))
     parser.add_argument("--batch", default="world-art-f3")
-    parser.add_argument("--pin", default=None)
-    parser.add_argument("--out-dir", type=Path, default=None, help="Write one JSON file per order")
-    parser.add_argument("--dry-run", action="store_true", help="Print orders as JSON to stdout without writing files")
+    parser.add_argument("--keyed", default=None, help="Optional keyed art directory (enables check-driven mode)")
+    parser.add_argument("--ignore-packed", action="store_true", help="Ignore live dist/world/art/ packed sheets")
+    parser.add_argument("--include-held", action="store_true", help="Include the 20 LG-95 held orders (with requires)")
+    parser.add_argument("--include-optional", action="store_true", help="Include optional mirrored hero-walk-left frames")
+    parser.add_argument("--dry-run", action="store_true", help="Print JSON summary to stdout without writing files")
+    parser.add_argument("--out-dir", default=None, help="Directory to write <id>.json order files")
     args = parser.parse_args()
 
-    orders = generate_orders(
-        root=args.root,
-        keyed_dir=args.keyed,
-        include_held=args.include_held,
+    root = Path(args.root)
+    keyed_dir = Path(args.keyed) if args.keyed else None
+    result = generate_orders(
+        root,
         batch=args.batch,
-        pin=args.pin,
+        keyed_dir=keyed_dir,
+        include_held=args.include_held,
+        include_optional=args.include_optional,
+        ignore_packed=args.ignore_packed,
     )
+
     if args.out_dir and not args.dry_run:
-        args.out_dir.mkdir(parents=True, exist_ok=True)
-        for order in orders:
-            (args.out_dir / f"{order['id']}.json").write_text(json.dumps(order, indent=2) + "\n", encoding="utf-8")
-        print(f"Wrote {len(orders)} ART-GEN orders to {args.out_dir}.")
-    else:
-        print(json.dumps({"count": len(orders), "orders": orders}, indent=2))
+        out_dir = Path(args.out_dir)
+        out_dir.mkdir(parents=True, exist_ok=True)
+        for order in result["orders"]:
+            (out_dir / f"{order['id']}.json").write_text(json.dumps(order, indent=2) + "\n", encoding="utf-8")
+
+    print(json.dumps(result, indent=2))
 
 
 if __name__ == "__main__":
