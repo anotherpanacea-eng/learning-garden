@@ -1,6 +1,6 @@
 /* Generated for dist/world by scripts/build-world-offline.mjs. */
 const generation = {
-  "fingerprint": "8bb07493cf4f65867bf0a8f77e0bc4cb550033a4dcfb2b8e2e0903e81b40c5e0",
+  "fingerprint": "2075afcc69c55a71bc3ce6e395d0d87c6e7f319320df57c252ddbaf31cc8968d",
   "assets": [
     [
       "../act-two-content.mjs",
@@ -136,7 +136,7 @@ const generation = {
     ],
     [
       "birthday.mjs",
-      "bf94c977520358f8c35865ccbd4a89c352b1639867bdabc35fbab12f011a5e97"
+      "3c7cb2d8f36a2c891feeb7bd67b70ba5fc0e36105b5e2536b5e8013ad5c91031"
     ],
     [
       "bookstall-scene.mjs",
@@ -192,7 +192,7 @@ const generation = {
     ],
     [
       "celebration.mjs",
-      "0ee044545aab9d0cd3ba42374cf829da738361c17871d653bc854520949fd880"
+      "4f3c0ce9ea2d65f34f2187ad9946afb81212e3f89ecc992163c3fadc4de07346"
     ],
     [
       "clockwork-core.mjs",
@@ -212,7 +212,7 @@ const generation = {
     ],
     [
       "clockwork.mjs",
-      "efc81e310a6e49383a00f1e32f4d4662df506a06aeb2a8ddc7a09e55ed9a70c5"
+      "cd0ca6b2e736bd655fe7168182b5b40ee8f65fc1484be588c09ce7a5d7053299"
     ],
     [
       "content/bell-boat.json",
@@ -336,11 +336,11 @@ const generation = {
     ],
     [
       "farm-data.mjs",
-      "06ea818a3a4272c2c247e324f97ccef1337de3c49afb1dc381db43cca093b681"
+      "3a17a55e1a1d10e7bb0041fdecae1be8ac4f2beac94d46d79d1d8938db05444e"
     ],
     [
       "farm-panel.mjs",
-      "e5f9eb3571a8c54dd8470fc6fc54b6783fe373393be127a02ef7b7abe15cef1e"
+      "31433efc4098ec63bf13162ad3d4ea1acd732d3eaaf871a842b390383279db5a"
     ],
     [
       "farm-store.mjs",
@@ -348,19 +348,19 @@ const generation = {
     ],
     [
       "first-page-core.mjs",
-      "cc87eeb325a8e48703e4d14a8448ccfc702ce6e28b880a4f2795e276de9e5d34"
+      "2687ce4a2b84955f09f51eb6a2bbc47e7af55edf5c52d36fd494f025338f4f0d"
     ],
     [
       "first-page.css",
-      "3685caab5858477e2c4dd625fd7aae66e05d9a7069273aa65911741b5734213a"
+      "32142566102f7698fe71120c4b57e0b03924abb6640de4674f46a769343c073d"
     ],
     [
       "first-page.mjs",
-      "c92f76ddf2aa7375ed6b184cb6b6c15300f0d6730b81bfc7b86b9730d620c87c"
+      "87a97f280b6cc69d6280b6774d7c0fcc535c60cf05b4e82e8113f4e357060e05"
     ],
     [
       "garden-book.mjs",
-      "f50f915a1a45702baa0a0d925c2169c852efecd2eda6aba6788c543e4d2579a2"
+      "3bb1cda3fb30f1ecc87187703b1f2f8b85b6253507b3fe0dbf918c81af178cb0"
     ],
     [
       "garden-core.mjs",
@@ -412,7 +412,7 @@ const generation = {
     ],
     [
       "herons.mjs",
-      "d9c9695fd4963028dd391809e62be3a7e1933a450c20b95e1d048d55078cb0ee"
+      "7a45619469b3d14b2a168da6cea33104250977180f6e897153aa1f44ae8e0ff0"
     ],
     [
       "index.html",
@@ -452,7 +452,7 @@ const generation = {
     ],
     [
       "loft-core.mjs",
-      "106897ddf01b8218076ad161822230571ed5fb8e5bdd68600ddc6a24eaa30abe"
+      "1579f54613db3957142703467639e19d515126790327c2139d39153271483a7a"
     ],
     [
       "loft-stage.mjs",
@@ -464,7 +464,7 @@ const generation = {
     ],
     [
       "loft.mjs",
-      "8978e428fba6ec585c95c40a76627cfe41a44aa83282e3543221418377f546f1"
+      "46420f7eeebaae8f3c1cedca7650089f40c8101e6c9f9ffe7f166a503f750d49"
     ],
     [
       "maps/farm-tiles.png",
@@ -552,7 +552,7 @@ const generation = {
     ],
     [
       "orchard.mjs",
-      "3de842b046ed414e3531cdfbd72d8ae0925d9fbbd89545b2a3f732e955d4b222"
+      "c12047b1b82ff56eac555c2bbaa4f87b583f4c3d60fdb3305213163e7bf64704"
     ],
     [
       "paint.mjs",
@@ -685,6 +685,14 @@ const generation = {
     [
       "storm-window.mjs",
       "c6889af5f325889ba2804440cf2af6be03272f7024b749ae7867691a0a9dcdc7"
+    ],
+    [
+      "story-arrivals.mjs",
+      "161648b06c1d1997da2380b784bf47635bdca44318e2ebbf609a74f51718d42a"
+    ],
+    [
+      "story-layer-core.mjs",
+      "0687a09352cea89984cf4c9f750d0fe1391fb88f89b98e61f845efe5bb09097e"
     ],
     [
       "supper-core.mjs",

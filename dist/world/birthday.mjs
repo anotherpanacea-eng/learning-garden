@@ -2,6 +2,7 @@ import {adjust, addBatch, checkTray} from './birthday-core.mjs';
 import {paintParty} from './birthday-scene.mjs';
 import {paintJar} from './birthday-jars.mjs';
 import {showPicture} from './paint.mjs';
+import {hasPageOneRead} from './first-page-core.mjs';
 
 const el = name => document.getElementById('birthday-' + name);
 const kinds = ['cloud', 'star'];
@@ -179,10 +180,10 @@ export function attachBirthday(scene, round, farms, refresh, audio) {
 
   function mark() {
     el('kept').hidden = !round.story?.birthday;
-    el('share').hidden = !round.story?.page || Boolean(round.story.birthday);
+    el('share').hidden = !hasPageOneRead(round.story) || Boolean(round.story.birthday);
   }
   el('share').onclick = () => {
-    if (!dialog.open || !example.hidden || !round.story?.page || round.story.birthday) return;
+    if (!dialog.open || !example.hidden || !hasPageOneRead(round.story) || round.story.birthday) return;
     round.story = {...round.story, birthday: true};
     farms.changed();
     refresh();

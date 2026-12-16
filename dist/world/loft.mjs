@@ -2,6 +2,7 @@ import {showPicture} from './paint.mjs';
 import {paintShow} from './loft-stage.mjs';
 import {plans, sighting} from './garden-core.mjs';
 import {offers, lateGuests, lateDemo, lateReply, bunDishes, bunDemo, bunLimit, bunReply, bunTotal} from './loft-core.mjs';
+import {hasPageOneRead} from './first-page-core.mjs';
 import {drawDish, coinAt} from './orchard-coins.mjs';
 import {adjust, addBatch, checkTray} from './birthday-core.mjs';
 import {paintJar} from './birthday-jars.mjs';
@@ -143,7 +144,7 @@ export function attachLoft(scene, round, farms, refresh, audio) {
     const order = ['hat', 'light', 'bow'];
     // A return is decided once, as the Loft opens on a kept farm that already
     // offered its show. Changing counters inside this visit never adds one.
-    const returning = !farms.temporary && round.story?.page === true && round.story?.show === true;
+    const returning = !farms.temporary && hasPageOneRead(round.story) && round.story?.show === true;
     let selected = -1, line = 0, magpie = false, step = -1, timers = [];
     const caption = get('caption');
     const mira = ['bow', 'light', 'hat'], fixed = ['light', 'hat', 'bow'];
@@ -243,16 +244,16 @@ export function attachLoft(scene, round, farms, refresh, audio) {
     function invite() {
       const shared = round.story?.show === true;
       get('magpie').hidden = !returning;
-      get('share').hidden = !round.story?.page || shared;
+      get('share').hidden = !hasPageOneRead(round.story) || shared;
       // A temporary visit keeps nothing, so it never promises the magpie's return.
       get('invite').textContent = returning ?
         '“Your show’s on the bill,” says Dot. “Bramble’s magpie wants Pip’s part. Where should it bow?”' :
         shared && farms.temporary ? '“Your show’s on the bill for tonight!” says Dot. “Play it as often as you like.”' :
         shared ? '“Your show’s on the bill! Come back and see who wants Pip’s part.”' :
-        round.story?.page ? 'Even a first try can go to the gathering.' : 'Read the old map in Story to offer a show.';
+        hasPageOneRead(round.story) ? 'Even a first try can go to the gathering.' : 'Read the old map in Story to offer a show.';
     }
     get('share').onclick = () => {
-      if (round.story?.page !== true || round.story.show === true) return;
+      if (!hasPageOneRead(round.story) || round.story.show === true) return;
       round.story = {...round.story, show: true};
       farms.changed();
       refresh();

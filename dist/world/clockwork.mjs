@@ -1,3 +1,4 @@
+import {hasPageOneRead} from './first-page-core.mjs';
 import {BUSINESSES, COLOURS} from './core.mjs';
 import {MAX_CARDS, readCards, runCards, trip} from './clockwork-core.mjs';
 import {paintStage, shopSign, stopX} from './clockwork-stage.mjs';
@@ -279,7 +280,7 @@ export function attachClockwork({playSound, stopNotes, stopHearing, round = null
   }
 
   function cardPromptLine() {
-    return round?.story?.page && round?.story?.market ? pack.cards.marketIntro : pack.cards.intro;
+    return hasPageOneRead(round?.story) && round?.story?.market ? pack.cards.marketIntro : pack.cards.intro;
   }
 
   function resetCardPreview(message = null) {
