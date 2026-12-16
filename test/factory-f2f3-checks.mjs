@@ -193,6 +193,13 @@ function runPy(scriptRel, args = []) {
     const ids1 = JSON.parse(r1.stdout).orders.map(o => o.id);
     const ids2 = JSON.parse(r2.stdout).orders.map(o => o.id);
     assert.deepEqual(ids1, ids2, 'Repeated same-batch generation must produce identical IDs');
+
+    // Hand-authored orders in willowbank-pond must NEVER be overwritten even when targeting --batch willowbank-pond!
+    const pondDir = join(tmpOrders, 'factory', 'orders', 'willowbank-pond');
+    const reedBefore = readFileSync(join(pondDir, 'ART-GEN-reeds.json'), 'utf8');
+    const rPond = runPy('scripts/factory-art-orders.py', ['--root', tmpOrders, '--batch', 'willowbank-pond', '--ignore-packed', '--out-dir', pondDir]);
+    assert.equal(rPond.status, 0, rPond.stderr);
+    assert.equal(readFileSync(join(pondDir, 'ART-GEN-reeds.json'), 'utf8'), reedBefore, 'Hand-authored order ART-GEN-reeds.json must never be overwritten');
   } finally {
     rmSync(tmpOrders, {recursive: true, force: true});
   }
@@ -310,6 +317,13 @@ im6.save(d + '/witch-wide.png')
     const groundTransRes = runPy('scripts/world-art-qa.py', ['--item', `ground-grass=${tmp}/ground-trans.png`, '--json']);
     assert.notEqual(groundTransRes.status, 0, 'Transparent ground tile must fail QA');
     assert.ok(groundTransRes.stdout.includes('fully opaque'), groundTransRes.stdout);
+
+    // Multi-pose ground tile request (ground-grass:2) must fail QA!
+    const opaqueGround = spawnSync(PYTHON, ['-c', `from PIL import Image; import sys; Image.new('RGB',(128,128),(65,125,33)).save(sys.argv[1]+'/ground-ok.png')`, tmp], {encoding: 'utf8'});
+    assert.equal(opaqueGround.status, 0, opaqueGround.stderr);
+    const groundMultiRes = runPy('scripts/world-art-qa.py', ['--item', `ground-grass:2=${tmp}/ground-ok.png`, '--json']);
+    assert.notEqual(groundMultiRes.status, 0, 'Ground tile with poses > 1 must fail QA');
+    assert.ok(groundMultiRes.stdout.includes('expects 1 pose, got 2'), groundMultiRes.stdout);
 
     const clusterRes = runPy('scripts/world-art-qa.py', ['--item', `mushrooms=${tmp}/mushrooms-cluster.png`, '--json']);
     assert.equal(clusterRes.status, 0, `Multi-component object tile must pass QA:\n${clusterRes.stdout}\n${clusterRes.stderr}`);

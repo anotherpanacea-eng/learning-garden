@@ -80,6 +80,8 @@ def qa_candidate(asset_name: str, image_path: Path, manifest: dict, sheet_mod, p
     bg_mode = detect_background(raw)
 
     if kind == "ground":
+        if poses != 1:
+            errors.append(f"Ground tile '{asset_name}' expects 1 pose, got {poses}")
         if bg_mode == "magenta":
             errors.append("Ground tile must fill square without #FF00FF magenta background")
         alpha_min, _ = raw.getchannel("A").getextrema()
@@ -92,7 +94,7 @@ def qa_candidate(asset_name: str, image_path: Path, manifest: dict, sheet_mod, p
             "kind": kind,
             "source_size": [w, h],
             "background_mode": bg_mode,
-            "poses_expected": 1,
+            "poses_expected": poses,
             "poses_found": 1,
             "ok": len(errors) == 0,
             "errors": errors,
