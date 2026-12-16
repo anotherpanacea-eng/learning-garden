@@ -2,109 +2,101 @@
 
 **Draft world-chapter build specification for independent review and owner admission. This PR changes no runtime, save, atlas, or deployment file.** Game `main` at `ba15a6ec`, Marble pin `96a7933754af672e1bfdbf7ecb05c325860c6e0d`.
 
-Translates Act IV (*The Town Has Two Stories*, [docs/content/120-story/act-4.md](../content/120-story/act-4.md)) and the existing Act IV rules ([dist/act-four-core.mjs](../../dist/act-four-core.mjs), [spec 352](352-act-four-opening.md), [spec 366](366-guide-changes-their-mind.md), [spec 601](601-act-four-orchard.md), [spec 602](602-act-four-meeting.md), [spec 603](603-act-four-gazette.md)) into the shared world story-layer architecture specified in [spec 681](681-world-story-layer-and-arrivals.md).
+Translates Act IV (*The Town Has Two Stories*, [docs/content/120-story/act-4.md](../content/120-story/act-4.md)) and the existing Act IV rules ([dist/act-four-core.mjs](../../dist/act-four-core.mjs), [spec 352](352-act-four-opening.md), [spec 366](366-guide-changes-their-mind.md), [spec 601](601-act-four-orchard.md), [spec 602](602-act-four-meeting.md), [spec 603](603-act-four-gazette.md)) into the shared world story-layer architecture specified in [spec 681](681-world-story-layer-and-arrivals.md), incorporating the dragons' roost stakes established in [spec 610](610-world-on-an-engine.md) and [spec 627](627-six-act-story-in-the-world.md).
 
-## 1. Observed at the pin (`ba15a6ec`)
+## 1. Observed at the pin (`ba15a6ec`) and prerequisites
 
-- **Story-layer spine contract (`docs/specs/681-world-story-layer-and-arrivals.md`):** Merged on `ba15a6ec`. Reserves `progress.story.acts.IV = {started?, offers?: Array<'account' | 'orchard' | 'gazette'>, plan?: 'wall' | 'sponge' | 'some-of-each', ended?, page?}`.
-  - Starting Act IV (`startAct(story, 'IV')`) requires `acts.III.started && acts.III.ended && acts.III.page === true` and sets `acts.IV.started = true` and `acts.IV.page = true` (Page 4) together (matching Spec 352:39–41).
-  - Keeping a plan (`keepActFourPlan(story, rawStory, plan)`) refuses writes when `storyPlanKind(rawStory).kind` is `'later'` or `'malformed'` (even before ending!) and freezes `acts.IV.plan` once `acts.IV.ended === true`.
-  - Ending (`endAct(story, 'IV')`) requires `acts.IV.started === true && !acts.IV.ended`, a current known `plan`, and **at least 2 distinct earlier chapters** (`account`, `orchard`, `gazette`).
-- **Old-app Act IV core (`dist/act-four-core.mjs`, lines 11–193):** Fixes `actFourLiveChapters = ['account', 'orchard', 'gazette']`, `actFourPlans = ['wall', 'sponge', 'some-of-each']`, explicit mind-change matching (`actFourMindChange`: only refers to a matching offered artifact, falling back to the librarian, while the guide always revises their own pinned `"Mostly the rain"` card per Spec 366), and a strict scientific boundary: the Rain Paths tray model uses invented water tokens and trays and never predicts real flood arrival times (`act-4.md:52`).
-- **Live Willowbank hosts on `ba15a6ec`:** `bookstall.mjs` (Paris 1910 flood photograph `art/archive-paris-1910-ph8646.jpg`), `orchard.mjs` (Orchard stop), `garden-book.mjs` (wet corner observation), and `first-page.mjs` (Keeper's Pages ledger & map).
+- **Build prerequisite — Spec 681 runtime:** `docs/specs/681-world-story-layer-and-arrivals.md` is merged on `ba15a6ec`; its runtime (`dist/world/story-layer-core.mjs` + child-preserving `mergeStory`) must land before implementing Act IV. Spec 681 reserves `progress.story.acts.IV = {started?, offers?: Array<'account' | 'orchard' | 'gazette'>, plan?: 'wall' | 'sponge' | 'some-of-each', ended?, page?}`, starts Act IV with Page 4 (`acts.IV.page = true`), refuses `keepActFourPlan` when `storyPlanKind(rawStory).kind` is `'later'` or `'malformed'` (before ending too), and requires a current known `plan` plus >= 2 distinct earlier chapters (`account`, `orchard`, `gazette`) before `endAct(story, 'IV')` freezes `plan`.
+- **Old-app Act IV core & Rain Paths (`dist/act-four-core.mjs:11–193`, `dist/rain-paths-content.mjs:29`):** Fixes `actFourLiveChapters`, `actFourPlans`, strict one-variable tray comparisons (equal capacity and equal prior water when comparing surface covers), explicit mind-change matching (referring only to matching offered work, falling back to the librarian when no matching provenance exists), and Spec 366's three-beat guide arc (opening guess → intermediate check after account offer → ending revision).
+- **Live Willowbank hosts on `ba15a6ec`:** Note that existing `garden-book.mjs` records Dot's sparrow sightings and `bookstall.mjs` hosts Lucie's Paris 1910 archive (`dist/world/art/archive-paris-1910-ph8646.jpg`, identical Git blob to `dist/assets/archive-paris-1910-ph8646.jpg`, CC0 Paris Musées in root `NOTICE`). Act IV therefore mounts its own dedicated free-play stop launchers rather than overloading unrelated existing toys.
 
-## 2. World placement, guide's guess, and four-chapter arc
+## 2. World placement, ungated free-play access, and four-chapter arc
 
-Every place on the valley map stays open regardless of story state (`666 §3.3`). Free-play visits before `acts.IV.started === true` never call `offerChapter` or `keepActFourPlan`.
+Every place on the valley map stays open on a fresh farm (`666 §3.3`, `681:101,112`).
 
-### Opening (Page 4 reveal + Guide's pinned guess)
+- **Ungated free-play entrances (`valley.mjs` serialized integration):** Mount three always-available free-play buttons at the Library table (*Hollis's ledger*), Orchard low corner (*Two-tray water test*), and Library/Bookstall Gazette board (*Gazette & Paris 1910*), plus the Library *Meeting board*, independent of `actFourDescriptor.canOpen`. Pre-start visits play every tool in full with zero story writes and zero retroactive credit.
 
-- Explicit **Continue** after Act III's Page 3 calls `startAct(story, 'IV')`, revealing **Page 4** (`Short`, `Longer`, `Water-stained original` with its smudged word) and opening the village debate.
-- Immediately after the opening (at both reading lengths, per Spec 366), `{guide}` pins a visible card reading **"Mostly the rain"** to the library door (`"I’ll put my guess up first, so I can’t pretend later."`). This card stays visible in the Act IV hub until the ending so `{guide}` can revise it openly on screen without claiming anything about the player's own choices.
+### Opening (Page 4 + Spec 366 Guide's three-beat arc)
 
-### The three investigative chapters + the Town Meeting
+1. **Opening guess:** Explicit **Continue** after Act III's Page 3 calls `startAct(story, 'IV')`, revealing **Page 4** (`Short`, `Longer`, `Water-stained original`) and pinning `{guide}`'s card **"Mostly the rain"** to the library door (`spec 366`).
+2. **Intermediate beat (`spec 366`):** When the player opens or offers Chapter 1 (`account`), `{guide}` adds a small pencil check beside their pinned card (*"The counts alone don’t say how hard each storm rained—I’ll leave my guess up until we’ve checked the orchard too."*).
+3. **Ending revision:** At the ending, `{guide}` unpins *"Mostly the rain"* and writes *"It could be the rain and the Sponge together"* underneath, leaving the old guess visible.
 
-| Chapter code | Story title (`act-4.md`) | World stop & host | Concrete world interaction | Story-layer write |
+### The three investigative chapters + the Town Meeting (with dragons' roost stakes)
+
+| Chapter code | Story title (`act-4.md`) | Ungated stop entrance | Concrete world interaction (single source: `content/act-four.json`) | Explicit offer (only when `acts.IV.started`) |
 |---|---|---|---|---|
-| `account` | **The old map and Hollis's account** | Library table (`act-four-account.mjs`) | Place Pages 1, 2, and 4 side by side on a timeline (Map → Year 22 Sponge drained → Fine harvest → Year 27 flood) and chart flood counts before vs after Year 22 to test sequence vs causation. | `offerChapter(story, 'IV', 'account')` |
-| `orchard` | **A puzzling change at the bottom of the orchard** | Orchard low corner (`act-four-orchard.mjs`) | Compare two honest trays in a fair test (same new water tokens on bare slope vs reed-sponge tray), count stored vs runoff tokens, and sort three neighbor notes into *Saw* vs *Guessed*. Explicitly states model limits (tokens in trays, no clock or real river). | `offerChapter(story, 'IV', 'orchard')` |
-| `gazette` | **The newspaper's two explanations** | Bookstall / Gazette board (`act-four-gazette.mjs`) | Inspect the *Willowbank Gazette*'s two competing headlines alongside the real CC0 Paris 1910 photograph (`art/archive-paris-1910-ph8646.jpg`), check what evidence backs each headline, and build an exhibit label that states only what the photograph shows. | `offerChapter(story, 'IV', 'gazette')` |
-| *(Meeting)* | **The proposal for the low fields** | Library meeting board (`act-four-meeting.mjs`) | Hear Bramble's objection for the orchard keepers, inspect all three plans (**The Wall**, **The Sponge**, **Some of Each**) with their costs and protections, optionally read a worry card (visit-only unless worry persistence is separately admitted; see §7 Q1), and keep one plan. | `keepActFourPlan(story, rawStory, plan)` |
+| `account` | **The old map and Hollis's account** | Library table (`act-four-account.mjs`) | Order Pages 1, 2, and 4 on a timeline, chart flood counts before vs after Year 22, AND place Hollis's ledger beside Nuria's rain-event counts (`act-4.md:65`) to see what counts can and cannot prove about rainfall intensity. | **Offer the ledger comparison** → `offerChapter(story, 'IV', 'account')` |
+| `orchard` | **A puzzling change at the bottom of the orchard** | Orchard low corner (`act-four-orchard.mjs`) | Run the **controlled one-variable two-tray test** (equal `capacity: 8`, equal `priorStored: 2`, equal `newRain: 6`; only the surface cover varies between bare packed slope and reed-sponge tray), inspect exact stored vs runoff tokens, plus an optional visit-only *Saw vs Guessed* neighbor-note card sort. Offering `'orchard'` is enabled specifically from the completed two-tray comparison so provenance stays honest. | **Offer the tray comparison** → `offerChapter(story, 'IV', 'orchard')` |
+| `gazette` | **The newspaper's two explanations** | Gazette board (`act-four-gazette.mjs`) | Compare the *Willowbank Gazette*'s two competing headlines against the real CC0 Paris 1910 flood photograph (`art/archive-paris-1910-ph8646.jpg`) and assemble a factual exhibit label stating only what the source shows. | **Offer the Gazette exhibit** → `offerChapter(story, 'IV', 'gazette')` |
+| *(Meeting)* | **The proposal for the low fields** | Library meeting board (`act-four-meeting.mjs`) | Hear Bramble's objection for the orchard keepers and weigh all three plans — **including the dragons' roost stakes** (`610:89,198`, `627:67,141`): **The Wall** (protects orchard & town, risks pushing water downstream toward Les Saules and leaves the wet roost unprotected), **The Sponge** (restores marsh & gives the dragons a quiet wet roost near town, costs orchard trees/income), **Some of Each** (lower wall + smaller wet meadow balancing orchard, mill, and a shared edge roost). Optional visit-only worry cards. | `keepActFourPlan(story, rawStory, plan)` |
 
-### Ending (*The Map We Changed*)
+### Honest mind-change matching rule (with reachable librarian fallback)
 
-- Available via explicit **Close the meeting** button once `acts.IV.started === true`, `plan` is kept (`wall | sponge | some-of-each`), and `offers.length >= 2`.
-- **Honest mind-change rule (`act-4.md:139–154`, `act-four-core.mjs:190–193`):**
-  1. If `offers` includes `'orchard'`: the orchard keeper speaks about the two-tray model's limit (`"It only counts water in trays. I’ve changed my mind about what it tells us."`).
-  2. Else if `offers` includes `'account'`: Pip speaks about Hollis's ledger vs rainfall intensity (`"The counts don’t tell us how heavy those rains were."`).
-  3. Else (fallback): the librarian speaks (`"We can keep a plan and write down what we still need to know."`).
-  4. **Always:** `{guide}` unpins *"Mostly the rain"*, writes *"Could be the rain and the Sponge together"* underneath while leaving the old guess visible (`spec 366`).
-- Calls `endAct(story, 'IV')`, freezing `acts.IV.plan` and displaying the chosen plan's map overlay on the meeting board (and later on the valley map per §7 Q2). Adding the 3rd earlier chapter offer after ending stays open without unfreezing `plan` or resetting `ended`.
+Matching `act-4.md:139–144` and `act-four-core.mjs:186–193`, no character may refer to work whose provenance is absent or unmatched, and **all three outcomes are reachable on valid 2-offer endings without adding learner evidence to the save**:
 
-## 3. Pure core & disjoint file layout (`681 §5`)
+- `selectMindChange(offers, provenance = {suppliedTray: false, ledgerRainCompare: false})`:
+  1. Returns `'orchard'` ONLY if `offers.includes('orchard') && provenance.suppliedTray === true` (the orchard keeper speaks about the supplied two-tray comparison).
+  2. Else returns `'account'` ONLY if `offers.includes('account') && provenance.ledgerRainCompare === true` (Pip speaks about Hollis's ledger vs rainfall intensity).
+  3. Else returns `'fallback'` (the librarian: *"We can keep a plan and write down what we still need to know."*). When a farm reloads after making offers on an earlier visit (or arrives with `offers` from another version where visit-local provenance is absent), `provenance` defaults to `false` and cleanly plays the honest librarian fallback rather than fabricating a claim about an unverified artifact!
 
-- `dist/world/act-four-core.mjs` — engine-free pure rules (imports ONLY `./story-layer-core.mjs` and `./first-page-core.mjs`; zero DOM, `window`, `fetch`, or Phaser).
-- `dist/world/act-four-panel.mjs` — exports the standard Spec 681 §5 descriptor:
-  ```js
-  export const actFourDescriptor = {
-    act: 'IV',
-    label: 'Act IV · The Town Has Two Stories',
-    canOpen(story, rawStory), // true iff (acts.III.started && acts.III.ended && acts.III.page) || acts.IV.started
-    mount(host),
-  };
-  ```
-- `dist/world/act-four-account.mjs`, `act-four-orchard.mjs`, `act-four-gazette.mjs`, `act-four-meeting.mjs` — chapter encounters & meeting board.
-- `dist/world/act-four.css` — scoped styles (`#act-four` dialog, 44×44 px targets, 320 / 390 / 820 px zero overflow).
-- `dist/world/content/act-four.json` — English scenes, Page 4 text (`short` / `longer` / `original`), meeting plans, worries, mind-change lines, and tray/ledger fixtures (zero executable code).
-- `test/world-act-four-checks.mjs` & `test/world-act-four-browser.py` — unit and Chromium Playwright verification suites.
+## 3. Pure core & single-source fixtures (`620 §3`, `681 §5`)
+
+- `dist/world/content/act-four.json` is the **single authoritative source** for all tray parameters, ledger counts, plan descriptions (including dragons' roost stakes), worries, Page 4 text, and mind-change lines — zero duplicated fixture constants across JS and JSON (`620 §3`).
+- `dist/world/act-four-core.mjs` — pure rules (imports ONLY `./story-layer-core.mjs` and `./first-page-core.mjs`; zero DOM, `window`, `fetch`, or Phaser).
+- `dist/world/act-four-panel.mjs` — exports `actFourDescriptor = {act: 'IV', label: 'Act IV · The Town Has Two Stories', canOpen(story, rawStory), mount(host)}`.
+- `dist/world/act-four-account.mjs`, `act-four-orchard.mjs`, `act-four-gazette.mjs`, `act-four-meeting.mjs`, `dist/world/act-four.css`.
+- `test/world-act-four-checks.mjs` & `test/world-act-four-browser.py`.
 
 ### Pure core API (`dist/world/act-four-core.mjs`)
 
 ```js
-export const TRAY_MODEL = Object.freeze({capacity: 8, newRain: 6, barePrior: 5, spongePrior: 2});
-export const LEDGER_SPLIT = Object.freeze({cutoffYear: 22, beforeCount: 2, afterCount: 5});
-
-export function runTrayComparison(newRain, barePrior = 5, spongePrior = 2, capacity = 8)
-// → {bare: {stored, runoff, empty}, sponge: {stored, runoff, empty}, conserved: boolean}
-export function classifyEvidenceCards(placements) // sorts Saw vs Guessed against fixed fixture IDs
-export function selectMindChange(offers)          // → 'orchard' | 'account' | 'fallback' (strictly matched to offered chapters)
-export function actFourWorldView(story, rawStory = story)
-// derives planKind (absent|known|later|malformed), canKeepPlan, canEnd, meetingFrozen, mindChangeSpeaker
+// Unconfounded one-variable tray model (parameters loaded from content/act-four.json):
+// Both trays share capacity = 8, priorStored = 2, newRain = 6.
+// Cover infiltration cap is the sole manipulated variable: bare = 3, sponge = 6.
+export function runTrayComparison(config)
+// → {
+//     bare:   {priorStored: 2, storedNew: 3, runoffNew: 3, emptySlots: 3}, // 3+3=6, 2+3+3=8
+//     sponge: {priorStored: 2, storedNew: 6, runoffNew: 0, emptySlots: 0}, // 6+0=6, 2+6+0=8
+//     conserved: true, capacityValid: true, singleVariableIsolated: true
+//   }
+export function classifyEvidenceCards(placements, fixture) // sorts Saw vs Guessed
+export function selectMindChange(offers, provenance)       // → 'orchard' | 'account' | 'fallback'
+export function actFourWorldView(story, rawStory = story, provenance = {})
+// derives planKind (absent|known|later|malformed), canKeepPlan, canEnd, meetingFrozen, guideBeat, mindChangeSpeaker
 ```
 
 ## 4. Renderer-free trace (planned `test/world-act-four-checks.mjs`)
 
 | Step | Action | Expected pure state / result |
 |---|---|---|
-| 1. Premature start rejected | `startAct({acts: {III: {started: true, ended: true}}}, 'IV')` | `null` (Page 3 required first) |
-| 2. Start Act IV | `s1 = startAct(afterPage3, 'IV')` | `acts.IV === {started: true, page: true}`; Page 4 immediately readable; guide's `"Mostly the rain"` card active |
-| 3. Conservation in tray model | `runTrayComparison(6, 5, 2, 8)` | `bare: {stored: 3, runoff: 3, empty: 0}`, `sponge: {stored: 6, runoff: 0, empty: 2}`, `conserved: true` (`stored + runoff === newRain` on both trays) |
-| 4. Later / malformed raw plan guard | `keepActFourPlan(s1, {acts: {IV: {started: true, plan: 'future'}}}, 'wall')` | `null`; UI shows read-only notice ("This farm holds a plan from another version") and preserves raw `plan: 'future'` locally via `mergeStory` |
-| 5. Meeting with 1 offer cannot end | Offer `'account'` + `keepActFourPlan(s, s, 'sponge')` → `endAct(s, 'IV')` | `null` (needs >= 2 distinct earlier chapters) |
-| 6. Plan switch before ending | `keepActFourPlan(s, s, 'some-of-each')` | Succeeds (`plan: 'some-of-each'`) before `ended === true` |
-| 7. 2nd offer + end + freeze | Offer `'orchard'` → `selectMindChange(['account', 'orchard'])` → `endAct(s, 'IV')` | `mindChange === 'orchard'`; `acts.IV.ended === true`; subsequent `keepActFourPlan(..., 'wall')` returns `null` |
-| 8. Fallback mind-change | Offers `['gazette', 'account']` vs `['gazette']` | `'account'` when `account` offered without `orchard`; `'fallback'` (librarian) if neither `orchard` nor `account` offered |
-| 9. Optional 3rd offer post-end | `offerChapter(ended, 'IV', 'gazette')` | `offers` has all 3 codes; `plan` remains frozen and `ended: true` stays intact |
+| 1. Premature start rejected | `startAct({acts: {III: {started: true, ended: true}}}, 'IV')` | `null` (Page 3 required) |
+| 2. Start Act IV | `s1 = startAct(afterPage3, 'IV')` | `acts.IV === {started: true, page: true}`; guide's `"Mostly the rain"` card active |
+| 3. Unconfounded tray arithmetic | `runTrayComparison(json.trayFixture)` (`capacity: 8, priorStored: 2, newRain: 6, bareCap: 3, spongeCap: 6`) | `bare: {storedNew: 3, runoffNew: 3, emptySlots: 3}`, `sponge: {storedNew: 6, runoffNew: 0, emptySlots: 0}`; `conserved === true`, `capacityValid === true`, `singleVariableIsolated === true` |
+| 4. Later & malformed raw plan guard | `keepActFourPlan(s1, {acts: {IV: {started: true, plan: 'future'}}}, 'wall')` AND `keepActFourPlan(s1, {acts: {IV: {started: true, plan: 7}}}, 'wall')` | Both return `null`; sibling writes (`offerChapter(..., 'account')`) preserve both `plan: 'future'` and `plan: 7` intact via `mergeStory` |
+| 5. Meeting with 1 offer cannot end | Offer `'account'` + `keepActFourPlan(s, s, 'sponge')` → `endAct(s, 'IV')` | `null` (needs >= 2 distinct earlier chapters); switching to `'some-of-each'` succeeds before ending |
+| 6. All three mind-change branches reachable | `selectMindChange(['account', 'orchard'], {suppliedTray: true})` → `'orchard'`; `selectMindChange(['account', 'gazette'], {ledgerRainCompare: true})` → `'account'`; `selectMindChange(['account', 'orchard'], {})` → `'fallback'` | All 3 branches verified on valid 2-offer endings without storing learner evidence |
+| 7. End + freeze + 3rd offer | `endAct(s2Offers, 'IV')` → `keepActFourPlan(..., 'wall')` → `offerChapter(..., 'gazette')` | `ended: true`; post-end plan change returns `null`; 3rd offer succeeds without unfreezing `plan` |
 
-## 5. Integration seam, art overlays, and Five Tests (`666 §2`, `681 §5`)
+## 5. Upstream study, Five Tests, and curriculum boundary
 
-- **Serialized integration seam (`681 §5`):** Ships `act-four-*.mjs` and `content/act-four.json` independently; a serialized integration turn registers `actFourDescriptor` in `first-page.mjs`, adds new paths to `scripts/build-world-offline.mjs`, and regenerates `dist/world/offline-worker.js`.
-- **Map overlays (`681 §5` external gate):** The three plan map overlays (**Wall**, **Sponge**, **Some of Each**) begin as code-drawn canvas layers on the meeting board (`act-four-meeting.mjs`) so Act IV can ship completely without waiting on commissioned valley tile overlays; commissioning registered valley-map tile overlays remains a separate owner art call.
-- **Spec 666 Five Tests & curriculum boundary:**
-  1. *Reason to act:* Village flood dispute + meeting decision with real trade-offs.
-  2. *Object to manipulate:* Timeline/chart (`account`), two-tray water model (`orchard`), headline/source label cards (`gazette`), and three-plan meeting board.
-  3. *Optional help on separate material:* Every chapter offers an independent worked **Show me** example leaving player placements untouched.
-  4. *Different use:* Players can re-run tray comparisons with different starting wetness or test alternative headlines at any time.
-  5. *Visible return:* The kept plan updates the meeting board map and feeds directly into Act VI's long-rain scene (`storyPlanKind`).
-- **No Marble atlas claim:** Zero changes to `curriculum/topic-coverage.csv` or `curriculum/atlas.json`; real-photo attribution for Paris 1910 stays bound to root `NOTICE` (CC0 Paris Musées).
+- **Upstream study (`AGENTS.md:78–86`, `681:179`):** `kentlangley/Jane` `LESSONS.md` checked at [`c29aa5a`](https://github.com/kentlangley/Jane/blob/c29aa5a6132b3e0857ce68d4eb0439f570350f77/LESSONS.md); `withmarbleapp/os-taxonomy` checked at [`d0e6832`](https://github.com/withmarbleapp/os-taxonomy/blob/d0e68328407b5c60a45f1e40bc0ef3a4e601284e/data/teaching-research.json) and local Marble pin `96a7933754af672e1bfdbf7ecb05c325860c6e0d`.
+- **Curriculum classification & candidate crosswalk (zero atlas claims):** Story progression (`acts.IV` offers, plan, ending) is non-evidence story play (`120 §11`). Candidate Act IV activities map to `curriculum/six-act-topic-plan.csv` strands (`S5` fair-test models for `orchard`, `E3`/`H1` distinguishing observation vs inference and primary sources for `account`/`gazette`). Direct hard prerequisite edges in `curriculum/marble/dependencies.json` must be audited in each chapter build before proposing any `curriculum/topic-coverage.csv` row; this spec claims zero Marble topics. Paris 1910 photograph attribution remains bound to root `NOTICE` (CC0 Paris Musées).
+- **Spec 666 Five Tests (changed-context use & playable returns):**
+  1. *Reason to act:* Village flood dispute + meeting weighing orchard, mill, downstream Les Saules, and dragons' roost stakes.
+  2. *Object to manipulate:* Timeline/count table (`account`), controlled two-tray cover test (`orchard`), Gazette/Paris exhibit label builder (`gazette`), and three-plan meeting board.
+  3. *Optional help on separate material:* Independent worked **Show me** example per chapter leaving player inputs untouched.
+  4. *Different use (changed context):* The one-variable fair-test rule from the orchard trays transfers to testing a second village question (separating observed facts from guesses in the Gazette headlines), and the kept meeting plan returns in Act VI's long-rain scene (`storyPlanKind`).
+  5. *Visible playable return:* The meeting board updates with the kept plan, `{guide}` revises their pinned library-door card on screen, and Act V's blank pages unlock.
+- **Serialized integration turn (`681 §5`):** Registers `actFourDescriptor`, ungated free-play launchers in `valley.mjs`, `act-four.css`, and new runtime paths in `scripts/build-world-offline.mjs` + regenerated `dist/world/offline-worker.js` (`--check` passing).
 
-## 6. Accessibility, offline, and acceptance checks
+## 6. Accessibility, copy scan, offline, and acceptance checks
 
-- **Accessibility:** All plan cards, tray tokens, timeline slots, and evidence toggles are >= 44 × 44 CSS px; keyboard-operable without drag-only gestures; focus moves to `#act-four` heading on open and returns to opener on close; reduced-motion renders instant tray states; `scripts/check-child-copy.mjs` reports 0 review candidates.
-- **Responsive & offline:** Tested at **320, 390, and 820 px** with zero horizontal overflow; offline reload preserves `acts.IV` offers, frozen plan, and unreadable/later raw plans via `mergeStory`.
+- **Accessibility & copy scan:** >= 44 × 44 CSS px targets, keyboard-operable without drag-only gestures, visible focus management, reduced-motion instant tray states. `test/world-act-four-checks.mjs` invokes `scanCopySource` directly on `dist/world/content/act-four.json` and every `dist/world/act-four-*.mjs` file (0 review candidates).
+- **Browser, Chromium (`test/world-act-four-browser.py`):** 320 / 390 / 820 px zero horizontal overflow; fresh-farm free play with zero retroactive credit; Page 4 opening + Spec 366 intermediate & ending guide beats; `plan: 'future'` and `plan: 7` surviving sibling writes and offline reload cleanly; meeting freeze after ending.
 - Standing caveat: Chromium checks do not qualify physical iPad, Safari, audible speech, or VoiceOver, and story progression measures no learning.
 
 ## 7. Open questions for owner sign-off
 
-1. **Optional meeting worry code:** Keep the plan's worry card visit-only in the first Act IV world build (matching Spec 681's minimal `acts.IV` schema, recommended), or add an optional closed-code `acts.IV.worry` field in a schema addendum?
-2. **Valley-map overlays for Wall / Sponge / Some of Each:** Ship Act IV first with the code-drawn meeting-board map overlay and commission valley-map tile art later (recommended), or hold Act IV until all three valley-map tile overlays are packed into `scenery.png`?
+1. **Optional meeting worry code:** Keep the plan's worry card visit-only in the first Act IV build (matching Spec 681's minimal `acts.IV` schema, recommended), or add an optional closed-code `acts.IV.worry` field in a schema addendum?
+2. **Valley-map overlays for Wall / Sponge / Some of Each (`681 §5` owner art call):** Approve shipping Act IV first with the code-drawn meeting-board map overlay while deferring commissioned valley-map tile overlays to a follow-up art batch (recommended), or hold Act IV until all three valley-map tile overlays are selected and packed?
