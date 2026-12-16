@@ -1466,6 +1466,10 @@
     </form>
     <canvas id="clockwork-track" aria-hidden="true" width="1800" height="940"></canvas>
     <p id="clockwork-status" role="status" aria-atomic="true"><span></span> <span class="spoken"></span></p>
+    <div id="clockwork-modes" role="group" aria-label="Toy mode">
+      <button id="clockwork-mode-wind" type="button" aria-pressed="true">Wind the key</button>
+      <button id="clockwork-mode-cards" type="button" aria-pressed="false">Lay the cards</button>
+    </div>
     <div id="clockwork-tools">
       <button id="clockwork-undo" type="button">Undo</button>
       <button id="clockwork-wind" type="button" aria-label="Wind">
@@ -1479,6 +1483,45 @@
       </button>
       <button id="clockwork-go" type="button">Go</button>
       <button id="clockwork-again" type="button" hidden>Again</button>
+    </div>
+    <div id="clockwork-cards-panel" hidden>
+      <div id="clockwork-palette" role="group" aria-label="Add a card">
+        <button type="button" data-add-card="forward">
+          <svg viewBox="0 0 28 28" aria-hidden="true"><path d="M5 14H21M16 8L22 14L16 20" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Forward
+        </button>
+        <button type="button" data-add-card="turn">
+          <svg viewBox="0 0 28 28" aria-hidden="true"><path d="M20 18A7 7 0 1 1 20 9M20 9H15M20 9V14" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Turn round
+        </button>
+        <button type="button" data-add-card="pickup">
+          <svg viewBox="0 0 28 28" aria-hidden="true"><rect x="7" y="15" width="14" height="8" rx="2" fill="#ec9b35" stroke="#512f23" stroke-width="2"/><path d="M14 13V5M10 9L14 5L18 9" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Pick up
+        </button>
+        <button type="button" data-add-card="give">
+          <svg viewBox="0 0 28 28" aria-hidden="true"><rect x="7" y="5" width="14" height="8" rx="2" fill="#df5542" stroke="#512f23" stroke-width="2"/><path d="M14 15V23M10 19L14 23L18 19" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Give
+        </button>
+      </div>
+      <p id="clockwork-cards-full" class="clockwork-note" hidden>The row is full</p>
+      <div id="clockwork-row" role="list" aria-label="Your cards"></div>
+      <div id="clockwork-edit-bar" role="group" aria-label="Edit selected card">
+        <button id="clockwork-move-earlier" type="button" aria-disabled="true">Move earlier</button>
+        <button id="clockwork-move-later" type="button" aria-disabled="true">Move later</button>
+        <button id="clockwork-take-out" type="button" aria-disabled="true">Take out</button>
+      </div>
+      <div id="clockwork-card-actions">
+        <button id="clockwork-card-clear" type="button">Clear</button>
+        <button id="clockwork-card-go" type="button">Go</button>
+        <button id="clockwork-card-next" type="button" hidden>Next card</button>
+        <button id="clockwork-card-all" type="button" hidden>Show all</button>
+        <button id="clockwork-card-another" type="button">Another parcel</button>
+        <button id="clockwork-card-pin" type="button" aria-disabled="true">Pin it in the window</button>
+      </div>
+    </div>
+    <div id="clockwork-card-demo-bar" hidden>
+      <p id="clockwork-card-demo-strip" aria-label="Shopkeeper's cards"></p>
+      <button id="clockwork-card-demo-next" type="button">Next</button>
     </div>
   </dialog>
 
