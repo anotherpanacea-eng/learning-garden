@@ -131,7 +131,7 @@ export function validateCompiledInkExact(file, extractedOrdered, compiledJson, s
           aliasPaths.set(key, namedKey);
         }
         for (const [k, v] of Object.entries(tail)) {
-          if (k.startsWith('#') || k === 'global decl' || k === 'listDefs') continue;
+          if (k.startsWith('#') || k === 'listDefs') continue;
           if (Array.isArray(v)) indexContainers(v, [...pathParts, k]);
         }
       }
@@ -185,10 +185,22 @@ export function validateCompiledInkExact(file, extractedOrdered, compiledJson, s
       if (Array.isArray(item)) {
         const childPath = cPath ? `${cPath}.${i}` : String(i);
         const canonicalChild = aliasPaths.get(childPath) ?? childPath;
-        if (containers.has(canonicalChild) && containers.get(canonicalChild).length > 0) {
+        const childArr = containers.get(canonicalChild);
+        const childLimit = childArr
+          ? (childArr.length > 0 && isMetaTail(childArr[childArr.length - 1]) ? childArr.length - 1 : childArr.length)
+          : 0;
+        if (childArr && childLimit > 0) {
           addCfgEdge(nodeId, `${canonicalChild}/0`);
+          // Model child-container fallthrough exit to parent's next instruction!
+          const lastItem = childArr[childLimit - 1];
+          const hardStop = lastItem === 'end' || lastItem === 'done'
+            || (lastItem && typeof lastItem === 'object' && typeof lastItem['->'] === 'string' && !lastItem.c && !lastItem['*']);
+          if (!hardStop && i + 1 < limit) {
+            addCfgEdge(`${canonicalChild}/${childLimit - 1}`, `${cPath}/${i + 1}`);
+          }
+        } else if (i + 1 < limit) {
+          addCfgEdge(nodeId, `${cPath}/${i + 1}`);
         }
-        if (i + 1 < limit) addCfgEdge(nodeId, `${cPath}/${i + 1}`);
         continue;
       }
       if (item && typeof item === 'object' && typeof item['->'] === 'string') {
@@ -199,6 +211,8 @@ export function validateCompiledInkExact(file, extractedOrdered, compiledJson, s
         const resolved = resolveInkTarget([...cParts, String(i)], item['->']);
         if (resolved) {
           addCfgEdge(nodeId, `${resolved.container}/${resolved.idx}`);
+        } else {
+          errors.push(`${file}: unresolved compiled divert target '${item['->']}'`);
         }
         // Conditional divert (`c: true`) or choice point (`*`) can also fall through to i + 1.
         if ((item.c || item['*']) && i + 1 < limit) addCfgEdge(nodeId, `${cPath}/${i + 1}`);

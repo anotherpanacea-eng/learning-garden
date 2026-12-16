@@ -150,6 +150,20 @@ Hello. #speaker:pip #line:s.ok
   const e14 = [];
   validateCompiledInkExact('cafe-branch-self.ink', new Map(), cafeBranchSelf, speakers, e14);
   assert.ok(e14.some(e => e.includes('compiled cyclic divert')), 'Must catch compiled relative .^.^.b branch self-loop');
+
+  // Global decl loop AND nested child-container fallthrough loop!
+  const cafeGlob = JSON.parse(readFileSync(fileURLToPath(new URL('../dist/world/content/dialogue/acts36/cafe.ink.json', import.meta.url)), 'utf8'));
+  const gd = cafeGlob.root[2]['global decl'];
+  gd[gd.indexOf('end')] = {'->': `.^.${gd.indexOf('end')}`};
+  const e15 = [];
+  validateCompiledInkExact('cafe-global-loop.ink', new Map(), cafeGlob, speakers, e15);
+  assert.ok(e15.some(e => e.includes('compiled cyclic divert')), 'Must catch loop inside global decl');
+
+  const cafeFall = JSON.parse(readFileSync(fileURLToPath(new URL('../dist/world/content/dialogue/acts36/cafe.ink.json', import.meta.url)), 'utf8'));
+  cafeFall.root[2].door_note.splice(8, 1, ['nop', null], {'->': 'door_note.8'});
+  const e16 = [];
+  validateCompiledInkExact('cafe-fallthrough-loop.ink', new Map(), cafeFall, speakers, e16);
+  assert.ok(e16.some(e => e.includes('compiled cyclic divert')), 'Must catch nested container fallthrough loop');
 }
 
 // Negative 5: duplicate cutscene ID & invalid marker stop caught.
