@@ -18,7 +18,7 @@ export const runtimePaths = Object.freeze([
   'regatta.mjs', 'regatta-core.mjs', 'regatta-picture.mjs',
   'cauldron-core.mjs', 'cauldron.mjs', 'content/valley.json', 'core.mjs', 'farm-data.mjs', 'farm-panel.mjs', 'farm-store.mjs',
   'content/supper.json', 'supper-core.mjs', 'supper-scene.mjs', 'counter.css', 'counter.mjs', 'square.mjs',
-  'content/ribbons.json', 'ribbon-core.mjs', 'ribbon-scene.mjs',
+  'content/ribbons.json', 'ribbon-core.mjs', 'ribbon-scene.mjs', 'bow-core.mjs', 'bow.mjs', 'bow.css',
   'content/bell-boat.json', 'quay-core.mjs', 'quay.mjs', 'quay.css', 'quay-scene.mjs', 'quay-houses.mjs', 'bell-boat.mjs',
   'narration.mjs', 'voices/barn.mp3', 'voices/shopA.mp3', 'voices/cottage.mp3', 'voices/shopB.mp3',
   'voices/boat.mp3', 'voices/half.mp3', 'voices/level.mp3',

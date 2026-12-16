@@ -48,7 +48,7 @@ export function attachClockwork({playSound, stopNotes, stopHearing, round = null
   let cardStepIdx = -1;
   let cardRunning = false;
   let cardStepping = false;
-  let cardRunDone = false;
+  let deliverySoundPlayed = false;
   let pinEnabled = false;
   let shownContrast = false;
   let cardExample = false;
@@ -162,7 +162,7 @@ export function attachClockwork({playSound, stopNotes, stopHearing, round = null
     const parcelNote = r.parcel === 'carried'
       ? 'Parcel on Bobbin’s back.'
       : 'Parcel ' + steps(Math.abs(r.parcel - r.start)) + (r.parcel > r.start ? ' right.' : ' left.');
-    return 'Bear is ' + steps(bearDiff) + ' ' + bearSide + '. ' + parcelNote;
+    return 'Bobbin faces ' + (r.facing === 1 ? 'right. ' : 'left. ') + 'Bear is ' + steps(bearDiff) + ' ' + bearSide + '. ' + parcelNote;
   }
 
   function stepOutcomeLine(step, idx) {
@@ -188,7 +188,11 @@ export function attachClockwork({playSound, stopNotes, stopHearing, round = null
     else if (ev === 'lift') playSound(480, 720, .18, 'pluck');
     else if (ev === 'put-down') playSound(520, 340, .18, 'pluck');
     else if (ev === 'grab-air' || ev === 'full' || ev === 'empty-paws') playSound(310, 220, .18);
-    else if (ev === 'delivered') { note(659, .36); note(988, .44); }
+    else if (ev === 'delivered') {
+      deliverySoundPlayed = true;
+      note(659, .36);
+      note(988, .44);
+    }
   }
 
   function renderCardRow() {
@@ -282,7 +286,6 @@ export function attachClockwork({playSound, stopNotes, stopHearing, round = null
     stop();
     cardTrace = null;
     cardStepIdx = -1;
-    cardRunDone = false;
     cardStepping = false;
     pinEnabled = false;
     cardPose = initialCardPose(cardRound());
@@ -339,7 +342,6 @@ export function attachClockwork({playSound, stopNotes, stopHearing, round = null
   function finishCardRun(trace, finalStepPrefix = '') {
     cardRunning = false;
     cardStepping = false;
-    cardRunDone = true;
     pinEnabled = cardRow.length >= 1 && cardRow.length <= MAX_CARDS;
     cardStepIdx = trace.steps.length - 1;
     const finalStep = trace.steps.at(-1);
@@ -364,10 +366,8 @@ export function attachClockwork({playSound, stopNotes, stopHearing, round = null
           : finalStepPrefix + ' ' + summary)
       : summary;
     sayCard(appendContrastOnce(combined), '');
-    if (trace.result === 'delivered') {
-      note(659, .42);
-      note(988, .5);
-    }
+    // Show all can skip the delivery step. Play it here only if it was skipped.
+    if (trace.result === 'delivered' && !deliverySoundPlayed) cardEventSound('delivered');
   }
 
   function applyCardStep(trace, idx, announceStep) {
@@ -397,11 +397,11 @@ export function attachClockwork({playSound, stopNotes, stopHearing, round = null
     const r = cardRound();
     const trace = runCards(r, cardRow);
     if (!trace) return;
+    deliverySoundPlayed = false;
     cardTrace = trace;
     selectedCard = -1;
     if (trace.result === 'sleep') {
       pinEnabled = false;
-      cardRunDone = false;
       cardPose = {...initialCardPose(r), result: 'sleep'};
       controls();
       sayCard(appendContrastOnce(pack.cards.sleep), cardRoundDetail(r));
@@ -487,6 +487,7 @@ export function attachClockwork({playSound, stopNotes, stopHearing, round = null
     const trace = runCards(sample, entry.row);
     cardDemoStrip.textContent = entry.row.map(c => CARD_LABELS[c]).join(' → ');
     controls();
+    if (cardDemoNext.hidden) help.focus();
     say(entry.line, 'An example. Your cards stay as you left them.');
     const paintDemoFinal = () => {
       const finalStep = trace.steps.at(-1);
@@ -801,7 +802,7 @@ export function attachClockwork({playSound, stopNotes, stopHearing, round = null
     selectedCard = -1;
     cardTrace = null;
     cardStepIdx = -1;
-    cardRunning = cardStepping = cardRunDone = pinEnabled = shownContrast = cardExample = false;
+    cardRunning = cardStepping = pinEnabled = shownContrast = cardExample = false;
     cardPose = null;
     cardStatusLine = cardStatusDetail = '';
     const image = teddy = new Image();
@@ -832,7 +833,7 @@ export function attachClockwork({playSound, stopNotes, stopHearing, round = null
     stopNotes();
     teddy = delivery = null;
     mode = 'wind';
-    cardInitialized = cardRunning = cardStepping = cardRunDone = pinEnabled = shownContrast = cardExample = false;
+    cardInitialized = cardRunning = cardStepping = pinEnabled = shownContrast = cardExample = false;
     cardRow = [];
     cardTrace = cardPose = null;
     cardStatusLine = cardStatusDetail = '';

@@ -1,6 +1,6 @@
 /* Generated for dist/world by scripts/build-world-offline.mjs. */
 const generation = {
-  "fingerprint": "504340e8b22738ac9bbf809a1c161a8bde1a222d9f8b0539b3cecbf970fa2919",
+  "fingerprint": "85ed9119ea192e63cfc04aba2c06c35561e5e42022e16d3318583fb7ca454471",
   "assets": [
     [
       "../act-two-content.mjs",
@@ -151,6 +151,18 @@ const generation = {
       "938a1ed6c5de19150d56e732b0a8b46ce1dff96f6f4f89ddf32caa8860fba862"
     ],
     [
+      "bow-core.mjs",
+      "b3945eefa29a763953a12c557daf3d9d301c583ea6ca481b63bffc34251a343d"
+    ],
+    [
+      "bow.css",
+      "1368ef2fa093a27f3a32a0a1196ebccbd2bebebeb8949472f71c01f3bcc43e12"
+    ],
+    [
+      "bow.mjs",
+      "f91786f3a2f6bd0b5c47a9188ab3aef8b955279494eecf2434e96dd46741380f"
+    ],
+    [
       "breakfast-stage.mjs",
       "2df4e4127808fc5c93dbfe1b68e0234fc97a1d44d624384c69389b48f18cad75"
     ],
@@ -200,7 +212,7 @@ const generation = {
     ],
     [
       "clockwork.mjs",
-      "21f00951305c34f4c5162a878ab7aa722124cea3ad42afb85eb75f1a9501527a"
+      "efc81e310a6e49383a00f1e32f4d4662df506a06aeb2a8ddc7a09e55ed9a70c5"
     ],
     [
       "content/bell-boat.json",
@@ -264,7 +276,7 @@ const generation = {
     ],
     [
       "counter.mjs",
-      "5118ac746393eb54807f8310e0df01da0ce5fed47d307355c2cd1491241e639a"
+      "65049636b9e7c084bfff1902fbc2598980fbc400d91299caa091004c561844b6"
     ],
     [
       "craft-picture.mjs",
@@ -296,7 +308,7 @@ const generation = {
     ],
     [
       "first-page-core.mjs",
-      "5bb81213a80786424a95aac7293937073bf7efcdb317d89662edf79983455bae"
+      "cc87eeb325a8e48703e4d14a8448ccfc702ce6e28b880a4f2795e276de9e5d34"
     ],
     [
       "first-page.css",
@@ -364,7 +376,7 @@ const generation = {
     ],
     [
       "index.html",
-      "0ac3f8a19a4f24d3c97051ff83770f48f1d15f90695fe087c94abac0630c8526"
+      "4c7b4ae8f5c31afa26231bcc7bb69cbfb7ab946166221c29bc81f48c32e5e05c"
     ],
     [
       "invitation.css",
@@ -576,7 +588,7 @@ const generation = {
     ],
     [
       "ribbon-scene.mjs",
-      "7da940ab90d8249ca8d15b12f7b52baa3fdc7727d3d9ae6fed84854c9fa88a8f"
+      "b0baacc797ea9a2e665a9fe2a82f0e940dcad6b1500413dca4612b5b0549a4d7"
     ],
     [
       "river-picture.mjs",

@@ -1,5 +1,6 @@
 // The story belongs to this farm. Free play and the Library have their own records.
 import {plans as gardenPlans} from './garden-core.mjs';
+import {readBow} from './bow-core.mjs';
 import {readCards} from './clockwork-core.mjs';
 
 export const readings = ['short', 'longer', 'original'];
@@ -16,6 +17,9 @@ export function readStory(value) {
   if (value.market === true) story.market = true;
   // Spec 672: this farm has seen Lucie's new Nile label. Not an offer.
   if (value.nile === true) story.nile = true;
+  // Spec 678: colour of Pip's tail bow at Bramble's gate. Not an Act II offer.
+  const bow = readBow(value.bow);
+  if (bow) story.bow = bow;
   // Spec 675: a pinned Bobbin card row (whole-field lenient). Not an Act II offer.
   const cards = readCards(value.cards);
   if (cards) story.cards = cards;
