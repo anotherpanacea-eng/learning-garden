@@ -6,6 +6,7 @@ import {fileURLToPath} from 'node:url';
 import {CauldronRound} from '../dist/world/cauldron-core.mjs';
 import {
   ALLOWED_EVENTS,
+  extractDialogueStrings,
   openDialogue,
   projectWorldVars,
   validateDialogue,
@@ -333,6 +334,22 @@ Second. #speaker:barn #line:test.b
 
   const siblingChoiceGatherInk = '-> start\n=== start ===\n+ [A #line:t.a]\n  -- (exit) -> END\n+ [B #line:t.b]\n  -> exit\n';
   assert.deepEqual(validateDialogue(siblingChoiceGatherInk, JSON.parse(compileInkSource(siblingChoiceGatherInk)), {speakers}), []);
+
+  // Pass 10 regressions: direct stitch entry passes, LIST colliding with world var is rejected in both validate & extract,
+  // and knot named 'listDefs' is indexed (catches unreachable cycle AND allows valid terminating knot).
+  const directStitchInk = '-> start.a\n=== start ===\n= a\nHi #speaker:barn #line:t.a\n-> END\n';
+  assert.deepEqual(validateDialogue(directStitchInk, JSON.parse(compileInkSource(directStitchInk)), {speakers}), []);
+
+  const listCollideInk = 'LIST barn_mended = (yes), no\n{not barn_mended: Missing tags.}\n-> END\n';
+  const listCollideJson = JSON.parse(compileInkSource(listCollideInk));
+  assert.ok(validateDialogue(listCollideInk, listCollideJson, {speakers}).some(e => e.includes("LIST 'barn_mended'")));
+  assert.throws(() => extractDialogueStrings(listCollideJson, listCollideInk), /LIST 'barn_mended'/);
+
+  const cyclicListDefsInk = '-> END\n=== listDefs ===\n-> listDefs\n';
+  assert.ok(validateDialogue(cyclicListDefsInk, JSON.parse(compileInkSource(cyclicListDefsInk)), {speakers}).some(e => e.includes('Cyclic divert')));
+
+  const validListDefsInk = '-> listDefs\n=== listDefs ===\nHi #speaker:barn #line:t.ld\n-> END\n';
+  assert.deepEqual(validateDialogue(validListDefsInk, JSON.parse(compileInkSource(validListDefsInk)), {speakers}), []);
 
   const condRootFallthrough = 'VAR barn_mended = false\nHi. #speaker:barn #line:test.crf #event:open.barn_request\n{barn_mended: -> END}\n';
   assert.ok(validateDialogue(condRootFallthrough, JSON.parse(compileInkSource(condRootFallthrough)), {speakers}).some(e => e.includes("without reaching explicit '-> END'")));

@@ -174,8 +174,18 @@ function buildInputCombos(declaredVars, allowedWorldVars) {
 
 function scanCompiledMutationsAndTags(compiledJson, allowedWorldVars, eventSet, errors) {
   const compiledLineCounts = new Map();
+  const compiledGlobals = new Set();
   const namedKnotsAndStitches = new Set();
   let compiledUnsafe = false;
+
+  if (compiledJson?.listDefs && typeof compiledJson.listDefs === 'object') {
+    for (const listName of Object.keys(compiledJson.listDefs)) {
+      if (allowedWorldVars.includes(listName)) {
+        errors.push(`Compiled JSON declares LIST '${listName}' colliding with imported world variable`);
+        compiledUnsafe = true;
+      }
+    }
+  }
 
   // 1. Scan all compiled tags, variable mutations, divert-target vars, and non-deterministic opcodes (rnd/srnd/seq).
   function walkMeta(node, inGlobalDecl = false) {
@@ -219,6 +229,9 @@ function scanCompiledMutationsAndTags(compiledJson, allowedWorldVars, eventSet, 
       return;
     }
     if (node && typeof node === 'object') {
+      if (inGlobalDecl && typeof node['VAR='] === 'string') {
+        compiledGlobals.add(node['VAR=']);
+      }
       if (!inGlobalDecl && typeof node['VAR='] === 'string' && allowedWorldVars.includes(node['VAR='])) {
         errors.push(`Compiled JSON contains forbidden assignment to imported world variable '${node['VAR=']}'`);
       }
@@ -263,7 +276,7 @@ function scanCompiledMutationsAndTags(compiledJson, allowedWorldVars, eventSet, 
       const canonParts = canon ? canon.split('.') : [];
       if (tail && typeof tail === 'object' && isMetaTail(tail)) {
         for (const [k, v] of Object.entries(tail)) {
-          if (k.startsWith('#') || k === 'listDefs') continue;
+          if (k.startsWith('#')) continue;
           if (!Array.isArray(v)) continue;
           // At root tail (declDepth === 0), every non-special key is a declared knot;
           // at knot tail (declDepth === 1), every non-compiler key (not c-*/g-*) is a declared stitch (even 'b' or 'f'!).
@@ -445,13 +458,14 @@ function scanCompiledMutationsAndTags(compiledJson, allowedWorldVars, eventSet, 
       }
     }
     for (const decl of namedKnotsAndStitches) {
-      if (!reached.has(`${decl}/0`)) {
+      const isReached = reached.has(`${decl}/0`) || [...reached].some(p => p.startsWith(`${decl}.`));
+      if (!isReached) {
         errors.push(`Unreachable knot or stitch '${decl}' (not reachable in compiled control-flow graph)`);
       }
     }
   }
 
-  return {compiledLineCounts, compiledUnsafe, namedKnotsAndStitches};
+  return {compiledLineCounts, compiledGlobals, compiledUnsafe, namedKnotsAndStitches};
 }
 
 function checkStaticInk(sourceText, allowedWorldVars, eventSet, errors) {
@@ -474,6 +488,12 @@ function checkStaticInk(sourceText, allowedWorldVars, eventSet, errors) {
         errors.push(`Line ${i + 1}: divert-target variable '${varDecl[1]}' is disallowed`);
         unsafeFlow = true;
       }
+      continue;
+    }
+    const listDecl = raw.match(/^LIST\s+([A-Za-z_][A-Za-z0-9_]*)\s*=/);
+    if (listDecl && allowedWorldVars.includes(listDecl[1])) {
+      errors.push(`Line ${i + 1}: LIST '${listDecl[1]}' collides with imported world variable; declare with VAR`);
+      unsafeFlow = true;
       continue;
     }
     if (/\{\s*[~!&]/.test(raw) || /\b(?:RANDOM|SEED_RANDOM|LIST_RANDOM)\s*\(/i.test(raw)) {
@@ -554,13 +574,14 @@ export function validateDialogue(sourceText, compiledJson, {
     : new Set(Array.isArray(speakers) ? speakers : Object.keys(speakers?.speakers ?? speakers ?? {}));
   const eventSet = new Set(allowedEvents);
   const {declaredVars, sourceLines, unsafeFlow} = checkStaticInk(sourceText, allowedWorldVars, eventSet, errors);
-  const {compiledLineCounts, compiledUnsafe, namedKnotsAndStitches} = scanCompiledMutationsAndTags(compiledJson, allowedWorldVars, eventSet, errors);
+  const {compiledLineCounts, compiledGlobals, compiledUnsafe, namedKnotsAndStitches} = scanCompiledMutationsAndTags(compiledJson, allowedWorldVars, eventSet, errors);
 
   for (const [id, count] of compiledLineCounts.entries()) {
     if (count > 1) errors.push(`Duplicate compiled #line:${id} (${count} occurrences)`);
   }
 
-  for (const v of declaredVars) {
+  const effectiveVars = new Set([...declaredVars, ...compiledGlobals]);
+  for (const v of effectiveVars) {
     if (!allowedWorldVars.includes(v)) {
       errors.push(`Undeclared or disallowed world variable '${v}'`);
     }
@@ -573,7 +594,7 @@ export function validateDialogue(sourceText, compiledJson, {
 
   const seenLines = new Map();
   const runtimeVisited = new Set();
-  const combos = buildInputCombos(declaredVars, allowedWorldVars);
+  const combos = buildInputCombos(effectiveVars, allowedWorldVars);
   const MAX_STEPS = 200;
 
   function walkCombo(worldVars, choicePath) {
@@ -710,12 +731,13 @@ export function validateDialogue(sourceText, compiledJson, {
 export function extractDialogueStrings(compiledJson, sourceText = '', allowedWorldVars = WORLD_VAR_NAMES) {
   const staticErrors = [];
   const {declaredVars, unsafeFlow} = checkStaticInk(sourceText, allowedWorldVars, ALLOWED_EVENT_SET, staticErrors);
-  const {compiledUnsafe} = scanCompiledMutationsAndTags(compiledJson, allowedWorldVars, ALLOWED_EVENT_SET, staticErrors);
+  const {compiledGlobals, compiledUnsafe} = scanCompiledMutationsAndTags(compiledJson, allowedWorldVars, ALLOWED_EVENT_SET, staticErrors);
   if (unsafeFlow || compiledUnsafe) {
     throw new Error(`Refusing to extract strings from unsafe Ink flow: ${staticErrors.join('; ')}`);
   }
+  const effectiveVars = new Set([...declaredVars, ...compiledGlobals]);
   const seen = new Map();
-  const combos = buildInputCombos(declaredVars, allowedWorldVars);
+  const combos = buildInputCombos(effectiveVars, allowedWorldVars);
   function walk(worldVars, choicePath) {
     const runner = openDialogue(compiledJson, worldVars);
     let pos = 0, guard = 0;
