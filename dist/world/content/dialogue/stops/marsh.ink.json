@@ -1,0 +1,220 @@
+{
+  "inkVersion": 21,
+  "listDefs": {},
+  "root": [
+    [
+      {
+        "->": "start"
+      },
+      [
+        "done",
+        {
+          "#n": "g-0"
+        }
+      ],
+      null
+    ],
+    "done",
+    {
+      "global decl": [
+        "ev",
+        false,
+        {
+          "VAR=": "story_page"
+        },
+        false,
+        {
+          "VAR=": "story_celebrated"
+        },
+        "/ev",
+        "end",
+        null
+      ],
+      "heron_info": [
+        "^Not if you step softly! Try lifting one foot or spreading your arms and watch the reflection. ",
+        "#",
+        "^speaker:dot ",
+        "/#",
+        "#",
+        "^line:marsh.quiet_heron",
+        "/#",
+        "\n",
+        "end",
+        null
+      ],
+      "marsh_celebrated": [
+        "^Even after the dry week, the marsh soil stays cool and springy beneath our boots. ",
+        "#",
+        "^speaker:dot ",
+        "/#",
+        "#",
+        "^line:marsh.celebrated_1",
+        "/#",
+        "\n",
+        "end",
+        null
+      ],
+      "marsh_page": [
+        "^Page One calls this low corner the Sponge! Look closely at the reeds and the damp waterline marks. ",
+        "#",
+        "^speaker:dot ",
+        "/#",
+        "#",
+        "^line:marsh.page_1",
+        "/#",
+        "\n",
+        "end",
+        null
+      ],
+      "marsh_quiet": [
+        [
+          "^Shh — stand still by the water! A tall grey heron is counting ripples beside the flood post. ",
+          "#",
+          "^speaker:dot ",
+          "/#",
+          "#",
+          "^line:marsh.quiet_1",
+          "/#",
+          "\n",
+          "ev",
+          "str",
+          "^What is the wooden post for? ",
+          "#",
+          "^line:marsh.choice.post",
+          "/#",
+          "/str",
+          "/ev",
+          {
+            "*": ".^.c-0",
+            "flg": 4
+          },
+          "ev",
+          "str",
+          "^Will the heron fly away? ",
+          "#",
+          "^line:marsh.choice.heron",
+          "/#",
+          "/str",
+          "/ev",
+          {
+            "*": ".^.c-1",
+            "flg": 4
+          },
+          {
+            "c-0": [
+              "\n",
+              {
+                "->": "post_info"
+              },
+              null
+            ],
+            "c-1": [
+              "\n",
+              {
+                "->": "heron_info"
+              },
+              null
+            ]
+          }
+        ],
+        null
+      ],
+      "post_info": [
+        "^It shows how high Willow Brook rose in the morning and how far it settled by afternoon. ",
+        "#",
+        "^speaker:dot ",
+        "/#",
+        "#",
+        "^line:marsh.quiet_post",
+        "/#",
+        "\n",
+        "end",
+        null
+      ],
+      "start": [
+        "ev",
+        {
+          "VAR?": "story_celebrated"
+        },
+        "/ev",
+        [
+          {
+            "->": ".^.b",
+            "c": true
+          },
+          {
+            "b": [
+              "\n",
+              {
+                "->": "marsh_celebrated"
+              },
+              {
+                "->": "start.5"
+              },
+              null
+            ]
+          }
+        ],
+        [
+          {
+            "->": ".^.b"
+          },
+          {
+            "b": [
+              "\n",
+              "ev",
+              {
+                "VAR?": "story_page"
+              },
+              "/ev",
+              [
+                {
+                  "->": ".^.b",
+                  "c": true
+                },
+                {
+                  "b": [
+                    "\n",
+                    {
+                      "->": "marsh_page"
+                    },
+                    {
+                      "->": ".^.^.^.6"
+                    },
+                    null
+                  ]
+                }
+              ],
+              [
+                {
+                  "->": ".^.b"
+                },
+                {
+                  "b": [
+                    "\n",
+                    {
+                      "->": "marsh_quiet"
+                    },
+                    {
+                      "->": ".^.^.^.6"
+                    },
+                    null
+                  ]
+                }
+              ],
+              "nop",
+              "\n",
+              {
+                "->": "start.5"
+              },
+              null
+            ]
+          }
+        ],
+        "nop",
+        "\n",
+        null
+      ]
+    }
+  ]
+}

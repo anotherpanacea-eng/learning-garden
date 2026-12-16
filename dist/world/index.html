@@ -33,6 +33,7 @@
   <link rel="stylesheet" href="./welcome.css">
   <link rel="stylesheet" href="./loft.css">
   <link rel="stylesheet" href="./celebration.css">
+  <link rel="stylesheet" href="./dialogue.css">
 </head>
 <body>
   <header>
@@ -1625,10 +1626,41 @@
     </section>
     <div id="neighbour" aria-hidden="true"></div>
     <div id="barn-reveal" aria-hidden="true" hidden></div>
-    <div id="barn-pictures" class="recipe-pictures" role="group" aria-label="The barn recipe"></div>
+    <div id="barn-pictures" class="recipe-pictures" role="group" aria-label="The barn recipe" tabindex="-1"></div>
     <p id="pip-thanks" hidden></p>
     <p id="potion-target"></p>
+    <section id="dialogue-strip" role="region" aria-label="Conversation" hidden>
+      <div class="dialogue-head">
+        <p id="dialogue-speaker" class="dialogue-speaker"></p>
+        <div class="dialogue-controls">
+          <button id="dialogue-hear" type="button" hidden>Hear</button>
+          <button id="dialogue-close" type="button" aria-label="Close conversation">Close</button>
+        </div>
+      </div>
+      <p id="dialogue-text" class="dialogue-text" tabindex="-1" role="status"></p>
+      <div id="dialogue-choices" class="dialogue-choices" role="group" aria-label="Replies" hidden></div>
+      <div class="dialogue-controls">
+        <button id="dialogue-next" type="button" hidden>Next</button>
+      </div>
+      <p id="dialogue-status" class="dialogue-status" role="status"></p>
+    </section>
+    <section id="cutscene-strip" role="region" aria-label="Scene" hidden>
+      <div class="cutscene-head">
+        <p id="cutscene-speaker" class="cutscene-speaker"></p>
+        <div class="cutscene-controls">
+          <button id="cutscene-hear" type="button" hidden>Hear</button>
+          <button id="cutscene-skip" type="button">Skip</button>
+        </div>
+      </div>
+      <p id="cutscene-stage-note" class="cutscene-stage-note" role="status"></p>
+      <p id="cutscene-line" class="cutscene-line" tabindex="-1" role="status"></p>
+      <div class="cutscene-controls">
+        <button id="cutscene-next" type="button" hidden>Next</button>
+      </div>
+      <p id="cutscene-status" class="cutscene-status" role="status"></p>
+    </section>
     <div class="dialog-actions">
+      <button id="barn-talk" type="button" hidden>Talk to the barn</button>
       <button id="help-neighbour" type="button">I’ll help</button>
       <button id="hear-request" type="button" hidden>Hear</button>
       <button id="select-request" type="button" hidden>Use this recipe</button>

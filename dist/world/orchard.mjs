@@ -2,6 +2,7 @@ import {showPicture} from './paint.mjs';
 import {paintMarket} from './orchard-scene.mjs';
 import {drawDish, coinArt, coinAt} from './orchard-coins.mjs';
 import {offer} from './orchard-core.mjs';
+import {hasPageOneRead} from './first-page-core.mjs';
 
 const el = name => document.getElementById('market-' + name);
 const denominations = [1, 5, 10];
@@ -33,7 +34,7 @@ export function attachMarket(scene, round, farms, refresh, audio) {
 
   function picture(event, duration = 0) {
     stopScene?.();
-    const hasPage = Boolean(round.story?.page);
+    const hasPage = hasPageOneRead(round.story);
     const shared = Boolean(round.story?.market);
     const fits = event === 'trade' && feedback.dataset.result === 'exact';
     let description = stall.alt;
@@ -57,7 +58,7 @@ export function attachMarket(scene, round, farms, refresh, audio) {
     el('total').textContent = coins.length + (coins.length === 1 ? ' coin' : ' coins') + ' · ' + offer(stall, coins).total + '¢';
     el('clear').disabled = el('undo').disabled = coins.length === 0;
     for (const value of denominations) el(value).disabled = coins.length === 8;
-    picture(!tale.hidden && stall.map && round.story?.page ? 'story' : 'arrive');
+    picture(!tale.hidden && stall.map && hasPageOneRead(round.story) ? 'story' : 'arrive');
     delete feedback.dataset.result;
     feedback.textContent = coins.length === 8 ? 'The dish is full. Try your coins or take one back.' : '';
   }
@@ -137,17 +138,17 @@ export function attachMarket(scene, round, farms, refresh, audio) {
   };
   el('story').onclick = () => {
     panels(tale.hidden ? tale : null);
-    picture(!tale.hidden && stall.map && round.story?.page ? 'story' : 'arrive', 900);
+    picture(!tale.hidden && stall.map && hasPageOneRead(round.story) ? 'story' : 'arrive', 900);
     if (!tale.hidden) tale.scrollIntoView({block: 'nearest'});
   };
 
   function town() {
-    el('share').hidden = !round.story?.page || Boolean(round.story?.market);
+    el('share').hidden = !hasPageOneRead(round.story) || Boolean(round.story?.market);
     el('pin').hidden = !round.story?.market;
     el('town').hidden = el('share').hidden && el('pin').hidden;
   }
   el('share').onclick = () => {
-    if (!dialog.open || !round.story?.page || round.story.market) return;
+    if (!dialog.open || !hasPageOneRead(round.story) || round.story.market) return;
     round.story = {...round.story, market: true};
     farms.changed();
     refresh();
@@ -165,7 +166,7 @@ export function attachMarket(scene, round, farms, refresh, audio) {
     el('price').textContent = 'Price ' + stall.price + '¢';
     el('paid').textContent = stall.paid ? 'Pip paid ' + stall.paid + '¢' : 'Pip has yet to pay';
     el('offer').textContent = stall.paid ? 'Give Pip his change' : 'Pay for the spoon';
-    const map = round.story?.page && stall.map;
+    const map = hasPageOneRead(round.story) && stall.map;
     el('story').textContent = map ? 'Show the map' : 'Stay for a story';
     tale.textContent = map ? stall.map + '\n\n' + stall.tale : stall.tale;
     town();
