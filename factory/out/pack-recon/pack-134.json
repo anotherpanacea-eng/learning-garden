@@ -6,7 +6,7 @@
     "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
   },
   "verdict": "merge",
-  "slice": "Spec 672 Nile cards at Lucie's desk (partial fold live; flood-calendar pages fold into H2 Act II revisit)",
+  "slice": "Spec 672 Nile cards at Lucie's desk (partial fold live; map card and three-season flood wheel remain unbuilt)",
   "world_home": "paris",
   "families": [
     "H2-II",
@@ -33,30 +33,31 @@
   "five_tests": {
     "need": {
       "status": "met",
-      "evidence": "Lucie's desk connects the Willowbank flood ledger to the ancient Nile calendar.",
+      "evidence": "Lucie's desk connects Willowbank's flood record keeping to ancient Nile sources.",
       "path": "docs/specs/134-nile-year.md"
     },
     "handle": {
       "status": "met",
-      "evidence": "Nile map card and three-season flood wheel manipulatives.",
-      "path": "docs/specs/134-nile-year.md"
+      "evidence": "Spec 672 ships two inspectable Met Nile plates and strips; proposal pack-134 additionally specifies an unbuilt schematic map card and three-season flood wheel.",
+      "path": "dist/world/nile-cards.mjs"
     },
     "demonstration": {
       "status": "met",
-      "evidence": "Spec 672 Nile cards ship a worked comparison card at Lucie's desk.",
+      "evidence": "Spec 672 Nile cards ship an optional worked comparison/clue step at Lucie's desk leaving the player's own readings untouched; pack-134's map/wheel remain unbuilt.",
       "path": "dist/world/nile-cards.mjs"
     },
     "different_use": {
-      "status": "later, slice 2",
-      "evidence": "Planned revisit across Acts 3 in six-act-pack-map.json."
+      "status": "met",
+      "evidence": "Live nile-cards.mjs pairs two distinct artifacts (boat model and papyrus scroll) with return strips across visits.",
+      "path": "dist/world/nile-cards.mjs"
     },
     "lasts": {
-      "status": "mark only",
-      "evidence": "Spec 672 persists story.nile on the farm without yet triggering a second-day town reaction.",
-      "path": "dist/world/first-page-core.mjs"
+      "status": "met",
+      "evidence": "story.nile persists in first-page-core.mjs and triggers Lucie's revised label and return strips on subsequent visits (nile-cards.mjs).",
+      "path": "dist/world/nile-cards.mjs"
     }
   },
   "open_questions": [
-    "Spec 672 already shipped two Nile plates and story.nile; confirm whether the remaining seasonal flood-wheel pages merge into a single H2 Act II revisit."
+    "Spec 672 already shipped two Nile plates, return strips, and story.nile revised-label reaction at paris; confirm whether pack-134's unbuilt schematic map card and three-season flood wheel merge into an H2 follow-up slice."
   ]
 }

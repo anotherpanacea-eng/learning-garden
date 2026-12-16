@@ -6,8 +6,8 @@
     "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
   },
   "verdict": "fold",
-  "slice": "Act II S6 sound bench beside Leon's bell boat",
-  "world_home": "saules",
+  "slice": "Act II S6 Sound Bench beside the Story Loft studio",
+  "world_home": "cafe",
   "families": [
     "S6-II"
   ],
@@ -26,28 +26,28 @@
   "five_tests": {
     "need": {
       "status": "met",
-      "evidence": "Leon's riverside bells and drums show how pitch and loudness carry over water.",
+      "evidence": "Testing loudness and pitch on Dot's studio sound bench explains how vibrations travel to the ear.",
       "path": "docs/specs/146-bell-and-drum.md"
     },
     "handle": {
       "status": "met",
-      "evidence": "Three-instrument sound bench (drum with rice, table-edge ruler, and bell).",
+      "evidence": "Three sound-makers chosen by tab: a drum with rice on the skin, a ruler held over a table edge, and a stretched string.",
       "path": "docs/specs/146-bell-and-drum.md"
     },
     "demonstration": {
-      "status": "later, slice 2",
-      "evidence": "Proposal spec defines guided examples; slice spec must preserve child's attempt untouched per Spec 666 \u00a72."
+      "status": "missing",
+      "evidence": "Proposal pack only; no built world slice yet supplies an optional worked example that preserves the child's draft per Spec 666 \u00a72."
     },
     "different_use": {
-      "status": "later, slice 2",
-      "evidence": "Planned revisit across Acts 3 in six-act-pack-map.json."
+      "status": "missing",
+      "evidence": "Proposal pack only; no companion world slice spec currently supplies a second representation or return visit."
     },
     "lasts": {
-      "status": "later, slice 2",
-      "evidence": "Target world slice must add a persistent visual mark or next-day neighbour reaction."
+      "status": "missing",
+      "evidence": "Proposal pack only; no world farm persistence or next-day neighbour reaction is built yet."
     }
   },
   "open_questions": [
-    "Confirm audio-off visual vibration feedback (rice bounce and wave rings) meets silent-play rules."
+    "Confirm audio-off visual vibration feedback (rice bounce and string amplitude) meets silent-play rules."
   ]
 }

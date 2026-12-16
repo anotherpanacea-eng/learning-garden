@@ -7,27 +7,28 @@
   "tests": {
     "need": {
       "status": "met",
-      "evidence": "At the Story Loft, Dot needs help rehearsing and ordering the town show when the curtain drops early.",
-      "path": "docs/specs/673-late-ducks.md"
+      "evidence": "Ember needs drinks poured for two late ducks arriving at the Story Loft interval after the birthday party.",
+      "path": "dist/world/loft.mjs"
     },
     "handle": {
       "status": "met",
-      "evidence": "Child arranges picture cards, previews the stage sequence, and chooses whether to reorder or keep the gag.",
+      "evidence": "Child lays out cups and pours drinks for the two late ducks on the Story Loft interval tray.",
       "path": "dist/world/loft-core.mjs"
     },
     "demonstration": {
       "status": "met",
-      "evidence": "Mira demonstrates a two-card run on her own small stage while leaving the player's programme untouched.",
-      "path": "dist/world/loft-stage.mjs"
+      "evidence": "Worked example tray in dist/world/loft.mjs & dist/world/loft-core.mjs demonstrates pouring an equal pair while leaving the player's own tray untouched.",
+      "path": "dist/world/loft.mjs"
     },
     "different_use": {
-      "status": "later, slice 2",
-      "evidence": "Spec 673 is paired with the planned Story Loft cue-card return and Spec 687 L2 stage-order slice."
+      "status": "met",
+      "evidence": "Reuses equal-sharing pouring from Ember's birthday party (Spec 636) in a new Story Loft interval setting with two late arrivals.",
+      "path": "dist/world/loft-core.mjs"
     },
     "lasts": {
-      "status": "later, slice 2",
-      "evidence": "Spec 673 runtime build is open in PR review; on origin/main story.show exists in first-page-core.mjs while the Loft return slice is pending.",
-      "path": "dist/world/first-page-core.mjs"
+      "status": "met",
+      "evidence": "Live on origin/main in dist/world/loft.mjs: reacts to prior story.birthday offer and persists Act II gathering/celebration state in farm.progress.story.",
+      "path": "dist/world/loft.mjs"
     }
   }
 }

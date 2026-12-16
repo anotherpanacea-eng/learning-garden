@@ -44,19 +44,19 @@
       "path": "docs/specs/133-long-line.md"
     },
     "demonstration": {
-      "status": "later, slice 2",
-      "evidence": "Proposal spec defines guided examples; slice spec must preserve child's attempt untouched per Spec 666 \u00a72."
+      "status": "missing",
+      "evidence": "Proposal pack only; no built world slice yet supplies an optional worked example that preserves the child's draft per Spec 666 \u00a72."
     },
     "different_use": {
-      "status": "later, slice 2",
-      "evidence": "Planned revisit across Acts 3, 4, 5 in six-act-pack-map.json."
+      "status": "missing",
+      "evidence": "Proposal pack only; no companion world slice spec currently supplies a second representation or return visit."
     },
     "lasts": {
-      "status": "later, slice 2",
-      "evidence": "Target world slice must add a persistent visual mark or next-day neighbour reaction."
+      "status": "missing",
+      "evidence": "Proposal pack only; no world farm persistence or next-day neighbour reaction is built yet."
     }
   },
   "open_questions": [
-    "Confirm whether Act V deep-time scale revisit shares the same wall or adds a second logarithmic rail."
+    "Confirm whether an Act V deep-time scale revisit shares the same wall or adds a second rail."
   ]
 }

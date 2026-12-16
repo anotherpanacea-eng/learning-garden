@@ -12,22 +12,22 @@
     },
     "handle": {
       "status": "met",
-      "evidence": "Child selects and lays plank lengths across the gap on the mill workbench.",
+      "evidence": "Child selects and cuts plank lengths across the gap on the mill workbench.",
       "path": "dist/world/mill-core.mjs"
     },
     "demonstration": {
       "status": "met",
-      "evidence": "Visual gap comparison and cart trial show whether planks span the brook without clearing the child's bench tray.",
-      "path": "dist/world/mill-scene.mjs"
+      "evidence": "Optional #mill-help toggles a separate #example-board worked example (pack.example) while hiding #cart-tools and leaving the player's own cut untouched.",
+      "path": "dist/world/mill.mjs"
     },
     "different_use": {
-      "status": "later, slice 2",
-      "evidence": "Same length-comparison idea is slated to return in mill hoist and bridge-crossing slices."
+      "status": "missing",
+      "evidence": "No separate world toy yet reuses the cut-plank span comparison across a second context."
     },
     "lasts": {
-      "status": "mark only",
-      "evidence": "Bridge repair state persists in farm.progress.bridge across reload, with no separate next-day town reaction yet.",
-      "path": "dist/world/farm-data.mjs"
+      "status": "met",
+      "evidence": "Bridge repair persists in farm.progress.bridge, changes the mill invitation in dist/world/valley.mjs, and keeps the previous plank reusable on return in dist/world/mill.mjs.",
+      "path": "dist/world/mill.mjs"
     }
   }
 }

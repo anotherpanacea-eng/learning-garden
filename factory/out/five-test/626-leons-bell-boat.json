@@ -17,16 +17,16 @@
     },
     "demonstration": {
       "status": "met",
-      "evidence": "Window cues and shutter responses guide matching without taking control away from the player's boat.",
-      "path": "dist/world/bell-boat.mjs"
+      "evidence": "Optional #quay-help toggles a separate practice overlay (exampleFor in dist/world/quay-core.mjs) while preserving the player's own request.",
+      "path": "dist/world/quay.mjs"
     },
     "different_use": {
-      "status": "later, slice 2",
-      "evidence": "Ordered signal-and-match delivery connects to C1-E1 Bobbin's parcel and later postal routing slices."
+      "status": "missing",
+      "evidence": "No second world encounter yet reuses the address-and-shutter lookup outside Les Saules."
     },
     "lasts": {
       "status": "mark only",
-      "evidence": "Quay state persists in farm.progress.quay across reload; next-day town reaction is planned for later slices.",
+      "evidence": "Quay state persists in farm.progress.quay across reload with a replay view (#quay-kept) but no cross-chapter town reaction yet.",
       "path": "dist/world/farm-data.mjs"
     }
   }

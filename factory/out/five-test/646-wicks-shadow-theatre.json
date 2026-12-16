@@ -7,26 +7,26 @@
   "tests": {
     "need": {
       "status": "met",
-      "evidence": "Players choosing a school (including Visions or Invisibility) want to cast a real playful spell on stage.",
+      "evidence": "Spec 646 names S6-I and lets players choosing a school cast a real shadow spell on Wick's stage.",
       "path": "dist/world/shadow.mjs"
     },
     "handle": {
       "status": "met",
-      "evidence": "Child arranges shadow players, hats, and stage lights directly on Wick's shadow theatre.",
+      "evidence": "Child arranges shadow players, hats, and lamp positions directly on Wick's shadow theatre.",
       "path": "dist/world/shadow-core.mjs"
     },
     "demonstration": {
       "status": "met",
-      "evidence": "Live cast shadows respond immediately to stage adjustments without overwriting the player's puppet setup.",
-      "path": "dist/world/shadow-stage.mjs"
+      "evidence": "Optional 'Show me' button toggles an isolated example lamp stop (stops[0] in dist/world/shadow.mjs) without overwriting the player's own stage arrangement.",
+      "path": "dist/world/shadow.mjs"
     },
     "different_use": {
-      "status": "later, slice 2",
-      "evidence": "Shadow projection connects to pack-162 Light Room and Story Loft performance slices."
+      "status": "missing",
+      "evidence": "Spec 646 claims S6-I shadow play, but no second light-and-shadow encounter is built in /world/ yet."
     },
     "lasts": {
       "status": "missing",
-      "evidence": "Pure play and school-spell stage leaves no persistent farm consequence yet (exempt under Spec 666 \u00a72 until paired with S6 light slice)."
+      "evidence": "Spec 646 explicitly names S6-I (so it is subject to Spec 666 \u00a72), and currently leaves no persistent farm mark or town reaction."
     }
   }
 }

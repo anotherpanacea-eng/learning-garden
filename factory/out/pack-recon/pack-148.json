@@ -36,12 +36,12 @@
       "path": "docs/specs/148-where-pips-supper-goes.md"
     },
     "demonstration": {
-      "status": "later, slice 2",
-      "evidence": "Proposal spec defines guided examples; slice spec must preserve child's attempt untouched per Spec 666 \u00a72."
+      "status": "missing",
+      "evidence": "Proposal pack only; no built world slice yet supplies an optional worked example that preserves the child's draft per Spec 666 \u00a72."
     },
     "different_use": {
-      "status": "later, slice 2",
-      "evidence": "Planned revisit across Acts 3 in six-act-pack-map.json."
+      "status": "missing",
+      "evidence": "Proposal pack only; no companion world slice spec currently supplies a second representation or return visit."
     },
     "lasts": {
       "status": "missing",
@@ -49,6 +49,6 @@
     }
   },
   "open_questions": [
-    "six-act-pack-map.json keeps S2 body anatomy in the Library surface rather than a world stop; confirm keeping it Library-only."
+    "six-act-pack-map.json keeps S2 body anatomy on the Library surface rather than a world stop; confirm keeping it Library-only."
   ]
 }

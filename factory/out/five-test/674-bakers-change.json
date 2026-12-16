@@ -7,27 +7,28 @@
   "tests": {
     "need": {
       "status": "met",
-      "evidence": "Pip's market errand and the orchard/bakery stall require making exact change with coins.",
-      "path": "docs/specs/674-bakers-change.md"
+      "evidence": "At the Story Loft, Pip checks the baker's change for a 6c bun paid with a 10c dime (and 7c variation).",
+      "path": "dist/world/loft.mjs"
     },
     "handle": {
       "status": "met",
-      "evidence": "Child selects and moves coins into the change dish using orchard coin helpers.",
-      "path": "dist/world/orchard-coins.mjs"
+      "evidence": "Child puts coins in the dish and taps 'Pip checks his change' (#loft-bun-check) in dist/world/loft.mjs.",
+      "path": "dist/world/loft-core.mjs"
     },
     "demonstration": {
       "status": "met",
-      "evidence": "Count-on demonstration uses a separate dish so the child's own coin tray remains untouched.",
-      "path": "dist/world/orchard-core.mjs"
+      "evidence": "Optional #loft-bun-example demonstrates counting on from 6c to 10c in a separate dish while leaving the player's dish untouched.",
+      "path": "dist/world/loft.mjs"
     },
     "different_use": {
-      "status": "later, slice 2",
-      "evidence": "Returns at the Story Loft ticket table (6c ticket from a 10c dime) per Spec 666 \u00a73."
+      "status": "met",
+      "evidence": "Brings coin count-on change from the orchard stall (Spec 633) into a new Story Loft ticket/bun check with a 7c variation.",
+      "path": "dist/world/loft-core.mjs"
     },
     "lasts": {
-      "status": "mark only",
-      "evidence": "story.market persists in farm.progress.story; Spec 674's bakery return is open in PR review.",
-      "path": "dist/world/first-page-core.mjs"
+      "status": "met",
+      "evidence": "Live on origin/main in dist/world/loft.mjs: reacts to prior story.market offer and integrates with the Story Loft Act II return loop.",
+      "path": "dist/world/loft.mjs"
     }
   }
 }

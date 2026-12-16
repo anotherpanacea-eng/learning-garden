@@ -12,22 +12,22 @@
     },
     "handle": {
       "status": "met",
-      "evidence": "Child moves a working brass magnifying glass across real archive plates to inspect details.",
+      "evidence": "Child moves a working brass magnifying glass across real archive plates to inspect details and sort letter slips.",
       "path": "dist/world/glass.mjs"
     },
     "demonstration": {
       "status": "met",
-      "evidence": "Focus highlights and caption voice show what the lens reveals while leaving the player's glass position free.",
-      "path": "dist/world/bookstall-scene.mjs"
+      "evidence": "Optional Help overlay switches to separate practice envelopes (pack.practice in dist/world/bookstall.mjs) while keeping the child's live slips untouched.",
+      "path": "dist/world/bookstall.mjs"
     },
     "different_use": {
       "status": "met",
-      "evidence": "The same archive desk and lens inspect both Paris street prints and Spec 672 ancient Nile plates.",
+      "evidence": "The same archive desk and brass lens inspect both 1910 Paris prints and Spec 672 ancient Nile plates.",
       "path": "dist/world/nile-cards.mjs"
     },
     "lasts": {
       "status": "mark only",
-      "evidence": "Bookmark state persists in farm.progress.bookmark across reload; cross-chapter town reactions are planned later.",
+      "evidence": "Bookmark state persists in farm.progress.bookmark across reload without a separate next-day town reaction.",
       "path": "dist/world/farm-data.mjs"
     }
   }

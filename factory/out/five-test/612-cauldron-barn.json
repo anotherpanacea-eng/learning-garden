@@ -27,7 +27,7 @@
     },
     "lasts": {
       "status": "met",
-      "evidence": "Mended places and chosen colours persist in farm.progress.places and change town visuals and subsequent dialogue/stops.",
+      "evidence": "Mended places and chosen colours persist in farm.progress.places and change town visuals and subsequent neighbour greetings.",
       "path": "dist/world/farm-data.mjs"
     }
   }

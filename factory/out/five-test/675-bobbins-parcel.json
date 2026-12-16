@@ -21,13 +21,13 @@
       "path": "dist/world/clockwork-stage.mjs"
     },
     "different_use": {
-      "status": "later, slice 2",
-      "evidence": "C1-E1 introduces ordered instruction cards; a second debugging/branching card task is slated for Act III."
+      "status": "missing",
+      "evidence": "C1-E1 introduces ordered instruction cards at the clockwork shop; no second world encounter yet reuses instruction sequencing."
     },
     "lasts": {
-      "status": "mark only",
-      "evidence": "Pinned Bobbin card row persists in farm.progress.story.cards via readCards in first-page-core.mjs.",
-      "path": "dist/world/first-page-core.mjs"
+      "status": "met",
+      "evidence": "Pinned Bobbin card row persists in farm.progress.story.cards (first-page-core.mjs) and restores both the playable card row and shop window display on return (dist/world/clockwork.mjs).",
+      "path": "dist/world/clockwork.mjs"
     }
   }
 }
