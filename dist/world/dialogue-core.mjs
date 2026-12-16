@@ -235,6 +235,10 @@ function scanCompiledMutationsAndTags(compiledJson, allowedWorldVars, eventSet, 
       if (!inGlobalDecl && typeof node['VAR='] === 'string' && allowedWorldVars.includes(node['VAR='])) {
         errors.push(`Compiled JSON contains forbidden assignment to imported world variable '${node['VAR=']}'`);
       }
+      if (typeof node['temp='] === 'string' && allowedWorldVars.includes(node['temp='])) {
+        errors.push(`Compiled JSON contains temp variable '${node['temp=']}' shadowing imported world variable`);
+        compiledUnsafe = true;
+      }
       if (typeof node['^->'] === 'string') {
         errors.push(`Compiled JSON contains disallowed divert-target value '${node['^->']}'`);
         compiledUnsafe = true;
@@ -457,15 +461,24 @@ function scanCompiledMutationsAndTags(compiledJson, allowedWorldVars, eventSet, 
         }
       }
     }
+    const emptyWrapperKnots = new Set();
     for (const decl of namedKnotsAndStitches) {
-      const isReached = reached.has(`${decl}/0`) || [...reached].some(p => p.startsWith(`${decl}.`));
+      const declArr = containers.get(decl);
+      const declLim = Array.isArray(declArr) ? limitOf(declArr) : -1;
+      const isEmptyWrapper = declLim === 0
+        || (declLim === 1 && declArr[0] && typeof declArr[0] === 'object' && Object.keys(declArr[0]).length === 1
+          && typeof declArr[0]['->'] === 'string' && declArr[0]['->'].startsWith('.^.'));
+      if (isEmptyWrapper) emptyWrapperKnots.add(decl);
+      const isReached = reached.has(`${decl}/0`)
+        || (isEmptyWrapper && [...reached].some(p => p.startsWith(`${decl}.`)));
       if (!isReached) {
         errors.push(`Unreachable knot or stitch '${decl}' (not reachable in compiled control-flow graph)`);
       }
     }
+    return {compiledLineCounts, compiledGlobals, compiledUnsafe, namedKnotsAndStitches, emptyWrapperKnots};
   }
 
-  return {compiledLineCounts, compiledGlobals, compiledUnsafe, namedKnotsAndStitches};
+  return {compiledLineCounts, compiledGlobals, compiledUnsafe, namedKnotsAndStitches, emptyWrapperKnots: new Set()};
 }
 
 function checkStaticInk(sourceText, allowedWorldVars, eventSet, errors) {
@@ -493,6 +506,18 @@ function checkStaticInk(sourceText, allowedWorldVars, eventSet, errors) {
     const listDecl = raw.match(/^LIST\s+([A-Za-z_][A-Za-z0-9_]*)\s*=/);
     if (listDecl && allowedWorldVars.includes(listDecl[1])) {
       errors.push(`Line ${i + 1}: LIST '${listDecl[1]}' collides with imported world variable; declare with VAR`);
+      unsafeFlow = true;
+      continue;
+    }
+    const constDecl = raw.match(/^CONST\s+([A-Za-z_][A-Za-z0-9_]*)\s*=/);
+    if (constDecl && allowedWorldVars.includes(constDecl[1])) {
+      errors.push(`Line ${i + 1}: CONST '${constDecl[1]}' shadows imported world variable; declare with VAR`);
+      unsafeFlow = true;
+      continue;
+    }
+    const tempDecl = raw.match(/^~\s*temp\s+([A-Za-z_][A-Za-z0-9_]*)\b/);
+    if (tempDecl && allowedWorldVars.includes(tempDecl[1])) {
+      errors.push(`Line ${i + 1}: temp variable '${tempDecl[1]}' shadows imported world variable`);
       unsafeFlow = true;
       continue;
     }
@@ -574,7 +599,7 @@ export function validateDialogue(sourceText, compiledJson, {
     : new Set(Array.isArray(speakers) ? speakers : Object.keys(speakers?.speakers ?? speakers ?? {}));
   const eventSet = new Set(allowedEvents);
   const {declaredVars, sourceLines, unsafeFlow} = checkStaticInk(sourceText, allowedWorldVars, eventSet, errors);
-  const {compiledLineCounts, compiledGlobals, compiledUnsafe, namedKnotsAndStitches} = scanCompiledMutationsAndTags(compiledJson, allowedWorldVars, eventSet, errors);
+  const {compiledLineCounts, compiledGlobals, compiledUnsafe, namedKnotsAndStitches, emptyWrapperKnots} = scanCompiledMutationsAndTags(compiledJson, allowedWorldVars, eventSet, errors);
 
   for (const [id, count] of compiledLineCounts.entries()) {
     if (count > 1) errors.push(`Duplicate compiled #line:${id} (${count} occurrences)`);
@@ -701,7 +726,8 @@ export function validateDialogue(sourceText, compiledJson, {
 
   // Reconcile every declared knot & stitch against actual runtime-visited containers across all input/choice combinations!
   for (const decl of namedKnotsAndStitches ?? []) {
-    const visited = runtimeVisited.has(decl) || [...runtimeVisited].some(p => p.startsWith(`${decl}.`));
+    const isEmptyWrapper = emptyWrapperKnots?.has(decl) === true;
+    const visited = runtimeVisited.has(decl) || (isEmptyWrapper && [...runtimeVisited].some(p => p.startsWith(`${decl}.`)));
     if (!visited) {
       errors.push(`Conditionally unreachable knot or stitch '${decl}' (never visited across all input/choice combinations)`);
     }

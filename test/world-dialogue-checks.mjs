@@ -351,6 +351,24 @@ Second. #speaker:barn #line:test.b
   const validListDefsInk = '-> listDefs\n=== listDefs ===\nHi #speaker:barn #line:t.ld\n-> END\n';
   assert.deepEqual(validateDialogue(validListDefsInk, JSON.parse(compileInkSource(validListDefsInk)), {speakers}), []);
 
+  // Pass 11 regressions: direct stitch entry with non-empty unreachable knot body is rejected,
+  // and temp/CONST declarations shadowing reserved world variables are rejected in both validateDialogue & extractDialogueStrings!
+  const uncheckedKnotBodyInk = '-> start.a\n=== start ===\nUncatalogued. #event:open.barn_request\n-> END\n= a\nHi #speaker:barn #line:t.a\n-> END\n';
+  assert.ok(
+    validateDialogue(uncheckedKnotBodyInk, JSON.parse(compileInkSource(uncheckedKnotBodyInk)), {speakers}).some(e => e.includes("Unreachable knot or stitch 'start'") || e.includes("Conditionally unreachable knot or stitch 'start'")),
+    'Must reject unreachable non-empty knot body even when its stitch is directly entered',
+  );
+
+  const tempShadowInk = '~ temp barn_mended = true\n{barn_mended: -> fixed}\n-> END\n=== fixed ===\nFixed! #speaker:barn #line:t.fixed\n-> END\n';
+  const tempShadowJson = JSON.parse(compileInkSource(tempShadowInk));
+  assert.ok(validateDialogue(tempShadowInk, tempShadowJson, {speakers}).some(e => e.includes("temp variable 'barn_mended'")));
+  assert.throws(() => extractDialogueStrings(tempShadowJson, tempShadowInk), /temp variable 'barn_mended'/);
+
+  const constShadowInk = 'CONST barn_mended = true\n{barn_mended: -> fixed}\n-> END\n=== fixed ===\nFixed! #speaker:barn #line:t.fixed\n-> END\n';
+  const constShadowJson = JSON.parse(compileInkSource(constShadowInk));
+  assert.ok(validateDialogue(constShadowInk, constShadowJson, {speakers}).some(e => e.includes("CONST 'barn_mended'")));
+  assert.throws(() => extractDialogueStrings(constShadowJson, constShadowInk), /CONST 'barn_mended'/);
+
   const condRootFallthrough = 'VAR barn_mended = false\nHi. #speaker:barn #line:test.crf #event:open.barn_request\n{barn_mended: -> END}\n';
   assert.ok(validateDialogue(condRootFallthrough, JSON.parse(compileInkSource(condRootFallthrough)), {speakers}).some(e => e.includes("without reaching explicit '-> END'")));
 
