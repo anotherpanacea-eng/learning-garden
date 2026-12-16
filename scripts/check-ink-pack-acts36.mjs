@@ -210,20 +210,19 @@ export function validateCompiledInkExact(file, extractedOrdered, compiledJson, s
         continue;
       }
       if (item && typeof item === 'object') {
+        const shape = Object.keys(item).sort().join(',');
+        const allowedShapes = new Set(['->', '->,c', '*', '*,flg', 'VAR?', 'VAR=']);
+        if (!allowedShapes.has(shape)) {
+          errors.push(`${file}: unsupported compiled instruction object shape '${shape}'`);
+          continue;
+        }
         if ('VAR=' in item && cPath !== 'global decl' && !cPath.startsWith('global decl.')) {
           errors.push(`${file}: compiled variable assignment 'VAR=${item['VAR=']}' outside global decl is disallowed`);
-        }
-        if ('->t->' in item || 'f()' in item || 'x()' in item || '^->' in item) {
-          errors.push(`${file}: unsupported compiled control-flow instruction (${Object.keys(item).join(',')})`);
           continue;
         }
         if ('->' in item) {
           if (typeof item['->'] !== 'string' || !item['->']) {
             errors.push(`${file}: compiled divert '->' has non-string or empty target`);
-            continue;
-          }
-          if (item.var) {
-            errors.push(`${file}: compiled variable divert '${item['->']}' is disallowed`);
             continue;
           }
           const resolved = resolveInkTarget([...cParts, String(i)], item['->']);
@@ -232,7 +231,7 @@ export function validateCompiledInkExact(file, extractedOrdered, compiledJson, s
           } else {
             errors.push(`${file}: unresolved or out-of-bounds compiled divert target '${item['->']}'`);
           }
-          if (item.c || item['*']) addCfgEdge(nodeId, nextNode);
+          if (item.c) addCfgEdge(nodeId, nextNode);
           continue;
         }
         if ('*' in item) {

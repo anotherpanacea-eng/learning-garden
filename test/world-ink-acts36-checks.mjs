@@ -195,13 +195,13 @@ Hello. #speaker:pip #line:s.ok
   tunnelMut.root[2].door_note[8] = {'->t->': 'door_note.8'};
   const e21 = [];
   validateCompiledInkExact('cafe-tunnel.ink', new Map(), tunnelMut, speakers, e21);
-  assert.ok(e21.some(e => e.includes('unsupported compiled control-flow')), 'Must reject compiled tunnel divert');
+  assert.ok(e21.some(e => e.includes('unsupported compiled instruction')), 'Must reject compiled tunnel divert');
 
   const funcMut = loadCafe();
   funcMut.root[2].door_note[8] = {'f()': 'door_note.8'};
   const e22 = [];
   validateCompiledInkExact('cafe-func.ink', new Map(), funcMut, speakers, e22);
-  assert.ok(e22.some(e => e.includes('unsupported compiled control-flow')), 'Must reject compiled function call');
+  assert.ok(e22.some(e => e.includes('unsupported compiled instruction')), 'Must reject compiled function call');
 
   // Non-string divert/choice targets, ~ret function return, and VAR= reassignment outside global decl!
   const nonStrDiv = loadCafe();
@@ -226,7 +226,26 @@ Hello. #speaker:pip #line:s.ok
   varMut.root[2].start.unshift('ev', true, {'VAR=': 'act_6_ended', re: true}, '/ev');
   const e26 = [];
   validateCompiledInkExact('cafe-varmut.ink', new Map(), varMut, speakers, e26);
-  assert.ok(e26.some(e => e.includes('outside global decl')), 'Must reject compiled VAR= assignment outside global decl');
+  assert.ok(e26.some(e => e.includes('unsupported compiled instruction') || e.includes('outside global decl')), 'Must reject compiled VAR= assignment outside global decl');
+
+  // Strict allowlist regressions: temp= reassignment, object-form '#' tag, and combined -> + * instruction!
+  const tempMut = loadCafe();
+  tempMut.root[2].start.unshift('ev', true, '/ev', {'temp=': 'act_6_ended', re: true});
+  const e27 = [];
+  validateCompiledInkExact('cafe-temp.ink', new Map(), tempMut, speakers, e27);
+  assert.ok(e27.some(e => e.includes('unsupported compiled instruction')), 'Must reject compiled temp= reassignment');
+
+  const objTagMut = loadCafe();
+  objTagMut.root[2].start.unshift({'#': 'event:secret.admin'});
+  const e28 = [];
+  validateCompiledInkExact('cafe-objtag.ink', new Map(), objTagMut, speakers, e28);
+  assert.ok(e28.some(e => e.includes('unsupported compiled instruction')), 'Must reject compiled object-form # tag');
+
+  const hybridMut = loadCafe();
+  hybridMut.root[2].start.unshift({'->': 'act_6', '*': null});
+  const e29 = [];
+  validateCompiledInkExact('cafe-hybrid.ink', new Map(), hybridMut, speakers, e29);
+  assert.ok(e29.some(e => e.includes('unsupported compiled instruction')), 'Must reject combined -> and * object');
 }
 
 // Negative 5: duplicate cutscene ID & invalid marker stop caught.
