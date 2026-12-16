@@ -290,6 +290,11 @@ export function attachClockwork({playSound, stopNotes, stopHearing, round = null
     if (message !== null) sayCard(message, cardRoundDetail(cardRound()));
   }
 
+  function restoreCardStatus() {
+    if (cardStatusLine) say(cardStatusLine, cardStatusDetail);
+    else say(cardPromptLine(), cardRoundDetail(cardRound()));
+  }
+
   function enterCardMode() {
     stop();
     stopNotes();
@@ -313,7 +318,7 @@ export function attachClockwork({playSound, stopNotes, stopHearing, round = null
     controls();
     if (cardPose) paintCard(cardPose);
     else paintCard(initialCardPose(cardRound()));
-    say(cardStatusLine || cardPromptLine(), cardStatusDetail || cardRoundDetail(cardRound()));
+    restoreCardStatus();
   }
 
   function enterWindMode() {
@@ -353,7 +358,11 @@ export function attachClockwork({playSound, stopNotes, stopHearing, round = null
     controls();
     paintCard(cardPose);
     const summary = relativeSummary(r, finalStep);
-    const combined = finalStepPrefix ? finalStepPrefix + ' ' + summary : summary;
+    const combined = finalStepPrefix
+      ? (finalStep.event === 'delivered'
+          ? finalStepPrefix + ' Bear has the ' + delivery.item + '.'
+          : finalStepPrefix + ' ' + summary)
+      : summary;
     sayCard(appendContrastOnce(combined), '');
     if (trace.result === 'delivered') {
       note(659, .42);
@@ -533,7 +542,7 @@ export function attachClockwork({playSound, stopNotes, stopHearing, round = null
     if (!cardExample) {
       controls();
       paintCard(cardPose ?? initialCardPose(cardRound()));
-      say(cardStatusLine || cardPromptLine(), cardStatusDetail || cardRoundDetail(cardRound()));
+      restoreCardStatus();
       help.focus();
       return;
     }

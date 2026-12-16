@@ -122,10 +122,11 @@ def play(page, context, origin):
     expect(visible_status).to_contain_text('clockwork with no computer inside')
     expect(pin).to_have_attribute('aria-disabled', 'false')
 
-    # Returning from Help restores settled status matching the displayed pose
+    # Returning from Help restores BOTH settled status spans (preserving empty detail, never restoring start coords)
     help_btn.tap()
     help_btn.tap()
     expect(visible_status).to_contain_text('Card 2')
+    expect(page.locator('#clockwork-status > span').last).to_have_text('')
 
     # Editing disables Pin until Go is pressed again, and resets status to match reset picture
     page.locator('[data-add-card="turn"]').tap()
@@ -176,6 +177,9 @@ def play(page, context, origin):
     page.locator('#clockwork-card-go').tap()
     page.locator('#clockwork-card-all').tap()
     expect(toy).to_have_attribute('data-result', 'delivered')
+    delivered_text = page.locator('#clockwork-status > span').first.inner_text()
+    assert delivered_text.count('A duck parade!') == 1, f'duplicated delivery flourish: {delivered_text}'
+    expect(page.locator('#clockwork-status > span').last).to_have_text('')
     pin.tap()
     farms_data = {f['picture']: f for f in farm['get_farms'](page)}
     assert farms_data['0']['progress']['story']['cards'] == ['forward', 'pickup', 'forward', 'forward', 'give']
