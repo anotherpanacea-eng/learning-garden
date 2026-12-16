@@ -78,16 +78,18 @@ export function inspectCompiledInkJson(compiledJson) {
             continue;
           }
           if (text || localTags.length > 0) {
-            let lineId = null, speaker = null, dupLine = false;
+            let lineId = null, speaker = null, dupLine = false, dupSpeaker = false;
             const events = [];
             for (const tok of localTags) {
               if (tok.startsWith('line:')) {
                 if (lineId !== null) dupLine = true;
                 lineId = tok.slice('line:'.length).trim();
-              } else if (tok.startsWith('speaker:')) speaker = tok.slice('speaker:'.length).trim();
-              else if (tok.startsWith('event:')) events.push(tok.slice('event:'.length).trim());
+              } else if (tok.startsWith('speaker:')) {
+                if (speaker !== null) dupSpeaker = true;
+                speaker = tok.slice('speaker:'.length).trim();
+              } else if (tok.startsWith('event:')) events.push(tok.slice('event:'.length).trim());
             }
-            records.push({lineId, text, speaker, events, isChoice, dupLine, choiceStarTarget, choiceFlg, containerNode: node});
+            records.push({lineId, text, speaker, events, isChoice, dupLine, dupSpeaker, choiceStarTarget, choiceFlg, containerNode: node});
           }
           continue;
         }
@@ -340,6 +342,7 @@ export function validateCompiledInkExact(file, extractedOrdered, compiledJson, s
   }
 
   const cfg = new Map();
+  let compiledChoiceInstrCount = 0;
   const addCfgEdge = (u, v) => {
     if (!cfg.has(u)) cfg.set(u, new Set());
     cfg.get(u).add(v);
@@ -425,9 +428,13 @@ export function validateCompiledInkExact(file, extractedOrdered, compiledJson, s
           continue;
         }
         if ('*' in item) {
+          compiledChoiceInstrCount++;
           if (typeof item['*'] !== 'string' || !item['*']) {
             errors.push(`${file}: compiled choice '*' has non-string or empty target`);
             continue;
+          }
+          if (item.flg !== 4) {
+            errors.push(`${file}: compiled choice instruction '${item['*']}' has disallowed flg=${item.flg} (expected 4)`);
           }
           const resolved = resolveInkTarget([...cParts, String(i)], item['*']);
           if (resolved) {
@@ -488,6 +495,9 @@ export function validateCompiledInkExact(file, extractedOrdered, compiledJson, s
     }
     if (rec.dupLine) {
       errors.push(`${file}: compiled record contains duplicate #line tag for '${rec.lineId}'`);
+    }
+    if (rec.dupSpeaker) {
+      errors.push(`${file}: compiled record contains duplicate #speaker tag for '${rec.lineId ?? rec.text}'`);
     }
     if (!rec.lineId || !LINE_ID_RE.test(rec.lineId)) {
       if (rec.text || rec.speaker || rec.events.length > 0) {
@@ -565,6 +575,19 @@ export function validateCompiledInkExact(file, extractedOrdered, compiledJson, s
   }
   for (const lid of byLine.keys()) {
     if (!extractedOrdered.has(lid)) errors.push(`${file}: compiled JSON has extra undeclared line tag '${lid}'`);
+  }
+  if (extractedOrdered.size > 0) {
+    let expectedChoiceCount = 0;
+    let hasObjectSpecs = false;
+    for (const v of extractedOrdered.values()) {
+      if (typeof v === 'object' && v !== null) {
+        hasObjectSpecs = true;
+        if (v.isChoice) expectedChoiceCount++;
+      }
+    }
+    if (hasObjectSpecs && compiledChoiceInstrCount !== expectedChoiceCount) {
+      errors.push(`${file}: compiled choice instruction count (${compiledChoiceInstrCount}) differs from source choice count (${expectedChoiceCount})`);
+    }
   }
 
   // Executable behavioral equivalence check (Source AST vs Compiled Ink JSON bytecode VM):
@@ -694,6 +717,9 @@ export function validateCompiledInkExact(file, extractedOrdered, compiledJson, s
           if (item === '==' || item === '!=' || item === '&&' || item === '||') {
             if (evalStack.length < 2) return {trace, error: `eval stack underflow on '${item}'`};
             const b = evalStack.pop(), a = evalStack.pop();
+            if ((item === '==' || item === '!=') && typeof a !== typeof b) {
+              return {trace, error: `incompatible comparison operand types (${typeof a} ${item} ${typeof b})`};
+            }
             evalStack.push(item === '==' ? a === b : item === '!=' ? a !== b : item === '&&' ? Boolean(a && b) : Boolean(a || b));
             continue;
           }
@@ -987,6 +1013,9 @@ export function checkInkStatic(file, src, speakers, errors) {
       }
       const rhsLit = condM[3] === undefined ? undefined
         : (condM[3] === 'true' ? true : (condM[3] === 'false' ? false : condM[3].slice(1, -1)));
+      if (condM[2] && varDefaults.has(condM[1]) && typeof varDefaults.get(condM[1]) !== typeof rhsLit) {
+        errors.push(`${file}:${i + 1}: incompatible comparison operand types for '${condM[1]}' (${typeof varDefaults.get(condM[1])} ${condM[2]} ${typeof rhsLit})`);
+      }
       const ifNode = {type: 'if', varName: condM[1], op: condM[2] ?? null, rhs: rhsLit, thenStmts: [], elseStmts: []};
       currentStmts().push(ifNode);
       if (condM[4]) {
@@ -1036,7 +1065,9 @@ export function checkInkStatic(file, src, speakers, errors) {
     const events = [];
     for (const tag of tags) {
       if (tag.startsWith('speaker:')) {
-        speaker = tag.slice('speaker:'.length).trim();
+        const sp = tag.slice('speaker:'.length).trim();
+        if (speaker !== null) errors.push(`${file}:${i + 1}: duplicate #speaker tag on same line ('${speaker}' and '${sp}')`);
+        speaker = sp;
         if (!speakers.has(speaker)) errors.push(`${file}:${i + 1}: unknown #speaker '${speaker}'`);
       } else if (tag.startsWith('line:')) {
         const lid = tag.slice('line:'.length).trim();

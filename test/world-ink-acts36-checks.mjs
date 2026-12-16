@@ -496,6 +496,33 @@ Hello. #speaker:pip #line:s.ok
   const e66 = [];
   validateCutsceneExact('blankline.json', {id: 'blank-line', skippable: true, maxDurationMs: 5000, steps: [{type: 'line', speaker: 'pip', line: 'a36.blank.1', text: '   '}]}, new Set(), speakers, {'a36.blank.1': '   '}, new Set(), e66);
   assert.ok(e66.some(e => e.includes('invalid line step')), `Must reject whitespace-only cutscene line text, got ${e66}`);
+
+  // Pass 23 regressions: mixed-type comparison (boolean == "false"), untagged extra compiled choice (flg: 10),
+  // and duplicate authorized #speaker tags in both source and compiled JSON!
+  const mixedTypeSrc = cafeSrc.replace('=== start ===\n', '=== start ===\n{ act_6_ended == "false": -> act_6 }\n');
+  const e67 = [];
+  checkInkStatic('cafe-mixedtype.ink', mixedTypeSrc, speakers, e67);
+  assert.ok(e67.some(e => e.includes('incompatible comparison operand types')), `Must reject mixed-type boolean == string comparison, got ${e67}`);
+
+  const extraChoice = loadCafe();
+  extraChoice.root[2].act_3[0].splice(8, 0, {'*': '.^.c-0', flg: 10});
+  const e68 = [];
+  validateCompiledInkExact('cafe-extrachoice.ink', cafeExtracted, extraChoice, speakers, e68, cafeVars, cafeModel);
+  assert.ok(
+    e68.some(e => e.includes('disallowed flg=10') || e.includes('compiled choice instruction count')),
+    `Must reject untagged extra compiled choice instruction flg=10, got ${e68}`,
+  );
+
+  const dupSpSrc = cafeSrc.replace('#speaker:ember #line:a36.cafe.act3_1', '#speaker:pip #speaker:ember #line:a36.cafe.act3_1');
+  const e69 = [];
+  checkInkStatic('cafe-dupspeaker.ink', dupSpSrc, speakers, e69);
+  assert.ok(e69.some(e => e.includes('duplicate #speaker tag')), `Must reject duplicate #speaker tag in source, got ${e69}`);
+
+  const dupSpJson = loadCafe();
+  dupSpJson.root[2].act_3[0].splice(1, 0, '#', '^speaker:pip', '/#');
+  const e70 = [];
+  validateCompiledInkExact('cafe-dupspeaker-json.ink', cafeExtracted, dupSpJson, speakers, e70, cafeVars, cafeModel);
+  assert.ok(e70.some(e => e.includes('duplicate #speaker tag')), `Must reject duplicate #speaker tag in compiled JSON, got ${e70}`);
 }
 
 // Negative 5: duplicate cutscene ID & invalid marker stop caught.
