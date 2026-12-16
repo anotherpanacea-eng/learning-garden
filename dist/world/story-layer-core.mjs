@@ -16,7 +16,17 @@ export {
 const KNOWN_ACTS = Object.freeze(['III', 'IV', 'V', 'VI']);
 const LATER_PLAN = /^[a-z][a-z-]{0,39}$/;
 const ELIGIBLE_ONLY_KEYS = new Set(['reading', 'nile']);
-const plain = value => value !== null && typeof value === 'object' && !Array.isArray(value);
+const plain = value => {
+  if (value === null || typeof value !== 'object') return false;
+  const proto = Object.getPrototypeOf(value);
+  return proto === Object.prototype || proto === null;
+};
+
+function mergeClosedArray(prevValue, nextArray, knownVocabulary) {
+  if (!Array.isArray(prevValue)) return clone(nextArray);
+  const unknownPrev = prevValue.filter(item => !knownVocabulary.includes(item));
+  return unknownPrev.length ? [...clone(nextArray), ...clone(unknownPrev)] : clone(nextArray);
+}
 
 function clone(value) {
   return value === undefined ? undefined : structuredClone(value);
@@ -38,8 +48,8 @@ function isNonEmptyProgressValue(value) {
 export function canChooseArrival(rawStory) {
   if (rawStory === undefined || rawStory === null) return true;
   if (!plain(rawStory)) return false;
-  if (Object.hasOwn(rawStory, 'arrival') && rawStory.arrival !== undefined) return false;
-  if (Object.hasOwn(rawStory, 'acts') && rawStory.acts !== undefined) {
+  if (Object.hasOwn(rawStory, 'arrival')) return false;
+  if (Object.hasOwn(rawStory, 'acts')) {
     if (!plain(rawStory.acts) || Object.keys(rawStory.acts).length > 0) return false;
   }
   for (const [key, value] of Object.entries(rawStory)) {
@@ -85,7 +95,7 @@ export function openUpstreamLetter(story) {
 
 export function storyPlanKind(rawStory) {
   const iv = plain(rawStory?.acts?.IV) ? rawStory.acts.IV : null;
-  if (!iv || !Object.hasOwn(iv, 'plan') || iv.plan === undefined) {
+  if (!iv || !Object.hasOwn(iv, 'plan')) {
     return {kind: 'absent', plan: null};
   }
   const value = iv.plan;
@@ -188,7 +198,7 @@ export function recordActFiveStep(story, path, step, value) {
     if (current.change === value) return story;
     update = {change: value};
   } else if (step === 'limit') {
-    if (current.made !== true || !ACT5_CHANGES.includes(current.change) || !ACT5_LIMITS[path].includes(value)) return null;
+    if (current.made !== true || typeof current.change !== 'string' || !ACT5_LIMITS[path].includes(value)) return null;
     if (current.limit === value) return story;
     update = {limit: value};
   } else {
@@ -210,7 +220,7 @@ export function endActFive(story, path) {
   const v = clean.acts?.V;
   if (v?.started !== true || v.ended === true) return null;
   const project = v.projects?.[path];
-  if (project?.made !== true || !ACT5_CHANGES.includes(project.change) || !ACT5_LIMITS[path].includes(project.limit)) {
+  if (project?.made !== true || typeof project.change !== 'string' || typeof project.limit !== 'string') {
     return null;
   }
   const next = clone(story);
@@ -296,10 +306,11 @@ export function endAct(story, act) {
 }
 
 export function revealPage(story, pageNumber) {
+  if (!Number.isInteger(pageNumber)) return null;
   const clean = readStory(story) ?? {};
   const acts = clean.acts ?? {};
   const map = {3: 'III', 4: 'IV', 5: 'V', 6: 'VI'};
-  const act = map[pageNumber];
+  const act = Object.hasOwn(map, pageNumber) ? map[pageNumber] : null;
   if (!act) return null;
   const current = acts[act];
   if (current?.started !== true) return null;
@@ -317,7 +328,11 @@ export function mergeStory(previousRaw, nextWrite) {
   for (const [key, value] of Object.entries(nextWrite)) {
     if (value === undefined) continue;
     if (key === 'arrival' && plain(value) && plain(out.arrival)) {
-      out.arrival = {...out.arrival, ...clone(value)};
+      const mergedArrival = {...out.arrival, ...clone(value)};
+      if (Array.isArray(value.pages)) {
+        mergedArrival.pages = mergeClosedArray(out.arrival.pages, value.pages, INHERITED_READS);
+      }
+      out.arrival = mergedArrival;
     } else if (key === 'acts' && plain(value)) {
       const mergedActs = plain(out.acts) ? {...out.acts} : {};
       for (const [actKey, actValue] of Object.entries(value)) {
@@ -327,7 +342,10 @@ export function mergeStory(previousRaw, nextWrite) {
           const nextAct = {...prevAct};
           for (const [field, fieldVal] of Object.entries(actValue)) {
             if (fieldVal === undefined) continue;
-            if (actKey === 'V' && field === 'projects' && plain(fieldVal) && plain(prevAct.projects)) {
+            if ((actKey === 'III' || actKey === 'IV') && field === 'offers' && Array.isArray(fieldVal)) {
+              const vocab = actKey === 'III' ? ACT3_CHAPTERS : ACT4_CHAPTERS;
+              nextAct.offers = mergeClosedArray(prevAct.offers, fieldVal, vocab);
+            } else if (actKey === 'V' && field === 'projects' && plain(fieldVal) && plain(prevAct.projects)) {
               const mergedProjects = {...prevAct.projects};
               for (const [pathKey, projVal] of Object.entries(fieldVal)) {
                 if (projVal === undefined) continue;
@@ -379,7 +397,7 @@ export function worldStoryView(story, rawStory = story) {
   const vi = acts.VI ?? {};
   const act5CompletePaths = ACT5_PATHS.filter(p => {
     const item = v.projects?.[p];
-    return item?.made === true && ACT5_CHANGES.includes(item.change) && ACT5_LIMITS[p].includes(item.limit);
+    return item?.made === true && typeof item.change === 'string' && typeof item.limit === 'string';
   });
 
   const act3 = {

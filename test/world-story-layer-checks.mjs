@@ -268,7 +268,7 @@ assert.equal(exported.progress.story.acts.V.kept, undefined);
 assert.deepEqual(Object.keys(exported.progress.story.acts.V.projects), ['gazette']);
 assert.deepEqual(exported.progress.story.acts.IV.offers, ['account']);
 
-// 10. formatProgressPreview never says "No progress in this town." for arrival-only or Act III-VI farms.
+// 10. formatProgressPreview never says "No progress in this town." for arrival-only or Act III-VI farms (including partial acts).
 assert.equal(formatProgressPreview(emptyProgress()), 'No progress in this town.');
 const arrivalOnlyPreview = formatProgressPreview({...emptyProgress(), story: {arrival: {choice: 'mended'}}});
 assert.notEqual(arrivalOnlyPreview, 'No progress in this town.');
@@ -278,5 +278,81 @@ assert.notEqual(act3Preview, 'No progress in this town.');
 assert.match(act3Preview, /Act III started/);
 const act6Preview = formatProgressPreview({...emptyProgress(), story: {acts: {VI: {started: true, ended: true}}}});
 assert.match(act6Preview, /Act VI finished/);
+for (const partial of [
+  {III: {letterOpened: true}},
+  {IV: {plan: 'wall'}},
+  {V: {path: 'gazette'}},
+  {VI: {page: true}},
+]) {
+  const preview = formatProgressPreview({...emptyProgress(), story: {acts: partial}});
+  assert.notEqual(preview, 'No progress in this town.');
+  assert.match(preview, /Act (III|IV|V|VI) notes/);
+}
+
+// 11. Astra Pass-1 regressions: non-plain records (Map/Set/Date), own undefined keys, later-version array entries, historical Act V completion, non-integer revealPage, raw exported JSON.
+assert.equal(canChooseArrival({arrival: undefined}), false);
+assert.equal(canChooseArrival({acts: new Map([['III', {started: true}]])}), false);
+assert.equal(canChooseArrival({acts: new Set(['III'])}), false);
+assert.equal(canChooseArrival({acts: new Date()}), false);
+assert.equal(canChooseArrival(new Map()), false);
+assert.deepEqual(storyPlanKind({acts: {IV: {plan: undefined}}}), {kind: 'malformed', plan: null});
+assert.deepEqual(storyPlanKind({acts: {IV: new Map([['plan', 'wall']])}}), {kind: 'absent', plan: null});
+assert.equal(readArrival(new Map([['choice', 'letter']])), undefined);
+assert.equal(readActs(new Map([['III', {started: true}]])), undefined);
+
+// Non-integer revealPage arguments must be rejected cleanly.
+for (const badPage of ['3', '6', [3], [6], 3.5, NaN, null, undefined]) {
+  assert.equal(revealPage(s4Ended, badPage), null);
+  assert.equal(revealPage(s12, badPage), null);
+}
+
+// Later-version array entries survive ordinary saves locally while strict portable JSON omits them before re-import.
+const futureArraysRaw = {
+  arrival: {choice: 'letter', pages: ['letter', 'page7']},
+  acts: {
+    III: {started: true, offers: ['seeds', 'future']},
+    IV: {started: true, offers: ['account', 'future'], plan: 'future'},
+  },
+};
+const rArr = new CauldronRound();
+const arrFarm = {...emptyProgress(), story: futureArraysRaw};
+loadRound(rArr, arrFarm);
+rArr.potion = true;
+const afterOrdinarySave = applyRound(arrFarm, rArr);
+assert.deepEqual(afterOrdinarySave.story.arrival.pages, ['letter', 'page7']);
+assert.deepEqual(afterOrdinarySave.story.acts.III.offers, ['seeds', 'future']);
+assert.deepEqual(afterOrdinarySave.story.acts.IV.offers, ['account', 'future']);
+assert.equal(afterOrdinarySave.story.acts.IV.plan, 'future');
+// Direct assertion on raw exported JSON string (before previewCopy filtering).
+const rawExportJson = JSON.parse(makeCopy(afterOrdinarySave));
+assert.deepEqual(rawExportJson.progress.story.arrival.pages, ['letter']);
+assert.deepEqual(rawExportJson.progress.story.acts.III.offers, ['seeds']);
+assert.deepEqual(rawExportJson.progress.story.acts.IV.offers, ['account']);
+assert.equal(rawExportJson.progress.story.acts.IV.plan, undefined);
+
+// Historical Act V project codes remain complete and bindable.
+const historicalAct5 = {
+  acts: {
+    V: {
+      started: true,
+      path: 'gazette',
+      projects: {
+        gazette: {made: true, change: 'old-choice', limit: 'old-limit'},
+      },
+    },
+  },
+};
+const hView = worldStoryView(historicalAct5);
+assert.deepEqual(hView.act5.completePaths, ['gazette']);
+assert.equal(hView.act5.canEnd, true);
+const boundHistorical = endActFive(historicalAct5, 'gazette');
+assert.equal(boundHistorical.acts.V.kept, 'gazette');
+assert.equal(boundHistorical.acts.V.ended, true);
+// Historical change still permits recording a current limit on the active path.
+const historicalMid = {
+  acts: {V: {started: true, path: 'gazette', projects: {gazette: {made: true, change: 'old-choice'}}}},
+};
+const withNewLimit = recordActFiveStep(historicalMid, 'gazette', 'limit', 'few-people');
+assert.equal(withNewLimit.acts.V.projects.gazette.limit, 'few-people');
 
 console.log('World story layer: all Spec 681 traces, arrivals, child-preserving merges, portable exports, and previews passed.');

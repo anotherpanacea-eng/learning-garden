@@ -220,6 +220,68 @@ def test_letter_journey_and_offline(page, origin):
         page.context.set_offline(False)
 
 
+def test_temp_in_round_stale_join_and_delayed_write(page, origin):
+    # 1. Temporary-visit in-round stale-Join refusal: after picking up parcel in-round, arrival chooser disappears / refuses Join.
+    page.reload(wait_until='domcontentloaded')
+    farm['explore'](page)
+    first['open_story'](page)
+    expect(page.locator('#story-arrive-open')).to_be_visible()
+    first['story_action'](page, 'Morning at the farm')
+    first['story_action'](page, 'Read the label')
+    first['story_action'](page, 'Keep it safe')
+    first['story_action'](page, 'Read the parcel scene again')
+    expect(page.locator('#story-arrive-open')).to_have_count(0)
+    first['close_story'](page)
+
+    # 2. Delayed persistent Join write: Back and Escape are blocked while saving, and reload matches live UI.
+    new_saved_farm(page, origin, 'Moon')
+    first['open_story'](page)
+    page.locator('#story-arrive-open').tap()
+    page.locator('label[for="arrival-choice-mended"]').tap()
+    page.evaluate(
+        """() => {
+            const origTx = IDBDatabase.prototype.transaction;
+            let intercepted = false;
+            IDBDatabase.prototype.transaction = function(...args) {
+                const tx = origTx.apply(this, args);
+                if (!intercepted) {
+                    intercepted = true;
+                    const desc = Object.getOwnPropertyDescriptor(IDBTransaction.prototype, 'oncomplete');
+                    let userHandler = null;
+                    Object.defineProperty(tx, 'oncomplete', {
+                        configurable: true,
+                        set(fn) {
+                            userHandler = fn;
+                            desc.set.call(tx, function(ev) {
+                                window.__delayedJoinReady = true;
+                                window.__releaseDelayedJoin = () => userHandler && userHandler.call(this, ev);
+                            });
+                        },
+                        get() { return userHandler; },
+                    });
+                }
+                return tx;
+            };
+        }"""
+    )
+    page.locator('#arrival-join').tap()
+    page.wait_for_function('() => window.__delayedJoinReady === true')
+    # While commit is in-flight, Back is disabled and Escape must NOT dismiss the dialog.
+    expect(page.locator('#arrival-back')).to_be_disabled()
+    expect(page.locator('#arrival-join')).to_be_disabled()
+    page.keyboard.press('Escape')
+    expect(page.locator('#story-arrivals')).to_be_visible()
+    page.evaluate('() => window.__releaseDelayedJoin()')
+    expect(page.locator('#story-arrivals')).to_be_hidden()
+    expect(page.locator('#keeper-chapter')).to_have_text('Before you came')
+    saved_moon = row(page, '4')['progress']['story']
+    assert saved_moon == {'arrival': {'choice': 'mended'}}, saved_moon
+    farm['reload_farm'](page, 'Moon')
+    first['open_story'](page)
+    expect(page.locator('#keeper-chapter')).to_have_text('Before you came')
+    first['close_story'](page)
+
+
 def main():
     chrome = os.environ.get('CHROME_PATH')
     options = {'executable_path': chrome} if chrome else {'channel': 'chromium'}
@@ -239,12 +301,13 @@ def main():
                 test_storm_arrival(page, origin)
                 test_mended_full_journey(page, origin)
                 test_letter_journey_and_offline(page, origin)
+                test_temp_in_round_stale_join_and_delayed_write(page, origin)
 
                 assert not errors, f'browser errors: {errors}'
                 context.close()
         finally:
             server.shutdown()
-    print('World story layer browser checks passed: 320/390/820px, stale-Join, storm/mended/letter, replay, and offline reload.')
+    print('World story layer browser checks passed: 320/390/820px, stale-Join, delayed-write, storm/mended/letter, replay, and offline reload.')
 
 
 if __name__ == '__main__':

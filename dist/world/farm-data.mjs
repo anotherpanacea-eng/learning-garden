@@ -149,6 +149,7 @@ export function formatProgressPreview(progress) {
     const state = story?.acts?.[act];
     if (state?.ended) actSummaries.push(`Act ${act} finished`);
     else if (state?.started) actSummaries.push(`Act ${act} started`);
+    else if (state && Object.keys(state).length > 0) actSummaries.push(`Act ${act} notes`);
   }
   const objects = [
     progress?.bridge && 'a bridge at the mill',

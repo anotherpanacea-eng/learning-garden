@@ -211,7 +211,8 @@ export function attachFarmPanel(round, welcome, refreshRound, resetWalk) {
     status();
     writes = writes.then(async () => {
       if (owner?.id !== id || trouble) return;
-      const update = await (await database).save(id, owner.revision, changes);
+      const payload = typeof changes === 'function' ? changes(owner) : changes;
+      const update = await (await database).save(id, owner.revision, payload);
       if (owner?.id !== id) return;
       if (update.status === 'saved') owner = update.farm;
       else trouble = update.status === 'stale' ? 'This farm changed. Save a copy of this visit before choosing the farm again.'
@@ -359,9 +360,15 @@ export function attachFarmPanel(round, welcome, refreshRound, resetWalk) {
       if (keep) void keepHere(() => gear.focus({preventScroll: true}));
     });
   });
+  function isPlainRecord(value) {
+    if (value === null || typeof value !== 'object') return false;
+    const proto = Object.getPrototypeOf(value);
+    return proto === Object.prototype || proto === null;
+  }
+
   function effectiveStoryRaw() {
     const raw = round.storyRaw;
-    if (raw !== undefined && (raw === null || typeof raw !== 'object' || Array.isArray(raw))) return raw;
+    if (raw !== undefined && !isPlainRecord(raw)) return raw;
     return mergeStory(raw, round.story);
   }
 
@@ -390,7 +397,7 @@ export function attachFarmPanel(round, welcome, refreshRound, resetWalk) {
         return;
       }
       const latestRaw = fresh.progress?.story;
-      const combinedRaw = (latestRaw !== undefined && (latestRaw === null || typeof latestRaw !== 'object' || Array.isArray(latestRaw)))
+      const combinedRaw = (latestRaw !== undefined && !isPlainRecord(latestRaw))
         ? latestRaw : mergeStory(latestRaw, round.story);
       if (!canChooseArrival(combinedRaw)) {
         outcome = {status: 'ineligible'};
@@ -425,10 +432,10 @@ export function attachFarmPanel(round, welcome, refreshRound, resetWalk) {
 
   return {
     changed() {
-      if (round.story !== undefined && (round.storyRaw === undefined || (round.storyRaw !== null && typeof round.storyRaw === 'object' && !Array.isArray(round.storyRaw)))) {
+      if (round.story !== undefined && (round.storyRaw === undefined || isPlainRecord(round.storyRaw))) {
         round.storyRaw = mergeStory(round.storyRaw, round.story);
       }
-      if (owner) queueSave({progress: applyRound(owner.progress, round)});
+      if (owner) queueSave(current => ({progress: applyRound(current.progress, round)}));
     },
     effectiveStoryRaw,
     commitArrival,

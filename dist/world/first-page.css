@@ -289,7 +289,11 @@
   margin: 2px 0 0;
   font-size: clamp(1.15rem, 3.6vw, 1.45rem);
   color: var(--deep);
-  outline: none;
+}
+#story-arrivals-title:focus-visible {
+  outline: 3px solid #285e53;
+  outline-offset: 4px;
+  border-radius: 6px;
 }
 #story-arrivals .arrival-intro {
   margin: 0 0 12px;

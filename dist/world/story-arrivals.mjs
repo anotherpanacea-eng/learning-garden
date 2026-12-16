@@ -39,9 +39,18 @@ export function attachArrivals(scene, farms, refresh, audio, onJoined) {
     }
   }
 
-  function updateJoinButton() {
+  function setBusy(nextBusy) {
+    busy = nextBusy;
     const join = dialog.querySelector('#arrival-join');
     if (join) join.disabled = busy || !selected;
+    const back = dialog.querySelector('#arrival-back');
+    if (back) back.disabled = busy;
+    for (const input of dialog.querySelectorAll('input[name="arrival-choice"]')) input.disabled = busy;
+    for (const btn of dialog.querySelectorAll('[data-preview-length]')) btn.disabled = busy;
+  }
+
+  function updateJoinButton() {
+    setBusy(busy);
   }
 
   function close(restoreFocus = true) {
@@ -115,19 +124,20 @@ export function attachArrivals(scene, farms, refresh, audio, onJoined) {
     const btn = event.target.closest('button');
     if (!btn) return;
     if (btn.id === 'arrival-back') {
-      close(true);
+      if (!busy) close(true);
       return;
     }
     if (btn.dataset.previewLength) {
+      if (busy) return;
       length = btn.dataset.previewLength;
       renderCopy();
       return;
     }
     if (btn.id === 'arrival-join') {
       if (busy || !selected) return;
-      busy = true;
-      updateJoinButton();
+      setBusy(true);
       const status = dialog.querySelector('#arrival-status');
+      if (status) status.textContent = 'Saving your starting point…';
       const choice = selected;
       const result = await farms.commitArrival(choice);
       if (!dialog.open) return;
@@ -137,8 +147,8 @@ export function attachArrivals(scene, farms, refresh, audio, onJoined) {
         onJoined?.(choice);
         return;
       }
-      busy = false;
       selected = null;
+      setBusy(false);
       if (status) {
         status.textContent = 'This farm already has a story in progress. Choose Back to continue where you are.';
       }
@@ -148,7 +158,7 @@ export function attachArrivals(scene, farms, refresh, audio, onJoined) {
 
   dialog.addEventListener('cancel', event => {
     event.preventDefault();
-    close(true);
+    if (!busy) close(true);
   });
   dialog.addEventListener('keydown', event => {
     if (event.key === 'Enter' && event.repeat) event.preventDefault();

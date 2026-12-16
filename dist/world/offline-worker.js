@@ -1,6 +1,6 @@
 /* Generated for dist/world by scripts/build-world-offline.mjs. */
 const generation = {
-  "fingerprint": "87f227210711cf35f4b80fcb430eda09f655aeb4fd5ce053f42fa23b302fba72",
+  "fingerprint": "c565020e8cdb6f48f3109a1965aef7ba97cc95cdb954fbeb2e8cd21064f76b2a",
   "assets": [
     [
       "../act-two-content.mjs",
@@ -296,11 +296,11 @@ const generation = {
     ],
     [
       "farm-data.mjs",
-      "3753a6a5b2d28a6c125784b5bcc49a4e7966b8851c8cbdd5c6febd8bb15309b2"
+      "04a6d916bd91ff6ccc114eae39cb1dfe2b54c3ddf8493f76e0829c98843d8d74"
     ],
     [
       "farm-panel.mjs",
-      "b32b915e3f44e064cc0b90fb3b7353f41860845611dce110708e2ac0ffed7c56"
+      "015b7f7ba1e0fedf6cc01eed0e008816c68279189f602c6f8754c1e7a8b58f63"
     ],
     [
       "farm-store.mjs",
@@ -308,11 +308,11 @@ const generation = {
     ],
     [
       "first-page-core.mjs",
-      "5d550afb34cd663bc98b0924116a255bc945682d9f45e0241c8ef9aaee678c2d"
+      "c5e5ef3ea9519e672c5e17055eb1f957d4e5b2f8d8692bd77dcfa3a24ad826f6"
     ],
     [
       "first-page.css",
-      "cc2f99877817069d1f439180e5f1b40c5c0bca80f082fc4d118c3fb434a7d1a0"
+      "32142566102f7698fe71120c4b57e0b03924abb6640de4674f46a769343c073d"
     ],
     [
       "first-page.mjs",
@@ -648,11 +648,11 @@ const generation = {
     ],
     [
       "story-arrivals.mjs",
-      "8da42f7619c751d47ffb0988249159ef9b0fa018a53573bd06f965113a3fd6a9"
+      "5113e420f67222719bd83e41c712f48004dceb8a7a525b2cf7f8f2f56ed752db"
     ],
     [
       "story-layer-core.mjs",
-      "fff99ffb8829c702dbd7c84d1a508a2ed64b05a5e4582bad8caa5efaa23d6acf"
+      "14da087e0ef64adc959d870de2646b07d5bbdf4b9dc7c94de0a471c1b98ffff1"
     ],
     [
       "supper-core.mjs",

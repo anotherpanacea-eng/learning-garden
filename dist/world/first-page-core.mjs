@@ -26,7 +26,11 @@ export const ACT5_LIMITS = Object.freeze({
 export const ACT6_PLANS = Object.freeze(['full', 'small']);
 
 const PATH_CODE = /^[a-z][a-z0-9-]{0,63}$/;
-const plain = value => value !== null && typeof value === 'object' && !Array.isArray(value);
+const plain = value => {
+  if (value === null || typeof value !== 'object') return false;
+  const proto = Object.getPrototypeOf(value);
+  return proto === Object.prototype || proto === null;
+};
 
 function canonicalList(value, allowed) {
   if (!Array.isArray(value)) return undefined;
