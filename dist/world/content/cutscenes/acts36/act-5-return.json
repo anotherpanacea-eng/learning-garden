@@ -1,0 +1,40 @@
+{
+  "id": "act-5-return",
+  "skippable": true,
+  "maxDurationMs": 11000,
+  "steps": [
+    {
+      "type": "camera",
+      "target": "ParisDesk",
+      "ms": 800
+    },
+    {
+      "type": "walk",
+      "actor": "lucie",
+      "to": "ParisDesk",
+      "ms": 1100
+    },
+    {
+      "type": "line",
+      "speaker": "lucie",
+      "line": "a36.cutscene.act5.1",
+      "text": "You made a piece of work, weighed whether to revise or keep your original, and named what it cannot prove."
+    },
+    {
+      "type": "react",
+      "actor": "pip",
+      "pose": "nod",
+      "ms": 700
+    },
+    {
+      "type": "line",
+      "speaker": "pip",
+      "line": "a36.cutscene.act5.2",
+      "text": "Now our question belongs to the whole valley as the Ways prepare to open."
+    },
+    {
+      "type": "wait",
+      "ms": 500
+    }
+  ]
+}

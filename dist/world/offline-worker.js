@@ -1,6 +1,6 @@
 /* Generated for dist/world by scripts/build-world-offline.mjs. */
 const generation = {
-  "fingerprint": "69abae67fff31064f7ffbbf02ad7b5017a3cb46fbdcd2aaa4611f4281279b2c4",
+  "fingerprint": "aaf9a26236ed2e31176ca0e6f9518dad9162ea5adfa135a3cfca028960595743",
   "assets": [
     [
       "../act-two-content.mjs",
@@ -247,6 +247,26 @@ const generation = {
       "19c5a90fa14b7b612decb69878ef9506139901ec20e1a94a9b7a22103f489c08"
     ],
     [
+      "content/cutscenes/acts36-markers.json",
+      "9984a2d4fe54bc47e08d066aafdd82e4f1862febaea0438f2eb53b158d7d890b"
+    ],
+    [
+      "content/cutscenes/acts36/act-3-both-ways.json",
+      "83e630b3abada2162e2c3c06a840ecc2d4f84173c13c631dee70a2a7c993d58e"
+    ],
+    [
+      "content/cutscenes/acts36/act-4-town-meeting.json",
+      "2bea962f4922cd80669191f4421f99df43da1f8fe17275d6c15b492a1c27324e"
+    ],
+    [
+      "content/cutscenes/acts36/act-5-return.json",
+      "5e18ebe4cc0754feef72fe2e64c11c1ff0c391e55b7dbfbda71fd5e6180fb480"
+    ],
+    [
+      "content/cutscenes/acts36/act-6-ways-open.json",
+      "b90f268935731955460ca6b9c5aed6e49787470e011af00afbe2bbe843f04d08"
+    ],
+    [
       "content/cutscenes/barn-mended.json",
       "f7ddfed5e645528147a382bc7632ed2df6653fa471144ed5881690f1e2435380"
     ],
@@ -257,6 +277,50 @@ const generation = {
     [
       "content/dialogue/acts12-speakers.json",
       "2a90c43a00947d7f01a49222efdf07a0a9dbb3a38b04c3d9f55828141bf5dd8d"
+    ],
+    [
+      "content/dialogue/acts36-speakers.json",
+      "2a90c43a00947d7f01a49222efdf07a0a9dbb3a38b04c3d9f55828141bf5dd8d"
+    ],
+    [
+      "content/dialogue/acts36/cafe.ink.json",
+      "2f0c252b7f0cb051270ee45140c216a05381e652ed0e87360c7f609abd75814e"
+    ],
+    [
+      "content/dialogue/acts36/farm.ink.json",
+      "57dd2dd141b38985db64fce1ab85fd0fd305e00e268a3385e74a4a4f2d85e2ef"
+    ],
+    [
+      "content/dialogue/acts36/ferry.ink.json",
+      "24b73a67f5df14843c4749f7ba6814e28918f9d44acf5d47f64ad1fed11ffe89"
+    ],
+    [
+      "content/dialogue/acts36/marsh.ink.json",
+      "146b72c5e2090236a1c7130ccfa6f3bd98698e3655107c92d70965cd8c1031af"
+    ],
+    [
+      "content/dialogue/acts36/mill.ink.json",
+      "8cd1e5a7aca35feb97a64416c75a25fd8cf1d6e493d07b1c63051ed2396b74eb"
+    ],
+    [
+      "content/dialogue/acts36/paris.ink.json",
+      "1f9c34c93aeecf2973686ab0795b286b961feb15c7fca09a60b7f4f1ea65cbe8"
+    ],
+    [
+      "content/dialogue/acts36/ribbon.ink.json",
+      "126656ba947e9b425b1b23b077180b41dfdad29b1f201eb166c75779e6be67c6"
+    ],
+    [
+      "content/dialogue/acts36/saules.ink.json",
+      "e4b8b8c8995d60e32accf4ccc529ba574035808dd255e6b11dbb1aca3cb85da2"
+    ],
+    [
+      "content/dialogue/acts36/vadoalto.ink.json",
+      "add3f94a535b2c59922f881cdbd78acc61e38182a4a8ef7bc42c2efb6ef6cb8c"
+    ],
+    [
+      "content/dialogue/acts36/woods.ink.json",
+      "2d629f8a5624149ccd638178e4ad76dad387290404b3776e0ace234d7df41d09"
     ],
     [
       "content/dialogue/barn.ink.json",
@@ -339,8 +403,12 @@ const generation = {
       "dc32ef1fd42d995f208b56fd43b804f0d4b72bf57d1279265a0fd8b51a4079ed"
     ],
     [
+      "content/strings.acts36.en.json",
+      "d9f3c1c7091c091b2a6c87470ea642a5e0f828bd742b6750c9acdca96b523d2b"
+    ],
+    [
       "content/strings.en.json",
-      "08a231acb8183897c419621eae564990c5be728684b1ca5f4408f06f4d274887"
+      "2d3d1f6c716dd5f5610f416f0b5e95fa3d97fd37f144057ffd87fec9c5e86237"
     ],
     [
       "content/supper.json",

@@ -1,0 +1,40 @@
+{
+  "id": "act-4-town-meeting",
+  "skippable": true,
+  "maxDurationMs": 13000,
+  "steps": [
+    {
+      "type": "camera",
+      "target": "CafeHall",
+      "ms": 800
+    },
+    {
+      "type": "walk",
+      "actor": "guide",
+      "to": "LibraryDoor",
+      "ms": 1100
+    },
+    {
+      "type": "line",
+      "speaker": "bramble",
+      "line": "a36.cutscene.act4.1",
+      "text": "We weighed the orchard, the mill, Les Saules, and the dragons roosting by the reeds."
+    },
+    {
+      "type": "react",
+      "actor": "guide",
+      "pose": "write",
+      "ms": 900
+    },
+    {
+      "type": "line",
+      "speaker": "guide",
+      "line": "a36.cutscene.act4.2",
+      "text": "My first guess went past what we had seen. I am leaving it visible and writing underneath: it could be the rain and the Sponge together."
+    },
+    {
+      "type": "wait",
+      "ms": 500
+    }
+  ]
+}

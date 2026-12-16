@@ -1,0 +1,275 @@
+{
+  "inkVersion": 21,
+  "listDefs": {},
+  "root": [
+    [
+      {
+        "->": "start"
+      },
+      [
+        "done",
+        {
+          "#n": "g-0"
+        }
+      ],
+      null
+    ],
+    "done",
+    {
+      "act_3": [
+        [
+          "^The high pine ridge stays dry even when the valley floor turns muddy! ",
+          "#",
+          "^speaker:guide ",
+          "/#",
+          "#",
+          "^line:a36.woods.act3_1",
+          "/#",
+          "\n",
+          "ev",
+          "str",
+          "^Does the high path meet Bramble's ribbons? ",
+          "#",
+          "^line:a36.woods.choice.ribbons",
+          "/#",
+          "/str",
+          "/ev",
+          {
+            "*": ".^.c-0",
+            "flg": 4
+          },
+          "ev",
+          "str",
+          "^Are the owls watching the brook? ",
+          "#",
+          "^line:a36.woods.choice.owls",
+          "/#",
+          "/str",
+          "/ev",
+          {
+            "*": ".^.c-1",
+            "flg": 4
+          },
+          {
+            "c-0": [
+              "\n",
+              {
+                "->": "ribbon_link"
+              },
+              null
+            ],
+            "c-1": [
+              "\n",
+              {
+                "->": "owl_watch"
+              },
+              null
+            ]
+          }
+        ],
+        null
+      ],
+      "act_4": [
+        "^Leaves hold raindrops like tiny cups before the water reaches the slope below. ",
+        "#",
+        "^speaker:guide ",
+        "/#",
+        "#",
+        "^line:a36.woods.act4_1",
+        "/#",
+        "\n",
+        "end",
+        null
+      ],
+      "act_5": [
+        "^Tonight the sky above the clearing is crisp enough for a sky-watching circle! ",
+        "#",
+        "^speaker:guide ",
+        "/#",
+        "#",
+        "^line:a36.woods.act5_1",
+        "/#",
+        "\n",
+        "end",
+        null
+      ],
+      "act_6": [
+        "^After the long rain, the pine trails smell fresh and the brook is singing steadily again. ",
+        "#",
+        "^speaker:guide ",
+        "/#",
+        "#",
+        "^line:a36.woods.act6_1",
+        "/#",
+        "\n",
+        "end",
+        null
+      ],
+      "global decl": [
+        "ev",
+        false,
+        {
+          "VAR=": "act_4_started"
+        },
+        false,
+        {
+          "VAR=": "act_5_started"
+        },
+        false,
+        {
+          "VAR=": "act_6_warned"
+        },
+        "/ev",
+        "end",
+        null
+      ],
+      "owl_watch": [
+        "^They hear the rain upstream long before the first drops reach our roof. ",
+        "#",
+        "^speaker:guide ",
+        "/#",
+        "#",
+        "^line:a36.woods.act3_owls",
+        "/#",
+        "\n",
+        "end",
+        null
+      ],
+      "ribbon_link": [
+        "^Yes! Follow the faded ribbons up from the gate whenever the low ford rises. ",
+        "#",
+        "^speaker:guide ",
+        "/#",
+        "#",
+        "^line:a36.woods.act3_ribbons",
+        "/#",
+        "\n",
+        "end",
+        null
+      ],
+      "start": [
+        "ev",
+        {
+          "VAR?": "act_6_warned"
+        },
+        "/ev",
+        [
+          {
+            "->": ".^.b",
+            "c": true
+          },
+          {
+            "b": [
+              "\n",
+              {
+                "->": "act_6"
+              },
+              {
+                "->": "start.5"
+              },
+              null
+            ]
+          }
+        ],
+        [
+          {
+            "->": ".^.b"
+          },
+          {
+            "b": [
+              "\n",
+              "ev",
+              {
+                "VAR?": "act_5_started"
+              },
+              "/ev",
+              [
+                {
+                  "->": ".^.b",
+                  "c": true
+                },
+                {
+                  "b": [
+                    "\n",
+                    {
+                      "->": "act_5"
+                    },
+                    {
+                      "->": ".^.^.^.6"
+                    },
+                    null
+                  ]
+                }
+              ],
+              [
+                {
+                  "->": ".^.b"
+                },
+                {
+                  "b": [
+                    "\n",
+                    "ev",
+                    {
+                      "VAR?": "act_4_started"
+                    },
+                    "/ev",
+                    [
+                      {
+                        "->": ".^.b",
+                        "c": true
+                      },
+                      {
+                        "b": [
+                          "\n",
+                          {
+                            "->": "act_4"
+                          },
+                          {
+                            "->": ".^.^.^.6"
+                          },
+                          null
+                        ]
+                      }
+                    ],
+                    [
+                      {
+                        "->": ".^.b"
+                      },
+                      {
+                        "b": [
+                          "\n",
+                          {
+                            "->": "act_3"
+                          },
+                          {
+                            "->": ".^.^.^.6"
+                          },
+                          null
+                        ]
+                      }
+                    ],
+                    "nop",
+                    "\n",
+                    {
+                      "->": ".^.^.^.6"
+                    },
+                    null
+                  ]
+                }
+              ],
+              "nop",
+              "\n",
+              {
+                "->": "start.5"
+              },
+              null
+            ]
+          }
+        ],
+        "nop",
+        "\n",
+        null
+      ]
+    }
+  ]
+}

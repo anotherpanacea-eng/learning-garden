@@ -1,0 +1,275 @@
+{
+  "inkVersion": 21,
+  "listDefs": {},
+  "root": [
+    [
+      {
+        "->": "start"
+      },
+      [
+        "done",
+        {
+          "#n": "g-0"
+        }
+      ],
+      null
+    ],
+    "done",
+    {
+      "act_3": [
+        "^Vadoalto's grain sacks keep the millstones humming every market week. ",
+        "#",
+        "^speaker:dot ",
+        "/#",
+        "#",
+        "^line:a36.mill.act3_1",
+        "/#",
+        "\n",
+        "end",
+        null
+      ],
+      "act_4": [
+        [
+          "^Hollis kept forty years of flood marks on these stone pillars — compare the dates carefully before blaming the rain alone! ",
+          "#",
+          "^speaker:dot ",
+          "/#",
+          "#",
+          "^line:a36.mill.act4_1",
+          "/#",
+          "\n",
+          "ev",
+          "str",
+          "^What changed around Year Twenty-Two? ",
+          "#",
+          "^line:a36.mill.choice.year22",
+          "/#",
+          "/str",
+          "/ev",
+          {
+            "*": ".^.c-0",
+            "flg": 4
+          },
+          "ev",
+          "str",
+          "^Does the mill need flood boards? ",
+          "#",
+          "^line:a36.mill.choice.boards",
+          "/#",
+          "/str",
+          "/ev",
+          {
+            "*": ".^.c-1",
+            "flg": 4
+          },
+          {
+            "c-0": [
+              "\n",
+              {
+                "->": "year22_note"
+              },
+              null
+            ],
+            "c-1": [
+              "\n",
+              {
+                "->": "boards_note"
+              },
+              null
+            ]
+          }
+        ],
+        null
+      ],
+      "act_6_after": [
+        "^The warning reached us in time! The flour stayed dry in the loft and the mill wheel turns clear again. ",
+        "#",
+        "^speaker:dot ",
+        "/#",
+        "#",
+        "^line:a36.mill.act6_after",
+        "/#",
+        "\n",
+        "end",
+        null
+      ],
+      "act_6_prep": [
+        "^High water reaches the mill at six, so we must start setting the timber boards no later than five! Let us lift the flour to the loft. ",
+        "#",
+        "^speaker:dot ",
+        "/#",
+        "#",
+        "^line:a36.mill.act6_prep",
+        "/#",
+        "\n",
+        "end",
+        null
+      ],
+      "boards_note": [
+        "^It takes a full hour to set the timber boards before high water reaches the wheel. ",
+        "#",
+        "^speaker:dot ",
+        "/#",
+        "#",
+        "^line:a36.mill.act4_boards",
+        "/#",
+        "\n",
+        "end",
+        null
+      ],
+      "global decl": [
+        "ev",
+        false,
+        {
+          "VAR=": "act_4_started"
+        },
+        false,
+        {
+          "VAR=": "act_6_started"
+        },
+        false,
+        {
+          "VAR=": "act_6_warned"
+        },
+        "/ev",
+        "end",
+        null
+      ],
+      "start": [
+        "ev",
+        {
+          "VAR?": "act_6_warned"
+        },
+        "/ev",
+        [
+          {
+            "->": ".^.b",
+            "c": true
+          },
+          {
+            "b": [
+              "\n",
+              {
+                "->": "act_6_after"
+              },
+              {
+                "->": "start.5"
+              },
+              null
+            ]
+          }
+        ],
+        [
+          {
+            "->": ".^.b"
+          },
+          {
+            "b": [
+              "\n",
+              "ev",
+              {
+                "VAR?": "act_6_started"
+              },
+              "/ev",
+              [
+                {
+                  "->": ".^.b",
+                  "c": true
+                },
+                {
+                  "b": [
+                    "\n",
+                    {
+                      "->": "act_6_prep"
+                    },
+                    {
+                      "->": ".^.^.^.6"
+                    },
+                    null
+                  ]
+                }
+              ],
+              [
+                {
+                  "->": ".^.b"
+                },
+                {
+                  "b": [
+                    "\n",
+                    "ev",
+                    {
+                      "VAR?": "act_4_started"
+                    },
+                    "/ev",
+                    [
+                      {
+                        "->": ".^.b",
+                        "c": true
+                      },
+                      {
+                        "b": [
+                          "\n",
+                          {
+                            "->": "act_4"
+                          },
+                          {
+                            "->": ".^.^.^.6"
+                          },
+                          null
+                        ]
+                      }
+                    ],
+                    [
+                      {
+                        "->": ".^.b"
+                      },
+                      {
+                        "b": [
+                          "\n",
+                          {
+                            "->": "act_3"
+                          },
+                          {
+                            "->": ".^.^.^.6"
+                          },
+                          null
+                        ]
+                      }
+                    ],
+                    "nop",
+                    "\n",
+                    {
+                      "->": ".^.^.^.6"
+                    },
+                    null
+                  ]
+                }
+              ],
+              "nop",
+              "\n",
+              {
+                "->": "start.5"
+              },
+              null
+            ]
+          }
+        ],
+        "nop",
+        "\n",
+        null
+      ],
+      "year22_note": [
+        "^The marsh was drained into the low fields that season, and the water had nowhere soft left to pause. ",
+        "#",
+        "^speaker:dot ",
+        "/#",
+        "#",
+        "^line:a36.mill.act4_year22",
+        "/#",
+        "\n",
+        "end",
+        null
+      ]
+    }
+  ]
+}

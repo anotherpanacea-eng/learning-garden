@@ -8,6 +8,7 @@ import {ALLOWED_EVENTS, extractDialogueStrings, validateDialogue} from '../dist/
 import {validateCutscene} from '../dist/world/cutscene-core.mjs';
 
 import {checkActs12InkPack} from './check-ink-pack-acts12.mjs';
+import {checkActs36InkPack} from './check-ink-pack-acts36.mjs';
 const ROOT = fileURLToPath(new URL('../', import.meta.url));
 
 function sortKeys(value) {
@@ -43,6 +44,7 @@ export function loadMapMarkers(root = ROOT) {
 // Staged dialogue has separate speaker and marker registries. Its own checker
 // verifies the source, compiled Ink and cutscenes before we join the catalogs.
 const staged = [
+  {id: 'acts36', folder: 'acts36', check: checkActs36InkPack},
   {id: 'acts12', folder: 'stops', check: checkActs12InkPack},
 ];
 export async function checkWorldDialogue({

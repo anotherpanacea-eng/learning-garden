@@ -33,7 +33,7 @@ const markers = loadMapMarkers(ROOT);
   assert.ok(result.inkCount >= 1);
   assert.ok(result.cutsceneCount >= 1);
   assert.ok(result.lines >= 8);
-  for (const [pack, folder] of [['acts12', 'stops']]) {
+  for (const [pack, folder] of [['acts12', 'stops'], ['acts36', 'acts36']]) {
     const probe = await checkWorldDialogue({root: ROOT, shard: folder + '/farm.ink'});
     assert.ok(probe.ok && probe.inkCount > 0);
     const catalog = readJson('dist/world/content/strings.' + pack + '.en.json');
