@@ -310,6 +310,23 @@ Second. #speaker:barn #line:test.b
   const emptyChoiceInk = '+ [ #line:test.blank] -> END\n+ [No #line:test.n] -> END\n';
   assert.ok(validateDialogue(emptyChoiceInk, JSON.parse(compileInkSource(emptyChoiceInk)), {speakers}).some(e => e.includes('empty label text')));
 
+  // Pass 8 regressions: valid stitch-local gathers with same name across stitches pass cleanly,
+  // dynamic expressions inside #line tags (and duplicate #speaker tags) are rejected!
+  const stitchLocalGatherInk = '-> start\n=== start ===\n= a\n- (done) -> b\n= b\n- (done) -> END\n';
+  assert.deepEqual(validateDialogue(stitchLocalGatherInk, JSON.parse(compileInkSource(stitchLocalGatherInk)), {speakers}), []);
+
+  const dynamicLineTagInk = 'VAR barn_mended = false\nHi #speaker:barn #line:t.x\nHi #speaker:barn #line:{barn_mended:t.x|t.y}\n-> END\n';
+  assert.ok(
+    validateDialogue(dynamicLineTagInk, JSON.parse(compileInkSource(dynamicLineTagInk)), {speakers}).some(e => e.includes('dynamic expression')),
+    'Must reject dynamic expressions inside #line tags',
+  );
+
+  const dupSpeakerInk = 'Hi #speaker:who #speaker:barn #line:t.hi\n-> END\n';
+  assert.ok(
+    validateDialogue(dupSpeakerInk, JSON.parse(compileInkSource(dupSpeakerInk)), {speakers}).some(e => e.includes('multiple #speaker') || e.includes("Invalid #speaker 'who'")),
+    'Must reject duplicate/invalid #speaker tags on a single line',
+  );
+
   const condRootFallthrough = 'VAR barn_mended = false\nHi. #speaker:barn #line:test.crf #event:open.barn_request\n{barn_mended: -> END}\n';
   assert.ok(validateDialogue(condRootFallthrough, JSON.parse(compileInkSource(condRootFallthrough)), {speakers}).some(e => e.includes("without reaching explicit '-> END'")));
 

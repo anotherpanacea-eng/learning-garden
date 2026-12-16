@@ -182,12 +182,15 @@ function scanCompiledMutationsAndTags(compiledJson, allowedWorldVars, eventSet, 
     if (Array.isArray(node)) {
       let inTag = false;
       let tagBuf = '';
+      let tagHasDynamic = false;
       for (const item of node) {
-        if (item === '#') { inTag = true; tagBuf = ''; continue; }
+        if (item === '#') { inTag = true; tagBuf = ''; tagHasDynamic = false; continue; }
         if (item === '/#') {
           if (inTag) {
             const trimmed = tagBuf.trim();
-            if (/^line\s*:/i.test(trimmed)) {
+            if (tagHasDynamic) {
+              errors.push(`Compiled JSON contains dynamic expression inside Ink tag ('${trimmed}'); tags must be literal and static`);
+            } else if (/^line\s*:/i.test(trimmed)) {
               const id = trimmed.replace(/^line\s*:/i, '').trim();
               if (id) compiledLineCounts.set(id, (compiledLineCounts.get(id) ?? 0) + 1);
             } else if (/^event\s*:/i.test(trimmed)) {
@@ -199,10 +202,12 @@ function scanCompiledMutationsAndTags(compiledJson, allowedWorldVars, eventSet, 
           }
           inTag = false;
           tagBuf = '';
+          tagHasDynamic = false;
           continue;
         }
         if (inTag) {
           if (typeof item === 'string' && item.startsWith('^')) tagBuf += item.slice(1);
+          else tagHasDynamic = true;
           continue;
         }
         if (item === 'rnd' || item === 'srnd' || item === 'lrnd' || item === 'seq') {
@@ -459,6 +464,7 @@ function checkStaticInk(sourceText, allowedWorldVars, eventSet, errors) {
   let currentNode = '__root__';
   adj.set(currentNode, new Set());
   let currentKnot = null;
+  let currentStitch = null;
   let knotHasFirstStitch = false;
   let knotTerminatedBeforeStitch = false;
   let rootHasExplicitDivertOrEnd = false;
@@ -496,7 +502,11 @@ function checkStaticInk(sourceText, allowedWorldVars, eventSet, errors) {
       unsafeFlow = true;
       continue;
     }
-    // Check standalone or inline #event: tags against whitelist even on tag-only lines.
+    // Check standalone or inline #event: tags against whitelist even on tag-only lines,
+    // and reject dynamic expressions inside # tags (all #line/#speaker/#event tags must be literal and static).
+    if (/#[^#]*\{/.test(raw)) {
+      errors.push(`Line ${i + 1}: dynamic expressions inside # tags are disallowed; tags must be literal and static`);
+    }
     for (const em of raw.matchAll(/#event\s*:\s*([^\s#]+)/g)) {
       if (!eventSet.has(em[1])) {
         errors.push(`Line ${i + 1}: disallowed event '${em[1]}'`);
@@ -511,6 +521,7 @@ function checkStaticInk(sourceText, allowedWorldVars, eventSet, errors) {
     const knotMatch = raw.match(/^={2,}\s*([A-Za-z_][A-Za-z0-9_]*)\s*=*$/);
     if (knotMatch) {
       currentKnot = knotMatch[1];
+      currentStitch = null;
       currentNode = currentKnot;
       knotHasFirstStitch = false;
       knotTerminatedBeforeStitch = false;
@@ -519,7 +530,8 @@ function checkStaticInk(sourceText, allowedWorldVars, eventSet, errors) {
     }
     const stitchMatch = raw.match(/^=\s*([A-Za-z_][A-Za-z0-9_]*)\s*$/);
     if (stitchMatch && currentKnot) {
-      const stitchNode = `${currentKnot}.${stitchMatch[1]}`;
+      currentStitch = stitchMatch[1];
+      const stitchNode = `${currentKnot}.${currentStitch}`;
       if (!adj.has(stitchNode)) adj.set(stitchNode, new Set());
       // Ink enters a knot's first stitch automatically ONLY if the knot body did not already end!
       if (!knotHasFirstStitch) {
@@ -529,10 +541,11 @@ function checkStaticInk(sourceText, allowedWorldVars, eventSet, errors) {
       currentNode = stitchNode;
       continue;
     }
-    // Labelled gather at any depth e.g. `- (loop)` or `-- (again)` creates a divertable node.
+    // Labelled gather at any depth e.g. `- (loop)` or `-- (again)` creates a divertable node scoped to knot/stitch.
     const gatherMatch = raw.match(/^-+\s*\(([A-Za-z_][A-Za-z0-9_]*)\)/);
     if (gatherMatch) {
-      const gNode = currentKnot ? `${currentKnot}.${gatherMatch[1]}` : gatherMatch[1];
+      const scope = currentStitch ? `${currentKnot}.${currentStitch}` : currentKnot;
+      const gNode = scope ? `${scope}.${gatherMatch[1]}` : gatherMatch[1];
       if (!adj.has(gNode)) adj.set(gNode, new Set());
       adj.get(currentNode).add(gNode);
       currentNode = gNode;
@@ -578,8 +591,13 @@ function checkStaticInk(sourceText, allowedWorldVars, eventSet, errors) {
   }
 
   function resolveTarget(node, next) {
-    const prefix = node.includes('.') ? node.split('.')[0] : node;
-    return adj.has(next) ? next : `${prefix}.${next}`;
+    if (adj.has(next)) return next;
+    const parts = node.split('.');
+    for (let len = parts.length; len >= 1; len--) {
+      const candidate = `${parts.slice(0, len).join('.')}.${next}`;
+      if (adj.has(candidate)) return candidate;
+    }
+    return `${parts[0]}.${next}`;
   }
 
   // Detect any cycle in the knot/stitch/gather divert graph via 3-color DFS BEFORE running Ink!
@@ -661,6 +679,7 @@ export function validateDialogue(sourceText, compiledJson, {
 
   function walkCombo(worldVars, choicePath) {
     const runner = openDialogue(compiledJson, worldVars);
+    const seenInRun = new Set();
     let steps = 0;
     let choicePos = 0;
     while (steps++ < MAX_STEPS) {
@@ -672,6 +691,10 @@ export function validateDialogue(sourceText, compiledJson, {
         if (!step.lineId || !LINE_ID_RE.test(step.lineId)) {
           errors.push(`Spoken line missing valid #line:<id>: ${JSON.stringify(step.text)}`);
         } else {
+          if (seenInRun.has(step.lineId)) {
+            errors.push(`Duplicate #line:${step.lineId} emitted more than once in a single playthrough`);
+          }
+          seenInRun.add(step.lineId);
           if (seenLines.has(step.lineId) && seenLines.get(step.lineId) !== step.text) {
             errors.push(`Inconsistent text for #line:${step.lineId}`);
           }
@@ -680,12 +703,22 @@ export function validateDialogue(sourceText, compiledJson, {
         if (!step.speaker || !speakerSet.has(step.speaker)) {
           errors.push(`Invalid or missing #speaker for '${step.lineId ?? step.text}': '${step.speaker}'`);
         }
+        let speakerCount = 0;
+        let lineTagCount = 0;
         for (const tag of step.tags) {
-          if (tag.startsWith('event:')) {
+          if (tag.startsWith('speaker:')) {
+            speakerCount++;
+            const sp = tag.slice('speaker:'.length).trim();
+            if (!speakerSet.has(sp)) errors.push(`Invalid #speaker '${sp}' on '${step.lineId ?? step.text}'`);
+          } else if (tag.startsWith('line:')) {
+            lineTagCount++;
+          } else if (tag.startsWith('event:')) {
             const ev = tag.slice('event:'.length).trim();
             if (!eventSet.has(ev)) errors.push(`Unknown event '${ev}' on '${step.lineId ?? step.text}'`);
           }
         }
+        if (speakerCount > 1) errors.push(`Spoken line '${step.lineId ?? step.text}' has multiple #speaker tags`);
+        if (lineTagCount > 1) errors.push(`Spoken line '${step.lineId ?? step.text}' has multiple #line tags`);
       } else if (step.type === 'choices') {
         for (const opt of step.options) {
           if (!opt.text) {
@@ -694,17 +727,24 @@ export function validateDialogue(sourceText, compiledJson, {
           if (!opt.lineId || !LINE_ID_RE.test(opt.lineId)) {
             errors.push(`Choice missing valid #line:<id>: ${JSON.stringify(opt.text)}`);
           } else {
+            if (seenInRun.has(opt.lineId)) {
+              errors.push(`Duplicate #line:${opt.lineId} emitted more than once in a single playthrough`);
+            }
+            seenInRun.add(opt.lineId);
             if (seenLines.has(opt.lineId) && seenLines.get(opt.lineId) !== opt.text) {
               errors.push(`Inconsistent choice text for #line:${opt.lineId}`);
             }
             seenLines.set(opt.lineId, opt.text);
           }
+          let optLineTags = 0;
           for (const tag of opt.tags ?? []) {
+            if (tag.startsWith('line:')) optLineTags++;
             if (tag.startsWith('event:')) {
               const ev = tag.slice('event:'.length).trim();
               errors.push(`Choice '${opt.lineId ?? opt.text}' must not carry #event:${ev}; attach events to spoken lines`);
             }
           }
+          if (optLineTags > 1) errors.push(`Choice '${opt.lineId ?? opt.text}' has multiple #line tags`);
         }
         if (choicePos < choicePath.length) {
           const ok = runner.choose(choicePath[choicePos++]);

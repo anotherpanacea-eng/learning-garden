@@ -47,10 +47,15 @@ export function attachDialogue({
     if (statusEl) statusEl.textContent = '';
   }
 
-  function restoreFocus(target) {
+  function focusVisible(target) {
     if (target && typeof target.focus === 'function' && target.isConnected && !target.hidden) {
-      target.focus({preventScroll: true});
+      target.focus();
+      target.scrollIntoView?.({block: 'nearest', inline: 'nearest'});
     }
+  }
+
+  function restoreFocus(target) {
+    focusVisible(target);
   }
 
   function close({returnFocus = true} = {}) {
@@ -98,7 +103,7 @@ export function attachDialogue({
       choicesEl.hidden = true;
       nextBtn.hidden = false;
       hearBtn.hidden = false;
-      textEl.focus({preventScroll: true});
+      focusVisible(textEl);
     } else if (step.type === 'choices') {
       activeLine = null;
       choicesEl.replaceChildren();
@@ -116,7 +121,7 @@ export function attachDialogue({
         });
         choicesEl.append(btn);
       }
-      choicesEl.firstElementChild?.focus({preventScroll: true});
+      focusVisible(choicesEl.firstElementChild);
     } else {
       finish(step.events);
     }
@@ -151,7 +156,7 @@ export function attachDialogue({
       textEl.textContent = 'Conversation isn’t ready right now.';
       nextBtn.hidden = true;
       hearBtn.hidden = true;
-      textEl.focus({preventScroll: true});
+      focusVisible(textEl);
       return false;
     }
   }

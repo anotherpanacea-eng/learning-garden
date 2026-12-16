@@ -73,6 +73,40 @@ def check_responsive_and_dialogue(browser, origin):
         assert not errors, errors
         context.close()
 
+    # Landscape 568x320 keyboard focus visibility regression: focusing text & first choice scrolls into visible dialog!
+    l_ctx = browser.new_context(viewport={'width': 568, 'height': 320}, service_workers='block', has_touch=True)
+    l_page = l_ctx.new_page()
+    l_page.set_default_timeout(12000)
+    l_errors = []
+    l_page.on('pageerror', lambda err: l_errors.append(str(err)))
+    l_page.goto(origin + '/world/')
+    walking['start_visit'](l_page)
+    reach(l_page, 264, 408, 'Talk to the neighbour')
+    expect(l_page.locator('#barn-request')).to_be_visible()
+    l_page.locator('#barn-talk').focus()
+    l_page.keyboard.press('Enter')
+    expect(l_page.locator('#dialogue-text')).to_contain_text('Can you help mend my barn roof')
+    text_vis = l_page.evaluate("""() => {
+        const d = document.getElementById('barn-request').getBoundingClientRect();
+        const el = document.activeElement;
+        const r = el.getBoundingClientRect();
+        return {id: el.id, top: r.top, bottom: r.bottom, dTop: d.top, dBottom: d.bottom, vh: window.innerHeight};
+    }""")
+    assert text_vis['id'] == 'dialogue-text', text_vis
+    assert text_vis['top'] >= text_vis['dTop'] - 2 and text_vis['bottom'] <= min(text_vis['dBottom'], text_vis['vh']) + 2, f'Focused dialogue text clipped at 568x320: {text_vis}'
+    l_page.keyboard.press('Enter')
+    expect(l_page.locator('#dialogue-choices button')).to_have_count(2)
+    choice_vis = l_page.evaluate("""() => {
+        const d = document.getElementById('barn-request').getBoundingClientRect();
+        const el = document.activeElement;
+        const r = el.getBoundingClientRect();
+        return {tag: el.tagName, lineId: el.dataset?.lineId, top: r.top, bottom: r.bottom, dTop: d.top, dBottom: d.bottom, vh: window.innerHeight};
+    }""")
+    assert choice_vis['tag'] == 'BUTTON' and choice_vis['lineId'], choice_vis
+    assert choice_vis['top'] >= choice_vis['dTop'] - 2 and choice_vis['bottom'] <= min(choice_vis['dBottom'], choice_vis['vh']) + 2, f'Focused choice scrolled out of visible dialog at 568x320: {choice_vis}'
+    assert not l_errors, l_errors
+    l_ctx.close()
+
 
 def check_branches_cutscene_and_repaint(browser, origin):
     context = browser.new_context(viewport={'width': 1024, 'height': 768}, service_workers='block', has_touch=True)

@@ -94,7 +94,8 @@ export function attachCutscene({
         lineEl.textContent = step.text;
         nextBtn.hidden = false;
         hearBtn.hidden = false;
-        lineEl.focus({preventScroll: true});
+        lineEl.focus();
+        lineEl.scrollIntoView?.({block: 'nearest', inline: 'nearest'});
         return;
       }
       activeLine = null;
