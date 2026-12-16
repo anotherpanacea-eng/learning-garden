@@ -124,6 +124,16 @@ Hello. #speaker:pip #line:s.ok
   const e11 = [];
   validateCompiledInkExact('cafe-branch-cycle.ink', new Map(), cafeMut, speakers, e11);
   assert.ok(e11.some(e => e.includes('compiled cyclic divert')), 'Must catch compiled cycle inside conditional b container');
+
+  // Relative self-loop `{"->": ".^"}` (what inkjs compiles `-> door_note` inside `door_note` to!).
+  const cafeSelf = JSON.parse(readFileSync(fileURLToPath(new URL('../dist/world/content/dialogue/acts36/cafe.ink.json', import.meta.url)), 'utf8'));
+  const dn = cafeSelf.root[2].door_note;
+  const endIdx = dn.indexOf('end');
+  assert.ok(endIdx >= 0);
+  dn[endIdx] = {'->': '.^'};
+  const e12 = [];
+  validateCompiledInkExact('cafe-relative-self.ink', new Map(), cafeSelf, speakers, e12);
+  assert.ok(e12.some(e => e.includes('compiled cyclic divert')), 'Must catch compiled relative .^ self-loop');
 }
 
 // Negative 5: duplicate cutscene ID & invalid marker stop caught.

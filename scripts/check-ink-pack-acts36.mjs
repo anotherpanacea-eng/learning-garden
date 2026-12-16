@@ -112,19 +112,60 @@ export function validateCompiledInkExact(file, extractedOrdered, compiledJson, s
     errors.push(`${file}: compiled JSON must be Ink v21 with root array`);
     return;
   }
-  // Compiled-JSON divert DFS cycle guard (syntax-independent).
+  // Compiled-JSON divert DFS cycle guard (syntax-independent, including relative .^ self/backward loops).
   const cAdj = new Map([['__root__', new Set()]]);
-  function walkDiverts(node, owner = '__root__') {
+  function resolveRelativeTarget(pathStack, target, owner) {
+    // Ink relative path: e.g. '.^', '.^.b', '.^.^.^.5', '.^.^.other_knot'.
+    const parts = target.split('.').filter(Boolean);
+    const last = parts[parts.length - 1];
+    // Forward compiler jumps into a child sub-block (b/f/c-/g-/s) are not knot-level loops.
+    if (last && (last === 'b' || last === 'f' || last === 's' || last.startsWith('c-') || last.startsWith('g-'))) {
+      return null;
+    }
+    // Count parent hops (^). Note: the first '^' exits the divert object to its containing array.
+    let ups = 0;
+    while (ups < parts.length && parts[ups] === '^') ups++;
+    const rest = parts.slice(ups);
+    // Walk up container frames in pathStack (each frame is {kind: 'array'|'named', name, idx}).
+    let depth = pathStack.length - ups;
+    if (depth < 0) depth = 0;
+    if (rest.length === 0) {
+      // Pure '.^' / '.^.^' jumps back to the start of the enclosing container -> loop in current owner!
+      return owner;
+    }
+    // Jump to a sibling numeric index inside an enclosing array: forward if targetIdx > currentIdx, backward loop otherwise!
+    if (rest.length === 1 && /^\d+$/.test(rest[0])) {
+      const targetIdx = Number(rest[0]);
+      const frame = pathStack[depth];
+      if (frame && frame.kind === 'array' && targetIdx > frame.idx) return null;
+      return owner;
+    }
+    // Otherwise resolve remaining named path segments (e.g. sibling stitch/knot).
+    const namedTail = rest.filter(seg => !/^\d+$/.test(seg) && seg !== 'b' && seg !== 'f' && !seg.startsWith('c-') && !seg.startsWith('g-'));
+    return namedTail.length ? namedTail.join('.') : owner;
+  }
+  function walkDiverts(node, owner = '__root__', pathStack = []) {
     if (Array.isArray(node)) {
-      for (const item of node) if (item && typeof item === 'object') walkDiverts(item, owner);
+      for (let idx = 0; idx < node.length; idx++) {
+        const item = node[idx];
+        if (item && typeof item === 'object') {
+          walkDiverts(item, owner, [...pathStack, {kind: 'array', idx}]);
+        }
+      }
       return;
     }
     if (node && typeof node === 'object') {
       if (typeof node['->'] === 'string' && !node.var) {
         const t = node['->'];
-        if (!t.startsWith('.^') && !t.includes('.c-') && !t.includes('.g-')) {
+        let resolved = null;
+        if (t.startsWith('.')) {
+          resolved = resolveRelativeTarget(pathStack, t, owner);
+        } else if (!t.includes('.c-') && !t.includes('.g-')) {
+          resolved = t;
+        }
+        if (resolved) {
           if (!cAdj.has(owner)) cAdj.set(owner, new Set());
-          cAdj.get(owner).add(t);
+          cAdj.get(owner).add(resolved);
         }
       }
       for (const [k, v] of Object.entries(node)) {
@@ -132,12 +173,12 @@ export function validateCompiledInkExact(file, extractedOrdered, compiledJson, s
           const isInternal = k === 'b' || k === 'f' || k === 'global decl' || k === 'listDefs' || k.startsWith('#') || k.startsWith('c-') || k.startsWith('g-');
           const nextOwner = !isInternal ? (owner === '__root__' ? k : `${owner}.${k}`) : owner;
           if (!isInternal && !cAdj.has(nextOwner)) cAdj.set(nextOwner, new Set());
-          walkDiverts(v, nextOwner);
+          walkDiverts(v, nextOwner, [...pathStack, {kind: 'named', name: k}]);
         }
       }
     }
   }
-  walkDiverts(compiledJson.root, '__root__');
+  walkDiverts(compiledJson.root, '__root__', []);
   const cCol = new Map();
   function cDfs(n, trail) {
     cCol.set(n, 1);
