@@ -35,7 +35,7 @@
   "five_tests": {
     "need": {
       "status": "met",
-      "evidence": "Watching the night sky from the ridge helps orient Willowbank's calendar.",
+      "evidence": "Ember's glow makes faint stars hard to spot from town, motivating a clear roof-top sky-watching night.",
       "path": "docs/specs/141-sky-watching-night.md"
     },
     "handle": {

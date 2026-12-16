@@ -12,7 +12,7 @@
     },
     "handle": {
       "status": "met",
-      "evidence": "Child moves the lamp along stops and lifts Wick to cast shadows while hat placement follows projection automatically in dist/world/shadow-core.mjs.",
+      "evidence": "Child moves the lamp along stops to aim projected hats, and lifting Wick clears the shadow (preventing casting) while returning Wick restores projection in dist/world/shadow.mjs & dist/world/shadow-core.mjs.",
       "path": "dist/world/shadow-core.mjs"
     },
     "demonstration": {

@@ -22,7 +22,7 @@
     },
     "different_use": {
       "status": "met",
-      "evidence": "One shared vertical-scale gesture serves two distinct contexts: Old Marsh hat height and Vadoalto parcel storm mark.",
+      "evidence": "One shared vertical-scale gesture serves two distinct contexts: comparing morning and later water levels at Old Marsh to recover the hat (dist/world/reed.mjs) and marking Vadoalto parcel storm lines.",
       "path": "dist/world/marsh-scene.mjs"
     },
     "lasts": {

@@ -7,7 +7,7 @@
   "tests": {
     "need": {
       "status": "met",
-      "evidence": "Ember needs drinks poured for two late ducks arriving at the Story Loft interval after the birthday party.",
+      "evidence": "At the Story Loft, Dot asks for drinks for two late ducks using Ember's recipe (available directly even without a prior birthday offer, dist/world/loft.mjs).",
       "path": "dist/world/loft.mjs"
     },
     "handle": {
