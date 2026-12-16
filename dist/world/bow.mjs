@@ -25,9 +25,16 @@ function colourWithShape(colour) {
 
 export function attachBow(round, farms, audio, onBowChanged) {
   const dialog = byId('bow-dialog');
+  const soundBtn = byId('bow-sound');
   const canvas = byId('bow-canvas');
   const status = byId('bow-status');
   const playArea = byId('bow-play-area');
+
+  // Spec 678 §6: clone the shared sound SVG icon from #mute-world into #bow-sound.
+  const worldMute = byId('mute-world');
+  if (worldMute && soundBtn && !soundBtn.firstElementChild) {
+    soundBtn.innerHTML = worldMute.innerHTML;
+  }
   const borrowBtn = byId('bow-borrow');
   const stripEl = byId('bow-strip');
   const foldedEl = byId('bow-folded');
@@ -95,12 +102,19 @@ export function attachBow(round, farms, audio, onBowChanged) {
     );
   }
 
+  function focusControl(el) {
+    if (!el || !dialog.open) return;
+    el.focus();
+    el.scrollIntoView({block: 'nearest', inline: 'nearest'});
+  }
+
   // Spec 678 §7: whenever an action disables or hides the focused button, move focus to
   // the nearest enabled control in DOM tab order — never to document.body.
   function keepFocus(previousButton) {
     if (!dialog.open) return;
     const active = document.activeElement;
     if (active && dialog.contains(active) && !active.disabled && !active.hidden && !active.closest('[hidden]')) {
+      active.scrollIntoView({block: 'nearest', inline: 'nearest'});
       return;
     }
     const all = Array.from(dialog.querySelectorAll('button'));
@@ -109,13 +123,13 @@ export function attachBow(round, farms, audio, onBowChanged) {
     const fromIdx = previousButton ? all.indexOf(previousButton) : -1;
     if (fromIdx >= 0) {
       for (let i = fromIdx + 1; i < all.length; i++) {
-        if (enabled.includes(all[i])) { all[i].focus({preventScroll: true}); return; }
+        if (enabled.includes(all[i])) { focusControl(all[i]); return; }
       }
       for (let i = fromIdx - 1; i >= 0; i--) {
-        if (enabled.includes(all[i])) { all[i].focus({preventScroll: true}); return; }
+        if (enabled.includes(all[i])) { focusControl(all[i]); return; }
       }
     }
-    enabled[0].focus({preventScroll: true});
+    focusControl(enabled[0]);
   }
 
   function paintScene(extra = {}) {
@@ -139,24 +153,36 @@ export function attachBow(round, farms, audio, onBowChanged) {
     return slide(BRAMBLE_STRIP, 1);
   }
 
+  // Spec 678 §4 step 4: render the strip bent end-to-end into a connected loop with partners aligned.
   function renderFoldView(foldResult, el) {
     el.replaceChildren();
+    const loop = document.createElement('div');
+    loop.className = 'bow-loop';
+    const columns = document.createElement('div');
+    columns.className = 'bow-loop-pairs';
     foldResult.pairs.forEach(([a, b], i) => {
       const pair = document.createElement('div');
       pair.className = 'bow-pair' + (a === b ? ' matched' : '');
       pair.setAttribute('aria-label', `Pair ${i + 1}: ${colourWithShape(a)} and ${colourWithShape(b)}${a === b ? ', match' : ''}`);
       pair.innerHTML =
         `<span class="bow-chip" data-colour="${a}">${shapeSvg(a)}${cap(a)}</span>` +
-        `<span aria-hidden="true">${a === b ? '=' : '·'}</span>` +
+        `<span class="bow-link" aria-hidden="true">${a === b ? '★' : '↕'}</span>` +
         `<span class="bow-chip" data-colour="${b}">${shapeSvg(b)}${cap(b)}</span>`;
-      el.append(pair);
+      columns.append(pair);
     });
+    loop.append(columns);
+    const bend = document.createElement('div');
+    bend.className = 'bow-bend';
     if (foldResult.knot) {
       const knot = document.createElement('span');
       knot.className = 'bow-knot';
       knot.innerHTML = `Knot: ${shapeSvg(foldResult.knot)}${cap(foldResult.knot)}`;
-      el.append(knot);
+      bend.append(knot);
+    } else {
+      bend.innerHTML = '<span class="bow-bend-arc" aria-hidden="true">↩</span>';
     }
+    loop.append(bend);
+    el.append(loop);
   }
 
   function renderStripInto(targetEl, squares, interactive) {
@@ -330,9 +356,9 @@ export function attachBow(round, farms, audio, onBowChanged) {
       if (!announcedAllRound && !canAnySlideMatch(copy)) {
         announcedAllRound = true;
         if (isAlternatingTwoColour(copy)) {
-          line = `${cap(copy[0])} and ${copy[1]} take turns, so the fold always meets ${copy[0]} with ${copy[1]}.`;
+          line += ` ${cap(copy[0])} and ${copy[1]} take turns, so the fold always meets ${copy[0]} with ${copy[1]}.`;
         } else {
-          line = 'All the way round, and no colour met itself.';
+          line += ' All the way round, and no colour met itself.';
         }
         line += canMagpieHelp(copy) ? ' The magpie might help.' : ' Try my strip. It has every colour.';
       }
@@ -356,7 +382,7 @@ export function attachBow(round, farms, audio, onBowChanged) {
     selectedIdx = Math.min(selectedIdx, copy.length - 1);
     say('Morning game! Choose a square and select Lend this one.');
     render(trigger);
-    lendBtn.focus({preventScroll: true});
+    focusControl(lendBtn);
   }
 
   function doLend(trigger) {
@@ -470,7 +496,7 @@ export function attachBow(round, farms, audio, onBowChanged) {
     choosingTie = true;
     say('Which colour shows?');
     render(trigger);
-    tieChoicesEl.firstElementChild?.focus({preventScroll: true});
+    focusControl(tieChoicesEl.firstElementChild);
   }
 
   function showDemoStep(step) {
@@ -484,7 +510,8 @@ export function attachBow(round, farms, audio, onBowChanged) {
     if (step === 0) pluck('gold');
     else if (step === 1) pluck('blue');
     else audio.playSound(494, 587, .18);
-    render(demoStep >= 2 ? helpBtn : demoNextBtn);
+    render();
+    focusControl(demoStep >= 2 ? helpBtn : demoNextBtn);
   }
 
   function toggleHelp() {
@@ -492,12 +519,12 @@ export function attachBow(round, farms, audio, onBowChanged) {
     demoActive = !demoActive;
     if (!demoActive) {
       say(savedStatus || openingLine(copy, false), false);
-      render(helpBtn);
-      helpBtn.focus({preventScroll: true});
+      render();
+      focusControl(helpBtn);
       return;
     }
     showDemoStep(0);
-    helpBtn.focus({preventScroll: true});
+    focusControl(helpBtn);
   }
 
   function close() {
@@ -535,7 +562,7 @@ export function attachBow(round, farms, audio, onBowChanged) {
     if (btn.dataset.sqIndex !== undefined) {
       selectedIdx = Number(btn.dataset.sqIndex);
       render(btn);
-      stripEl.querySelector(`[data-sq-index="${selectedIdx}"]`)?.focus({preventScroll: true});
+      focusControl(stripEl.querySelector(`[data-sq-index="${selectedIdx}"]`));
       return;
     }
     if (btn.dataset.aim) {
@@ -575,7 +602,7 @@ export function attachBow(round, farms, audio, onBowChanged) {
     dialog.showModal();
     dialog.scrollTop = 0;
     loadStrip(initial, openingLine(initial, !hasSavedTune));
-    borrowBtn.focus({preventScroll: true});
+    focusControl(borrowBtn);
   }
 
   return {open, close};

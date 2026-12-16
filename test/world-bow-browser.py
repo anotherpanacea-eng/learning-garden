@@ -52,8 +52,15 @@ def play(page, context, origin):
     expect(page.locator('#offline-message')).to_have_text('This world is ready offline.', timeout=15000)
     page.keyboard.press('Escape')
 
-    # 1. Temporary farm with no saved tune borrows Bramble's strip; tying promises visit-only ("I'll wear it all day!")
+    # 1. Temporary farm with no saved tune borrows Bramble's strip; sound button has cloned SVG & toggles cleanly; tying promises visit-only ("I'll wear it all day!")
     dlg = open_gate_bow(page)
+    sound_btn = page.locator('#bow-sound')
+    expect(sound_btn.locator('svg')).to_have_count(1)
+    expect(sound_btn).to_have_attribute('aria-pressed', 'false')
+    sound_btn.tap()
+    expect(sound_btn).to_have_attribute('aria-pressed', 'true')
+    sound_btn.tap()
+    expect(sound_btn).to_have_attribute('aria-pressed', 'false')
     expect(page.locator('#bow-status')).to_contain_text('Borrow mine.')
     page.locator('#bow-fold').tap()
     expect(page.locator('#bow-status')).to_contain_text('Gold (diamond) meets gold.')
@@ -91,6 +98,7 @@ def play(page, context, origin):
     expect(page.locator('#bow-status')).to_contain_text('Your tune stays on the gate.')
     for _ in range(8):
         page.locator('#bow-slide-next').tap()
+    expect(page.locator('#bow-status')).to_contain_text('First square is now')
     expect(page.locator('#bow-status')).to_contain_text('Red and blue take turns, so the fold always meets red with blue.')
     expect(page.locator('#bow-status')).to_contain_text('The magpie might help.')
     for _ in range(3):
@@ -129,6 +137,7 @@ def play(page, context, origin):
     expect(page.locator('#bow-status')).to_contain_text('Now blue meets blue.')
     page.locator('#bow-demo-next').tap()
     expect(page.locator('#bow-status')).to_contain_text('magpie can help')
+    expect(help_btn).to_be_focused()
     help_btn.tap()
     expect(help_btn).to_be_focused()
     assert strip_colours(page) == before_help, 'Show me mutated player strip'
@@ -136,19 +145,36 @@ def play(page, context, origin):
     page.locator('#bow-slide-next').tap()
     page.locator('#bow-fold').tap()
     expect(page.locator('#bow-status')).to_contain_text('It’s the same both ways!')
+    expect(page.locator('#bow-folded .bow-loop')).to_have_count(1)
     # Reduced-motion wag takes 1 square, Next square steps the remaining 5 and announces backwards mirror match
     page.locator('#bow-wag').tap()
     expect(page.locator('#bow-status')).to_contain_text('Square 6 unties')
     for _ in range(5):
         page.locator('#bow-next-square').tap()
     expect(page.locator('#bow-status')).to_contain_text('backwards tune sounds just the same')
-    # Tie choosing Red
+    # Verify tie choices scroll into visible bounds on short landscape (568x320)
+    page.set_viewport_size({'width': 568, 'height': 320})
     page.locator('#bow-tie').tap()
     expect(page.locator('#bow-status')).to_contain_text('Which colour shows?')
+    in_bounds = page.evaluate('''() => {
+      const d = document.getElementById("bow-dialog").getBoundingClientRect();
+      const a = document.activeElement.getBoundingClientRect();
+      return a.top >= d.top - 1 && a.bottom <= d.bottom + 1;
+    }''')
+    assert in_bounds, 'first tie choice focused offscreen at 568x320'
     page.locator('[data-tie-colour="red"]').tap()
     expect(page.locator('#bow-status')).to_contain_text('wearing his red bow')
 
-    # Responsive 320px portrait & 568x320 landscape checks
+    # Verify Show me return scrolls Back to my bow into visible bounds at 320x568 & zero horizontal overflow
+    page.set_viewport_size({'width': 320, 'height': 568})
+    help_btn.tap()
+    help_btn.tap()
+    help_in_bounds = page.evaluate('''() => {
+      const d = document.getElementById("bow-dialog").getBoundingClientRect();
+      const a = document.activeElement.getBoundingClientRect();
+      return a.top >= d.top - 1 && a.bottom <= d.bottom + 1;
+    }''')
+    assert help_in_bounds, 'Help button focused offscreen at 320x568 after Show me'
     for vw, vh in [(320, 568), (568, 320)]:
         page.set_viewport_size({'width': vw, 'height': vh})
         overflow = page.evaluate('() => { const d = document.getElementById("bow-dialog"); return d.scrollWidth > d.clientWidth + 2; }')

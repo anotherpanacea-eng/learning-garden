@@ -42,10 +42,10 @@ export function slide(squares, by = 1) {
   return squares.slice(shift).concat(squares.slice(0, shift));
 }
 
-// Remove one square; a one-square strip is returned unchanged (the magpie hands it back).
+// Remove one square; a one-square strip is returned unchanged (exact same array reference, Spec 678 §4).
 export function lend(squares, index) {
   if (!validSquares(squares) || !Number.isInteger(index) || index < 0 || index >= squares.length) return null;
-  if (squares.length === 1) return [...squares];
+  if (squares.length === 1) return squares;
   return squares.filter((_, i) => i !== index);
 }
 
@@ -95,6 +95,7 @@ export function isAlternatingTwoColour(squares) {
 // Spec 678 §6: first colour in red, blue, gold order != tiedBow that `reach` can make shine;
 // if none can shine on this copy, the first colour != tiedBow with via: null.
 export function reactionTarget(squares, tiedBow) {
+  if (!validSquares(squares)) return null;
   const candidates = colours.filter(c => c !== tiedBow);
   for (const colour of candidates) {
     const via = reach(squares, colour);

@@ -94,11 +94,26 @@
 .bow-sq.unwound { opacity: .38; text-decoration: line-through; }
 .bow-sq.active-wag { outline: 3px solid #226153; outline-offset: 1px; }
 .bow-sq svg, .bow-mark { width: 16px; height: 16px; flex: none; }
-.bow-pair {
+.bow-loop {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
-  padding: 4px 7px;
+  gap: 8px;
+  padding: 6px 12px 6px 8px;
+  border-radius: 16px 40px 40px 16px;
+  border: 3px solid #6b3c3c;
+  background: #fff6dc;
+}
+.bow-loop-pairs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.bow-pair {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 4px 6px;
   border-radius: 12px;
   background: #fff8de;
   border: 2px solid #9f6a3c;
@@ -108,6 +123,14 @@
   border-color: #226153;
   box-shadow: 0 0 0 2px #ffd859;
 }
+.bow-link { font-size: .85rem; line-height: 1; color: #226153; font-weight: bold; }
+.bow-bend {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding-left: 4px;
+}
+.bow-bend-arc { font-size: 1.35rem; color: #6b3c3c; font-weight: bold; }
 .bow-chip {
   display: inline-flex;
   align-items: center;

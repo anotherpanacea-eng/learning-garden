@@ -1,6 +1,6 @@
 /* Generated for dist/world by scripts/build-world-offline.mjs. */
 const generation = {
-  "fingerprint": "f921d8e5a4b842e4a08664a2378ecc9bac80a2d732ea1152343bf675358a33d2",
+  "fingerprint": "4ff893d4b0d5ade835cc2c675d8f07e14c3b81827ed60712c45e0cda2c076abf",
   "assets": [
     [
       "../act-two-content.mjs",
@@ -152,15 +152,15 @@ const generation = {
     ],
     [
       "bow-core.mjs",
-      "6e353cb4dfe70d54443bbbdee0778aa483ada79e8784ad89de620ca544334690"
+      "b3945eefa29a763953a12c557daf3d9d301c583ea6ca481b63bffc34251a343d"
     ],
     [
       "bow.css",
-      "5f2da95c49873034843303d0523a278cc5e8705c41d519306dac6c186a76a79b"
+      "bb86d1bfe79af756fa521ac183b2182e9afa726de279896b4549ad6062120189"
     ],
     [
       "bow.mjs",
-      "55bbd8ba8cddbdee439ce14210d7327ae54c249b71b73d8e48396664ee2a468f"
+      "f91786f3a2f6bd0b5c47a9188ab3aef8b955279494eecf2434e96dd46741380f"
     ],
     [
       "breakfast-stage.mjs",
@@ -588,7 +588,7 @@ const generation = {
     ],
     [
       "ribbon-scene.mjs",
-      "c399083a3e0fae401431dcfc6266e201bf8eb6c3da74abef504ce79caa5c09e3"
+      "b0baacc797ea9a2e665a9fe2a82f0e940dcad6b1500413dca4612b5b0549a4d7"
     ],
     [
       "river-picture.mjs",

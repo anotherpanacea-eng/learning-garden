@@ -57,7 +57,7 @@ assert.deepEqual(foldBow(rb4NoFirstRed), {
   matches: ['blue', 'red'], knot: 'red', mirror: true,
 });
 const oneGold = ['gold'];
-assert.deepEqual(lend(oneGold, 0), ['gold']);
+assert.equal(lend(oneGold, 0), oneGold, 'lend on 1-square strip returns exact same array reference');
 assert.deepEqual(foldBow(lend(oneGold, 0)), {
   pairs: [], matches: [], knot: 'gold', mirror: true,
 });
@@ -155,6 +155,8 @@ assert.equal(foldBow(sparse), null);
 assert.equal(slide(sparse, 1), null);
 assert.equal(lend(sparse, 0), null);
 assert.equal(reach(sparse, 'red'), null);
+assert.equal(reactionTarget(sparse, 'red'), null, 'reactionTarget rejects sparse strip');
+assert.equal(reactionTarget([], 'red'), null, 'reactionTarget rejects empty strip');
 assert.equal(foldBow([]), null);
 assert.equal(foldBow(Array(10).fill('red')), null);
 assert.equal(foldBow(['purple']), null);

@@ -240,7 +240,7 @@ export function createRibbonScene(canvas) {
       oval(0, -14, 52, 9, '#bceef7', null);
       if (mirror) {
         oval(-8, -14, 12, 5, '#ffb75c', '#8b4e24', 1.6);
-        at(16, -14, .28, 0, () => bow(bowColour || 'gold'));
+        if (bowColour) at(16, -14, .28, 0, () => bow(bowColour));
         glint(-28, -22, .6, '#fffce0');
         glint(34, -20, .7, '#fffce0');
       }
