@@ -246,6 +246,29 @@ Hello. #speaker:pip #line:s.ok
   const e29 = [];
   validateCompiledInkExact('cafe-hybrid.ink', new Map(), hybridMut, speakers, e29);
   assert.ok(e29.some(e => e.includes('unsupported compiled instruction')), 'Must reject combined -> and * object');
+
+  // Pass 14 regressions: disallowed 'out' opcode / bare {42}, divert into global decl, and undeclared VAR? read!
+  const outOpMut = loadCafe();
+  outOpMut.root[2].act_3.unshift('ev', 42, 'out', '/ev');
+  const e30 = [];
+  validateCompiledInkExact('cafe-out.ink', new Map(), outOpMut, speakers, e30);
+  assert.ok(e30.some(e => e.includes("disallowed compiled opcode 'out'")), 'Must reject compiled out opcode');
+
+  const e30s = [];
+  checkInkStatic('bare-expr.ink', '-> start\n=== start ===\n{42}\nRest. #speaker:pip #line:a36.be1\n-> END\n', speakers, e30s);
+  assert.ok(e30s.some(e => e.includes('bare inline expression output')), 'Must reject bare {42} inline expression output');
+
+  const gdDivert = loadCafe();
+  gdDivert.root[0][0] = {'->': 'global decl'};
+  const e31 = [];
+  validateCompiledInkExact('cafe-gd.ink', new Map(), gdDivert, speakers, e31);
+  assert.ok(e31.some(e => e.includes("divert into 'global decl'")), 'Must reject divert into global decl');
+
+  const badVarRead = loadCafe();
+  badVarRead.root[2].start.unshift('ev', {'VAR?': 'undeclared'}, '/ev');
+  const e32 = [];
+  validateCompiledInkExact('cafe-badvar.ink', new Map(), badVarRead, speakers, e32, new Set(['act_3_started']));
+  assert.ok(e32.some(e => e.includes("undeclared or disallowed compiled variable read")), 'Must reject undeclared VAR? read');
 }
 
 // Negative 5: duplicate cutscene ID & invalid marker stop caught.

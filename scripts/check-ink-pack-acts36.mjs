@@ -107,7 +107,7 @@ export function inspectCompiledInkJson(compiledJson) {
   return {tagTokens, records};
 }
 
-export function validateCompiledInkExact(file, extractedOrdered, compiledJson, speakers, errors) {
+export function validateCompiledInkExact(file, extractedOrdered, compiledJson, speakers, errors, declaredVars = null) {
   if (!compiledJson || compiledJson.inkVersion !== 21 || !Array.isArray(compiledJson.root)) {
     errors.push(`${file}: compiled JSON must be Ink v21 with root array`);
     return;
@@ -199,9 +199,12 @@ export function validateCompiledInkExact(file, extractedOrdered, compiledJson, s
       if (!cfg.has(nodeId)) cfg.set(nodeId, new Set());
       const item = arr[i];
       if (item === 'end' || item === 'done') continue;
-      if (item === '->->' || item === '~ret') {
-        errors.push(`${file}: compiled return instruction '${item}' is disallowed`);
-        continue;
+      if (typeof item === 'string' && !item.startsWith('^') && item !== '\n') {
+        const allowedOps = new Set(['ev', '/ev', 'str', '/str', '#', '/#', 'nop', '==', '!=', '&&', '||', '!']);
+        if (!allowedOps.has(item)) {
+          errors.push(`${file}: disallowed compiled opcode '${item}'`);
+          continue;
+        }
       }
       if (Array.isArray(item)) {
         const childCanon = arrayToCanon.get(item);
@@ -216,9 +219,23 @@ export function validateCompiledInkExact(file, extractedOrdered, compiledJson, s
           errors.push(`${file}: unsupported compiled instruction object shape '${shape}'`);
           continue;
         }
-        if ('VAR=' in item && cPath !== 'global decl' && !cPath.startsWith('global decl.')) {
-          errors.push(`${file}: compiled variable assignment 'VAR=${item['VAR=']}' outside global decl is disallowed`);
-          continue;
+        if ('VAR?' in item) {
+          const vname = item['VAR?'];
+          if (typeof vname !== 'string' || !ALLOWED_ACT36_VARS.has(vname) || (declaredVars && !declaredVars.has(vname))) {
+            errors.push(`${file}: undeclared or disallowed compiled variable read 'VAR?=${vname}'`);
+            continue;
+          }
+        }
+        if ('VAR=' in item) {
+          const vname = item['VAR='];
+          if (cPath !== 'global decl' && !cPath.startsWith('global decl.')) {
+            errors.push(`${file}: compiled variable assignment 'VAR=${vname}' outside global decl is disallowed`);
+            continue;
+          }
+          if (typeof vname !== 'string' || !ALLOWED_ACT36_VARS.has(vname) || (declaredVars && !declaredVars.has(vname))) {
+            errors.push(`${file}: undeclared or disallowed compiled variable declaration 'VAR=${vname}'`);
+            continue;
+          }
         }
         if ('->' in item) {
           if (typeof item['->'] !== 'string' || !item['->']) {
@@ -227,6 +244,11 @@ export function validateCompiledInkExact(file, extractedOrdered, compiledJson, s
           }
           const resolved = resolveInkTarget([...cParts, String(i)], item['->']);
           if (resolved) {
+            const inGlobalDecl = cPath === 'global decl' || cPath.startsWith('global decl.');
+            if (!inGlobalDecl && (resolved.container === 'global decl' || resolved.container.startsWith('global decl.'))) {
+              errors.push(`${file}: divert into 'global decl' is disallowed`);
+              continue;
+            }
             addCfgEdge(nodeId, `${resolved.container}/${resolved.idx}`);
           } else {
             errors.push(`${file}: unresolved or out-of-bounds compiled divert target '${item['->']}'`);
@@ -241,6 +263,10 @@ export function validateCompiledInkExact(file, extractedOrdered, compiledJson, s
           }
           const resolved = resolveInkTarget([...cParts, String(i)], item['*']);
           if (resolved) {
+            if (resolved.container === 'global decl' || resolved.container.startsWith('global decl.')) {
+              errors.push(`${file}: choice divert into 'global decl' is disallowed`);
+              continue;
+            }
             addCfgEdge(nodeId, `${resolved.container}/${resolved.idx}`);
           } else {
             errors.push(`${file}: unresolved compiled choice target '${item['*']}'`);
@@ -375,6 +401,11 @@ export function checkInkStatic(file, src, speakers, errors) {
       continue;
     }
     if (/^[{}]|^-\s*else\s*:/.test(raw)) {
+      // Reject bare inline expression output like `{42}` (only conditional blocks with `:` or closing `}` allowed).
+      if (/^\{[^:}]+}$/.test(raw)) {
+        errors.push(`${file}:${i + 1}: bare inline expression output '${raw}' is disallowed`);
+        continue;
+      }
       for (const dm of raw.matchAll(/->\s*([A-Za-z_][A-Za-z0-9_.]*)/g)) {
         if (dm[1] !== 'END' && dm[1] !== 'DONE') adj.get(currentNode).add(dm[1]);
       }
@@ -447,7 +478,7 @@ export function checkInkStatic(file, src, speakers, errors) {
   }
   for (const node of adj.keys()) if (!color.get(node)) dfs(node, [node]);
 
-  return extracted;
+  return {extracted, declaredVars};
 }
 
 export function validateCutsceneExact(file, doc, markers, speakers, catalog, seenIds, errors) {
@@ -540,7 +571,7 @@ export async function checkActs36InkPack(root = ROOT) {
   for (const file of inkFiles) {
     const id = file.replace(/\.ink$/, '');
     const src = readFileSync(resolve(inkDir, file), 'utf8');
-    const extracted = checkInkStatic(file, src, speakers, errors);
+    const {extracted, declaredVars} = checkInkStatic(file, src, speakers, errors);
 
     const compiledPath = resolve(compiledDir, `${id}.ink.json`);
     if (!existsSync(compiledPath)) {
@@ -553,7 +584,7 @@ export async function checkActs36InkPack(root = ROOT) {
       errors.push(`${file}: invalid JSON in ${id}.ink.json`);
       continue;
     }
-    validateCompiledInkExact(file, extracted, compiledJson, speakers, errors);
+    validateCompiledInkExact(file, extracted, compiledJson, speakers, errors, declaredVars);
     for (const [lineId, rec] of extracted.entries()) {
       if (expectedCatalog.has(lineId)) errors.push(`Duplicate line id '${lineId}' across scripts`);
       else expectedCatalog.set(lineId, rec.text);
