@@ -14,7 +14,7 @@ Translates Act V (*A Question of Your Own*, [docs/content/120-story/act-5.md](..
 
 Every place on the valley map stays open on a fresh farm (`666 §3.3`, `681:101,112`).
 
-- **Ungated free-play entrance (`valley.mjs` serialized integration):** Mount an always-available **Blank Pages table** button at the Library stop in `valley.mjs` (independent of `actFiveDescriptor.canOpen`). On a fresh farm before `acts.V.started === true`, players can browse all six village invitations and try any path's optional visit-only project prop freely with **zero story writes** and **zero retroactive credit** when Act V later starts. After Act V ends, the same entrance stays open for read-only replay and browsing other paths without mutating `acts.V`.
+- **Ungated free-play entrance (`valley.mjs` serialized integration):** Mount an always-available **Blank Pages table** button at the existing `paris` (*Paris archive*) stop beside `#book-open` (`valley.mjs:627,747`), independent of `actFiveDescriptor.canOpen`. On a fresh farm before `acts.V.started === true`, players can browse all six village invitations and try any path's optional visit-only project prop freely with **zero story writes** and **zero retroactive credit** when Act V later starts. During and after Act V, the same entrance stays open for browsing and read-only replay without mutating `acts.V`.
 
 ### Opening (Page 5 — *For the next Keeper*)
 
@@ -31,7 +31,7 @@ Every place on the valley map stays open on a fresh farm (`666 §3.3`, `681:101,
 | `courier-route` | **A new courier route** | Ribbon gate / Les Saules | Bramble's grandmother's folded shortcut map noting the goat and spring-flood warning (*hours clock deferred per §1*). | `one-season`, `goat`, `spring-floods` |
 | `sponge-again` | **The Sponge, again** | Orchard low corner | Fictional two-visit reed & frog tally card beside a 10 cm marked post. | `daytime`, `few-months`, `frogs-hide` |
 
-### Complete six-beat loop (`act-5.md:21–32`, `605:11`) & Ending (*A Question of Your Own*)
+### Complete six-beat loop (`act-5.md:21–32`, `605:11`) & Ending (*A Question of Our Own*)
 
 1. **Choose (Big or Small):** `chooseActFivePath(story, path)` — players may also toggle a visit-only *"Small version"* framing card (*"Big or small? Small is a whole project too."*, never saved). Switching paths preserves every other path's `projects[other]` untouched.
 2. **Ask (spoken / offscreen beat, zero text collected):** `{guide}` poses *"What’s the one thing we’d need to find out first?"* alongside the path's question prompt so the player can name their question aloud or choose a suggested focus card (visit-only, never stored or exported).
@@ -39,7 +39,7 @@ Every place on the valley map stays open on a fresh farm (`666 §3.3`, `681:101,
 4. **Show:** Displays the path's town response scene (`act-5.md` **Show** beat).
 5. **Change (`recordActFiveStep(story, path, 'change', 'changed' | 'kept')`):** Player chooses **Changed one thing** or **Kept it as it was** (both equally honored).
 6. **Keep a limit (`recordActFiveStep(story, path, 'limit', limitCode)`):** Player chooses one of the path's three honest limit cards (*"What can’t it tell us yet? Hollis always wrote that bit down."*).
-7. **Bind into the Keeper's Pages (`endActFive(story, path)`):** Any complete path in `acts.V.projects` (whether active or inactive, including shape-valid historical codes per `681 §3`) may be bound via explicit **Bind this page**, setting `acts.V.kept = path` and `acts.V.ended = true`, freezing Act V writes, and displaying *A Question of Your Own* with the visit-month seasonal line (display-only, never saved as a date).
+7. **Bind into the Keeper's Pages (`endActFive(story, path)`):** Any complete path whose ID is in `ACT5_PATHS` (whether active or inactive, including shape-valid historical `change`/`limit` step codes per `681 §3`) may be bound via explicit **Bind this page**, setting `acts.V.kept = path` and `acts.V.ended = true`, freezing Act V writes, and displaying the ending ***A Question of Our Own***. The visit-month seasonal binding line is shown only at the moment of binding (not fabricated on later reloads, since Spec 681 stores no ending season). If a farm is restored from a portable export where historical step codes were filtered out while `ended: true` remained, replay renders a neutral bound-page summary (*"Your project is bound into the Keeper's Pages."*) without mutating or losing `ended: true`.
 
 ### Temporary draft privacy & lifetime
 
@@ -71,14 +71,14 @@ export function actFiveWorldView(story, rawStory = story, visitMonth = 0)
 | 2. Start Act V & Page 5 recovery | `startAct(afterAct4, 'V')` → `{started: true, page: true}`; legacy `{acts: {V: {started: true}}}` → `pageNeedsRecovery: true`, `revealPage(s, 5)` restores `page: true` | Both normal start and recovery work deterministically |
 | 3. Out-of-order & inactive writes rejected | `recordActFiveStep` without active path, `change` before `made`, `limit` before `change`, or wrong-path limit | All return `null` |
 | 4. Switch path preserves prior work | Choose `'gazette'` → Make → switch to `'sky-night'` → Make → Change (`'kept'`) → Limit (`'cloudy'`) | `projects.gazette.made === true` preserved untouched alongside complete `projects['sky-night']` |
-| 5. Active incomplete vs inactive complete historical bind | Active `'gazette'` (incomplete) returns `endActFive(..., 'gazette') === null`; inactive `'sky-night'` with `{made: true, change: 'old-choice', limit: 'old-limit'}` is in `bindablePaths` and `endActFive(..., 'sky-night')` binds `kept: 'sky-night', ended: true` | Matches Spec 681 & `act-five-core.mjs` exact binding rules |
-| 6. Second binding & post-end freeze | After `endActFive(..., 'sky-night')`, call `endActFive(..., 'gazette')`, `chooseActFivePath`, or `recordActFiveStep` | All return `null`; bound project stays immutable |
+| 5. Active incomplete vs inactive complete historical bind | Active `'gazette'` (incomplete) returns `endActFive(..., 'gazette') === null`; inactive `'sky-night'` (known `ACT5_PATHS` ID with historical step codes `{made: true, change: 'old-choice', limit: 'old-limit'}`) is in `bindablePaths` and `endActFive(..., 'sky-night')` binds `kept: 'sky-night', ended: true` | Matches Spec 681 & `act-five-core.mjs` exact binding rules; neutral replay handles portable-filtered historical step details cleanly |
+| 6. Second binding & post-end freeze | Complete **both** `'gazette'` and `'sky-night'`, bind `'sky-night'` via `endActFive(..., 'sky-night')`, then call `endActFive(..., 'gazette')`, `chooseActFivePath`, or `recordActFiveStep` | All return `null`; `acts.V.kept === 'sky-night'` and both project records remain unchanged |
 
 ## 5. Upstream study, serialized integration, and curriculum boundary
 
 - **Upstream study (`AGENTS.md:78–86`, `681:179`):** `kentlangley/Jane` `LESSONS.md` checked at [`c29aa5a`](https://github.com/kentlangley/Jane/blob/c29aa5a6132b3e0857ce68d4eb0439f570350f77/LESSONS.md); `withmarbleapp/os-taxonomy` checked at [`d0e6832`](https://github.com/withmarbleapp/os-taxonomy/blob/d0e68328407b5c60a45f1e40bc0ef3a4e601284e/data/teaching-research.json) and local Marble pin `96a7933754af672e1bfdbf7ecb05c325860c6e0d`.
 - **Curriculum boundary:** Classified as **story-progression play** (`120 §11`, `681 §7`) claiming zero Marble topics and making zero changes to `curriculum/topic-coverage.csv` or `curriculum/atlas.json`. Standalone instructional activities (`[new]` hours clock, field survey teaching slices) remain separate, independently reviewed specs.
-- **Serialized integration turn (`681 §5`):** Registers `actFiveDescriptor`, Library *Blank Pages table* free-play launcher in `valley.mjs`, `act-five.css` stylesheet link in `dist/world/index.html`, and new paths in `scripts/build-world-offline.mjs` + regenerated `dist/world/offline-worker.js` verified via `node scripts/build-world-offline.mjs --check`.
+- **Serialized integration turn (`681 §5`):** Registers `actFiveDescriptor`, `paris` (*Paris archive* beside `#book-open`, `valley.mjs:627,747`) *Blank Pages table* free-play launcher, `act-five.css` stylesheet link in `dist/world/index.html`, and new paths in `scripts/build-world-offline.mjs` + regenerated `dist/world/offline-worker.js` verified via `node scripts/build-world-offline.mjs --check`.
 
 ## 6. Accessibility, copy scan, offline, and acceptance checks
 
