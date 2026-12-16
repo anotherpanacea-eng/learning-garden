@@ -112,6 +112,45 @@ export function validateCompiledInkExact(file, extractedOrdered, compiledJson, s
     errors.push(`${file}: compiled JSON must be Ink v21 with root array`);
     return;
   }
+  // Compiled-JSON divert DFS cycle guard (syntax-independent).
+  const cAdj = new Map([['__root__', new Set()]]);
+  function walkDiverts(node, owner = '__root__') {
+    if (Array.isArray(node)) {
+      for (const item of node) if (item && typeof item === 'object') walkDiverts(item, owner);
+      return;
+    }
+    if (node && typeof node === 'object') {
+      if (typeof node['->'] === 'string' && !node.var) {
+        const t = node['->'];
+        if (!t.startsWith('.^') && !t.includes('.c-') && !t.includes('.g-')) {
+          if (!cAdj.has(owner)) cAdj.set(owner, new Set());
+          cAdj.get(owner).add(t);
+        }
+      }
+      for (const [k, v] of Object.entries(node)) {
+        if (v && typeof v === 'object') {
+          const isNamed = !k.startsWith('#') && !k.startsWith('c-') && !k.startsWith('g-') && k !== 'global decl' && k !== 'listDefs';
+          const nextOwner = isNamed ? (owner === '__root__' ? k : `${owner}.${k}`) : owner;
+          if (isNamed && !cAdj.has(nextOwner)) cAdj.set(nextOwner, new Set());
+          walkDiverts(v, nextOwner);
+        }
+      }
+    }
+  }
+  walkDiverts(compiledJson.root, '__root__');
+  const cCol = new Map();
+  function cDfs(n, trail) {
+    cCol.set(n, 1);
+    for (const rawNext of cAdj.get(n) ?? []) {
+      const pref = n.includes('.') ? n.split('.')[0] : n;
+      const target = cAdj.has(rawNext) ? rawNext : `${pref}.${rawNext}`;
+      if (!cAdj.has(target)) continue;
+      if (cCol.get(target) === 1) errors.push(`${file}: compiled cyclic divert ${[...trail, target].join(' -> ')}`);
+      else if (!cCol.get(target)) cDfs(target, [...trail, target]);
+    }
+    cCol.set(n, 2);
+  }
+  for (const n of cAdj.keys()) if (!cCol.get(n)) cDfs(n, [n]);
   const {tagTokens, records} = inspectCompiledInkJson(compiledJson);
   for (const tok of tagTokens) {
     if (tok.startsWith('speaker:')) {
@@ -206,6 +245,10 @@ export function checkInkStatic(file, src, speakers, errors) {
       if (!adj.has(currentNode)) adj.set(currentNode, new Set());
       continue;
     }
+    if (/<-/.test(raw) || /->\s*[A-Za-z_][A-Za-z0-9_.]*\s*->/.test(raw) || /->\s*[A-Za-z_][A-Za-z0-9_.]*\s*\(/.test(raw)) {
+      errors.push(`${file}:${i + 1}: unsupported divert syntax (thread, tunnel, or parenthesized divert)`);
+      continue;
+    }
     if (/->\s*DONE\b/.test(raw)) {
       errors.push(`${file}:${i + 1}: '-> DONE' is disallowed; terminate cleanly with '-> END'`);
       continue;
@@ -218,7 +261,8 @@ export function checkInkStatic(file, src, speakers, errors) {
     }
     if (/^->\s*/.test(raw)) {
       const m = raw.match(/^->\s*([A-Za-z_][A-Za-z0-9_.]*)$/);
-      if (m && m[1] !== 'END' && m[1] !== 'DONE') adj.get(currentNode).add(m[1]);
+      if (!m) errors.push(`${file}:${i + 1}: unsupported divert syntax '${raw}'`);
+      else if (m[1] !== 'END' && m[1] !== 'DONE') adj.get(currentNode).add(m[1]);
       continue;
     }
     if (/^[+*]\s*\[/.test(raw)) {

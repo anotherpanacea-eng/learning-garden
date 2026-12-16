@@ -98,6 +98,14 @@ Hello. #speaker:pip #line:s.ok
   checkInkStatic('standalone-ev-dup.ink', '-> start\n=== start ===\n#event:open.barn_request\nRest. #speaker:pip #line:a36.first #line:a36.second\n-> END\n', speakers, e8);
   assert.ok(e8.some(e => e.includes('standalone #event tag')), 'Must reject standalone authorized source #event tag');
   assert.ok(e8.some(e => e.includes('duplicate #line tag')), 'Must reject duplicate #line tags on the same source line');
+
+  const e9 = [];
+  checkInkStatic('paren-divert.ink', '-> start\n=== start ===\n-> start()\nRest. #speaker:pip #line:a36.p1\n-> END\n', speakers, e9);
+  assert.ok(e9.some(e => e.includes('unsupported divert syntax')), 'Must reject parenthesized divert -> start()');
+
+  const e10 = [];
+  validateCompiledInkExact('compiled-cycle.ink', new Map(), {inkVersion: 21, root: [['ev', '->'], {start: [{'->': 'start'}]}]}, speakers, e10);
+  assert.ok(e10.some(e => e.includes('compiled cyclic divert')), 'Must catch cyclic divert in compiled JSON directly');
 }
 
 // Negative 5: duplicate cutscene ID & invalid marker stop caught.
