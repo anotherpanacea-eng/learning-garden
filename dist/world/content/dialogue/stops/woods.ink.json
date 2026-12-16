@@ -18,9 +18,9 @@
     {
       "damp_woods": [
         [
-          "^Soft moss, fallen acorns, and silver mushrooms hiding beneath the pine roots! ",
+          "^Soft moss, fallen acorns, and pretend potion mushrooms glowing beneath the pine roots! ",
           "#",
-          "^speaker:wick ",
+          "^speaker:guide ",
           "/#",
           "#",
           "^line:woods.damp_1",
@@ -28,7 +28,7 @@
           "\n",
           "ev",
           "str",
-          "^Are the mushrooms safe to pick? ",
+          "^Are these mushrooms for the cauldron? ",
           "#",
           "^line:woods.choice.pick",
           "/#",
@@ -70,9 +70,9 @@
         null
       ],
       "dry_woods": [
-        "^The wind died down through the pines. Follow my bell whenever you want a stroll through the trees. ",
+        "^The wind died down through the pines. Follow the lantern bell whenever you want a stroll through the trees. ",
         "#",
-        "^speaker:wick ",
+        "^speaker:guide ",
         "/#",
         "#",
         "^line:woods.dry_1",
@@ -100,7 +100,7 @@
       "magic_woods": [
         "^Your magic glows faintly along the moss! Come back to the cauldron anytime to play shadows on the wall. ",
         "#",
-        "^speaker:wick ",
+        "^speaker:guide ",
         "/#",
         "#",
         "^line:woods.magic_1",
@@ -110,9 +110,9 @@
         null
       ],
       "mushroom_tip": [
-        "^Only the spotted ones beside the mossy stones — tuck them neatly in your bag for the village shops. ",
+        "^Yes — in this pretend village game you can tap the glowing mushrooms for potion recipes, while in real life you never pick or eat wild mushrooms without a grown-up expert. ",
         "#",
-        "^speaker:wick ",
+        "^speaker:guide ",
         "/#",
         "#",
         "^line:woods.damp_pick",
@@ -124,7 +124,7 @@
       "quiet_tip": [
         "^Everyone is checking their roofs after the storm. Even the owls tucked their feathers dry. ",
         "#",
-        "^speaker:wick ",
+        "^speaker:guide ",
         "/#",
         "#",
         "^line:woods.damp_quiet",

@@ -1,52 +1,19 @@
 {
   "speakers": {
-    "pip": {
-      "name": "Pip",
-      "portrait": "pip"
-    },
-    "dot": {
-      "name": "Dot",
-      "portrait": "dot"
-    },
-    "mira": {
-      "name": "Mira",
-      "portrait": "mira"
-    },
-    "ember": {
-      "name": "Ember",
-      "portrait": "ember"
-    },
-    "bramble": {
-      "name": "Bramble",
-      "portrait": "bramble"
-    },
-    "otter": {
-      "name": "Otter",
-      "portrait": "otter"
-    },
-    "leon": {
-      "name": "Léon",
-      "portrait": "leon"
-    },
-    "lucie": {
-      "name": "Lucie",
-      "portrait": "lucie"
-    },
-    "nuria": {
-      "name": "Nuria",
-      "portrait": "nuria"
-    },
-    "wick": {
-      "name": "Wick",
-      "portrait": "wick"
-    },
-    "baker": {
-      "name": "The baker",
-      "portrait": "baker"
-    },
-    "miller": {
-      "name": "The miller",
-      "portrait": "miller"
-    }
+    "pip": "Pip",
+    "dot": "Dot",
+    "mira": "Mira",
+    "ember": "Ember",
+    "bramble": "Bramble",
+    "nuria": "Nuria",
+    "leon": "Léon",
+    "lucie": "Lucie",
+    "barn": "Farmer",
+    "baker": "Baker",
+    "cottage": "Granny",
+    "magpie": "Magpie",
+    "otter": "Otter",
+    "guide": "Guide",
+    "narrator": "Story"
   }
 }

@@ -20,7 +20,7 @@ VAR story_celebrated = false
 }
 
 === cafe_morning ===
-Plates are clinking in the kitchen, and the baker is looking for Duckling under every tin! #speaker:baker #line:cafe.morning_1
+Plates are clinking in the kitchen, and I am looking for Duckling under every tin! #speaker:baker #line:cafe.morning_1
 + [Where is Duckling hiding? #line:cafe.choice.duckling]
   -> duckling_clue
 + [Who runs the Story Loft upstairs? #line:cafe.choice.loft]

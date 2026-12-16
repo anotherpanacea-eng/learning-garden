@@ -43,7 +43,7 @@ Dry rafters at last! My lantern paper is safe, and look what washed up by the ga
   -> lantern_hint
 
 === parcel_hint ===
-A folded map page in oilcloth! Open Pip's parcel whenever you want to read it together. #speaker:pip #line:farm.dry_parcel
+A damp oilcloth parcel tied with string! Open Pip's parcel whenever you want to dry it and see what is inside. #speaker:pip #line:farm.dry_parcel
 -> END
 
 === lantern_hint ===

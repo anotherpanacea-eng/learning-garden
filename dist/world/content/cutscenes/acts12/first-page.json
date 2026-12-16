@@ -18,7 +18,7 @@
       "type": "line",
       "speaker": "pip",
       "line": "cutscene.first_page.1",
-      "text": "Look what washed up beside the gate — an old map in oilcloth!"
+      "text": "Look what washed up beside the gate — a damp parcel in oilcloth!"
     },
     {
       "type": "react",
@@ -30,7 +30,7 @@
       "type": "line",
       "speaker": "dot",
       "line": "cutscene.first_page.2",
-      "text": "Let us dry Page One gently and read what the valley used to look like."
+      "text": "Let us dry it gently together and read what the valley used to look like."
     },
     {
       "type": "wait",

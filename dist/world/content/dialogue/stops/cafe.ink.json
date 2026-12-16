@@ -95,7 +95,7 @@
       ],
       "cafe_morning": [
         [
-          "^Plates are clinking in the kitchen, and the baker is looking for Duckling under every tin! ",
+          "^Plates are clinking in the kitchen, and I am looking for Duckling under every tin! ",
           "#",
           "^speaker:baker ",
           "/#",
