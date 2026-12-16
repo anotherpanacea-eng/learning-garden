@@ -277,6 +277,21 @@ Second. #speaker:barn #line:test.b
   const validRootChoices = '+ [Yes #line:test.rc_y]\n  -> END\n+ [No #line:test.rc_n]\n  -> END\n';
   assert.deepEqual(validateDialogue(validRootChoices, JSON.parse(compileInkSource(validRootChoices)), {speakers}), []);
 
+  // Pass 6 regressions: conditional choice falling through without -> END (zero events delivered + rejected),
+  // conditionally unreachable stitch (never entered across any combo), and choice-label #event rejection!
+  const condChoiceFall = 'VAR barn_mended = false\nHi. #speaker:barn #line:test.ccf #event:open.barn_request\n+ {barn_mended} [Yes #line:test.ccy] -> END\n';
+  const condChoiceJson = JSON.parse(compileInkSource(condChoiceFall));
+  const ccr = openDialogue(condChoiceJson, {barn_mended: false});
+  assert.equal(ccr.next().lineId, 'test.ccf');
+  assert.deepEqual(ccr.next(), {type: 'done', events: []}, 'Premature fallthrough without -> END must deliver zero events');
+  assert.ok(validateDialogue(condChoiceFall, condChoiceJson, {speakers}).some(e => e.includes("without reaching explicit '-> END'")));
+
+  const condDeadStitch = 'VAR barn_mended = false\n-> start\n=== start ===\nHi. #speaker:barn #line:test.cds\n{barn_mended: -> END}\n{barn_mended: -> b}\n-> END\n= b\nUnreviewed.\n-> END\n';
+  assert.ok(validateDialogue(condDeadStitch, JSON.parse(compileInkSource(condDeadStitch)), {speakers}).some(e => e.includes("Conditionally unreachable knot or stitch 'start.b'")));
+
+  const whitelistedChoiceEv = '+ [Open #event:open.barn_request #line:test.wce_open] -> END\n+ [Leave #line:test.wce_leave] -> END\n';
+  assert.ok(validateDialogue(whitelistedChoiceEv, JSON.parse(compileInkSource(whitelistedChoiceEv)), {speakers}).some(e => e.includes('must not carry #event:')));
+
   const condRootFallthrough = 'VAR barn_mended = false\nHi. #speaker:barn #line:test.crf #event:open.barn_request\n{barn_mended: -> END}\n';
   assert.ok(validateDialogue(condRootFallthrough, JSON.parse(compileInkSource(condRootFallthrough)), {speakers}).some(e => e.includes("implicit 'done'")));
 

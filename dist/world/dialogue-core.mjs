@@ -63,7 +63,23 @@ export function openDialogue(compiledJson, worldVars = {}, knot = null) {
   let completed = false;
   let waitingForChoice = false;
   let currentChoiceCount = 0;
+  let endedCleanly = false;
+  const visitedContainers = new Set();
   const pendingEvents = new Set();
+
+  // Instrument Step() to track exact explicit End (commandType === 20) vs implicit Done (19)
+  // and exact runtime-visited container paths for exhaustive reachability validation.
+  const origStep = story.Step.bind(story);
+  story.Step = () => {
+    const ptr = story.state?.currentPointer;
+    if (ptr && !ptr.isNull) {
+      const pathStr = ptr.container?.path?.componentsString;
+      if (typeof pathStr === 'string') visitedContainers.add(pathStr);
+      const obj = ptr.Resolve?.();
+      if (obj && obj.commandType === 20) endedCleanly = true;
+    }
+    return origStep();
+  };
 
   function next() {
     if (closed || completed) {
@@ -108,7 +124,7 @@ export function openDialogue(compiledJson, worldVars = {}, knot = null) {
       };
     }
     completed = true;
-    const delivered = [...pendingEvents];
+    const delivered = endedCleanly ? [...pendingEvents] : [];
     pendingEvents.clear();
     return {type: 'done', events: delivered};
   }
@@ -129,7 +145,11 @@ export function openDialogue(compiledJson, worldVars = {}, knot = null) {
     pendingEvents.clear();
   }
 
-  return {next, choose, close};
+  function inspect() {
+    return {endedCleanly, visitedContainers: new Set(visitedContainers)};
+  }
+
+  return {next, choose, close, inspect};
 }
 
 function buildInputCombos(declaredVars, allowedWorldVars) {
@@ -149,6 +169,7 @@ function buildInputCombos(declaredVars, allowedWorldVars) {
 
 function scanCompiledMutationsAndTags(compiledJson, allowedWorldVars, eventSet, errors) {
   const compiledLineCounts = new Map();
+  const namedKnotsAndStitches = new Set();
   let compiledUnsafe = false;
 
   // 1. Scan all compiled tags, variable mutations, divert-target vars, and non-deterministic opcodes (rnd/srnd/seq).
@@ -216,7 +237,6 @@ function scanCompiledMutationsAndTags(compiledJson, allowedWorldVars, eventSet, 
     const limitOf = arr => (arr.length > 0 && isMetaTail(arr[arr.length - 1]) ? arr.length - 1 : arr.length);
     const containers = new Map(); // Ink path (numeric & '#n' aliases) -> array
     const arrayToCanon = new Map(); // array identity -> canonical Ink path
-    const namedKnotsAndStitches = new Set();
 
     function indexContainers(node, pathParts = [], declDepth = 0) {
       if (!Array.isArray(node)) return;
@@ -437,7 +457,7 @@ function scanCompiledMutationsAndTags(compiledJson, allowedWorldVars, eventSet, 
     }
   }
 
-  return {compiledLineCounts, compiledUnsafe};
+  return {compiledLineCounts, compiledUnsafe, namedKnotsAndStitches};
 }
 
 function checkStaticInk(sourceText, allowedWorldVars, eventSet, errors) {
@@ -628,7 +648,7 @@ export function validateDialogue(sourceText, compiledJson, {
     : new Set(Array.isArray(speakers) ? speakers : Object.keys(speakers?.speakers ?? speakers ?? {}));
   const eventSet = new Set(allowedEvents);
   const {declaredVars, sourceLines, unsafeFlow} = checkStaticInk(sourceText, allowedWorldVars, eventSet, errors);
-  const {compiledLineCounts, compiledUnsafe} = scanCompiledMutationsAndTags(compiledJson, allowedWorldVars, eventSet, errors);
+  const {compiledLineCounts, compiledUnsafe, namedKnotsAndStitches} = scanCompiledMutationsAndTags(compiledJson, allowedWorldVars, eventSet, errors);
 
   for (const [id, count] of compiledLineCounts.entries()) {
     if (count > 1) errors.push(`Duplicate compiled #line:${id} (${count} occurrences)`);
@@ -646,6 +666,7 @@ export function validateDialogue(sourceText, compiledJson, {
   }
 
   const seenLines = new Map();
+  const runtimeVisited = new Set();
   const combos = buildInputCombos(declaredVars, allowedWorldVars);
   const MAX_STEPS = 200;
 
@@ -686,7 +707,7 @@ export function validateDialogue(sourceText, compiledJson, {
           for (const tag of opt.tags ?? []) {
             if (tag.startsWith('event:')) {
               const ev = tag.slice('event:'.length).trim();
-              if (!eventSet.has(ev)) errors.push(`Unknown event '${ev}' on choice '${opt.lineId ?? opt.text}'`);
+              errors.push(`Choice '${opt.lineId ?? opt.text}' must not carry #event:${ev}; attach events to spoken lines`);
             }
           }
         }
@@ -703,6 +724,11 @@ export function validateDialogue(sourceText, compiledJson, {
           return;
         }
       } else if (step.type === 'done') {
+        const info = runner.inspect();
+        for (const p of info.visitedContainers) runtimeVisited.add(p);
+        if (!info.endedCleanly) {
+          errors.push(`Dialogue path terminated without reaching explicit '-> END' (vars=${JSON.stringify(worldVars)})`);
+        }
         for (const ev of step.events) {
           if (!eventSet.has(ev)) errors.push(`Unknown terminal event '${ev}'`);
         }
@@ -716,6 +742,14 @@ export function validateDialogue(sourceText, compiledJson, {
     for (const combo of combos) walkCombo(combo, []);
   } catch (err) {
     errors.push(`Ink runtime error: ${err.message}`);
+  }
+
+  // Reconcile every declared knot & stitch against actual runtime-visited containers across all input/choice combinations!
+  for (const decl of namedKnotsAndStitches ?? []) {
+    const visited = runtimeVisited.has(decl) || [...runtimeVisited].some(p => p.startsWith(`${decl}.`));
+    if (!visited) {
+      errors.push(`Conditionally unreachable knot or stitch '${decl}' (never visited across all input/choice combinations)`);
+    }
   }
 
   // Reconcile source, compiled, and reachable inventories independently (catches unreachable tagged knots).
