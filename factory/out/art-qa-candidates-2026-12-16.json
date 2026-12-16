@@ -1,0 +1,138 @@
+{
+  "ok": true,
+  "count": 4,
+  "results": [
+    {
+      "asset": "dragon",
+      "kind": "object",
+      "source_size": [
+        1152,
+        864
+      ],
+      "background_mode": "magenta",
+      "poses_expected": 1,
+      "poses_found": 1,
+      "frames": [
+        {
+          "pose": 1,
+          "scaled_size": [
+            220,
+            168
+          ],
+          "anchor": [
+            110,
+            84
+          ]
+        }
+      ],
+      "ok": true,
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "asset": "well",
+      "kind": "object",
+      "source_size": [
+        1024,
+        1024
+      ],
+      "background_mode": "magenta",
+      "poses_expected": 1,
+      "poses_found": 1,
+      "frames": [
+        {
+          "pose": 1,
+          "scaled_size": [
+            110,
+            154
+          ],
+          "anchor": [
+            55,
+            154
+          ]
+        }
+      ],
+      "ok": true,
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "asset": "folk-witch-rose-ask",
+      "kind": "character",
+      "source_size": [
+        1152,
+        864
+      ],
+      "background_mode": "magenta",
+      "poses_expected": 2,
+      "poses_found": 2,
+      "frames": [
+        {
+          "pose": 1,
+          "scaled_size": [
+            85,
+            132
+          ],
+          "anchor": [
+            42,
+            132
+          ]
+        },
+        {
+          "pose": 2,
+          "scaled_size": [
+            87,
+            136
+          ],
+          "anchor": [
+            44,
+            136
+          ]
+        }
+      ],
+      "ok": true,
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "asset": "folk-witch-teal-ask",
+      "kind": "character",
+      "source_size": [
+        1152,
+        864
+      ],
+      "background_mode": "magenta",
+      "poses_expected": 2,
+      "poses_found": 2,
+      "frames": [
+        {
+          "pose": 1,
+          "scaled_size": [
+            86,
+            136
+          ],
+          "anchor": [
+            43,
+            136
+          ]
+        },
+        {
+          "pose": 2,
+          "scaled_size": [
+            86,
+            136
+          ],
+          "anchor": [
+            43,
+            136
+          ]
+        }
+      ],
+      "ok": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "status": "candidate_only_held_pending_owner_decision",
+  "note": "Staged outside repository for owner decision under LG-95; live dist/world/art/ unchanged."
+}
