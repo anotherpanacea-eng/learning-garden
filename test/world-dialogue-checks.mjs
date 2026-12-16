@@ -241,6 +241,7 @@ Second. #speaker:barn #line:test.b
     ['nested gather self-loop', '-> spin\n=== spin ===\n-- (again) -> again\n'],
     ['variable divert loop', 'VAR target = -> spin\n-> spin\n=== spin ===\n-> target\n'],
     ['labelled choice cycle', '-> spin\n=== spin ===\n+ (left) [Left #line:t.a]\n  -> right\n+ (right) [Right #line:t.b]\n  -> left\n'],
+    ['nested named-gather cycle', '-> start\n=== start ===\n+ (left) [L #line:t.l]\n  -- (top)\n  {true: -> left}\n  -> END\n'],
   ]) {
     const script = `
       import {validateDialogue} from './dist/world/dialogue-core.mjs';
@@ -266,6 +267,15 @@ Second. #speaker:barn #line:test.b
 
   const randomFnInk = '-> start\n=== start ===\n{RANDOM(0,1) == 1:Yes|No} #speaker:barn #line:test.rfn\n-> END\n';
   assert.ok(validateDialogue(randomFnInk, JSON.parse(compileInkSource(randomFnInk)), {speakers}).some(e => e.includes('non-deterministic')));
+
+  const listRandInk = 'LIST Fruit = (apple), (pear), (orange)\n-> start\n=== start ===\n{LIST_RANDOM(Fruit)} #speaker:barn #line:test.lr\n-> END\n';
+  assert.ok(validateDialogue(listRandInk, JSON.parse(compileInkSource(listRandInk)), {speakers}).some(e => e.includes('non-deterministic')));
+
+  const deadStitchB = '-> start\n=== start ===\n- (exit) -> END\n= b\nUnreviewed.\n-> END\n';
+  assert.ok(validateDialogue(deadStitchB, JSON.parse(compileInkSource(deadStitchB)), {speakers}).some(e => e.includes("Unreachable knot or stitch 'start.b'")));
+
+  const validRootChoices = '+ [Yes #line:test.rc_y]\n  -> END\n+ [No #line:test.rc_n]\n  -> END\n';
+  assert.deepEqual(validateDialogue(validRootChoices, JSON.parse(compileInkSource(validRootChoices)), {speakers}), []);
 
   const condRootFallthrough = 'VAR barn_mended = false\nHi. #speaker:barn #line:test.crf #event:open.barn_request\n{barn_mended: -> END}\n';
   assert.ok(validateDialogue(condRootFallthrough, JSON.parse(compileInkSource(condRootFallthrough)), {speakers}).some(e => e.includes("implicit 'done'")));
