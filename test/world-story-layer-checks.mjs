@@ -39,6 +39,17 @@ assert.deepEqual(freshView.pages, []);
 assert.equal(freshView.act3.started, false);
 assert.equal(freshView.act6.started, false);
 assert.equal(canChooseArrival({reading: 'longer', nile: true}), true);
+const freePlay = {cards: ['turn', 'forward'], bow: 'gold', nile: true};
+for (const [key, value] of Object.entries(freePlay)) {
+  assert.notEqual(formatProgressPreview({...emptyProgress(), story: {[key]: value}}), 'No progress in this town.');
+}
+assert.equal(canChooseArrival(freePlay), true);
+assert.equal(canChooseArrival({...freePlay, parcel: true}), false);
+const joined = chooseArrival(freePlay, 'letter');
+assert.deepEqual(previewCopy(makeCopy({...emptyProgress(), story: joined})).progress.story,
+  {...freePlay, arrival: {choice: 'letter'}});
+assert.equal(hasPageOneRead({arrival: {choice: 'storm', pages: ['page1']}}), false);
+assert.equal(hasPageOneRead({arrival: {choice: 'unknown', pages: ['page1']}}), false);
 assert.equal(canChooseArrival({parcel: false, tables: 0, page: false}), true);
 
 // 2. Malformed arrival / unknown-only acts / non-object story block eligibility.

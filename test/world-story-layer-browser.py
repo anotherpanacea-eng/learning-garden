@@ -1,4 +1,5 @@
 """Spec 681 browser verification: Spec 249 arrivals, inherited landings, stale-Join refusal, Act II play, and offline reload."""
+import json
 import os
 from pathlib import Path
 import runpy
@@ -123,7 +124,18 @@ def test_storm_arrival(page, origin):
 
 
 def test_mended_full_journey(page, origin):
-    new_saved_farm(page, origin, 'Snail')
+    # A farm that has only played with the toys may still join the story.
+    page.reload(wait_until='domcontentloaded')
+    farm['explore'](page)
+    farm['panel'](page)
+    toys = {'nile': True, 'cards': ['turn', 'forward'], 'bow': 'gold'}
+    seed = {'format': 'learning-garden-world-farm', 'version': 1,
+            'progress': {'bag': {}, 'picked': [], 'places': {}, 'potion': False, 'story': toys}}
+    page.locator('#farm-file').set_input_files({'name': 'Snail.json', 'mimeType': 'application/json',
+                                                'buffer': json.dumps(seed).encode()})
+    farm['tap'](page, 'Choose Snail')
+    farm['tap'](page, 'Create farm')
+    expect(page.locator('#visit-status')).to_have_text('Farm saved.')
     first['open_story'](page)
     page.locator('#story-arrive-open').tap()
     page.locator('label[for="arrival-choice-mended"]').tap()
@@ -131,7 +143,7 @@ def test_mended_full_journey(page, origin):
     expect(page.locator('#story-arrivals')).to_be_hidden()
     expect(page.locator('#keeper-chapter')).to_have_text('Before you came')
     expect(page.locator('#inherited-read-page1')).to_be_visible()
-    assert row(page, '2')['progress']['story'] == {'arrival': {'choice': 'mended'}}
+    assert row(page, '2')['progress']['story'] == {**toys, 'arrival': {'choice': 'mended'}}
 
     # Reload and verify unread inherited landing persists cleanly.
     farm['reload_farm'](page, 'Snail')
@@ -161,6 +173,7 @@ def test_mended_full_journey(page, origin):
     page.locator('#celebration-close').tap()
     saved_after = row(page, '2')['progress']['story']
     assert saved_after['celebrated'] is True
+    assert toys.items() <= saved_after.items()
     assert saved_after['arrival'] == {'choice': 'mended', 'pages': ['page1']}
     first['close_story'](page)
 

@@ -119,7 +119,9 @@ export function readActs(value, {portable = false} = {}) {
 }
 
 export function hasPageOneRead(story) {
-  return story?.page === true || (Array.isArray(story?.arrival?.pages) && story.arrival.pages.includes('page1'));
+  const arrival = story?.arrival;
+  return story?.page === true || ((arrival?.choice === 'mended' || arrival?.choice === 'letter')
+    && Array.isArray(arrival.pages) && arrival.pages.includes('page1'));
 }
 
 export function readStory(value, options = {}) {

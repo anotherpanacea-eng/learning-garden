@@ -9,8 +9,8 @@ const OPTIONS = [
   {
     id: 'mended',
     title: 'Arrive after the mending',
-    short: 'Start in town after the barn is mended, with Page 1 waiting to read.',
-    longer: 'Step into Willowbank after the storm has passed. Before you came, the barn was mended and the first page dried. Read Page 1 when you like, make three town ideas, and choose your own celebration.',
+    short: 'Pip’s parcel is safe. Start in town with Page 1 waiting for you.',
+    longer: 'Step into Willowbank after the storm has passed. Before you came, Pip dried the parcel and found the first page. Read Page 1 when you like, make three town ideas, and choose your own celebration.',
   },
   {
     id: 'letter',

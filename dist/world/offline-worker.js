@@ -1,6 +1,6 @@
 /* Generated for dist/world by scripts/build-world-offline.mjs. */
 const generation = {
-  "fingerprint": "4c07eaae9f5230d121a8c83f41e348358e61574fab243cef46c17d2c51ed374a",
+  "fingerprint": "1db5056b389546eae479196d4b2ee8b3b2710bad492259fd5d4e5054afb24781",
   "assets": [
     [
       "../act-two-content.mjs",
@@ -212,7 +212,7 @@ const generation = {
     ],
     [
       "clockwork.mjs",
-      "efc81e310a6e49383a00f1e32f4d4662df506a06aeb2a8ddc7a09e55ed9a70c5"
+      "cd0ca6b2e736bd655fe7168182b5b40ee8f65fc1484be588c09ce7a5d7053299"
     ],
     [
       "content/bell-boat.json",
@@ -296,7 +296,7 @@ const generation = {
     ],
     [
       "farm-data.mjs",
-      "04a6d916bd91ff6ccc114eae39cb1dfe2b54c3ddf8493f76e0829c98843d8d74"
+      "3a17a55e1a1d10e7bb0041fdecae1be8ac4f2beac94d46d79d1d8938db05444e"
     ],
     [
       "farm-panel.mjs",
@@ -308,7 +308,7 @@ const generation = {
     ],
     [
       "first-page-core.mjs",
-      "c5e5ef3ea9519e672c5e17055eb1f957d4e5b2f8d8692bd77dcfa3a24ad826f6"
+      "2687ce4a2b84955f09f51eb6a2bbc47e7af55edf5c52d36fd494f025338f4f0d"
     ],
     [
       "first-page.css",
@@ -316,7 +316,7 @@ const generation = {
     ],
     [
       "first-page.mjs",
-      "53199a1c744d0e0c2facb05672cf24e16485e3fb1f9727dde2c71cb2cf2ce800"
+      "87a97f280b6cc69d6280b6774d7c0fcc535c60cf05b4e82e8113f4e357060e05"
     ],
     [
       "garden-book.mjs",
@@ -372,7 +372,7 @@ const generation = {
     ],
     [
       "herons.mjs",
-      "d9c9695fd4963028dd391809e62be3a7e1933a450c20b95e1d048d55078cb0ee"
+      "7a45619469b3d14b2a168da6cea33104250977180f6e897153aa1f44ae8e0ff0"
     ],
     [
       "index.html",
@@ -648,11 +648,11 @@ const generation = {
     ],
     [
       "story-arrivals.mjs",
-      "3f5f0468ac3459e99e23617b54f29c6d9953ada6fce8c038281ca7ec873eaadc"
+      "161648b06c1d1997da2380b784bf47635bdca44318e2ebbf609a74f51718d42a"
     ],
     [
       "story-layer-core.mjs",
-      "14da087e0ef64adc959d870de2646b07d5bbdf4b9dc7c94de0a471c1b98ffff1"
+      "0687a09352cea89984cf4c9f750d0fe1391fb88f89b98e61f845efe5bb09097e"
     ],
     [
       "supper-core.mjs",

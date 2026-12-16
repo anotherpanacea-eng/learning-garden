@@ -225,7 +225,7 @@ export function attachFirstPage(scene, round, farms, refresh, audio, serve, town
             'A sealed letter from Vadoalto is waiting whenever you want to open it, and every place in town stays open to play.',
           ]
         : [
-            'Before you came, the storm passed, the barn was mended, and Pip’s parcel dried on the windowsill.',
+            'Before you came, the storm passed and Pip’s parcel dried on the windowsill.',
             'The first page is waiting whenever you want to read it, and three town ideas will open your own celebration.',
           ];
       el('copy').replaceChildren(...lines.map(paragraph));
@@ -339,7 +339,7 @@ export function attachFirstPage(scene, round, farms, refresh, audio, serve, town
         putAwayOrKeep();
         break;
     }
-    if ((parcel || page) && ['drying', 'supper', 'feast', 'map'].includes(name)) {
+    if ((parcel || hasPageOneRead(round.story)) && ['drying', 'supper', 'feast', 'map'].includes(name)) {
       button(actions, pack.visits.label, () => showVisit());
     }
     if ((page || inheritedAct1) && !map) go(pack.back, 'map');
@@ -362,7 +362,7 @@ export function attachFirstPage(scene, round, farms, refresh, audio, serve, town
       asked = [...asked, place];
       keep({asked});
     }
-    el('chapter').textContent = round.story?.page ? text.memory : text.chapter;
+    el('chapter').textContent = hasPageOneRead(round.story) ? text.memory : text.chapter;
     el('title').textContent = answer?.who ?? text.street;
     el('wait').hidden = true;
     book.hidden = false;
@@ -387,7 +387,7 @@ export function attachFirstPage(scene, round, farms, refresh, audio, serve, town
   function entrance(stop, normal) {
     const id = stop === 'ribbon' ? 'gate' : stop;
     const asks = {mill: 'Ask the miller', cafe: 'Ask Ember', gate: 'Ask Bramble'};
-    const direct = (round.story?.parcel || round.story?.page) && asks[id];
+    const direct = (round.story?.parcel || hasPageOneRead(round.story)) && asks[id];
     link.hidden = !normal && !direct;
     link.textContent = direct || barnLabel.textContent;
     link.dataset.ask = direct ? id : '';
@@ -414,7 +414,7 @@ export function attachFirstPage(scene, round, farms, refresh, audio, serve, town
       }
     }
     current = openAt(round.story);
-    if (place && (round.story?.parcel || round.story?.page)) showVisit(place);
+    if (place && (round.story?.parcel || hasPageOneRead(round.story))) showVisit(place);
     else show(current);
   }
   function close() {
