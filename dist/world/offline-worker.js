@@ -1,6 +1,6 @@
 /* Generated for dist/world by scripts/build-world-offline.mjs. */
 const generation = {
-  "fingerprint": "3d10c9f6eabdd9e2df590057ce4e0bdafd6c9ca016f0ae7135e02f13f3eb417f",
+  "fingerprint": "504340e8b22738ac9bbf809a1c161a8bde1a222d9f8b0539b3cecbf970fa2919",
   "assets": [
     [
       "../act-two-content.mjs",
@@ -172,7 +172,7 @@ const generation = {
     ],
     [
       "cauldron.mjs",
-      "0a3731c90c0296079ae30a6021607e24a8c2d6ae78468a3eba5028ec196ddd2f"
+      "229af0851dddcae80a40ba94c35fd8017f502a494a956fdd0560c2e88c8f0e32"
     ],
     [
       "celebration.css",
@@ -184,11 +184,11 @@ const generation = {
     ],
     [
       "clockwork-core.mjs",
-      "627172fb4d2027b7a9be90b2e2dceff9cfa9dc4d50716e53623c602d3945c8e3"
+      "743047bb3384833139eb92a4116ac0f0f94fcff40ed537bdea4b030601346b2d"
     ],
     [
       "clockwork-stage.mjs",
-      "07e5b82b58578738885623a8dc37b31c592f4dd5a413991818085c93d2edb9ba"
+      "6b46bea272bf4c7322d0c26b8a727935cbed26c7cec7a4dd728dfb7cfde94582"
     ],
     [
       "clockwork-toys.mjs",
@@ -196,11 +196,11 @@ const generation = {
     ],
     [
       "clockwork.css",
-      "61d7e2870e9349cc30e41f78ac4ef14eb6861272d9afdea1689974b607f9aae5"
+      "74537256abe8ed27649a09e2011900718653884ea490cae26d633e80025a4cdc"
     ],
     [
       "clockwork.mjs",
-      "bbfc4e7e2b1db22aa264cd576ef49e573b8bb0added9ab93f6317a6f565405f5"
+      "21f00951305c34f4c5162a878ab7aa722124cea3ad42afb85eb75f1a9501527a"
     ],
     [
       "content/bell-boat.json",
@@ -252,7 +252,7 @@ const generation = {
     ],
     [
       "content/window.json",
-      "d318cdea33fa64ce666efe64033cb04525af769a9755c84deccf78606f80979a"
+      "1a9506a609029d144b3a66578e4601d9abe2db378045512bce16975c8af76a42"
     ],
     [
       "core.mjs",
@@ -296,7 +296,7 @@ const generation = {
     ],
     [
       "first-page-core.mjs",
-      "5bc35e1bba30f0b4abf950fdefbad0b3426e8b12be3c6ad6f492e0e837a890ad"
+      "5bb81213a80786424a95aac7293937073bf7efcdb317d89662edf79983455bae"
     ],
     [
       "first-page.css",
@@ -364,7 +364,7 @@ const generation = {
     ],
     [
       "index.html",
-      "95960534bc6aa5a68e75b6e8dc30ff0c676d6cf3298bea6b1bf6ffd05c1f43b6"
+      "0ac3f8a19a4f24d3c97051ff83770f48f1d15f90695fe087c94abac0630c8526"
     ],
     [
       "invitation.css",

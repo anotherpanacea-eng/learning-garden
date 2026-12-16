@@ -60,7 +60,126 @@
   font-size: clamp(1rem, 2.5vw, 1.35rem);
   border-radius: 16px;
 }
-#clockwork-tools button[aria-disabled=true] { opacity: .62; cursor: default; }
+#clockwork-tools button[aria-disabled=true],
+#clockwork-cards-panel button[aria-disabled=true] { opacity: .55; cursor: default; }
+#clockwork-modes {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin: 0 0 8px;
+  flex-wrap: wrap;
+}
+#clockwork-modes button {
+  min-height: 44px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: #f9e6b3;
+  color: #512f23;
+  border: 2px solid #8a5434;
+  font-size: .95rem;
+}
+#clockwork-modes button[aria-pressed=true] {
+  background: #226153;
+  color: #fff7d7;
+  border-color: #163d34;
+}
+#clockwork[data-mode=cards] #clockwork-track { cursor: default; }
+#clockwork-cards-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+#clockwork-cards-panel[hidden], #clockwork-modes[hidden], #clockwork-card-demo-bar[hidden] { display: none; }
+#clockwork-palette, #clockwork-edit-bar, #clockwork-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+}
+#clockwork-palette button {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 44px;
+  padding: 5px 11px;
+  border-radius: 14px;
+  background: linear-gradient(#fff6cc, #ffd97d);
+  color: #4a281c;
+  font-size: .95rem;
+}
+#clockwork-palette svg { width: 22px; height: 22px; flex: none; }
+.clockwork-note {
+  margin: 0;
+  text-align: center;
+  font-size: .92rem;
+  font-weight: bold;
+  color: #8b3522;
+}
+#clockwork-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  min-height: 50px;
+  padding: 6px;
+  border-radius: 14px;
+  background: #e9c987;
+  border: 2px solid #9f6a3c;
+}
+#clockwork-row:empty::before {
+  content: 'No cards yet';
+  align-self: center;
+  color: #6a442c;
+  font-style: italic;
+}
+#clockwork-row .card-slot { display: inline-flex; }
+#clockwork-row .card-slot button {
+  min-height: 44px;
+  min-width: 62px;
+  padding: 4px 9px;
+  border-radius: 12px;
+  background: #fff9df;
+  color: #4a281c;
+  border: 2px solid #7a482c;
+  font-size: .88rem;
+}
+#clockwork-row .card-slot button[aria-pressed=true] {
+  background: #ffd97d;
+  border-color: #226153;
+  box-shadow: 0 0 0 2px #226153;
+}
+#clockwork-row .card-slot button[aria-current=step] {
+  background: #226153;
+  color: #fff7d7;
+  border-color: #12362e;
+}
+#clockwork-edit-bar button, #clockwork-card-actions button, #clockwork-card-demo-next {
+  min-height: 44px;
+  padding: 5px 12px;
+  border-radius: 14px;
+  font-size: .94rem;
+}
+#clockwork-card-go, #clockwork-card-next, #clockwork-card-demo-next {
+  background: #226153;
+  border-color: #203f36;
+  color: #fff7d7;
+}
+#clockwork-card-pin {
+  background: linear-gradient(#ffeab2, #f5b950);
+  color: #4a281c;
+}
+#clockwork-card-demo-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+#clockwork-card-demo-strip {
+  margin: 0;
+  font-weight: bold;
+  color: #4a281c;
+}
 #clockwork-wind { gap: 7px; background: linear-gradient(#fff4b7, #ffc754); }
 #clockwork-wind svg { width: clamp(32px, 5.5vw, 48px); }
 #clockwork-count { min-width: 1.6em; line-height: 1.6em; border-radius: 50%; color: #ffedaa; background: #693f29; }
@@ -84,7 +203,7 @@
   #clockwork-wind { gap: 4px; }
 }
 @media (max-height: 675px) and (orientation: landscape) {
-  #clockwork[open] {
+  #clockwork[open]:not([data-mode=cards]) {
     display: grid;
     grid-template-columns: minmax(0, 1fr) clamp(126px, 22vw, 184px);
     gap: 6px 9px;
@@ -92,15 +211,22 @@
     max-height: calc(100svh - 10px);
     padding: 8px;
   }
-  #clockwork .dialog-heading { grid-column: 1 / -1; margin: 0; }
-  #clockwork-track { max-width: calc((100svh - 120px) * 1.91); }
-  #clockwork:has(#clockwork-tools[hidden]) #clockwork-track { grid-column: 1 / -1; }
+  #clockwork[open][data-mode=cards] {
+    display: block;
+    overflow-y: auto;
+    padding: 8px;
+  }
+  #clockwork[open][data-mode=cards] #clockwork-track { max-width: min(100%, calc((100svh - 180px) * 1.91)); }
+  #clockwork:not([data-mode=cards]) .dialog-heading { grid-column: 1 / -1; margin: 0; }
+  #clockwork:not([data-mode=cards]) #clockwork-modes { grid-column: 1 / -1; margin: 0; }
+  #clockwork:not([data-mode=cards]) #clockwork-track { max-width: calc((100svh - 168px) * 1.91); }
+  #clockwork:not([data-mode=cards]):has(#clockwork-tools[hidden]) #clockwork-track { grid-column: 1 / -1; }
   #clockwork-tools { flex-direction: column-reverse; gap: 6px; }
   #clockwork-tools button { width: 100%; min-height: 45px; padding: 2px; font-size: 1rem; }
   #clockwork-tools #clockwork-again { min-width: 100%; }
   #clockwork-tools #clockwork-wind { order: 1; gap: 4px; }
   #clockwork-wind svg { width: 34px; }
-  #clockwork-status { grid-column: 1 / -1; grid-row: 3; min-height: 1.3em; margin: 2px 0; font-size: 1rem; }
+  #clockwork:not([data-mode=cards]) #clockwork-status { grid-column: 1 / -1; grid-row: 4; min-height: 1.3em; margin: 2px 0; font-size: 1rem; }
   #clockwork-open { margin-top: 7px; padding: 4px 12px; }
   #clockwork-open canvas { width: 72px; }
   #clockwork-open strong { display: inline; margin-right: .8em; font-size: 1.05rem; }

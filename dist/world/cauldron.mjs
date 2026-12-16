@@ -628,7 +628,12 @@ export function attachCauldron(scene) {
   const spell = byId('cast-spell');
   spell.addEventListener('click', () => theatre.open(round.school));
   const breakfast = attachBreakfast({playSound, stopNotes, stopHearing});
-  const showShopToy = attachClockwork({playSound, stopNotes, stopHearing});
+  // Spec 675: pass lazy farm callbacks because `const farms` is declared later in this scope.
+  const showShopToy = attachClockwork({
+    playSound, stopNotes, stopHearing, round,
+    save: () => farms.changed(),
+    isTemporary: () => farms.temporary,
+  });
 
   function renderRequest() {
     if (!requestId) return;
