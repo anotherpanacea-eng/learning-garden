@@ -149,45 +149,14 @@ function buildInputCombos(declaredVars, allowedWorldVars) {
 
 function scanCompiledMutationsAndTags(compiledJson, allowedWorldVars, eventSet, errors) {
   const compiledLineCounts = new Map();
-  const compiledDivertEdges = new Map();
-  const rootAdj = new Set();
-  compiledDivertEdges.set('__root__', rootAdj);
   let compiledUnsafe = false;
 
-  function addEdge(from, target) {
-    if (!target || typeof target !== 'string') return;
-    if (!compiledDivertEdges.has(from)) compiledDivertEdges.set(from, new Set());
-    compiledDivertEdges.get(from).add(target);
-  }
-
-  function resolveRelativeTarget(pathStack, target, owner) {
-    const parts = target.split('.').filter(Boolean);
-    const last = parts[parts.length - 1];
-    if (last && (last === 'b' || last === 'f' || last === 's' || last.startsWith('c-') || last.startsWith('g-'))) {
-      return null;
-    }
-    let ups = 0;
-    while (ups < parts.length && parts[ups] === '^') ups++;
-    const rest = parts.slice(ups);
-    let depth = pathStack.length - ups;
-    if (depth < 0) depth = 0;
-    if (rest.length === 0) return owner;
-    if (rest.length === 1 && /^\d+$/.test(rest[0])) {
-      const targetIdx = Number(rest[0]);
-      const frame = pathStack[depth];
-      if (frame && frame.kind === 'array' && targetIdx > frame.idx) return null;
-      return owner;
-    }
-    const namedTail = rest.filter(seg => !/^\d+$/.test(seg) && seg !== 'b' && seg !== 'f' && !seg.startsWith('c-') && !seg.startsWith('g-'));
-    return namedTail.length ? namedTail.join('.') : owner;
-  }
-
-  function walk(node, inGlobalDecl = false, owner = '__root__', pathStack = []) {
+  // 1. Scan all compiled tags, variable mutations, divert-target vars, and non-deterministic opcodes (rnd/srnd/seq).
+  function walkMeta(node, inGlobalDecl = false) {
     if (Array.isArray(node)) {
       let inTag = false;
       let tagBuf = '';
-      for (let idx = 0; idx < node.length; idx++) {
-        const item = node[idx];
+      for (const item of node) {
         if (item === '#') { inTag = true; tagBuf = ''; continue; }
         if (item === '/#') {
           if (inTag) {
@@ -210,9 +179,11 @@ function scanCompiledMutationsAndTags(compiledJson, allowedWorldVars, eventSet, 
           if (typeof item === 'string' && item.startsWith('^')) tagBuf += item.slice(1);
           continue;
         }
-        if (item && typeof item === 'object') {
-          walk(item, inGlobalDecl, owner, [...pathStack, {kind: 'array', idx}]);
+        if (item === 'rnd' || item === 'srnd' || item === 'seq') {
+          errors.push(`Compiled JSON contains non-deterministic Ink opcode '${item}'`);
+          compiledUnsafe = true;
         }
+        if (item && typeof item === 'object') walkMeta(item, inGlobalDecl);
       }
       return;
     }
@@ -224,55 +195,192 @@ function scanCompiledMutationsAndTags(compiledJson, allowedWorldVars, eventSet, 
         errors.push(`Compiled JSON contains disallowed divert-target value '${node['^->']}'`);
         compiledUnsafe = true;
       }
-      if (!inGlobalDecl && typeof node['->'] === 'string') {
-        if (node.var) {
-          errors.push(`Compiled JSON contains disallowed variable divert '${node['->']}'`);
-          compiledUnsafe = true;
-        } else {
-          const t = node['->'];
-          const resolved = t.startsWith('.')
-            ? resolveRelativeTarget(pathStack, t, owner)
-            : (!t.includes('.c-') && !t.includes('.g-') ? t : null);
-          if (resolved) addEdge(owner, resolved);
-        }
+      if (typeof node['->'] === 'string' && node.var) {
+        errors.push(`Compiled JSON contains disallowed variable divert '${node['->']}'`);
+        compiledUnsafe = true;
       }
       for (const [k, v] of Object.entries(node)) {
-        if (v && typeof v === 'object') {
-          const isInternal = k === 'b' || k === 'f' || k === 'global decl' || k === 'listDefs' || k.startsWith('#') || k.startsWith('c-') || k.startsWith('g-');
-          const nextOwner = !isInternal ? (owner === '__root__' ? k : `${owner}.${k}`) : owner;
-          if (!isInternal && !compiledDivertEdges.has(nextOwner)) {
-            compiledDivertEdges.set(nextOwner, new Set());
-            if (owner !== '__root__' && !compiledDivertEdges.get(owner).size) {
-              addEdge(owner, nextOwner);
+        if (v && typeof v === 'object') walkMeta(v, inGlobalDecl || k === 'global decl');
+      }
+    }
+  }
+  if (compiledJson?.root) walkMeta(compiledJson.root, false);
+
+  // 2. Exact instruction-level CFG over compiled Ink containers (cycles, reachability of every knot/stitch,
+  //    and verification that no reachable path terminates at implicit 'done' instead of explicit 'end').
+  if (Array.isArray(compiledJson?.root)) {
+    const isMetaTail = v => v === null || (Boolean(v) && typeof v === 'object' && !Array.isArray(v) && !('->' in v) && !('*' in v) && !('^->' in v) && !('VAR=' in v));
+    const containers = new Map(); // exact Ink path -> array
+    const aliasPaths = new Map(); // numeric path -> '#n' alias path
+    const namedKnotsAndStitches = new Set();
+
+    function indexContainers(node, pathParts = [], isNamedDecl = false) {
+      if (!Array.isArray(node)) return;
+      const key = pathParts.join('.');
+      containers.set(key, node);
+      if (isNamedDecl && key && key !== 'global decl') namedKnotsAndStitches.add(key);
+      const tail = node[node.length - 1];
+      if (tail && typeof tail === 'object' && isMetaTail(tail)) {
+        if (typeof tail['#n'] === 'string') {
+          const parentKey = pathParts.slice(0, -1).join('.');
+          const namedKey = parentKey ? `${parentKey}.${tail['#n']}` : tail['#n'];
+          containers.set(namedKey, node);
+          aliasPaths.set(key, namedKey);
+        }
+        for (const [k, v] of Object.entries(tail)) {
+          if (k.startsWith('#') || k === 'listDefs') continue;
+          if (Array.isArray(v)) {
+            const isUserDecl = k !== 'global decl' && k !== 'b' && k !== 'f' && !k.startsWith('c-') && !k.startsWith('g-');
+            indexContainers(v, [...pathParts, k], isUserDecl);
+          }
+        }
+      }
+      const limit = node.length > 0 && isMetaTail(tail) ? node.length - 1 : node.length;
+      for (let i = 0; i < limit; i++) {
+        if (Array.isArray(node[i])) indexContainers(node[i], [...pathParts, String(i)], false);
+      }
+    }
+    indexContainers(compiledJson.root, [], false);
+
+    function resolveInkTarget(fromParts, rawTarget) {
+      if (typeof rawTarget !== 'string' || !rawTarget) return null;
+      let parts;
+      if (rawTarget.startsWith('.')) {
+        parts = [...fromParts];
+        for (const seg of rawTarget.split('.').filter(Boolean)) {
+          if (seg === '^') {
+            if (parts.length > 0) parts.pop();
+          } else {
+            parts.push(seg);
+          }
+        }
+      } else {
+        parts = rawTarget.split('.').filter(Boolean);
+      }
+      const full = parts.join('.');
+      if (containers.has(full)) return {container: full, idx: 0};
+      if (parts.length >= 2 && /^\d+$/.test(parts[parts.length - 1])) {
+        const idx = Number(parts[parts.length - 1]);
+        const parent = parts.slice(0, -1).join('.');
+        if (containers.has(parent)) return {container: parent, idx};
+      }
+      return null;
+    }
+
+    const cfg = new Map();
+    const nodeItems = new Map();
+    const addCfgEdge = (u, v) => {
+      if (!cfg.has(u)) cfg.set(u, new Set());
+      cfg.get(u).add(v);
+    };
+    const seenArrays = new Set();
+    for (const [cPath, arr] of containers.entries()) {
+      // Avoid building duplicate CFG nodes when aliasPaths maps numeric path -> #n path.
+      if (aliasPaths.has(cPath)) continue;
+      if (seenArrays.has(arr)) continue;
+      seenArrays.add(arr);
+      const cParts = cPath ? cPath.split('.') : [];
+      const limit = arr.length > 0 && isMetaTail(arr[arr.length - 1]) ? arr.length - 1 : arr.length;
+      for (let i = 0; i < limit; i++) {
+        const nodeId = `${cPath}/${i}`;
+        const item = arr[i];
+        nodeItems.set(nodeId, item);
+        if (!cfg.has(nodeId)) cfg.set(nodeId, new Set());
+        if (item === 'end' || item === 'done') continue;
+        if (Array.isArray(item)) {
+          const childPath = cPath ? `${cPath}.${i}` : String(i);
+          const canonicalChild = aliasPaths.get(childPath) ?? childPath;
+          const childArr = containers.get(canonicalChild);
+          const childLimit = childArr
+            ? (childArr.length > 0 && isMetaTail(childArr[childArr.length - 1]) ? childArr.length - 1 : childArr.length)
+            : 0;
+          if (childArr && childLimit > 0) {
+            addCfgEdge(nodeId, `${canonicalChild}/0`);
+            const lastItem = childArr[childLimit - 1];
+            const hardStop = lastItem === 'end' || lastItem === 'done'
+              || (lastItem && typeof lastItem === 'object' && typeof lastItem['->'] === 'string' && !lastItem.c && !lastItem['*']);
+            if (!hardStop && i + 1 < limit) {
+              addCfgEdge(`${canonicalChild}/${childLimit - 1}`, `${cPath}/${i + 1}`);
+            }
+          } else if (i + 1 < limit) {
+            addCfgEdge(nodeId, `${cPath}/${i + 1}`);
+          }
+          continue;
+        }
+        if (item && typeof item === 'object' && typeof item['->'] === 'string') {
+          if (!item.var) {
+            const resolved = resolveInkTarget([...cParts, String(i)], item['->']);
+            if (resolved) {
+              const targetContainer = aliasPaths.get(resolved.container) ?? resolved.container;
+              addCfgEdge(nodeId, `${targetContainer}/${resolved.idx}`);
+            } else {
+              errors.push(`Unresolved compiled divert target '${item['->']}'`);
+              compiledUnsafe = true;
             }
           }
-          walk(v, inGlobalDecl || k === 'global decl', nextOwner, [...pathStack, {kind: 'named', name: k}]);
+          if ((item.c || item['*']) && i + 1 < limit) addCfgEdge(nodeId, `${cPath}/${i + 1}`);
+          continue;
+        }
+        if (item && typeof item === 'object' && typeof item['*'] === 'string') {
+          const resolved = resolveInkTarget([...cParts, String(i)], item['*']);
+          if (resolved) {
+            const targetContainer = aliasPaths.get(resolved.container) ?? resolved.container;
+            addCfgEdge(nodeId, `${targetContainer}/0`);
+          }
+          if (i + 1 < limit) addCfgEdge(nodeId, `${cPath}/${i + 1}`);
+          continue;
+        }
+        if (i + 1 < limit) addCfgEdge(nodeId, `${cPath}/${i + 1}`);
+      }
+    }
+
+    // 2a. 3-color DFS cycle check across ALL CFG nodes (catches every cycle including labelled choices, gathers, global decl).
+    const cCol = new Map();
+    let cycleFound = false;
+    function cDfs(u, trail) {
+      if (cycleFound) return;
+      cCol.set(u, 1);
+      for (const v of cfg.get(u) ?? []) {
+        if (cycleFound) return;
+        if (cCol.get(v) === 1) {
+          errors.push(`Cyclic compiled divert detected: ${[...trail.slice(-6), v].join(' -> ')}`);
+          compiledUnsafe = true;
+          cycleFound = true;
+          return;
+        }
+        if (!cCol.get(v)) cDfs(v, [...trail, v]);
+      }
+      cCol.set(u, 2);
+    }
+    for (const n of cfg.keys()) {
+      if (cycleFound) break;
+      if (!cCol.get(n)) cDfs(n, [n]);
+    }
+
+    // 2b. Reachability from root ('/0'): check every declared knot/stitch is reachable AND no reachable path terminates in 'done'!
+    const reached = new Set();
+    const queue = [];
+    if (cfg.has('/0')) { reached.add('/0'); queue.push('/0'); }
+    while (queue.length > 0) {
+      const cur = queue.shift();
+      if (nodeItems.get(cur) === 'done') {
+        errors.push(`Reachable compiled path reaches implicit 'done' at '${cur}'; terminate all paths explicitly with '-> END'`);
+        compiledUnsafe = true;
+      }
+      for (const next of cfg.get(cur) ?? []) {
+        if (!reached.has(next)) {
+          reached.add(next);
+          queue.push(next);
         }
       }
     }
-  }
-  if (compiledJson?.root) walk(compiledJson.root, false, '__root__', []);
-
-  // Compiled-JSON divert DFS cycle guard (catches cyclic containers independent of source syntax).
-  const cState = new Map();
-  function cDfs(node, trail) {
-    cState.set(node, 1);
-    for (const rawNext of compiledDivertEdges.get(node) ?? []) {
-      const prefix = node.includes('.') ? node.split('.')[0] : node;
-      const target = compiledDivertEdges.has(rawNext) ? rawNext : `${prefix}.${rawNext}`;
-      if (!compiledDivertEdges.has(target)) continue;
-      if (cState.get(target) === 1) {
-        errors.push(`Cyclic compiled divert detected: ${[...trail, target].join(' -> ')}`);
-        compiledUnsafe = true;
-      } else if (!cState.get(target)) {
-        cDfs(target, [...trail, target]);
+    for (const decl of namedKnotsAndStitches) {
+      if (!reached.has(`${decl}/0`)) {
+        errors.push(`Unreachable knot or stitch '${decl}' (not reachable in compiled control-flow graph)`);
       }
     }
-    cState.set(node, 2);
   }
-  for (const node of compiledDivertEdges.keys()) {
-    if (!cState.get(node)) cDfs(node, [node]);
-  }
+
   return {compiledLineCounts, compiledUnsafe};
 }
 
@@ -303,8 +411,8 @@ function checkStaticInk(sourceText, allowedWorldVars, eventSet, errors) {
       }
       continue;
     }
-    if (/\{[~!&]/.test(raw)) {
-      errors.push(`Line ${i + 1}: non-deterministic Ink shuffle/cycle/stopping alternative is disallowed`);
+    if (/\{\s*[~!&]/.test(raw) || /\b(?:RANDOM|SEED_RANDOM)\s*\(/i.test(raw)) {
+      errors.push(`Line ${i + 1}: non-deterministic Ink shuffle/cycle/stopping alternative or RANDOM() is disallowed`);
       unsafeFlow = true;
       continue;
     }
@@ -364,7 +472,7 @@ function checkStaticInk(sourceText, allowedWorldVars, eventSet, errors) {
       adj.get(currentNode).add(gNode);
       currentNode = gNode;
     }
-    if (/^->\s*END\b/.test(raw)) {
+    if (/^->\s*[A-Za-z_][A-Za-z0-9_.]*\s*$/.test(raw)) {
       if (currentNode === '__root__') rootHasExplicitDivertOrEnd = true;
       if (currentKnot && currentNode === currentKnot && !knotHasFirstStitch) {
         knotTerminatedBeforeStitch = true;
