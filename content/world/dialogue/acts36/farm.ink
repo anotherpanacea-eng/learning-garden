@@ -25,18 +25,18 @@ VAR act_6_ended = false
 }
 
 === act_3_before ===
-The upstream letter is sealed on the farmhouse table whenever you feel ready to open Act Three. #speaker:pip #line:a36.farm.act3_before
+The upstream letter rests on the farmhouse table whenever you feel ready to head across Willow Bridge. #speaker:pip #line:a36.farm.act3_before
 -> END
 
 === act_3_active ===
-Flat wide boats from Vadoalto are waiting by the landing, and Page Three is still folded away until the exchange comes home! #speaker:pip #line:a36.farm.act3_1
-+ [Who wrote the Keeper pages? #line:a36.farm.choice.keeper]
+Flat wide boats from Vadoalto are waiting by the landing, and the valley's upstream story is under way! #speaker:pip #line:a36.farm.act3_1
++ [What comes after the river exchange? #line:a36.farm.choice.keeper]
   -> keeper_clue
 + [Let us pack seedlings for the river. #line:a36.farm.choice.pack]
   -> pack_seedlings
 
 === keeper_clue ===
-We will find out the Keeper's name once we share three chapters across Willow Bridge and open Page Three. #speaker:pip #line:a36.farm.act3_keeper
+Share three chapters across Willow Bridge to finish Act Three and read Page Three in Pip's parcel! #speaker:pip #line:a36.farm.act3_keeper
 -> END
 
 === pack_seedlings ===

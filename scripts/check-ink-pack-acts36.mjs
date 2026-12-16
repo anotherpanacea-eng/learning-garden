@@ -32,44 +32,60 @@ function sortKeys(v) {
   return v;
 }
 
-// Extract exact Ink JSON text tokens, tag tokens, and exact (lineId -> paired text) mappings.
+// Extract exact associated Ink JSON records ({lineId, text, speaker, events, isChoice}) and all tags.
 export function inspectCompiledInkJson(compiledJson) {
   const tagTokens = [];
-  const textTokens = [];
-  const lineTextPairs = new Map();
+  const records = [];
 
   function walk(node) {
     if (Array.isArray(node)) {
-      let inTag = false;
-      let tagBuf = '';
-      let lastText = null;
-      for (const item of node) {
-        if (item === '#') { inTag = true; tagBuf = ''; continue; }
-        if (item === '/#') {
-          if (inTag && tagBuf.trim()) {
-            const tok = tagBuf.trim();
-            tagTokens.push(tok);
-            if (tok.startsWith('line:') && lastText !== null) {
-              lineTextPairs.set(tok.slice('line:'.length).trim(), lastText);
+      let i = 0;
+      while (i < node.length) {
+        if (typeof node[i] === 'string' && node[i].startsWith('^')) {
+          const isChoice = i > 0 && node[i - 1] === 'str';
+          const textParts = [];
+          while (i < node.length && typeof node[i] === 'string' && node[i].startsWith('^')) {
+            textParts.push(node[i].slice(1));
+            i++;
+          }
+          const text = textParts.join('').trim();
+          const localTags = [];
+          while (i < node.length && node[i] === '#') {
+            i++;
+            let buf = '';
+            while (i < node.length && node[i] !== '/#') {
+              if (typeof node[i] === 'string' && node[i].startsWith('^')) buf += node[i].slice(1);
+              i++;
             }
+            if (node[i] === '/#') i++;
+            const tok = buf.trim();
+            if (tok) { localTags.push(tok); tagTokens.push(tok); }
           }
-          inTag = false;
-          tagBuf = '';
+          if (text || localTags.length > 0) {
+            let lineId = null, speaker = null;
+            const events = [];
+            for (const tok of localTags) {
+              if (tok.startsWith('line:')) lineId = tok.slice('line:'.length).trim();
+              else if (tok.startsWith('speaker:')) speaker = tok.slice('speaker:'.length).trim();
+              else if (tok.startsWith('event:')) events.push(tok.slice('event:'.length).trim());
+            }
+            records.push({lineId, text, speaker, events, isChoice});
+          }
           continue;
         }
-        if (inTag) {
-          if (typeof item === 'string' && item.startsWith('^')) tagBuf += item.slice(1);
+        if (node[i] === '#') {
+          i++;
+          let buf = '';
+          while (i < node.length && node[i] !== '/#') {
+            if (typeof node[i] === 'string' && node[i].startsWith('^')) buf += node[i].slice(1);
+            i++;
+          }
+          if (node[i] === '/#') i++;
+          if (buf.trim()) tagTokens.push(buf.trim());
           continue;
         }
-        if (typeof item === 'string' && item.startsWith('^')) {
-          const t = item.slice(1).trim();
-          if (t) {
-            textTokens.push(t);
-            lastText = t;
-          }
-        } else if (item && typeof item === 'object') {
-          walk(item);
-        }
+        if (node[i] && typeof node[i] === 'object') walk(node[i]);
+        i++;
       }
       return;
     }
@@ -78,7 +94,7 @@ export function inspectCompiledInkJson(compiledJson) {
     }
   }
   walk(compiledJson.root);
-  return {tagTokens, textTokens, lineTextPairs};
+  return {tagTokens, records};
 }
 
 export function validateCompiledInkExact(file, extractedOrdered, compiledJson, speakers, errors) {
@@ -86,9 +102,7 @@ export function validateCompiledInkExact(file, extractedOrdered, compiledJson, s
     errors.push(`${file}: compiled JSON must be Ink v21 with root array`);
     return;
   }
-  const {tagTokens, textTokens, lineTextPairs} = inspectCompiledInkJson(compiledJson);
-  const compiledLineIds = [];
-  const seenCompiledLineIds = new Set();
+  const {tagTokens, records} = inspectCompiledInkJson(compiledJson);
   for (const tok of tagTokens) {
     if (tok.startsWith('speaker:')) {
       const sp = tok.slice('speaker:'.length).trim();
@@ -96,29 +110,39 @@ export function validateCompiledInkExact(file, extractedOrdered, compiledJson, s
     } else if (tok.startsWith('event:')) {
       const ev = tok.slice('event:'.length).trim();
       if (!ALLOWED_EVENTS.has(ev)) errors.push(`${file}: compiled JSON contains unauthorized event '${ev}'`);
-    } else if (tok.startsWith('line:')) {
-      const lid = tok.slice('line:'.length).trim();
-      if (!LINE_ID_RE.test(lid)) errors.push(`${file}: compiled JSON contains invalid line id '${lid}'`);
-      else if (seenCompiledLineIds.has(lid)) errors.push(`${file}: compiled JSON contains duplicate line id '${lid}'`);
-      else { seenCompiledLineIds.add(lid); compiledLineIds.push(lid); }
     }
   }
-  const expectedEntries = [...extractedOrdered.entries()];
-  const textSet = new Set(textTokens);
-  for (const [lineId, text] of expectedEntries) {
-    if (!seenCompiledLineIds.has(lineId)) errors.push(`${file}: compiled JSON missing exact tag line:${lineId}`);
-    if (!textSet.has(text)) errors.push(`${file}: compiled JSON missing exact text token for '${lineId}'`);
-    if (lineTextPairs.has(lineId) && lineTextPairs.get(lineId) !== text) {
-      errors.push(`${file}: compiled text mismatch for line:${lineId} (possible swapped label)`);
+  const byLine = new Map();
+  for (const rec of records) {
+    if (!rec.lineId || !LINE_ID_RE.test(rec.lineId)) {
+      if (rec.text || rec.speaker || rec.events.length > 0) {
+        errors.push(`${file}: compiled record missing valid line id for ${JSON.stringify(rec.text)}`);
+      }
+      continue;
+    }
+    if (byLine.has(rec.lineId)) {
+      errors.push(`${file}: compiled JSON contains duplicate line id '${rec.lineId}'`);
+      continue;
+    }
+    if (!rec.isChoice && (!rec.speaker || !speakers.has(rec.speaker))) {
+      errors.push(`${file}: compiled spoken line '${rec.lineId}' missing valid speaker '${rec.speaker}'`);
+    }
+    byLine.set(rec.lineId, rec);
+  }
+  for (const [lineId, expectedText] of extractedOrdered.entries()) {
+    const rec = byLine.get(lineId);
+    if (!rec) errors.push(`${file}: compiled JSON missing exact tag line:${lineId}`);
+    else if (rec.text !== expectedText) {
+      errors.push(`${file}: compiled text mismatch for '${lineId}' (possible swapped label): expected ${JSON.stringify(expectedText)}, got ${JSON.stringify(rec.text)}`);
     }
   }
-  for (const lid of compiledLineIds) {
+  for (const lid of byLine.keys()) {
     if (!extractedOrdered.has(lid)) errors.push(`${file}: compiled JSON has extra undeclared line tag '${lid}'`);
   }
 }
 
-function checkInkStatic(file, src, speakers, errors) {
-  const cleanSrc = src.replace(/\/\*[\s\S]*?\*\//g, '');
+export function checkInkStatic(file, src, speakers, errors) {
+  const cleanSrc = src.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\/\/.*$/gm, '');
   const lines = cleanSrc.split(/\r?\n/);
   const extracted = new Map();
   const adj = new Map([['__root__', new Set()]]);
@@ -127,7 +151,7 @@ function checkInkStatic(file, src, speakers, errors) {
   const declaredVars = new Set();
 
   for (let i = 0; i < lines.length; i++) {
-    const raw = lines[i].replace(/\/\/.*$/, '').trim();
+    const raw = lines[i].trim();
     if (!raw) continue;
     const varDecl = raw.match(/^VAR\s+([A-Za-z_][A-Za-z0-9_]*)\s*=/);
     if (varDecl) {
@@ -160,26 +184,30 @@ function checkInkStatic(file, src, speakers, errors) {
       else extracted.set(cm[2], cm[1].trim());
       continue;
     }
+    // Check standalone or inline tags (rejecting unauthorized #speaker or #event even on tag-only lines).
     const tags = raw.split('#').map(s => s.trim());
     const text = tags.shift();
-    if (!text) continue;
     let speaker = null;
     let lineId = null;
     for (const tag of tags) {
-      if (tag.startsWith('speaker:')) speaker = tag.slice('speaker:'.length).trim();
-      else if (tag.startsWith('line:')) lineId = tag.slice('line:'.length).trim();
-      else if (tag.startsWith('event:')) {
+      if (tag.startsWith('speaker:')) {
+        speaker = tag.slice('speaker:'.length).trim();
+        if (!speakers.has(speaker)) errors.push(`${file}:${i + 1}: unknown #speaker '${speaker}'`);
+      } else if (tag.startsWith('line:')) {
+        lineId = tag.slice('line:'.length).trim();
+      } else if (tag.startsWith('event:')) {
         const ev = tag.slice('event:'.length).trim();
         if (!ALLOWED_EVENTS.has(ev)) errors.push(`${file}:${i + 1}: disallowed event '${ev}'`);
       }
     }
+    if (!text) continue;
     if (!speaker || !speakers.has(speaker)) errors.push(`${file}:${i + 1}: unknown or missing #speaker '${speaker}'`);
     if (!lineId || !LINE_ID_RE.test(lineId)) errors.push(`${file}:${i + 1}: missing or invalid #line:<id>`);
     else if (extracted.has(lineId)) errors.push(`${file}:${i + 1}: duplicate line id '${lineId}'`);
     else extracted.set(lineId, text);
   }
 
-  // Ensure every declared VAR is actually referenced in a condition.
+  // Check declared VARs against comment-stripped source!
   for (const v of declaredVars) {
     const useRe = new RegExp(`\\{\\s*${v}\\b`);
     if (!useRe.test(cleanSrc)) errors.push(`${file}: declared VAR '${v}' is never consulted`);

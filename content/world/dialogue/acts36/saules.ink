@@ -52,5 +52,5 @@ Your warning arrived before dawn! The boats are tied high and dry until the wate
 -> END
 
 === act_6_heron ===
-Your first parcel reached Les Saules! And this morning a tall grey heron walked right along our landing path. #speaker:leon #line:a36.saules.act6_after
+Word reached Les Saules that your first parcel sailed upriver to Vadoalto! And this morning a tall grey heron walked right along our landing path. #speaker:leon #line:a36.saules.act6_after
 -> END

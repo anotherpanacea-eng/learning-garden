@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {
   SPEC_682_SPEAKERS,
   checkActs36InkPack,
+  checkInkStatic,
   validateCompiledInkExact,
   validateCutsceneExact,
   validateMarkersAgainstStops,
@@ -16,25 +17,52 @@ assert.ok(res.strings >= 60, `Expected >= 60 English strings, got ${res.strings}
 
 const speakers = new Set(SPEC_682_SPEAKERS);
 
-// Negative test 1: swapped choice labels caught by exact text order check.
+// Negative 1: swapped choice labels caught by exact associated record check.
 {
   const expected = new Map([['c.1', 'First choice'], ['c.2', 'Second choice']]);
-  const swapped = {inkVersion: 21, root: [['^Second choice', '#', '^line:c.1', '/#', '^First choice', '#', '^line:c.2', '/#']]};
+  const swapped = {inkVersion: 21, root: [['str', '^Second choice', '#', '^line:c.1', '/#', '/str', 'str', '^First choice', '#', '^line:c.2', '/#', '/str']]};
   const errs = [];
   validateCompiledInkExact('swapped.ink', expected, swapped, speakers, errs);
   assert.ok(errs.some(e => e.includes('swapped label')), 'Must catch swapped compiled choice labels');
 }
 
-// Negative test 2: unknown compiled speaker caught.
+// Negative 2: missing compiled speaker, unpaired line ID, and extra unreviewed text caught.
 {
   const expected = new Map([['s.1', 'Hello']]);
-  const bad = {inkVersion: 21, root: [['^Hello', '#', '^speaker:hollis', '/#', '#', '^line:s.1', '/#']]};
-  const errs = [];
-  validateCompiledInkExact('bad.ink', expected, bad, speakers, errs);
-  assert.ok(errs.some(e => e.includes('unauthorized speaker')), 'Must catch unknown compiled speaker');
+  const noSpeaker = {inkVersion: 21, root: [['^Hello', '#', '^line:s.1', '/#']]};
+  const errs1 = [];
+  validateCompiledInkExact('nospeaker.ink', expected, noSpeaker, speakers, errs1);
+  assert.ok(errs1.some(e => e.includes('missing valid speaker')), 'Must catch missing compiled speaker');
+
+  const extraText = {inkVersion: 21, root: [['^Hello', '^ Unreviewed!', '#', '^speaker:pip', '/#', '#', '^line:s.1', '/#']]};
+  const errs2 = [];
+  validateCompiledInkExact('extra.ink', expected, extraText, speakers, errs2);
+  assert.ok(errs2.some(e => e.includes('compiled text mismatch')), 'Must catch extra unreviewed compiled text');
+
+  const unpaired = {inkVersion: 21, root: [['^Unpaired stray text']]};
+  const errs3 = [];
+  validateCompiledInkExact('unpaired.ink', new Map(), unpaired, speakers, errs3);
+  assert.ok(errs3.some(e => e.includes('missing valid line id')), 'Must catch unpaired compiled text');
 }
 
-// Negative test 3: duplicate cutscene ID & invalid marker stop caught.
+// Negative 3: standalone unauthorized source speaker/event tags & comment-only VAR reference caught.
+{
+  const badSrc = `VAR act_3_started = false
+// { act_3_started: fake comment }
+-> start
+=== start ===
+#speaker:hollis #event:secret.admin
+Hello. #speaker:pip #line:s.ok
+-> END
+`;
+  const errs = [];
+  checkInkStatic('bad-src.ink', badSrc, speakers, errs);
+  assert.ok(errs.some(e => e.includes("unknown #speaker 'hollis'")), 'Must catch standalone unauthorized source speaker');
+  assert.ok(errs.some(e => e.includes("disallowed event 'secret.admin'")), 'Must catch standalone unauthorized source event');
+  assert.ok(errs.some(e => e.includes("declared VAR 'act_3_started' is never consulted")), 'Must catch comment-only VAR reference');
+}
+
+// Negative 4: duplicate cutscene ID & invalid marker stop caught.
 {
   const errs = [];
   validateCutsceneExact('dup.json', {id: 'act-3-both-ways', skippable: true, maxDurationMs: 5000, steps: [{type: 'wait', ms: 500}]}, new Set(), speakers, {}, new Set(['act-3-both-ways']), errs);
