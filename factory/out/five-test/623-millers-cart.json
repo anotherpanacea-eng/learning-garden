@@ -21,8 +21,9 @@
       "path": "dist/world/mill.mjs"
     },
     "different_use": {
-      "status": "missing",
-      "evidence": "No separate world toy yet reuses the cut-plank span comparison across a second context."
+      "status": "met",
+      "evidence": "Bobbin's clockwork winding toy (Spec 642) reuses the exact crossing() rule for short, exact, and excessive travel in dist/world/clockwork-core.mjs.",
+      "path": "dist/world/clockwork-core.mjs"
     },
     "lasts": {
       "status": "met",

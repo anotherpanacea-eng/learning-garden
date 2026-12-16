@@ -7,7 +7,7 @@
   "tests": {
     "need": {
       "status": "met",
-      "evidence": "Bobbin's clockwork shop window needs an ordered sequence of instruction cards to run a parcel-sorting routine.",
+      "evidence": "Bobbin's clockwork shop window needs an ordered sequence of instruction cards to deliver a parcel to Bear (sorting is explicitly deferred in Spec 675).",
       "path": "dist/world/clockwork.mjs"
     },
     "handle": {

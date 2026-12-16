@@ -6,7 +6,7 @@
     "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
   },
   "verdict": "fold",
-  "slice": "Act II S3 bee meadow bench beside Dot's garden (new insect-assembly & pollination matching rule; content extends garden)",
+  "slice": "Act II S3 bee meadow bench beside Dot's garden (new insect Body Bench & Pollen Path bee-steering rule; content extends garden)",
   "world_home": "farm",
   "families": [
     "S3-II"
@@ -27,12 +27,12 @@
   "five_tests": {
     "need": {
       "status": "met",
-      "evidence": "The regrown garden beds need bees and flowers matched so fruit sets.",
+      "evidence": "The regrown garden beds depend on bees carrying pollen between matching blossoms so fruit sets.",
       "path": "docs/specs/150-bee-meadow.md"
     },
     "handle": {
       "status": "met",
-      "evidence": "Snap-together insect body bench and flower-pollinator matching tray.",
+      "evidence": "Snap-together insect Body Bench and interactive Pollen Path where the child steers a bee between blossoms and observes pollen transfer.",
       "path": "docs/specs/150-bee-meadow.md"
     },
     "demonstration": {

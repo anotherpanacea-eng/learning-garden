@@ -27,7 +27,7 @@
     },
     "lasts": {
       "status": "met",
-      "evidence": "Saved marsh and parcel readings persist in farm.progress.{marsh,mail}, change stop invitations in dist/world/valley.mjs, and enable playable frog-call replay in dist/world/riverbank.mjs.",
+      "evidence": "Saved marsh readings persist in farm.progress.marsh (enabling frog-call replay in dist/world/riverbank.mjs), while farm.progress.mail saves carried and delivered parcel seals only (not parcel height readings) per dist/world/reed-core.mjs.",
       "path": "dist/world/riverbank.mjs"
     }
   }

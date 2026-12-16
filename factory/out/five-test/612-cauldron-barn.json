@@ -17,8 +17,8 @@
     },
     "demonstration": {
       "status": "met",
-      "evidence": "Illustrated recipe card and picture request show target counts and water mark without overwriting the player's pot.",
-      "path": "dist/world/pot-picture.mjs"
+      "evidence": "Optional worked jug comparison in dist/world/cauldron.mjs demonstrates equivalent water measures while leaving the child's cauldron pot untouched.",
+      "path": "dist/world/cauldron.mjs"
     },
     "different_use": {
       "status": "met",

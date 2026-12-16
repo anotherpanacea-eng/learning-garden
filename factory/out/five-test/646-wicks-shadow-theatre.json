@@ -7,12 +7,12 @@
   "tests": {
     "need": {
       "status": "met",
-      "evidence": "Spec 646 names S6-I and lets players choosing a school cast a real shadow spell on Wick's stage.",
+      "evidence": "Spec 646 names S6-I: friends have lost their hats on Wick's stage and players choosing a school cast a shadow spell to restore them.",
       "path": "dist/world/shadow.mjs"
     },
     "handle": {
       "status": "met",
-      "evidence": "Child arranges shadow players, hats, and lamp positions directly on Wick's shadow theatre.",
+      "evidence": "Child moves the lamp along stops and lifts Wick to cast shadows while hat placement follows projection automatically in dist/world/shadow-core.mjs.",
       "path": "dist/world/shadow-core.mjs"
     },
     "demonstration": {
