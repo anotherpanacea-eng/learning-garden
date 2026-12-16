@@ -508,12 +508,10 @@ function stripInkComments(sourceText) {
     }
     if (ch === '/' && nxt === '*') {
       i += 2;
-      let hadNewline = false;
       while (i < s.length && !(s[i] === '*' && s[i + 1] === '/')) {
-        if (s[i] === '\n' || s[i] === '\r') { out += s[i]; hadNewline = true; }
+        if (s[i] === '\n' || s[i] === '\r') out += s[i];
         i++;
       }
-      if (!hadNewline) out += ' ';
       if (i < s.length) i += 2;
       continue;
     }
@@ -549,9 +547,11 @@ function checkStaticInk(sourceText, allowedWorldVars, eventSet, errors) {
         const sm = rhs.match(/^"([^"]*)"$/);
         if (!sm || !SCHOOL_DOMAIN.includes(sm[1])) {
           errors.push(`Line ${i + 1}: VAR 'school' default ${rhs} is outside validated SCHOOL_DOMAIN`);
+          unsafeFlow = true;
         }
       } else if (BOOLEAN_WORLD_VARS.has(varDecl[1]) && rhs !== 'false' && rhs !== 'true') {
         errors.push(`Line ${i + 1}: boolean world VAR '${varDecl[1]}' default ${rhs} must be true or false`);
+        unsafeFlow = true;
       }
       continue;
     }

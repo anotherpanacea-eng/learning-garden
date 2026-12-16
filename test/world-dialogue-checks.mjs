@@ -423,7 +423,21 @@ Second. #speaker:barn #line:test.b
   assert.throws(() => extractDialogueStrings(pqcJson, proseQuoteConst), /CONST 'barn_mended'/);
 
   const proseQuoteSchool = 'A 6" board. #speaker:barn #line:t.hi\nVAR /* repair */ school = "star"\n{school == "star": Uncatalogued.}\n-> END\n';
-  assert.ok(validateDialogue(proseQuoteSchool, JSON.parse(compileInkSource(proseQuoteSchool)), {speakers}).some(e => e.includes('SCHOOL_DOMAIN')));
+  const pqsJson = JSON.parse(compileInkSource(proseQuoteSchool));
+  assert.ok(validateDialogue(proseQuoteSchool, pqsJson, {speakers}).some(e => e.includes('SCHOOL_DOMAIN')));
+  assert.throws(() => extractDialogueStrings(pqsJson, proseQuoteSchool), /SCHOOL_DOMAIN/);
+
+  // Pass 16 regressions: split-identifier inline block comments (`CONST barn_/* repair */mended`, `VAR scho/* repair */ol`)
+  // are rejected in BOTH validateDialogue and extractDialogueStrings!
+  const splitConstInk = 'CONST barn_/* repair */mended = true\n{barn_mended: Fixed!} #speaker:barn #line:t.fixed\n-> END\n';
+  const scJson = JSON.parse(compileInkSource(splitConstInk));
+  assert.ok(validateDialogue(splitConstInk, scJson, {speakers}).some(e => e.includes("CONST 'barn_mended'")));
+  assert.throws(() => extractDialogueStrings(scJson, splitConstInk), /CONST 'barn_mended'/);
+
+  const splitSchoolInk = 'VAR scho/* repair */ol = "star"\n{school == "star": Uncatalogued.}\n-> END\n';
+  const ssJson = JSON.parse(compileInkSource(splitSchoolInk));
+  assert.ok(validateDialogue(splitSchoolInk, ssJson, {speakers}).some(e => e.includes('SCHOOL_DOMAIN')));
+  assert.throws(() => extractDialogueStrings(ssJson, splitSchoolInk), /SCHOOL_DOMAIN/);
 
   const condRootFallthrough = 'VAR barn_mended = false\nHi. #speaker:barn #line:test.crf #event:open.barn_request\n{barn_mended: -> END}\n';
   assert.ok(validateDialogue(condRootFallthrough, JSON.parse(compileInkSource(condRootFallthrough)), {speakers}).some(e => e.includes("without reaching explicit '-> END'")));
