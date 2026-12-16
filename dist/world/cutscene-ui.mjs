@@ -186,8 +186,12 @@ export function attachCutscene({
   lineEl?.addEventListener('keydown', e => {
     if ((e.key === 'Enter' || e.key === ' ') && playing && activeLine) {
       e.preventDefault();
+      if (e.repeat) return;
       advanceLine();
     }
+  });
+  strip?.addEventListener('keydown', e => {
+    if (e.repeat && (e.key === 'Enter' || e.key === ' ')) e.preventDefault();
   });
   skipBtn?.addEventListener('click', () => skip());
   hearBtn?.addEventListener('click', () => {

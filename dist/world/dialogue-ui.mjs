@@ -171,8 +171,12 @@ export function attachDialogue({
   textEl?.addEventListener('keydown', e => {
     if ((e.key === 'Enter' || e.key === ' ') && openState && activeLine && !nextBtn.hidden) {
       e.preventDefault();
+      if (e.repeat) return;
       renderStep();
     }
+  });
+  strip?.addEventListener('keydown', e => {
+    if (e.repeat && (e.key === 'Enter' || e.key === ' ')) e.preventDefault();
   });
   window.addEventListener('resize', () => {
     if (!openState || !strip || strip.hidden) return;

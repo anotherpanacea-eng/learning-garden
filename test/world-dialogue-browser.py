@@ -231,8 +231,14 @@ def check_branches_cutscene_and_repaint(browser, origin):
     choices = page.locator('#dialogue-choices button')
     expect(choices).to_have_count(2)
     assert_touch_target(choices.nth(0), 'choice-0')
-    page.keyboard.press('Enter')
+    # Held Enter on choice must NOT auto-repeat through subsequent spoken lines before key release!
+    page.keyboard.down('Enter')
     expect(page.locator('#dialogue-text')).to_contain_text('dragons knocked our roof loose')
+    page.keyboard.down('Enter')
+    page.wait_for_timeout(150)
+    expect(page.locator('#dialogue-strip')).to_be_visible()
+    expect(page.locator('#dialogue-text')).to_contain_text('dragons knocked our roof loose')
+    page.keyboard.up('Enter')
     page.keyboard.press('Space')
     expect(page.locator('#dialogue-text')).to_contain_text('quick patch')
     page.keyboard.press('Enter')
@@ -312,12 +318,19 @@ def check_reduced_motion_and_offline(browser, origin):
     reach(page, 264, 408, 'Talk to the neighbour')
     page.locator('#deliver-potion').click()
     page.get_by_role('button', name='Colour 1', exact=True).click()
-    page.locator('#finish-repair').click()
-    # Reduced motion: cutscene skips straight to line step with resolved 'Farmer' display name and survives resize (320x568 -> 320x580).
+    # Held Enter on Finish Repair must NOT skip the one-time reduced-motion thank-you line before key release!
+    page.locator('#finish-repair').focus()
+    page.keyboard.down('Enter')
+    # Reduced motion: cutscene skips straight to line step with resolved 'Farmer' display name and survives held Enter & resize (320x568 -> 320x580).
     expect(page.locator('#cutscene-strip')).to_be_visible()
     expect(page.locator('#cutscene-speaker')).to_have_text('Farmer')
     expect(page.locator('#cutscene-line')).to_contain_text('The roof holds tight. Thank you!')
     assert page.evaluate('() => document.activeElement?.id') == 'cutscene-line'
+    page.keyboard.down('Enter')
+    page.wait_for_timeout(150)
+    expect(page.locator('#cutscene-strip')).to_be_visible()
+    expect(page.locator('#cutscene-line')).to_contain_text('The roof holds tight. Thank you!')
+    page.keyboard.up('Enter')
     page.set_viewport_size({'width': 320, 'height': 580})
     page.wait_for_timeout(150)
     expect(page.locator('#cutscene-strip')).to_be_visible()
