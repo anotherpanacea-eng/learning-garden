@@ -112,86 +112,127 @@ export function validateCompiledInkExact(file, extractedOrdered, compiledJson, s
     errors.push(`${file}: compiled JSON must be Ink v21 with root array`);
     return;
   }
-  // Compiled-JSON divert DFS cycle guard (syntax-independent, including relative .^ self/backward loops).
-  const cAdj = new Map([['__root__', new Set()]]);
-  function resolveRelativeTarget(pathStack, target, owner) {
-    // Ink relative path: e.g. '.^', '.^.b', '.^.^.^.5', '.^.^.other_knot'.
-    const parts = target.split('.').filter(Boolean);
-    const last = parts[parts.length - 1];
-    // Forward compiler jumps into a child sub-block (b/f/c-/g-/s) are not knot-level loops.
-    if (last && (last === 'b' || last === 'f' || last === 's' || last.startsWith('c-') || last.startsWith('g-'))) {
-      return null;
-    }
-    // Count parent hops (^). Note: the first '^' exits the divert object to its containing array.
-    let ups = 0;
-    while (ups < parts.length && parts[ups] === '^') ups++;
-    const rest = parts.slice(ups);
-    // Walk up container frames in pathStack (each frame is {kind: 'array'|'named', name, idx}).
-    let depth = pathStack.length - ups;
-    if (depth < 0) depth = 0;
-    if (rest.length === 0) {
-      // Pure '.^' / '.^.^' jumps back to the start of the enclosing container -> loop in current owner!
-      return owner;
-    }
-    // Jump to a sibling numeric index inside an enclosing array: forward if targetIdx > currentIdx, backward loop otherwise!
-    if (rest.length === 1 && /^\d+$/.test(rest[0])) {
-      const targetIdx = Number(rest[0]);
-      const frame = pathStack[depth];
-      if (frame && frame.kind === 'array' && targetIdx > frame.idx) return null;
-      return owner;
-    }
-    // Otherwise resolve remaining named path segments (e.g. sibling stitch/knot).
-    const namedTail = rest.filter(seg => !/^\d+$/.test(seg) && seg !== 'b' && seg !== 'f' && !seg.startsWith('c-') && !seg.startsWith('g-'));
-    return namedTail.length ? namedTail.join('.') : owner;
-  }
-  function walkDiverts(node, owner = '__root__', pathStack = []) {
+  // Exact instruction-level CFG cycle checker on compiled Ink JSON (syntax-independent, zero heuristic exemptions).
+  // Indexes every container (array) by its exact Ink path so any absolute or relative (`.`/`^`) divert resolves
+  // to an exact container/instruction node, then checks the resulting CFG for any directed cycle via 3-color DFS.
+  const containers = new Map(); // exact Ink path string -> array node
+  const aliasPaths = new Map(); // '#n' named container alias -> full Ink path
+  const isMetaTail = v => v === null || (Boolean(v) && typeof v === 'object' && !Array.isArray(v) && !('->' in v) && !('*' in v) && !('^->' in v) && !('VAR=' in v));
+  function indexContainers(node, pathParts = []) {
     if (Array.isArray(node)) {
-      for (let idx = 0; idx < node.length; idx++) {
-        const item = node[idx];
-        if (item && typeof item === 'object') {
-          walkDiverts(item, owner, [...pathStack, {kind: 'array', idx}]);
+      const key = pathParts.join('.');
+      containers.set(key, node);
+      const tail = node[node.length - 1];
+      if (tail && typeof tail === 'object' && isMetaTail(tail)) {
+        if (typeof tail['#n'] === 'string') {
+          const parentKey = pathParts.slice(0, -1).join('.');
+          const namedKey = parentKey ? `${parentKey}.${tail['#n']}` : tail['#n'];
+          containers.set(namedKey, node);
+          aliasPaths.set(key, namedKey);
+        }
+        for (const [k, v] of Object.entries(tail)) {
+          if (k.startsWith('#') || k === 'global decl' || k === 'listDefs') continue;
+          if (Array.isArray(v)) indexContainers(v, [...pathParts, k]);
         }
       }
-      return;
+      const limit = node.length > 0 && isMetaTail(tail) ? node.length - 1 : node.length;
+      for (let i = 0; i < limit; i++) {
+        if (Array.isArray(node[i])) indexContainers(node[i], [...pathParts, String(i)]);
+      }
     }
-    if (node && typeof node === 'object') {
-      if (typeof node['->'] === 'string' && !node.var) {
-        const t = node['->'];
-        let resolved = null;
-        if (t.startsWith('.')) {
-          resolved = resolveRelativeTarget(pathStack, t, owner);
-        } else if (!t.includes('.c-') && !t.includes('.g-')) {
-          resolved = t;
+  }
+  indexContainers(compiledJson.root, []);
+
+  function resolveInkTarget(fromParts, rawTarget) {
+    if (typeof rawTarget !== 'string' || !rawTarget) return null;
+    let parts;
+    if (rawTarget.startsWith('.')) {
+      parts = [...fromParts];
+      for (const seg of rawTarget.split('.').filter(Boolean)) {
+        if (seg === '^') {
+          if (parts.length > 0) parts.pop();
+        } else {
+          parts.push(seg);
         }
+      }
+    } else {
+      parts = rawTarget.split('.').filter(Boolean);
+    }
+    const full = parts.join('.');
+    if (containers.has(full)) return {container: full, idx: 0};
+    // Target may point to an instruction index inside a container (e.g. 'door_note.0' or 'act_4.9').
+    if (parts.length >= 2 && /^\d+$/.test(parts[parts.length - 1])) {
+      const idx = Number(parts[parts.length - 1]);
+      const parent = parts.slice(0, -1).join('.');
+      if (containers.has(parent)) return {container: parent, idx};
+    }
+    return null;
+  }
+
+  const cfg = new Map();
+  const addCfgEdge = (u, v) => {
+    if (!cfg.has(u)) cfg.set(u, new Set());
+    cfg.get(u).add(v);
+  };
+  for (const [cPath, arr] of containers.entries()) {
+    const cParts = cPath ? cPath.split('.') : [];
+    const limit = arr.length > 0 && isMetaTail(arr[arr.length - 1]) ? arr.length - 1 : arr.length;
+    for (let i = 0; i < limit; i++) {
+      const nodeId = `${cPath}/${i}`;
+      if (!cfg.has(nodeId)) cfg.set(nodeId, new Set());
+      const item = arr[i];
+      if (item === 'end' || item === 'done') continue;
+      if (Array.isArray(item)) {
+        const childPath = cPath ? `${cPath}.${i}` : String(i);
+        const canonicalChild = aliasPaths.get(childPath) ?? childPath;
+        if (containers.has(canonicalChild) && containers.get(canonicalChild).length > 0) {
+          addCfgEdge(nodeId, `${canonicalChild}/0`);
+        }
+        if (i + 1 < limit) addCfgEdge(nodeId, `${cPath}/${i + 1}`);
+        continue;
+      }
+      if (item && typeof item === 'object' && typeof item['->'] === 'string') {
+        if (item.var) {
+          errors.push(`${file}: compiled variable divert '${item['->']}' is disallowed`);
+          continue;
+        }
+        const resolved = resolveInkTarget([...cParts, String(i)], item['->']);
         if (resolved) {
-          if (!cAdj.has(owner)) cAdj.set(owner, new Set());
-          cAdj.get(owner).add(resolved);
+          addCfgEdge(nodeId, `${resolved.container}/${resolved.idx}`);
         }
+        // Conditional divert (`c: true`) or choice point (`*`) can also fall through to i + 1.
+        if ((item.c || item['*']) && i + 1 < limit) addCfgEdge(nodeId, `${cPath}/${i + 1}`);
+        continue;
       }
-      for (const [k, v] of Object.entries(node)) {
-        if (v && typeof v === 'object') {
-          const isInternal = k === 'b' || k === 'f' || k === 'global decl' || k === 'listDefs' || k.startsWith('#') || k.startsWith('c-') || k.startsWith('g-');
-          const nextOwner = !isInternal ? (owner === '__root__' ? k : `${owner}.${k}`) : owner;
-          if (!isInternal && !cAdj.has(nextOwner)) cAdj.set(nextOwner, new Set());
-          walkDiverts(v, nextOwner, [...pathStack, {kind: 'named', name: k}]);
-        }
+      if (item && typeof item === 'object' && typeof item['*'] === 'string') {
+        const resolved = resolveInkTarget([...cParts, String(i)], item['*']);
+        if (resolved) addCfgEdge(nodeId, `${resolved.container}/${resolved.idx}`);
+        if (i + 1 < limit) addCfgEdge(nodeId, `${cPath}/${i + 1}`);
+        continue;
       }
+      if (i + 1 < limit) addCfgEdge(nodeId, `${cPath}/${i + 1}`);
     }
   }
-  walkDiverts(compiledJson.root, '__root__', []);
   const cCol = new Map();
-  function cDfs(n, trail) {
-    cCol.set(n, 1);
-    for (const rawNext of cAdj.get(n) ?? []) {
-      const pref = n.includes('.') ? n.split('.')[0] : n;
-      const target = cAdj.has(rawNext) ? rawNext : `${pref}.${rawNext}`;
-      if (!cAdj.has(target)) continue;
-      if (cCol.get(target) === 1) errors.push(`${file}: compiled cyclic divert ${[...trail, target].join(' -> ')}`);
-      else if (!cCol.get(target)) cDfs(target, [...trail, target]);
+  let cycleReported = false;
+  function cDfs(u, trail) {
+    if (cycleReported) return;
+    cCol.set(u, 1);
+    for (const v of cfg.get(u) ?? []) {
+      if (cycleReported) return;
+      if (cCol.get(v) === 1) {
+        errors.push(`${file}: compiled cyclic divert ${[...trail.slice(-6), v].join(' -> ')}`);
+        cycleReported = true;
+        return;
+      }
+      if (!cCol.get(v)) cDfs(v, [...trail, v]);
     }
-    cCol.set(n, 2);
+    cCol.set(u, 2);
   }
-  for (const n of cAdj.keys()) if (!cCol.get(n)) cDfs(n, [n]);
+  for (const n of cfg.keys()) {
+    if (cycleReported) break;
+    if (!cCol.get(n)) cDfs(n, [n]);
+  }
   const {tagTokens, records} = inspectCompiledInkJson(compiledJson);
   for (const tok of tagTokens) {
     if (tok.startsWith('speaker:')) {

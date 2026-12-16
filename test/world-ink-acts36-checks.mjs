@@ -134,6 +134,22 @@ Hello. #speaker:pip #line:s.ok
   const e12 = [];
   validateCompiledInkExact('cafe-relative-self.ink', new Map(), cafeSelf, speakers, e12);
   assert.ok(e12.some(e => e.includes('compiled cyclic divert')), 'Must catch compiled relative .^ self-loop');
+
+  // Absolute numeric target `door_note.0` loop AND relative `.^.^.b` branch self-loop!
+  const cafeNum = JSON.parse(readFileSync(fileURLToPath(new URL('../dist/world/content/dialogue/acts36/cafe.ink.json', import.meta.url)), 'utf8'));
+  cafeNum.root[2].door_note[cafeNum.root[2].door_note.indexOf('end')] = {'->': 'door_note.0'};
+  const e13 = [];
+  validateCompiledInkExact('cafe-num-loop.ink', new Map(), cafeNum, speakers, e13);
+  assert.ok(e13.some(e => e.includes('compiled cyclic divert')), 'Must catch compiled absolute numeric target door_note.0 loop');
+
+  const cafeBranchSelf = JSON.parse(readFileSync(fileURLToPath(new URL('../dist/world/content/dialogue/acts36/cafe.ink.json', import.meta.url)), 'utf8'));
+  const bArr = cafeBranchSelf.root[2].act_4[8][1].b;
+  const bIdx = bArr.findIndex(x => x && x['->'] === 'act_4.9');
+  assert.ok(bIdx >= 0);
+  bArr[bIdx] = {'->': '.^.^.b'};
+  const e14 = [];
+  validateCompiledInkExact('cafe-branch-self.ink', new Map(), cafeBranchSelf, speakers, e14);
+  assert.ok(e14.some(e => e.includes('compiled cyclic divert')), 'Must catch compiled relative .^.^.b branch self-loop');
 }
 
 // Negative 5: duplicate cutscene ID & invalid marker stop caught.
