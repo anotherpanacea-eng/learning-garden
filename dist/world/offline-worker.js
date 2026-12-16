@@ -1,6 +1,6 @@
 /* Generated for dist/world by scripts/build-world-offline.mjs. */
 const generation = {
-  "fingerprint": "2075afcc69c55a71bc3ce6e395d0d87c6e7f319320df57c252ddbaf31cc8968d",
+  "fingerprint": "69abae67fff31064f7ffbbf02ad7b5017a3cb46fbdcd2aaa4611f4281279b2c4",
   "assets": [
     [
       "../act-two-content.mjs",
@@ -227,6 +227,26 @@ const generation = {
       "a62e27f27bb394b1e12aa32535b1a5c69c836deefd7d2c3d5793068a94d21082"
     ],
     [
+      "content/cutscenes/acts12-markers.json",
+      "b7794beae25ed080184d3602785385240dfeecb9cae1286029129022a2bd412e"
+    ],
+    [
+      "content/cutscenes/acts12/celebration-supper.json",
+      "f641839a0d4e369fe3b703e24cc84c0bbf3d342bc7bcb3572b37629c4518fb15"
+    ],
+    [
+      "content/cutscenes/acts12/first-page.json",
+      "5add39d7bc161754ebbc881423c0b4e076a4782553b5e45ecf24c89a3004b1ae"
+    ],
+    [
+      "content/cutscenes/acts12/first-show.json",
+      "a84be5e2e76d7b8787c4a0cf03e9ef29a3d7344496367c5ec94bce7612c1d6c5"
+    ],
+    [
+      "content/cutscenes/acts12/lantern-walk.json",
+      "19c5a90fa14b7b612decb69878ef9506139901ec20e1a94a9b7a22103f489c08"
+    ],
+    [
       "content/cutscenes/barn-mended.json",
       "f7ddfed5e645528147a382bc7632ed2df6653fa471144ed5881690f1e2435380"
     ],
@@ -235,12 +255,56 @@ const generation = {
       "f9436be2a2fb7e433e1e362b08c74a90597455efeefdd697b28a7fd9505c1e4d"
     ],
     [
+      "content/dialogue/acts12-speakers.json",
+      "2a90c43a00947d7f01a49222efdf07a0a9dbb3a38b04c3d9f55828141bf5dd8d"
+    ],
+    [
       "content/dialogue/barn.ink.json",
       "87691e38dfed87aaed6a31617356d97cf9a9c5816e9f8d1052141b921138126e"
     ],
     [
       "content/dialogue/speakers.json",
       "2a90c43a00947d7f01a49222efdf07a0a9dbb3a38b04c3d9f55828141bf5dd8d"
+    ],
+    [
+      "content/dialogue/stops/cafe.ink.json",
+      "740e04539ea1035d6b5761282462c978f253208d73d648984ab310467d3c0d97"
+    ],
+    [
+      "content/dialogue/stops/farm.ink.json",
+      "1b78790c8f74b553f16f268f7ac70c584919238867e3029ddf7315e0066545dc"
+    ],
+    [
+      "content/dialogue/stops/ferry.ink.json",
+      "dff4d8510f15b770e3f876c0fa35fe58e898b4e0d6400bcb2bd7049f68c68938"
+    ],
+    [
+      "content/dialogue/stops/marsh.ink.json",
+      "3a9d8f700d93b36377e568c8fde1df0bc37897484801b69373d8f22bb275398c"
+    ],
+    [
+      "content/dialogue/stops/mill.ink.json",
+      "ff0a9ed7d58604539df05e23681253c9025b2fe2ebb4600cdb7f01cc4b7eda57"
+    ],
+    [
+      "content/dialogue/stops/paris.ink.json",
+      "d742f19bbd614b4476bf97dff5db0366e5ad3f2117cbfc1d3ceccbf3329b6945"
+    ],
+    [
+      "content/dialogue/stops/ribbon.ink.json",
+      "6623ff8baf98e90a0b3a1d06fdfde9d9460fa6a63a7b0680fd0fcbfe17a67218"
+    ],
+    [
+      "content/dialogue/stops/saules.ink.json",
+      "54fc7e547d3e46cf10d499e73fa707ea337ec2954e39c5e6cdf4f2c65288ef34"
+    ],
+    [
+      "content/dialogue/stops/vadoalto.ink.json",
+      "a0d56dee90c490cf79e8af006c8794eb8e77d512c453938f462ce373532be1f2"
+    ],
+    [
+      "content/dialogue/stops/woods.ink.json",
+      "8f9122a9a77675ef38f8e98b9435d0e971851b370ef0b693403d66dea48c6f5d"
     ],
     [
       "content/first-page.json",
@@ -271,8 +335,12 @@ const generation = {
       "758f89658da3ff9c07974081ad3954c0bd9d00a7b30056cf2fd1b7fe9fdc9d60"
     ],
     [
+      "content/strings.acts12.en.json",
+      "dc32ef1fd42d995f208b56fd43b804f0d4b72bf57d1279265a0fd8b51a4079ed"
+    ],
+    [
       "content/strings.en.json",
-      "32d2b5ecbadb4f8ffe0f8621071430c88c06b897780857199a5824bd0a902967"
+      "08a231acb8183897c419621eae564990c5be728684b1ca5f4408f06f4d274887"
     ],
     [
       "content/supper.json",

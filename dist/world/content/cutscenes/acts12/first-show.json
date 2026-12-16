@@ -1,0 +1,40 @@
+{
+  "id": "first-show",
+  "skippable": true,
+  "maxDurationMs": 11500,
+  "steps": [
+    {
+      "type": "camera",
+      "target": "LoftStage",
+      "ms": 800
+    },
+    {
+      "type": "walk",
+      "actor": "mira",
+      "to": "LoftStage",
+      "ms": 1100
+    },
+    {
+      "type": "line",
+      "speaker": "dot",
+      "line": "cutscene.first_show.1",
+      "text": "Curtain up in the Story Loft! The ducks are seated along the pond."
+    },
+    {
+      "type": "react",
+      "actor": "mira",
+      "pose": "bow",
+      "ms": 900
+    },
+    {
+      "type": "line",
+      "speaker": "mira",
+      "line": "cutscene.first_show.2",
+      "text": "Thank you for checking our running order before the first joke!"
+    },
+    {
+      "type": "wait",
+      "ms": 500
+    }
+  ]
+}

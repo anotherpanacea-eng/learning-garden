@@ -1,0 +1,45 @@
+{
+  "id": "celebration-supper",
+  "skippable": true,
+  "maxDurationMs": 12000,
+  "steps": [
+    {
+      "type": "camera",
+      "target": "SupperTable",
+      "ms": 900
+    },
+    {
+      "type": "walk",
+      "actor": "ember",
+      "to": "SupperTable",
+      "ms": 1200
+    },
+    {
+      "type": "sound",
+      "cue": "supper_bell",
+      "ms": 0
+    },
+    {
+      "type": "line",
+      "speaker": "ember",
+      "line": "cutscene.supper.1",
+      "text": "Warm loaves, bright ribbons, and everyone around one long table!"
+    },
+    {
+      "type": "react",
+      "actor": "pip",
+      "pose": "cheer",
+      "ms": 800
+    },
+    {
+      "type": "line",
+      "speaker": "dot",
+      "line": "cutscene.supper.2",
+      "text": "And look — a boat from Vadoalto left a sealed letter by the landing."
+    },
+    {
+      "type": "wait",
+      "ms": 600
+    }
+  ]
+}

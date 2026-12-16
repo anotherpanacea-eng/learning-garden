@@ -1,0 +1,220 @@
+{
+  "inkVersion": 21,
+  "listDefs": {},
+  "root": [
+    [
+      {
+        "->": "start"
+      },
+      [
+        "done",
+        {
+          "#n": "g-0"
+        }
+      ],
+      null
+    ],
+    "done",
+    {
+      "global decl": [
+        "ev",
+        false,
+        {
+          "VAR=": "story_page"
+        },
+        false,
+        {
+          "VAR=": "story_market"
+        },
+        "/ev",
+        "end",
+        null
+      ],
+      "ribbon_magpie": [
+        "^That little thief borrowed a gold tassel twice already! Dot says it wants a part in the Loft show. ",
+        "#",
+        "^speaker:bramble ",
+        "/#",
+        "#",
+        "^line:ribbon.open_magpie",
+        "/#",
+        "\n",
+        "end",
+        null
+      ],
+      "ribbon_market": [
+        "^Your apple pin looks proud on the market post! The orchard stalls stayed lively all morning. ",
+        "#",
+        "^speaker:bramble ",
+        "/#",
+        "#",
+        "^line:ribbon.market_1",
+        "/#",
+        "\n",
+        "end",
+        null
+      ],
+      "ribbon_open": [
+        [
+          "^Blue, gold, and crimson ribbons — all tangled after last night's breeze! ",
+          "#",
+          "^speaker:bramble ",
+          "/#",
+          "#",
+          "^line:ribbon.open_1",
+          "/#",
+          "\n",
+          "ev",
+          "str",
+          "^What are the ribbons for? ",
+          "#",
+          "^line:ribbon.choice.why",
+          "/#",
+          "/str",
+          "/ev",
+          {
+            "*": ".^.c-0",
+            "flg": 4
+          },
+          "ev",
+          "str",
+          "^Is that a magpie on the fence? ",
+          "#",
+          "^line:ribbon.choice.magpie",
+          "/#",
+          "/str",
+          "/ev",
+          {
+            "*": ".^.c-1",
+            "flg": 4
+          },
+          {
+            "c-0": [
+              "\n",
+              {
+                "->": "ribbon_purpose"
+              },
+              null
+            ],
+            "c-1": [
+              "\n",
+              {
+                "->": "ribbon_magpie"
+              },
+              null
+            ]
+          }
+        ],
+        null
+      ],
+      "ribbon_page": [
+        "^Hold the orchard gate for a second — three red apples are rolling toward the market table! ",
+        "#",
+        "^speaker:bramble ",
+        "/#",
+        "#",
+        "^line:ribbon.page_1",
+        "/#",
+        "\n",
+        "end",
+        null
+      ],
+      "ribbon_purpose": [
+        "^My grandmother tied ribbons on the high paths so nobody got turned around in fog or rain. ",
+        "#",
+        "^speaker:bramble ",
+        "/#",
+        "#",
+        "^line:ribbon.open_why",
+        "/#",
+        "\n",
+        "end",
+        null
+      ],
+      "start": [
+        "ev",
+        {
+          "VAR?": "story_market"
+        },
+        "/ev",
+        [
+          {
+            "->": ".^.b",
+            "c": true
+          },
+          {
+            "b": [
+              "\n",
+              {
+                "->": "ribbon_market"
+              },
+              {
+                "->": "start.5"
+              },
+              null
+            ]
+          }
+        ],
+        [
+          {
+            "->": ".^.b"
+          },
+          {
+            "b": [
+              "\n",
+              "ev",
+              {
+                "VAR?": "story_page"
+              },
+              "/ev",
+              [
+                {
+                  "->": ".^.b",
+                  "c": true
+                },
+                {
+                  "b": [
+                    "\n",
+                    {
+                      "->": "ribbon_page"
+                    },
+                    {
+                      "->": ".^.^.^.6"
+                    },
+                    null
+                  ]
+                }
+              ],
+              [
+                {
+                  "->": ".^.b"
+                },
+                {
+                  "b": [
+                    "\n",
+                    {
+                      "->": "ribbon_open"
+                    },
+                    {
+                      "->": ".^.^.^.6"
+                    },
+                    null
+                  ]
+                }
+              ],
+              "nop",
+              "\n",
+              {
+                "->": "start.5"
+              },
+              null
+            ]
+          }
+        ],
+        "nop",
+        "\n",
+        null
+      ]
+    }
+  ]
+}

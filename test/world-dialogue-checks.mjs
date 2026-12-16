@@ -1,6 +1,7 @@
+import {runtimePaths} from '../scripts/build-world-offline.mjs';
 // Spec 682: unit & contract checks for Ink dialogue core, cutscene core, compiler parity, layer boundaries, and save purity.
 import assert from 'node:assert/strict';
-import {readFileSync} from 'node:fs';
+import {readdirSync, readFileSync} from 'node:fs';
 import {resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {CauldronRound} from '../dist/world/cauldron-core.mjs';
@@ -27,15 +28,26 @@ const markers = loadMapMarkers(ROOT);
 
 // 1. Full check-world-dialogue.mjs compile parity, bidirectional strings.en.json, speakers, acyclic & scanCopySource.
 {
-  const result = checkWorldDialogue({root: ROOT, write: false});
+  const result = await checkWorldDialogue({root: ROOT, write: false});
   assert.equal(result.ok, true, `checkWorldDialogue failed:\n${result.errors.join('\n')}`);
   assert.ok(result.inkCount >= 1);
   assert.ok(result.cutsceneCount >= 1);
   assert.ok(result.lines >= 8);
+  for (const [pack, folder] of [['acts12', 'stops']]) {
+    const probe = await checkWorldDialogue({root: ROOT, shard: folder + '/farm.ink'});
+    assert.ok(probe.ok && probe.inkCount > 0);
+    const catalog = readJson('dist/world/content/strings.' + pack + '.en.json');
+    for (const [id, text] of Object.entries(catalog)) assert.equal(strings[id], text);
+    for (const dir of ['content/dialogue/' + folder, 'content/cutscenes/' + pack]) {
+      for (const file of readdirSync(resolve(ROOT, 'dist/world', dir))) {
+        if (file.endsWith('.json')) assert.ok(runtimePaths.includes(dir + '/' + file), file);
+      }
+    }
+  }
 
-  const shardRes = checkWorldDialogue({root: ROOT, write: false, shard: 'barn.ink'});
+  const shardRes = await checkWorldDialogue({root: ROOT, write: false, shard: 'barn.ink'});
   assert.equal(shardRes.ok, true, `shard check failed:\n${shardRes.errors.join('\n')}`);
-  const missingShard = checkWorldDialogue({root: ROOT, write: false, shard: 'does-not-exist.ink'});
+  const missingShard = await checkWorldDialogue({root: ROOT, write: false, shard: 'does-not-exist.ink'});
   assert.equal(missingShard.ok, false);
 }
 
@@ -541,7 +553,7 @@ Never reached. #speaker:barn #line:test.hidden
   assert.ok(unreachErrs.some(e => e.includes('Unreachable #line:test.hidden')), `Expected unreachable error, got ${unreachErrs}`);
 
   // Shard cutscene validation (catches forbidden film step on shard cutscene check).
-  const badShardCutscene = checkWorldDialogue({root: ROOT, write: false, shard: 'barn-mended.json'});
+  const badShardCutscene = await checkWorldDialogue({root: ROOT, write: false, shard: 'barn-mended.json'});
   assert.equal(badShardCutscene.ok, true);
   assert.equal(badShardCutscene.cutsceneCount, 1);
 

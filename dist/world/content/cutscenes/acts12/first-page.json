@@ -1,0 +1,40 @@
+{
+  "id": "first-page",
+  "skippable": true,
+  "maxDurationMs": 11000,
+  "steps": [
+    {
+      "type": "camera",
+      "target": "FarmGate",
+      "ms": 800
+    },
+    {
+      "type": "walk",
+      "actor": "pip",
+      "to": "FarmPorch",
+      "ms": 1200
+    },
+    {
+      "type": "line",
+      "speaker": "pip",
+      "line": "cutscene.first_page.1",
+      "text": "Look what washed up beside the gate — a damp parcel in oilcloth!"
+    },
+    {
+      "type": "react",
+      "actor": "dot",
+      "pose": "nod",
+      "ms": 700
+    },
+    {
+      "type": "line",
+      "speaker": "dot",
+      "line": "cutscene.first_page.2",
+      "text": "Let us dry it gently together and read what the valley used to look like."
+    },
+    {
+      "type": "wait",
+      "ms": 500
+    }
+  ]
+}

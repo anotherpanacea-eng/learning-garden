@@ -7,6 +7,7 @@ import {scanCopySource} from './check-child-copy.mjs';
 import {ALLOWED_EVENTS, extractDialogueStrings, validateDialogue} from '../dist/world/dialogue-core.mjs';
 import {validateCutscene} from '../dist/world/cutscene-core.mjs';
 
+import {checkActs12InkPack} from './check-ink-pack-acts12.mjs';
 const ROOT = fileURLToPath(new URL('../', import.meta.url));
 
 function sortKeys(value) {
@@ -39,7 +40,12 @@ export function loadMapMarkers(root = ROOT) {
   return markers;
 }
 
-export function checkWorldDialogue({
+// Staged dialogue has separate speaker and marker registries. Its own checker
+// verifies the source, compiled Ink and cutscenes before we join the catalogs.
+const staged = [
+  {id: 'acts12', folder: 'stops', check: checkActs12InkPack},
+];
+export async function checkWorldDialogue({
   root = ROOT,
   write = false,
   shard = null,
@@ -55,7 +61,7 @@ export function checkWorldDialogue({
 
   const inkFiles = readdirSync(inkDir).filter(f => f.endsWith('.ink')).sort();
   const cutsceneFiles = readdirSync(cutsceneDir)
-    .filter(f => f.endsWith('.json') && f !== 'markers.json')
+    .filter(f => f.endsWith('.json') && f !== 'markers.json' && !staged.some(pack => f === pack.id + '-markers.json'))
     .sort();
 
   // Support shard validation for either an .ink script (plus matching-prefix cutscenes) or a cutscene .json file.
@@ -63,6 +69,17 @@ export function checkWorldDialogue({
   let targetCutscenes = cutsceneFiles;
   if (shard) {
     const base = basename(shard);
+    // Packs validate as a unit because several stops share a catalog.
+    const folder = shard.replaceAll('\\', '/').split('/').at(-2);
+    const pack = staged.find(item => base.endsWith('.ink') ? item.folder === folder : item.id === folder);
+    if (pack) {
+      const dir = base.endsWith('.ink') ? inkDir : cutsceneDir;
+      if (!/^[a-z0-9-]+\.(ink|json)$/.test(base) || !existsSync(resolve(dir, folder, base))) {
+        return {ok: false, errors: ['Unknown pack file ' + shard]};
+      }
+      const result = await pack.check(root);
+      return {...result, inkCount: result.stops, cutsceneCount: result.cutscenes, lines: result.strings};
+    }
     if (base.endsWith('.json')) {
       targetInkFiles = [];
       targetCutscenes = cutsceneFiles.filter(f => f === base);
@@ -142,7 +159,27 @@ export function checkWorldDialogue({
     }
   }
 
+  let inkCount = targetInkFiles.length;
+  let cutsceneCount = targetCutscenes.length;
   if (!shard) {
+    for (const pack of staged) {
+      const result = await pack.check(root);
+      errors.push(...result.errors);
+      inkCount += result.stops;
+      cutsceneCount += result.cutscenes;
+      const expected = readdirSync(resolve(inkDir, pack.folder)).filter(f => f.endsWith('.ink'));
+      for (const name of readdirSync(resolve(compiledDir, pack.folder))) {
+        if (name.endsWith('.ink.json') && !expected.includes(name.slice(0, -5))) {
+          errors.push('Orphan compiled Ink file ' + pack.folder + '/' + name);
+        }
+      }
+      const catalog = JSON.parse(readFileSync(resolve(root, 'dist/world/content/strings.' + pack.id + '.en.json'), 'utf8'));
+      for (const [id, line] of Object.entries(catalog)) {
+        if (allStrings.has(id)) errors.push('Duplicate line id ' + id + ' in ' + pack.id);
+        else allStrings.set(id, line);
+      }
+    }
+    if (errors.length && write) return {ok: false, errors};
     const expectedCatalog = Object.fromEntries(
       [...allStrings.entries()].sort(([a], [b]) => a < b ? -1 : a > b ? 1 : 0)
     );
@@ -190,8 +227,7 @@ export function checkWorldDialogue({
     ok: errors.length === 0,
     errors,
     lines: allStrings.size,
-    inkCount: targetInkFiles.length,
-    cutsceneCount: targetCutscenes.length,
+    inkCount, cutsceneCount,
   };
 }
 
@@ -199,7 +235,7 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
   const write = process.argv.includes('--write');
   const shardIdx = process.argv.indexOf('--shard');
   const shard = shardIdx >= 0 ? process.argv[shardIdx + 1] : null;
-  const result = checkWorldDialogue({write, shard});
+  const result = await checkWorldDialogue({write, shard});
   if (!result.ok) {
     for (const err of result.errors) console.error(err);
     process.exit(1);

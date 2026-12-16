@@ -1,0 +1,220 @@
+{
+  "inkVersion": 21,
+  "listDefs": {},
+  "root": [
+    [
+      {
+        "->": "start"
+      },
+      [
+        "done",
+        {
+          "#n": "g-0"
+        }
+      ],
+      null
+    ],
+    "done",
+    {
+      "global decl": [
+        "ev",
+        false,
+        {
+          "VAR=": "quay_kept"
+        },
+        false,
+        {
+          "VAR=": "mail_delivered"
+        },
+        "/ev",
+        "end",
+        null
+      ],
+      "postcard_clue": [
+        "^Pip loves drawing the quay! Ring the boat bell whenever you have a picture to deliver. ",
+        "#",
+        "^speaker:leon ",
+        "/#",
+        "#",
+        "^line:saules.arrive_postcard",
+        "/#",
+        "\n",
+        "end",
+        null
+      ],
+      "saules_arrive": [
+        [
+          "^Welcome to Les Saules! My bell boat waits below the painted house signs along the quay. ",
+          "#",
+          "^speaker:leon ",
+          "/#",
+          "#",
+          "^line:saules.arrive_1",
+          "/#",
+          "\n",
+          "ev",
+          "str",
+          "^How do you find the right window? ",
+          "#",
+          "^line:saules.choice.window",
+          "/#",
+          "/str",
+          "/ev",
+          {
+            "*": ".^.c-0",
+            "flg": 4
+          },
+          "ev",
+          "str",
+          "^Is that Pip's postcard? ",
+          "#",
+          "^line:saules.choice.postcard",
+          "/#",
+          "/str",
+          "/ev",
+          {
+            "*": ".^.c-1",
+            "flg": 4
+          },
+          {
+            "c-0": [
+              "\n",
+              {
+                "->": "window_clue"
+              },
+              null
+            ],
+            "c-1": [
+              "\n",
+              {
+                "->": "postcard_clue"
+              },
+              null
+            ]
+          }
+        ],
+        null
+      ],
+      "saules_kept": [
+        "^Your picture is hanging right in the window above the quay! The neighbours smile every time the boat passes. ",
+        "#",
+        "^speaker:leon ",
+        "/#",
+        "#",
+        "^line:saules.kept_1",
+        "/#",
+        "\n",
+        "end",
+        null
+      ],
+      "saules_mail": [
+        "^News travels quickly downstream! Dot's ferry flag is easy to spot from our bend in the river. ",
+        "#",
+        "^speaker:leon ",
+        "/#",
+        "#",
+        "^line:saules.mail_1",
+        "/#",
+        "\n",
+        "end",
+        null
+      ],
+      "start": [
+        "ev",
+        {
+          "VAR?": "quay_kept"
+        },
+        "/ev",
+        [
+          {
+            "->": ".^.b",
+            "c": true
+          },
+          {
+            "b": [
+              "\n",
+              {
+                "->": "saules_kept"
+              },
+              {
+                "->": "start.5"
+              },
+              null
+            ]
+          }
+        ],
+        [
+          {
+            "->": ".^.b"
+          },
+          {
+            "b": [
+              "\n",
+              "ev",
+              {
+                "VAR?": "mail_delivered"
+              },
+              "/ev",
+              [
+                {
+                  "->": ".^.b",
+                  "c": true
+                },
+                {
+                  "b": [
+                    "\n",
+                    {
+                      "->": "saules_mail"
+                    },
+                    {
+                      "->": ".^.^.^.6"
+                    },
+                    null
+                  ]
+                }
+              ],
+              [
+                {
+                  "->": ".^.b"
+                },
+                {
+                  "b": [
+                    "\n",
+                    {
+                      "->": "saules_arrive"
+                    },
+                    {
+                      "->": ".^.^.^.6"
+                    },
+                    null
+                  ]
+                }
+              ],
+              "nop",
+              "\n",
+              {
+                "->": "start.5"
+              },
+              null
+            ]
+          }
+        ],
+        "nop",
+        "\n",
+        null
+      ],
+      "window_clue": [
+        "^Every parcel names a house sign — loaf, flower, or moon — and whether to ring above or below. ",
+        "#",
+        "^speaker:leon ",
+        "/#",
+        "#",
+        "^line:saules.arrive_window",
+        "/#",
+        "\n",
+        "end",
+        null
+      ]
+    }
+  ]
+}
