@@ -1,0 +1,62 @@
+{
+  "inventory_id": "pack-134",
+  "spec": "docs/specs/134-nile-year.md",
+  "pins": {
+    "main": "ba15a6ecfd434dea1dccc2b5facea5764021a50e",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "verdict": "merge",
+  "slice": "Spec 672 Nile cards at Lucie's desk (partial fold live; flood-calendar pages fold into H2 Act II revisit)",
+  "world_home": "paris",
+  "families": [
+    "H2-II",
+    "M5-II",
+    "S7-II"
+  ],
+  "topic_ids": [
+    "mt_8UL1opbJEt",
+    "mt_B1LdSGMP66",
+    "mt_EXlmTURK_o",
+    "mt_IR8kIjZn_V",
+    "mt_KsKLVW_ssY",
+    "mt_P0HBNfp46z",
+    "mt_PPNDO7BUrY",
+    "mt_V_kAitNbLN",
+    "mt_bhEuF-CCuY",
+    "mt_iFkd0CTwlA",
+    "mt_kgTN6yk4oE",
+    "mt_lSFwVU7V9g",
+    "mt_szw1Ln490b",
+    "mt_xAG0aMeAIN",
+    "mt_yNGrY9xJ8Y"
+  ],
+  "five_tests": {
+    "need": {
+      "status": "met",
+      "evidence": "Lucie's desk connects the Willowbank flood ledger to the ancient Nile calendar.",
+      "path": "docs/specs/134-nile-year.md"
+    },
+    "handle": {
+      "status": "met",
+      "evidence": "Nile map card and three-season flood wheel manipulatives.",
+      "path": "docs/specs/134-nile-year.md"
+    },
+    "demonstration": {
+      "status": "met",
+      "evidence": "Spec 672 Nile cards ship a worked comparison card at Lucie's desk.",
+      "path": "dist/world/nile-cards.mjs"
+    },
+    "different_use": {
+      "status": "later, slice 2",
+      "evidence": "Planned revisit across Acts 3 in six-act-pack-map.json."
+    },
+    "lasts": {
+      "status": "mark only",
+      "evidence": "Spec 672 persists story.nile on the farm without yet triggering a second-day town reaction.",
+      "path": "dist/world/first-page-core.mjs"
+    }
+  },
+  "open_questions": [
+    "Spec 672 already shipped two Nile plates and story.nile; confirm whether the remaining seasonal flood-wheel pages merge into a single H2 Act II revisit."
+  ]
+}

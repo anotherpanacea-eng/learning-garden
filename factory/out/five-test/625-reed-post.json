@@ -1,0 +1,34 @@
+{
+  "spec": "docs/specs/625-reed-post.md",
+  "pins": {
+    "main": "ba15a6ecfd434dea1dccc2b5facea5764021a50e",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "tests": {
+    "need": {
+      "status": "met",
+      "evidence": "A frog at Old Marsh needs a dry hat and an apprentice keeper at Vadoalto needs the storm mark on a parcel.",
+      "path": "dist/world/reed.mjs"
+    },
+    "handle": {
+      "status": "met",
+      "evidence": "Child slides a marker along the reed post and watches height and mark changes live.",
+      "path": "dist/world/reed-core.mjs"
+    },
+    "demonstration": {
+      "status": "met",
+      "evidence": "Direct visual feedback on the illustrated post shows mark alignment without replacing the player's chosen position.",
+      "path": "dist/world/post-scene.mjs"
+    },
+    "different_use": {
+      "status": "met",
+      "evidence": "One shared vertical-scale gesture serves two distinct contexts: Old Marsh hat height and Vadoalto parcel storm mark.",
+      "path": "dist/world/marsh-scene.mjs"
+    },
+    "lasts": {
+      "status": "mark only",
+      "evidence": "Both farm.progress.marsh and farm.progress.mail persist across reload; cross-chapter reaction awaits Act III.",
+      "path": "dist/world/farm-data.mjs"
+    }
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "inventory_id": "pack-190",
+  "spec": "docs/specs/190-planting-rows.md",
+  "pins": {
+    "main": "ba15a6ecfd434dea1dccc2b5facea5764021a50e",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "verdict": "fold",
+  "slice": "Act II M2 planting rows below the orchard stall",
+  "world_home": "ribbon",
+  "families": [
+    "M2-II",
+    "M1-II",
+    "M7-II"
+  ],
+  "topic_ids": [
+    "mt_0Wg5F97osg",
+    "mt_0u4KLbvBa1",
+    "mt_2jbUekyTu4",
+    "mt_7rJM8eWUfw",
+    "mt_B1zj1RwQ3a",
+    "mt_C9ZfT-4cgn",
+    "mt_FHIAv6dfhU",
+    "mt_IzQvs7k_sE",
+    "mt_K5jM7vlVhA",
+    "mt_Lb2ZnMdkYR",
+    "mt_LpSuPgL31x",
+    "mt_PZ909yPrEC",
+    "mt_UTnDKQkVX5",
+    "mt_WX30dzi4dt",
+    "mt_X5cypSGoGU",
+    "mt_aivrWs6jrS",
+    "mt_gxCIASSezX",
+    "mt_hCVPYlF-7Y",
+    "mt_hniI4E-OCE",
+    "mt_nZkL5-XjRX",
+    "mt_nvdpxAJTBG",
+    "mt_w6MxaaoMXZ",
+    "mt_xhoOWnhtHq",
+    "mt_y1XCVsIelg"
+  ],
+  "five_tests": {
+    "need": {
+      "status": "met",
+      "evidence": "Replanting orchard seedlings in even rows turns pairing, arrays, and factors into orchard work.",
+      "path": "docs/specs/190-planting-rows.md"
+    },
+    "handle": {
+      "status": "met",
+      "evidence": "Seedling pairing path and rectangular row-planting grid below the orchard gate.",
+      "path": "docs/specs/190-planting-rows.md"
+    },
+    "demonstration": {
+      "status": "later, slice 2",
+      "evidence": "Proposal spec defines guided examples; slice spec must preserve child's attempt untouched per Spec 666 \u00a72."
+    },
+    "different_use": {
+      "status": "later, slice 2",
+      "evidence": "Planned revisit across Acts 3, 4 in six-act-pack-map.json."
+    },
+    "lasts": {
+      "status": "later, slice 2",
+      "evidence": "Target world slice must add a persistent visual mark or next-day neighbour reaction."
+    }
+  },
+  "open_questions": [
+    "Confirm linking from the orchard stall at ribbon beside Spec 633/674."
+  ]
+}

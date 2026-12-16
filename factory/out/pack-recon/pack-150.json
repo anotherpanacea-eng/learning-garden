@@ -1,0 +1,54 @@
+{
+  "inventory_id": "pack-150",
+  "spec": "docs/specs/150-bee-meadow.md",
+  "pins": {
+    "main": "ba15a6ecfd434dea1dccc2b5facea5764021a50e",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "verdict": "fold",
+  "slice": "Act II S3 bee meadow bench beside Dot's garden",
+  "world_home": "farm",
+  "families": [
+    "S3-II"
+  ],
+  "topic_ids": [
+    "mt_07Geg7LITa",
+    "mt_SZJ1mN7Vfk",
+    "mt_ShAptVcQR3",
+    "mt_Wr6DDgr_kH",
+    "mt__EL7DHjf5R",
+    "mt_a9VnPBhoYs",
+    "mt_guaaD6Dn2M",
+    "mt_hsN-YvCNQY",
+    "mt_oNWXXAn3cn",
+    "mt_r6oKXpN0er",
+    "mt_yR1moI5kX1"
+  ],
+  "five_tests": {
+    "need": {
+      "status": "met",
+      "evidence": "The regrown garden beds need bees and flowers matched so fruit sets.",
+      "path": "docs/specs/150-bee-meadow.md"
+    },
+    "handle": {
+      "status": "met",
+      "evidence": "Snap-together insect body bench and flower-pollinator matching tray.",
+      "path": "docs/specs/150-bee-meadow.md"
+    },
+    "demonstration": {
+      "status": "later, slice 2",
+      "evidence": "Proposal spec defines guided examples; slice spec must preserve child's attempt untouched per Spec 666 \u00a72."
+    },
+    "different_use": {
+      "status": "later, slice 2",
+      "evidence": "Second representation/visit to be paired in a follow-up Act II/III slice."
+    },
+    "lasts": {
+      "status": "later, slice 2",
+      "evidence": "Target world slice must add a persistent visual mark or next-day neighbour reaction."
+    }
+  },
+  "open_questions": [
+    "Confirm whether meadow sighting notes share Dot's garden observation book (Spec 635)."
+  ]
+}

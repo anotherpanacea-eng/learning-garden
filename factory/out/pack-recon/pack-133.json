@@ -1,0 +1,62 @@
+{
+  "inventory_id": "pack-133",
+  "spec": "docs/specs/133-long-line.md",
+  "pins": {
+    "main": "ba15a6ecfd434dea1dccc2b5facea5764021a50e",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "verdict": "fold",
+  "slice": "Act II H2/S8 timeline bench at Lucie's bookstall",
+  "world_home": "paris",
+  "families": [
+    "M1-II",
+    "S8-II",
+    "H2-II",
+    "H1-II",
+    "M3-II"
+  ],
+  "topic_ids": [
+    "mt_19j_5AuuQI",
+    "mt_1badik7iKJ",
+    "mt_9REmUc8r4D",
+    "mt_C3eNLQJlgt",
+    "mt_E7avIa-tcE",
+    "mt_EGIlsfHxb6",
+    "mt_MHaiUd2FLA",
+    "mt_VXcua6-txq",
+    "mt_dpM1l5IOk6",
+    "mt_iycQEai3dK",
+    "mt_jY7uf0Cb7o",
+    "mt_pTz6u49fQt",
+    "mt_uQljqc0J5j",
+    "mt_vXRzMbiPff",
+    "mt_xMt1TLTs--"
+  ],
+  "five_tests": {
+    "need": {
+      "status": "met",
+      "evidence": "Lucie's archive wall needs valley records placed beside ancient dates.",
+      "path": "docs/specs/133-long-line.md"
+    },
+    "handle": {
+      "status": "met",
+      "evidence": "Two timeline strips where the child places and slides date cards.",
+      "path": "docs/specs/133-long-line.md"
+    },
+    "demonstration": {
+      "status": "later, slice 2",
+      "evidence": "Proposal spec defines guided examples; slice spec must preserve child's attempt untouched per Spec 666 \u00a72."
+    },
+    "different_use": {
+      "status": "later, slice 2",
+      "evidence": "Planned revisit across Acts 3, 4, 5 in six-act-pack-map.json."
+    },
+    "lasts": {
+      "status": "later, slice 2",
+      "evidence": "Target world slice must add a persistent visual mark or next-day neighbour reaction."
+    }
+  },
+  "open_questions": [
+    "Confirm whether Act V deep-time scale revisit shares the same wall or adds a second logarithmic rail."
+  ]
+}

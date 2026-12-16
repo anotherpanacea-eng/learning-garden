@@ -1,0 +1,57 @@
+{
+  "inventory_id": "pack-175",
+  "spec": "docs/specs/175-sorting-life.md",
+  "pins": {
+    "main": "ba15a6ecfd434dea1dccc2b5facea5764021a50e",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "verdict": "fold",
+  "slice": "Act II S3 sorting table at Old Marsh",
+  "world_home": "marsh",
+  "families": [
+    "S3-II",
+    "S1-II",
+    "S2-II"
+  ],
+  "topic_ids": [
+    "mt_6aJUzBYGNs",
+    "mt_7IFpDVNsmt",
+    "mt_AylKwhbDWM",
+    "mt_B8lX8OCzGu",
+    "mt_IY3KwGLZgk",
+    "mt_JSUGQ5Repv",
+    "mt_VfA4xo4kUv",
+    "mt_Wyd-l-6H7G",
+    "mt_brgde1Vx0P",
+    "mt_ohUnzoI_nx",
+    "mt_rDjtmDogJr",
+    "mt_zVLOm6U7bh"
+  ],
+  "five_tests": {
+    "need": {
+      "status": "met",
+      "evidence": "Sorting pond and marsh creatures by observable traits builds a town field guide.",
+      "path": "docs/specs/175-sorting-life.md"
+    },
+    "handle": {
+      "status": "met",
+      "evidence": "Branching yes/no sorting key table with movable creature cards.",
+      "path": "docs/specs/175-sorting-life.md"
+    },
+    "demonstration": {
+      "status": "later, slice 2",
+      "evidence": "Proposal spec defines guided examples; slice spec must preserve child's attempt untouched per Spec 666 \u00a72."
+    },
+    "different_use": {
+      "status": "later, slice 2",
+      "evidence": "Planned revisit across Acts 4 in six-act-pack-map.json."
+    },
+    "lasts": {
+      "status": "later, slice 2",
+      "evidence": "Target world slice must add a persistent visual mark or next-day neighbour reaction."
+    }
+  },
+  "open_questions": [
+    "Confirm whether marsh sorting cards reuse art assets from Old Marsh frog and heron scenes."
+  ]
+}

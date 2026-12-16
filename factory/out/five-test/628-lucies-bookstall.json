@@ -1,0 +1,34 @@
+{
+  "spec": "docs/specs/628-lucies-bookstall.md",
+  "pins": {
+    "main": "ba15a6ecfd434dea1dccc2b5facea5764021a50e",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "tests": {
+    "need": {
+      "status": "met",
+      "evidence": "Lucie's Paris archive bookstall invites close inspection of historical prints to notice street clues.",
+      "path": "dist/world/bookstall.mjs"
+    },
+    "handle": {
+      "status": "met",
+      "evidence": "Child moves a working brass magnifying glass across real archive plates to inspect details.",
+      "path": "dist/world/glass.mjs"
+    },
+    "demonstration": {
+      "status": "met",
+      "evidence": "Focus highlights and caption voice show what the lens reveals while leaving the player's glass position free.",
+      "path": "dist/world/bookstall-scene.mjs"
+    },
+    "different_use": {
+      "status": "met",
+      "evidence": "The same archive desk and lens inspect both Paris street prints and Spec 672 ancient Nile plates.",
+      "path": "dist/world/nile-cards.mjs"
+    },
+    "lasts": {
+      "status": "mark only",
+      "evidence": "Bookmark state persists in farm.progress.bookmark across reload; cross-chapter town reactions are planned later.",
+      "path": "dist/world/farm-data.mjs"
+    }
+  }
+}

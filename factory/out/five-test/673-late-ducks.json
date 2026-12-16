@@ -1,0 +1,33 @@
+{
+  "spec": "docs/specs/673-late-ducks.md",
+  "pins": {
+    "main": "ba15a6ecfd434dea1dccc2b5facea5764021a50e",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "tests": {
+    "need": {
+      "status": "met",
+      "evidence": "At the Story Loft, Dot needs help rehearsing and ordering the town show when the curtain drops early.",
+      "path": "docs/specs/673-late-ducks.md"
+    },
+    "handle": {
+      "status": "met",
+      "evidence": "Child arranges picture cards, previews the stage sequence, and chooses whether to reorder or keep the gag.",
+      "path": "dist/world/loft-core.mjs"
+    },
+    "demonstration": {
+      "status": "met",
+      "evidence": "Mira demonstrates a two-card run on her own small stage while leaving the player's programme untouched.",
+      "path": "dist/world/loft-stage.mjs"
+    },
+    "different_use": {
+      "status": "later, slice 2",
+      "evidence": "Spec 673 is paired with the planned Story Loft cue-card return and Spec 687 L2 stage-order slice."
+    },
+    "lasts": {
+      "status": "later, slice 2",
+      "evidence": "Spec 673 runtime build is open in PR review; on origin/main story.show exists in first-page-core.mjs while the Loft return slice is pending.",
+      "path": "dist/world/first-page-core.mjs"
+    }
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "inventory_id": "pack-156",
+  "spec": "docs/specs/156-houses-of-forever.md",
+  "pins": {
+    "main": "ba15a6ecfd434dea1dccc2b5facea5764021a50e",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "verdict": "fold",
+  "slice": "Act II H2 Houses of Forever drawer at Lucie's bookstall",
+  "world_home": "paris",
+  "families": [
+    "H2-II",
+    "S2-II",
+    "S6-II"
+  ],
+  "topic_ids": [
+    "mt_-p_xp4hMvh",
+    "mt_5OxKnrGEMP",
+    "mt_8qQ2IosZZw",
+    "mt_B1ATUEVNPz",
+    "mt_E7avIa-tcE",
+    "mt_P0HBNfp46z",
+    "mt_PCX1jZZnf9",
+    "mt__qlBYNP62H",
+    "mt_bEvMBUv4eG",
+    "mt_bvxkT1nepy",
+    "mt_cJ8CeyRKKs",
+    "mt_g4YSiOCS8g",
+    "mt_kgTN6yk4oE",
+    "mt_lSFwVU7V9g",
+    "mt_mmudyxf7bT",
+    "mt_szw1Ln490b",
+    "mt_xAG0aMeAIN",
+    "mt_yNGrY9xJ8Y"
+  ],
+  "five_tests": {
+    "need": {
+      "status": "met",
+      "evidence": "A second archive drawer beside the Nile cards shows how ancient builders planned monuments.",
+      "path": "docs/specs/156-houses-of-forever.md"
+    },
+    "handle": {
+      "status": "met",
+      "evidence": "Five-drawing tomb timeline and comparative size strip.",
+      "path": "docs/specs/156-houses-of-forever.md"
+    },
+    "demonstration": {
+      "status": "later, slice 2",
+      "evidence": "Proposal spec defines guided examples; slice spec must preserve child's attempt untouched per Spec 666 \u00a72."
+    },
+    "different_use": {
+      "status": "later, slice 2",
+      "evidence": "Planned revisit across Acts 3 in six-act-pack-map.json."
+    },
+    "lasts": {
+      "status": "later, slice 2",
+      "evidence": "Target world slice must add a persistent visual mark or next-day neighbour reaction."
+    }
+  },
+  "open_questions": [
+    "Confirm whether pack-156 opens from Lucie's bookstall shelf alongside Spec 672 Nile cards."
+  ]
+}

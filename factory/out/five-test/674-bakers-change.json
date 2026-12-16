@@ -1,0 +1,33 @@
+{
+  "spec": "docs/specs/674-bakers-change.md",
+  "pins": {
+    "main": "ba15a6ecfd434dea1dccc2b5facea5764021a50e",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "tests": {
+    "need": {
+      "status": "met",
+      "evidence": "Pip's market errand and the orchard/bakery stall require making exact change with coins.",
+      "path": "docs/specs/674-bakers-change.md"
+    },
+    "handle": {
+      "status": "met",
+      "evidence": "Child selects and moves coins into the change dish using orchard coin helpers.",
+      "path": "dist/world/orchard-coins.mjs"
+    },
+    "demonstration": {
+      "status": "met",
+      "evidence": "Count-on demonstration uses a separate dish so the child's own coin tray remains untouched.",
+      "path": "dist/world/orchard-core.mjs"
+    },
+    "different_use": {
+      "status": "later, slice 2",
+      "evidence": "Returns at the Story Loft ticket table (6c ticket from a 10c dime) per Spec 666 \u00a73."
+    },
+    "lasts": {
+      "status": "mark only",
+      "evidence": "story.market persists in farm.progress.story; Spec 674's bakery return is open in PR review.",
+      "path": "dist/world/first-page-core.mjs"
+    }
+  }
+}

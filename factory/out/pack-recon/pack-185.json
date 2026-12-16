@@ -1,0 +1,55 @@
+{
+  "inventory_id": "pack-185",
+  "spec": "docs/specs/185-fences-and-plots.md",
+  "pins": {
+    "main": "ba15a6ecfd434dea1dccc2b5facea5764021a50e",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "verdict": "fold",
+  "slice": "Act II M5 allotment plots tile tray beside the garden",
+  "world_home": "farm",
+  "families": [
+    "M5-II"
+  ],
+  "topic_ids": [
+    "mt_6oxQPNLHNv",
+    "mt_6xNmQLzuqm",
+    "mt_AQo4u7O4sM",
+    "mt_GzcJEVkNRn",
+    "mt_Jvvh5P06NV",
+    "mt_MJZA90uc6H",
+    "mt_WtcFrxGOgw",
+    "mt_eMtV6tBSJm",
+    "mt_eiB3-6pu6a",
+    "mt_n0AlyLQwC9",
+    "mt_wE7-Gs9ENL",
+    "mt_y1n0Zwhoca"
+  ],
+  "five_tests": {
+    "need": {
+      "status": "met",
+      "evidence": "Sharing community garden beds fairly requires comparing fence length and tile coverage.",
+      "path": "docs/specs/185-fences-and-plots.md"
+    },
+    "handle": {
+      "status": "met",
+      "evidence": "Plot outline tile tray with tap-to-place square tiles and fence-length counter.",
+      "path": "docs/specs/185-fences-and-plots.md"
+    },
+    "demonstration": {
+      "status": "later, slice 2",
+      "evidence": "Proposal spec defines guided examples; slice spec must preserve child's attempt untouched per Spec 666 \u00a72."
+    },
+    "different_use": {
+      "status": "later, slice 2",
+      "evidence": "Planned revisit across Acts 4 in six-act-pack-map.json."
+    },
+    "lasts": {
+      "status": "later, slice 2",
+      "evidence": "Target world slice must add a persistent visual mark or next-day neighbour reaction."
+    }
+  },
+  "open_questions": [
+    "Confirm whether a tiled allotment bed persists as a visual bed layout on the farm."
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "spec": "docs/specs/623-millers-cart.md",
+  "pins": {
+    "main": "ba15a6ecfd434dea1dccc2b5facea5764021a50e",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "tests": {
+    "need": {
+      "status": "met",
+      "evidence": "The miller needs flour carted across the broken brook gap with her cat riding on top.",
+      "path": "dist/world/mill.mjs"
+    },
+    "handle": {
+      "status": "met",
+      "evidence": "Child selects and lays plank lengths across the gap on the mill workbench.",
+      "path": "dist/world/mill-core.mjs"
+    },
+    "demonstration": {
+      "status": "met",
+      "evidence": "Visual gap comparison and cart trial show whether planks span the brook without clearing the child's bench tray.",
+      "path": "dist/world/mill-scene.mjs"
+    },
+    "different_use": {
+      "status": "later, slice 2",
+      "evidence": "Same length-comparison idea is slated to return in mill hoist and bridge-crossing slices."
+    },
+    "lasts": {
+      "status": "mark only",
+      "evidence": "Bridge repair state persists in farm.progress.bridge across reload, with no separate next-day town reaction yet.",
+      "path": "dist/world/farm-data.mjs"
+    }
+  }
+}

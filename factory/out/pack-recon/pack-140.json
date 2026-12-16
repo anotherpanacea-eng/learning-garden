@@ -1,0 +1,64 @@
+{
+  "inventory_id": "pack-140",
+  "spec": "docs/specs/140-weather-station.md",
+  "pins": {
+    "main": "ba15a6ecfd434dea1dccc2b5facea5764021a50e",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "verdict": "fold",
+  "slice": "Act II S7 weather station instruments at the farm porch",
+  "world_home": "farm",
+  "families": [
+    "S7-II",
+    "M6-II",
+    "M1-II",
+    "M2-II"
+  ],
+  "topic_ids": [
+    "mt_-G6erQvLig",
+    "mt_-UAxilUtUt",
+    "mt_AB-TEMXSGJ",
+    "mt_Cg8VPguS_V",
+    "mt_DbI1kNg_0R",
+    "mt_Gm12BzcCfX",
+    "mt_IhWzO4sQPg",
+    "mt_JH_6RpNWjr",
+    "mt_PrWc-HZzDl",
+    "mt_TlLE4cZgOr",
+    "mt_fhqVdj4BYr",
+    "mt_fmm-P17Vka",
+    "mt_hjJkBWruO6",
+    "mt_j7cj9eWN7w",
+    "mt_jc9k_HJQGd",
+    "mt_lU-2aTRB9f",
+    "mt_sA0RvWXSYY",
+    "mt_zCGwH1OQZa"
+  ],
+  "five_tests": {
+    "need": {
+      "status": "met",
+      "evidence": "After the storm the town needs daily readings of wind, rain, and warmth.",
+      "path": "docs/specs/140-weather-station.md"
+    },
+    "handle": {
+      "status": "met",
+      "evidence": "Five close-up weather instruments with readable tick scales and a station log.",
+      "path": "docs/specs/140-weather-station.md"
+    },
+    "demonstration": {
+      "status": "later, slice 2",
+      "evidence": "Proposal spec defines guided examples; slice spec must preserve child's attempt untouched per Spec 666 \u00a72."
+    },
+    "different_use": {
+      "status": "later, slice 2",
+      "evidence": "Planned revisit across Acts 3, 4 in six-act-pack-map.json."
+    },
+    "lasts": {
+      "status": "later, slice 2",
+      "evidence": "Target world slice must add a persistent visual mark or next-day neighbour reaction."
+    }
+  },
+  "open_questions": [
+    "Confirm whether Act IV climate comparison reuses the farm porch instrument log."
+  ]
+}

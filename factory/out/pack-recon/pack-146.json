@@ -1,0 +1,53 @@
+{
+  "inventory_id": "pack-146",
+  "spec": "docs/specs/146-bell-and-drum.md",
+  "pins": {
+    "main": "ba15a6ecfd434dea1dccc2b5facea5764021a50e",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "verdict": "fold",
+  "slice": "Act II S6 sound bench beside Leon's bell boat",
+  "world_home": "saules",
+  "families": [
+    "S6-II"
+  ],
+  "topic_ids": [
+    "mt_DQk9oDE7gr",
+    "mt_KTSoXcO7OL",
+    "mt_LxK9OKZQZX",
+    "mt_Pau0aqLNgp",
+    "mt_VBl1T1sFCM",
+    "mt_YPSx5pbpVl",
+    "mt_ZL9qVVnpwN",
+    "mt__00ZSLnB7p",
+    "mt_ph4xZVMiVq",
+    "mt_ydtcIBwHB9"
+  ],
+  "five_tests": {
+    "need": {
+      "status": "met",
+      "evidence": "Leon's riverside bells and drums show how pitch and loudness carry over water.",
+      "path": "docs/specs/146-bell-and-drum.md"
+    },
+    "handle": {
+      "status": "met",
+      "evidence": "Three-instrument sound bench (drum with rice, table-edge ruler, and bell).",
+      "path": "docs/specs/146-bell-and-drum.md"
+    },
+    "demonstration": {
+      "status": "later, slice 2",
+      "evidence": "Proposal spec defines guided examples; slice spec must preserve child's attempt untouched per Spec 666 \u00a72."
+    },
+    "different_use": {
+      "status": "later, slice 2",
+      "evidence": "Planned revisit across Acts 3 in six-act-pack-map.json."
+    },
+    "lasts": {
+      "status": "later, slice 2",
+      "evidence": "Target world slice must add a persistent visual mark or next-day neighbour reaction."
+    }
+  },
+  "open_questions": [
+    "Confirm audio-off visual vibration feedback (rice bounce and wave rings) meets silent-play rules."
+  ]
+}

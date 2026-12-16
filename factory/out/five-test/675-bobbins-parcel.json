@@ -1,0 +1,33 @@
+{
+  "spec": "docs/specs/675-bobbins-parcel.md",
+  "pins": {
+    "main": "ba15a6ecfd434dea1dccc2b5facea5764021a50e",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "tests": {
+    "need": {
+      "status": "met",
+      "evidence": "Bobbin's clockwork shop window needs an ordered sequence of instruction cards to run a parcel-sorting routine.",
+      "path": "dist/world/clockwork.mjs"
+    },
+    "handle": {
+      "status": "met",
+      "evidence": "Child arranges, swaps, and steps through discrete clockwork card steps directly.",
+      "path": "dist/world/clockwork-core.mjs"
+    },
+    "demonstration": {
+      "status": "met",
+      "evidence": "Step-by-step toy trace shows what each card triggers without overwriting the child's card row.",
+      "path": "dist/world/clockwork-stage.mjs"
+    },
+    "different_use": {
+      "status": "later, slice 2",
+      "evidence": "C1-E1 introduces ordered instruction cards; a second debugging/branching card task is slated for Act III."
+    },
+    "lasts": {
+      "status": "mark only",
+      "evidence": "Pinned Bobbin card row persists in farm.progress.story.cards via readCards in first-page-core.mjs.",
+      "path": "dist/world/first-page-core.mjs"
+    }
+  }
+}

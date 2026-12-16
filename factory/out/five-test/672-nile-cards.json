@@ -1,0 +1,33 @@
+{
+  "spec": "docs/specs/672-nile-cards.md",
+  "pins": {
+    "main": "ba15a6ecfd434dea1dccc2b5facea5764021a50e",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "tests": {
+    "need": {
+      "status": "met",
+      "evidence": "Act II flood-record keeping motivates comparing Willowbank's river notes with two ancient Nile plates at Lucie's desk.",
+      "path": "dist/world/nile-cards.mjs"
+    },
+    "handle": {
+      "status": "met",
+      "evidence": "Child opens, inspects, and compares both local Nile historical plates and their labels at the archive desk.",
+      "path": "dist/world/bookstall.mjs"
+    },
+    "demonstration": {
+      "status": "met",
+      "evidence": "Lucie's guided clue callouts highlight how an artifact tells a story without locking or replacing the child's choice.",
+      "path": "dist/world/nile-cards.mjs"
+    },
+    "different_use": {
+      "status": "later, slice 2",
+      "evidence": "H2-E1 establishes source reading at Lucie's desk; a second historical-world return (pack-134/156) is planned in Act II/III."
+    },
+    "lasts": {
+      "status": "mark only",
+      "evidence": "Seeing Lucie's new Nile label persists as story.nile in farm.progress.story; cross-chapter town reaction is deferred.",
+      "path": "dist/world/first-page-core.mjs"
+    }
+  }
+}

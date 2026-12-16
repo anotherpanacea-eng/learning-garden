@@ -1,0 +1,57 @@
+{
+  "inventory_id": "pack-142",
+  "spec": "docs/specs/142-footprints-by-the-ford.md",
+  "pins": {
+    "main": "ba15a6ecfd434dea1dccc2b5facea5764021a50e",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "verdict": "fold",
+  "slice": "Act II S8 trackway table at Vadoalto ford",
+  "world_home": "vadoalto",
+  "families": [
+    "S8-II"
+  ],
+  "topic_ids": [
+    "mt_0T0Zf0YG6k",
+    "mt_1VSFoM44JU",
+    "mt_BnabTHkNIp",
+    "mt_DJh2JPwTf6",
+    "mt_JednrdYqpt",
+    "mt_QHKqckBdAk",
+    "mt_T8JGTJ-oNI",
+    "mt_Wpvuz3mvBq",
+    "mt_bKlnc7dyVK",
+    "mt_dpM1l5IOk6",
+    "mt_excSPNHJWZ",
+    "mt_iycQEai3dK",
+    "mt_uQljqc0J5j",
+    "mt_yrSdVrXrsF"
+  ],
+  "five_tests": {
+    "need": {
+      "status": "met",
+      "evidence": "Tracks in the damp clay by the ford invite measuring stride and guessing the walker.",
+      "path": "docs/specs/142-footprints-by-the-ford.md"
+    },
+    "handle": {
+      "status": "met",
+      "evidence": "Top-down mud trackway tray with a movable ruler edge and stride markers.",
+      "path": "docs/specs/142-footprints-by-the-ford.md"
+    },
+    "demonstration": {
+      "status": "later, slice 2",
+      "evidence": "Proposal spec defines guided examples; slice spec must preserve child's attempt untouched per Spec 666 \u00a72."
+    },
+    "different_use": {
+      "status": "later, slice 2",
+      "evidence": "Planned revisit across Acts 3 in six-act-pack-map.json."
+    },
+    "lasts": {
+      "status": "later, slice 2",
+      "evidence": "Target world slice must add a persistent visual mark or next-day neighbour reaction."
+    }
+  },
+  "open_questions": [
+    "Pair with Spec 676 market dragon bones so S8 has both fossil-form and trackway evidence."
+  ]
+}

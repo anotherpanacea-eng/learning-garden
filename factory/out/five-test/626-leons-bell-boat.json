@@ -1,0 +1,33 @@
+{
+  "spec": "docs/specs/626-leons-bell-boat.md",
+  "pins": {
+    "main": "ba15a6ecfd434dea1dccc2b5facea5764021a50e",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "tests": {
+    "need": {
+      "status": "met",
+      "evidence": "Leon delivers damp picture cards along six shuttered canal windows at Les Saules.",
+      "path": "dist/world/quay.mjs"
+    },
+    "handle": {
+      "status": "met",
+      "evidence": "Child pilots Leon's bell boat along the waterfront, pulls letters on a string, and rings the bell.",
+      "path": "dist/world/quay-core.mjs"
+    },
+    "demonstration": {
+      "status": "met",
+      "evidence": "Window cues and shutter responses guide matching without taking control away from the player's boat.",
+      "path": "dist/world/bell-boat.mjs"
+    },
+    "different_use": {
+      "status": "later, slice 2",
+      "evidence": "Ordered signal-and-match delivery connects to C1-E1 Bobbin's parcel and later postal routing slices."
+    },
+    "lasts": {
+      "status": "mark only",
+      "evidence": "Quay state persists in farm.progress.quay across reload; next-day town reaction is planned for later slices.",
+      "path": "dist/world/farm-data.mjs"
+    }
+  }
+}
