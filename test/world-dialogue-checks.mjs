@@ -427,17 +427,24 @@ Second. #speaker:barn #line:test.b
   assert.ok(validateDialogue(proseQuoteSchool, pqsJson, {speakers}).some(e => e.includes('SCHOOL_DOMAIN')));
   assert.throws(() => extractDialogueStrings(pqsJson, proseQuoteSchool), /SCHOOL_DOMAIN/);
 
-  // Pass 16 regressions: split-identifier inline block comments (`CONST barn_/* repair */mended`, `VAR scho/* repair */ol`)
+  // Pass 16/17 regressions: split-identifier inline block comments (including standalone `\r` inside `/* ... */`)
   // are rejected in BOTH validateDialogue and extractDialogueStrings!
-  const splitConstInk = 'CONST barn_/* repair */mended = true\n{barn_mended: Fixed!} #speaker:barn #line:t.fixed\n-> END\n';
-  const scJson = JSON.parse(compileInkSource(splitConstInk));
-  assert.ok(validateDialogue(splitConstInk, scJson, {speakers}).some(e => e.includes("CONST 'barn_mended'")));
-  assert.throws(() => extractDialogueStrings(scJson, splitConstInk), /CONST 'barn_mended'/);
-
-  const splitSchoolInk = 'VAR scho/* repair */ol = "star"\n{school == "star": Uncatalogued.}\n-> END\n';
-  const ssJson = JSON.parse(compileInkSource(splitSchoolInk));
-  assert.ok(validateDialogue(splitSchoolInk, ssJson, {speakers}).some(e => e.includes('SCHOOL_DOMAIN')));
-  assert.throws(() => extractDialogueStrings(ssJson, splitSchoolInk), /SCHOOL_DOMAIN/);
+  for (const splitConstInk of [
+    'CONST barn_/* repair */mended = true\n{barn_mended: Fixed!} #speaker:barn #line:t.fixed\n-> END\n',
+    'CONST barn_/* repair\rhere */mended = true\n{barn_mended: Fixed!} #speaker:barn #line:t.fixed\n-> END\n',
+  ]) {
+    const scJson = JSON.parse(compileInkSource(splitConstInk));
+    assert.ok(validateDialogue(splitConstInk, scJson, {speakers}).some(e => e.includes("CONST 'barn_mended'")));
+    assert.throws(() => extractDialogueStrings(scJson, splitConstInk), /CONST 'barn_mended'/);
+  }
+  for (const splitSchoolInk of [
+    'VAR scho/* repair */ol = "star"\n{school == "star": Uncatalogued.}\n-> END\n',
+    'VAR scho/* repair\rhere */ol = "star"\n{school == "star": Uncatalogued.}\n-> END\n',
+  ]) {
+    const ssJson = JSON.parse(compileInkSource(splitSchoolInk));
+    assert.ok(validateDialogue(splitSchoolInk, ssJson, {speakers}).some(e => e.includes('SCHOOL_DOMAIN')));
+    assert.throws(() => extractDialogueStrings(ssJson, splitSchoolInk), /SCHOOL_DOMAIN/);
+  }
 
   const condRootFallthrough = 'VAR barn_mended = false\nHi. #speaker:barn #line:test.crf #event:open.barn_request\n{barn_mended: -> END}\n';
   assert.ok(validateDialogue(condRootFallthrough, JSON.parse(compileInkSource(condRootFallthrough)), {speakers}).some(e => e.includes("without reaching explicit '-> END'")));

@@ -509,7 +509,7 @@ function stripInkComments(sourceText) {
     if (ch === '/' && nxt === '*') {
       i += 2;
       while (i < s.length && !(s[i] === '*' && s[i + 1] === '/')) {
-        if (s[i] === '\n' || s[i] === '\r') out += s[i];
+        if (s[i] === '\n') out += '\n';
         i++;
       }
       if (i < s.length) i += 2;
