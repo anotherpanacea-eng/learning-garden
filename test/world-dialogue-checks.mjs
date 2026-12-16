@@ -292,8 +292,26 @@ Second. #speaker:barn #line:test.b
   const whitelistedChoiceEv = '+ [Open #event:open.barn_request #line:test.wce_open] -> END\n+ [Leave #line:test.wce_leave] -> END\n';
   assert.ok(validateDialogue(whitelistedChoiceEv, JSON.parse(compileInkSource(whitelistedChoiceEv)), {speakers}).some(e => e.includes('must not carry #event:')));
 
+  // Pass 7 regressions: explicit END inside a nested gather delivers events & passes,
+  // exhaustive complementary conditions {x: -> END} {not x: -> END} pass cleanly,
+  // and empty trimmed choice labels are rejected!
+  const gatherEndInk = '+ [Go #line:test.ge_go]\n  Hello #speaker:barn #line:test.ge_a #event:open.barn_request\n  -- -> END\n';
+  const gatherEndJson = JSON.parse(compileInkSource(gatherEndInk));
+  const ger = openDialogue(gatherEndJson, {});
+  assert.equal(ger.next().type, 'choices');
+  assert.equal(ger.choose(0), true);
+  assert.equal(ger.next().lineId, 'test.ge_a');
+  assert.deepEqual(ger.next(), {type: 'done', events: ['open.barn_request']});
+  assert.deepEqual(validateDialogue(gatherEndInk, gatherEndJson, {speakers}), []);
+
+  const exhaustiveCondInk = 'VAR barn_mended = false\nHi #speaker:barn #line:test.ec_a #event:open.barn_request\n{barn_mended: -> END}\n{not barn_mended: -> END}\n';
+  assert.deepEqual(validateDialogue(exhaustiveCondInk, JSON.parse(compileInkSource(exhaustiveCondInk)), {speakers}), []);
+
+  const emptyChoiceInk = '+ [ #line:test.blank] -> END\n+ [No #line:test.n] -> END\n';
+  assert.ok(validateDialogue(emptyChoiceInk, JSON.parse(compileInkSource(emptyChoiceInk)), {speakers}).some(e => e.includes('empty label text')));
+
   const condRootFallthrough = 'VAR barn_mended = false\nHi. #speaker:barn #line:test.crf #event:open.barn_request\n{barn_mended: -> END}\n';
-  assert.ok(validateDialogue(condRootFallthrough, JSON.parse(compileInkSource(condRootFallthrough)), {speakers}).some(e => e.includes("implicit 'done'")));
+  assert.ok(validateDialogue(condRootFallthrough, JSON.parse(compileInkSource(condRootFallthrough)), {speakers}).some(e => e.includes("without reaching explicit '-> END'")));
 
   const standaloneEvInk = '-> start\n=== start ===\n#event:secret.admin\nHi. #speaker:barn #line:test.se1\n-> END\n';
   assert.ok(validateDialogue(standaloneEvInk, JSON.parse(compileInkSource(standaloneEvInk)), {speakers}).some(e => e.includes('secret.admin')));

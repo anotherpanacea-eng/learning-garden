@@ -67,19 +67,24 @@ export function openDialogue(compiledJson, worldVars = {}, knot = null) {
   const visitedContainers = new Set();
   const pendingEvents = new Set();
 
-  // Instrument Step() to track exact explicit End (commandType === 20) vs implicit Done (19)
-  // and exact runtime-visited container paths for exhaustive reachability validation.
+  // Instrument PerformLogicAndFlowControl() (fires for every executed command including inside nested gathers)
+  // and Step() (tracks every runtime-visited container path for exhaustive reachability validation).
   const origStep = story.Step.bind(story);
   story.Step = () => {
     const ptr = story.state?.currentPointer;
     if (ptr && !ptr.isNull) {
       const pathStr = ptr.container?.path?.componentsString;
       if (typeof pathStr === 'string') visitedContainers.add(pathStr);
-      const obj = ptr.Resolve?.();
-      if (obj && obj.commandType === 20) endedCleanly = true;
     }
     return origStep();
   };
+  if (typeof story.PerformLogicAndFlowControl === 'function') {
+    const origPerform = story.PerformLogicAndFlowControl.bind(story);
+    story.PerformLogicAndFlowControl = contentObject => {
+      if (contentObject && contentObject.commandType === 20) endedCleanly = true;
+      return origPerform(contentObject);
+    };
+  }
 
   function next() {
     if (closed || completed) {
@@ -416,37 +421,21 @@ function scanCompiledMutationsAndTags(compiledJson, allowedWorldVars, eventSet, 
       if (!cCol.get(n)) cDfs(n, [n]);
     }
 
-    // 2b. BFS reachability from root ('/0'): check every declared knot/stitch is reachable AND no non-choice path reaches 'done'!
-    //     (Note: in Ink JSON, a container that collects '*' choices validly ends at 'done' to yield to the player.)
+    // 2b. Static BFS reachability from root ('/0') for declared knot/stitch coverage.
+    //     (Clean explicit `-> END` termination is verified accurately by runtime exhaustive traversal below
+    //     so mutually exclusive conditions like `{x: -> END} {not x: -> END}` are never false-positived.)
     const reached = new Set();
-    const reachedWithChoice = new Set();
     const queue = [];
     if (cfg.has('/0')) {
       reached.add('/0');
-      queue.push({node: '/0', seenChoice: false});
+      queue.push('/0');
     }
     while (queue.length > 0) {
-      const {node: cur, seenChoice} = queue.shift();
-      const curItem = nodeItems.get(cur);
-      const nowChoice = seenChoice || Boolean(curItem && typeof curItem === 'object' && '*' in curItem);
-      if (curItem === 'done' && !nowChoice) {
-        errors.push(`Reachable compiled path reaches implicit 'done' at '${cur}'; terminate all paths explicitly with '-> END'`);
-        compiledUnsafe = true;
-      }
+      const cur = queue.shift();
       for (const next of cfg.get(cur) ?? []) {
-        // Following an actual choice target ('*') starts a fresh choice body (must itself terminate with -> END);
-        // continuing along the choice-collection container (including exit:C -> parent/done) preserves nowChoice!
-        const isChoiceBranch = choiceBranchEdges.has(`${cur}=>${next}`);
-        const nextChoice = isChoiceBranch ? false : nowChoice;
-        if (nextChoice) {
-          if (!reachedWithChoice.has(next)) {
-            reachedWithChoice.add(next);
-            reached.add(next);
-            queue.push({node: next, seenChoice: true});
-          }
-        } else if (!reached.has(next)) {
+        if (!reached.has(next)) {
           reached.add(next);
-          queue.push({node: next, seenChoice: false});
+          queue.push(next);
         }
       }
     }
@@ -677,6 +666,9 @@ export function validateDialogue(sourceText, compiledJson, {
     while (steps++ < MAX_STEPS) {
       const step = runner.next();
       if (step.type === 'line') {
+        if (!step.text) {
+          errors.push(`Spoken line '${step.lineId ?? '(untagged)'}' has empty text`);
+        }
         if (!step.lineId || !LINE_ID_RE.test(step.lineId)) {
           errors.push(`Spoken line missing valid #line:<id>: ${JSON.stringify(step.text)}`);
         } else {
@@ -696,6 +688,9 @@ export function validateDialogue(sourceText, compiledJson, {
         }
       } else if (step.type === 'choices') {
         for (const opt of step.options) {
+          if (!opt.text) {
+            errors.push(`Choice '${opt.lineId ?? '(untagged)'}' has empty label text`);
+          }
           if (!opt.lineId || !LINE_ID_RE.test(opt.lineId)) {
             errors.push(`Choice missing valid #line:<id>: ${JSON.stringify(opt.text)}`);
           } else {
