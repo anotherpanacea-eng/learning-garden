@@ -4,69 +4,63 @@
 
 Translates Act V (*A Question of Your Own*, [docs/content/120-story/act-5.md](../content/120-story/act-5.md)) and the existing Act V rules ([dist/act-five-core.mjs](../../dist/act-five-core.mjs), [spec 604](604-act-five-opening.md), [spec 605](605-act-five-projects.md)) into the shared world story-layer architecture specified in [spec 681](681-world-story-layer-and-arrivals.md).
 
-## 1. Observed at the pin (`ba15a6ec`)
+## 1. Observed at the pin (`ba15a6ec`), scope boundary, and prerequisites
 
-- **Story-layer spine contract (`docs/specs/681-world-story-layer-and-arrivals.md`):** Merged on `ba15a6ec`. Reserves `progress.story.acts.V = {started?, path?, projects?: {[pathCode]: {made?, change?, limit?}}, kept?, ended?, page?}`.
-  - `startAct(story, 'V')` requires `acts.IV.started && acts.IV.ended` and sets `acts.V.started = true` and `acts.V.page = true` (Page 5 — the blank pages headed *For the next Keeper*) together (matching Spec 604:9).
-  - `chooseActFivePath(story, path)` switches `acts.V.path` freely before ending without touching any other path's record in `acts.V.projects[path]` (`act-five-core.mjs:71–74`).
-  - `recordActFiveStep(story, path, step, value)` enforces **Make → Change → Limit** on the active path only; historical shape-valid codes (`/^[a-z][a-z0-9-]{0,63}$/`) survive locally via `mergeStory` and remain readable/bindable, while new writes validate against `ACT5_PATHS` / `ACT5_CHANGES` / `ACT5_LIMITS` and portable exports allowlist current codes only.
-  - `endActFive(story, path)` binds `acts.V.kept = path` and `acts.V.ended = true` when `projects[path]` is complete (`made && change && limit`), freezing all subsequent Act V writes.
-- **Old-app Act V core (`dist/act-five-core.mjs`, lines 8–99):** Fixes the six project paths (`night-garden`, `gazette`, `sky-night`, `travelling-show`, `courier-route`, `sponge-again`), two change codes (`changed`, `kept`), and three limit cards per path (18 total). Emphasizes that codes record only what the player chose to state — the story never scores or grades the project itself (`act-five-core.mjs:14–15`).
+- **Build prerequisite — Spec 681 runtime:** `docs/specs/681-world-story-layer-and-arrivals.md` is merged on `ba15a6ec`; its runtime (`dist/world/story-layer-core.mjs` + child-preserving `mergeStory`) must land before implementing Act V. Spec 681 reserves `progress.story.acts.V = {started?, path?, projects?: {[pathCode]: {made?, change?, limit?}}, kept?, ended?, page?}`, reveals Page 5 (`acts.V.page = true`) together with `startAct(story, 'V')` (with `revealPage(story, 5)` retained for recovery), preserves switched paths in `projects[path]`, validates new writes against current vocabularies while allowing shape-valid historical codes to be bound, and freezes Act V writes upon `endActFive(story, path)`.
+- **Explicit scope boundary (`604:30`, `120:306`):** This spec covers **Act V story progression, the six-beat project journal (Choose → Ask → Make → Show → Change → Keep), and optional non-assessed story props**. It intentionally **defers** the `[new]` hours-clock activities (`act-5.md:109,167`) and any assessed curriculum exercises to separately reviewed teaching specs with their own Spec 666 Five Tests and Marble prerequisite crosswalks. No Marble topics are claimed here.
+- **Old-app Act V core (`dist/act-five-core.mjs`, lines 8–99):** Fixes the six project paths (`night-garden`, `gazette`, `sky-night`, `travelling-show`, `courier-route`, `sponge-again`), two change codes (`changed`, `kept`), and 18 limit cards (3 per path). Codes record only what the player chose to state — never correctness, scores, or free text.
 
-## 2. World placement and six-path project loop
+## 2. World placement, ungated free-play access, and six-beat project loop
 
-Every place on the valley map stays open regardless of story state (`666 §3.3`). Switching paths or shrinking a project never loses prior steps on any other path.
+Every place on the valley map stays open on a fresh farm (`666 §3.3`, `681:101,112`).
+
+- **Ungated free-play entrance (`valley.mjs` serialized integration):** Mount an always-available **Blank Pages table** button at the Library stop in `valley.mjs` (independent of `actFiveDescriptor.canOpen`). On a fresh farm before `acts.V.started === true`, players can browse all six village invitations and try any path's optional visit-only project prop freely with **zero story writes** and **zero retroactive credit** when Act V later starts. After Act V ends, the same entrance stays open for read-only replay and browsing other paths without mutating `acts.V`.
 
 ### Opening (Page 5 — *For the next Keeper*)
 
-- Explicit **Continue** after Act IV ends calls `startAct(story, 'V')`, separating the stack of blank pages headed *For the next Keeper* (`acts.V.page = true`).
-- Presents the six village invitations on a calm board (`#act-five-paths`), letting the player preview any path before choosing (`chooseActFivePath`).
+- Explicit **Continue** after Act IV ends calls `startAct(story, 'V')`, separating the stack of blank pages headed *For the next Keeper* (`acts.V.page = true`). If a saved farm ever has `acts.V.started === true` without `acts.V.page`, the panel offers explicit recovery via `revealPage(story, 5)`.
 
-### Six paths, world stops, and three limit cards each (`ACT5_PATHS` / `ACT5_LIMITS`)
+### Six paths, optional visit-only props, and 18 limit cards (`ACT5_PATHS` / `ACT5_LIMITS`)
 
-| Path code | Title (`act-5.md`) | World host & stop | Concrete Make interaction | Limit cards (`ACT5_LIMITS[path]`) |
+| Path code | Title (`act-5.md`) | World host | Optional visit-only story prop (never saved or exported) | Limit cards (`ACT5_LIMITS[path]`) |
 |---|---|---|---|---|
-| `night-garden` | **A night garden** | Orchard hedge / Dot's garden (`act-five-paths.mjs`) | Mark three closed flowers by day and log dusk/night visitors on a lantern observation strip (including zero-visitor nights). | `one-hedge` (*We only watched one hedge*), `fell-asleep` (*We fell asleep some nights*), `smallest-visitors` (*We couldn't see the smallest visitors*) |
-| `gazette` | **The Willowbank Gazette** | Library / Bookstall (`act-five-paths.mjs`) | Assemble a front-page notice separating observed facts from opinion (including *Bramble Was Right* labeled as opinion) for Dot to deliver. | `few-people` (*We only asked a few people*), `news-after` (*Some news happened after we printed*), `column-unchecked` (*Bramble's column is not checked*) |
-| `sky-night` | **A sky-watching night** | Brook mill roof (`act-five-paths.mjs`) | Sketch Moon shapes across nights beside Hollis's heron-cap telescope and schedule the 30-minute roof carry before dark. | `cloudy` (*Some nights were cloudy*), `one-roof` (*We only watched from one roof*), `blurry` (*The telescope is old and a bit blurry*) |
-| `travelling-show` | **A travelling show** | Story Loft & Landing (`act-five-paths.mjs`) | Pack 18 puppets evenly across 3 boat boxes (`6` per box) and assemble a short Willowbank-to-Vadoalto welcome card. | `local-jokes` (*Some jokes only work in Willowbank*), `spanish-words` (*We didn't know all the Spanish words*), `one-town` (*Only one town has seen it so far*) |
-| `courier-route` | **A new courier route** | Ribbon gate / Les Saules (`act-five-paths.mjs`) | Trace Bramble's grandmother's shortcut map to Les Saules, compute the 4-hour return timetable from 7:00, and mark the spring-flood risk spot. | `one-season` (*We only walked it in one season*), `goat` (*The goat may move*), `spring-floods` (*We don't know if it floods in spring*) |
-| `sponge-again` | **The Sponge, again** | Orchard low corner (`act-five-paths.mjs`) | Record repeated frog/heron counts across two visits and place a 10 cm marked water post by the spreading reeds. | `daytime` (*We only counted in daytime*), `few-months` (*It's only been a few months*), `frogs-hide` (*Frogs hide*) |
+| `night-garden` | **A night garden** | Orchard hedge | Fictional multi-night lantern flipbook (day flower markers + dusk/night moth cards, including zero-visitor nights). | `one-hedge`, `fell-asleep`, `smallest-visitors` |
+| `gazette` | **The Willowbank Gazette** | Library / Bookstall | Front-page picture & headline layout card distinguishing observed news from *Bramble Was Right* (opinion). | `few-people`, `news-after`, `column-unchecked` |
+| `sky-night` | **A sky-watching night** | Brook mill roof | Fictional Moon-shape sketch strip beside Hollis's heron-cap telescope (*hours clock deferred per §1*). | `cloudy`, `one-roof`, `blurry` |
+| `travelling-show` | **A travelling show** | Story Loft & Landing | Boat-box puppet stage prop showing the show packed for Vadoalto (*English narrative; Spanish card deferred to `LANG-PANEL`*). | `local-jokes`, `spanish-words`, `one-town` |
+| `courier-route` | **A new courier route** | Ribbon gate / Les Saules | Bramble's grandmother's folded shortcut map noting the goat and spring-flood warning (*hours clock deferred per §1*). | `one-season`, `goat`, `spring-floods` |
+| `sponge-again` | **The Sponge, again** | Orchard low corner | Fictional two-visit reed & frog tally card beside a 10 cm marked post. | `daytime`, `few-months`, `frogs-hide` |
 
-### Shared six-beat loop & Ending (*A Question of Our Own*)
+### Complete six-beat loop (`act-5.md:21–32`, `605:11`) & Ending (*A Question of Your Own*)
 
-1. **Choose / Switch:** `chooseActFivePath(story, path)` — switching paths preserves every other path's `projects[other]` untouched.
-2. **Make (`recordActFiveStep(story, path, 'made', true)`):** Complete or try the path's hands-on project workbench and tap **First version made** (never gated on score or perfection: *"First versions are supposed to be a bit wobbly."*).
-3. **Show:** Displays the path's town response beat (`act-5.md` **Show** line — e.g., orchard keeper by lantern-light, three Gazette letters including one from the magpie, half the village on the mill roof, Vadoalto landing show, Léon's reply, Nuria asking to copy the survey).
-4. **Change (`recordActFiveStep(story, path, 'change', 'changed' | 'kept')`):** Player explicitly chooses **Changed one thing** or **Kept it as it was** (both are equally honored).
-5. **Keep a limit (`recordActFiveStep(story, path, 'limit', limitCode)`):** Player chooses one of the path's three honest limit cards (*"What can’t it tell us yet? Hollis always wrote that bit down."*).
-6. **Bind into the Keeper's Pages (`endActFive(story, path)`):** Explicit **Bind this page** button binds `acts.V.kept = path` and `acts.V.ended = true`, freezing Act V writes and showing *A Question of Our Own* with the seasonal binding line (Spring / Summer / Autumn / Winter; display-only, never saved as a date).
+1. **Choose (Big or Small):** `chooseActFivePath(story, path)` — players may also toggle a visit-only *"Small version"* framing card (*"Big or small? Small is a whole project too."*, never saved). Switching paths preserves every other path's `projects[other]` untouched.
+2. **Ask (spoken / offscreen beat, zero text collected):** `{guide}` poses *"What’s the one thing we’d need to find out first?"* alongside the path's question prompt so the player can name their question aloud or choose a suggested focus card (visit-only, never stored or exported).
+3. **Make (`recordActFiveStep(story, path, 'made', true)`):** Try the optional visit-only prop (or make something offline on paper) and tap **First version made** — never gated on any score or completion check.
+4. **Show:** Displays the path's town response scene (`act-5.md` **Show** beat).
+5. **Change (`recordActFiveStep(story, path, 'change', 'changed' | 'kept')`):** Player chooses **Changed one thing** or **Kept it as it was** (both equally honored).
+6. **Keep a limit (`recordActFiveStep(story, path, 'limit', limitCode)`):** Player chooses one of the path's three honest limit cards (*"What can’t it tell us yet? Hollis always wrote that bit down."*).
+7. **Bind into the Keeper's Pages (`endActFive(story, path)`):** Any complete path in `acts.V.projects` (whether active or inactive, including shape-valid historical codes per `681 §3`) may be bound via explicit **Bind this page**, setting `acts.V.kept = path` and `acts.V.ended = true`, freezing Act V writes, and displaying *A Question of Your Own* with the visit-month seasonal line (display-only, never saved as a date).
+
+### Temporary draft privacy & lifetime
+
+All prop interactions (Moon sketch picks, lantern flipbook cards, Gazette layouts, frog counts, *"Small version"* toggle) live **strictly in memory for the current open dialog**. Switching paths resets the visit-only prop cleanly without touching saved `projects[path]` codes; closing or reloading discards all working drafts; **zero raw learner work, drawings, or free text ever enters IndexedDB or `makeCopy` portable exports**.
 
 ## 3. Pure core & disjoint file layout (`681 §5`)
 
-- `dist/world/act-five-core.mjs` — engine-free pure rules (imports ONLY `./story-layer-core.mjs` and `./first-page-core.mjs`; zero DOM, `window`, `fetch`, or Phaser).
-- `dist/world/act-five-panel.mjs` — exports the standard Spec 681 §5 descriptor:
-  ```js
-  export const actFiveDescriptor = {
-    act: 'V',
-    label: 'Act V · A Question of Your Own',
-    canOpen(story, rawStory), // true iff (acts.IV.started && acts.IV.ended) || acts.V.started
-    mount(host),
-  };
-  ```
-- `dist/world/act-five-paths.mjs` — interactive Make/Show/Change/Limit project workbench across all six paths.
-- `dist/world/act-five.css` — scoped styles (`#act-five` dialog, 44×44 px targets, zero overflow at 320 / 390 / 820 px).
-- `dist/world/content/act-five.json` — English scenes, Page 5 opening, 6 path invitations/Show lines/limit cards, and seasonal binding lines (zero executable code).
-- `test/world-act-five-checks.mjs` & `test/world-act-five-browser.py` — unit and Chromium Playwright verification suites.
+- `dist/world/act-five-core.mjs` — pure rules (imports ONLY `./story-layer-core.mjs` and `./first-page-core.mjs`; zero DOM, `window`, `fetch`, or Phaser).
+- `dist/world/act-five-panel.mjs` — exports `actFiveDescriptor = {act: 'V', label: 'Act V · A Question of Your Own', canOpen(story, rawStory), mount(host)}`.
+- `dist/world/act-five-paths.mjs` — six-beat project journal & optional visit-only props.
+- `dist/world/act-five.css`, `dist/world/content/act-five.json`.
+- `test/world-act-five-checks.mjs` & `test/world-act-five-browser.py`.
 
 ### Pure core API (`dist/world/act-five-core.mjs`)
 
 ```js
-export function checkPuppetPacking(boxes, total = 18)        // 3 equal boxes of 6 → {ok, sum, equal}
-export function checkReturnClock(departHour, eachWayHours, guessHour) // 7 + 8 = 15 → {ok, expectedHour}
-export function checkSurveyCounts(visit1, visit2)            // non-negative finite snapshot comparison
-export function pathProgress(story, path)                    // → {made, change, limit, complete, historical}
-export function actFiveWorldView(story, rawStory = story)    // derives active path, all 6 progress cards, bindable paths, kept summary
+export function pathProgress(story, path) // → {made, change, limit, complete, historical}
+export function bindablePaths(story)      // returns every path in ACT5_PATHS with complete === true (active or inactive, current or historical codes)
+export function seasonCodeForMonth(visitMonth) // 0..11 → 'spring'|'summer'|'autumn'|'winter'
+export function actFiveWorldView(story, rawStory = story, visitMonth = 0)
+// derives pageNeedsRecovery (started && !page), active path, all 6 path summaries, bindablePaths, kept summary, frozen flag, seasonCode
 ```
 
 ## 4. Renderer-free trace (planned `test/world-act-five-checks.mjs`)
@@ -74,33 +68,25 @@ export function actFiveWorldView(story, rawStory = story)    // derives active p
 | Step | Action | Expected pure state / result |
 |---|---|---|
 | 1. Premature start rejected | `startAct({acts: {IV: {started: true}}}, 'V')` | `null` (Act IV must be ended) |
-| 2. Start Act V | `s1 = startAct(afterAct4, 'V')` | `acts.V === {started: true, page: true}` (Page 5 visible) |
-| 3. Out-of-order step rejected | `recordActFiveStep(s1, 'gazette', 'made', true)` (no active path) or `change` before `made` or `limit` before `change` | All return `null` |
-| 4. Switch path preserves prior work | Choose `'gazette'` → Make → switch to `'sky-night'` → Make → Change (`'kept'`) → Limit (`'cloudy'`) | `projects.gazette.made === true` preserved untouched alongside completed `projects['sky-night']` |
-| 5. Wrong path limit rejected | `recordActFiveStep(s, 'sky-night', 'limit', 'few-people')` | `null` (must belong to `ACT5_LIMITS['sky-night']`) |
-| 6. Incomplete path cannot bind | `endActFive(s, 'gazette')` | `null` (`gazette` lacks `change` and `limit`) |
-| 7. Historical codes bind cleanly | Started `gazette` with `{made: true, change: 'old-choice', limit: 'old-limit'}` | `pathProgress` reports `complete: true, historical: true`; `endActFive` binds `kept: 'gazette', ended: true` |
-| 8. Post-end freeze | After `endActFive`, call `chooseActFivePath` or `recordActFiveStep` | Both return `null`; bound page stays immutable |
+| 2. Start Act V & Page 5 recovery | `startAct(afterAct4, 'V')` → `{started: true, page: true}`; legacy `{acts: {V: {started: true}}}` → `pageNeedsRecovery: true`, `revealPage(s, 5)` restores `page: true` | Both normal start and recovery work deterministically |
+| 3. Out-of-order & inactive writes rejected | `recordActFiveStep` without active path, `change` before `made`, `limit` before `change`, or wrong-path limit | All return `null` |
+| 4. Switch path preserves prior work | Choose `'gazette'` → Make → switch to `'sky-night'` → Make → Change (`'kept'`) → Limit (`'cloudy'`) | `projects.gazette.made === true` preserved untouched alongside complete `projects['sky-night']` |
+| 5. Active incomplete vs inactive complete historical bind | Active `'gazette'` (incomplete) returns `endActFive(..., 'gazette') === null`; inactive `'sky-night'` with `{made: true, change: 'old-choice', limit: 'old-limit'}` is in `bindablePaths` and `endActFive(..., 'sky-night')` binds `kept: 'sky-night', ended: true` | Matches Spec 681 & `act-five-core.mjs` exact binding rules |
+| 6. Second binding & post-end freeze | After `endActFive(..., 'sky-night')`, call `endActFive(..., 'gazette')`, `chooseActFivePath`, or `recordActFiveStep` | All return `null`; bound project stays immutable |
 
-## 5. Integration seam, Five Tests, and curriculum boundary (`666 §2`, `681 §5`)
+## 5. Upstream study, serialized integration, and curriculum boundary
 
-- **Serialized integration seam (`681 §5`):** Ships `act-five-*.mjs` and `content/act-five.json` independently; serialized integration turn registers `actFiveDescriptor` in `first-page.mjs`, adds new paths to `scripts/build-world-offline.mjs`, and regenerates `dist/world/offline-worker.js`.
-- **Spec 666 Five Tests:**
-  1. *Reason to act:* Blank pages headed *For the next Keeper* invite an inquiry chosen by the player.
-  2. *Object to manipulate:* Hands-on path workbenches (flower strip, Gazette layout, Moon sketches, puppet boxes, shortcut map, 10 cm water post).
-  3. *Optional help on separate material:* Worked **Show me** example per path on separate sample data.
-  4. *Different use:* Players may explore or complete multiple paths before choosing which one to bind.
-  5. *Visible return:* Bound project becomes Page 5's entry in the Keeper's Pages with its stated limit line.
-- **No Marble atlas claim:** Zero changes to `curriculum/topic-coverage.csv` or `curriculum/atlas.json`; zero free-text notes, scores, or dates stored in `farm.progress.story` (only closed codes).
-- **Spanish check (`travelling-show`):** Any Spanish welcome-card phrases (`perfecto`, etc.) beyond plain English require `LANG-PANEL` verification before merge (see §7 Q1).
+- **Upstream study (`AGENTS.md:78–86`, `681:179`):** `kentlangley/Jane` `LESSONS.md` checked at [`c29aa5a`](https://github.com/kentlangley/Jane/blob/c29aa5a6132b3e0857ce68d4eb0439f570350f77/LESSONS.md); `withmarbleapp/os-taxonomy` checked at [`d0e6832`](https://github.com/withmarbleapp/os-taxonomy/blob/d0e68328407b5c60a45f1e40bc0ef3a4e601284e/data/teaching-research.json) and local Marble pin `96a7933754af672e1bfdbf7ecb05c325860c6e0d`.
+- **Curriculum boundary:** Classified as **story-progression play** (`120 §11`, `681 §7`) claiming zero Marble topics and making zero changes to `curriculum/topic-coverage.csv` or `curriculum/atlas.json`. Standalone instructional activities (`[new]` hours clock, field survey teaching slices) remain separate, independently reviewed specs.
+- **Serialized integration turn (`681 §5`):** Registers `actFiveDescriptor`, Library *Blank Pages table* free-play launcher in `valley.mjs`, `act-five.css` stylesheet link in `dist/world/index.html`, and new paths in `scripts/build-world-offline.mjs` + regenerated `dist/world/offline-worker.js` verified via `node scripts/build-world-offline.mjs --check`.
 
-## 6. Accessibility, offline, and acceptance checks
+## 6. Accessibility, copy scan, offline, and acceptance checks
 
-- **Accessibility:** All six path cards, workbench controls, Change buttons, and Limit cards are >= 44 × 44 CSS px; keyboard-operable without drag-only inputs; visible focus moves to `#act-five` heading on open and returns to opener on close; reduced-motion stills render immediately; `scripts/check-child-copy.mjs` reports 0 review candidates.
-- **Responsive & offline:** Zero horizontal overflow at **320, 390, and 820 px**; offline reload preserves partial progress across multiple switched paths and the frozen bound project after ending.
+- **Accessibility & copy scan:** >= 44 × 44 CSS px controls, keyboard-operable, visible focus management, reduced-motion stills. `test/world-act-five-checks.mjs` invokes `scanCopySource` directly on `dist/world/content/act-five.json` and every `dist/world/act-five-*.mjs` file (0 review candidates).
+- **Browser, Chromium (`test/world-act-five-browser.py`):** 320 / 390 / 820 px zero horizontal overflow; fresh-farm ungated free play with zero story writes and zero retroactive credit; path switching & reload survival; Page 5 recovery; Ask beat with zero stored text; binding an inactive complete path; post-binding read-only replay; and portable export verification confirming zero temporary draft data leaks.
 - Standing caveat: Chromium checks do not qualify physical iPad, Safari, audible speech, or VoiceOver, and story progression measures no learning.
 
 ## 7. Open questions for owner sign-off
 
-1. **`travelling-show` Spanish welcome phrase:** Keep the initial Act V world build English-only on `travelling-show` (mentioning Nuria's Spanish help in narrative) until the shared bilingual `LANG-PANEL` pass runs (recommended), or gate Act V on a `LANG-PANEL` review for the welcome card?
-2. **Multiple completed projects before binding:** Confirm allowing players to finish 2+ paths and choose which completed path to bind as `acts.V.kept` (matches Spec 681's `projects[path]` map, recommended), or lock binding to the active path only?
+1. **`travelling-show` Spanish welcome card:** Keep the initial Act V build English-only on `travelling-show` until a dedicated Spanish `LANG-PANEL` pass runs (recommended), or gate Act V on that panel?
+2. **Deferred `[new]` hours-clock jobs (`act-5.md:109,167`):** Confirm keeping both hours-clock activities out of Act V's story-progression build until separately specced and reviewed (recommended, matching Spec 604:30 & Spec 120:306).
