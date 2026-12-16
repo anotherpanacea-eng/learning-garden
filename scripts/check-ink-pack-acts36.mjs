@@ -88,6 +88,8 @@ export function inspectCompiledInkJson(compiledJson) {
             tagTokens.push(tok);
             if (tok.startsWith('line:')) {
               records.push({lineId: tok.slice('line:'.length).trim(), text: '', speaker: null, events: [], isChoice: false, dupLine: false, orphan: true});
+            } else if (tok.startsWith('event:')) {
+              records.push({lineId: null, text: '', speaker: null, events: [tok.slice('event:'.length).trim()], isChoice: false, dupLine: false, orphanEvent: tok.slice('event:'.length).trim()});
             }
           }
           continue;
@@ -124,6 +126,10 @@ export function validateCompiledInkExact(file, extractedOrdered, compiledJson, s
   for (const rec of records) {
     if (rec.orphan) {
       errors.push(`${file}: compiled orphan #line tag '${rec.lineId}' without text`);
+      continue;
+    }
+    if (rec.orphanEvent) {
+      errors.push(`${file}: compiled orphan #event tag '${rec.orphanEvent}' without text`);
       continue;
     }
     if (rec.dupLine) {
@@ -231,7 +237,10 @@ export function checkInkStatic(file, src, speakers, errors) {
         events.push(ev);
       }
     }
-    if (!text) continue;
+    if (!text) {
+      if (lineId) errors.push(`${file}:${i + 1}: standalone #line tag '${lineId}' without text`);
+      continue;
+    }
     if (!speaker || !speakers.has(speaker)) errors.push(`${file}:${i + 1}: unknown or missing #speaker '${speaker}'`);
     if (!lineId || !LINE_ID_RE.test(lineId)) errors.push(`${file}:${i + 1}: missing or invalid #line:<id>`);
     else if (extracted.has(lineId)) errors.push(`${file}:${i + 1}: duplicate line id '${lineId}'`);

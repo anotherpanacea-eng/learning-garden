@@ -81,6 +81,14 @@ Hello. #speaker:pip #line:s.ok
   const e4 = [];
   validateCompiledInkExact('orphan.ink', expRec, {inkVersion: 21, root: [['#', '^line:a36.orphan', '/#', '^Rest here.', '#', '^speaker:pip', '/#', '#', '^line:a36.farm.act3_before', '/#']]}, speakers, e4);
   assert.ok(e4.some(e => e.includes('orphan #line tag')), 'Must reject orphan compiled line tag');
+
+  const e5 = [];
+  validateCompiledInkExact('orphan-ev.ink', expRec, {inkVersion: 21, root: [['#', '^event:open.barn_request', '/#', '^Rest here.', '#', '^speaker:pip', '/#', '#', '^line:a36.farm.act3_before', '/#']]}, speakers, e5);
+  assert.ok(e5.some(e => e.includes('orphan #event tag')), 'Must reject orphan compiled event tag');
+
+  const e6 = [];
+  checkInkStatic('standalone-line.ink', '-> start\n=== start ===\n#line:a36.orphan_src\nRest here. #speaker:pip #line:a36.ok\n-> END\n', speakers, e6);
+  assert.ok(e6.some(e => e.includes('standalone #line tag')), 'Must reject standalone source #line tag without text');
 }
 
 // Negative 5: duplicate cutscene ID & invalid marker stop caught.
