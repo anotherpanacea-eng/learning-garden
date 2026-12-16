@@ -298,12 +298,7 @@ function scanCompiledMutationsAndTags(compiledJson, allowedWorldVars, eventSet, 
       } else {
         parts = rawTarget.split('.').filter(Boolean);
       }
-      const full = parts.join('.');
-      if (containers.has(full)) {
-        const arr = containers.get(full);
-        return {container: arrayToCanon.get(arr), idx: 0};
-      }
-      if (parts.length >= 2 && /^\d+$/.test(parts[parts.length - 1])) {
+      if (parts.length >= 2 && /^[+-]?\d+$/.test(parts[parts.length - 1])) {
         const idx = Number(parts[parts.length - 1]);
         const parent = parts.slice(0, -1).join('.');
         if (containers.has(parent)) {
@@ -312,6 +307,11 @@ function scanCompiledMutationsAndTags(compiledJson, allowedWorldVars, eventSet, 
             return {container: arrayToCanon.get(arr), idx};
           }
         }
+      }
+      const full = parts.join('.');
+      if (containers.has(full)) {
+        const arr = containers.get(full);
+        return {container: arrayToCanon.get(arr), idx: 0};
       }
       return null;
     }
@@ -412,7 +412,7 @@ function scanCompiledMutationsAndTags(compiledJson, allowedWorldVars, eventSet, 
       for (const v of cfg.get(u) ?? []) {
         if (cycleFound) return;
         if (cCol.get(v) === 1) {
-          errors.push(`Cyclic compiled divert detected: ${[...trail.slice(-6), v].join(' -> ')}`);
+          errors.push(`Cyclic divert detected (compiled): ${[...trail.slice(-6), v].join(' -> ')}`);
           compiledUnsafe = true;
           cycleFound = true;
           return;
@@ -456,18 +456,12 @@ function scanCompiledMutationsAndTags(compiledJson, allowedWorldVars, eventSet, 
 
 function checkStaticInk(sourceText, allowedWorldVars, eventSet, errors) {
   // Strip block comments first so /* ... */ ~ var = ... cannot bypass static checks.
+  // Cycle detection, reachability, and explicit '-> END' termination are owned by the compiled
+  // instruction-level CFG and exhaustive runtime traversal so Ink weave/gather scoping is exact.
   const stripped = String(sourceText).replace(/\/\*[\s\S]*?\*\//g, match => match.replace(/[^\r\n]/g, ' '));
   const lines = stripped.split(/\r?\n/);
   const declaredVars = new Set();
   const sourceLines = new Map();
-  const adj = new Map();
-  let currentNode = '__root__';
-  adj.set(currentNode, new Set());
-  let currentKnot = null;
-  let currentStitch = null;
-  let knotHasFirstStitch = false;
-  let knotTerminatedBeforeStitch = false;
-  let rootHasExplicitDivertOrEnd = false;
   let unsafeFlow = false;
 
   for (let i = 0; i < lines.length; i++) {
@@ -518,44 +512,7 @@ function checkStaticInk(sourceText, allowedWorldVars, eventSet, errors) {
       errors.push(`Line ${i + 1}: forbidden assignment to imported world variable '${assign[1]}'`);
       continue;
     }
-    const knotMatch = raw.match(/^={2,}\s*([A-Za-z_][A-Za-z0-9_]*)\s*=*$/);
-    if (knotMatch) {
-      currentKnot = knotMatch[1];
-      currentStitch = null;
-      currentNode = currentKnot;
-      knotHasFirstStitch = false;
-      knotTerminatedBeforeStitch = false;
-      if (!adj.has(currentNode)) adj.set(currentNode, new Set());
-      continue;
-    }
-    const stitchMatch = raw.match(/^=\s*([A-Za-z_][A-Za-z0-9_]*)\s*$/);
-    if (stitchMatch && currentKnot) {
-      currentStitch = stitchMatch[1];
-      const stitchNode = `${currentKnot}.${currentStitch}`;
-      if (!adj.has(stitchNode)) adj.set(stitchNode, new Set());
-      // Ink enters a knot's first stitch automatically ONLY if the knot body did not already end!
-      if (!knotHasFirstStitch) {
-        if (!knotTerminatedBeforeStitch) adj.get(currentKnot).add(stitchNode);
-        knotHasFirstStitch = true;
-      }
-      currentNode = stitchNode;
-      continue;
-    }
-    // Labelled gather at any depth e.g. `- (loop)` or `-- (again)` creates a divertable node scoped to knot/stitch.
-    const gatherMatch = raw.match(/^-+\s*\(([A-Za-z_][A-Za-z0-9_]*)\)/);
-    if (gatherMatch) {
-      const scope = currentStitch ? `${currentKnot}.${currentStitch}` : currentKnot;
-      const gNode = scope ? `${scope}.${gatherMatch[1]}` : gatherMatch[1];
-      if (!adj.has(gNode)) adj.set(gNode, new Set());
-      adj.get(currentNode).add(gNode);
-      currentNode = gNode;
-    }
-    if (/^->\s*[A-Za-z_][A-Za-z0-9_.]*\s*$/.test(raw)) {
-      if (currentNode === '__root__') rootHasExplicitDivertOrEnd = true;
-      if (currentKnot && currentNode === currentKnot && !knotHasFirstStitch) {
-        knotTerminatedBeforeStitch = true;
-      }
-    }
+    if (/^={1,}\s*[A-Za-z_][A-Za-z0-9_]*\s*=*$/.test(raw)) continue;
     // Choice lines & source line inventory (normalize whitespace after #line:).
     if (/^[+*]+\s*/.test(raw)) {
       const cm = raw.match(/#line\s*:\s*([a-z0-9]+(?:\.[a-z0-9_]+)+)/);
@@ -572,71 +529,13 @@ function checkStaticInk(sourceText, allowedWorldVars, eventSet, errors) {
         else sourceLines.set(lm[1], i + 1);
       }
     }
-    // Collect diverts for acyclicity & reachability checks.
+    // Reject variable diverts early before executing Ink.
     for (const m of raw.matchAll(/->\s*([A-Za-z_][A-Za-z0-9_.]*)/g)) {
       const target = m[1];
-      if (currentNode === '__root__') rootHasExplicitDivertOrEnd = true;
-      if (target === 'END' || target === 'DONE') continue;
-      if (declaredVars.has(target)) {
+      if (target !== 'END' && target !== 'DONE' && declaredVars.has(target)) {
         errors.push(`Line ${i + 1}: variable divert '-> ${target}' is disallowed`);
         unsafeFlow = true;
-        continue;
       }
-      adj.get(currentNode).add(target);
-    }
-  }
-
-  if (!rootHasExplicitDivertOrEnd) {
-    errors.push(`Root content must terminate cleanly with an explicit divert or '-> END'`);
-  }
-
-  function resolveTarget(node, next) {
-    if (adj.has(next)) return next;
-    const parts = node.split('.');
-    for (let len = parts.length; len >= 1; len--) {
-      const candidate = `${parts.slice(0, len).join('.')}.${next}`;
-      if (adj.has(candidate)) return candidate;
-    }
-    return `${parts[0]}.${next}`;
-  }
-
-  // Detect any cycle in the knot/stitch/gather divert graph via 3-color DFS BEFORE running Ink!
-  const state = new Map();
-  function dfs(node, trail) {
-    state.set(node, 1);
-    const nexts = adj.get(node);
-    if (nexts) {
-      for (const next of nexts) {
-        const target = resolveTarget(node, next);
-        if (!adj.has(target)) continue;
-        if (state.get(target) === 1) {
-          errors.push(`Cyclic divert detected: ${[...trail, target].join(' -> ')}`);
-          unsafeFlow = true;
-        } else if (!state.get(target)) {
-          dfs(target, [...trail, target]);
-        }
-      }
-    }
-    state.set(node, 2);
-  }
-  for (const node of adj.keys()) {
-    if (!state.get(node)) dfs(node, [node]);
-  }
-
-  // Verify every declared knot/stitch is statically reachable from __root__ (catches untagged unreachable knots/stitches).
-  const reachable = new Set();
-  function markReachable(node) {
-    if (reachable.has(node)) return;
-    reachable.add(node);
-    for (const next of adj.get(node) ?? []) {
-      const target = resolveTarget(node, next);
-      if (adj.has(target)) markReachable(target);
-    }
-  }
-  markReachable('__root__');
-  for (const node of adj.keys()) {
-    if (node !== '__root__' && !reachable.has(node)) {
-      errors.push(`Unreachable knot or stitch '${node}' (not reachable from root)`);
     }
   }
 

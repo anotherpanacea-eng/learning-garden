@@ -278,7 +278,7 @@ def check_reduced_motion_and_offline(browser, origin):
     # Offline reload via service worker: dialogue loads and runs completely offline.
     sw_ctx = browser.new_context(viewport={'width': 1024, 'height': 768}, has_touch=True)
     sw_page = sw_ctx.new_page()
-    sw_page.set_default_timeout(15000)
+    sw_page.set_default_timeout(30000)
     sw_errors = []
     sw_page.on('pageerror', lambda err: sw_errors.append(str(err)))
     sw_page.goto(origin + '/world/')

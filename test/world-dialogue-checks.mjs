@@ -327,6 +327,13 @@ Second. #speaker:barn #line:test.b
     'Must reject duplicate/invalid #speaker tags on a single line',
   );
 
+  // Pass 9 regressions: valid root-level gather after choices and sibling choice diverting to a nested gather both pass cleanly!
+  const rootGatherInk = '+ [Yes #line:t.y]\n+ [No #line:t.n]\n- (done) -> END\n';
+  assert.deepEqual(validateDialogue(rootGatherInk, JSON.parse(compileInkSource(rootGatherInk)), {speakers}), []);
+
+  const siblingChoiceGatherInk = '-> start\n=== start ===\n+ [A #line:t.a]\n  -- (exit) -> END\n+ [B #line:t.b]\n  -> exit\n';
+  assert.deepEqual(validateDialogue(siblingChoiceGatherInk, JSON.parse(compileInkSource(siblingChoiceGatherInk)), {speakers}), []);
+
   const condRootFallthrough = 'VAR barn_mended = false\nHi. #speaker:barn #line:test.crf #event:open.barn_request\n{barn_mended: -> END}\n';
   assert.ok(validateDialogue(condRootFallthrough, JSON.parse(compileInkSource(condRootFallthrough)), {speakers}).some(e => e.includes("without reaching explicit '-> END'")));
 
@@ -334,7 +341,7 @@ Second. #speaker:barn #line:test.b
   assert.ok(validateDialogue(standaloneEvInk, JSON.parse(compileInkSource(standaloneEvInk)), {speakers}).some(e => e.includes('secret.admin')));
 
   const rootFallthroughInk = 'Hi. #speaker:barn #line:test.rf1 #event:open.barn_request\n';
-  assert.ok(validateDialogue(rootFallthroughInk, JSON.parse(compileInkSource(rootFallthroughInk)), {speakers}).some(e => e.includes('Root content must terminate') || e.includes("implicit 'done'")));
+  assert.ok(validateDialogue(rootFallthroughInk, JSON.parse(compileInkSource(rootFallthroughInk)), {speakers}).some(e => e.includes("without reaching explicit '-> END'") || e.includes('Root content must terminate')));
 
   // Labelled gather loop & unsupported tunnel/thread constructs & -> DONE rejection.
   const gatherLoopInk = `
