@@ -1,6 +1,6 @@
 /* Generated for dist/world by scripts/build-world-offline.mjs. */
 const generation = {
-  "fingerprint": "4fee5793237c0114cfb437e54fc5eda53937f9dba9fb3f175219992300560e24",
+  "fingerprint": "85ed9119ea192e63cfc04aba2c06c35561e5e42022e16d3318583fb7ca454471",
   "assets": [
     [
       "../act-two-content.mjs",
@@ -212,7 +212,7 @@ const generation = {
     ],
     [
       "clockwork.mjs",
-      "6fb6472e4dfcabc6ecc4b97ba7f9a5042f5e7a3acdafddd4e60f418cddbd9709"
+      "efc81e310a6e49383a00f1e32f4d4662df506a06aeb2a8ddc7a09e55ed9a70c5"
     ],
     [
       "content/bell-boat.json",
