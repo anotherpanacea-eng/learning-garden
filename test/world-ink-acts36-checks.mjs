@@ -523,6 +523,27 @@ Hello. #speaker:pip #line:s.ok
   const e70 = [];
   validateCompiledInkExact('cafe-dupspeaker-json.ink', cafeExtracted, dupSpJson, speakers, e70, cafeVars, cafeModel);
   assert.ok(e70.some(e => e.includes('duplicate #speaker tag')), `Must reject duplicate #speaker tag in compiled JSON, got ${e70}`);
+
+  // Pass 24 regressions: orphan #speaker tag prepended before spoken text, invalid String && logical operand,
+  // and relative choice target ending in an instruction index ('.^.c-0.1')!
+  const prependSpJson = loadCafe();
+  prependSpJson.root[2].act_3[0].unshift('#', '^speaker:pip', '/#');
+  const e71 = [];
+  validateCompiledInkExact('cafe-prependspeaker.ink', cafeExtracted, prependSpJson, speakers, e71, cafeVars, cafeModel);
+  assert.ok(e71.some(e => e.includes('orphan #speaker tag') || e.includes('duplicate #speaker tag')), `Must reject prepended #speaker tag before text, got ${e71}`);
+
+  const badLogicalJson = loadCafe();
+  badLogicalJson.root[2].start.splice(2, 0, 'str', '^yes', '/str', '&&');
+  const e72 = [];
+  validateCompiledInkExact('cafe-badlogical.ink', cafeExtracted, badLogicalJson, speakers, e72, cafeVars, cafeModel);
+  assert.ok(e72.some(e => e.includes('incompatible logical operand types')), `Must reject String && logical operand, got ${e72}`);
+
+  const idxChoiceTarget = loadCafe();
+  const c0StarIdx = idxChoiceTarget.root[2].act_3[0].find(x => x && typeof x === 'object' && x['*'] === '.^.c-0');
+  c0StarIdx['*'] = '.^.c-0.1';
+  const e73 = [];
+  validateCompiledInkExact('cafe-choiceidx.ink', cafeExtracted, idxChoiceTarget, speakers, e73, cafeVars, cafeModel);
+  assert.ok(e73.some(e => e.includes('must name a choice container, not an instruction index')), `Must reject choice target ending in instruction index .^.c-0.1, got ${e73}`);
 }
 
 // Negative 5: duplicate cutscene ID & invalid marker stop caught.

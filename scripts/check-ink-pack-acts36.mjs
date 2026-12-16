@@ -108,6 +108,8 @@ export function inspectCompiledInkJson(compiledJson) {
               records.push({lineId: tok.slice('line:'.length).trim(), text: '', speaker: null, events: [], isChoice: false, dupLine: false, orphan: true});
             } else if (tok.startsWith('event:')) {
               records.push({lineId: null, text: '', speaker: null, events: [tok.slice('event:'.length).trim()], isChoice: false, dupLine: false, orphanEvent: tok.slice('event:'.length).trim()});
+            } else if (tok.startsWith('speaker:')) {
+              records.push({lineId: null, text: '', speaker: tok.slice('speaker:'.length).trim(), events: [], isChoice: false, dupLine: false, orphanSpeaker: tok.slice('speaker:'.length).trim()});
             }
           }
           continue;
@@ -436,8 +438,15 @@ export function validateCompiledInkExact(file, extractedOrdered, compiledJson, s
           if (item.flg !== 4) {
             errors.push(`${file}: compiled choice instruction '${item['*']}' has disallowed flg=${item.flg} (expected 4)`);
           }
+          const lastChoiceSeg = item['*'].split('.').pop();
+          if (/^[+-]?\d+$/.test(lastChoiceSeg ?? '')) {
+            errors.push(`${file}: compiled choice target '${item['*']}' must name a choice container, not an instruction index`);
+          }
           const resolved = resolveInkTarget([...cParts, String(i)], item['*']);
           if (resolved) {
+            if (resolved.idx !== 0) {
+              errors.push(`${file}: compiled choice target '${item['*']}' must resolve to container start (idx=0), got idx=${resolved.idx}`);
+            }
             if (arr !== realGlobalDecl && realGlobalDecl && resolved.arr === realGlobalDecl) {
               errors.push(`${file}: choice divert into 'global decl' is disallowed`);
               continue;
@@ -491,6 +500,10 @@ export function validateCompiledInkExact(file, extractedOrdered, compiledJson, s
     }
     if (rec.orphanEvent) {
       errors.push(`${file}: compiled orphan #event tag '${rec.orphanEvent}' without text`);
+      continue;
+    }
+    if (rec.orphanSpeaker) {
+      errors.push(`${file}: compiled orphan #speaker tag '${rec.orphanSpeaker}' before or without text`);
       continue;
     }
     if (rec.dupLine) {
@@ -604,14 +617,18 @@ export function validateCompiledInkExact(file, extractedOrdered, compiledJson, s
       return chain;
     };
     const parseTagList = rawTags => {
-      let speaker = null, lineId = null;
+      let speaker = null, lineId = null, tagError = null;
       const events = [];
       for (const tok of rawTags) {
-        if (tok.startsWith('speaker:')) speaker = tok.slice('speaker:'.length).trim();
-        else if (tok.startsWith('line:')) lineId = tok.slice('line:'.length).trim();
-        else if (tok.startsWith('event:')) events.push(tok.slice('event:'.length).trim());
+        if (tok.startsWith('speaker:')) {
+          if (speaker !== null) tagError = `duplicate #speaker tag on emitted line`;
+          speaker = tok.slice('speaker:'.length).trim();
+        } else if (tok.startsWith('line:')) {
+          if (lineId !== null) tagError = `duplicate #line tag on emitted line`;
+          lineId = tok.slice('line:'.length).trim();
+        } else if (tok.startsWith('event:')) events.push(tok.slice('event:'.length).trim());
       }
-      return {speaker, lineId, events};
+      return {speaker, lineId, events, tagError};
     };
     const runCompiledVm = (env, choicePath) => {
       const vars = Object.fromEntries(compiledVarDefaults.entries());
@@ -623,10 +640,12 @@ export function validateCompiledInkExact(file, extractedOrdered, compiledJson, s
       let outText = '', outTags = [], pendingChoices = [];
       const trace = [];
       let choicePos = 0, steps = 0;
+      let vmTagError = null;
       const flushLine = () => {
         const t = outText.trim();
         if (t || outTags.length > 0) {
-          const {speaker, lineId, events} = parseTagList(outTags);
+          const {speaker, lineId, events, tagError} = parseTagList(outTags);
+          if (tagError) vmTagError = tagError;
           trace.push({type: 'line', text: t, speaker, lineId, events});
           outText = '';
           outTags = [];
@@ -720,12 +739,19 @@ export function validateCompiledInkExact(file, extractedOrdered, compiledJson, s
             if ((item === '==' || item === '!=') && typeof a !== typeof b) {
               return {trace, error: `incompatible comparison operand types (${typeof a} ${item} ${typeof b})`};
             }
+            if ((item === '&&' || item === '||') && ((typeof a !== 'boolean' && typeof a !== 'number') || (typeof b !== 'boolean' && typeof b !== 'number'))) {
+              return {trace, error: `incompatible logical operand types (${typeof a} ${item} ${typeof b})`};
+            }
             evalStack.push(item === '==' ? a === b : item === '!=' ? a !== b : item === '&&' ? Boolean(a && b) : Boolean(a || b));
             continue;
           }
           if (item === '!') {
             if (evalStack.length < 1) return {trace, error: "eval stack underflow on '!'"};
-            evalStack.push(!evalStack.pop());
+            const a = evalStack.pop();
+            if (typeof a !== 'boolean' && typeof a !== 'number') {
+              return {trace, error: `incompatible logical operand type (! ${typeof a})`};
+            }
+            evalStack.push(!a);
             continue;
           }
           return {trace, error: `unexpected eval instruction ${JSON.stringify(item)}`};
@@ -735,17 +761,19 @@ export function validateCompiledInkExact(file, extractedOrdered, compiledJson, s
           continue;
         }
         if (item === 'nop') continue;
-        if (item === '\n') { flushLine(); continue; }
+        if (item === '\n') { flushLine(); if (vmTagError) return {trace, error: vmTagError}; continue; }
         if (typeof item === 'string' && item.startsWith('^')) { outText += item.slice(1); continue; }
         if (item === 'end') {
           if (evalMode || strMode || tagMode) return {trace, error: "unclosed eval/str/tag mode before 'end'"};
           flushLine();
+          if (vmTagError) return {trace, error: vmTagError};
           trace.push({type: 'end'});
           return {trace, needChoices: 0, error: null};
         }
         if (item === 'done') {
           if (evalMode || strMode || tagMode) return {trace, error: "unclosed eval/str/tag mode before 'done'"};
           flushLine();
+          if (vmTagError) return {trace, error: vmTagError};
           if (pendingChoices.length > 0) {
             trace.push({type: 'choices', options: pendingChoices.map(c => ({text: c.text, lineId: c.lineId}))});
             if (choicePos < choicePath.length) {
