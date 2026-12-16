@@ -475,6 +475,27 @@ Hello. #speaker:pip #line:s.ok
   const e62 = [];
   validateCutsceneExact('nopose.json', {id: 'no-pose', skippable: true, maxDurationMs: 5000, steps: [{type: 'react', actor: 'pip', ms: 500}]}, new Set(), speakers, {}, new Set(), e62);
   assert.ok(e62.some(e => e.includes('invalid react step')), `Must reject react step missing pose, got ${e62}`);
+
+  // Pass 22 regressions: duplicate source knot, non-tail null instruction in compiled container,
+  // array step.type ({type:['react']}), and whitespace-only cutscene line text!
+  const dupKnotSrc = cafeSrc + '\n=== act_4 ===\n-> END\n';
+  const e63 = [];
+  checkInkStatic('cafe-dupknot.ink', dupKnotSrc, speakers, e63);
+  assert.ok(e63.some(e => e.includes("duplicate knot declaration 'act_4'")), `Must reject duplicate knot declaration, got ${e63}`);
+
+  const nonTailNull = loadCafe();
+  nonTailNull.root[2].door_note.splice(nonTailNull.root[2].door_note.length - 1, 0, null);
+  const e64 = [];
+  validateCompiledInkExact('cafe-nullinstr.ink', cafeExtracted, nonTailNull, speakers, e64, cafeVars, cafeModel);
+  assert.ok(e64.some(e => e.includes('disallowed non-tail null')), `Must reject non-tail null instruction, got ${e64}`);
+
+  const e65 = [];
+  validateCutsceneExact('arrtype.json', {id: 'arr-type', skippable: true, maxDurationMs: 5000, steps: [{type: ['react'], ms: 800}]}, new Set(), speakers, {}, new Set(), e65);
+  assert.ok(e65.some(e => e.includes('object with string type')), `Must reject array step.type, got ${e65}`);
+
+  const e66 = [];
+  validateCutsceneExact('blankline.json', {id: 'blank-line', skippable: true, maxDurationMs: 5000, steps: [{type: 'line', speaker: 'pip', line: 'a36.blank.1', text: '   '}]}, new Set(), speakers, {'a36.blank.1': '   '}, new Set(), e66);
+  assert.ok(e66.some(e => e.includes('invalid line step')), `Must reject whitespace-only cutscene line text, got ${e66}`);
 }
 
 // Negative 5: duplicate cutscene ID & invalid marker stop caught.

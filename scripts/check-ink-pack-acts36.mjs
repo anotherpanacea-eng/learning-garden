@@ -358,6 +358,10 @@ export function validateCompiledInkExact(file, extractedOrdered, compiledJson, s
       const nextNode = i + 1 < limit ? `${cPath}/${i + 1}` : exitNode;
       if (!cfg.has(nodeId)) cfg.set(nodeId, new Set());
       const item = arr[i];
+      if (item === null || item === undefined || (typeof item === 'number' && !Number.isFinite(item))) {
+        errors.push(`${file}: disallowed non-tail null or invalid compiled instruction at '${nodeId}'`);
+        continue;
+      }
       if (item === 'end' || item === 'done') continue;
       if (typeof item === 'string' && !item.startsWith('^') && item !== '\n') {
         const allowedOps = new Set(['ev', '/ev', 'str', '/str', '#', '/#', 'nop', '==', '!=', '&&', '||', '!']);
@@ -935,6 +939,9 @@ export function checkInkStatic(file, src, speakers, errors) {
       if (ifStack.length > 0) {
         errors.push(`${file}:${i + 1}: unclosed conditional '{' before knot '${knotMatch[1]}'`);
       }
+      if (knots.has(knotMatch[1])) {
+        errors.push(`${file}:${i + 1}: duplicate knot declaration '${knotMatch[1]}'`);
+      }
       currentNode = knotMatch[1];
       knots.add(currentNode);
       if (!adj.has(currentNode)) adj.set(currentNode, new Set());
@@ -1103,7 +1110,10 @@ export function validateCutsceneExact(file, doc, markers, speakers, catalog, see
   let autoMs = 0;
   for (let i = 0; i < (Array.isArray(doc.steps) ? doc.steps.length : 0); i++) {
     const s = doc.steps[i];
-    if (!s || typeof s !== 'object') { errors.push(`${file}: step ${i} must be an object`); continue; }
+    if (!s || typeof s !== 'object' || Array.isArray(s) || typeof s.type !== 'string') {
+      errors.push(`${file}: step ${i} must be an object with string type`);
+      continue;
+    }
     if (s.type === 'film') { errors.push(`${file}: executable film step forbidden`); continue; }
     if (Object.hasOwn(AUTO_LIMITS, s.type)) {
       const {min, max} = AUTO_LIMITS[s.type];
@@ -1116,10 +1126,10 @@ export function validateCutsceneExact(file, doc, markers, speakers, catalog, see
         errors.push(`${file}: invalid react step ${i} (requires valid actor and non-empty pose)`);
       }
     } else if (s.type === 'sound') {
-      if (s.ms !== 0 || typeof s.cue !== 'string' || !s.cue) errors.push(`${file}: invalid sound step ${i}`);
+      if (s.ms !== 0 || typeof s.cue !== 'string' || !s.cue.trim()) errors.push(`${file}: invalid sound step ${i}`);
     } else if (s.type === 'line') {
       if (!speakers.has(s.speaker)) errors.push(`${file}: unknown speaker '${s.speaker}'`);
-      if (!LINE_ID_RE.test(s.line ?? '') || !s.text) errors.push(`${file}: invalid line step ${i}`);
+      if (!LINE_ID_RE.test(s.line ?? '') || typeof s.text !== 'string' || !s.text.trim()) errors.push(`${file}: invalid line step ${i}`);
       else if (catalog[s.line] !== s.text) errors.push(`${file}: cutscene line '${s.line}' mismatch with catalog`);
     } else {
       errors.push(`${file}: unsupported step type '${s.type}'`);
