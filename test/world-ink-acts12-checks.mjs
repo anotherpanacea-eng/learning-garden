@@ -63,7 +63,32 @@ const expected = new Map([['demo.hi', 'Hello there.']]);
   assert.ok(errs.some(e => e.includes('compiled text mismatch')), 'Must reject appended extra text token');
 }
 
-// Negative 6: duplicate cutscene ID & nonexistent marker stop caught.
+// Negative 6: wrong authorized speaker, choice converted to speech, extra text after tags, duplicate #line tag in one record.
+{
+  const expRec = new Map([['farm.dry_1', {text: 'Dry rafters!', speaker: 'pip', isChoice: false, events: []}]]);
+  const wrongSpeaker = {inkVersion: 21, root: [['^Dry rafters!', '#', '^speaker:dot', '/#', '#', '^line:farm.dry_1', '/#']]};
+  const e1 = [];
+  validateCompiledInkExact('ws.ink', expRec, wrongSpeaker, speakers, e1);
+  assert.ok(e1.some(e => e.includes('compiled speaker mismatch')), 'Must reject wrong authorized speaker');
+
+  const expChoice = new Map([['farm.choice.parcel', {text: 'What washed up?', speaker: null, isChoice: true, events: []}]]);
+  const choiceAsSpeech = {inkVersion: 21, root: [['^What washed up?', '#', '^speaker:pip', '/#', '#', '^line:farm.choice.parcel', '/#']]};
+  const e2 = [];
+  validateCompiledInkExact('cas.ink', expChoice, choiceAsSpeech, speakers, e2);
+  assert.ok(e2.some(e => e.includes('compiled kind mismatch')), 'Must reject choice converted into spoken line');
+
+  const extraAfter = {inkVersion: 21, root: [['^Dry rafters!', '#', '^speaker:pip', '/#', '#', '^line:farm.dry_1', '/#', '^ Extra!']]};
+  const e3 = [];
+  validateCompiledInkExact('ea.ink', expRec, extraAfter, speakers, e3);
+  assert.ok(e3.some(e => e.includes('unassociated text')), 'Must reject extra text after tags');
+
+  const dupTag = {inkVersion: 21, root: [['^Dry rafters!', '#', '^speaker:pip', '/#', '#', '^line:farm.dry_1', '/#', '#', '^line:farm.dry_1', '/#']]};
+  const e4 = [];
+  validateCompiledInkExact('dt.ink', expRec, dupTag, speakers, e4);
+  assert.ok(e4.some(e => e.includes('duplicate #line tag')), 'Must reject duplicate #line tag in one record');
+}
+
+// Negative 7: duplicate cutscene ID & nonexistent marker stop caught.
 {
   const errs = [];
   const seen = new Set(['dup-scene']);
