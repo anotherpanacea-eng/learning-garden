@@ -108,6 +108,12 @@ If an old world keeps opening, [check for an update](https://after-the-storm-lea
 
 Home now opens the world. The Willowbank Library opens the earlier After the Storm app, and legacy bookmarks still reach their activities. Production replaced the earlier site after parity and save recovery were verified, at the owner's direction. [Production release receipt](https://github.com/anotherpanacea-eng/learning-garden/pull/559#issuecomment-7620398463)
 
+#### Willowbank on December 16
+
+On a farm where the story hasn’t started, open **Story** and choose [Arrive at a later chapter…](https://github.com/anotherpanacea-eng/learning-garden/pull/683#issuecomment-7784971123). The book keeps what happened before you came separate from the offers you made yourself. At the barn, choose **Talk to the neighbour** and then [Talk to the barn](https://github.com/anotherpanacea-eng/learning-garden/pull/694#issuecomment-7784974620) to find out what the roof needs.
+
+The [Acts I and II](https://github.com/anotherpanacea-eng/learning-garden/pull/690#issuecomment-7785079180) and [Acts III through VI](https://github.com/anotherpanacea-eng/learning-garden/pull/693#issuecomment-7785081061) conversations and scenes download with the offline game. They’re waiting for their stops to be connected. Only the barn conversation is playable from this release.
+
 #### Willowbank on December 15
 
 At a shop, choose **Wind up the mouse** and **Lay the cards** to [guide Bobbin to Bear](https://github.com/anotherpanacea-eng/learning-garden/pull/680#issuecomment-7757157513). At Bramble’s gate, choose **Tie ribbons** and [Pip’s tail bow](https://github.com/anotherpanacea-eng/learning-garden/pull/681#issuecomment-7757156603). A saved farm remembers the row you pin and the bow colour Pip wears.
