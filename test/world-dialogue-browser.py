@@ -178,12 +178,19 @@ def check_branches_cutscene_and_repaint(browser, origin):
     expect(page.locator('#barn-result')).to_contain_text('The barn is mended!')
     expect(page.locator('#cutscene-strip')).to_be_visible()
     assert_touch_target(page.locator('#cutscene-skip'), '#cutscene-skip')
+    # Wait for the post-mend farm save to settle in IndexedDB BEFORE Skip, then assert Skip leaves it byte-for-byte identical!
+    page.wait_for_function("""async () => {
+        const db = await new Promise((r, j) => { const q = indexedDB.open('lg-world-farms', 1); q.onsuccess = () => r(q.result); q.onerror = () => j(q.error); });
+        try {
+            const rows = await new Promise((r, j) => { const tx = db.transaction('farms', 'readonly'); const q = tx.objectStore('farms').getAll(); q.onsuccess = () => r(q.result); q.onerror = () => j(q.error); });
+            return rows.some(f => f?.progress?.places?.barn?.state === 'mended');
+        } finally { db.close(); }
+    }""")
+    saved_before_skip = read_saved_farms()
     page.locator('#cutscene-skip').click()
     expect(page.locator('#cutscene-strip')).to_be_hidden()
     assert page.evaluate('() => document.activeElement?.id') == 'close-request'
-    # Skipping the cutscene does not mutate or create any new IndexedDB farm field beyond the barn mend itself.
-    saved_after_skip = read_saved_farms()
-    assert 'dialogue' not in saved_after_skip and 'cutscene' not in saved_after_skip, saved_after_skip
+    assert read_saved_farms() == saved_before_skip, 'Skipping cutscene must leave settled post-mend IndexedDB farm record byte-for-byte identical'
 
     # Repaint MUST NOT replay barn-mended cutscene.
     page.locator('#repaint-site').click()

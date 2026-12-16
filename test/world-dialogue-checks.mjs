@@ -236,6 +236,36 @@ Second. #speaker:barn #line:test.b
   const choiceEventInk = '-> start\n=== start ===\nPick. #speaker:barn #line:test.ce_ask\n+ [Go #line:test.ce_go #event:secret.admin]\n  Done. #speaker:barn #line:test.ce_done\n  -> END\n';
   assert.ok(validateDialogue(choiceEventInk, JSON.parse(compileInkSource(choiceEventInk)), {speakers}).some(e => e.includes('secret.admin')));
 
+  // Subprocess timeout regressions for nested gather `-- (again) -> again` and variable divert `VAR target = -> spin`.
+  for (const [label, badSrc] of [
+    ['nested gather self-loop', '-> spin\n=== spin ===\n-- (again) -> again\n'],
+    ['variable divert loop', 'VAR target = -> spin\n-> spin\n=== spin ===\n-> target\n'],
+  ]) {
+    const script = `
+      import {validateDialogue} from './dist/world/dialogue-core.mjs';
+      import {compileInkSource} from './scripts/check-world-dialogue.mjs';
+      const src = ${JSON.stringify(badSrc)};
+      const errs = validateDialogue(src, JSON.parse(compileInkSource(src)), {speakers: ['barn']});
+      if (!errs.length) process.exit(2);
+      console.log('OK');
+    `;
+    const rSub = spawnSync(process.execPath, ['--input-type=module', '-e', script], {cwd: ROOT, timeout: 4000, encoding: 'utf8'});
+    assert.equal(rSub.status, 0, `${label} hung or passed: status=${rSub.status} signal=${rSub.signal} stderr=${rSub.stderr}`);
+  }
+
+  // Untagged first stitch after unconditional -> END, random alternatives {~Yes|No}, standalone #event, and root without -> END.
+  const deadStitchInk = '-> start\n=== start ===\nHi. #speaker:barn #line:test.ds1\n-> END\n= hidden_stitch\nUnreviewed untagged prose.\n-> END\n';
+  assert.ok(validateDialogue(deadStitchInk, JSON.parse(compileInkSource(deadStitchInk)), {speakers}).some(e => e.includes('Unreachable knot or stitch')));
+
+  const randomAltInk = '-> start\n=== start ===\n{~Yes|No} #speaker:barn #line:test.rand\n-> END\n';
+  assert.ok(validateDialogue(randomAltInk, JSON.parse(compileInkSource(randomAltInk)), {speakers}).some(e => e.includes('non-deterministic')));
+
+  const standaloneEvInk = '-> start\n=== start ===\n#event:secret.admin\nHi. #speaker:barn #line:test.se1\n-> END\n';
+  assert.ok(validateDialogue(standaloneEvInk, JSON.parse(compileInkSource(standaloneEvInk)), {speakers}).some(e => e.includes('secret.admin')));
+
+  const rootFallthroughInk = 'Hi. #speaker:barn #line:test.rf1 #event:open.barn_request\n';
+  assert.ok(validateDialogue(rootFallthroughInk, JSON.parse(compileInkSource(rootFallthroughInk)), {speakers}).some(e => e.includes('Root content must terminate')));
+
   // Labelled gather loop & unsupported tunnel/thread constructs & -> DONE rejection.
   const gatherLoopInk = `
 -> start

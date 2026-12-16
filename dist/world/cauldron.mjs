@@ -653,6 +653,7 @@ export function attachCauldron(scene) {
   const cutsceneStage = (() => {
     let walkRaf = 0;
     const savedActorPos = new Map();
+    const reactingActors = new Set();
     let savedCameraFollow = null;
     const cueMap = {
       chime: () => playSound(660, 880, .18, 'pluck'),
@@ -709,6 +710,7 @@ export function attachCauldron(scene) {
         walkRaf = requestAnimationFrame(tick);
       },
       react(actorId) {
+        reactingActors.add(actorId);
         actors.find(a => a.id === actorId)?.cheer?.();
       },
       sound(cue) {
@@ -721,11 +723,15 @@ export function attachCauldron(scene) {
           actors.find(a => a.id === actorId)?.marker?.setPosition?.(pos.x, pos.y);
         }
         savedActorPos.clear();
+        for (const actorId of reactingActors) {
+          actors.find(a => a.id === actorId)?.settle?.();
+        }
+        reactingActors.clear();
         cutsceneOwnedActors.clear();
         const cam = scene.cameras?.main;
-        if (scene.hero && cam?.startFollow) {
+        if (savedCameraFollow && scene.hero && cam?.startFollow) {
           cam.panEffect?.reset?.();
-          const f = savedCameraFollow ?? {roundPixels: true, lerpX: 1, lerpY: 1, offsetX: 0, offsetY: 0};
+          const f = savedCameraFollow;
           cam.startFollow(scene.hero, f.roundPixels, f.lerpX, f.lerpY);
           cam.setFollowOffset?.(f.offsetX, f.offsetY);
         }

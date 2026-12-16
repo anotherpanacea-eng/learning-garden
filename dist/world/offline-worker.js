@@ -1,6 +1,6 @@
 /* Generated for dist/world by scripts/build-world-offline.mjs. */
 const generation = {
-  "fingerprint": "8ee11e1cff7719fd7a2dc3befc97c7321e0c10e86471142bee6d03ee6827474d",
+  "fingerprint": "b1582dace20a56864c3bd6d3cd74a4532b48c406d1fca587638c59f91badde82",
   "assets": [
     [
       "../act-two-content.mjs",
@@ -184,7 +184,7 @@ const generation = {
     ],
     [
       "cauldron.mjs",
-      "57fdc1d4c911eb53192137f162caef759aa6a1dee1ba6160cc62e016f20871c3"
+      "fd98d75df51b7d912468743701244ebeb03845f7c84f40791f384fcbbef218d3"
     ],
     [
       "celebration.css",
@@ -308,11 +308,11 @@ const generation = {
     ],
     [
       "cutscene-ui.mjs",
-      "ba0614923feec938ca78201f71f6008cf24cd04f87b0ce5b24392186dd264c91"
+      "3c5b431d3e8580a5e3d32dbcd076eaf265f6eb2f73f0496c4f820054d6925b2d"
     ],
     [
       "dialogue-core.mjs",
-      "145ca5537a23e256505fa6b1f8ab3d19d107d12133a9970a490eb791650233c9"
+      "6ae1a7c4ab7aec3248e54aa74ecf4361699a9169bdffcd8878daf33a6d0c6eaf"
     ],
     [
       "dialogue-ui.mjs",

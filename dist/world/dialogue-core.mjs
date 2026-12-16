@@ -147,24 +147,47 @@ function buildInputCombos(declaredVars, allowedWorldVars) {
   return combos;
 }
 
-function scanCompiledMutationsAndTags(compiledJson, allowedWorldVars, errors) {
+function scanCompiledMutationsAndTags(compiledJson, allowedWorldVars, eventSet, errors) {
   const compiledLineCounts = new Map();
   const compiledDivertEdges = new Map();
   const rootAdj = new Set();
   compiledDivertEdges.set('__root__', rootAdj);
+  let compiledUnsafe = false;
 
   function addEdge(from, target) {
     if (!target || typeof target !== 'string') return;
-    if (target.startsWith('.^') || target.includes('.c-') || target.includes('.g-')) return;
     if (!compiledDivertEdges.has(from)) compiledDivertEdges.set(from, new Set());
     compiledDivertEdges.get(from).add(target);
   }
 
-  function walk(node, inGlobalDecl = false, owner = '__root__') {
+  function resolveRelativeTarget(pathStack, target, owner) {
+    const parts = target.split('.').filter(Boolean);
+    const last = parts[parts.length - 1];
+    if (last && (last === 'b' || last === 'f' || last === 's' || last.startsWith('c-') || last.startsWith('g-'))) {
+      return null;
+    }
+    let ups = 0;
+    while (ups < parts.length && parts[ups] === '^') ups++;
+    const rest = parts.slice(ups);
+    let depth = pathStack.length - ups;
+    if (depth < 0) depth = 0;
+    if (rest.length === 0) return owner;
+    if (rest.length === 1 && /^\d+$/.test(rest[0])) {
+      const targetIdx = Number(rest[0]);
+      const frame = pathStack[depth];
+      if (frame && frame.kind === 'array' && targetIdx > frame.idx) return null;
+      return owner;
+    }
+    const namedTail = rest.filter(seg => !/^\d+$/.test(seg) && seg !== 'b' && seg !== 'f' && !seg.startsWith('c-') && !seg.startsWith('g-'));
+    return namedTail.length ? namedTail.join('.') : owner;
+  }
+
+  function walk(node, inGlobalDecl = false, owner = '__root__', pathStack = []) {
     if (Array.isArray(node)) {
       let inTag = false;
       let tagBuf = '';
-      for (const item of node) {
+      for (let idx = 0; idx < node.length; idx++) {
+        const item = node[idx];
         if (item === '#') { inTag = true; tagBuf = ''; continue; }
         if (item === '/#') {
           if (inTag) {
@@ -172,6 +195,11 @@ function scanCompiledMutationsAndTags(compiledJson, allowedWorldVars, errors) {
             if (/^line\s*:/i.test(trimmed)) {
               const id = trimmed.replace(/^line\s*:/i, '').trim();
               if (id) compiledLineCounts.set(id, (compiledLineCounts.get(id) ?? 0) + 1);
+            } else if (/^event\s*:/i.test(trimmed)) {
+              const ev = trimmed.replace(/^event\s*:/i, '').trim();
+              if (!eventSet.has(ev)) {
+                errors.push(`Compiled JSON contains disallowed event '${ev}'`);
+              }
             }
           }
           inTag = false;
@@ -182,7 +210,9 @@ function scanCompiledMutationsAndTags(compiledJson, allowedWorldVars, errors) {
           if (typeof item === 'string' && item.startsWith('^')) tagBuf += item.slice(1);
           continue;
         }
-        if (item && typeof item === 'object') walk(item, inGlobalDecl, owner);
+        if (item && typeof item === 'object') {
+          walk(item, inGlobalDecl, owner, [...pathStack, {kind: 'array', idx}]);
+        }
       }
       return;
     }
@@ -190,8 +220,21 @@ function scanCompiledMutationsAndTags(compiledJson, allowedWorldVars, errors) {
       if (!inGlobalDecl && typeof node['VAR='] === 'string' && allowedWorldVars.includes(node['VAR='])) {
         errors.push(`Compiled JSON contains forbidden assignment to imported world variable '${node['VAR=']}'`);
       }
-      if (!inGlobalDecl && typeof node['->'] === 'string' && !node.var) {
-        addEdge(owner, node['->']);
+      if (typeof node['^->'] === 'string') {
+        errors.push(`Compiled JSON contains disallowed divert-target value '${node['^->']}'`);
+        compiledUnsafe = true;
+      }
+      if (!inGlobalDecl && typeof node['->'] === 'string') {
+        if (node.var) {
+          errors.push(`Compiled JSON contains disallowed variable divert '${node['->']}'`);
+          compiledUnsafe = true;
+        } else {
+          const t = node['->'];
+          const resolved = t.startsWith('.')
+            ? resolveRelativeTarget(pathStack, t, owner)
+            : (!t.includes('.c-') && !t.includes('.g-') ? t : null);
+          if (resolved) addEdge(owner, resolved);
+        }
       }
       for (const [k, v] of Object.entries(node)) {
         if (v && typeof v === 'object') {
@@ -199,20 +242,18 @@ function scanCompiledMutationsAndTags(compiledJson, allowedWorldVars, errors) {
           const nextOwner = !isInternal ? (owner === '__root__' ? k : `${owner}.${k}`) : owner;
           if (!isInternal && !compiledDivertEdges.has(nextOwner)) {
             compiledDivertEdges.set(nextOwner, new Set());
-            // Ink knots implicitly enter their first stitch when named container has child stitches.
             if (owner !== '__root__' && !compiledDivertEdges.get(owner).size) {
               addEdge(owner, nextOwner);
             }
           }
-          walk(v, inGlobalDecl || k === 'global decl', nextOwner);
+          walk(v, inGlobalDecl || k === 'global decl', nextOwner, [...pathStack, {kind: 'named', name: k}]);
         }
       }
     }
   }
-  if (compiledJson?.root) walk(compiledJson.root, false, '__root__');
+  if (compiledJson?.root) walk(compiledJson.root, false, '__root__', []);
 
   // Compiled-JSON divert DFS cycle guard (catches cyclic containers independent of source syntax).
-  let compiledCycle = false;
   const cState = new Map();
   function cDfs(node, trail) {
     cState.set(node, 1);
@@ -222,7 +263,7 @@ function scanCompiledMutationsAndTags(compiledJson, allowedWorldVars, errors) {
       if (!compiledDivertEdges.has(target)) continue;
       if (cState.get(target) === 1) {
         errors.push(`Cyclic compiled divert detected: ${[...trail, target].join(' -> ')}`);
-        compiledCycle = true;
+        compiledUnsafe = true;
       } else if (!cState.get(target)) {
         cDfs(target, [...trail, target]);
       }
@@ -232,10 +273,10 @@ function scanCompiledMutationsAndTags(compiledJson, allowedWorldVars, errors) {
   for (const node of compiledDivertEdges.keys()) {
     if (!cState.get(node)) cDfs(node, [node]);
   }
-  return {compiledLineCounts, compiledCycle};
+  return {compiledLineCounts, compiledUnsafe};
 }
 
-function checkStaticInk(sourceText, allowedWorldVars, errors) {
+function checkStaticInk(sourceText, allowedWorldVars, eventSet, errors) {
   // Strip block comments first so /* ... */ ~ var = ... cannot bypass static checks.
   const stripped = String(sourceText).replace(/\/\*[\s\S]*?\*\//g, match => match.replace(/[^\r\n]/g, ' '));
   const lines = stripped.split(/\r?\n/);
@@ -246,14 +287,25 @@ function checkStaticInk(sourceText, allowedWorldVars, errors) {
   adj.set(currentNode, new Set());
   let currentKnot = null;
   let knotHasFirstStitch = false;
+  let knotTerminatedBeforeStitch = false;
+  let rootHasExplicitDivertOrEnd = false;
   let unsafeFlow = false;
 
   for (let i = 0; i < lines.length; i++) {
     const raw = lines[i].replace(/\/\/.*$/, '').trim();
     if (!raw) continue;
-    const varDecl = raw.match(/^VAR\s+([A-Za-z_][A-Za-z0-9_]*)\s*=/);
+    const varDecl = raw.match(/^VAR\s+([A-Za-z_][A-Za-z0-9_]*)\s*=(.*)$/);
     if (varDecl) {
       declaredVars.add(varDecl[1]);
+      if (/->/.test(varDecl[2])) {
+        errors.push(`Line ${i + 1}: divert-target variable '${varDecl[1]}' is disallowed`);
+        unsafeFlow = true;
+      }
+      continue;
+    }
+    if (/\{[~!&]/.test(raw)) {
+      errors.push(`Line ${i + 1}: non-deterministic Ink shuffle/cycle/stopping alternative is disallowed`);
+      unsafeFlow = true;
       continue;
     }
     if (/^<-/.test(raw) || /->\s*[A-Za-z_][A-Za-z0-9_.]*\s*->/.test(raw) || /->\s*[A-Za-z_][A-Za-z0-9_.]*\s*\(/.test(raw)) {
@@ -271,6 +323,12 @@ function checkStaticInk(sourceText, allowedWorldVars, errors) {
       unsafeFlow = true;
       continue;
     }
+    // Check standalone or inline #event: tags against whitelist even on tag-only lines.
+    for (const em of raw.matchAll(/#event\s*:\s*([^\s#]+)/g)) {
+      if (!eventSet.has(em[1])) {
+        errors.push(`Line ${i + 1}: disallowed event '${em[1]}'`);
+      }
+    }
     // Forbid assigning to any imported world variable.
     const assign = raw.match(/^~\s*([A-Za-z_][A-Za-z0-9_]*)\s*(?:\+|-|\*|\/)?=/);
     if (assign && allowedWorldVars.includes(assign[1])) {
@@ -282,6 +340,7 @@ function checkStaticInk(sourceText, allowedWorldVars, errors) {
       currentKnot = knotMatch[1];
       currentNode = currentKnot;
       knotHasFirstStitch = false;
+      knotTerminatedBeforeStitch = false;
       if (!adj.has(currentNode)) adj.set(currentNode, new Set());
       continue;
     }
@@ -289,21 +348,27 @@ function checkStaticInk(sourceText, allowedWorldVars, errors) {
     if (stitchMatch && currentKnot) {
       const stitchNode = `${currentKnot}.${stitchMatch[1]}`;
       if (!adj.has(stitchNode)) adj.set(stitchNode, new Set());
-      // Ink enters a knot's first stitch automatically when diverting to the knot!
+      // Ink enters a knot's first stitch automatically ONLY if the knot body did not already end!
       if (!knotHasFirstStitch) {
-        adj.get(currentKnot).add(stitchNode);
+        if (!knotTerminatedBeforeStitch) adj.get(currentKnot).add(stitchNode);
         knotHasFirstStitch = true;
       }
       currentNode = stitchNode;
       continue;
     }
-    // Labelled gather e.g. `- (loop_label)` creates a divertable node.
-    const gatherMatch = raw.match(/^-\s*\(([A-Za-z_][A-Za-z0-9_]*)\)/);
+    // Labelled gather at any depth e.g. `- (loop)` or `-- (again)` creates a divertable node.
+    const gatherMatch = raw.match(/^-+\s*\(([A-Za-z_][A-Za-z0-9_]*)\)/);
     if (gatherMatch) {
       const gNode = currentKnot ? `${currentKnot}.${gatherMatch[1]}` : gatherMatch[1];
       if (!adj.has(gNode)) adj.set(gNode, new Set());
       adj.get(currentNode).add(gNode);
       currentNode = gNode;
+    }
+    if (/^->\s*END\b/.test(raw)) {
+      if (currentNode === '__root__') rootHasExplicitDivertOrEnd = true;
+      if (currentKnot && currentNode === currentKnot && !knotHasFirstStitch) {
+        knotTerminatedBeforeStitch = true;
+      }
     }
     // Choice lines & source line inventory (normalize whitespace after #line:).
     if (/^[+*]+\s*/.test(raw)) {
@@ -324,9 +389,19 @@ function checkStaticInk(sourceText, allowedWorldVars, errors) {
     // Collect diverts for acyclicity & reachability checks.
     for (const m of raw.matchAll(/->\s*([A-Za-z_][A-Za-z0-9_.]*)/g)) {
       const target = m[1];
+      if (currentNode === '__root__') rootHasExplicitDivertOrEnd = true;
       if (target === 'END' || target === 'DONE') continue;
+      if (declaredVars.has(target)) {
+        errors.push(`Line ${i + 1}: variable divert '-> ${target}' is disallowed`);
+        unsafeFlow = true;
+        continue;
+      }
       adj.get(currentNode).add(target);
     }
+  }
+
+  if (!rootHasExplicitDivertOrEnd) {
+    errors.push(`Root content must terminate cleanly with an explicit divert or '-> END'`);
   }
 
   function resolveTarget(node, next) {
@@ -357,7 +432,7 @@ function checkStaticInk(sourceText, allowedWorldVars, errors) {
     if (!state.get(node)) dfs(node, [node]);
   }
 
-  // Verify every declared knot/stitch is statically reachable from __root__ (catches untagged unreachable knots).
+  // Verify every declared knot/stitch is statically reachable from __root__ (catches untagged unreachable knots/stitches).
   const reachable = new Set();
   function markReachable(node) {
     if (reachable.has(node)) return;
@@ -388,8 +463,8 @@ export function validateDialogue(sourceText, compiledJson, {
     ? speakers
     : new Set(Array.isArray(speakers) ? speakers : Object.keys(speakers?.speakers ?? speakers ?? {}));
   const eventSet = new Set(allowedEvents);
-  const {declaredVars, sourceLines, unsafeFlow} = checkStaticInk(sourceText, allowedWorldVars, errors);
-  const {compiledLineCounts, compiledCycle} = scanCompiledMutationsAndTags(compiledJson, allowedWorldVars, errors);
+  const {declaredVars, sourceLines, unsafeFlow} = checkStaticInk(sourceText, allowedWorldVars, eventSet, errors);
+  const {compiledLineCounts, compiledUnsafe} = scanCompiledMutationsAndTags(compiledJson, allowedWorldVars, eventSet, errors);
 
   for (const [id, count] of compiledLineCounts.entries()) {
     if (count > 1) errors.push(`Duplicate compiled #line:${id} (${count} occurrences)`);
@@ -402,7 +477,7 @@ export function validateDialogue(sourceText, compiledJson, {
   }
 
   // CRITICAL: Do NOT execute Ink if static or compiled flow checks found a cycle or unsupported construct!
-  if (unsafeFlow || compiledCycle) {
+  if (unsafeFlow || compiledUnsafe) {
     return errors;
   }
 
@@ -502,8 +577,9 @@ export function validateDialogue(sourceText, compiledJson, {
 
 export function extractDialogueStrings(compiledJson, sourceText = '', allowedWorldVars = WORLD_VAR_NAMES) {
   const staticErrors = [];
-  const {declaredVars, unsafeFlow} = checkStaticInk(sourceText, allowedWorldVars, staticErrors);
-  if (unsafeFlow) {
+  const {declaredVars, unsafeFlow} = checkStaticInk(sourceText, allowedWorldVars, ALLOWED_EVENT_SET, staticErrors);
+  const {compiledUnsafe} = scanCompiledMutationsAndTags(compiledJson, allowedWorldVars, ALLOWED_EVENT_SET, staticErrors);
+  if (unsafeFlow || compiledUnsafe) {
     throw new Error(`Refusing to extract strings from unsafe Ink flow: ${staticErrors.join('; ')}`);
   }
   const seen = new Map();

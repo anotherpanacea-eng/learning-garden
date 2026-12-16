@@ -58,6 +58,7 @@ export function attachCutscene({
     loadGen++;
     clearTimer();
     stopHearing?.();
+    if (!playing) return;
     stage?.cancel?.();
     if (statusEl) statusEl.textContent = '';
     if (player && !player.done) player.skip();
@@ -65,7 +66,6 @@ export function attachCutscene({
     activeLine = null;
     const cb = onComplete;
     onComplete = null;
-    if (!playing) return;
     playing = false;
     if (strip) strip.hidden = true;
     cb?.();
@@ -137,7 +137,7 @@ export function attachCutscene({
   }
 
   async function play(cutsceneUrl, {onDone} = {}) {
-    finish();
+    if (playing) finish();
     const gen = ++loadGen;
     playing = true;
     onComplete = onDone ?? null;
