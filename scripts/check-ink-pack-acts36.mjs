@@ -141,6 +141,9 @@ export function validateCompiledInkExact(file, extractedOrdered, compiledJson, s
     if (!Array.isArray(node)) return;
     const key = pathParts.join('.');
     const tail = node[node.length - 1];
+    if (node.length === 0 || !isMetaTail(tail)) {
+      errors.push(`${file}: container '${key || 'root'}' missing Ink metadata tail (null or object)`);
+    }
     let canon = key;
     if (tail && typeof tail === 'object' && isMetaTail(tail) && typeof tail['#n'] === 'string') {
       const aliasName = tail['#n'];
@@ -554,6 +557,7 @@ export function validateCompiledInkExact(file, extractedOrdered, compiledJson, s
           frames.pop();
         }
         if (frames.length === 0) {
+          if (evalMode || strMode || tagMode) return {trace, error: 'unclosed eval/str/tag mode at end of flow'};
           flushLine();
           if (pendingChoices.length > 0) {
             trace.push({type: 'choices', options: pendingChoices.map(c => ({text: c.text, lineId: c.lineId}))});
@@ -592,11 +596,25 @@ export function validateCompiledInkExact(file, extractedOrdered, compiledJson, s
           }
           continue;
         }
-        if (item === '#') { tagMode = true; tagBuf = ''; continue; }
-        if (item === 'ev') { evalMode = true; continue; }
-        if (item === '/ev') { evalMode = false; continue; }
-        if (item === 'str') { strMode = true; strBuf = ''; strTags = []; continue; }
+        if (item === '#') {
+          if (tagMode) return {trace, error: "unexpected nested '#' tag start"};
+          tagMode = true; tagBuf = ''; continue;
+        }
+        if (item === '/#') return {trace, error: "unexpected '/#' outside tag mode"};
+        if (item === 'ev') {
+          if (evalMode || strMode) return {trace, error: "unexpected nested 'ev'"};
+          evalMode = true; continue;
+        }
+        if (item === '/ev') {
+          if (!evalMode || strMode) return {trace, error: "unexpected '/ev' outside eval mode"};
+          evalMode = false; continue;
+        }
+        if (item === 'str') {
+          if (!evalMode || strMode) return {trace, error: "expected to be in eval mode before 'str'"};
+          strMode = true; strBuf = ''; strTags = []; continue;
+        }
         if (item === '/str') {
+          if (!strMode) return {trace, error: "unexpected '/str' outside string mode"};
           strMode = false;
           evalStack.push(strBuf);
           lastStrTags = strTags;
@@ -637,11 +655,13 @@ export function validateCompiledInkExact(file, extractedOrdered, compiledJson, s
         if (item === '\n') { flushLine(); continue; }
         if (typeof item === 'string' && item.startsWith('^')) { outText += item.slice(1); continue; }
         if (item === 'end') {
+          if (evalMode || strMode || tagMode) return {trace, error: "unclosed eval/str/tag mode before 'end'"};
           flushLine();
           trace.push({type: 'end'});
           return {trace, needChoices: 0, error: null};
         }
         if (item === 'done') {
+          if (evalMode || strMode || tagMode) return {trace, error: "unclosed eval/str/tag mode before 'done'"};
           flushLine();
           if (pendingChoices.length > 0) {
             trace.push({type: 'choices', options: pendingChoices.map(c => ({text: c.text, lineId: c.lineId}))});
@@ -750,11 +770,36 @@ export function validateCompiledInkExact(file, extractedOrdered, compiledJson, s
       return {trace, needChoices: 0, error: 'source execution did not terminate'};
     };
 
+    const KNOWN_STRING_DOMAINS = {
+      act_4_plan: ['', 'wall', 'sponge', 'some-of-each'],
+      act_5_kept: ['', 'night-garden', 'gazette', 'sky-night', 'travelling-show', 'courier-route', 'sponge-again'],
+    };
+    const comparedLiterals = new Map();
+    const collectCompared = stmts => {
+      for (const st of stmts ?? []) {
+        if (st.type === 'if') {
+          if (typeof st.rhs === 'string') {
+            if (!comparedLiterals.has(st.varName)) comparedLiterals.set(st.varName, new Set());
+            comparedLiterals.get(st.varName).add(st.rhs);
+          }
+          collectCompared(st.thenStmts);
+          collectCompared(st.elseStmts);
+        }
+      }
+    };
+    for (const stmts of sourceModel.knots.values()) collectCompared(stmts);
     const varNames = [...sourceModel.varDefaults.keys()];
     let combos = [{}];
     for (const v of varNames) {
       const def = sourceModel.varDefaults.get(v);
-      const vals = typeof def === 'string' ? ['', 'plan'] : [false, true];
+      let vals;
+      if (typeof def === 'string') {
+        const set = new Set(KNOWN_STRING_DOMAINS[v] ?? ['', 'value']);
+        for (const lit of comparedLiterals.get(v) ?? []) set.add(lit);
+        vals = [...set];
+      } else {
+        vals = [false, true];
+      }
       combos = combos.flatMap(c => vals.map(val => ({...c, [v]: val})));
     }
     let mismatchReported = false;

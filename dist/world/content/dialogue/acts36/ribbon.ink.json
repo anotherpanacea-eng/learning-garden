@@ -18,7 +18,7 @@
     {
       "act_3_active": [
         [
-          "^My grandmother's ribbons mark the dry high ford — forty-five minutes from the gate if you follow the ridge. ",
+          "^My grandmother's ribbons mark the high ridge path down to the ford — forty-five minutes from the gate, though the crossing itself means wet feet and is only safe in dry summer weather. ",
           "#",
           "^speaker:bramble ",
           "/#",
@@ -99,7 +99,7 @@
           {
             "b": [
               "\n",
-              "^Our meeting plan is pinned on the board now, and the high ribbons still mark the dry ridge path whenever rain arrives. ",
+              "^Our meeting plan is pinned on the board now, and the ribbons still mark the high ridge approach — though any parcel that must stay dry still takes the bridge road in rain. ",
               "#",
               "^speaker:bramble ",
               "/#",
@@ -313,7 +313,7 @@
         null
       ],
       "tie_note": [
-        "^Gladly! One fresh knot at the cut fork keeps every traveller on dry ground. ",
+        "^Gladly! One fresh knot at the cut fork keeps travellers on the ridge approach until they reach the summer crossing. ",
         "#",
         "^speaker:bramble ",
         "/#",

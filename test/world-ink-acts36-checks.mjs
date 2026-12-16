@@ -374,6 +374,37 @@ Hello. #speaker:pip #line:s.ok
   const e47 = [];
   validateCompiledInkExact('cafe-wrongcond.ink', cafeExtracted, wrongCondVar, speakers, e47, cafeVars, cafeModel);
   assert.ok(e47.some(e => e.includes('compiled control-flow/output diverged from source')), `Must catch swapped start VAR? condition, got ${e47}`);
+
+  // Pass 19 regressions: missing null container terminator (door_note & global decl), missing 'ev' before choice 'str',
+  // and string-domain enumeration catching act_4_plan == "wall" divergence against stale compiled JSON!
+  const noTailDoor = loadCafe();
+  noTailDoor.root[2].door_note.pop();
+  const e48 = [];
+  validateCompiledInkExact('cafe-notail-door.ink', cafeExtracted, noTailDoor, speakers, e48, cafeVars, cafeModel);
+  assert.ok(e48.some(e => e.includes('missing Ink metadata tail')), `Must reject door_note missing null tail, got ${e48}`);
+
+  const noTailGd = loadCafe();
+  noTailGd.root[2]['global decl'].pop();
+  const e49 = [];
+  validateCompiledInkExact('cafe-notail-gd.ink', cafeExtracted, noTailGd, speakers, e49, cafeVars, cafeModel);
+  assert.ok(e49.some(e => e.includes('missing Ink metadata tail')), `Must reject global decl missing null tail, got ${e49}`);
+
+  const noChoiceEv = loadCafe();
+  const firstChoiceEvIdx = noChoiceEv.root[2].act_3[0].indexOf('ev');
+  noChoiceEv.root[2].act_3[0].splice(firstChoiceEvIdx, 1);
+  const e50 = [];
+  validateCompiledInkExact('cafe-nochoiceev.ink', cafeExtracted, noChoiceEv, speakers, e50, cafeVars, cafeModel);
+  assert.ok(e50.some(e => e.includes("expected to be in eval mode before 'str'")), `Must reject choice label missing ev before str, got ${e50}`);
+
+  const ribbonJson = JSON.parse(readFileSync(new URL('../dist/world/content/dialogue/acts36/ribbon.ink.json', import.meta.url), 'utf8'));
+  const ribbonSrc = readFileSync(new URL('../content/world/dialogue/acts36/ribbon.ink', import.meta.url), 'utf8');
+  const staleRibbonSrc = ribbonSrc.replace('=== act_4 ===\n', '=== act_4 ===\n{ act_4_plan == "wall": -> END }\n');
+  const rStaticErrs = [];
+  const {extracted: rExt, declaredVars: rVars, sourceModel: rModel} = checkInkStatic('ribbon.ink', staleRibbonSrc, speakers, rStaticErrs);
+  assert.deepEqual(rStaticErrs, []);
+  const e51 = [];
+  validateCompiledInkExact('ribbon-stale-wall.ink', rExt, ribbonJson, speakers, e51, rVars, rModel);
+  assert.ok(e51.some(e => e.includes('compiled control-flow/output diverged from source')), `Must catch act_4_plan == "wall" divergence, got ${e51}`);
 }
 
 // Negative 5: duplicate cutscene ID & invalid marker stop caught.

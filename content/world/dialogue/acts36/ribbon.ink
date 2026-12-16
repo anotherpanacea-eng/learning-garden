@@ -25,7 +25,7 @@ Faded ribbons still flutter along the high pasture gate, waiting for an upstream
 -> END
 
 === act_3_active ===
-My grandmother's ribbons mark the dry high ford — forty-five minutes from the gate if you follow the ridge. #speaker:bramble #line:a36.ribbon.act3_1
+My grandmother's ribbons mark the high ridge path down to the ford — forty-five minutes from the gate, though the crossing itself means wet feet and is only safe in dry summer weather. #speaker:bramble #line:a36.ribbon.act3_1
 + [Why not take the shortcut by the brook? #line:a36.ribbon.choice.shortcut]
   -> shortcut_note
 + [Can I help tie fresh ribbons? #line:a36.ribbon.choice.tie]
@@ -36,12 +36,12 @@ The low shortcut is quick in dry weather, yet one sudden storm turns the stones 
 -> END
 
 === tie_note ===
-Gladly! One fresh knot at the cut fork keeps every traveller on dry ground. #speaker:bramble #line:a36.ribbon.act3_tie
+Gladly! One fresh knot at the cut fork keeps travellers on the ridge approach until they reach the summer crossing. #speaker:bramble #line:a36.ribbon.act3_tie
 -> END
 
 === act_4 ===
 { act_4_plan != "":
-  Our meeting plan is pinned on the board now, and the high ribbons still mark the dry ridge path whenever rain arrives. #speaker:bramble #line:a36.ribbon.act4_planned
+  Our meeting plan is pinned on the board now, and the ribbons still mark the high ridge approach — though any parcel that must stay dry still takes the bridge road in rain. #speaker:bramble #line:a36.ribbon.act4_planned
 - else:
   Wait before flooding the low fields — my orchard trees grow right along that slope! Let us talk honestly at the meeting. #speaker:bramble #line:a36.ribbon.act4_1
 }
