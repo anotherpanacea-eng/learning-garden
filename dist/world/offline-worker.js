@@ -1,6 +1,6 @@
 /* Generated for dist/world by scripts/build-world-offline.mjs. */
 const generation = {
-  "fingerprint": "3d10c9f6eabdd9e2df590057ce4e0bdafd6c9ca016f0ae7135e02f13f3eb417f",
+  "fingerprint": "f921d8e5a4b842e4a08664a2378ecc9bac80a2d732ea1152343bf675358a33d2",
   "assets": [
     [
       "../act-two-content.mjs",
@@ -151,6 +151,18 @@ const generation = {
       "938a1ed6c5de19150d56e732b0a8b46ce1dff96f6f4f89ddf32caa8860fba862"
     ],
     [
+      "bow-core.mjs",
+      "6e353cb4dfe70d54443bbbdee0778aa483ada79e8784ad89de620ca544334690"
+    ],
+    [
+      "bow.css",
+      "5f2da95c49873034843303d0523a278cc5e8705c41d519306dac6c186a76a79b"
+    ],
+    [
+      "bow.mjs",
+      "55bbd8ba8cddbdee439ce14210d7327ae54c249b71b73d8e48396664ee2a468f"
+    ],
+    [
       "breakfast-stage.mjs",
       "2df4e4127808fc5c93dbfe1b68e0234fc97a1d44d624384c69389b48f18cad75"
     ],
@@ -264,7 +276,7 @@ const generation = {
     ],
     [
       "counter.mjs",
-      "5118ac746393eb54807f8310e0df01da0ce5fed47d307355c2cd1491241e639a"
+      "65049636b9e7c084bfff1902fbc2598980fbc400d91299caa091004c561844b6"
     ],
     [
       "craft-picture.mjs",
@@ -296,7 +308,7 @@ const generation = {
     ],
     [
       "first-page-core.mjs",
-      "5bc35e1bba30f0b4abf950fdefbad0b3426e8b12be3c6ad6f492e0e837a890ad"
+      "b9173ddbf0848dcfeadd4f777ac16573d89358f0c5b6ec6a69de2d93bfb043a1"
     ],
     [
       "first-page.css",
@@ -364,7 +376,7 @@ const generation = {
     ],
     [
       "index.html",
-      "95960534bc6aa5a68e75b6e8dc30ff0c676d6cf3298bea6b1bf6ffd05c1f43b6"
+      "e98b7f1509ef90776bacf9621ecab7ce045a855d325b6c93b1a0f6288bb9b254"
     ],
     [
       "invitation.css",
@@ -576,7 +588,7 @@ const generation = {
     ],
     [
       "ribbon-scene.mjs",
-      "7da940ab90d8249ca8d15b12f7b52baa3fdc7727d3d9ae6fed84854c9fa88a8f"
+      "c399083a3e0fae401431dcfc6266e201bf8eb6c3da74abef504ce79caa5c09e3"
     ],
     [
       "river-picture.mjs",

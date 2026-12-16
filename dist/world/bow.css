@@ -1,0 +1,151 @@
+/* Spec 678: Pip's tail bow strip inside Bramble's gate. */
+#bow-dialog {
+  width: min(56rem, calc(100% - 16px));
+  max-height: calc(100svh - 16px);
+  padding: clamp(8px, 1.8vw, 16px);
+  border: 3px solid #512e33;
+  border-radius: 22px;
+  background: linear-gradient(#fff6d8, #f4dcb0);
+  color: #46252c;
+  box-shadow: inset 0 0 0 3px #d9a864, 0 4px #45242b;
+  overflow-y: auto;
+}
+#bow-dialog::backdrop { background: #1e2d33d8; }
+#bow-dialog .dialog-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+#bow-dialog .dialog-actions { display: flex; align-items: center; gap: 8px; }
+#bow-dialog h1 { margin: 0; font-size: clamp(1.15rem, 3.2vw, 1.75rem); }
+#bow-dialog button {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 6px 12px;
+  border-radius: 14px;
+  border: 2px solid #6b3c3c;
+  background: #fff9e3;
+  color: #46252c;
+  font-weight: bold;
+  font-size: .95rem;
+  touch-action: manipulation;
+  cursor: pointer;
+}
+#bow-dialog button:disabled { opacity: .5; cursor: default; }
+#bow-dialog button[aria-pressed=true] {
+  background: #ffd97d;
+  border-color: #226153;
+  box-shadow: 0 0 0 2px #226153;
+}
+#bow-canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 14px;
+  background: #87c7da;
+}
+#bow-status {
+  margin: 8px 0;
+  padding: 6px 10px;
+  border-radius: 12px;
+  background: #fff9e4;
+  border: 2px solid #cfa064;
+  text-align: center;
+  font: bold clamp(.95rem, 2.2vw, 1.15rem)/1.3 Georgia, serif;
+}
+#bow-top-bar, #bow-aim, #bow-actions, #bow-magpie-bar, #bow-wag-bar, #bow-tie-choices, #bow-demo-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 7px;
+}
+#bow-magpie-bar[hidden], #bow-tie-choices[hidden], #bow-demo-bar[hidden], #bow-play-area[hidden] { display: none; }
+#bow-strip, #bow-folded, #bow-demo-strip, #bow-demo-folded {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px;
+  margin-top: 7px;
+  border-radius: 14px;
+  background: #ebd09c;
+  border: 2px solid #9f6a3c;
+}
+#bow-folded[hidden] { display: none; }
+.bow-sq-item { display: inline-flex; }
+.bow-sq {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-width: 54px;
+  min-height: 48px;
+  padding: 4px 7px !important;
+  border-radius: 12px !important;
+  font-size: .82rem !important;
+}
+.bow-sq[data-colour=red] { background: #ee5e4c !important; color: #fff !important; border-color: #8b202b !important; }
+.bow-sq[data-colour=blue] { background: #3f84d6 !important; color: #fff !important; border-color: #1f3c7c !important; }
+.bow-sq[data-colour=gold] { background: #ffc746 !important; color: #46252c !important; border-color: #8b521c !important; }
+.bow-sq.unwound { opacity: .38; text-decoration: line-through; }
+.bow-sq.active-wag { outline: 3px solid #226153; outline-offset: 1px; }
+.bow-sq svg, .bow-mark { width: 16px; height: 16px; flex: none; }
+.bow-pair {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 7px;
+  border-radius: 12px;
+  background: #fff8de;
+  border: 2px solid #9f6a3c;
+}
+.bow-pair.matched {
+  background: #fff5b8;
+  border-color: #226153;
+  box-shadow: 0 0 0 2px #ffd859;
+}
+.bow-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 3px 6px;
+  border-radius: 8px;
+  font-size: .82rem;
+  font-weight: bold;
+}
+.bow-chip[data-colour=red] { background: #ee5e4c; color: #fff; }
+.bow-chip[data-colour=blue] { background: #3f84d6; color: #fff; }
+.bow-chip[data-colour=gold] { background: #ffc746; color: #46252c; }
+.bow-knot {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 8px;
+  border-radius: 999px;
+  background: #512e33;
+  color: #fff6d8;
+  font-size: .84rem;
+  font-weight: bold;
+}
+#bow-fold, #bow-tie, #bow-demo-next {
+  background: #226153 !important;
+  color: #fff7d7 !important;
+  border-color: #163d34 !important;
+}
+#bow-tie-choices button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+@media (max-width: 400px) {
+  #bow-dialog { padding: 7px; }
+  .bow-sq { min-width: 44px; padding: 3px 4px !important; font-size: .78rem !important; }
+  #bow-dialog button { padding: 5px 8px; font-size: .88rem; }
+}
+@media (max-height: 600px) and (orientation: landscape) {
+  #bow-canvas { max-width: 56%; margin: 0 auto; }
+}

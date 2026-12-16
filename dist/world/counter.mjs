@@ -1,6 +1,7 @@
 import {readContent, valley} from './core.mjs';
 import {scoop, move, serve, anotherTable} from './supper-core.mjs';
 import {colours, pitches, repeatPart, firstTangle} from './ribbon-core.mjs';
+import {attachBow} from './bow.mjs';
 
 const byId = id => document.getElementById(id);
 const puff = '<svg aria-hidden="true" viewBox="-36 -32 72 64" stroke="#69382b"><path fill="#ffb641" stroke-width="4" d="M-31 0C-31 -31 31 -31 31 0C31 31 -31 31 -31 0Z"/><path fill="#fff8dc" stroke-width="3" d="M-28 -3Q-34 -17 -15 -19C-12 -34 12 -34 15 -19Q33 -18 28 -3Q21 5 10 0Q0 9 -10 0Q-21 5 -28 -3Z"/></svg>';
@@ -47,6 +48,15 @@ export function attachCounter(round, farms, refresh, audio, openBirthday) {
     if (!stage || !kitchen || welcome() || example || drag) return;
     interrupt();
     openBirthday(e);
+  };
+  const bowOpen = byId('bow-open');
+  const bowStrip = attachBow(round, farms, audio, () => {
+    if (stage && !kitchen) ribbonFrame(null, null, null);
+  });
+  bowOpen.onclick = e => {
+    if (!stage || kitchen || example || drag) return;
+    interrupt();
+    bowStrip.open(e);
   };
   const together = document.createElement('button');
   together.id = 'counter-together';
@@ -191,7 +201,7 @@ export function attachCounter(round, farms, refresh, audio, openBirthday) {
   function ribbonFrame(index, result, colour) {
     const bar = index == null ? null : targets.children[index];
     const at = bar ? (bar.offsetLeft + bar.offsetWidth / 2) / targets.offsetWidth : null;
-    stage.show({at, result, colour});
+    stage.show({at, result, colour, bow: round.story?.bow});
   }
   // The lower row is separate from the canvas so every bar remains a
   // keyboard and screen reader target, even when it wraps on a phone.
@@ -228,6 +238,7 @@ export function attachCounter(round, farms, refresh, audio, openBirthday) {
     next.textContent = welcome() ? (round.story?.tables >= 6 ? pack.welcome.finish : pack.welcome.next) : 'Next';
     go.disabled = welcome() && tableServed && !example;
     birthday.hidden = !kitchen || welcome() || Boolean(example);
+    bowOpen.hidden = kitchen || Boolean(example);
     tune.hidden = kitchen || Boolean(example);
     tune.textContent = composing ? 'Puzzle' : 'My tune';
     help.setAttribute('aria-expanded', String(teaching()));
@@ -467,7 +478,7 @@ export function attachCounter(round, farms, refresh, audio, openBirthday) {
       if (i) model.children[i - 1].classList.remove('playing');
       b.classList.add('playing');
       if (colour) pluck(colour);
-      stage.show({at: .6 + .24 * (i % 2), result: null, colour});
+      stage.show({at: .6 + .24 * (i % 2), result: null, colour, bow: round.story?.bow});
       if (i + 1 < phrase.length) timer = setTimeout(() => beat(i + 1), 330);
       else timer = setTimeout(() => b.classList.remove('playing'), 330);
     }
@@ -629,6 +640,7 @@ export function attachCounter(round, farms, refresh, audio, openBirthday) {
   });
 
   function clear() {
+    bowStrip.close();
     interrupt();
     audio.stopNotes();
     stage?.destroy();
