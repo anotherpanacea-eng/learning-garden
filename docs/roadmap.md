@@ -110,6 +110,8 @@ Home now opens the world. The Willowbank Library opens the earlier After the Sto
 
 #### Willowbank on December 15
 
+At a shop, choose **Wind up the mouse** and **Lay the cards** to [guide Bobbin to Bear](https://github.com/anotherpanacea-eng/learning-garden/pull/680#issuecomment-7757157513). At Bramble’s gate, choose **Tie ribbons** and [Pip’s tail bow](https://github.com/anotherpanacea-eng/learning-garden/pull/681#issuecomment-7757156603). A saved farm remembers the row you pin and the bow colour Pip wears.
+
 At Lucie’s Paris bookstall, compare [two Nile objects](https://github.com/anotherpanacea-eng/learning-garden/pull/655#issuecomment-7750964500) and watch her revise a label. Return to try the two strips. Back in the valley, look for [the new lake water, meadows, yellow flowers and garden fence](https://github.com/anotherpanacea-eng/learning-garden/pull/675#issuecomment-7751170928).
 
 #### Willowbank on December 12
