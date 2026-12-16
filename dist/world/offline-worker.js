@@ -1,6 +1,6 @@
 /* Generated for dist/world by scripts/build-world-offline.mjs. */
 const generation = {
-  "fingerprint": "c565020e8cdb6f48f3109a1965aef7ba97cc95cdb954fbeb2e8cd21064f76b2a",
+  "fingerprint": "4c07eaae9f5230d121a8c83f41e348358e61574fab243cef46c17d2c51ed374a",
   "assets": [
     [
       "../act-two-content.mjs",
@@ -300,7 +300,7 @@ const generation = {
     ],
     [
       "farm-panel.mjs",
-      "015b7f7ba1e0fedf6cc01eed0e008816c68279189f602c6f8754c1e7a8b58f63"
+      "31433efc4098ec63bf13162ad3d4ea1acd732d3eaaf871a842b390383279db5a"
     ],
     [
       "farm-store.mjs",
@@ -512,7 +512,7 @@ const generation = {
     ],
     [
       "orchard.mjs",
-      "e059c09fe8c01bb1680313991f6196f9f044323b4e5d1713bbe5577e296b8e80"
+      "c12047b1b82ff56eac555c2bbaa4f87b583f4c3d60fdb3305213163e7bf64704"
     ],
     [
       "paint.mjs",
@@ -648,7 +648,7 @@ const generation = {
     ],
     [
       "story-arrivals.mjs",
-      "5113e420f67222719bd83e41c712f48004dceb8a7a525b2cf7f8f2f56ed752db"
+      "3f5f0468ac3459e99e23617b54f29c6d9953ada6fce8c038281ca7ec873eaadc"
     ],
     [
       "story-layer-core.mjs",

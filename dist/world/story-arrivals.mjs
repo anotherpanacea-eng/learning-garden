@@ -147,7 +147,15 @@ export function attachArrivals(scene, farms, refresh, audio, onJoined) {
         onJoined?.(choice);
         return;
       }
+      if (result?.status === 'error') {
+        setBusy(false);
+        if (status) {
+          status.textContent = 'Could not save your starting point right now. Try Join this story again or choose Back.';
+        }
+        return;
+      }
       selected = null;
+      for (const input of dialog.querySelectorAll('input[name="arrival-choice"]')) input.checked = false;
       setBusy(false);
       if (status) {
         status.textContent = 'This farm already has a story in progress. Choose Back to continue where you are.';

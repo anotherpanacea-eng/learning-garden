@@ -166,7 +166,7 @@ export function attachMarket(scene, round, farms, refresh, audio) {
     el('price').textContent = 'Price ' + stall.price + '¢';
     el('paid').textContent = stall.paid ? 'Pip paid ' + stall.paid + '¢' : 'Pip has yet to pay';
     el('offer').textContent = stall.paid ? 'Give Pip his change' : 'Pay for the spoon';
-    const map = round.story?.page && stall.map;
+    const map = hasPageOneRead(round.story) && stall.map;
     el('story').textContent = map ? 'Show the map' : 'Stay for a story';
     tale.textContent = map ? stall.map + '\n\n' + stall.tale : stall.tale;
     town();

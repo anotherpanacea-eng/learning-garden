@@ -141,8 +141,11 @@ def test_mended_full_journey(page, origin):
     expect(page.locator('#page-offers')).to_contain_text('So far you’ve offered 0.')
     expect(page.locator('#page-celebrate')).to_be_hidden()
 
-    # Make 3 genuine Act II offers (market, garden, birthday).
+    # Make 3 genuine Act II offers (market, garden, birthday). Also verify inherited Page 1 unlocks orchard map passage.
     page.locator('#page-market').tap()
+    expect(page.locator('#market-story')).to_have_text('Show the map')
+    page.locator('#market-story').tap()
+    expect(page.locator('#market-tale')).to_contain_text('Sponge')
     page.locator('#market-share').tap()
     page.locator('#market-close').tap()
     page.locator('#page-garden').tap()

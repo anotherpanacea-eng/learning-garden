@@ -390,7 +390,10 @@ export function attachFarmPanel(round, welcome, refreshRound, resetWalk) {
     const task = writes.then(async () => {
       if (owner?.id !== id || trouble) return;
       const store = await database;
-      if (!store) return;
+      if (!store) {
+        outcome = {status: 'error'};
+        return;
+      }
       const fresh = await store.get(id);
       if (owner?.id !== id || !readableFarm(fresh) || fresh.revision !== owner.revision) {
         outcome = {status: 'stale'};
@@ -416,11 +419,13 @@ export function attachFarmPanel(round, welcome, refreshRound, resetWalk) {
         round.storyRaw = structuredClone(owner.progress.story);
         round.story = readStory(owner.progress.story);
         outcome = {status: 'joined', story: round.story};
-      } else {
+      } else if (update.status === 'stale') {
         outcome = {status: 'stale'};
+      } else {
+        outcome = {status: 'error'};
       }
     }).catch(() => {
-      outcome = {status: 'stale'};
+      outcome = {status: 'error'};
     }).finally(() => {
       pending--;
       status();
