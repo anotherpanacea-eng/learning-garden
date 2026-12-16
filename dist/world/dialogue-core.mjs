@@ -493,22 +493,14 @@ function scanCompiledMutationsAndTags(compiledJson, allowedWorldVars, eventSet, 
 }
 
 function stripInkComments(sourceText) {
-  // Single-pass Ink comment scanner matching Ink's exact precedence (`//` consumes `/*` to EOL; `/* ... */` preserves newlines).
+  // Single-pass comment scanner matching Ink's CommentEliminator:
+  // Ink prose can contain unmatched quotes (e.g. `6"`), so comments are scanned directly without quote-string mode.
   const s = String(sourceText);
   let out = '';
   let i = 0;
-  let inStr = false;
   while (i < s.length) {
     const ch = s[i];
     const nxt = s[i + 1];
-    if (inStr) {
-      out += ch;
-      if (ch === '\\' && i + 1 < s.length) { out += nxt; i += 2; continue; }
-      if (ch === '"') inStr = false;
-      i++;
-      continue;
-    }
-    if (ch === '"') { inStr = true; out += ch; i++; continue; }
     if (ch === '/' && nxt === '/') {
       i += 2;
       while (i < s.length && s[i] !== '\n' && s[i] !== '\r') i++;
@@ -516,10 +508,12 @@ function stripInkComments(sourceText) {
     }
     if (ch === '/' && nxt === '*') {
       i += 2;
+      let hadNewline = false;
       while (i < s.length && !(s[i] === '*' && s[i + 1] === '/')) {
-        if (s[i] === '\n' || s[i] === '\r') out += s[i];
+        if (s[i] === '\n' || s[i] === '\r') { out += s[i]; hadNewline = true; }
         i++;
       }
+      if (!hadNewline) out += ' ';
       if (i < s.length) i += 2;
       continue;
     }

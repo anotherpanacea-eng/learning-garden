@@ -416,6 +416,15 @@ Second. #speaker:barn #line:test.b
   assert.ok(validateDialogue(gatherShadowVar, gsvJson, {speakers}).some(e => e.includes("collides with reserved world variable")));
   assert.throws(() => extractDialogueStrings(gsvJson, gatherShadowVar), /collides with reserved world variable/);
 
+  // Pass 15 regressions: unmatched prose quote (e.g. `6"`) + inline block comment cannot hide CONST or invalid VAR default!
+  const proseQuoteConst = 'A 6" board. #speaker:barn #line:t.hi\nCONST /* repair */ barn_mended = true\n{barn_mended: Fixed!} #speaker:barn #line:t.fixed\n-> END\n';
+  const pqcJson = JSON.parse(compileInkSource(proseQuoteConst));
+  assert.ok(validateDialogue(proseQuoteConst, pqcJson, {speakers}).some(e => e.includes("CONST 'barn_mended'")));
+  assert.throws(() => extractDialogueStrings(pqcJson, proseQuoteConst), /CONST 'barn_mended'/);
+
+  const proseQuoteSchool = 'A 6" board. #speaker:barn #line:t.hi\nVAR /* repair */ school = "star"\n{school == "star": Uncatalogued.}\n-> END\n';
+  assert.ok(validateDialogue(proseQuoteSchool, JSON.parse(compileInkSource(proseQuoteSchool)), {speakers}).some(e => e.includes('SCHOOL_DOMAIN')));
+
   const condRootFallthrough = 'VAR barn_mended = false\nHi. #speaker:barn #line:test.crf #event:open.barn_request\n{barn_mended: -> END}\n';
   assert.ok(validateDialogue(condRootFallthrough, JSON.parse(compileInkSource(condRootFallthrough)), {speakers}).some(e => e.includes("without reaching explicit '-> END'")));
 
