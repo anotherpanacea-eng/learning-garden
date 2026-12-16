@@ -36,6 +36,27 @@ function twinkle(c, x, y, r, fill = cream) {
   c.restore();
 }
 
+// Spec 675: small geometric card pictogram drawn in code (for pinned window strip).
+function cardIcon(c, code, cx, cy, size) {
+  c.save();
+  c.translate(cx, cy);
+  const s = size / 24;
+  c.scale(s, s);
+  box(c, -12, -12, 24, 24, 5, '#fff5cc', ink, 2);
+  if (code === 'forward') {
+    path(c, 'M-7 0H6M2 -5L7 0L2 5', null, '#1a685b', 2.8);
+  } else if (code === 'turn') {
+    path(c, 'M5 4A5.5 5.5 0 1 1 5 -4M5 -4H1M5 -4V0', null, '#a34a24', 2.6);
+  } else if (code === 'pickup') {
+    box(c, -6, 1, 12, 7, 2, '#ec9b35', ink, 1.8);
+    path(c, 'M0 -1V-8M-4 -5L0 -9L4 -5', null, '#1a685b', 2.4);
+  } else if (code === 'give') {
+    box(c, -6, -7, 12, 7, 2, '#df5542', ink, 1.8);
+    path(c, 'M0 2V9M-4 6L0 10L4 6', null, '#512f23', 2.4);
+  }
+  c.restore();
+}
+
 // All coordinates relative to the axle. The wheels turn by the length
 // travelled, and the pendulum tail swings back on each acceleration.
 function mouse(c, roll, click, hop, mood) {
@@ -103,19 +124,33 @@ function mouse(c, roll, click, hop, mood) {
   }
 }
 
-export function shopSign(canvas, business) {
+export function shopSign(canvas, business, pinnedCards = null) {
   const c = canvas.getContext('2d');
   c.clearRect(0, 0, 332, 190);
   c.save();
   c.lineCap = c.lineJoin = 'round';
-  c.translate(169, 157);
-  c.scale(1.12, 1.12);
+  const hasStrip = Array.isArray(pinnedCards) && pinnedCards.length > 0;
+  c.translate(169, hasStrip ? 132 : 157);
+  c.scale(hasStrip ? .94 : 1.12, hasStrip ? .94 : 1.12);
   oval(c, 0, 17, 85, 8, '#0c363a', null);
   twinkle(c, -83, -86, 10);
   twinkle(c, 66, -105, 7);
   mouse(c, .32, .25, 0);
   parcel(c, business, -30, -93, 64);
   c.restore();
+  if (hasStrip) {
+    c.save();
+    c.lineCap = c.lineJoin = 'round';
+    const count = Math.min(8, pinnedCards.length);
+    const step = 34;
+    const totalW = count * step + 10;
+    const startX = (332 - totalW) / 2;
+    box(c, startX, 154, totalW, 32, 8, '#512f23d8', '#ffc451', 2.5);
+    for (let i = 0; i < count; i++) {
+      cardIcon(c, pinnedCards[i], startX + 22 + i * step, 170, 24);
+    }
+    c.restore();
+  }
 }
 
 function cabinet(c, trim, bear, pulse) {
@@ -189,19 +224,19 @@ function customer(c, image, x, lean) {
   c.restore();
 }
 
-function rail(c, {at, bear, wind, direction, position}) {
+function rail(c, {at, bear, wind = 0, direction, position, cardMode = false, parcelAt = null}) {
   c.fillStyle = wash(c, 357, 470, '#8c4226', '#b36534', '#793422', '#562822');
   c.fillRect(0, 357, 900, 114);
   for (const y of [360, 454]) box(c, -6, y, 912, 11, 3, wash(c, y, y + 11, cream, honey, '#a35831'));
   box(c, 53, 405, 794, 14, 6, '#391f19', '#e09852', 2);
   const from = stopX(at), end = stopX(at + direction * wind);
-  if (wind) box(c, Math.min(from, end), 408, Math.abs(from - end), 7, 2, '#ffe28c', null);
+  if (!cardMode && wind) box(c, Math.min(from, end), 408, Math.abs(from - end), 7, 2, '#ffe28c', null);
   c.textAlign = 'center';
   c.font = 'bold 43px Georgia, serif';
   for (let i = 0; i < 6; i++) {
     const x = stopX(i);
     const n = (i - at) * direction;
-    const chosen = n > 0 && n <= wind;
+    const chosen = !cardMode && n > 0 && n <= wind;
     if (i === bear) {
       c.save();
       c.translate(x, 412);
@@ -216,6 +251,8 @@ function rail(c, {at, bear, wind, direction, position}) {
       c.fillText(n, x, 427);
     } else if (i === bear) {
       twinkle(c, x, 412, 17);
+    } else if (cardMode && parcelAt === i) {
+      oval(c, x, 412, 13, 13, '#ffc451', cream, 3);
     } else if (i === at) {
       oval(c, x, 412, 12, 12, '#78d8c1', '#d3ffcd', 3);
     } else {
@@ -260,36 +297,84 @@ function reaction(c, x, direction, result, t) {
   c.restore();
 }
 
+// Spec 675 §7: code-drawn beats for card mode (empty paws, paw lift/give beat, end-post bump).
+function cardBeat(c, x, direction, event, t) {
+  if (!event || event === 'move' || event === 'turn' || event === 'delivered') return;
+  c.save();
+  c.translate(x, 326);
+  c.scale(direction, 1);
+  const pulse = sin(t * PI);
+  if (event === 'bump') {
+    const bx = 76;
+    twinkle(c, bx, -34, 15 + pulse * 6, '#ffe783');
+    path(c, 'M62 -52L82 -44M62 -16L82 -24', null, '#fff2bd', 4);
+  } else if (event === 'empty-paws') {
+    oval(c, 74, -22 - pulse * 5, 13, 8, '#fbc34f', ink, 3);
+    oval(c, 84, -12 - pulse * 5, 11, 7, '#ffe396', ink, 3);
+    path(c, 'M94 -28Q104 -38 98 -48', null, '#fff2bd', 3.5);
+  } else if (event === 'lift' || event === 'put-down' || event === 'grab-air' || event === 'full') {
+    oval(c, 68, -18 - pulse * 10, 12, 8, '#fbc34f', ink, 3);
+    twinkle(c, 82, -34 - pulse * 14, 9 + pulse * 4, event === 'lift' ? '#fff5c5' : '#9bdebc');
+  }
+  c.restore();
+}
+
 export function paintStage(canvas, view) {
   const c = canvas.getContext('2d');
-  const {business, trim, teddy, direction, at, bear, wind, position = at,
-    result, t = 1, winding = wind, pulse = 0} = view;
-  const x = stopX(position), target = stopX(bear);
-  const hop = result === 'short' ? 14 * Math.abs(sin(2 * PI * t)) : pulse * 4;
+  const {business, trim, teddy, direction, at, bear, wind = 0, position = at,
+    result, t = 1, winding = wind, pulse = 0, cardMode = false,
+    carrying = true, parcelAt = 'carried', cardEvent = null} = view;
+  const bumpShift = cardMode && cardEvent === 'bump' ? -direction * 14 * sin(PI * t) : 0;
+  const x = stopX(position) + bumpShift, target = stopX(bear);
+  const hop = result === 'short' ? 14 * Math.abs(sin(2 * PI * t))
+    : cardMode && (cardEvent === 'lift' || cardEvent === 'put-down') ? 10 * sin(PI * t)
+    : pulse * 4;
   const tilt = result === 'past' ? -.2 * sin(t * PI * 2) : -.035 * direction * pulse;
   c.save();
   c.scale(2, 2);
   c.lineJoin = c.lineCap = 'round';
   cabinet(c, trim, bear, pulse);
   customer(c, teddy, target, tilt);
-  rail(c, {...view, position});
+  rail(c, {...view, wind, position, cardMode, parcelAt});
   oval(c, x, 355, 71, 5, '#0a252a', null);
+
+  if (cardMode && typeof parcelAt === 'number') {
+    const px = stopX(parcelAt);
+    oval(c, px, 354, 28, 4, '#0a252a88', null);
+    parcel(c, business, px, 314, 54);
+  }
+
   c.save();
   c.translate(x, 339);
   c.scale(direction, 1);
-  mouse(c, (position - at) * direction * 8, winding, hop, result);
+  const mood = cardMode ? (result === 'sleep' ? 'sleep' : parcelAt === 'bear' ? 'catch' : null) : result;
+  mouse(c, (position - at) * direction * 8, winding, hop, mood);
   c.restore();
 
-  if (result === 'catch') {
-    const lift = Math.min(1, t * 5);
-    if (lift < 1) {
-      parcel(c, business, x - direction * 30 * (1 - lift), 244 - 58 * lift - sin(PI * lift) * 32, 68 + lift * 14);
+  if (!cardMode) {
+    if (result === 'catch') {
+      const lift = Math.min(1, t * 5);
+      if (lift < 1) {
+        parcel(c, business, x - direction * 30 * (1 - lift), 244 - 58 * lift - sin(PI * lift) * 32, 68 + lift * 14);
+      } else {
+        flourish(c, business, target, 186, (t - .2) / .8);
+      }
     } else {
-      flourish(c, business, target, 186, (t - .2) / .8);
+      parcel(c, business, x - direction * 30, 244 - hop * 1.4, 68);
+      reaction(c, x, direction, result, t);
     }
   } else {
-    parcel(c, business, x - direction * 30, 244 - hop * 1.4, 68);
-    reaction(c, x, direction, result, t);
+    if (carrying && parcelAt === 'carried') {
+      parcel(c, business, x - direction * 30, 244 - hop * 1.4, 68);
+    }
+    if (parcelAt === 'bear') {
+      flourish(c, business, target, 186, cardEvent === 'delivered' ? t : 1);
+    }
+    if (result === 'sleep') {
+      reaction(c, x, direction, 'sleep', t);
+    } else {
+      cardBeat(c, x, direction, cardEvent, t);
+    }
   }
   c.restore();
 }

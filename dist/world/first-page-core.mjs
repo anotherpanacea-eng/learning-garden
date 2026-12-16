@@ -1,6 +1,7 @@
 // The story belongs to this farm. Free play and the Library have their own records.
 import {plans as gardenPlans} from './garden-core.mjs';
 import {readBow} from './bow-core.mjs';
+import {readCards} from './clockwork-core.mjs';
 
 export const readings = ['short', 'longer', 'original'];
 const neighbours = ['cafe', 'bakery', 'library', 'post', 'gate', 'mill'];
@@ -19,6 +20,9 @@ export function readStory(value) {
   // Spec 678: colour of Pip's tail bow at Bramble's gate. Not an Act II offer.
   const bow = readBow(value.bow);
   if (bow) story.bow = bow;
+  // Spec 675: a pinned Bobbin card row (whole-field lenient). Not an Act II offer.
+  const cards = readCards(value.cards);
+  if (cards) story.cards = cards;
   if (gardenPlans.includes(value.garden)) story.garden = value.garden;
   if (readings.includes(value.reading)) story.reading = value.reading;
   if (Array.isArray(value.asked)) {

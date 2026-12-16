@@ -1,6 +1,6 @@
 /* Generated for dist/world by scripts/build-world-offline.mjs. */
 const generation = {
-  "fingerprint": "e786f002db3c4e32b90449126a1a2931e3df28c70201a4b1cb3736c1021f6a8a",
+  "fingerprint": "4fee5793237c0114cfb437e54fc5eda53937f9dba9fb3f175219992300560e24",
   "assets": [
     [
       "../act-two-content.mjs",
@@ -156,7 +156,7 @@ const generation = {
     ],
     [
       "bow.css",
-      "206085e3673d08d180716f75672894f6ff37551db195b4366113c603857b06e1"
+      "1368ef2fa093a27f3a32a0a1196ebccbd2bebebeb8949472f71c01f3bcc43e12"
     ],
     [
       "bow.mjs",
@@ -184,7 +184,7 @@ const generation = {
     ],
     [
       "cauldron.mjs",
-      "0a3731c90c0296079ae30a6021607e24a8c2d6ae78468a3eba5028ec196ddd2f"
+      "229af0851dddcae80a40ba94c35fd8017f502a494a956fdd0560c2e88c8f0e32"
     ],
     [
       "celebration.css",
@@ -196,11 +196,11 @@ const generation = {
     ],
     [
       "clockwork-core.mjs",
-      "627172fb4d2027b7a9be90b2e2dceff9cfa9dc4d50716e53623c602d3945c8e3"
+      "743047bb3384833139eb92a4116ac0f0f94fcff40ed537bdea4b030601346b2d"
     ],
     [
       "clockwork-stage.mjs",
-      "07e5b82b58578738885623a8dc37b31c592f4dd5a413991818085c93d2edb9ba"
+      "6b46bea272bf4c7322d0c26b8a727935cbed26c7cec7a4dd728dfb7cfde94582"
     ],
     [
       "clockwork-toys.mjs",
@@ -208,11 +208,11 @@ const generation = {
     ],
     [
       "clockwork.css",
-      "61d7e2870e9349cc30e41f78ac4ef14eb6861272d9afdea1689974b607f9aae5"
+      "74537256abe8ed27649a09e2011900718653884ea490cae26d633e80025a4cdc"
     ],
     [
       "clockwork.mjs",
-      "bbfc4e7e2b1db22aa264cd576ef49e573b8bb0added9ab93f6317a6f565405f5"
+      "6fb6472e4dfcabc6ecc4b97ba7f9a5042f5e7a3acdafddd4e60f418cddbd9709"
     ],
     [
       "content/bell-boat.json",
@@ -264,7 +264,7 @@ const generation = {
     ],
     [
       "content/window.json",
-      "d318cdea33fa64ce666efe64033cb04525af769a9755c84deccf78606f80979a"
+      "1a9506a609029d144b3a66578e4601d9abe2db378045512bce16975c8af76a42"
     ],
     [
       "core.mjs",
@@ -308,7 +308,7 @@ const generation = {
     ],
     [
       "first-page-core.mjs",
-      "b9173ddbf0848dcfeadd4f777ac16573d89358f0c5b6ec6a69de2d93bfb043a1"
+      "cc87eeb325a8e48703e4d14a8448ccfc702ce6e28b880a4f2795e276de9e5d34"
     ],
     [
       "first-page.css",
@@ -376,7 +376,7 @@ const generation = {
     ],
     [
       "index.html",
-      "e98b7f1509ef90776bacf9621ecab7ce045a855d325b6c93b1a0f6288bb9b254"
+      "4c7b4ae8f5c31afa26231bcc7bb69cbfb7ab946166221c29bc81f48c32e5e05c"
     ],
     [
       "invitation.css",

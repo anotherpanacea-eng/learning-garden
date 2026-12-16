@@ -18,5 +18,27 @@
     "sleep": "Bobbin snoozes. Try turning the key!",
     "short": "Hic! Bear is still waiting.",
     "past": "Whoosh! Past Bear and facing back."
+  },
+  "cards": {
+    "rounds": [
+      {"id": "A", "start": 0, "facing": 1, "parcel": 1, "bear": 3},
+      {"id": "B", "start": 4, "facing": 1, "parcel": "carried", "bear": 2},
+      {"id": "C", "start": 1, "facing": 1, "parcel": 2, "bear": 0}
+    ],
+    "sample": {
+      "start": 0,
+      "facing": 1,
+      "parcel": "carried",
+      "bear": 1,
+      "steps": [
+        {"row": ["give", "forward"], "line": "Oops. I gave it before he got there."},
+        {"row": ["forward", "give"], "line": "Same cards. Different order."}
+      ]
+    },
+    "intro": "Lay the cards. Bobbin does exactly what they say.",
+    "marketIntro": "The market cart dropped off a parcel for Bear. Lay the cards.",
+    "pinnedIntro": "Your cards are still pinned up. Try them on a new parcel?",
+    "contrast": "Bobbin is clockwork with no computer inside — he only follows the cards in order.",
+    "sleep": "Bobbin snoozes. Lay a card to wake him."
   }
 }
