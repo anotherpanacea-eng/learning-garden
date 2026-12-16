@@ -1,0 +1,94 @@
+{
+  "ok": true,
+  "count": 4,
+  "results": [
+    {
+      "asset": "well",
+      "ok": true,
+      "background_mode": "magenta",
+      "source_size": [
+        1024,
+        1024
+      ],
+      "foreground_bbox": [
+        211,
+        109,
+        806,
+        943
+      ],
+      "scaled_fit_size": [
+        110,
+        154
+      ],
+      "poses": 1,
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "asset": "folk-witch-rose-ask",
+      "ok": true,
+      "background_mode": "magenta",
+      "source_size": [
+        1152,
+        864
+      ],
+      "foreground_bbox": [
+        100,
+        101,
+        1052,
+        767
+      ],
+      "scaled_fit_size": [
+        87,
+        136
+      ],
+      "poses": 2,
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "asset": "folk-witch-teal-ask",
+      "ok": true,
+      "background_mode": "magenta",
+      "source_size": [
+        1152,
+        864
+      ],
+      "foreground_bbox": [
+        50,
+        55,
+        1097,
+        826
+      ],
+      "scaled_fit_size": [
+        86,
+        136
+      ],
+      "poses": 2,
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "asset": "dragon",
+      "ok": true,
+      "background_mode": "magenta",
+      "source_size": [
+        1152,
+        864
+      ],
+      "foreground_bbox": [
+        147,
+        105,
+        1004,
+        761
+      ],
+      "scaled_fit_size": [
+        220,
+        168
+      ],
+      "poses": 1,
+      "errors": [],
+      "warnings": []
+    }
+  ]
+}
