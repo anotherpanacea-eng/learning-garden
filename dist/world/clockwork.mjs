@@ -54,6 +54,8 @@ export function attachClockwork({playSound, stopNotes, stopHearing, round = null
   let cardExample = false;
   let cardDemoStep = 0;
   let cardPose = null;
+  let cardStatusLine = '';
+  let cardStatusDetail = '';
 
   const note = (pitch, duration = .16) => playSound(pitch, pitch, duration, 'pluck');
   const cardRound = () => pack.cards.rounds[cardIndex];
@@ -103,6 +105,11 @@ export function attachClockwork({playSound, stopNotes, stopHearing, round = null
     status.firstElementChild.textContent = line;
     status.lastElementChild.textContent = detail;
   }
+  function sayCard(line, detail = '') {
+    cardStatusLine = line;
+    cardStatusDetail = detail;
+    say(line, detail);
+  }
   function describe() {
     if (result === 'catch') return say(delivery.finish, 'Bear has the ' + delivery.item + '.');
     const distance = steps(Math.abs(bear - at)) + (direction === 1 ? ' right.' : ' left.');
@@ -138,7 +145,7 @@ export function attachClockwork({playSound, stopNotes, stopHearing, round = null
     }
     if (finalStep.carrying) {
       if (diffBear === 0) return 'Bobbin stopped right by Bear with the parcel.';
-      const passed = (finalStep.at - r.bear) * r.facing > 0;
+      const passed = (finalStep.at - r.bear) * (r.bear - r.start) > 0;
       return 'Bobbin stopped with the parcel, ' + steps(diffBear) + (passed ? ' past Bear.' : ' from Bear.');
     }
     if (typeof finalStep.parcel === 'number') {
@@ -267,7 +274,12 @@ export function attachClockwork({playSound, stopNotes, stopHearing, round = null
     renderCardRow();
   }
 
-  function resetCardPreview() {
+  function cardPromptLine() {
+    return round?.story?.page && round?.story?.market ? pack.cards.marketIntro : pack.cards.intro;
+  }
+
+  function resetCardPreview(message = null) {
+    stop();
     cardTrace = null;
     cardStepIdx = -1;
     cardRunDone = false;
@@ -275,9 +287,12 @@ export function attachClockwork({playSound, stopNotes, stopHearing, round = null
     pinEnabled = false;
     cardPose = initialCardPose(cardRound());
     paintCard(cardPose);
+    if (message !== null) sayCard(message, cardRoundDetail(cardRound()));
   }
 
   function enterCardMode() {
+    stop();
+    stopNotes();
     mode = 'cards';
     if (!cardInitialized) {
       cardInitialized = true;
@@ -286,32 +301,37 @@ export function attachClockwork({playSound, stopNotes, stopHearing, round = null
       const pinned = readCards(round?.story?.cards);
       if (pinned) {
         cardRow = [...pinned];
-        resetCardPreview();
+        resetCardPreview(pack.cards.pinnedIntro);
         controls();
-        say(pack.cards.pinnedIntro, cardRoundDetail(cardRound()));
       } else {
         cardRow = [];
-        resetCardPreview();
+        resetCardPreview(cardPromptLine());
         controls();
-        const intro = round?.story?.page && round?.story?.market ? pack.cards.marketIntro : pack.cards.intro;
-        say(intro, cardRoundDetail(cardRound()));
       }
       return;
     }
     controls();
     if (cardPose) paintCard(cardPose);
     else paintCard(initialCardPose(cardRound()));
-    say(pack.cards.intro, cardRoundDetail(cardRound()));
+    say(cardStatusLine || cardPromptLine(), cardStatusDetail || cardRoundDetail(cardRound()));
   }
 
   function enterWindMode() {
+    stop();
+    stopNotes();
     mode = 'wind';
     controls();
     describe();
     paint();
   }
 
-  function finishCardRun(trace) {
+  function appendContrastOnce(line) {
+    if (shownContrast) return line;
+    shownContrast = true;
+    return line + ' ' + pack.cards.contrast;
+  }
+
+  function finishCardRun(trace, finalStepPrefix = '') {
     cardRunning = false;
     cardStepping = false;
     cardRunDone = true;
@@ -332,13 +352,9 @@ export function attachClockwork({playSound, stopNotes, stopHearing, round = null
     };
     controls();
     paintCard(cardPose);
-    let summary = relativeSummary(r, finalStep);
-    let detail = '';
-    if (!shownContrast) {
-      shownContrast = true;
-      detail = pack.cards.contrast;
-    }
-    say(summary, detail);
+    const summary = relativeSummary(r, finalStep);
+    const combined = finalStepPrefix ? finalStepPrefix + ' ' + summary : summary;
+    sayCard(appendContrastOnce(combined), '');
     if (trace.result === 'delivered') {
       note(659, .42);
       note(988, .5);
@@ -363,11 +379,12 @@ export function attachClockwork({playSound, stopNotes, stopHearing, round = null
     controls();
     paintCard(cardPose);
     cardEventSound(step.event);
-    if (announceStep) say(stepOutcomeLine(step, idx));
+    if (announceStep) sayCard(stepOutcomeLine(step, idx));
   }
 
   function runCardRow() {
     if (cardRunning || cardStepping || cardExample) return;
+    stop();
     const r = cardRound();
     const trace = runCards(r, cardRow);
     if (!trace) return;
@@ -378,7 +395,7 @@ export function attachClockwork({playSound, stopNotes, stopHearing, round = null
       cardRunDone = false;
       cardPose = {...initialCardPose(r), result: 'sleep'};
       controls();
-      say(pack.cards.sleep, cardRoundDetail(r));
+      sayCard(appendContrastOnce(pack.cards.sleep), cardRoundDetail(r));
       playSound(190, 95, .24);
       animate(590, t => paintCard({...cardPose, t}));
       return;
@@ -387,7 +404,7 @@ export function attachClockwork({playSound, stopNotes, stopHearing, round = null
     if (reduced.matches) {
       if (trace.steps.length === 1) {
         applyCardStep(trace, 0, false);
-        finishCardRun(trace);
+        finishCardRun(trace, stepOutcomeLine(trace.steps[0], 0));
         return;
       }
       cardStepping = true;
@@ -401,7 +418,7 @@ export function attachClockwork({playSound, stopNotes, stopHearing, round = null
     pinEnabled = false;
     cardStepIdx = 0;
     controls();
-    say('Bobbin sets off.');
+    sayCard('Bobbin sets off.');
     const totalMs = CARD_STEP_MS * trace.steps.length;
     let lastIdx = -1;
     animate(totalMs, t => {
@@ -437,8 +454,9 @@ export function attachClockwork({playSound, stopNotes, stopHearing, round = null
     if (!cardStepping || !cardTrace) return;
     const nextIdx = cardStepIdx + 1;
     if (nextIdx >= cardTrace.steps.length - 1) {
-      applyCardStep(cardTrace, cardTrace.steps.length - 1, false);
-      finishCardRun(cardTrace);
+      const lastIdx = cardTrace.steps.length - 1;
+      applyCardStep(cardTrace, lastIdx, false);
+      finishCardRun(cardTrace, stepOutcomeLine(cardTrace.steps[lastIdx], lastIdx));
       cardGo.focus();
     } else {
       applyCardStep(cardTrace, nextIdx, true);
@@ -447,31 +465,64 @@ export function attachClockwork({playSound, stopNotes, stopHearing, round = null
 
   function showAllCards() {
     if (!cardStepping || !cardTrace) return;
-    finishCardRun(cardTrace);
+    const lastIdx = cardTrace.steps.length - 1;
+    finishCardRun(cardTrace, stepOutcomeLine(cardTrace.steps[lastIdx], lastIdx));
     cardGo.focus();
   }
 
   function showCardDemoStep(stepNum) {
+    stop();
     cardDemoStep = stepNum;
     const sample = pack.cards.sample;
     const entry = sample.steps[stepNum];
     const trace = runCards(sample, entry.row);
-    const finalStep = trace.steps.at(-1);
     cardDemoStrip.textContent = entry.row.map(c => CARD_LABELS[c]).join(' → ');
     controls();
-    paintCard({
-      at: finalStep.at,
-      position: finalStep.at,
-      bear: sample.bear,
-      facing: finalStep.facing,
-      carrying: finalStep.carrying,
-      parcel: finalStep.parcel,
-      event: finalStep.event,
-      result: trace.result,
-      t: 1,
-    });
     say(entry.line, 'An example. Your cards stay as you left them.');
-    note(stepNum === 0 ? 440 : 659);
+    const paintDemoFinal = () => {
+      const finalStep = trace.steps.at(-1);
+      paintCard({
+        at: finalStep.at,
+        position: finalStep.at,
+        bear: sample.bear,
+        facing: finalStep.facing,
+        carrying: finalStep.carrying,
+        parcel: finalStep.parcel,
+        event: finalStep.event,
+        result: trace.result,
+        t: 1,
+      });
+    };
+    if (reduced.matches) {
+      paintDemoFinal();
+      note(stepNum === 0 ? 440 : 659);
+      return;
+    }
+    let lastIdx = -1;
+    animate(CARD_STEP_MS * trace.steps.length, t => {
+      if (t >= 1) return paintDemoFinal();
+      const raw = t * trace.steps.length;
+      const idx = Math.min(trace.steps.length - 1, Math.floor(raw));
+      const localT = raw - idx;
+      const prev = idx === 0 ? initialCardPose(sample) : trace.steps[idx - 1];
+      const step = trace.steps[idx];
+      if (idx !== lastIdx) {
+        lastIdx = idx;
+        cardEventSound(step.event);
+      }
+      const pos = step.event === 'move' ? prev.at + (step.at - prev.at) * localT : step.at;
+      paintCard({
+        at: step.at,
+        position: pos,
+        bear: sample.bear,
+        facing: step.facing,
+        carrying: step.carrying,
+        parcel: step.parcel,
+        event: step.event,
+        result: null,
+        t: localT,
+      });
+    });
   }
 
   function toggleCardExample() {
@@ -482,7 +533,7 @@ export function attachClockwork({playSound, stopNotes, stopHearing, round = null
     if (!cardExample) {
       controls();
       paintCard(cardPose ?? initialCardPose(cardRound()));
-      say(pack.cards.intro, cardRoundDetail(cardRound()));
+      say(cardStatusLine || cardPromptLine(), cardStatusDetail || cardRoundDetail(cardRound()));
       help.focus();
       return;
     }
@@ -496,7 +547,7 @@ export function attachClockwork({playSound, stopNotes, stopHearing, round = null
     const temp = Boolean(isTemporary?.());
     if (!temp) save?.();
     shopSign(open.querySelector('canvas'), business, round.story.cards);
-    say(temp ? 'Pinned in the window for this visit!' : 'Pinned in the window!');
+    sayCard(temp ? 'Pinned in the window for this visit!' : 'Pinned in the window!');
     note(659, .22);
   }
 
@@ -670,7 +721,7 @@ export function attachClockwork({playSound, stopNotes, stopHearing, round = null
     if (addCode && cardRow.length < MAX_CARDS) {
       cardRow.push(addCode);
       selectedCard = cardRow.length - 1;
-      resetCardPreview();
+      resetCardPreview(cardPromptLine());
       controls();
       note(440 + cardRow.length * 25, .12);
       return;
@@ -686,7 +737,7 @@ export function attachClockwork({playSound, stopNotes, stopHearing, round = null
     if (button === moveEarlier && selectedCard > 0) {
       [cardRow[selectedCard - 1], cardRow[selectedCard]] = [cardRow[selectedCard], cardRow[selectedCard - 1]];
       selectedCard -= 1;
-      resetCardPreview();
+      resetCardPreview(cardPromptLine());
       controls();
       if (selectedCard === 0) rowEl.querySelector('[data-card-index="0"]')?.focus();
       return;
@@ -694,7 +745,7 @@ export function attachClockwork({playSound, stopNotes, stopHearing, round = null
     if (button === moveLater && selectedCard >= 0 && selectedCard < cardRow.length - 1) {
       [cardRow[selectedCard + 1], cardRow[selectedCard]] = [cardRow[selectedCard], cardRow[selectedCard + 1]];
       selectedCard += 1;
-      resetCardPreview();
+      resetCardPreview(cardPromptLine());
       controls();
       if (selectedCard === cardRow.length - 1) rowEl.querySelector(`[data-card-index="${selectedCard}"]`)?.focus();
       return;
@@ -702,7 +753,7 @@ export function attachClockwork({playSound, stopNotes, stopHearing, round = null
     if (button === takeOut && selectedCard >= 0 && selectedCard < cardRow.length) {
       cardRow.splice(selectedCard, 1);
       selectedCard = cardRow.length ? Math.min(selectedCard, cardRow.length - 1) : -1;
-      resetCardPreview();
+      resetCardPreview(cardPromptLine());
       controls();
       const focusTarget = selectedCard >= 0
         ? rowEl.querySelector(`[data-card-index="${selectedCard}"]`)
@@ -713,9 +764,8 @@ export function attachClockwork({playSound, stopNotes, stopHearing, round = null
     if (button === cardClear) {
       cardRow = [];
       selectedCard = -1;
-      resetCardPreview();
+      resetCardPreview(cardPromptLine());
       controls();
-      say(pack.cards.intro, cardRoundDetail(cardRound()));
       palette.querySelector('[data-add-card="forward"]')?.focus();
       return;
     }
@@ -724,9 +774,8 @@ export function attachClockwork({playSound, stopNotes, stopHearing, round = null
     if (button === cardAll) return showAllCards();
     if (button === cardAnother) {
       cardIndex = (cardIndex + 1) % pack.cards.rounds.length;
-      resetCardPreview();
+      resetCardPreview(cardPromptLine());
       controls();
-      say(pack.cards.intro, cardRoundDetail(cardRound()));
       note(523, .14);
       return;
     }
@@ -745,6 +794,7 @@ export function attachClockwork({playSound, stopNotes, stopHearing, round = null
     cardStepIdx = -1;
     cardRunning = cardStepping = cardRunDone = pinEnabled = shownContrast = cardExample = false;
     cardPose = null;
+    cardStatusLine = cardStatusDetail = '';
     const image = teddy = new Image();
     image.onload = () => {
       if (teddy === image && box.open && delivery && !frame && !example && !cardExample && !drag) {
@@ -776,6 +826,7 @@ export function attachClockwork({playSound, stopNotes, stopHearing, round = null
     cardInitialized = cardRunning = cardStepping = cardRunDone = pinEnabled = shownContrast = cardExample = false;
     cardRow = [];
     cardTrace = cardPose = null;
+    cardStatusLine = cardStatusDetail = '';
     selectedCard = cardStepIdx = -1;
     if (!open.hidden) open.focus();
   });

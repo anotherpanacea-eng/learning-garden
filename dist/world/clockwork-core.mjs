@@ -17,11 +17,18 @@ export function trip(at, bear, wind) {
   return {direction, distance, limit, end: at + direction * wind, result};
 }
 
+function isDenseCardRow(value, minLen, maxLen) {
+  if (!Array.isArray(value) || value.length < minLen || value.length > maxLen) return false;
+  for (let i = 0; i < value.length; i++) {
+    if (!Object.hasOwn(value, i) || !CARD_CODES.includes(value[i])) return false;
+  }
+  return true;
+}
+
 // Spec 675: whole-field lenient read for a pinned card row (1–8 valid codes).
 // Never filters or truncates a saved program into a different one.
 export function readCards(value) {
-  if (!Array.isArray(value) || value.length < 1 || value.length > MAX_CARDS) return;
-  if (!value.every(code => CARD_CODES.includes(code))) return;
+  if (!isDenseCardRow(value, 1, MAX_CARDS)) return;
   return [...value];
 }
 
@@ -32,7 +39,7 @@ export function runCards(round, row) {
   if (!validStop(start) || !validStop(bear) || start === bear) return null;
   if (initialFacing !== 1 && initialFacing !== -1) return null;
   if (initialParcel !== 'carried' && (!validStop(initialParcel) || initialParcel === bear)) return null;
-  if (!Array.isArray(row) || row.length > MAX_CARDS || !row.every(code => CARD_CODES.includes(code))) return null;
+  if (!isDenseCardRow(row, 0, MAX_CARDS)) return null;
   if (!row.length) return {steps: [], result: 'sleep'};
 
   let at = start;

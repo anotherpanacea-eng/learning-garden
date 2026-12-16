@@ -112,17 +112,25 @@ def play(page, context, origin):
     expect(help_btn).to_be_focused()
     expect(page.locator('#clockwork-row')).to_have_attribute('aria-label', 'Your cards: 1 give, 2 forward')
 
-    # Reduced motion manual stepping: Next card announces step 1, Next card finishes -> enables Pin
+    # Reduced motion manual stepping: Next card announces step 1, final Next card includes BOTH final card outcome & settled summary + VISIBLE contrast line
     page.locator('#clockwork-card-go').tap()
     expect(page.locator('#clockwork-card-next')).to_be_visible()
     expect(page.locator('#clockwork-status')).to_contain_text('Card 1')
     page.locator('#clockwork-card-next').tap()
-    expect(page.locator('#clockwork-status')).to_contain_text('clockwork with no computer inside')
+    visible_status = page.locator('#clockwork-status > span').first
+    expect(visible_status).to_contain_text('Card 2')
+    expect(visible_status).to_contain_text('clockwork with no computer inside')
     expect(pin).to_have_attribute('aria-disabled', 'false')
 
-    # Editing disables Pin until Go is pressed again
+    # Returning from Help restores settled status matching the displayed pose
+    help_btn.tap()
+    help_btn.tap()
+    expect(visible_status).to_contain_text('Card 2')
+
+    # Editing disables Pin until Go is pressed again, and resets status to match reset picture
     page.locator('[data-add-card="turn"]').tap()
     expect(pin).to_have_attribute('aria-disabled', 'true')
+    expect(visible_status).to_contain_text('Lay the cards')
     page.locator('#clockwork-take-out').tap()
     expect(pin).to_have_attribute('aria-disabled', 'true')
     # Animated run (no-preference): announces final state with no zero-based stop numbers
@@ -135,9 +143,14 @@ def play(page, context, origin):
     pin.tap()
     expect(page.locator('#clockwork-status')).to_contain_text('Pinned in the window!')
 
-    # Another parcel cycles rounds B -> C -> A keeping the row intact
+    # Another parcel cycles to Round B: single Turn card reports "2 steps from Bear" (never "past Bear")
     page.locator('#clockwork-card-another').tap()
     expect(page.locator('#clockwork-row')).to_have_attribute('aria-label', 'Your cards: 1 give, 2 forward')
+    page.locator('#clockwork-card-clear').tap()
+    page.locator('[data-add-card="turn"]').tap()
+    page.locator('#clockwork-card-go').tap()
+    expect(visible_status).to_contain_text('Card 1')
+    expect(visible_status).to_contain_text('2 steps from Bear')
     page.locator('#clockwork-card-another').tap()
     page.locator('#clockwork-card-another').tap()
     tap(page, 'Close toy')

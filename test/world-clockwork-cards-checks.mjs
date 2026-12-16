@@ -100,6 +100,12 @@ assert.equal(runCards(pack.cards.sample, ['forward', 'give']).result, 'delivered
 // 3. Invalid inputs return null; existing trip() unchanged
 assert.equal(runCards(roundA, Array(MAX_CARDS + 1).fill('forward')), null, '9 cards rejected');
 assert.equal(runCards(roundA, ['jump']), null, 'unknown card rejected');
+// Sparse arrays must not evade validation (Array.every skips holes)
+// eslint-disable-next-line no-sparse-arrays
+const sparse = ['give', , 'turn'];
+assert.equal(runCards(roundA, sparse), null, 'sparse card array rejected by runCards');
+assert.equal(readCards(sparse), undefined, 'sparse card array rejected by readCards');
+assert.equal(readStory({page: true, cards: sparse}).cards, undefined, 'sparse story.cards dropped by readStory');
 assert.equal(runCards({...roundA, start: 6}, ['forward']), null, 'stop 6 rejected');
 assert.equal(runCards({...roundA, start: 3, bear: 3}, ['forward']), null, 'start === bear rejected');
 assert.equal(runCards({...roundA, parcel: 3, bear: 3}, ['forward']), null, 'parcel === bear rejected');
