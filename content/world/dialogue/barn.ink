@@ -21,7 +21,7 @@ Can you help mend my barn roof before the next rain? #speaker:barn #line:barn.as
   -> direct_help
 
 === storm_story ===
-A gust tore the loose shingles right off during the night. #speaker:barn #line:barn.storm_1
+The dragons knocked our roof loose in the storm last night. #speaker:barn #line:barn.storm_1
 Everything inside is safe, but the rafters need a quick patch. #speaker:barn #line:barn.storm_2 #event:open.barn_request
 -> END
 

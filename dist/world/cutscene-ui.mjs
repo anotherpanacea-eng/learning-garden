@@ -1,14 +1,23 @@
-// Spec 682: Declarative cutscene UI presenter. Always skippable, reduced-motion safe, zero save mutation.
+// Spec 682: Declarative cutscene UI presenter wired to stage camera, actor walk, reaction, and sound cue adapters.
 import {createCutscenePlayer} from './cutscene-core.mjs';
 
 const byId = id => document.getElementById(id);
+
+function speakerDisplayName(speakersDoc, id) {
+  const entry = speakersDoc?.speakers?.[id];
+  if (typeof entry === 'string' && entry.trim()) return entry.trim();
+  if (entry && typeof entry.name === 'string' && entry.name.trim()) return entry.name.trim();
+  return id || 'Neighbour';
+}
 
 export function attachCutscene({
   read,
   stopHearing,
   playSound,
   reducedMotion,
+  stage = null,
   speakersUrl = './content/dialogue/speakers.json',
+  markersUrl = './content/cutscenes/markers.json',
 } = {}) {
   const strip = byId('cutscene-strip');
   const speakerEl = byId('cutscene-speaker');
@@ -21,6 +30,7 @@ export function attachCutscene({
 
   const cache = new Map();
   let speakersDoc = null;
+  let markersDoc = null;
   let player = null;
   let timer = null;
   let activeLine = null;
@@ -48,6 +58,7 @@ export function attachCutscene({
     loadGen++;
     clearTimer();
     stopHearing?.();
+    stage?.cancel?.();
     if (statusEl) statusEl.textContent = '';
     if (player && !player.done) player.skip();
     player = null;
@@ -60,12 +71,8 @@ export function attachCutscene({
     cb?.();
   }
 
-  function stepNote(step) {
-    if (step.type === 'camera') return `Looking toward ${step.target}…`;
-    if (step.type === 'walk') return `Walking to ${step.to}…`;
-    if (step.type === 'react') return `${speakersDoc?.speakers?.[step.actor]?.name ?? step.actor} celebrates!`;
-    if (step.type === 'wait') return 'A quiet moment…';
-    return '';
+  function resolveMarker(name) {
+    return stage?.resolveMarker?.(name, markersDoc) ?? null;
   }
 
   function runCurrent() {
@@ -82,8 +89,7 @@ export function attachCutscene({
       }
       if (step.type === 'line') {
         activeLine = step;
-        const meta = speakersDoc?.speakers?.[step.speaker];
-        speakerEl.textContent = meta?.name ?? step.speaker;
+        speakerEl.textContent = speakerDisplayName(speakersDoc, step.speaker);
         noteEl.textContent = '';
         lineEl.textContent = step.text;
         nextBtn.hidden = false;
@@ -94,14 +100,28 @@ export function attachCutscene({
       activeLine = null;
       nextBtn.hidden = true;
       hearBtn.hidden = true;
+      const instant = Boolean(step.instant || !step.ms || step.ms <= 0);
       if (step.type === 'sound') {
-        playSound?.(580);
+        if (stage?.sound) stage.sound(step.cue);
+        else playSound?.(580);
         player.advance();
         continue;
       }
-      const note = stepNote(step);
-      if (note) noteEl.textContent = note;
-      if (step.instant || !step.ms || step.ms <= 0) {
+      if (step.type === 'camera') {
+        const pt = resolveMarker(step.target);
+        stage?.camera?.(step.target, pt, instant ? 0 : step.ms);
+        noteEl.textContent = '';
+      } else if (step.type === 'walk') {
+        const pt = resolveMarker(step.to);
+        stage?.walk?.(step.actor, step.to, pt, instant ? 0 : step.ms);
+        noteEl.textContent = `${speakerDisplayName(speakersDoc, step.actor)} steps outside.`;
+      } else if (step.type === 'react') {
+        stage?.react?.(step.actor, step.pose, instant ? 0 : step.ms);
+        noteEl.textContent = `${speakerDisplayName(speakersDoc, step.actor)} cheers!`;
+      } else if (step.type === 'wait') {
+        noteEl.textContent = '';
+      }
+      if (instant) {
         player.advance();
         continue;
       }
@@ -131,12 +151,14 @@ export function attachCutscene({
     skipBtn.focus({preventScroll: true});
 
     try {
-      const [speakers, doc] = await Promise.all([
+      const [speakers, markers, doc] = await Promise.all([
         speakersDoc ? Promise.resolve(speakersDoc) : fetchJson(speakersUrl),
+        markersDoc ? Promise.resolve(markersDoc) : fetchJson(markersUrl),
         fetchJson(cutsceneUrl),
       ]);
       if (gen !== loadGen || !playing) return false;
       speakersDoc = speakers;
+      markersDoc = markers;
       const isReduced = Boolean(reducedMotion?.());
       player = createCutscenePlayer(doc, {reducedMotion: isReduced});
       runCurrent();
@@ -153,10 +175,18 @@ export function attachCutscene({
     finish();
   }
 
-  nextBtn?.addEventListener('click', () => {
+  function advanceLine() {
     if (!playing || !player || !activeLine) return;
     player.advance();
     runCurrent();
+  }
+
+  nextBtn?.addEventListener('click', advanceLine);
+  lineEl?.addEventListener('keydown', e => {
+    if ((e.key === 'Enter' || e.key === ' ') && playing && activeLine) {
+      e.preventDefault();
+      advanceLine();
+    }
   });
   skipBtn?.addEventListener('click', () => skip());
   hearBtn?.addEventListener('click', () => {

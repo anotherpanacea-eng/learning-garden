@@ -1,6 +1,6 @@
 /* Generated for dist/world by scripts/build-world-offline.mjs. */
 const generation = {
-  "fingerprint": "5a960f2774c04fed2f9522cf0d37b61d5b3f9e90e14b78cdcba7d5034eb32b79",
+  "fingerprint": "8ae475a117f2d938879b081bafedf3f8fd2d5d07f8bea0705709ea2d9f9b8d54",
   "assets": [
     [
       "../act-two-content.mjs",
@@ -184,7 +184,7 @@ const generation = {
     ],
     [
       "cauldron.mjs",
-      "94fc2591064dbb5a8d16230c5602d8223ff2a581d62b14182832f4147608a614"
+      "6f50a6f60fc39fdd43b19d53317ed7b231a238cf02b5eb2eb28359b14e9f6476"
     ],
     [
       "celebration.css",
@@ -236,7 +236,7 @@ const generation = {
     ],
     [
       "content/dialogue/barn.ink.json",
-      "9cd81aa27b2082d380cb10739e2f9bbc994bcda7f0c68b3958e8856601df8d95"
+      "87691e38dfed87aaed6a31617356d97cf9a9c5816e9f8d1052141b921138126e"
     ],
     [
       "content/dialogue/speakers.json",
@@ -272,7 +272,7 @@ const generation = {
     ],
     [
       "content/strings.en.json",
-      "c618b5fccff717c033f2e80e22aab36ae959fa6719c330e5c014b6106379a964"
+      "32d2b5ecbadb4f8ffe0f8621071430c88c06b897780857199a5824bd0a902967"
     ],
     [
       "content/supper.json",
@@ -308,15 +308,15 @@ const generation = {
     ],
     [
       "cutscene-ui.mjs",
-      "0fa13b05b5075bcf64ae2771c886c8fb9685d3f37481c58ffc29a3a94794e32d"
+      "ba0614923feec938ca78201f71f6008cf24cd04f87b0ce5b24392186dd264c91"
     ],
     [
       "dialogue-core.mjs",
-      "c3e2e6808ddc07e436ee6fc895fd0d22285f313cf3611f6965cfb4fcea1e470a"
+      "7ad3bd309182e2a4b7670c337a8b4586b2f4e6bbae375c70356ca12e69f24a05"
     ],
     [
       "dialogue-ui.mjs",
-      "47a663b30f6ef9ff7f9c97ae669b750cda5863dfbb305e1bb4b915e4dea2d441"
+      "16a695e9f93d55156a595e3148b4e0e87940266e63777cc4daa9c3933eda2bd7"
     ],
     [
       "dialogue.css",

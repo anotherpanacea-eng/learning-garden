@@ -84,17 +84,22 @@ def check_branches_cutscene_and_repaint(browser, origin):
     page.goto(origin + '/world/')
     walking['start_visit'](page)
 
-    # Open barn dialog and test Branch A + Escape + Mute + Branch B.
+    # Open barn dialog and verify resolved display speaker ('Farmer'), keyboard-only progression, Escape, Mute, and Branch B.
     reach(page, 264, 408, 'Talk to the neighbour')
     expect(page.locator('#barn-request')).to_be_visible()
-    page.locator('#barn-talk').click()
+    saved_before = page.evaluate('() => JSON.stringify(Object.entries(localStorage).sort())')
+    page.locator('#barn-talk').focus()
+    page.keyboard.press('Enter')
     expect(page.locator('#dialogue-strip')).to_be_visible()
+    expect(page.locator('#dialogue-speaker')).to_have_text('Farmer')
     expect(page.locator('#dialogue-text')).to_contain_text('Can you help mend my barn roof')
     assert page.evaluate('() => document.activeElement?.id') == 'dialogue-text'
 
-    # Mute preserves visible text.
+    # Trigger Hear then verify Mute preserves visible text and cancels active speech cleanly.
+    page.locator('#dialogue-hear').click()
     page.locator('#barn-request [data-mute-world]').click()
     expect(page.locator('#dialogue-text')).to_contain_text('Can you help mend my barn roof')
+    assert page.evaluate('() => !speechSynthesis.speaking')
 
     # Escape closes ONLY dialogue strip, returning focus to #barn-talk while #barn-request stays open.
     page.keyboard.press('Escape')
@@ -102,20 +107,23 @@ def check_branches_cutscene_and_repaint(browser, origin):
     expect(page.locator('#barn-request')).to_be_visible()
     assert page.evaluate('() => document.activeElement?.id') == 'barn-talk'
 
-    # Branch A -> open.barn_request focuses #barn-pictures.
-    page.locator('#barn-talk').click()
+    # Keyboard-only Branch A (Enter on focused dialogue text & choice) -> open.barn_request focuses #barn-pictures.
+    page.keyboard.press('Enter')
     expect(page.locator('#dialogue-text')).to_contain_text('Can you help mend my barn roof')
-    page.locator('#dialogue-next').click()
+    page.keyboard.press('Enter')
     choices = page.locator('#dialogue-choices button')
     expect(choices).to_have_count(2)
     assert_touch_target(choices.nth(0), 'choice-0')
-    choices.nth(0).click()
-    expect(page.locator('#dialogue-text')).to_contain_text('loose shingles')
-    page.locator('#dialogue-next').click()
+    page.keyboard.press('Enter')
+    expect(page.locator('#dialogue-text')).to_contain_text('dragons knocked our roof loose')
+    page.keyboard.press('Space')
     expect(page.locator('#dialogue-text')).to_contain_text('quick patch')
-    page.locator('#dialogue-next').click()
+    page.keyboard.press('Enter')
     expect(page.locator('#dialogue-strip')).to_be_hidden()
     assert page.evaluate('() => document.activeElement?.id') == 'barn-pictures'
+
+    # Dialogue leaves saved progress untouched.
+    assert page.evaluate('() => JSON.stringify(Object.entries(localStorage).sort())') == saved_before
 
     # Branch B -> open.barn_request focuses #barn-pictures.
     page.locator('#barn-talk').click()
@@ -178,10 +186,13 @@ def check_reduced_motion_and_offline(browser, origin):
     page.locator('#deliver-potion').click()
     page.get_by_role('button', name='Colour 1', exact=True).click()
     page.locator('#finish-repair').click()
+    # Reduced motion: cutscene skips straight to line step with resolved 'Farmer' display name and advances via Space/Enter on focused line.
     expect(page.locator('#cutscene-strip')).to_be_visible()
+    expect(page.locator('#cutscene-speaker')).to_have_text('Farmer')
     expect(page.locator('#cutscene-line')).to_contain_text('The roof holds tight. Thank you!')
+    assert page.evaluate('() => document.activeElement?.id') == 'cutscene-line'
     expect(page.locator('#cutscene-next')).to_be_visible()
-    page.locator('#cutscene-next').click()
+    page.keyboard.press('Space')
     expect(page.locator('#cutscene-strip')).to_be_hidden()
     assert not errors, errors
     rm_ctx.close()

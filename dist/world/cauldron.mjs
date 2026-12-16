@@ -648,11 +648,79 @@ export function attachCauldron(scene) {
       return false;
     },
   });
+  const cutsceneStage = (() => {
+    let walkRaf = 0;
+    const savedActorPos = new Map();
+    const cueMap = {
+      chime: () => playSound(660, 880, .18, 'pluck'),
+      supper_bell: () => playSound(523, 784, .22, 'pluck'),
+      cheer: () => playSound(587, 880, .2, 'peep'),
+    };
+    function resolveMarker(name, markersDoc) {
+      const def = markersDoc?.markers?.[name];
+      if (def?.relativeTo === 'valley.barn.position') {
+        return {x: valley.barn.position.x + (def.dx ?? 0), y: valley.barn.position.y + (def.dy ?? 0)};
+      }
+      const mapMarker = scene.farm?.markers?.[name];
+      if (mapMarker) return {x: mapMarker.x, y: mapMarker.y};
+      return null;
+    }
+    function stopWalk() {
+      if (walkRaf) { cancelAnimationFrame(walkRaf); walkRaf = 0; }
+    }
+    return {
+      resolveMarker,
+      camera(name, pt, ms) {
+        const cam = scene.cameras?.main;
+        if (!cam || !pt) return;
+        if (ms <= 0 || typeof cam.pan !== 'function') cam.centerOn?.(pt.x, pt.y);
+        else cam.pan(pt.x, pt.y, ms, 'Sine.easeInOut', true);
+      },
+      walk(actorId, toName, pt, ms) {
+        stopWalk();
+        const actor = actors.find(a => a.id === actorId);
+        if (!actor?.marker || !pt) return;
+        if (!savedActorPos.has(actorId)) savedActorPos.set(actorId, {x: actor.marker.x, y: actor.marker.y});
+        if (ms <= 0) {
+          actor.marker.setPosition?.(pt.x, pt.y);
+          return;
+        }
+        const startX = actor.marker.x, startY = actor.marker.y;
+        const t0 = performance.now();
+        const tick = now => {
+          const p = Math.min(1, (now - t0) / ms);
+          actor.marker.setPosition?.(startX + (pt.x - startX) * p, startY + (pt.y - startY) * p);
+          if (p < 1) walkRaf = requestAnimationFrame(tick);
+          else walkRaf = 0;
+        };
+        walkRaf = requestAnimationFrame(tick);
+      },
+      react(actorId) {
+        actors.find(a => a.id === actorId)?.cheer?.();
+      },
+      sound(cue) {
+        if (muted) return;
+        (cueMap[cue] ?? (() => playSound(580)))();
+      },
+      cancel() {
+        stopWalk();
+        for (const [actorId, pos] of savedActorPos.entries()) {
+          actors.find(a => a.id === actorId)?.marker?.setPosition?.(pos.x, pos.y);
+        }
+        savedActorPos.clear();
+        if (scene.hero && scene.cameras?.main?.startFollow) {
+          scene.cameras.main.panEffect?.reset?.();
+          scene.cameras.main.startFollow(scene.hero, true, 0.14, 0.14);
+        }
+      },
+    };
+  })();
   const cutscene = attachCutscene({
     read,
     stopHearing,
     playSound,
     reducedMotion: () => scene.still.matches,
+    stage: cutsceneStage,
   });
   byId('barn-talk').addEventListener('click', () => {
     if (!request.open || requestId !== 'barn') return;

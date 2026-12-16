@@ -138,8 +138,9 @@ the parcel, supper, map and Pip’s visits. Bella reads destinations, instructio
 and ingredient amounts. The game selects locally edited excerpts of
 those performances. No player speech or data was used.
 
-inkjs 2.4.0
-Copyright (c) 2016 Yannick Lohse and inkjs contributors
+inkjs 2.4.0 (tag v2.4.0)
+Copyright (c) 2017 inkle Ltd.
+Copyright (c) 2017 inkjs contributors (see AUTHORS)
 https://github.com/y-lohse/inkjs (npm package inkjs@2.4.0)
 The world dialogue runtime distributes the unmodified dist/ink.mjs browser
 runtime from inkjs@2.4.0 at dist/world/vendor/ink.mjs under the MIT license

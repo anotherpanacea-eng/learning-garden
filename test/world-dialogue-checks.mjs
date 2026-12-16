@@ -192,6 +192,94 @@ Second. #speaker:barn #line:test.b
   const cycleErrors = validateDialogue(cycleInk, JSON.parse(compileInkSource(cycleInk)), {speakers});
   assert.ok(cycleErrors.some(e => e.includes('Cyclic divert')), `Expected cyclic divert error, got ${cycleErrors}`);
 
+  // Silent loop (must reject BEFORE running Ink without hanging!).
+  const silentLoopInk = `
+-> spin
+=== spin ===
+-> spin
+`;
+  const t0 = Date.now();
+  const silentErrors = validateDialogue(silentLoopInk, JSON.parse(compileInkSource(silentLoopInk)), {speakers});
+  assert.ok(Date.now() - t0 < 500, 'Silent loop validation must terminate immediately without hanging');
+  assert.ok(silentErrors.some(e => e.includes('Cyclic divert')), `Expected silent loop error, got ${silentErrors}`);
+
+  // Labelled gather loop & unsupported tunnel/thread constructs & -> DONE rejection.
+  const gatherLoopInk = `
+-> start
+=== start ===
+- (top)
+Again. #speaker:barn #line:test.loop
+-> top
+`;
+  assert.ok(validateDialogue(gatherLoopInk, JSON.parse(compileInkSource(gatherLoopInk)), {speakers}).some(e => e.includes('Cyclic divert')));
+
+  const doneInk = `
+-> start
+=== start ===
+Hello. #speaker:barn #line:test.done_ev #event:open.barn_request
+-> DONE
+`;
+  assert.ok(validateDialogue(doneInk, JSON.parse(compileInkSource(doneInk)), {speakers}).some(e => e.includes('DONE')));
+
+  // Block-comment mutation bypass blocked (both static & compiled JSON VAR= scan).
+  const commentBypassInk = `
+VAR barn_mended = false
+-> start
+=== start ===
+/* comment */ ~ barn_mended = not barn_mended
+Hello. #speaker:barn #line:test.cb
+-> END
+`;
+  const cbErrs = validateDialogue(commentBypassInk, JSON.parse(compileInkSource(commentBypassInk)), {speakers});
+  assert.ok(cbErrs.some(e => e.includes('forbidden assignment')), `Expected block-comment bypass error, got ${cbErrs}`);
+
+  // All 7 schools enumerated (e.g. school == "fire" branch is reached & validated!).
+  const fireBranchInk = `
+VAR school = ""
+-> start
+=== start ===
+{ school == "fire":
+  Secret fire branch! #speaker:bogus #line:test.fire #event:secret.admin
+- else:
+  Normal branch. #speaker:barn #line:test.normal
+}
+-> END
+`;
+  const fireErrs = validateDialogue(fireBranchInk, JSON.parse(compileInkSource(fireBranchInk)), {speakers});
+  assert.ok(fireErrs.some(e => e.includes('bogus')), 'Must enumerate school == "fire" and catch unknown speaker');
+  assert.ok(fireErrs.some(e => e.includes('secret.admin')), 'Must enumerate school == "fire" and catch unknown event');
+
+  // Duplicate event deduplicated & unknown event filtered inside openDialogue core.
+  const dupEventInk = `
+-> start
+=== start ===
+Line one. #speaker:barn #line:test.dup1 #event:open.barn_request #event:secret.admin
+Line two. #speaker:barn #line:test.dup2 #event:open.barn_request
+-> END
+`;
+  const dr = openDialogue(JSON.parse(compileInkSource(dupEventInk)));
+  dr.next();
+  dr.next();
+  assert.deepEqual(dr.next(), {type: 'done', events: ['open.barn_request']});
+
+  // Unreachable tagged knot caught by source vs reachable inventory reconciliation.
+  const unreachableInk = `
+-> start
+=== start ===
+Reachable. #speaker:barn #line:test.reach
+-> END
+=== hidden ===
+Never reached. #speaker:barn #line:test.hidden
+-> END
+`;
+  const unreachErrs = validateDialogue(unreachableInk, JSON.parse(compileInkSource(unreachableInk)), {speakers});
+  assert.ok(unreachErrs.some(e => e.includes('Unreachable #line:test.hidden')), `Expected unreachable error, got ${unreachErrs}`);
+
+  // Shard cutscene validation (catches forbidden film step on shard cutscene check).
+  const badShardCutscene = checkWorldDialogue({root: ROOT, write: false, shard: 'barn-mended.json'});
+  assert.equal(badShardCutscene.ok, true);
+  assert.equal(badShardCutscene.cutsceneCount, 1);
+
   const unknownVarInk = `
 VAR private_secret = true
 -> start

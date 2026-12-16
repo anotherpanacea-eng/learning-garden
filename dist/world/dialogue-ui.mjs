@@ -3,6 +3,13 @@ import {ALLOWED_EVENTS, openDialogue, projectWorldVars} from './dialogue-core.mj
 
 const byId = id => document.getElementById(id);
 
+function speakerDisplayName(speakersDoc, id) {
+  const entry = speakersDoc?.speakers?.[id];
+  if (typeof entry === 'string' && entry.trim()) return entry.trim();
+  if (entry && typeof entry.name === 'string' && entry.name.trim()) return entry.name.trim();
+  return id || 'Neighbour';
+}
+
 export function attachDialogue({
   read,
   stopHearing,
@@ -85,8 +92,7 @@ export function attachDialogue({
     const step = runner.next();
     if (step.type === 'line') {
       activeLine = step;
-      const meta = speakersDoc?.speakers?.[step.speaker];
-      speakerEl.textContent = meta?.name ?? step.speaker ?? 'Neighbour';
+      speakerEl.textContent = speakerDisplayName(speakersDoc, step.speaker);
       textEl.textContent = step.text;
       choicesEl.replaceChildren();
       choicesEl.hidden = true;
@@ -141,7 +147,7 @@ export function attachDialogue({
       return true;
     } catch {
       if (gen !== loadGen || !openState) return false;
-      speakerEl.textContent = 'Barn';
+      speakerEl.textContent = 'Farmer';
       textEl.textContent = 'Conversation isn’t ready right now.';
       nextBtn.hidden = true;
       hearBtn.hidden = true;
@@ -156,6 +162,12 @@ export function attachDialogue({
     if (!openState || !activeLine) return;
     const cues = activeLine.lineId ? [activeLine.lineId] : [];
     void read?.(cues, activeLine.text, statusEl);
+  });
+  textEl?.addEventListener('keydown', e => {
+    if ((e.key === 'Enter' || e.key === ' ') && openState && activeLine && !nextBtn.hidden) {
+      e.preventDefault();
+      renderStep();
+    }
   });
 
   return {

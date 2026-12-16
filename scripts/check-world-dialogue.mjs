@@ -1,5 +1,5 @@
-// Spec 682: deterministic offline Ink compiler, bidirectional catalog parity, cutscene validator, and child-copy check.
-import {readdirSync, readFileSync, writeFileSync} from 'node:fs';
+// Spec 682: deterministic offline Ink compiler, bidirectional catalog parity, orphan check, shard cutscene validation, and child-copy check.
+import {existsSync, readdirSync, readFileSync, writeFileSync} from 'node:fs';
 import {basename, resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {Compiler} from './vendor/ink-full.mjs';
@@ -54,9 +54,37 @@ export function checkWorldDialogue({
   const stringsPath = resolve(root, 'dist/world/content/strings.en.json');
 
   const inkFiles = readdirSync(inkDir).filter(f => f.endsWith('.ink')).sort();
-  const targetInkFiles = shard ? inkFiles.filter(f => f === basename(shard)) : inkFiles;
-  if (shard && targetInkFiles.length === 0) {
-    return {ok: false, errors: [`Shard file not found in content/world/dialogue/: ${shard}`], lines: 0};
+  const cutsceneFiles = readdirSync(cutsceneDir)
+    .filter(f => f.endsWith('.json') && f !== 'markers.json')
+    .sort();
+
+  // Support shard validation for either an .ink script (plus matching-prefix cutscenes) or a cutscene .json file.
+  let targetInkFiles = inkFiles;
+  let targetCutscenes = cutsceneFiles;
+  if (shard) {
+    const base = basename(shard);
+    if (base.endsWith('.json')) {
+      targetInkFiles = [];
+      targetCutscenes = cutsceneFiles.filter(f => f === base);
+      if (targetCutscenes.length === 0) {
+        return {ok: false, errors: [`Shard cutscene file not found in dist/world/content/cutscenes/: ${shard}`], lines: 0};
+      }
+    } else {
+      targetInkFiles = inkFiles.filter(f => f === base);
+      if (targetInkFiles.length === 0) {
+        return {ok: false, errors: [`Shard file not found in content/world/dialogue/: ${shard}`], lines: 0};
+      }
+      const prefix = base.replace(/\.ink$/, '');
+      targetCutscenes = cutsceneFiles.filter(f => f === `${prefix}.json` || f.startsWith(`${prefix}-`));
+    }
+  } else {
+    // Full-tree check: reject orphan compiled .ink.json files with no source .ink.
+    const expectedCompiled = new Set(inkFiles.map(f => f.replace(/\.ink$/, '.ink.json')));
+    for (const f of readdirSync(compiledDir).filter(n => n.endsWith('.ink.json')).sort()) {
+      if (!expectedCompiled.has(f)) {
+        errors.push(`Orphan compiled Ink file dist/world/content/dialogue/${f} has no matching .ink source`);
+      }
+    }
   }
 
   const allStrings = new Map();
@@ -87,11 +115,12 @@ export function checkWorldDialogue({
     const compiledJson = JSON.parse(compiledText);
     const valErrors = validateDialogue(sourceText, compiledJson, {speakers: speakersDoc, allowedEvents});
     for (const e of valErrors) errors.push(`${file}: ${e}`);
+    if (valErrors.length > 0) continue;
 
     const extracted = extractDialogueStrings(compiledJson, sourceText);
     for (const [lineId, text] of Object.entries(extracted)) {
-      if (allStrings.has(lineId) && allStrings.get(lineId) !== text) {
-        errors.push(`Duplicate conflicting line id '${lineId}' in ${file}`);
+      if (allStrings.has(lineId)) {
+        errors.push(`Duplicate line id '${lineId}' across dialogue scripts (in ${file})`);
       }
       allStrings.set(lineId, text);
       const copyFlags = scanCopySource(text, {path: `content/world/dialogue/${file}#${lineId}`});
@@ -99,24 +128,21 @@ export function checkWorldDialogue({
     }
   }
 
-  const cutsceneFiles = readdirSync(cutsceneDir)
-    .filter(f => f.endsWith('.json') && f !== 'markers.json')
-    .sort();
-  if (!shard) {
-    for (const file of cutsceneFiles) {
-      const doc = JSON.parse(readFileSync(resolve(cutsceneDir, file), 'utf8'));
-      for (const step of doc.steps ?? []) {
-        if (step?.type === 'line' && typeof step.line === 'string' && typeof step.text === 'string') {
-          if (allStrings.has(step.line) && allStrings.get(step.line) !== step.text) {
-            errors.push(`Cutscene ${file} line '${step.line}' conflicts with dialogue text`);
-          }
-          allStrings.set(step.line, step.text);
-          const copyFlags = scanCopySource(step.text, {path: `dist/world/content/cutscenes/${file}#${step.line}`});
-          for (const flag of copyFlags) errors.push(`Child-copy flag in ${file} (${step.line}): ${flag.rule ?? flag.message ?? JSON.stringify(flag)}`);
+  for (const file of targetCutscenes) {
+    const doc = JSON.parse(readFileSync(resolve(cutsceneDir, file), 'utf8'));
+    for (const step of doc.steps ?? []) {
+      if (step?.type === 'line' && typeof step.line === 'string' && typeof step.text === 'string') {
+        if (allStrings.has(step.line)) {
+          errors.push(`Duplicate line id '${step.line}' in cutscene ${file}`);
         }
+        allStrings.set(step.line, step.text);
+        const copyFlags = scanCopySource(step.text, {path: `dist/world/content/cutscenes/${file}#${step.line}`});
+        for (const flag of copyFlags) errors.push(`Child-copy flag in ${file} (${step.line}): ${flag.rule ?? flag.message ?? JSON.stringify(flag)}`);
       }
     }
+  }
 
+  if (!shard) {
     const expectedCatalog = Object.fromEntries(
       [...allStrings.entries()].sort(([a], [b]) => a < b ? -1 : a > b ? 1 : 0)
     );
@@ -132,7 +158,6 @@ export function checkWorldDialogue({
       errors.push('Missing or unreadable dist/world/content/strings.en.json');
     }
 
-    // Strict bidirectional parity between expectedCatalog and strings.en.json.
     for (const [id, text] of Object.entries(expectedCatalog)) {
       if (!Object.hasOwn(committedStrings, id)) errors.push(`strings.en.json missing key '${id}'`);
       else if (committedStrings[id] !== text) errors.push(`strings.en.json mismatch for '${id}'`);
@@ -145,14 +170,29 @@ export function checkWorldDialogue({
       }
     }
 
-    for (const file of cutsceneFiles) {
+    for (const file of targetCutscenes) {
       const doc = JSON.parse(readFileSync(resolve(cutsceneDir, file), 'utf8'));
       const cErrors = validateCutscene(doc, {markers, strings: committedStrings, speakers: speakersDoc});
       for (const e of cErrors) errors.push(`${file}: ${e}`);
     }
+  } else {
+    const shardStrings = Object.fromEntries(allStrings.entries());
+    const committedStrings = existsSync(stringsPath) ? JSON.parse(readFileSync(stringsPath, 'utf8')) : {};
+    const mergedStrings = {...committedStrings, ...shardStrings};
+    for (const file of targetCutscenes) {
+      const doc = JSON.parse(readFileSync(resolve(cutsceneDir, file), 'utf8'));
+      const cErrors = validateCutscene(doc, {markers, strings: mergedStrings, speakers: speakersDoc});
+      for (const e of cErrors) errors.push(`${file}: ${e}`);
+    }
   }
 
-  return {ok: errors.length === 0, errors, lines: allStrings.size, inkCount: targetInkFiles.length, cutsceneCount: shard ? 0 : cutsceneFiles.length};
+  return {
+    ok: errors.length === 0,
+    errors,
+    lines: allStrings.size,
+    inkCount: targetInkFiles.length,
+    cutsceneCount: targetCutscenes.length,
+  };
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
