@@ -1,0 +1,220 @@
+{
+  "inkVersion": 21,
+  "listDefs": {},
+  "root": [
+    [
+      {
+        "->": "start"
+      },
+      [
+        "done",
+        {
+          "#n": "g-0"
+        }
+      ],
+      null
+    ],
+    "done",
+    {
+      "dot_landing": [
+        "^Dot checks every boat that ties up here, looking for letters from down the river. ",
+        "#",
+        "^speaker:otter ",
+        "/#",
+        "#",
+        "^line:ferry.shore_dot",
+        "/#",
+        "\n",
+        "end",
+        null
+      ],
+      "ferry_mail_done": [
+        "^Dot got the letter safe and dry! Now the ferry flag flies high over the crossing. ",
+        "#",
+        "^speaker:dot ",
+        "/#",
+        "#",
+        "^line:ferry.mail_1",
+        "/#",
+        "\n",
+        "end",
+        null
+      ],
+      "ferry_page": [
+        "^Once the skiff floats, I saved you the front seat! We can cross to the island whenever you like. ",
+        "#",
+        "^speaker:otter ",
+        "/#",
+        "#",
+        "^line:ferry.page_1",
+        "/#",
+        "\n",
+        "end",
+        null
+      ],
+      "ferry_shore": [
+        [
+          "^The little skiff bobs at the jetty, waiting for a dry patch and a bright pennant! ",
+          "#",
+          "^speaker:otter ",
+          "/#",
+          "#",
+          "^line:ferry.shore_1",
+          "/#",
+          "\n",
+          "ev",
+          "str",
+          "^What is out on the island? ",
+          "#",
+          "^line:ferry.choice.island",
+          "/#",
+          "/str",
+          "/ev",
+          {
+            "*": ".^.c-0",
+            "flg": 4
+          },
+          "ev",
+          "str",
+          "^Who waits by the landing? ",
+          "#",
+          "^line:ferry.choice.dot",
+          "/#",
+          "/str",
+          "/ev",
+          {
+            "*": ".^.c-1",
+            "flg": 4
+          },
+          {
+            "c-0": [
+              "\n",
+              {
+                "->": "island_hint"
+              },
+              null
+            ],
+            "c-1": [
+              "\n",
+              {
+                "->": "dot_landing"
+              },
+              null
+            ]
+          }
+        ],
+        null
+      ],
+      "global decl": [
+        "ev",
+        false,
+        {
+          "VAR=": "mail_delivered"
+        },
+        false,
+        {
+          "VAR=": "story_page"
+        },
+        "/ev",
+        "end",
+        null
+      ],
+      "island_hint": [
+        "^Tall reeds, warm stones, and a nest that hums softly when the wind is calm. ",
+        "#",
+        "^speaker:otter ",
+        "/#",
+        "#",
+        "^line:ferry.shore_island",
+        "/#",
+        "\n",
+        "end",
+        null
+      ],
+      "start": [
+        "ev",
+        {
+          "VAR?": "mail_delivered"
+        },
+        "/ev",
+        [
+          {
+            "->": ".^.b",
+            "c": true
+          },
+          {
+            "b": [
+              "\n",
+              {
+                "->": "ferry_mail_done"
+              },
+              {
+                "->": "start.5"
+              },
+              null
+            ]
+          }
+        ],
+        [
+          {
+            "->": ".^.b"
+          },
+          {
+            "b": [
+              "\n",
+              "ev",
+              {
+                "VAR?": "story_page"
+              },
+              "/ev",
+              [
+                {
+                  "->": ".^.b",
+                  "c": true
+                },
+                {
+                  "b": [
+                    "\n",
+                    {
+                      "->": "ferry_page"
+                    },
+                    {
+                      "->": ".^.^.^.6"
+                    },
+                    null
+                  ]
+                }
+              ],
+              [
+                {
+                  "->": ".^.b"
+                },
+                {
+                  "b": [
+                    "\n",
+                    {
+                      "->": "ferry_shore"
+                    },
+                    {
+                      "->": ".^.^.^.6"
+                    },
+                    null
+                  ]
+                }
+              ],
+              "nop",
+              "\n",
+              {
+                "->": "start.5"
+              },
+              null
+            ]
+          }
+        ],
+        "nop",
+        "\n",
+        null
+      ]
+    }
+  ]
+}

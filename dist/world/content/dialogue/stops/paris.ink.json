@@ -1,0 +1,220 @@
+{
+  "inkVersion": 21,
+  "listDefs": {},
+  "root": [
+    [
+      {
+        "->": "start"
+      },
+      [
+        "done",
+        {
+          "#n": "g-0"
+        }
+      ],
+      null
+    ],
+    "done",
+    {
+      "global decl": [
+        "ev",
+        false,
+        {
+          "VAR=": "story_page"
+        },
+        false,
+        {
+          "VAR=": "story_celebrated"
+        },
+        "/ev",
+        "end",
+        null
+      ],
+      "paris_celebrated": [
+        "^The whole valley is asking how rivers behave! My archive shelves stay open for every chapter ahead. ",
+        "#",
+        "^speaker:lucie ",
+        "/#",
+        "#",
+        "^line:paris.celebrated_1",
+        "/#",
+        "\n",
+        "end",
+        null
+      ],
+      "paris_glass": [
+        "^Of course! Look for the boat, the wooden railing, and the faces watching from the windows. ",
+        "#",
+        "^speaker:lucie ",
+        "/#",
+        "#",
+        "^line:paris.stall_glass",
+        "/#",
+        "\n",
+        "end",
+        null
+      ],
+      "paris_page": [
+        "^Bring your questions from Willowbank whenever you like — comparing a real picture with a date card tells you what each clue can answer. ",
+        "#",
+        "^speaker:lucie ",
+        "/#",
+        "#",
+        "^line:paris.page_1",
+        "/#",
+        "\n",
+        "end",
+        null
+      ],
+      "paris_stall": [
+        [
+          "^Mind the cat asleep on the ledger! Here at the bookstall we keep photographs and dates from real rivers far away. ",
+          "#",
+          "^speaker:lucie ",
+          "/#",
+          "#",
+          "^line:paris.stall_1",
+          "/#",
+          "\n",
+          "ev",
+          "str",
+          "^Is Paris near Willowbank? ",
+          "#",
+          "^line:paris.choice.where",
+          "/#",
+          "/str",
+          "/ev",
+          {
+            "*": ".^.c-0",
+            "flg": 4
+          },
+          "ev",
+          "str",
+          "^Can I use the magnifying glass? ",
+          "#",
+          "^line:paris.choice.glass",
+          "/#",
+          "/str",
+          "/ev",
+          {
+            "*": ".^.c-1",
+            "flg": 4
+          },
+          {
+            "c-0": [
+              "\n",
+              {
+                "->": "paris_where"
+              },
+              null
+            ],
+            "c-1": [
+              "\n",
+              {
+                "->": "paris_glass"
+              },
+              null
+            ]
+          }
+        ],
+        null
+      ],
+      "paris_where": [
+        "^No — Paris is a real city far across the map, and our 1910 flood photograph is real history, kept separate from Willowbank tales. ",
+        "#",
+        "^speaker:lucie ",
+        "/#",
+        "#",
+        "^line:paris.stall_where",
+        "/#",
+        "\n",
+        "end",
+        null
+      ],
+      "start": [
+        "ev",
+        {
+          "VAR?": "story_celebrated"
+        },
+        "/ev",
+        [
+          {
+            "->": ".^.b",
+            "c": true
+          },
+          {
+            "b": [
+              "\n",
+              {
+                "->": "paris_celebrated"
+              },
+              {
+                "->": "start.5"
+              },
+              null
+            ]
+          }
+        ],
+        [
+          {
+            "->": ".^.b"
+          },
+          {
+            "b": [
+              "\n",
+              "ev",
+              {
+                "VAR?": "story_page"
+              },
+              "/ev",
+              [
+                {
+                  "->": ".^.b",
+                  "c": true
+                },
+                {
+                  "b": [
+                    "\n",
+                    {
+                      "->": "paris_page"
+                    },
+                    {
+                      "->": ".^.^.^.6"
+                    },
+                    null
+                  ]
+                }
+              ],
+              [
+                {
+                  "->": ".^.b"
+                },
+                {
+                  "b": [
+                    "\n",
+                    {
+                      "->": "paris_stall"
+                    },
+                    {
+                      "->": ".^.^.^.6"
+                    },
+                    null
+                  ]
+                }
+              ],
+              "nop",
+              "\n",
+              {
+                "->": "start.5"
+              },
+              null
+            ]
+          }
+        ],
+        "nop",
+        "\n",
+        null
+      ]
+    }
+  ]
+}

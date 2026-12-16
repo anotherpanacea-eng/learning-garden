@@ -1,0 +1,251 @@
+// Wave 3 PR D1: standalone Spec-682-conformant validator for Acts I-II 10-stop Ink dialogue & cutscene pack.
+// Runs offline on main with zero external packages; automatically runs live inkjs compilation if scripts/vendor/ink-full.mjs is present.
+import {existsSync, readdirSync, readFileSync} from 'node:fs';
+import {resolve} from 'node:path';
+import {fileURLToPath, pathToFileURL} from 'node:url';
+import {scanCopySource} from './check-child-copy.mjs';
+
+const ROOT = fileURLToPath(new URL('../', import.meta.url));
+const ALLOWED_WORLD_VARS = new Set([
+  'barn_mended', 'school', 'story_page', 'story_celebrated',
+  'mail_delivered', 'quay_kept', 'story_market', 'story_birthday',
+]);
+const ALLOWED_EVENTS = new Set(['open.barn_request']);
+const LINE_ID_RE = /^[a-z0-9]+(?:\.[a-z0-9_]+)+$/;
+const AUTO_LIMITS = {
+  camera: {min: 0, max: 5000},
+  walk: {min: 1, max: 8000},
+  react: {min: 0, max: 3000},
+  wait: {min: 1, max: 5000},
+};
+
+function sortKeys(v) {
+  if (Array.isArray(v)) return v.map(sortKeys);
+  if (v && typeof v === 'object') {
+    return Object.fromEntries(Object.keys(v).sort().map(k => [k, sortKeys(v[k])]));
+  }
+  return v;
+}
+
+function collectStringsInJson(node, out) {
+  if (typeof node === 'string') { out.push(node); return; }
+  if (Array.isArray(node)) { for (const x of node) collectStringsInJson(x, out); return; }
+  if (node && typeof node === 'object') { for (const x of Object.values(node)) collectStringsInJson(x, out); }
+}
+
+function checkInkStatic(file, src, speakers, errors) {
+  const lines = src.split(/\r?\n/);
+  const extracted = new Map();
+  const adj = new Map([['__root__', new Set()]]);
+  let currentNode = '__root__';
+  const knots = new Set();
+
+  for (let i = 0; i < lines.length; i++) {
+    const raw = lines[i].replace(/\/\/.*$/, '').trim();
+    if (!raw) continue;
+    const varDecl = raw.match(/^VAR\s+([A-Za-z_][A-Za-z0-9_]*)\s*=/);
+    if (varDecl) {
+      if (!ALLOWED_WORLD_VARS.has(varDecl[1])) {
+        errors.push(`${file}:${i + 1}: disallowed world variable '${varDecl[1]}'`);
+      }
+      continue;
+    }
+    const assign = raw.match(/^~\s*([A-Za-z_][A-Za-z0-9_]*)\s*(?:\+|-|\*|\/)?=/);
+    if (assign && ALLOWED_WORLD_VARS.has(assign[1])) {
+      errors.push(`${file}:${i + 1}: forbidden assignment to imported world variable '${assign[1]}'`);
+      continue;
+    }
+    const knotMatch = raw.match(/^={2,}\s*([A-Za-z_][A-Za-z0-9_]*)\s*=*$/);
+    if (knotMatch) {
+      currentNode = knotMatch[1];
+      knots.add(currentNode);
+      if (!adj.has(currentNode)) adj.set(currentNode, new Set());
+      continue;
+    }
+    if (/^[{}]|^-\s*else\s*:/.test(raw)) continue;
+    if (/^->\s*/.test(raw)) {
+      const m = raw.match(/^->\s*([A-Za-z_][A-Za-z0-9_.]*)$/);
+      if (m && m[1] !== 'END' && m[1] !== 'DONE') adj.get(currentNode).add(m[1]);
+      continue;
+    }
+    if (/^[+*]\s*\[/.test(raw)) {
+      const cm = raw.match(/^[+*]\s*\[(.*?)\s+#line:([a-z0-9]+(?:\.[a-z0-9_]+)+)\s*\]$/);
+      if (!cm) {
+        errors.push(`${file}:${i + 1}: choice missing valid inline #line:<id> inside brackets`);
+      } else {
+        extracted.set(cm[2], cm[1].trim());
+      }
+      continue;
+    }
+    // Spoken dialogue line
+    const tags = raw.split('#').map(s => s.trim());
+    const text = tags.shift();
+    if (!text) continue;
+    let speaker = null;
+    let lineId = null;
+    for (const tag of tags) {
+      if (tag.startsWith('speaker:')) speaker = tag.slice('speaker:'.length).trim();
+      else if (tag.startsWith('line:')) lineId = tag.slice('line:'.length).trim();
+      else if (tag.startsWith('event:')) {
+        const ev = tag.slice('event:'.length).trim();
+        if (!ALLOWED_EVENTS.has(ev)) errors.push(`${file}:${i + 1}: disallowed event '${ev}'`);
+      }
+    }
+    if (!speaker || !speakers.has(speaker)) errors.push(`${file}:${i + 1}: unknown or missing #speaker '${speaker}'`);
+    if (!lineId || !LINE_ID_RE.test(lineId)) errors.push(`${file}:${i + 1}: missing or invalid #line:<id>`);
+    else extracted.set(lineId, text);
+  }
+
+  // Verify divert targets exist and graph is acyclic (3-color DFS)
+  for (const [from, targets] of adj.entries()) {
+    for (const t of targets) {
+      if (!knots.has(t)) errors.push(`${file}: divert target '${t}' from '${from}' not found`);
+    }
+  }
+  const color = new Map();
+  function dfs(node, trail) {
+    color.set(node, 1);
+    for (const next of adj.get(node) ?? []) {
+      if (color.get(next) === 1) errors.push(`${file}: cyclic divert ${[...trail, next].join(' -> ')}`);
+      else if (!color.get(next)) dfs(next, [...trail, next]);
+    }
+    color.set(node, 2);
+  }
+  for (const node of adj.keys()) if (!color.get(node)) dfs(node, [node]);
+
+  return extracted;
+}
+
+function checkCutscene(file, doc, markers, speakers, catalog, errors) {
+  if (doc.skippable !== true) errors.push(`${file}: skippable must be true`);
+  if (!Number.isInteger(doc.maxDurationMs) || doc.maxDurationMs <= 0 || doc.maxDurationMs >= 20000) {
+    errors.push(`${file}: maxDurationMs must be integer in (0, 20000)`);
+  }
+  let autoMs = 0;
+  for (let i = 0; i < (doc.steps ?? []).length; i++) {
+    const s = doc.steps[i];
+    if (s.type === 'film') { errors.push(`${file}: executable film step forbidden`); continue; }
+    if (Object.hasOwn(AUTO_LIMITS, s.type)) {
+      const {min, max} = AUTO_LIMITS[s.type];
+      if (typeof s.ms !== 'number' || !Number.isFinite(s.ms) || s.ms < min || s.ms > max) {
+        errors.push(`${file}: step ${i} (${s.type}) invalid ms ${s.ms}`);
+      } else autoMs += s.ms;
+      if (s.type === 'camera' && !markers.has(s.target)) errors.push(`${file}: unknown marker '${s.target}'`);
+      if (s.type === 'walk' && (!markers.has(s.to) || !speakers.has(s.actor))) errors.push(`${file}: invalid walk step ${i}`);
+      if (s.type === 'react' && !speakers.has(s.actor)) errors.push(`${file}: unknown actor '${s.actor}'`);
+    } else if (s.type === 'sound') {
+      if (s.ms !== 0 || typeof s.cue !== 'string' || !s.cue) errors.push(`${file}: invalid sound step ${i}`);
+    } else if (s.type === 'line') {
+      if (!speakers.has(s.speaker)) errors.push(`${file}: unknown speaker '${s.speaker}'`);
+      if (!LINE_ID_RE.test(s.line ?? '') || !s.text) errors.push(`${file}: invalid line step ${i}`);
+      else if (catalog[s.line] !== s.text) errors.push(`${file}: cutscene line '${s.line}' mismatch with catalog`);
+    } else {
+      errors.push(`${file}: unsupported step type '${s.type}'`);
+    }
+  }
+  if (autoMs >= 20000) errors.push(`${file}: automatic duration ${autoMs}ms >= 20000ms`);
+  if (Number.isInteger(doc.maxDurationMs) && autoMs > doc.maxDurationMs) {
+    errors.push(`${file}: automatic duration ${autoMs}ms > maxDurationMs ${doc.maxDurationMs}ms`);
+  }
+}
+
+export async function checkActs12InkPack(root = ROOT) {
+  const errors = [];
+  const valley = JSON.parse(readFileSync(resolve(root, 'dist/world/content/valley.json'), 'utf8'));
+  const expectedStops = valley.stops.map(s => s.id).sort();
+  const speakersDoc = JSON.parse(readFileSync(resolve(root, 'dist/world/content/dialogue/acts12-speakers.json'), 'utf8'));
+  const markersDoc = JSON.parse(readFileSync(resolve(root, 'dist/world/content/cutscenes/acts12-markers.json'), 'utf8'));
+  const catalog = JSON.parse(readFileSync(resolve(root, 'dist/world/content/strings.acts12.en.json'), 'utf8'));
+
+  const speakers = new Set(Object.keys(speakersDoc.speakers ?? {}));
+  const markers = new Set(Object.keys(markersDoc.markers ?? {}));
+
+  const inkDir = resolve(root, 'content/world/dialogue/stops');
+  const compiledDir = resolve(root, 'dist/world/content/dialogue/stops');
+  const cutsceneDir = resolve(root, 'dist/world/content/cutscenes/acts12');
+
+  const inkFiles = readdirSync(inkDir).filter(f => f.endsWith('.ink')).sort();
+  const foundStops = inkFiles.map(f => f.replace(/\.ink$/, '')).sort();
+  if (JSON.stringify(foundStops) !== JSON.stringify(expectedStops)) {
+    errors.push(`Stop coverage mismatch: expected [${expectedStops.join(', ')}], got [${foundStops.join(', ')}]`);
+  }
+
+  // Optional live inkjs compiler check if Spec 682 is merged in this tree.
+  let LiveCompiler = null;
+  const compilerPath = resolve(root, 'scripts/vendor/ink-full.mjs');
+  if (existsSync(compilerPath)) {
+    const mod = await import(pathToFileURL(compilerPath).href);
+    LiveCompiler = mod.Compiler ?? null;
+  }
+
+  const expectedCatalog = new Map();
+
+  for (const file of inkFiles) {
+    const id = file.replace(/\.ink$/, '');
+    const src = readFileSync(resolve(inkDir, file), 'utf8');
+    const extracted = checkInkStatic(file, src, speakers, errors);
+
+    const compiledPath = resolve(compiledDir, `${id}.ink.json`);
+    if (!existsSync(compiledPath)) {
+      errors.push(`${file}: missing compiled dist/world/content/dialogue/stops/${id}.ink.json`);
+      continue;
+    }
+    const compiledText = readFileSync(compiledPath, 'utf8');
+    let compiledJson;
+    try { compiledJson = JSON.parse(compiledText); } catch {
+      errors.push(`${file}: invalid JSON in ${id}.ink.json`);
+      continue;
+    }
+    if (compiledJson.inkVersion !== 21 || !Array.isArray(compiledJson.root)) {
+      errors.push(`${file}: ${id}.ink.json must be Ink v21 with root array`);
+    }
+    const jsonStrings = [];
+    collectStringsInJson(compiledJson, jsonStrings);
+    const jsonBlob = jsonStrings.join('\n');
+    for (const [lineId, text] of extracted.entries()) {
+      if (!jsonBlob.includes(`line:${lineId}`)) errors.push(`${file}: compiled JSON missing tag line:${lineId}`);
+      if (!jsonBlob.includes(text)) errors.push(`${file}: compiled JSON missing text for ${lineId}`);
+      if (expectedCatalog.has(lineId) && expectedCatalog.get(lineId) !== text) {
+        errors.push(`Conflicting duplicate line id '${lineId}'`);
+      }
+      expectedCatalog.set(lineId, text);
+    }
+    if (LiveCompiler) {
+      const recompiled = JSON.stringify(sortKeys(JSON.parse(new LiveCompiler(src).Compile().ToJson())), null, 2) + '\n';
+      if (compiledText.replace(/\r\n/g, '\n') !== recompiled) {
+        errors.push(`${file}: committed ${id}.ink.json differs from live inkjs compile`);
+      }
+    }
+  }
+
+  const cutsceneFiles = readdirSync(cutsceneDir).filter(f => f.endsWith('.json')).sort();
+  for (const file of cutsceneFiles) {
+    const doc = JSON.parse(readFileSync(resolve(cutsceneDir, file), 'utf8'));
+    for (const step of doc.steps ?? []) {
+      if (step.type === 'line' && step.line && step.text) expectedCatalog.set(step.line, step.text);
+    }
+    checkCutscene(file, doc, markers, speakers, catalog, errors);
+  }
+
+  // Bidirectional parity + child-copy scan
+  for (const [id, text] of expectedCatalog.entries()) {
+    if (!Object.hasOwn(catalog, id)) errors.push(`strings.acts12.en.json missing key '${id}'`);
+    else if (catalog[id] !== text) errors.push(`strings.acts12.en.json mismatch for '${id}'`);
+    const flags = scanCopySource(text, {path: `strings.acts12.en.json#${id}`});
+    for (const f of flags) errors.push(`Child-copy flag (${id}): ${f.rule ?? f.message ?? JSON.stringify(f)}`);
+  }
+  for (const id of Object.keys(catalog)) {
+    if (!expectedCatalog.has(id)) errors.push(`strings.acts12.en.json orphan key '${id}'`);
+  }
+
+  return {ok: errors.length === 0, errors, stops: inkFiles.length, cutscenes: cutsceneFiles.length, strings: expectedCatalog.size};
+}
+
+if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  const res = await checkActs12InkPack(ROOT);
+  if (!res.ok) {
+    for (const e of res.errors) console.error(e);
+    process.exit(1);
+  }
+  console.log(`Acts I-II Ink pack passed: ${res.stops} stops, ${res.cutscenes} cutscenes, ${res.strings} strings (0 child-copy flags).`);
+}

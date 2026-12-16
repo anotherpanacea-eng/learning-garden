@@ -1,0 +1,39 @@
+{
+  "id": "lantern-walk",
+  "skippable": true,
+  "maxDurationMs": 10000,
+  "steps": [
+    {
+      "type": "camera",
+      "target": "CafeDoor",
+      "ms": 700
+    },
+    {
+      "type": "walk",
+      "actor": "pip",
+      "to": "CafeDoor",
+      "ms": 1300
+    },
+    {
+      "type": "sound",
+      "cue": "chime",
+      "ms": 0
+    },
+    {
+      "type": "line",
+      "speaker": "pip",
+      "line": "cutscene.lantern.1",
+      "text": "Our lantern hangs high above the café door to guide the last boat home!"
+    },
+    {
+      "type": "react",
+      "actor": "wick",
+      "pose": "flutter",
+      "ms": 800
+    },
+    {
+      "type": "wait",
+      "ms": 400
+    }
+  ]
+}
