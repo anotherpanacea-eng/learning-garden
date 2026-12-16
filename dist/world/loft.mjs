@@ -176,7 +176,8 @@ export function attachLoft(scene, round, farms, refresh, audio) {
     function renderSketchNote(inDemo = false) {
       get('sketch-note').textContent = inDemo
         ? 'Dot’s sketchbook: watching Mira check her own strip leaves yours untouched.'
-        : returning ? 'Dot’s sketchbook: look over your running order with Dot, or pick a goal for Bramble’s magpie.' : '';
+        : returning ? 'Dot’s sketchbook: look over your running order with Dot, or pick a goal for Bramble’s magpie.'
+        : 'Dot asks if this running order fits what the audience should see. Pip calls his unchecked strip done and asks Dot to fix it before looking himself.';
     }
     hush = () => {
       timers.forEach(clearTimeout);
@@ -211,6 +212,7 @@ export function attachLoft(scene, round, farms, refresh, audio) {
     }
     each('[data-slot]', (b,i) => b.onclick = () => {
       if (selected === -1) selected = i;
+      else if (selected === i) selected = -1;
       else {
         [order[selected], order[i]] = [order[i], order[selected]];
         selected = -1;
@@ -224,6 +226,7 @@ export function attachLoft(scene, round, farms, refresh, audio) {
     function play() {
       step = -1;
       triedSelf = true;
+      renderSketchNote(false);
       const said = '“' + lines[line] + '”';
       const early = order.indexOf('bow') < order.indexOf('hat');
       const actions = !magpie ? {light: 'The lamp glows.', hat: 'Splash! ' + said, bow: 'A deep bow.'} :

@@ -387,7 +387,9 @@ def magpie(page, kept):
     page.locator('#loft-goals [data-goal-id="surprise-bow"]').tap()
     page.locator('#loft-check').tap()
     expect(page.locator('#loft-check-note')).to_contain_text('Does not match')
-    # Toggling #loft-magpie clears stale check/dot feedback.
+    page.locator('#loft-ask-dot').tap()
+    expect(page.locator('#loft-dot-note')).to_contain_text('bow early')
+    # Toggling #loft-magpie clears non-empty check and dot feedback.
     bird.press('Enter')
     expect(bird).to_have_attribute('aria-pressed', 'true')
     expect(page.locator('#loft-check-note')).to_have_text('')
@@ -597,21 +599,36 @@ def early_play(browser, origin):
     fits(page, '#loft')
     expect(page.locator('#loft-share')).to_be_hidden()
     expect(page.locator('#loft-magpie')).to_be_hidden()
+    # Spec 687 §2.1 opening contrast is visible before first check/swap.
+    expect(page.locator('#loft-sketch-note')).to_contain_text('Dot asks if this running order fits')
+    expect(page.locator('#loft-sketch-note')).to_contain_text('unchecked strip done')
     page.locator('#loft-lines button').last.press('Enter')
-    # Ask Dot before any swap/check/play nudges a first try while keeping Mira immediately available.
+    # Cancelling a cue selection (tapping the same slot twice) leaves triedSelf false.
     cues_at_open = page.locator('#loft-cues button').all_inner_texts()
+    page.locator('#loft-cues button').nth(0).tap()
+    page.locator('#loft-cues button').nth(0).tap()
+    expect(page.locator('#loft-cues button')).to_have_text(cues_at_open)
+    expect(page.locator('#loft-cues button').nth(0)).to_have_attribute('aria-pressed', 'false')
     page.locator('#loft-ask-dot').tap()
     expect(page.locator('#loft-dot-note')).to_contain_text('Try tapping Check my order')
     expect(page.locator('#loft-cues button')).to_have_text(cues_at_open)
-    # Playing our own draft interrupts Mira, including her navigation.
+    # Playing our own draft interrupts Mira, clears her sketchbook note, and preserves goal & pending swap.
+    page.locator('#loft-goal-toggle').tap()
+    page.locator('#loft-goals [data-goal-id="light-first"]').tap()
+    page.locator('#loft-cues button').nth(0).tap()
     page.locator('#loft-demo').tap()
     expect(page.locator('#loft-sketch-note')).to_contain_text('leaves yours untouched')
     expect(page.locator('#loft-next')).to_be_visible()
     page.locator('#loft-play').tap()
     expect(page.locator('#loft-caption')).to_contain_text('Encore!')
     expect(page.locator('#loft-next')).to_be_hidden()
+    expect(page.locator('#loft-sketch-note')).not_to_contain_text('leaves yours untouched')
+    expect(page.locator('#loft-goals [data-goal-id="light-first"]')).to_have_attribute('aria-pressed', 'true')
+    expect(page.locator('#loft-cues button').nth(0)).to_have_attribute('aria-pressed', 'true')
+    expect(page.locator('#loft-cues button')).to_have_text(cues_at_open)
     page.locator('#loft-skip').tap()
     expect(page.locator('#loft-play')).to_be_focused()
+    page.locator('#loft-cues button').nth(0).tap()
     # Spec 687 check-first -> plan next take -> revise -> stale invalidation across 320 / 390 / 820 px.
     for width, height in ((320, 568), (390, 844), (820, 1180)):
         page.set_viewport_size({'width': width, 'height': height})
@@ -619,7 +636,7 @@ def early_play(browser, origin):
     page.set_viewport_size({'width': 320, 'height': 568})
     page.locator('#loft-check').tap()
     expect(page.locator('#loft-check-note')).to_contain_text('First cue: Hat')
-    page.locator('#loft-goal-toggle').tap()
+    page.locator('#loft-goals [data-goal-id="hat-before-bow"]').tap()
     page.locator('#loft-goals [data-goal-id="light-first"]').tap()
     expect(page.locator('#loft-check-note')).to_have_text('')
     arrange(page, ('light', 'hat', 'bow'))
