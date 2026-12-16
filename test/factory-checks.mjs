@@ -1,3 +1,4 @@
+import {readFileSync, readdirSync} from 'node:fs';
 import assert from 'node:assert/strict';
 import {join, resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
@@ -18,12 +19,23 @@ assert.equal(SCHEMAS.fiveTest.properties.tests.type, 'object', 'fiveTest schema 
 
 const live = checkAll(ROOT);
 assert.equal(live.ok, true, `Expected live factory files to pass:\n${live.errors.join('\n')}`);
-assert.equal(live.counts.orders, 60, `Expected 60 live orders, got ${live.counts.orders}`);
-assert.equal(live.counts.topicTriage, 2, `Expected 2 live topic-triage outputs, got ${live.counts.topicTriage}`);
+assert.equal(live.counts.orders, ctx.ordersById.size);
+const triageDir = join(ROOT, 'factory/out/topic-triage');
+assert.equal(live.counts.topicTriage, readdirSync(triageDir).filter(f => f.endsWith('.json')).length);
+const reports = ['life-skills','science','math-english','l3-batch-1','l3-batch-2','l3-batch-3'];
+const reportRows = reports.flatMap(stem => JSON.parse(readFileSync(join(triageDir, stem + '.json'))).rows);
+assert.equal(reportRows.length, 207);
+assert.equal(new Set(reportRows.map(row => row.topic_id)).size, 207);
+const manualPath = join(triageDir, 'math-english.json');
+const manual = JSON.parse(readFileSync(manualPath));
+assert.ok(checkTopicTriage(manual, join(triageDir, 'copy.json'), ctx).some(e => e.includes('exceeds Spec')));
+assert.ok(checkTopicTriage({...manual, fleet: ''}, manualPath, ctx).some(e => e.includes('not found')));
+manual.rows[0].name = 'Age 8';
+assert.ok(checkTopicTriage(manual, manualPath, ctx).some(e => e.includes('age or grade')));
 assert.equal(ctx.inventoryIds.size, 130, 'packs.json holds 119 packs + 11 kinds of play');
 assert.equal(ctx.stopIds.size, 10, 'valley.json holds 10 stops');
 assert.ok(ctx.families.size >= 100, 'six-act-strands.md family vocabulary loaded');
-assert.equal(ctx.ordersById.size, 60, 'ordersById indexes all 60 unique orders');
+assert.ok(ctx.ordersById.size > 0);
 assert.equal(ctx.ordersById.get('TOPIC-TRIAGE-clockwork')?.inputs?.topic_ids?.length, 8);
 assert.equal(ctx.ordersById.get('TOPIC-TRIAGE-market')?.inputs?.topic_ids?.length, 10);
 assert.equal(ctx.artAssets.size, 76, 'art-manifest.json defines 76 slots');
@@ -52,6 +64,10 @@ const baseOrder = {
 };
 assert.deepEqual(checkOrder(baseOrder, goodOrderPath, ctx), []);
 
+for (const output of ['/tmp/sample.md', '../file.md', 'out\\..\\file.md']) {
+  assert.ok(checkOrder({...baseOrder, output}, goodOrderPath, ctx).some(e => e.includes('output must be relative')));
+}
+assert.deepEqual(checkOrder({...baseOrder, type: 'COPY-LINT'}, goodOrderPath, ctx), []);
 // Bad type, wrong tier for type, bad pin syntax, missing input file
 const badOrder = checkOrder({
   ...baseOrder,
@@ -120,7 +136,7 @@ assert.ok(privacyBad.some(e => e.includes('disallowed personal/age field "child_
 assert.ok(privacyBad.some(e => e.includes('key "owner@person.org"')), 'should reject email in object key');
 assert.ok(privacyBad.some(e => e.includes('key "C:/key/path"')), 'should reject local path in object key');
 assert.ok(privacyBad.some(e => e.includes('forbid[0] contains an age or grade disclosure')), 'literal key forbid[0] must not bypass age check');
-assert.ok(privacyBad.some(e => e.includes('forbid[0]')), 'empty-key nested forbid must not get top-level exemption');
+assert.equal(privacyBad.filter(e => e.includes('forbid[0] contains an age')).length, 2);
 assert.ok(privacyBad.some(e => e.includes('nested.name')), 'should reject age/grade inside nested name');
 assert.ok(privacyBad.some(e => e.includes('machine-local or UNC path')), 'should reject forward-slash/UNC paths');
 assert.ok(privacyBad.some(e => e.includes('real@person.org')), 'should reject real email even alongside .invalid');

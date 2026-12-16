@@ -38,7 +38,9 @@ node scripts/run-checks.mjs
 
 ## Task types and tiers (Spec 667 §3 — all 12 types)
 
-| Type | Permitted tier(s) | Purpose | Output |
+A may also take B or C work. B may take C work. Media generation remains with M.
+
+| Type | Starting tier(s) | Purpose | Output |
 |---|---|---|---|
 | `ART-GEN` | `M` | Generate one manifest art take | Untouched original outside git (Dropbox media folder) |
 | `ART-CUT` | `B` | Cut and key a picked original | `world-art/keyed/<asset>.png` |
@@ -61,7 +63,7 @@ Exported programmatically as `SCHEMAS.order` in `scripts/factory-check.mjs`. Eve
 |---|---|
 | `id` | Non-empty string matching the filename stem (`<id>.json`), unique across all orders |
 | `type` | One of the 12 task types above |
-| `tier` | Permitted tier for that `type` (table above) |
+| `tier` | Eligible tier for that `type` (table above) |
 | `batch` | Non-empty string matching the parent directory name under `factory/orders/` |
 | `inputs` | Object containing `pins` (`main` hex commit 7–40 chars; `marble` hex commit 7–40 chars for curriculum-facing orders). If `files` is given, every path must be a regular repo-contained file. `TOPIC-TRIAGE` `topic_ids` must be 1–20 pinned Marble IDs. `ART-GEN` orders name `assets` in `content/world/art-manifest.json` or an explicit non-empty `requires` string array before commission |
 | `output` | Non-empty target path string (never a machine-local absolute path) |
@@ -70,6 +72,8 @@ Exported programmatically as `SCHEMAS.order` in `scripts/factory-check.mjs`. Eve
 | `forbid` | Non-empty array of non-empty prohibition strings |
 
 ## Automated output contracts (`scripts/factory-check.mjs`, exported `SCHEMAS`)
+
+The six manual reports from PRs #662–667 predate automated orders. Their original Fleet references and batch sizes identify them. A report may have a null character. The checker still validates topics, prerequisites, places, families and privacy. Only exact pinned topic titles may contain age wording in a row.
 
 - **`TOPIC-TRIAGE` (`factory/out/topic-triage/*.json`):** Must include `order` (matching an existing `TOPIC-TRIAGE` order whose `pins` and `topic_ids` match the output), `pins` (`main`, `marble`), `open_questions` (array), and 1–20 `rows`. Each row requires a pinned `topic_id`, non-empty `character`, valid `family` from `docs/six-act-strands.md`, `place` (`null` or stop ID from `dist/world/content/valley.json` with optional `/sublocation` or ` (sublocation)`), `fit` in `{0, 1, 2}` (`place: null` requires `fit: 0` and an open question), and `hard` / `soft` prerequisite arrays matching direct edges in `curriculum/marble/dependencies.json`.
 - **`PACK-RECON` (`factory/out/pack-recon/*.json`):** Must include `inventory_id` in `factory/packs.json`, `pins` (`main` hex SHA), `families` (non-empty array of valid strand families), `topic_ids` (all pinned), explicit `world_home` (`null` or valid stop), `five_tests` (validated by the shared five-test validator), `verdict` in `{fold, keep, merge, retire}` (`fold` requires non-empty `slice`), and `open_questions` (array).

@@ -7,17 +7,17 @@ const ROOT = resolve(fileURLToPath(new URL('../', import.meta.url)));
 // Spec 667 §3 — all 12 task types and their permitted tiers
 export const TASK_TIERS = Object.freeze({
   'ART-GEN': new Set(['M']),
-  'ART-CUT': new Set(['B']),
+  'ART-CUT': new Set(['B', 'A']),
   'ART-WIRE': new Set(['A']),
-  'TOPIC-TRIAGE': new Set(['C', 'B']),
-  'PACK-RECON': new Set(['B']),
-  'FIVE-TEST': new Set(['B']),
-  'COPY-LINT': new Set(['C']),
+  'TOPIC-TRIAGE': new Set(['C', 'B', 'A']),
+  'PACK-RECON': new Set(['B', 'A']),
+  'FIVE-TEST': new Set(['B', 'A']),
+  'COPY-LINT': new Set(['C', 'B', 'A']),
   'LANG-PANEL': new Set(['A']),
   'INVESTIGATE': new Set(['A-deep', 'A']),
   'SLICE-SPEC': new Set(['A']),
   'SLICE-BUILD': new Set(['A']),
-  'REPIN': new Set(['B']),
+  'REPIN': new Set(['B', 'A']),
 });
 export const TASK_TYPES = new Set(Object.keys(TASK_TIERS));
 export const TIERS = new Set(['A', 'A-deep', 'B', 'C', 'M']);
@@ -264,7 +264,8 @@ export function loadContext(root = ROOT) {
   const artAssets = new Set(Object.keys(manifest.assets ?? {}));
 
   const topicsDoc = JSON.parse(readFileSync(join(root, 'curriculum/marble/topics.json'), 'utf8'));
-  const topicIds = new Set((topicsDoc.topics ?? []).map(topic => topic.id));
+  const topicNames = new Map(topicsDoc.topics.map(t => [t.id, t.name]));
+  const topicIds = new Set(topicNames.keys());
 
   const depsDoc = JSON.parse(readFileSync(join(root, 'curriculum/marble/dependencies.json'), 'utf8'));
   const hardEdges = new Map();
@@ -294,7 +295,7 @@ export function loadContext(root = ROOT) {
     }
   }
 
-  return {root, stopIds, artAssets, topicIds, hardEdges, softEdges, families, inventoryIds, ordersById};
+  return {root, stopIds, artAssets, topicIds, topicNames, hardEdges, softEdges, families, inventoryIds, ordersById};
 }
 
 export function validPlace(place, stopIds) {
@@ -364,6 +365,9 @@ export function checkOrder(data, filePath, ctx) {
   if (!TIERS.has(data.tier)) errors.push(`${label}: invalid tier "${data.tier}"`);
   if (!isNonEmptyString(data.batch)) errors.push(`${label}: "batch" must be a non-empty string`);
   if (!isNonEmptyString(data.output)) errors.push(`${label}: "output" must be a non-empty string`);
+  else if (/^(?:[\\/]|[A-Za-z]:)/.test(data.output.trim()) || data.output.trim().split(/[\\/]/).includes('..')) {
+    errors.push(label + ': output must be relative without parent traversal');
+  }
   if (!isNonEmptyString(data.accept)) errors.push(`${label}: "accept" must be a non-empty string`);
 
   if (!Array.isArray(data.checks) || !data.checks.length || data.checks.some(item => !isNonEmptyString(item))) {
@@ -452,6 +456,13 @@ export function checkOrder(data, filePath, ctx) {
   return errors;
 }
 
+// The six reviewed reports in #662–667 predate file-backed orders.
+// Bind their different format to those files and Fleet records only.
+const manualReports = new Map([
+  ['life-skills', [2009, 26]], ['science', [2010, 46]], ['math-english', [2011, 47]],
+  ['l3-batch-1', [2012, 30]], ['l3-batch-2', [2013, 34]], ['l3-batch-3', [2014, 24]],
+]);
+
 export function checkTopicTriage(data, filePath, ctx) {
   const errors = [];
   const label = relative(ctx.root, filePath).replaceAll('\\', '/');
@@ -470,13 +481,18 @@ export function checkTopicTriage(data, filePath, ctx) {
     errors.push(`${label}: "rows" must be a non-empty array`);
     return errors;
   }
-  if (data.rows.length > MAX_TRIAGE_ROWS) {
+  const stem = basename(filePath, '.json');
+  const report = manualReports.get(stem);
+  const manual = report && label === 'factory/out/topic-triage/' + stem + '.json'
+    && data.order === 'TOPIC-TRIAGE-' + stem && data.fleet === 'fleet-coordination#' + report[0];
+  if (manual && data.rows.length !== report[1]) errors.push(label + ': incomplete manual report');
+  if (!manual && data.rows.length > MAX_TRIAGE_ROWS) {
     errors.push(`${label}: "rows" exceeds Spec 667 limit of ${MAX_TRIAGE_ROWS} (${data.rows.length})`);
   }
 
   // Join to matching order when present in ctx.ordersById
   const matchedOrder = isNonEmptyString(data.order) ? ctx.ordersById.get(data.order) : undefined;
-  if (isNonEmptyString(data.order) && !matchedOrder) {
+  if (!manual && isNonEmptyString(data.order) && !matchedOrder) {
     errors.push(`${label}: referenced order "${data.order}" not found in factory/orders/`);
   } else if (matchedOrder) {
     if (matchedOrder.type !== 'TOPIC-TRIAGE') {
@@ -511,7 +527,7 @@ export function checkTopicTriage(data, filePath, ctx) {
     if (!Object.hasOwn(row, 'place') || !validPlace(row.place, ctx.stopIds)) {
       errors.push(`${loc} has invalid or unknown place "${row.place}"`);
     }
-    if (!isNonEmptyString(row.character)) {
+    if (!isNonEmptyString(row.character) && !(manual && row.character === null)) {
       errors.push(`${loc} missing non-empty "character"`);
     }
     if (!isNonEmptyString(row.family) || !ctx.families.has(row.family.trim())) {
@@ -571,7 +587,10 @@ export function checkTopicTriage(data, filePath, ctx) {
     }
   }
 
-  checkPrivacy(data, label, errors);
+  // A pinned title can contain an age. Exempt only that exact title, never free text.
+  const rows = data.rows.map(row => isObject(row) && row.name === ctx.topicNames.get(row.topic_id)
+    ? {...row, name: ''} : row);
+  checkPrivacy({...data, rows}, label, errors);
   return errors;
 }
 

@@ -1,6 +1,6 @@
 /* Generated for dist/world by scripts/build-world-offline.mjs. */
 const generation = {
-  "fingerprint": "9bb7f9c63d34643f631167ed8e94d506ca2286af34bf3e0ae413420adfcd2cd1",
+  "fingerprint": "3d10c9f6eabdd9e2df590057ce4e0bdafd6c9ca016f0ae7135e02f13f3eb417f",
   "assets": [
     [
       "../act-two-content.mjs",
@@ -68,11 +68,11 @@ const generation = {
     ],
     [
       "art/scenery.json",
-      "c6a19d5b2af610400d2cd76e24e2c3632cf4615d047da382750921f286388386"
+      "c96e61570f04883619f3ac1b645d503d91061a59a7994dce1c04ae471fc03408"
     ],
     [
       "art/scenery.png",
-      "f45e9d1f1ea079b0aa6dbcdbef728a01f0c98de9178eb49d846f5255f49a8eaf"
+      "f069d5d8fe4e84080fbdfd2566fd41fdab400c3f302639848e27a86794aa775a"
     ],
     [
       "art/shadow-players.png",
@@ -376,7 +376,7 @@ const generation = {
     ],
     [
       "landscape.mjs",
-      "f93bc2d44acfb089706fb4710ca4672488dbc06af01f79e3eff84ccd3ef7c425"
+      "4d8e0c436575acb5044877c71a9d5b652323cbe97eb56fe56fb2ea88794eb133"
     ],
     [
       "lantern-river.mjs",
