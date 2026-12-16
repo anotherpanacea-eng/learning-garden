@@ -1,0 +1,19 @@
+{
+  "speakers": {
+    "pip": "Pip",
+    "dot": "Dot",
+    "mira": "Mira",
+    "ember": "Ember",
+    "bramble": "Bramble",
+    "nuria": "Nuria",
+    "leon": "Léon",
+    "lucie": "Lucie",
+    "barn": "Farmer",
+    "baker": "Baker",
+    "cottage": "Granny",
+    "magpie": "Magpie",
+    "otter": "Otter",
+    "guide": "Guide",
+    "narrator": "Story"
+  }
+}

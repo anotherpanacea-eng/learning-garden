@@ -1,0 +1,10 @@
+{
+  "barn.ask": "Can you help mend my barn roof before the next rain?",
+  "barn.choice.can_help": "I can help right now.",
+  "barn.choice.what_happened": "What happened to the roof?",
+  "barn.direct": "That would be wonderful! The recipe card is right here.",
+  "barn.mended_hi": "The barn roof holds tight in the wind. Thank you for mending it!",
+  "barn.storm_1": "A gust tore the loose shingles right off during the night.",
+  "barn.storm_2": "Everything inside is safe, but the rafters need a quick patch.",
+  "barn.thanks": "The roof holds tight. Thank you!"
+}

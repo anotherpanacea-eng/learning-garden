@@ -1,0 +1,179 @@
+{
+  "inkVersion": 21,
+  "listDefs": {},
+  "root": [
+    [
+      {
+        "->": "start"
+      },
+      [
+        "done",
+        {
+          "#n": "g-0"
+        }
+      ],
+      null
+    ],
+    "done",
+    {
+      "direct_help": [
+        "^That would be wonderful! The recipe card is right here. ",
+        "#",
+        "^speaker:barn ",
+        "/#",
+        "#",
+        "^line:barn.direct ",
+        "/#",
+        "#",
+        "^event:open.barn_request",
+        "/#",
+        "\n",
+        "end",
+        null
+      ],
+      "global decl": [
+        "ev",
+        false,
+        {
+          "VAR=": "barn_mended"
+        },
+        "/ev",
+        "end",
+        null
+      ],
+      "mended": [
+        "^The barn roof holds tight in the wind. Thank you for mending it! ",
+        "#",
+        "^speaker:barn ",
+        "/#",
+        "#",
+        "^line:barn.mended_hi",
+        "/#",
+        "\n",
+        "end",
+        null
+      ],
+      "start": [
+        "ev",
+        {
+          "VAR?": "barn_mended"
+        },
+        "/ev",
+        [
+          {
+            "->": ".^.b",
+            "c": true
+          },
+          {
+            "b": [
+              "\n",
+              {
+                "->": "mended"
+              },
+              {
+                "->": "start.5"
+              },
+              null
+            ]
+          }
+        ],
+        [
+          {
+            "->": ".^.b"
+          },
+          {
+            "b": [
+              "\n",
+              {
+                "->": "unmended"
+              },
+              {
+                "->": "start.5"
+              },
+              null
+            ]
+          }
+        ],
+        "nop",
+        "\n",
+        null
+      ],
+      "storm_story": [
+        "^A gust tore the loose shingles right off during the night. ",
+        "#",
+        "^speaker:barn ",
+        "/#",
+        "#",
+        "^line:barn.storm_1",
+        "/#",
+        "\n",
+        "^Everything inside is safe, but the rafters need a quick patch. ",
+        "#",
+        "^speaker:barn ",
+        "/#",
+        "#",
+        "^line:barn.storm_2 ",
+        "/#",
+        "#",
+        "^event:open.barn_request",
+        "/#",
+        "\n",
+        "end",
+        null
+      ],
+      "unmended": [
+        [
+          "^Can you help mend my barn roof before the next rain? ",
+          "#",
+          "^speaker:barn ",
+          "/#",
+          "#",
+          "^line:barn.ask",
+          "/#",
+          "\n",
+          "ev",
+          "str",
+          "^What happened to the roof? ",
+          "#",
+          "^line:barn.choice.what_happened",
+          "/#",
+          "/str",
+          "/ev",
+          {
+            "*": ".^.c-0",
+            "flg": 4
+          },
+          "ev",
+          "str",
+          "^I can help right now. ",
+          "#",
+          "^line:barn.choice.can_help",
+          "/#",
+          "/str",
+          "/ev",
+          {
+            "*": ".^.c-1",
+            "flg": 4
+          },
+          {
+            "c-0": [
+              "\n",
+              {
+                "->": "storm_story"
+              },
+              null
+            ],
+            "c-1": [
+              "\n",
+              {
+                "->": "direct_help"
+              },
+              null
+            ]
+          }
+        ],
+        null
+      ]
+    }
+  ]
+}

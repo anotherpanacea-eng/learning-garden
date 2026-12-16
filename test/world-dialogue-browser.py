@@ -1,0 +1,225 @@
+"""Spec 682 Chromium browser checks: Ink dialogue strip, barn-mended cutscene, focus/Escape/Skip/repaint/revisit, responsive, reduced motion, mute, offline reload."""
+import os
+from pathlib import Path
+import runpy
+from playwright.sync_api import expect, sync_playwright
+
+walking = runpy.run_path(str(Path(__file__).with_name('world-engine-browser.py')))
+tap_world = walking['tap_world']
+
+
+def reach(page, x, y, label):
+    item = {'Pick a moonpetal': 'petal', 'Pick an acorn': 'acorn'}.get(label)
+    if item:
+        count = page.locator('#bag-' + item)
+        before = int(count.text_content())
+        tap_world(page, x, y)
+        expect(count).to_have_text(str(before + 1))
+        return
+    tap_world(page, x, y)
+    if page.locator('dialog[open]').count():
+        return
+    page.get_by_role('button', name=label, exact=True).click()
+
+
+def brew_barn_potion(page):
+    # Barn recipe: 2 moonpetals, 1 acorn, 1/2 jug water.
+    reach(page, 312, 312, 'Pick a moonpetal')
+    reach(page, 456, 408, 'Pick an acorn')
+    reach(page, 552, 312, 'Pick a moonpetal')
+    reach(page, 360, 408, 'Open the cauldron')
+    page.locator('#add-petal').click()
+    page.locator('#add-petal').click()
+    page.locator('#add-acorn').click()
+    page.get_by_role('button', name='Fill halfway').click()
+    page.locator('#pour').click()
+    page.locator('#stir').click()
+    expect(page.locator('#carry-potion')).to_be_visible()
+    page.locator('#carry-potion').click()
+    expect(page.locator('#cauldron-panel')).not_to_be_visible()
+
+
+def assert_touch_target(locator, label):
+    box = locator.bounding_box()
+    assert box and box['width'] >= 43.5 and box['height'] >= 43.5, f'{label} target too small: {box}'
+
+
+def check_responsive_and_dialogue(browser, origin):
+    for width, height in [(320, 568), (390, 844), (820, 1180)]:
+        context = browser.new_context(viewport={'width': width, 'height': height}, service_workers='block', has_touch=True)
+        page = context.new_page()
+        page.set_default_timeout(12000)
+        errors = []
+        page.on('pageerror', lambda err: errors.append(str(err)))
+        page.goto(origin + '/world/')
+        walking['start_visit'](page)
+        reach(page, 264, 408, 'Talk to the neighbour')
+        expect(page.locator('#barn-request')).to_be_visible()
+        expect(page.locator('#barn-pictures')).to_be_visible()
+        talk = page.locator('#barn-talk')
+        expect(talk).to_be_visible()
+        assert_touch_target(talk, f'#barn-talk@{width}')
+        talk.click()
+        expect(page.locator('#dialogue-strip')).to_be_visible()
+        expect(page.locator('#dialogue-text')).to_contain_text('Can you help mend my barn roof')
+        assert_touch_target(page.locator('#dialogue-next'), f'#dialogue-next@{width}')
+        assert_touch_target(page.locator('#dialogue-close'), f'#dialogue-close@{width}')
+        overflow = page.evaluate('() => document.documentElement.scrollWidth > window.innerWidth + 1')
+        assert not overflow, f'Horizontal overflow at {width}x{height}'
+        dialog_overflow = page.evaluate(
+            '() => { const d = document.getElementById("barn-request"); return d.scrollWidth > d.clientWidth + 2; }'
+        )
+        assert not dialog_overflow, f'Dialog overflow at {width}x{height}'
+        assert not errors, errors
+        context.close()
+
+
+def check_branches_cutscene_and_repaint(browser, origin):
+    context = browser.new_context(viewport={'width': 1024, 'height': 768}, service_workers='block', has_touch=True)
+    page = context.new_page()
+    page.set_default_timeout(12000)
+    page.add_init_script("speechSynthesis.getVoices = () => [{localService: true, lang: 'en-US'}]")
+    errors = []
+    page.on('pageerror', lambda err: errors.append(str(err)))
+    page.goto(origin + '/world/')
+    walking['start_visit'](page)
+
+    # Open barn dialog and test Branch A + Escape + Mute + Branch B.
+    reach(page, 264, 408, 'Talk to the neighbour')
+    expect(page.locator('#barn-request')).to_be_visible()
+    page.locator('#barn-talk').click()
+    expect(page.locator('#dialogue-strip')).to_be_visible()
+    expect(page.locator('#dialogue-text')).to_contain_text('Can you help mend my barn roof')
+    assert page.evaluate('() => document.activeElement?.id') == 'dialogue-text'
+
+    # Mute preserves visible text.
+    page.locator('#barn-request [data-mute-world]').click()
+    expect(page.locator('#dialogue-text')).to_contain_text('Can you help mend my barn roof')
+
+    # Escape closes ONLY dialogue strip, returning focus to #barn-talk while #barn-request stays open.
+    page.keyboard.press('Escape')
+    expect(page.locator('#dialogue-strip')).to_be_hidden()
+    expect(page.locator('#barn-request')).to_be_visible()
+    assert page.evaluate('() => document.activeElement?.id') == 'barn-talk'
+
+    # Branch A -> open.barn_request focuses #barn-pictures.
+    page.locator('#barn-talk').click()
+    expect(page.locator('#dialogue-text')).to_contain_text('Can you help mend my barn roof')
+    page.locator('#dialogue-next').click()
+    choices = page.locator('#dialogue-choices button')
+    expect(choices).to_have_count(2)
+    assert_touch_target(choices.nth(0), 'choice-0')
+    choices.nth(0).click()
+    expect(page.locator('#dialogue-text')).to_contain_text('loose shingles')
+    page.locator('#dialogue-next').click()
+    expect(page.locator('#dialogue-text')).to_contain_text('quick patch')
+    page.locator('#dialogue-next').click()
+    expect(page.locator('#dialogue-strip')).to_be_hidden()
+    assert page.evaluate('() => document.activeElement?.id') == 'barn-pictures'
+
+    # Branch B -> open.barn_request focuses #barn-pictures.
+    page.locator('#barn-talk').click()
+    page.locator('#dialogue-next').click()
+    page.locator('#dialogue-choices button').nth(1).click()
+    expect(page.locator('#dialogue-text')).to_contain_text('recipe card is right here')
+    page.locator('#dialogue-next').click()
+    expect(page.locator('#dialogue-strip')).to_be_hidden()
+    assert page.evaluate('() => document.activeElement?.id') == 'barn-pictures'
+
+    # Close request, brew potion, deliver barn -> cutscene plays; Skip cancels and focuses #close-request.
+    page.locator('#close-request').click()
+    brew_barn_potion(page)
+    reach(page, 264, 408, 'Talk to the neighbour')
+    page.locator('#deliver-potion').click()
+    page.get_by_role('button', name='Colour 1', exact=True).click()
+    page.locator('#finish-repair').click()
+    expect(page.locator('#barn-result')).to_contain_text('The barn is mended!')
+    expect(page.locator('#cutscene-strip')).to_be_visible()
+    assert_touch_target(page.locator('#cutscene-skip'), '#cutscene-skip')
+    page.locator('#cutscene-skip').click()
+    expect(page.locator('#cutscene-strip')).to_be_hidden()
+    assert page.evaluate('() => document.activeElement?.id') == 'close-request'
+
+    # Repaint MUST NOT replay barn-mended cutscene.
+    page.locator('#repaint-site').click()
+    page.get_by_role('button', name='Colour 2', exact=True).click()
+    page.locator('#finish-repair').click()
+    expect(page.locator('#barn-result')).to_contain_text('The new colour is ready!')
+    expect(page.locator('#cutscene-strip')).to_be_hidden()
+
+    # Revisit already-mended barn MUST NOT replay cutscene, and #barn-talk plays mended branch.
+    page.locator('#close-request').click()
+    reach(page, 264, 408, 'Talk to the neighbour')
+    expect(page.locator('#cutscene-strip')).to_be_hidden()
+    page.locator('#barn-talk').click()
+    expect(page.locator('#dialogue-text')).to_contain_text('holds tight in the wind')
+    page.locator('#dialogue-next').click()
+    expect(page.locator('#dialogue-strip')).to_be_hidden()
+    assert not errors, errors
+    context.close()
+
+
+def check_reduced_motion_and_offline(browser, origin):
+    # Reduced motion: cutscene skips straight to line step, waits for Next, finishes cleanly.
+    rm_ctx = browser.new_context(
+        viewport={'width': 1024, 'height': 768},
+        service_workers='block',
+        has_touch=True,
+        reduced_motion='reduce',
+    )
+    page = rm_ctx.new_page()
+    page.set_default_timeout(12000)
+    errors = []
+    page.on('pageerror', lambda err: errors.append(str(err)))
+    page.goto(origin + '/world/')
+    walking['start_visit'](page)
+    brew_barn_potion(page)
+    reach(page, 264, 408, 'Talk to the neighbour')
+    page.locator('#deliver-potion').click()
+    page.get_by_role('button', name='Colour 1', exact=True).click()
+    page.locator('#finish-repair').click()
+    expect(page.locator('#cutscene-strip')).to_be_visible()
+    expect(page.locator('#cutscene-line')).to_contain_text('The roof holds tight. Thank you!')
+    expect(page.locator('#cutscene-next')).to_be_visible()
+    page.locator('#cutscene-next').click()
+    expect(page.locator('#cutscene-strip')).to_be_hidden()
+    assert not errors, errors
+    rm_ctx.close()
+
+    # Offline reload via service worker: dialogue loads and runs completely offline.
+    sw_ctx = browser.new_context(viewport={'width': 1024, 'height': 768}, has_touch=True)
+    sw_page = sw_ctx.new_page()
+    sw_page.set_default_timeout(15000)
+    sw_errors = []
+    sw_page.on('pageerror', lambda err: sw_errors.append(str(err)))
+    sw_page.goto(origin + '/world/')
+    sw_page.wait_for_function('async () => Boolean((await navigator.serviceWorker.ready)?.active)')
+    sw_page.reload()
+    sw_page.wait_for_function('() => Boolean(navigator.serviceWorker.controller)')
+    sw_ctx.set_offline(True)
+    sw_page.reload()
+    walking['start_visit'](sw_page)
+    reach(sw_page, 264, 408, 'Talk to the neighbour')
+    sw_page.locator('#barn-talk').click()
+    expect(sw_page.locator('#dialogue-text')).to_contain_text('Can you help mend my barn roof')
+    assert not sw_errors, sw_errors
+    sw_ctx.close()
+
+
+def main():
+    chrome = os.environ.get('CHROME_PATH')
+    options = {'executable_path': chrome} if chrome else {'channel': 'chromium'}
+    with walking['serve_world']() as server, sync_playwright() as p:
+        origin = f'http://127.0.0.1:{server.server_port}'
+        try:
+            with p.chromium.launch(args=['--enable-unsafe-swiftshader'], **options) as browser:
+                check_responsive_and_dialogue(browser, origin)
+                check_branches_cutscene_and_repaint(browser, origin)
+                check_reduced_motion_and_offline(browser, origin)
+        finally:
+            server.shutdown()
+    print('World dialogue & cutscene browser checks passed.')
+
+
+if __name__ == '__main__':
+    main()

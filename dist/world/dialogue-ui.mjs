@@ -1,0 +1,166 @@
+// Spec 682: Ink dialogue UI presenter. Reuses narration.mjs (device-local only), manages focus, never writes saves.
+import {ALLOWED_EVENTS, openDialogue, projectWorldVars} from './dialogue-core.mjs';
+
+const byId = id => document.getElementById(id);
+
+export function attachDialogue({
+  read,
+  stopHearing,
+  onEvent,
+  speakersUrl = './content/dialogue/speakers.json',
+} = {}) {
+  const strip = byId('dialogue-strip');
+  const speakerEl = byId('dialogue-speaker');
+  const textEl = byId('dialogue-text');
+  const choicesEl = byId('dialogue-choices');
+  const nextBtn = byId('dialogue-next');
+  const hearBtn = byId('dialogue-hear');
+  const closeBtn = byId('dialogue-close');
+  const statusEl = byId('dialogue-status');
+
+  const cache = new Map();
+  let speakersDoc = null;
+  let runner = null;
+  let activeLine = null;
+  let openerEl = null;
+  let openState = false;
+  let loadGen = 0;
+
+  async function fetchJson(url) {
+    if (cache.has(url)) return cache.get(url);
+    const res = await fetch(url);
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const data = await res.json();
+    cache.set(url, data);
+    return data;
+  }
+
+  function clearAudio() {
+    stopHearing?.();
+    if (statusEl) statusEl.textContent = '';
+  }
+
+  function restoreFocus(target) {
+    if (target && typeof target.focus === 'function' && target.isConnected && !target.hidden) {
+      target.focus({preventScroll: true});
+    }
+  }
+
+  function close({returnFocus = true} = {}) {
+    loadGen++;
+    clearAudio();
+    if (runner) {
+      runner.close();
+      runner = null;
+    }
+    activeLine = null;
+    openState = false;
+    if (choicesEl) choicesEl.replaceChildren();
+    if (strip) strip.hidden = true;
+    const prevOpener = openerEl;
+    openerEl = null;
+    if (returnFocus) restoreFocus(prevOpener);
+  }
+
+  function finish(events) {
+    clearAudio();
+    runner = null;
+    activeLine = null;
+    openState = false;
+    if (choicesEl) choicesEl.replaceChildren();
+    if (strip) strip.hidden = true;
+    const prevOpener = openerEl;
+    openerEl = null;
+    const validEvents = (Array.isArray(events) ? events : []).filter(ev => ALLOWED_EVENTS.includes(ev));
+    let handledFocus = false;
+    for (const ev of validEvents) {
+      if (onEvent?.(ev) === true) handledFocus = true;
+    }
+    if (!handledFocus) restoreFocus(prevOpener);
+  }
+
+  function renderStep() {
+    if (!runner || !openState) return;
+    clearAudio();
+    const step = runner.next();
+    if (step.type === 'line') {
+      activeLine = step;
+      const meta = speakersDoc?.speakers?.[step.speaker];
+      speakerEl.textContent = meta?.name ?? step.speaker ?? 'Neighbour';
+      textEl.textContent = step.text;
+      choicesEl.replaceChildren();
+      choicesEl.hidden = true;
+      nextBtn.hidden = false;
+      hearBtn.hidden = false;
+      textEl.focus({preventScroll: true});
+    } else if (step.type === 'choices') {
+      activeLine = null;
+      choicesEl.replaceChildren();
+      choicesEl.hidden = false;
+      nextBtn.hidden = true;
+      hearBtn.hidden = true;
+      for (const opt of step.options) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = opt.text;
+        btn.dataset.lineId = opt.lineId ?? '';
+        btn.addEventListener('click', () => {
+          if (!runner || !openState) return;
+          if (runner.choose(opt.index)) renderStep();
+        });
+        choicesEl.append(btn);
+      }
+      choicesEl.firstElementChild?.focus({preventScroll: true});
+    } else {
+      finish(step.events);
+    }
+  }
+
+  async function open(scriptUrl, round, {opener = null, knot = null} = {}) {
+    close({returnFocus: false});
+    const gen = ++loadGen;
+    openerEl = opener ?? document.activeElement;
+    openState = true;
+    strip.hidden = false;
+    speakerEl.textContent = 'Opening conversation…';
+    textEl.textContent = '';
+    choicesEl.replaceChildren();
+    choicesEl.hidden = true;
+    nextBtn.hidden = true;
+    hearBtn.hidden = true;
+
+    try {
+      const [speakers, compiled] = await Promise.all([
+        speakersDoc ? Promise.resolve(speakersDoc) : fetchJson(speakersUrl),
+        fetchJson(scriptUrl),
+      ]);
+      if (gen !== loadGen || !openState) return false;
+      speakersDoc = speakers;
+      runner = openDialogue(compiled, projectWorldVars(round), knot);
+      renderStep();
+      return true;
+    } catch {
+      if (gen !== loadGen || !openState) return false;
+      speakerEl.textContent = 'Barn';
+      textEl.textContent = 'Conversation isn’t ready right now.';
+      nextBtn.hidden = true;
+      hearBtn.hidden = true;
+      textEl.focus({preventScroll: true});
+      return false;
+    }
+  }
+
+  nextBtn?.addEventListener('click', () => renderStep());
+  closeBtn?.addEventListener('click', () => close({returnFocus: true}));
+  hearBtn?.addEventListener('click', () => {
+    if (!openState || !activeLine) return;
+    const cues = activeLine.lineId ? [activeLine.lineId] : [];
+    void read?.(cues, activeLine.text, statusEl);
+  });
+
+  return {
+    open,
+    close,
+    get openState() { return openState; },
+  };
+}

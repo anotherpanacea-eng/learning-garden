@@ -1,0 +1,168 @@
+// Spec 682: deterministic offline Ink compiler, bidirectional catalog parity, cutscene validator, and child-copy check.
+import {readdirSync, readFileSync, writeFileSync} from 'node:fs';
+import {basename, resolve} from 'node:path';
+import {fileURLToPath} from 'node:url';
+import {Compiler} from './vendor/ink-full.mjs';
+import {scanCopySource} from './check-child-copy.mjs';
+import {ALLOWED_EVENTS, extractDialogueStrings, validateDialogue} from '../dist/world/dialogue-core.mjs';
+import {validateCutscene} from '../dist/world/cutscene-core.mjs';
+
+const ROOT = fileURLToPath(new URL('../', import.meta.url));
+
+function sortKeys(value) {
+  if (Array.isArray(value)) return value.map(sortKeys);
+  if (value && typeof value === 'object') {
+    return Object.fromEntries(
+      Object.keys(value).sort().map(k => [k, sortKeys(value[k])])
+    );
+  }
+  return value;
+}
+
+export function compileInkSource(sourceText) {
+  const compiler = new Compiler(sourceText);
+  const story = compiler.Compile();
+  const raw = JSON.parse(story.ToJson());
+  return JSON.stringify(sortKeys(raw), null, 2) + '\n';
+}
+
+export function loadMapMarkers(root = ROOT) {
+  const farmMap = JSON.parse(readFileSync(resolve(root, 'dist/world/maps/farm.json'), 'utf8'));
+  const markers = new Set();
+  for (const layer of farmMap.layers ?? []) {
+    if (layer.name === 'Markers' && Array.isArray(layer.objects)) {
+      for (const obj of layer.objects) if (obj.name) markers.add(obj.name);
+    }
+  }
+  const extra = JSON.parse(readFileSync(resolve(root, 'dist/world/content/cutscenes/markers.json'), 'utf8'));
+  for (const name of Object.keys(extra.markers ?? {})) markers.add(name);
+  return markers;
+}
+
+export function checkWorldDialogue({
+  root = ROOT,
+  write = false,
+  shard = null,
+  allowedEvents = ALLOWED_EVENTS,
+} = {}) {
+  const errors = [];
+  const speakersDoc = JSON.parse(readFileSync(resolve(root, 'dist/world/content/dialogue/speakers.json'), 'utf8'));
+  const markers = loadMapMarkers(root);
+  const inkDir = resolve(root, 'content/world/dialogue');
+  const compiledDir = resolve(root, 'dist/world/content/dialogue');
+  const cutsceneDir = resolve(root, 'dist/world/content/cutscenes');
+  const stringsPath = resolve(root, 'dist/world/content/strings.en.json');
+
+  const inkFiles = readdirSync(inkDir).filter(f => f.endsWith('.ink')).sort();
+  const targetInkFiles = shard ? inkFiles.filter(f => f === basename(shard)) : inkFiles;
+  if (shard && targetInkFiles.length === 0) {
+    return {ok: false, errors: [`Shard file not found in content/world/dialogue/: ${shard}`], lines: 0};
+  }
+
+  const allStrings = new Map();
+
+  for (const file of targetInkFiles) {
+    const id = file.replace(/\.ink$/, '');
+    const sourceText = readFileSync(resolve(inkDir, file), 'utf8');
+    let compiledText;
+    try {
+      compiledText = compileInkSource(sourceText);
+    } catch (err) {
+      errors.push(`${file}: compile failed: ${err.message}`);
+      continue;
+    }
+    const outPath = resolve(compiledDir, `${id}.ink.json`);
+    if (write) {
+      writeFileSync(outPath, compiledText, 'utf8');
+    } else {
+      let existing = '';
+      try { existing = readFileSync(outPath, 'utf8'); } catch {
+        errors.push(`${file}: missing compiled ${id}.ink.json`);
+        continue;
+      }
+      if (existing.replace(/\r\n/g, '\n') !== compiledText) {
+        errors.push(`${file}: committed dist/world/content/dialogue/${id}.ink.json differs from deterministic compile`);
+      }
+    }
+    const compiledJson = JSON.parse(compiledText);
+    const valErrors = validateDialogue(sourceText, compiledJson, {speakers: speakersDoc, allowedEvents});
+    for (const e of valErrors) errors.push(`${file}: ${e}`);
+
+    const extracted = extractDialogueStrings(compiledJson, sourceText);
+    for (const [lineId, text] of Object.entries(extracted)) {
+      if (allStrings.has(lineId) && allStrings.get(lineId) !== text) {
+        errors.push(`Duplicate conflicting line id '${lineId}' in ${file}`);
+      }
+      allStrings.set(lineId, text);
+      const copyFlags = scanCopySource(text, {path: `content/world/dialogue/${file}#${lineId}`});
+      for (const flag of copyFlags) errors.push(`Child-copy flag in ${file} (${lineId}): ${flag.rule ?? flag.message ?? JSON.stringify(flag)}`);
+    }
+  }
+
+  const cutsceneFiles = readdirSync(cutsceneDir)
+    .filter(f => f.endsWith('.json') && f !== 'markers.json')
+    .sort();
+  if (!shard) {
+    for (const file of cutsceneFiles) {
+      const doc = JSON.parse(readFileSync(resolve(cutsceneDir, file), 'utf8'));
+      for (const step of doc.steps ?? []) {
+        if (step?.type === 'line' && typeof step.line === 'string' && typeof step.text === 'string') {
+          if (allStrings.has(step.line) && allStrings.get(step.line) !== step.text) {
+            errors.push(`Cutscene ${file} line '${step.line}' conflicts with dialogue text`);
+          }
+          allStrings.set(step.line, step.text);
+          const copyFlags = scanCopySource(step.text, {path: `dist/world/content/cutscenes/${file}#${step.line}`});
+          for (const flag of copyFlags) errors.push(`Child-copy flag in ${file} (${step.line}): ${flag.rule ?? flag.message ?? JSON.stringify(flag)}`);
+        }
+      }
+    }
+
+    const expectedCatalog = Object.fromEntries(
+      [...allStrings.entries()].sort(([a], [b]) => a < b ? -1 : a > b ? 1 : 0)
+    );
+    const catalogJsonText = JSON.stringify(expectedCatalog, null, 2) + '\n';
+    if (write) {
+      writeFileSync(stringsPath, catalogJsonText, 'utf8');
+    }
+
+    let committedStrings = {};
+    try {
+      committedStrings = JSON.parse(readFileSync(stringsPath, 'utf8'));
+    } catch {
+      errors.push('Missing or unreadable dist/world/content/strings.en.json');
+    }
+
+    // Strict bidirectional parity between expectedCatalog and strings.en.json.
+    for (const [id, text] of Object.entries(expectedCatalog)) {
+      if (!Object.hasOwn(committedStrings, id)) errors.push(`strings.en.json missing key '${id}'`);
+      else if (committedStrings[id] !== text) errors.push(`strings.en.json mismatch for '${id}'`);
+    }
+    for (const id of Object.keys(committedStrings)) {
+      if (!Object.hasOwn(expectedCatalog, id)) errors.push(`strings.en.json orphan key '${id}'`);
+      else {
+        const copyFlags = scanCopySource(String(committedStrings[id]), {path: `dist/world/content/strings.en.json#${id}`});
+        for (const flag of copyFlags) errors.push(`Child-copy flag in strings.en.json (${id}): ${flag.rule ?? flag.message ?? JSON.stringify(flag)}`);
+      }
+    }
+
+    for (const file of cutsceneFiles) {
+      const doc = JSON.parse(readFileSync(resolve(cutsceneDir, file), 'utf8'));
+      const cErrors = validateCutscene(doc, {markers, strings: committedStrings, speakers: speakersDoc});
+      for (const e of cErrors) errors.push(`${file}: ${e}`);
+    }
+  }
+
+  return {ok: errors.length === 0, errors, lines: allStrings.size, inkCount: targetInkFiles.length, cutsceneCount: shard ? 0 : cutsceneFiles.length};
+}
+
+if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  const write = process.argv.includes('--write');
+  const shardIdx = process.argv.indexOf('--shard');
+  const shard = shardIdx >= 0 ? process.argv[shardIdx + 1] : null;
+  const result = checkWorldDialogue({write, shard});
+  if (!result.ok) {
+    for (const err of result.errors) console.error(err);
+    process.exit(1);
+  }
+  console.log(`World dialogue check passed: ${result.inkCount} Ink script(s), ${result.cutsceneCount} cutscene(s), ${result.lines} English string(s).`);
+}

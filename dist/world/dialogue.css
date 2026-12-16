@@ -1,0 +1,84 @@
+/* Spec 682: World Ink dialogue and declarative cutscene strips */
+#dialogue-strip,
+#cutscene-strip {
+  margin: 0.75rem 0;
+  padding: 0.85rem 1rem;
+  border: 2px solid #744c2e;
+  border-radius: 14px;
+  background: #fff8e3;
+  color: #382214;
+  box-sizing: border-box;
+  max-width: 100%;
+}
+
+.dialogue-head,
+.cutscene-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.dialogue-speaker,
+.cutscene-speaker {
+  margin: 0;
+  font-weight: 700;
+  font-size: 1rem;
+  color: #5a341b;
+}
+
+.dialogue-text,
+.cutscene-line {
+  margin: 0.25rem 0 0.75rem;
+  font-size: 1.05rem;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.dialogue-text:focus-visible,
+.cutscene-line:focus-visible,
+#dialogue-strip button:focus-visible,
+#cutscene-strip button:focus-visible,
+#barn-talk:focus-visible {
+  outline: 3px solid #2b6f62;
+  outline-offset: 2px;
+}
+
+.dialogue-choices,
+.dialogue-controls,
+.cutscene-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+#dialogue-strip button,
+#cutscene-strip button,
+#barn-talk {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0.5rem 0.9rem;
+  border-radius: 10px;
+  font-size: 0.95rem;
+  box-sizing: border-box;
+  max-width: 100%;
+}
+
+.dialogue-status,
+.cutscene-status,
+.cutscene-stage-note {
+  margin: 0.35rem 0 0;
+  font-size: 0.88rem;
+  color: #5b4331;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #dialogue-strip,
+  #cutscene-strip {
+    transition: none;
+    animation: none;
+  }
+}

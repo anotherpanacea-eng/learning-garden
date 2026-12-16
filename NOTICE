@@ -137,3 +137,13 @@ same paid ElevenLabs eleven_v4 terms and processing. George narrates
 the parcel, supper, map and Pip’s visits. Bella reads destinations, instructions
 and ingredient amounts. The game selects locally edited excerpts of
 those performances. No player speech or data was used.
+
+inkjs 2.4.0
+Copyright (c) 2016 Yannick Lohse and inkjs contributors
+https://github.com/y-lohse/inkjs (npm package inkjs@2.4.0)
+The world dialogue runtime distributes the unmodified dist/ink.mjs browser
+runtime from inkjs@2.4.0 at dist/world/vendor/ink.mjs under the MIT license
+(distributed in dist/world/vendor/inkjs-LICENSE.txt). The matching dev-only
+compiler bundle (dist/ink-full.mjs) is kept outside dist/ at
+scripts/vendor/ink-full.mjs for deterministic offline compilation checks and
+is not shipped with the game.

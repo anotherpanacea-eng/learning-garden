@@ -15,6 +15,8 @@ import {paintMending} from './barn-picture.mjs';
 import {createReader, localVoice, requestWords} from './narration.mjs';
 import {guideCues} from './guide-voice.mjs';
 import {attachValley} from './valley.mjs';
+import {attachDialogue} from './dialogue-ui.mjs';
+import {attachCutscene} from './cutscene-ui.mjs';
 
 const byId = id => document.getElementById(id);
 const names = {barn: 'barn', shopA: 'first shop', cottage: 'cottage', shopB: 'second shop', boat: 'boat'};
@@ -634,6 +636,29 @@ export function attachCauldron(scene) {
     save: () => farms.changed(),
     isTemporary: () => farms.temporary,
   });
+  const dialogue = attachDialogue({
+    read,
+    stopHearing,
+    onEvent(ev) {
+      if (ev === 'open.barn_request' && request.open) {
+        const target = !byId('barn-pictures').hidden ? byId('barn-pictures') : byId('close-request');
+        target.focus({preventScroll: true});
+        return true;
+      }
+      return false;
+    },
+  });
+  const cutscene = attachCutscene({
+    read,
+    stopHearing,
+    playSound,
+    reducedMotion: () => scene.still.matches,
+  });
+  byId('barn-talk').addEventListener('click', () => {
+    if (!request.open || requestId !== 'barn') return;
+    cutscene.skip();
+    void dialogue.open('./content/dialogue/barn.ink.json', round, {opener: byId('barn-talk')});
+  });
 
   function renderRequest() {
     if (!requestId) return;
@@ -672,6 +697,7 @@ export function attachCauldron(scene) {
     byId('barn-pictures').hidden = mended || Boolean(decision);
     byId('barn-pictures').setAttribute('aria-label', `The ${names[requestId]} recipe`);
     if (!mended) showRecipe(scene, byId('barn-pictures'), site.recipe, round);
+    byId('barn-talk').hidden = requestId !== 'barn' || Boolean(decision);
     byId('help-neighbour').hidden = mended || Boolean(decision) || round.potion || round.job !== requestId;
     hear.hidden = mended || Boolean(decision);
     byId('deliver-potion').hidden = mended || Boolean(decision) || !round.potion || round.job !== requestId;
@@ -994,6 +1020,11 @@ export function attachCauldron(scene) {
     if (requestId === 'barn') {
       day.refresh();
       showBarn(1300, previous);
+      if (!repaint) {
+        void cutscene.play('./content/cutscenes/barn-mended.json', {
+          onDone: () => { if (request.open) byId('close-request').focus({preventScroll: true}); },
+        });
+      }
     }
     if (requestId !== 'boat') byId('barn-title').textContent = text;
     byId('barn-result').classList.add('confirmed');
@@ -1014,6 +1045,8 @@ export function attachCauldron(scene) {
 
   function beginRepair(repaint) {
     stopHearing();
+    dialogue.close({returnFocus: false});
+    cutscene.skip();
     describe(byId('barn-result'), '');
     decision = {repaint, colour: null, business: null};
     if (siteById[requestId].kind === 'boat') {
@@ -1061,9 +1094,23 @@ export function attachCauldron(scene) {
   panel.querySelector('form').addEventListener('submit', closeMixing);
   panel.addEventListener('cancel', closeMixing);
   request.querySelector('form').addEventListener('submit', stopHearing);
-  request.addEventListener('cancel', stopHearing);
+  request.addEventListener('cancel', e => {
+    if (dialogue.openState) {
+      e.preventDefault();
+      dialogue.close({returnFocus: true});
+      return;
+    }
+    if (cutscene.playing) {
+      e.preventDefault();
+      cutscene.skip();
+      return;
+    }
+    stopHearing();
+  });
   request.addEventListener('close', () => {
     if (request.open) return;
+    dialogue.close({returnFocus: false});
+    cutscene.skip();
     // Wait until the dialog is out of the way before the neighbour waves.
     if (byId('barn-result').classList.contains('confirmed')) {
       actors.find(actor => actor.id === requestId)?.cheer?.();
@@ -1180,6 +1227,8 @@ export function attachCauldron(scene) {
     breakfast.offer(false);
     sky.reset();
     theatre.reset();
+    dialogue.close({returnFocus: false});
+    cutscene.skip();
     stopHearing();
     cancelDrag();
     // Another farm (or a fresh visit) starts its own guide: no request opened yet.
@@ -1198,7 +1247,7 @@ export function attachCauldron(scene) {
   return {
     setNearby,
     cancelDrag,
-    interrupt() { day.moth.interrupt(); day.herons.pause(); day.stopCalls(); nest.pause(); breakfast.pause(); },
+    interrupt() { day.moth.interrupt(); day.herons.pause(); day.stopCalls(); nest.pause(); breakfast.pause(); dialogue.close({returnFocus: false}); cutscene.skip(); },
     guideTarget, repairButton, actorAt,
     // The arrow hands over to the action button once its target is in reach.
     actionable: actor => actor !== null && actor === nearby,

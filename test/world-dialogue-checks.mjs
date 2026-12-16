@@ -1,0 +1,306 @@
+// Spec 682: unit & contract checks for Ink dialogue core, cutscene core, compiler parity, layer boundaries, and save purity.
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {resolve} from 'node:path';
+import {fileURLToPath} from 'node:url';
+import {CauldronRound} from '../dist/world/cauldron-core.mjs';
+import {
+  ALLOWED_EVENTS,
+  openDialogue,
+  projectWorldVars,
+  validateDialogue,
+} from '../dist/world/dialogue-core.mjs';
+import {createCutscenePlayer, validateCutscene} from '../dist/world/cutscene-core.mjs';
+import {checkWorldDialogue, compileInkSource, loadMapMarkers} from '../scripts/check-world-dialogue.mjs';
+
+const ROOT = fileURLToPath(new URL('../', import.meta.url));
+const readJson = rel => JSON.parse(readFileSync(resolve(ROOT, rel), 'utf8'));
+const readText = rel => readFileSync(resolve(ROOT, rel), 'utf8');
+
+const speakers = readJson('dist/world/content/dialogue/speakers.json');
+const strings = readJson('dist/world/content/strings.en.json');
+const barnInk = readText('content/world/dialogue/barn.ink');
+const barnJson = readJson('dist/world/content/dialogue/barn.ink.json');
+const barnMended = readJson('dist/world/content/cutscenes/barn-mended.json');
+const markers = loadMapMarkers(ROOT);
+
+// 1. Full check-world-dialogue.mjs compile parity, bidirectional strings.en.json, speakers, acyclic & scanCopySource.
+{
+  const result = checkWorldDialogue({root: ROOT, write: false});
+  assert.equal(result.ok, true, `checkWorldDialogue failed:\n${result.errors.join('\n')}`);
+  assert.ok(result.inkCount >= 1);
+  assert.ok(result.cutsceneCount >= 1);
+  assert.ok(result.lines >= 8);
+
+  const shardRes = checkWorldDialogue({root: ROOT, write: false, shard: 'barn.ink'});
+  assert.equal(shardRes.ok, true, `shard check failed:\n${shardRes.errors.join('\n')}`);
+  const missingShard = checkWorldDialogue({root: ROOT, write: false, shard: 'does-not-exist.ink'});
+  assert.equal(missingShard.ok, false);
+}
+
+// 2. Spec 682 §4 trace: Barn unmended, Branch A (storm story).
+{
+  const round = new CauldronRound();
+  const vars = projectWorldVars(round);
+  assert.equal(vars.barn_mended, false);
+  const r = openDialogue(barnJson, vars);
+  const s1 = r.next();
+  assert.equal(s1.type, 'line');
+  assert.equal(s1.speaker, 'barn');
+  assert.equal(s1.lineId, 'barn.ask');
+  assert.equal(s1.text, strings['barn.ask']);
+
+  const s2 = r.next();
+  assert.equal(s2.type, 'choices');
+  assert.equal(s2.options.length, 2);
+  assert.equal(s2.options[0].lineId, 'barn.choice.what_happened');
+  assert.equal(s2.options[1].lineId, 'barn.choice.can_help');
+
+  assert.equal(r.choose(0), true);
+  const s3 = r.next();
+  assert.equal(s3.type, 'line');
+  assert.equal(s3.lineId, 'barn.storm_1');
+  const s4 = r.next();
+  assert.equal(s4.type, 'line');
+  assert.equal(s4.lineId, 'barn.storm_2');
+  const s5 = r.next();
+  assert.deepEqual(s5, {type: 'done', events: ['open.barn_request']});
+  // Repeated next() after done returns empty events.
+  assert.deepEqual(r.next(), {type: 'done', events: []});
+}
+
+// 3. Spec 682 §4 trace: Barn unmended, Branch B (direct help).
+{
+  const r = openDialogue(barnJson, {barn_mended: false});
+  assert.equal(r.next().lineId, 'barn.ask');
+  assert.equal(r.next().type, 'choices');
+  assert.equal(r.choose(1), true);
+  assert.equal(r.next().lineId, 'barn.direct');
+  assert.deepEqual(r.next(), {type: 'done', events: ['open.barn_request']});
+}
+
+// 4. Premature, invalid, out-of-range, non-integer, and repeated choose() calls.
+{
+  const r = openDialogue(barnJson, {barn_mended: false});
+  assert.equal(r.choose(0), false); // before choices
+  r.next(); // line
+  assert.equal(r.choose(0), false); // still before choices
+  const ch = r.next();
+  assert.equal(ch.type, 'choices');
+  assert.equal(r.choose(-1), false);
+  assert.equal(r.choose(99), false);
+  assert.equal(r.choose(1.5), false);
+  assert.equal(r.choose(NaN), false);
+  assert.equal(r.choose(1), true);
+  assert.equal(r.choose(0), false); // repeated choose
+}
+
+// 5. Early close / cancel delivers zero events.
+{
+  const r = openDialogue(barnJson, {barn_mended: false});
+  assert.equal(r.next().lineId, 'barn.ask');
+  r.close();
+  assert.deepEqual(r.next(), {type: 'done', events: []});
+  assert.equal(r.choose(0), false);
+}
+
+// 6. projectWorldVars across live repairs, temporary visits, mail carried-only vs delivered, quay, and story flags.
+{
+  const fresh = new CauldronRound();
+  assert.deepEqual(projectWorldVars(fresh), {
+    barn_mended: false,
+    school: '',
+    story_page: false,
+    story_celebrated: false,
+    mail_delivered: false,
+    quay_kept: false,
+    story_market: false,
+    story_birthday: false,
+  });
+
+  // Live temporary mended barn + carried-only mail (not delivered) + quay kept + story flags.
+  const live = {
+    isMended: id => id === 'barn',
+    school: 'star',
+    story: {page: true, celebrated: false, market: true, birthday: false},
+    mail: {carried: true, delivered: false},
+    quay: {kept: true},
+  };
+  const vars = projectWorldVars(live);
+  assert.equal(vars.barn_mended, true);
+  assert.equal(vars.school, 'star');
+  assert.equal(vars.story_page, true);
+  assert.equal(vars.story_celebrated, false);
+  assert.equal(vars.mail_delivered, false); // carried-only mail stays false
+  assert.equal(vars.quay_kept, true);
+  assert.equal(vars.story_market, true);
+  assert.equal(vars.story_birthday, false);
+
+  // Delivered mail turns mail_delivered true.
+  assert.equal(projectWorldVars({mail: {delivered: true}}).mail_delivered, true);
+
+  // Barn already mended dialogue trace.
+  const r = openDialogue(barnJson, vars);
+  const line = r.next();
+  assert.equal(line.type, 'line');
+  assert.equal(line.lineId, 'barn.mended_hi');
+  assert.deepEqual(r.next(), {type: 'done', events: []});
+}
+
+// 7. validateDialogue negative cases: unknown event, imported-var mutation, missing choice #line, cyclic divert, disallowed var.
+{
+  const badEventInk = `
+-> start
+=== start ===
+Hello there. #speaker:barn #line:test.bad_ev #event:secret.admin
+-> END
+`;
+  const badEventErrors = validateDialogue(badEventInk, JSON.parse(compileInkSource(badEventInk)), {speakers, allowedEvents: ALLOWED_EVENTS});
+  assert.ok(badEventErrors.some(e => e.includes('secret.admin')), `Expected unknown event error, got ${badEventErrors}`);
+
+  const mutateVarInk = `
+VAR barn_mended = false
+-> start
+=== start ===
+~ barn_mended = true
+Hello there. #speaker:barn #line:test.mut
+-> END
+`;
+  const mutateErrors = validateDialogue(mutateVarInk, JSON.parse(compileInkSource(mutateVarInk)), {speakers});
+  assert.ok(mutateErrors.some(e => e.includes('forbidden assignment')), `Expected mutation error, got ${mutateErrors}`);
+
+  const missingChoiceTagInk = `
+-> start
+=== start ===
+Pick one. #speaker:barn #line:test.pick
++ [No tag here]
+  Done. #speaker:barn #line:test.done
+  -> END
+`;
+  const choiceErrors = validateDialogue(missingChoiceTagInk, JSON.parse(compileInkSource(missingChoiceTagInk)), {speakers});
+  assert.ok(choiceErrors.some(e => e.includes('#line:')), `Expected missing choice #line error, got ${choiceErrors}`);
+
+  const cycleInk = `
+-> a
+=== a ===
+First. #speaker:barn #line:test.a
+-> b
+=== b ===
+Second. #speaker:barn #line:test.b
+-> a
+`;
+  const cycleErrors = validateDialogue(cycleInk, JSON.parse(compileInkSource(cycleInk)), {speakers});
+  assert.ok(cycleErrors.some(e => e.includes('Cyclic divert')), `Expected cyclic divert error, got ${cycleErrors}`);
+
+  const unknownVarInk = `
+VAR private_secret = true
+-> start
+=== start ===
+Hi. #speaker:barn #line:test.u
+-> END
+`;
+  const unknownVarErrors = validateDialogue(unknownVarInk, JSON.parse(compileInkSource(unknownVarInk)), {speakers});
+  assert.ok(unknownVarErrors.some(e => e.includes('private_secret')), `Expected disallowed var error, got ${unknownVarErrors}`);
+}
+
+// 8. validateCutscene positive & negative cases.
+{
+  assert.deepEqual(validateCutscene(barnMended, {markers, strings, speakers}), []);
+
+  // Wait >= 20000 ms
+  const tooLongWait = {...barnMended, maxDurationMs: 19999, steps: [{type: 'wait', ms: 20000}]};
+  assert.ok(validateCutscene(tooLongWait, {markers, strings, speakers}).length > 0);
+
+  // Sum of automatic steps === 20000 (must be strictly < 20000)
+  const exactBudget = {
+    id: 'too-long',
+    skippable: true,
+    maxDurationMs: 19999,
+    steps: [
+      {type: 'walk', actor: 'barn', to: 'BarnDoor', ms: 8000},
+      {type: 'walk', actor: 'barn', to: 'BarnDoor', ms: 8000},
+      {type: 'wait', ms: 4000},
+    ],
+  };
+  assert.ok(validateCutscene(exactBudget, {markers, strings, speakers}).some(e => e.includes('20000')));
+
+  // Missing ms, negative ms, NaN ms, nonzero sound.ms, executable film, unknown marker, missing cutscene text
+  const invalidDoc = {
+    id: 'bad-scene',
+    skippable: false,
+    maxDurationMs: 20000,
+    steps: [
+      {type: 'camera', target: 'NoSuchMarker', ms: -1},
+      {type: 'walk', actor: 'barn', to: 'BarnDoor', ms: Number.NaN},
+      {type: 'sound', cue: 'chime', ms: 100},
+      {type: 'film', src: 'x.mp4'},
+      {type: 'line', speaker: 'barn', line: 'barn.thanks'},
+    ],
+  };
+  const errs = validateCutscene(invalidDoc, {markers, strings, speakers});
+  assert.ok(errs.some(e => e.includes('skippable')));
+  assert.ok(errs.some(e => e.includes('maxDurationMs')));
+  assert.ok(errs.some(e => e.includes('NoSuchMarker')));
+  assert.ok(errs.some(e => e.includes('walk')));
+  assert.ok(errs.some(e => e.includes('sound')));
+  assert.ok(errs.some(e => e.includes('film')));
+  assert.ok(errs.some(e => e.includes('text')));
+}
+
+// 9. Cutscene player skip & reducedMotion traces.
+{
+  const p = createCutscenePlayer(barnMended);
+  assert.equal(p.done, false);
+  assert.equal(p.current().type, 'camera');
+  p.skip();
+  assert.equal(p.done, true);
+  assert.equal(p.current(), null);
+  p.skip(); // idempotent
+  assert.equal(p.done, true);
+
+  const pr = createCutscenePlayer(barnMended, {reducedMotion: true});
+  const st0 = pr.current();
+  assert.equal(st0.type, 'camera');
+  assert.equal(st0.instant, true);
+  assert.equal(st0.ms, 0);
+  const st1 = pr.advance();
+  assert.equal(st1.type, 'walk');
+  assert.equal(st1.instant, true);
+  assert.equal(st1.ms, 0);
+  const st2 = pr.advance();
+  assert.equal(st2.type, 'line');
+  assert.equal(st2.line, 'barn.thanks');
+  const st3 = pr.advance();
+  assert.equal(st3.type, 'react');
+  assert.equal(st3.instant, true);
+  assert.equal(st3.ms, 0);
+  // wait step is skipped automatically under reducedMotion -> done!
+  assert.equal(pr.advance(), null);
+  assert.equal(pr.done, true);
+}
+
+// 10. Layer-boundary & save-purity checks.
+{
+  const dCore = readText('dist/world/dialogue-core.mjs');
+  const cCore = readText('dist/world/cutscene-core.mjs');
+  for (const [name, src] of [['dialogue-core.mjs', dCore], ['cutscene-core.mjs', cCore]]) {
+    const codeOnly = src
+      .replace(/\/\*[\s\S]*?\*\//g, '')
+      .replace(/\/\/.*$/gm, '')
+      .replace(/'[^'\\]*(?:\\.[^'\\]*)*'/g, "''")
+      .replace(/"[^"\\]*(?:\\.[^"\\]*)*"/g, '""');
+    assert.ok(!/\b(document|window|fetch|Phaser|localStorage|indexedDB)\b/.test(codeOnly), `${name} must not reference browser/Phaser/storage globals`);
+  }
+  const round = new CauldronRound();
+  const before = JSON.stringify(round.exportState ? round.exportState() : round);
+  const runner = openDialogue(barnJson, projectWorldVars(round));
+  runner.next();
+  runner.next();
+  runner.choose(1);
+  runner.next();
+  runner.next();
+  const after = JSON.stringify(round.exportState ? round.exportState() : round);
+  assert.equal(after, before, 'Running dialogue must never mutate CauldronRound save state');
+}
+
+console.log('World dialogue & cutscene checks passed.');

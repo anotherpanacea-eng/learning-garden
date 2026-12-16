@@ -45,6 +45,9 @@ export const runtimePaths = Object.freeze([
   'clockwork-stage.mjs', 'clockwork-toys.mjs', 'art/shop-bear.png',
   'content/mill.json', 'mill-core.mjs', 'mill.mjs', 'mill-scene.mjs', 'mill.css',
   'index.html', 'library-door.mjs', 'maps/farm-tiles.png', 'maps/farm.json', 'offline.mjs', 'vendor/phaser.esm.min.js',
+  'vendor/ink.mjs', 'dialogue-core.mjs', 'cutscene-core.mjs', 'dialogue-ui.mjs', 'cutscene-ui.mjs', 'dialogue.css',
+  'content/dialogue/speakers.json', 'content/dialogue/barn.ink.json',
+  'content/cutscenes/markers.json', 'content/cutscenes/barn-mended.json', 'content/strings.en.json',
   'valley-core.mjs', 'valley.mjs', 'walk-core.mjs', 'walk.css', 'walk.mjs',
 ]);
 

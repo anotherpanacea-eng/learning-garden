@@ -1,0 +1,12 @@
+{
+  "id": "barn-mended",
+  "skippable": true,
+  "maxDurationMs": 12000,
+  "steps": [
+    {"type": "camera", "target": "Barn", "ms": 700},
+    {"type": "walk", "actor": "barn", "to": "BarnDoor", "ms": 1200},
+    {"type": "line", "speaker": "barn", "line": "barn.thanks", "text": "The roof holds tight. Thank you!"},
+    {"type": "react", "actor": "barn", "pose": "cheer", "ms": 800},
+    {"type": "wait", "ms": 600}
+  ]
+}

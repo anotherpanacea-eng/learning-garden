@@ -1,6 +1,6 @@
 /* Generated for dist/world by scripts/build-world-offline.mjs. */
 const generation = {
-  "fingerprint": "85ed9119ea192e63cfc04aba2c06c35561e5e42022e16d3318583fb7ca454471",
+  "fingerprint": "5a960f2774c04fed2f9522cf0d37b61d5b3f9e90e14b78cdcba7d5034eb32b79",
   "assets": [
     [
       "../act-two-content.mjs",
@@ -184,7 +184,7 @@ const generation = {
     ],
     [
       "cauldron.mjs",
-      "229af0851dddcae80a40ba94c35fd8017f502a494a956fdd0560c2e88c8f0e32"
+      "94fc2591064dbb5a8d16230c5602d8223ff2a581d62b14182832f4147608a614"
     ],
     [
       "celebration.css",
@@ -227,6 +227,22 @@ const generation = {
       "a62e27f27bb394b1e12aa32535b1a5c69c836deefd7d2c3d5793068a94d21082"
     ],
     [
+      "content/cutscenes/barn-mended.json",
+      "f7ddfed5e645528147a382bc7632ed2df6653fa471144ed5881690f1e2435380"
+    ],
+    [
+      "content/cutscenes/markers.json",
+      "f9436be2a2fb7e433e1e362b08c74a90597455efeefdd697b28a7fd9505c1e4d"
+    ],
+    [
+      "content/dialogue/barn.ink.json",
+      "9cd81aa27b2082d380cb10739e2f9bbc994bcda7f0c68b3958e8856601df8d95"
+    ],
+    [
+      "content/dialogue/speakers.json",
+      "2a90c43a00947d7f01a49222efdf07a0a9dbb3a38b04c3d9f55828141bf5dd8d"
+    ],
+    [
       "content/first-page.json",
       "4b6f6199869386727feb4aaf8a7750c70eb25d78be5a5b7675b3501fca81dff3"
     ],
@@ -255,6 +271,10 @@ const generation = {
       "758f89658da3ff9c07974081ad3954c0bd9d00a7b30056cf2fd1b7fe9fdc9d60"
     ],
     [
+      "content/strings.en.json",
+      "c618b5fccff717c033f2e80e22aab36ae959fa6719c330e5c014b6106379a964"
+    ],
+    [
       "content/supper.json",
       "ebe543837b55815d1f719c5dfee455390ddc12c439ac4dc9899e9186b7cbb47a"
     ],
@@ -281,6 +301,26 @@ const generation = {
     [
       "craft-picture.mjs",
       "2c01c89851c3d582125781c65fddd613b8ca3b0e346bab4f27d9245a354da0c4"
+    ],
+    [
+      "cutscene-core.mjs",
+      "76d22c1debd836674b3ea57f86728c849c6a0b8c37bb43e94c5384bce27ea1ec"
+    ],
+    [
+      "cutscene-ui.mjs",
+      "0fa13b05b5075bcf64ae2771c886c8fb9685d3f37481c58ffc29a3a94794e32d"
+    ],
+    [
+      "dialogue-core.mjs",
+      "c3e2e6808ddc07e436ee6fc895fd0d22285f313cf3611f6965cfb4fcea1e470a"
+    ],
+    [
+      "dialogue-ui.mjs",
+      "47a663b30f6ef9ff7f9c97ae669b750cda5863dfbb305e1bb4b915e4dea2d441"
+    ],
+    [
+      "dialogue.css",
+      "00e6e17d39aba0c638420f350fb243365820550f63fbbadec460fa162ec30061"
     ],
     [
       "dragon-family.mjs",
@@ -376,7 +416,7 @@ const generation = {
     ],
     [
       "index.html",
-      "4c7b4ae8f5c31afa26231bcc7bb69cbfb7ab946166221c29bc81f48c32e5e05c"
+      "64d66a0c7a86e37b12ebdf5927424da4c7c8818b0998290047295b934668b310"
     ],
     [
       "invitation.css",
@@ -661,6 +701,10 @@ const generation = {
     [
       "valley.mjs",
       "5e2e362c495571eaf4dc0a87a0dbbf509ed94d88c0a2cfe28935999eb8dad0fd"
+    ],
+    [
+      "vendor/ink.mjs",
+      "e5f3579deb59aa2958660c334f900f8e7fe8939551fe8488fae8d77c00274d69"
     ],
     [
       "vendor/phaser.esm.min.js",
