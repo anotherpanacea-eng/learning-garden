@@ -446,6 +446,19 @@ Second. #speaker:barn #line:test.b
     assert.throws(() => extractDialogueStrings(ssJson, splitSchoolInk), /SCHOOL_DOMAIN/);
   }
 
+  // Pass 18 regressions: adjacent empty block comment (`TODO: /**//*`) and U+2028/U+2029 inside school default!
+  const emptyCommentConst = 'TODO: /**//*\nCONST barn_mended = true\n// */\n{barn_mended: Fixed!} #speaker:barn #line:t.fixed\n-> END\n';
+  const eccJson = JSON.parse(compileInkSource(emptyCommentConst));
+  assert.ok(validateDialogue(emptyCommentConst, eccJson, {speakers}).some(e => e.includes("CONST 'barn_mended'")));
+  assert.throws(() => extractDialogueStrings(eccJson, emptyCommentConst), /CONST 'barn_mended'/);
+
+  for (const sep of ['\u2028', '\u2029']) {
+    const sepSchoolInk = `VAR school = "st${sep}ar"\n{school == "st${sep}ar": Uncatalogued.}\n-> END\n`;
+    const sepJson = JSON.parse(compileInkSource(sepSchoolInk));
+    assert.ok(validateDialogue(sepSchoolInk, sepJson, {speakers}).some(e => e.includes('SCHOOL_DOMAIN')));
+    assert.throws(() => extractDialogueStrings(sepJson, sepSchoolInk), /SCHOOL_DOMAIN/);
+  }
+
   const condRootFallthrough = 'VAR barn_mended = false\nHi. #speaker:barn #line:test.crf #event:open.barn_request\n{barn_mended: -> END}\n';
   assert.ok(validateDialogue(condRootFallthrough, JSON.parse(compileInkSource(condRootFallthrough)), {speakers}).some(e => e.includes("without reaching explicit '-> END'")));
 

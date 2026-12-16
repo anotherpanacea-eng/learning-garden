@@ -506,7 +506,7 @@ function stripInkComments(sourceText) {
       while (i < s.length && s[i] !== '\n' && s[i] !== '\r') i++;
       continue;
     }
-    if (ch === '/' && nxt === '*') {
+    if (ch === '/' && nxt === '*' && i + 2 < s.length && !(s[i + 2] === '*' && s[i + 3] === '/')) {
       i += 2;
       while (i < s.length && !(s[i] === '*' && s[i + 1] === '/')) {
         if (s[i] === '\n') out += '\n';
@@ -536,7 +536,7 @@ function checkStaticInk(sourceText, allowedWorldVars, eventSet, errors) {
     if (!raw) continue;
     // Strip leading weave gather/choice markers including arbitrary Ink gather labels (`- ( g )`, `- (1g)`, etc.).
     const stmt = raw.replace(/^(?:[-+*]+\s*(?:\([^)]*\)\s*)?)+/, '');
-    const varDecl = stmt.match(/^VAR\s+([A-Za-z_][A-Za-z0-9_]*)\s*=(.*)$/);
+    const varDecl = stmt.match(/^VAR\s+([A-Za-z_][A-Za-z0-9_]*)\s*=([\s\S]*)$/);
     if (varDecl) {
       declaredVars.add(varDecl[1]);
       const rhs = varDecl[2].trim();
