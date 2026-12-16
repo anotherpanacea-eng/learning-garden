@@ -15,14 +15,14 @@ Translates Act III (*Beyond Willow Bridge*, [docs/content/120-story/act-3.md](..
 
 Every place on the valley map stays open on a fresh farm (`666 §3.3`, `681:101,112`).
 
-- **Ungated free-play entrances (`valley.mjs` serialized integration):** Each chapter encounter mounts an always-available free-play entrance on its existing valley stop (Market landing for `market`, Orchard low corner for `seeds`, Ribbon gate ford post for `route`, Post office river board for `letters`), completely independent of `actThreeDescriptor.canOpen`. On a farm where `acts.III.started !== true`, all four encounters are playable in full, their **Offer to Act III** buttons stay hidden/disabled, and free play never writes to `acts.III` or receives retroactive credit when Act III later starts.
+- **Ungated free-play entrances (`valley.mjs` serialized integration):** Each chapter encounter mounts an always-available free-play entrance on an existing `valley.json` stop (`vadoalto` / `cafe` for `market` consistent with Spec 680; `marsh` [Old marsh] for `seeds`; `ribbon` [Bramble’s gate] for `route`; `saules` [Les Saules] and `vadoalto` [Vadoalto] river post boards for `letters`), completely independent of `actThreeDescriptor.canOpen`. On a farm where `acts.III.started !== true`, all four encounters are playable in full from a fresh farm, their **Offer to Act III** buttons stay hidden/disabled, and free play never writes to `acts.III` or receives retroactive credit when Act III later starts.
 
-| Chapter code (`ACT3_CHAPTERS`) | Story title (`act-3.md`) | Ungated stop entrance | Concrete world interaction | Explicit offer (only when `acts.III.started`) |
+| Chapter code (`ACT3_CHAPTERS`) | Story title (`act-3.md`) | Existing `valley.json` stop ID | Concrete world interaction | Explicit offer (only when `acts.III.started`) |
 |---|---|---|---|---|
-| `market` | **The floating market** | Market landing *(owned by Spec 680 Slice 1 when admitted)* | Vadoalto traders bring bread, reed baskets, and dark honey. Compare explicit unit rates (`5 apples : 1 loaf`, `3 apple baskets : 2 reed bundles`) on a rate tray. | **Offer this trade rate** → `offerChapter(story, 'III', 'market')` |
-| `seeds` | **The seed exchange** | Orchard low corner (`act-three-seeds.mjs`) | Nuria brings *carrizo* reed; pack apple seedlings in exact bundles of 4 (`perBundle === 4`) and compare wet-ground vs dry-ground plants beside the damp orchard corner. | **Offer the seed bundles** → `offerChapter(story, 'III', 'seeds')` |
-| `route` | **The route by the high ford** | Ribbon gate ford post (`act-three-route.mjs`) | Follow Bramble's grandmother's faded ribbons along the high ford, mark the cut fork, check the 45-minute crossing timetable from 8:00, and compare the flood-prone shortcut against the dry ribbon path. | **Offer the marked route** → `offerChapter(story, 'III', 'route')` |
-| `letters` | **Letters up and down the river** | Post office river board (`act-three-letters.mjs`) | Read Nuria's Spanish/English upstream letters and Léon's French/English downstream letters, assemble a reply card (`greeting`, `topic`, `question`) asking Vadoalto's storm flood-post mark, and compare Latin cognates (*río/rivière*, *agua/eau*, *puente/pont*). | **Offer the river letters** → `offerChapter(story, 'III', 'letters')` |
+| `market` | **The floating market** | `vadoalto` / `cafe` *(owned by Spec 680 Slice 1 when admitted)* | Vadoalto traders bring bread, reed baskets, and dark honey. Compare explicit unit rates (`5 apples : 1 loaf`, `3 apple baskets : 2 reed bundles`) on a rate tray (fallback-only if Spec 680 is superseded). | **Offer this trade rate** → `offerChapter(story, 'III', 'market')` |
+| `seeds` | **The seed exchange** | `marsh` (*Old marsh*, `act-three-seeds.mjs`) | Nuria brings *carrizo* reed; pack apple seedlings in exact bundles of 4 (`perBundle === 4`) and compare wet-ground vs dry-ground plants beside the damp marsh edge. | **Offer the seed bundles** → `offerChapter(story, 'III', 'seeds')` |
+| `route` | **The route by the high ford** | `ribbon` (*Bramble’s gate*, `act-three-route.mjs`) | Follow Bramble's grandmother's faded ribbons along the high ford, mark the cut fork, check the 45-minute crossing timetable from 8:00, and compare the flood-prone shortcut against the dry ribbon path. | **Offer the marked route** → `offerChapter(story, 'III', 'route')` |
+| `letters` | **Letters up and down the river** | `saules` (*Les Saules*) & `vadoalto` (*Vadoalto*, `act-three-letters.mjs`) | Read Nuria's Spanish/English upstream letters and Léon's French/English downstream letters, assemble a reply card (`greeting`, `topic`, `question`) asking Vadoalto's storm flood-post mark, and compare Latin cognates (*río/rivière*, *agua/eau*, *puente/pont*). | **Offer the river letters** → `offerChapter(story, 'III', 'letters')` |
 
 ### Opening, Ending (*Both Ways Across Willow Bridge*), and Page 3 reveal
 
@@ -44,6 +44,8 @@ Every place on the valley map stays open on a fresh farm (`666 §3.3`, `681:101,
 ### Pure core API (`dist/world/act-three-core.mjs`)
 
 ```js
+// Fallback-only market rate fixtures: used ONLY if Draft PR #673 (Spec 680 Slice 1) is superseded.
+// When Spec 680 lands first, Act III exercises Spec 680's existing market runtime and voluntary offer directly.
 export const TRADE_RATES = Object.freeze([
   {
     id: 'loaves',
@@ -66,11 +68,11 @@ export const RIVER_REPLY_FIXTURES = Object.freeze({
   wrongQuestion: Object.freeze({greeting: 'hola-nuria', topic: 'storm-post', question: 'weather-yesterday'}),
 });
 
-export function checkTradeRate(rateId, givenFrom, receivedTo) // → {ok, fromUnit, toUnit, expectedTo, relation: 'exact'|'short'|'over'}
+export function checkTradeRate(rateId, givenFrom, receivedTo) // fallback-only → {ok, fromUnit, toUnit, expectedTo, relation: 'exact'|'short'|'over'}
 export function checkSeedBundles(total, bundles, perBundle)   // → {ok, product, wrongBundleSize, relation: 'exact'|'short'|'over'}
 export function checkFordArrival(departMin, walkMin, guessMin) // → {ok, arrivalMin, diffMin}
 export function checkRiverReply(cards)                        // → {ok, missingSlots, mismatchSlots} (feedback independent of story offer)
-export function seasonCodeForMonth(visitMonth)                // 0..11 → 'spring'|'summer'|'autumn'|'winter'
+export function seasonCodeForMonth(visitMonth)                // 0..11 (Mar–May=spring, Jun–Aug=summer, Sep–Nov=autumn, Dec–Feb=winter)
 export function actThreeWorldView(story, rawStory = story, visitMonth = 0)
 // derives chapter badges, offer count, canEnd, canRevealPage, seasonCode (UI resolves text from content/act-three.json)
 ```
@@ -79,11 +81,11 @@ export function actThreeWorldView(story, rawStory = story, visitMonth = 0)
 
 | Step | Action | Expected pure state / result |
 |---|---|---|
-| 1. Ungated free play before start | Complete `checkTradeRate('reeds', 9, 6)` with `acts.III` absent | `ok: true`, `fromUnit: 'apple-basket'`, `toUnit: 'reed-bundle'`, `expectedTo: 6`; `offerChapter(story, 'III', 'market') === null` |
+| 1. Ungated free play before start | Complete `checkSeedBundles(12, 3, 4)` (and fallback `checkTradeRate('reeds', 9, 6)` or Spec 680 market) with `acts.III` absent | `ok: true`; `offerChapter(story, 'III', 'seeds') === null` and `offerChapter(story, 'III', 'market') === null` |
 | 2. Start from earned & inherited routes | `startAct(openUpstreamLetter({celebrated: true}), 'III')` and `startAct(markInheritedRead({arrival: {choice: 'letter'}}, 'letter'), 'III')` | Both yield `acts.III.started === true`; inherited route leaves `celebrated` absent |
-| 3. Chapter rules & negative diagnostics | `checkTradeRate('loaves', 10, 2)` (`ok: true`); `checkSeedBundles(12, 4, 3)` (`ok: false, wrongBundleSize: true`); `checkFordArrival(480, 45, 525)` (`ok: true`); `checkRiverReply(RIVER_REPLY_FIXTURES.valid)` (`ok: true`); `checkRiverReply(RIVER_REPLY_FIXTURES.wrongQuestion)` (`ok: false, mismatchSlots: ['question']`) | Every positive & negative fixture passes deterministically; reply feedback never blocks voluntary story offering |
+| 3. Positive & negative diagnostics | `checkSeedBundles(12, 3, 4)` (`ok: true`); `checkSeedBundles(12, 4, 3)` (`ok: false, wrongBundleSize: true`); `checkSeedBundles(12, 2, 4)` (`ok: false, relation: 'short'`); fallback `checkTradeRate('reeds', 9, 5)` (`ok: false, relation: 'short'`); `checkFordArrival(480, 45, 525)` (`ok: true`) & `checkFordArrival(480, 45, 520)` (`ok: false, diffMin: -5`); `checkRiverReply(RIVER_REPLY_FIXTURES.valid)` (`ok: true`) & `wrongQuestion` (`ok: false, mismatchSlots: ['question']`) | Every positive, off-by-one, and semantic negative case verified; reply feedback never blocks voluntary story offering |
 | 4. Offer 3 distinct chapters + dup | Offer `route`, `market`, `market` (dup), `seeds` | `offers: ['market', 'seeds', 'route']`; duplicate is no-op; `canEnd: true` |
-| 5. Explicit ending & separate Page 3 | `endAct(s, 'III')` → `revealPage(s, 3)` | `ended: true` while `page` stays absent until `revealPage(s, 3)` sets `page: true`; `seasonCodeForMonth(visitMonth)` resolves deterministically |
+| 5. Explicit ending, seasons & Page 3 | `endAct(s, 'III')` → `revealPage(s, 3)`; `seasonCodeForMonth` for months `2, 5, 8, 11` | `ended: true` while `page` stays absent until `revealPage(s, 3)` sets `page: true`; months map to `'spring'`, `'summer'`, `'autumn'`, `'winter'` |
 | 6. Optional 4th offer post-end | `offerChapter(sWithPage3, 'III', 'letters')` | `offers` has all 4 codes; `ended: true` and `page: true` stay intact |
 | 7. New-write schema purity | Inspect newly written `acts.III` fields (without rejecting legacy numeric `story.tables`) | `acts.III` contains ONLY closed codes & `true`; zero scores, timestamps, or free text |
 
@@ -92,20 +94,15 @@ export function actThreeWorldView(story, rawStory = story, visitMonth = 0)
 - **Upstream study (`AGENTS.md:78–86`, `681:179`):**
   - `kentlangley/Jane` `LESSONS.md` checked at [`c29aa5a`](https://github.com/kentlangley/Jane/blob/c29aa5a6132b3e0857ce68d4eb0439f570350f77/LESSONS.md) (studied: finite declarative pack fixtures separate from runtime rules; nothing imported).
   - `withmarbleapp/os-taxonomy` checked at [`d0e6832`](https://github.com/withmarbleapp/os-taxonomy/blob/d0e68328407b5c60a45f1e40bc0ef3a4e601284e/data/teaching-research.json) and local Marble pin `96a7933754af672e1bfdbf7ecb05c325860c6e0d`.
-- **Curriculum classification & candidate crosswalk (zero atlas claims):** Story progression itself (`acts.III` offers, ending, Page 3) is non-evidence story play (`120 §11`, `681 §7`). Candidate chapter activities align with Act III strands in `curriculum/six-act-topic-plan.csv` (`M4` ratio/rate tables for `market`, `M2` equal groups for `seeds`, `M5` elapsed time for `route`, `E6`/bilingual cognates for `letters`). Each chapter's implementation PR must audit exact direct hard prerequisite edges in `curriculum/marble/dependencies.json` (providing prior evidence, an in-scene bridge, or a documented Spec 49 §8 exception) before any topic is proposed for `curriculum/topic-coverage.csv`. This spec makes **zero** atlas or coverage changes.
-- **Spec 666 Five Tests (changed-context use & playable returns):**
-  1. *Reason to act:* Vadoalto boats, seedlings, faded ford ribbons, and river letters each pose a concrete town task.
-  2. *Object to manipulate:* Unit-rate tray (`market`), 4-seedling bundle packer (`seeds`), ribbon fork & clock (`route`), and cognate reply cards (`letters`).
-  3. *Optional help on separate material:* Independent worked **Show me** example per chapter on distinct numbers/cards leaving player work untouched.
-  4. *Different use (changed context, not just fresh numbers):* The rate tray's scaling rule returns when planning orchard reed-for-apple exchanges; the 4-per-bundle grouping returns when splitting Vadoalto honey jars; the ford timetable rule returns when deciding seasonal vs flood-safe paths; cognate cards transfer between Spanish (Nuria) and French (Léon) letters.
-  5. *Visible playable return:* Each offered chapter adds a visible crossing item on Willow Bridge, and Nuria's visit unlocks Act IV's orchard low-corner reed conversation (`act-4.md:50`).
+- **Curriculum classification & deferred teaching design (zero atlas claims):** This spec defines the **Act III story-progression envelope** (`acts.III` offers, *Both Ways* ending, Page 3 reveal) as non-evidence story play (`120 §11`, `681 §7`) and makes **zero** Marble atlas or `curriculum/topic-coverage.csv` claims. For planning orientation only, Act III's four chapters sit alongside `M3-III` (ratio and unit rate for `market`), `M2-III` (equal groups for `seeds`), `M5-III` (elapsed time for `route`), and the separate Spanish and French language programme strands (for `letters`) — while full candidate topic IDs, direct hard-prerequisite crosswalks (`curriculum/marble/dependencies.json`), and Spec 666 playable-return teaching claims are explicitly **reserved for each separately reviewed chapter teaching slice** (beginning with Spec 680 Slice 1 for `market`).
+- **Playable return & cross-chapter handoff (`666 §2`):** Offering `seeds` surfaces Nuria's *carrizo* reed observation in Act IV's orchard low-corner conversation (`act-4.md:50`), and offering `route` establishes the seasonal ford/bridge trade-off revisited in Act VI Chapter 2 (`act-6.md:44`); full instructional playable returns for each chapter's math/language sequence remain owned by its separately reviewed teaching slice.
 - **Separate bilingual `LANG-PANEL` gates (`681:153`, `667:110`, `117:124–129`):** Spanish strings (Vadoalto market & Nuria's letters) and French strings (Léon's Les Saules letters) each require their own independent 3-provider `LANG-PANEL` review and recorded resolution before merge (never collapsed into a single combined language sign-off).
-- **Serialized integration turn (`681 §5`):** Registers `actThreeDescriptor`, ungated stop entrances in `valley.mjs`, **Go upstream** button in `celebration.mjs`, `act-three.css` link, and new runtime paths in `scripts/build-world-offline.mjs` + regenerated `dist/world/offline-worker.js` (`--check` passing).
+- **Serialized integration turn (`681 §5`):** Registers `actThreeDescriptor`, ungated stop entrances in `valley.mjs` (`vadoalto`/`cafe`, `marsh`, `ribbon`, `saules`), **Go upstream** button in `celebration.mjs`, `act-three.css` link, and new runtime paths in `scripts/build-world-offline.mjs` + regenerated `dist/world/offline-worker.js` (`--check` passing).
 
 ## 6. Accessibility, copy scan, offline, and acceptance checks
 
 - **Accessibility & copy scan:** >= 44 × 44 CSS px controls, focus management on open/close, Escape cancels cleanly, reduced-motion stills, visible text when muted. Because `scripts/check-child-copy.mjs` scans named files outside `dist/world/`, `test/world-act-three-checks.mjs` invokes `scanCopySource` directly on `dist/world/content/act-three.json` and every `dist/world/act-three-*.mjs` file (0 review candidates).
-- **Browser, Chromium (`test/world-act-three-browser.py`):** Verifies 320 / 390 / 820 px zero horizontal overflow; fresh-farm ungated free play across all chapters with zero retroactive credit; both entry routes (earned celebration with passive letter view keeping `"To be continued…"` and unchanged save until **Go upstream** is clicked, AND inherited `'letter'` arrival); explicit ending; offline reload **before** Page 3 reveal; separate Page 3 reveal; 4th offer after ending preserving `ended` & `page`; and unchanged `test/world-loft-browser.py` + `test/world-story-layer-browser.py`.
+- **Browser, Chromium (`test/world-act-three-browser.py`):** Verifies 320 / 390 / 820 px zero horizontal overflow; fresh-farm ungated free play from each existing stop (`vadoalto`/`cafe`, `marsh`, `ribbon`, `saules`) with zero retroactive credit; incorrect river reply still permitting voluntary story offer; both entry routes (earned celebration with passive letter view keeping `"To be continued…"` and unchanged save until **Go upstream** is clicked, AND inherited `'letter'` arrival); explicit ending; offline reload **before** Page 3 reveal; separate Page 3 reveal; 4th offer after ending preserving `ended` & `page`; and unchanged `test/world-loft-browser.py` + `test/world-story-layer-browser.py`.
 - Standing caveat: Chromium checks do not qualify physical iPad, Safari, audible speech, or VoiceOver, and story progression measures no learning.
 
 ## 7. Open questions for owner sign-off
