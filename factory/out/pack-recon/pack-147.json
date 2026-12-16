@@ -6,7 +6,7 @@
     "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
   },
   "verdict": "fold",
-  "slice": "Act II S6 mill energy bench beside the waterwheel",
+  "slice": "Act II S6 mill energy bench beside the waterwheel (new energy-chain ordering rule beside mill workbench)",
   "world_home": "mill",
   "families": [
     "S6-II"

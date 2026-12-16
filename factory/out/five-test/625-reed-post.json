@@ -26,9 +26,9 @@
       "path": "dist/world/marsh-scene.mjs"
     },
     "lasts": {
-      "status": "mark only",
-      "evidence": "Both farm.progress.marsh and farm.progress.mail persist across reload without yet triggering a separate cross-chapter reaction.",
-      "path": "dist/world/farm-data.mjs"
+      "status": "met",
+      "evidence": "Saved marsh and parcel readings persist in farm.progress.{marsh,mail}, change stop invitations in dist/world/valley.mjs, and enable playable frog-call replay in dist/world/riverbank.mjs.",
+      "path": "dist/world/riverbank.mjs"
     }
   }
 }

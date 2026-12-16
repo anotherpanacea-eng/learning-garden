@@ -6,7 +6,7 @@
     "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
   },
   "verdict": "fold",
-  "slice": "Act II S7 weather station instruments at the farm porch",
+  "slice": "Act II S7 weather station instruments at the farm porch (new instrument-reading rule + station log)",
   "world_home": "farm",
   "families": [
     "S7-II",

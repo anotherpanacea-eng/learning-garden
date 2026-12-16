@@ -6,7 +6,7 @@
     "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
   },
   "verdict": "fold",
-  "slice": "Act II M5 floor map and sorting shelf at Vadoalto post",
+  "slice": "Act II M5 floor map and sorting shelf at Vadoalto post (new grid-coordinate & turn-direction rule)",
   "world_home": "vadoalto",
   "families": [
     "M5-II",

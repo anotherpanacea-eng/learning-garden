@@ -6,7 +6,7 @@
     "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
   },
   "verdict": "fold",
-  "slice": "Act II S6 mill hoist and ramps bench",
+  "slice": "Act II S6 mill hoist and ramps bench (new force-sorting & hoist mechanical-advantage rule beside mill)",
   "world_home": "mill",
   "families": [
     "S6-II"

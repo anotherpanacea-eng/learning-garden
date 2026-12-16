@@ -17,17 +17,17 @@
     },
     "demonstration": {
       "status": "met",
-      "evidence": "Worked example tray in dist/world/loft.mjs & dist/world/loft-core.mjs demonstrates pouring an equal pair while leaving the player's own tray untouched.",
+      "evidence": "Optional example tray corrects a reversed 150/100 mL pour to 100/150 mL in dist/world/loft-core.mjs & dist/world/loft.mjs while leaving the player's own tray untouched.",
       "path": "dist/world/loft.mjs"
     },
     "different_use": {
       "status": "met",
-      "evidence": "Reuses equal-sharing pouring from Ember's birthday party (Spec 636) in a new Story Loft interval setting with two late arrivals.",
+      "evidence": "Reuses measuring/pouring from Ember's birthday party (Spec 636) in a new Story Loft interval setting for two late arrivals.",
       "path": "dist/world/loft-core.mjs"
     },
     "lasts": {
       "status": "met",
-      "evidence": "Live on origin/main in dist/world/loft.mjs: reacts to prior story.birthday offer and persists Act II gathering/celebration state in farm.progress.story.",
+      "evidence": "Live on origin/main in dist/world/loft.mjs: the strip saves nothing new itself and acts as Dot's playable Loft return reaction to the farm's existing story.birthday offer.",
       "path": "dist/world/loft.mjs"
     }
   }

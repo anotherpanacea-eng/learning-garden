@@ -7,7 +7,7 @@
   "tests": {
     "need": {
       "status": "met",
-      "evidence": "At the Story Loft, Pip checks the baker's change for a 6c bun paid with a 10c dime (and 7c variation).",
+      "evidence": "At the Story Loft, Pip checks the baker's change for a 6c bun paid with a 10c dime (cycling through short, exact, and excessive change).",
       "path": "dist/world/loft.mjs"
     },
     "handle": {
@@ -22,12 +22,12 @@
     },
     "different_use": {
       "status": "met",
-      "evidence": "Brings coin count-on change from the orchard stall (Spec 633) into a new Story Loft ticket/bun check with a 7c variation.",
+      "evidence": "Brings coin count-on change from the orchard stall (Spec 633) into a new Story Loft bun-change check across short, exact, and excessive coin dishes.",
       "path": "dist/world/loft-core.mjs"
     },
     "lasts": {
       "status": "met",
-      "evidence": "Live on origin/main in dist/world/loft.mjs: reacts to prior story.market offer and integrates with the Story Loft Act II return loop.",
+      "evidence": "Live on origin/main in dist/world/loft.mjs: reacts to prior story.market offer as a playable Story Loft return.",
       "path": "dist/world/loft.mjs"
     }
   }

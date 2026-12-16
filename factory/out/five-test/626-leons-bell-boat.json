@@ -25,9 +25,9 @@
       "evidence": "No second world encounter yet reuses the address-and-shutter lookup outside Les Saules."
     },
     "lasts": {
-      "status": "mark only",
-      "evidence": "Quay state persists in farm.progress.quay across reload with a replay view (#quay-kept) but no cross-chapter town reaction yet.",
-      "path": "dist/world/farm-data.mjs"
+      "status": "met",
+      "evidence": "Saved quay delivery persists in farm.progress.quay and unlocks interactive bell and paper-street replay at Les Saules (dist/world/mooring.mjs, dist/world/valley.mjs).",
+      "path": "dist/world/mooring.mjs"
     }
   }
 }

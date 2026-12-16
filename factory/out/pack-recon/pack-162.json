@@ -6,7 +6,7 @@
     "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
   },
   "verdict": "fold",
-  "slice": "Act II S6 light room beside Wick's shadow theatre",
+  "slice": "Act II S6 Light Room behind the Story Loft (new dark-box & mirror-ray rule; distinct from Wick's live shadow theatre at farm per I4)",
   "world_home": "cafe",
   "families": [
     "S6-II",
@@ -29,12 +29,12 @@
   "five_tests": {
     "need": {
       "status": "met",
-      "evidence": "Setting up Wick's shadow theatre raises how lamps, mirrors, and dark boxes let eyes see.",
+      "evidence": "Setting up the lamp room behind the Story Loft raises how lamps, mirrors, and dark boxes let eyes see.",
       "path": "docs/specs/162-light-room.md"
     },
     "handle": {
       "status": "met",
-      "evidence": "Lidded dark box with lamp switch and angled mirror tray.",
+      "evidence": "Lidded dark box with lamp switch and angled mirror tray (new light-path rule at cafe, separate from Wick's live shadow theatre at farm).",
       "path": "docs/specs/162-light-room.md"
     },
     "demonstration": {
@@ -51,6 +51,6 @@
     }
   },
   "open_questions": [
-    "Confirm direct transition from Spec 646 Wick's shadow theatre stage into the back lamp room."
+    "Confirm keeping the Light Room behind the Story Loft at cafe while linking conceptually to Wick's live shadow theatre at farm (I4 synthesis)."
   ]
 }

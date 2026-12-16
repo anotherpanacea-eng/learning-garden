@@ -7,8 +7,8 @@
   "tests": {
     "need": {
       "status": "met",
-      "evidence": "Act II flood-record keeping motivates comparing Willowbank's river notes with two ancient Nile plates at Lucie's desk.",
-      "path": "dist/world/nile-cards.mjs"
+      "evidence": "Pip mistakes a depiction of hope on an ancient artifact for a witnessed event, so Lucie's desk needs careful source readings.",
+      "path": "dist/world/content/nile-cards.json"
     },
     "handle": {
       "status": "met",
@@ -17,7 +17,7 @@
     },
     "demonstration": {
       "status": "met",
-      "evidence": "Lucie's clue view and return comparison strips show how an artifact supports a reading while keeping the child's own selections free.",
+      "evidence": "On request, Lucie demonstrates revising a label's certainty (dist/world/nile-cards.mjs) without replacing the child's own readings or strips.",
       "path": "dist/world/nile-cards.mjs"
     },
     "different_use": {
