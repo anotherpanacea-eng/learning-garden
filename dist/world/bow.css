@@ -96,17 +96,21 @@
 .bow-sq svg, .bow-mark { width: 16px; height: 16px; flex: none; }
 .bow-loop {
   display: inline-flex;
+  flex-wrap: nowrap;
   align-items: center;
-  gap: 8px;
-  padding: 6px 12px 6px 8px;
+  gap: 6px;
+  max-width: 100%;
+  overflow-x: auto;
+  padding: 6px 10px 6px 8px;
   border-radius: 16px 40px 40px 16px;
   border: 3px solid #6b3c3c;
   background: #fff6dc;
+  box-sizing: border-box;
 }
 .bow-loop-pairs {
   display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
+  flex-wrap: nowrap;
+  gap: 4px;
 }
 .bow-pair {
   display: inline-flex;
@@ -164,10 +168,19 @@
   align-items: center;
   gap: 6px;
 }
-@media (max-width: 400px) {
+@media (max-width: 420px) {
   #bow-dialog { padding: 7px; }
   .bow-sq { min-width: 44px; padding: 3px 4px !important; font-size: .78rem !important; }
   #bow-dialog button { padding: 5px 8px; font-size: .88rem; }
+  #bow-folded, #bow-demo-folded { padding: 5px; }
+  .bow-loop { gap: 3px; padding: 4px 6px 4px 4px; }
+  .bow-loop-pairs { gap: 3px; }
+  .bow-pair { padding: 2px 3px; gap: 1px; }
+  .bow-chip { padding: 2px 3px; gap: 2px; font-size: .68rem; }
+  .bow-chip svg, .bow-knot svg { width: 11px; height: 11px; }
+  .bow-knot { padding: 2px 5px; gap: 2px; font-size: .68rem; white-space: nowrap; }
+  .bow-bend { padding-left: 2px; }
+  .bow-bend-arc { font-size: 1.05rem; }
 }
 @media (max-height: 600px) and (orientation: landscape) {
   #bow-canvas { max-width: 56%; margin: 0 auto; }

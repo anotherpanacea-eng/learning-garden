@@ -165,8 +165,17 @@ def play(page, context, origin):
     page.locator('[data-tie-colour="red"]').tap()
     expect(page.locator('#bow-status')).to_contain_text('wearing his red bow')
 
-    # Verify Show me return scrolls Back to my bow into visible bounds at 320x568 & zero horizontal overflow
+    # Verify continuous single-row U-bend alignment at 320x568 & zero horizontal overflow
     page.set_viewport_size({'width': 320, 'height': 568})
+    loop_geom = page.evaluate('''() => {
+      const pairs = [...document.querySelectorAll("#bow-folded .bow-pair")].map(e => e.getBoundingClientRect());
+      const bend = document.querySelector("#bow-folded .bow-bend").getBoundingClientRect();
+      const sameRow = pairs.every(r => Math.abs(r.top - pairs[0].top) < 2);
+      const ordered = pairs.every((r, i) => i === 0 || r.left >= pairs[i - 1].right - 2);
+      const bendRight = bend.left >= pairs[pairs.length - 1].right - 2;
+      return {sameRow, ordered, bendRight};
+    }''')
+    assert loop_geom['sameRow'] and loop_geom['ordered'] and loop_geom['bendRight'], f'broken fold geometry at 320px: {loop_geom}'
     help_btn.tap()
     help_btn.tap()
     help_in_bounds = page.evaluate('''() => {
