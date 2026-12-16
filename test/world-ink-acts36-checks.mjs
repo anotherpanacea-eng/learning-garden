@@ -442,6 +442,39 @@ Hello. #speaker:pip #line:s.ok
   const e56 = [];
   checkInkStatic('cafe-undecl.ink', undeclVarSrc, speakers, e56);
   assert.ok(e56.some(e => e.includes("undeclared variable 'act_3_startedd'")), `Must reject undeclared conditional variable, got ${e56}`);
+
+  // Pass 21 regressions: invalid intermediate path '.^.missing.^.c-0', nested 'listDefs' container bypass,
+  // malformed/duplicate VAR declarations, and empty cutscene steps / missing react.pose!
+  const badMidPath = loadCafe();
+  const c0StarMid = badMidPath.root[2].act_3[0].find(x => x && typeof x === 'object' && x['*'] === '.^.c-0');
+  c0StarMid['*'] = '.^.missing.^.c-0';
+  const e57 = [];
+  validateCompiledInkExact('cafe-badmid.ink', cafeExtracted, badMidPath, speakers, e57, cafeVars, cafeModel);
+  assert.ok(e57.some(e => e.includes("unresolved compiled choice target '.^.missing.^.c-0'")), `Must reject invalid intermediate path '.^.missing.^.c-0', got ${e57}`);
+
+  const nestedListDefs = loadCafe();
+  nestedListDefs.root[2].listDefs = ['nonsense', null];
+  const e58 = [];
+  validateCompiledInkExact('cafe-listdefs.ink', cafeExtracted, nestedListDefs, speakers, e58, cafeVars, cafeModel);
+  assert.ok(e58.some(e => e.includes("disallowed compiled opcode 'nonsense'")), `Must validate nested listDefs container, got ${e58}`);
+
+  const badVarInit = cafeSrc.replace('VAR act_4_started = false', 'VAR act_4_started = flase');
+  const e59 = [];
+  checkInkStatic('cafe-flase.ink', badVarInit, speakers, e59);
+  assert.ok(e59.some(e => e.includes("unsupported VAR initializer 'flase'")), `Must reject malformed VAR initializer 'flase', got ${e59}`);
+
+  const dupVarSrc = 'VAR act_4_started = false\n' + cafeSrc;
+  const e60 = [];
+  checkInkStatic('cafe-dupvar.ink', dupVarSrc, speakers, e60);
+  assert.ok(e60.some(e => e.includes("duplicate VAR declaration 'act_4_started'")), `Must reject duplicate VAR declaration, got ${e60}`);
+
+  const e61 = [];
+  validateCutsceneExact('empty.json', {id: 'empty-scene', skippable: true, maxDurationMs: 5000}, new Set(), speakers, {}, new Set(), e61);
+  assert.ok(e61.some(e => e.includes('non-empty steps array')), `Must reject cutscene missing steps, got ${e61}`);
+
+  const e62 = [];
+  validateCutsceneExact('nopose.json', {id: 'no-pose', skippable: true, maxDurationMs: 5000, steps: [{type: 'react', actor: 'pip', ms: 500}]}, new Set(), speakers, {}, new Set(), e62);
+  assert.ok(e62.some(e => e.includes('invalid react step')), `Must reject react step missing pose, got ${e62}`);
 }
 
 // Negative 5: duplicate cutscene ID & invalid marker stop caught.

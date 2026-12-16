@@ -191,7 +191,7 @@ export function validateCompiledInkExact(file, extractedOrdered, compiledJson, s
     const limit = limitOf(node);
     if (tail && typeof tail === 'object' && isMetaTail(tail)) {
       for (const [k, v] of Object.entries(tail)) {
-        if (k.startsWith('#') || k === 'listDefs') continue;
+        if (k.startsWith('#')) continue;
         if (Array.isArray(v)) {
           parentOf.set(v, {arr: node, nextIdx: limit});
           indexContainers(v, [...pathParts, k]);
@@ -273,39 +273,70 @@ export function validateCompiledInkExact(file, extractedOrdered, compiledJson, s
 
   function resolveInkTarget(fromParts, rawTarget) {
     if (typeof rawTarget !== 'string' || !rawTarget) return null;
-    let parts;
-    if (rawTarget.startsWith('.')) {
-      const segs = rawTarget.slice(1).split('.');
-      if (segs.length === 0 || segs.some(s => !s)) return null;
-      parts = [...fromParts];
-      for (const seg of segs) {
-        if (seg === '^') {
-          if (parts.length > 0) parts.pop();
+    const isRel = rawTarget.startsWith('.');
+    const segs = (isRel ? rawTarget.slice(1) : rawTarget).split('.');
+    if (segs.length === 0 || segs.some(s => !s)) return null;
+
+    let curArr = compiledJson.root;
+    let atInstr = false;
+    if (isRel) {
+      // Locate starting container (and whether fromParts ends at an instruction index).
+      const parentPath = fromParts.slice(0, -1).join('.');
+      const lastSeg = fromParts[fromParts.length - 1];
+      if (fromParts.length > 0 && /^\d+$/.test(lastSeg) && containers.has(parentPath)) {
+        curArr = containers.get(parentPath);
+        atInstr = true;
+      } else if (containers.has(fromParts.join('.'))) {
+        curArr = containers.get(fromParts.join('.'));
+      } else {
+        return null;
+      }
+    }
+
+    for (let si = 0; si < segs.length; si++) {
+      const seg = segs[si];
+      const isLast = si === segs.length - 1;
+      if (seg === '^') {
+        if (atInstr) {
+          atInstr = false;
+        } else if (parentOf.has(curArr)) {
+          curArr = parentOf.get(curArr).arr;
         } else {
-          parts.push(seg);
+          return null;
+        }
+        continue;
+      }
+      if (atInstr) return null;
+      if (/^[+-]?\d+$/.test(seg)) {
+        const idx = Number(seg);
+        if (idx < 0 || idx >= limitOf(curArr)) return null;
+        if (isLast) return {container: arrayToCanon.get(curArr), idx, arr: curArr};
+        if (!Array.isArray(curArr[idx])) return null;
+        curArr = curArr[idx];
+        continue;
+      }
+      // Named child in metadata tail or direct child array with matching '#n' alias.
+      const tail = curArr[curArr.length - 1];
+      let nextArr = null;
+      if (tail && typeof tail === 'object' && isMetaTail(tail) && Array.isArray(tail[seg])) {
+        nextArr = tail[seg];
+      } else {
+        const lim = limitOf(curArr);
+        for (let ci = 0; ci < lim; ci++) {
+          const ch = curArr[ci];
+          if (Array.isArray(ch)) {
+            const cTail = ch[ch.length - 1];
+            if (cTail && typeof cTail === 'object' && isMetaTail(cTail) && cTail['#n'] === seg) {
+              nextArr = ch;
+              break;
+            }
+          }
         }
       }
-    } else {
-      const segs = rawTarget.split('.');
-      if (segs.length === 0 || segs.some(s => !s)) return null;
-      parts = segs;
+      if (!nextArr) return null;
+      curArr = nextArr;
     }
-    if (parts.length >= 2 && /^[+-]?\d+$/.test(parts[parts.length - 1])) {
-      const idx = Number(parts[parts.length - 1]);
-      const parent = parts.slice(0, -1).join('.');
-      if (containers.has(parent)) {
-        const arr = containers.get(parent);
-        if (idx >= 0 && idx < limitOf(arr)) {
-          return {container: arrayToCanon.get(arr), idx, arr};
-        }
-      }
-    }
-    const full = parts.join('.');
-    if (containers.has(full)) {
-      const arr = containers.get(full);
-      return {container: arrayToCanon.get(arr), idx: 0, arr};
-    }
-    return null;
+    return {container: arrayToCanon.get(curArr), idx: 0, arr: curArr};
   }
 
   const cfg = new Map();
@@ -880,13 +911,17 @@ export function checkInkStatic(file, src, speakers, errors) {
     if (!raw) continue;
     const varDecl = raw.match(/^VAR\s+([A-Za-z_][A-Za-z0-9_]*)\s*=\s*(.+)$/);
     if (varDecl) {
-      if (!ALLOWED_ACT36_VARS.has(varDecl[1])) errors.push(`${file}:${i + 1}: disallowed world variable '${varDecl[1]}'`);
-      else {
+      if (!ALLOWED_ACT36_VARS.has(varDecl[1])) {
+        errors.push(`${file}:${i + 1}: disallowed world variable '${varDecl[1]}'`);
+      } else if (declaredVars.has(varDecl[1])) {
+        errors.push(`${file}:${i + 1}: duplicate VAR declaration '${varDecl[1]}'`);
+      } else {
         declaredVars.add(varDecl[1]);
         const rhs = varDecl[2].trim();
         if (rhs === 'false') varDefaults.set(varDecl[1], false);
         else if (rhs === 'true') varDefaults.set(varDecl[1], true);
         else if (/^"[^"]*"$/.test(rhs)) varDefaults.set(varDecl[1], rhs.slice(1, -1));
+        else errors.push(`${file}:${i + 1}: unsupported VAR initializer '${rhs}' for '${varDecl[1]}'`);
       }
       continue;
     }
@@ -1062,9 +1097,13 @@ export function validateCutsceneExact(file, doc, markers, speakers, catalog, see
   if (!Number.isInteger(doc.maxDurationMs) || doc.maxDurationMs <= 0 || doc.maxDurationMs >= 20000) {
     errors.push(`${file}: maxDurationMs must be integer in (0, 20000)`);
   }
+  if (!Array.isArray(doc.steps) || doc.steps.length === 0) {
+    errors.push(`${file}: cutscene must have a non-empty steps array`);
+  }
   let autoMs = 0;
-  for (let i = 0; i < (doc.steps ?? []).length; i++) {
+  for (let i = 0; i < (Array.isArray(doc.steps) ? doc.steps.length : 0); i++) {
     const s = doc.steps[i];
+    if (!s || typeof s !== 'object') { errors.push(`${file}: step ${i} must be an object`); continue; }
     if (s.type === 'film') { errors.push(`${file}: executable film step forbidden`); continue; }
     if (Object.hasOwn(AUTO_LIMITS, s.type)) {
       const {min, max} = AUTO_LIMITS[s.type];
@@ -1073,7 +1112,9 @@ export function validateCutsceneExact(file, doc, markers, speakers, catalog, see
       } else autoMs += s.ms;
       if (s.type === 'camera' && !markers.has(s.target)) errors.push(`${file}: unknown marker '${s.target}'`);
       if (s.type === 'walk' && (!markers.has(s.to) || !speakers.has(s.actor))) errors.push(`${file}: invalid walk step ${i}`);
-      if (s.type === 'react' && !speakers.has(s.actor)) errors.push(`${file}: unknown actor '${s.actor}'`);
+      if (s.type === 'react' && (!speakers.has(s.actor) || typeof s.pose !== 'string' || !s.pose.trim())) {
+        errors.push(`${file}: invalid react step ${i} (requires valid actor and non-empty pose)`);
+      }
     } else if (s.type === 'sound') {
       if (s.ms !== 0 || typeof s.cue !== 'string' || !s.cue) errors.push(`${file}: invalid sound step ${i}`);
     } else if (s.type === 'line') {
