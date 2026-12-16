@@ -1,7 +1,7 @@
 import {showPicture} from './paint.mjs';
 import {paintShow} from './loft-stage.mjs';
 import {plans, sighting} from './garden-core.mjs';
-import {offers, lateGuests, lateDemo, lateReply, bunDishes, bunDemo, bunLimit, bunReply, bunTotal} from './loft-core.mjs';
+import {offers, lateGuests, lateDemo, lateReply, bunDishes, bunDemo, bunLimit, bunReply, bunTotal, stageGoals, checkStageOrder, dotHelpPrompt} from './loft-core.mjs';
 import {hasPageOneRead} from './first-page-core.mjs';
 import {drawDish, coinAt} from './orchard-coins.mjs';
 import {adjust, addBatch, checkTray} from './birthday-core.mjs';
@@ -33,6 +33,17 @@ const markup = `
       <div class="loft-row" id="loft-cues">${[0,1,2].map(i => `<button data-slot="${i}"></button>`).join('')}</div>
       <p>Give Dot a line. Say it with her if you like.</p>
       <div class="loft-row" id="loft-lines">${lines.map((line,i) => `<button data-line="${i}">${line}</button>`).join('')}</div>
+      <div id="loft-plan-strip">
+        <div class="loft-row">
+          <button id="loft-check">Check my order</button>
+          <button id="loft-goal-toggle" aria-expanded="false">Set a stage goal</button>
+          <button id="loft-ask-dot">Ask Dot</button>
+        </div>
+        <div class="loft-row" id="loft-goals" hidden>${stageGoals.map(goal => `<button data-goal-id="${goal.id}" aria-pressed="false">${goal.label}</button>`).join('')}<button data-goal-id="" aria-pressed="true">No goal card</button></div>
+        <p id="loft-check-note" role="status"></p>
+        <p id="loft-dot-note" role="status"></p>
+        <p id="loft-sketch-note" role="status"></p>
+      </div>
       <p id="loft-invite"></p>
       <div class="loft-row"><button id="loft-share">Offer this idea</button>
       <button id="loft-magpie" hidden>Bring in the magpie</button></div>
@@ -146,6 +157,7 @@ export function attachLoft(scene, round, farms, refresh, audio) {
     // offered its show. Changing counters inside this visit never adds one.
     const returning = !farms.temporary && hasPageOneRead(round.story) && round.story?.show === true;
     let selected = -1, line = 0, magpie = false, step = -1, timers = [];
+    let goalId = null, triedSelf = false, goalsOpen = false;
     const caption = get('caption');
     const mira = ['bow', 'light', 'hat'], fixed = ['light', 'hat', 'bow'];
     const steps = [
@@ -154,6 +166,18 @@ export function attachLoft(scene, round, farms, refresh, audio) {
       'Mira tries again. The lamp glows. Splash! “A boat for a duck!” A deep bow. Pip laughs.',
     ];
 
+    function clearFeedback() {
+      get('check-note').textContent = '';
+      get('dot-note').textContent = '';
+    }
+    function renderGoals() {
+      each('[data-goal-id]', b => b.setAttribute('aria-pressed', String((b.dataset.goalId || null) === goalId)));
+    }
+    function renderSketchNote(inDemo = false) {
+      get('sketch-note').textContent = inDemo
+        ? 'Dot’s sketchbook: watching Mira check her own strip leaves yours untouched.'
+        : returning ? 'Dot’s sketchbook: look over your running order with Dot, or pick a goal for Bramble’s magpie.' : '';
+    }
     hush = () => {
       timers.forEach(clearTimeout);
       timers = [];
@@ -177,6 +201,8 @@ export function attachLoft(scene, round, farms, refresh, audio) {
         b.setAttribute('aria-pressed', i === selected);
       });
       each('[data-line]', (b,i) => b.setAttribute('aria-pressed', line === i));
+      renderGoals();
+      renderSketchNote(false);
       get('magpie').setAttribute('aria-pressed', magpie);
       draw();
       caption.textContent = selected >= 0 ? cues[order[selected]] + ' picked. Choose its partner.' :
@@ -188,6 +214,8 @@ export function attachLoft(scene, round, farms, refresh, audio) {
       else {
         [order[selected], order[i]] = [order[i], order[selected]];
         selected = -1;
+        triedSelf = true;
+        clearFeedback();
       }
       direct();
     });
@@ -195,6 +223,7 @@ export function attachLoft(scene, round, farms, refresh, audio) {
     function later(ms, fn) { timers.push(setTimeout(fn, ms)); }
     function play() {
       step = -1;
+      triedSelf = true;
       const said = '“' + lines[line] + '”';
       const early = order.indexOf('bow') < order.indexOf('hat');
       const actions = !magpie ? {light: 'The lamp glows.', hat: 'Splash! ' + said, bow: 'A deep bow.'} :
@@ -230,6 +259,7 @@ export function attachLoft(scene, round, farms, refresh, audio) {
       if (step !== 1) audio.playSound(392, 659, .21, 'pluck');
       get('next').textContent = step === 2 ? 'Done' : 'Next';
       caption.textContent = steps[step];
+      renderSketchNote(true);
       canvas.scrollIntoView({block: 'nearest'});
     }
     get('demo').onclick = () => { show(0); get('next').focus(); };
@@ -240,7 +270,24 @@ export function attachLoft(scene, round, farms, refresh, audio) {
       direct();
       get(demo ? 'demo' : 'play').focus();
     };
-    get('magpie').onclick = () => { magpie = !magpie; direct(); };
+    get('check').onclick = () => {
+      triedSelf = true;
+      get('check-note').textContent = checkStageOrder(order, goalId, {magpie}).summary;
+    };
+    get('goal-toggle').onclick = () => {
+      goalsOpen = !goalsOpen;
+      get('goals').hidden = !goalsOpen;
+      get('goal-toggle').setAttribute('aria-expanded', String(goalsOpen));
+    };
+    each('[data-goal-id]', b => b.onclick = () => {
+      goalId = b.dataset.goalId || null;
+      renderGoals();
+      clearFeedback();
+    });
+    get('ask-dot').onclick = () => {
+      get('dot-note').textContent = dotHelpPrompt({triedSelf, goalId, magpie}).text;
+    };
+    get('magpie').onclick = () => { magpie = !magpie; clearFeedback(); direct(); };
     function invite() {
       const shared = round.story?.show === true;
       get('magpie').hidden = !returning;
