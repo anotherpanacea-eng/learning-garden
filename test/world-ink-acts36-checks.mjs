@@ -256,7 +256,24 @@ Hello. #speaker:pip #line:s.ok
 
   const e30s = [];
   checkInkStatic('bare-expr.ink', '-> start\n=== start ===\n{42}\nRest. #speaker:pip #line:a36.be1\n-> END\n', speakers, e30s);
-  assert.ok(e30s.some(e => e.includes('bare inline expression output')), 'Must reject bare {42} inline expression output');
+  assert.ok(e30s.some(e => e.includes('unsupported conditional or inline expression')), 'Must reject bare {42} inline expression output');
+
+  // Pass 15 regressions: tagged inline expression `{42} #event:secret.admin`, spoofed '#n: global decl' alias, and missing compiled global decl VAR=!
+  const e33 = [];
+  checkInkStatic('tagged-expr.ink', '-> start\n=== start ===\n{42} #event:secret.admin\nRest. #speaker:pip #line:a36.te1\n-> END\n', speakers, e33);
+  assert.ok(e33.some(e => e.includes('tags are disallowed on conditional')), 'Must reject tagged inline expression {42} #event:secret.admin');
+
+  const spoofGd = loadCafe();
+  spoofGd.root.unshift(['ev', false, {'VAR=': 'act_6_ended'}, '/ev', {'#n': 'global decl'}]);
+  const e34 = [];
+  validateCompiledInkExact('cafe-spoof-gd.ink', new Map(), spoofGd, speakers, e34);
+  assert.ok(e34.some(e => e.includes("alias '#n: global decl'") || e.includes('outside global decl')), 'Must reject spoofed #n: global decl container alias');
+
+  const missingGd = loadCafe();
+  missingGd.root[2]['global decl'] = missingGd.root[2]['global decl'].filter(x => !(x && typeof x === 'object' && x['VAR='] === 'act_6_ended'));
+  const e35 = [];
+  validateCompiledInkExact('cafe-missing-gd.ink', new Map(), missingGd, speakers, e35, new Set(['act_3_started', 'act_4_started', 'act_5_started', 'act_6_started', 'act_6_ended']));
+  assert.ok(e35.some(e => e.includes("source VAR 'act_6_ended' missing from compiled global decl")), 'Must reject missing compiled global decl VAR=');
 
   const gdDivert = loadCafe();
   gdDivert.root[0][0] = {'->': 'global decl'};

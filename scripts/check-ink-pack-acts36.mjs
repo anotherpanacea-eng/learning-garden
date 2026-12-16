@@ -120,6 +120,9 @@ export function validateCompiledInkExact(file, extractedOrdered, compiledJson, s
   const isMetaTail = v => v === null || (Boolean(v) && typeof v === 'object' && !Array.isArray(v)
     && !('->' in v) && !('*' in v) && !('^->' in v) && !('VAR=' in v) && !('->t->' in v) && !('f()' in v) && !('x()' in v));
   const limitOf = arr => (arr.length > 0 && isMetaTail(arr[arr.length - 1]) ? arr.length - 1 : arr.length);
+  const rootTail = compiledJson.root[compiledJson.root.length - 1];
+  const realGlobalDecl = (rootTail && typeof rootTail === 'object' && isMetaTail(rootTail) && Array.isArray(rootTail['global decl']))
+    ? rootTail['global decl'] : null;
 
   function indexContainers(node, pathParts = []) {
     if (!Array.isArray(node)) return;
@@ -127,8 +130,15 @@ export function validateCompiledInkExact(file, extractedOrdered, compiledJson, s
     const tail = node[node.length - 1];
     let canon = key;
     if (tail && typeof tail === 'object' && isMetaTail(tail) && typeof tail['#n'] === 'string') {
+      const aliasName = tail['#n'];
+      if (aliasName === 'global decl') {
+        errors.push(`${file}: container alias '#n: global decl' is disallowed`);
+      }
       const parentKey = pathParts.slice(0, -1).join('.');
-      canon = parentKey ? `${parentKey}.${tail['#n']}` : tail['#n'];
+      canon = parentKey ? `${parentKey}.${aliasName}` : aliasName;
+      if (containers.has(canon) && containers.get(canon) !== node) {
+        errors.push(`${file}: conflicting container alias '${canon}'`);
+      }
       containers.set(canon, node);
     }
     containers.set(key, node);
@@ -145,6 +155,29 @@ export function validateCompiledInkExact(file, extractedOrdered, compiledJson, s
     }
   }
   indexContainers(compiledJson.root, []);
+
+  // Collect exact variables declared in the real structural root['global decl'] container.
+  const compiledGlobalVars = new Set();
+  if (realGlobalDecl) {
+    for (let i = 0; i < limitOf(realGlobalDecl); i++) {
+      const it = realGlobalDecl[i];
+      if (it && typeof it === 'object' && typeof it['VAR='] === 'string') {
+        compiledGlobalVars.add(it['VAR=']);
+      }
+    }
+  }
+  if (declaredVars) {
+    for (const v of declaredVars) {
+      if (!compiledGlobalVars.has(v)) {
+        errors.push(`${file}: source VAR '${v}' missing from compiled global decl`);
+      }
+    }
+    for (const v of compiledGlobalVars) {
+      if (!declaredVars.has(v)) {
+        errors.push(`${file}: compiled global decl has undeclared VAR '${v}'`);
+      }
+    }
+  }
 
   function resolveInkTarget(fromParts, rawTarget) {
     if (typeof rawTarget !== 'string' || !rawTarget) return null;
@@ -221,14 +254,19 @@ export function validateCompiledInkExact(file, extractedOrdered, compiledJson, s
         }
         if ('VAR?' in item) {
           const vname = item['VAR?'];
-          if (typeof vname !== 'string' || !ALLOWED_ACT36_VARS.has(vname) || (declaredVars && !declaredVars.has(vname))) {
+          if (
+            typeof vname !== 'string'
+            || !ALLOWED_ACT36_VARS.has(vname)
+            || (declaredVars && !declaredVars.has(vname))
+            || (realGlobalDecl && !compiledGlobalVars.has(vname))
+          ) {
             errors.push(`${file}: undeclared or disallowed compiled variable read 'VAR?=${vname}'`);
             continue;
           }
         }
         if ('VAR=' in item) {
           const vname = item['VAR='];
-          if (cPath !== 'global decl' && !cPath.startsWith('global decl.')) {
+          if (arr !== realGlobalDecl) {
             errors.push(`${file}: compiled variable assignment 'VAR=${vname}' outside global decl is disallowed`);
             continue;
           }
@@ -244,8 +282,8 @@ export function validateCompiledInkExact(file, extractedOrdered, compiledJson, s
           }
           const resolved = resolveInkTarget([...cParts, String(i)], item['->']);
           if (resolved) {
-            const inGlobalDecl = cPath === 'global decl' || cPath.startsWith('global decl.');
-            if (!inGlobalDecl && (resolved.container === 'global decl' || resolved.container.startsWith('global decl.'))) {
+            const targetArr = containers.get(resolved.container);
+            if (arr !== realGlobalDecl && realGlobalDecl && targetArr === realGlobalDecl) {
               errors.push(`${file}: divert into 'global decl' is disallowed`);
               continue;
             }
@@ -263,7 +301,8 @@ export function validateCompiledInkExact(file, extractedOrdered, compiledJson, s
           }
           const resolved = resolveInkTarget([...cParts, String(i)], item['*']);
           if (resolved) {
-            if (resolved.container === 'global decl' || resolved.container.startsWith('global decl.')) {
+            const targetArr = containers.get(resolved.container);
+            if (arr !== realGlobalDecl && realGlobalDecl && targetArr === realGlobalDecl) {
               errors.push(`${file}: choice divert into 'global decl' is disallowed`);
               continue;
             }
@@ -401,9 +440,15 @@ export function checkInkStatic(file, src, speakers, errors) {
       continue;
     }
     if (/^[{}]|^-\s*else\s*:/.test(raw)) {
-      // Reject bare inline expression output like `{42}` (only conditional blocks with `:` or closing `}` allowed).
-      if (/^\{[^:}]+}$/.test(raw)) {
-        errors.push(`${file}:${i + 1}: bare inline expression output '${raw}' is disallowed`);
+      if (raw.includes('#')) {
+        errors.push(`${file}:${i + 1}: tags are disallowed on conditional or brace lines ('${raw}')`);
+        continue;
+      }
+      const validCond = raw === '}'
+        || /^-\s*else\s*:$/.test(raw)
+        || /^\{\s*[A-Za-z_][A-Za-z0-9_]*(?:\s*(?:==|!=)\s*(?:true|false|"[^"]*"))?\s*:(?:\s*->\s*[A-Za-z_][A-Za-z0-9_.]*\s*\})?$/.test(raw);
+      if (!validCond) {
+        errors.push(`${file}:${i + 1}: unsupported conditional or inline expression '${raw}'`);
         continue;
       }
       for (const dm of raw.matchAll(/->\s*([A-Za-z_][A-Za-z0-9_.]*)/g)) {
