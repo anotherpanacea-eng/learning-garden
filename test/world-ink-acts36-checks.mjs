@@ -544,6 +544,19 @@ Hello. #speaker:pip #line:s.ok
   const e73 = [];
   validateCompiledInkExact('cafe-choiceidx.ink', cafeExtracted, idxChoiceTarget, speakers, e73, cafeVars, cafeModel);
   assert.ok(e73.some(e => e.includes('must name a choice container, not an instruction index')), `Must reject choice target ending in instruction index .^.c-0.1, got ${e73}`);
+
+  // Pass 25 regressions: embedded CR/LF inside compiled '^' text tokens (both suffix and standalone '^\n' token)!
+  const nlSuffix = loadCafe();
+  nlSuffix.root[2].act_3[0][0] += '\n';
+  const e74 = [];
+  validateCompiledInkExact('cafe-nlsuffix.ink', cafeExtracted, nlSuffix, speakers, e74, cafeVars, cafeModel);
+  assert.ok(e74.some(e => e.includes('embedded newline')), `Must reject newline suffix inside compiled ^ token, got ${e74}`);
+
+  const nlToken = loadCafe();
+  nlToken.root[2].act_3[0].splice(1, 0, '^\n');
+  const e75 = [];
+  validateCompiledInkExact('cafe-nltoken.ink', cafeExtracted, nlToken, speakers, e75, cafeVars, cafeModel);
+  assert.ok(e75.some(e => e.includes('embedded newline')), `Must reject standalone ^\\n token, got ${e75}`);
 }
 
 // Negative 5: duplicate cutscene ID & invalid marker stop caught.

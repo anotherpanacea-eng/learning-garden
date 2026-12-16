@@ -368,6 +368,11 @@ export function validateCompiledInkExact(file, extractedOrdered, compiledJson, s
         continue;
       }
       if (item === 'end' || item === 'done') continue;
+      if (typeof item === 'string' && item.startsWith('^')) {
+        if (/[\r\n]/.test(item)) {
+          errors.push(`${file}: compiled text token contains embedded newline at '${nodeId}'`);
+        }
+      }
       if (typeof item === 'string' && !item.startsWith('^') && item !== '\n') {
         const allowedOps = new Set(['ev', '/ev', 'str', '/str', '#', '/#', 'nop', '==', '!=', '&&', '||', '!']);
         if (!allowedOps.has(item)) {
@@ -762,7 +767,11 @@ export function validateCompiledInkExact(file, extractedOrdered, compiledJson, s
         }
         if (item === 'nop') continue;
         if (item === '\n') { flushLine(); if (vmTagError) return {trace, error: vmTagError}; continue; }
-        if (typeof item === 'string' && item.startsWith('^')) { outText += item.slice(1); continue; }
+        if (typeof item === 'string' && item.startsWith('^')) {
+          if (/[\r\n]/.test(item)) return {trace, error: 'compiled text token contains embedded newline'};
+          outText += item.slice(1);
+          continue;
+        }
         if (item === 'end') {
           if (evalMode || strMode || tagMode) return {trace, error: "unclosed eval/str/tag mode before 'end'"};
           flushLine();
