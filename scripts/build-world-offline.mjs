@@ -29,6 +29,7 @@ export const runtimePaths = Object.freeze([
   'content/garden-book.json', 'garden-core.mjs', 'garden-book.mjs', 'garden-scene.mjs', 'garden-plants.mjs', 'garden.css',
   'content/orchard.json', 'orchard-core.mjs', 'orchard.mjs', 'orchard-scene.mjs', 'orchard-coins.mjs', 'orchard.css',
   'content/first-page.json', 'first-page-core.mjs', 'first-page.mjs', 'first-page.css', 'storm-window.mjs', 'keepers-map.mjs',
+  'story-layer-core.mjs', 'story-arrivals.mjs',
   'storm-song.mjs', 'dragon-family.mjs', 'art/flooded-island.webp',
   'content/bookstall.json', 'archive-core.mjs', 'bookstall.mjs', 'bookstall.css', 'bookstall-scene.mjs', 'glass.mjs', 'windows.mjs', 'windows.css',
   'sky-whale.mjs', 'star-trail.mjs', 'sky-loom.mjs', 'whale.mjs', 'whale.css',
