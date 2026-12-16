@@ -32,33 +32,62 @@ function sortKeys(v) {
   return v;
 }
 
-// Extract exact Ink JSON string tokens (lines prefixed with '^') and tag blocks ('#' ... '/#') from compiled JSON.
+// Extract exact associated Ink JSON records ({lineId, text, speaker, isChoice}) and all tags.
 export function inspectCompiledInkJson(compiledJson) {
   const tagTokens = [];
-  const textTokens = [];
+  const records = [];
 
   function walk(node) {
     if (Array.isArray(node)) {
-      let inTag = false;
-      let tagBuf = '';
-      for (const item of node) {
-        if (item === '#') { inTag = true; tagBuf = ''; continue; }
-        if (item === '/#') {
-          if (inTag && tagBuf.trim()) tagTokens.push(tagBuf.trim());
-          inTag = false;
-          tagBuf = '';
+      let i = 0;
+      while (i < node.length) {
+        if (typeof node[i] === 'string' && node[i].startsWith('^')) {
+          const isChoice = i > 0 && node[i - 1] === 'str';
+          const textParts = [];
+          while (i < node.length && typeof node[i] === 'string' && node[i].startsWith('^')) {
+            textParts.push(node[i].slice(1));
+            i++;
+          }
+          const text = textParts.join('').trim();
+          const localTags = [];
+          while (i < node.length && node[i] === '#') {
+            i++;
+            let buf = '';
+            while (i < node.length && node[i] !== '/#') {
+              if (typeof node[i] === 'string' && node[i].startsWith('^')) buf += node[i].slice(1);
+              i++;
+            }
+            if (node[i] === '/#') i++;
+            const tok = buf.trim();
+            if (tok) { localTags.push(tok); tagTokens.push(tok); }
+          }
+          if (text || localTags.length > 0) {
+            let lineId = null, speaker = null;
+            const events = [];
+            for (const tok of localTags) {
+              if (tok.startsWith('line:')) lineId = tok.slice('line:'.length).trim();
+              else if (tok.startsWith('speaker:')) speaker = tok.slice('speaker:'.length).trim();
+              else if (tok.startsWith('event:')) events.push(tok.slice('event:'.length).trim());
+            }
+            if (lineId || speaker || events.length > 0) {
+              records.push({lineId, text, speaker, events, isChoice});
+            }
+          }
           continue;
         }
-        if (inTag) {
-          if (typeof item === 'string' && item.startsWith('^')) tagBuf += item.slice(1);
+        if (node[i] === '#') {
+          i++;
+          let buf = '';
+          while (i < node.length && node[i] !== '/#') {
+            if (typeof node[i] === 'string' && node[i].startsWith('^')) buf += node[i].slice(1);
+            i++;
+          }
+          if (node[i] === '/#') i++;
+          if (buf.trim()) tagTokens.push(buf.trim());
           continue;
         }
-        if (typeof item === 'string' && item.startsWith('^')) {
-          const t = item.slice(1).trim();
-          if (t) textTokens.push(t);
-        } else if (item && typeof item === 'object') {
-          walk(item);
-        }
+        if (node[i] && typeof node[i] === 'object') walk(node[i]);
+        i++;
       }
       return;
     }
@@ -67,7 +96,7 @@ export function inspectCompiledInkJson(compiledJson) {
     }
   }
   walk(compiledJson.root);
-  return {tagTokens, textTokens};
+  return {tagTokens, records};
 }
 
 export function validateCompiledInkExact(file, extractedLines, compiledJson, speakers, errors) {
@@ -75,8 +104,7 @@ export function validateCompiledInkExact(file, extractedLines, compiledJson, spe
     errors.push(`${file}: compiled JSON must be Ink v21 with root array`);
     return;
   }
-  const {tagTokens, textTokens} = inspectCompiledInkJson(compiledJson);
-  const compiledLineIds = new Set();
+  const {tagTokens, records} = inspectCompiledInkJson(compiledJson);
   for (const tok of tagTokens) {
     if (tok.startsWith('speaker:')) {
       const sp = tok.slice('speaker:'.length).trim();
@@ -84,19 +112,31 @@ export function validateCompiledInkExact(file, extractedLines, compiledJson, spe
     } else if (tok.startsWith('event:')) {
       const ev = tok.slice('event:'.length).trim();
       if (!ALLOWED_EVENTS.has(ev)) errors.push(`${file}: compiled JSON contains unauthorized event '${ev}'`);
-    } else if (tok.startsWith('line:')) {
-      const lid = tok.slice('line:'.length).trim();
-      if (!LINE_ID_RE.test(lid)) errors.push(`${file}: compiled JSON contains invalid line id '${lid}'`);
-      else if (compiledLineIds.has(lid)) errors.push(`${file}: compiled JSON contains duplicate line id '${lid}'`);
-      else compiledLineIds.add(lid);
     }
   }
-  const textSet = new Set(textTokens);
-  for (const [lineId, text] of extractedLines.entries()) {
-    if (!compiledLineIds.has(lineId)) errors.push(`${file}: compiled JSON missing exact tag line:${lineId}`);
-    if (!textSet.has(text)) errors.push(`${file}: compiled JSON missing exact text token for '${lineId}'`);
+  const byLine = new Map();
+  for (const rec of records) {
+    if (!rec.lineId || !LINE_ID_RE.test(rec.lineId)) {
+      errors.push(`${file}: compiled record missing valid line id for ${JSON.stringify(rec.text)}`);
+      continue;
+    }
+    if (byLine.has(rec.lineId)) {
+      errors.push(`${file}: compiled JSON contains duplicate line id '${rec.lineId}'`);
+      continue;
+    }
+    if (!rec.isChoice && (!rec.speaker || !speakers.has(rec.speaker))) {
+      errors.push(`${file}: compiled spoken line '${rec.lineId}' missing valid speaker '${rec.speaker}'`);
+    }
+    byLine.set(rec.lineId, rec);
   }
-  for (const lid of compiledLineIds) {
+  for (const [lineId, expectedText] of extractedLines.entries()) {
+    const rec = byLine.get(lineId);
+    if (!rec) errors.push(`${file}: compiled JSON missing exact tag line:${lineId}`);
+    else if (rec.text !== expectedText) {
+      errors.push(`${file}: compiled text mismatch for '${lineId}': expected ${JSON.stringify(expectedText)}, got ${JSON.stringify(rec.text)}`);
+    }
+  }
+  for (const lid of byLine.keys()) {
     if (!extractedLines.has(lid)) errors.push(`${file}: compiled JSON has extra undeclared line tag '${lid}'`);
   }
 }
