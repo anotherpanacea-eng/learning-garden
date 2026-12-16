@@ -199,8 +199,8 @@ export function validateCompiledInkExact(file, extractedOrdered, compiledJson, s
       if (!cfg.has(nodeId)) cfg.set(nodeId, new Set());
       const item = arr[i];
       if (item === 'end' || item === 'done') continue;
-      if (item === '->->') {
-        errors.push(`${file}: compiled tunnel return '->->' is disallowed`);
+      if (item === '->->' || item === '~ret') {
+        errors.push(`${file}: compiled return instruction '${item}' is disallowed`);
         continue;
       }
       if (Array.isArray(item)) {
@@ -210,11 +210,18 @@ export function validateCompiledInkExact(file, extractedOrdered, compiledJson, s
         continue;
       }
       if (item && typeof item === 'object') {
+        if ('VAR=' in item && cPath !== 'global decl' && !cPath.startsWith('global decl.')) {
+          errors.push(`${file}: compiled variable assignment 'VAR=${item['VAR=']}' outside global decl is disallowed`);
+        }
         if ('->t->' in item || 'f()' in item || 'x()' in item || '^->' in item) {
           errors.push(`${file}: unsupported compiled control-flow instruction (${Object.keys(item).join(',')})`);
           continue;
         }
-        if (typeof item['->'] === 'string') {
+        if ('->' in item) {
+          if (typeof item['->'] !== 'string' || !item['->']) {
+            errors.push(`${file}: compiled divert '->' has non-string or empty target`);
+            continue;
+          }
           if (item.var) {
             errors.push(`${file}: compiled variable divert '${item['->']}' is disallowed`);
             continue;
@@ -228,7 +235,11 @@ export function validateCompiledInkExact(file, extractedOrdered, compiledJson, s
           if (item.c || item['*']) addCfgEdge(nodeId, nextNode);
           continue;
         }
-        if (typeof item['*'] === 'string') {
+        if ('*' in item) {
+          if (typeof item['*'] !== 'string' || !item['*']) {
+            errors.push(`${file}: compiled choice '*' has non-string or empty target`);
+            continue;
+          }
           const resolved = resolveInkTarget([...cParts, String(i)], item['*']);
           if (resolved) {
             addCfgEdge(nodeId, `${resolved.container}/${resolved.idx}`);

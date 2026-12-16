@@ -202,6 +202,31 @@ Hello. #speaker:pip #line:s.ok
   const e22 = [];
   validateCompiledInkExact('cafe-func.ink', new Map(), funcMut, speakers, e22);
   assert.ok(e22.some(e => e.includes('unsupported compiled control-flow')), 'Must reject compiled function call');
+
+  // Non-string divert/choice targets, ~ret function return, and VAR= reassignment outside global decl!
+  const nonStrDiv = loadCafe();
+  nonStrDiv.root[2].door_note[8] = {'->': ['door_note.8']};
+  const e23 = [];
+  validateCompiledInkExact('cafe-nonstr-div.ink', new Map(), nonStrDiv, speakers, e23);
+  assert.ok(e23.some(e => e.includes('non-string')), 'Must reject non-string compiled divert target');
+
+  const nullChoice = loadCafe();
+  nullChoice.root[2].door_note[8] = {'*': null, flg: 4};
+  const e24 = [];
+  validateCompiledInkExact('cafe-null-choice.ink', new Map(), nullChoice, speakers, e24);
+  assert.ok(e24.some(e => e.includes('non-string')), 'Must reject null compiled choice target');
+
+  const retMut = loadCafe();
+  retMut.root[2].door_note[8] = '~ret';
+  const e25 = [];
+  validateCompiledInkExact('cafe-ret.ink', new Map(), retMut, speakers, e25);
+  assert.ok(e25.some(e => e.includes('~ret')), 'Must reject compiled ~ret return');
+
+  const varMut = loadCafe();
+  varMut.root[2].start.unshift('ev', true, {'VAR=': 'act_6_ended', re: true}, '/ev');
+  const e26 = [];
+  validateCompiledInkExact('cafe-varmut.ink', new Map(), varMut, speakers, e26);
+  assert.ok(e26.some(e => e.includes('outside global decl')), 'Must reject compiled VAR= assignment outside global decl');
 }
 
 // Negative 5: duplicate cutscene ID & invalid marker stop caught.
