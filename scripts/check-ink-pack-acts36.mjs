@@ -206,7 +206,16 @@ export function checkInkStatic(file, src, speakers, errors) {
       if (!adj.has(currentNode)) adj.set(currentNode, new Set());
       continue;
     }
-    if (/^[{}]|^-\s*else\s*:/.test(raw)) continue;
+    if (/->\s*DONE\b/.test(raw)) {
+      errors.push(`${file}:${i + 1}: '-> DONE' is disallowed; terminate cleanly with '-> END'`);
+      continue;
+    }
+    if (/^[{}]|^-\s*else\s*:/.test(raw)) {
+      for (const dm of raw.matchAll(/->\s*([A-Za-z_][A-Za-z0-9_.]*)/g)) {
+        if (dm[1] !== 'END' && dm[1] !== 'DONE') adj.get(currentNode).add(dm[1]);
+      }
+      continue;
+    }
     if (/^->\s*/.test(raw)) {
       const m = raw.match(/^->\s*([A-Za-z_][A-Za-z0-9_.]*)$/);
       if (m && m[1] !== 'END' && m[1] !== 'DONE') adj.get(currentNode).add(m[1]);
@@ -230,7 +239,9 @@ export function checkInkStatic(file, src, speakers, errors) {
         speaker = tag.slice('speaker:'.length).trim();
         if (!speakers.has(speaker)) errors.push(`${file}:${i + 1}: unknown #speaker '${speaker}'`);
       } else if (tag.startsWith('line:')) {
-        lineId = tag.slice('line:'.length).trim();
+        const lid = tag.slice('line:'.length).trim();
+        if (lineId !== null) errors.push(`${file}:${i + 1}: duplicate #line tag on same line ('${lineId}' and '${lid}')`);
+        lineId = lid;
       } else if (tag.startsWith('event:')) {
         const ev = tag.slice('event:'.length).trim();
         if (!ALLOWED_EVENTS.has(ev)) errors.push(`${file}:${i + 1}: disallowed event '${ev}'`);
@@ -239,6 +250,8 @@ export function checkInkStatic(file, src, speakers, errors) {
     }
     if (!text) {
       if (lineId) errors.push(`${file}:${i + 1}: standalone #line tag '${lineId}' without text`);
+      if (events.length > 0) errors.push(`${file}:${i + 1}: standalone #event tag '${events.join(', ')}' without text`);
+      if (speaker) errors.push(`${file}:${i + 1}: standalone #speaker tag '${speaker}' without text`);
       continue;
     }
     if (!speaker || !speakers.has(speaker)) errors.push(`${file}:${i + 1}: unknown or missing #speaker '${speaker}'`);

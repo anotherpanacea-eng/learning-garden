@@ -89,6 +89,15 @@ Hello. #speaker:pip #line:s.ok
   const e6 = [];
   checkInkStatic('standalone-line.ink', '-> start\n=== start ===\n#line:a36.orphan_src\nRest here. #speaker:pip #line:a36.ok\n-> END\n', speakers, e6);
   assert.ok(e6.some(e => e.includes('standalone #line tag')), 'Must reject standalone source #line tag without text');
+
+  const e7 = [];
+  checkInkStatic('inline-loop.ink', 'VAR act_3_started = false\n-> start\n=== start ===\n{ act_3_started == false: -> start }\nRest. #speaker:pip #line:a36.l1\n-> END\n', speakers, e7);
+  assert.ok(e7.some(e => e.includes('cyclic divert')), 'Must catch inline conditional divert cycle');
+
+  const e8 = [];
+  checkInkStatic('standalone-ev-dup.ink', '-> start\n=== start ===\n#event:open.barn_request\nRest. #speaker:pip #line:a36.first #line:a36.second\n-> END\n', speakers, e8);
+  assert.ok(e8.some(e => e.includes('standalone #event tag')), 'Must reject standalone authorized source #event tag');
+  assert.ok(e8.some(e => e.includes('duplicate #line tag')), 'Must reject duplicate #line tags on the same source line');
 }
 
 // Negative 5: duplicate cutscene ID & invalid marker stop caught.
