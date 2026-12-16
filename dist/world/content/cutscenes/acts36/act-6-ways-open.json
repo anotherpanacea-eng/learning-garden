@@ -1,0 +1,45 @@
+{
+  "id": "act-6-ways-open",
+  "skippable": true,
+  "maxDurationMs": 14000,
+  "steps": [
+    {
+      "type": "camera",
+      "target": "MarshPost",
+      "ms": 800
+    },
+    {
+      "type": "walk",
+      "actor": "hollis",
+      "to": "MarshPost",
+      "ms": 1200
+    },
+    {
+      "type": "line",
+      "speaker": "hollis",
+      "line": "a36.cutscene.act6.1",
+      "text": "Warned in time. You kept the flood post and read the valley carefully."
+    },
+    {
+      "type": "camera",
+      "target": "IslandNest",
+      "ms": 900
+    },
+    {
+      "type": "react",
+      "actor": "otter",
+      "pose": "cheer",
+      "ms": 800
+    },
+    {
+      "type": "line",
+      "speaker": "otter",
+      "line": "a36.cutscene.act6.2",
+      "text": "On the island, the dragon egg has hatched! And blue, gold, and red ribbons fly on Willow Bridge."
+    },
+    {
+      "type": "wait",
+      "ms": 600
+    }
+  ]
+}

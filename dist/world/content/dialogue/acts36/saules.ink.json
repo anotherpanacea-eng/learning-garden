@@ -1,0 +1,224 @@
+{
+  "inkVersion": 21,
+  "listDefs": {},
+  "root": [
+    [
+      {
+        "->": "start"
+      },
+      [
+        "done",
+        {
+          "#n": "g-0"
+        }
+      ],
+      null
+    ],
+    "done",
+    {
+      "act_3": [
+        [
+          "^Letters drift both ways down the river now! Compare our words for water, bridge, and river on the post board. ",
+          "#",
+          "^speaker:leon ",
+          "/#",
+          "#",
+          "^line:a36.saules.act3_1",
+          "/#",
+          "\n",
+          "ev",
+          "str",
+          "^Does a wall upstream affect Les Saules? ",
+          "#",
+          "^line:a36.saules.choice.wall",
+          "/#",
+          "/str",
+          "/ev",
+          {
+            "*": ".^.c-0",
+            "flg": 4
+          },
+          "ev",
+          "str",
+          "^How fast does the bell boat reach Willowbank? ",
+          "#",
+          "^line:a36.saules.choice.boat",
+          "/#",
+          "/str",
+          "/ev",
+          {
+            "*": ".^.c-1",
+            "flg": 4
+          },
+          {
+            "c-0": [
+              "\n",
+              {
+                "->": "wall_note"
+              },
+              null
+            ],
+            "c-1": [
+              "\n",
+              {
+                "->": "boat_note"
+              },
+              null
+            ]
+          }
+        ],
+        null
+      ],
+      "act_6_after": [
+        "^Your warning arrived before dawn! After the rain cleared, a tall grey heron walked right along our landing path. ",
+        "#",
+        "^speaker:leon ",
+        "/#",
+        "#",
+        "^line:a36.saules.act6_after",
+        "/#",
+        "\n",
+        "end",
+        null
+      ],
+      "act_6_plan": [
+        "^We are ready for the first weekly parcel exchange — just tell us which route stays dry in rain! ",
+        "#",
+        "^speaker:leon ",
+        "/#",
+        "#",
+        "^line:a36.saules.act6_plan",
+        "/#",
+        "\n",
+        "end",
+        null
+      ],
+      "boat_note": [
+        "^Three hours upstream against the current, and brisk coming home with the tide. ",
+        "#",
+        "^speaker:leon ",
+        "/#",
+        "#",
+        "^line:a36.saules.act3_boat",
+        "/#",
+        "\n",
+        "end",
+        null
+      ],
+      "global decl": [
+        "ev",
+        false,
+        {
+          "VAR=": "act_3_started"
+        },
+        false,
+        {
+          "VAR=": "act_6_started"
+        },
+        false,
+        {
+          "VAR=": "act_6_warned"
+        },
+        "/ev",
+        "end",
+        null
+      ],
+      "start": [
+        "ev",
+        {
+          "VAR?": "act_6_warned"
+        },
+        "/ev",
+        [
+          {
+            "->": ".^.b",
+            "c": true
+          },
+          {
+            "b": [
+              "\n",
+              {
+                "->": "act_6_after"
+              },
+              {
+                "->": "start.5"
+              },
+              null
+            ]
+          }
+        ],
+        [
+          {
+            "->": ".^.b"
+          },
+          {
+            "b": [
+              "\n",
+              "ev",
+              {
+                "VAR?": "act_6_started"
+              },
+              "/ev",
+              [
+                {
+                  "->": ".^.b",
+                  "c": true
+                },
+                {
+                  "b": [
+                    "\n",
+                    {
+                      "->": "act_6_plan"
+                    },
+                    {
+                      "->": ".^.^.^.6"
+                    },
+                    null
+                  ]
+                }
+              ],
+              [
+                {
+                  "->": ".^.b"
+                },
+                {
+                  "b": [
+                    "\n",
+                    {
+                      "->": "act_3"
+                    },
+                    {
+                      "->": ".^.^.^.6"
+                    },
+                    null
+                  ]
+                }
+              ],
+              "nop",
+              "\n",
+              {
+                "->": "start.5"
+              },
+              null
+            ]
+          }
+        ],
+        "nop",
+        "\n",
+        null
+      ],
+      "wall_note": [
+        "^Whatever speeds up the brook in Willowbank reaches our stone quay sooner — keep us in your letters! ",
+        "#",
+        "^speaker:leon ",
+        "/#",
+        "#",
+        "^line:a36.saules.act3_wall",
+        "/#",
+        "\n",
+        "end",
+        null
+      ]
+    }
+  ]
+}

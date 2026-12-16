@@ -1,0 +1,224 @@
+{
+  "inkVersion": 21,
+  "listDefs": {},
+  "root": [
+    [
+      {
+        "->": "start"
+      },
+      [
+        "done",
+        {
+          "#n": "g-0"
+        }
+      ],
+      null
+    ],
+    "done",
+    {
+      "act_3": [
+        [
+          "^My grandmother's ribbons mark the dry high ford — forty-five minutes from the gate if you follow the ridge. ",
+          "#",
+          "^speaker:bramble ",
+          "/#",
+          "#",
+          "^line:a36.ribbon.act3_1",
+          "/#",
+          "\n",
+          "ev",
+          "str",
+          "^Why not take the shortcut by the brook? ",
+          "#",
+          "^line:a36.ribbon.choice.shortcut",
+          "/#",
+          "/str",
+          "/ev",
+          {
+            "*": ".^.c-0",
+            "flg": 4
+          },
+          "ev",
+          "str",
+          "^Can I help tie fresh ribbons? ",
+          "#",
+          "^line:a36.ribbon.choice.tie",
+          "/#",
+          "/str",
+          "/ev",
+          {
+            "*": ".^.c-1",
+            "flg": 4
+          },
+          {
+            "c-0": [
+              "\n",
+              {
+                "->": "shortcut_note"
+              },
+              null
+            ],
+            "c-1": [
+              "\n",
+              {
+                "->": "tie_note"
+              },
+              null
+            ]
+          }
+        ],
+        null
+      ],
+      "act_4": [
+        "^Wait before flooding the low fields — my orchard trees grow right along that slope! Let us talk honestly at the meeting. ",
+        "#",
+        "^speaker:bramble ",
+        "/#",
+        "#",
+        "^line:a36.ribbon.act4_1",
+        "/#",
+        "\n",
+        "end",
+        null
+      ],
+      "act_6": [
+        "^Blue, gold, and red ribbons wave along all three Ways now — every traveller can read the road in any season. ",
+        "#",
+        "^speaker:bramble ",
+        "/#",
+        "#",
+        "^line:a36.ribbon.act6_1",
+        "/#",
+        "\n",
+        "end",
+        null
+      ],
+      "global decl": [
+        "ev",
+        false,
+        {
+          "VAR=": "act_3_started"
+        },
+        false,
+        {
+          "VAR=": "act_4_started"
+        },
+        false,
+        {
+          "VAR=": "act_6_ended"
+        },
+        "/ev",
+        "end",
+        null
+      ],
+      "shortcut_note": [
+        "^The low shortcut is quick in dry weather, yet one sudden storm turns the stones slick and deep. ",
+        "#",
+        "^speaker:bramble ",
+        "/#",
+        "#",
+        "^line:a36.ribbon.act3_shortcut",
+        "/#",
+        "\n",
+        "end",
+        null
+      ],
+      "start": [
+        "ev",
+        {
+          "VAR?": "act_6_ended"
+        },
+        "/ev",
+        [
+          {
+            "->": ".^.b",
+            "c": true
+          },
+          {
+            "b": [
+              "\n",
+              {
+                "->": "act_6"
+              },
+              {
+                "->": "start.5"
+              },
+              null
+            ]
+          }
+        ],
+        [
+          {
+            "->": ".^.b"
+          },
+          {
+            "b": [
+              "\n",
+              "ev",
+              {
+                "VAR?": "act_4_started"
+              },
+              "/ev",
+              [
+                {
+                  "->": ".^.b",
+                  "c": true
+                },
+                {
+                  "b": [
+                    "\n",
+                    {
+                      "->": "act_4"
+                    },
+                    {
+                      "->": ".^.^.^.6"
+                    },
+                    null
+                  ]
+                }
+              ],
+              [
+                {
+                  "->": ".^.b"
+                },
+                {
+                  "b": [
+                    "\n",
+                    {
+                      "->": "act_3"
+                    },
+                    {
+                      "->": ".^.^.^.6"
+                    },
+                    null
+                  ]
+                }
+              ],
+              "nop",
+              "\n",
+              {
+                "->": "start.5"
+              },
+              null
+            ]
+          }
+        ],
+        "nop",
+        "\n",
+        null
+      ],
+      "tie_note": [
+        "^Gladly! One fresh knot at the cut fork keeps every traveller on dry ground. ",
+        "#",
+        "^speaker:bramble ",
+        "/#",
+        "#",
+        "^line:a36.ribbon.act3_tie",
+        "/#",
+        "\n",
+        "end",
+        null
+      ]
+    }
+  ]
+}

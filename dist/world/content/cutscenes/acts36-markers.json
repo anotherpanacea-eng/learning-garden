@@ -1,0 +1,64 @@
+{
+  "markers": {
+    "WillowBridge": {
+      "stop": "ferry",
+      "dx": 0,
+      "dy": 0
+    },
+    "CafeHall": {
+      "stop": "cafe",
+      "dx": 0,
+      "dy": 0
+    },
+    "LibraryDoor": {
+      "stop": "cafe",
+      "dx": -32,
+      "dy": 12
+    },
+    "FarmPorch": {
+      "stop": "farm",
+      "dx": 0,
+      "dy": 0
+    },
+    "MarshPost": {
+      "stop": "marsh",
+      "dx": 0,
+      "dy": 0
+    },
+    "IslandNest": {
+      "stop": "ferry",
+      "dx": 48,
+      "dy": 32
+    },
+    "RibbonFork": {
+      "stop": "ribbon",
+      "dx": 0,
+      "dy": 0
+    },
+    "MillBoards": {
+      "stop": "mill",
+      "dx": 0,
+      "dy": 0
+    },
+    "VadoaltoLanding": {
+      "stop": "vadoalto",
+      "dx": 0,
+      "dy": 0
+    },
+    "SaulesBellPost": {
+      "stop": "saules",
+      "dx": 0,
+      "dy": 0
+    },
+    "ParisDesk": {
+      "stop": "paris",
+      "dx": 0,
+      "dy": 0
+    },
+    "WoodsClearing": {
+      "stop": "woods",
+      "dx": 0,
+      "dy": 0
+    }
+  }
+}
