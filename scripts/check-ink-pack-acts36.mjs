@@ -119,7 +119,7 @@ export function inspectCompiledInkJson(compiledJson) {
   return {tagTokens, records};
 }
 
-export function validateCompiledInkExact(file, extractedOrdered, compiledJson, speakers, errors, declaredVars = null) {
+export function validateCompiledInkExact(file, extractedOrdered, compiledJson, speakers, errors, declaredVars = null, sourceModel = null) {
   if (!compiledJson || compiledJson.inkVersion !== 21 || !Array.isArray(compiledJson.root)) {
     errors.push(`${file}: compiled JSON must be Ink v21 with root array`);
     return;
@@ -129,6 +129,7 @@ export function validateCompiledInkExact(file, extractedOrdered, compiledJson, s
   // recursive multi-level fallthrough edges, strict instruction bounds, and rejection of tunnel/function/external opcodes.
   const containers = new Map(); // Ink path (including '#n' aliases) -> array
   const arrayToCanon = new Map(); // array identity -> canonical Ink path
+  const parentOf = new Map(); // child array -> {arr, nextIdx}
   const isMetaTail = v => v === null || (Boolean(v) && typeof v === 'object' && !Array.isArray(v)
     && !('->' in v) && !('*' in v) && !('^->' in v) && !('VAR=' in v) && !('->t->' in v) && !('f()' in v) && !('x()' in v));
   const limitOf = arr => (arr.length > 0 && isMetaTail(arr[arr.length - 1]) ? arr.length - 1 : arr.length);
@@ -146,8 +147,8 @@ export function validateCompiledInkExact(file, extractedOrdered, compiledJson, s
       if (aliasName === 'global decl') {
         errors.push(`${file}: container alias '#n: global decl' is disallowed`);
       }
-      if (/^\d+$/.test(aliasName)) {
-        errors.push(`${file}: numeric container alias '#n: ${aliasName}' is disallowed`);
+      if (!/^[A-Za-z_][A-Za-z0-9_-]*$/.test(aliasName)) {
+        errors.push(`${file}: invalid or numeric container alias '#n: ${aliasName}' is disallowed`);
       }
       if (node === realGlobalDecl) {
         errors.push(`${file}: 'global decl' must not carry '#n' alias '${aliasName}'`);
@@ -166,57 +167,67 @@ export function validateCompiledInkExact(file, extractedOrdered, compiledJson, s
       containers.set(key, node);
     }
     if (!arrayToCanon.has(node)) arrayToCanon.set(node, canon);
+    const limit = limitOf(node);
     if (tail && typeof tail === 'object' && isMetaTail(tail)) {
       for (const [k, v] of Object.entries(tail)) {
         if (k.startsWith('#') || k === 'listDefs') continue;
-        if (Array.isArray(v)) indexContainers(v, [...pathParts, k]);
+        if (Array.isArray(v)) {
+          parentOf.set(v, {arr: node, nextIdx: limit});
+          indexContainers(v, [...pathParts, k]);
+        }
       }
     }
-    const limit = limitOf(node);
     for (let i = 0; i < limit; i++) {
-      if (Array.isArray(node[i])) indexContainers(node[i], [...pathParts, String(i)]);
+      if (Array.isArray(node[i])) {
+        parentOf.set(node[i], {arr: node, nextIdx: i + 1});
+        indexContainers(node[i], [...pathParts, String(i)]);
+      }
     }
   }
   indexContainers(compiledJson.root, []);
 
-  // Enforce exact straight-line declaration grammar in root['global decl']:
-  // only 'ev', '/ev', 'str', '/str', literal bool/number/^string values, {'VAR=': name}, and one final 'end' (no diverts, no nested arrays).
+  // Enforce exact balanced InkJS declaration grammar in root['global decl']:
+  // ['ev', (bool | number | ('str', '^...', '/str')), {'VAR=': name}, ..., '/ev', 'end', null]
   const compiledGlobalVars = new Set();
+  const compiledVarDefaults = new Map();
   if (realGlobalDecl) {
     const gdLim = limitOf(realGlobalDecl);
-    let sawEnd = false;
-    for (let i = 0; i < gdLim; i++) {
-      const it = realGlobalDecl[i];
-      if (it === 'end') {
-        if (i !== gdLim - 1) {
-          errors.push(`${file}: compiled 'global decl' has early 'end' at index ${i} before end of container`);
+    if (gdLim < 3 || realGlobalDecl[0] !== 'ev' || realGlobalDecl[gdLim - 2] !== '/ev' || realGlobalDecl[gdLim - 1] !== 'end') {
+      errors.push(`${file}: compiled 'global decl' must follow exact balanced ['ev', ..., '/ev', 'end'] grammar`);
+    } else {
+      let i = 1;
+      while (i < gdLim - 2) {
+        const it = realGlobalDecl[i];
+        let val;
+        if (typeof it === 'boolean' || typeof it === 'number') {
+          val = it;
+          i++;
+        } else if (it === 'str') {
+          i++;
+          let s = '';
+          while (i < gdLim - 2 && typeof realGlobalDecl[i] === 'string' && realGlobalDecl[i].startsWith('^')) {
+            s += realGlobalDecl[i].slice(1);
+            i++;
+          }
+          if (realGlobalDecl[i] !== '/str') {
+            errors.push(`${file}: unbalanced 'str' initializer inside compiled 'global decl'`);
+            break;
+          }
+          val = s;
+          i++;
+        } else {
+          errors.push(`${file}: invalid initializer '${JSON.stringify(it)}' inside compiled 'global decl'`);
+          break;
         }
-        sawEnd = true;
-        break;
-      }
-      if (Array.isArray(it)) {
-        errors.push(`${file}: compiled 'global decl' must not contain nested arrays`);
-        continue;
-      }
-      if (typeof it === 'boolean' || typeof it === 'number') continue;
-      if (typeof it === 'string') {
-        if (it === 'ev' || it === '/ev' || it === 'str' || it === '/str' || it.startsWith('^')) continue;
-        errors.push(`${file}: disallowed opcode '${it}' inside compiled 'global decl'`);
-        continue;
-      }
-      if (it && typeof it === 'object') {
-        const keys = Object.keys(it);
-        if (keys.length === 1 && keys[0] === 'VAR=' && typeof it['VAR='] === 'string') {
-          compiledGlobalVars.add(it['VAR=']);
-          continue;
+        const assign = realGlobalDecl[i];
+        if (!assign || typeof assign !== 'object' || Array.isArray(assign) || Object.keys(assign).length !== 1 || typeof assign['VAR='] !== 'string') {
+          errors.push(`${file}: expected single-key VAR= assignment after initializer inside compiled 'global decl'`);
+          break;
         }
-        errors.push(`${file}: disallowed instruction '${keys.join(',')}' inside compiled 'global decl'`);
-        continue;
+        compiledGlobalVars.add(assign['VAR=']);
+        compiledVarDefaults.set(assign['VAR='], val);
+        i++;
       }
-      errors.push(`${file}: invalid entry inside compiled 'global decl'`);
-    }
-    if (!sawEnd) {
-      errors.push(`${file}: compiled 'global decl' missing terminating 'end'`);
     }
   }
   if (declaredVars) {
@@ -228,6 +239,13 @@ export function validateCompiledInkExact(file, extractedOrdered, compiledJson, s
     for (const v of compiledGlobalVars) {
       if (!declaredVars.has(v)) {
         errors.push(`${file}: compiled global decl has undeclared VAR '${v}'`);
+      }
+    }
+  }
+  if (sourceModel?.varDefaults) {
+    for (const [k, defVal] of sourceModel.varDefaults.entries()) {
+      if (compiledVarDefaults.has(k) && compiledVarDefaults.get(k) !== defVal) {
+        errors.push(`${file}: compiled default for VAR '${k}' (${JSON.stringify(compiledVarDefaults.get(k))}) differs from source (${JSON.stringify(defVal)})`);
       }
     }
   }
@@ -247,7 +265,7 @@ export function validateCompiledInkExact(file, extractedOrdered, compiledJson, s
     } else {
       parts = rawTarget.split('.').filter(Boolean);
     }
-    if (parts.length >= 2 && /^\d+$/.test(parts[parts.length - 1])) {
+    if (parts.length >= 2 && /^[+-]?\d+$/.test(parts[parts.length - 1])) {
       const idx = Number(parts[parts.length - 1]);
       const parent = parts.slice(0, -1).join('.');
       if (containers.has(parent)) {
@@ -488,6 +506,291 @@ export function validateCompiledInkExact(file, extractedOrdered, compiledJson, s
   for (const lid of byLine.keys()) {
     if (!extractedOrdered.has(lid)) errors.push(`${file}: compiled JSON has extra undeclared line tag '${lid}'`);
   }
+
+  // Executable behavioral equivalence check (Source AST vs Compiled Ink JSON bytecode VM):
+  // Proves every variable combination & choice path produces identical spoken lines, speakers, choices, events, and explicit END.
+  if (sourceModel && errors.length === 0) {
+    const buildStackFor = (targetArr, idx) => {
+      const chain = [{arr: targetArr, idx}];
+      let cur = targetArr;
+      while (parentOf.has(cur)) {
+        const p = parentOf.get(cur);
+        chain.unshift({arr: p.arr, idx: p.nextIdx});
+        cur = p.arr;
+      }
+      return chain;
+    };
+    const parseTagList = rawTags => {
+      let speaker = null, lineId = null;
+      const events = [];
+      for (const tok of rawTags) {
+        if (tok.startsWith('speaker:')) speaker = tok.slice('speaker:'.length).trim();
+        else if (tok.startsWith('line:')) lineId = tok.slice('line:'.length).trim();
+        else if (tok.startsWith('event:')) events.push(tok.slice('event:'.length).trim());
+      }
+      return {speaker, lineId, events};
+    };
+    const runCompiledVm = (env, choicePath) => {
+      const vars = Object.fromEntries(compiledVarDefaults.entries());
+      for (const [k, v] of Object.entries(env)) vars[k] = v;
+      let frames = [{arr: compiledJson.root, idx: 0}];
+      let evalMode = false, strMode = false, tagMode = false;
+      const evalStack = [];
+      let strBuf = '', strTags = [], lastStrTags = [], tagBuf = '';
+      let outText = '', outTags = [], pendingChoices = [];
+      const trace = [];
+      let choicePos = 0, steps = 0;
+      const flushLine = () => {
+        const t = outText.trim();
+        if (t || outTags.length > 0) {
+          const {speaker, lineId, events} = parseTagList(outTags);
+          trace.push({type: 'line', text: t, speaker, lineId, events});
+          outText = '';
+          outTags = [];
+        }
+      };
+      while (steps++ < 500) {
+        while (frames.length > 0 && frames[frames.length - 1].idx >= limitOf(frames[frames.length - 1].arr)) {
+          frames.pop();
+        }
+        if (frames.length === 0) {
+          flushLine();
+          if (pendingChoices.length > 0) {
+            trace.push({type: 'choices', options: pendingChoices.map(c => ({text: c.text, lineId: c.lineId}))});
+            if (choicePos < choicePath.length) {
+              const pick = pendingChoices[choicePath[choicePos++]];
+              if (!pick) return {trace, error: 'choice index out of bounds'};
+              pendingChoices = [];
+              const res = resolveInkTarget(pick.fromParts, pick.target);
+              if (!res) return {trace, error: `unresolved choice target '${pick.target}'`};
+              frames = buildStackFor(res.arr, res.idx);
+              continue;
+            }
+            return {trace, needChoices: pendingChoices.length, error: null};
+          }
+          trace.push({type: 'done'});
+          return {trace, needChoices: 0, error: null};
+        }
+        const top = frames[frames.length - 1];
+        const i = top.idx++;
+        const item = top.arr[i];
+        const cPath = arrayToCanon.get(top.arr) ?? '';
+        const cParts = cPath ? cPath.split('.') : [];
+        if (tagMode) {
+          if (item === '/#') {
+            const tok = tagBuf.trim();
+            if (tok) {
+              if (strMode) strTags.push(tok);
+              else outTags.push(tok);
+            }
+            tagMode = false;
+            tagBuf = '';
+          } else if (typeof item === 'string' && item.startsWith('^')) {
+            tagBuf += item.slice(1);
+          } else {
+            return {trace, error: `unexpected item inside tag: ${JSON.stringify(item)}`};
+          }
+          continue;
+        }
+        if (item === '#') { tagMode = true; tagBuf = ''; continue; }
+        if (item === 'ev') { evalMode = true; continue; }
+        if (item === '/ev') { evalMode = false; continue; }
+        if (item === 'str') { strMode = true; strBuf = ''; strTags = []; continue; }
+        if (item === '/str') {
+          strMode = false;
+          evalStack.push(strBuf);
+          lastStrTags = strTags;
+          strBuf = '';
+          strTags = [];
+          continue;
+        }
+        if (strMode) {
+          if (typeof item === 'string' && item.startsWith('^')) strBuf += item.slice(1);
+          else return {trace, error: `unexpected item inside str: ${JSON.stringify(item)}`};
+          continue;
+        }
+        if (evalMode) {
+          if (typeof item === 'boolean' || typeof item === 'number') { evalStack.push(item); continue; }
+          if (item && typeof item === 'object' && 'VAR?' in item) {
+            if (!Object.hasOwn(vars, item['VAR?'])) return {trace, error: `undeclared VAR? '${item['VAR?']}'`};
+            evalStack.push(vars[item['VAR?']]);
+            continue;
+          }
+          if (item === '==' || item === '!=' || item === '&&' || item === '||') {
+            if (evalStack.length < 2) return {trace, error: `eval stack underflow on '${item}'`};
+            const b = evalStack.pop(), a = evalStack.pop();
+            evalStack.push(item === '==' ? a === b : item === '!=' ? a !== b : item === '&&' ? Boolean(a && b) : Boolean(a || b));
+            continue;
+          }
+          if (item === '!') {
+            if (evalStack.length < 1) return {trace, error: "eval stack underflow on '!'"};
+            evalStack.push(!evalStack.pop());
+            continue;
+          }
+          return {trace, error: `unexpected eval instruction ${JSON.stringify(item)}`};
+        }
+        if (Array.isArray(item)) {
+          frames.push({arr: item, idx: 0});
+          continue;
+        }
+        if (item === 'nop') continue;
+        if (item === '\n') { flushLine(); continue; }
+        if (typeof item === 'string' && item.startsWith('^')) { outText += item.slice(1); continue; }
+        if (item === 'end') {
+          flushLine();
+          trace.push({type: 'end'});
+          return {trace, needChoices: 0, error: null};
+        }
+        if (item === 'done') {
+          flushLine();
+          if (pendingChoices.length > 0) {
+            trace.push({type: 'choices', options: pendingChoices.map(c => ({text: c.text, lineId: c.lineId}))});
+            if (choicePos < choicePath.length) {
+              const pick = pendingChoices[choicePath[choicePos++]];
+              if (!pick) return {trace, error: 'choice index out of bounds'};
+              pendingChoices = [];
+              const res = resolveInkTarget(pick.fromParts, pick.target);
+              if (!res) return {trace, error: `unresolved choice target '${pick.target}'`};
+              frames = buildStackFor(res.arr, res.idx);
+              continue;
+            }
+            return {trace, needChoices: pendingChoices.length, error: null};
+          }
+          trace.push({type: 'done'});
+          return {trace, needChoices: 0, error: null};
+        }
+        if (item && typeof item === 'object') {
+          if ('->' in item) {
+            if (item.c) {
+              if (evalStack.length < 1) return {trace, error: 'conditional divert stack underflow'};
+              if (!evalStack.pop()) continue;
+            }
+            const res = resolveInkTarget([...cParts, String(i)], item['->']);
+            if (!res) return {trace, error: `unresolved divert '${item['->']}'`};
+            frames = buildStackFor(res.arr, res.idx);
+            continue;
+          }
+          if ('*' in item) {
+            const flg = item.flg ?? 0;
+            let text = '';
+            if (flg & 4) {
+              if (evalStack.length < 1) return {trace, error: 'choice label stack underflow'};
+              text = String(evalStack.pop()).trim();
+            }
+            if ((flg & 8) === 0) {
+              const {lineId} = parseTagList(lastStrTags);
+              pendingChoices.push({text, lineId, target: item['*'], fromParts: [...cParts, String(i)]});
+            }
+            lastStrTags = [];
+            continue;
+          }
+        }
+        return {trace, error: `unsupported runtime instruction ${JSON.stringify(item)}`};
+      }
+      return {trace, error: 'compiled VM step guard exceeded (possible loop)'};
+    };
+
+    const runSource = (env, choicePath) => {
+      const trace = [];
+      let choicePos = 0, steps = 0;
+      let knot = '__root__';
+      const evalCond = st => {
+        const v = env[st.varName];
+        if (!st.op) return Boolean(v);
+        return st.op === '==' ? v === st.rhs : v !== st.rhs;
+      };
+      const execList = (stmts, isTopLevel = false) => {
+        const pendingChoices = [];
+        for (const st of stmts) {
+          if (steps++ > 200) return {done: true, error: 'source step guard exceeded'};
+          if (st.type === 'if') {
+            const branch = evalCond(st) ? st.thenStmts : st.elseStmts;
+            const r = execList(branch, false);
+            if (r.done || r.jump || r.error) return r;
+          } else if (st.type === 'line') {
+            trace.push({type: 'line', text: st.text, speaker: st.speaker, lineId: st.lineId, events: st.events});
+          } else if (st.type === 'choice') {
+            pendingChoices.push(st);
+          } else if (st.type === 'divert') {
+            if (st.target === 'END') {
+              trace.push({type: 'end'});
+              return {done: true, needChoices: 0, error: null};
+            }
+            return {done: false, jump: st.target};
+          }
+        }
+        if (pendingChoices.length > 0) {
+          trace.push({type: 'choices', options: pendingChoices.map(c => ({text: c.text, lineId: c.lineId}))});
+          if (choicePos < choicePath.length) {
+            const pick = pendingChoices[choicePath[choicePos++]];
+            if (!pick) return {done: true, error: 'source choice index out of bounds'};
+            if (pick.target === 'END') {
+              trace.push({type: 'end'});
+              return {done: true, needChoices: 0, error: null};
+            }
+            return {done: false, jump: pick.target};
+          }
+          return {done: true, needChoices: pendingChoices.length, error: null};
+        }
+        if (isTopLevel) {
+          trace.push({type: 'done'});
+          return {done: true, needChoices: 0, error: null};
+        }
+        return {done: false, needChoices: 0, error: null};
+      };
+      while (steps++ < 200) {
+        const stmts = sourceModel.knots.get(knot);
+        if (!stmts) return {trace, needChoices: 0, error: `missing source knot '${knot}'`};
+        const r = execList(stmts, true);
+        if (r.error) return {trace, needChoices: 0, error: r.error};
+        if (r.done) return {trace, needChoices: r.needChoices ?? 0, error: null};
+        if (r.jump) { knot = r.jump; continue; }
+        break;
+      }
+      return {trace, needChoices: 0, error: 'source execution did not terminate'};
+    };
+
+    const varNames = [...sourceModel.varDefaults.keys()];
+    let combos = [{}];
+    for (const v of varNames) {
+      const def = sourceModel.varDefaults.get(v);
+      const vals = typeof def === 'string' ? ['', 'plan'] : [false, true];
+      combos = combos.flatMap(c => vals.map(val => ({...c, [v]: val})));
+    }
+    let mismatchReported = false;
+    const walkPair = (env, choicePath) => {
+      if (mismatchReported) return;
+      const sRes = runSource(env, choicePath);
+      const cRes = runCompiledVm(env, choicePath);
+      if (sRes.error) {
+        errors.push(`${file}: source execution error (vars=${JSON.stringify(env)}): ${sRes.error}`);
+        mismatchReported = true;
+        return;
+      }
+      if (cRes.error) {
+        errors.push(`${file}: compiled Ink VM error (vars=${JSON.stringify(env)}): ${cRes.error}`);
+        mismatchReported = true;
+        return;
+      }
+      if (JSON.stringify(cRes.trace) !== JSON.stringify(sRes.trace)) {
+        errors.push(`${file}: compiled control-flow/output diverged from source (vars=${JSON.stringify(env)}, choices=${JSON.stringify(choicePath)})`);
+        mismatchReported = true;
+        return;
+      }
+      if (sRes.needChoices > 0) {
+        for (let ci = 0; ci < sRes.needChoices; ci++) {
+          walkPair(env, [...choicePath, ci]);
+        }
+      } else if (cRes.trace[cRes.trace.length - 1]?.type !== 'end') {
+        errors.push(`${file}: path did not terminate cleanly with explicit END (vars=${JSON.stringify(env)})`);
+        mismatchReported = true;
+      }
+    };
+    for (const env of combos) {
+      if (mismatchReported) break;
+      walkPair(env, []);
+    }
+  }
 }
 
 export function checkInkStatic(file, src, speakers, errors) {
@@ -498,14 +801,26 @@ export function checkInkStatic(file, src, speakers, errors) {
   let currentNode = '__root__';
   const knots = new Set();
   const declaredVars = new Set();
+  const varDefaults = new Map();
+  const knotStmts = new Map([['__root__', []]]);
+  let ifStack = [];
+  const currentStmts = () => (ifStack.length > 0 ? ifStack[ifStack.length - 1].active : knotStmts.get(currentNode));
+  const skipLineIdx = new Set();
 
   for (let i = 0; i < lines.length; i++) {
+    if (skipLineIdx.has(i)) continue;
     const raw = lines[i].trim();
     if (!raw) continue;
-    const varDecl = raw.match(/^VAR\s+([A-Za-z_][A-Za-z0-9_]*)\s*=/);
+    const varDecl = raw.match(/^VAR\s+([A-Za-z_][A-Za-z0-9_]*)\s*=\s*(.+)$/);
     if (varDecl) {
       if (!ALLOWED_ACT36_VARS.has(varDecl[1])) errors.push(`${file}:${i + 1}: disallowed world variable '${varDecl[1]}'`);
-      else declaredVars.add(varDecl[1]);
+      else {
+        declaredVars.add(varDecl[1]);
+        const rhs = varDecl[2].trim();
+        if (rhs === 'false') varDefaults.set(varDecl[1], false);
+        else if (rhs === 'true') varDefaults.set(varDecl[1], true);
+        else if (/^"[^"]*"$/.test(rhs)) varDefaults.set(varDecl[1], rhs.slice(1, -1));
+      }
       continue;
     }
     const assign = raw.match(/^~\s*([A-Za-z_][A-Za-z0-9_]*)\s*(?:\+|-|\*|\/)?=/);
@@ -518,6 +833,8 @@ export function checkInkStatic(file, src, speakers, errors) {
       currentNode = knotMatch[1];
       knots.add(currentNode);
       if (!adj.has(currentNode)) adj.set(currentNode, new Set());
+      if (!knotStmts.has(currentNode)) knotStmts.set(currentNode, []);
+      ifStack = [];
       continue;
     }
     if (/<-/.test(raw) || /->\s*[A-Za-z_][A-Za-z0-9_.]*\s*->/.test(raw) || /->\s*[A-Za-z_][A-Za-z0-9_.]*\s*\(/.test(raw)) {
@@ -533,22 +850,41 @@ export function checkInkStatic(file, src, speakers, errors) {
         errors.push(`${file}:${i + 1}: tags are disallowed on conditional or brace lines ('${raw}')`);
         continue;
       }
-      const validCond = raw === '}'
-        || /^-\s*else\s*:$/.test(raw)
-        || /^\{\s*[A-Za-z_][A-Za-z0-9_]*(?:\s*(?:==|!=)\s*(?:true|false|"[^"]*"))?\s*:(?:\s*->\s*[A-Za-z_][A-Za-z0-9_.]*\s*\})?$/.test(raw);
-      if (!validCond) {
+      if (raw === '}') {
+        if (ifStack.length > 0) ifStack.pop();
+        continue;
+      }
+      if (/^-\s*else\s*:$/.test(raw)) {
+        if (ifStack.length > 0) {
+          const top = ifStack[ifStack.length - 1];
+          top.active = top.node.elseStmts;
+        }
+        continue;
+      }
+      const condM = raw.match(/^\{\s*([A-Za-z_][A-Za-z0-9_]*)(?:\s*(==|!=)\s*(true|false|"[^"]*"))?\s*:(?:\s*->\s*([A-Za-z_][A-Za-z0-9_.]*)\s*\})?$/);
+      if (!condM) {
         errors.push(`${file}:${i + 1}: unsupported conditional or inline expression '${raw}'`);
         continue;
       }
-      for (const dm of raw.matchAll(/->\s*([A-Za-z_][A-Za-z0-9_.]*)/g)) {
-        if (dm[1] !== 'END' && dm[1] !== 'DONE') adj.get(currentNode).add(dm[1]);
+      const rhsLit = condM[3] === undefined ? undefined
+        : (condM[3] === 'true' ? true : (condM[3] === 'false' ? false : condM[3].slice(1, -1)));
+      const ifNode = {type: 'if', varName: condM[1], op: condM[2] ?? null, rhs: rhsLit, thenStmts: [], elseStmts: []};
+      currentStmts().push(ifNode);
+      if (condM[4]) {
+        ifNode.thenStmts.push({type: 'divert', target: condM[4]});
+        if (condM[4] !== 'END' && condM[4] !== 'DONE') adj.get(currentNode).add(condM[4]);
+      } else {
+        ifStack.push({node: ifNode, active: ifNode.thenStmts});
       }
       continue;
     }
     if (/^->\s*/.test(raw)) {
       const m = raw.match(/^->\s*([A-Za-z_][A-Za-z0-9_.]*)$/);
       if (!m) errors.push(`${file}:${i + 1}: unsupported divert syntax '${raw}'`);
-      else if (m[1] !== 'END' && m[1] !== 'DONE') adj.get(currentNode).add(m[1]);
+      else {
+        currentStmts().push({type: 'divert', target: m[1]});
+        if (m[1] !== 'END' && m[1] !== 'DONE') adj.get(currentNode).add(m[1]);
+      }
       continue;
     }
     if (/^[+*]\s*\[/.test(raw)) {
@@ -561,10 +897,15 @@ export function checkInkStatic(file, src, speakers, errors) {
           const nextRaw = lines[j].trim();
           if (!nextRaw) continue;
           const dm = nextRaw.match(/^->\s*([A-Za-z_][A-Za-z0-9_.]*)$/);
-          if (dm) choiceTarget = dm[1];
+          if (dm) {
+            choiceTarget = dm[1];
+            skipLineIdx.add(j);
+            if (dm[1] !== 'END' && dm[1] !== 'DONE') adj.get(currentNode).add(dm[1]);
+          }
           break;
         }
         extracted.set(cm[2], {text: cm[1].trim(), speaker: null, isChoice: true, events: [], choiceTarget, knot: currentNode});
+        currentStmts().push({type: 'choice', text: cm[1].trim(), lineId: cm[2], target: choiceTarget});
       }
       continue;
     }
@@ -597,7 +938,10 @@ export function checkInkStatic(file, src, speakers, errors) {
     if (!speaker || !speakers.has(speaker)) errors.push(`${file}:${i + 1}: unknown or missing #speaker '${speaker}'`);
     if (!lineId || !LINE_ID_RE.test(lineId)) errors.push(`${file}:${i + 1}: missing or invalid #line:<id>`);
     else if (extracted.has(lineId)) errors.push(`${file}:${i + 1}: duplicate line id '${lineId}'`);
-    else extracted.set(lineId, {text, speaker, isChoice: false, events, knot: currentNode});
+    else {
+      extracted.set(lineId, {text, speaker, isChoice: false, events, knot: currentNode});
+      currentStmts().push({type: 'line', text, speaker, lineId, events});
+    }
   }
 
   // Check declared VARs against comment-stripped source!
@@ -622,7 +966,7 @@ export function checkInkStatic(file, src, speakers, errors) {
   }
   for (const node of adj.keys()) if (!color.get(node)) dfs(node, [node]);
 
-  return {extracted, declaredVars};
+  return {extracted, declaredVars, sourceModel: {varDefaults, knots: knotStmts}};
 }
 
 export function validateCutsceneExact(file, doc, markers, speakers, catalog, seenIds, errors) {
@@ -715,7 +1059,7 @@ export async function checkActs36InkPack(root = ROOT) {
   for (const file of inkFiles) {
     const id = file.replace(/\.ink$/, '');
     const src = readFileSync(resolve(inkDir, file), 'utf8');
-    const {extracted, declaredVars} = checkInkStatic(file, src, speakers, errors);
+    const {extracted, declaredVars, sourceModel} = checkInkStatic(file, src, speakers, errors);
 
     const compiledPath = resolve(compiledDir, `${id}.ink.json`);
     if (!existsSync(compiledPath)) {
@@ -728,7 +1072,7 @@ export async function checkActs36InkPack(root = ROOT) {
       errors.push(`${file}: invalid JSON in ${id}.ink.json`);
       continue;
     }
-    validateCompiledInkExact(file, extracted, compiledJson, speakers, errors, declaredVars);
+    validateCompiledInkExact(file, extracted, compiledJson, speakers, errors, declaredVars, sourceModel);
     for (const [lineId, rec] of extracted.entries()) {
       if (expectedCatalog.has(lineId)) errors.push(`Duplicate line id '${lineId}' across scripts`);
       else expectedCatalog.set(lineId, rec.text);

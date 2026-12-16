@@ -1,5 +1,6 @@
 VAR act_3_started = false
 VAR act_4_started = false
+VAR act_4_plan = ""
 VAR act_6_ended = false
 
 -> start
@@ -39,7 +40,11 @@ Gladly! One fresh knot at the cut fork keeps every traveller on dry ground. #spe
 -> END
 
 === act_4 ===
-Wait before flooding the low fields — my orchard trees grow right along that slope! Let us talk honestly at the meeting. #speaker:bramble #line:a36.ribbon.act4_1
+{ act_4_plan != "":
+  Our meeting plan is pinned on the board now, and the high ribbons still mark the dry ridge path whenever rain arrives. #speaker:bramble #line:a36.ribbon.act4_planned
+- else:
+  Wait before flooding the low fields — my orchard trees grow right along that slope! Let us talk honestly at the meeting. #speaker:bramble #line:a36.ribbon.act4_1
+}
 -> END
 
 === act_6 ===

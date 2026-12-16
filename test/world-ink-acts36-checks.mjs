@@ -309,45 +309,71 @@ Hello. #speaker:pip #line:s.ok
   rerouteChoice.root[2].act_3[0][rerouteChoice.root[2].act_3[0].length - 1]['c-0'][1]['->'] = 'meeting_note';
   const cafeSrc = readFileSync(new URL('../content/world/dialogue/acts36/cafe.ink', import.meta.url), 'utf8');
   const staticErrs = [];
-  const {extracted: cafeExtracted, declaredVars: cafeVars} = checkInkStatic('cafe.ink', cafeSrc, speakers, staticErrs);
+  const {extracted: cafeExtracted, declaredVars: cafeVars, sourceModel: cafeModel} = checkInkStatic('cafe.ink', cafeSrc, speakers, staticErrs);
   assert.deepEqual(staticErrs, []);
   const e38 = [];
-  validateCompiledInkExact('cafe-reroute.ink', cafeExtracted, rerouteChoice, speakers, e38, cafeVars);
+  validateCompiledInkExact('cafe-reroute.ink', cafeExtracted, rerouteChoice, speakers, e38, cafeVars, cafeModel);
   assert.ok(e38.some(e => e.includes("routes to 'meeting_note' instead of expected 'door_note'")), `Must reject redirected choice c-0 -> meeting_note, got ${e38}`);
 
   // Pass 17 regressions: numeric alias self-loop, global decl divert / nested-array skip, swapped knot arrays, and choice flg=12!
   const numAlias = loadCafe();
   numAlias.root[2].door_note.splice(8, 1, {'->': 'door_note.8'}, ['end', {'#n': '8'}]);
   const e39 = [];
-  validateCompiledInkExact('cafe-numalias.ink', cafeExtracted, numAlias, speakers, e39, cafeVars);
-  assert.ok(e39.some(e => e.includes("numeric container alias") || e.includes('compiled cyclic divert')), `Must reject numeric alias self-loop, got ${e39}`);
+  validateCompiledInkExact('cafe-numalias.ink', cafeExtracted, numAlias, speakers, e39, cafeVars, cafeModel);
+  assert.ok(e39.some(e => e.includes('numeric container alias') || e.includes('compiled cyclic divert')), `Must reject numeric alias self-loop, got ${e39}`);
 
   const gdDivertSkip = loadCafe();
   gdDivertSkip.root[2]['global decl'].unshift({'->': 'global decl.17'});
   const e40 = [];
-  validateCompiledInkExact('cafe-gd-divert.ink', cafeExtracted, gdDivertSkip, speakers, e40, cafeVars);
-  assert.ok(e40.some(e => e.includes("disallowed instruction '->' inside compiled 'global decl'")), `Must reject divert inside global decl, got ${e40}`);
+  validateCompiledInkExact('cafe-gd-divert.ink', cafeExtracted, gdDivertSkip, speakers, e40, cafeVars, cafeModel);
+  assert.ok(e40.some(e => e.includes("compiled 'global decl' must follow exact balanced")), `Must reject divert inside global decl, got ${e40}`);
 
   const gdNestedSkip = loadCafe();
   gdNestedSkip.root[2]['global decl'].unshift(['end', null]);
   const e41 = [];
-  validateCompiledInkExact('cafe-gd-nested.ink', cafeExtracted, gdNestedSkip, speakers, e41, cafeVars);
-  assert.ok(e41.some(e => e.includes("must not contain nested arrays")), `Must reject nested array inside global decl, got ${e41}`);
+  validateCompiledInkExact('cafe-gd-nested.ink', cafeExtracted, gdNestedSkip, speakers, e41, cafeVars, cafeModel);
+  assert.ok(e41.some(e => e.includes("compiled 'global decl' must follow exact balanced")), `Must reject nested array inside global decl, got ${e41}`);
 
   const swapKnots = loadCafe();
   const tmpDoor = swapKnots.root[2].door_note;
   swapKnots.root[2].door_note = swapKnots.root[2].meeting_note;
   swapKnots.root[2].meeting_note = tmpDoor;
   const e42 = [];
-  validateCompiledInkExact('cafe-swapknots.ink', cafeExtracted, swapKnots, speakers, e42, cafeVars);
+  validateCompiledInkExact('cafe-swapknots.ink', cafeExtracted, swapKnots, speakers, e42, cafeVars, cafeModel);
   assert.ok(e42.some(e => e.includes("lives in knot 'meeting_note' instead of expected 'door_note'")), `Must reject swapped door_note/meeting_note arrays, got ${e42}`);
 
   const hideChoice = loadCafe();
   const starEntry = hideChoice.root[2].act_3[0].find(x => x && typeof x === 'object' && x['*'] === '.^.c-0');
   starEntry.flg = 12;
   const e43 = [];
-  validateCompiledInkExact('cafe-flg12.ink', cafeExtracted, hideChoice, speakers, e43, cafeVars);
+  validateCompiledInkExact('cafe-flg12.ink', cafeExtracted, hideChoice, speakers, e43, cafeVars, cafeModel);
   assert.ok(e43.some(e => e.includes('unexpected flg=12')), `Must reject choice flg=12, got ${e43}`);
+
+  // Pass 18 regressions: signed numeric alias (+8), missing 'ev' in global decl, early 'end' hiding choices, and start VAR? condition swap!
+  const signedAlias = loadCafe();
+  signedAlias.root[2].door_note.splice(8, 1, {'->': 'door_note.+8'}, ['end', {'#n': '+8'}]);
+  const e44 = [];
+  validateCompiledInkExact('cafe-signedalias.ink', cafeExtracted, signedAlias, speakers, e44, cafeVars, cafeModel);
+  assert.ok(e44.some(e => e.includes("numeric container alias '#n: +8'") || e.includes('compiled cyclic divert')), `Must reject signed numeric alias +8, got ${e44}`);
+
+  const missingEvGd = loadCafe();
+  missingEvGd.root[2]['global decl'].shift();
+  const e45 = [];
+  validateCompiledInkExact('cafe-missingev.ink', cafeExtracted, missingEvGd, speakers, e45, cafeVars, cafeModel);
+  assert.ok(e45.some(e => e.includes("compiled 'global decl' must follow exact balanced")), `Must reject global decl missing initial ev, got ${e45}`);
+
+  const earlyEndChoice = loadCafe();
+  const evIdx = earlyEndChoice.root[2].act_3[0].indexOf('ev');
+  earlyEndChoice.root[2].act_3[0].splice(evIdx, 0, 'end');
+  const e46 = [];
+  validateCompiledInkExact('cafe-earlychoiceend.ink', cafeExtracted, earlyEndChoice, speakers, e46, cafeVars, cafeModel);
+  assert.ok(e46.some(e => e.includes('compiled control-flow/output diverged from source')), `Must catch end inserted before choices, got ${e46}`);
+
+  const wrongCondVar = loadCafe();
+  wrongCondVar.root[2].start[1]['VAR?'] = 'act_4_started';
+  const e47 = [];
+  validateCompiledInkExact('cafe-wrongcond.ink', cafeExtracted, wrongCondVar, speakers, e47, cafeVars, cafeModel);
+  assert.ok(e47.some(e => e.includes('compiled control-flow/output diverged from source')), `Must catch swapped start VAR? condition, got ${e47}`);
 }
 
 // Negative 5: duplicate cutscene ID & invalid marker stop caught.

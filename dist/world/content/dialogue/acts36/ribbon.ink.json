@@ -82,13 +82,61 @@
         null
       ],
       "act_4": [
-        "^Wait before flooding the low fields — my orchard trees grow right along that slope! Let us talk honestly at the meeting. ",
-        "#",
-        "^speaker:bramble ",
-        "/#",
-        "#",
-        "^line:a36.ribbon.act4_1",
-        "/#",
+        "ev",
+        {
+          "VAR?": "act_4_plan"
+        },
+        "str",
+        "^",
+        "/str",
+        "!=",
+        "/ev",
+        [
+          {
+            "->": ".^.b",
+            "c": true
+          },
+          {
+            "b": [
+              "\n",
+              "^Our meeting plan is pinned on the board now, and the high ribbons still mark the dry ridge path whenever rain arrives. ",
+              "#",
+              "^speaker:bramble ",
+              "/#",
+              "#",
+              "^line:a36.ribbon.act4_planned",
+              "/#",
+              "\n",
+              {
+                "->": "act_4.9"
+              },
+              null
+            ]
+          }
+        ],
+        [
+          {
+            "->": ".^.b"
+          },
+          {
+            "b": [
+              "\n",
+              "^Wait before flooding the low fields — my orchard trees grow right along that slope! Let us talk honestly at the meeting. ",
+              "#",
+              "^speaker:bramble ",
+              "/#",
+              "#",
+              "^line:a36.ribbon.act4_1",
+              "/#",
+              "\n",
+              {
+                "->": "act_4.9"
+              },
+              null
+            ]
+          }
+        ],
+        "nop",
         "\n",
         "end",
         null
@@ -114,6 +162,12 @@
         false,
         {
           "VAR=": "act_4_started"
+        },
+        "str",
+        "^",
+        "/str",
+        {
+          "VAR=": "act_4_plan"
         },
         false,
         {
