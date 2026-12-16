@@ -1,6 +1,6 @@
 /* Generated for dist/world by scripts/build-world-offline.mjs. */
 const generation = {
-  "fingerprint": "85ed9119ea192e63cfc04aba2c06c35561e5e42022e16d3318583fb7ca454471",
+  "fingerprint": "87f227210711cf35f4b80fcb430eda09f655aeb4fd5ce053f42fa23b302fba72",
   "assets": [
     [
       "../act-two-content.mjs",
@@ -136,7 +136,7 @@ const generation = {
     ],
     [
       "birthday.mjs",
-      "bf94c977520358f8c35865ccbd4a89c352b1639867bdabc35fbab12f011a5e97"
+      "3c7cb2d8f36a2c891feeb7bd67b70ba5fc0e36105b5e2536b5e8013ad5c91031"
     ],
     [
       "bookstall-scene.mjs",
@@ -192,7 +192,7 @@ const generation = {
     ],
     [
       "celebration.mjs",
-      "0ee044545aab9d0cd3ba42374cf829da738361c17871d653bc854520949fd880"
+      "4f3c0ce9ea2d65f34f2187ad9946afb81212e3f89ecc992163c3fadc4de07346"
     ],
     [
       "clockwork-core.mjs",
@@ -296,11 +296,11 @@ const generation = {
     ],
     [
       "farm-data.mjs",
-      "06ea818a3a4272c2c247e324f97ccef1337de3c49afb1dc381db43cca093b681"
+      "3753a6a5b2d28a6c125784b5bcc49a4e7966b8851c8cbdd5c6febd8bb15309b2"
     ],
     [
       "farm-panel.mjs",
-      "e5f9eb3571a8c54dd8470fc6fc54b6783fe373393be127a02ef7b7abe15cef1e"
+      "b32b915e3f44e064cc0b90fb3b7353f41860845611dce110708e2ac0ffed7c56"
     ],
     [
       "farm-store.mjs",
@@ -308,19 +308,19 @@ const generation = {
     ],
     [
       "first-page-core.mjs",
-      "cc87eeb325a8e48703e4d14a8448ccfc702ce6e28b880a4f2795e276de9e5d34"
+      "5d550afb34cd663bc98b0924116a255bc945682d9f45e0241c8ef9aaee678c2d"
     ],
     [
       "first-page.css",
-      "3685caab5858477e2c4dd625fd7aae66e05d9a7069273aa65911741b5734213a"
+      "cc2f99877817069d1f439180e5f1b40c5c0bca80f082fc4d118c3fb434a7d1a0"
     ],
     [
       "first-page.mjs",
-      "c92f76ddf2aa7375ed6b184cb6b6c15300f0d6730b81bfc7b86b9730d620c87c"
+      "53199a1c744d0e0c2facb05672cf24e16485e3fb1f9727dde2c71cb2cf2ce800"
     ],
     [
       "garden-book.mjs",
-      "f50f915a1a45702baa0a0d925c2169c852efecd2eda6aba6788c543e4d2579a2"
+      "3bb1cda3fb30f1ecc87187703b1f2f8b85b6253507b3fe0dbf918c81af178cb0"
     ],
     [
       "garden-core.mjs",
@@ -412,7 +412,7 @@ const generation = {
     ],
     [
       "loft-core.mjs",
-      "106897ddf01b8218076ad161822230571ed5fb8e5bdd68600ddc6a24eaa30abe"
+      "1579f54613db3957142703467639e19d515126790327c2139d39153271483a7a"
     ],
     [
       "loft-stage.mjs",
@@ -424,7 +424,7 @@ const generation = {
     ],
     [
       "loft.mjs",
-      "8978e428fba6ec585c95c40a76627cfe41a44aa83282e3543221418377f546f1"
+      "46420f7eeebaae8f3c1cedca7650089f40c8101e6c9f9ffe7f166a503f750d49"
     ],
     [
       "maps/farm-tiles.png",
@@ -512,7 +512,7 @@ const generation = {
     ],
     [
       "orchard.mjs",
-      "3de842b046ed414e3531cdfbd72d8ae0925d9fbbd89545b2a3f732e955d4b222"
+      "e059c09fe8c01bb1680313991f6196f9f044323b4e5d1713bbe5577e296b8e80"
     ],
     [
       "paint.mjs",
@@ -645,6 +645,14 @@ const generation = {
     [
       "storm-window.mjs",
       "c6889af5f325889ba2804440cf2af6be03272f7024b749ae7867691a0a9dcdc7"
+    ],
+    [
+      "story-arrivals.mjs",
+      "8da42f7619c751d47ffb0988249159ef9b0fa018a53573bd06f965113a3fd6a9"
+    ],
+    [
+      "story-layer-core.mjs",
+      "fff99ffb8829c702dbd7c84d1a508a2ed64b05a5e4582bad8caa5efaa23d6acf"
     ],
     [
       "supper-core.mjs",

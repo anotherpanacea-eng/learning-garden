@@ -1,6 +1,8 @@
 import {readContent, valley} from './core.mjs';
 import {canCelebrate, offers} from './loft-core.mjs';
-import {openAt, readings} from './first-page-core.mjs';
+import {hasPageOneRead, openAt, readings} from './first-page-core.mjs';
+import {canChooseArrival, markInheritedRead} from './story-layer-core.mjs';
+import {attachArrivals} from './story-arrivals.mjs';
 import {showPicture} from './paint.mjs';
 import {paintMap} from './keepers-map.mjs';
 import {askingAround} from './ask-around.mjs';
@@ -48,6 +50,9 @@ export function attachFirstPage(scene, round, farms, refresh, audio, serve, town
   const island = new Image();
   island.src = new URL('./art/flooded-island.webp', import.meta.url);
   let pack, stop, current, orchard, trace, narration, cues, visit = 0;
+  const arrivals = attachArrivals(scene, farms, refresh, audio, () => {
+    if (dialog.open) show(openAt(round.story));
+  });
 
   const book = el('book'), turn = el('turn');
   function bookmark() {
@@ -74,10 +79,11 @@ export function attachFirstPage(scene, round, farms, refresh, audio, serve, town
     if (!status) return;
     const given = offers(round.story);
     const done = round.story?.celebrated;
+    const inheritedLetter = round.story?.arrival?.choice === 'letter';
     const celebrate = byId('page-celebrate');
     celebrate.hidden = !canCelebrate(round.story);
     celebrate.textContent = done ? 'Replay celebration' : 'Celebrate';
-    byId('page-ledger').hidden = byId('page-letter').hidden = !done;
+    byId('page-ledger').hidden = byId('page-letter').hidden = !(done || inheritedLetter);
     for (const key of ['market', 'garden', 'birthday', 'show']) {
       const b = byId('page-' + key);
       b.dataset.offered = String(given.includes(key));
@@ -142,7 +148,7 @@ export function attachFirstPage(scene, round, farms, refresh, audio, serve, town
     el('caption').textContent = trace ? pack.map.trace : orchard ? pack.map.overlay : map ? '' : pack[current].caption;
   }
   function readPage() {
-    const code = round.story.reading ?? 'short';
+    const code = round.story?.reading ?? 'short';
     const lines = pack.map.readings[code].paragraphs;
     for (const b of amounts.children) b.setAttribute('aria-pressed', String(b.dataset.code === code));
     el('copy').replaceChildren(...lines.map(paragraph), paragraph(pack.map.question));
@@ -153,7 +159,7 @@ export function attachFirstPage(scene, round, farms, refresh, audio, serve, town
   function mapControls() {
     for (const code of readings) {
       const b = button(amounts, pack.map.readings[code].label, () => {
-        if ((round.story.reading ?? 'short') === code) return;
+        if ((round.story?.reading ?? 'short') === code) return;
         audio.stopHearing();
         keep({reading: code});
         readPage();
@@ -197,6 +203,58 @@ export function attachFirstPage(scene, round, farms, refresh, audio, serve, town
     trace = orchard = false;
     const section = pack[name], map = name === 'map';
     const {parcel, tables = 0, page} = round.story ?? {};
+    const arrivalChoice = round.story?.arrival?.choice;
+    const inheritedAct1 = arrivalChoice === 'mended' || arrivalChoice === 'letter';
+    const inheritedAct2 = arrivalChoice === 'letter';
+    const unreadInherited = map && inheritedAct1 && !hasPageOneRead(round.story);
+
+    if (unreadInherited) {
+      el('picture').append(el('caption'));
+      el('chapter').textContent = 'Before you came';
+      el('title').textContent = inheritedAct2 ? 'A letter from upstream' : 'After the mending';
+      el('wait').hidden = true;
+      book.hidden = false;
+      el('scene').setAttribute('aria-label', pack.map.alt);
+      el('overlay').hidden = amounts.hidden = el('words').hidden = true;
+      actions.replaceChildren();
+      amounts.replaceChildren();
+      el('notes').replaceChildren();
+      const lines = inheritedAct2
+        ? [
+            'Before you came, Willowbank dried out after the storm, found the first two pages, and gathered under the lanterns.',
+            'A sealed letter from Vadoalto is waiting whenever you want to open it, and every place in town stays open to play.',
+          ]
+        : [
+            'Before you came, the storm passed, the barn was mended, and Pip’s parcel dried on the windowsill.',
+            'The first page is waiting whenever you want to read it, and three town ideas will open your own celebration.',
+          ];
+      el('copy').replaceChildren(...lines.map(paragraph));
+      cues = [];
+      narration = lines.join(' ');
+      button(actions, 'Read Page 1', () => {
+        const next = markInheritedRead(round.story, 'page1');
+        if (next && next !== round.story) {
+          round.story = next;
+          farms.changed();
+          refresh();
+        }
+        show('map');
+      }).id = 'inherited-read-page1';
+      if (inheritedAct2) {
+        button(actions, 'Read Page 2', event => town.ending.open(event, 'ledger')).id = 'inherited-read-page2';
+        button(actions, 'Open the letter', event => town.ending.open(event, 'letter')).id = 'inherited-open-letter';
+      }
+      button(actions, pack.replay, () => show('storm')).id = 'inherited-replay';
+      putAwayOrKeep();
+      picture(0);
+      el('caption').textContent = 'Willowbank before you arrived.';
+      updateVoice();
+      el('title').focus({preventScroll: true});
+      book.scrollTop = 0;
+      bookmark();
+      return;
+    }
+
     // Keep a trace or orchard caption beside the drawing on a short screen.
     if (map) el('leaf').prepend(el('caption'));
     else el('picture').append(el('caption'));
@@ -227,19 +285,24 @@ export function attachFirstPage(scene, round, farms, refresh, audio, serve, town
     switch (name) {
       case 'storm':
         go(pack.morning, 'parcel');
-        if (!page && tables < 6) go(pack.supper.title, 'supper');
+        if (!page && !inheritedAct1 && tables < 6) go(pack.supper.title, 'supper');
+        if (canChooseArrival(farms.effectiveStoryRaw?.())) {
+          const linkBtn = button(el('notes'), 'Arrive at a later chapter…', event => arrivals.open(event.currentTarget));
+          linkBtn.id = 'story-arrive-open';
+          linkBtn.className = 'arrival-link';
+        }
         break;
       case 'parcel':
         go(pack.uncover, 'label');
         break;
       case 'label':
         button(actions, pack.keep, () => {
-          if (!parcel && !page) keep({parcel: true});
+          if (!parcel && !page && !inheritedAct1) keep({parcel: true});
           show('drying');
         });
         break;
       case 'drying':
-        if (!page) go(tables === 6 ? pack.return : pack.supper.title, tables === 6 ? 'feast' : 'supper');
+        if (!page && !inheritedAct1) go(tables === 6 ? pack.return : pack.supper.title, tables === 6 ? 'feast' : 'supper');
         break;
       case 'supper':
         button(actions, pack.serve, () => { close(); serve(); });
@@ -250,7 +313,7 @@ export function attachFirstPage(scene, round, farms, refresh, audio, serve, town
         break;
       case 'reveal':
         button(actions, pack.read, () => {
-          keep({page: true});
+          if (!inheritedAct1) keep({page: true});
           show('map');
         });
         break;
@@ -279,7 +342,7 @@ export function attachFirstPage(scene, round, farms, refresh, audio, serve, town
     if ((parcel || page) && ['drying', 'supper', 'feast', 'map'].includes(name)) {
       button(actions, pack.visits.label, () => showVisit());
     }
-    if (page && !map) go(pack.back, 'map');
+    if ((page || inheritedAct1) && !map) go(pack.back, 'map');
     if (map || name === 'drying' || name === 'supper' || (name === 'feast' && parcel)) go(pack.replay, 'storm');
     picture(map ? 0 : 2800);
     updateVoice();

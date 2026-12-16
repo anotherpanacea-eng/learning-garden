@@ -1,8 +1,9 @@
 import {actTwoChapters} from '../act-two-content.mjs';
 import {plans} from './garden-core.mjs';
+import {hasPageOneRead} from './first-page-core.mjs';
 
 export function offers(story) {
-  if (story?.page !== true) return [];
+  if (!hasPageOneRead(story)) return [];
   return actTwoChapters.filter(key => key === 'garden' ? plans.includes(story.garden) : story[key] === true);
 }
 

@@ -1,6 +1,10 @@
-import {applyRound, emptyProgress, loadRound, makeCopy, previewCopy, previewLegacy, readableFarm} from './farm-data.mjs';
+import {applyRound, emptyProgress, formatProgressPreview, loadRound, makeCopy, previewCopy, previewLegacy, readableFarm} from './farm-data.mjs';
+import {readStory} from './first-page-core.mjs';
+import {canChooseArrival, chooseArrival, mergeStory} from './story-layer-core.mjs';
 import {openFarmStore} from './farm-store.mjs';
 import {attachOffline} from './offline.mjs';
+
+export {formatProgressPreview};
 
 const byId = id => document.getElementById(id);
 const symbols = ['🌻', '🐝', '🐌', '🐸', '🌙', '🦉', '🌿', '🍄', '🍓', '🥕', '🦋', '🐇'];
@@ -37,29 +41,7 @@ function earlierTown() {
   try { return window.localStorage.getItem(legacyKey); } catch { return null; }
 }
 
-function progressPreview(progress) {
-  const places = Object.values(progress.places ?? {}).filter(place => place?.state === 'mended').length;
-  const plants = Object.values(progress.bag ?? {}).reduce((total, count) => total + count, 0);
-  const day = progress.day?.phase === 'paper' ? ' · Morning in Willowbank' : progress.day ? ' · Willowbank day in progress' : '';
-  const objects = [
-    progress.bridge && 'a bridge at the mill',
-    progress.supper && 'a table at the café',
-    progress.ribbons && 'ribbons at the gate',
-    progress.story?.page ? 'the old map' : progress.story?.parcel && 'Pip’s parcel',
-    progress.story?.market && 'a market idea',
-    progress.story?.garden && 'a garden plan',
-    progress.story?.birthday && 'a birthday tray idea',
-    progress.story?.tables && progress.story.tables + ' of 6 supper tables',
-    progress.bookmark && 'a bookmark in Paris',
-    progress.quay && 'a picture in Les Saules',
-    progress.marsh && 'the frog’s hat',
-    progress.mail?.carried && 'a parcel for Dot',
-    progress.mail?.delivered && 'a parcel delivered',
-  ].filter(Boolean);
-  if (!objects.length && !day && !places && !plants && !progress.potion && !progress.school && !progress.broom && !progress.egg) return 'No progress in this town.';
-  const work = `${places} repaired ${places === 1 ? 'place' : 'places'} · ${plants} ${plants === 1 ? 'ingredient' : 'ingredients'}${progress.potion ? ' · a potion' : ''}${day}`;
-  return [work, ...objects].join(' · ');
-}
+const progressPreview = formatProgressPreview;
 
 export function attachFarmPanel(round, welcome, refreshRound, resetWalk) {
   const offline = attachOffline();
@@ -377,8 +359,79 @@ export function attachFarmPanel(round, welcome, refreshRound, resetWalk) {
       if (keep) void keepHere(() => gear.focus({preventScroll: true}));
     });
   });
+  function effectiveStoryRaw() {
+    const raw = round.storyRaw;
+    if (raw !== undefined && (raw === null || typeof raw !== 'object' || Array.isArray(raw))) return raw;
+    return mergeStory(raw, round.story);
+  }
+
+  async function commitArrival(choice) {
+    const currentRaw = effectiveStoryRaw();
+    if (!canChooseArrival(currentRaw)) return {status: 'ineligible'};
+    const candidate = chooseArrival(currentRaw, choice);
+    if (!candidate) return {status: 'ineligible'};
+    if (!owner) {
+      round.storyRaw = structuredClone(candidate);
+      round.story = readStory(candidate);
+      return {status: 'joined', story: round.story};
+    }
+    if (trouble) return {status: 'stale'};
+    const id = owner.id;
+    pending++;
+    status();
+    let outcome = {status: 'stale'};
+    const task = writes.then(async () => {
+      if (owner?.id !== id || trouble) return;
+      const store = await database;
+      if (!store) return;
+      const fresh = await store.get(id);
+      if (owner?.id !== id || !readableFarm(fresh) || fresh.revision !== owner.revision) {
+        outcome = {status: 'stale'};
+        return;
+      }
+      const latestRaw = fresh.progress?.story;
+      const combinedRaw = (latestRaw !== undefined && (latestRaw === null || typeof latestRaw !== 'object' || Array.isArray(latestRaw)))
+        ? latestRaw : mergeStory(latestRaw, round.story);
+      if (!canChooseArrival(combinedRaw)) {
+        outcome = {status: 'ineligible'};
+        return;
+      }
+      const nextStory = chooseArrival(combinedRaw, choice);
+      if (!nextStory) {
+        outcome = {status: 'ineligible'};
+        return;
+      }
+      const nextProgress = applyRound(fresh.progress, {...round, story: nextStory});
+      const update = await store.save(id, owner.revision, {progress: nextProgress});
+      if (owner?.id !== id) return;
+      if (update.status === 'saved') {
+        owner = update.farm;
+        round.storyRaw = structuredClone(owner.progress.story);
+        round.story = readStory(owner.progress.story);
+        outcome = {status: 'joined', story: round.story};
+      } else {
+        outcome = {status: 'stale'};
+      }
+    }).catch(() => {
+      outcome = {status: 'stale'};
+    }).finally(() => {
+      pending--;
+      status();
+    });
+    writes = task;
+    await task;
+    return outcome;
+  }
+
   return {
-    changed() { if (owner) queueSave({progress: applyRound(owner.progress, round)}); },
+    changed() {
+      if (round.story !== undefined && (round.storyRaw === undefined || (round.storyRaw !== null && typeof round.storyRaw === 'object' && !Array.isArray(round.storyRaw)))) {
+        round.storyRaw = mergeStory(round.storyRaw, round.story);
+      }
+      if (owner) queueSave({progress: applyRound(owner.progress, round)});
+    },
+    effectiveStoryRaw,
+    commitArrival,
     get temporary() { return !owner; },
     // The current round may still be waiting for a write, or need a recovery copy.
     get savedNileLabel() { return owner?.progress.story?.nile === true; },
