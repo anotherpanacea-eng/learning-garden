@@ -127,7 +127,7 @@ export function attachDialogue({
     }
   }
 
-  async function open(scriptUrl, round, {opener = null, knot = null} = {}) {
+  async function open(scriptUrl, round, {opener = null} = {}) {
     close({returnFocus: false});
     const gen = ++loadGen;
     openerEl = opener ?? document.activeElement;
@@ -147,7 +147,7 @@ export function attachDialogue({
       ]);
       if (gen !== loadGen || !openState) return false;
       speakersDoc = speakers;
-      runner = openDialogue(compiled, projectWorldVars(round), knot);
+      runner = openDialogue(compiled, projectWorldVars(round));
       renderStep();
       return true;
     } catch {

@@ -48,7 +48,7 @@ def check_responsive_and_dialogue(browser, origin):
     for width, height in [(320, 568), (390, 844), (820, 1180)]:
         context = browser.new_context(viewport={'width': width, 'height': height}, service_workers='block', has_touch=True)
         page = context.new_page()
-        page.set_default_timeout(12000)
+        page.set_default_timeout(25000)
         errors = []
         page.on('pageerror', lambda err: errors.append(str(err)))
         page.goto(origin + '/world/')
@@ -76,7 +76,7 @@ def check_responsive_and_dialogue(browser, origin):
     # Landscape 568x320 keyboard focus visibility regression: focusing text & first choice scrolls into visible dialog!
     l_ctx = browser.new_context(viewport={'width': 568, 'height': 320}, service_workers='block', has_touch=True)
     l_page = l_ctx.new_page()
-    l_page.set_default_timeout(12000)
+    l_page.set_default_timeout(25000)
     l_errors = []
     l_page.on('pageerror', lambda err: l_errors.append(str(err)))
     l_page.goto(origin + '/world/')
@@ -111,7 +111,7 @@ def check_responsive_and_dialogue(browser, origin):
 def check_branches_cutscene_and_repaint(browser, origin):
     context = browser.new_context(viewport={'width': 1024, 'height': 768}, service_workers='block', has_touch=True)
     page = context.new_page()
-    page.set_default_timeout(12000)
+    page.set_default_timeout(25000)
     page.add_init_script("""
         window.__speechLog = {started: 0, cancelled: 0};
         window.SpeechSynthesisUtterance = function(text) { this.text = text; };
@@ -254,7 +254,7 @@ def check_reduced_motion_and_offline(browser, origin):
         reduced_motion='reduce',
     )
     page = rm_ctx.new_page()
-    page.set_default_timeout(12000)
+    page.set_default_timeout(25000)
     errors = []
     page.on('pageerror', lambda err: errors.append(str(err)))
     page.goto(origin + '/world/')

@@ -369,6 +369,21 @@ Second. #speaker:barn #line:test.b
   assert.ok(validateDialogue(constShadowInk, constShadowJson, {speakers}).some(e => e.includes("CONST 'barn_mended'")));
   assert.throws(() => extractDialogueStrings(constShadowJson, constShadowInk), /CONST 'barn_mended'/);
 
+  // Pass 12 regressions: gather-prefixed & named-gather CONST declarations shadowing world vars are rejected
+  // in both validateDialogue and extractDialogueStrings, and openDialogue enters strictly at the validated root.
+  for (const gatherConstInk of [
+    '- CONST barn_mended = true\n{barn_mended: -> fixed}\n-> END\n=== fixed ===\nFixed! #speaker:barn #line:t.fixed\n-> END\n',
+    '- (g) CONST barn_mended = true\n{barn_mended: -> fixed}\n-> END\n=== fixed ===\nFixed! #speaker:barn #line:t.fixed\n-> END\n',
+  ]) {
+    const gcJson = JSON.parse(compileInkSource(gatherConstInk));
+    assert.ok(validateDialogue(gatherConstInk, gcJson, {speakers}).some(e => e.includes("CONST 'barn_mended'")));
+    assert.throws(() => extractDialogueStrings(gcJson, gatherConstInk), /CONST 'barn_mended'/);
+  }
+  const guardedKnotInk = 'VAR barn_mended = false\n{barn_mended: -> END}\n-> start\n=== start ===\n{barn_mended:\nUncatalogued. #event:open.barn_request\n}\nHi #speaker:barn #line:t.a\n-> END\n';
+  const guardedKnotJson = JSON.parse(compileInkSource(guardedKnotInk));
+  const gkRunner = openDialogue(guardedKnotJson, {barn_mended: true}, 'start');
+  assert.deepEqual(gkRunner.next(), {type: 'done', events: []}, 'openDialogue must ignore unvalidated direct knot entry and run strictly from validated root');
+
   const condRootFallthrough = 'VAR barn_mended = false\nHi. #speaker:barn #line:test.crf #event:open.barn_request\n{barn_mended: -> END}\n';
   assert.ok(validateDialogue(condRootFallthrough, JSON.parse(compileInkSource(condRootFallthrough)), {speakers}).some(e => e.includes("without reaching explicit '-> END'")));
 

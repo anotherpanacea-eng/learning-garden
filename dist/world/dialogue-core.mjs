@@ -47,16 +47,13 @@ function parseTags(rawTags) {
   return {tags, speaker, lineId, events};
 }
 
-export function openDialogue(compiledJson, worldVars = {}, knot = null) {
+export function openDialogue(compiledJson, worldVars = {}) {
   const story = new Story(compiledJson);
   const vars = worldVars && typeof worldVars === 'object' ? worldVars : {};
   for (const name of WORLD_VAR_NAMES) {
     if (story.variablesState.GlobalVariableExistsWithName(name) && Object.hasOwn(vars, name)) {
       story.variablesState.$(name, vars[name]);
     }
-  }
-  if (typeof knot === 'string' && knot.length > 0) {
-    story.ChoosePathString(knot);
   }
 
   let closed = false;
@@ -494,7 +491,9 @@ function checkStaticInk(sourceText, allowedWorldVars, eventSet, errors) {
   for (let i = 0; i < lines.length; i++) {
     const raw = lines[i].replace(/\/\/.*$/, '').trim();
     if (!raw) continue;
-    const varDecl = raw.match(/^VAR\s+([A-Za-z_][A-Za-z0-9_]*)\s*=(.*)$/);
+    // Strip leading weave gather/choice markers (e.g. `- CONST ...`, `- (g) ~ temp ...`) so weave-prefixed declarations cannot bypass checks.
+    const stmt = raw.replace(/^(?:[-+*]+\s*(?:\([A-Za-z_][A-Za-z0-9_]*\)\s*)?)+/, '');
+    const varDecl = stmt.match(/^VAR\s+([A-Za-z_][A-Za-z0-9_]*)\s*=(.*)$/);
     if (varDecl) {
       declaredVars.add(varDecl[1]);
       if (/->/.test(varDecl[2])) {
@@ -503,19 +502,19 @@ function checkStaticInk(sourceText, allowedWorldVars, eventSet, errors) {
       }
       continue;
     }
-    const listDecl = raw.match(/^LIST\s+([A-Za-z_][A-Za-z0-9_]*)\s*=/);
+    const listDecl = stmt.match(/^LIST\s+([A-Za-z_][A-Za-z0-9_]*)\s*=/);
     if (listDecl && allowedWorldVars.includes(listDecl[1])) {
       errors.push(`Line ${i + 1}: LIST '${listDecl[1]}' collides with imported world variable; declare with VAR`);
       unsafeFlow = true;
       continue;
     }
-    const constDecl = raw.match(/^CONST\s+([A-Za-z_][A-Za-z0-9_]*)\s*=/);
+    const constDecl = stmt.match(/^CONST\s+([A-Za-z_][A-Za-z0-9_]*)\s*=/);
     if (constDecl && allowedWorldVars.includes(constDecl[1])) {
       errors.push(`Line ${i + 1}: CONST '${constDecl[1]}' shadows imported world variable; declare with VAR`);
       unsafeFlow = true;
       continue;
     }
-    const tempDecl = raw.match(/^~\s*temp\s+([A-Za-z_][A-Za-z0-9_]*)\b/);
+    const tempDecl = stmt.match(/^~\s*temp\s+([A-Za-z_][A-Za-z0-9_]*)\b/);
     if (tempDecl && allowedWorldVars.includes(tempDecl[1])) {
       errors.push(`Line ${i + 1}: temp variable '${tempDecl[1]}' shadows imported world variable`);
       unsafeFlow = true;
@@ -551,8 +550,8 @@ function checkStaticInk(sourceText, allowedWorldVars, eventSet, errors) {
         errors.push(`Line ${i + 1}: disallowed event '${em[1]}'`);
       }
     }
-    // Forbid assigning to any imported world variable.
-    const assign = raw.match(/^~\s*([A-Za-z_][A-Za-z0-9_]*)\s*(?:\+|-|\*|\/)?=/);
+    // Forbid assigning to any imported world variable (including after weave prefixes).
+    const assign = stmt.match(/^~\s*([A-Za-z_][A-Za-z0-9_]*)\s*(?:\+|-|\*|\/)?=/);
     if (assign && allowedWorldVars.includes(assign[1])) {
       errors.push(`Line ${i + 1}: forbidden assignment to imported world variable '${assign[1]}'`);
       continue;
