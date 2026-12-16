@@ -1,0 +1,62 @@
+{
+  "inventory_id": "pack-187",
+  "spec": "docs/specs/187-grid-and-compass.md",
+  "pins": {
+    "main": "ba15a6ecfd434dea1dccc2b5facea5764021a50e",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "verdict": "fold",
+  "slice": "Act II M5 floor map and sorting shelf at Vadoalto post (new grid-coordinate & turn-direction rule)",
+  "world_home": "vadoalto",
+  "families": [
+    "M5-II",
+    "M1-II",
+    "M4-II"
+  ],
+  "topic_ids": [
+    "mt_K0Y15w48SY",
+    "mt_R4AY0LKxfl",
+    "mt_RVK655t391",
+    "mt_SH7QgFl8-v",
+    "mt_TdV9YGJEoY",
+    "mt_Uq5vYqboCR",
+    "mt_Y9XKzLrUAZ",
+    "mt_efOeaGFyGM",
+    "mt_hR2Y7NhMSY",
+    "mt_hVpGOEz2kG",
+    "mt_i5_HnoFOYw",
+    "mt_jBQS-CicNn",
+    "mt_lxaM6iVpdr",
+    "mt_qeZYF6HZ4o",
+    "mt_snlqRCiA1R",
+    "mt_uDJY0X0hgo",
+    "mt_y-BuQAfw4B"
+  ],
+  "five_tests": {
+    "need": {
+      "status": "met",
+      "evidence": "Chalking the valley grid on the Post floor helps locate parcels and give turn directions.",
+      "path": "docs/specs/187-grid-and-compass.md"
+    },
+    "handle": {
+      "status": "met",
+      "evidence": "Sorting shelf for relative-position words and chalked square-grid floor map.",
+      "path": "docs/specs/187-grid-and-compass.md"
+    },
+    "demonstration": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no built world slice yet supplies an optional worked example that preserves the child's draft per Spec 666 \u00a72."
+    },
+    "different_use": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no companion world slice spec currently supplies a second representation or return visit."
+    },
+    "lasts": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no world farm persistence or next-day neighbour reaction is built yet."
+    }
+  },
+  "open_questions": [
+    "Confirm hosting inside Vadoalto post office beside Spec 625 parcel packing."
+  ]
+}

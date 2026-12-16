@@ -1,0 +1,65 @@
+{
+  "inventory_id": "pack-181",
+  "spec": "docs/specs/181-turning-tower.md",
+  "pins": {
+    "main": "ba15a6ecfd434dea1dccc2b5facea5764021a50e",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "verdict": "fold",
+  "slice": "Act II M5 sail-hinge angle bench at the mill turning tower (new 5-degree hinge-angle rule)",
+  "world_home": "mill",
+  "families": [
+    "M5-II"
+  ],
+  "topic_ids": [
+    "mt_1VmTUxBrNd",
+    "mt_4MFUAsbx_6",
+    "mt_89riIKwGYp",
+    "mt_8OAGVdeTJ_",
+    "mt_GzcJEVkNRn",
+    "mt_Jf8xcX4UTq",
+    "mt_KFKUR_gBg_",
+    "mt_MFfYcnv6Tv",
+    "mt_QDTO3GAgcq",
+    "mt_QysgF57dxh",
+    "mt_TdV9YGJEoY",
+    "mt_WtIFJSCQIT",
+    "mt_Xt1cRqaBOW",
+    "mt_YUJ5pwalqL",
+    "mt_ZrsqGVG-Wt",
+    "mt_e4V6hvcuEJ",
+    "mt_h0CVtqI2xo",
+    "mt_hdrMoiTgqu",
+    "mt_oqziWKry-L",
+    "mt_qUGMyMYn9m",
+    "mt_tedML_iu4Y",
+    "mt_u23IGDxOpk"
+  ],
+  "five_tests": {
+    "need": {
+      "status": "met",
+      "evidence": "Setting the mill's sail arms to catch the wind turns angle measure into a real adjustment.",
+      "path": "docs/specs/181-turning-tower.md"
+    },
+    "handle": {
+      "status": "met",
+      "evidence": "Pinned two-arm sail hinge opening in 5-degree steps from 0 to 360 degrees.",
+      "path": "docs/specs/181-turning-tower.md"
+    },
+    "demonstration": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no built world slice yet supplies an optional worked example that preserves the child's draft per Spec 666 \u00a72."
+    },
+    "different_use": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no companion world slice spec currently supplies a second representation or return visit."
+    },
+    "lasts": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no world farm persistence or next-day neighbour reaction is built yet."
+    }
+  },
+  "open_questions": [
+    "Confirm whether the sail-hinge bench triggers a visible sail angle on the mill exterior."
+  ]
+}

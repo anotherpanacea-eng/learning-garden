@@ -1,0 +1,73 @@
+{
+  "inventory_id": "pack-188",
+  "spec": "docs/specs/188-long-count.md",
+  "pins": {
+    "main": "ba15a6ecfd434dea1dccc2b5facea5764021a50e",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "verdict": "fold",
+  "slice": "Act II M1 town ledger counting rail at the library (new place-value stepping-rail rule)",
+  "world_home": "woods",
+  "families": [
+    "M1-II",
+    "M3-II",
+    "M2-II"
+  ],
+  "topic_ids": [
+    "mt_5NwqN6pf_A",
+    "mt_933BohS9BH",
+    "mt_9L3NQqgqRd",
+    "mt_9XVFje6Tyr",
+    "mt_AQcVRBddko",
+    "mt_Ac7oMWhyPw",
+    "mt_EDgw64OmfA",
+    "mt_Gag_h98jWP",
+    "mt_HLUqHJ9Y7n",
+    "mt_JwP9QFv6gQ",
+    "mt_LlMl2PbaZe",
+    "mt_MHaiUd2FLA",
+    "mt_NLSfvB9vUl",
+    "mt_QqG6IdmTSE",
+    "mt_U9sme87C32",
+    "mt_VVn1IXjkzn",
+    "mt_XNmGwNggdU",
+    "mt__casygEB85",
+    "mt__sMrmOv3bx",
+    "mt_aPBzD28_mT",
+    "mt_b4lbTOJYwI",
+    "mt_bO-njVOige",
+    "mt_hCVPYlF-7Y",
+    "mt_izien3ZX51",
+    "mt_jY7uf0Cb7o",
+    "mt_kdWoAel3Zl",
+    "mt_lC_Q5mSL_I",
+    "mt_tAtMET4EIU"
+  ],
+  "five_tests": {
+    "need": {
+      "status": "met",
+      "evidence": "Keeping Willowbank's long river ledger requires reading and stepping across large numbers.",
+      "path": "docs/specs/188-long-count.md"
+    },
+    "handle": {
+      "status": "met",
+      "evidence": "Counting rail and synchronized place-value digit board stepping from 10 to 100,000.",
+      "path": "docs/specs/188-long-count.md"
+    },
+    "demonstration": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no built world slice yet supplies an optional worked example that preserves the child's draft per Spec 666 \u00a72."
+    },
+    "different_use": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no companion world slice spec currently supplies a second representation or return visit."
+    },
+    "lasts": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no world farm persistence or next-day neighbour reaction is built yet."
+    }
+  },
+  "open_questions": [
+    "Confirm hosting at the library door / ledger room in the woods stop."
+  ]
+}

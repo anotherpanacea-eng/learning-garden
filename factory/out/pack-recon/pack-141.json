@@ -1,0 +1,62 @@
+{
+  "inventory_id": "pack-141",
+  "spec": "docs/specs/141-sky-watching-night.md",
+  "pins": {
+    "main": "ba15a6ecfd434dea1dccc2b5facea5764021a50e",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "verdict": "fold",
+  "slice": "Act II S8 sky-watching night from the coven tower roof (new spin-and-orbit projection rule)",
+  "world_home": "woods",
+  "families": [
+    "S8-II"
+  ],
+  "topic_ids": [
+    "mt_-SZU6cVB_-",
+    "mt_4V-vYhFUcm",
+    "mt_5l7iGkf1Tp",
+    "mt_7GwWplh-48",
+    "mt_AVk2EmSULC",
+    "mt_BVpB5wyijZ",
+    "mt_ByXgbTld6R",
+    "mt_H9RAGGiHBL",
+    "mt_K0mZxY2AM8",
+    "mt_KiRn5lnRgj",
+    "mt_LQt4vnKeB4",
+    "mt_PiWZA8Z0ZJ",
+    "mt_TlGhXAqC4p",
+    "mt_XlyF294bPR",
+    "mt_lFiDFPkVmH",
+    "mt_oiqsIP97V3",
+    "mt_q15w--Fb5H",
+    "mt_u3Y3Tb-G_n",
+    "mt_w2xiMNkyyX"
+  ],
+  "five_tests": {
+    "need": {
+      "status": "met",
+      "evidence": "Ember's glow makes faint stars hard to spot from town, motivating a clear roof-top sky-watching night.",
+      "path": "docs/specs/141-sky-watching-night.md"
+    },
+    "handle": {
+      "status": "met",
+      "evidence": "Spin-and-orbit lamp bench comparing space view and Willowbank sky view.",
+      "path": "docs/specs/141-sky-watching-night.md"
+    },
+    "demonstration": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no built world slice yet supplies an optional worked example that preserves the child's draft per Spec 666 \u00a72."
+    },
+    "different_use": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no companion world slice spec currently supplies a second representation or return visit."
+    },
+    "lasts": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no world farm persistence or next-day neighbour reaction is built yet."
+    }
+  },
+  "open_questions": [
+    "Proposal routes to #library/roof; confirm hosting on the woods stop beside the library and coven tower in /world/."
+  ]
+}

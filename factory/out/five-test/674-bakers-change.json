@@ -1,0 +1,34 @@
+{
+  "spec": "docs/specs/674-bakers-change.md",
+  "pins": {
+    "main": "ba15a6ecfd434dea1dccc2b5facea5764021a50e",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "tests": {
+    "need": {
+      "status": "met",
+      "evidence": "At the Story Loft, Pip checks the baker's change for a 6c bun paid with a 10c dime (cycling through short, exact, and excessive change).",
+      "path": "dist/world/loft.mjs"
+    },
+    "handle": {
+      "status": "met",
+      "evidence": "Child puts coins in the dish and taps 'Pip checks his change' (#loft-bun-check) in dist/world/loft.mjs.",
+      "path": "dist/world/loft-core.mjs"
+    },
+    "demonstration": {
+      "status": "met",
+      "evidence": "Optional #loft-bun-example demonstrates counting on from 6c to 10c in a separate dish while leaving the player's dish untouched.",
+      "path": "dist/world/loft.mjs"
+    },
+    "different_use": {
+      "status": "met",
+      "evidence": "Brings coin count-on change from the orchard stall (Spec 633) into a new Story Loft bun-change check across short, exact, and excessive coin dishes.",
+      "path": "dist/world/loft-core.mjs"
+    },
+    "lasts": {
+      "status": "met",
+      "evidence": "Live on origin/main in dist/world/loft.mjs: reacts to prior story.market offer as a playable Story Loft return.",
+      "path": "dist/world/loft.mjs"
+    }
+  }
+}
