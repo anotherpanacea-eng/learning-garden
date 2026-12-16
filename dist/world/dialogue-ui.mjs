@@ -174,6 +174,13 @@ export function attachDialogue({
       renderStep();
     }
   });
+  window.addEventListener('resize', () => {
+    if (!openState || !strip || strip.hidden) return;
+    const target = strip.contains(document.activeElement)
+      ? document.activeElement
+      : (!choicesEl.hidden ? choicesEl.firstElementChild : textEl);
+    target?.scrollIntoView?.({block: 'nearest', inline: 'nearest'});
+  });
 
   return {
     open,

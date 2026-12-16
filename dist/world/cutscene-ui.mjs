@@ -195,6 +195,11 @@ export function attachCutscene({
     const cues = activeLine.line ? [activeLine.line] : [];
     void read?.(cues, activeLine.text, statusEl);
   });
+  window.addEventListener('resize', () => {
+    if (!playing || !strip || strip.hidden) return;
+    const target = strip.contains(document.activeElement) ? document.activeElement : lineEl;
+    target?.scrollIntoView?.({block: 'nearest', inline: 'nearest'});
+  });
 
   return {
     play,

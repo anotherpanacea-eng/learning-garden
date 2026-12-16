@@ -116,7 +116,29 @@ def check_responsive_and_dialogue(browser, origin):
     l_page.wait_for_timeout(150)
     expect(l_page.locator('#dialogue-strip')).to_be_visible()
     expect(l_page.locator('#dialogue-text')).to_contain_text('Can you help mend my barn roof')
-    assert l_page.evaluate('() => document.activeElement?.id') == 'dialogue-text'
+    rot_text_vis = l_page.evaluate("""() => {
+        const d = document.getElementById('barn-request').getBoundingClientRect();
+        const el = document.activeElement;
+        const r = el.getBoundingClientRect();
+        return {id: el.id, top: r.top, bottom: r.bottom, dTop: d.top, dBottom: d.bottom, vh: window.innerHeight};
+    }""")
+    assert rot_text_vis['id'] == 'dialogue-text', rot_text_vis
+    assert rot_text_vis['top'] >= rot_text_vis['dTop'] - 2 and rot_text_vis['bottom'] <= min(rot_text_vis['dBottom'], rot_text_vis['vh']) + 2, f'Rotated dialogue text clipped at 568x320: {rot_text_vis}'
+    # Also verify focused choice stays within visible dialog bounds when rotating portrait -> landscape!
+    l_page.set_viewport_size({'width': 320, 'height': 568})
+    l_page.wait_for_timeout(100)
+    l_page.keyboard.press('Enter')
+    expect(l_page.locator('#dialogue-choices button')).to_have_count(2)
+    l_page.set_viewport_size({'width': 568, 'height': 320})
+    l_page.wait_for_timeout(150)
+    rot_choice_vis = l_page.evaluate("""() => {
+        const d = document.getElementById('barn-request').getBoundingClientRect();
+        const el = document.activeElement;
+        const r = el.getBoundingClientRect();
+        return {tag: el.tagName, lineId: el.dataset?.lineId, top: r.top, bottom: r.bottom, dTop: d.top, dBottom: d.bottom, vh: window.innerHeight};
+    }""")
+    assert rot_choice_vis['tag'] == 'BUTTON' and rot_choice_vis['lineId'], rot_choice_vis
+    assert rot_choice_vis['top'] >= rot_choice_vis['dTop'] - 2 and rot_choice_vis['bottom'] <= min(rot_choice_vis['dBottom'], rot_choice_vis['vh']) + 2, f'Rotated choice clipped at 568x320: {rot_choice_vis}'
     assert not l_errors, l_errors
     l_ctx.close()
 
