@@ -52,7 +52,7 @@ export function attachSeedOwl(round, farms) {
       <div class="owl-scroll">
         <div id="owl-window">${owl}<div><strong>Bobbin’s window</strong>
           <p>A made-up clockwork sorter. It only follows your rule.</p>
-          <p>${round.story?.acts?.III?.started ? 'Vadoalto needs seeds! ' : ''}For our pretend seeds, dry tags mean orchard. Wet tags mean marsh.</p>
+          <p>For our pretend seeds, dry tags mean orchard. Wet tags mean marsh.</p>
         </div></div>
         <div id="owl-return" ${returning ? '' : 'hidden'}>
           <strong>Nuria’s note</strong> · “I found a striped hull! It has a long pod and a dry tag. Which rule will send it to the orchard?”

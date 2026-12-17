@@ -47,6 +47,7 @@ def check_layout(page, dialog):
 def owl_draft(page, dialog):
     dialog.locator('#owl-table').tap()
     expect(dialog.locator('#owl-grid')).to_be_visible()
+    expect(dialog.locator('#owl-packets')).to_be_hidden()
     rule, result = dialog.locator('#owl-colour'), dialog.locator('#owl-result')
     rule.press('Enter')
     dialog.locator('#owl-run').tap()
@@ -74,6 +75,7 @@ def ribbon_draft(page, dialog):
     tile.tap()
     rule.tap()
     dialog.locator('#rb-hint').tap()
+    expect(dialog.locator('.rb-strip')).to_have_attribute('aria-label', re.compile('Group 1:.*Group 2:.*Group 3:'))
     check_layout(page, dialog)
     dialog.locator('#rb-demo').tap()
     dialog.locator('#rb-back').tap()
@@ -146,7 +148,7 @@ def next_morning(page, name, picture):
     plan(box)
     box.locator('[data-rule=abc]').tap()
     box.locator('[data-tile=gold]').tap()
-    expect(box.locator('#rb-status')).to_contain_text('Pip spots the way across')
+    expect(box.locator('#rb-status')).to_contain_text('Pip fastens the ribbon to his bag')
     close_game(page, 'ribbon-box')
     assert row(page, picture) == before
 

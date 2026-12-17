@@ -51,6 +51,16 @@ def play(page, origin):
         expect(talk).to_be_focused()
         page.set_viewport_size({'width': 390, 'height': 760})
     assert story['row'](page) == before
+    # Flush any stray in-memory dialogue changes with an unrelated save.
+    story['back_to_path'](page)
+    tap(page, 'Open valley map')
+    tap(page, 'Travel to Farm')
+    page.locator('#seed-owl-open').tap()
+    page.locator('#owl-pin').tap()
+    page.keyboard.press('Escape')
+    farm['reload_farm'](page, 'Sunflower')
+    saved = story['row'](page)['progress']
+    assert saved == {**before['progress'], 'worldMarks': {'windowRule': True}}, saved
 
 def main():
     chrome = os.environ.get('CHROME_PATH')

@@ -15,6 +15,8 @@ const cue = {
 function strip(puzzle, tile, hint, fits) {
   const row = ribbonStrip(puzzle, tile);
   const description = row.map((t,i) => !t ? 'gap' : (i === puzzle.gap ? 'your ' : '') + names[t]);
+  const label = hint ? [0,3,6].map((start, i) =>
+    'Group ' + (i + 1) + ': ' + description.slice(start, start + 3).join(', ')).join('. ') : description.join(', ');
   const groups = [0,3,6].map(start => {
     const tiles = row.slice(start,start+3).map((t,j) => {
       const i = start + j;
@@ -23,7 +25,7 @@ function strip(puzzle, tile, hint, fits) {
     return `<span class="rb-unit">${tiles.join('')}</span>`;
   });
   return `<div class="rb-strip ${hint ? 'rb-guided' : ''} ${fits ? 'rb-stitched' : ''} ${puzzle === ford ? 'rb-faded' : ''}"
-    role="img" aria-label="From the left clasp: ${description.join(', ')}">${groups.join('')}</div>`;
+    role="img" aria-label="From the left clasp: ${label}">${groups.join('')}</div>`;
 }
 
 // A stitched bow at the clasp shows what Bramble made, even in silent play.
@@ -44,7 +46,7 @@ export function attachRibbonBox(round, farms) {
     <div class="rb-row"><h1 id="rb-title" tabindex="-1">Bramble’s ribbon box</h1>
       <button id="rb-close" aria-label="Close ribbon box">×</button></div>
     <div class="rb-scroll">
-      <div id="rb-bonus">A tucked card! Mend the faded ribbon from the high ford.</div>
+      <div id="rb-bonus">A tucked card! Mend the faded ribbon on Pip’s bag.</div>
       <div id="rb-page"></div>
       <div id="rb-status" role="status"></div>
       <div class="rb-row rb-tools">
@@ -57,7 +59,7 @@ export function attachRibbonBox(round, farms) {
     </div>`;
   const find = id => box.querySelector('#rb-' + id);
   const page = find('page');
-  let opener, deck, index, draft, demo, pinNote;
+  let opener, deck, index, draft, demo;
   const puzzle = () => deck[index];
   function reset() {
     draft = {anchor:null, plan:null, tile:null, rule:null, hint:false};
@@ -68,13 +70,13 @@ export function attachRibbonBox(round, farms) {
     const {tile, rule, hint} = draft;
     const {tileFits, phraseFits, compare} = matchRibbon(puzzle(), tile, rule);
     const notes = [];
-    if (hint) notes.push('Compare the two brackets. Each holds one repeat.');
+    if (hint) notes.push('Compare the first two groups of three. Each holds one repeat.');
     if (tile) notes.push(tileFits ? 'The stitch holds!' :
       `A snag! Compare your stamp with stamp ${compare + 1} from the clasp.`);
     if (rule) notes.push(phraseFits ? 'Your words fit from the clasp.' :
       'Try reading your words from the left clasp.');
     if (tileFits && phraseFits) return puzzle() === ford ?
-      'The stitch holds! Pip spots the way across.' : 'The stitch holds! Bramble ties a bow for Pip.';
+      'The stitch holds! Pip fastens the ribbon to his bag.' : 'The stitch holds! Bramble ties a bow for Pip.';
     return notes.join(' ');
   }
 
@@ -85,7 +87,6 @@ export function attachRibbonBox(round, farms) {
     for (const id of ['hint','reset']) find(id).hidden = !showStrip;
     find('demo').hidden = demo;
     find('next').hidden = demo;
-    find('note').textContent = pinNote;
     find('status').textContent = showStrip ? feedback() : '';
     if (showStrip) {
       const {tileFits, phraseFits} = matchRibbon(puzzle(), tile, rule);
@@ -102,7 +103,7 @@ export function attachRibbonBox(round, farms) {
         <button id="rb-back">Back to my box</button>`;
     } else if (!anchor) {
       page.innerHTML = `<div class="rb-tale">
-          <p>${round.story?.acts?.III?.started ? 'Before the ford walk, ' : ''}Bramble opens her grandmother’s box.</p>
+          <p>Bramble opens her grandmother’s box.</p>
           <p>“Three tries with the same tile! I’ll just try harder.”</p></div>
         ${strip(puzzle(), null, false, false)}
         <h2>Where have you seen or heard a pattern?</h2>
@@ -162,9 +163,8 @@ export function attachRibbonBox(round, farms) {
         round.worldMarks = {...round.worldMarks, boxPatternRule:true};
         farms.changed();
       }
-      pinNote = farms.temporary ? 'Tucked for this visit. Keep this farm to take it with you.' :
-        'Tucked in the box. Open it again for the ford ribbon.';
-      find('note').textContent = pinNote;
+      find('note').textContent = farms.temporary ? 'Tucked for this visit. Keep this farm to take it with you.' :
+        'Tucked in the box. Open it again for the faded ribbon.';
       find('note').scrollIntoView({block:'nearest'});
       return;
     }
@@ -203,7 +203,7 @@ export function attachRibbonBox(round, farms) {
       if (box.open) return;
       deck = round.worldMarks?.boxPatternRule ? [ford, ...puzzles] : puzzles;
       index = 0;
-      pinNote = '';
+      find('note').textContent = '';
       opener = trigger;
       reset();
       document.body.append(box);
