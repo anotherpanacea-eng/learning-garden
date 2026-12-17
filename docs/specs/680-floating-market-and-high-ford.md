@@ -6,9 +6,13 @@ Builds on the #657 investigation [act-iii-landing](../../factory/out/investigate
 
 **Done when (LG-98).** A reviewed route runs from the Act II letter through the exchange, the ford and the two-way post to Page 3. It names the first playable slice, the visible return and the art needs.
 
-## 1. Observed at the pin
+**December 17 revision against `3e18f828`.** Build one market. This spec owns the ferry mat and the spare basket. [Spec 683](683-act-three-world-chapters.md) owns the other three chapters and the voluntary offer on that same mat. [Spec 681](681-world-story-layer-and-arrivals.md) supplies the shared story rules. The market-first decision rules out shipping the fallback rate tray from draft #699 alongside this encounter. See §9 before advancing production.
 
-- **The Act II ending today.** In `dist/world/first-page.mjs:268-274`, **Celebrate** is an explicit button that appears when `canCelebrate(round.story)` holds (`dist/world/loft-core.mjs:9-11`: `celebrated`, or at least three `offers`). It records `story.celebrated: true` once and opens `attachCelebration` (`dist/world/celebration.mjs`). That dialog leads from the party to Page 2 (`ledger`) and then to Nuria's letter (`upstream()`, `:40-49`), which ends with "To be continued…" and a `.town-controls` row holding the ledger button and **Back to the celebration**. **Page 2** and **Nuria's letter** stay as buttons on the map page once `celebrated` holds (`first-page.mjs:80`). The world never records that the letter was *opened*. The old app's Act III gate `actTwoView(state).letterVisible` (326) has no world counterpart.
+## 1. Observed at the original pin (`e369ed77`)
+
+The following observations and line numbers describe the earlier world. On `3e18f828`, `story-layer-core.mjs` supplies later arrivals, Act III state and story merge rules. The older story whitelist and letter handling no longer describe the running game. Follow §2 for integration.
+
+- **The Act II ending at that pin.** In `dist/world/first-page.mjs:268-274`, **Celebrate** is an explicit button that appears when `canCelebrate(round.story)` holds (`dist/world/loft-core.mjs:9-11`: `celebrated`, or at least three `offers`). It records `story.celebrated: true` once and opens `attachCelebration` (`dist/world/celebration.mjs`). That dialog leads from the party to Page 2 (`ledger`) and then to Nuria's letter (`upstream()`, `:40-49`), which ends with "To be continued…" and a `.town-controls` row holding the ledger button and **Back to the celebration**. **Page 2** and **Nuria's letter** stay as buttons on the map page once `celebrated` holds (`first-page.mjs:80`). The world never records that the letter was *opened*. The old app's Act III gate `actTwoView(state).letterVisible` (326) has no world counterpart.
 - **The story record.** `readStory` (`dist/world/first-page-core.mjs:6-23`) keeps only known keys: `parcel`, `tables`, `page`, `show`, `celebrated`, `birthday`, `market`, `garden`, `reading` and `asked`. `applyRound` (`dist/world/farm-data.mjs:54`) merges `round.story` over the previous story, so unknown keys survive a save. `portableProgress` (`:107`) exports only what `readStory` returns, so a new story key needs a reader before it survives a farm copy. No Act III state exists.
 - **The stops.** `dist/world/content/valley.json` has ten stops. They include `farm`, `ribbon` (Bramble's gate), `ferry` (Lake ferry), `marsh`, `vadoalto` ("The river market is open.", Library route `#mercado`) and `saules` ("Pip has a postcard for Léon.", `#library/copy`). The stops are wired in `dist/world/valley.mjs`, which `cauldron.mjs:1191` attaches through `attachValley`. `cauldron.mjs` itself wires its own actors (`:292-301`: the cauldron, the island ferry crossings, the Library door, the coven, the egg and the repair sites) and the farm panel (`farms`, `:1172`).
   - `vadoalto` opens Nuria's reed post (`toReed` → `reed.open('vadoalto')`, `valley.mjs:753-757`). Her stall is drawn by `paintNuria` in `attachRiverbank` (`riverbank.mjs:36-39`).
@@ -22,25 +26,20 @@ Builds on the #657 investigation [act-iii-landing](../../factory/out/investigate
 
 ## 2. The route, from the Act II letter to Page 3
 
-**Entry.** On a farm with `story.celebrated`, the opened **Nuria's letter** view (`celebration.mjs` `upstream()`) gains, inside its `.town-controls` beside the ledger button and **Back to the celebration**, one invitation line and a **Go upstream** action. It lives in the opened letter dialog, not under the closed map-page button: reading the letter and starting the act are separate, explicit steps. Opening the letter records nothing. **Go upstream** is the explicit start.
+**Entry and ownership.** Keep free play at all stops before and after the story. Slice 1 ships only the free market at `ferry`. It changes no story fields, reserves no offers and leaves the Act II letter at “To be continued…”. Under Spec 683, the chapter button and the ferry button open the same market. The Act III integration owns these rules:
 
-**Story writes are deferred.** The start flag behind **Go upstream** and every chapter offer (for example **Offer this trade to the story**, §3.6) belong to the story-layer slice (627 §4) and its shared contribution rule. This spec fixes where those controls sit and what they may record. It does not build them. Until that slice lands, every Act III encounter in a build is a **free visit**, and Slice 1 ships neither control.
-
-Three rules keep entry open:
-
-1. **No locks.** Every stop, toy and Library door stays open before, during and after Act III. The floating market, ford walk and post visits can be played without Act III having started. Act III only frames them and accepts offers.
-2. **A visitor who skipped Act II.** Spec 249's third entrance, "with the letter", is the way in. 627 §4 lists it as the unbuilt **Arriving later** slice. Three steps stay distinct, as 249 §4-§5 requires: **joining** with the letter writes only arrival fields and no started act (249 §4, line 49); **opening** the letter is a separate explicit reading (249 §5, line 63: "the letter is not already read by Join"); **Go upstream** inside the opened letter is the start. Until that slice exists, a farm without `celebrated` can still play every Act III encounter as a free visit. It sees the letter-free opening line ("Boats have come down from Vadoalto"), and nothing is credited later (666 §3.3).
-3. **Damage.** If the story record later becomes unreadable, a readable Act III start or ending stays reached (326 and 248's rule).
-
-The durable story fields (started, offers, ended, page revealed) belong to 627 §4's story-layer slice. This spec does not name or add them. It requires only that they be codes read by `readStory`, merged by `applyRound` and exported by `portableProgress`, and that none of them records a trade result.
+- **Earned letter.** Viewing Nuria’s letter after the celebration writes nothing. Only **Go upstream** in the opened letter calls `openUpstreamLetter` followed by `startAct(story, 'III')`.
+- **Inherited letter.** Joining with the letter records an arrival. Explicitly opening it marks the inherited letter read through `markInheritedRead` as it does today. Only **Go upstream** starts the act. Keep existing earned and inherited progress on load, merge and export.
+- **Offer a draft.** After Act III starts, the player can deliberately offer their own work, including a single loose basket or a trade they want to change. An opening, a demonstration or a pre-start visit never counts. Let a player here for the story put down just one basket, offer the draft and leave. No answer check precedes the offer. A successful offer records only the chapter code through `offerChapter(story, 'III', 'market')`. Repeating it leaves the save unchanged. Keep the opener, the mat and any return marker in place.
+- **Keep going.** Every chapter remains optional. Page 3 signals “To be continued…” until Act IV is playable. Never infer an Act III accomplishment from an Act II Weekly market flag.
 
 | # | Chapter | World place | What the player does | Visible return | Slice |
 | --- | --- | --- | --- | --- | --- |
 | 1 | Floating market | Willowbank landing at the `ferry` dock (open question 1) | Pip's apple-for-loaf joke, then the orchard keeper's 3-baskets-for-2-bundles lots at 9, then one more basket (10), then a fresh day to 12, and the spare basket | The spare basket handed back by whoever is at the chosen spot | **Slice 1 (this spec)** |
-| 2 | Seed exchange | Nuria at `vadoalto`. Reeds go to the keeper's stall (Weekly market) for the wet low corner | Carry apple seedlings upstream for Vadoalto's flattened orchard and bring reeds back. **These are seedlings and reeds, never baskets of fruit**, and Slice 1's mat and rate are not reused here | A reed clump at the keeper's stall naming the low corner, which `orchard.json`'s `apples.map` text already sets up | Slice 2 (parallel prep) |
+| 2 | Seed exchange | Nuria at `marsh` (Old marsh), travelling from Vadoalto. Reeds go to the keeper's stall (Weekly market) for the wet low corner | Carry apple seedlings upstream for Vadoalto's flattened orchard and bring reeds back. **These are seedlings and reeds, never baskets of fruit**, and Slice 1's mat and rate are not reused here | A reed clump at the keeper's stall naming the low corner, which `orchard.json`'s `apples.map` text already sets up | Slice 2 (parallel prep) |
 | 3 | High ford | A walk from `ribbon` (Bramble's gate) along the old path. Off-map panels for the forks and the crossing (open question 2) | Carry the first letter by land. Blue left, gold right. At the unmarked crossing, choose a marker or follow the guide, and retrace freely (§4.1) | The returning courier uses that exact mark | Slice 3 (parallel prep) |
 | 4 | Two-way post | `ferry` (Dot sorts), `vadoalto` (Nuria, up) and `saules` (Léon, down) | Send one letter upstream and one downstream. Give the reply courier the way home. Read the replies | Dot pins both replies. Nuria's and Léon's greetings recall earlier visits when the farm holds them | Slice 3 (parallel prep) |
-| E | *Both Ways Across Willow Bridge* → Page 3 | Map page actions (as Act II's) | An explicit **Send the seedlings up the river** action once any 3 of the 4 chapters hold an offer. Then an explicit **Read the third page** | Nuria at the flood post recognises Hollis's handwriting. Hollis stays offstage until Act VI | Slice 4 |
+| E | *Both Ways Across Willow Bridge* → Page 3 | Map page actions (as Act II's) | An explicit **Send the boats & seedlings** action once any 3 of the 4 chapters hold an offer. Then an explicit **Open Page 3** | Nuria at the flood post recognises Hollis's handwriting. Hollis stays offstage until Act VI | Slice 4 |
 
 **Rules for the ending.**
 - It needs offers from any three distinct chapters of four, plus the explicit action. It never auto-triggers.
@@ -68,11 +67,12 @@ Neither default invents an earlier visit. The act-3.md text "Léon, who keeps th
 Boats come down from Vadoalto to Willowbank's landing.
 - **Opening joke.** Pip offers one apple for one cartwheel loaf, and the Vadoalto baker sits down laughing. The joke has no controls and no check. Its Keeper's note: a fair rate isn't always one-for-one. The rate says nothing about the weights of apples and loaves. That comparison belongs to the Balance Stall job in act-3.md.
 - **The keeper's problem.** The orchard keeper and the boat have agreed on today's rate: 2 reed bundles for 3 baskets of apples. Nine baskets sit on the bank beside a three-space mat.
+- **Whose load goes first?** Dot needs four reed bundles to patch the roof over the post. The orchard keeper wants to send three baskets home for supper if she can. Show both requests beside the bank. Give the player an empty mat. After the second lot, the roof rack holds four bundles and three baskets remain. **Set these aside for supper** puts the remaining baskets in the keeper’s skiff. The skiff stays on the bank, so **Put them back** restores the same bank and reopens trading. If the player trades all nine, Dot stows two extra bundles under cover but the skiff is empty. **Pull a lot apart** gives the choice back. Dot and the keeper describe what they can do with this load. Neither plan loses an offer.
 - **Leaving.** The player can leave at any moment, with no timer. The short options are to make one lot, watch the demonstration, or walk on.
 
 ### 3.2 Pure core (proposed `dist/world/market-rate-core.mjs`)
 
-The core is independent of the renderer and imports nothing outside `*-core.mjs` (620 §3). Content supplies the rate and the starting count. The core holds no state, so no mat leaks between visits.
+The core is independent of the renderer and imports nothing outside `*-core.mjs` (620 §3). The authored order is fixed at 9 opening baskets, 3 baskets per lot and 2 bundles per lot. Different rates or orders need revised art, examples and checks. The core holds no state, so no mat leaks between visits.
 
 ```js
 // state: {bank, mat, lots}. rate: {baskets: 3, bundles: 2}, from content.
@@ -89,16 +89,21 @@ spareOffered(state, rate)   // bank === 0 && lots > 0 && mat > 0 && mat < rate.b
 
 **The single-spare handback** (§3.4) is authored for the ten-basket case only: it is offered when `spareOffered(state, rate)` is true **and** `tally(state, rate).waiting === 1`. Other states where `spareOffered` holds (for example eleven baskets, with two on the mat) show the baskets waiting on the bank and offer no handback choice.
 
-**Controls and their core calls.** All are buttons first (§3.6).
+**What the numbers cannot tell us.** Keep one panel-local day, `opening` or `fresh`, alongside the mat. Every open starts `opening` with `fresh(9)`, even when someone elsewhere holds a spare. Only **Fresh market day** sets the day to `fresh`. A lift, pull, rebuild, example, hint or change of plan never switches the day. Closing drops the whole panel draft. These are rehearsal days on a mat. They do not advance the valley clock.
+
+A panel-local supper choice parks the three bank baskets in the drawn skiff. They are still the three bank baskets. Pause all mat edits while parked, leaving **Put them back**, Help and exit available. The player can leave with the skiff loaded. On the opening day after handling the tenth basket, keep the answer (`landing`, `orchard` or `later`) in this panel only. An answer ends that round of trading. Show the ten-basket tally as a receipt, freeze its mat and offer **Fresh market day** or exit. Only a named destination places a handback marker (§3.4).
+
+**Controls and their core calls.** Buttons work without dragging. Evaluate the rules again on activation. In the table, “all nine” means exactly `bank === 0 && mat === 0 && lots === 3`. The tally also has to be nine. No keeper or Pip shipment can repeat after backing out a lot.
 
 | Control | Call | Shown or enabled |
 | --- | --- | --- |
 | **Place a basket** | `place` | Disabled when `bank === 0` |
 | **Take one back** | `lift` | Disabled when `mat === 0` (empty mat). It moves one loose basket off an incomplete mat and never touches a lot |
 | **Pull a lot apart** | `pullApart` | Disabled when `lots === 0`. It reverses a lot that was completed when its third basket auto-converted: the three baskets return to the bank and its two bundles go back aboard. Its label and icon differ from **Take one back** |
-| **Add one more basket** | `bring(state, rate, 1)` | On the first market day, once all nine are in three lots (`bank === 0`, `mat === 0`, `lots === 3`, nothing yet brought). The keeper hands it over: "One more from the cart." |
-| **Fresh market day** | `fresh(9)` | Any time after the first day's spare question is answered or set aside. Clears the mat and lots. It never touches a pending handback |
-| **Bring Pip's three more** | `bring(state, rate, 3)` | On a fresh day, **only** when `bank === 0 && mat === 0 && lots === 3 && tally(state, rate).baskets === 9` (all nine in three lots and nothing yet brought on this day), after Pip's contrast question. Disabled once brought (cannot repeat to 15) |
+| **Set these aside for supper** / **Put them back** | Park or release the three baskets, keeping the same tally | Only on the opening day with 3 bank, 0 mat and 2 lots. No basket can be traded while parked |
+| **Add one more basket** | `bring(state, rate, 1)` | Only on `opening` with all nine. The keeper hands it over |
+| **Fresh market day** | `fresh(9)` | Only on the answered opening receipt, or again on a fresh day to reset that day. Clears the receipt, mat, lots and skiff choice. Keeps any pending handback |
+| **Bring Pip's three more** | `bring(state, rate, 3)` | Only on `fresh` with all nine, after Pip's contrast question. Disabled once brought |
 | **Show me** | opens §3.5 | Always |
 | **A hint** | shows the next hint line (§5 inline support) | Always |
 | **Leave it** | closes the panel | Always |
@@ -113,17 +118,20 @@ The rate is `{baskets: 3, bundles: 2}`. The trace follows act-iii-landing steps 
 | One on mat | `place` | 8 | 1 | 0 | 9 | 0 | 9 | no (bank > 0) | no |
 | First lot | `place` ×2 more | 6 | 0 | 1 | 9 | 2 | 6 | no | no |
 | Two lots | `place` ×3 | 3 | 0 | 2 | 9 | 4 | 3 | no | no |
+| Keep three for supper | Park, then unpark | 3 | 0 | 2 | 9 | 4 | 3 | no | no |
 | **Nine** | `place` ×3 | 0 | 0 | 3 | 9 | 6 | 0 | no (mat 0) | no |
 | One more handed over | **Add one more basket** → `bring(1)` | 1 | 0 | 3 | 10 | 6 | 1 | no (bank > 0) | no |
 | **Ten** | `place` | 0 | 1 | 3 | 10 | 6 | **1** | **yes** | **yes** |
 | Ten, `pullApart` once | `pullApart` | 3 | 1 | 2 | 10 | 4 | 4 | no (bank > 0) | no |
 | Ten, rebuilt | `place` ×3 | 0 | 1 | 3 | 10 | 6 | 1 | yes | yes |
+| Receipt | Choose orchard, leave a marker there | 0 | 1 | 3 | 10 | 6 | 1 | frozen | pending |
 | Fresh day, nine | **Fresh market day** → `fresh(9)`, `place` ×9 | 0 | 0 | 3 | 9 | 6 | 0 | no | no |
 | Pip's three | **Bring Pip's three more** → `bring(3)` | 3 | 0 | 3 | 12 | 6 | 3 | no | no |
 | **Twelve** | `place` ×3 | 0 | 0 | 4 | 12 | **8** | 0 | no | no |
 | Twelve, `pullApart` once | `pullApart` | 3 | 0 | 3 | 12 | 6 | 3 | no (bank > 0) | no |
 | Eleven (check only) | `fresh(11)`, `place` ×11 | 0 | 2 | 3 | 11 | 6 | 2 | yes | **no** (waiting ≠ 1) |
 
+- **Same count, different invitations.** At the first nine only the keeper can add one. At fresh nine only Pip can add three. Pull a lot apart before delivery and neither is available. Rebuild and only that day's invitation returns. Close on fresh nine, reopen, place nine again and only the keeper appears. The orchard marker stays put throughout.
 - **Pip's contrast.** Before `bring(3)`, Pip asks: "Three more than we started with. Three more bundles?" The table answers through action: three baskets make one lot, and one lot brings two bundles.
 - **The tenth basket.** It is never a fourth lot. Adding it moves nothing aboard.
 - **Boundaries.** `place` on an empty bank, `lift` on an empty mat, `pullApart` with no lots and `bring` with a non-positive or non-integer `n` each return `null` and leave the state unchanged. `{bank: 0, mat: 3, lots: 0}`, `{bank: -1, …}` and `{bank: 1.5, …}` return `null` from every function.
@@ -135,16 +143,16 @@ With ten in play and the handback offered (§3.2), the keeper asks what to do wi
 - **Bring it back to the orchard.** It goes to the keeper's stall.
 - **Decide later.** Nothing is recorded.
 
-A later choice in a later market visit replaces an earlier pending one; there is only ever one spare basket waiting. On the next visit to the chosen spot, the person there hands the basket back with one line and one explicit control, **Take the basket**:
+Keep one outstanding basket. With a handback pending, the new ten-basket question shows who still has it. Only **Decide later** is available until the earlier basket is taken. It leaves that marker alone. The receipt shows the old tally, so the basket pictured there cannot also be lifted or spent. A pending basket never adds to a later mat. On the next visit to the chosen spot, the person there hands the basket back with one line and one explicit control, **Take the basket**:
 - **Dot at `ferry`:** "Still here. Nobody trades just one." See §3.6 for how this coexists with the ferry's other actions.
 - **The keeper in the Weekly market:** "Back where it started." The hook sits in `attachMarket`'s `open` (`orchard.mjs:176`), so it appears from **both** entries: `#market-open` at `cafe` (`valley.mjs:636`) and **Weekly market** on the map page (`first-page.mjs:264`).
 
-Taking it back consumes the pending handback. The choice is never right or wrong, never needed for an offer, and never shown as a score.
+Taking it back consumes the pending handback exactly once. Clear the visible marker and the button. No new inventory item appears. The choice is never right or wrong, never needed for an offer, and never shown as a score.
 
 **Save boundary, paper test first.** act-iii-landing says "This tests a consequence before choosing any durable farm representation." So:
 
 - **(a) Now: session and paper only. Zero farm fields.** Two lifetimes stay separate:
-  1. **The mat and its lots are encounter-local.** They live in the market panel's closure and drop when the panel closes, like the late-ducks tray (673 §3). Reopening starts from `fresh(9)`.
+  1. **The mat and its lots are encounter-local.** They live in the market panel's closure and drop when the panel closes, like the late-ducks tray (673 §3). Reopening always starts the opening sequence from `fresh(9)`.
   2. **The pending handback is farm-visit-local.** It is held in session memory on `round` as `round.spareVisit: 'landing' | 'orchard' | undefined`. It is **not** copied by `applyRound`, not exported by `portableProgress` and not listed in `visitNeedsCopy`, so it is never saved and never makes a temporary farm look unsaved. It survives panel closes, so the player can leave the market, walk to the chosen spot and see the handback. **Take the basket** sets it to `undefined`. `loadRound` sets `round.spareVisit = undefined` as its farm-switch boundary, so choosing another farm, starting a new visit, loading a copy or recovering a town never carries it across farms. Both ways of keeping the current temporary visit preserve it: `keepHere(done)` (`farm-panel.mjs:292-300`, `enter(farm, true)`, bypassing `loadRound`) **and** the panel's ordinary **Keep this farm** button (`#keep-farm`, `keepVisit()` at `farm-panel.mjs:284-290`, which clears `afterKeeping` in `openPanel()` and calls `enter(farm, false)` at `:336-337`); for `#keep-farm` (`!staged.recovery`), `confirm` preserves `round.spareVisit` across `enter` rather than letting `loadRound` discard it. A `pagehide` handler also explicitly clears `round.spareVisit = undefined` (since `valley.mjs:703-719` only closes panels), and a reload loses it.
 
   In the paper trial, a basket marker is moved to the chosen spot and the scene is turned over. On "return", the facilitator plays the handing-back line. **Test 5 (a consequence that survives sleep, 666 §2) is deferred** until (b) lands. The first build shows a return within a visit only, and claims nothing across a sleep.
@@ -175,17 +183,17 @@ The player's own state, `round.spareVisit` and any pending handback are untouche
 
 | Part | Slice 1 |
 | --- | --- |
-| World | Act III, chapter 1, at the Willowbank landing (`ferry` dock). The orchard keeper needs reeds and the boat has set a rate. Open on any farm as a free visit. **Offer this trade to the story** is placed here for the story-layer slice (627 §4) and is not built in Slice 1 (§2). If the player skips the slice, the ending still opens from the other three chapters. |
+| World | Act III, chapter 1, at the Willowbank landing (`ferry` dock). The orchard keeper needs reeds and the boat has set a rate. Open on any farm as a free visit. Spec 683 adds the voluntary offer here after Slice 1 (§2). If the player skips the slice, the ending still opens from the other three chapters. |
 | Toy | New: the three-space mat and `market-rate-core.mjs`. Reused: Pip drawn from the `fox` atlas frame (as `valley.mjs:182`; `pip.mjs` paints a full interior scene and is not used here), the keeper's stall (`paintMarket`) for the orchard return, and the dock pocket position (`riverbank.mjs:44`). `orchard-core.mjs`, `reed-core.mjs` and `loft-core.mjs` are not edited. `orchard.mjs` gains only the handback hook in `open`. |
-| Lesson | What a writer can vary: the starting count (9, 10, 12), the rate pair, who brings baskets, and the lines. Misunderstanding to expect: "one more basket, one more bundle" and "three more baskets, three more bundles" (additive against multiplicative). Help: the hint lines and the demonstration mat (§5). Different use: pending (§6, Test 4). |
+| Lesson | A writer can vary voices, names and lines. The amounts, rate and sequence are fixed for this trial (§3.2). Misunderstanding to expect: "one more basket, one more bundle" and "three more baskets, three more bundles" (additive against multiplicative). Help: the hint lines and the demonstration mat (§5). Different use: pending (§6, Test 4). |
 | Curriculum | §5. Candidates only. |
 | Presentation | Baskets, mat spaces and bundle pairs are discrete silhouettes. Baskets visibly leave the bank and the bank's remaining count is shown; each pair of bundles visibly joins a running total (§5). A live text status reads "3 lots · 6 bundles · 1 basket waiting". Keyboard and 44 px touch targets for every control in §3.2's table. Disabled controls say why in their accessible description ("The mat is empty"). Drag is optional and never the only way. With motion off, each step shows its final still. Sound off is silent and loses nothing. Read-aloud uses visible text only. Opens offline once added to the worker list. |
 | Farm | Mat and lots drop on close; the pending handback lasts the farm visit and is cleared by `loadRound` (§3.4a). Promoted later: `spare` only (§3.4b). |
 
 **Content, rules and presentation** (620):
-- **Content:** a proposed `dist/world/content/market-rate.json` with the rate, starting counts, lines, hint lines and demo steps.
+- **Content:** a proposed `dist/world/content/market-rate.json` with the fixed order, lines, hint lines and demo steps.
 - **Rules:** `market-rate-core.mjs`.
-- **Presentation:** a proposed `market-rate.mjs` panel. A writer can change counts or lines without touching a rule.
+- **Presentation:** a proposed `market-rate.mjs` panel. A writer can change the dialogue without touching the rules.
 
 **Host changes** (more than one, because the ferry is busy):
 1. **A standing opener at the ferry.** A `#boats-open` `local-toy` button (like `#market-open`, `index.html:334`), shown when `current === ferry` and hidden elsewhere, set in `draw` alongside `toQuay.hidden` (`valley.mjs:627-638`). It is shown whether or not `ferry` is the active `fly` destination (`valley.json:180-183`), so the pennant step cannot hide it.
@@ -195,7 +203,13 @@ The player's own state, `round.spareVisit` and any pending handback are untouche
 5. **The keeper's handback** in `attachMarket`'s `open` (`orchard.mjs:176`), covering both Weekly market entries.
 6. **The farm-visit lifecycle boundary:** one line in `loadRound` clearing `round.spareVisit` (not a farm field), preservation across `#keep-farm` (`!staged.recovery` in `farm-panel.mjs:335-338`) alongside `keepHere`, and an explicit `round.spareVisit = undefined` on `pagehide`.
 
-## 4. Parallel prep: high ford and two-way post
+## 4. Parallel prep for Spec 683
+
+The later slices here describe possible teaching extensions for the chapter owners. Leave `ford` and `letters` below out of the current save contract. The route and post must work without them.
+
+### Different use at the marsh (Slice 2)
+
+At the ferry the player knows how many baskets they have and discovers how many bundles come back. At the marsh Nuria has promised **four bundles of four seedlings** and the player has **twelve seedlings**. Let them draw empty ties and fill them from the crate. Three full bundles empty the crate. Now choose to fetch four seedlings or send three bundles and explain the empty tie. Show a fourth planted row or a marked space waiting for the next boat. Let the player untie and revise. Nuria’s worked example uses another crate. Start without a solved draft. The change is from finding output to planning the supply for a promised shipment. Do not carry apples or the 3-for-2 rate into this exchange. This is a proposed linked return to test. Teaching credit remains open.
 
 ### 4.1 Ford route (proposed `ford-core.mjs`, sketch)
 
@@ -237,9 +251,9 @@ The text label reads, for example, "Blue ribbon, Bramble's bow, tied on the left
 
 **Not reused.** `mail` keeps exactly `{carried, delivered}` over `shell | leaf | star`, and `quay` keeps exactly `{sign, level, gift}`. Act III letters must not add a direction, a language or a second letter to either. `sealLetter` replaces `carried`, so mixing would drop the player's 625 parcel.
 
-**New small rule (proposed `river-post-core.mjs`).** A separate lenient record `letters: {up?: code, down?: code}`. Each code names a reply card id from content, never free text (49 §5.7). `readRiverPost` keeps each direction independently. A missing or unreadable direction reads as absent, and the other stays. Existing `mail` and `quay` values are read only: after any Act III post action, the saved `mail` and `quay` equal those of an otherwise identical ordinary save without the action. (The existing readers already normalise unknown fields, so the comparison is against that ordinary save, not against arbitrary raw input.)
+**Future option only, subject to a save decision.** A separate lenient record `letters: {up?: code, down?: code}`. Each code names a reply card id from content, never free text (49 §5.7). `readRiverPost` keeps each direction independently. A missing or unreadable direction reads as absent, and the other stays. Existing `mail` and `quay` values are read only: after any Act III post action, the saved `mail` and `quay` equal those of an otherwise identical ordinary save without the action. (The existing readers already normalise unknown fields, so the comparison is against that ordinary save, not against arbitrary raw input.)
 
-**Language gate.** Spanish lines (Nuria) and French lines (Léon) each go through a **separate** LANG-PANEL review (spec 667 §3, following spec 117's panel and audio rules) before any build ships them. Neither review clears the other. Until then, the build ships English only, with the bilingual lines withheld rather than machine-filled.
+**Language gate.** Spanish lines (Nuria) and French lines (Léon) each go through a **separate** LANG-PANEL review (spec 667 §3, following spec 117's panel and audio rules) before any build ships them. Neither review clears the other. The first free market can use English alone. Hold the Act III letters integration for both panels (§9).
 
 ## 5. Curriculum candidates and hard-prerequisite crosswalk
 
@@ -287,14 +301,14 @@ Five tests (Slice 1):
 1 need: the orchard keeper wants reeds for baskets and roofs; today's boat agrees 2 bundles for 3 baskets
 2 handle: baskets onto a three-space mat, one more basket handed over, lots pulled apart, Pip's three more brought
 3 demonstration: the trader's own mat, 6 → 2 lots → 4 bundles, then one lot pulled apart; the player's mat and pending handback are unchanged
-4 different use: pending, later slice 2 — the Ch 2 seedling visit (equal bundles of 4, act-3.md Sprout job) does not exist yet; transfer is unclaimed until it does and a reviewer plays it
+4 different use: pending, later slice 2 — plan supplies for a promised seedling shipment at the marsh (§4). Require an observed linked return before claiming transfer
 5 lasts: mark spare basket at landing | orchard (`round.spareVisit`, within the visit, first build) | reaction Dot or the keeper hands it back; across-sleep persistence deferred until `spare` is promoted (§3.4b)
 ```
 
 Under 666 §2 (`:51`), the deferred tests keep Slice 1's teaching claim partial.
 
 Route summary for the later slices:
-- **Slice 2 (seed exchange).** Need: Vadoalto's orchard was flattened. Handle: bundles of seedlings. Demonstration: Nuria packs one bundle. Lasts: a reed clump at the keeper's stall. Test 4: pending until a changed-context grouping encounter is assigned. Spec 601 reads a kept Rain Paths result (`601-act-four-orchard.md:10-16`) and leaves its Seedling job out of scope, so it does not supply seedling-grouping transfer.
+- **Slice 2 (seed exchange).** Need: Vadoalto's orchard was flattened. Handle: bundles of seedlings. Demonstration: Nuria packs one bundle. Lasts: a reed clump at the keeper's stall. Test 4: play the ferry-to-marsh return in §4 before claiming transfer. Spec 601 reads a kept Rain Paths result (`601-act-four-orchard.md:10-16`) and leaves its Seedling job out of scope, so it does not supply seedling-grouping transfer.
 - **Slice 3 (ford and post).** Need: Dot wants a courier who knows the land route. Handle: walk, retrace and mark. Demonstration: the guide walks the first fork. Lasts: the courier uses the mark, and replies are pinned. Test 4: the mirrored way home in the post leg (§4.2), counted only once built and played.
 - **Slice 4 (ending).** A story scene, exempt under 666 §2.
 
@@ -341,20 +355,21 @@ Nothing is copied: no code, research prose or assets. ODbL and CC BY-SA attribut
 
 **No opening playtest result exists yet.** `one-jug-trial.md` (LG-97) records "No player observations yet." Investigation, this spec's review and paper trials of the floating market may proceed in parallel while the gate below is pending.
 
-**Before advancing Act III production past Slice 1:**
-1. **Primary gate: voluntary replay of the Willowbank opening (LG-97).** As the LG-98 note says, "Check voluntary replay of the opening before advancing production." In owner play of the one-jug opening, does the player return to the jug and try another pair without a prompt (`one-jug-trial.md:32`: "Look for a prediction, revision and voluntary replay")? The evidence bar is an owner decision (open question 7). Record the observation outside the repo. Record no names, ages or recordings.
+**Before expanding Act III production (§2, Spec 683 §1):**
+1. **Primary gate: voluntary replay of the Willowbank opening (LG-97).** As the LG-98 note says, "Check voluntary replay of the opening before advancing production." In owner play of the one-jug opening, does the player return to the jug and try another pair without a prompt (`one-jug-trial.md:32`: "Look for a prediction, revision and voluntary replay")? Look for a new plan or a request to return after an opportunity to stop. An invited or forced retry does not count. The evidence bar is an owner decision (open question 7). Record the observation outside the repo. Record no names, ages or recordings.
 2. **Secondary observation: floating-market replay.** Selecting **Fresh market day** to reach twelve is part of the scripted sequence and cannot by itself show voluntary replay. Note separately whether the player reopens the market or makes lots again after the sequence ends, unprompted. This informs Slice 1 only and does not stand in for item 1.
 3. **Tenth-basket check.** On paper first: can the player show, by moving baskets, why ten bring six and one waits? A spoken or pointed explanation counts. A number answer alone does not.
 4. **Return seen.** The player notices the handed-back basket on returning to the chosen spot.
 5. Only after 1, 3 and 4 does §3.4b's `spare` field enter a build spec, and with it Test 5.
 
 **Other gates.**
-- Separate Spanish and French LANG-PANEL clearances before Slice 3 ships bilingual lines.
-- An independent spec review of this file before any build, by a reviewer eligible under 667 §2 and §5: an uninvolved model from a vendor other than the author's, with no part in drafting, choosing or combining the solution. This draft is Claude-authored, so it needs an uninvolved non-Claude reviewer; if Codex later combines or rewrites it, the reviewer changes accordingly. An author never clears their own work.
+- Obtain and record two separate three-provider LANG-PANEL reviews and resolutions before merging the Act III letters, one for Spanish and one for French (683 §5). Include market and seed wording in the corresponding review. A passing browser journey cannot supply either clearance.
+- An independent spec review of this file before any build, by a reviewer eligible under 667 §2 and §5: an uninvolved model from a vendor other than the author's, with no part in drafting, choosing or combining the solution. This revision combines the earlier draft with Codex amendments. Obtain independent Claude review of the revised head. An author never clears their own work.
 
 **Unit checks (planned: `test/world-market-rate-checks.mjs`).**
 - The §3.3 table row by row, including the eleven-basket check row.
-- `tally.baskets === bank + mat + lots * rate.baskets` on every row.
+- `tally.baskets === bank + mat + lots * rate.baskets` on every row. Check that parking or releasing the supper skiff never changes the bank count. A frozen receipt admits no further moves.
+- Run both nine-basket states through the panel rules. Check each permitted delivery and reject the opposite one, double taps, eleven as a handback, and a second delivery after a pull and rebuild. **Decide later** must not clear a pending marker.
 - Each `null` boundary leaves its input unchanged; impossible states (`mat >= rate.baskets`, negative or non-integer fields) and invalid rates return `null` from every function.
 - The demonstration leaves a deep-copied player state and `round.spareVisit` unchanged.
 - **Free visits:** a market visit, including a spare choice and a handback, leaves `applyRound` output and `makeCopy` output identical to the same farm without the visit, with zero new fields in the first build. `visitNeedsCopy` is unchanged by `round.spareVisit`.
@@ -369,21 +384,23 @@ Nothing is copied: no code, research prose or assets. ODbL and CC BY-SA attribut
 - **Fresh market day**, Pip's question, **Bring Pip's three more**, confirm **Bring Pip's three more** disables immediately after activation (cannot repeat to 15), place to twelve, then **Pull a lot apart** once (3 lots, 6 bundles, 3 waiting; **Bring Pip's three more** stays disabled because `tally.baskets === 12`).
 - **Take one back** is disabled on an empty mat; **Pull a lot apart** is disabled with no lots.
 - **A hint** and **Show me**, then back, with the mat unchanged.
-- Leave midway, then reopen fresh.
+- Reopen from a partial mat, an answered tenth basket, fresh nine and fresh twelve. In every case, nine unplaced baskets, the opening sequence, no supper reservation, and no free credit. With a marker pending at the orchard, repeat the opening through ten, set aside the question and try Fresh again. Only the keeper at the orchard can hand the old basket back, once.
+- Trade two lots, park supper, release it, trade the third lot, reverse the third lot. Check the roof, the extra reeds and the skiff in both directions. Check that the run may end on either plan.
+- In Spec 683 integration, show an incomplete draft offered by choice, free play before starting, no retroactive credit, explicit Page 3 and an intact fourth chapter after the ending.
 - Keyboard order, focus to the heading on open and back to the opener on leave, 44 px targets, no overflow, motion-off stills, silence when muted, and the text status.
 - Offline: rebuild with `node scripts/build-world-offline.mjs`, go offline and reopen the market. (Overnight persistence is not checked until §3.4b.)
 - Existing suites still pass: `test/world-valley-browser.py`, `test/world-orchard-browser.py` and `test/world-reed-browser.py`.
 
 The standing caveat applies: Chromium emulation does not qualify a physical iPad, Safari, audible speech or VoiceOver, and no check measures learning.
 
-## 10. Open questions
+## 10. Decisions and open questions
 
 1. **Where is "the landing"?** This spec puts the floating market at the `ferry` dock: Willowbank's side, where Dot takes post. The atlas frame named `landing` marks `saules`, and the `vadoalto` stop already carries the `market` frame and "The river market is open." The owner or reviewer should confirm.
 2. **Where does the ford walk happen?** Spec 627 asks for "a real walk". The Tiled map has no high-ford area, and the paper test needs none. Slice 3 must choose between panels from `ribbon` and new map markers.
 3. **Knot family: proposed resolution.** §4.1 keeps act-3.md's "same knot": both ribbons are Bramble's bow, told apart by mirrored tails, post side and branch notch. The owner should confirm the drawing reads at phone size in monochrome; if not, the fallback is two distinct knot shapes paired with a matching text change to act-3.md.
-4. **Act III start flag.** The world records `celebrated` but not "letter opened". The story-layer slice should confirm that **Go upstream** inside the opened letter is the start, and that opening the letter records nothing.
+4. **Start rule resolved in Spec 683.** Use **Go upstream** after the earned or inherited letter as described in §2.
 5. **Owner decision: session persistence scope before the paper check.** Is a within-visit handback (`round.spareVisit`, lost on reload) enough for the first build and its paper check, or should any durable `spare` field wait regardless of results? This spec assumes within-visit only.
-6. **Owner decision: story-layer ownership.** Who owns the 627 §4 story-layer slice that builds **Go upstream**, chapter offers and the Act III story fields, and when? Slice 1 ships as a free visit until it lands.
+6. **Ownership resolved.** Spec 680 owns the ferry market first. Spec 683 adds its story offer and the remaining chapters through Spec 681. Keep the review and replay gates.
 7. **Owner decision: the LG-97 evidence bar.** What counts as voluntary replay of the one-jug opening (for example: how many players, fresh or returning, what counts as unprompted, and whether one owner session suffices) before Act III production advances?
 
 ## 11. Out of scope
