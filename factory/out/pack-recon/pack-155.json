@@ -30,7 +30,7 @@
   "five_tests": {
     "need": {
       "status": "met",
-      "evidence": "Bramble wonders if wet boots cause storm rain on Puff's cafe week and Pip pins \"Why does bread go hard?\" onto the Water Lab Wonder Board (while Hob investigates dim lanterns and white flowers), asking explorers to sharpen broad wonders into fair-test questions and rule out confounding causes.",
+      "evidence": "Bramble points out rain wetted both her hat and boots (rather than causing each other), Puff mistakes correlated ice-cream and sun-hat sales during his cafe week for causation, and Pip pins \"Why does bread go hard?\" onto the Water Lab Wonder Board (while Hob investigates dim lanterns and white flowers), asking explorers to sharpen broad wonders into fair-test questions and rule out confounding causes.",
       "path": "docs/specs/155-question-bench.md"
     },
     "handle": {
