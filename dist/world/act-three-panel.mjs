@@ -32,29 +32,40 @@ export function renderWithFocus(dialog, html, fallbackSelector, afterDom) {
   nextFocus?.focus?.({preventScroll: true});
 }
 
+function isVisibleEnabled(el) {
+  if (!el?.isConnected || el.hidden || el.disabled) return false;
+  return el.checkVisibility?.() !== false;
+}
+
 export function canContinueChapterOpen(opener) {
+  if (document.querySelector('#act-three-market[open], #act-three-seeds[open], #act-three-route[open], #act-three-letters[open]')) {
+    return false;
+  }
   if (!(opener instanceof Node)) return true;
   if (!opener.isConnected) return false;
+  if (opener instanceof Element && !isVisibleEnabled(opener)) return false;
   const hostDialog = opener.closest?.('dialog');
-  return !hostDialog || hostDialog.open;
+  if (hostDialog) {
+    if (!hostDialog.open) return false;
+    if (hostDialog.id === 'valley' && hostDialog.dataset.view === 'map') return false;
+  }
+  return true;
 }
 
 export function restoreChapterOpener(opener, chapterKey) {
-  if (opener?.isConnected) {
-    opener.focus({preventScroll: true});
-    return;
-  }
-  const panelBtn = document.querySelector(`#act-three-panel[open] [data-open-chapter="${chapterKey}"]`);
-  if (panelBtn) {
-    panelBtn.focus({preventScroll: true});
-    return;
-  }
   const byId = opener?.id ? document.getElementById(opener.id) : null;
-  if (byId?.isConnected) {
-    byId.focus({preventScroll: true});
-    return;
-  }
-  document.querySelector(`[data-open-chapter="${chapterKey}"]`)?.focus?.({preventScroll: true});
+  const panelBtn = document.querySelector(`#act-three-panel[open] [data-open-chapter="${chapterKey}"]`);
+  const target = [
+    opener,
+    panelBtn,
+    byId,
+    document.querySelector('#act-three-panel[open] #act3-end-btn'),
+    document.querySelector('#act-three-panel[open] #act3-panel-close'),
+    document.querySelector(`[data-open-chapter="${chapterKey}"]`),
+  ].find(isVisibleEnabled);
+  if (!target) return;
+  target.scrollIntoView?.({block: 'nearest'});
+  target.focus?.({preventScroll: true});
 }
 
 export const actThreeDescriptor = Object.freeze({

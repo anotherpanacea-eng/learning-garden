@@ -2,6 +2,11 @@ import {TRADE_RATES, checkTradeRate} from './act-three-core.mjs';
 import {offerChapter} from './story-layer-core.mjs';
 import {canContinueChapterOpen, escapeHtml, renderWithFocus, restoreChapterOpener} from './act-three-panel.mjs';
 
+function unitWord(unit, count) {
+  if (count === 1) return unit;
+  return unit === 'loaf' ? 'loaves' : unit + 's';
+}
+
 export function attachActThreeMarket(round, farms, refresh, audio, ensureContent) {
   const dialog = document.createElement('dialog');
   dialog.id = 'act-three-market';
@@ -80,11 +85,11 @@ export function attachActThreeMarket(round, farms, refresh, audio, ensureContent
         <div class="act3-controls" role="group" aria-label="Choose a trade agreement">
           ${TRADE_RATES.map(item => `
             <button type="button" data-rate-id="${item.id}" aria-pressed="${String(item.id === rate.id)}">
-              ${item.fromPer} ${escapeHtml(item.fromUnit)}s for ${item.toPer} ${escapeHtml(item.toUnit)}${item.toPer === 1 ? '' : 's'}
+              ${item.fromPer} ${escapeHtml(unitWord(item.fromUnit, item.fromPer))} for ${item.toPer} ${escapeHtml(unitWord(item.toUnit, item.toPer))}
             </button>
           `).join('')}
         </div>
-        <canvas id="act3-market-canvas" class="act3-stage" width="640" height="160" role="img" aria-label="Trade tray showing ${givenFrom} ${escapeHtml(rate.fromUnit)} beside ${receivedTo} ${escapeHtml(rate.toUnit)}"></canvas>
+        <canvas id="act3-market-canvas" class="act3-stage" width="640" height="160" role="img" aria-label="Trade tray showing ${givenFrom} ${escapeHtml(unitWord(rate.fromUnit, givenFrom))} beside ${receivedTo} ${escapeHtml(unitWord(rate.toUnit, receivedTo))}"></canvas>
         <div class="act3-controls" role="group" aria-label="Choose how much is brought">
           ${rate.cases.map(entry => `
             <button type="button" data-given="${entry.givenFrom}" aria-pressed="${String(entry.givenFrom === givenFrom)}">
@@ -94,7 +99,7 @@ export function attachActThreeMarket(round, farms, refresh, audio, ensureContent
         </div>
         <div class="act3-controls" role="group" aria-label="Adjust amount traded">
           <button type="button" id="act3-market-less">One fewer ${escapeHtml(rate.toUnit)}</button>
-          <span id="act3-market-count" aria-live="polite">${receivedTo} ${escapeHtml(rate.toUnit)}${receivedTo === 1 ? '' : 's'}</span>
+          <span id="act3-market-count" aria-live="polite">${receivedTo} ${escapeHtml(unitWord(rate.toUnit, receivedTo))}</span>
           <button type="button" id="act3-market-more">One more ${escapeHtml(rate.toUnit)}</button>
           <button type="button" id="act3-market-check" class="act3-primary">Check trade rate</button>
         </div>
@@ -166,14 +171,15 @@ export function attachActThreeMarket(round, farms, refresh, audio, ensureContent
     }
     if (btn.id === 'act3-market-check') {
       const result = checkTradeRate(rateId, givenFrom, receivedTo);
+      const fromText = `${givenFrom} ${unitWord(result.fromUnit, givenFrom)}`;
       if (result.ok) {
-        checkedText = `Even exchange: ${givenFrom} ${result.fromUnit} matches ${result.expectedTo} ${result.toUnit}.`;
+        checkedText = `Even exchange: ${fromText} matches ${result.expectedTo} ${unitWord(result.toUnit, result.expectedTo)}.`;
         audio.playSound?.(587);
       } else if (result.relation === 'short') {
-        checkedText = `A little short for ${givenFrom} ${result.fromUnit}: add more on the right tray.`;
+        checkedText = `A little short for ${fromText}: add more on the right tray.`;
         audio.playSound?.(330);
       } else {
-        checkedText = `More than the rate for ${givenFrom} ${result.fromUnit}: take a piece back from the right tray.`;
+        checkedText = `More than the rate for ${fromText}: take a piece back from the right tray.`;
         audio.playSound?.(330);
       }
       render();

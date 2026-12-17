@@ -1,6 +1,6 @@
 /* Generated for dist/world by scripts/build-world-offline.mjs. */
 const generation = {
-  "fingerprint": "8c4836c5e6a5ea7a21003e28c45ba822c4be32786f783b4e4d7147063e4d666e",
+  "fingerprint": "2c79a54968ad1276f98bcca5a02114332b8e930da2dbdac1f119f969c2e5d849",
   "assets": [
     [
       "../act-two-content.mjs",
@@ -32,11 +32,11 @@ const generation = {
     ],
     [
       "act-three-market.mjs",
-      "a5d83a674fac463c4504b2935bf30d3051ce50bc3b2f269bb9a59726a6f55356"
+      "ebe78119308dc317952700c4202b346159a3d463527070dd04ef6109def085a9"
     ],
     [
       "act-three-panel.mjs",
-      "92c32457ddfa390d2877255fbaf099a4389da52e615581dd5f382be23ab540cc"
+      "f90e805ca9b3ddd253e38785e8d8c47dea47f0399338a4a90aefffa9ef464bed"
     ],
     [
       "act-three-route.mjs",
@@ -876,7 +876,7 @@ const generation = {
     ],
     [
       "valley.mjs",
-      "c03ee2d769b5e5aacedb335d3990011a6040d015e91a854ffc0b122932e1c724"
+      "fe3aec8754b635b326c1b282c46112d73e0ad974fdd67cf21990ea25e4249626"
     ],
     [
       "vendor/ink.mjs",

@@ -83,7 +83,8 @@ def test_earned_route_and_full_act3_arc(page, origin):
     assert story_started['celebrated'] is True
     assert story_started['acts']['III'] == {'letterOpened': True, 'started': True}
 
-    # Offer 3 chapters: market, seeds, route + duplicate market offer must not increment save revision.
+    # Offer 3 chapters at narrow 320x568 viewport to verify restored opener focus stays visible onscreen even after #act3-end-btn inserts above.
+    page.set_viewport_size({'width': 320, 'height': 568})
     for chapter, offer_sel, close_sel in (
         ('market', '#act3-market-offer', '#act3-market-close'),
         ('seeds', '#act3-seeds-offer', '#act3-seeds-close'),
@@ -100,6 +101,16 @@ def test_earned_route_and_full_act3_arc(page, origin):
         assert page.evaluate("(id) => { const d = document.querySelector('#act-three-' + id); return Boolean(d && d.contains(document.activeElement)); }", chapter)
         page.locator(close_sel).tap()
         expect(page.locator(f'[data-open-chapter="{chapter}"]')).to_be_focused()
+        in_view = page.evaluate("""(ch) => {
+            const panel = document.querySelector('#act-three-panel');
+            const btn = document.querySelector(`[data-open-chapter="${ch}"]`);
+            if (!panel || !btn) return false;
+            const p = panel.getBoundingClientRect();
+            const b = btn.getBoundingClientRect();
+            return b.top >= p.top - 1 && b.bottom <= p.bottom + 1;
+        }""", chapter)
+        assert in_view, f'restored opener {chapter} fell outside visible dialog rect'
+    page.set_viewport_size({'width': 1024, 'height': 768})
 
     # Ending: Both Ways Across Willow Bridge + season line, before Page 3 reveal.
     expect(page.locator('#act3-end-btn')).to_be_visible()
@@ -133,16 +144,25 @@ def test_earned_route_and_full_act3_arc(page, origin):
         page.locator('[data-act3-reading="original"]').tap()
         expect(page.locator('#act3-page3-copy')).to_contain_text('Those need keeping too')
 
-        # 4th offer (letters): check non-preselected assembly and varied answer positions across slots, then offer & close via Escape.
+        # 4th offer (letters): check non-preselected assembly, cross-visit & intra-visit slot order variation, offer & Escape focus visibility.
         page.locator('#act3-tab-story').tap()
         page.locator('[data-open-chapter="letters"]').tap()
         expect(page.locator('[data-slot="greeting"][aria-pressed="true"]')).to_have_count(0)
+        visit1_orders = page.evaluate("""() => ['greeting', 'topic', 'question'].map(
+            slot => [...document.querySelectorAll(`[data-slot="${slot}"]`)].map(b => b.dataset.value)
+        )""")
         indices = page.evaluate("""() => ['greeting', 'topic', 'question'].map((slot, i) => {
             const buttons = [...document.querySelectorAll(`[data-slot="${slot}"]`)];
             const ans = ['hola-nuria', 'storm-post', 'how-high-vadoalto'][i];
             return buttons.findIndex(b => b.dataset.value === ans);
         })""")
         assert len(set(indices)) > 1, f'letter answer positions must vary across slots: {indices}'
+        page.locator('#act3-letters-close').tap()
+        page.locator('[data-open-chapter="letters"]').tap()
+        visit2_orders = page.evaluate("""() => ['greeting', 'topic', 'question'].map(
+            slot => [...document.querySelectorAll(`[data-slot="${slot}"]`)].map(b => b.dataset.value)
+        )""")
+        assert visit1_orders != visit2_orders, 'letter slot options must vary across consecutive visits'
         page.locator('[data-slot="greeting"][data-value="bonjour-leon"]').tap()
         page.locator('[data-slot="topic"][data-value="storm-post"]').tap()
         page.locator('[data-slot="question"][data-value="weather-yesterday"]').tap()
@@ -152,6 +172,14 @@ def test_earned_route_and_full_act3_arc(page, origin):
         page.locator('#act3-letters-offer').tap()
         page.keyboard.press('Escape')
         expect(page.locator('[data-open-chapter="letters"]')).to_be_focused()
+        in_view = page.evaluate("""() => {
+            const panel = document.querySelector('#act-three-panel');
+            const btn = document.querySelector('[data-open-chapter="letters"]');
+            const p = panel.getBoundingClientRect();
+            const b = btn.getBoundingClientRect();
+            return b.top >= p.top - 1 && b.bottom <= p.bottom + 1;
+        }""")
+        assert in_view, 'restored opener letters fell outside visible dialog rect'
 
         final_act3 = row(page, '0')['progress']['story']['acts']['III']
         assert final_act3['offers'] == ['market', 'seeds', 'route', 'letters']
@@ -170,7 +198,7 @@ def test_earned_route_and_full_act3_arc(page, origin):
 
 
 def test_delayed_free_play_cancellation(page, origin):
-    # Delayed ensureContent after closing originating valley stop must not open orphaned chapter over walking world.
+    # Delayed ensureContent after closing #valley OR switching stops must never open orphaned/stacked chapter dialogs.
     ctx2 = page.context.browser.new_context(has_touch=True, viewport={'width': 1024, 'height': 768})
     try:
         p2 = ctx2.new_page()
@@ -187,11 +215,24 @@ def test_delayed_free_play_cancellation(page, origin):
         tap(p2, 'Travel to Lake ferry')
         p2.locator('#act3-market-open').tap()
         p2.keyboard.press('Escape')
-        expect(p2.locator('#valley-dialog')).to_be_hidden()
+        expect(p2.locator('#valley')).to_be_hidden()
+
+        # Also test stop-change cancellation before content finishes resolving.
+        tap(p2, 'Open valley map')
+        tap(p2, 'Travel to Lake ferry')
+        p2.locator('#act3-market-open').tap()
+        p2.locator('#unfold').tap()
+        tap(p2, 'Travel to Old marsh')
+        p2.locator('#act3-seeds-open').tap()
+
         for r in pending:
             r.continue_()
         p2.wait_for_timeout(300)
         expect(p2.locator('#act-three-market')).to_be_hidden()
+        expect(p2.locator('#act-three-seeds')).to_be_visible()
+        p2.locator('#act3-seeds-close').tap()
+        p2.keyboard.press('Escape')
+        expect(p2.locator('#valley')).to_be_hidden()
     finally:
         ctx2.close()
 

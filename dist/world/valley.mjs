@@ -331,6 +331,7 @@ export function attachValley(scene, round, farms, library, audio) {
   }
 
   function travel(stop) {
+    actThree?.cancelPending?.();
     if (!scene.travelTo(stop)) return;
     playSound(390);
     draw('arrival');
@@ -705,7 +706,10 @@ export function attachValley(scene, round, farms, library, audio) {
     panel.close();
     library.show(stop);
   });
-  unfold.addEventListener('click', () => draw('map'));
+  unfold.addEventListener('click', () => {
+    actThree.cancelPending?.();
+    draw('map');
+  });
   panel.addEventListener('close', () => {
     actThree.cancelPending?.();
     if (panel.open) return;
