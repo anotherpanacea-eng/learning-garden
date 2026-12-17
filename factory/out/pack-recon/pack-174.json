@@ -31,7 +31,7 @@
     },
     "handle": {
       "status": "met",
-      "evidence": "Step 24 dots across a dashed membrane grid in Diffusion Glass, open/close pump and heart valves as blood shifts from blue to bright red at lungs, contrast combustion flames with slow cell respiration tiles, and balance a 37 C feedback needle.",
+      "evidence": "Step 24 dots across a dashed membrane grid in Diffusion Glass, toggle the miller's pump handle and squeeze top/bottom heart chambers (showing always-red blood brightening with oxygen at lungs and a toggleable diagram-only blue/red code tag), contrast combustion flames with slow cell respiration tiles, and balance a 37 C feedback needle.",
       "path": "docs/specs/174-breath-and-heartbeat.md"
     },
     "demonstration": {

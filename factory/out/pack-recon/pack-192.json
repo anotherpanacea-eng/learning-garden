@@ -28,7 +28,7 @@
   "five_tests": {
     "need": {
       "status": "met",
-      "evidence": "Misreading mixed cafe supply slips along a single line vs grouped operations causes order mistakes, helping learners read expressions structurally, move brackets to test how totals change, apply agreed operation order, and solve two-step box equations backward.",
+      "evidence": "When Ember writes 2 + 3 x 4 expecting 20 honey buns and the baker bakes 14 (fixing it with brackets), and Pip multiplies first on a trader's 20 / 4 x 5 slip to get 1 loaf instead of 25, learners apply agreed operation order, brackets, and backward two-step box equations (Spec 192:23-24).",
       "path": "docs/specs/192-order-of-the-day.md"
     },
     "handle": {

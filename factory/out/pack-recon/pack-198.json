@@ -35,7 +35,7 @@
   "five_tests": {
     "need": {
       "status": "met",
-      "evidence": "Six Vadoalto traders staying for a four-person supper forces Pip to scale a recipe by fractions—proving visually why multiplying by less than 1 shrinks a batch, how parts-of-parts multiply numerators and denominators, and how dividing by a unit or non-unit fraction counts fits.",
+      "evidence": "When six Vadoalto traders stay for supper and the baker scales his four-person oat-cake card to 1 1/2 batches while Pip arrives asking for half a batch—shrinking the amounts and refuting Bramble's claim that multiplying always makes more—learners explore fractional scaling, parts-of-parts area cuts, and fraction division fits (companion 34-47).",
       "path": "docs/specs/198-parts-of-parts.md"
     },
     "handle": {

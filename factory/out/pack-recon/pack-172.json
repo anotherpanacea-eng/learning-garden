@@ -27,7 +27,7 @@
   "five_tests": {
     "need": {
       "status": "met",
-      "evidence": "Walking past the bridge lanterns after dark prompts explorers to map Earth, planets, stars, and galaxies in size and light-travel time, distinguish weight from invariant mass under gravity, model why distant lights look dimmer, and compare stellar lifetimes by mass.",
+      "evidence": "When Bramble insists the brightest star is the biggest and Ember walks to the far end of the bridge—appearing to fade even though Ember's glow never changed—explorers test how brightness scales with distance alongside gravity, mass vs weight, planets, and stellar lifetimes (Spec 172:27).",
       "path": "docs/specs/172-beyond-the-planets.md"
     },
     "handle": {

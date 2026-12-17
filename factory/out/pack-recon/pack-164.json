@@ -26,7 +26,7 @@
   "five_tests": {
     "need": {
       "status": "met",
-      "evidence": "Looking beyond Willowbank's atmosphere raises questions about how rockets push forward without air, why orbital astronauts float, why Earth-to-Mars commands encounter light-time delays, and why space telescopes outperform ground optics.",
+      "evidence": "When Ember asks how a dragon would get to space, Bramble insists rockets push on air until her magpie's balloon helps test it, and Dot compares slow three-day heron/Hollis letters (which carried whole plans) with Mars rover radio delays (Spec 164:28,30).",
       "path": "docs/specs/164-rockets-and-rovers.md"
     },
     "handle": {

@@ -31,7 +31,7 @@
   "five_tests": {
     "need": {
       "status": "met",
-      "evidence": "Dot's soaked leather post bag and the baker's willow basket win different rain vs dry tests, the Gazette launches \"What We Found\" reports for the new courier route, and Wren reads the Act VI exchange crate brief where four candidate designs all miss a requirement and must be improved from test evidence.",
+      "evidence": "Comparing an oilcloth satchel against a willow basket across three identical watering-can rain tries (1 of 30 vs 9 of 30 damp letters; 6 vs 10 parcels fitting), the Gazette launches \"What We Found\" reports for the new courier route, and Wren reads the Act VI exchange crate brief where four candidate designs all miss a requirement and must be improved from test evidence (Spec 176:53).",
       "path": "docs/specs/176-design-table.md"
     },
     "handle": {

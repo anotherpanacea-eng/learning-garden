@@ -27,7 +27,7 @@
   "five_tests": {
     "need": {
       "status": "met",
-      "evidence": "Night-sky questions about why the Moon always shows one face, why Venus outheats closer Mercury, why comet tails point away from the Sun, why orbits work engines-off, and how starlight dips reveal distant planets motivate an interactive dark-sky orrery.",
+      "evidence": "As the town waits for Harvest Supper moonrise and Bramble claims comets come at random as signs, the librarian shows how old kept records let Halley predict one—motivating Moon tidal locking, planet climates, comet/orbit physics, and star-dip tables (Spec 177:28-32).",
       "path": "docs/specs/177-moons-comets-other-suns.md"
     },
     "handle": {

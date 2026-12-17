@@ -28,7 +28,7 @@
   "five_tests": {
     "need": {
       "status": "met",
-      "evidence": "Drawing true enlarged mill blueprints and estimating tall tree heights without climbing requires learners to multiply every side by one scale factor (never adding a fixed amount), project rays from center lamps, compare sunny shadows, pack right-triangle square pens, and apply tangent/sine/cosine ratios.",
+      "evidence": "When Wren wants Hollis's postcard map enlarged three times for the library wall (while Pip adds 20 cm to each side and squashes the marsh) and the Wall plan needs the old brook wall's and Hob's poplar's heights without climbing, explorers multiply every side by one scale factor, compare shadows/clinometers, pack right-triangle squares, and use tangent/sine/cosine ratios (Spec 206:23-24).",
       "path": "docs/specs/206-surveyors-triangle.md"
     },
     "handle": {

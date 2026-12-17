@@ -31,7 +31,7 @@
   "five_tests": {
     "need": {
       "status": "met",
-      "evidence": "Tracing how Greek, Egyptian, and Roman worlds met in ancient Alexandria asks explorers to separate documented Pharos/Library facts from educated guesses and myths, and see how one midday shadow angle plus road distance estimates Earth's circumference.",
+      "evidence": "When Bramble claims Alexandria's Great Library \"burned down in one night\" and Pip notices the flood post's noon shadow is short in June, the librarian lays out primary sources while Wren brings out the Shadow Bench to compare Pharos/Library evidence and shadow-angle geometry (Spec 165:25-28).",
       "path": "docs/specs/165-lighthouse-and-library.md"
     },
     "handle": {
