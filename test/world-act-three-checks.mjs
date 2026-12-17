@@ -70,6 +70,18 @@ assert.deepEqual(checkFordArrival(480, 45, 525), {ok: true, arrivalMin: 525, dif
 assert.deepEqual(checkFordArrival(480, 45, 520), {ok: false, arrivalMin: 525, diffMin: -5});
 
 assert.deepEqual(RIVER_REPLY_SLOTS, ['greeting', 'topic', 'question']);
+for (const greeting of ['bonjour-leon', 'hola-nuria']) {
+  for (const topic of ['bridge', 'storm-post']) {
+    for (const question of ['weather-yesterday', 'how-high-vadoalto']) {
+      const reply = checkRiverReply({greeting, topic, question});
+      const leon = greeting === 'bonjour-leon';
+      assert.equal(reply.ok, leon === (topic === 'bridge') && leon === (question === 'weather-yesterday'));
+      assert.equal(reply.mismatchSlots.includes('topic'), leon !== (topic === 'bridge'));
+      assert.equal(reply.mismatchSlots.includes('question'), leon !== (question === 'weather-yesterday'));
+    }
+  }
+}
+assert.equal(checkRiverReply({topic: 'bridge', question: 'weather-yesterday'}).ok, false);
 assert.deepEqual(checkRiverReply(RIVER_REPLY_FIXTURES.valid), {ok: true, missingSlots: [], mismatchSlots: []});
 assert.deepEqual(checkRiverReply(RIVER_REPLY_FIXTURES.wrongQuestion), {ok: false, missingSlots: [], mismatchSlots: ['question']});
 assert.deepEqual(checkRiverReply({greeting: 'hola-nuria'}), {ok: false, missingSlots: ['topic', 'question'], mismatchSlots: []});

@@ -1,6 +1,6 @@
 /* Generated for dist/world by scripts/build-world-offline.mjs. */
 const generation = {
-  "fingerprint": "ead7e159a59fcde2c2b7c3793958aaab4eacbbfc7e5bbcdf699fdde727bff0f5",
+  "fingerprint": "e9b2680740ebdc8ddea277871ebf2abc038c517f43696dd0b589f788dfe55a76",
   "assets": [
     [
       "../act-two-content.mjs",
@@ -24,11 +24,11 @@ const generation = {
     ],
     [
       "act-three-core.mjs",
-      "907ece9149d85cbea5b4717b8390cc9f8986c3737921e5c735ce6166b4f13620"
+      "44c7d79672c9e0f4771e41f7389c1ab2aa909f72c1a0dbf89b85bdb72036679f"
     ],
     [
       "act-three-letters.mjs",
-      "56752b030e32fc0e3d887320711e814ff4c52e80b45cc677cb3384d43b694873"
+      "f5b97a8b7935ce9a641ca980142d291b35f06de103dbf0e7244e66fc2186731f"
     ],
     [
       "act-three-market.mjs",
@@ -212,7 +212,7 @@ const generation = {
     ],
     [
       "cauldron.mjs",
-      "e81559ab8b9efd16d95af2a50866029c7928cfabb547924e155811d56d74e8ca"
+      "59c44583fddfea08f363a0f28d80b27d8892875df4cc956078bba3deb280ca7e"
     ],
     [
       "celebration.css",
@@ -244,7 +244,7 @@ const generation = {
     ],
     [
       "content/act-three.json",
-      "7fb2fe12fd30f616352665b4ea1d40e226550857ddc539fbb4ade778a68555c9"
+      "3389e6a2cab85041c526f4a2a6266c2dc77054f728cb4ebdd85a0937251b8ab6"
     ],
     [
       "content/bell-boat.json",
@@ -411,6 +411,10 @@ const generation = {
       "102b46ae898d1540b8d8f40bb63db0153b9331369410fd6cf5f3e5d5c30c8343"
     ],
     [
+      "content/jug.json",
+      "4ae0b7b5b1bd5957496a5e535c674f94e003c1405f28990540108dd6f450b090"
+    ],
+    [
       "content/mill.json",
       "12b2774c291ebd55cbe9c2d6ec3583dd236151776aadcde3cbe786277f47ba07"
     ],
@@ -444,7 +448,7 @@ const generation = {
     ],
     [
       "content/supper.json",
-      "ebe543837b55815d1f719c5dfee455390ddc12c439ac4dc9899e9186b7cbb47a"
+      "db2754ed990aef332adfe7623406445665f8941ce5360463c1b61494591b69f3"
     ],
     [
       "content/valley.json",
@@ -460,11 +464,11 @@ const generation = {
     ],
     [
       "counter.css",
-      "cb5caa3895b5fab57ac2bbe35cbaa6db01efbc2579475e297b114176aeb09b78"
+      "fabaec26be9c506925a862d16a123493060ca367edc41b8542b2cb17bdc28c5e"
     ],
     [
       "counter.mjs",
-      "65049636b9e7c084bfff1902fbc2598980fbc400d91299caa091004c561844b6"
+      "0c36d510294ddf016770d9eb43438ff4b36049476813a13002e3bfcfdf97bd7e"
     ],
     [
       "craft-picture.mjs",
@@ -504,11 +508,11 @@ const generation = {
     ],
     [
       "farm-data.mjs",
-      "3a17a55e1a1d10e7bb0041fdecae1be8ac4f2beac94d46d79d1d8938db05444e"
+      "2dae1a74f380ef6cb446d3e340757028335ffdb2ef947ad11259ea86ff55cd7c"
     ],
     [
       "farm-panel.mjs",
-      "31433efc4098ec63bf13162ad3d4ea1acd732d3eaaf871a842b390383279db5a"
+      "5787c81647b2b663b00e4cd3f004c2633083366a6d1ffbc4f65651e58b74541b"
     ],
     [
       "farm-store.mjs",
@@ -584,11 +588,23 @@ const generation = {
     ],
     [
       "index.html",
-      "84149f88e4bdbf2d8a44baa2e9131be5cc1292b8a09d61534bf2150e55208963"
+      "aba13f0b6be42594e636e0a9cc6ce4babfb42b30c48e07de4e1d590237aac76e"
     ],
     [
       "invitation.css",
       "69e82d22dae17e7cbbffb52e0a2c5fcbe5e8d2953a33e3c3ff11735ff155c40d"
+    ],
+    [
+      "jug-core.mjs",
+      "5aeb295db7d60ef9804e8c479c870c1a3b9a38dccab6ab200c298ad1d1ac6c75"
+    ],
+    [
+      "jug.css",
+      "9e242e3c22fea00a564eead5a4cf28ca87c522cbdbcc7c4fbe4fd0d58bcbfa14"
+    ],
+    [
+      "jug.mjs",
+      "0b1c5edaa1fcf6527dda9e4e36c945ea385ecbec2490bcd0dafff8839d72b785"
     ],
     [
       "keepers-map.mjs",
@@ -791,6 +807,14 @@ const generation = {
       "a3c9211dd8b54bd68d4f7f2d3b7ca4f4c0c865da8b0cdea6c1f620020d6d17ca"
     ],
     [
+      "regroup-core.mjs",
+      "c63372122f90b47294114175d356ec18c674711052c4e7741c059335b780084f"
+    ],
+    [
+      "regroup.mjs",
+      "0ec03eec6ad48bf996069af6a556c877c4e425f33e68b8ebbd32618e503609e7"
+    ],
+    [
       "ribbon-core.mjs",
       "161c5736828dd98272136b02b2261b2342d18e24a67b60eb6c767d05cc75c661"
     ],
@@ -876,7 +900,7 @@ const generation = {
     ],
     [
       "valley.mjs",
-      "7513a43d7e1c126f2be992e23b74e0fe97955d823fb95c93faf675afc01e4534"
+      "c29c9f945a62b4c4d92d27f8c7c88c6253d60a4d1350d2807c528cf30e4caa9c"
     ],
     [
       "vendor/ink.mjs",

@@ -4,16 +4,16 @@ import {canContinueChapterOpen, escapeHtml, loadChapterContent, renderWithFocus,
 
 const CARD_OPTIONS = Object.freeze({
   greeting: [
-    {id: 'bonjour-leon', label: 'Bonjour, Léon (French)'},
-    {id: 'hola-nuria', label: 'Hola, Nuria (Spanish)'},
+    {id: 'bonjour-leon', label: 'Bonjour, Léon'},
+    {id: 'hola-nuria', label: 'Hola, Nuria'},
   ],
   topic: [
-    {id: 'ferry-paint', label: 'About the ferry oars'},
-    {id: 'storm-post', label: 'About your storm flood post'},
+    {id: 'bridge', label: 'About your bridge'},
+    {id: 'storm-post', label: 'About your flood post'},
   ],
   question: [
-    {id: 'weather-yesterday', label: 'What was the weather yesterday afternoon?'},
-    {id: 'how-high-vadoalto', label: 'How high did the river reach at Vadoalto?'},
+    {id: 'weather-yesterday', label: 'Did it rain there yesterday?'},
+    {id: 'how-high-vadoalto', label: 'How high did the river rise?'},
   ],
 });
 
@@ -67,15 +67,15 @@ export function attachActThreeLetters(round, farms, refresh, audio, ensureConten
       <div class="act3-compare">
         <section class="act3-card" aria-label="Nuria upstream post">
           <h2>From Vadoalto · Nuria (ES / EN)</h2>
-          <p>“El río subió hasta la marca tres.” The river rose up to mark three on our flood post.</p>
+          <p>“El río subió mucho.” The river rose a lot.</p>
         </section>
         <section class="act3-card" aria-label="Léon downstream post">
           <h2>From Les Saules · Léon (FR / EN)</h2>
-          <p>“L’eau a touché le pont.” The water touched the bridge below Willowbank.</p>
+          <p>“L’eau a touché le pont.” The water touched the bridge.</p>
         </section>
       </div>
       <div class="act3-card">
-        <p><strong>River words:</strong> río / rivière · agua / eau · puente / pont</p>
+        <p><strong>River words:</strong> river · el río · la rivière<br>water · el agua · l’eau<br>bridge · el puente · le pont</p>
         <p>${escapeHtml(copy.guide)}</p>
         <p id="act3-letter-draft" aria-live="polite">${SLOT_ORDER.map(slot => escapeHtml(CARD_OPTIONS[slot].find(opt => opt.id === cards[slot])?.label || '…')).join(' · ')}</p>
         ${slotOptions.map(([slot, list]) => `
@@ -140,18 +140,21 @@ export function attachActThreeLetters(round, farms, refresh, audio, ensureConten
     }
     if (btn.id === 'act3-letters-check') {
       const result = checkRiverReply(cards);
+      const downstream = cards.greeting === 'bonjour-leon';
       if (result.ok) {
-        statusText = 'Clear reply card ready for Vadoalto’s storm-post pouch.';
+        statusText = downstream
+          ? 'Dot has a letter for Léon downstream about rain at the bridge.'
+          : 'Dot has a letter for Nuria upstream about the river level.';
         audio.playSound?.(587);
       } else if (result.missingSlots.length) {
         statusText = `Choose a card for ${result.missingSlots.join(', ')}.`;
         audio.playSound?.(440);
       } else {
-        const notes = [];
-        if (result.mismatchSlots.includes('greeting')) notes.push('greet Nuria in Spanish for the upstream pouch');
-        if (result.mismatchSlots.includes('topic')) notes.push('mention the storm flood post');
-        if (result.mismatchSlots.includes('question')) notes.push('ask how high the river reached at Vadoalto');
-        statusText = `${cards.greeting === 'bonjour-leon' ? 'Dot sorts this for Léon downstream.' : 'Dot sorts this for Nuria.'} For Dot’s flood report, ${notes.join(' and ')}. You can still offer your own draft.`;
+        const address = downstream ? 'Your greeting is for Léon downstream.' : 'Your greeting is for Nuria upstream.';
+        const clues = [];
+        if (result.mismatchSlots.includes('topic')) clues.push(downstream ? 'Léon wrote about the bridge.' : 'Nuria reads the flood post.');
+        if (result.mismatchSlots.includes('question')) clues.push(downstream ? 'Dot wonders about the rain.' : 'Dot still needs the height.');
+        statusText = [address, ...clues, 'You can still offer your own draft.'].join(' ');
         audio.playSound?.(440);
       }
       render();

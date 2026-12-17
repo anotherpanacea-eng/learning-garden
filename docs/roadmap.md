@@ -108,6 +108,12 @@ If an old world keeps opening, [check for an update](https://after-the-storm-lea
 
 Home now opens the world. The Willowbank Library opens the earlier After the Storm app, and legacy bookmarks still reach their activities. Production replaced the earlier site after parity and save recovery were verified, at the owner's direction. [Production release receipt](https://github.com/anotherpanacea-eng/learning-garden/pull/559#issuecomment-7620398463)
 
+#### Willowbank on December 17
+
+At the barn, choose **Talk to the neighbour** and then [Carry water with Pip](https://github.com/anotherpanacea-eng/learning-garden/pull/710#issuecomment-7804698812). On a saved farm, choose a neighbour after a trip. Sleep until morning and open **Pip’s jug** at the Farm to see whose order changed. After serving table 2 or 5 at welcome supper, choose **Ember needs a plate** to share the same six puffs another way.
+
+In Willowbank’s **Story Loft**, open **Stage** and choose [Check my order](https://github.com/anotherpanacea-eng/learning-garden/pull/696#issuecomment-7803490875). Choose **Set a stage goal** and pick **Early bow for a laugh**. Use **Ask Dot** for a hint. You can change the order and try again without saving a goal.
+
 #### Willowbank on December 16
 
 On a farm where the story hasn’t started, open **Story** and choose [Arrive at a later chapter…](https://github.com/anotherpanacea-eng/learning-garden/pull/683#issuecomment-7784971123). The book keeps what happened before you came separate from the offers you made yourself. At the barn, choose **Talk to the neighbour** and then [Talk to the barn](https://github.com/anotherpanacea-eng/learning-garden/pull/694#issuecomment-7784974620) to find out what the roof needs.

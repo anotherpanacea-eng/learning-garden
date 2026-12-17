@@ -17,6 +17,7 @@
   <link rel="stylesheet" href="./first-page.css">
   <link rel="stylesheet" href="./orchard.css">
   <link rel="stylesheet" href="./garden.css">
+  <link rel="stylesheet" href="./jug.css">
   <link rel="stylesheet" href="./birthday.css">
   <link rel="stylesheet" href="./morning.css">
   <link rel="stylesheet" href="./invitation.css">
@@ -315,6 +316,7 @@
       <div>
         <h2 id="where"></h2>
         <p id="day-text"></p>
+        <small id="morning-save" data-trip-save hidden></small>
         <div id="day-actions" class="dialog-actions"></div>
       </div>
       </section>
@@ -335,6 +337,7 @@
       <button class="local-toy" id="counter-open" type="button" hidden></button>
       <button class="local-toy" id="loft-open" type="button" hidden>Story Loft</button>
       <button class="local-toy" id="market-open" type="button" hidden>Market</button>
+      <button class="local-toy" id="jug-open" type="button" hidden>Pip’s jug</button>
       <button class="local-toy" id="garden-open" type="button" hidden>Garden book</button>
       <button class="local-toy" id="act3-market-open" type="button" hidden>Floating market</button>
       <button class="local-toy" id="act3-seeds-open" type="button" hidden>Seed exchange</button>
@@ -1617,6 +1620,7 @@
         <button id="pip-bucket" type="button"><span>Catch a drip</span></button>
       </div>
       <p id="pip-aside" role="status"></p>
+      <div class="dialog-actions"><button id="pip-jug" type="button">Carry water with Pip</button></div>
     </section>
     <section id="skiff-welcome" hidden>
       <img id="skiff-seat" src="./art/island-crossing.webp" width="1440" height="600"

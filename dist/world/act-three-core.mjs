@@ -49,6 +49,11 @@ export const RIVER_REPLY_FIXTURES = Object.freeze({
     topic: 'storm-post',
     question: 'how-high-vadoalto',
   }),
+  downstream: Object.freeze({
+    greeting: 'bonjour-leon',
+    topic: 'bridge',
+    question: 'weather-yesterday',
+  }),
   wrongQuestion: Object.freeze({
     greeting: 'hola-nuria',
     topic: 'storm-post',
@@ -126,11 +131,12 @@ export function checkRiverReply(cards) {
   const input = cards && typeof cards === 'object' && !Array.isArray(cards) ? cards : {};
   const missingSlots = [];
   const mismatchSlots = [];
+  const recipient = input.greeting === 'bonjour-leon' ? RIVER_REPLY_FIXTURES.downstream : RIVER_REPLY_FIXTURES.valid;
   for (const slot of RIVER_REPLY_SLOTS) {
     const value = input[slot];
     if (typeof value !== 'string' || !value) {
       missingSlots.push(slot);
-    } else if (value !== RIVER_REPLY_FIXTURES.valid[slot]) {
+    } else if (value !== recipient[slot]) {
       mismatchSlots.push(slot);
     }
   }

@@ -37,7 +37,7 @@
         "Nuria comes down on one of the boats, carrying a bundle of tall green reeds taller than she is. “Carrizo,” she says. “Reed. We grow it by the river, where the ground is always wet. It’s good for baskets and roofs, and it doesn’t mind a flood.”",
         "The orchard keeper looks at the reeds, then towards the low corner of her orchard, then back at the reeds. Vadoalto wants apple seedlings; their orchard was flattened in the storm. Willowbank wants reed for baskets and roofs. Everyone wants honey."
       ],
-      "offerLabel": "Offer the seed bundles",
+      "offerLabel": "Offer the seedling bundles",
       "offeredLabel": "Seed bundles offered",
       "kept": "Nuria adds your packing plan to her list.",
       "guide": "Nuria needs one bundle of four seedlings in each crate. How many crates should she take? Try packing the same order a different way."
@@ -70,7 +70,7 @@
       "offerLabel": "Offer the river letters",
       "offeredLabel": "River letters offered",
       "kept": "Dot puts your draft in the postbag.",
-      "guide": "Dot needs a reply for Nuria upstream. Ask how high the river rose at the flood post in Vadoalto. Try a different message if you like."
+      "guide": "Dot wants to know which mark the river reached in Vadoalto. Write to Nuria upstream, or ask Léon downstream about rain at the bridge."
     }
   },
   "ending": {
