@@ -1,0 +1,51 @@
+{
+  "id": "INVESTIGATE-prose-pages",
+  "type": "INVESTIGATE",
+  "tier": "A-deep",
+  "batch": "willowbank-prose",
+  "inputs": {
+    "pins": {
+      "main": "7ff76040ff960875c45fe2b9258a7510fde009a8",
+      "marble": "96a7933"
+    },
+    "files": [
+      "dist/act-five-content.mjs",
+      "dist/act-four-content.mjs",
+      "dist/act-six-content.mjs",
+      "dist/act-three-content.mjs",
+      "dist/act-two-content.mjs",
+      "dist/companions.mjs",
+      "dist/home-entry.mjs",
+      "dist/keeper-story-content.mjs",
+      "dist/restaurant-story.mjs",
+      "dist/story-arrivals-content.mjs",
+      "dist/story-content.mjs",
+      "dist/world/content/cutscenes/acts12/celebration-supper.json",
+      "dist/world/content/cutscenes/acts12/first-page.json",
+      "dist/world/content/cutscenes/acts12/first-show.json",
+      "dist/world/content/cutscenes/acts12/lantern-walk.json",
+      "dist/world/content/cutscenes/acts36/act-3-both-ways.json",
+      "dist/world/content/cutscenes/acts36/act-4-town-meeting.json",
+      "dist/world/content/cutscenes/acts36/act-5-return.json",
+      "dist/world/content/cutscenes/acts36/act-6-ways-open.json",
+      "dist/world/content/cutscenes/barn-mended.json",
+      "dist/world/content/first-page.json",
+      "dist/world/content/valley.json",
+      "dist/world/story-arrivals.mjs",
+      "dist/world/voices/cues.mjs",
+      "dist/world/welcome.mjs"
+    ],
+    "seat": "Codex with Astra 6.3 High on the opening and Opus 5.5 on continuity",
+    "brief": "Review the arrival choices, first book, cutscene lines and selected Library passages across all six acts. Track claims through skipped actions, dated evidence and the ending."
+  },
+  "output": "factory/out/investigate/prose-pages.md",
+  "checks": [
+    "Check the wing, roof, flowerpot and morning against the film and recorded lines. Check arrival after earlier pages.",
+    "Compare the ledger with the date of narration. Preserve keep and revise paths, basket units, route direction and deliberate Page openings."
+  ],
+  "accept": "Codex reconciles source locations, candidate lines and holds. An uninvolved reviewer checks the final proposal.",
+  "forbid": [
+    "Publishing copy, recording audio or changing any game file",
+    "New progress, grading, private examples or changes to release holds"
+  ]
+}

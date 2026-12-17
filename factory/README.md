@@ -4,6 +4,10 @@ Entry point for the multi-model task factory defined in [spec 667](../docs/specs
 
 > **Tooling scope note (Spec 667 §7 F1):** This slice provides the README, programmatic order/output validator with exported JSON Schema definitions (`scripts/factory-check.mjs`), live read-only status board (`scripts/factory-board.py`), and Node checks (`test/factory-checks.mjs`). It changes no runtime game, save, atlas, or deployment file.
 
+## Prose in the game
+
+Use the [whole-game writing brief and five investigations](orders/willowbank-prose/README.md) for everyday comedy, playable teaching dialogue, occasional longer scenes and caption timing. The reports are proposals. They do not publish new lines.
+
 ## Act III handoff
 
 The [ferry market order](orders/willowbank-next/SLICE-BUILD-ferry-market.json) is **on hold**. Check [Fleet LG-98](https://github.com/anotherpanacea-eng/fleet-coordination/blob/fleet-custody-state/backlog/cards/LG-98.json) and the [dispatch sequence](orders/willowbank-next/README.md#lg-98-ferry-market) before assigning it. The board inventories files. An order can appear there before work is authorized.
