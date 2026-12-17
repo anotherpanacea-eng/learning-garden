@@ -64,8 +64,8 @@ def run(base,browser):
  p.locator('[data-speak]').tap();ok(p.evaluate('a4Spoken.length')>0,'story narration started');cancelled=p.evaluate('a4Cancelled')
  p.locator('a[href="#almanac/two-stories/account"]').tap();p.locator('[data-a4-offer]').wait_for();layout(p,'chapter');ok(p.evaluate('a4Cancelled')>cancelled,'narration stops on navigation')
  ok('Still my guess' not in p.locator('[data-act-four-root]').inner_text(),'follow-up absent before offer')
- p.locator('[data-speak]').tap();spoken=p.evaluate('a4Spoken.join(" ")');ok('not yet a proof' not in spoken,'closed Keeper note not narrated')
- p.locator('.a4-note > summary').tap();p.locator('[data-speak]').tap();ok('not yet a proof' in p.evaluate('a4Spoken.join(" ")'),'open note may be narrated')
+ p.locator('[data-speak]').tap();spoken=p.evaluate('a4Spoken.join(" ")');ok('order alone can’t tell us' not in spoken,'closed Keeper note not narrated')
+ p.locator('.a4-note > summary').tap();p.locator('[data-speak]').tap();ok('order alone can’t tell us' in p.evaluate('a4Spoken.join(" ")'),'open note may be narrated')
  before=book(p);p.locator('[data-a4-offer]').tap();p.locator('.a4-kept').wait_for();eq(book(p)['ledgerGauge'],before['ledgerGauge'],'offer leaves source notes unchanged');eq(book(p)['story']['acts']['IV']['contributions']['account']['ref']['edition'],'latest','one keep offered as latest');ok('Still my guess' in p.locator('.a4-guess').inner_text(),'guide follows offered receipt')
  eq(p.evaluate('document.activeElement.id'),'act-four-offer','offer focuses kept work');p.reload();ready(p);ok('Still my guess' in p.locator('.a4-guess').inner_text(),'guide line survives reload')
  # After reload, all four reached pages remain readable and IV's receipt stays intact.

@@ -12,7 +12,7 @@ const direction=id=>directions.find(d=>d.id===id)?.label||id;
 const pair=p=>p?`(${p.x}, ${p.y})`:'unplaced';
 const quantity=(n,unit)=>`${n} ${unit}${n===1?'':'s'}`;
 const screen=p=>`${50+p.x*100},${550-p.y*100}`;
-const help='On this practice map, start at the origin, zero across and zero up. Read the across coordinate first, then the up coordinate. North is up, east is right, south is down and west is left. Each interval between neighboring points is one model meter. Going out and back counts both intervals, even when the lines overlap.';
+const help='Start at the origin on this practice map. That’s zero across and zero up. Read across first, then up. North is up, east is right, south is down and west is left. Each gap between neighboring points is one model meter. Count both the trip out and the trip back, even if the lines overlap.';
 function key(places){return `<ul class="cart-key">${marks.map(m=>`<li><span aria-hidden="true">${esc(m.symbol)}</span><strong>${esc(m.name)}</strong><span>${pair(places?.[m.id])}</span></li>`).join('')}</ul>`;}
 function grid(places,results=null,interactive=false,selected='post'){
  const point=(x,y)=>({x,y});

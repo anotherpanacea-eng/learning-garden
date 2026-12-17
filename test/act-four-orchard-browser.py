@@ -119,7 +119,7 @@ if __name__ == '__main__':
 
     server = Server(('127.0.0.1', 0), functools.partial(Handler, directory=str(ROOT / 'dist')))
     threading.Thread(target=server.serve_forever, daemon=True).start()
-    base = f'http://127.0.0.1:{server.server_port}/'
+    base = f'http://127.0.0.1:{server.server_port}/library.html'
     try:
         with sync_playwright() as pw:
             browser = pw.chromium.launch(channel='chrome')

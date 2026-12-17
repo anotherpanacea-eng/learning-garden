@@ -56,10 +56,10 @@ Each chapter shows its reused text. Then comes a **From your work** panel with o
 - Visit link: Visit the seed exchange table
 - Candidate label: Exchange plan {visitId}, {first kept / latest kept}
 - Offer: **Offer this exchange plan**
-- Kept: Nuria tucks your plan into her bundle of reeds, to take upstream.
+- Kept: Nuria rolls up your plan to take upstream. It sticks out of the reeds.
 
 **3. The route by the high ford** · Courier Clock Walk
-- Intro: A courier who knows the times knows the way. Bring a walk you kept.
+- Intro: How long does the walk take? Bring a walk you kept.
 - Visit link: Visit the Courier Clock Walk
 - Candidate label: {walk title}, kept walk, with the title from the kept snapshot's source
 - Offer: **Offer this walk**

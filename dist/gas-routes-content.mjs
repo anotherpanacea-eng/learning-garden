@@ -5,7 +5,7 @@ export const gasCases=[
     "model": "gas-route-v1",
     "id": "oxygen",
     "title": "Oxygen to a body cell",
-    "context": "Help the librarian make a guide for the town collection. Follow a gas, then choose words for the kinds of movement along its route.",
+    "context": "Help the librarian make a guide for the town collection. Follow one gas along its route. Choose words for the different ways it moves.",
     "notice": "A simplified route, not an anatomical map or a timed simulation. The badge represents a gas or its transport, not a blood cell. Arrows show a selected overall pathway; molecules can move both ways. The two routes do not show one gas changing into the other. Your guide labels are choices to discuss, not answers checked by the game.",
     "returnQuestion": "Compare this kept route with a Diffusion Tray run. Which parts involve diffusion, and which need moving air or flowing blood? The tray counts markers in equal spaces. Whole-blood oxygen totals include oxygen bound to hemoglobin, so they do not tell us the gas-exchange direction. Our arrows select an overall pathway; molecules still move both ways.",
     "loopNote": "Blood flows one way around a continuous loop: from the lungs through the left side of the heart to the body, then through the right side back to the lungs. Each route shows part of that loop; the line between blood stops stands for the heart and vessels.",

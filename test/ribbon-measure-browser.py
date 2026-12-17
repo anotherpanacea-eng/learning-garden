@@ -115,7 +115,7 @@ def release_setup(browser,base,seed,label,second=False,mode=None):
 def unit_count(p):return p.locator('[data-rmeasure-laid]').count()
 def route(p,path):p.evaluate('(path)=>location.hash=path',path)
 def board(p):p.locator('[data-rmeasure-root]').wait_for()
-def stash(p):p.evaluate('window.ribbonOld=[...document.querySelectorAll("[data-rmeasure-action],[data-rmeasure-case],[data-rmeasure-split],[data-rmeasure-root] [data-speak],summary")]')
+def stash(p):p.evaluate('window.ribbonOld=[...document.querySelectorAll("[data-rmeasure-action],[data-rmeasure-case],[data-rmeasure-split],[data-rmeasure-root] [data-speak],[data-rmeasure-root] summary")]')
 def invoke_old(p):
     count=p.evaluate('ribbonSpeech.length');before=saved(p)
     check(p.evaluate('ribbonOld.every(e=>!e.isConnected)'),'actual old controls are detached')

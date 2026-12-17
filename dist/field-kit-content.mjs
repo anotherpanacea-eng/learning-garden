@@ -2,7 +2,7 @@
 export const FIELD_MISSIONS=Object.freeze([
  {
   id:'jug',version:1,title:'A real jug and our picture jug',host:'Measuring Kitchen',hostHash:'#cafe/recipes',
-  purpose:'Our picture jug has exact 50 mL steps. Look at how a real jug shows its own marks.',
+  purpose:'The marks on our picture jug go up by exactly 50 mL. How does a real jug show its marks?',
   materials:'A measuring jug with numbered mL marks, cold tap water and a towel. An adult helps.',
   steps:[
    'Put the jug on a flat, steady surface. Find two numbered mL marks.',

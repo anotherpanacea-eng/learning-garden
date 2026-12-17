@@ -21,7 +21,7 @@ export const hingeCases = [
   {
     "id": "tips-trick",
     "title": "The far-apart tips",
-    "request": "Which model has the bigger turn? Press Compare turns to line them up instead of comparing the distance between their tips.",
+    "request": "Which model has the bigger turn? Press Compare turns to line them up. Look at the turns rather than the distance between the tips.",
     "explanation": "In this starting pair the long arms have farther-apart tips, but their 45° turn is smaller than the short arms’ 110° turn. If you change the working hinge, compare its current turn instead.",
     "reference": {
       "opening": 110,
