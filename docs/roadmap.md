@@ -110,6 +110,8 @@ Home now opens the world. The Willowbank Library opens the earlier After the Sto
 
 #### Willowbank on December 17
 
+Try the [Guessing Owl at the Farm and the ribbon box at Bramble’s gate](https://github.com/anotherpanacea-eng/learning-garden/pull/713#issuecomment-7807529476). Tuck a card to find a different problem on return. The gate, Old marsh and Paris archive also offer short conversations. These visits are independent of Act III.
+
 At the barn, choose **Talk to the neighbour** and then [Carry water with Pip](https://github.com/anotherpanacea-eng/learning-garden/pull/710#issuecomment-7804698812). On a saved farm, choose a neighbour after a trip. Sleep until morning and open **Pip’s jug** at the Farm to see whose order changed. After serving table 2 or 5 at welcome supper, choose **Ember needs a plate** to share the same six puffs another way.
 
 In Willowbank’s **Story Loft**, open **Stage** and choose [Check my order](https://github.com/anotherpanacea-eng/learning-garden/pull/696#issuecomment-7803490875). Choose **Set a stage goal** and pick **Early bow for a laugh**. Use **Ask Dot** for a hint. You can change the order and try again without saving a goal.
