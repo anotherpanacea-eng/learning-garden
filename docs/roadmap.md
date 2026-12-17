@@ -1,5 +1,7 @@
 # After the Storm: current roadmap
 
+[Pip’s spare jug and equivalent fractions](https://github.com/anotherpanacea-eng/learning-garden/pull/728)
+
 Willowbank prose releases · [Valley play and storm captions](https://github.com/anotherpanacea-eng/learning-garden/pull/725#issuecomment-7817949503) · [Conversations and staged scenes](https://github.com/anotherpanacea-eng/learning-garden/pull/726#issuecomment-7818218816) · [Library activities](https://github.com/anotherpanacea-eng/learning-garden/pull/724) · [Library stories](https://github.com/anotherpanacea-eng/learning-garden/pull/727).
 
 The later module-registration gap is closed by [batch 22’s qualification and release record](https://github.com/anotherpanacea-eng/learning-garden/pull/468#issuecomment-6659405946), under the existing child-copy contract. This remains a bounded source check, not a whole-app readability or curriculum-coverage claim.

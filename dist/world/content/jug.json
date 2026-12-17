@@ -22,5 +22,5 @@
     {"site": "small", "water": [1, 4], "jug": 8},
     {"site": "large", "water": [3, 4], "jug": 4}
   ],
-  "example": "Spare jug · Two eighths, then three quarters. Different marks, right to the brim!"
+  "example": "Two eighths fill a quarter of the jug. Three more quarters fill it to the brim."
 }
