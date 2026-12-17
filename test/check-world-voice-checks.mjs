@@ -10,7 +10,8 @@ assert.equal(live.directAudioCount, 7);
 assert.equal(live.installedMp3Count, 13);
 assert.equal(live.cueCount, 56);
 assert.equal(live.runtimeCueCount, 56);
-assert.equal(live.totalScriptLines, 376);
+assert.equal(live.totalScriptLines, live.catalogs.main.lineCount);
+assert.ok(live.totalScriptLines > 0);
 
 // Negative checks in isolated temp root
 const tempRoot = mkdtempSync(join(tmpdir(), 'lg-voice-neg-'));
@@ -19,6 +20,17 @@ try {
   const realCuesPath = join(tempRoot, 'dist/world/voices/cues.mjs');
   const realCuesText = readFileSync(realCuesPath, 'utf8');
   const realMainStrings = readFileSync(join(tempRoot, 'dist/world/content/strings.en.json'), 'utf8');
+
+  const packPath = join(tempRoot, 'dist/world/content/strings.acts12.en.json');
+  const packText = readFileSync(packPath, 'utf8');
+  const pack = JSON.parse(packText);
+  const key = Object.keys(pack)[0];
+  assert.equal(pack[key], JSON.parse(realMainStrings)[key]);
+  pack[key] += ' Here.';
+  writeFileSync(packPath, JSON.stringify(pack));
+  const conflict = await auditWorldVoices(tempRoot);
+  assert.ok(conflict.errors.some(e => e.includes(`Conflicting dialogue text for "${key}"`)));
+  writeFileSync(packPath, packText);
 
   // 1. Overlapping cue slices on a track
   writeFileSync(
@@ -133,4 +145,4 @@ try {
   rmSync(tempRoot, {recursive: true, force: true});
 }
 
-console.log(`World voice readiness checks passed: live ${live.installedMp3Count} tracks / ${live.cueCount} cues / ${live.totalScriptLines} script lines + 13 negative regressions.`);
+console.log(`World voice readiness checks passed: live ${live.installedMp3Count} tracks / ${live.cueCount} cues / ${live.totalScriptLines} unique dialogue IDs plus negative regressions.`);

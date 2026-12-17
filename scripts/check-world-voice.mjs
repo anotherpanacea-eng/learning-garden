@@ -272,7 +272,7 @@ export async function auditWorldVoices(root = ROOT) {
   const catalogPaths = [...new Set([...REQUIRED_STRING_CATALOGS, ...discoveredCatalogs])];
 
   const catalogs = {};
-  let totalScriptLines = 0;
+  const lines = new Map();
   for (const rel of catalogPaths) {
     const id = catalogIdFor(rel);
     const full = resolve(root, rel);
@@ -299,13 +299,17 @@ export async function auditWorldVoices(root = ROOT) {
         errors.push(`Empty or non-string line "${key}" in ${rel}`);
         continue;
       }
+      // The English catalog also includes the staged packs. Count each ID once.
+      if (lines.has(key) && lines.get(key) !== value) {
+        errors.push(`Conflicting dialogue text for "${key}" in ${rel}`);
+      }
+      lines.set(key, value);
       const copyFlags = scanCopySource(value, {path: `${rel}#${key}`});
       if (copyFlags.length) {
         errors.push(`Child-copy review candidates in ${rel} (${key}): ${JSON.stringify(copyFlags)}`);
       }
     }
     catalogs[id] = {path: rel, lineCount: keys.length};
-    totalScriptLines += keys.length;
   }
 
   return {
@@ -316,7 +320,7 @@ export async function auditWorldVoices(root = ROOT) {
     runtimeCueCount: requiredRuntimeCues.size,
     cueTracks: cueSheet,
     catalogs,
-    totalScriptLines,
+    totalScriptLines: lines.size,
     warnings,
     errors,
   };
@@ -327,7 +331,7 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
   if (process.argv.includes('--json')) {
     console.log(JSON.stringify(report, null, 2));
   } else {
-    console.log(`World voice readiness: ${report.installedMp3Count} mp3 tracks, ${report.cueCount} timed cues across ${report.cueTracks.length} cue tracks, ${report.totalScriptLines} scripted dialogue lines.`);
+    console.log(`World voice readiness: ${report.installedMp3Count} mp3 tracks, ${report.cueCount} timed cues across ${report.cueTracks.length} cue tracks, ${report.totalScriptLines} unique dialogue IDs.`);
     for (const entry of report.cueTracks) {
       console.log(`  track ${entry.track}: ${entry.cueCount} cues (up to ${entry.lastEndSec}s)`);
     }
