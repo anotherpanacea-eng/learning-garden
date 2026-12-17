@@ -1,0 +1,34 @@
+{
+  "spec": "docs/specs/678-pips-tail-bow.md",
+  "pins": {
+    "main": "2f03f7be78d094cb668219be70e11b3aa0267d1e",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "tests": {
+    "need": {
+      "status": "met",
+      "evidence": "At Bramble gate, Pip wants a folded tail bow from the player ribbon tune that unwinds backwards when he wags and reveals palindromic reversal.",
+      "path": "dist/world/bow.mjs"
+    },
+    "handle": {
+      "status": "met",
+      "evidence": "Player folds (foldBow), slides ends (slide), swaps Bramble strip or lends her the bow (lend), and tests forward vs reversed notes (bow-core.mjs).",
+      "path": "dist/world/bow-core.mjs"
+    },
+    "demonstration": {
+      "status": "met",
+      "evidence": "Optional Help (#bow-help) plays a separate worked demonstration strip (#bow-demo-bar) without altering the player folded bow or loan state.",
+      "path": "dist/world/bow.mjs"
+    },
+    "different_use": {
+      "status": "met",
+      "evidence": "Contrasts palindrome sliding on the player kept 6-bar gate tune against Bramble fixed reference strip (BRAMBLE_STRIP) and lent-bow reversals.",
+      "path": "dist/world/bow-core.mjs"
+    },
+    "lasts": {
+      "status": "met",
+      "evidence": "Voluntary Tie on Pip saves round.story.bow (readBow), drawing the bow on Pip beside Bramble gate across offline reloads.",
+      "path": "dist/world/bow.mjs"
+    }
+  }
+}

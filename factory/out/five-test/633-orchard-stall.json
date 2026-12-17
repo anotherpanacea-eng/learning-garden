@@ -1,0 +1,34 @@
+{
+  "spec": "docs/specs/633-the-orchard-stall.md",
+  "pins": {
+    "main": "2f03f7be78d094cb668219be70e11b3aa0267d1e",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "tests": {
+    "need": {
+      "status": "met",
+      "evidence": "Willowbank market stalls need change for Pip dime payments (7c apples from 10c, 5c ribbon from 10c) and an exact 4c payment for a wooden spoon.",
+      "path": "dist/world/orchard.mjs"
+    },
+    "handle": {
+      "status": "met",
+      "evidence": "Player adds and removes 1c, 5c, and 10c coins in the wooden dish with live cent total and exact/short/over validation via offer().",
+      "path": "dist/world/orchard-core.mjs"
+    },
+    "demonstration": {
+      "status": "met",
+      "evidence": "Optional Help (#market-help) steps through counting up from the price with its own tiles (#market-example) without disturbing the player dish.",
+      "path": "dist/world/orchard.mjs"
+    },
+    "different_use": {
+      "status": "met",
+      "evidence": "Alternates giving change (7c -> 10c apples, 5c -> 10c ribbon) and exact payment (4c spoon), contrasting a single 5c nickel with five 1c pennies.",
+      "path": "dist/world/orchard.mjs"
+    },
+    "lasts": {
+      "status": "met",
+      "evidence": "With Page 1 read, voluntary Offer my idea writes round.story.market = true, pinning an apple mark on the stall post across visits and reloads.",
+      "path": "dist/world/orchard.mjs"
+    }
+  }
+}
