@@ -25,12 +25,12 @@
   "five_tests": {
     "need": {
       "status": "met",
-      "evidence": "The Word Stall: Vocabulary has 21 pinned topics and two named on main. All eight targets below are \"not yet mapped\" in curriculum/topic-coverage.csv. Strand E2 (six-act strands) asks for familiar word meanings in E2-I and precise...",
+      "evidence": "Tending the market's 'take a word, leave a word' word stall invites readers to test flexible sorting rules, distinguish context-dependent opposites, order near-synonyms by intensity, define with kind + feature, and consult a thesaurus carefully.",
       "path": "docs/specs/259-word-stall.md"
     },
     "handle": {
       "status": "met",
-      "evidence": "Library (E2 Vocabulary) design in spec: Every bench shows: Words can fit more than one way. Tap Why? to see the reason. No score, timer, lock or mastery label. Drags have tap equivalents. Words are not bought: the stall's rule is take...",
+      "evidence": "Sort twelve cards into rule crates and re-sort by a second attribute, hang split-meaning opposite cards, rank synonym shades on ladders, join kind and feature tiles for new vocabulary, and pick sentence-fitting thesaurus words.",
       "path": "docs/specs/259-word-stall.md"
     },
     "demonstration": {
@@ -47,6 +47,7 @@
     }
   },
   "open_questions": [
-    "six-act-pack-map.json places The Word Stall on the Library surface (Library (E2 Vocabulary)) with revisits [Act III]; confirm keeping Library-only vs adding a light world invitation."
-  ]
+    "six-act-pack-map places The Word Stall on the Library surface (Library (E2 Vocabulary)) with Act III revisits; confirm keeping Library-only vs adding a light world market invitation."
+  ],
+  "slice": "Library E2 Vocabulary — The Word Stall at #words/stall (keep Library placement: word category crates, multi-sense opposites, synonym shades ladders, kind+feature labels, thesaurus lookup)"
 }

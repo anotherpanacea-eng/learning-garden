@@ -6,7 +6,7 @@
     "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
   },
   "verdict": "fold",
-  "slice": "Act II E3 The Fable Shelf slice at cafe (Rehearse and project: Fable Shelf: morals, themes & story structure across traditions)",
+  "slice": "Act II E3 The Fable Shelf at cafe (Story Loft's #loft/fables above Willowbank café: story events vs stated morals, conflicting tellings, chapters/scenes/stanzas, plain summary)",
   "world_home": "cafe",
   "families": [
     "E3-II"
@@ -25,12 +25,12 @@
   "five_tests": {
     "need": {
       "status": "met",
-      "evidence": "The Fable Shelf: All six targets are \"not yet mapped\" in curriculum/topic-coverage.csv, and none is named in any spec. Strand E3 asks for main ideas and motives (E3-II) and for summarising and comparing accounts (E3-III)...",
+      "evidence": "Reading parallel fables and verse in the Story Loft challenges children to separate what happens in a plot from a teller's stated moral, notice shared story shapes across traditions, distinguish book divisions, and summarize without opinions.",
       "path": "docs/specs/261-fable-shelf.md"
     },
     "handle": {
       "status": "met",
-      "evidence": "Rehearse and project design in spec: Every fable card shows A story people told and its source line; read-aloud on every line; scene tickets reuse the Story Loft stage art read-only. No score, timer, lock or mastery label. Drags have...",
+      "evidence": "Sort fable moments into events, message, and topic cards, compare conflicting morals across tellings, place five book/poem division cards with stanza links, fill cross-tradition pattern tables, and keep opinion tiles outside plain summaries.",
       "path": "docs/specs/261-fable-shelf.md"
     },
     "demonstration": {
@@ -47,6 +47,6 @@
     }
   },
   "open_questions": [
-    "Confirm cafe stop placement and Act II entry under carrier 'Rehearse and project' (planned revisits: Act III)."
+    "Confirm cafe / Story Loft placement (including cultural-review gate for Cherokee terrapin fallback) and Act II entry under carrier 'Rehearse and project' (planned revisits: Act III)."
   ]
 }

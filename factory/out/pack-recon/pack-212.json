@@ -59,12 +59,12 @@
   "five_tests": {
     "need": {
       "status": "met",
-      "evidence": "Quick Sums: Addition and subtraction already have small, careful footholds: two-digit joining with one regrouped ten (spec 77), opening a ten to take away (spec 78), compare versus take-away with the same numbers (spec 91), and the...",
+      "evidence": "Recording bridge crossings at the footbridge ledger invites learners to choose fitting mental strategies (jump to ten, count up, compensate), execute multi-digit carries across columns, and estimate before checking.",
       "path": "docs/specs/212-quick-sums.md"
     },
     "handle": {
       "status": "met",
-      "evidence": "Library (M1 Fluency) design in spec: (a) Tally Pot, model tally-pot-v1. A clay pot with pebbles, and cloth bags that hold exactly ten. Buttons add or take a pebble or a bag; Bag up ten turns ten loose pebbles into one bag and Open a bag...",
+      "evidence": "Bag and open clay pebbles by tens, place mental-jump strategy tiles on a 0 to 1000 handrail line, fill carry/regroup ledger columns and spot worked slips, solve bar-model missing boxes, and lock estimates before turning hidden answers.",
       "path": "docs/specs/212-quick-sums.md"
     },
     "demonstration": {
@@ -81,6 +81,7 @@
     }
   },
   "open_questions": [
-    "six-act-pack-map.json places Quick Sums on the Library surface (Library (M1 Fluency)) with revisits [Act II, Act III]; confirm keeping Library-only vs adding a light world invitation."
-  ]
+    "six-act-pack-map places Quick Sums on the Library surface (Library (M1 Fluency)) with revisits in Act II and Act III; confirm keeping Library-only vs adding a light world footbridge invitation."
+  ],
+  "slice": "Library M1 Fluency — Quick Sums at #numbers/bridge (keep Library placement: Tally Pot ten-bags, Handrail Jumps strategies, Ledger Columns, Balance Box, Estimate Gate)"
 }

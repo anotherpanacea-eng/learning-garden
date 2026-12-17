@@ -6,7 +6,7 @@
     "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
   },
   "verdict": "fold",
-  "slice": "Act II M5 Bells and Calendars slice at cafe (Order, repeat or predict: Bells and Calendars: duration, clocks, calendars & river timetables)",
+  "slice": "Act II M5/M7 Bells and Calendars at cafe (Willowbank's mended clock tower & square: day ordering, sand-glass duration, looping calendar, 720-minute coupled tower clock, 24-hour Day Line)",
   "world_home": "cafe",
   "families": [
     "M5-II",
@@ -34,12 +34,12 @@
   "five_tests": {
     "need": {
       "status": "met",
-      "evidence": "Bells and Calendars: Learning Garden reads and sets o'clock and half past (Preparation Clock, spec 68) and walks a coupled clock along a 0-60 elapsed-minute line with supplied five-minute endpoints (Courier Clock Walk, spec 93). Both...",
+      "evidence": "Ordering Willowbank errands, comparing sand-glass durations from shared starts, tracking festival dates on a calendar, and reading single-minute clock hands require separating when something happens from how long it takes.",
       "path": "docs/specs/207-bells-and-calendars.md"
     },
     "handle": {
       "status": "met",
-      "evidence": "Order, repeat or predict design in spec: (a) Day Strip, model day-strip-v1. Picture cards of Pip's day on a morning / afternoon / evening strip, and a three-day yesterday / today / tomorrow strip with a moveable Today marker. Ordering...",
+      "evidence": "Shift a Today marker across yesterday/today/tomorrow strips, compare shared-start 1- and 5-minute sand-glasses, turn a looping week/month calendar with leap-year rules, step a coupled 720-position tower clock by 1 or 5 minutes, and count jumps across a 24-hour Day Line.",
       "path": "docs/specs/207-bells-and-calendars.md"
     },
     "demonstration": {
@@ -56,6 +56,6 @@
     }
   },
   "open_questions": [
-    "Confirm cafe stop placement and Act II entry under carrier 'Order, repeat or predict' (planned revisits: Act III)."
+    "Confirm cafe / town-square clock tower placement and Act II entry under carrier 'Order, repeat or predict' (planned revisits: Act III)."
   ]
 }

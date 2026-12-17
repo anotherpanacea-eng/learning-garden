@@ -5,9 +5,9 @@
     "main": "2f03f7be78d094cb668219be70e11b3aa0267d1e",
     "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
   },
-  "verdict": "fold",
-  "slice": "Act I M5 The Measuring Walk slice at cafe (Measure and fit: Measuring Walk: lengths, weights & estimation around the valley)",
-  "world_home": "cafe",
+  "verdict": "merge",
+  "slice": "Act I/II M5 Measuring Walk at mill (Spec 623 live plank-length bridge & worked 1-space puddle in dist/world/mill.mjs; remaining village Line-Up Gate, String Carrier, cm/mm tape & Bakery Scales await build)",
+  "world_home": "mill",
   "families": [
     "M5-I"
   ],
@@ -31,28 +31,31 @@
   "five_tests": {
     "need": {
       "status": "met",
-      "evidence": "The Measuring Walk: Measurement has many pinned Marble topics on length and mass, and the youngest are untaught. The built Number Garden reads a ribbon on a ruler from zero and from a shifted start; spec 45 reads a 50 mL jug scale; spec...",
-      "path": "docs/specs/208-measuring-walk.md"
+      "evidence": "The miller must measure a cut plank across a brook gap so her flour cart crosses safely (dist/world/mill.mjs:26), while 208-measuring-walk.md expands to crooked comparisons, equal nonstandard clips/blocks, cm/mm rulers, and bakery mass.",
+      "path": "dist/world/mill.mjs"
     },
     "handle": {
       "status": "met",
-      "evidence": "Measure and fit design in spec: (a) Line-Up Gate, model lineup-v1. Planks, towers and ropes as pictures by a gate post. Slide to the post, Move to the floor, Straighten and Curl; Which is longer? asks for a tap. Pip's turn: Pip compares...",
-      "path": "docs/specs/208-measuring-walk.md"
+      "evidence": "Cut/step a plank from zero in 1 to 5 space units and roll the flour cart to observe short splash vs exact fit vs overhang (dist/world/mill.mjs:19-43,160-176,193-210); Line-Up Gate, String Carrier, Tape Table, and Bakery Scales remain proposed.",
+      "path": "dist/world/mill.mjs"
     },
     "demonstration": {
-      "status": "missing",
-      "evidence": "Proposal pack only; no built world slice yet supplies an optional worked example preserving the child's draft per Spec 666."
+      "status": "met",
+      "evidence": "Help mode runs an independent 1-space puddle worked example comparing a 1-space fit vs 2-space overhang without disturbing the player's plank cut (dist/world/mill.mjs:19-43,166-179).",
+      "path": "dist/world/mill.mjs"
     },
     "different_use": {
-      "status": "missing",
-      "evidence": "Proposal pack only; companion world slice at cafe and revisits (Act II, Act III) are not yet built."
+      "status": "met",
+      "evidence": "Next load cycles across 2-, 4-, and 3-space brook spans on the same baseline rule (dist/world/mill.mjs:186-192); separate indirect string carrying and balance-scale weights in 208-measuring-walk.md await build.",
+      "path": "dist/world/mill.mjs"
     },
     "lasts": {
-      "status": "missing",
-      "evidence": "Proposal pack only; no cafe world persistence or next-day neighbour reaction is built yet."
+      "status": "met",
+      "evidence": "Valid crossings persist round.bridge = {span, length} in farm saves across visits, sleep, and offline reloads (dist/world/mill.mjs:31-32,202-203).",
+      "path": "dist/world/mill.mjs"
     }
   },
   "open_questions": [
-    "Confirm cafe stop placement and Act I entry under carrier 'Measure and fit' (planned revisits: Act II, Act III)."
+    "Spec 623 (dist/world/mill.mjs) already implements nonstandard plank length measurement, a separate worked example, and persistent bridge saving; confirm merging the remaining Line-Up Gate, String Carrier, Tape Table, and Bakery Scales benches across mill and cafe stops."
   ]
 }

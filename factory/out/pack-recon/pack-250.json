@@ -25,12 +25,12 @@
   "five_tests": {
     "need": {
       "status": "met",
-      "evidence": "Sounds in the Seed Packets: Phonics & Word Reading has 23 pinned topics, nine named on main; all seven targets are \"not yet mapped\" in curriculum/topic-coverage.csv. Strand E1 (six-act strands) asks for explicit sound-letter blending...",
+      "evidence": "Storm dampness smudged names off the orchard keeper's seed packets, inviting early readers to blend two-letter digraphs, distinguish vowel teams, test how a final quiet e shifts vowels, and pick context-dependent pronunciations.",
       "path": "docs/specs/250-sounds-in-the-seed-packets.md"
     },
     "handle": {
       "status": "met",
-      "evidence": "Library (E1 Phonics) design in spec: Every screen: People say some words in different ways. All of them are fine. Until reviewed audio exists, also: No sounds play yet. A grown-up reads the words and sounds aloud. The grown-up reads...",
+      "evidence": "Tap fitting consonant digraphs onto smudged packet names, sort vowel-team trays (including two-sound shelves for oo/ea), slide a quiet e onto short-vowel words beside honest exceptions, and test ow/ie/y teams inside sentence strips.",
       "path": "docs/specs/250-sounds-in-the-seed-packets.md"
     },
     "demonstration": {
@@ -47,6 +47,7 @@
     }
   },
   "open_questions": [
-    "six-act-pack-map.json places Sounds in the Seed Packets on the Library surface (Library (E1 Phonics)) with revisits [none]; confirm keeping Library-only vs adding a light world invitation."
-  ]
+    "six-act-pack-map places Sounds in the Seed Packets on the Library surface (Library (E1 Phonics)); confirm keeping Library-only vs adding a light world seed-shed invitation."
+  ],
+  "slice": "Library E1 Phonics — Sounds in the Seed Packets at #words/sounds (keep Library placement: consonant digraphs, vowel teams, end e, two-way teams, r-controlled vowels)"
 }

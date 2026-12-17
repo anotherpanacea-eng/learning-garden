@@ -6,7 +6,7 @@
     "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
   },
   "verdict": "fold",
-  "slice": "Act II E4 The Town Noticeboard slice at cafe (Rehearse and project: Town Noticeboard: short opinions, recounts & shared questions)",
+  "slice": "Act II E4 The Town Noticeboard at cafe (adapts #post/noticeboard to Willowbank market square outside café: reasons supporting opinions, timed recounts, oral rehearsal, shared question triage)",
   "world_home": "cafe",
   "families": [
     "E4-II"
@@ -25,12 +25,12 @@
   "five_tests": {
     "need": {
       "status": "met",
-      "evidence": "The Town Noticeboard: All six targets are \"not yet mapped\" in curriculum/topic-coverage.csv and named in no spec: Writing opinions (mt91f1XFvGZq, 5-7), Structured Opinion Writing (mtWKxX-b86Vr, 6-11), Building Writing Stamina...",
+      "evidence": "Debates pinned to Willowbank's outdoor town noticeboard ask writers to tell opinions from facts, choose reasons that actually support a claim, sequence events in recounts, test sentences aloud before writing, and sort evidence for a shared question.",
       "path": "docs/specs/258-town-noticeboard.md"
     },
     "handle": {
       "status": "met",
-      "evidence": "Rehearse and project design in spec: Every screen: These notices were written for this board. Your own writing stays on paper, or you say it aloud. No score, timer, lock or mastery label. Drags have tap equivalents. Every task shows its...",
+      "evidence": "Pin fitting vs off-topic reason tiles onto Pip and Bramble's soup notices, slot notice paragraphs (about/think/why/end), sequence recount strips with time connectors, audition spoken when-openers aloud, and sort spring-question cards.",
       "path": "docs/specs/258-town-noticeboard.md"
     },
     "demonstration": {
@@ -47,6 +47,6 @@
     }
   },
   "open_questions": [
-    "Confirm cafe stop placement and Act II entry under carrier 'Rehearse and project' (planned revisits: none)."
+    "Confirm cafe market-square noticeboard placement (adapting #post/noticeboard onto Willowbank green) and Act II entry under carrier 'Rehearse and project' (no scheduled later revisits)."
   ]
 }

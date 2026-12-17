@@ -6,7 +6,7 @@
     "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
   },
   "verdict": "fold",
-  "slice": "Act I M7 First Problems slice at farm (Pour, combine or pay: First Problems: short everyday town word problems)",
+  "slice": "Act I M1/M2/M7 First Problems at farm (Pip's puzzle basket on the garden gate: problem sense-making, unanswerable/extra-info cards, four-way linked models, Show-Me Slate)",
   "world_home": "farm",
   "families": [
     "M7-I"
@@ -29,12 +29,12 @@
   "five_tests": {
     "need": {
       "status": "met",
-      "evidence": "First Problems: Mathematical Thinking has a cluster of pinned \"practice\" topics for the youngest explorers that no spec teaches: making sense of a problem, choosing a tool, modelling with objects, moving between real life and math,...",
+      "evidence": "Pip hangs a basket of neighbor picture jobs on the farm gate so young explorers learn to separate what is known, wanted, or missing ('We can't tell yet') and link stories to four models before calculating.",
       "path": "docs/specs/204-first-problems.md"
     },
     "handle": {
       "status": "met",
-      "evidence": "Pour, combine or pay design in spec: (a) The Basket Table, model basket-card-v1. Picture puzzle cards from neighbors. Each card reveals its story, then its question, then its numbers, one tap at a time. Tiles sort into We know / We want...",
+      "evidence": "Reveal story/question/numbers step-by-step onto We know / We want / Not needed mats, act out problems with cubes and ten-frames, snap story-builder tiles, highlight linked parts across Four Ways boards, and stamp drawings on a 12x8 Show-Me Slate.",
       "path": "docs/specs/204-first-problems.md"
     },
     "demonstration": {
@@ -51,6 +51,6 @@
     }
   },
   "open_questions": [
-    "Confirm farm stop placement and Act I entry under carrier 'Pour, combine or pay' (planned revisits: Act II)."
+    "Confirm farm gate placement and Act I entry under carrier 'Pour, combine or pay' (planned revisits: Act II)."
   ]
 }

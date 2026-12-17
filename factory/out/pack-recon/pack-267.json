@@ -6,8 +6,8 @@
     "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
   },
   "verdict": "fold",
-  "slice": "Act II E3 The Lending Shelf slice at ferry (Inspect a source: Lending Shelf: recommending & comparing two books on one topic)",
-  "world_home": "ferry",
+  "slice": "Act II/IV E3/E5 The Lending Shelf at paris (relocates #library/lending to Travelers' Archive / Bookstall at paris: turn-taking book talk, matching friend likes, Side-by-Side book comparisons, wide reading mix)",
+  "world_home": "paris",
   "families": [
     "E3-II"
   ],
@@ -23,12 +23,12 @@
   "five_tests": {
     "need": {
       "status": "met",
-      "evidence": "The Lending Shelf: All five targets are \"not yet mapped\" in curriculum/topic-coverage.csv and named in no spec on main: Discussing Texts as a Group (mtthsY1ZesaU, earlier band), Recommending Books (mt0MfpLj0Uhb, 9-10), Comparing Books...",
+      "evidence": "Borrowing and discussing books across Willowbank asks readers to listen before adding ideas, recommend stories using text evidence aligned to a friend's tastes, compare how two authors handle one theme, and choose a varied reading mix.",
       "path": "docs/specs/267-lending-shelf.md"
     },
     "handle": {
       "status": "met",
-      "evidence": "Inspect a source design in spec: Every screen: Pick a book, talk about a book, or help a friend find one. Nothing here counts what you read. No score, timer, lock or mastery label. Drags have tap equivalents. Every item shows the book...",
+      "evidence": "Pass a zero-tally turn lantern during spoken book talk, pair friend cards with fitting book choices and reasons, sort shared vs book-specific cards into Side-by-Side trays, fill theme comparison tables, and populate an ungraded reading-mix shelf.",
       "path": "docs/specs/267-lending-shelf.md"
     },
     "demonstration": {
@@ -45,6 +45,6 @@
     }
   },
   "open_questions": [
-    "Confirm ferry stop placement and Act II entry under carrier 'Inspect a source' (planned revisits: Act IV)."
+    "Relocates #library/lending to Travelers' Archive (paris), which already hosts reading books in dist/world/bookstall.mjs and links to #archive/reading (spec 270); confirm Act II/IV entry under carrier 'Inspect a source'."
   ]
 }

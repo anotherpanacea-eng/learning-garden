@@ -30,12 +30,12 @@
   "five_tests": {
     "need": {
       "status": "met",
-      "evidence": "Which Hat?: Grammar & Punctuation has 75 pinned English topics; the nine targets below are all \"not yet mapped\" in curriculum/topic-coverage.csv, and no spec names them. Strand E2 asks for pronouns, roots and word families (E2-II)...",
+      "evidence": "Identifying misplaced hats left on crowded pegs shows why precise noun phrases, adjective-before-noun habits, adjective/adverb distinctions, abstract quality words, and unambiguous pronouns matter to real readers.",
       "path": "docs/specs/262-which-hat.md"
     },
     "handle": {
       "status": "met",
-      "evidence": "Library (E2 Grammar) design in spec: Every screen: These are made-up sentences. Real speakers and writers sometimes do it differently. No score, timer, lock or mastery label. Drags have tap equivalents. Supplied tiles and sentences...",
+      "evidence": "Assemble size, age, color, and ribbon tiles until a live 'fits counter' narrows six hats down to one, test adjective vs adverb thank-you cards, sort shelf-worthy vs abstract nouns, inflect comparatives, and tap unclear pronouns in return notes.",
       "path": "docs/specs/262-which-hat.md"
     },
     "demonstration": {
@@ -52,6 +52,7 @@
     }
   },
   "open_questions": [
-    "six-act-pack-map.json places Which Hat? on the Library surface (Library (E2 Grammar)) with revisits [Act III]; confirm keeping Library-only vs adding a light world invitation."
-  ]
+    "six-act-pack-map places Which Hat? on the Library surface (Library (E2 Grammar)) with Act III revisits; confirm keeping Library-only vs adding a light hat-peg world invitation."
+  ],
+  "slice": "Library E2 Grammar — Which Hat? at #post/descriptions (keep Library placement: hat-peg noun expansion, adjectives vs adverbs, comparatives/superlatives, abstract nouns, pronoun clarity)"
 }

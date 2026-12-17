@@ -6,7 +6,7 @@
     "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
   },
   "verdict": "merge",
-  "slice": "Act II E3/E4 Summer Show extension at Story Loft (Specs 670/673/674 live stage cues & rehearsal; poetry readings and scripted multi-role dialogue await build)",
+  "slice": "Act II E3/E4 The Summer Show at cafe (Spec 670 live Story Loft stage cues, line choices & rehearsal in dist/world/loft.mjs; poetry forms, meter, ballad stanzas & multi-role scripts await build)",
   "world_home": "cafe",
   "families": [
     "E3-II",
@@ -40,8 +40,8 @@
     },
     "handle": {
       "status": "met",
-      "evidence": "Stage cue swapping, line selection, and playback run live in loft.mjs; poetry stanzas and multi-actor scripts await merge.",
-      "path": "dist/world/loft-core.mjs"
+      "evidence": "Stage cue ordering, line selection, and live puppet playback run interactively in dist/world/loft.mjs; poetry shelves, beat/rhyme tools, and multi-actor scripts in 276-summer-show.md await merge.",
+      "path": "dist/world/loft.mjs"
     },
     "demonstration": {
       "status": "met",
@@ -60,6 +60,6 @@
     }
   },
   "open_questions": [
-    "Story Loft stage rehearsal is live (dist/world/loft.mjs) with Ink dialogue wiring landing under Spec 682; confirm which Summer Show poem/performance cards fold in next."
+    "Story Loft stage rehearsal (Spec 670) is live in dist/world/loft.mjs with Ink dialogue wiring landing under Spec 682; confirm which Summer Show poem, ballad, and multi-actor performance benches fold in next."
   ]
 }

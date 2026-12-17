@@ -6,7 +6,7 @@
     "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
   },
   "verdict": "merge",
-  "slice": "Act II M5/M7 ribbon bench at Bramble's gate (Specs 624/678 live repeating-unit gate & bow reversal; Act II growing patterns & combinatorics await build)",
+  "slice": "Act II M5/M7 Ribbon Patterns at ribbon (Specs 624/678 live repeating-unit gate & bow reversal at Bramble's gate; Act II growing patterns, tables, linear sequences & combinatorics await build)",
   "world_home": "ribbon",
   "families": [
     "M7-II",
@@ -54,8 +54,8 @@
     },
     "lasts": {
       "status": "met",
-      "evidence": "Saved gate tunes (round.ribbons) and tail bows (round.story.bow) persist in farm saves and replay on return visits.",
-      "path": "dist/world/square.mjs"
+      "evidence": "Explicit gate ties persist the saved ribbon strip (round.ribbons); Pip's bow saves only the selected colour string (round.story.bow at dist/world/bow.mjs:483) while dist/world/bow.mjs:600-601 reconstructs the starting strip from round.ribbons or BRAMBLE_STRIP rather than persisting a folded composition.",
+      "path": "dist/world/bow.mjs"
     }
   },
   "open_questions": [

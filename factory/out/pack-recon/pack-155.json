@@ -6,7 +6,7 @@
     "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
   },
   "verdict": "fold",
-  "slice": "Act I S1 The Question Bench slice at farm (Observe and record: Question Bench: simple asking/observing (Act I\u2013II) through testing & changing your mind (Act IV\u2013V))",
+  "slice": "Act I S1 The Question Bench at farm (pairs beside Fair Test & garden benches for Act V Keeper inquiry preparation: testable questions, fair-test controls, repeat spread, correlation vs cause)",
   "world_home": "farm",
   "families": [
     "S1-I"
@@ -30,12 +30,12 @@
   "five_tests": {
     "need": {
       "status": "met",
-      "evidence": "The Question Bench: Spec 49's Act V asks the learner to originate a project: choose an intention, find a knowledge gap, plan an inquiry, make a first version, meet evidence, revise. It also says an open project \"cannot stand in for...",
+      "evidence": "Before proposing an open Act V Keeper project, explorers need clear habits to turn broad wonders into testable questions, justify fair-test controls, read noisy repeat spreads, and avoid reading correlation as cause.",
       "path": "docs/specs/155-question-bench.md"
     },
     "handle": {
       "status": "met",
-      "evidence": "Observe and record design in spec: - (a) From wonder to question. Six Wonder Board slips; tap one, then a mat: Watch it, Try it, Look it up or ask, Evidence can't settle it. Slips move back freely. The sharpening frame takes one...",
+      "evidence": "Sort wonder slips onto Watch/Try/Ask mats, place factor tokens with Keep-Why reasons, click Drop again to inspect spread vs middle on repeated trials, lock predictions before results, and assemble a My question card.",
       "path": "docs/specs/155-question-bench.md"
     },
     "demonstration": {
@@ -52,6 +52,6 @@
     }
   },
   "open_questions": [
-    "Confirm farm stop placement and Act I entry under carrier 'Observe and record' (planned revisits: Act II, Act IV, Act V)."
+    "Confirm farm stop placement beside the Fair Test bench and Act I entry under carrier 'Observe and record' (planned revisits: Act II, Act IV, Act V)."
   ]
 }

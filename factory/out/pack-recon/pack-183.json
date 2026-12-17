@@ -6,7 +6,7 @@
     "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
   },
   "verdict": "fold",
-  "slice": "Act I M5 The Stamp Drawer slice at farm (Order, repeat or predict: Stamp Drawer: sorting 2D shapes by properties)",
+  "slice": "Act I M7 The Stamp Drawer at farm (relocates standalone #post/stamps shape bench to the farm craft table: polygon properties, symmetry checks, circle radius/diameter, quadrilateral hierarchy)",
   "world_home": "farm",
   "families": [
     "M5-I"
@@ -32,12 +32,12 @@
   "five_tests": {
     "need": {
       "status": "met",
-      "evidence": "The Stamp Drawer: Shapes appear across the garden as things to fit, fold, flip and pave (specs 125, 126, 96). Nobody yet asks the question a classifier asks: what does this shape have, and which families does that put it in? This pack...",
+      "evidence": "Willowbank has never had its own postage stamps, so Dot opens a wooden drawer of blank cut stamps and challenges learners to classify and construct shapes by invariant geometric properties rather than tilt.",
       "path": "docs/specs/183-stamp-drawer.md"
     },
     "handle": {
       "status": "met",
-      "evidence": "Order, repeat or predict design in spec: (a) Stick and Clay Table, model stick-clay-v1. A tray of equal and unequal sticks and clay balls. Sticks join only end to end at a ball; a shape lights its name only when it closes. Build mode...",
+      "evidence": "Join equal/unequal sticks and clay balls on a turntable builder (including a 12-stick/8-ball cube frame) and measure 15 blank stamps using Count, Tick, Corner card, Slide ruler, Fold, and Turn property tools.",
       "path": "docs/specs/183-stamp-drawer.md"
     },
     "demonstration": {
@@ -54,6 +54,6 @@
     }
   },
   "open_questions": [
-    "Confirm farm stop placement and Act I entry under carrier 'Order, repeat or predict' (planned revisits: Act II, Act III)."
+    "Confirm adapting standalone Post Office stamp drawer (#post/stamps) onto the farm craft table (or beside ribbon/ferry) under carrier 'Order, repeat or predict' (planned revisits: Act II, Act III)."
   ]
 }

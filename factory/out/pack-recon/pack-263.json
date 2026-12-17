@@ -27,12 +27,12 @@
   "five_tests": {
     "need": {
       "status": "met",
-      "evidence": "Market Signs: Spelling & Word Study has 24 pinned topics, five of them named on main before this build-out; all five targets are \"not yet mapped\" in curriculum/topic-coverage.csv. Strand E1 (six-act strands) asks for alternative...",
+      "evidence": "Hand-painting signs at the market green reveals why words group by spelling families, why homophones depend on meaning, how prefixes and -ly/-ous/-ation endings join roots, and how guide words navigate a dictionary.",
       "path": "docs/specs/263-market-signs.md"
     },
     "handle": {
       "status": "met",
-      "evidence": "Library (E1 Spelling) design in spec: Every screen: Spelling rules usually work. A dictionary has the last word. No score, timer, lock or mastery label. Taps only; every drag has a tap equivalent. Choices are shown, not read aloud. -...",
+      "evidence": "Fill gapped signs by spelling family, place homophone tiles into picture sentences, attach prefixes and suffixes with four root-change tools (including doubled-letter join highlights), sort tricky word crates, and verify spellings in a five-page guide-word dictionary.",
       "path": "docs/specs/263-market-signs.md"
     },
     "demonstration": {
@@ -49,6 +49,7 @@
     }
   },
   "open_questions": [
-    "six-act-pack-map.json places Market Signs on the Library surface (Library (E1 Spelling)) with revisits [none]; confirm keeping Library-only vs adding a light world invitation."
-  ]
+    "six-act-pack-map places Market Signs on the Library surface (Library (E1 Spelling)); confirm keeping Library-only vs adding a light market-sign world prompt. Note Spec 669 adapted its stall dictionary pattern separately."
+  ],
+  "slice": "Library E1 Spelling — Market Signs at #words/signs (keep Library placement: spelling families, homophones, prefix/suffix root-change tools, tricky crates, guide-word dictionary)"
 }

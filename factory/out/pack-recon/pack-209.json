@@ -5,8 +5,8 @@
     "main": "2f03f7be78d094cb668219be70e11b3aa0267d1e",
     "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
   },
-  "verdict": "fold",
-  "slice": "Act I M5 Market Till slice at cafe (Pour, combine or pay: Market Till: coins, bills, making change & best buys)",
+  "verdict": "merge",
+  "slice": "Act I/II M1/M5/M7 Market Till at cafe (Specs 633/674 live penny/nickel payment & change checking in dist/world/orchard.mjs & dist/world/loft.mjs; $1-$20 bills, multi-item till tape & best buys await build)",
   "world_home": "cafe",
   "families": [
     "M5-I",
@@ -29,28 +29,31 @@
   "five_tests": {
     "need": {
       "status": "met",
-      "evidence": "Market Till: Money is partly built. Spec 57 (Coin Counter, workshop/coins, main) teaches four labeled US coins, coin count versus value, and two ways to pay one price up to 25\u00a2; it rules out dollars, decimals, notes and change. Spec...",
-      "path": "docs/specs/209-market-till.md"
+      "evidence": "Orchard stall customers and Story Loft bun buyers must pay exact prices or spot short/over change in a hurry (dist/world/orchard.mjs, dist/world/loft.mjs:289-365), while 209-market-till.md adds dollars with cents, bills, till totals, and unit-price best buys.",
+      "path": "dist/world/orchard.mjs"
     },
     "handle": {
       "status": "met",
-      "evidence": "Pour, combine or pay design in spec: Coins are spec 57's original schematic coins (penny 1\u00a2, nickel 5\u00a2, dime 10\u00a2, quarter 25\u00a2), reused through its exported pure helpers; bills are new original drawings ($1, $5, $10, $20), each labeled...",
-      "path": "docs/specs/209-market-till.md"
+      "evidence": "Interactive penny/nickel dishes allow adding/removing coins, checking payment/change, and counting on from price to paid (dist/world/orchard.mjs:103-135, dist/world/loft.mjs:289-365); $1 to $20 bills, 100c-for-$1 trades, and till tapes in 209-market-till.md remain proposed.",
+      "path": "dist/world/loft.mjs"
     },
     "demonstration": {
-      "status": "missing",
-      "evidence": "Proposal pack only; no built world slice yet supplies an optional worked example preserving the child's draft per Spec 666."
+      "status": "met",
+      "evidence": "Separate worked coin-counting examples run on isolated dishes at the orchard stall (dist/world/orchard.mjs:103-138) and Pip's bun tray (dist/world/loft.mjs:349-364) without altering the player's dish.",
+      "path": "dist/world/orchard.mjs"
     },
     "different_use": {
-      "status": "missing",
-      "evidence": "Proposal pack only; companion world slice at cafe and revisits (Act II) are not yet built."
+      "status": "met",
+      "evidence": "Reuses the same orchard-core offer() coin-change rule between seller change at the green and buyer checking at the Loft interval (dist/world/loft.mjs:289-365); multi-item receipts and dollar-bill tender await build.",
+      "path": "dist/world/loft.mjs"
     },
     "lasts": {
-      "status": "missing",
-      "evidence": "Proposal pack only; no cafe world persistence or next-day neighbour reaction is built yet."
+      "status": "met",
+      "evidence": "Sharing the market offer sets round.story.market = true across sleep and brings the orchard dish memory into Story Loft (dist/world/orchard.mjs:150-158, dist/world/loft.mjs:324-327).",
+      "path": "dist/world/orchard.mjs"
     }
   },
   "open_questions": [
-    "Confirm cafe stop placement and Act I entry under carrier 'Pour, combine or pay' (planned revisits: Act II)."
+    "Specs 633 (dist/world/orchard.mjs) and 674 (dist/world/loft.mjs) already implement penny/nickel payment, buyer/seller change checks, worked examples, and round.story.market persistence at cafe; confirm merging $1-$20 bills, 100c/$1 tags, and multi-item till tapes as a follow-up slice."
   ]
 }

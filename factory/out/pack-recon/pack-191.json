@@ -6,7 +6,7 @@
     "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
   },
   "verdict": "fold",
-  "slice": "Act II M2 Long Orders slice at ferry (Pour, combine or pay: Long Orders: multi-digit multiplication & division for river orders)",
+  "slice": "Act II M1/M2/M3 Long Orders at ferry (the Exchange Shed at Lake ferry: scaling by tens, multiplicative area rectangles, chunking division, five remainder meanings)",
   "world_home": "ferry",
   "families": [
     "M2-II",
@@ -45,12 +45,12 @@
   "five_tests": {
     "need": {
       "status": "met",
-      "evidence": "Long Orders: Spec 51 (Willow packing table, main) made full bags, loose envelopes and loaded trips from countable pictures, and named formal short division, written multiplication and decimal quotients as outside its scope. Spec 50...",
+      "evidence": "Multi-crate river-exchange shipments outgrow small single-bag packing desks, needing learners to scale facts by powers of ten, split area-model partial products, and match division remainders to what happens on the dock.",
       "path": "docs/specs/191-long-orders.md"
     },
     "handle": {
       "status": "met",
-      "evidence": "Pour, combine or pay design in spec: (a) Tens Shelf, model tens-shelf-v1. Jar bundles of ten and trays of a hundred over a place-value chart running thousands to ten-thousandths. The child builds a known fact as single jars, taps Swap...",
+      "evidence": "Swap single jars into ten-bundles on a fixed-point column chart, transform jar arrays (turn/cut/regroup/halve-and-double), split multi-digit area trays beside column products, and subtract divisor chunks selecting one of five remainder outcomes.",
       "path": "docs/specs/191-long-orders.md"
     },
     "demonstration": {
@@ -67,6 +67,6 @@
     }
   },
   "open_questions": [
-    "Confirm ferry stop placement and Act II entry under carrier 'Pour, combine or pay' (planned revisits: Act III, Act IV)."
+    "Confirm ferry Exchange Shed placement and Act II entry under carrier 'Pour, combine or pay' (planned revisits: Act III, Act IV)."
   ]
 }

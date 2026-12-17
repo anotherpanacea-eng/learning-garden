@@ -6,7 +6,7 @@
     "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
   },
   "verdict": "fold",
-  "slice": "Act II E2 Then, Now and Next slice at farm (Observe and record: Then, Now and Next: verb tenses in the town\u2019s weather log)",
+  "slice": "Act II E2 Then, Now and Next at farm (adapts #library/tenses into the farm's Willowbank Weather logbook: simple past/present/future, progressive, present perfect, tense consistency)",
   "world_home": "farm",
   "families": [
     "E2-II"
@@ -24,12 +24,12 @@
   "five_tests": {
     "need": {
       "status": "met",
-      "evidence": "Then, Now and Next: Grammar & Punctuation has 75 pinned English topics; the seven targets below are all \"not yet mapped\" in curriculum/topic-coverage.csv, and no spec names them. Strand E2 asks for tense in E2-II (clauses, pronouns,...",
+      "evidence": "Drafting Willowbank's weather log across past storms, ongoing rain, and upcoming forecasts leaves writers unsure when to pick simple past, progressive, or 'has rained', or how to hold one verb tense steady across an entry.",
       "path": "docs/specs/260-then-now-and-next.md"
     },
     "handle": {
       "status": "met",
-      "evidence": "Observe and record design in spec: Every screen: These are made-up log entries. The verbs work like real English. No score, timer, lock or mastery label. Drags have tap equivalents. No free-text entry. - (a) The Log Desk (Sprout,...",
+      "evidence": "Place past, progressive, future, and present-perfect verbs onto a Log Line visual timeline, construct be + -ing action contrasts, sort twenty irregular past verbs onto four family shelves, and tap unintended tense slips inside weather entries.",
       "path": "docs/specs/260-then-now-and-next.md"
     },
     "demonstration": {
@@ -46,6 +46,6 @@
     }
   },
   "open_questions": [
-    "Confirm farm stop placement and Act II entry under carrier 'Observe and record' (planned revisits: Act III)."
+    "Adapts standalone #library/tenses to the farm stop alongside the weather log and Seedlings garden; confirm Act II entry under carrier 'Observe and record' (planned revisits: Act III)."
   ]
 }

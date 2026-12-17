@@ -24,12 +24,12 @@
   "five_tests": {
     "need": {
       "status": "met",
-      "evidence": "One Seed, Many Words: Spelling & Word Study has 24 pinned English topics, Grammar & Punctuation 75 and Vocabulary 21; all six targets below are \"not yet mapped\" in curriculum/topic-coverage.csv, and no spec names them. Strand E1 asks for...",
+      "evidence": "Tending word-garden beds raises everyday spelling questions whenever adding plural or verb endings changes a base word by dropping e, swapping y to i, doubling a final letter, or requiring an irregular form.",
       "path": "docs/specs/254-one-seed-many-words.md"
     },
     "handle": {
       "status": "met",
-      "evidence": "Library (E1/E2 Word study) design in spec: Every screen: Spelling rules usually work. A dictionary has the last word. No score, timer, lock or mastery label. Taps only; a word grows as a picture of more than one, or of the action. Wrong...",
+      "evidence": "Attach -s, -es, and y-to-i plural tiles onto illustrated seed packets, apply four joining tools (no change, snip e, swap y, double it) that show why mismatches break the rule, pair odd plurals, and undo endings back to roots.",
       "path": "docs/specs/254-one-seed-many-words.md"
     },
     "demonstration": {
@@ -46,6 +46,7 @@
     }
   },
   "open_questions": [
-    "six-act-pack-map.json places One Seed, Many Words on the Library surface (Library (E1/E2 Word study)) with revisits [Act II]; confirm keeping Library-only vs adding a light world invitation."
-  ]
+    "six-act-pack-map places One Seed, Many Words on the Library surface (Library (E1/E2 Word study)) with Act II revisits; confirm keeping Library-only vs adding a light world invitation."
+  ],
+  "slice": "Library E1/E2 Word study — One Seed, Many Words at #words/endings (keep Library placement: -s/-es/y-to-i plurals, verb/adjective endings, 4 root-change rules, odd plurals, root peeling)"
 }

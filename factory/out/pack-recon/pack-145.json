@@ -6,7 +6,7 @@
     "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
   },
   "verdict": "fold",
-  "slice": "Act I S5 The Baker's Window slice at cafe (Pour, combine or pay: Baker\u2019s Window: reversible vs irreversible changes during baking)",
+  "slice": "Act I S5 The Baker's Window at cafe (adapts #science/bakery beside Willowbank café counter: reversible vs irreversible baking changes, closed-jar conservation, separating mixtures)",
   "world_home": "cafe",
   "families": [
     "S5-I"
@@ -30,12 +30,12 @@
   "five_tests": {
     "need": {
       "status": "met",
-      "evidence": "The Baker's Window: The strand map lists \"material properties, mixtures and reversible/irreversible changes\" as missing (strand map \u00a714), and S5 (Matter and materials, 40 source topics in the pinned Marble map) has only the Water Lab's...",
+      "evidence": "Pip worries the warm windowsill sun will melt the Keeper's drying pages and Bramble thinks dissolved sugar vanishes, prompting a back-counter matter bench to separate melting, dissolving, and baking.",
       "path": "docs/specs/145-bakers-window.md"
     },
     "handle": {
       "status": "met",
-      "evidence": "Pour, combine or pay design in spec: Every screen shows the line: These are simplified pictures. Real materials can behave differently. The bench has no score, timer, lock or mastery label.",
+      "evidence": "Tap or drag seven material case cards onto Warm, Cool, Stir, and Bake stations, sort Can be undone vs Can't be undone with evidence chips, weigh closed vs open salt-water jars, and order sieve/filter/evaporate tools.",
       "path": "docs/specs/145-bakers-window.md"
     },
     "demonstration": {
@@ -52,6 +52,6 @@
     }
   },
   "open_questions": [
-    "Confirm cafe stop placement and Act I entry under carrier 'Pour, combine or pay' (planned revisits: Act II)."
+    "Confirm cafe stop placement (adapting #science/bakery to Willowbank's bakery/café counter) and Act I entry under carrier 'Pour, combine or pay' (planned revisits: Act II, Act V)."
   ]
 }

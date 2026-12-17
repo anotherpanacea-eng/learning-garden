@@ -6,7 +6,7 @@
     "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
   },
   "verdict": "fold",
-  "slice": "Act II S2 Who Eats What slice at marsh (Observe and record: Who Eats What: food chains, sunlight energy & changed habitats)",
+  "slice": "Act II S3 Who Eats What at marsh (Feeding Board beside Old marsh: food-plate diet sorting, animal/human habitat changes, structure-function arguments, Sun energy trace, persistent-toxin ledger)",
   "world_home": "marsh",
   "families": [
     "S2-II",
@@ -31,12 +31,12 @@
   "five_tests": {
     "need": {
       "status": "met",
-      "evidence": "Who Eats What: The Living Garden has one built food arrow (66, living/food) and a fork board (88). Drafts cover food webs and energy loss (151), plant parts and photosynthesis (149), classification (175), skeletons (159) and energy...",
+      "evidence": "Classifying valley animals by actual diet plates, testing how organisms alter habitats, constructing claim-evidence-reasoning explanations for body parts, and tracing meal energy back to sunlight close key food-chain gaps beside Old marsh.",
       "path": "docs/specs/232-who-eats-what.md"
     },
     "handle": {
       "status": "met",
-      "evidence": "Observe and record design in spec: (a) Who Eats What? Fourteen animal cards, each with a drawn food plate as evidence, sort into Herbivore (plants), Carnivore (animals) and Omnivore (both). Cards can move freely; the reply asks the...",
+      "evidence": "Sort fourteen illustrated animal food plates into Herbivore/Carnivore/Omnivore with teeth-shape clues, pair before-and-after habitat changes with because chips, assemble 3-tile structure arguments, and trace food chains back to dashed sunlight links.",
       "path": "docs/specs/232-who-eats-what.md"
     },
     "demonstration": {

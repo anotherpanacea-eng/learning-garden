@@ -6,7 +6,7 @@
     "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
   },
   "verdict": "fold",
-  "slice": "Act I M5 The Grain Loft slice at mill (Pour, combine or pay: Grain Loft: 3D solids, faces & volume)",
+  "slice": "Act I M5/M7 The Grain Loft at mill (top loft above Brook mill: 3-D solid surfaces, 2-D face prints, V-E-F tallies, cross-section slices, layered unit-cube volume)",
   "world_home": "mill",
   "families": [
     "M5-I"
@@ -35,12 +35,12 @@
   "five_tests": {
     "need": {
       "status": "met",
-      "evidence": "The Grain Loft: Geometry and measurement have many pinned Marble topics about solids and volume, and almost none are taught. Proposed spec 126 (the Shape Bench, draft PR 128) folds cube nets and names the card flat and the box solid,...",
+      "evidence": "Seed blocks, crates, cones, and tins hoisted into the mill's Grain Loft raise questions about which surfaces roll or stack, how flat faces identify hidden solids, what cross-section slices show, and how layered cubes determine volume.",
       "path": "docs/specs/184-grain-loft.md"
     },
     "handle": {
       "status": "met",
-      "evidence": "Pour, combine or pay design in spec: (a) The Rolling Plank, model loft-solids-v1. Seven loft solids (ball, seed block, crate, tin bin, grain scoop, dovecote roof, cheese wedge) on a plank the child tips. Each solid can be turned so a...",
+      "evidence": "Turn seven loft solids on a tipping plank to predict roll/slide/stay, stamp faces into flour trays, mark faces/edges/vertices on a rotating beam, cut solids to inspect glowing cross-sections, and stack 1 to 6 unit-cube layers.",
       "path": "docs/specs/184-grain-loft.md"
     },
     "demonstration": {
@@ -57,6 +57,6 @@
     }
   },
   "open_questions": [
-    "Confirm mill stop placement and Act I entry under carrier 'Pour, combine or pay' (planned revisits: Act III)."
+    "Confirm mill top-loft placement alongside Brook mill's hoist and bridge, and Act I entry under carrier 'Pour, combine or pay' (planned revisits: Act III)."
   ]
 }

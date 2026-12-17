@@ -6,7 +6,7 @@
     "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
   },
   "verdict": "fold",
-  "slice": "Act II E1 Whose Parcel? slice at vadoalto (Inspect a source: Whose Parcel?: contractions & possessive apostrophes on post labels)",
+  "slice": "Act II E1/E2 Whose Parcel? at vadoalto (adapts standalone Post Office route #post/whose to Vadoalto's river-exchange parcel counter: folded contractions, singular/plural possessives vs plain plurals)",
   "world_home": "vadoalto",
   "families": [
     "E1-II",
@@ -27,12 +27,12 @@
   "five_tests": {
     "need": {
       "status": "met",
-      "evidence": "Whose Parcel?: The six targets span three Marble domains (Phonics & Word Reading, Spelling & Word Study, Grammar & Punctuation). All six are \"not yet mapped\" in curriculum/topic-coverage.csv and named nowhere under docs/ on main....",
+      "evidence": "River-exchange parcel labels and market signs confuse readers when apostrophes are missing or misplaced, requiring children to separate contracted words from singular, regular-plural, and irregular-plural possession.",
       "path": "docs/specs/256-whose-parcel.md"
     },
     "handle": {
       "status": "met",
-      "evidence": "Inspect a source design in spec: Every screen: The apostrophe is a small mark with a big job. Try any tile. Nothing here is scored. No score, timer, lock or mastery label. Drags have tap equivalents; tiles are at least 44 px; every word...",
+      "evidence": "Tap dropped letters on strips to fold contractions and hear Pip read markless 'Ill/I'll' lines aloud, place owner + apostrophe + s tiles onto pictured one- vs many-owner parcels, and sort signs across Just more than one, Belongs to one, and Belongs to many.",
       "path": "docs/specs/256-whose-parcel.md"
     },
     "demonstration": {
@@ -49,6 +49,6 @@
     }
   },
   "open_questions": [
-    "Confirm vadoalto stop placement and Act II entry under carrier 'Inspect a source' (planned revisits: Act III)."
+    "Adapts standalone Post Office #post/whose onto Vadoalto's river-exchange parcel counter (valley.json vadoalto) in Act II under carrier 'Inspect a source' (planned revisits: Act III)."
   ]
 }

@@ -6,8 +6,8 @@
     "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
   },
   "verdict": "fold",
-  "slice": "Act I E3 Re-shelving the Library slice at ferry (Inspect a source: Re-shelving the Library: book parts, main topics & author purpose)",
-  "world_home": "ferry",
+  "slice": "Act I/II E1/E3 Re-shelving the Library at cafe (adapts #library/shelves beside Willowbank's Library door: book roles/parts, main topics, note tables, linking words, author purpose)",
+  "world_home": "cafe",
   "families": [
     "E3-I",
     "E1-I"
@@ -28,12 +28,12 @@
   "five_tests": {
     "need": {
       "status": "met",
-      "evidence": "Re-shelving the Library: Reading Comprehension has 72 pinned topics; the build-out inventory found 53 named nowhere on main. All eight targets below are \"not yet mapped\" in curriculum/topic-coverage.csv and appear in no spec, companion...",
+      "evidence": "Unpacking damp books beside the Library door lets young readers learn what title pages, tables of contents, glossaries, and indexes do, pull main topics and short table notes, trace cause links, and spot an author's purpose.",
       "path": "docs/specs/257-reshelving-the-library.md"
     },
     "handle": {
       "status": "met",
-      "evidence": "Inspect a source design in spec: Every book screen offers read-aloud and the three lengths. No score, timer, lock or mastery label. Drags have tap equivalents; nothing is typed. - (a) The Wet Shelves (Sprout). Seven covers onto three...",
+      "evidence": "Sort seven covers onto story/poem/fact shelves identifying author vs illustrator, tap structural parts inside turnable sample books, match key details to main topics, place supplied note cards in tables, and hunt order/cause link words.",
       "path": "docs/specs/257-reshelving-the-library.md"
     },
     "demonstration": {
@@ -50,6 +50,6 @@
     }
   },
   "open_questions": [
-    "Confirm ferry stop placement and Act I entry under carrier 'Inspect a source' (planned revisits: Act II)."
+    "Adapts standalone #library/shelves onto Willowbank (cafe) beside the Library door entrance; confirm Act I/II entry under carrier 'Inspect a source' (planned revisits: Act II)."
   ]
 }

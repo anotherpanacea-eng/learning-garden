@@ -50,12 +50,12 @@
   "five_tests": {
     "need": {
       "status": "met",
-      "evidence": "Pairs and Bonds: Early number is the most built part of Learning Garden. The Number Garden's Picnic Clearing already asks 8 + 5 and 17 \u2212 8 by making ten (broad-content.mjs, specs 15-21 and 27); the gathering activity (spec 50) points...",
+      "evidence": "Young explorers at the duck pond need visual ways to compare unequal groups one-to-one without counting, split wholes into all addition/subtraction bond families, and read '=' as balance rather than 'answer next'.",
       "path": "docs/specs/210-pairs-and-bonds.md"
     },
     "handle": {
       "status": "met",
-      "evidence": "Library (M1/E1 Foundations) design in spec: (a) Duck Count, model duck-count-v1. Up to 20 ducks on the bank in one of four arrangements. A made-up model: a tapped duck moves to a nest and cannot be tapped again; arrangements are...",
+      "evidence": "Tap ducks into two ten-frame nests, stretch one-to-one pairing ropes while spreading or bunching ducks, split fixed flocks across lily pads to build four-fact families, hop numbered stepping stones, and reveal missing leaf-hidden parts.",
       "path": "docs/specs/210-pairs-and-bonds.md"
     },
     "demonstration": {
@@ -72,6 +72,7 @@
     }
   },
   "open_questions": [
-    "six-act-pack-map.json places Pairs and Bonds on the Library surface (Library (M1/E1 Foundations)) with revisits [none]; confirm keeping Library-only vs adding a light world invitation."
-  ]
+    "six-act-pack-map places Pairs and Bonds on the Library surface (Library (M1/E1 Foundations)) with no scheduled revisits; confirm keeping Library-only vs adding a light world pond invitation."
+  ],
+  "slice": "Library M1/E1 Foundations — Pairs and Bonds at #garden/pond (keep Library placement: Duck Count, Pairing Rope conservation, Duck Raft splits, Stepping Stones, Pond Stories)"
 }

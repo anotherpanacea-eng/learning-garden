@@ -6,7 +6,7 @@
     "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
   },
   "verdict": "fold",
-  "slice": "Act I M3 Fair Shares slice at cafe (Pour, combine or pay: Fair Shares: fractions as numbers from halves to equivalence)",
+  "slice": "Act I M3/M5 Fair Shares at cafe (pie counter at Willowbank café: equal-area cuts across shapes, fractions of sets/wholes, 0 to 3 fraction line, same-denominator comparisons, quarter-inch plot)",
   "world_home": "cafe",
   "families": [
     "M3-I",
@@ -63,12 +63,12 @@
   "five_tests": {
     "need": {
       "status": "met",
-      "evidence": "Fair Shares: Learning Garden already makes halves and quarters of one loaf and of 12 buns (spec 43, cafe/sharing), builds equal spaces on a 0-2 ribbon line with halves, thirds, quarters and sixths, past 1 to 5/4 (spec 52,...",
+      "evidence": "Sharing tarts, pies, and breadsticks fairly at the café counter calls for judging equal shares by area rather than identical shape, placing fractions past 1 on a line, scaling recipes, and plotting quarter-inch measurements.",
       "path": "docs/specs/196-fair-shares.md"
     },
     "handle": {
       "status": "met",
-      "evidence": "Pour, combine or pay design in spec: (a) Cut Board, model fair-cut-v1. A square tart (4 \u00d7 4 grid), a round pie and a 3 \u00d7 4 tray bake. The child places straight cuts from a set of authored guide lines (edge to edge, corner to corner,...",
+      "evidence": "Place straight cuts across gridded tarts and round pies with area-square checks, deal buns and whole pies on share trays, step unit fractions along a 0 to 3 counter line, re-cut bars to common multiples, and stack breadstick lengths on a line plot.",
       "path": "docs/specs/196-fair-shares.md"
     },
     "demonstration": {
@@ -85,6 +85,6 @@
     }
   },
   "open_questions": [
-    "Confirm cafe stop placement and Act I entry under carrier 'Pour, combine or pay' (planned revisits: Act II, Act III, Act IV)."
+    "Confirm cafe pie-counter placement and Act I entry under carrier 'Pour, combine or pay' (planned revisits: Act II, Act III, Act IV)."
   ]
 }

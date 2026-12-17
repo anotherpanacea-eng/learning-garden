@@ -6,7 +6,7 @@
     "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
   },
   "verdict": "fold",
-  "slice": "Act I S5 The Mending Shed slice at farm (Measure and fit: Mending Shed: storm-repair materials (Act V revisit/split for Reactivity Series))",
+  "slice": "Act I S5 The Mending Shed at farm (Hob's barn floor at the farm: object vs material, piece conservation, shape-change testing, choosing material properties for town repairs)",
   "world_home": "farm",
   "families": [
     "S5-I"
@@ -28,12 +28,12 @@
   "five_tests": {
     "need": {
       "status": "met",
-      "evidence": "The Mending Shed: The strand map's S5-I family (\"material properties vs object; choose/test a material\") has no activity. Of the 40 pinned Marble Matter & Materials topics, drafts cover changes, dissolving and separating (spec 145),...",
+      "evidence": "Storm-broken buckets, gates, and window frames pile up in Hob's barn, asking children to separate what an object is from what it is made of and test which material properties fit each repair.",
       "path": "docs/specs/167-mending-shed.md"
     },
     "handle": {
       "status": "met",
-      "evidence": "Measure and fit design in spec: Every bench shows: These are simplified pictures. Real materials can behave differently. No score, timer, lock or mastery label; every drag has a tap equivalent. (a) The Mending Pile. Twelve object cards...",
+      "evidence": "Tag objects with multi-material chips, take apart and reassemble a 9-piece gate preserving total count, predict-then-test six samples under squash/bend/stretch/twist, and fit waterproof or transparent materials to five jobs with reason chips.",
       "path": "docs/specs/167-mending-shed.md"
     },
     "demonstration": {
@@ -50,6 +50,6 @@
     }
   },
   "open_questions": [
-    "Confirm farm stop placement and Act I entry under carrier 'Measure and fit' (planned revisits: Act II, Act V)."
+    "Confirm farm stop placement at Hob's barn beside the farm and Act I entry under carrier 'Measure and fit' (planned revisits: Act II, Act V)."
   ]
 }

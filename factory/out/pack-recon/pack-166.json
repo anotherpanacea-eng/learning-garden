@@ -6,7 +6,7 @@
     "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
   },
   "verdict": "fold",
-  "slice": "Act I S3 The Valley Animal Book slice at farm (Observe and record: Valley Animal Book: local homes, nocturnal life & care after the storm)",
+  "slice": "Act I S4 The Valley Animal Book at farm (adapts #living/valley into the farm's blank Who came back? field book: animal shelters, night senses, communication channels, conservation vs invasives)",
   "world_home": "farm",
   "families": [
     "S3-I"
@@ -25,12 +25,12 @@
   "five_tests": {
     "need": {
       "status": "met",
-      "evidence": "The Valley Animal Book: Animals of the World has 28 pinned topics and no declared reference in curriculum/topic-coverage.csv. Draft 144 claims Animals Everywhere and Migration; drafts 150, 151 and 161 own insects and the waggle dance,...",
+      "evidence": "After the storm, the librarian opens a blank 'Who came back?' field book to chronicle which shelters, night adaptations, animal signals, wild/farm roles, and conservation helps valley wildlife depends on.",
       "path": "docs/specs/166-valley-animal-book.md"
     },
     "handle": {
       "status": "met",
-      "evidence": "Observe and record design in spec: (a) Home Finder. Eight animal cards, eight home cutaways (Sprout set: four). Tap an animal, then a home. A match opens the cutaway (animal inside, young where that home raises them) and asks What does...",
+      "evidence": "Match animals to shelter cutaways with job chips, toggle Day/Night in a valley scene, sequence four-part signal chains (testing a Daylight wash-out), sort Wild/Farm/Pet with because chips, and pair Red List threats with habitat protections.",
       "path": "docs/specs/166-valley-animal-book.md"
     },
     "demonstration": {
@@ -47,6 +47,6 @@
     }
   },
   "open_questions": [
-    "Confirm farm stop placement and Act I entry under carrier 'Observe and record' (planned revisits: Act II, Act III)."
+    "Confirm farm stop placement for the Who came back? valley field book and Act I entry under carrier 'Observe and record' (planned revisits: Act II, Act III)."
   ]
 }

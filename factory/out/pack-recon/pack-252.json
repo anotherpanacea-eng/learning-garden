@@ -24,12 +24,12 @@
   "five_tests": {
     "need": {
       "status": "met",
-      "evidence": "Pip's Library Cushions: Phonics & Word Reading has 23 pinned English topics; the build-out inventory found 14 named nowhere on main. All six targets below are \"not yet mapped\" in curriculum/topic-coverage.csv. Strand E1 (six-act...",
+      "evidence": "New readers moving past single digraphs need short decodable books to reread aloud alongside unscored support for tricky sight-word parts, compound patches, root-word affixes, syllable splits, and unfamiliar long words.",
       "path": "docs/specs/252-pips-library-cushions.md"
     },
     "handle": {
       "status": "met",
-      "evidence": "Library (E1 Word reading) design in spec: Every bench screen: Nothing here listens or times you. Read to a grown-up if you like. No score, timer, lock or mastery label. Taps only; nothing is dragged. A grown-up may read any sentence;...",
+      "evidence": "Open three short books for zero-score Read it again sessions, fit missing sight tiles into sentences showing tricky parts, split compound cushion seams, peel endings off base words, clap syllable chunks, and step a four-stage puzzle-word ladder.",
       "path": "docs/specs/252-pips-library-cushions.md"
     },
     "demonstration": {
@@ -46,6 +46,7 @@
     }
   },
   "open_questions": [
-    "six-act-pack-map.json places Pip's Library Cushions on the Library surface (Library (E1 Word reading)) with revisits [Act II]; confirm keeping Library-only vs adding a light world invitation."
-  ]
+    "six-act-pack-map places Pip's Library Cushions on the Library surface (Library (E1 Word reading)) with Act II revisits; confirm keeping Library-only vs adding a cozy reading-cushion world prompt."
+  ],
+  "slice": "Library E1 Word reading — Pip's Library Cushions at #library/reading (keep Library placement: decodable reread shelf, tricky-part sight lamps, compound/syllable splits, puzzle-word ladder)"
 }

@@ -6,7 +6,7 @@
     "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
   },
   "verdict": "fold",
-  "slice": "Act I E5 Supper-Table Talk slice at cafe (Rehearse and project: Supper-Table Talk: speaking, listening, turns & retelling)",
+  "slice": "Act I E5 Supper-Table Talk at cafe (Willowbank café table: sensory description, wondering aloud, fitted opinion reasons, turn-taking with Ember's spoon, ordered retelling)",
   "world_home": "cafe",
   "families": [
     "E5-I"
@@ -23,12 +23,12 @@
   "five_tests": {
     "need": {
       "status": "met",
-      "evidence": "Supper-Table Talk: Speaking & Listening has 21 pinned topics and three named on main; all six targets below are \"not yet mapped\" in curriculum/topic-coverage.csv and named in no spec. Strand E5-I asks for \"listen, ask questions, explain...",
+      "evidence": "Gathering at the café supper table gives young children a playful reason to describe objects clearly, try out 'I wonder' questions, match reasons to opinions cleanly, pass speaking turns, and retell events in order.",
       "path": "docs/specs/253-supper-table-talk.md"
     },
     "handle": {
       "status": "met",
-      "evidence": "Rehearse and project design in spec: Every talk card shows: Say it out loud with a grown-up, a sibling or a friend. Nothing is recorded. Cards, choices and feedback have read-aloud through the caf\u00e9's existing optional narration (spec...",
+      "evidence": "Draw folded talk cards from a table tin, follow five-finger noticing clues on illustrated Guess-the-Thing cards, match opinion claims with fitting because facts, pass Ember's talking spoon across three turns, and sequence five market-day retelling cards.",
       "path": "docs/specs/253-supper-table-talk.md"
     },
     "demonstration": {
@@ -45,6 +45,6 @@
     }
   },
   "open_questions": [
-    "Confirm cafe stop placement and Act I entry under carrier 'Rehearse and project' (planned revisits: Act II, Act VI)."
+    "Confirm cafe supper-table placement and Act I entry under carrier 'Rehearse and project' (planned revisits: Act II, Act VI)."
   ]
 }

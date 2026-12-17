@@ -6,7 +6,7 @@
     "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
   },
   "verdict": "fold",
-  "slice": "Act II M6 Reading the Record slice at mill (Observe and record: Reading the Record: sorting, tables, charts & scatter graphs)",
+  "slice": "Act II M6 Reading the Record at mill (the stone Record Room behind Brook mill: two-rule sorting, scaled charts/pictograms, boat timetables, river-level line graphs)",
   "world_home": "mill",
   "families": [
     "M6-II",
@@ -37,12 +37,12 @@
   "five_tests": {
     "need": {
       "status": "met",
-      "evidence": "Reading the Record: Ten pinned Data & Statistics and Measurement topics have no reference and no claim: organizing and interpreting categorical data, reading tables and timetables, scaled bar graphs and line graphs for change, the full...",
+      "evidence": "The old Keeper's stone Record Room behind the mill holds shells, market-boat timetables, and past river readings kept by others, asking explorers to read two-way tables, scaled charts, and line graphs without misreading correlation as cause.",
       "path": "docs/specs/203-reading-the-record.md"
     },
     "handle": {
       "status": "met",
-      "evidence": "Observe and record design in spec: (a) Sorting Tray, model sort-tray-v1. Fifteen picture cards (6 shells, 4 buttons, 3 feathers, a spoon, a brass key) and baskets. A made-up model: fifteen authored finds; every find goes in exactly one...",
+      "evidence": "Sort fifteen finds into two-rule 2x2 grids, align ruler plots in whole inches and eighths, trace boat timetables with row/column fingers, compare 5-scale bars and 10-scale pictograms, and place Estimate between markers on river line graphs.",
       "path": "docs/specs/203-reading-the-record.md"
     },
     "demonstration": {
@@ -59,6 +59,6 @@
     }
   },
   "open_questions": [
-    "Confirm mill stop placement and Act II entry under carrier 'Observe and record' (planned revisits: Act IV, Act V)."
+    "Confirm mill Record Room placement and Act II entry under carrier 'Observe and record' (planned revisits: Act IV, Act V)."
   ]
 }

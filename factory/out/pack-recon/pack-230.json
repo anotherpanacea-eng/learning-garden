@@ -6,7 +6,7 @@
     "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
   },
   "verdict": "fold",
-  "slice": "Act II S3 Small and Many slice at woods (Observe and record: Small and Many: minibeasts & insects in the valley)",
+  "slice": "Act II S3 Small and Many at woods (Log Pile Path in North woods: micro-habitats & gentle handling, insect proportions & size records, exoskeleton molts, mouthpart tools, pollinator crop reliance)",
   "world_home": "woods",
   "families": [
     "S3-II",
@@ -32,12 +32,12 @@
   "five_tests": {
     "need": {
       "status": "met",
-      "evidence": "Small and Many: Of the 22 pinned Insects & Minibeasts topics, specs 62, 65, 116 and 150 hold the leg key, one butterfly's stages, the garden key and the insect body plan, life cycles, hive, dance, pollen path, camouflage and threats....",
+      "evidence": "Explorers lifting logs along the woods path need practice caring for damp-loving minibeasts, understanding why insects have so many species, comparing size-scaled jump records, and seeing how insects molt and pollinate.",
       "path": "docs/specs/230-small-and-many.md"
     },
     "handle": {
       "status": "met",
-      "evidence": "Observe and record design in spec: Every screen with a model says \"A made-up model\" and its model line. No score, timer, lock or mastery label. Drags have tap equivalents. (a) Under the Log. Lift and Look: a garden cross-section with...",
+      "evidence": "Brush aside logs cleanly and return woodlice to shade, count legs/body parts to sort minibeasts, scale model flea jumps by body length, fit beetle/butterfly/fly mouthparts to feeding ways, and step through a four-stage nymph molt strip.",
       "path": "docs/specs/230-small-and-many.md"
     },
     "demonstration": {
@@ -54,6 +54,6 @@
     }
   },
   "open_questions": [
-    "Confirm woods stop placement and Act II entry under carrier 'Observe and record' (planned revisits: Act III)."
+    "Confirm North woods stop placement and Act II entry under carrier 'Observe and record' (planned revisits: Act III)."
   ]
 }

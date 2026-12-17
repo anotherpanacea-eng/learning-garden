@@ -6,7 +6,7 @@
     "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
   },
   "verdict": "fold",
-  "slice": "Act I M1 The Hundreds House slice at farm (Pour, combine or pay: Hundreds House: place value to 1000)",
+  "slice": "Act I M1/M2 The Hundreds House at farm (adapts #numbers/storehouse beside the farm's orchard gate: ten-for-a-hundred packing, zero placeholders, number words to 1000, scaled lines)",
   "world_home": "farm",
   "families": [
     "M1-I"
@@ -38,12 +38,12 @@
   "five_tests": {
     "need": {
       "status": "met",
-      "evidence": "The Hundreds House: Number Representation & Place Value is the game's best-served math domain below 100: Bundle Exchange (numbers/exchange) wraps ten ones into a ten and back, and Write the Same Sum moves a pictured new ten into a...",
+      "evidence": "Packing loose seeds into tens packets and hundreds boxes at the orchard-gate storehouse asks children to see why empty-place zeros matter, read and write three-digit number words, and place hundreds on a scaled line.",
       "path": "docs/specs/211-hundreds-house.md"
     },
     "handle": {
       "status": "met",
-      "evidence": "Pour, combine or pay design in spec: (a) Packing Table, model packing-table-v1. A fixed collection of seed counters, packets and boxes. Pack ten seeds (recap of spec 53, one tap) and Pack ten packets, the new move: ten packet icons...",
+      "evidence": "Wrap 10 seeds into packets and 10 packets into boxes while tapping glowing zero placeholders, match four-pane seed/word/numeral/expanded labels, trigger 100-rollover cards on a counting shelf, and plant flags along 0 to 1000 lines.",
       "path": "docs/specs/211-hundreds-house.md"
     },
     "demonstration": {
@@ -60,6 +60,6 @@
     }
   },
   "open_questions": [
-    "Confirm farm stop placement and Act I entry under carrier 'Pour, combine or pay' (planned revisits: Act II)."
+    "Confirm farm stop placement (adapting #numbers/storehouse beside the orchard gate and farm garden) and Act I entry under carrier 'Pour, combine or pay' (planned revisits: Act II)."
   ]
 }
