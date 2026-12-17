@@ -2,7 +2,7 @@
 
 Covers all 24 replies in [spec 677 §4a](../specs/677-whale-globe.md#4a-all-24-replies), plus each card's need line. Checked 2026-12-17 by Claude Opus against public sources from government science agencies, polar research bodies, museums and conservation organisations. It covers facts only. Photograph licences, credits and crops are a separate pre-build check (§9), not this one. A cell marked **uncertain** has a named source but a caveat the build or a specialist should look at before the copy is final.
 
-Pins, as placed in §4 step 3: **Ocean**, the warm tropical Pacific by Hawaii. **North**, cold Arctic water and the edge of the sea ice. **Antarctic**, the ice and the sea around it. **Canopy**, the Amazon rainforest.
+Pins, as amended in §4 step 3 at `09aa73fb`: **Ocean**, the warm tropical Pacific by Hawaii. **North**, from the Canadian Atlantic up to Arctic sea ice. **Antarctic**, the ice, including the sea beside it. **Canopy**, the Amazon rainforest.
 
 ## Sources
 
@@ -23,7 +23,7 @@ Pins, as placed in §4 step 3: **Ocean**, the warm tropical Pacific by Hawaii. *
 
 | Card | Pin | Fit in §4a | Basis | Status |
 | --- | --- | --- | --- | --- |
-| Humpback | Ocean | Fits | N-HS (Hawaii is the North Pacific calving ground), N-HW (crosses open ocean) | Supported |
+| Humpback | Ocean | Fits, in winter, in the warm shallows near Hawaii | N-HS (Hawaii is the North Pacific winter calving ground) | Supported |
 | Humpback | North | Fits, in summer, in the sea | N-HW (high-latitude summer feeding). North Pacific humpbacks feed mainly off Alaska and British Columbia. Atlantic humpbacks reach Arctic seas. | **Uncertain on wording.** Supported for cold northern seas, but humpbacks are rarely at the literal ice edge. The reply's "not on the ice" keeps it true. |
 | Humpback | Antarctic | Fits, in the southern summer, in the sea | AAP-HW | Supported |
 | Humpback | Canopy | No (whale question) | N-HW (marine only) | Supported |
@@ -36,7 +36,7 @@ Pins, as placed in §4 step 3: **Ocean**, the warm tropical Pacific by Hawaii. *
 | Emperor penguin | Antarctic | Fits, chicks raised on ice in winter | NHM-EP | Supported |
 | Emperor penguin | Canopy | No (whale question) | NHM-EP | Supported |
 | Leatherback | Ocean | Fits | N-LB (open ocean, Pacific) | **Uncertain on place.** Leatherbacks do cross the Pacific, but no source here names the waters by Hawaii. Hawaii longline records would confirm it, or the reply stays at "this warm ocean". |
-| Leatherback | North | Fits, in summer, in the sea | N-LB (Nova Scotia, jellyfish) | Supported. The reply says "as far as Canada", not the Arctic ice. |
+| Leatherback | North | Fits, in summer, off Canada’s east coast | N-LB (Nova Scotia, jellyfish) | Supported. The reply places it well south of the ice. |
 | Leatherback | Antarctic | No | NG-LB (absent from Antarctic waters) | **Uncertain on edge.** One US Bureau of Ocean Energy Management summary says "to the Antarctic waters". Treat that as an outlier, but don't strengthen the reply beyond "not this far". |
 | Leatherback | Canopy | No (whale question) | N-LB (marine) | Supported |
 | Sloth | Ocean | No (whale question) | SI-SL | Supported |
@@ -44,7 +44,7 @@ Pins, as placed in §4 step 3: **Ocean**, the warm tropical Pacific by Hawaii. *
 | Sloth | Antarctic | No (whale question) | SI-SL | Supported |
 | Sloth | Canopy | Fits | SI-SL. Amazon three-toed sloths include the pale-throated and brown-throated species. | Supported. Name the species once the photograph is chosen (§9). |
 | Flying fish | Ocean | Fits | FF (warm seas, Hawaii) | Supported |
-| Flying fish | North | No | FF (tropical and warm subtropical only) | Supported |
+| Flying fish | North | No | FF (tropical and warm subtropical only). Some flying fish reach temperate Atlantic water in summer, but not Atlantic Canada or the Arctic. The reply speaks of “our flying fish”. | Supported once the pictured species is named (§9) |
 | Flying fish | Antarctic | No | FF | Supported |
 | Flying fish | Canopy | No (whale question) | FF (marine) | Supported |
 
@@ -55,7 +55,7 @@ Pins, as placed in §4 step 3: **Ocean**, the warm tropical Pacific by Hawaii. *
 | Humpback: breathes air; eats tiny animals in cold seas, far north and far south; has babies in warm seas; the mother feeds her calf milk | N-HW, AAP-HW | Supported |
 | Polar bear: needs sea ice to hunt seals from, in the far north | FWS-PB | Supported |
 | Emperor penguin: needs ice to raise chicks on, in the far south | NHM-EP | Supported |
-| Leatherback: swims across warm open ocean, breathes air, follows jellyfish into cold seas | N-LB | Supported |
+| Leatherback: breathes air and crosses warm oceans; in summer follows jellyfish north to Canada’s cool waters; stays away from Antarctic ice | N-LB, NG-LB | Supported. The Antarctic clause carries the same caveat as the leatherback–Antarctic cell. |
 | Three-toed sloth: needs tall, warm, wet forest with leaves to eat | SI-SL | Supported |
 | Flying fish: breathes water with gills, in warm open ocean; flying fish lay eggs in the sea | FF | Supported for flying fish. Some species attach eggs to floating objects and the two-wing flyingfish spawns freely, but both lay eggs in the sea. Name the pictured species once its record is verified (§9). |
 
