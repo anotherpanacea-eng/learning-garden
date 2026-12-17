@@ -59,8 +59,21 @@ Pins, as amended in §4 step 3 at `09aa73fb`: **Ocean**, the warm tropical Pacif
 | Three-toed sloth: needs tall, warm, wet forest with leaves to eat | SI-SL | Supported |
 | Flying fish: breathes water with gills, in warm open ocean; flying fish lay eggs in the sea | FF | Supported for flying fish. Some species attach eggs to floating objects and the two-wing flyingfish spawns freely, but both lay eggs in the sea. Name the pictured species once its record is verified (§9). |
 
+## Return cards (built 2026-12-17)
+
+The four cards the whale shows with its return question (§6). Read through search summaries on 2026-12-17, like the cells above.
+
+| Card line | Basis | Status |
+| --- | --- | --- |
+| Pacific: about 4 kilometres deep on average; the Mariana Trench about 11 kilometres down | [NOAA Ocean Explorer](https://oceanexplorer.noaa.gov/facts/ocean-depth.html), [NOAA Ocean Service](https://oceanservice.noaa.gov/facts/oceandepth.html) | Supported. NOAA gives the Pacific about 4,000 m and Challenger Deep 10,935 m to over 11,000 m, so “about 11” holds. |
+| Arctic sea ice shrinks every summer and grows back every winter; some thick ice near the North Pole lasts all year | [NOAA Arctic Report Card](https://arctic.noaa.gov/?p=1137), [NASA Earth Observatory](https://science.nasa.gov/earth/earth-observatory/world-of-change/arctic-sea-ice/) | Supported. Maximum in March, minimum in September; multiyear ice survives the summer, though far less of it than in the 1980s. |
+| Weddell seals live on the sea ice around Antarctica, farther south than any other seal; they keep breathing holes open in the ice | [Australian Antarctic Division](https://www.antarctica.gov.au/about-antarctica/animals/seals/weddell-seal/), [National Geographic](https://www.nationalgeographic.com/animals/mammals/facts/weddell-seal) | Supported. The most southerly mammal living there all year; they rasp holes open with their teeth. |
+| Amazon: not rain every day; wet months with heavy rain and drier months with about half as much; the forest stays green | [NASA JPL](https://misr.jpl.nasa.gov/gallery/dry-and-wet-seasons-amazon-basin), [NASA Earth Observatory](https://science.nasa.gov/earth/earth-observatory/defying-dry-amazon-greener-in-dry-season-than-wet) | Supported. The first draft said it rains “on most days” in the wet months; no source said so, and the line was rewritten. |
+
 ## What stays open
 
 - Three cells are marked uncertain (humpback North, leatherback Ocean, leatherback Antarctic). None changes a fit. Each needs either a sharper source or the cautious wording already in §4a.
 - No specialist has read these yet. §9 still asks for a specialist check on the humpback's migration, the polar bear's use of sea ice and the emperor penguin's breeding.
+- The globe's land outline is hand-traced and low detail, not the Natural Earth file §9 names, because fetching that file needs the owner's go-ahead. It can be swapped for the simplified Natural Earth polygons without other changes (same `[lon, lat]` rings in `content/globe-land.json`).
+- Photographs are held. Every card shows a dashed “photograph to come” frame until Codex verifies licence, credit and crop (§9).
 - Pages were read through search summaries on 2026-12-17. Before the copy is final, the build should reopen each linked page and confirm the quoted point is still there.

@@ -20,6 +20,7 @@ export const runtimePaths = Object.freeze([
   'cauldron-core.mjs', 'cauldron.mjs', 'content/valley.json', 'core.mjs', 'farm-data.mjs', 'farm-panel.mjs', 'farm-store.mjs',
   'seed-owl-core.mjs', 'seed-owl.mjs', 'seed-owl.css', 'ribbon-box-core.mjs', 'ribbon-box.mjs',
   'ribbon-box.css', 'field-games.css',
+  'content/globe.json', 'content/globe-land.json', 'globe-core.mjs', 'globe.mjs', 'globe.css',
   'content/jug.json', 'jug-core.mjs', 'jug.mjs', 'jug.css', 'regroup-core.mjs', 'regroup.mjs',
   'content/supper.json', 'supper-core.mjs', 'supper-scene.mjs', 'counter.css', 'counter.mjs', 'square.mjs',
   'content/ribbons.json', 'ribbon-core.mjs', 'ribbon-scene.mjs', 'bow-core.mjs', 'bow.mjs', 'bow.css',

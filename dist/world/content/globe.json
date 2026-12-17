@@ -1,0 +1,354 @@
+{
+ "title": "Dot’s globe",
+ "model": "A globe is a small model of the Earth.",
+ "climate": "The poles are very cold. Rainforests near the Equator are hot and wet.",
+ "opening": "The whale asked where real whales live. Help me find out?",
+ "pins": [
+  {
+   "id": "ocean",
+   "label": "Open ocean",
+   "extent": "The warm, tropical middle of the Pacific, by Hawaii.",
+   "lat": 15,
+   "lon": -155,
+   "postcard": "A postcard of the warm Pacific",
+   "question": "How deep does it go?",
+   "evidence": {
+    "name": "The Pacific Ocean",
+    "line": "On average the Pacific is about 4 kilometres deep. Its deepest place, the Mariana Trench, is about 11 kilometres down.",
+    "photo": null,
+    "credit": null
+   }
+  },
+  {
+   "id": "arctic",
+   "label": "Northern seas and ice edge",
+   "extent": "From the Canadian Atlantic up to Arctic sea ice.",
+   "lat": 62,
+   "lon": -58,
+   "postcard": "A postcard of the northern seas",
+   "question": "Is the ice there all year?",
+   "evidence": {
+    "name": "Arctic sea ice",
+    "line": "Arctic sea ice shrinks every summer and grows back every winter. Some thick ice near the North Pole lasts all year.",
+    "photo": null,
+    "credit": null
+   }
+  },
+  {
+   "id": "antarctic",
+   "label": "Antarctic ice",
+   "extent": "The ice around Antarctica, and the cold sea beside it.",
+   "lat": -72,
+   "lon": 15,
+   "postcard": "A postcard of the Antarctic ice",
+   "question": "Who lives on that ice?",
+   "evidence": {
+    "name": "Weddell seal",
+    "line": "Weddell seals live on the sea ice around Antarctica, farther south than any other seal. They keep breathing holes open in the ice.",
+    "photo": null,
+    "credit": null
+   }
+  },
+  {
+   "id": "canopy",
+   "label": "Rainforest canopy",
+   "extent": "The treetops of the Amazon rainforest, near the Equator.",
+   "lat": -4,
+   "lon": -62,
+   "postcard": "A postcard of the rainforest",
+   "question": "Does it rain there every day?",
+   "evidence": {
+    "name": "Amazon rain",
+    "line": "Not every day. The Amazon has wet months with heavy rain and drier months with about half as much. Even in the dry months the forest stays green.",
+    "photo": null,
+    "credit": null
+   }
+  }
+ ],
+ "cards": [
+  {
+   "id": "humpback",
+   "name": "Humpback whale",
+   "need": "Comes up to breathe air. Eats tiny animals in cold seas, far north and far south, and has babies in warm seas.",
+   "babies": "A mother humpback feeds her calf milk.",
+   "photo": null,
+   "credit": null
+  },
+  {
+   "id": "bear",
+   "name": "Polar bear",
+   "need": "Needs sea ice to hunt seals from, in the far north.",
+   "photo": null,
+   "credit": null
+  },
+  {
+   "id": "penguin",
+   "name": "Emperor penguin",
+   "need": "Needs ice to raise chicks on, in the far south.",
+   "photo": null,
+   "credit": null
+  },
+  {
+   "id": "leatherback",
+   "name": "Leatherback turtle",
+   "need": "Breathes air and crosses warm oceans. In summer it follows jellyfish north to Canada’s cool waters. It stays away from Antarctic ice.",
+   "photo": null,
+   "credit": null
+  },
+  {
+   "id": "sloth",
+   "name": "Three-toed sloth",
+   "need": "Needs tall, warm, wet forest with leaves to eat.",
+   "photo": null,
+   "credit": null
+  },
+  {
+   "id": "flyingfish",
+   "name": "Flying fish",
+   "need": "Breathes water with gills, in warm open ocean.",
+   "babies": "Flying fish lay eggs in the sea.",
+   "photo": null,
+   "credit": null
+  }
+ ],
+ "replies": {
+  "humpback": {
+   "ocean": {
+    "fits": true,
+    "who": "dot",
+    "text": "Yes. In winter, some humpbacks swim to the warm shallows near Hawaii to have their babies."
+   },
+   "arctic": {
+    "fits": true,
+    "who": "dot",
+    "text": "Yes, in summer. It eats in the cold water up north, not on the ice."
+   },
+   "antarctic": {
+    "fits": true,
+    "who": "dot",
+    "text": "Yes, in the southern summer. Humpbacks eat in the cold sea around Antarctica, beside the ice, not on it."
+   },
+   "canopy": {
+    "fits": false,
+    "who": "whale",
+    "text": "A whale in the trees? Where would it swim?"
+   }
+  },
+  "bear": {
+   "ocean": {
+    "fits": false,
+    "who": "dot",
+    "text": "Polar bears swim well, but they need sea ice to hunt from. There’s no ice out here."
+   },
+   "arctic": {
+    "fits": true,
+    "who": "dot",
+    "text": "Yes, out on the ice. It waits on the sea ice to catch seals."
+   },
+   "antarctic": {
+    "fits": false,
+    "who": "dot",
+    "text": "There’s lots of ice here. But polar bears live only in the far north. Emperor penguins live down here."
+   },
+   "canopy": {
+    "fits": false,
+    "who": "whale",
+    "text": "Where would a polar bear find sea ice in those trees?"
+   }
+  },
+  "penguin": {
+   "ocean": {
+    "fits": false,
+    "who": "dot",
+    "text": "Emperor penguins swim in the cold sea right by the southern ice. This water is warm and far from any ice."
+   },
+   "arctic": {
+    "fits": false,
+    "who": "dot",
+    "text": "Lots of ice here, but no emperor penguins. They live only in the far south."
+   },
+   "antarctic": {
+    "fits": true,
+    "who": "dot",
+    "text": "Yes. Emperor penguins raise their chicks on the ice, in the middle of winter."
+   },
+   "canopy": {
+    "fits": false,
+    "who": "whale",
+    "text": "Where would an emperor penguin find ice for its chick up there?"
+   }
+  },
+  "leatherback": {
+   "ocean": {
+    "fits": true,
+    "who": "dot",
+    "text": "Yes. Leatherbacks swim right across this warm ocean."
+   },
+   "arctic": {
+    "fits": true,
+    "who": "dot",
+    "text": "Yes, in the sea. In summer leatherbacks eat jellyfish off Canada’s east coast, well south of the ice."
+   },
+   "antarctic": {
+    "fits": false,
+    "who": "dot",
+    "text": "Leatherbacks swim into cool southern water, but not this far. Antarctic ice is too cold for them."
+   },
+   "canopy": {
+    "fits": false,
+    "who": "whale",
+    "text": "Where would a turtle swim up there?"
+   }
+  },
+  "sloth": {
+   "ocean": {
+    "fits": false,
+    "who": "whale",
+    "text": "A sloth? Out here? Where would it hang?"
+   },
+   "arctic": {
+    "fits": false,
+    "who": "whale",
+    "text": "Are there any trees on the ice?"
+   },
+   "antarctic": {
+    "fits": false,
+    "who": "whale",
+    "text": "Are there leaves to eat on the ice?"
+   },
+   "canopy": {
+    "fits": true,
+    "who": "dot",
+    "text": "Yes. Sloths hang in the warm, wet treetops and eat the leaves."
+   }
+  },
+  "flyingfish": {
+   "ocean": {
+    "fits": true,
+    "who": "dot",
+    "text": "Yes. This flying fish lives in warm water like the sea around Hawaii."
+   },
+   "arctic": {
+    "fits": false,
+    "who": "dot",
+    "text": "Our flying fish lives in warm water. Try the warm Pacific."
+   },
+   "antarctic": {
+    "fits": false,
+    "who": "dot",
+    "text": "Our flying fish needs warmer water than this."
+   },
+   "canopy": {
+    "fits": false,
+    "who": "whale",
+    "text": "Can a fish fly that far from the sea?"
+   }
+  }
+ },
+ "areas": [
+  {
+   "name": "the Pacific Ocean",
+   "lat": 0,
+   "lon": -150
+  },
+  {
+   "name": "the Pacific Ocean",
+   "lat": 10,
+   "lon": 170
+  },
+  {
+   "name": "the Atlantic Ocean",
+   "lat": 15,
+   "lon": -35
+  },
+  {
+   "name": "the Indian Ocean",
+   "lat": -20,
+   "lon": 75
+  },
+  {
+   "name": "North America",
+   "lat": 45,
+   "lon": -100
+  },
+  {
+   "name": "South America",
+   "lat": -15,
+   "lon": -60
+  },
+  {
+   "name": "Africa",
+   "lat": 5,
+   "lon": 20
+  },
+  {
+   "name": "Europe",
+   "lat": 50,
+   "lon": 15
+  },
+  {
+   "name": "Asia",
+   "lat": 45,
+   "lon": 95
+  },
+  {
+   "name": "Australia",
+   "lat": -25,
+   "lon": 135
+  },
+  {
+   "name": "the Southern Ocean",
+   "lat": -58,
+   "lon": -100
+  }
+ ],
+ "pip": {
+  "mixup": "Pip puts the humpback with the flying fish. “It swims, so it’s a fish!”",
+  "spout": "Do fish do that?",
+  "columns": "Look at the babies line. A whale mother feeds her calf milk, like a cow or a cat or you. Animals that feed their babies milk are mammals. Most fish lay eggs, and this flying fish does.",
+  "cup": "Pip dips a cup in the blue and tastes it first. “Bleh! Salty!”",
+  "cupDot": "Sea water is salty. The lake is fresh water."
+ },
+ "columns": {
+  "rows": [
+   {
+    "id": "breathes",
+    "label": "Breathes",
+    "choices": [
+     "air",
+     "water"
+    ]
+   },
+   {
+    "id": "babies",
+    "label": "Babies",
+    "choices": [
+     "fed milk",
+     "from eggs"
+    ]
+   }
+  ],
+  "cards": [
+   "humpback",
+   "flyingfish"
+  ]
+ },
+ "demo": {
+  "card": {
+   "name": "Walrus",
+   "need": "Needs ice to rest on, in cold northern seas, and air to breathe.",
+   "photo": null,
+   "credit": null
+  },
+  "steps": [
+   "Dot holds up a walrus card. She tips the spare globe until the north end of the pin points at her. “The far north, where the pin comes out.” She puts the walrus at Northern seas and ice edge.",
+   "She tips the spare globe upside down. “Still the north, down here now. The north is wherever this end of the pin goes.”",
+   "“I read what it needs, then I look on the globe for a place that has it. What does your card say?”"
+  ]
+ },
+ "postcards": {
+  "offer": "Pin a postcard for Dot",
+  "pinned": "Dot pins it on her wall.",
+  "temporary": " Just for this visit."
+ }
+}

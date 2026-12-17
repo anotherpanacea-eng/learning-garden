@@ -1,6 +1,6 @@
 /* Generated for dist/world by scripts/build-world-offline.mjs. */
 const generation = {
-  "fingerprint": "bd873bd41392a56cb366a6dc0a5b1f0d21e388e03b63f5ff806762520e1aa63a",
+  "fingerprint": "d18257ed6560cd6f0c3fb0e1b284f35019d78c4f9353ac31d40ce574782d1289",
   "assets": [
     [
       "../act-two-content.mjs",
@@ -391,6 +391,14 @@ const generation = {
       "102b46ae898d1540b8d8f40bb63db0153b9331369410fd6cf5f3e5d5c30c8343"
     ],
     [
+      "content/globe-land.json",
+      "7cdc9e8340502ab70b25ada99da7fae8fd249b9a4867d1f1d4a93987d80b9b3e"
+    ],
+    [
+      "content/globe.json",
+      "c3cdb6a30b77c433a828e9cee2bbab2a1decb68bbb0937069a7978d04b55c2bd"
+    ],
+    [
       "content/jug.json",
       "dec28e687d49dee27983d437dfdd6148d1fd7604918f58545bec99773dbc9059"
     ],
@@ -488,7 +496,7 @@ const generation = {
     ],
     [
       "farm-data.mjs",
-      "607ba46d88672fef562b71ce8b4e00d1b5ebb07242d3120a6241ad21f01a9f0e"
+      "009388fa62d85ae3ea3fc1ae8f101d5d931db3e7a19529f425b1d95bef25cb2f"
     ],
     [
       "farm-panel.mjs",
@@ -504,7 +512,7 @@ const generation = {
     ],
     [
       "first-page-core.mjs",
-      "2687ce4a2b84955f09f51eb6a2bbc47e7af55edf5c52d36fd494f025338f4f0d"
+      "bddb05074405332b81b1543dbfd066feec275d935f3ded1f9843492406f30607"
     ],
     [
       "first-page.css",
@@ -537,6 +545,18 @@ const generation = {
     [
       "glass.mjs",
       "df707ce9e0f691ebf11807067a1fc8ff16ebd24dc0f00dd0f7e5c0784c8cdef2"
+    ],
+    [
+      "globe-core.mjs",
+      "092b71cc93a2a7a26b8474626b30dbabbb412efed9e4ceb6980e3a0d36205a66"
+    ],
+    [
+      "globe.css",
+      "159cb5b96e0990adf97ff20b16313b39ba129d1df26b7087cf9d907e6b587d9d"
+    ],
+    [
+      "globe.mjs",
+      "ba9c1c09a2b33b43b63d512c58c96445fae95dea6add36563546233788805244"
     ],
     [
       "guide-voice.mjs",
@@ -572,7 +592,7 @@ const generation = {
     ],
     [
       "index.html",
-      "2b015f83d1e0c669851145e983fd4e38753057c5cbe5565991e718f8ff79e6c5"
+      "d35d25f5ef38e2392bf74f91324d6ce6afdbc3400bfeb77d955f6e022e09d0b2"
     ],
     [
       "invitation.css",
@@ -892,7 +912,7 @@ const generation = {
     ],
     [
       "story-layer-core.mjs",
-      "0687a09352cea89984cf4c9f750d0fe1391fb88f89b98e61f845efe5bb09097e"
+      "aa52efdf8e0d0ce1fb994291561aa49c16972e463a894ac2bcb73cc444ae9097"
     ],
     [
       "supper-core.mjs",
@@ -908,7 +928,7 @@ const generation = {
     ],
     [
       "valley.mjs",
-      "f6dcbb9664d2e719cbf7046080ef22e97a0592bd52d4f6d8322440c5a07cff6e"
+      "7b6bde671b90a28cca10d934a0556c1381c9d80c076e0156deac92e19949b407"
     ],
     [
       "vendor/ink.mjs",
