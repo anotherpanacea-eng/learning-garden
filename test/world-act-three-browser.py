@@ -431,6 +431,8 @@ def test_delayed_free_play_cancellation(browser, origin):
         # Now fail the older pending request (#2) with 503 and verify the active chapter still works interactively.
         p5_reqs[1].fulfill(status=503, body='stale fail')
         p5.wait_for_timeout(200)
+        expect(p5.locator('#act3-market-count')).to_have_text('0 loaves')
+        p5.locator('#act3-market-more').tap()
         p5.locator('#act3-market-check').tap()
         expect(p5.locator('#act3-market-status')).to_contain_text('Even exchange:')
         p5.locator('#act3-market-close').tap()

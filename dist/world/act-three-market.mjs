@@ -184,10 +184,10 @@ export function attachActThreeMarket(round, farms, refresh, audio, ensureContent
         checkedText = `Even exchange: ${fromText} matches ${result.expectedTo} ${unitWord(result.toUnit, result.expectedTo)}.`;
         audio.playSound?.(587);
       } else if (result.relation === 'short') {
-        checkedText = `Pip has ${fromText}. At this rate the boat still owes him ${result.expectedTo - receivedTo} ${unitWord(rate.toUnit, result.expectedTo - receivedTo)}.`;
+        checkedText = `Pip has ${fromText}. At this rate the boat still owes him ${result.expectedTo - receivedTo} ${unitWord(result.toUnit, result.expectedTo - receivedTo)}.`;
         audio.playSound?.(330);
       } else {
-        checkedText = `The boat would give away ${receivedTo - result.expectedTo} extra. What can Pip put back?`;
+        checkedText = `The boat would give away ${receivedTo - result.expectedTo} extra ${unitWord(result.toUnit, receivedTo - result.expectedTo)}. What can Pip put back?`;
         audio.playSound?.(330);
       }
       render();

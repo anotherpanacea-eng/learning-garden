@@ -44,7 +44,7 @@ export function attachActThreeSeeds(round, farms, refresh, audio, ensureContent)
       ctx.lineWidth = 2;
       ctx.strokeRect(bx, 56, 98, 72);
       for (let s = 0; s < perBundle; s++) {
-        const sx = bx + 16 + s * 21;
+        const sx = bx + 13 + s * 18;
         ctx.strokeStyle = s >= SEED_BUNDLES.perBundle ? '#932f18' : '#3b7d4c';
         ctx.lineWidth = 4;
         ctx.beginPath();

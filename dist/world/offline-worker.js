@@ -1,6 +1,6 @@
 /* Generated for dist/world by scripts/build-world-offline.mjs. */
 const generation = {
-  "fingerprint": "7e1aaa943f209e236524f944637a15419847bf67488c2a6b8afe4fcfb17c4cc7",
+  "fingerprint": "66488507d072704ea5945d3063d4757720291cac9b93bce02423074839b88a27",
   "assets": [
     [
       "../act-two-content.mjs",
@@ -28,11 +28,11 @@ const generation = {
     ],
     [
       "act-three-letters.mjs",
-      "6c47920909a65ce9e81a5911280a38a4915100cdd8022b500395c2c39b32cd52"
+      "d4406aee407e81c75d971b1d0be15feb1bffc314af76bdbd1c0e08407f21b849"
     ],
     [
       "act-three-market.mjs",
-      "e1f28a439d4ea8d2394979f6d4091ed3bae1637c0aaa14d8f9747782bb2d67ee"
+      "42aebed1cd02c453bc1048966ffa0adf75bf5703da5ac65360c35e8da5c489a2"
     ],
     [
       "act-three-panel.mjs",
@@ -44,7 +44,7 @@ const generation = {
     ],
     [
       "act-three-seeds.mjs",
-      "996eb186d85e763783a582bb1c91b6ea92305d7e6ffd4f403f262a75d8f5ba29"
+      "8f327d00b7c5fbba6a518a80fd36db93ff6e34f8d4ca380caba73f7f1f702e00"
     ],
     [
       "act-three.css",
