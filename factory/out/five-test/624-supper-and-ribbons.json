@@ -21,9 +21,9 @@
       "path": "dist/world/counter.mjs"
     },
     "different_use": {
-      "status": "met",
-      "evidence": "Pairs equal-group plate problems (including same total 6 arranged as 3 x 2 vs 2 x 3) with repeating-unit melodic ribbon puzzles and custom 3-note tunes.",
-      "path": "dist/world/ribbon-core.mjs"
+      "status": "missing",
+      "evidence": "Ember asks for equal groups. Bramble asks for a repeating unit. Switching toys changes the idea itself. A linked return that uses equal groups for a new purpose still needs a playthrough.",
+      "path": "dist/world/counter.mjs"
     },
     "lasts": {
       "status": "met",

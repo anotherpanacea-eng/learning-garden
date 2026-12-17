@@ -22,8 +22,8 @@
     },
     "different_use": {
       "status": "met",
-      "evidence": "Alternates giving change (7c -> 10c apples, 5c -> 10c ribbon) and exact payment (4c spoon), contrasting a single 5c nickel with five 1c pennies.",
-      "path": "dist/world/orchard.mjs"
+      "evidence": "At the orchard the player counts change as the seller. At the Loft interval the player checks change as the buyer for Pip’s bun and can correct a short or overfull dish. The interval test tries all three cases.",
+      "path": "test/world-loft-browser.py"
     },
     "lasts": {
       "status": "met",

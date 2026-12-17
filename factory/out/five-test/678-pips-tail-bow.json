@@ -21,9 +21,9 @@
       "path": "dist/world/bow.mjs"
     },
     "different_use": {
-      "status": "met",
-      "evidence": "Contrasts palindrome sliding on the player kept gate tune (variable 1-9 square length via readRibbons in ribbon-core.mjs) against Bramble fixed reference strip (BRAMBLE_STRIP) and magpie-lent-square reversals.",
-      "path": "dist/world/bow-core.mjs"
+      "status": "missing",
+      "evidence": "At the gate the player repeats a tune. For the bow the player compares its two ends. The browser test supplies saved ribbons directly. The linked return and the later border repair in Spec 678 still lack play evidence.",
+      "path": "test/world-bow-browser.py"
     },
     "lasts": {
       "status": "met",
