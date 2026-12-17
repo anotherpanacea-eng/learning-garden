@@ -31,7 +31,7 @@
   "five_tests": {
     "need": {
       "status": "met",
-      "evidence": "When Léon writes from Les Saules enclosing ten sea-creature cards marked \"All fish, of course!\", Dot doubts his grouping and builds a branching ocean key, vertebrate check, and record comparison alongside meadow signals (Spec 231:22,26).",
+      "evidence": "When Léon writes from Les Saules enclosing ten sea-creature picture cards marked \"All fish, of course!\", Dot doubts a starfish is a fish, Pip notes jellyfish carries fish in its name, and {guide} lays out the cards with a three-question key (starting with backbone) alongside meadow group signals (Spec 231:22,26; companion 99-111).",
       "path": "docs/specs/231-animal-lives.md"
     },
     "handle": {
@@ -53,6 +53,6 @@
     }
   },
   "open_questions": [
-    "Hosts #living/lives at saules via Léon's Les Saules river-mouth marine correspondence (Spec 231:22,26) for Act III entry under carrier 'Inspect a source' (planned revisits: Act IV)."
+    "Hosts #living/lives at saules via Léon's Les Saules river-mouth marine correspondence (Spec 231:22,26) for Act III entry under carrier 'Observe and record' (planned revisits: Act IV)."
   ]
 }

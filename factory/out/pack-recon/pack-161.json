@@ -31,7 +31,7 @@
   "five_tests": {
     "need": {
       "status": "met",
-      "evidence": "When Hob's white ewe has twin lambs—one white and one black as a boot—Pip thinks the black lamb belongs in the wrong field (\"White sheep have white lambs\") until Hob explains he watched the birth at dawn and offspring vary while staying the same kind (companion 30-44).",
+      "evidence": "When Hob's white ewe has twin lambs—one white and one black as a boot—Pip thinks the black lamb belongs in the wrong field (\"White sheep have white lambs\") until Hob explains he watched the dawn birth and {guide} shows the lambs are the same kind while offspring vary (companion 30-48).",
       "path": "docs/specs/161-like-and-unlike.md"
     },
     "handle": {
