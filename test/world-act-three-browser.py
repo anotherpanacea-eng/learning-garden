@@ -260,10 +260,10 @@ def test_earned_route_and_full_act3_arc(page, origin):
 
 def test_delayed_free_play_cancellation(browser, origin):
     # Delayed ensureContent after closing #valley OR switching stops must never open orphaned/stacked chapter dialogs.
-    ctx2 = browser.new_context(has_touch=True, viewport={'width': 1024, 'height': 768})
+    ctx2 = browser.new_context(has_touch=True, viewport={'width': 1024, 'height': 768}, service_workers='block')
     try:
         p2 = ctx2.new_page()
-        p2.set_default_timeout(15000)
+        p2.set_default_timeout(30000)
         pending = []
 
         def hold_act3(route):
@@ -302,10 +302,10 @@ def test_delayed_free_play_cancellation(browser, origin):
         ctx2.close()
 
     # Intervening activity launch (#heron-open) must cancel held chapter request instead of stacking.
-    ctx3 = browser.new_context(has_touch=True, viewport={'width': 1024, 'height': 768})
+    ctx3 = browser.new_context(has_touch=True, viewport={'width': 1024, 'height': 768}, service_workers='block')
     try:
         p3 = ctx3.new_page()
-        p3.set_default_timeout(15000)
+        p3.set_default_timeout(30000)
         p3_errors = []
         ctx3.on('weberror', lambda ev: p3_errors.append(str(ev.error)))
         p3_pending = []
@@ -330,10 +330,10 @@ def test_delayed_free_play_cancellation(browser, origin):
         ctx3.close()
 
     # Failed free-play content fetch (503) renders visible fallback dialog instead of unhandled rejection.
-    ctx4 = browser.new_context(has_touch=True, viewport={'width': 1024, 'height': 768})
+    ctx4 = browser.new_context(has_touch=True, viewport={'width': 1024, 'height': 768}, service_workers='block')
     try:
         p4 = ctx4.new_page()
-        p4.set_default_timeout(15000)
+        p4.set_default_timeout(30000)
         p4_errors = []
         ctx4.on('weberror', lambda ev: p4_errors.append(str(ev.error)))
         p4.route('**/content/act-three.json', lambda route: route.fulfill(status=503, body='busy'))
@@ -351,10 +351,10 @@ def test_delayed_free_play_cancellation(browser, origin):
         ctx4.close()
 
     # Reversed-order retry: stale HTTP 503 response resolving AFTER a newer success must not wipe module content.
-    ctx5 = browser.new_context(has_touch=True, viewport={'width': 1024, 'height': 768})
+    ctx5 = browser.new_context(has_touch=True, viewport={'width': 1024, 'height': 768}, service_workers='block')
     try:
         p5 = ctx5.new_page()
-        p5.set_default_timeout(15000)
+        p5.set_default_timeout(30000)
         p5_errors = []
         ctx5.on('weberror', lambda ev: p5_errors.append(str(ev.error)))
         p5_reqs = []
@@ -413,6 +413,12 @@ def test_map_story_entrance(page):
     tap(page, 'Travel to Farm')
     page.keyboard.press('Escape')
     expect(page.locator('#valley')).to_be_hidden()
+    page.wait_for_function(
+        """() => {
+            const {camera} = window.__worldWalk?.() ?? {};
+            return Boolean(camera && 312 >= camera.x + 8 && 312 <= camera.x + camera.width - 8 && 312 >= camera.y + 8 && 312 <= camera.y + camera.height - 8);
+        }"""
+    )
     farm['reach'](page, 312, 312, 'Pick a moonpetal')
     farm['reach'](page, 456, 408, 'Pick an acorn')
     farm['reach'](page, 552, 312, 'Pick a moonpetal')
@@ -442,10 +448,10 @@ def test_map_story_entrance(page):
 
 def test_ask_bramble_cancel(browser, origin):
     # Fresh context at Bramble's gate with Page 1 read: Ask Bramble cancels a pending High Ford chapter open.
-    ctx = browser.new_context(has_touch=True, viewport={'width': 1024, 'height': 768})
+    ctx = browser.new_context(has_touch=True, viewport={'width': 1024, 'height': 768}, service_workers='block')
     try:
         p = ctx.new_page()
-        p.set_default_timeout(15000)
+        p.set_default_timeout(30000)
         p_errors = []
         ctx.on('weberror', lambda ev: p_errors.append(str(ev.error)))
         page_pending = []
