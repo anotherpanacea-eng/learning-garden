@@ -75,6 +75,7 @@ def opening(page):
     page.locator('#jug-help').tap()
     page.locator('#jug-yes').tap()
     expect(page.locator('#jug-demo')).to_be_visible()
+    expect(page.locator('#jug-demo span')).to_have_text(['2 of 8', '3 of 4'])
     page.evaluate("__voiceProbe.voices = [{name: 'Local', lang: 'en-US', localService: true}]")
     page.locator('#jug-hear').tap()
     page.wait_for_function('__voiceProbe.spoken.length > 0')

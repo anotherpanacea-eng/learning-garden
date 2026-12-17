@@ -94,8 +94,8 @@ Each strip shows its site's **brewing-jug graduations** (2, 4, 3, 4 or 6 marks) 
 ### 4.4 Marks, Hear and the spare example (help contract, §7)
 
 - **Marks** toggles twelve ticks on the second, marked outline (the trial's “one plain and one marked”). It is independent of **Hear**, which reads the board and the names in the current stack aloud, and the Pour result only once Pour has been tapped. Neither touches the stack.
-- **Show me** first asks “Shall I show you with a spare jug?” (**Yes, show me** / **Not now**). On yes, a separate spare jug opens beside the player's. The demonstration places a quarter (1 of 4 = 3) and then three quarters (3 of 4 = 9), for 12/12. The player's board, jug, strips, bar and Pour result are deep-equal before and after. **Back** closes the spare jug and returns focus to **Show me**.
-- The ¼ + ¾ example contains a clue for the magpie probe, because ¾ is the magpie's order. Nothing in the game treats an attempt after the demonstration as unaided. The private observer sheet records whether the demonstration came before the magpie question (§12).
+- **Show me** first asks “Shall I show you with a spare jug?” (**Yes, show me** / **Not now**). On yes, a separate spare jug opens beside the player's. The demonstration places a quarter on a jug marked in eighths (2 of 8 = 3) and then three quarters on a jug marked in quarters (3 of 4 = 9), for 12/12. Two different markings meet at the brim, as every Day-1 brim pair does, and eighths appear on neither day's board, so the example hands over no pair. Its spoken line is `example` in `content/jug.json`. The player's board, jug, strips, bar and Pour result are deep-equal before and after. **Back** closes the spare jug and returns focus to **Show me**.
+- The 2⁄8 + ¾ example contains a clue for the magpie probe, because ¾ is the magpie's order. Nothing in the game treats an attempt after the demonstration as unaided. The private observer sheet records whether the demonstration came before the magpie question (§12).
 
 ### 4.5 Chosen neighbour and the next morning
 
@@ -198,7 +198,7 @@ That gives 2 exact, 2 short and 6 over. Again every `shopB` pair is over. `alone
 
 ### 5.3 Trace · demonstration and preservation
 
-The spare jug is `board([{site:'demo-a', water:[1,4], jug:4}, {site:'demo-b', water:[3,4], jug:4}])` → 3, 9, and `pour([3, 9])` → exact. The pure check snapshots `{board, stack, bar, result}`. The presenter check (§12) does the same through `jug.mjs`: it records the rendered stack, bar value, Pour status text and focus before **Show me**, runs the demonstration and **Back**, and requires them to be identical, with focus back on **Show me**.
+The spare jug is `board([{site:'demo-a', water:[1,4], jug:8}, {site:'demo-b', water:[3,4], jug:4}])` → 3, 9 (marks 2 of 8 and 3 of 4), and `pour([3, 9])` → exact. The pure check snapshots `{board, stack, bar, result}`. The presenter check (§12) does the same through `jug.mjs`: it records the rendered stack, bar value, Pour status text and focus before **Show me**, runs the demonstration and **Back**, and requires them to be identical, with focus back on **Show me**.
 
 ## 6. Part B · Six puffs at supper — contract
 
@@ -348,7 +348,7 @@ For `adjust`, reject unknown amounts and non-integer or out-of-range guest indic
 Five tests:
 1 need: Pip's paper is getting wet and five storm-hit neighbours want water. At supper, Ember needs a plate for the next table
 2 handle: order strips in one jug, a bar, Pour, Carry, another trip. At supper: plates, Ember's tray, scoops and passes
-3 demonstration: spare jug ¼ + ¾ after asking. Supper Practice tray lifts a plate of one. Live jug, dishes and guests unchanged
+3 demonstration: spare jug 2⁄8 + ¾ (two markings, one brim) after asking. Supper Practice tray lifts a plate of one. Live jug, dishes and guests unchanged
 4 different use: the morning board changes two orders (Day-1 pairs fail). At supper a fixed total is regrouped into fewer, larger shares (3×2 → 2×3, 4×3 → 3×4)
 5 lasts: mark trip.site | reaction: the chosen neighbour greets the player first after Sleep until morning, with their changed situation. Zero-field fallback: later, partial
 ```
@@ -364,7 +364,7 @@ Five tests:
 | Candidate · domain · CSV status | Family | Teaching | Contrast | Supported practice | New application | Revisit |
 | --- | --- | --- | --- | --- | --- | --- |
 | **Comparing Capacity** `mt_zkFbMLpu3U` · Measurement · `not yet mapped` | M5-I | One strip in the plain jug, rising against the brim line | Exact vs short (dashed gap) vs over (drops above the rim) | Marks, Hear, spare jug, Take off / Start over | Morning board | Chosen neighbour's greeting next morning |
-| **Equivalent fractions** `mt_FbDKeLfBCo` · Fractions · `scoped practice reference` | M3-II | Barn 1 of 2 and baker 2 of 4 reach the same height | Baker 2 of 4 vs cottage 2 of 3: same filled count, different heights | Marks shows twelfths; spare jug ¼ + ¾ | Morning: ½ = 3⁄6 (barn + otter), ⅓ (baker 1 of 3) | Morning greeting; Day-1 pairs fail on the changed board |
+| **Equivalent fractions** `mt_FbDKeLfBCo` · Fractions · `scoped practice reference` | M3-II | Barn 1 of 2 and baker 2 of 4 reach the same height | Baker 2 of 4 vs cottage 2 of 3: same filled count, different heights | Marks shows twelfths; spare jug 2⁄8 + ¾ meets the brim with two markings | Morning: ½ = 3⁄6 (barn + otter), ⅓ (baker 1 of 3) | Morning greeting; Day-1 pairs fail on the changed board |
 | **Simple Fraction Sums** `mt_a1FdAsRKOF` · Fractions · `not yet mapped` (**partial**) | M3-II | Two strips stacked to one height | Boat + magpie: each fits, together 1 over | Bar split; alone probe (gap 3) | Morning pairs ½ + 3⁄6, ⅓ + ⅔ | Next morning. No symbols, so same-denominator symbolic sums stay untaught |
 | **Multiplication as repeated addition** `mt_PZ909yPrEC` · Multiplication & Division · `scoped practice reference` | M2-I | The served bell's `3 × 2 = 2 + 2 + 2 = 6` line (`counter.mjs:99-107`) | 2 plates of 3 vs 3 plates of 2, same 6 | Practice tray; take back; tray badge counts | 4×3 → 3×4 | Same as 658: later free-counter tables |
 | **Commutative Multiplication** `mt_C9ZfT-4cgn` · Multiplication & Division · `not yet mapped` (**weak**) | M2-II | Regrouping 3×2 into 2×3 with the same puffs | Oven question: does the total change? | Practice; **Fill plates** (supplied) | 4×3 → 3×4 | Later free-counter tables. Arrays and the division clause are untouched |

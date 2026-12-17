@@ -19,7 +19,8 @@
     "boat": {"name": "Otter", "greeting": "Three of six today. A bigger skiff!"}
   },
   "spare": [
-    {"site": "small", "water": [1, 4], "jug": 4},
+    {"site": "small", "water": [1, 4], "jug": 8},
     {"site": "large", "water": [3, 4], "jug": 4}
-  ]
+  ],
+  "example": "Spare jug · Two eighths, then three quarters. Different marks, right to the brim!"
 }
