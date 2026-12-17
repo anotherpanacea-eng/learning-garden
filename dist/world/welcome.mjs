@@ -43,12 +43,12 @@ export function attachWelcome(scene, pause) {
   dialog.innerHTML = `
     <div class="welcome-picture">
       <canvas width="1440" height="920" aria-hidden="true"></canvas>
-      <button type="button" id="watch-storm"><span aria-hidden="true">▶</span> Watch the storm <small>0:46</small></button>
+      <button type="button" id="watch-storm"><span aria-hidden="true">▶</span> Watch the storm <small>1:08</small></button>
     </div>
     <section>
       <div aria-hidden="true">✦　Willowbank　✦</div>
       <h1 id="welcome-title">After the Storm</h1>
-      <p id="welcome-story">A storm flooded the dragons’ island. They fled through Willowbank and knocked down the barn.</p>
+      <p id="welcome-story">A storm flooded the dragons’ island. As they flew over Willowbank, a wing caught the barn roof.</p>
       <p id="welcome-play">Explore the valley with Pip the fox. Build a bridge, share supper and solve a mystery. <strong>Who is the Keeper of the Ways?</strong></p>
       <p id="welcome-tip">Follow the yellow arrow to fix the barn. Tap <strong>Story</strong> to open Pip’s soggy parcel.</p>
       <p id="welcome-save">Only farms save your progress.</p>
@@ -78,30 +78,50 @@ export function attachWelcome(scene, pause) {
     theatre = panel;
     panel.className = 'storm-screen';
     panel.innerHTML = `
-      <div class="storm-stage"><canvas width="1080" height="1080" aria-label="Pip and Dot shelter in a flowerpot" role="img"></canvas></div>
+      <div class="storm-stage">
+        <video playsinline muted preload="auto" aria-label="Pip and Dot shelter from the storm" aria-describedby="storm-line"></video>
+      </div>
       <div class="storm-reading">
         <h2 id="storm-heading">The night of the storm</h2>
         <p id="storm-line">Loading the film…</p>
         <div class="storm-controls" hidden>
           <div class="storm-track" aria-hidden="true"><i data-storm="prog"></i></div>
-          <span data-storm="time">0:00 / 0:46</span>
+          <span data-storm="time">0:00 / 1:08</span>
           <button type="button" data-storm="toggle">Pause</button>
           <button type="button" data-storm="sound">Turn sound on</button>
         </div>
         <button type="button" id="storm-back">Back to title</button>
         <details><summary>Read the story</summary><p></p></details>
       </div>`;
+    // Start, caption, reduced-motion illustration, completed seconds.
     const cues = [
-      [0, 'A raindrop lands on Dot. Here comes the wind!'],
-      [5, 'Pip and Dot duck inside a flowerpot.'],
-      [9, 'Someone’s still outside! Pip runs back for the snail.'],
-      [13, 'A sparrow finds a perch on Pip’s head.'],
-      [18, 'Lightning flashes. Thunder rumbles close by.'],
-      [21.5, 'Flash! Count to two before the thunder.'],
-      [25, 'Another flash. This time they count to three.'],
-      [29, 'The storm is moving away. Out comes the sun.'],
-      [35.3, 'Something flutters down into the wet grass.'],
-      [39.4, 'A letter! It’s the first morning after the storm.'],
+      [0, 'The island floods. Time to fly!', 0],
+      [3, 'Whoops! A wing catches the roof.', 1],
+      [5.5, 'Drip! Right on Dot’s cap.', 2],
+      [9, 'Quick, into the flowerpot!', 3],
+      [12, 'Dot · “Someone’s still outside!”', 3],
+      [15, 'Pip brings in the snail.', 4],
+      [18, 'A sparrow lands on Pip’s head.', 5],
+      [21, 'Pip looks up. Everyone scoots over.', 5],
+      [24, 'Pip · “Scoot in. There’s room for one more.”', 6],
+      [27.5, 'Four friends. One warm, dry tail.', 6],
+      [30, 'Dot · “How close is the lightning?”', 7],
+      [32.7, 'Dot · “Count seconds from the flash to the rumble.”', 7],
+      [36, 'Lightning · Flash!', 7],
+      [36.6, 'Thunder · Rumble! Less than a second.', 7],
+      [39.5, 'Lightning · Flash! Count with Dot.', 7],
+      [40.5, 'Counting · One…', 7, 1],
+      [41.5, 'Thunder · Two! A rumble after two seconds.', 7, 2],
+      [43, 'Lightning · Flash! Your turn.', 7],
+      [44, 'Counting · One…', 7, 1],
+      [45, 'Counting · Two…', 7, 2],
+      [46, 'Thunder · Three! A soft rumble.', 7, 3],
+      [48, 'Pip · “Did we wait longer?”', 8],
+      [50.4, 'Dot · “Yes! A longer wait means the lightning was farther away.”', 8],
+      [54, 'The storm is moving away.', 8],
+      [57, 'The sunflower lifts its head.', 9],
+      [60, 'Something lands in the wet grass.', 10],
+      [64, 'A soggy parcel, still tied up.', 11],
     ];
     dialog.setAttribute('data-film', '');
     picture.hidden = intro.hidden = true;
@@ -112,29 +132,43 @@ export function attachWelcome(scene, pause) {
     const line = panel.querySelector('#storm-line');
     const controls = panel.querySelector('.storm-controls');
     const story = panel.querySelector('details');
-    const toggle = panel.querySelector('[data-storm="toggle"]');
-    story.addEventListener('toggle', () => {
-      if (story.open && toggle.textContent === 'Pause') toggle.click();
-    });
+    const stage = panel.querySelector('.storm-stage');
     story.querySelector('p').textContent = cues.map(([,text]) => text).join(' ');
-    cues.reverse();
+    let current;
+    function caption(time) {
+      const cue = cues.findLast(([start]) => start <= time);
+      if (cue === current) return;
+      current = cue;
+      const [,text,still,count] = cue;
+      stage.style.backgroundPosition = (still % 4 * 100 / 3) + '% ' + (Math.floor(still / 4) * 50) + '%';
+      line.textContent = text;
+      if (count) {
+        const beats = document.createElement('span');
+        beats.setAttribute('aria-hidden', 'true');
+        for (let i = 1; i <= count; i++) {
+          const beat = document.createElement('b');
+          beat.textContent = i;
+          beats.append(beat);
+        }
+        line.prepend(beats);
+      }
+    }
+    function failed() {
+      if (theatre !== panel) return;
+      controls.hidden = stage.hidden = true;
+      line.textContent = 'The film couldn’t open. You can still read the story.';
+      story.open = true;
+      back.focus({preventScroll: true});
+    }
     back.onclick = backToTitle;
     back.focus({preventScroll: true});
     dialog.scrollTop = 0;
     try {
-      const {mountStorm} = await import('./storm-film.mjs');
+      const {mountArrival} = await import('./arrival-film.mjs');
       if (theatre !== panel) return;
-      stopFilm = mountStorm(panel, time => {
-        const text = cues.find(([start]) => start <= Math.max(0, time))[1];
-        if (line.textContent !== text) line.textContent = text;
-      });
-      controls.hidden = false;
-      if (story.open) toggle.click();
+      stopFilm = mountArrival(panel, caption, failed);
     } catch {
-      if (theatre !== panel) return;
-      panel.querySelector('.storm-stage').hidden = true;
-      line.textContent = 'The film couldn’t open. You can still read the story.';
-      story.open = true;
+      failed();
     }
   };
   window.addEventListener('pagehide', () => { if (theatre) backToTitle(); });

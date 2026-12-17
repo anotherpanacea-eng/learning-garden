@@ -1,6 +1,6 @@
 /* Generated for dist/world by scripts/build-world-offline.mjs. */
 const generation = {
-  "fingerprint": "d18d1d2242ab9185a361f4c0f217fbad18e1835660c3642a6dd005ab81fc9bc6",
+  "fingerprint": "2289819f7b9f0e542fab68d00482d16f760bcddd078b4cd463098c153aafaf78",
   "assets": [
     [
       "../act-two-content.mjs",
@@ -27,8 +27,20 @@ const generation = {
       "e3d10acd4c104d94fcdf09b67219e184ab6b931d6ac81b36672ff78dceb3b983"
     ],
     [
+      "arrival-film.mjs",
+      "a56ba310bb92660b8dc322bf91d8d4a1b8616c27d4276d469f6eb6c64cea3f97"
+    ],
+    [
       "art/archive-paris-1910-ph8646.jpg",
       "4c4e40076777f764f74477c907808e017c15e518e469448b2c4c2fd88af142ef"
+    ],
+    [
+      "art/arrival-stills.webp",
+      "978c5e3f7411954c07d51c31a26ce4e8728331207b968e6484f858826ccf949c"
+    ],
+    [
+      "art/arrival-storm.mp4",
+      "c7ce52a849fecea3d954b32b498c803e0e764b0af0ee32a6e6490de94a302411"
     ],
     [
       "art/breakfast.webp",
@@ -867,10 +879,6 @@ const generation = {
       "8ce0609a0f06b2f235afff49bce057bbff04477085ec29a93a85b400e498955f"
     ],
     [
-      "storm-film.mjs",
-      "5a00d7a4f8dbc75858a7713383b6d602ee3791bbf1e20f3b05a9d4de5e38c8ed"
-    ],
-    [
       "storm-song.mjs",
       "304572d03b722d0d68cc346f3be58e92a86fabb5f8317e5e02e30242a0d1476b"
     ],
@@ -980,11 +988,11 @@ const generation = {
     ],
     [
       "welcome.css",
-      "65f5653daf2fb3bddec2d8f6ad92c8cecc4c767b90a66fe088a309d2062ca99f"
+      "143be192fbef46b00c9a22a9ca9c926b997570709c1ab5dd8bc8563d2f37fde5"
     ],
     [
       "welcome.mjs",
-      "3bbcbe43a1b3b5d248539ab128dc867793a518752ee45ba692c1d164d2b29bdf"
+      "380e314e2be638773f23cebd3fe22b8e2de092a5d7ede90d59f1a33827b493a1"
     ],
     [
       "whale.css",
