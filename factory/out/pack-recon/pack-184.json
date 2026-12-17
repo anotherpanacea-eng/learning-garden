@@ -35,12 +35,12 @@
   "five_tests": {
     "need": {
       "status": "met",
-      "evidence": "When the storm tips the mill's Grain Loft and Pip's apple rolls off a crate, the miller asks what rolls, slides, or stacks cleanly away from the hatch, Bramble calls a round flour print \"a cylinder\", Pip counts only visible crate blocks, and Wren uncovers a packing table on the beam for Nuria's apple seedlings.",
+      "evidence": "When the storm tips the mill's Grain Loft and Pip's apple rolls off a crate, the miller asks what rolls, slides, or stacks cleanly away from the hatch, Bramble calls a round flour print \"a cylinder\", Pip counts only visible crate blocks, Nuria fits 2-foot seedling crates into her 6x4x2 river hold, and Wren uncovers a chalked corners-edges-faces table on the beam.",
       "path": "docs/specs/184-grain-loft.md"
     },
     "handle": {
       "status": "met",
-      "evidence": "Turn seven loft solids on a tipping plank to predict roll/slide/stay, stamp faces into flour trays, mark faces/edges/vertices on a rotating beam, cut solids to inspect glowing cross-sections, and stack 1 to 6 unit-cube layers.",
+      "evidence": "Turn seven loft solids on a tipping plank to predict roll/slide/stay, stamp faces into flour trays, chalk faces, string edges, and dot vertices on a rotatable solid at the Tally Beam, cut solids to inspect glowing cross-sections, and stack 1 to 6 unit-cube layers.",
       "path": "docs/specs/184-grain-loft.md"
     },
     "demonstration": {
