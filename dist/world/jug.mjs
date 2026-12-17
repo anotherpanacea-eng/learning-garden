@@ -28,7 +28,7 @@ export function attachJug(scene, round, farms, audio, exits) {
       <button id="jug-hear">Hear</button><button id="jug-close" aria-label="Close">×</button>
     </div>
     <div id="jug-scroll">
-      <div id="jug-line"><span id="jug-who"></span><span id="jug-status" role="status"></span></div>
+      <div id="jug-line"><span id="jug-who"></span><span role="status"><span id="jug-status"></span><small id="jug-save" data-trip-save hidden></small></span></div>
       <div id="jug-game" hidden>
         <div id="jug-bench">
           <div id="jug-glass">
@@ -95,6 +95,7 @@ export function attachJug(scene, round, farms, audio, exits) {
     el('who').dataset.site = site;
     el('who').replaceChildren(portrait(scene, site, false));
     status.textContent = words;
+    el('save').hidden = true;
   }
 
   function showBoard() {
@@ -147,7 +148,7 @@ export function attachJug(scene, round, farms, audio, exits) {
     el('gap').hidden = true;
     delete el('glass').dataset.result;
     for (const b of orders.querySelectorAll('[data-site]')) {
-      b.setAttribute('aria-pressed', stack.includes(b.dataset.site));
+      b.setAttribute('aria-disabled', stack.includes(b.dataset.site));
     }
     stackView.replaceChildren();
     el('echo').replaceChildren();
@@ -261,6 +262,7 @@ export function attachJug(scene, round, farms, audio, exits) {
         el('switch').hidden = true;
         start();
         say(name(site) + ' first after sleep!' + (farms.temporary ? ' Just for this visit.' : ''), site);
+        el('save').hidden = farms.temporary;
         orders.firstChild.focus();
       };
       el('first').append(b);

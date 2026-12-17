@@ -117,7 +117,7 @@
   cursor: grab;
 }
 #jug-orders [data-site] > :last-child { grid-column: 1 / -1; }
-#jug-dialog #jug-orders [aria-pressed=true] { background: #d7e3d8; filter: grayscale(.7); box-shadow: inset 0 0 0 2px var(--water); }
+#jug-dialog #jug-orders [aria-disabled=true] { background: #d7e3d8; filter: grayscale(.7); box-shadow: inset 0 0 0 2px var(--water); }
 #jug-orders .stamp { height: clamp(32px, 5svh, 52px); }
 #jug-orders .jug-picture { width: 20px; height: clamp(32px, 5svh, 52px); }
 #jug-orders .jug-picture::after { width: 6px; right: -6px; }

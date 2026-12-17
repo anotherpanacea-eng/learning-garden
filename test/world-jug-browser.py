@@ -38,12 +38,19 @@ def opening(page):
     dialog = page.locator('#jug-dialog')
     stack = page.locator('#jug-stack [data-site]')
     status = page.locator('#jug-status')
+    for width, height in [(320, 568), (820, 940), (390, 740)]:
+        page.set_viewport_size({'width': width, 'height': height})
+        expect(page.locator('#jug-story')).to_be_in_viewport(ratio=.99)
+        assert dialog.evaluate('d => d.scrollWidth <= d.clientWidth')
+        assert dialog.locator('button:visible').evaluate_all(
+            'items => items.every(b => b.offsetHeight >= 44 && b.offsetWidth >= 44)')
     page.locator('#jug-bar').tap()
     page.locator('#jug-level').press('ArrowUp')
     order(page, 'barn').tap()
-    order(page, 'barn').tap()
+    expect(order(page, 'barn')).to_have_attribute('aria-disabled', 'true')
+    order(page, 'barn').tap(force=True)
     order(page, 'barn').press('Enter')
-    order(page, 'barn').drag_to(page.locator('#jug-stack'))
+    order(page, 'barn').drag_to(page.locator('#jug-stack'), force=True)
     expect(stack).to_have_count(1)
     order(page, 'boat').press('Space')
     expect(stack).to_have_count(2)
@@ -115,6 +122,8 @@ def offline(page):
                   'Go to Brook mill', 'Coral', 'Add gold trim', 'Go to Lake ferry',
                   'Raise the pennant', 'Watch the boat', 'Sleep until morning'):
         tap(page, label)
+    expect(page.locator('#morning-save')).to_be_visible()
+    expect(page.locator('#morning-save')).to_have_text('Farm saved.')
     assert row(page)['progress']['trip'] == {'site': 'shopB', 'morning': True}
     farm['reload_farm'](page, 'Sunflower')
     from_farm(page)
@@ -132,6 +141,8 @@ def offline(page):
     page.locator('#jug-open').tap()
     expect(page.locator('#jug-status')).to_contain_text('Still three of four')
     solo(page, 'boat')
+    expect(page.locator('#jug-save')).to_be_visible()
+    expect(page.locator('#jug-save')).to_have_text('Farm saved.')
     expect(switch).to_be_hidden()
     assert row(page)['progress']['trip'] == {'site': 'boat', 'morning': False}
     farm['reload_farm'](page, 'Sunflower')

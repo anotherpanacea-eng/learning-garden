@@ -1,6 +1,6 @@
 /* Generated for dist/world by scripts/build-world-offline.mjs. */
 const generation = {
-  "fingerprint": "f7e91ed5d745a7592113099755fef8f2248597a56a1c11dd11fb3c4d620607c4",
+  "fingerprint": "dbb2a7ece1088430d7f628b8a51a963d23d62ff76cb9377fbf5b642f7fd2f234",
   "assets": [
     [
       "../act-two-content.mjs",
@@ -480,7 +480,7 @@ const generation = {
     ],
     [
       "farm-panel.mjs",
-      "337da02eead43e2bc5700cd46396a1b53da087666cc55c8f0079995faab4bebc"
+      "f626d94467fcea9720b98833f526b4ea5f0304a7857857bf1173d3e506a4b618"
     ],
     [
       "farm-store.mjs",
@@ -556,7 +556,7 @@ const generation = {
     ],
     [
       "index.html",
-      "96dfc91896ec025a503ec7cd81af4569eecbeff6cf7da9c2a9d766fd17ddecdd"
+      "b36bd0699deacba00f8ad5a8b08c24598a280fb9151b8dbcaf757d3f62809c62"
     ],
     [
       "invitation.css",
@@ -568,11 +568,11 @@ const generation = {
     ],
     [
       "jug.css",
-      "2fc476ea762fb7421a98d5f5bfbf204764787d7a3703ff5ccfa4ef6a59cf9d57"
+      "9e242e3c22fea00a564eead5a4cf28ca87c522cbdbcc7c4fbe4fd0d58bcbfa14"
     ],
     [
       "jug.mjs",
-      "d0454a5e4ec1d549421ffebfd4b12b8b78d887a776c089d17ebb5cce98a7bce2"
+      "0b1c5edaa1fcf6527dda9e4e36c945ea385ecbec2490bcd0dafff8839d72b785"
     ],
     [
       "keepers-map.mjs",
@@ -868,7 +868,7 @@ const generation = {
     ],
     [
       "valley.mjs",
-      "5783b41bdd13e39212ec76d991e37df382fda30fa13df341b25d3cb55fbe1115"
+      "8098e5df410773538e5c5223a20c8ef89b45dc5dce390884a391d5411047d698"
     ],
     [
       "vendor/ink.mjs",

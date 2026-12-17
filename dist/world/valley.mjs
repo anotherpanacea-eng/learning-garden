@@ -486,6 +486,7 @@ export function attachValley(scene, round, farms, library, audio) {
     const ready = current === next;
     const watching = day.phase === 'dusk' && ready && view !== 'map';
     const dawn = view === 'morning';
+    byId('morning-save').hidden = !dawn || !round.trip || farms.temporary;
     const souvenir = ready && day.phase === 'paper' && day.lantern && day.pennant;
     const folded = view !== 'map' && !watching;
     const carrying = day.phase === 'hang' || day.phase === 'fly';

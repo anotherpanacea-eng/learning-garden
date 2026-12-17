@@ -60,6 +60,8 @@ def play(page, origin):
     left.tap()
     tap(page, 'Ring')
     before = counter['saved'](page)
+    faces = get('#counter-faces button')
+    original = faces.evaluate_all('items => items.map(b => b.getAttribute("aria-label"))')
     tap(page, 'Help')
     expect(offer).to_be_hidden()
     tap(page, 'Back')
@@ -106,6 +108,7 @@ def play(page, origin):
     expect(reply).to_have_text(old)
     tap(page, 'Leave it')
     row(page, 2, 2, 2)
+    assert faces.evaluate_all('items => items.map(b => b.getAttribute("aria-label"))') == original
     expect(offer).to_be_focused()
     expect(reply).to_contain_text('Toasty!')
     offer.tap()

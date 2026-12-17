@@ -399,7 +399,17 @@ def supper_first(browser, origin):
     for number in range(2, 7):
         if number > 2:
             page.locator('#counter-next').tap()
+        if number == 3:
+            expect(page.locator('#counter-faces [aria-pressed=true]')).to_have_count(0)
+            expect(page.locator('#counter-reply')).to_have_text('Tap a plate.')
         table(page, number)
+        if number == 2:
+            # Next can leave the optional puzzle directly. The new sitting
+            # must use its own guests, with no cream carried from the tray.
+            page.locator('#ember-offer').tap()
+            face = page.locator('#counter-faces button').first
+            face.tap()
+            expect(face).to_have_attribute('aria-pressed', 'true')
     page.locator('#counter-next').tap()
     assert row(page)['progress']['story'] == {'tables': 6}
     story_action(page, 'Find the parcel')
