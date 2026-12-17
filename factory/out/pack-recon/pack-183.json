@@ -1,0 +1,59 @@
+{
+  "inventory_id": "pack-183",
+  "spec": "docs/specs/183-stamp-drawer.md",
+  "pins": {
+    "main": "2f03f7be78d094cb668219be70e11b3aa0267d1e",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "verdict": "fold",
+  "slice": "Act I M7 The Stamp Drawer at farm (relocates standalone #post/stamps shape bench to the farm craft table: polygon properties, symmetry checks, circle radius/diameter, quadrilateral hierarchy)",
+  "world_home": "farm",
+  "families": [
+    "M5-I"
+  ],
+  "topic_ids": [
+    "mt_2VR963szuk",
+    "mt_4MFUAsbx_6",
+    "mt_8H2kO4k2B9",
+    "mt_DNYQLahbfa",
+    "mt_Mnodea7mG_",
+    "mt_QysgF57dxh",
+    "mt_WtIFJSCQIT",
+    "mt_Xt1cRqaBOW",
+    "mt_hdrMoiTgqu",
+    "mt_liIW336odh",
+    "mt_r8c43QB6wx",
+    "mt_sBcRdUfAzV",
+    "mt_vJUa62bxeR",
+    "mt_xq3YHZ2zeR",
+    "mt_yGv8doDAmp",
+    "mt_zuOGOGFAKb"
+  ],
+  "five_tests": {
+    "need": {
+      "status": "met",
+      "evidence": "Willowbank has never had its own postage stamps, so Dot opens a wooden drawer of blank cut stamps and challenges learners to classify and construct shapes by invariant geometric properties rather than tilt.",
+      "path": "docs/specs/183-stamp-drawer.md"
+    },
+    "handle": {
+      "status": "met",
+      "evidence": "Join equal/unequal sticks and clay balls on a turntable builder (including a 12-stick/8-ball cube frame) and measure 15 blank stamps using Count, Tick, Corner card, Slide ruler, Fold, and Turn property tools.",
+      "path": "docs/specs/183-stamp-drawer.md"
+    },
+    "demonstration": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no built world slice yet supplies an optional worked example preserving the child's draft per Spec 666."
+    },
+    "different_use": {
+      "status": "missing",
+      "evidence": "Proposal pack only; companion world slice at farm and revisits (Act II, Act III) are not yet built."
+    },
+    "lasts": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no farm world persistence or next-day neighbour reaction is built yet."
+    }
+  },
+  "open_questions": [
+    "Confirm adapting standalone Post Office stamp drawer (#post/stamps) onto the farm craft table (or beside ribbon/ferry) under carrier 'Order, repeat or predict' (planned revisits: Act II, Act III)."
+  ]
+}

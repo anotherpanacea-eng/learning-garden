@@ -1,8 +1,8 @@
 # 672 · Nile cards at Lucie's desk
 
-LG-92 · [Nile cards order](../../factory/orders/willowbank-next/SLICE-SPEC-nile-cards.json) · Planning draft by Opus with Codex revisions. Game `0d4dd95342c194edfc8cd839ae55b701eb3e8625`, Marble `96a7933754af672e1bfdbf7ecb05c325860c6e0d`.
+LG-92 · [Nile cards order](../../factory/orders/willowbank-next/SLICE-SPEC-nile-cards.json) · Design by Opus with Codex revisions. Game `0d4dd95342c194edfc8cd839ae55b701eb3e8625`, Marble `96a7933754af672e1bfdbf7ecb05c325860c6e0d`.
 
-In Act II the town starts keeping records for the next flood ([49](49-six-act-curriculum.md), [120](120-keeper-of-the-ways.md)). At Lucie’s bookstall at `paris`, [H2-E1](../../factory/out/investigate/I1-five-strands-synthesis.md) asks what a picture can tell us. Choose **Nile cards**, or leave the desk without affecting any chapter. This narrows the earlier four-card proposal to two objects. No build or save change is authorized here.
+In Act II the town starts keeping records for the next flood ([49](49-six-act-curriculum.md), [120](120-keeper-of-the-ways.md)). At Lucie’s bookstall at `paris`, [H2-E1](../../factory/out/investigate/I1-five-strands-synthesis.md) asks what a picture can tell us. Choose **Nile cards**, or leave the desk without affecting any chapter. This narrows the earlier four-card proposal to two objects. **Built 2026-12-14** after the owner authorized the build, both local plates and the one farm fact `story.nile`.
 
 ## The scene
 
@@ -16,7 +16,7 @@ The child moves the glass across both cards. Lucie asks one question for the who
 | --- | --- | --- |
 | Object | [Model Sporting Boat](https://www.metmuseum.org/art/collection/search/544126), 20.3.6, ca. 1981–1975 BCE | [Book of the Dead for the Chantress of Amun, Nauny](https://www.metmuseum.org/art/collection/search/548344), 30.3.31, ca. 1050 BCE |
 | Credit | The Metropolitan Museum of Art, Rogers Fund and Edward S. Harkness Gift, 1920. Public Domain | The Metropolitan Museum of Art, Rogers Fund, 1930. Public Domain |
-| Image | [DP341852.jpg](https://images.metmuseum.org/CRDImages/eg/original/DP341852.jpg), 3927×2212 | [DT11633.jpg](https://images.metmuseum.org/CRDImages/eg/original/DT11633.jpg), 3811×2828, the Met’s detail 2 used whole |
+| Image | [DP341852.jpg](https://images.metmuseum.org/CRDImages/eg/original/DP341852.jpg), 3927×2212 | [DT11633.jpg](https://images.metmuseum.org/CRDImages/eg/original/DT11633.jpg), 3811×2828, the full photograph |
 | What it is | Painted wooden model from the tomb of Meketre. The shelter is reed. | One part of a much longer burial scroll. The photograph shows painted figures. |
 | Targets (source pixels) | Fish at the kneeling figure's hands 2215,1387. Kneeling figure 2317,1116. Woven shelter 1394,969 | Heart in the left pan 1213,2240. Maat in the right pan 2461,2215. Baboon on the beam 1769,1223 |
 | Lens bounds | None. The glass moves freely, as it does in Paris | Sample only x 1100–2520, y 1060–2380 in source pixels. Cap the sampled square at 110 pixels per side |
@@ -50,7 +50,7 @@ Only a selected, saved farm can keep `story.nile: true`, and only when the revis
 
 The Paris bookmark stays separate. The slice adds no stamp log, visit counter, generic key map, contribution, score or Act II unlock.
 
-Proposed owner decision before build. Accept this one farm fact for the changed return? Until then it is a design proposal. Today `readStory` in `dist/world/first-page-core.mjs` ignores the flag. Recognize only literal true. At display, merge it into the current farm story and notify `farms.changed()` once. Preserve all other fields and the existing save-failure UI. A failed save cannot promise a changed return. `farm-data.mjs` merges previous story keys in `applyRound`. Check load and copy through the reader. Do not assume every older export will retain a field its reader ignores. Leave `openAt`, `offers` and `canCelebrate` untouched.
+The owner approved this one farm fact. `readStory` in `dist/world/first-page-core.mjs` recognizes only literal true. On return, use the last successfully saved farm record. Keep unsaved changes available for a recovery copy. At display, merge it into the current farm story and notify `farms.changed()` once. Preserve all other fields and the existing save-failure UI. A failed save cannot promise a changed return. `farm-data.mjs` merges previous story keys in `applyRound`. Check load and copy through the reader. Do not assume every older export will retain a field its reader ignores. Leave `openAt`, `offers` and `canCelebrate` untouched.
 
 ## Paris to Nile and back
 
@@ -92,12 +92,12 @@ Adapt the optional worked example in [Jane’s lesson guide](https://github.com/
 
 It still needs a map of the Nile and desert, an ordinary household that is not a noble's outing, the archaeologist and artefact work behind Discovering Tutankhamun's Tomb, and the remaining vocabulary. Leave Tomb Paintings and Artefacts unclaimed.
 
-## Planned checks
+## Checks
 
-None of these have run yet.
+Covered by `test/world-nile-checks.mjs` (flag, copy and card data) and `test/world-nile-browser.py` (the journeys below). Built differences: the desk opens on the papyrus so Pip's question comes first, and Lucie asks the boat's second question after a first reading of that card.
 
 - Old farm with no flag opens the original label. Skip the demonstration entirely and confirm no flag on reload.
-- Farm with a Paris boat bookmark
+- Farm with a Paris windows bookmark
 - Leave midway before the revision and check that the original label remains.
 - Finishing without choosing Both
 - Offline return after sleep
@@ -108,4 +108,4 @@ None of these have run yet.
 - Lens footprint at all four bounds edges
 - Paris to Nile to Paris with listener counts before and after
 
-Each case keeps the farm's existing offer count. All checks are synthetic and offline, with no network calls. This draft changes no game, save or curriculum file.
+Each case keeps the farm's existing offer count. Use synthetic farms on a local server and repeat the return offline. The desk adds no curriculum coverage claim.

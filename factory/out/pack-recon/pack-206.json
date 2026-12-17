@@ -1,0 +1,55 @@
+{
+  "inventory_id": "pack-206",
+  "spec": "docs/specs/206-surveyors-triangle.md",
+  "pins": {
+    "main": "2f03f7be78d094cb668219be70e11b3aa0267d1e",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "verdict": "fold",
+  "slice": "Act V M5/M3 The Surveyor's Triangle at mill (adapts #workshop/survey Survey Shed beside Brook mill: multiplicative scale factor vs distortion, central-lamp enlargement, stick-shadow similarity, hypotenuse squares, right-triangle trig)",
+  "world_home": "mill",
+  "families": [
+    "M5-V",
+    "M3-V",
+    "M4-V"
+  ],
+  "topic_ids": [
+    "mt_1VmTUxBrNd",
+    "mt_2OtRUM_0zW",
+    "mt_3qrCtdoVAU",
+    "mt_ESgc4YBw-a",
+    "mt_J03RFlVdas",
+    "mt_K0Y15w48SY",
+    "mt_KB_Czd7RQH",
+    "mt_h0gJcSuwdL",
+    "mt_liIW336odh",
+    "mt_y-BuQAfw4B"
+  ],
+  "five_tests": {
+    "need": {
+      "status": "met",
+      "evidence": "When Wren wants Hollis's postcard map enlarged three times for the library wall (while Pip adds 20 cm to each side and squashes the marsh) and the Wall plan needs the old brook wall's and Hob's poplar's heights without climbing, explorers multiply every side by one scale factor, compare shadows/clinometers, pack right-triangle squares, and use tangent/sine/cosine ratios (Spec 206:23-24).",
+      "path": "docs/specs/206-surveyors-triangle.md"
+    },
+    "handle": {
+      "status": "met",
+      "evidence": "Scale shapes by Times vs distorted Add overlays while checking Ratio tables, trace Lamp Grid rays from chosen centers (noting non-numeric Spec 646 shadows remain separate), line up same-moment Shadow Yard ratios, pour tiles across Square Pens, and sight tree heights on Survey Bench.",
+      "path": "docs/specs/206-surveyors-triangle.md"
+    },
+    "demonstration": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no built world slice yet supplies an optional worked example preserving the child's draft per Spec 666."
+    },
+    "different_use": {
+      "status": "missing",
+      "evidence": "Proposal pack only; companion world slice at mill and revisits (Act VI) are not yet built."
+    },
+    "lasts": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no mill world persistence or next-day neighbour reaction is built yet."
+    }
+  },
+  "open_questions": [
+    "Adapts #workshop/survey Survey Shed onto Brook mill workshop for Act V entry under carrier 'Measure and fit' (planned revisits: Act VI)."
+  ]
+}

@@ -134,7 +134,7 @@ const stories=[
       "baskets-A3"
      ]
     ],
-    "explanation": "Dot explicitly says that this view was unavailable. This is an explicit limit, not a conclusion drawn from something Dot leaves out."
+    "explanation": "Dot says she couldn’t see this view. We know because she tells us, not because she left something out."
    },
    {
     "id": "baskets-unknown",

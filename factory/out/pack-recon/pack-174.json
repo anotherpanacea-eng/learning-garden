@@ -1,0 +1,54 @@
+{
+  "inventory_id": "pack-174",
+  "spec": "docs/specs/174-breath-and-heartbeat.md",
+  "pins": {
+    "main": "2f03f7be78d094cb668219be70e11b3aa0267d1e",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "verdict": "keep",
+  "world_home": null,
+  "families": [
+    "S2-IV"
+  ],
+  "topic_ids": [
+    "mt_BX4D8cCFtQ",
+    "mt_IzlVK0Eony",
+    "mt_K8DJzqbksM",
+    "mt_Ruk2-lyGPZ",
+    "mt_TR2oTy9c2M",
+    "mt_V9SQS9gLFw",
+    "mt_YSyjTZfjvv",
+    "mt_bABr-c2DfV",
+    "mt_i80I-1MLP2",
+    "mt_mquPi2IP-J",
+    "mt_zaXr5wcJD2"
+  ],
+  "five_tests": {
+    "need": {
+      "status": "met",
+      "evidence": "On Lantern Night Pip sees breath clouds on the cold bridge and wonders if he has a little fire inside; on Market Fair day Pip pants in the shade while the baker mops his brow and Dot asks why one drips and one pants; and in the Gazette corner Bramble backs \"a slow stove\" against the librarian's ice-calorimeter card (illustrated pumps and animals only).",
+      "path": "docs/specs/174-breath-and-heartbeat.md"
+    },
+    "handle": {
+      "status": "met",
+      "evidence": "Step 24 dots across a dashed membrane grid in Diffusion Glass, toggle the miller's pump handle and squeeze top/bottom heart chambers (showing always-red blood brightening with oxygen at lungs and a toggleable diagram-only blue/red code tag), contrast combustion flames with slow cell respiration tiles, and balance a 37 C feedback needle.",
+      "path": "docs/specs/174-breath-and-heartbeat.md"
+    },
+    "demonstration": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no built Library or world slice yet supplies an optional worked example that preserves the child's draft per Spec 666."
+    },
+    "different_use": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no companion slice currently supplies a second context or return check."
+    },
+    "lasts": {
+      "status": "missing",
+      "evidence": "Library-surface activity keeps separate Library state and leaves no world-town consequence."
+    }
+  },
+  "open_questions": [
+    "six-act-pack-map places Breath and Heartbeat on the Library surface (Library (S2 Body)) with Act V revisits; confirm keeping Library-only vs adding a light world fold-out book invitation."
+  ],
+  "slice": "Library S2 Body — Breath and Heartbeat at #living/breath (keep Library placement: random-walk diffusion glass, alveoli capillary swap, four-room heart valves, cellular respiration, 37 C temperature dial)"
+}

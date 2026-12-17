@@ -1,0 +1,33 @@
+{
+  "spec": "docs/specs/675-bobbins-parcel.md",
+  "pins": {
+    "main": "ba15a6ecfd434dea1dccc2b5facea5764021a50e",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "tests": {
+    "need": {
+      "status": "met",
+      "evidence": "Bobbin's clockwork shop window needs an ordered sequence of instruction cards to deliver a parcel to Bear (sorting is explicitly deferred in Spec 675).",
+      "path": "dist/world/clockwork.mjs"
+    },
+    "handle": {
+      "status": "met",
+      "evidence": "Child arranges, swaps, and steps through discrete clockwork card steps directly.",
+      "path": "dist/world/clockwork-core.mjs"
+    },
+    "demonstration": {
+      "status": "met",
+      "evidence": "Step-by-step toy trace shows what each card triggers without overwriting the child's card row.",
+      "path": "dist/world/clockwork-stage.mjs"
+    },
+    "different_use": {
+      "status": "missing",
+      "evidence": "C1-E1 introduces ordered instruction cards at the clockwork shop; no second world encounter yet reuses instruction sequencing."
+    },
+    "lasts": {
+      "status": "met",
+      "evidence": "Pinned Bobbin card row persists in farm.progress.story.cards (first-page-core.mjs) and restores both the playable card row and shop window display on return (dist/world/clockwork.mjs).",
+      "path": "dist/world/clockwork.mjs"
+    }
+  }
+}

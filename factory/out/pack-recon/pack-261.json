@@ -1,0 +1,52 @@
+{
+  "inventory_id": "pack-261",
+  "spec": "docs/specs/261-fable-shelf.md",
+  "pins": {
+    "main": "2f03f7be78d094cb668219be70e11b3aa0267d1e",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "verdict": "fold",
+  "slice": "Act II E3 The Fable Shelf at cafe (Story Loft's #loft/fables above Willowbank café: story events vs stated morals, conflicting tellings, chapters/scenes/stanzas, plain summary)",
+  "world_home": "cafe",
+  "families": [
+    "E3-II"
+  ],
+  "topic_ids": [
+    "mt_A0htaNaK7b",
+    "mt_H0ajATAlus",
+    "mt_gZIo5oiBMt",
+    "mt_sSQlLOnAow",
+    "mt_tX0R4-4WXy",
+    "mt_ujwtRoYJ34",
+    "mt_v33BwiyRnd",
+    "mt_yHQacItlhf",
+    "mt_zlSoIKPyId"
+  ],
+  "five_tests": {
+    "need": {
+      "status": "met",
+      "evidence": "Reading parallel fables and verse in the Story Loft challenges children to separate what happens in a plot from a teller's stated moral, notice shared story shapes across traditions, distinguish book divisions, and summarize without opinions.",
+      "path": "docs/specs/261-fable-shelf.md"
+    },
+    "handle": {
+      "status": "met",
+      "evidence": "Sort fable moments into events, message, and topic cards, compare conflicting morals across tellings, place five book/poem division cards with stanza links, fill cross-tradition pattern tables, and keep opinion tiles outside plain summaries.",
+      "path": "docs/specs/261-fable-shelf.md"
+    },
+    "demonstration": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no built world slice yet supplies an optional worked example preserving the child's draft per Spec 666."
+    },
+    "different_use": {
+      "status": "missing",
+      "evidence": "Proposal pack only; companion world slice at cafe and revisits (Act III) are not yet built."
+    },
+    "lasts": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no cafe world persistence or next-day neighbour reaction is built yet."
+    }
+  },
+  "open_questions": [
+    "Confirm cafe / Story Loft placement (including cultural-review gate for Cherokee terrapin fallback) and Act II entry under carrier 'Rehearse and project' (planned revisits: Act III)."
+  ]
+}

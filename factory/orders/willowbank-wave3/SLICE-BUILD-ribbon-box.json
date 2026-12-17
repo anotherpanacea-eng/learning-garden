@@ -1,0 +1,26 @@
+{
+  "id": "SLICE-BUILD-ribbon-box",
+  "type": "SLICE-BUILD",
+  "tier": "A",
+  "batch": "willowbank-wave3",
+  "inputs": {
+    "pins": {
+      "main": "d1e92c3e62353cf0892c888833f8979473f58a6c"
+    },
+    "files": [
+      "docs/specs/692-l2-learning-to-learn-arc.md"
+    ],
+    "seat": "Codex with independent Opus review",
+    "brief": "At Bramble’s gate, let the player patch a gap and test the repeating unit separately. Mark the clasp."
+  },
+  "output": "dist/world/ribbon-box.mjs",
+  "checks": [
+    "Test the right patch with a different repeat.",
+    "Reopen the faded ribbon after pinning. Verify that a demonstration leaves work alone."
+  ],
+  "accept": "Check a small phone and a tablet. Keep the activity optional and available offline.",
+  "forbid": [
+    "Learner records, scores or new curriculum credit",
+    "Advancing the story release or changing Library progress"
+  ]
+}

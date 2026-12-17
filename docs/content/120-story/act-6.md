@@ -6,9 +6,9 @@
 
 **Opening** (Continue the story after the Act V ending, or a later visit if paused): Nuria's letter ([letters.md](letters.md), letter 6), then:
 
-**Short:** Nuria writes: let's trade every week, for good. Goods down the river, news and seeds up. Who carries what, and which way?
+**Short:** Nuria writes: let's trade every week, for good. Apples go upstream, reed comes down. Letters go both ways. Who carries what, and which way?
 
-**Longer:** Nuria's letter is the longest yet, and it has a list. Vadoalto's bakers want apples. Willowbank's basket-makers want reed. Both towns want news, seeds and, for some reason, Pip's drawings. "Let's do it properly," she writes. "Every week, for good. Not just when somebody remembers." Dot reads the letter out at the post office and then stands very straight, because a weekly exchange is a post office matter. "We'll need to decide who carries what," she says, "and which Way, and what happens when a Way is closed."
+**Longer:** Nuria's letter is the longest yet, and it has a list. Vadoalto's bakers want apples. Willowbank's basket-makers want reed. Both towns want news, seeds and, for some reason, Pip's drawings. "Let's do it properly," she writes. "Every week, for good. Not just when somebody remembers." Dot reads the letter aloud. At the words “every week” she stands very straight. "We'll need to decide who carries what," she says, "and which Way, and what happens when a Way is closed."
 
 **Ending opens when:** an exchange plan is kept (chapter 2), the long rain has played (chapter 3), and the first journey is made (chapter 4). Chapter 1 is a scene with optional jobs.
 
@@ -27,7 +27,7 @@
 **Sprout · [Bundle Exchange]** Nuria: "Sort the goods. What goes up the river to us, and what comes down to you?"
 Kept: "Two piles, one for each town. Pip tries to put himself in the up pile."
 
-**Seedling · [Market change / Balance Stall]** The orchard keeper: "Four bundles of reed for six baskets of apples, every week. How many apples for ten bundles?"
+**Seedling · [Market change / Balance Stall]** The orchard keeper: "Four bundles of reed for six baskets of apples, every week. How many baskets of apples for ten bundles?"
 Kept: "The numbers work. The orchard keeper writes them on the back of her hand, then on paper, at Dot's insistence."
 
 **Sapling · [Messages for a Reader]** Dot: "Write the opening of our agreement: what each town sends and why it matters to them."
@@ -39,7 +39,7 @@ Kept: "Your words open the agreement. Nuria copies them into Spanish for Vadoalt
 
 ## Chapter 2. Compare routes and keep a plan
 
-**Short:** Three Ways go to Vadoalto. Each one is good for something and bad for something. Which way, and how often?
+**Short:** Three Ways go to Vadoalto. What might slow you down on each one? Which way, and how often?
 
 **Longer:** Dot unrolls the post office map on the café table and weighs the corners down with honey jars. "Three Ways," she says, tapping each one. "The river path is fastest, but it floods. The bridge road is slow, but it's always dry. The high ford is short, and only safe in summer." Bramble leans over. "My grandmother used to say the ford is for people in a hurry who like wet feet." "So which do we use?" says Pip. "Depends," says Dot. "On the season. And the parcel. And whether it's raining. Which it usually is."
 
@@ -73,10 +73,10 @@ Starts with **Continue the story** after the exchange plan is kept, or on a late
 
 ### The rain starts
 
-**Short:** It rains for three days. Upstream, Nuria watches Vadoalto's flood post climb. She writes one line, and Vadoalto's runner sets off.
+**Short:** It rains for three days. Upstream, Nuria watches the water climb Vadoalto’s flood post. She writes one line, and Vadoalto's runner sets off.
 
 **Longer:**
-> It rains for three days. Not storm rain: steady, grey, patient rain that doesn't stop for lunch. Upstream, Nuria watches Vadoalto's flood post climb past the third mark, then the fourth. She does what Hollis taught her. She writes one line on a card, and Vadoalto's fastest runner sets off down the river path.
+> It rains for three days. Not storm rain: steady, grey, patient rain that doesn't stop for lunch. Upstream, Nuria watches the water climb Vadoalto’s flood post. Past the third mark. Past the fourth. She does what Hollis taught her. She writes one line on a card, and Vadoalto's fastest runner sets off down the river path.
 >
 > **The brook is rising at Vadoalto. You have until evening.**
 >
@@ -125,12 +125,12 @@ One **authored fictional outcome** chosen by the plan kept in Act IV; not a calc
 **The Wall:**
 > **Short:** The water climbs the wall and stops. The orchard stays dry. Downstream, past the wall, it spreads over Léon's meadow.
 >
-> **Longer:** The water climbs the new wall and stops. Behind it, the orchard is dry and the mill boards hold. Downstream, past the end of the wall, the water spreads wide over the meadow by Léon's ferry, and the ferry can't run for two days. In this story rain the wall held here, while the ferry meadow flooded. That scene alone cannot tell us how another wall or another storm would behave.
+> **Longer:** The water climbs the new wall and stops. Behind it, the orchard is dry and the mill boards hold. Downstream, past the end of the wall, the water spreads wide over the meadow by Léon's ferry, and the ferry can't run for two days. That’s what happened in this story. Another wall or another storm could give a different result.
 
 **The Sponge:**
 > **Short:** The water spreads into the low fields and slows. The mill stays dry. Three apple trees stand in water to their knees.
 >
-> **Longer:** The water reaches the low fields and spreads out. The reeds bend under it. It slows. The miller watches the post; in this story rain the water stays below the boards. Nobody claims a measured time saving from the tray model. At the low corner, three apple trees stand up to their knees in water. The orchard keeper sighs, and goes to check on the reeds.
+> **Longer:** The water reaches the low fields and spreads out. The reeds bend under it. It slows. The miller watches the post. This time the water stays below the boards. The tray model can’t tell us how much time the town gained, if any. At the low corner, three apple trees stand up to their knees in water. The orchard keeper sighs, and goes to check on the reeds.
 
 **Some of Each:**
 > **Short:** The wall turns the water into the wet meadow. The mill boards hold, just. Nobody got everything. Nobody lost everything.
@@ -170,7 +170,7 @@ Arrives on the explorer's next visit after the long rain ([letters.md](letters.m
 **Short:** The rain passes. The first weekly parcel goes up the river under your plan. On the way back, someone tall and grey is walking up the path.
 
 **Longer:**
-> The rain passes. The brook goes back to being a brook. The first regular parcel goes up the river under your plan: apples, two of Pip's drawings and a honey-cake recipe that Vadoalto says it will improve. {courier} comes back the next evening with reed bundles and a note: *Same time next week?*
+> The rain passes. The brook goes back to being a brook. Up goes the first weekly parcel, just as you planned. Apples, two of Pip’s drawings and a honey-cake recipe. Vadoalto says it can improve the recipe. {courier} comes back the next evening with reed bundles and a note: *Same time next week?*
 
 **Jobs** (the first journey; any one makes it)
 
@@ -180,7 +180,7 @@ Kept: "Packed, labeled and tied with one of Bramble's ribbons. It looks very off
 **Seedling · [Map Reader Dispatcher]** {courier}: "Take me up the Way we planned for this season."
 Kept: "Up and back, the way the plan said. The plan works. Dot is unbearable about it for a day."
 
-**Sapling · [Messages for a Reader]** Dot: "Write the note that goes with the first parcel. What's in it, and when the next one comes."
+**Sapling · [Messages for a Reader]** Dot: "Write a note for the first parcel. What’s inside? When will the next one come?"
 Kept: "Your note goes in the parcel. Nuria pins it on Vadoalto's notice board, next to her own."
 
 **Keeper's Desk:** after the first journey, revise the plan. What would you change, now that it has been tried once and rained on once?

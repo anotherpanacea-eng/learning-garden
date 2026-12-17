@@ -1,0 +1,56 @@
+{
+  "inventory_id": "pack-179",
+  "spec": "docs/specs/179-where-the-warmth-goes.md",
+  "pins": {
+    "main": "2f03f7be78d094cb668219be70e11b3aa0267d1e",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "verdict": "fold",
+  "slice": "Act III S6/S7 Where the Warmth Goes at mill (adapts #science/warmth across Brook mill's cracked shutters and green awnings: sun vs shade warming, seasonal day length, bowling-green collisions, conduction/convection/radiation)",
+  "world_home": "mill",
+  "families": [
+    "S6-III",
+    "S7-III"
+  ],
+  "topic_ids": [
+    "mt_1MLi55bPnt",
+    "mt_2Um22lTBZV",
+    "mt_2agkUcdah9",
+    "mt_68pIoiiG4g",
+    "mt_Jvg_r4yWaY",
+    "mt_LKagN9GJPX",
+    "mt_NzNLYDb9CZ",
+    "mt_ckpA3oZQ44",
+    "mt_go5i87u2b9",
+    "mt_iGSfQg3g5c",
+    "mt_vFT_GbkP9m",
+    "mt_ySnOkVIu22"
+  ],
+  "five_tests": {
+    "need": {
+      "status": "met",
+      "evidence": "When summer sunlight softens the orchard keeper's apples, Dot wants a canvas awning while Bramble thinks a net will do—prompting side-by-side sun-vs-shade fairness tests alongside Puff's cracked shutters and heat transfer (Spec 179:17-19).",
+      "path": "docs/specs/179-where-the-warmth-goes.md"
+    },
+    "handle": {
+      "status": "met",
+      "evidence": "Compare sunny vs shaded twin objects across the day, build an Awning Builder canopy balancing Sun angle and canvas/net opacity, roll target collisions on a 10-token energy tally, and trace warmth moving from hot to cool across shutters and ovens.",
+      "path": "docs/specs/179-where-the-warmth-goes.md"
+    },
+    "demonstration": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no built world slice yet supplies an optional worked example preserving the child's draft per Spec 666."
+    },
+    "different_use": {
+      "status": "missing",
+      "evidence": "Proposal pack only; companion world slice at mill and revisits (Act IV) are not yet built."
+    },
+    "lasts": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no mill world persistence or next-day neighbour reaction is built yet."
+    }
+  },
+  "open_questions": [
+    "Adapts #science/warmth to Brook mill beside heat/energy benches and Act III entry under carrier 'Pour, combine or pay' (planned revisits: Act IV)."
+  ]
+}

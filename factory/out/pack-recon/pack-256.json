@@ -1,0 +1,54 @@
+{
+  "inventory_id": "pack-256",
+  "spec": "docs/specs/256-whose-parcel.md",
+  "pins": {
+    "main": "2f03f7be78d094cb668219be70e11b3aa0267d1e",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "verdict": "fold",
+  "slice": "Act II E1/E2 Whose Parcel? at vadoalto (adapts standalone Post Office route #post/whose to Vadoalto's river-exchange parcel counter: folded contractions, singular/plural possessives vs plain plurals)",
+  "world_home": "vadoalto",
+  "families": [
+    "E1-II",
+    "E2-II"
+  ],
+  "topic_ids": [
+    "mt_18qkgxr_-T",
+    "mt_BhYJZUsErp",
+    "mt_HdI1y5KsBl",
+    "mt_IntmJBg4VQ",
+    "mt_Z3G_97fnha",
+    "mt__KHQttMde3",
+    "mt_bn5ggh84qD",
+    "mt_mKAZTqItRG",
+    "mt_nFBLNoChD0",
+    "mt_t1JXeNgKcu"
+  ],
+  "five_tests": {
+    "need": {
+      "status": "met",
+      "evidence": "River-exchange parcel labels and market signs confuse readers when apostrophes are missing or misplaced, requiring children to separate contracted words from singular, regular-plural, and irregular-plural possession.",
+      "path": "docs/specs/256-whose-parcel.md"
+    },
+    "handle": {
+      "status": "met",
+      "evidence": "Tap dropped letters on strips to fold contractions and hear Pip read markless 'Ill/I'll' lines aloud, place owner + apostrophe + s tiles onto pictured one- vs many-owner parcels, and sort signs across Just more than one, Belongs to one, and Belongs to many.",
+      "path": "docs/specs/256-whose-parcel.md"
+    },
+    "demonstration": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no built world slice yet supplies an optional worked example preserving the child's draft per Spec 666."
+    },
+    "different_use": {
+      "status": "missing",
+      "evidence": "Proposal pack only; companion world slice at vadoalto and revisits (Act III) are not yet built."
+    },
+    "lasts": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no vadoalto world persistence or next-day neighbour reaction is built yet."
+    }
+  },
+  "open_questions": [
+    "Adapts standalone Post Office #post/whose onto Vadoalto's river-exchange parcel counter (valley.json vadoalto) in Act II under carrier 'Inspect a source' (planned revisits: Act III)."
+  ]
+}

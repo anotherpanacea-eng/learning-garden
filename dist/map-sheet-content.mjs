@@ -1,5 +1,5 @@
 // Original invented map distances and teaching. See spec368 for the study.
-export const MAP_TEXT={title:'A Map That Fits',invitation:'Wren wants a useful drawing, not just a smaller one. Can you fit the whole route and still show a detail?',origin:'Invented distances for this workbench.',notice:"These are practice drawings, not surveyed places, real navigation or the town's official plan."};
+export const MAP_TEXT={title:'A Map That Fits',invitation:'Wren wants a useful drawing, not just a smaller one that makes everyone squint. Can you fit the whole route and still show a detail?',origin:'Invented distances for this workbench.',notice:"These are practice drawings, not surveyed places, real navigation or the town's official plan."};
 export function mapSheetSource(id){
  if(!['wide','small'].includes(id))return null;
  const wide=id==='wide';

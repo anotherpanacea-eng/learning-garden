@@ -1,0 +1,59 @@
+{
+  "inventory_id": "pack-272",
+  "spec": "docs/specs/272-long-story.md",
+  "pins": {
+    "main": "2f03f7be78d094cb668219be70e11b3aa0267d1e",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "verdict": "fold",
+  "slice": "Act III E3 The Long Story at cafe (adapts #library/long-story reading nook beside Willowbank café / Fable Shelf: chapter arcs, foreshadowing strings, parallel threads, theme tracking, textual evidence weighing)",
+  "world_home": "cafe",
+  "families": [
+    "E3-III"
+  ],
+  "topic_ids": [
+    "mt_1GF5MeNZPA",
+    "mt_Eehl12cSnN",
+    "mt_Hqz5y_tWz2",
+    "mt_II6iw4BmJI",
+    "mt_IX37F4rNed",
+    "mt_KmPZ5diLEP",
+    "mt_PetJM-AYz9",
+    "mt_WRlJ0-hAOG",
+    "mt_aVZJhPbc_1",
+    "mt_dmFnJzxKwz",
+    "mt_sMAcZW6vWM",
+    "mt_sUVOS2jH3J",
+    "mt_ujwtRoYJ34",
+    "mt_ukLvUD8DFA",
+    "mt_wGxq92Na5g",
+    "mt_yHQacItlhf"
+  ],
+  "five_tests": {
+    "need": {
+      "status": "met",
+      "evidence": "Reading the last chapter of *The Wind in the Willows*, Dot thinks Toad's modest \"Not at all!\" answers show he has changed while Bramble thinks he is only acting, so the librarian asks them to cite lines from the novel as evidence (Spec 272:26; companion 70-87).",
+      "path": "docs/specs/272-long-story.md"
+    },
+    "handle": {
+      "status": "met",
+      "evidence": "Sort novel moments into Says/Does/Thinks/Treated trays, build Side-by-Side character/place comparisons with a Both center, string early setup lines to later chapters across 12-chapter maps, trace thematic journeys, and weigh two-sided textual evidence without forced single verdicts.",
+      "path": "docs/specs/272-long-story.md"
+    },
+    "demonstration": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no built world slice yet supplies an optional worked example preserving the child's draft per Spec 666."
+    },
+    "different_use": {
+      "status": "missing",
+      "evidence": "Proposal pack only; companion world slice at cafe and revisits (Act IV, Act V, Act VI) are not yet built."
+    },
+    "lasts": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no cafe world persistence or next-day neighbour reaction is built yet."
+    }
+  },
+  "open_questions": [
+    "Adapts #library/long-story reading nook to Willowbank (cafe) beside Story Loft's Fable Shelf (pack-261) and Library door under carrier 'Inspect a source' (planned revisits: Act IV, Act V, Act VI)."
+  ]
+}

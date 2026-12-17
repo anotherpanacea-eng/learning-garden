@@ -18,6 +18,7 @@ def selected(page, choice):
 
 def finish(page, wind, right):
     expect(page.locator('#day-text')).to_contain_text(re.compile(RESULTS[wind], re.I))
+    expect(page.locator('#day-text')).to_contain_text(wind.title() + ' pushed ' + ('right' if right else 'left'))
     selected(page, wind)
     next_direction = 'left' if right else 'right'
     expect(page.locator('#wind-' + wind)).to_have_attribute(

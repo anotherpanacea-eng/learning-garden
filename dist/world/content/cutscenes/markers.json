@@ -1,0 +1,6 @@
+{
+  "markers": {
+    "Barn": {"relativeTo": "valley.barn.position", "dx": 0, "dy": 0},
+    "BarnDoor": {"relativeTo": "valley.barn.position", "dx": 0, "dy": 48}
+  }
+}

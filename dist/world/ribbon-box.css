@@ -1,0 +1,59 @@
+#ribbon-box {
+  width:min(34rem,98vw);
+  max-height:97svh;
+  padding:clamp(8px,2vw,16px);
+  color:#472b20;
+  background:linear-gradient(138deg,#fffbdf,#ffefc6);
+  overflow:hidden;
+}
+#ribbon-box[open] {display:flex;flex-direction:column;gap:5px}
+#ribbon-box .rb-scroll {overflow:auto;overscroll-behavior:contain;padding:5px;text-align:center}
+#ribbon-box h1 {flex:1;color:var(--deep);font-size:clamp(1.1rem,5vw,1.65rem);outline:none}
+#ribbon-box h2 {font:700 1.05rem Georgia,serif;color:var(--deep);margin:7px 0}
+#ribbon-box p {margin:5px 0;line-height:1.26}
+#ribbon-box .rb-row {display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap}
+#ribbon-box .rb-stack {display:grid;gap:6px;justify-content:center}
+#ribbon-box button {min-height:44px;min-width:44px;padding:4px 7px;font-weight:650;line-height:1.2;font-size:clamp(.9rem,2.5vw,1rem)}
+#ribbon-box [aria-pressed=true] {background:#18574f;color:#fff7da;border-color:#184745;box-shadow:inset 0 0 0 2px #f5dda7}
+#ribbon-box #rb-close {font-size:1.4rem;border-radius:50%}
+#ribbon-box .rb-tale {text-align:left;display:flow-root}
+#ribbon-box .rb-tale svg {float:left;width:31%;margin:3px 8px 2px 0}
+#ribbon-box .rb-strip {
+  display:flex;align-items:center;position:relative;gap:2px;
+  margin:13px 2px;padding:9px 7px 9px 15px;
+  border-block:2px solid #603126;border-radius:6px;
+  background:repeating-linear-gradient(110deg,#fff4d4 0 2px,#ffedbd 2px 4px);
+  box-shadow:inset 0 5px #628280,inset 0 -5px #628280,0 3px 4px #64441b42;
+}
+#ribbon-box .rb-strip::before {content:'';position:absolute;left:0;top:-4px;bottom:-4px;width:9px;border:2px solid #7a4b24;border-radius:6px;background:linear-gradient(90deg,#b97433,#ffe1a1,#cb8f42)}
+#ribbon-box .rb-unit {display:flex;flex:1;position:relative}
+#ribbon-box .rb-guided .rb-unit:nth-child(-n+2)::after {content:'';position:absolute;bottom:-17px;inset-inline:3px;height:5px;border:3px solid var(--deep);border-top:0;border-radius:0 0 4px 4px}
+#ribbon-box .rb-stamp {display:grid;place-items:center;flex:1;font:bold clamp(17px,5vw,29px)/1.4 Georgia,serif;color:#432f29}
+#ribbon-box .rb-stamp.red {color:#ac3040}
+#ribbon-box .rb-stamp.gold {color:#ffbd33;-webkit-text-stroke:1px #794516}
+#ribbon-box .rb-stamp.blue {color:#2b567e}
+#ribbon-box .rb-faded .rb-stamp:not(.rb-seam) {filter:grayscale(95%)}
+#ribbon-box .rb-seam {border-radius:5px;outline:2px dashed #634528;background:#fffcf4}
+#ribbon-box .rb-stitched .rb-seam {outline:2px solid #17534f;background:#d9f4cf}
+#ribbon-box .rb-tray button {display:flex;flex-direction:column;align-items:center;flex:1;text-transform:capitalize}
+#ribbon-box .rb-tray .rb-stamp {width:32px;border-radius:30%;background:#fff6db;font-size:21px}
+#ribbon-box [data-rule] {flex:1}
+#ribbon-box .rb-tools {margin:8px 0}
+#ribbon-box .rb-tools button {background:#fff9e7;flex:auto}
+#ribbon-box #rb-pin {background:#225c53;color:white;border-color:#183f41}
+#ribbon-box :is(#rb-status,#rb-bonus):not(:empty) {background:#e0efdc;color:#183f41;font-weight:650;padding:6px;border-radius:8px;margin-block:5px}
+#ribbon-box #rb-note {display:block;margin-top:5px}
+@media (prefers-reduced-motion:no-preference) {
+  #ribbon-box .rb-stitched .rb-stamp {animation:rb-stitch .32s ease-out calc(45ms * var(--i))}
+  @keyframes rb-stitch {50% {transform:translateY(-5px) rotate(7deg)}}
+}
+#ribbon-box #rb-status:not(:empty) {display:flex;align-items:center;justify-content:center;gap:6px}
+#ribbon-box #rb-status svg {flex:none}
+#ribbon-box .rb-strip:focus-visible {outline:3px solid var(--deep);outline-offset:3px}
+@media (max-height:400px) {
+  #ribbon-box {width:min(44rem,98vw);padding:6px}
+  #ribbon-box :is(p,h2) {margin-block:3px}
+  #ribbon-box .rb-strip {margin-block:10px}
+  #ribbon-box .rb-tray button {flex-direction:row;justify-content:center;gap:6px}
+  #ribbon-box .rb-tray .rb-stamp {flex:none}
+}

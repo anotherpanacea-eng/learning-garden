@@ -25,4 +25,12 @@ voices.push({localService: true, name: 'Standard', lang: 'en-US', default: true}
 assert.equal(localVoice(), voices[2]);
 voices.push({localService: true, name: 'Enhanced', lang: 'en-GB'});
 assert.equal(localVoice(), voices[3]);
+voices.push({localService: true, name: 'Premium', lang: 'en-US'});
+voices.push({localService: false, name: 'Siri', lang: 'en-US'});
+assert.equal(localVoice(), voices[4]);
+voices.push({localService: true, name: 'Voice 2', voiceURI: 'com.apple.siri.en', lang: 'en-US'});
+assert.equal(localVoice(), voices[6]);
+voices.splice(0, voices.length, {localService:true, name:'Zarvox', lang:'en-US', default:true},
+  {localService:true, name:'Samantha', lang:'en-US'});
+assert.equal(localVoice(), voices[1]);
 console.log('Recorded quantities agree with all five orders. Seven offline paths and local English fallback passed.');

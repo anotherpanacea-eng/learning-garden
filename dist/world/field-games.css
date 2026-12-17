@@ -1,0 +1,32 @@
+#stop-chat {
+  padding: clamp(12px, 3vw, 24px);
+  width: min(29rem, calc(100% - 24px));
+  max-height: calc(100svh - 20px);
+  background: #fff7df;
+  color: #40281b;
+  border: 3px solid #85562d;
+  border-radius: 21px;
+  overflow: auto;
+}
+#stop-chat .dialogue-speaker { color: #15554a; font: bold 1.45rem Georgia, serif; }
+#stop-chat .dialogue-text { margin: 1em 0; line-height: 1.5; }
+#stop-chat button, #valley #local-stop :is(#seed-owl-open, #ribbon-box-open, #stop-talk) {
+  min-width: 44px; min-height: 44px; white-space: normal; overflow-wrap: anywhere;
+}
+#stop-chat button { max-width: 100%; padding: 8px 12px; }
+#stop-chat .dialogue-choices button { text-align: left; flex: 1 1 100%; }
+#stop-chat :focus-visible { outline: 3px solid #15554a; outline-offset: 2px; }
+#stop-chat .dialogue-status:empty { display: none; }
+#valley #stop-talk { background: #ffe3a4; color: #523514; border-color: #915e32; }
+
+/* Several local activities can share the same stop in a short landscape view. */
+@media (min-width: 480px) and (max-height: 480px) {
+  #valley[open][data-view=caption]:has(#local-stop :is(#seed-owl-open, #ribbon-box-open, #stop-talk):not([hidden])) {
+    grid-template-columns: minmax(0, 1fr) auto;
+    max-height: calc(100svh - 12px);
+    overflow-y: auto;
+  }
+  #valley[data-view=caption] #local-stop:has(:is(#seed-owl-open, #ribbon-box-open, #stop-talk):not([hidden])) {
+    display: flex; grid-column: 1 / -1; flex-wrap: wrap; align-items: center;
+  }
+}

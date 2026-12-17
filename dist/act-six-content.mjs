@@ -7,11 +7,11 @@ export const actSixContent={
   letter:{
     title:'A letter from Nuria',
     short:['Let\'s trade every week, for good! Apples up the river, reed down. Letters both ways. Who carries what? Nuria'],
-    longer:['Dear Willowbank,','We have been talking, here in Vadoalto. Our bakers want your apples. Your basket-makers want our reed. Everybody wants your café\'s honey cake, which seems unfair, since the honey is ours. So let\'s do it properly: every week, for good, not just when somebody remembers. We will need to decide who carries what, and which Way, and what to do when a Way is closed. I am coming down on Thursday with a list.','Nuria']
+    longer:['Dear Willowbank,','We have been talking, here in Vadoalto. Our bakers want your apples. Your basket-makers want our reed. Everybody wants your café’s honey cake. I have a complaint. The honey is ours! So let\'s do it properly: every week, for good, not just when somebody remembers. We will need to decide who carries what, and which Way, and what to do when a Way is closed. I am coming down on Thursday with a list.','Nuria']
   },
   opening:{
-    short:['Nuria writes: let\'s trade every week, for good. Goods down the river, news and seeds up. Who carries what, and which way?'],
-    longer:['Nuria\'s letter is the longest yet, and it has a list. Vadoalto\'s bakers want apples. Willowbank\'s basket-makers want reed. Both towns want news, seeds and, for some reason, Pip\'s drawings. "Let\'s do it properly," she writes. "Every week, for good. Not just when somebody remembers." Dot reads the letter out at the post office and then stands very straight, because a weekly exchange is a post office matter. "We\'ll need to decide who carries what," she says, "and which Way, and what happens when a Way is closed."']
+    short:['Nuria writes: let\'s trade every week, for good. Apples go upstream, reed comes down. Letters go both ways. Who carries what, and which way?'],
+    longer:['Nuria\'s letter is the longest yet, and it has a list. Vadoalto\'s bakers want apples. Willowbank\'s basket-makers want reed. Both towns want news, seeds and, for some reason, Pip\'s drawings. "Let\'s do it properly," she writes. "Every week, for good. Not just when somebody remembers." Dot reads the letter aloud. At the words “every week” she stands very straight. "We\'ll need to decide who carries what," she says, "and which Way, and what happens when a Way is closed."']
   },
   exchange:{
     title:'Choose a partner and a purpose',
@@ -29,17 +29,17 @@ export const actSixContent={
         {id:'honey',label:'A jar of honey',way:'down',hint:'Nuria says the honey is Vadoalto\'s, so it comes down the river.'},
         {id:'drawings',label:'Pip\'s drawings',way:'up',hint:'Vadoalto wants Pip\'s drawings, for some reason.'}
       ],
-      notYet:'Not every pile is right yet. Read the hint under a good, then try again.',
+      notYet:'Not every pile is right yet. Read the hint under an item and try again.',
       kept:'Two piles, one for each town. Pip tries to put himself in the up pile.'
     },
     jobs:[
-      {tier:'Seedling',host:null,href:null,line:'The orchard keeper: "Four bundles of reed for six baskets of apples, every week. How many apples for ten bundles?"'},
+      {tier:'Seedling',host:null,href:null,line:'The orchard keeper: "Four bundles of reed for six baskets of apples, every week. How many baskets of apples for ten bundles?"'},
       {tier:'Sapling',host:'Messages for a Reader',href:'#post/messages',line:'Dot: "Write the opening of our agreement: what each town sends and why it matters to them."'}
     ]
   },
   routes:{
     title:'Compare routes and keep a plan',
-    short:['Three Ways go to Vadoalto. Each one is good for something and bad for something. Which way, and how often?'],
+    short:['Three Ways go to Vadoalto. What might slow you down on each one? Which way, and how often?'],
     longer:['Dot unrolls the post office map on the café table and weighs the corners down with honey jars. "Three Ways," she says, tapping each one. "The river path is fastest, but it floods. The bridge road is slow, but it\'s always dry. The high ford is short, and only safe in summer." Bramble leans over. "My grandmother used to say the ford is for people in a hurry who like wet feet." "So which do we use?" says Pip. "Depends," says Dot. "On the season. And the parcel. And whether it\'s raining. Which it usually is."'],
     keeperNote:'A good plan says what happens when something goes wrong. A plan that only works on a sunny day is half a plan.',
     scene:'The post office map on the café table, held flat by honey jars. Three Ways run from Willowbank to Vadoalto: the river path beside the brook, the bridge road in a long loop, and the high ford straight across the water.',
@@ -73,7 +73,7 @@ export const actSixContent={
     title:'The long rain',
     gate:'The long rain comes after the exchange plan is kept.',
     gateLink:'Keep the exchange plan',
-    start:{title:'The rain starts',short:["It rains for three days. Upstream, Nuria watches Vadoalto's flood post climb. She writes one line, and Vadoalto's runner sets off."],longer:["It rains for three days. Not storm rain: steady, grey, patient rain that doesn't stop for lunch. Upstream, Nuria watches Vadoalto's flood post climb past the third mark, then the fourth. She does what Hollis taught her. She writes one line on a card, and Vadoalto's fastest runner sets off down the river path.", "In Willowbank, the bell rings. Everyone knows what to do, because they've talked about nothing else for months."],runnerCard:'The brook is rising at Vadoalto. You have until evening.',keeperNote:"Water that rises upstream reaches the towns below some hours later. A post that is read upstream gives the towns downstream time. That's what a warning is: time.",
+    start:{title:'The rain starts',short:["It rains for three days. Upstream, Nuria watches the water climb Vadoalto’s flood post. She writes one line, and Vadoalto's runner sets off."],longer:["It rains for three days. Not storm rain: steady, grey, patient rain that doesn't stop for lunch. Upstream, Nuria watches the water climb Vadoalto’s flood post. Past the third mark. Past the fourth. She does what Hollis taught her. She writes one line on a card, and Vadoalto's fastest runner sets off down the river path.", "In Willowbank, the bell rings. Everyone knows what to do, because they've talked about nothing else for months."],runnerCard:'The brook is rising at Vadoalto. You have until evening.',keeperNote:"Water that rises upstream reaches the towns below some hours later. A post that is read upstream gives the towns downstream time. That's what a warning is: time.",
       scene:'Rain falls on Willowbank. By the brook, the flood post stands in the water, with its old marks above the surface.',caption:'Three days of rain.'},
     prep:{
       title:'Getting ready',
@@ -122,7 +122,7 @@ export const actSixContent={
     },
     water:{
       title:'The water arrives',
-      scenes:{'wall':{short:["The water climbs the wall and stops. The orchard stays dry. Downstream, past the wall, it spreads over Léon's meadow."],longer:["The water climbs the new wall and stops. Behind it, the orchard is dry and the mill boards hold. Downstream, past the end of the wall, the water spreads wide over the meadow by Léon's ferry, and the ferry can't run for two days. In this story rain the wall held here, while the ferry meadow flooded. That scene alone cannot tell us how another wall or another storm would behave."]},'sponge':{short:["The water spreads into the low fields and slows. The mill stays dry. Three apple trees stand in water to their knees."],longer:["The water reaches the low fields and spreads out. The reeds bend under it. It slows. The miller watches the post; in this story rain the water stays below the boards. Nobody claims a measured time saving from the tray model. At the low corner, three apple trees stand up to their knees in water. The orchard keeper sighs, and goes to check on the reeds."]},'some-of-each':{short:["The wall turns the water into the wet meadow. The mill boards hold, just. Nobody got everything. Nobody lost everything."],longer:["The wall above the mill turns the water toward the wet meadow, which fills like a bath. The mill boards hold, just. Some of the orchard gets its feet wet. Nobody got everything they wanted. Nobody lost everything, either."]}},
+      scenes:{'wall':{short:["The water climbs the wall and stops. The orchard stays dry. Downstream, past the wall, it spreads over Léon's meadow."],longer:["The water climbs the new wall and stops. Behind it, the orchard is dry and the mill boards hold. Downstream, past the end of the wall, the water spreads wide over the meadow by Léon's ferry, and the ferry can't run for two days. That’s what happened in this story. Another wall or another storm could give a different result."]},'sponge':{short:["The water spreads into the low fields and slows. The mill stays dry. Three apple trees stand in water to their knees."],longer:["The water reaches the low fields and spreads out. The reeds bend under it. It slows. The miller watches the post. This time the water stays below the boards. The tray model can’t tell us how much time the town gained, if any. At the low corner, three apple trees stand up to their knees in water. The orchard keeper sighs, and goes to check on the reeds."]},'some-of-each':{short:["The wall turns the water into the wet meadow. The mill boards hold, just. Nobody got everything. Nobody lost everything."],longer:["The wall above the mill turns the water toward the wet meadow, which fills like a bath. The mill boards hold, just. Some of the orchard gets its feet wet. Nobody got everything they wanted. Nobody lost everything, either."]}},
       plain:{short:["The water comes down the brook in the evening, just when the runner said. The boards are in and the flour is up high. The town is ready."],longer:["The water comes down the brook in the evening, just when Vadoalto's runner said it would: brown, fast and full of leaves. It fills the low places and pushes at the banks. The boards are in at the mill. The flour is up high in the baker's attic. Half the village stands where they can see the flood post, and watches the water climb, and climb, and then, after a long while, stop climbing."]},
       offer:"Dot looks at the library wall, where the meeting's plan should be pinned. There is only an empty pin. \"I can't find the plan we kept,\" she says. \"Which was it?\"",
       choices:{wall:'The Wall',sponge:'The Sponge','some-of-each':'Some of Each',none:'Let the water come'},
@@ -138,7 +138,7 @@ export const actSixContent={
     title:'The first journey, and someone new',
     gate:'The first journey comes after the warning is sent.',
     gateLink:'Pass the warning on',
-    short:["The rain passes. The first weekly parcel goes up the river under your plan. On the way back, someone tall and grey is walking up the path."],longer:["The rain passes. The brook goes back to being a brook. The first regular parcel goes up the river under your plan: apples, two of Pip's drawings and a honey-cake recipe that Vadoalto says it will improve. {courier} comes back the next evening with reed bundles and a note: *Same time next week?*"],
+    short:["The rain passes. The first weekly parcel goes up the river under your plan. On the way back, someone tall and grey is walking up the path."],longer:["The rain passes. The brook goes back to being a brook. Up goes the first weekly parcel, just as you planned. Apples, two of Pip’s drawings and a honey-cake recipe. Vadoalto says it can improve the recipe. {courier} comes back the next evening with reed bundles and a note: *Same time next week?*"],
     pack:{
       title:'Pack the first parcel',
       prompt:"Dot: \"Pack the first parcel. Apples at the bottom, drawings on top, so nothing gets squashed.\"",
@@ -154,7 +154,7 @@ export const actSixContent={
     },
     jobs:[
       {tier:'Seedling',host:null,href:null,line:"{courier}: \"Take me up the Way we planned for this season.\""},
-      {tier:'Sapling',host:'Messages for a Reader',href:'#post/messages',line:"Dot: \"Write the note that goes with the first parcel. What's in it, and when the next one comes.\""}
+      {tier:'Sapling',host:'Messages for a Reader',href:'#post/messages',line:"Dot: \"Write a note for the first parcel. What’s inside? When will the next one come?\""}
     ],
     send:'Send the first parcel',
     letter:{title:'A letter from Léon',lines:["A tall grey heron came off the coast boat today. They asked about the brook, then walked up the river path. I think they're coming to you! Léon"]},

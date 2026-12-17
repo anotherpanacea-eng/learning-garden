@@ -1,0 +1,58 @@
+{
+  "inventory_id": "pack-165",
+  "spec": "docs/specs/165-lighthouse-and-library.md",
+  "pins": {
+    "main": "2f03f7be78d094cb668219be70e11b3aa0267d1e",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "verdict": "fold",
+  "slice": "Act VI H2/M5 The Lighthouse and the Library at paris (adapts #archive/alexandria into Travelers' Archive: Know-or-Guess Pharos/Library cards, parallel-ray Eratosthenes Shadow Bench)",
+  "world_home": "paris",
+  "families": [
+    "H2-VI",
+    "M5-VI",
+    "H1-VI",
+    "S6-VI"
+  ],
+  "topic_ids": [
+    "mt_14F_x1Xwwp",
+    "mt_3S10OOGPqu",
+    "mt_5qNMVZi3dQ",
+    "mt_HZyUwycFvf",
+    "mt_JdAnBKIDnw",
+    "mt_Lu4H4mbsqO",
+    "mt_NnlnxCx1DO",
+    "mt_PCX1jZZnf9",
+    "mt_XMz_ohNjYO",
+    "mt_pTz6u49fQt",
+    "mt_qUGMyMYn9m",
+    "mt_qZro923zvz"
+  ],
+  "five_tests": {
+    "need": {
+      "status": "met",
+      "evidence": "When Bramble claims Alexandria's Great Library \"burned down in one night\" and Pip notices the flood post's noon shadow is short in June, the librarian sets out three dated evidence cards while Wren brings out the Shadow Bench to compare Pharos/Library evidence and shadow-angle geometry (Spec 165:25-28; companion 53-60).",
+      "path": "docs/specs/165-lighthouse-and-library.md"
+    },
+    "handle": {
+      "status": "met",
+      "evidence": "Classify Pharos and Library cards into We know / Experts think / Nobody knows / Story columns (flipping sources), sweep angles on a 360-degree wedge circle beside two sticks, toggle Flat-ground contrast, and compare ancient stadion unit assumptions.",
+      "path": "docs/specs/165-lighthouse-and-library.md"
+    },
+    "demonstration": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no built world slice yet supplies an optional worked example preserving the child's draft per Spec 666."
+    },
+    "different_use": {
+      "status": "missing",
+      "evidence": "Proposal pack only; companion world slice at paris and revisits (none) are not yet built."
+    },
+    "lasts": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no paris world persistence or next-day neighbour reaction is built yet."
+    }
+  },
+  "open_questions": [
+    "Confirm paris Travelers' Archive placement (beside Pack 138 Keepers of Books) and Act VI entry under carrier 'Inspect a source'."
+  ]
+}

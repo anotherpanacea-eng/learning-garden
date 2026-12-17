@@ -55,11 +55,11 @@
     }
   ],
   "empty": "There’s a bare post!",
-  "tangle": "My hat! Listen for the different note.",
+  "tangle": "My hat! Look or listen for what changed.",
   "tied": "Every bow in place! The magpie takes a bow.",
   "song": "Bramble hums your tune.",
   "lesson": [
     "Blue, gold. That little part repeats.",
-    "Swap the last two. Listen for the change."
+    "What changed in the last two bars?"
   ]
 }

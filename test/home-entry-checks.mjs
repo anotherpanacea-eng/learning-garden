@@ -27,7 +27,7 @@ eq(homeContinuations(freeze(structuredClone(book))),[],'missing roots do not inv
 const joined={};
 for(const choice of ['storm','mended','letter']){const s=freshState();ok(chooseStoryArrival(s,choice),'explicit arrival fixture');joined[choice]=s;const before=JSON.stringify(s),welcome=homeWelcome(freeze(s));ok(welcome.title.length>0,'finite welcome');eq(JSON.stringify(s),before,'arrival welcome is pure');}
 eq(homeWelcome(joined.storm).title,'The storm has passed.','storm story introduction');
-eq(homeWelcome(joined.mended).body,'The first repairs happened before you arrived. There are new ideas to try together.','later repairs are inherited');
+eq(homeWelcome(joined.mended).body,'Some repairs are already done. There’s still room for another pair of hands.','later repairs are inherited');
 eq(homeWelcome(joined.letter).title,'A town full of possibilities.','letter arrival gets later welcome');
 const progress=structuredClone(joined.storm);progress.story.seenScenes=['parcel-found'];eq(homeWelcome(progress).title,'Welcome to Willowbank.','actual progress avoids first-day framing');
 for(const story of [{version:99,secret:'retained'},[],null]){const s={...freshState(),story};eq(homeWelcome(s).title,'Welcome to Willowbank.','unsupported story welcome stays neutral');}

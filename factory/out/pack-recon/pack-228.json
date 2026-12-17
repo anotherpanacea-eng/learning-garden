@@ -1,0 +1,68 @@
+{
+  "inventory_id": "pack-228",
+  "spec": "docs/specs/228-water-and-air.md",
+  "pins": {
+    "main": "2f03f7be78d094cb668219be70e11b3aa0267d1e",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "verdict": "fold",
+  "slice": "Act III S7/S4 Water and Air at ferry (adapts #library/globe librarian's globe and jar shelf to Ferry globe carrier at Lake ferry: liquid/frozen map, 97-vs-3 Earth water cups, climate zones, air layers, ocean currents, carbon balance)",
+  "world_home": "ferry",
+  "families": [
+    "S7-III",
+    "S4-III",
+    "S3-III",
+    "S2-III",
+    "S6-III"
+  ],
+  "topic_ids": [
+    "mt_-UAxilUtUt",
+    "mt_0ajzcoKAKw",
+    "mt_2OSTHTWDpa",
+    "mt_AB-TEMXSGJ",
+    "mt_Be1A88GUpu",
+    "mt_HJd-8EEC6N",
+    "mt_KRNU0IOKfO",
+    "mt_KsKLVW_ssY",
+    "mt_LsY4-T2fU7",
+    "mt_TMOzMCE17H",
+    "mt_VI5kdtf28e",
+    "mt_X_aDUBh-HF",
+    "mt_YB0qF5KX9C",
+    "mt_ZWTk6eP1qF",
+    "mt_fkcxpeYP85",
+    "mt_hjJkBWruO6",
+    "mt_kCSy3Lsgme",
+    "mt_mquPi2IP-J",
+    "mt_nRF_VRntrW",
+    "mt_w4OYcWJs6H",
+    "mt_zM5vu31jgl"
+  ],
+  "five_tests": {
+    "need": {
+      "status": "met",
+      "evidence": "Storm water sitting in the bottom of an unpoured well, sea rain drifting from the west, and Pip claiming air weighs nothing call for models showing where Earth's liquid/ice water sits, how little is fresh, how latitude/altitude/dryness form climate zones, and how oceans and carbon sinks behave.",
+      "path": "docs/specs/228-water-and-air.md"
+    },
+    "handle": {
+      "status": "met",
+      "evidence": "Tag land/sea/glacier/groundwater features on a spinnable globe, build bar graphs over 100 cups of salty vs fresh water, toggle place/elevation/rain settings across climate zones, balance inflated balloons and place troposphere/ozone layers, and trace coast vs inland heat.",
+      "path": "docs/specs/228-water-and-air.md"
+    },
+    "demonstration": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no built world slice yet supplies an optional worked example preserving the child's draft per Spec 666."
+    },
+    "different_use": {
+      "status": "missing",
+      "evidence": "Proposal pack only; companion world slice at ferry and revisits (Act IV, Act V) are not yet built."
+    },
+    "lasts": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no ferry world persistence or next-day neighbour reaction is built yet."
+    }
+  },
+  "open_questions": [
+    "Adapts #library/globe onto Lake ferry under Act III carrier 'Ferry globe + Observe' (planned revisits: Act IV, Act V)."
+  ]
+}

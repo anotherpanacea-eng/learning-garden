@@ -27,7 +27,7 @@ export const stormAccountsSource = {
    hint:'Read the actual records as well as their context. A place mentioned in a context is not the same as a claim that something happened there.',
    example:'The baker’s later memory says, “The flour cart arrived. Its wheel squeaked.” Hob’s same-day summary from two reports says, “The flour cart arrived. The lane reopened.” The arrival is in both; the squeak and reopening are each only in one.'},
   {id:'later',title:'What can each record tell us?',chapters:['mill-book','post-notice'],fields:['reconsideration'],
-   prompt:'Ask what a writer directly reports seeing, what is outside their view, and what the notice’s closing lines help its readers do.',
+   prompt:'What does the writer say they saw? What was out of sight? Read the end of the notice. What does it help readers do?',
    learn:'A source can be useful and limited. Being at the mill does not give someone a view of the footbridge. A notice can combine reports and also tell people what service to expect. Firsthand does not mean the whole story; secondhand does not mean false.',
    guided:'1. Ask how each statement is known, not just whether it says “I.” 2. Find the miller’s limit of view. 3. Read the last two notice sentences and ask what they help a reader plan.',
    hint:'“I heard from someone” and “I read a record” still use other sources. For the last question, focus on the closing service lines, not the notice’s earlier storm report.',

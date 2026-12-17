@@ -1,0 +1,196 @@
+{
+  "order": "TOPIC-TRIAGE-c1-w3-1",
+  "fleet": "LG-101",
+  "pins": {
+    "main": "d1e92c3e62353cf0892c888833f8979473f58a6c",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "review": "Neon High proposal with Codex reconciliation against the pinned game. Later builds may change fit. Family suggests placement only.",
+  "fit": "2 close reuse with new content, 1 extra rule or evidence needed, 0 defer. No credit or prerequisites for play.",
+  "open_questions": [
+    "Which C1 proposals should be tested with actual sources and a new use on return?"
+  ],
+  "rows": [
+    {
+      "topic_id": "mt_XbGfVhfiUz",
+      "name": "Computers in Everyday Life",
+      "place": null,
+      "character": "Unassigned",
+      "family": "C1-I",
+      "fit": 0,
+      "hard": [],
+      "soft": [],
+      "reason": "Bobbin follows instructions. No action compares everyday devices by what they compute. Revisit in a Library sorting activity."
+    },
+    {
+      "topic_id": "mt_WRRv1ABECC",
+      "name": "Smart Versus Not-Smart Devices",
+      "place": "farm",
+      "character": "Bobbin",
+      "family": "C1-I",
+      "fit": 1,
+      "hard": [
+        "mt_XbGfVhfiUz"
+      ],
+      "soft": [],
+      "reason": "Winding Bobbin shows fixed clockwork motion; add a sensor rule and sorting cards to contrast sensing machines with passive ones."
+    },
+    {
+      "topic_id": "mt__p5n8z5soJ",
+      "name": "Step-by-Step Instructions",
+      "place": "cafe",
+      "character": "Unassigned",
+      "family": "C1-I",
+      "fit": 1,
+      "hard": [
+        "mt_XbGfVhfiUz"
+      ],
+      "soft": [],
+      "reason": "Sequencing cues in the Loft orders steps; add literal playback showing how missing or swapped steps break an everyday task."
+    },
+    {
+      "topic_id": "mt_bPFToj0OhZ",
+      "name": "AI Mistakes and Limitations",
+      "place": null,
+      "character": "Unassigned",
+      "family": "C1-III",
+      "fit": 0,
+      "hard": [
+        "mt_K6qtan847r"
+      ],
+      "soft": [],
+      "reason": "No classifier or error tally board exists; marsh only checks water and herons, so revisit at marsh once built or in Library."
+    },
+    {
+      "topic_id": "mt_kH1DzOPsXG",
+      "name": "Data and Information for Computers",
+      "place": "farm",
+      "character": "Dot",
+      "family": "C1-II",
+      "fit": 1,
+      "hard": [
+        "mt__p5n8z5soJ"
+      ],
+      "soft": [
+        "mt_AzTrT5ySCx"
+      ],
+      "reason": "Read supplied counts, zeros and missed observations in Dot’s garden book. Add a comparison of pictures, words and sounds as computer inputs."
+    },
+    {
+      "topic_id": "mt_oajUvqAiBJ",
+      "name": "Humans Versus Machines",
+      "place": "farm",
+      "character": "Bobbin",
+      "family": "C1-III",
+      "fit": 1,
+      "hard": [
+        "mt_K6qtan847r"
+      ],
+      "soft": [
+        "mt_jvJ35MmCvK"
+      ],
+      "reason": "Winding Bobbin demonstrates mechanical repetition; add a fixed rule opponent and prompts comparing machine repetition against human empathy, creativity, and judgment."
+    },
+    {
+      "topic_id": "mt_K6qtan847r",
+      "name": "Machine Learning Basics",
+      "place": null,
+      "character": "Unassigned",
+      "family": "C1-II",
+      "fit": 0,
+      "hard": [
+        "mt_kH1DzOPsXG",
+        "mt_ofOGCQ7FWj"
+      ],
+      "soft": [],
+      "reason": "No world tool trains a model on examples or predicts new items; Bobbin cannot learn, so revisit in a dedicated Library trainer."
+    },
+    {
+      "topic_id": "mt_ofOGCQ7FWj",
+      "name": "Patterns and Classification",
+      "place": null,
+      "character": "Unassigned",
+      "family": "C1-II",
+      "fit": 0,
+      "hard": [
+        "mt_kH1DzOPsXG"
+      ],
+      "soft": [],
+      "reason": "No feature classifier at this pin. Spec 691 proposes a rule-driven Guessing Owl. Revisit the distinction between following rules and learning from examples."
+    },
+    {
+      "topic_id": "mt_EedcpioR0v",
+      "name": "Recommendation Systems and Filter Bubbles",
+      "place": null,
+      "character": "Unassigned",
+      "family": "C1-III",
+      "fit": 0,
+      "hard": [
+        "mt_kH1DzOPsXG"
+      ],
+      "soft": [
+        "mt_ofOGCQ7FWj"
+      ],
+      "reason": "No click tracker, recommendation board, or hidden pile flip exists; revisit at cafe once Gazette page controls work or in Library."
+    },
+    {
+      "topic_id": "mt_cVp_nop-5L",
+      "name": "AI and Fairness in Decisions",
+      "place": null,
+      "character": "Unassigned",
+      "family": "C1-IV",
+      "fit": 0,
+      "hard": [
+        "mt__BbOjiY5A5"
+      ],
+      "soft": [
+        "mt_oajUvqAiBJ"
+      ],
+      "reason": "No cross case fairness comparison or human review gate exists in the world; revisit at ferry once built or in Library."
+    },
+    {
+      "topic_id": "mt_HopZomN12L",
+      "name": "AI Data Collection and Privacy",
+      "place": null,
+      "character": "Unassigned",
+      "family": "C1-III",
+      "fit": 0,
+      "hard": [
+        "mt_EedcpioR0v",
+        "mt_kH1DzOPsXG"
+      ],
+      "soft": [
+        "mt_W5euSyU2sO"
+      ],
+      "reason": "No world action models tracking, cookies, listening devices, or data consent; revisit in Library or after adding cafe data cards."
+    },
+    {
+      "topic_id": "mt__BbOjiY5A5",
+      "name": "Bias in AI Systems",
+      "place": null,
+      "character": "Unassigned",
+      "family": "C1-IV",
+      "fit": 0,
+      "hard": [
+        "mt_bPFToj0OhZ",
+        "mt_K6qtan847r"
+      ],
+      "soft": [],
+      "reason": "No classifier or split group tally exists to compare biased outcomes; revisit at vadoalto once town tallies are built or in Library."
+    },
+    {
+      "topic_id": "mt_1z-gJBJFlM",
+      "name": "Designing Fair AI Rules",
+      "place": null,
+      "character": "Unassigned",
+      "family": "C1-V",
+      "fit": 0,
+      "hard": [
+        "mt__BbOjiY5A5",
+        "mt_cVp_nop-5L"
+      ],
+      "soft": [],
+      "reason": "No editable rule builder or human check tester exists yet; revisit at ferry once crate rule controls are built or in Library."
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "inventory_id": "pack-254",
+  "spec": "docs/specs/254-one-seed-many-words.md",
+  "pins": {
+    "main": "2f03f7be78d094cb668219be70e11b3aa0267d1e",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "verdict": "keep",
+  "world_home": null,
+  "families": [
+    "E1-I",
+    "E2-I"
+  ],
+  "topic_ids": [
+    "mt_18qkgxr_-T",
+    "mt_BhYJZUsErp",
+    "mt_EqXlZfB4jp",
+    "mt_FYK8m6eHQm",
+    "mt_QdMMLRYWhn",
+    "mt_UEe3MC5RZc",
+    "mt_aw0PldeT_L",
+    "mt_nFBLNoChD0"
+  ],
+  "five_tests": {
+    "need": {
+      "status": "met",
+      "evidence": "Tending word-garden beds raises everyday spelling questions whenever adding plural or verb endings changes a base word by dropping e, swapping y to i, doubling a final letter, or requiring an irregular form.",
+      "path": "docs/specs/254-one-seed-many-words.md"
+    },
+    "handle": {
+      "status": "met",
+      "evidence": "Attach -s, -es, and y-to-i plural tiles onto illustrated seed packets, apply four joining tools (no change, snip e, swap y, double it) that show why mismatches break the rule, pair odd plurals, and undo endings back to roots.",
+      "path": "docs/specs/254-one-seed-many-words.md"
+    },
+    "demonstration": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no built Library or world slice yet supplies an optional worked example that preserves the child's draft per Spec 666."
+    },
+    "different_use": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no companion slice currently supplies a second context or return check."
+    },
+    "lasts": {
+      "status": "missing",
+      "evidence": "Library-surface activity keeps separate Library state and leaves no world-town consequence."
+    }
+  },
+  "open_questions": [
+    "six-act-pack-map places One Seed, Many Words on the Library surface (Library (E1/E2 Word study)) with Act II revisits; confirm keeping Library-only vs adding a light world invitation."
+  ],
+  "slice": "Library E1/E2 Word study — One Seed, Many Words at #words/endings (keep Library placement: -s/-es/y-to-i plurals, verb/adjective endings, 4 root-change rules, odd plurals, root peeling)"
+}

@@ -1,0 +1,63 @@
+{
+  "inventory_id": "pack-201",
+  "spec": "docs/specs/201-mixing-and-matching.md",
+  "pins": {
+    "main": "2f03f7be78d094cb668219be70e11b3aa0267d1e",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "verdict": "fold",
+  "slice": "Act IV M3/M5 Mixing and Matching at cafe (adapts #studio/mixing paint & rate bench beside Willowbank café/Sign Painter: multiplicative pigment scaling, equal-block ratio bars, zero-origin Rate Lines, unit conversions)",
+  "world_home": "cafe",
+  "families": [
+    "M3-IV",
+    "M5-IV",
+    "M2-IV"
+  ],
+  "topic_ids": [
+    "mt_2VpdPjvewx",
+    "mt_5HV4mbgSGH",
+    "mt_5mIcmKRCgA",
+    "mt_ATYLKt0je-",
+    "mt_ESgc4YBw-a",
+    "mt_FnUJMXPUZX",
+    "mt_FspV_imUGK",
+    "mt_SqhXQhAEUf",
+    "mt_X5cypSGoGU",
+    "mt_XWSGuFW7It",
+    "mt_ePXg_XyCKU",
+    "mt_kLQOzZYrd5",
+    "mt_nOCPx5qw0Z",
+    "mt_p6MhZJYYPN",
+    "mt_tpT9brpI6D",
+    "mt_vmW2cb5c7A",
+    "mt_xAf2bu9wYK",
+    "mt_yK51ZnKA8m"
+  ],
+  "five_tests": {
+    "need": {
+      "status": "met",
+      "evidence": "Scaling Vadoalto's faded heron-blue paint mix ('2 white to 3 blue') by adding +2 to both jars spoils the shade, showing learners why ratios scale multiplicatively, how tape blocks share totals fairly, why proportional lines pass through (0,0), and how unit scales step cleanly.",
+      "path": "docs/specs/201-mixing-and-matching.md"
+    },
+    "handle": {
+      "status": "met",
+      "evidence": "Scoop paint pigments into Shade Table pots and test stripes against samples (contrast multiplying vs adding), partition totals into equal-block Bar Bench cells, sync double number lines, tables, and graphs on Rate Line, compare per-kg buys, and step multi-unit conversion strips.",
+      "path": "docs/specs/201-mixing-and-matching.md"
+    },
+    "demonstration": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no built world slice yet supplies an optional worked example preserving the child's draft per Spec 666."
+    },
+    "different_use": {
+      "status": "missing",
+      "evidence": "Proposal pack only; companion world slice at cafe and revisits (Act V) are not yet built."
+    },
+    "lasts": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no cafe world persistence or next-day neighbour reaction is built yet."
+    }
+  },
+  "open_questions": [
+    "Adapts #studio/mixing onto Willowbank cafe / workshop studio for Act IV entry under carrier 'Pour, combine or pay' (planned revisits: Act V)."
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "inventory_id": "pack-159",
+  "spec": "docs/specs/159-puppets-bones.md",
+  "pins": {
+    "main": "ba15a6ecfd434dea1dccc2b5facea5764021a50e",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "verdict": "fold",
+  "slice": "Act II S2 puppet bones workbench behind the Story Loft (new frame-and-joint builder rule)",
+  "world_home": "cafe",
+  "families": [
+    "S2-II"
+  ],
+  "topic_ids": [
+    "mt_6N-4TqCleR",
+    "mt_Qkl46lyris",
+    "mt_SdIWVjzopp",
+    "mt_fDoE-pL6Jv",
+    "mt_g4YSiOCS8g",
+    "mt_lm0usBAF53",
+    "mt_nwSWPTENmv",
+    "mt_pJ5zsocdNx",
+    "mt_yefw2CQT4x",
+    "mt_zPDDJLAl-J"
+  ],
+  "five_tests": {
+    "need": {
+      "status": "met",
+      "evidence": "Building a Traveler puppet for the Story Loft shows why joints and frames hold shape.",
+      "path": "docs/specs/159-puppets-bones.md"
+    },
+    "handle": {
+      "status": "met",
+      "evidence": "Cloth puppet frame-or-flop builder and joint-string bench.",
+      "path": "docs/specs/159-puppets-bones.md"
+    },
+    "demonstration": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no built world slice yet supplies an optional worked example that preserves the child's draft per Spec 666 \u00a72."
+    },
+    "different_use": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no companion world slice spec currently supplies a second representation or return visit."
+    },
+    "lasts": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no world farm persistence or next-day neighbour reaction is built yet."
+    }
+  },
+  "open_questions": [
+    "Confirm linking from the Story Loft backstage beside Spec 670."
+  ]
+}

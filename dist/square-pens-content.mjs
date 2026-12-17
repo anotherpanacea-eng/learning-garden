@@ -13,7 +13,7 @@ export const squarePensWhy=Object.freeze([
 export const missingSquareInvitations=Object.freeze([[5,3],[13,5],[10,8],[5,4],[4,2],[2,1]].map(Object.freeze));
 export const missingSquareCopy=Object.freeze({
  title:'Find a short side',
- intro:'Pip knows the long side and one short side of a right-triangle paper plan. What is the other short side?',
+ intro:'Pip has a paper plan shaped like a right triangle. He knows the longest side and one shorter side. How long is the other side?',
  buildKept:'Your Build pieces are kept.',
  c:'Long side c',a:'Known short side a',turn:'Turn this triangle',another:'Try another triangle',
  steps:Object.freeze(['Compare areas','Take away','Find the side']),

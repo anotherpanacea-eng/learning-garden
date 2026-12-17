@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import {CauldronRound} from '../dist/world/cauldron-core.mjs';
-import {applyRound, emptyProgress, loadRound, makeCopy, previewCopy, previewLegacy, readableFarm} from '../dist/world/farm-data.mjs';
+import {applyRound, emptyProgress, formatProgressPreview, loadRound, makeCopy, previewCopy, previewLegacy, readableFarm} from '../dist/world/farm-data.mjs';
 
 const raw = '{\n  "school": "air", "repaired": {"barn": {"colour": 2}, "shopA": {"colour": 3, "business": "books"}},\n'
   + '  "bag": {"petal": 3, "acorn": 2, "futureSeed": 12}, "job": "shopA",\n'
@@ -42,4 +42,47 @@ assert.equal(previewCopy(copy.replace('"petal": 3', '"petal": -1')).status, 'dam
 assert.deepEqual(previewCopy(makeCopy(carried)).progress.picked, ['petal-farm']);
 assert.equal(readableFarm({id: 'test', picture: '0', version: 1, revision: 0, progress: carried}), true);
 assert.equal(readableFarm({id: 'test', picture: '0', version: 2, revision: 0, progress: carried}), false);
+// One chosen neighbour belongs only to the farm that planned the trip.
+const trip = {site: 'shopB', morning: false};
+loadRound(reopened, {...emptyProgress(), trip: {site: 'shopB'}});
+assert.deepEqual(reopened.trip, trip);
+const planned = applyRound(emptyProgress(), reopened);
+assert.deepEqual(planned.trip, trip);
+reopened.pick('petal-farm');
+assert.deepEqual(applyRound(planned, reopened).trip, trip);
+reopened.trip = {site: 'boat', morning: true};
+const morning = applyRound(planned, reopened);
+assert.deepEqual(morning.trip, reopened.trip);
+assert.deepEqual(previewCopy(makeCopy(morning)).progress.trip, reopened.trip);
+assert.match(formatProgressPreview({trip}), /water trip/);
+for (const bad of [undefined, {site: 'lake'}, {site: 'barn', morning: 'yes'}]) {
+  loadRound(reopened, morning);
+  loadRound(reopened, {...town.progress, trip: bad});
+  assert.equal(reopened.trip, undefined);
+  assert.equal(reopened.repaired, true);
+  assert.equal(previewCopy(makeCopy({...town.progress, trip: bad})).progress.trip, undefined);
+}
 console.log('Farm data: legacy previews, exact visit settlement and private portable progress passed.');
+
+// A newer build may recognize additional keepsakes. Preserve those on the
+// device, but only carry the two boolean pins this build knows into a copy.
+{
+  const game = new CauldronRound();
+  const older = emptyProgress();
+  loadRound(game, older);
+  assert.equal(game.worldMarks, undefined);
+  assert.equal(Object.hasOwn(applyRound(older, game), 'worldMarks'), false);
+  const newer = {...older, worldMarks: {windowRule: true, boxPatternRule: 1, future: 'unknown'}};
+  loadRound(game, newer);
+  assert.deepEqual(game.worldMarks, {windowRule: true});
+  assert.deepEqual(previewCopy(makeCopy(newer)).progress.worldMarks, {windowRule: true});
+  game.worldMarks.boxPatternRule = true;
+  const saved = applyRound(newer, game);
+  assert.deepEqual(saved.worldMarks, {windowRule: true, boxPatternRule: true, future: 'unknown'});
+  const restored = previewCopy(makeCopy(saved)).progress;
+  assert.deepEqual(restored.worldMarks, {windowRule: true, boxPatternRule: true});
+  assert.match(formatProgressPreview(restored), /owl.*ribbon pattern/);
+  loadRound(game, {...older, worldMarks: ['windowRule']});
+  assert.equal(game.worldMarks, undefined);
+  assert.equal(Object.hasOwn(JSON.parse(makeCopy(older)).progress, 'worldMarks'), false);
+}

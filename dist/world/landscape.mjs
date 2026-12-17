@@ -523,13 +523,20 @@ function lupines(c, x, y, rand) {
   }
 }
 
-function water(c, width, height, eachTile, shore) {
+function water(c, width, height, eachTile, shore, texture) {
   const sea = c.createLinearGradient(0, 890, 0, height);
   sea.addColorStop(0, '#7bcab6');
   sea.addColorStop(.43, '#61b2b5');
   sea.addColorStop(1, '#458da5');
   c.fillStyle = sea;
   c.fillRect(0, 0, width, height);
+  if (texture) {
+    c.save();
+    c.globalAlpha = .48;
+    c.fillStyle = texture;
+    c.fillRect(0, 0, width, height);
+    c.restore();
+  }
   for (let spread = 105; spread > 16; spread -= 9) {
     stroke(c, shore, '#bbf6c11f', spread);
   }
@@ -705,7 +712,7 @@ function groundPatterns(scene) {
   const patterns = {};
   if (!scene.textures.exists('scenery')) return patterns;
   const sheet = scene.textures.get('scenery');
-  for (const material of ['grass', 'path', 'sand', 'soil', 'plaza', 'dock']) {
+  for (const material of ['grass', 'grass-light', 'grass-flowers', 'water', 'path', 'sand', 'soil', 'plaza', 'dock']) {
     const name = 'ground-' + material;
     if (!sheet.has(name)) continue;
     const {source, cutX, cutY, cutWidth, cutHeight} = sheet.get(name);
@@ -714,6 +721,11 @@ function groundPatterns(scene) {
     tile.height = cutHeight;
     const ctx = tile.getContext('2d');
     ctx.drawImage(source.image, cutX, cutY, cutWidth, cutHeight, 0, 0, cutWidth, cutHeight);
+    if (material === 'grass-light' || material === 'grass-flowers') {
+      // Feather individual meadow tiles into the continuous grass underpainting.
+      ctx.globalCompositeOperation = 'destination-in';
+      wash(ctx, cutWidth / 2, cutHeight / 2, cutWidth / 2, '#ffffffdd');
+    }
     const pattern = ctx.createPattern(tile, 'repeat');
     // The landing runs north-south, with its planks across the walkway.
     const matrix = new DOMMatrix().scale(.5);
@@ -727,7 +739,7 @@ function groundPatterns(scene) {
 function paint(c, eachTile, map, features, visible, season) {
   const {width, height, land, shore, tracks, ground} = features;
   c.lineCap = c.lineJoin = 'round';
-  water(c, width, height, eachTile, shore);
+  water(c, width, height, eachTile, shore, ground.water);
   c.save();
   c.clip(land);
   const grass = c.createLinearGradient(0, 0, 0, 950);
@@ -748,7 +760,13 @@ function paint(c, eachTile, map, features, visible, season) {
   wash(c, 1286, 547, 412, '#fbee8572');
   wash(c, 1994, 794, 309, '#ffdf7aa8');
   eachTile((x, y, gid, r) => {
-    if (gid !== waterTile) meadow(c, x, y, gid, r);
+    if (gid === waterTile) return;
+    const patch = gid === lightGrass ? ground['grass-light'] : gid === flowers ? ground['grass-flowers'] : null;
+    if (patch) {
+      c.fillStyle = patch;
+      c.fillRect(x - map.size / 2, y - map.size / 2, map.size, map.size);
+    }
+    meadow(c, x, y, gid, r);
   });
   if (visible(1752, 216)) glade(c);
   stroke(c, shore, '#a69754', 116);
@@ -869,8 +887,13 @@ function dressBanks(scene) {
   for (const [x, y] of [[399, 266], [729, 816], [1370, 850]]) place('stump', x, y, 38);
   for (const [x, y] of [[85, 298], [465, 283], [346, 638], [1349, 854]]) place('flowers-pink', x, y, 23);
   for (const x of [361, 711, 1143, 1461]) place('mushrooms', x, 44, 22);
-  // Overlap the end posts to make a single timber fence with a central opening.
-  for (const x of [120, 162, 268, 310]) place('fence-h', x, 644, 47);
+  for (const [x, y] of [[76, 636], [407, 286], [1118, 861], [1521, 824]]) place('flowers-yellow', x, y, 23);
+  // At 48 px the post centres are 31 px apart along the sides and 42 across.
+  // Lay the front rail last so the corner posts overlap. Keep the centre open.
+  for (const x of [99.5, 331.5]) {
+    for (const y of [613, 644]) place('fence-v', x, y, 48);
+  }
+  for (const x of [120, 162, 268, 310]) place('fence-h', x, 644, 48);
 }
 
 function sunOnWater(scene, ground, {width, size}) {

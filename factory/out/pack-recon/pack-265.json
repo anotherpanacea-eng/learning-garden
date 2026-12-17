@@ -1,0 +1,54 @@
+{
+  "inventory_id": "pack-265",
+  "spec": "docs/specs/265-magpie-takes-it-literally.md",
+  "pins": {
+    "main": "2f03f7be78d094cb668219be70e11b3aa0267d1e",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "verdict": "fold",
+  "slice": "Act III E2/E3 The Magpie Takes It Literally at cafe (adapts #riddles/magpie beside Willowbank café/Story Loft: literal vs figurative speech, cross-town idioms, simile vs metaphor, loaded connotation, situational irony)",
+  "world_home": "cafe",
+  "families": [
+    "E2-III",
+    "E3-III"
+  ],
+  "topic_ids": [
+    "mt_DVSHx3YMkN",
+    "mt_E5YbLvMgLL",
+    "mt_IoGOSAQ8bz",
+    "mt_MlmIrLb_7x",
+    "mt_SUOhjmRqv9",
+    "mt_ZanQuV90qi",
+    "mt_fL1Xz8ostr",
+    "mt_furAIwoO9t",
+    "mt_hJW7hVflm3",
+    "mt_mLPEMpYb_R"
+  ],
+  "five_tests": {
+    "need": {
+      "status": "met",
+      "evidence": "Because Bramble's magpie hears every party phrase word-for-word, learners get a playful contrast to tell idioms and proverbs from literal statements, spot what similes/metaphors share, test allusions, unpack loaded poster metaphors into plain claims, and recognize irony.",
+      "path": "docs/specs/265-magpie-takes-it-literally.md"
+    },
+    "handle": {
+      "status": "met",
+      "evidence": "Collect sensory lines into Sense Jars, match magpie literal cartoons to figurative meanings, pair parallel Spanish/French/English proverbs by shared meaning, sort similes/metaphors with shared-trait tiles, strip loaded images down to Plain Claims, and sort irony cases.",
+      "path": "docs/specs/265-magpie-takes-it-literally.md"
+    },
+    "demonstration": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no built world slice yet supplies an optional worked example preserving the child's draft per Spec 666."
+    },
+    "different_use": {
+      "status": "missing",
+      "evidence": "Proposal pack only; companion world slice at cafe and revisits (Act IV) are not yet built."
+    },
+    "lasts": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no cafe world persistence or next-day neighbour reaction is built yet."
+    }
+  },
+  "open_questions": [
+    "Confirm cafe stop placement (adapting #riddles/magpie beside Story Loft / Riddles hub) and Act III entry under carrier 'Rehearse and project' (planned revisits: Act IV)."
+  ]
+}

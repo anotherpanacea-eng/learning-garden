@@ -10,13 +10,13 @@ First runtime slice: shown on the garden home after the storm film, and in the K
 
 > The rain has stopped. Everything drips.
 >
-> Pip is tugging at something wedged against the flowerpot. "It's a parcel," says Dot. "A very wet parcel."
+> Pip tugs at something wedged against the flowerpot. "It's a parcel," says Dot. "Most of it’s water."
 >
 > The label is smudged, but you can still read it: **To the Keeper of the Ways, Willowbank, by Willow Brook.**
 >
 > "Who's the Keeper of the Ways?" asks Pip.
 >
-> {guide} turns the parcel over. "I don't know. Somebody sent this a long way to find them."
+> {guide} turns the parcel over. "I don't know. Somebody’s gone to a lot of trouble to reach them."
 >
 > Inside, the pages are stuck together in one damp lump. "We dry them," says Dot. "Slowly. Nobody is peeling anything."
 
@@ -57,16 +57,16 @@ Each page has three versions: **Short** (with read-aloud), **Longer**, and **Hol
 **Edge word before it comes free:** *Sponge*
 
 **When it comes free** (after the welcome-back supper milestone; narrative time passes without a timer):
-> A little later, Dot comes back from the bakery holding one page by its corners. "This one came free," she says. "It's a map."
+> A little later, Dot comes back from the bakery, pinching the corners of a single page. "This one came free," she says. "It's a map."
 
 **Short:** An old map of our valley. The brook wanders through a big green patch called *the Sponge*. The orchard is there now.
 
-**Longer:** It is a map of the whole valley, drawn by hand. Willow Brook doesn't run straight the way it does now. It wanders in loops through a wide green patch with tiny reeds drawn all over it. Someone has written *the Sponge* across the middle. Pip puts his paw on the spot. "That's where the orchard is," he says. "There's no Sponge there now." Dot looks at the map for a long time. "Then where did it go?"
+**Longer:** Someone drew the whole valley by hand. Where Willow Brook runs straight today, the ink bends. It wanders in loops through a wide green patch with tiny reeds drawn all over it. Someone has written *the Sponge* across the middle. Pip puts his paw on the spot. "That's where the orchard is," he says. "There's no Sponge there now." Dot looks at the map for a long time. "Then where did it go?"
 
 **Hollis's page:**
 > The valley, drawn in my second year of keeping. Willow Brook from the high ford to the mill. The Sponge holds the spring water and lets it go [smudged], so the mill boards are seldom needed. Reeds, frogs, a great many herons, one of them me. The bridge road runs on the dry side. Scale: one finger to a [smudged] walk.
 
-**Guide line after reading:** "{guide}: A map shows how someone drew a place. What might have changed?"
+**Guide line after reading:** "{guide}: Look at how someone drew the bends in the brook. What might have changed?"
 
 ### Page 2: The flood ledger
 

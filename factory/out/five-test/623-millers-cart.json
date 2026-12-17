@@ -1,0 +1,34 @@
+{
+  "spec": "docs/specs/623-millers-cart.md",
+  "pins": {
+    "main": "ba15a6ecfd434dea1dccc2b5facea5764021a50e",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "tests": {
+    "need": {
+      "status": "met",
+      "evidence": "The miller needs flour carted across the broken brook gap with her cat riding on top.",
+      "path": "dist/world/mill.mjs"
+    },
+    "handle": {
+      "status": "met",
+      "evidence": "Child selects and cuts plank lengths across the gap on the mill workbench.",
+      "path": "dist/world/mill-core.mjs"
+    },
+    "demonstration": {
+      "status": "met",
+      "evidence": "Optional #mill-help toggles a separate #example-board worked example (pack.example) while hiding #cart-tools and leaving the player's own cut untouched.",
+      "path": "dist/world/mill.mjs"
+    },
+    "different_use": {
+      "status": "met",
+      "evidence": "Bobbin's clockwork winding toy (Spec 642) reuses the exact crossing() rule for short, exact, and excessive travel in dist/world/clockwork-core.mjs.",
+      "path": "dist/world/clockwork-core.mjs"
+    },
+    "lasts": {
+      "status": "met",
+      "evidence": "Bridge repair persists in farm.progress.bridge, changes the mill invitation in dist/world/valley.mjs, and keeps the previous plank reusable on return in dist/world/mill.mjs.",
+      "path": "dist/world/mill.mjs"
+    }
+  }
+}

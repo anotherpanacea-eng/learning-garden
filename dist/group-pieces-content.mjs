@@ -10,7 +10,7 @@ export const groupCases=Object.freeze([
 
 export const groupCopy=Object.freeze({
  story:'Wren is preparing ribbon markers for a gathering. Can we describe the colored length with fewer, larger pieces? Keep the whole and the colored end in place.',
- instruction:'Choose how many current pieces to put in each new piece. Look for complete groups in both the whole and its colored part.',
+ instruction:'How many of the pieces you have now make one new piece? Look for complete groups in the whole and in its colored part.',
  visit:'These ribbons stay while you use this table. Leaving or reloading starts fresh; this work is not saved in Notes.',
  grownUp:'A finite visual model of common-factor grouping, not an independent calculation or explanation assessment. No activity result is recorded. General factor finding, mixed numbers, written methods and a later cross-game return remain separate work.',
  frames:Object.freeze([

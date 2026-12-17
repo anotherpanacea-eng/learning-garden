@@ -65,7 +65,7 @@ def try_plans(page):
     expect(friday.first).to_have_attribute('data-state', 'lost')
     page.locator('#garden-help').tap()
     expect(page.locator('#garden-example')).to_contain_text('Friday morning')
-    expect(page.locator('#garden-example')).to_contain_text('skips nothing')
+    expect(page.locator('#garden-example')).to_contain_text('planned every check')
     page.locator('#garden-back').tap()
     expect(page.locator('[data-plan=all]')).to_have_attribute('aria-pressed', 'true')
     expect(page.locator('#garden-caption')).to_contain_text('Monday morning · 0 sparrows')

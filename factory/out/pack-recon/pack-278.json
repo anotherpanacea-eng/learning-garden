@@ -1,0 +1,54 @@
+{
+  "inventory_id": "pack-278",
+  "spec": "docs/specs/278-exchange-manifest.md",
+  "pins": {
+    "main": "2f03f7be78d094cb668219be70e11b3aa0267d1e",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "verdict": "fold",
+  "slice": "Act III E2/E4 Market List & Exchange Manifest at vadoalto (relocates #post/manifest onto Vadoalto's market-list & cargo desk: early market-list colons/semicolons stay unlocked before Act VI manifest pages open)",
+  "world_home": "vadoalto",
+  "families": [
+    "E2-III",
+    "E4-III"
+  ],
+  "topic_ids": [
+    "mt_AHAFw-atka",
+    "mt_AvJMWQbDsr",
+    "mt_Q2Eud_PPz6",
+    "mt_lsO9O-_eZH",
+    "mt_m3-eXac3aP",
+    "mt_ntqNLHsj5n",
+    "mt_uycuqPaiJ1",
+    "mt_wUyAZJikAA",
+    "mt_wq-1OJ_8s5",
+    "mt_xYjD_kA70s"
+  ],
+  "five_tests": {
+    "need": {
+      "status": "met",
+      "evidence": "Before Act VI manifest pages open, the baker writes a comma-only market list (\"flour, two sacks, eggs, one dozen\") that sends Pip looking for a mysterious \"one dozen\"—motivating list colons and semicolon item boundaries while keeping Act VI's shipping manifest gated to Act VI ch. 2 (Spec 278:17-25; companion 128-141; standalone copy avoids Vadoalto's name).",
+      "path": "docs/specs/278-exchange-manifest.md"
+    },
+    "handle": {
+      "status": "met",
+      "evidence": "Slot colon, semicolon, comma, or empty tiles into shipping/market lists while Pip's crate loader packs one crate per boundary literally, test period/semicolon/colon/dash joins between clauses, format headings/bullets/tables coherently, and toggle italics/quotes on title cards.",
+      "path": "docs/specs/278-exchange-manifest.md"
+    },
+    "demonstration": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no built world slice yet supplies an optional worked example preserving the child's draft per Spec 666."
+    },
+    "different_use": {
+      "status": "missing",
+      "evidence": "Proposal pack only; companion world slice at vadoalto and revisits (Act IV) are not yet built."
+    },
+    "lasts": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no vadoalto world persistence or next-day neighbour reaction is built yet."
+    }
+  },
+  "open_questions": [
+    "Explicitly relocates Post Office #post/manifest onto vadoalto (starting with the baker's page-free market list before Act VI manifest pages open per Spec 278:17-25) under Act III carrier 'Inspect a source' (planned revisits: Act IV)."
+  ]
+}

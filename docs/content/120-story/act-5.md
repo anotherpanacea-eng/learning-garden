@@ -8,7 +8,7 @@
 
 **Short:** The last pages are empty. Across the top Hollis wrote *For the next Keeper*. "So," says {guide}. "What do you want to find out?"
 
-**Longer:** The rest of the pages come apart all at once, the way a stack of pancakes does when you lift the top one. They're blank. Every single one. Pip turns them over, in case Hollis wrote on the backs. Hollis didn't. Across the top of the first page is a heading in the long thin handwriting, and nothing else: *For the next Keeper.* "I think that might be you," says Dot. "Or all of us. But mostly you." {guide} sits down on the bakery step. "So," they say. "What do you want to find out?"
+**Longer:** Pip lifts a corner. The rest of the pages come apart all at once. They're blank. Every single one. Pip turns them over, in case Hollis wrote on the backs. Hollis didn't. Across the top of the first page is a heading in the long thin handwriting, and nothing else: *For the next Keeper.* "I think that might be you," says Dot. "Or all of us. But mostly you." {guide} sits down on the bakery step. "So," they say. "What do you want to find out?"
 
 **Ending opens when:** one project is kept with a stated limit, in any path below.
 
@@ -68,7 +68,7 @@ Kept: "A fair plan, and an honest note on what you couldn't control. The orchard
 
 **Short:** The librarian made the Gazette for the meeting. Now everyone wants another one. Who will write it?
 
-**Longer:** Since the meeting, people keep stopping the librarian in the street to ask when the next Gazette is coming out. "I only made it for the meeting," says the librarian, who is secretly delighted. "I can't write a whole newspaper by myself." Dot offers to deliver it. Pip offers to draw the pictures. Bramble offers to write a column called *Bramble Was Right*. Nobody has offered to find out what's actually happening, which is the main thing.
+**Longer:** Since the meeting, people keep stopping the librarian in the street to ask when the next Gazette is coming out. "I only made it for the meeting," says the librarian, smoothing out the first copy yet again. "I can't write a whole newspaper by myself." Dot offers to deliver it. Pip offers to draw the pictures. Bramble offers to write a column called *Bramble Was Right*. Who’s going to go and find out what’s happening?
 
 **Keeper's note:** A good report says what happened, where, when and who saw it. It keeps what people saw separate from what they think about it. An opinion piece is allowed to argue, and it says so at the top.
 
@@ -97,7 +97,7 @@ Kept: "Your report goes on page two. Two neighbors write in to say it was fair t
 
 **Short:** There's a telescope in the library attic. It's dusty. The miller's cat is sitting on it. What could we see?
 
-**Longer:** Up in the library attic, under a sheet, under a box, under the miller's cat, there is a telescope. It has brass legs and a lens cap with a heron drawn on it. "Hollis's," says the librarian, quietly. "They used to watch the moon from the mill roof." Nobody has used it since. Pip wants to see the moon. Dot wants to see a planet. Ember wants to see a dragon-shaped star and is very sure there is one.
+**Longer:** Up in the library attic, under a sheet, under a box, under the miller's cat, there is a telescope. It has brass legs and a lens cap with a heron drawn on it. "Hollis's," says the librarian, quietly. "They used to watch the moon from the mill roof." Nobody has used it since. Pip wants to see the moon. Dot wants to see a planet. Ember is quite sure there’s a dragon-shaped star. She’s looking for the tail.
 
 **Keeper's note:** The Moon looks different from night to night because we see different amounts of its sunlit side *(check: matches Marble's Moon phases topic)*. A planet looks like a steady bright star that moves slowly against the others over many nights.
 
@@ -126,7 +126,7 @@ Kept: "A month of Moons on one chart. It goes round, like the seasons, only fast
 
 **Short:** Nuria says Vadoalto has never seen a puppet show. Could the Story Loft take one up the river?
 
-**Longer:** In her last letter, Nuria mentioned, very casually, that Vadoalto has never had a puppet show. Not once. The librarian read that line out loud three times. A travelling show means a show that fits in a boat, puppets that survive a river trip, a story people upstream will understand, and at least a few words in Spanish. "And a heron," says the librarian. "It still needs a heron."
+**Longer:** In her last letter, Nuria mentioned, very casually, that Vadoalto has never had a puppet show. Not once. The librarian read that line aloud three times. By the third reading, it had voices. A travelling show means a show that fits in a boat, puppets that survive a river trip, a story people upstream will understand, and at least a few words in Spanish. "And a heron," says the librarian. "It still needs a heron."
 
 **Keeper's note:** A show for a new audience has to make sense to people who don't know Willowbank. Telling a story to strangers is a good way to find out which bits only made sense to you.
 
@@ -155,7 +155,7 @@ Kept: "Your welcome is learned by heart. Nuria fixes one word and says the rest 
 
 **Short:** Letters to Léon take three days. {courier} thinks there's a quicker way. Where could it go?
 
-**Longer:** Letters to Léon take three days, because they go by the long valley road and wait at every village for the post bag. {courier} is sure there's a quicker way. Dot is sure there isn't. Bramble says her grandmother's ribbons used to go somewhere downstream, and digs out a scrap of old map from her hat. It shows a path nobody uses, along the brook, then up over a little hill. "It might be quicker," says {guide}. "Or it might be a goat track. Let's find out."
+**Longer:** A letter to Léon spends three days on the long valley road. At every village it waits for the post bag. {courier} is sure there's a quicker way. Dot is sure there isn't. Bramble says her grandmother's ribbons used to go somewhere downstream, and digs out a scrap of old map from her hat. It shows a path nobody uses, along the brook, then up over a little hill. "It might be quicker," says {guide}. "Or it might be a goat track. Let's find out."
 
 **Keeper's note:** A quicker route is only better if it's safe in every season you need it. Planning a route means knowing the distance, the time, the ground, and what to do if a way is closed.
 
@@ -212,7 +212,7 @@ Kept: "Your post goes in at the low corner, with a mark at every 10 centimeters.
 **Short:** Your project goes into the Keeper's Pages. On the last line is one thing it can't tell us yet. Hollis would have liked that line.
 
 **Longer:**
-> {guide} helps you bind your project into the Keeper's Pages, right behind *For the next Keeper*. Your first version is there, wobbly in places, and the version after it. On the last line you've written the thing your project can't tell us yet.
+> {guide} helps you bind your project into the Keeper's Pages, right behind *For the next Keeper*. There’s your first version, and the choice you made when you looked again. On the last line you've written the thing your project can't tell us yet.
 >
 > Pip reads that line twice. "Why put the bit you don't know?"
 >

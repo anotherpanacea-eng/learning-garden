@@ -89,7 +89,11 @@ export function attachQuay(round, farms, refresh, audio) {
     } else if (guiding) {
       const dest = address(card);
       reply.textContent = 'From the ' + card.from + ' to the ' + dest.sign + '. ' + windowName(dest) + '.';
-    } else reply.textContent = !round.quay && !own && !index ? 'Tap or drag.' : '';
+    } else if (playingFree() || card.across) {
+      reply.textContent = 'Tap a window or drag the card there.';
+    } else {
+      reply.textContent = 'Tap the window ' + card.level + ' the ' + card.from + ' or drag the card there.';
+    }
   }
 
   function show(animate = true, drop = null) {
@@ -282,7 +286,7 @@ export function attachQuay(round, farms, refresh, audio) {
 
   const voice = () => { hear.hidden = !audio.localVoice(); };
   hear.addEventListener('click', () => {
-    const feedback = reply.dataset.outcome ? reply.textContent : '';
+    const feedback = reply.dataset.outcome || overlay === 'help' ? reply.textContent : '';
     audio.speak(layout.textContent + ' ' + feedback);
   });
   function cleanUp() {

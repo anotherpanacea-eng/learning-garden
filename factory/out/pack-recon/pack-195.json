@@ -1,0 +1,57 @@
+{
+  "inventory_id": "pack-195",
+  "spec": "docs/specs/195-lines-and-graphs.md",
+  "pins": {
+    "main": "2f03f7be78d094cb668219be70e11b3aa0267d1e",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "verdict": "fold",
+  "slice": "Act VI M4 Lines and Graphs at paris (adapts *Gazette* #library/graphs desk beside Travelers' Archive: linear tables, m/c slope-intercept sliders, Wall-vs-Sponge crossing lines, double-bracket Area Grid, quadratic U curves)",
+  "world_home": "paris",
+  "families": [
+    "M4-VI"
+  ],
+  "topic_ids": [
+    "mt_-3udyo6VyB",
+    "mt_3qrCtdoVAU",
+    "mt_FX4a2Q8XXN",
+    "mt_GZuoYaDdWd",
+    "mt_KhS7K1Mgrw",
+    "mt_QhFEDyIwSO",
+    "mt_WBdHkc2HTf",
+    "mt_YFS7JFk64p",
+    "mt_Yw27nweoTj",
+    "mt_hVpGOEz2kG",
+    "mt_mqgu72aCMz",
+    "mt_nNNVrLqPW3",
+    "mt_vHzVa3SURC",
+    "mt_z5iwdZyeDr"
+  ],
+  "five_tests": {
+    "need": {
+      "status": "met",
+      "evidence": "Before Willowbank's Act IV low-fields meeting, the librarian sketches the Wall (9000 + 600/yr) and Sponge (3000 + 1200/yr) lines crossing at year ten while Pip eyes the low start, Bramble eyes year twenty, and Dot notes Some of Each stays open beside Gazette weekly print tables.",
+      "path": "docs/specs/195-lines-and-graphs.md"
+    },
+    "handle": {
+      "status": "met",
+      "evidence": "Test collinearity and linear step differences on Table to Points, tilt gradient m and slide intercept c on live grids, solve and substitute two-line crossings (including Wall vs Sponge cost curves), fill 4-part double-bracket Area Grids, and plot smooth quadratic U-curves.",
+      "path": "docs/specs/195-lines-and-graphs.md"
+    },
+    "demonstration": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no built world slice yet supplies an optional worked example preserving the child's draft per Spec 666."
+    },
+    "different_use": {
+      "status": "missing",
+      "evidence": "Proposal pack only; companion world slice at paris and revisits (none) are not yet built."
+    },
+    "lasts": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no paris world persistence or next-day neighbour reaction is built yet."
+    }
+  },
+  "open_questions": [
+    "Adapts #library/graphs Gazette press desk onto Travelers' Archive (paris) for Act VI entry under carrier 'Observe and record'."
+  ]
+}

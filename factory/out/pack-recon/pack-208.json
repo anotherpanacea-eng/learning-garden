@@ -1,0 +1,61 @@
+{
+  "inventory_id": "pack-208",
+  "spec": "docs/specs/208-measuring-walk.md",
+  "pins": {
+    "main": "2f03f7be78d094cb668219be70e11b3aa0267d1e",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "verdict": "merge",
+  "slice": "Act I/II M5 Measuring Walk at mill (Spec 623 live plank-length bridge & worked 1-space puddle in dist/world/mill.mjs; remaining village Line-Up Gate, String Carrier, cm/mm tape & Bakery Scales await build)",
+  "world_home": "mill",
+  "families": [
+    "M5-I"
+  ],
+  "topic_ids": [
+    "mt_-P1kdZhHbL",
+    "mt_3XJkeIn6J6",
+    "mt_IuHa5UI5od",
+    "mt_KaF0SQvaiu",
+    "mt_NtJYlJdUe9",
+    "mt_OzRZ89GrQW",
+    "mt_cqSf213hSa",
+    "mt_e4x3l2JeLI",
+    "mt_eiB3-6pu6a",
+    "mt_jHv4BgRK8B",
+    "mt_nTL-owFJTF",
+    "mt_skYly2Qm01",
+    "mt_uhuxX8sg9f",
+    "mt_xWg0lI_gG4",
+    "mt_zd0YkB3xNj"
+  ],
+  "five_tests": {
+    "need": {
+      "status": "met",
+      "evidence": "The miller must measure a cut plank across a brook gap so her flour cart crosses safely (dist/world/mill.mjs:26), while 208-measuring-walk.md expands to crooked comparisons, equal nonstandard clips/blocks, cm/mm rulers, and bakery mass.",
+      "path": "dist/world/mill.mjs"
+    },
+    "handle": {
+      "status": "met",
+      "evidence": "Cut/step a plank from zero in 1 to 5 space units and roll the flour cart to observe short splash vs exact fit vs overhang (dist/world/mill.mjs:19-43,160-176,193-210); Line-Up Gate, String Carrier, Tape Table, and Bakery Scales remain proposed.",
+      "path": "dist/world/mill.mjs"
+    },
+    "demonstration": {
+      "status": "met",
+      "evidence": "Help mode runs an independent 1-space puddle worked example comparing a 1-space fit vs 2-space overhang without disturbing the player's plank cut (dist/world/mill.mjs:19-43,166-179).",
+      "path": "dist/world/mill.mjs"
+    },
+    "different_use": {
+      "status": "met",
+      "evidence": "Transfers crossing() from dist/world/mill-core.mjs into Bobbin's journey across town stops under Spec 642 (dist/world/clockwork-core.mjs:1,15; dist/world/clockwork.mjs); separate indirect string carrying and balance-scale weights in 208-measuring-walk.md await build.",
+      "path": "dist/world/clockwork-core.mjs"
+    },
+    "lasts": {
+      "status": "met",
+      "evidence": "Valid crossings persist round.bridge = {span, length} in farm saves across visits, sleep, and offline reloads (dist/world/mill.mjs:31-32,202-203).",
+      "path": "dist/world/mill.mjs"
+    }
+  },
+  "open_questions": [
+    "Spec 623 (dist/world/mill.mjs) already implements nonstandard plank length measurement, a separate worked example, and persistent bridge saving; confirm merging the remaining Line-Up Gate, String Carrier, Tape Table, and Bakery Scales benches across mill and cafe stops."
+  ]
+}

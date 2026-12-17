@@ -1,0 +1,55 @@
+{
+  "inventory_id": "pack-143",
+  "spec": "docs/specs/143-letters-from-the-coast.md",
+  "pins": {
+    "main": "ba15a6ecfd434dea1dccc2b5facea5764021a50e",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "verdict": "fold",
+  "slice": "Act II S4 tide clock and coast postcards at Ferry Pier (new tide-clock height rule + postcard content)",
+  "world_home": "ferry",
+  "families": [
+    "S4-II"
+  ],
+  "topic_ids": [
+    "mt_4bJiGiMPmy",
+    "mt_50SdpkNH49",
+    "mt_8QOeG3CuKc",
+    "mt_9EoS35vaYB",
+    "mt_OnV_DTp5i8",
+    "mt_kCSy3Lsgme",
+    "mt_l6OpmOKMuT",
+    "mt_mRCPP_Ab2W",
+    "mt_oAg79ju344",
+    "mt_sQpIV0-qY7",
+    "mt_w2u9bXP9n7",
+    "mt_ytUG3yjCYt"
+  ],
+  "five_tests": {
+    "need": {
+      "status": "met",
+      "evidence": "Postcards arriving at the waterfront explain why the tide rises and falls around the coast.",
+      "path": "docs/specs/143-letters-from-the-coast.md"
+    },
+    "handle": {
+      "status": "met",
+      "evidence": "Interactive tide clock showing beach, rock pool, and harbor wall height scale.",
+      "path": "docs/specs/143-letters-from-the-coast.md"
+    },
+    "demonstration": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no built world slice yet supplies an optional worked example that preserves the child's draft per Spec 666 \u00a72."
+    },
+    "different_use": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no companion world slice spec currently supplies a second representation or return visit."
+    },
+    "lasts": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no world farm persistence or next-day neighbour reaction is built yet."
+    }
+  },
+  "open_questions": [
+    "Confirm hosting at ferry pier alongside existing waterfront play so S4 ocean/tide topics share one home."
+  ]
+}

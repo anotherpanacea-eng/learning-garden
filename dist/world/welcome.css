@@ -5,7 +5,12 @@
   overflow: auto;
   padding: 0;
   text-align: center;
-  background: radial-gradient(ellipse at 50% 50%, #fffbed, #fff0cc 81%, #ffdfaa);
+  /* Keep the paper and its ink together when a browser darkens the page. */
+  color-scheme: only light;
+  color: #352318;
+  background: #fff5dc;
+  --heading: #113f39;
+  --accent: #713918;
   border: 3px solid #553824;
   border-radius: 26px;
   box-shadow: inset 0 0 0 4px #ffde97, inset 0 0 0 6px #be8243, 0 12px 54px #162b3385;
@@ -26,26 +31,26 @@
   text-transform: uppercase;
   letter-spacing: .19em;
   font-weight: 800;
-  color: #85511e;
+  color: var(--accent);
   font-size: clamp(.74rem, 1.8vmin, .93rem);
 }
 #welcome h1 {
   font: bold clamp(1.9rem, 5.7vmin, 3.55rem)/1.07 Georgia, serif;
-  color: #164e49;
-  text-shadow: 0 2px #fff, 0 4px #e9c27a;
+  color: var(--heading);
   letter-spacing: -.03em;
   margin: .12em 0 .28em;
 }
 #welcome p {
   font-size: clamp(.94rem, 2vmin, 1.1rem);
-  line-height: 1.38;
+  font-weight: 500;
+  line-height: 1.42;
   margin: .5em auto;
   max-width: 43ch;
   text-wrap: pretty;
 }
-#welcome-tip { color: #1d5047; font-weight: 600; }
+#welcome-tip { color: var(--heading); font-weight: 600; }
 #welcome button {
-  background: linear-gradient(#307867, #185549);
+  background: #14564b;
   color: #fff9de;
   border: 2px solid #133d38;
   box-shadow: 0 3px #113834, inset 0 0 0 2px #edce84;
@@ -65,21 +70,92 @@
 }
 @media (orientation: landscape) and (max-height: 830px) {
   #welcome { width: min(96vw, 68rem, 193svh); }
-  #welcome[open] { display: grid; grid-template-columns: 56fr 44fr; align-items: center; }
-  #welcome canvas { margin: 11px auto; border-radius: 16px; }
+  #welcome[open] { display: grid; grid-template-columns: 53fr 47fr; align-items: center; }
+  #welcome canvas { margin: 11px auto 0; border-radius: 16px; }
   #welcome section { padding-left: 4px; }
 }
-@media (max-height: 440px) {
-  #welcome h1 { font-size: 1.65rem; }
-  #welcome p { line-height: 1.23; margin: .36em auto; font-size: .89rem; }
-  #welcome section div { letter-spacing: .1em; }
+#welcome .welcome-picture { position: relative; min-width: 0; }
+#welcome #watch-storm {
+  position: relative; margin: -14px auto 0;
+  display: flex; align-items: center; gap: .55em; white-space: nowrap;
+  background: #123f39; border-color: #f7cb78; color: #fff6dd;
+  box-shadow: 0 3px 7px #2f210777; padding-inline: 15px;
 }
-@media (max-height: 510px) and (orientation: portrait) {
-  #welcome canvas { max-height: 30svh; object-fit: cover; }
+#watch-storm span, #watch-storm small { color: #ffdc8d; }
+#welcome #watch-storm:focus-visible {
+  outline-color: #113f39;
+  box-shadow: 0 0 0 6px #fff6df;
 }
-@media (max-height: 360px) and (orientation: landscape) {
-  #welcome[open] { grid-template-columns: 44fr 56fr; }
-  #welcome section { padding-block: 8px; }
-  #welcome button { font-size: .89rem; padding-inline: 7px; }
+#welcome #welcome-play strong { color: var(--accent); }
+#welcome #welcome-tip {
+  border-top: 1px solid #d8ac6a; padding-top: .42em; font-size: .95rem;
+}
+#welcome[open][data-film] { display: block; width: min(96vw, 72svh, 680px); }
+.storm-screen { padding: 10px; }
+#welcome .storm-stage {
+  width: min(100%, 95svh - 304px); aspect-ratio: 1; position: relative;
+  max-height: none; border-radius: 16px; margin: 0 auto;
+}
+.storm-stage video { display: block; width: 100%; height: 100%; border-radius: inherit; }
+@media (prefers-reduced-motion: reduce) {
+  .storm-stage::after {
+    content: ""; position: absolute; inset: 0; border-radius: inherit;
+    background: #133733 url("./art/arrival-stills.webp") no-repeat;
+    background-position: inherit; background-size: 400% 300%;
+  }
+}
+#storm-line span { display: inline-flex; gap: 3px; margin-right: .35em; vertical-align: middle; }
+#storm-line b {
+  display: grid; place-items: center; border-radius: 50%; width: 1.5em; height: 1.5em;
+  font-size: 1.2em; background: #ffda91; color: #133733; box-shadow: inset 0 0 0 1px #975b1c;
+}
+.storm-reading { padding: 4px; }
+.storm-reading h2 { font: bold clamp(1.2rem, 4vmin, 1.85rem)/1.1 Georgia, serif; color: var(--heading); margin: .25em 0; }
+#welcome #storm-line { min-height: 4.2em; margin: .25em auto; }
+.storm-controls { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 4px 10px; max-width: 330px; margin: auto; }
+.storm-track { height: 6px; background: #e7c896; border-radius: 8px; overflow: hidden; }
+.storm-track i { height: 100%; display: block; width: 0; background: #176054; }
+[data-storm=time] { font-size: .9rem; font-variant-numeric: tabular-nums; }
+#welcome #storm-back { color: var(--deep); background: #fff8dc; margin-top: 8px; }
+.storm-reading summary { display: grid; place-items: center; min-height: 44px; color: var(--accent); font-weight: bold; text-decoration: underline; cursor: pointer; }
+.storm-reading details p { text-align: left; }
+@media (prefers-color-scheme: dark) {
+  #welcome {
+    color-scheme: only dark;
+    color: #fff6df;
+    background: #133733;
+    --heading: #c7f9e6;
+    --accent: #ffda91;
+  }
+  #welcome button { border-color: #f7cb78; }
+  #welcome :focus-visible { outline-color: #fff6df; }
+}
+@media (orientation: landscape) {
+  #welcome[open][data-film] { width: min(96vw, 1080px); }
+  .storm-screen { display: grid; grid-template-columns: minmax(0,1fr) minmax(250px,1fr); align-items: center; gap: 8px; }
+  #welcome .storm-stage { width: min(100%, 95svh - 28px); }
+}
+@media (orientation: landscape) and (max-height: 540px), (orientation: portrait) and (max-height: 665px) {
+  #welcome section { padding: 8px 11px 12px; }
+  #welcome h1 { font-size: 1.64rem; margin: 0 0 .2em; }
+  #welcome p, #welcome #welcome-tip { font-size: .87rem; line-height: 1.2; margin: .35em auto; }
   #welcome section div { display: none; }
+  #welcome #watch-storm { font-size: .85rem; padding-inline: 7px; gap: .35em; }
+  #welcome button { font-size: .89rem; padding-inline: 8px; }
+}
+@media (orientation: portrait) and (max-height: 665px) {
+  #welcome { width: min(96vw, 420px); }
+  #welcome .welcome-picture canvas { height: auto; max-height: min(42svh, 95svh - 330px); object-fit: cover; object-position: 50% 70%; }
+}
+@media (orientation: landscape) and (max-height: 395px) {
+  #welcome[open]:not([data-film]) { grid-template-columns: 43fr 57fr; }
+  #welcome section { padding-left: 0; }
+  #welcome p, #welcome #welcome-tip { font-size: .83rem; }
+  #welcome #watch-storm { margin: 4px auto; }
+  .storm-reading { padding: 0; }
+}
+
+@media (orientation: landscape) and (max-width: 520px) {
+  #welcome #watch-storm small { display: none; }
+  #welcome section { padding-block: 5px 9px; }
 }

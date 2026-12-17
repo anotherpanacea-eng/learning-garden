@@ -1,0 +1,58 @@
+{
+  "inventory_id": "pack-262",
+  "spec": "docs/specs/262-which-hat.md",
+  "pins": {
+    "main": "2f03f7be78d094cb668219be70e11b3aa0267d1e",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "verdict": "keep",
+  "world_home": null,
+  "families": [
+    "E2-II"
+  ],
+  "topic_ids": [
+    "mt_7SfQuXgNtd",
+    "mt_8bIXVKTdtK",
+    "mt_9yFAtUkoYr",
+    "mt_B8JOz79O6t",
+    "mt_EbiGRVK8uR",
+    "mt_J5cx6S_eT9",
+    "mt_VVx0hPPSKi",
+    "mt_VY3rBq8RyP",
+    "mt_X1L9DoUwjF",
+    "mt_cU3LcEVkBQ",
+    "mt_j351evNNnB",
+    "mt_p1imGSFgJT",
+    "mt_qzwQAOfurw",
+    "mt_sZXPK1FnRB",
+    "mt_yBJyCfhtem"
+  ],
+  "five_tests": {
+    "need": {
+      "status": "met",
+      "evidence": "Identifying misplaced hats left on crowded pegs shows why precise noun phrases, adjective-before-noun habits, adjective/adverb distinctions, abstract quality words, and unambiguous pronouns matter to real readers.",
+      "path": "docs/specs/262-which-hat.md"
+    },
+    "handle": {
+      "status": "met",
+      "evidence": "Assemble size, age, color, and ribbon tiles until a live 'fits counter' narrows six hats down to one, test adjective vs adverb thank-you cards, sort shelf-worthy vs abstract nouns, inflect comparatives, and tap unclear pronouns in return notes.",
+      "path": "docs/specs/262-which-hat.md"
+    },
+    "demonstration": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no built Library or world slice yet supplies an optional worked example that preserves the child's draft per Spec 666."
+    },
+    "different_use": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no companion slice currently supplies a second context or return check."
+    },
+    "lasts": {
+      "status": "missing",
+      "evidence": "Library-surface activity keeps separate Library state and leaves no world-town consequence."
+    }
+  },
+  "open_questions": [
+    "six-act-pack-map places Which Hat? on the Library surface (Library (E2 Grammar)) with Act III revisits; confirm keeping Library-only vs adding a light hat-peg world invitation."
+  ],
+  "slice": "Library E2 Grammar — Which Hat? at #post/descriptions (keep Library placement: hat-peg noun expansion, adjectives vs adverbs, comparatives/superlatives, abstract nouns, pronoun clarity)"
+}

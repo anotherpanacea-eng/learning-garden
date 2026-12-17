@@ -18,7 +18,7 @@ const sources=[
         "label": "Cardiac muscle cell",
         "kind": "cell",
         "levelLabel": "Cell",
-        "role": "This selected heart muscle cell can contract. Coordinated activity of many such cells helps the heart pump.",
+        "role": "This heart muscle cell can contract. Many cells like it contract together to help the heart pump.",
         "art": "heartCell",
         "others": []
       },

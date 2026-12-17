@@ -1,0 +1,36 @@
+{
+  "id": "SLICE-BUILD-ferry-market",
+  "type": "SLICE-BUILD",
+  "tier": "A",
+  "batch": "willowbank-next",
+  "inputs": {
+    "pins": {
+      "main": "d1e92c3e62353cf0892c888833f8979473f58a6c",
+      "candidate": "3c146b2338e03aed4f7c3fa1ad377f7c222e153f",
+      "spec": "0e4c28ce54b28cadc79c68c75cc47aefc5de7cdf"
+    },
+    "seat": "Codex coordinates. Separate implementation and Claude review.",
+    "files": [
+      "dist/world/valley.mjs",
+      "dist/world/orchard.mjs",
+      "dist/world/farm-data.mjs",
+      "dist/world/farm-panel.mjs",
+      "docs/specs/683-act-three-world-chapters.md"
+    ],
+    "brief": "LG-98. Hold production until one unprompted new opening plan or request to return after a natural stop, and #673 lands. Use spec 680 in #673 at the spec pin. Build free play first at Dot’s ferry on main. Keep Act II intact. Then replace the #699 tray with the same mat and an optional story offer, even for one loose basket."
+  },
+  "output": "One ferry encounter, its tests and subsequent integration in #699. No second market at the ferry.",
+  "checks": [
+    "Play the opening nine and fresh nine. Only the keeper adds one on opening day. Only Pip adds three on a fresh day. Reverse a lot, then rebuild it without repeating a delivery.",
+    "Keep the three supper baskets or trade them. Show the consequence in both directions. Hints and the example leave the player mat untouched.",
+    "Ten gives six bundles and one waiting. Eleven cannot place a spare. Preserve one visit-only handback at Dot’s dock or either entrance to the orchard stall. Decide later must not clear it.",
+    "Test focus, mixed ferry actions, farm switching, both keep paths, reload, offline and 320/390/568 landscape. Test no story credit before starting, deliberate draft offers and Page 3 in #699."
+  ],
+  "accept": "Use a separate Fleet reservation for the first build. Independently review at the final commit and test with the opening on current main. Recheck any changed companion text.",
+  "forbid": [
+    "New saved basket or inventory",
+    "A scripted retry as opening evidence",
+    "Parallel trading trays",
+    "Scoring, topic registration or Act IV"
+  ]
+}

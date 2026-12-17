@@ -1,6 +1,6 @@
 // Original finite conservation activities. Design/source references: spec 53.
 const freeze=x=>{if(x&&typeof x==='object'){Object.values(x).forEach(freeze);Object.freeze(x);}return x;};
-const define=(id,title,total,initialWrapped,initialLoose)=>freeze({id,title,request:`Arrange the same ${total} individual seed counters. A wrapped bundle holds exactly ten.`,modelRevision:1,total,initialWrapped,initialLoose,initialFrame:0});
+const define=(id,title,total,initialWrapped,initialLoose)=>freeze({id,title,request:`Ten counters make one wrapped bundle. Arrange the same ${total} seed counters.`,modelRevision:1,total,initialWrapped,initialLoose,initialFrame:0});
 export const bundleCases=freeze([
  define('thirteen','Thirteen counters',13,0,13),
  define('twenty-seven','Twenty-seven counters',27,1,17),

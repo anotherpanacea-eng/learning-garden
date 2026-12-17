@@ -156,7 +156,7 @@ export function createSorterSource(serial = 1) {
         option('missing-large','It had never seen a large Hill parcel.','That becomes decisive with all features selected: large Hill has no exact match and falls back to Town. It does not explain why familiar SMALL Hill parcels fail under size/wrap.'),
         option('labels','Perhaps the farmers wrote bad labels.','The parcel labels clearly say hill track. The original card ignores that feature. Nothing here blames the label writers.')
       ]},
-      {id:'responsibility',page:2,prompt:'Who should help notice errors? Talk about the different responsibilities.',options:[
+      {id:'responsibility',page:2,prompt:'Who could spot a mistake? What should each person do about it?',options:[
         option('setup','People choosing the procedure and examples.','They should test the design against the service’s needs, including each destination. Correctly recorded examples are only part of that responsibility.'),
         option('deploy','People deciding to use it in the post office.','They should test it in its intended setting and monitor mistakes by destination, rather than rely only on a borrowed overall score.'),
         option('recipients','Give recipients a way to report problems.','A report route helps, but the farmers should not have to walk down with a goat before anyone checks. Setup and deployment teams still have the checking duty.')

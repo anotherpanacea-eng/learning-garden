@@ -1,0 +1,362 @@
+{
+  "inkVersion": 21,
+  "listDefs": {},
+  "root": [
+    [
+      {
+        "->": "start"
+      },
+      [
+        "done",
+        {
+          "#n": "g-0"
+        }
+      ],
+      null
+    ],
+    "done",
+    {
+      "after_barn": [
+        [
+          "^Dry rafters at last! My lantern paper’s safe. Look what washed up by the flowerpot. ",
+          "#",
+          "^speaker:pip ",
+          "/#",
+          "#",
+          "^line:farm.dry_1",
+          "/#",
+          "\n",
+          "ev",
+          "str",
+          "^What washed up? ",
+          "#",
+          "^line:farm.choice.parcel",
+          "/#",
+          "/str",
+          "/ev",
+          {
+            "*": ".^.c-0",
+            "flg": 4
+          },
+          "ev",
+          "str",
+          "^Shall we light a lantern? ",
+          "#",
+          "^line:farm.choice.lantern",
+          "/#",
+          "/str",
+          "/ev",
+          {
+            "*": ".^.c-1",
+            "flg": 4
+          },
+          {
+            "c-0": [
+              "\n",
+              {
+                "->": "parcel_hint"
+              },
+              null
+            ],
+            "c-1": [
+              "\n",
+              {
+                "->": "lantern_hint"
+              },
+              null
+            ]
+          }
+        ],
+        null
+      ],
+      "after_supper": [
+        "^The lanterns stayed lit past dusk. There’s a letter from Vadoalto here for you, still sealed. ",
+        "#",
+        "^speaker:pip ",
+        "/#",
+        "#",
+        "^line:farm.celebrated_1",
+        "/#",
+        "\n",
+        "end",
+        null
+      ],
+      "dragon_rumour": [
+        "^Over toward the lake, trailing little puffs of warm ash! ",
+        "#",
+        "^speaker:pip ",
+        "/#",
+        "#",
+        "^line:farm.storm_dragons",
+        "/#",
+        "\n",
+        "^Dot says to patch the rafters before the next shower. ",
+        "#",
+        "^speaker:pip ",
+        "/#",
+        "#",
+        "^line:farm.storm_dot ",
+        "/#",
+        "#",
+        "^event:open.barn_request",
+        "/#",
+        "\n",
+        "end",
+        null
+      ],
+      "global decl": [
+        "ev",
+        false,
+        {
+          "VAR=": "barn_mended"
+        },
+        false,
+        {
+          "VAR=": "story_page"
+        },
+        false,
+        {
+          "VAR=": "story_celebrated"
+        },
+        "/ev",
+        "end",
+        null
+      ],
+      "lantern_hint": [
+        "^Yes! Pick a bright sheet of paper and carry our light down to Willowbank café. ",
+        "#",
+        "^speaker:pip ",
+        "/#",
+        "#",
+        "^line:farm.dry_lantern",
+        "/#",
+        "\n",
+        "end",
+        null
+      ],
+      "mend_plan": [
+        "^Good idea! Two moonpetals, one acorn, and half a jug of water in the pot. ",
+        "#",
+        "^speaker:pip ",
+        "/#",
+        "#",
+        "^line:farm.storm_recipe ",
+        "/#",
+        "#",
+        "^event:open.barn_request",
+        "/#",
+        "\n",
+        "end",
+        null
+      ],
+      "morning_storm": [
+        [
+          "^The roof planks rattled all night, and my lantern paper nearly blew down the lane! ",
+          "#",
+          "^speaker:pip ",
+          "/#",
+          "#",
+          "^line:farm.storm_1",
+          "/#",
+          "\n",
+          "ev",
+          "str",
+          "^Where did the dragons go? ",
+          "#",
+          "^line:farm.choice.dragons",
+          "/#",
+          "/str",
+          "/ev",
+          {
+            "*": ".^.c-0",
+            "flg": 4
+          },
+          "ev",
+          "str",
+          "^Let us mend the barn first. ",
+          "#",
+          "^line:farm.choice.mend",
+          "/#",
+          "/str",
+          "/ev",
+          {
+            "*": ".^.c-1",
+            "flg": 4
+          },
+          {
+            "c-0": [
+              "\n",
+              {
+                "->": "dragon_rumour"
+              },
+              null
+            ],
+            "c-1": [
+              "\n",
+              {
+                "->": "mend_plan"
+              },
+              null
+            ]
+          }
+        ],
+        null
+      ],
+      "page_open": [
+        "^Page One is dry on the table! Every neighbour in the valley has a story for the gathering. ",
+        "#",
+        "^speaker:pip ",
+        "/#",
+        "#",
+        "^line:farm.page_1",
+        "/#",
+        "\n",
+        "^Dot is watching sparrows on the garden rail if you want to help keep her week's notes. ",
+        "#",
+        "^speaker:pip ",
+        "/#",
+        "#",
+        "^line:farm.page_2",
+        "/#",
+        "\n",
+        "end",
+        null
+      ],
+      "parcel_hint": [
+        "^My parcel’s wrapped in damp oilcloth. Tap Story to open it so we can dry the pages. ",
+        "#",
+        "^speaker:pip ",
+        "/#",
+        "#",
+        "^line:farm.dry_parcel",
+        "/#",
+        "\n",
+        "end",
+        null
+      ],
+      "start": [
+        "ev",
+        {
+          "VAR?": "story_celebrated"
+        },
+        "/ev",
+        [
+          {
+            "->": ".^.b",
+            "c": true
+          },
+          {
+            "b": [
+              "\n",
+              {
+                "->": "after_supper"
+              },
+              {
+                "->": "start.5"
+              },
+              null
+            ]
+          }
+        ],
+        [
+          {
+            "->": ".^.b"
+          },
+          {
+            "b": [
+              "\n",
+              "ev",
+              {
+                "VAR?": "story_page"
+              },
+              "/ev",
+              [
+                {
+                  "->": ".^.b",
+                  "c": true
+                },
+                {
+                  "b": [
+                    "\n",
+                    {
+                      "->": "page_open"
+                    },
+                    {
+                      "->": ".^.^.^.6"
+                    },
+                    null
+                  ]
+                }
+              ],
+              [
+                {
+                  "->": ".^.b"
+                },
+                {
+                  "b": [
+                    "\n",
+                    "ev",
+                    {
+                      "VAR?": "barn_mended"
+                    },
+                    "/ev",
+                    [
+                      {
+                        "->": ".^.b",
+                        "c": true
+                      },
+                      {
+                        "b": [
+                          "\n",
+                          {
+                            "->": "after_barn"
+                          },
+                          {
+                            "->": ".^.^.^.6"
+                          },
+                          null
+                        ]
+                      }
+                    ],
+                    [
+                      {
+                        "->": ".^.b"
+                      },
+                      {
+                        "b": [
+                          "\n",
+                          {
+                            "->": "morning_storm"
+                          },
+                          {
+                            "->": ".^.^.^.6"
+                          },
+                          null
+                        ]
+                      }
+                    ],
+                    "nop",
+                    "\n",
+                    {
+                      "->": ".^.^.^.6"
+                    },
+                    null
+                  ]
+                }
+              ],
+              "nop",
+              "\n",
+              {
+                "->": "start.5"
+              },
+              null
+            ]
+          }
+        ],
+        "nop",
+        "\n",
+        null
+      ]
+    }
+  ]
+}

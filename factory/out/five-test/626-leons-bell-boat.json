@@ -1,0 +1,33 @@
+{
+  "spec": "docs/specs/626-leons-bell-boat.md",
+  "pins": {
+    "main": "ba15a6ecfd434dea1dccc2b5facea5764021a50e",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "tests": {
+    "need": {
+      "status": "met",
+      "evidence": "Leon delivers damp picture cards along six shuttered canal windows at Les Saules.",
+      "path": "dist/world/quay.mjs"
+    },
+    "handle": {
+      "status": "met",
+      "evidence": "Child pilots Leon's bell boat along the waterfront, pulls letters on a string, and rings the bell.",
+      "path": "dist/world/quay-core.mjs"
+    },
+    "demonstration": {
+      "status": "met",
+      "evidence": "Optional #quay-help toggles a separate practice overlay (exampleFor in dist/world/quay-core.mjs) while preserving the player's own request.",
+      "path": "dist/world/quay.mjs"
+    },
+    "different_use": {
+      "status": "missing",
+      "evidence": "No second world encounter yet reuses the address-and-shutter lookup outside Les Saules."
+    },
+    "lasts": {
+      "status": "met",
+      "evidence": "Saved quay delivery persists in farm.progress.quay and unlocks interactive bell and paper-street replay at Les Saules (dist/world/mooring.mjs, dist/world/valley.mjs).",
+      "path": "dist/world/mooring.mjs"
+    }
+  }
+}

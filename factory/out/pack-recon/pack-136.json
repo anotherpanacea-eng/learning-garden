@@ -1,0 +1,59 @@
+{
+  "inventory_id": "pack-136",
+  "spec": "docs/specs/136-who-gets-a-voice.md",
+  "pins": {
+    "main": "2f03f7be78d094cb668219be70e11b3aa0267d1e",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "verdict": "fold",
+  "slice": "Act IV H2/H1 Who Gets a Voice? at paris (Athenian Pnyx assembly drawer at Travelers' Archive: artifact vs interpretation, model kleroterion lot-choice, Thistle Ford voting-rule comparison)",
+  "world_home": "paris",
+  "families": [
+    "H2-IV",
+    "H1-IV"
+  ],
+  "topic_ids": [
+    "mt_2GDBmKCJxs",
+    "mt_8ad4U6msea",
+    "mt_9REmUc8r4D",
+    "mt_CSGqz245rV",
+    "mt_EHiM4_qg1R",
+    "mt_H1pAi4F_Oh",
+    "mt_N1744276Zu",
+    "mt_PhIZNl2230",
+    "mt_VXcua6-txq",
+    "mt_aXNlkbAeIk",
+    "mt_bKV2JYNwf7",
+    "mt_c-F__Qe23X",
+    "mt_f4O__f3OU4",
+    "mt_mMMXD4v9Sh",
+    "mt_vFYFvgrPgD"
+  ],
+  "five_tests": {
+    "need": {
+      "status": "met",
+      "evidence": "Willowbank's Act IV town meeting raises the question of who gets a voice in collective decisions, giving learners a historical archive drawer on classical Athens's assembly, missing voices, and how voting eligibility changes outcomes.",
+      "path": "docs/specs/136-who-gets-a-voice.md"
+    },
+    "handle": {
+      "status": "met",
+      "evidence": "Sort surviving Athenian ostraka and inscriptions from later interpretations (with Who-is-missing? flips), drop white/black lottery beads into a model kleroterion slab, and toggle who-votes rules across Thistle Ford town votes.",
+      "path": "docs/specs/136-who-gets-a-voice.md"
+    },
+    "demonstration": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no built world slice yet supplies an optional worked example preserving the child's draft per Spec 666."
+    },
+    "different_use": {
+      "status": "missing",
+      "evidence": "Proposal pack only; companion world slice at paris and revisits (none) are not yet built."
+    },
+    "lasts": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no paris world persistence or next-day neighbour reaction is built yet."
+    }
+  },
+  "open_questions": [
+    "Confirm paris Archive stop placement and Act IV entry under carrier 'Rehearse and project' (no scheduled later revisits)."
+  ]
+}

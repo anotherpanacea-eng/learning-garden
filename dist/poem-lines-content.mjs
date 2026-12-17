@@ -14,7 +14,7 @@ export const poemCases = freeze([
 ]);
 export const lineCopy = freeze({
   title:'The Line Table',
-  intro:'Dot is arranging a small evening reading in the Story Loft: “The words can stay the same while the lines change. Will you try two ways of setting them out?”',
+  intro:'Dot is planning an evening reading in the Story Loft. “Could you move the line breaks without changing a word? Show me two ways.”',
   chooser:'Choose some words to reshape',
   request:'Keep the words. Change where the lines end. Read your version with someone.',
   wrap:'A narrow screen may wrap a long line inside its strip. The numbered strip is still one chosen poem line.',

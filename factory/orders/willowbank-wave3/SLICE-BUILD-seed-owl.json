@@ -1,0 +1,26 @@
+{
+  "id": "SLICE-BUILD-seed-owl",
+  "type": "SLICE-BUILD",
+  "tier": "A",
+  "batch": "willowbank-wave3",
+  "inputs": {
+    "pins": {
+      "main": "d1e92c3e62353cf0892c888833f8979473f58a6c"
+    },
+    "files": [
+      "docs/specs/691-c1-computing-ai-arc.md"
+    ],
+    "seat": "Codex with independent Opus review",
+    "brief": "At the Farm let Bobbin follow the player’s rule. Make the striped hull a counterexample to sorting by pod. Use the moving card pending selection of a Gemini sheet."
+  },
+  "output": "dist/world/seed-owl.mjs",
+  "checks": [
+    "Try colour, pod and water against the printed plan.",
+    "Reopen a pinned rule card offline. Try the striped hull with pod and water."
+  ],
+  "accept": "Check a small phone and a tablet. Keep the activity optional and available offline.",
+  "forbid": [
+    "Learner records, scores or new curriculum credit",
+    "Advancing the story release or changing Library progress"
+  ]
+}

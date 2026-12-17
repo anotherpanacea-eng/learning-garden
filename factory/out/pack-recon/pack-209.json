@@ -1,0 +1,59 @@
+{
+  "inventory_id": "pack-209",
+  "spec": "docs/specs/209-market-till.md",
+  "pins": {
+    "main": "2f03f7be78d094cb668219be70e11b3aa0267d1e",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "verdict": "merge",
+  "slice": "Act I/II M1/M5/M7 Market Till at cafe (Specs 633/674 live penny/nickel payment & change checking in dist/world/orchard.mjs & dist/world/loft.mjs; $1-$20 bills, multi-item till tape & best buys await build)",
+  "world_home": "cafe",
+  "families": [
+    "M5-I",
+    "M7-I",
+    "M1-I"
+  ],
+  "topic_ids": [
+    "mt_3tz3Otap5j",
+    "mt_6J1wmCWf41",
+    "mt_6_O6THdEDK",
+    "mt_6oxQPNLHNv",
+    "mt_AF2BeFQwfX",
+    "mt_cPZwlUk8Nd",
+    "mt_f67qGDhyfi",
+    "mt_iQYPw8bMfN",
+    "mt_mFJ-2ZF6Tk",
+    "mt_pbuhUQJjtt",
+    "mt_zuKAX6lcYR"
+  ],
+  "five_tests": {
+    "need": {
+      "status": "met",
+      "evidence": "Orchard stall customers and Story Loft bun buyers must pay exact prices or spot short/over change in a hurry (dist/world/orchard.mjs, dist/world/loft.mjs:289-365), while 209-market-till.md adds dollars with cents, bills, till totals, and unit-price best buys.",
+      "path": "dist/world/orchard.mjs"
+    },
+    "handle": {
+      "status": "met",
+      "evidence": "Interactive penny/nickel dishes allow adding/removing coins, checking payment/change, and counting on from price to paid (dist/world/orchard.mjs:103-135, dist/world/loft.mjs:289-365); $1 to $20 bills, 100c-for-$1 trades, and till tapes in 209-market-till.md remain proposed.",
+      "path": "dist/world/loft.mjs"
+    },
+    "demonstration": {
+      "status": "met",
+      "evidence": "Separate worked coin-counting examples run on isolated dishes at the orchard stall (dist/world/orchard.mjs:103-138) and Pip's bun tray (dist/world/loft.mjs:349-364) without altering the player's dish.",
+      "path": "dist/world/orchard.mjs"
+    },
+    "different_use": {
+      "status": "met",
+      "evidence": "Reuses the same orchard-core offer() coin-change rule between seller change at the green and buyer checking at the Loft interval (dist/world/loft.mjs:289-365); multi-item receipts and dollar-bill tender await build.",
+      "path": "dist/world/loft.mjs"
+    },
+    "lasts": {
+      "status": "met",
+      "evidence": "Sharing the market offer sets round.story.market = true across sleep and brings the orchard dish memory into Story Loft (dist/world/orchard.mjs:150-158, dist/world/loft.mjs:324-327).",
+      "path": "dist/world/orchard.mjs"
+    }
+  },
+  "open_questions": [
+    "Specs 633 (dist/world/orchard.mjs) and 674 (dist/world/loft.mjs) already implement penny/nickel payment, buyer/seller change checks, worked examples, and round.story.market persistence at cafe; confirm merging $1-$20 bills, 100c/$1 tags, and multi-item till tapes as a follow-up slice."
+  ]
+}

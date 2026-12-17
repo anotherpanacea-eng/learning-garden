@@ -1,11 +1,11 @@
 // Original finite story from spec326 and its named 120 sources. Reading is not assessment.
 export const actThreeContent={
   "title": "Act III · Beyond Willow Bridge",
-  "hook": "A letter came from Vadoalto, up the river. The storm hit them too. The old path by the high ford is marked with faded ribbons.",
+  "hook": "Upstream in Vadoalto, the same storm struck. A letter came down. Can we still follow the faded ribbons back up to the high ford?",
   "question": "The question the town is carrying: What does upstream know?",
   "opening": {
     "short": [
-      "Vadoalto is a day's walk upstream, by the high ford. Nobody has walked it in years. The old fence posts have faded ribbons on them."
+      "It’s a day’s walk upstream to Vadoalto by the high ford. Nobody’s walked that way in years. Faded ribbons still hang from the fence posts."
     ],
     "longer": [
       "Upstream is closer than it sounds. Vadoalto is a day's walk by the high ford, or half a day by boat if the river is kind. Nobody in Willowbank has made the trip in years, and nobody can quite say why. \"We just stopped,\" says the miller. \"People used to come and go all the time. When I was small.\" On the old fence posts along the river path there are ribbons, faded almost white, tied in neat, careful knots. Pip holds one next to the bow Bramble tied on the parcel. They're the same knot."
@@ -15,17 +15,17 @@ export const actThreeContent={
     "market": {
       "title": "The floating market",
       "short": [
-        "Boats come down from Vadoalto with reed baskets and big round loaves. Everyone wants to trade. Nobody agrees on sizes."
+        "Boats come down from Vadoalto with reed baskets and big round loaves. Pip offers one apple for a loaf as big as a cartwheel."
       ],
       "longer": [
-        "One morning there are boats at the landing: flat, wide boats from Vadoalto, loaded with reed baskets, round loaves as big as cartwheels, and jars of dark honey. The traders call out their wares in Spanish and English. *\"¡Pan, cestas, miel!\"* Bread, baskets, honey. Pip tries to trade one apple for one loaf. The baker from Vadoalto laughs so hard she has to sit down. \"One of your apples,\" she says, \"for one of my loaves? We'll need to talk about sizes.\""
+        "One morning there are boats at the landing: flat, wide boats from Vadoalto, loaded with reed baskets, round loaves as big as cartwheels, and jars of dark honey. The traders call out their wares in Spanish and English. *\"¡Pan, cestas, miel!\"* Bread, baskets, honey. Pip tries to trade one apple for one loaf. The baker from Vadoalto tries to balance the apple on the loaf. It rolls off. Pip catches it. \"One of your apples,\" she says, \"for one of my loaves? We'll need to talk about sizes.\""
       ],
       "intro": "Marisol's barge is unloading at the landing. Help with the cargo, then bring that errand here.",
       "hostLabel": "Visit the River Market",
       "hostHref": null,
       "offer": "Offer this unloading",
       "kept": "Marisol ticks the cargo off her list and waves from the barge.",
-      "keeperNote": "Trade between towns needs a rate everyone agrees on: how much of one thing is worth how much of another. A fair rate isn't always one-for-one."
+      "keeperNote": "How many apples for a loaf? The number both sides agree on is the trade rate. One for one isn’t always fair."
     },
     "seeds": {
       "title": "The seed exchange",
@@ -33,29 +33,29 @@ export const actThreeContent={
         "Vadoalto grows a tall reed that loves wet ground. Willowbank grows apples. Each wants what the other has."
       ],
       "longer": [
-        "Nuria comes down on one of the boats, carrying a bundle of tall green reeds taller than she is. \"*Carrizo*,\" she says. \"Reed. We grow it by the river, where the ground is always wet. It's good for baskets and roofs, and it doesn't mind a flood.\" The orchard keeper looks at the reeds, then towards the low corner of her orchard, then back at the reeds. Vadoalto wants apple seedlings; their orchard was flattened in the storm. Willowbank wants reed for baskets and roofs. Everyone wants honey."
+        "Nuria comes down on one of the boats, carrying a bundle of green reeds taller than she is. \"*Carrizo*,\" she says. \"Reed. We grow it by the river, where the ground is always wet. It's good for baskets and roofs, and it doesn't mind a flood.\" The orchard keeper looks at the reeds, then towards the low corner of her orchard, then back at the reeds. Vadoalto wants apple seedlings; their orchard was flattened in the storm. Willowbank wants reed for baskets and roofs. Everyone wants honey."
       ],
       "intro": "Apple seedlings for Vadoalto, reed for Willowbank. Bring an exchange plan you kept.",
       "hostLabel": "Visit the seed exchange table",
       "hostHref": "#desk/exchange",
       "offer": "Offer this exchange plan",
-      "kept": "Nuria tucks your plan into her bundle of reeds, to take upstream.",
+      "kept": "Nuria rolls up your plan to take upstream. It sticks out of the reeds.",
       "keeperNote": "Reeds are wetland plants. The orchard keeper has just noticed something about her low corner."
     },
     "route": {
       "title": "The route by the high ford",
       "short": [
-        "{courier} sets off for Vadoalto by the old path. At every fork, there's a faded ribbon. Someone tied them to show the way."
+        "{courier} sets off for Vadoalto by the old path. Faded ribbons mark the forks. Halfway there, the ribbons stop."
       ],
       "longer": [
         "The first letter to Vadoalto goes by land, by the old path through the high ford, because Dot says a courier should know the way and not just the river. {courier} sets off with a map, a sandwich and a parcel of seedlings. At the first fork there's a post with a faded ribbon on it. Blue, on the left. At the second, gold, on the right. \"Bramble's grandmother,\" says {guide}. \"She marked the whole way.\" Halfway there, the ribbons stop. A new path has been cut straight across the old one, and nobody tied anything to it."
       ],
-      "intro": "A courier who knows the times knows the way. Bring a walk you kept.",
+      "intro": "How long does the walk take? Bring a walk you kept.",
       "hostLabel": "Visit the Courier Clock Walk",
       "hostHref": "#post/clock-walk",
       "offer": "Offer this walk",
       "kept": "On time. Dot writes the time in the post office book.",
-      "keeperNote": "A path, a timetable and a map all describe the same journey in different ways. A map shows where; a timetable shows when; a scale tells you how far one step on the map is in the real valley."
+      "keeperNote": "A path, a timetable and a map all describe the same journey in different ways. A map shows where. A timetable shows when. The scale helps you turn a length on the map into a distance in the valley."
     },
     "letters": {
       "title": "Letters up and down the river",
@@ -122,7 +122,7 @@ export const actThreeContent={
   "ending": {
     "title": "Both Ways Across Willow Bridge",
     "short": [
-      "Seedlings go up the river. Reeds and honey come down. Nuria comes to visit, and the third page comes free. She knows the handwriting."
+      "Seedlings go up the river. Reeds and honey come down. Nuria visits. The third page comes loose. She knows that handwriting."
     ],
     "longer": [
       "A parcel of apple seedlings goes up the river path. A bundle of reeds and a jar of Vadoalto honey come back down. Nuria comes with them, to see the mill and the famous Willowbank flood post. She stands in front of it for a long time, reading the marks.",

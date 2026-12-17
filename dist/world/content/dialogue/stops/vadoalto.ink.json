@@ -1,0 +1,220 @@
+{
+  "inkVersion": 21,
+  "listDefs": {},
+  "root": [
+    [
+      {
+        "->": "start"
+      },
+      [
+        "done",
+        {
+          "#n": "g-0"
+        }
+      ],
+      null
+    ],
+    "done",
+    {
+      "global decl": [
+        "ev",
+        false,
+        {
+          "VAR=": "story_market"
+        },
+        false,
+        {
+          "VAR=": "story_celebrated"
+        },
+        "/ev",
+        "end",
+        null
+      ],
+      "start": [
+        "ev",
+        {
+          "VAR?": "story_celebrated"
+        },
+        "/ev",
+        [
+          {
+            "->": ".^.b",
+            "c": true
+          },
+          {
+            "b": [
+              "\n",
+              {
+                "->": "vadoalto_celebrated"
+              },
+              {
+                "->": "start.5"
+              },
+              null
+            ]
+          }
+        ],
+        [
+          {
+            "->": ".^.b"
+          },
+          {
+            "b": [
+              "\n",
+              "ev",
+              {
+                "VAR?": "story_market"
+              },
+              "/ev",
+              [
+                {
+                  "->": ".^.b",
+                  "c": true
+                },
+                {
+                  "b": [
+                    "\n",
+                    {
+                      "->": "vadoalto_market"
+                    },
+                    {
+                      "->": ".^.^.^.6"
+                    },
+                    null
+                  ]
+                }
+              ],
+              [
+                {
+                  "->": ".^.b"
+                },
+                {
+                  "b": [
+                    "\n",
+                    {
+                      "->": "vadoalto_welcome"
+                    },
+                    {
+                      "->": ".^.^.^.6"
+                    },
+                    null
+                  ]
+                }
+              ],
+              "nop",
+              "\n",
+              {
+                "->": "start.5"
+              },
+              null
+            ]
+          }
+        ],
+        "nop",
+        "\n",
+        null
+      ],
+      "vadoalto_celebrated": [
+        "^Our letter reached your supper table! Whenever you are ready, the upstream landing is open. ",
+        "#",
+        "^speaker:nuria ",
+        "/#",
+        "#",
+        "^line:vadoalto.celebrated_1",
+        "/#",
+        "\n",
+        "end",
+        null
+      ],
+      "vadoalto_distance": [
+        "^Close enough for a morning boat ride when the current runs steady and clear. ",
+        "#",
+        "^speaker:nuria ",
+        "/#",
+        "#",
+        "^line:vadoalto.welcome_distance",
+        "/#",
+        "\n",
+        "end",
+        null
+      ],
+      "vadoalto_market": [
+        "^Willowbank apples trade well beside the bread. I ate one I meant to sell. Come back when the big boats tie up. ",
+        "#",
+        "^speaker:nuria ",
+        "/#",
+        "#",
+        "^line:vadoalto.market_1",
+        "/#",
+        "\n",
+        "end",
+        null
+      ],
+      "vadoalto_reeds": [
+        "^Tall green reeds that love wet clay — we weave them into sturdy market baskets. ",
+        "#",
+        "^speaker:nuria ",
+        "/#",
+        "#",
+        "^line:vadoalto.welcome_reeds",
+        "/#",
+        "\n",
+        "end",
+        null
+      ],
+      "vadoalto_welcome": [
+        [
+          "^Good morning from up the river! Our flat boats bring round loaves, reed baskets, and dark honey. ",
+          "#",
+          "^speaker:nuria ",
+          "/#",
+          "#",
+          "^line:vadoalto.welcome_1",
+          "/#",
+          "\n",
+          "ev",
+          "str",
+          "^How far upstream is Vadoalto? ",
+          "#",
+          "^line:vadoalto.choice.distance",
+          "/#",
+          "/str",
+          "/ev",
+          {
+            "*": ".^.c-0",
+            "flg": 4
+          },
+          "ev",
+          "str",
+          "^What grows beside your riverbanks? ",
+          "#",
+          "^line:vadoalto.choice.reeds",
+          "/#",
+          "/str",
+          "/ev",
+          {
+            "*": ".^.c-1",
+            "flg": 4
+          },
+          {
+            "c-0": [
+              "\n",
+              {
+                "->": "vadoalto_distance"
+              },
+              null
+            ],
+            "c-1": [
+              "\n",
+              {
+                "->": "vadoalto_reeds"
+              },
+              null
+            ]
+          }
+        ],
+        null
+      ]
+    }
+  ]
+}

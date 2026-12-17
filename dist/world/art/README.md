@@ -56,6 +56,13 @@ The [three wooden players](../../../docs/specs/646-wicks-shadow-theatre.md) are 
 
 [PH8646](https://www.parismuseescollections.paris.fr/fr/musee-carnavalet/oeuvres/crue-de-la-seine-janvier-1910-quai-des-grands-augustins), CC0 Paris Musées / Musée Carnavalet - Histoire de Paris. The offline bookstall uses the original copy from [Travelers’ Archive](../../assets/archive-paris-1910-ph8646.jpg) unchanged. The magnifier enlarges the same pixels. The fictional bookstall, cat and slips are original vector drawings in [bookstall-scene.mjs](../bookstall-scene.mjs).
 
+## Nile cards
+
+Two Met photographs, bundled unchanged for offline play (spec 672). The glass enlarges the same pixels and, on the papyrus, samples only inside the scales scene.
+
+- `nile-boat-dp341852.jpg`, 3927×2212, 1,555,116 bytes: [Model Sporting Boat, 20.3.6](https://www.metmuseum.org/art/collection/search/544126), ca. 1981–1975 BCE. The Metropolitan Museum of Art, Rogers Fund and Edward S. Harkness Gift, 1920. Public Domain. Photograph DP341852.
+- `nile-scroll-dt11633.jpg`, 3811×2828, 3,042,180 bytes: [Book of the Dead for the Chantress of Amun, Nauny, 30.3.31](https://www.metmuseum.org/art/collection/search/548344), ca. 1050 BCE. The Metropolitan Museum of Art, Rogers Fund, 1930. Public Domain. Photograph DT11633.
+
 ## One for the cat
 
 [Lucie’s counter](../../../docs/specs/654-one-for-the-cat.md) uses an original OpenAI image generation illustration made from a written description of a fictional summer evening at a bookstall. No image inputs. Encoded as WebP at 1536 by 1024, quality 84. The book, letters, ginger cat and folded fish are drawn in code. The historical photograph remains on the separate source page.
@@ -66,10 +73,10 @@ The [three wooden players](../../../docs/specs/646-wicks-shadow-theatre.md) are 
 
 ## Willowbank landscape
 
-The owner selected 18 original Gemini illustrations from the pond and library orders. The landscape still follows the Tiled movement grid. The old lake water stays in use. The Library drawing marks the existing entrance in the square, leaving space for the supper table. Small flower and mushroom clusters are decoration. The sparkling single ingredients still count one apiece.
+The owner selected 23 original Gemini illustrations from the pond and library orders. The landscape still follows the Tiled movement grid. The water tile blends with the depth gradient below the existing ripples. Sunny and flowering meadow patches follow the ground map. The kitchen garden fence turns at both corners and leaves the middle open. The Library drawing marks the existing entrance in the square, leaving space for the supper table. Small flower and mushroom clusters are decoration. The sparkling single ingredients still count one apiece.
 
 - Take 3 — library, stump
-- Take 2 — ground-grass, ground-path, ground-plaza, tree-oak, rock-small, bush
-- Take 1 — ground-sand, ground-soil, ground-dock, rock, tree-pine, flowers-pink, mushrooms, fence-h, reeds, lily-pads
+- Take 2 — ground-grass, ground-path, ground-plaza, tree-oak, rock-small, bush, ground-water, ground-grass-flowers, fence-v
+- Take 1 — ground-sand, ground-soil, ground-dock, rock, tree-pine, flowers-pink, mushrooms, fence-h, reeds, lily-pads, ground-grass-light, flowers-yellow
 
 For each selected original, run `python3 scripts/world-art-sheet.py cut originals/NAME-N.jpg --as NAME --keyed landscape` in a fresh staging folder with just this set. Check each name and size and run the partial manifest check. Generate anchors with `python3 scripts/world-art-sheet.py anchors landscape anchors.json`, then `python3 scripts/world-art-pack.py atlas landscape anchors.json packed`. Copy the packed sprites pair as scenery.png and scenery.json, set the metadata image to scenery.png and rebuild the world offline worker. Retain the keyed originals outside the repository.

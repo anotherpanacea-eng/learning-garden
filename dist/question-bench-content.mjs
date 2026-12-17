@@ -110,7 +110,7 @@ const sources = [
     "title": "Ramps: what does better mean?",
     "wonder": "Which ramp works better?",
     "origin": "A planning story about the Fair Test Bench's model ramps. Its example trials contain made-up stopping distances, not real measurements; they do not contain measured stopping times.",
-    "notice": "A useful question names what changes and what you will notice. “Farther” and “longer time” are different outcomes. Nothing on this card predicts which setup wins.",
+    "notice": "What will you change? What will you notice? “Farther” and “longer time” measure different things. This card leaves the result open.",
     "methodNotice": "Method notes describe this story example, not an analysis or judgment of wording you write.",
     "focusLabel": "What to notice",
     "contextLabel": "Which change",

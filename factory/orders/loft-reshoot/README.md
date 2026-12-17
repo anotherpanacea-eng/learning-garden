@@ -28,6 +28,8 @@ These are manual orders. Read each JSON with this brief. Each worker returns the
 
 ## Later story films
 
+Use the [Willowbank film orders](../willowbank-films/README.md) for the storm pilot and the three queued keyframes. Keep the existing players available throughout selection.
+
 - Extend the [storm opening](../../../dist/world/welcome.mjs) in its current animated style. Keep the way into play immediate and skippable.
 - Revisit the [welcome-back supper](../../../dist/cafe-film.html) with Act I. Match the lanterns and six tables.
 - Revisit the [Paris postcard](../../../dist/paris-film.html) with Lucie’s archive. Keep fiction distinct from museum evidence.

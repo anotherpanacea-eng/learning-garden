@@ -381,7 +381,7 @@ export const threadEchoCopy={
  "unavailable": "These echo notes cannot be shown here. Their originals stay unchanged in Notes. The scenes and reading order are still open.",
  "referenceHeading": "One reader’s connections",
  "referenceNote": "These are possible readings, not an answer key. You can keep a different connection and explain it.",
- "kept": "Work on a copy to change connections or see new help. You can revisit help already shown on this sheet.",
+ "kept": "Use a copy to change connections or see new help. On this sheet you can still revisit help you’ve already seen.",
  "lensNeeded": "Choose a lens before connecting these passages. It tells us what you want to follow, not whether your interpretation is right."
 };
 export const threadCases=[{id:source.id,title:source.title}];

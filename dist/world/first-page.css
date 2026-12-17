@@ -220,9 +220,16 @@
   content: ''; position: absolute; top: 100%; left: calc(50% - 6px);
   border: 6px solid transparent; border-top-color: #ffe6a0;
 }
-#storm-answer {
-  position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden;
+#storm-answer:not(:empty) {
+  display: block; text-align: center; margin-top: .25em; color: #184f43;
+  font: bold 1rem/1.3 Georgia, serif;
 }
+#storm-song .storm-pitch {
+  position: absolute; bottom: 0; left: 50%; transform: translateX(-50%);
+  background: #172046; color: #fff5d4; padding: .1em .27em; border-radius: .5em;
+  font: bold clamp(11px, 4.25cqw, 18px)/1.1 Georgia, serif;
+}
+#storm-song .singing .storm-pitch { color: #172046; background: #ffe087; text-decoration: underline; }
 #storm-song button[data-note] {
   position: absolute; top: clamp(22px, var(--y), 100% - 22px); transform: translate(-50%, -50%);
   width: 29.5%; height: 38%; min-width: 44px; min-height: 44px;
@@ -242,4 +249,137 @@
 }
 @media (orientation: landscape) and (max-width: 365px) {
   #keeper-book:has(#storm-song) { grid-template-columns: 154px minmax(0, 1fr); }
+}
+
+#keeper-notes .arrival-link {
+  margin-top: 10px;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 8px 14px;
+  background: transparent;
+  color: #215847;
+  border: 1px dashed #8a643d;
+  border-radius: 10px;
+  box-shadow: none;
+  font-size: .92rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+#keeper-notes .arrival-link:hover { background: #fff4cf; }
+
+#story-arrivals {
+  width: min(640px, 95vw);
+  max-height: 94svh;
+  padding: clamp(12px, 2.5vw, 22px);
+  background: linear-gradient(120deg, #fff6d4, #fffaf0 55%, #fff3cf);
+  border-radius: 18px;
+  box-shadow: inset 0 0 0 3px #edc991, 0 8px 0 #ac703c, 0 18px 40px #1d211d66;
+  color: #3f2b1e;
+  box-sizing: border-box;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+#story-arrivals::backdrop { background: #102f32b0; }
+#story-arrivals .dialog-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+#story-arrivals .dialog-heading span {
+  font: bold .78rem 'Avenir Next', system-ui, sans-serif;
+  color: #944422;
+  letter-spacing: .06em;
+}
+#story-arrivals-title {
+  margin: 2px 0 0;
+  font-size: clamp(1.15rem, 3.6vw, 1.45rem);
+  color: var(--deep);
+}
+#story-arrivals-title:focus-visible {
+  outline: 3px solid #285e53;
+  outline-offset: 4px;
+  border-radius: 6px;
+}
+#story-arrivals .arrival-intro {
+  margin: 0 0 12px;
+  font: 1rem/1.4 Georgia, serif;
+}
+#story-arrivals .arrival-length {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+#story-arrivals button {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 8px 14px;
+  border-radius: 10px;
+  font-weight: 600;
+  cursor: pointer;
+}
+#story-arrivals .arrival-length button[aria-pressed="true"],
+#story-arrivals #arrival-join:not(:disabled) {
+  background: #285e53;
+  color: #fff9de;
+  border-color: #1e4239;
+}
+#story-arrivals .arrival-list {
+  border: 1px solid #d7b178;
+  border-radius: 12px;
+  padding: 10px;
+  margin: 0 0 12px;
+  display: grid;
+  gap: 10px;
+}
+#story-arrivals .arrival-list legend {
+  padding: 0 6px;
+  font-weight: 700;
+  color: #6b3d20;
+}
+#story-arrivals .arrival-choice {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr);
+  align-items: start;
+  gap: 10px;
+  min-height: 44px;
+  padding: 10px;
+  border: 2px solid #d9b67d;
+  border-radius: 12px;
+  background: #fffdf4;
+  cursor: pointer;
+}
+#story-arrivals .arrival-choice:has(input:checked) {
+  border-color: #285e53;
+  background: #eef8f3;
+}
+#story-arrivals .arrival-choice input {
+  width: 22px;
+  height: 22px;
+  margin: 2px 0 0;
+  accent-color: #285e53;
+}
+#story-arrivals .arrival-choice strong {
+  display: block;
+  font-size: 1rem;
+  color: #2f2015;
+}
+#story-arrivals .arrival-choice small {
+  display: block;
+  margin-top: 4px;
+  font: .92rem/1.35 Georgia, serif;
+  color: #553b27;
+}
+#arrival-status {
+  min-height: 1.2em;
+  margin: 0 0 10px;
+  color: #8a2e1f;
+  font-weight: 600;
+}
+#story-arrivals .arrival-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
 }

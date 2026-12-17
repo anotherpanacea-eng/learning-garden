@@ -1,0 +1,54 @@
+{
+  "inventory_id": "pack-147",
+  "spec": "docs/specs/147-mills-energy.md",
+  "pins": {
+    "main": "ba15a6ecfd434dea1dccc2b5facea5764021a50e",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "verdict": "fold",
+  "slice": "Act II S6 mill energy bench beside the waterwheel (new energy-chain ordering rule beside mill workbench)",
+  "world_home": "mill",
+  "families": [
+    "S6-II"
+  ],
+  "topic_ids": [
+    "mt_-p_xp4hMvh",
+    "mt_2Um22lTBZV",
+    "mt_68pIoiiG4g",
+    "mt_B3W5EfimJw",
+    "mt_GBY8enpzO0",
+    "mt_Jvg_r4yWaY",
+    "mt_JyfLtl_nhw",
+    "mt_K1-HopEJAB",
+    "mt_X_aDUBh-HF",
+    "mt_akBotspaf2",
+    "mt_w2A8D76ymp"
+  ],
+  "five_tests": {
+    "need": {
+      "status": "met",
+      "evidence": "Following how brook water turns the millstones explains where the mill's push comes from.",
+      "path": "docs/specs/147-mills-energy.md"
+    },
+    "handle": {
+      "status": "met",
+      "evidence": "Six ordered energy-station cards (Sun, hills, brook, wheel, millstones, end) with draggable energy tokens.",
+      "path": "docs/specs/147-mills-energy.md"
+    },
+    "demonstration": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no built world slice yet supplies an optional worked example that preserves the child's draft per Spec 666 \u00a72."
+    },
+    "different_use": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no companion world slice spec currently supplies a second representation or return visit."
+    },
+    "lasts": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no world farm persistence or next-day neighbour reaction is built yet."
+    }
+  },
+  "open_questions": [
+    "Confirm shared bench layout with pack-154 hoist and pack-181 turning tower at the mill."
+  ]
+}

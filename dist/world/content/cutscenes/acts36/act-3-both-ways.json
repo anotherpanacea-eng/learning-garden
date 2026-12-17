@@ -1,0 +1,40 @@
+{
+  "id": "act-3-both-ways",
+  "skippable": true,
+  "maxDurationMs": 12000,
+  "steps": [
+    {
+      "type": "camera",
+      "target": "WillowBridge",
+      "ms": 800
+    },
+    {
+      "type": "walk",
+      "actor": "nuria",
+      "to": "WillowBridge",
+      "ms": 1200
+    },
+    {
+      "type": "line",
+      "speaker": "nuria",
+      "line": "a36.cutscene.act3.1",
+      "text": "Boats and seedlings travel both ways across Willow Bridge now!"
+    },
+    {
+      "type": "react",
+      "actor": "pip",
+      "pose": "cheer",
+      "ms": 800
+    },
+    {
+      "type": "line",
+      "speaker": "dot",
+      "line": "a36.cutscene.act3.2",
+      "text": "Page Three is ready to open — and at last we learn the name Hollis."
+    },
+    {
+      "type": "wait",
+      "ms": 500
+    }
+  ]
+}

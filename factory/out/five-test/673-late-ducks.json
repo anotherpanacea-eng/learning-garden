@@ -1,0 +1,34 @@
+{
+  "spec": "docs/specs/673-late-ducks.md",
+  "pins": {
+    "main": "ba15a6ecfd434dea1dccc2b5facea5764021a50e",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "tests": {
+    "need": {
+      "status": "met",
+      "evidence": "At the Story Loft, Dot asks for drinks for two late ducks using Ember's recipe (available directly even without a prior birthday offer, dist/world/loft.mjs).",
+      "path": "dist/world/loft.mjs"
+    },
+    "handle": {
+      "status": "met",
+      "evidence": "Child lays out cups and pours drinks for the two late ducks on the Story Loft interval tray.",
+      "path": "dist/world/loft-core.mjs"
+    },
+    "demonstration": {
+      "status": "met",
+      "evidence": "Optional example tray corrects a reversed 150/100 mL pour to 100/150 mL in dist/world/loft-core.mjs & dist/world/loft.mjs while leaving the player's own tray untouched.",
+      "path": "dist/world/loft.mjs"
+    },
+    "different_use": {
+      "status": "met",
+      "evidence": "Reuses measuring/pouring from Ember's birthday party (Spec 636) in a new Story Loft interval setting for two late arrivals.",
+      "path": "dist/world/loft-core.mjs"
+    },
+    "lasts": {
+      "status": "met",
+      "evidence": "Live on origin/main in dist/world/loft.mjs: the strip saves nothing new itself and acts as Dot's playable Loft return reaction to the farm's existing story.birthday offer.",
+      "path": "dist/world/loft.mjs"
+    }
+  }
+}

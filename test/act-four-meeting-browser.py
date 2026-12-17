@@ -78,7 +78,7 @@ def run(base, browser):
             ok(p.locator('input[name="a4-worry-sponge"][value=""]').is_checked() and not p.locator('input[name="a4-worry-sponge"][value="sponge-years"]').is_checked(), 'switching plans resets the shown worry')
             p.locator('input[name="a4-worry-sponge"][value="sponge-years"]').check()
             speech = p.evaluate("[...document.querySelectorAll('[data-act-four-read]')].filter(x=>x.getClientRects().length&&getComputedStyle(x).visibility!=='hidden').map(x=>x.innerText).join(' ')")
-            ok('Good plans have worries' in speech and 'It will take years for a marsh to grow back.' in speech and 'A wall needs mending forever' not in speech, 'read-aloud includes the visible worries and skips hidden ones')
+            ok('You can pick one thing that worries you, or choose No worry for now.' in speech and 'It will take years for a marsh to grow back.' in speech and 'A wall needs mending forever' not in speech, 'read-aloud includes the visible worries and skips hidden ones')
             p.locator('[data-a4-keep-plan]').tap(); p.locator('.a4-kept-plan').wait_for()
             eq([book(p)['story']['plan'], book(p)['story']['planWorry']], ['sponge', 'sponge-years'], 'the plan and worry are kept as codes')
             ok('Your worry: It will take years for a marsh to grow back.' in p.locator('.a4-kept-plan').inner_text(), 'the kept worry shows')

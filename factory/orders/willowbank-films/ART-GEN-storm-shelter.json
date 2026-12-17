@@ -1,0 +1,40 @@
+{
+  "id": "ART-GEN-storm-shelter",
+  "type": "ART-GEN",
+  "tier": "M",
+  "inputs": {
+    "files": [
+      "dist/world/storm-window.mjs",
+      "dist/world/ask-places.mjs",
+      "dist/world/storm-film.mjs",
+      "dist/storm-intro.html",
+      "docs/specs/693-storm-film-pilot.md"
+    ],
+    "references": [
+      "Morning.png",
+      "post-world.png",
+      "Old-pot.png"
+    ],
+    "seat": "Gemini image artist under Codex direction",
+    "requires": [
+      "One fresh Gemini image session with exactly the three supplied game references. Return one square original and a separate 240 px preview. Keep the original bytes and report the tool, model if shown, reference names, prompt revision and take. Check it silently at phone size. If a check fails, propose one correction. Stop for owner selection. No game edits, outside references, paid calls or animation."
+    ],
+    "prompt": "Willowbank • Room for one more • one new shelter keyframe\n\nCreate one square children's storybook illustration. Use the three supplied game frames. Morning.png is the binding reference for the EXACT cast and proportions. Pip is the little rust fox with a white muzzle, a blue neckerchief and a big white-tipped tail. Dot is the tiny round navy bird with a cream face, orange beak and navy postal cap. Match post-world.png for her cap and Pip's fur. Old-pot.png supplies ONLY the idea of the tipped flowerpot, the sparrow and the snail. Ignore its old character designs.\n\nThe feeling is the relief of being warm, dry and close together while it pours outside. Close camera peeking just into the mouth of an enormous terracotta flowerpot lying on its side. A generous curved clay rim frames the top and sides, the open circle nearly fills the square. Inside, on a little bed of dry golden straw, Pip has just swept his fluffy tail around Dot and a tiny garden snail with a round spiral shell like a shared quilt. Dot leans into his side. A small brown sparrow snuggles between Pip’s ears, both ears visible. Pip looks gently upwards at the unexpected guest, amused. All FOUR faces distinct and large. A tiny enclosed amber glow from a jar of fireflies at the left lights their cheeks, chest fur and the warm clay. Outside the pot, blue evening rain beads on the rim, drips past the entrance and rings a cool puddle at the bottom. Keep the friends and straw completely dry. Strong warm/cool contrast and soft bounced light. Leave a visible patch of blue rainy sky at upper right for a later glimmer. Beautiful tactile painted storybook finish, varied warm brown ink contours and softly textured fur. No wings on Pip, no ladybug, no duplicate friends, no other visitors. No fire, words, numbers, thought bubbles, labels, UI, signature or decorative border.",
+    "pins": {
+      "main": "5bb91b7c217e40c955bf0f755b60823aa27e94de"
+    },
+    "brief": "Use the title at rest, the post office and the Library player at 16.8 seconds. The older player supplies shelter geometry only. Preserve the current cast. Take 1 used the original wording “blue postal cap” and “blue-capped Dot”. Match the dark navy of the post office on any retry."
+  },
+  "output": "Private storm shelter packet / storm-shelter-1.<original-extension>",
+  "checks": [
+    "At 240 px find Pip, Dot, the snail and a brown sparrow. Dot’s navy cap must read separately from her feathers. The tail shelters the group.",
+    "Keep the clay interior warm and dry, rain outside, and a clear view of the rainy sky. No painted words, numbers or lightning."
+  ],
+  "accept": "Codex compares the still to the game. Owner selects a take before motion work.",
+  "forbid": [
+    "Replacing any original, gameplay or save changes",
+    "Generated captions or UI",
+    "Personal references, purchases or bulk generation"
+  ],
+  "batch": "willowbank-films"
+}

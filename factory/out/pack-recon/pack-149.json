@@ -1,0 +1,56 @@
+{
+  "inventory_id": "pack-149",
+  "spec": "docs/specs/149-orchard-year.md",
+  "pins": {
+    "main": "2f03f7be78d094cb668219be70e11b3aa0267d1e",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "verdict": "fold",
+  "slice": "Act I S2 The Orchard Year at farm (adapts #orchard/year beside the farm's regrown garden and plant study: seasonal tree parts, germination, pollination, seed travel, stem water transport)",
+  "world_home": "farm",
+  "families": [
+    "S2-I"
+  ],
+  "topic_ids": [
+    "mt_0B64gfJf7j",
+    "mt_3-ii06P4YS",
+    "mt_3v0VNkwquK",
+    "mt_6xsEXxKdUX",
+    "mt_GF6L7J4MNN",
+    "mt_L1469gt34A",
+    "mt_WNBHZ1d94L",
+    "mt_ck57CDFGet",
+    "mt_fhqBH9scsU",
+    "mt_j7cer_Nmor",
+    "mt_lutxvMlkwS",
+    "mt_xT6jPzyj92",
+    "mt_zM5vu31jgl"
+  ],
+  "five_tests": {
+    "need": {
+      "status": "met",
+      "evidence": "Pip fears bare winter apple trees have died and plants a bean upside down, needing seasonal evidence of roots, stems, germination, pollination, seed travel shape clues, and water rising to leaves.",
+      "path": "docs/specs/149-orchard-year.md"
+    },
+    "handle": {
+      "status": "met",
+      "evidence": "Turn a manual four-season Orchard Wheel, label cut-away apple tree and bean parts, advance day steps on right-side-up vs upside-down beans, cross-pollinate blossoms with a bee, match seeds to travel modes, and draw water-path arrows.",
+      "path": "docs/specs/149-orchard-year.md"
+    },
+    "demonstration": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no built world slice yet supplies an optional worked example preserving the child's draft per Spec 666."
+    },
+    "different_use": {
+      "status": "missing",
+      "evidence": "Proposal pack only; companion world slice at farm and revisits (Act II, Act IV) are not yet built."
+    },
+    "lasts": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no farm world persistence or next-day neighbour reaction is built yet."
+    }
+  },
+  "open_questions": [
+    "Confirm farm stop placement (adapting #orchard/year beside the farm garden and plant bench) and Act I entry under carrier 'Observe and record' (planned revisits: Act II, Act IV)."
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "inventory_id": "pack-144",
+  "spec": "docs/specs/144-ways-of-the-birds.md",
+  "pins": {
+    "main": "2f03f7be78d094cb668219be70e11b3aa0267d1e",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "verdict": "fold",
+  "slice": "Act III S3/S4 The Ways of the Birds at vadoalto (Pyrenean autumn flyway pass above Vadoalto: bird feature key, flock tallies in tens, bar-chart scaling, flyway habitat stops)",
+  "world_home": "vadoalto",
+  "families": [
+    "S3-III",
+    "S1-III",
+    "S4-III",
+    "S2-III"
+  ],
+  "topic_ids": [
+    "mt_0zqOTjjW2k",
+    "mt_1J5fwxNDxL",
+    "mt_4uPnLieBPN",
+    "mt_7IFpDVNsmt",
+    "mt_Bztatrv-_v",
+    "mt_D4lyx0iYyB",
+    "mt_DCelLx_H1A",
+    "mt_EaWjCyn8W2",
+    "mt_NDZYiLvApW",
+    "mt_YynJoQcm_M",
+    "mt_ZFwPZaDJ0_",
+    "mt_aO018DkCun",
+    "mt_bK84sPehyP",
+    "mt_brgde1Vx0P",
+    "mt_f9syMry-0S",
+    "mt_nUnowllzaN",
+    "mt_pwo81ls_J-",
+    "mt_v3Vz_Pgjjv"
+  ],
+  "five_tests": {
+    "need": {
+      "status": "met",
+      "evidence": "After Willowbank counts 72 cranes while Vadoalto counts 64 the same morning, explorers test how observers watching from different places see different birds (\"Two eyes see half the sky\") and compare single-day vs season migration tallies (companion 492-497).",
+      "path": "docs/specs/144-ways-of-the-birds.md"
+    },
+    "handle": {
+      "status": "met",
+      "evidence": "Step a two-way feature key (including Go back / Not sure options) on animated sightings, tally single birds and +5/+10 flocks onto a counting board, scale bar charts (noting when 410 wood pigeons overflow the scale), and inspect flyway habitat stops.",
+      "path": "docs/specs/144-ways-of-the-birds.md"
+    },
+    "demonstration": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no built world slice yet supplies an optional worked example preserving the child's draft per Spec 666."
+    },
+    "different_use": {
+      "status": "missing",
+      "evidence": "Proposal pack only; companion world slice at vadoalto and revisits (none) are not yet built."
+    },
+    "lasts": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no vadoalto world persistence or next-day neighbour reaction is built yet."
+    }
+  },
+  "open_questions": [
+    "Confirm vadoalto high-pass flyway placement and Act III entry under carrier 'Observe and record' (no scheduled later revisits)."
+  ]
+}

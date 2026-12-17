@@ -1,7 +1,7 @@
 // Original invented observations and teaching. See spec367 for the upstream study.
 export const ESTIMATE_TEXT={
  title:'Courier Estimates',
- invitation:'Dot has some trip records and a new errand. Can a line help estimate the time?',
+ invitation:'Dot has some trip records poking out of every pocket and a new errand waiting. Can a line help estimate the time?',
  origin:'Made-up courier records.',
  notice:'These numbers are invented for this workbench. They are not real delivery times or promises.',
  dot:'“A rule can be exact,” says Dot. “My trip records don’t all follow one exact rule. Let’s try a line without changing the records.”',

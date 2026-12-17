@@ -10,12 +10,16 @@
   <link rel="stylesheet" href="./handwork.css">
   <link rel="stylesheet" href="./mill.css">
   <link rel="stylesheet" href="./counter.css">
+  <link rel="stylesheet" href="./bow.css">
   <link rel="stylesheet" href="./reed.css">
   <link rel="stylesheet" href="./quay.css">
   <link rel="stylesheet" href="./bookstall.css">
   <link rel="stylesheet" href="./first-page.css">
   <link rel="stylesheet" href="./orchard.css">
   <link rel="stylesheet" href="./garden.css">
+  <link rel="stylesheet" href="./jug.css">
+  <link rel="stylesheet" href="./seed-owl.css">
+  <link rel="stylesheet" href="./ribbon-box.css">
   <link rel="stylesheet" href="./birthday.css">
   <link rel="stylesheet" href="./morning.css">
   <link rel="stylesheet" href="./invitation.css">
@@ -32,6 +36,8 @@
   <link rel="stylesheet" href="./welcome.css">
   <link rel="stylesheet" href="./loft.css">
   <link rel="stylesheet" href="./celebration.css">
+  <link rel="stylesheet" href="./dialogue.css">
+  <link rel="stylesheet" href="./field-games.css">
 </head>
 <body>
   <header>
@@ -192,6 +198,7 @@
     </details>
   </dialog>
 
+  <dialog id="stop-chat" aria-label="Conversation"></dialog>
   <dialog id="valley" aria-labelledby="valley-title">
     <form method="dialog" class="dialog-heading">
       <h1 id="valley-title">Willowbank</h1>
@@ -312,6 +319,7 @@
       <div>
         <h2 id="where"></h2>
         <p id="day-text"></p>
+        <small id="morning-save" data-trip-save hidden></small>
         <div id="day-actions" class="dialog-actions"></div>
       </div>
       </section>
@@ -332,7 +340,11 @@
       <button class="local-toy" id="counter-open" type="button" hidden></button>
       <button class="local-toy" id="loft-open" type="button" hidden>Story Loft</button>
       <button class="local-toy" id="market-open" type="button" hidden>Market</button>
+      <button class="local-toy" id="jug-open" type="button" hidden>Pip’s jug</button>
       <button class="local-toy" id="garden-open" type="button" hidden>Garden book</button>
+      <button class="local-toy" id="seed-owl-open" type="button" hidden>Guessing Owl</button>
+      <button class="local-toy" id="ribbon-box-open" type="button" hidden>Ribbon box</button>
+      <button class="local-toy" id="stop-talk" type="button" hidden></button>
       <button id="visit-room"></button>
     </div>
   </dialog>
@@ -355,7 +367,8 @@
           <button id="birthday-bell" aria-label="Ring the cake bell for a wish"></button>
         </div>
         <p id="birthday-words" role="status"></p>
-        <div id="party-ties" role="group" aria-label="Tie a bow on Pip">
+        <div id="party-ties" role="group" aria-label="Birthday activities">
+          <button id="birthday-jump" aria-controls="birthday-jars">Go to jars</button>
           <button id="birthday-wish">Make a wish</button>
           <button id="birthday-blue">Blue bow</button>
           <button id="birthday-gold">Gold bow</button>
@@ -487,6 +500,7 @@
         <canvas id="market-scene" width="1440" height="720" role="img"></canvas>
         <p id="market-ask"></p>
         <div class="market-row">
+          <button id="market-jump" aria-controls="market-board">Go to coins</button>
           <button id="market-story" aria-controls="market-tale" aria-expanded="false">Stay for a story</button>
           <button id="market-help" aria-controls="market-example" aria-expanded="false">Count with Pip</button>
         </div>
@@ -669,6 +683,8 @@
         <button id="book-dates" aria-pressed="false">Dates</button>
         <button id="book-sources">Sources</button>
         <button id="book-back" hidden>Back</button>
+        <button id="book-nile">Nile cards</button>
+        <div id="book-cards" role="group" aria-label="Nile cards" hidden></div>
       </div>
       <div id="book-page">
         <div id="book-view">
@@ -681,6 +697,7 @@
             <button id="book-windows">Windows</button>
             <button id="book-rail">Railing</button>
           </div>
+          <div id="book-targets" role="group" aria-label="Look closer" hidden></div>
           <p id="book-detail" role="status"></p>
           <div id="book-tools">
             <button id="book-lens">Put glass away</button>
@@ -737,6 +754,30 @@
           <button id="book-questions" aria-expanded="false" aria-controls="book-mail">Questions</button>
           <button id="book-help">Help</button>
         </div>
+      </div>
+      <div id="book-nile-post" hidden>
+        <p id="book-nile-scene"></p>
+        <p id="book-nile-about"></p>
+        <p id="book-nile-lucie" role="status"></p>
+        <div id="book-nile-label" hidden>
+          <p id="book-nile-old" hidden></p>
+          <p id="book-nile-text"></p>
+        </div>
+        <div id="book-nile-pip" hidden>
+          <p id="book-nile-pip-words"></p>
+          <button id="book-nile-revise">Show me how Lucie changes it</button>
+        </div>
+        <button id="book-nile-happened" hidden>Did it happen?</button>
+        <p id="book-nile-answer" role="status"></p>
+        <p id="book-nile-question"></p>
+        <div id="book-nile-readings" role="group" aria-labelledby="book-nile-question"></div>
+        <p id="book-nile-reply" role="status"></p>
+        <div id="book-nile-strips" hidden>
+          <p id="book-nile-strip-words"></p>
+          <div id="book-nile-strip-row" role="group" aria-label="Strips on this card"></div>
+          <ul id="book-nile-reasons" aria-live="polite"></ul>
+        </div>
+        <small id="book-nile-credit"></small>
       </div>
     </div>
   </dialog>
@@ -1266,12 +1307,63 @@
           <button id="counter-help" type="button" aria-expanded="false">Help</button>
           <button id="counter-next" type="button">Next</button>
           <button id="counter-tune" type="button" hidden>My tune</button>
+          <button id="bow-open" type="button" hidden>Pip’s tail bow</button>
           <button id="counter-memory" type="button" hidden></button>
           <button id="birthday-open" type="button" hidden>Ember’s birthday</button>
           <button id="counter-compare" type="button" hidden></button>
           <button id="counter-go" type="button"></button>
         </div>
       </div>
+    </div>
+  </dialog>
+
+  <dialog id="bow-dialog" aria-labelledby="bow-title" aria-describedby="bow-status">
+    <div class="dialog-heading">
+      <h1 id="bow-title">Pip’s tail bow</h1>
+      <div class="dialog-actions">
+        <button id="bow-sound" data-mute-world type="button" aria-label="Mute world sounds" aria-pressed="false"></button>
+      </div>
+    </div>
+    <canvas id="bow-canvas" aria-hidden="true" width="2000" height="720"></canvas>
+    <p id="bow-status" role="status" aria-live="polite" aria-atomic="true"></p>
+    <div id="bow-play-area">
+      <div id="bow-top-bar">
+        <button id="bow-borrow" type="button">Borrow Bramble’s strip</button>
+      </div>
+      <div id="bow-strip" role="list" aria-label="Ribbon strip"></div>
+      <div id="bow-folded" hidden aria-label="Folded pairs"></div>
+      <p id="bow-question">Which colour will match? Guess, then fold.</p>
+      <div id="bow-aim" role="group" aria-labelledby="bow-question">
+        <button type="button" data-aim="red" aria-pressed="false">Red</button>
+        <button type="button" data-aim="blue" aria-pressed="false">Blue</button>
+        <button type="button" data-aim="gold" aria-pressed="false">Gold</button>
+        <button type="button" data-aim="none" aria-pressed="false">No match</button>
+      </div>
+      <div id="bow-actions">
+        <button id="bow-fold" type="button">Fold</button>
+        <button id="bow-slide-next" type="button">Slide one</button>
+        <button id="bow-slide-back" type="button">Slide back</button>
+        <button id="bow-magpie" type="button">Let the magpie visit</button>
+      </div>
+      <div id="bow-magpie-bar" hidden>
+        <button id="bow-lend" type="button" hidden>Lend this one</button>
+        <button id="bow-return" type="button" hidden>Ask for it back</button>
+      </div>
+      <div id="bow-wag-bar">
+        <button id="bow-wag" type="button">Ask Pip to wag</button>
+        <button id="bow-next-square" type="button">Next square</button>
+        <button id="bow-tie" type="button" disabled>Tie it on Pip</button>
+      </div>
+      <div id="bow-tie-choices" role="group" aria-label="Which colour shows?" hidden></div>
+    </div>
+    <div id="bow-demo-bar" hidden>
+      <div id="bow-demo-strip" role="list" aria-label="Bramble’s demonstration strip"></div>
+      <div id="bow-demo-folded" aria-label="Bramble’s folded pairs"></div>
+      <button id="bow-demo-next" type="button">Next</button>
+    </div>
+    <div class="dialog-actions" style="justify-content:center; margin-top:8px;">
+      <button id="bow-help" type="button" aria-expanded="false">Show me</button>
+      <button id="bow-leave" type="button">Leave</button>
     </div>
   </dialog>
 
@@ -1439,6 +1531,10 @@
     </form>
     <canvas id="clockwork-track" aria-hidden="true" width="1800" height="940"></canvas>
     <p id="clockwork-status" role="status" aria-atomic="true"><span></span> <span class="spoken"></span></p>
+    <div id="clockwork-modes" role="group" aria-label="Toy mode">
+      <button id="clockwork-mode-wind" type="button" aria-pressed="true">Wind the key</button>
+      <button id="clockwork-mode-cards" type="button" aria-pressed="false">Lay the cards</button>
+    </div>
     <div id="clockwork-tools">
       <button id="clockwork-undo" type="button">Undo</button>
       <button id="clockwork-wind" type="button" aria-label="Wind">
@@ -1452,6 +1548,45 @@
       </button>
       <button id="clockwork-go" type="button">Go</button>
       <button id="clockwork-again" type="button" hidden>Again</button>
+    </div>
+    <div id="clockwork-cards-panel" hidden>
+      <div id="clockwork-palette" role="group" aria-label="Add a card">
+        <button type="button" data-add-card="forward">
+          <svg viewBox="0 0 28 28" aria-hidden="true"><path d="M5 14H21M16 8L22 14L16 20" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Forward
+        </button>
+        <button type="button" data-add-card="turn">
+          <svg viewBox="0 0 28 28" aria-hidden="true"><path d="M20 18A7 7 0 1 1 20 9M20 9H15M20 9V14" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Turn round
+        </button>
+        <button type="button" data-add-card="pickup">
+          <svg viewBox="0 0 28 28" aria-hidden="true"><rect x="7" y="15" width="14" height="8" rx="2" fill="#ec9b35" stroke="#512f23" stroke-width="2"/><path d="M14 13V5M10 9L14 5L18 9" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Pick up
+        </button>
+        <button type="button" data-add-card="give">
+          <svg viewBox="0 0 28 28" aria-hidden="true"><rect x="7" y="5" width="14" height="8" rx="2" fill="#df5542" stroke="#512f23" stroke-width="2"/><path d="M14 15V23M10 19L14 23L18 19" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Give
+        </button>
+      </div>
+      <p id="clockwork-cards-full" class="clockwork-note" hidden>The row is full</p>
+      <div id="clockwork-row" role="list" aria-label="Your cards"></div>
+      <div id="clockwork-edit-bar" role="group" aria-label="Edit selected card">
+        <button id="clockwork-move-earlier" type="button" aria-disabled="true">Move earlier</button>
+        <button id="clockwork-move-later" type="button" aria-disabled="true">Move later</button>
+        <button id="clockwork-take-out" type="button" aria-disabled="true">Take out</button>
+      </div>
+      <div id="clockwork-card-actions">
+        <button id="clockwork-card-clear" type="button">Clear</button>
+        <button id="clockwork-card-go" type="button">Go</button>
+        <button id="clockwork-card-next" type="button" hidden>Next card</button>
+        <button id="clockwork-card-all" type="button" hidden>Show all</button>
+        <button id="clockwork-card-another" type="button">Another parcel</button>
+        <button id="clockwork-card-pin" type="button" aria-disabled="true">Pin it in the window</button>
+      </div>
+    </div>
+    <div id="clockwork-card-demo-bar" hidden>
+      <p id="clockwork-card-demo-strip" aria-label="Shopkeeper's cards"></p>
+      <button id="clockwork-card-demo-next" type="button">Next</button>
     </div>
   </dialog>
 
@@ -1490,6 +1625,7 @@
         <button id="pip-bucket" type="button"><span>Catch a drip</span></button>
       </div>
       <p id="pip-aside" role="status"></p>
+      <div class="dialog-actions"><button id="pip-jug" type="button">Carry water with Pip</button></div>
     </section>
     <section id="skiff-welcome" hidden>
       <img id="skiff-seat" src="./art/island-crossing.webp" width="1440" height="600"
@@ -1504,10 +1640,41 @@
     </section>
     <div id="neighbour" aria-hidden="true"></div>
     <div id="barn-reveal" aria-hidden="true" hidden></div>
-    <div id="barn-pictures" class="recipe-pictures" role="group" aria-label="The barn recipe"></div>
+    <div id="barn-pictures" class="recipe-pictures" role="group" aria-label="The barn recipe" tabindex="-1"></div>
     <p id="pip-thanks" hidden></p>
     <p id="potion-target"></p>
+    <section id="dialogue-strip" role="region" aria-label="Conversation" hidden>
+      <div class="dialogue-head">
+        <p id="dialogue-speaker" class="dialogue-speaker"></p>
+        <div class="dialogue-controls">
+          <button id="dialogue-hear" type="button" hidden>Hear</button>
+          <button id="dialogue-close" type="button" aria-label="Close conversation">Close</button>
+        </div>
+      </div>
+      <p id="dialogue-text" class="dialogue-text" tabindex="-1" role="status"></p>
+      <div id="dialogue-choices" class="dialogue-choices" role="group" aria-label="Replies" hidden></div>
+      <div class="dialogue-controls">
+        <button id="dialogue-next" type="button" hidden>Next</button>
+      </div>
+      <p id="dialogue-status" class="dialogue-status" role="status"></p>
+    </section>
+    <section id="cutscene-strip" role="region" aria-label="Scene" hidden>
+      <div class="cutscene-head">
+        <p id="cutscene-speaker" class="cutscene-speaker"></p>
+        <div class="cutscene-controls">
+          <button id="cutscene-hear" type="button" hidden>Hear</button>
+          <button id="cutscene-skip" type="button">Skip</button>
+        </div>
+      </div>
+      <p id="cutscene-stage-note" class="cutscene-stage-note" role="status"></p>
+      <p id="cutscene-line" class="cutscene-line" tabindex="-1" role="status"></p>
+      <div class="cutscene-controls">
+        <button id="cutscene-next" type="button" hidden>Next</button>
+      </div>
+      <p id="cutscene-status" class="cutscene-status" role="status"></p>
+    </section>
     <div class="dialog-actions">
+      <button id="barn-talk" type="button" hidden>Talk to the barn</button>
       <button id="help-neighbour" type="button">I’ll help</button>
       <button id="hear-request" type="button" hidden>Hear</button>
       <button id="select-request" type="button" hidden>Use this recipe</button>

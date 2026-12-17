@@ -2,6 +2,15 @@
 
 **[Fleet LG-92](https://github.com/anotherpanacea-eng/fleet-coordination/blob/fleet-custody-state/backlog/cards/LG-92.json) · Admitted 14 December 2026.** Codex coordinates these five planning orders under [spec 667](../../../docs/specs/667-task-factory.md). Each order links to the evidence and acceptance checks for its output. The batch covers planning only. The open curriculum proposals [#633](https://github.com/anotherpanacea-eng/learning-garden/pull/633), [#634](https://github.com/anotherpanacea-eng/learning-garden/pull/634) and [#635](https://github.com/anotherpanacea-eng/learning-garden/pull/635) can change without invalidating the orders.
 
+## LG-98 ferry market
+
+The [build order](SLICE-BUILD-ferry-market.json) belongs to [LG-98](https://github.com/anotherpanacea-eng/fleet-coordination/blob/fleet-custody-state/backlog/cards/LG-98.json), separate from the LG-92 planning orders below. **Hold production** until both conditions are met.
+
+1. The owner confirms one unprompted new plan or request to return after a natural stop in the opening. Keep personal observations private.
+2. [PR #673](https://github.com/anotherpanacea-eng/learning-garden/pull/673) lands with spec 680.
+
+Codex then coordinates a separate reservation and independent review. Build free play at Dot’s ferry on current main first. Reuse that same market in [PR #699](https://github.com/anotherpanacea-eng/learning-garden/pull/699) in place of its temporary tray. Keep the spare basket within the visit.
+
 ## LG-92 dispatch
 
 | Seat | Assignment and stopping point | Output |

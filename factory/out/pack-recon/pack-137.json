@@ -1,0 +1,57 @@
+{
+  "inventory_id": "pack-137",
+  "spec": "docs/specs/137-mills-bridges-pilgrims.md",
+  "pins": {
+    "main": "2f03f7be78d094cb668219be70e11b3aa0267d1e",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "verdict": "fold",
+  "slice": "Act III H2 Mills, Bridges and Pilgrims at paris (adapts medieval Pyrenees archive shelf beside Travelers' Archive: seasonal village tasks, multure share, Domesday survey limits, legend vs history)",
+  "world_home": "paris",
+  "families": [
+    "H2-III"
+  ],
+  "topic_ids": [
+    "mt_0FYFiLTqx4",
+    "mt_2DBPJ38iWl",
+    "mt_2NKzPeLzIm",
+    "mt_8ShghTx0jd",
+    "mt_Ik-WC2ARPf",
+    "mt_LuwHnQItF_",
+    "mt_M_xcaRcvSo",
+    "mt_PThM5P7Umd",
+    "mt_UMOjbmLcbM",
+    "mt_bjlY5TE1y-",
+    "mt_oN7fI4d_kU",
+    "mt_pitjUcaAdy",
+    "mt_rf23aL6KwH",
+    "mt_uuB3owTqNY"
+  ],
+  "five_tests": {
+    "need": {
+      "status": "met",
+      "evidence": "Fitting the spring flood boards, the miller finds a stone scallop shell carved behind a wall stone and takes it to the librarian while Bramble recalls her grandmother's story of travelers wearing shells and tying path ribbons (\"It's true that she said it\"), separating Willowbank legend from real records (Spec 137:29-31).",
+      "path": "docs/specs/137-mills-bridges-pilgrims.md"
+    },
+    "handle": {
+      "status": "met",
+      "evidence": "Sort village tasks onto a four-season work wheel, lift miller's multure measure tokens, plan multi-day mountain routes on a distance line, count a fictional village survey, and classify statements into The record says / doesn't say and History / Legend bins.",
+      "path": "docs/specs/137-mills-bridges-pilgrims.md"
+    },
+    "demonstration": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no built world slice yet supplies an optional worked example preserving the child's draft per Spec 666."
+    },
+    "different_use": {
+      "status": "missing",
+      "evidence": "Proposal pack only; companion world slice at paris and revisits (Act IV) are not yet built."
+    },
+    "lasts": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no paris world persistence or next-day neighbour reaction is built yet."
+    }
+  },
+  "open_questions": [
+    "Confirm paris Archive stop placement (expanding Travelers' Archive alongside dist/world/bookstall.mjs Paris 1910 cases) and Act III entry under carrier 'Inspect a source' (planned revisits: Act IV)."
+  ]
+}

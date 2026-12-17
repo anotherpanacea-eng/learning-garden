@@ -1,0 +1,26 @@
+{
+  "id": "SLICE-BUILD-three-stops",
+  "type": "SLICE-BUILD",
+  "tier": "A",
+  "batch": "willowbank-wave3",
+  "inputs": {
+    "pins": {
+      "main": "d1e92c3e62353cf0892c888833f8979473f58a6c"
+    },
+    "files": [
+      "docs/specs/682-world-ink-dialogue-and-cutscenes.md"
+    ],
+    "seat": "Codex with independent Opus review",
+    "brief": "Offer optional conversations at the gate, marsh and Paris archive using the barn presenter."
+  },
+  "output": "dist/world/dialogue-ui.mjs",
+  "checks": [
+    "Exercise all three conversations offline, including exit and focus.",
+    "Verify the saved farm stays untouched."
+  ],
+  "accept": "Check a small phone and a tablet. Keep the activity optional and available offline.",
+  "forbid": [
+    "Learner records, scores or new curriculum credit",
+    "Advancing the story release or changing Library progress"
+  ]
+}

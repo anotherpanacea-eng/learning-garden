@@ -1,0 +1,58 @@
+{
+  "inventory_id": "pack-176",
+  "spec": "docs/specs/176-design-table.md",
+  "pins": {
+    "main": "2f03f7be78d094cb668219be70e11b3aa0267d1e",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "verdict": "fold",
+  "slice": "Act V S1 The Design Table at mill (design-inquiry bench at Brook mill workshop: functional sketches, fair comparison tests, constraint gates & criteria grids, confidence scales, plain-evidence reports)",
+  "world_home": "mill",
+  "families": [
+    "S1-V"
+  ],
+  "topic_ids": [
+    "mt_3jmBpEepYX",
+    "mt_5PgQB0QkWi",
+    "mt_7VrR1GzhrN",
+    "mt_Ae56umVlTT",
+    "mt_ArVBEpMAPk",
+    "mt_AstzvYDU2m",
+    "mt_HveO1bOXpJ",
+    "mt_ThTbUuNb3p",
+    "mt_XirhnAB6Ye",
+    "mt_Z5-fSCOBep",
+    "mt_ZFwPZaDJ0_",
+    "mt_hi8cVycbwn",
+    "mt_nNYo5A-7Bl",
+    "mt_nyPMkeHlVJ",
+    "mt_rDjtmDogJr"
+  ],
+  "five_tests": {
+    "need": {
+      "status": "met",
+      "evidence": "Comparing an oilcloth satchel against a willow basket across three identical watering-can rain tries (1 of 30 vs 9 of 30 damp letters; 6 vs 10 parcels fitting), the Gazette launches \"What We Found\" reports for the new courier route, and Wren reads the Act VI exchange crate brief where four candidate designs all miss a requirement and must be improved from test evidence (Spec 176:53).",
+      "path": "docs/specs/176-design-table.md"
+    },
+    "handle": {
+      "status": "met",
+      "evidence": "Swap problem-solving shape tiles on plain labeled sketches, test competing bags with three uniform trials each, gate ideas through pass/fail constraint checks onto shared criteria grids, rate how-sure levels by evidence quality, and assemble six-slot report boards.",
+      "path": "docs/specs/176-design-table.md"
+    },
+    "demonstration": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no built world slice yet supplies an optional worked example preserving the child's draft per Spec 666."
+    },
+    "different_use": {
+      "status": "missing",
+      "evidence": "Proposal pack only; companion world slice at mill and revisits (Act VI) are not yet built."
+    },
+    "lasts": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no mill world persistence or next-day neighbour reaction is built yet."
+    }
+  },
+  "open_questions": [
+    "Confirm Brook mill workshop placement and Act V entry under carrier 'Measure and fit' (planned revisits: Act VI)."
+  ]
+}

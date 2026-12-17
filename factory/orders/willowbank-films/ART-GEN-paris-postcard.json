@@ -1,0 +1,38 @@
+{
+  "id": "ART-GEN-paris-postcard",
+  "type": "ART-GEN",
+  "tier": "M",
+  "inputs": {
+    "files": [
+      "dist/paris-film.html",
+      "dist/world/art/lucies-counter.webp",
+      "dist/world/bookstall.mjs",
+      "dist/world/storm-window.mjs"
+    ],
+    "references": [
+      "paris-world.png",
+      "paris-8.0.png",
+      "Morning.png"
+    ],
+    "seat": "Gemini image artist under Codex direction",
+    "requires": [
+      "One fresh Gemini image session with exactly the three supplied game references. Return one square original and a separate 240 px preview. Keep the original bytes and report the tool, model if shown, reference names, prompt revision and take. Check it silently at phone size. If a check fails, propose one correction. Stop for owner selection. No game edits, outside references, paid calls or animation."
+    ],
+    "prompt": "Paint one square frame from a make-believe postcard journey. A cream postcard folded into a paper plane has just lifted over the Seine, its nose pointing right. A small decorative stamp without writing peeks from one fold. Pip in his blue scarf sits aft, a tied parcel rests between the travellers, and tiny blue-capped Dot grips the pointed nose. Show the crease from tail to nose. Leave room in front for flight. Match Morning.png for both characters. Use paris-world.png for the painterly amber river, rose sky and tree silhouettes. Keep the Eiffel Tower below the wing with a visible gap. Use paris-8.0.png for flight direction only. Warm ink contours and soft watercolour. No historic photograph, pretend museum label, watermark, text or UI.",
+    "pins": {
+      "main": "9f1a28daf7c210c2f79186caccfc8c080c8e41d8"
+    }
+  },
+  "output": "Private film packet / 03-Paris/paris-postcard-1.<original-extension>",
+  "checks": [
+    "At phone size the folded postcard, parcel, Pip and Dot remain separate.",
+    "Clear rightward takeoff above the tower. Keep the image unmistakably fictional."
+  ],
+  "accept": "Codex compares the still to the game. Owner selects a take before motion work.",
+  "forbid": [
+    "Replacing any original, gameplay or save changes",
+    "Generated captions or UI",
+    "Personal references, purchases or bulk generation"
+  ],
+  "batch": "willowbank-films"
+}

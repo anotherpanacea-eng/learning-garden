@@ -1,0 +1,383 @@
+{
+  "inkVersion": 21,
+  "listDefs": {},
+  "root": [
+    [
+      {
+        "->": "start"
+      },
+      [
+        "done",
+        {
+          "#n": "g-0"
+        }
+      ],
+      null
+    ],
+    "done",
+    {
+      "act_3": [
+        [
+          "^We’re swapping river stories at the café. Come taste the dark honey Nuria sent. ",
+          "#",
+          "^speaker:ember ",
+          "/#",
+          "#",
+          "^line:a36.cafe.act3_1",
+          "/#",
+          "\n",
+          "ev",
+          "str",
+          "^What will go on the library door? ",
+          "#",
+          "^line:a36.cafe.choice.door",
+          "/#",
+          "/str",
+          "/ev",
+          {
+            "*": ".^.c-0",
+            "flg": 4
+          },
+          "ev",
+          "str",
+          "^When does the town meeting begin? ",
+          "#",
+          "^line:a36.cafe.choice.meeting",
+          "/#",
+          "/str",
+          "/ev",
+          {
+            "*": ".^.c-1",
+            "flg": 4
+          },
+          {
+            "c-0": [
+              "\n",
+              {
+                "->": "door_note"
+              },
+              null
+            ],
+            "c-1": [
+              "\n",
+              {
+                "->": "meeting_note"
+              },
+              null
+            ]
+          }
+        ],
+        null
+      ],
+      "act_4": [
+        "ev",
+        {
+          "VAR?": "act_4_plan"
+        },
+        "str",
+        "^",
+        "/str",
+        "!=",
+        "/ev",
+        [
+          {
+            "->": ".^.b",
+            "c": true
+          },
+          {
+            "b": [
+              "\n",
+              "^Our plan’s on the board. Beside it we wrote what it could mean for the dragons’ roost. ",
+              "#",
+              "^speaker:dot ",
+              "/#",
+              "#",
+              "^line:a36.cafe.act4_planned",
+              "/#",
+              "\n",
+              {
+                "->": "act_4.9"
+              },
+              null
+            ]
+          }
+        ],
+        [
+          {
+            "->": ".^.b"
+          },
+          {
+            "b": [
+              "\n",
+              "^The town meeting table has three plans: the Wall, the Sponge, or Some of Each — and the dragons' roost depends on our choice too. ",
+              "#",
+              "^speaker:dot ",
+              "/#",
+              "#",
+              "^line:a36.cafe.act4_1",
+              "/#",
+              "\n",
+              {
+                "->": "act_4.9"
+              },
+              null
+            ]
+          }
+        ],
+        "nop",
+        "\n",
+        "end",
+        null
+      ],
+      "act_5": [
+        "ev",
+        {
+          "VAR?": "act_5_kept"
+        },
+        "str",
+        "^",
+        "/str",
+        "!=",
+        "/ev",
+        [
+          {
+            "->": ".^.b",
+            "c": true
+          },
+          {
+            "b": [
+              "\n",
+              "^Your kept project sits proudly in the café booth as the valley gets ready to open the Ways! ",
+              "#",
+              "^speaker:mira ",
+              "/#",
+              "#",
+              "^line:a36.cafe.act5_kept",
+              "/#",
+              "\n",
+              {
+                "->": "act_5.9"
+              },
+              null
+            ]
+          }
+        ],
+        [
+          {
+            "->": ".^.b"
+          },
+          {
+            "b": [
+              "\n",
+              "^Our community paper and travelling show notes fill the back booth — pick whichever question you want to keep! ",
+              "#",
+              "^speaker:mira ",
+              "/#",
+              "#",
+              "^line:a36.cafe.act5_1",
+              "/#",
+              "\n",
+              {
+                "->": "act_5.9"
+              },
+              null
+            ]
+          }
+        ],
+        "nop",
+        "\n",
+        "end",
+        null
+      ],
+      "act_6": [
+        "^Hollis's letter rests beside the supper bread. We read it together while the lanterns glowed over the bridge. ",
+        "#",
+        "^speaker:dot ",
+        "/#",
+        "#",
+        "^line:a36.cafe.act6_1",
+        "/#",
+        "\n",
+        "end",
+        null
+      ],
+      "door_note": [
+        "^Our guide’s waiting for Page Four to dry before pinning a first guess there. ",
+        "#",
+        "^speaker:dot ",
+        "/#",
+        "#",
+        "^line:a36.cafe.act3_door",
+        "/#",
+        "\n",
+        "end",
+        null
+      ],
+      "global decl": [
+        "ev",
+        false,
+        {
+          "VAR=": "act_4_started"
+        },
+        "str",
+        "^",
+        "/str",
+        {
+          "VAR=": "act_4_plan"
+        },
+        false,
+        {
+          "VAR=": "act_5_started"
+        },
+        "str",
+        "^",
+        "/str",
+        {
+          "VAR=": "act_5_kept"
+        },
+        false,
+        {
+          "VAR=": "act_6_ended"
+        },
+        "/ev",
+        "end",
+        null
+      ],
+      "meeting_note": [
+        "^Right after we check the old flood ledger, the orchard trays, and the newspaper headlines. ",
+        "#",
+        "^speaker:dot ",
+        "/#",
+        "#",
+        "^line:a36.cafe.act3_meeting",
+        "/#",
+        "\n",
+        "end",
+        null
+      ],
+      "start": [
+        "ev",
+        {
+          "VAR?": "act_6_ended"
+        },
+        "/ev",
+        [
+          {
+            "->": ".^.b",
+            "c": true
+          },
+          {
+            "b": [
+              "\n",
+              {
+                "->": "act_6"
+              },
+              {
+                "->": "start.5"
+              },
+              null
+            ]
+          }
+        ],
+        [
+          {
+            "->": ".^.b"
+          },
+          {
+            "b": [
+              "\n",
+              "ev",
+              {
+                "VAR?": "act_5_started"
+              },
+              "/ev",
+              [
+                {
+                  "->": ".^.b",
+                  "c": true
+                },
+                {
+                  "b": [
+                    "\n",
+                    {
+                      "->": "act_5"
+                    },
+                    {
+                      "->": ".^.^.^.6"
+                    },
+                    null
+                  ]
+                }
+              ],
+              [
+                {
+                  "->": ".^.b"
+                },
+                {
+                  "b": [
+                    "\n",
+                    "ev",
+                    {
+                      "VAR?": "act_4_started"
+                    },
+                    "/ev",
+                    [
+                      {
+                        "->": ".^.b",
+                        "c": true
+                      },
+                      {
+                        "b": [
+                          "\n",
+                          {
+                            "->": "act_4"
+                          },
+                          {
+                            "->": ".^.^.^.6"
+                          },
+                          null
+                        ]
+                      }
+                    ],
+                    [
+                      {
+                        "->": ".^.b"
+                      },
+                      {
+                        "b": [
+                          "\n",
+                          {
+                            "->": "act_3"
+                          },
+                          {
+                            "->": ".^.^.^.6"
+                          },
+                          null
+                        ]
+                      }
+                    ],
+                    "nop",
+                    "\n",
+                    {
+                      "->": ".^.^.^.6"
+                    },
+                    null
+                  ]
+                }
+              ],
+              "nop",
+              "\n",
+              {
+                "->": "start.5"
+              },
+              null
+            ]
+          }
+        ],
+        "nop",
+        "\n",
+        null
+      ]
+    }
+  ]
+}

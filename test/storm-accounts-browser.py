@@ -11,7 +11,7 @@ class Server(http.server.ThreadingHTTPServer):request_queue_size=128
 server=None;BASE=os.environ.get('ACCOUNTS_TEST_URL')
 if not BASE:
  server=Server(('127.0.0.1',0),functools.partial(Quiet,directory=str(ROOT/'dist')))
- threading.Thread(target=server.serve_forever,daemon=True).start();BASE=f'http://127.0.0.1:{server.server_port}/'
+ threading.Thread(target=server.serve_forever,daemon=True).start();BASE=f'http://127.0.0.1:{server.server_port}/library.html'
 n=0
 def ok(value,message):
  global n
@@ -34,8 +34,9 @@ try:
     c=b.new_context(viewport={'width':width,'height':1080},has_touch=True,accept_downloads=True,reduced_motion='reduce')
     c.add_init_script("if(!localStorage.getItem('storm-pair-fixture')){localStorage.setItem('number-garden-v1',"+json.dumps(json.dumps(fixture))+");localStorage.setItem('storm-pair-fixture','1');}window.__spoken=[];window.SpeechSynthesisUtterance=class{constructor(text){this.text=text;}};Object.defineProperty(window,'speechSynthesis',{value:{cancel(){},getVoices(){return [{name:'Synthetic English',lang:'en-US',localService:true,default:true,voiceURI:'synthetic'}]},speak(u){const e=JSON.parse(localStorage.getItem('learning-garden-explorers')),s=JSON.parse(localStorage.getItem('number-garden-v1:'+e.activeId)),w=s.evidenceVoice.units[s.evidenceVoice.current];window.__spoken.push({text:u.text,supported:w.support[w.lesson]?.includes('audio')});queueMicrotask(()=>u.onstart?.());},addEventListener(){},removeEventListener(){}}});")
     def app(route):
-     response=route.fetch();body=response.text();assert 'bindEvidenceVoice(state,options)' in body
-     route.fulfill(response=response,body=body.replace('bindEvidenceVoice(state,options)','bindEvidenceVoice(state,{...options,canExport:c=>!window.__refuseAccounts&&options.canExport(c)})'))
+     response=route.fetch();body=response.text();prefix='bindEvidenceVoice(state,{...options,'
+     assert body.count(prefix)==1
+     route.fulfill(response=response,body=body.replace(prefix,prefix+'canExport:c=>!window.__refuseAccounts&&options.canExport(c),'))
     c.route('**/app.mjs',app)
     p=c.new_page();errors=[];p.on('pageerror',lambda e:errors.append(str(e)));go(p)
     before=branch(p);old=before['units']['clock-river'];ok(before['current']=='clock-river','preview retains current long story');ok(p.locator('[data-ev-source-preview]').count()==1,'explicit source preview')

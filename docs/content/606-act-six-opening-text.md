@@ -22,7 +22,7 @@ The goods and their directions follow letter 6 and the chapter text: apples and 
 - Willowbank's basket-makers want the reed.
 - Nuria says the honey is Vadoalto's, so it comes down the river.
 - Vadoalto wants Pip's drawings, for some reason.
-- Not every pile is right yet. Read the hint under a good, then try again.
+- Not every pile is right yet. Read the hint under an item and try again.
 - Check the piles
 
 ## Chapter 2: the three Ways (the Sprout job, played here)

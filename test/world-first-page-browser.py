@@ -68,6 +68,7 @@ def close_story(page):
 def first_helpings(page):
     place = page.locator('#supper-table-title')
     sitting = place.inner_text()
+    expect(page.locator('#counter-directions')).to_contain_text('2 equal groups. Put 2 puffs on each plate')
     left, right = page.locator('#counter-spots button').all()
     two = page.get_by_role('button', name='Scoop two', exact=True)
     two.tap()
@@ -98,7 +99,7 @@ def first_helpings(page):
     expect(pip).to_have_attribute('aria-pressed', 'true')
     reply = page.locator('#counter-reply')
     expect(reply).to_have_attribute('data-result', 'short')
-    expect(reply).to_contain_text('We have 1 each. We need 2 each.')
+    expect(reply).to_contain_text('1 each so far. We need 2 each.')
     expect(reply).to_contain_text('1 + 1 = 2')
     expect(reply).not_to_contain_text('×')
     expect(page.locator('#story-tag')).not_to_contain_text('/6')
@@ -365,6 +366,30 @@ def sleep_and_copy(page, other, library):
     page.context.set_offline(False)
 
 
+def check_tray_offer(page, number):
+    # The upgrade rehearsal also uses parcel_first on an earlier release.
+    # Exercise the new tray only in the current build's supper-first journey.
+    kept = records(page)
+    bell = page.locator('#counter-go')
+    offer = page.locator('#ember-offer')
+    if number in (2, 5):
+        expect(offer).to_be_visible()
+        expect(page.locator('#counter-next')).to_be_focused()
+        if number == 2:
+            offer.tap()
+            page.locator('#ember-fill').tap()
+            page.locator('#ember-ring').tap()
+            assert records(page) == kept
+            page.locator('#ember-leave').tap()
+            expect(bell).to_be_disabled()
+            expect(page.locator('#counter-next')).to_be_visible()
+            for plate in page.locator('#counter-spots button').all():
+                expect(plate).to_be_disabled()
+    else:
+        expect(offer).to_be_hidden()
+    assert records(page) == kept
+
+
 def supper_first(browser, origin):
     context = browser.new_context(has_touch=True, service_workers='block', viewport={'width': 1024, 'height': 768})
     page = context.new_page()
@@ -376,6 +401,7 @@ def supper_first(browser, origin):
     story_action(page, 'Welcome-back supper')
     story_action(page, 'Serve supper')
     table(page, 1)
+    check_tray_offer(page, 1)
     page.locator('#counter-close').tap()
     story_on_path(page, 1)
     open_story(page)
@@ -383,7 +409,18 @@ def supper_first(browser, origin):
     for number in range(2, 7):
         if number > 2:
             page.locator('#counter-next').tap()
+        if number == 3:
+            expect(page.locator('#counter-faces [aria-pressed=true]')).to_have_count(0)
+            expect(page.locator('#counter-reply')).to_have_text('Tap a plate.')
         table(page, number)
+        check_tray_offer(page, number)
+        if number == 2:
+            # Next can leave the optional puzzle directly. The new sitting
+            # must use its own guests, with no cream carried from the tray.
+            page.locator('#ember-offer').tap()
+            face = page.locator('#counter-faces button').first
+            face.tap()
+            expect(face).to_have_attribute('aria-pressed', 'true')
     page.locator('#counter-next').tap()
     assert row(page)['progress']['story'] == {'tables': 6}
     story_action(page, 'Find the parcel')

@@ -1,0 +1,193 @@
+/* The water has the same scale on both glasses, including space over the rim. */
+#jug-dialog {
+  --unit: clamp(11px, 1.75svh, 19px);
+  --water: #205c69;
+  width: min(33rem, 98vw);
+  max-height: 98svh;
+  padding: clamp(8px, 2vw, 18px);
+  background: linear-gradient(120deg, #fff9e5, #fff0c6);
+  color: #493126;
+  overflow: hidden;
+}
+#jug-dialog[open] { display: flex; flex-direction: column; gap: 6px; }
+#jug-dialog button, #jug-level {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 3px 8px;
+  font-size: clamp(.9rem, 2.1vw, 1rem);
+  font-weight: 650;
+  line-height: 1.12;
+}
+#jug-dialog .jug-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; justify-content: center; }
+#jug-title { flex: 1; color: var(--deep); outline: 0; font-size: clamp(1.35rem, 4vw, 1.85rem); }
+#jug-dialog #jug-close { font-size: 1.55rem; border-radius: 50%; }
+#jug-scroll { overflow: auto; padding: 4px; overscroll-behavior: contain; }
+#jug-line { display: flex; gap: 9px; align-items: center; line-height: 1.24; font-weight: 600; }
+#jug-who .stamp { height: 50px; }
+#jug-game { display: grid; gap: 9px; align-items: center; margin-top: 6px; }
+#jug-bench {
+  background: linear-gradient(#fffdf2, #dcf1ec 78%, #b5ded8 96%, #c88344 96%);
+  border: 1px solid #b99761;
+  border-radius: 16px;
+  padding: 8px 0 14px;
+}
+#jug-glass {
+  display: flex; justify-content: center; gap: 36px;
+  height: calc(12 * var(--unit)); margin: calc(5 * var(--unit)) auto 0;
+  position: relative; width: min(100%, 330px);
+}
+.jug-vessel {
+  width: 37%; height: 100%;
+  position: relative;
+  border-radius: 0 0 12px 12px;
+  background: #ffffffac;
+  box-shadow: 0 0 0 3px var(--water), 0 6px 0 #1f575c22;
+}
+.jug-vessel::before, .jug-vessel::after {
+  content: ""; position: absolute; border: 3px solid var(--water);
+  pointer-events: none;
+}
+.jug-vessel::before {
+  left: 100%; width: 15%; height: 45%; top: 12%;
+  border-radius: 0 40% 40% 0; background: #53a5b224;
+}
+.jug-vessel::after {
+  top: -4px; left: -7px; right: -7px; height: 3px;
+  background: #ffdf91; border-radius: 7px;
+}
+#jug-glass[data-result=exact] .jug-vessel::after { background: white; box-shadow: 0 0 0 3px #fbb842, 0 0 12px #ffc33a; }
+#jug-stack, #jug-echo, #jug-demo {
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column-reverse;
+}
+#jug-dialog #jug-stack button, #jug-echo span, #jug-demo span {
+  flex: none; display: grid; place-items: center;
+  background: linear-gradient(100deg,#5ab8d8,#9edbed);
+  color: #143e4a;
+  border: 0; border-radius: 0;
+  box-shadow: inset 0 2px 0 #276276, inset 4px 0 0 #ffffff61;
+  padding: 1px; font-weight: bold;
+}
+#jug-dialog #jug-stack button:first-child, #jug-echo span:first-child, #jug-demo span:first-child { border-radius: 0 0 11px 11px; }
+#jug-dialog #jug-stack button + button, #jug-echo span + span, #jug-demo span + span { background: linear-gradient(100deg,#79d4bc,#bcefd9); }
+#jug-measure:has(#jug-demo[hidden]) {
+  box-shadow: none;
+  border-radius: 0;
+  outline: 2px dashed var(--water);
+  background: #f6fffb;
+}
+#jug-measure:has(#jug-demo[hidden])::before { display: none; }
+#jug-measure:has(#jug-demo:not([hidden])) #jug-guide { display: none; }
+#jug-glass:not(:has(#jug-stack button + button)) .jug-vessel > b, #jug-measure:has(#jug-demo:not([hidden])) > b {
+  display: block;
+  position: absolute;
+  bottom: calc(100% + 13px);
+  width: 100%;
+  text-align: center;
+  color: var(--water);
+  font: bold 1rem Georgia, serif;
+}
+.jug-vessel > b { display: none; }
+#jug-guide, #jug-gap { position: absolute; inset: 0; pointer-events: none; }
+#jug-guide {
+  background: repeating-linear-gradient(to top, var(--water) 0 2px, transparent 2px var(--unit));
+  right: 70%;
+}
+#jug-gap { border: 2px dashed var(--water); }
+#jug-glass[data-result=over] #jug-stack::after {
+  content: ""; position: absolute; top: -13px; left: -14px;
+  width: 10px; height: 12px;
+  background: #00779f; transform: rotate(-25deg); border-radius: 0 80% 65% 80%;
+  box-shadow: 13px -12px 0 -2px #00779f;
+}
+#jug-line-bar {
+  position: absolute; width: 96%; height: 4px; transform: translateY(100%);
+  border-radius: 4px; background: #94401c; box-shadow: 0 0 0 1px white; pointer-events: none;
+}
+#jug-steps { margin-top: 10px; }
+#jug-level { display: grid; place-items: center; cursor: ns-resize; border: 2px dashed var(--wood); border-radius: 10px; }
+#jug-level:focus-visible { outline: 3px solid #553575; outline-offset: 2px; }
+#jug-task { margin: 0 0 5px; text-align: center; font-weight: 650; color: var(--deep); }
+#jug-orders { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+#jug-orders [data-site], #jug-level { touch-action: none; user-select: none; -webkit-user-select: none; }
+#jug-dialog #jug-orders [data-site] {
+  display: grid; grid-template-columns: auto auto; justify-content: center; align-items: center;
+  gap: 2px 8px;
+  padding: 4px;
+  background: #fffaf0;
+  cursor: grab;
+}
+#jug-orders [data-site] > :last-child { grid-column: 1 / -1; }
+#jug-dialog #jug-orders [aria-disabled=true] { background: #d7e3d8; filter: grayscale(.7); box-shadow: inset 0 0 0 2px var(--water); }
+#jug-orders .stamp { height: clamp(32px, 5svh, 52px); }
+#jug-orders .jug-picture { width: 20px; height: clamp(32px, 5svh, 52px); }
+#jug-orders .jug-picture::after { width: 6px; right: -6px; }
+#jug-orders .jug-picture > span + span { border-top-width: 1px; }
+#jug-actions, #jug-probe, #jug-tools, #jug-switch { margin-top: 8px; }
+#jug-dialog #jug-tools button, #jug-dialog #jug-exits button,
+#jug-dialog #jug-hear, #jug-dialog #jug-reset { background: #fffae9; }
+#jug-dialog #jug-tools button[aria-pressed=true] { background: #bdebd7; }
+#jug-actions button, #jug-tools button, #jug-exits button { flex: auto; }
+#jug-dialog :is(#jug-pour,#jug-carry):enabled { background: var(--tide); color: white; border-color: var(--deep); }
+#jug-dialog #jug-story { background: var(--sun); }
+#jug-choice, #jug-example { text-align: center; }
+#jug-choice p { font: bold 1.2rem Georgia, serif; margin: 0 0 8px; }
+#jug-first .stamp { display: block; height: 70px; margin: auto; }
+#jug-later { margin-top: 10px; }
+#jug-ghost {
+  position: fixed; pointer-events: none; transform: translate(-50%, -110%);
+  padding: 8px; background: #fff4d2; border-radius: 10px; border: 2px solid var(--wood);
+}
+@media (max-width: 420px) {
+  #jug-dialog #jug-actions button { font-size: .84rem; padding-inline: 4px; }
+  #jug-dialog #jug-alone { max-width: 49%; }
+  #jug-dialog #jug-tools button { padding-inline: 4px; }
+}
+@media (min-width: 820px) {
+  #jug-dialog { width: min(55rem, 96vw); --unit: clamp(15px, 2.4svh, 22px); }
+  #jug-game { grid-template-columns: 1fr 1.1fr; gap: 16px; }
+  #jug-line { font-size: 1.16rem; }
+  #jug-orders .stamp { height: 63px; }
+  #jug-orders .jug-picture { height: 55px; width: 25px; }
+  #jug-dialog #jug-orders [data-site] { padding-block: 8px; }
+  #jug-exits { border-top: 1px solid #c89d60; padding-top: 9px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  #jug-glass[data-result] #jug-echo span, #jug-demo span {
+    transform-origin: bottom;
+    animation: jug-fill .32s ease-out both;
+  }
+  #jug-demo span + span { animation-delay: .34s; }
+  @keyframes jug-fill { from { transform: scaleY(0); } }
+}
+#pip-leak > .dialog-actions { justify-content: center; margin-bottom: 9px; grid-column: 2; }
+#pip-leak #pip-jug { background: #d9f2e7; border-color: var(--tide); color: var(--deep); padding-inline: 13px; }
+@media (max-height: 660px) {
+  #jug-dialog[open] { gap: 3px; padding: 6px; }
+  #jug-game { margin-top: 2px; gap: 5px; }
+  #jug-line { font-size: .87rem; }
+  #jug-who .stamp { height: 36px; }
+  #jug-bench { padding: 3px 0 7px; }
+  #jug-orders { gap: 4px; }
+  #jug-dialog #jug-orders [data-site] { padding: 1px; font-size: .8rem; gap: 0 8px; }
+  #jug-orders .stamp { height: 25px; }
+  #jug-orders .jug-picture { height: 24px; width: 16px; }
+  #jug-actions, #jug-probe, #jug-tools, #jug-switch { margin-top: 4px; }
+}
+@media (min-width: 545px) and (max-height: 545px) {
+  #jug-dialog { width: min(98vw, 54rem); --unit: 11px; }
+  #jug-game { grid-template-columns: minmax(0, 1fr) minmax(276px, 1.1fr); align-items: start; }
+  #jug-glass { gap: 23px; }
+  #jug-dialog #jug-actions button { font-size: .84rem; padding-inline: 4px; }
+  #jug-dialog #jug-alone { max-width: 49%; }
+  #jug-exits { padding: 0; border: 0; }
+}
+@media (min-width: 545px) and (max-height: 375px) {
+  #jug-dialog[open] {
+    display: grid; grid-template-columns: 1fr auto;
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+  #jug-exits { grid-column: 2; grid-row: 1; }
+  #jug-scroll { grid-column: 1 / -1; }
+  #jug-dialog #jug-exits button { flex: none; }
+}

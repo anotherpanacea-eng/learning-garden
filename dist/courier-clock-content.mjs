@@ -3,7 +3,7 @@ export const walkCopy={
  scale:'The long minute hand moves 5 minutes from one clock number to the next. The short hour hand keeps moving between hour numbers. Each small timeline interval is 5 minutes; one whole minute-hand turn is 60 minutes.',
  window:'This pretend arrival is after departure, within the next 60 minutes. The clock labels do not say morning or afternoon.',
  walkIdea:'A clock reading tells when. Elapsed minutes tell how long from departure.',
- instruction:'Move our model to the requested arrival. Propose the card’s elapsed minutes.',
+ instruction:'Move the model clock to the requested arrival time. How many minutes passed on this card?',
  durationPrompt:'How many minutes from the card’s departure to its requested arrival?',
  help:'Keep the departure where it is. Count forward in five-minute spaces. At the next hour, the minute display returns to 00, but elapsed minutes keep increasing. Sixty minutes make one hour. Moving back revises this model. It does not change the fixed departure or the card’s arrival.',
  endpointBlank:'No definite arrival model was proposed.',endpointFits:'Our proposed model reaches the requested arrival.',endpointDifferent:'Our proposed model is at a different time. It stays open to revise.',
