@@ -74,7 +74,7 @@
       "soft": [
         "mt_AzTrT5ySCx"
       ],
-      "reason": "Dot's garden book logs supplied counts, zeros, and missing entries; add word, picture, and sound data examples with computer input framing."
+      "reason": "Read supplied counts, zeros and missed observations in Dot’s garden book. Add a comparison of pictures, words and sounds as computer inputs."
     },
     {
       "topic_id": "mt_oajUvqAiBJ",
@@ -116,7 +116,7 @@
         "mt_kH1DzOPsXG"
       ],
       "soft": [],
-      "reason": "The pinned farm has no feature classifier. Revisit with the Guessing Owl once its sorting rules are available."
+      "reason": "No feature classifier at this pin. Spec 691 proposes a rule-driven Guessing Owl. Revisit the distinction between following rules and learning from examples."
     },
     {
       "topic_id": "mt_EedcpioR0v",

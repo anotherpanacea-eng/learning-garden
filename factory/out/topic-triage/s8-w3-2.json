@@ -14,10 +14,10 @@
     {
       "topic_id": "mt_EGIlsfHxb6",
       "name": "Rock Layers & Relative Dating",
-      "place": "paris",
-      "character": "Lucie",
+      "place": null,
+      "character": "Unassigned",
       "family": "S8-II",
-      "fit": 1,
+      "fit": 0,
       "hard": [
         "mt_iycQEai3dK"
       ],
@@ -26,7 +26,7 @@
         "mt_R6YoRXkRxS",
         "mt_uQljqc0J5j"
       ],
-      "reason": "Lucie's magnifying glass and print bookmark inspect a rock section, needing ordered strata layers and a relative-age rule comparing deeper fossils."
+      "reason": "Magnifying a section does not order strata. Revisit with a controlled relative-dating comparison in the proposed S8-E4."
     },
     {
       "topic_id": "mt_QHKqckBdAk",
@@ -143,7 +143,7 @@
         "mt_PiWZA8Z0ZJ"
       ],
       "soft": [],
-      "reason": "Dot's garden book records zero, skipped, and lost observations, needing lunar shape entries and a rule checking the repeating monthly phase cycle."
+      "reason": "Use Dot’s schedule to compare supplied observations. Add a month of dated lunar shapes and a cycle check. Explaining phases requires a separate model."
     },
     {
       "topic_id": "mt_XlyF294bPR",
@@ -169,7 +169,7 @@
         "mt_PiWZA8Z0ZJ"
       ],
       "soft": [],
-      "reason": "Lucie's glass and print bookmark inspect a star chart, needing multiple constellation targets and a pointer rule locating Polaris from the Big Dipper."
+      "reason": "Use Lucie’s glass on a verified star chart. Add a pointer for locating Polaris. Review constellation names and stories with the relevant communities."
     },
     {
       "topic_id": "mt_PiWZA8Z0ZJ",
@@ -182,7 +182,7 @@
       "soft": [
         "mt_K0mZxY2AM8"
       ],
-      "reason": "Dot's garden book logs observed presence and absence, needing day and night sky categories comparing Sun heat, nighttime stars, and daytime Moon visibility."
+      "reason": "Read Dot’s supplied counts at different times. Add day and night sky observations and compare which objects are visible and which emit light."
     },
     {
       "topic_id": "mt_oiqsIP97V3",

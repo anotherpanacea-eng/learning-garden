@@ -14,16 +14,16 @@
     {
       "topic_id": "mt_u3Y3Tb-G_n",
       "name": "The Sun is a star",
-      "place": "farm",
-      "character": "Wick",
+      "place": null,
+      "character": "Unassigned",
       "family": "S8-III",
-      "fit": 1,
+      "fit": 0,
       "hard": [
         "mt_PiWZA8Z0ZJ",
         "mt_XlyF294bPR"
       ],
       "soft": [],
-      "reason": "Moving Wick's lamp works now; add an orbiting marker rule and a source-checked fact card, because a shadow cannot show orbits."
+      "reason": "Wick’s shadow cannot establish that the Sun is a star. Revisit with sourced observations comparing the Sun to other stars in the Library."
     },
     {
       "topic_id": "mt_KiRn5lnRgj",
@@ -36,7 +36,7 @@
         "mt_w2xiMNkyyX"
       ],
       "soft": [],
-      "reason": "Lucie's glass and bookmark work now; add verified primary-source plates of both models and a comparison prompt. Keep Paris's single-answer checker local."
+      "reason": "Adapt the Nile readings and revised label to primary-source diagrams. Add an evidence comparison explaining why two models make different predictions."
     },
     {
       "topic_id": "mt_Y2WcY2lOTK",
@@ -95,7 +95,7 @@
         "mt_w2xiMNkyyX"
       ],
       "soft": [],
-      "reason": "Dot's garden book records dated observations; add sky entries and an orbit explanation, which no toy models. Constellation names need cultural review."
+      "reason": "Use Dot’s seasonal tables with verified sky observations. Add a visibility comparison and review cultural names with relevant communities. Orbital explanation remains separate."
     },
     {
       "topic_id": "mt_H9RAGGiHBL",
@@ -130,30 +130,30 @@
     {
       "topic_id": "mt_ae-cHHFR76",
       "name": "Why the Sun Looks Brightest",
-      "place": "farm",
-      "character": "Wick",
+      "place": null,
+      "character": "Unassigned",
       "family": "S8-IV",
-      "fit": 1,
+      "fit": 0,
       "hard": [
         "mt_u3Y3Tb-G_n"
       ],
       "soft": [],
-      "reason": "Moving Wick's lamp changes the shadow but gives no brightness reading; add a brightness-with-distance rule and lamps of different strength."
+      "reason": "Wick’s lamp gives no brightness measurements. Revisit with a controlled distance and brightness comparison in the Library."
     },
     {
       "topic_id": "mt_UjuriPLVgT",
       "name": "Finding Exoplanets",
-      "place": "farm",
-      "character": "Wick",
+      "place": null,
+      "character": "Unassigned",
       "family": "S8-IV",
-      "fit": 1,
+      "fit": 0,
       "hard": [
         "mt_aulwq39aj8"
       ],
       "soft": [
         "mt_33RrpbceZE"
       ],
-      "reason": "Wick's lamp casts shadows; add a passing body and a brightness-over-time record for transits. Doppler, habitable zones and biosignatures stay specialist."
+      "reason": "Casting a shadow cannot measure a transit. Revisit with a time series of starlight and a reviewed interpretation in the Library."
     },
     {
       "topic_id": "mt_rbY77m8_s1",
@@ -216,27 +216,27 @@
     {
       "topic_id": "mt_EHuU1ZeUFA",
       "name": "Naming the Planets",
-      "place": "ribbon",
+      "place": null,
       "character": "Unassigned",
       "family": "S8-III",
-      "fit": 1,
+      "fit": 0,
       "hard": [],
       "soft": [],
-      "reason": "Repeating a tune works now; add a planet-order sequence and vocabulary cards. Sorting objects into categories needs its own rule."
+      "reason": "Repeating a tune cannot establish planetary order. Revisit with verified planet labels in the proposed S8-E2 scale activity."
     },
     {
       "topic_id": "mt_K0mZxY2AM8",
       "name": "Why seasons change",
-      "place": "farm",
-      "character": "Dot",
+      "place": null,
+      "character": "Unassigned",
       "family": "S8-II",
-      "fit": 1,
+      "fit": 0,
       "hard": [],
       "soft": [
         "mt_EHuU1ZeUFA",
         "mt_go5i87u2b9"
       ],
-      "reason": "Dot's book records counts as zero, skipped or lost; add a daylight-duration field and a rule for comparing seasons."
+      "reason": "Dot’s seasonal table cannot explain the cause of seasons. Revisit with a tilted-globe model and observed daylight comparisons in the Library."
     },
     {
       "topic_id": "mt_fk33IEGP-T",
@@ -250,7 +250,7 @@
         "mt_K0mZxY2AM8"
       ],
       "soft": [],
-      "reason": "Dot's book records repeated observations; add non-count sky entries such as Moon shape. Library sky notes cannot replace an offline visit."
+      "reason": "Read Dot’s supplied seasonal tables. Add comparable day and night sky records and new symbols distinguishing the Sun, Moon and stars."
     },
     {
       "topic_id": "mt_ZJu8s-Q1xa",
@@ -270,21 +270,21 @@
     {
       "topic_id": "mt_LQt4vnKeB4",
       "name": "Earth & Space Vocabulary",
-      "place": "farm",
-      "character": "Wick",
+      "place": null,
+      "character": "Unassigned",
       "family": "S8-II",
-      "fit": 1,
+      "fit": 0,
       "hard": [],
       "soft": [],
-      "reason": "Wick's lamp can show day, night and eclipse shadows; add vocabulary cards. Seasons and phases need an orbit model, which is unbuilt."
+      "reason": "A moving shadow cannot teach the distinctions among rotation, orbit, phases and eclipses. Revisit with a labelled orbital model in the Library."
     },
     {
       "topic_id": "mt_q15w--Fb5H",
       "name": "Earth's rotation and day/night",
-      "place": "farm",
-      "character": "Wick",
+      "place": null,
+      "character": "Unassigned",
       "family": "S8-II",
-      "fit": 1,
+      "fit": 0,
       "hard": [
         "mt_5l7iGkf1Tp",
         "mt_K0mZxY2AM8",
@@ -293,7 +293,7 @@
       "soft": [
         "mt_w2xiMNkyyX"
       ],
-      "reason": "Moving Wick's lamp shows apparent motion through shadows; add a turning Earth-ball rule so rotation, not the lamp, explains day."
+      "reason": "Wick’s moving lamp cannot explain Earth’s rotation. Revisit with a rotating globe and fixed light in the Library."
     }
   ]
 }

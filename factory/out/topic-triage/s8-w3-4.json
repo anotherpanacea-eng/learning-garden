@@ -14,17 +14,17 @@
     {
       "topic_id": "mt_GheLsWvrJ4",
       "name": "How fossils form",
-      "place": "paris",
-      "character": "Lucie",
+      "place": null,
+      "character": "Unassigned",
       "family": "S8-II",
-      "fit": 1,
+      "fit": 0,
       "hard": [
         "mt_bqL8DD1SbV",
         "mt_mwirOvigWD",
         "mt_ZJu8s-Q1xa"
       ],
       "soft": [],
-      "reason": "Lucie's glass and bookmarking can inspect fossil prints, but need ordered rock-layer rules and multi-point evidence to explain landscape change."
+      "reason": "Inspecting a fossil does not demonstrate how it formed. Revisit with the proposed S8-E3 imprint comparison and evidence about burial."
     },
     {
       "topic_id": "mt_5l7iGkf1Tp",
@@ -43,25 +43,25 @@
     {
       "topic_id": "mt_ZhKuYCbXz1",
       "name": "Star Brightness & Distance",
-      "place": "farm",
-      "character": "Wick",
+      "place": null,
+      "character": "Unassigned",
       "family": "S8-IV",
-      "fit": 1,
+      "fit": 0,
       "hard": [
         "mt_5l7iGkf1Tp"
       ],
       "soft": [
         "mt_ae-cHHFR76"
       ],
-      "reason": "Moving Wick's lamp adjusts light position, but needs a second matching lamp, distance-brightness rules, and an evidence-argument check."
+      "reason": "Wick’s lamp has no brightness measure. Revisit with equal light sources at different distances in the Library."
     },
     {
       "topic_id": "mt_4V-vYhFUcm",
       "name": "Phases of the Moon",
-      "place": "farm",
-      "character": "Wick",
+      "place": null,
+      "character": "Unassigned",
       "family": "S8-II",
-      "fit": 1,
+      "fit": 0,
       "hard": [
         "mt_5l7iGkf1Tp",
         "mt_LQt4vnKeB4"
@@ -69,11 +69,11 @@
       "soft": [
         "mt_q15w--Fb5H"
       ],
-      "reason": "Moving Wick's lamp casts shadows, but needs an Earth-viewpoint moon-angle rule and eclipse alignment checks to explain phases and eclipses."
+      "reason": "Dot’s table could show a sequence but cannot explain phases or eclipses. Revisit with an Earth-view illumination model in the Library."
     },
     {
       "topic_id": "mt_33RrpbceZE",
-      "name": "The solar system (age 11+)",
+      "name": "The solar system",
       "place": null,
       "character": "Unassigned",
       "family": "S8-III",

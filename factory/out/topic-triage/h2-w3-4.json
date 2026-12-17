@@ -49,7 +49,7 @@
         "mt_2DBPJ38iWl",
         "mt_M_xcaRcvSo"
       ],
-      "reason": "No action sorts legend from record, and the Paris checker cannot authenticate. Revisit if the Act IV Gazette test holds two accounts."
+      "reason": "Nile readings alone cannot establish historicity. Revisit with a dated record and a later legend in a source-reviewed comparison."
     },
     {
       "topic_id": "mt_X5fdB4haHf",
@@ -60,7 +60,7 @@
       "fit": 0,
       "hard": [],
       "soft": [],
-      "reason": "The extract shows no voyage, trade or settlement action, and the bell boat's action is undocumented here. Revisit at saules with audit 158."
+      "reason": "Ringing a bell on Léon’s boat cannot explain voyages or settlement. Revisit with reviewed trade routes and archaeological sources in the Library."
     },
     {
       "topic_id": "mt_PThM5P7Umd",
@@ -78,13 +78,13 @@
     {
       "topic_id": "mt_oN7fI4d_kU",
       "name": "What Is a Castle?",
-      "place": "mill",
+      "place": null,
       "character": "Unassigned",
       "family": "H2-III",
-      "fit": 1,
+      "fit": 0,
       "hard": [],
       "soft": [],
-      "reason": "Crossing compares a drawbridge length with a moat gap; add a source-checked castle plan explaining its home and defence purposes."
+      "reason": "Measuring a span cannot explain a castle’s purposes. Revisit with a sourced plan comparing spaces for defence and daily life."
     },
     {
       "topic_id": "mt_26OJ9MetR9",
@@ -129,7 +129,7 @@
       "soft": [
         "mt_OiDHqtLoln"
       ],
-      "reason": "No action orders evidence by age, and mill layers are still a proposal. Revisit once relative-age layers exist, using audit 158."
+      "reason": "No action puts castle plans in chronological order. Revisit with dated evidence for contrasting designs in the Library."
     },
     {
       "topic_id": "mt_bjlY5TE1y-",
@@ -146,7 +146,7 @@
       "soft": [
         "mt_OiDHqtLoln"
       ],
-      "reason": "Coin payment cannot model land, service or obligation. Revisit at the Act IV Meeting with audit 180 and reviewed sources."
+      "reason": "Coin payment cannot model land, service or obligation. Revisit in the Library with sourced comparisons of different relationships."
     },
     {
       "topic_id": "mt_CqzsM0BDFP",
@@ -161,7 +161,7 @@
       "soft": [
         "mt_M_xcaRcvSo"
       ],
-      "reason": "Staged violence is excluded and no attack or defence action exists. Revisit only as static architecture evidence under audit 158."
+      "reason": "Exclude staged violence. Revisit with credited static architectural evidence of defences in a reviewed Library activity."
     },
     {
       "topic_id": "mt_8oAzr0WxRb",
@@ -206,7 +206,7 @@
       "soft": [
         "mt_bjlY5TE1y-"
       ],
-      "reason": "No action models institutional routine or pilgrimage, and living religion needs review. Revisit with audit 137 and a defined reviewer remit."
+      "reason": "No action models institutional routine or pilgrimage. Revisit in the Library after review of sources and living religion representation."
     },
     {
       "topic_id": "mt_6XnezHOcM3",
@@ -267,7 +267,7 @@
       "soft": [
         "mt_8ad4U6msea"
       ],
-      "reason": "The glass and bookmark inspect a charter print; legacy claims need a multiple-reading rule and reviewed primary sources anchored to audit 180."
+      "reason": "Inspect a dated charter with Lucie’s glass. Adapt the Nile label revision to separate the original provisions from later interpretations using primary sources."
     },
     {
       "topic_id": "mt_Ik-WC2ARPf",

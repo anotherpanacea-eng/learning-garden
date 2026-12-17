@@ -20,7 +20,7 @@
       "fit": 0,
       "hard": [],
       "soft": [],
-      "reason": "No coast comparison action exists, and the supplied material omits Léon's bell-boat mechanics at saules, so revisit there once they are documented."
+      "reason": "Léon’s bell boat has no coastline comparison. Revisit with sourced shore profiles at the proposed S4-E4 quay."
     },
     {
       "topic_id": "mt_ytUG3yjCYt",
@@ -31,21 +31,21 @@
       "fit": 1,
       "hard": [],
       "soft": [],
-      "reason": "Move Lucie's glass over a sourced ocean print. Add a local check that accepts several answers and leave Paris's single-answer checker unchanged."
+      "reason": "Reuse the Nile glass and its several detail targets on a credited ocean image. Add a comparison linking visible features to named animal groups."
     },
     {
       "topic_id": "mt_l6OpmOKMuT",
       "name": "Ocean Food Chains",
-      "place": "cafe",
+      "place": null,
       "character": "Unassigned",
       "family": "S4-II",
-      "fit": 1,
+      "fit": 0,
       "hard": [],
       "soft": [
         "mt_m31_gPS8F1",
         "mt_ytUG3yjCYt"
       ],
-      "reason": "Sequence Loft cues at cafe as feeding steps. Add a direction rule so the order shows who eats whom rather than story timing."
+      "reason": "Ordering stage cues does not show energy transfer. Revisit with verified feeding links and directional arrows in the proposed S4-E4."
     },
     {
       "topic_id": "mt_w2u9bXP9n7",
@@ -145,16 +145,16 @@
     {
       "topic_id": "mt_sQpIV0-qY7",
       "name": "Ocean Depth Zones",
-      "place": "farm",
-      "character": "Wick",
+      "place": null,
+      "character": "Unassigned",
       "family": "S4-II",
-      "fit": 1,
+      "fit": 0,
       "hard": [
         "mt_oAg79ju344",
         "mt_ytUG3yjCYt"
       ],
       "soft": [],
-      "reason": "Move Wick's lamp farther away. Add a brightness rule and state plainly that lamp distance only stands in for water depth."
+      "reason": "Lamp position cannot represent light absorbed in water. Revisit with sourced ocean depth and light profiles at the proposed S4-E4."
     },
     {
       "topic_id": "mt_OnV_DTp5i8",
@@ -169,7 +169,7 @@
       "soft": [
         "mt__aHSZTm5k5"
       ],
-      "reason": "Branching webs and the effects of removing a species need their own action. Revisit at cafe after the single-chain Loft trial is tested."
+      "reason": "No action models branching feeding links or removal of a species. Revisit with the proposed S4-E5 web boards."
     },
     {
       "topic_id": "mt_8QOeG3CuKc",
@@ -204,16 +204,16 @@
     {
       "topic_id": "mt_kCSy3Lsgme",
       "name": "Tides, Waves & Currents",
-      "place": "marsh",
+      "place": null,
       "character": "Unassigned",
       "family": "S4-IV",
-      "fit": 1,
+      "fit": 0,
       "hard": [
         "mt_4bJiGiMPmy",
         "mt_oAg79ju344"
       ],
       "soft": [],
-      "reason": "Inspect marsh water levels over a day. Add a record of rises and falls twice daily and state that the Moon's pull is not modelled."
+      "reason": "A fictional marsh level does not distinguish tides, waves and currents. Revisit in the Library with recorded coastal observations and a tide model."
     },
     {
       "topic_id": "mt_dRCnJEIwk4",
@@ -229,7 +229,7 @@
       "soft": [
         "mt_yxL1v4LuqR"
       ],
-      "reason": "No action models animals that make light, pressure or vents. Revisit at farm after the item eleven lamp trial is tested."
+      "reason": "No action represents pressure, vents or light produced by organisms. Revisit alongside a sourced ocean depth profile in the Library."
     },
     {
       "topic_id": "mt_1m5ItPiwUK",
@@ -260,7 +260,7 @@
         "mt_bK84sPehyP",
         "mt_OnV_DTp5i8"
       ],
-      "reason": "Record sightings in Dot's garden book. Replace the sparrow counts with sourced seasonal ocean data and add a rule linking timing to food."
+      "reason": "Read Dot’s supplied seasonal counts. Add dated ocean sightings at several sites and a way to link movement to feeding opportunities."
     },
     {
       "topic_id": "mt_w4OYcWJs6H",

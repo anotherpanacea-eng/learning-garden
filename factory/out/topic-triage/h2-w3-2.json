@@ -14,10 +14,10 @@
     {
       "topic_id": "mt_5OxKnrGEMP",
       "name": "Egyptian Trade and Economy",
-      "place": "cafe",
-      "character": "Pip",
+      "place": null,
+      "character": "Unassigned",
       "family": "H2-III",
-      "fit": 1,
+      "fit": 0,
       "hard": [
         "mt_bEvMBUv4eG",
         "mt_lSFwVU7V9g"
@@ -25,7 +25,7 @@
       "soft": [
         "mt_V_kAitNbLN"
       ],
-      "reason": "Paying or returning market coins at the cafe is a real action. It needs a barter-for-goods rule and a sourced trade list. E2's vadoalto stop has no pay action."
+      "reason": "A dime and change at the Loft cannot represent Egyptian exchange. Revisit with sourced goods and an exchange rule in the proposed H2-E2."
     },
     {
       "topic_id": "mt_8qQ2IosZZw",
@@ -75,7 +75,7 @@
         "mt_Qxyikkkzam",
         "mt_TTzJTF-OkG"
       ],
-      "reason": "Bookmarking a print's credit can start a provenance discussion. Add sourced ownership cases and keep mummies out of the glass. Scanning is unbuilt; E5–E6 rows missing."
+      "reason": "Inspect a museum credit as on the Nile cards. Add documented ownership histories and contrasting claims about stewardship. Keep human remains out of view."
     },
     {
       "topic_id": "mt_PPNDO7BUrY",
@@ -107,7 +107,7 @@
         "mt_ukLvUD8DFA",
         "mt_wWlZoLQBR6"
       ],
-      "reason": "Lucie’s Nile cards accept multiple readings. Add contrasting sources and a choice of which claim each could support."
+      "reason": "Lucie’s Nile cards allow different readings and a revised label. Add a way to compare what each source omits and whose perspective survives."
     },
     {
       "topic_id": "mt_NnlnxCx1DO",
@@ -137,7 +137,7 @@
         "mt_Qxyikkkzam",
         "mt_wWlZoLQBR6"
       ],
-      "reason": "The glass gives close looks at labelled replica evidence. Add a claim-against-evidence rule and reviewed sources, because the single-answer checker cannot weigh disputes."
+      "reason": "Adapt the Nile evidence labels to reviewed records of builders. Let players link a claim about labour to a specific source and its limits."
     },
     {
       "topic_id": "mt_5qNMVZi3dQ",
@@ -152,7 +152,7 @@
       "soft": [
         "mt_PCX1jZZnf9"
       ],
-      "reason": "No action orders events on a shared timeline, and conquests risk staged violence. Revisit with reviewed sources; the E5–E6 encounter rows were not supplied."
+      "reason": "No shared historical timeline. Revisit with a source-reviewed Library chronology, without staging conquest."
     },
     {
       "topic_id": "mt_mMMXD4v9Sh",
@@ -195,7 +195,7 @@
       "soft": [
         "mt_bvxkT1nepy"
       ],
-      "reason": "No action fits listing gods. Revisit as an authored story clearly labelled as ancient belief, not history."
+      "reason": "A list of deities supplies no sequence for the Loft. Revisit as a reviewed account of ancient belief without sacred enactment."
     },
     {
       "topic_id": "mt_PhIZNl2230",
@@ -203,27 +203,27 @@
       "place": "cafe",
       "character": "Unassigned",
       "family": "H2-I",
-      "fit": 2,
+      "fit": 1,
       "hard": [
         "mt_H1pAi4F_Oh"
       ],
       "soft": [],
-      "reason": "The Loft's cue sequencing can carry a retelling labelled as myth with new content only. Stage the labyrinth thread and leave out any killing."
+      "reason": "Sequence three Loft cues in a reviewed retelling. Add a way to distinguish myth from historical evidence. Avoid staging violence."
     },
     {
       "topic_id": "mt_VjxyJLtIbT",
       "name": "Roman soldiers & builders",
-      "place": "mill",
+      "place": null,
       "character": "Unassigned",
       "family": "H2-I",
-      "fit": 1,
+      "fit": 0,
       "hard": [
         "mt_mMMXD4v9Sh"
       ],
       "soft": [
         "mt_zh_RyesCgZ"
       ],
-      "reason": "Crossing compares a length with a gap. Add dated evidence cards for a real Roman bridge. E3's old bridge could let Willowbank stand in for Rome."
+      "reason": "A mill span cannot identify Roman work. Revisit with dated evidence from real roads and walls. Keep Willowbank’s fictional bridge separate."
     },
     {
       "topic_id": "mt_zh_RyesCgZ",
@@ -231,12 +231,12 @@
       "place": "cafe",
       "character": "Unassigned",
       "family": "H2-I",
-      "fit": 2,
+      "fit": 1,
       "hard": [
         "mt_mMMXD4v9Sh"
       ],
       "soft": [],
-      "reason": "The Loft's cue sequencing can carry a founding story labelled as legend. Leave out the brothers' fatal quarrel to avoid staged violence."
+      "reason": "Use Loft cues for a reviewed, nonviolent presentation of the founding legend. Add a distinction between legendary claims and historical records."
     },
     {
       "topic_id": "mt_bKV2JYNwf7",
@@ -256,15 +256,15 @@
     {
       "topic_id": "mt_8ad4U6msea",
       "name": "Athenian Democracy",
-      "place": "cafe",
+      "place": null,
       "character": "Unassigned",
       "family": "H2-IV",
-      "fit": 1,
+      "fit": 0,
       "hard": [
         "mt_CSGqz245rV"
       ],
       "soft": [],
-      "reason": "Counting Loft cups is a real tally. Add an eligibility rule and a sourced figure strip. E4's pebbles and jars are still only proposed."
+      "reason": "Counting cups cannot show who could vote. Revisit with reviewed evidence and an explicit eligibility comparison in the proposed H2-E4."
     },
     {
       "topic_id": "mt_CSGqz245rV",

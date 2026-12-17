@@ -14,10 +14,10 @@
     {
       "topic_id": "mt_cMmG8VLbAp",
       "name": "Earth's Frozen Water",
-      "place": "marsh",
+      "place": null,
       "character": "Unassigned",
       "family": "S4-III",
-      "fit": 1,
+      "fit": 0,
       "hard": [
         "mt_5_kErPeeNu"
       ],
@@ -25,7 +25,7 @@
         "mt_fhqVdj4BYr",
         "mt_g1qgxmlJQ2"
       ],
-      "reason": "Marsh water-level inspection works. Add a melt-to-level rule, and verify figures before stating any ice-volume or sea-rise numbers."
+      "reason": "A water-level reading alone cannot distinguish floating ice from ice on land. Revisit with paired melting trials in the Library."
     },
     {
       "topic_id": "mt_5_kErPeeNu",
@@ -102,7 +102,7 @@
       "soft": [
         "mt_itldWmVItr"
       ],
-      "reason": "Lucie's glass and the print bookmark work. Add credited primary-source images, a two-reading rule and verified biographical claims."
+      "reason": "Adapt the Nile cards’ readings to compare dated expedition sources. Verify biographical claims and distinguish what changed between expeditions."
     },
     {
       "topic_id": "mt_g1qgxmlJQ2",
@@ -124,15 +124,15 @@
     {
       "topic_id": "mt_s08-QxASd2",
       "name": "Everyday Foods from Rainforests",
-      "place": "cafe",
-      "character": "Pip",
+      "place": null,
+      "character": "Unassigned",
       "family": "S4-III",
-      "fit": 1,
+      "fit": 0,
       "hard": [
         "mt_FZ_ixwU1p1"
       ],
       "soft": [],
-      "reason": "Pip can pay and check change at the market. Add sourced origin labels so that purchases connect to forests, not just to coins."
+      "reason": "Paying for a bun cannot trace a product’s origin. Revisit with verified source regions and a supply-chain activity in the Library."
     },
     {
       "topic_id": "mt_2zJ1NrGgYm",
@@ -158,7 +158,7 @@
         "mt_FZ_ixwU1p1"
       ],
       "soft": [],
-      "reason": "Loft cue sequencing works. Add sourced light, sound and wetness cues. The canopy backdrop hook is unbuilt and stays partial."
+      "reason": "Dot’s Loft cues control the stage light. Add a sourced canopy backdrop and paired sensory cues for humidity and rainfall with readable descriptions."
     },
     {
       "topic_id": "mt_xVW5U41tbp",
@@ -187,7 +187,7 @@
         "mt_BI6oGIO-xM",
         "mt_xVW5U41tbp"
       ],
-      "reason": "Dot's garden book tallies counts and separates zero from skipped. Add sourced insect pictures and a rule comparing group sizes."
+      "reason": "Read Dot’s table of supplied counts and distinguish a zero from a missed check. Add sourced insect images and a group-size comparison."
     },
     {
       "topic_id": "mt_-0cjwyYhce",
@@ -205,15 +205,15 @@
     {
       "topic_id": "mt_x5ZrQMAZ5v",
       "name": "Rainforest Plants",
-      "place": null,
-      "character": "Unassigned",
+      "place": "paris",
+      "character": "Lucie",
       "family": "S4-I",
-      "fit": 0,
+      "fit": 1,
       "hard": [
         "mt_-0cjwyYhce"
       ],
       "soft": [],
-      "reason": "No current action inspects plant features or water running off leaves. Revisit with S4-E3, Bramble's picture book at woods, once built."
+      "reason": "Use the Nile glass to compare details on credited botanical plates. Add a way to match leaf and stem features to named plants."
     },
     {
       "topic_id": "mt_FZ_ixwU1p1",
@@ -224,7 +224,7 @@
       "fit": 1,
       "hard": [],
       "soft": [],
-      "reason": "Dot's book tells zero rain from an unchecked day. Add sourced daily rainfall for one named place and a card placing it near the equator."
+      "reason": "Dot’s book distinguishes zero birds from an unchecked time. Add supplied rainfall data with units, a sourced location and a climate comparison."
     },
     {
       "topic_id": "mt_0u3QNroZ34",
@@ -237,7 +237,7 @@
         "mt_FZ_ixwU1p1"
       ],
       "soft": [],
-      "reason": "No map or globe action exists. The ferry globe is only a proposal, and its S4-E1 row is missing from the supplied table."
+      "reason": "No working globe at this pin. Revisit with verified location cards on the proposed S4-E1 ferry globe."
     },
     {
       "topic_id": "mt_OtShuvs3x8",

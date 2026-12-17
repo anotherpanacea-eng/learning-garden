@@ -20,7 +20,7 @@
       "fit": 1,
       "hard": [],
       "soft": [],
-      "reason": "Pip’s trip offers a hint. Add a choice between asking for a clue or an example and try the chosen help."
+      "reason": "Pip’s jug offers Show me. Add a smaller clue and let the player decide when to seek either kind of help."
     },
     {
       "topic_id": "mt_8dstvf-KKb",
@@ -31,7 +31,7 @@
       "fit": 1,
       "hard": [],
       "soft": [],
-      "reason": "Dot's garden book already separates zero, skipped and lost observations; add a step where players recheck their own entries."
+      "reason": "Read Dot’s supplied observations, then compare a proposed lookout time against the table. Keep the self-check within this visit."
     },
     {
       "topic_id": "mt_S4G6GLKr1-",
@@ -68,7 +68,7 @@
         "mt_8dstvf-KKb"
       ],
       "soft": [],
-      "reason": "Sequencing Loft cues works at cafe; add a plan the player commits to before rehearsal and compares with the run afterwards."
+      "reason": "Dot already offers a stage goal and a cue check. Ask the player to predict the order before rehearsal and compare afterwards."
     },
     {
       "topic_id": "mt_LE7nFEwS12",
@@ -94,7 +94,7 @@
         "mt_LE7nFEwS12"
       ],
       "soft": [],
-      "reason": "Repeating Bobbin's wind already predicts a distance; add a note linking each new wind count to earlier recorded results."
+      "reason": "Wind Bobbin twice during one visit. Invite a prediction for the second run using the first distance, without keeping results."
     },
     {
       "topic_id": "mt_wvcFlwOrDl",
@@ -149,7 +149,7 @@
         "mt_wvcFlwOrDl"
       ],
       "soft": [],
-      "reason": "Repeating a tune works now; add a written rule card and test it against a fresh tune, as L2-E2 proposes."
+      "reason": "Repeat a tune at Bramble’s gate. Add a rule card and test whether its pattern holds in a fresh tune."
     },
     {
       "topic_id": "mt_TDUpy57QVM",
@@ -179,7 +179,7 @@
       "soft": [
         "mt_wvcFlwOrDl"
       ],
-      "reason": "Try the same price from both sides of the Loft counter. Ask which counting strategy carries from tickets to buns."
+      "reason": "The baker’s ticket and Pip’s bun each cost six cents at the Loft. Ask which counting strategy works when buyer and seller switch roles."
     },
     {
       "topic_id": "mt_Y6P9y1Rz-u",
@@ -209,7 +209,7 @@
         "mt_O_UOTiMvT_",
         "mt_RKeheOL9uo"
       ],
-      "reason": "Paying with coins works at cafe; add choosing a coin method first, then comparing which combinations settled the price."
+      "reason": "Pip checks change. Invite the player to compare counting up from the price with counting down from the payment on the same dish."
     },
     {
       "topic_id": "mt_v5yDTWEiyQ",
@@ -243,16 +243,16 @@
     {
       "topic_id": "mt_jIszRCO2ij",
       "name": "Setting Learning Goals",
-      "place": null,
-      "character": "Unassigned",
+      "place": "cafe",
+      "character": "Dot",
       "family": "L2-V",
-      "fit": 0,
+      "fit": 1,
       "hard": [
         "mt_2uHYdoxD0H",
         "mt_QR3vxbN1o4"
       ],
       "soft": [],
-      "reason": "The L2-E5 goal cards are unbuilt; revisit once an action for setting and revising goals is specified for the owner."
+      "reason": "Dot offers a stage goal and checks a cue order. Add a visit-only chance to explain the plan and choose what to change."
     }
   ]
 }

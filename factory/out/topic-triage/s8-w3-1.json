@@ -54,12 +54,12 @@
       "place": "paris",
       "character": "Lucie",
       "family": "S8-I",
-      "fit": 2,
+      "fit": 1,
       "hard": [
         "mt_dpM1l5IOk6"
       ],
       "soft": [],
-      "reason": "The player moves Lucie's glass over a fossil print and bookmarks the preserved remains. This reuses the bookstall's single-answer check with new prints."
+      "reason": "Use Lucie’s glass to inspect a credited fossil. Add a palaeontologist’s field note and a choice linking the observation to a scientific inference."
     },
     {
       "topic_id": "mt_DJh2JPwTf6",
@@ -88,7 +88,7 @@
         "mt_BnabTHkNIp"
       ],
       "soft": [],
-      "reason": "The glass and single-answer check work now. Add verified prints and a sourced anatomical test that separates dinosaurs from flying and marine reptiles."
+      "reason": "Inspect credited specimens under Lucie’s glass. Add an anatomical comparison separating dinosaurs from marine and flying reptiles and identify fictional details."
     },
     {
       "topic_id": "mt_oH1XC8aQYn",
@@ -197,22 +197,22 @@
       "place": "paris",
       "character": "Lucie",
       "family": "S8-I",
-      "fit": 2,
+      "fit": 1,
       "hard": [
         "mt_bKlnc7dyVK"
       ],
       "soft": [
         "mt_iycQEai3dK"
       ],
-      "reason": "The player inspects one print under Lucie's glass and answers body or trace at the bookstall checker. It needs only new rights-cleared prints."
+      "reason": "Use Lucie’s glass on sourced specimens. Add a body-or-trace classification and ask what each specimen can establish."
     },
     {
       "topic_id": "mt_6Z42wJaKYG",
       "name": "Fossils as Evidence",
-      "place": "farm",
-      "character": "Dot",
+      "place": null,
+      "character": "Unassigned",
       "family": "S8-III",
-      "fit": 1,
+      "fit": 0,
       "hard": [
         "mt_mwirOvigWD"
       ],
@@ -222,7 +222,7 @@
         "mt_r8XnXwRA6g",
         "mt_Sa48W7KXB5"
       ],
-      "reason": "Dot's garden book records supplied counts and tells zero, skipped and lost apart. Add an ordered-layer rule and sourced fossil counts per layer."
+      "reason": "Dot’s observations cannot order rock layers. Revisit with sourced fossils by layer and environmental evidence in the proposed S8-E4."
     },
     {
       "topic_id": "mt_T8JGTJ-oNI",
@@ -269,7 +269,7 @@
         "mt_DJh2JPwTf6"
       ],
       "soft": [],
-      "reason": "The glass and single-answer check could put one print in a hip group. Add sourced hip diagrams and a two-group rule."
+      "reason": "Inspect hip diagrams with Lucie’s glass. Add a sourced classification rule based on the anatomy visible in each diagram."
     },
     {
       "topic_id": "mt_JBWMqZVO7S",
