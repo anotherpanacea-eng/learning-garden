@@ -1,0 +1,62 @@
+{
+  "inventory_id": "pack-152",
+  "spec": "docs/specs/152-up-through-the-canopy.md",
+  "pins": {
+    "main": "2f03f7be78d094cb668219be70e11b3aa0267d1e",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "verdict": "fold",
+  "slice": "Act III S4 Up Through the Canopy slice at ferry (Ferry globe + Parcel: Up Through the Canopy: rainforest layers via parcel/source)",
+  "world_home": "ferry",
+  "families": [
+    "S4-III",
+    "S3-III"
+  ],
+  "topic_ids": [
+    "mt_-0cjwyYhce",
+    "mt_0u3QNroZ34",
+    "mt_1LFVPjdGg-",
+    "mt_2OSTHTWDpa",
+    "mt_2zJ1NrGgYm",
+    "mt_DCelLx_H1A",
+    "mt_FZ_ixwU1p1",
+    "mt_JcfP1hWKa_",
+    "mt_Wx5m6mwkpj",
+    "mt_ZM7u9m-gS4",
+    "mt_ZWTk6eP1qF",
+    "mt_hbDflQfW-U",
+    "mt_kON8bYEHYl",
+    "mt_m43jiOAOCt",
+    "mt_s08-QxASd2",
+    "mt_v6CBCMuvz1",
+    "mt_x5ZrQMAZ5v",
+    "mt_xVW5U41tbp"
+  ],
+  "five_tests": {
+    "need": {
+      "status": "met",
+      "evidence": "Up Through the Canopy: The pinned Marble catalog has 25 Rainforests topics (strand S4, biomes and ocean connections) and none has a built encounter. Spec 144 (The Ways of the Birds, draft on claude/project-thread-pj161v-life-matter)...",
+      "path": "docs/specs/152-up-through-the-canopy.md"
+    },
+    "handle": {
+      "status": "met",
+      "evidence": "Ferry globe + Parcel design in spec: - Map table: schematic world map, Equator, green belt, three tappable blocks, dots for smaller rainforests, blue temperate pins at Sapling. Line: A simplified map. Not to scale. - The climb: a...",
+      "path": "docs/specs/152-up-through-the-canopy.md"
+    },
+    "demonstration": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no built world slice yet supplies an optional worked example preserving the child's draft per Spec 666."
+    },
+    "different_use": {
+      "status": "missing",
+      "evidence": "Proposal pack only; companion world slice at ferry and revisits (Act IV) are not yet built."
+    },
+    "lasts": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no ferry world persistence or next-day neighbour reaction is built yet."
+    }
+  },
+  "open_questions": [
+    "Confirm ferry stop placement and Act III entry under carrier 'Ferry globe + Parcel' (planned revisits: Act IV)."
+  ]
+}

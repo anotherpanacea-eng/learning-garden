@@ -1,0 +1,62 @@
+{
+  "inventory_id": "pack-202",
+  "spec": "docs/specs/202-chance-scale.md",
+  "pins": {
+    "main": "2f03f7be78d094cb668219be70e11b3aa0267d1e",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "verdict": "fold",
+  "slice": "Act III M6 The Chance Window slice at farm (Observe and record: Chance Window: likelihood, 0-to-1 probability & sample spaces)",
+  "world_home": "farm",
+  "families": [
+    "M6-III",
+    "M3-III"
+  ],
+  "topic_ids": [
+    "mt_-bMnJcPJy8",
+    "mt_-c4Ca_nBzX",
+    "mt_1YwOCMMwD8",
+    "mt_3fwYu7imd4",
+    "mt_GDtFU5fyUv",
+    "mt_IfEgu0X449",
+    "mt_J4j7d3iAfg",
+    "mt_UcGn2hjhYU",
+    "mt_XfyqXLqzpx",
+    "mt_Zt30Gxi-qp",
+    "mt_eSv_w46u6H",
+    "mt_iFFKZd-Vgv",
+    "mt_k2WE0-22-4",
+    "mt_sHJqh6UUya",
+    "mt_t0g2SlP404",
+    "mt_vmQJAtAFuy",
+    "mt_xAf2bu9wYK",
+    "mt_xSgAgg9Ej_"
+  ],
+  "five_tests": {
+    "need": {
+      "status": "met",
+      "evidence": "The Chance Window: Learning Garden already has the Seed Stall (spec 87, numbers/seeds): a six-seed virtual bag, a prediction, short runs of draws with replacement and a careful \"six draws need not match\" message. Its source audit says...",
+      "path": "docs/specs/202-chance-scale.md"
+    },
+    "handle": {
+      "status": "met",
+      "evidence": "Observe and record design in spec: (a) Likelihood Line, model likely-line-v1. A long string across the window with five pegs: impossible, unlikely, even chance, likely, certain. Event cards (pictures for Sprout; seed bags with countable...",
+      "path": "docs/specs/202-chance-scale.md"
+    },
+    "demonstration": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no built world slice yet supplies an optional worked example preserving the child's draft per Spec 666."
+    },
+    "different_use": {
+      "status": "missing",
+      "evidence": "Proposal pack only; companion world slice at farm and revisits (Act V) are not yet built."
+    },
+    "lasts": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no farm world persistence or next-day neighbour reaction is built yet."
+    }
+  },
+  "open_questions": [
+    "Confirm farm stop placement and Act III entry under carrier 'Observe and record' (planned revisits: Act V)."
+  ]
+}

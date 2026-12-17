@@ -1,0 +1,67 @@
+{
+  "inventory_id": "pack-277",
+  "spec": "docs/specs/277-for-the-next-keeper.md",
+  "pins": {
+    "main": "2f03f7be78d094cb668219be70e11b3aa0267d1e",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "verdict": "fold",
+  "slice": "Act III E4 For the Next Keeper slice at farm (Observe and record: For the Next Keeper: early drafting & notes (Act III) through full research, evidence & revision (Act V\u2013VI))",
+  "world_home": "farm",
+  "families": [
+    "E4-III",
+    "E2-III",
+    "E3-III"
+  ],
+  "topic_ids": [
+    "mt_4-vfMgmCVB",
+    "mt_4A4RpX-Go9",
+    "mt_82KKv0Fca3",
+    "mt_9lN0SpKlEH",
+    "mt_AvJMWQbDsr",
+    "mt_DVSHx3YMkN",
+    "mt_FW9_8F52bw",
+    "mt_HWYAspz-LK",
+    "mt_LMX-nZETLM",
+    "mt_OyOYHlZ2_T",
+    "mt_av-uRBrhwT",
+    "mt_hjtbA3g-Nn",
+    "mt_lIs10UMkPG",
+    "mt_nDAcXoPa0c",
+    "mt_nYU6x2E2T8",
+    "mt_o8ciHks8t2",
+    "mt_pis4novXWQ",
+    "mt_s6-6FYb5UQ",
+    "mt_sdmm_m60qX",
+    "mt_ukLvUD8DFA",
+    "mt_uvILgZq9HN",
+    "mt_v5DyOEpbbr"
+  ],
+  "five_tests": {
+    "need": {
+      "status": "met",
+      "evidence": "For the Next Keeper: All nine targets are \"not yet mapped\" in curriculum/topic-coverage.csv and named in no spec: Organising Writing into Paragraphs (mtAvJMWQbDsr), Revising and editing (earlier band+) (mtHWYAspz-LK), Short Research...",
+      "path": "docs/specs/277-for-the-next-keeper.md"
+    },
+    "handle": {
+      "status": "met",
+      "evidence": "Observe and record design in spec: Every screen: These drafts were written for this table. Your own writing stays on paper, or you say it aloud. No score, timer, lock or mastery label. Drags have tap equivalents. Every task shows its...",
+      "path": "docs/specs/277-for-the-next-keeper.md"
+    },
+    "demonstration": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no built world slice yet supplies an optional worked example preserving the child's draft per Spec 666."
+    },
+    "different_use": {
+      "status": "missing",
+      "evidence": "Proposal pack only; companion world slice at farm and revisits (Act V, Act VI) are not yet built."
+    },
+    "lasts": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no farm world persistence or next-day neighbour reaction is built yet."
+    }
+  },
+  "open_questions": [
+    "Confirm farm stop placement and Act III entry under carrier 'Observe and record' (planned revisits: Act V, Act VI)."
+  ]
+}

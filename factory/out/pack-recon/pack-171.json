@@ -1,0 +1,55 @@
+{
+  "inventory_id": "pack-171",
+  "spec": "docs/specs/171-down-to-the-deep.md",
+  "pins": {
+    "main": "2f03f7be78d094cb668219be70e11b3aa0267d1e",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "verdict": "fold",
+  "slice": "Act III S4 Down to the Deep slice at ferry (Ferry globe + Parcel: Down to the Deep: open ocean, sea floor & ocean evidence)",
+  "world_home": "ferry",
+  "families": [
+    "S4-III"
+  ],
+  "topic_ids": [
+    "mt_1m5ItPiwUK",
+    "mt_9EoS35vaYB",
+    "mt_AxGPeVRm__",
+    "mt_J6uccv2Bo4",
+    "mt_OnV_DTp5i8",
+    "mt_dRCnJEIwk4",
+    "mt_m31_gPS8F1",
+    "mt_oAg79ju344",
+    "mt_sQpIV0-qY7",
+    "mt_w4OYcWJs6H",
+    "mt_ytUG3yjCYt",
+    "mt_yxL1v4LuqR"
+  ],
+  "five_tests": {
+    "need": {
+      "status": "met",
+      "evidence": "Down to the Deep: Spec 143 owns the shore and stops at the midnight zone. Ocean Life (27 pinned topics) has no declared reference, and its offshore and deep topics are claimed by no spec or draft (checked across draft branches,...",
+      "path": "docs/specs/171-down-to-the-deep.md"
+    },
+    "handle": {
+      "status": "met",
+      "evidence": "Ferry globe + Parcel design in spec: Host: a new Deep Table in the Library, library/deep, beside the Travelers' Archive shelf: a long paper sea-floor profile, a weighted knotted line and five deep cards. Benches (all new): Sounding...",
+      "path": "docs/specs/171-down-to-the-deep.md"
+    },
+    "demonstration": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no built world slice yet supplies an optional worked example preserving the child's draft per Spec 666."
+    },
+    "different_use": {
+      "status": "missing",
+      "evidence": "Proposal pack only; companion world slice at ferry and revisits (Act V) are not yet built."
+    },
+    "lasts": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no ferry world persistence or next-day neighbour reaction is built yet."
+    }
+  },
+  "open_questions": [
+    "Confirm ferry stop placement and Act III entry under carrier 'Ferry globe + Parcel' (planned revisits: Act V)."
+  ]
+}

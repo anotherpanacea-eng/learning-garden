@@ -1,0 +1,56 @@
+{
+  "inventory_id": "pack-157",
+  "spec": "docs/specs/157-myth-ash-empire.md",
+  "pins": {
+    "main": "2f03f7be78d094cb668219be70e11b3aa0267d1e",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "verdict": "fold",
+  "slice": "Act III H2 Myth, Ash and Empire slice at paris (Inspect a source: Myth, Ash & Empire: stories & records in Greece and Rome)",
+  "world_home": "paris",
+  "families": [
+    "H2-III"
+  ],
+  "topic_ids": [
+    "mt_CSGqz245rV",
+    "mt_FDKd7I79JZ",
+    "mt_H1pAi4F_Oh",
+    "mt_H4bLNkDrGJ",
+    "mt_Nj32xtOhno",
+    "mt_VP9yZJ1xeP",
+    "mt_W_CNRTBgYR",
+    "mt_cUMUYkDqZp",
+    "mt_lzCcQzPJZi",
+    "mt_mMMXD4v9Sh",
+    "mt_uzk7qs4KxE",
+    "mt_vFYFvgrPgD",
+    "mt_zh_RyesCgZ"
+  ],
+  "five_tests": {
+    "need": {
+      "status": "met",
+      "evidence": "Myth, Ash and Empire: The Ancient Greece & Rome domain (H2, 29 pinned Marble topics) has no declared coverage. Spec 135 (roads, numerals, aqueducts) and spec 136 (the Athenian assembly, theater, Olympics, Troy) take the practical and...",
+      "path": "docs/specs/157-myth-ash-empire.md"
+    },
+    "handle": {
+      "status": "met",
+      "evidence": "Inspect a source design in spec: Seven stations, any order. Every card shows its label: A true thing from history, A story people told, A story from Willowbank, or, on the one reconstruction, A picture of what experts think. No timer,...",
+      "path": "docs/specs/157-myth-ash-empire.md"
+    },
+    "demonstration": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no built world slice yet supplies an optional worked example preserving the child's draft per Spec 666."
+    },
+    "different_use": {
+      "status": "missing",
+      "evidence": "Proposal pack only; companion world slice at paris and revisits (Act IV) are not yet built."
+    },
+    "lasts": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no paris world persistence or next-day neighbour reaction is built yet."
+    }
+  },
+  "open_questions": [
+    "Confirm paris stop placement and Act III entry under carrier 'Inspect a source' (planned revisits: Act IV)."
+  ]
+}

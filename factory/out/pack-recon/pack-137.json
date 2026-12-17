@@ -1,0 +1,57 @@
+{
+  "inventory_id": "pack-137",
+  "spec": "docs/specs/137-mills-bridges-pilgrims.md",
+  "pins": {
+    "main": "2f03f7be78d094cb668219be70e11b3aa0267d1e",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "verdict": "fold",
+  "slice": "Act III H2 Mills, Bridges and Pilgrims slice at paris (Inspect a source: Medieval mills, bridges & pilgrims compared with Willowbank mill)",
+  "world_home": "paris",
+  "families": [
+    "H2-III"
+  ],
+  "topic_ids": [
+    "mt_0FYFiLTqx4",
+    "mt_2DBPJ38iWl",
+    "mt_2NKzPeLzIm",
+    "mt_8ShghTx0jd",
+    "mt_Ik-WC2ARPf",
+    "mt_LuwHnQItF_",
+    "mt_M_xcaRcvSo",
+    "mt_PThM5P7Umd",
+    "mt_UMOjbmLcbM",
+    "mt_bjlY5TE1y-",
+    "mt_oN7fI4d_kU",
+    "mt_pitjUcaAdy",
+    "mt_rf23aL6KwH",
+    "mt_uuB3owTqNY"
+  ],
+  "five_tests": {
+    "need": {
+      "status": "met",
+      "evidence": "Mills, Bridges and Pilgrims: Strand H2 (historical worlds and encounters) has 25 Medieval Times topics in the pinned Marble catalog and no built encounter for any of them (six-act strands, row \"Medieval Times ... 25, 0\"). The built...",
+      "path": "docs/specs/137-mills-bridges-pilgrims.md"
+    },
+    "handle": {
+      "status": "met",
+      "evidence": "Inspect a source design in spec: 1. Readings: a card carousel per reading, Back/Next, read-aloud on every card, a Details fold for the longer facts, and the label (A true thing from history / A story from Willowbank) in a fixed...",
+      "path": "docs/specs/137-mills-bridges-pilgrims.md"
+    },
+    "demonstration": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no built world slice yet supplies an optional worked example preserving the child's draft per Spec 666."
+    },
+    "different_use": {
+      "status": "missing",
+      "evidence": "Proposal pack only; companion world slice at paris and revisits (Act IV) are not yet built."
+    },
+    "lasts": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no paris world persistence or next-day neighbour reaction is built yet."
+    }
+  },
+  "open_questions": [
+    "Confirm paris stop placement and Act III entry under carrier 'Inspect a source' (planned revisits: Act IV)."
+  ]
+}

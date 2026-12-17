@@ -1,0 +1,54 @@
+{
+  "inventory_id": "pack-266",
+  "spec": "docs/specs/266-grafting-bench.md",
+  "pins": {
+    "main": "2f03f7be78d094cb668219be70e11b3aa0267d1e",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "verdict": "keep",
+  "world_home": null,
+  "families": [
+    "E2-III",
+    "E1-III"
+  ],
+  "topic_ids": [
+    "mt_T6nrrf2K43",
+    "mt_UEe3MC5RZc",
+    "mt_WZnwITSWr8",
+    "mt_p1imGSFgJT",
+    "mt_p3tZiUaWAa",
+    "mt_qw6mhOl-Qy",
+    "mt_saW7PxtPxw",
+    "mt_tHtjfjjFrl",
+    "mt_x_Lg4RASVU",
+    "mt_y8sicbhMci",
+    "mt_yBJyCfhtem"
+  ],
+  "five_tests": {
+    "need": {
+      "status": "met",
+      "evidence": "The Grafting Bench: Vocabulary has 21 pinned topics and two named on main; Grammar & Punctuation has 75 with 12 named. All five targets below are \"not yet mapped\" in curriculum/topic-coverage.csv. Strand E2 (six-act strands) asks for...",
+      "path": "docs/specs/266-grafting-bench.md"
+    },
+    "handle": {
+      "status": "met",
+      "evidence": "Library (E1/E2 Morphology) design in spec: Every screen: Word parts are clues. A dictionary has the last word. No score, timer, lock or mastery label. Taps only; every join has a button equivalent. - (a) One Root, Many Shoots (Sprout,...",
+      "path": "docs/specs/266-grafting-bench.md"
+    },
+    "demonstration": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no built Library or world slice yet supplies an optional worked example that preserves the child's draft per Spec 666."
+    },
+    "different_use": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no companion slice currently supplies a second context or return check."
+    },
+    "lasts": {
+      "status": "missing",
+      "evidence": "Library-surface activity keeps separate Library state and leaves no world-town consequence."
+    }
+  },
+  "open_questions": [
+    "six-act-pack-map.json places The Grafting Bench on the Library surface (Library (E1/E2 Morphology)) with revisits [Act IV]; confirm keeping Library-only vs adding a light world invitation."
+  ]
+}

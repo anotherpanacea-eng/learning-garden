@@ -1,0 +1,68 @@
+{
+  "inventory_id": "pack-228",
+  "spec": "docs/specs/228-water-and-air.md",
+  "pins": {
+    "main": "2f03f7be78d094cb668219be70e11b3aa0267d1e",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "verdict": "fold",
+  "slice": "Act III S7 Water and Air slice at ferry (Ferry globe + Observe: Water and Air: Earth\u2019s hydrosphere, atmosphere & climate zones)",
+  "world_home": "ferry",
+  "families": [
+    "S7-III",
+    "S4-III",
+    "S3-III",
+    "S2-III",
+    "S6-III"
+  ],
+  "topic_ids": [
+    "mt_-UAxilUtUt",
+    "mt_0ajzcoKAKw",
+    "mt_2OSTHTWDpa",
+    "mt_AB-TEMXSGJ",
+    "mt_Be1A88GUpu",
+    "mt_HJd-8EEC6N",
+    "mt_KRNU0IOKfO",
+    "mt_KsKLVW_ssY",
+    "mt_LsY4-T2fU7",
+    "mt_TMOzMCE17H",
+    "mt_VI5kdtf28e",
+    "mt_X_aDUBh-HF",
+    "mt_YB0qF5KX9C",
+    "mt_ZWTk6eP1qF",
+    "mt_fkcxpeYP85",
+    "mt_hjJkBWruO6",
+    "mt_kCSy3Lsgme",
+    "mt_mquPi2IP-J",
+    "mt_nRF_VRntrW",
+    "mt_w4OYcWJs6H",
+    "mt_zM5vu31jgl"
+  ],
+  "five_tests": {
+    "need": {
+      "status": "met",
+      "evidence": "Water and Air: Earth's Systems and Weather & Climate are still thin on the map. Spec 140 owns instruments, the water cycle and weather versus climate; 143 owns tides, waves and currents as causes; 152 owns the rainforest's own rain;...",
+      "path": "docs/specs/228-water-and-air.md"
+    },
+    "handle": {
+      "status": "met",
+      "evidence": "Ferry globe + Observe design in spec: (a) Where the Water Is. A picture map of the valley with a far sea and a far glacier, and a spinnable globe. Tap each place to look closer and tag it Liquid or Solid (frozen): the sea, Willow Brook,...",
+      "path": "docs/specs/228-water-and-air.md"
+    },
+    "demonstration": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no built world slice yet supplies an optional worked example preserving the child's draft per Spec 666."
+    },
+    "different_use": {
+      "status": "missing",
+      "evidence": "Proposal pack only; companion world slice at ferry and revisits (Act IV, Act V) are not yet built."
+    },
+    "lasts": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no ferry world persistence or next-day neighbour reaction is built yet."
+    }
+  },
+  "open_questions": [
+    "Confirm ferry stop placement and Act III entry under carrier 'Ferry globe + Observe' (planned revisits: Act IV, Act V)."
+  ]
+}

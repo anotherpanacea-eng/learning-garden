@@ -1,0 +1,77 @@
+{
+  "inventory_id": "pack-199",
+  "spec": "docs/specs/199-decimal-scales.md",
+  "pins": {
+    "main": "2f03f7be78d094cb668219be70e11b3aa0267d1e",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "verdict": "fold",
+  "slice": "Act III M3 Decimal Scales slice at vadoalto (Pour, combine or pay: Decimal Scales: tenths to thousandths at the river market)",
+  "world_home": "vadoalto",
+  "families": [
+    "M3-III",
+    "M1-III",
+    "M5-III",
+    "M2-III"
+  ],
+  "topic_ids": [
+    "mt_2VpdPjvewx",
+    "mt_4K1dr204Hi",
+    "mt_4Km38F4L-6",
+    "mt_4ubP_RMg9o",
+    "mt_5NwqN6pf_A",
+    "mt_933BohS9BH",
+    "mt_Ac7oMWhyPw",
+    "mt_DRlbMok2lT",
+    "mt_Fl7b8q9pI1",
+    "mt_IegHBHERVa",
+    "mt_Ii1hV4V5ql",
+    "mt_NaqEP8xDhZ",
+    "mt_SBkTGjiZjZ",
+    "mt_TqDq6jyOmL",
+    "mt_U9sme87C32",
+    "mt_Vi4Vo5xs_g",
+    "mt_W17Kbwm0-u",
+    "mt_YzM5goBctT",
+    "mt_Zks8xyInSG",
+    "mt__casygEB85",
+    "mt_b4lbTOJYwI",
+    "mt_cFltwUQi-d",
+    "mt_doX1BhmFgk",
+    "mt_ebPelt-qAl",
+    "mt_hCVPYlF-7Y",
+    "mt_kDMKJ5Ztt6",
+    "mt_kdWoAel3Zl",
+    "mt_lNGpnILM5C",
+    "mt_sA2OvTiech",
+    "mt_wB-GBDkoNr",
+    "mt_wPgpMJ0-PA"
+  ],
+  "five_tests": {
+    "need": {
+      "status": "met",
+      "evidence": "Decimal Scales: Tenths Table (numbers/tenths) makes 0/10 to 10/10 on one fixed strip and names each amount as a fraction and a one-place decimal. Hundredths Bridge (numbers/hundredths) redraws the same whole as a 10\u00d710 square and shows...",
+      "path": "docs/specs/199-decimal-scales.md"
+    },
+    "handle": {
+      "status": "met",
+      "evidence": "Pour, combine or pay design in spec: (a) The Measuring Rod, model tenth-rod-v1. One meter rod drawn the same size on every screen. Cut into tenths makes ten equal parts; Put back together recomposes them, and the count pauses at \"ten...",
+      "path": "docs/specs/199-decimal-scales.md"
+    },
+    "demonstration": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no built world slice yet supplies an optional worked example preserving the child's draft per Spec 666."
+    },
+    "different_use": {
+      "status": "missing",
+      "evidence": "Proposal pack only; companion world slice at vadoalto and revisits (Act IV, Act V) are not yet built."
+    },
+    "lasts": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no vadoalto world persistence or next-day neighbour reaction is built yet."
+    }
+  },
+  "open_questions": [
+    "Confirm vadoalto stop placement and Act III entry under carrier 'Pour, combine or pay' (planned revisits: Act IV, Act V)."
+  ]
+}

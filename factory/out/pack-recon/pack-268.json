@@ -1,0 +1,53 @@
+{
+  "inventory_id": "pack-268",
+  "spec": "docs/specs/268-old-keepers-spellings.md",
+  "pins": {
+    "main": "2f03f7be78d094cb668219be70e11b3aa0267d1e",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "verdict": "keep",
+  "world_home": null,
+  "families": [
+    "E1-III"
+  ],
+  "topic_ids": [
+    "mt_2X9Cd38eSJ",
+    "mt_37QCuGOxFe",
+    "mt_4PA9IrxtCQ",
+    "mt_9hBs430cU4",
+    "mt_O2dS6gvClw",
+    "mt_U_HQXCnAaG",
+    "mt_XK7NYt61cO",
+    "mt_sJyZW4qYUG",
+    "mt_tHtjfjjFrl",
+    "mt_u3OuIXqmAo",
+    "mt_y8sicbhMci"
+  ],
+  "five_tests": {
+    "need": {
+      "status": "met",
+      "evidence": "The Old Keeper's Spellings: Spelling & Word Study has 24 pinned English topics; all seven targets below are \"not yet mapped\" in curriculum/topic-coverage.csv, and no spec names them. Strand E1 asks for morphology, etymology and...",
+      "path": "docs/specs/268-old-keepers-spellings.md"
+    },
+    "handle": {
+      "status": "met",
+      "evidence": "Library (E1 Spelling) design in spec: Every screen: Rules usually work. A dictionary has the last word. No score, timer, lock or mastery label. Taps only; every drag has a tap equivalent. Spelling choices are shown, never read aloud...",
+      "path": "docs/specs/268-old-keepers-spellings.md"
+    },
+    "demonstration": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no built Library or world slice yet supplies an optional worked example that preserves the child's draft per Spec 666."
+    },
+    "different_use": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no companion slice currently supplies a second context or return check."
+    },
+    "lasts": {
+      "status": "missing",
+      "evidence": "Library-surface activity keeps separate Library state and leaves no world-town consequence."
+    }
+  },
+  "open_questions": [
+    "six-act-pack-map.json places The Old Keeper's Spellings on the Library surface (Library (E1 Spelling)) with revisits [Act IV, Act V]; confirm keeping Library-only vs adding a light world invitation."
+  ]
+}

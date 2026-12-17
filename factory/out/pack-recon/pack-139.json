@@ -1,0 +1,68 @@
+{
+  "inventory_id": "pack-139",
+  "spec": "docs/specs/139-how-the-mountains-got-here.md",
+  "pins": {
+    "main": "2f03f7be78d094cb668219be70e11b3aa0267d1e",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "verdict": "fold",
+  "slice": "Act III S7 How the Mountains Got Here slice at vadoalto (Measure and fit: How the Mountains Got Here: rocks, plates & Pyrenees beyond the valley)",
+  "world_home": "vadoalto",
+  "families": [
+    "S7-III",
+    "S8-III",
+    "S5-III"
+  ],
+  "topic_ids": [
+    "mt_0_K-GrKQpd",
+    "mt_EGIlsfHxb6",
+    "mt_NVr4AhsvIq",
+    "mt_NYA50DFcOO",
+    "mt_NckKLZ3uCE",
+    "mt_R6YoRXkRxS",
+    "mt_S9SKah-yi_",
+    "mt_XrvPx5kUfO",
+    "mt_ZJu8s-Q1xa",
+    "mt__pMF-Xb0TE",
+    "mt_adpdEaKEBC",
+    "mt_bKlnc7dyVK",
+    "mt_bhwf_rDXQL",
+    "mt_bqL8DD1SbV",
+    "mt_dSeFrAWE4v",
+    "mt_e29VrLfmYt",
+    "mt_fKwgN61ttR",
+    "mt_jwElFY7Syd",
+    "mt_m6UaSmrQVG",
+    "mt_uUa6cgv8zV",
+    "mt_vAP_A986IQ",
+    "mt_yhhprm7dZK",
+    "mt_z7AJZapsJj"
+  ],
+  "five_tests": {
+    "need": {
+      "status": "met",
+      "evidence": "How the Mountains Got Here: The game has no Earth-science home. S7 (Earth, water, weather and hazards) has Bank Builder's erosion strips (draft spec 124) and the water models, but nothing on what the ground is made of. S8 (Deep time,...",
+      "path": "docs/specs/139-how-the-mountains-got-here.md"
+    },
+    "handle": {
+      "status": "met",
+      "evidence": "Measure and fit design in spec: Host: the Storm Workshop, route workshop/rocks, \"The Rock Bench.\" The Workshop is where the game keeps its working models with authored, labeled results (ramp and cart, spec 03; Bank Builder, draft spec...",
+      "path": "docs/specs/139-how-the-mountains-got-here.md"
+    },
+    "demonstration": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no built world slice yet supplies an optional worked example preserving the child's draft per Spec 666."
+    },
+    "different_use": {
+      "status": "missing",
+      "evidence": "Proposal pack only; companion world slice at vadoalto and revisits (Act V) are not yet built."
+    },
+    "lasts": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no vadoalto world persistence or next-day neighbour reaction is built yet."
+    }
+  },
+  "open_questions": [
+    "Confirm vadoalto stop placement and Act III entry under carrier 'Measure and fit' (planned revisits: Act V)."
+  ]
+}

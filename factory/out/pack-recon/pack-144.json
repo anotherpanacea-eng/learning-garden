@@ -1,0 +1,64 @@
+{
+  "inventory_id": "pack-144",
+  "spec": "docs/specs/144-ways-of-the-birds.md",
+  "pins": {
+    "main": "2f03f7be78d094cb668219be70e11b3aa0267d1e",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "verdict": "fold",
+  "slice": "Act III S3 The Ways of the Birds slice at vadoalto (Observe and record: Ways of the Birds: migration over the mountains beyond Willow Bridge)",
+  "world_home": "vadoalto",
+  "families": [
+    "S3-III",
+    "S1-III",
+    "S4-III",
+    "S2-III"
+  ],
+  "topic_ids": [
+    "mt_0zqOTjjW2k",
+    "mt_1J5fwxNDxL",
+    "mt_4uPnLieBPN",
+    "mt_7IFpDVNsmt",
+    "mt_Bztatrv-_v",
+    "mt_D4lyx0iYyB",
+    "mt_DCelLx_H1A",
+    "mt_EaWjCyn8W2",
+    "mt_NDZYiLvApW",
+    "mt_YynJoQcm_M",
+    "mt_ZFwPZaDJ0_",
+    "mt_aO018DkCun",
+    "mt_bK84sPehyP",
+    "mt_brgde1Vx0P",
+    "mt_f9syMry-0S",
+    "mt_nUnowllzaN",
+    "mt_pwo81ls_J-",
+    "mt_v3Vz_Pgjjv"
+  ],
+  "five_tests": {
+    "need": {
+      "status": "met",
+      "evidence": "The Ways of the Birds: The game has a minibeast key (spec 116), garden life stages and food links (specs 65, 66) and a body-clues key (spec 62). It has nothing yet on Animals of the World, Polar Regions or Rainforests in the Marble...",
+      "path": "docs/specs/144-ways-of-the-birds.md"
+    },
+    "handle": {
+      "status": "met",
+      "evidence": "Observe and record design in spec: Host: a new Living Garden page, The Pass Watch, at living/pass, with an ordinary entry in the Living Garden hub and an invitation from the Post Office when a letter from Nuria arrives (Act III...",
+      "path": "docs/specs/144-ways-of-the-birds.md"
+    },
+    "demonstration": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no built world slice yet supplies an optional worked example preserving the child's draft per Spec 666."
+    },
+    "different_use": {
+      "status": "missing",
+      "evidence": "Proposal pack only; companion world slice at vadoalto and revisits (none) are not yet built."
+    },
+    "lasts": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no vadoalto world persistence or next-day neighbour reaction is built yet."
+    }
+  },
+  "open_questions": [
+    "Confirm vadoalto stop placement and Act III entry under carrier 'Observe and record' (planned revisits: none)."
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "inventory_id": "pack-272",
+  "spec": "docs/specs/272-long-story.md",
+  "pins": {
+    "main": "2f03f7be78d094cb668219be70e11b3aa0267d1e",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "verdict": "fold",
+  "slice": "Act III E3 The Long Story slice at cafe (Inspect a source: Introduce inference in III. Compare viewpoints and motivation in IV before the rival flood accounts. Return to structure and...",
+  "world_home": "cafe",
+  "families": [
+    "E3-III"
+  ],
+  "topic_ids": [
+    "mt_1GF5MeNZPA",
+    "mt_Eehl12cSnN",
+    "mt_Hqz5y_tWz2",
+    "mt_II6iw4BmJI",
+    "mt_IX37F4rNed",
+    "mt_KmPZ5diLEP",
+    "mt_PetJM-AYz9",
+    "mt_WRlJ0-hAOG",
+    "mt_aVZJhPbc_1",
+    "mt_dmFnJzxKwz",
+    "mt_sMAcZW6vWM",
+    "mt_sUVOS2jH3J",
+    "mt_ujwtRoYJ34",
+    "mt_ukLvUD8DFA",
+    "mt_wGxq92Na5g",
+    "mt_yHQacItlhf"
+  ],
+  "five_tests": {
+    "need": {
+      "status": "met",
+      "evidence": "The Long Story: All eight targets are \"not yet mapped\" in curriculum/topic-coverage.csv and named in no spec: In-Depth Character and Setting Analysis (mtEehl12cSnN), Comparing Characters, Settings and Events (mtWRlJ0-hAOG), How Parts...",
+      "path": "docs/specs/272-long-story.md"
+    },
+    "handle": {
+      "status": "met",
+      "evidence": "Inspect a source design in spec: Every screen: You're reading short pieces of long books. Each card says where in the book it comes from. No score, timer, lock or mastery label. Drags have tap equivalents. Every task shows its own book...",
+      "path": "docs/specs/272-long-story.md"
+    },
+    "demonstration": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no built world slice yet supplies an optional worked example preserving the child's draft per Spec 666."
+    },
+    "different_use": {
+      "status": "missing",
+      "evidence": "Proposal pack only; companion world slice at cafe and revisits (Act IV, Act V, Act VI) are not yet built."
+    },
+    "lasts": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no cafe world persistence or next-day neighbour reaction is built yet."
+    }
+  },
+  "open_questions": [
+    "Confirm cafe stop placement and Act III entry under carrier 'Inspect a source' (planned revisits: Act IV, Act V, Act VI)."
+  ]
+}

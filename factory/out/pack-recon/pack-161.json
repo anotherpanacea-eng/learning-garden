@@ -1,0 +1,58 @@
+{
+  "inventory_id": "pack-161",
+  "spec": "docs/specs/161-like-and-unlike.md",
+  "pins": {
+    "main": "2f03f7be78d094cb668219be70e11b3aa0267d1e",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "verdict": "fold",
+  "slice": "Act III S2 Like and Unlike slice at farm (Observe and record: Like and Unlike: life cycles, inheritance, variation & adaptation)",
+  "world_home": "farm",
+  "families": [
+    "S2-III",
+    "S3-III"
+  ],
+  "topic_ids": [
+    "mt_1J5fwxNDxL",
+    "mt_1wxwg782yX",
+    "mt_4IVWRAZoNC",
+    "mt_7EqhgErJyU",
+    "mt_A1Xfu5p5KT",
+    "mt_FuVEZ1Ac9s",
+    "mt_LRzjbo1Fn6",
+    "mt_Tls5qJ4p0L",
+    "mt_UR5LvBeyF1",
+    "mt_cEzX5r7kp0",
+    "mt_h4abSktujo",
+    "mt_k1HXbEwG8f",
+    "mt_lWqmKn5Jvr",
+    "mt_oR6dwRj2Ll"
+  ],
+  "five_tests": {
+    "need": {
+      "status": "met",
+      "evidence": "Like and Unlike: Organisms & Life Processes has 63 pinned topics and one declared reference; every target below is \"not yet mapped\" in curriculum/topic-coverage.csv. Strand S3 asks for life cycles (S3-II) and adaptation (S3-III). Built...",
+      "path": "docs/specs/161-like-and-unlike.md"
+    },
+    "handle": {
+      "status": "met",
+      "evidence": "Observe and record design in spec: Every screen: These are simplified pictures. Real animals and plants vary. Models say \"A made-up model.\" No score, timer, lock or mastery label. Drags have tap equivalents. - (a) Four Rings. Place 4-5...",
+      "path": "docs/specs/161-like-and-unlike.md"
+    },
+    "demonstration": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no built world slice yet supplies an optional worked example preserving the child's draft per Spec 666."
+    },
+    "different_use": {
+      "status": "missing",
+      "evidence": "Proposal pack only; companion world slice at farm and revisits (Act V) are not yet built."
+    },
+    "lasts": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no farm world persistence or next-day neighbour reaction is built yet."
+    }
+  },
+  "open_questions": [
+    "Confirm farm stop placement and Act III entry under carrier 'Observe and record' (planned revisits: Act V)."
+  ]
+}

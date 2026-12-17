@@ -1,0 +1,58 @@
+{
+  "inventory_id": "pack-231",
+  "spec": "docs/specs/231-animal-lives.md",
+  "pins": {
+    "main": "2f03f7be78d094cb668219be70e11b3aa0267d1e",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "verdict": "fold",
+  "slice": "Act III S3 Animal Lives slice at saules (Observe and record: Animal Lives: behaviour, groups & ocean travellers)",
+  "world_home": "saules",
+  "families": [
+    "S3-III",
+    "S4-III"
+  ],
+  "topic_ids": [
+    "mt_8QOeG3CuKc",
+    "mt_9EoS35vaYB",
+    "mt_EaWjCyn8W2",
+    "mt_H8OgKZbgGe",
+    "mt_Te-ulgYMUd",
+    "mt__aHSZTm5k5",
+    "mt_cM8YS6NXqi",
+    "mt_fpPLWFIRVo",
+    "mt_goZW_hQUa4",
+    "mt_i4bDqjyglj",
+    "mt_mRCPP_Ab2W",
+    "mt_v3Vz_Pgjjv",
+    "mt_wHN14Unk7h",
+    "mt_ytUG3yjCYt"
+  ],
+  "five_tests": {
+    "need": {
+      "status": "met",
+      "evidence": "Animal Lives: Animals of the World and Ocean Life are among the largest untouched science domains. Drafts already cover where animals live and migration by air (144), homes, signals and endangered species (166), mammal-or-fish, food...",
+      "path": "docs/specs/231-animal-lives.md"
+    },
+    "handle": {
+      "status": "met",
+      "evidence": "Observe and record design in spec: (a) Record Parade (Sprout). Six animal cut-outs and five familiar things (two school buses, an upstairs window, a car in town, a pencil, a nickel). Slide a thing beside an animal; a matching pair says...",
+      "path": "docs/specs/231-animal-lives.md"
+    },
+    "demonstration": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no built world slice yet supplies an optional worked example preserving the child's draft per Spec 666."
+    },
+    "different_use": {
+      "status": "missing",
+      "evidence": "Proposal pack only; companion world slice at saules and revisits (Act IV) are not yet built."
+    },
+    "lasts": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no saules world persistence or next-day neighbour reaction is built yet."
+    }
+  },
+  "open_questions": [
+    "Confirm saules stop placement and Act III entry under carrier 'Observe and record' (planned revisits: Act IV)."
+  ]
+}

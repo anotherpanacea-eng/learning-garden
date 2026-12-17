@@ -1,0 +1,56 @@
+{
+  "inventory_id": "pack-264",
+  "spec": "docs/specs/264-speech-marks.md",
+  "pins": {
+    "main": "2f03f7be78d094cb668219be70e11b3aa0267d1e",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "verdict": "fold",
+  "slice": "Act III E2 Speech Marks for the Puppets slice at cafe (Rehearse and project: Speech Marks for the Puppets: dialogue punctuation & hyphens)",
+  "world_home": "cafe",
+  "families": [
+    "E2-III",
+    "E1-III"
+  ],
+  "topic_ids": [
+    "mt_-mw3JeIjhU",
+    "mt_0QJoKWABdC",
+    "mt_0wUwxyBs5y",
+    "mt_70Ys4i1AB1",
+    "mt_AfIzLRvMgW",
+    "mt_QEr24lqzvH",
+    "mt_QpmVikVaqY",
+    "mt_VMS3kDQ8sA",
+    "mt_m3-eXac3aP",
+    "mt_ntqNLHsj5n",
+    "mt_u1-UfD0rTH",
+    "mt_uorNrPTh6U"
+  ],
+  "five_tests": {
+    "need": {
+      "status": "met",
+      "evidence": "Speech Marks for the Puppets: Grammar & Punctuation has 75 pinned English topics, and none of this pack's seven targets is named on main: all are \"not yet mapped\" in curriculum/topic-coverage.csv. Strand E2 asks for dialogue punctuation...",
+      "path": "docs/specs/264-speech-marks.md"
+    },
+    "handle": {
+      "status": "met",
+      "evidence": "Rehearse and project design in spec: Every screen: Marks tell a reader's voice where to go. Try any mark. Nothing here is scored. No score, timer, lock or mastery label. Drags have tap equivalents; tiles are at least 44 px. - (a) The...",
+      "path": "docs/specs/264-speech-marks.md"
+    },
+    "demonstration": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no built world slice yet supplies an optional worked example preserving the child's draft per Spec 666."
+    },
+    "different_use": {
+      "status": "missing",
+      "evidence": "Proposal pack only; companion world slice at cafe and revisits (none) are not yet built."
+    },
+    "lasts": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no cafe world persistence or next-day neighbour reaction is built yet."
+    }
+  },
+  "open_questions": [
+    "Confirm cafe stop placement and Act III entry under carrier 'Rehearse and project' (planned revisits: none)."
+  ]
+}

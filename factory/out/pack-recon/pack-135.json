@@ -1,0 +1,57 @@
+{
+  "inventory_id": "pack-135",
+  "spec": "docs/specs/135-roads-and-water.md",
+  "pins": {
+    "main": "2f03f7be78d094cb668219be70e11b3aa0267d1e",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "verdict": "fold",
+  "slice": "Act III H2 Roads and Water slice at vadoalto (Inspect a source: Roman roads & waterworks crossing beyond the bridge)",
+  "world_home": "vadoalto",
+  "families": [
+    "H2-III",
+    "M5-III",
+    "M1-III"
+  ],
+  "topic_ids": [
+    "mt_3tPI0HqqcN",
+    "mt_6nqVnVdexe",
+    "mt_MewIRdzpzz",
+    "mt_MlD0gwLSw9",
+    "mt_N1744276Zu",
+    "mt_To9HdLy8vq",
+    "mt_VjxyJLtIbT",
+    "mt_Zks8xyInSG",
+    "mt_d8al9JcajP",
+    "mt_lzCcQzPJZi",
+    "mt_mMMXD4v9Sh",
+    "mt_p6MhZJYYPN"
+  ],
+  "five_tests": {
+    "need": {
+      "status": "met",
+      "evidence": "Roads and Water: The game's real history so far sits in Paris 1910 and one Egyptian writing pack (spec 95). H2-II and H2-III ask for everyday life, geography and artifacts from other periods, and the Marble Ancient Greece & Rome domain...",
+      "path": "docs/specs/135-roads-and-water.md"
+    },
+    "handle": {
+      "status": "met",
+      "evidence": "Inspect a source design in spec: Hosts. - The archive pack lives in the Travelers' Archive (archive, specs 24 and 46) as a new shelf, Roads and Water, at archive/ways. Six cards, each a short reading with its problem set. - The Channel...",
+      "path": "docs/specs/135-roads-and-water.md"
+    },
+    "demonstration": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no built world slice yet supplies an optional worked example preserving the child's draft per Spec 666."
+    },
+    "different_use": {
+      "status": "missing",
+      "evidence": "Proposal pack only; companion world slice at vadoalto and revisits (none) are not yet built."
+    },
+    "lasts": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no vadoalto world persistence or next-day neighbour reaction is built yet."
+    }
+  },
+  "open_questions": [
+    "Confirm vadoalto stop placement and Act III entry under carrier 'Inspect a source' (planned revisits: none)."
+  ]
+}

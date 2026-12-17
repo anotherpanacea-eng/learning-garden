@@ -1,0 +1,57 @@
+{
+  "inventory_id": "pack-169",
+  "spec": "docs/specs/169-reading-the-sky-ahead.md",
+  "pins": {
+    "main": "2f03f7be78d094cb668219be70e11b3aa0267d1e",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "verdict": "fold",
+  "slice": "Act III S7 Reading the Sky Ahead slice at vadoalto (Observe and record: Reading the Sky Ahead: weather maps, Sun\u2019s engine & resilience)",
+  "world_home": "vadoalto",
+  "families": [
+    "S7-III"
+  ],
+  "topic_ids": [
+    "mt_-UAxilUtUt",
+    "mt_-YYnLLIZh5",
+    "mt_3pgTpuetKi",
+    "mt_4pLvMN8uzL",
+    "mt_6EfevRyeFW",
+    "mt_AghN5YcCHX",
+    "mt_BO_AHGLCk0",
+    "mt_Dj2xr8CoI0",
+    "mt_IhWzO4sQPg",
+    "mt_JmMtZCifJB",
+    "mt_URezjbU-6f",
+    "mt_fhqVdj4BYr",
+    "mt_iiUdDUEEGY",
+    "mt_sA0RvWXSYY"
+  ],
+  "five_tests": {
+    "need": {
+      "status": "met",
+      "evidence": "Reading the Sky Ahead: S7 (Earth, water, weather and hazards) has 30 Marble topics in Weather & Climate. Draft spec 140 (Hollis's Weather Station) now teaches instruments, the water cycle, and weather versus climate. Nothing teaches...",
+      "path": "docs/specs/169-reading-the-sky-ahead.md"
+    },
+    "handle": {
+      "status": "met",
+      "evidence": "Observe and record design in spec: (a) The forecast chain. A strip of four empty slots and four cards (drag or tap-to-place). Five tool cards open close-ups (station, balloon, radar, satellite, model), each with one job line. A history...",
+      "path": "docs/specs/169-reading-the-sky-ahead.md"
+    },
+    "demonstration": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no built world slice yet supplies an optional worked example preserving the child's draft per Spec 666."
+    },
+    "different_use": {
+      "status": "missing",
+      "evidence": "Proposal pack only; companion world slice at vadoalto and revisits (Act IV) are not yet built."
+    },
+    "lasts": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no vadoalto world persistence or next-day neighbour reaction is built yet."
+    }
+  },
+  "open_questions": [
+    "Confirm vadoalto stop placement and Act III entry under carrier 'Observe and record' (planned revisits: Act IV)."
+  ]
+}

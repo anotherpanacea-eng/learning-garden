@@ -1,0 +1,57 @@
+{
+  "inventory_id": "pack-158",
+  "spec": "docs/specs/158-castles-and-longships.md",
+  "pins": {
+    "main": "2f03f7be78d094cb668219be70e11b3aa0267d1e",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "verdict": "fold",
+  "slice": "Act III H2 Castles and Longships slice at paris (Inspect a source: Castles and Longships: medieval Europe beyond the valley)",
+  "world_home": "paris",
+  "families": [
+    "H2-III",
+    "H1-III"
+  ],
+  "topic_ids": [
+    "mt_26OJ9MetR9",
+    "mt_2GDBmKCJxs",
+    "mt_6XnezHOcM3",
+    "mt_8oAzr0WxRb",
+    "mt_CqzsM0BDFP",
+    "mt_IlyE-Sm8k5",
+    "mt_OiDHqtLoln",
+    "mt_PThM5P7Umd",
+    "mt_R1xLS1c2Pg",
+    "mt_X5fdB4haHf",
+    "mt_bjlY5TE1y-",
+    "mt_doVAdMqfJg",
+    "mt_oN7fI4d_kU"
+  ],
+  "five_tests": {
+    "need": {
+      "status": "met",
+      "evidence": "Castles and Longships: Medieval Times has 25 topics in the pinned Marble catalog. Specs 137 (Mills, Bridges and Pilgrims: manor, mill, Domesday Book, pilgrims, towns, guilds, what a castle was for) and 138 (Keepers of Books: Timbuktu,...",
+      "path": "docs/specs/158-castles-and-longships.md"
+    },
+    "handle": {
+      "status": "met",
+      "evidence": "Inspect a source design in spec: 1. Readings: a card carousel per reading, read-aloud on every card, a Details fold, and one fixed-position label (A true thing from history / A story from Willowbank / A simplified picture / Made up for...",
+      "path": "docs/specs/158-castles-and-longships.md"
+    },
+    "demonstration": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no built world slice yet supplies an optional worked example preserving the child's draft per Spec 666."
+    },
+    "different_use": {
+      "status": "missing",
+      "evidence": "Proposal pack only; companion world slice at paris and revisits (Act IV) are not yet built."
+    },
+    "lasts": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no paris world persistence or next-day neighbour reaction is built yet."
+    }
+  },
+  "open_questions": [
+    "Confirm paris stop placement and Act III entry under carrier 'Inspect a source' (planned revisits: Act IV)."
+  ]
+}

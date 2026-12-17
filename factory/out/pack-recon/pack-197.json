@@ -1,0 +1,63 @@
+{
+  "inventory_id": "pack-197",
+  "spec": "docs/specs/197-joining-fractions.md",
+  "pins": {
+    "main": "2f03f7be78d094cb668219be70e11b3aa0267d1e",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "verdict": "fold",
+  "slice": "Act III M3 Joining Fractions slice at ribbon (Pour, combine or pay: Joining Fractions: common cuts, mixed numbers & fraction addition)",
+  "world_home": "ribbon",
+  "families": [
+    "M3-III",
+    "M2-III"
+  ],
+  "topic_ids": [
+    "mt_-V7EnqU7gG",
+    "mt_09sySPqM9Z",
+    "mt_14T5yPXUq_",
+    "mt_70qDTI14td",
+    "mt_AYzE1EAvI0",
+    "mt_CBHwluE6Lp",
+    "mt_Ep7TDFuYUa",
+    "mt_FHIAv6dfhU",
+    "mt_FP-mjXaq3B",
+    "mt_Kr3IyA6m-O",
+    "mt_VgOePicFYK",
+    "mt_ZLqYE7la4Z",
+    "mt_a1FdAsRKOF",
+    "mt_b7T-CjOYUR",
+    "mt_e7filQgayF",
+    "mt_ebPelt-qAl",
+    "mt_gNUE4B3vuk",
+    "mt_o_p-3tCxiM",
+    "mt_vKcxX6iNOA"
+  ],
+  "five_tests": {
+    "need": {
+      "status": "met",
+      "evidence": "Joining Fractions: The garden already shows that one colored stretch can carry two names (specs 52, 70, 100: splits in two only, names supplied) and that same-size pieces can be joined on a tray (spec 103: supplied equations, one pass...",
+      "path": "docs/specs/197-joining-fractions.md"
+    },
+    "handle": {
+      "status": "met",
+      "evidence": "Pour, combine or pay design in spec: (a) Split-and-Group Ribbon, model splitgroup-v1. One meter bar colored from 0 to a fixed brass flag, with an uncut reference strip above (spec 100's layout). Split every part into 2 / 3 / 4 and Group...",
+      "path": "docs/specs/197-joining-fractions.md"
+    },
+    "demonstration": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no built world slice yet supplies an optional worked example preserving the child's draft per Spec 666."
+    },
+    "different_use": {
+      "status": "missing",
+      "evidence": "Proposal pack only; companion world slice at ribbon and revisits (Act IV) are not yet built."
+    },
+    "lasts": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no ribbon world persistence or next-day neighbour reaction is built yet."
+    }
+  },
+  "open_questions": [
+    "Confirm ribbon stop placement and Act III entry under carrier 'Pour, combine or pay' (planned revisits: Act IV)."
+  ]
+}
