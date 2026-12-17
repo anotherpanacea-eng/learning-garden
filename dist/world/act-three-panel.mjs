@@ -32,6 +32,31 @@ export function renderWithFocus(dialog, html, fallbackSelector, afterDom) {
   nextFocus?.focus?.({preventScroll: true});
 }
 
+export function canContinueChapterOpen(opener) {
+  if (!(opener instanceof Node)) return true;
+  if (!opener.isConnected) return false;
+  const hostDialog = opener.closest?.('dialog');
+  return !hostDialog || hostDialog.open;
+}
+
+export function restoreChapterOpener(opener, chapterKey) {
+  if (opener?.isConnected) {
+    opener.focus({preventScroll: true});
+    return;
+  }
+  const panelBtn = document.querySelector(`#act-three-panel[open] [data-open-chapter="${chapterKey}"]`);
+  if (panelBtn) {
+    panelBtn.focus({preventScroll: true});
+    return;
+  }
+  const byId = opener?.id ? document.getElementById(opener.id) : null;
+  if (byId?.isConnected) {
+    byId.focus({preventScroll: true});
+    return;
+  }
+  document.querySelector(`[data-open-chapter="${chapterKey}"]`)?.focus?.({preventScroll: true});
+}
+
 export const actThreeDescriptor = Object.freeze({
   act: 'III',
   label: 'Act III · Beyond Willow Bridge',
@@ -271,6 +296,7 @@ export function attachActThree(scene, round, farms, refresh, audio, onReturnToKe
   return {
     open,
     close: () => close(true),
+    cancelPending: () => { for (const ch of Object.values(chapters)) ch.cancel?.(); },
     reset: () => { close(false); resetState(); },
     refresh: () => { if (dialog.open) render(); },
     market,

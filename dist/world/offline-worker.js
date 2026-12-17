@@ -1,6 +1,6 @@
 /* Generated for dist/world by scripts/build-world-offline.mjs. */
 const generation = {
-  "fingerprint": "dfec71f1b62dae7f1a8a5159af23391d2f2122258d0e15abd4c7cfc93ccceaed",
+  "fingerprint": "8c4836c5e6a5ea7a21003e28c45ba822c4be32786f783b4e4d7147063e4d666e",
   "assets": [
     [
       "../act-two-content.mjs",
@@ -28,23 +28,23 @@ const generation = {
     ],
     [
       "act-three-letters.mjs",
-      "fc0a94c1ffec6ccbb9d7ff36627420ef9fd4ebac89406ea9148194a70f3f6a25"
+      "ee09bf5999049577b1bf17b328c559b4c7bcf79dfb260600706b7ea7cccf4c80"
     ],
     [
       "act-three-market.mjs",
-      "fe9708e1c7ab2f482c4aac4978b550f53ab657788327f198db748798fb194683"
+      "a5d83a674fac463c4504b2935bf30d3051ce50bc3b2f269bb9a59726a6f55356"
     ],
     [
       "act-three-panel.mjs",
-      "04e191487df8e531a66e0775fbe940fd216ee6473b999a40e23f309fa84c026b"
+      "92c32457ddfa390d2877255fbaf099a4389da52e615581dd5f382be23ab540cc"
     ],
     [
       "act-three-route.mjs",
-      "31e38d86a1e7f5460b04aa0265407253938981980be4abcd9ae702295674c1d8"
+      "8cd1b93beb1f1cdebfe9f092b3d815a697c80d6e276e63b35952199ad84bec1d"
     ],
     [
       "act-three-seeds.mjs",
-      "fd0cf9c0b50140be5c7d52683fc98a172138f1fe6295d196c8d91ca5ae2ae77d"
+      "258172da79ba912e6cd51b2d954f54ab616a885dff5a613b224e989d197ba593"
     ],
     [
       "act-three.css",
@@ -524,7 +524,7 @@ const generation = {
     ],
     [
       "first-page.mjs",
-      "460dd5afb063c102394600df7239d79958f722d1aeab9f1e74268ab3b54ca220"
+      "03b92fe70d4ce6ef8a472f68c2cd086367bf22d17ed00de17df7fdb0ee993b24"
     ],
     [
       "garden-book.mjs",
@@ -876,7 +876,7 @@ const generation = {
     ],
     [
       "valley.mjs",
-      "b2491316140cbed6333bbf55e3ccae1775c98a488851e097a1ba085cc29ebe9f"
+      "c03ee2d769b5e5aacedb335d3990011a6040d015e91a854ffc0b122932e1c724"
     ],
     [
       "vendor/ink.mjs",

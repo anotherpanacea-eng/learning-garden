@@ -1,6 +1,6 @@
 import {SEED_BUNDLES, checkSeedBundles} from './act-three-core.mjs';
 import {offerChapter} from './story-layer-core.mjs';
-import {escapeHtml, renderWithFocus} from './act-three-panel.mjs';
+import {canContinueChapterOpen, escapeHtml, renderWithFocus, restoreChapterOpener} from './act-three-panel.mjs';
 
 export function attachActThreeSeeds(round, farms, refresh, audio, ensureContent) {
   const dialog = document.createElement('dialog');
@@ -110,7 +110,7 @@ export function attachActThreeSeeds(round, farms, refresh, audio, ensureContent)
     dialog.close();
     dialog.replaceChildren();
     dialog.remove();
-    if (restoreFocus) opener?.focus?.({preventScroll: true});
+    if (restoreFocus) restoreChapterOpener(opener, 'seeds');
     opener = null;
   }
 
@@ -120,7 +120,7 @@ export function attachActThreeSeeds(round, farms, refresh, audio, ensureContent)
     resetState();
     opener = trigger ?? document.activeElement;
     content ??= await ensureContent();
-    if (req !== openSeq || dialog.open) return;
+    if (req !== openSeq || dialog.open || !canContinueChapterOpen(opener)) return;
     document.body.append(dialog);
     dialog.showModal();
     render();
@@ -170,5 +170,5 @@ export function attachActThreeSeeds(round, farms, refresh, audio, ensureContent)
   });
 
   dialog.addEventListener('cancel', event => { event.preventDefault(); close(true); });
-  return {open, close, reset: () => { close(false); resetState(); }, active: () => dialog.open};
+  return {open, close, cancel: () => { if (!dialog.open) ++openSeq; }, reset: () => { close(false); resetState(); }, active: () => dialog.open};
 }

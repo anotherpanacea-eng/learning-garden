@@ -707,6 +707,7 @@ export function attachValley(scene, round, farms, library, audio) {
   });
   unfold.addEventListener('click', () => draw('map'));
   panel.addEventListener('close', () => {
+    actThree.cancelPending?.();
     if (panel.open) return;
     stopScene();
     if (!document.querySelector('dialog[open]') && document.activeElement !== byId('wick-go') &&

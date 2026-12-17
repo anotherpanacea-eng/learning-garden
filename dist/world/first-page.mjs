@@ -100,6 +100,7 @@ export function attachFirstPage(scene, round, farms, refresh, audio, serve, town
   }
   function reminder() {
     updateOffers();
+    if (pack && current === 'map' && amounts.children.length) readPage();
     const at = openAt(round.story);
     const cover = at === 'map' ? 'map' : round.story?.parcel ? 'drying' : 'parcel';
     const tables = at === 'supper' || at === 'feast' ? round.story.tables : 0;

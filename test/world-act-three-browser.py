@@ -52,6 +52,7 @@ def test_ungated_free_play(page):
         expect(page.locator(offer_sel)).to_be_hidden()
         expect(page.locator(offer_sel)).to_be_disabled()
         page.locator(close_sel).tap()
+        expect(page.locator(open_sel)).to_be_focused()
         expect(page.locator(dlg_sel)).to_be_hidden()
         first['back_to_path'](page)
     assert row(page, '0')['progress'].get('story') is None
@@ -98,6 +99,7 @@ def test_earned_route_and_full_act3_arc(page, origin):
             assert row(page, '0')['revision'] == rev_before_dup, 'duplicate market offer wrote unnecessarily'
         assert page.evaluate("(id) => { const d = document.querySelector('#act-three-' + id); return Boolean(d && d.contains(document.activeElement)); }", chapter)
         page.locator(close_sel).tap()
+        expect(page.locator(f'[data-open-chapter="{chapter}"]')).to_be_focused()
 
     # Ending: Both Ways Across Willow Bridge + season line, before Page 3 reveal.
     expect(page.locator('#act3-end-btn')).to_be_visible()
@@ -127,13 +129,20 @@ def test_earned_route_and_full_act3_arc(page, origin):
         page.locator('[data-act3-reading="short"]').tap()
         expect(page.locator('[data-act3-reading="short"]')).to_be_focused()
         expect(page.locator('#act3-page3-copy')).to_contain_text('Nuria names the writer: Hollis')
+        # Switching to 'original' updates both Page 3 and underlying Page 1 controls when panel closes.
         page.locator('[data-act3-reading="original"]').tap()
         expect(page.locator('#act3-page3-copy')).to_contain_text('Those need keeping too')
 
-        # 4th offer (letters): select wrong question (first test non-preselected assembly!), check feedback, then offer cleanly.
+        # 4th offer (letters): check non-preselected assembly and varied answer positions across slots, then offer & close via Escape.
         page.locator('#act3-tab-story').tap()
         page.locator('[data-open-chapter="letters"]').tap()
         expect(page.locator('[data-slot="greeting"][aria-pressed="true"]')).to_have_count(0)
+        indices = page.evaluate("""() => ['greeting', 'topic', 'question'].map((slot, i) => {
+            const buttons = [...document.querySelectorAll(`[data-slot="${slot}"]`)];
+            const ans = ['hola-nuria', 'storm-post', 'how-high-vadoalto'][i];
+            return buttons.findIndex(b => b.dataset.value === ans);
+        })""")
+        assert len(set(indices)) > 1, f'letter answer positions must vary across slots: {indices}'
         page.locator('[data-slot="greeting"][data-value="bonjour-leon"]').tap()
         page.locator('[data-slot="topic"][data-value="storm-post"]').tap()
         page.locator('[data-slot="question"][data-value="weather-yesterday"]').tap()
@@ -141,23 +150,67 @@ def test_earned_route_and_full_act3_arc(page, origin):
         expect(page.locator('#act3-letters-status')).to_contain_text('Nuria')
         expect(page.locator('#act3-letters-offer')).to_be_enabled()
         page.locator('#act3-letters-offer').tap()
-        page.locator('#act3-letters-close').tap()
+        page.keyboard.press('Escape')
+        expect(page.locator('[data-open-chapter="letters"]')).to_be_focused()
 
         final_act3 = row(page, '0')['progress']['story']['acts']['III']
         assert final_act3['offers'] == ['market', 'seeds', 'route', 'letters']
         assert final_act3['ended'] is True
         assert final_act3['page'] is True
         page.locator('#act3-panel-close').tap()
+        # Underlying Page 1 control already synced to 'original'; reopen Page 1 and switch cleanly back to 'short'.
+        expect(page.locator('#keeper-readings button[aria-pressed="true"]')).to_contain_text('Water-stained original')
+        first['open_story'](page)
+        expect(page.locator('#keeper-readings button[aria-pressed="true"]')).to_contain_text('Water-stained original')
+        page.locator('#keeper-readings').get_by_role('button', name='Short', exact=True).tap()
+        expect(page.locator('#keeper-readings button[aria-pressed="true"]')).to_contain_text('Short')
+        first['close_story'](page)
     finally:
         page.context.set_offline(False)
 
 
+def test_delayed_free_play_cancellation(page, origin):
+    # Delayed ensureContent after closing originating valley stop must not open orphaned chapter over walking world.
+    ctx2 = page.context.browser.new_context(has_touch=True, viewport={'width': 1024, 'height': 768})
+    try:
+        p2 = ctx2.new_page()
+        p2.set_default_timeout(15000)
+        pending = []
+
+        def hold_act3(route):
+            pending.append(route)
+
+        p2.route('**/content/act-three.json', hold_act3)
+        farm['begin'](p2, origin)
+        farm['explore'](p2)
+        tap(p2, 'Open valley map')
+        tap(p2, 'Travel to Lake ferry')
+        p2.locator('#act3-market-open').tap()
+        p2.keyboard.press('Escape')
+        expect(p2.locator('#valley-dialog')).to_be_hidden()
+        for r in pending:
+            r.continue_()
+        p2.wait_for_timeout(300)
+        expect(p2.locator('#act-three-market')).to_be_hidden()
+    finally:
+        ctx2.close()
+
+
 def test_inherited_letter_and_cross_farm_isolation(page, origin):
-    page.reload(wait_until='domcontentloaded')
+    # Same-page in-memory farm switch (without page.reload) must reset Act III dialog state via valley.mjs reset().
+    tap(page, 'Open valley map')
+    tap(page, 'Travel to Les Saules')
+    page.locator('#act3-letters-open').tap()
+    page.locator('[data-slot="greeting"][data-value="hola-nuria"]').tap()
+    expect(page.locator('[data-slot="greeting"][aria-pressed="true"]')).to_have_count(1)
+    page.locator('#act3-letters-close').tap()
+    first['back_to_path'](page)
+
+    farm['panel'](page)
+    tap(page, 'Choose a farm')
     farm['explore'](page)
     farm['panel'](page)
     farm['create'](page, 'Frog')
-    # Cross-farm isolation: newly created Frog farm's letters dialog starts with zero pressed slots, NOT Sunflower's choices!
     tap(page, 'Open valley map')
     tap(page, 'Travel to Les Saules')
     page.locator('#act3-letters-open').tap()
@@ -206,6 +259,7 @@ def main():
                 farm['create'](page, 'Sunflower')
 
                 test_ungated_free_play(page)
+                test_delayed_free_play_cancellation(page, origin)
                 test_earned_route_and_full_act3_arc(page, origin)
                 test_inherited_letter_and_cross_farm_isolation(page, origin)
 

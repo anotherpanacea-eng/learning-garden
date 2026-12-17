@@ -1,6 +1,6 @@
 import {checkRiverReply} from './act-three-core.mjs';
 import {offerChapter} from './story-layer-core.mjs';
-import {escapeHtml, renderWithFocus} from './act-three-panel.mjs';
+import {canContinueChapterOpen, escapeHtml, renderWithFocus, restoreChapterOpener} from './act-three-panel.mjs';
 
 const CARD_OPTIONS = Object.freeze({
   greeting: [
@@ -17,6 +17,17 @@ const CARD_OPTIONS = Object.freeze({
   ],
 });
 
+const SLOT_ORDER = ['greeting', 'topic', 'question'];
+
+function buildSlotOptions(attemptSeq) {
+  return SLOT_ORDER.map((slot, slotIndex) => {
+    const items = CARD_OPTIONS[slot];
+    // Alternate across slots so correct answers never align in all-first or all-second positions.
+    const flip = (attemptSeq + slotIndex) % 2 === 1;
+    return [slot, flip ? [items[1], items[0]] : [items[0], items[1]]];
+  });
+}
+
 export function attachActThreeLetters(round, farms, refresh, audio, ensureContent) {
   const dialog = document.createElement('dialog');
   dialog.id = 'act-three-letters';
@@ -24,9 +35,11 @@ export function attachActThreeLetters(round, farms, refresh, audio, ensureConten
   let opener = null;
   let content = null;
   let cards = {greeting: '', topic: '', question: ''};
+  let slotOptions = buildSlotOptions(0);
   let statusText = '';
   let offerNote = '';
   let openSeq = 0;
+  let attemptSeq = 0;
 
   function resetState() {
     cards = {greeting: '', topic: '', question: ''};
@@ -60,7 +73,7 @@ export function attachActThreeLetters(round, farms, refresh, audio, ensureConten
       <div class="act3-card">
         <p><strong>River cognates:</strong> río / rivière · agua / eau · puente / pont</p>
         <p>${escapeHtml(copy.guide)}</p>
-        ${Object.entries(CARD_OPTIONS).map(([slot, list]) => `
+        ${slotOptions.map(([slot, list]) => `
           <div class="act3-controls" role="group" aria-label="Reply ${slot}">
             ${list.map(opt => `
               <button type="button" data-slot="${slot}" data-value="${opt.id}" aria-pressed="${String(cards[slot] === opt.id)}">
@@ -89,17 +102,18 @@ export function attachActThreeLetters(round, farms, refresh, audio, ensureConten
     dialog.close();
     dialog.replaceChildren();
     dialog.remove();
-    if (restoreFocus) opener?.focus?.({preventScroll: true});
+    if (restoreFocus) restoreChapterOpener(opener, 'letters');
     opener = null;
   }
 
   async function open(trigger) {
     if (dialog.open) return;
     const req = ++openSeq;
+    slotOptions = buildSlotOptions(++attemptSeq);
     resetState();
     opener = trigger ?? document.activeElement;
     content ??= await ensureContent();
-    if (req !== openSeq || dialog.open) return;
+    if (req !== openSeq || dialog.open || !canContinueChapterOpen(opener)) return;
     document.body.append(dialog);
     dialog.showModal();
     render();
@@ -151,5 +165,5 @@ export function attachActThreeLetters(round, farms, refresh, audio, ensureConten
   });
 
   dialog.addEventListener('cancel', event => { event.preventDefault(); close(true); });
-  return {open, close, reset: () => { close(false); resetState(); }, active: () => dialog.open};
+  return {open, close, cancel: () => { if (!dialog.open) ++openSeq; }, reset: () => { close(false); resetState(); }, active: () => dialog.open};
 }
