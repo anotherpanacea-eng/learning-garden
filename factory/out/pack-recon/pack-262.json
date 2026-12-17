@@ -1,0 +1,57 @@
+{
+  "inventory_id": "pack-262",
+  "spec": "docs/specs/262-which-hat.md",
+  "pins": {
+    "main": "2f03f7be78d094cb668219be70e11b3aa0267d1e",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "verdict": "keep",
+  "world_home": null,
+  "families": [
+    "E2-II"
+  ],
+  "topic_ids": [
+    "mt_7SfQuXgNtd",
+    "mt_8bIXVKTdtK",
+    "mt_9yFAtUkoYr",
+    "mt_B8JOz79O6t",
+    "mt_EbiGRVK8uR",
+    "mt_J5cx6S_eT9",
+    "mt_VVx0hPPSKi",
+    "mt_VY3rBq8RyP",
+    "mt_X1L9DoUwjF",
+    "mt_cU3LcEVkBQ",
+    "mt_j351evNNnB",
+    "mt_p1imGSFgJT",
+    "mt_qzwQAOfurw",
+    "mt_sZXPK1FnRB",
+    "mt_yBJyCfhtem"
+  ],
+  "five_tests": {
+    "need": {
+      "status": "met",
+      "evidence": "Which Hat?: Grammar & Punctuation has 75 pinned English topics; the nine targets below are all \"not yet mapped\" in curriculum/topic-coverage.csv, and no spec names them. Strand E2 asks for pronouns, roots and word families (E2-II)...",
+      "path": "docs/specs/262-which-hat.md"
+    },
+    "handle": {
+      "status": "met",
+      "evidence": "Library (E2 Grammar) design in spec: Every screen: These are made-up sentences. Real speakers and writers sometimes do it differently. No score, timer, lock or mastery label. Drags have tap equivalents. Supplied tiles and sentences...",
+      "path": "docs/specs/262-which-hat.md"
+    },
+    "demonstration": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no built Library or world slice yet supplies an optional worked example that preserves the child's draft per Spec 666."
+    },
+    "different_use": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no companion slice currently supplies a second context or return check."
+    },
+    "lasts": {
+      "status": "missing",
+      "evidence": "Library-surface activity keeps separate Library state and leaves no world-town consequence."
+    }
+  },
+  "open_questions": [
+    "six-act-pack-map.json places Which Hat? on the Library surface (Library (E2 Grammar)) with revisits [Act III]; confirm keeping Library-only vs adding a light world invitation."
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "inventory_id": "pack-191",
+  "spec": "docs/specs/191-long-orders.md",
+  "pins": {
+    "main": "2f03f7be78d094cb668219be70e11b3aa0267d1e",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "verdict": "fold",
+  "slice": "Act II M2 Long Orders slice at ferry (Pour, combine or pay: Long Orders: multi-digit multiplication & division for river orders)",
+  "world_home": "ferry",
+  "families": [
+    "M2-II",
+    "M1-II",
+    "M3-II"
+  ],
+  "topic_ids": [
+    "mt_6-j1NO2ZUH",
+    "mt_8A3pZNOp7Z",
+    "mt_C9ZfT-4cgn",
+    "mt_FvEq4heNBx",
+    "mt_G3sVFQNCme",
+    "mt_K5jM7vlVhA",
+    "mt_Lb2ZnMdkYR",
+    "mt_LlMl2PbaZe",
+    "mt_MCu_SNg_OW",
+    "mt_QU5R7Aajy9",
+    "mt_QqG6IdmTSE",
+    "mt_SoDP1fSQEB",
+    "mt_U4cIBXVug4",
+    "mt_WX30dzi4dt",
+    "mt_WsM4EmdOLe",
+    "mt_XLP1IM3Qbb",
+    "mt_Zdv-b-iW5K",
+    "mt__casygEB85",
+    "mt_gtTl3R5buH",
+    "mt_ilPrU0cbtT",
+    "mt_isojCL9yy-",
+    "mt_kDMKJ5Ztt6",
+    "mt_lNGpnILM5C",
+    "mt_lU-2aTRB9f",
+    "mt_pjfmCMMPjO",
+    "mt_q9EaJc2FP8",
+    "mt_wPgpMJ0-PA"
+  ],
+  "five_tests": {
+    "need": {
+      "status": "met",
+      "evidence": "Long Orders: Spec 51 (Willow packing table, main) made full bags, loose envelopes and loaded trips from countable pictures, and named formal short division, written multiplication and decimal quotients as outside its scope. Spec 50...",
+      "path": "docs/specs/191-long-orders.md"
+    },
+    "handle": {
+      "status": "met",
+      "evidence": "Pour, combine or pay design in spec: (a) Tens Shelf, model tens-shelf-v1. Jar bundles of ten and trays of a hundred over a place-value chart running thousands to ten-thousandths. The child builds a known fact as single jars, taps Swap...",
+      "path": "docs/specs/191-long-orders.md"
+    },
+    "demonstration": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no built world slice yet supplies an optional worked example preserving the child's draft per Spec 666."
+    },
+    "different_use": {
+      "status": "missing",
+      "evidence": "Proposal pack only; companion world slice at ferry and revisits (Act III, Act IV) are not yet built."
+    },
+    "lasts": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no ferry world persistence or next-day neighbour reaction is built yet."
+    }
+  },
+  "open_questions": [
+    "Confirm ferry stop placement and Act II entry under carrier 'Pour, combine or pay' (planned revisits: Act III, Act IV)."
+  ]
+}

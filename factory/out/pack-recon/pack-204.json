@@ -1,0 +1,56 @@
+{
+  "inventory_id": "pack-204",
+  "spec": "docs/specs/204-first-problems.md",
+  "pins": {
+    "main": "2f03f7be78d094cb668219be70e11b3aa0267d1e",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "verdict": "fold",
+  "slice": "Act I M7 First Problems slice at farm (Pour, combine or pay: First Problems: short everyday town word problems)",
+  "world_home": "farm",
+  "families": [
+    "M7-I"
+  ],
+  "topic_ids": [
+    "mt_20WfHhnL39",
+    "mt_DW2D1c0fKx",
+    "mt_EBYGhd8X3x",
+    "mt_FAXjFkgG6X",
+    "mt_IM1G_7QzTa",
+    "mt_O_UOTiMvT_",
+    "mt_RFeVlw0QvX",
+    "mt_WkKkb7W9Qd",
+    "mt_f67qGDhyfi",
+    "mt_fLOkq-HfPB",
+    "mt_kJ5wYzO8qC",
+    "mt_nyK25mNOeR",
+    "mt_uG2mjHFOlO"
+  ],
+  "five_tests": {
+    "need": {
+      "status": "met",
+      "evidence": "First Problems: Mathematical Thinking has a cluster of pinned \"practice\" topics for the youngest explorers that no spec teaches: making sense of a problem, choosing a tool, modelling with objects, moving between real life and math,...",
+      "path": "docs/specs/204-first-problems.md"
+    },
+    "handle": {
+      "status": "met",
+      "evidence": "Pour, combine or pay design in spec: (a) The Basket Table, model basket-card-v1. Picture puzzle cards from neighbors. Each card reveals its story, then its question, then its numbers, one tap at a time. Tiles sort into We know / We want...",
+      "path": "docs/specs/204-first-problems.md"
+    },
+    "demonstration": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no built world slice yet supplies an optional worked example preserving the child's draft per Spec 666."
+    },
+    "different_use": {
+      "status": "missing",
+      "evidence": "Proposal pack only; companion world slice at farm and revisits (Act II) are not yet built."
+    },
+    "lasts": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no farm world persistence or next-day neighbour reaction is built yet."
+    }
+  },
+  "open_questions": [
+    "Confirm farm stop placement and Act I entry under carrier 'Pour, combine or pay' (planned revisits: Act II)."
+  ]
+}

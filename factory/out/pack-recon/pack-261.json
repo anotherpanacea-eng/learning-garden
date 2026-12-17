@@ -1,0 +1,52 @@
+{
+  "inventory_id": "pack-261",
+  "spec": "docs/specs/261-fable-shelf.md",
+  "pins": {
+    "main": "2f03f7be78d094cb668219be70e11b3aa0267d1e",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "verdict": "fold",
+  "slice": "Act II E3 The Fable Shelf slice at cafe (Rehearse and project: Fable Shelf: morals, themes & story structure across traditions)",
+  "world_home": "cafe",
+  "families": [
+    "E3-II"
+  ],
+  "topic_ids": [
+    "mt_A0htaNaK7b",
+    "mt_H0ajATAlus",
+    "mt_gZIo5oiBMt",
+    "mt_sSQlLOnAow",
+    "mt_tX0R4-4WXy",
+    "mt_ujwtRoYJ34",
+    "mt_v33BwiyRnd",
+    "mt_yHQacItlhf",
+    "mt_zlSoIKPyId"
+  ],
+  "five_tests": {
+    "need": {
+      "status": "met",
+      "evidence": "The Fable Shelf: All six targets are \"not yet mapped\" in curriculum/topic-coverage.csv, and none is named in any spec. Strand E3 asks for main ideas and motives (E3-II) and for summarising and comparing accounts (E3-III)...",
+      "path": "docs/specs/261-fable-shelf.md"
+    },
+    "handle": {
+      "status": "met",
+      "evidence": "Rehearse and project design in spec: Every fable card shows A story people told and its source line; read-aloud on every line; scene tickets reuse the Story Loft stage art read-only. No score, timer, lock or mastery label. Drags have...",
+      "path": "docs/specs/261-fable-shelf.md"
+    },
+    "demonstration": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no built world slice yet supplies an optional worked example preserving the child's draft per Spec 666."
+    },
+    "different_use": {
+      "status": "missing",
+      "evidence": "Proposal pack only; companion world slice at cafe and revisits (Act III) are not yet built."
+    },
+    "lasts": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no cafe world persistence or next-day neighbour reaction is built yet."
+    }
+  },
+  "open_questions": [
+    "Confirm cafe stop placement and Act II entry under carrier 'Rehearse and project' (planned revisits: Act III)."
+  ]
+}

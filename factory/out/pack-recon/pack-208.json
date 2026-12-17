@@ -1,0 +1,58 @@
+{
+  "inventory_id": "pack-208",
+  "spec": "docs/specs/208-measuring-walk.md",
+  "pins": {
+    "main": "2f03f7be78d094cb668219be70e11b3aa0267d1e",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "verdict": "fold",
+  "slice": "Act I M5 The Measuring Walk slice at cafe (Measure and fit: Measuring Walk: lengths, weights & estimation around the valley)",
+  "world_home": "cafe",
+  "families": [
+    "M5-I"
+  ],
+  "topic_ids": [
+    "mt_-P1kdZhHbL",
+    "mt_3XJkeIn6J6",
+    "mt_IuHa5UI5od",
+    "mt_KaF0SQvaiu",
+    "mt_NtJYlJdUe9",
+    "mt_OzRZ89GrQW",
+    "mt_cqSf213hSa",
+    "mt_e4x3l2JeLI",
+    "mt_eiB3-6pu6a",
+    "mt_jHv4BgRK8B",
+    "mt_nTL-owFJTF",
+    "mt_skYly2Qm01",
+    "mt_uhuxX8sg9f",
+    "mt_xWg0lI_gG4",
+    "mt_zd0YkB3xNj"
+  ],
+  "five_tests": {
+    "need": {
+      "status": "met",
+      "evidence": "The Measuring Walk: Measurement has many pinned Marble topics on length and mass, and the youngest are untaught. The built Number Garden reads a ribbon on a ruler from zero and from a shifted start; spec 45 reads a 50 mL jug scale; spec...",
+      "path": "docs/specs/208-measuring-walk.md"
+    },
+    "handle": {
+      "status": "met",
+      "evidence": "Measure and fit design in spec: (a) Line-Up Gate, model lineup-v1. Planks, towers and ropes as pictures by a gate post. Slide to the post, Move to the floor, Straighten and Curl; Which is longer? asks for a tap. Pip's turn: Pip compares...",
+      "path": "docs/specs/208-measuring-walk.md"
+    },
+    "demonstration": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no built world slice yet supplies an optional worked example preserving the child's draft per Spec 666."
+    },
+    "different_use": {
+      "status": "missing",
+      "evidence": "Proposal pack only; companion world slice at cafe and revisits (Act II, Act III) are not yet built."
+    },
+    "lasts": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no cafe world persistence or next-day neighbour reaction is built yet."
+    }
+  },
+  "open_questions": [
+    "Confirm cafe stop placement and Act I entry under carrier 'Measure and fit' (planned revisits: Act II, Act III)."
+  ]
+}

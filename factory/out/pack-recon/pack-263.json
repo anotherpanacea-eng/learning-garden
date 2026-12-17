@@ -1,0 +1,54 @@
+{
+  "inventory_id": "pack-263",
+  "spec": "docs/specs/263-market-signs.md",
+  "pins": {
+    "main": "2f03f7be78d094cb668219be70e11b3aa0267d1e",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "verdict": "keep",
+  "world_home": null,
+  "families": [
+    "E1-II"
+  ],
+  "topic_ids": [
+    "mt_6W5zzDIGZH",
+    "mt_BhYJZUsErp",
+    "mt_EqXlZfB4jp",
+    "mt_F978c32kDr",
+    "mt_FYK8m6eHQm",
+    "mt_Jq0MjURrRC",
+    "mt_O2dS6gvClw",
+    "mt_T6nrrf2K43",
+    "mt_frDIaXzWbx",
+    "mt_p_jxNLdus4",
+    "mt_tHtjfjjFrl",
+    "mt_zBUcAPDRPM"
+  ],
+  "five_tests": {
+    "need": {
+      "status": "met",
+      "evidence": "Market Signs: Spelling & Word Study has 24 pinned topics, five of them named on main before this build-out; all five targets are \"not yet mapped\" in curriculum/topic-coverage.csv. Strand E1 (six-act strands) asks for alternative...",
+      "path": "docs/specs/263-market-signs.md"
+    },
+    "handle": {
+      "status": "met",
+      "evidence": "Library (E1 Spelling) design in spec: Every screen: Spelling rules usually work. A dictionary has the last word. No score, timer, lock or mastery label. Taps only; every drag has a tap equivalent. Choices are shown, not read aloud. -...",
+      "path": "docs/specs/263-market-signs.md"
+    },
+    "demonstration": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no built Library or world slice yet supplies an optional worked example that preserves the child's draft per Spec 666."
+    },
+    "different_use": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no companion slice currently supplies a second context or return check."
+    },
+    "lasts": {
+      "status": "missing",
+      "evidence": "Library-surface activity keeps separate Library state and leaves no world-town consequence."
+    }
+  },
+  "open_questions": [
+    "six-act-pack-map.json places Market Signs on the Library surface (Library (E1 Spelling)) with revisits [none]; confirm keeping Library-only vs adding a light world invitation."
+  ]
+}

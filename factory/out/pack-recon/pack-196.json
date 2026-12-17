@@ -1,0 +1,90 @@
+{
+  "inventory_id": "pack-196",
+  "spec": "docs/specs/196-fair-shares.md",
+  "pins": {
+    "main": "2f03f7be78d094cb668219be70e11b3aa0267d1e",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "verdict": "fold",
+  "slice": "Act I M3 Fair Shares slice at cafe (Pour, combine or pay: Fair Shares: fractions as numbers from halves to equivalence)",
+  "world_home": "cafe",
+  "families": [
+    "M3-I",
+    "M7-I",
+    "M1-I",
+    "M5-I",
+    "M2-I",
+    "M6-I"
+  ],
+  "topic_ids": [
+    "mt_09sySPqM9Z",
+    "mt_14T5yPXUq_",
+    "mt_2ESZh70NyS",
+    "mt_3VmBdlAeOZ",
+    "mt_42QD6nYjiZ",
+    "mt_4Km38F4L-6",
+    "mt_6-j1NO2ZUH",
+    "mt_9KmVWCuh5_",
+    "mt_9QzSnn8m80",
+    "mt_AYzE1EAvI0",
+    "mt_CUmjcE7W6c",
+    "mt_EBYGhd8X3x",
+    "mt_ESgc4YBw-a",
+    "mt_FnUJMXPUZX",
+    "mt_Gag_h98jWP",
+    "mt_HJA2Oz-Zh1",
+    "mt_HY8Yycu_rz",
+    "mt_HnKbuCliNS",
+    "mt_IHipFGTFEY",
+    "mt_IfEgu0X449",
+    "mt_PL9VkDwXfh",
+    "mt_PsylzZ9lHW",
+    "mt_RVK655t391",
+    "mt_SXbZ3bC9z7",
+    "mt_SsLWS_APM7",
+    "mt_TMoHjMhRS2",
+    "mt_TgHxujL81r",
+    "mt_Xp-rj46S2w",
+    "mt_ZOJ6EbdPOb",
+    "mt_a1FdAsRKOF",
+    "mt_a3dov8CZkq",
+    "mt_b7T-CjOYUR",
+    "mt_dXq9VWm31W",
+    "mt_ePXg_XyCKU",
+    "mt_ebPelt-qAl",
+    "mt_ghK1mnEstc",
+    "mt_h0gJcSuwdL",
+    "mt_idbKDrf9qZ",
+    "mt_k2WE0-22-4",
+    "mt_mayItsxMUu",
+    "mt_ndGqFPWyen",
+    "mt_uDJY0X0hgo"
+  ],
+  "five_tests": {
+    "need": {
+      "status": "met",
+      "evidence": "Fair Shares: Learning Garden already makes halves and quarters of one loaf and of 12 buns (spec 43, cafe/sharing), builds equal spaces on a 0-2 ribbon line with halves, thirds, quarters and sixths, past 1 to 5/4 (spec 52,...",
+      "path": "docs/specs/196-fair-shares.md"
+    },
+    "handle": {
+      "status": "met",
+      "evidence": "Pour, combine or pay design in spec: (a) Cut Board, model fair-cut-v1. A square tart (4 \u00d7 4 grid), a round pie and a 3 \u00d7 4 tray bake. The child places straight cuts from a set of authored guide lines (edge to edge, corner to corner,...",
+      "path": "docs/specs/196-fair-shares.md"
+    },
+    "demonstration": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no built world slice yet supplies an optional worked example preserving the child's draft per Spec 666."
+    },
+    "different_use": {
+      "status": "missing",
+      "evidence": "Proposal pack only; companion world slice at cafe and revisits (Act II, Act III, Act IV) are not yet built."
+    },
+    "lasts": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no cafe world persistence or next-day neighbour reaction is built yet."
+    }
+  },
+  "open_questions": [
+    "Confirm cafe stop placement and Act I entry under carrier 'Pour, combine or pay' (planned revisits: Act II, Act III, Act IV)."
+  ]
+}

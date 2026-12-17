@@ -1,0 +1,52 @@
+{
+  "inventory_id": "pack-250",
+  "spec": "docs/specs/250-sounds-in-the-seed-packets.md",
+  "pins": {
+    "main": "2f03f7be78d094cb668219be70e11b3aa0267d1e",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "verdict": "keep",
+  "world_home": null,
+  "families": [
+    "E1-I"
+  ],
+  "topic_ids": [
+    "mt_9-OHslmt1g",
+    "mt_BtMbZibZUj",
+    "mt_C7abt7pRr6",
+    "mt_F978c32kDr",
+    "mt_OgJPbGkrYk",
+    "mt__KHQttMde3",
+    "mt_a6m7PqTuJN",
+    "mt_fMd7v87IiI",
+    "mt_p_jxNLdus4",
+    "mt_roAgL1rQRF"
+  ],
+  "five_tests": {
+    "need": {
+      "status": "met",
+      "evidence": "Sounds in the Seed Packets: Phonics & Word Reading has 23 pinned topics, nine named on main; all seven targets are \"not yet mapped\" in curriculum/topic-coverage.csv. Strand E1 (six-act strands) asks for explicit sound-letter blending...",
+      "path": "docs/specs/250-sounds-in-the-seed-packets.md"
+    },
+    "handle": {
+      "status": "met",
+      "evidence": "Library (E1 Phonics) design in spec: Every screen: People say some words in different ways. All of them are fine. Until reviewed audio exists, also: No sounds play yet. A grown-up reads the words and sounds aloud. The grown-up reads...",
+      "path": "docs/specs/250-sounds-in-the-seed-packets.md"
+    },
+    "demonstration": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no built Library or world slice yet supplies an optional worked example that preserves the child's draft per Spec 666."
+    },
+    "different_use": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no companion slice currently supplies a second context or return check."
+    },
+    "lasts": {
+      "status": "missing",
+      "evidence": "Library-surface activity keeps separate Library state and leaves no world-town consequence."
+    }
+  },
+  "open_questions": [
+    "six-act-pack-map.json places Sounds in the Seed Packets on the Library surface (Library (E1 Phonics)) with revisits [none]; confirm keeping Library-only vs adding a light world invitation."
+  ]
+}

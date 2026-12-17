@@ -1,0 +1,55 @@
+{
+  "inventory_id": "pack-167",
+  "spec": "docs/specs/167-mending-shed.md",
+  "pins": {
+    "main": "2f03f7be78d094cb668219be70e11b3aa0267d1e",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "verdict": "fold",
+  "slice": "Act I S5 The Mending Shed slice at farm (Measure and fit: Mending Shed: storm-repair materials (Act V revisit/split for Reactivity Series))",
+  "world_home": "farm",
+  "families": [
+    "S5-I"
+  ],
+  "topic_ids": [
+    "mt_0e5rZxbAeR",
+    "mt_5r47Pvstyn",
+    "mt_GQpqoR5YOc",
+    "mt_MVovx37Xct",
+    "mt_SwaNNdm_Ks",
+    "mt_auVZZEuXjs",
+    "mt_e3-_toGuWf",
+    "mt_mTpV-0rtkO",
+    "mt_rTn43s8RNX",
+    "mt_wf-SJhZ1kC",
+    "mt_zHnOGwHIEz",
+    "mt_zsYW61cn_q"
+  ],
+  "five_tests": {
+    "need": {
+      "status": "met",
+      "evidence": "The Mending Shed: The strand map's S5-I family (\"material properties vs object; choose/test a material\") has no activity. Of the 40 pinned Marble Matter & Materials topics, drafts cover changes, dissolving and separating (spec 145),...",
+      "path": "docs/specs/167-mending-shed.md"
+    },
+    "handle": {
+      "status": "met",
+      "evidence": "Measure and fit design in spec: Every bench shows: These are simplified pictures. Real materials can behave differently. No score, timer, lock or mastery label; every drag has a tap equivalent. (a) The Mending Pile. Twelve object cards...",
+      "path": "docs/specs/167-mending-shed.md"
+    },
+    "demonstration": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no built world slice yet supplies an optional worked example preserving the child's draft per Spec 666."
+    },
+    "different_use": {
+      "status": "missing",
+      "evidence": "Proposal pack only; companion world slice at farm and revisits (Act II, Act V) are not yet built."
+    },
+    "lasts": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no farm world persistence or next-day neighbour reaction is built yet."
+    }
+  },
+  "open_questions": [
+    "Confirm farm stop placement and Act I entry under carrier 'Measure and fit' (planned revisits: Act II, Act V)."
+  ]
+}

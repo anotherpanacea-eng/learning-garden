@@ -1,0 +1,62 @@
+{
+  "inventory_id": "pack-184",
+  "spec": "docs/specs/184-grain-loft.md",
+  "pins": {
+    "main": "2f03f7be78d094cb668219be70e11b3aa0267d1e",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "verdict": "fold",
+  "slice": "Act I M5 The Grain Loft slice at mill (Pour, combine or pay: Grain Loft: 3D solids, faces & volume)",
+  "world_home": "mill",
+  "families": [
+    "M5-I"
+  ],
+  "topic_ids": [
+    "mt_5TBUFnCy5-",
+    "mt_IuHa5UI5od",
+    "mt_KJeEeTutJI",
+    "mt_Mnodea7mG_",
+    "mt_NSC3LT_-ch",
+    "mt_QNxFnxikCN",
+    "mt_Qcp2d_kuta",
+    "mt_REwgr0d_ss",
+    "mt_UooUHC_V7U",
+    "mt_d7XktBQPxm",
+    "mt_fEuoBYw6bU",
+    "mt_mnEVZNkX3p",
+    "mt_nRksLqt-iR",
+    "mt_nTL-owFJTF",
+    "mt_sBcRdUfAzV",
+    "mt_vJUa62bxeR",
+    "mt_vnJEztczji",
+    "mt_wUSbRt3-qw",
+    "mt_yGv8doDAmp"
+  ],
+  "five_tests": {
+    "need": {
+      "status": "met",
+      "evidence": "The Grain Loft: Geometry and measurement have many pinned Marble topics about solids and volume, and almost none are taught. Proposed spec 126 (the Shape Bench, draft PR 128) folds cube nets and names the card flat and the box solid,...",
+      "path": "docs/specs/184-grain-loft.md"
+    },
+    "handle": {
+      "status": "met",
+      "evidence": "Pour, combine or pay design in spec: (a) The Rolling Plank, model loft-solids-v1. Seven loft solids (ball, seed block, crate, tin bin, grain scoop, dovecote roof, cheese wedge) on a plank the child tips. Each solid can be turned so a...",
+      "path": "docs/specs/184-grain-loft.md"
+    },
+    "demonstration": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no built world slice yet supplies an optional worked example preserving the child's draft per Spec 666."
+    },
+    "different_use": {
+      "status": "missing",
+      "evidence": "Proposal pack only; companion world slice at mill and revisits (Act III) are not yet built."
+    },
+    "lasts": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no mill world persistence or next-day neighbour reaction is built yet."
+    }
+  },
+  "open_questions": [
+    "Confirm mill stop placement and Act I entry under carrier 'Pour, combine or pay' (planned revisits: Act III)."
+  ]
+}

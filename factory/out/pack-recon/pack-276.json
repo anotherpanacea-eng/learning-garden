@@ -1,0 +1,65 @@
+{
+  "inventory_id": "pack-276",
+  "spec": "docs/specs/276-summer-show.md",
+  "pins": {
+    "main": "2f03f7be78d094cb668219be70e11b3aa0267d1e",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "verdict": "merge",
+  "slice": "Act II E3/E4 Summer Show extension at Story Loft (Specs 670/673/674 live stage cues & rehearsal; poetry readings and scripted multi-role dialogue await build)",
+  "world_home": "cafe",
+  "families": [
+    "E3-II",
+    "E5-II",
+    "E1-II",
+    "E4-II"
+  ],
+  "topic_ids": [
+    "mt_4A7FYmvVhA",
+    "mt_4GiE83rJF_",
+    "mt_4IxR66uGLc",
+    "mt_DVSHx3YMkN",
+    "mt_Hqz5y_tWz2",
+    "mt_OlhMP7ShFT",
+    "mt_V-ldQp56bF",
+    "mt_YNe6siFTFq",
+    "mt_ZBMcX2oRor",
+    "mt_aClzPBiS9k",
+    "mt_gR5_n99Ntt",
+    "mt_t06dHX2ZYw",
+    "mt_tIi6L1n7kF",
+    "mt_ujwtRoYJ34",
+    "mt_xsk3iuNVVI",
+    "mt_ylFTYS80d1"
+  ],
+  "five_tests": {
+    "need": {
+      "status": "met",
+      "evidence": "Story Loft rehearsals bring townsfolk and puppets together for seasonal performances above the cafe.",
+      "path": "dist/world/loft.mjs"
+    },
+    "handle": {
+      "status": "met",
+      "evidence": "Stage cue swapping, line selection, and playback run live in loft.mjs; poetry stanzas and multi-actor scripts await merge.",
+      "path": "dist/world/loft-core.mjs"
+    },
+    "demonstration": {
+      "status": "met",
+      "evidence": "Mira separate 3-step rehearsal demonstration (#loft-demo) runs without altering the player live cue strip.",
+      "path": "dist/world/loft.mjs"
+    },
+    "different_use": {
+      "status": "met",
+      "evidence": "Revisits the same cue controls with Bramble magpie as guest performer after offering the show.",
+      "path": "dist/world/loft.mjs"
+    },
+    "lasts": {
+      "status": "met",
+      "evidence": "Offering the show sets round.story.show = true across sleep and offline reload.",
+      "path": "dist/world/loft.mjs"
+    }
+  },
+  "open_questions": [
+    "Story Loft stage rehearsal is live (dist/world/loft.mjs) with Ink dialogue wiring landing under Spec 682; confirm which Summer Show poem/performance cards fold in next."
+  ]
+}

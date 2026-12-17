@@ -1,0 +1,57 @@
+{
+  "inventory_id": "pack-155",
+  "spec": "docs/specs/155-question-bench.md",
+  "pins": {
+    "main": "2f03f7be78d094cb668219be70e11b3aa0267d1e",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "verdict": "fold",
+  "slice": "Act I S1 The Question Bench slice at farm (Observe and record: Question Bench: simple asking/observing (Act I\u2013II) through testing & changing your mind (Act IV\u2013V))",
+  "world_home": "farm",
+  "families": [
+    "S1-I"
+  ],
+  "topic_ids": [
+    "mt_1GVAmcwAiO",
+    "mt_7IFpDVNsmt",
+    "mt_7VrR1GzhrN",
+    "mt_ArVBEpMAPk",
+    "mt_Hw70LI5xza",
+    "mt_Psun-u_lPf",
+    "mt_QrVF5n7vci",
+    "mt_X0Tr8IYaEd",
+    "mt_XirhnAB6Ye",
+    "mt_YHsUhi4Prc",
+    "mt_auJqTemMpI",
+    "mt_eoPcc4nrBE",
+    "mt_obF-6VYRya",
+    "mt_qgb76wHN2X"
+  ],
+  "five_tests": {
+    "need": {
+      "status": "met",
+      "evidence": "The Question Bench: Spec 49's Act V asks the learner to originate a project: choose an intention, find a knowledge gap, plan an inquiry, make a first version, meet evidence, revise. It also says an open project \"cannot stand in for...",
+      "path": "docs/specs/155-question-bench.md"
+    },
+    "handle": {
+      "status": "met",
+      "evidence": "Observe and record design in spec: - (a) From wonder to question. Six Wonder Board slips; tap one, then a mat: Watch it, Try it, Look it up or ask, Evidence can't settle it. Slips move back freely. The sharpening frame takes one...",
+      "path": "docs/specs/155-question-bench.md"
+    },
+    "demonstration": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no built world slice yet supplies an optional worked example preserving the child's draft per Spec 666."
+    },
+    "different_use": {
+      "status": "missing",
+      "evidence": "Proposal pack only; companion world slice at farm and revisits (Act II, Act IV, Act V) are not yet built."
+    },
+    "lasts": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no farm world persistence or next-day neighbour reaction is built yet."
+    }
+  },
+  "open_questions": [
+    "Confirm farm stop placement and Act I entry under carrier 'Observe and record' (planned revisits: Act II, Act IV, Act V)."
+  ]
+}

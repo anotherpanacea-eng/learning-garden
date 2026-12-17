@@ -1,0 +1,57 @@
+{
+  "inventory_id": "pack-145",
+  "spec": "docs/specs/145-bakers-window.md",
+  "pins": {
+    "main": "2f03f7be78d094cb668219be70e11b3aa0267d1e",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "verdict": "fold",
+  "slice": "Act I S5 The Baker's Window slice at cafe (Pour, combine or pay: Baker\u2019s Window: reversible vs irreversible changes during baking)",
+  "world_home": "cafe",
+  "families": [
+    "S5-I"
+  ],
+  "topic_ids": [
+    "mt_1JFUNQDwAJ",
+    "mt_2b6CB0w3Yx",
+    "mt_Ge4Wtg6QMM",
+    "mt_Mf-T-fYRLX",
+    "mt_Pl-nsjYGZ3",
+    "mt_Qkewo5M3_c",
+    "mt_SwaNNdm_Ks",
+    "mt_UKmtuAsSLN",
+    "mt_YQkUdIHO8L",
+    "mt_ahSqW_kK1b",
+    "mt_ehC1wsdmUz",
+    "mt_htAYR-iCFF",
+    "mt_rbPioPELM1",
+    "mt_ylruY6VhOf"
+  ],
+  "five_tests": {
+    "need": {
+      "status": "met",
+      "evidence": "The Baker's Window: The strand map lists \"material properties, mixtures and reversible/irreversible changes\" as missing (strand map \u00a714), and S5 (Matter and materials, 40 source topics in the pinned Marble map) has only the Water Lab's...",
+      "path": "docs/specs/145-bakers-window.md"
+    },
+    "handle": {
+      "status": "met",
+      "evidence": "Pour, combine or pay design in spec: Every screen shows the line: These are simplified pictures. Real materials can behave differently. The bench has no score, timer, lock or mastery label.",
+      "path": "docs/specs/145-bakers-window.md"
+    },
+    "demonstration": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no built world slice yet supplies an optional worked example preserving the child's draft per Spec 666."
+    },
+    "different_use": {
+      "status": "missing",
+      "evidence": "Proposal pack only; companion world slice at cafe and revisits (Act II) are not yet built."
+    },
+    "lasts": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no cafe world persistence or next-day neighbour reaction is built yet."
+    }
+  },
+  "open_questions": [
+    "Confirm cafe stop placement and Act I entry under carrier 'Pour, combine or pay' (planned revisits: Act II)."
+  ]
+}

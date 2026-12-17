@@ -1,0 +1,57 @@
+{
+  "inventory_id": "pack-251",
+  "spec": "docs/specs/251-dots-first-postcards.md",
+  "pins": {
+    "main": "2f03f7be78d094cb668219be70e11b3aa0267d1e",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "verdict": "fold",
+  "slice": "Act I E1 Dot's First Postcards slice at farm (Inspect a source: Dot\u2019s First Postcards: spacing, capitals & first sentences)",
+  "world_home": "farm",
+  "families": [
+    "E1-I",
+    "E2-I"
+  ],
+  "topic_ids": [
+    "mt_AhfyJoTQtY",
+    "mt_BhYJZUsErp",
+    "mt_DMvKfP4uGC",
+    "mt_EqXlZfB4jp",
+    "mt_H7DquwQi_F",
+    "mt_Jq0MjURrRC",
+    "mt_N8CpN1EJrP",
+    "mt_QEr24lqzvH",
+    "mt_TfOiog-ALs",
+    "mt_WBfj79OqXz",
+    "mt_frDIaXzWbx",
+    "mt_of2GggtxFl",
+    "mt_uM6q_KBWKy"
+  ],
+  "five_tests": {
+    "need": {
+      "status": "met",
+      "evidence": "Dot's First Postcards: The pack's seven pinned targets sit in three Marble domains (Grammar & Punctuation, Handwriting & Transcription, Spelling & Word Study). None is a spec target on main; all seven are \"not yet mapped\" in...",
+      "path": "docs/specs/251-dots-first-postcards.md"
+    },
+    "handle": {
+      "status": "met",
+      "evidence": "Inspect a source design in spec: Every screen: Writing happens on paper, with a grown-up. The screen only shows. Nothing you write is saved. No score, timer, lock or mastery label. Drags have tap equivalents; targets are at least 44 px;...",
+      "path": "docs/specs/251-dots-first-postcards.md"
+    },
+    "demonstration": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no built world slice yet supplies an optional worked example preserving the child's draft per Spec 666."
+    },
+    "different_use": {
+      "status": "missing",
+      "evidence": "Proposal pack only; companion world slice at farm and revisits (Act II) are not yet built."
+    },
+    "lasts": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no farm world persistence or next-day neighbour reaction is built yet."
+    }
+  },
+  "open_questions": [
+    "Confirm farm stop placement and Act I entry under carrier 'Inspect a source' (planned revisits: Act II)."
+  ]
+}

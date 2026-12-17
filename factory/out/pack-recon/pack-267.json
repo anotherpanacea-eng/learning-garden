@@ -1,0 +1,50 @@
+{
+  "inventory_id": "pack-267",
+  "spec": "docs/specs/267-lending-shelf.md",
+  "pins": {
+    "main": "2f03f7be78d094cb668219be70e11b3aa0267d1e",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "verdict": "fold",
+  "slice": "Act II E3 The Lending Shelf slice at ferry (Inspect a source: Lending Shelf: recommending & comparing two books on one topic)",
+  "world_home": "ferry",
+  "families": [
+    "E3-II"
+  ],
+  "topic_ids": [
+    "mt_0MfpLj0Uhb",
+    "mt_9k1qcpvVi_",
+    "mt_jO0gHMk7Ti",
+    "mt_sUVOS2jH3J",
+    "mt_tX0R4-4WXy",
+    "mt_thsY1ZesaU",
+    "mt_yHQacItlhf"
+  ],
+  "five_tests": {
+    "need": {
+      "status": "met",
+      "evidence": "The Lending Shelf: All five targets are \"not yet mapped\" in curriculum/topic-coverage.csv and named in no spec on main: Discussing Texts as a Group (mtthsY1ZesaU, earlier band), Recommending Books (mt0MfpLj0Uhb, 9-10), Comparing Books...",
+      "path": "docs/specs/267-lending-shelf.md"
+    },
+    "handle": {
+      "status": "met",
+      "evidence": "Inspect a source design in spec: Every screen: Pick a book, talk about a book, or help a friend find one. Nothing here counts what you read. No score, timer, lock or mastery label. Drags have tap equivalents. Every item shows the book...",
+      "path": "docs/specs/267-lending-shelf.md"
+    },
+    "demonstration": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no built world slice yet supplies an optional worked example preserving the child's draft per Spec 666."
+    },
+    "different_use": {
+      "status": "missing",
+      "evidence": "Proposal pack only; companion world slice at ferry and revisits (Act IV) are not yet built."
+    },
+    "lasts": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no ferry world persistence or next-day neighbour reaction is built yet."
+    }
+  },
+  "open_questions": [
+    "Confirm ferry stop placement and Act II entry under carrier 'Inspect a source' (planned revisits: Act IV)."
+  ]
+}

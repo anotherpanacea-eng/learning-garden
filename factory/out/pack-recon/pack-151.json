@@ -1,0 +1,57 @@
+{
+  "inventory_id": "pack-151",
+  "spec": "docs/specs/151-meadow-comes-back.md",
+  "pins": {
+    "main": "2f03f7be78d094cb668219be70e11b3aa0267d1e",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "verdict": "fold",
+  "slice": "Act I S3 The Meadow Comes Back slice at marsh (Observe and record: Meadow Comes Back: flooded water-meadow survey across recovery)",
+  "world_home": "marsh",
+  "families": [
+    "S3-I",
+    "S2-I"
+  ],
+  "topic_ids": [
+    "mt_0ajzcoKAKw",
+    "mt_7e-lG7YOWa",
+    "mt_BOG5zRYtQz",
+    "mt_M7XhBBzYof",
+    "mt_Sa48W7KXB5",
+    "mt_URTJbS3hhs",
+    "mt_Wyd-l-6H7G",
+    "mt_YB0qF5KX9C",
+    "mt_cM8YS6NXqi",
+    "mt_oB-L8EVdIP",
+    "mt_uVaS12lN1i",
+    "mt_xSs0xAd6i1",
+    "mt_zexbopQjG0"
+  ],
+  "five_tests": {
+    "need": {
+      "status": "met",
+      "evidence": "The Meadow Comes Back: The Living Garden already teaches habitats and needs (specs 28, 29, 30), one food arrow at living/food (66) and a small branching picture at living/fork (88). Spec 88 stops short of webs, decomposers and removal...",
+      "path": "docs/specs/151-meadow-comes-back.md"
+    },
+    "handle": {
+      "status": "met",
+      "evidence": "Observe and record design in spec: Survey (Survey). A top-down picture of the 10 \u00d7 10 survey square for each of five visits (tap a visit tab), plus the lawn square beside it. Each visit shows bare small squares shaded, a \"kinds of...",
+      "path": "docs/specs/151-meadow-comes-back.md"
+    },
+    "demonstration": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no built world slice yet supplies an optional worked example preserving the child's draft per Spec 666."
+    },
+    "different_use": {
+      "status": "missing",
+      "evidence": "Proposal pack only; companion world slice at marsh and revisits (Act II, Act IV) are not yet built."
+    },
+    "lasts": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no marsh world persistence or next-day neighbour reaction is built yet."
+    }
+  },
+  "open_questions": [
+    "Confirm marsh stop placement and Act I entry under carrier 'Observe and record' (planned revisits: Act II, Act IV)."
+  ]
+}

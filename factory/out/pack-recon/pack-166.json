@@ -1,0 +1,52 @@
+{
+  "inventory_id": "pack-166",
+  "spec": "docs/specs/166-valley-animal-book.md",
+  "pins": {
+    "main": "2f03f7be78d094cb668219be70e11b3aa0267d1e",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "verdict": "fold",
+  "slice": "Act I S3 The Valley Animal Book slice at farm (Observe and record: Valley Animal Book: local homes, nocturnal life & care after the storm)",
+  "world_home": "farm",
+  "families": [
+    "S3-I"
+  ],
+  "topic_ids": [
+    "mt_5S4byWDX6n",
+    "mt_CBxOcjh69x",
+    "mt_EaWjCyn8W2",
+    "mt_V_wIdRZLsG",
+    "mt_muxjw0fxxN",
+    "mt_oLHXfLujmh",
+    "mt_pWwV_8OgXD",
+    "mt_v3Vz_Pgjjv",
+    "mt_wHN14Unk7h"
+  ],
+  "five_tests": {
+    "need": {
+      "status": "met",
+      "evidence": "The Valley Animal Book: Animals of the World has 28 pinned topics and no declared reference in curriculum/topic-coverage.csv. Draft 144 claims Animals Everywhere and Migration; drafts 150, 151 and 161 own insects and the waggle dance,...",
+      "path": "docs/specs/166-valley-animal-book.md"
+    },
+    "handle": {
+      "status": "met",
+      "evidence": "Observe and record design in spec: (a) Home Finder. Eight animal cards, eight home cutaways (Sprout set: four). Tap an animal, then a home. A match opens the cutaway (animal inside, young where that home raises them) and asks What does...",
+      "path": "docs/specs/166-valley-animal-book.md"
+    },
+    "demonstration": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no built world slice yet supplies an optional worked example preserving the child's draft per Spec 666."
+    },
+    "different_use": {
+      "status": "missing",
+      "evidence": "Proposal pack only; companion world slice at farm and revisits (Act II, Act III) are not yet built."
+    },
+    "lasts": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no farm world persistence or next-day neighbour reaction is built yet."
+    }
+  },
+  "open_questions": [
+    "Confirm farm stop placement and Act I entry under carrier 'Observe and record' (planned revisits: Act II, Act III)."
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "inventory_id": "pack-230",
+  "spec": "docs/specs/230-small-and-many.md",
+  "pins": {
+    "main": "2f03f7be78d094cb668219be70e11b3aa0267d1e",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "verdict": "fold",
+  "slice": "Act II S3 Small and Many slice at woods (Observe and record: Small and Many: minibeasts & insects in the valley)",
+  "world_home": "woods",
+  "families": [
+    "S3-II",
+    "S2-II"
+  ],
+  "topic_ids": [
+    "mt_07Geg7LITa",
+    "mt_4vHa3I5bNj",
+    "mt_5_Zr9xXDNH",
+    "mt_7_XXh9NCp0",
+    "mt_BI6oGIO-xM",
+    "mt_LTb0ZReMR2",
+    "mt_M7YrfAZk8u",
+    "mt_Oz8yNPNtub",
+    "mt_R7LEuZjTmx",
+    "mt_WNBHZ1d94L",
+    "mt_oNWXXAn3cn",
+    "mt_v3Vz_Pgjjv",
+    "mt_wWpa5fFDZP",
+    "mt_yR1moI5kX1",
+    "mt_zir5yyAzUB"
+  ],
+  "five_tests": {
+    "need": {
+      "status": "met",
+      "evidence": "Small and Many: Of the 22 pinned Insects & Minibeasts topics, specs 62, 65, 116 and 150 hold the leg key, one butterfly's stages, the garden key and the insect body plan, life cycles, hive, dance, pollen path, camouflage and threats....",
+      "path": "docs/specs/230-small-and-many.md"
+    },
+    "handle": {
+      "status": "met",
+      "evidence": "Observe and record design in spec: Every screen with a model says \"A made-up model\" and its model line. No score, timer, lock or mastery label. Drags have tap equivalents. (a) Under the Log. Lift and Look: a garden cross-section with...",
+      "path": "docs/specs/230-small-and-many.md"
+    },
+    "demonstration": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no built world slice yet supplies an optional worked example preserving the child's draft per Spec 666."
+    },
+    "different_use": {
+      "status": "missing",
+      "evidence": "Proposal pack only; companion world slice at woods and revisits (Act III) are not yet built."
+    },
+    "lasts": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no woods world persistence or next-day neighbour reaction is built yet."
+    }
+  },
+  "open_questions": [
+    "Confirm woods stop placement and Act II entry under carrier 'Observe and record' (planned revisits: Act III)."
+  ]
+}

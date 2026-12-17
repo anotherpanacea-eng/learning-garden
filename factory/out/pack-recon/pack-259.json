@@ -1,0 +1,52 @@
+{
+  "inventory_id": "pack-259",
+  "spec": "docs/specs/259-word-stall.md",
+  "pins": {
+    "main": "2f03f7be78d094cb668219be70e11b3aa0267d1e",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "verdict": "keep",
+  "world_home": null,
+  "families": [
+    "E2-II",
+    "E4-II"
+  ],
+  "topic_ids": [
+    "mt_6-MYToNZ39",
+    "mt_E5YbLvMgLL",
+    "mt_FGCFUCqJBB",
+    "mt_LMX-nZETLM",
+    "mt_NP101Zl-4g",
+    "mt_VLu59hpQ4T",
+    "mt_f_dMmvzxwo",
+    "mt_oL9s_bufDp",
+    "mt_saW7PxtPxw"
+  ],
+  "five_tests": {
+    "need": {
+      "status": "met",
+      "evidence": "The Word Stall: Vocabulary has 21 pinned topics and two named on main. All eight targets below are \"not yet mapped\" in curriculum/topic-coverage.csv. Strand E2 (six-act strands) asks for familiar word meanings in E2-I and precise...",
+      "path": "docs/specs/259-word-stall.md"
+    },
+    "handle": {
+      "status": "met",
+      "evidence": "Library (E2 Vocabulary) design in spec: Every bench shows: Words can fit more than one way. Tap Why? to see the reason. No score, timer, lock or mastery label. Drags have tap equivalents. Words are not bought: the stall's rule is take...",
+      "path": "docs/specs/259-word-stall.md"
+    },
+    "demonstration": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no built Library or world slice yet supplies an optional worked example that preserves the child's draft per Spec 666."
+    },
+    "different_use": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no companion slice currently supplies a second context or return check."
+    },
+    "lasts": {
+      "status": "missing",
+      "evidence": "Library-surface activity keeps separate Library state and leaves no world-town consequence."
+    }
+  },
+  "open_questions": [
+    "six-act-pack-map.json places The Word Stall on the Library surface (Library (E2 Vocabulary)) with revisits [Act III]; confirm keeping Library-only vs adding a light world invitation."
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "inventory_id": "pack-209",
+  "spec": "docs/specs/209-market-till.md",
+  "pins": {
+    "main": "2f03f7be78d094cb668219be70e11b3aa0267d1e",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "verdict": "fold",
+  "slice": "Act I M5 Market Till slice at cafe (Pour, combine or pay: Market Till: coins, bills, making change & best buys)",
+  "world_home": "cafe",
+  "families": [
+    "M5-I",
+    "M7-I",
+    "M1-I"
+  ],
+  "topic_ids": [
+    "mt_3tz3Otap5j",
+    "mt_6J1wmCWf41",
+    "mt_6_O6THdEDK",
+    "mt_6oxQPNLHNv",
+    "mt_AF2BeFQwfX",
+    "mt_cPZwlUk8Nd",
+    "mt_f67qGDhyfi",
+    "mt_iQYPw8bMfN",
+    "mt_mFJ-2ZF6Tk",
+    "mt_pbuhUQJjtt",
+    "mt_zuKAX6lcYR"
+  ],
+  "five_tests": {
+    "need": {
+      "status": "met",
+      "evidence": "Market Till: Money is partly built. Spec 57 (Coin Counter, workshop/coins, main) teaches four labeled US coins, coin count versus value, and two ways to pay one price up to 25\u00a2; it rules out dollars, decimals, notes and change. Spec...",
+      "path": "docs/specs/209-market-till.md"
+    },
+    "handle": {
+      "status": "met",
+      "evidence": "Pour, combine or pay design in spec: Coins are spec 57's original schematic coins (penny 1\u00a2, nickel 5\u00a2, dime 10\u00a2, quarter 25\u00a2), reused through its exported pure helpers; bills are new original drawings ($1, $5, $10, $20), each labeled...",
+      "path": "docs/specs/209-market-till.md"
+    },
+    "demonstration": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no built world slice yet supplies an optional worked example preserving the child's draft per Spec 666."
+    },
+    "different_use": {
+      "status": "missing",
+      "evidence": "Proposal pack only; companion world slice at cafe and revisits (Act II) are not yet built."
+    },
+    "lasts": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no cafe world persistence or next-day neighbour reaction is built yet."
+    }
+  },
+  "open_questions": [
+    "Confirm cafe stop placement and Act I entry under carrier 'Pour, combine or pay' (planned revisits: Act II)."
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "inventory_id": "pack-203",
+  "spec": "docs/specs/203-reading-the-record.md",
+  "pins": {
+    "main": "2f03f7be78d094cb668219be70e11b3aa0267d1e",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "verdict": "fold",
+  "slice": "Act II M6 Reading the Record slice at mill (Observe and record: Reading the Record: sorting, tables, charts & scatter graphs)",
+  "world_home": "mill",
+  "families": [
+    "M6-II",
+    "M5-II"
+  ],
+  "topic_ids": [
+    "mt_1VSfm9yiLn",
+    "mt_42QD6nYjiZ",
+    "mt_8atyuvPUZc",
+    "mt_BdAeZJUOir",
+    "mt_Cg8VPguS_V",
+    "mt_ChjMU2GDJa",
+    "mt_Cqm8iy48UI",
+    "mt_H6LlpWgEYS",
+    "mt_XSXnTQoQ4l",
+    "mt_bESTSBB0wK",
+    "mt_e4x3l2JeLI",
+    "mt_eKJG-0eC6D",
+    "mt_fmm-P17Vka",
+    "mt_ghK1mnEstc",
+    "mt_mayItsxMUu",
+    "mt_oqziWKry-L",
+    "mt_r8XnXwRA6g",
+    "mt_u5HkSxZECM",
+    "mt_xppl18avyY",
+    "mt_ylXdiVRAYv"
+  ],
+  "five_tests": {
+    "need": {
+      "status": "met",
+      "evidence": "Reading the Record: Ten pinned Data & Statistics and Measurement topics have no reference and no claim: organizing and interpreting categorical data, reading tables and timetables, scaled bar graphs and line graphs for change, the full...",
+      "path": "docs/specs/203-reading-the-record.md"
+    },
+    "handle": {
+      "status": "met",
+      "evidence": "Observe and record design in spec: (a) Sorting Tray, model sort-tray-v1. Fifteen picture cards (6 shells, 4 buttons, 3 feathers, a spoon, a brass key) and baskets. A made-up model: fifteen authored finds; every find goes in exactly one...",
+      "path": "docs/specs/203-reading-the-record.md"
+    },
+    "demonstration": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no built world slice yet supplies an optional worked example preserving the child's draft per Spec 666."
+    },
+    "different_use": {
+      "status": "missing",
+      "evidence": "Proposal pack only; companion world slice at mill and revisits (Act IV, Act V) are not yet built."
+    },
+    "lasts": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no mill world persistence or next-day neighbour reaction is built yet."
+    }
+  },
+  "open_questions": [
+    "Confirm mill stop placement and Act II entry under carrier 'Observe and record' (planned revisits: Act IV, Act V)."
+  ]
+}

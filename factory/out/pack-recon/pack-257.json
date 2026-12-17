@@ -1,0 +1,55 @@
+{
+  "inventory_id": "pack-257",
+  "spec": "docs/specs/257-reshelving-the-library.md",
+  "pins": {
+    "main": "2f03f7be78d094cb668219be70e11b3aa0267d1e",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "verdict": "fold",
+  "slice": "Act I E3 Re-shelving the Library slice at ferry (Inspect a source: Re-shelving the Library: book parts, main topics & author purpose)",
+  "world_home": "ferry",
+  "families": [
+    "E3-I",
+    "E1-I"
+  ],
+  "topic_ids": [
+    "mt_1KCwbGvm1F",
+    "mt_OltpfaX7l6",
+    "mt_QCWWmDMYZR",
+    "mt_VEwM7ClYYE",
+    "mt_XeMZdf2Y9W",
+    "mt_ZhUuT__i2H",
+    "mt_aFvsj35QzC",
+    "mt_gZIo5oiBMt",
+    "mt_mLPEMpYb_R",
+    "mt_sMAcZW6vWM",
+    "mt_w4wKFP3jud"
+  ],
+  "five_tests": {
+    "need": {
+      "status": "met",
+      "evidence": "Re-shelving the Library: Reading Comprehension has 72 pinned topics; the build-out inventory found 53 named nowhere on main. All eight targets below are \"not yet mapped\" in curriculum/topic-coverage.csv and appear in no spec, companion...",
+      "path": "docs/specs/257-reshelving-the-library.md"
+    },
+    "handle": {
+      "status": "met",
+      "evidence": "Inspect a source design in spec: Every book screen offers read-aloud and the three lengths. No score, timer, lock or mastery label. Drags have tap equivalents; nothing is typed. - (a) The Wet Shelves (Sprout). Seven covers onto three...",
+      "path": "docs/specs/257-reshelving-the-library.md"
+    },
+    "demonstration": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no built world slice yet supplies an optional worked example preserving the child's draft per Spec 666."
+    },
+    "different_use": {
+      "status": "missing",
+      "evidence": "Proposal pack only; companion world slice at ferry and revisits (Act II) are not yet built."
+    },
+    "lasts": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no ferry world persistence or next-day neighbour reaction is built yet."
+    }
+  },
+  "open_questions": [
+    "Confirm ferry stop placement and Act I entry under carrier 'Inspect a source' (planned revisits: Act II)."
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "inventory_id": "pack-210",
+  "spec": "docs/specs/210-pairs-and-bonds.md",
+  "pins": {
+    "main": "2f03f7be78d094cb668219be70e11b3aa0267d1e",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "verdict": "keep",
+  "world_home": null,
+  "families": [
+    "M1-I",
+    "E1-I"
+  ],
+  "topic_ids": [
+    "mt_3e_PQxwC12",
+    "mt_7XcCG43ZZW",
+    "mt_8RmpkDxT9L",
+    "mt_9IzhGUZ30z",
+    "mt_AKAtWEwpcj",
+    "mt_OkSJfrmFb_",
+    "mt_OvyoRo47K-",
+    "mt_PgsHGYJMH-",
+    "mt_QCgbiVrwnp",
+    "mt_T76hKqXf0z",
+    "mt_THl9GLxwoL",
+    "mt_VAWV_l7J0D",
+    "mt_WcfaSfVT33",
+    "mt_Zx1xZM-RbX",
+    "mt__KHQttMde3",
+    "mt__h7hvT4tEb",
+    "mt__t4afSyZRm",
+    "mt__we2TDqnJx",
+    "mt_aHAM29nidj",
+    "mt_dmNvjroCPT",
+    "mt_e8CZ7E5qW7",
+    "mt_ehGS_uVSJv",
+    "mt_ezc2m_0dzN",
+    "mt_fR0UtsSREU",
+    "mt_ghF3Vv6taM",
+    "mt_m1W6nTQJ2b",
+    "mt_mr_Vk7FGzK",
+    "mt_nvdpxAJTBG",
+    "mt_oAK9GXSfqV",
+    "mt_oIzycTBeE4",
+    "mt_s2mfRBoTal",
+    "mt_yJmvUCCym7",
+    "mt_yqAL6O5i_v",
+    "mt_zuKAX6lcYR"
+  ],
+  "five_tests": {
+    "need": {
+      "status": "met",
+      "evidence": "Pairs and Bonds: Early number is the most built part of Learning Garden. The Number Garden's Picnic Clearing already asks 8 + 5 and 17 \u2212 8 by making ten (broad-content.mjs, specs 15-21 and 27); the gathering activity (spec 50) points...",
+      "path": "docs/specs/210-pairs-and-bonds.md"
+    },
+    "handle": {
+      "status": "met",
+      "evidence": "Library (M1/E1 Foundations) design in spec: (a) Duck Count, model duck-count-v1. Up to 20 ducks on the bank in one of four arrangements. A made-up model: a tapped duck moves to a nest and cannot be tapped again; arrangements are...",
+      "path": "docs/specs/210-pairs-and-bonds.md"
+    },
+    "demonstration": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no built Library or world slice yet supplies an optional worked example that preserves the child's draft per Spec 666."
+    },
+    "different_use": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no companion slice currently supplies a second context or return check."
+    },
+    "lasts": {
+      "status": "missing",
+      "evidence": "Library-surface activity keeps separate Library state and leaves no world-town consequence."
+    }
+  },
+  "open_questions": [
+    "six-act-pack-map.json places Pairs and Bonds on the Library surface (Library (M1/E1 Foundations)) with revisits [none]; confirm keeping Library-only vs adding a light world invitation."
+  ]
+}

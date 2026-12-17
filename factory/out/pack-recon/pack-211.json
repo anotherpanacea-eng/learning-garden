@@ -1,0 +1,65 @@
+{
+  "inventory_id": "pack-211",
+  "spec": "docs/specs/211-hundreds-house.md",
+  "pins": {
+    "main": "2f03f7be78d094cb668219be70e11b3aa0267d1e",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "verdict": "fold",
+  "slice": "Act I M1 The Hundreds House slice at farm (Pour, combine or pay: Hundreds House: place value to 1000)",
+  "world_home": "farm",
+  "families": [
+    "M1-I"
+  ],
+  "topic_ids": [
+    "mt_76SPWvdI7r",
+    "mt_8gy7uxRlF6",
+    "mt_9IzhGUZ30z",
+    "mt_9L3NQqgqRd",
+    "mt_AQcVRBddko",
+    "mt_M2v1A9OEuM",
+    "mt_M5PPDJStGm",
+    "mt_R2ccrI-nKD",
+    "mt_THl9GLxwoL",
+    "mt_U0waNfD8PB",
+    "mt_VFsuftfvYM",
+    "mt_XV0B4kWwqL",
+    "mt_aPBzD28_mT",
+    "mt_fR0UtsSREU",
+    "mt_izien3ZX51",
+    "mt_kJGCjnuelW",
+    "mt_kw7xmp68rU",
+    "mt_nvdpxAJTBG",
+    "mt_pAcaehday5",
+    "mt_r0VXbfAmsH",
+    "mt_x8TshvbbQT",
+    "mt_zfy1gOEewd"
+  ],
+  "five_tests": {
+    "need": {
+      "status": "met",
+      "evidence": "The Hundreds House: Number Representation & Place Value is the game's best-served math domain below 100: Bundle Exchange (numbers/exchange) wraps ten ones into a ten and back, and Write the Same Sum moves a pictured new ten into a...",
+      "path": "docs/specs/211-hundreds-house.md"
+    },
+    "handle": {
+      "status": "met",
+      "evidence": "Pour, combine or pay design in spec: (a) Packing Table, model packing-table-v1. A fixed collection of seed counters, packets and boxes. Pack ten seeds (recap of spec 53, one tap) and Pack ten packets, the new move: ten packet icons...",
+      "path": "docs/specs/211-hundreds-house.md"
+    },
+    "demonstration": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no built world slice yet supplies an optional worked example preserving the child's draft per Spec 666."
+    },
+    "different_use": {
+      "status": "missing",
+      "evidence": "Proposal pack only; companion world slice at farm and revisits (Act II) are not yet built."
+    },
+    "lasts": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no farm world persistence or next-day neighbour reaction is built yet."
+    }
+  },
+  "open_questions": [
+    "Confirm farm stop placement and Act I entry under carrier 'Pour, combine or pay' (planned revisits: Act II)."
+  ]
+}

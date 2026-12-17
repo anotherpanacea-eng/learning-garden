@@ -1,0 +1,86 @@
+{
+  "inventory_id": "pack-212",
+  "spec": "docs/specs/212-quick-sums.md",
+  "pins": {
+    "main": "2f03f7be78d094cb668219be70e11b3aa0267d1e",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "verdict": "keep",
+  "world_home": null,
+  "families": [
+    "M1-I",
+    "M5-I",
+    "M2-I"
+  ],
+  "topic_ids": [
+    "mt_-F_Lv_apzH",
+    "mt_5NwqN6pf_A",
+    "mt_AKAtWEwpcj",
+    "mt_CDa5AVakLE",
+    "mt_DLcEzmmj2r",
+    "mt_G3sVFQNCme",
+    "mt_Gag_h98jWP",
+    "mt_HFRYjTb-Z5",
+    "mt_HJTuIGHvcR",
+    "mt_I5j1ZWo2cn",
+    "mt_M1tnXqmYbn",
+    "mt_MWXPiaTnEu",
+    "mt_PpWSHA-0kv",
+    "mt_QaYfeVL-0C",
+    "mt_SrrsLiJkr3",
+    "mt_THl9GLxwoL",
+    "mt_TiQbi027PE",
+    "mt_UQnAFPs83F",
+    "mt_XuHmIn2xje",
+    "mt_Yw1_4Nfsql",
+    "mt_Zx1xZM-RbX",
+    "mt__t4afSyZRm",
+    "mt_aHQ9kNt3is",
+    "mt_aPBzD28_mT",
+    "mt_cChv2j_-Da",
+    "mt_ehGS_uVSJv",
+    "mt_ewmuMMPAzP",
+    "mt_glPPG-kTQY",
+    "mt_izien3ZX51",
+    "mt_jY7uf0Cb7o",
+    "mt_kw7xmp68rU",
+    "mt_m1W6nTQJ2b",
+    "mt_mpS-JK_p_m",
+    "mt_oDU_8zMZjp",
+    "mt_vmW2cb5c7A",
+    "mt_wzAZ8qFDc4",
+    "mt_xPqczp7zPX",
+    "mt_xWg0lI_gG4",
+    "mt_yTWxkzzoOZ",
+    "mt_zfy1gOEewd",
+    "mt_zuKAX6lcYR",
+    "mt_zxST3MarI9"
+  ],
+  "five_tests": {
+    "need": {
+      "status": "met",
+      "evidence": "Quick Sums: Addition and subtraction already have small, careful footholds: two-digit joining with one regrouped ten (spec 77), opening a ten to take away (spec 78), compare versus take-away with the same numbers (spec 91), and the...",
+      "path": "docs/specs/212-quick-sums.md"
+    },
+    "handle": {
+      "status": "met",
+      "evidence": "Library (M1 Fluency) design in spec: (a) Tally Pot, model tally-pot-v1. A clay pot with pebbles, and cloth bags that hold exactly ten. Buttons add or take a pebble or a bag; Bag up ten turns ten loose pebbles into one bag and Open a bag...",
+      "path": "docs/specs/212-quick-sums.md"
+    },
+    "demonstration": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no built Library or world slice yet supplies an optional worked example that preserves the child's draft per Spec 666."
+    },
+    "different_use": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no companion slice currently supplies a second context or return check."
+    },
+    "lasts": {
+      "status": "missing",
+      "evidence": "Library-surface activity keeps separate Library state and leaves no world-town consequence."
+    }
+  },
+  "open_questions": [
+    "six-act-pack-map.json places Quick Sums on the Library surface (Library (M1 Fluency)) with revisits [Act II, Act III]; confirm keeping Library-only vs adding a light world invitation."
+  ]
+}
