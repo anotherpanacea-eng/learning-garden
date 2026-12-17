@@ -23,17 +23,41 @@ def opening(page, url):
     return start
 
 
+def readable(page, selectors):
+    # Compare the text to the solid paper behind it, including the film captions.
+    def luminance(rgb):
+        def linear(c):
+            v = c / 255
+            return v / 12.92 if v <= .04045 else ((v + .055) / 1.055) ** 2.4
+        return sum(w * linear(c) for w, c in zip((.2126, .7152, .0722), rgb))
+
+    image, paper, inks = page.locator('#welcome').evaluate("""(d, selectors) => {
+        const rgb = color => color.match(/\\d+/g).map(Number);
+        return [getComputedStyle(d).backgroundImage, rgb(getComputedStyle(d).backgroundColor),
+                selectors.map(s => rgb(getComputedStyle(d.querySelector(s)).color))];
+    }""", selectors)
+    assert image == "none" and len(paper) == 3, (image, paper)
+    for selector, ink in zip(selectors, inks):
+        lo, hi = sorted((luminance(paper), luminance(ink)))
+        assert (hi + .05) / (lo + .05) >= 4.5, (selector, ink, paper)
+
+
 def film(page):
+    readable(page, ['#welcome-title', '#welcome-story', '#welcome-play strong', '#welcome-tip', '#welcome-save'])
     watch = page.locator('#watch-storm')
     watch.tap()
     play = page.locator('[data-storm=toggle]')
     expect(play).to_have_text('Pause')
+    expect(page.locator('.storm-stage canvas')).to_be_in_viewport(ratio=.99)
+    expect(page.locator('[data-storm=sound]')).to_be_in_viewport(ratio=.99)
+    assert page.locator('#welcome').evaluate('d => d.scrollWidth <= d.clientWidth')
     expect(page.locator('[data-storm=sound]')).to_have_text('Turn sound on')
     expect(page.locator('#storm-back')).to_be_in_viewport(ratio=.99)
     expect(page.locator('#storm-line')).to_contain_text('raindrop')
     page.wait_for_function("document.querySelector('[data-storm=prog]').style.width !== ''")
     play.tap()
     expect(play).to_have_text('Play')
+    readable(page, ['#storm-heading', '#storm-line', 'summary', 'details p'])
     clock = page.locator('[data-storm=prog]')
     held = clock.get_attribute('style')
     page.wait_for_timeout(150)
@@ -104,7 +128,7 @@ def check(browser, url):
     assert not farm['get_farms'](page)
 
     page.set_viewport_size({'width': 480, 'height': 320})
-    page.emulate_media(reduced_motion='reduce')
+    page.emulate_media(reduced_motion='reduce', color_scheme='dark')
     start = opening(page, url)
     still = canvas.evaluate(sample)
     page.wait_for_timeout(200)

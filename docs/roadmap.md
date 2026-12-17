@@ -110,6 +110,8 @@ Home now opens the world. The Willowbank Library opens the earlier After the Sto
 
 #### Willowbank on December 17
 
+[Opening and storm captions](https://github.com/anotherpanacea-eng/learning-garden/pull/718#issuecomment-7811541357) now pair light and dark backgrounds with contrasting text. Turning a phone sideways keeps the picture and sound controls in view.
+
 [Watch the storm](https://github.com/anotherpanacea-eng/learning-garden/pull/717#issuecomment-7810283077) on the title screen. The original film has captions and optional sound. If you already have a farm, enter the valley and choose **Help → Replay the opening** to find the film.
 
 [Teaching with the sound off](https://github.com/anotherpanacea-eng/learning-garden/pull/716#issuecomment-7808915077) keeps directions beside the things children move and brings feedback into view. Pip’s orders show their fractions, the storm song shows its notes and Dot distinguishes a zero from a missed check.

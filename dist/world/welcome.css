@@ -5,7 +5,12 @@
   overflow: auto;
   padding: 0;
   text-align: center;
-  background: radial-gradient(ellipse at 50% 50%, #fffbed, #fff0cc 81%, #ffdfaa);
+  /* Keep the paper and its ink together when a browser darkens the page. */
+  color-scheme: only light;
+  color: #352318;
+  background: #fff5dc;
+  --heading: #113f39;
+  --accent: #713918;
   border: 3px solid #553824;
   border-radius: 26px;
   box-shadow: inset 0 0 0 4px #ffde97, inset 0 0 0 6px #be8243, 0 12px 54px #162b3385;
@@ -26,26 +31,26 @@
   text-transform: uppercase;
   letter-spacing: .19em;
   font-weight: 800;
-  color: #85511e;
+  color: var(--accent);
   font-size: clamp(.74rem, 1.8vmin, .93rem);
 }
 #welcome h1 {
   font: bold clamp(1.9rem, 5.7vmin, 3.55rem)/1.07 Georgia, serif;
-  color: #164e49;
-  text-shadow: 0 2px #fff1cc;
+  color: var(--heading);
   letter-spacing: -.03em;
   margin: .12em 0 .28em;
 }
 #welcome p {
   font-size: clamp(.94rem, 2vmin, 1.1rem);
-  line-height: 1.38;
+  font-weight: 500;
+  line-height: 1.42;
   margin: .5em auto;
   max-width: 43ch;
   text-wrap: pretty;
 }
-#welcome-tip { color: #1d5047; font-weight: 600; }
+#welcome-tip { color: var(--heading); font-weight: 600; }
 #welcome button {
-  background: linear-gradient(#307867, #185549);
+  background: #14564b;
   color: #fff9de;
   border: 2px solid #133d38;
   box-shadow: 0 3px #113834, inset 0 0 0 2px #edce84;
@@ -77,8 +82,11 @@
   box-shadow: 0 3px 7px #2f210777; padding-inline: 15px;
 }
 #watch-storm span, #watch-storm small { color: #ffdc8d; }
-#welcome #watch-storm:focus-visible { outline-color: white; }
-#welcome #welcome-play strong { color: #7b371e; }
+#welcome #watch-storm:focus-visible {
+  outline-color: #113f39;
+  box-shadow: 0 0 0 6px #fff6df;
+}
+#welcome #welcome-play strong { color: var(--accent); }
 #welcome #welcome-tip {
   border-top: 1px solid #d8ac6a; padding-top: .42em; font-size: .95rem;
 }
@@ -89,17 +97,28 @@
   max-height: none; border-radius: 16px; margin: 0 auto;
 }
 .storm-reading { padding: 4px; }
-.storm-reading h2 { font: bold clamp(1.2rem, 4vmin, 1.85rem)/1.1 Georgia, serif; color: var(--deep); margin: .25em 0; }
+.storm-reading h2 { font: bold clamp(1.2rem, 4vmin, 1.85rem)/1.1 Georgia, serif; color: var(--heading); margin: .25em 0; }
 #welcome #storm-line { min-height: 2.7em; margin: .25em auto; }
 .storm-controls { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 4px 10px; max-width: 330px; margin: auto; }
 .storm-track { height: 6px; background: #e7c896; border-radius: 8px; overflow: hidden; }
 .storm-track i { height: 100%; display: block; width: 0; background: #176054; }
 [data-storm=time] { font-size: .9rem; font-variant-numeric: tabular-nums; }
 #welcome #storm-back { color: var(--deep); background: #fff8dc; margin-top: 8px; }
-.storm-reading summary { display: grid; place-items: center; min-height: 44px; color: #673911; font-weight: bold; text-decoration: underline; cursor: pointer; }
+.storm-reading summary { display: grid; place-items: center; min-height: 44px; color: var(--accent); font-weight: bold; text-decoration: underline; cursor: pointer; }
 .storm-reading details p { text-align: left; }
+@media (prefers-color-scheme: dark) {
+  #welcome {
+    color-scheme: only dark;
+    color: #fff6df;
+    background: #133733;
+    --heading: #c7f9e6;
+    --accent: #ffda91;
+  }
+  #welcome button { border-color: #f7cb78; }
+  #welcome :focus-visible { outline-color: #fff6df; }
+}
 @media (orientation: landscape) {
-  #welcome[data-film] { width: min(96vw, 1080px); }
+  #welcome[open][data-film] { width: min(96vw, 1080px); }
   .storm-screen { display: grid; grid-template-columns: minmax(0,1fr) minmax(250px,1fr); align-items: center; gap: 8px; }
   #welcome .storm-stage canvas { width: min(100%, 95svh - 28px); }
 }
