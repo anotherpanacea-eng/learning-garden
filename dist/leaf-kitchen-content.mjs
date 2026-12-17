@@ -26,7 +26,7 @@ export const leafKitchenCopy = {
   "previousStep": "Previous picture",
   "nextStep": "Next picture",
   "questions": "Try a question",
-  "questionsInstruction": "Use the model and any help you want. Each question is a chance to explain a contrast, not a grade.",
+  "questionsInstruction": "Use the model and any help you want. What’s different each time? How can you tell? There’s no grade.",
   "nextQuestion": "Another question",
   "tryAgain": "Choose another idea",
   "fits": "This fits the explanation.",

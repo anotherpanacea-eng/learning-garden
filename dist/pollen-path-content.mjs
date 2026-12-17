@@ -2,7 +2,7 @@
 export const pollenPathCopy = {
   entry: 'Follow a pollen path',
   title: 'Pollen Path',
-  intro: 'The town is planning a flower patch. Move a paper bee and follow the pollen marks.',
+  intro: 'The town is planning a flower patch. Move the paper bee and follow the pollen marks. Buzzing is up to you.',
   garden: 'Model garden',
   learn: 'See why',
   back: 'Back to Living Layers',

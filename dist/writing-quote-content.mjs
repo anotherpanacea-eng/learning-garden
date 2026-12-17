@@ -68,7 +68,7 @@ export const quotationTasks=[
 ];
 export const quotationCopy=Object.freeze({
  label:'Point and Quote',
- intro:'The librarian wants a short paragraph for someone who has not read the story. Build Dot’s paragraph, or choose any of the other drafts.',
+ intro:'The librarian needs a short paragraph for someone new to the story. Build Dot’s paragraph or choose another draft.',
  header:'A reader should be able to see what your story words show.',
  invitation:'Tell someone, or write on paper: Make a point about a story, choose exact words that help show it, and explain the connection. Ask a reader whether the words support your point. You can choose a different interpretation.',
  grownup:'This bench models a provided literary paragraph and choosing quotations for stated points. The point/quote/explanation pattern is one scaffold. Checks concern the stated task with provided material; they are guided/supported, not an assessment of independent literary reading, quotation accuracy in original writing, or composition. Familiar excerpts may recur. Original interpretation, paragraphs and alternative readings need a person. Other writing and evidence activities stay open; no chapter or skill is awarded here.',

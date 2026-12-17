@@ -14,7 +14,7 @@ const source = deepFreeze({
   "format": 1,
   "id": "pips-copy-1",
   "story": {
-    "hook": "Pip has a postcard for Léon. Read for meaning. Some words need changing. One can stay: choose its leave-it form.",
+    "hook": "Read Pip’s postcard to Léon for meaning. Some words need changing. One can stay just as Pip wrote it. Choose its leave-it form.",
     "short": [
       "Pip writes to Léon fast. Some words are mixed up with words that sound alike, or nearly alike. Meaning tells you which to choose."
     ],

@@ -7,7 +7,7 @@ export const spellingReaders=Object.freeze({
 });
 export const spellingCopy=Object.freeze({
  entry:'My own message',
- intro:'A message can help someone know what to do. Choose a reader, then tell or write it.',
+ intro:'Choose a reader. What do they need to do? Tell them in a message or write it down.',
  oral:'Tell your message to someone, or write it on paper. Your spoken or paper words are not recorded.',
  typed:'Your words stay in this explorer\'s notebook under your save settings. Notes downloads include them. Use pretend names.',
  earlier:'Your earlier words are waiting. Opening this turn does not replace them.',

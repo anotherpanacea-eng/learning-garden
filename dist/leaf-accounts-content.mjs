@@ -38,7 +38,7 @@ const cases={
  'leaf-light':{
   context:'A selected green leaf has cells with chloroplasts. In adequate light, those cells can use carbon dioxide and water to make sugars. Help explain where the matter comes from.',
   process:'Photosynthesis',location:'Photosynthesis in this example happens in chloroplasts.',
-  task:'Build a net photosynthesis summary. Which whole molecules belong on each side? Their kinds are given; you choose how many.',
+  task:'Build a net photosynthesis summary. The kinds of molecules are given. How many whole molecules belong on each side?',
   notice:'A net chemical summary, not a growing plant, a measured rate or a map of individual atoms.',
   about:'The net water amount leaves out water made and reused during the steps. Oxygen gas released in photosynthesis comes from water. This net equation does not show the route of each oxygen atom. Soil still supplies water and mineral nutrients; it is not simply irrelevant. The carbon in the sugars comes from carbon dioxide, not light.',
   returnQuestion:'Look at a selected leaf cell and a selected non-green root cell in Cell Studio. Which has chloroplasts? Why would that difference matter to this process? A drawing does not measure whether photosynthesis is happening.',

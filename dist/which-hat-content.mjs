@@ -30,7 +30,7 @@ export const hatSource={
   guided:'For Dot on peg 1, try blue: four fit. Add small: two fit. Add old: only Dot’s fits. Adding gold ribbon would leave none.',
   usual:'This follows the usual order: opinion, size, age, color, then hat. A ribbon phrase follows the noun.',
   other:'Your words still describe the same hats. Most speakers put opinion, size, age, then color before hat. Try moving a word and listen to the difference.',
-  goal:'One description, one requested hat. Dot can return it! Try another owner, or discover a shorter description.',
+  goal:'One description, one hat. Dot can give it back! Try a different owner or see if you can describe the hat in fewer words.',
   scaffold:'The rack and live count are always available to help. These observations do not measure independent reading or writing.',
   results:{none:'No hats fit every word. That is a discovery: look for two clues that cannot both fit.',several:'Several hats fit. Which useful detail could help the reader choose?',target:'Only the requested hat fits. This description does its job.',other:'One hat fits, but it is a different peg. Compare it with the owner’s requested hat.'}
  },

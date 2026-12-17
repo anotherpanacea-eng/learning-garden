@@ -8,7 +8,7 @@ export const springCases=freeze([
 ]);
 export const springCopy=freeze({
  title:'Spring Bench',entry:'Spring Bench: length or extra length?',
- intro:'Moss is planning a spring-return sign for the evening gathering. A spring can get longer and still come back. Which length tells us how much it changed?',
+ intro:'Moss wants a sign that springs back for the evening gathering. A spring can stretch and return. Which length tells you how much it changed?',
  modelNote:'These are made-up spring readings. We choose a pull, see a settled length, then remove the pull.',
  request:'Mark the extra length from the starting unloaded end. Your mark describes a length; it does not pull the spring.',
  key:'Length is the whole spring from ruler zero. Extension here is the extra length from its starting unloaded length.',
