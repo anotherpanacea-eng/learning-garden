@@ -139,7 +139,7 @@ def check(browser, url):
     assert not errors, errors
     page.close()
 
-    missing = browser.new_page(service_workers='block')
+    missing = browser.new_page(has_touch=True, service_workers='block')
     missing.route('**/storm-film.mjs', lambda r: r.abort())
     opening(missing, url)
     missing.locator('#watch-storm').tap()
