@@ -6,7 +6,7 @@
     "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
   },
   "verdict": "fold",
-  "slice": "Act III E2 The Exchange Manifest slice at vadoalto (Inspect a source: Exchange Manifest: lists, headings & clear informational layout)",
+  "slice": "Act III E2/E4 The Exchange Manifest at vadoalto (adapts #post/manifest onto Vadoalto's cargo manifest & market list bench: list colons/semicolons, clause-joining punctuation, titles/layout formatting, restricting commas)",
   "world_home": "vadoalto",
   "families": [
     "E2-III",
@@ -27,12 +27,12 @@
   "five_tests": {
     "need": {
       "status": "met",
-      "evidence": "The Exchange Manifest: Grammar & Punctuation has 75 pinned English topics and Writing Composition 38; none of this pack's six targets is named on main, and all are \"not yet mapped\" in curriculum/topic-coverage.csv. Strand E2 asks for...",
+      "evidence": "When Dot writes a comma-only shipping manifest that causes Pip to misload crate groupings, writers see why colons introduce formal lists, semicolons separate comma-containing loads, punctuation choices connect whole clauses, and italics vs quotes distinguish book vs article titles.",
       "path": "docs/specs/278-exchange-manifest.md"
     },
     "handle": {
       "status": "met",
-      "evidence": "Inspect a source design in spec: Every screen: Marks tell a reader where one thing ends and the next begins. Try any mark. Nothing here is scored. No score, timer, lock or mastery label. Drags have tap equivalents; tiles are at least 44...",
+      "evidence": "Slot colon, semicolon, comma, or empty tiles into shipping/market lists while Pip's crate loader packs one crate per boundary literally, test period/semicolon/colon/dash joins between clauses, format headings/bullets/tables coherently, and toggle italics/quotes on title cards.",
       "path": "docs/specs/278-exchange-manifest.md"
     },
     "demonstration": {
@@ -49,6 +49,6 @@
     }
   },
   "open_questions": [
-    "Confirm vadoalto stop placement and Act III entry under carrier 'Inspect a source' (planned revisits: Act IV)."
+    "Adapts #post/manifest onto Vadoalto's cargo exchange manifest (using dual market-list vs Act VI manifest scope) under Act III carrier 'Inspect a source' (planned revisits: Act IV)."
   ]
 }

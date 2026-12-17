@@ -6,7 +6,7 @@
     "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
   },
   "verdict": "fold",
-  "slice": "Act III M6 The Chance Window slice at farm (Observe and record: Chance Window: likelihood, 0-to-1 probability & sample spaces)",
+  "slice": "Act III M6/M3 The Chance Window at farm (back table of the Seed Stall overlooking the brook: 0-to-1 likelihood line, spinner fairness, favorable/total seed ratios, P(not A) complement bar, Venn overlap counts)",
   "world_home": "farm",
   "families": [
     "M6-III",
@@ -35,12 +35,12 @@
   "five_tests": {
     "need": {
       "status": "met",
-      "evidence": "The Chance Window: Learning Garden already has the Seed Stall (spec 87, numbers/seeds): a six-seed virtual bag, a prediction, short runs of draws with replacement and a careful \"six draws need not match\" message. Its source audit says...",
+      "evidence": "Building beyond Spec 87's simple six-seed draw stall, explorers need structured tools to place impossible-to-certain phrases on a 0-to-1 scale, test fair vs uneven spinners, turn seed bags into fraction/decimal/percent probabilities, check complement totals, and count Venn overlaps without double-counting.",
       "path": "docs/specs/202-chance-scale.md"
     },
     "handle": {
       "status": "met",
-      "evidence": "Observe and record design in spec: (a) Likelihood Line, model likely-line-v1. A long string across the window with five pegs: impossible, unlikely, even chance, likely, certain. Event cards (pictures for Sprout; seed bags with countable...",
+      "evidence": "Peg event cards and seed bags onto a five-label Likelihood Line with bag-vs-wish reason chips, drag spinner sectors and run 20-spin tallies, write favorable/total bag probabilities, cover P(not A) bars, and populate counted two-circle Venn diagrams and weather/seed tables.",
       "path": "docs/specs/202-chance-scale.md"
     },
     "demonstration": {
@@ -57,6 +57,6 @@
     }
   },
   "open_questions": [
-    "Confirm farm stop placement and Act III entry under carrier 'Observe and record' (planned revisits: Act V)."
+    "Confirm farm Seed Stall window placement (paired beside Spec 87's Seed Stall) and Act III entry under carrier 'Observe and record' (planned revisits: Act V)."
   ]
 }

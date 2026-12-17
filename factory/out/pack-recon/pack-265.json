@@ -6,7 +6,7 @@
     "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
   },
   "verdict": "fold",
-  "slice": "Act III E2 The Magpie Takes It Literally slice at cafe (Rehearse and project: Magpie Takes It Literally: figurative language, idioms & allusion)",
+  "slice": "Act III E2/E3 The Magpie Takes It Literally at cafe (adapts #riddles/magpie beside Willowbank café/Story Loft: literal vs figurative speech, cross-town idioms, simile vs metaphor, loaded connotation, situational irony)",
   "world_home": "cafe",
   "families": [
     "E2-III",
@@ -27,12 +27,12 @@
   "five_tests": {
     "need": {
       "status": "met",
-      "evidence": "The Magpie Takes It Literally: All eight targets are \"not yet mapped\" in curriculum/topic-coverage.csv and named nowhere under docs/ before the build-out plan: Expressive and Sensory Language (mtfL1Xz8ostr), Literal vs Figurative...",
+      "evidence": "Because Bramble's magpie hears every party phrase word-for-word, learners get a playful contrast to tell idioms and proverbs from literal statements, spot what similes/metaphors share, test allusions, unpack loaded poster metaphors into plain claims, and recognize irony.",
       "path": "docs/specs/265-magpie-takes-it-literally.md"
     },
     "handle": {
       "status": "met",
-      "evidence": "Rehearse and project design in spec: Every screen: The magpie hears the words. You can hear what people mean. No score, timer, lock or mastery label. Drags have tap equivalents. Every passage has a hear button; Spanish and French lines...",
+      "evidence": "Collect sensory lines into Sense Jars, match magpie literal cartoons to figurative meanings, pair parallel Spanish/French/English proverbs by shared meaning, sort similes/metaphors with shared-trait tiles, strip loaded images down to Plain Claims, and sort irony cases.",
       "path": "docs/specs/265-magpie-takes-it-literally.md"
     },
     "demonstration": {
@@ -49,6 +49,6 @@
     }
   },
   "open_questions": [
-    "Confirm cafe stop placement and Act III entry under carrier 'Rehearse and project' (planned revisits: Act IV)."
+    "Confirm cafe stop placement (adapting #riddles/magpie beside Story Loft / Riddles hub) and Act III entry under carrier 'Rehearse and project' (planned revisits: Act IV)."
   ]
 }

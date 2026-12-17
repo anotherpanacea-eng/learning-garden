@@ -6,7 +6,7 @@
     "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
   },
   "verdict": "fold",
-  "slice": "Act III S3 Animal Lives slice at saules (Observe and record: Animal Lives: behaviour, groups & ocean travellers)",
+  "slice": "Act III S3/S4 Animal Lives at saules (adapts #living/lives Animal Lives shelf to Les Saules high-ford lookout: scaled animal records, ocean backbone/gills key, herd vigilance tradeoff, symbiosis grid, animal-cognition controls, ocean migrations)",
   "world_home": "saules",
   "families": [
     "S3-III",
@@ -31,12 +31,12 @@
   "five_tests": {
     "need": {
       "status": "met",
-      "evidence": "Animal Lives: Animals of the World and Ocean Life are among the largest untouched science domains. Drafts already cover where animals live and migration by air (144), homes, signals and endangered species (166), mammal-or-fish, food...",
+      "evidence": "Hearing high-ford izards whistle on watch and seeing blue whale scale cards invites explorers to compare animals using fitting record categories, separate marine invertebrates from vertebrates by features, model herd look-up vs grazing tradeoffs, and test how animal thinking is studied.",
       "path": "docs/specs/231-animal-lives.md"
     },
     "handle": {
       "status": "met",
-      "evidence": "Observe and record design in spec: (a) Record Parade (Sprout). Six animal cut-outs and five familiar things (two school buses, an upstairs window, a car in town, a pencil, a nickel). Slide a thing beside an animal; a matching pair says...",
+      "evidence": "Slide familiar size comparisons beside animals in Record Parade, run ten marine animals through a three-question key, test 1/2/5/10 herd sizes on Lookout Meadow grass vs predator-watch trade-offs, classify symbiosis gains/losses, and assemble Claim-Evidence arguments.",
       "path": "docs/specs/231-animal-lives.md"
     },
     "demonstration": {
@@ -53,6 +53,6 @@
     }
   },
   "open_questions": [
-    "Confirm saules stop placement and Act III entry under carrier 'Observe and record' (planned revisits: Act IV)."
+    "Adapts #living/lives shelf to saules (Les Saules) for Act III whistling-izard high-ford continuity under carrier 'Observe and record' (planned revisits: Act IV)."
   ]
 }

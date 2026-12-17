@@ -6,7 +6,7 @@
     "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
   },
   "verdict": "fold",
-  "slice": "Act III S7 Reading the Sky Ahead slice at vadoalto (Observe and record: Reading the Sky Ahead: weather maps, Sun\u2019s engine & resilience)",
+  "slice": "Act III S7 Reading the Sky Ahead at vadoalto (adapts valley forecast room beside Vadoalto ridge pass: forecast chain, moving rain-band grid, unequal land/water warming, budgeted wind-strapping)",
   "world_home": "vadoalto",
   "families": [
     "S7-III"
@@ -30,12 +30,12 @@
   "five_tests": {
     "need": {
       "status": "met",
-      "evidence": "Reading the Sky Ahead: S7 (Earth, water, weather and hazards) has 30 Marble topics in Weather & Climate. Draft spec 140 (Hollis's Weather Station) now teaches instruments, the water cycle, and weather versus climate. Nothing teaches...",
+      "evidence": "After the valley storm, Willowbank and Vadoalto need to turn weather readings into calm forecasts, trace moving rain bands, see why uneven solar heating drives pressure winds, and choose wind straps within a real budget without expecting zero risk.",
       "path": "docs/specs/169-reading-the-sky-ahead.md"
     },
     "handle": {
       "status": "met",
-      "evidence": "Observe and record design in spec: (a) The forecast chain. A strip of four empty slots and four cards (drag or tap-to-place). Five tool cards open close-ups (station, balloon, radar, satellite, model), each with one job line. A history...",
+      "evidence": "Order the four-card forecast chain, step a rain band square-by-square across a valley grid (choosing what Pip packs calmly), test sand vs water heating & H/L pressure breezes, and strap a budget market stall roof against gusts 1 to 5.",
       "path": "docs/specs/169-reading-the-sky-ahead.md"
     },
     "demonstration": {
@@ -52,6 +52,6 @@
     }
   },
   "open_questions": [
-    "Confirm vadoalto stop placement and Act III entry under carrier 'Observe and record' (planned revisits: Act IV)."
+    "Confirm vadoalto ridge placement and Act III entry under carrier 'Observe and record' (planned revisits: Act IV)."
   ]
 }

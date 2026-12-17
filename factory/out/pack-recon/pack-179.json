@@ -6,7 +6,7 @@
     "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
   },
   "verdict": "fold",
-  "slice": "Act III S6 Where the Warmth Goes slice at mill (Pour, combine or pay: Where the Warmth Goes: sun, shade & heat transfer)",
+  "slice": "Act III S6/S7 Where the Warmth Goes at mill (adapts #science/warmth across Brook mill's cracked shutters and green awnings: sun vs shade warming, seasonal day length, bowling-green collisions, conduction/convection/radiation)",
   "world_home": "mill",
   "families": [
     "S6-III",
@@ -29,12 +29,12 @@
   "five_tests": {
     "need": {
       "status": "met",
-      "evidence": "Where the Warmth Goes: The Energy domain is the largest science gap in the map (six-act strands, S6). Drafts cover energy stores, friction and sources (147), insulation (153), thermal conductor as a property word (167), particles (168),...",
+      "evidence": "Cracked café shutters, sun-warmed apples under awnings, and bowls rolling on the green invite explorers to test why shade blocks solar warming, track how seasonal daylight shifts, count collision energy transfers, and follow conduction, convection, and radiation.",
       "path": "docs/specs/179-where-the-warmth-goes.md"
     },
     "handle": {
       "status": "met",
-      "evidence": "Pour, combine or pay design in spec: (a) Sun, Shade and Seasons. The market square at morning, midday and evening. Five objects (stone step, water trough, slate tile, pale linen, apples), each with a sunny and a shaded twin. Tap the...",
+      "evidence": "Compare sunny vs shaded twin objects across the day, build an Awning Builder canopy balancing Sun angle and canvas/net opacity, roll target collisions on a 10-token energy tally, and trace warmth moving from hot to cool across shutters and ovens.",
       "path": "docs/specs/179-where-the-warmth-goes.md"
     },
     "demonstration": {
@@ -51,6 +51,6 @@
     }
   },
   "open_questions": [
-    "Confirm mill stop placement and Act III entry under carrier 'Pour, combine or pay' (planned revisits: Act IV)."
+    "Adapts #science/warmth to Brook mill beside heat/energy benches and Act III entry under carrier 'Pour, combine or pay' (planned revisits: Act IV)."
   ]
 }

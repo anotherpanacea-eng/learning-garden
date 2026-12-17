@@ -6,7 +6,7 @@
     "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
   },
   "verdict": "fold",
-  "slice": "Act III S7 The Restless Ground slice at vadoalto (Measure and fit: Restless Ground: quakes, volcanoes & building safely (return to Pompeii in V before discussing eruptions))",
+  "slice": "Act III S7/S8 The Restless Ground at vadoalto (adapts #workshop/ground beside Nuria's market hall at Vadoalto: volcano viscosity, plate boundary motions, seismometer magnitudes, Watch Desk uncertainty, Shake Table)",
   "world_home": "vadoalto",
   "families": [
     "S7-III",
@@ -37,12 +37,12 @@
   "five_tests": {
     "need": {
       "status": "met",
-      "evidence": "The Restless Ground: Draft spec 139 teaches what the ground is (rock families, Earth's layers, plates, the Pyrenees collision, what quakes and volcanoes are, volcano status). The rest of Marble's Volcanoes & Earthquakes domain has no...",
+      "evidence": "When Wren finds an old 'Ground shivers' ledger column and Nuria builds Vadoalto's market hall, explorers need calm tools to distinguish magma/lava styles, measure magnitude vs intensity, read multi-signal volcano alerts, and brace structures with honest limits.",
       "path": "docs/specs/170-restless-ground.md"
     },
     "handle": {
       "status": "met",
-      "evidence": "Measure and fit design in spec: Host: the Storm Workshop, route workshop/ground, \"The Watch Table,\" beside spec 139's Rock Bench (workshop/rocks), which stays untouched; each links to the other. Reached from the Workshop hub, the Rock...",
+      "evidence": "Trace magma-to-lava paths in a volcano cutaway, mix Runny/Sticky and Low/High gas on Honey and Water eruptions, test plate-edge motions, run Shake Table braces within a 5-coin budget against Shakes 1 to 6, and balance Vadoalto's Plan Grid priorities.",
       "path": "docs/specs/170-restless-ground.md"
     },
     "demonstration": {
@@ -59,6 +59,6 @@
     }
   },
   "open_questions": [
-    "Confirm vadoalto stop placement and Act III entry under carrier 'Measure and fit' (planned revisits: Act IV, Act V)."
+    "Confirm vadoalto market-hall placement (paired beside Nuria's hall construction) and Act III entry under carrier 'Measure and fit' (planned revisits: Act IV, Act V)."
   ]
 }

@@ -27,12 +27,12 @@
   "five_tests": {
     "need": {
       "status": "met",
-      "evidence": "The Grafting Bench: Vocabulary has 21 pinned topics and two named on main; Grammar & Punctuation has 75 with 12 named. All five targets below are \"not yet mapped\" in curriculum/topic-coverage.csv. Strand E2 (six-act strands) asks for...",
+      "evidence": "Expanding beyond Word Garden's ten English bases, older readers need explicit strategies to tell true shared-root word families from false look-alikes, graft verb prefixes and suffixes, leverage Latin/Greek roots across Spanish/French cognates, and unpack unknown words.",
       "path": "docs/specs/266-grafting-bench.md"
     },
     "handle": {
       "status": "met",
-      "evidence": "Library (E1/E2 Morphology) design in spec: Every screen: Word parts are clues. A dictionary has the last word. No score, timer, lock or mastery label. Taps only; every join has a button equivalent. - (a) One Root, Many Shoots (Sprout,...",
+      "evidence": "Join shoot tiles onto rootstocks (sending look-alikes to a Not-this-family pot with reasons), graft verb prefixes (dis/de/mis/over/re) and verb-making suffixes (-ate/-ify/-ize), hang Spanish/French cousins beside Latin *port* stocks, and step a four-tool Unknown Word plan.",
       "path": "docs/specs/266-grafting-bench.md"
     },
     "demonstration": {
@@ -49,6 +49,7 @@
     }
   },
   "open_questions": [
-    "six-act-pack-map.json places The Grafting Bench on the Library surface (Library (E1/E2 Morphology)) with revisits [Act IV]; confirm keeping Library-only vs adding a light world invitation."
-  ]
+    "six-act-pack-map places The Grafting Bench on the Library surface (Library (E1/E2 Morphology)) with Act IV revisits; confirm keeping Library-only vs adding a light orchard-grafting invitation."
+  ],
+  "slice": "Library E1/E2 Morphology — The Grafting Bench at #words/roots (keep Library placement: word families vs look-alikes, verb prefixes/suffixes, Latin/Greek root families, Spanish/French drift, multi-sense dictionary)"
 }

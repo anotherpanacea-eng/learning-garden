@@ -6,7 +6,7 @@
     "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
   },
   "verdict": "fold",
-  "slice": "Act III E3 The Archive Reading Room slice at paris (Inspect a source: Archive Reading Room: comparing two texts on one flood)",
+  "slice": "Act III E3 The Archive Reading Room at paris (adapts #archive/reading beside live Paris 1910 Archive in dist/world/bookstall.mjs: text features, structure shapes, fact vs evidence/opinion, multi-source synthesis across 5 real flood folders)",
   "world_home": "paris",
   "families": [
     "E3-III"
@@ -33,12 +33,12 @@
   "five_tests": {
     "need": {
       "status": "met",
-      "evidence": "The Archive Reading Room: Reading Comprehension has 72 pinned topics; the 11 targets below are \"not yet mapped\" in curriculum/topic-coverage.csv and named nowhere on main. Strand E3 asks for main ideas, causal links and text features...",
+      "evidence": "Building past Spec 628's single Paris 1910 chronology at Travelers' Archive, nonfiction readers need structured tools across Paris, Valencia 1957, Room for the River, Marks on the Wall, and the Nile to decode text features, spot causal structures, verify claims, and synthesize two texts together.",
       "path": "docs/specs/270-archive-reading-room.md"
     },
     "handle": {
       "status": "met",
-      "evidence": "Inspect a source design in spec: Every history screen: A true thing from history. Willowbank is made up; these places are real. The chart says \"A made-up model.\" Reading length is the child's choice and is not recorded as support. No...",
+      "evidence": "Inspect headings/captions/gauges across five real flood folders, build Paris cause-and-effect chains, sort signal words across four text shapes side-by-side, separate fact/opinion/evidence on Gazette clips, and sort overlapping vs conflicting claims onto Two Texts Together trays.",
       "path": "docs/specs/270-archive-reading-room.md"
     },
     "demonstration": {
@@ -55,6 +55,6 @@
     }
   },
   "open_questions": [
-    "Confirm paris stop placement and Act III entry under carrier 'Inspect a source' (planned revisits: Act IV)."
+    "Confirm paris Archive stop placement (expanding beside live Spec 628 Paris 1910 Bookstall in dist/world/bookstall.mjs without modifying bookstall) and Act III entry under carrier 'Inspect a source' (planned revisits: Act IV)."
   ]
 }

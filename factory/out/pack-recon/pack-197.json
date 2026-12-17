@@ -6,7 +6,7 @@
     "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
   },
   "verdict": "fold",
-  "slice": "Act III M3 Joining Fractions slice at ribbon (Pour, combine or pay: Joining Fractions: common cuts, mixed numbers & fraction addition)",
+  "slice": "Act III M3 Joining Fractions at ribbon (Bramble's Ropewalk dye shed behind ribbon gate: equivalent split/group chains, whole-spool improper/mixed conversions, common-cut addition/subtraction)",
   "world_home": "ribbon",
   "families": [
     "M3-III",
@@ -36,12 +36,12 @@
   "five_tests": {
     "need": {
       "status": "met",
-      "evidence": "Joining Fractions: The garden already shows that one colored stretch can carry two names (specs 52, 70, 100: splits in two only, names supplied) and that same-size pieces can be joined on a tray (spec 103: supplied equations, one pass...",
+      "evidence": "Joining 3/8 m blue and 2/8 m gold bows for a chair leads Pip to add bottoms (`5/16`), prompting hands-on ribbons and spools that prove why equivalent splitting scales both terms, improper fractions pack into whole spools, and unlike fractions need a common cut.",
       "path": "docs/specs/197-joining-fractions.md"
     },
     "handle": {
       "status": "met",
-      "evidence": "Pour, combine or pay design in spec: (a) Split-and-Group Ribbon, model splitgroup-v1. One meter bar colored from 0 to a fixed brass flag, with an uncut reference strip above (spec 100's layout). Split every part into 2 / 3 / 4 and Group...",
+      "evidence": "Split and group a meter ribbon against an uncut reference (with Add-1 contrast warning), snap 1/b pieces into full whole spools on a 0 to 4 line, build decompositions on Joining Table, and pick shared denominators on Common Cut ribbons.",
       "path": "docs/specs/197-joining-fractions.md"
     },
     "demonstration": {
@@ -58,6 +58,6 @@
     }
   },
   "open_questions": [
-    "Confirm ribbon stop placement and Act III entry under carrier 'Pour, combine or pay' (planned revisits: Act IV)."
+    "Confirm ribbon gate / Ropewalk dye-shed placement alongside live ribbon-core/bow benches and Act III entry under carrier 'Pour, combine or pay' (planned revisits: Act IV)."
   ]
 }

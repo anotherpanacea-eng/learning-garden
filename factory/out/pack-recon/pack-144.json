@@ -6,7 +6,7 @@
     "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
   },
   "verdict": "fold",
-  "slice": "Act III S3 The Ways of the Birds slice at vadoalto (Observe and record: Ways of the Birds: migration over the mountains beyond Willow Bridge)",
+  "slice": "Act III S3/S4 The Ways of the Birds at vadoalto (Pyrenean autumn flyway pass above Vadoalto: bird feature key, flock tallies in tens, bar-chart scaling, flyway habitat stops)",
   "world_home": "vadoalto",
   "families": [
     "S3-III",
@@ -37,12 +37,12 @@
   "five_tests": {
     "need": {
       "status": "met",
-      "evidence": "The Ways of the Birds: The game has a minibeast key (spec 116), garden life stages and food links (specs 65, 66) and a body-clues key (spec 62). It has nothing yet on Animals of the World, Polar Regions or Rainforests in the Marble...",
+      "evidence": "Counting autumn flocks migrating over the high Pyrenean pass above Vadoalto asks learners to identify birds by observable silhouette and flight cues, track flocks without misreading chart scales, and see why birds traverse linked biomes.",
       "path": "docs/specs/144-ways-of-the-birds.md"
     },
     "handle": {
       "status": "met",
-      "evidence": "Observe and record design in spec: Host: a new Living Garden page, The Pass Watch, at living/pass, with an ordinary entry in the Living Garden hub and an invitation from the Post Office when a letter from Nuria arrives (Act III...",
+      "evidence": "Step a two-way feature key (including Go back / Not sure options) on animated sightings, tally single birds and +5/+10 flocks onto a counting board, scale bar charts (noting when 410 wood pigeons overflow the scale), and inspect flyway habitat stops.",
       "path": "docs/specs/144-ways-of-the-birds.md"
     },
     "demonstration": {
@@ -59,6 +59,6 @@
     }
   },
   "open_questions": [
-    "Confirm vadoalto stop placement and Act III entry under carrier 'Observe and record' (planned revisits: none)."
+    "Confirm vadoalto high-pass flyway placement and Act III entry under carrier 'Observe and record' (no scheduled later revisits)."
   ]
 }

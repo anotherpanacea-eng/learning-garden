@@ -6,7 +6,7 @@
     "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
   },
   "verdict": "fold",
-  "slice": "Act III S2 Like and Unlike slice at farm (Observe and record: Like and Unlike: life cycles, inheritance, variation & adaptation)",
+  "slice": "Act III S2/S3 Like and Unlike at farm (adapts #living/likeness across Hob's sheepfold and the farm's bean rows: shared life-cycle backbone, inherited vs picked-up traits, Bird's-eye Bark moth selection)",
   "world_home": "farm",
   "families": [
     "S2-III",
@@ -31,12 +31,12 @@
   "five_tests": {
     "need": {
       "status": "met",
-      "evidence": "Like and Unlike: Organisms & Life Processes has 63 pinned topics and one declared reference; every target below is \"not yet mapped\" in curriculum/topic-coverage.csv. Strand S3 asks for life cycles (S3-II) and adaptation (S3-III). Built...",
+      "evidence": "Noticing black and white lambs in one ewe's twin birth and shaded vs sunlit grafted apple trees invites explorers to compare life-cycle backbones, separate inherited traits from environmental or learned differences, and test natural selection on pale vs sooty mill bark.",
       "path": "docs/specs/161-like-and-unlike.md"
     },
     "handle": {
       "status": "met",
-      "evidence": "Observe and record design in spec: Every screen: These are simplified pictures. Real animals and plants vary. Models say \"A made-up model.\" No score, timer, lock or mastery label. Drags have tap equivalents. - (a) Four Rings. Place 4-5...",
+      "evidence": "Build four life-cycle rings (bean, sheep, hen, frog) and unroll them along one backbone strip, match and spot differences among offspring, plot 20 bean-pod lengths, sort Born With vs Picked Up traits, and run pale vs sooty Bird's-eye Bark moth selection.",
       "path": "docs/specs/161-like-and-unlike.md"
     },
     "demonstration": {
@@ -53,6 +53,6 @@
     }
   },
   "open_questions": [
-    "Confirm farm stop placement and Act III entry under carrier 'Observe and record' (planned revisits: Act V)."
+    "Confirm farm stop placement across the sheepfold and bean rows and Act III entry under carrier 'Observe and record' (planned revisits: Act V)."
   ]
 }

@@ -6,7 +6,7 @@
     "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
   },
   "verdict": "fold",
-  "slice": "Act III S7 How the Mountains Got Here slice at vadoalto (Measure and fit: How the Mountains Got Here: rocks, plates & Pyrenees beyond the valley)",
+  "slice": "Act III S7/S8 How the Mountains Got Here at vadoalto (adapts #workshop/rocks beside the Vadoalto mountain pass: three rock families, Hob's Cut vs overturned Bent Cliff, pebble rounding, slow uplift)",
   "world_home": "vadoalto",
   "families": [
     "S7-III",
@@ -41,12 +41,12 @@
   "five_tests": {
     "need": {
       "status": "met",
-      "evidence": "How the Mountains Got Here: The game has no Earth-science home. S7 (Earth, water, weather and hazards) has Bank Builder's erosion strips (draft spec 124) and the water models, but nothing on what the ground is made of. S8 (Deep time,...",
+      "evidence": "When Hob finds a nummulite coin stone on the high path and a storm cracks the millstone, explorers must tell rock families apart, trace bottom-to-top layers round overturned folds, and separate sudden landslides from million-year plate uplift.",
       "path": "docs/specs/139-how-the-mountains-got-here.md"
     },
     "handle": {
       "status": "met",
-      "evidence": "Measure and fit design in spec: Host: the Storm Workshop, route workshop/rocks, \"The Rock Bench.\" The Workshop is where the game keeps its working models with authored, labeled results (ramp and cart, spec 03; Bank Builder, draft spec...",
+      "evidence": "Sort six hand-lens specimens into Igneous/Sedimentary/Metamorphic/Human-made bins, stack and fold cliff layers in Layer Stack (tracing layer bends with ripple clues), and run floods vs quiet days on a Pebble Tumble brook model.",
       "path": "docs/specs/139-how-the-mountains-got-here.md"
     },
     "demonstration": {
@@ -63,6 +63,6 @@
     }
   },
   "open_questions": [
-    "Confirm vadoalto stop placement and Act III entry under carrier 'Measure and fit' (planned revisits: Act V)."
+    "Confirm vadoalto mountain-pass placement (adapting #workshop/rocks for Hob's Cut and the Bent Cliff) and Act III entry under carrier 'Measure and fit' (planned revisits: Act V)."
   ]
 }

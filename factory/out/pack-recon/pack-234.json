@@ -29,12 +29,12 @@
   "five_tests": {
     "need": {
       "status": "met",
-      "evidence": "Body Signals: Strand S2 has four body packs: 148 (the supper journey, teeth, a red cell's loop), 159 (the Traveler puppet: three skeleton jobs, muscle pairs, joints, the five senses, a sense-brain-muscle relay, the bell jar), 160...",
+      "evidence": "Using strictly drawings, wooden Traveler puppets, and animal stories (never measuring the player), young readers explore how sense organs gather clues, how major bones support and protect, how reflexes shortcut brain signals, how enzymes snip food, and how hormones stabilize blood sugar.",
       "path": "docs/specs/234-body-signals.md"
     },
     "handle": {
       "status": "met",
-      "evidence": "Library (S2 Body) design in spec: Native buttons, 44 px targets, keyboard operable, tap equivalents for every drag, no timers, no score. Every screen: Every body here is a drawing, a wooden model or an animal. (a) Who Notices? Pip and...",
+      "evidence": "Match town sounds/smells/sights to senses on Pip and an illustrated person, hang scientific/everyday bone tags and sort inside/outside skeletons, fire chemical neuron relays and myelin speedups, cut starch/protein/fat beads with reusable enzyme scissors, and step a Steady Inside feedback dial.",
       "path": "docs/specs/234-body-signals.md"
     },
     "demonstration": {
@@ -51,6 +51,7 @@
     }
   },
   "open_questions": [
-    "six-act-pack-map.json places Body Signals on the Library surface (Library (S2 Body)) with revisits [Act V]; confirm keeping Library-only vs adding a light world invitation."
-  ]
+    "six-act-pack-map places Body Signals on the Library surface (Library (S2 Body)) with Act V revisits; confirm keeping Library-only vs adding a light fold-out anatomy book invitation."
+  ],
+  "slice": "Library S2 Body — Body Signals at #living/signals (keep Library placement: illustrated person & Pip sense sorting, six major bones & exoskeletons, reflex vs brain paths, neurons, enzyme scissors, sugar dial)"
 }

@@ -6,7 +6,7 @@
     "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
   },
   "verdict": "fold",
-  "slice": "Act III H2 Mills, Bridges and Pilgrims slice at paris (Inspect a source: Medieval mills, bridges & pilgrims compared with Willowbank mill)",
+  "slice": "Act III H2 Mills, Bridges and Pilgrims at paris (adapts medieval Pyrenees archive shelf beside Travelers' Archive: seasonal village tasks, multure share, Domesday survey limits, legend vs history)",
   "world_home": "paris",
   "families": [
     "H2-III"
@@ -30,12 +30,12 @@
   "five_tests": {
     "need": {
       "status": "met",
-      "evidence": "Mills, Bridges and Pilgrims: Strand H2 (historical worlds and encounters) has 25 Medieval Times topics in the pinned Marble catalog and no built encounter for any of them (six-act strands, row \"Medieval Times ... 25, 0\"). The built...",
+      "evidence": "Travelers' Archive holds twentieth-century Paris and ancient writing without a medieval Pyrenees comparison, leaving children without primary-record tools to weigh lordship mill shares, pilgrim day-stages, and what a Domesday survey can and cannot show.",
       "path": "docs/specs/137-mills-bridges-pilgrims.md"
     },
     "handle": {
       "status": "met",
-      "evidence": "Inspect a source design in spec: 1. Readings: a card carousel per reading, Back/Next, read-aloud on every card, a Details fold for the longer facts, and the label (A true thing from history / A story from Willowbank) in a fixed...",
+      "evidence": "Sort village tasks onto a four-season work wheel, lift miller's multure measure tokens, plan multi-day mountain routes on a distance line, count a fictional village survey, and classify statements into The record says / doesn't say and History / Legend bins.",
       "path": "docs/specs/137-mills-bridges-pilgrims.md"
     },
     "demonstration": {
@@ -52,6 +52,6 @@
     }
   },
   "open_questions": [
-    "Confirm paris stop placement and Act III entry under carrier 'Inspect a source' (planned revisits: Act IV)."
+    "Confirm paris Archive stop placement (expanding Travelers' Archive alongside dist/world/bookstall.mjs Paris 1910 cases) and Act III entry under carrier 'Inspect a source' (planned revisits: Act IV)."
   ]
 }

@@ -6,7 +6,7 @@
     "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
   },
   "verdict": "fold",
-  "slice": "Act III S8 Stones that Remember slice at vadoalto (Inspect a source: Stones that Remember: fossils, fieldwork & deep-time story of life)",
+  "slice": "Act III S8 Stones that Remember at vadoalto (adapts #living/dig quarry dig bench beside Vadoalto ridge/quarry: grid-record before lifting, coprolite vs teeth diet clues, stratigraphy, 35 m Life Rope)",
   "world_home": "vadoalto",
   "families": [
     "S8-III",
@@ -37,12 +37,12 @@
   "five_tests": {
     "need": {
       "status": "met",
-      "evidence": "Stones that Remember: S8 (Deep time, fossils, Earth and space) has neighbors this pack builds on and does not repeat: built spec 106 (body versus trace fossil); draft 142 (PR 138: real-versus-story dinosaurs, teeth, how fossils form, the...",
+      "evidence": "When storm water washes labels off stones in the drawer and Bramble mistakes a coprolite for a dragon egg, explorers learn why recording square and rock layer before lifting matters, what dung vs teeth prove about diet, and how cliff layers track changing life.",
       "path": "docs/specs/173-stones-that-remember.md"
     },
     "handle": {
       "status": "met",
-      "evidence": "Inspect a source design in spec: Benches show: A made-up dig for practice. Real digs are slower and messier. Native buttons, 44 px targets, no required drag, text for every picture.",
+      "evidence": "Inspect and record grid/layer coordinates before digging fossils out of a 4x4 bank (observing what happens if dug first), slice and magnify coprolites beside tooth clues, compare five cliff rock strata, and mark milestones along a 35 m Life Rope.",
       "path": "docs/specs/173-stones-that-remember.md"
     },
     "demonstration": {
@@ -59,6 +59,6 @@
     }
   },
   "open_questions": [
-    "Confirm vadoalto stop placement and Act III entry under carrier 'Inspect a source' (planned revisits: Act V)."
+    "Adapts #living/dig onto Vadoalto's high quarry bank under Act III carrier 'Inspect a source' (planned revisits: Act V)."
   ]
 }

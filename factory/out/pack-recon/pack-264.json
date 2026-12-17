@@ -6,7 +6,7 @@
     "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
   },
   "verdict": "fold",
-  "slice": "Act III E2 Speech Marks for the Puppets slice at cafe (Rehearse and project: Speech Marks for the Puppets: dialogue punctuation & hyphens)",
+  "slice": "Act III E2/E1 Speech Marks for the Puppets at cafe (Story Loft's #loft/script show book above Willowbank café: quotation marks hugging speech, speaker-first/mid/end commas, fronted openers, parentheses/dashes, meaning-shifting hyphens)",
   "world_home": "cafe",
   "families": [
     "E2-III",
@@ -29,12 +29,12 @@
   "five_tests": {
     "need": {
       "status": "met",
-      "evidence": "Speech Marks for the Puppets: Grammar & Punctuation has 75 pinned English topics, and none of this pack's seven targets is named on main: all are \"not yet mapped\" in curriculum/topic-coverage.csv. Strand E2 asks for dialogue punctuation...",
+      "evidence": "When Dot copies the Loft show into a take-home story book without punctuation and Pip reads 'Let's eat Pip said Dot' literally, children need ungraded ways to see how quotation marks, speech commas, fronted openers, dashes/brackets, and hyphens steer reading aloud.",
       "path": "docs/specs/264-speech-marks.md"
     },
     "handle": {
       "status": "met",
-      "evidence": "Rehearse and project design in spec: Every screen: Marks tell a reader's voice where to go. Try any mark. Nothing here is scored. No score, timer, lock or mastery label. Drags have tap equivalents; tiles are at least 44 px. - (a) The...",
+      "evidence": "Snap quotation, comma, and end-mark tiles into blank show-book slots and hear Pip voice every placement literally, fix comma-split misunderstandings, drag bracketed openers to the front, test quiet vs loud parenthesis marks, and toggle hyphens to flip pictures.",
       "path": "docs/specs/264-speech-marks.md"
     },
     "demonstration": {
@@ -51,6 +51,6 @@
     }
   },
   "open_questions": [
-    "Confirm cafe stop placement and Act III entry under carrier 'Rehearse and project' (planned revisits: none)."
+    "Confirm cafe / Story Loft placement and Act III entry under carrier 'Rehearse and project' (no scheduled later revisits)."
   ]
 }

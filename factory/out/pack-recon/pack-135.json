@@ -6,7 +6,7 @@
     "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
   },
   "verdict": "fold",
-  "slice": "Act III H2 Roads and Water slice at vadoalto (Inspect a source: Roman roads & waterworks crossing beyond the bridge)",
+  "slice": "Act III H2/M5 Roads and Water at vadoalto (adapts Via Domitia Roman road-layers, milestones & gravity-sloped Channel Bench aqueduct onto Vadoalto's high pass)",
   "world_home": "vadoalto",
   "families": [
     "H2-III",
@@ -30,12 +30,12 @@
   "five_tests": {
     "need": {
       "status": "met",
-      "evidence": "Roads and Water: The game's real history so far sits in Paris 1910 and one Egyptian writing pack (spec 95). H2-II and H2-III ask for everyday life, geography and artifacts from other periods, and the Marble Ancient Greece & Rome domain...",
+      "evidence": "Keeping mountain ways and town water open mirrors Rome's Via Domitia roads and gravity-fed aqueducts, asking learners how layers shed rain, how arched bridges trade length for work, and what archaeological sources leave open.",
       "path": "docs/specs/135-roads-and-water.md"
     },
     "handle": {
       "status": "met",
-      "evidence": "Inspect a source design in spec: Hosts. - The archive pack lives in the Travelers' Archive (archive, specs 24 and 46) as a new shelf, Roads and Water, at archive/ways. Six cards, each a short reading with its problem set. - The Channel...",
+      "evidence": "Lay three downhill aqueduct channel legs on a gravity Channel Bench (choosing mountain tunnels vs around-hill detours and valley arches vs contour routes), read Roman numeral milestones, and compare structural evidence.",
       "path": "docs/specs/135-roads-and-water.md"
     },
     "demonstration": {
@@ -52,6 +52,6 @@
     }
   },
   "open_questions": [
-    "Confirm vadoalto stop placement and Act III entry under carrier 'Inspect a source' (planned revisits: none)."
+    "Confirm vadoalto stop placement (linking Via Domitia mountain-road layers beside the Vadoalto pass) and Act III entry under carrier 'Inspect a source' (no scheduled later revisits)."
   ]
 }

@@ -6,7 +6,7 @@
     "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
   },
   "verdict": "fold",
-  "slice": "Act III M3 Decimal Scales slice at vadoalto (Pour, combine or pay: Decimal Scales: tenths to thousandths at the river market)",
+  "slice": "Act III M3/M1 Decimal Scales at vadoalto (Nuria's Weighing Landing at Vadoalto river market: nested tenths/hundredths/thousandths rods, rag-length decimals, fraction-decimal division, place sliding, nearest-post rounding)",
   "world_home": "vadoalto",
   "families": [
     "M3-III",
@@ -50,12 +50,12 @@
   "five_tests": {
     "need": {
       "status": "met",
-      "evidence": "Decimal Scales: Tenths Table (numbers/tenths) makes 0/10 to 10/10 on one fixed strip and names each amount as a fraction and a one-place decimal. Hundredths Bridge (numbers/hundredths) redraws the same whole as a 10\u00d710 square and shows...",
+      "evidence": "Buying Vadoalto honey jars marked 0.5 kg and 0.45 kg fools Pip into picking '0.45' as longer and heavier, challenging learners at Nuria's brass scales to unpack nested tenths/hundredths/thousandths, line up ragged decimals, divide fractions into decimals, and round fairly.",
       "path": "docs/specs/199-decimal-scales.md"
     },
     "handle": {
       "status": "met",
-      "evidence": "Pour, combine or pay design in spec: (a) The Measuring Rod, model tenth-rod-v1. One meter rod drawn the same size on every screen. Cut into tenths makes ten equal parts; Put back together recomposes them, and the count pauses at \"ten...",
+      "evidence": "Cut and zoom 1 m measuring rods from tenths to thousandths, populate locked-point place boards with zero-regrouping strips, weigh and compare honey jars with aligned place ribbons, slide digits across ÷10/÷100 shelves, and tap nearest-post markers on a River Post.",
       "path": "docs/specs/199-decimal-scales.md"
     },
     "demonstration": {
@@ -72,6 +72,6 @@
     }
   },
   "open_questions": [
-    "Confirm vadoalto stop placement and Act III entry under carrier 'Pour, combine or pay' (planned revisits: Act IV, Act V)."
+    "Confirm vadoalto Weighing Landing placement (connecting directly to Spec 120 Act III ch. 1 floating market jar comparison) and Act III entry under carrier 'Pour, combine or pay' (planned revisits: Act IV, Act V)."
   ]
 }

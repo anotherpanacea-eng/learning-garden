@@ -6,7 +6,7 @@
     "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
   },
   "verdict": "fold",
-  "slice": "Act III S4 Up Through the Canopy slice at ferry (Ferry globe + Parcel: Up Through the Canopy: rainforest layers via parcel/source)",
+  "slice": "Act III S4 Up Through the Canopy at ferry (adapts #library/canopy wooden seed-and-leaf crate arriving by river parcel at Lake ferry: four rainforest layers, drip-tip leaves, nutrient bank, forest stewards)",
   "world_home": "ferry",
   "families": [
     "S4-III",
@@ -35,12 +35,12 @@
   "five_tests": {
     "need": {
       "status": "met",
-      "evidence": "Up Through the Canopy: The pinned Marble catalog has 25 Rainforests topics (strand S4, biomes and ocean connections) and none has a built encounter. Spec 144 (The Ways of the Birds, draft on claude/project-thread-pj161v-life-matter)...",
+      "evidence": "When Vadoalto's seed crate arrives by ferry and Bramble assumes rainforest plants need rich soil to sprout quickly, explorers need evidence showing why stratified sunlight, drip-tip leaves, rapid nutrient cycling in living trees, and Indigenous care shape forests.",
       "path": "docs/specs/152-up-through-the-canopy.md"
     },
     "handle": {
       "status": "met",
-      "evidence": "Ferry globe + Parcel design in spec: - Map table: schematic world map, Equator, green belt, three tappable blocks, dots for smaller rainforests, blue temperate pins at Sapling. Line: A simplified map. Not to scale. - The climb: a...",
+      "evidence": "Explore a four-zone global rainforest map, step vertical canopy layers beside a light meter, predict and run Rain over drip-tip vs round leaves, slide a Trees dial on a cloud-rain loop gauge, and clear living tokens from a soil/tree nutrient bank.",
       "path": "docs/specs/152-up-through-the-canopy.md"
     },
     "demonstration": {
@@ -57,6 +57,6 @@
     }
   },
   "open_questions": [
-    "Confirm ferry stop placement and Act III entry under carrier 'Ferry globe + Parcel' (planned revisits: Act IV)."
+    "Adapts #library/canopy onto Lake ferry (arrival point for Vadoalto seed parcels and the Ferry globe carrier) for Act III entry (planned revisits: Act IV)."
   ]
 }

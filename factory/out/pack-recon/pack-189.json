@@ -6,7 +6,7 @@
     "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
   },
   "verdict": "fold",
-  "slice": "Act III M1 Below Zero slice at mill (Observe and record: Below Zero: negative numbers on the winter flood post)",
+  "slice": "Act III M1/M5 Below Zero at mill (Willow Brook flood post and shaded north-wall thermometer at Brook mill: signed post levels -50 to 200 cm, zero reference choice, split-at-zero intervals, red/black zero pairs)",
   "world_home": "mill",
   "families": [
     "M1-III",
@@ -27,12 +27,12 @@
   "five_tests": {
     "need": {
       "status": "met",
-      "evidence": "Below Zero: Five pinned Marble topics about negative numbers have no reference and no claim anywhere: negatives in context, intervals across zero, signed addition and subtraction, absolute value, and sign rules for multiplication....",
+      "evidence": "When the miller straightens the storm-bent flood post and paints marks below zero, Pip insists nothing sits below zero—requiring learners to compare signed depths/temperatures, split intervals across zero, and cancel red (+1) and black (-1) integer rods.",
       "path": "docs/specs/189-below-zero.md"
     },
     "handle": {
       "status": "met",
-      "evidence": "Observe and record design in spec: (a) The Flood Post, model post-v1. A vertical post scale, \u221250 to 200 cm in 10 cm marks, zero line bright, red stripe at \u221220, Hollis's cuts and the storm mark drawn but not labeled with a name in Acts...",
+      "evidence": "Raise and lower water past zero and the -20 cm wheel stripe on the Flood Post, turn a Wall Thermometer sideways onto a number line, split cross-zero intervals into two arcs, cancel red/black rods in zero pairs, and step a Dry-Spell Log backward.",
       "path": "docs/specs/189-below-zero.md"
     },
     "demonstration": {
@@ -49,6 +49,6 @@
     }
   },
   "open_questions": [
-    "Confirm mill stop placement and Act III entry under carrier 'Observe and record' (planned revisits: Act IV)."
+    "Confirm Brook mill flood-post placement alongside mill.mjs bridge & flood-level history and Act III entry under carrier 'Observe and record' (planned revisits: Act IV)."
   ]
 }

@@ -26,12 +26,12 @@
   "five_tests": {
     "need": {
       "status": "met",
-      "evidence": "The Old Keeper's Spellings: Spelling & Word Study has 24 pinned English topics; all seven targets below are \"not yet mapped\" in curriculum/topic-coverage.csv, and no spec names them. Strand E1 asks for morphology, etymology and...",
+      "evidence": "Tracing stained town-map labels and proofreading Pip's by-ear copies raises spelling puzzles around historical vs inserted silent letters, Latin/French suffix alternations, -fer stress doubling, contextual homophones, and multi-morpheme subject vocabulary.",
       "path": "docs/specs/268-old-keepers-spellings.md"
     },
     "handle": {
       "status": "met",
-      "evidence": "Library (E1 Spelling) design in spec: Every screen: Rules usually work. A dictionary has the last word. No score, timer, lock or mastery label. Taps only; every drag has a tap equivalent. Spelling choices are shown, never read aloud...",
+      "evidence": "Fill missing silent letters on stained map labels (sorting spoken-history vs etymological additions beside audible family words), slot suffix endings into Vadoalto drafts, test stressed -fer doubling patterns, mend homophones in Pip's Copy, and split long subject words.",
       "path": "docs/specs/268-old-keepers-spellings.md"
     },
     "demonstration": {
@@ -48,6 +48,7 @@
     }
   },
   "open_questions": [
-    "six-act-pack-map.json places The Old Keeper's Spellings on the Library surface (Library (E1 Spelling)) with revisits [Act IV, Act V]; confirm keeping Library-only vs adding a light world invitation."
-  ]
+    "six-act-pack-map places The Old Keeper's Spellings on the Library surface (Library (E1 Spelling)) with Act IV/V revisits; confirm keeping Library-only vs adding a light map-room world prompt."
+  ],
+  "slice": "Library E1 Spelling — The Old Keeper's Spellings at #library/spellings (keep Library placement: silent-letter word histories, -cious/-cial/-ant/-able/-fer conventions, Pip's homophone copy, tricky word lists)"
 }

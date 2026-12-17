@@ -6,7 +6,7 @@
     "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
   },
   "verdict": "fold",
-  "slice": "Act III M7 The Problem Shelf slice at farm (Observe and record: Problem Shelf: multi-step reasoning, precision & mathematical models)",
+  "slice": "Act III M7 The Problem Shelf at farm (Wren Halloway's multi-step shelf beside the Keeper's Desk: Understand/Plan/Do/Look-back workflow, skeptic proof chains, precision/units, Shortcut Lens, modeling cycle)",
   "world_home": "farm",
   "families": [
     "M7-III"
@@ -40,12 +40,12 @@
   "five_tests": {
     "need": {
       "status": "met",
-      "evidence": "The Problem Shelf: Pinned Marble's Mathematical Thinking domain holds the practices that sit on top of every strand: plan a multi-step problem, justify, be precise, choose a tool, use structure, model the real world, move between...",
+      "evidence": "Gathering multi-step town slips and recipes from Vadoalto's seed exchange reveals that learners need structured planning habits—sorting extra vs missing facts, spotting a first broken reasoning step, keeping units precise, choosing smart tools/forms, and revising simple models against data.",
       "path": "docs/specs/205-hard-problems.md"
     },
     "handle": {
       "status": "met",
-      "evidence": "Observe and record design in spec: (a) The Plan Card, model plan-card-v1. Four boxes (Understand, Plan, Do, Look back), side lists (Found, Still to find, Extra, Missing), a bar tool, an estimate field before Check my working, and Try...",
+      "evidence": "Break town slips into Found/Extra/Missing boxes with pre-check estimates on Plan Cards, build since/so/because chains or flag broken proof steps, attach exact units and rounding targets, inspect shortcut splits in the Structure Lens, and iterate assumptions on a Model Workshop cycle.",
       "path": "docs/specs/205-hard-problems.md"
     },
     "demonstration": {
@@ -62,6 +62,6 @@
     }
   },
   "open_questions": [
-    "Confirm farm stop placement and Act III entry under carrier 'Observe and record' (planned revisits: Act V, Act VI)."
+    "Confirm farm / Keeper's Desk shelf placement and Act III entry under carrier 'Observe and record' (planned revisits: Act V, Act VI)."
   ]
 }

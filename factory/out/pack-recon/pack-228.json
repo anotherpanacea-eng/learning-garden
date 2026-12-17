@@ -6,7 +6,7 @@
     "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
   },
   "verdict": "fold",
-  "slice": "Act III S7 Water and Air slice at ferry (Ferry globe + Observe: Water and Air: Earth\u2019s hydrosphere, atmosphere & climate zones)",
+  "slice": "Act III S7/S4 Water and Air at ferry (adapts #library/globe librarian's globe and jar shelf to Ferry globe carrier at Lake ferry: liquid/frozen map, 97-vs-3 Earth water cups, climate zones, air layers, ocean currents, carbon balance)",
   "world_home": "ferry",
   "families": [
     "S7-III",
@@ -41,12 +41,12 @@
   "five_tests": {
     "need": {
       "status": "met",
-      "evidence": "Water and Air: Earth's Systems and Weather & Climate are still thin on the map. Spec 140 owns instruments, the water cycle and weather versus climate; 143 owns tides, waves and currents as causes; 152 owns the rainforest's own rain;...",
+      "evidence": "Storm water sitting in the bottom of an unpoured well, sea rain drifting from the west, and Pip claiming air weighs nothing call for models showing where Earth's liquid/ice water sits, how little is fresh, how latitude/altitude/dryness form climate zones, and how oceans and carbon sinks behave.",
       "path": "docs/specs/228-water-and-air.md"
     },
     "handle": {
       "status": "met",
-      "evidence": "Ferry globe + Observe design in spec: (a) Where the Water Is. A picture map of the valley with a far sea and a far glacier, and a spinnable globe. Tap each place to look closer and tag it Liquid or Solid (frozen): the sea, Willow Brook,...",
+      "evidence": "Tag land/sea/glacier/groundwater features on a spinnable globe, build bar graphs over 100 cups of salty vs fresh water, toggle place/elevation/rain settings across climate zones, balance inflated balloons and place troposphere/ozone layers, and trace coast vs inland heat.",
       "path": "docs/specs/228-water-and-air.md"
     },
     "demonstration": {
@@ -63,6 +63,6 @@
     }
   },
   "open_questions": [
-    "Confirm ferry stop placement and Act III entry under carrier 'Ferry globe + Observe' (planned revisits: Act IV, Act V)."
+    "Adapts #library/globe onto Lake ferry under Act III carrier 'Ferry globe + Observe' (planned revisits: Act IV, Act V)."
   ]
 }

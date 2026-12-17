@@ -6,7 +6,7 @@
     "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
   },
   "verdict": "fold",
-  "slice": "Act III H2 Myth, Ash and Empire slice at paris (Inspect a source: Myth, Ash & Empire: stories & records in Greece and Rome)",
+  "slice": "Act III H2 Myth, Ash and Empire at paris (adapts #archive/myths beside Travelers' Archive: myth vs archaeology in Greece/Rome, Pompeii bread evidence, Latin roots into Spanish/French/English)",
   "world_home": "paris",
   "families": [
     "H2-III"
@@ -29,12 +29,12 @@
   "five_tests": {
     "need": {
       "status": "met",
-      "evidence": "Myth, Ash and Empire: The Ancient Greece & Rome domain (H2, 29 pinned Marble topics) has no declared coverage. Spec 135 (roads, numerals, aqueducts) and spec 136 (the Athenian assembly, theater, Olympics, Troy) take the practical and...",
+      "evidence": "Reading Nuria's 'agua' beside Léon's 'eau' and hearing Bramble claim legends as dated history asks learners to distinguish myths from excavated evidence (Pompeii loaves, Palatine hut holes), trace shared Latin roots, and weigh multiple accounts of Rome's shifts.",
       "path": "docs/specs/157-myth-ash-empire.md"
     },
     "handle": {
       "status": "met",
-      "evidence": "Inspect a source design in spec: Seven stations, any order. Every card shows its label: A true thing from history, A story people told, A story from Willowbank, or, on the one reconstruction, A picture of what experts think. No timer,...",
+      "evidence": "Sort finds across Story / Ground / Written later / Made later trays, pair Greek/Roman gods by shared symbols, light 46 Parthenon plan columns, open three-layer Pompeii ash cards, and sort Spanish/French/English word leaves onto a Latin trunk.",
       "path": "docs/specs/157-myth-ash-empire.md"
     },
     "demonstration": {
@@ -51,6 +51,6 @@
     }
   },
   "open_questions": [
-    "Confirm paris stop placement and Act III entry under carrier 'Inspect a source' (planned revisits: Act IV)."
+    "Confirm paris Travelers' Archive placement (adding drawer #archive/myths beside spec 628's archive card view) and Act III entry under carrier 'Inspect a source' (planned revisits: Act IV)."
   ]
 }

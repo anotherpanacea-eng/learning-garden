@@ -6,7 +6,7 @@
     "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
   },
   "verdict": "fold",
-  "slice": "Act III S4 Under the Canopy slice at ferry (Ferry globe + Parcel: Under the Canopy: rainforest interdependence & reach)",
+  "slice": "Act III S4/S3 Under the Canopy at ferry (adapts #loft/rainforest animal puppet crate arriving at Lake ferry beside Up Through the Canopy: dim-floor canopy light, leaf-cutter trail, 19-puppet key, mimicry/camouflage, Amazon rich-species slice)",
   "world_home": "ferry",
   "families": [
     "S4-III",
@@ -32,12 +32,12 @@
   "five_tests": {
     "need": {
       "status": "met",
-      "evidence": "Under the Canopy: Spec 152 teaches what a rainforest is, where rainforests grow, the four layers, plant adaptations, the forest's rain, thin soil, Indigenous knowledge and everyday foods. Spec 144 gives the rainforest one postcard and...",
+      "evidence": "Staging rainforest animal puppets after blaming garden ants for toast asks explorers to experience how thick treetops dim and humidify the floor, follow fungus-farming leaf-cutters, sort varied organisms by body rules, test camouflage against backgrounds, and trace forest commodity chains.",
       "path": "docs/specs/229-under-the-canopy.md"
     },
     "handle": {
       "status": "met",
-      "evidence": "Ferry globe + Parcel design in spec: (a) The Canopy Stage, model stage-light-v1. A made-up model. Treetops none, thin, thick show the floor Bright, Dim, Dark and shady; only thick is a rainforest floor. A sound board (drip, buzz, howler...",
+      "evidence": "Dial treetop canopy cover from none to thick with floor sounds and mist cues, trace a four-step ant fungus trail and tree count, sort 19 animal/plant puppets by key questions, pair prey spots with bark vs leaf backgrounds, and explore 100-square biodiversity richness.",
       "path": "docs/specs/229-under-the-canopy.md"
     },
     "demonstration": {
@@ -54,6 +54,6 @@
     }
   },
   "open_questions": [
-    "Confirm ferry stop placement and Act III entry under carrier 'Ferry globe + Parcel' (planned revisits: Act V)."
+    "Adapts #loft/rainforest puppet crate onto Lake ferry alongside pack-152 under Act III carrier 'Ferry globe + Parcel' (planned revisits: Act V)."
   ]
 }

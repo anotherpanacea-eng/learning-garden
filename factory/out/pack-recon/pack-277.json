@@ -6,7 +6,7 @@
     "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
   },
   "verdict": "fold",
-  "slice": "Act III E4 For the Next Keeper slice at farm (Observe and record: For the Next Keeper: early drafting & notes (Act III) through full research, evidence & revision (Act V\u2013VI))",
+  "slice": "Act III E4/E2/E3 For the Next Keeper at farm (adapts #desk/writing Writing Table beside the Keeper's Desk at the farm: paragraph breaks, cohesion chains, revising vs editing, point-quote-explain, form & rhetoric, Act V Your Page)",
   "world_home": "farm",
   "families": [
     "E4-III",
@@ -40,12 +40,12 @@
   "five_tests": {
     "need": {
       "status": "met",
-      "evidence": "For the Next Keeper: All nine targets are \"not yet mapped\" in curriculum/topic-coverage.csv and named in no spec: Organising Writing into Paragraphs (mtAvJMWQbDsr), Revising and editing (earlier band+) (mtHWYAspz-LK), Short Research...",
+      "evidence": "Moving beyond single messages into multi-paragraph reports and Act V Keeper pages requires writers to decide when topics/speakers shift paragraphs, weave pronoun/linking cohesion, distinguish reader-centered revision from surface editing, back points with quotes, and revise project plans alongside an adult.",
       "path": "docs/specs/277-for-the-next-keeper.md"
     },
     "handle": {
       "status": "met",
-      "evidence": "Observe and record design in spec: Every screen: These drafts were written for this table. Your own writing stays on paper, or you say it aloud. No score, timer, lock or mastery label. Drags have tap equivalents. Every task shows its...",
+      "evidence": "Group strips and mark paragraph breaks across shifts in time/speaker/topic, trace cohesive chains and fix unclear pronouns, sort needed vs taste edits with a Red Pencil, build Point-Quote-Explain paragraphs from story cards, and log first/revised Your Page plans offline.",
       "path": "docs/specs/277-for-the-next-keeper.md"
     },
     "demonstration": {
@@ -62,6 +62,6 @@
     }
   },
   "open_questions": [
-    "Confirm farm stop placement and Act III entry under carrier 'Observe and record' (planned revisits: Act V, Act VI)."
+    "Adapts #desk/writing Writing Table beside the farm Keeper's Desk (keeping Act V *For the next Keeper* title gated until Page 5) under Act III carrier 'Observe and record' (planned revisits: Act V, Act VI)."
   ]
 }

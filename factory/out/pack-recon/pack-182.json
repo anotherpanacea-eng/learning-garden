@@ -6,7 +6,7 @@
     "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
   },
   "verdict": "fold",
-  "slice": "Act III M5 The Truss Yard slice at mill (Measure and fit: Truss Yard: angle rules, triangles & parallel bridge beams)",
+  "slice": "Act III M5 The Truss Yard at mill (adapts #workshop/truss beside Brook mill's bridge-and-roof timber yard: diagonal rigidity, straight-line/point/vertical angles, parallel beams, Chase Board reasons)",
   "world_home": "mill",
   "families": [
     "M5-III"
@@ -37,12 +37,12 @@
   "five_tests": {
     "need": {
       "status": "met",
-      "evidence": "The Truss Yard: Geometry has no angle-reasoning pack. Spec 126 (Shape Bench, draft PR 128) fits, turns and folds shapes; spec 125 (Sign Painter, same PR) paints, reflects and tiles them; sibling spec 181 (this build-out) teaches what...",
+      "evidence": "Rebuilding market stall roofs and footbridge frames after the storm shows Pip that unbraced four-bar squares lean while triangles hold, inviting learners to deduce missing angles on lines, crossings, polygons, and parallel beams with named geometric reasons.",
       "path": "docs/specs/182-angle-rules.md"
     },
     "handle": {
       "status": "met",
-      "evidence": "Measure and fit design in spec: (a) Corner Pegs, model peg-board-v1. A 9 \u00d7 9 peg board with string. A made-up model: pegs and string; the board counts sides and never says which shape is best. Sort: drag 12 shape cards (varied...",
+      "evidence": "Build shapes on 9x9 peg boards and run a Wobble test adding diagonal struts, turn hinged 5-degree beam joints locking 180/360-degree sums, tear triangle corners onto straight lines, slide parallel beam crossings, and fill angle+reason tiles on the Chase Board.",
       "path": "docs/specs/182-angle-rules.md"
     },
     "demonstration": {
@@ -59,6 +59,6 @@
     }
   },
   "open_questions": [
-    "Confirm mill stop placement and Act III entry under carrier 'Measure and fit' (planned revisits: Act V)."
+    "Confirm mill timber/truss yard placement alongside Brook mill's bridge work (keeping deferred Twin Trusses exact-geometry bench separate) under carrier 'Measure and fit' (planned revisits: Act V)."
   ]
 }

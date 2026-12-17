@@ -6,7 +6,7 @@
     "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
   },
   "verdict": "fold",
-  "slice": "Act III H2 Castles and Longships slice at paris (Inspect a source: Castles and Longships: medieval Europe beyond the valley)",
+  "slice": "Act III H1/H2 Castles and Longships at paris (medieval Europe archive drawer at Travelers' Archive: shallow-draft longships vs stereotypes, castle design evolution, garment signals, 1066 Bayeux authorship)",
   "world_home": "paris",
   "families": [
     "H2-III",
@@ -30,12 +30,12 @@
   "five_tests": {
     "need": {
       "status": "met",
-      "evidence": "Castles and Longships: Medieval Times has 25 topics in the pinned Marble catalog. Specs 137 (Mills, Bridges and Pilgrims: manor, mill, Domesday Book, pilgrims, towns, guilds, what a castle was for) and 138 (Keepers of Books: Timbuktu,...",
+      "evidence": "Facing popular myths about horned Viking helmets, fixed castles, and neutral chronicles asks explorers to use archaeology, draft-depth constraints, castle defense fixes, clothing laws, and partisan source authorship (Bayeux Embroidery) to interrogate medieval records.",
       "path": "docs/specs/158-castles-and-longships.md"
     },
     "handle": {
       "status": "met",
-      "evidence": "Inspect a source design in spec: 1. Readings: a card carousel per reading, read-aloud on every card, a Details fold, and one fixed-position label (A true thing from history / A story from Willowbank / A simplified picture / Made up for...",
+      "evidence": "Test shallow- vs deep-draft vessels along river depth cards, place dated castles on a 1050 to 1350 problem-to-fix timeline, mix plant dyes on ribbons, inspect partisan tap spots on an original embroidery scroll, and filter reliable claims.",
       "path": "docs/specs/158-castles-and-longships.md"
     },
     "demonstration": {
@@ -52,6 +52,6 @@
     }
   },
   "open_questions": [
-    "Confirm paris stop placement and Act III entry under carrier 'Inspect a source' (planned revisits: Act IV)."
+    "Confirm paris Archive drawer placement and Act III entry under carrier 'Inspect a source' (planned revisits: Act IV)."
   ]
 }
