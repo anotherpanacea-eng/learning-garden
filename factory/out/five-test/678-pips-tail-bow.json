@@ -1,0 +1,34 @@
+{
+  "spec": "docs/specs/678-pips-tail-bow.md",
+  "pins": {
+    "main": "2f03f7be78d094cb668219be70e11b3aa0267d1e",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "tests": {
+    "need": {
+      "status": "met",
+      "evidence": "At Bramble gate, Pip wants a folded tail bow from the player ribbon tune that unwinds backwards when he wags and reveals palindromic reversal.",
+      "path": "dist/world/bow.mjs"
+    },
+    "handle": {
+      "status": "met",
+      "evidence": "Player folds a copy of the gate strip (foldBow), slides ends (slide), borrows Bramble reference strip (BRAMBLE_STRIP), or lets the magpie borrow one square (lend in bow.mjs), and tests forward vs reversed notes (bow-core.mjs).",
+      "path": "dist/world/bow-core.mjs"
+    },
+    "demonstration": {
+      "status": "met",
+      "evidence": "Optional Help (#bow-help) plays a separate worked demonstration strip (#bow-demo-bar) without altering the player folded bow or loan state.",
+      "path": "dist/world/bow.mjs"
+    },
+    "different_use": {
+      "status": "missing",
+      "evidence": "At the gate the player repeats a tune. For the bow the player compares its two ends. The browser test supplies saved ribbons directly. The linked return and the later border repair in Spec 678 still lack play evidence.",
+      "path": "test/world-bow-browser.py"
+    },
+    "lasts": {
+      "status": "met",
+      "evidence": "Voluntary Tie on Pip saves round.story.bow (readBow), drawing the bow on Pip beside Bramble gate across offline reloads.",
+      "path": "dist/world/bow.mjs"
+    }
+  }
+}

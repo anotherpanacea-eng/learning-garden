@@ -1,0 +1,34 @@
+{
+  "spec": "docs/specs/642-the-clockwork-window.md",
+  "pins": {
+    "main": "2f03f7be78d094cb668219be70e11b3aa0267d1e",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "tests": {
+    "need": {
+      "status": "met",
+      "evidence": "Mended Willowbank shops open a clockwork display window where Bobbin the brass mouse winds across six stops to bring a parcel to Bear.",
+      "path": "dist/world/clockwork.mjs"
+    },
+    "handle": {
+      "status": "met",
+      "evidence": "Player adds or removes clicks with Wind and Undo and triggers Go to test exact arrival, short stops, and overshoots in pure trip().",
+      "path": "dist/world/clockwork-core.mjs"
+    },
+    "demonstration": {
+      "status": "met",
+      "evidence": "Optional Help runs a separate two-click demonstration step on the stage while leaving the player current wind count unchanged.",
+      "path": "dist/world/clockwork.mjs"
+    },
+    "different_use": {
+      "status": "met",
+      "evidence": "Shares the step-and-delivery track between manual key-winding (trip) and sequenced instruction cards (runCards in clockwork-core.mjs).",
+      "path": "dist/world/clockwork-core.mjs"
+    },
+    "lasts": {
+      "status": "missing",
+      "evidence": "Winding drafts stay inside the box and reset when the lid shuts (clockwork.mjs); shop colour and business reflect farm.progress.places (core.mjs), while Spec 675 separately adds card-mode Pin persistence (round.story.cards).",
+      "path": "dist/world/clockwork.mjs"
+    }
+  }
+}
