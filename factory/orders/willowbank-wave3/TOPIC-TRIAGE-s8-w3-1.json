@@ -1,0 +1,53 @@
+{
+  "id": "TOPIC-TRIAGE-s8-w3-1",
+  "type": "TOPIC-TRIAGE",
+  "tier": "A",
+  "batch": "willowbank-wave3",
+  "inputs": {
+    "pins": {
+      "main": "d1e92c3e62353cf0892c888833f8979473f58a6c",
+      "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+    },
+    "files": [
+      "curriculum/six-act-topic-plan.csv",
+      "docs/six-act-strands.md",
+      "factory/out/investigate/I4-recurring-carriers-synthesis.md",
+      "factory/out/investigate/I2-kinds-of-play.md",
+      "docs/specs/689-s8-deep-time-space-arc.md"
+    ],
+    "topic_ids": [
+      "mt_u0TeRwRII_",
+      "mt_dpM1l5IOk6",
+      "mt_BnabTHkNIp",
+      "mt_bKlnc7dyVK",
+      "mt_DJh2JPwTf6",
+      "mt_JednrdYqpt",
+      "mt_oH1XC8aQYn",
+      "mt_1dXhJp6qLJ",
+      "mt_fKwgN61ttR",
+      "mt_iycQEai3dK",
+      "mt_excSPNHJWZ",
+      "mt_Wpvuz3mvBq",
+      "mt_uQljqc0J5j",
+      "mt_1VSFoM44JU",
+      "mt_6Z42wJaKYG",
+      "mt_T8JGTJ-oNI",
+      "mt_0T0Zf0YG6k",
+      "mt_yrSdVrXrsF",
+      "mt_JBWMqZVO7S",
+      "mt_cSPtyLF3q1"
+    ],
+    "seat": "Opus",
+    "brief": "Find an existing action or defer. State the missing rule or evidence and keep direct prerequisites distinct."
+  },
+  "output": "factory/out/topic-triage/s8-w3-1.json",
+  "checks": [
+    "Match topic names and direct edges to the pinned source.",
+    "Check the route against playable actions. Treat later builds separately."
+  ],
+  "accept": "Proposals for review under LG-100 and LG-101. No coverage change.",
+  "forbid": [
+    "New progress restrictions, learner records or credit",
+    "Changing the atlas or inventing source evidence"
+  ]
+}

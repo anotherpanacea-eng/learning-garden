@@ -1,0 +1,45 @@
+{
+  "id": "TOPIC-TRIAGE-s4-w3-4",
+  "type": "TOPIC-TRIAGE",
+  "tier": "A",
+  "batch": "willowbank-wave3",
+  "inputs": {
+    "pins": {
+      "main": "d1e92c3e62353cf0892c888833f8979473f58a6c",
+      "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+    },
+    "files": [
+      "curriculum/six-act-topic-plan.csv",
+      "docs/six-act-strands.md",
+      "factory/out/investigate/I4-recurring-carriers-synthesis.md",
+      "factory/out/investigate/I2-kinds-of-play.md",
+      "docs/specs/688-s4-biomes-ocean-arc.md"
+    ],
+    "topic_ids": [
+      "mt_Wx5m6mwkpj",
+      "mt_ZWTk6eP1qF",
+      "mt_38d-k-dJPa",
+      "mt_v6CBCMuvz1",
+      "mt_2OSTHTWDpa",
+      "mt_JcfP1hWKa_",
+      "mt_pPGaf8bR8r",
+      "mt_kON8bYEHYl",
+      "mt_ZM7u9m-gS4",
+      "mt_xE_b3JiDZU",
+      "mt_HJd-8EEC6N",
+      "mt_hbDflQfW-U"
+    ],
+    "seat": "Neon High",
+    "brief": "Find an existing action or defer. State the missing rule or evidence and keep direct prerequisites distinct."
+  },
+  "output": "factory/out/topic-triage/s4-w3-4.json",
+  "checks": [
+    "Match topic names and direct edges to the pinned source.",
+    "Check the route against playable actions. Treat later builds separately."
+  ],
+  "accept": "Proposals for review under LG-100 and LG-101. No coverage change.",
+  "forbid": [
+    "New progress restrictions, learner records or credit",
+    "Changing the atlas or inventing source evidence"
+  ]
+}

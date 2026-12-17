@@ -1,0 +1,298 @@
+{
+  "order": "TOPIC-TRIAGE-s4-w3-3",
+  "fleet": "LG-101",
+  "pins": {
+    "main": "d1e92c3e62353cf0892c888833f8979473f58a6c",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "review": "Opus proposal with Codex reconciliation against the pinned game. Later builds may change fit. Family suggests placement only.",
+  "fit": "2 close reuse with new content, 1 extra rule or evidence needed, 0 defer. No credit or prerequisites for play.",
+  "open_questions": [
+    "Which S4 proposals should be tested with actual sources and a new use on return?"
+  ],
+  "rows": [
+    {
+      "topic_id": "mt_cMmG8VLbAp",
+      "name": "Earth's Frozen Water",
+      "place": null,
+      "character": "Unassigned",
+      "family": "S4-III",
+      "fit": 0,
+      "hard": [
+        "mt_5_kErPeeNu"
+      ],
+      "soft": [
+        "mt_fhqVdj4BYr",
+        "mt_g1qgxmlJQ2"
+      ],
+      "reason": "A water-level reading alone cannot distinguish floating ice from ice on land. Revisit with paired melting trials in the Library."
+    },
+    {
+      "topic_id": "mt_5_kErPeeNu",
+      "name": "Glaciers & Ice Sheets",
+      "place": null,
+      "character": "Unassigned",
+      "family": "S4-IV",
+      "fit": 0,
+      "hard": [
+        "mt_scbDHJZZHK"
+      ],
+      "soft": [],
+      "reason": "Mill crossing only compares a length with a gap. Ordered ice layers and age evidence are unbuilt. Revisit if a mill layer action lands."
+    },
+    {
+      "topic_id": "mt_GbZFuGDFsa",
+      "name": "Polar Climate Zone",
+      "place": null,
+      "character": "Unassigned",
+      "family": "S4-II",
+      "fit": 0,
+      "hard": [
+        "mt_z9jn9HogfE"
+      ],
+      "soft": [
+        "mt_f9syMry-0S",
+        "mt_hjJkBWruO6",
+        "mt_TMOzMCE17H"
+      ],
+      "reason": "Wick's shadow cannot model latitude or climate zones, and the ferry globe is only a proposed prop. Revisit with S4-E1 at ferry."
+    },
+    {
+      "topic_id": "mt_7QeiS95TRC",
+      "name": "Polar Conservation & Future",
+      "place": null,
+      "character": "Unassigned",
+      "family": "S4-III",
+      "fit": 0,
+      "hard": [
+        "mt_Fqna9qHffr",
+        "mt_itldWmVItr"
+      ],
+      "soft": [
+        "mt_rqalOvjkj3"
+      ],
+      "reason": "No action holds competing policy accounts, and the rights content needs review. Revisit after Act IV tests whether a stage can hold two accounts."
+    },
+    {
+      "topic_id": "mt_kOYw43NPzr",
+      "name": "Polar Ecosystems Compared",
+      "place": null,
+      "character": "Unassigned",
+      "family": "S4-II",
+      "fit": 0,
+      "hard": [
+        "mt_7nduoLvoB1",
+        "mt_X4CJpPRxae"
+      ],
+      "soft": [
+        "mt_kDKo4lxRKi"
+      ],
+      "reason": "Comparing two food chains needs a food-web action that is not built anywhere. Revisit at the marsh herons once one is specified."
+    },
+    {
+      "topic_id": "mt_I_c57p0aGN",
+      "name": "Polar Exploration Then & Now",
+      "place": "paris",
+      "character": "Lucie",
+      "family": "S4-III",
+      "fit": 1,
+      "hard": [
+        "mt_islVn_P28Z"
+      ],
+      "soft": [
+        "mt_itldWmVItr"
+      ],
+      "reason": "Adapt the Nile cards’ readings to compare dated expedition sources. Verify biographical claims and distinguish what changed between expeditions."
+    },
+    {
+      "topic_id": "mt_g1qgxmlJQ2",
+      "name": "Polar Oceans and World Climate",
+      "place": null,
+      "character": "Unassigned",
+      "family": "S4-IV",
+      "fit": 0,
+      "hard": [
+        "mt_scbDHJZZHK"
+      ],
+      "soft": [
+        "mt_7nduoLvoB1",
+        "mt_8QOeG3CuKc",
+        "mt_KRNU0IOKfO"
+      ],
+      "reason": "Cauldron mixing has no density or sinking rule, and nothing models reflected sunlight. Revisit when a current model is proposed."
+    },
+    {
+      "topic_id": "mt_s08-QxASd2",
+      "name": "Everyday Foods from Rainforests",
+      "place": null,
+      "character": "Unassigned",
+      "family": "S4-III",
+      "fit": 0,
+      "hard": [
+        "mt_FZ_ixwU1p1"
+      ],
+      "soft": [],
+      "reason": "Paying for a bun cannot trace a product’s origin. Revisit with verified source regions and a supply-chain activity in the Library."
+    },
+    {
+      "topic_id": "mt_2zJ1NrGgYm",
+      "name": "Indigenous Rainforest Peoples",
+      "place": null,
+      "character": "Unassigned",
+      "family": "S4-II",
+      "fit": 0,
+      "hard": [
+        "mt_FZ_ixwU1p1"
+      ],
+      "soft": [],
+      "reason": "This living-community card is held for owner-approved specialist and community review, and no action should carry it yet. Revisit after review."
+    },
+    {
+      "topic_id": "mt_ntxlccnYzB",
+      "name": "Inside a Rainforest",
+      "place": "cafe",
+      "character": "Dot",
+      "family": "S4-I",
+      "fit": 1,
+      "hard": [
+        "mt_FZ_ixwU1p1"
+      ],
+      "soft": [],
+      "reason": "Dot’s Loft cues control the stage light. Add a sourced canopy backdrop and paired sensory cues for humidity and rainfall with readable descriptions."
+    },
+    {
+      "topic_id": "mt_xVW5U41tbp",
+      "name": "Rainforest Animals",
+      "place": null,
+      "character": "Unassigned",
+      "family": "S4-I",
+      "fit": 0,
+      "hard": [
+        "mt_-0cjwyYhce"
+      ],
+      "soft": [],
+      "reason": "Matching animals to layers needs sorting by features, and the Sorter is Library-only. Revisit with the S4-E2 canopy backdrop at cafe."
+    },
+    {
+      "topic_id": "mt_XL2gqdKJfu",
+      "name": "Rainforest Insects",
+      "place": "farm",
+      "character": "Dot",
+      "family": "S4-I",
+      "fit": 1,
+      "hard": [
+        "mt_-0cjwyYhce"
+      ],
+      "soft": [
+        "mt_BI6oGIO-xM",
+        "mt_xVW5U41tbp"
+      ],
+      "reason": "Read Dot’s table of supplied counts and distinguish a zero from a missed check. Add sourced insect images and a group-size comparison."
+    },
+    {
+      "topic_id": "mt_-0cjwyYhce",
+      "name": "Rainforest Layers",
+      "place": "cafe",
+      "character": "Unassigned",
+      "family": "S4-I",
+      "fit": 1,
+      "hard": [
+        "mt_FZ_ixwU1p1"
+      ],
+      "soft": [],
+      "reason": "Loft cues already order steps. Add a floor-to-emergent stacking rule and verified layer cards before claiming the order teaches layers."
+    },
+    {
+      "topic_id": "mt_x5ZrQMAZ5v",
+      "name": "Rainforest Plants",
+      "place": "paris",
+      "character": "Lucie",
+      "family": "S4-I",
+      "fit": 1,
+      "hard": [
+        "mt_-0cjwyYhce"
+      ],
+      "soft": [],
+      "reason": "Use the Nile glass to compare details on credited botanical plates. Add a way to match leaf and stem features to named plants."
+    },
+    {
+      "topic_id": "mt_FZ_ixwU1p1",
+      "name": "What Is a Rainforest?",
+      "place": "farm",
+      "character": "Dot",
+      "family": "S4-II",
+      "fit": 1,
+      "hard": [],
+      "soft": [],
+      "reason": "Dot’s book distinguishes zero birds from an unchecked time. Add supplied rainfall data with units, a sourced location and a climate comparison."
+    },
+    {
+      "topic_id": "mt_0u3QNroZ34",
+      "name": "Where Rainforests Are",
+      "place": null,
+      "character": "Unassigned",
+      "family": "S4-II",
+      "fit": 0,
+      "hard": [
+        "mt_FZ_ixwU1p1"
+      ],
+      "soft": [],
+      "reason": "No working globe at this pin. Revisit with verified location cards on the proposed S4-E1 ferry globe."
+    },
+    {
+      "topic_id": "mt_OtShuvs3x8",
+      "name": "Classifying Rainforest Organisms",
+      "place": null,
+      "character": "Unassigned",
+      "family": "S4-I",
+      "fit": 0,
+      "hard": [
+        "mt_x5ZrQMAZ5v",
+        "mt_xVW5U41tbp"
+      ],
+      "soft": [],
+      "reason": "Sorting organisms by observable features is unbuilt in the world, and Bobbin cannot sort features. Revisit if the Library sorter gains a world door."
+    },
+    {
+      "topic_id": "mt_m43jiOAOCt",
+      "name": "Indigenous Ecological Knowledge",
+      "place": null,
+      "character": "Unassigned",
+      "family": "S4-II",
+      "fit": 0,
+      "hard": [
+        "mt_2zJ1NrGgYm"
+      ],
+      "soft": [],
+      "reason": "This living-community knowledge card is held for owner-approved specialist and community review. Draft no claims; revisit after that review completes."
+    },
+    {
+      "topic_id": "mt_XxgU_91AXg",
+      "name": "Rainforest Animal Survival Tricks",
+      "place": "paris",
+      "character": "Lucie",
+      "family": "S4-II",
+      "fit": 1,
+      "hard": [
+        "mt_-0cjwyYhce",
+        "mt_xVW5U41tbp"
+      ],
+      "soft": [],
+      "reason": "Lucie's glass already moves over a print. Add credited animal photographs and a rule that names the visible adaptation the player finds."
+    },
+    {
+      "topic_id": "mt_1LFVPjdGg-",
+      "name": "Rainforest Food Webs",
+      "place": null,
+      "character": "Unassigned",
+      "family": "S4-II",
+      "fit": 0,
+      "hard": [
+        "mt_x5ZrQMAZ5v",
+        "mt_xVW5U41tbp"
+      ],
+      "soft": [],
+      "reason": "Energy flow and decomposition need a food-web action, which I4 lists as missing. Revisit at the marsh herons when one is specified."
+    }
+  ]
+}

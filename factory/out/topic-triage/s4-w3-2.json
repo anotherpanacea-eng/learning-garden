@@ -1,0 +1,298 @@
+{
+  "order": "TOPIC-TRIAGE-s4-w3-2",
+  "fleet": "LG-101",
+  "pins": {
+    "main": "d1e92c3e62353cf0892c888833f8979473f58a6c",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "review": "Neon High proposal with Codex reconciliation against the pinned game. Later builds may change fit. Family suggests placement only.",
+  "fit": "2 close reuse with new content, 1 extra rule or evidence needed, 0 defer. No credit or prerequisites for play.",
+  "open_questions": [
+    "Which S4 proposals should be tested with actual sources and a new use on return?"
+  ],
+  "rows": [
+    {
+      "topic_id": "mt_KRNU0IOKfO",
+      "name": "Oceans & Climate",
+      "place": null,
+      "character": "Unassigned",
+      "family": "S4-IV",
+      "fit": 0,
+      "hard": [
+        "mt_kCSy3Lsgme",
+        "mt_w4OYcWJs6H"
+      ],
+      "soft": [
+        "mt_8QOeG3CuKc",
+        "mt_AB-TEMXSGJ"
+      ],
+      "reason": "No playable action models ocean heat absorption, evaporation, or global currents; revisit in a Library climate simulation activity."
+    },
+    {
+      "topic_id": "mt_50SdpkNH49",
+      "name": "Protecting the Ocean",
+      "place": null,
+      "character": "Unassigned",
+      "family": "S4-IV",
+      "fit": 0,
+      "hard": [
+        "mt_J6uccv2Bo4"
+      ],
+      "soft": [
+        "mt_AxGPeVRm__",
+        "mt_KRNU0IOKfO"
+      ],
+      "reason": "No playable tool compares marine conservation interventions or models overharvesting and ocean acidification; revisit in a Library comparison activity."
+    },
+    {
+      "topic_id": "mt_aO018DkCun",
+      "name": "Arctic vs Antarctic",
+      "place": "paris",
+      "character": "Lucie",
+      "family": "S4-I",
+      "fit": 1,
+      "hard": [
+        "mt_4uPnLieBPN"
+      ],
+      "soft": [],
+      "reason": "Move Lucie's glass and bookmark a print; add a two-pole comparison rule, verified habitat sources, and community review before depicting Arctic peoples."
+    },
+    {
+      "topic_id": "mt_22XbXTRq50",
+      "name": "Brave Polar Explorers",
+      "place": "paris",
+      "character": "Lucie",
+      "family": "S4-III",
+      "fit": 1,
+      "hard": [
+        "mt_4uPnLieBPN"
+      ],
+      "soft": [],
+      "reason": "Move Lucie's glass and bookmark a print; add verified primary expedition sources and multi-card progression to distinguish Scott, Amundsen, and Shackleton."
+    },
+    {
+      "topic_id": "mt_SrmHaJXKrX",
+      "name": "Ice & Snow",
+      "place": null,
+      "character": "Unassigned",
+      "family": "S4-III",
+      "fit": 0,
+      "hard": [
+        "mt_4uPnLieBPN"
+      ],
+      "soft": [],
+      "reason": "No playable action models water freezing, melting, crystal formation, or iceberg buoyancy; cauldron lacks temperature or density rules; revisit in Library."
+    },
+    {
+      "topic_id": "mt_3duNkf6Qmr",
+      "name": "Midnight Sun & Polar Night",
+      "place": null,
+      "character": "Unassigned",
+      "family": "S4-II",
+      "fit": 0,
+      "hard": [
+        "mt_4uPnLieBPN"
+      ],
+      "soft": [],
+      "reason": "Wick's lamp only moves a shadow and cannot model polar daylight cycles; revisit with a future globe or Library simulation."
+    },
+    {
+      "topic_id": "mt_CK2orHetl3",
+      "name": "Penguins",
+      "place": "paris",
+      "character": "Lucie",
+      "family": "S4-I",
+      "fit": 1,
+      "hard": [
+        "mt_aO018DkCun"
+      ],
+      "soft": [],
+      "reason": "Reuse Lucie’s detail targets on credited penguin photos. Add a comparison between the functions of feathers and flippers."
+    },
+    {
+      "topic_id": "mt_7OJjLOl0fz",
+      "name": "Polar Animals",
+      "place": "paris",
+      "character": "Lucie",
+      "family": "S4-I",
+      "fit": 1,
+      "hard": [
+        "mt_aO018DkCun"
+      ],
+      "soft": [
+        "mt_CK2orHetl3",
+        "mt_O9dH94NFae"
+      ],
+      "reason": "Reuse Lucie’s glass across several credited wildlife images. Add a species selection rule based on verified habitat evidence."
+    },
+    {
+      "topic_id": "mt_O9dH94NFae",
+      "name": "Polar Bears",
+      "place": "paris",
+      "character": "Lucie",
+      "family": "S4-I",
+      "fit": 1,
+      "hard": [
+        "mt_aO018DkCun"
+      ],
+      "soft": [],
+      "reason": "Reuse the Nile cards’ close views on credited polar bear images. Link visible features to verified evidence about hunting and warmth."
+    },
+    {
+      "topic_id": "mt_4uPnLieBPN",
+      "name": "Where Are the Poles?",
+      "place": null,
+      "character": "Unassigned",
+      "family": "S4-II",
+      "fit": 0,
+      "hard": [],
+      "soft": [],
+      "reason": "No playable globe exists to locate the poles or Equator; revisit at ferry or woods once a globe prop is built."
+    },
+    {
+      "topic_id": "mt_kDKo4lxRKi",
+      "name": "Cold-Weather Adaptations",
+      "place": null,
+      "character": "Unassigned",
+      "family": "S4-II",
+      "fit": 0,
+      "hard": [
+        "mt_7OJjLOl0fz",
+        "mt_O9dH94NFae"
+      ],
+      "soft": [],
+      "reason": "No playable action sorts adaptation features or models insulation, counter-current heat exchange, and migration; revisit in a Library biology activity."
+    },
+    {
+      "topic_id": "mt_z9jn9HogfE",
+      "name": "Comparing Arctic & Antarctic",
+      "place": null,
+      "character": "Unassigned",
+      "family": "S4-II",
+      "fit": 0,
+      "hard": [
+        "mt_aO018DkCun"
+      ],
+      "soft": [
+        "mt_7OJjLOl0fz"
+      ],
+      "reason": "No playable globe, thickness comparison, or species sorter compares both poles in detail; revisit with a built globe or Library activity."
+    },
+    {
+      "topic_id": "mt_scbDHJZZHK",
+      "name": "Ice & States of Matter",
+      "place": null,
+      "character": "Unassigned",
+      "family": "S4-III",
+      "fit": 0,
+      "hard": [
+        "mt_SrmHaJXKrX"
+      ],
+      "soft": [],
+      "reason": "No playable action models salinity freezing-point depression, glacial compaction, or water states; cauldron lacks temperature or salt rules; revisit in Library."
+    },
+    {
+      "topic_id": "mt_rqalOvjkj3",
+      "name": "Inuit & Sami Peoples",
+      "place": null,
+      "character": "Unassigned",
+      "family": "S4-II",
+      "fit": 0,
+      "hard": [
+        "mt_z9jn9HogfE"
+      ],
+      "soft": [],
+      "reason": "Living-community accounts require specialist and community review plus verified primary sources; no archive drawer exists; revisit in a reviewed archive activity."
+    },
+    {
+      "topic_id": "mt_7nduoLvoB1",
+      "name": "Polar Food Chains",
+      "place": null,
+      "character": "Unassigned",
+      "family": "S4-II",
+      "fit": 0,
+      "hard": [
+        "mt_7OJjLOl0fz"
+      ],
+      "soft": [
+        "mt_CK2orHetl3"
+      ],
+      "reason": "No directional feeding links at this pin. Revisit on separate Arctic and Antarctic boards in the proposed S4-E5."
+    },
+    {
+      "topic_id": "mt_X4CJpPRxae",
+      "name": "The Arctic Tundra",
+      "place": "paris",
+      "character": "Lucie",
+      "family": "S4-II",
+      "fit": 1,
+      "hard": [
+        "mt_z9jn9HogfE"
+      ],
+      "soft": [],
+      "reason": "Apply the Nile detail targets to a sourced tundra profile. Add a way to connect permafrost, vegetation and habitat."
+    },
+    {
+      "topic_id": "mt_islVn_P28Z",
+      "name": "The Race to the South Pole",
+      "place": null,
+      "character": "Unassigned",
+      "family": "S4-III",
+      "fit": 0,
+      "hard": [
+        "mt_22XbXTRq50"
+      ],
+      "soft": [
+        "mt_z9jn9HogfE"
+      ],
+      "reason": "Comparing 1911 and 1914 expedition timelines needs an unbuilt multi-source archive drawer and verified primary sources; revisit in a Library history activity."
+    },
+    {
+      "topic_id": "mt_f9syMry-0S",
+      "name": "Why Polar Seasons Are Extreme",
+      "place": null,
+      "character": "Unassigned",
+      "family": "S4-II",
+      "fit": 0,
+      "hard": [
+        "mt_3duNkf6Qmr"
+      ],
+      "soft": [
+        "mt_scbDHJZZHK"
+      ],
+      "reason": "Wick's lamp only moves a shadow and cannot model axial tilt, orbits, or sea-ice cycles; revisit in a Library astronomy simulation."
+    },
+    {
+      "topic_id": "mt_itldWmVItr",
+      "name": "Antarctic Treaty & Research",
+      "place": null,
+      "character": "Unassigned",
+      "family": "S4-III",
+      "fit": 0,
+      "hard": [
+        "mt_z9jn9HogfE"
+      ],
+      "soft": [
+        "mt_islVn_P28Z"
+      ],
+      "reason": "Evaluating treaty governance and research stations needs an unbuilt multi-source archive drawer and verified 1959 primary treaty sources; revisit in Library."
+    },
+    {
+      "topic_id": "mt_Fqna9qHffr",
+      "name": "Climate Change at the Poles",
+      "place": null,
+      "character": "Unassigned",
+      "family": "S4-IV",
+      "fit": 0,
+      "hard": [
+        "mt_5_kErPeeNu",
+        "mt_g1qgxmlJQ2"
+      ],
+      "soft": [
+        "mt_DbI1kNg_0R",
+        "mt_X4CJpPRxae"
+      ],
+      "reason": "No playable action models multi-decade sea-ice loss, methane thaw, or feedback loops; verified primary climate data missing; revisit in a Library simulation."
+    }
+  ]
+}
