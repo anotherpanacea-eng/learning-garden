@@ -68,6 +68,7 @@ def close_story(page):
 def first_helpings(page):
     place = page.locator('#supper-table-title')
     sitting = place.inner_text()
+    expect(page.locator('#counter-directions')).to_contain_text('equal groups on 2 plates')
     left, right = page.locator('#counter-spots button').all()
     two = page.get_by_role('button', name='Scoop two', exact=True)
     two.tap()

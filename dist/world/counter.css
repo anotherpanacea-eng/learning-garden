@@ -358,3 +358,28 @@
   #ember-tray { gap: 7px; }
   #counter:has(#ember-bar:not([hidden])) #counter-actions button { padding-inline: 3px; font-size: .81rem; }
 }
+
+/* The prompt stays on the table while the answer below changes. */
+#counter-directions {
+  margin: 0 0 6px; color: #184f43; font-weight: 650;
+  font-size: clamp(.94rem, 2.3vw, 1.15rem); line-height: 1.25; text-align: center;
+}
+#counter[data-mode=supper] #counter-tools button {
+  display: flex; flex-wrap: wrap; align-content: center;
+  min-width: 44px; width: min(23%, 108px); padding: 1px 2px;
+  font-size: 1.35rem;
+}
+#counter[data-mode=supper] #counter-tools button span {
+  flex-basis: 100%; font-size: clamp(.71rem, 2.9vw, .92rem);
+  line-height: 1.15; white-space: nowrap;
+}
+#counter-tools .counter-ghost span { display: none; }
+#counter[data-mode=supper] #counter-tools button svg { height: 21px; width: 24px; }
+#counter[data-mode=supper] #counter-tools [data-tool=share] svg { width: 36px; }
+@media (max-height: 540px) and (min-width: 535px) {
+  #counter[data-mode=supper] #counter-stage {
+    max-width: max(240px, calc((100svh - 198px) * 1.96)); margin: auto;
+  }
+  #counter[data-mode=supper] #counter-tools button span { font-size: .78rem; }
+  #counter-directions { margin-bottom: 3px; font-size: .87rem; }
+}

@@ -51,6 +51,14 @@ def kitchen(page, cdp):
     walk_in(page, 1896, 504, 'Willowbank')
     tap(page, 'Serve Ember')
     check_row(page, 0, 0)
+    guide = page.locator('#counter-directions')
+    expect(guide).to_be_visible()
+    expect(guide).to_contain_text('equal groups on 2 plates')
+    page.locator('#counter-hear').tap()
+    spoken = page.evaluate('__voiceProbe.spoken.at(-1)')
+    assert spoken['name'] == 'Siri test'
+    assert guide.inner_text() in spoken['text'] and '2 puffs each' in spoken['text']
+    expect(page.locator('#counter-tools button span')).to_have_text(['Scoop one', 'Scoop two', 'Take one', 'Share'])
     compare = page.locator('#counter-compare')
     reply = page.locator('#counter-reply')
     expect(compare).to_be_hidden()
@@ -67,10 +75,12 @@ def kitchen(page, cdp):
     drag(cdp, two, left)
     submit(page, 'Ring', 'short', '2 + 0 = 2')
     left.tap()
+    expect(guide).to_contain_text('Ring to check')
     submit(page, 'Ring', 'uneven', '4 + 0 = 4')
     left.tap()  # A double scoop cannot split to fill just the fifth space.
     check_row(page, 4, 0)
     tap(page, 'Help')
+    expect(guide).to_contain_text('Move one')
     expect(page.locator('#counter-title')).to_contain_text('Practice')
     expect(compare).to_be_hidden()
     expect(faces.locator('button:visible')).to_have_count(0)
@@ -393,6 +403,13 @@ def main():
         try:
             with pw.chromium.launch(args=['--enable-unsafe-swiftshader'], **options) as browser:
                 page = browser.new_page(has_touch=True, viewport={'width': 1024, 'height': 768})
+                probe = runpy.run_path(str(Path(__file__).with_name('world-voice-browser.py')))['PROBE']
+                page.add_init_script(probe + '''
+                  window.__voiceProbe.voices = [
+                    {name: 'Basic', lang: 'en-US', localService: true, default: true},
+                    {name: 'Siri test', lang: 'en-US', localService: true}
+                  ];
+                ''')
                 page.set_default_timeout(15000)
                 errors = []
                 page.on('pageerror', lambda error: errors.append(str(error)))

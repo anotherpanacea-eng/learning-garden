@@ -27,6 +27,9 @@ export function attachCounter(round, farms, refresh, audio, openBirthday) {
   let supper;
   const dialog = byId('counter'), view = byId('counter-play'), title = byId('counter-title');
   const faces = byId('counter-faces');
+  const directions = document.createElement('p');
+  directions.id = 'counter-directions';
+  byId('counter-stage').before(directions);
   const tray = byId('counter-tools'), targets = byId('counter-spots'), sample = byId('order-sample');
   const picture = byId('counter-picture'), reply = byId('counter-reply'), hear = byId('counter-hear');
   const help = byId('counter-help'), next = byId('counter-next'), go = byId('counter-go');
@@ -108,6 +111,7 @@ export function attachCounter(round, farms, refresh, audio, openBirthday) {
     for (const button of targets.children) button.classList.remove('playing');
   }
   function text(words = '', state = '', plates) {
+    if (kitchen) showDirections(state);
     reply.dataset.result = state;
     reply.textContent = words;
     if (plates) {
@@ -121,6 +125,17 @@ export function attachCounter(round, farms, refresh, audio, openBirthday) {
       const sum = document.createElement('span');
       sum.textContent = plates.length === 1 ? String(plates[0]) : group(plates);
       reply.append(' ', sum);
+    }
+  }
+  // Keep the task available after a scoop replaces the reply with the running sum.
+  function showDirections(result) {
+    if (teaching()) directions.textContent = 'Practice on two plates. Tap Move one to see how the same two puffs can be shared.';
+    else if (replay() || result === 'served' || locked()) directions.textContent = 'Equal groups! Count the plates, then the puffs on each one.';
+    else if (ember.state) directions.textContent = 'Make equal groups on ' + dishes(ember.state.guests) + '. Move puffs from the tray, then Ring.';
+    else {
+      const action = tool === 'share' ? 'Tap a plate with puffs, then another.' :
+        tool === '-1' ? 'Tap a plate to take one back.' : 'Tap a scoop, then a plate.';
+      directions.textContent = 'Make equal groups on ' + dishes(order().guests) + '. ' + action + ' Ring to check.';
     }
   }
   function remember(value) {
@@ -198,6 +213,11 @@ export function attachCounter(round, farms, refresh, audio, openBirthday) {
       b.setAttribute('aria-label', name);
       b.setAttribute('aria-pressed', String(value === tool));
       b.innerHTML = icon;
+      if (kitchen) {
+        const label = document.createElement('span');
+        label.textContent = {'1': 'Scoop one', '2': 'Scoop two', '-1': 'Take one', share: 'Share'}[value];
+        b.append(label);
+      }
       tray.append(b);
     }
   }
@@ -210,6 +230,7 @@ export function attachCounter(round, farms, refresh, audio, openBirthday) {
     else if (tool === 'share') text(group(draft));
     tool = value;
     for (const b of tray.children) b.setAttribute('aria-pressed', String(tool === b.dataset.tool));
+    if (kitchen) showDirections();
     if (!kitchen) pluck(value);
     else audio.playSound({share: 460, '-1': 300, 1: 530, 2: 600}[value]);
   }
@@ -266,6 +287,7 @@ export function attachCounter(round, farms, refresh, audio, openBirthday) {
     model.hidden = kitchen;
     faces.hidden = !kitchen || Boolean(example);
     dialog.classList.toggle('practice', kitchen && teaching());
+    directions.hidden = !kitchen;
     sample.hidden = !kitchen;
     const other = kitchen && replay() && anotherTable(last());
     const imagined = example === 'what-if';
@@ -744,7 +766,9 @@ export function attachCounter(round, farms, refresh, audio, openBirthday) {
   hear.addEventListener('click', () => {
     const state = Array.from(targets.children, b => b.getAttribute('aria-label')).join('. ');
     const answer = kitchen ? reply.textContent.replace('×', 'times').replaceAll('=', 'equals').replaceAll('+', 'plus') : reply.textContent;
-    audio.speak([title.textContent, kitchen ? sample.getAttribute('aria-label') : notes(phrase), state, ...(ember.state ? [ember.hear()] : []), answer].join('. '));
+    const instruction = kitchen ? directions.textContent : notes(phrase);
+    audio.speak([title.textContent, instruction, state, ...(ember.state ? [ember.hear()] : []), answer]
+      .filter(Boolean).map(s => s.replace(/[.]$/, '')).join('. '));
   });
 
   function clear() {
