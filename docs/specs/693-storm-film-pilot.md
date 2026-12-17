@@ -18,15 +18,15 @@ Match the [current actors](../../dist/world/art/willowbank.png) in scale. Dot st
 
 ## The heart of the world cut · Room for one more
 
-Keep the [wing pilot](../../factory/orders/willowbank-films/SLICE-BUILD-storm-pilot.json) at eight seconds. The [shelter still](../../factory/orders/willowbank-films/ART-GEN-storm-shelter.json) is a second composition for selection, independent of the wing take. The [original film](../../dist/world/storm-film.mjs) supplies the rescue, the growing waits and the rain on the pot. Give this part of the story time to breathe. The working cut is 68 seconds. These are direction notes for a later integration.
+Keep the [wing pilot](../../factory/orders/willowbank-films/SLICE-BUILD-storm-pilot.json) at eight seconds. The [shelter still](../../factory/orders/willowbank-films/ART-GEN-storm-shelter.json) is a second composition for selection, independent of the wing take. The [original film](../../dist/world/storm-film.mjs) supplies the rescue, the growing waits and the rain on the pot. Give this part of the story time to breathe. The proposed 68-second cut depends on the owner’s pilot decision. These are direction notes for a later integration.
 
 - **8–18 s.** As the sunflower bends, Pip and Dot squeeze into a terracotta flowerpot tipped on its side. Pip’s tail sticks out in the rain. Dot notices the snail. Pip brings it in.
 - **18–24 s.** A sparrow settles between Pip’s ears. Hold the upward glance. Everyone shuffles over one more time.
-- **24–30 s.** Come close enough to hear the rain tapping on clay. The wind softens. Pip curls his fluffy tail around the others like a quilt. Dot leans in, the snail peeks out and the sparrow settles. Keep soft amber light on their faces and cool blue rain outside. Let them rest together. No instruction yet.
-- **30–36 s.** Dot listens. “How close was that lightning? Count seconds with me. Start at the flash. Stop at the rumble.” Stay inside the pot for all three flashes.
+- **24–30 s.** Look in through the rim, with a sliver of rainy sky in the corner. Come close enough to hear the rain tapping on clay. The wind softens. Pip curls his fluffy tail around the others like a quilt. Dot leans in, the snail peeks out and the sparrow settles. Keep soft amber light on their faces and cool blue rain outside. Let them rest together. No instruction yet.
+- **30–36 s.** Dot listens. “How close is the lightning? Count seconds from the flash to the rumble.” Stay inside the pot for all three flashes.
 - **36–46 s.** Follow the timing below. Let the child count along. No answer buttons or score.
 - **46–54 s.** Hold the last count. Pip asks, “Did we wait longer?” Give the viewer a beat. Dot answers, “Yes! A longer wait means the lightning was farther away.” The friends relax as the storm moves on.
-- **54–68 s.** The rain thins, the sunflower lifts and dawn fills the opening. A soggy parcel arrives from the open sky. Settle on the tied parcel in the morning picture. The Library keeps its letter ending.
+- **54–68 s.** The rain thins, the sunflower lifts and dawn warms the clay. A soggy parcel arrives from the open sky. Settle on the tied parcel in the morning picture. The Library keeps its letter ending.
 
 ### Count with Dot
 
