@@ -44,7 +44,7 @@ function parseStylesheetHrefs(html) {
 
 export function checkPlayBudget(metrics = {}, rules = BUDGET_RULES) {
   const errors = [];
-  if (!Number.isFinite(metrics.initialWords) || metrics.initialWords > rules.maxInitialWords) {
+  if (!Number.isInteger(metrics.initialWords) || metrics.initialWords < 0 || metrics.initialWords > rules.maxInitialWords) {
     errors.push(`Initial words ${metrics.initialWords} exceeded LG-79 budget (${rules.maxInitialWords})`);
   }
   if (!Number.isFinite(metrics.firstMotionMs) || metrics.firstMotionMs < 0 || metrics.firstMotionMs >= rules.maxFirstMotionMs) {
@@ -56,20 +56,20 @@ export function checkPlayBudget(metrics = {}, rules = BUDGET_RULES) {
   if (!Number.isFinite(metrics.roundMs) || metrics.roundMs < 0 || metrics.roundMs >= rules.maxRoundMs) {
     errors.push(`First round completion ${metrics.roundMs}ms exceeded LG-79 budget (${rules.maxRoundMs}ms)`);
   }
-  if (!Number.isFinite(metrics.soundsInitiated) || metrics.soundsInitiated <= 0) {
+  if (!Number.isInteger(metrics.soundsInitiated) || metrics.soundsInitiated <= 0) {
     errors.push(`Expected local sound initiation > 0 during round (saw ${metrics.soundsInitiated})`);
   }
   const minTouchSeen = Number.isFinite(metrics.minTouchPx) ? metrics.minTouchPx : 0;
-  if (minTouchSeen < rules.minTouchPx || (Array.isArray(metrics.touchViolations) && metrics.touchViolations.length > 0)) {
+  if (minTouchSeen < rules.minTouchPx || !Array.isArray(metrics.touchViolations) || metrics.touchViolations.length > 0) {
     errors.push(`Touch target below ${rules.minTouchPx}px minimum (min=${minTouchSeen}, violations=${JSON.stringify(metrics.touchViolations ?? [])})`);
   }
-  if (rules.forbidSelect && Number(metrics.selectCount ?? 0) > 0) {
+  if (rules.forbidSelect && metrics.selectCount !== 0) {
     errors.push(`Forbidden <select> elements found in DOM (${metrics.selectCount})`);
   }
-  if (Number(metrics.overflowCount ?? 0) > 0) {
+  if (metrics.overflowCount !== 0) {
     errors.push(`Viewport overflow violations found (${metrics.overflowCount})`);
   }
-  if (Number(metrics.travelFailures ?? 0) > 0) {
+  if (metrics.travelFailures !== 0) {
     errors.push(`Stop travel or Escape focus failures found (${metrics.travelFailures})`);
   }
   return {ok: errors.length === 0, errors};
@@ -85,7 +85,7 @@ export function auditWorldJourney(root = ROOT) {
   if (!existsSync(valleyPath)) errors.push('Missing dist/world/content/valley.json');
   if (!existsSync(mapPath)) errors.push('Missing dist/world/maps/farm.json');
   if (!existsSync(workerPath)) errors.push('Missing dist/world/offline-worker.js');
-  if (errors.length) return {ok: false, stopCount: 0, stopIds: [], stylesheetCount: 0, runtimeAssetCount: 0, errors};
+  if (errors.length) return {ok: false, stopCount: 0, stopIds: [], stylesheetCount: 0, runtimeAssetCount: 0, viewports: [], errors};
 
   const html = readFileSync(htmlPath, 'utf8');
   if (BUDGET_RULES.forbidSelect && /<select\b/i.test(html)) {

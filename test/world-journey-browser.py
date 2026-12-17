@@ -160,7 +160,7 @@ def main():
                 assert welcome_stats.get('choice_words', 0) <= 12
                 play_ctx.close()
 
-                # 2. Walk all 10 Valley stops across all 4 declared viewports, checking reopened maps & Escape focus retention.
+                # 2. Check map controls at four widths, then travel to every stop at 1024px.
                 nav_ctx = browser.new_context(has_touch=True, viewport={'width': 1024, 'height': 768})
                 nav_ctx.on('weberror', lambda ev: page_errors.append(str(ev.error)))
                 nav_page = nav_ctx.new_page()
@@ -243,7 +243,7 @@ def main():
 
     print(
         f'World journey QA passed in {elapsed:.1f}s: '
-        f'{len(stops)}/10 stops arrived + reopened-map invariants + Escape focus, '
+        f'{len(stops)}/10 stops at 1024px + reopened-map invariants + Escape focus, '
         f'320/390/820/1024px zero overflow & >=44px touch targets (min={metrics["minTouchPx"]}px), '
         f'LG-79 budget verified (welcomeDialogWords={metrics["welcomeDialogWords"]}, welcomeChoiceWords={metrics["welcomeChoiceWords"]}, gameplayInitialWords={metrics["initialWords"]}, '
         f'move={round(metrics["firstMotionMs"])}ms, wrong={round(metrics["wrongFeedbackMs"])}ms, round={round(metrics["roundMs"])}ms, sounds={sounds_initiated}).'

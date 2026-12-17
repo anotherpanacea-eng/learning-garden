@@ -37,6 +37,14 @@ assert.equal(checkPlayBudget({...goodMetrics, soundsInitiated: 0}).ok, false);
 assert.equal(checkPlayBudget({...goodMetrics, minTouchPx: 43}).ok, false);
 assert.equal(checkPlayBudget({...goodMetrics, selectCount: 1}).ok, false);
 
+for (const key of Object.keys(goodMetrics)) {
+  const incomplete = {...goodMetrics};
+  delete incomplete[key];
+  assert.equal(checkPlayBudget(incomplete).ok, false, key);
+}
+assert.equal(checkPlayBudget({...goodMetrics, initialWords: -1}).ok, false);
+assert.equal(checkPlayBudget({...goodMetrics, travelFailures: -1}).ok, false);
+
 const tempRoot = mkdtempSync(join(tmpdir(), 'lg-journey-neg-'));
 try {
   cpSync(new URL('../dist/world', import.meta.url), join(tempRoot, 'dist/world'), {recursive: true});
@@ -132,9 +140,10 @@ try {
   rmSync(workerPath);
   const workerFail = auditWorldJourney(tempRoot);
   assert.equal(workerFail.ok, false);
+  assert.deepEqual(workerFail.viewports, []);
   assert.ok(workerFail.errors.some(e => e.includes('offline-worker.js')));
 } finally {
   rmSync(tempRoot, {recursive: true, force: true});
 }
 
-console.log('World journey static & negative checks passed: 10 walkable stops, full renderWorker parity, LG-79 budget rules (incl. exact boundaries), 4 viewports, 16 negative regressions.');
+console.log('World journey static & negative checks passed: 10 walkable stops, full renderWorker parity, LG-79 budget rules (incl. exact boundaries), 4 viewports, incomplete and invalid reports rejected.');
