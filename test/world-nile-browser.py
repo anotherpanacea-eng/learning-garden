@@ -139,7 +139,7 @@ def first_visit(page):
     expect(page.locator('#book-nile-strips')).to_be_hidden()
     expect(page.locator('#book-photo')).to_have_attribute('alt', __import__('re').compile('scales'))
     spoken = heard(page)
-    assert 'Nauny’s papyrus' in spoken and 'What clues can we find?' in spoken
+    assert 'Nauny’s papyrus' in spoken and 'What can these two cards tell us?' in spoken
     assert 'Life, Belief, Both' in spoken and 'Who saw it happen?' in spoken
     assert REVISED not in spoken and 'Here are two strips' not in spoken
     # Leaving before the change keeps nothing.

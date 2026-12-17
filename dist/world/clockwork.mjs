@@ -145,7 +145,7 @@ export function attachClockwork({playSound, stopNotes, stopHearing, round = null
       return delivery.finish + ' Bear has the ' + delivery.item + '.';
     }
     if (finalStep.carrying) {
-      if (diffBear === 0) return 'Bobbin stopped right by Bear with the parcel.';
+      if (diffBear === 0) return 'Bobbin’s beside Bear. Still holding the parcel.';
       const passed = (finalStep.at - r.bear) * (r.bear - r.start) > 0;
       return 'Bobbin stopped with the parcel, ' + steps(diffBear) + (passed ? ' past Bear.' : ' from Bear.');
     }

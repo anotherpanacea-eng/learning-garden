@@ -99,7 +99,7 @@ def first_helpings(page):
     expect(pip).to_have_attribute('aria-pressed', 'true')
     reply = page.locator('#counter-reply')
     expect(reply).to_have_attribute('data-result', 'short')
-    expect(reply).to_contain_text('We have 1 each. We need 2 each.')
+    expect(reply).to_contain_text('1 each so far. We need 2 each.')
     expect(reply).to_contain_text('1 + 1 = 2')
     expect(reply).not_to_contain_text('×')
     expect(page.locator('#story-tag')).not_to_contain_text('/6')

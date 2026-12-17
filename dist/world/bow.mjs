@@ -421,7 +421,7 @@ export function attachBow(round, farms, audio, onBowChanged) {
     choosingTie = false;
     unwoundCount = 0;
     selectedIdx = 0;
-    say('The magpie gave your square back. Your strip is just as it was.');
+    say('The magpie gave it back. Every square is in place.');
     audio.playSound(523, 659, .2);
     render(trigger);
   }
@@ -486,7 +486,7 @@ export function attachBow(round, farms, audio, onBowChanged) {
     if (!farms.temporary) farms.changed();
     onBowChanged?.();
     const label = colour === 'plain' ? 'plain' : colour;
-    say(farms.temporary ? 'I’ll wear it all day!' : `Pip is wearing his ${label} bow!`);
+    say(farms.temporary ? 'I’ll try not to wag.' : `Pip is wearing his ${label} bow!`);
     audio.playSound(659, 988, .28, 'pluck');
     render(trigger);
   }

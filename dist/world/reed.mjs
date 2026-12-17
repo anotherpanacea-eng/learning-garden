@@ -101,7 +101,7 @@ export function attachReed(round, farms, refresh, audio, toDock) {
     input.setAttribute('aria-valuetext', 'Frame from ' + marker * step + ' to ' + (marker + 1) * step + ' cm');
     byId('reed-value').textContent = band;
     detail.textContent = (practice ? 'A different practice drawing.' : pack.sketch + '. Nuria marks a past storm.') +
-      ' Zero is ordinary level. The marks go up in steps of 50 cm to 250 cm. The dash is between ' +
+      ' Zero is the usual water level. Each step is 50 cm, up to 250 cm. The dash is between ' +
       bounds + ' cm. ' + input.getAttribute('aria-valuetext') + '.';
     main.hidden = !!printed && !seal;
     main.textContent = seal ? 'Go to Dot' : practice ? 'Try' : 'Print';

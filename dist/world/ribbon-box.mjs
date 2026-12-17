@@ -76,7 +76,7 @@ export function attachRibbonBox(round, farms) {
     if (rule) notes.push(phraseFits ? 'Your words fit from the clasp.' :
       'Try reading your words from the left clasp.');
     if (tileFits && phraseFits) return puzzle() === ford ?
-      'The stitch holds! Pip fastens the ribbon to his bag.' : 'The stitch holds! Bramble ties a bow for Pip.';
+      'The stitch holds! Pip ties it on. “My bag needed a belt.”' : 'The stitch holds! Bramble ties a bow for Pip.';
     return notes.join(' ');
   }
 

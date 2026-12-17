@@ -48,7 +48,7 @@ export function attachWelcome(scene, pause) {
     <section>
       <div aria-hidden="true">✦　Willowbank　✦</div>
       <h1 id="welcome-title">After the Storm</h1>
-      <p id="welcome-story">A storm flooded the dragons’ island. As they flew over Willowbank, a wing caught the barn roof.</p>
+      <p id="welcome-story">The dragons ran out of island. As they fled the flood, one wing clipped the barn roof.</p>
       <p id="welcome-play">Explore the valley with Pip the fox. Build a bridge, share supper and solve a mystery. <strong>Who is the Keeper of the Ways?</strong></p>
       <p id="welcome-tip">Follow the yellow arrow to fix the barn. Tap <strong>Story</strong> to open Pip’s soggy parcel.</p>
       <p id="welcome-save">Only farms save your progress.</p>
@@ -96,14 +96,14 @@ export function attachWelcome(scene, pause) {
     // Start, caption, reduced-motion illustration, completed seconds.
     const cues = [
       [0, 'The island floods. Time to fly!', 0],
-      [3, 'Whoops! A wing catches the roof.', 1],
+      [3, 'A wing clips the barn roof.', 1],
       [5.5, 'Drip! Right on Dot’s cap.', 2],
       [9, 'Quick, into the flowerpot!', 3],
       [12, 'Dot · “Someone’s still outside!”', 3],
-      [15, 'Pip brings in the snail.', 4],
+      [15, 'In comes Pip with the snail.', 4],
       [18, 'A sparrow lands on Pip’s head.', 5],
-      [21, 'Pip looks up. Everyone scoots over.', 5],
-      [24, 'Pip · “Scoot in. There’s room for one more.”', 6],
+      [21, 'Pip · “That’s my ear.”', 5],
+      [24, 'Pip · “Try the other one. It’s dry.”', 6],
       [27.5, 'Four friends. One warm, dry tail.', 6],
       [30, 'Dot · “How close is the lightning?”', 7],
       [32.7, 'Dot · “Count seconds from the flash to the rumble.”', 7],
@@ -116,8 +116,8 @@ export function attachWelcome(scene, pause) {
       [44, 'Counting · One…', 7, 1],
       [45, 'Counting · Two…', 7, 2],
       [46, 'Thunder · Three! A soft rumble.', 7, 3],
-      [48, 'Pip · “Did we wait longer?”', 8],
-      [50.4, 'Dot · “Yes! A longer wait means the lightning was farther away.”', 8],
+      [48, 'Pip · “Three! Was that longer?”', 8],
+      [50.4, 'Dot · “A longer wait means the lightning was farther away.”', 8],
       [54, 'The storm is moving away.', 8],
       [57, 'The sunflower lifts its head.', 9],
       [60, 'Something lands in the wet grass.', 10],

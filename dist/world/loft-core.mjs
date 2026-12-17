@@ -34,7 +34,7 @@ function scoops(name, difference) {
 
 // Words for checkTray(tray, lateGuests). A match fills two glasses; it never adds cups.
 export function lateReply({cloud, star, matches}) {
-  if (matches) return 'Two glasses filled. “Save those two for us!” say the late ducks.';
+  if (matches) return 'Two glasses filled. “Mine’s the wet one.” “So’s mine!”';
   return scoops('Cloud-water', cloud) + ' ' + scoops('Star-water', star);
 }
 
@@ -115,7 +115,7 @@ export function dotHelpPrompt({triedSelf = false, goalId = null, magpie = false}
   if (!triedSelf) {
     return {
       kind: 'try-first-or-watch',
-      text: 'Try tapping Check my order, a swap, or Play first — or tap Show me Mira’s to watch her example now.',
+      text: 'Swap two cards, tap Check my order or Play my show. For an example, tap Show me Mira’s.',
       canOpenMira: true,
     };
   }

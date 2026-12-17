@@ -3,7 +3,7 @@ const OPTIONS = [
   {
     id: 'storm',
     title: 'Begin with the storm',
-    short: 'Start on the rainy evening when Pip finds a damp parcel by the barn.',
+    short: 'Shelter from the storm. In the morning, help Pip open a wet parcel.',
     longer: 'Start from the beginning in Willowbank: wait out the rain, dry Pip’s parcel on the windowsill, serve the welcome-back supper, and open the first page yourself.',
   },
   {
@@ -81,7 +81,7 @@ export function attachArrivals(scene, farms, refresh, audio, onJoined) {
         </div>
         <button type="button" id="arrival-back">Back</button>
       </div>
-      <p class="arrival-intro">You can choose where your farm’s story begins once. Every place on the valley map stays open either way.</p>
+      <p class="arrival-intro">Choose once for this farm. Wherever you start, the whole valley stays open.</p>
       <div class="arrival-length" role="group" aria-label="Preview length">
         <button type="button" id="arrival-short" data-preview-length="short" aria-pressed="true">Short</button>
         <button type="button" id="arrival-longer" data-preview-length="longer" aria-pressed="false">Longer</button>

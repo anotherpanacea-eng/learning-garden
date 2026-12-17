@@ -251,7 +251,7 @@ def gate(page, cdp):
     check_row(page, 'blue', 'gold', 'blue', 'gold')
     expect(page.locator('#counter-directions')).to_contain_text('Swap the last two')
     tap(page, 'Swap')
-    expect(page.locator('#counter-directions')).to_contain_text('Swap again')
+    expect(page.locator('#counter-directions')).to_contain_text('Swap them back')
     check_row(page, 'blue', 'gold', 'gold', 'blue')
     tap(page, 'Back')
     check_row(page, *(['red', 'blue'] * 4))
