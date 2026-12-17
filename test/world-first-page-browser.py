@@ -155,6 +155,22 @@ def table(page, number, manual=False):
     # The path is hidden while serving. Check the text now and its visibility on return.
     expect(page.locator('#story-tag')).to_contain_text(f'{number}/6')
     kept = records(page)
+    offer = page.locator('#ember-offer')
+    if number in (2, 5):
+        expect(offer).to_be_visible()
+        expect(page.locator('#counter-next')).to_be_focused()
+        if number == 2:
+            offer.tap()
+            page.locator('#ember-fill').tap()
+            page.locator('#ember-ring').tap()
+            assert records(page) == kept
+            page.locator('#ember-leave').tap()
+            expect(bell).to_be_disabled()
+            expect(page.locator('#counter-next')).to_be_visible()
+            for plate in page.locator('#counter-spots button').all():
+                expect(plate).to_be_disabled()
+    else:
+        expect(offer).to_be_hidden()
     if number == 6:
         ember = faces.get_by_role('button', name='Ember')
         ember.tap()

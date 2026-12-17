@@ -454,7 +454,7 @@ export function attachFarmPanel(round, welcome, refreshRound, resetWalk) {
     visitNeedsCopy() {
       if (trouble) return true;
       if (owner) return false;
-      return Boolean(round.day || round.bridge || round.supper || round.ribbons || round.marsh || round.mail || round.quay || round.bookmark || round.story ||
+      return Boolean(round.trip || round.day || round.bridge || round.supper || round.ribbons || round.marsh || round.mail || round.quay || round.bookmark || round.story ||
         round.picked.size || round.potion || round.school || round.broom || round.egg ||
         round.job !== 'barn' || Object.keys(round.places).length ||
         Object.values(round.bag).some(count => count > 0) || Object.values(round.pot).some(count => count > 0));

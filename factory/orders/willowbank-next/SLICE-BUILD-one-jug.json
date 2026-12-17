@@ -1,0 +1,33 @@
+{
+  "id": "SLICE-BUILD-one-jug",
+  "type": "SLICE-BUILD",
+  "tier": "A",
+  "batch": "willowbank-next",
+  "inputs": {
+    "pins": {
+      "main": "1f5db7360c4db160fbac65ed3e47434fc639237f",
+      "spec": "39b970a0c155fb334aa0c85d0e7d79075019c919"
+    },
+    "seat": "Codex",
+    "files": [
+      "factory/out/investigate/one-jug-trial.md",
+      "dist/world/valley.mjs",
+      "dist/world/cauldron.mjs",
+      "dist/world/counter.mjs",
+      "dist/world/farm-data.mjs"
+    ],
+    "brief": "LG-97 private trial. Read spec 679 in #674 at the spec pin. Let players carry two orders, plan a second trip or leave. Only an explicit choice of neighbour changes the farm. Revisit after sleep. Offer Ember’s tray after welcome tables 2 and 5 as well as eligible free tables."
+  },
+  "output": "Private game build and tests for household play. Keep observations outside the game and repository.",
+  "checks": [
+    "Try an underfilled jug, a spill and a second trip. Preserve the draft during help. Reload offline before sleep and verify the new orders.",
+    "Check that only the oven creates a puff. Enter then skip the optional welcome puzzle without advancing the story twice.",
+    "Observe an undirected first attempt before asking for a revision. Record whether anyone voluntarily returns."
+  ],
+  "accept": "Independent Claude review of the candidate and household play evidence before release. Codex coordinates.",
+  "forbid": [
+    "Production deployment during the trial",
+    "Recording attempts, hints or scores on the farm",
+    "Curriculum registration"
+  ]
+}

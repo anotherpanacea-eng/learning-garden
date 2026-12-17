@@ -1,0 +1,164 @@
+"""Carry water with Pip. Sleep offline and compare the two boards on a synthetic farm."""
+import json
+import os
+from pathlib import Path
+import re
+import runpy
+
+from playwright.sync_api import expect, sync_playwright
+
+story = runpy.run_path(str(Path(__file__).with_name('world-first-page-browser.py')))
+farm, tap, row = story['farm'], story['tap'], story['row']
+
+
+def from_farm(page):
+    story['back_to_path'](page)
+    tap(page, 'Open valley map')
+    tap(page, 'Travel to Farm')
+    page.locator('#jug-open').press('Enter')
+    expect(page.locator('#jug-orders [data-site]')).to_have_count(5)
+
+
+def order(page, site):
+    return page.locator(f'#jug-orders [data-site="{site}"]')
+
+
+def solo(page, site):
+    order(page, site).press('Space')
+    page.locator('#jug-alone').press('Enter')
+    page.locator('#jug-another').press('Enter')
+    page.locator(f'#jug-first [data-site="{site}"]').press('Enter')
+
+
+def opening(page):
+    farm['reach'](page, 264, 408, 'Talk to the neighbour')
+    page.locator('#pip-jug').tap()
+    for button in ('pour', 'carry', 'alone'):
+        expect(page.locator('#jug-' + button)).to_be_disabled()
+    dialog = page.locator('#jug-dialog')
+    stack = page.locator('#jug-stack [data-site]')
+    status = page.locator('#jug-status')
+    page.locator('#jug-bar').tap()
+    page.locator('#jug-level').press('ArrowUp')
+    order(page, 'barn').tap()
+    order(page, 'barn').tap()
+    order(page, 'barn').press('Enter')
+    order(page, 'barn').drag_to(page.locator('#jug-stack'))
+    expect(stack).to_have_count(1)
+    order(page, 'boat').press('Space')
+    expect(stack).to_have_count(2)
+    expect(status).not_to_contain_text(re.compile('10 of 12|room for|over the rim', re.I))
+    page.locator('#jug-pour').tap()
+    expect(status).to_contain_text(re.compile('room|space', re.I))
+    expect(page.locator('#jug-carry')).to_be_enabled()
+    before = status.inner_text()
+    expect(page.locator('#jug-level')).to_have_attribute('aria-valuenow', '7')
+    page.locator('#jug-help').tap()
+    page.locator('#jug-yes').tap()
+    expect(page.locator('#jug-demo')).to_be_visible()
+    page.locator('#jug-back').tap()
+    expect(page.locator('#jug-help')).to_be_focused()
+    expect(status).to_have_text(before)
+    expect(page.locator('#jug-level')).to_have_attribute('aria-valuenow', '7')
+    expect(stack).to_have_count(2)
+    page.locator('#jug-stack button').last.tap()
+    expect(page.locator('#jug-carry')).to_be_disabled()
+    order(page, 'shopA').drag_to(page.locator('#jug-stack'))
+    expect(stack).to_have_count(2)
+    page.locator('#jug-pour').tap()
+    expect(status).to_contain_text(re.compile('brim', re.I))
+    page.locator('#jug-carry').tap()
+    page.locator('#jug-later').tap()
+    page.locator('#jug-story').tap()
+    expect(dialog).to_be_hidden()
+    expect(page.locator('#keeper-title')).to_be_visible()
+    story['close_story'](page)
+    page.locator('#pip-jug').press('Enter')
+    page.locator('#jug-mend').press('Enter')
+    expect(page.locator('#pip-jug')).to_be_focused()
+    page.locator('#pip-jug').tap()
+    page.locator('#jug-map').tap()
+    expect(page.locator('#barn-request')).to_be_hidden()
+    expect(page.locator('#valley')).to_have_attribute('data-view', 'map')
+    tap(page, 'Travel to Farm')
+    page.locator('#jug-open').tap()
+    page.keyboard.press('Escape')
+    expect(page.locator('#jug-open')).to_be_focused()
+    page.locator('#jug-open').tap()
+    for _ in range(10):
+        order(page, 'shopB').press('Enter')
+        page.locator('#jug-stack button').press('Enter')
+    expect(page.locator('#jug-steps')).to_be_hidden()
+    expect(page.locator('#jug-example')).to_be_hidden()
+    solo(page, 'shopB')
+    page.locator('#jug-close').tap()
+    tap(page, 'Visit Seedlings online')
+    page.locator('#library-grown-up summary').tap()
+    data = json.loads(farm['download'](page, 'Save a copy'))
+    assert data['progress']['trip'] == {'site': 'shopB', 'morning': False}
+    tap(page, 'Stay')
+    assert not farm['get_farms'](page)
+
+
+def offline(page):
+    farm['panel'](page)
+    expect(page.locator('#offline-message')).to_have_text('This world is ready offline.', timeout=30000)
+    farm['create'](page, 'Sunflower')
+    assert row(page)['progress']['trip'] == {'site': 'shopB', 'morning': False}
+    page.context.set_offline(True)
+    farm['reload_farm'](page, 'Sunflower')
+    from_farm(page)
+    switch = page.locator('#jug-switch')
+    expect(switch).to_be_hidden()
+    page.locator('#jug-close').tap()
+    for label in ('Blue', 'Light the lantern', 'Go to Willowbank', 'Hang the lantern',
+                  'Go to Brook mill', 'Coral', 'Add gold trim', 'Go to Lake ferry',
+                  'Raise the pennant', 'Watch the boat', 'Sleep until morning'):
+        tap(page, label)
+    assert row(page)['progress']['trip'] == {'site': 'shopB', 'morning': True}
+    farm['reload_farm'](page, 'Sunflower')
+    from_farm(page)
+    expect(page.locator('#jug-status')).to_contain_text('Still three of four')
+    for yesterday in (False, True):
+        order(page, 'cottage').tap()
+        order(page, 'boat').tap()
+        page.locator('#jug-pour').tap()
+        if yesterday:
+            expect(page.locator('#jug-carry')).to_be_enabled()
+        else:
+            expect(page.locator('#jug-carry')).to_be_disabled()
+        switch.tap()
+    page.locator('#jug-close').tap()
+    page.locator('#jug-open').tap()
+    expect(page.locator('#jug-status')).to_contain_text('Still three of four')
+    solo(page, 'boat')
+    expect(switch).to_be_hidden()
+    assert row(page)['progress']['trip'] == {'site': 'boat', 'morning': False}
+    farm['reload_farm'](page, 'Sunflower')
+    from_farm(page)
+    expect(switch).to_be_hidden()
+
+
+def main():
+    chrome = os.environ.get('CHROME_PATH')
+    options = {'executable_path': chrome} if chrome else {'channel': 'chromium'}
+    with story['walking']['serve_world']() as server, sync_playwright() as pw:
+        try:
+            with pw.chromium.launch(args=['--enable-unsafe-swiftshader'], **options) as browser:
+                page = browser.new_page(has_touch=True, reduced_motion='reduce',
+                                        viewport={'width': 390, 'height': 740})
+                page.set_default_timeout(10000)
+                errors = []
+                page.on('pageerror', lambda e: errors.append(str(e)))
+                farm['begin'](page, f'http://127.0.0.1:{server.server_port}')
+                farm['explore'](page)
+                opening(page)
+                offline(page)
+                assert not errors, errors
+                print('Jug: two entrances, reversible help, temporary backup and offline morning passed.')
+        finally:
+            server.shutdown()
+
+
+if __name__ == '__main__':
+    main()

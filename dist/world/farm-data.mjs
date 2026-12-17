@@ -1,5 +1,6 @@
 import {BUSINESSES, COLOURS, INGREDIENTS, SCHOOLS, SITES, readSave} from './core.mjs';
 import {nextRequest} from './cauldron-core.mjs';
+import {readTrip} from './jug-core.mjs';
 import {readBridge} from './mill-core.mjs';
 import {readSupper} from './supper-core.mjs';
 import {readRibbons} from './ribbon-core.mjs';
@@ -50,6 +51,7 @@ export function applyRound(previous, round) {
   // explicitly written story keys/children locally; portableProgress exports known codes only.
   const story = round.story ? mergeStory(previous.story, round.story) : previous.story;
   return {...previous, ...(round.day && {day: round.day}), ...(round.bridge && {bridge: round.bridge}),
+    ...(round.trip && {trip: round.trip}),
     ...(round.supper && {supper: round.supper}), ...(round.ribbons && {ribbons: round.ribbons}),
     ...(round.marsh && {marsh: round.marsh}), ...(round.mail && {mail: round.mail}),
     ...(round.quay && {quay: round.quay}), ...(round.bookmark && {bookmark: round.bookmark}),
@@ -60,6 +62,7 @@ export function applyRound(previous, round) {
 
 export function loadRound(round, progress) {
   round.close();
+  round.trip = readTrip(progress.trip, siteIds);
   round.day = readDay(progress.day);
   round.bridge = readBridge(progress.bridge);
   round.supper = readSupper(progress.supper);
@@ -105,6 +108,7 @@ function portableProgress(progress) {
     if (businessIds.includes(place.business)) repair.business = place.business;
     places[id] = repair;
   }
+  const trip = readTrip(progress.trip, siteIds);
   const bridge = readBridge(progress.bridge);
   const supper = readSupper(progress.supper), ribbons = readRibbons(progress.ribbons);
   const story = readStory(progress.story, {portable: true});
@@ -113,7 +117,7 @@ function portableProgress(progress) {
   const marsh = readMarsh(progress.marsh), mail = readMail(progress.mail);
   return {day: readDay(progress.day), ...(bridge && {bridge}), ...(supper && {supper}), ...(ribbons && {ribbons}),
     ...(marsh && {marsh}), ...(mail && {mail}), ...(quay && {quay}), ...(bookmark && {bookmark}),
-    ...(story && {story}),
+    ...(story && {story}), ...(trip && {trip}),
     bag, places, picked: [...new Set(progress.picked ?? [])], potion: progress.potion === true,
     school: schoolIds.includes(progress.school) ? progress.school : null,
     job: siteIds.includes(progress.job) ? progress.job : null,
@@ -152,6 +156,7 @@ export function formatProgressPreview(progress) {
     else if (state && Object.keys(state).length > 0) actSummaries.push(`Act ${act} notes`);
   }
   const objects = [
+    readTrip(progress?.trip, siteIds) && 'a water trip with Pip',
     progress?.bridge && 'a bridge at the mill',
     progress?.supper && 'a table at the café',
     progress?.ribbons && 'ribbons at the gate',

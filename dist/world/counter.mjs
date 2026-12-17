@@ -1,6 +1,8 @@
 import {readContent, valley} from './core.mjs';
 import {scoop, move, serve, anotherTable} from './supper-core.mjs';
 import {colours, pitches, repeatPart, firstTangle} from './ribbon-core.mjs';
+import {attachRegroup} from './regroup.mjs';
+import {offers, guests as guestPlates, shift, adjust, ring as checkGuests} from './regroup-core.mjs';
 import {attachBow} from './bow.mjs';
 
 const byId = id => document.getElementById(id);
@@ -34,6 +36,10 @@ export function attachCounter(round, farms, refresh, audio, openBirthday) {
   const model = byId('play-part');
   let sourcePlate, phrase, afterSupper, tableServed = false;
   const welcome = () => kitchen && typeof afterSupper === 'function';
+  let served;
+  const ember = attachRegroup({puff, bell, onePuff, play: startPuzzle, leave: leavePuzzle,
+    replace: replaceBatch, ring: ringPuzzle, text});
+  const locked = () => welcome() && tableServed && !ember.state;
   const gathering = document.createElement('section');
   gathering.id = 'supper-gathering';
   gathering.hidden = true;
@@ -45,7 +51,7 @@ export function attachCounter(round, farms, refresh, audio, openBirthday) {
   view.prepend(gathering);
   const birthday = byId('birthday-open');
   birthday.onclick = e => {
-    if (!stage || !kitchen || welcome() || example || drag) return;
+    if (!stage || !kitchen || welcome() || example || drag || ember.state) return;
     interrupt();
     openBirthday(e);
   };
@@ -65,7 +71,7 @@ export function attachCounter(round, farms, refresh, audio, openBirthday) {
   go.before(together);
   const words = (text, values) => text.replace(/\{(\w+)\}/g, (_, key) => values[key]);
   function showGathering() {
-    gathering.hidden = !welcome() || Boolean(example);
+    gathering.hidden = !welcome() || Boolean(example || ember.state);
     together.hidden = !welcome() || Boolean(example) || tableServed;
     if (!welcome()) return;
     together.textContent = pack.welcome.together;
@@ -133,26 +139,34 @@ export function attachCounter(round, farms, refresh, audio, openBirthday) {
   }
   function showMemory() {
     const saved = last();
-    memory.hidden = Boolean(welcome() || example || !saved);
+    memory.hidden = Boolean(welcome() || example || ember.state || !saved);
     if (memory.hidden) return;
     memory.textContent = kitchen ? saved.guests + ' × ' + saved.bites : 'Replay';
     memory.setAttribute('aria-label', kitchen ? 'Last table, ' + dishes(saved.guests) + ' of ' + saved.bites : 'Replay saved ribbons');
   }
 
+  function seat(count, sitting) {
+    const guests = stage.seat(count, sitting);
+    faces.replaceChildren(...guests.map((name, i) => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.setAttribute('aria-label', 'Cream moustache for ' + name);
+      button.setAttribute('aria-pressed', String(stage.hasCream(i)));
+      return button;
+    }));
+  }
+  function discard() {
+    ember.stop();
+    served = null;
+    go.hidden = false;
+  }
   function fresh() {
+    interrupt();
+    discard();
     example = null;
     tableServed = welcome() && (round.story?.tables ?? 0) >= 6;
     const current = order();
-    if (kitchen) {
-      const guests = stage.seat(current.guests, welcome() ? index : -1);
-      faces.replaceChildren(...guests.map((name, i) => {
-        const button = document.createElement('button');
-        button.type = 'button';
-        button.setAttribute('aria-label', 'Cream moustache for ' + name);
-        button.setAttribute('aria-pressed', String(stage.hasCream(i)));
-        return button;
-      }));
-    }
+    if (kitchen) seat(current.guests, welcome() ? index : -1);
     draft = kitchen ? Array(current.guests).fill(tableServed ? current.bites : 0) : composing ? Array(6).fill(null) : [...current.row];
     tool = kitchen ? '1' : 'red';
   }
@@ -180,7 +194,7 @@ export function attachCounter(round, farms, refresh, audio, openBirthday) {
       const b = document.createElement('button');
       b.type = 'button';
       b.dataset.tool = value;
-      b.disabled = welcome() && tableServed;
+      b.disabled = locked();
       b.setAttribute('aria-label', name);
       b.setAttribute('aria-pressed', String(value === tool));
       b.innerHTML = icon;
@@ -188,10 +202,11 @@ export function attachCounter(round, farms, refresh, audio, openBirthday) {
     }
   }
   function choose(value) {
-    if (!stage || example || welcome() && tableServed) return;
+    if (!stage || example || locked()) return;
     quiet();
     clearSource();
-    if (value === 'share') text('Pick a plate to share from. ' + group(draft));
+    if (ember.state) text(value === 'share' ? 'Which plate will share?' : 'Choose a plate.');
+    else if (value === 'share') text('Pick a plate to share from. ' + group(draft));
     else if (tool === 'share') text(group(draft));
     tool = value;
     for (const b of tray.children) b.setAttribute('aria-pressed', String(tool === b.dataset.tool));
@@ -213,7 +228,7 @@ export function attachCounter(round, farms, refresh, audio, openBirthday) {
     row.forEach((value, i) => {
       const b = targets.children[i] ?? document.createElement('button');
       b.type = 'button';
-      b.disabled = Boolean(example || welcome() && tableServed);
+      b.disabled = Boolean(example || locked());
       b.dataset.index = i;
       b.classList.remove('tangled');
       b.setAttribute('aria-label', kitchen ? 'Plate ' + (i + 1) + ', ' + onePuff(value)
@@ -230,6 +245,9 @@ export function attachCounter(round, farms, refresh, audio, openBirthday) {
     quiet();
     release();
     clearSource();
+    const puzzle = ember.state;
+    ember.offer.hidden = Boolean(!served || example || puzzle);
+    go.hidden = Boolean(puzzle);
     showMemory();
     drawTools();
     text();
@@ -237,7 +255,7 @@ export function attachCounter(round, farms, refresh, audio, openBirthday) {
     next.hidden = Boolean(example) || welcome() && !tableServed;
     next.textContent = welcome() ? (round.story?.tables >= 6 ? pack.welcome.finish : pack.welcome.next) : 'Next';
     go.disabled = welcome() && tableServed && !example;
-    birthday.hidden = !kitchen || welcome() || Boolean(example);
+    birthday.hidden = !kitchen || welcome() || Boolean(example || puzzle);
     bowOpen.hidden = kitchen || Boolean(example);
     tune.hidden = kitchen || Boolean(example);
     tune.textContent = composing ? 'Puzzle' : 'My tune';
@@ -254,9 +272,9 @@ export function attachCounter(round, farms, refresh, audio, openBirthday) {
     compare.hidden = !other;
     if (other) compare.textContent = imagined ? 'My ' + dishes(last().guests) : 'Try ' + dishes(other.guests);
     if (kitchen) {
-      const table = imagined ? other : replay() ? last() : order();
+      const table = puzzle ? served.next : imagined ? other : replay() ? last() : order();
       const {bites, guests} = teaching() ? {guests: 2, bites: 1} : table;
-      const plates = teaching() ? [2, 0] : replay() ? Array(guests).fill(bites) : draft;
+      const plates = puzzle ? guestPlates(puzzle) : teaching() ? [2, 0] : replay() ? Array(guests).fill(bites) : draft;
       const tag = teaching() ? pack.practice : imagined ? pack.imagine : replay() ? pack.last : '';
       title.textContent = tag;
       if (tag) {
@@ -270,12 +288,13 @@ export function attachCounter(round, farms, refresh, audio, openBirthday) {
       targets.setAttribute('aria-label', (replay() ? tag + ', ' : 'Place puffs on ') + dishes(guests));
       if (example) go.textContent = teaching() ? 'Move one' : 'Done';
       else go.innerHTML = bell + 'Ring';
-      const served = welcome() && tableServed && !example;
-      stage.show({plates, bites, focus: null, result: served ? 'served' : null, example});
+      const credited = (locked() || !!served && !puzzle) && !example;
+      stage.show({plates, bites, focus: null, result: credited ? 'served' : null, example});
       showRow(plates);
       if (teaching()) text(pack.lesson[0]);
       else if (replay()) text('', '', plates);
-      else if (served) text(pack.welcome.served, 'served', plates);
+      else if (credited) text(welcome() ? pack.welcome.served : pack.served, 'served', plates);
+      else if (puzzle) text('I need a plate. I put its puffs on my tray.');
       else if (plates.some(Boolean)) text(group(plates));
       else text(welcome() && index === 3 && stage.hasCream(0) ? pack.seconds : 'Tap a plate.');
     } else {
@@ -298,7 +317,7 @@ export function attachCounter(round, farms, refresh, audio, openBirthday) {
   // just one puff. All edits happen on release, never on pointermove.
   let drag;
   function targetAt(e) {
-    return document.elementFromPoint(e.clientX, e.clientY)?.closest('#counter-spots button');
+    return document.elementFromPoint(e.clientX, e.clientY)?.closest('#counter-spots button, #ember-tray');
   }
   function release() {
     if (!drag) return;
@@ -306,6 +325,7 @@ export function attachCounter(round, farms, refresh, audio, openBirthday) {
     drag = undefined;
     ghost?.remove();
     if (source.hasPointerCapture(id)) source.releasePointerCapture(id);
+    ember.dish.classList.remove('landing');
     for (const target of targets.children) target.classList.remove('landing');
   }
   function interrupt() {
@@ -316,7 +336,7 @@ export function attachCounter(round, farms, refresh, audio, openBirthday) {
   }
   for (const type of ['click', 'keydown', 'pointerdown']) {
     dialog.addEventListener(type, e => {
-      if (welcome() && type === 'keydown' && e.repeat && !['Tab', 'Escape'].includes(e.key)) {
+      if ((welcome() || ember.state) && type === 'keydown' && e.repeat && !['Tab', 'Escape'].includes(e.key)) {
         e.preventDefault();
         e.stopPropagation();
         return;
@@ -331,9 +351,9 @@ export function attachCounter(round, farms, refresh, audio, openBirthday) {
     }, true);
   }
   dialog.addEventListener('pointerdown', e => {
-    const source = e.target.closest('#counter-tools button, #counter-spots button');
-    if (!stage || example || welcome() && tableServed || !source || e.button !== 0) return;
-    const dish = targets.contains(source);
+    const source = e.target.closest('#counter-tools button, #counter-spots button, #ember-tray');
+    if (!stage || example || locked() || !source || e.button !== 0) return;
+    const dish = targets.contains(source) || source === ember.dish;
     if (dish && !kitchen) return;
     if (kitchen) stage.finishPass();
     source.setPointerCapture(e.pointerId);
@@ -345,7 +365,7 @@ export function attachCounter(round, farms, refresh, audio, openBirthday) {
       if (Math.hypot(e.clientX - drag.x, e.clientY - drag.y) < 7) return;
       drag.moved = true;
       clearSource();
-      if (drag.dish && !draft[drag.source.dataset.index]) return;
+      if (drag.dish && !(ember.state?.dishes ?? draft)[drag.source.dataset.index]) return;
       const ghost = document.createElement('span');
       ghost.className = 'counter-ghost';
       ghost.setAttribute('aria-hidden', 'true');
@@ -357,6 +377,7 @@ export function attachCounter(round, farms, refresh, audio, openBirthday) {
     drag.ghost.style.left = e.clientX + 'px';
     drag.ghost.style.top = e.clientY + 'px';
     const under = targetAt(e);
+    ember.dish.classList.toggle('landing', under === ember.dish);
     for (const target of targets.children) target.classList.toggle('landing', target === under);
   }
   dialog.addEventListener('pointermove', carry);
@@ -371,7 +392,7 @@ export function attachCounter(round, farms, refresh, audio, openBirthday) {
       else if (target && source !== target) pass(Number(source.dataset.index), Number(target.dataset.index));
     } else if (!moved || target) {
       choose(source.dataset.tool);
-      if (target && moved) place(target);
+      if (target && moved && target !== ember.dish) place(target);
     }
   });
   for (const type of ['lostpointercapture', 'pointercancel']) {
@@ -389,13 +410,14 @@ export function attachCounter(round, farms, refresh, audio, openBirthday) {
 
   function clearSource() {
     if (sourcePlate == null) return;
-    targets.children[sourcePlate]?.removeAttribute('aria-pressed');
+    (targets.children[sourcePlate] ?? ember.dish).removeAttribute('aria-pressed');
     sourcePlate = null;
-    text(group(draft));
+    text(ember.state ? '' : group(draft));
   }
 
   function pass(from, to) {
-    if (welcome() && tableServed) return;
+    if (locked()) return;
+    if (ember.state) return transfer(from, to);
     const plates = move(draft, from, to);
     clearSource();
     quiet();
@@ -408,6 +430,7 @@ export function attachCounter(round, farms, refresh, audio, openBirthday) {
       audio.playSound(290, 180);
       return;
     }
+    discard();
     draft = plates;
     showRow(plates);
     stage.show({plates, bites: order().bites, focus: to, from, result: null});
@@ -417,29 +440,36 @@ export function attachCounter(round, farms, refresh, audio, openBirthday) {
 
   function share(i) {
     if (sourcePlate != null) return pass(sourcePlate, i);
-    if (!draft[i]) {
+    if (!(ember.state?.dishes ?? draft)[i]) {
+      if (ember.state) return text(i === ember.state.guests ? 'The tray is empty.' : 'That plate is empty.');
       text('That plate is empty. ' + group(draft));
       audio.playSound(290, 180);
       return;
     }
     sourcePlate = i;
-    targets.children[i].setAttribute('aria-pressed', 'true');
-    text('From plate ' + (i + 1) + '. To which plate? ' + group(draft));
+    (targets.children[i] ?? ember.dish).setAttribute('aria-pressed', 'true');
+    if (ember.state) text(i === ember.state.guests ? 'From my tray to which plate?' : 'To another plate or my tray?');
+    else text('From plate ' + (i + 1) + '. To which plate? ' + group(draft));
     audio.playSound(410);
   }
 
   function place(target) {
-    if (!stage || example || welcome() && tableServed) return;
+    if (!stage || example || locked()) return;
     quiet();
     const i = Number(target.dataset.index);
     if (kitchen) {
-      if (tool === 'share') return share(i);
+      if (tool === 'share' || sourcePlate != null || target === ember.dish) return share(i);
+      if (ember.state) {
+        const t = ember.state.guests;
+        return tool === '-1' ? transfer(i, t) : transfer(t, i, Number(tool));
+      }
       const plates = scoop(draft, i, Number(tool));
       if (plates === draft) {
         text(tool === '-1' ? 'That plate is empty.' : pack.full);
         audio.playSound(290, 180);
         return;
       }
+      discard();
       draft = plates;
       stage.show({plates, bites: order().bites, focus: i, result: null});
       showRow(plates);
@@ -512,6 +542,11 @@ export function attachCounter(round, farms, refresh, audio, openBirthday) {
     if (result === 'served') {
       tableServed = welcome();
       remember({guests, bites});
+      const goal = offers(order());
+      if (goal && (!welcome() || guests === 3 && bites === 2)) {
+        served = {next: goal, plates: [...draft]};
+        ember.offer.hidden = false;
+      }
       if (welcome()) {
         showGathering();
         next.hidden = false;
@@ -522,12 +557,80 @@ export function attachCounter(round, farms, refresh, audio, openBirthday) {
       }
     }
     stage.show({plates: draft, bites, focus: null, result});
-    const alike = result === 'short' && draft.every(n => n === draft[0]);
-    const message = welcome() && result === 'served' ? pack.welcome.served :
+    bellReply(result, draft, bites, welcome());
+  }
+  function bellReply(result, row, bites, story, extra = '') {
+    const alike = result === 'short' && row.every(n => n === row[0]);
+    const message = story && result === 'served' ? pack.welcome.served :
       alike ? pack.sameShort : pack[result];
-    const plate = draft.findIndex(n => result === 'short' ? n < bites : n > bites) + 1;
-    text(words(message, {bites, plate, given: draft[0]}), result, draft);
+    const plate = row.findIndex(n => result === 'short' ? n < bites : n > bites) + 1;
+    text(words(message, {bites, plate, given: row[0]}) + extra, result, row);
     audio.playSound(result === 'served' ? 830 : 380, result === 'served' ? 990 : 140, .35);
+  }
+  // The original draft and its saved order stay on the other table.
+  function startPuzzle() {
+    if (!served || example || ember.state) return;
+    interrupt();
+    served.whiskers = draft.map((_, i) => stage.hasCream(i));
+    seat(served.next.guests, -1);
+    tool = '1';
+    ember.start(served.plates, served.next.bites);
+    render();
+  }
+  function leavePuzzle() {
+    if (!ember.state) return;
+    interrupt();
+    ember.stop();
+    seat(draft.length, welcome() ? index : -1);
+    tool = '1';
+    render();
+    served.whiskers.forEach((on, i) => {
+      if (stage.hasCream(i) !== on) stage.tickle(i);
+      faces.children[i].setAttribute('aria-pressed', String(on));
+    });
+    ember.offer.focus();
+  }
+  function replaceBatch(batch, message, focus = null, from) {
+    interrupt();
+    ember.update(batch);
+    const plates = guestPlates(batch);
+    showRow(plates);
+    stage.show({plates, bites: served.next.bites, focus, from, result: null});
+    text(message);
+  }
+  function transfer(from, to, amount = 1) {
+    clearSource();
+    quiet();
+    if (from === to) return;
+    const state = ember.state;
+    const t = state.guests;
+    const after = amount === 2 ? adjust(state, to, 2) : shift(state, from, to);
+    if (after === state) {
+      const empty = from === t ? 'My tray is empty.' : 'That plate is empty.';
+      if (!state.dishes[from]) text(empty);
+      else if (state.dishes[from] < amount) text('Only one puff left on my tray.');
+      else text(to === t ? 'My tray is full.' : pack.full);
+      return;
+    }
+    ember.dismiss();
+    const plates = guestPlates(after);
+    replaceBatch(after, group(plates) + ' on plates', to === t ? from : to,
+      from !== t && to !== t ? from : undefined);
+    audio.playSound(340, 690, .23);
+  }
+  ember.dish.addEventListener('click', e => {
+    if (!e.detail && ember.state) place(ember.dish);
+  });
+  function ringPuzzle() {
+    if (!ember.state) return;
+    interrupt();
+    ember.dismiss();
+    const {bites} = served.next;
+    const plates = guestPlates(ember.state);
+    const result = checkGuests(ember.state, bites);
+    stage.show({plates, bites, focus: null, result});
+    const spare = result === 'served' && ember.state.dishes.at(-1);
+    bellReply(result, plates, bites, false, spare ? ' ' + pack.spare : '');
   }
   function tie() {
     const value = composing ? {part: draft.slice(0, 3), repeats: 2} : order();
@@ -563,7 +666,7 @@ export function attachCounter(round, farms, refresh, audio, openBirthday) {
     if (b && (!kitchen || !e.detail)) place(b);
   });
   go.addEventListener('click', () => {
-    if (!stage || welcome() && tableServed && !example) return;
+    if (!stage || ember.state || welcome() && tableServed && !example) return;
     quiet();
     release();
     clearSource();
@@ -575,6 +678,11 @@ export function attachCounter(round, farms, refresh, audio, openBirthday) {
     else tie();
   });
   help.addEventListener('click', () => {
+    if (ember.state) {
+      release();
+      quiet();
+      return ember.practice();
+    }
     if (example) return leaveExample();
     example = 'help';
     moved = false;
@@ -582,7 +690,7 @@ export function attachCounter(round, farms, refresh, audio, openBirthday) {
     audio.playSound(480);
   });
   memory.addEventListener('click', () => {
-    if (!last() || welcome() || example) return;
+    if (!last() || welcome() || example || ember.state) return;
     example = 'saved';
     render();
     help.focus({preventScroll: true});
@@ -636,12 +744,13 @@ export function attachCounter(round, farms, refresh, audio, openBirthday) {
   hear.addEventListener('click', () => {
     const state = Array.from(targets.children, b => b.getAttribute('aria-label')).join('. ');
     const answer = kitchen ? reply.textContent.replace('×', 'times').replaceAll('=', 'equals').replaceAll('+', 'plus') : reply.textContent;
-    audio.speak([title.textContent, kitchen ? sample.getAttribute('aria-label') : notes(phrase), state, answer].join('. '));
+    audio.speak([title.textContent, kitchen ? sample.getAttribute('aria-label') : notes(phrase), state, ...(ember.state ? [ember.hear()] : []), answer].join('. '));
   });
 
   function clear() {
     bowStrip.close();
     interrupt();
+    discard();
     audio.stopNotes();
     stage?.destroy();
     stage = null;

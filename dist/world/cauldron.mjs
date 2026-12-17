@@ -603,6 +603,7 @@ export function attachCauldron(scene) {
     }
   }
   byId('pip-nose').onclick = () => splash('sneeze');
+  byId('pip-jug').onclick = () => day.jug.open('leak');
   byId('pip-bucket').onclick = () => splash('catch');
   hear.addEventListener('click', quietDrip);
   window.addEventListener('pagehide', quietDrip);
