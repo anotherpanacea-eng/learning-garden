@@ -323,7 +323,7 @@ def lifecycle(browser,base,report):
     ok(p.evaluate('__magpieSpoken.length')>n,'alias retains actual shared Hear speech')
     p.locator('[data-riddle-show]').click();unchanged(p,before,'alias parent writer remains canonical-only')
     p.locator('[data-riddle-root] .page-heading a.back[href="#home"]').click()
-    p.wait_for_url('**/#home');ok(p.evaluate('location.hash')=='#home','alias Back link retains ordinary navigation')
+    p.wait_for_url('**/library.html#home');ok(p.evaluate('location.hash')=='#home','alias Back link retains ordinary navigation')
     p.evaluate('location.hash="#riddles"');ready(p);enter(p);ok(p.locator(sel('idea',1)).get_attribute('aria-pressed')=='false','exact-route departure clears visit')
     old=p.locator('[data-magpie-root] [data-speak]').element_handle();n=p.evaluate('__magpieSpoken.length');p.evaluate('history.replaceState(null,"","#riddles/")');dispatch(old);ok(p.evaluate('__magpieSpoken.length')==n,'same-tick exact route mismatch cannot speak')
     p.evaluate('location.hash="#notes"');p.locator('#progress-file').wait_for()
