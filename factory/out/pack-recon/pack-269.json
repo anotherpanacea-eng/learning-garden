@@ -32,7 +32,7 @@
   "five_tests": {
     "need": {
       "status": "met",
-      "evidence": "Moving past single-clause Story Loft captions requires learners to tell prepositions from subordinating conjunctions, balance correlative pairs, combine clauses with relative pronouns, fix comma splices or unintentional fragments, and pick modal verbs matching evidence strength.",
+      "evidence": "Léon posts \"Ferry late. River high.\" so Dot asks whose ferry is meant in a letter, Pip sends a run-on reply to Nuria's either/or route note for Dot to split and attach Ember's relative clause, and Pip writes \"must have caused the floods\" until Bramble tests must against could and might across Page 4 and the orchard.",
       "path": "docs/specs/269-clauses-and-joins.md"
     },
     "handle": {

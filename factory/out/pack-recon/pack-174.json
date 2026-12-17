@@ -26,7 +26,7 @@
   "five_tests": {
     "need": {
       "status": "met",
-      "evidence": "Using strictly illustrated books, pump models, and cast animals (zero personal-body prompts), learners trace how random particle spreading moves gases across lungs, how four-chamber valves direct blood round two loops, how cells release energy with oxygen, and why warm-blooded animals oppose heat shifts.",
+      "evidence": "On Lantern Night Pip sees breath clouds on the cold bridge and wonders if he has a little fire inside; on Market Fair day Pip pants in the shade while the baker mops his brow and Dot asks why one drips and one pants; and in the Gazette corner Bramble backs \"a slow stove\" against the librarian's ice-calorimeter card (illustrated pumps and animals only).",
       "path": "docs/specs/174-breath-and-heartbeat.md"
     },
     "handle": {

@@ -30,7 +30,7 @@
   "five_tests": {
     "need": {
       "status": "met",
-      "evidence": "Newspaper headlines boasting '50% higher!' mean nothing without naming the starting whole, prompting learners to ground percent on 100-squares, translate freely across fractions/decimals/percents, track compounding up-and-down percent moves, and demand missing wholes behind claims.",
+      "evidence": "At the orchard Harvest Board marked \"130% of last year\", Ember protests nothing can exceed all of it; Pip reads \"50% off\" in the Gazette and asks for fifty apples; Bramble hears \"40% of low fields\" as nearly half until the orchard keeper counts 12 of 30; and the baker's +10%/-10% cider lands at $1.98.",
       "path": "docs/specs/200-out-of-a-hundred.md"
     },
     "handle": {
