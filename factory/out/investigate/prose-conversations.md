@@ -6,6 +6,8 @@
 
 Fable offered alternatives for both packs. Codex selected, shortened and amended them. The barn and the marsh, ribbon and Paris Talk buttons are reachable at the pin. The other conversations here are staged. See the [world binding](../../../dist/world/valley.mjs#L144) and [barn](../../../dist/world/cauldron.mjs#L765).
 
+Only barn.ink and the marsh, ribbon and Paris files under stops are reachable. Every acts36 line is staged. Hold the proposed barn variants below for the same roof and recording check as the farm request. The two ferry lines have different speakers. Otter describes Dot’s checks, then Dot speaks when the letter is safe.
+
 Start at the marsh. Dot’s boots can tell the joke, but the water marks must still be easy to find. At rehearsal Mira should say what she does in the first person. Neither bow order is a mistake. Check the baker’s warm corner against Duckling’s hiding places. Leave space for the player to find the joke. Adjacent alternatives are candidates to try separately.
 
 Keep the wild mushroom warning exact. Hold the later ferry rate question and answer together until the market is settled. The staged pack mentions five apples for a loaf. Do not teach that as the rule for the basket exchange. Keep the seasonal ford warning and check any shortened direction against the map. No new stop goes live here.
