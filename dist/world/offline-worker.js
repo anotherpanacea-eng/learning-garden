@@ -1,6 +1,6 @@
 /* Generated for dist/world by scripts/build-world-offline.mjs. */
 const generation = {
-  "fingerprint": "36aae30a824f8a13bb598080313059f94048ede5630d5c6a90ed4e8be6db5d52",
+  "fingerprint": "ead7e159a59fcde2c2b7c3793958aaab4eacbbfc7e5bbcdf699fdde727bff0f5",
   "assets": [
     [
       "../act-two-content.mjs",
@@ -28,7 +28,7 @@ const generation = {
     ],
     [
       "act-three-letters.mjs",
-      "d4406aee407e81c75d971b1d0be15feb1bffc314af76bdbd1c0e08407f21b849"
+      "56752b030e32fc0e3d887320711e814ff4c52e80b45cc677cb3384d43b694873"
     ],
     [
       "act-three-market.mjs",
@@ -244,7 +244,7 @@ const generation = {
     ],
     [
       "content/act-three.json",
-      "76917ccf2a7b36e08144a1d3f887cf23a5107c44b40473d3ff65daff5cb29d80"
+      "7fb2fe12fd30f616352665b4ea1d40e226550857ddc539fbb4ade778a68555c9"
     ],
     [
       "content/bell-boat.json",

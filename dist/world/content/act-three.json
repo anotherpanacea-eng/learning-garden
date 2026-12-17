@@ -40,7 +40,7 @@
       "offerLabel": "Offer the seed bundles",
       "offeredLabel": "Seed bundles offered",
       "kept": "Nuria adds your packing plan to her list.",
-      "guide": "Nuria has space for four seedlings in each crate. How many crates should she take? Try packing the same order a different way."
+      "guide": "Nuria needs one bundle of four seedlings in each crate. How many crates should she take? Try packing the same order a different way."
     },
     "route": {
       "title": "The route by the high ford",
@@ -53,7 +53,7 @@
         "At the first fork there’s a post with a faded ribbon on it. Blue, on the left. At the second, gold, on the right. “Bramble’s grandmother,” says Wick. “She marked the whole way.” Halfway there, the ribbons stop. A new path has been cut straight across the old one, and nobody tied anything to it."
       ],
       "offerLabel": "Offer my route plan",
-      "offeredLabel": "Marked route offered",
+      "offeredLabel": "Route plan offered",
       "kept": "Dot pins your plan beside the courier timetable.",
       "guide": "Pip needs a crossing. Choose a path and a time for Dot to meet him. Where will the next courier need a ribbon?"
     },

@@ -151,7 +151,7 @@ export function attachActThreeLetters(round, farms, refresh, audio, ensureConten
         if (result.mismatchSlots.includes('greeting')) notes.push('greet Nuria in Spanish for the upstream pouch');
         if (result.mismatchSlots.includes('topic')) notes.push('mention the storm flood post');
         if (result.mismatchSlots.includes('question')) notes.push('ask how high the river reached at Vadoalto');
-        statusText = `${cards.greeting === 'bonjour-leon' ? 'Dot sorts this for Léon downstream.' : 'Dot sorts this for Nuria.'} To send the flood question upstream instead, ${notes.join(' and ')}. You can still offer your own draft.`;
+        statusText = `${cards.greeting === 'bonjour-leon' ? 'Dot sorts this for Léon downstream.' : 'Dot sorts this for Nuria.'} For Dot’s flood report, ${notes.join(' and ')}. You can still offer your own draft.`;
         audio.playSound?.(440);
       }
       render();
