@@ -1,0 +1,311 @@
+{
+  "order": "TOPIC-TRIAGE-h2-w3-2",
+  "fleet": "LG-101",
+  "pins": {
+    "main": "d1e92c3e62353cf0892c888833f8979473f58a6c",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "review": "Opus proposal with Codex reconciliation against the pinned game. Later builds may change fit. Family suggests placement only.",
+  "fit": "2 close reuse with new content, 1 extra rule or evidence needed, 0 defer. No credit or prerequisites for play.",
+  "open_questions": [
+    "Which H2 proposals should be tested with actual sources and a new use on return?"
+  ],
+  "rows": [
+    {
+      "topic_id": "mt_5OxKnrGEMP",
+      "name": "Egyptian Trade and Economy",
+      "place": "cafe",
+      "character": "Pip",
+      "family": "H2-III",
+      "fit": 1,
+      "hard": [
+        "mt_bEvMBUv4eG",
+        "mt_lSFwVU7V9g"
+      ],
+      "soft": [
+        "mt_V_kAitNbLN"
+      ],
+      "reason": "Paying or returning market coins at the cafe is a real action. It needs a barter-for-goods rule and a sourced trade list. E2's vadoalto stop has no pay action."
+    },
+    {
+      "topic_id": "mt_8qQ2IosZZw",
+      "name": "Judgement of the Dead",
+      "place": null,
+      "character": "Unassigned",
+      "family": "H2-III",
+      "fit": 0,
+      "hard": [
+        "mt_B1ATUEVNPz",
+        "mt_cJ8CeyRKKs"
+      ],
+      "soft": [
+        "mt_PCX1jZZnf9"
+      ],
+      "reason": "No weighing action exists, and acting out the judgement would be a sacred enactment. Revisit as a reviewed H2-VI reading labelled as belief."
+    },
+    {
+      "topic_id": "mt_PCX1jZZnf9",
+      "name": "The Pharaoh as Living God",
+      "place": null,
+      "character": "Unassigned",
+      "family": "H2-III",
+      "fit": 0,
+      "hard": [
+        "mt_B1ATUEVNPz",
+        "mt_bEvMBUv4eG"
+      ],
+      "soft": [],
+      "reason": "Lucie’s Nile cards distinguish evidence and belief. They lack an investigation of kingship and officials. Revisit with reviewed historical sources."
+    },
+    {
+      "topic_id": "mt_B1LdSGMP66",
+      "name": "Modern Archaeology and Egyptian Ethics",
+      "place": "paris",
+      "character": "Lucie",
+      "family": "H2-V",
+      "fit": 1,
+      "hard": [
+        "mt_IR8kIjZn_V",
+        "mt_yNGrY9xJ8Y"
+      ],
+      "soft": [
+        "mt_0T0Zf0YG6k",
+        "mt_kgTN6yk4oE",
+        "mt_Lu4H4mbsqO",
+        "mt_Qxyikkkzam",
+        "mt_TTzJTF-OkG"
+      ],
+      "reason": "Bookmarking a print's credit can start a provenance discussion. Add sourced ownership cases and keep mummies out of the glass. Scanning is unbuilt; E5–E6 rows missing."
+    },
+    {
+      "topic_id": "mt_PPNDO7BUrY",
+      "name": "Egyptian Maths and Engineering",
+      "place": "cafe",
+      "character": "Unassigned",
+      "family": "H2-III",
+      "fit": 1,
+      "hard": [
+        "mt_kgTN6yk4oE"
+      ],
+      "soft": [
+        "mt_k2WE0-22-4"
+      ],
+      "reason": "Birthday portions already measure shares. Add a unit-fraction rule and a sourced papyrus problem. Pyramid alignment and medicine have no matching action."
+    },
+    {
+      "topic_id": "mt_bhEuF-CCuY",
+      "name": "Historical Sources on Ancient Egypt",
+      "place": "paris",
+      "character": "Lucie",
+      "family": "H2-V",
+      "fit": 1,
+      "hard": [
+        "mt_V_kAitNbLN"
+      ],
+      "soft": [
+        "mt_Lu4H4mbsqO",
+        "mt_ukLvUD8DFA",
+        "mt_wWlZoLQBR6"
+      ],
+      "reason": "Lucie’s Nile cards accept multiple readings. Add contrasting sources and a choice of which claim each could support."
+    },
+    {
+      "topic_id": "mt_NnlnxCx1DO",
+      "name": "Egypt and Its Neighbours",
+      "place": null,
+      "character": "Unassigned",
+      "family": "H2-III",
+      "fit": 0,
+      "hard": [
+        "mt_5OxKnrGEMP"
+      ],
+      "soft": [],
+      "reason": "No map or location action exists, and battles must not be staged. Revisit the treaty after the Meeting tests two accounts."
+    },
+    {
+      "topic_id": "mt_xAG0aMeAIN",
+      "name": "Who Really Built the Pyramids",
+      "place": "paris",
+      "character": "Lucie",
+      "family": "H2-V",
+      "fit": 1,
+      "hard": [
+        "mt_kgTN6yk4oE"
+      ],
+      "soft": [
+        "mt_Lu4H4mbsqO",
+        "mt_Qxyikkkzam",
+        "mt_wWlZoLQBR6"
+      ],
+      "reason": "The glass gives close looks at labelled replica evidence. Add a claim-against-evidence rule and reviewed sources, because the single-answer checker cannot weigh disputes."
+    },
+    {
+      "topic_id": "mt_5qNMVZi3dQ",
+      "name": "Fall of Ancient Egyptian Civilisation",
+      "place": null,
+      "character": "Unassigned",
+      "family": "H2-IV",
+      "fit": 0,
+      "hard": [
+        "mt_NnlnxCx1DO"
+      ],
+      "soft": [
+        "mt_PCX1jZZnf9"
+      ],
+      "reason": "No action orders events on a shared timeline, and conquests risk staged violence. Revisit with reviewed sources; the E5–E6 encounter rows were not supplied."
+    },
+    {
+      "topic_id": "mt_mMMXD4v9Sh",
+      "name": "Ancient Greece and Rome on the Map",
+      "place": null,
+      "character": "Unassigned",
+      "family": "H2-II",
+      "fit": 0,
+      "hard": [],
+      "soft": [
+        "mt_8UL1opbJEt"
+      ],
+      "reason": "Locating places needs a map action, and the ferry globe is only a proposed prop. Revisit during the Act II globe trial."
+    },
+    {
+      "topic_id": "mt_19qy2uuaKp",
+      "name": "Ancient life vs today",
+      "place": null,
+      "character": "Unassigned",
+      "family": "H2-II",
+      "fit": 0,
+      "hard": [
+        "mt_mMMXD4v9Sh"
+      ],
+      "soft": [
+        "mt_P0HBNfp46z"
+      ],
+      "reason": "No action compares daily life then and now. Revisit as an authored story with labelled replica objects at the paris desk."
+    },
+    {
+      "topic_id": "mt_H1pAi4F_Oh",
+      "name": "Greek gods & Mount Olympus",
+      "place": null,
+      "character": "Unassigned",
+      "family": "H2-I",
+      "fit": 0,
+      "hard": [
+        "mt_mMMXD4v9Sh"
+      ],
+      "soft": [
+        "mt_bvxkT1nepy"
+      ],
+      "reason": "No action fits listing gods. Revisit as an authored story clearly labelled as ancient belief, not history."
+    },
+    {
+      "topic_id": "mt_PhIZNl2230",
+      "name": "Greek Myths and Heroes",
+      "place": "cafe",
+      "character": "Unassigned",
+      "family": "H2-I",
+      "fit": 2,
+      "hard": [
+        "mt_H1pAi4F_Oh"
+      ],
+      "soft": [],
+      "reason": "The Loft's cue sequencing can carry a retelling labelled as myth with new content only. Stage the labyrinth thread and leave out any killing."
+    },
+    {
+      "topic_id": "mt_VjxyJLtIbT",
+      "name": "Roman soldiers & builders",
+      "place": "mill",
+      "character": "Unassigned",
+      "family": "H2-I",
+      "fit": 1,
+      "hard": [
+        "mt_mMMXD4v9Sh"
+      ],
+      "soft": [
+        "mt_zh_RyesCgZ"
+      ],
+      "reason": "Crossing compares a length with a gap. Add dated evidence cards for a real Roman bridge. E3's old bridge could let Willowbank stand in for Rome."
+    },
+    {
+      "topic_id": "mt_zh_RyesCgZ",
+      "name": "Romulus & Remus",
+      "place": "cafe",
+      "character": "Unassigned",
+      "family": "H2-I",
+      "fit": 2,
+      "hard": [
+        "mt_mMMXD4v9Sh"
+      ],
+      "soft": [],
+      "reason": "The Loft's cue sequencing can carry a founding story labelled as legend. Leave out the brothers' fatal quarrel to avoid staged violence."
+    },
+    {
+      "topic_id": "mt_bKV2JYNwf7",
+      "name": "The first Olympics",
+      "place": null,
+      "character": "Unassigned",
+      "family": "H2-I",
+      "fit": 0,
+      "hard": [
+        "mt_mMMXD4v9Sh"
+      ],
+      "soft": [
+        "mt_H1pAi4F_Oh"
+      ],
+      "reason": "No athletic or event action fits, since neither ribbon nor Bobbin models a competition. Revisit as an authored factual story with sources."
+    },
+    {
+      "topic_id": "mt_8ad4U6msea",
+      "name": "Athenian Democracy",
+      "place": "cafe",
+      "character": "Unassigned",
+      "family": "H2-IV",
+      "fit": 1,
+      "hard": [
+        "mt_CSGqz245rV"
+      ],
+      "soft": [],
+      "reason": "Counting Loft cups is a real tally. Add an eligibility rule and a sourced figure strip. E4's pebbles and jars are still only proposed."
+    },
+    {
+      "topic_id": "mt_CSGqz245rV",
+      "name": "Athens Versus Sparta",
+      "place": null,
+      "character": "Unassigned",
+      "family": "H2-III",
+      "fit": 0,
+      "hard": [
+        "mt_mMMXD4v9Sh"
+      ],
+      "soft": [
+        "mt_19qy2uuaKp"
+      ],
+      "reason": "Comparing two city-states needs the two-account stage or page, which is untested, and military training risks staged violence. Revisit after the Meeting test."
+    },
+    {
+      "topic_id": "mt_e1Yr6rhRNW",
+      "name": "Boudicca's Revolt Against Rome",
+      "place": null,
+      "character": "Unassigned",
+      "family": "H2-IV",
+      "fit": 0,
+      "hard": [
+        "mt_MlD0gwLSw9"
+      ],
+      "soft": [],
+      "reason": "No action covers a revolt or whose accounts survive, and burning towns cannot be staged. Revisit after the two-account test, with reviewed sources."
+    },
+    {
+      "topic_id": "mt_6nqVnVdexe",
+      "name": "Daily Life in a Roman Town",
+      "place": null,
+      "character": "Unassigned",
+      "family": "H2-II",
+      "fit": 0,
+      "hard": [
+        "mt_MlD0gwLSw9"
+      ],
+      "soft": [],
+      "reason": "Market coins are generic, and Willowbank cannot stand in for a Roman town. Engineering needs more than length checks. Revisit as a reviewed pack."
+    }
+  ]
+}

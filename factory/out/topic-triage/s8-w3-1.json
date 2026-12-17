@@ -1,0 +1,307 @@
+{
+  "order": "TOPIC-TRIAGE-s8-w3-1",
+  "fleet": "LG-101",
+  "pins": {
+    "main": "d1e92c3e62353cf0892c888833f8979473f58a6c",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "review": "Opus proposal with Codex reconciliation against the pinned game. Later builds may change fit. Family suggests placement only.",
+  "fit": "2 close reuse with new content, 1 extra rule or evidence needed, 0 defer. No credit or prerequisites for play.",
+  "open_questions": [
+    "Which S8 proposals should be tested with actual sources and a new use on return?"
+  ],
+  "rows": [
+    {
+      "topic_id": "mt_u0TeRwRII_",
+      "name": "Dinosaur Sizes",
+      "place": "mill",
+      "character": "Unassigned",
+      "family": "S8-I",
+      "fit": 1,
+      "hard": [
+        "mt_BnabTHkNIp"
+      ],
+      "soft": [],
+      "reason": "Mill crossing already compares a length with a gap. Add sourced body lengths and a rule that scales them against familiar objects."
+    },
+    {
+      "topic_id": "mt_dpM1l5IOk6",
+      "name": "Dinosaurs Were Real",
+      "place": null,
+      "character": "Unassigned",
+      "family": "S8-I",
+      "fit": 0,
+      "hard": [],
+      "soft": [],
+      "reason": "Knowing that dinosaurs existed and died out gives the player nothing to do. Revisit as sourced framing inside the proposed S8-E3 or S8-E6 visits."
+    },
+    {
+      "topic_id": "mt_BnabTHkNIp",
+      "name": "Famous Dinosaur Species",
+      "place": "paris",
+      "character": "Lucie",
+      "family": "S8-I",
+      "fit": 1,
+      "hard": [
+        "mt_dpM1l5IOk6"
+      ],
+      "soft": [],
+      "reason": "Lucie's glass and the print bookmark work now. Add rights-cleared specimen prints, sourced feature notes and a one-feature naming check."
+    },
+    {
+      "topic_id": "mt_bKlnc7dyVK",
+      "name": "Fossils & Palaeontologists",
+      "place": "paris",
+      "character": "Lucie",
+      "family": "S8-I",
+      "fit": 2,
+      "hard": [
+        "mt_dpM1l5IOk6"
+      ],
+      "soft": [],
+      "reason": "The player moves Lucie's glass over a fossil print and bookmarks the preserved remains. This reuses the bookstall's single-answer check with new prints."
+    },
+    {
+      "topic_id": "mt_DJh2JPwTf6",
+      "name": "Plant-Eaters vs Meat-Eaters",
+      "place": "paris",
+      "character": "Lucie",
+      "family": "S8-I",
+      "fit": 1,
+      "hard": [
+        "mt_dpM1l5IOk6"
+      ],
+      "soft": [
+        "mt_13CtLTcWUB",
+        "mt_BnabTHkNIp"
+      ],
+      "reason": "Glass inspection works now. Add sourced tooth prints and a two-way diet sorting rule, because tooth casts exist only in the proposed S8-E6."
+    },
+    {
+      "topic_id": "mt_JednrdYqpt",
+      "name": "Real Dinosaurs vs Fiction",
+      "place": "paris",
+      "character": "Lucie",
+      "family": "S8-I",
+      "fit": 1,
+      "hard": [
+        "mt_BnabTHkNIp"
+      ],
+      "soft": [],
+      "reason": "The glass and single-answer check work now. Add verified prints and a sourced anatomical test that separates dinosaurs from flying and marine reptiles."
+    },
+    {
+      "topic_id": "mt_oH1XC8aQYn",
+      "name": "Dinosaurs Around the World",
+      "place": null,
+      "character": "Unassigned",
+      "family": "S8-I",
+      "fit": 0,
+      "hard": [
+        "mt_dpM1l5IOk6"
+      ],
+      "soft": [
+        "mt_uQljqc0J5j"
+      ],
+      "reason": "No map or globe action exists, and I4 defers the globe prop to ferry in Act II. Revisit after that trial."
+    },
+    {
+      "topic_id": "mt_1dXhJp6qLJ",
+      "name": "Fossilised Dinosaur Dung",
+      "place": "paris",
+      "character": "Lucie",
+      "family": "S8-IV",
+      "fit": 1,
+      "hard": [
+        "mt_1VSFoM44JU"
+      ],
+      "soft": [
+        "mt_DJh2JPwTf6"
+      ],
+      "reason": "Examine a documented specimen with the glass. Add a way to connect visible contents to a cautious dietary inference."
+    },
+    {
+      "topic_id": "mt_fKwgN61ttR",
+      "name": "Fossils Reveal Ancient Environments",
+      "place": "paris",
+      "character": "Lucie",
+      "family": "S8-IV",
+      "fit": 1,
+      "hard": [
+        "mt_bKlnc7dyVK"
+      ],
+      "soft": [],
+      "reason": "Use a shell print under the glass. Add a sourced find site and test which habitats fit the evidence."
+    },
+    {
+      "topic_id": "mt_iycQEai3dK",
+      "name": "How Fossils Form",
+      "place": null,
+      "character": "Unassigned",
+      "family": "S8-II",
+      "fit": 0,
+      "hard": [
+        "mt_bKlnc7dyVK"
+      ],
+      "soft": [
+        "mt_JednrdYqpt",
+        "mt_mwirOvigWD"
+      ],
+      "reason": "No action models burial or mineral replacement, and the mill length check cannot. Revisit with the proposed S8-E3 mould tray, which is unbuilt."
+    },
+    {
+      "topic_id": "mt_excSPNHJWZ",
+      "name": "Mary Anning, Fossil Hunter",
+      "place": "paris",
+      "character": "Lucie",
+      "family": "S8-III",
+      "fit": 1,
+      "hard": [
+        "mt_bKlnc7dyVK"
+      ],
+      "soft": [],
+      "reason": "Bookmarking a print works now. Add a period print verified against primary sources, with its credit and rights cleared. The lens cannot authenticate it."
+    },
+    {
+      "topic_id": "mt_Wpvuz3mvBq",
+      "name": "Reading Dinosaur Trackways",
+      "place": "mill",
+      "character": "Unassigned",
+      "family": "S8-I",
+      "fit": 1,
+      "hard": [
+        "mt_1VSFoM44JU"
+      ],
+      "soft": [],
+      "reason": "The crossing compares lengths and gaps. Add a rule linking print spacing to gait and sourced trackway measurements. The proposed S8-E3 names no mill character."
+    },
+    {
+      "topic_id": "mt_uQljqc0J5j",
+      "name": "The Mesozoic Era",
+      "place": null,
+      "character": "Unassigned",
+      "family": "S8-II",
+      "fit": 0,
+      "hard": [
+        "mt_dpM1l5IOk6"
+      ],
+      "soft": [
+        "mt_BnabTHkNIp",
+        "mt_u0TeRwRII_"
+      ],
+      "reason": "No action orders rock layers, and I4 says a length check cannot show relative age. Revisit with the proposed S8-E4 layer visit."
+    },
+    {
+      "topic_id": "mt_1VSFoM44JU",
+      "name": "Types of Fossils",
+      "place": "paris",
+      "character": "Lucie",
+      "family": "S8-I",
+      "fit": 2,
+      "hard": [
+        "mt_bKlnc7dyVK"
+      ],
+      "soft": [
+        "mt_iycQEai3dK"
+      ],
+      "reason": "The player inspects one print under Lucie's glass and answers body or trace at the bookstall checker. It needs only new rights-cleared prints."
+    },
+    {
+      "topic_id": "mt_6Z42wJaKYG",
+      "name": "Fossils as Evidence",
+      "place": "farm",
+      "character": "Dot",
+      "family": "S8-III",
+      "fit": 1,
+      "hard": [
+        "mt_mwirOvigWD"
+      ],
+      "soft": [
+        "mt_fKwgN61ttR",
+        "mt_lWqmKn5Jvr",
+        "mt_r8XnXwRA6g",
+        "mt_Sa48W7KXB5"
+      ],
+      "reason": "Dot's garden book records supplied counts and tells zero, skipped and lost apart. Add an ordered-layer rule and sourced fossil counts per layer."
+    },
+    {
+      "topic_id": "mt_T8JGTJ-oNI",
+      "name": "Birds Evolved from Dinosaurs",
+      "place": "paris",
+      "character": "Lucie",
+      "family": "S8-IV",
+      "fit": 1,
+      "hard": [
+        "mt_yrSdVrXrsF"
+      ],
+      "soft": [
+        "mt_LRzjbo1Fn6"
+      ],
+      "reason": "The glass lets players inspect a specimen. Add two checked records and compare shared features across them."
+    },
+    {
+      "topic_id": "mt_0T0Zf0YG6k",
+      "name": "Changing Scientific Knowledge",
+      "place": null,
+      "character": "Unassigned",
+      "family": "S8-V",
+      "fit": 0,
+      "hard": [],
+      "soft": [
+        "mt_AstzvYDU2m",
+        "mt_JBWMqZVO7S",
+        "mt_M8UQTURODF",
+        "mt_oH1XC8aQYn",
+        "mt_QHKqckBdAk",
+        "mt_T8JGTJ-oNI"
+      ],
+      "reason": "The Nile desk allows multiple readings but lacks a comparison of rival scientific explanations. Revisit with sourced hypotheses at the archive."
+    },
+    {
+      "topic_id": "mt_yrSdVrXrsF",
+      "name": "Dinosaur Hip Groups",
+      "place": "paris",
+      "character": "Lucie",
+      "family": "S8-IV",
+      "fit": 1,
+      "hard": [
+        "mt_BnabTHkNIp",
+        "mt_DJh2JPwTf6"
+      ],
+      "soft": [],
+      "reason": "The glass and single-answer check could put one print in a hip group. Add sourced hip diagrams and a two-group rule."
+    },
+    {
+      "topic_id": "mt_JBWMqZVO7S",
+      "name": "How Palaeontologists Work",
+      "place": null,
+      "character": "Unassigned",
+      "family": "S8-I",
+      "fit": 0,
+      "hard": [
+        "mt_iycQEai3dK"
+      ],
+      "soft": [
+        "mt_1dXhJp6qLJ",
+        "mt_1VSFoM44JU",
+        "mt_Wpvuz3mvBq"
+      ],
+      "reason": "No action covers excavation, plaster jacketing or lab preparation. Revisit as a specialist Library activity, with the world supplying only a prompt."
+    },
+    {
+      "topic_id": "mt_cSPtyLF3q1",
+      "name": "Reading Cladograms",
+      "place": null,
+      "character": "Unassigned",
+      "family": "S8-IV",
+      "fit": 0,
+      "hard": [
+        "mt_yrSdVrXrsF"
+      ],
+      "soft": [
+        "mt_CVywzrjT_c"
+      ],
+      "reason": "No world action draws branching diagrams, and the Borrowed Sorter is Library code. Revisit in the Library rather than as a world visit."
+    }
+  ]
+}

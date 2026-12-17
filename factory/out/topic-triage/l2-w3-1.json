@@ -1,0 +1,258 @@
+{
+  "order": "TOPIC-TRIAGE-l2-w3-1",
+  "fleet": "LG-101",
+  "pins": {
+    "main": "d1e92c3e62353cf0892c888833f8979473f58a6c",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "review": "Opus proposal with Codex reconciliation against the pinned game. Later builds may change fit. Family suggests placement only.",
+  "fit": "2 close reuse with new content, 1 extra rule or evidence needed, 0 defer. No credit or prerequisites for play.",
+  "open_questions": [
+    "Which L2 proposals should be tested with actual sources and a new use on return?"
+  ],
+  "rows": [
+    {
+      "topic_id": "mt_mvXufozy2s",
+      "name": "Asking for Help",
+      "place": "farm",
+      "character": "Pip",
+      "family": "L2-I",
+      "fit": 1,
+      "hard": [],
+      "soft": [],
+      "reason": "Pip’s trip offers a hint. Add a choice between asking for a clue or an example and try the chosen help."
+    },
+    {
+      "topic_id": "mt_8dstvf-KKb",
+      "name": "Checking Your Own Work",
+      "place": "farm",
+      "character": "Dot",
+      "family": "L2-I",
+      "fit": 1,
+      "hard": [],
+      "soft": [],
+      "reason": "Dot's garden book already separates zero, skipped and lost observations; add a step where players recheck their own entries."
+    },
+    {
+      "topic_id": "mt_S4G6GLKr1-",
+      "name": "Persisting When It's Hard",
+      "place": "farm",
+      "character": "Unassigned",
+      "family": "L2-I",
+      "fit": 1,
+      "hard": [],
+      "soft": [],
+      "reason": "After a cauldron mix, invite a different combination using one of the same ingredients. Keep the experiment local to the visit."
+    },
+    {
+      "topic_id": "mt_klyw-tdlhP",
+      "name": "Feeling of not understanding",
+      "place": null,
+      "character": "Unassigned",
+      "family": "L2-I",
+      "fit": 0,
+      "hard": [
+        "mt_mvXufozy2s"
+      ],
+      "soft": [],
+      "reason": "No action lets players mark that something confuses them; revisit with the owner once an unsure control is specified."
+    },
+    {
+      "topic_id": "mt_QR3vxbN1o4",
+      "name": "Planning a Task",
+      "place": "cafe",
+      "character": "Unassigned",
+      "family": "L2-II",
+      "fit": 1,
+      "hard": [
+        "mt_8dstvf-KKb"
+      ],
+      "soft": [],
+      "reason": "Sequencing Loft cues works at cafe; add a plan the player commits to before rehearsal and compares with the run afterwards."
+    },
+    {
+      "topic_id": "mt_LE7nFEwS12",
+      "name": "Thinking Before Starting",
+      "place": "ribbon",
+      "character": "Bramble",
+      "family": "L2-II",
+      "fit": 1,
+      "hard": [
+        "mt_S4G6GLKr1-"
+      ],
+      "soft": [],
+      "reason": "The gate repeats tunes. Add a chance to pick a starting point and predict the next note before playing."
+    },
+    {
+      "topic_id": "mt_32B7xjUPwF",
+      "name": "Connecting New & Old Ideas",
+      "place": "farm",
+      "character": "Bobbin",
+      "family": "L2-II",
+      "fit": 1,
+      "hard": [
+        "mt_LE7nFEwS12"
+      ],
+      "soft": [],
+      "reason": "Repeating Bobbin's wind already predicts a distance; add a note linking each new wind count to earlier recorded results."
+    },
+    {
+      "topic_id": "mt_wvcFlwOrDl",
+      "name": "Spotting Patterns",
+      "place": "ribbon",
+      "character": "Bramble",
+      "family": "L2-II",
+      "fit": 2,
+      "hard": [],
+      "soft": [
+        "mt_32B7xjUPwF"
+      ],
+      "reason": "Repeating a tune at ribbon already asks players to hear and reproduce a recurring structure; new tunes are mainly content."
+    },
+    {
+      "topic_id": "mt_6eTZUwKQZr",
+      "name": "Teaching It Back",
+      "place": null,
+      "character": "Unassigned",
+      "family": "L2-II",
+      "fit": 0,
+      "hard": [
+        "mt_LE7nFEwS12"
+      ],
+      "soft": [
+        "mt_kJ5wYzO8qC"
+      ],
+      "reason": "No explanation action exists; the L2-E6 cards at ferry are unbuilt. Revisit after testing whether Act IV page controls work."
+    },
+    {
+      "topic_id": "mt_95zxYqpP7m",
+      "name": "Trying a New Approach",
+      "place": "mill",
+      "character": "Unassigned",
+      "family": "L2-III",
+      "fit": 1,
+      "hard": [
+        "mt_klyw-tdlhP",
+        "mt_QR3vxbN1o4"
+      ],
+      "soft": [],
+      "reason": "The crossing compares a length with a gap; add a choice of a different method after a failed fit."
+    },
+    {
+      "topic_id": "mt_hbe_kdE_7C",
+      "name": "Describing Rules & Patterns",
+      "place": "ribbon",
+      "character": "Bramble",
+      "family": "L2-II",
+      "fit": 1,
+      "hard": [
+        "mt_wvcFlwOrDl"
+      ],
+      "soft": [],
+      "reason": "Repeating a tune works now; add a written rule card and test it against a fresh tune, as L2-E2 proposes."
+    },
+    {
+      "topic_id": "mt_TDUpy57QVM",
+      "name": "Learning from Mistakes",
+      "place": "cafe",
+      "character": "Pip",
+      "family": "L2-III",
+      "fit": 1,
+      "hard": [
+        "mt_95zxYqpP7m"
+      ],
+      "soft": [
+        "mt_8dstvf-KKb"
+      ],
+      "reason": "Pip already checks bun change. Invite the player to show why a first dish fell short and choose a different repair."
+    },
+    {
+      "topic_id": "mt_99G6Msdzw-",
+      "name": "Transferring Skills",
+      "place": "cafe",
+      "character": "Pip",
+      "family": "L2-IV",
+      "fit": 1,
+      "hard": [
+        "mt_32B7xjUPwF"
+      ],
+      "soft": [
+        "mt_wvcFlwOrDl"
+      ],
+      "reason": "Try the same price from both sides of the Loft counter. Ask which counting strategy carries from tickets to buns."
+    },
+    {
+      "topic_id": "mt_Y6P9y1Rz-u",
+      "name": "Understanding Why",
+      "place": "mill",
+      "character": "Unassigned",
+      "family": "L2-II",
+      "fit": 1,
+      "hard": [
+        "mt_6eTZUwKQZr"
+      ],
+      "soft": [],
+      "reason": "The crossing tests lengths against gaps; add a step where players justify why a length should fit before testing it."
+    },
+    {
+      "topic_id": "mt_q7zxOloj_L",
+      "name": "Choosing a Strategy",
+      "place": "cafe",
+      "character": "Pip",
+      "family": "L2-III",
+      "fit": 1,
+      "hard": [
+        "mt_95zxYqpP7m",
+        "mt_TDUpy57QVM"
+      ],
+      "soft": [
+        "mt_O_UOTiMvT_",
+        "mt_RKeheOL9uo"
+      ],
+      "reason": "Paying with coins works at cafe; add choosing a coin method first, then comparing which combinations settled the price."
+    },
+    {
+      "topic_id": "mt_v5yDTWEiyQ",
+      "name": "Reflecting After Learning",
+      "place": null,
+      "character": "Unassigned",
+      "family": "L2-IV",
+      "fit": 0,
+      "hard": [
+        "mt_TDUpy57QVM"
+      ],
+      "soft": [
+        "mt_6eTZUwKQZr"
+      ],
+      "reason": "No reflection action exists; revisit after the Act IV test of whether page controls can hold a reason players revise."
+    },
+    {
+      "topic_id": "mt_2uHYdoxD0H",
+      "name": "Finding Knowledge Gaps",
+      "place": null,
+      "character": "Unassigned",
+      "family": "L2-V",
+      "fit": 0,
+      "hard": [
+        "mt_q7zxOloj_L",
+        "mt_v5yDTWEiyQ"
+      ],
+      "soft": [],
+      "reason": "No action surveys what a player understands; the garden book tracks data gaps only. Revisit with L2-E5 planning at cafe."
+    },
+    {
+      "topic_id": "mt_jIszRCO2ij",
+      "name": "Setting Learning Goals",
+      "place": null,
+      "character": "Unassigned",
+      "family": "L2-V",
+      "fit": 0,
+      "hard": [
+        "mt_2uHYdoxD0H",
+        "mt_QR3vxbN1o4"
+      ],
+      "soft": [],
+      "reason": "The L2-E5 goal cards are unbuilt; revisit once an action for setting and revising goals is specified for the owner."
+    }
+  ]
+}

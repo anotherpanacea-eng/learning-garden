@@ -1,0 +1,148 @@
+{
+  "order": "TOPIC-TRIAGE-s8-w3-4",
+  "fleet": "LG-101",
+  "pins": {
+    "main": "d1e92c3e62353cf0892c888833f8979473f58a6c",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "review": "Neon High proposal with Codex reconciliation against the pinned game. Later builds may change fit. Family suggests placement only.",
+  "fit": "2 close reuse with new content, 1 extra rule or evidence needed, 0 defer. No credit or prerequisites for play.",
+  "open_questions": [
+    "Which S8 proposals should be tested with actual sources and a new use on return?"
+  ],
+  "rows": [
+    {
+      "topic_id": "mt_GheLsWvrJ4",
+      "name": "How fossils form",
+      "place": "paris",
+      "character": "Lucie",
+      "family": "S8-II",
+      "fit": 1,
+      "hard": [
+        "mt_bqL8DD1SbV",
+        "mt_mwirOvigWD",
+        "mt_ZJu8s-Q1xa"
+      ],
+      "soft": [],
+      "reason": "Lucie's glass and bookmarking can inspect fossil prints, but need ordered rock-layer rules and multi-point evidence to explain landscape change."
+    },
+    {
+      "topic_id": "mt_5l7iGkf1Tp",
+      "name": "The solar system",
+      "place": null,
+      "character": "Unassigned",
+      "family": "S8-II",
+      "fit": 0,
+      "hard": [
+        "mt_EHuU1ZeUFA",
+        "mt_fk33IEGP-T"
+      ],
+      "soft": [],
+      "reason": "No playable sphere or orbit model exists since Wick's lamp only casts shadows; revisit in a specialist Library activity."
+    },
+    {
+      "topic_id": "mt_ZhKuYCbXz1",
+      "name": "Star Brightness & Distance",
+      "place": "farm",
+      "character": "Wick",
+      "family": "S8-IV",
+      "fit": 1,
+      "hard": [
+        "mt_5l7iGkf1Tp"
+      ],
+      "soft": [
+        "mt_ae-cHHFR76"
+      ],
+      "reason": "Moving Wick's lamp adjusts light position, but needs a second matching lamp, distance-brightness rules, and an evidence-argument check."
+    },
+    {
+      "topic_id": "mt_4V-vYhFUcm",
+      "name": "Phases of the Moon",
+      "place": "farm",
+      "character": "Wick",
+      "family": "S8-II",
+      "fit": 1,
+      "hard": [
+        "mt_5l7iGkf1Tp",
+        "mt_LQt4vnKeB4"
+      ],
+      "soft": [
+        "mt_q15w--Fb5H"
+      ],
+      "reason": "Moving Wick's lamp casts shadows, but needs an Earth-viewpoint moon-angle rule and eclipse alignment checks to explain phases and eclipses."
+    },
+    {
+      "topic_id": "mt_33RrpbceZE",
+      "name": "The solar system (age 11+)",
+      "place": null,
+      "character": "Unassigned",
+      "family": "S8-III",
+      "fit": 0,
+      "hard": [
+        "mt_5l7iGkf1Tp",
+        "mt_EHuU1ZeUFA"
+      ],
+      "soft": [],
+      "reason": "No playable planetary scale, orbital-period comparison, or body-classification tool exists; revisit in a specialist Library astronomy activity."
+    },
+    {
+      "topic_id": "mt_lFiDFPkVmH",
+      "name": "Why We Have Seasons",
+      "place": null,
+      "character": "Unassigned",
+      "family": "S8-II",
+      "fit": 0,
+      "hard": [
+        "mt_LQt4vnKeB4",
+        "mt_q15w--Fb5H"
+      ],
+      "soft": [
+        "mt_33RrpbceZE"
+      ],
+      "reason": "No playable tilted-globe or orbit model exists and Wick's lamp cannot model seasons; revisit in a specialist Library activity."
+    },
+    {
+      "topic_id": "mt_v9uYnIY5-B",
+      "name": "Galaxies and the universe",
+      "place": null,
+      "character": "Unassigned",
+      "family": "S8-V",
+      "fit": 0,
+      "hard": [
+        "mt_ZhKuYCbXz1"
+      ],
+      "soft": [
+        "mt_LQt4vnKeB4",
+        "mt_oLjz18CxDg"
+      ],
+      "reason": "No playable cosmic-scale, light-year, or travel-timescale tool exists in Willowbank; revisit in a specialist Library astronomy activity."
+    },
+    {
+      "topic_id": "mt_oLjz18CxDg",
+      "name": "Universal Gravitation",
+      "place": null,
+      "character": "Unassigned",
+      "family": "S8-VI",
+      "fit": 0,
+      "hard": [
+        "mt_33RrpbceZE",
+        "mt_sUVeVXzRuq"
+      ],
+      "soft": [],
+      "reason": "No playable gravity-field, universal-attraction, or centripetal-orbit simulation exists in Willowbank; revisit in a specialist Library physics activity."
+    },
+    {
+      "topic_id": "mt_lHasFmgvnT",
+      "name": "Life Cycle of a Star",
+      "place": null,
+      "character": "Unassigned",
+      "family": "S8-VI",
+      "fit": 0,
+      "hard": [
+        "mt_v9uYnIY5-B"
+      ],
+      "soft": [],
+      "reason": "No playable stellar-evolution or heavy-element formation model exists in Willowbank; revisit in a specialist Library astrophysics activity."
+    }
+  ]
+}

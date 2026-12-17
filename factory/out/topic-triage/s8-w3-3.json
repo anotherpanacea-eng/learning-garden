@@ -1,0 +1,299 @@
+{
+  "order": "TOPIC-TRIAGE-s8-w3-3",
+  "fleet": "LG-101",
+  "pins": {
+    "main": "d1e92c3e62353cf0892c888833f8979473f58a6c",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "review": "Opus proposal with Codex reconciliation against the pinned game. Later builds may change fit. Family suggests placement only.",
+  "fit": "2 close reuse with new content, 1 extra rule or evidence needed, 0 defer. No credit or prerequisites for play.",
+  "open_questions": [
+    "Which S8 proposals should be tested with actual sources and a new use on return?"
+  ],
+  "rows": [
+    {
+      "topic_id": "mt_u3Y3Tb-G_n",
+      "name": "The Sun is a star",
+      "place": "farm",
+      "character": "Wick",
+      "family": "S8-III",
+      "fit": 1,
+      "hard": [
+        "mt_PiWZA8Z0ZJ",
+        "mt_XlyF294bPR"
+      ],
+      "soft": [],
+      "reason": "Moving Wick's lamp works now; add an orbiting marker rule and a source-checked fact card, because a shadow cannot show orbits."
+    },
+    {
+      "topic_id": "mt_KiRn5lnRgj",
+      "name": "Changing Ideas About Space",
+      "place": "paris",
+      "character": "Lucie",
+      "family": "S8-V",
+      "fit": 1,
+      "hard": [
+        "mt_w2xiMNkyyX"
+      ],
+      "soft": [],
+      "reason": "Lucie's glass and bookmark work now; add verified primary-source plates of both models and a comparison prompt. Keep Paris's single-answer checker local."
+    },
+    {
+      "topic_id": "mt_Y2WcY2lOTK",
+      "name": "Gravity Pulls Things Down",
+      "place": null,
+      "character": "Unassigned",
+      "family": "S8-IV",
+      "fit": 0,
+      "hard": [
+        "mt_w2xiMNkyyX"
+      ],
+      "soft": [
+        "mt_5l7iGkf1Tp"
+      ],
+      "reason": "No action models a pull toward a sphere's centre or an orbit. Revisit after the deferred ferry globe prop or as a specialist activity."
+    },
+    {
+      "topic_id": "mt_iTjrKEdAOj",
+      "name": "Life Cycle of Stars",
+      "place": null,
+      "character": "Unassigned",
+      "family": "S8-VI",
+      "fit": 0,
+      "hard": [
+        "mt_u3Y3Tb-G_n"
+      ],
+      "soft": [
+        "mt_ae-cHHFR76"
+      ],
+      "reason": "No action shows stellar birth, fusion or death. Revisit as an optional Library specialist activity with source-audited content."
+    },
+    {
+      "topic_id": "mt_TlGhXAqC4p",
+      "name": "Scale of the Solar System",
+      "place": "mill",
+      "character": "Unassigned",
+      "family": "S8-III",
+      "fit": 1,
+      "hard": [
+        "mt_AVk2EmSULC"
+      ],
+      "soft": [
+        "mt_aulwq39aj8"
+      ],
+      "reason": "Crossing compares a length with a gap; add a scale-ratio rule and checked arithmetic. The ribbon lane-stone visit is still an unbuilt proposal."
+    },
+    {
+      "topic_id": "mt_9VZem2vUqk",
+      "name": "Seasonal Constellations",
+      "place": "farm",
+      "character": "Dot",
+      "family": "S8-II",
+      "fit": 1,
+      "hard": [
+        "mt_BVpB5wyijZ",
+        "mt_w2xiMNkyyX"
+      ],
+      "soft": [],
+      "reason": "Dot's garden book records dated observations; add sky entries and an orbit explanation, which no toy models. Constellation names need cultural review."
+    },
+    {
+      "topic_id": "mt_H9RAGGiHBL",
+      "name": "Space Exploration Milestones",
+      "place": "paris",
+      "character": "Lucie",
+      "family": "S8-VI",
+      "fit": 1,
+      "hard": [
+        "mt_oiqsIP97V3"
+      ],
+      "soft": [
+        "mt_7GwWplh-48"
+      ],
+      "reason": "Bookmarking a print works now; add verified primary mission records and an ordering check. Claims about current missions need dated sources."
+    },
+    {
+      "topic_id": "mt_aulwq39aj8",
+      "name": "The Vast Scale of Space",
+      "place": null,
+      "character": "Unassigned",
+      "family": "S8-V",
+      "fit": 0,
+      "hard": [
+        "mt_u3Y3Tb-G_n"
+      ],
+      "soft": [
+        "mt_AVk2EmSULC"
+      ],
+      "reason": "No action nests planet, star system, galaxy and universe. Revisit once a solar-system scale visit exists at the mill."
+    },
+    {
+      "topic_id": "mt_ae-cHHFR76",
+      "name": "Why the Sun Looks Brightest",
+      "place": "farm",
+      "character": "Wick",
+      "family": "S8-IV",
+      "fit": 1,
+      "hard": [
+        "mt_u3Y3Tb-G_n"
+      ],
+      "soft": [],
+      "reason": "Moving Wick's lamp changes the shadow but gives no brightness reading; add a brightness-with-distance rule and lamps of different strength."
+    },
+    {
+      "topic_id": "mt_UjuriPLVgT",
+      "name": "Finding Exoplanets",
+      "place": "farm",
+      "character": "Wick",
+      "family": "S8-IV",
+      "fit": 1,
+      "hard": [
+        "mt_aulwq39aj8"
+      ],
+      "soft": [
+        "mt_33RrpbceZE"
+      ],
+      "reason": "Wick's lamp casts shadows; add a passing body and a brightness-over-time record for transits. Doppler, habitable zones and biosignatures stay specialist."
+    },
+    {
+      "topic_id": "mt_rbY77m8_s1",
+      "name": "Observing with Light Waves",
+      "place": null,
+      "character": "Unassigned",
+      "family": "S8-III",
+      "fit": 0,
+      "hard": [
+        "mt_ae-cHHFR76"
+      ],
+      "soft": [],
+      "reason": "Lucie's glass magnifies visible detail only and no wavelength comparison exists. Revisit as a specialist activity using source-audited observatory material."
+    },
+    {
+      "topic_id": "mt_1nl396BaVa",
+      "name": "Orbital Mechanics",
+      "place": null,
+      "character": "Unassigned",
+      "family": "S8-VI",
+      "fit": 0,
+      "hard": [
+        "mt_Y2WcY2lOTK"
+      ],
+      "soft": [
+        "mt_oLjz18CxDg"
+      ],
+      "reason": "A moving shadow cannot model orbits, momentum or launch speed. Revisit as an optional specialist activity, not a world visit."
+    },
+    {
+      "topic_id": "mt_KYx0m4OyZv",
+      "name": "Where Elements Come From",
+      "place": null,
+      "character": "Unassigned",
+      "family": "S8-VI",
+      "fit": 0,
+      "hard": [
+        "mt_iTjrKEdAOj"
+      ],
+      "soft": [
+        "mt_Z_Wu_77ybI"
+      ],
+      "reason": "Combining at the cauldron would misrepresent fusion, and no action fits. Revisit as an optional specialist activity with audited sources."
+    },
+    {
+      "topic_id": "mt_EIbltgXRWR",
+      "name": "Journey to Mars",
+      "place": null,
+      "character": "Unassigned",
+      "family": "S8-VI",
+      "fit": 0,
+      "hard": [
+        "mt_H9RAGGiHBL"
+      ],
+      "soft": [
+        "mt_v9uYnIY5-B"
+      ],
+      "reason": "No action weighs spaceflight risks, signal delays or search evidence. Revisit as an optional specialist expedition with dated primary sources."
+    },
+    {
+      "topic_id": "mt_EHuU1ZeUFA",
+      "name": "Naming the Planets",
+      "place": "ribbon",
+      "character": "Unassigned",
+      "family": "S8-III",
+      "fit": 1,
+      "hard": [],
+      "soft": [],
+      "reason": "Repeating a tune works now; add a planet-order sequence and vocabulary cards. Sorting objects into categories needs its own rule."
+    },
+    {
+      "topic_id": "mt_K0mZxY2AM8",
+      "name": "Why seasons change",
+      "place": "farm",
+      "character": "Dot",
+      "family": "S8-II",
+      "fit": 1,
+      "hard": [],
+      "soft": [
+        "mt_EHuU1ZeUFA",
+        "mt_go5i87u2b9"
+      ],
+      "reason": "Dot's book records counts as zero, skipped or lost; add a daylight-duration field and a rule for comparing seasons."
+    },
+    {
+      "topic_id": "mt_fk33IEGP-T",
+      "name": "Sun, Moon, and stars",
+      "place": "farm",
+      "character": "Dot",
+      "family": "S8-I",
+      "fit": 1,
+      "hard": [
+        "mt_EHuU1ZeUFA",
+        "mt_K0mZxY2AM8"
+      ],
+      "soft": [],
+      "reason": "Dot's book records repeated observations; add non-count sky entries such as Moon shape. Library sky notes cannot replace an offline visit."
+    },
+    {
+      "topic_id": "mt_ZJu8s-Q1xa",
+      "name": "Rapid earth changes",
+      "place": "paris",
+      "character": "Lucie",
+      "family": "S8-II",
+      "fit": 1,
+      "hard": [
+        "mt_m6UaSmrQVG"
+      ],
+      "soft": [
+        "mt_R6YoRXkRxS"
+      ],
+      "reason": "Inspect verified records of fast and slow events. Add a way to order them by elapsed time and justify the order."
+    },
+    {
+      "topic_id": "mt_LQt4vnKeB4",
+      "name": "Earth & Space Vocabulary",
+      "place": "farm",
+      "character": "Wick",
+      "family": "S8-II",
+      "fit": 1,
+      "hard": [],
+      "soft": [],
+      "reason": "Wick's lamp can show day, night and eclipse shadows; add vocabulary cards. Seasons and phases need an orbit model, which is unbuilt."
+    },
+    {
+      "topic_id": "mt_q15w--Fb5H",
+      "name": "Earth's rotation and day/night",
+      "place": "farm",
+      "character": "Wick",
+      "family": "S8-II",
+      "fit": 1,
+      "hard": [
+        "mt_5l7iGkf1Tp",
+        "mt_K0mZxY2AM8",
+        "mt_LQt4vnKeB4"
+      ],
+      "soft": [
+        "mt_w2xiMNkyyX"
+      ],
+      "reason": "Moving Wick's lamp shows apparent motion through shadows; add a turning Earth-ball rule so rotation, not the lamp, explains day."
+    }
+  ]
+}

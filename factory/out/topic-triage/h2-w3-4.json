@@ -1,0 +1,307 @@
+{
+  "order": "TOPIC-TRIAGE-h2-w3-4",
+  "fleet": "LG-101",
+  "pins": {
+    "main": "d1e92c3e62353cf0892c888833f8979473f58a6c",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "review": "Opus proposal with Codex reconciliation against the pinned game. Later builds may change fit. Family suggests placement only.",
+  "fit": "2 close reuse with new content, 1 extra rule or evidence needed, 0 defer. No credit or prerequisites for play.",
+  "open_questions": [
+    "Which H2 proposals should be tested with actual sources and a new use on return?"
+  ],
+  "rows": [
+    {
+      "topic_id": "mt_R1xLS1c2Pg",
+      "name": "Medieval Clothing",
+      "place": "paris",
+      "character": "Lucie",
+      "family": "H2-II",
+      "fit": 1,
+      "hard": [
+        "mt_PThM5P7Umd"
+      ],
+      "soft": [],
+      "reason": "Lucie's glass and bookmark inspect a print; add rights-credited reviewed images, keep single answers to visible fabrics, and add evidence for status claims."
+    },
+    {
+      "topic_id": "mt_2NKzPeLzIm",
+      "name": "Medieval Food & Feasts",
+      "place": "farm",
+      "character": "Unassigned",
+      "family": "H2-II",
+      "fit": 1,
+      "hard": [
+        "mt_PThM5P7Umd"
+      ],
+      "soft": [],
+      "reason": "The cauldron combines ingredients; add a source-checked recipe and a rule comparing ordinary and feast meals, with primary sources for each dish."
+    },
+    {
+      "topic_id": "mt_0FYFiLTqx4",
+      "name": "Robin Hood & King Arthur",
+      "place": null,
+      "character": "Unassigned",
+      "family": "H2-I",
+      "fit": 0,
+      "hard": [],
+      "soft": [
+        "mt_2DBPJ38iWl",
+        "mt_M_xcaRcvSo"
+      ],
+      "reason": "No action sorts legend from record, and the Paris checker cannot authenticate. Revisit if the Act IV Gazette test holds two accounts."
+    },
+    {
+      "topic_id": "mt_X5fdB4haHf",
+      "name": "The Vikings",
+      "place": null,
+      "character": "Unassigned",
+      "family": "H2-III",
+      "fit": 0,
+      "hard": [],
+      "soft": [],
+      "reason": "The extract shows no voyage, trade or settlement action, and the bell boat's action is undocumented here. Revisit at saules with audit 158."
+    },
+    {
+      "topic_id": "mt_PThM5P7Umd",
+      "name": "Village Life",
+      "place": "farm",
+      "character": "Unassigned",
+      "family": "H2-II",
+      "fit": 1,
+      "hard": [],
+      "soft": [
+        "mt_oN7fI4d_kU"
+      ],
+      "reason": "The cauldron can combine a bread recipe; add sourced village chores and a then-and-now comparison rule, since houses and fields lack actions."
+    },
+    {
+      "topic_id": "mt_oN7fI4d_kU",
+      "name": "What Is a Castle?",
+      "place": "mill",
+      "character": "Unassigned",
+      "family": "H2-III",
+      "fit": 1,
+      "hard": [],
+      "soft": [],
+      "reason": "Crossing compares a drawbridge length with a moat gap; add a source-checked castle plan explaining its home and defence purposes."
+    },
+    {
+      "topic_id": "mt_26OJ9MetR9",
+      "name": "Anglo-Saxon Britain",
+      "place": "paris",
+      "character": "Lucie",
+      "family": "H2-III",
+      "fit": 1,
+      "hard": [],
+      "soft": [
+        "mt_PThM5P7Umd",
+        "mt_X5fdB4haHf"
+      ],
+      "reason": "The glass and bookmark can inspect an artefact print; add rights-credited museum images, a dated timeline and reviewed place-name evidence."
+    },
+    {
+      "topic_id": "mt_OiDHqtLoln",
+      "name": "Battle of Hastings and 1066",
+      "place": "paris",
+      "character": "Lucie",
+      "family": "H2-IV",
+      "fit": 1,
+      "hard": [
+        "mt_6XnezHOcM3"
+      ],
+      "soft": [
+        "mt_2DBPJ38iWl",
+        "mt_9REmUc8r4D"
+      ],
+      "reason": "Use Lucie’s Nile label revision with a sourced tapestry. Compare rival claims and what the maker chose to show."
+    },
+    {
+      "topic_id": "mt_doVAdMqfJg",
+      "name": "Castle Design Through the Ages",
+      "place": null,
+      "character": "Unassigned",
+      "family": "H2-V",
+      "fit": 0,
+      "hard": [
+        "mt_oN7fI4d_kU"
+      ],
+      "soft": [
+        "mt_OiDHqtLoln"
+      ],
+      "reason": "No action orders evidence by age, and mill layers are still a proposal. Revisit once relative-age layers exist, using audit 158."
+    },
+    {
+      "topic_id": "mt_bjlY5TE1y-",
+      "name": "Medieval Pyramid of Power",
+      "place": null,
+      "character": "Unassigned",
+      "family": "H2-III",
+      "fit": 0,
+      "hard": [
+        "mt_2DBPJ38iWl",
+        "mt_M_xcaRcvSo",
+        "mt_PThM5P7Umd"
+      ],
+      "soft": [
+        "mt_OiDHqtLoln"
+      ],
+      "reason": "Coin payment cannot model land, service or obligation. Revisit at the Act IV Meeting with audit 180 and reviewed sources."
+    },
+    {
+      "topic_id": "mt_CqzsM0BDFP",
+      "name": "Siege Warfare",
+      "place": null,
+      "character": "Unassigned",
+      "family": "H2-IV",
+      "fit": 0,
+      "hard": [
+        "mt_doVAdMqfJg"
+      ],
+      "soft": [
+        "mt_M_xcaRcvSo"
+      ],
+      "reason": "Staged violence is excluded and no attack or defence action exists. Revisit only as static architecture evidence under audit 158."
+    },
+    {
+      "topic_id": "mt_8oAzr0WxRb",
+      "name": "The Black Death",
+      "place": null,
+      "character": "Unassigned",
+      "family": "H2-V",
+      "fit": 0,
+      "hard": [
+        "mt_bjlY5TE1y-"
+      ],
+      "soft": [
+        "mt_PThM5P7Umd"
+      ],
+      "reason": "No action models disease spread or wage change, and tallying deaths needs care. Revisit as a source-reviewed Act V–VI specialist activity."
+    },
+    {
+      "topic_id": "mt_Zy-CKUkq34",
+      "name": "The Crusades",
+      "place": null,
+      "character": "Unassigned",
+      "family": "H2-IV",
+      "fit": 0,
+      "hard": [
+        "mt_LuwHnQItF_"
+      ],
+      "soft": [
+        "mt_M_xcaRcvSo"
+      ],
+      "reason": "Sacred enactment and staged violence are excluded, and no comparison action exists. Revisit with I3 source comparisons after living-culture review."
+    },
+    {
+      "topic_id": "mt_LuwHnQItF_",
+      "name": "The Medieval Church",
+      "place": null,
+      "character": "Unassigned",
+      "family": "H2-III",
+      "fit": 0,
+      "hard": [
+        "mt_PThM5P7Umd"
+      ],
+      "soft": [
+        "mt_bjlY5TE1y-"
+      ],
+      "reason": "No action models institutional routine or pilgrimage, and living religion needs review. Revisit with audit 137 and a defined reviewer remit."
+    },
+    {
+      "topic_id": "mt_6XnezHOcM3",
+      "name": "Vikings vs Anglo-Saxons",
+      "place": null,
+      "character": "Unassigned",
+      "family": "H2-IV",
+      "fit": 0,
+      "hard": [
+        "mt_26OJ9MetR9",
+        "mt_X5fdB4haHf"
+      ],
+      "soft": [],
+      "reason": "No chronology or territory action exists, and the globe is only a deferred prop. Revisit once a shared timeline is specified."
+    },
+    {
+      "topic_id": "mt_pitjUcaAdy",
+      "name": "Art & Architecture",
+      "place": "paris",
+      "character": "Lucie",
+      "family": "H2-III",
+      "fit": 1,
+      "hard": [
+        "mt_LuwHnQItF_"
+      ],
+      "soft": [
+        "mt_doVAdMqfJg",
+        "mt_lzCcQzPJZi"
+      ],
+      "reason": "The glass can isolate details in a manuscript. Add reviewed sources and an interpretation choice covering only the evidence shown."
+    },
+    {
+      "topic_id": "mt_3tQXH9GwIa",
+      "name": "Crime & Punishment",
+      "place": null,
+      "character": "Unassigned",
+      "family": "H2-IV",
+      "fit": 0,
+      "hard": [
+        "mt_bjlY5TE1y-"
+      ],
+      "soft": [
+        "mt_LuwHnQItF_"
+      ],
+      "reason": "Ordeals and punishments risk staged violence, and no justice action exists. Revisit at the Act IV Meeting if two accounts fit."
+    },
+    {
+      "topic_id": "mt_8ShghTx0jd",
+      "name": "Magna Carta and Limiting Royal Power",
+      "place": "paris",
+      "character": "Lucie",
+      "family": "H2-V",
+      "fit": 1,
+      "hard": [
+        "mt_2DBPJ38iWl",
+        "mt_bjlY5TE1y-"
+      ],
+      "soft": [
+        "mt_8ad4U6msea"
+      ],
+      "reason": "The glass and bookmark inspect a charter print; legacy claims need a multiple-reading rule and reviewed primary sources anchored to audit 180."
+    },
+    {
+      "topic_id": "mt_Ik-WC2ARPf",
+      "name": "Medieval Legacy in Modern Life",
+      "place": null,
+      "character": "Unassigned",
+      "family": "H2-V",
+      "fit": 0,
+      "hard": [
+        "mt_8ShghTx0jd",
+        "mt_rf23aL6KwH"
+      ],
+      "soft": [
+        "mt_26OJ9MetR9",
+        "mt_Nj32xtOhno",
+        "mt_pitjUcaAdy"
+      ],
+      "reason": "No action traces words, names or institutions across time. Revisit as an Act V–VI specialist activity with primary sources."
+    },
+    {
+      "topic_id": "mt_eosO26KE-Z",
+      "name": "Medieval Worlds Beyond Europe",
+      "place": null,
+      "character": "Unassigned",
+      "family": "H2-VI",
+      "fit": 0,
+      "hard": [
+        "mt_Zy-CKUkq34"
+      ],
+      "soft": [
+        "mt_Nj32xtOhno",
+        "mt_UMOjbmLcbM"
+      ],
+      "reason": "Willowbank stops cannot stand in for Mali, Song China or Baghdad. Revisit as an optional pack after three independent reviews."
+    }
+  ]
+}

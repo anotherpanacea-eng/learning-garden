@@ -1,0 +1,308 @@
+{
+  "order": "TOPIC-TRIAGE-h2-w3-3",
+  "fleet": "LG-101",
+  "pins": {
+    "main": "d1e92c3e62353cf0892c888833f8979473f58a6c",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "review": "Neon High proposal with Codex reconciliation against the pinned game. Later builds may change fit. Family suggests placement only.",
+  "fit": "2 close reuse with new content, 1 extra rule or evidence needed, 0 defer. No credit or prerequisites for play.",
+  "open_questions": [
+    "Which H2 proposals should be tested with actual sources and a new use on return?"
+  ],
+  "rows": [
+    {
+      "topic_id": "mt_VP9yZJ1xeP",
+      "name": "Gladiators & Pompeii",
+      "place": "paris",
+      "character": "Lucie",
+      "family": "H2-II",
+      "fit": 1,
+      "hard": [],
+      "soft": [
+        "mt_6nqVnVdexe",
+        "mt_MlD0gwLSw9",
+        "mt_S9SKah-yi_"
+      ],
+      "reason": "Lucie's glass and print bookmarking can inspect Pompeii artefacts; add unprovided dated primary sources, enslaved context, and rules excluding human remains and staged violence."
+    },
+    {
+      "topic_id": "mt_W_CNRTBgYR",
+      "name": "Gods & the Parthenon",
+      "place": "paris",
+      "character": "Lucie",
+      "family": "H2-I",
+      "fit": 1,
+      "hard": [
+        "mt_H1pAi4F_Oh"
+      ],
+      "soft": [],
+      "reason": "Lucie's glass and print bookmarking can inspect Parthenon prints; add primary sources, multiple deity cards, myth versus history framing, avoiding sacred enactments."
+    },
+    {
+      "topic_id": "mt_FDKd7I79JZ",
+      "name": "Greek Gods with Roman Names",
+      "place": null,
+      "character": "Unassigned",
+      "family": "H2-III",
+      "fit": 0,
+      "hard": [
+        "mt_W_CNRTBgYR"
+      ],
+      "soft": [
+        "mt_MlD0gwLSw9"
+      ],
+      "reason": "No side by side name pairing or cultural comparison action exists; revisit in a specialist Library activity with primary sources."
+    },
+    {
+      "topic_id": "mt_f4O__f3OU4",
+      "name": "Greek theatre",
+      "place": "paris",
+      "character": "Lucie",
+      "family": "H2-III",
+      "fit": 1,
+      "hard": [],
+      "soft": [
+        "mt_CSGqz245rV",
+        "mt_W_CNRTBgYR"
+      ],
+      "reason": "Lucie's glass and print bookmarking can inspect theatre mask and amphitheatre prints; add dated primary sources and factual festival framing without sacred enactments."
+    },
+    {
+      "topic_id": "mt_14F_x1Xwwp",
+      "name": "Marathon and Thermopylae",
+      "place": null,
+      "character": "Unassigned",
+      "family": "H2-IV",
+      "fit": 0,
+      "hard": [
+        "mt_CSGqz245rV"
+      ],
+      "soft": [],
+      "reason": "No map, timeline, or opposing account action exists and staged battles are excluded; revisit in a specialist Library activity with primary sources."
+    },
+    {
+      "topic_id": "mt_MlD0gwLSw9",
+      "name": "Roman Army and Conquest of Britain",
+      "place": null,
+      "character": "Unassigned",
+      "family": "H2-IV",
+      "fit": 0,
+      "hard": [
+        "mt_VjxyJLtIbT"
+      ],
+      "soft": [],
+      "reason": "No map, timeline, or empire motive comparison action exists and staged warfare is excluded; revisit in a specialist Library activity with primary sources."
+    },
+    {
+      "topic_id": "mt_XMz_ohNjYO",
+      "name": "Alexander the Great's Empire",
+      "place": null,
+      "character": "Unassigned",
+      "family": "H2-VI",
+      "fit": 0,
+      "hard": [
+        "mt_14F_x1Xwwp"
+      ],
+      "soft": [
+        "mt_cUMUYkDqZp"
+      ],
+      "reason": "No map, globe, or regional comparison action exists yet; revisit in a specialist Library pack with reviewed primary sources spanning beyond Europe."
+    },
+    {
+      "topic_id": "mt_N1744276Zu",
+      "name": "Evidence for Greek and Roman Life",
+      "place": "paris",
+      "character": "Lucie",
+      "family": "H2-V",
+      "fit": 1,
+      "hard": [],
+      "soft": [
+        "mt_9REmUc8r4D",
+        "mt_TTzJTF-OkG",
+        "mt_VP9yZJ1xeP",
+        "mt_W_CNRTBgYR"
+      ],
+      "reason": "Lucie's glass and print bookmarking can inspect artefact prints; add multiple defensible interpretations, an archive drawer, primary sources, and rules excluding human remains."
+    },
+    {
+      "topic_id": "mt_H4bLNkDrGJ",
+      "name": "Fall of the Western Roman Empire",
+      "place": null,
+      "character": "Unassigned",
+      "family": "H2-V",
+      "fit": 0,
+      "hard": [
+        "mt_vFYFvgrPgD"
+      ],
+      "soft": [],
+      "reason": "No timeline, East versus West map, or multiple cause weighing action exists; revisit in a specialist Library activity with dated primary sources."
+    },
+    {
+      "topic_id": "mt_lzCcQzPJZi",
+      "name": "Greek and Roman Architecture",
+      "place": "paris",
+      "character": "Lucie",
+      "family": "H2-III",
+      "fit": 1,
+      "hard": [
+        "mt_6nqVnVdexe"
+      ],
+      "soft": [
+        "mt_W_CNRTBgYR"
+      ],
+      "reason": "Lucie's glass and print bookmarking can spot column capitals, arches, and domes; add ancient versus modern comparisons, dated primary images, and concrete notes."
+    },
+    {
+      "topic_id": "mt_Nj32xtOhno",
+      "name": "Greek and Roman Legacy Today",
+      "place": null,
+      "character": "Unassigned",
+      "family": "H2-V",
+      "fit": 0,
+      "hard": [
+        "mt_cUMUYkDqZp",
+        "mt_lzCcQzPJZi",
+        "mt_uzk7qs4KxE"
+      ],
+      "soft": [
+        "mt_JdAnBKIDnw",
+        "mt_XMz_ohNjYO"
+      ],
+      "reason": "No cultural transmission timeline or broad legacy evaluation action exists; revisit in a specialist Library synthesis activity with sourced primary examples."
+    },
+    {
+      "topic_id": "mt_cUMUYkDqZp",
+      "name": "Greek Philosophers and Medicine",
+      "place": null,
+      "character": "Unassigned",
+      "family": "H2-III",
+      "fit": 0,
+      "hard": [
+        "mt_CSGqz245rV"
+      ],
+      "soft": [
+        "mt_8ad4U6msea"
+      ],
+      "reason": "No dialogue questioning, classification, or medical history comparison action exists; revisit in a specialist Library activity with primary philosophical and medical texts."
+    },
+    {
+      "topic_id": "mt_uzk7qs4KxE",
+      "name": "Roman Law, Latin, and Christianity",
+      "place": null,
+      "character": "Unassigned",
+      "family": "H2-III",
+      "fit": 0,
+      "hard": [
+        "mt_vFYFvgrPgD"
+      ],
+      "soft": [
+        "mt_FDKd7I79JZ"
+      ],
+      "reason": "No legal comparison, language root mapping, or timeline action exists; revisit in a specialist Library activity after primary sources and living religion review."
+    },
+    {
+      "topic_id": "mt_vFYFvgrPgD",
+      "name": "Roman Republic and Empire",
+      "place": null,
+      "character": "Unassigned",
+      "family": "H2-III",
+      "fit": 0,
+      "hard": [
+        "mt_6nqVnVdexe",
+        "mt_8ad4U6msea"
+      ],
+      "soft": [],
+      "reason": "No governance comparison, timeline, or two account debate action exists yet; revisit in a specialist Library activity with primary Roman and Athenian sources."
+    },
+    {
+      "topic_id": "mt_c-F__Qe23X",
+      "name": "Hidden Voices of Greece and Rome",
+      "place": null,
+      "character": "Unassigned",
+      "family": "H2-IV",
+      "fit": 0,
+      "hard": [
+        "mt_CSGqz245rV",
+        "mt_vFYFvgrPgD"
+      ],
+      "soft": [
+        "mt_IlyE-Sm8k5",
+        "mt_N1744276Zu"
+      ],
+      "reason": "No archive drawer or source survival comparison exists; revisit at paris once archive tools and primary sources exist or in a Library activity."
+    },
+    {
+      "topic_id": "mt_EHiM4_qg1R",
+      "name": "Inclusion and Exclusion in Athens",
+      "place": null,
+      "character": "Unassigned",
+      "family": "H2-IV",
+      "fit": 0,
+      "hard": [
+        "mt_8ad4U6msea"
+      ],
+      "soft": [
+        "mt_vFYFvgrPgD"
+      ],
+      "reason": "Voting pebbles, exclusion strips, and democratic debate controls remain unbuilt; revisit at cafe once built or in a Library activity with primary sources."
+    },
+    {
+      "topic_id": "mt_aXNlkbAeIk",
+      "name": "Troy: Myth or History?",
+      "place": "paris",
+      "character": "Lucie",
+      "family": "H2-V",
+      "fit": 1,
+      "hard": [
+        "mt_N1744276Zu",
+        "mt_PhIZNl2230"
+      ],
+      "soft": [],
+      "reason": "Lucie's glass and print bookmarking can inspect Hisarlik excavation prints; add contradicting literary versus archaeological evidence rules, excavation ethics, and dated primary sources."
+    },
+    {
+      "topic_id": "mt__o3TCmfomv",
+      "name": "Fall of the Roman Republic",
+      "place": null,
+      "character": "Unassigned",
+      "family": "H2-V",
+      "fit": 0,
+      "hard": [
+        "mt_vFYFvgrPgD"
+      ],
+      "soft": [
+        "mt_N1744276Zu"
+      ],
+      "reason": "No causal timeline or inevitability debate action exists and staged political violence is excluded; revisit in a specialist Library activity with primary sources."
+    },
+    {
+      "topic_id": "mt_2DBPJ38iWl",
+      "name": "Kings & Queens",
+      "place": "paris",
+      "character": "Lucie",
+      "family": "H2-III",
+      "fit": 1,
+      "hard": [
+        "mt_oN7fI4d_kU"
+      ],
+      "soft": [
+        "mt_M_xcaRcvSo"
+      ],
+      "reason": "Lucie's glass and print bookmarking can inspect royal regalia or Tower prints; add dated primary sources plus medieval lawmaking and taxation context."
+    },
+    {
+      "topic_id": "mt_M_xcaRcvSo",
+      "name": "Knights & Armour",
+      "place": "paris",
+      "character": "Lucie",
+      "family": "H2-III",
+      "fit": 1,
+      "hard": [
+        "mt_oN7fI4d_kU"
+      ],
+      "soft": [],
+      "reason": "Lucie's glass and print bookmarking can inspect museum armour prints without staged violence; add dated primary sources plus feudal service and chivalry context."
+    }
+  ]
+}

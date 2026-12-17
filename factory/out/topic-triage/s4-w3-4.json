@@ -1,0 +1,199 @@
+{
+  "order": "TOPIC-TRIAGE-s4-w3-4",
+  "fleet": "LG-101",
+  "pins": {
+    "main": "d1e92c3e62353cf0892c888833f8979473f58a6c",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "review": "Neon High proposal with Codex reconciliation against the pinned game. Later builds may change fit. Family suggests placement only.",
+  "fit": "2 close reuse with new content, 1 extra rule or evidence needed, 0 defer. No credit or prerequisites for play.",
+  "open_questions": [
+    "Which S4 proposals should be tested with actual sources and a new use on return?"
+  ],
+  "rows": [
+    {
+      "topic_id": "mt_Wx5m6mwkpj",
+      "name": "Rainforest Plant Adaptations",
+      "place": "paris",
+      "character": "Lucie",
+      "family": "S4-II",
+      "fit": 1,
+      "hard": [
+        "mt_-0cjwyYhce",
+        "mt_x5ZrQMAZ5v"
+      ],
+      "soft": [],
+      "reason": "Move Lucie's glass and bookmark a print; add verified botanical plates and a matching rule linking plant structures to adaptive functions."
+    },
+    {
+      "topic_id": "mt_ZWTk6eP1qF",
+      "name": "Rainforest Water Cycle",
+      "place": null,
+      "character": "Unassigned",
+      "family": "S4-III",
+      "fit": 0,
+      "hard": [
+        "mt_v6CBCMuvz1"
+      ],
+      "soft": [
+        "mt_fhqVdj4BYr",
+        "mt_x5ZrQMAZ5v"
+      ],
+      "reason": "No playable action models root uptake, leaf transpiration, and rainfall cycling; revisit in a Library cycle activity or after canopy tools exist."
+    },
+    {
+      "topic_id": "mt_38d-k-dJPa",
+      "name": "The Amazon Rainforest",
+      "place": "paris",
+      "character": "Lucie",
+      "family": "S4-II",
+      "fit": 1,
+      "hard": [
+        "mt_0u3QNroZ34"
+      ],
+      "soft": [
+        "mt_v6CBCMuvz1"
+      ],
+      "reason": "Move Lucie's glass and bookmark a print; add verified Amazon map and species sources plus multiple checks, since the globe prop is unbuilt."
+    },
+    {
+      "topic_id": "mt_v6CBCMuvz1",
+      "name": "Tropical Rainforest Climate",
+      "place": "farm",
+      "character": "Dot",
+      "family": "S4-II",
+      "fit": 1,
+      "hard": [
+        "mt_0u3QNroZ34",
+        "mt_FZ_ixwU1p1"
+      ],
+      "soft": [
+        "mt_hjJkBWruO6"
+      ],
+      "reason": "Read observations in Dot’s garden book; add temperature and rainfall scales, verified tropical climate data, and a rule comparing local and rainforest conditions."
+    },
+    {
+      "topic_id": "mt_2OSTHTWDpa",
+      "name": "Deforestation Causes & Scale",
+      "place": null,
+      "character": "Unassigned",
+      "family": "S4-IV",
+      "fit": 0,
+      "hard": [
+        "mt_pPGaf8bR8r"
+      ],
+      "soft": [
+        "mt_38d-k-dJPa",
+        "mt_Wyd-l-6H7G"
+      ],
+      "reason": "No playable tool compares deforestation drivers and area scale; revisit in a Library data activity after primary source verification and specialist community review."
+    },
+    {
+      "topic_id": "mt_JcfP1hWKa_",
+      "name": "Nutrient Cycling in Thin Soil",
+      "place": null,
+      "character": "Unassigned",
+      "family": "S4-III",
+      "fit": 0,
+      "hard": [
+        "mt_1LFVPjdGg-"
+      ],
+      "soft": [
+        "mt_Wx5m6mwkpj"
+      ],
+      "reason": "No playable action models thin soil, rapid decomposition, and biomass nutrient recycling; revisit in a Library ecology activity once cycle tools exist."
+    },
+    {
+      "topic_id": "mt_pPGaf8bR8r",
+      "name": "Rainforest Biodiversity",
+      "place": null,
+      "character": "Unassigned",
+      "family": "S4-III",
+      "fit": 0,
+      "hard": [
+        "mt_OtShuvs3x8"
+      ],
+      "soft": [
+        "mt_38d-k-dJPa"
+      ],
+      "reason": "No playable tool compares global land area share against species richness; revisit in a Library tally activity with verified primary biodiversity figures."
+    },
+    {
+      "topic_id": "mt_kON8bYEHYl",
+      "name": "Rainforest Conservation",
+      "place": null,
+      "character": "Unassigned",
+      "family": "S4-III",
+      "fit": 0,
+      "hard": [
+        "mt_2OSTHTWDpa"
+      ],
+      "soft": [
+        "mt_m43jiOAOCt"
+      ],
+      "reason": "No playable tool compares conservation policies and outcomes across cases; revisit in a Library activity after primary source verification and specialist community review."
+    },
+    {
+      "topic_id": "mt_ZM7u9m-gS4",
+      "name": "Rainforest Futures & Trade-Offs",
+      "place": null,
+      "character": "Unassigned",
+      "family": "S4-IV",
+      "fit": 0,
+      "hard": [
+        "mt_2OSTHTWDpa",
+        "mt_kON8bYEHYl"
+      ],
+      "soft": [
+        "mt_HJd-8EEC6N"
+      ],
+      "reason": "No playable tool holds competing stakeholder accounts or lets players revise reasons; revisit in a future meeting or Library activity after community review."
+    },
+    {
+      "topic_id": "mt_xE_b3JiDZU",
+      "name": "Rainforest Products in Daily Life",
+      "place": null,
+      "character": "Unassigned",
+      "family": "S4-III",
+      "fit": 0,
+      "hard": [
+        "mt_2OSTHTWDpa",
+        "mt_s08-QxASd2"
+      ],
+      "soft": [],
+      "reason": "No playable action traces everyday ingredients across global supply chains or sourcing choices; revisit in a Library sorting activity with verified sourcing evidence."
+    },
+    {
+      "topic_id": "mt_HJd-8EEC6N",
+      "name": "Rainforests & Global Climate",
+      "place": null,
+      "character": "Unassigned",
+      "family": "S4-IV",
+      "fit": 0,
+      "hard": [
+        "mt_2OSTHTWDpa",
+        "mt_ZWTk6eP1qF"
+      ],
+      "soft": [
+        "mt_DbI1kNg_0R"
+      ],
+      "reason": "No playable action models carbon storage, photosynthesis gas exchange, or climate feedbacks from clearing; revisit in a Library climate model activity with verified data."
+    },
+    {
+      "topic_id": "mt_hbDflQfW-U",
+      "name": "Temperate Rainforests",
+      "place": "paris",
+      "character": "Lucie",
+      "family": "S4-II",
+      "fit": 1,
+      "hard": [
+        "mt_v6CBCMuvz1"
+      ],
+      "soft": [
+        "mt_-0cjwyYhce",
+        "mt_TMOzMCE17H"
+      ],
+      "reason": "Move Lucie's glass and bookmark a print; add verified temperate and tropical plates plus a paired comparison rule, since the woods book is unbuilt."
+    }
+  ]
+}
