@@ -30,7 +30,7 @@ Not if you step softly! Try lifting one foot or spreading your arms and watch th
 -> END
 
 === marsh_page ===
-Page One calls this corner the Sponge. Look for reeds and damp marks where the water was. #speaker:dot #line:marsh.page_1
+Page One calls this low corner the Sponge. Look for reeds and damp marks where the water was. #speaker:dot #line:marsh.page_1
 -> END
 
 === marsh_celebrated ===

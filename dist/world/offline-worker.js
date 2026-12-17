@@ -1,6 +1,6 @@
 /* Generated for dist/world by scripts/build-world-offline.mjs. */
 const generation = {
-  "fingerprint": "39fad3a42dfad9119348703b6fdf4a62bddf9256336d97d181db3955f36d8293",
+  "fingerprint": "2e389fb1a659073e9b905526f84b905f5428786fbf9e13b23a413247d2c435d8",
   "assets": [
     [
       "../act-two-content.mjs",
@@ -316,7 +316,7 @@ const generation = {
     ],
     [
       "content/dialogue/acts36/paris.ink.json",
-      "e73b0efae4cdc66375e8e965e3f3fbd94fd0313221fd90b9b5ef673499bb0cc5"
+      "60fbe91dac26c9c827020bbcb22e022383b6984bf224f5535f209436ce60e4e9"
     ],
     [
       "content/dialogue/acts36/ribbon.ink.json",
@@ -332,7 +332,7 @@ const generation = {
     ],
     [
       "content/dialogue/acts36/woods.ink.json",
-      "61a32dd06969eeb44bb8b25218657fe9767c894d0e5f08a5131f615d6894db80"
+      "02fc6bc2a564e09bb8dd827ab733e519ac1c1047e0731cf43d5d0b84c07f2b59"
     ],
     [
       "content/dialogue/barn.ink.json",
@@ -344,11 +344,11 @@ const generation = {
     ],
     [
       "content/dialogue/stops/cafe.ink.json",
-      "0a27a6798eda5bfdc7d1cd78f38a43d0b515e8803dcb068416659edc82c34306"
+      "d232d9e632d57134761cef40bd5a7c5ed35e9d310fe95b74bdff30803763d2a9"
     ],
     [
       "content/dialogue/stops/farm.ink.json",
-      "5e4d9b4d52d598c01fae0bfb83af5fb84316c51f7262fb879291d3d811364d05"
+      "7f3837196d24a9ebeb51767595251efbb475fe6850b019a1c3f306565c91432b"
     ],
     [
       "content/dialogue/stops/ferry.ink.json",
@@ -356,7 +356,7 @@ const generation = {
     ],
     [
       "content/dialogue/stops/marsh.ink.json",
-      "0da65aa5adb1d5e71ab1b8a4d7d47526e2097eb27ebccdb5e8b8e2f2adfa74ee"
+      "75a1f9f5f858ddd52d5b0b41698033243fab2bfc9b4264fb1d4dee4abd1c67d4"
     ],
     [
       "content/dialogue/stops/mill.ink.json",
@@ -416,15 +416,15 @@ const generation = {
     ],
     [
       "content/strings.acts12.en.json",
-      "27c91cb928c238082f78ffb632cbf584659dc063298bc85f43aabcd9520fd06c"
+      "5a33f533735d218d6b162809d1396a485623c932654447fd919ce992d02da3fc"
     ],
     [
       "content/strings.acts36.en.json",
-      "8f260116a20613021f0fca7f1a7c93f206c12395fd242515ca46325bf4a888a6"
+      "73b869960ae42eab339a540d8d49e1c08fcfe43c7c0739db2dced36a97bb8b37"
     ],
     [
       "content/strings.en.json",
-      "8ab055c1684ce9e4068757fbd8eaf96636a7d76321430981ac200235bdfc4d74"
+      "3609f7c822ec20961099dba5830bc9af4622b7d2d0e8d1c3426d7ba6b29d0a0a"
     ],
     [
       "content/supper.json",

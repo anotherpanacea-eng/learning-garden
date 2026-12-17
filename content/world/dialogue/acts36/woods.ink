@@ -35,7 +35,7 @@ They hear the rain upstream long before the first drops reach our roof. #speaker
 -> END
 
 === act_4 ===
-Leaves hold raindrops like little cups. One breeze and the cups empty on your head. #speaker:guide #line:a36.woods.act4_1
+See how the leaves hold the rain in little cups? It takes longer to reach the slope below. #speaker:guide #line:a36.woods.act4_1
 -> END
 
 === act_5 ===

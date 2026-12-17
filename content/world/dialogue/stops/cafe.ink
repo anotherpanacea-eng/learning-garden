@@ -27,7 +27,7 @@ Plates are clinking in the kitchen, and I am looking for Duckling under every ti
   -> loft_clue
 
 === duckling_clue ===
-Look under the bowl and behind the biscuit tin. Could you look in my big flour hat before I put it on? #speaker:baker #line:cafe.morning_duckling
+Duckling loves a warm corner. Before I start baking, could you check under the bowl, behind the biscuit tin and inside my big flour hat? #speaker:baker #line:cafe.morning_duckling
 -> END
 
 === loft_clue ===
@@ -46,7 +46,7 @@ One batch serves two guests. Keep the jars separate. 100 mL of cloud-water and 1
 -> END
 
 === show_note ===
-Come upstairs for rehearsal. Will you give me my cue to bow? I want to see where the hat lands. #speaker:mira #line:cafe.gathering_show
+Come upstairs for rehearsal. Will you give me my cue to bow? I want to see where the flying hat lands. #speaker:mira #line:cafe.gathering_show
 -> END
 
 === cafe_after_party ===

@@ -43,7 +43,7 @@ Dry rafters at last! My lantern paper’s safe. Look what washed up by the flowe
   -> lantern_hint
 
 === parcel_hint ===
-There’s a parcel wrapped in damp oilcloth. Help me undo this string so we can dry it. #speaker:pip #line:farm.dry_parcel
+My parcel’s wrapped in damp oilcloth. Tap Story to open it so we can dry the pages. #speaker:pip #line:farm.dry_parcel
 -> END
 
 === lantern_hint ===

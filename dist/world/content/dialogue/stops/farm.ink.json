@@ -223,7 +223,7 @@
         null
       ],
       "parcel_hint": [
-        "^There’s a parcel wrapped in damp oilcloth. Help me undo this string so we can dry it. ",
+        "^My parcel’s wrapped in damp oilcloth. Tap Story to open it so we can dry the pages. ",
         "#",
         "^speaker:pip ",
         "/#",

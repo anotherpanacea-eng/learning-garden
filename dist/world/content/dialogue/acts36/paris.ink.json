@@ -124,7 +124,7 @@
         null
       ],
       "label_fact": [
-        "^What can you see in the picture? Say which parts are guesses. Keep the credit beside the picture. ",
+        "^What can you see in the picture? Say which parts are guesses. Keep the real credit line beside the picture. ",
         "#",
         "^speaker:lucie ",
         "/#",
