@@ -18,7 +18,7 @@
     {
       "after_barn": [
         [
-          "^Dry rafters at last! My lantern paper is safe, and look what washed up by the gate. ",
+          "^Dry rafters at last! My lantern paper’s safe. Look what washed up by the flowerpot. ",
           "#",
           "^speaker:pip ",
           "/#",
@@ -70,7 +70,7 @@
         null
       ],
       "after_supper": [
-        "^What a supper! The lanterns stayed lit past dusk, and a sealed letter from Vadoalto is waiting. ",
+        "^The lanterns stayed lit past dusk. There’s a letter from Vadoalto here for you, still sealed. ",
         "#",
         "^speaker:pip ",
         "/#",
@@ -90,7 +90,7 @@
         "^line:farm.storm_dragons",
         "/#",
         "\n",
-        "^Dot says we should patch the rafters before the next shower arrives. ",
+        "^Dot says to patch the rafters before the next shower. ",
         "#",
         "^speaker:pip ",
         "/#",
@@ -223,7 +223,7 @@
         null
       ],
       "parcel_hint": [
-        "^A damp oilcloth parcel tied with string! Open Pip's parcel whenever you want to dry it and see what is inside. ",
+        "^There’s a parcel wrapped in damp oilcloth. Help me undo this string so we can dry it. ",
         "#",
         "^speaker:pip ",
         "/#",

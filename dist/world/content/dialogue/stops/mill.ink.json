@@ -17,7 +17,7 @@
     "done",
     {
       "dot_sewing": [
-        "^A gold pennant for Otter's ferry boat, right beside the turning wheel! ",
+        "^I’m sewing a gold pennant for Otter’s ferry beside the mill wheel. ",
         "#",
         "^speaker:dot ",
         "/#",
@@ -54,7 +54,7 @@
           "\n",
           "ev",
           "str",
-          "^Does the plank need to fit exact? ",
+          "^Does the plank need to fit exactly? ",
           "#",
           "^line:mill.choice.fit",
           "/#",
@@ -108,7 +108,7 @@
         null
       ],
       "mill_ready": [
-        "^The wheel is turning steady again. Lay a plank on the marks whenever a new cart load arrives. ",
+        "^The wheel’s turning steadily again. Lay a plank on the marks when the next cart comes. ",
         "#",
         "^speaker:dot ",
         "/#",

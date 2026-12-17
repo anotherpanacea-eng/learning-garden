@@ -55,7 +55,7 @@
         null
       ],
       "marsh_page": [
-        "^Page One calls this low corner the Sponge! Look closely at the reeds and the damp waterline marks. ",
+        "^Page One calls this corner the Sponge. Look for reeds and damp marks where the water was. ",
         "#",
         "^speaker:dot ",
         "/#",
@@ -68,7 +68,7 @@
       ],
       "marsh_quiet": [
         [
-          "^Shh — stand still by the water! A tall grey heron is counting ripples beside the flood post. ",
+          "^Shh. That grey heron by the flood post is counting ripples. Stand still a moment. ",
           "#",
           "^speaker:dot ",
           "/#",

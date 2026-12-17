@@ -52,5 +52,5 @@ The warning runner beat the crest! Once the roads dry, send the first parcel to 
 -> END
 
 === act_6_exchange ===
-Your first parcel arrived dry and on time! Our weekly exchange now runs smoothly both ways. #speaker:nuria #line:a36.vadoalto.act6_after
+Your first parcel arrived dry and on time. I checked every corner. The weekly exchange runs both ways now. #speaker:nuria #line:a36.vadoalto.act6_after
 -> END

@@ -36,11 +36,11 @@ Flat wide boats from Vadoalto are waiting by the landing, and the valley's upstr
   -> pack_seedlings
 
 === keeper_clue ===
-Share three chapters across Willow Bridge to finish Act Three and read Page Three in Pip's parcel! #speaker:pip #line:a36.farm.act3_keeper
+Share three chapters across Willow Bridge to finish Act Three and read Page Three in my parcel! #speaker:pip #line:a36.farm.act3_keeper
 -> END
 
 === pack_seedlings ===
-Four apple seedlings in each bundle! Nuria wants to compare wet-ground and dry-ground roots. #speaker:pip #line:a36.farm.act3_pack
+Four apple seedlings per bundle. Nuria wants to compare roots in wet and dry ground. #speaker:pip #line:a36.farm.act3_pack
 -> END
 
 === act_4 ===
@@ -48,7 +48,7 @@ The town has two stories about the flood, and everyone keeps checking the low or
 -> END
 
 === act_5 ===
-Now it is our turn to keep a question of our own — make something, decide whether to revise or keep it, and write down its limit. #speaker:pip #line:a36.farm.act5_1
+What’s our question? Make something, then keep it or revise it. Write down what it can’t tell us. #speaker:pip #line:a36.farm.act5_1
 -> END
 
 === act_6 ===

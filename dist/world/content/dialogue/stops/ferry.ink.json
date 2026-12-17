@@ -17,7 +17,7 @@
     "done",
     {
       "dot_landing": [
-        "^Dot checks every boat that ties up here, looking for letters from down the river. ",
+        "^Dot’s been down to the jetty twice to see if I’ve brought any letters from downriver. ",
         "#",
         "^speaker:otter ",
         "/#",
@@ -29,7 +29,7 @@
         null
       ],
       "ferry_mail_done": [
-        "^Dot got the letter safe and dry! Now the ferry flag flies high over the crossing. ",
+        "^I got the letter safe and dry. Now the ferry flag flies high over the crossing. ",
         "#",
         "^speaker:dot ",
         "/#",
@@ -41,7 +41,7 @@
         null
       ],
       "ferry_page": [
-        "^Once the skiff floats, I saved you the front seat! We can cross to the island whenever you like. ",
+        "^I’ve saved you the front seat. Once the skiff floats, we can cross to the island. ",
         "#",
         "^speaker:otter ",
         "/#",

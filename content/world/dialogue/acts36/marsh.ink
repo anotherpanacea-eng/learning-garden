@@ -40,7 +40,7 @@ If we change only the cover, we know the cover caused the difference in stored w
 -> END
 
 === limit_note ===
-No — a tray model has no real river or clock. It helps us ask a sharper question, not predict a storm. #speaker:dot #line:a36.marsh.act4_limit
+No. The tray has no river or clock. It helps us ask a better question. It can’t predict a storm. #speaker:dot #line:a36.marsh.act4_limit
 -> END
 
 === act_5 ===

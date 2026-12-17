@@ -18,7 +18,7 @@
     {
       "act_3": [
         [
-          "^The high pine ridge stays dry even when the valley floor turns muddy! ",
+          "^When the valley turns to mud, take the high ridge through the pines. It stays dry. ",
           "#",
           "^speaker:guide ",
           "/#",
@@ -70,7 +70,7 @@
         null
       ],
       "act_4": [
-        "^Leaves hold raindrops like tiny cups before the water reaches the slope below. ",
+        "^Leaves hold raindrops like little cups. One breeze and the cups empty on your head. ",
         "#",
         "^speaker:guide ",
         "/#",
