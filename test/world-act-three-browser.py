@@ -112,16 +112,27 @@ def test_earned_route_and_full_act3_arc(page, origin):
         assert in_view, f'restored opener {chapter} fell outside visible dialog rect'
     page.set_viewport_size({'width': 1024, 'height': 768})
 
-    # Ending: Both Ways Across Willow Bridge + season line, before Page 3 reveal.
+    # Ending: Both Ways Across Willow Bridge + season line, using Enter at 320x568 so #act3-panel-title stays visibly in view.
+    page.set_viewport_size({'width': 320, 'height': 568})
     expect(page.locator('#act3-end-btn')).to_be_visible()
-    page.locator('#act3-end-btn').tap()
+    page.locator('#act3-end-btn').focus()
+    page.keyboard.press('Enter')
     expect(page.locator('#act-three-panel')).to_contain_text('Both Ways Across Willow Bridge')
+    expect(page.locator('#act3-panel-title')).to_be_focused()
+    assert page.evaluate("""() => {
+        const panel = document.querySelector('#act-three-panel');
+        const h = document.querySelector('#act3-panel-title');
+        const p = panel.getBoundingClientRect();
+        const b = h.getBoundingClientRect();
+        return b.top >= p.top - 1 && b.bottom <= p.bottom + 1;
+    }"""), '#act3-panel-title offscreen after #act3-end-btn'
     expect(page.locator('#act3-season-line')).to_be_visible()
     story_ended = row(page, '0')['progress']['story']['acts']['III']
     assert story_ended['offers'] == ['market', 'seeds', 'route']
     assert story_ended['ended'] is True
     assert 'page' not in story_ended
     page.locator('#act3-panel-close').tap()
+    page.set_viewport_size({'width': 1024, 'height': 768})
     first['close_story'](page)
 
     # Offline reload BEFORE Page 3 reveal.
@@ -132,9 +143,20 @@ def test_earned_route_and_full_act3_arc(page, origin):
         expect(page.locator('#visit-status')).to_have_text('Farm saved.')
         first['open_story'](page)
         page.locator('#page-act3').tap()
+        page.set_viewport_size({'width': 320, 'height': 568})
         expect(page.locator('#act3-page3-btn')).to_be_visible()
-        page.locator('#act3-page3-btn').tap()
+        page.locator('#act3-page3-btn').focus()
+        page.keyboard.press('Enter')
         expect(page.locator('#act-three-panel')).to_contain_text('Page 3 · The Ways')
+        expect(page.locator('#act3-panel-title')).to_be_focused()
+        assert page.evaluate("""() => {
+            const panel = document.querySelector('#act-three-panel');
+            const h = document.querySelector('#act3-panel-title');
+            const p = panel.getBoundingClientRect();
+            const b = h.getBoundingClientRect();
+            return b.top >= p.top - 1 && b.bottom <= p.bottom + 1;
+        }"""), '#act3-panel-title offscreen after #act3-page3-btn'
+        page.set_viewport_size({'width': 1024, 'height': 768})
         # Saved 'longer' was initialized; switching to 'short' and 'original' must update #act3-page3-copy.
         expect(page.locator('#act3-page3-copy')).to_contain_text('Hollis taught me to read our flood post')
         page.locator('[data-act3-reading="short"]').tap()
@@ -217,11 +239,17 @@ def test_delayed_free_play_cancellation(page, origin):
         p2.keyboard.press('Escape')
         expect(p2.locator('#valley')).to_be_hidden()
 
-        # Also test stop-change cancellation before content finishes resolving.
+        # Unfolding map must hide free-play chapter buttons cleanly, and stop-change cancels pending chapter opens.
         tap(p2, 'Open valley map')
+        tap(p2, 'Travel to Lake ferry')
+        expect(p2.locator('#act3-market-open')).to_be_visible()
+        p2.locator('#unfold').tap()
+        expect(p2.locator('#act3-market-open')).to_be_hidden()
+
         tap(p2, 'Travel to Lake ferry')
         p2.locator('#act3-market-open').tap()
         p2.locator('#unfold').tap()
+        expect(p2.locator('#act3-market-open')).to_be_hidden()
         tap(p2, 'Travel to Old marsh')
         p2.locator('#act3-seeds-open').tap()
 
@@ -231,8 +259,56 @@ def test_delayed_free_play_cancellation(page, origin):
         expect(p2.locator('#act-three-market')).to_be_hidden()
         expect(p2.locator('#act-three-seeds')).to_be_visible()
         p2.locator('#act3-seeds-close').tap()
-        p2.keyboard.press('Escape')
-        expect(p2.locator('#valley')).to_be_hidden()
+
+        # Intervening activity launch (#heron-open) must cancel held chapter request instead of stacking.
+        # Use a clean page context before module cache populates content: test on a 3rd page with HTTP 503 + heron check.
+        ctx3 = page.context.browser.new_context(has_touch=True, viewport={'width': 1024, 'height': 768})
+        try:
+            p3 = ctx3.new_page()
+            p3.set_default_timeout(15000)
+            p3_errors = []
+            ctx3.on('weberror', lambda ev: p3_errors.append(str(ev.error)))
+            p3_pending = []
+            p3.route('**/content/act-three.json', lambda route: p3_pending.append(route))
+            farm['begin'](p3, origin)
+            farm['explore'](p3)
+            tap(p3, 'Open valley map')
+            tap(p3, 'Travel to Old marsh')
+            p3.locator('#act3-seeds-open').tap()
+            p3.locator('#heron-open').tap()
+            expect(p3.locator('#herons')).to_be_visible()
+            for r in p3_pending:
+                r.continue_()
+            p3.wait_for_timeout(300)
+            expect(p3.locator('#act-three-seeds')).to_be_hidden()
+            p3.keyboard.press('Escape')
+            expect(p3.locator('#herons')).to_be_hidden()
+            p3.keyboard.press('Escape')
+            expect(p3.locator('#valley')).to_be_hidden()
+            assert not p3_errors
+        finally:
+            ctx3.close()
+
+        # Failed free-play content fetch (503) renders visible fallback dialog instead of unhandled rejection.
+        ctx4 = page.context.browser.new_context(has_touch=True, viewport={'width': 1024, 'height': 768})
+        try:
+            p4 = ctx4.new_page()
+            p4.set_default_timeout(15000)
+            p4_errors = []
+            ctx4.on('weberror', lambda ev: p4_errors.append(str(ev.error)))
+            p4.route('**/content/act-three.json', lambda route: route.fulfill(status=503, body='busy'))
+            farm['begin'](p4, origin)
+            farm['explore'](p4)
+            tap(p4, 'Open valley map')
+            tap(p4, 'Travel to Lake ferry')
+            p4.locator('#act3-market-open').tap()
+            expect(p4.locator('#act-three-market')).to_contain_text('This chapter is still drying. Try again soon.')
+            p4.locator('#act3-market-close').tap()
+            expect(p4.locator('#act-three-market')).to_be_hidden()
+            expect(p4.locator('#act3-market-open')).to_be_focused()
+            assert not p4_errors
+        finally:
+            ctx4.close()
     finally:
         ctx2.close()
 

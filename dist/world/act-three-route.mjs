@@ -1,6 +1,6 @@
 import {FORD_TIMETABLE, checkFordArrival, formatClockMinutes} from './act-three-core.mjs';
 import {offerChapter} from './story-layer-core.mjs';
-import {canContinueChapterOpen, escapeHtml, renderWithFocus, restoreChapterOpener} from './act-three-panel.mjs';
+import {canContinueChapterOpen, escapeHtml, loadChapterContent, renderWithFocus, restoreChapterOpener} from './act-three-panel.mjs';
 
 export function attachActThreeRoute(round, farms, refresh, audio, ensureContent) {
   const dialog = document.createElement('dialog');
@@ -80,8 +80,10 @@ export function attachActThreeRoute(round, farms, refresh, audio, ensureContent)
     const req = ++openSeq;
     resetState();
     opener = trigger ?? document.activeElement;
-    content ??= await ensureContent();
-    if (req !== openSeq || dialog.open || !canContinueChapterOpen(opener)) return;
+    if (!content) {
+      content = await loadChapterContent(dialog, opener, () => req === openSeq, ensureContent, 'Up to the High Ford', 'act3-route-close', () => close(true));
+      if (!content) return;
+    } else if (!canContinueChapterOpen(opener)) return;
     document.body.append(dialog);
     dialog.showModal();
     render();

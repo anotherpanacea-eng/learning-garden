@@ -1,6 +1,6 @@
 import {TRADE_RATES, checkTradeRate} from './act-three-core.mjs';
 import {offerChapter} from './story-layer-core.mjs';
-import {canContinueChapterOpen, escapeHtml, renderWithFocus, restoreChapterOpener} from './act-three-panel.mjs';
+import {canContinueChapterOpen, escapeHtml, loadChapterContent, renderWithFocus, restoreChapterOpener} from './act-three-panel.mjs';
 
 function unitWord(unit, count) {
   if (count === 1) return unit;
@@ -46,8 +46,8 @@ export function attachActThreeMarket(round, farms, refresh, audio, ensureContent
     ctx.strokeRect(340, 10, 290, 140);
     ctx.fillStyle = '#3f281f';
     ctx.font = 'bold 16px system-ui, sans-serif';
-    ctx.fillText(`Brought: ${given} ${rate.fromUnit}`, 22, 34);
-    ctx.fillText(`Traded: ${received} ${rate.toUnit}`, 352, 34);
+    ctx.fillText(`Brought: ${given} ${unitWord(rate.fromUnit, given)}`, 22, 34);
+    ctx.fillText(`Traded: ${received} ${unitWord(rate.toUnit, received)}`, 352, 34);
     for (let i = 0; i < Math.min(given, 15); i++) {
       const col = i % 5;
       const row = Math.floor(i / 5);
@@ -129,8 +129,10 @@ export function attachActThreeMarket(round, farms, refresh, audio, ensureContent
     const req = ++openSeq;
     resetState();
     opener = trigger ?? document.activeElement;
-    content ??= await ensureContent();
-    if (req !== openSeq || dialog.open || !canContinueChapterOpen(opener)) return;
+    if (!content) {
+      content = await loadChapterContent(dialog, opener, () => req === openSeq, ensureContent, 'Floating Market', 'act3-market-close', () => close(true));
+      if (!content) return;
+    } else if (!canContinueChapterOpen(opener)) return;
     document.body.append(dialog);
     dialog.showModal();
     render();

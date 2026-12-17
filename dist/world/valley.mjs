@@ -643,10 +643,10 @@ export function attachValley(scene, round, farms, library, audio) {
     byId('garden-open').hidden = current?.id !== 'farm';
     byId('loft-open').hidden = current !== cafe;
     byId('market-open').hidden = current !== cafe;
-    byId('act3-market-open').hidden = current !== ferry;
-    byId('act3-seeds-open').hidden = current !== marsh;
-    byId('act3-route-open').hidden = current !== gate;
-    byId('act3-letters-open').hidden = !['saules', 'vadoalto'].includes(current?.id);
+    byId('act3-market-open').hidden = !folded || current !== ferry;
+    byId('act3-seeds-open').hidden = !folded || current !== marsh;
+    byId('act3-route-open').hidden = !folded || current !== gate;
+    byId('act3-letters-open').hidden = !folded || !['saules', 'vadoalto'].includes(current?.id);
     toCounter.hidden = !['cafe', 'ribbon'].includes(current?.id);
     toCounter.textContent = current?.id === 'cafe' ? 'Serve Ember' : 'Tie ribbons';
     visit.hidden = !current;
@@ -761,19 +761,22 @@ export function attachValley(scene, round, farms, library, audio) {
   panel.addEventListener('click', event => {
     event.target.closest('.local-toy')?.focus({preventScroll: true});
   }, true);
-  toMill.addEventListener('click', () => { if (here()?.id === 'mill') void mill.open(); });
-  toBook.addEventListener('click', () => { if (here()?.id === 'paris') void book.open(); });
+  toMill.addEventListener('click', () => { actThree.cancelPending?.(); if (here()?.id === 'mill') void mill.open(); });
+  toBook.addEventListener('click', () => { actThree.cancelPending?.(); if (here()?.id === 'paris') void book.open(); });
   toQuay.addEventListener('click', () => {
+    actThree.cancelPending?.();
     mooring.stop();
     if (here() === landing) void quay.open();
   });
-  toHeron.addEventListener('click', watchHeron);
+  toHeron.addEventListener('click', () => { actThree.cancelPending?.(); watchHeron(); });
   toReed.addEventListener('click', () => {
+    actThree.cancelPending?.();
     river.stop();
     const id = here()?.id;
     if (id === 'marsh' || id === 'vadoalto') void reed.open(id);
   });
   toCounter.addEventListener('click', () => {
+    actThree.cancelPending?.();
     square.stop();
     const id = here()?.id;
     if (id === 'cafe' || id === 'ribbon') void counter.open(id);
@@ -781,6 +784,7 @@ export function attachValley(scene, round, farms, library, audio) {
   near.addEventListener('click', () => { if (here()) open('arrival'); });
   map.hidden = false;
   map.addEventListener('click', () => {
+    actThree.cancelPending?.();
     open(round.day?.phase === 'dusk' && here()?.id === 'farm' ? 'arrival' : 'map');
   });
   function startPaper() {

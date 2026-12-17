@@ -29,6 +29,7 @@ export function renderWithFocus(dialog, html, fallbackSelector, afterDom) {
   afterDom?.();
   if (!selector) return;
   const nextFocus = dialog.querySelector(selector) ?? (fallbackSelector ? dialog.querySelector(fallbackSelector) : null);
+  nextFocus?.scrollIntoView?.({block: 'nearest'});
   nextFocus?.focus?.({preventScroll: true});
 }
 
@@ -38,18 +39,37 @@ function isVisibleEnabled(el) {
 }
 
 export function canContinueChapterOpen(opener) {
-  if (document.querySelector('#act-three-market[open], #act-three-seeds[open], #act-three-route[open], #act-three-letters[open]')) {
-    return false;
+  if (!(opener instanceof Node)) {
+    return document.querySelectorAll('dialog[open]').length === 0;
   }
-  if (!(opener instanceof Node)) return true;
   if (!opener.isConnected) return false;
   if (opener instanceof Element && !isVisibleEnabled(opener)) return false;
-  const hostDialog = opener.closest?.('dialog');
+  const hostDialog = opener.closest?.('dialog') ?? null;
   if (hostDialog) {
     if (!hostDialog.open) return false;
     if (hostDialog.id === 'valley' && hostDialog.dataset.view === 'map') return false;
   }
-  return true;
+  const allowedUnder = hostDialog?.id === 'act-three-panel' ? new Set(['keeper', 'celebration']) : null;
+  const openDialogs = [...document.querySelectorAll('dialog[open]')];
+  return openDialogs.every(d => d === hostDialog || allowedUnder?.has(d.id));
+}
+
+export async function loadChapterContent(dialog, opener, isCurrent, ensureContent, title, closeId, onClose) {
+  try {
+    const data = await ensureContent();
+    if (!isCurrent() || dialog.open || !canContinueChapterOpen(opener)) return null;
+    return data;
+  } catch {
+    if (!isCurrent() || dialog.open || !canContinueChapterOpen(opener)) return null;
+    const headingId = closeId.replace(/-close$/, '-title');
+    dialog.innerHTML = `<h1 id="${escapeHtml(headingId)}" tabindex="-1">${escapeHtml(title)}</h1><p role="status">This chapter is still drying. Try again soon.</p><button type="button" id="${escapeHtml(closeId)}">Close</button>`;
+    document.body.append(dialog);
+    dialog.showModal();
+    const btn = dialog.querySelector(`#${CSS.escape(closeId)}`);
+    btn?.addEventListener('click', () => onClose(), {once: true});
+    btn?.focus?.({preventScroll: true});
+    return null;
+  }
 }
 
 export function restoreChapterOpener(opener, chapterKey) {

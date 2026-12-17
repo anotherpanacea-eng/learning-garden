@@ -1,6 +1,6 @@
 import {checkRiverReply} from './act-three-core.mjs';
 import {offerChapter} from './story-layer-core.mjs';
-import {canContinueChapterOpen, escapeHtml, renderWithFocus, restoreChapterOpener} from './act-three-panel.mjs';
+import {canContinueChapterOpen, escapeHtml, loadChapterContent, renderWithFocus, restoreChapterOpener} from './act-three-panel.mjs';
 
 const CARD_OPTIONS = Object.freeze({
   greeting: [
@@ -112,8 +112,10 @@ export function attachActThreeLetters(round, farms, refresh, audio, ensureConten
     slotOptions = buildSlotOptions(++attemptSeq);
     resetState();
     opener = trigger ?? document.activeElement;
-    content ??= await ensureContent();
-    if (req !== openSeq || dialog.open || !canContinueChapterOpen(opener)) return;
+    if (!content) {
+      content = await loadChapterContent(dialog, opener, () => req === openSeq, ensureContent, 'Letters Up the River', 'act3-letters-close', () => close(true));
+      if (!content) return;
+    } else if (!canContinueChapterOpen(opener)) return;
     document.body.append(dialog);
     dialog.showModal();
     render();
