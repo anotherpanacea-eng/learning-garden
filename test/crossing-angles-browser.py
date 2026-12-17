@@ -1249,7 +1249,10 @@ def chase_focused(browser,base):
                 chase_scene(p,CHASE_FAMILIES[case//3]);act(p,'chase-rotation',before=before)
     act(p,'chase-case',3,before);act(p,'chase-example',before=before)
     for step in [1,2,3]:act(p,'chase-example-step',step,before)
-    for width in [320,820]:p.set_viewport_size({'width':width,'height':1000});chase_scene(p,'hub');capture(p,'chase-example-hub-'+str(width))
+    for width in [320,820]:
+        p.set_viewport_size({'width':width,'height':1000})
+        p.evaluate('()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))')
+        chase_scene(p,'hub');capture(p,'chase-example-hub-'+str(width))
     act(p,'chase-return',before=before)
     for case in [15,18]:
         act(p,'chase-case',case,before);act(p,'chase-example',before=before)

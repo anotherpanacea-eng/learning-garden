@@ -90,7 +90,7 @@ The Dutch archive line belongs to chapter 3, which has no reader yet, so it is n
 
 **Longer** (script).
 
-> The meeting goes late. Nobody agrees about everything, and nobody pretends to. Somebody changed their mind tonight. Right there, in front of everybody. By the time the lanterns are lit, the old map on the meeting board has new pencil on it: a line here, a question mark there, a small drawing of a reed. It isn't the same map it was this morning.
+> The meeting goes late. Nobody agrees about everything, and nobody pretends to. Somebody told the whole room what they’d found out and why it changed their mind. By the time the lanterns are lit, the old map on the meeting board has new pencil on it: a line here, a question mark there, a small drawing of a reed. It isn't the same map it was this morning.
 >
 > "That's what Hollis's pages were for," says {guide} on the walk home. "I think."
 
