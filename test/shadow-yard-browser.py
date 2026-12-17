@@ -60,7 +60,7 @@ def main():
  class Quiet(http.server.SimpleHTTPRequestHandler):
   def log_message(self,*args):pass
  server=http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(Quiet,directory=str(ROOT/'dist')))
- threading.Thread(target=server.serve_forever,daemon=True).start();base=f'http://127.0.0.1:{server.server_port}/'
+ threading.Thread(target=server.serve_forever,daemon=True).start();base=f'http://127.0.0.1:{server.server_port}/library.html'
  try:
   with sync_playwright() as pw:
    browser=pw.chromium.launch(headless=True,executable_path=os.environ.get('CHROME_PATH','/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'))
@@ -134,7 +134,7 @@ def main():
    p.goto(base+'#workshop/copy-frame');ready_parent(p);enter(p);ok(height(p) is None,'import clears local proposal')
    set_height(p,2);p.goto(base+'#workshop');p.goto(base+'#workshop/copy-frame');ready_parent(p);enter(p);ok(height(p) is None,'leaving route clears local proposal')
    set_height(p,2);old_owner=p.locator('[data-sy-action=more]').element_handle();p.locator('#explorer-switch').click();p.locator('[data-select-explorer="explorer-2"]').click();ready_parent(p);enter(p);ok(height(p) is None,'explorer switch clears local proposal');retired(p,old_owner)
-   set_height(p,2);p.goto(base+'#notes');p.locator('#reset').click();p.locator('#confirm-reset').click();p.wait_for_function('location.hash==="#home"');p.goto(base+'#workshop/copy-frame');ready_parent(p);enter(p);ok(height(p) is None,'actual reset clears local proposal')
+   set_height(p,2);p.goto(base+'#notes');p.locator('#reset').click();p.locator('#confirm-reset').click();p.wait_for_function('location.hash==="#home"');p.locator('dialog.welcome-film[open] [data-film-skip]').click();p.goto(base+'#workshop/copy-frame');ready_parent(p);enter(p);ok(height(p) is None,'actual reset clears local proposal')
    for width,h in [(320,1000),(1024,768)]:
     cc,q=setup(width,h);enter(q);q.screenshot(path=str(OUT/f'shadow-yard-{width}-entry.png'));ok(q.locator('[data-sy-action=choose]').evaluate('e=>e.getBoundingClientRect().bottom<=innerHeight') if width>=820 else q.locator('[data-sy-action=choose]').bounding_box()['y']<q.locator('[data-sy-diagram]').first.bounding_box()['y'],'entry controls are visible on wide screens and precede phone diagrams');select(q,'bridge');set_height(q,7.5);action(q,'compare');layout(q);q.screenshot(path=str(OUT/f'shadow-yard-{width}.png'),full_page=True)
     action(q,'example');action(q,'next');action(q,'next');layout(q)
