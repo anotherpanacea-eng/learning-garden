@@ -6,7 +6,7 @@
     "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
   },
   "verdict": "fold",
-  "slice": "Act V M4 Letters for Numbers slice at ferry (Order, repeat or predict: Letters for Numbers: formulas, expressions & equations)",
+  "slice": "Act V M4 Letters for Numbers at ferry (adapts #library/algebra to Vadoalto boat-pricing ledger at Lake ferry: word-to-letter formulas, like-term bar tray, Area Board expansion/factoring, two-rule Pair Finder, inverse rearrangement)",
   "world_home": "ferry",
   "families": [
     "M4-V",
@@ -31,12 +31,12 @@
   "five_tests": {
     "need": {
       "status": "met",
-      "evidence": "Letters for Numbers: Algebra has a foothold in two drafts: spec 118's Keeper's Desk Case 1 writes plan costs as 1200 + 60 \u00d7 L and solves one crossover equation (Algebraic Notation, Solving Linear Equations, Expressions & Equations...",
+      "evidence": "When the Vadoalto baker shouts 'three dollars a loaf and two for the boat', translating spoken exchange rules into letters asks learners to distinguish like vs unlike variable bars, expand/factor brackets geometrically, list pair tables, and turn formulas around cleanly.",
       "path": "docs/specs/193-letters-for-numbers.md"
     },
     "handle": {
       "status": "met",
-      "evidence": "Order, repeat or predict design in spec: (a) Recipe Ledger, model ledger-v1. Pages from the old account books, each a rule in words above the same rule in letters (four pages: loaf price, garden-bed fence, pancake eggs, ferry fare). Put...",
+      "evidence": "Trace step-by-step bracketed substitution on word-and-letter Recipe Ledgers, sort a-bars/b-bars/unit tiles that spring apart when unlike terms meet, split and factor k*(a+b) rectangles on Area Board, step through ordered Pair Finder tables, and invert two-step rules backward.",
       "path": "docs/specs/193-letters-for-numbers.md"
     },
     "demonstration": {
@@ -53,6 +53,6 @@
     }
   },
   "open_questions": [
-    "Confirm ferry stop placement and Act V entry under carrier 'Order, repeat or predict' (planned revisits: Act VI)."
+    "Adapts #library/algebra Account Shelf onto Lake ferry boat-fare ledger for Act V entry under carrier 'Order, repeat or predict' (planned revisits: Act VI)."
   ]
 }

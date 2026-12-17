@@ -6,7 +6,7 @@
     "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
   },
   "verdict": "fold",
-  "slice": "Act VI M4 Lines and Graphs slice at paris (Observe and record: Lines and Graphs: linear graphs, intersections & quadratics capstone)",
+  "slice": "Act VI M4 Lines and Graphs at paris (adapts *Gazette* #library/graphs desk beside Travelers' Archive: linear tables, m/c slope-intercept sliders, Wall-vs-Sponge crossing lines, double-bracket Area Grid, quadratic U curves)",
   "world_home": "paris",
   "families": [
     "M4-VI"
@@ -30,12 +30,12 @@
   "five_tests": {
     "need": {
       "status": "met",
-      "evidence": "Lines and Graphs: Algebra's graph strand has no home yet. Spec 118's Keeper's Desk Case 1 compares two affine cost rules and solves one crossover equation in a table; spec 119 \u00a75 plots scatter points; spec 178 reads distance-time graphs...",
+      "evidence": "Before the town weighs competing long-term plans (like the Wall vs Sponge annual cost lines crossing at year ten), older learners need tools tying linear tables to y = mx + c graphs, solving simultaneous crossings, expanding two brackets, and reading curved quadratic U-graphs safely.",
       "path": "docs/specs/195-lines-and-graphs.md"
     },
     "handle": {
       "status": "met",
-      "evidence": "Observe and record design in spec: (a) Table to Points, model table-points-v1. The press table on the left, a first-quadrant grid on the right (0-5 across, 0-20 up in 2s, labeled). Plot this row places a dot from a chosen row by...",
+      "evidence": "Test collinearity and linear step differences on Table to Points, tilt gradient m and slide intercept c on live grids, solve and substitute two-line crossings (including Wall vs Sponge cost curves), fill 4-part double-bracket Area Grids, and plot smooth quadratic U-curves.",
       "path": "docs/specs/195-lines-and-graphs.md"
     },
     "demonstration": {
@@ -52,6 +52,6 @@
     }
   },
   "open_questions": [
-    "Confirm paris stop placement and Act VI entry under carrier 'Observe and record' (planned revisits: none)."
+    "Adapts #library/graphs Gazette press desk onto Travelers' Archive (paris) for Act VI entry under carrier 'Observe and record'."
   ]
 }

@@ -6,7 +6,7 @@
     "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
   },
   "verdict": "fold",
-  "slice": "Act IV S2 Small Worlds slice at ferry (Inspect a source: Small Worlds: brass microscope & cells for deeper inquiry)",
+  "slice": "Act IV S2 Small Worlds at ferry (adapts #science/lens brass microscope bench onto Lake ferry source station: lens focusing, magnification ruler, animal vs plant cell compare, first-looks archive)",
   "world_home": "ferry",
   "families": [
     "S2-IV"
@@ -24,12 +24,12 @@
   "five_tests": {
     "need": {
       "status": "met",
-      "evidence": "Small Worlds: Organisms & Life Processes has 63 topics on the pinned Marble graph and one declared reference (What Plants Need to Grow); none is about cells. The whole cell strand (using a microscope, cells as the unit of life, cell...",
+      "evidence": "Turning a cellar brass microscope onto sliced buns, onion skin, and pond drops asks explorers why thin samples matter, how magnifications multiply, what plant cells add beyond animal cells, and how cells organize tissues and organs.",
       "path": "docs/specs/160-small-worlds.md"
     },
     "handle": {
       "status": "met",
-      "evidence": "Inspect a source design in spec: Every screen: These are simplified pictures. Real cells vary in shape and size. No score, timer, lock or mastery label. Every drag has a tap-to-place equivalent. - (a) Brass Microscope Bench. Six labels...",
+      "evidence": "Sequence microscope setup steps and slide coarse/fine focus across 40x and 400x slides (catching artifact air bubbles), sort shared vs plant-only cell structures, order five zoom-ladder levels, and match single-celled pond swimmers to jobs.",
       "path": "docs/specs/160-small-worlds.md"
     },
     "demonstration": {
@@ -46,6 +46,6 @@
     }
   },
   "open_questions": [
-    "Confirm ferry stop placement and Act IV entry under carrier 'Inspect a source' (planned revisits: Act V)."
+    "Adapts standalone #science/lens onto Lake ferry under Act IV carrier 'Inspect a source' (planned revisits: Act V)."
   ]
 }

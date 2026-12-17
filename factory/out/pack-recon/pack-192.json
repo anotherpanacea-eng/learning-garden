@@ -6,7 +6,7 @@
     "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
   },
   "verdict": "fold",
-  "slice": "Act IV M2 The Order of the Day slice at cafe (Order, repeat or predict: Order of the Day: number sentences, brackets & order of operations)",
+  "slice": "Act IV M2/M4 The Order of the Day at cafe (bakehouse #numbers/sentences Order Slip Counter: reading sentences before computing, movable brackets, two-reader hierarchy staircase, backward Undo Oven)",
   "world_home": "cafe",
   "families": [
     "M2-IV",
@@ -28,12 +28,12 @@
   "five_tests": {
     "need": {
       "status": "met",
-      "evidence": "The Order of the Day: Learning Garden already has equal groups (spec 38), whole batches and multi-step multiply-and-add (spec 50), parcels and remainders (spec 51), a balance with one mystery parcel (spec 64) and a written strategy for...",
+      "evidence": "Misreading mixed cafe supply slips along a single line vs grouped operations causes order mistakes, helping learners read expressions structurally, move brackets to test how totals change, apply agreed operation order, and solve two-step box equations backward.",
       "path": "docs/specs/192-order-of-the-day.md"
     },
     "handle": {
       "status": "met",
-      "evidence": "Order, repeat or predict design in spec: (a) Story Slips, model slip-match-v1. A caf\u00e9 story card beside three slips. Match picks the slip that fits (or, in A5's form, the one that does not). Build a slip snaps number, sign and bracket...",
+      "evidence": "Snap numbers, signs, and brackets onto café Story Slips read back in words, shift movable round/square bracket handles on expressions, mark step hierarchies ahead of Pip vs baker reads on Two Readers, and invert two-step operations backward in Undo Oven.",
       "path": "docs/specs/192-order-of-the-day.md"
     },
     "demonstration": {
@@ -50,6 +50,6 @@
     }
   },
   "open_questions": [
-    "Confirm cafe stop placement and Act IV entry under carrier 'Order, repeat or predict' (planned revisits: Act V)."
+    "Confirm Willowbank cafe bakehouse placement and Act IV entry under carrier 'Order, repeat or predict' (planned revisits: Act V)."
   ]
 }

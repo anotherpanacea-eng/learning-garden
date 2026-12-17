@@ -6,7 +6,7 @@
     "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
   },
   "verdict": "fold",
-  "slice": "Act IV H2 Who Gets a Voice? The assembly at Athens slice at paris (Rehearse and project: Who Gets a Voice? Athens assembly paired with Act IV town meeting)",
+  "slice": "Act IV H2/H1 Who Gets a Voice? at paris (Athenian Pnyx assembly drawer at Travelers' Archive: artifact vs interpretation, model kleroterion lot-choice, Thistle Ford voting-rule comparison)",
   "world_home": "paris",
   "families": [
     "H2-IV",
@@ -32,12 +32,12 @@
   "five_tests": {
     "need": {
       "status": "met",
-      "evidence": "Who Gets a Voice? The assembly at Athens: The game teaches evidence and disagreement (H1) through Paris 1910, the Egyptian writing board and Follow the Source Trail. It has no pack on how people in the past made decisions together, and...",
+      "evidence": "Willowbank's Act IV town meeting raises the question of who gets a voice in collective decisions, giving learners a historical archive drawer on classical Athens's assembly, missing voices, and how voting eligibility changes outcomes.",
       "path": "docs/specs/136-who-gets-a-voice.md"
     },
     "handle": {
       "status": "met",
-      "evidence": "Rehearse and project design in spec: Three stations in the drawer, open in any order. Every station shows its label: A true thing from history, A made-up model, or A story from Willowbank. Station 1, Sort the drawer. Ten cards: six...",
+      "evidence": "Sort surviving Athenian ostraka and inscriptions from later interpretations (with Who-is-missing? flips), drop white/black lottery beads into a model kleroterion slab, and toggle who-votes rules across Thistle Ford town votes.",
       "path": "docs/specs/136-who-gets-a-voice.md"
     },
     "demonstration": {
@@ -54,6 +54,6 @@
     }
   },
   "open_questions": [
-    "Confirm paris stop placement and Act IV entry under carrier 'Rehearse and project' (planned revisits: none)."
+    "Confirm paris Archive stop placement and Act IV entry under carrier 'Rehearse and project' (no scheduled later revisits)."
   ]
 }

@@ -6,7 +6,7 @@
     "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
   },
   "verdict": "fold",
-  "slice": "Act IV M3 Out of a Hundred slice at paris (Pour, combine or pay: Out of a Hundred: percent, equivalences & honest percent claims)",
+  "slice": "Act IV M3 Out of a Hundred at paris (adapts *Gazette* #library/percent corner beside Travelers' Archive: 100/200-square shading, three-name jars, Harvest Board base-switching, exact-cent sequential changes, Claim Desk wholes)",
   "world_home": "paris",
   "families": [
     "M3-IV",
@@ -30,12 +30,12 @@
   "five_tests": {
     "need": {
       "status": "met",
-      "evidence": "Out of a Hundred: Learning Garden already makes tenths on one strip (spec 81) and hundredths on a 10 \u00d7 10 square of the same whole (spec 85, which explicitly leaves out percentages). Draft PR 126's Keeper's Desk uses percentages twice...",
+      "evidence": "Newspaper headlines boasting '50% higher!' mean nothing without naming the starting whole, prompting learners to ground percent on 100-squares, translate freely across fractions/decimals/percents, track compounding up-and-down percent moves, and demand missing wholes behind claims.",
       "path": "docs/specs/200-out-of-a-hundred.md"
     },
     "handle": {
       "status": "met",
-      "evidence": "Pour, combine or pay design in spec: (a) Hundred Square, model hundred-square-v1. One 10 \u00d7 10 square of one stated whole, with a second square that appears on Add a second square (to 200%). Native buttons shade or clear a row (10%) or...",
+      "evidence": "Shade rows of 10% and singles of 1% across up to two 10x10 squares (to 200%), tag jars with matching fraction/decimal/percent cards, swap base totals on Harvest Board bars, step exact-cent percent multipliers forward/backward, and complete incomplete town Claim Cards.",
       "path": "docs/specs/200-out-of-a-hundred.md"
     },
     "demonstration": {
@@ -52,6 +52,6 @@
     }
   },
   "open_questions": [
-    "Confirm paris stop placement and Act IV entry under carrier 'Pour, combine or pay' (planned revisits: Act V)."
+    "Adapts *Gazette* #library/percent onto Travelers' Archive (paris) for Act IV entry under carrier 'Pour, combine or pay' (planned revisits: Act V)."
   ]
 }

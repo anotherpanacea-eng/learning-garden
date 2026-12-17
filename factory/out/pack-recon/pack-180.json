@@ -6,7 +6,7 @@
     "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
   },
   "verdict": "fold",
-  "slice": "Act VI H2 Rules, Rulers and Rebels slice at paris (Rehearse and project: Rules, Rulers & Rebels: governance & perspective capstone across historical worlds)",
+  "slice": "Act VI H2 Rules, Rulers and Rebels at paris (adapts #archive/rules Travelers' Archive drawer: Roman safeguard Rule Board, Tacitus vs Dio vs burnt soil on Boudicca, medieval jury shifts & bread-weight scales)",
   "world_home": "paris",
   "families": [
     "H2-VI"
@@ -27,12 +27,12 @@
   "five_tests": {
     "need": {
       "status": "met",
-      "evidence": "Rules, Rulers and Rebels: After specs 135, 136, 157, 165, 137 and 158, the pinned Marble graph still has untouched topics on government, rebellion and justice in Ancient Greece & Rome and Medieval Times (H2; no declared reference in...",
+      "evidence": "Closing six acts with civic history asks who makes rules, how safeguards hold or erode, why Roman authors disagree about Boudicca, how archaeologists read burnt layers apart from motive, and how medieval English justice shifted from ordeal to juries.",
       "path": "docs/specs/180-rules-rulers-rebels.md"
     },
     "handle": {
       "status": "met",
-      "evidence": "Rehearse and project design in spec: Four stations, any order. Every card shows its label: A true thing from history, A story from Willowbank, A picture made much later (the statue) or A made-up model. No timer, move count or score....",
+      "evidence": "Sort ancient-to-modern cards into Then/Now/Both, test which Republican safeguard tiles weaken across 88-27 BCE events on a Rule Board, classify claims across Tacitus, Dio, archaeological ash, and later art, and weigh medieval loaves on a fair-hearing scale.",
       "path": "docs/specs/180-rules-rulers-rebels.md"
     },
     "demonstration": {
@@ -49,6 +49,6 @@
     }
   },
   "open_questions": [
-    "Confirm paris stop placement and Act VI entry under carrier 'Rehearse and project' (planned revisits: none)."
+    "Confirm paris Travelers' Archive placement (adding #archive/rules drawer) and Act VI entry under carrier 'Rehearse and project'."
   ]
 }

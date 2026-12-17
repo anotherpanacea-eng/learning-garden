@@ -6,7 +6,7 @@
     "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
   },
   "verdict": "fold",
-  "slice": "Act IV S4 The Cold Shelf slice at ferry (Ferry globe + Parcel: Cold Shelf: Arctic, Antarctic & northern peoples via attributed sources)",
+  "slice": "Act IV S4 The Cold Shelf at ferry (adapts #library/poles polar reading shelf onto Ferry globe carrier at Lake ferry: Arctic vs Antarctic habitats, 24-hour polar daylight ring, insulating fat jars)",
   "world_home": "ferry",
   "families": [
     "S4-IV"
@@ -32,12 +32,12 @@
   "five_tests": {
     "need": {
       "status": "met",
-      "evidence": "The Cold Shelf: Marble's Polar Regions domain has 25 pinned science topics and no built activity. Draft spec 144 touches it narrowly (one polar postcard, an Arctic-or-Antarctic contrast, a penguins-north item). Nothing yet teaches why...",
+      "evidence": "When winter snow falls and Bramble puts polar bears and penguins on the same ice floe, explorers need hands-on evidence separating ocean-centered Arctic habitats from rock-centered Antarctica, polar day/night lean, and insulation cooling rates.",
       "path": "docs/specs/153-cold-shelf.md"
     },
     "handle": {
       "status": "met",
-      "evidence": "Ferry globe + Parcel design in spec: Host: a reading corner in the Willowbank library, The Cold Shelf, at library/poles (new): nine short books by the stove, a globe, and three benches, Which pole? (/sort), The Sun dial (/dial) and The...",
+      "evidence": "Sort Arctic/Antarctic/Both cards onto cross-section globes with Why? evidence chips, step a 24-hour horizon dial through months of midnight sun or polar night, and track heat loss across 0/thin/thick fat layers.",
       "path": "docs/specs/153-cold-shelf.md"
     },
     "demonstration": {
@@ -54,6 +54,6 @@
     }
   },
   "open_questions": [
-    "Confirm ferry stop placement and Act IV entry under carrier 'Ferry globe + Parcel' (planned revisits: Act V)."
+    "Adapts standalone #library/poles onto Lake ferry (Ferry globe + Parcel carrier) for Act IV entry (planned revisits: Act V)."
   ]
 }

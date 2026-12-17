@@ -6,7 +6,7 @@
     "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
   },
   "verdict": "fold",
-  "slice": "Act VI H2 The Lighthouse and the Library slice at paris (Inspect a source: Lighthouse & Library: Alexandria crossroads connecting Egypt, Greece & Rome in Act VI)",
+  "slice": "Act VI H2/M5 The Lighthouse and the Library at paris (adapts #archive/alexandria into Travelers' Archive: Know-or-Guess Pharos/Library cards, parallel-ray Eratosthenes Shadow Bench)",
   "world_home": "paris",
   "families": [
     "H2-VI",
@@ -31,12 +31,12 @@
   "five_tests": {
     "need": {
       "status": "met",
-      "evidence": "The Lighthouse and the Library: Ancient Egypt and Ancient Greece & Rome (29 pinned topics each) had no reference in curriculum/topic-coverage.csv. Since then packs took the river (134), monuments and belief (156, draft PR 142), Roman...",
+      "evidence": "Tracing how Greek, Egyptian, and Roman worlds met in ancient Alexandria asks explorers to separate documented Pharos/Library facts from educated guesses and myths, and see how one midday shadow angle plus road distance estimates Earth's circumference.",
       "path": "docs/specs/165-lighthouse-and-library.md"
     },
     "handle": {
       "status": "met",
-      "evidence": "Inspect a source design in spec: Readings open at Short, Longer or Keeper's note, with read-aloud and labels. A map card (original schematic, \"simplified picture, not to scale\") shows Macedonia, Alexandria, Syene, Memphis, Athens,...",
+      "evidence": "Classify Pharos and Library cards into We know / Experts think / Nobody knows / Story columns (flipping sources), sweep angles on a 360-degree wedge circle beside two sticks, toggle Flat-ground contrast, and compare ancient stadion unit assumptions.",
       "path": "docs/specs/165-lighthouse-and-library.md"
     },
     "demonstration": {
@@ -53,6 +53,6 @@
     }
   },
   "open_questions": [
-    "Confirm paris stop placement and Act VI entry under carrier 'Inspect a source' (planned revisits: none)."
+    "Confirm paris Travelers' Archive placement (beside Pack 138 Keepers of Books) and Act VI entry under carrier 'Inspect a source'."
   ]
 }

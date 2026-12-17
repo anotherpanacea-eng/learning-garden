@@ -6,7 +6,7 @@
     "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
   },
   "verdict": "fold",
-  "slice": "Act IV M3 Mixing and Matching slice at cafe (Pour, combine or pay: Mixing and Matching: ratio, proportion & unit scaling)",
+  "slice": "Act IV M3/M5 Mixing and Matching at cafe (adapts #studio/mixing paint & rate bench beside Willowbank café/Sign Painter: multiplicative pigment scaling, equal-block ratio bars, zero-origin Rate Lines, unit conversions)",
   "world_home": "cafe",
   "families": [
     "M3-IV",
@@ -36,12 +36,12 @@
   "five_tests": {
     "need": {
       "status": "met",
-      "evidence": "Mixing and Matching: Ratio & Proportion has pinned Marble topics with candidate encounters in draft PR 126 (spec 118's Keeper's Desk cases: ratio notation, ratio problems, a part as a fraction of a whole, a seed-exchange rate) and draft...",
+      "evidence": "Scaling Vadoalto's faded heron-blue paint mix ('2 white to 3 blue') by adding +2 to both jars spoils the shade, showing learners why ratios scale multiplicatively, how tape blocks share totals fairly, why proportional lines pass through (0,0), and how unit scales step cleanly.",
       "path": "docs/specs/201-mixing-and-matching.md"
     },
     "handle": {
       "status": "met",
-      "evidence": "Pour, combine or pay design in spec: (a) Shade Table, model shade-table-v1. Two or three paint jars, a scoop, a sample swatch. Each scoop drops into a pot shown as grouped scoop pictures; Paint a stripe lays it beside the sample. A...",
+      "evidence": "Scoop paint pigments into Shade Table pots and test stripes against samples (contrast multiplying vs adding), partition totals into equal-block Bar Bench cells, sync double number lines, tables, and graphs on Rate Line, compare per-kg buys, and step multi-unit conversion strips.",
       "path": "docs/specs/201-mixing-and-matching.md"
     },
     "demonstration": {
@@ -58,6 +58,6 @@
     }
   },
   "open_questions": [
-    "Confirm cafe stop placement and Act IV entry under carrier 'Pour, combine or pay' (planned revisits: Act V)."
+    "Adapts #studio/mixing onto Willowbank cafe / workshop studio for Act IV entry under carrier 'Pour, combine or pay' (planned revisits: Act V)."
   ]
 }

@@ -6,7 +6,7 @@
     "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
   },
   "verdict": "fold",
-  "slice": "Act V M5 The Surveyor's Triangle slice at mill (Measure and fit: Surveyor\u2019s Triangle: similarity, Pythagoras & first trigonometry)",
+  "slice": "Act V M5/M3 The Surveyor's Triangle at mill (adapts #workshop/survey Survey Shed beside Brook mill: multiplicative scale factor vs distortion, central-lamp enlargement, stick-shadow similarity, hypotenuse squares, right-triangle trig)",
   "world_home": "mill",
   "families": [
     "M5-V",
@@ -28,12 +28,12 @@
   "five_tests": {
     "need": {
       "status": "met",
-      "evidence": "The Surveyor's Triangle: The garden draws to scale but never asks why a scaled copy is the same shape. Spec 111 (merged) redraws one route at two edge keys; spec 119 \u00a77 (draft PR 126) adds a chosen map scale for Scale and similar shapes...",
+      "evidence": "Drawing true enlarged mill blueprints and estimating tall tree heights without climbing requires learners to multiply every side by one scale factor (never adding a fixed amount), project rays from center lamps, compare sunny shadows, pack right-triangle square pens, and apply tangent/sine/cosine ratios.",
       "path": "docs/specs/206-surveyors-triangle.md"
     },
     "handle": {
       "status": "met",
-      "evidence": "Measure and fit design in spec: (a) Copy Frame, model copy-frame-v1. Rectangles and triangles on a screen grid with a Times and an Add control, an Overlay that shows a true copy's corner on the original's diagonal, a live Ratio table...",
+      "evidence": "Scale shapes by Times vs distorted Add overlays while checking Ratio tables, trace Lamp Grid rays from chosen centers (noting non-numeric Spec 646 shadows remain separate), line up same-moment Shadow Yard ratios, pour tiles across Square Pens, and sight tree heights on Survey Bench.",
       "path": "docs/specs/206-surveyors-triangle.md"
     },
     "demonstration": {
@@ -50,6 +50,6 @@
     }
   },
   "open_questions": [
-    "Confirm mill stop placement and Act V entry under carrier 'Measure and fit' (planned revisits: Act VI)."
+    "Adapts #workshop/survey Survey Shed onto Brook mill workshop for Act V entry under carrier 'Measure and fit' (planned revisits: Act VI)."
   ]
 }

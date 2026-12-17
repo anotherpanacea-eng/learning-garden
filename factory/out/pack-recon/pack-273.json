@@ -6,7 +6,7 @@
     "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
   },
   "verdict": "fold",
-  "slice": "Act IV E3 Two Stories of One Flood slice at paris (Inspect a source: Two Stories of One Flood: accounts, narrators & audience (Act IV spine))",
+  "slice": "Act IV E3 Two Stories of One Flood at paris (adapts #archive/accounts beside Travelers' Archive & Two Windows: firsthand vs secondhand accounts, Pepys Fire diary vs history, four storm eyewitnesses, narrator perspective & dramatic irony)",
   "world_home": "paris",
   "families": [
     "E3-IV"
@@ -27,12 +27,12 @@
   "five_tests": {
     "need": {
       "status": "met",
-      "evidence": "Two Stories of One Flood: All five targets are \"not yet mapped\" in curriculum/topic-coverage.csv: Firsthand and Secondhand Accounts (mtj32D5DZX7x), Multiple Accounts of Events (mt5FREdVoS8s), Different viewpoints in texts (mtLCJNRaRXtW),...",
+      "evidence": "Extending Spec 59 Two Windows beyond simple compatible facts, learners need archive tools to tell eyewitness accounts from secondhand summaries, explain why four storm observers notice different details, track first- vs third-person narrator limits, and catch unreliable claims.",
       "path": "docs/specs/273-two-stories-of-one-flood.md"
     },
     "handle": {
       "status": "met",
-      "evidence": "Inspect a source design in spec: Every screen: Comparing accounts isn't picking a winner. Look at what each one shows and what it leaves out. No score, timer, lock or mastery label. Drags have tap equivalents. All texts are short and on...",
+      "evidence": "Sort firsthand vs secondhand clips by clue words, compare Pepys diary excerpts against later history cards, analyze what four storm witnesses include or leave out, toggle between three narrative viewpoints on one ribbon scene, and hunt contradictions in Pip/magpie accounts.",
       "path": "docs/specs/273-two-stories-of-one-flood.md"
     },
     "demonstration": {
@@ -49,6 +49,6 @@
     }
   },
   "open_questions": [
-    "Confirm paris stop placement and Act IV entry under carrier 'Inspect a source' (planned revisits: none)."
+    "Adapts #archive/accounts onto Travelers' Archive (paris) complementing Two Windows (#workshop/windows) for Act IV entry under carrier 'Inspect a source'."
   ]
 }

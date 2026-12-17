@@ -6,7 +6,7 @@
     "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
   },
   "verdict": "fold",
-  "slice": "Act IV E2 To the Council, To a Friend slice at cafe (Rehearse and project: To the Council, To a Friend: register, dialect & short speech)",
+  "slice": "Act IV E2/E5 To the Council, To a Friend at cafe (adapts #post/register beside Willowbank town hub & café: formal vs casual river letters, standard vs everyday dialect respect, audience speeches, cross-subject word bank)",
   "world_home": "cafe",
   "families": [
     "E2-IV",
@@ -30,12 +30,12 @@
   "five_tests": {
     "need": {
       "status": "met",
-      "evidence": "To the Council, To a Friend: All eight targets are \"not yet mapped\" in curriculum/topic-coverage.csv and named nowhere under docs/ on main. Strand E2-III asks for \"precise vocabulary and register\" and E2-VI for \"choose language for a...",
+      "evidence": "Writing to Nuria as a friend versus drafting a formal request to Vadoalto's council ('Hi council!') illustrates how register, vocabulary swaps, standard printed forms, regional dialects in fiction, and spoken speech openings adapt to purpose and listener without marking casual talk inferior.",
       "path": "docs/specs/271-council-and-friend.md"
     },
     "handle": {
       "status": "met",
-      "evidence": "Rehearse and project design in spec: Every screen: There is more than one good way to speak English. Here you choose words for a reader. No score, timer, lock or mastery label. Drags have tap equivalents. - (a) Two Letters (Seedling,...",
+      "evidence": "Slot formal vs informal greetings, verb swaps, and closings into paired council/friend letters alongside English/Spanish replies, compare dialect speech lines aloud, test Register dials across chat vs letters, and organize unstored Speaking Corner speech cards for a listener.",
       "path": "docs/specs/271-council-and-friend.md"
     },
     "demonstration": {
@@ -52,6 +52,6 @@
     }
   },
   "open_questions": [
-    "Confirm cafe stop placement and Act IV entry under carrier 'Rehearse and project' (planned revisits: Act V)."
+    "Adapts #post/register onto Willowbank cafe hub for Act IV council/meeting continuity under carrier 'Rehearse and project' (planned revisits: Act V)."
   ]
 }

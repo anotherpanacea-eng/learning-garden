@@ -6,7 +6,7 @@
     "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
   },
   "verdict": "fold",
-  "slice": "Act V M5 The Wheel and the Stones slice at mill (Measure and fit: Wheel and Stones: parallelograms, pi, circles & prisms)",
+  "slice": "Act V M5/M3 The Wheel and the Stones at mill (Brook mill's #mill/wheel waterwheel & millstones: cut-and-slide parallelograms, fraction-side rectangle tiling, circle pi tape, sector-area millstone, prism/cylinder layers)",
   "world_home": "mill",
   "families": [
     "M5-V",
@@ -25,12 +25,12 @@
   "five_tests": {
     "need": {
       "status": "met",
-      "evidence": "The Wheel and the Stones: Sibling spec 185 (Fences and Plots, this build-out) teaches area as unit squares, rectangles by tiling, compound rectilinear area and perimeter. Nobody yet takes area past the rectangle: to leaning shapes,...",
+      "evidence": "Rebuilding the mill's slanted waterwheel paddles and sizing curved millstones challenges Bramble's claim that slanting a cut plank makes it bigger—asking learners to find perpendicular areas of parallelograms/triangles/trapezoids, fraction-side grids, wheel circumference pi ratios, and stone cylinder volume.",
       "path": "docs/specs/186-wheel-and-stones.md"
     },
     "handle": {
       "status": "met",
-      "evidence": "Measure and fit design in spec: (a) The Paddle Bench, model paddle-cut-v1. Slanted planks on a square grid. A made-up model: cut pieces move whole; no wood is added or lost. Pick a base, Draw the height (snaps only at a right angle; a...",
+      "evidence": "Snip slanted planks along right-angle heights and slide triangles into rectangles on Paddle Bench, shade fraction-split meters in Cloth Grid, wrap and unroll diameter copies along wheel Rim Tape, arrange 8/16/32 sectors into a pi*r-by-r rectangle, and stack cross-section thickness.",
       "path": "docs/specs/186-wheel-and-stones.md"
     },
     "demonstration": {
@@ -47,6 +47,6 @@
     }
   },
   "open_questions": [
-    "Confirm mill stop placement and Act V entry under carrier 'Measure and fit' (planned revisits: Act VI)."
+    "Confirm Brook mill waterwheel placement and Act V entry under carrier 'Measure and fit' (planned revisits: Act VI)."
   ]
 }

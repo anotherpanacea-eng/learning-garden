@@ -6,7 +6,7 @@
     "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
   },
   "verdict": "fold",
-  "slice": "Act IV E5 Listening at the Meeting slice at cafe (Rehearse and project: Listening at the Meeting: reasons, paraphrase & building on others)",
+  "slice": "Act IV E5/E3 Listening at the Meeting at cafe (adapts #library/meeting town-hall listening corner at Willowbank café: claim/reason/evidence sorting, fair paraphrasing, building on remarks, evaluating overclaims, spoken picture show)",
   "world_home": "cafe",
   "families": [
     "E5-IV",
@@ -29,12 +29,12 @@
   "five_tests": {
     "need": {
       "status": "met",
-      "evidence": "Listening at the Meeting: Speaking & Listening has 21 pinned topics and three named on main; all eight targets below are \"not yet mapped\" in curriculum/topic-coverage.csv and named in no spec. Strand E5-III asks for \"present, build on...",
+      "evidence": "Before Willowbank's Act IV low-fields meeting settles a plan, children need practice separating claims, reasons, admitted problems, and jokes inside live speeches, paraphrasing another speaker accurately, catching unsupported overclaims, and assembling evidence-backed spoken slides.",
       "path": "docs/specs/275-listening-at-the-meeting.md"
     },
     "handle": {
       "status": "met",
-      "evidence": "Rehearse and project design in spec: Every listening screen shows its words. No score, timer, lock or mastery label. Drags have tap equivalents. Sentence ids in the scripts are for the build, not shown. - (a) Before the Bell. Pick two...",
+      "evidence": "Pre-select helpful questions before speeches, tag sentences in speakers' arguments as claim/reason/evidence/problem/aside, pick fair paraphrases and constructive follow-up replies, test Does-It-Hold-Up overclaim filters symmetrically, and run a full-screen spoken Picture Show.",
       "path": "docs/specs/275-listening-at-the-meeting.md"
     },
     "demonstration": {
@@ -51,6 +51,6 @@
     }
   },
   "open_questions": [
-    "Confirm cafe stop placement and Act IV entry under carrier 'Rehearse and project' (planned revisits: Act V)."
+    "Adapts placeholder #library/meeting onto Willowbank café town-meeting room (gating Act IV Sponge/Wall speeches on Page 4 reveal) under carrier 'Rehearse and project' (planned revisits: Act V)."
   ]
 }

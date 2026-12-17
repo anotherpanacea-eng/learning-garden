@@ -32,12 +32,12 @@
   "five_tests": {
     "need": {
       "status": "met",
-      "evidence": "Clauses and Joins: Grammar & Punctuation has 75 pinned English topics; the nine targets below are all \"not yet mapped\" in curriculum/topic-coverage.csv, and no spec names them. Strand E2 asks for clauses (E2-II), expanded syntax...",
+      "evidence": "Moving past single-clause Story Loft captions requires learners to tell prepositions from subordinating conjunctions, balance correlative pairs, combine clauses with relative pronouns, fix comma splices or unintentional fragments, and pick modal verbs matching evidence strength.",
       "path": "docs/specs/269-clauses-and-joins.md"
     },
     "handle": {
       "status": "met",
-      "evidence": "Library (E2 Clauses) design in spec: Every screen: These are made-up sentences. Real writers break the rules on purpose sometimes. No score, timer, lock or mastery label. Drags have tap equivalents. Supplied sentences only: no free-text...",
+      "evidence": "Tap-and-remove words in Word Jobs to test sentence breaks, pair correlative halves of matching shape, link two sentences with who/which/where relative pointers, classify and repair fragments/run-ons in Pip's letters, and place modals along a How-Sure evidence line.",
       "path": "docs/specs/269-clauses-and-joins.md"
     },
     "demonstration": {
@@ -54,6 +54,7 @@
     }
   },
   "open_questions": [
-    "six-act-pack-map.json places Clauses and Joins on the Library surface (Library (E2 Clauses)) with revisits [Act V]; confirm keeping Library-only vs adding a light world invitation."
-  ]
+    "six-act-pack-map places Clauses and Joins on the Library surface (Library (E2 Clauses)) with Act V revisits; confirm keeping Library-only vs adding a light Story Loft bench invitation."
+  ],
+  "slice": "Library E2 Clauses — Clauses and Joins at #loft/clauses (keep Library placement: word-job tests, correlative pair shapes, relative pronoun joiners, fragment/run-on repairs, modal certainty scales)"
 }

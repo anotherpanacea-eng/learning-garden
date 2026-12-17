@@ -6,7 +6,7 @@
     "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
   },
   "verdict": "fold",
-  "slice": "Act V S1 The Design Table slice at mill (Measure and fit: Design Table: criteria, trade-offs, tests & reports for Act V\u2013VI projects)",
+  "slice": "Act V S1 The Design Table at mill (design-inquiry bench at Brook mill workshop: functional sketches, fair comparison tests, constraint gates & criteria grids, confidence scales, plain-evidence reports)",
   "world_home": "mill",
   "families": [
     "S1-V"
@@ -31,12 +31,12 @@
   "five_tests": {
     "need": {
       "status": "met",
-      "evidence": "The Design Table: Spec 49's Act VI asks the explorer to \"propose and revise a plan\"; spec 120 folds that into chapter 2, Compare routes and keep a plan, as the town readies its first exchange with Vadoalto. Nothing yet teaches the habits...",
+      "evidence": "Before proposing route and exchange designs in Act VI, builders need calm practice turning vague wishes ('make it nice') into checkable criteria and limits, running identical tests across designs, weighing support vs refuting evidence, and writing clear six-part reports.",
       "path": "docs/specs/176-design-table.md"
     },
     "handle": {
       "status": "met",
-      "evidence": "Measure and fit design in spec: - 1 Shape for a job. Three problem cards (post box lid lets rain in; caf\u00e9 lantern tips; hen-house ramp is slippery). Tap a card, a shape tile per part (flat or sloped lid; narrow or wide base; smooth or...",
+      "evidence": "Swap problem-solving shape tiles on plain labeled sketches, test competing bags with three uniform trials each, gate ideas through pass/fail constraint checks onto shared criteria grids, rate how-sure levels by evidence quality, and assemble six-slot report boards.",
       "path": "docs/specs/176-design-table.md"
     },
     "demonstration": {
@@ -53,6 +53,6 @@
     }
   },
   "open_questions": [
-    "Confirm mill stop placement and Act V entry under carrier 'Measure and fit' (planned revisits: Act VI)."
+    "Confirm Brook mill workshop placement and Act V entry under carrier 'Measure and fit' (planned revisits: Act VI)."
   ]
 }

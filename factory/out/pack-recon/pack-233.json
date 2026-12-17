@@ -6,7 +6,7 @@
     "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
   },
   "verdict": "fold",
-  "slice": "Act V S8 Deep Time and Genes slice at ferry (Inspect a source: Deep Time and Genes: geological clocks, inheritance & extinction)",
+  "slice": "Act V S8/S3 Deep Time and Genes at ferry (adapts #living/deeptime cladogram & genetics bench onto Lake ferry source station: node-join cladograms, 64-bead radioactive halving, multi-clue fossil forensics, Pea Punnett squares, Rate Race extinction)",
   "world_home": "ferry",
   "families": [
     "S8-V",
@@ -35,12 +35,12 @@
   "five_tests": {
     "need": {
       "status": "met",
-      "evidence": "Deep Time and Genes: The Dinosaurs & Paleontology domain has neighbors this pack builds on and does not repeat: 142 (real and story dinosaurs, trackways, birds as living dinosaurs), 173 (the dig square, coprolites from Anning to...",
+      "evidence": "Discovering a pale ash stripe in flood-cut riverbanks and unexpected green peas in Hob's yellow-seeded crop invites learners to read evolutionary trees by shared joins rather than rotated tips, bracket fossils with half-life clocks, trace genetic mutations/alleles, and compare adaptation rates against environmental change.",
       "path": "docs/specs/233-deep-time-and-genes.md"
     },
     "handle": {
       "status": "met",
-      "evidence": "Inspect a source design in spec: Every screen: no score, timer, lock, streak or mastery label. Drags have tap equivalents; 44 px targets; every diagram has a text equivalent. (a) The Ash Box. A layer stack (four cards: brown river mud,...",
+      "evidence": "Order riverbank/ash strata, trace shared joins while spinning nodes on Branching Tree cladograms, halve 64 gold-to-gray beads step by step on Halving Clock, reconcile conflicting fossil clues on Duckbill Case Board, mutate A/T/C/G strings, cross YY/Yy/yy pea squares, and test adaptation Race rates.",
       "path": "docs/specs/233-deep-time-and-genes.md"
     },
     "demonstration": {
@@ -57,6 +57,6 @@
     }
   },
   "open_questions": [
-    "Confirm ferry stop placement and Act V entry under carrier 'Inspect a source' (planned revisits: Act VI)."
+    "Adapts #living/deeptime onto Lake ferry under Act V carrier 'Inspect a source' (planned revisits: Act VI)."
   ]
 }

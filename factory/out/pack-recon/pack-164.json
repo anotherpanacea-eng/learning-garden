@@ -6,7 +6,7 @@
     "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
   },
   "verdict": "fold",
-  "slice": "Act IV S8 Rockets, Rovers and the Long Way Up slice at woods (Rehearse and project: Rockets, Rovers & the Long Way Up: human & robotic space exploration)",
+  "slice": "Act IV S8/S6 Rockets, Rovers and the Long Way Up at woods (North woods night-sky bench: action-reaction balloons, International Space Station jobs, timeline strip, delayed Mars rover steering, orbital telescopes)",
   "world_home": "woods",
   "families": [
     "S8-IV",
@@ -26,12 +26,12 @@
   "five_tests": {
     "need": {
       "status": "met",
-      "evidence": "Rockets, Rovers and the Long Way Up: Spec 141 teaches the sky and ends with a five-line exploration card and one radio-delay item; spec 154 teaches forces and Moon gravity. Nothing teaches how a rocket moves, what people do in space,...",
+      "evidence": "Looking beyond Willowbank's atmosphere raises questions about how rockets push forward without air, why orbital astronauts float, why Earth-to-Mars commands encounter light-time delays, and why space telescopes outperform ground optics.",
       "path": "docs/specs/164-rockets-and-rovers.md"
     },
     "handle": {
       "status": "met",
-      "evidence": "Rehearse and project design in spec: (a) Balloon Line. A balloon on a straw on a string. Controls: Air (a little, some, lots), Nozzle (left, right), Let go. It moves away from the nozzle, farther with more air. After release two equal...",
+      "evidence": "Vary air volume and nozzle direction on a straw-balloon thruster (including an equal-arrows No air vacuum room), sequence delayed commands on a 6x4 Mars Rover Yard grid, toggle Air vs Above-air telescope fuzz, and place milestones on a decade strip.",
       "path": "docs/specs/164-rockets-and-rovers.md"
     },
     "demonstration": {
@@ -48,6 +48,6 @@
     }
   },
   "open_questions": [
-    "Confirm woods stop placement and Act IV entry under carrier 'Rehearse and project' (planned revisits: Act V)."
+    "Confirm North woods dark-sky clearing placement and Act IV entry under carrier 'Rehearse and project' (planned revisits: Act V)."
   ]
 }

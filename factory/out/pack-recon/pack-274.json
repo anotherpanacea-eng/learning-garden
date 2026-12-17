@@ -6,7 +6,7 @@
     "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
   },
   "verdict": "fold",
-  "slice": "Act IV E2 The Gazette's Grammar slice at paris (Inspect a source: Gazette\u2019s Grammar: active/passive voice & verb moods)",
+  "slice": "Act IV E2/E3 The Gazette's Grammar at paris (adapts *Gazette* #library/gazette print room at Travelers' Archive: active vs agentless passive, subjunctive mood sorting, formal grammatical terms)",
   "world_home": "paris",
   "families": [
     "E2-IV",
@@ -30,12 +30,12 @@
   "five_tests": {
     "need": {
       "status": "met",
-      "evidence": "The Gazette's Grammar: Grammar & Punctuation has 75 pinned English topics; all six targets below are \"not yet mapped\" in curriculum/topic-coverage.csv and named nowhere under docs/ before this pack. Strand E2 asks for voice (E2-IV) and...",
+      "evidence": "When the old press prints headlines like 'PIE EATEN AT CAFÉ' and competing *Gazette* articles frame flood causes differently, writers see how choosing active vs agentless passive shifts reader focus (never settling factual truth) and how indicative, imperative, and subjunctive moods work.",
       "path": "docs/specs/274-gazette-grammar.md"
     },
     "handle": {
       "status": "met",
-      "evidence": "Inspect a source design in spec: The Two Columns and mood benches always show: Grammar shows how a sentence is built. It can't show whether the sentence is true. No score, timer, lock or mastery label. Drags have tap equivalents; every...",
+      "evidence": "Sort headline clauses by doer-first / after-by / omitted-doer trays, flip active/passive sentences with a by-agent toggle without shifting tense, highlight verb voices across competing *Gazette* columns, and classify statements, commands, wishes, and 'if I were' subjunctives.",
       "path": "docs/specs/274-gazette-grammar.md"
     },
     "demonstration": {
@@ -52,6 +52,6 @@
     }
   },
   "open_questions": [
-    "Confirm paris stop placement and Act IV entry under carrier 'Inspect a source' (planned revisits: Act V)."
+    "Adapts *Gazette* print room #library/gazette onto Travelers' Archive (paris) beside the Act IV newspaper stories under carrier 'Inspect a source' (planned revisits: Act V)."
   ]
 }

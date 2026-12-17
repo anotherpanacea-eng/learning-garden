@@ -26,12 +26,12 @@
   "five_tests": {
     "need": {
       "status": "met",
-      "evidence": "Breath and Heartbeat: Strand S2 has three proposed body packs. Spec 148 (PR 139) follows supper through the gut, sends one red cell round a heart-lungs-body loop, sorts organs into four systems and tells the Harvey story. Spec 159 (PR...",
+      "evidence": "Using strictly illustrated books, pump models, and cast animals (zero personal-body prompts), learners trace how random particle spreading moves gases across lungs, how four-chamber valves direct blood round two loops, how cells release energy with oxygen, and why warm-blooded animals oppose heat shifts.",
       "path": "docs/specs/174-breath-and-heartbeat.md"
     },
     "handle": {
       "status": "met",
-      "evidence": "Library (S2 Body) design in spec: Native buttons, 44 px targets, keyboard operable, tap equivalents for every drag, no timers, no score. (a) Spreading Glass, spread-v1. The glass as a 10 \u00d7 6 grid split by a dashed line with gaps; 12...",
+      "evidence": "Step 24 dots across a dashed membrane grid in Diffusion Glass, open/close pump and heart valves as blood shifts from blue to bright red at lungs, contrast combustion flames with slow cell respiration tiles, and balance a 37 C feedback needle.",
       "path": "docs/specs/174-breath-and-heartbeat.md"
     },
     "demonstration": {
@@ -48,6 +48,7 @@
     }
   },
   "open_questions": [
-    "six-act-pack-map.json places Breath and Heartbeat on the Library surface (Library (S2 Body)) with revisits [Act V]; confirm keeping Library-only vs adding a light world invitation."
-  ]
+    "six-act-pack-map places Breath and Heartbeat on the Library surface (Library (S2 Body)) with Act V revisits; confirm keeping Library-only vs adding a light world fold-out book invitation."
+  ],
+  "slice": "Library S2 Body — Breath and Heartbeat at #living/breath (keep Library placement: random-walk diffusion glass, alveoli capillary swap, four-room heart valves, cellular respiration, 37 C temperature dial)"
 }

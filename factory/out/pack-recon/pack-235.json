@@ -6,7 +6,7 @@
     "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
   },
   "verdict": "fold",
-  "slice": "Act V S5 Changing Materials slice at mill (Pour, combine or pay: Changing Materials: mixtures, chemical reactions & forces)",
+  "slice": "Act V S5/S6 Changing Materials at mill (#science/changes in the miller's back room at Brook mill: wanted-part separation plans, 4 reaction families with mass bars, acid-salt naming, composites, depth jets/Hooke springs, motor push)",
   "world_home": "mill",
   "families": [
     "S5-V",
@@ -30,12 +30,12 @@
   "five_tests": {
     "need": {
       "status": "met",
-      "evidence": "Changing Materials: Matter & Materials and Forces & Motion now have younger and middle packs: separating by sieve, filter and evaporation (145), property words and choosing materials (167), particles, physical and chemical change and pH...",
+      "evidence": "A storm-holed three-height barrel, a sprung market spring scale, widening winter bridge rail gaps, and a crackling loft speaker lead explorers at the mill to test mixture separations, classify chemical reactions with conserved mass, neutralize acids into salts, fit composites, measure elastic limits, and test current-magnet push.",
       "path": "docs/specs/235-changing-materials.md"
     },
     "handle": {
       "status": "met",
-      "evidence": "Pour, combine or pay design in spec: Every bench shows its model line and the safety line. No timers, scores, streaks, medals or locks. (a) Clean-Up Bench, model separate-v1. Five supplied mixtures with property tags: gravel and sand;...",
+      "evidence": "Pick wanted outputs on Clean-Up Bench before ordering sieve/filter/still steps, sort eleven cards into four reaction families with mass bars, assemble word equations on Salt Maker, test clay/straw cob composites, chart spring extensions within elastic limits, and explore water-depth jets and motor coils.",
       "path": "docs/specs/235-changing-materials.md"
     },
     "demonstration": {
@@ -52,6 +52,6 @@
     }
   },
   "open_questions": [
-    "Confirm mill stop placement and Act V entry under carrier 'Pour, combine or pay' (planned revisits: Act VI)."
+    "Confirm Brook mill back-workroom placement and Act V entry under carrier 'Pour, combine or pay' (planned revisits: Act VI)."
   ]
 }

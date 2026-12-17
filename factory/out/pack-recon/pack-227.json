@@ -6,7 +6,7 @@
     "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
   },
   "verdict": "fold",
-  "slice": "Act IV S4 Ice World slice at ferry (Ferry globe + Parcel: Ice World: polar ecosystems & adaptation)",
+  "slice": "Act IV S4 Ice World at ferry (adapts #mill/snowwell Ice World globe, tank & snow crystal bench to Ferry globe carrier at Lake ferry: iceberg buoyancy, permafrost thaw depth, polar beam slant, cold-salty ocean sink, albedo)",
   "world_home": "ferry",
   "families": [
     "S4-IV"
@@ -34,12 +34,12 @@
   "five_tests": {
     "need": {
       "status": "met",
-      "evidence": "Ice World: Polar Regions is half-covered. Spec 144 owns Arctic vs Antarctic and a narrow polar-animal slice; spec 153 owns the two poles' structure, midnight sun, cold-weather adaptations, polar food chains, glaciers and ice...",
+      "evidence": "Watching ice bob in winter water troughs and planning paper-penguin theatre shows expands into testing why icebergs hide roughly nine-tenths underwater, why Arctic tundra melts too shallowly for deep trees, how low Sun angles cool poles, and how cold salty polar water drives ocean sinking.",
       "path": "docs/specs/227-ice-world.md"
     },
     "handle": {
       "status": "met",
-      "evidence": "Ferry globe + Parcel design in spec: (a) Ice and Snow Table, model float-v1. A clear tank with a dashed water line. Drop an ice cube, a big block, an iceberg or a pebble; push ice down and it bobs back; side view shows most of the ice...",
+      "evidence": "Push ice blocks down in a tank and zoom a six-armed snow crystal, pick true penguin huddle cards, slide monthly permafrost thaw gauges, adjust 0 to 85 degree Sun-beam latitude angles, melt floating vs rock-perched ice, and stack salt/temperature density jars.",
       "path": "docs/specs/227-ice-world.md"
     },
     "demonstration": {
@@ -56,6 +56,6 @@
     }
   },
   "open_questions": [
-    "Confirm ferry stop placement and Act IV entry under carrier 'Ferry globe + Parcel' (planned revisits: Act V)."
+    "Adapts #mill/snowwell polar globe & tank onto Lake ferry (Ferry globe + Parcel carrier) for Act IV entry (planned revisits: Act V)."
   ]
 }

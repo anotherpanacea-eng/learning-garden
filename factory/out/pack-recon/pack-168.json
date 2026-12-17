@@ -6,7 +6,7 @@
     "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
   },
   "verdict": "fold",
-  "slice": "Act IV S5 The Cabinet of Little Drawers slice at cafe (Pour, combine or pay: Cabinet of Little Drawers: particles, atoms & mixtures)",
+  "slice": "Act IV S5 The Cabinet of Little Drawers at cafe (adapts #library/drawers 118-element school cabinet beside Willowbank café & Library: syringe compression, molecule tokens, Mendeleev cards, cabbage-water pH)",
   "world_home": "cafe",
   "families": [
     "S5-IV"
@@ -32,12 +32,12 @@
   "five_tests": {
     "need": {
       "status": "met",
-      "evidence": "The Cabinet of Little Drawers: S5 (Matter and materials, 40 pinned topics) has one declared reference. Proposed spec 145 (The Baker's Window) covers the younger side: states, melting versus dissolving, reversible changes, mass in a...",
+      "evidence": "When red cabbage soup shifts color from a splash of vinegar and the librarian finds a scattered 118-drawer cabinet, explorers need particle models for compressibility/floating ice, compound formation, periodic element families, and physical vs chemical changes.",
       "path": "docs/specs/168-little-drawers.md"
     },
     "handle": {
       "status": "met",
-      "evidence": "Pour, combine or pay design in spec: Every screen shows: These are simplified pictures. Real materials can behave differently. No score, timer, lock or mastery label. (a) The Squeeze Box (Seedling to Keeper's Desk). Sealed syringes of...",
+      "evidence": "Slide sealed gas/water/sand syringes while tracking particle density, snap atom tokens into molecules sorted by Element/Compound/Mixture, order 20 element property cards to predict Mendeleev's blanks, and drop household drops onto a 0 to 14 red-cabbage strip.",
       "path": "docs/specs/168-little-drawers.md"
     },
     "demonstration": {
@@ -54,6 +54,6 @@
     }
   },
   "open_questions": [
-    "Confirm cafe stop placement and Act IV entry under carrier 'Pour, combine or pay' (planned revisits: Act V)."
+    "Adapts standalone #library/drawers onto Willowbank café/Library hub for Act IV entry under carrier 'Pour, combine or pay' (planned revisits: Act V)."
   ]
 }

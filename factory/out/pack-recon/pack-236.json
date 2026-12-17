@@ -6,7 +6,7 @@
     "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
   },
   "verdict": "fold",
-  "slice": "Act VI S6 Light, Stars and Signals slice at farm (Rehearse and project: Light, Stars & Signals: rays, spectrum, codes & star life cycles capstone)",
+  "slice": "Act VI S6/S8 Light, Stars and Signals at farm (night-lantern & constellation bench at farm gate: binary flash codes in rain, seasonal orbit Sky Wheel, stellar mass lifespans, two-ray mirror/lens optics, wave spectrum, element fusion forge)",
   "world_home": "farm",
   "families": [
     "S6-VI",
@@ -30,12 +30,12 @@
   "five_tests": {
     "need": {
       "status": "met",
-      "evidence": "Light, Stars and Signals: Seven pinned topics in Waves, Light & Sound and Space Exploration have no claim on main. They share one room naturally: light carries pictures, energy and messages, and starlight is how we know what stars are...",
+      "evidence": "Sending emergency storm flashes across the valley, watching seasonal constellations shift round the sky, and wondering how elements formed inside stars challenge explorers to design rain-proof agreed codes, trace orbital star visibility, draw mirror/lens ray images, and map stellar fusion lifecycles.",
       "path": "docs/specs/236-light-stars-signals.md"
     },
     "handle": {
       "status": "met",
-      "evidence": "Rehearse and project design in spec: (a) Lantern Codes, model lamp-code-v1. A made-up model; the rule is on screen. Four messages (All safe, Water rising, Boards in, Come help). The child builds a pattern of 1-5 flashes, short or long,...",
+      "evidence": "Build 1 to 5 flash Lantern Codes and toggle Rain-on to see why short flashes fail unless long counts differ cleanly, step seasons round a tilt/orbit Sky Wheel, draw real vs dashed light rays on Ray Bench, compare wave absorption across materials, and climb Star Forge elements up to iron.",
       "path": "docs/specs/236-light-stars-signals.md"
     },
     "demonstration": {
@@ -52,6 +52,6 @@
     }
   },
   "open_questions": [
-    "Confirm farm stop placement and Act VI entry under carrier 'Rehearse and project' (planned revisits: none)."
+    "Confirm farm gate lantern-code & night-sky placement and Act VI entry under carrier 'Rehearse and project' (no scheduled later revisits)."
   ]
 }

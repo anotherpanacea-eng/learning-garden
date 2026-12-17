@@ -6,7 +6,7 @@
     "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
   },
   "verdict": "fold",
-  "slice": "Act VI S8 Beyond the Planets slice at woods (Rehearse and project: Beyond the Planets: stars, solar scale & galaxies capstone)",
+  "slice": "Act VI S8/S6 Beyond the Planets at woods (North woods star-watch bench: Sun-planet-galaxy nesting, orbits & gravity vs mass, inverse-square lantern brightness, cosmic light-time strip, star life paths)",
   "world_home": "woods",
   "families": [
     "S8-VI",
@@ -27,12 +27,12 @@
   "five_tests": {
     "need": {
       "status": "met",
-      "evidence": "Beyond the Planets: Specs 141 (sky, planets, Scale Walk, the Sun as a star) and 164 (rockets, rovers, telescopes) stop at Neptune. Space Systems & Earth's History has 16 pinned topics and none with a declared reference in...",
+      "evidence": "Walking past the bridge lanterns after dark prompts explorers to map Earth, planets, stars, and galaxies in size and light-travel time, distinguish weight from invariant mass under gravity, model why distant lights look dimmer, and compare stellar lifetimes by mass.",
       "path": "docs/specs/172-beyond-the-planets.md"
     },
     "handle": {
       "status": "met",
-      "evidence": "Rehearse and project design in spec: (a) Word Wall. Nine word-picture cards flip to one feature each. A nest picture takes drag or tap-to-place cards. A Names drawer holds the Uranus and Neptune cards and the weekday table in three...",
+      "evidence": "Place worlds on distance-vs-year plots with dwarf-planet tests, test orbital launch speeds around a drawn mountain beside a Moon mass scale, step lanterns 1/2/3 paces away beside square-spread panels, and branch Star Story paths by stellar mass.",
       "path": "docs/specs/172-beyond-the-planets.md"
     },
     "demonstration": {
@@ -49,6 +49,6 @@
     }
   },
   "open_questions": [
-    "Confirm woods stop placement and Act VI entry under carrier 'Rehearse and project' (planned revisits: none)."
+    "Confirm North woods star-clearing placement and Act VI entry under carrier 'Rehearse and project' (no scheduled later revisits)."
   ]
 }

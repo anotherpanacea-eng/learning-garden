@@ -6,7 +6,7 @@
     "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
   },
   "verdict": "fold",
-  "slice": "Act VI H2 Keepers of Books slice at paris (Inspect a source: Keepers of Books in Act VI after the Crusades prerequisite. Earlier placement awaits an owner decision.)",
+  "slice": "Act VI H2/H1 Keepers of Books at paris (adapts #archive/keepers medieval Timbuktu, Baghdad & Song China archive shelf: three numeral trays, al-Khwarizmi procedures, hand-copying vs woodblock model)",
   "world_home": "paris",
   "families": [
     "H2-VI",
@@ -34,12 +34,12 @@
   "five_tests": {
     "need": {
       "status": "met",
-      "evidence": "Keepers of Books: H2-VI asks for \"optional source-reviewed historical packs with substantive knowledge, beyond Europe included\". The Travelers' Archive holds Paris in 1910 (spec 46) and the Library holds ancient Egyptian writing tools...",
+      "evidence": "Expanding Travelers' Archive beyond Europe and Egypt shows how medieval scholars and families in Timbuktu, Abbasid Baghdad, and Song China preserved knowledge, carried Hindu-Arabic zero-place numerals, and structured algorithmic steps.",
       "path": "docs/specs/138-keepers-of-books.md"
     },
     "handle": {
       "status": "met",
-      "evidence": "Inspect a source design in spec: Reading room. Three traveling books. Each opens at the reader's chosen length (Short, Longer, Keeper's note), with read-aloud. Every page carries its label (A true thing from history). A map card (an...",
+      "evidence": "Build 105 and 15 side-by-side in Roman, Egyptian, and Hindu-Arabic Place-Value trays, step halve-and-double and Fix-the-steps procedure decks, and compare manual copying vs carved-block printing curves.",
       "path": "docs/specs/138-keepers-of-books.md"
     },
     "demonstration": {
@@ -56,6 +56,6 @@
     }
   },
   "open_questions": [
-    "Confirm paris stop placement and Act VI entry under carrier 'Inspect a source' (planned revisits: none)."
+    "Confirm paris Travelers' Archive placement (reusing Spec 134 Egyptian numeral sign audit cleanly while staying independent of Spec 672 Nile cards) and Act VI entry under carrier 'Inspect a source'."
   ]
 }

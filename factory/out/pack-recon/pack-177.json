@@ -6,7 +6,7 @@
     "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
   },
   "verdict": "fold",
-  "slice": "Act IV S8 Moons, Comets and Other Suns' Planets slice at woods (Rehearse and project: Moons, Comets & Exoplanets: the Orrery Room)",
+  "slice": "Act IV S8 The Orrery Room at woods (adapts celestial orrery onto North woods night clearing: Moon phase/spin alignment, rocky planets vs Venus air, comet oval speed/tail, zero-engine orbits, exoplanet transit dips)",
   "world_home": "woods",
   "families": [
     "S8-IV"
@@ -27,12 +27,12 @@
   "five_tests": {
     "need": {
       "status": "met",
-      "evidence": "Moons, Comets and Other Suns' Planets: Space Exploration has 26 pinned topics, none with a declared reference in curriculum/topic-coverage.csv. After specs 141, 164 and 172, nine remained unclaimed on main and every pj161v branch (each...",
+      "evidence": "Night-sky questions about why the Moon always shows one face, why Venus outheats closer Mercury, why comet tails point away from the Sun, why orbits work engines-off, and how starlight dips reveal distant planets motivate an interactive dark-sky orrery.",
       "path": "docs/specs/177-moons-comets-other-suns.md"
     },
     "handle": {
       "status": "met",
-      "evidence": "Rehearse and project design in spec: (a) Moon Path. Top view: lamp at left, Earth in the middle, the Moon on a ring of 28 dots (labeled \"about a month; the real cycle is 29 and a half days\"). Step a day and Step a week move it; the From...",
+      "evidence": "Step a flagged Moon round Earth (toggling synchronous spin on/off), compare planet temperature and ring flaps, drag comet beads round an oval track to observe tail direction and speed spacing, test orbital launches engines-off, and cross a planet across a 10x10 starlight grid.",
       "path": "docs/specs/177-moons-comets-other-suns.md"
     },
     "demonstration": {
@@ -49,6 +49,6 @@
     }
   },
   "open_questions": [
-    "Confirm woods stop placement and Act IV entry under carrier 'Rehearse and project' (planned revisits: Act V)."
+    "Confirm North woods dark-sky clearing placement and Act IV entry under carrier 'Rehearse and project' (planned revisits: Act V)."
   ]
 }

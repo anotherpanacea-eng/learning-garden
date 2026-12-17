@@ -6,7 +6,7 @@
     "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
   },
   "verdict": "fold",
-  "slice": "Act IV S6 How Fast, Which Way slice at mill (Measure and fit: How Fast, Which Way: speed, motion graphs & combined forces)",
+  "slice": "Act IV S6 How Fast, Which Way at mill (adapts #post/yard Courier Yard motion bench beside Brook mill & towpath: ramp patterns, distance-time Trip Lines, bank-vs-barge viewpoints, resultant force arrows)",
   "world_home": "mill",
   "families": [
     "S6-IV"
@@ -27,12 +27,12 @@
   "five_tests": {
     "need": {
       "status": "met",
-      "evidence": "How Fast, Which Way: Forces & Motion has 27 pinned Marble topics; one has a declared reference (Friction & Surfaces, the Workshop ramp) and proposed spec 154 targets seven more (arrows, balanced forces, falling, machines, magnets)....",
+      "evidence": "Vadoalto's boats travel upstream slower than downstream while Pip insists a riding barge sits still, asking learners to measure speed from distance-time graphs, compare velocities across moving frames, and combine competing towrope and water-push forces into one resultant.",
       "path": "docs/specs/178-how-fast-which-way.md"
     },
     "handle": {
       "status": "met",
-      "evidence": "Measure and fit design in spec: (a) Letter-Cart Ramp, model cart-ramp-v1. Dot's letter cart rolls off a 1-5 block ramp onto a mat. A made-up model: each block adds 30 cm of roll; the three tries per height are authored. Design mode...",
+      "evidence": "Predict and test letter-cart ramp roll distances across 1 to 5 block heights, trace linked courier maps alongside distance-time graphs (with Speed lens slopes), switch bank/barge/other-boat perspectives on Ferry Deck, and combine force arrows into single resultant motion gauges.",
       "path": "docs/specs/178-how-fast-which-way.md"
     },
     "demonstration": {
@@ -49,6 +49,6 @@
     }
   },
   "open_questions": [
-    "Confirm mill stop placement and Act IV entry under carrier 'Measure and fit' (planned revisits: Act V)."
+    "Adapts standalone #post/yard Courier Yard onto Brook mill's towpath & landing for Act IV entry under carrier 'Measure and fit' (planned revisits: Act V)."
   ]
 }

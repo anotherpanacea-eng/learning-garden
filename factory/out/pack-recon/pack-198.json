@@ -6,7 +6,7 @@
     "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
   },
   "verdict": "fold",
-  "slice": "Act IV M3 Parts of Parts slice at cafe (Pour, combine or pay: Parts of Parts: multiplying & dividing fractions)",
+  "slice": "Act IV M3 Parts of Parts at cafe (Willowbank café Scaling Bench #cafe/scaling: fractional recipe scaling, double-shaded Field Strips, Share-and-Scoop fraction division, Fit Board common-cut & reciprocal)",
   "world_home": "cafe",
   "families": [
     "M3-IV",
@@ -35,12 +35,12 @@
   "five_tests": {
     "need": {
       "status": "met",
-      "evidence": "Parts of Parts: The garden already makes fair shares (spec 43), joins pieces of one loaf (spec 103), repeats whole batches (spec 50) and redraws a route at a new edge key (spec 111). Nobody multiplies or divides by a fraction: a...",
+      "evidence": "Six Vadoalto traders staying for a four-person supper forces Pip to scale a recipe by fractions—proving visually why multiplying by less than 1 shrinks a batch, how parts-of-parts multiply numerators and denominators, and how dividing by a unit or non-unit fraction counts fits.",
       "path": "docs/specs/198-parts-of-parts.md"
     },
     "handle": {
       "status": "met",
-      "evidence": "Pour, combine or pay design in spec: (a) Cup Line, model cup-line-v1. A number line marked in whole cups. Choose a cup size (1/2, 1/4, 1/3, 2/3, 2/5, 3/8, or 2 1/3 as a \"mixed cup\") and a count of 1-8 scoops; equal jumps draw along the...",
+      "evidence": "Jump fractional scoops along whole Cup Lines, cut vertical/horizontal Field Strips to count double-shaded area products, predict bigger/smaller outcomes on a Scaling Dial before resizing recipe bars, and measure divisor-bar fits vs flip-and-multiply side by side.",
       "path": "docs/specs/198-parts-of-parts.md"
     },
     "demonstration": {
@@ -57,6 +57,6 @@
     }
   },
   "open_questions": [
-    "Confirm cafe stop placement and Act IV entry under carrier 'Pour, combine or pay' (planned revisits: Act V)."
+    "Confirm Willowbank cafe Scaling Bench placement (distinct from whole-batch recipes) and Act IV entry under carrier 'Pour, combine or pay' (planned revisits: Act V)."
   ]
 }

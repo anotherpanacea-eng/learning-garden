@@ -6,7 +6,7 @@
     "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
   },
   "verdict": "fold",
-  "slice": "Act IV S6 Sparks and Switches slice at mill (Measure and fit: Sparks and Switches: circuits & rewiring storm lanterns)",
+  "slice": "Act IV S6 Sparks and Switches at mill (adapts #workshop/switches beside Storm Workshop lanterns & Brook mill: conductor tester, circuit diagram loops, one-path vs own-path strings, static rubs, coil-and-nail magnet)",
   "world_home": "mill",
   "families": [
     "S6-IV"
@@ -29,12 +29,12 @@
   "five_tests": {
     "need": {
       "status": "met",
-      "evidence": "Sparks and Switches: Six-act strands lists 28 Marble Energy topics under S6 with none covered; the circuit topics sit there. The built Lantern Circuit Bench (spec 98) at workshop/lantern teaches one thing well: a filament bulb glows...",
+      "evidence": "Storm-snapped lantern wires along Willow Bridge push Pip and Moss to test which materials conduct electricity, rewire multi-lantern strings so one dead bulb does not darken all, separate static charge transfer from mains hazards, and test electromagnets.",
       "path": "docs/specs/163-sparks-and-switches.md"
     },
     "handle": {
       "status": "met",
-      "evidence": "Measure and fit design in spec: Every bench shows the fixed safety rule and its own model line. No timers, scores, streaks, medals or locks. (a) Tester Bench, gap-tester-v1. Spec 98's cell and bulb with two clips and a gap. Tap an...",
+      "evidence": "Predict and test sixteen items in a cell-and-bulb gap circuit (under explicit AA/AAA cell-only safety boundaries), slot symbols onto four-slot circuit diagrams, toggle switches on One-path vs Own-paths lantern strings, and vary coil turns/cores.",
       "path": "docs/specs/163-sparks-and-switches.md"
     },
     "demonstration": {
@@ -51,6 +51,6 @@
     }
   },
   "open_questions": [
-    "Confirm mill stop placement and Act IV entry under carrier 'Measure and fit' (planned revisits: Act V)."
+    "Confirm Brook mill / workshop placement (complementing Spec 98's simple loop) and Act IV entry under carrier 'Measure and fit' (planned revisits: Act V)."
   ]
 }
