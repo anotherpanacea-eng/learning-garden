@@ -45,15 +45,23 @@ def readable(page, selectors):
 def film(page):
     readable(page, ['#welcome-title', '#welcome-story', '#welcome-play strong', '#welcome-tip', '#welcome-save'])
     watch = page.locator('#watch-storm')
+    expect(watch).to_contain_text('1:08')
     watch.tap()
     play = page.locator('[data-storm=toggle]')
+    expect(play).to_be_visible()
     expect(play).to_have_text('Pause')
-    expect(page.locator('.storm-stage canvas')).to_be_in_viewport(ratio=.99)
+    video = page.locator('.storm-stage video')
+    expect(video).to_be_in_viewport(ratio=.99)
+    assert abs(video.evaluate('v => v.duration') - 68) < .05
+    assert video.evaluate('v => v.muted && v.playsInline')
+    if page.evaluate("matchMedia('(prefers-reduced-motion: reduce)').matches"):
+        assert 'arrival-stills' in video.evaluate("v => getComputedStyle(v.parentNode, '::after').backgroundImage")
+
     expect(page.locator('[data-storm=sound]')).to_be_in_viewport(ratio=.99)
     assert page.locator('#welcome').evaluate('d => d.scrollWidth <= d.clientWidth')
     expect(page.locator('[data-storm=sound]')).to_have_text('Turn sound on')
     expect(page.locator('#storm-back')).to_be_in_viewport(ratio=.99)
-    expect(page.locator('#storm-line')).to_contain_text('raindrop')
+    expect(page.locator('#storm-line')).to_contain_text('island floods')
     page.wait_for_function("document.querySelector('[data-storm=prog]').style.width !== ''")
     play.tap()
     expect(play).to_have_text('Play')
@@ -62,7 +70,23 @@ def film(page):
     held = clock.get_attribute('style')
     page.wait_for_timeout(150)
     assert clock.get_attribute('style') == held
+    line = page.locator('#storm-line')
+    for t, text, count in [(36.2, 'Flash!', 0), (36.7, 'Less than a second', 0),
+                           (40.6, 'One', 1), (41.6, 'Two!', 2), (43.2, 'Your turn', 0),
+                           (44.1, 'One', 1), (45.2, 'Two', 2), (46.1, 'Three!', 3),
+                           (51, 'farther away', 0), (66, 'still tied up', 0)]:
+        video.evaluate('(v, t) => { v.currentTime = t }', t)
+        expect(line).to_contain_text(text)
+        expect(line.locator('b')).to_have_count(count)
+        expect(line).to_be_in_viewport(ratio=.99)
+        expect(page.locator('#storm-back')).to_be_in_viewport(ratio=.99)
+        assert page.locator('#welcome').evaluate('d => d.scrollWidth <= d.clientWidth')
+    video.evaluate('v => { v.currentTime = 67.8 }')
     play.tap()
+    expect(play).to_have_text('Replay')
+    play.tap()
+    expect(line).to_contain_text('island floods')
+    expect(play).to_have_text('Pause')
     page.locator('#welcome summary').tap()
     expect(play).to_have_text('Play')
     expect(page.locator('#welcome details')).to_contain_text('snail')
@@ -164,7 +188,7 @@ def check(browser, url):
     page.close()
 
     missing = browser.new_page(has_touch=True, service_workers='block')
-    missing.route('**/storm-film.mjs', lambda r: r.abort())
+    missing.route('**/arrival-storm.mp4', lambda r: r.abort())
     opening(missing, url)
     missing.locator('#watch-storm').tap()
     expect(missing.locator('#storm-line')).to_contain_text('couldn’t open')

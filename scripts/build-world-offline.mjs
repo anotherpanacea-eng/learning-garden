@@ -10,7 +10,8 @@ const placeholder = '/* Insert the generated generation here. */ null';
 export const runtimePaths = Object.freeze([
   '../act-two-content.mjs', '../town-film.mjs', '../assets/town-film-poster.jpg',
   '../assets/town-film-take2.mp4', '../assets/town-film-take2.vtt',
-  'welcome.mjs', 'welcome.css', 'storm-film.mjs', 'loft-core.mjs', 'loft.mjs', 'loft-stage.mjs', 'loft.css',
+  'welcome.mjs', 'welcome.css', 'arrival-film.mjs', 'art/arrival-storm.mp4', 'art/arrival-stills.webp',
+  'loft-core.mjs', 'loft.mjs', 'loft-stage.mjs', 'loft.css',
   'celebration.mjs', 'celebration.css',
   'art/willowbank.json', 'art/willowbank.png', 'art/scenery.json', 'art/scenery.png', 'art/hero-walk.png', 'art/townsfolk.png', 'paint.mjs', 'landscape.mjs', 'evening.mjs', 'evening.css', 'lantern-river.mjs', 'river-picture.mjs', 'morning.mjs', 'morning.css',
   'breakfast.mjs', 'breakfast.css', 'breakfast-stage.mjs', 'art/breakfast.webp',
