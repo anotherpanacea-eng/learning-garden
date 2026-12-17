@@ -316,7 +316,7 @@ export function attachJug(scene, round, farms, audio, exits) {
     el('demo').hidden = false;
     el('echo').hidden = el('ask').hidden = true;
     el('back').hidden = false;
-    say('Spare jug · A quarter first, then three quarters. Right to the brim!');
+    say(content.example);
     el('back').focus();
   };
   el('back').onclick = el('no').onclick = () => {

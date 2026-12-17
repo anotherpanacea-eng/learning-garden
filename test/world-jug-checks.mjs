@@ -50,6 +50,16 @@ const before = structuredClone(attempt);
 const spare = board(pack.spare).map(row => row.units);
 assert.deepEqual(spare, [3,9]);
 assert.equal(pour(spare).result, 'exact');
+// The example meets the brim with two different markings, as the Day-1 brim pairs do,
+// and never repeats a pair the player can carry on either day.
+const example = board(pack.spare);
+assert.notEqual(example[0].jug, example[1].jug);
+const mark = r => r.marks + '/' + r.jug;
+for (const rows of [day, morning]) for (const {a, b, result} of pairs(rows)) if (result === 'exact') {
+  const pair = [a, b].map(site => mark(rows.find(r => r.site === site)));
+  assert.ok(!example.every(r => pair.includes(mark(r))));
+}
+assert.equal(typeof pack.example, 'string');
 assert.deepEqual(attempt, before);
 for (const morning of [undefined, false, true]) {
   const trip = {site:'barn'};
