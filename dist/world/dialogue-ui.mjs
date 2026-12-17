@@ -15,15 +15,18 @@ export function attachDialogue({
   stopHearing,
   onEvent,
   speakersUrl = './content/dialogue/speakers.json',
+  prefix = '',
+  onDismiss,
 } = {}) {
-  const strip = byId('dialogue-strip');
-  const speakerEl = byId('dialogue-speaker');
-  const textEl = byId('dialogue-text');
-  const choicesEl = byId('dialogue-choices');
-  const nextBtn = byId('dialogue-next');
-  const hearBtn = byId('dialogue-hear');
-  const closeBtn = byId('dialogue-close');
-  const statusEl = byId('dialogue-status');
+  const element = name => byId(prefix + name);
+  const strip = element('dialogue-strip');
+  const speakerEl = element('dialogue-speaker');
+  const textEl = element('dialogue-text');
+  const choicesEl = element('dialogue-choices');
+  const nextBtn = element('dialogue-next');
+  const hearBtn = element('dialogue-hear');
+  const closeBtn = element('dialogue-close');
+  const statusEl = element('dialogue-status');
 
   const cache = new Map();
   let speakersDoc = null;
@@ -71,6 +74,7 @@ export function attachDialogue({
     if (strip) strip.hidden = true;
     const prevOpener = openerEl;
     openerEl = null;
+    if (prevOpener) onDismiss?.();
     if (returnFocus) restoreFocus(prevOpener);
   }
 
@@ -83,6 +87,7 @@ export function attachDialogue({
     if (strip) strip.hidden = true;
     const prevOpener = openerEl;
     openerEl = null;
+    onDismiss?.();
     const validEvents = (Array.isArray(events) ? events : []).filter(ev => ALLOWED_EVENTS.includes(ev));
     let handledFocus = false;
     for (const ev of validEvents) {
@@ -152,7 +157,7 @@ export function attachDialogue({
       return true;
     } catch {
       if (gen !== loadGen || !openState) return false;
-      speakerEl.textContent = 'Farmer';
+      speakerEl.textContent = 'Conversation';
       textEl.textContent = 'Conversation isn’t ready right now.';
       nextBtn.hidden = true;
       hearBtn.hidden = true;
