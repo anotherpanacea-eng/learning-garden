@@ -73,7 +73,9 @@ One optional strip inside Bramble’s ribbon stall. It adds no room, stall or ch
 
 ## 5. Demonstration
 
-**Show me** opens the librarian’s spare card on its own frame, leaving the tray and any stamps untouched. It uses a contrast not on the tray: two existing pictures, the **heron** from the marsh atlas stamp and the **dragon egg** stamp.
+**Show me** opens the librarian’s spare card on its own frame, leaving the tray and any stamps untouched. It uses a contrast not on the tray: two existing pictures, a **grey heron** and the **dragon egg** stamp (the `egg` frame in `dist/world/art/willowbank.json`).
+
+The heron has no atlas frame and the Old marsh painting (`art/heron-pool.webp`) shows no bird, so the sample is the game's own heron drawing. When Show me first opens, the strip renders it once: `drawHeron(c, {bird: 0})` from `dist/world/heron.mjs` onto an offscreen canvas, translated so the planted toes sit at the bottom centre with the whole bird (about 230 drawing units tall) in frame, on a plain marsh-green ground. `canvas.toDataURL('image/png')` becomes the `src` of the `<img>` that `attachGlass` takes, as for any other picture. No new art file, no new atlas frame and no change to `heron.mjs`; it is already in the offline worker, so the sample opens offline. The build PR shows the rendered sample at 320 px and on a wide screen. This is the same bird the player meets at Old marsh, which is why the librarian can say she has seen one there.
 
 1. The librarian moves the glass to the heron. “A heron. I’ve seen one at the marsh. Herons are real animals, alive today.” Stamp: Real animal.
 2. **Next.** The glass moves to the egg. “The dragon egg from the island. A good story, and it’s a story. No museum has a dragon egg.” Stamp: Story.
