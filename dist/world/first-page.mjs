@@ -84,6 +84,10 @@ export function attachFirstPage(scene, round, farms, refresh, audio, serve, town
     celebrate.hidden = !canCelebrate(round.story);
     celebrate.textContent = done ? 'Replay celebration' : 'Celebrate';
     byId('page-ledger').hidden = byId('page-letter').hidden = !(done || inheritedLetter);
+    const act3 = byId('page-act3');
+    if (act3) act3.hidden = round.story?.acts?.III?.started !== true;
+    const page3 = byId('page-ways');
+    if (page3) page3.hidden = round.story?.acts?.III?.page !== true;
     for (const key of ['market', 'garden', 'birthday', 'show']) {
       const b = byId('page-' + key);
       b.dataset.offered = String(given.includes(key));
@@ -243,6 +247,12 @@ export function attachFirstPage(scene, round, farms, refresh, audio, serve, town
       if (inheritedAct2) {
         button(actions, 'Read Page 2', event => town.ending.open(event, 'ledger')).id = 'inherited-read-page2';
         button(actions, 'Open the letter', event => town.ending.open(event, 'letter')).id = 'inherited-open-letter';
+        if (round.story?.acts?.III?.started === true) {
+          button(actions, 'Act III · Beyond Willow Bridge', event => {
+            close();
+            void town.actThree?.open(event.currentTarget);
+          }).id = 'inherited-act3';
+        }
       }
       button(actions, pack.replay, () => show('storm')).id = 'inherited-replay';
       putAwayOrKeep();
@@ -335,6 +345,14 @@ export function attachFirstPage(scene, round, farms, refresh, audio, serve, town
         }).id = 'page-celebrate';
         button(actions, 'Page 2', event => town.ending.open(event, 'ledger')).id = 'page-ledger';
         button(actions, 'Nuria’s letter', event => town.ending.open(event, 'letter')).id = 'page-letter';
+        button(actions, 'Act III · Beyond Willow Bridge', event => {
+          close();
+          void town.actThree?.open(event.currentTarget);
+        }).id = 'page-act3';
+        button(actions, 'Page 3 · The Ways', event => {
+          close();
+          void town.actThree?.open(event.currentTarget, 'page3');
+        }).id = 'page-ways';
         updateOffers();
         putAwayOrKeep();
         break;

@@ -7,6 +7,7 @@ import {giveToDot} from './reed-core.mjs';
 import {attachGarden} from './garden-book.mjs';
 import {attachLoft} from './loft.mjs';
 import {attachCelebration} from './celebration.mjs';
+import {attachActThree} from './act-three-panel.mjs';
 import {attachBirthday} from './birthday.mjs';
 import {attachMarket} from './orchard.mjs';
 import {attachFirstPage} from './first-page.mjs';
@@ -159,7 +160,8 @@ export function attachValley(scene, round, farms, library, audio) {
   const garden = attachGarden(scene, round, farms, refresh, audio);
   const market = attachMarket(scene, round, farms, refresh, audio);
   const loft = attachLoft(scene, round, farms, refresh, audio);
-  const ending = attachCelebration(scene, round, farms, refresh, audio);
+  let actThree;
+  const ending = attachCelebration(scene, round, farms, refresh, audio, trigger => actThree?.open(trigger));
   byId('loft-open').onclick = loft.open;
   const story = attachFirstPage(scene, round, farms, refresh, audio, () => {
     if (!scene.travelTo(cafe)) return;
@@ -167,7 +169,12 @@ export function attachValley(scene, round, farms, library, audio) {
     if (panel.open) draw('arrival');
     else open('arrival');
     void counter.open('cafe', () => story.open());
-  }, {market, garden, birthday, loft, ending});
+  }, {market, garden, birthday, loft, ending, actThree: {open: (t, tab) => actThree?.open(t, tab)}});
+  actThree = attachActThree(scene, round, farms, refresh, audio, () => story.open());
+  byId('act3-market-open').onclick = e => actThree.market.open(e.currentTarget);
+  byId('act3-seeds-open').onclick = e => actThree.seeds.open(e.currentTarget);
+  byId('act3-route-open').onclick = e => actThree.route.open(e.currentTarget);
+  byId('act3-letters-open').onclick = e => actThree.letters.open(e.currentTarget);
   const herons = attachHerons(round, audio, () => story.open());
   const toHeron = byId('heron-open');
   const heron = landmark(scene, 'marsh', marsh.x + 46, marsh.y + 3, 58, '🐦');
@@ -238,6 +245,7 @@ export function attachValley(scene, round, farms, library, audio) {
   function refresh(handingOver = false) {
     const {lantern: light, pennant: flag, phase, colour} = round.day ?? {};
     story.refresh();
+    actThree.refresh();
     mooring.place(round.quay);
     const stop = panel.open && here();
     if (stop && invitations[stop.id]) {
@@ -634,6 +642,10 @@ export function attachValley(scene, round, farms, library, audio) {
     byId('garden-open').hidden = current?.id !== 'farm';
     byId('loft-open').hidden = current !== cafe;
     byId('market-open').hidden = current !== cafe;
+    byId('act3-market-open').hidden = current !== ferry;
+    byId('act3-seeds-open').hidden = current !== marsh;
+    byId('act3-route-open').hidden = current !== gate;
+    byId('act3-letters-open').hidden = !['saules', 'vadoalto'].includes(current?.id);
     toCounter.hidden = !['cafe', 'ribbon'].includes(current?.id);
     toCounter.textContent = current?.id === 'cafe' ? 'Serve Ember' : 'Tie ribbons';
     visit.hidden = !current;
@@ -709,6 +721,7 @@ export function attachValley(scene, round, farms, library, audio) {
     ending.close();
     loft.close();
     market.close();
+    actThree.close();
     story.close();
     herons.close();
     book.close();
@@ -773,6 +786,6 @@ export function attachValley(scene, round, farms, library, audio) {
   return {
     nearby, startPaper, moth, herons, marshAt, stopCalls: river.stopCalls,
     refresh() { reset(); lead(round.potion); refresh(); },
-    get open() { return panel.open || story.active() || herons.active; },
+    get open() { return panel.open || story.active() || herons.active || actThree.active(); },
   };
 }

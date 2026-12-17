@@ -1,0 +1,166 @@
+import {SEED_BUNDLES, checkSeedBundles} from './act-three-core.mjs';
+import {offerChapter} from './story-layer-core.mjs';
+
+function escapeHtml(value) {
+  return String(value).replace(/[&<>"]/g, ch => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[ch]));
+}
+
+export function attachActThreeSeeds(round, farms, refresh, audio, ensureContent) {
+  const dialog = document.createElement('dialog');
+  dialog.id = 'act-three-seeds';
+  dialog.setAttribute('aria-labelledby', 'act3-seeds-title');
+  let opener = null;
+  let content = null;
+  let plantSide = 'wet';
+  let total = 12;
+  let bundles = 3;
+  let perBundle = 4;
+  let statusText = '';
+  let offerNote = '';
+
+  function paintBundles() {
+    const canvas = dialog.querySelector('#act3-seeds-canvas');
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.fillStyle = plantSide === 'wet' ? '#d9ede3' : '#f7ead2';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.fillStyle = '#2d4a3d';
+    ctx.font = 'bold 16px system-ui, sans-serif';
+    ctx.fillText(plantSide === 'wet' ? 'Wet marsh edge · Carrizo reed thrives in wet soil' : 'Sunny hillside · Apple seedlings need drained soil', 18, 28);
+    for (let b = 0; b < bundles; b++) {
+      const bx = 24 + b * 118;
+      ctx.fillStyle = '#d6a564';
+      ctx.fillRect(bx, 56, 98, 72);
+      ctx.strokeStyle = '#6f4b2b';
+      ctx.lineWidth = 2;
+      ctx.strokeRect(bx, 56, 98, 72);
+      for (let s = 0; s < perBundle; s++) {
+        const sx = bx + 16 + s * 17;
+        ctx.strokeStyle = '#3b7d4c';
+        ctx.lineWidth = 4;
+        ctx.beginPath();
+        ctx.moveTo(sx, 118);
+        ctx.lineTo(sx, 72);
+        ctx.stroke();
+      }
+    }
+  }
+
+  function render() {
+    if (!dialog.open) return;
+    const copy = content.chapters.seeds;
+    const started = round.story?.acts?.III?.started === true;
+    const offered = Boolean(round.story?.acts?.III?.offers?.includes('seeds'));
+    dialog.innerHTML = `
+      <div class="dialog-heading">
+        <div>
+          <span>${escapeHtml(copy.place)} · Free play &amp; Act III</span>
+          <h1 id="act3-seeds-title" tabindex="-1">${escapeHtml(copy.title)}</h1>
+        </div>
+        <button type="button" id="act3-seeds-close" aria-label="Close seed exchange">Close</button>
+      </div>
+      <div class="act3-card">
+        <p>${escapeHtml(copy.guide)}</p>
+        <div class="act3-controls" role="group" aria-label="Compare ground moisture">
+          <button type="button" id="act3-seeds-wet" aria-pressed="${String(plantSide === 'wet')}">Wet ground · Reed</button>
+          <button type="button" id="act3-seeds-dry" aria-pressed="${String(plantSide === 'dry')}">Dry ground · Apple</button>
+        </div>
+        <canvas id="act3-seeds-canvas" class="act3-stage" width="640" height="148" role="img" aria-label="${bundles} bundles of ${perBundle} beside ${plantSide === 'wet' ? 'wet reed bank' : 'dry orchard row'}"></canvas>
+        <div class="act3-controls" role="group" aria-label="Choose seedling order">
+          ${SEED_BUNDLES.totals.map(value => `
+            <button type="button" data-total="${value}" aria-pressed="${String(total === value)}">${value} seedlings</button>
+          `).join('')}
+        </div>
+        <div class="act3-controls" role="group" aria-label="Choose number of bundles">
+          ${[2, 3, 4, 5].map(value => `
+            <button type="button" data-bundles="${value}" aria-pressed="${String(bundles === value)}">${value} bundles</button>
+          `).join('')}
+        </div>
+        <div class="act3-controls" role="group" aria-label="Choose seedlings per bundle">
+          ${[3, 4, 5].map(value => `
+            <button type="button" data-per="${value}" aria-pressed="${String(perBundle === value)}">${value} per bundle</button>
+          `).join('')}
+        </div>
+        <div class="act3-controls">
+          <button type="button" id="act3-seeds-check" class="act3-primary">Pack bundles</button>
+        </div>
+        <p id="act3-seeds-status" class="act3-status" role="status">${escapeHtml(statusText)}</p>
+      </div>
+      <div class="act3-controls">
+        <button type="button" id="act3-seeds-offer" class="act3-primary" ${started ? '' : 'hidden disabled'}>
+          ${escapeHtml(offered ? copy.offeredLabel : copy.offerLabel)}
+        </button>
+      </div>
+      <p id="act3-seeds-note" role="status">${escapeHtml(started ? offerNote || (offered ? copy.kept : '') : content.ui.offerDisabledHint)}</p>
+    `;
+    paintBundles();
+  }
+
+  function close() {
+    if (!dialog.open) return;
+    dialog.close();
+    dialog.replaceChildren();
+    dialog.remove();
+    opener?.focus?.({preventScroll: true});
+    opener = null;
+  }
+
+  async function open(trigger) {
+    if (dialog.open) return;
+    opener = trigger ?? document.activeElement;
+    statusText = '';
+    offerNote = '';
+    content ??= await ensureContent();
+    document.body.append(dialog);
+    dialog.showModal();
+    render();
+    dialog.querySelector('#act3-seeds-title')?.focus({preventScroll: true});
+  }
+
+  dialog.addEventListener('click', event => {
+    const btn = event.target.closest('button');
+    if (!btn) return;
+    if (btn.id === 'act3-seeds-close') return close();
+    if (btn.id === 'act3-seeds-wet') { plantSide = 'wet'; render(); return; }
+    if (btn.id === 'act3-seeds-dry') { plantSide = 'dry'; render(); return; }
+    if (btn.dataset.total) { total = Number(btn.dataset.total); statusText = ''; render(); return; }
+    if (btn.dataset.bundles) { bundles = Number(btn.dataset.bundles); statusText = ''; render(); return; }
+    if (btn.dataset.per) { perBundle = Number(btn.dataset.per); statusText = ''; render(); return; }
+    if (btn.id === 'act3-seeds-check') {
+      const result = checkSeedBundles(total, bundles, perBundle);
+      if (result.ok) {
+        statusText = `Packed ${bundles} tidy bundles of ${perBundle} for ${result.product} seedlings.`;
+        audio.playSound?.(587);
+      } else if (result.wrongBundleSize) {
+        statusText = `Each bundle needs ${SEED_BUNDLES.perBundle} seedlings so every crate stays even.`;
+        audio.playSound?.(330);
+      } else if (result.relation === 'short') {
+        statusText = `${result.product} packed — pack more bundles to reach ${total} seedlings.`;
+        audio.playSound?.(330);
+      } else {
+        statusText = `${result.product} packed — fewer bundles are needed for ${total} seedlings.`;
+        audio.playSound?.(330);
+      }
+      render();
+      return;
+    }
+    if (btn.id === 'act3-seeds-offer') {
+      if (round.story?.acts?.III?.started !== true) return;
+      const raw = farms.effectiveStoryRaw?.() ?? round.story;
+      const next = offerChapter(raw, 'III', 'seeds');
+      if (next && next !== raw) {
+        round.story = next;
+        farms.changed();
+        refresh();
+        audio.playSound?.(660);
+      }
+      offerNote = content.chapters.seeds.kept;
+      render();
+    }
+  });
+
+  dialog.addEventListener('cancel', event => { event.preventDefault(); close(); });
+  return {open, close, active: () => dialog.open};
+}

@@ -12,6 +12,8 @@ export const runtimePaths = Object.freeze([
   '../assets/town-film-take2.mp4', '../assets/town-film-take2.vtt',
   'welcome.mjs', 'welcome.css', 'loft-core.mjs', 'loft.mjs', 'loft-stage.mjs', 'loft.css',
   'celebration.mjs', 'celebration.css',
+  'content/act-three.json', 'act-three-core.mjs', 'act-three-panel.mjs',
+  'act-three-market.mjs', 'act-three-seeds.mjs', 'act-three-route.mjs', 'act-three-letters.mjs', 'act-three.css',
   'art/willowbank.json', 'art/willowbank.png', 'art/scenery.json', 'art/scenery.png', 'art/hero-walk.png', 'art/townsfolk.png', 'paint.mjs', 'landscape.mjs', 'evening.mjs', 'evening.css', 'lantern-river.mjs', 'river-picture.mjs', 'morning.mjs', 'morning.css',
   'breakfast.mjs', 'breakfast.css', 'breakfast-stage.mjs', 'art/breakfast.webp',
   'nest.mjs', 'nest.css', 'little-dragon.mjs', 'art/island-nest.webp',

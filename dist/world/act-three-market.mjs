@@ -1,0 +1,202 @@
+import {TRADE_RATES, checkTradeRate} from './act-three-core.mjs';
+import {offerChapter} from './story-layer-core.mjs';
+
+function escapeHtml(value) {
+  return String(value).replace(/[&<>"]/g, ch => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[ch]));
+}
+
+export function attachActThreeMarket(round, farms, refresh, audio, ensureContent) {
+  const dialog = document.createElement('dialog');
+  dialog.id = 'act-three-market';
+  dialog.setAttribute('aria-labelledby', 'act3-market-title');
+  let opener = null;
+  let content = null;
+  let rateId = TRADE_RATES[0].id;
+  let givenFrom = TRADE_RATES[0].cases[0].givenFrom;
+  let receivedTo = TRADE_RATES[0].cases[0].expectedTo;
+  let checkedText = '';
+  let offerNote = '';
+
+  function currentRate() {
+    return TRADE_RATES.find(r => r.id === rateId) ?? TRADE_RATES[0];
+  }
+
+  function rawStory() {
+    return farms.effectiveStoryRaw?.() ?? round.story;
+  }
+
+  function paintTray(rate, given, received) {
+    const canvas = dialog.querySelector('#act3-market-canvas');
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.fillStyle = '#f5ecd4';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.strokeStyle = '#6f4b2b';
+    ctx.lineWidth = 3;
+    ctx.strokeRect(10, 10, 290, 140);
+    ctx.strokeRect(340, 10, 290, 140);
+    ctx.fillStyle = '#3f281f';
+    ctx.font = 'bold 16px system-ui, sans-serif';
+    ctx.fillText(`Brought: ${given} ${rate.fromUnit}`, 22, 34);
+    ctx.fillText(`Traded: ${received} ${rate.toUnit}`, 352, 34);
+    for (let i = 0; i < Math.min(given, 15); i++) {
+      const col = i % 5;
+      const row = Math.floor(i / 5);
+      ctx.fillStyle = rate.id === 'loaves' ? '#d4503e' : '#b87638';
+      ctx.beginPath();
+      ctx.arc(44 + col * 48, 66 + row * 32, 12, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    for (let i = 0; i < Math.min(received, 12); i++) {
+      const col = i % 4;
+      const row = Math.floor(i / 4);
+      ctx.fillStyle = rate.id === 'loaves' ? '#e1a84b' : '#4a8559';
+      ctx.beginPath();
+      ctx.roundRect(360 + col * 62, 52 + row * 30, 44, 22, 6);
+      ctx.fill();
+    }
+  }
+
+  function render() {
+    if (!dialog.open) return;
+    const rate = currentRate();
+    const copy = content.chapters.market;
+    const started = round.story?.acts?.III?.started === true;
+    const offered = Boolean(round.story?.acts?.III?.offers?.includes('market'));
+    dialog.innerHTML = `
+      <div class="dialog-heading">
+        <div>
+          <span>${escapeHtml(copy.place)} · Free play &amp; Act III</span>
+          <h1 id="act3-market-title" tabindex="-1">${escapeHtml(copy.title)}</h1>
+        </div>
+        <button type="button" id="act3-market-close" aria-label="Close floating market">Close</button>
+      </div>
+      <div class="act3-card">
+        <p>${escapeHtml(copy.guide)}</p>
+        <div class="act3-controls" role="group" aria-label="Choose a trade agreement">
+          ${TRADE_RATES.map(item => `
+            <button type="button" data-rate-id="${item.id}" aria-pressed="${String(item.id === rate.id)}">
+              ${item.fromPer} ${escapeHtml(item.fromUnit)}s for ${item.toPer} ${escapeHtml(item.toUnit)}${item.toPer === 1 ? '' : 's'}
+            </button>
+          `).join('')}
+        </div>
+        <canvas id="act3-market-canvas" class="act3-stage" width="640" height="160" role="img" aria-label="Trade tray showing ${givenFrom} ${escapeHtml(rate.fromUnit)} beside ${receivedTo} ${escapeHtml(rate.toUnit)}"></canvas>
+        <div class="act3-controls" role="group" aria-label="Choose how much is brought">
+          ${rate.cases.map(entry => `
+            <button type="button" data-given="${entry.givenFrom}" aria-pressed="${String(entry.givenFrom === givenFrom)}">
+              Bring ${entry.givenFrom}
+            </button>
+          `).join('')}
+        </div>
+        <div class="act3-controls" role="group" aria-label="Adjust amount traded">
+          <button type="button" id="act3-market-less">One fewer ${escapeHtml(rate.toUnit)}</button>
+          <span id="act3-market-count" aria-live="polite">${receivedTo} ${escapeHtml(rate.toUnit)}${receivedTo === 1 ? '' : 's'}</span>
+          <button type="button" id="act3-market-more">One more ${escapeHtml(rate.toUnit)}</button>
+          <button type="button" id="act3-market-check" class="act3-primary">Check trade rate</button>
+        </div>
+        <p id="act3-market-status" class="act3-status" role="status">${escapeHtml(checkedText)}</p>
+      </div>
+      <div class="act3-controls">
+        <button type="button" id="act3-market-offer" class="act3-primary" ${started ? '' : 'hidden disabled'}>
+          ${escapeHtml(offered ? copy.offeredLabel : copy.offerLabel)}
+        </button>
+      </div>
+      <p id="act3-market-note" role="status">${escapeHtml(started ? offerNote || (offered ? copy.kept : '') : content.ui.offerDisabledHint)}</p>
+    `;
+    paintTray(rate, givenFrom, receivedTo);
+  }
+
+  function close() {
+    if (!dialog.open) return;
+    dialog.close();
+    dialog.replaceChildren();
+    dialog.remove();
+    opener?.focus?.({preventScroll: true});
+    opener = null;
+  }
+
+  async function open(trigger) {
+    if (dialog.open) return;
+    opener = trigger ?? document.activeElement;
+    checkedText = '';
+    offerNote = '';
+    content ??= await ensureContent();
+    if (!dialog.open) document.body.append(dialog);
+    dialog.showModal();
+    render();
+    dialog.querySelector('#act3-market-title')?.focus({preventScroll: true});
+  }
+
+  dialog.addEventListener('click', event => {
+    const btn = event.target.closest('button');
+    if (!btn) return;
+    if (btn.id === 'act3-market-close') {
+      close();
+      return;
+    }
+    if (btn.dataset.rateId) {
+      rateId = btn.dataset.rateId;
+      const rate = currentRate();
+      givenFrom = rate.cases[0].givenFrom;
+      receivedTo = rate.cases[0].expectedTo;
+      checkedText = '';
+      audio.playSound?.(440);
+      render();
+      return;
+    }
+    if (btn.dataset.given) {
+      givenFrom = Number(btn.dataset.given);
+      checkedText = '';
+      render();
+      return;
+    }
+    if (btn.id === 'act3-market-less') {
+      receivedTo = Math.max(0, receivedTo - 1);
+      checkedText = '';
+      render();
+      return;
+    }
+    if (btn.id === 'act3-market-more') {
+      receivedTo = Math.min(12, receivedTo + 1);
+      checkedText = '';
+      render();
+      return;
+    }
+    if (btn.id === 'act3-market-check') {
+      const result = checkTradeRate(rateId, givenFrom, receivedTo);
+      if (result.ok) {
+        checkedText = `Even exchange: ${givenFrom} ${result.fromUnit} matches ${result.expectedTo} ${result.toUnit}.`;
+        audio.playSound?.(587);
+      } else if (result.relation === 'short') {
+        checkedText = `A little short for ${givenFrom} ${result.fromUnit}: add more on the right tray.`;
+        audio.playSound?.(330);
+      } else {
+        checkedText = `More than the rate for ${givenFrom} ${result.fromUnit}: take a piece back from the right tray.`;
+        audio.playSound?.(330);
+      }
+      render();
+      return;
+    }
+    if (btn.id === 'act3-market-offer') {
+      if (round.story?.acts?.III?.started !== true) return;
+      const next = offerChapter(rawStory(), 'III', 'market');
+      if (next && next !== rawStory()) {
+        round.story = next;
+        farms.changed();
+        refresh();
+        audio.playSound?.(660);
+      }
+      offerNote = content.chapters.market.kept;
+      render();
+    }
+  });
+
+  dialog.addEventListener('cancel', event => {
+    event.preventDefault();
+    close();
+  });
+
+  return {open, close, active: () => dialog.open};
+}

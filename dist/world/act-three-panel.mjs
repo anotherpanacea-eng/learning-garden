@@ -1,0 +1,249 @@
+import {readContent} from './core.mjs';
+import {actThreeWorldView, readings} from './act-three-core.mjs';
+import {endAct, revealPage, worldStoryView} from './story-layer-core.mjs';
+import {attachActThreeMarket} from './act-three-market.mjs';
+import {attachActThreeSeeds} from './act-three-seeds.mjs';
+import {attachActThreeRoute} from './act-three-route.mjs';
+import {attachActThreeLetters} from './act-three-letters.mjs';
+
+function escapeHtml(value) {
+  return String(value).replace(/[&<>"]/g, ch => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[ch]));
+}
+
+export const actThreeDescriptor = Object.freeze({
+  act: 'III',
+  label: 'Act III · Beyond Willow Bridge',
+  canOpen(story, rawStory = story) {
+    return worldStoryView(story, rawStory).act3.started === true;
+  },
+  mount(host, state = {}) {
+    if (!host) return () => {};
+    const view = actThreeWorldView(state.story, state.rawStory, state.visitMonth ?? 0);
+    const wrap = document.createElement('section');
+    wrap.className = 'act3-card';
+    wrap.innerHTML = `<h2>Act III · Beyond Willow Bridge</h2>
+      <p>${view.offerCount} of 3 chapters offered (${view.ended ? 'ended' : view.started ? 'open' : 'not started'})</p>`;
+    host.replaceChildren(wrap);
+    return () => wrap.remove();
+  },
+});
+
+export function attachActThree(scene, round, farms, refresh, audio, onReturnToKeeper) {
+  const url = new URL('./content/act-three.json', import.meta.url);
+  let loadedContent = null;
+  const preload = readContent(url).then(data => {
+    loadedContent = data;
+    return data;
+  }).catch(() => null);
+
+  async function ensureContent() {
+    if (loadedContent) return loadedContent;
+    loadedContent = (await preload) ?? (await readContent(url));
+    return loadedContent;
+  }
+
+  const market = attachActThreeMarket(round, farms, refresh, audio, ensureContent);
+  const seeds = attachActThreeSeeds(round, farms, refresh, audio, ensureContent);
+  const route = attachActThreeRoute(round, farms, refresh, audio, ensureContent);
+  const letters = attachActThreeLetters(round, farms, refresh, audio, ensureContent);
+  const chapters = {market, seeds, route, letters};
+
+  const dialog = document.createElement('dialog');
+  dialog.id = 'act-three-panel';
+  dialog.setAttribute('aria-labelledby', 'act3-panel-title');
+  let opener = null;
+  let tab = 'story';
+  let reading = 'short';
+  let visit = 0;
+
+  function rawStory() {
+    return farms.effectiveStoryRaw?.() ?? round.story;
+  }
+
+  function render() {
+    if (!dialog.open || !loadedContent) return;
+    const content = loadedContent;
+    const visitMonth = new Date().getMonth();
+    const view = actThreeWorldView(round.story, rawStory(), visitMonth);
+    const activeReading = readings.includes(round.story?.reading) ? round.story.reading : reading;
+    reading = activeReading;
+    const progressText = view.pageRevealed
+      ? content.ui.opened
+      : view.ended
+        ? content.ui.sent
+        : view.canEnd
+          ? content.ui.ready
+          : content.ui.count.replace('{n}', String(view.offerCount));
+    const pageData = content.page.readings[activeReading] ?? content.page.readings.short;
+    const seasonLine = content.ending.seasons[view.seasonCode] ?? content.ending.seasons.autumn;
+
+    dialog.innerHTML = `
+      <div class="dialog-heading">
+        <div>
+          <span>${escapeHtml(content.subtitle)}</span>
+          <h1 id="act3-panel-title" tabindex="-1">${escapeHtml(content.title)}</h1>
+        </div>
+        <button type="button" id="act3-panel-close">${escapeHtml(content.ui.close)}</button>
+      </div>
+      <div class="act3-controls" role="group" aria-label="Act III sections">
+        <button type="button" id="act3-tab-story" aria-pressed="${String(tab === 'story')}">Beyond Willow Bridge</button>
+        ${view.ended ? `<button type="button" id="act3-tab-ending" aria-pressed="${String(tab === 'ending')}">${escapeHtml(content.ending.title)}</button>` : ''}
+        ${view.pageRevealed ? `<button type="button" id="act3-tab-page3" aria-pressed="${String(tab === 'page3')}">${escapeHtml(content.page.title)}</button>` : ''}
+      </div>
+      ${tab === 'ending' && view.ended ? `
+        <section class="act3-card" aria-label="${escapeHtml(content.ending.title)}">
+          <h2>${escapeHtml(content.ending.title)}</h2>
+          ${content.ending.longer.map(line => `<p>${escapeHtml(line)}</p>`).join('')}
+          <p id="act3-season-line">${escapeHtml(seasonLine)}</p>
+          <div class="act3-controls">
+            ${!view.pageRevealed ? `<button type="button" id="act3-page3-btn" class="act3-primary">${escapeHtml(content.page.button)}</button>` : `<button type="button" id="act3-view-page3" class="act3-primary">Read Page 3</button>`}
+          </div>
+        </section>
+      ` : tab === 'page3' && view.pageRevealed ? `
+        <section class="act3-card" aria-label="${escapeHtml(content.page.title)}">
+          <h2>${escapeHtml(content.page.title)}</h2>
+          <p>${escapeHtml(content.page.reveal)}</p>
+          <div class="act3-controls" role="group" aria-label="Choose Page 3 reading length">
+            ${readings.map(code => `
+              <button type="button" data-act3-reading="${code}" aria-pressed="${String(code === activeReading)}">
+                ${escapeHtml(content.page.readings[code].label)}
+              </button>
+            `).join('')}
+          </div>
+          <div id="act3-page3-copy" aria-live="polite">
+            ${activeReading === 'original'
+              ? `<blockquote>${escapeHtml(pageData.quote)}</blockquote><p>${escapeHtml(pageData.after)}</p>`
+              : pageData.paragraphs.map(p => `<p>${escapeHtml(p)}</p>`).join('')}
+          </div>
+          <p>${escapeHtml(content.page.note)}</p>
+        </section>
+      ` : `
+        <section class="act3-card">
+          <p><strong>${escapeHtml(content.question)}</strong></p>
+          ${content.opening.longer.map(line => `<p>${escapeHtml(line)}</p>`).join('')}
+          <p id="act3-progress-status" class="act3-status" role="status">${escapeHtml(progressText)}</p>
+          <div class="act3-controls">
+            ${view.canEnd ? `<button type="button" id="act3-end-btn" class="act3-primary">${escapeHtml(content.ending.button)}</button>` : ''}
+            ${view.canRevealPage ? `<button type="button" id="act3-page3-btn" class="act3-primary">${escapeHtml(content.page.button)}</button>` : ''}
+          </div>
+        </section>
+        <div class="act3-grid">
+          ${view.chapters.map(({id, offered}) => {
+            const ch = content.chapters[id];
+            return `
+              <article class="act3-card">
+                <h2>${escapeHtml(ch.title)}</h2>
+                <p>${escapeHtml(ch.place)} · <strong>${offered ? 'Offered' : 'Open to explore'}</strong></p>
+                <p>${escapeHtml(ch.short[0])}</p>
+                <button type="button" data-open-chapter="${id}">${escapeHtml(offered ? 'Play again' : 'Visit chapter')}</button>
+              </article>
+            `;
+          }).join('')}
+        </div>
+      `}
+      <div class="act3-controls">
+        <button type="button" id="act3-back-keeper">${escapeHtml(content.ui.backToKeeper)}</button>
+      </div>
+    `;
+  }
+
+  function close(restoreFocus = true) {
+    ++visit;
+    market.close();
+    seeds.close();
+    route.close();
+    letters.close();
+    if (!dialog.open) return;
+    dialog.close();
+    dialog.replaceChildren();
+    dialog.remove();
+    if (restoreFocus) opener?.focus?.({preventScroll: true});
+    opener = null;
+  }
+
+  async function open(trigger, initialTab = 'story') {
+    if (!actThreeDescriptor.canOpen(round.story, rawStory()) || dialog.open) return;
+    const req = ++visit;
+    scene.stopWalking?.();
+    audio.stopHearing?.();
+    opener = trigger ?? document.activeElement;
+    tab = initialTab;
+    document.body.append(dialog);
+    dialog.innerHTML = '<h1 id="act3-panel-title" tabindex="-1">Act III · Beyond Willow Bridge</h1><p role="status">Opening…</p>';
+    dialog.showModal();
+    dialog.querySelector('#act3-panel-title')?.focus({preventScroll: true});
+    try {
+      await ensureContent();
+    } catch {
+      if (req === visit && dialog.open) {
+        dialog.innerHTML = '<h1 id="act3-panel-title" tabindex="-1">Act III · Beyond Willow Bridge</h1><p role="status">This chapter is still drying. Try again soon.</p><button type="button" id="act3-panel-close">Close</button>';
+      }
+      return;
+    }
+    if (req !== visit || !dialog.open) return;
+    render();
+    dialog.querySelector('#act3-panel-title')?.focus({preventScroll: true});
+  }
+
+  dialog.addEventListener('click', event => {
+    const btn = event.target.closest('button');
+    if (!btn) return;
+    if (btn.id === 'act3-panel-close') return close(true);
+    if (btn.id === 'act3-back-keeper') {
+      close(false);
+      onReturnToKeeper?.();
+      return;
+    }
+    if (!loadedContent) return;
+    if (btn.id === 'act3-tab-story') { tab = 'story'; render(); return; }
+    if (btn.id === 'act3-tab-ending') { tab = 'ending'; render(); return; }
+    if (btn.id === 'act3-tab-page3' || btn.id === 'act3-view-page3') { tab = 'page3'; render(); return; }
+    if (btn.dataset.act3Reading) {
+      reading = btn.dataset.act3Reading;
+      render();
+      return;
+    }
+    if (btn.dataset.openChapter) {
+      const target = chapters[btn.dataset.openChapter];
+      if (!target) return;
+      void target.open(btn);
+      return;
+    }
+    if (btn.id === 'act3-end-btn') {
+      const raw = rawStory();
+      const next = endAct(raw, 'III');
+      if (!next || next === raw) return;
+      round.story = next;
+      farms.changed();
+      refresh();
+      audio.playSound?.(740);
+      tab = 'ending';
+      render();
+      return;
+    }
+    if (btn.id === 'act3-page3-btn') {
+      const raw = rawStory();
+      const next = revealPage(raw, 3);
+      if (!next || next === raw) return;
+      round.story = next;
+      farms.changed();
+      refresh();
+      audio.playSound?.(784);
+      tab = 'page3';
+      render();
+    }
+  });
+
+  dialog.addEventListener('cancel', event => { event.preventDefault(); close(true); });
+
+  return {
+    open,
+    close: () => close(true),
+    refresh: () => { if (dialog.open) render(); },
+    market,
+    seeds,
+    route,
+    letters,
+    active: () => dialog.open || market.active() || seeds.active() || route.active() || letters.active(),
+  };
+}
