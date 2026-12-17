@@ -26,8 +26,8 @@
       "path": "dist/world/clockwork-core.mjs"
     },
     "lasts": {
-      "status": "met",
-      "evidence": "Window sign and trim mirror the mended shop colour and business saved in farm.progress.places (dist/world/core.mjs) while keeping wind drafts visit-local.",
+      "status": "missing",
+      "evidence": "Winding drafts stay inside the box and reset when the lid shuts (clockwork.mjs); shop colour and business reflect farm.progress.places (core.mjs), while Spec 675 separately adds card-mode Pin persistence (round.story.cards).",
       "path": "dist/world/clockwork.mjs"
     }
   }

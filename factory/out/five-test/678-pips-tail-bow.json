@@ -12,7 +12,7 @@
     },
     "handle": {
       "status": "met",
-      "evidence": "Player folds (foldBow), slides ends (slide), swaps Bramble strip or lends her the bow (lend), and tests forward vs reversed notes (bow-core.mjs).",
+      "evidence": "Player folds a copy of the gate strip (foldBow), slides ends (slide), borrows Bramble reference strip (BRAMBLE_STRIP), or lets the magpie borrow one square (lend in bow.mjs), and tests forward vs reversed notes (bow-core.mjs).",
       "path": "dist/world/bow-core.mjs"
     },
     "demonstration": {
@@ -22,7 +22,7 @@
     },
     "different_use": {
       "status": "met",
-      "evidence": "Contrasts palindrome sliding on the player kept 6-bar gate tune against Bramble fixed reference strip (BRAMBLE_STRIP) and lent-bow reversals.",
+      "evidence": "Contrasts palindrome sliding on the player kept gate tune (variable 1-9 square length via readRibbons in ribbon-core.mjs) against Bramble fixed reference strip (BRAMBLE_STRIP) and magpie-lent-square reversals.",
       "path": "dist/world/bow-core.mjs"
     },
     "lasts": {

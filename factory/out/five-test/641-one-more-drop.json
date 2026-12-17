@@ -22,7 +22,7 @@
     },
     "different_use": {
       "status": "met",
-      "evidence": "Incremental short-stir preservation applies uniformly across all five storm repair sites (barn, cafe shop, mill shop, island, boat) and jug sizes.",
+      "evidence": "Incremental short-stir preservation applies uniformly across all five storm repair sites in dist/world/core.mjs (barn, shopA, cottage, shopB, boat) and jug sizes.",
       "path": "dist/world/cauldron-core.mjs"
     },
     "lasts": {

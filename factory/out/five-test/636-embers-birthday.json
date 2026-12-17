@@ -22,8 +22,8 @@
     },
     "different_use": {
       "status": "met",
-      "evidence": "Changing guest counts between 2, 4, and 6 keeps the poured tray intact so the player tests scaling the same batch ratio to a new table size.",
-      "path": "dist/world/birthday.mjs"
+      "evidence": "With round.story.birthday offered after Page 1, Story Loft brings back the paired cloud and star drink recipe in a new context: pouring drinks for the two late ducks at the interval (dist/world/loft.mjs).",
+      "path": "dist/world/loft.mjs"
     },
     "lasts": {
       "status": "met",

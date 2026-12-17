@@ -17,13 +17,13 @@
     },
     "demonstration": {
       "status": "met",
-      "evidence": "Optional Try it with Dot (#garden-help) explains true 0 sightings, skipped dashes, and torn missing notes on a separate sample week.",
+      "evidence": "Optional Try it with Dot (#garden-help) walks through a separate morning-only example card (#garden-example) for the current seasonal week without altering the player chosen plan.",
       "path": "dist/world/garden-book.mjs"
     },
     "different_use": {
       "status": "met",
-      "evidence": "Applies the four observation plans across all four seasonal weeks in content/garden-book.json to compare missed teatime peaks against complete counts.",
-      "path": "dist/world/garden-core.mjs"
+      "evidence": "With round.story.garden offered after Page 1, Story Loft applies the player observation plan in a new context: checking duck-audience sightings across morning, noon, and teatime counts (dist/world/loft.mjs).",
+      "path": "dist/world/loft.mjs"
     },
     "lasts": {
       "status": "met",
