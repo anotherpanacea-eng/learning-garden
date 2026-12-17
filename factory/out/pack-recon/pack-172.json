@@ -1,0 +1,54 @@
+{
+  "inventory_id": "pack-172",
+  "spec": "docs/specs/172-beyond-the-planets.md",
+  "pins": {
+    "main": "2f03f7be78d094cb668219be70e11b3aa0267d1e",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "verdict": "fold",
+  "slice": "Act VI S8/S6 Beyond the Planets at woods (North woods star-watch bench: Sun-planet-galaxy nesting, orbits & gravity vs mass, inverse-square lantern brightness, cosmic light-time strip, star life paths)",
+  "world_home": "woods",
+  "families": [
+    "S8-VI",
+    "S6-VI"
+  ],
+  "topic_ids": [
+    "mt_33RrpbceZE",
+    "mt_5l7iGkf1Tp",
+    "mt_EHuU1ZeUFA",
+    "mt_ZhKuYCbXz1",
+    "mt_aulwq39aj8",
+    "mt_fk33IEGP-T",
+    "mt_lHasFmgvnT",
+    "mt_oLjz18CxDg",
+    "mt_sUVeVXzRuq",
+    "mt_v9uYnIY5-B"
+  ],
+  "five_tests": {
+    "need": {
+      "status": "met",
+      "evidence": "When Bramble insists the brightest star is the biggest and Ember walks to the far end of the bridge—appearing to fade even though Ember's glow never changed—explorers test how brightness scales with distance alongside gravity, mass vs weight, planets, and stellar lifetimes (Spec 172:27).",
+      "path": "docs/specs/172-beyond-the-planets.md"
+    },
+    "handle": {
+      "status": "met",
+      "evidence": "Place worlds on distance-vs-year plots with dwarf-planet tests, test orbital launch speeds around a drawn mountain beside a Moon mass scale, step lanterns 1/2/3 paces away beside square-spread panels, and branch Star Story paths by stellar mass.",
+      "path": "docs/specs/172-beyond-the-planets.md"
+    },
+    "demonstration": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no built world slice yet supplies an optional worked example preserving the child's draft per Spec 666."
+    },
+    "different_use": {
+      "status": "missing",
+      "evidence": "Proposal pack only; companion world slice at woods and revisits (none) are not yet built."
+    },
+    "lasts": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no woods world persistence or next-day neighbour reaction is built yet."
+    }
+  },
+  "open_questions": [
+    "Confirm North woods star-clearing placement and Act VI entry under carrier 'Rehearse and project' (no scheduled later revisits)."
+  ]
+}

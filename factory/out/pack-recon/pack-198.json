@@ -1,0 +1,62 @@
+{
+  "inventory_id": "pack-198",
+  "spec": "docs/specs/198-parts-of-parts.md",
+  "pins": {
+    "main": "2f03f7be78d094cb668219be70e11b3aa0267d1e",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "verdict": "fold",
+  "slice": "Act IV M3 Parts of Parts at cafe (Willowbank café Scaling Bench #cafe/scaling: fractional recipe scaling, double-shaded Field Strips, Share-and-Scoop fraction division, Fit Board common-cut & reciprocal)",
+  "world_home": "cafe",
+  "families": [
+    "M3-IV",
+    "M7-IV"
+  ],
+  "topic_ids": [
+    "mt_09sySPqM9Z",
+    "mt_1PAWhRhpdg",
+    "mt_4Km38F4L-6",
+    "mt_9Y96vxG_LH",
+    "mt_ALUrJpY0cZ",
+    "mt_AabJisinfi",
+    "mt_J339bO7qLe",
+    "mt_K3R0yaHVcx",
+    "mt_TgHxujL81r",
+    "mt_VKW8lOcFaw",
+    "mt_b7T-CjOYUR",
+    "mt_ebPelt-qAl",
+    "mt_gNUE4B3vuk",
+    "mt_gx6KQK5-Kx",
+    "mt_iQYPw8bMfN",
+    "mt_ifPDOYvUqm",
+    "mt_lvaSGHwvQ5",
+    "mt_rCMdwG-YOE"
+  ],
+  "five_tests": {
+    "need": {
+      "status": "met",
+      "evidence": "When six Vadoalto traders stay for supper and the baker scales his four-person oat-cake card to 1 1/2 batches while Pip arrives asking for half a batch—shrinking the amounts and refuting Bramble's claim that multiplying always makes more—learners explore fractional scaling, parts-of-parts area cuts, and fraction division fits (companion 34-47).",
+      "path": "docs/specs/198-parts-of-parts.md"
+    },
+    "handle": {
+      "status": "met",
+      "evidence": "Jump fractional scoops along whole Cup Lines, cut vertical/horizontal Field Strips to count double-shaded area products, predict bigger/smaller outcomes on a Scaling Dial before resizing recipe bars, and measure divisor-bar fits vs flip-and-multiply side by side.",
+      "path": "docs/specs/198-parts-of-parts.md"
+    },
+    "demonstration": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no built world slice yet supplies an optional worked example preserving the child's draft per Spec 666."
+    },
+    "different_use": {
+      "status": "missing",
+      "evidence": "Proposal pack only; companion world slice at cafe and revisits (Act V) are not yet built."
+    },
+    "lasts": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no cafe world persistence or next-day neighbour reaction is built yet."
+    }
+  },
+  "open_questions": [
+    "Confirm Willowbank cafe Scaling Bench placement (distinct from whole-batch recipes) and Act IV entry under carrier 'Pour, combine or pay' (planned revisits: Act V)."
+  ]
+}
