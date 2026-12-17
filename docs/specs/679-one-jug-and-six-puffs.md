@@ -1,6 +1,6 @@
 # 679 · One jug and six puffs
 
-LG-97 · Willowbank first ten minutes · **Draft specification for independent review and build admission — no runtime, save, or deployment changes in this PR.** Game `main` at `e369ed77`, Marble `96a7933754af672e1bfdbf7ecb05c325860c6e0d`. Builds on the D1 investigation ([#648](https://github.com/anotherpanacea-eng/learning-garden/pull/648)) and the paper trial [One jug at the pump](../../factory/out/investigate/one-jug-trial.md) ([#657](https://github.com/anotherpanacea-eng/learning-garden/pull/657)). Related: [658](658-embers-second-helpings.md), [666](666-learning-in-the-world.md), [620](620-world-core-split.md). Fleet card `LG-97` (`backlog/cards/LG-97.json` on `fleet-custody-state` of fleet-coordination), admitted 2026-12-15, stage `build`.
+LG-97 · Willowbank first ten minutes · **Private playtest authorized on December 17 — no runtime, save, or deployment changes in this PR.** Game `main` at `e369ed77`, Marble `96a7933754af672e1bfdbf7ecb05c325860c6e0d`. Builds on the D1 investigation ([#648](https://github.com/anotherpanacea-eng/learning-garden/pull/648)) and the paper trial [One jug at the pump](../../factory/out/investigate/one-jug-trial.md) ([#657](https://github.com/anotherpanacea-eng/learning-garden/pull/657)). Related: [658](658-embers-second-helpings.md), [666](666-learning-in-the-world.md), [620](620-world-core-split.md). Fleet card `LG-97` (`backlog/cards/LG-97.json` on `fleet-custody-state` of fleet-coordination), admitted 2026-12-15, stage `build`.
 
 **Card done-when.** "A player can try and revise a shared trip, use a spare example, skip to the story and transfer to supper. Record playtest evidence and independent review before shipping." This spec covers the design only. **No playtest evidence exists yet.**
 
@@ -204,9 +204,9 @@ The spare jug is `board([{site:'demo-a', water:[1,4], jug:4}, {site:'demo-b', wa
 
 ### 6.1 Where and when
 
-- **Free counter only** (`counter.open('cafe')` without `onSupper`, so `welcome()` is false). The beat qualifies on an order where `anotherTable(order).guests === order.guests − 1`. In `supper.json` `orders` that is `{3,2}` (→ 2×3, six puffs) and `{4,3}` (→ 3×4, twelve puffs). The 4×3 case shows the lesson changing through material alone. Both 2×2 (→ 4×1) and 2×3 (→ 3×2) add a plate, so they don't offer it.
-- **Offer lifecycle in `counter.mjs`.** `ring()` returns `undefined`, so nothing upstream inspects its result. The build adds one call inside the existing `result === 'served'` branch (`:501-512`), guarded by `!welcome()` and the qualifying order: it stores `served = {order, plates: [...draft]}` and shows **Ember needs a plate**. Because free play stays editable after serving, any later `place` or `pass` on that table, **Next**, closing or a new `fresh()` hides the offer and drops `served`. Opening **Help** hides the offer visually while keeping the `served` snapshot intact; **Back** from Help re-shows the offer if `draft` still deep-equals `served.plates`.
-- **The welcome supper is untouched.** That covers the six `sitting` tables, `story.tables`, `openAt`, **Fill all plates**, the cream whiskers (`faces`, `stage.tickle`) and `readSupper`. Whether to offer the beat after welcome table 2 or 5 as well is an owner question (§13). If it were offered, it would never change `story.tables`.
+- **Free counter** (`counter.open('cafe')` without `onSupper`, so `welcome()` is false). The beat qualifies on an order where `anotherTable(order).guests === order.guests − 1`. In `supper.json` `orders` that is `{3,2}` (→ 2×3, six puffs) and `{4,3}` (→ 3×4, twelve puffs). The 4×3 case shows the lesson changing through material alone. Both 2×2 (→ 4×1) and 2×3 (→ 3×2) add a plate, so they don't offer it.
+- **Offer lifecycle in `counter.mjs`.** `ring()` returns `undefined`, so nothing upstream inspects its result. The build adds one call inside the existing `result === 'served'` branch (`:501-512`), guarded by the qualifying order in free play or the matching welcome tables below: it stores `served = {order, plates: [...draft]}` and shows **Ember needs a plate**. Because free play stays editable after serving, any later `place` or `pass` on that table, **Next**, closing or a new `fresh()` hides the offer and drops `served`. Opening **Help** hides the offer visually while keeping the `served` snapshot intact; **Back** from Help re-shows the offer if `draft` still deep-equals `served.plates`.
+- **Welcome supper.** After serving table 2 or 5 (three guests with two each), offer the same optional six-puff puzzle alongside **Next table**. Keep focus on Next and never open the puzzle automatically. Table 6 goes straight to the normal ending. The welcome bell has already credited the table exactly once. Keep it disabled. Let the player use the puzzle’s own bell and practice tray. On leaving, restore the served table, its locked tools and Next. Preserve the six sittings, cream whiskers, Fill all plates and existing resume position. Discard the puzzle on close, advance or farm switch. No new story writes.
 
 ### 6.2 The beat
 
@@ -493,20 +493,15 @@ Record only anonymous observations on the private sheet with the version, fresh 
   - **What if?** and **Last table** are hidden throughout the strip.
   - `round.supper` and farm writes are unchanged by every strip action.
 - **Browser, Chromium — regressions:**
-  - Welcome supper in `test/world-first-page-browser.py:125-170`: the six tables, `story.tables`, **Fill all plates**, cream whiskers, the disabled bell and a synthetic late click are unchanged, and no **Ember needs a plate** appears.
+  - Welcome supper in `test/world-first-page-browser.py`: serve all six, enter and leave the optional puzzle at table 2, skip at 5. Confirm the offer is absent elsewhere, the original bell stays disabled, a late click cannot advance progress, and **Next table**, resume, cream whiskers and **Fill all plates** still work. No puzzle action increments `story.tables` or changes the saved supper.
   - Keyboard-only run, reduced motion, mute.
   - 320, 390 and 820 px samples.
   - `node scripts/build-world-offline.mjs --check` passes, with the four new paths in `runtimePaths`.
 
 Chromium checks don't qualify a physical iPad, Safari, audible speech or VoiceOver, and no check proves learning.
 
-## 13. Open questions and out of scope
+## 13. Private playtest decisions · December 17
 
-1. **Pump.** The trial says “at the pump”, but the live world has none (§2). Should the build stage it at Pip's leak and the Farm stop as here, or does the owner want a drawn pump prop (a new asset, separate review)?
-2. **Welcome supper.** Should the beat also follow welcome table 2 or 5 (3×2), never touching `story.tables`?
-3. **Field vs fallback.** Is the single `trip` object acceptable, or should the build ship the zero-field fallback first?
-4. **Morning hook.** Is one line in `valley.mjs` `make()` acceptable, or should the jug detect a morning some other way?
-5. **Chosen-neighbour step.** The explicit “Who first tomorrow?” step adds one choice after Carry or another trip. The playtest should check that it doesn't interrupt.
-6. **Entry B barn exit.** Should Entry B offer **Mend the barn** (needs a valley → barn-request hook), or rely on **Map** (§4.1)?
+Use Pip’s leak and the Farm stop. Return from the Farm via Map. Offer Ember’s optional puzzle at both matching welcome tables and in free play (§6). Keep the optional neighbour question, the farm’s single trip field and the existing sleep transition (§9). Observe whether this choice interrupts play. Household observations and independent build review are still required before release.
 
 Out of scope: any change to potions, `SITES`, the cauldron jug, the story layer, ending or celebration rules. Also out: new art, timers, scores and stored attempts.
