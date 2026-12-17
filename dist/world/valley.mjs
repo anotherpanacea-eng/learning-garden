@@ -4,6 +4,7 @@ import {attachRiverbank} from './riverbank.mjs';
 import {attachMooring, windowStory} from './mooring.mjs';
 import {envelope, hasArt, millCat, sprite, stamp} from './paint.mjs';
 import {giveToDot} from './reed-core.mjs';
+import {attachJug} from './jug.mjs';
 import {attachGarden} from './garden-book.mjs';
 import {attachLoft} from './loft.mjs';
 import {attachCelebration} from './celebration.mjs';
@@ -168,6 +169,15 @@ export function attachValley(scene, round, farms, library, audio) {
     else open('arrival');
     void counter.open('cafe', () => story.open());
   }, {market, garden, birthday, loft, ending});
+  const jug = attachJug(scene, round, farms, audio, {
+    story: () => story.open(),
+    map() {
+      byId('barn-request').close();
+      if (panel.open) draw('map');
+      else open('map');
+    },
+  });
+  byId('jug-open').onclick = () => jug.open('farm');
   const herons = attachHerons(round, audio, () => story.open());
   const toHeron = byId('heron-open');
   const heron = landmark(scene, 'marsh', marsh.x + 46, marsh.y + 3, 58, '🐦');
@@ -476,6 +486,7 @@ export function attachValley(scene, round, farms, library, audio) {
     const ready = current === next;
     const watching = day.phase === 'dusk' && ready && view !== 'map';
     const dawn = view === 'morning';
+    byId('morning-save').hidden = !dawn || !round.trip || farms.temporary;
     const souvenir = ready && day.phase === 'paper' && day.lantern && day.pennant;
     const folded = view !== 'map' && !watching;
     const carrying = day.phase === 'hang' || day.phase === 'fly';
@@ -546,6 +557,7 @@ export function attachValley(scene, round, farms, library, audio) {
       const changed = advanceDay(round.day, keep ?? day.phase, colour);
       if (!changed) return;
       round.day = changed;
+      if (day.phase === 'dusk' && round.trip) round.trip = {...round.trip, morning: true};
       farms.changed();
       lead();
       refresh();
@@ -631,6 +643,7 @@ export function attachValley(scene, round, farms, library, audio) {
     toReed.textContent = current === marsh ? 'Find the hat' : 'Pack a parcel';
     byId('stop-story').textContent = localStory(current, day);
     toMill.hidden = current?.id !== 'mill';
+    byId('jug-open').hidden = current?.id !== 'farm';
     byId('garden-open').hidden = current?.id !== 'farm';
     byId('loft-open').hidden = current !== cafe;
     byId('market-open').hidden = current !== cafe;
@@ -705,6 +718,7 @@ export function attachValley(scene, round, farms, library, audio) {
     birthday.close();
     counter.close();
     reed.close();
+    jug.close();
     garden.close();
     ending.close();
     loft.close();
@@ -771,8 +785,8 @@ export function attachValley(scene, round, farms, library, audio) {
   lead(round.potion);
   refresh();
   return {
-    nearby, startPaper, moth, herons, marshAt, stopCalls: river.stopCalls,
+    jug, nearby, startPaper, moth, herons, marshAt, stopCalls: river.stopCalls,
     refresh() { reset(); lead(round.potion); refresh(); },
-    get open() { return panel.open || story.active() || herons.active; },
+    get open() { return panel.open || jug.active || story.active() || herons.active; },
   };
 }
