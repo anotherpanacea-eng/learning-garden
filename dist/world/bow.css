@@ -55,6 +55,7 @@
   text-align: center;
   font: bold clamp(.95rem, 2.2vw, 1.15rem)/1.3 Georgia, serif;
 }
+#bow-question { margin: .25em auto; text-align: center; font-weight: 650; }
 #bow-top-bar, #bow-aim, #bow-actions, #bow-magpie-bar, #bow-wag-bar, #bow-tie-choices, #bow-demo-bar {
   display: flex;
   flex-wrap: wrap;

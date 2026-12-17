@@ -1,6 +1,7 @@
 {
   "opening": "Two orders, one jug. Which neighbours fit together?",
-  "prediction": "What will the water do?",
+  "task": "Pick two. Will they fit? Pour to check.",
+  "prediction": "Will it spill, fill the jug or leave room?",
   "tomorrow": "Who should we visit first tomorrow?",
   "orders": [
     ["barn", "boat", "shopB", "cottage", "shopA"],

@@ -9,7 +9,7 @@ import {paintJar} from './birthday-jars.mjs';
 
 const cues = {light: 'Light', hat: 'Hat', bow: 'Bow'};
 const lines = ['That’s my best hat!', 'A boat for a duck!', 'Encore!'];
-const schedules = ['Morning', 'Tea', 'Both', 'All day'];
+const schedules = ['Morning', 'Tea', 'Morning + tea', 'Morning, noon + tea'];
 const counters = ['Stage', 'Tickets', 'Audience', 'Drinks'];
 const markup = `
   <div class="dialog-heading">
@@ -30,6 +30,7 @@ const markup = `
     </div>
     <div>
       <p>“When do I change the light?” asks Dot. Choose two cards to swap them.</p>
+      <p id="loft-goal-now"></p>
       <div class="loft-row" id="loft-cues">${[0,1,2].map(i => `<button data-slot="${i}"></button>`).join('')}</div>
       <p>Give Dot a line. Say it with her if you like.</p>
       <div class="loft-row" id="loft-lines">${lines.map((line,i) => `<button data-line="${i}">${line}</button>`).join('')}</div>
@@ -82,9 +83,11 @@ const markup = `
     <p id="loft-garden"></p>
     <p>Try another lookout time. Only the Garden book changes Dot’s plan.</p>
     <div class="loft-row">${schedules.map((name,i) => `<button data-plan-id="${i}">${name}</button>`).join('')}</div>
+    <p>Tap the counts Dot wrote on day one. How many times did she check?</p>
     <table><caption>Ducks at rehearsal</caption>
       <thead><tr><th>Day</th><th>Morning</th><th>Noon</th><th>Tea</th></tr></thead>
       <tbody aria-live="polite"></tbody></table>
+    <p id="loft-counts" role="status"></p>
     <details><summary>Show me the difference</summary>This example uses the Morning plan. At the first morning check Dot saw zero ducks. With only morning checks, the dash at tea means nobody checked. On day two the morning note blew away. A question mark means she looked but lost the count.</details>
   </section>
   <section hidden>
@@ -98,11 +101,11 @@ const markup = `
       <h3 id="loft-late-title" tabindex="-1">Ember’s card · one batch for a pair</h3>
       <p id="loft-late-words"></p>
       <p id="loft-fold" hidden><span aria-hidden="true"><i></i><i></i><i></i></span>Dot folds your party card so only one of its three batches shows.</p>
-      <p>One batch is 100 mL of cloud-water and 150 mL of star-water, in separate jars.</p>
       <details><summary>What about all six ducks?</summary>
         Three pairs need three batches. Cloud-water takes 100 + 100 + 100 = 300 mL.
         Star-water takes 150 + 150 + 150 = 450 mL. The late pair needs just one batch.
       </details>
+      <p id="loft-recipe">For two ducks · Cloud 100 mL · Star 150 mL</p>
       <div class="loft-row" id="loft-jars">${['cloud', 'star'].map(kind => `
         <div class="loft-jar">
           <strong>${kind === 'cloud' ? 'Cloud-water' : 'Star-water'}</strong>
@@ -171,6 +174,8 @@ export function attachLoft(scene, round, farms, refresh, audio) {
       get('dot-note').textContent = '';
     }
     function renderGoals() {
+      const goal = stageGoals.find(item => item.id === goalId);
+      get('goal-now').textContent = goal ? 'Goal · ' + goal.label : '';
       each('[data-goal-id]', b => b.setAttribute('aria-pressed', String((b.dataset.goalId || null) === goalId)));
     }
     function renderSketchNote(inDemo = false) {
@@ -220,6 +225,7 @@ export function attachLoft(scene, round, farms, refresh, audio) {
         clearFeedback();
       }
       direct();
+      if (goalId) get('goal-now').scrollIntoView({block: 'nearest'});
     });
     each('[data-line]', (b,i) => b.onclick = () => { line = i; direct(); });
     function later(ms, fn) { timers.push(setTimeout(fn, ms)); }
@@ -276,11 +282,13 @@ export function attachLoft(scene, round, farms, refresh, audio) {
     get('check').onclick = () => {
       triedSelf = true;
       get('check-note').textContent = checkStageOrder(order, goalId, {magpie}).summary;
+      get('check-note').scrollIntoView({block: 'nearest'});
     };
     get('goal-toggle').onclick = () => {
       goalsOpen = !goalsOpen;
       get('goals').hidden = !goalsOpen;
       get('goal-toggle').setAttribute('aria-expanded', String(goalsOpen));
+      if (goalsOpen) get('goals').scrollIntoView({block: 'nearest'});
     };
     each('[data-goal-id]', b => b.onclick = () => {
       goalId = b.dataset.goalId || null;
@@ -289,6 +297,7 @@ export function attachLoft(scene, round, farms, refresh, audio) {
     });
     get('ask-dot').onclick = () => {
       get('dot-note').textContent = dotHelpPrompt({triedSelf, goalId, magpie}).text;
+      get('dot-note').scrollIntoView({block: 'nearest'});
     };
     get('magpie').onclick = () => { magpie = !magpie; clearFeedback(); direct(); };
     function invite() {
@@ -315,10 +324,13 @@ export function attachLoft(scene, round, farms, refresh, audio) {
     // Fresh props for each visit. The counters never make offers.
     const coins = [];
     get('market').textContent = given.includes('market') ? '“I saw your idea at the market,” says Dot. “Try this ticket.”' : '';
-    function pay() {
+    function pay(reveal = true) {
       const total = coins.reduce((sum,n) => sum+n, 0);
       get('dish').textContent = coins.length ? coins.join(' + ') + ' = ' + total + '¢. ' +
-        (total === 4 ? '“Just right!” The baker takes her seat.' : 'With the ticket that makes ' + (total+6) + '¢.') : 'The dish is empty.';
+        (total === 4 ? '“Just right!” The baker takes her seat.' : 'With the ticket that makes ' + (total+6) + '¢. ' +
+        (total > 4 ? 'Over a dime! Take one back. Could smaller coins help?' : 'Under a dime. Which coin gets you closer?')) :
+        'The dish is empty. Will the ticket and your change add up to a dime?';
+      if (reveal) get('dish').scrollIntoView({block: 'nearest'});
       get('undo').disabled = !coins.length;
     }
     each('[data-coin]', b => b.onclick = () => { coins.push(Number(b.dataset.coin)); pay(); });
@@ -329,7 +341,7 @@ export function attachLoft(scene, round, farms, refresh, audio) {
       if (!coins.length && document.activeElement === get('undo')) dialog.querySelector('[data-coin]').focus();
       pay();
     };
-    pay();
+    pay(false);
 
     // Spec 674. Pip buys a bun with a dime and the player checks the baker's
     // change. Its own dish, separate from the ticket dish, gone on leaving.
@@ -392,6 +404,7 @@ export function attachLoft(scene, round, farms, refresh, audio) {
     };
     get('bun-check').onclick = () => {
       bunReplyEl.textContent = bunReply(purse);
+      bunReplyEl.scrollIntoView({block: 'nearest'});
       if (bunReplyEl.textContent.includes('thanks')) audio.playSound(523, 784, .24, 'pluck');
     };
     get('bun-next').onclick = () => serve(bunAt + 1);
@@ -432,15 +445,29 @@ export function attachLoft(scene, round, farms, refresh, audio) {
     get('garden').textContent = given.includes('garden') ?
       'Dot opens your Garden book. “Let’s use your plan for the ducks.”' : 'Dot starts with a morning check.';
     function look(index) {
+      get('counts').textContent = '';
       each('[data-plan-id]', (b,i) => b.setAttribute('aria-pressed', index === i));
       const week = [[0,2,6],[null,3,4]];
       dialog.querySelector('tbody').innerHTML = week.map((row,d) =>
         '<tr><th scope="row">' + (d+1) + '</th>' + row.map((_,t) => {
           const {state,count} = sighting(week,plans[index],d,t);
+          if (d === 0 && state === 'seen') {
+            const time = ['Morning', 'Noon', 'Tea'][t];
+            return '<td><button aria-pressed="false" aria-label="' + time + ', ' + count + ' seen">' + count + ' seen</button></td>';
+          }
           return state === 'seen' ? '<td>' + count + ' seen</td>' :
             state === 'lost' ? '<td>? Lost</td>' : '<td>– No check</td>';
         }).join('') + '</tr>').join('');
     }
+    dialog.querySelector('tbody').onclick = event => {
+      const cell = event.target.closest('button');
+      if (!cell) return;
+      cell.setAttribute('aria-pressed', String(cell.getAttribute('aria-pressed') !== 'true'));
+      const marked = dialog.querySelectorAll('tbody button[aria-pressed=true]');
+      const zero = [...marked].some(b => b.textContent === '0 seen');
+      get('counts').textContent = marked.length + (marked.length === 1 ? ' check' : ' checks') +
+        ' marked.' + (zero ? ' Dot looked and saw no ducks. That counts as a check.' : '');
+    };
     each('[data-plan-id]', (b,i) => b.onclick = () => look(i));
     look(plan);
 
@@ -495,11 +522,17 @@ export function attachLoft(scene, round, farms, refresh, audio) {
       for (const id of ['batch', 'clear', 'serve', 'ember']) get(id).disabled = guided;
       get('clear').disabled ||= !mix.cloud && !mix.star;
     }
+    function revealCorrection() {
+      // A tap may centre the Serve button and leave the recipe above the phone.
+      get('recipe').scrollIntoView({block: 'nearest'});
+      reply.scrollIntoView({block: 'nearest'});
+    }
     function change(next) {
       reply.classList.remove('filled');
       reply.textContent = '';
       if (!next) {
         reply.textContent = 'A whole batch won’t fit. Both portions must fit, so nothing went in.';
+        revealCorrection();
         return;
       }
       const focus = document.activeElement;
@@ -534,6 +567,7 @@ export function attachLoft(scene, round, farms, refresh, audio) {
       const check = checkTray(mix, lateGuests);
       reply.classList.toggle('filled', check.matches);
       reply.textContent = lateReply(check);
+      revealCorrection();
       if (check.matches) audio.playSound(523, 784, .24, 'pluck');
     };
     // Ember's example uses its own tray. Leaving it puts the player's jars back.

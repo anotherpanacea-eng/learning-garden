@@ -1,0 +1,31 @@
+{
+  "id": "SLICE-BUILD-town",
+  "type": "SLICE-BUILD",
+  "tier": "A",
+  "batch": "willowbank-teaching",
+  "inputs": {
+    "pins": {
+      "main": "8bca5a741f36a69f61eae411636cd16327362a8b"
+    },
+    "files": [
+      "dist/world/loft.mjs",
+      "dist/world/orchard.mjs",
+      "dist/world/birthday.mjs"
+    ],
+    "seat": "Codex with Opus and Neon High review",
+    "brief": "LG-102. Restore the visible teaching cues with sound off. Loft · Ask Dot, Loft · Tickets and the bun, Market, Birthday and late ducks, Loft · Audience."
+  },
+  "output": "dist/world/loft.mjs",
+  "checks": [
+    "Bring Dot’s answer into view immediately. Leave the chosen goal in one line next to the cards. Keep focus on the control that asked.",
+    "Place feedback beside the coin dish. Ask whether the total is above or below a dime and let the child revise before showing an example.",
+    "Keep the price and payment together. Add a jump to the purse like the one in Dot’s book.",
+    "Repeat the small recipe above the jars and keep it beside the correction. Keep Ember’s example on its own tray.",
+    "Name the sampled times. Let the player point to the two or three cells that support their choice."
+  ],
+  "accept": "Check the visible goal, player action and response on a small phone. Keep examples separate from the player’s own work and retain offline play.",
+  "forbid": [
+    "Scoring or changing saved progress",
+    "Requiring speech, revealing solutions before an attempt or adding new recordings"
+  ]
+}

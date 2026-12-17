@@ -230,6 +230,8 @@ export function attachBow(round, farms, audio, onBowChanged) {
     playArea.hidden = false;
     demoBar.hidden = true;
     renderStripInto(stripEl, copy, true);
+    document.getElementById('bow-question').textContent = folded
+      ? 'Try another guess, then fold again.' : 'Which colour will match? Guess, then fold.';
     foldedEl.hidden = !folded;
     if (folded && lastFold) renderFoldView(lastFold, foldedEl);
 

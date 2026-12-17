@@ -30,6 +30,8 @@ def arrive(page):
 
 def compact_inputs(browser, origin):
     page = browser.new_page(viewport={'width': 568, 'height': 320}, is_mobile=True, has_touch=True, service_workers='block')
+    probe = runpy.run_path(str(Path(__file__).with_name('world-voice-browser.py')))['PROBE']
+    page.add_init_script(probe + "__voiceProbe.voices = [{name:'Local',lang:'en-US',localService:true}];")
     farm['begin'](page, origin)
     farm['explore'](page)
     arrive(page)
@@ -46,6 +48,12 @@ def compact_inputs(browser, origin):
     expect(page.get_by_role('button', name='Above the loaf', exact=True)).to_be_focused()
     expect(kept).to_be_hidden()
     tap(page, 'Requests')
+
+    tap(page, 'Help')
+    page.locator('#quay-hear').tap()
+    spoken = page.evaluate('__voiceProbe.spoken.at(-1).text')
+    assert title.inner_text() in spoken and page.locator('#quay-feedback').inner_text() in spoken
+    tap(page, 'Back')
 
     # A press that began in practice cannot deliver the live request on release.
     cdp = page.context.new_cdp_session(page)
@@ -73,6 +81,7 @@ def compact_inputs(browser, origin):
     expect(kept).to_be_visible()
     page.touchscreen.tap(*next_spot)
     expect(title).to_have_text('Below the moon')
+    expect(page.locator('#quay-feedback')).to_contain_text('Tap the window below the moon')
     page.close()
 
 

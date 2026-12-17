@@ -50,6 +50,7 @@ export function attachJug(scene, round, farms, audio, exits) {
           </div>
         </div>
         <div id="jug-choices">
+          <p id="jug-task"></p>
           <div id="jug-orders"></div>
           <div id="jug-actions" class="jug-row">
             <button id="jug-pour">Pour</button><button id="jug-carry">Carry</button>
@@ -106,12 +107,11 @@ export function attachJug(scene, round, farms, audio, exits) {
     rows = board(list);
     orders.replaceChildren();
     for (const order of rows) {
-      const {site, jug, marks, units} = order;
+      const {site, jug, marks} = order;
       const b = document.createElement('button');
       b.dataset.site = site;
-      b.setAttribute('aria-label', name(site) + ', ' + marks + ' of ' + jug + ', ' + units + ' of 12 high');
       const label = document.createElement('span');
-      label.textContent = name(site);
+      label.textContent = name(site) + ' ' + marks + '/' + jug;
       b.append(portrait(scene, site), smallJug(order), label);
       b.onclick = () => place(site);
       orders.append(b);
@@ -168,6 +168,7 @@ export function attachJug(scene, round, farms, audio, exits) {
       el('echo').append(copy);
     }
     const state = mode(stack);
+    el('task').textContent = content.task;
     el('pour').disabled = state !== 'pair';
     el('carry').disabled = true;
     el('alone').disabled = state !== 'alone';
@@ -176,10 +177,18 @@ export function attachJug(scene, round, farms, audio, exits) {
     else say(names() + ' in the jug. ' + (state === 'alone' ? 'Who else?' : content.prediction));
   }
 
+  function orderWords({site, marks, jug, units}) {
+    return name(site) + ', ' + marks + ' of ' + jug +
+      (el('guide').hidden ? '' : ', ' + units + ' of 12 high');
+  }
+
   function bar() {
     el('bar').disabled = !!stack.length;
     el('bar').setAttribute('aria-pressed', edge !== null);
     el('ticks').setAttribute('aria-pressed', !el('guide').hidden);
+    for (const b of orders.querySelectorAll('[data-site]')) {
+      b.setAttribute('aria-label', orderWords(row(b.dataset.site)));
+    }
     el('steps').hidden = el('line-bar').hidden = edge === null;
     if (edge !== null) {
       el('level').setAttribute('aria-valuenow', edge);
@@ -223,6 +232,8 @@ export function attachJug(scene, round, farms, audio, exits) {
     el('gap').hidden = !gap;
     el('gap').style.height = percent(gap);
     el('carry').disabled = !!spill;
+    el('task').textContent = spill ? 'Take off an order. Which one could you swap in?' :
+      'Carry the water or try a different pair.';
     const effect = spill ? 'Splash! ' + spill + ' over the rim.' :
       gap ? 'Room for ' + gap + ' more.' : 'Right to the brim!';
     const comparison = edge === null ? '' : ' First order at ' + units[0] + ', bar at ' + edge + '.';
@@ -235,6 +246,7 @@ export function attachJug(scene, round, farms, audio, exits) {
     const {gap, fillers} = alone(rows, stack[0]);
     say((RIM - gap) + ' up, ' + gap + ' spaces left. ' +
       (fillers.length ? 'Two trips work too. Could one more order fit?' : 'Is any order ' + gap + '?'));
+    el('task').textContent = 'Make two trips or keep looking for a match.';
     el('probe').hidden = false;
     el('actions').hidden = true;
     el('keep').focus();
@@ -316,9 +328,11 @@ export function attachJug(scene, round, farms, audio, exits) {
     el('help').focus();
   };
   el('hear').onclick = () => {
-    const list = rows.map(({site, marks, jug}) => name(site) + ', ' + marks + ' of ' + jug);
+    if (!el('example').hidden) return audio.speak(status.textContent);
+    if (!el('choice').hidden) return audio.speak(status.textContent + ' ' + content.tomorrow + ' ' + names() + '. Or not now.');
+    const list = rows.map(orderWords);
     const attempt = stack.length && !status.textContent.startsWith(names()) ? names() + ' in the jug. ' : '';
-    audio.speak(list.join('. ') + '. ' + attempt + status.textContent);
+    audio.speak(attempt + status.textContent + ' ' + el('task').textContent + ' ' + list.join('. ') + '.');
   };
 
   function cancelDrag() {

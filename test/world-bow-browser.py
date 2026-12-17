@@ -127,6 +127,8 @@ def play(page, context, origin):
     page.locator('#choose-farm').tap()
     farm['pick_farm'](page, 'Sunflower')
     dlg = open_gate_bow(page)
+    expect(page.locator('#bow-question')).to_be_visible()
+    expect(page.locator('#bow-question')).to_contain_text('Guess, then fold')
     page.locator('[data-aim="gold"]').tap()
     before_help = strip_colours(page)
     help_btn = page.locator('#bow-help')
@@ -146,6 +148,7 @@ def play(page, context, origin):
     page.locator('#bow-fold').tap()
     expect(page.locator('#bow-status')).to_contain_text('It’s the same both ways!')
     expect(page.locator('#bow-folded .bow-loop')).to_have_count(1)
+    expect(page.locator('#bow-question')).to_contain_text('another guess')
     # Reduced-motion wag takes 1 square, Next square steps the remaining 5 and announces backwards mirror match
     page.locator('#bow-wag').tap()
     expect(page.locator('#bow-status')).to_contain_text('Square 6 unties')

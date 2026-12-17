@@ -110,6 +110,8 @@ Home now opens the world. The Willowbank Library opens the earlier After the Sto
 
 #### Willowbank on December 17
 
+[Teaching with the sound off](https://github.com/anotherpanacea-eng/learning-garden/pull/716#issuecomment-7808915077) keeps directions beside the things children move and brings feedback into view. Pip’s orders show their fractions, the storm song shows its notes and Dot distinguishes a zero from a missed check.
+
 [Both supper tables](https://github.com/anotherpanacea-eng/learning-garden/pull/715#issuecomment-7807866903) show how to make equal groups and keep the order visible as the plates fill.
 
 Try the [Guessing Owl at the Farm and the ribbon box at Bramble’s gate](https://github.com/anotherpanacea-eng/learning-garden/pull/713#issuecomment-7807529476). Tuck a card to find a different problem on return. The gate, Old marsh and Paris archive also offer short conversations. These visits are independent of Act III.

@@ -95,9 +95,12 @@ def play_round(browser, server, origin):
     request = page.get_by_role('dialog', name='Can you mend my barn?')
     expect(request.get_by_role('img', name='One half jug')).to_be_visible()
     assert time.monotonic() - began < 5
+    expect(request.locator('#barn-pictures b')).to_have_text(['2 moonpetals', '1 acorn', 'Half a jug'])
     tap(page, 'Close request')
 
     reach(page, 312, 312, 'Pick a moonpetal')
+    expect(page.locator('#guide-line')).to_contain_text('1 moonpetal')
+    expect(page.locator('#guide-line')).to_contain_text('1 acorn')
     # A petal and an acorn are still missing; the nearer acorn gets the arrow.
     page.wait_for_function('() => window.__worldWalk().pointer?.x === 456')
     expect(page.locator('#round-world-message')).to_contain_text('Picked a moonpetal')
@@ -105,12 +108,14 @@ def play_round(browser, server, origin):
     expect(page.locator('#round-world-message')).not_to_contain_text('Picked')
     tap(page, 'Close request')
     reach(page, 456, 408, 'Pick an acorn')
+    expect(page.locator('#guide-line')).not_to_contain_text('acorn')
     reach(page, 552, 312, 'Pick a moonpetal')
     expect(page.locator('#round-world-message')).to_contain_text('Picked a moonpetal')
     page.emulate_media(reduced_motion='reduce')
     reach(page, 360, 408, 'Open the cauldron')
     panel = page.get_by_role('dialog', name='Cauldron')
     expect(panel).to_be_visible()
+    expect(panel.locator('#recipe-pictures b')).to_have_text(['2 moonpetals', '1 acorn', 'Half a jug'])
     expect(page.locator('#round-world-message')).not_to_contain_text('Picked')
     mute = panel.get_by_role('button', name='Mute world sounds')
     mute.tap()

@@ -1,0 +1,32 @@
+{
+  "id": "SLICE-BUILD-river",
+  "type": "SLICE-BUILD",
+  "tier": "A",
+  "batch": "willowbank-teaching",
+  "inputs": {
+    "pins": {
+      "main": "8bca5a741f36a69f61eae411636cd16327362a8b"
+    },
+    "files": [
+      "dist/world/mill.mjs",
+      "dist/world/reed.mjs",
+      "dist/world/quay.mjs",
+      "dist/world/nile-cards.mjs"
+    ],
+    "seat": "Codex with Opus and Neon High review",
+    "brief": "LG-102. Restore the visible teaching cues with sound off. Brook mill, Reed post, Nuria’s frame, Les Saules, Nile cards."
+  },
+  "output": "dist/world/mill.mjs",
+  "checks": [
+    "Print “Start at 0. Count the spaces.” Show the current cut as a length. Let the player work out the gap and predict whether it will hold.",
+    "Label the moving number “My clip”. After an attempt, show both readings together. Keep the initial measurement a puzzle.",
+    "Add “Each step is 50 cm.” Keep the player’s frame reading beside that scale and ask what lies inside.",
+    "Keep the action with each parcel. “Tap the window above the flower.” Practice should speak the result as well as the address.",
+    "Read the current object, question and available choices. On a return, read only the selected strips and their reasons. Keep more than one defensible interpretation."
+  ],
+  "accept": "Check the visible goal, player action and response on a small phone. Keep examples separate from the player’s own work and retain offline play.",
+  "forbid": [
+    "Scoring or changing saved progress",
+    "Requiring speech, revealing solutions before an attempt or adding new recordings"
+  ]
+}
