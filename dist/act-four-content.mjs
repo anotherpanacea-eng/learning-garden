@@ -1,7 +1,7 @@
 // Original finite story from specs352/366 and their named120 sources. Reading and offering are not assessment.
 export const actFourContent={
   "title": "Act IV · The Town Has Two Stories",
-  "question": "The question the town is carrying: Did we make the floods worse, and what should we do now?",
+  "question": "Did we make the floods worse? What should we do now?",
   "hook": "The pages say the town drained the Sponge, and then the floods got worse. Did one cause the other? Everyone has an opinion.",
   "opening": {
     "short": [
@@ -24,9 +24,9 @@ export const actFourContent={
       "The year the Sponge was drained, the apples were wonderful. Five years later came the first big flood. Does that mean one caused the other?"
     ],
     "longer": [
-      "{guide} lays page 1, page 2 and page 4 side by side on the library table. The map with the Sponge. The ledger of floods. The note about the fine harvest. \"Year 22, the Sponge is drained,\" reads Pip. \"Year 27, the biggest flood Hollis ever saw. That's it, then. Solved.\" Bramble, who has followed everyone into the library uninvited, shakes her head. \"Five years apart. My hat and my boots both got wet that year too, and I'll keep saying it: that doesn't mean my hat did it.\" Pip opens his mouth to argue, then shuts it again. She has a point. \"So how *would* we know?\" asks {guide}."
+      "{guide} lays page 1, page 2 and page 4 side by side on the library table. The map with the Sponge. The ledger of floods. The note about the fine harvest. \"Year 22, the Sponge is drained,\" reads Pip. \"Year 27, the highest water Hollis had marked so far. That's it, then. Solved.\" Bramble, who has followed everyone into the library uninvited, shakes her head. \"Five years apart. My hat and my boots both got wet that year too, and I'll keep saying it: that doesn't mean my hat did it.\" Pip opens his mouth to argue, then shuts it again. \"So how *would* we know?\" asks {guide}."
     ],
-    "keeperNote": "Two things happening one after the other is a clue. It is not yet a proof. To argue that one caused the other, you want a reason it could (a mechanism), a pattern that holds more than once, and some way of ruling out other causes, such as wetter years.",
+    "keeperNote": "Which came first? That’s one clue. The order alone can’t tell us what caused the flood. To argue that one caused the other, you want a reason it could (a mechanism), a pattern that holds more than once, and some way of ruling out other causes, such as wetter years.",
     "intro": "Wren keeps Hollis's ledger at the Keeper's Desk. Keep an evidence note there, then bring it to the library table.",
     "hostLabel": "Visit the ledger and the rain gauge",
     "hostHref": "#learn/science/ledger",
@@ -42,7 +42,7 @@ export const actFourContent={
       "\"The bottom corner of my orchard is always wet now,\" says the orchard keeper. \"Reeds are coming up. I never planted reeds.\" She leads everyone down to look. The grass squelches. Three of the oldest apple trees stand with their roots in a shallow puddle that never quite dries, and between them, tall and green and very pleased with themselves, are reeds. Nuria, who is visiting, crouches beside one. \"*Carrizo*,\" she says. \"It only grows where the ground is wet. It's as if the Sponge is trying to come back.\""
     ],
     "keeperNote": "Rain Paths uses invented water tokens and trays. It can compare newly stored tokens and new runoff. It has no river, mill or clock, so it cannot tell us when real floodwater arrives. A model is a way to ask a better question.",
-    "intro": "Rain Paths gives two trays the same new rain. Keep a result there, then bring it down to the orchard.",
+    "intro": "In Rain Paths, two trays get the same rain. Keep a result there and bring it to the orchard.",
     "hostLabel": "Visit Rain Paths",
     "hostHref": "#science/rain",
     "offer": "Offer this rain result",
@@ -59,12 +59,12 @@ export const actFourContent={
     "unreadableWork": "Some earlier rain results cannot be read by this version. They stay in your notes. You can choose another."
   },
   "gazette": {
-    "title": "The newspaper's two explanations, and what other places did",
+    "title": "Two headlines and a trip to the archive",
     "short": [
       "The Gazette prints two headlines. They can't both be right. Or can they? The archive shows what other places did."
     ],
     "longer": [
-      "The *Willowbank Gazette* comes out with two headlines side by side, because the librarian, who edits it, could not decide between them: JUST A BAD STORM, SAYS MILLER and WE MADE IT WORSE, SAYS LIBRARIAN. Pip reads both twice. \"They can't both be right,\" he says. \"Maybe they can,\" says {guide}. \"A bit.\" Then the librarian opens the Travelers' Archive. \"Willowbank isn't the first town to have this argument,\" they say. \"Let's see what other places decided, and what happened after. Real places. Real floods.\""
+      "The *Willowbank Gazette* comes out with two headlines side by side, because the librarian, who edits it, could not decide between them: JUST A BAD STORM, SAYS MILLER and WE MADE IT WORSE, SAYS LIBRARIAN. Pip reads the left headline, then the right. He tries them the other way round. \"They can't both be right,\" he says. \"Maybe they can,\" says {guide}. \"A bit.\" Then the librarian opens the Travelers' Archive. \"Willowbank isn't the first town to have this argument,\" they say. \"Let's see what other places decided, and what happened after. Real places. Real floods.\""
     ],
     "keeperNote": "The archive's packs are real history, with sources. Paris measured its great flood of 1910 and studied it. Valencia moved its whole river after 1957. The Netherlands, famous for its dikes, chose in many places to give its rivers more room.",
     "intro": "The Travelers' Archive holds a real photograph from Paris in 1910. Keep a reply there, then bring it to the library.",
@@ -167,7 +167,7 @@ export const actFourContent={
       }
     ],
     "prompt": "Which plan would you keep for Willowbank?",
-    "worryPrompt": "If something about it worries you, add the worry. Good plans have worries.",
+    "worryPrompt": "You can pick one thing that worries you, or choose No worry for now.",
     "keepHeading": "Keep a plan for Willowbank",
     "noWorry": "No worry for now",
     "keep": "Keep this plan",
@@ -190,7 +190,7 @@ export const actFourContent={
     "mind": {
       "orchard": {
         "speaker": "The orchard keeper",
-        "line": "I thought the model could tell us when the mill would flood. It only counts water in trays. I've changed my mind about what it tells us."
+        "line": "I thought the trays could tell me when the mill would flood. I’ve changed my mind. They tell me how much water is in the trays. I still need to watch the brook."
       },
       "account": {
         "speaker": "Pip",
@@ -198,7 +198,7 @@ export const actFourContent={
       },
       "fallback": {
         "speaker": "The librarian",
-        "line": "I thought we had to choose between certainty and doing nothing. We can keep a plan and write down what we still need to know."
+        "line": "I thought we had to wait until we knew everything. We can keep a plan now and write down what we still need to find out."
       }
     },
     "guide": [
@@ -215,7 +215,7 @@ export const actFourContent={
       "Nobody agrees about everything. But the map on the meeting board has new pencil on it now."
     ],
     "longer": [
-      "The meeting goes late. Nobody agrees about everything, and nobody pretends to. But somebody changed their mind tonight because of something they found out, and said so out loud, which takes nerve. By the time the lanterns are lit, the old map on the meeting board has new pencil on it: a line here, a question mark there, a small drawing of a reed. It isn't the same map it was this morning.",
+      "The meeting goes late. Nobody agrees about everything, and nobody pretends to. Somebody told the whole room what they’d found out and why it changed their mind. By the time the lanterns are lit, the old map on the meeting board has new pencil on it: a line here, a question mark there, a small drawing of a reed. It isn't the same map it was this morning.",
       "\"That's what Hollis's pages were for,\" says {guide} on the walk home. \"I think.\""
     ],
     "seasons": {

@@ -6,7 +6,7 @@ export const circuitCopy={
  help:"Follow the labels, not a line's position on the page. The bulb's side and tip are different contacts. Try one cell end at each bulb contact. Two wires meeting at the same contact can leave the filament out. In this little model, wire crossings join only at the labeled nodes. Change one connection, look at the new arrangement, and change it back whenever you like.",
  talk:'What changed when you removed one link? Can two different arrangements make the same bulb glow?',
  status:{
-  open:{title:'Open path: model bulb off',text:'Our connections do not make a complete path through the filament from one cell end to the other. Add or remove a connection and compare.'},
+  open:{title:'Open path: model bulb off',text:'The path from one end of the cell through the filament to the other end has a gap. Add or remove a connection. What changed?'},
   glow:{title:'Complete path: model bulb glows',text:'These connections include both bulb contacts and the filament in a path between the two cell ends. This filament bulb also works with the cell ends reversed.'},
   bypass:{title:'Glow model paused: a wire path bypasses the filament',text:'These wires join the cell ends without going through the filament. Our simple model does not calculate this arrangement. Leave exactly two links: cell + to one bulb contact and cell − to the other.'}
  },

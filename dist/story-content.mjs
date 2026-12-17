@@ -13,7 +13,7 @@ export const entrances = [
     start: 'creature-trail',
     ending: {
       title: 'A quiet place by the flower',
-      body: 'Pip and Dot pause by the blue flower. Luma, their imaginary winged neighbor, settles under a leaf. There is room here for another small adventure.',
+      body: 'Pip and Dot pause by the blue flower. Luma, their imaginary winged neighbor, settles under a leaf. Dot tries the next leaf for size.',
       projectTitle: 'Make a paper trail',
       project: 'If you like, draw a garden on paper. Add a starting spot, a resting place for Luma, and a trail of dots or arrows between them. Invite someone to follow your trail with a finger.'
     }
@@ -37,7 +37,7 @@ export const entrances = [
     start: 'shelter-test',
     ending: {
       title: 'A corner for new ideas',
-      body: 'Pip clears a space for shelter ideas. Dot hangs up a sign: “Small creatures, large imaginations.” A paper plan can be the beginning of something new.',
+      body: 'Pip clears a space for shelter ideas. Dot hangs up a sign: “Small creatures, large imaginations.” Pip measures the doorway. Dot measures the view.',
       projectTitle: 'Design a paper hideaway',
       project: 'If you like, draw or fold a paper shelter for a make-believe creature. Choose a tall doorway, a wide roof, or a shape of your own. Add one feature you want to try, and tell someone what it is for. No water test is needed.'
     }
@@ -61,7 +61,7 @@ export const storyNodes = {
     id: 'creature-observe', entrance: 'creature', type: 'task', subject: 'Science',
     title: 'Luma’s leaf wings',
     body: 'Pip watches Luma. In a bright patch, Luma opens its wings. In the shade, it closes them. Pip sees the same thing happen twice. Dot writes it down. “A beetle-sized notebook is mostly margin.”',
-    guide: '{guide} says, “We can say what Pip saw without claiming we know why.”',
+    guide: '{guide} says, “What did Pip see? We can save the why for later.”',
     prompt: 'Which sentence matches Pip’s observations?',
     kind: 'choice',
     choices: ['Every creature closes its wings whenever it moves into shade', 'Luma opened its wings in the bright patch and closed them in shade', 'Luma can never open its wings at all while it is in shade'],
@@ -74,7 +74,7 @@ export const storyNodes = {
   'creature-project': {
     id: 'creature-project', entrance: 'creature', type: 'project', subject: 'Design',
     title: 'A trail of your own',
-    body: 'Pip offers a blank piece of pretend map. Dot suggests a resting place with a very small welcome mat.',
+    body: 'Pip points to a blank corner of the pretend map. Dot suggests a resting place with a very small welcome mat.',
     guide: '{guide} says, “You can imagine a route here, or save the idea for later.”',
     prompt: 'Want to make one on paper? Draw a starting spot and a resting place for Luma. Join them with dots or arrows. Someone can follow the route with a finger. You can simply continue if you prefer.',
     talk: 'What could make your route easy for someone else to follow?',

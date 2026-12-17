@@ -266,7 +266,7 @@ def responsive_and_unseen(browser,base):
 
 def main():
     server=host.Server(('127.0.0.1',0),host.functools.partial(host.Quiet,directory=str(host.ROOT/'dist')))
-    host.threading.Thread(target=server.serve_forever,daemon=True).start();base=f'http://127.0.0.1:{server.server_port}/'
+    host.threading.Thread(target=server.serve_forever,daemon=True).start();base=f'http://127.0.0.1:{server.server_port}/library.html'
     print('Artifacts: '+str(OUT),flush=True)
     try:
         with host.sync_playwright() as pw:

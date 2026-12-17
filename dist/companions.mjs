@@ -1,8 +1,8 @@
 // Original fictional companions. Preferences are device-local; no learner identity is requested.
 export const guides=[
- {id:'mira',name:'Mira',pronouns:'she/her',description:'A young woman with a sketchbook full of questions.',hello:'I brought my sketchbook. The storm seems to have brought us a mystery.',color:'#da8d8d'},
+ {id:'mira',name:'Mira',pronouns:'she/her',description:'A young woman with a sketchbook full of questions.',hello:'I brought my sketchbook. The storm brought a mystery.',color:'#da8d8d'},
  {id:'rowan',name:'Rowan',pronouns:'he/him',description:'A young man who likes making things and changing his mind.',hello:'I have a pencil, three ideas, and absolutely no idea where my other sock went.',color:'#abc4da'},
- {id:'ari',name:'Ari',pronouns:'they/them',description:'Keeps a pocket full of odd pebbles and odder questions.',hello:'Every good discovery starts with noticing something. What caught your eye?',color:'#bdb3d6'}
+ {id:'ari',name:'Ari',pronouns:'they/them',description:'Keeps a pocket full of odd pebbles and odder questions.',hello:'I found a pebble with a stripe all the way round. What caught your eye?',color:'#bdb3d6'}
 ];
 export const avatars=[
  {id:'fern',name:'Fern',description:'A girl in a gold coat',kind:'girl',skin:'#d69d78',hair:'#392c28',coat:'#e9b84a'},

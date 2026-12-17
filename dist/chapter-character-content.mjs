@@ -30,7 +30,7 @@ const study={
     {
       "id": "toad",
       "title": "Toad · outward behavior and inward wishes",
-      "context": "Compare a promise, private performance, public replies and later pressure. The narrator’s “altered Toad” sentence can itself be interpreted in context.",
+      "context": "Compare the promise, the private performance, the public replies and the pressure that follows. How do you read the narrator’s words “altered Toad” in that light?",
       "claimIds": [
         "toad-public",
         "toad-admire",

@@ -13,7 +13,7 @@ export const ERRAND_ROOMS=freeze({
  // Thread 1 · the gathering: groups, shares, fractions, batches, budgets.
  '#cafe/groups':freeze({onward:freeze([
   e('groups-to-ribbons','#post/groups','Bundle Bramble’s ribbons','Bramble’s gate ribbons are still knotted from the storm. {guide} thinks the same equal groups would bundle them, with ribbons in place of bites.'),
-  e('groups-to-sharing','#cafe/sharing','Pack picnic parcels','The neighbors who helped after the storm are owed a picnic. This time one loaf has to be cut into equal shares, not handed out in groups.'),
+  e('groups-to-sharing','#cafe/sharing','Pack picnic parcels','A picnic for the neighbors who helped after the storm. Cut equal shares from one loaf instead of handing things out in groups.'),
  ])}),
  '#cafe/sharing':freeze({onward:freeze([
   e('sharing-to-trail','#cafe/fractions','Place the ribbon flag','A ribbon for the gathering needs its flag in the right spot. {guide} wonders if equal shares can tell us where three quarters of a ribbon ends.'),

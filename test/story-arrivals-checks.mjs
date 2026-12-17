@@ -107,7 +107,7 @@ export function runChecks(){
   const limited=waitingNotebook();limited.syntheticPadding='';const proposed=copy(limited);ok(chooseStoryArrival(proposed,'letter'));const rawSize=Buffer.byteLength(JSON.stringify(proposed,null,2));limited.syntheticPadding='x'.repeat(MAX_IMPORT_BYTES-rawSize-32);const raw=copy(limited);ok(chooseStoryArrival(raw,'letter'));ok(recoveryFitsProgressLimits(raw));eq(exportable(raw),false);refuse(limited,()=>chooseStoryArrival(limited,'letter',{canExport:exportable}),'actual pretty report alone refuses');
   const huge=waitingNotebook();huge.syntheticPadding='x'.repeat(MAX_IMPORT_BYTES);refuse(huge,()=>chooseStoryArrival(huge,'letter'),'raw full-notebook capacity');
  }
- eq(C.choices.map(x=>x.id),choices);eq(C.label,'Story · Willowbank is an invented town');const words=JSON.stringify(C);ok(!words.includes('Hollis')&&!words.includes('Bonjour')&&!words.includes('¡'));ok(!words.includes('get worse'));ok(C.choices.find(x=>x.id==='letter').longer.join(' ').includes('Years without an entry are not measured zero'));
+ eq(C.choices.map(x=>x.id),choices);eq(C.label,'Story · Willowbank is an invented town');const words=JSON.stringify(C);ok(!words.includes('Hollis')&&!words.includes('Bonjour')&&!words.includes('¡'));ok(!words.includes('get worse'));ok(C.choices.find(x=>x.id==='letter').longer.join(' ').includes('A blank year doesn’t tell us how high the water rose. It doesn’t mean zero'));
  console.log(`Story arrivals: ${n} independent eligibility, context, real-source and atomic preservation checks passed.`);
 }
 if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href)runChecks();

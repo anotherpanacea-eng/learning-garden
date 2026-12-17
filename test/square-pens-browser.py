@@ -69,7 +69,7 @@ def main():
  class Quiet(http.server.SimpleHTTPRequestHandler):
   def log_message(self,*args):pass
  server=http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(Quiet,directory=str(ROOT/'dist')))
- threading.Thread(target=server.serve_forever,daemon=True).start();base=f'http://127.0.0.1:{server.server_port}/'
+ threading.Thread(target=server.serve_forever,daemon=True).start();base=f'http://127.0.0.1:{server.server_port}/library.html'
  try:
   with sync_playwright()as pw:
    browser=pw.chromium.launch(headless=True,executable_path=os.environ.get('CHROME_PATH','/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'))
@@ -198,7 +198,7 @@ def main():
    old=p.locator('[data-sp-action=a-more]').element_handle();action(p,'a-more');old.evaluate('e=>e.click()');ok(dimensions(p)==[4,4],'detached old control cannot change a newer material');p.reload(wait_until='networkidle');ready_parent(p);enter(p);ok(dimensions(p)==[3,4],'reload resets only local paper material')
    p.locator('#explorer-switch').click();p.locator('[data-select-explorer="explorer-2"]').click();p.locator('[data-square-pens-entry]').wait_for();enter(p);ok(dimensions(p)==[3,4],'second explorer receives separate local material')
    reset_anchor=p.locator('footer a[href="#learn/math/equality"]').element_handle()
-   p.goto(base+'#notes');p.locator('#reset').click();p.locator('#confirm-reset').click();p.wait_for_function('location.hash==="#home"')
+   p.goto(base+'#notes');p.locator('#reset').click();p.locator('#confirm-reset').click();p.wait_for_function('location.hash==="#home"');p.locator('dialog.welcome-film[open] [data-film-skip]').click()
    p.goto(base+'#workshop/copy-frame');p.locator('[data-square-pens-entry]').wait_for();enter(p);ok(dimensions(p)==[3,4],'actual reset clears paper material');retired_anchor(p,reset_anchor)
    # Focused phone/landscape samples, not whole-journey repetition.
    for width,height in [(320,1000),(1024,768)]:

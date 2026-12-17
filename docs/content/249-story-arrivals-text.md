@@ -10,7 +10,7 @@ Invitation: **Where shall we join the story?**
 
 Heading: **Where shall we join the story?**
 
-> Willowbank is an invented town. Choose a beginning to look at. Nothing changes until you choose Join this story.
+> Willowbank is an invented town. Try a beginning. Your notebook stays as it is until you choose Join this story.
 
 Choice labels and card lines:
 
@@ -28,13 +28,13 @@ Preview note: **This is a preview. Your notebook has not changed.**
 
 Short:
 
-> The rain has stopped in Willowbank. The neighbors need a hand, and Pip has spotted a very wet parcel. You can begin there.
+> The rain has stopped. The neighbors need a hand. Pip has both paws on a very wet parcel.
 
 Longer:
 
 > A storm has passed through Willowbank. There are books to gather, hungry neighbors to feed and things to mend. You can start with a small job, try a game or sit with a longer question.
 >
-> Pip is tugging at something by a flowerpot. Dot is watching him. Whatever it is, it is very wet.
+> By a flowerpot, Pip tugs at something. Dot takes hold of the pot.
 
 Joined notice: **Your story begins with the storm.**
 
@@ -44,13 +44,13 @@ Destination: **Go to the garden**. Replay: **Watch the storm story**.
 
 Short:
 
-> The neighbors have been mending Willowbank, and they have held a welcome-back supper. There is still plenty to do. Pip has a parcel with one dry page: an old map. You can read it and join the town from here.
+> The neighbors have been busy mending Willowbank. The welcome-back supper is over, but there’s still plenty to do. Pip has a parcel with one dry page: an old map. You can read it and join the town from here.
 
 Longer:
 
 > A storm came through Willowbank. It knocked down the footbridge, jammed the mill wheel and scattered library books. The neighbors have been mending ever since, and they held a supper to welcome everyone back. There is still plenty to fix, if you'd like to help.
 >
-> Pip found a wet parcel addressed to the Keeper of the Ways. One page has dried: an old map with a marsh called the Sponge where the orchard is now. The parcel and the supper belong to the story before you came. The map is here for you to read.
+> Pip found a wet parcel addressed to the Keeper of the Ways. One page has dried: an old map with a marsh called the Sponge where the orchard is now. The supper is over. The map is here for you to read.
 >
 > “You're just in time for everything else,” says Pip. The market is coming back, and someone is planning a gathering.
 
@@ -64,15 +64,15 @@ Destination controls: **Read the old map** · **Keep exploring** · **Watch the 
 
 Short:
 
-> You arrive with {courier}, carrying a letter from Vadoalto. Pip has two earlier dry pages: an old map and a flood ledger. The apprentice who wrote the letter would like to compare notes. You can open it, read the earlier pages or visit the Keeper's Desk.
+> You arrive with {courier}, who carries a letter from Vadoalto. Two of Pip’s pages are dry. One is a map and the other is a flood ledger. The apprentice who wrote the letter would like to compare notes. You can open it, read the earlier pages or visit the Keeper's Desk.
 
 Longer:
 
 > You arrive by the river with {courier}, who is carrying a letter to Willowbank from Vadoalto.
 >
-> At the bridge, a fox is waiting with a satchel. “You must be new,” says Pip. “Good. We need new.” He has a parcel addressed to the Keeper of the Ways, and two dry pages. The first is an old map with a marsh called the Sponge where the orchard is now. The second lists seven floods. Several later entries are closer together and higher, but the heights do not rise in every row. Years without an entry are not measured zero. At the bottom: Ask upstream.
+> At the bridge, a fox is waiting with a satchel. “You must be new,” says Pip. “Good. We need new.” He has a parcel addressed to the Keeper of the Ways, and two dry pages. The first is an old map with a marsh called the Sponge where the orchard is now. The second lists seven floods. Several later entries are closer together and higher, but the heights do not rise in every row. A blank year doesn’t tell us how high the water rose. It doesn’t mean zero. At the bottom: Ask upstream.
 >
-> The parcel, the earlier supper and the town's gathering happened before you came. None of that is a job you have to finish first. You can open the letter and read either earlier page when you want to.
+> Pip found the parcel before you came. The town has already held its supper and its gathering. You needn’t start over. You can open the letter and read either earlier page when you want to.
 >
 > {guide} points out the library. “There's a desk there for longer questions. It's open whenever you like.”
 
@@ -87,8 +87,8 @@ Destination controls: **Open the upstream letter** · **Read the old map** · **
 - **Read your arrival recap again**
 - **Before you came**
 - **Earlier pages are here to read. Reading them does not mean you did the earlier jobs.**
-- Inherited Page1 introduction: **Pip has an earlier dry page from the parcel. It is an old map. You can read it now.**
-- Inherited Page2 introduction: **Pip has a second earlier dry page from the parcel. It is a flood ledger. You can read it now.**
+- Inherited Page1 introduction: **The first page from Pip’s parcel is dry. You can read the old map now.**
+- Inherited Page2 introduction: **The second page from Pip’s parcel is dry. You can read the flood ledger now.**
 - Page1 two-page status: **Two pages are dry. The later pages are still drying.**
 - Inherited celebration lead: **This gathering is part of the town's earlier story. You can read it again.**
 - Optional own gathering lead: **That first gathering happened before you came. You can still offer ideas and host a gathering of your own here.**

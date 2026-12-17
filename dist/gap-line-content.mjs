@@ -224,7 +224,7 @@ export const gapLineSource = {
 };
 
 export const gapLineCopy = {
-  "Draft status": "Your ruler or help context changed. Compare when you want to keep this version.",
+  "Draft status": "Your ruler or the help you used has changed. Compare when you want to keep this version.",
   "No-op": "This construction and help context are already recorded. Move the ruler end or change the context before recording another comparison.",
   "Unsupported root": "Earlier Gap Line data are retained in your notes. This format cannot be edited here. Other places are still open.",
   "Unreadable source": "This earlier invitation cannot be opened here. Its original stays in your downloadable notes. Other places are still open.",

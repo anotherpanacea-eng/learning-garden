@@ -1,10 +1,10 @@
 /* Generated for dist/world by scripts/build-world-offline.mjs. */
 const generation = {
-  "fingerprint": "2e389fb1a659073e9b905526f84b905f5428786fbf9e13b23a413247d2c435d8",
+  "fingerprint": "7bf79f496bd822a935ee10e9dd74cebe284db2f1131fbefdc17b24aa25c3117d",
   "assets": [
     [
       "../act-two-content.mjs",
-      "7972c72a89d4251d29085bfdad922787123183a48a6392ec4582fc460e315287"
+      "8f75527f7c2cfa3ebdc2f28e10718514c10322e0b70ff75b893c7090b36594f3"
     ],
     [
       "../assets/town-film-poster.jpg",

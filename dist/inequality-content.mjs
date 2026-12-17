@@ -11,7 +11,7 @@ export function createInequalitySource(family,index){
  const a=family.startsWith('negative')?-2:2,b=3,boundary=(index-1)%5-2;
  const relation=family.endsWith('less')?(index<=5?'lt':'le'):(index<=5?'gt':'ge');
  return {v:1,model:'linear-inequality-v1',id:`inequality-${family}-${index}`,title:`${entry.label} · rule ${index}`,a,b,c:a*boundary+b,relation,
- story:'The surveyor is making a number display for Willowbank. Which marks fit this rule? Draw a line that tells another visitor about all the numbers that fit.',
+ story:'The surveyor needs a number display for Willowbank. Which marks fit this rule? Draw a line to show a visitor every number that fits.',
  notice:'These are rules for any real number, including negative numbers and fractions. They are not counts of objects or safety limits. The drawing shows only part of an endless number line.',
  teaching:[
   'An expression gives a value. An equation says two values are equal. An inequality says one value is less than, greater than, or possibly equal to another.',

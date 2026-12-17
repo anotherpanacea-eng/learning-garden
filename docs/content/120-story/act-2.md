@@ -6,9 +6,9 @@
 
 **Opening** (Continue the story after the supper, or a later visit if paused):
 
-**Short:** The market is coming back, the garden is changing, and it's nearly Ember's birthday. Pip keeps looking at the map.
+**Short:** The market is coming back. The garden is changing. It’s nearly Ember’s birthday. Pip has his nose in the map again.
 
-**Longer:** The storm is something people talk about now, instead of something they're in. The market is coming back, one stall at a time. The garden is changing with the weather. Someone has heard that it's Ember's birthday soon, and Ember has heard them hearing it. Pip has the map in his satchel. Every so often he takes it out and puts his paw on the green patch marked *the Sponge*, where the orchard is now. "Maps can be wrong," says Dot. "This one looks very sure of itself," says Pip.
+**Longer:** The storm is something people talk about now, instead of something they're in. The market is coming back, one stall at a time. The garden is changing with the weather. News of Ember’s birthday has reached the far end of town. Ember is on her way there to make sure. Pip has the map in his satchel. Every so often he takes it out and puts his paw on the green patch marked *the Sponge*, where the orchard is now. "Maps can be wrong," says Dot. "This one looks very sure of itself," says Pip.
 
 **Ending opens when:** the explorer has made a contribution in any three of the four chapters.
 
@@ -113,7 +113,7 @@ Kept: "Your call rings out over the green. The show begins."
 
 **Longer:**
 
-> Willowbank has a celebration, and this time it isn't about mending anything. It's just about being here. There are lanterns and music, a show, Ember's cake and a lot of dancing that the ducks join uninvited. Somewhere in the middle of it, the baker comes over with something in his hand. "Second page," he says. "Came off the windowsill by itself."
+> Willowbank has a celebration, and this time it isn't about mending anything. It's just about being here. There are lanterns and music, a show and Ember’s cake. Nobody asks the ducks to dance. They dance anyway. The baker is holding something out to Dot. "Second page," he says. "Came off the windowsill by itself."
 
 Then the page 2 reveal (companion text, section 3).
 

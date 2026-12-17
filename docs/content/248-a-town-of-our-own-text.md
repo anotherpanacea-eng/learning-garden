@@ -6,11 +6,11 @@ Companion to [spec248](../specs/248-a-town-of-our-own.md). Original project fict
 
 Title **A Town of Our Own**. Label **Story · Willowbank is an invented town**.
 
-Short: “The market is coming back, the garden is changing, and it's nearly Ember's birthday. Pip keeps looking at the map.”
+Short: “The market is coming back. The garden is changing. It’s nearly Ember’s birthday. Pip has his nose in the map again.”
 
-Longer: “The storm is something people talk about now, instead of something they're in. The market is coming back, one stall at a time. The garden is changing with the weather. Someone has heard that it's Ember's birthday soon, and Ember has heard them hearing it. Pip has the map in his satchel. Every so often he takes it out and puts his paw on the green patch marked the Sponge, where the orchard is now. ‘Maps can be wrong,’ says Dot. ‘This one looks very sure of itself,’ says Pip.”
+Longer: “The storm is something people talk about now, instead of something they're in. The market is coming back, one stall at a time. The garden is changing with the weather. News of Ember’s birthday has reached the far end of town. Ember is on her way there to make sure. Pip has the map in his satchel. Every so often he takes it out and puts his paw on the green patch marked the Sponge, where the orchard is now. ‘Maps can be wrong,’ says Dot. ‘This one looks very sure of itself,’ says Pip.”
 
-Start **Join the town gathering**. Reading controls **Short** · **Longer** · **Read this aloud**. Opening replay **Read the town story again**. Hub instruction: “Choose a way to help. Bring an idea back from a game, then offer it here. Small ideas and work done together belong at the gathering.”
+Start **Join the town gathering**. Reading controls **Short** · **Longer** · **Read this aloud**. Opening replay **Read the town story again**. Hub instruction: “Pick a way to help. Bring an idea back from a game and offer it here. A little idea counts. So does one you made together.”
 
 Progress: “Work offered from {n} parts of town.” Before ready: “Bring something from three different parts of town when you want to celebrate. The games stay open.” Ready: “There is something here from three parts of town. The gathering is ready whenever you are.” Button **Celebrate with the town**. Chapter choices **The weekly market**, **Keeping a record**, **Ember's birthday**, **The first show**. Current chapter label **Choose a part of town**. Offered marker **Your idea is here**. It is not a badge or score.
 
@@ -20,9 +20,9 @@ Return links **Back to the town gathering** · **Read the old map again** · **V
 
 ### Market
 
-Short: “The market is back. The orchard keeper has never heard of the marsh on Pip's map. A stall needs a coin idea.”
+Short: “The market is back. The orchard keeper has never heard of the marsh on Pip's map. Can you help a stall with its coins?”
 
-Longer: “The stalls are coming back to the green: bread, honey, string, seeds. The orchard keeper turns Pip's map around twice. ‘Marsh? Under my trees?’ she asks. Pip puts the map down beside a market sign. There are other things to think about today too.”
+Longer: “The stalls are coming back to the green: bread, honey, string, seeds. The orchard keeper turns Pip's map around twice. ‘Marsh? Under my trees?’ she asks. Pip sets the map beside a market sign. A map can tell him where the baker is. It won’t tell him what a loaf costs.”
 
 Job: “Try a coin idea at Coin Counter. It can be a first plan, or something to talk through together.” Link **Visit Coin Counter**. Selector **Choose a saved coin idea**; options **Coin idea {id}**. Offer **Offer this coin idea**. After: “Your coin idea is on the market table. There is room to try it another way.” No-work: “Choose a request at Coin Counter, then bring your coin idea back here.” No claim of payment or exact change.
 
@@ -36,7 +36,7 @@ Job: “Keep a plan at the Town Record. Ready-made words, your own words, and a 
 
 ### Birthday
 
-Short: “It's nearly Ember's birthday. The café has room for a tray idea. Bramble brings ribbons, and a secret.”
+Short: “It's nearly Ember's birthday. The café needs a tray plan. Bramble has ribbons and a secret.”
 
 Longer: “Ember has mentioned her birthday eleven times this week, always by accident. Bramble arrives with ribbons and starts tying them on chairs, lanterns and Pip. ‘My grandmother taught me,’ she says. ‘She tied them on the old paths, so nobody got lost. Blue for one way, gold for another.’ She ties a bow on the parcel. ‘Mostly I like the colors.’”
 
@@ -66,9 +66,9 @@ Title **A Town of Our Own**. Short: “Lanterns, music, a show and too much cake
 
 Longer, in order:
 
-1. “Willowbank has a celebration, and this time it isn't about mending anything. It's just about being here. There are lanterns and music, a show, Ember's cake and a lot of dancing that the ducks join uninvited.”
+1. “Willowbank has a celebration, and this time it isn't about mending anything. It's just about being here. There are lanterns and music, a show and Ember’s cake. Nobody asks the ducks to dance. They dance anyway.”
 2. “At the curtain call, the baker asks Dot whether she's staying in Willowbank for good. Dot looks at Pip. Pip looks at the parcel. ‘I already unpacked,’ says Dot. ‘Twice.’”
-3. “Somewhere in the middle of it, the baker comes over with something in his hand. ‘Second page,’ he says. ‘Came off the windowsill by itself.’”
+3. “The baker is holding something out to Dot. ‘Second page,’ he says. ‘Came off the windowsill by itself.’”
 
 One recorded seasonal line if readable: spring “Blossom keeps landing in the lemonade. Nobody minds.” summer “The party goes on so late that the stars come out over the green.” autumn “The lanterns are strung through the apple trees by the orchard gate.” winter “Lanterns, snow, a fire in the middle of the green, and everyone in two scarves.” Missing/unknown season has no extra line.
 
@@ -82,7 +82,7 @@ Reveal: “The second page peels away on its own, the way a leaf comes off a pud
 
 Short: “A list of floods. Each line says a year and how high the brook came up the mill's flood post. At the bottom: Ask upstream.”
 
-Longer: “The page is a table. Each line has a year and a height, measured on the flood post at the mill, where the brook comes over its banks. The earlier entries are small and far apart; several later entries are closer together and higher. They do not rise in every row. At the very bottom, someone has added two words: Ask upstream. ‘Upstream of what?’ says Pip. ‘Upstream of us,’ says Dot. ‘Where the brook comes from.’”
+Longer: “The page is a table. Each line has a year and a height, measured on the flood post at the mill, where the brook comes over its banks. The earlier entries are small and far apart; several later entries are closer together and higher. Sometimes the next mark is lower. At the very bottom, someone has added two words: Ask upstream. ‘Upstream of what?’ says Pip. ‘Upstream of us,’ says Dot. ‘Where the brook comes from.’”
 
 Original label **Water-stained original · story**. Heading **The flood ledger**. Table headers **Year of my keeping** / **Height at the mill's flood post (cm)**. Heights above the brook's stated ordinary level. Rows exactly `(4,40),(15,60),(27,120),(31,80),(34,120),(36,140),(38,100)`. Caption: “Seven entries from an invented record. A year without an entry is not a measured zero.” Original after-table text: “Years not written had no flood worth the ink. [smudged word] the gaps grow shorter. Ask upstream.” Explain below: “Those are the writer's words about which floods were entered. This copy cannot tell us every unrecorded height.”
 

@@ -206,7 +206,7 @@ def main():
                 described(page, '[data-ps-carry]')
                 before = helpers.h.book(page)['plantStudy']
                 page.locator('[data-ps-carry]').click()
-                page.wait_for_url('**/#regrow')
+                page.wait_for_url('**/library.html#regrow')
                 after = helpers.h.book(page)['plantStudy']
                 ok(after['plan'] != before['plan'] and after['observations'] == before['observations'], 'carrying replaces the plan and preserves notebook observations')
                 go(page, base, '#living/plants', '[data-ps-carry]')

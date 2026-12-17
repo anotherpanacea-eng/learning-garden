@@ -14,7 +14,7 @@ Companion to [spec 605](../specs/605-act-five-projects.md). It lists every child
 - I've made a first version
 - First version made.
 - We changed one thing.
-- We kept it as it was. Keeping it the same is a choice too.
+- We looked again and kept it as it was.
 - Keep this choice
 - A choice from an earlier version.
 - Choose the card that says what your project can't tell us yet.
