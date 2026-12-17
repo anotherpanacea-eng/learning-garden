@@ -1,0 +1,11 @@
+# What would change your mind at the meeting?
+
+LG-101 · design study only. [Spec 684](../../../docs/specs/684-act-four-world-chapters.md) governs the story. Opus and Neon High each proposed a visit independently from the chapter and spec. Neither had the ledger rows in its brief. Codex checked those separately.
+
+**Start at the café, as Neon suggested.** Put Pages 1, 2 and 4 together. Pip thinks the sequence proves what caused the flood. Let the player point to a year that complicates his account. The [ledger](../../../dist/act-two-content.mjs) records two floods before the drainage in year 22 and five after. Year 27 records 120, year 36 records 140. Treat Pip’s “biggest” line as a claim to check. Keep the 21–30 rain bin intact across that boundary. Counts of rain events cannot establish intensity or cause. Offer the ledger comparison explicitly.
+
+**Then try Opus’s challenge at the marsh.** Both trays can hold eight and start with two. Of six new tokens, the bare slope stores three and sends three away. The reeds take all six. Ask “Could both trays spill the same amount?” Offer a second, optional pair starting full. Both would spill six. This proposed variation changes the prior water for both trays together, preserving the [controlled comparison](../../../dist/act-four-core.mjs) within each pair. It needs a separate content decision. Only the supplied comparison can earn the orchard offer.
+
+**Back at the meeting**, show each plan’s orchard, downstream and roost trade-offs on the drawn map. Downstream harm stays a risk. Drop invented tree totals. A player can leave, keep or revise a plan before the ending. Two different chapter offers and a known plan allow the ending to freeze it. A worry stays in the visit. Clear the evidence for a speaker’s change of mind on reload or farm switch, even when offers survive. Keep the Paris exhibit available as another route.
+
+**What to watch for.** Without a prompt to switch sides, does the player use a year or a tray result to question a claim, defend a plan or try another? Both proposals suggested counting switches. A reasoned defence is just as informative. If the next action is unclear, revise the meeting before adding scenes.

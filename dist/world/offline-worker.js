@@ -1,6 +1,6 @@
 /* Generated for dist/world by scripts/build-world-offline.mjs. */
 const generation = {
-  "fingerprint": "4a5c10ea66a238a4b322e65f288771c8d8e37474386cbcaa7eb77ed40bbccd9c",
+  "fingerprint": "bbe2edddddc1e0a669d557f25221fc653a078bd7a6d8b10e8d955d6cf37b51d7",
   "assets": [
     [
       "../act-two-content.mjs",
@@ -456,7 +456,7 @@ const generation = {
     ],
     [
       "dialogue-ui.mjs",
-      "9661c8918d49d479f9d3429c0a922ac6e26919441779c3e6703aa962dcaa578b"
+      "7b49e6f05dc5612f94747956a44d8a8290948ad6f09689ef2d09166e1da793ef"
     ],
     [
       "dialogue.css",
@@ -476,15 +476,19 @@ const generation = {
     ],
     [
       "farm-data.mjs",
-      "2dae1a74f380ef6cb446d3e340757028335ffdb2ef947ad11259ea86ff55cd7c"
+      "607ba46d88672fef562b71ce8b4e00d1b5ebb07242d3120a6241ad21f01a9f0e"
     ],
     [
       "farm-panel.mjs",
-      "5787c81647b2b663b00e4cd3f004c2633083366a6d1ffbc4f65651e58b74541b"
+      "d93915a6011bc9478c944895aca0b588268b1728cde728e15b5852d64025c987"
     ],
     [
       "farm-store.mjs",
       "62edea03bf4a23c13eb5337ec7bfaaabb07ffbde57e2255d85a461e061d20b49"
+    ],
+    [
+      "field-games.css",
+      "b8e7688e46dee704e5e56377d6d59fb9cf71b4dcbeb20aa235682afa2d96f844"
     ],
     [
       "first-page-core.mjs",
@@ -556,7 +560,7 @@ const generation = {
     ],
     [
       "index.html",
-      "b36bd0699deacba00f8ad5a8b08c24598a280fb9151b8dbcaf757d3f62809c62"
+      "f544242c9779c9ca26d7a7b27b937bc466ed888998a941dc500027ac6a800068"
     ],
     [
       "invitation.css",
@@ -783,6 +787,18 @@ const generation = {
       "0ec03eec6ad48bf996069af6a556c877c4e425f33e68b8ebbd32618e503609e7"
     ],
     [
+      "ribbon-box-core.mjs",
+      "e26c2d62c3ab6a8a05cb47e1f0ae353c946b9ee99fc8fad6597e44a8ecaf59ba"
+    ],
+    [
+      "ribbon-box.css",
+      "0c180261cc6b8df014a4a78b379dbcf09e2e2aaebddc4744e557f5637dc3a708"
+    ],
+    [
+      "ribbon-box.mjs",
+      "c22cb30d22cc72cee27b456cabb6c23cbb96bc169560e34aa3649b2b493288e4"
+    ],
+    [
       "ribbon-core.mjs",
       "161c5736828dd98272136b02b2261b2342d18e24a67b60eb6c767d05cc75c661"
     ],
@@ -797,6 +813,18 @@ const generation = {
     [
       "riverbank.mjs",
       "5c66b522b942f1804931ff85f96baf16b11f6832b4bac1508a703fadac36921c"
+    ],
+    [
+      "seed-owl-core.mjs",
+      "1ff62fa5bd54cf561c4cbe239481b6849e711b293c0ec740636711d90508b426"
+    ],
+    [
+      "seed-owl.css",
+      "55f3be8f9c406f4b84363f842943b543b342a0c9bfefb34b9ce83f354c1e30db"
+    ],
+    [
+      "seed-owl.mjs",
+      "cf940290955df9bedb61a9d8ad3ed64428b41ffefc72d3eebd8f332fb0e3b1c3"
     ],
     [
       "shadow-core.mjs",
@@ -868,7 +896,7 @@ const generation = {
     ],
     [
       "valley.mjs",
-      "8098e5df410773538e5c5223a20c8ef89b45dc5dce390884a391d5411047d698"
+      "5827f475d8894cd2521ce2bb039740db26b394a26d064c36d2814725280bcefb"
     ],
     [
       "vendor/ink.mjs",

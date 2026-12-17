@@ -63,3 +63,26 @@ for (const bad of [undefined, {site: 'lake'}, {site: 'barn', morning: 'yes'}]) {
   assert.equal(previewCopy(makeCopy({...town.progress, trip: bad})).progress.trip, undefined);
 }
 console.log('Farm data: legacy previews, exact visit settlement and private portable progress passed.');
+
+// A newer build may recognize additional keepsakes. Preserve those on the
+// device, but only carry the two boolean pins this build knows into a copy.
+{
+  const game = new CauldronRound();
+  const older = emptyProgress();
+  loadRound(game, older);
+  assert.equal(game.worldMarks, undefined);
+  assert.equal(Object.hasOwn(applyRound(older, game), 'worldMarks'), false);
+  const newer = {...older, worldMarks: {windowRule: true, boxPatternRule: 1, future: 'unknown'}};
+  loadRound(game, newer);
+  assert.deepEqual(game.worldMarks, {windowRule: true});
+  assert.deepEqual(previewCopy(makeCopy(newer)).progress.worldMarks, {windowRule: true});
+  game.worldMarks.boxPatternRule = true;
+  const saved = applyRound(newer, game);
+  assert.deepEqual(saved.worldMarks, {windowRule: true, boxPatternRule: true, future: 'unknown'});
+  const restored = previewCopy(makeCopy(saved)).progress;
+  assert.deepEqual(restored.worldMarks, {windowRule: true, boxPatternRule: true});
+  assert.match(formatProgressPreview(restored), /owl.*ribbon pattern/);
+  loadRound(game, {...older, worldMarks: ['windowRule']});
+  assert.equal(game.worldMarks, undefined);
+  assert.equal(Object.hasOwn(JSON.parse(makeCopy(older)).progress, 'worldMarks'), false);
+}
