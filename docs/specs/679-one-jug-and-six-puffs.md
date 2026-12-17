@@ -1,8 +1,8 @@
 # 679 · One jug and six puffs
 
-LG-97 · Willowbank first ten minutes · **Private playtest authorized on December 17 — no runtime, save, or deployment changes in this PR.** Game `main` at `e369ed77`, Marble `96a7933754af672e1bfdbf7ecb05c325860c6e0d`. Builds on the D1 investigation ([#648](https://github.com/anotherpanacea-eng/learning-garden/pull/648)) and the paper trial [One jug at the pump](../../factory/out/investigate/one-jug-trial.md) ([#657](https://github.com/anotherpanacea-eng/learning-garden/pull/657)). Related: [658](658-embers-second-helpings.md), [666](666-learning-in-the-world.md), [620](620-world-core-split.md). Fleet card `LG-97` (`backlog/cards/LG-97.json` on `fleet-custody-state` of fleet-coordination), admitted 2026-12-15, stage `build`.
+LG-97 · Willowbank first ten minutes · **Live playtest authorized on December 17 — no runtime, save, or deployment changes in this PR.** Game `main` at `e369ed77`, Marble `96a7933754af672e1bfdbf7ecb05c325860c6e0d`. Builds on the D1 investigation ([#648](https://github.com/anotherpanacea-eng/learning-garden/pull/648)) and the paper trial [One jug at the pump](../../factory/out/investigate/one-jug-trial.md) ([#657](https://github.com/anotherpanacea-eng/learning-garden/pull/657)). Related: [658](658-embers-second-helpings.md), [666](666-learning-in-the-world.md), [620](620-world-core-split.md). Fleet card `LG-97` (`backlog/cards/LG-97.json` on `fleet-custody-state` of fleet-coordination), admitted 2026-12-15, stage `build`.
 
-**Card done-when.** "A player can try and revise a shared trip, use a spare example, skip to the story and transfer to supper. Record playtest evidence and independent review before shipping." This spec covers the design only. **No playtest evidence exists yet.**
+**LG-97.** Keep the trip, revision, spare example, story exit and supper transfer available. Review the build independently before release. Observe voluntary returns on the regular game site before closing the trial.
 
 **A first decision.** With the barn and Otter aboard there is still room. Deliver both now, keep the barn and swap Otter for the baker, or keep Otter and swap the barn for the cottage. All three plans serve two neighbours. Only the last two use every drop. Pip names the two neighbours actually served and describes the room left. Changing a plan changes who can greet you in the morning. No order arrives selected, no demonstration fills the live jug, and Story remains a direct exit.
 
@@ -428,9 +428,9 @@ No upstream code, text or assets are copied, and the license layers stay as reco
 
 ## 12. Playtest and acceptance checklist
 
-**Status: no playtest evidence exists.** Shipping needs recorded play and an independent review naming the head SHA.
+**Household observation pending.** Automated checks can verify that the game remembers a choice. Only a playtest can show whether a player wants to come back.
 
-**Proposed observation for LG-97 and the Act III handoff.** Offer the paper trial first. Repeat on the candidate build before shipping. Keep the choice to leave visible and avoid directing the first move. Once the player has a natural stopping point, watch whether they start a different plan on their own or ask to return. Record what they tried, what changed and whether they revised it. A required retry, an accidental reopening, complying with “try another” or following the demonstration is not voluntary replay. A player who used Help can still later choose to replay. Keep that observation distinct from unaided reasoning.
+**Proposed observation for LG-97 and the Act III handoff.** Observe play on the regular game site. Record any optional paper trial separately. Keep the choice to leave visible and avoid directing the first move. Once the player has a natural stopping point, watch whether they start a different plan on their own or ask to return. Record what they tried, what changed and whether they revised it. A required retry, an accidental reopening, complying with “try another” or following the demonstration is not voluntary replay. A player who used Help can still later choose to replay. Keep that observation distinct from unaided reasoning.
 
 Record only anonymous observations on the private sheet with the version, fresh or returning context, prior support, first choice, consequence, spontaneous return or exit, and any prompt before the return. Keep paper evidence separate from screen evidence. If everyone only taps through or leaves, revise the opening before advancing. If the player cannot find Story, repair the exit first. Sample size and the decision to advance remain with the owner under Spec 680 §10. No timer, tracking, score or playtest assertion belongs in the farm.
 
@@ -500,8 +500,8 @@ Record only anonymous observations on the private sheet with the version, fresh 
 
 Chromium checks don't qualify a physical iPad, Safari, audible speech or VoiceOver, and no check proves learning.
 
-## 13. Private playtest decisions · December 17
+## 13. Live playtest decisions · December 17
 
-Use Pip’s leak and the Farm stop. Return from the Farm via Map. Offer Ember’s optional puzzle at both matching welcome tables and in free play (§6). Keep the optional neighbour question, the farm’s single trip field and the existing sleep transition (§9). Observe whether this choice interrupts play. Household observations and independent build review are still required before release.
+Use Pip’s leak and the Farm stop. Return from the Farm via Map. Offer Ember’s optional puzzle at both matching welcome tables and in free play (§6). Keep the optional neighbour question, the farm’s single trip field and the existing sleep transition (§9). Observe whether this choice interrupts play. The owner authorized playtesting on the regular game site after independent build review. Keep household evidence private.
 
 Out of scope: any change to potions, `SITES`, the cauldron jug, the story layer, ending or celebration rules. Also out: new art, timers, scores and stored attempts.
