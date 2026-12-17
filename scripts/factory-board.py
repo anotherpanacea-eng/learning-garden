@@ -311,8 +311,12 @@ def scan_narrative_and_dialogue(root: Path) -> dict:
         "ink_sources_count": len(ink_stems),
         "compiled_ink_count": len(compiled_stems),
         "paired_ink_stems": paired_stems,
-        "cutscene_json_count": len([p for p in cutscenes_dir.glob("*.json") if p.is_file()]) if cutscenes_dir.is_dir() else 0,
-        "inkjs_vendored": (root / "dist" / "world" / "vendor" / "ink.js").is_file(),
+        # Marker catalogs alone cannot supply a playable scene.
+        "cutscene_json_count": sum(
+            1 for p in cutscenes_dir.glob("*.json")
+            if p.is_file() and not p.name.endswith("markers.json")
+        ),
+        "inkjs_vendored": (root / "dist" / "world" / "vendor" / "ink.mjs").is_file(),
         "dialogue_core": (root / "dist" / "world" / "dialogue-core.mjs").is_file(),
         "cutscene_core": (root / "dist" / "world" / "cutscene-core.mjs").is_file(),
         "strings_en_json": (root / "dist" / "world" / "content" / "strings.en.json").is_file(),
@@ -404,7 +408,7 @@ def build_board(root: Path = ROOT) -> dict:
 
     indicators = []
     if not narrative["dialogue_spine_ready"]:
-        indicators.append("Narrative/Dialogue unlock: Spec 620 Ink dialogue & cutscene spine is not built yet.")
+        indicators.append("Spec 682 dialogue and cutscene files are incomplete in this checkout.")
     indicators.append(
         f"World story markers observed in first-page-core.mjs: {', '.join(narrative['observed_act_markers'])} "
         f"({len(narrative['world_story_keys'])} keys); unobserved: {', '.join(narrative['unobserved_act_markers'])}."
@@ -458,7 +462,7 @@ def format_report(board: dict) -> str:
         f"- Story docs (120-story): {len(n['story_docs'])} files, {n['story_total_words']} words",
         f"- Old-app act cores: {len(n['old_app_act_cores'])} ({', '.join(n['old_app_act_cores'])})",
         f"- World story keys (first-page-core.mjs): {', '.join(n['world_story_keys'])}",
-        f"- Dialogue/cutscene spine (Spec 620): {'READY' if n['dialogue_spine_ready'] else 'NOT YET BUILT'}",
+        f"- Dialogue/cutscene spine (Spec 682): {'READY' if n['dialogue_spine_ready'] else 'INCOMPLETE'} (local files only)",
         "",
         "## 4. Art manifest slots",
         f"- Total manifest slots: {a['manifest_slots']} | Sheets: "
@@ -492,7 +496,9 @@ def run_self_test(root: Path = ROOT) -> int:
     assert "counter.mjs" not in by_num.get(659, {}).get("explicit_world_comment_refs", []), "audio frequencies must not match spec numbers"
     assert "mill.mjs" not in by_num.get(660, {}).get("explicit_world_comment_refs", []), "audio frequencies must not match spec numbers"
 
-    assert isinstance(narrative["dialogue_spine_ready"], bool)
+    assert narrative["dialogue_spine_ready"], (
+        "expected the shipped Spec 682 dialogue and cutscene files", narrative["dialogue_spine"]
+    )
     assert "nile" in narrative["world_story_keys"], "world story keys should include nile"
     sample = (
         'const u = "https://example.invalid"; '
