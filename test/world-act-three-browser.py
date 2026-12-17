@@ -231,6 +231,32 @@ def test_earned_route_and_full_act3_arc(page, origin):
     finally:
         page.context.set_offline(False)
 
+    # Old marsh -> Heron -> Keeper -> Act III (#valley and #herons both open underneath, all 4 chapters + focus).
+    tap(page, 'Open valley map')
+    tap(page, 'Travel to Old marsh')
+    page.locator('#heron-open').tap()
+    expect(page.locator('#herons')).to_be_visible()
+    page.locator('#heron-page').tap()
+    expect(page.locator('#keeper')).to_be_visible()
+    page.locator('#page-act3').tap()
+    expect(page.locator('#act-three-panel')).to_be_visible()
+    for chapter, dlg_sel, close_sel in (
+        ('market', '#act-three-market', '#act3-market-close'),
+        ('seeds', '#act-three-seeds', '#act3-seeds-close'),
+        ('route', '#act-three-route', '#act3-route-close'),
+        ('letters', '#act-three-letters', '#act3-letters-close'),
+    ):
+        page.locator(f'[data-open-chapter="{chapter}"]').tap()
+        expect(page.locator(dlg_sel)).to_be_visible()
+        page.locator(close_sel).tap()
+        expect(page.locator(f'[data-open-chapter="{chapter}"]')).to_be_focused()
+    page.locator('#act3-panel-close').tap()
+    expect(page.locator('#act-three-panel')).to_be_hidden()
+    page.locator('#heron-close').tap()
+    expect(page.locator('#herons')).to_be_hidden()
+    page.keyboard.press('Escape')
+    expect(page.locator('#valley')).to_be_hidden()
+
 
 def test_delayed_free_play_cancellation(browser, origin):
     # Delayed ensureContent after closing #valley OR switching stops must never open orphaned/stacked chapter dialogs.
@@ -363,6 +389,12 @@ def test_delayed_free_play_cancellation(browser, origin):
 
 
 def test_map_story_entrance(page):
+    chapters = (
+        ('market', '#act-three-market', '#act3-market-close'),
+        ('seeds', '#act-three-seeds', '#act3-seeds-close'),
+        ('route', '#act-three-route', '#act3-route-close'),
+        ('letters', '#act-three-letters', '#act3-letters-close'),
+    )
     # Enter Act III directly from the valley map's #story-map -> Keeper (#valley open underneath, upstream letter farm).
     if page.locator('#keeper').is_visible():
         first['close_story'](page)
@@ -376,8 +408,36 @@ def test_map_story_entrance(page):
     page.locator('#act3-market-close').tap()
     page.locator('#act3-panel-close').tap()
     expect(page.locator('#act-three-panel')).to_be_hidden()
+
+    # Travel to Willowbank Farm, mend the barn, then Mended barn -> Pip -> Keeper -> Act III (#barn-request underneath).
+    tap(page, 'Travel to Farm')
     page.keyboard.press('Escape')
     expect(page.locator('#valley')).to_be_hidden()
+    farm['reach'](page, 312, 312, 'Pick a moonpetal')
+    farm['reach'](page, 456, 408, 'Pick an acorn')
+    farm['reach'](page, 552, 312, 'Pick a moonpetal')
+    farm['reach'](page, 360, 408, 'Open the cauldron')
+    for label in ('Add a moonpetal', 'Add a moonpetal', 'Add an acorn', 'Fill halfway', 'Pour', 'Stir'):
+        tap(page, label)
+    tap(page, 'Choose Fire magic')
+    tap(page, 'Close cauldron')
+    farm['reach'](page, 264, 408, 'Talk to the neighbour')
+    for label in ('Offer potion', 'Colour 1', 'Finish repair'):
+        tap(page, label)
+    expect(page.locator('#barn-result')).to_contain_text('The barn is mended!')
+    page.locator('#pip-story').tap()
+    expect(page.locator('#keeper')).to_be_visible()
+    page.locator('#inherited-act3').tap()
+    expect(page.locator('#act-three-panel')).to_be_visible()
+    for chapter, dlg_sel, close_sel in chapters:
+        page.locator(f'[data-open-chapter="{chapter}"]').tap()
+        expect(page.locator(dlg_sel)).to_be_visible()
+        page.locator(close_sel).tap()
+        expect(page.locator(f'[data-open-chapter="{chapter}"]')).to_be_focused()
+    page.locator('#act3-panel-close').tap()
+    expect(page.locator('#act-three-panel')).to_be_hidden()
+    tap(page, 'Close request')
+    expect(page.locator('#barn-request')).to_be_hidden()
 
 
 def test_ask_bramble_cancel(browser, origin):

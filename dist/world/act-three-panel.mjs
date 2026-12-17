@@ -49,7 +49,7 @@ export function canContinueChapterOpen(opener) {
     if (!hostDialog.open) return false;
     if (hostDialog.id === 'valley' && hostDialog.dataset.view === 'map') return false;
   }
-  const allowedUnder = hostDialog?.id === 'act-three-panel' ? new Set(['keeper', 'celebration', 'valley']) : null;
+  const allowedUnder = hostDialog?.id === 'act-three-panel' ? new Set(['keeper', 'celebration', 'valley', 'herons', 'barn-request']) : null;
   const openDialogs = [...document.querySelectorAll('dialog[open]')];
   return openDialogs.every(d => d === hostDialog || allowedUnder?.has(d.id));
 }
