@@ -5,7 +5,8 @@ import assert from 'node:assert/strict';
 const FILMS=[['storm-intro.html',46,15.2],['paris-film.html',32,9.5],['cafe-film.html',34,20.4],['bramble-film.html',31,14.6]];
 let checks=0;const eq=(a,b,m)=>{assert.deepEqual(a,b,m);checks++;};
 for(const [file,D,POSTER] of FILMS){
- const html=fs.readFileSync(new URL(`../dist/${file}`,import.meta.url),'utf8');
+ const source=file==='storm-intro.html'?'world/storm-film.mjs':file;
+ const html=fs.readFileSync(new URL(`../dist/${source}`,import.meta.url),'utf8');
  const playback=html.split('// ---------- playback ----------')[1].split('// For recording:')[0];
  eq(new RegExp(`const D=${D}[,;]`).test(html),true,`${file} lasts ${D} seconds`);
 
@@ -17,6 +18,7 @@ for(const [file,D,POSTER] of FILMS){
   class Audio{constructor(){this.typeAtCreation=audioSession.type;this.currentTime=100;this.destination={};this.resumes=0;this.closed=false;contexts.push(this);}resume(){this.resumes++;return resumeFails?Promise.reject(new Error('Synthetic blocked audio')):Promise.resolve();}close(){this.closed=true;return Promise.resolve();}createBufferSource(){const s={connect(){},disconnect(){this.disconnected=true;},start(when,offset){this.when=when;this.offset=offset;},stop(){this.stopped=true;}};sources.push(s);return s;}}
   class Offline{constructor(){this.destination={};}startRendering(){if(renderFails)renderReject(new Error('Synthetic render failure'));return rendered;}}
   const back={},context={document:{getElementById:k=>elements[k],querySelector:()=>back,documentElement:{classList:{add(){}}},body:{}},performance:{now:()=>time},requestAnimationFrame:f=>{frames.set(++id,f);return id;},cancelAnimationFrame:i=>frames.delete(i),draw:t=>drawn.push(t),clamp:x=>Math.max(0,Math.min(1,x)),D,POSTER,window:unavailable?{navigator:{audioSession}}:{AudioContext:Audio,OfflineAudioContext:Offline,navigator:{audioSession}},cv:{addEventListener(){}},addEventListener:(k,f)=>{events[k]=f;},buildAudio(){},URLSearchParams,location:{search:query,origin:'https://synthetic.invalid'},parent:{postMessage:(...args)=>messages.push(args)},matchMedia:()=>({matches:reduced})};
+  context.root=context.document;context.onFrame=undefined;
   vm.createContext(context);vm.runInContext(playback,context);
   return {elements,frames,sources,messages,drawn,contexts,events,back,get sessionType(){return sessionType;},resolve:()=>renderResolve(score),frame(ms){time=ms;const batch=[...frames.values()];frames.clear();batch.forEach(f=>f());},read:code=>vm.runInContext(code,context)};
  }
