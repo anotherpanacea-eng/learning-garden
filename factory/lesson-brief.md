@@ -1,5 +1,7 @@
 # Writing a lesson for an existing toy
 
+Read the [writing brief](orders/willowbank-prose/README.md) before drafting dialogue. Let the player try the idea before a neighbour gives the answer. Check the laugh and the teaching separately. Keep the action visible without sound.
+
 Start with a moment in the story. What does the player want to do, and which familiar object lets them try? Put the answers below in the existing slice spec. Keep any answer already in the [five tests](../docs/specs/666-learning-in-the-world.md) there and point to it. This is a writing aid for the [factory](../docs/specs/667-task-factory.md). No new file format or runtime is required.
 
 ## Before assigning a lesson

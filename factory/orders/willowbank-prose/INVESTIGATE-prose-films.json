@@ -1,0 +1,41 @@
+{
+  "id": "INVESTIGATE-prose-films",
+  "type": "INVESTIGATE",
+  "tier": "A-deep",
+  "batch": "willowbank-prose",
+  "inputs": {
+    "pins": {
+      "main": "7ff76040ff960875c45fe2b9258a7510fde009a8",
+      "marble": "96a7933"
+    },
+    "files": [
+      "dist/app.mjs",
+      "dist/assets/fill-the-bar.vtt",
+      "dist/assets/mill-energy-corrected.vtt",
+      "dist/assets/ramp-lever-corrected.vtt",
+      "dist/assets/sound-wave-corrected.vtt",
+      "dist/assets/switch-excerpt.vtt",
+      "dist/assets/town-film-take2.vtt",
+      "dist/assets/water-molecules-corrected.vtt",
+      "dist/bramble-film.html",
+      "dist/cafe-film.html",
+      "dist/media/water-ring.vtt",
+      "dist/paris-film.html",
+      "dist/storm-intro.html",
+      "dist/town-film.mjs",
+      "dist/world/welcome.mjs"
+    ],
+    "seat": "Codex on captions and film boundaries",
+    "brief": "Read the 68-second arrival cues, four Library film introductions and eight timed caption tracks. Identify edits that depend on a shot, a spoken word or a matching transcript."
+  },
+  "output": "factory/out/investigate/prose-films.md",
+  "checks": [
+    "Keep flash, count and rumble aligned. Read in still mode and preserve useful sound descriptions.",
+    "Compare caption text, matching transcript and motion before replacement. Keep the original Library film separate."
+  ],
+  "accept": "Codex reconciles source locations, candidate lines and holds. An uninvolved reviewer checks the final proposal.",
+  "forbid": [
+    "Publishing copy, recording audio or changing any game file",
+    "New progress, grading, private examples or changes to release holds"
+  ]
+}
