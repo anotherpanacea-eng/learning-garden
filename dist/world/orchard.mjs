@@ -81,6 +81,11 @@ export function attachMarket(scene, round, farms, refresh, audio) {
     const rect = dish.getBoundingClientRect();
     remove(coinAt(coins, (e.clientX - rect.left) * 480 / rect.width, (e.clientY - rect.top) * 146 / rect.height));
   };
+  el('jump').onclick = () => {
+    (el(1).disabled ? el('undo') : el(1)).focus({preventScroll: true});
+    el('tag').scrollIntoView({block: 'start'});
+    el('coins').scrollIntoView({block: 'nearest'});
+  };
   el('undo').onclick = () => remove(coins.length - 1);
   el('clear').onclick = () => change([]);
   el('offer').onclick = () => {

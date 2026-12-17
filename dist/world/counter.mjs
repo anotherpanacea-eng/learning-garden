@@ -289,7 +289,6 @@ export function attachCounter(round, farms, refresh, audio, openBirthday) {
     model.hidden = kitchen;
     faces.hidden = !kitchen || Boolean(example);
     dialog.classList.toggle('practice', kitchen && teaching());
-    directions.hidden = !kitchen;
     sample.hidden = !kitchen;
     const other = kitchen && replay() && anotherTable(last());
     const imagined = example === 'what-if';
@@ -332,7 +331,7 @@ export function attachCounter(round, farms, refresh, audio, openBirthday) {
       showRow(row);
       ribbonFrame(null, null, null);
       if (teaching()) text(pack.lesson[0]);
-      if (!example) text(composing ? 'Pick three ribbons.' : 'Choose. Tie.');
+      if (!example) text(composing ? 'Your tune repeats.' : 'Play to check.');
       if (replay()) play(row, 'song');
     }
   }
@@ -519,6 +518,11 @@ export function attachCounter(round, farms, refresh, audio, openBirthday) {
   }
   function setSample(part) {
     phrase = [...part];
+    const pattern = notes(part);
+    directions.textContent = teaching() ? 'Watch or listen. Swap the last two bars.' :
+      replay() ? 'Your repeat: ' + pattern + '.' :
+      composing ? 'Pick a ribbon, then tap a bar. Make a tune of three: ' + pattern + '.' :
+      'Repeat ' + pattern + '. Pick a ribbon, then tap a bar.';
     model.innerHTML = part.map(ribbon).join('');
     model.setAttribute('aria-label', 'Play sample, ' + notes(part));
   }
@@ -680,6 +684,8 @@ export function attachCounter(round, farms, refresh, audio, openBirthday) {
       stage.show({plates, example, bites: 1, focus: moved ? 1 : 0, from: moved ? 0 : 1, result: null});
       audio.playSound(moved ? 620 : 390);
     } else {
+      directions.textContent = moved ? 'Look or listen. Swap again to bring back the repeat.' :
+        'Watch or listen. Swap the last two bars.';
       const line = moved ? ['blue', 'gold', 'gold', 'blue'] : ['blue', 'gold', 'blue', 'gold'];
       showRow(line);
       play(line, null);
@@ -768,7 +774,7 @@ export function attachCounter(round, farms, refresh, audio, openBirthday) {
   hear.addEventListener('click', () => {
     const state = Array.from(targets.children, b => b.getAttribute('aria-label')).join('. ');
     const answer = kitchen ? reply.textContent.replace('×', 'times').replaceAll('=', 'equals').replaceAll('+', 'plus') : reply.textContent;
-    const instruction = kitchen ? directions.textContent : notes(phrase);
+    const instruction = directions.textContent;
     const heading = kitchen && !example && !locked() && reply.dataset.result !== 'served' ? '' : title.textContent;
     audio.speak([heading, instruction, state, ...(ember.state ? [ember.hear()] : []), answer]
       .filter(Boolean).map(s => s.replace(/[.]$/, '')).join('. '));

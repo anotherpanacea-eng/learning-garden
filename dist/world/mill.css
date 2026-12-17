@@ -98,6 +98,7 @@
 #board-length::-moz-range-track { background: transparent; }
 #board-length:active { cursor: grabbing; }
 #board-length:focus-visible { outline: 3px dashed #183f41; outline-offset: 1px; }
+#mill-reading { white-space: pre-line; margin: 6px 0 0; text-align: center; color: #185345; line-height: 1.25; }
 #mill-reply { margin: 5px auto; text-align: center; line-height: 1.3; min-height: 1.3em; }
 #mill-reply[data-outcome=short] { color: #844122; }
 #mill-reply[data-outcome=fit], #mill-reply[data-outcome=long] { color: #185345; }
@@ -125,7 +126,8 @@
   #mill .dialog-heading { margin-bottom: 3px; }
   #mill-ask { font-size: 1.15rem; }
   #mill-play { display: grid; grid-template-columns: 1fr 150px; column-gap: 10px; align-items: start; }
-  #mill-picture { grid-row: 1 / 3; }
+  #mill-picture { grid-row: 1 / 4; }
+  #mill-reading { font-size: .9rem; margin: 0; }
   #mill-tools, #cart-tools { flex-direction: column; gap: 4px; align-items: stretch; }
   #mill-tools { align-self: end; }
   #mill-reply { font-size: .86rem; }
@@ -134,7 +136,7 @@
   #measure { height: 57px; }
   #wood-tool { width: 42px; height: 35px; top: 25px; }
 }
-@media (max-height: 355px) and (min-width: 530px) {
+@media (max-height: 410px) and (min-width: 530px) {
   #mill { width: min(98vw, calc((100svh - 147px) * 1.7857 + 262px)); }
   #mill-play { grid-template-columns: 1fr 222px; }
   #mill-tools { flex-flow: row wrap; }

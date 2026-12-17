@@ -33,6 +33,14 @@ def solo(page, site):
 def opening(page):
     farm['reach'](page, 264, 408, 'Talk to the neighbour')
     page.locator('#pip-jug').tap()
+    task = page.locator('#jug-task')
+    expect(task).to_have_text('Pick two. Will they fit? Pour to check.')
+    expect(order(page, 'shopA')).to_have_text('Baker 2/4')
+    expect(order(page, 'boat')).to_have_text('Otter 2/6')
+    expect(order(page, 'boat')).to_have_accessible_name('Otter, 2 of 6')
+    page.locator('#jug-ticks').tap()
+    expect(order(page, 'boat')).to_have_accessible_name('Otter, 2 of 6, 4 of 12 high')
+    page.locator('#jug-ticks').tap()
     for button in ('pour', 'carry', 'alone'):
         expect(page.locator('#jug-' + button)).to_be_disabled()
     dialog = page.locator('#jug-dialog')
@@ -43,6 +51,9 @@ def opening(page):
         for exit_id in ('close', 'story', 'map', 'mend'):
             expect(page.locator('#jug-' + exit_id)).to_be_in_viewport(ratio=.99)
         assert dialog.evaluate('d => d.scrollWidth <= d.clientWidth')
+        assert page.locator('#jug-scroll').evaluate('d => d.scrollWidth <= d.clientWidth')
+        assert page.locator('#jug-orders [data-site]').evaluate_all(
+            'items => items.every(b => b.scrollWidth <= b.clientWidth)')
         assert dialog.locator('button:visible').evaluate_all(
             'items => items.every(b => b.offsetHeight >= 44 && b.offsetWidth >= 44)')
     page.locator('#jug-bar').tap()
@@ -64,9 +75,17 @@ def opening(page):
     page.locator('#jug-help').tap()
     page.locator('#jug-yes').tap()
     expect(page.locator('#jug-demo')).to_be_visible()
+    page.evaluate("__voiceProbe.voices = [{name: 'Local', lang: 'en-US', localService: true}]")
+    page.locator('#jug-hear').tap()
+    page.wait_for_function('__voiceProbe.spoken.length > 0')
+    assert page.evaluate('__voiceProbe.spoken.at(-1).text') == status.inner_text()
     page.locator('#jug-back').tap()
     expect(page.locator('#jug-help')).to_be_focused()
     expect(status).to_have_text(before)
+    expect(task).to_contain_text('Carry')
+    page.locator('#jug-hear').tap()
+    page.wait_for_function("__voiceProbe.spoken.at(-1).text.includes('Otter, 2 of 6')")
+    assert 'Spare' not in page.evaluate('__voiceProbe.spoken.at(-1).text')
     expect(page.locator('#jug-level')).to_have_attribute('aria-valuenow', '7')
     expect(stack).to_have_count(2)
     page.locator('#jug-stack button').last.tap()
@@ -76,6 +95,9 @@ def opening(page):
     page.locator('#jug-pour').tap()
     expect(status).to_contain_text(re.compile('brim', re.I))
     page.locator('#jug-carry').tap()
+    page.locator('#jug-hear').tap()
+    page.wait_for_function("__voiceProbe.spoken.at(-1).text.includes('first tomorrow?')")
+    assert 'Otter, 2 of 6' not in page.evaluate('__voiceProbe.spoken.at(-1).text')
     page.locator('#jug-later').tap()
     page.locator('#jug-story').tap()
     expect(dialog).to_be_hidden()
@@ -129,7 +151,9 @@ def offline(page):
     farm['reload_farm'](page, 'Sunflower')
     from_farm(page)
     expect(page.locator('#jug-status')).to_contain_text('Still three of four')
+    expect(page.locator('#jug-task')).to_contain_text('Pour to check')
     for yesterday in (False, True):
+        expect(order(page, 'boat')).to_have_text('Otter 2/6' if yesterday else 'Otter 3/6')
         order(page, 'cottage').tap()
         order(page, 'boat').tap()
         page.locator('#jug-pour').tap()
@@ -184,6 +208,7 @@ def main():
             with pw.chromium.launch(args=['--enable-unsafe-swiftshader'], **options) as browser:
                 page = browser.new_page(has_touch=True, reduced_motion='reduce',
                                         viewport={'width': 390, 'height': 740})
+                page.add_init_script(runpy.run_path(str(Path(__file__).with_name('world-voice-browser.py')))['PROBE'])
                 page.set_default_timeout(10000)
                 errors = []
                 page.on('pageerror', lambda e: errors.append(str(e)))

@@ -107,6 +107,7 @@
 #jug-steps { margin-top: 10px; }
 #jug-level { display: grid; place-items: center; cursor: ns-resize; border: 2px dashed var(--wood); border-radius: 10px; }
 #jug-level:focus-visible { outline: 3px solid #553575; outline-offset: 2px; }
+#jug-task { margin: 0 0 5px; text-align: center; font-weight: 650; color: var(--deep); }
 #jug-orders { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
 #jug-orders [data-site], #jug-level { touch-action: none; user-select: none; -webkit-user-select: none; }
 #jug-dialog #jug-orders [data-site] {

@@ -27,7 +27,10 @@ export function nileDesk(round, farms, refresh, audio) {
       if (d < gap) { best = target; gap = d; }
     }
     const text = best?.text ?? hint;
-    if (el('detail').textContent !== text) el('detail').textContent = text;
+    if (el('detail').textContent !== text) {
+      audio.stopHearing();
+      el('detail').textContent = text;
+    }
   }
   function aim(target) {
     glass?.aim(target.x / card.width, target.y / card.height);
@@ -72,9 +75,23 @@ export function nileDesk(round, farms, refresh, audio) {
 
   function words() {
     if (!card) return 'Opening the Nile cards…';
-    return [el('detail').textContent, el('nile-lucie').textContent, card.label ? el('nile-text').textContent : '',
-      el('nile-pip').hidden ? '' : card.pip, el('nile-answer').textContent, el('nile-reply').textContent]
-      .filter(Boolean).join(' ');
+    const lines = [card.name + '.', card.caption + '.', pack.scene, card.about, el('detail').textContent, el('nile-lucie').textContent];
+    if (card.label) {
+      if (!el('nile-old').hidden) lines.push(el('nile-old').textContent);
+      lines.push(el('nile-text').textContent);
+      if (!el('nile-pip').hidden) lines.push(card.pip, el('nile-revise').textContent + '.');
+      if (!el('nile-happened').hidden) lines.push(el('nile-happened').textContent, el('nile-answer').textContent);
+    }
+    lines.push(pack.question, Object.values(pack.readings).join(', ') + '.');
+    if (readings[card.id]) lines.push(pack.readings[readings[card.id]] + '.', el('nile-reply').textContent);
+    // Each visible reason already includes its strip. Don't read unused interpretations.
+    if (returning) {
+      lines.push(pack.returning);
+      const reasons = el('nile-reasons').children;
+      if (!reasons.length) lines.push(Object.values(pack.strips).join('. ') + '.');
+      for (const reason of reasons) lines.push(reason.textContent);
+    }
+    return lines.filter(Boolean).join(' ');
   }
 
   async function photo(item) {
@@ -93,6 +110,7 @@ export function nileDesk(round, farms, refresh, audio) {
   // Each card gets a fresh glass; the last one goes before anything else happens.
   async function show(id) {
     const ticket = ++token;
+    audio.stopHearing();
     glass?.destroy();
     glass = null;
     plate.replaceChildren();
@@ -123,6 +141,7 @@ export function nileDesk(round, farms, refresh, audio) {
 
   function revise() {
     if (revised || !card?.revised) return;
+    audio.stopHearing();
     revised = true;
     label();
     el('nile-answer').textContent = card.revision;
@@ -145,6 +164,7 @@ export function nileDesk(round, farms, refresh, audio) {
     for (const item of pack.cards) button(el('cards'), item.name, () => show(item.id)).dataset.card = item.id;
     for (const [key, name] of Object.entries(pack.readings)) {
       button(el('nile-readings'), name, () => {
+        audio.stopHearing();
         if (readings[card.id] === key) delete readings[card.id];
         else readings[card.id] = key;
         reading();
@@ -153,6 +173,7 @@ export function nileDesk(round, farms, refresh, audio) {
     }
     for (const [key, name] of Object.entries(pack.strips)) {
       button(el('nile-strip-row'), name, () => {
+        audio.stopHearing();
         const on = strips[card.id] ??= new Set();
         if (on.has(key)) on.delete(key); else on.add(key);
         laid();
@@ -162,6 +183,7 @@ export function nileDesk(round, farms, refresh, audio) {
     el('nile-strip-words').textContent = pack.returning;
     el('nile-revise').onclick = revise;
     el('nile-happened').onclick = () => {
+      audio.stopHearing();
       answered = true;
       el('nile-answer').textContent = card.happened;
     };
@@ -177,6 +199,7 @@ export function nileDesk(round, farms, refresh, audio) {
       card = null;
     },
     async enter(frame, failed) {
+      audio.stopHearing();
       plate = frame;
       const ticket = ++token;
       if (!pack) {
@@ -196,6 +219,7 @@ export function nileDesk(round, farms, refresh, audio) {
       void show(card?.id ?? pack.cards[0].id);
     },
     leave() {
+      audio.stopHearing();
       ++token;
       glass?.destroy();
       glass = null;

@@ -8,6 +8,11 @@ export function attachMill(round, farms, refresh, audio) {
   const help = byId('mill-help'), reply = byId('mill-reply'), hear = byId('mill-hear');
   const kept = byId('kept-board'), example = byId('example-board');
   const cart = byId('push-cart'), picture = byId('mill-stage');
+  // Keep the live output for button presses only. The slider already announces its length.
+  const reading = document.createElement('p');
+  reading.id = 'mill-reading';
+  reading.setAttribute('aria-hidden', 'true');
+  reply.before(reading);
   let pack, stage, index, cut, demo, grip, push;
   const load = () => pack.loads[index];
 
@@ -18,12 +23,13 @@ export function attachMill(round, farms, refresh, audio) {
     const {span, cargo, ask} = load();
     const width = demo ? 1 : span;
     const length = demo || cut;
+    reading.textContent = (demo ? 'Practice plank' : 'Start at 0. Count the spaces.\nMy plank') + ' · ' + spaces(length);
     byId('cut-count').textContent = '';
     input.value = String(length);
     input.setAttribute('aria-valuetext', spaces(length));
     byId('measure').style.setProperty('--handle', (22 + 11 * length) + '%');
     byId('mill-ask').textContent = demo ? pack.example : ask;
-    byId('mill-width').textContent = 'The gap is ' + spaces(width) + '. Start the plank at zero.';
+    byId('mill-width').textContent = 'The gap is ' + spaces(width) + '. Start the plank at zero. Count the spaces.';
     byId('mill-example').hidden = !demo;
     byId('cart-tools').hidden = Boolean(demo);
     help.setAttribute('aria-expanded', String(Boolean(demo)));

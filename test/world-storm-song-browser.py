@@ -47,6 +47,12 @@ def targets(keys):
 
 
 def announced(page, notes):
+    for pitch in ('low', 'middle', 'high'):
+        label = page.locator(f'[data-note="{pitch}"] .storm-pitch')
+        expect(label).to_be_visible()
+        expect(label).to_have_text(pitch)
+    assert page.locator('#storm-answer').evaluate(
+        "el => el.getBoundingClientRect().height > 10 && getComputedStyle(el).clipPath === 'none'")
     text = page.locator('#storm-answer').text_content().lower()
     assert re.findall(r'\b(?:low|middle|high)\b', text) == notes, text
 
@@ -122,6 +128,7 @@ def fallback(page):
     keys['high'].tap()
     keys['high'].tap()
     keys['ember'].tap()
+    expect(keys['high']).to_have_class(re.compile(r'\bsinging\b'))
     announced(page, ['high', 'high'])
     still = scene.evaluate('canvas => canvas.toDataURL()')
     assert still != quiet

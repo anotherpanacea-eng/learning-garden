@@ -189,13 +189,20 @@ function choice(text, label, action) {
   return button;
 }
 
+function ingredientAmount(item, count) {
+  return count + ' ' + INGREDIENTS[item][count === 1 ? 'name' : 'many'];
+}
+
 function showRecipe(scene, element, recipe, round) {
   const items = Object.entries(recipe.items).map(([item, count]) => {
     const picture = document.createElement('span');
     const ingredient = INGREDIENTS[item];
     for (let i = 0; i < count; i++) picture.append(stamp(scene, item, ingredient.icon));
+    const label = document.createElement('b');
+    label.textContent = ingredientAmount(item, count);
+    picture.append(label);
     picture.setAttribute('role', 'img');
-    picture.setAttribute('aria-label', `${count} ${count === 1 ? ingredient.name : ingredient.many} needed, ${round.bag[item] ?? 0} in the bag`);
+    picture.setAttribute('aria-label', `${label.textContent} needed, ${round.bag[item] ?? 0} in the bag`);
     return picture;
   });
   const water = document.createElement('span');
@@ -203,6 +210,11 @@ function showRecipe(scene, element, recipe, round) {
   water.className = 'jug-row';
   water.setAttribute('role', 'img');
   showWater(water, ...recipe.water);
+  // Keep the request in its own units, even if the measuring jug has finer marks.
+  const label = document.createElement('b');
+  const fraction = recipe.water.join('/');
+  label.textContent = fraction === '1/2' ? 'Half a jug' : fraction + ' jug';
+  water.append(label);
   element.replaceChildren(...items, water);
 }
 
@@ -239,7 +251,7 @@ function stepWords(step, spoken) {
     case 'visit': return `Someone at the ${place} needs help. Go and talk to them.`;
     case 'gather': {
       if (spoken) return `For the ${place} potion, find these. ${countedNames(step.missing)}`;
-      const list = step.missing.map(({item, count}) => INGREDIENTS[item].icon.repeat(count)).join(' ');
+      const list = step.missing.map(({item, count}) => INGREDIENTS[item].icon + ' ' + ingredientAmount(item, count)).join(', ');
       return `Find ${list} for the ${place} potion.`;
     }
     case 'mix': return `You have everything! Mix the potion at the cauldron${spoken ? '' : ' 🥣'}.`;
