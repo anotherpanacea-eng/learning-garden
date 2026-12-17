@@ -131,11 +131,13 @@ export function attachCounter(round, farms, refresh, audio, openBirthday) {
   function showDirections(result) {
     if (teaching()) directions.textContent = 'Practice on two plates. Tap Move one to see how the same two puffs can be shared.';
     else if (replay() || result === 'served' || locked()) directions.textContent = 'Equal groups! Count the plates, then the puffs on each one.';
-    else if (ember.state) directions.textContent = 'Make equal groups on ' + dishes(ember.state.guests) + '. Move puffs from the tray, then Ring.';
+    else if (ember.state) directions.textContent = dishes(ember.state.guests) + ', ' + onePuff(served.next.bites) +
+      ' on each plate. Move puffs from the tray, then Ring.';
     else {
       const action = tool === 'share' ? 'Tap a plate with puffs, then another.' :
         tool === '-1' ? 'Tap a plate to take one back.' : 'Tap a scoop, then a plate.';
-      directions.textContent = 'Make equal groups on ' + dishes(order().guests) + '. ' + action + ' Ring to check.';
+      const {guests, bites} = order();
+      directions.textContent = 'Make ' + guests + ' equal groups. Put ' + onePuff(bites) + ' on each plate. ' + action + ' Ring to check.';
     }
   }
   function remember(value) {
@@ -230,7 +232,7 @@ export function attachCounter(round, farms, refresh, audio, openBirthday) {
     else if (tool === 'share') text(group(draft));
     tool = value;
     for (const b of tray.children) b.setAttribute('aria-pressed', String(tool === b.dataset.tool));
-    if (kitchen) showDirections();
+    if (kitchen) showDirections(reply.dataset.result);
     if (!kitchen) pluck(value);
     else audio.playSound({share: 460, '-1': 300, 1: 530, 2: 600}[value]);
   }
@@ -767,7 +769,8 @@ export function attachCounter(round, farms, refresh, audio, openBirthday) {
     const state = Array.from(targets.children, b => b.getAttribute('aria-label')).join('. ');
     const answer = kitchen ? reply.textContent.replace('×', 'times').replaceAll('=', 'equals').replaceAll('+', 'plus') : reply.textContent;
     const instruction = kitchen ? directions.textContent : notes(phrase);
-    audio.speak([title.textContent, instruction, state, ...(ember.state ? [ember.hear()] : []), answer]
+    const heading = kitchen && !example && !locked() && reply.dataset.result !== 'served' ? '' : title.textContent;
+    audio.speak([heading, instruction, state, ...(ember.state ? [ember.hear()] : []), answer]
       .filter(Boolean).map(s => s.replace(/[.]$/, '')).join('. '));
   });
 

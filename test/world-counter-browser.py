@@ -53,11 +53,11 @@ def kitchen(page, cdp):
     check_row(page, 0, 0)
     guide = page.locator('#counter-directions')
     expect(guide).to_be_visible()
-    expect(guide).to_contain_text('equal groups on 2 plates')
+    expect(guide).to_contain_text('2 equal groups. Put 2 puffs on each plate')
     page.locator('#counter-hear').tap()
     spoken = page.evaluate('__voiceProbe.spoken.at(-1)')
     assert spoken['name'] == 'Siri test'
-    assert guide.inner_text() in spoken['text'] and '2 puffs each' in spoken['text']
+    assert guide.inner_text() in spoken['text'] and '2 puffs on each plate' in spoken['text']
     expect(page.locator('#counter-tools button span')).to_have_text(['Scoop one', 'Scoop two', 'Take one', 'Share'])
     compare = page.locator('#counter-compare')
     reply = page.locator('#counter-reply')

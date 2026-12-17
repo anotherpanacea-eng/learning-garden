@@ -17,8 +17,9 @@ export function localVoice() {
   const voices = (window.speechSynthesis?.getVoices() ?? []).filter(v => v.localService && /^en(?:-|$)/i.test(v.lang));
   // Safari can expose a different list from the device’s speech settings.
   const named = pattern => voices.find(v => pattern.test(v.name + ' ' + (v.voiceURI ?? '')));
+  const ordinary = voices.filter(v => !/novelty|eloquence|zarvox|bad news|trinoids|bubbles|whisper|hysterical|bells|boing|cellos|organ\b|jester/i.test(v.name + ' ' + (v.voiceURI ?? '')));
   return named(/\bsiri\b/i) ?? named(/premium|natural|neural/i) ?? named(/enhanced/i) ??
-    voices.find(v => v.default) ?? voices[0];
+    ordinary.find(v => v.default) ?? ordinary[0] ?? voices[0];
 }
 
 // A tap owns its fetches, scheduled phrases and any local fallback. A

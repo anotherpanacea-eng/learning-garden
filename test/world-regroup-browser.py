@@ -70,7 +70,7 @@ def play(page, origin):
     expect(get('#counter-memory')).to_be_hidden()
     expect(get('#counter-compare')).to_be_hidden()
     expect(get('#counter-title')).to_have_text('3 puffs each')
-    expect(get('#counter-directions')).to_contain_text('Move puffs from the tray')
+    expect(get('#counter-directions')).to_contain_text('2 plates, 3 puffs on each plate. Move puffs from the tray')
     assert buttons() == ['We have enough', 'Light the oven']
     for w, h in [(820, 1180), (320, 568), (390, 844)]:
         page.set_viewport_size({'width': w, 'height': h})
