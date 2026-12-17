@@ -5,7 +5,7 @@ const byId = id => document.getElementById(id);
 const notes = [
   ['Wick is above your hat.', 880],
   ['Wick is beside your boots.', 523.25],
-  ['Wick is on your hat!', 659.25],
+  ['Wick’s on your hat. Room for two!', 659.25],
 ];
 const names = {farm: 'farm', cafe: 'café', mill: 'mill', ferry: 'ferry'};
 

@@ -1,6 +1,6 @@
 {
   "scene": "Rain drums on the awning. Lucie slides the Paris photograph aside and lays down two cards from the Met, a museum in New York. Both come from Egypt, where the Nile river runs. Both were found in tombs, the places where people were buried, about nine hundred years apart.",
-  "question": "What clues can we find?",
+  "question": "What can these two cards tell us?",
   "readings": {
     "life": "Life",
     "belief": "Belief",
@@ -38,7 +38,7 @@
       "label": "Nauny’s heart balances with Maat on the scales.",
       "pip": "Pip rests his nose on the brass rim and reads the label aloud. “Nauny’s heart balances with Maat on the scales.” His ears prick up. “It balanced! Who saw it happen? I’ll put it in my report!”",
       "revised": "This picture shows what the people who buried Nauny hoped would happen after she died.",
-      "revision": "“I changed one thing,” says Lucie. “How sure the label sounds.”",
+      "revision": "“I’ve changed the label,” says Lucie. “Now it says what people hoped.”",
       "happened": "“The picture alone can’t tell us,” says Lucie.",
       "targets": [
         {

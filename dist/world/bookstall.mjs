@@ -15,7 +15,7 @@ export function attachBookstall(round, farms, refresh, audio) {
   const windows = attachWindows(audio);
   const stamped = new Set();
   const note = document.createElement('span');
-  note.textContent = 'One for the cat!';
+  note.textContent = 'The cat claims one!';
   note.hidden = true;
   el('cat').append(catArt(), note);
   const stamps = [...el('stamps').children];

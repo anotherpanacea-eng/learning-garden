@@ -284,7 +284,7 @@ export function attachJug(scene, round, farms, audio, exits) {
   el('carry').onclick = () => finish(names() + ' both get their water! ' +
     (result.gap ? result.gap + ' spaces left.' : 'Right to the brim!'));
   el('another').onclick = () => finish(alone(rows, stack[0]).fillers.length ?
-    'Two trips it is.' : 'Right, nobody asks for three. Two trips!');
+    'Two trips it is. Twice the scenery!' : 'Right, nobody asks for three. Two trips!');
   el('later').onclick = () => {
     start();
     orders.firstChild.focus();

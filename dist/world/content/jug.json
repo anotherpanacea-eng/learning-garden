@@ -1,7 +1,7 @@
 {
-  "opening": "Two orders, one jug. Which neighbours fit together?",
+  "opening": "One jug. Can we take two orders in one trip?",
   "task": "Pick two. Will they fit? Pour to check.",
-  "prediction": "Will it spill, fill the jug or leave room?",
+  "prediction": "Will it spill, reach the rim or leave room?",
   "tomorrow": "Who should we visit first tomorrow?",
   "orders": [
     ["barn", "boat", "shopB", "cottage", "shopA"],
@@ -13,7 +13,7 @@
   },
   "neighbours": {
     "barn": {"name": "Barn", "greeting": "Same order for me. But yesterday’s partner changed!"},
-    "shopA": {"name": "Baker", "greeting": "Only one of three today."},
+    "shopA": {"name": "Baker", "greeting": "One mark out of three. Little loaf today!"},
     "cottage": {"name": "Cottage", "greeting": "Same as yesterday. Did Otter change?"},
     "shopB": {"name": "Magpie", "greeting": "Still three of four!"},
     "boat": {"name": "Otter", "greeting": "Three of six today. A bigger skiff!"}

@@ -4,13 +4,13 @@
       "cargo": "flour",
       "span": 2,
       "ask": "Can my flour cross?",
-      "cheer": "Perfect fit! The flour is dry."
+      "cheer": "Perfect fit! Flour across. No paste."
     },
     {
       "cargo": "apples",
       "span": 4,
       "ask": "Can my apples cross?",
-      "cheer": "Right to the edge! No bruises."
+      "cheer": "Right to the edge! Not a bruise on the apples."
     },
     {
       "cargo": "parcels",

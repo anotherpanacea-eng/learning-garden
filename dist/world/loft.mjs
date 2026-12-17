@@ -180,9 +180,9 @@ export function attachLoft(scene, round, farms, refresh, audio) {
     }
     function renderSketchNote(inDemo = false) {
       get('sketch-note').textContent = inDemo
-        ? 'Dot’s sketchbook: watching Mira check her own strip leaves yours untouched.'
+        ? 'Mira checks her strip. Yours stays as you left it.'
         : returning ? 'Dot’s sketchbook: look over your running order with Dot, or pick a goal for Bramble’s magpie.'
-        : 'Dot asks if this running order fits what the audience should see. Pip calls his unchecked strip done and asks Dot to fix it before looking himself.';
+        : '“Done!” says Pip. “Dot, will you fix it?” “Have you looked?” “Not yet.” Dot asks you, “What should the audience see?”';
     }
     hush = () => {
       timers.forEach(clearTimeout);
@@ -384,8 +384,8 @@ export function attachLoft(scene, round, farms, refresh, audio) {
     get('bun').onclick = () => {
       bunStep = -1;
       const kept = given.includes('market');
-      get('buns-words').textContent = kept ? '“Pip’s back from the market,” says Dot. “Can you help him check his change like you did there?”' :
-        '“The baker’s in a hurry,” says Dot. “Can you help Pip check his change?”';
+      get('buns-words').textContent = kept ? '“Pip’s back from the market,” says Dot. “Can you check his change again?”' :
+        '“Pip’s counting crumbs,” says Dot. “Can you check his change?”';
       get('apple').hidden = get('bun-pin').hidden = !kept;
       get('bun-example').hidden = true;
       get('buns').hidden = false;
@@ -443,7 +443,7 @@ export function attachLoft(scene, round, farms, refresh, audio) {
 
     const plan = given.includes('garden') ? plans.indexOf(round.story.garden) : 0;
     get('garden').textContent = given.includes('garden') ?
-      'Dot opens your Garden book. “Let’s use your plan for the ducks.”' : 'Dot starts with a morning check.';
+      'Dot opens your Garden book. “Will your plan work for ducks?”' : 'Dot starts with a morning check.';
     function look(index) {
       get('counts').textContent = '';
       each('[data-plan-id]', (b,i) => b.setAttribute('aria-pressed', index === i));
@@ -482,7 +482,7 @@ export function attachLoft(scene, round, farms, refresh, audio) {
         get('thirst').textContent = 'Six ducks are thirsty. Set out a cup for each.';
       }
       const message = !late ? 'Four seats.' :
-        arriving ? 'A late pair waddles in. Now there are six seats.' :
+        arriving ? '“We’re early for tomorrow!” Two late ducks. Six seats.' :
         cups < 6 ? 'Six seats.' :
         cups === 6 ? 'All six ducks have a drink!' :
         cups === 7 ? 'All six have a drink. One spare cup!' : 'All six have a drink. Two spare cups!';
@@ -548,7 +548,7 @@ export function attachLoft(scene, round, farms, refresh, audio) {
       lesson = -1;
       const kept = given.includes('birthday');
       get('late-words').textContent = kept ? '“I kept your birthday plan!” says Dot. “Can we use it just for these two?”' :
-        '“Ember left this card at the counter,” says Dot. “One batch is one pair.”';
+        '“Ember left this card,” says Dot. “One batch serves two ducks.”';
       get('fold').hidden = !kept;
       get('serve').textContent = 'Set out the tray for ' + lateGuests;
       reply.classList.remove('filled');

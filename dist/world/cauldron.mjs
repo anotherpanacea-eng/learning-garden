@@ -601,8 +601,8 @@ export function attachCauldron(scene) {
     }
     reader.stop(requestStatus);
     const caught = event === 'catch';
-    aside.textContent = caught ? 'Plink! “My nose is saved!”' :
-      '“Ah… AH… CHOO! That’s my nose!”';
+    aside.textContent = caught ? 'Plink! “My nose thanks you.”' :
+      '“Ah… AH… CHOO! Right up my nose!”';
     if (muted) return;
     const soundDrop = () => {
       if (!request.open || drip.hidden || document.hidden) return;

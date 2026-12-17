@@ -148,7 +148,7 @@ def next_morning(page, name, picture):
     plan(box)
     box.locator('[data-rule=abc]').tap()
     box.locator('[data-tile=gold]').tap()
-    expect(box.locator('#rb-status')).to_contain_text('Pip fastens the ribbon to his bag')
+    expect(box.locator('#rb-status')).to_contain_text('My bag needed a belt')
     close_game(page, 'ribbon-box')
     assert row(page, picture) == before
 

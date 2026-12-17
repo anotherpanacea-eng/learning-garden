@@ -410,7 +410,7 @@ export function attachValley(scene, round, farms, library, audio) {
     }
     if (stop.id === 'mill' && day.phase === 'hang') return 'Wick waves at the sails. “Mum?”';
     if (stop.id === 'mill' && !['cloth', 'trim'].includes(day.phase)) {
-      return round.bridge ? 'The cat is back with another load!' : 'Can you get the miller’s cart across?';
+      return round.bridge ? 'Another load! Does that cat ever nap?' : 'Can you get the miller’s cart across?';
     }
     if (stop.id === 'cafe') {
       if (!round.supper) return 'Help Ember share the cloud puffs.';
@@ -426,7 +426,7 @@ export function attachValley(scene, round, farms, library, audio) {
       return round.marsh ? 'Morning ' + round.marsh.morning + ' · Later ' + round.marsh.later : stop.story;
     }
     if (stop.id === 'vadoalto') {
-      return round.mail?.carried ? 'Nuria can print another letter.' : 'Help Nuria mail her storm sketch.';
+      return round.mail?.carried ? 'Another letter? Nuria’s ready to print.' : 'Help Nuria mail her storm sketch.';
     }
     if (stop.id === 'paris' && round.bookmark) {
       return 'Your bookmark is at the ' + {boat: 'boat', windows: 'windows', rail: 'railing'}[round.bookmark] + '.';

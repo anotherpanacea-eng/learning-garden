@@ -106,7 +106,7 @@ export function attachSeedOwl(round, farms) {
       });
       const result = feature === 'colour'
         ? 'Clunk! Pip’s rule worked three times. The red beans landed with the apple, but their tag says wet. Try a different clue.'
-        : 'Each packet reached its bed. Can a different rule make the same two piles?';
+        : 'All packets tucked in bed. Can another rule make the same piles?';
       el('result').innerHTML = `<div class="owl-bins">${bins.join('')}</div><p>${result}</p>`;
       el('result').scrollIntoView({block: 'nearest'});
     };

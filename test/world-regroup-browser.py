@@ -118,7 +118,7 @@ def play(page, origin):
     tap(page, 'Fill plates')
     check(3, 3, 1)
     ring('served')
-    expect(reply).to_contain_text('A spare for Ember!')
+    expect(reply).to_contain_text('A spare! “I know a dragon who’d like that.”')
     tray.tap()
     left.tap()
     ring('over')

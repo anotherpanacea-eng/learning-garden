@@ -6,7 +6,7 @@ const byId = id => document.getElementById(id);
 const winds = ['Sail', 'Puff', 'Breeze', 'Gust'];
 const results = [
   '',
-  'Duckling wins! She waits for you.',
+  'Duckling wins! “I’ve saved you a spot.”',
   'Together! A flower for Rabbit.',
   'Your boat wins! Nice hat, Duckling!',
 ];

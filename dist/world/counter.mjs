@@ -317,7 +317,7 @@ export function attachCounter(round, farms, refresh, audio, openBirthday) {
       if (teaching()) text(pack.lesson[0]);
       else if (replay()) text('', '', plates);
       else if (credited) text(welcome() ? pack.welcome.served : pack.served, 'served', plates);
-      else if (puzzle) text('I need a plate. I put its puffs on my tray.');
+      else if (puzzle) text('I borrowed a plate. Its puffs are on my tray.');
       else if (plates.some(Boolean)) text(group(plates));
       else text(welcome() && index === 3 && stage.hasCream(0) ? pack.seconds : 'Tap a plate.');
     } else {
@@ -684,7 +684,7 @@ export function attachCounter(round, farms, refresh, audio, openBirthday) {
       stage.show({plates, example, bites: 1, focus: moved ? 1 : 0, from: moved ? 0 : 1, result: null});
       audio.playSound(moved ? 620 : 390);
     } else {
-      directions.textContent = moved ? 'Look or listen. Swap again to bring back the repeat.' :
+      directions.textContent = moved ? 'Look or listen. Swap them back. Does it repeat?' :
         'Watch or listen. Swap the last two bars.';
       const line = moved ? ['blue', 'gold', 'gold', 'blue'] : ['blue', 'gold', 'blue', 'gold'];
       showRow(line);

@@ -52,7 +52,7 @@ export function attachRegroup({puff, bell, onePuff, play, leave, replace, ring, 
     <div><span>${puff}</span><span>${puff}</span></div>
     <p>Ember lifts a plate. Its puff goes on her tray.</p>
     <div><span>${puff}</span><span class="little-tray">Tray ${puff.repeat(tray(pair))}</span></div>
-    <p>Move it across. Still two puffs!</p>
+    <p>Move the puff across. Still two in all!</p>
     <div><span>${puff.repeat(together.dishes[0])}</span><span class="little-tray">Tray · 0</span></div>
     <button type="button">Back</button>`;
   document.body.append(lesson);
