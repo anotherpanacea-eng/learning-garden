@@ -29,7 +29,7 @@
   "five_tests": {
     "need": {
       "status": "met",
-      "evidence": "Storm-snapped lantern wires along Willow Bridge push Pip and Moss to test which materials conduct electricity, rewire multi-lantern strings so one dead bulb does not darken all, separate static charge transfer from mains hazards, and test electromagnets.",
+      "evidence": "A storm-snapped wire on the post-office lantern sends Pip, Bramble, Dot, and Moss to test conductors/insulators (string and ribbon stay dark, Dot's spoon glows), while separately a cracked bulb with a snapped filament darkens Moss's five-lantern Willow Bridge string until they rewire each lantern onto its own path alongside static transfer and electromagnets (Spec 163:19-20; companion 36,54-66).",
       "path": "docs/specs/163-sparks-and-switches.md"
     },
     "handle": {

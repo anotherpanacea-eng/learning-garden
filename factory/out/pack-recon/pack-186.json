@@ -30,7 +30,7 @@
     },
     "handle": {
       "status": "met",
-      "evidence": "Snip slanted planks along right-angle heights and slide triangles into rectangles on Paddle Bench, shade fraction-split meters in Cloth Grid, wrap and unroll diameter copies along wheel Rim Tape, arrange 8/16/32 sectors into a pi*r-by-r rectangle, and stack cross-section thickness.",
+      "evidence": "Snip slanted planks along right-angle heights and slide triangles into rectangles on Paddle Bench, shade fraction-split meters in Cloth Grid, wrap and unroll diameter copies along wheel Rim Tape, line up 8/16/32 sectors into a pi*r-by-r near-rectangle (getting closer to straight edges without claiming an exact rectangle), and stack cross-section thickness (Spec 186:45,87).",
       "path": "docs/specs/186-wheel-and-stones.md"
     },
     "demonstration": {

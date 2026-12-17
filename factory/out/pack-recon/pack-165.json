@@ -31,7 +31,7 @@
   "five_tests": {
     "need": {
       "status": "met",
-      "evidence": "When Bramble claims Alexandria's Great Library \"burned down in one night\" and Pip notices the flood post's noon shadow is short in June, the librarian lays out primary sources while Wren brings out the Shadow Bench to compare Pharos/Library evidence and shadow-angle geometry (Spec 165:25-28).",
+      "evidence": "When Bramble claims Alexandria's Great Library \"burned down in one night\" and Pip notices the flood post's noon shadow is short in June, the librarian sets out three dated evidence cards while Wren brings out the Shadow Bench to compare Pharos/Library evidence and shadow-angle geometry (Spec 165:25-28; companion 53-60).",
       "path": "docs/specs/165-lighthouse-and-library.md"
     },
     "handle": {
