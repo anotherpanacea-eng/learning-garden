@@ -80,7 +80,7 @@ export function attachFarmPanel(round, welcome, refreshRound, resetWalk) {
     visit.textContent = owner && !trouble ? pending ? 'Saving farm…' : 'Farm saved.' : 'This visit isn’t saved.';
     // The regular status is behind the jug and the morning note.
     for (const note of document.querySelectorAll('[data-trip-save]')) {
-      note.textContent = owner && round.trip ? ' ' + visit.textContent : '';
+      note.textContent = owner ? ' ' + visit.textContent : '';
     }
     shortcut.hidden = Boolean(owner && !trouble);
     shortcut.querySelector('strong').textContent = trouble ? 'Save help' : 'Keep farm';

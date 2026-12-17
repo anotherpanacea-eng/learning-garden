@@ -40,7 +40,8 @@ def opening(page):
     status = page.locator('#jug-status')
     for width, height in [(320, 568), (820, 940), (390, 740)]:
         page.set_viewport_size({'width': width, 'height': height})
-        expect(page.locator('#jug-story')).to_be_in_viewport(ratio=.99)
+        for exit_id in ('close', 'story', 'map', 'mend'):
+            expect(page.locator('#jug-' + exit_id)).to_be_in_viewport(ratio=.99)
         assert dialog.evaluate('d => d.scrollWidth <= d.clientWidth')
         assert dialog.locator('button:visible').evaluate_all(
             'items => items.every(b => b.offsetHeight >= 44 && b.offsetWidth >= 44)')
@@ -150,6 +151,31 @@ def offline(page):
     expect(switch).to_be_hidden()
 
 
+def failed_save(page):
+    # Fail the first write on a farm that has not yet chosen a neighbour.
+    # The jug must still warn about the earlier failure, even though saving
+    # further changes has stopped for the rest of the visit.
+    farm['panel'](page)
+    farm['create'](page, 'Sunflower')
+    page.evaluate('''() => {
+        const put = IDBObjectStore.prototype.put;
+        IDBObjectStore.prototype.put = function(...args) {
+            IDBObjectStore.prototype.put = put;
+            const request = put.apply(this, args);
+            request.addEventListener('success', () => this.transaction.abort(), {once:true});
+            return request;
+        };
+    }''')
+    tap(page, 'Open valley map')
+    tap(page, 'Travel to Farm')
+    tap(page, 'Blue')
+    expect(page.locator('#visit-status')).to_have_text('This visit isn’t saved.')
+    page.locator('#jug-open').tap()
+    solo(page, 'boat')
+    expect(page.locator('#jug-save')).to_have_text('This visit isn’t saved.')
+    assert 'trip' not in farm['get_farms'](page)[0]['progress']
+
+
 def main():
     chrome = os.environ.get('CHROME_PATH')
     options = {'executable_path': chrome} if chrome else {'channel': 'chromium'}
@@ -165,6 +191,12 @@ def main():
                 farm['explore'](page)
                 opening(page)
                 offline(page)
+                page.close()
+                page = browser.new_page(has_touch=True, service_workers='block')
+                page.on('pageerror', lambda e: errors.append(str(e)))
+                farm['begin'](page, f'http://127.0.0.1:{server.server_port}')
+                farm['explore'](page)
+                failed_save(page)
                 assert not errors, errors
                 print('Jug: two entrances, reversible help, temporary backup and offline morning passed.')
         finally:
