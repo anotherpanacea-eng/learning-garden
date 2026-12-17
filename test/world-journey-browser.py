@@ -84,17 +84,50 @@ def main():
                 play_ctx.on('weberror', lambda ev: page_errors.append(str(ev.error)))
                 play_page.on('console', lambda msg: console_errors.append(msg.text) if msg.type == 'error' else None)
 
+                pt_globals = playtest['controls'].__globals__
                 welcome_stats = {}
                 sound_capture = {'pre_reload': 0}
+                exact_times = {}
                 orig_start_opening = walking['start_opening']
                 orig_reload_farm = farm['reload_farm']
+                orig_feel = pt_globals['feel']
+                orig_tap = pt_globals['tap']
+                orig_create = farm['create']
+                orig_require = playtest['Tape'].require
 
                 def capture_welcome(p):
-                    dlg_text = p.locator('#welcome').inner_text() if p.locator('#welcome').count() else ''
-                    btn_texts = ' '.join(p.locator('#welcome button').all_inner_texts()) if p.locator('#welcome button').count() else ''
+                    dlg = p.locator('#welcome')
+                    expect(dlg).to_be_visible()
+                    expect(dlg.locator('button').first).to_be_visible()
+                    dlg_text = dlg.inner_text()
+                    btn_texts = ' '.join(dlg.locator('button').all_inner_texts())
                     welcome_stats['dialog_words'] = sum(any(c.isalpha() for c in t) for t in dlg_text.split())
                     welcome_stats['choice_words'] = sum(any(c.isalpha() for c in t) for t in btn_texts.split())
                     return orig_start_opening(p)
+
+                def capture_feel(t, cdp, name, direction, reach=21):
+                    ret = orig_feel(t, cdp, name, direction, reach)
+                    if name == 'right' and ret is not None and 'firstMotionMs' not in exact_times:
+                        exact_times['firstMotionMs'] = (ret - exact_times['controls_start']) * 1000
+                    return ret
+
+                def capture_create(p, pic):
+                    ret = orig_create(p, pic)
+                    if exact_times.get('controls_done') and 'round_started' not in exact_times:
+                        exact_times['round_started'] = time.monotonic()
+                    return ret
+
+                def capture_tap(p, label):
+                    if exact_times.get('round_started') is not None and label == 'Stir' and 'wrong_t0' not in exact_times:
+                        exact_times['wrong_t0'] = time.monotonic()
+                    return orig_tap(p, label)
+
+                def capture_require(self, condition, kind, detail):
+                    if kind == 'feedback' and 'wrong_t0' in exact_times and 'wrongFeedbackMs' not in exact_times:
+                        exact_times['wrongFeedbackMs'] = (time.monotonic() - exact_times['wrong_t0']) * 1000
+                    elif kind == 'slice' and 'round_started' in exact_times and 'roundMs' not in exact_times:
+                        exact_times['roundMs'] = (time.monotonic() - exact_times['round_started']) * 1000
+                    return orig_require(self, condition, kind, detail)
 
                 def capture_sounds_before_reload(p, pic):
                     sound_capture['pre_reload'] = p.evaluate('window.playtestSounds')
@@ -102,13 +135,23 @@ def main():
 
                 walking['start_opening'] = capture_welcome
                 farm['reload_farm'] = capture_sounds_before_reload
+                pt_globals['feel'] = capture_feel
+                pt_globals['tap'] = capture_tap
+                farm['create'] = capture_create
+                playtest['Tape'].require = capture_require
                 try:
                     tape = playtest['Tape'](play_page, tmp_path / 'playtest', (1024, 768))
+                    exact_times['controls_start'] = time.time()
                     playtest['controls'](tape, origin)
+                    exact_times['controls_done'] = True
                     playtest['first_round'](tape)
                 finally:
                     walking['start_opening'] = orig_start_opening
                     farm['reload_farm'] = orig_reload_farm
+                    pt_globals['feel'] = orig_feel
+                    pt_globals['tap'] = orig_tap
+                    farm['create'] = orig_create
+                    playtest['Tape'].require = orig_require
 
                 assert not tape.flags, f'LG-79 playtest raised flags: {tape.flags}'
                 sounds_initiated = sound_capture['pre_reload']
@@ -180,9 +223,9 @@ def main():
             'welcomeDialogWords': welcome_stats['dialog_words'],
             'welcomeChoiceWords': welcome_stats['choice_words'],
             'initialWords': tape.metrics['visible words at open'],
-            'firstMotionMs': round(tape.metrics['seconds to first movement including local load'] * 1000),
-            'wrongFeedbackMs': round(tape.metrics['seconds for wrong stir feedback'] * 1000),
-            'roundMs': round(tape.metrics['seconds for first repair at bot speed'] * 1000),
+            'firstMotionMs': exact_times['firstMotionMs'],
+            'wrongFeedbackMs': exact_times['wrongFeedbackMs'],
+            'roundMs': exact_times['roundMs'],
             'soundsInitiated': sounds_initiated,
             'minTouchPx': round(min_touch_seen[0], 1),
             'touchViolations': [],
@@ -203,7 +246,7 @@ def main():
         f'{len(stops)}/10 stops arrived + reopened-map invariants + Escape focus, '
         f'320/390/820/1024px zero overflow & >=44px touch targets (min={metrics["minTouchPx"]}px), '
         f'LG-79 budget verified (welcomeDialogWords={metrics["welcomeDialogWords"]}, welcomeChoiceWords={metrics["welcomeChoiceWords"]}, gameplayInitialWords={metrics["initialWords"]}, '
-        f'move={metrics["firstMotionMs"]}ms, wrong={metrics["wrongFeedbackMs"]}ms, round={metrics["roundMs"]}ms, sounds={sounds_initiated}).'
+        f'move={round(metrics["firstMotionMs"])}ms, wrong={round(metrics["wrongFeedbackMs"])}ms, round={round(metrics["roundMs"])}ms, sounds={sounds_initiated}).'
     )
 
 
