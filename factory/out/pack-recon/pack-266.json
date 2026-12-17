@@ -1,0 +1,55 @@
+{
+  "inventory_id": "pack-266",
+  "spec": "docs/specs/266-grafting-bench.md",
+  "pins": {
+    "main": "2f03f7be78d094cb668219be70e11b3aa0267d1e",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "verdict": "keep",
+  "world_home": null,
+  "families": [
+    "E2-III",
+    "E1-III"
+  ],
+  "topic_ids": [
+    "mt_T6nrrf2K43",
+    "mt_UEe3MC5RZc",
+    "mt_WZnwITSWr8",
+    "mt_p1imGSFgJT",
+    "mt_p3tZiUaWAa",
+    "mt_qw6mhOl-Qy",
+    "mt_saW7PxtPxw",
+    "mt_tHtjfjjFrl",
+    "mt_x_Lg4RASVU",
+    "mt_y8sicbhMci",
+    "mt_yBJyCfhtem"
+  ],
+  "five_tests": {
+    "need": {
+      "status": "met",
+      "evidence": "Reading Nuria's Spanish letter alongside Léon's French note at the Library, Pip sees \"librería\" and assumes library until the librarian points him to Nuria's English line (\"bookshop\")—showing how Latin *liber* cognates drift into false friends (companion 75-83).",
+      "path": "docs/specs/266-grafting-bench.md"
+    },
+    "handle": {
+      "status": "met",
+      "evidence": "Join shoot tiles onto rootstocks (sending look-alikes to a Not-this-family pot with reasons), graft verb prefixes (dis/de/mis/over/re) and verb-making suffixes (-ate/-ify/-ize), hang Spanish/French cousins beside Latin *port* stocks, and step a four-tool Unknown Word plan.",
+      "path": "docs/specs/266-grafting-bench.md"
+    },
+    "demonstration": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no built Library or world slice yet supplies an optional worked example that preserves the child's draft per Spec 666."
+    },
+    "different_use": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no companion slice currently supplies a second context or return check."
+    },
+    "lasts": {
+      "status": "missing",
+      "evidence": "Library-surface activity keeps separate Library state and leaves no world-town consequence."
+    }
+  },
+  "open_questions": [
+    "six-act-pack-map places The Grafting Bench on the Library surface (Library (E1/E2 Morphology)) with Act IV revisits; confirm keeping Library-only vs adding a light orchard-grafting invitation."
+  ],
+  "slice": "Library E1/E2 Morphology — The Grafting Bench at #words/roots (keep Library placement: word families vs look-alikes, verb prefixes/suffixes, Latin/Greek root families, Spanish/French drift, multi-sense dictionary)"
+}

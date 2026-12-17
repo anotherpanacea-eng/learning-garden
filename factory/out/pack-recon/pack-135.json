@@ -1,0 +1,57 @@
+{
+  "inventory_id": "pack-135",
+  "spec": "docs/specs/135-roads-and-water.md",
+  "pins": {
+    "main": "2f03f7be78d094cb668219be70e11b3aa0267d1e",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "verdict": "fold",
+  "slice": "Act III H2/M5 Roads and Water at vadoalto (adapts Via Domitia Roman road-layers, milestones & gravity-sloped Channel Bench aqueduct onto Vadoalto's high pass)",
+  "world_home": "vadoalto",
+  "families": [
+    "H2-III",
+    "M5-III",
+    "M1-III"
+  ],
+  "topic_ids": [
+    "mt_3tPI0HqqcN",
+    "mt_6nqVnVdexe",
+    "mt_MewIRdzpzz",
+    "mt_MlD0gwLSw9",
+    "mt_N1744276Zu",
+    "mt_To9HdLy8vq",
+    "mt_VjxyJLtIbT",
+    "mt_Zks8xyInSG",
+    "mt_d8al9JcajP",
+    "mt_lzCcQzPJZi",
+    "mt_mMMXD4v9Sh",
+    "mt_p6MhZJYYPN"
+  ],
+  "five_tests": {
+    "need": {
+      "status": "met",
+      "evidence": "When Léon writes from Les Saules about an old stone bridge everyone says the Romans left (with its age left unsettled) and asks how anyone would know, the miller asks how anyone moved water to a town without a pump while her own mill race shows water running downhill (Spec 135:28-29).",
+      "path": "docs/specs/135-roads-and-water.md"
+    },
+    "handle": {
+      "status": "met",
+      "evidence": "Lay three downhill aqueduct channel legs on a gravity Channel Bench (choosing mountain tunnels vs around-hill detours and valley arches vs contour routes), read Roman numeral milestones, and compare structural evidence.",
+      "path": "docs/specs/135-roads-and-water.md"
+    },
+    "demonstration": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no built world slice yet supplies an optional worked example preserving the child's draft per Spec 666."
+    },
+    "different_use": {
+      "status": "missing",
+      "evidence": "Proposal pack only; companion world slice at vadoalto and revisits (none) are not yet built."
+    },
+    "lasts": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no vadoalto world persistence or next-day neighbour reaction is built yet."
+    }
+  },
+  "open_questions": [
+    "Confirm vadoalto stop placement (linking Via Domitia mountain-road layers beside the Vadoalto pass) and Act III entry under carrier 'Inspect a source' (no scheduled later revisits)."
+  ]
+}

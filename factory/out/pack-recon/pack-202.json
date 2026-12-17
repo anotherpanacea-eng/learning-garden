@@ -1,0 +1,62 @@
+{
+  "inventory_id": "pack-202",
+  "spec": "docs/specs/202-chance-scale.md",
+  "pins": {
+    "main": "2f03f7be78d094cb668219be70e11b3aa0267d1e",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "verdict": "fold",
+  "slice": "Act III M6/M3 The Chance Window at farm (back table of the Seed Stall overlooking the brook: 0-to-1 likelihood line, spinner fairness, favorable/total seed ratios, P(not A) complement bar, Venn overlap counts)",
+  "world_home": "farm",
+  "families": [
+    "M6-III",
+    "M3-III"
+  ],
+  "topic_ids": [
+    "mt_-bMnJcPJy8",
+    "mt_-c4Ca_nBzX",
+    "mt_1YwOCMMwD8",
+    "mt_3fwYu7imd4",
+    "mt_GDtFU5fyUv",
+    "mt_IfEgu0X449",
+    "mt_J4j7d3iAfg",
+    "mt_UcGn2hjhYU",
+    "mt_XfyqXLqzpx",
+    "mt_Zt30Gxi-qp",
+    "mt_eSv_w46u6H",
+    "mt_iFFKZd-Vgv",
+    "mt_k2WE0-22-4",
+    "mt_sHJqh6UUya",
+    "mt_t0g2SlP404",
+    "mt_vmQJAtAFuy",
+    "mt_xAf2bu9wYK",
+    "mt_xSgAgg9Ej_"
+  ],
+  "five_tests": {
+    "need": {
+      "status": "met",
+      "evidence": "When Nuria writes from Vadoalto's seed table that a three-color spinner is \"fair\" despite unequal sectors (and Pip wishes for an apple pip at the Act III ch. 2 seed draw believing wishing helps), explorers build 0-to-1 likelihood lines and counted Venn/table views without tree diagrams (Spec 202:13-15,23-24).",
+      "path": "docs/specs/202-chance-scale.md"
+    },
+    "handle": {
+      "status": "met",
+      "evidence": "Peg event cards and seed bags onto a five-label Likelihood Line with bag-vs-wish reason chips, drag spinner sectors and run 20-spin tallies, write favorable/total bag probabilities, cover P(not A) bars, and populate counted two-circle Venn diagrams and weather/seed tables.",
+      "path": "docs/specs/202-chance-scale.md"
+    },
+    "demonstration": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no built world slice yet supplies an optional worked example preserving the child's draft per Spec 666."
+    },
+    "different_use": {
+      "status": "missing",
+      "evidence": "Proposal pack only; companion world slice at farm and revisits (Act V) are not yet built."
+    },
+    "lasts": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no farm world persistence or next-day neighbour reaction is built yet."
+    }
+  },
+  "open_questions": [
+    "Confirm farm Seed Stall window placement (paired beside Spec 87's Seed Stall) and Act III entry under carrier 'Observe and record' (planned revisits: Act V)."
+  ]
+}

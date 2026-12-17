@@ -1,0 +1,77 @@
+{
+  "inventory_id": "pack-199",
+  "spec": "docs/specs/199-decimal-scales.md",
+  "pins": {
+    "main": "2f03f7be78d094cb668219be70e11b3aa0267d1e",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "verdict": "fold",
+  "slice": "Act III M3/M1 Decimal Scales at vadoalto (Nuria's Weighing Landing at Vadoalto river market: nested tenths/hundredths/thousandths rods, rag-length decimals, fraction-decimal division, place sliding, nearest-post rounding)",
+  "world_home": "vadoalto",
+  "families": [
+    "M3-III",
+    "M1-III",
+    "M5-III",
+    "M2-III"
+  ],
+  "topic_ids": [
+    "mt_2VpdPjvewx",
+    "mt_4K1dr204Hi",
+    "mt_4Km38F4L-6",
+    "mt_4ubP_RMg9o",
+    "mt_5NwqN6pf_A",
+    "mt_933BohS9BH",
+    "mt_Ac7oMWhyPw",
+    "mt_DRlbMok2lT",
+    "mt_Fl7b8q9pI1",
+    "mt_IegHBHERVa",
+    "mt_Ii1hV4V5ql",
+    "mt_NaqEP8xDhZ",
+    "mt_SBkTGjiZjZ",
+    "mt_TqDq6jyOmL",
+    "mt_U9sme87C32",
+    "mt_Vi4Vo5xs_g",
+    "mt_W17Kbwm0-u",
+    "mt_YzM5goBctT",
+    "mt_Zks8xyInSG",
+    "mt__casygEB85",
+    "mt_b4lbTOJYwI",
+    "mt_cFltwUQi-d",
+    "mt_doX1BhmFgk",
+    "mt_ebPelt-qAl",
+    "mt_hCVPYlF-7Y",
+    "mt_kDMKJ5Ztt6",
+    "mt_kdWoAel3Zl",
+    "mt_lNGpnILM5C",
+    "mt_sA2OvTiech",
+    "mt_wB-GBDkoNr",
+    "mt_wPgpMJ0-PA"
+  ],
+  "five_tests": {
+    "need": {
+      "status": "met",
+      "evidence": "Buying Vadoalto honey jars marked 0.5 kg and 0.45 kg fools Pip into picking '0.45' as longer and heavier, challenging learners at Nuria's brass scales to unpack nested tenths/hundredths/thousandths, line up ragged decimals, divide fractions into decimals, and round fairly.",
+      "path": "docs/specs/199-decimal-scales.md"
+    },
+    "handle": {
+      "status": "met",
+      "evidence": "Cut and zoom 1 m measuring rods from tenths to thousandths, populate locked-point place boards with zero-regrouping strips, weigh and compare honey jars with aligned place ribbons, slide digits across ÷10/÷100 shelves, and tap nearest-post markers on a River Post.",
+      "path": "docs/specs/199-decimal-scales.md"
+    },
+    "demonstration": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no built world slice yet supplies an optional worked example preserving the child's draft per Spec 666."
+    },
+    "different_use": {
+      "status": "missing",
+      "evidence": "Proposal pack only; companion world slice at vadoalto and revisits (Act IV, Act V) are not yet built."
+    },
+    "lasts": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no vadoalto world persistence or next-day neighbour reaction is built yet."
+    }
+  },
+  "open_questions": [
+    "Confirm vadoalto Weighing Landing placement (connecting directly to Spec 120 Act III ch. 1 floating market jar comparison) and Act III entry under carrier 'Pour, combine or pay' (planned revisits: Act IV, Act V)."
+  ]
+}

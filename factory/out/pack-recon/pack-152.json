@@ -1,0 +1,62 @@
+{
+  "inventory_id": "pack-152",
+  "spec": "docs/specs/152-up-through-the-canopy.md",
+  "pins": {
+    "main": "2f03f7be78d094cb668219be70e11b3aa0267d1e",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "verdict": "fold",
+  "slice": "Act III S4 Up Through the Canopy at ferry (adapts #library/canopy wooden seed-and-leaf crate arriving by river parcel at Lake ferry: four rainforest layers, drip-tip leaves, nutrient bank, forest stewards)",
+  "world_home": "ferry",
+  "families": [
+    "S4-III",
+    "S3-III"
+  ],
+  "topic_ids": [
+    "mt_-0cjwyYhce",
+    "mt_0u3QNroZ34",
+    "mt_1LFVPjdGg-",
+    "mt_2OSTHTWDpa",
+    "mt_2zJ1NrGgYm",
+    "mt_DCelLx_H1A",
+    "mt_FZ_ixwU1p1",
+    "mt_JcfP1hWKa_",
+    "mt_Wx5m6mwkpj",
+    "mt_ZM7u9m-gS4",
+    "mt_ZWTk6eP1qF",
+    "mt_hbDflQfW-U",
+    "mt_kON8bYEHYl",
+    "mt_m43jiOAOCt",
+    "mt_s08-QxASd2",
+    "mt_v6CBCMuvz1",
+    "mt_x5ZrQMAZ5v",
+    "mt_xVW5U41tbp"
+  ],
+  "five_tests": {
+    "need": {
+      "status": "met",
+      "evidence": "When Vadoalto's seed crate arrives by ferry and Bramble assumes rainforest plants need rich soil to sprout quickly, explorers need evidence showing why stratified sunlight, drip-tip leaves, rapid nutrient cycling in living trees, and Indigenous care shape forests.",
+      "path": "docs/specs/152-up-through-the-canopy.md"
+    },
+    "handle": {
+      "status": "met",
+      "evidence": "Explore a schematic world map with three tappable tropical rainforest blocks (Amazon, Congo Basin, Southeast Asia), smaller rainforest dots, and blue temperate pins, step vertical canopy layers beside a light meter, predict and run Rain over drip-tip vs round leaves, slide a Trees dial on a cloud-rain loop gauge, and clear living tokens from a soil/tree nutrient bank.",
+      "path": "docs/specs/152-up-through-the-canopy.md"
+    },
+    "demonstration": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no built world slice yet supplies an optional worked example preserving the child's draft per Spec 666."
+    },
+    "different_use": {
+      "status": "missing",
+      "evidence": "Proposal pack only; companion world slice at ferry and revisits (Act IV) are not yet built."
+    },
+    "lasts": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no ferry world persistence or next-day neighbour reaction is built yet."
+    }
+  },
+  "open_questions": [
+    "Adapts #library/canopy onto Lake ferry (arrival point for Vadoalto seed parcels and the Ferry globe carrier) for Act III entry (planned revisits: Act IV)."
+  ]
+}

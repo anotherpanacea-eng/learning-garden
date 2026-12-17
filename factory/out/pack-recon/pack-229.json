@@ -1,0 +1,59 @@
+{
+  "inventory_id": "pack-229",
+  "spec": "docs/specs/229-under-the-canopy.md",
+  "pins": {
+    "main": "2f03f7be78d094cb668219be70e11b3aa0267d1e",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "verdict": "fold",
+  "slice": "Act III S4/S3 Under the Canopy at ferry (adapts #loft/rainforest animal puppet crate arriving at Lake ferry beside Up Through the Canopy: dim-floor canopy light, leaf-cutter trail, 19-puppet key, mimicry/camouflage, Amazon rich-species slice)",
+  "world_home": "ferry",
+  "families": [
+    "S4-III",
+    "S3-III"
+  ],
+  "topic_ids": [
+    "mt_-0cjwyYhce",
+    "mt_0u3QNroZ34",
+    "mt_2OSTHTWDpa",
+    "mt_38d-k-dJPa",
+    "mt_DCelLx_H1A",
+    "mt_FZ_ixwU1p1",
+    "mt_OtShuvs3x8",
+    "mt_XL2gqdKJfu",
+    "mt_XxgU_91AXg",
+    "mt_ntxlccnYzB",
+    "mt_pPGaf8bR8r",
+    "mt_s08-QxASd2",
+    "mt_x5ZrQMAZ5v",
+    "mt_xE_b3JiDZU",
+    "mt_xVW5U41tbp"
+  ],
+  "five_tests": {
+    "need": {
+      "status": "met",
+      "evidence": "Planning a bright, quiet rainforest backdrop for the summer Loft show, Bramble discovers canopy leaves, dark undergrowth, sudden rainstorms, and insect-plant layers shape every tier (Spec 229:23).",
+      "path": "docs/specs/229-under-the-canopy.md"
+    },
+    "handle": {
+      "status": "met",
+      "evidence": "Dial treetop canopy cover from none to thick with floor sounds and mist cues, trace a four-step ant fungus trail and tree count, sort 19 animal/plant puppets by key questions, pair prey spots with bark vs leaf backgrounds, and explore 100-square biodiversity richness.",
+      "path": "docs/specs/229-under-the-canopy.md"
+    },
+    "demonstration": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no built world slice yet supplies an optional worked example preserving the child's draft per Spec 666."
+    },
+    "different_use": {
+      "status": "missing",
+      "evidence": "Proposal pack only; companion world slice at ferry and revisits (Act V) are not yet built."
+    },
+    "lasts": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no ferry world persistence or next-day neighbour reaction is built yet."
+    }
+  },
+  "open_questions": [
+    "Adapts #loft/rainforest puppet crate onto Lake ferry alongside pack-152 under Act III carrier 'Ferry globe + Parcel' (planned revisits: Act V)."
+  ]
+}
