@@ -6,18 +6,79 @@ import {runtimePaths} from './build-world-offline.mjs';
 
 const ROOT = fileURLToPath(new URL('../', import.meta.url));
 const DIRECT_AUDIO_TRACKS = Object.freeze(['barn', 'shopA', 'cottage', 'shopB', 'boat', 'half', 'level']);
-const STRING_CATALOGS = Object.freeze([
-  {id: 'main', rel: 'dist/world/content/strings.en.json'},
-  {id: 'acts12', rel: 'dist/world/content/strings.acts12.en.json'},
-  {id: 'acts36', rel: 'dist/world/content/strings.acts36.en.json'},
+const REQUIRED_STRING_CATALOGS = Object.freeze([
+  'dist/world/content/strings.en.json',
+  'dist/world/content/strings.acts12.en.json',
+  'dist/world/content/strings.acts36.en.json',
 ]);
+const FIRST_PAGE_STORY_CUES = Object.freeze([
+  'storm', 'parcel', 'label', 'drying', 'afterSix', 'supper',
+  'feast', 'withParcel', 'withoutParcel', 'reveal',
+  'short', 'longer', 'original', 'question', 'limit',
+  'tables-1', 'tables-2', 'tables-3', 'tables-4', 'tables-5',
+  'ask-question',
+]);
+
+async function loadWorldModule(root, relPath, tag) {
+  const full = resolve(root, relPath);
+  if (!existsSync(full)) {
+    throw new Error(`Missing required runtime module: ${relPath}`);
+  }
+  const url = pathToFileURL(full).href + (root === ROOT ? '' : `?v=${tag}`);
+  return import(url);
+}
+
+function catalogIdFor(rel) {
+  const name = rel.split('/').pop();
+  if (name === 'strings.en.json') return 'main';
+  const m = /^strings\.(.+)\.en\.json$/.exec(name);
+  if (m) return m[1];
+  return name.replace(/^strings\.?/, '').replace(/\.json$/, '') || name;
+}
 
 export async function auditWorldVoices(root = ROOT) {
   const errors = [];
   const warnings = [];
-  const cuesPath = resolve(root, 'dist/world/voices/cues.mjs');
-  const cuesUrl = pathToFileURL(cuesPath).href + (root === ROOT ? '' : `?v=${process.hrtime.bigint()}`);
-  const {cues} = await import(cuesUrl);
+  const tag = String(process.hrtime.bigint());
+
+  let cues = {};
+  try {
+    ({cues} = await loadWorldModule(root, 'dist/world/voices/cues.mjs', tag));
+  } catch (err) {
+    errors.push(err.message);
+  }
+
+  let narrationMod = null;
+  try {
+    narrationMod = await loadWorldModule(root, 'dist/world/narration.mjs', tag);
+    for (const fn of ['createReader', 'localVoice', 'requestWords']) {
+      if (typeof narrationMod[fn] !== 'function') {
+        errors.push(`dist/world/narration.mjs missing expected function "${fn}"`);
+      }
+    }
+  } catch (err) {
+    errors.push(err.message);
+  }
+
+  let guideVoiceMod = null;
+  try {
+    guideVoiceMod = await loadWorldModule(root, 'dist/world/guide-voice.mjs', tag);
+    if (typeof guideVoiceMod.guideCues !== 'function') {
+      errors.push('dist/world/guide-voice.mjs missing expected function "guideCues"');
+    }
+  } catch (err) {
+    errors.push(err.message);
+  }
+
+  let SITES = [];
+  let CauldronRound = null;
+  let nextStep = null;
+  try {
+    ({SITES} = await loadWorldModule(root, 'dist/world/core.mjs', tag));
+    ({CauldronRound, nextStep} = await loadWorldModule(root, 'dist/world/cauldron-core.mjs', tag));
+  } catch (err) {
+    errors.push(err.message);
+  }
 
   const voicesDir = resolve(root, 'dist/world/voices');
   const installedMp3 = existsSync(voicesDir)
@@ -77,6 +138,68 @@ export async function auditWorldVoices(root = ROOT) {
     cueSheet.push({track, cueCount: slices.length, lastEndSec: Number(maxEnd.toFixed(3))});
   }
 
+  const requiredRuntimeCues = new Set(FIRST_PAGE_STORY_CUES);
+  const firstPagePath = resolve(root, 'dist/world/content/first-page.json');
+  if (existsSync(firstPagePath)) {
+    try {
+      const firstPage = JSON.parse(readFileSync(firstPagePath, 'utf8'));
+      for (const place of firstPage?.visits?.places ?? []) {
+        if (place?.id) requiredRuntimeCues.add(`ask-${place.id}`);
+      }
+    } catch (err) {
+      errors.push(`Malformed JSON in dist/world/content/first-page.json: ${err.message}`);
+    }
+  }
+
+  if (narrationMod?.requestWords && Array.isArray(SITES)) {
+    for (const site of SITES) {
+      const spoken = narrationMod.requestWords(site);
+      if (typeof spoken !== 'string' || !spoken.trim()) {
+        errors.push(`Empty requestWords() line for site "${site.id}"`);
+      }
+    }
+  }
+
+  if (guideVoiceMod?.guideCues && CauldronRound && nextStep && Array.isArray(SITES)) {
+    const recordStep = step => {
+      for (const key of guideVoiceMod.guideCues(step)) requiredRuntimeCues.add(key);
+    };
+    for (const site of SITES) {
+      const round = new CauldronRound();
+      round.job = site.id;
+      recordStep(nextStep(round));
+      round.potion = true;
+      recordStep(nextStep(round));
+      round.potion = false;
+      const seen = new Set([site.id]);
+      const items = Object.entries(site.recipe.items);
+      const walk = (index, held) => {
+        if (index < items.length) {
+          const [item, needed] = items[index];
+          for (let count = 0; count <= needed; count++) walk(index + 1, {...held, [item]: count});
+          return;
+        }
+        round.bag = {...held};
+        round.pot = {};
+        recordStep(nextStep(round, seen));
+      };
+      walk(0, {});
+    }
+    const free = new CauldronRound();
+    free.job = null;
+    recordStep(nextStep(free));
+    free.broom = true;
+    recordStep(nextStep(free));
+    free.egg = true;
+    recordStep(nextStep(free));
+  }
+
+  for (const cueId of [...requiredRuntimeCues].sort()) {
+    if (!Object.hasOwn(cues ?? {}, cueId)) {
+      errors.push(`Unmapped runtime cue "${cueId}" missing from dist/world/voices/cues.mjs`);
+    }
+  }
+
   const referencedMp3 = new Set([
     ...DIRECT_AUDIO_TRACKS.map(t => `${t}.mp3`),
     ...[...trackSlices.keys()].map(t => `${t}.mp3`),
@@ -87,12 +210,22 @@ export async function auditWorldVoices(root = ROOT) {
     }
   }
 
+  const contentDir = resolve(root, 'dist/world/content');
+  const discoveredCatalogs = existsSync(contentDir)
+    ? readdirSync(contentDir)
+        .filter(name => /^strings(?:\..+)?\.json$/i.test(name))
+        .sort()
+        .map(name => `dist/world/content/${name}`)
+    : [];
+  const catalogPaths = [...new Set([...REQUIRED_STRING_CATALOGS, ...discoveredCatalogs])];
+
   const catalogs = {};
   let totalScriptLines = 0;
-  for (const cat of STRING_CATALOGS) {
-    const full = resolve(root, cat.rel);
+  for (const rel of catalogPaths) {
+    const id = catalogIdFor(rel);
+    const full = resolve(root, rel);
     if (!existsSync(full)) {
-      errors.push(`Missing string catalog: ${cat.rel}`);
+      errors.push(`Missing string catalog: ${rel}`);
       continue;
     }
     const raw = readFileSync(full, 'utf8');
@@ -100,20 +233,26 @@ export async function auditWorldVoices(root = ROOT) {
     try {
       parsed = JSON.parse(raw);
     } catch (err) {
-      errors.push(`Malformed JSON in ${cat.rel}: ${err.message}`);
+      errors.push(`Malformed JSON in ${rel}: ${err.message}`);
+      continue;
+    }
+    if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
+      errors.push(`Invalid string catalog object in ${rel}`);
       continue;
     }
     const keys = Object.keys(parsed).sort();
     for (const key of keys) {
-      if (typeof parsed[key] !== 'string' || !parsed[key].trim()) {
-        errors.push(`Empty or non-string line "${key}" in ${cat.rel}`);
+      const value = parsed[key];
+      if (typeof value !== 'string' || !value.trim()) {
+        errors.push(`Empty or non-string line "${key}" in ${rel}`);
+        continue;
+      }
+      const copyFlags = scanCopySource(value, {path: `${rel}#${key}`});
+      if (copyFlags.length) {
+        errors.push(`Child-copy review candidates in ${rel} (${key}): ${JSON.stringify(copyFlags)}`);
       }
     }
-    const copyFlags = scanCopySource(raw, {path: cat.rel});
-    if (copyFlags.length) {
-      errors.push(`Child-copy review candidates in ${cat.rel}: ${JSON.stringify(copyFlags)}`);
-    }
-    catalogs[cat.id] = {path: cat.rel, lineCount: keys.length};
+    catalogs[id] = {path: rel, lineCount: keys.length};
     totalScriptLines += keys.length;
   }
 
@@ -122,6 +261,7 @@ export async function auditWorldVoices(root = ROOT) {
     directAudioCount: DIRECT_AUDIO_TRACKS.length,
     installedMp3Count: installedMp3.length,
     cueCount: Object.keys(cues ?? {}).length,
+    runtimeCueCount: requiredRuntimeCues.size,
     cueTracks: cueSheet,
     catalogs,
     totalScriptLines,
