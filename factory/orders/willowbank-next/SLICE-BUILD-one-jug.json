@@ -16,17 +16,16 @@
       "dist/world/counter.mjs",
       "dist/world/farm-data.mjs"
     ],
-    "brief": "LG-97 private trial. Read spec 679 in #674 at the spec pin. Let players carry two orders, plan a second trip or leave. Only an explicit choice of neighbour changes the farm. Revisit after sleep. Offer Ember’s tray after welcome tables 2 and 5 as well as eligible free tables."
+    "brief": "LG-97 live playtest. Read spec 679 in #674 at the spec pin. Let players carry two orders, plan a second trip or leave. Only an explicit choice of neighbour changes the farm. Revisit after sleep. Offer Ember’s tray after welcome tables 2 and 5 as well as eligible free tables."
   },
-  "output": "Private game build and tests for household play. Keep observations outside the game and repository.",
+  "output": "Game build and tests for household play on the regular site. Keep observations outside the game and repository.",
   "checks": [
     "Try an underfilled jug, a spill and a second trip. Preserve the draft during help. Reload offline before sleep and verify the new orders.",
     "Check that only the oven creates a puff. Enter then skip the optional welcome puzzle without advancing the story twice.",
     "Observe an undirected first attempt before asking for a revision. Record whether anyone voluntarily returns."
   ],
-  "accept": "Independent Claude review of the candidate and household play evidence before release. Codex coordinates.",
+  "accept": "Independent Claude review before release. Observe household play on the live site before drawing conclusions about replay. Codex coordinates.",
   "forbid": [
-    "Production deployment during the trial",
     "Recording attempts, hints or scores on the farm",
     "Curriculum registration"
   ]
