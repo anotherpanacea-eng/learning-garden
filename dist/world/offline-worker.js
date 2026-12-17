@@ -1,6 +1,6 @@
 /* Generated for dist/world by scripts/build-world-offline.mjs. */
 const generation = {
-  "fingerprint": "a22afac2fbdf86a76f60c569e188ba5bfad42e7e496ec24f3bffe2e4239b280f",
+  "fingerprint": "f0c4d3e6d018b83bcc17d2c404068794eab14be202561a61c2ec5d10879148aa",
   "assets": [
     [
       "../act-two-content.mjs",
@@ -867,6 +867,10 @@ const generation = {
       "8ce0609a0f06b2f235afff49bce057bbff04477085ec29a93a85b400e498955f"
     ],
     [
+      "storm-film.mjs",
+      "5a00d7a4f8dbc75858a7713383b6d602ee3791bbf1e20f3b05a9d4de5e38c8ed"
+    ],
+    [
       "storm-song.mjs",
       "304572d03b722d0d68cc346f3be58e92a86fabb5f8317e5e02e30242a0d1476b"
     ],
@@ -976,11 +980,11 @@ const generation = {
     ],
     [
       "welcome.css",
-      "a4db8c3495e786a884d7a92ca74d0ca5ade2c283b8b574cb591b073f273b61ff"
+      "fe77fbb07713c2318b8c0651b6f4b50efc61a56bc21e1784f28fa0df01b5c5b6"
     ],
     [
       "welcome.mjs",
-      "1ea3dc1675b128c2ec2850d62713680c9a6f332cb27ea19ac7050c4ff59e90d7"
+      "3bbcbe43a1b3b5d248539ab128dc867793a518752ee45ba692c1d164d2b29bdf"
     ],
     [
       "whale.css",

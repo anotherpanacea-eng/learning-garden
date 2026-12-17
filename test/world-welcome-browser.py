@@ -23,6 +23,68 @@ def opening(page, url):
     return start
 
 
+def film(page):
+    watch = page.locator('#watch-storm')
+    watch.tap()
+    play = page.locator('[data-storm=toggle]')
+    expect(play).to_have_text('Pause')
+    expect(page.locator('[data-storm=sound]')).to_have_text('Turn sound on')
+    expect(page.locator('#storm-back')).to_be_in_viewport(ratio=.99)
+    expect(page.locator('#storm-line')).to_contain_text('raindrop')
+    page.wait_for_function("document.querySelector('[data-storm=prog]').style.width !== ''")
+    play.tap()
+    expect(play).to_have_text('Play')
+    clock = page.locator('[data-storm=prog]')
+    held = clock.get_attribute('style')
+    page.wait_for_timeout(150)
+    assert clock.get_attribute('style') == held
+    play.tap()
+    page.locator('#welcome summary').tap()
+    expect(play).to_have_text('Play')
+    expect(page.locator('#welcome details')).to_contain_text('snail')
+    page.keyboard.press('Escape')
+    expect(watch).to_be_focused()
+    expect(page.locator('.storm-screen')).to_have_count(0)
+
+
+def offline_film(browser, url):
+    page = browser.new_page(has_touch=True, viewport={'width': 820, 'height': 1180})
+    errors = []
+    page.on('pageerror', lambda e: errors.append(str(e)))
+    opening(page, url).tap()
+    page.get_by_role('button', name='Choose Sunflower').tap()
+    page.get_by_role('button', name='Create farm').tap()
+    expect(page.locator('#visit-status')).to_have_text('Farm saved.')
+    farm['panel'](page)
+    expect(page.locator('#offline-message')).to_have_text('This world is ready offline.', timeout=20000)
+    page.context.set_offline(True)
+    farm['reload_farm'](page, 'Sunflower')
+    before = farm['get_farms'](page)
+    page.locator('#header-buttons summary').click()
+    page.locator('#replay-welcome').click()
+    film(page)
+    page.locator('#watch-storm').tap()
+    page.locator('[data-storm=sound]').tap()
+    expect(page.locator('[data-storm=sound]')).to_have_text('Turn sound off')
+    page.locator('#storm-back').tap()
+    page.get_by_role('button', name='Back to the valley').tap()
+    assert farm['get_farms'](page) == before
+    assert not errors, errors
+    page.close()
+
+
+def library_film(browser, origin):
+    page = browser.new_page()
+    page.set_default_timeout(8000)
+    page.goto(origin + '/storm-intro.html?embedded=1&autoplay=1')
+    expect(page.locator('.back')).to_be_hidden()
+    expect(page.locator('#start')).to_be_hidden()
+    page.wait_for_function('window.film?.duration === 46 && document.querySelector("#prog").style.width')
+    page.locator('#toggle').click()
+    expect(page.locator('#toggle')).to_have_text('Play')
+    page.close()
+
+
 def check(browser, url):
     page = browser.new_page(has_touch=True, viewport={'width': 320, 'height': 480}, service_workers='block')
     errors = []
@@ -34,6 +96,8 @@ def check(browser, url):
     first = canvas.evaluate(sample)
     page.wait_for_timeout(250)
     assert first != canvas.evaluate(sample)
+    expect(page.locator('#welcome-play')).to_contain_text('Keeper of the Ways')
+    film(page)
     page.keyboard.press('Escape')
     expect(page.locator('#guide-line')).to_contain_text('barn')
     expect(page.locator('#welcome')).to_be_hidden()
@@ -45,6 +109,7 @@ def check(browser, url):
     still = canvas.evaluate(sample)
     page.wait_for_timeout(200)
     assert still == canvas.evaluate(sample)
+    film(page)
     start.tap()
     page.get_by_role('button', name='Choose Sunflower').tap()
     assert not farm['get_farms'](page)
@@ -74,6 +139,18 @@ def check(browser, url):
     assert not errors, errors
     page.close()
 
+    missing = browser.new_page(service_workers='block')
+    missing.route('**/storm-film.mjs', lambda r: r.abort())
+    opening(missing, url)
+    missing.locator('#watch-storm').tap()
+    expect(missing.locator('#storm-line')).to_contain_text('couldn’t open')
+    expect(missing.locator('.storm-controls')).to_be_hidden()
+    expect(missing.locator('#welcome details p')).to_be_visible()
+    missing.locator('#storm-back').tap()
+    missing.locator('#welcome-explore').tap()
+    assert not farm['get_farms'](missing)
+    missing.close()
+
     old = browser.new_page(service_workers='block')
     old.add_init_script("localStorage.setItem('lg-world-prototype-v1', '{}')")
     old.goto(url)
@@ -88,10 +165,13 @@ def main():
     with walking['serve_world']() as server, sync_playwright() as pw:
         try:
             with pw.chromium.launch(args=['--enable-unsafe-swiftshader'], **options) as browser:
-                check(browser, f'http://127.0.0.1:{server.server_port}/world/')
+                origin = f'http://127.0.0.1:{server.server_port}'
+                check(browser, origin + '/world/')
+                library_film(browser, origin)
+                offline_film(browser, origin + '/world/')
         finally:
             server.shutdown()
-    print('Welcome: motion, small screens, Start, Escape, replay, farm picker and legacy town passed.')
+    print('Welcome: storm film, captions, Library, offline replay, motion, small screens, Start, Escape, replay, farm picker and legacy town passed.')
 
 
 if __name__ == '__main__':
