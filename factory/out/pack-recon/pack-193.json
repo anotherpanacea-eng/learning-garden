@@ -1,0 +1,58 @@
+{
+  "inventory_id": "pack-193",
+  "spec": "docs/specs/193-letters-for-numbers.md",
+  "pins": {
+    "main": "2f03f7be78d094cb668219be70e11b3aa0267d1e",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "verdict": "fold",
+  "slice": "Act V M4 Letters for Numbers slice at ferry (Order, repeat or predict: Letters for Numbers: formulas, expressions & equations)",
+  "world_home": "ferry",
+  "families": [
+    "M4-V",
+    "M2-V"
+  ],
+  "topic_ids": [
+    "mt_3qrCtdoVAU",
+    "mt_FX4a2Q8XXN",
+    "mt_Jvg8X0N5u0",
+    "mt_KwdjWEmMNo",
+    "mt_QhFEDyIwSO",
+    "mt_VUQNveSYjQ",
+    "mt_YFS7JFk64p",
+    "mt_Yw27nweoTj",
+    "mt_g_fkAqmz72",
+    "mt_i9rJbuFO3p",
+    "mt_jHgRQ4hR0g",
+    "mt_nNNVrLqPW3",
+    "mt_uESbzWCZIq",
+    "mt_vHzVa3SURC"
+  ],
+  "five_tests": {
+    "need": {
+      "status": "met",
+      "evidence": "Letters for Numbers: Algebra has a foothold in two drafts: spec 118's Keeper's Desk Case 1 writes plan costs as 1200 + 60 \u00d7 L and solves one crossover equation (Algebraic Notation, Solving Linear Equations, Expressions & Equations...",
+      "path": "docs/specs/193-letters-for-numbers.md"
+    },
+    "handle": {
+      "status": "met",
+      "evidence": "Order, repeat or predict design in spec: (a) Recipe Ledger, model ledger-v1. Pages from the old account books, each a rule in words above the same rule in letters (four pages: loaf price, garden-bed fence, pancake eggs, ferry fare). Put...",
+      "path": "docs/specs/193-letters-for-numbers.md"
+    },
+    "demonstration": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no built world slice yet supplies an optional worked example preserving the child's draft per Spec 666."
+    },
+    "different_use": {
+      "status": "missing",
+      "evidence": "Proposal pack only; companion world slice at ferry and revisits (Act VI) are not yet built."
+    },
+    "lasts": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no ferry world persistence or next-day neighbour reaction is built yet."
+    }
+  },
+  "open_questions": [
+    "Confirm ferry stop placement and Act V entry under carrier 'Order, repeat or predict' (planned revisits: Act VI)."
+  ]
+}

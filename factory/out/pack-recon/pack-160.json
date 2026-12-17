@@ -1,0 +1,51 @@
+{
+  "inventory_id": "pack-160",
+  "spec": "docs/specs/160-small-worlds.md",
+  "pins": {
+    "main": "2f03f7be78d094cb668219be70e11b3aa0267d1e",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "verdict": "fold",
+  "slice": "Act IV S2 Small Worlds slice at ferry (Inspect a source: Small Worlds: brass microscope & cells for deeper inquiry)",
+  "world_home": "ferry",
+  "families": [
+    "S2-IV"
+  ],
+  "topic_ids": [
+    "mt_1VIE8FlZvL",
+    "mt_7hB8s5eOP1",
+    "mt_C7FNeIDGc6",
+    "mt_VfA4xo4kUv",
+    "mt_bABr-c2DfV",
+    "mt_fhqBH9scsU",
+    "mt_g9RcQOhU5d",
+    "mt_lMLeNLDRO8"
+  ],
+  "five_tests": {
+    "need": {
+      "status": "met",
+      "evidence": "Small Worlds: Organisms & Life Processes has 63 topics on the pinned Marble graph and one declared reference (What Plants Need to Grow); none is about cells. The whole cell strand (using a microscope, cells as the unit of life, cell...",
+      "path": "docs/specs/160-small-worlds.md"
+    },
+    "handle": {
+      "status": "met",
+      "evidence": "Inspect a source design in spec: Every screen: These are simplified pictures. Real cells vary in shape and size. No score, timer, lock or mastery label. Every drag has a tap-to-place equivalent. - (a) Brass Microscope Bench. Six labels...",
+      "path": "docs/specs/160-small-worlds.md"
+    },
+    "demonstration": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no built world slice yet supplies an optional worked example preserving the child's draft per Spec 666."
+    },
+    "different_use": {
+      "status": "missing",
+      "evidence": "Proposal pack only; companion world slice at ferry and revisits (Act V) are not yet built."
+    },
+    "lasts": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no ferry world persistence or next-day neighbour reaction is built yet."
+    }
+  },
+  "open_questions": [
+    "Confirm ferry stop placement and Act IV entry under carrier 'Inspect a source' (planned revisits: Act V)."
+  ]
+}

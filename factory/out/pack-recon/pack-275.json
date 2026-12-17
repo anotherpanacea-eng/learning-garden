@@ -1,0 +1,56 @@
+{
+  "inventory_id": "pack-275",
+  "spec": "docs/specs/275-listening-at-the-meeting.md",
+  "pins": {
+    "main": "2f03f7be78d094cb668219be70e11b3aa0267d1e",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "verdict": "fold",
+  "slice": "Act IV E5 Listening at the Meeting slice at cafe (Rehearse and project: Listening at the Meeting: reasons, paraphrase & building on others)",
+  "world_home": "cafe",
+  "families": [
+    "E5-IV",
+    "E3-IV"
+  ],
+  "topic_ids": [
+    "mt_-DuXzMVVXQ",
+    "mt_A4YUbzUFan",
+    "mt_Cc-QHVo747",
+    "mt_LNYTNpJOGT",
+    "mt_VtqvUORa8K",
+    "mt_f8n4txtLej",
+    "mt_iodbOOmEQs",
+    "mt_on7FHCDmi-",
+    "mt_sMAcZW6vWM",
+    "mt_sXRHr7tfS5",
+    "mt_wwdRhPyz6s",
+    "mt_yrMniCJu_S"
+  ],
+  "five_tests": {
+    "need": {
+      "status": "met",
+      "evidence": "Listening at the Meeting: Speaking & Listening has 21 pinned topics and three named on main; all eight targets below are \"not yet mapped\" in curriculum/topic-coverage.csv and named in no spec. Strand E5-III asks for \"present, build on...",
+      "path": "docs/specs/275-listening-at-the-meeting.md"
+    },
+    "handle": {
+      "status": "met",
+      "evidence": "Rehearse and project design in spec: Every listening screen shows its words. No score, timer, lock or mastery label. Drags have tap equivalents. Sentence ids in the scripts are for the build, not shown. - (a) Before the Bell. Pick two...",
+      "path": "docs/specs/275-listening-at-the-meeting.md"
+    },
+    "demonstration": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no built world slice yet supplies an optional worked example preserving the child's draft per Spec 666."
+    },
+    "different_use": {
+      "status": "missing",
+      "evidence": "Proposal pack only; companion world slice at cafe and revisits (Act V) are not yet built."
+    },
+    "lasts": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no cafe world persistence or next-day neighbour reaction is built yet."
+    }
+  },
+  "open_questions": [
+    "Confirm cafe stop placement and Act IV entry under carrier 'Rehearse and project' (planned revisits: Act V)."
+  ]
+}

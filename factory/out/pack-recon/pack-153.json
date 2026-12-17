@@ -1,0 +1,59 @@
+{
+  "inventory_id": "pack-153",
+  "spec": "docs/specs/153-cold-shelf.md",
+  "pins": {
+    "main": "2f03f7be78d094cb668219be70e11b3aa0267d1e",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "verdict": "fold",
+  "slice": "Act IV S4 The Cold Shelf slice at ferry (Ferry globe + Parcel: Cold Shelf: Arctic, Antarctic & northern peoples via attributed sources)",
+  "world_home": "ferry",
+  "families": [
+    "S4-IV"
+  ],
+  "topic_ids": [
+    "mt_22XbXTRq50",
+    "mt_3duNkf6Qmr",
+    "mt_4uPnLieBPN",
+    "mt_5_kErPeeNu",
+    "mt_7OJjLOl0fz",
+    "mt_7nduoLvoB1",
+    "mt_Fqna9qHffr",
+    "mt_O9dH94NFae",
+    "mt_aO018DkCun",
+    "mt_f9syMry-0S",
+    "mt_islVn_P28Z",
+    "mt_itldWmVItr",
+    "mt_kDKo4lxRKi",
+    "mt_rqalOvjkj3",
+    "mt_scbDHJZZHK",
+    "mt_z9jn9HogfE"
+  ],
+  "five_tests": {
+    "need": {
+      "status": "met",
+      "evidence": "The Cold Shelf: Marble's Polar Regions domain has 25 pinned science topics and no built activity. Draft spec 144 touches it narrowly (one polar postcard, an Arctic-or-Antarctic contrast, a penguins-north item). Nothing yet teaches why...",
+      "path": "docs/specs/153-cold-shelf.md"
+    },
+    "handle": {
+      "status": "met",
+      "evidence": "Ferry globe + Parcel design in spec: Host: a reading corner in the Willowbank library, The Cold Shelf, at library/poles (new): nine short books by the stove, a globe, and three benches, Which pole? (/sort), The Sun dial (/dial) and The...",
+      "path": "docs/specs/153-cold-shelf.md"
+    },
+    "demonstration": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no built world slice yet supplies an optional worked example preserving the child's draft per Spec 666."
+    },
+    "different_use": {
+      "status": "missing",
+      "evidence": "Proposal pack only; companion world slice at ferry and revisits (Act V) are not yet built."
+    },
+    "lasts": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no ferry world persistence or next-day neighbour reaction is built yet."
+    }
+  },
+  "open_questions": [
+    "Confirm ferry stop placement and Act IV entry under carrier 'Ferry globe + Parcel' (planned revisits: Act V)."
+  ]
+}

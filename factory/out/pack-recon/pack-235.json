@@ -1,0 +1,57 @@
+{
+  "inventory_id": "pack-235",
+  "spec": "docs/specs/235-changing-materials.md",
+  "pins": {
+    "main": "2f03f7be78d094cb668219be70e11b3aa0267d1e",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "verdict": "fold",
+  "slice": "Act V S5 Changing Materials slice at mill (Pour, combine or pay: Changing Materials: mixtures, chemical reactions & forces)",
+  "world_home": "mill",
+  "families": [
+    "S5-V",
+    "S6-V"
+  ],
+  "topic_ids": [
+    "mt_1hgck6ucII",
+    "mt_2b6CB0w3Yx",
+    "mt_2qkn8Lhc8e",
+    "mt_AN2kJE6I0s",
+    "mt_MBTVB-E-S7",
+    "mt_QKRYLwaOU8",
+    "mt_U_tJvy3cbB",
+    "mt__7BVYUN180",
+    "mt_fkwcCB5px7",
+    "mt_v0K6GRi4ZL",
+    "mt_vuNjYx3qOy",
+    "mt_w83U-_noVR",
+    "mt_xkn2sf93WJ"
+  ],
+  "five_tests": {
+    "need": {
+      "status": "met",
+      "evidence": "Changing Materials: Matter & Materials and Forces & Motion now have younger and middle packs: separating by sieve, filter and evaporation (145), property words and choosing materials (167), particles, physical and chemical change and pH...",
+      "path": "docs/specs/235-changing-materials.md"
+    },
+    "handle": {
+      "status": "met",
+      "evidence": "Pour, combine or pay design in spec: Every bench shows its model line and the safety line. No timers, scores, streaks, medals or locks. (a) Clean-Up Bench, model separate-v1. Five supplied mixtures with property tags: gravel and sand;...",
+      "path": "docs/specs/235-changing-materials.md"
+    },
+    "demonstration": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no built world slice yet supplies an optional worked example preserving the child's draft per Spec 666."
+    },
+    "different_use": {
+      "status": "missing",
+      "evidence": "Proposal pack only; companion world slice at mill and revisits (Act VI) are not yet built."
+    },
+    "lasts": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no mill world persistence or next-day neighbour reaction is built yet."
+    }
+  },
+  "open_questions": [
+    "Confirm mill stop placement and Act V entry under carrier 'Pour, combine or pay' (planned revisits: Act VI)."
+  ]
+}

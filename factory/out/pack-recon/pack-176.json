@@ -1,0 +1,58 @@
+{
+  "inventory_id": "pack-176",
+  "spec": "docs/specs/176-design-table.md",
+  "pins": {
+    "main": "2f03f7be78d094cb668219be70e11b3aa0267d1e",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "verdict": "fold",
+  "slice": "Act V S1 The Design Table slice at mill (Measure and fit: Design Table: criteria, trade-offs, tests & reports for Act V\u2013VI projects)",
+  "world_home": "mill",
+  "families": [
+    "S1-V"
+  ],
+  "topic_ids": [
+    "mt_3jmBpEepYX",
+    "mt_5PgQB0QkWi",
+    "mt_7VrR1GzhrN",
+    "mt_Ae56umVlTT",
+    "mt_ArVBEpMAPk",
+    "mt_AstzvYDU2m",
+    "mt_HveO1bOXpJ",
+    "mt_ThTbUuNb3p",
+    "mt_XirhnAB6Ye",
+    "mt_Z5-fSCOBep",
+    "mt_ZFwPZaDJ0_",
+    "mt_hi8cVycbwn",
+    "mt_nNYo5A-7Bl",
+    "mt_nyPMkeHlVJ",
+    "mt_rDjtmDogJr"
+  ],
+  "five_tests": {
+    "need": {
+      "status": "met",
+      "evidence": "The Design Table: Spec 49's Act VI asks the explorer to \"propose and revise a plan\"; spec 120 folds that into chapter 2, Compare routes and keep a plan, as the town readies its first exchange with Vadoalto. Nothing yet teaches the habits...",
+      "path": "docs/specs/176-design-table.md"
+    },
+    "handle": {
+      "status": "met",
+      "evidence": "Measure and fit design in spec: - 1 Shape for a job. Three problem cards (post box lid lets rain in; caf\u00e9 lantern tips; hen-house ramp is slippery). Tap a card, a shape tile per part (flat or sloped lid; narrow or wide base; smooth or...",
+      "path": "docs/specs/176-design-table.md"
+    },
+    "demonstration": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no built world slice yet supplies an optional worked example preserving the child's draft per Spec 666."
+    },
+    "different_use": {
+      "status": "missing",
+      "evidence": "Proposal pack only; companion world slice at mill and revisits (Act VI) are not yet built."
+    },
+    "lasts": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no mill world persistence or next-day neighbour reaction is built yet."
+    }
+  },
+  "open_questions": [
+    "Confirm mill stop placement and Act V entry under carrier 'Measure and fit' (planned revisits: Act VI)."
+  ]
+}

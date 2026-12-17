@@ -1,0 +1,57 @@
+{
+  "inventory_id": "pack-200",
+  "spec": "docs/specs/200-out-of-a-hundred.md",
+  "pins": {
+    "main": "2f03f7be78d094cb668219be70e11b3aa0267d1e",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "verdict": "fold",
+  "slice": "Act IV M3 Out of a Hundred slice at paris (Pour, combine or pay: Out of a Hundred: percent, equivalences & honest percent claims)",
+  "world_home": "paris",
+  "families": [
+    "M3-IV",
+    "M7-IV"
+  ],
+  "topic_ids": [
+    "mt_4K1dr204Hi",
+    "mt_4ubP_RMg9o",
+    "mt_ALUrJpY0cZ",
+    "mt_ESgc4YBw-a",
+    "mt_PNSyfH56eQ",
+    "mt_Vi4Vo5xs_g",
+    "mt_W17Kbwm0-u",
+    "mt_XWSGuFW7It",
+    "mt_ZM9mhHsyYZ",
+    "mt__Itf4aQZUj",
+    "mt_hlGKg5M7qJ",
+    "mt_iEXqN48w3x",
+    "mt_xAf2bu9wYK"
+  ],
+  "five_tests": {
+    "need": {
+      "status": "met",
+      "evidence": "Out of a Hundred: Learning Garden already makes tenths on one strip (spec 81) and hundredths on a 10 \u00d7 10 square of the same whole (spec 85, which explicitly leaves out percentages). Draft PR 126's Keeper's Desk uses percentages twice...",
+      "path": "docs/specs/200-out-of-a-hundred.md"
+    },
+    "handle": {
+      "status": "met",
+      "evidence": "Pour, combine or pay design in spec: (a) Hundred Square, model hundred-square-v1. One 10 \u00d7 10 square of one stated whole, with a second square that appears on Add a second square (to 200%). Native buttons shade or clear a row (10%) or...",
+      "path": "docs/specs/200-out-of-a-hundred.md"
+    },
+    "demonstration": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no built world slice yet supplies an optional worked example preserving the child's draft per Spec 666."
+    },
+    "different_use": {
+      "status": "missing",
+      "evidence": "Proposal pack only; companion world slice at paris and revisits (Act V) are not yet built."
+    },
+    "lasts": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no paris world persistence or next-day neighbour reaction is built yet."
+    }
+  },
+  "open_questions": [
+    "Confirm paris stop placement and Act IV entry under carrier 'Pour, combine or pay' (planned revisits: Act V)."
+  ]
+}

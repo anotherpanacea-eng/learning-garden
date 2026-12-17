@@ -1,0 +1,62 @@
+{
+  "inventory_id": "pack-233",
+  "spec": "docs/specs/233-deep-time-and-genes.md",
+  "pins": {
+    "main": "2f03f7be78d094cb668219be70e11b3aa0267d1e",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "verdict": "fold",
+  "slice": "Act V S8 Deep Time and Genes slice at ferry (Inspect a source: Deep Time and Genes: geological clocks, inheritance & extinction)",
+  "world_home": "ferry",
+  "families": [
+    "S8-V",
+    "S3-V",
+    "S7-V",
+    "S2-V"
+  ],
+  "topic_ids": [
+    "mt_-r3B4FQyX3",
+    "mt_0sELh0MYWb",
+    "mt_6aJUzBYGNs",
+    "mt_8_BxtNDrLZ",
+    "mt_BLQ2_OXPod",
+    "mt_EGIlsfHxb6",
+    "mt_FuVEZ1Ac9s",
+    "mt_IP0PTVfTXp",
+    "mt_S9SKah-yi_",
+    "mt_XG4RqUIXm8",
+    "mt_bHbpLW1HUg",
+    "mt_cSPtyLF3q1",
+    "mt_o7FJPDsHiW",
+    "mt_rOqo-8GeKt",
+    "mt_tGZ2sMzMGz",
+    "mt_yrSdVrXrsF"
+  ],
+  "five_tests": {
+    "need": {
+      "status": "met",
+      "evidence": "Deep Time and Genes: The Dinosaurs & Paleontology domain has neighbors this pack builds on and does not repeat: 142 (real and story dinosaurs, trackways, birds as living dinosaurs), 173 (the dig square, coprolites from Anning to...",
+      "path": "docs/specs/233-deep-time-and-genes.md"
+    },
+    "handle": {
+      "status": "met",
+      "evidence": "Inspect a source design in spec: Every screen: no score, timer, lock, streak or mastery label. Drags have tap equivalents; 44 px targets; every diagram has a text equivalent. (a) The Ash Box. A layer stack (four cards: brown river mud,...",
+      "path": "docs/specs/233-deep-time-and-genes.md"
+    },
+    "demonstration": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no built world slice yet supplies an optional worked example preserving the child's draft per Spec 666."
+    },
+    "different_use": {
+      "status": "missing",
+      "evidence": "Proposal pack only; companion world slice at ferry and revisits (Act VI) are not yet built."
+    },
+    "lasts": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no ferry world persistence or next-day neighbour reaction is built yet."
+    }
+  },
+  "open_questions": [
+    "Confirm ferry stop placement and Act V entry under carrier 'Inspect a source' (planned revisits: Act VI)."
+  ]
+}

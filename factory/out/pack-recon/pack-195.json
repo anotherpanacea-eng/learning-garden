@@ -1,0 +1,57 @@
+{
+  "inventory_id": "pack-195",
+  "spec": "docs/specs/195-lines-and-graphs.md",
+  "pins": {
+    "main": "2f03f7be78d094cb668219be70e11b3aa0267d1e",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "verdict": "fold",
+  "slice": "Act VI M4 Lines and Graphs slice at paris (Observe and record: Lines and Graphs: linear graphs, intersections & quadratics capstone)",
+  "world_home": "paris",
+  "families": [
+    "M4-VI"
+  ],
+  "topic_ids": [
+    "mt_-3udyo6VyB",
+    "mt_3qrCtdoVAU",
+    "mt_FX4a2Q8XXN",
+    "mt_GZuoYaDdWd",
+    "mt_KhS7K1Mgrw",
+    "mt_QhFEDyIwSO",
+    "mt_WBdHkc2HTf",
+    "mt_YFS7JFk64p",
+    "mt_Yw27nweoTj",
+    "mt_hVpGOEz2kG",
+    "mt_mqgu72aCMz",
+    "mt_nNNVrLqPW3",
+    "mt_vHzVa3SURC",
+    "mt_z5iwdZyeDr"
+  ],
+  "five_tests": {
+    "need": {
+      "status": "met",
+      "evidence": "Lines and Graphs: Algebra's graph strand has no home yet. Spec 118's Keeper's Desk Case 1 compares two affine cost rules and solves one crossover equation in a table; spec 119 \u00a75 plots scatter points; spec 178 reads distance-time graphs...",
+      "path": "docs/specs/195-lines-and-graphs.md"
+    },
+    "handle": {
+      "status": "met",
+      "evidence": "Observe and record design in spec: (a) Table to Points, model table-points-v1. The press table on the left, a first-quadrant grid on the right (0-5 across, 0-20 up in 2s, labeled). Plot this row places a dot from a chosen row by...",
+      "path": "docs/specs/195-lines-and-graphs.md"
+    },
+    "demonstration": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no built world slice yet supplies an optional worked example preserving the child's draft per Spec 666."
+    },
+    "different_use": {
+      "status": "missing",
+      "evidence": "Proposal pack only; companion world slice at paris and revisits (none) are not yet built."
+    },
+    "lasts": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no paris world persistence or next-day neighbour reaction is built yet."
+    }
+  },
+  "open_questions": [
+    "Confirm paris stop placement and Act VI entry under carrier 'Observe and record' (planned revisits: none)."
+  ]
+}

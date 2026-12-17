@@ -1,0 +1,61 @@
+{
+  "inventory_id": "pack-138",
+  "spec": "docs/specs/138-keepers-of-books.md",
+  "pins": {
+    "main": "2f03f7be78d094cb668219be70e11b3aa0267d1e",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "verdict": "fold",
+  "slice": "Act VI H2 Keepers of Books slice at paris (Inspect a source: Keepers of Books in Act VI after the Crusades prerequisite. Earlier placement awaits an owner decision.)",
+  "world_home": "paris",
+  "families": [
+    "H2-VI",
+    "H1-VI",
+    "M1-VI",
+    "C1-VI"
+  ],
+  "topic_ids": [
+    "mt_2GDBmKCJxs",
+    "mt_98c2qwEF7Q",
+    "mt_MewIRdzpzz",
+    "mt_TTzJTF-OkG",
+    "mt_To9HdLy8vq",
+    "mt_UMOjbmLcbM",
+    "mt_VXcua6-txq",
+    "mt_Zy-CKUkq34",
+    "mt__p5n8z5soJ",
+    "mt_bjlY5TE1y-",
+    "mt_eosO26KE-Z",
+    "mt_jY7uf0Cb7o",
+    "mt_pitjUcaAdy",
+    "mt_rf23aL6KwH",
+    "mt_wWlZoLQBR6"
+  ],
+  "five_tests": {
+    "need": {
+      "status": "met",
+      "evidence": "Keepers of Books: H2-VI asks for \"optional source-reviewed historical packs with substantive knowledge, beyond Europe included\". The Travelers' Archive holds Paris in 1910 (spec 46) and the Library holds ancient Egyptian writing tools...",
+      "path": "docs/specs/138-keepers-of-books.md"
+    },
+    "handle": {
+      "status": "met",
+      "evidence": "Inspect a source design in spec: Reading room. Three traveling books. Each opens at the reader's chosen length (Short, Longer, Keeper's note), with read-aloud. Every page carries its label (A true thing from history). A map card (an...",
+      "path": "docs/specs/138-keepers-of-books.md"
+    },
+    "demonstration": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no built world slice yet supplies an optional worked example preserving the child's draft per Spec 666."
+    },
+    "different_use": {
+      "status": "missing",
+      "evidence": "Proposal pack only; companion world slice at paris and revisits (none) are not yet built."
+    },
+    "lasts": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no paris world persistence or next-day neighbour reaction is built yet."
+    }
+  },
+  "open_questions": [
+    "Confirm paris stop placement and Act VI entry under carrier 'Inspect a source' (planned revisits: none)."
+  ]
+}

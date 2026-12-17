@@ -1,0 +1,61 @@
+{
+  "inventory_id": "pack-227",
+  "spec": "docs/specs/227-ice-world.md",
+  "pins": {
+    "main": "2f03f7be78d094cb668219be70e11b3aa0267d1e",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "verdict": "fold",
+  "slice": "Act IV S4 Ice World slice at ferry (Ferry globe + Parcel: Ice World: polar ecosystems & adaptation)",
+  "world_home": "ferry",
+  "families": [
+    "S4-IV"
+  ],
+  "topic_ids": [
+    "mt_4uPnLieBPN",
+    "mt_5_kErPeeNu",
+    "mt_7QeiS95TRC",
+    "mt_7nduoLvoB1",
+    "mt_CK2orHetl3",
+    "mt_Fqna9qHffr",
+    "mt_GbZFuGDFsa",
+    "mt_I_c57p0aGN",
+    "mt_SrmHaJXKrX",
+    "mt_X4CJpPRxae",
+    "mt_aO018DkCun",
+    "mt_cMmG8VLbAp",
+    "mt_g1qgxmlJQ2",
+    "mt_islVn_P28Z",
+    "mt_itldWmVItr",
+    "mt_kOYw43NPzr",
+    "mt_scbDHJZZHK",
+    "mt_z9jn9HogfE"
+  ],
+  "five_tests": {
+    "need": {
+      "status": "met",
+      "evidence": "Ice World: Polar Regions is half-covered. Spec 144 owns Arctic vs Antarctic and a narrow polar-animal slice; spec 153 owns the two poles' structure, midnight sun, cold-weather adaptations, polar food chains, glaciers and ice...",
+      "path": "docs/specs/227-ice-world.md"
+    },
+    "handle": {
+      "status": "met",
+      "evidence": "Ferry globe + Parcel design in spec: (a) Ice and Snow Table, model float-v1. A clear tank with a dashed water line. Drop an ice cube, a big block, an iceberg or a pebble; push ice down and it bobs back; side view shows most of the ice...",
+      "path": "docs/specs/227-ice-world.md"
+    },
+    "demonstration": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no built world slice yet supplies an optional worked example preserving the child's draft per Spec 666."
+    },
+    "different_use": {
+      "status": "missing",
+      "evidence": "Proposal pack only; companion world slice at ferry and revisits (Act V) are not yet built."
+    },
+    "lasts": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no ferry world persistence or next-day neighbour reaction is built yet."
+    }
+  },
+  "open_questions": [
+    "Confirm ferry stop placement and Act IV entry under carrier 'Ferry globe + Parcel' (planned revisits: Act V)."
+  ]
+}

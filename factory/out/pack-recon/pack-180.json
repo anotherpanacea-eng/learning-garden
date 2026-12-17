@@ -1,0 +1,54 @@
+{
+  "inventory_id": "pack-180",
+  "spec": "docs/specs/180-rules-rulers-rebels.md",
+  "pins": {
+    "main": "2f03f7be78d094cb668219be70e11b3aa0267d1e",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "verdict": "fold",
+  "slice": "Act VI H2 Rules, Rulers and Rebels slice at paris (Rehearse and project: Rules, Rulers & Rebels: governance & perspective capstone across historical worlds)",
+  "world_home": "paris",
+  "families": [
+    "H2-VI"
+  ],
+  "topic_ids": [
+    "mt_19qy2uuaKp",
+    "mt_3tQXH9GwIa",
+    "mt_6nqVnVdexe",
+    "mt_8ShghTx0jd",
+    "mt_8ad4U6msea",
+    "mt_MlD0gwLSw9",
+    "mt__o3TCmfomv",
+    "mt_bjlY5TE1y-",
+    "mt_e1Yr6rhRNW",
+    "mt_mMMXD4v9Sh",
+    "mt_vFYFvgrPgD"
+  ],
+  "five_tests": {
+    "need": {
+      "status": "met",
+      "evidence": "Rules, Rulers and Rebels: After specs 135, 136, 157, 165, 137 and 158, the pinned Marble graph still has untouched topics on government, rebellion and justice in Ancient Greece & Rome and Medieval Times (H2; no declared reference in...",
+      "path": "docs/specs/180-rules-rulers-rebels.md"
+    },
+    "handle": {
+      "status": "met",
+      "evidence": "Rehearse and project design in spec: Four stations, any order. Every card shows its label: A true thing from history, A story from Willowbank, A picture made much later (the statue) or A made-up model. No timer, move count or score....",
+      "path": "docs/specs/180-rules-rulers-rebels.md"
+    },
+    "demonstration": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no built world slice yet supplies an optional worked example preserving the child's draft per Spec 666."
+    },
+    "different_use": {
+      "status": "missing",
+      "evidence": "Proposal pack only; companion world slice at paris and revisits (none) are not yet built."
+    },
+    "lasts": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no paris world persistence or next-day neighbour reaction is built yet."
+    }
+  },
+  "open_questions": [
+    "Confirm paris stop placement and Act VI entry under carrier 'Rehearse and project' (planned revisits: none)."
+  ]
+}

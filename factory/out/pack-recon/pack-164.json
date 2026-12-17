@@ -1,0 +1,53 @@
+{
+  "inventory_id": "pack-164",
+  "spec": "docs/specs/164-rockets-and-rovers.md",
+  "pins": {
+    "main": "2f03f7be78d094cb668219be70e11b3aa0267d1e",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "verdict": "fold",
+  "slice": "Act IV S8 Rockets, Rovers and the Long Way Up slice at woods (Rehearse and project: Rockets, Rovers & the Long Way Up: human & robotic space exploration)",
+  "world_home": "woods",
+  "families": [
+    "S8-IV",
+    "S6-IV"
+  ],
+  "topic_ids": [
+    "mt_-SZU6cVB_-",
+    "mt_7GwWplh-48",
+    "mt_EIbltgXRWR",
+    "mt_H9RAGGiHBL",
+    "mt_KiRn5lnRgj",
+    "mt_aulwq39aj8",
+    "mt_fbYbe3YSVj",
+    "mt_oiqsIP97V3",
+    "mt_tXxxCFl32J"
+  ],
+  "five_tests": {
+    "need": {
+      "status": "met",
+      "evidence": "Rockets, Rovers and the Long Way Up: Spec 141 teaches the sky and ends with a five-line exploration card and one radio-delay item; spec 154 teaches forces and Moon gravity. Nothing teaches how a rocket moves, what people do in space,...",
+      "path": "docs/specs/164-rockets-and-rovers.md"
+    },
+    "handle": {
+      "status": "met",
+      "evidence": "Rehearse and project design in spec: (a) Balloon Line. A balloon on a straw on a string. Controls: Air (a little, some, lots), Nozzle (left, right), Let go. It moves away from the nozzle, farther with more air. After release two equal...",
+      "path": "docs/specs/164-rockets-and-rovers.md"
+    },
+    "demonstration": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no built world slice yet supplies an optional worked example preserving the child's draft per Spec 666."
+    },
+    "different_use": {
+      "status": "missing",
+      "evidence": "Proposal pack only; companion world slice at woods and revisits (Act V) are not yet built."
+    },
+    "lasts": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no woods world persistence or next-day neighbour reaction is built yet."
+    }
+  },
+  "open_questions": [
+    "Confirm woods stop placement and Act IV entry under carrier 'Rehearse and project' (planned revisits: Act V)."
+  ]
+}

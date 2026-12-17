@@ -1,0 +1,54 @@
+{
+  "inventory_id": "pack-273",
+  "spec": "docs/specs/273-two-stories-of-one-flood.md",
+  "pins": {
+    "main": "2f03f7be78d094cb668219be70e11b3aa0267d1e",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "verdict": "fold",
+  "slice": "Act IV E3 Two Stories of One Flood slice at paris (Inspect a source: Two Stories of One Flood: accounts, narrators & audience (Act IV spine))",
+  "world_home": "paris",
+  "families": [
+    "E3-IV"
+  ],
+  "topic_ids": [
+    "mt_5FREdVoS8s",
+    "mt_E_OryWIYkn",
+    "mt_Hqz5y_tWz2",
+    "mt_LCJNRaRXtW",
+    "mt_OltpfaX7l6",
+    "mt_V6456X6pJE",
+    "mt_aVZJhPbc_1",
+    "mt_dmFnJzxKwz",
+    "mt_j32D5DZX7x",
+    "mt_jIcgbCmziD",
+    "mt_x2sWtfTeYT"
+  ],
+  "five_tests": {
+    "need": {
+      "status": "met",
+      "evidence": "Two Stories of One Flood: All five targets are \"not yet mapped\" in curriculum/topic-coverage.csv: Firsthand and Secondhand Accounts (mtj32D5DZX7x), Multiple Accounts of Events (mt5FREdVoS8s), Different viewpoints in texts (mtLCJNRaRXtW),...",
+      "path": "docs/specs/273-two-stories-of-one-flood.md"
+    },
+    "handle": {
+      "status": "met",
+      "evidence": "Inspect a source design in spec: Every screen: Comparing accounts isn't picking a winner. Look at what each one shows and what it leaves out. No score, timer, lock or mastery label. Drags have tap equivalents. All texts are short and on...",
+      "path": "docs/specs/273-two-stories-of-one-flood.md"
+    },
+    "demonstration": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no built world slice yet supplies an optional worked example preserving the child's draft per Spec 666."
+    },
+    "different_use": {
+      "status": "missing",
+      "evidence": "Proposal pack only; companion world slice at paris and revisits (none) are not yet built."
+    },
+    "lasts": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no paris world persistence or next-day neighbour reaction is built yet."
+    }
+  },
+  "open_questions": [
+    "Confirm paris stop placement and Act IV entry under carrier 'Inspect a source' (planned revisits: none)."
+  ]
+}

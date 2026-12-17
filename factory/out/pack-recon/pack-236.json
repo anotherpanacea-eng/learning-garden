@@ -1,0 +1,57 @@
+{
+  "inventory_id": "pack-236",
+  "spec": "docs/specs/236-light-stars-signals.md",
+  "pins": {
+    "main": "2f03f7be78d094cb668219be70e11b3aa0267d1e",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "verdict": "fold",
+  "slice": "Act VI S6 Light, Stars and Signals slice at farm (Rehearse and project: Light, Stars & Signals: rays, spectrum, codes & star life cycles capstone)",
+  "world_home": "farm",
+  "families": [
+    "S6-VI",
+    "S8-VI"
+  ],
+  "topic_ids": [
+    "mt_9VZem2vUqk",
+    "mt_BVpB5wyijZ",
+    "mt_FVERuBoCD1",
+    "mt_KYx0m4OyZv",
+    "mt_LxK9OKZQZX",
+    "mt_PifbJOuXrG",
+    "mt_XSp-S0wter",
+    "mt_ZL9qVVnpwN",
+    "mt_iTjrKEdAOj",
+    "mt_n5_Jt4ExUd",
+    "mt_u3Y3Tb-G_n",
+    "mt_w2xiMNkyyX",
+    "mt_w5HzPpOUmj"
+  ],
+  "five_tests": {
+    "need": {
+      "status": "met",
+      "evidence": "Light, Stars and Signals: Seven pinned topics in Waves, Light & Sound and Space Exploration have no claim on main. They share one room naturally: light carries pictures, energy and messages, and starlight is how we know what stars are...",
+      "path": "docs/specs/236-light-stars-signals.md"
+    },
+    "handle": {
+      "status": "met",
+      "evidence": "Rehearse and project design in spec: (a) Lantern Codes, model lamp-code-v1. A made-up model; the rule is on screen. Four messages (All safe, Water rising, Boards in, Come help). The child builds a pattern of 1-5 flashes, short or long,...",
+      "path": "docs/specs/236-light-stars-signals.md"
+    },
+    "demonstration": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no built world slice yet supplies an optional worked example preserving the child's draft per Spec 666."
+    },
+    "different_use": {
+      "status": "missing",
+      "evidence": "Proposal pack only; companion world slice at farm and revisits (none) are not yet built."
+    },
+    "lasts": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no farm world persistence or next-day neighbour reaction is built yet."
+    }
+  },
+  "open_questions": [
+    "Confirm farm stop placement and Act VI entry under carrier 'Rehearse and project' (planned revisits: none)."
+  ]
+}

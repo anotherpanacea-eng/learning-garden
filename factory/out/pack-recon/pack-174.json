@@ -1,0 +1,53 @@
+{
+  "inventory_id": "pack-174",
+  "spec": "docs/specs/174-breath-and-heartbeat.md",
+  "pins": {
+    "main": "2f03f7be78d094cb668219be70e11b3aa0267d1e",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "verdict": "keep",
+  "world_home": null,
+  "families": [
+    "S2-IV"
+  ],
+  "topic_ids": [
+    "mt_BX4D8cCFtQ",
+    "mt_IzlVK0Eony",
+    "mt_K8DJzqbksM",
+    "mt_Ruk2-lyGPZ",
+    "mt_TR2oTy9c2M",
+    "mt_V9SQS9gLFw",
+    "mt_YSyjTZfjvv",
+    "mt_bABr-c2DfV",
+    "mt_i80I-1MLP2",
+    "mt_mquPi2IP-J",
+    "mt_zaXr5wcJD2"
+  ],
+  "five_tests": {
+    "need": {
+      "status": "met",
+      "evidence": "Breath and Heartbeat: Strand S2 has three proposed body packs. Spec 148 (PR 139) follows supper through the gut, sends one red cell round a heart-lungs-body loop, sorts organs into four systems and tells the Harvey story. Spec 159 (PR...",
+      "path": "docs/specs/174-breath-and-heartbeat.md"
+    },
+    "handle": {
+      "status": "met",
+      "evidence": "Library (S2 Body) design in spec: Native buttons, 44 px targets, keyboard operable, tap equivalents for every drag, no timers, no score. (a) Spreading Glass, spread-v1. The glass as a 10 \u00d7 6 grid split by a dashed line with gaps; 12...",
+      "path": "docs/specs/174-breath-and-heartbeat.md"
+    },
+    "demonstration": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no built Library or world slice yet supplies an optional worked example that preserves the child's draft per Spec 666."
+    },
+    "different_use": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no companion slice currently supplies a second context or return check."
+    },
+    "lasts": {
+      "status": "missing",
+      "evidence": "Library-surface activity keeps separate Library state and leaves no world-town consequence."
+    }
+  },
+  "open_questions": [
+    "six-act-pack-map.json places Breath and Heartbeat on the Library surface (Library (S2 Body)) with revisits [Act V]; confirm keeping Library-only vs adding a light world invitation."
+  ]
+}

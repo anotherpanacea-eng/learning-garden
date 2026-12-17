@@ -1,0 +1,57 @@
+{
+  "inventory_id": "pack-271",
+  "spec": "docs/specs/271-council-and-friend.md",
+  "pins": {
+    "main": "2f03f7be78d094cb668219be70e11b3aa0267d1e",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "verdict": "fold",
+  "slice": "Act IV E2 To the Council, To a Friend slice at cafe (Rehearse and project: To the Council, To a Friend: register, dialect & short speech)",
+  "world_home": "cafe",
+  "families": [
+    "E2-IV",
+    "E3-IV",
+    "E5-IV"
+  ],
+  "topic_ids": [
+    "mt_1ro8W1cZYn",
+    "mt_86DyHo9zO3",
+    "mt_OLwNsTI6C7",
+    "mt_S2fP8rUwrl",
+    "mt_U_8iVFZuHH",
+    "mt_WZnwITSWr8",
+    "mt_ay0qkGj0jg",
+    "mt_bkvB7QYKwg",
+    "mt_enj1sMcfOT",
+    "mt_h3vmvQW5Wa",
+    "mt_haNr13NIuN",
+    "mt_z07UNAIsNc"
+  ],
+  "five_tests": {
+    "need": {
+      "status": "met",
+      "evidence": "To the Council, To a Friend: All eight targets are \"not yet mapped\" in curriculum/topic-coverage.csv and named nowhere under docs/ on main. Strand E2-III asks for \"precise vocabulary and register\" and E2-VI for \"choose language for a...",
+      "path": "docs/specs/271-council-and-friend.md"
+    },
+    "handle": {
+      "status": "met",
+      "evidence": "Rehearse and project design in spec: Every screen: There is more than one good way to speak English. Here you choose words for a reader. No score, timer, lock or mastery label. Drags have tap equivalents. - (a) Two Letters (Seedling,...",
+      "path": "docs/specs/271-council-and-friend.md"
+    },
+    "demonstration": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no built world slice yet supplies an optional worked example preserving the child's draft per Spec 666."
+    },
+    "different_use": {
+      "status": "missing",
+      "evidence": "Proposal pack only; companion world slice at cafe and revisits (Act V) are not yet built."
+    },
+    "lasts": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no cafe world persistence or next-day neighbour reaction is built yet."
+    }
+  },
+  "open_questions": [
+    "Confirm cafe stop placement and Act IV entry under carrier 'Rehearse and project' (planned revisits: Act V)."
+  ]
+}

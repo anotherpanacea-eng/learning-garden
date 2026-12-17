@@ -1,0 +1,56 @@
+{
+  "inventory_id": "pack-163",
+  "spec": "docs/specs/163-sparks-and-switches.md",
+  "pins": {
+    "main": "2f03f7be78d094cb668219be70e11b3aa0267d1e",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "verdict": "fold",
+  "slice": "Act IV S6 Sparks and Switches slice at mill (Measure and fit: Sparks and Switches: circuits & rewiring storm lanterns)",
+  "world_home": "mill",
+  "families": [
+    "S6-IV"
+  ],
+  "topic_ids": [
+    "mt_-QY08-88rw",
+    "mt_2_YoprauaJ",
+    "mt_2bnXrfS4Iq",
+    "mt_2qkn8Lhc8e",
+    "mt_56aspHjU19",
+    "mt_DA7-JYRvtP",
+    "mt_H3ZDK0EYNV",
+    "mt_Hah24nbToi",
+    "mt_NNNbPccwB4",
+    "mt_NzCNuABT3E",
+    "mt_d-EKO-pKkP",
+    "mt_loEMaQ8kFA",
+    "mt_loYPGHJ8lm"
+  ],
+  "five_tests": {
+    "need": {
+      "status": "met",
+      "evidence": "Sparks and Switches: Six-act strands lists 28 Marble Energy topics under S6 with none covered; the circuit topics sit there. The built Lantern Circuit Bench (spec 98) at workshop/lantern teaches one thing well: a filament bulb glows...",
+      "path": "docs/specs/163-sparks-and-switches.md"
+    },
+    "handle": {
+      "status": "met",
+      "evidence": "Measure and fit design in spec: Every bench shows the fixed safety rule and its own model line. No timers, scores, streaks, medals or locks. (a) Tester Bench, gap-tester-v1. Spec 98's cell and bulb with two clips and a gap. Tap an...",
+      "path": "docs/specs/163-sparks-and-switches.md"
+    },
+    "demonstration": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no built world slice yet supplies an optional worked example preserving the child's draft per Spec 666."
+    },
+    "different_use": {
+      "status": "missing",
+      "evidence": "Proposal pack only; companion world slice at mill and revisits (Act V) are not yet built."
+    },
+    "lasts": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no mill world persistence or next-day neighbour reaction is built yet."
+    }
+  },
+  "open_questions": [
+    "Confirm mill stop placement and Act IV entry under carrier 'Measure and fit' (planned revisits: Act V)."
+  ]
+}
