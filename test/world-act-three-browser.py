@@ -1,4 +1,4 @@
-"""Spec 683 browser verification: ungated free play, earned & inherited Act III entry, ending, offline reload before Page 3, and 4th offer."""
+"""Spec 683 browser verification: ungated free play, earned & inherited Act III entry, ending, offline reload before Page 3, 4th offer, focus, reading toggle, duplicate-offer idempotency, and cross-farm isolation."""
 import os
 from pathlib import Path
 import runpy
@@ -38,13 +38,17 @@ def test_ungated_free_play(page):
         ('Travel to Old marsh', '#act3-seeds-open', '#act-three-seeds', '#act3-seeds-check', '#act3-seeds-offer', '#act3-seeds-close'),
         ('Travel to Bramble’s gate', '#act3-route-open', '#act-three-route', '#act3-route-check', '#act3-route-offer', '#act3-route-close'),
         ('Travel to Les Saules', '#act3-letters-open', '#act-three-letters', '#act3-letters-check', '#act3-letters-offer', '#act3-letters-close'),
+        ('Travel to Vadoalto', '#act3-letters-open', '#act-three-letters', '#act3-letters-check', '#act3-letters-offer', '#act3-letters-close'),
     ]
     for go_label, open_sel, dlg_sel, check_sel, offer_sel, close_sel in stops:
         tap(page, 'Open valley map')
         tap(page, go_label)
         page.locator(open_sel).tap()
         check_responsive(page, dlg_sel)
+        if dlg_sel == '#act-three-route':
+            expect(page.locator('#act-three-route')).to_contain_text('When do you reach the high ford?')
         page.locator(check_sel).tap()
+        assert page.evaluate("(sel) => { const d = document.querySelector(sel); return Boolean(d && d.contains(document.activeElement) && document.activeElement !== document.body); }", dlg_sel)
         expect(page.locator(offer_sel)).to_be_hidden()
         expect(page.locator(offer_sel)).to_be_disabled()
         page.locator(close_sel).tap()
@@ -54,17 +58,18 @@ def test_ungated_free_play(page):
 
 
 def test_earned_route_and_full_act3_arc(page, origin):
-    # Reuse loft['offers'] to earn Act II celebration legitimately on Sunflower ('0').
     loft['offers'](page)
+    # Persist Page 1 'longer' preference to verify Page 3 switching works cleanly when 'longer' is saved.
+    page.locator('#keeper-readings').get_by_role('button', name='Longer', exact=True).tap()
     kept = row(page, '0')['progress']['story']
+    assert kept['reading'] == 'longer'
     expect(page.locator('#page-celebrate')).to_be_visible()
     page.locator('#page-celebrate').tap()
-    kept['celebrated'] = True
-    expect(page.locator('#celebration-title')).to_be_visible()
     page.locator('#celebration-ledger').tap()
+    # Snapshot BEFORE opening the letter to verify passive view makes zero writes.
+    before_upstream = first['records'](page)
     page.locator('#celebration-letter').tap()
     expect(page.locator('#celebration .town-pause')).to_have_text('To be continued…')
-    before_upstream = first['records'](page)
     page.keyboard.press('Escape')
     expect(page.locator('#celebration')).to_be_hidden()
     assert first['records'](page) == before_upstream, 'passive letter view must not write to the save'
@@ -77,7 +82,7 @@ def test_earned_route_and_full_act3_arc(page, origin):
     assert story_started['celebrated'] is True
     assert story_started['acts']['III'] == {'letterOpened': True, 'started': True}
 
-    # Offer 3 chapters: market, seeds, route.
+    # Offer 3 chapters: market, seeds, route + duplicate market offer must not increment save revision.
     for chapter, offer_sel, close_sel in (
         ('market', '#act3-market-offer', '#act3-market-close'),
         ('seeds', '#act3-seeds-offer', '#act3-seeds-close'),
@@ -87,6 +92,11 @@ def test_earned_route_and_full_act3_arc(page, origin):
         expect(page.locator(offer_sel)).to_be_visible()
         expect(page.locator(offer_sel)).to_be_enabled()
         page.locator(offer_sel).tap()
+        if chapter == 'market':
+            rev_before_dup = row(page, '0')['revision']
+            page.locator(offer_sel).tap()
+            assert row(page, '0')['revision'] == rev_before_dup, 'duplicate market offer wrote unnecessarily'
+        assert page.evaluate("(id) => { const d = document.querySelector('#act-three-' + id); return Boolean(d && d.contains(document.activeElement)); }", chapter)
         page.locator(close_sel).tap()
 
     # Ending: Both Ways Across Willow Bridge + season line, before Page 3 reveal.
@@ -112,15 +122,23 @@ def test_earned_route_and_full_act3_arc(page, origin):
         expect(page.locator('#act3-page3-btn')).to_be_visible()
         page.locator('#act3-page3-btn').tap()
         expect(page.locator('#act-three-panel')).to_contain_text('Page 3 · The Ways')
-        page.locator('[data-act3-reading="longer"]').tap()
-        expect(page.locator('#act3-page3-copy')).to_contain_text('Hollis')
+        # Saved 'longer' was initialized; switching to 'short' and 'original' must update #act3-page3-copy.
+        expect(page.locator('#act3-page3-copy')).to_contain_text('Hollis taught me to read our flood post')
+        page.locator('[data-act3-reading="short"]').tap()
+        expect(page.locator('[data-act3-reading="short"]')).to_be_focused()
+        expect(page.locator('#act3-page3-copy')).to_contain_text('Nuria names the writer: Hollis')
+        page.locator('[data-act3-reading="original"]').tap()
+        expect(page.locator('#act3-page3-copy')).to_contain_text('Those need keeping too')
 
-        # 4th offer (letters) with intentionally wrong question still offers cleanly and preserves ended & page.
+        # 4th offer (letters): select wrong question (first test non-preselected assembly!), check feedback, then offer cleanly.
         page.locator('#act3-tab-story').tap()
         page.locator('[data-open-chapter="letters"]').tap()
+        expect(page.locator('[data-slot="greeting"][aria-pressed="true"]')).to_have_count(0)
+        page.locator('[data-slot="greeting"][data-value="bonjour-leon"]').tap()
+        page.locator('[data-slot="topic"][data-value="storm-post"]').tap()
         page.locator('[data-slot="question"][data-value="weather-yesterday"]').tap()
         page.locator('#act3-letters-check').tap()
-        expect(page.locator('#act3-letters-status')).to_contain_text('question')
+        expect(page.locator('#act3-letters-status')).to_contain_text('Nuria')
         expect(page.locator('#act3-letters-offer')).to_be_enabled()
         page.locator('#act3-letters-offer').tap()
         page.locator('#act3-letters-close').tap()
@@ -134,11 +152,21 @@ def test_earned_route_and_full_act3_arc(page, origin):
         page.context.set_offline(False)
 
 
-def test_inherited_letter_entry(page, origin):
+def test_inherited_letter_and_cross_farm_isolation(page, origin):
     page.reload(wait_until='domcontentloaded')
     farm['explore'](page)
     farm['panel'](page)
     farm['create'](page, 'Frog')
+    # Cross-farm isolation: newly created Frog farm's letters dialog starts with zero pressed slots, NOT Sunflower's choices!
+    tap(page, 'Open valley map')
+    tap(page, 'Travel to Les Saules')
+    page.locator('#act3-letters-open').tap()
+    expect(page.locator('[data-slot="greeting"][aria-pressed="true"]')).to_have_count(0)
+    expect(page.locator('[data-slot="topic"][aria-pressed="true"]')).to_have_count(0)
+    expect(page.locator('[data-slot="question"][aria-pressed="true"]')).to_have_count(0)
+    page.locator('#act3-letters-close').tap()
+    first['back_to_path'](page)
+
     first['open_story'](page)
     page.locator('#story-arrive-open').tap()
     page.locator('label[for="arrival-choice-letter"]').tap()
@@ -179,13 +207,13 @@ def main():
 
                 test_ungated_free_play(page)
                 test_earned_route_and_full_act3_arc(page, origin)
-                test_inherited_letter_entry(page, origin)
+                test_inherited_letter_and_cross_farm_isolation(page, origin)
 
                 assert not errors, f'browser errors: {errors}'
                 context.close()
         finally:
             server.shutdown()
-    print('World Act III browser checks passed: 320/390/820px, free play, earned/inherited routes, ending, offline reload, Page 3, and 4th offer.')
+    print('World Act III browser checks passed: 320/390/820px, free play (incl Vadoalto), earned/inherited routes, reading switch, dedup offer, focus retention, cross-farm isolation, ending, offline reload, Page 3, and 4th offer.')
 
 
 if __name__ == '__main__':

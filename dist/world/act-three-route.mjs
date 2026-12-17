@@ -1,9 +1,6 @@
 import {FORD_TIMETABLE, checkFordArrival, formatClockMinutes} from './act-three-core.mjs';
 import {offerChapter} from './story-layer-core.mjs';
-
-function escapeHtml(value) {
-  return String(value).replace(/[&<>"]/g, ch => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[ch]));
-}
+import {escapeHtml, renderWithFocus} from './act-three-panel.mjs';
 
 export function attachActThreeRoute(round, farms, refresh, audio, ensureContent) {
   const dialog = document.createElement('dialog');
@@ -16,16 +13,25 @@ export function attachActThreeRoute(round, farms, refresh, audio, ensureContent)
   let guessMin = FORD_TIMETABLE.departMinutes + FORD_TIMETABLE.walkMinutes;
   let statusText = '';
   let offerNote = '';
+  let openSeq = 0;
+
+  function resetState() {
+    pathMode = 'ribbon';
+    ribbonMarked = true;
+    guessMin = FORD_TIMETABLE.departMinutes + FORD_TIMETABLE.walkMinutes;
+    statusText = '';
+    offerNote = '';
+  }
 
   function render() {
-    if (!dialog.open) return;
+    if (!dialog.open || !content) return;
     const copy = content.chapters.route;
     const started = round.story?.acts?.III?.started === true;
     const offered = Boolean(round.story?.acts?.III?.offers?.includes('route'));
     const pathText = pathMode === 'ribbon'
       ? 'High ribbon path: dry crossing stones, blue & gold knots clear at every fork.'
       : 'Low muddy shortcut: slick stones beside the cut ditch when water rises.';
-    dialog.innerHTML = `
+    renderWithFocus(dialog, `
       <div class="dialog-heading">
         <div>
           <span>${escapeHtml(copy.place)} · Free play &amp; Act III</span>
@@ -41,7 +47,7 @@ export function attachActThreeRoute(round, farms, refresh, audio, ensureContent)
           <button type="button" id="act3-route-mark" aria-pressed="${String(ribbonMarked)}">${ribbonMarked ? 'Cut fork marked' : 'Mark the cut fork'}</button>
         </div>
         <p>${escapeHtml(pathText)} ${ribbonMarked ? 'Your fresh ribbon hangs clearly on the new post.' : 'The cut fork still waits for a ribbon.'}</p>
-        <p>Start at <strong>${formatClockMinutes(FORD_TIMETABLE.departMinutes)}</strong> · walk for <strong>${FORD_TIMETABLE.walkMinutes} minutes</strong>. When do you reach Vadoalto?</p>
+        <p>Start from Willowbank at <strong>${formatClockMinutes(FORD_TIMETABLE.departMinutes)}</strong> · walk for <strong>${FORD_TIMETABLE.walkMinutes} minutes</strong> along the ribbons. When do you reach the high ford?</p>
         <div class="act3-controls" role="group" aria-label="Choose arrival clock time">
           ${[510, 520, 525, 530, 540].map(m => `
             <button type="button" data-guess="${m}" aria-pressed="${String(guessMin === m)}">${formatClockMinutes(m)}</button>
@@ -56,24 +62,26 @@ export function attachActThreeRoute(round, farms, refresh, audio, ensureContent)
         </button>
       </div>
       <p id="act3-route-note" role="status">${escapeHtml(started ? offerNote || (offered ? copy.kept : '') : content.ui.offerDisabledHint)}</p>
-    `;
+    `, '#act3-route-title');
   }
 
-  function close() {
+  function close(restoreFocus = true) {
+    ++openSeq;
     if (!dialog.open) return;
     dialog.close();
     dialog.replaceChildren();
     dialog.remove();
-    opener?.focus?.({preventScroll: true});
+    if (restoreFocus) opener?.focus?.({preventScroll: true});
     opener = null;
   }
 
   async function open(trigger) {
     if (dialog.open) return;
+    const req = ++openSeq;
+    resetState();
     opener = trigger ?? document.activeElement;
-    statusText = '';
-    offerNote = '';
     content ??= await ensureContent();
+    if (req !== openSeq || dialog.open) return;
     document.body.append(dialog);
     dialog.showModal();
     render();
@@ -83,7 +91,7 @@ export function attachActThreeRoute(round, farms, refresh, audio, ensureContent)
   dialog.addEventListener('click', event => {
     const btn = event.target.closest('button');
     if (!btn) return;
-    if (btn.id === 'act3-route-close') return close();
+    if (btn.id === 'act3-route-close') return close(true);
     if (btn.id === 'act3-route-ribbon') { pathMode = 'ribbon'; render(); return; }
     if (btn.id === 'act3-route-low') { pathMode = 'low'; render(); return; }
     if (btn.id === 'act3-route-mark') { ribbonMarked = !ribbonMarked; audio.playSound?.(494); render(); return; }
@@ -91,11 +99,11 @@ export function attachActThreeRoute(round, farms, refresh, audio, ensureContent)
     if (btn.id === 'act3-route-check') {
       const res = checkFordArrival(FORD_TIMETABLE.departMinutes, FORD_TIMETABLE.walkMinutes, guessMin);
       if (res.ok) {
-        statusText = `Right on time: arriving at ${formatClockMinutes(res.arrivalMin)}.`;
+        statusText = `Right on time: reaching the high ford at ${formatClockMinutes(res.arrivalMin)}.`;
         audio.playSound?.(587);
       } else {
         const dir = res.diffMin < 0 ? `${Math.abs(res.diffMin)} minutes early` : `${res.diffMin} minutes late`;
-        statusText = `At ${formatClockMinutes(guessMin)}, that is ${dir} — count ${FORD_TIMETABLE.walkMinutes} minutes past 8:00.`;
+        statusText = `At ${formatClockMinutes(guessMin)}, that is ${dir} — count ${FORD_TIMETABLE.walkMinutes} minutes past 8:00 to the high ford.`;
         audio.playSound?.(330);
       }
       render();
@@ -103,9 +111,9 @@ export function attachActThreeRoute(round, farms, refresh, audio, ensureContent)
     }
     if (btn.id === 'act3-route-offer') {
       if (round.story?.acts?.III?.started !== true) return;
-      const raw = farms.effectiveStoryRaw?.() ?? round.story;
-      const next = offerChapter(raw, 'III', 'route');
-      if (next && next !== raw) {
+      const base = round.story;
+      const next = offerChapter(base, 'III', 'route');
+      if (next && next !== base) {
         round.story = next;
         farms.changed();
         refresh();
@@ -116,6 +124,6 @@ export function attachActThreeRoute(round, farms, refresh, audio, ensureContent)
     }
   });
 
-  dialog.addEventListener('cancel', event => { event.preventDefault(); close(); });
-  return {open, close, active: () => dialog.open};
+  dialog.addEventListener('cancel', event => { event.preventDefault(); close(true); });
+  return {open, close, reset: () => { close(false); resetState(); }, active: () => dialog.open};
 }

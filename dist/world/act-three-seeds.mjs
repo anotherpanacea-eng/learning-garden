@@ -1,9 +1,6 @@
 import {SEED_BUNDLES, checkSeedBundles} from './act-three-core.mjs';
 import {offerChapter} from './story-layer-core.mjs';
-
-function escapeHtml(value) {
-  return String(value).replace(/[&<>"]/g, ch => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[ch]));
-}
+import {escapeHtml, renderWithFocus} from './act-three-panel.mjs';
 
 export function attachActThreeSeeds(round, farms, refresh, audio, ensureContent) {
   const dialog = document.createElement('dialog');
@@ -17,6 +14,16 @@ export function attachActThreeSeeds(round, farms, refresh, audio, ensureContent)
   let perBundle = 4;
   let statusText = '';
   let offerNote = '';
+  let openSeq = 0;
+
+  function resetState() {
+    plantSide = 'wet';
+    total = 12;
+    bundles = 3;
+    perBundle = 4;
+    statusText = '';
+    offerNote = '';
+  }
 
   function paintBundles() {
     const canvas = dialog.querySelector('#act3-seeds-canvas');
@@ -49,11 +56,11 @@ export function attachActThreeSeeds(round, farms, refresh, audio, ensureContent)
   }
 
   function render() {
-    if (!dialog.open) return;
+    if (!dialog.open || !content) return;
     const copy = content.chapters.seeds;
     const started = round.story?.acts?.III?.started === true;
     const offered = Boolean(round.story?.acts?.III?.offers?.includes('seeds'));
-    dialog.innerHTML = `
+    renderWithFocus(dialog, `
       <div class="dialog-heading">
         <div>
           <span>${escapeHtml(copy.place)} · Free play &amp; Act III</span>
@@ -94,25 +101,26 @@ export function attachActThreeSeeds(round, farms, refresh, audio, ensureContent)
         </button>
       </div>
       <p id="act3-seeds-note" role="status">${escapeHtml(started ? offerNote || (offered ? copy.kept : '') : content.ui.offerDisabledHint)}</p>
-    `;
-    paintBundles();
+    `, '#act3-seeds-title', paintBundles);
   }
 
-  function close() {
+  function close(restoreFocus = true) {
+    ++openSeq;
     if (!dialog.open) return;
     dialog.close();
     dialog.replaceChildren();
     dialog.remove();
-    opener?.focus?.({preventScroll: true});
+    if (restoreFocus) opener?.focus?.({preventScroll: true});
     opener = null;
   }
 
   async function open(trigger) {
     if (dialog.open) return;
+    const req = ++openSeq;
+    resetState();
     opener = trigger ?? document.activeElement;
-    statusText = '';
-    offerNote = '';
     content ??= await ensureContent();
+    if (req !== openSeq || dialog.open) return;
     document.body.append(dialog);
     dialog.showModal();
     render();
@@ -122,7 +130,7 @@ export function attachActThreeSeeds(round, farms, refresh, audio, ensureContent)
   dialog.addEventListener('click', event => {
     const btn = event.target.closest('button');
     if (!btn) return;
-    if (btn.id === 'act3-seeds-close') return close();
+    if (btn.id === 'act3-seeds-close') return close(true);
     if (btn.id === 'act3-seeds-wet') { plantSide = 'wet'; render(); return; }
     if (btn.id === 'act3-seeds-dry') { plantSide = 'dry'; render(); return; }
     if (btn.dataset.total) { total = Number(btn.dataset.total); statusText = ''; render(); return; }
@@ -148,9 +156,9 @@ export function attachActThreeSeeds(round, farms, refresh, audio, ensureContent)
     }
     if (btn.id === 'act3-seeds-offer') {
       if (round.story?.acts?.III?.started !== true) return;
-      const raw = farms.effectiveStoryRaw?.() ?? round.story;
-      const next = offerChapter(raw, 'III', 'seeds');
-      if (next && next !== raw) {
+      const base = round.story;
+      const next = offerChapter(base, 'III', 'seeds');
+      if (next && next !== base) {
         round.story = next;
         farms.changed();
         refresh();
@@ -161,6 +169,6 @@ export function attachActThreeSeeds(round, farms, refresh, audio, ensureContent)
     }
   });
 
-  dialog.addEventListener('cancel', event => { event.preventDefault(); close(); });
-  return {open, close, active: () => dialog.open};
+  dialog.addEventListener('cancel', event => { event.preventDefault(); close(true); });
+  return {open, close, reset: () => { close(false); resetState(); }, active: () => dialog.open};
 }

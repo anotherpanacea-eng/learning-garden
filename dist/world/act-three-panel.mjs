@@ -6,8 +6,30 @@ import {attachActThreeSeeds} from './act-three-seeds.mjs';
 import {attachActThreeRoute} from './act-three-route.mjs';
 import {attachActThreeLetters} from './act-three-letters.mjs';
 
-function escapeHtml(value) {
+export function escapeHtml(value) {
   return String(value).replace(/[&<>"]/g, ch => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[ch]));
+}
+
+function captureFocusSelector(dialog) {
+  const active = document.activeElement;
+  if (!active || !dialog.contains(active)) return null;
+  if (active.id) return `#${CSS.escape(active.id)}`;
+  for (const attr of ['data-rate-id', 'data-given', 'data-total', 'data-bundles', 'data-per', 'data-guess', 'data-act3-reading', 'data-open-chapter']) {
+    if (active.hasAttribute(attr)) return `[${attr}="${CSS.escape(active.getAttribute(attr))}"]`;
+  }
+  if (active.hasAttribute('data-slot') && active.hasAttribute('data-value')) {
+    return `[data-slot="${CSS.escape(active.getAttribute('data-slot'))}"][data-value="${CSS.escape(active.getAttribute('data-value'))}"]`;
+  }
+  return null;
+}
+
+export function renderWithFocus(dialog, html, fallbackSelector, afterDom) {
+  const selector = captureFocusSelector(dialog);
+  dialog.innerHTML = html;
+  afterDom?.();
+  if (!selector) return;
+  const nextFocus = dialog.querySelector(selector) ?? (fallbackSelector ? dialog.querySelector(fallbackSelector) : null);
+  nextFocus?.focus?.({preventScroll: true});
 }
 
 export const actThreeDescriptor = Object.freeze({
@@ -56,17 +78,12 @@ export function attachActThree(scene, round, farms, refresh, audio, onReturnToKe
   let reading = 'short';
   let visit = 0;
 
-  function rawStory() {
-    return farms.effectiveStoryRaw?.() ?? round.story;
-  }
-
   function render() {
     if (!dialog.open || !loadedContent) return;
     const content = loadedContent;
     const visitMonth = new Date().getMonth();
-    const view = actThreeWorldView(round.story, rawStory(), visitMonth);
-    const activeReading = readings.includes(round.story?.reading) ? round.story.reading : reading;
-    reading = activeReading;
+    const view = actThreeWorldView(round.story, farms.effectiveStoryRaw?.() ?? round.story, visitMonth);
+    const activeReading = readings.includes(reading) ? reading : 'short';
     const progressText = view.pageRevealed
       ? content.ui.opened
       : view.ended
@@ -77,7 +94,7 @@ export function attachActThree(scene, round, farms, refresh, audio, onReturnToKe
     const pageData = content.page.readings[activeReading] ?? content.page.readings.short;
     const seasonLine = content.ending.seasons[view.seasonCode] ?? content.ending.seasons.autumn;
 
-    dialog.innerHTML = `
+    renderWithFocus(dialog, `
       <div class="dialog-heading">
         <div>
           <span>${escapeHtml(content.subtitle)}</span>
@@ -144,15 +161,24 @@ export function attachActThree(scene, round, farms, refresh, audio, onReturnToKe
       <div class="act3-controls">
         <button type="button" id="act3-back-keeper">${escapeHtml(content.ui.backToKeeper)}</button>
       </div>
-    `;
+    `, '#act3-panel-title');
+  }
+
+  function resetState() {
+    tab = 'story';
+    reading = readings.includes(round.story?.reading) ? round.story.reading : 'short';
+    market.reset();
+    seeds.reset();
+    route.reset();
+    letters.reset();
   }
 
   function close(restoreFocus = true) {
     ++visit;
-    market.close();
-    seeds.close();
-    route.close();
-    letters.close();
+    market.close(false);
+    seeds.close(false);
+    route.close(false);
+    letters.close(false);
     if (!dialog.open) return;
     dialog.close();
     dialog.replaceChildren();
@@ -162,8 +188,9 @@ export function attachActThree(scene, round, farms, refresh, audio, onReturnToKe
   }
 
   async function open(trigger, initialTab = 'story') {
-    if (!actThreeDescriptor.canOpen(round.story, rawStory()) || dialog.open) return;
+    if (!actThreeDescriptor.canOpen(round.story, farms.effectiveStoryRaw?.() ?? round.story) || dialog.open) return;
     const req = ++visit;
+    resetState();
     scene.stopWalking?.();
     audio.stopHearing?.();
     opener = trigger ?? document.activeElement;
@@ -200,6 +227,11 @@ export function attachActThree(scene, round, farms, refresh, audio, onReturnToKe
     if (btn.id === 'act3-tab-page3' || btn.id === 'act3-view-page3') { tab = 'page3'; render(); return; }
     if (btn.dataset.act3Reading) {
       reading = btn.dataset.act3Reading;
+      if (readings.includes(reading) && round.story?.reading !== reading) {
+        round.story = {...round.story, reading};
+        farms.changed();
+        refresh();
+      }
       render();
       return;
     }
@@ -210,9 +242,9 @@ export function attachActThree(scene, round, farms, refresh, audio, onReturnToKe
       return;
     }
     if (btn.id === 'act3-end-btn') {
-      const raw = rawStory();
-      const next = endAct(raw, 'III');
-      if (!next || next === raw) return;
+      const base = round.story;
+      const next = endAct(base, 'III');
+      if (!next || next === base) return;
       round.story = next;
       farms.changed();
       refresh();
@@ -222,9 +254,9 @@ export function attachActThree(scene, round, farms, refresh, audio, onReturnToKe
       return;
     }
     if (btn.id === 'act3-page3-btn') {
-      const raw = rawStory();
-      const next = revealPage(raw, 3);
-      if (!next || next === raw) return;
+      const base = round.story;
+      const next = revealPage(base, 3);
+      if (!next || next === base) return;
       round.story = next;
       farms.changed();
       refresh();
@@ -239,6 +271,7 @@ export function attachActThree(scene, round, farms, refresh, audio, onReturnToKe
   return {
     open,
     close: () => close(true),
+    reset: () => { close(false); resetState(); },
     refresh: () => { if (dialog.open) render(); },
     market,
     seeds,

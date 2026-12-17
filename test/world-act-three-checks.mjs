@@ -24,6 +24,15 @@ import {
   revealPage,
 } from '../dist/world/story-layer-core.mjs';
 import {actThreeDescriptor} from '../dist/world/act-three-panel.mjs';
+import {CauldronRound} from '../dist/world/cauldron-core.mjs';
+import {
+  applyRound,
+  emptyProgress,
+  loadRound,
+  makeCopy,
+  previewCopy,
+} from '../dist/world/farm-data.mjs';
+import {readStory} from '../dist/world/first-page-core.mjs';
 
 // 1. Ungated free play before start
 assert.equal(checkSeedBundles(12, 3, 4).ok, true);
@@ -93,13 +102,49 @@ assert.deepEqual(extra.acts.III.offers, ['market', 'seeds', 'route', 'letters'])
 assert.equal(extra.acts.III.ended, true);
 assert.equal(extra.acts.III.page, true);
 
-// 7. New-write schema purity
+// 7. New-write schema purity & clean-story separation (unknown siblings never duplicate)
 for (const key of Object.keys(extra.acts.III)) {
   assert.ok(['started', 'letterOpened', 'offers', 'ended', 'page'].includes(key), `Unexpected key: ${key}`);
 }
 assert.equal(extra.acts.III.started, true);
 assert.equal(extra.acts.III.ended, true);
 assert.equal(extra.acts.III.page, true);
+
+let progressWithFuture = {
+  ...emptyProgress(),
+  story: {
+    celebrated: true,
+    reading: 'future',
+    unknownTop: 'keep-once',
+    acts: {
+      III: {letterOpened: true, started: true, offers: ['future']},
+      IV: {plan: 7},
+    },
+  },
+};
+const simRound = new CauldronRound();
+for (const step of [
+  s => offerChapter(s, 'III', 'market'),
+  s => offerChapter(s, 'III', 'seeds'),
+  s => offerChapter(s, 'III', 'route'),
+  s => endAct(s, 'III'),
+  s => revealPage(s, 3),
+]) {
+  loadRound(simRound, progressWithFuture);
+  const nextClean = step(simRound.story);
+  assert.ok(nextClean && nextClean !== simRound.story);
+  assert.deepEqual(nextClean, readStory(nextClean));
+  simRound.story = nextClean;
+  progressWithFuture = applyRound(progressWithFuture, simRound);
+}
+assert.deepEqual(progressWithFuture.story.acts.III.offers, ['market', 'seeds', 'route', 'future']);
+assert.equal(progressWithFuture.story.acts.III.offers.filter(x => x === 'future').length, 1);
+assert.deepEqual(progressWithFuture.story.acts.IV, {plan: 7});
+assert.equal(progressWithFuture.story.reading, 'future');
+assert.equal(progressWithFuture.story.unknownTop, 'keep-once');
+const exportedAct3 = previewCopy(makeCopy(progressWithFuture));
+assert.equal(exportedAct3.status, 'ready');
+assert.deepEqual(exportedAct3.progress.story.acts.III.offers, ['market', 'seeds', 'route']);
 
 // Direct scanCopySource verification across all new Act III runtime & content files
 for (const rel of [

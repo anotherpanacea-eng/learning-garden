@@ -129,9 +129,9 @@ export function attachCelebration(scene, round, farms, refresh, audio, onGoUpstr
   }
   function goUpstream() {
     const returnTarget = opener;
-    const raw = farms.effectiveStoryRaw?.() ?? round.story;
-    if (round.story?.acts?.III?.started !== true) {
-      const opened = openUpstreamLetter(raw);
+    const base = round.story;
+    if (base?.acts?.III?.started !== true) {
+      const opened = openUpstreamLetter(base);
       const started = opened ? startAct(opened, 'III') : null;
       if (!started) return;
       round.story = started;

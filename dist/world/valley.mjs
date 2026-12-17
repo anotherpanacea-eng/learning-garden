@@ -721,7 +721,7 @@ export function attachValley(scene, round, farms, library, audio) {
     ending.close();
     loft.close();
     market.close();
-    actThree.close();
+    actThree.reset();
     story.close();
     herons.close();
     book.close();

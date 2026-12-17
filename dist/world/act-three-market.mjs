@@ -1,9 +1,6 @@
 import {TRADE_RATES, checkTradeRate} from './act-three-core.mjs';
 import {offerChapter} from './story-layer-core.mjs';
-
-function escapeHtml(value) {
-  return String(value).replace(/[&<>"]/g, ch => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[ch]));
-}
+import {escapeHtml, renderWithFocus} from './act-three-panel.mjs';
 
 export function attachActThreeMarket(round, farms, refresh, audio, ensureContent) {
   const dialog = document.createElement('dialog');
@@ -16,13 +13,18 @@ export function attachActThreeMarket(round, farms, refresh, audio, ensureContent
   let receivedTo = TRADE_RATES[0].cases[0].expectedTo;
   let checkedText = '';
   let offerNote = '';
+  let openSeq = 0;
 
   function currentRate() {
     return TRADE_RATES.find(r => r.id === rateId) ?? TRADE_RATES[0];
   }
 
-  function rawStory() {
-    return farms.effectiveStoryRaw?.() ?? round.story;
+  function resetState() {
+    rateId = TRADE_RATES[0].id;
+    givenFrom = TRADE_RATES[0].cases[0].givenFrom;
+    receivedTo = TRADE_RATES[0].cases[0].expectedTo;
+    checkedText = '';
+    offerNote = '';
   }
 
   function paintTray(rate, given, received) {
@@ -60,12 +62,12 @@ export function attachActThreeMarket(round, farms, refresh, audio, ensureContent
   }
 
   function render() {
-    if (!dialog.open) return;
+    if (!dialog.open || !content) return;
     const rate = currentRate();
     const copy = content.chapters.market;
     const started = round.story?.acts?.III?.started === true;
     const offered = Boolean(round.story?.acts?.III?.offers?.includes('market'));
-    dialog.innerHTML = `
+    renderWithFocus(dialog, `
       <div class="dialog-heading">
         <div>
           <span>${escapeHtml(copy.place)} · Free play &amp; Act III</span>
@@ -104,26 +106,27 @@ export function attachActThreeMarket(round, farms, refresh, audio, ensureContent
         </button>
       </div>
       <p id="act3-market-note" role="status">${escapeHtml(started ? offerNote || (offered ? copy.kept : '') : content.ui.offerDisabledHint)}</p>
-    `;
-    paintTray(rate, givenFrom, receivedTo);
+    `, '#act3-market-title', () => paintTray(rate, givenFrom, receivedTo));
   }
 
-  function close() {
+  function close(restoreFocus = true) {
+    ++openSeq;
     if (!dialog.open) return;
     dialog.close();
     dialog.replaceChildren();
     dialog.remove();
-    opener?.focus?.({preventScroll: true});
+    if (restoreFocus) opener?.focus?.({preventScroll: true});
     opener = null;
   }
 
   async function open(trigger) {
     if (dialog.open) return;
+    const req = ++openSeq;
+    resetState();
     opener = trigger ?? document.activeElement;
-    checkedText = '';
-    offerNote = '';
     content ??= await ensureContent();
-    if (!dialog.open) document.body.append(dialog);
+    if (req !== openSeq || dialog.open) return;
+    document.body.append(dialog);
     dialog.showModal();
     render();
     dialog.querySelector('#act3-market-title')?.focus({preventScroll: true});
@@ -132,10 +135,7 @@ export function attachActThreeMarket(round, farms, refresh, audio, ensureContent
   dialog.addEventListener('click', event => {
     const btn = event.target.closest('button');
     if (!btn) return;
-    if (btn.id === 'act3-market-close') {
-      close();
-      return;
-    }
+    if (btn.id === 'act3-market-close') return close(true);
     if (btn.dataset.rateId) {
       rateId = btn.dataset.rateId;
       const rate = currentRate();
@@ -181,8 +181,9 @@ export function attachActThreeMarket(round, farms, refresh, audio, ensureContent
     }
     if (btn.id === 'act3-market-offer') {
       if (round.story?.acts?.III?.started !== true) return;
-      const next = offerChapter(rawStory(), 'III', 'market');
-      if (next && next !== rawStory()) {
+      const base = round.story;
+      const next = offerChapter(base, 'III', 'market');
+      if (next && next !== base) {
         round.story = next;
         farms.changed();
         refresh();
@@ -193,10 +194,6 @@ export function attachActThreeMarket(round, farms, refresh, audio, ensureContent
     }
   });
 
-  dialog.addEventListener('cancel', event => {
-    event.preventDefault();
-    close();
-  });
-
-  return {open, close, active: () => dialog.open};
+  dialog.addEventListener('cancel', event => { event.preventDefault(); close(true); });
+  return {open, close, reset: () => { close(false); resetState(); }, active: () => dialog.open};
 }
