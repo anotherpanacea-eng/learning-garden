@@ -169,7 +169,7 @@ export function attachValley(scene, round, farms, library, audio) {
     if (panel.open) draw('arrival');
     else open('arrival');
     void counter.open('cafe', () => story.open());
-  }, {market, garden, birthday, loft, ending, actThree: {open: (t, tab) => actThree?.open(t, tab)}});
+  }, {market, garden, birthday, loft, ending, actThree: {open: (t, tab) => actThree?.open(t, tab), cancelPending: () => actThree?.cancelPending?.()}});
   actThree = attachActThree(scene, round, farms, refresh, audio, () => story.open());
   byId('act3-market-open').onclick = e => actThree.market.open(e.currentTarget);
   byId('act3-seeds-open').onclick = e => actThree.seeds.open(e.currentTarget);
@@ -759,6 +759,7 @@ export function attachValley(scene, round, farms, library, audio) {
   // A touch in WebKit can leave focus on the outer dialog. Give the
   // nested activity a stable button to return to, including after replay.
   panel.addEventListener('click', event => {
+    if (event.target.closest('#garden-open, #loft-open, #market-open')) actThree.cancelPending?.();
     event.target.closest('.local-toy')?.focus({preventScroll: true});
   }, true);
   toMill.addEventListener('click', () => { actThree.cancelPending?.(); if (here()?.id === 'mill') void mill.open(); });

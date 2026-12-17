@@ -413,6 +413,7 @@ export function attachFirstPage(scene, round, farms, refresh, audio, serve, town
   }
   async function open(place) {
     if (dialog.open) return;
+    town.actThree?.cancelPending?.();
     const request = ++visit;
     scene.stopWalking();
     byId('header-buttons').querySelector('details').open = false;

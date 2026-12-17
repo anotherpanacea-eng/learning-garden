@@ -81,8 +81,9 @@ export function attachActThreeRoute(round, farms, refresh, audio, ensureContent)
     resetState();
     opener = trigger ?? document.activeElement;
     if (!content) {
-      content = await loadChapterContent(dialog, opener, () => req === openSeq, ensureContent, 'Up to the High Ford', 'act3-route-close', () => close(true));
-      if (!content) return;
+      const loaded = await loadChapterContent(dialog, opener, () => req === openSeq, ensureContent, 'Up to the High Ford', 'act3-route-close', () => close(true));
+      if (!loaded || req !== openSeq || dialog.open || !canContinueChapterOpen(opener)) return;
+      content = loaded;
     } else if (!canContinueChapterOpen(opener)) return;
     document.body.append(dialog);
     dialog.showModal();

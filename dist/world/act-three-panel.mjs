@@ -49,7 +49,7 @@ export function canContinueChapterOpen(opener) {
     if (!hostDialog.open) return false;
     if (hostDialog.id === 'valley' && hostDialog.dataset.view === 'map') return false;
   }
-  const allowedUnder = hostDialog?.id === 'act-three-panel' ? new Set(['keeper', 'celebration']) : null;
+  const allowedUnder = hostDialog?.id === 'act-three-panel' ? new Set(['keeper', 'celebration', 'valley']) : null;
   const openDialogs = [...document.querySelectorAll('dialog[open]')];
   return openDialogs.every(d => d === hostDialog || allowedUnder?.has(d.id));
 }
@@ -116,7 +116,14 @@ export function attachActThree(scene, round, farms, refresh, audio, onReturnToKe
 
   async function ensureContent() {
     if (loadedContent) return loadedContent;
-    loadedContent = (await preload) ?? (await readContent(url));
+    const pre = await preload;
+    if (pre) {
+      loadedContent = pre;
+      return loadedContent;
+    }
+    if (loadedContent) return loadedContent;
+    const fresh = await readContent(url);
+    loadedContent ??= fresh;
     return loadedContent;
   }
 

@@ -215,13 +215,26 @@ def test_earned_route_and_full_act3_arc(page, origin):
         page.locator('#keeper-readings').get_by_role('button', name='Short', exact=True).tap()
         expect(page.locator('#keeper-readings button[aria-pressed="true"]')).to_contain_text('Short')
         first['close_story'](page)
+        # Verify #story-map -> Keeper -> #page-act3 -> open chapter works cleanly with #valley open underneath.
+        tap(page, 'Open valley map')
+        page.locator('#story-map').tap()
+        expect(page.locator('#keeper')).to_be_visible()
+        page.locator('#page-act3').tap()
+        expect(page.locator('#act-three-panel')).to_be_visible()
+        page.locator('[data-open-chapter="market"]').tap()
+        expect(page.locator('#act-three-market')).to_be_visible()
+        page.locator('#act3-market-close').tap()
+        page.locator('#act3-panel-close').tap()
+        expect(page.locator('#act-three-panel')).to_be_hidden()
+        page.keyboard.press('Escape')
+        expect(page.locator('#valley')).to_be_hidden()
     finally:
         page.context.set_offline(False)
 
 
-def test_delayed_free_play_cancellation(page, origin):
+def test_delayed_free_play_cancellation(browser, origin):
     # Delayed ensureContent after closing #valley OR switching stops must never open orphaned/stacked chapter dialogs.
-    ctx2 = page.context.browser.new_context(has_touch=True, viewport={'width': 1024, 'height': 768})
+    ctx2 = browser.new_context(has_touch=True, viewport={'width': 1024, 'height': 768})
     try:
         p2 = ctx2.new_page()
         p2.set_default_timeout(15000)
@@ -259,58 +272,155 @@ def test_delayed_free_play_cancellation(page, origin):
         expect(p2.locator('#act-three-market')).to_be_hidden()
         expect(p2.locator('#act-three-seeds')).to_be_visible()
         p2.locator('#act3-seeds-close').tap()
-
-        # Intervening activity launch (#heron-open) must cancel held chapter request instead of stacking.
-        # Use a clean page context before module cache populates content: test on a 3rd page with HTTP 503 + heron check.
-        ctx3 = page.context.browser.new_context(has_touch=True, viewport={'width': 1024, 'height': 768})
-        try:
-            p3 = ctx3.new_page()
-            p3.set_default_timeout(15000)
-            p3_errors = []
-            ctx3.on('weberror', lambda ev: p3_errors.append(str(ev.error)))
-            p3_pending = []
-            p3.route('**/content/act-three.json', lambda route: p3_pending.append(route))
-            farm['begin'](p3, origin)
-            farm['explore'](p3)
-            tap(p3, 'Open valley map')
-            tap(p3, 'Travel to Old marsh')
-            p3.locator('#act3-seeds-open').tap()
-            p3.locator('#heron-open').tap()
-            expect(p3.locator('#herons')).to_be_visible()
-            for r in p3_pending:
-                r.continue_()
-            p3.wait_for_timeout(300)
-            expect(p3.locator('#act-three-seeds')).to_be_hidden()
-            p3.keyboard.press('Escape')
-            expect(p3.locator('#herons')).to_be_hidden()
-            p3.keyboard.press('Escape')
-            expect(p3.locator('#valley')).to_be_hidden()
-            assert not p3_errors
-        finally:
-            ctx3.close()
-
-        # Failed free-play content fetch (503) renders visible fallback dialog instead of unhandled rejection.
-        ctx4 = page.context.browser.new_context(has_touch=True, viewport={'width': 1024, 'height': 768})
-        try:
-            p4 = ctx4.new_page()
-            p4.set_default_timeout(15000)
-            p4_errors = []
-            ctx4.on('weberror', lambda ev: p4_errors.append(str(ev.error)))
-            p4.route('**/content/act-three.json', lambda route: route.fulfill(status=503, body='busy'))
-            farm['begin'](p4, origin)
-            farm['explore'](p4)
-            tap(p4, 'Open valley map')
-            tap(p4, 'Travel to Lake ferry')
-            p4.locator('#act3-market-open').tap()
-            expect(p4.locator('#act-three-market')).to_contain_text('This chapter is still drying. Try again soon.')
-            p4.locator('#act3-market-close').tap()
-            expect(p4.locator('#act-three-market')).to_be_hidden()
-            expect(p4.locator('#act3-market-open')).to_be_focused()
-            assert not p4_errors
-        finally:
-            ctx4.close()
     finally:
         ctx2.close()
+
+    # Intervening activity launch (#heron-open) must cancel held chapter request instead of stacking.
+    ctx3 = browser.new_context(has_touch=True, viewport={'width': 1024, 'height': 768})
+    try:
+        p3 = ctx3.new_page()
+        p3.set_default_timeout(15000)
+        p3_errors = []
+        ctx3.on('weberror', lambda ev: p3_errors.append(str(ev.error)))
+        p3_pending = []
+        p3.route('**/content/act-three.json', lambda route: p3_pending.append(route))
+        farm['begin'](p3, origin)
+        farm['explore'](p3)
+        tap(p3, 'Open valley map')
+        tap(p3, 'Travel to Old marsh')
+        p3.locator('#act3-seeds-open').tap()
+        p3.locator('#heron-open').tap()
+        expect(p3.locator('#herons')).to_be_visible()
+        for r in p3_pending:
+            r.continue_()
+        p3.wait_for_timeout(300)
+        expect(p3.locator('#act-three-seeds')).to_be_hidden()
+        p3.keyboard.press('Escape')
+        expect(p3.locator('#herons')).to_be_hidden()
+        p3.keyboard.press('Escape')
+        expect(p3.locator('#valley')).to_be_hidden()
+        assert not p3_errors
+    finally:
+        ctx3.close()
+
+    # Failed free-play content fetch (503) renders visible fallback dialog instead of unhandled rejection.
+    ctx4 = browser.new_context(has_touch=True, viewport={'width': 1024, 'height': 768})
+    try:
+        p4 = ctx4.new_page()
+        p4.set_default_timeout(15000)
+        p4_errors = []
+        ctx4.on('weberror', lambda ev: p4_errors.append(str(ev.error)))
+        p4.route('**/content/act-three.json', lambda route: route.fulfill(status=503, body='busy'))
+        farm['begin'](p4, origin)
+        farm['explore'](p4)
+        tap(p4, 'Open valley map')
+        tap(p4, 'Travel to Lake ferry')
+        p4.locator('#act3-market-open').tap()
+        expect(p4.locator('#act-three-market')).to_contain_text('This chapter is still drying. Try again soon.')
+        p4.locator('#act3-market-close').tap()
+        expect(p4.locator('#act-three-market')).to_be_hidden()
+        expect(p4.locator('#act3-market-open')).to_be_focused()
+        assert not p4_errors
+    finally:
+        ctx4.close()
+
+    # Reversed-order retry: stale HTTP 503 response resolving AFTER a newer success must not wipe module content.
+    ctx5 = browser.new_context(has_touch=True, viewport={'width': 1024, 'height': 768})
+    try:
+        p5 = ctx5.new_page()
+        p5.set_default_timeout(15000)
+        p5_errors = []
+        ctx5.on('weberror', lambda ev: p5_errors.append(str(ev.error)))
+        p5_reqs = []
+
+        def intercept_race(route):
+            p5_reqs.append(route)
+            if len(p5_reqs) == 1:
+                route.fulfill(status=503, body='preload failed')
+            elif len(p5_reqs) == 3:
+                route.continue_()
+
+        p5.route('**/content/act-three.json', intercept_race)
+        farm['begin'](p5, origin)
+        farm['explore'](p5)
+        tap(p5, 'Open valley map')
+        tap(p5, 'Travel to Lake ferry')
+        p5.locator('#act3-market-open').tap()
+        p5.locator('#unfold').tap()
+        tap(p5, 'Travel to Lake ferry')
+        p5.locator('#act3-market-open').tap()
+        expect(p5.locator('#act-three-market')).to_be_visible()
+        # Now fail the older pending request (#2) with 503 and verify the active chapter still works interactively.
+        p5_reqs[1].fulfill(status=503, body='stale fail')
+        p5.wait_for_timeout(200)
+        p5.locator('#act3-market-check').tap()
+        expect(p5.locator('#act3-market-status')).to_contain_text('Even exchange:')
+        p5.locator('#act3-market-close').tap()
+        expect(p5.locator('#act-three-market')).to_be_hidden()
+        assert not p5_errors
+    finally:
+        ctx5.close()
+
+
+def test_map_story_entrance(page):
+    # Enter Act III directly from the valley map's #story-map -> Keeper (#valley open underneath, upstream letter farm).
+    if page.locator('#keeper').is_visible():
+        first['close_story'](page)
+    tap(page, 'Open valley map')
+    page.locator('#story-map').tap()
+    expect(page.locator('#keeper')).to_be_visible()
+    page.locator('#inherited-act3').tap()
+    expect(page.locator('#act-three-panel')).to_be_visible()
+    page.locator('[data-open-chapter="market"]').tap()
+    expect(page.locator('#act-three-market')).to_be_visible()
+    page.locator('#act3-market-close').tap()
+    page.locator('#act3-panel-close').tap()
+    expect(page.locator('#act-three-panel')).to_be_hidden()
+    page.keyboard.press('Escape')
+    expect(page.locator('#valley')).to_be_hidden()
+
+
+def test_ask_bramble_cancel(browser, origin):
+    # Fresh context at Bramble's gate with Page 1 read: Ask Bramble cancels a pending High Ford chapter open.
+    ctx = browser.new_context(has_touch=True, viewport={'width': 1024, 'height': 768})
+    try:
+        p = ctx.new_page()
+        p.set_default_timeout(15000)
+        p_errors = []
+        ctx.on('weberror', lambda ev: p_errors.append(str(ev.error)))
+        page_pending = []
+        p_preload_done = False
+
+        def intercept_ask_bramble(route):
+            nonlocal p_preload_done
+            if not p_preload_done:
+                p_preload_done = True
+                route.fulfill(status=503, body='preload hold')
+            else:
+                page_pending.append(route)
+
+        p.route('**/content/act-three.json', intercept_ask_bramble)
+        farm['begin'](p, origin)
+        farm['explore'](p)
+        farm['panel'](p)
+        farm['create'](p, 'Sunflower')
+        first['parcel_first'](p)
+        first['close_story'](p)
+        tap(p, 'Open valley map')
+        tap(p, 'Travel to Bramble’s gate')
+        p.locator('#act3-route-open').tap()
+        p.locator('#story-map').tap()
+        expect(p.locator('#keeper')).to_be_visible()
+        p.locator('#keeper-close').tap()
+        expect(p.locator('#keeper')).to_be_hidden()
+        assert page_pending, 'expected held act-three.json fetch from #act3-route-open'
+        for r in page_pending:
+            r.continue_()
+        p.wait_for_timeout(300)
+        expect(p.locator('#act-three-route')).to_be_hidden()
+        assert not p_errors
+    finally:
+        ctx.close()
 
 
 def test_inherited_letter_and_cross_farm_isolation(page, origin):
@@ -376,12 +486,15 @@ def main():
                 farm['create'](page, 'Sunflower')
 
                 test_ungated_free_play(page)
-                test_delayed_free_play_cancellation(page, origin)
                 test_earned_route_and_full_act3_arc(page, origin)
                 test_inherited_letter_and_cross_farm_isolation(page, origin)
+                test_map_story_entrance(page)
 
                 assert not errors, f'browser errors: {errors}'
                 context.close()
+
+                test_delayed_free_play_cancellation(browser, origin)
+                test_ask_bramble_cancel(browser, origin)
         finally:
             server.shutdown()
     print('World Act III browser checks passed: 320/390/820px, free play (incl Vadoalto), earned/inherited routes, reading switch, dedup offer, focus retention, cross-farm isolation, ending, offline reload, Page 3, and 4th offer.')

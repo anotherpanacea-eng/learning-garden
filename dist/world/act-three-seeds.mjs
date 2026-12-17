@@ -120,8 +120,9 @@ export function attachActThreeSeeds(round, farms, refresh, audio, ensureContent)
     resetState();
     opener = trigger ?? document.activeElement;
     if (!content) {
-      content = await loadChapterContent(dialog, opener, () => req === openSeq, ensureContent, 'Marsh Reeds & Apple Trees', 'act3-seeds-close', () => close(true));
-      if (!content) return;
+      const loaded = await loadChapterContent(dialog, opener, () => req === openSeq, ensureContent, 'Marsh Reeds & Apple Trees', 'act3-seeds-close', () => close(true));
+      if (!loaded || req !== openSeq || dialog.open || !canContinueChapterOpen(opener)) return;
+      content = loaded;
     } else if (!canContinueChapterOpen(opener)) return;
     document.body.append(dialog);
     dialog.showModal();
