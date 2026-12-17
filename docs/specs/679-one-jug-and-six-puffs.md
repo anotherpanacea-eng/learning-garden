@@ -436,16 +436,16 @@ Record only anonymous observations on the private sheet with the version, fresh 
 
 **Playtest questions** (from the trial, kept on the private observer sheet, never in the game):
 
-1. Do a fresh player and a returning player discover the job unprompted?
-2. Once a pair is down, can they say what the water will do before Pour?
-2. Once a pair is down, observe any spontaneous prediction. If you ask what the water will do, record the prompt. Reserve the specific cases below for after the free-play observation.
-4. After Pip's “both fit” (otter + magpie), do they try it, see 1 over, then try the magpie alone and accept another trip?
-5. Was the spare example used, and was that before or after the magpie question?
-6. Do they predict, revise or replay voluntarily, or cycle through pairs? If they cycle, try the bar invitation on a fresh run, and change its placement if missed.
-6. Do they predict, revise or replay voluntarily, or cycle through pairs? If they cycle, try the bar invitation on a separate run. Record it as prompted. If they leave, let them.
-7. The next morning, does the greeting register? What happens if they revisit a Day-1 pair that now leaves room or spills?
-9. Did they open **What if?**, Help or a demonstration, or use **Fill plates**, before the oven question? Is earlier exposure unknown (for example a returning player)? Record each with its time.
-10. Do they find Story and Map without help? Do any leave, and when?
+1. Does a fresh or returning player find Pip’s job without a prompt?
+2. Once a pair is down, record any spontaneous prediction before Pour. If you ask, mark the prediction as prompted. Save the specific cases below for a separate pass after free play.
+3. When the barn and Otter leave space, does the player carry both, change a partner or try something else? What happens next?
+4. After Pip suggests Otter and the magpie fit together, does the player test his idea, notice the spill and try another trip?
+5. Was the spare example used before or after the magpie question?
+6. Does the player revise or replay voluntarily? If they cycle through pairs, offer the bar on a separate run and record that as prompted. If they leave, let them.
+7. Next morning, does the greeting register? What happens if they revisit a pair that now leaves room or spills?
+8. At supper, what does the player predict about the oven before moving anything? Do they transfer tray puffs, use **Fill plates** or try another approach?
+9. Note earlier exposure to **What if?**, Help, a demonstration or **Fill plates** before the oven question. Mark unknown exposure as unknown.
+10. Do they find Story and Map without help? Where do they leave?
 
 **Automated checks** for the build slice, on synthetic farms only:
 
