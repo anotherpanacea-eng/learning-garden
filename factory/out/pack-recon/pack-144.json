@@ -37,7 +37,7 @@
   "five_tests": {
     "need": {
       "status": "met",
-      "evidence": "After Nuria's postcard from upstream and Willowbank's lookout count disagree on how many cranes passed in a single morning, explorers test how migration moves between winter wetlands and northern breeding meadows (Spec 144:33).",
+      "evidence": "After Willowbank counts 72 cranes while Vadoalto counts 64 the same morning, explorers test how observers watching from different places see different birds (\"Two eyes see half the sky\") and compare single-day vs season migration tallies (companion 492-497).",
       "path": "docs/specs/144-ways-of-the-birds.md"
     },
     "handle": {

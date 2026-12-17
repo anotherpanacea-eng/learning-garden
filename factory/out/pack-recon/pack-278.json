@@ -27,7 +27,7 @@
   "five_tests": {
     "need": {
       "status": "met",
-      "evidence": "On market day before Act VI manifest pages open, the baker's unpunctuated market list leaves Pip searching for \"one dozen\" across run-together goods—motivating list colons, semicolon separators for comma-containing items, clause joins, and clean layout (Act VI shipping manifest stays gated to Act VI ch. 2 per Spec 278:17-25).",
+      "evidence": "Before Act VI manifest pages open, the baker writes a comma-only market list (\"flour, two sacks, eggs, one dozen\") that sends Pip looking for a mysterious \"one dozen\"—motivating list colons and semicolon item boundaries while keeping Act VI's shipping manifest gated to Act VI ch. 2 (Spec 278:17-25; companion 128-141; standalone copy avoids Vadoalto's name).",
       "path": "docs/specs/278-exchange-manifest.md"
     },
     "handle": {

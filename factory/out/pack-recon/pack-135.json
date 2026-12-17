@@ -30,7 +30,7 @@
   "five_tests": {
     "need": {
       "status": "met",
-      "evidence": "When Léon writes that townsfolk call every old stone bridge Roman and Lucie spots a much later mason mark, the miller asks how Romans actually supplied baths and fountains across valleys without modern pumps (Spec 135:29).",
+      "evidence": "When Léon writes from Les Saules about an old stone bridge everyone says the Romans left (with its age left unsettled) and asks how anyone would know, the miller asks how anyone moved water to a town without a pump while her own mill race shows water running downhill (Spec 135:28-29).",
       "path": "docs/specs/135-roads-and-water.md"
     },
     "handle": {

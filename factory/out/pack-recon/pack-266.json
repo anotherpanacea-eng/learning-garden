@@ -27,7 +27,7 @@
   "five_tests": {
     "need": {
       "status": "met",
-      "evidence": "Reading Nuria's upstream notes at the Library, Pip mistakes Spanish \"librería\" for an English library, prompting Dot and Nuria to compare cognates, false friends, Spanish/French roots, and polite registers (Spec 266:27).",
+      "evidence": "Reading Nuria's Spanish letter alongside Léon's French note at the Library, Pip sees \"librería\" and assumes library until the librarian points him to Nuria's English line (\"bookshop\")—showing how Latin *liber* cognates drift into false friends (companion 75-83).",
       "path": "docs/specs/266-grafting-bench.md"
     },
     "handle": {
