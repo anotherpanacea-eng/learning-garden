@@ -39,14 +39,15 @@ try {
   assert.equal(unmapped.cueCount, 56);
   assert.ok(unmapped.errors.some(e => e.includes('Unmapped runtime cue "deliver-barn"')));
 
-  // 3. Missing MP3 track
-  writeFileSync(
-    realCuesPath,
-    'export const cues = { bad: ["missing-track", 0, 1] };\n',
-  );
+  // 3. Missing MP3 track (delete an existing manifest-listed MP3 and assert the missing-file diagnostic specifically)
+  writeFileSync(realCuesPath, realCuesText);
+  const stageMp3Path = join(tempRoot, 'dist/world/voices/stage.mp3');
+  const stageMp3Bytes = readFileSync(stageMp3Path);
+  rmSync(stageMp3Path);
   const missing = await auditWorldVoices(tempRoot);
   assert.equal(missing.ok, false);
-  assert.ok(missing.errors.some(e => e.includes('missing-track.mp3')));
+  assert.ok(missing.errors.some(e => e.includes('Missing or empty cue track "voices/stage.mp3"')));
+  writeFileSync(stageMp3Path, stageMp3Bytes);
 
   // 4. Blank dialogue line in strings.en.json
   writeFileSync(realCuesPath, realCuesText);
@@ -105,8 +106,31 @@ try {
   const missingNarration = await auditWorldVoices(tempRoot);
   assert.equal(missingNarration.ok, false);
   assert.ok(missingNarration.errors.some(e => e.includes('narration.mjs')));
+  const realCorePath = join(tempRoot, 'dist/world/core.mjs');
+  const realCore = readFileSync(realCorePath, 'utf8');
+
+  // 10. Malformed null SITES entry returns structured ok:false error instead of throwing
+  writeFileSync(join(tempRoot, 'dist/world/narration.mjs'), readFileSync(new URL('../dist/world/narration.mjs', import.meta.url)));
+  writeFileSync(realCorePath, realCore.replace('export const SITES = [', 'export const SITES = [null, '));
+  const nullSite = await auditWorldVoices(tempRoot);
+  assert.equal(nullSite.ok, false);
+  assert.ok(nullSite.errors.some(e => e.includes('Invalid site entry')));
+  writeFileSync(realCorePath, realCore);
+
+  // 11. Empty guideCues() return for an active step fails loudly instead of silently dropping runtime cues
+  const guideVoicePath = join(tempRoot, 'dist/world/guide-voice.mjs');
+  const realGuideVoice = readFileSync(guideVoicePath, 'utf8');
+  const mutatedGuideVoice = realGuideVoice.replace(
+    "if (code === 'visit'",
+    "if (code === 'deliver' && site === 'barn') return []; if (code === 'visit'",
+  );
+  assert.notEqual(mutatedGuideVoice, realGuideVoice);
+  writeFileSync(guideVoicePath, mutatedGuideVoice);
+  const emptyGuideCues = await auditWorldVoices(tempRoot);
+  assert.equal(emptyGuideCues.ok, false);
+  assert.ok(emptyGuideCues.errors.some(e => e.includes('guideCues() returned empty or invalid cues')));
 } finally {
   rmSync(tempRoot, {recursive: true, force: true});
 }
 
-console.log(`World voice readiness checks passed: live ${live.installedMp3Count} tracks / ${live.cueCount} cues / ${live.totalScriptLines} script lines + 11 negative regressions.`);
+console.log(`World voice readiness checks passed: live ${live.installedMp3Count} tracks / ${live.cueCount} cues / ${live.totalScriptLines} script lines + 13 negative regressions.`);

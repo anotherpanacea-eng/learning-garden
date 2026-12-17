@@ -182,36 +182,46 @@ export async function auditWorldVoices(root = ROOT) {
   }
 
   if (typeof narrationMod?.requestWords === 'function' && Array.isArray(SITES)) {
-    for (const site of SITES) {
+    for (const [index, site] of SITES.entries()) {
+      if (!site || typeof site.id !== 'string' || !site.id.trim()) {
+        errors.push(`Invalid site entry in dist/world/core.mjs SITES at index ${index}`);
+        continue;
+      }
       try {
         const spoken = narrationMod.requestWords(site);
         if (typeof spoken !== 'string' || !spoken.trim()) {
           errors.push(`Empty requestWords() line for site "${site.id}"`);
         }
       } catch (err) {
-        errors.push(`requestWords() threw for site "${site.id}": ${err.message}`);
+        errors.push(`requestWords() threw for site "${site?.id ?? `#${index}`}": ${err.message}`);
       }
     }
   }
 
   if (typeof guideVoiceMod?.guideCues === 'function' && typeof CauldronRound === 'function' && typeof nextStep === 'function' && Array.isArray(SITES)) {
-    const recordStep = step => {
+    const recordStep = (label, step) => {
       try {
-        for (const key of guideVoiceMod.guideCues(step)) requiredRuntimeCues.add(key);
+        const list = guideVoiceMod.guideCues(step);
+        if (!Array.isArray(list) || !list.length || list.some(key => typeof key !== 'string' || !key.trim())) {
+          errors.push(`guideCues() returned empty or invalid cues for step "${label}"`);
+          return;
+        }
+        for (const key of list) requiredRuntimeCues.add(key);
       } catch (err) {
-        errors.push(`guideCues() threw: ${err.message}`);
+        errors.push(`guideCues() threw for step "${label}": ${err.message}`);
       }
     };
     try {
       for (const site of SITES) {
+        if (!site || typeof site.id !== 'string' || !site.id.trim()) continue;
         const round = new CauldronRound();
         round.job = site.id;
-        recordStep(nextStep(round));
+        recordStep(`${site.id}:initial`, nextStep(round));
         round.potion = true;
-        recordStep(nextStep(round));
+        recordStep(`${site.id}:potion`, nextStep(round));
         round.potion = false;
         const seen = new Set([site.id]);
-        const items = Object.entries(site.recipe.items);
+        const items = Object.entries(site.recipe?.items ?? {});
         const walk = (index, held) => {
           if (index < items.length) {
             const [item, needed] = items[index];
@@ -220,17 +230,17 @@ export async function auditWorldVoices(root = ROOT) {
           }
           round.bag = {...held};
           round.pot = {};
-          recordStep(nextStep(round, seen));
+          recordStep(`${site.id}:${JSON.stringify(held)}`, nextStep(round, seen));
         };
         walk(0, {});
       }
       const free = new CauldronRound();
       free.job = null;
-      recordStep(nextStep(free));
+      recordStep('free:start', nextStep(free));
       free.broom = true;
-      recordStep(nextStep(free));
+      recordStep('free:broom', nextStep(free));
       free.egg = true;
-      recordStep(nextStep(free));
+      recordStep('free:egg', nextStep(free));
     } catch (err) {
       errors.push(`Guide step enumeration failed: ${err.message}`);
     }
