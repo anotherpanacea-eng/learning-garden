@@ -1,0 +1,66 @@
+# 677 · Whale globe: card-and-pin fact audit
+
+Covers all 24 replies in [spec 677 §4a](../specs/677-whale-globe.md#4a-all-24-replies), plus each card's need line. Checked 2026-12-17 by Claude Opus against public sources from government science agencies, polar research bodies, museums and conservation organisations. It covers facts only. Photograph licences, credits and crops are a separate pre-build check (§9), not this one. A cell marked **uncertain** has a named source but a caveat the build or a specialist should look at before the copy is final.
+
+Pins, as placed in §4 step 3: **Ocean**, the warm tropical Pacific by Hawaii. **North**, cold Arctic water and the edge of the sea ice. **Antarctic**, the ice and the sea around it. **Canopy**, the Amazon rainforest.
+
+## Sources
+
+| Key | Source |
+| --- | --- |
+| N-HW | NOAA Fisheries, [Humpback whale](https://www.fisheries.noaa.gov/species/humpback-whale): migrations of up to about 5,000 miles between high-latitude summer feeding grounds and tropical winter calving waters. Mothers nurse calves. |
+| N-HS | NOAA Hawaiian Islands Humpback Whale National Marine Sanctuary, [About the sanctuary](https://hawaiihumpbackwhale.noaa.gov/about/about.html): Hawaii is the principal winter breeding, calving and nursing ground for North Pacific humpbacks. |
+| AAP-HW | Australian Antarctic Program, [Humpback whale](https://www.antarctica.gov.au/about-antarctica/animals/whales/humpback-whale/) and [Hungry humpbacks take migratory snack breaks](https://www.antarctica.gov.au/magazine/issue-35-december-2018/science/hungry-humpbacks-take-migratory-snack-breaks/): Southern Hemisphere humpbacks feed on krill in Antarctic waters each austral summer. Tagged whales were on the Antarctic feeding grounds by January. |
+| FWS-PB | US Fish and Wildlife Service, [2008 polar bear listing rule](https://fws.gov/policy/library/2008/E8-11105.html) and [2023 status press release](https://fws.gov/press-release/2023-09/us-fish-and-wildlife-service-finds-polar-bear-status-remains-threatened): an ice-dependent species of the Arctic sea-ice niche, Northern Hemisphere only, that uses sea ice to hunt seals. Listed because of sea-ice loss. |
+| NHM-EP | Natural History Museum, London, [Emperor penguin colonies abandoned after unprecedented loss of sea ice](https://www.nhm.ac.uk/discover/news/2023/august/emperor-penguin-colonies-abandoned-after-unprecedented-loss-of-sea-ice.html) (reporting the British Antarctic Survey study): emperor penguins breed on fast sea ice around Antarctica. Eggs are laid in May and June and hatch in the Antarctic winter. Breeding needs stable ice for about nine months. |
+| WWF-GP | WWF, [Galápagos penguin](https://www.worldwildlife.org/species/galapagos-penguin): the only penguin found north of the Equator. That is why §4a names emperor penguins, never "penguins". |
+| N-LB | NOAA Fisheries, [Leatherback turtle](https://www.fisheries.noaa.gov/species/leatherback-turtle) and [Where leatherbacks roam](https://www.fisheries.noaa.gov/feature-story/where-leatherbacks-roam): found in the Atlantic, Pacific and Indian Oceans and highly migratory across open ocean. In warmer months they move north to feed on jellyfish off New England and Nova Scotia. |
+| NG-LB | National Geographic, [Leatherback sea turtle](https://www.nationalgeographic.com/animals/reptiles/facts/leatherback-sea-turtle): found in every ocean except the Arctic and Antarctic. |
+| SI-SL | Smithsonian's National Zoo, [Why are sloths so slow?](https://www.nationalzoo.si.edu/node/11358) and [How to care for sloths](https://nationalzoo.si.edu/animals/news/how-care-sloths): sloths live in the trees of Central and South American rainforests and eat leaves. |
+| FF | FishBase, [Exocoetidae species summary](https://fishbase.org/summary/5159), and Honolulu Star-Advertiser, [Hawaiian flying fish (mālolo)](https://staradvertiser.com/?p=248270): flying fish live in tropical and warm subtropical seas, including around Hawaii, and lay eggs in the sea, many species on floating objects. |
+
+## The 24 cells
+
+| Card | Pin | Fit in §4a | Basis | Status |
+| --- | --- | --- | --- | --- |
+| Humpback | Ocean | Fits | N-HS (Hawaii is the North Pacific calving ground), N-HW (crosses open ocean) | Supported |
+| Humpback | North | Fits, in summer, in the sea | N-HW (high-latitude summer feeding). North Pacific humpbacks feed mainly off Alaska and British Columbia. Atlantic humpbacks reach Arctic seas. | **Uncertain on wording.** Supported for cold northern seas, but humpbacks are rarely at the literal ice edge. The reply's "not on the ice" keeps it true. |
+| Humpback | Antarctic | Fits, in the southern summer, in the sea | AAP-HW | Supported |
+| Humpback | Canopy | No (whale question) | N-HW (marine only) | Supported |
+| Polar bear | Ocean | No | FWS-PB (needs sea ice; Arctic only) | Supported |
+| Polar bear | North | Fits, on the ice | FWS-PB | Supported |
+| Polar bear | Antarctic | No | FWS-PB (Northern Hemisphere only) | Supported |
+| Polar bear | Canopy | No (whale question) | FWS-PB | Supported |
+| Emperor penguin | Ocean | No | NHM-EP (Antarctic only, at the sea ice) | Supported |
+| Emperor penguin | North | No | NHM-EP. The reply names emperor penguins only (WWF-GP). | Supported |
+| Emperor penguin | Antarctic | Fits, chicks raised on ice in winter | NHM-EP | Supported |
+| Emperor penguin | Canopy | No (whale question) | NHM-EP | Supported |
+| Leatherback | Ocean | Fits | N-LB (open ocean, Pacific) | **Uncertain on place.** Leatherbacks do cross the Pacific, but no source here names the waters by Hawaii. Hawaii longline records would confirm it, or the reply stays at "this warm ocean". |
+| Leatherback | North | Fits, in summer, in the sea | N-LB (Nova Scotia, jellyfish) | Supported. The reply says "as far as Canada", not the Arctic ice. |
+| Leatherback | Antarctic | No | NG-LB (absent from Antarctic waters) | **Uncertain on edge.** One US Bureau of Ocean Energy Management summary says "to the Antarctic waters". Treat that as an outlier, but don't strengthen the reply beyond "not this far". |
+| Leatherback | Canopy | No (whale question) | N-LB (marine) | Supported |
+| Sloth | Ocean | No (whale question) | SI-SL | Supported |
+| Sloth | North | No (whale question) | SI-SL | Supported |
+| Sloth | Antarctic | No (whale question) | SI-SL | Supported |
+| Sloth | Canopy | Fits | SI-SL. Amazon three-toed sloths include the pale-throated and brown-throated species. | Supported. Name the species once the photograph is chosen (§9). |
+| Flying fish | Ocean | Fits | FF (warm seas, Hawaii) | Supported |
+| Flying fish | North | No | FF (tropical and warm subtropical only) | Supported |
+| Flying fish | Antarctic | No | FF | Supported |
+| Flying fish | Canopy | No (whale question) | FF (marine) | Supported |
+
+## Card lines
+
+| Card line | Basis | Status |
+| --- | --- | --- |
+| Humpback: breathes air; eats tiny animals in cold seas, far north and far south; has babies in warm seas; the mother feeds her calf milk | N-HW, AAP-HW | Supported |
+| Polar bear: needs sea ice to hunt seals from, in the far north | FWS-PB | Supported |
+| Emperor penguin: needs ice to raise chicks on, in the far south | NHM-EP | Supported |
+| Leatherback: swims across warm open ocean, breathes air, follows jellyfish into cold seas | N-LB | Supported |
+| Three-toed sloth: needs tall, warm, wet forest with leaves to eat | SI-SL | Supported |
+| Flying fish: breathes water with gills, in warm open ocean; flying fish lay eggs in the sea | FF | Supported for flying fish. Some species attach eggs to floating objects and the two-wing flyingfish spawns freely, but both lay eggs in the sea. Name the pictured species once its record is verified (§9). |
+
+## What stays open
+
+- Three cells are marked uncertain (humpback North, leatherback Ocean, leatherback Antarctic). None changes a fit. Each needs either a sharper source or the cautious wording already in §4a.
+- No specialist has read these yet. §9 still asks for a specialist check on the humpback's migration, the polar bear's use of sea ice and the emperor penguin's breeding.
+- Pages were read through search summaries on 2026-12-17. Before the copy is final, the build should reopen each linked page and confirm the quoted point is still there.
