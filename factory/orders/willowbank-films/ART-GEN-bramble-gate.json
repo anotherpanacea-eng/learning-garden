@@ -1,0 +1,37 @@
+{
+  "id": "ART-GEN-bramble-gate",
+  "type": "ART-GEN",
+  "tier": "M",
+  "inputs": {
+    "files": [
+      "dist/bramble-film.html",
+      "dist/world/ask-places.mjs",
+      "dist/app.mjs"
+    ],
+    "references": [
+      "gate-world.png",
+      "bramble-10.8.png",
+      "Morning.png"
+    ],
+    "seat": "Gemini image artist under Codex direction",
+    "requires": [
+      "One fresh Gemini image session with exactly the three supplied game references. Return one square original and a separate 240 px preview. Keep the original bytes and report the tool, model if shown, reference names, prompt revision and take. Check it silently at phone size. If a check fails, propose one correction. Stop for owner selection. No game edits, outside references, paid calls or animation."
+    ],
+    "prompt": "One square storybook frame at the open wooden ribbon gate. Match gate-world.png for the starry purple hat, curled hair and costume of Bramble, the red fruit tree and the small black-and-white magpie. Bramble folds her arms thoughtfully on the right, looking toward the middle left. The magpie leans down from the gatepost, head tilted toward that same spot. Blue-scarfed Pip and blue-capped Dot from Morning.png look up from the bottom left. Leave a clear, calm rectangle of pale meadow in the middle left, about half the width and two fifths of the height. Codex will place the three rows of four ribbon bundles there later. Use bramble-10.8.png only for the relative placement of the teaching example and the gate. Keep loose ribbons high and to the right. Warm brown ink, dappled orchard light. No generated bundles, rows, counts, labels, numbers, writing or UI.",
+    "pins": {
+      "main": "9f1a28daf7c210c2f79186caccfc8c080c8e41d8"
+    }
+  },
+  "output": "Private film packet / 04-Bramble/bramble-gate-1.<original-extension>",
+  "checks": [
+    "Magpie and Bramble look toward empty counting space. Keep the gate visibly open.",
+    "At 240 px reserve about 120 by 96 pixels for the later overlay with no stray pennants or characters."
+  ],
+  "accept": "Codex compares the still to the game. Owner selects a take before motion work.",
+  "forbid": [
+    "Replacing any original, gameplay or save changes",
+    "Generated captions or UI",
+    "Personal references, purchases or bulk generation"
+  ],
+  "batch": "willowbank-films"
+}

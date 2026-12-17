@@ -1,0 +1,35 @@
+{
+  "id": "SLICE-BUILD-storm-pilot",
+  "type": "SLICE-BUILD",
+  "tier": "A",
+  "inputs": {
+    "files": [
+      "dist/world/storm-film.mjs",
+      "dist/world/welcome.mjs",
+      "dist/world/dragon-family.mjs",
+      "dist/world/art/willowbank.json",
+      "docs/specs/670-the-first-show.md"
+    ],
+    "seat": "Codex with independent Opus review",
+    "requires": [
+      "Use reviewed spec 693 from this batch at its reviewed revision alongside the base assets. Owner selects a storm-wing take first."
+    ],
+    "brief": "Animate the island escape, caught shingle and drip under the eaves. Frame the contact close enough to see the gap against the sky. Keep the three beats visible on mute.",
+    "pins": {
+      "main": "9f1a28daf7c210c2f79186caccfc8c080c8e41d8"
+    }
+  },
+  "output": "Private storm pilot folder with silent 1080 square test, held frame, source and review",
+  "checks": [
+    "240 frames at 30 fps with no audio or baked text.",
+    "Check the contact point and glance back at 240 px. One shingle, one drop, two blinks.",
+    "Keep all art sources and render settings with the private clip."
+  ],
+  "accept": "Opus reviews the motion. Owner decides whether to extend the pilot.",
+  "forbid": [
+    "Runtime changes or deployment",
+    "Full film production or generation of voices",
+    "Flattening the action into a single moving still"
+  ],
+  "batch": "willowbank-films"
+}
