@@ -24,8 +24,8 @@
       ],
       "offerLabel": "Offer this trade rate",
       "offeredLabel": "Trade rate offered",
-      "kept": "The traders chalk the agreed rate beside the ferry awning.",
-      "guide": "Trade between towns needs a rate everyone shares: five apples for one cartwheel loaf, three apple baskets for two reed bundles."
+      "kept": "The traders chalk your proposal beside the ferry.",
+      "guide": "Pip brought apples. How much should he bring home? Load the other tray. Try the same deal with twice as much."
     },
     "seeds": {
       "title": "The seed exchange",
@@ -39,8 +39,8 @@
       ],
       "offerLabel": "Offer the seed bundles",
       "offeredLabel": "Seed bundles offered",
-      "kept": "Nuria tucks your bundle tie onto her sheaf of reeds.",
-      "guide": "Pack four seedlings to every bundle so every crate carries the same tidy bunch, and compare wet-ground reeds with dry-ground seedlings."
+      "kept": "Nuria adds your packing plan to her list.",
+      "guide": "Nuria has space for four seedlings in each crate. How many crates should she take? Try packing the same order a different way."
     },
     "route": {
       "title": "The route by the high ford",
@@ -52,10 +52,10 @@
         "The first letter to Vadoalto goes by land, by the old path through the high ford, because Dot says a courier should know the way and not just the river. Pip sets off with a map, a sandwich, and a parcel of seedlings.",
         "At the first fork there’s a post with a faded ribbon on it. Blue, on the left. At the second, gold, on the right. “Bramble’s grandmother,” says Wick. “She marked the whole way.” Halfway there, the ribbons stop. A new path has been cut straight across the old one, and nobody tied anything to it."
       ],
-      "offerLabel": "Offer the marked route",
+      "offerLabel": "Offer my route plan",
       "offeredLabel": "Marked route offered",
-      "kept": "Dot pins your ribbon note beside the courier timetable.",
-      "guide": "Check the wet shortcut vs the high ribbon path, mark the cut fork, and work out the 45-minute crossing from 8:00."
+      "kept": "Dot pins your plan beside the courier timetable.",
+      "guide": "Pip needs a crossing. Choose a path and a time for Dot to meet him. Where will the next courier need a ribbon?"
     },
     "letters": {
       "title": "Letters up and down the river",
@@ -69,8 +69,8 @@
       ],
       "offerLabel": "Offer the river letters",
       "offeredLabel": "River letters offered",
-      "kept": "Dot pins your reply card beside Nuria’s and Léon’s letters.",
-      "guide": "Read Nuria’s Spanish/English post, Léon’s French/English letter, compare shared river words, and build a reply card—any greeting, topic, or question is yours to keep."
+      "kept": "Dot puts your draft in the postbag.",
+      "guide": "Dot needs a reply for Nuria upstream. Ask how high the river rose at the flood post in Vadoalto. Try a different message if you like."
     }
   },
   "ending": {
@@ -115,7 +115,7 @@
         "after": "“Hollis taught me,” says Nuria. “Every spring they came up the river path to check our post. Then one year they said their legs wanted the seaside, and they went. They never said they were the Keeper of anything.”"
       }
     },
-    "note": "Willowbank now knows the Keeper’s name: Hollis. Page 4 awaits at Town Square in Act IV."
+    "note": "Hollis was the Keeper. To be continued…"
   },
   "ui": {
     "count": "{n} of 3 chapters offered to open the exchange.",

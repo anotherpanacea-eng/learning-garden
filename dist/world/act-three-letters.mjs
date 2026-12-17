@@ -47,6 +47,10 @@ export function attachActThreeLetters(round, farms, refresh, audio, ensureConten
     offerNote = '';
   }
 
+  function hasDraft() {
+    return SLOT_ORDER.some(slot => cards[slot]);
+  }
+
   function render() {
     if (!dialog.open || !content) return;
     const copy = content.chapters.letters;
@@ -55,7 +59,7 @@ export function attachActThreeLetters(round, farms, refresh, audio, ensureConten
     renderWithFocus(dialog, `
       <div class="dialog-heading">
         <div>
-          <span>${escapeHtml(copy.place)} · Free play &amp; Act III</span>
+          <span>${escapeHtml(copy.place)}</span>
           <h1 id="act3-letters-title" tabindex="-1">${escapeHtml(copy.title)}</h1>
         </div>
         <button type="button" id="act3-letters-close" aria-label="Close river letters">Close</button>
@@ -71,8 +75,9 @@ export function attachActThreeLetters(round, farms, refresh, audio, ensureConten
         </section>
       </div>
       <div class="act3-card">
-        <p><strong>River cognates:</strong> río / rivière · agua / eau · puente / pont</p>
+        <p><strong>River words:</strong> río / rivière · agua / eau · puente / pont</p>
         <p>${escapeHtml(copy.guide)}</p>
+        <p id="act3-letter-draft" aria-live="polite">${SLOT_ORDER.map(slot => escapeHtml(CARD_OPTIONS[slot].find(opt => opt.id === cards[slot])?.label || '…')).join(' · ')}</p>
         ${slotOptions.map(([slot, list]) => `
           <div class="act3-controls" role="group" aria-label="Reply ${slot}">
             ${list.map(opt => `
@@ -88,7 +93,7 @@ export function attachActThreeLetters(round, farms, refresh, audio, ensureConten
         <p id="act3-letters-status" class="act3-status" role="status">${escapeHtml(statusText)}</p>
       </div>
       <div class="act3-controls">
-        <button type="button" id="act3-letters-offer" class="act3-primary" ${started ? '' : 'hidden disabled'}>
+        <button type="button" id="act3-letters-offer" class="act3-primary" ${!started ? 'hidden disabled' : hasDraft() ? '' : 'disabled'}>
           ${escapeHtml(offered ? copy.offeredLabel : copy.offerLabel)}
         </button>
       </div>
@@ -139,21 +144,21 @@ export function attachActThreeLetters(round, farms, refresh, audio, ensureConten
         statusText = 'Clear reply card ready for Vadoalto’s storm-post pouch.';
         audio.playSound?.(587);
       } else if (result.missingSlots.length) {
-        statusText = `Choose a card for ${result.missingSlots.join(', ')} first — or offer your reply draft any time.`;
+        statusText = `Choose a card for ${result.missingSlots.join(', ')}.`;
         audio.playSound?.(440);
       } else {
         const notes = [];
         if (result.mismatchSlots.includes('greeting')) notes.push('greet Nuria in Spanish for the upstream pouch');
         if (result.mismatchSlots.includes('topic')) notes.push('mention the storm flood post');
         if (result.mismatchSlots.includes('question')) notes.push('ask how high the river reached at Vadoalto');
-        statusText = `To match Nuria’s upstream pouch, ${notes.join(' and ')} — or keep your own reply if you prefer.`;
+        statusText = `${cards.greeting === 'bonjour-leon' ? 'Dot sorts this for Léon downstream.' : 'Dot sorts this for Nuria.'} For the flood report, ${notes.join(' and ')}. You can still offer your own draft.`;
         audio.playSound?.(440);
       }
       render();
       return;
     }
     if (btn.id === 'act3-letters-offer') {
-      if (round.story?.acts?.III?.started !== true) return;
+      if (round.story?.acts?.III?.started !== true || !hasDraft()) return;
       const base = round.story;
       const next = offerChapter(base, 'III', 'letters');
       if (next && next !== base) {

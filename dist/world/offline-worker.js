@@ -1,6 +1,6 @@
 /* Generated for dist/world by scripts/build-world-offline.mjs. */
 const generation = {
-  "fingerprint": "dc60a3a8de58a63e3b4c005696170e256237c503b90ce84d8f90a8693cfaa2b4",
+  "fingerprint": "7e1aaa943f209e236524f944637a15419847bf67488c2a6b8afe4fcfb17c4cc7",
   "assets": [
     [
       "../act-two-content.mjs",
@@ -28,11 +28,11 @@ const generation = {
     ],
     [
       "act-three-letters.mjs",
-      "ea7db56ba98bfdb9800122e8d5fff78f550f4d5ca781176436536c34a55ebb7d"
+      "6c47920909a65ce9e81a5911280a38a4915100cdd8022b500395c2c39b32cd52"
     ],
     [
       "act-three-market.mjs",
-      "d50884802c9b551e4edf28a51dade6f96b46fb4bd7cde93154c9b0908713b0e8"
+      "e1f28a439d4ea8d2394979f6d4091ed3bae1637c0aaa14d8f9747782bb2d67ee"
     ],
     [
       "act-three-panel.mjs",
@@ -40,11 +40,11 @@ const generation = {
     ],
     [
       "act-three-route.mjs",
-      "3f04b1098f94b9a4f174d1f35eac8aff8abe71a92dc16b28d5c5ce99e0614a2f"
+      "9a01565b04dfca4900dd6e464f867ef8d43af545e251a45bce4c328bdc703ae0"
     ],
     [
       "act-three-seeds.mjs",
-      "986ac0087144f1a98f72d97bd347586a97556b78740131c402289e21bd071903"
+      "996eb186d85e763783a582bb1c91b6ea92305d7e6ffd4f403f262a75d8f5ba29"
     ],
     [
       "act-three.css",
@@ -244,7 +244,7 @@ const generation = {
     ],
     [
       "content/act-three.json",
-      "da1fdb6c43a71489b72a44204bd022d7b95d64463d28bcde6d45d6b42b10be07"
+      "76917ccf2a7b36e08144a1d3f887cf23a5107c44b40473d3ff65daff5cb29d80"
     ],
     [
       "content/bell-boat.json",

@@ -8,19 +8,23 @@ export function attachActThreeRoute(round, farms, refresh, audio, ensureContent)
   dialog.setAttribute('aria-labelledby', 'act3-route-title');
   let opener = null;
   let content = null;
-  let pathMode = 'ribbon';
-  let ribbonMarked = true;
-  let guessMin = FORD_TIMETABLE.departMinutes + FORD_TIMETABLE.walkMinutes;
+  let pathMode = null;
+  let ribbonMarked = false;
+  let guessMin = null;
   let statusText = '';
   let offerNote = '';
   let openSeq = 0;
 
   function resetState() {
-    pathMode = 'ribbon';
-    ribbonMarked = true;
-    guessMin = FORD_TIMETABLE.departMinutes + FORD_TIMETABLE.walkMinutes;
+    pathMode = null;
+    ribbonMarked = false;
+    guessMin = null;
     statusText = '';
     offerNote = '';
+  }
+
+  function hasDraft() {
+    return pathMode !== null && guessMin !== null;
   }
 
   function render() {
@@ -28,13 +32,13 @@ export function attachActThreeRoute(round, farms, refresh, audio, ensureContent)
     const copy = content.chapters.route;
     const started = round.story?.acts?.III?.started === true;
     const offered = Boolean(round.story?.acts?.III?.offers?.includes('route'));
-    const pathText = pathMode === 'ribbon'
-      ? 'High ribbon path: dry crossing stones, blue & gold knots clear at every fork.'
-      : 'Low muddy shortcut: slick stones beside the cut ditch when water rises.';
+    const pathText = !pathMode ? 'The brook is rising. Pip needs dry stones for his parcel.' : pathMode === 'ribbon'
+      ? 'The high stones are dry. Beyond the last gold knot the path splits.'
+      : 'Water covers the low stones. Pip turns back with the parcel still dry.';
     renderWithFocus(dialog, `
       <div class="dialog-heading">
         <div>
-          <span>${escapeHtml(copy.place)} · Free play &amp; Act III</span>
+          <span>${escapeHtml(copy.place)}</span>
           <h1 id="act3-route-title" tabindex="-1">${escapeHtml(copy.title)}</h1>
         </div>
         <button type="button" id="act3-route-close" aria-label="Close high ford route">Close</button>
@@ -43,7 +47,7 @@ export function attachActThreeRoute(round, farms, refresh, audio, ensureContent)
         <p>${escapeHtml(copy.guide)}</p>
         <div class="act3-controls" role="group" aria-label="Compare path choices">
           <button type="button" id="act3-route-ribbon" aria-pressed="${String(pathMode === 'ribbon')}">High ribbon path</button>
-          <button type="button" id="act3-route-low" aria-pressed="${String(pathMode === 'low')}">Flooded shortcut</button>
+          <button type="button" id="act3-route-low" aria-pressed="${String(pathMode === 'low')}">Low shortcut</button>
           <button type="button" id="act3-route-mark" aria-pressed="${String(ribbonMarked)}">${ribbonMarked ? 'Cut fork marked' : 'Mark the cut fork'}</button>
         </div>
         <p>${escapeHtml(pathText)} ${ribbonMarked ? 'Your fresh ribbon hangs clearly on the new post.' : 'The cut fork still waits for a ribbon.'}</p>
@@ -57,7 +61,7 @@ export function attachActThreeRoute(round, farms, refresh, audio, ensureContent)
         <p id="act3-route-status" class="act3-status" role="status">${escapeHtml(statusText)}</p>
       </div>
       <div class="act3-controls">
-        <button type="button" id="act3-route-offer" class="act3-primary" ${started ? '' : 'hidden disabled'}>
+        <button type="button" id="act3-route-offer" class="act3-primary" ${!started ? 'hidden disabled' : hasDraft() ? '' : 'disabled'}>
           ${escapeHtml(offered ? copy.offeredLabel : copy.offerLabel)}
         </button>
       </div>
@@ -95,25 +99,31 @@ export function attachActThreeRoute(round, farms, refresh, audio, ensureContent)
     const btn = event.target.closest('button');
     if (!btn) return;
     if (btn.id === 'act3-route-close') return close(true);
-    if (btn.id === 'act3-route-ribbon') { pathMode = 'ribbon'; render(); return; }
-    if (btn.id === 'act3-route-low') { pathMode = 'low'; render(); return; }
-    if (btn.id === 'act3-route-mark') { ribbonMarked = !ribbonMarked; audio.playSound?.(494); render(); return; }
+    if (btn.id === 'act3-route-ribbon') { pathMode = 'ribbon'; statusText = ''; render(); return; }
+    if (btn.id === 'act3-route-low') { pathMode = 'low'; statusText = ''; render(); return; }
+    if (btn.id === 'act3-route-mark') { ribbonMarked = !ribbonMarked; statusText = ''; audio.playSound?.(494); render(); return; }
     if (btn.dataset.guess) { guessMin = Number(btn.dataset.guess); statusText = ''; render(); return; }
     if (btn.id === 'act3-route-check') {
       const res = checkFordArrival(FORD_TIMETABLE.departMinutes, FORD_TIMETABLE.walkMinutes, guessMin);
-      if (res.ok) {
-        statusText = `Right on time: reaching the high ford at ${formatClockMinutes(res.arrivalMin)}.`;
+      if (!pathMode) {
+        statusText = 'Which path will Pip try?';
+      } else if (pathMode === 'low') {
+        statusText = 'Pip cannot reach Dot that way today. Try a different crossing.';
+      } else if (guessMin === null) {
+        statusText = 'Choose a meeting time for Dot.';
+      } else if (res.ok) {
+        statusText = `Pip meets Dot at ${formatClockMinutes(res.arrivalMin)}. ${ribbonMarked ? "The next courier follows your ribbon." : "The next courier is stuck at the fork."}`;
         audio.playSound?.(587);
       } else {
         const dir = res.diffMin < 0 ? `${Math.abs(res.diffMin)} minutes early` : `${res.diffMin} minutes late`;
-        statusText = `At ${formatClockMinutes(guessMin)}, that is ${dir} — count ${FORD_TIMETABLE.walkMinutes} minutes past 8:00 to the high ford.`;
+        statusText = `Dot arrives ${dir}. ${res.diffMin < 0 ? "She waits for Pip." : "Pip waits with the parcel."}`;
         audio.playSound?.(330);
       }
       render();
       return;
     }
     if (btn.id === 'act3-route-offer') {
-      if (round.story?.acts?.III?.started !== true) return;
+      if (round.story?.acts?.III?.started !== true || !hasDraft()) return;
       const base = round.story;
       const next = offerChapter(base, 'III', 'route');
       if (next && next !== base) {

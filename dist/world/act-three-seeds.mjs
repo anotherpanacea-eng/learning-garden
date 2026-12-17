@@ -10,8 +10,8 @@ export function attachActThreeSeeds(round, farms, refresh, audio, ensureContent)
   let content = null;
   let plantSide = 'wet';
   let total = 12;
-  let bundles = 3;
-  let perBundle = 4;
+  let bundles = 0;
+  let perBundle = 0;
   let statusText = '';
   let offerNote = '';
   let openSeq = 0;
@@ -19,8 +19,8 @@ export function attachActThreeSeeds(round, farms, refresh, audio, ensureContent)
   function resetState() {
     plantSide = 'wet';
     total = 12;
-    bundles = 3;
-    perBundle = 4;
+    bundles = 0;
+    perBundle = 0;
     statusText = '';
     offerNote = '';
   }
@@ -44,15 +44,19 @@ export function attachActThreeSeeds(round, farms, refresh, audio, ensureContent)
       ctx.lineWidth = 2;
       ctx.strokeRect(bx, 56, 98, 72);
       for (let s = 0; s < perBundle; s++) {
-        const sx = bx + 16 + s * 17;
-        ctx.strokeStyle = '#3b7d4c';
+        const sx = bx + 16 + s * 21;
+        ctx.strokeStyle = s >= SEED_BUNDLES.perBundle ? '#932f18' : '#3b7d4c';
         ctx.lineWidth = 4;
         ctx.beginPath();
         ctx.moveTo(sx, 118);
-        ctx.lineTo(sx, 72);
+        ctx.lineTo(sx, s >= SEED_BUNDLES.perBundle ? 41 : 72);
         ctx.stroke();
       }
     }
+  }
+
+  function hasDraft() {
+    return bundles > 0 && perBundle > 0;
   }
 
   function render() {
@@ -63,7 +67,7 @@ export function attachActThreeSeeds(round, farms, refresh, audio, ensureContent)
     renderWithFocus(dialog, `
       <div class="dialog-heading">
         <div>
-          <span>${escapeHtml(copy.place)} · Free play &amp; Act III</span>
+          <span>${escapeHtml(copy.place)}</span>
           <h1 id="act3-seeds-title" tabindex="-1">${escapeHtml(copy.title)}</h1>
         </div>
         <button type="button" id="act3-seeds-close" aria-label="Close seed exchange">Close</button>
@@ -96,7 +100,7 @@ export function attachActThreeSeeds(round, farms, refresh, audio, ensureContent)
         <p id="act3-seeds-status" class="act3-status" role="status">${escapeHtml(statusText)}</p>
       </div>
       <div class="act3-controls">
-        <button type="button" id="act3-seeds-offer" class="act3-primary" ${started ? '' : 'hidden disabled'}>
+        <button type="button" id="act3-seeds-offer" class="act3-primary" ${!started ? 'hidden disabled' : hasDraft() ? '' : 'disabled'}>
           ${escapeHtml(offered ? copy.offeredLabel : copy.offerLabel)}
         </button>
       </div>
@@ -136,29 +140,31 @@ export function attachActThreeSeeds(round, farms, refresh, audio, ensureContent)
     if (btn.id === 'act3-seeds-close') return close(true);
     if (btn.id === 'act3-seeds-wet') { plantSide = 'wet'; render(); return; }
     if (btn.id === 'act3-seeds-dry') { plantSide = 'dry'; render(); return; }
-    if (btn.dataset.total) { total = Number(btn.dataset.total); statusText = ''; render(); return; }
+    if (btn.dataset.total) { total = Number(btn.dataset.total); bundles = 0; perBundle = 0; statusText = ''; render(); return; }
     if (btn.dataset.bundles) { bundles = Number(btn.dataset.bundles); statusText = ''; render(); return; }
     if (btn.dataset.per) { perBundle = Number(btn.dataset.per); statusText = ''; render(); return; }
     if (btn.id === 'act3-seeds-check') {
       const result = checkSeedBundles(total, bundles, perBundle);
-      if (result.ok) {
+      if (!hasDraft()) {
+        statusText = bundles ? 'How many seedlings go in each crate?' : 'Choose how many crates to bring.';
+      } else if (result.ok) {
         statusText = `Packed ${bundles} tidy bundles of ${perBundle} for ${result.product} seedlings.`;
         audio.playSound?.(587);
       } else if (result.wrongBundleSize) {
-        statusText = `Each bundle needs ${SEED_BUNDLES.perBundle} seedlings so every crate stays even.`;
+        statusText = `${result.product} places for ${total} seedlings. ${perBundle > SEED_BUNDLES.perBundle ? 'One in each bundle sticks out of the crate.' : 'Each crate has a space left.'} Can the same order fill the crates?`;
         audio.playSound?.(330);
       } else if (result.relation === 'short') {
-        statusText = `${result.product} packed — pack more bundles to reach ${total} seedlings.`;
+        statusText = `${result.product} packed. ${total - result.product} seedlings are still on the bank.`;
         audio.playSound?.(330);
       } else {
-        statusText = `${result.product} packed — fewer bundles are needed for ${total} seedlings.`;
+        statusText = `The boat has ${result.product - total} empty places. How many crates can you send back?`;
         audio.playSound?.(330);
       }
       render();
       return;
     }
     if (btn.id === 'act3-seeds-offer') {
-      if (round.story?.acts?.III?.started !== true) return;
+      if (round.story?.acts?.III?.started !== true || !hasDraft()) return;
       const base = round.story;
       const next = offerChapter(base, 'III', 'seeds');
       if (next && next !== base) {

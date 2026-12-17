@@ -15,7 +15,7 @@ export function attachActThreeMarket(round, farms, refresh, audio, ensureContent
   let content = null;
   let rateId = TRADE_RATES[0].id;
   let givenFrom = TRADE_RATES[0].cases[0].givenFrom;
-  let receivedTo = TRADE_RATES[0].cases[0].expectedTo;
+  let receivedTo = 0;
   let checkedText = '';
   let offerNote = '';
   let openSeq = 0;
@@ -27,7 +27,7 @@ export function attachActThreeMarket(round, farms, refresh, audio, ensureContent
   function resetState() {
     rateId = TRADE_RATES[0].id;
     givenFrom = TRADE_RATES[0].cases[0].givenFrom;
-    receivedTo = TRADE_RATES[0].cases[0].expectedTo;
+    receivedTo = 0;
     checkedText = '';
     offerNote = '';
   }
@@ -66,6 +66,10 @@ export function attachActThreeMarket(round, farms, refresh, audio, ensureContent
     }
   }
 
+  function hasDraft() {
+    return receivedTo > 0;
+  }
+
   function render() {
     if (!dialog.open || !content) return;
     const rate = currentRate();
@@ -75,7 +79,7 @@ export function attachActThreeMarket(round, farms, refresh, audio, ensureContent
     renderWithFocus(dialog, `
       <div class="dialog-heading">
         <div>
-          <span>${escapeHtml(copy.place)} · Free play &amp; Act III</span>
+          <span>${escapeHtml(copy.place)}</span>
           <h1 id="act3-market-title" tabindex="-1">${escapeHtml(copy.title)}</h1>
         </div>
         <button type="button" id="act3-market-close" aria-label="Close floating market">Close</button>
@@ -93,7 +97,7 @@ export function attachActThreeMarket(round, farms, refresh, audio, ensureContent
         <div class="act3-controls" role="group" aria-label="Choose how much is brought">
           ${rate.cases.map(entry => `
             <button type="button" data-given="${entry.givenFrom}" aria-pressed="${String(entry.givenFrom === givenFrom)}">
-              Bring ${entry.givenFrom}
+              Bring ${entry.givenFrom} ${unitWord(rate.fromUnit, entry.givenFrom)}
             </button>
           `).join('')}
         </div>
@@ -106,7 +110,7 @@ export function attachActThreeMarket(round, farms, refresh, audio, ensureContent
         <p id="act3-market-status" class="act3-status" role="status">${escapeHtml(checkedText)}</p>
       </div>
       <div class="act3-controls">
-        <button type="button" id="act3-market-offer" class="act3-primary" ${started ? '' : 'hidden disabled'}>
+        <button type="button" id="act3-market-offer" class="act3-primary" ${!started ? 'hidden disabled' : hasDraft() ? '' : 'disabled'}>
           ${escapeHtml(offered ? copy.offeredLabel : copy.offerLabel)}
         </button>
       </div>
@@ -148,7 +152,7 @@ export function attachActThreeMarket(round, farms, refresh, audio, ensureContent
       rateId = btn.dataset.rateId;
       const rate = currentRate();
       givenFrom = rate.cases[0].givenFrom;
-      receivedTo = rate.cases[0].expectedTo;
+      receivedTo = 0;
       checkedText = '';
       audio.playSound?.(440);
       render();
@@ -156,6 +160,7 @@ export function attachActThreeMarket(round, farms, refresh, audio, ensureContent
     }
     if (btn.dataset.given) {
       givenFrom = Number(btn.dataset.given);
+      receivedTo = 0;
       checkedText = '';
       render();
       return;
@@ -179,17 +184,17 @@ export function attachActThreeMarket(round, farms, refresh, audio, ensureContent
         checkedText = `Even exchange: ${fromText} matches ${result.expectedTo} ${unitWord(result.toUnit, result.expectedTo)}.`;
         audio.playSound?.(587);
       } else if (result.relation === 'short') {
-        checkedText = `A little short for ${fromText}: add more on the right tray.`;
+        checkedText = `Pip has ${fromText}. At this rate the boat still owes him ${result.expectedTo - receivedTo} ${unitWord(rate.toUnit, result.expectedTo - receivedTo)}.`;
         audio.playSound?.(330);
       } else {
-        checkedText = `More than the rate for ${fromText}: take a piece back from the right tray.`;
+        checkedText = `The boat would give away ${receivedTo - result.expectedTo} extra. What can Pip put back?`;
         audio.playSound?.(330);
       }
       render();
       return;
     }
     if (btn.id === 'act3-market-offer') {
-      if (round.story?.acts?.III?.started !== true) return;
+      if (round.story?.acts?.III?.started !== true || !hasDraft()) return;
       const base = round.story;
       const next = offerChapter(base, 'III', 'market');
       if (next && next !== base) {
