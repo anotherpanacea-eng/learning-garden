@@ -34,7 +34,7 @@
   "five_tests": {
     "need": {
       "status": "met",
-      "evidence": "Ordering Willowbank errands, comparing sand-glass durations from shared starts, tracking festival dates on a calendar, and reading single-minute clock hands require separating when something happens from how long it takes.",
+      "evidence": "Because the storm stops the town bell clock at a quarter past three, Pip and Dot help wind and set the hands, the librarian pins seasonal festivals where Pip draws every Tuesday as his birthday, Dot chalks Vadoalto coach times against Bramble's 12-hour assumption, and Léon writes ferry times as \"13 h 05\".",
       "path": "docs/specs/207-bells-and-calendars.md"
     },
     "handle": {

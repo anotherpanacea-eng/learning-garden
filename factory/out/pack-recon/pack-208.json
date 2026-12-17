@@ -46,8 +46,8 @@
     },
     "different_use": {
       "status": "met",
-      "evidence": "Next load cycles across 2-, 4-, and 3-space brook spans on the same baseline rule (dist/world/mill.mjs:186-192); separate indirect string carrying and balance-scale weights in 208-measuring-walk.md await build.",
-      "path": "dist/world/mill.mjs"
+      "evidence": "Transfers crossing() from dist/world/mill-core.mjs into Bobbin's journey across town stops under Spec 642 (dist/world/clockwork-core.mjs:1,15; dist/world/clockwork.mjs); separate indirect string carrying and balance-scale weights in 208-measuring-walk.md await build.",
+      "path": "dist/world/clockwork-core.mjs"
     },
     "lasts": {
       "status": "met",

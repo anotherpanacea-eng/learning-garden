@@ -38,7 +38,7 @@
   "five_tests": {
     "need": {
       "status": "met",
-      "evidence": "Packing loose seeds into tens packets and hundreds boxes at the orchard-gate storehouse asks children to see why empty-place zeros matter, read and write three-digit number words, and place hundreds on a scaled line.",
+      "evidence": "When the storm scatters seed drifts inside the orchard-gate storehouse (3 boxes, 4 packets, 6 seeds = 346), the orchard keeper requests 105 bean seeds so Bramble writes 1005, and Hob Pennick compares 254 pea seeds against 245 while Bramble's magpie steals a 10-seed packet.",
       "path": "docs/specs/211-hundreds-house.md"
     },
     "handle": {

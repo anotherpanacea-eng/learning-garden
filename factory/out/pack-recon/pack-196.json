@@ -63,7 +63,7 @@
   "five_tests": {
     "need": {
       "status": "met",
-      "evidence": "Sharing tarts, pies, and breadsticks fairly at the café counter calls for judging equal shares by area rather than identical shape, placing fractions past 1 on a line, scaling recipes, and plotting quarter-inch measurements.",
+      "evidence": "When the baker cuts Ember's square tart diagonally from corner to corner and Bramble insists quarters must be little squares, three pies arrive for four Vadoalto traders alongside 40 apples split by 3 and 5 reed bundles, and Nuria asks by letter whether 2/3 exceeds 3/4, the Pie Counter lets learners judge fair shares by area and compare wholes.",
       "path": "docs/specs/196-fair-shares.md"
     },
     "handle": {

@@ -37,14 +37,14 @@
     },
     "different_use": {
       "status": "missing",
-      "evidence": "Proposal pack only; companion world slice at ferry and revisits (Act IV) are not yet built."
+      "evidence": "Proposal pack only; companion world slice at paris and revisits (Act IV) are not yet built."
     },
     "lasts": {
       "status": "missing",
-      "evidence": "Proposal pack only; no ferry world persistence or next-day neighbour reaction is built yet."
+      "evidence": "Proposal pack only; no paris world persistence or next-day neighbour reaction is built yet."
     }
   },
   "open_questions": [
-    "Relocates #library/lending to Travelers' Archive (paris), which already hosts reading books in dist/world/bookstall.mjs and links to #archive/reading (spec 270); confirm Act II/IV entry under carrier 'Inspect a source'."
+    "Relocates #library/lending to Travelers' Archive (paris), which routes to #archive per dist/world/content/valley.json:142-149 and examines historical photographic evidence in dist/world/bookstall.mjs (Spec 270's reading room remains proposed); confirm Act II/IV entry under carrier 'Inspect a source'."
   ]
 }

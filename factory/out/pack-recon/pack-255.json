@@ -25,7 +25,7 @@
   "five_tests": {
     "need": {
       "status": "met",
-      "evidence": "Story Loft puppet captions currently use pre-built noun phrases without letting players assemble sentences from scratch, select a/an by initial sound, swap character pronouns, match subject-verb forms, or grow noun descriptions.",
+      "evidence": "Storm-scattered puppets prompt Pip and Dot to match \"this/those\", Dot's first door note repeats \"Dot\" six times awaiting pronouns, Pip builds \"A/The dragon sleeps\" noun-verb cards, Bramble catches \"Two puppets bows\" in the printed program, and the summer poster reads \"AN UNICORN PUPPET! A HOUR OF FUN!\".",
       "path": "docs/specs/255-puppets-sentence-cards.md"
     },
     "handle": {

@@ -35,7 +35,7 @@
   "five_tests": {
     "need": {
       "status": "met",
-      "evidence": "Seed blocks, crates, cones, and tins hoisted into the mill's Grain Loft raise questions about which surfaces roll or stack, how flat faces identify hidden solids, what cross-section slices show, and how layered cubes determine volume.",
+      "evidence": "When the storm tips the mill's Grain Loft and Pip's apple rolls off a crate, the miller asks what rolls, slides, or stacks cleanly away from the hatch, Bramble mistakes a flour ring for a cylinder base, Pip counts only visible crate blocks, and Wren uncovers a packing table on the beam for Nuria's apple seedlings.",
       "path": "docs/specs/184-grain-loft.md"
     },
     "handle": {

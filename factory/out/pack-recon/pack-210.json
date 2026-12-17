@@ -50,7 +50,7 @@
   "five_tests": {
     "need": {
       "status": "met",
-      "evidence": "Young explorers at the duck pond need visual ways to compare unequal groups one-to-one without counting, split wholes into all addition/subtraction bond families, and read '=' as balance rather than 'answer next'.",
+      "evidence": "After the storm scatters the footbridge ducks and tumbles the carved ten-pair stepping stones, the baker brings duck crusts (Pip objects 8 = 5 + 3 is backwards), Bramble lines her ducks beside Pip's huddle so Dot stretches one-to-one pairing ropes across nests, and Pip hunts the missing partner beside a carved 7 stone.",
       "path": "docs/specs/210-pairs-and-bonds.md"
     },
     "handle": {

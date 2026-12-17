@@ -32,7 +32,7 @@
   "five_tests": {
     "need": {
       "status": "met",
-      "evidence": "Explorers lifting logs along the woods path need practice caring for damp-loving minibeasts, understanding why insects have so many species, comparing size-scaled jump records, and seeing how insects molt and pollinate.",
+      "evidence": "After the storm topples the café woodpile, Pip wants to sweep away \"creepy-crawlies\" until Dot the ladybug points out neighbors beneath the logs, the librarian opens a garden record (Pip counts 200 ants as 200 kinds), Bramble spots a walking twig at the high ford, and Nuria contrasts wind-pollinated carrizo reeds against apple bees.",
       "path": "docs/specs/230-small-and-many.md"
     },
     "handle": {
