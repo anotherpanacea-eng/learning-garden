@@ -4,15 +4,21 @@ LG-97 · Willowbank first ten minutes · **Draft specification for independent r
 
 **Card done-when.** "A player can try and revise a shared trip, use a spare example, skip to the story and transfer to supper. Record playtest evidence and independent review before shipping." This spec covers the design only. **No playtest evidence exists yet.**
 
+**A first decision.** With the barn and Otter aboard there is still room. Deliver both now, keep the barn and swap Otter for the baker, or keep Otter and swap the barn for the cottage. All three plans serve two neighbours. Only the last two use every drop. Pip names the two neighbours actually served and describes the room left. Changing a plan changes who can greet you in the morning. No order arrives selected, no demonstration fills the live jug, and Story remains a direct exit.
+
+**Depth by choice.** A player can match two shapes, use Marks to explain why two strips with different graduations are the same height, or use the split bar to investigate whether *any* partner fits the magpie. The strongest answer can be a refusal to pair. At supper a player can pass puffs one by one, or plan where an extra puff will go before moving any. All these actions are available together, without levels or an assessment of the player.
+
 ## 1. The scene
 
-**Part A.** It's the first visit and the barn is down. Pip's lantern paper is getting wet under a leak (`#pip-leak`, `dist/world/cauldron.mjs:577-600`). Pip has one jug and five neighbours asking for water, all at once. “Two orders, one jug, right to the brim. Which neighbours fit together?” The player can stack two order strips in the jug, change them, place a bar first, ask Pip for a spare example, say “We need another trip” or just leave. The barn repair, the map and the story stay one tap away. After a carried trip, or after agreeing that one order needs a trip of its own, the player can choose which neighbour Pip visits first tomorrow. After the next *Sleep until morning*, that neighbour comes back and two orders on the board have changed.
+**Part A.** It's the first visit and the barn is down. Pip's lantern paper is getting wet under a leak (`#pip-leak`, `dist/world/cauldron.mjs:577-600`). Pip has one jug and five neighbours asking for water, all at once. “Two orders, one jug, right to the brim. Which neighbours fit together?” The player can stack two order strips in the jug, change them, place a bar first, ask Pip for a spare example, say “We need another trip” or just leave. The map and story stay one tap away. The barn request stays open underneath if you came from Pip’s leak. After a carried trip, or after agreeing that one order needs a trip of its own, the player can choose which neighbour Pip visits first tomorrow. After the next *Sleep until morning*, that neighbour comes back and two orders on the board have changed.
 
 **Part B.** At supper, Ember's free counter (Willowbank → **Serve Ember**) already has a table of three plates with two puffs each (`content/supper.json` `orders[1]`). After the player serves it, Ember takes one plate away to the next table and leaves its two puffs on her tray. Now two guests want three each. “Does the oven need lighting?” The player can answer, move puffs, use Ember's quick fill or leave. The 4×3 order offers the same beat with twelve puffs (→ 3×4).
 
 Both parts are optional. Nothing is deducted, nothing is locked and no answer is required to continue.
 
 ## 2. Observed at the pin
+
+Line references in this section describe the original pin. The revision also checks merged main at `3e18f828`. The preview formatter now lives in `farm-data.mjs` (§9).
 
 - **The five orders are live recipes.** `SITES` in `dist/world/core.mjs:49-60`: water is `[parts, whole]` and `jug` is how many marks the brewing jug has. Barn `[1,2]` on a jug of 2 (`valley.json` `barn.recipe`), shopA `[1,2]` jug 4, cottage `[2,3]` jug 3, shopB `[3,4]` jug 4, boat `[1,3]` jug 6. On the brewing jug that is `parts × jug / whole` marks out of `jug`. On a 12-unit jug the height is `parts × 12 / whole`.
 - **The request dialog draws the reduced recipe, not the brewing graduations.** `showRecipe` (`cauldron.mjs:190-205`) calls `showWater(water, ...recipe.water)` (`:203`, `:45-57`), so the request picture shows the baker as 1 of 2 and the boat as 1 of 3, while their brewing-jug graduations are 2 of 4 and 2 of 6. `pictureJug` (`:24-35`) is module-private.
@@ -43,10 +49,10 @@ Both parts are optional. Nothing is deducted, nothing is locked and no answer is
 
 | Can change without editing rules | Fixed by rules |
 | --- | --- |
-| Day-1 orders (derived from `SITES` recipes) and the morning changes (`content/jug.json`) | Jug of 12 units with 5 of headroom, so the frame is 17 |
+| Day-1 orders from the pinned recipes and morning changes in `content/jug.json` | Each order must allow whole marks on its own jug and the 12-unit scale. Fit both largest strips in the 17-unit frame. |
 | Neighbour lines, the morning greeting for each chosen site, Pip's prompts | At most two strips per stack, with **different site ids**, bottom up, both always visible. Two different sites may share a height |
 | Which neighbour the demonstration uses (default ¼ + ¾) | `exact` = 12, `short` < 12, `over` > 12. An order that is not a whole number of twelfths is left off the board |
-| Supper orders that offer the beat, Ember's reason, the oven words | Total puffs stay the same unless the player adds or takes one (`scoop`, `move`, `serve` unchanged). Quick fill always terminates |
+| Supper orders that offer the beat, Ember’s reason, the oven words | During a regrouping, count plates **and** tray. Only lighting the oven can increase the total, once by one. Every other edit transfers existing puffs. |
 | Placement of answer choices for each case (§6.2) | No timers, no auto-help, nothing deducted, no correctness saved |
 
 ## 4. Part A · One jug — interaction contract
@@ -80,8 +86,8 @@ Each strip shows its site's **brewing-jug graduations** (2, 4, 3, 4 or 6 marks) 
   - **1 strip — alone.** **We need another trip** is enabled. **Pour** and **Carry** stay disabled.
   - **2 strips with different site ids — pair.** **Pour** is enabled. **We need another trip** is disabled. **Carry** is enabled only after a Pour with `exact` or `short`.
 - **Stack.** Tap or drag a strip into the plain jug and it sits at the bottom. A second, different strip sits on top. A strip already in the jug is greyed in the tray and cannot be added again. **Every input method rejects a duplicate site id**: tap, drag, Enter/Space and the bar's below/above slots all go through `add` (§5), which returns the stack unchanged, and the status says “The barn's order is already in the jug.” Two *different* sites with the same height (barn 6 + baker 6) are accepted. Each placed strip has a **Take off** control, and **Start over** clears both. Any change to the stack clears the Pour result. Changing is free and unlimited, and pointing counts as playing.
-- **Reading.** With two strips, Pip asks “What will the water do?” and waits. The player can tap **Pour** or keep changing. Pour shows one of three outcomes: exact (brim line glows, “Right to the brim!”), short (dashed outline of the gap, “Room for N more”), or over (top strip sticks out N units above the rim with drops, “Splash! N over”). **For a two-strip pair, no total, gap or spill is shown, spoken or written to a status region before Pour** (§8; the player-requested alone probe below is explicitly exempt).
-- **Split first (voluntary).** A **Bar** button lays a movable bar across the empty jug. Its top edge steps by one unit from 1 to 11 (buttons ▲▼, arrow keys or drag). The player picks one order for below and one for above the edge, with the same duplicate rule. The bar is offered only as a button. **It never appears or changes because of undo speed, the number of attempts or time.** An undo can be an experiment.
+- **Reading.** With two strips, Pip asks “What will the water do?” and waits. The player can tap **Pour** or keep changing. Pour shows one of three outcomes: exact (brim line glows, “Right to the brim!”), short (dashed outline of the gap, “Room for N more”), or over (top strip sticks out N units above the rim with drops, “Splash! N over”). For a two-strip pair, the shapes are visible for estimation. Withhold the calculated total, gap and spill from copy, speech and status before Pour (§8; the player-requested alone probe below is explicitly exempt).
+- **Split first (voluntary).** A **Bar** button lays a movable bar across the empty jug. Its top edge steps by one unit from 1 to 11 (buttons ▲▼, arrow keys or drag). Pick the lower order first, then the upper one. The bar records a prediction. It never filters or snaps orders to fit. The stack always grows from the base. On Pour, show where the lower order actually ends compared with the bar. A misplaced bar never blocks Carry. The bar is offered only as a button. **It never appears or changes because of undo speed, the number of attempts or time.** An undo can be an experiment.
 - **Alone probe.** With one strip in the jug, **We need another trip** is a valid answer, never a failure. Tapping it shows Pip's line for that strip and two choices, **Another trip** and **Keep looking**. For the magpie alone: “Nine up, three spaces left. Is any order three?” If a filler exists (for example the barn alone, where the baker fits): “Six up, six spaces left. Two trips works too. Could one more order fit?” **Keep looking** returns to the stack unchanged. **Another trip**: for the magpie, Pip replies “Right, nobody asks for three. Two trips!”; for a strip with a filler, “Two trips it is.” Either way the chosen-neighbour step follows with that one neighbour (§4.5). No answer is marked wrong.
 - **Carry.** Available after a Pour with `exact` or `short`. Strips are demands, not deliveries (`one-jug-trial.md:21`), so a short stack still fills both orders in full and the jug has room to spare. Exact: “Both orders fit. Right to the brim!” Short: “Both orders fit. {gap} spaces left.” (for example 10/12: “Both orders fit. Two spaces left.”). Copy never says that anyone gets less. An `over` stack cannot be carried until changed. That's the physical rule of the rim, not a penalty.
 
@@ -97,13 +103,13 @@ Each strip shows its site's **brewing-jug graduations** (2, 4, 3, 4 or 6 marks) 
 2. **After Another trip with a single strip** (§4.3), Pip asks the same question and shows that one neighbour's portrait plus **Not now**. This is the only route by which the magpie (`shopB`) can be chosen, because every Day-1 and morning pair containing it overflows (smallest 9 + 4 = 13, §5.1–§5.2).
 3. Only an explicit portrait tap writes `round.trip = {site, morning: false}` and then calls `farms.changed()` immediately (§9). **Not now** writes nothing.
 4. When the player next uses **Sleep until morning** (`advanceDay(..., 'dusk')` in `valley.mjs` `make()`), the host sets `trip.morning = true` before `farms.changed()`. That is the only new host hook in `make()`.
-5. **Morning access rule.** Whenever the jug opens with `round.trip?.morning === true`, the chosen neighbour greets the player first (content line for each site, below) and the jug shows the **morning board**. **Yesterday's orders** switches to the Day-1 board and **Today's orders** switches back. Switching boards writes nothing and leaves `trip.morning === true`, so both boards stay available on every open for as long as `trip.morning === true`.
+5. **Morning access rule.** Whenever the jug opens with `round.trip?.morning === true`, the chosen neighbour greets the player first (content line for each site, below) and the jug shows the **morning board**. **Yesterday's orders** switches to the Day-1 board and **Today's orders** switches back. Switching boards writes nothing and leaves `trip.morning === true`, so both boards stay available on every open for as long as `trip.morning === true`. Switching clears the current stack, bar, probe and result, and announces the new board. Never silently recalculate a draft against different requests.
 6. **A new choice schedules a fresh overnight wait.** Choosing a neighbour on either board replaces `trip` with `{site, morning: false}`. The board on screen stays until the jug closes. From the next open, the jug shows the Day-1 board with no greeting until the next *Sleep until morning*, when the newly chosen neighbour greets the player. There is no permanent access to the morning board across a new choice. Nothing ever needs deleting.
 7. On a temporary farm the choice lasts for the open visit only. The morning greeting appears if the player sleeps within the same visit. Copy never promises a return after reload, following `loft.mjs:247`. A trip-only temporary visit still triggers the Library backup offer (§9).
 
 | Chosen | Morning line (content) | Their new situation |
 | --- | --- | --- |
-| `barn` | “Same order for me. But yesterday's partner changed!” | Baker no longer fits, otter now does (6 + 6) |
+| `barn` | “Same order for me. But yesterday’s partner changed!” | Baker now leaves two spaces. Otter fills the jug with the barn (6 + 6) |
 | `shopA` | “Only one of three today.” | Now 4. The cottage fits (4 + 8) |
 | `cottage` | “Same as yesterday. Did the otter change?” | Otter no longer fits, baker now does (8 + 4) |
 | `shopB` | “Still three of four!” | Still another trip, because nobody asks for three |
@@ -121,7 +127,7 @@ Two orders change and three stay. These are lesson content and never touch `SITE
 | Magpie `shopB` | 3 of 4 | 3 of 4 | 9 |
 | Otter `boat` | 2 of 6 | **3 of 6** (`[1,2]`, jug 6) | **6** |
 
-**Why this board.** Both Day-1 exact pairs fail differently: barn + baker falls 2 short, cottage + otter spills 2 over. So rote replay is visibly wrong in both directions. The new exact pairs show equivalence on one scale: ½ + 3⁄6, and ⅓ + ⅔. The largest pair is still 17, so the frame is unchanged. The magpie still needs another trip for a stable reason (nothing is 3/12). The cottage's filler changes (from otter to baker), while the magpie remains the only unfillable order. No exact pair repeats the ¼ + ¾ demonstration.
+**Why this board.** The two Day-1 exact pairs change in different ways: barn + baker falls 2 short, cottage + otter spills 2 over. The first is still deliverable. The second needs a different plan. The new exact pairs show equivalence on one scale: ½ + 3⁄6, and ⅓ + ⅔. The largest pair is still 17, so the frame is unchanged. The magpie still needs another trip for a stable reason (nothing is 3/12). The cottage's filler changes (from otter to baker), while the magpie remains the only unfillable order. No exact pair repeats the ¼ + ¾ demonstration.
 
 ## 5. `dist/world/jug-core.mjs` (planned, renderer-free)
 
@@ -131,10 +137,10 @@ Imports nothing. Board data comes from the caller, following 620 §3, and ids ar
 export const RIM = 12, HEADROOM = 5;
 // [parts, whole] → height in twelfths, or null if not whole twelfths.
 export function height([parts, whole]) {}
-// orders: [{site, water:[p,w], jug}] → [{site, marks, jug, units}], dropping null heights.
+// Keep positive demands up to a full jug, with integral marks on both scales. Reject invalid denominators.
 export function board(orders) {}
 // stack: [] | [site] | [site, site], bottom first. Returns a new stack, or the SAME array when
-// site is already in the stack, the stack is full, or slot (0 below / 1 above, bar only) is taken.
+// site is already present, the stack is full, or an explicit slot differs from stack.length (bottom first).
 export function add(stack, site, slot) {}
 export function mode(stack) {}      // → 'idle' (0) | 'alone' (1) | 'pair' (2 distinct ids)
 // units: one or two heights, bottom first.
@@ -207,7 +213,7 @@ The spare jug is `board([{site:'demo-a', water:[1,4], jug:4}, {site:'demo-b', wa
 Let `next = anotherTable(served.order)`: `{guests: 2, bites: 3}` for 3×2, `{guests: 3, bites: 4}` for 4×3.
 
 1. After **Toasty!**, **Ember needs a plate** appears. It's optional, and **Next** and close stay where they are.
-2. **Entering the strip.** Tapping it creates `strip = liftPlate(served.plates)`. **The puffs don't move.** The array is unchanged and only the role of the last index changes: it becomes Ember's tray. Everything visible derives from `next`, never from literals:
+2. **Entering the strip.** Tapping it creates `strip = liftPlate(served.plates)`. Copy the served counts, leaving the original draft untouched. Only the role of the final index changes: it becomes Ember's tray. Everything visible derives from `next`, never from literals:
    - guests re-seat with `stage.seat(next.guests, -1)` and the cream-face buttons are rebuilt from its return value, as in `fresh()` (`counter.mjs:137-145`);
    - the title is `onePuff(next.bites) + ' each'` (“3 puffs each”, “4 puffs each”), the order sample is `puff.repeat(next.bites)` and its label is `dishes(next.guests) + ', ' + onePuff(next.bites) + ' each'`;
    - `#counter-spots` shows only `guests(strip)`. Ember's tray is a separate button, `#ember-tray` (“Ember’s tray, N puffs”), outside `#counter-spots`;
@@ -216,22 +222,30 @@ Let `next = anotherTable(served.order)`: `{guests: 2, bites: 3}` for 3×2, `{gue
 3. **Oven question.** Before anything moves, Ember asks “Does the oven need lighting?” with two supplied choices. Their order is fixed by case and is the same every time that case is shown, including after **Practice** and **Back**:
    - 3×2 → 2×3: **We have enough**, **Light the oven**;
    - 4×3 → 3×4: **Light the oven**, **We have enough**.
-   In both cases the total already equals `next.guests × next.bites`, so the fitting choice moves from first to second position (`AGENTS.md:13`). The question is **one-shot per strip**. It is dismissed for good by either choice or by the player's first edit (a tray move, plate move, scoop, take back, **Fill plates**) or the first **Ring**. Moving counts as answering by doing. Hear, Practice and Back do not dismiss it. A new strip (after **Leave it** and a fresh **Ember needs a plate**) asks again.
+   The original supply exactly fills the new order. The choice to bake leaves one spare if the guests get their shares. The two choices swap positions between cases. Dismiss the oven question after either choice, the first successful transfer, **Fill plates** or **Ring**. Selecting a tool, refusing a transfer, Hear or a trip to Practice leaves the question alone. An open strip can never reopen a dismissed question.
 4. **We have enough**: “Let’s see!” Nothing moves for the player.
-   **Light the oven**: `bake(strip)` (`scoop(dishes, trayIndex, 1)`). If it returns a new state, Ember bakes **one** extra puff onto the tray and says “One more, just in case.” If it returns the same state (the tray is already at `scoop`'s 5-puff cap), nothing is announced as baked. Ember says “My tray is full already,” and the question is still dismissed. With today's orders the tray holds 2 or 3 when the question is shown, so the cap can only arise from changed content. Lighting the oven is never treated as wrong. Whether the extra puff lands on a plate decides the bell.
-5. **Moving puffs.** Tray → plate or plate → plate. Plate → tray is not offered. The existing tools (single, double, take back, share) work on the guest plates.
-   - **Tap:** tap `#ember-tray` (it shows `aria-pressed="true"`), then a guest plate.
-   - **Drag:** the tray gets its own `pointerdown` handler. The existing selector (`:322-330`) does not include it, and `targetAt` (`:289-291`) still finds guest plates as drop targets.
-   - **Keyboard:** focus the tray, press Enter, then focus a plate and press Enter.
-   - The tray selection is its own flag, never a `sourcePlate` index into `targets.children` (`:379-418`).
-   - **Animation:** a plate → plate pass calls `stage.show({plates: guests, bites, focus: to, from})` with guest indices. A tray → plate transfer **omits `from`**, so `supper-scene.mjs` draws the destination's added puff (`:606-611`) instead of indexing a non-existent guest plate at `plates[from]` (`:598`).
+   **Light the oven** adds exactly one puff to the tray via `bake`. Ember says “One more, just in case.” At the five-puff tray cap she says “My tray is full already.” Consume the question either way before handling another event. A second tap, held key or late callback cannot bake again. The decision matters when the player decides where to leave the extra puff.
+5. **Move only what exists.** For as long as the strip is open, route tool use, dragging, tapping and keyboard activation to the same strip operations. Bypass ordinary free-counter `place`, `pass`, `ring` and draft writes. Make the tray count visible throughout. After each move update the tray, guest badges, spoken state and a total that counts both, and clear stale bell feedback.
+
+   | Action | Operation | Consequence |
+   | --- | --- | --- |
+   | Tap the tray then a plate, or drag from the tray | `shift(d, trayIndex, i)` | Pass one puff to this guest. |
+   | **Scoop one** or **Scoop two** on a guest | `adjust(d, i, 1)` or `adjust(d, i, 2)` | Draw the whole scoop from the tray. If only one remains, a double scoop moves nothing. |
+   | **Take one back** on a guest | `adjust(d, i, -1)` | Return one puff to the tray. |
+   | **Share a puff**, then two plates, or drag plate to plate | `shift(d, from, to)` | The tray stays as it was. |
+   | Share from a plate to the tray, or drag plate to tray | `shift(d, i, trayIndex)` | Same return as **Take one back**. |
+
+   - Enter or Space on the same controls mirrors taps. The tray button accepts drops in strip mode. A selected source takes precedence over the current scoop. Choosing a tool cancels the source. Keep the tray selection outside the guest-only `targets.children` indices. A pointer release commits at most one action. Ignore the duplicate click.
+   - If a source is empty or a destination would exceed five, show the reason and leave the entire batch in place. A drop outside, cancelled drag or same-dish pass cancels selection without changing the counts. On rotation or lost capture, discard the drag.
+   - Animate a guest pass with guest indices for both `focus` and `from`. For tray transfers omit `from` and focus the affected guest. The tray is never a seat in `supper-scene.mjs`. Keep a two-puff transfer atomic in the picture as well as the counts.
+
 6. **Ring** checks only the guest plates (`ring(strip, next.bites)`). It never calls `remember()` or `farms.changed()`, so `round.supper` keeps what the 3×2 or 4×3 bell already wrote. Replies reuse `supper.json` strings with `{bites: next.bites}`: `empty`, `short` (or `sameShort` when the guest plates are alike, e.g. “We have 2 each. We need 3 each.”), `over`, `uneven` and `served`. The plate number comes from the guest plates only. One new string, `spare`, is appended at a served bell with puffs left on the tray: “A spare for Ember!”
-7. **Fill plates** (Ember's quick fill, the free-counter counterpart of `together`) calls `fillFromTray(strip, next.bites)` (§6.3). It moves tray puffs onto short guest plates and stops when the tray is empty **or** no guest plate is short. If the tray runs out, the plates stay short and the picture shows it. It's visible and the player can still change it before ringing. It never lights the oven or adds a puff.
-8. **Leaving.** **Leave it** closes the strip and restores the served table exactly: `stage.seat(served.order.guests, -1)` with rebuilt faces, `draft = [...served.plates]`, the original title, sample and plate row, the served reply, and the **Ember needs a plate** offer. **Next** and × close the strip as they close the table today. None of these writes anything. `fresh()` and `clear()` reset `served` and `strip`.
+7. **Fill plates** calls `fillFromTray(strip, next.bites)` (§6.3). It uses the tray only. For example, with guest plates 4 and 2 and an empty tray, nothing moves. Ember says “The tray is empty. Can one guest share?” The player may pass between plates or move a puff back to the tray. If the guests already have enough, leave any spare where the player can see it.
+8. **Leaving or resetting.** **Leave it** ends the attempt. Restore the original served order, guest seats and buttons, draft copied from `served.plates`, title, sample, served reply and **Ember needs a plate** offer. Focus that offer. A new attempt always starts with the original six or twelve puffs and a fresh question. A baked spare belongs only to the previous attempt. **Next** moves to the next ordinary order. × or Escape outside Practice closes the counter. On each transition clear the drag, selected source, pending animation, strip controls and practice state. `fresh()` and `clear()` also discard the offer snapshot on table or farm change. Nothing here changes the farm.
 
 ### 6.3 `dist/world/regroup-core.mjs` (planned)
 
-`supper-core.mjs` stays byte-identical. The new module imports only `move`, `scoop`, `serve` and `anotherTable` from it. A state is `{dishes, guests}`: guest plates followed by one tray, so the tray is always `dishes[guests]`.
+Keep the ordinary `supper-core.mjs` rules. Import its `move`, `scoop`, `serve` and `anotherTable` for a local state `{dishes, guests}`. The last dish is always the tray at index `guests`. Each dish holds 0–5 whole puffs. Never mutate the input or its dishes.
 
 ```js
 export function offers(order)              // anotherTable(order) when its guests === order.guests - 1, else null
@@ -240,11 +254,13 @@ export function guests(state)              // state.dishes.slice(0, state.guests
 export function tray(state)                // state.dishes[state.guests]
 export function total(state)               // sum of all dishes, tray included
 export function shift(state, from, to)     // move(dishes, from, to); the SAME state object if move returned the same array
-export function adjust(state, i, amount)   // scoop on guest plate i (i < guests); the SAME state if refused
+export function adjust(state, i, amount)   // tray ↔ guest transfer, amount in {-1,1,2}, atomic
 export function bake(state)                // scoop(dishes, guests, 1); the SAME state if refused (cap)
 export function ring(state, bites)         // serve(guests(state), bites)
 export function fillFromTray(state, bites) // see below; never adds a puff, always terminates
 ```
+
+For `adjust`, reject unknown amounts and non-integer or out-of-range guest indices. For positive amounts the source is the tray and the target is plate i. Reverse these for −1. If the source holds fewer than the requested amount or the destination lacks space for all of it, return the same state. Otherwise call `shift` once per puff and commit only the final state. The sole direct call to `scoop` in this strip is `bake`. The presenter owns the one-shot question. A successful bake starts a seven- or thirteen-puff supply. No other operation creates or discards a puff within an attempt.
 
 `fillFromTray` loops: if `tray(state) === 0`, stop. Find the first guest index `i` with `dishes[i] < bites`; if there is none, stop. Let `after = shift(state, guests, i)`; if `after === state`, stop. Otherwise continue from `after`. Each continuing step lowers the tray by exactly one, so the loop runs at most five times.
 
@@ -257,23 +273,27 @@ export function fillFromTray(state, bites) // see below; never adds a puff, alwa
 | Tray → 1 | `shift(d, 2, 0)` | 3, 2, 1 | 6 | `short` |
 | Tray → 2 | `shift(d, 2, 1)` | 3, 3, 0 | 6 | **`served`** (3×2 = 2×3 = 6) |
 | Pass | `shift(d, 0, 1)` | 2, 4, 0 | 6 | `uneven` |
-| Take one away | `adjust([3,3,0], 0, -1)` | 2, 3, 0 | 5 | `short` |
+| Take one back | `adjust([3,3,0], 0, -1)` | 2, 3, 1 | 6 | `short` |
+| Double refused | `adjust([2,3,1], 0, 2)` | 2, 3, 1 | 6 | `short`, same state |
+| Scoop one | `adjust([2,3,1], 0, 1)` | 3, 3, 0 | 6 | `served` |
+| Scoop two | `adjust([2,2,2], 0, 2)` | 4, 2, 0 | 6 | `uneven` |
 | Quick fill, no oven | `fillFromTray([2,2,2], 3)` | 3, 3, 0 | 6 | `served` |
 | Oven | `bake([2,2,2])` | 2, 2, 3 | 7 | `short` |
 | Quick fill after oven | `fillFromTray([2,2,3], 3)` | 3, 3, 1 | 7 | `served`, plus `spare`. Stops with tray 1 because no plate is short |
 | Quick fill, nothing short | `fillFromTray([3,3,1], 3)` | 3, 3, 1 | 7 | same state returned, no loop |
 | Oven puff, added | `shift([3,3,1], 2, 0)` | 4, 3, 0 | 7 | `over` |
-| Tray runs out | `fillFromTray([1,3,1], 3)` | 2, 3, 0 | 5 | `short` |
+| Tray runs out | `fillFromTray([1,4,1], 3)` | 2, 4, 0 | 6 | `uneven` |
+| Recover by sharing | `shift([2,4,0], 1, 0)` | 3, 3, 0 | 6 | `served` |
 | Oven at cap (content guard) | `bake([3,3,5])` | 3, 3, 5 | 11 | same state, no bake announced |
 
 **4×3 → 3×4 (bites 4; tray is index 3).** `liftPlate([3,3,3,3])` → 3, 3, 3, **3**, total 12 = 3 × 4, `sameShort`. Three tray moves → 4, 4, 4, 0, `served`. `fillFromTray([3,3,3,3], 4)` → 4, 4, 4, 0. `bake` → 3, 3, 3, 4, total 13, then `fillFromTray` → 4, 4, 4, 1, `served` plus `spare`.
 
-Total is unchanged by every `liftPlate`, `shift` and pass, compared with the total immediately before it. Only `adjust` (taking one away, or adding one or two with the single/double scoop) and `bake` (adding one puff) change it.
+**Twelve-puff variation.** From `[3,3,3,3]`, scoop two onto the first plate → `[5,3,3,1]`. Fill from the tray → `[5,4,3,0]`. Ring says `uneven`. The player can pass directly from plate 1 to plate 3, or return one from plate 1 to Ember and give it to plate 3. Both reach `[4,4,4,0]`. If the oven was lit before scooping, the same scoop and fill lead to `[5,4,4,0]` and `over`. Return one from plate 1 for `[4,4,4,1]` and a spare. An attempt to bake at the cap in the table above tests the helper only. The live prompt never starts at that cap.
 
 ## 7. Separate demonstration and help contract
 
-- **Preservation.** No help changes the player's attempt. The spare jug and the supper practice tray are separate state. Deep-equal checks (§5.3, §12) cover the jug stack, bar, Pour result, live dishes, tray, seated guests, the oven question's state and its choice order.
-- **Supper practice** follows 658: **Help** inside the strip opens a **Practice** tray with a visibly different look. It shows two plates of one, lifts one, and the remaining plate takes both (`liftPlate([1,1])` → one guest plate plus tray 1, then `shift(d, 1, 0)` → `[2, 0]`). These are small numbers, not the live answer. **Back** or Escape restores the live strip, focus, order words and, if still open, the oven question with the same choice order.
+- **Preservation.** No help changes the player's attempt. The spare jug and the supper practice tray are separate state. Deep-equal checks (§5.3, §12) cover the jug stack, bar, Pour result, live dishes, tray, seated guests, the oven question's state and its choice order. Include the chosen tool, any tapped source, last bell feedback and total. Cancel in-flight drags before opening Practice. Route all input while it is open to the example alone. Leaving the strip, closing the counter or changing the table or farm discards the attempt.
+- **Supper practice** follows 658: **Help** inside the strip opens a **Practice** tray with a visibly different look. It shows two plates of one, lifts one, and the remaining plate takes both (`liftPlate([1,1])` → one guest plate plus tray 1, then `shift(d, 1, 0)` → `[2, 0]`). These are small numbers, not the live answer. **Back** or Escape restores the live strip, focus to Help, order words and, if still open, the oven question with the same choice order.
 - **Asked, not pushed.** Show me asks before demonstrating. No hint, bar or demonstration appears because of time, repeated undo, a short or over Pour, or a wrong bell.
 - **No spoilers before the prediction.** For a two-strip jug pair, totals, gaps and spills are not shown, spoken or written to `role="status"` before Pour (the player-requested alone probe in §4.3 is explicitly exempt because the player asked about one strip's remaining room). In the supper strip, **What if?** is hidden (§6.2), so the filled `next` table cannot appear before the oven question. A **What if?** replay used *before* **Ember needs a plate** is existing behaviour. The observer records it (§12).
 - **Aided ≠ unaided.** Nothing saved distinguishes or credits either one. Copy never says “by yourself”. A supplied grouping (**Fill plates**, demonstration) is not evidence of independent work (658). The private observer playtest sheet, not the game, records any prior **What if?** replay, demonstration, supplied fill, or unknown prior exposure, and when it happened.
@@ -281,7 +301,7 @@ Total is unchanged by every `liftPlate`, `shift` and pass, compared with the tot
 ## 8. Presentation, accessibility and offline
 
 - **Targets.** Every strip, jug, bar step, tray, plate and choice is at least 44 × 44 CSS px, with visible focus.
-- **Three ways for every move.** Jug: drag strip → jug, tap strip then tap jug, or Enter/Space on a focused strip (it goes to the next free slot). All three, plus the bar slots, use `add`, so a duplicate site is refused the same way everywhere (§4.3). Each placed strip has a **Take off** button. The bar has ▲▼ buttons and arrow keys, and is exposed as a `slider` with `aria-valuenow` 1–11 and the text “Bar at 6 of 12”. Supper: tap tray then plate, drag tray → plate, or Enter on the focused tray then Enter on a focused plate (§6.2 step 5).
+- **Three ways for every move.** Jug: drag strip → jug, tap a strip to place it, or Enter/Space on a focused strip (it goes to the next free slot). All three, plus the bar slots, use `add`, so a duplicate site is refused the same way everywhere (§4.3). Each placed strip has a **Take off** button. The bar has ▲▼ buttons and arrow keys, and is exposed as a `slider` with `aria-valuenow` 1–11 and the text “Bar at 6 of 12”. Supper: tap tray then plate, drag tray → plate, or activate the focused tray and plate with Enter or Space (§6.2 step 5).
 - **Text for every picture.** Strips read “Barn, 1 of 2, 6 of 12 high”. **Before Pour** the stack reads only the names (“Barn and otter in the jug. What will the water do?”). **After Pour** it adds the result (“10 of 12, room for 2”, “2 over the rim”, “Right to the brim”). The tray reads “Ember’s tray, N puffs”. Exact, short and over each have a shape cue that works without colour: brim line, dashed gap outline, drops above the rim. Each also has a `role="status"` sentence, written only after Pour. Every spoken line (Hear, Pip, Ember, morning greeting) is also on screen.
 - **Still and quiet.** With reduced motion (`scene.still.matches`, as at `cauldron.mjs:595`) every pour and pass draws its final frame (t = 1). Mute (`data-mute-world`) silences everything, and the visuals carry the meaning on their own.
 - **Layouts.** At 320 and 390 CSS px wide, the two jug outlines sit side by side above a two-row strip tray, and the bar controls sit under the jug. Exits wrap to a final row and never scroll out of reach. At 820 px and wider the strip tray sits beside the jugs. Supper uses the existing counter layout, with `#ember-tray` as one extra button under the plates.
@@ -316,9 +336,9 @@ Total is unchanged by every `liftPlate`, `shift` and pass, compared with the tot
 - An older build loading a newer farm keeps `trip` locally through `...previous`, and its own export drops it.
 - No correctness, pair, attempt or help flag is stored. The only stored data is a site id and a boolean, so there is no free text and no personal data (Spec 49 §5 item 7).
 
-**Temporary farms and copy preview.** `round.trip` lives in memory for the visit. `farms.changed()` doesn't persist it. No reload promise. `visitNeedsCopy` (`farm-panel.mjs:387-394`) adds `round.trip` to its list, so `library-door.mjs:21-26` offers a backup copy for a temporary visit whose only change is a chosen neighbour. `progressPreview` (`farm-panel.mjs:40-62`) also includes a valid `progress.trip` (for example `'a water trip planned'`) in its `objects` list so a trip-only backup copy does not report “No progress in this town.” on restore.
+**Temporary farms and copy preview.** `round.trip` lives in memory for the visit. `farms.changed()` doesn't persist it. No reload promise. `visitNeedsCopy` (`farm-panel.mjs:387-394`) adds `round.trip` to its list, so `library-door.mjs:21-26` offers a backup copy for a temporary visit whose only change is a chosen neighbour. `formatProgressPreview` (`farm-data.mjs`, imported as `progressPreview` by the farm panel) also includes a valid `progress.trip` (for example `'a water trip planned'`) in its `objects` list so a trip-only backup copy does not report “No progress in this town.” on restore.
 
-**Zero-field fallback.** If review prefers no new field: the chosen neighbour and `morning` live only in jug module memory, under the same access rule (§4.5 steps 5–6). The morning board appears after a *Sleep until morning* in the same page session, and is otherwise reachable as **Another morning** after any carry or another trip. Test 5 then becomes “later” (§10). No `farm-data.mjs` or `farm-panel.mjs` change.
+**Zero-field fallback.** If review prefers no new field: the chosen neighbour and `morning` live only in jug module memory, under the same access rule (§4.5 steps 5–6). The morning board appears after a *Sleep until morning* in the same page session, and is otherwise reachable as **Another morning** after any carry or another trip. Test 5 then becomes “later” (§10). No `farm-data.mjs` or `farm-panel.mjs` change. Clear this in-memory choice on farm change. The trip-specific persistence, backup and offline-reload tests apply only to the saved variant.
 
 **Files a build should leave untouched:** `supper-core.mjs`, `core.mjs` (`SITES`), `cauldron-core.mjs`, `first-page-core.mjs`, `valley-core.mjs`, `content/supper.json` (except one new string, `spare`), and `content/valley.json`.
 
@@ -381,11 +401,11 @@ The CSV's `prerequisite_ids` column mixes hard and soft edges (for example `mt_a
 | Fraction Notation `mt_vKcxX6iNOA` · Fractions · `scoped practice reference` | **Exception:** the jug uses no notation. “N of M” words and drawn graduations stand in for it. The Equivalent fractions claim is limited to equal heights on one visible scale. |
 | Fractions of amounts `mt_cFltwUQi-d` · Fractions · `scoped practice reference` | **Support:** no fraction of an amount is ever computed. Each strip's height is drawn, and Marks lets the player count twelfths directly. **Exception:** the topic itself (finding ¼ or ¾ of a quantity) is not taught or claimed. |
 | Fractions on a number line `mt_Kr3IyA6m-O` · Fractions · `scoped practice reference` | **Support:** the marked outline is a vertical measuring line, 0 at the base and one whole jug at the rim, with twelve equal ticks. **Exception:** it has no labelled fraction points, so Simple Fraction Sums stays *partial*. |
-| Finding halves and quarters (age 5+) `mt_g3W0mdADVu` and What Is a Half? `mt_-hTTat0mBR` · Fractions · `authored task reference` | **Support:** the barn's 1 of 2 and the demonstration's 1 of 4 and 3 of 4 show halves and quarters as equal parts of one jug. Equal sharing is supported at supper (below). |
+| Finding halves and quarters `mt_g3W0mdADVu` and What Is a Half? `mt_-hTTat0mBR` · Fractions · `authored task reference` | **Support:** the barn's 1 of 2 and the demonstration's 1 of 4 and 3 of 4 show halves and quarters as equal parts of one jug. Equal sharing is supported at supper (below). |
 | Division as equal sharing `mt_LpSuPgL31x` · Multiplication & Division · `scoped practice reference` | **Support:** it is a candidate row here. Shares are visible puffs, and `uneven` names the unequal plate. |
-| Subtraction as taking away or separating `mt_zuKAX6lcYR` · Addition & Subtraction · `scoped practice reference` | **Support:** Ember lifts a plate (separating a group), and **Take one back** removes a single puff, with the total updated on screen. **Exception:** no subtraction notation. |
+| Subtraction as taking away or separating `mt_zuKAX6lcYR` · Addition & Subtraction · `scoped practice reference` | **Support:** Ember lifts a plate (separating a group), and **Take one back** returns a single puff from a guest to the tray. The guest has one fewer while the combined total stays the same. **Exception:** no subtraction notation. |
 | Addition as combining or putting together two `mt_OvyoRo47K-` · Addition & Subtraction · `scoped practice reference` | **Support:** stacking two strips puts two amounts together in one jug. At supper the reply line shows the sum, as in `2 + 2 + 2 = 6` (`counter.mjs:105-107`). |
-| How Many in Total? `mt_dmNvjroCPT` and One-to-one counting `mt_WcfaSfVT33` · Counting & Cardinality · `not yet mapped` | **Support:** one drawn puff per count on every plate, a numeric badge on each plate and the tray, and twelve separately countable ticks under Marks. Unmodified supper regrouping totals stay between 6 and 13, and the marked jug scale has 12 ticks (overflow stacks reach 17 and free-edited supper plates can exceed 13). **Exception:** counting is supported, not taught. The jug's full / room left / over reading works without counting, so a player who cannot yet count to twelve can still play. |
+| How Many in Total? `mt_dmNvjroCPT` and One-to-one counting `mt_WcfaSfVT33` · Counting & Cardinality · `not yet mapped` | **Support:** one drawn puff per count on every plate, a numeric badge on each plate and the tray, and twelve separately countable ticks under Marks. A live regrouping has 6 or 12 puffs, or 7 or 13 after baking. Overflow stacks at the jug reach 17. **Exception:** counting is supported, not taught. The jug's full / room left / over reading works without counting, so a player who cannot yet count to twelve can still play. |
 | Multiplication as repeated addition `mt_PZ909yPrEC` (for Commutative Multiplication) | **Support:** it is a candidate row here, through the bell's `×` and `+` line. |
 
 **Soft edges inspected.** `mt_Kr3IyA6m-O` (Equivalent fractions) has the number-line support above. `mt_OvyoRo47K-` (Simple Fraction Sums) has the combining support above. Counting in 2s `mt_nvdpxAJTBG` (`authored task reference`) is not needed: puffs are counted singly. Arrays for multiplication `mt_GRWwTDZ3wD` is not used, so the commutative claim stays *weak*. Missing non-source bridge: “strips are demands, not deliveries” is taught by the carry copy (§4.3).
@@ -410,16 +430,20 @@ No upstream code, text or assets are copied, and the license layers stay as reco
 
 **Status: no playtest evidence exists.** Shipping needs recorded play and an independent review naming the head SHA.
 
+**Proposed observation for LG-97 and the Act III handoff.** Offer the paper trial first. Repeat on the candidate build before shipping. Keep the choice to leave visible and avoid directing the first move. Once the player has a natural stopping point, watch whether they start a different plan on their own or ask to return. Record what they tried, what changed and whether they revised it. A required retry, an accidental reopening, complying with “try another” or following the demonstration is not voluntary replay. A player who used Help can still later choose to replay. Keep that observation distinct from unaided reasoning.
+
+Record only anonymous observations on the private sheet with the version, fresh or returning context, prior support, first choice, consequence, spontaneous return or exit, and any prompt before the return. Keep paper evidence separate from screen evidence. If everyone only taps through or leaves, revise the opening before advancing. If the player cannot find Story, repair the exit first. Sample size and the decision to advance remain with the owner under Spec 680 §10. No timer, tracking, score or playtest assertion belongs in the farm.
+
 **Playtest questions** (from the trial, kept on the private observer sheet, never in the game):
 
 1. Do a fresh player and a returning player discover the job unprompted?
 2. Once a pair is down, can they say what the water will do before Pour?
-3. After barn + otter (2 short), do they keep one order and swap the other?
+2. Once a pair is down, observe any spontaneous prediction. If you ask what the water will do, record the prompt. Reserve the specific cases below for after the free-play observation.
 4. After Pip's “both fit” (otter + magpie), do they try it, see 1 over, then try the magpie alone and accept another trip?
 5. Was the spare example used, and was that before or after the magpie question?
 6. Do they predict, revise or replay voluntarily, or cycle through pairs? If they cycle, try the bar invitation on a fresh run, and change its placement if missed.
-7. The next morning, does the chosen neighbour's greeting register? Do they replay a Day-1 pair, and what do they do when it fails?
-8. At supper, before moving anything, what do they answer to the oven question? Do they move tray puffs or reach for **Fill plates**?
+6. Do they predict, revise or replay voluntarily, or cycle through pairs? If they cycle, try the bar invitation on a separate run. Record it as prompted. If they leave, let them.
+7. The next morning, does the greeting register? What happens if they revisit a Day-1 pair that now leaves room or spills?
 9. Did they open **What if?**, Help or a demonstration, or use **Fill plates**, before the oven question? Is earlier exposure unknown (for example a returning player)? Record each with its time.
 10. Do they find Story and Map without help? Do any leave, and when?
 
@@ -440,12 +464,12 @@ No upstream code, text or assets are copied, and the license layers stay as reco
   - `offers` is non-null for `{3,2}` and `{4,3}` and null for `{2,2}` and `{2,3}`.
   - `fillFromTray` terminates and returns the same state for `[3,3,1]` (bites 3), and `bake` returns the same state at the tray cap.
   - `supper-core.mjs` exports unchanged.
-  - **Conservation:** in each 3×2 and 4×3 sequence, including the 7-puff and 13-puff oven states, every `liftPlate`, `shift` and `fillFromTray` keeps `total` equal to the total immediately before it.
+  - **Conservation:** exercise all legal distributions with two guests and a tray totalling 6 or 7, and three guests and a tray totalling 12 or 13. For each trial compare every single, double, return, pass and quick fill with independent count arithmetic. Require unchanged total, bounded dishes, and no mutation. Reject partial doubles, self-passes, missing sources, invalid indices and full destinations without changing object identity. Include the tray cap for a return as well as for baking. Check that only a successful bake adds one.
 - **Farm** (`test/world-farm-checks.mjs`):
   - Load farms with no `trip`, a valid `trip`, a `trip` without `morning` (reads `morning: false`), and a damaged `trip` (`morning: 'yes'`, unknown site). All open, and the damaged ones read absent.
   - `applyRound` keeps `trip` across unrelated saves and replaces it on a new choice.
   - Switching farm A (with trip) to farm B (without) leaves `round.trip` undefined.
-  - `makeCopy` then `previewCopy` round-trips the field, and `progressPreview` describes a trip-only farm rather than reporting “No progress in this town.”.
+  - `makeCopy` then `previewCopy` round-trips the field, and `formatProgressPreview` describes a trip-only farm rather than reporting “No progress in this town.”.
   - `readableProgress` is unchanged.
   - `visitNeedsCopy()` is true on a temporary farm whose only change is `round.trip`.
 - **Browser, Chromium — jug** (`test/world-cauldron-browser.py`, `test/world-valley-browser.py`):
@@ -463,8 +487,9 @@ No upstream code, text or assets are copied, and the license layers stay as reco
   - **Offer lifecycle:** serve 3×2 and **Ember needs a plate** appears. Edit a plate and it disappears. Serve 2×2 and 2×3: no offer.
   - **3×2 no-oven trace:** fresh strip → two seats, “3 puffs each”, choices in the order **We have enough**, **Light the oven** → **We have enough** → tray → plate 1, tray → plate 2 (each tray transfer omits `from` and plays an added-puff animation per `supper-scene.mjs:538,607`, with no console error) → Ring `served`, no spare. Then pass plate 1 → 2 (pass animation) → `uneven`. Then Practice → Back: strip, oven state and choice order unchanged. Then **Leave it**: three plates of two and the served reply restored, and `round.supper` unchanged.
   - **3×2 oven trace** (separate fresh strip): **Light the oven** → “One more, just in case”, tray 3 → **Fill plates** → 3, 3, tray 1, and the page stays responsive → Ring `served` plus “A spare for Ember!” → tray → plate 1 → Ring `over`.
-  - **One-shot oven:** in a fresh strip, move a puff first. The question disappears and does not return in that strip.
-  - **4×3 → 3×4 trace:** three seats, “4 puffs each”, **Fill plates** label, choices in the order **Light the oven**, **We have enough**, and the same order after Practice → Back. Three tray moves (tap, drag, keyboard), then `served`. A fresh strip with **Fill plates** gives `served`.
+  - **One-shot oven:** select a tool, refuse a move, try Help and return. The question remains. Make a successful move, then check it stays dismissed across Practice. Repeat with a bell and with **Fill plates** as the first action. Rapid oven activation can add only one puff.
+  - **Reversal and reset:** take one back from a served guest, verify the tray gains one, try the refused double, then restore the guest by single scoop. Repeat by dragging a guest puff to the tray and tapping it back. Cancel a drag and check counts. Open Practice with a source selected, then Back and check source, tool, feedback, counts and focus. Leave after baking, start again and verify the original total. Next, close, reopen and switch farms without a stale offer, drag or oven flag.
+  - **4×3 → 3×4 trace:** three seats, “4 puffs each”, **Fill plates** label, choices in the order **Light the oven**, **We have enough**, and the same order after Practice → Back. Three tray moves (tap, drag, keyboard), then `served`. A fresh strip with **Fill plates** gives `served`. Repeat the twelve- and thirteen-puff traces in §6.4 with a double, fill, share or return. Check totals on every move and that both correction routes work.
   - **What if?** and **Last table** are hidden throughout the strip.
   - `round.supper` and farm writes are unchanged by every strip action.
 - **Browser, Chromium — regressions:**
