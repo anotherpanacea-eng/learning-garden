@@ -61,7 +61,7 @@ try {
   assert.equal(escapedCopy.ok, false);
   assert.ok(escapedCopy.errors.some(e => e.includes('Child-copy review candidates')));
 
-  // 6. Extra strings*.json catalog discovered automatically
+  // 6. Extra dotted and non-dotted strings*.json catalogs discovered automatically
   writeFileSync(join(tempRoot, 'dist/world/content/strings.en.json'), realMainStrings);
   const extraPath = join(tempRoot, 'dist/world/content/strings.extra.en.json');
   writeFileSync(extraPath, '{"extra.blank": "   "}\n');
@@ -70,7 +70,37 @@ try {
   assert.ok(extraCatalog.errors.some(e => e.includes('strings.extra.en.json')));
   rmSync(extraPath);
 
-  // 7. Missing required runtime module (narration.mjs)
+  const nonDottedPath = join(tempRoot, 'dist/world/content/strings-extra.en.json');
+  writeFileSync(nonDottedPath, '{"extra.esc": "\\u0070rovenance"}\n');
+  const nonDottedCatalog = await auditWorldVoices(tempRoot);
+  assert.equal(nonDottedCatalog.ok, false);
+  assert.ok(nonDottedCatalog.errors.some(e => e.includes('strings-extra.en.json')));
+  rmSync(nonDottedPath);
+
+  // 7. Missing or non-function cauldron-core.mjs exports
+  const cauldronCorePath = join(tempRoot, 'dist/world/cauldron-core.mjs');
+  const realCauldronCore = readFileSync(cauldronCorePath, 'utf8');
+  writeFileSync(cauldronCorePath, 'export const CauldronRound = null; export const nextStep = 123;\n');
+  const badCauldron = await auditWorldVoices(tempRoot);
+  assert.equal(badCauldron.ok, false);
+  assert.ok(badCauldron.errors.some(e => e.includes('CauldronRound')));
+  assert.ok(badCauldron.errors.some(e => e.includes('nextStep')));
+  writeFileSync(cauldronCorePath, realCauldronCore);
+
+  // 8. Missing first-page.json or empty visits.places
+  const firstPagePath = join(tempRoot, 'dist/world/content/first-page.json');
+  const realFirstPage = readFileSync(firstPagePath, 'utf8');
+  writeFileSync(firstPagePath, '{"visits": {"places": []}}\n');
+  const emptyVisits = await auditWorldVoices(tempRoot);
+  assert.equal(emptyVisits.ok, false);
+  assert.ok(emptyVisits.errors.some(e => e.includes('visits.places')));
+  rmSync(firstPagePath);
+  const missingFirstPage = await auditWorldVoices(tempRoot);
+  assert.equal(missingFirstPage.ok, false);
+  assert.ok(missingFirstPage.errors.some(e => e.includes('first-page.json')));
+  writeFileSync(firstPagePath, realFirstPage);
+
+  // 9. Missing required runtime module (narration.mjs)
   rmSync(join(tempRoot, 'dist/world/narration.mjs'));
   const missingNarration = await auditWorldVoices(tempRoot);
   assert.equal(missingNarration.ok, false);
@@ -79,4 +109,4 @@ try {
   rmSync(tempRoot, {recursive: true, force: true});
 }
 
-console.log(`World voice readiness checks passed: live ${live.installedMp3Count} tracks / ${live.cueCount} cues / ${live.totalScriptLines} script lines + 7 negative regressions.`);
+console.log(`World voice readiness checks passed: live ${live.installedMp3Count} tracks / ${live.cueCount} cues / ${live.totalScriptLines} script lines + 11 negative regressions.`);

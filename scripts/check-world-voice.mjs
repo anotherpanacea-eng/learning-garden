@@ -70,12 +70,31 @@ export async function auditWorldVoices(root = ROOT) {
     errors.push(err.message);
   }
 
-  let SITES = [];
+  let SITES = null;
   let CauldronRound = null;
   let nextStep = null;
   try {
-    ({SITES} = await loadWorldModule(root, 'dist/world/core.mjs', tag));
-    ({CauldronRound, nextStep} = await loadWorldModule(root, 'dist/world/cauldron-core.mjs', tag));
+    const coreMod = await loadWorldModule(root, 'dist/world/core.mjs', tag);
+    if (!Array.isArray(coreMod.SITES) || !coreMod.SITES.length) {
+      errors.push('dist/world/core.mjs missing non-empty SITES array');
+    } else {
+      SITES = coreMod.SITES;
+    }
+  } catch (err) {
+    errors.push(err.message);
+  }
+  try {
+    const cauldronMod = await loadWorldModule(root, 'dist/world/cauldron-core.mjs', tag);
+    if (typeof cauldronMod.CauldronRound !== 'function') {
+      errors.push('dist/world/cauldron-core.mjs missing expected constructor "CauldronRound"');
+    } else {
+      CauldronRound = cauldronMod.CauldronRound;
+    }
+    if (typeof cauldronMod.nextStep !== 'function') {
+      errors.push('dist/world/cauldron-core.mjs missing expected function "nextStep"');
+    } else {
+      nextStep = cauldronMod.nextStep;
+    }
   } catch (err) {
     errors.push(err.message);
   }
@@ -140,58 +159,81 @@ export async function auditWorldVoices(root = ROOT) {
 
   const requiredRuntimeCues = new Set(FIRST_PAGE_STORY_CUES);
   const firstPagePath = resolve(root, 'dist/world/content/first-page.json');
-  if (existsSync(firstPagePath)) {
+  if (!existsSync(firstPagePath)) {
+    errors.push('Missing required content file: dist/world/content/first-page.json');
+  } else {
     try {
       const firstPage = JSON.parse(readFileSync(firstPagePath, 'utf8'));
-      for (const place of firstPage?.visits?.places ?? []) {
-        if (place?.id) requiredRuntimeCues.add(`ask-${place.id}`);
+      const places = firstPage?.visits?.places;
+      if (!Array.isArray(places) || !places.length) {
+        errors.push('Missing or empty visits.places in dist/world/content/first-page.json');
+      } else {
+        for (const place of places) {
+          if (typeof place?.id !== 'string' || !place.id.trim()) {
+            errors.push('Invalid visits.places entry without id in dist/world/content/first-page.json');
+          } else {
+            requiredRuntimeCues.add(`ask-${place.id}`);
+          }
+        }
       }
     } catch (err) {
       errors.push(`Malformed JSON in dist/world/content/first-page.json: ${err.message}`);
     }
   }
 
-  if (narrationMod?.requestWords && Array.isArray(SITES)) {
+  if (typeof narrationMod?.requestWords === 'function' && Array.isArray(SITES)) {
     for (const site of SITES) {
-      const spoken = narrationMod.requestWords(site);
-      if (typeof spoken !== 'string' || !spoken.trim()) {
-        errors.push(`Empty requestWords() line for site "${site.id}"`);
+      try {
+        const spoken = narrationMod.requestWords(site);
+        if (typeof spoken !== 'string' || !spoken.trim()) {
+          errors.push(`Empty requestWords() line for site "${site.id}"`);
+        }
+      } catch (err) {
+        errors.push(`requestWords() threw for site "${site.id}": ${err.message}`);
       }
     }
   }
 
-  if (guideVoiceMod?.guideCues && CauldronRound && nextStep && Array.isArray(SITES)) {
+  if (typeof guideVoiceMod?.guideCues === 'function' && typeof CauldronRound === 'function' && typeof nextStep === 'function' && Array.isArray(SITES)) {
     const recordStep = step => {
-      for (const key of guideVoiceMod.guideCues(step)) requiredRuntimeCues.add(key);
+      try {
+        for (const key of guideVoiceMod.guideCues(step)) requiredRuntimeCues.add(key);
+      } catch (err) {
+        errors.push(`guideCues() threw: ${err.message}`);
+      }
     };
-    for (const site of SITES) {
-      const round = new CauldronRound();
-      round.job = site.id;
-      recordStep(nextStep(round));
-      round.potion = true;
-      recordStep(nextStep(round));
-      round.potion = false;
-      const seen = new Set([site.id]);
-      const items = Object.entries(site.recipe.items);
-      const walk = (index, held) => {
-        if (index < items.length) {
-          const [item, needed] = items[index];
-          for (let count = 0; count <= needed; count++) walk(index + 1, {...held, [item]: count});
-          return;
-        }
-        round.bag = {...held};
-        round.pot = {};
-        recordStep(nextStep(round, seen));
-      };
-      walk(0, {});
+    try {
+      for (const site of SITES) {
+        const round = new CauldronRound();
+        round.job = site.id;
+        recordStep(nextStep(round));
+        round.potion = true;
+        recordStep(nextStep(round));
+        round.potion = false;
+        const seen = new Set([site.id]);
+        const items = Object.entries(site.recipe.items);
+        const walk = (index, held) => {
+          if (index < items.length) {
+            const [item, needed] = items[index];
+            for (let count = 0; count <= needed; count++) walk(index + 1, {...held, [item]: count});
+            return;
+          }
+          round.bag = {...held};
+          round.pot = {};
+          recordStep(nextStep(round, seen));
+        };
+        walk(0, {});
+      }
+      const free = new CauldronRound();
+      free.job = null;
+      recordStep(nextStep(free));
+      free.broom = true;
+      recordStep(nextStep(free));
+      free.egg = true;
+      recordStep(nextStep(free));
+    } catch (err) {
+      errors.push(`Guide step enumeration failed: ${err.message}`);
     }
-    const free = new CauldronRound();
-    free.job = null;
-    recordStep(nextStep(free));
-    free.broom = true;
-    recordStep(nextStep(free));
-    free.egg = true;
-    recordStep(nextStep(free));
   }
 
   for (const cueId of [...requiredRuntimeCues].sort()) {
@@ -213,7 +255,7 @@ export async function auditWorldVoices(root = ROOT) {
   const contentDir = resolve(root, 'dist/world/content');
   const discoveredCatalogs = existsSync(contentDir)
     ? readdirSync(contentDir)
-        .filter(name => /^strings(?:\..+)?\.json$/i.test(name))
+        .filter(name => /^strings.*\.json$/i.test(name))
         .sort()
         .map(name => `dist/world/content/${name}`)
     : [];
