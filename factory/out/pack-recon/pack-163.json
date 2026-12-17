@@ -29,7 +29,7 @@
   "five_tests": {
     "need": {
       "status": "met",
-      "evidence": "A storm-snapped wire on the post-office lantern sends Pip, Bramble, Dot, and Moss to test conductors/insulators (string and ribbon stay dark, Dot's spoon glows), while separately a cracked bulb with a snapped filament darkens Moss's five-lantern Willow Bridge string until they rewire each lantern onto its own path alongside static transfer and electromagnets (Spec 163:19-20; companion 36,54-66).",
+      "evidence": "A storm-snapped wire on the post-office lantern sends Pip, Bramble, Dot, and Moss to test conductors/insulators (string and ribbon stay dark, Dot's spoon glows), while separately a cracked bulb with a snapped filament darkens all five Willow Bridge lanterns—Moss swaps the bulb to restore them and rewires each lantern onto its own path so one failure leaves the others glowing alongside static transfer and electromagnets (Spec 163:19-20; companion 36,54-72).",
       "path": "docs/specs/163-sparks-and-switches.md"
     },
     "handle": {
