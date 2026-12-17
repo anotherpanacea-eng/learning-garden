@@ -1,0 +1,65 @@
+{
+  "inventory_id": "pack-194",
+  "spec": "docs/specs/194-ribbon-patterns.md",
+  "pins": {
+    "main": "2f03f7be78d094cb668219be70e11b3aa0267d1e",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "verdict": "merge",
+  "slice": "Act II M5/M7 Ribbon Patterns at ribbon (Specs 624/678 live repeating-unit gate & bow reversal at Bramble's gate; Act II growing patterns, tables, linear sequences & combinatorics await build)",
+  "world_home": "ribbon",
+  "families": [
+    "M7-II",
+    "M4-II",
+    "M5-II",
+    "M2-II"
+  ],
+  "topic_ids": [
+    "mt_2jbUekyTu4",
+    "mt_A-FyLLLLzy",
+    "mt_DW2D1c0fKx",
+    "mt_FAXjFkgG6X",
+    "mt_HRKzwEQJgO",
+    "mt_RFeVlw0QvX",
+    "mt_WXW0hjNhph",
+    "mt_fZTn0W_iZR",
+    "mt_fxPtngwUfz",
+    "mt_gu0NPDvlhY",
+    "mt_hBZwbst0ow",
+    "mt_i5_HnoFOYw",
+    "mt_iyovKgZC1q",
+    "mt_uG2mjHFOlO",
+    "mt_yXO7lQ9Yn7"
+  ],
+  "five_tests": {
+    "need": {
+      "status": "met",
+      "evidence": "Bramble's gate needs repaired ribbon sequences and Pip wants a tail bow made from the player's tune (the magpie can borrow a square and a palindrome fold is an optional discovery) alongside Act II growing pattern work.",
+      "path": "dist/world/counter.mjs"
+    },
+    "handle": {
+      "status": "met",
+      "evidence": "Live gate places repeating red/blue/gold strips and custom 3-note tunes (ribbon-core.mjs); growing/combinatorial sequences await merge.",
+      "path": "dist/world/ribbon-core.mjs"
+    },
+    "demonstration": {
+      "status": "met",
+      "evidence": "Separate Help strip plays worked blue/gold unit repetitions without disturbing the gate draft.",
+      "path": "dist/world/counter.mjs"
+    },
+    "different_use": {
+      "status": "met",
+      "evidence": "Transfers unit repetition from the gate (counter.mjs) into Pip tail-bow folding and reverse playback (bow.mjs); growing sequences still unbuilt.",
+      "path": "dist/world/bow.mjs"
+    },
+    "lasts": {
+      "status": "met",
+      "evidence": "Explicit gate ties persist the saved ribbon strip (round.ribbons); Pip's bow saves only the selected colour string (round.story.bow at dist/world/bow.mjs:483) while dist/world/bow.mjs:600-601 reconstructs the starting strip from round.ribbons or BRAMBLE_STRIP rather than persisting a folded composition.",
+      "path": "dist/world/bow.mjs"
+    }
+  },
+  "open_questions": [
+    "Specs 624 and 678 already cover repeating gate patterns and reverse bow folds at ribbon; confirm merging Act II growing sequences and combinatorics as a follow-up bench.",
+    "Scheduled revisits (Act IV, Act V) should share the same ribbon-gate UI state rather than resetting saved compositions."
+  ]
+}

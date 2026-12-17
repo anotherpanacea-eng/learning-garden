@@ -1,0 +1,52 @@
+{
+  "inventory_id": "pack-166",
+  "spec": "docs/specs/166-valley-animal-book.md",
+  "pins": {
+    "main": "2f03f7be78d094cb668219be70e11b3aa0267d1e",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "verdict": "fold",
+  "slice": "Act I S4 The Valley Animal Book at farm (adapts #living/valley into the farm's blank Who came back? field book: animal shelters, night senses, communication channels, conservation vs invasives)",
+  "world_home": "farm",
+  "families": [
+    "S3-I"
+  ],
+  "topic_ids": [
+    "mt_5S4byWDX6n",
+    "mt_CBxOcjh69x",
+    "mt_EaWjCyn8W2",
+    "mt_V_wIdRZLsG",
+    "mt_muxjw0fxxN",
+    "mt_oLHXfLujmh",
+    "mt_pWwV_8OgXD",
+    "mt_v3Vz_Pgjjv",
+    "mt_wHN14Unk7h"
+  ],
+  "five_tests": {
+    "need": {
+      "status": "met",
+      "evidence": "After the storm, the librarian opens a blank 'Who came back?' field book to chronicle which shelters, night adaptations, animal signals, wild/farm roles, and conservation helps valley wildlife depends on.",
+      "path": "docs/specs/166-valley-animal-book.md"
+    },
+    "handle": {
+      "status": "met",
+      "evidence": "Match animals to shelter cutaways with job chips, toggle Day/Night in a valley scene, sequence four-part signal chains (testing a Daylight wash-out), sort Wild/Farm/Pet with because chips, and pair Red List threats with habitat protections.",
+      "path": "docs/specs/166-valley-animal-book.md"
+    },
+    "demonstration": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no built world slice yet supplies an optional worked example preserving the child's draft per Spec 666."
+    },
+    "different_use": {
+      "status": "missing",
+      "evidence": "Proposal pack only; companion world slice at farm and revisits (Act II, Act III) are not yet built."
+    },
+    "lasts": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no farm world persistence or next-day neighbour reaction is built yet."
+    }
+  },
+  "open_questions": [
+    "Confirm farm stop placement for the Who came back? valley field book and Act I entry under carrier 'Observe and record' (planned revisits: Act II, Act III)."
+  ]
+}

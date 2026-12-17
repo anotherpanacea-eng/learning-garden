@@ -1,0 +1,90 @@
+{
+  "inventory_id": "pack-196",
+  "spec": "docs/specs/196-fair-shares.md",
+  "pins": {
+    "main": "2f03f7be78d094cb668219be70e11b3aa0267d1e",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "verdict": "fold",
+  "slice": "Act I M3/M5 Fair Shares at cafe (pie counter at Willowbank café: equal-area cuts across shapes, fractions of sets/wholes, 0 to 3 fraction line, same-denominator comparisons, quarter-inch plot)",
+  "world_home": "cafe",
+  "families": [
+    "M3-I",
+    "M7-I",
+    "M1-I",
+    "M5-I",
+    "M2-I",
+    "M6-I"
+  ],
+  "topic_ids": [
+    "mt_09sySPqM9Z",
+    "mt_14T5yPXUq_",
+    "mt_2ESZh70NyS",
+    "mt_3VmBdlAeOZ",
+    "mt_42QD6nYjiZ",
+    "mt_4Km38F4L-6",
+    "mt_6-j1NO2ZUH",
+    "mt_9KmVWCuh5_",
+    "mt_9QzSnn8m80",
+    "mt_AYzE1EAvI0",
+    "mt_CUmjcE7W6c",
+    "mt_EBYGhd8X3x",
+    "mt_ESgc4YBw-a",
+    "mt_FnUJMXPUZX",
+    "mt_Gag_h98jWP",
+    "mt_HJA2Oz-Zh1",
+    "mt_HY8Yycu_rz",
+    "mt_HnKbuCliNS",
+    "mt_IHipFGTFEY",
+    "mt_IfEgu0X449",
+    "mt_PL9VkDwXfh",
+    "mt_PsylzZ9lHW",
+    "mt_RVK655t391",
+    "mt_SXbZ3bC9z7",
+    "mt_SsLWS_APM7",
+    "mt_TMoHjMhRS2",
+    "mt_TgHxujL81r",
+    "mt_Xp-rj46S2w",
+    "mt_ZOJ6EbdPOb",
+    "mt_a1FdAsRKOF",
+    "mt_a3dov8CZkq",
+    "mt_b7T-CjOYUR",
+    "mt_dXq9VWm31W",
+    "mt_ePXg_XyCKU",
+    "mt_ebPelt-qAl",
+    "mt_ghK1mnEstc",
+    "mt_h0gJcSuwdL",
+    "mt_idbKDrf9qZ",
+    "mt_k2WE0-22-4",
+    "mt_mayItsxMUu",
+    "mt_ndGqFPWyen",
+    "mt_uDJY0X0hgo"
+  ],
+  "five_tests": {
+    "need": {
+      "status": "met",
+      "evidence": "When the baker cuts Ember's square tart diagonally from corner to corner and Bramble insists quarters must be little squares, three pies arrive for four Vadoalto traders alongside 40 apples split by 3 and 5 reed bundles, and Nuria asks by letter whether 2/3 exceeds 3/4, the Pie Counter lets learners judge fair shares by area and compare wholes.",
+      "path": "docs/specs/196-fair-shares.md"
+    },
+    "handle": {
+      "status": "met",
+      "evidence": "Place straight cuts across gridded tarts and round pies with area-square checks, deal buns and whole pies on share trays, step unit fractions along a 0 to 3 counter line, re-cut bars to common multiples, and stack breadstick lengths on a line plot.",
+      "path": "docs/specs/196-fair-shares.md"
+    },
+    "demonstration": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no built world slice yet supplies an optional worked example preserving the child's draft per Spec 666."
+    },
+    "different_use": {
+      "status": "missing",
+      "evidence": "Proposal pack only; companion world slice at cafe and revisits (Act II, Act III, Act IV) are not yet built."
+    },
+    "lasts": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no cafe world persistence or next-day neighbour reaction is built yet."
+    }
+  },
+  "open_questions": [
+    "Confirm cafe pie-counter placement and Act I entry under carrier 'Pour, combine or pay' (planned revisits: Act II, Act III, Act IV)."
+  ]
+}

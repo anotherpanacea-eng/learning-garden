@@ -1,0 +1,50 @@
+{
+  "inventory_id": "pack-267",
+  "spec": "docs/specs/267-lending-shelf.md",
+  "pins": {
+    "main": "2f03f7be78d094cb668219be70e11b3aa0267d1e",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "verdict": "fold",
+  "slice": "Act II/IV E3/E5 The Lending Shelf at paris (relocates #library/lending to Travelers' Archive / Bookstall at paris: turn-taking book talk, matching friend likes, Side-by-Side book comparisons, wide reading mix)",
+  "world_home": "paris",
+  "families": [
+    "E3-II"
+  ],
+  "topic_ids": [
+    "mt_0MfpLj0Uhb",
+    "mt_9k1qcpvVi_",
+    "mt_jO0gHMk7Ti",
+    "mt_sUVOS2jH3J",
+    "mt_tX0R4-4WXy",
+    "mt_thsY1ZesaU",
+    "mt_yHQacItlhf"
+  ],
+  "five_tests": {
+    "need": {
+      "status": "met",
+      "evidence": "Borrowing and discussing books across Willowbank asks readers to listen before adding ideas, recommend stories using text evidence aligned to a friend's tastes, compare how two authors handle one theme, and choose a varied reading mix.",
+      "path": "docs/specs/267-lending-shelf.md"
+    },
+    "handle": {
+      "status": "met",
+      "evidence": "Pass a zero-tally turn lantern during spoken book talk, pair friend cards with fitting book choices and reasons, sort shared vs book-specific cards into Side-by-Side trays, fill theme comparison tables, and populate an ungraded reading-mix shelf.",
+      "path": "docs/specs/267-lending-shelf.md"
+    },
+    "demonstration": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no built world slice yet supplies an optional worked example preserving the child's draft per Spec 666."
+    },
+    "different_use": {
+      "status": "missing",
+      "evidence": "Proposal pack only; companion world slice at paris and revisits (Act IV) are not yet built."
+    },
+    "lasts": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no paris world persistence or next-day neighbour reaction is built yet."
+    }
+  },
+  "open_questions": [
+    "Relocates #library/lending to Travelers' Archive (paris), which routes to #archive per dist/world/content/valley.json:142-149 and examines historical photographic evidence in dist/world/bookstall.mjs (Spec 270's reading room remains proposed); confirm Act II/IV entry under carrier 'Inspect a source'."
+  ]
+}
