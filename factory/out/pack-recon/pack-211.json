@@ -1,0 +1,65 @@
+{
+  "inventory_id": "pack-211",
+  "spec": "docs/specs/211-hundreds-house.md",
+  "pins": {
+    "main": "2f03f7be78d094cb668219be70e11b3aa0267d1e",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "verdict": "fold",
+  "slice": "Act I M1/M2 The Hundreds House at farm (adapts #numbers/storehouse beside the farm's orchard gate: ten-for-a-hundred packing, zero placeholders, number words to 1000, scaled lines)",
+  "world_home": "farm",
+  "families": [
+    "M1-I"
+  ],
+  "topic_ids": [
+    "mt_76SPWvdI7r",
+    "mt_8gy7uxRlF6",
+    "mt_9IzhGUZ30z",
+    "mt_9L3NQqgqRd",
+    "mt_AQcVRBddko",
+    "mt_M2v1A9OEuM",
+    "mt_M5PPDJStGm",
+    "mt_R2ccrI-nKD",
+    "mt_THl9GLxwoL",
+    "mt_U0waNfD8PB",
+    "mt_VFsuftfvYM",
+    "mt_XV0B4kWwqL",
+    "mt_aPBzD28_mT",
+    "mt_fR0UtsSREU",
+    "mt_izien3ZX51",
+    "mt_kJGCjnuelW",
+    "mt_kw7xmp68rU",
+    "mt_nvdpxAJTBG",
+    "mt_pAcaehday5",
+    "mt_r0VXbfAmsH",
+    "mt_x8TshvbbQT",
+    "mt_zfy1gOEewd"
+  ],
+  "five_tests": {
+    "need": {
+      "status": "met",
+      "evidence": "When the storm scatters seed drifts inside the orchard-gate storehouse (3 boxes, 4 packets, 6 seeds = 346), the orchard keeper requests 105 bean seeds so Bramble writes 1005, and Hob Pennick compares 254 pea seeds against 245 while Bramble's magpie steals a 10-seed packet.",
+      "path": "docs/specs/211-hundreds-house.md"
+    },
+    "handle": {
+      "status": "met",
+      "evidence": "Wrap 10 seeds into packets and 10 packets into boxes while tapping glowing zero placeholders, match four-pane seed/word/numeral/expanded labels, trigger 100-rollover cards on a counting shelf, and plant flags along 0 to 1000 lines.",
+      "path": "docs/specs/211-hundreds-house.md"
+    },
+    "demonstration": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no built world slice yet supplies an optional worked example preserving the child's draft per Spec 666."
+    },
+    "different_use": {
+      "status": "missing",
+      "evidence": "Proposal pack only; companion world slice at farm and revisits (Act II) are not yet built."
+    },
+    "lasts": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no farm world persistence or next-day neighbour reaction is built yet."
+    }
+  },
+  "open_questions": [
+    "Confirm farm stop placement (adapting #numbers/storehouse beside the orchard gate and farm garden) and Act I entry under carrier 'Pour, combine or pay' (planned revisits: Act II)."
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "inventory_id": "pack-268",
+  "spec": "docs/specs/268-old-keepers-spellings.md",
+  "pins": {
+    "main": "2f03f7be78d094cb668219be70e11b3aa0267d1e",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "verdict": "keep",
+  "world_home": null,
+  "families": [
+    "E1-III"
+  ],
+  "topic_ids": [
+    "mt_2X9Cd38eSJ",
+    "mt_37QCuGOxFe",
+    "mt_4PA9IrxtCQ",
+    "mt_9hBs430cU4",
+    "mt_O2dS6gvClw",
+    "mt_U_HQXCnAaG",
+    "mt_XK7NYt61cO",
+    "mt_sJyZW4qYUG",
+    "mt_tHtjfjjFrl",
+    "mt_u3OuIXqmAo",
+    "mt_y8sicbhMci"
+  ],
+  "five_tests": {
+    "need": {
+      "status": "met",
+      "evidence": "Tracing stained town-map labels and proofreading Pip's by-ear copies raises spelling puzzles around historical vs inserted silent letters, Latin/French suffix alternations, -fer stress doubling, contextual homophones, and multi-morpheme subject vocabulary.",
+      "path": "docs/specs/268-old-keepers-spellings.md"
+    },
+    "handle": {
+      "status": "met",
+      "evidence": "Fill missing silent letters on stained map labels (sorting spoken-history vs etymological additions beside audible family words), slot suffix endings into Vadoalto drafts, test stressed -fer doubling patterns, mend homophones in Pip's Copy, and split long subject words.",
+      "path": "docs/specs/268-old-keepers-spellings.md"
+    },
+    "demonstration": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no built Library or world slice yet supplies an optional worked example that preserves the child's draft per Spec 666."
+    },
+    "different_use": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no companion slice currently supplies a second context or return check."
+    },
+    "lasts": {
+      "status": "missing",
+      "evidence": "Library-surface activity keeps separate Library state and leaves no world-town consequence."
+    }
+  },
+  "open_questions": [
+    "six-act-pack-map places The Old Keeper's Spellings on the Library surface (Library (E1 Spelling)) with Act IV/V revisits; confirm keeping Library-only vs adding a light map-room world prompt."
+  ],
+  "slice": "Library E1 Spelling — The Old Keeper's Spellings at #library/spellings (keep Library placement: silent-letter word histories, -cious/-cial/-ant/-able/-fer conventions, Pip's homophone copy, tricky word lists)"
+}

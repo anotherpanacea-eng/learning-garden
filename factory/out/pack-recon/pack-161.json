@@ -1,0 +1,58 @@
+{
+  "inventory_id": "pack-161",
+  "spec": "docs/specs/161-like-and-unlike.md",
+  "pins": {
+    "main": "2f03f7be78d094cb668219be70e11b3aa0267d1e",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "verdict": "fold",
+  "slice": "Act III S2/S3 Like and Unlike at farm (adapts #living/likeness across Hob's sheepfold and the farm's bean rows: shared life-cycle backbone, inherited vs picked-up traits, Bird's-eye Bark moth selection)",
+  "world_home": "farm",
+  "families": [
+    "S2-III",
+    "S3-III"
+  ],
+  "topic_ids": [
+    "mt_1J5fwxNDxL",
+    "mt_1wxwg782yX",
+    "mt_4IVWRAZoNC",
+    "mt_7EqhgErJyU",
+    "mt_A1Xfu5p5KT",
+    "mt_FuVEZ1Ac9s",
+    "mt_LRzjbo1Fn6",
+    "mt_Tls5qJ4p0L",
+    "mt_UR5LvBeyF1",
+    "mt_cEzX5r7kp0",
+    "mt_h4abSktujo",
+    "mt_k1HXbEwG8f",
+    "mt_lWqmKn5Jvr",
+    "mt_oR6dwRj2Ll"
+  ],
+  "five_tests": {
+    "need": {
+      "status": "met",
+      "evidence": "When Hob's white ewe has twin lambs—one white and one black as a boot—Pip thinks the black lamb belongs in the wrong field (\"White sheep have white lambs\") until Hob explains he watched the dawn birth and {guide} shows the lambs are the same kind while offspring vary (companion 30-48).",
+      "path": "docs/specs/161-like-and-unlike.md"
+    },
+    "handle": {
+      "status": "met",
+      "evidence": "Build four life-cycle rings (bean, sheep, hen, frog) and unroll them along one backbone strip, match and spot differences among offspring, plot 20 bean-pod lengths, sort Born With vs Picked Up traits, and run pale vs sooty Bird's-eye Bark moth selection.",
+      "path": "docs/specs/161-like-and-unlike.md"
+    },
+    "demonstration": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no built world slice yet supplies an optional worked example preserving the child's draft per Spec 666."
+    },
+    "different_use": {
+      "status": "missing",
+      "evidence": "Proposal pack only; companion world slice at farm and revisits (Act V) are not yet built."
+    },
+    "lasts": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no farm world persistence or next-day neighbour reaction is built yet."
+    }
+  },
+  "open_questions": [
+    "Confirm farm stop placement across the sheepfold and bean rows and Act III entry under carrier 'Observe and record' (planned revisits: Act V)."
+  ]
+}

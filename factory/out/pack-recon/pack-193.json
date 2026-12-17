@@ -1,0 +1,58 @@
+{
+  "inventory_id": "pack-193",
+  "spec": "docs/specs/193-letters-for-numbers.md",
+  "pins": {
+    "main": "2f03f7be78d094cb668219be70e11b3aa0267d1e",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "verdict": "fold",
+  "slice": "Act V M4 Letters for Numbers at ferry (adapts #library/algebra to Vadoalto boat-pricing ledger at Lake ferry: word-to-letter formulas, like-term bar tray, Area Board expansion/factoring, two-rule Pair Finder, inverse rearrangement)",
+  "world_home": "ferry",
+  "families": [
+    "M4-V",
+    "M2-V"
+  ],
+  "topic_ids": [
+    "mt_3qrCtdoVAU",
+    "mt_FX4a2Q8XXN",
+    "mt_Jvg8X0N5u0",
+    "mt_KwdjWEmMNo",
+    "mt_QhFEDyIwSO",
+    "mt_VUQNveSYjQ",
+    "mt_YFS7JFk64p",
+    "mt_Yw27nweoTj",
+    "mt_g_fkAqmz72",
+    "mt_i9rJbuFO3p",
+    "mt_jHgRQ4hR0g",
+    "mt_nNNVrLqPW3",
+    "mt_uESbzWCZIq",
+    "mt_vHzVa3SURC"
+  ],
+  "five_tests": {
+    "need": {
+      "status": "met",
+      "evidence": "When the Vadoalto baker shouts 'three dollars a loaf and two for the boat', translating spoken exchange rules into letters asks learners to distinguish like vs unlike variable bars, expand/factor brackets geometrically, list pair tables, and turn formulas around cleanly.",
+      "path": "docs/specs/193-letters-for-numbers.md"
+    },
+    "handle": {
+      "status": "met",
+      "evidence": "Trace step-by-step bracketed substitution on word-and-letter Recipe Ledgers, sort a-bars/b-bars/unit tiles that spring apart when unlike terms meet, split and factor k*(a+b) rectangles on Area Board, step through ordered Pair Finder tables, and invert two-step rules backward.",
+      "path": "docs/specs/193-letters-for-numbers.md"
+    },
+    "demonstration": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no built world slice yet supplies an optional worked example preserving the child's draft per Spec 666."
+    },
+    "different_use": {
+      "status": "missing",
+      "evidence": "Proposal pack only; companion world slice at ferry and revisits (Act VI) are not yet built."
+    },
+    "lasts": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no ferry world persistence or next-day neighbour reaction is built yet."
+    }
+  },
+  "open_questions": [
+    "Adapts #library/algebra Account Shelf onto Lake ferry boat-fare ledger for Act V entry under carrier 'Order, repeat or predict' (planned revisits: Act VI)."
+  ]
+}

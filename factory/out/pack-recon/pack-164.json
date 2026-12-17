@@ -1,0 +1,53 @@
+{
+  "inventory_id": "pack-164",
+  "spec": "docs/specs/164-rockets-and-rovers.md",
+  "pins": {
+    "main": "2f03f7be78d094cb668219be70e11b3aa0267d1e",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "verdict": "fold",
+  "slice": "Act IV S8/S6 Rockets, Rovers and the Long Way Up at woods (North woods night-sky bench: action-reaction balloons, International Space Station jobs, timeline strip, delayed Mars rover steering, orbital telescopes)",
+  "world_home": "woods",
+  "families": [
+    "S8-IV",
+    "S6-IV"
+  ],
+  "topic_ids": [
+    "mt_-SZU6cVB_-",
+    "mt_7GwWplh-48",
+    "mt_EIbltgXRWR",
+    "mt_H9RAGGiHBL",
+    "mt_KiRn5lnRgj",
+    "mt_aulwq39aj8",
+    "mt_fbYbe3YSVj",
+    "mt_oiqsIP97V3",
+    "mt_tXxxCFl32J"
+  ],
+  "five_tests": {
+    "need": {
+      "status": "met",
+      "evidence": "When Ember asks how a dragon would get to space, Bramble insists rockets push on air until her magpie's balloon helps test it, and Dot compares slow three-day heron/Hollis letters (which carried whole plans) with Mars rover radio delays (Spec 164:28,30).",
+      "path": "docs/specs/164-rockets-and-rovers.md"
+    },
+    "handle": {
+      "status": "met",
+      "evidence": "Vary air volume and nozzle direction on a straw-balloon thruster (including an equal-arrows No air vacuum room), sequence delayed commands on a 6x4 Mars Rover Yard grid, toggle Air vs Above-air telescope fuzz, and place milestones on a decade strip.",
+      "path": "docs/specs/164-rockets-and-rovers.md"
+    },
+    "demonstration": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no built world slice yet supplies an optional worked example preserving the child's draft per Spec 666."
+    },
+    "different_use": {
+      "status": "missing",
+      "evidence": "Proposal pack only; companion world slice at woods and revisits (Act V) are not yet built."
+    },
+    "lasts": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no woods world persistence or next-day neighbour reaction is built yet."
+    }
+  },
+  "open_questions": [
+    "Confirm North woods dark-sky clearing placement and Act IV entry under carrier 'Rehearse and project' (planned revisits: Act V)."
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "inventory_id": "pack-153",
+  "spec": "docs/specs/153-cold-shelf.md",
+  "pins": {
+    "main": "2f03f7be78d094cb668219be70e11b3aa0267d1e",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "verdict": "fold",
+  "slice": "Act IV S4 The Cold Shelf at ferry (adapts #library/poles polar reading shelf onto Ferry globe carrier at Lake ferry: Arctic vs Antarctic habitats, 24-hour polar daylight ring, insulating fat jars)",
+  "world_home": "ferry",
+  "families": [
+    "S4-IV"
+  ],
+  "topic_ids": [
+    "mt_22XbXTRq50",
+    "mt_3duNkf6Qmr",
+    "mt_4uPnLieBPN",
+    "mt_5_kErPeeNu",
+    "mt_7OJjLOl0fz",
+    "mt_7nduoLvoB1",
+    "mt_Fqna9qHffr",
+    "mt_O9dH94NFae",
+    "mt_aO018DkCun",
+    "mt_f9syMry-0S",
+    "mt_islVn_P28Z",
+    "mt_itldWmVItr",
+    "mt_kDKo4lxRKi",
+    "mt_rqalOvjkj3",
+    "mt_scbDHJZZHK",
+    "mt_z9jn9HogfE"
+  ],
+  "five_tests": {
+    "need": {
+      "status": "met",
+      "evidence": "When winter snow falls and Bramble puts polar bears and penguins on the same ice floe, explorers need hands-on evidence separating ocean-centered Arctic habitats from rock-centered Antarctica, polar day/night lean, and insulation cooling rates.",
+      "path": "docs/specs/153-cold-shelf.md"
+    },
+    "handle": {
+      "status": "met",
+      "evidence": "Sort Arctic/Antarctic/Both cards onto cross-section globes with Why? evidence chips, step a 24-hour horizon dial through months of midnight sun or polar night, and track heat loss across 0/thin/thick fat layers.",
+      "path": "docs/specs/153-cold-shelf.md"
+    },
+    "demonstration": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no built world slice yet supplies an optional worked example preserving the child's draft per Spec 666."
+    },
+    "different_use": {
+      "status": "missing",
+      "evidence": "Proposal pack only; companion world slice at ferry and revisits (Act V) are not yet built."
+    },
+    "lasts": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no ferry world persistence or next-day neighbour reaction is built yet."
+    }
+  },
+  "open_questions": [
+    "Adapts standalone #library/poles onto Lake ferry (Ferry globe + Parcel carrier) for Act IV entry (planned revisits: Act V)."
+  ]
+}

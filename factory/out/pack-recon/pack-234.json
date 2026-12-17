@@ -1,0 +1,57 @@
+{
+  "inventory_id": "pack-234",
+  "spec": "docs/specs/234-body-signals.md",
+  "pins": {
+    "main": "2f03f7be78d094cb668219be70e11b3aa0267d1e",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "verdict": "keep",
+  "world_home": null,
+  "families": [
+    "S2-III"
+  ],
+  "topic_ids": [
+    "mt_-gkJdxJUQT",
+    "mt_0NlbulkB5P",
+    "mt_83gRQ9OPkc",
+    "mt_IzlVK0Eony",
+    "mt_J40cOn7VWn",
+    "mt_OMmiuv9ZLH",
+    "mt_Ruk2-lyGPZ",
+    "mt_SdIWVjzopp",
+    "mt_TKZefYXaVS",
+    "mt_mquPi2IP-J",
+    "mt_okUMpHsV-P",
+    "mt_pJ5zsocdNx",
+    "mt_pu2mmK27UA",
+    "mt_qzbgwaUQOA"
+  ],
+  "five_tests": {
+    "need": {
+      "status": "met",
+      "evidence": "When the courier steps onto a thistle on the high-ford path and lifts a foot before \"ouch\", Pip wonders how it moved without waiting, prompting {guide} to contrast a spinal-cord reflex shortcut with deliberate route-ribbon choices (Spec 234:23; companion 67-81).",
+      "path": "docs/specs/234-body-signals.md"
+    },
+    "handle": {
+      "status": "met",
+      "evidence": "Match town sounds/smells/sights to senses on Pip and an illustrated person, hang scientific/everyday bone tags and sort inside/outside skeletons, fire chemical neuron relays and myelin speedups, cut starch/protein/fat beads with reusable enzyme scissors, and step a Steady Inside feedback dial.",
+      "path": "docs/specs/234-body-signals.md"
+    },
+    "demonstration": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no built Library or world slice yet supplies an optional worked example that preserves the child's draft per Spec 666."
+    },
+    "different_use": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no companion slice currently supplies a second context or return check."
+    },
+    "lasts": {
+      "status": "missing",
+      "evidence": "Library-surface activity keeps separate Library state and leaves no world-town consequence."
+    }
+  },
+  "open_questions": [
+    "six-act-pack-map places Body Signals on the Library surface (Library (S2 Body)) with Act V revisits; confirm keeping Library-only vs adding a light fold-out anatomy book invitation."
+  ],
+  "slice": "Library S2 Body — Body Signals at #living/signals (keep Library placement: illustrated person & Pip sense sorting, six major bones & exoskeletons, reflex vs brain paths, neurons, enzyme scissors, sugar dial)"
+}

@@ -1,0 +1,54 @@
+{
+  "inventory_id": "pack-180",
+  "spec": "docs/specs/180-rules-rulers-rebels.md",
+  "pins": {
+    "main": "2f03f7be78d094cb668219be70e11b3aa0267d1e",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "verdict": "fold",
+  "slice": "Act VI H2 Rules, Rulers and Rebels at paris (adapts #archive/rules Travelers' Archive drawer: Roman safeguard Rule Board, Tacitus vs Dio vs burnt soil on Boudicca, medieval jury shifts & bread-weight scales)",
+  "world_home": "paris",
+  "families": [
+    "H2-VI"
+  ],
+  "topic_ids": [
+    "mt_19qy2uuaKp",
+    "mt_3tQXH9GwIa",
+    "mt_6nqVnVdexe",
+    "mt_8ShghTx0jd",
+    "mt_8ad4U6msea",
+    "mt_MlD0gwLSw9",
+    "mt__o3TCmfomv",
+    "mt_bjlY5TE1y-",
+    "mt_e1Yr6rhRNW",
+    "mt_mMMXD4v9Sh",
+    "mt_vFYFvgrPgD"
+  ],
+  "five_tests": {
+    "need": {
+      "status": "met",
+      "evidence": "When Bramble claims the baker's loaves have shrunk and Dot's post-office scale proves the full 500 g, Willowbank still builds a fair Rule Board (scale stays, accused speaks first, uninvolved neighbors decide), and the librarian later pairs disagreeing Roman Boudicca accounts beside the Gazette's two stories (Spec 180:26-27).",
+      "path": "docs/specs/180-rules-rulers-rebels.md"
+    },
+    "handle": {
+      "status": "met",
+      "evidence": "Sort ancient-to-modern cards into Then/Now/Both, test which Republican safeguard tiles weaken across 88-27 BCE events on a Rule Board, classify claims across Tacitus, Dio, archaeological ash, and later art, and weigh medieval loaves on a fair-hearing scale.",
+      "path": "docs/specs/180-rules-rulers-rebels.md"
+    },
+    "demonstration": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no built world slice yet supplies an optional worked example preserving the child's draft per Spec 666."
+    },
+    "different_use": {
+      "status": "missing",
+      "evidence": "Proposal pack only; companion world slice at paris and revisits (none) are not yet built."
+    },
+    "lasts": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no paris world persistence or next-day neighbour reaction is built yet."
+    }
+  },
+  "open_questions": [
+    "Confirm paris Travelers' Archive placement (adding #archive/rules drawer) and Act VI entry under carrier 'Rehearse and project'."
+  ]
+}

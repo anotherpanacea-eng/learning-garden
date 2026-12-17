@@ -1,0 +1,54 @@
+{
+  "inventory_id": "pack-178",
+  "spec": "docs/specs/178-how-fast-which-way.md",
+  "pins": {
+    "main": "2f03f7be78d094cb668219be70e11b3aa0267d1e",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "verdict": "fold",
+  "slice": "Act IV S6 How Fast, Which Way at mill (adapts #post/yard Courier Yard motion bench beside Brook mill & towpath: ramp patterns, distance-time Trip Lines, bank-vs-barge viewpoints, resultant force arrows)",
+  "world_home": "mill",
+  "families": [
+    "S6-IV"
+  ],
+  "topic_ids": [
+    "mt_-OndzpVsrv",
+    "mt_3WMADSy0mA",
+    "mt_AiWlJfvC3O",
+    "mt_AlLYwCm92a",
+    "mt_B3W5EfimJw",
+    "mt_F3ATPTCYm6",
+    "mt_OUv-QXmW7_",
+    "mt_RlILL2sccX",
+    "mt_k7GOtslF-x",
+    "mt_lcf8lx-LkZ",
+    "mt_q-1a86ydgU"
+  ],
+  "five_tests": {
+    "need": {
+      "status": "met",
+      "evidence": "Vadoalto's boats travel upstream slower than downstream while Pip insists a riding barge sits still, asking learners to measure speed from distance-time graphs, compare velocities across moving frames, and combine competing towrope and water-push forces into one resultant.",
+      "path": "docs/specs/178-how-fast-which-way.md"
+    },
+    "handle": {
+      "status": "met",
+      "evidence": "Predict and test letter-cart ramp roll distances across 1 to 5 block heights, trace linked courier maps alongside distance-time graphs (with Speed lens slopes), switch bank/barge/other-boat perspectives on Ferry Deck, and combine force arrows into single resultant motion gauges.",
+      "path": "docs/specs/178-how-fast-which-way.md"
+    },
+    "demonstration": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no built world slice yet supplies an optional worked example preserving the child's draft per Spec 666."
+    },
+    "different_use": {
+      "status": "missing",
+      "evidence": "Proposal pack only; companion world slice at mill and revisits (Act V) are not yet built."
+    },
+    "lasts": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no mill world persistence or next-day neighbour reaction is built yet."
+    }
+  },
+  "open_questions": [
+    "Adapts standalone #post/yard Courier Yard onto Brook mill's towpath & landing for Act IV entry under carrier 'Measure and fit' (planned revisits: Act V)."
+  ]
+}

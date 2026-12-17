@@ -1,0 +1,59 @@
+{
+  "inventory_id": "pack-168",
+  "spec": "docs/specs/168-little-drawers.md",
+  "pins": {
+    "main": "2f03f7be78d094cb668219be70e11b3aa0267d1e",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "verdict": "fold",
+  "slice": "Act IV S5 The Cabinet of Little Drawers at cafe (adapts #library/drawers 118-element school cabinet beside Willowbank café & Library: syringe compression, molecule tokens, Mendeleev cards, cabbage-water pH)",
+  "world_home": "cafe",
+  "families": [
+    "S5-IV"
+  ],
+  "topic_ids": [
+    "mt_1hgck6ucII",
+    "mt_AN2kJE6I0s",
+    "mt_CyV7crZ8hl",
+    "mt_MBTVB-E-S7",
+    "mt_Pl-nsjYGZ3",
+    "mt_Sc_SorJhXW",
+    "mt_UKmtuAsSLN",
+    "mt_UoqUPI_uNz",
+    "mt_YQkUdIHO8L",
+    "mt_Z_Wu_77ybI",
+    "mt_b6kZgqolEd",
+    "mt_ehC1wsdmUz",
+    "mt_htAYR-iCFF",
+    "mt_rbPioPELM1",
+    "mt_wfEfQuHOG-",
+    "mt_ylruY6VhOf"
+  ],
+  "five_tests": {
+    "need": {
+      "status": "met",
+      "evidence": "When red cabbage soup shifts color from a splash of vinegar and the librarian finds a scattered 118-drawer cabinet, explorers need particle models for compressibility/floating ice, compound formation, periodic element families, and physical vs chemical changes.",
+      "path": "docs/specs/168-little-drawers.md"
+    },
+    "handle": {
+      "status": "met",
+      "evidence": "Slide sealed gas/water/sand syringes while tracking particle density, snap atom tokens into molecules sorted by Element/Compound/Mixture, order 20 element property cards to predict Mendeleev's blanks, and drop household drops onto a 0 to 14 red-cabbage strip.",
+      "path": "docs/specs/168-little-drawers.md"
+    },
+    "demonstration": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no built world slice yet supplies an optional worked example preserving the child's draft per Spec 666."
+    },
+    "different_use": {
+      "status": "missing",
+      "evidence": "Proposal pack only; companion world slice at cafe and revisits (Act V) are not yet built."
+    },
+    "lasts": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no cafe world persistence or next-day neighbour reaction is built yet."
+    }
+  },
+  "open_questions": [
+    "Adapts standalone #library/drawers onto Willowbank café/Library hub for Act IV entry under carrier 'Pour, combine or pay' (planned revisits: Act V)."
+  ]
+}

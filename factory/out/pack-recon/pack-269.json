@@ -1,0 +1,60 @@
+{
+  "inventory_id": "pack-269",
+  "spec": "docs/specs/269-clauses-and-joins.md",
+  "pins": {
+    "main": "2f03f7be78d094cb668219be70e11b3aa0267d1e",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "verdict": "keep",
+  "world_home": null,
+  "families": [
+    "E2-IV"
+  ],
+  "topic_ids": [
+    "mt_-tcJeAhK5k",
+    "mt_7oZ2YenzhX",
+    "mt_EbiGRVK8uR",
+    "mt_IdFxLz-UW9",
+    "mt_J5cx6S_eT9",
+    "mt_LN_g2b3d34",
+    "mt_N8CpN1EJrP",
+    "mt_N9zffZxuu5",
+    "mt_Of-WsrRQ8B",
+    "mt_S7CnyZCnxg",
+    "mt_T9IXrlxfx2",
+    "mt_VY3rBq8RyP",
+    "mt_YQ64pzcLDl",
+    "mt_ZO2iP89cld",
+    "mt_enj1sMcfOT",
+    "mt_uorNrPTh6U",
+    "mt_wq-1OJ_8s5"
+  ],
+  "five_tests": {
+    "need": {
+      "status": "met",
+      "evidence": "Léon posts \"Ferry late. River high.\" so Dot asks whose ferry is meant in a letter, Pip sends a run-on reply to Nuria's either/or route note for Dot to split and attach Ember's relative clause, and Pip writes \"must have caused the floods\" until Bramble tests must against could and might across Page 4 and the orchard.",
+      "path": "docs/specs/269-clauses-and-joins.md"
+    },
+    "handle": {
+      "status": "met",
+      "evidence": "Tap-and-remove words in Word Jobs to test sentence breaks, pair correlative halves of matching shape, link two sentences with who/which/where relative pointers, classify and repair fragments/run-ons in Pip's letters, and place modals along a How-Sure evidence line.",
+      "path": "docs/specs/269-clauses-and-joins.md"
+    },
+    "demonstration": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no built Library or world slice yet supplies an optional worked example that preserves the child's draft per Spec 666."
+    },
+    "different_use": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no companion slice currently supplies a second context or return check."
+    },
+    "lasts": {
+      "status": "missing",
+      "evidence": "Library-surface activity keeps separate Library state and leaves no world-town consequence."
+    }
+  },
+  "open_questions": [
+    "six-act-pack-map places Clauses and Joins on the Library surface (Library (E2 Clauses)) with Act V revisits; confirm keeping Library-only vs adding a light Story Loft bench invitation."
+  ],
+  "slice": "Library E2 Clauses — Clauses and Joins at #loft/clauses (keep Library placement: word-job tests, correlative pair shapes, relative pronoun joiners, fragment/run-on repairs, modal certainty scales)"
+}

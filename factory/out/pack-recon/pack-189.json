@@ -1,0 +1,54 @@
+{
+  "inventory_id": "pack-189",
+  "spec": "docs/specs/189-below-zero.md",
+  "pins": {
+    "main": "2f03f7be78d094cb668219be70e11b3aa0267d1e",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "verdict": "fold",
+  "slice": "Act III M1/M5 Below Zero at mill (Willow Brook flood post and shaded north-wall thermometer at Brook mill: signed post levels -50 to 200 cm, zero reference choice, split-at-zero intervals, red/black zero pairs)",
+  "world_home": "mill",
+  "families": [
+    "M1-III",
+    "M5-III",
+    "M2-III"
+  ],
+  "topic_ids": [
+    "mt_1KkvzwYxbR",
+    "mt_4emC463IyW",
+    "mt_9QzSnn8m80",
+    "mt_IL86kadLSS",
+    "mt_RVK655t391",
+    "mt_RWUY7_IXvw",
+    "mt_UNzojLkNdm",
+    "mt_rxInpOQ74w",
+    "mt_vXRzMbiPff"
+  ],
+  "five_tests": {
+    "need": {
+      "status": "met",
+      "evidence": "When the miller straightens the storm-bent flood post and paints marks below zero, Pip insists nothing sits below zero—requiring learners to compare signed depths/temperatures, split intervals across zero, and cancel red (+1) and black (-1) integer rods.",
+      "path": "docs/specs/189-below-zero.md"
+    },
+    "handle": {
+      "status": "met",
+      "evidence": "Raise and lower water past zero and the -20 cm wheel stripe on the Flood Post, turn a Wall Thermometer sideways onto a number line, split cross-zero intervals into two arcs, cancel red/black rods in zero pairs, and step a Dry-Spell Log backward.",
+      "path": "docs/specs/189-below-zero.md"
+    },
+    "demonstration": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no built world slice yet supplies an optional worked example preserving the child's draft per Spec 666."
+    },
+    "different_use": {
+      "status": "missing",
+      "evidence": "Proposal pack only; companion world slice at mill and revisits (Act IV) are not yet built."
+    },
+    "lasts": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no mill world persistence or next-day neighbour reaction is built yet."
+    }
+  },
+  "open_questions": [
+    "Confirm Brook mill flood-post placement alongside dist/world/mill.mjs bridge construction for Act III entry under carrier 'Observe and record' (proposed Flood Post owns signed flood-level log; planned revisits: Act IV)."
+  ]
+}

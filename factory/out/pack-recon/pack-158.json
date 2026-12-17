@@ -1,0 +1,57 @@
+{
+  "inventory_id": "pack-158",
+  "spec": "docs/specs/158-castles-and-longships.md",
+  "pins": {
+    "main": "2f03f7be78d094cb668219be70e11b3aa0267d1e",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "verdict": "fold",
+  "slice": "Act III H1/H2 Castles and Longships at paris (medieval Europe archive drawer at Travelers' Archive: shallow-draft longships vs stereotypes, castle design evolution, garment signals, 1066 Bayeux authorship)",
+  "world_home": "paris",
+  "families": [
+    "H2-III",
+    "H1-III"
+  ],
+  "topic_ids": [
+    "mt_26OJ9MetR9",
+    "mt_2GDBmKCJxs",
+    "mt_6XnezHOcM3",
+    "mt_8oAzr0WxRb",
+    "mt_CqzsM0BDFP",
+    "mt_IlyE-Sm8k5",
+    "mt_OiDHqtLoln",
+    "mt_PThM5P7Umd",
+    "mt_R1xLS1c2Pg",
+    "mt_X5fdB4haHf",
+    "mt_bjlY5TE1y-",
+    "mt_doVAdMqfJg",
+    "mt_oN7fI4d_kU"
+  ],
+  "five_tests": {
+    "need": {
+      "status": "met",
+      "evidence": "Because Léon sends a drawing of the fictional old castle above Les Saules with a family argument over whether it was built all at once or grown in rings, explorers inspect staged castle fixes alongside Viking longships, plant dyes, and one-sided 1066 sources (Spec 158:34).",
+      "path": "docs/specs/158-castles-and-longships.md"
+    },
+    "handle": {
+      "status": "met",
+      "evidence": "Test shallow- vs deep-draft vessels along river depth cards, place dated castles on a 1050 to 1350 problem-to-fix timeline, mix plant dyes on ribbons, inspect partisan tap spots on an original embroidery scroll, and filter reliable claims.",
+      "path": "docs/specs/158-castles-and-longships.md"
+    },
+    "demonstration": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no built world slice yet supplies an optional worked example preserving the child's draft per Spec 666."
+    },
+    "different_use": {
+      "status": "missing",
+      "evidence": "Proposal pack only; companion world slice at paris and revisits (Act IV) are not yet built."
+    },
+    "lasts": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no paris world persistence or next-day neighbour reaction is built yet."
+    }
+  },
+  "open_questions": [
+    "Confirm paris Archive drawer placement and Act III entry under carrier 'Inspect a source' (planned revisits: Act IV)."
+  ]
+}

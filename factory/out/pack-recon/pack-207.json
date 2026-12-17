@@ -1,0 +1,61 @@
+{
+  "inventory_id": "pack-207",
+  "spec": "docs/specs/207-bells-and-calendars.md",
+  "pins": {
+    "main": "2f03f7be78d094cb668219be70e11b3aa0267d1e",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "verdict": "fold",
+  "slice": "Act II M5/M7 Bells and Calendars at cafe (Willowbank's mended clock tower & square: day ordering, sand-glass duration, looping calendar, 720-minute coupled tower clock, 24-hour Day Line)",
+  "world_home": "cafe",
+  "families": [
+    "M5-II",
+    "M1-II"
+  ],
+  "topic_ids": [
+    "mt_-vvVxpOHG2",
+    "mt_0XxyaQLRhn",
+    "mt_2yas4Unc8o",
+    "mt_3XJkeIn6J6",
+    "mt_4emC463IyW",
+    "mt_4m8BimI4G5",
+    "mt_6XCURuNwPw",
+    "mt_EXlmTURK_o",
+    "mt_HNOPGJYiRK",
+    "mt_IL86kadLSS",
+    "mt_TcG90kS8nu",
+    "mt_UNzojLkNdm",
+    "mt_WfrE_4r-kY",
+    "mt__N55B7u7HD",
+    "mt_bj1YCgNWUx",
+    "mt_d8al9JcajP",
+    "mt_nvdpxAJTBG"
+  ],
+  "five_tests": {
+    "need": {
+      "status": "met",
+      "evidence": "Because the storm stops the town bell clock at a quarter past three, Pip and Dot help wind and set the hands, the librarian pins seasonal festivals where Pip draws every Tuesday as his birthday, Dot chalks Vadoalto coach times against Bramble's 12-hour assumption, and Léon writes ferry times as \"13 h 05\".",
+      "path": "docs/specs/207-bells-and-calendars.md"
+    },
+    "handle": {
+      "status": "met",
+      "evidence": "Shift a Today marker across yesterday/today/tomorrow strips, compare shared-start 1- and 5-minute sand-glasses, turn a looping week/month calendar with leap-year rules, step a coupled 720-position tower clock by 1 or 5 minutes, and count jumps across a 24-hour Day Line.",
+      "path": "docs/specs/207-bells-and-calendars.md"
+    },
+    "demonstration": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no built world slice yet supplies an optional worked example preserving the child's draft per Spec 666."
+    },
+    "different_use": {
+      "status": "missing",
+      "evidence": "Proposal pack only; companion world slice at cafe and revisits (Act III) are not yet built."
+    },
+    "lasts": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no cafe world persistence or next-day neighbour reaction is built yet."
+    }
+  },
+  "open_questions": [
+    "Confirm cafe / town-square clock tower placement and Act II entry under carrier 'Order, repeat or predict' (planned revisits: Act III)."
+  ]
+}
