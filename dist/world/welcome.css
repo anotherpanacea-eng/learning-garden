@@ -82,7 +82,10 @@
   box-shadow: 0 3px 7px #2f210777; padding-inline: 15px;
 }
 #watch-storm span, #watch-storm small { color: #ffdc8d; }
-#welcome #watch-storm:focus-visible { outline-color: var(--heading); }
+#welcome #watch-storm:focus-visible {
+  outline-color: #113f39;
+  box-shadow: 0 0 0 6px #fff6df;
+}
 #welcome #welcome-play strong { color: var(--accent); }
 #welcome #welcome-tip {
   border-top: 1px solid #d8ac6a; padding-top: .42em; font-size: .95rem;
@@ -111,6 +114,7 @@
     --heading: #c7f9e6;
     --accent: #ffda91;
   }
+  #welcome button { border-color: #f7cb78; }
   #welcome :focus-visible { outline-color: #fff6df; }
 }
 @media (orientation: landscape) {
