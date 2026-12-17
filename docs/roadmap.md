@@ -110,7 +110,7 @@ Home now opens the world. The Willowbank Library opens the earlier After the Sto
 
 #### Willowbank on December 17
 
-In Willowbank’s **Story Loft**, open **Stage** and choose [Check my order](https://github.com/anotherpanacea-eng/learning-garden/pull/696#issuecomment-7803490875). Try **Set a stage goal** to put the joke first or bow early for a laugh. **Ask Dot** gives a different hint after you check. You can change the order and try again without saving a goal.
+In Willowbank’s **Story Loft**, open **Stage** and choose [Check my order](https://github.com/anotherpanacea-eng/learning-garden/pull/696#issuecomment-7803490875). Choose **Set a stage goal** and pick **Early bow for a laugh**. Use **Ask Dot** for a hint. You can change the order and try again without saving a goal.
 
 #### Willowbank on December 16
 
