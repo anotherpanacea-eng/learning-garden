@@ -18,7 +18,7 @@ export const RHYTHM_SOURCES=Object.freeze([
 export const rhythmSourceById=id=>RHYTHM_SOURCES.find(s=>s.id===id)||null;
 export const RHYTHM_TEACHING=Object.freeze([
  {title:'One whole note',text:'One whole note takes all four beats of this bar.',sequence:['w']},
- {title:'Two half notes',text:'Each half note takes two beats. Two halves take the same time as one whole note. There are two sound beginnings instead of one.',sequence:['h','h']},
+ {title:'Two half notes',text:'A half note takes two beats. Two half notes last as long as one whole note. Listen or look for two starts instead of one.',sequence:['h','h']},
  {title:'Four quarter notes',text:'Each quarter note takes one beat. Four quarters fill the same bar. Four sound beginnings, the same two seconds.',sequence:['q','q','q','q']},
  {title:'A quiet beat',text:'This bar has three quarter notes and one quarter rest. The rest takes one beat too. It is quiet, and we keep counting.',sequence:['q','rq','q','q']}
 ].map(s=>Object.freeze({...s,sequence:Object.freeze(s.sequence)})));

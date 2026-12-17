@@ -416,7 +416,7 @@ export const ratioBarsCopy = {
   "3. Picture1:2:3/u10/reference whole": "Red is 10, blue is 20, and white is 30. All three shares sum to 60.",
   "Every helper footer": "This is a ready-made worked example. Your own bars stay unchanged. Return at any step.",
   "Own-invitation helper notice, when its frozen steps refer to the current case": "This example uses this invitation’s own recipe and given amount. It may supply part or all of a fitting plan. Your own bars stay yours to change.",
-  "Together": "Choose Working together if a grown-up is helping with this invitation. It is your report, not a test.",
+  "Together": "If a grown-up is helping with this invitation, choose Working together. This is your own report. It isn’t a test.",
   "Greeting": "Your bars are here. Earlier comparisons still show the models they used.",
   "Bridge fold": "Back at the shade pots",
   "Bridge text": "These bars allocate a specified amount in an ordered recipe. The shade pots let you change scoop amounts and compare their proportions. Both use relative amounts, but their jobs differ. Your work stays in each tool.",

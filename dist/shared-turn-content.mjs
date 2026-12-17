@@ -14,7 +14,7 @@ export const sharedTurnLessons=freeze([
 ]);
 export const sharedTurnCopy=freeze({
  title:'Share a turn',entryIntro:'The miller is trying two colors for a turning sign. How can two parts share the same turn?',
- intro:'A drawing for the town sign. Explore two parts of one turn, then cover a label.',
+ intro:'Try two parts of one turn on the town sign drawing. Then cover a label.',
  lifetime:'Your parts and ideas stay while you visit Hinge Bench. Leaving the room or opening the explorer chooser clears them. Your notes are not changed.',
  buildTeaching:'A degree is one of 360 equal parts of a full turn. These two marked parts share one pin and fill the whole. Turn the whole picture: their measures stay the same.',
  curveNote:'The curves are drawn at different sizes so you can tell them apart. Their size does not change the turn.',

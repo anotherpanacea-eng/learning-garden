@@ -3,7 +3,7 @@ const freeze=x=>{if(x&&typeof x==='object'){Object.values(x).forEach(freeze);Obj
 export const shadowCopy=freeze({
   "title": "Shadow Yard",
   "entry": "Compare heights and shadows.",
-  "opening": "The café wonders how tall its flagpost is. Can shadows help us propose a height?",
+  "opening": "The café wants to know how tall its flagpost is. The ruler is feeling rather short. Can we use shadows to estimate the height?",
   "model": "An invented model: level ground, upright posts and, where stated, the same sunny moment. Sunlight is treated as parallel.",
   "task": "Propose a height",
   "choose": "Choose a height",

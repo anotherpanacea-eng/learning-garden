@@ -2,7 +2,7 @@
 export const magpieCopy = {
  entryTitle: "The magpie's pictures",
  entryIntro: "Visit a make-believe party. What pictures do the guests' sayings make?",
- intro: 'A make-believe party. These pictures are imagined, not things that happened.',
+ intro: 'An imaginary party. These pictures show what we made up.',
  learnIntro: 'Look at words, pictures and the words around a saying.',
  sortIntro: 'Compare three sayings used literally with their party uses. Keep your own idea, then open another reading if you wish.',
  uncertainty: 'Not sure yet. We can look together.',
