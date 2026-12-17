@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync} from 'node:fs';
+import {cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {BUDGET_RULES, VIEWPORTS, auditWorldJourney, checkPlayBudget} from '../scripts/check-world-journey.mjs';
@@ -15,13 +15,13 @@ assert.equal(BUDGET_RULES.forbidSelect, true);
 assert.equal(BUDGET_RULES.minTouchPx, 44);
 assert.equal(VIEWPORTS.length, 4);
 
-// Positive + negative LG-79 play-budget assertions
+// Positive + exact-boundary + negative LG-79 play-budget assertions
 const goodMetrics = {
   initialWords: 12,
-  firstMotionMs: 2000,
-  wrongFeedbackMs: 160,
-  roundMs: 6360,
-  soundsInitiated: 14,
+  firstMotionMs: 4999,
+  wrongFeedbackMs: 999,
+  roundMs: 119999,
+  soundsInitiated: 1,
   minTouchPx: 44,
   touchViolations: [],
   selectCount: 0,
@@ -30,9 +30,9 @@ const goodMetrics = {
 };
 assert.equal(checkPlayBudget(goodMetrics).ok, true);
 assert.equal(checkPlayBudget({...goodMetrics, initialWords: 13}).ok, false);
-assert.equal(checkPlayBudget({...goodMetrics, firstMotionMs: 5100}).ok, false);
-assert.equal(checkPlayBudget({...goodMetrics, wrongFeedbackMs: 1100}).ok, false);
-assert.equal(checkPlayBudget({...goodMetrics, roundMs: 125000}).ok, false);
+assert.equal(checkPlayBudget({...goodMetrics, firstMotionMs: 5000}).ok, false);
+assert.equal(checkPlayBudget({...goodMetrics, wrongFeedbackMs: 1000}).ok, false);
+assert.equal(checkPlayBudget({...goodMetrics, roundMs: 120000}).ok, false);
 assert.equal(checkPlayBudget({...goodMetrics, soundsInitiated: 0}).ok, false);
 assert.equal(checkPlayBudget({...goodMetrics, minTouchPx: 43}).ok, false);
 assert.equal(checkPlayBudget({...goodMetrics, selectCount: 1}).ok, false);
@@ -40,6 +40,23 @@ assert.equal(checkPlayBudget({...goodMetrics, selectCount: 1}).ok, false);
 const tempRoot = mkdtempSync(join(tmpdir(), 'lg-journey-neg-'));
 try {
   cpSync(new URL('../dist/world', import.meta.url), join(tempRoot, 'dist/world'), {recursive: true});
+  for (const rel of [
+    'dist/act-two-content.mjs',
+    'dist/town-film.mjs',
+    'dist/assets/town-film-poster.jpg',
+    'dist/assets/town-film-take2.mp4',
+    'dist/assets/town-film-take2.vtt',
+    'scripts/world-offline-worker.template.js',
+  ]) {
+    const dest = join(tempRoot, rel);
+    mkdirSync(join(dest, '..'), {recursive: true});
+    cpSync(new URL(`../${rel}`, import.meta.url), dest);
+  }
+
+  // Baseline fixture must pass identically to the repo root before mutations.
+  const baseline = auditWorldJourney(tempRoot);
+  assert.equal(baseline.ok, true, `Isolated baseline fixture failed: ${baseline.errors.join('; ')}`);
+
   const htmlPath = join(tempRoot, 'dist/world/index.html');
   const originalHtml = readFileSync(htmlPath, 'utf8');
   const valleyPath = join(tempRoot, 'dist/world/content/valley.json');
@@ -48,6 +65,8 @@ try {
   const tilesBytes = readFileSync(tilesPath);
   const workerPath = join(tempRoot, 'dist/world/offline-worker.js');
   const originalWorker = readFileSync(workerPath, 'utf8');
+  const townFilmPath = join(tempRoot, 'dist/town-film.mjs');
+  const originalTownFilm = readFileSync(townFilmPath);
 
   // 1. Forbidden <select> element
   writeFileSync(htmlPath, originalHtml.replace('</body>', '<select><option>x</option></select></body>'));
@@ -95,15 +114,27 @@ try {
   assert.equal(assetFail.ok, false);
   assert.ok(assetFail.errors.some(e => e.includes('farm-tiles.png')));
 
-  // 7. Missing offline-worker.js
+  // 7. Missing external ../town-film.mjs asset
   writeFileSync(tilesPath, tilesBytes);
+  rmSync(townFilmPath);
+  const extFail = auditWorldJourney(tempRoot);
+  assert.equal(extFail.ok, false);
+  assert.ok(extFail.errors.some(e => e.includes('town-film.mjs')));
+
+  // 8. Stale offline-worker.js fingerprint/contents
+  writeFileSync(townFilmPath, originalTownFilm);
+  writeFileSync(workerPath, originalWorker.replace(/"fingerprint":\s*"[0-9a-f]+"/, '"fingerprint": "stale-fingerprint"'));
+  const staleFail = auditWorldJourney(tempRoot);
+  assert.equal(staleFail.ok, false);
+  assert.ok(staleFail.errors.some(e => e.includes('stale or out of sync')));
+
+  // 9. Missing offline-worker.js
   rmSync(workerPath);
   const workerFail = auditWorldJourney(tempRoot);
   assert.equal(workerFail.ok, false);
   assert.ok(workerFail.errors.some(e => e.includes('offline-worker.js')));
-  writeFileSync(workerPath, originalWorker);
 } finally {
   rmSync(tempRoot, {recursive: true, force: true});
 }
 
-console.log('World journey static & negative checks passed: 10 walkable stops, offline worker/assets, LG-79 budget rules, 4 viewports, 14 negative regressions.');
+console.log('World journey static & negative checks passed: 10 walkable stops, full renderWorker parity, LG-79 budget rules (incl. exact boundaries), 4 viewports, 16 negative regressions.');

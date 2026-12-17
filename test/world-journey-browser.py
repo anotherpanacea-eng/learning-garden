@@ -74,7 +74,7 @@ def main():
         tmp_path = Path(tmpdir)
         try:
             with pw.chromium.launch(args=['--enable-unsafe-swiftshader'], **options) as browser:
-                # 1. Run LG-79 touch playtest & full barn repair round, capturing budget metrics.
+                # 1. Run LG-79 touch playtest & full barn repair round, capturing pre-reload sounds + Spec 664 welcome vs gameplay opening words.
                 play_ctx = browser.new_context(viewport={'width': 1024, 'height': 768}, has_touch=True, service_workers='block')
                 play_ctx.add_init_script(playtest['SOUND_SPY'])
                 play_page = play_ctx.new_page()
@@ -84,15 +84,40 @@ def main():
                 play_ctx.on('weberror', lambda ev: page_errors.append(str(ev.error)))
                 play_page.on('console', lambda msg: console_errors.append(msg.text) if msg.type == 'error' else None)
 
-                tape = playtest['Tape'](play_page, tmp_path / 'playtest', (1024, 768))
-                playtest['controls'](tape, origin)
-                playtest['first_round'](tape)
+                welcome_stats = {}
+                sound_capture = {'pre_reload': 0}
+                orig_start_opening = walking['start_opening']
+                orig_reload_farm = farm['reload_farm']
+
+                def capture_welcome(p):
+                    dlg_text = p.locator('#welcome').inner_text() if p.locator('#welcome').count() else ''
+                    btn_texts = ' '.join(p.locator('#welcome button').all_inner_texts()) if p.locator('#welcome button').count() else ''
+                    welcome_stats['dialog_words'] = sum(any(c.isalpha() for c in t) for t in dlg_text.split())
+                    welcome_stats['choice_words'] = sum(any(c.isalpha() for c in t) for t in btn_texts.split())
+                    return orig_start_opening(p)
+
+                def capture_sounds_before_reload(p, pic):
+                    sound_capture['pre_reload'] = p.evaluate('window.playtestSounds')
+                    return orig_reload_farm(p, pic)
+
+                walking['start_opening'] = capture_welcome
+                farm['reload_farm'] = capture_sounds_before_reload
+                try:
+                    tape = playtest['Tape'](play_page, tmp_path / 'playtest', (1024, 768))
+                    playtest['controls'](tape, origin)
+                    playtest['first_round'](tape)
+                finally:
+                    walking['start_opening'] = orig_start_opening
+                    farm['reload_farm'] = orig_reload_farm
+
                 assert not tape.flags, f'LG-79 playtest raised flags: {tape.flags}'
-                sounds_initiated = play_page.evaluate('window.playtestSounds')
-                assert sounds_initiated > 0, 'Expected audible sound initiation during gameplay round'
+                sounds_initiated = sound_capture['pre_reload']
+                assert sounds_initiated > 1, f'Expected multiple audible sounds during repair round, got {sounds_initiated}'
+                assert welcome_stats.get('dialog_words', 0) > welcome_stats.get('choice_words', 0) > 0
+                assert welcome_stats.get('choice_words', 0) <= 12
                 play_ctx.close()
 
-                # 2. Walk all 10 Valley stops across 320px/820px/1024px viewports, asserting real arrival & focus restoration.
+                # 2. Walk all 10 Valley stops across all 4 declared viewports, checking reopened maps & Escape focus retention.
                 nav_ctx = browser.new_context(has_touch=True, viewport={'width': 1024, 'height': 768})
                 nav_ctx.on('weberror', lambda ev: page_errors.append(str(ev.error)))
                 nav_page = nav_ctx.new_page()
@@ -106,7 +131,7 @@ def main():
                 farm['create'](nav_page, 'Sunflower')
                 assert_invariants(nav_page, min_touch_seen)
 
-                for w, h in ((320, 568), (820, 1180), (1024, 768)):
+                for w, h in ((320, 568), (390, 844), (820, 1180), (1024, 768)):
                     nav_page.set_viewport_size({'width': w, 'height': h})
                     assert_invariants(nav_page, min_touch_seen)
                     tap(nav_page, 'Open valley map')
@@ -121,7 +146,9 @@ def main():
                 nav_page.set_viewport_size({'width': 1024, 'height': 768})
                 for stop in stops:
                     tap(nav_page, 'Open valley map')
+                    expect(nav_page.locator('#valley')).to_be_visible()
                     expect(nav_page.locator('#valley')).to_have_attribute('data-view', 'map')
+                    assert_invariants(nav_page, min_touch_seen)
                     tap(nav_page, f'Travel to {stop["name"]}')
                     expect(nav_page.locator('#valley')).to_be_visible()
                     expect(nav_page.locator('#valley')).to_have_attribute('data-view', 'caption')
@@ -150,6 +177,8 @@ def main():
 
         elapsed = time.monotonic() - start
         metrics = {
+            'welcomeDialogWords': welcome_stats['dialog_words'],
+            'welcomeChoiceWords': welcome_stats['choice_words'],
             'initialWords': tape.metrics['visible words at open'],
             'firstMotionMs': round(tape.metrics['seconds to first movement including local load'] * 1000),
             'wrongFeedbackMs': round(tape.metrics['seconds for wrong stir feedback'] * 1000),
@@ -171,9 +200,10 @@ def main():
 
     print(
         f'World journey QA passed in {elapsed:.1f}s: '
-        f'{len(stops)}/10 stops arrived + Escape focus, 320/820/1024px zero overflow & >=44px touch targets, '
-        f'LG-79 budget verified (words={metrics["initialWords"]}, move={metrics["firstMotionMs"]}ms, '
-        f'wrong={metrics["wrongFeedbackMs"]}ms, round={metrics["roundMs"]}ms, sounds={sounds_initiated}).'
+        f'{len(stops)}/10 stops arrived + reopened-map invariants + Escape focus, '
+        f'320/390/820/1024px zero overflow & >=44px touch targets (min={metrics["minTouchPx"]}px), '
+        f'LG-79 budget verified (welcomeDialogWords={metrics["welcomeDialogWords"]}, welcomeChoiceWords={metrics["welcomeChoiceWords"]}, gameplayInitialWords={metrics["initialWords"]}, '
+        f'move={metrics["firstMotionMs"]}ms, wrong={metrics["wrongFeedbackMs"]}ms, round={metrics["roundMs"]}ms, sounds={sounds_initiated}).'
     )
 
 

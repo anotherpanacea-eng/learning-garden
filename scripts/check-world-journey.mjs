@@ -108,7 +108,6 @@ export function auditWorldJourney(root = ROOT) {
   }
 
   for (const rel of runtimePaths) {
-    if (rel.startsWith('../')) continue;
     const full = resolve(root, 'dist/world', rel);
     if (!existsSync(full) || statSync(full).size <= 0) {
       errors.push(`Missing or empty offline runtime asset: dist/world/${rel}`);
@@ -117,10 +116,9 @@ export function auditWorldJourney(root = ROOT) {
 
   const workerText = readFileSync(workerPath, 'utf8');
   const templatePath = resolve(root, 'scripts/world-offline-worker.template.js');
-  const hasAllExternal = runtimePaths
-    .filter(rel => rel.startsWith('../'))
-    .every(rel => existsSync(resolve(root, 'dist/world', rel)));
-  if (existsSync(templatePath) && hasAllExternal) {
+  if (!existsSync(templatePath)) {
+    errors.push('Missing scripts/world-offline-worker.template.js');
+  } else if (errors.every(e => !e.startsWith('Missing or empty offline runtime asset:'))) {
     try {
       const files = runtimePaths.map(rel => [rel, readFileSync(resolve(root, 'dist/world', rel))]);
       const generated = renderWorker(readFileSync(templatePath, 'utf8'), files);
@@ -129,21 +127,6 @@ export function auditWorldJourney(root = ROOT) {
       }
     } catch (err) {
       errors.push(`Offline worker verification failed: ${err.message}`);
-    }
-  } else {
-    const match = /\{"fingerprint":"[0-9a-f]{64}","assets":(\[\[[\s\S]*?\]\])\}/.exec(workerText);
-    if (!match) {
-      errors.push('dist/world/offline-worker.js missing embedded asset manifest');
-    } else {
-      const manifestMap = new Map(JSON.parse(match[1]));
-      for (const rel of runtimePaths) {
-        if (rel.startsWith('../')) continue;
-        const full = resolve(root, 'dist/world', rel);
-        if (!existsSync(full)) continue;
-        if (manifestMap.get(rel) !== sha256(readFileSync(full))) {
-          errors.push(`Offline worker hash mismatch for dist/world/${rel}`);
-        }
-      }
     }
   }
 
