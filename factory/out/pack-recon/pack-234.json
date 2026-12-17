@@ -29,7 +29,7 @@
   "five_tests": {
     "need": {
       "status": "met",
-      "evidence": "Using strictly drawings, wooden Traveler puppets, and animal stories (never measuring the player), young readers explore how sense organs gather clues, how major bones support and protect, how reflexes shortcut brain signals, how enzymes snip food, and how hormones stabilize blood sugar.",
+      "evidence": "When a courier steps onto a thistle by the ferry path and pulls back her foot before anyone says \"ouch!\", Pip asks Dot how fast reflex loops, touch receptors, brain signals, and eyes work without conscious orders (Spec 234:23).",
       "path": "docs/specs/234-body-signals.md"
     },
     "handle": {

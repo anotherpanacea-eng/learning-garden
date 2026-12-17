@@ -40,7 +40,7 @@
   "five_tests": {
     "need": {
       "status": "met",
-      "evidence": "Gathering multi-step town slips and recipes from Vadoalto's seed exchange reveals that learners need structured planning habits—sorting extra vs missing facts, spotting a first broken reasoning step, keeping units precise, choosing smart tools/forms, and revising simple models against data.",
+      "evidence": "Opening a damp envelope of mixed recipes and supply prices, Wren needs Dot's help crossing out extra distraction numbers and choosing useful operation models before settling the baker's slip (Spec 205:21).",
       "path": "docs/specs/205-hard-problems.md"
     },
     "handle": {

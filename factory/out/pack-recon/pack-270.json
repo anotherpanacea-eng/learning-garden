@@ -33,7 +33,7 @@
   "five_tests": {
     "need": {
       "status": "met",
-      "evidence": "Building past Spec 628's single Paris 1910 chronology at Travelers' Archive, nonfiction readers need structured tools across Paris, Valencia 1957, Room for the River, Marks on the Wall, and the Nile to decode text features, spot causal structures, verify claims, and synthesize two texts together.",
+      "evidence": "After Nuria writes that Vadoalto's flood post crested first, the librarian opens river charts and side-by-side press tables to determine how many hours earlier the crest arrived and verify claim vs diagram wording (Spec 270:25).",
       "path": "docs/specs/270-archive-reading-room.md"
     },
     "handle": {

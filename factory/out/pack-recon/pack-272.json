@@ -32,7 +32,7 @@
   "five_tests": {
     "need": {
       "status": "met",
-      "evidence": "Short fables and single scenes leave learners untested on how character traits emerge across full novels, how opening chapters plant late payoffs, how parallel threads create suspense, or how competing quotes either prove or leave open a literary interpretation.",
+      "evidence": "When Dot and Bramble disagree over whether Toad changed from boastful driver to dependable friend, the librarian asks them to cite quoted speeches and stage directions across the play rather than guessing motives (Spec 272:26).",
       "path": "docs/specs/272-long-story.md"
     },
     "handle": {

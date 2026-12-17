@@ -31,7 +31,7 @@
   "five_tests": {
     "need": {
       "status": "met",
-      "evidence": "Noticing black and white lambs in one ewe's twin birth and shaded vs sunlit grafted apple trees invites explorers to compare life-cycle backbones, separate inherited traits from environmental or learned differences, and test natural selection on pale vs sooty mill bark.",
+      "evidence": "Pip thinks a differently colored spring lamb has strayed from the flock until the orchard keeper explains inherited traits beside moth colour shifts and bird-beak clues across seasons (Spec 161:23).",
       "path": "docs/specs/161-like-and-unlike.md"
     },
     "handle": {

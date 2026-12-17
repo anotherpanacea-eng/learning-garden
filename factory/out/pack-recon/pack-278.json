@@ -6,7 +6,7 @@
     "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
   },
   "verdict": "fold",
-  "slice": "Act III E2/E4 The Exchange Manifest at vadoalto (adapts #post/manifest onto Vadoalto's cargo manifest & market list bench: list colons/semicolons, clause-joining punctuation, titles/layout formatting, restricting commas)",
+  "slice": "Act III E2/E4 Market List & Exchange Manifest at vadoalto (relocates #post/manifest onto Vadoalto's market-list & cargo desk: early market-list colons/semicolons stay unlocked before Act VI manifest pages open)",
   "world_home": "vadoalto",
   "families": [
     "E2-III",
@@ -27,7 +27,7 @@
   "five_tests": {
     "need": {
       "status": "met",
-      "evidence": "When Dot writes a comma-only shipping manifest that causes Pip to misload crate groupings, writers see why colons introduce formal lists, semicolons separate comma-containing loads, punctuation choices connect whole clauses, and italics vs quotes distinguish book vs article titles.",
+      "evidence": "On market day before Act VI manifest pages open, the baker's unpunctuated market list leaves Pip searching for \"one dozen\" across run-together goods—motivating list colons, semicolon separators for comma-containing items, clause joins, and clean layout (Act VI shipping manifest stays gated to Act VI ch. 2 per Spec 278:17-25).",
       "path": "docs/specs/278-exchange-manifest.md"
     },
     "handle": {
@@ -49,6 +49,6 @@
     }
   },
   "open_questions": [
-    "Adapts #post/manifest onto Vadoalto's cargo exchange manifest (using dual market-list vs Act VI manifest scope) under Act III carrier 'Inspect a source' (planned revisits: Act IV)."
+    "Explicitly relocates Post Office #post/manifest onto vadoalto (starting with the baker's page-free market list before Act VI manifest pages open per Spec 278:17-25) under Act III carrier 'Inspect a source' (planned revisits: Act IV)."
   ]
 }

@@ -37,7 +37,7 @@
   "five_tests": {
     "need": {
       "status": "met",
-      "evidence": "Counting autumn flocks migrating over the high Pyrenean pass above Vadoalto asks learners to identify birds by observable silhouette and flight cues, track flocks without misreading chart scales, and see why birds traverse linked biomes.",
+      "evidence": "After Nuria's postcard from upstream and Willowbank's lookout count disagree on how many cranes passed in a single morning, explorers test how migration moves between winter wetlands and northern breeding meadows (Spec 144:33).",
       "path": "docs/specs/144-ways-of-the-birds.md"
     },
     "handle": {

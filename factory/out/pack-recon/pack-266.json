@@ -27,7 +27,7 @@
   "five_tests": {
     "need": {
       "status": "met",
-      "evidence": "Expanding beyond Word Garden's ten English bases, older readers need explicit strategies to tell true shared-root word families from false look-alikes, graft verb prefixes and suffixes, leverage Latin/Greek roots across Spanish/French cognates, and unpack unknown words.",
+      "evidence": "Reading Nuria's upstream notes at the Library, Pip mistakes Spanish \"librería\" for an English library, prompting Dot and Nuria to compare cognates, false friends, Spanish/French roots, and polite registers (Spec 266:27).",
       "path": "docs/specs/266-grafting-bench.md"
     },
     "handle": {

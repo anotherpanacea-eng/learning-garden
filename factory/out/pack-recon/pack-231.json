@@ -6,7 +6,7 @@
     "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
   },
   "verdict": "fold",
-  "slice": "Act III S3/S4 Animal Lives at saules (adapts #living/lives Animal Lives shelf to Les Saules high-ford lookout: scaled animal records, ocean backbone/gills key, herd vigilance tradeoff, symbiosis grid, animal-cognition controls, ocean migrations)",
+  "slice": "Act III S2/S3 Animal Lives at saules (hosts #living/lives beside Léon's mail boat & marine correspondence at Les Saules: animal records, Ocean Key, Lookout Meadow, symbiosis grid, mirror test, ocean year)",
   "world_home": "saules",
   "families": [
     "S3-III",
@@ -31,7 +31,7 @@
   "five_tests": {
     "need": {
       "status": "met",
-      "evidence": "Hearing high-ford izards whistle on watch and seeing blue whale scale cards invites explorers to compare animals using fitting record categories, separate marine invertebrates from vertebrates by features, model herd look-up vs grazing tradeoffs, and test how animal thinking is studied.",
+      "evidence": "When Léon writes from Les Saules enclosing ten sea-creature cards marked \"All fish, of course!\", Dot doubts his grouping and builds a branching ocean key, vertebrate check, and record comparison alongside meadow signals (Spec 231:22,26).",
       "path": "docs/specs/231-animal-lives.md"
     },
     "handle": {
@@ -53,6 +53,6 @@
     }
   },
   "open_questions": [
-    "Adapts #living/lives shelf to saules (Les Saules) for Act III whistling-izard high-ford continuity under carrier 'Observe and record' (planned revisits: Act IV)."
+    "Hosts #living/lives at saules via Léon's Les Saules river-mouth marine correspondence (Spec 231:22,26) for Act III entry under carrier 'Inspect a source' (planned revisits: Act IV)."
   ]
 }

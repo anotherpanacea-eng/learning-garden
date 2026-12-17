@@ -35,7 +35,7 @@
   "five_tests": {
     "need": {
       "status": "met",
-      "evidence": "Building beyond Spec 87's simple six-seed draw stall, explorers need structured tools to place impossible-to-certain phrases on a 0-to-1 scale, test fair vs uneven spinners, turn seed bags into fraction/decimal/percent probabilities, check complement totals, and count Venn overlaps without double-counting.",
+      "evidence": "At the Market Fair stall, Nuria claims her three-color game spinner must give every color an equal chance, prompting Pip and Dot to tally real trials alongside uneven sectors and tree counts (Spec 202:24).",
       "path": "docs/specs/202-chance-scale.md"
     },
     "handle": {

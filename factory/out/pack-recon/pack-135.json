@@ -30,7 +30,7 @@
   "five_tests": {
     "need": {
       "status": "met",
-      "evidence": "Keeping mountain ways and town water open mirrors Rome's Via Domitia roads and gravity-fed aqueducts, asking learners how layers shed rain, how arched bridges trade length for work, and what archaeological sources leave open.",
+      "evidence": "When Léon writes that townsfolk call every old stone bridge Roman and Lucie spots a much later mason mark, the miller asks how Romans actually supplied baths and fountains across valleys without modern pumps (Spec 135:29).",
       "path": "docs/specs/135-roads-and-water.md"
     },
     "handle": {

@@ -40,7 +40,7 @@
   "five_tests": {
     "need": {
       "status": "met",
-      "evidence": "Moving beyond single messages into multi-paragraph reports and Act V Keeper pages requires writers to decide when topics/speakers shift paragraphs, weave pronoun/linking cohesion, distinguish reader-centered revision from surface editing, back points with quotes, and revise project plans alongside an adult.",
+      "evidence": "Reading Pip's single unbroken wall of prose for the Gazette bakery notice, Dot cannot find when the shop opens—motivating topic-grouped paragraphs, headings, signpost transitions, and cohesive pronouns (Spec 277:26).",
       "path": "docs/specs/277-for-the-next-keeper.md"
     },
     "handle": {

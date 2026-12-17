@@ -34,7 +34,7 @@
     },
     "handle": {
       "status": "met",
-      "evidence": "Snap quotation, comma, and end-mark tiles into blank show-book slots and hear Pip voice every placement literally, fix comma-split misunderstandings, drag bracketed openers to the front, test quiet vs loud parenthesis marks, and toggle hyphens to flip pictures.",
+      "evidence": "Snap quotation, comma, and end-mark tiles into blank show-book slots with optional authored audio and neutral text fallback (Spec 264:58), fix comma-split misunderstandings, drag bracketed openers to the front, test quiet vs loud parenthesis marks, and toggle hyphens to flip pictures.",
       "path": "docs/specs/264-speech-marks.md"
     },
     "demonstration": {
