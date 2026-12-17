@@ -486,7 +486,7 @@ export function attachBow(round, farms, audio, onBowChanged) {
     if (!farms.temporary) farms.changed();
     onBowChanged?.();
     const label = colour === 'plain' ? 'plain' : colour;
-    say(farms.temporary ? 'I’ll try not to wag.' : `Pip is wearing his ${label} bow!`);
+    say(farms.temporary ? 'Just for this visit! I’ll try not to wag.' : `Pip is wearing his ${label} bow!`);
     audio.playSound(659, 988, .28, 'pluck');
     render(trigger);
   }

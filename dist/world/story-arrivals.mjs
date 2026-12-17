@@ -3,7 +3,7 @@ const OPTIONS = [
   {
     id: 'storm',
     title: 'Begin with the storm',
-    short: 'Shelter from the storm. In the morning, help Pip open a wet parcel.',
+    short: 'Shelter from the storm, then help Pip open a wet parcel.',
     longer: 'Start from the beginning in Willowbank: wait out the rain, dry Pip’s parcel on the windowsill, serve the welcome-back supper, and open the first page yourself.',
   },
   {

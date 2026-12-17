@@ -207,13 +207,8 @@ def bakers_change(page, kept):
     page.locator('[data-bun-coin="1"]').tap()
     page.locator('[data-bun-coin="5"]').tap()
     box = page.locator('#loft-bun-dish').bounding_box()
-    hits = page.locator('#loft-bun-dish').evaluate("""async (canvas) => {
-      const {coinAt} = await import('./orchard-coins.mjs');
-      for (let y = 0; y < 146; y += 4) for (let x = 0; x < 480; x += 4)
-        if (coinAt([1, 5], x, y) === 0) return [x, y];
-      return null;
-    }""")
-    page.locator('#loft-bun-dish').click(position={'x': hits[0] / 480 * box['width'], 'y': hits[1] / 146 * box['height']})
+    # Hit the penny's centre. Rounding a scaled rim coordinate can land on wood.
+    page.locator('#loft-bun-dish').click(position={'x': 78 / 480 * box['width'], 'y': 48 / 146 * box['height']})
     expect(page.locator('#loft-bun-total')).to_have_text('1 coin, 5¢ in the dish.')
     page.locator('#loft-bun-undo').tap()
     for _ in range(8):
