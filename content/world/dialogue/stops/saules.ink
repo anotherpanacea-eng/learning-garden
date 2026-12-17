@@ -34,5 +34,5 @@ News travels quickly downstream! Dot's ferry flag is easy to spot from our bend 
 -> END
 
 === saules_kept ===
-Your picture is hanging right in the window above the quay! The neighbours smile every time the boat passes. #speaker:leon #line:saules.kept_1
+Your picture’s in the window above the quay. You can see it from the boat. #speaker:leon #line:saules.kept_1
 -> END

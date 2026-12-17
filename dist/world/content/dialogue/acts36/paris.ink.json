@@ -124,7 +124,7 @@
         null
       ],
       "label_fact": [
-        "^State what the source directly shows, separate observation from guess, and keep the real credit line beside the image. ",
+        "^What can you see in the picture? Say which parts are guesses. Keep the real credit line beside the picture. ",
         "#",
         "^speaker:lucie ",
         "/#",

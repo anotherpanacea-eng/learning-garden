@@ -18,7 +18,7 @@
     {
       "act_3": [
         [
-          "^Nuria sent dark honey for the café counter, and everyone is trading stories from up and down the river! ",
+          "^We’re swapping river stories at the café. Come taste the dark honey Nuria sent. ",
           "#",
           "^speaker:ember ",
           "/#",
@@ -87,7 +87,7 @@
           {
             "b": [
               "\n",
-              "^Our town meeting plan is pinned on the board, and the dragons' roost stakes are written right beside it. ",
+              "^Our plan’s on the board. Beside it we wrote what it could mean for the dragons’ roost. ",
               "#",
               "^speaker:dot ",
               "/#",
@@ -202,7 +202,7 @@
         null
       ],
       "door_note": [
-        "^Our guide plans to pin a first guess there as soon as Page Four dries out. ",
+        "^Our guide’s waiting for Page Four to dry before pinning a first guess there. ",
         "#",
         "^speaker:dot ",
         "/#",

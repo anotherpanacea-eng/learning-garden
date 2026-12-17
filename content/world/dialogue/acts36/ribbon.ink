@@ -32,7 +32,7 @@ My grandmother's ribbons mark the high ridge path down to the ford — forty-fiv
   -> tie_note
 
 === shortcut_note ===
-The low shortcut is quick in dry weather, yet one sudden storm turns the stones slick and deep. #speaker:bramble #line:a36.ribbon.act3_shortcut
+The low path is quick when it’s dry. One storm can make the stones slick and the water deep. #speaker:bramble #line:a36.ribbon.act3_shortcut
 -> END
 
 === tie_note ===

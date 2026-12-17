@@ -94,7 +94,7 @@
         null
       ],
       "act_5": [
-        "^Now it is our turn to keep a question of our own — make something, decide whether to revise or keep it, and write down its limit. ",
+        "^What’s our question? Make something, then keep it or revise it. Write down what it can’t tell us. ",
         "#",
         "^speaker:pip ",
         "/#",
@@ -140,7 +140,7 @@
         null
       ],
       "keeper_clue": [
-        "^Share three chapters across Willow Bridge to finish Act Three and read Page Three in Pip's parcel! ",
+        "^Share three chapters across Willow Bridge to finish Act Three and read Page Three in my parcel! ",
         "#",
         "^speaker:pip ",
         "/#",
@@ -152,7 +152,7 @@
         null
       ],
       "pack_seedlings": [
-        "^Four apple seedlings in each bundle! Nuria wants to compare wet-ground and dry-ground roots. ",
+        "^Four apple seedlings per bundle. Nuria wants to compare roots in wet and dry ground. ",
         "#",
         "^speaker:pip ",
         "/#",

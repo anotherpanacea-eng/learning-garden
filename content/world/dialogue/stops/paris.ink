@@ -22,7 +22,7 @@ Mind the cat asleep on the ledger! Here at the bookstall we keep photographs and
   -> paris_glass
 
 === paris_where ===
-No — Paris is a real city far across the map, and our 1910 flood photograph is real history, kept separate from Willowbank tales. #speaker:lucie #line:paris.stall_where
+No. Paris is a real city far away. This photograph shows its flood in 1910. Willowbank is a story. #speaker:lucie #line:paris.stall_where
 -> END
 
 === paris_glass ===

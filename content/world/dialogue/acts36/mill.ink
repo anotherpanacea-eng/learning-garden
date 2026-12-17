@@ -20,7 +20,7 @@ VAR act_6_warned = false
 }
 
 === act_3 ===
-Vadoalto's grain sacks keep the millstones humming every market week. #speaker:dot #line:a36.mill.act3_1
+We grind grain from Vadoalto every market week. You can hear the stones from the road. #speaker:dot #line:a36.mill.act3_1
 -> END
 
 === act_4 ===
@@ -43,5 +43,5 @@ High water reaches the mill at six, so we must start setting the timber boards n
 -> END
 
 === act_6_after ===
-The warning reached us in time! The flour stayed dry in the loft and the mill wheel turns clear again. #speaker:dot #line:a36.mill.act6_after
+Your warning came in time to haul the flour up to the loft. It’s dry, and the wheel’s turning again. #speaker:dot #line:a36.mill.act6_after
 -> END

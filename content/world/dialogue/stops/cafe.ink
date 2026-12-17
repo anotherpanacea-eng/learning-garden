@@ -27,7 +27,7 @@ Plates are clinking in the kitchen, and I am looking for Duckling under every ti
   -> loft_clue
 
 === duckling_clue ===
-Check the bowl, the biscuit tin, and the big flour hat — Duckling loves a warm corner. #speaker:baker #line:cafe.morning_duckling
+Duckling loves a warm corner. Before I start baking, could you check under the bowl, behind the biscuit tin and inside my big flour hat? #speaker:baker #line:cafe.morning_duckling
 -> END
 
 === loft_clue ===
@@ -35,18 +35,18 @@ Dot and Mira! Climb up whenever you like to swap cues or try the stage lamps. #s
 -> END
 
 === cafe_gathering ===
-Ember's birthday cups are lined up on the counter, and the Story Loft curtain is stitched. #speaker:ember #line:cafe.gathering_1
+My birthday cups are all in a row. I keep straightening them. The Loft curtain’s stitched, too. #speaker:ember #line:cafe.gathering_1
 + [Can I help with the drinks tray? #line:cafe.choice.drinks]
   -> drinks_note
 + [Tell me about the evening show. #line:cafe.choice.show]
   -> show_note
 
 === drinks_note ===
-Two guests share one batch: a hundred millilitres of cloud-water and a hundred and fifty of star-water, kept in separate jars. #speaker:ember #line:cafe.gathering_drinks
+One batch serves two guests. Keep the jars separate. 100 mL of cloud-water and 150 mL of star-water. #speaker:ember #line:cafe.gathering_drinks
 -> END
 
 === show_note ===
-Mira keeps bowing too early in rehearsal! Pip says the ducks laugh either way. #speaker:mira #line:cafe.gathering_show
+Come upstairs for rehearsal. Will you give me my cue to bow? I want to see where the flying hat lands. #speaker:mira #line:cafe.gathering_show
 -> END
 
 === cafe_after_party ===

@@ -26,7 +26,7 @@ Yes — in this pretend village game you can tap the glowing mushrooms for potio
 -> END
 
 === quiet_tip ===
-Everyone is checking their roofs after the storm. Even the owls tucked their feathers dry. #speaker:guide #line:woods.damp_quiet
+Everyone’s checking the roofs after the storm. The owls are seeing to their feathers. #speaker:guide #line:woods.damp_quiet
 -> END
 
 === dry_woods ===

@@ -22,14 +22,14 @@ VAR act_6_ended = false
 }
 
 === act_3 ===
-Nuria sent dark honey for the café counter, and everyone is trading stories from up and down the river! #speaker:ember #line:a36.cafe.act3_1
+We’re swapping river stories at the café. Come taste the dark honey Nuria sent. #speaker:ember #line:a36.cafe.act3_1
 + [What will go on the library door? #line:a36.cafe.choice.door]
   -> door_note
 + [When does the town meeting begin? #line:a36.cafe.choice.meeting]
   -> meeting_note
 
 === door_note ===
-Our guide plans to pin a first guess there as soon as Page Four dries out. #speaker:dot #line:a36.cafe.act3_door
+Our guide’s waiting for Page Four to dry before pinning a first guess there. #speaker:dot #line:a36.cafe.act3_door
 -> END
 
 === meeting_note ===
@@ -38,7 +38,7 @@ Right after we check the old flood ledger, the orchard trays, and the newspaper 
 
 === act_4 ===
 { act_4_plan != "":
-  Our town meeting plan is pinned on the board, and the dragons' roost stakes are written right beside it. #speaker:dot #line:a36.cafe.act4_planned
+  Our plan’s on the board. Beside it we wrote what it could mean for the dragons’ roost. #speaker:dot #line:a36.cafe.act4_planned
 - else:
   The town meeting table has three plans: the Wall, the Sponge, or Some of Each — and the dragons' roost depends on our choice too. #speaker:dot #line:a36.cafe.act4_1
 }

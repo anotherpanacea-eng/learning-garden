@@ -29,7 +29,7 @@ The stone quay is quiet today; bring a letter downstream whenever Willowbank beg
 -> END
 
 === act_3_active ===
-Letters drift both ways down the river now! Compare our words for water, bridge, and river on the post board. #speaker:leon #line:a36.saules.act3_1
+Letters go both ways along the river now. Compare our words for water, bridge and river on the post board. #speaker:leon #line:a36.saules.act3_1
 + [Does a wall upstream affect Les Saules? #line:a36.saules.choice.wall]
   -> wall_note
 + [How fast does the bell boat reach Willowbank? #line:a36.saules.choice.boat]

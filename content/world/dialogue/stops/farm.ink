@@ -28,7 +28,7 @@ The roof planks rattled all night, and my lantern paper nearly blew down the lan
 
 === dragon_rumour ===
 Over toward the lake, trailing little puffs of warm ash! #speaker:pip #line:farm.storm_dragons
-Dot says we should patch the rafters before the next shower arrives. #speaker:pip #line:farm.storm_dot #event:open.barn_request
+Dot says to patch the rafters before the next shower. #speaker:pip #line:farm.storm_dot #event:open.barn_request
 -> END
 
 === mend_plan ===
@@ -36,14 +36,14 @@ Good idea! Two moonpetals, one acorn, and half a jug of water in the pot. #speak
 -> END
 
 === after_barn ===
-Dry rafters at last! My lantern paper is safe, and look what washed up by the gate. #speaker:pip #line:farm.dry_1
+Dry rafters at last! My lantern paper’s safe. Look what washed up by the flowerpot. #speaker:pip #line:farm.dry_1
 + [What washed up? #line:farm.choice.parcel]
   -> parcel_hint
 + [Shall we light a lantern? #line:farm.choice.lantern]
   -> lantern_hint
 
 === parcel_hint ===
-A damp oilcloth parcel tied with string! Open Pip's parcel whenever you want to dry it and see what is inside. #speaker:pip #line:farm.dry_parcel
+My parcel’s wrapped in damp oilcloth. Tap Story to open it so we can dry the pages. #speaker:pip #line:farm.dry_parcel
 -> END
 
 === lantern_hint ===
@@ -56,5 +56,5 @@ Dot is watching sparrows on the garden rail if you want to help keep her week's 
 -> END
 
 === after_supper ===
-What a supper! The lanterns stayed lit past dusk, and a sealed letter from Vadoalto is waiting. #speaker:pip #line:farm.celebrated_1
+The lanterns stayed lit past dusk. There’s a letter from Vadoalto here for you, still sealed. #speaker:pip #line:farm.celebrated_1
 -> END
