@@ -332,6 +332,7 @@ def puff_orders(page):
     thanks = get('#ember-order-thanks')
     expect(thanks).to_have_attribute('data-who', 'pip')
     expect(thanks).to_contain_text('puff')
+    expect(thanks.locator('canvas')).to_be_visible()
     expect(get('#ember-order-gift')).to_be_hidden()
     expect(oven).to_be_hidden()
     table(0, 3, 3)

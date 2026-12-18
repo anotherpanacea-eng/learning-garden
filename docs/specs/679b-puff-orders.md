@@ -85,7 +85,8 @@ Temporary and in memory only, within the open counter. No saving, score, story w
 ## Implementation files
 
 - `dist/world/counter.mjs` holds the offer, puzzle view, bell, Show me tray and extra bake offer.
-- `dist/world/supper-core.mjs` gets pure plate add/remove and the check, reusing `move` and `serve`.
+- `dist/world/supper-core.mjs` gets the plate controls, move and bell check. The loose pile can hold all six, exceeding the ordinary scoop limit of five.
+- `dist/world/supper-scene.mjs` draws the recipient in the existing happy pose.
 - The existing bake function is reused unchanged.
 - `dist/world/content/supper.json` holds card and reply text.
 - The existing supper test module covers acceptance 1–12.

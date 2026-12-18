@@ -758,7 +758,7 @@ export function attachCounter(round, farms, refresh, audio, openBirthday) {
       upper(spoken(plates.length)) + (plates.length === 1 ? ' plate.' : ' plates.'),
       upper(plates.map(spoken).join(', ')) + '.',
       pile ? upper(spoken(pile)) + ' in the pile.' : 'The pile is empty.',
-      game.reply.words].filter(Boolean).join(' ');
+      game.reply.words, game.gift && pack.challenge.thanks[game.gift]].filter(Boolean).join(' ');
   }
   function openOrder() {
     if (!stage || !orderReady || example || game || ember.state) return;
@@ -811,8 +811,7 @@ export function attachCounter(round, farms, refresh, audio, openBirthday) {
     game.gift = who;
     game.table = {...game.table, dishes: [...guestPlates(game.table), 0]};
     thanks.dataset.who = who;
-    thanks.innerHTML = '<span aria-hidden=true>' + puff + '</span>';
-    thanks.append(pack.challenge.thanks[who]);
+    thanks.replaceChildren(stage.giftPortrait(who), pack.challenge.thanks[who]);
     drawOrder();
     piece('close').focus();
     audio.playSound(720, 990, .3);

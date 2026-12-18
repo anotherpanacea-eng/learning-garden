@@ -470,10 +470,10 @@
   color: #1a594a; background: #e8f6ee; border-radius: 12px;
 }
 #ember-order-thanks[data-who=ember] { color: #7a2f1f; background: #ffe5d4; }
-#ember-order-thanks span { display: inline-block; vertical-align: middle; margin-right: 4px; }
-#ember-order-thanks svg { width: 26px; height: 24px; }
+#ember-order-thanks { display: flex; gap: 6px; align-items: center; }
+#ember-order-thanks canvas { flex: none; width: 48px; height: 48px; }
 @media (prefers-reduced-motion: no-preference) {
-  #ember-order-thanks:not([hidden]) span { animation: order-hop .5s ease-out 2; }
+  #ember-order-thanks:not([hidden]) canvas { animation: order-hop .5s ease-out 2; }
   #ember-order-plates [data-fuller=true] { animation: order-glow .9s ease-in-out 2 alternate; }
 }
 @keyframes order-hop { 50% { transform: translateY(-8px) rotate(-10deg); } }
