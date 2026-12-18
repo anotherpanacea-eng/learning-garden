@@ -1,0 +1,223 @@
+{
+  "order": "TOPIC-TRIAGE-s6-waves",
+  "fleet": "LG-100",
+  "pins": {
+    "main": "41d90bbba669d38938bc3ff12a79d2aacab2fc6a",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "review": "Neon High with Codex review. Fit describes current world play. Families suggest possible acts. Within an act, teach prerequisites first. A topic listed here may still lack teaching support. Keep play open.",
+  "fit": "0 close reuse, 1 partial fit, 10 unassigned. Families are suggestions.",
+  "open_questions": [
+    "Could a second player recover an unseen message from a ribbon pattern they both know how to read?"
+  ],
+  "rows": [
+    {
+      "topic_id": "mt_n5_Jt4ExUd",
+      "name": "Patterns & Codes for Information",
+      "place": null,
+      "character": "Bramble",
+      "family": "S6-I",
+      "fit": 0,
+      "hard": [
+        "mt_ZL9qVVnpwN"
+      ],
+      "soft": [
+        "mt_ph4xZVMiVq"
+      ],
+      "action": "At Bramble’s gate players repeat colour patterns with matching notes. Nobody has to recover a message from the pattern.",
+      "reuse": "Propose extending ribbon so players pair colour and pitch codes with gate signals and test decoding.",
+      "source": "dist/world/ribbon-core.mjs, dist/world/counter.mjs",
+      "question": "Should ribbon add message-sending tasks, or stay focused on repeating colour patterns?",
+      "chain": "All prerequisites triaged, teaching unverified"
+    },
+    {
+      "topic_id": "mt_SFOSbVnrJ8",
+      "name": "Wave Behaviour Vocabulary",
+      "place": null,
+      "character": "Ember",
+      "family": "S6-III",
+      "fit": 0,
+      "hard": [],
+      "soft": [],
+      "action": "Ember plays fixed hums and farm shifts lamp shadows, without showing reflection, absorption, or transmission phenomena for learners to name.",
+      "reuse": "Defer until wave stops exist. Then propose a shared notebook matching wave terms to observed behaviours.",
+      "source": "dist/world/storm-song.mjs, dist/world/shadow.mjs, dist/world/shadow-core.mjs",
+      "question": "Should wave vocabulary stay woven into hands-on optics and sound stops rather than a separate stop?",
+      "chain": "No hard prerequisites"
+    },
+    {
+      "topic_id": "mt_ph4xZVMiVq",
+      "name": "Waves & How They Move",
+      "place": null,
+      "character": "Ferry keeper",
+      "family": "S6-III",
+      "fit": 0,
+      "hard": [
+        "mt_SFOSbVnrJ8",
+        "mt_ydtcIBwHB9"
+      ],
+      "soft": [
+        "mt__00ZSLnB7p"
+      ],
+      "action": "Fixed hum notes and colour sequences play discrete steps, lacking travelling wave motion that transfers energy without carrying matter along.",
+      "reuse": "Send a ripple under a cork at the ferry. Ask what travels and what bobs in place.",
+      "source": "dist/world/storm-song.mjs, dist/world/ribbon-core.mjs",
+      "question": "Could the ferry crossing host water-wave ripples later without crowding its current role?",
+      "chain": "All prerequisites triaged, teaching unverified"
+    },
+    {
+      "topic_id": "mt_qZro923zvz",
+      "name": "Light Travels in Straight Lines",
+      "place": "farm",
+      "character": "Wick",
+      "family": "S6-IV",
+      "fit": 1,
+      "hard": [
+        "mt_6w2g7aoPgz",
+        "mt_Oru08pKlxd",
+        "mt_SFOSbVnrJ8"
+      ],
+      "soft": [],
+      "action": "Moving the lamp left sends Wick’s shadow right. The player can test alignment but never draws the light path.",
+      "reuse": "Propose extending farm with movable ray guides so learners predict shadow positions before testing the lamp.",
+      "source": "dist/world/shadow.mjs, dist/world/shadow-core.mjs",
+      "question": "Should Wick's farm shadow scene grow into straight-ray prediction tasks, or stay an introductory shadow toy?",
+      "chain": "All prerequisites triaged, teaching unverified"
+    },
+    {
+      "topic_id": "mt_DQk9oDE7gr",
+      "name": "How Sound Waves Travel",
+      "place": null,
+      "character": "Ember",
+      "family": "S6-V",
+      "fit": 0,
+      "hard": [
+        "mt_LxK9OKZQZX",
+        "mt_ydtcIBwHB9"
+      ],
+      "soft": [],
+      "action": "Ember echoes up to five notes. The player cannot see what vibrates or follow a disturbance through a material.",
+      "reuse": "Defer Ember reuse. Propose a mill or woods stop showing vibrating strings pushing sound across materials.",
+      "source": "dist/world/storm-song.mjs, dist/world/ribbon-core.mjs",
+      "question": "Which quiet stop, such as mill or woods, best fits a visible sound-vibration bench?",
+      "chain": "All prerequisites triaged, teaching unverified"
+    },
+    {
+      "topic_id": "mt_PifbJOuXrG",
+      "name": "Reflection & Refraction",
+      "place": null,
+      "character": "Ferry keeper",
+      "family": "S6-V",
+      "fit": 0,
+      "hard": [
+        "mt_-2VNlwAR5z",
+        "mt_qZro923zvz",
+        "mt_SFOSbVnrJ8"
+      ],
+      "soft": [
+        "mt_gLy3ZgZWiN"
+      ],
+      "action": "Farm's lamp casts straight shadows past Wick alone, with no mirrors, glass boundaries, or angle controls for bouncing or bending light.",
+      "reuse": "Defer until ray guides exist. Propose a ferry lantern bench aiming beams at mirrors and water.",
+      "source": "dist/world/shadow.mjs, dist/world/shadow-core.mjs",
+      "question": null,
+      "chain": "Untriaged prerequisites in full chain: mt_3S10OOGPqu, mt_4MFUAsbx_6, mt_8OAGVdeTJ_, mt_MFfYcnv6Tv, mt_TdV9YGJEoY, mt_Y9XKzLrUAZ, mt_e4V6hvcuEJ, mt_h0CVtqI2xo, mt_qUGMyMYn9m, mt_qeZYF6HZ4o"
+    },
+    {
+      "topic_id": "mt_LxK9OKZQZX",
+      "name": "Wave Properties & Types",
+      "place": null,
+      "character": "Mill keeper",
+      "family": "S6-V",
+      "fit": 0,
+      "hard": [
+        "mt_ph4xZVMiVq",
+        "mt_SFOSbVnrJ8"
+      ],
+      "soft": [
+        "mt_VBl1T1sFCM"
+      ],
+      "action": "Embedded ribbon pitches and fixed hums hide frequency values and omit amplitude, wavelength, and transverse versus longitudinal comparisons.",
+      "reuse": "Defer until wave motion exists. Propose a mill rope and spring bench varying height and spacing.",
+      "source": "dist/world/ribbon-core.mjs, dist/world/storm-song.mjs",
+      "question": "Should transverse and longitudinal models wait until learners explore qualitative ripples and sound first?",
+      "chain": "All prerequisites triaged, teaching unverified"
+    },
+    {
+      "topic_id": "mt_qzGADV-NGe",
+      "name": "White Light & Colour",
+      "place": null,
+      "character": "Wick",
+      "family": "S6-V",
+      "fit": 0,
+      "hard": [
+        "mt_PifbJOuXrG"
+      ],
+      "soft": [
+        "mt_6w2g7aoPgz"
+      ],
+      "action": "Ribbon uses red, blue, and gold as pattern tokens while farm projects dark shadows, without splitting white light or filtering colours.",
+      "reuse": "Defer until refraction exists. Propose adding prisms and colour filters to Wick's lamp to explore spectra.",
+      "source": "dist/world/shadow.mjs, dist/world/shadow-core.mjs, dist/world/ribbon-core.mjs",
+      "question": null,
+      "chain": "Untriaged prerequisites in full chain: mt_3S10OOGPqu, mt_4MFUAsbx_6, mt_8OAGVdeTJ_, mt_MFfYcnv6Tv, mt_TdV9YGJEoY, mt_Y9XKzLrUAZ, mt_e4V6hvcuEJ, mt_h0CVtqI2xo, mt_qUGMyMYn9m, mt_qeZYF6HZ4o"
+    },
+    {
+      "topic_id": "mt_FVERuBoCD1",
+      "name": "Ray Diagrams & Images",
+      "place": null,
+      "character": "Wick",
+      "family": "S6-V",
+      "fit": 0,
+      "hard": [
+        "mt_PifbJOuXrG"
+      ],
+      "soft": [
+        "mt_qzGADV-NGe"
+      ],
+      "action": "Farm shifts Wick's shadow and shadow yard shows scale triangles, lacking mirrors, lenses, ray drawing, and real or virtual images.",
+      "reuse": "Defer for reflection and refraction. Propose an optics bench tracing mirror and lens image rays.",
+      "source": "dist/world/shadow.mjs, dist/world/shadow-core.mjs, dist/shadow-yard-content.mjs",
+      "question": null,
+      "chain": "Untriaged prerequisites in full chain: mt_3S10OOGPqu, mt_4MFUAsbx_6, mt_8OAGVdeTJ_, mt_MFfYcnv6Tv, mt_TdV9YGJEoY, mt_Y9XKzLrUAZ, mt_e4V6hvcuEJ, mt_h0CVtqI2xo, mt_qUGMyMYn9m, mt_qeZYF6HZ4o"
+    },
+    {
+      "topic_id": "mt_XSp-S0wter",
+      "name": "The Electromagnetic Spectrum",
+      "place": null,
+      "character": "Keeper",
+      "family": "S6-V",
+      "fit": 0,
+      "hard": [
+        "mt_LxK9OKZQZX"
+      ],
+      "soft": [
+        "mt_PifbJOuXrG",
+        "mt_rbY77m8_s1"
+      ],
+      "action": "The song uses audible notes and the stage uses visible light. Neither lets a player compare bands of the electromagnetic spectrum.",
+      "reuse": "Defer until light and sound are distinct. Propose a beacon detector exploring everyday electromagnetic bands.",
+      "source": "dist/world/storm-song.mjs, dist/world/shadow-core.mjs",
+      "question": "Should non-visible electromagnetic bands wait until learners distinguish mechanical sound from light?",
+      "chain": "All prerequisites triaged, teaching unverified"
+    },
+    {
+      "topic_id": "mt_w5HzPpOUmj",
+      "name": "Waves & Different Materials",
+      "place": null,
+      "character": "Café keeper",
+      "family": "S6-V",
+      "fit": 0,
+      "hard": [
+        "mt_LxK9OKZQZX",
+        "mt_XSp-S0wter"
+      ],
+      "soft": [],
+      "action": "Removing or replacing Wick toggles shadow blocking while Ember's hums stay unchanged, lacking tests comparing how materials transmit, reflect, or absorb.",
+      "reuse": "Defer for reflection and sound. Propose a café bench testing clear, frosted, opaque, and damping materials.",
+      "source": "dist/world/shadow.mjs, dist/world/shadow-core.mjs, dist/world/storm-song.mjs",
+      "question": "Would a shared material-testing bench at café work best for comparing both light and sound?",
+      "chain": "All prerequisites triaged, teaching unverified"
+    }
+  ]
+}
