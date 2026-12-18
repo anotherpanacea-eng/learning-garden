@@ -1,0 +1,35 @@
+{
+  "id": "TOPIC-TRIAGE-l2-budget",
+  "type": "TOPIC-TRIAGE",
+  "tier": "A",
+  "batch": "willowbank-life-skills",
+  "inputs": {
+    "pins": {
+      "main": "9a0aa5de209cbc25a5e090ffe04ae2a4ea252db3",
+      "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+    },
+    "files": [
+      "curriculum/six-act-topic-plan.csv",
+      "curriculum/marble/dependencies.json",
+      "factory/lesson-brief.md",
+      "dist/world/orchard.mjs",
+      "dist/world/content/orchard.json",
+      "dist/world/orchard-core.mjs"
+    ],
+    "topic_ids": [
+      "mt_Qzbh-_v0Gq"
+    ],
+    "seat": "Neon High",
+    "brief": "Triage the final remaining Life Skills topic (Budgeting Pocket Money) against the Weekly Market on main, completing Life Skills (37/37) under LG-100."
+  },
+  "output": "factory/out/topic-triage/l2-budget.json",
+  "checks": [
+    "Match topic name and direct hard/soft edges to the pinned Marble source.",
+    "Distinguish coin change-making from fixed-budget trade-offs."
+  ],
+  "accept": "LG-100 candidate routes only. Cite observable player action, missing evidence, and a plausible return.",
+  "forbid": [
+    "New save fields, scoring, credit or atlas edits",
+    "Turning the market into a financial drill or coin wallet"
+  ]
+}

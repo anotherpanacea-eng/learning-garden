@@ -1,0 +1,34 @@
+{
+  "order": "TOPIC-TRIAGE-l2-budget",
+  "fleet": "LG-100",
+  "pins": {
+    "main": "9a0aa5de209cbc25a5e090ffe04ae2a4ea252db3",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "review": "Neon High pass revised after Codex Astra 6.3 review. Completes all 37 Life Skills topics in Marble pin 96a7933. Candidate home only.",
+  "fit": "0 close reuse, 1 partial fit, 0 unassigned. Family is an authoring suggestion.",
+  "open_questions": [
+    "Weekly market currently uses replenishable coins with an 8-coin dish limit per stall; an optional fixed-allowance card (e.g., 10c across 4c/5c/7c stalls, no wallet save) would test genuine budget trade-offs once Needs & Wants and Saving Money (both fit 0 in market.json / life-skills.json) have instructional support."
+  ],
+  "rows": [
+    {
+      "topic_id": "mt_Qzbh-_v0Gq",
+      "name": "Budgeting Pocket Money",
+      "place": "cafe",
+      "character": "Pip and the orchard keeper",
+      "family": "L2-II",
+      "fit": 1,
+      "hard": [
+        "mt__ab4knIaSL",
+        "mt_zrCyqhngYm"
+      ],
+      "soft": [
+        "mt_RNRymbz5SO"
+      ],
+      "action": "At the Weekly market (cafe), the player handles replenishable 1c, 5c, and 10c coins (up to an 8-coin dish limit, orchard.mjs:60-75) across three priced stalls (spoon 4c, ribbon 5c, apples 7c) and makes exact payment or change.",
+      "reuse": "Partial. Coin values and prices exist, but each stall is paid individually from a replenishable coin tray (8-coin dish limit) with no fixed pocket-money limit and no trade-off between competing wants. Scoped practice reference exists elsewhere (Library gathering-budget); both hard prerequisites (mt__ab4knIaSL Needs & Wants, mt_zrCyqhngYm Saving Money) were previously triaged fit 0 in market.json and life-skills.json.",
+      "source": "dist/world/orchard.mjs, dist/world/content/orchard.json (apples 7c, spoon 4c, ribbon 5c; 1c/5c/10c coins), dist/world/orchard-core.mjs",
+      "question": "Could an optional market-day card ('Pip has 10c today: spoon 4c, ribbon 5c, apples 7c — pick two that fit and one to leave for next week') add genuine budget trade-offs without adding a saved coin wallet?"
+    }
+  ]
+}

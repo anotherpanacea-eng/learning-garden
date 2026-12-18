@@ -1,0 +1,331 @@
+{
+  "order": "TOPIC-TRIAGE-m6-garden",
+  "fleet": "LG-100",
+  "pins": {
+    "main": "9a0aa5de209cbc25a5e090ffe04ae2a4ea252db3",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "review": "Neon High pass revised after Codex Astra 6.3 review. Candidate homes only. Triaged status is distinct from instructional support; hard edges need support before any coverage claim.",
+  "fit": "0 close reuse, 3 partial fit, 15 unassigned. Family is an authoring suggestion.",
+  "open_questions": [
+    "Garden Book currently computes busiest() automatically in #garden-best and highlights .busiest on every update. Should an optional Check Dot's claim mode hide the highlight until the player taps a challenging cell (tie, lost note ◩, or noon peak)?",
+    "In Spring, switching morning (max 2) -> tea/both (max 4, Sat tea = 0) -> all (max 5, Sat noon = 5) flips Saturday from quietest to busiest, while Wed AM remains lost (◩). Should #garden-best qualify peaks when a planned cell is lost ('at least N; 1 note missing') and report ties explicitly?"
+  ],
+  "rows": [
+    {
+      "topic_id": "mt_xppl18avyY",
+      "name": "Sorting into categories",
+      "place": null,
+      "character": "Dot and Pip",
+      "family": "M6-I",
+      "fit": 0,
+      "hard": [
+        "mt_yqAL6O5i_v"
+      ],
+      "soft": [
+        "mt__h7hvT4tEb"
+      ],
+      "action": "No suitable player action: Garden Book pre-organises sightings into seen/skipped/lost and three times of day; the application supplies the classification rather than the player sorting objects into categories by count.",
+      "reuse": "Unassigned. Hard prerequisite Counting objects to 20 is triaged in a separate batch (candidate home identified, instructional support not yet established).",
+      "source": "dist/world/garden-core.mjs (sighting, busiest, plans), dist/world/garden-book.mjs (attachGarden: look, update), dist/world/content/garden-book.json, dist/world/loft.mjs (duck-rehearsal sighting return)",
+      "question": "Where in Act I-II can the player actively sort objects into categories and order the categories by count?"
+    },
+    {
+      "topic_id": "mt_c29FaCTNsx",
+      "name": "Pictograms and tally charts",
+      "place": "farm",
+      "character": "Dot",
+      "family": "M6-I",
+      "fit": 1,
+      "hard": [
+        "mt_u5HkSxZECM",
+        "mt_xppl18avyY"
+      ],
+      "soft": [
+        "mt_ylXdiVRAYv"
+      ],
+      "action": "Player reads a 7-day by 3-time sighting table in Garden Book, pairs tapped cells with 0 to 5 visual sparrows on the rail, and returns to a 2-day duck-rehearsal table in Story Loft (loft.mjs).",
+      "reuse": "Partial. Simple table reading with a linked picture check and a real different-use return (Story Loft) is present; constructing pictograms, tally charts, or block diagrams is absent. Scoped practice reference exists elsewhere; both hard edges are triaged in this batch without established instructional support yet.",
+      "source": "dist/world/garden-core.mjs (sighting, busiest, plans), dist/world/garden-book.mjs (attachGarden: look, update), dist/world/content/garden-book.json, dist/world/loft.mjs (duck-rehearsal sighting return)"
+    },
+    {
+      "topic_id": "mt_u5HkSxZECM",
+      "name": "Pictograms and tally charts (age 6+)",
+      "place": null,
+      "character": "Dot",
+      "family": "M6-I",
+      "fit": 0,
+      "hard": [],
+      "soft": [],
+      "action": "No suitable player action: Garden Book shows a labelled table key (0, —, ◩), but none of the required data display vocabulary (tally, frequency, survey, pictogram, bar chart, axis, scale, discrete/continuous, pie chart) is used by the player.",
+      "reuse": "Unassigned. Vocabulary belongs in later Act II-IV chart-building encounters.",
+      "source": "dist/world/garden-core.mjs (sighting, busiest, plans), dist/world/garden-book.mjs (attachGarden: look, update), dist/world/content/garden-book.json, dist/world/loft.mjs (duck-rehearsal sighting return)",
+      "question": "Which Act II-IV encounter should introduce tally, frequency, axis, and scale naturally during chart construction?"
+    },
+    {
+      "topic_id": "mt_ylXdiVRAYv",
+      "name": "Sorting Data into Categories",
+      "place": null,
+      "character": "Dot",
+      "family": "M6-I",
+      "fit": 0,
+      "hard": [
+        "mt_u5HkSxZECM",
+        "mt_xppl18avyY"
+      ],
+      "soft": [
+        "mt_dmNvjroCPT"
+      ],
+      "action": "No suitable player action: Garden Book supplies the three time-of-day categories pre-filled; the player never organises raw objects into categories or sorts categories by count.",
+      "reuse": "Unassigned. Both hard edges are triaged in this batch (no instructional support established yet).",
+      "source": "dist/world/garden-core.mjs (sighting, busiest, plans), dist/world/garden-book.mjs (attachGarden: look, update), dist/world/content/garden-book.json, dist/world/loft.mjs (duck-rehearsal sighting return)",
+      "question": "Could a sorting bench (seeds, shells, or stall items) let the player organise raw items into three categories and sort by quantity?"
+    },
+    {
+      "topic_id": "mt_1VSfm9yiLn",
+      "name": "Sorting into categories (age 6+)",
+      "place": "farm",
+      "character": "Dot and Pip",
+      "family": "M6-I",
+      "fit": 1,
+      "hard": [
+        "mt_ylXdiVRAYv"
+      ],
+      "soft": [
+        "mt_f8n4txtLej"
+      ],
+      "action": "Proposed optional Check Dot's claim paper trial (separate from current build) hides automatic busiest() highlighting so the player scans Spring's morning/tea/all categories to challenge Dot's claim, with an independent return on Autumn's week under a limited plan.",
+      "reuse": "Partial and proposed. Today garden-book.mjs auto-computes #garden-best and never asks totals or how-many-more/less questions. Hard edge mt_ylXdiVRAYv is triaged unassigned in this batch and requires prior or inline support.",
+      "source": "dist/world/garden-core.mjs (sighting, busiest, plans), dist/world/garden-book.mjs (attachGarden: look, update), dist/world/content/garden-book.json, dist/world/loft.mjs (duck-rehearsal sighting return)"
+    },
+    {
+      "topic_id": "mt_VhBH8wrFC6",
+      "name": "Picture & Bar Graphs",
+      "place": null,
+      "character": "Dot",
+      "family": "M6-II",
+      "fit": 0,
+      "hard": [
+        "mt_ylXdiVRAYv"
+      ],
+      "soft": [],
+      "action": "No suitable player action: Garden Book paints 0 to 5 sparrows for the tapped cell, but the player never draws a picture graph or bar graph or solves put-together/take-apart/compare problems from one.",
+      "reuse": "Unassigned. Scoped practice reference exists elsewhere; hard edge mt_ylXdiVRAYv is unassigned in this batch.",
+      "source": "dist/world/garden-core.mjs (sighting, busiest, plans), dist/world/garden-book.mjs (attachGarden: look, update), dist/world/content/garden-book.json, dist/world/loft.mjs (duck-rehearsal sighting return)",
+      "question": "Which Act II-III encounter lets the player build a single-unit picture or bar graph and solve compare problems from it?"
+    },
+    {
+      "topic_id": "mt_ChjMU2GDJa",
+      "name": "Bar graphs",
+      "place": null,
+      "character": "Dot",
+      "family": "M6-II",
+      "fit": 0,
+      "hard": [
+        "mt_r8XnXwRA6g",
+        "mt_u5HkSxZECM"
+      ],
+      "soft": [],
+      "action": "No suitable player action: Garden Book displays a fixed numeric table supplied by the application; no bar chart or time graph is constructed or read and no continuous data is plotted.",
+      "reuse": "Unassigned. Both hard edges are triaged unassigned in this batch.",
+      "source": "dist/world/garden-core.mjs (sighting, busiest, plans), dist/world/garden-book.mjs (attachGarden: look, update), dist/world/content/garden-book.json, dist/world/loft.mjs (duck-rehearsal sighting return)",
+      "question": "Should discrete bar charts and continuous time graphs live at Old marsh or an Act III-IV weather station?"
+    },
+    {
+      "topic_id": "mt_r8XnXwRA6g",
+      "name": "Representing numbers with objects (age 8+)",
+      "place": null,
+      "character": "Dot",
+      "family": "M6-II",
+      "fit": 0,
+      "hard": [
+        "mt_VhBH8wrFC6",
+        "mt_c29FaCTNsx",
+        "mt_u5HkSxZECM"
+      ],
+      "soft": [],
+      "action": "No suitable action: counts stay within 0 to 5 on a table with no scaled picture/bar graph and no one- or two-step sum or difference problems.",
+      "reuse": "Unassigned. Scoped practice reference exists elsewhere; all three hard edges are partial or unmapped.",
+      "source": "dist/world/garden-core.mjs (sighting, busiest, plans), dist/world/garden-book.mjs (attachGarden: look, update), dist/world/content/garden-book.json, dist/world/loft.mjs (duck-rehearsal sighting return)",
+      "question": "Should scaled bar graphs (many-to-one scale) live in a later Act III/IV market tally rather than the 0..5 sparrow rail?"
+    },
+    {
+      "topic_id": "mt_H6LlpWgEYS",
+      "name": "Reading and Comparing Bar Graphs",
+      "place": null,
+      "character": "Dot",
+      "family": "M6-II",
+      "fit": 0,
+      "hard": [
+        "mt_ChjMU2GDJa"
+      ],
+      "soft": [],
+      "action": "No suitable action: Garden Book displays a numeric table and picture rail, not a bar graph, and never poses sum or difference problems.",
+      "reuse": "Unassigned. Hard prerequisite Bar graphs is partial only.",
+      "source": "dist/world/garden-core.mjs (sighting, busiest, plans), dist/world/garden-book.mjs (attachGarden: look, update), dist/world/content/garden-book.json, dist/world/loft.mjs (duck-rehearsal sighting return)",
+      "question": "Would a later Act III bar-comparison card pair two seasons or two stalls for sum and difference questions?"
+    },
+    {
+      "topic_id": "mt_Cqm8iy48UI",
+      "name": "Reading tables",
+      "place": "farm",
+      "character": "Dot and Pip",
+      "family": "M6-II",
+      "fit": 1,
+      "hard": [
+        "mt_r8XnXwRA6g"
+      ],
+      "soft": [
+        "mt_2yas4Unc8o"
+      ],
+      "action": "Player reads and interprets a 7-day by 3-time schedule table (morning, noon, teatime), distinguishes 0, skipped (—), and lost (◩), and transfers that schedule to Story Loft's 2-day duck rehearsal table (loft.mjs) on return. Proposed Check Dot's claim removes automatic #garden-best answers so the player reads the table themselves.",
+      "reuse": "Partial (strongest candidate in batch). Reading and interpreting a schedule table with an observed different-use return (Story Loft) is present, but completing blank cells and reading transport timetables are absent, and current garden-book.mjs auto-computes #garden-best. Hard edge mt_r8XnXwRA6g is triaged unassigned in this batch.",
+      "source": "dist/world/garden-core.mjs (sighting, busiest, plans), dist/world/garden-book.mjs (attachGarden: look, update), dist/world/content/garden-book.json, dist/world/loft.mjs (duck-rehearsal sighting return)",
+      "question": "If Check Dot's claim hides auto-highlighting during the optional challenge, should Reading tables stay partial until table completion or a timetable is added?"
+    },
+    {
+      "topic_id": "mt_fmm-P17Vka",
+      "name": "Statistical Analysis Vocabulary",
+      "place": null,
+      "character": "Dot",
+      "family": "M6-III",
+      "fit": 0,
+      "hard": [],
+      "soft": [],
+      "action": "No suitable action: Garden Book models observation schedules informally without introducing mean, median, mode, range, average, scatter graph, or correlation.",
+      "reuse": "Unassigned. Vocabulary belongs to later Act III-V statistical encounters.",
+      "source": "dist/world/garden-core.mjs (sighting, busiest, plans), dist/world/garden-book.mjs (attachGarden: look, update), dist/world/content/garden-book.json, dist/world/loft.mjs (duck-rehearsal sighting return)",
+      "question": "Which Act III-IV encounter introduces statistical summary terms (mean, range, sample) without overloading the early-reader Garden Book?"
+    },
+    {
+      "topic_id": "mt_Cg8VPguS_V",
+      "name": "Calculating the Mean",
+      "place": null,
+      "character": "Dot",
+      "family": "M6-III",
+      "fit": 0,
+      "hard": [
+        "mt_JH_6RpNWjr",
+        "mt_fmm-P17Vka",
+        "mt_lU-2aTRB9f"
+      ],
+      "soft": [],
+      "action": "No suitable action: Spec 635 explicitly forbids summing sparrow sightings across visits (the same bird may return) and no mean or decimal division occurs.",
+      "reuse": "Unassigned. All three hard prerequisites (including Division with Decimals) are unmapped here.",
+      "source": "dist/world/garden-core.mjs (sighting, busiest, plans), dist/world/garden-book.mjs (attachGarden: look, update), dist/world/content/garden-book.json, dist/world/loft.mjs (duck-rehearsal sighting return)",
+      "question": "Where in Acts III-V is summing and equal-redistribution valid (e.g., distinct daily deliveries or rainfall measurements) so the mean makes real-world sense?"
+    },
+    {
+      "topic_id": "mt_bESTSBB0wK",
+      "name": "Line graphs (age 10+)",
+      "place": null,
+      "character": "Dot",
+      "family": "M6-III",
+      "fit": 0,
+      "hard": [
+        "mt_H6LlpWgEYS",
+        "mt_oqziWKry-L",
+        "mt_u5HkSxZECM"
+      ],
+      "soft": [
+        "mt_4MFUAsbx_6",
+        "mt_PNSyfH56eQ"
+      ],
+      "action": "No suitable action: no line graphs, pie charts, or angle-based sectors appear in Garden Book or Story Loft.",
+      "reuse": "Unassigned. Requires Angle Sum Rules and bar-graph prerequisites.",
+      "source": "dist/world/garden-core.mjs (sighting, busiest, plans), dist/world/garden-book.mjs (attachGarden: look, update), dist/world/content/garden-book.json, dist/world/loft.mjs (duck-rehearsal sighting return)",
+      "question": "Should continuous time-series line graphs live with Old marsh water readings or Act IV weather logs instead of discrete sparrow counts?"
+    },
+    {
+      "topic_id": "mt_IHipFGTFEY",
+      "name": "Understanding fractions",
+      "place": null,
+      "character": "Dot",
+      "family": "M6-III",
+      "fit": 0,
+      "hard": [
+        "mt_14T5yPXUq_",
+        "mt_42QD6nYjiZ"
+      ],
+      "soft": [],
+      "action": "No suitable action: Garden Book counts whole birds (0..5), not fractional measurements (1/2, 1/4, 1/8) plotted on a line plot.",
+      "reuse": "Unassigned. Both hard edges (Adding Fractions Unlike Denominators, Measurement Line Plots) are unmapped here.",
+      "source": "dist/world/garden-core.mjs (sighting, busiest, plans), dist/world/garden-book.mjs (attachGarden: look, update), dist/world/content/garden-book.json, dist/world/loft.mjs (duck-rehearsal sighting return)",
+      "question": "Does fractional-unit measurement plotting belong at the mill or ribbon-measuring bench rather than Garden Book?"
+    },
+    {
+      "topic_id": "mt_XSXnTQoQ4l",
+      "name": "Comparing measurements",
+      "place": null,
+      "character": "Dot",
+      "family": "M6-IV",
+      "fit": 0,
+      "hard": [
+        "mt_Cg8VPguS_V",
+        "mt_eKJG-0eC6D",
+        "mt_fmm-P17Vka"
+      ],
+      "soft": [],
+      "action": "No suitable action: no distribution comparison using mean, median, mode, range, or outlier analysis exists in Garden Book.",
+      "reuse": "Unassigned. Depends on Calculating the Mean and Statistical Analysis Vocabulary.",
+      "source": "dist/world/garden-core.mjs (sighting, busiest, plans), dist/world/garden-book.mjs (attachGarden: look, update), dist/world/content/garden-book.json, dist/world/loft.mjs (duck-rehearsal sighting return)",
+      "question": "Which Act IV-V comparative data set has enough repeated measurements to compare centre, spread, and outliers honestly?"
+    },
+    {
+      "topic_id": "mt_eKJG-0eC6D",
+      "name": "Pictograms and tally charts (age 11+)",
+      "place": null,
+      "character": "Dot",
+      "family": "M6-IV",
+      "fit": 0,
+      "hard": [
+        "mt_Cqm8iy48UI",
+        "mt_bESTSBB0wK"
+      ],
+      "soft": [
+        "mt_fmm-P17Vka",
+        "mt_iEXqN48w3x"
+      ],
+      "action": "No suitable action: Garden Book uses one fixed 7x3 table with no grouped numerical data and no representation choice among charts.",
+      "reuse": "Unassigned. Depends on Reading tables and Line graphs.",
+      "source": "dist/world/garden-core.mjs (sighting, busiest, plans), dist/world/garden-book.mjs (attachGarden: look, update), dist/world/content/garden-book.json, dist/world/loft.mjs (duck-rehearsal sighting return)",
+      "question": "Should choosing among tables, bars, and line charts sit in an Act IV Field Guide editor encounter?"
+    },
+    {
+      "topic_id": "mt_BdAeZJUOir",
+      "name": "Scatter Graphs",
+      "place": null,
+      "character": "Dot",
+      "family": "M6-V",
+      "fit": 0,
+      "hard": [
+        "mt_8atyuvPUZc"
+      ],
+      "soft": [],
+      "action": "No suitable action: no bivariate scatter graph, labelled x/y axes, correlation check, or line of best fit exists.",
+      "reuse": "Unassigned. Depends on Scatter Graphs & Correlation.",
+      "source": "dist/world/garden-core.mjs (sighting, busiest, plans), dist/world/garden-book.mjs (attachGarden: look, update), dist/world/content/garden-book.json, dist/world/loft.mjs (duck-rehearsal sighting return)",
+      "question": "Which Act V paired-observation encounter (e.g., wind speed vs. mill turns or rainfall vs. marsh level) can supply genuine bivariate scatter data?"
+    },
+    {
+      "topic_id": "mt_8atyuvPUZc",
+      "name": "Scatter Graphs & Correlation",
+      "place": null,
+      "character": "Dot",
+      "family": "M6-V",
+      "fit": 0,
+      "hard": [
+        "mt_XSXnTQoQ4l",
+        "mt_fmm-P17Vka",
+        "mt_hVpGOEz2kG"
+      ],
+      "soft": [
+        "mt_WBdHkc2HTf"
+      ],
+      "action": "No suitable action: Garden Book compares counts by schedule on a single variable, never bivariate correlation or prediction lines.",
+      "reuse": "Unassigned. All three hard prerequisites are unmapped here.",
+      "source": "dist/world/garden-core.mjs (sighting, busiest, plans), dist/world/garden-book.mjs (attachGarden: look, update), dist/world/content/garden-book.json, dist/world/loft.mjs (duck-rehearsal sighting return)",
+      "question": "Can Act V pair two independent Willowbank measurements so correlation versus causation is testable without fabricating trends?"
+    }
+  ]
+}

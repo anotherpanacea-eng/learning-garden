@@ -1,0 +1,42 @@
+{
+  "id": "TOPIC-TRIAGE-h1-inquiry",
+  "type": "TOPIC-TRIAGE",
+  "tier": "A",
+  "batch": "willowbank-history",
+  "inputs": {
+    "pins": {
+      "main": "9a0aa5de209cbc25a5e090ffe04ae2a4ea252db3",
+      "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+    },
+    "files": [
+      "curriculum/six-act-topic-plan.csv",
+      "curriculum/marble/dependencies.json",
+      "factory/lesson-brief.md",
+      "dist/world/bookstall.mjs",
+      "dist/world/content/bookstall.json",
+      "dist/world/nile-cards.mjs",
+      "dist/world/content/nile-cards.json"
+    ],
+    "topic_ids": [
+      "mt_2GDBmKCJxs",
+      "mt_9REmUc8r4D",
+      "mt_IlyE-Sm8k5",
+      "mt_Lu4H4mbsqO",
+      "mt_TTzJTF-OkG",
+      "mt_VXcua6-txq",
+      "mt_wWlZoLQBR6"
+    ],
+    "seat": "Neon High",
+    "brief": "Triage the final 7 Historical Thinking topics against Lucie's Paris bookstall, Nile museum cards, and source slips on main, completing History (90/90) under LG-100."
+  },
+  "output": "factory/out/topic-triage/h1-inquiry.json",
+  "checks": [
+    "Match topic names and direct hard/soft edges to the pinned Marble source.",
+    "Distinguish active source stamping and label revision from passive source notes; leave unsupported topics unassigned."
+  ],
+  "accept": "LG-100 candidate routes only. Cite observable player action, missing evidence, and a plausible return. Leave unsupported topics unassigned.",
+  "forbid": [
+    "New save fields, scoring, credit or atlas edits",
+    "Inventing historical claims outside audited records"
+  ]
+}
