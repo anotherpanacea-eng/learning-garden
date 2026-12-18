@@ -8,9 +8,9 @@
   "review": "Claude pass for Codex review. Candidate homes only. Hard edges need support before a coverage claim. Soft edges are suggestions. Neither restricts access.",
   "fit": "1 close reuse, 9 partial fit, 10 no suitable action identified. Family is an authoring suggestion.",
   "open_questions": [
-    "Two each or share between two: every direction gives both numbers, so neither meaning is tested. Should Ember's regroup hide the share size?",
-    "Harder variation: seven puffs, two plates. One is left over on Ember's tray. The player chooses who gets it, and the neighbour answers.",
-    "Keep the quick route: Fill all plates in the welcome and the existing Help practice stay as they are."
+    "Two each or share between two: every direction gives both numbers, so neither meaning is tested. Optional return: with the same six puffs, contrast 'Two each. How many plates?' and 'Two guests. How many each?'. The player controls the unknown and tests a plan. The missing number stays out of the picture, the spoken cue and the check reply until a hint or example is requested.",
+    "Then the seventh puff: reuse the existing oven route to make seven, and give the spare's destination a consequence a neighbour responds to. No choice is wrong.",
+    "Keep the quick route: the guided welcome, Fill all plates and Help stay as they are."
   ],
   "rows": [
     {
@@ -26,8 +26,8 @@
       "soft": [
         "mt_nvdpxAJTBG"
       ],
-      "action": "Fill the sunny window's three plates with two puffs each and ring: the reply shows 3 × 2 = and the running sum 2 + 2 + 2. Welcome and free play both ask for this.",
-      "reuse": "Close reuse. The player makes the equal sets; the program checks the bell and writes the sum and product only after a served table. The hard edge (combining) is scoped practice at the joining orders.",
+      "action": "Fill the sunny window's three plates with two puffs each and ring. The running sum (2 + 2 + 2) updates while the player scoops; the product (3 × 2 =) appears only after a served table or on replay. Welcome and free play both ask for this.",
+      "reuse": "Close reuse. The player makes the equal sets and sees the sum build as they go; the program checks the bell and adds the product only after a served table or a replay (counter.mjs, bellReply). The hard edge (combining) is scoped practice at the joining orders.",
       "source": "dist/world/counter.mjs (ring, startPuzzle, ringPuzzle, showDirections), dist/world/supper-core.mjs (scoop, move, serve, anotherTable), dist/world/regroup-core.mjs (offers, adjust), dist/world/content/supper.json"
     },
     {
@@ -41,10 +41,10 @@
         "mt_zuKAX6lcYR"
       ],
       "soft": [],
-      "action": "After the sunny window is served (three pairs), Ember offers one fewer plate. The six puffs come off the lifted plate onto her tray and the player moves them until two plates have three each. Ringing an uneven but complete table replies 'Enough for everyone! Pass one'.",
+      "action": "After the sunny window is served (three plates of two), Ember lifts one plate. Its two puffs move to her tray and four stay on the other plates. The player moves puffs until two plates have three each. Ringing an uneven but complete table replies 'Enough for everyone! 3 each. Pass one from plate …', and that '3 each' supplies the share size.",
       "reuse": "Partial. Every direction states both the number of plates and the puffs on each, so the player fills to a known size and never finds the share. Grouping (how many plates of two) is never asked: the plate count comes from the guests. The hard edge is scoped practice only.",
       "source": "dist/world/counter.mjs (ring, startPuzzle, ringPuzzle, showDirections), dist/world/supper-core.mjs (scoop, move, serve, anotherTable), dist/world/regroup-core.mjs (offers, adjust), dist/world/content/supper.json",
-      "question": "Should Ember's regroup say only 'Share these between two' and leave the size for the player to find?"
+      "question": "Should the regroup's uneven reply keep '3 each' now, since it supplies the number the proposal wants the player to find?"
     },
     {
       "topic_id": "mt_iNdrM2-oJf",
@@ -60,7 +60,7 @@
       "action": "Both meanings appear on screen but the program supplies them: 'Make 3 equal groups. Put 2 puffs on each plate.' gives the group count and the size together.",
       "reuse": "Partial. The source asks the player to interpret a quotient as share size or group count. Here neither is unknown. The hard edge is itself a partial fit.",
       "source": "dist/world/counter.mjs (ring, startPuzzle, ringPuzzle, showDirections), dist/world/supper-core.mjs (scoop, move, serve, anotherTable), dist/world/regroup-core.mjs (offers, adjust), dist/world/content/supper.json",
-      "question": "Which one unknown should each meaning hide: the size for sharing, the plate count for grouping?"
+      "question": "For the optional return: 'Two each. How many plates?' against 'Two guests. How many each?' with the same six puffs. Does holding the missing number out of the picture, spoken cue and check reply until a hint is asked for keep the guided welcome intact?"
     },
     {
       "topic_id": "mt_C9ZfT-4cgn",
@@ -110,10 +110,10 @@
       "soft": [
         "mt_nvdpxAJTBG"
       ],
-      "action": "Proposed harder variation: seven puffs and two plates. One puff is left on Ember's tray after both plates hold three, and the program's spare line already exists for a leftover.",
-      "reuse": "Partial and new. No current table has an odd total to share between two; every order divides evenly. The variation is a later build.",
+      "action": "Existing path: start from three plates of two, lift a plate and choose Light the oven, then move one puff to each remaining guest. Three each plus one on Ember's tray already serves and adds the spare line (regroup.mjs light; counter.mjs ringPuzzle). Proposed: a deliberate odd order (seven puffs, two guests) where the player works out the share and chooses where the spare goes.",
+      "reuse": "Partial. A seven-puff leftover is already reachable, but only through the oven, and the player never works out the share or decides the spare's destination. Those two steps are the later build.",
       "source": "dist/world/counter.mjs (ring, startPuzzle, ringPuzzle, showDirections), dist/world/supper-core.mjs (scoop, move, serve, anotherTable), dist/world/regroup-core.mjs (offers, adjust), dist/world/content/supper.json",
-      "question": "Is an odd number shared between two the right first leftover?"
+      "question": "Should the spare's destination have a visible consequence (a neighbour responds) without any choice being wrong?"
     },
     {
       "topic_id": "mt_xZvDCYA5Ae",
@@ -129,7 +129,7 @@
       "action": "In Ember's regroup the player has six puffs and two plates and must reach the stated size: 2 × ? = 6 made with hands. The size is told, so only the moves are unknown.",
       "reuse": "Partial. The source wants the unknown found; here it is given. The hard edge is an explanation reference only.",
       "source": "dist/world/counter.mjs (ring, startPuzzle, ringPuzzle, showDirections), dist/world/supper-core.mjs (scoop, move, serve, anotherTable), dist/world/regroup-core.mjs (offers, adjust), dist/world/content/supper.json",
-      "question": "Would hiding the size in the regroup turn this into a genuine unknown factor?"
+      "question": "In the optional return the player controls the unknown and tests a plan; should Help's example show the other meaning rather than this one?"
     },
     {
       "topic_id": "mt_GDG9_SZmsO",
@@ -335,9 +335,9 @@
       ],
       "soft": [],
       "action": "No suitable action: no table compares 'times as many'.",
-      "reuse": "Unassigned. The floating market's Pip's three more (spec 680) is a nearer home.",
+      "reuse": "Unassigned. Pip's 'three more' at the floating market (spec 680) is additive, not a nearer home. A multiplicative comparison would need a 'times as many' action, which neither place has.",
       "source": "dist/world/counter.mjs (ring, startPuzzle, ringPuzzle, showDirections), dist/world/supper-core.mjs (scoop, move, serve, anotherTable), dist/world/regroup-core.mjs (offers, adjust), dist/world/content/supper.json",
-      "question": "Would the floating market suit this better?"
+      "question": "Is a 'times as many' action wanted anywhere in this act, or does this topic wait?"
     },
     {
       "topic_id": "mt_LlMl2PbaZe",
