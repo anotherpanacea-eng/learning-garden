@@ -194,7 +194,7 @@
 /* 679a Compare: two jugs on one twelfths scale, each poured alone. The board keeps its state underneath. */
 #jug-dialog[data-vs] :is(#jug-orders, #jug-actions, #jug-probe, #jug-switch, #jug-bar, #jug-ticks,
   #jug-compare, #jug-line-bar, #jug-glass > .jug-vessel:first-child),
-#jug-dialog[data-vs=on] #jug-bench { display: none; }
+#jug-dialog[data-vs] #jug-bench:has(#jug-demo[hidden]) { display: none; }
 #jug-dialog[data-vs] #jug-game { grid-template-columns: minmax(0, 1fr); }
 #jug-dialog[data-vs] #jug-task { font: bold 1.12rem Georgia, serif; margin-top: 4px; }
 #jug-dialog[data-vs] #jug-measure { width: 62%; }

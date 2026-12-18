@@ -85,6 +85,7 @@ def compare_day(page):
     expect(pressed(page)).to_have_count(1)
     # Cancelled or closed Help keeps the unpoured prediction and the hidden level.
     page.locator('#jug-help').tap()
+    expect(page.locator('#jug-echo')).to_be_hidden()
     page.locator('#jug-no').tap()
     expect(guess(page, 'level')).to_have_attribute('aria-pressed', 'true')
     page.locator('#jug-help').tap()
