@@ -22,5 +22,22 @@
     {"site": "small", "water": [1, 4], "jug": 8},
     {"site": "large", "water": [3, 4], "jug": 4}
   ],
-  "example": "Two eighths fill a quarter of the jug. Three more quarters fill it to the brim."
+  "example": "Two eighths fill a quarter of the jug. Three more quarters fill it to the brim.",
+  "compare": {
+    "ask": "Lower, level or higher?",
+    "same": "Just as you said.",
+    "again": "Guess again, then pour.",
+    "pairs": [
+      {"morning": false, "first": "barn", "second": "shopA", "reason": "Baker’s marks are quarters. Two of them make one of Barn’s."},
+      {"morning": true, "first": "barn", "second": "boat", "reason": "Otter’s marks are smaller. Three of them make one of Barn’s.",
+        "then": "Three marks, one mark, same water. Do more marks mean more water? Try Baker!"},
+      {"morning": true, "first": "barn", "second": "shopA", "reason": "Baker’s one mark is a third. It is smaller than Barn’s half."},
+      {"morning": true, "first": "barn", "second": "cottage", "reason": "Cottage’s marks are thirds. Two of them go past Barn’s half."}
+    ],
+    "help": [
+      {"site": "thirds", "water": [2, 3], "jug": 3},
+      {"site": "sixths", "water": [1, 3], "jug": 6}
+    ],
+    "example": "Two thirds reach 8 of 12. Two sixths reach 4 of 12. Same two marks, different heights!"
+  }
 }

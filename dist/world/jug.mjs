@@ -1,6 +1,6 @@
 import {readContent, SITES} from './core.mjs';
 import {portrait} from './paint.mjs';
-import {RIM, add, alone, board, mode, pour} from './jug-core.mjs';
+import {RIM, add, alone, board, compare, mode, pour} from './jug-core.mjs';
 
 const el = id => document.getElementById('jug-' + id);
 const percent = units => (100 * units / RIM) + '%';
@@ -50,7 +50,25 @@ export function attachJug(scene, round, farms, audio, exits) {
           </div>
         </div>
         <div id="jug-choices">
+          <div id="jug-vs" hidden>
+            <div class="jug-row" id="jug-vs-top">
+              <button id="jug-vs-back">Back to the jug</button><div id="jug-vs-pairs" class="jug-row" role="group" aria-label="Pairs"></div>
+            </div>
+            <div id="jug-vs-strips">
+              <div id="jug-vs-scale" aria-hidden="true"><span>12</span><span>6</span><span>0</span></div>
+              <div class="jug-vs-jug" id="jug-vs-first" role="img"><b></b><span class="jug-vs-water"></span><small></small></div>
+              <div class="jug-vs-jug" id="jug-vs-second" role="img"><b></b><span class="jug-vs-water" hidden></span><small></small></div>
+              <div id="jug-vs-line" aria-hidden="true"></div>
+            </div>
+          </div>
           <p id="jug-task"></p>
+          <div id="jug-vs-play" hidden>
+            <div id="jug-vs-guess" class="jug-row" role="group" aria-labelledby="jug-task">
+              <button data-guess="lower" aria-pressed="false">Lower</button><button data-guess="level" aria-pressed="false">Level</button><button data-guess="higher" aria-pressed="false">Higher</button>
+            </div>
+            <div class="jug-row"><button id="jug-vs-pour">Pour</button></div>
+            <p id="jug-vs-previous" hidden></p>
+          </div>
           <div id="jug-orders"></div>
           <div id="jug-actions" class="jug-row">
             <button id="jug-pour">Pour</button><button id="jug-carry">Carry</button>
@@ -61,7 +79,7 @@ export function attachJug(scene, round, farms, audio, exits) {
           </div>
           <div class="jug-row" id="jug-tools">
             <button id="jug-bar">Bar</button><button id="jug-ticks">Marks</button>
-            <button id="jug-help">Show me</button>
+            <button id="jug-help">Show me</button><button id="jug-compare">Compare</button>
           </div>
           <button id="jug-switch" hidden></button>
         </div>
@@ -296,6 +314,7 @@ export function attachJug(scene, round, farms, audio, exits) {
   el('help').onclick = () => {
     cancelDrag();
     savedLine = [status.textContent, el('who').dataset.site];
+    if (vs) dialog.dataset.vs = 'help';
     el('choices').hidden = el('steps').hidden = true;
     stackView.inert = true;
     el('example').hidden = el('ask').hidden = false;
@@ -304,7 +323,7 @@ export function attachJug(scene, round, farms, audio, exits) {
     el('no').focus();
   };
   el('yes').onclick = () => {
-    const spare = board(content.spare);
+    const spare = board(vs ? content.compare.help : content.spare);
     el('label').textContent = 'Spare';
     el('demo').replaceChildren();
     for (const {units, marks, jug} of spare) {
@@ -316,10 +335,11 @@ export function attachJug(scene, round, farms, audio, exits) {
     el('demo').hidden = false;
     el('echo').hidden = el('ask').hidden = true;
     el('back').hidden = false;
-    say(content.example);
+    say(vs ? content.compare.example : content.example);
     el('back').focus();
   };
   el('back').onclick = el('no').onclick = () => {
+    if (vs) dialog.dataset.vs = 'on';
     el('label').textContent = 'Measure';
     el('example').hidden = el('demo').hidden = true;
     stackView.inert = el('echo').hidden = el('choices').hidden = false;
@@ -327,8 +347,96 @@ export function attachJug(scene, round, farms, audio, exits) {
     say(...savedLine);
     el('help').focus();
   };
+  // 679a: two jugs on one scale, each poured alone. Memory only, gone on exit.
+  let vs = null, vsSaved;
+  function leaveVs() {
+    vs = null;
+    delete dialog.dataset.vs;
+    el('vs').hidden = el('vs-play').hidden = true;
+  }
+  function strip(box, r, shown) {
+    const words = name(r.site) + ', ' + r.marks + ' of ' + r.jug;
+    box.dataset.site = r.site;
+    box.style.setProperty('--sections', r.jug);
+    box.querySelector('b').textContent = name(r.site);
+    box.querySelector('small').textContent = r.marks + ' of ' + r.jug;
+    box.setAttribute('aria-label', shown ? words + ', stops at ' + r.units + ' of 12' : words);
+    const water = box.querySelector('.jug-vs-water');
+    water.hidden = !shown;
+    water.style.height = shown ? percent(r.units) : '';
+  }
+  function drawVs() {
+    const {pair: {first, second}, poured, prediction} = vs, a = row(first), b = row(second);
+    const result = poured && compare(a, b), line = el('vs-line');
+    for (const p of el('vs-pairs').children) p.setAttribute('aria-pressed', p.dataset.second === second);
+    for (const g of el('vs-guess').children) g.setAttribute('aria-pressed', g.dataset.guess === prediction);
+    strip(el('vs-first'), a, true);
+    strip(el('vs-second'), b, poured);
+    line.style.bottom = percent(result ? Math.min(a.units, b.units) : a.units);
+    line.style.height = percent(result ? Math.abs(a.units - b.units) : 0);
+    if (result) line.dataset.result = result;
+    else delete line.dataset.result;
+    const earlier = poured && prediction ? vs.previous : vs.last;
+    el('vs-previous').hidden = !earlier;
+    if (earlier) el('vs-previous').textContent = 'Last try: ' + name(earlier.first) + ' and ' +
+      name(earlier.second) + '. You said ' + earlier.prediction + '. It was ' + earlier.result + '.';
+  }
+  function choose(pair, prediction = null) {
+    Object.assign(vs, {pair, prediction, poured: false});
+    drawVs();
+    const b = row(pair.second);
+    say(name(pair.first) + ' stops at ' + row(pair.first).units + ' of 12. ' + name(pair.second) +
+      ' wants ' + b.marks + ' of ' + b.jug + ' marks.', pair.second);
+    el('task').textContent = content.compare.ask;
+  }
+  el('compare').onclick = () => {
+    cancelDrag();
+    vsSaved = [status.textContent, el('who').dataset.site, el('save').hidden, el('task').textContent];
+    vs = {previous: null, last: null};
+    const list = content.compare.pairs.filter(p => p.morning === today && row(p.first) && row(p.second));
+    el('vs-pairs').replaceChildren(...list.map(p => {
+      const b = document.createElement('button');
+      b.dataset.second = p.second;
+      b.setAttribute('aria-label', name(p.first) + ' and ' + name(p.second));
+      b.append(portrait(scene, p.second), name(p.second));
+      b.onclick = () => choose(p);
+      return b;
+    }));
+    dialog.dataset.vs = 'on';
+    el('vs').hidden = el('vs-play').hidden = false;
+    choose(list[0]);
+    el('scroll').scrollTop = 0;
+    el('vs-pairs').firstChild.focus();
+  };
+  for (const g of el('vs-guess').children) g.onclick = () => {
+    if (vs.poured) return choose(vs.pair, g.dataset.guess);
+    vs.prediction = g.dataset.guess;
+    drawVs();
+  };
+  el('vs-pour').onclick = () => {
+    const {pair, prediction, poured} = vs, a = row(pair.first), b = row(pair.second), result = compare(a, b);
+    if (prediction && !poured) Object.assign(vs, {previous: vs.last, last: {...pair, prediction, result}});
+    vs.poured = true;
+    drawVs();
+    const facts = name(pair.first) + ' stops at ' + a.units + ' of 12. ' + name(pair.second) + ' stops at ' +
+      b.units + ' of 12. ' + result[0].toUpperCase() + result.slice(1) + '.';
+    say(!prediction ? facts : facts + ' ' + (prediction === result ? content.compare.same :
+      'You said ' + prediction + '. ' + pair.reason), pair.second);
+    el('task').textContent = pair.then || content.compare.again;
+  };
+  el('vs-back').onclick = () => {
+    const [words, site, saveHidden, task] = vsSaved;
+    leaveVs();
+    say(words, site);
+    el('save').hidden = saveHidden;
+    el('task').textContent = task;
+    el('compare').focus();
+  };
+
   el('hear').onclick = () => {
     if (!el('example').hidden) return audio.speak(status.textContent);
+    if (vs) return audio.speak(status.textContent + ' ' + el('task').textContent +
+      (el('vs-previous').hidden ? '' : ' ' + el('vs-previous').textContent));
     if (!el('choice').hidden) return audio.speak(status.textContent + ' ' + content.tomorrow + ' ' + names() + '. Or not now.');
     const list = rows.map(orderWords);
     const attempt = stack.length && !status.textContent.startsWith(names()) ? names() + ' in the jug. ' : '';
@@ -424,6 +532,7 @@ export function attachJug(scene, round, farms, audio, exits) {
     if (!dialog.open) return;
     version++;
     cancelDrag();
+    leaveVs();
     audio.stopHearing();
     dialog.close();
     origin.focus({preventScroll: true});
