@@ -48,12 +48,12 @@ These make no coverage claim until the hard edges have support. The vertical str
 
 ## State
 
-Comparison state lives in memory only (`{pair, prediction, previous}`, where `previous` holds at most one earlier response). It is discarded on exit, sleep or reload. The board reads the existing day and morning state. There are no new save fields, gates or story writes.
+Comparison state lives in memory only (the active pair, prediction and pour, the latest predicted result and at most one earlier response). It is discarded on exit, sleep or reload. The board reads the existing day and morning state. There are no new save fields, gates or story writes.
 
 ## Files
 
 - `dist/world/jug.mjs` holds the Compare view, the buttons, Help and Hear.
-- `dist/world/jug-core.mjs` gains a pure `compare(a, b)` built from the existing `height` and `alone`.
+- `dist/world/jug-core.mjs` gains a pure `compare(a, b)` using the twelfths that `board` computes with `height`.
 - The existing `dist/world/content/jug.json` holds the pairs, lines and per-pair reasons.
 - The existing jug styles and tests are updated.
 
