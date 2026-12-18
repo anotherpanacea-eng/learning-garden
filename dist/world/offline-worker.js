@@ -1,6 +1,6 @@
 /* Generated for dist/world by scripts/build-world-offline.mjs. */
 const generation = {
-  "fingerprint": "bd873bd41392a56cb366a6dc0a5b1f0d21e388e03b63f5ff806762520e1aa63a",
+  "fingerprint": "1bb1a37958a6c2d72e39e9598516691d3b917535c2dbea34669d60c38d9cc91d",
   "assets": [
     [
       "../act-two-content.mjs",
@@ -392,7 +392,7 @@ const generation = {
     ],
     [
       "content/jug.json",
-      "dec28e687d49dee27983d437dfdd6148d1fd7604918f58545bec99773dbc9059"
+      "2783007ba7476b586512f83ac48bf3f188ceecbb075eab45dbd96cf7b116b77d"
     ],
     [
       "content/mill.json",
@@ -580,15 +580,15 @@ const generation = {
     ],
     [
       "jug-core.mjs",
-      "5aeb295db7d60ef9804e8c479c870c1a3b9a38dccab6ab200c298ad1d1ac6c75"
+      "753c930670689a2fb5d6fa5f79e380d2f0424eb168679d686242b69084b513d8"
     ],
     [
       "jug.css",
-      "f35546733774628e8178b1f10a116ce960726b8a8602f8349ce4062c7dfbc9a2"
+      "45aaff5f94cdf07e8ac3a40e25776ce3499ba47e25a54f9cd2b2060815bd768f"
     ],
     [
       "jug.mjs",
-      "1e14d83eba30b471c0db05662cf3358ef27159449c8ee7aa28ddbb4ddfad3e3c"
+      "3368663b9c3671e2dbc2124ae87dec766497cc5ab6da045fe28b241213fe7f39"
     ],
     [
       "keepers-map.mjs",

@@ -90,7 +90,7 @@ for (const [today, second, units, result] of routes) {
 }
 const [barnRow, cottageRow] = ['barn', 'cottage'].map(site => morning.find(r => r.site === site));
 assert.equal(compare(cottageRow, barnRow), 'lower');
-// Marks never decide: nine marks against one still meet at the same height.
-assert.equal(compare({site:'a', marks:9, jug:9, units:3}, {site:'b', marks:1, jug:4, units:3}), 'level');
+// Marks never decide: three marks against one still meet at the same height.
+assert.equal(compare({site:'a', marks:3, jug:12, units:3}, {site:'b', marks:1, jug:4, units:3}), 'level');
 assert.equal(pack.compare.ask, 'Lower, level or higher?');
 assert.deepEqual(board(pack.compare.help).map(r => [r.marks, r.jug, r.units]), [[2,3,8],[2,6,4]]);
