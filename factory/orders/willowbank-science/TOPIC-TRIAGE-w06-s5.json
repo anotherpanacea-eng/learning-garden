@@ -1,0 +1,52 @@
+{
+  "id": "TOPIC-TRIAGE-w06-s5",
+  "type": "TOPIC-TRIAGE",
+  "tier": "A",
+  "batch": "willowbank-science",
+  "inputs": {
+    "pins": {
+      "main": "97e1a0ce87b039a7d97110b8d0218e3658389365",
+      "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+    },
+    "files": [
+      "curriculum/six-act-topic-plan.csv",
+      "curriculum/marble/dependencies.json",
+      "curriculum/topic-coverage.csv",
+      "factory/lesson-brief.md",
+      "factory/packs.json",
+      "docs/six-act-strands.md",
+      "dist/world/garden-book.mjs",
+      "dist/world/garden-core.mjs",
+      "dist/world/mill-core.mjs"
+    ],
+    "topic_ids": [
+      "mt_XirhnAB6Ye",
+      "mt_Wa44s-f8Ws",
+      "mt_ZFwPZaDJ0_",
+      "mt_qgb76wHN2X",
+      "mt_nUnowllzaN",
+      "mt_7IFpDVNsmt",
+      "mt_7VrR1GzhrN",
+      "mt_5r47Pvstyn",
+      "mt_1JFUNQDwAJ",
+      "mt_ahSqW_kK1b",
+      "mt_htAYR-iCFF",
+      "mt_Pl-nsjYGZ3",
+      "mt_Qkewo5M3_c",
+      "mt_0sELh0MYWb"
+    ],
+    "seat": "Neon High",
+    "brief": "LG-100 candidate review. Scientific Inquiry (7), Matter & Materials (6), The Human Body (1). With Dot, separate a missed visit, a lost note and a measured zero. Change just one condition before comparing observations. Test two materials for the same repair. Keep all other conditions fixed and carry the choice to another job. Check an orchard observation against another season. Defer human health claims for qualified review and keep personal data out. These are prompts to test. Leave weak fits unassigned. Look up the original pack reviews and actual game action for each ID."
+  },
+  "output": "factory/out/topic-triage/w06-s5.json",
+  "checks": [
+    "Recheck current main, active work and exact IDs before claiming files. Match names and direct hard and soft edges, then trace all hard ancestors.",
+    "Describe an observed action, a gap and a different use. Check the Library separately. Cite a file or state what evidence is missing."
+  ],
+  "accept": "Distinct IDs, honest world fit, evidence, proposed act family and unresolved prerequisites. Recheck earlier rows that depend on these topics.",
+  "forbid": [
+    "Grade gates, inferred mastery or new credit",
+    "Runtime, save, atlas or deployment changes",
+    "Invented observations or copying research prose"
+  ]
+}

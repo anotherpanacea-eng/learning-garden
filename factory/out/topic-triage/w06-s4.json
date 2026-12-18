@@ -1,0 +1,329 @@
+{
+  "order": "TOPIC-TRIAGE-w06-s4",
+  "fleet": "LG-103",
+  "pins": {
+    "main": "97e1a0ce87b039a7d97110b8d0218e3658389365",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "review": "Neon High LG-103 Wave 6 Science triage pass (revised after Codex Astra 6.3 review). Candidate homes only. World fit, Library references, specialist body/genetics review, and mandatory hazard/safety review flags kept explicit. Hard chains traced against main (97e1a0ce), Wave 4 (#738), Wave 5 (#739), and Wave 6 English/Math.",
+  "fit": "0 close reuse, 0 partial fit, 17 unassigned. Family is an authoring suggestion.",
+  "open_questions": [
+    "All 17 Volcanoes & Earthquakes (S7) topics in w06-s4 are unassigned in /world/ at 97e1a0ce: Willowbank is a calm river valley with no live tectonic, seismic, or rock-cycle toy.",
+    "MANDATORY SAFETY & SOURCE-REVIEW GATE (docs/six-act-strands.md S7-VI): mt_Wu-ftkzoiE (Tsunamis), mt_yDZbQODIwp (Earthquake-Resistant Design), mt_edaoZRkK6M (Hazard Assessment & Evacuation), and mt_ZRoQVXf_aD (Monitoring Volcanoes) require authoritative USGS / NOAA Tsunami Warning source review before any child-facing copy or build; never present a game model as real evacuation or hazard diagnosis.",
+    "Pompeii & Vesuvius (mt_XG4RqUIXm8) and Famous Eruptions (mt_rML9unnd9x) also need separate historical/factual verification and age-sensitive framing (no graphic casualty counts, following Spec 273 precedent)."
+  ],
+  "rows": [
+    {
+      "topic_id": "mt_mdZ3nBWChW",
+      "name": "Measuring Earthquake Strength",
+      "place": null,
+      "character": "Lucie and Bobbin",
+      "family": "S7-IV",
+      "fit": 0,
+      "hard": [
+        "mt_NVr4AhsvIq"
+      ],
+      "soft": [
+        "mt_bhwf_rDXQL"
+      ],
+      "action": "No suitable walking-world player action: no stop models seismometer traces, seismic waves, or magnitude scales.",
+      "reuse": "Unassigned. Earthquake measurement belongs in an Act IV Library earth-science desk (hard prerequisite mt_NVr4AhsvIq is unassigned).",
+      "source": "dist/world/valley.mjs, dist/world/bookstall.mjs, dist/world/storm-film.mjs, dist/world/content/valley.json, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could a simulated paper-drum seismograph in the Library compare small vs. large wave traces?"
+    },
+    {
+      "topic_id": "mt_jwElFY7Syd",
+      "name": "Earth's Layers",
+      "place": null,
+      "character": "Lucie and Dot",
+      "family": "S7-III",
+      "fit": 0,
+      "hard": [
+        "mt_S9SKah-yi_",
+        "mt_uUa6cgv8zV"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop models Earth’s crust, mantle, and core layers.",
+      "reuse": "Unassigned. Earth-interior structure is absent in /world/ (hard prerequisites mt_S9SKah-yi_ and mt_uUa6cgv8zV are unassigned).",
+      "source": "dist/world/valley.mjs, dist/world/bookstall.mjs, dist/world/storm-film.mjs, dist/world/content/valley.json, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could a cutaway Earth model beside Dot’s globe wall introduce crust, mantle, and core in Act III?"
+    },
+    {
+      "topic_id": "mt_Wu-ftkzoiE",
+      "name": "Tsunamis",
+      "place": null,
+      "character": "Lucie and Léon",
+      "family": "S7-IV",
+      "fit": 0,
+      "hard": [
+        "mt_e29VrLfmYt"
+      ],
+      "soft": [
+        "mt_BLQ2_OXPod",
+        "mt_NVr4AhsvIq"
+      ],
+      "action": "No suitable walking-world player action: no stop models undersea earthquake/eruption tsunami generation or coastal wave behaviour. SAFETY-FLAGGED: requires authoritative NOAA/USGS source review before any build; never conflate model visuals with real evacuation advice.",
+      "reuse": "Unassigned. Tsunami science and warning boundaries require separate authoritative review (hard prerequisite mt_e29VrLfmYt is unassigned).",
+      "source": "dist/world/valley.mjs, dist/world/bookstall.mjs, dist/world/storm-film.mjs, dist/world/content/valley.json, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Mandatory NOAA/USGS source review required before any build: should Tsunamis stay in a reviewed Act IV Library coastal-hazard dossier?"
+    },
+    {
+      "topic_id": "mt_yDZbQODIwp",
+      "name": "Earthquake-Resistant Design",
+      "place": null,
+      "character": "Bobbin and Lucie",
+      "family": "S7-V",
+      "fit": 0,
+      "hard": [
+        "mt_Wu-ftkzoiE",
+        "mt_mdZ3nBWChW"
+      ],
+      "soft": [
+        "mt_-JnOhdei6F",
+        "mt_JmMtZCifJB",
+        "mt_cpDpjJaE5u"
+      ],
+      "action": "No suitable walking-world player action: no stop tests cross-bracing/base-isolation building models or community hazard preparedness. SAFETY-FLAGGED: requires authoritative USGS/FEMA/NOAA review; no model-as-safety-guidance (S7-VI).",
+      "reuse": "Unassigned. Seismic-resistant engineering and preparedness require source review (hard prerequisites mt_Wu-ftkzoiE and mt_mdZ3nBWChW are unassigned).",
+      "source": "dist/world/valley.mjs, dist/world/bookstall.mjs, dist/world/storm-film.mjs, dist/world/content/valley.json, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Mandatory source review required: could a shake-table truss simulation in Act V test structural bracing separately from audited safety guidance?"
+    },
+    {
+      "topic_id": "mt__kFxuAgs6d",
+      "name": "Seismic Waves & Earth's Interior",
+      "place": null,
+      "character": "Lucie and Bobbin",
+      "family": "S7-V",
+      "fit": 0,
+      "hard": [
+        "mt_mdZ3nBWChW"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop contrasts P-waves and S-waves or seismic shadow zones to infer Earth’s liquid outer core.",
+      "reuse": "Unassigned. Advanced seismic-wave interior inference fits an Act V Library earth-science pack (hard prerequisite mt_mdZ3nBWChW is unassigned).",
+      "source": "dist/world/valley.mjs, dist/world/bookstall.mjs, dist/world/storm-film.mjs, dist/world/content/valley.json, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Should P-wave vs. S-wave shadow-zone inference stay in an Act V-VI Library expedition module?"
+    },
+    {
+      "topic_id": "mt_edaoZRkK6M",
+      "name": "Hazard Assessment & Evacuation",
+      "place": null,
+      "character": "Lucie and Bobbin",
+      "family": "S7-VI",
+      "fit": 0,
+      "hard": [
+        "mt_yDZbQODIwp"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop models recurrence intervals, fault slip rates, or observatory monitoring. SAFETY-FLAGGED: mandatory USGS/observatory source review; per docs/six-act-strands.md (S7-VI), never treat model outputs as evacuation diagnosis.",
+      "reuse": "Unassigned. Probabilistic hazard assessment belongs in a source-reviewed Act V-VI Library dossier (hard prerequisite mt_yDZbQODIwp is unassigned).",
+      "source": "dist/world/valley.mjs, dist/world/bookstall.mjs, dist/world/storm-film.mjs, dist/world/content/valley.json, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Mandatory USGS source review required: how should probabilistic recurrence be framed so players clearly distinguish statistical risk from certainty?"
+    },
+    {
+      "topic_id": "mt_BLQ2_OXPod",
+      "name": "Power of Eruptions",
+      "place": null,
+      "character": "Lucie and Dot",
+      "family": "S7-III",
+      "fit": 0,
+      "hard": [],
+      "soft": [
+        "mt_S9SKah-yi_"
+      ],
+      "action": "No suitable walking-world player action: no stop contrasts pre- and post-eruption landscapes to show how eruptions reshape land.",
+      "reuse": "Unassigned. Landscape-shaping volcanic power is absent in /world/.",
+      "source": "dist/world/valley.mjs, dist/world/bookstall.mjs, dist/world/storm-film.mjs, dist/world/content/valley.json, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could before-and-after volcanic island postcards at Dot’s globe wall show how cooled lava builds new rock land?"
+    },
+    {
+      "topic_id": "mt_dSeFrAWE4v",
+      "name": "Active, Dormant & Extinct",
+      "place": null,
+      "character": "Lucie and Dot",
+      "family": "S7-III",
+      "fit": 0,
+      "hard": [
+        "mt_S9SKah-yi_"
+      ],
+      "soft": [
+        "mt_BLQ2_OXPod"
+      ],
+      "action": "No suitable walking-world player action: no stop classifies volcanoes as active, dormant, or extinct from eruption histories.",
+      "reuse": "Unassigned. Volcano activity classification is absent in /world/ (hard prerequisite mt_S9SKah-yi_ is unassigned).",
+      "source": "dist/world/valley.mjs, dist/world/bookstall.mjs, dist/world/storm-film.mjs, dist/world/content/valley.json, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could an Act III globe-wall sorting card group famous volcanoes as active, dormant, or extinct using simple date histories?"
+    },
+    {
+      "topic_id": "mt_QtIAWOcoQT",
+      "name": "Inside a Volcano",
+      "place": null,
+      "character": "Lucie and Dot",
+      "family": "S7-III",
+      "fit": 0,
+      "hard": [
+        "mt_S9SKah-yi_",
+        "mt_jwElFY7Syd"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop distinguishes underground magma from surface lava or labels crater, vent, and magma chamber.",
+      "reuse": "Unassigned. Volcano internal anatomy is absent in /world/ (hard prerequisites mt_S9SKah-yi_ and mt_jwElFY7Syd are unassigned).",
+      "source": "dist/world/valley.mjs, dist/world/bookstall.mjs, dist/world/storm-film.mjs, dist/world/content/valley.json, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could a cutaway diagram paired with Earth’s Layers distinguish magma below ground from lava at the surface?"
+    },
+    {
+      "topic_id": "mt_XG4RqUIXm8",
+      "name": "Pompeii & Vesuvius",
+      "place": null,
+      "character": "Lucie",
+      "family": "S7-III",
+      "fit": 0,
+      "hard": [
+        "mt_BLQ2_OXPod",
+        "mt_S9SKah-yi_"
+      ],
+      "soft": [
+        "mt_QtIAWOcoQT"
+      ],
+      "action": "No suitable walking-world player action: no stop presents the 79 AD eruption of Vesuvius and archaeological preservation of Pompeii. SOURCE-REVIEW-FLAGGED: requires factual historical/archaeological review with age-sensitive framing (no graphic casualty counts).",
+      "reuse": "Unassigned. Historical eruption case study belongs in a reviewed Paris archive / Library card (hard prerequisites mt_BLQ2_OXPod and mt_S9SKah-yi_ are unassigned).",
+      "source": "dist/world/valley.mjs, dist/world/bookstall.mjs, dist/world/storm-film.mjs, dist/world/content/valley.json, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Historical review required: could Lucie’s archive link Pompeii’s archaeological preservation with H2 Ancient Rome postcards?"
+    },
+    {
+      "topic_id": "mt_bhwf_rDXQL",
+      "name": "Ring of Fire",
+      "place": null,
+      "character": "Dot and Lucie",
+      "family": "S7-IV",
+      "fit": 0,
+      "hard": [
+        "mt_S9SKah-yi_",
+        "mt_e29VrLfmYt"
+      ],
+      "soft": [
+        "mt_KsKLVW_ssY",
+        "mt_NVr4AhsvIq",
+        "mt_adpdEaKEBC"
+      ],
+      "action": "No suitable walking-world player action: no stop plots volcano and earthquake locations on a world map to reveal Pacific Ring of Fire clustering.",
+      "reuse": "Unassigned. Global volcano/earthquake distribution fits Dot’s globe wall in Act IV (hard prerequisites mt_S9SKah-yi_ and mt_e29VrLfmYt are unassigned).",
+      "source": "dist/world/valley.mjs, dist/world/bookstall.mjs, dist/world/storm-film.mjs, dist/world/content/valley.json, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could Dot’s globe wall let players plot real volcano/quake pins and notice the Pacific Ring of Fire pattern themselves?"
+    },
+    {
+      "topic_id": "mt_NYA50DFcOO",
+      "name": "Types of Rock",
+      "place": null,
+      "character": "Dot and Bobbin",
+      "family": "S7-III",
+      "fit": 0,
+      "hard": [
+        "mt_S9SKah-yi_",
+        "mt_uUa6cgv8zV"
+      ],
+      "soft": [
+        "mt_R6YoRXkRxS",
+        "mt_jwElFY7Syd"
+      ],
+      "action": "No suitable walking-world player action: no stop classifies igneous, sedimentary, and metamorphic rocks by formation and observable properties.",
+      "reuse": "Unassigned. Three rock-type classification is absent in /world/ (hard prerequisites mt_S9SKah-yi_ and mt_uUa6cgv8zV are unassigned).",
+      "source": "dist/world/valley.mjs, dist/world/bookstall.mjs, dist/world/storm-film.mjs, dist/world/content/valley.json, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could a valley stone-collection tray compare layered sandstone, glassy lava rock, and banded slate?"
+    },
+    {
+      "topic_id": "mt_ZRoQVXf_aD",
+      "name": "Monitoring Volcanoes",
+      "place": null,
+      "character": "Lucie and Bobbin",
+      "family": "S7-V",
+      "fit": 0,
+      "hard": [
+        "mt_QtIAWOcoQT",
+        "mt_dSeFrAWE4v"
+      ],
+      "soft": [
+        "mt_-JnOhdei6F"
+      ],
+      "action": "No suitable walking-world player action: no stop examines volcanology warning signs (gas, ground swelling, tremors) and prediction uncertainty. SAFETY-FLAGGED: requires USGS/observatory source review; no model-as-evacuation-diagnosis (S7-VI).",
+      "reuse": "Unassigned. Volcano monitoring belongs in a source-reviewed Act V Library dossier (hard prerequisites mt_QtIAWOcoQT and mt_dSeFrAWE4v are unassigned).",
+      "source": "dist/world/valley.mjs, dist/world/bookstall.mjs, dist/world/storm-film.mjs, dist/world/content/valley.json, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Mandatory USGS source review required: could a simulated observatory log highlight why warning signs reduce uncertainty without guaranteeing exact eruption times?"
+    },
+    {
+      "topic_id": "mt_XrvPx5kUfO",
+      "name": "Tectonic Plates",
+      "place": null,
+      "character": "Dot and Lucie",
+      "family": "S7-IV",
+      "fit": 0,
+      "hard": [
+        "mt_bhwf_rDXQL",
+        "mt_jwElFY7Syd"
+      ],
+      "soft": [
+        "mt_-G6erQvLig"
+      ],
+      "action": "No suitable walking-world player action: no stop models Earth’s crust as slowly moving tectonic plates floating over the mantle.",
+      "reuse": "Unassigned. Plate-tectonics fundamentals fit Dot’s globe wall / Library in Act IV (hard prerequisites mt_bhwf_rDXQL and mt_jwElFY7Syd are unassigned).",
+      "source": "dist/world/valley.mjs, dist/world/bookstall.mjs, dist/world/storm-film.mjs, dist/world/content/valley.json, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could an Act IV globe-wall puzzle fit major tectonic plates over the Ring of Fire pin map?"
+    },
+    {
+      "topic_id": "mt_-JnOhdei6F",
+      "name": "Plate Boundaries",
+      "place": null,
+      "character": "Lucie and Bobbin",
+      "family": "S7-V",
+      "fit": 0,
+      "hard": [
+        "mt_NVr4AhsvIq",
+        "mt_XrvPx5kUfO"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop contrasts convergent, divergent, and transform plate boundaries causing earthquakes, mountains, and volcanoes.",
+      "reuse": "Unassigned. Plate-boundary mechanics belong in an Act V Library earth-science simulation (hard prerequisites mt_NVr4AhsvIq and mt_XrvPx5kUfO are unassigned).",
+      "source": "dist/world/valley.mjs, dist/world/bookstall.mjs, dist/world/storm-film.mjs, dist/world/content/valley.json, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could a three-mode plate-boundary slider contrast colliding, spreading, and sliding plates?"
+    },
+    {
+      "topic_id": "mt_rML9unnd9x",
+      "name": "Famous Eruptions & Pangaea",
+      "place": null,
+      "character": "Lucie",
+      "family": "S7-V",
+      "fit": 0,
+      "hard": [
+        "mt_-JnOhdei6F",
+        "mt_XG4RqUIXm8"
+      ],
+      "soft": [
+        "mt_W4j7T_PnGH",
+        "mt_XrvPx5kUfO"
+      ],
+      "action": "No suitable walking-world player action: no stop examines historical eruptions (Mount St Helens 1980, Eyjafjallajokull 2010), ash/climate effects, or continental drift from Pangaea. SOURCE-REVIEW-FLAGGED for factual earth-science/historical review.",
+      "reuse": "Unassigned. Famous eruptions and Pangaea synthesis belong in a reviewed Act V Library archive pack (hard prerequisites mt_-JnOhdei6F and mt_XG4RqUIXm8 are unassigned).",
+      "source": "dist/world/valley.mjs, dist/world/bookstall.mjs, dist/world/storm-film.mjs, dist/world/content/valley.json, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Source review required: could an Act V archive dossier pair Pangaea coastline clues with verified 1980/2010 eruption observations?"
+    },
+    {
+      "topic_id": "mt_z7AJZapsJj",
+      "name": "The Rock Cycle",
+      "place": null,
+      "character": "Dot and Lucie",
+      "family": "S7-III",
+      "fit": 0,
+      "hard": [
+        "mt_NYA50DFcOO"
+      ],
+      "soft": [
+        "mt_jwElFY7Syd",
+        "mt_vAP_A986IQ"
+      ],
+      "action": "No suitable walking-world player action: no stop models weathering, sedimentation, heat/pressure metamorphism, and melting cycling rocks over deep time.",
+      "reuse": "Unassigned. The rock cycle is absent in /world/ (hard prerequisite mt_NYA50DFcOO is unassigned).",
+      "source": "dist/world/valley.mjs, dist/world/bookstall.mjs, dist/world/storm-film.mjs, dist/world/content/valley.json, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could an interactive rock-cycle diagram connect the valley’s river sediment and stone tray across geological time?"
+    }
+  ]
+}

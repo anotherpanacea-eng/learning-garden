@@ -1,0 +1,55 @@
+{
+  "id": "TOPIC-TRIAGE-w06-s3",
+  "type": "TOPIC-TRIAGE",
+  "tier": "A",
+  "batch": "willowbank-science",
+  "inputs": {
+    "pins": {
+      "main": "97e1a0ce87b039a7d97110b8d0218e3658389365",
+      "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+    },
+    "files": [
+      "curriculum/six-act-topic-plan.csv",
+      "curriculum/marble/dependencies.json",
+      "curriculum/topic-coverage.csv",
+      "factory/lesson-brief.md",
+      "factory/packs.json",
+      "docs/six-act-strands.md",
+      "dist/world/garden-core.mjs",
+      "dist/world/reed-core.mjs",
+      "dist/world/storm-window.mjs"
+    ],
+    "topic_ids": [
+      "mt_NDZYiLvApW",
+      "mt_5S4byWDX6n",
+      "mt_pWwV_8OgXD",
+      "mt_wHN14Unk7h",
+      "mt_fpPLWFIRVo",
+      "mt_CBxOcjh69x",
+      "mt_H8OgKZbgGe",
+      "mt_Fw0bbM1e_g",
+      "mt_Sa48W7KXB5",
+      "mt_cM8YS6NXqi",
+      "mt_YB0qF5KX9C",
+      "mt_A1Xfu5p5KT",
+      "mt_6aJUzBYGNs",
+      "mt_uUa6cgv8zV",
+      "mt_e29VrLfmYt",
+      "mt_S9SKah-yi_",
+      "mt_NVr4AhsvIq"
+    ],
+    "seat": "Neon High",
+    "brief": "LG-100 candidate review. Animals of the World (7), Ecosystems & Habitats (6), Volcanoes & Earthquakes (4). Follow one named species from the orchard to the marsh. Use an observation that could change a habitat prediction. Flag sources and image rights. Keep hazard models fictional and separate from safety advice. Distinguish the sources needed for each claim before suggesting a build. These are prompts to test. Leave weak fits unassigned. Look up the original pack reviews and actual game action for each ID."
+  },
+  "output": "factory/out/topic-triage/w06-s3.json",
+  "checks": [
+    "Recheck current main, active work and exact IDs before claiming files. Match names and direct hard and soft edges, then trace all hard ancestors.",
+    "Describe an observed action, a gap and a different use. Check the Library separately. Cite a file or state what evidence is missing."
+  ],
+  "accept": "Distinct IDs, honest world fit, evidence, proposed act family and unresolved prerequisites. Recheck earlier rows that depend on these topics.",
+  "forbid": [
+    "Grade gates, inferred mastery or new credit",
+    "Runtime, save, atlas or deployment changes",
+    "Invented observations or copying research prose"
+  ]
+}
