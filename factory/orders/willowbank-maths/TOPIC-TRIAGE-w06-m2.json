@@ -1,0 +1,56 @@
+{
+  "id": "TOPIC-TRIAGE-w06-m2",
+  "type": "TOPIC-TRIAGE",
+  "tier": "A",
+  "batch": "willowbank-maths",
+  "inputs": {
+    "pins": {
+      "main": "97e1a0ce87b039a7d97110b8d0218e3658389365",
+      "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+    },
+    "files": [
+      "curriculum/six-act-topic-plan.csv",
+      "curriculum/marble/dependencies.json",
+      "curriculum/topic-coverage.csv",
+      "factory/lesson-brief.md",
+      "factory/packs.json",
+      "docs/six-act-strands.md",
+      "dist/world/jug-core.mjs",
+      "dist/world/loft.mjs",
+      "dist/world/mill-core.mjs",
+      "dist/world/shadow-core.mjs",
+      "dist/world/supper-core.mjs"
+    ],
+    "topic_ids": [
+      "mt_U4cIBXVug4",
+      "mt_FHIAv6dfhU",
+      "mt_b7T-CjOYUR",
+      "mt_14T5yPXUq_",
+      "mt_NtJYlJdUe9",
+      "mt_uhuxX8sg9f",
+      "mt_KaF0SQvaiu",
+      "mt_-P1kdZhHbL",
+      "mt_4lp_b5Pzik",
+      "mt_zd0YkB3xNj",
+      "mt_DOe893F6gN",
+      "mt_6oxQPNLHNv",
+      "mt_TcG90kS8nu",
+      "mt__N55B7u7HD",
+      "mt_2XDGT5tei1",
+      "mt_EXlmTURK_o"
+    ],
+    "seat": "Neon High",
+    "brief": "LG-100 candidate review. Multiplication & Division (2), Fractions (2), Measurement (12). Rearrange the same supper into different rows. Predict the shortage before moving a puff, then check by regrouping. Use Pip’s jug. Vary the size of the whole before comparing the marks. Ask for a prediction before pouring. At the ford, trace an instruction from the traveller’s point of view. Compare a turn, a distance and a position. Keep only the action relevant to each row. These are prompts to test. Leave weak fits unassigned. Look up the original pack reviews and actual game action for each ID."
+  },
+  "output": "factory/out/topic-triage/w06-m2.json",
+  "checks": [
+    "Recheck current main, active work and exact IDs before claiming files. Match names and direct hard and soft edges, then trace all hard ancestors.",
+    "Describe an observed action, a gap and a different use. Check the Library separately. Cite a file or state what evidence is missing."
+  ],
+  "accept": "Distinct IDs, honest world fit, evidence, proposed act family and unresolved prerequisites. Recheck earlier rows that depend on these topics.",
+  "forbid": [
+    "Grade gates, inferred mastery or new credit",
+    "Runtime, save, atlas or deployment changes",
+    "Invented observations or copying research prose"
+  ]
+}

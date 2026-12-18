@@ -1,0 +1,166 @@
+{
+  "order": "TOPIC-TRIAGE-w06-m5",
+  "fleet": "LG-103",
+  "pins": {
+    "main": "97e1a0ce87b039a7d97110b8d0218e3658389365",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "review": "Neon High LG-103 Wave 6 Mathematics triage pass revised after Codex Astra 6.3 review. Candidate homes only. World fit, Library references, and human-listened explanation kept distinct. Hard chains traced against main (97e1a0ce), Wave 4 (#738), Wave 5 (#739), and Wave 6 English (#740).",
+  "fit": "0 close reuse, 0 partial fit, 8 unassigned. Family is an authoring suggestion.",
+  "open_questions": [
+    "All 8 topics in w06-m5 are unassigned in /world/ at 97e1a0ce: decimal x10/100/1000 scaling, decimal written division, metric decimal conversion, and multi-step mathematical justification/critique have no live walking-world encounter.",
+    "Behind the Library door, #checkin/reasoning and #adventure/reasoning-stretch-activity (dist/broad-content.mjs) hold authored-task references for mt_pyMD_SIiYO (Justifying mathematical reasoning).",
+    "Showing Your Working (mt_nyK25mNOeR) and teacher-prompted Explaining Mathematical Reasoning (mt_kJ5wYzO8qC) explicitly require spoken/drawn explanation with a human listener — never infer mathematical justification from clicking a single answer button."
+  ],
+  "rows": [
+    {
+      "topic_id": "mt_wPgpMJ0-PA",
+      "name": "Multiplying and dividing (age 10+)",
+      "place": null,
+      "character": "Bobbin",
+      "family": "M2-IV",
+      "fit": 0,
+      "hard": [
+        "mt_LlMl2PbaZe",
+        "mt_lNGpnILM5C"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop multiplies and divides numbers by 10, 100, and 1000 to three decimal places using place-value shifts.",
+      "reuse": "Unassigned. Decimal place-value scaling by powers of 10 is absent in /world/ (hard prerequisites mt_LlMl2PbaZe [triaged on main] and mt_lNGpnILM5C [unassigned] need support first).",
+      "source": "dist/world/mill-core.mjs, dist/world/orchard-core.mjs, dist/world/jug-core.mjs, dist/world/supper-core.mjs, dist/world/garden-book.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could a Brook mill scale slider show digits shifting left/right across the decimal point when scaling by 10, 100, and 1000?"
+    },
+    {
+      "topic_id": "mt_lU-2aTRB9f",
+      "name": "Division with Decimals",
+      "place": null,
+      "character": "Bobbin",
+      "family": "M2-IV",
+      "fit": 0,
+      "hard": [
+        "mt_WsM4EmdOLe",
+        "mt_wPgpMJ0-PA"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop exercises written division yielding decimal quotients up to two decimal places or dividing decimals to hundredths by whole numbers.",
+      "reuse": "Unassigned. Written decimal division is absent in /world/ (hard prerequisites mt_WsM4EmdOLe [triaged on main] and mt_wPgpMJ0-PA [unassigned] need support first).",
+      "source": "dist/world/mill-core.mjs, dist/world/orchard-core.mjs, dist/world/jug-core.mjs, dist/world/supper-core.mjs, dist/world/garden-book.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Should written division with decimals stay in a Library calculation ledger linked from Act IV cargo sharing?"
+    },
+    {
+      "topic_id": "mt_2VpdPjvewx",
+      "name": "Decimal place value",
+      "place": null,
+      "character": "Bobbin",
+      "family": "M5-III",
+      "fit": 0,
+      "hard": [
+        "mt_Zks8xyInSG",
+        "mt_wPgpMJ0-PA"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: Marble’s pinned description covers converting standard measurement units using decimal notation up to three decimal places (e.g. 5 cm = 0.05 m); absent in /world/.",
+      "reuse": "Unassigned. Decimal metric unit conversion is absent in /world/ (hard prerequisites mt_Zks8xyInSG and mt_wPgpMJ0-PA are unassigned).",
+      "source": "dist/world/mill-core.mjs, dist/world/orchard-core.mjs, dist/world/jug-core.mjs, dist/world/supper-core.mjs, dist/world/garden-book.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could an Act IV mill blueprint convert between mm, cm, and m using decimal notation?"
+    },
+    {
+      "topic_id": "mt_nyK25mNOeR",
+      "name": "Showing Your Working",
+      "place": null,
+      "character": "Pip and Dot",
+      "family": "M7-I",
+      "fit": 0,
+      "hard": [],
+      "soft": [
+        "mt_7XcCG43ZZW",
+        "mt_e8CZ7E5qW7",
+        "mt_mB7DVai-Uf"
+      ],
+      "action": "No suitable walking-world player action: toys display visual feedback without asking the player to show and tell how an answer was found using objects, drawings, and spoken words. Requires a human listener.",
+      "reuse": "Unassigned. Spoken and drawn explanation of working cannot be evidenced by tap selection alone.",
+      "source": "dist/world/mill-core.mjs, dist/world/orchard-core.mjs, dist/world/jug-core.mjs, dist/world/supper-core.mjs, dist/world/garden-book.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could grown-up prompts beside Pip’s jug and Ember’s trays invite the child to show and tell their strategy aloud?"
+    },
+    {
+      "topic_id": "mt_kJ5wYzO8qC",
+      "name": "Explaining Mathematical Reasoning",
+      "place": null,
+      "character": "Dot and Bobbin",
+      "family": "M7-II",
+      "fit": 0,
+      "hard": [
+        "mt_nyK25mNOeR"
+      ],
+      "soft": [
+        "mt_QCgbiVrwnp",
+        "mt_oIzycTBeE4"
+      ],
+      "action": "No suitable walking-world player action: no stop conducts teacher/adult-prompted justification using drawings, number sentences, or words. Requires a human listener.",
+      "reuse": "Unassigned. Prompted mathematical justification needs a human conversation partner (hard prerequisite mt_nyK25mNOeR is unassigned).",
+      "source": "dist/world/mill-core.mjs, dist/world/orchard-core.mjs, dist/world/jug-core.mjs, dist/world/supper-core.mjs, dist/world/garden-book.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could Dot’s Garden Book challenge pair a table tap with an optional grown-up \"explain how you know\" prompt?"
+    },
+    {
+      "topic_id": "mt_pyMD_SIiYO",
+      "name": "Justifying mathematical reasoning",
+      "place": null,
+      "character": "Dot and Bobbin",
+      "family": "M7-IV",
+      "fit": 0,
+      "hard": [
+        "mt_kJ5wYzO8qC"
+      ],
+      "soft": [
+        "mt_4A7FYmvVhA",
+        "mt_6eTZUwKQZr",
+        "mt_SrrsLiJkr3",
+        "mt_zxST3MarI9"
+      ],
+      "action": "No suitable walking-world player action: no stop in /world/ constructs multi-step mathematical arguments and critiques errors in reasoning (Library #checkin/reasoning and #adventure/reasoning-stretch-activity hold authored-task references in dist/broad-content.mjs behind the Library door).",
+      "reuse": "Unassigned in /world/. Keep linked to Library #checkin/reasoning (hard prerequisite mt_kJ5wYzO8qC is unassigned; Draft PR #736 begins testing Dot’s claim once reviewed).",
+      "source": "dist/world/mill-core.mjs, dist/world/orchard-core.mjs, dist/world/jug-core.mjs, dist/world/supper-core.mjs, dist/world/garden-book.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could extending \"Check Dot’s claim\" across Garden Book, jug, and ferry create a recurring Act III-IV critique pattern?"
+    },
+    {
+      "topic_id": "mt_a3dov8CZkq",
+      "name": "Justifying mathematical reasoning (age 8+)",
+      "place": null,
+      "character": "Dot and Bobbin",
+      "family": "M7-IV",
+      "fit": 0,
+      "hard": [
+        "mt_pyMD_SIiYO"
+      ],
+      "soft": [
+        "mt_FP-mjXaq3B",
+        "mt_HnKbuCliNS",
+        "mt_Y6P9y1Rz-u"
+      ],
+      "action": "No suitable walking-world player action: no stop presents multi-step arguments or asks the player to critique another character’s flawed mathematical method.",
+      "reuse": "Unassigned. Multi-step argument critique is absent in /world/ (hard prerequisite mt_pyMD_SIiYO is Library-only).",
+      "source": "dist/world/mill-core.mjs, dist/world/orchard-core.mjs, dist/world/jug-core.mjs, dist/world/supper-core.mjs, dist/world/garden-book.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could Bobbin and Dot offer two competing methods for a bridge or market tally and ask which fails and why?"
+    },
+    {
+      "topic_id": "mt_2ESZh70NyS",
+      "name": "Understanding fractions (age 9+)",
+      "place": null,
+      "character": "Dot and Bobbin",
+      "family": "M7-V",
+      "fit": 0,
+      "hard": [
+        "mt_a3dov8CZkq"
+      ],
+      "soft": [
+        "mt_89riIKwGYp",
+        "mt_SXbZ3bC9z7",
+        "mt_TDUpy57QVM"
+      ],
+      "action": "No suitable walking-world player action: Marble’s pinned description covers constructing multi-step logical arguments and critiquing reasoning about fractions, angles, or calculations; absent in /world/.",
+      "reuse": "Unassigned. Multi-step logical critique across fractions/angles/calculations is absent in /world/ (hard prerequisite mt_a3dov8CZkq is unassigned).",
+      "source": "dist/world/mill-core.mjs, dist/world/orchard-core.mjs, dist/world/jug-core.mjs, dist/world/supper-core.mjs, dist/world/garden-book.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could Act IV-V town-meeting proposals include two competing fraction/angle calculations for the player to audit?"
+    }
+  ]
+}
