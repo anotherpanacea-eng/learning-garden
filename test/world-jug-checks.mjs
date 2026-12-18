@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import {SITES, readContent} from '../dist/world/core.mjs';
-import {height, board, add, mode, pour, pairs, alone, split, fitsFrame, readTrip} from '../dist/world/jug-core.mjs';
+import {height, board, add, mode, pour, pairs, alone, split, fitsFrame, readTrip, compare} from '../dist/world/jug-core.mjs';
 
 const pack = await readContent(new URL('../dist/world/content/jug.json', import.meta.url));
 const ids = SITES.map(({id}) => id);
@@ -69,3 +69,28 @@ for (const morning of [undefined, false, true]) {
 for (const value of [null, 'barn', [], {site:'well'}, ...['yes',1,null].map(morning => ({site:'barn',morning}))]) {
   assert.equal(readTrip(value, ids), undefined);
 }
+
+// 679a: compare(a, b) reads raw board rows by height alone and says where b ends against a.
+const routes = [
+  [false, 'shopA', 6, 'level', 'Baker\'s marks are quarters. Two of them make one of Barn\'s.'],
+  [true, 'boat', 6, 'level', 'Otter\'s marks are smaller. Three of them make one of Barn\'s.'],
+  [true, 'shopA', 4, 'lower', 'Baker\'s one mark is a third. It is smaller than Barn\'s half.'],
+  [true, 'cottage', 8, 'higher', 'Cottage\'s marks are thirds. Two of them go past Barn\'s half.']
+];
+const plain = text => text.replaceAll('’', '\'');
+assert.deepEqual(pack.compare.pairs.map(p => [p.morning, p.first, p.second, plain(p.reason)]),
+  routes.map(([morning, second, , , reason]) => [morning, 'barn', second, reason]));
+for (const [today, second, units, result] of routes) {
+  const rows = today ? morning : day;
+  const a = rows.find(r => r.site === 'barn'), b = rows.find(r => r.site === second);
+  const before = structuredClone([a, b]);
+  assert.deepEqual([a.units, b.units], [6, units]);
+  assert.equal(compare(a, b), result);
+  assert.deepEqual([a, b], before);
+}
+const [barnRow, cottageRow] = ['barn', 'cottage'].map(site => morning.find(r => r.site === site));
+assert.equal(compare(cottageRow, barnRow), 'lower');
+// Marks never decide: three marks against one still meet at the same height.
+assert.equal(compare({site:'a', marks:3, jug:12, units:3}, {site:'b', marks:1, jug:4, units:3}), 'level');
+assert.equal(pack.compare.ask, 'Lower, level or higher?');
+assert.deepEqual(board(pack.compare.help).map(r => [r.marks, r.jug, r.units]), [[2,3,8],[2,6,4]]);
