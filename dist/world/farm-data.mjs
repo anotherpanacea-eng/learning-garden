@@ -181,6 +181,7 @@ export function formatProgressPreview(progress) {
     story?.nile && 'Lucie’s Nile label',
     story?.cards && 'Bobbin’s pinned cards',
     story?.bow && 'Pip’s bow',
+    story?.globe && 'a postcard for Dot',
     story?.market && 'a market idea',
     story?.garden && 'a garden plan',
     story?.birthday && 'a birthday tray idea',

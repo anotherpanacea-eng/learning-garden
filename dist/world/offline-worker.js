@@ -1,6 +1,6 @@
 /* Generated for dist/world by scripts/build-world-offline.mjs. */
 const generation = {
-  "fingerprint": "bd873bd41392a56cb366a6dc0a5b1f0d21e388e03b63f5ff806762520e1aa63a",
+  "fingerprint": "7e7c60b573b674e3f6e00f6257193dc6f11c950bbb3d1ff912eeea8bc77e1682",
   "assets": [
     [
       "../act-two-content.mjs",
@@ -391,6 +391,58 @@ const generation = {
       "102b46ae898d1540b8d8f40bb63db0153b9331369410fd6cf5f3e5d5c30c8343"
     ],
     [
+      "content/globe-land.json",
+      "e42af8ccd700878d50ecd77e76381b9df23e45831b414a9dde6b5c0801e5f7dd"
+    ],
+    [
+      "content/globe-photos/amazon.jpg",
+      "1d953f008e91b2d8582c4cf3015370b34d01297f4aad190007311b9f138b2a80"
+    ],
+    [
+      "content/globe-photos/arctic.jpg",
+      "349c772566eb2206b7b4d8b05c49e6dd1132ba86d505d575cac3b783179bc569"
+    ],
+    [
+      "content/globe-photos/bear.jpg",
+      "3ac702eb681c338b848284a9c0ede812bc85431fff755ec499c162260247fc24"
+    ],
+    [
+      "content/globe-photos/emperor.jpg",
+      "720b1ca7805f45b58f216a40f5378158b9b37b84c07926aa81a22f25dbb834a8"
+    ],
+    [
+      "content/globe-photos/flying-fish.jpg",
+      "7b1bea03b4ade769f3152bb19a08d3c2f38691dd9496eac7477fca3a659422d5"
+    ],
+    [
+      "content/globe-photos/humpback.jpg",
+      "4c94774a8ce74f333d85f49e9192d687d5f7419dc332d9a0f979b3baa6780f46"
+    ],
+    [
+      "content/globe-photos/leatherback.jpg",
+      "a3c4ad9c24d8c14f1827fb9542b60ee8c83dbc902aef5a90a172fe02ef2785e1"
+    ],
+    [
+      "content/globe-photos/pacific.jpg",
+      "294434bfefb4d64b35d8ddc427924c468bc9c2e3dd9fabc8e81ae3c2c3a55775"
+    ],
+    [
+      "content/globe-photos/sloth.jpg",
+      "0c1049c8dd22b6ca393f567169bd8ac17ae9bc1b12d9ade06b13cb4e9645de3a"
+    ],
+    [
+      "content/globe-photos/walrus.jpg",
+      "041d5ece3492b5cf20f7e2a076c122d138ad7f8760eab0e4bd3ebdc516013d3f"
+    ],
+    [
+      "content/globe-photos/weddell.jpg",
+      "23b2975024b3d062e9eb79bdef6480653554105445d8ea7143c3ccc002a61664"
+    ],
+    [
+      "content/globe.json",
+      "afe8203630a709212fd9c54c65096a41016e358e870a7c4a427ca5edc50a61bd"
+    ],
+    [
       "content/jug.json",
       "dec28e687d49dee27983d437dfdd6148d1fd7604918f58545bec99773dbc9059"
     ],
@@ -488,7 +540,7 @@ const generation = {
     ],
     [
       "farm-data.mjs",
-      "607ba46d88672fef562b71ce8b4e00d1b5ebb07242d3120a6241ad21f01a9f0e"
+      "009388fa62d85ae3ea3fc1ae8f101d5d931db3e7a19529f425b1d95bef25cb2f"
     ],
     [
       "farm-panel.mjs",
@@ -504,7 +556,7 @@ const generation = {
     ],
     [
       "first-page-core.mjs",
-      "2687ce4a2b84955f09f51eb6a2bbc47e7af55edf5c52d36fd494f025338f4f0d"
+      "bddb05074405332b81b1543dbfd066feec275d935f3ded1f9843492406f30607"
     ],
     [
       "first-page.css",
@@ -537,6 +589,18 @@ const generation = {
     [
       "glass.mjs",
       "df707ce9e0f691ebf11807067a1fc8ff16ebd24dc0f00dd0f7e5c0784c8cdef2"
+    ],
+    [
+      "globe-core.mjs",
+      "3003100e9f1656a185d810a3d057ccd29e94fdb5b29b04cf4f68258fbbdd3503"
+    ],
+    [
+      "globe.css",
+      "b98ba0437e1819877d734bbfe3f70c1a6288d8be0f0ebaeaa57ca5a8caab85ce"
+    ],
+    [
+      "globe.mjs",
+      "5157c8cf8d6bca9e6e655755a51d7e5e908dd5643d420ecdb0ce724d6e2b2a0d"
     ],
     [
       "guide-voice.mjs",
@@ -572,7 +636,7 @@ const generation = {
     ],
     [
       "index.html",
-      "2b015f83d1e0c669851145e983fd4e38753057c5cbe5565991e718f8ff79e6c5"
+      "d35d25f5ef38e2392bf74f91324d6ce6afdbc3400bfeb77d955f6e022e09d0b2"
     ],
     [
       "invitation.css",
@@ -892,7 +956,7 @@ const generation = {
     ],
     [
       "story-layer-core.mjs",
-      "0687a09352cea89984cf4c9f750d0fe1391fb88f89b98e61f845efe5bb09097e"
+      "aa52efdf8e0d0ce1fb994291561aa49c16972e463a894ac2bcb73cc444ae9097"
     ],
     [
       "supper-core.mjs",
@@ -908,7 +972,7 @@ const generation = {
     ],
     [
       "valley.mjs",
-      "f6dcbb9664d2e719cbf7046080ef22e97a0592bd52d4f6d8322440c5a07cff6e"
+      "7b6bde671b90a28cca10d934a0556c1381c9d80c076e0156deac92e19949b407"
     ],
     [
       "vendor/ink.mjs",
