@@ -1,0 +1,349 @@
+{
+  "order": "TOPIC-TRIAGE-e5-speaking-listening",
+  "fleet": "LG-100",
+  "pins": {
+    "main": "41d90bbba669d38938bc3ff12a79d2aacab2fc6a",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "review": "Neon High with Codex review. Fit describes current Willowbank actions. Library resources and paper trials are listed separately from playable world matches. Prerequisites inform teaching, never access.",
+  "fit": "0 close reuse, 0 partial fit, 20 unassigned. Families are suggestions.",
+  "open_questions": [
+    "What could a partner hear or see on a second turn that the game cannot establish?"
+  ],
+  "rows": [
+    {
+      "topic_id": "mt_f8n4txtLej",
+      "name": "Asking Questions",
+      "place": null,
+      "character": "Lucie",
+      "family": "E5-I",
+      "fit": 0,
+      "hard": [
+        "mt_6lHBTwQPrS",
+        "mt_mB7DVai-Uf"
+      ],
+      "soft": [
+        "mt_n6GhzDPllD"
+      ],
+      "action": "At Lucie's Paris bookstall, learners inspect photo details and choose a source slip, but never formulate or ask a question aloud.",
+      "reuse": "Add a prompt card inviting the child to ask a partner one fresh photo question.",
+      "source": "dist/world/content/bookstall.json",
+      "question": "Should Lucie's bookstall offer an adult-child question card after source choice?"
+    },
+    {
+      "topic_id": "mt_4A7FYmvVhA",
+      "name": "Describing Aloud",
+      "place": null,
+      "character": "Lucie",
+      "family": "E5-I",
+      "fit": 0,
+      "hard": [],
+      "soft": [
+        "mt_S0hzjAeLSK",
+        "mt_wwdRhPyz6s"
+      ],
+      "action": "With Lucie at Paris, players read photo captions and pick source slips, leaving out any spoken description of what they see.",
+      "reuse": "Add a caption-free view so the child describes the photo aloud to a partner first.",
+      "source": "dist/world/content/bookstall.json",
+      "question": "Should Paris let families hide photo captions briefly while a child describes the image aloud?"
+    },
+    {
+      "topic_id": "mt_n6GhzDPllD",
+      "name": "Exploring Ideas Through Talk",
+      "place": null,
+      "character": "Dot",
+      "family": "E5-II",
+      "fit": 0,
+      "hard": [],
+      "soft": [
+        "mt_klyw-tdlhP"
+      ],
+      "action": "Dot's Line Table lets learners shift poem line breaks and read reflection prompts, without open back-and-forth talk exploring ideas.",
+      "reuse": "Pair reshaped poems with open 'what if' cues for parent and child to wonder together aloud.",
+      "source": "dist/poem-lines-content.mjs",
+      "question": "Would open 'what if' talk cues fit Dot's Line Table without steering toward one right answer?"
+    },
+    {
+      "topic_id": "mt_S0hzjAeLSK",
+      "name": "Expressing & Justifying Opinions",
+      "place": null,
+      "character": "Dot",
+      "family": "E5-IV",
+      "fit": 0,
+      "hard": [],
+      "soft": [],
+      "action": "The Clock Above the River contrasts Mara's and Ivo's written accounts. Learners read both without stating or justifying a spoken opinion.",
+      "reuse": "Add a closing partner prompt where adult and child each state one view with a reason.",
+      "source": "dist/evidence-voice-content.mjs",
+      "question": "Should contrasting stories end with an optional adult-child prompt to share and justify one view?"
+    },
+    {
+      "topic_id": "mt_wwdRhPyz6s",
+      "name": "Group discussions",
+      "place": null,
+      "character": "Dot",
+      "family": "E5-II",
+      "fit": 0,
+      "hard": [
+        "mt_mB7DVai-Uf"
+      ],
+      "soft": [
+        "mt_n6GhzDPllD"
+      ],
+      "action": "Line Table invites shared reading and Mira’s rehearsal offers bow timing. Neither asks a group to discuss a decision.",
+      "reuse": "Real group discussions need several live peers taking turns and staying on topic offscreen.",
+      "source": "dist/poem-lines-content.mjs, dist/world/loft.mjs",
+      "question": "Should multi-person group discussion stay deferred as out of scope for a single-device family app?"
+    },
+    {
+      "topic_id": "mt_mB7DVai-Uf",
+      "name": "Listening and responding",
+      "place": null,
+      "character": "Dot",
+      "family": "E5-I",
+      "fit": 0,
+      "hard": [],
+      "soft": [],
+      "action": "Word Room asks an adult to model sounds. The cards leave the child’s reply and the next turn to the family.",
+      "reuse": "Add short turn cues on Word Room cards so adult and child swap listening and replying.",
+      "source": "dist/word-room-content.mjs",
+      "question": "Should Word Room cards include brief turn-taking cues for adult and child to trade replies?"
+    },
+    {
+      "topic_id": "mt_ZBMcX2oRor",
+      "name": "Reciting Poetry",
+      "place": null,
+      "character": "Dot",
+      "family": "E5-II",
+      "fit": 0,
+      "hard": [
+        "mt_4A7FYmvVhA"
+      ],
+      "soft": [
+        "mt_S0hzjAeLSK"
+      ],
+      "action": "Dot's Line Table lets players adjust line breaks on four short poems, without supporting or hearing a spoken poetry recitation.",
+      "reuse": "Add a hide-lines toggle so families practise reciting a short poem aloud from memory.",
+      "source": "dist/poem-lines-content.mjs",
+      "question": "Would a hide-lines toggle at Dot's table help families recite short poems aloud together?"
+    },
+    {
+      "topic_id": "mt_sXRHr7tfS5",
+      "name": "Engaging Listeners and Valuing Viewpoints",
+      "place": null,
+      "character": "Dot",
+      "family": "E5-III",
+      "fit": 0,
+      "hard": [
+        "mt_S0hzjAeLSK"
+      ],
+      "soft": [
+        "mt_6eTZUwKQZr",
+        "mt_wwdRhPyz6s",
+        "mt_ZBMcX2oRor"
+      ],
+      "action": "The Clock Above the River compares Mara's and Ivo's written accounts, without live listeners to engage or spoken viewpoints to honour.",
+      "reuse": "Noticing live listener interest and welcoming differing views requires real human conversation offscreen.",
+      "source": "dist/evidence-voice-content.mjs",
+      "question": null
+    },
+    {
+      "topic_id": "mt_yrMniCJu_S",
+      "name": "Preparing for and Explaining in Discussions",
+      "place": null,
+      "character": "Lucie",
+      "family": "E5-IV",
+      "fit": 0,
+      "hard": [
+        "mt_sXRHr7tfS5",
+        "mt_wwdRhPyz6s"
+      ],
+      "soft": [],
+      "action": "At Lucie's Paris stall, players inspect photo details and choose a source slip, without preparing talking points or explaining them in discussion.",
+      "reuse": "Let children bookmark two Paris facts or caveats as offscreen notes for a family discussion.",
+      "source": "dist/world/content/bookstall.json",
+      "question": "Should learners mark two Paris facts or source limits to explain in a family discussion?"
+    },
+    {
+      "topic_id": "mt_ds2TOtP8I1",
+      "name": "Reporting & Recounting",
+      "place": null,
+      "character": "Lucie",
+      "family": "E5-III",
+      "fit": 0,
+      "hard": [
+        "mt_4A7FYmvVhA"
+      ],
+      "soft": [
+        "mt_ZBMcX2oRor"
+      ],
+      "action": "Lucie's Paris stall supplies written flood details and date slips to choose from, without the child organising and recounting events aloud.",
+      "reuse": "Show a photo-only recap card so the child recounts the 1910 flood to a partner.",
+      "source": "dist/world/content/bookstall.json",
+      "question": null
+    },
+    {
+      "topic_id": "mt_iodbOOmEQs",
+      "name": "Identifying Reasons Behind a Speaker's Points",
+      "place": null,
+      "character": "Dot",
+      "family": "E5-IV",
+      "fit": 0,
+      "hard": [
+        "mt_sXRHr7tfS5"
+      ],
+      "soft": [
+        "mt_OltpfaX7l6"
+      ],
+      "action": "The Clock Above the River portrays Mara noting Ivo's evasive answer in print, without a live speaker whose reasons learners identify.",
+      "reuse": "Invite an adult to read both accounts aloud while the child identifies each speaker's reasons.",
+      "source": "dist/evidence-voice-content.mjs",
+      "question": "Would an adult read-aloud cue for Mara and Ivo's accounts suit listening for a speaker's reasons?"
+    },
+    {
+      "topic_id": "mt_-DuXzMVVXQ",
+      "name": "Paraphrasing What You Hear",
+      "place": null,
+      "character": "Lucie",
+      "family": "E5-I",
+      "fit": 0,
+      "hard": [
+        "mt_sMAcZW6vWM"
+      ],
+      "soft": [],
+      "action": "Lucie’s bookstall can read source notes aloud when a local voice is available. It does not ask for a paraphrase.",
+      "reuse": "Have a partner read one source note aloud for the child to paraphrase back.",
+      "source": "dist/world/content/bookstall.json, dist/world/bookstall.mjs",
+      "question": null
+    },
+    {
+      "topic_id": "mt_bkvB7QYKwg",
+      "name": "Adapting Speech to Context",
+      "place": null,
+      "character": "Dot",
+      "family": "E5-III",
+      "fit": 0,
+      "hard": [
+        "mt_86DyHo9zO3",
+        "mt_h3vmvQW5Wa"
+      ],
+      "soft": [],
+      "action": "Writing Revision lets players sort bakery notices for a visitor or a courier. They never address either listener aloud.",
+      "reuse": "Add a role-play cue to tell the bakery directions aloud to two different listeners.",
+      "source": "dist/writing-revision-content.mjs",
+      "question": "Should Writing Revision pair with a role-play cue to speak the same notice for two audiences?"
+    },
+    {
+      "topic_id": "mt_LNYTNpJOGT",
+      "name": "Building on Others in Discussions",
+      "place": null,
+      "character": "Dot",
+      "family": "E5-III",
+      "fit": 0,
+      "hard": [
+        "mt_f8n4txtLej"
+      ],
+      "soft": [],
+      "action": "The Clock Above the River shows printed dialogue between Mara and Ivo, without the learner building aloud on another speaker's ideas.",
+      "reuse": "Extending someone else's spoken remark requires genuine human back-and-forth across real participants.",
+      "source": "dist/evidence-voice-content.mjs",
+      "question": null
+    },
+    {
+      "topic_id": "mt_Cc-QHVo747",
+      "name": "Drawing Conclusions from Discussion",
+      "place": null,
+      "character": "Dot",
+      "family": "E5-V",
+      "fit": 0,
+      "hard": [
+        "mt_yrMniCJu_S"
+      ],
+      "soft": [],
+      "action": "In The Clock Above the River, Mara jots a tentative suspicion in fiction, without learners synthesizing conclusions from a live discussion.",
+      "reuse": "Drawing conclusions from discussion depends on what live participants actually say, so keep it offscreen.",
+      "source": "dist/evidence-voice-content.mjs",
+      "question": null
+    },
+    {
+      "topic_id": "mt_on7FHCDmi-",
+      "name": "Evaluating a Speaker's Argument",
+      "place": null,
+      "character": "Dot",
+      "family": "E5-IV",
+      "fit": 0,
+      "hard": [
+        "mt_iodbOOmEQs"
+      ],
+      "soft": [],
+      "action": "Mara and Ivo give different accounts of the clock repair. Comparing their written accounts leaves spoken arguments unexplored.",
+      "reuse": "Have a partner argue for opening on time. Ask which reason relies on the bent gear tooth.",
+      "source": "dist/evidence-voice-content.mjs",
+      "question": null
+    },
+    {
+      "topic_id": "mt_VtqvUORa8K",
+      "name": "Multimedia Presentations",
+      "place": null,
+      "character": "Lucie",
+      "family": "E5-VI",
+      "fit": 0,
+      "hard": [],
+      "soft": [
+        "mt_ZBMcX2oRor"
+      ],
+      "action": "Lucie's Paris stall pairs a flood photo with date slips as a finished exhibit, without learners selecting visuals for a spoken presentation.",
+      "reuse": "Let a child pick two Paris photo details as visual cues for a short family talk.",
+      "source": "dist/world/content/bookstall.json",
+      "question": "Could learners pick two Paris photo details as visual cue cards for a short family talk?"
+    },
+    {
+      "topic_id": "mt_A4YUbzUFan",
+      "name": "Summarising Spoken and Media Presentations",
+      "place": null,
+      "character": "Lucie",
+      "family": "E5-III",
+      "fit": 0,
+      "hard": [
+        "mt_-DuXzMVVXQ"
+      ],
+      "soft": [],
+      "action": "At Lucie's Paris bookstall, learners inspect the flood photo and river-gauge date slips, without summarising a spoken or media presentation aloud.",
+      "reuse": "Have a partner read river-gauge dates aloud while the child summarises photo and dates together.",
+      "source": "dist/world/content/bookstall.json",
+      "question": null
+    },
+    {
+      "topic_id": "mt_ylFTYS80d1",
+      "name": "Performing Scripts & Poetry",
+      "place": null,
+      "character": "Mira",
+      "family": "E5-V",
+      "fit": 0,
+      "hard": [],
+      "soft": [
+        "mt_tIi6L1n7kF"
+      ],
+      "action": "Players choose bow timing during Mira’s rehearsal and move line breaks in supplied verse. Neither task requires performing aloud.",
+      "reuse": "Offer a pair of rehearsal cards. Let two readers swap roles and try a different pause.",
+      "source": "dist/world/loft.mjs, dist/poem-lines-content.mjs",
+      "question": "Should Mira's loft offer short cue scripts for offscreen parent-child performance play?"
+    },
+    {
+      "topic_id": "mt_z07UNAIsNc",
+      "name": "Speaking Formally and Giving Presentations",
+      "place": null,
+      "character": "Mira",
+      "family": "E5-VI",
+      "fit": 0,
+      "hard": [
+        "mt_S2fP8rUwrl"
+      ],
+      "soft": [],
+      "action": "Mira's loft sets bow timing and Writing Revision adapts written bakery notices. Neither involves delivering a formal spoken presentation to listeners.",
+      "reuse": "Formal speeches and public welcomes need real human audiences and live register shifts offscreen.",
+      "source": "dist/world/loft.mjs, dist/writing-revision-content.mjs",
+      "question": "Should formal spoken presentations stay deferred to real-world family or community audiences?"
+    }
+  ]
+}

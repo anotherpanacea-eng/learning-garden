@@ -1,0 +1,88 @@
+{
+  "order": "TOPIC-TRIAGE-e3-thinking",
+  "fleet": "LG-100",
+  "pins": {
+    "main": "41d90bbba669d38938bc3ff12a79d2aacab2fc6a",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "review": "Neon High with Codex review. Fit describes current Willowbank actions. Library resources and paper trials are listed separately from playable world matches. Prerequisites inform teaching, never access.",
+  "fit": "0 close reuse, 1 partial fit, 3 unassigned. Families are suggestions.",
+  "open_questions": [
+    "Can a reader supply a plausible inference and point to the clues behind it?"
+  ],
+  "rows": [
+    {
+      "topic_id": "mt_GugVunb2lI",
+      "name": "Monitoring Comprehension",
+      "place": null,
+      "character": "Dot",
+      "family": "E3-II",
+      "fit": 0,
+      "hard": [
+        "mt_scBgiMKhG_"
+      ],
+      "soft": [
+        "mt_klyw-tdlhP"
+      ],
+      "action": "An adult models sounds for short words on Prop Box cards. Readers have no occasion to flag and resolve a confusing passage.",
+      "reuse": "Dot hosts a short reading where learners mark a confusing line and try a repair.",
+      "source": "dist/word-room-content.mjs",
+      "question": "Should learners mark any confusing line freely, or practice first on one planted snag?"
+    },
+    {
+      "topic_id": "mt_lp3qyEujIv",
+      "name": "Inference vs Explicit Meaning",
+      "place": "paris",
+      "character": "Lucie",
+      "family": "E3-I",
+      "fit": 1,
+      "hard": [
+        "mt_GugVunb2lI"
+      ],
+      "soft": [
+        "mt_6eTZUwKQZr"
+      ],
+      "action": "Players choose the photograph for boats, date cards for the gauge peak and neither for feelings. No slip asks for a supported inference.",
+      "reuse": "Lucie adds a short text slip contrasting stated facts, supported inferences, and unsupported guesses.",
+      "source": "dist/world/content/bookstall.json",
+      "question": "Should Lucie split 'neither' into supported inference versus unsupported guess on the new slip?"
+    },
+    {
+      "topic_id": "mt_U_8iVFZuHH",
+      "name": "Reviewing Own Writing",
+      "place": null,
+      "character": "Dot",
+      "family": "E3-IV",
+      "fit": 0,
+      "hard": [
+        "mt_QB4qIGJIIj"
+      ],
+      "soft": [
+        "mt_Y6P9y1Rz-u"
+      ],
+      "action": "Cards contrast revising for a reader with editing spelling while learners sort supplied items. Learners never review their own draft.",
+      "reuse": "Dot pairs a notebook writing prompt with separate clarity and spelling checklists for self-review.",
+      "source": "dist/writing-revision-content.mjs",
+      "question": "Should learners revise on paper with Dot's checklist, or type a short draft in-app?"
+    },
+    {
+      "topic_id": "mt_haNr13NIuN",
+      "name": "Reflecting on Your Language Use",
+      "place": null,
+      "character": "Dot",
+      "family": "E3-VI",
+      "fit": 0,
+      "hard": [
+        "mt_U_8iVFZuHH"
+      ],
+      "soft": [
+        "mt_LH714Riydn",
+        "mt_v5yDTWEiyQ"
+      ],
+      "action": "Dot lets learners shift line breaks in supplied poems to notice reading changes. Missing reflection on their own language choices.",
+      "reuse": "Self-reflection across reading, writing, and talk fits occasional parent-guided conversation.",
+      "source": "dist/poem-lines-content.mjs",
+      "question": "Would a single parent conversation prompt suffice here instead of any learner screen?"
+    }
+  ]
+}

@@ -1,0 +1,271 @@
+{
+  "order": "TOPIC-TRIAGE-m6-probability",
+  "fleet": "LG-100",
+  "pins": {
+    "main": "41d90bbba669d38938bc3ff12a79d2aacab2fc6a",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "review": "Neon High with Codex review. Fit describes current Willowbank actions. Library resources and paper trials are listed separately from playable world matches. Prerequisites inform teaching, never access.",
+  "fit": "0 close reuse, 0 partial fit, 15 unassigned. Families are suggestions.",
+  "open_questions": [
+    "Will a player who pairs suns with moons change bags when only the moon count changes?"
+  ],
+  "rows": [
+    {
+      "topic_id": "mt_xSgAgg9Ej_",
+      "name": "Equally Likely Outcomes",
+      "place": null,
+      "character": "Pip",
+      "family": "M6-III",
+      "fit": 0,
+      "hard": [
+        "mt_UcGn2hjhYU"
+      ],
+      "soft": [],
+      "action": "The Library bags give each position an equal chance. A bag with more suns still uses a fair draw.",
+      "reuse": "Try a spinner with two equal sectors, then enlarge one sector. Ask which colour Pip would choose.",
+      "source": "dist/chance-line-content.mjs, dist/chance-line-core.mjs",
+      "question": "Can Pip give both colours the same chance by changing the sector sizes?"
+    },
+    {
+      "topic_id": "mt_iFFKZd-Vgv",
+      "name": "Likelihood Language",
+      "place": null,
+      "character": "Pip",
+      "family": "M6-III",
+      "fit": 0,
+      "hard": [],
+      "soft": [],
+      "action": "Chance Line names unlikely, even and likely shares. Its questions stay within counter bags.",
+      "reuse": "Propose an event mat with Pip matching everyday scenarios to impossible, unlikely, even, likely, and certain.",
+      "source": "dist/chance-line-content.mjs, dist/chance-line-core.mjs",
+      "question": "Should everyday chance cards avoid household-dependent routines so likelihood labels stay clear for every child?"
+    },
+    {
+      "topic_id": "mt_UcGn2hjhYU",
+      "name": "Ordering Likelihoods",
+      "place": null,
+      "character": "Pip",
+      "family": "M6-III",
+      "fit": 0,
+      "hard": [
+        "mt_iFFKZd-Vgv"
+      ],
+      "soft": [],
+      "action": "Players can pin one bag at a time and compare two shares. They never order three events together.",
+      "reuse": "Give Pip three bags to arrange from least to most likely to yield a sun.",
+      "source": "dist/chance-line-content.mjs, dist/chance-line-core.mjs",
+      "question": null
+    },
+    {
+      "topic_id": "mt_-c4Ca_nBzX",
+      "name": "Probability as a Fraction",
+      "place": null,
+      "character": "Pip",
+      "family": "M6-IV",
+      "fit": 0,
+      "hard": [
+        "mt_k2WE0-22-4",
+        "mt_xSgAgg9Ej_"
+      ],
+      "soft": [
+        "mt_J4j7d3iAfg"
+      ],
+      "action": "The Library asks for the chance of one sun among four counters. It supplies the fraction choices.",
+      "reuse": "Propose varied token jars with Pip so learners write single favorable outcomes as unit fractions.",
+      "source": "dist/chance-line-content.mjs, dist/chance-line-core.mjs",
+      "question": "Should unit-fraction probability wait until learners meet equal-part fractions in an earlier act?"
+    },
+    {
+      "topic_id": "mt_J4j7d3iAfg",
+      "name": "Simple Chance Experiments",
+      "place": null,
+      "character": "Pip",
+      "family": "M6-III",
+      "fit": 0,
+      "hard": [
+        "mt_iFFKZd-Vgv"
+      ],
+      "soft": [
+        "mt_c29FaCTNsx"
+      ],
+      "action": "In Seed Stall the player can predict and try up to three runs of six replacement draws. The experiment length is fixed.",
+      "reuse": "Propose a Pip experiment bench with coins, spinners, and flexible trial lengths beyond six-seed runs.",
+      "source": "dist/seed-stall-core.mjs",
+      "question": "Should Pip's first world experiments keep replacement draws before introducing draws without replacement?"
+    },
+    {
+      "topic_id": "mt_Zt30Gxi-qp",
+      "name": "Calculating Simple Probability",
+      "place": null,
+      "character": "Pip",
+      "family": "M6-IV",
+      "fit": 0,
+      "hard": [
+        "mt_t0g2SlP404",
+        "mt_xSgAgg9Ej_"
+      ],
+      "soft": [],
+      "action": "Library bags use two marks and fixed counts. Players cannot construct a sample space with several colours.",
+      "reuse": "Propose custom bags with Pip where learners count favorable and total tokens to calculate simple probabilities.",
+      "source": "dist/chance-line-content.mjs, dist/chance-line-core.mjs",
+      "question": null
+    },
+    {
+      "topic_id": "mt_-bMnJcPJy8",
+      "name": "Experimental vs Theoretical",
+      "place": null,
+      "character": "Pip",
+      "family": "M6-IV",
+      "fit": 0,
+      "hard": [
+        "mt_J4j7d3iAfg",
+        "mt_Zt30Gxi-qp"
+      ],
+      "soft": [],
+      "action": "Seed Stall counts six draws per run. Chance Line marks a theoretical share. Neither plots a running proportion alongside that share.",
+      "reuse": "Let Pip chart the observed share beside a fixed prediction. Include runs that move away from it.",
+      "source": "dist/seed-stall-core.mjs, dist/chance-line-content.mjs",
+      "question": "Which batch sizes best contrast noisy short runs with steadier long-run proportions for learners?"
+    },
+    {
+      "topic_id": "mt_3fwYu7imd4",
+      "name": "Probabilities Sum to One",
+      "place": null,
+      "character": "Pip",
+      "family": "M6-IV",
+      "fit": 0,
+      "hard": [
+        "mt_t0g2SlP404"
+      ],
+      "soft": [
+        "mt_Zt30Gxi-qp"
+      ],
+      "action": "Chance Line names the chance of each mark in a two-mark bag. The player never has to complete a probability distribution.",
+      "reuse": "Propose three-token bags with Pip where learners assign each share and check all shares total one.",
+      "source": "dist/chance-line-content.mjs, dist/chance-line-core.mjs",
+      "question": null
+    },
+    {
+      "topic_id": "mt_t0g2SlP404",
+      "name": "The 0-to-1 Probability Scale",
+      "place": null,
+      "character": "Pip",
+      "family": "M6-IV",
+      "fit": 0,
+      "hard": [
+        "mt_-c4Ca_nBzX"
+      ],
+      "soft": [
+        "mt_IfEgu0X449"
+      ],
+      "action": "Library pins mark twelfths between zero and one. There is no way to align decimal and percentage labels.",
+      "reuse": "Propose a Pip scale toggling fraction, decimal, and percent labels along the 0 to 1 line.",
+      "source": "dist/chance-line-content.mjs, dist/chance-line-core.mjs",
+      "question": "Should decimal and percent scale labels wait for upper acts while M6-IV starts with fraction benchmarks?"
+    },
+    {
+      "topic_id": "mt_XfyqXLqzpx",
+      "name": "Complementary events",
+      "place": null,
+      "character": "Pip",
+      "family": "M6-IV",
+      "fit": 0,
+      "hard": [
+        "mt_3fwYu7imd4",
+        "mt_vmQJAtAFuy"
+      ],
+      "soft": [],
+      "action": "The Library names the chances of both marks. The player can read the second share without deriving it from the first.",
+      "reuse": "Cover the moon count. Ask Pip to find its chance from the chance of a sun, then uncover it.",
+      "source": "dist/chance-line-content.mjs, dist/chance-line-core.mjs",
+      "question": "Should complementary events be paired with probabilities summing to one inside the same Pip encounter?"
+    },
+    {
+      "topic_id": "mt_sHJqh6UUya",
+      "name": "Experimental probability",
+      "place": null,
+      "character": "Pip",
+      "family": "M6-IV",
+      "fit": 0,
+      "hard": [
+        "mt_-bMnJcPJy8",
+        "mt_vmQJAtAFuy"
+      ],
+      "soft": [],
+      "action": "Seed Stall counts the results of replacement draws from a visible bag. The player never estimates what a hidden bag contains.",
+      "reuse": "Propose a mystery bag with Pip where learners tally draws and estimate hidden proportions.",
+      "source": "dist/seed-stall-core.mjs",
+      "question": "Should mystery bags let learners decide when they have enough draws before peeking inside?"
+    },
+    {
+      "topic_id": "mt_vmQJAtAFuy",
+      "name": "The Probability Scale",
+      "place": null,
+      "character": "Pip",
+      "family": "M6-III",
+      "fit": 0,
+      "hard": [
+        "mt_Zt30Gxi-qp"
+      ],
+      "soft": [
+        "mt_xAf2bu9wYK"
+      ],
+      "action": "The Library line starts from a numbered bag. It never asks where a familiar event belongs before offering numbers.",
+      "reuse": "Propose a word-anchored line with Pip for placing everyday events before fraction ticks appear.",
+      "source": "dist/chance-line-content.mjs, dist/chance-line-core.mjs",
+      "question": null
+    },
+    {
+      "topic_id": "mt_1YwOCMMwD8",
+      "name": "Sets & Venn Diagrams",
+      "place": null,
+      "character": "Pip",
+      "family": "M6-V",
+      "fit": 0,
+      "hard": [
+        "mt_XfyqXLqzpx"
+      ],
+      "soft": [],
+      "action": "Sun and moon marks are mutually exclusive. The Library bags cannot show an item that belongs to two overlapping groups.",
+      "reuse": "Defer from chance-line. Propose a two-attribute Venn sorting tray with Pip in a later act.",
+      "source": "dist/chance-line-content.mjs, dist/chance-line-core.mjs",
+      "question": "Do Venn diagrams belong with Pip's probability track or a separate sorting and logic activity?"
+    },
+    {
+      "topic_id": "mt_GDtFU5fyUv",
+      "name": "Tree diagrams",
+      "place": null,
+      "character": "Pip",
+      "family": "M6-V",
+      "fit": 0,
+      "hard": [
+        "mt_1YwOCMMwD8",
+        "mt_sHJqh6UUya"
+      ],
+      "soft": [
+        "mt_AabJisinfi"
+      ],
+      "action": "Seed Stall repeats single draws. There is no record of branching outcomes for a pair of draws.",
+      "reuse": "Defer from single-stage tools. Propose a two-step branching board with Pip to list paired outcomes.",
+      "source": "dist/seed-stall-core.mjs, dist/chance-line-content.mjs",
+      "question": "Should Pip's first tree diagrams use two equal-share stages before unequal branch weights?"
+    },
+    {
+      "topic_id": "mt_eSv_w46u6H",
+      "name": "Venn Diagrams and Counting Outcomes",
+      "place": null,
+      "character": "Pip",
+      "family": "M6-V",
+      "fit": 0,
+      "hard": [
+        "mt_1YwOCMMwD8"
+      ],
+      "soft": [],
+      "action": "Bag totals count each mark once. They never require a player to account for a shared region.",
+      "reuse": "Defer until Venn sorting exists. Extend that proposed Pip tray to tally overlap, union, and outside regions.",
+      "source": "dist/chance-line-content.mjs, dist/chance-line-core.mjs",
+      "question": null
+    }
+  ]
+}
