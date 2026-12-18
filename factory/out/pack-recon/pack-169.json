@@ -1,0 +1,57 @@
+{
+  "inventory_id": "pack-169",
+  "spec": "docs/specs/169-reading-the-sky-ahead.md",
+  "pins": {
+    "main": "2f03f7be78d094cb668219be70e11b3aa0267d1e",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "verdict": "fold",
+  "slice": "Act III S7 Reading the Sky Ahead at vadoalto (adapts valley forecast room beside Vadoalto ridge pass: forecast chain, moving rain-band grid, unequal land/water warming, budgeted wind-strapping)",
+  "world_home": "vadoalto",
+  "families": [
+    "S7-III"
+  ],
+  "topic_ids": [
+    "mt_-UAxilUtUt",
+    "mt_-YYnLLIZh5",
+    "mt_3pgTpuetKi",
+    "mt_4pLvMN8uzL",
+    "mt_6EfevRyeFW",
+    "mt_AghN5YcCHX",
+    "mt_BO_AHGLCk0",
+    "mt_Dj2xr8CoI0",
+    "mt_IhWzO4sQPg",
+    "mt_JmMtZCifJB",
+    "mt_URezjbU-6f",
+    "mt_fhqVdj4BYr",
+    "mt_iiUdDUEEGY",
+    "mt_sA0RvWXSYY"
+  ],
+  "five_tests": {
+    "need": {
+      "status": "met",
+      "evidence": "After the valley storm, Willowbank and Vadoalto need to turn weather readings into calm forecasts, trace moving rain bands, see why uneven solar heating drives pressure winds, and choose wind straps within a real budget without expecting zero risk.",
+      "path": "docs/specs/169-reading-the-sky-ahead.md"
+    },
+    "handle": {
+      "status": "met",
+      "evidence": "Order the four-card forecast chain, step a rain band square-by-square across a valley grid (choosing what Pip packs calmly), test sand vs water heating & H/L pressure breezes, and strap a budget market stall roof against gusts 1 to 5.",
+      "path": "docs/specs/169-reading-the-sky-ahead.md"
+    },
+    "demonstration": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no built world slice yet supplies an optional worked example preserving the child's draft per Spec 666."
+    },
+    "different_use": {
+      "status": "missing",
+      "evidence": "Proposal pack only; companion world slice at vadoalto and revisits (Act IV) are not yet built."
+    },
+    "lasts": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no vadoalto world persistence or next-day neighbour reaction is built yet."
+    }
+  },
+  "open_questions": [
+    "Confirm vadoalto ridge placement and Act III entry under carrier 'Observe and record' (planned revisits: Act IV)."
+  ]
+}

@@ -282,6 +282,7 @@ def main():
             h.go(p, base, '#notes', '#reset')
             h.click(p, '#reset')
             h.click(p, '#confirm-reset')
+            p.locator('dialog.welcome-film[open] [data-film-skip]').click()
             go(p, base)
             enter(p)
             h.ok(selected(p) == '0' and 'sky' not in h.book(p), 'actual reset clears model without creating observations')

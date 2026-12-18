@@ -1,0 +1,57 @@
+{
+  "inventory_id": "pack-274",
+  "spec": "docs/specs/274-gazette-grammar.md",
+  "pins": {
+    "main": "2f03f7be78d094cb668219be70e11b3aa0267d1e",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "verdict": "fold",
+  "slice": "Act IV E2/E3 The Gazette's Grammar at paris (adapts *Gazette* #library/gazette print room at Travelers' Archive: active vs agentless passive, subjunctive mood sorting, formal grammatical terms)",
+  "world_home": "paris",
+  "families": [
+    "E2-IV",
+    "E3-IV"
+  ],
+  "topic_ids": [
+    "mt_-tcJeAhK5k",
+    "mt_HCweOHWSiu",
+    "mt_IdFxLz-UW9",
+    "mt_N5tciHU8cE",
+    "mt_N5tiL3uIeq",
+    "mt_T9IXrlxfx2",
+    "mt_aVZJhPbc_1",
+    "mt_enj1sMcfOT",
+    "mt_gbTyzvnWzr",
+    "mt_hzkNpp2PdV",
+    "mt_k7VtbWdfDO",
+    "mt_u7Jxjjatkh",
+    "mt_wq-1OJ_8s5"
+  ],
+  "five_tests": {
+    "need": {
+      "status": "met",
+      "evidence": "When the old press prints headlines like 'PIE EATEN AT CAFÉ' and competing *Gazette* articles frame flood causes differently, writers see how choosing active vs agentless passive shifts reader focus (never settling factual truth) and how indicative, imperative, and subjunctive moods work.",
+      "path": "docs/specs/274-gazette-grammar.md"
+    },
+    "handle": {
+      "status": "met",
+      "evidence": "Sort headline clauses by doer-first / after-by / omitted-doer trays, flip active/passive sentences with a by-agent toggle without shifting tense, highlight verb voices across competing *Gazette* columns, and classify statements, commands, wishes, and 'if I were' subjunctives.",
+      "path": "docs/specs/274-gazette-grammar.md"
+    },
+    "demonstration": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no built world slice yet supplies an optional worked example preserving the child's draft per Spec 666."
+    },
+    "different_use": {
+      "status": "missing",
+      "evidence": "Proposal pack only; companion world slice at paris and revisits (Act V) are not yet built."
+    },
+    "lasts": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no paris world persistence or next-day neighbour reaction is built yet."
+    }
+  },
+  "open_questions": [
+    "Adapts *Gazette* print room #library/gazette onto Travelers' Archive (paris) beside the Act IV newspaper stories under carrier 'Inspect a source' (planned revisits: Act V)."
+  ]
+}

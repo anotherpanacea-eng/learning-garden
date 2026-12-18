@@ -1,0 +1,57 @@
+{
+  "inventory_id": "pack-155",
+  "spec": "docs/specs/155-question-bench.md",
+  "pins": {
+    "main": "2f03f7be78d094cb668219be70e11b3aa0267d1e",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "verdict": "fold",
+  "slice": "Act I S1 The Question Bench at farm (pairs beside Fair Test & garden benches for Act V Keeper inquiry preparation: testable questions, fair-test controls, repeat spread, correlation vs cause)",
+  "world_home": "farm",
+  "families": [
+    "S1-I"
+  ],
+  "topic_ids": [
+    "mt_1GVAmcwAiO",
+    "mt_7IFpDVNsmt",
+    "mt_7VrR1GzhrN",
+    "mt_ArVBEpMAPk",
+    "mt_Hw70LI5xza",
+    "mt_Psun-u_lPf",
+    "mt_QrVF5n7vci",
+    "mt_X0Tr8IYaEd",
+    "mt_XirhnAB6Ye",
+    "mt_YHsUhi4Prc",
+    "mt_auJqTemMpI",
+    "mt_eoPcc4nrBE",
+    "mt_obF-6VYRya",
+    "mt_qgb76wHN2X"
+  ],
+  "five_tests": {
+    "need": {
+      "status": "met",
+      "evidence": "Bramble points out rain wetted both her hat and boots (rather than causing each other), Puff mistakes correlated ice-cream and sun-hat sales during his cafe week for causation, and Pip pins \"Why does bread go hard?\" onto the Water Lab Wonder Board (while Hob checks night-garden moth visits to white vs red flowers with a dim lantern held fixed), asking explorers to sharpen broad wonders into fair-test questions and rule out confounding causes.",
+      "path": "docs/specs/155-question-bench.md"
+    },
+    "handle": {
+      "status": "met",
+      "evidence": "Sort wonder slips onto Watch/Try/Ask mats, place factor tokens with Keep-Why reasons, click Drop again to inspect spread vs middle on repeated trials, lock predictions before results, and assemble a My question card.",
+      "path": "docs/specs/155-question-bench.md"
+    },
+    "demonstration": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no built world slice yet supplies an optional worked example preserving the child's draft per Spec 666."
+    },
+    "different_use": {
+      "status": "missing",
+      "evidence": "Proposal pack only; companion world slice at farm and revisits (Act II, Act IV, Act V) are not yet built."
+    },
+    "lasts": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no farm world persistence or next-day neighbour reaction is built yet."
+    }
+  },
+  "open_questions": [
+    "Confirm farm stop placement beside the Fair Test bench and Act I entry under carrier 'Observe and record' (planned revisits: Act II, Act IV, Act V)."
+  ]
+}

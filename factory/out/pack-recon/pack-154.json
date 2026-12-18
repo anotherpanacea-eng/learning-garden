@@ -1,0 +1,56 @@
+{
+  "inventory_id": "pack-154",
+  "spec": "docs/specs/154-ramps-levers-hoist.md",
+  "pins": {
+    "main": "ba15a6ecfd434dea1dccc2b5facea5764021a50e",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "verdict": "fold",
+  "slice": "Act II S6 mill hoist and ramps bench (new force-sorting & hoist mechanical-advantage rule beside mill)",
+  "world_home": "mill",
+  "families": [
+    "S6-II"
+  ],
+  "topic_ids": [
+    "mt_-p_xp4hMvh",
+    "mt_3WMADSy0mA",
+    "mt_9NvuqZKNiV",
+    "mt_AvrQauS_zX",
+    "mt_B3W5EfimJw",
+    "mt_GBY8enpzO0",
+    "mt_Q2k3fSwyzQ",
+    "mt_Y9k86G8BBT",
+    "mt_jgNB2752b9",
+    "mt_k7GOtslF-x",
+    "mt_lcf8lx-LkZ",
+    "mt_sUVeVXzRuq",
+    "mt_vuNjYx3qOy"
+  ],
+  "five_tests": {
+    "need": {
+      "status": "met",
+      "evidence": "For the Act II weekly market, grain sacks must be hoisted up to the mill loft door while Pip tests whether heavy sacks fall faster than light ones (Spec 154 Scene 2).",
+      "path": "docs/specs/154-ramps-levers-hoist.md"
+    },
+    "handle": {
+      "status": "met",
+      "evidence": "Contact-vs-distance force sorting cards and an interactive ramp-and-hoist rig.",
+      "path": "docs/specs/154-ramps-levers-hoist.md"
+    },
+    "demonstration": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no built world slice yet supplies an optional worked example that preserves the child's draft per Spec 666 \u00a72."
+    },
+    "different_use": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no companion world slice spec currently supplies a second representation or return visit."
+    },
+    "lasts": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no world farm persistence or next-day neighbour reaction is built yet."
+    }
+  },
+  "open_questions": [
+    "Confirm whether mill hoist repair shares a persistent visual change with Spec 623 mill cart."
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "inventory_id": "pack-258",
+  "spec": "docs/specs/258-town-noticeboard.md",
+  "pins": {
+    "main": "2f03f7be78d094cb668219be70e11b3aa0267d1e",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "verdict": "fold",
+  "slice": "Act II E4 The Town Noticeboard at cafe (adapts #post/noticeboard to Willowbank market square outside café: reasons supporting opinions, timed recounts, oral rehearsal, shared question triage)",
+  "world_home": "cafe",
+  "families": [
+    "E4-II"
+  ],
+  "topic_ids": [
+    "mt_4A4RpX-Go9",
+    "mt_91f1XFvGZq",
+    "mt_FGCFUCqJBB",
+    "mt_PJyCGJz5Hv",
+    "mt_WKxX-b86Vr",
+    "mt_lIs10UMkPG",
+    "mt_nDAcXoPa0c",
+    "mt_nYU6x2E2T8",
+    "mt_o8ciHks8t2"
+  ],
+  "five_tests": {
+    "need": {
+      "status": "met",
+      "evidence": "Debates pinned to Willowbank's outdoor town noticeboard ask writers to tell opinions from facts, choose reasons that actually support a claim, sequence events in recounts, test sentences aloud before writing, and sort evidence for a shared question.",
+      "path": "docs/specs/258-town-noticeboard.md"
+    },
+    "handle": {
+      "status": "met",
+      "evidence": "Pin fitting vs off-topic reason tiles onto Pip and Bramble's soup notices, slot notice paragraphs (about/think/why/end), sequence recount strips with time connectors, audition spoken when-openers aloud, and sort spring-question cards.",
+      "path": "docs/specs/258-town-noticeboard.md"
+    },
+    "demonstration": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no built world slice yet supplies an optional worked example preserving the child's draft per Spec 666."
+    },
+    "different_use": {
+      "status": "missing",
+      "evidence": "Proposal pack only; companion world slice at cafe and revisits (none) are not yet built."
+    },
+    "lasts": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no cafe world persistence or next-day neighbour reaction is built yet."
+    }
+  },
+  "open_questions": [
+    "Confirm cafe market-square noticeboard placement (adapting #post/noticeboard onto Willowbank green) and Act II entry under carrier 'Rehearse and project' (no scheduled later revisits)."
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "inventory_id": "pack-175",
+  "spec": "docs/specs/175-sorting-life.md",
+  "pins": {
+    "main": "ba15a6ecfd434dea1dccc2b5facea5764021a50e",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "verdict": "fold",
+  "slice": "Act II S3 sorting table at Old Marsh (new branching classification-key rule reusing marsh wildlife)",
+  "world_home": "marsh",
+  "families": [
+    "S3-II",
+    "S1-II",
+    "S2-II"
+  ],
+  "topic_ids": [
+    "mt_6aJUzBYGNs",
+    "mt_7IFpDVNsmt",
+    "mt_AylKwhbDWM",
+    "mt_B8lX8OCzGu",
+    "mt_IY3KwGLZgk",
+    "mt_JSUGQ5Repv",
+    "mt_VfA4xo4kUv",
+    "mt_Wyd-l-6H7G",
+    "mt_brgde1Vx0P",
+    "mt_ohUnzoI_nx",
+    "mt_rDjtmDogJr",
+    "mt_zVLOm6U7bh"
+  ],
+  "five_tests": {
+    "need": {
+      "status": "met",
+      "evidence": "Re-sorting the librarian's spilled creature cards and correcting Bramble's Act II dolphin poster motivate grouping living things by observable traits (Spec 175).",
+      "path": "docs/specs/175-sorting-life.md"
+    },
+    "handle": {
+      "status": "met",
+      "evidence": "Branching yes/no sorting key table with movable creature cards.",
+      "path": "docs/specs/175-sorting-life.md"
+    },
+    "demonstration": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no built world slice yet supplies an optional worked example that preserves the child's draft per Spec 666 \u00a72."
+    },
+    "different_use": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no companion world slice spec currently supplies a second representation or return visit."
+    },
+    "lasts": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no world farm persistence or next-day neighbour reaction is built yet."
+    }
+  },
+  "open_questions": [
+    "Confirm whether marsh sorting cards reuse art assets from Old Marsh frog and heron scenes."
+  ]
+}

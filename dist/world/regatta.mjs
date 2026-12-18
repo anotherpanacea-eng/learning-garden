@@ -6,7 +6,7 @@ const byId = id => document.getElementById(id);
 const winds = ['Sail', 'Puff', 'Breeze', 'Gust'];
 const results = [
   '',
-  'Duckling wins! She waits for you.',
+  'Duckling wins! “I’ve saved you a spot.”',
   'Together! A flower for Rabbit.',
   'Your boat wins! Nice hat, Duckling!',
 ];
@@ -43,7 +43,7 @@ export function showRegatta(scene, colours, audio) {
     const out = trip === 1, side = out ? 'right' : 'left';
     const note = strength ? `${winds[strength]}! The wind pushes the boat ${side}.` :
       out ? 'A challenger! Who’ll reach the reeds first?' : 'Back we go. Where’s that duckling?';
-    const finish = results[strength] || (out ? 'The duckling wins by a beak! Back the other way?' :
+    const finish = strength ? winds[strength] + ' pushed ' + side + (out ? ' → ' : ' ← ') + results[strength] : (out ? 'The duckling wins by a beak! Back the other way?' :
       'The boat wins! Duckling’s off to the baker at the first shop for breakfast.');
     words.textContent = note;
     invite(strength);

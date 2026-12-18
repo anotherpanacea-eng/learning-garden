@@ -1,0 +1,52 @@
+{
+  "inventory_id": "pack-186",
+  "spec": "docs/specs/186-wheel-and-stones.md",
+  "pins": {
+    "main": "2f03f7be78d094cb668219be70e11b3aa0267d1e",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "verdict": "fold",
+  "slice": "Act V M5/M3 The Wheel and the Stones at mill (Brook mill's #mill/wheel waterwheel & millstones: cut-and-slide parallelograms, fraction-side rectangle tiling, circle pi tape, sector-area millstone, prism/cylinder layers)",
+  "world_home": "mill",
+  "families": [
+    "M5-V",
+    "M3-V"
+  ],
+  "topic_ids": [
+    "mt_AabJisinfi",
+    "mt_ML5t7n2-U8",
+    "mt_eiB3-6pu6a",
+    "mt_gx6KQK5-Kx",
+    "mt_nTL-owFJTF",
+    "mt_svFa6_mjO_",
+    "mt_tAJH5BrpOx",
+    "mt_xq3YHZ2zeR"
+  ],
+  "five_tests": {
+    "need": {
+      "status": "met",
+      "evidence": "Rebuilding the mill's slanted waterwheel paddles and sizing curved millstones challenges Bramble's claim that slanting a cut plank makes it bigger—asking learners to find perpendicular areas of parallelograms/triangles/trapezoids, fraction-side grids, wheel circumference pi ratios, and stone cylinder volume.",
+      "path": "docs/specs/186-wheel-and-stones.md"
+    },
+    "handle": {
+      "status": "met",
+      "evidence": "Snip slanted planks along right-angle heights and slide triangles into rectangles on Paddle Bench, shade fraction-split meters in Cloth Grid, wrap and unroll diameter copies along wheel Rim Tape, line up 8/16/32 sectors into a pi*r-by-r near-rectangle (getting closer to straight edges without claiming an exact rectangle), and stack cross-section thickness (Spec 186:45,87).",
+      "path": "docs/specs/186-wheel-and-stones.md"
+    },
+    "demonstration": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no built world slice yet supplies an optional worked example preserving the child's draft per Spec 666."
+    },
+    "different_use": {
+      "status": "missing",
+      "evidence": "Proposal pack only; companion world slice at mill and revisits (Act VI) are not yet built."
+    },
+    "lasts": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no mill world persistence or next-day neighbour reaction is built yet."
+    }
+  },
+  "open_questions": [
+    "Confirm Brook mill waterwheel placement and Act V entry under carrier 'Measure and fit' (planned revisits: Act VI)."
+  ]
+}

@@ -1,7 +1,7 @@
 // Original, finite first pack. Saved desks use their own copied source.
 export const sortingSource={
  version:1,id:'willow-stamps',
- request:'Pip asks: Put parcels with a star stamp in the Lantern basket. Put every other stamp in the Leaf basket. Look at the stamp, not the wrapping color.',
+ request:'Pip says, “All that fancy wrapping, and you only need the stamp!” Ignore the wrapping color. Star stamps go in the Lantern basket. Every other stamp goes in the Leaf basket.',
  baskets:[{id:'lantern',label:'Lantern basket'},{id:'leaf',label:'Leaf basket'}],
  parcels:[
   {id:'star-blue',title:'Blue parcel, star stamp',stamp:'star',wrap:'blue'},

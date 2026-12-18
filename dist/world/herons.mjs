@@ -1,3 +1,4 @@
+import {hasPageOneRead} from './first-page-core.mjs';
 import {heronPond} from './heron-pond.mjs';
 
 const poses = ['bow', 'leg', 'wings'];
@@ -216,7 +217,7 @@ export function attachHerons(round, audio, page) {
     pond ??= heronPond(dialog.querySelector('canvas'));
     audio.stopHearing();
     remember();
-    el('page').hidden = !round.story?.page;
+    el('page').hidden = !hasPageOneRead(round.story);
     reset();
     dialog.showModal();
     el('title').focus({preventScroll: true});

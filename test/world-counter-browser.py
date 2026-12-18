@@ -51,6 +51,14 @@ def kitchen(page, cdp):
     walk_in(page, 1896, 504, 'Willowbank')
     tap(page, 'Serve Ember')
     check_row(page, 0, 0)
+    guide = page.locator('#counter-directions')
+    expect(guide).to_be_visible()
+    expect(guide).to_contain_text('2 equal groups. Put 2 puffs on each plate')
+    page.locator('#counter-hear').tap()
+    spoken = page.evaluate('__voiceProbe.spoken.at(-1)')
+    assert spoken['name'] == 'Siri test'
+    assert guide.inner_text() in spoken['text'] and '2 puffs on each plate' in spoken['text']
+    expect(page.locator('#counter-tools button span')).to_have_text(['Scoop one', 'Scoop two', 'Take one', 'Share'])
     compare = page.locator('#counter-compare')
     reply = page.locator('#counter-reply')
     expect(compare).to_be_hidden()
@@ -67,10 +75,12 @@ def kitchen(page, cdp):
     drag(cdp, two, left)
     submit(page, 'Ring', 'short', '2 + 0 = 2')
     left.tap()
+    expect(guide).to_contain_text('Ring to check')
     submit(page, 'Ring', 'uneven', '4 + 0 = 4')
     left.tap()  # A double scoop cannot split to fill just the fifth space.
     check_row(page, 4, 0)
     tap(page, 'Help')
+    expect(guide).to_contain_text('Move one')
     expect(page.locator('#counter-title')).to_contain_text('Practice')
     expect(compare).to_be_hidden()
     expect(faces.locator('button:visible')).to_have_count(0)
@@ -212,6 +222,8 @@ def gate(page, cdp):
     before = saved(page)
     walk_in(page, 1512, 456, GATE)
     tap(page, 'Tie ribbons')
+    expect(page.locator('#counter-directions')).to_be_visible()
+    expect(page.locator('#counter-directions')).to_contain_text('Repeat red, blue. Pick a ribbon, then tap a bar.')
     submit(page, 'Play', 'tangle', 'Bar 5.')
     expect(page.locator('#counter-faces button:visible')).to_have_count(0)
     play_sample(page, 'red', 'blue')
@@ -237,7 +249,9 @@ def gate(page, cdp):
     tap(page, 'Help')
     play_sample(page, 'blue', 'gold')
     check_row(page, 'blue', 'gold', 'blue', 'gold')
+    expect(page.locator('#counter-directions')).to_contain_text('Swap the last two')
     tap(page, 'Swap')
+    expect(page.locator('#counter-directions')).to_contain_text('Swap them back')
     check_row(page, 'blue', 'gold', 'gold', 'blue')
     tap(page, 'Back')
     check_row(page, *(['red', 'blue'] * 4))
@@ -253,6 +267,7 @@ def gate(page, cdp):
         page.get_by_role('button', name=colour + ' ribbon').press('Enter')
         page.get_by_role('button', name=f'Bar {bar}, empty').press('Space')
     submit(page, 'Play', 'tangle', 'Bar 3.')
+    expect(page.locator('#counter-directions')).to_contain_text('gold, blue, empty')
     play_sample(page, 'gold', 'blue', 'empty')
     expect(page.locator('#counter-spots .tangled')).to_have_accessible_name('Bar 3, empty')
     check_row(page, 'gold', 'blue', 'empty', 'gold', 'blue', 'empty')
@@ -393,6 +408,13 @@ def main():
         try:
             with pw.chromium.launch(args=['--enable-unsafe-swiftshader'], **options) as browser:
                 page = browser.new_page(has_touch=True, viewport={'width': 1024, 'height': 768})
+                probe = runpy.run_path(str(Path(__file__).with_name('world-voice-browser.py')))['PROBE']
+                page.add_init_script(probe + '''
+                  window.__voiceProbe.voices = [
+                    {name: 'Basic', lang: 'en-US', localService: true, default: true},
+                    {name: 'Siri test', lang: 'en-US', localService: true}
+                  ];
+                ''')
                 page.set_default_timeout(15000)
                 errors = []
                 page.on('pageerror', lambda error: errors.append(str(error)))

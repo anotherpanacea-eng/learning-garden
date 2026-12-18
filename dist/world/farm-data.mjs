@@ -1,9 +1,11 @@
 import {BUSINESSES, COLOURS, INGREDIENTS, SCHOOLS, SITES, readSave} from './core.mjs';
 import {nextRequest} from './cauldron-core.mjs';
+import {readTrip} from './jug-core.mjs';
 import {readBridge} from './mill-core.mjs';
 import {readSupper} from './supper-core.mjs';
 import {readRibbons} from './ribbon-core.mjs';
 import {readStory} from './first-page-core.mjs';
+import {mergeStory} from './story-layer-core.mjs';
 import {readBookmark} from './archive-core.mjs';
 import {readQuay} from './quay-core.mjs';
 import {readMail, readMarsh} from './reed-core.mjs';
@@ -40,30 +42,46 @@ export function readableFarm(farm) {
     farm.version === farmVersion && count(farm.revision) && readableProgress(farm.progress);
 }
 
+// These two voluntary cards are keepsakes, never scores or saved answers.
+function readWorldMarks(raw) {
+  if (!object(raw)) return;
+  const marks = {};
+  if (raw.windowRule === true) marks.windowRule = true;
+  if (raw.boxPatternRule === true) marks.boxPatternRule = true;
+  return Object.keys(marks).length ? marks : undefined;
+}
+
 export function applyRound(previous, round) {
+  const marks = readWorldMarks(round.worldMarks);
   const bag = {...previous.bag};
   for (const id of bagIds) {
     if (id in round.bag || id in round.pot) bag[id] = (round.bag[id] ?? 0) + (round.pot[id] ?? 0);
   }
+  // An offline build may know only part of a later farm's story. Merge only
+  // explicitly written story keys/children locally; portableProgress exports known codes only.
+  const story = round.story ? mergeStory(previous.story, round.story) : previous.story;
   return {...previous, ...(round.day && {day: round.day}), ...(round.bridge && {bridge: round.bridge}),
+    ...(marks && {worldMarks: {...(object(previous.worldMarks) ? previous.worldMarks : {}), ...marks}}),
+    ...(round.trip && {trip: round.trip}),
     ...(round.supper && {supper: round.supper}), ...(round.ribbons && {ribbons: round.ribbons}),
     ...(round.marsh && {marsh: round.marsh}), ...(round.mail && {mail: round.mail}),
     ...(round.quay && {quay: round.quay}), ...(round.bookmark && {bookmark: round.bookmark}),
-    // An offline build may know only part of a later farm's story. Keep
-    // those milestones locally. portableProgress still exports known keys only.
-    ...(round.story && {story: {...(object(previous.story) ? previous.story : {}), ...round.story}}),
+    ...(story !== undefined && {story}),
     bag, picked: [...round.picked], potion: round.potion, places: {...previous.places, ...round.places},
     job: round.job, school: round.school ?? previous.school ?? null, broom: round.broom, egg: round.egg};
 }
 
 export function loadRound(round, progress) {
   round.close();
+  round.worldMarks = readWorldMarks(progress.worldMarks);
+  round.trip = readTrip(progress.trip, siteIds);
   round.day = readDay(progress.day);
   round.bridge = readBridge(progress.bridge);
   round.supper = readSupper(progress.supper);
   round.ribbons = readRibbons(progress.ribbons);
   round.marsh = readMarsh(progress.marsh);
   round.mail = readMail(progress.mail);
+  round.storyRaw = progress.story === undefined ? undefined : structuredClone(progress.story);
   round.story = readStory(progress.story);
   round.bookmark = readBookmark(progress.bookmark);
   round.quay = readQuay(progress.quay);
@@ -102,15 +120,17 @@ function portableProgress(progress) {
     if (businessIds.includes(place.business)) repair.business = place.business;
     places[id] = repair;
   }
+  const worldMarks = readWorldMarks(progress.worldMarks);
+  const trip = readTrip(progress.trip, siteIds);
   const bridge = readBridge(progress.bridge);
   const supper = readSupper(progress.supper), ribbons = readRibbons(progress.ribbons);
-  const story = readStory(progress.story);
+  const story = readStory(progress.story, {portable: true});
   const bookmark = readBookmark(progress.bookmark);
   const quay = readQuay(progress.quay);
   const marsh = readMarsh(progress.marsh), mail = readMail(progress.mail);
   return {day: readDay(progress.day), ...(bridge && {bridge}), ...(supper && {supper}), ...(ribbons && {ribbons}),
     ...(marsh && {marsh}), ...(mail && {mail}), ...(quay && {quay}), ...(bookmark && {bookmark}),
-    ...(story && {story}),
+    ...(story && {story}), ...(trip && {trip}), ...(worldMarks && {worldMarks}),
     bag, places, picked: [...new Set(progress.picked ?? [])], potion: progress.potion === true,
     school: schoolIds.includes(progress.school) ? progress.school : null,
     job: siteIds.includes(progress.job) ? progress.job : null,
@@ -128,4 +148,53 @@ export function previewCopy(text) {
   if (data.version !== farmVersion) return {status: 'unsupported'};
   if (!readableProgress(data.progress)) return {status: 'damaged'};
   return {status: 'ready', progress: portableProgress(data.progress)};
+}
+
+const ARRIVAL_LABELS = {
+  storm: 'began with the storm',
+  mended: 'arrived after the mending',
+  letter: 'arrived with the letter from upstream',
+};
+
+export function formatProgressPreview(progress) {
+  const places = Object.values(progress?.places ?? {}).filter(place => place?.state === 'mended').length;
+  const plants = Object.values(progress?.bag ?? {}).reduce((total, count) => total + count, 0);
+  const day = progress?.day?.phase === 'paper' ? ' · Morning in Willowbank' : progress?.day ? ' · Willowbank day in progress' : '';
+  const story = readStory(progress?.story);
+  const actSummaries = [];
+  for (const act of ['III', 'IV', 'V', 'VI']) {
+    const state = story?.acts?.[act];
+    if (state?.ended) actSummaries.push(`Act ${act} finished`);
+    else if (state?.started) actSummaries.push(`Act ${act} started`);
+    else if (state && Object.keys(state).length > 0) actSummaries.push(`Act ${act} notes`);
+  }
+  const marks = readWorldMarks(progress?.worldMarks);
+  const objects = [
+    marks?.windowRule && 'a rule for the owl',
+    marks?.boxPatternRule && 'a ribbon pattern card',
+    readTrip(progress?.trip, siteIds) && 'a water trip with Pip',
+    progress?.bridge && 'a bridge at the mill',
+    progress?.supper && 'a table at the café',
+    progress?.ribbons && 'ribbons at the gate',
+    story?.page ? 'the old map' : story?.parcel && 'Pip’s parcel',
+    story?.arrival?.choice && ARRIVAL_LABELS[story.arrival.choice],
+    story?.nile && 'Lucie’s Nile label',
+    story?.cards && 'Bobbin’s pinned cards',
+    story?.bow && 'Pip’s bow',
+    story?.market && 'a market idea',
+    story?.garden && 'a garden plan',
+    story?.birthday && 'a birthday tray idea',
+    story?.tables && story.tables + ' of 6 supper tables',
+    ...actSummaries,
+    progress?.bookmark && 'a bookmark in Paris',
+    progress?.quay && 'a picture in Les Saules',
+    progress?.marsh && 'the frog’s hat',
+    progress?.mail?.carried && 'a parcel for Dot',
+    progress?.mail?.delivered && 'a parcel delivered',
+  ].filter(Boolean);
+  if (!objects.length && !day && !places && !plants && !progress?.potion && !progress?.school && !progress?.broom && !progress?.egg) {
+    return 'No progress in this town.';
+  }
+  const work = `${places} repaired ${places === 1 ? 'place' : 'places'} · ${plants} ${plants === 1 ? 'ingredient' : 'ingredients'}${progress?.potion ? ' · a potion' : ''}${day}`;
+  return [work, ...objects].join(' · ');
 }

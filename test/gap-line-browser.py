@@ -235,7 +235,7 @@ def basic_journey(browser,base,f,width,height):
     click(p,'#explorer-switch');click(p,'[data-select-explorer="explorer-2"]');go(p,base);ok(owner(p)==second,'transfer leaves second explorer unchanged')
     go(p,base,'#notes','#reset');click(p,'#reset');click(p,'#confirm-reset')
     film=p.locator('dialog.welcome-film[open] [data-film-skip]')
-    if film.count():film.click()
+    film.wait_for(state='visible');film.click()
     go(p,base);ok('gapLine' not in book(p),'confirmed reset removes selected owner')
     click(p,'#explorer-switch');click(p,'[data-select-explorer="'+first_id+'"]');go(p,base);ok(owner(p)==first,'scoped reset preserves other explorer')
 

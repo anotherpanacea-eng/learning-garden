@@ -1,5 +1,9 @@
 # After the Storm: current roadmap
 
+[Pip’s spare jug and equivalent fractions](https://github.com/anotherpanacea-eng/learning-garden/pull/728)
+
+Willowbank prose releases · [Valley play and storm captions](https://github.com/anotherpanacea-eng/learning-garden/pull/725#issuecomment-7817949503) · [Conversations and staged scenes](https://github.com/anotherpanacea-eng/learning-garden/pull/726#issuecomment-7818218816) · [Library activities](https://github.com/anotherpanacea-eng/learning-garden/pull/724) · [Library stories](https://github.com/anotherpanacea-eng/learning-garden/pull/727).
+
 The later module-registration gap is closed by [batch 22’s qualification and release record](https://github.com/anotherpanacea-eng/learning-garden/pull/468#issuecomment-6659405946), under the existing child-copy contract. This remains a bounded source check, not a whole-app readability or curriculum-coverage claim.
 
 The existing activity clarity and save-preservation sweep, together with the reviewed child-copy registration batches, is consolidated in [PR467’s qualification and release record](https://github.com/anotherpanacea-eng/learning-garden/pull/467#issuecomment-6658570541). That record owns landing and hosted acceptance. Registration covers its pinned source cohort, not every later module or whole-app readability. The separate French story-text repair has its supplied Argon findings resolved; [PR462’s qualification and release record](https://github.com/anotherpanacea-eng/learning-garden/pull/462#issuecomment-6706865241) owns the final panel, acceptance and publication status. The original review, prompt and finding-by-finding resolution are in [462-french-panel](reviews/462-french-panel/resolution.md).
@@ -107,6 +111,34 @@ The [Story Loft update](https://github.com/anotherpanacea-eng/learning-garden/pu
 If an old world keeps opening, [check for an update](https://after-the-storm-learning.anotherpanacea.workers.dev/update.html) in the same browser. If a download is waiting, choose [Update and reopen](https://github.com/anotherpanacea-eng/learning-garden/pull/625#issuecomment-7675661597) and close the other game tabs after saving. [Update check and release record](https://github.com/anotherpanacea-eng/learning-garden/pull/623#issuecomment-7675401835).
 
 Home now opens the world. The Willowbank Library opens the earlier After the Storm app, and legacy bookmarks still reach their activities. Production replaced the earlier site after parity and save recovery were verified, at the owner's direction. [Production release receipt](https://github.com/anotherpanacea-eng/learning-garden/pull/559#issuecomment-7620398463)
+
+#### Willowbank on December 17
+
+[Opening and storm captions](https://github.com/anotherpanacea-eng/learning-garden/pull/718#issuecomment-7811541357) now pair light and dark backgrounds with contrasting text. Turning a phone sideways keeps the picture and sound controls in view.
+
+[Watch the storm](https://github.com/anotherpanacea-eng/learning-garden/pull/717#issuecomment-7810283077) on the title screen. The original film has captions and optional sound. If you already have a farm, enter the valley and choose **Help → Replay the opening** to find the film.
+
+[Teaching with the sound off](https://github.com/anotherpanacea-eng/learning-garden/pull/716#issuecomment-7808915077) keeps directions beside the things children move and brings feedback into view. Pip’s orders show their fractions, the storm song shows its notes and Dot distinguishes a zero from a missed check.
+
+[Both supper tables](https://github.com/anotherpanacea-eng/learning-garden/pull/715#issuecomment-7807866903) show how to make equal groups and keep the order visible as the plates fill.
+
+Try the [Guessing Owl at the Farm and the ribbon box at Bramble’s gate](https://github.com/anotherpanacea-eng/learning-garden/pull/713#issuecomment-7807529476). Tuck a card to find a different problem on return. The gate, Old marsh and Paris archive also offer short conversations. These visits are independent of Act III.
+
+At the barn, choose **Talk to the neighbour** and then [Carry water with Pip](https://github.com/anotherpanacea-eng/learning-garden/pull/710#issuecomment-7804698812). On a saved farm, choose a neighbour after a trip. Sleep until morning and open **Pip’s jug** at the Farm to see whose order changed. After serving table 2 or 5 at welcome supper, choose **Ember needs a plate** to share the same six puffs another way.
+
+In Willowbank’s **Story Loft**, open **Stage** and choose [Check my order](https://github.com/anotherpanacea-eng/learning-garden/pull/696#issuecomment-7803490875). Choose **Set a stage goal** and pick **Early bow for a laugh**. Use **Ask Dot** for a hint. You can change the order and try again without saving a goal.
+
+#### Willowbank on December 16
+
+On a farm where the story hasn’t started, open **Story** and choose [Arrive at a later chapter…](https://github.com/anotherpanacea-eng/learning-garden/pull/683#issuecomment-7784971123). The book keeps what happened before you came separate from the offers you made yourself. At the barn, choose **Talk to the neighbour** and then [Talk to the barn](https://github.com/anotherpanacea-eng/learning-garden/pull/694#issuecomment-7784974620) to find out what the roof needs.
+
+The [Acts I and II](https://github.com/anotherpanacea-eng/learning-garden/pull/690#issuecomment-7785079180) and [Acts III through VI](https://github.com/anotherpanacea-eng/learning-garden/pull/693#issuecomment-7785081061) conversations and scenes download with the offline game. They’re waiting for their stops to be connected. Only the barn conversation is playable from this release.
+
+#### Willowbank on December 15
+
+At a shop, choose **Wind up the mouse** and **Lay the cards** to [guide Bobbin to Bear](https://github.com/anotherpanacea-eng/learning-garden/pull/680#issuecomment-7757157513). At Bramble’s gate, choose **Tie ribbons** and [Pip’s tail bow](https://github.com/anotherpanacea-eng/learning-garden/pull/681#issuecomment-7757156603). A saved farm remembers the row you pin and the bow colour Pip wears.
+
+At Lucie’s Paris bookstall, compare [two Nile objects](https://github.com/anotherpanacea-eng/learning-garden/pull/655#issuecomment-7750964500) and watch her revise a label. Return to try the two strips. Back in the valley, look for [the new lake water, meadows, yellow flowers and garden fence](https://github.com/anotherpanacea-eng/learning-garden/pull/675#issuecomment-7751170928).
 
 #### Willowbank on December 12
 

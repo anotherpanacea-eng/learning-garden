@@ -1,0 +1,50 @@
+{
+  "inventory_id": "pack-253",
+  "spec": "docs/specs/253-supper-table-talk.md",
+  "pins": {
+    "main": "2f03f7be78d094cb668219be70e11b3aa0267d1e",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "verdict": "fold",
+  "slice": "Act I E5 Supper-Table Talk at cafe (Willowbank café table: sensory description, wondering aloud, fitted opinion reasons, turn-taking with Ember's spoon, ordered retelling)",
+  "world_home": "cafe",
+  "families": [
+    "E5-I"
+  ],
+  "topic_ids": [
+    "mt_4A7FYmvVhA",
+    "mt_S0hzjAeLSK",
+    "mt_ds2TOtP8I1",
+    "mt_mB7DVai-Uf",
+    "mt_n6GhzDPllD",
+    "mt_sXRHr7tfS5",
+    "mt_wwdRhPyz6s"
+  ],
+  "five_tests": {
+    "need": {
+      "status": "met",
+      "evidence": "Gathering at the café supper table gives young children a playful reason to describe objects clearly, try out 'I wonder' questions, match reasons to opinions cleanly, pass speaking turns, and retell events in order.",
+      "path": "docs/specs/253-supper-table-talk.md"
+    },
+    "handle": {
+      "status": "met",
+      "evidence": "Draw folded talk cards from a table tin, follow five-finger noticing clues on illustrated Guess-the-Thing cards, match opinion claims with fitting because facts, pass Ember's talking spoon across three turns, and sequence five market-day retelling cards.",
+      "path": "docs/specs/253-supper-table-talk.md"
+    },
+    "demonstration": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no built world slice yet supplies an optional worked example preserving the child's draft per Spec 666."
+    },
+    "different_use": {
+      "status": "missing",
+      "evidence": "Proposal pack only; companion world slice at cafe and revisits (Act II, Act VI) are not yet built."
+    },
+    "lasts": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no cafe world persistence or next-day neighbour reaction is built yet."
+    }
+  },
+  "open_questions": [
+    "Confirm cafe supper-table placement and Act I entry under carrier 'Rehearse and project' (planned revisits: Act II, Act VI)."
+  ]
+}

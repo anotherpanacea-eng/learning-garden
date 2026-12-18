@@ -24,11 +24,12 @@
   "imagine": "What if?",
   "seconds": "Tap Pip’s whiskers!",
   "empty": "Air soup! Achoo! {bites} each.",
-  "sameShort": "Grumble! We have {given} each. We need {bites} each.",
+  "sameShort": "Grumble! {given} each so far. We need {bites} each.",
   "short": "We need {bites} each. More on plate {plate}!",
   "over": "Cream moustache! {bites} each. Take one off plate {plate}.",
   "uneven": "Enough for everyone! {bites} each. Pass one from plate {plate}.",
   "served": "Toasty!",
+  "spare": "A spare! “I know a dragon who’d like that.”",
   "full": "That scoop won’t fit. Take one back.",
   "lesson": [
     "Two puffs. Both on one plate!",

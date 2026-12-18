@@ -82,7 +82,7 @@ export const upstreamSource=freeze({...{
         "First, check which event each record describes and how it was made. My estimate for this storm is about 240 cm above Vadoalto's own fixed line labeled ordinary level. Please ask what starting line and units your record uses. Each town can have its own reference. Local rises do not decide absolute water elevations, brook depths, flow or danger. We would need more evidence for those questions. —Nuria"
       ],
       "help": [
-        "The same unit helps, but a unit is not a shared starting line. Ask what each number is measured from."
+        "A shared unit helps. Do both measurements start at the same place? Check where each number is measured from."
       ]
     }
   ]

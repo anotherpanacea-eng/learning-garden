@@ -12,7 +12,7 @@ export const wholeCases=Object.freeze([
 
 export const wholeCopy=Object.freeze({
  story:'Some ribbons are bundled as whole lengths. Some are loose pieces. Can we count the same stock both ways?',
- instruction:'Bundle a whole from equal pieces, or open a whole to see its pieces. The amount of ribbon stays the same.',
+ instruction:'Bundle equal pieces into a whole or open a whole to see the pieces. Either way, you have the same amount of ribbon.',
  visit:'These bundles stay while you use this table. Leaving or reloading starts fresh; this work is not saved in Notes.',
  grownUp:'A finite model of counting one amount in unit fractions or whole bundles and parts. Supplied counts and names support discussion; this is not an independent conversion assessment. Mixed-number operations, trading for subtraction and a later cross-game application remain separate work.',
  frames:Object.freeze([

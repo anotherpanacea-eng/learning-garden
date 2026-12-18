@@ -1,0 +1,34 @@
+{
+  "spec": "docs/specs/625-reed-post.md",
+  "pins": {
+    "main": "ba15a6ecfd434dea1dccc2b5facea5764021a50e",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "tests": {
+    "need": {
+      "status": "met",
+      "evidence": "A frog at Old Marsh needs a dry hat and an apprentice keeper at Vadoalto needs the storm mark on a parcel.",
+      "path": "dist/world/reed.mjs"
+    },
+    "handle": {
+      "status": "met",
+      "evidence": "Child slides #reed-marker along the reed post and watches height and mark changes live.",
+      "path": "dist/world/reed-core.mjs"
+    },
+    "demonstration": {
+      "status": "met",
+      "evidence": "Optional #reed-help (toggleHelp in dist/world/reed.mjs) opens a separate practice example (pack.example) without altering the child's live marker.",
+      "path": "dist/world/reed.mjs"
+    },
+    "different_use": {
+      "status": "met",
+      "evidence": "One shared vertical-scale gesture serves two distinct contexts: comparing morning and later water levels at Old Marsh to recover the hat (dist/world/reed.mjs) and marking Vadoalto parcel storm lines.",
+      "path": "dist/world/marsh-scene.mjs"
+    },
+    "lasts": {
+      "status": "met",
+      "evidence": "Saved marsh readings persist in farm.progress.marsh (enabling frog-call replay in dist/world/riverbank.mjs), while farm.progress.mail saves carried and delivered parcel seals only (not parcel height readings) per dist/world/reed-core.mjs.",
+      "path": "dist/world/riverbank.mjs"
+    }
+  }
+}

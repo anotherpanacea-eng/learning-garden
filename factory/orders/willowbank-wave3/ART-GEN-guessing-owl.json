@@ -1,0 +1,35 @@
+{
+  "id": "ART-GEN-guessing-owl",
+  "type": "ART-GEN",
+  "tier": "M",
+  "batch": "willowbank-wave3",
+  "inputs": {
+    "pins": {
+      "main": "d1e92c3e62353cf0892c888833f8979473f58a6c"
+    },
+    "files": [
+      "docs/specs/691-c1-computing-ai-arc.md",
+      "docs/world-art-pass.md"
+    ],
+    "seat": "Gemini · Nano Banana 3",
+    "requires": [
+      "Use the supplied Willowbank style key and card reference for the first sample."
+    ],
+    "references": [
+      "Willowbank-style-key.png",
+      "Guessing-Owl-card.png"
+    ],
+    "prompt": "One wide sprite strip, four equal square cells. The same handmade clockwork owl in all four, front view. Match the reference card and the Willowbank style key. Ochre ear tufts, two big round cream eyes, orange beak, teal wooden body, brass wheel on its belly and short gold wings. Warm brown outlines, soft upper-left light. Left to right, head level, tilted to the viewer’s left, tilted to the viewer’s right, then dipping its beak. Keep the body size and feet fixed. All four equally curious. Solid #FF00FF everywhere outside the owl including open gaps. Give each silhouette 10% breathing room on each side. No dividers, symbols, labels, background props, shadows or scenery."
+  },
+  "output": "Dropbox learning-garden-media/world-art/originals/guessing-owl-1.<original-extension>",
+  "checks": [
+    "Return one untouched original and a separate comparison at 64 and 100 px.",
+    "Check clear gutters, constant baseline and four distinct poses without praise or blame."
+  ],
+  "accept": "Owner selects a take before keying. Keep the card fallback and accessible clue text.",
+  "forbid": [
+    "Batch generation before owner selection",
+    "Spending, overwrites, editing the game or its atlas",
+    "Personal data or player screenshots"
+  ]
+}

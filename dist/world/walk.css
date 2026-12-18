@@ -239,11 +239,13 @@ dialog h2 { font-size: .9rem; margin: 0 0 6px; }
 #neighbour { float: left; margin: 0 20px 15px 0; }
 #neighbour:empty { display: none; }
 #neighbour .stamp { transform: scaleX(-1); }
-#barn-request #barn-pictures { gap: 22px; display: flex; justify-content: center; min-height: 60px; }
+#barn-request #barn-pictures { gap: clamp(6px, 2vw, 22px); display: flex; justify-content: center; min-height: 60px; }
 #neighbour .stamp { height: clamp(72px, 13vw, 123px); filter: drop-shadow(0 3px 1px #9a6b4540); }
 #potion-target:empty, #barn-result:has([data-message]:empty) { display: none; }
 #barn-pictures { padding: 10px; gap: 13px; margin-bottom: 12px; background: #ecd7aa; border-radius: 14px; }
-#barn-pictures > span { white-space: nowrap; }
+#barn-pictures > span, #recipe-pictures > span { text-align: center; }
+#request-jug, #recipe-jug { flex-direction: column; }
+#barn-pictures b, #recipe-pictures b { display: block; font-size: .94rem; line-height: 1.2; }
 #barn-pictures .stamp { height: 32px; }
 #barn-request button, #cauldron-panel button { font-weight: 600; }
 #pot-drop { background: #d6e6d7; }

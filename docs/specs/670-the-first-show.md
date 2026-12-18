@@ -4,7 +4,15 @@ Owner-requested first show, ending and first-visit orientation. Fleet custody 19
 
 ## First look
 
-On a fresh visit with no farms, offer a painted title scene with motion, an immediate Start button and a short explanation. One storm, dragons in flight, a damaged valley, Pip’s parcel. Name the first action and the Story control. Motion is optional. Skip the wait by pressing Start or Escape at once. No sound or farm creation on load. Preserve farm selection, storage failure and earlier-town recovery. Make the scene replayable without resetting a visit. Use the existing look and characters. Retain the older celebration movie as a film shown by the town.
+On a fresh visit with no farms, offer a painted title scene with motion, an immediate Start button and a short explanation. One storm, dragons in flight, a damaged valley, Pip’s parcel. Name the first action and the Story control. Motion is optional. Start a farm opens the picture choice immediately. Escape from the title starts a temporary visit, just like Just explore. On Help replay it returns to the current visit. No sound or farm creation on load. Preserve farm selection, storage failure and earlier-town recovery. Make the scene replayable without resetting a visit. Use the existing look and characters. Retain the older celebration movie as a film shown by the town.
+
+### Restore the storm film on arrival · LG-97
+
+The [original storm film](../../dist/storm-intro.html) tells what Pip and Dot did during the storm. Offer it from the painted title and its Help replay. Keep the [first visit choices](664-keep-this-visit.md) immediately available on the title. Explain what the player does in Willowbank with examples from the valley, the parcel mystery and a first move. A returning player still goes straight to their farm choices.
+
+On /world/ the parcel stays behind Story whether you watch or skip. Watching is optional, even on the first visit. Play inside the welcome dialog on request, starting silently, with pause, optional sound, replay, an immediate way back and a readable account of the action and sounds. Escape from the film goes back to the title. Stop playback on exit. The Library’s existing storm-intro player, automatic first viewing, explorer flag and Choose how to begin replay are separate and stay intact. The shared storm animation and sound module joins the world’s offline file list. Use the same local animation and score offline. No world film flag, farm writes, new lesson, new upstream material or change to the existing Act I studies.
+
+Check narrow portrait and landscape, touch, keyboard, reduced motion, loss of sound or film, replay on a saved farm and offline reopening. Retain the original film controls in the Library.
 
 ## Four invitations, one evening
 

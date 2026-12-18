@@ -1,6 +1,10 @@
-import {applyRound, emptyProgress, loadRound, makeCopy, previewCopy, previewLegacy, readableFarm} from './farm-data.mjs';
+import {applyRound, emptyProgress, formatProgressPreview, loadRound, makeCopy, previewCopy, previewLegacy, readableFarm} from './farm-data.mjs';
+import {readStory} from './first-page-core.mjs';
+import {canChooseArrival, chooseArrival, mergeStory} from './story-layer-core.mjs';
 import {openFarmStore} from './farm-store.mjs';
 import {attachOffline} from './offline.mjs';
+
+export {formatProgressPreview};
 
 const byId = id => document.getElementById(id);
 const symbols = ['🌻', '🐝', '🐌', '🐸', '🌙', '🦉', '🌿', '🍄', '🍓', '🥕', '🦋', '🐇'];
@@ -37,29 +41,7 @@ function earlierTown() {
   try { return window.localStorage.getItem(legacyKey); } catch { return null; }
 }
 
-function progressPreview(progress) {
-  const places = Object.values(progress.places ?? {}).filter(place => place?.state === 'mended').length;
-  const plants = Object.values(progress.bag ?? {}).reduce((total, count) => total + count, 0);
-  const day = progress.day?.phase === 'paper' ? ' · Morning in Willowbank' : progress.day ? ' · Willowbank day in progress' : '';
-  const objects = [
-    progress.bridge && 'a bridge at the mill',
-    progress.supper && 'a table at the café',
-    progress.ribbons && 'ribbons at the gate',
-    progress.story?.page ? 'the old map' : progress.story?.parcel && 'Pip’s parcel',
-    progress.story?.market && 'a market idea',
-    progress.story?.garden && 'a garden plan',
-    progress.story?.birthday && 'a birthday tray idea',
-    progress.story?.tables && progress.story.tables + ' of 6 supper tables',
-    progress.bookmark && 'a bookmark in Paris',
-    progress.quay && 'a picture in Les Saules',
-    progress.marsh && 'the frog’s hat',
-    progress.mail?.carried && 'a parcel for Dot',
-    progress.mail?.delivered && 'a parcel delivered',
-  ].filter(Boolean);
-  if (!objects.length && !day && !places && !plants && !progress.potion && !progress.school && !progress.broom && !progress.egg) return 'No progress in this town.';
-  const work = `${places} repaired ${places === 1 ? 'place' : 'places'} · ${plants} ${plants === 1 ? 'ingredient' : 'ingredients'}${progress.potion ? ' · a potion' : ''}${day}`;
-  return [work, ...objects].join(' · ');
-}
+const progressPreview = formatProgressPreview;
 
 export function attachFarmPanel(round, welcome, refreshRound, resetWalk) {
   const offline = attachOffline();
@@ -96,6 +78,10 @@ export function attachFarmPanel(round, welcome, refreshRound, resetWalk) {
     panel.classList.toggle('keep-from-day', Boolean(afterKeeping));
     visit.classList.toggle('save-failed', Boolean(trouble));
     visit.textContent = owner && !trouble ? pending ? 'Saving farm…' : 'Farm saved.' : 'This visit isn’t saved.';
+    // The regular status is behind the jug and the morning note.
+    for (const note of document.querySelectorAll('[data-trip-save]')) {
+      note.textContent = owner ? ' ' + visit.textContent : '';
+    }
     shortcut.hidden = Boolean(owner && !trouble);
     shortcut.querySelector('strong').textContent = trouble ? 'Save help' : 'Keep farm';
     shortcut.disabled = working || pending > 0;
@@ -229,7 +215,8 @@ export function attachFarmPanel(round, welcome, refreshRound, resetWalk) {
     status();
     writes = writes.then(async () => {
       if (owner?.id !== id || trouble) return;
-      const update = await (await database).save(id, owner.revision, changes);
+      const payload = typeof changes === 'function' ? changes(owner) : changes;
+      const update = await (await database).save(id, owner.revision, payload);
       if (owner?.id !== id) return;
       if (update.status === 'saved') owner = update.farm;
       else trouble = update.status === 'stale' ? 'This farm changed. Save a copy of this visit before choosing the farm again.'
@@ -377,9 +364,93 @@ export function attachFarmPanel(round, welcome, refreshRound, resetWalk) {
       if (keep) void keepHere(() => gear.focus({preventScroll: true}));
     });
   });
+  function isPlainRecord(value) {
+    if (value === null || typeof value !== 'object') return false;
+    const proto = Object.getPrototypeOf(value);
+    return proto === Object.prototype || proto === null;
+  }
+
+  function effectiveStoryRaw() {
+    const raw = round.storyRaw;
+    if (raw !== undefined && !isPlainRecord(raw)) return raw;
+    return mergeStory(raw, round.story);
+  }
+
+  async function commitArrival(choice) {
+    const currentRaw = effectiveStoryRaw();
+    if (!canChooseArrival(currentRaw)) return {status: 'ineligible'};
+    const candidate = chooseArrival(currentRaw, choice);
+    if (!candidate) return {status: 'ineligible'};
+    if (!owner) {
+      round.storyRaw = structuredClone(candidate);
+      round.story = readStory(candidate);
+      return {status: 'joined', story: round.story};
+    }
+    if (trouble) return {status: 'stale'};
+    const id = owner.id;
+    pending++;
+    status();
+    let outcome = {status: 'stale'};
+    const task = writes.then(async () => {
+      if (owner?.id !== id || trouble) return;
+      const store = await database;
+      if (!store) {
+        outcome = {status: 'error'};
+        return;
+      }
+      const fresh = await store.get(id);
+      if (owner?.id !== id || !readableFarm(fresh) || fresh.revision !== owner.revision) {
+        outcome = {status: 'stale'};
+        return;
+      }
+      const latestRaw = fresh.progress?.story;
+      const combinedRaw = (latestRaw !== undefined && !isPlainRecord(latestRaw))
+        ? latestRaw : mergeStory(latestRaw, round.story);
+      if (!canChooseArrival(combinedRaw)) {
+        outcome = {status: 'ineligible'};
+        return;
+      }
+      const nextStory = chooseArrival(combinedRaw, choice);
+      if (!nextStory) {
+        outcome = {status: 'ineligible'};
+        return;
+      }
+      const nextProgress = applyRound(fresh.progress, {...round, story: nextStory});
+      const update = await store.save(id, owner.revision, {progress: nextProgress});
+      if (owner?.id !== id) return;
+      if (update.status === 'saved') {
+        owner = update.farm;
+        round.storyRaw = structuredClone(owner.progress.story);
+        round.story = readStory(owner.progress.story);
+        outcome = {status: 'joined', story: round.story};
+      } else if (update.status === 'stale') {
+        outcome = {status: 'stale'};
+      } else {
+        outcome = {status: 'error'};
+      }
+    }).catch(() => {
+      outcome = {status: 'error'};
+    }).finally(() => {
+      pending--;
+      status();
+    });
+    writes = task;
+    await task;
+    return outcome;
+  }
+
   return {
-    changed() { if (owner) queueSave({progress: applyRound(owner.progress, round)}); },
+    changed() {
+      if (round.story !== undefined && (round.storyRaw === undefined || isPlainRecord(round.storyRaw))) {
+        round.storyRaw = mergeStory(round.storyRaw, round.story);
+      }
+      if (owner) queueSave(current => ({progress: applyRound(current.progress, round)}));
+    },
+    effectiveStoryRaw,
+    commitArrival,
     get temporary() { return !owner; },
+    // The current round may still be waiting for a write, or need a recovery copy.
+    get savedNileLabel() { return owner?.progress.story?.nile === true; },
     keepHere,
     modalOpen() { return panel.open || picker.open || welcome.visible; },
     finishWrites() { return writes; },
@@ -387,7 +458,7 @@ export function attachFarmPanel(round, welcome, refreshRound, resetWalk) {
     visitNeedsCopy() {
       if (trouble) return true;
       if (owner) return false;
-      return Boolean(round.day || round.bridge || round.supper || round.ribbons || round.marsh || round.mail || round.quay || round.bookmark || round.story ||
+      return Boolean(round.worldMarks || round.trip || round.day || round.bridge || round.supper || round.ribbons || round.marsh || round.mail || round.quay || round.bookmark || round.story ||
         round.picked.size || round.potion || round.school || round.broom || round.egg ||
         round.job !== 'barn' || Object.keys(round.places).length ||
         Object.values(round.bag).some(count => count > 0) || Object.values(round.pot).some(count => count > 0));

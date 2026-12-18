@@ -108,7 +108,7 @@ def run(base, browser):
     c, p = setup(browser, only)
     go(p, base, '#almanac/own-question'); p.locator('[data-a5-frame-amount="longer"]').tap()
     p.wait_for_function("JSON.parse(localStorage.getItem('number-garden-v1:explorer-1')).story.frameAmount==='longer'")
-    ok('pancakes' in p.locator('[data-act-five-root]').inner_text(), 'the frame controls work with only Act V readable')
+    ok('Pip lifts a corner.' in p.locator('[data-act-five-root]').inner_text(), 'the frame controls work with only Act V readable')
     c.close()
     kept = json.loads(json.dumps(started)); kept['garden'] = {'guide': 'a-future-guide', 'seen': ['future-story-node']}
     c, p = setup(browser, kept)

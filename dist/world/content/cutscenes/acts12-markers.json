@@ -1,0 +1,69 @@
+{
+  "markers": {
+    "FarmGate": {
+      "stop": "farm",
+      "dx": 0,
+      "dy": 0
+    },
+    "FarmPorch": {
+      "stop": "farm",
+      "dx": 36,
+      "dy": 0
+    },
+    "WoodsEdge": {
+      "stop": "woods",
+      "dx": 0,
+      "dy": 0
+    },
+    "CafeDoor": {
+      "stop": "cafe",
+      "dx": 0,
+      "dy": 0
+    },
+    "LoftStage": {
+      "stop": "cafe",
+      "dx": 24,
+      "dy": -24
+    },
+    "SupperTable": {
+      "stop": "cafe",
+      "dx": -24,
+      "dy": 18
+    },
+    "MillWheel": {
+      "stop": "mill",
+      "dx": 0,
+      "dy": 0
+    },
+    "RibbonGate": {
+      "stop": "ribbon",
+      "dx": 0,
+      "dy": 0
+    },
+    "FerryPier": {
+      "stop": "ferry",
+      "dx": 0,
+      "dy": 0
+    },
+    "MarshReeds": {
+      "stop": "marsh",
+      "dx": 0,
+      "dy": 0
+    },
+    "VadoaltoStall": {
+      "stop": "vadoalto",
+      "dx": 0,
+      "dy": 0
+    },
+    "SaulesQuay": {
+      "stop": "saules",
+      "dx": 0,
+      "dy": 0
+    },
+    "ParisStall": {
+      "stop": "paris",
+      "dx": 0,
+      "dy": 0
+    }
+  }
+}

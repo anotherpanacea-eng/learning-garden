@@ -1,0 +1,58 @@
+{
+  "inventory_id": "pack-232",
+  "spec": "docs/specs/232-who-eats-what.md",
+  "pins": {
+    "main": "2f03f7be78d094cb668219be70e11b3aa0267d1e",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "verdict": "fold",
+  "slice": "Act II S3 Who Eats What at marsh (Feeding Board beside Old marsh: food-plate diet sorting, animal/human habitat changes, structure-function arguments, Sun energy trace, persistent-toxin ledger)",
+  "world_home": "marsh",
+  "families": [
+    "S2-II",
+    "S3-II",
+    "S7-II"
+  ],
+  "topic_ids": [
+    "mt_13CtLTcWUB",
+    "mt_3-ii06P4YS",
+    "mt_6xsEXxKdUX",
+    "mt_8VA40Tumth",
+    "mt_C7FNeIDGc6",
+    "mt_E1wR8IfCV6",
+    "mt_L1469gt34A",
+    "mt_PYPs2yD2sn",
+    "mt_URTJbS3hhs",
+    "mt_YvCgDM0Scg",
+    "mt_g4YSiOCS8g",
+    "mt_qixeaiswFP",
+    "mt_zVLOm6U7bh"
+  ],
+  "five_tests": {
+    "need": {
+      "status": "met",
+      "evidence": "At Old marsh, Pip shares berries only to find a rabbit wants clover and a shrew prefers beetles, Dot sketches worm casts and a magpie nest in Bramble's hat, Nuria inspects wet-mud reed stems, a beaver pond floods beside the ford, Pip questions whether the owl needs sunlight, and the Keeper's Desk folder tracks DDT up osprey food chains.",
+      "path": "docs/specs/232-who-eats-what.md"
+    },
+    "handle": {
+      "status": "met",
+      "evidence": "Sort fourteen illustrated animal food plates into Herbivore/Carnivore/Omnivore with teeth-shape clues, pair before-and-after habitat changes with because chips, assemble 3-tile structure arguments, and trace food chains back to dashed sunlight links.",
+      "path": "docs/specs/232-who-eats-what.md"
+    },
+    "demonstration": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no built world slice yet supplies an optional worked example preserving the child's draft per Spec 666."
+    },
+    "different_use": {
+      "status": "missing",
+      "evidence": "Proposal pack only; companion world slice at marsh and revisits (Act IV) are not yet built."
+    },
+    "lasts": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no marsh world persistence or next-day neighbour reaction is built yet."
+    }
+  },
+  "open_questions": [
+    "Confirm marsh stop placement and Act II entry under carrier 'Observe and record' (planned revisits: Act IV)."
+  ]
+}

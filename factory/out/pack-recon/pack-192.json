@@ -1,0 +1,55 @@
+{
+  "inventory_id": "pack-192",
+  "spec": "docs/specs/192-order-of-the-day.md",
+  "pins": {
+    "main": "2f03f7be78d094cb668219be70e11b3aa0267d1e",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "verdict": "fold",
+  "slice": "Act IV M2/M4 The Order of the Day at cafe (bakehouse #numbers/sentences Order Slip Counter: reading sentences before computing, movable brackets, two-reader hierarchy staircase, backward Undo Oven)",
+  "world_home": "cafe",
+  "families": [
+    "M2-IV",
+    "M4-IV",
+    "M7-IV"
+  ],
+  "topic_ids": [
+    "mt_4WaKWECpcv",
+    "mt_8jFSnXxqQD",
+    "mt_RXnyhCRYXA",
+    "mt_VUQNveSYjQ",
+    "mt_WsM4EmdOLe",
+    "mt_X5cypSGoGU",
+    "mt_hImiKNiaNh",
+    "mt_i9rJbuFO3p",
+    "mt_jHgRQ4hR0g",
+    "mt_p-nbe0w_lf"
+  ],
+  "five_tests": {
+    "need": {
+      "status": "met",
+      "evidence": "When Ember writes 2 + 3 x 4 expecting 20 honey buns and the baker bakes 14 (fixing it with brackets), and Pip multiplies first on a trader's 20 / 4 x 5 slip to get 1 loaf instead of 25, learners apply agreed operation order, brackets, and backward two-step box equations (Spec 192:23-24).",
+      "path": "docs/specs/192-order-of-the-day.md"
+    },
+    "handle": {
+      "status": "met",
+      "evidence": "Snap numbers, signs, and brackets onto café Story Slips read back in words, shift movable round/square bracket handles on expressions, mark step hierarchies ahead of Pip vs baker reads on Two Readers, and invert two-step operations backward in Undo Oven.",
+      "path": "docs/specs/192-order-of-the-day.md"
+    },
+    "demonstration": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no built world slice yet supplies an optional worked example preserving the child's draft per Spec 666."
+    },
+    "different_use": {
+      "status": "missing",
+      "evidence": "Proposal pack only; companion world slice at cafe and revisits (Act V) are not yet built."
+    },
+    "lasts": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no cafe world persistence or next-day neighbour reaction is built yet."
+    }
+  },
+  "open_questions": [
+    "Confirm Willowbank cafe bakehouse placement and Act IV entry under carrier 'Order, repeat or predict' (planned revisits: Act V)."
+  ]
+}

@@ -2,6 +2,7 @@ import {actTwoContent as story} from '../act-two-content.mjs';
 import {townFilm, bindTownFilm, stopTownFilm} from '../town-film.mjs';
 import {showPicture} from './paint.mjs';
 import {paintShow} from './loft-stage.mjs';
+import {markInheritedRead} from './story-layer-core.mjs';
 
 const {celebration, page, letter} = story;
 const panels = {party: celebration.title, ledger: page.title, letter: letter.title};
@@ -17,7 +18,7 @@ function party() {
     ${townFilm()}`;
 }
 
-function ledger() {
+function ledger(inherited) {
   return `<div class="town-ledger">
     <section><p>${page.reveal}</p>
       <div class="town-controls" role="group" aria-label="Choose a reading">
@@ -34,10 +35,10 @@ function ledger() {
     </table><figcaption>${page.caption}</figcaption></figure>
     </div>
     <p>A courier comes up the bridge road. The stamp is from Vadoalto, up the river.</p>
-    <div class="town-controls">${pageButton('letter', 'Open the letter')}${pageButton('party', 'Back to the celebration')}</div>`;
+    <div class="town-controls">${pageButton('letter', 'Open the letter')}${inherited ? '' : pageButton('party', 'Back to the celebration')}</div>`;
 }
 
-function upstream() {
+function upstream(inherited) {
   return `<section class="town-paper">
     <div class="town-seal" aria-hidden="true">V</div>
     ${letter.longer.map(line => `<p>${line}</p>`).join('')}
@@ -45,19 +46,29 @@ function upstream() {
   </section>
   <p>${letter.close}</p>
   <p class="town-pause">To be continued…</p>
-  <div class="town-controls">${ledgerButton}${pageButton('party', 'Back to the celebration')}</div>`;
+  <div class="town-controls">${ledgerButton}${inherited ? '' : pageButton('party', 'Back to the celebration')}</div>`;
 }
 
-// The farm has already celebrated. Reading and replay never change its story.
+// Earned celebration replay never writes to the save. Inherited 'letter' arrivals
+// can view Page 2 and Nuria's upstream letter explicitly without fabricating celebration.
 export function attachCelebration(scene, round, farms, refresh, audio) {
   const dialog = document.createElement('dialog');
   dialog.id = 'celebration';
   dialog.setAttribute('aria-labelledby', 'celebration-title');
-  let opener, stop, reading;
+  let opener, stop, reading, inheritedMode = false;
   function stopScene() {
     stop?.();
     stop = null;
     stopTownFilm();
+  }
+
+  function recordInherited(item) {
+    if (!inheritedMode || round.story?.celebrated === true) return;
+    const next = markInheritedRead(round.story, item);
+    if (!next || next === round.story) return;
+    round.story = next;
+    farms.changed();
+    refresh();
   }
 
   function read(amount) {
@@ -73,31 +84,37 @@ export function attachCelebration(scene, round, farms, refresh, audio) {
 
   function turn(part) {
     stopScene();
-    const label = part === 'ledger' ? 'Keeper’s Page 2' : part === 'letter' ? 'From upstream' : 'Act II · Willowbank';
+    const target = inheritedMode && part === 'party' ? 'ledger' : part;
+    if (inheritedMode && target === 'ledger') recordInherited('page2');
+    if (inheritedMode && target === 'letter') recordInherited('letter');
+    const label = target === 'ledger' ? 'Keeper’s Page 2' : target === 'letter' ? 'From upstream' : 'Act II · Willowbank';
     dialog.innerHTML = `<div class="dialog-heading">
-      <div><span>${label}</span><h1 tabindex="-1" id="celebration-title">${panels[part]}</h1></div>
+      <div><span>${label}</span><h1 tabindex="-1" id="celebration-title">${panels[target]}</h1></div>
       <button type="button" id="celebration-close">Back to the map</button>
-    </div>${part === 'party' ? party() : part === 'ledger' ? ledger() : upstream()}`;
+    </div>${target === 'party' ? party() : target === 'ledger' ? ledger(inheritedMode) : upstream(inheritedMode)}`;
     if (!dialog.open) dialog.showModal();
     dialog.scrollTop = 0;
     dialog.querySelector('h1').focus({preventScroll: true});
-    if (part === 'party') {
+    if (target === 'party') {
       stop = showPicture(scene, dialog.querySelector('canvas'), paintShow,
         {mode: 'party', order: ['light', 'hat', 'bow']}, 4000);
       bindTownFilm(dialog, host => dialog.open && dialog.contains(host));
     }
-    if (part === 'ledger') read(reading);
+    if (target === 'ledger') read(reading);
   }
 
   function open(event, initial = 'party') {
-    if (dialog.open || round.story?.celebrated !== true) return;
+    const earned = round.story?.celebrated === true;
+    const inherited = !earned && round.story?.arrival?.choice === 'letter';
+    if (dialog.open || (!earned && !inherited)) return;
+    inheritedMode = inherited;
     scene.stopWalking();
     audio.stopHearing();
     audio.stopNotes();
     opener = event.currentTarget;
-    reading = ['original', 'longer'].includes(round.story.reading) ? round.story.reading : 'short';
+    reading = ['original', 'longer'].includes(round.story?.reading) ? round.story.reading : 'short';
     document.body.append(dialog);
-    turn(initial);
+    turn(inherited && initial === 'party' ? 'ledger' : initial);
   }
 
   function close() {
@@ -108,6 +125,7 @@ export function attachCelebration(scene, round, farms, refresh, audio) {
     dialog.remove();
     opener?.focus({preventScroll: true});
     opener = null;
+    inheritedMode = false;
   }
   dialog.addEventListener('click', event => {
     const button = event.target.closest('button');

@@ -1,5 +1,7 @@
 // A removable glass over the original print; no altered or generated image detail.
-export function attachGlass(frame, photo, onMove = () => {}, onChoose) {
+// `bounds` (spec 672) limits the pixels the glass samples: {width, height} of
+// the original, x and y ranges in its pixels, and a cap on the sampled side.
+export function attachGlass(frame, photo, onMove = () => {}, onChoose, {bounds, onSample} = {}) {
   const lens = document.createElement('div');
   lens.className = 'book-glass';
   lens.setAttribute('aria-hidden', 'true');
@@ -35,6 +37,29 @@ export function attachGlass(frame, photo, onMove = () => {}, onChoose) {
     const diameter = Math.min(186, Math.max(92, width * 0.36), width * 0.9, height * 0.9);
     const inside = Math.max(1, diameter - 12);
     const radius = diameter / 2;
+    // One scale on both axes. Leave a little album paper outside the
+    // print at the very edges so even the corners fit inside the circle.
+    const zoom = 2.6;
+    let sourceSide = Math.min(photo.naturalWidth, photo.naturalHeight,
+      inside * photo.naturalWidth / width / zoom);
+    const origin = (point, size) => clamp(point * size - sourceSide / 2, -sourceSide / 5, size - sourceSide * .8);
+    let sourceX, sourceY;
+    if (bounds) {
+      // Sample only inside the region. Inset each edge by half the side and
+      // keep the aim there, so the rim, words and choices all use one point.
+      const scale = photo.naturalWidth / bounds.width, [x0, x1] = bounds.x, [y0, y1] = bounds.y;
+      sourceSide = Math.min(sourceSide, bounds.cap * scale, (x1 - x0) * scale, (y1 - y0) * scale);
+      const half = sourceSide / 2;
+      const centreX = clamp(x * photo.naturalWidth, x0 * scale + half, x1 * scale - half);
+      const centreY = clamp(y * photo.naturalHeight, y0 * scale + half, y1 * scale - half);
+      x = centreX / photo.naturalWidth;
+      y = centreY / photo.naturalHeight;
+      sourceX = centreX - half;
+      sourceY = centreY - half;
+    } else {
+      sourceX = origin(x, photo.naturalWidth);
+      sourceY = origin(y, photo.naturalHeight);
+    }
     lens.style.width = `${diameter}px`;
     lens.style.height = `${diameter}px`;
     lens.style.left = `${clamp(x * width, radius, width - radius) - radius}px`;
@@ -46,17 +71,12 @@ export function attachGlass(frame, photo, onMove = () => {}, onChoose) {
       canvas.width = pixels;
       canvas.height = pixels;
     }
-    // One scale on both axes. Leave a little album paper outside the
-    // print at the very edges so even the corners fit inside the circle.
-    const zoom = 2.6;
-    const sourceSide = Math.min(photo.naturalWidth, photo.naturalHeight,
-      inside * photo.naturalWidth / width / zoom);
-    const origin = (point, size) => clamp(point * size - sourceSide / 2, -sourceSide / 5, size - sourceSide * .8);
-    const sourceX = origin(x, photo.naturalWidth);
-    const sourceY = origin(y, photo.naturalHeight);
     context.fillStyle = '#fffdf2';
     context.fillRect(0, 0, pixels, pixels);
     context.drawImage(photo, sourceX, sourceY, sourceSide, sourceSide, 0, 0, pixels, pixels);
+    // Report the visible circle in image pixels, including after a resize.
+    const half = sourceSide / 2;
+    onSample?.(sourceX + half, sourceY + half, half);
   }
 
   function aim(nextX, nextY) {

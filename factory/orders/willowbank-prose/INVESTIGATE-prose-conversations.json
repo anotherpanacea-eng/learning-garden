@@ -1,0 +1,50 @@
+{
+  "id": "INVESTIGATE-prose-conversations",
+  "type": "INVESTIGATE",
+  "tier": "A-deep",
+  "batch": "willowbank-prose",
+  "inputs": {
+    "pins": {
+      "main": "7ff76040ff960875c45fe2b9258a7510fde009a8",
+      "marble": "96a7933"
+    },
+    "files": [
+      "content/world/dialogue/acts36/cafe.ink",
+      "content/world/dialogue/acts36/farm.ink",
+      "content/world/dialogue/acts36/ferry.ink",
+      "content/world/dialogue/acts36/marsh.ink",
+      "content/world/dialogue/acts36/mill.ink",
+      "content/world/dialogue/acts36/paris.ink",
+      "content/world/dialogue/acts36/ribbon.ink",
+      "content/world/dialogue/acts36/saules.ink",
+      "content/world/dialogue/acts36/vadoalto.ink",
+      "content/world/dialogue/acts36/woods.ink",
+      "content/world/dialogue/barn.ink",
+      "content/world/dialogue/stops/cafe.ink",
+      "content/world/dialogue/stops/farm.ink",
+      "content/world/dialogue/stops/ferry.ink",
+      "content/world/dialogue/stops/marsh.ink",
+      "content/world/dialogue/stops/mill.ink",
+      "content/world/dialogue/stops/paris.ink",
+      "content/world/dialogue/stops/ribbon.ink",
+      "content/world/dialogue/stops/saules.ink",
+      "content/world/dialogue/stops/vadoalto.ink",
+      "content/world/dialogue/stops/woods.ink",
+      "dist/world/cauldron.mjs",
+      "dist/world/content/strings.en.json",
+      "dist/world/valley.mjs"
+    ],
+    "seat": "Codex with Fable 5.2 on comic alternatives",
+    "brief": "Read the barn and both sets of ten stop conversations. Check who is speaking and what can be known at this visit."
+  },
+  "output": "factory/out/investigate/prose-conversations.md",
+  "checks": [
+    "Separate reachable lines from staged packs. Compare all 176 Ink lines to the English catalogue.",
+    "Keep choices, labels and effects paired. Test both bow orders by ear and with sound off."
+  ],
+  "accept": "Codex reconciles source locations, candidate lines and holds. An uninvolved reviewer checks the final proposal.",
+  "forbid": [
+    "Publishing copy, recording audio or changing any game file",
+    "New progress, grading, private examples or changes to release holds"
+  ]
+}

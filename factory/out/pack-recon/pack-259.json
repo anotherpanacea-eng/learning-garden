@@ -1,0 +1,53 @@
+{
+  "inventory_id": "pack-259",
+  "spec": "docs/specs/259-word-stall.md",
+  "pins": {
+    "main": "2f03f7be78d094cb668219be70e11b3aa0267d1e",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "verdict": "keep",
+  "world_home": null,
+  "families": [
+    "E2-II",
+    "E4-II"
+  ],
+  "topic_ids": [
+    "mt_6-MYToNZ39",
+    "mt_E5YbLvMgLL",
+    "mt_FGCFUCqJBB",
+    "mt_LMX-nZETLM",
+    "mt_NP101Zl-4g",
+    "mt_VLu59hpQ4T",
+    "mt_f_dMmvzxwo",
+    "mt_oL9s_bufDp",
+    "mt_saW7PxtPxw"
+  ],
+  "five_tests": {
+    "need": {
+      "status": "met",
+      "evidence": "Tending the market's 'take a word, leave a word' word stall invites readers to test flexible sorting rules, distinguish context-dependent opposites, order near-synonyms by intensity, define with kind + feature, and consult a thesaurus carefully.",
+      "path": "docs/specs/259-word-stall.md"
+    },
+    "handle": {
+      "status": "met",
+      "evidence": "Sort twelve cards into rule crates and re-sort by a second attribute, hang split-meaning opposite cards, rank synonym shades on ladders, join kind and feature tiles for new vocabulary, and pick sentence-fitting thesaurus words.",
+      "path": "docs/specs/259-word-stall.md"
+    },
+    "demonstration": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no built Library or world slice yet supplies an optional worked example that preserves the child's draft per Spec 666."
+    },
+    "different_use": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no companion slice currently supplies a second context or return check."
+    },
+    "lasts": {
+      "status": "missing",
+      "evidence": "Library-surface activity keeps separate Library state and leaves no world-town consequence."
+    }
+  },
+  "open_questions": [
+    "six-act-pack-map places The Word Stall on the Library surface (Library (E2 Vocabulary)) with Act III revisits; confirm keeping Library-only vs adding a light world market invitation."
+  ],
+  "slice": "Library E2 Vocabulary — The Word Stall at #words/stall (keep Library placement: word category crates, multi-sense opposites, synonym shades ladders, kind+feature labels, thesaurus lookup)"
+}

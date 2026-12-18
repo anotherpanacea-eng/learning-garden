@@ -1,0 +1,54 @@
+{
+  "inventory_id": "pack-148",
+  "spec": "docs/specs/148-where-pips-supper-goes.md",
+  "pins": {
+    "main": "ba15a6ecfd434dea1dccc2b5facea5764021a50e",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "verdict": "keep",
+  "world_home": null,
+  "families": [
+    "S2-II"
+  ],
+  "topic_ids": [
+    "mt_C7FNeIDGc6",
+    "mt_DbXWivdJFB",
+    "mt_I047mKeeaq",
+    "mt_JpQUM1129q",
+    "mt_QK-ZZb7UUN",
+    "mt_QhLAeAlHI0",
+    "mt_Ruk2-lyGPZ",
+    "mt_cxJRc15osy",
+    "mt_g_M4Vh_pK7",
+    "mt_lp1eTsQen7",
+    "mt_tiPyEkm4cU",
+    "mt_zPDDJLAl-J"
+  ],
+  "five_tests": {
+    "need": {
+      "status": "met",
+      "evidence": "Pip's curiosity after supper motivates tracing food through the body.",
+      "path": "docs/specs/148-where-pips-supper-goes.md"
+    },
+    "handle": {
+      "status": "met",
+      "evidence": "Fold-out simplified body chart with cutaway torso views in the Library.",
+      "path": "docs/specs/148-where-pips-supper-goes.md"
+    },
+    "demonstration": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no built world slice yet supplies an optional worked example that preserves the child's draft per Spec 666 \u00a72."
+    },
+    "different_use": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no companion world slice spec currently supplies a second representation or return visit."
+    },
+    "lasts": {
+      "status": "missing",
+      "evidence": "Library-only activity keeps separate Library state and leaves no world-town consequence."
+    }
+  },
+  "open_questions": [
+    "six-act-pack-map.json keeps S2 body anatomy on the Library surface rather than a world stop; confirm keeping it Library-only."
+  ]
+}

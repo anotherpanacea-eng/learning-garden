@@ -1,0 +1,299 @@
+{
+  "order": "TOPIC-TRIAGE-s8-w3-2",
+  "fleet": "LG-101",
+  "pins": {
+    "main": "d1e92c3e62353cf0892c888833f8979473f58a6c",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "review": "Neon High proposal with Codex reconciliation against the pinned game. Later builds may change fit. Family suggests placement only.",
+  "fit": "2 close reuse with new content, 1 extra rule or evidence needed, 0 defer. No credit or prerequisites for play.",
+  "open_questions": [
+    "Which S8 proposals should be tested with actual sources and a new use on return?"
+  ],
+  "rows": [
+    {
+      "topic_id": "mt_EGIlsfHxb6",
+      "name": "Rock Layers & Relative Dating",
+      "place": null,
+      "character": "Unassigned",
+      "family": "S8-II",
+      "fit": 0,
+      "hard": [
+        "mt_iycQEai3dK"
+      ],
+      "soft": [
+        "mt_NYA50DFcOO",
+        "mt_R6YoRXkRxS",
+        "mt_uQljqc0J5j"
+      ],
+      "reason": "Magnifying a section does not order strata. Revisit with a controlled relative-dating comparison in the proposed S8-E4."
+    },
+    {
+      "topic_id": "mt_QHKqckBdAk",
+      "name": "The K-Pg Extinction Event",
+      "place": null,
+      "character": "Unassigned",
+      "family": "S8-V",
+      "fit": 0,
+      "hard": [
+        "mt_dpM1l5IOk6",
+        "mt_uQljqc0J5j"
+      ],
+      "soft": [],
+      "reason": "Single-print inspection cannot synthesize iridium layers, Chicxulub crater data, and fossil loss into an impact explanation; revisit in a specialist Library activity."
+    },
+    {
+      "topic_id": "mt_gTDqxYkLs9",
+      "name": "Life Changed Over Time",
+      "place": "paris",
+      "character": "Lucie",
+      "family": "S8-III",
+      "fit": 1,
+      "hard": [
+        "mt_6Z42wJaKYG",
+        "mt_lWqmKn5Jvr"
+      ],
+      "soft": [
+        "mt_4IVWRAZoNC"
+      ],
+      "reason": "Lucie's magnifying glass and print bookmark examine fossil traits, needing paired modern comparisons and a rule showing life changed over deep time."
+    },
+    {
+      "topic_id": "mt_mqQ-DtH5m-",
+      "name": "Dinosaur-to-Bird Transition",
+      "place": null,
+      "character": "Unassigned",
+      "family": "S8-IV",
+      "fit": 0,
+      "hard": [
+        "mt_T8JGTJ-oNI"
+      ],
+      "soft": [],
+      "reason": "No multi-specimen trait comparator or hypothesis board exists to compare Liaoning fossils, Archaeopteryx features, and flight theories; revisit in a specialist Library activity."
+    },
+    {
+      "topic_id": "mt_bHbpLW1HUg",
+      "name": "Radiometric Dating",
+      "place": null,
+      "character": "Unassigned",
+      "family": "S8-VI",
+      "fit": 0,
+      "hard": [
+        "mt_EGIlsfHxb6"
+      ],
+      "soft": [
+        "mt_Z_Wu_77ybI"
+      ],
+      "reason": "No half-life decay model or isotope-ratio tool exists to compare carbon-14 and uranium-lead dating; revisit in a specialist Library activity."
+    },
+    {
+      "topic_id": "mt_IP0PTVfTXp",
+      "name": "Mass Extinctions in Earth History",
+      "place": null,
+      "character": "Unassigned",
+      "family": "S8-V",
+      "fit": 0,
+      "hard": [
+        "mt_QHKqckBdAk"
+      ],
+      "soft": [
+        "mt_-r3B4FQyX3"
+      ],
+      "reason": "No geological timeline or multi-cause comparator exists to contrast five mass extinctions and later radiations; revisit in a specialist Library activity."
+    },
+    {
+      "topic_id": "mt_8_BxtNDrLZ",
+      "name": "Reconstructing Ancient Ecosystems",
+      "place": null,
+      "character": "Unassigned",
+      "family": "S8-IV",
+      "fit": 0,
+      "hard": [
+        "mt_cSPtyLF3q1"
+      ],
+      "soft": [
+        "mt_3jmBpEepYX",
+        "mt_bHbpLW1HUg"
+      ],
+      "reason": "No lab synthesis tool exists to combine tooth isotopes, bone histology, coprolite chemistry, and palaeobotany; revisit in a specialist Library activity."
+    },
+    {
+      "topic_id": "mt_tGZ2sMzMGz",
+      "name": "Megafauna Extinction & De-Extinction",
+      "place": null,
+      "character": "Unassigned",
+      "family": "S8-V",
+      "fit": 0,
+      "hard": [
+        "mt_IP0PTVfTXp"
+      ],
+      "soft": [
+        "mt_6aJUzBYGNs"
+      ],
+      "reason": "No multi-source evidence board or ethics debate exists for megafauna records, ancient DNA, and primary archaeological sources; revisit in a specialist Library activity."
+    },
+    {
+      "topic_id": "mt_ByXgbTld6R",
+      "name": "Moon Phases",
+      "place": "farm",
+      "character": "Dot",
+      "family": "S8-I",
+      "fit": 1,
+      "hard": [
+        "mt_PiWZA8Z0ZJ"
+      ],
+      "soft": [],
+      "reason": "Use Dot’s schedule to compare supplied observations. Add a month of dated lunar shapes and a cycle check. Explaining phases requires a separate model."
+    },
+    {
+      "topic_id": "mt_XlyF294bPR",
+      "name": "Our Solar System",
+      "place": null,
+      "character": "Unassigned",
+      "family": "S8-III",
+      "fit": 0,
+      "hard": [
+        "mt_PiWZA8Z0ZJ"
+      ],
+      "soft": [],
+      "reason": "No solar-system map or orbital model exists in the world to show planets orbiting the Sun beyond Earth's sky; revisit in the Library."
+    },
+    {
+      "topic_id": "mt_BVpB5wyijZ",
+      "name": "Spotting Constellations",
+      "place": "paris",
+      "character": "Lucie",
+      "family": "S8-I",
+      "fit": 1,
+      "hard": [
+        "mt_PiWZA8Z0ZJ"
+      ],
+      "soft": [],
+      "reason": "Use Lucie’s glass on a verified star chart. Add a pointer for locating Polaris. Review constellation names and stories with the relevant communities."
+    },
+    {
+      "topic_id": "mt_PiWZA8Z0ZJ",
+      "name": "Sun, Moon & Stars",
+      "place": "farm",
+      "character": "Dot",
+      "family": "S8-I",
+      "fit": 1,
+      "hard": [],
+      "soft": [
+        "mt_K0mZxY2AM8"
+      ],
+      "reason": "Read Dot’s supplied counts at different times. Add day and night sky observations and compare which objects are visible and which emit light."
+    },
+    {
+      "topic_id": "mt_oiqsIP97V3",
+      "name": "What Astronauts Do",
+      "place": null,
+      "character": "Unassigned",
+      "family": "S8-III",
+      "fit": 0,
+      "hard": [],
+      "soft": [
+        "mt_XlyF294bPR"
+      ],
+      "reason": "No spaceflight activity or mission archive exists, theme fit is weak, and Apollo history requires primary sources; revisit in a Library astronomy activity."
+    },
+    {
+      "topic_id": "mt_uoTBeyMhGm",
+      "name": "Asteroids, Comets & Dwarf Planets",
+      "place": null,
+      "character": "Unassigned",
+      "family": "S8-III",
+      "fit": 0,
+      "hard": [],
+      "soft": [
+        "mt_AVk2EmSULC"
+      ],
+      "reason": "No feature-sorting tool or solar-system model exists in the world to classify asteroids, comets, and meteorites; revisit in a Library sorting activity."
+    },
+    {
+      "topic_id": "mt_w2xiMNkyyX",
+      "name": "Earth's Spin & Orbit",
+      "place": null,
+      "character": "Unassigned",
+      "family": "S8-II",
+      "fit": 0,
+      "hard": [
+        "mt_u3Y3Tb-G_n"
+      ],
+      "soft": [
+        "mt_fI-8iqf_Id"
+      ],
+      "reason": "Wick's moving shadow cannot model a rotating Earth or 365-day solar orbit, and no orbital tool exists; revisit in a Library astronomy simulation."
+    },
+    {
+      "topic_id": "mt_-SZU6cVB_-",
+      "name": "How Telescopes Work",
+      "place": null,
+      "character": "Unassigned",
+      "family": "S8-III",
+      "fit": 0,
+      "hard": [],
+      "soft": [
+        "mt_u3Y3Tb-G_n"
+      ],
+      "reason": "No telescope optics model or atmospheric clarity comparison exists to explain ground versus orbiting space telescopes; revisit in a Library astronomy activity."
+    },
+    {
+      "topic_id": "mt_W8Eq3CqWJf",
+      "name": "Planet Features",
+      "place": null,
+      "character": "Unassigned",
+      "family": "S8-III",
+      "fit": 0,
+      "hard": [
+        "mt_AVk2EmSULC"
+      ],
+      "soft": [],
+      "reason": "No planet-card matcher or feature sorter exists in the world to compare distinguishing traits across all eight planets; revisit in a Library activity."
+    },
+    {
+      "topic_id": "mt_7GwWplh-48",
+      "name": "Space Robots & Rovers",
+      "place": null,
+      "character": "Unassigned",
+      "family": "S8-VI",
+      "fit": 0,
+      "hard": [
+        "mt_oiqsIP97V3"
+      ],
+      "soft": [
+        "mt_W8Eq3CqWJf"
+      ],
+      "reason": "No Mars rover simulation exists for imaging or rock sampling, and clockwork winding only predicts distance; revisit in a specialist Library Mars activity."
+    },
+    {
+      "topic_id": "mt_AVk2EmSULC",
+      "name": "The Eight Planets",
+      "place": null,
+      "character": "Unassigned",
+      "family": "S8-III",
+      "fit": 0,
+      "hard": [
+        "mt_u3Y3Tb-G_n",
+        "mt_XlyF294bPR"
+      ],
+      "soft": [],
+      "reason": "Repeating a tune cannot order planet names or sort rocky, gas giant, and dwarf planets; revisit in a Library solar-system sorting activity."
+    },
+    {
+      "topic_id": "mt_15FduGRf5c",
+      "name": "The Moon's Orbit",
+      "place": null,
+      "character": "Unassigned",
+      "family": "S8-II",
+      "fit": 0,
+      "hard": [
+        "mt_ByXgbTld6R"
+      ],
+      "soft": [
+        "mt_w2xiMNkyyX"
+      ],
+      "reason": "Wick's moving shadow alone cannot model monthly lunar orbits or Earth-viewed reflected sunlight without unbuilt orbital props; revisit in a Library moon simulation."
+    }
+  ]
+}

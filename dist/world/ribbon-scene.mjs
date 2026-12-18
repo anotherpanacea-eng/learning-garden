@@ -201,11 +201,13 @@ export function createRibbonScene(canvas) {
 
 
   // The bow itself can leave the hat, unlike the sewn-on patches.
+  // Spec 678: plain bow has its own warm linen palette instead of falling back to red.
   function bow(colour) {
     const colours = {
       red: ['#ffb085','#ee5e4c','#b62d3b'],
       blue: ['#afe2ee','#529cea','#3451aa'],
-      gold: ['#fff6ad','#ffbd3c','#b6682e']
+      gold: ['#fff6ad','#ffbd3c','#b6682e'],
+      plain: ['#fff6dc','#d9bc8c','#8e6d47']
     };
     const palette = colours[colour] || colours.red;
     const silk = wash(-28,28,...palette);
@@ -219,6 +221,7 @@ export function createRibbonScene(canvas) {
       line('M15 -11Q33 -28 38 -18',palette[0],3.5);
       if (colour === 'blue') line('M24 -12L26 -4M32 -15L35 -6',cream,4);
       else if (colour === 'gold') star(30,-11,.69,cream);
+      else if (colour === 'plain') line('M20 -10Q28 -12 35 -8',cream,2.5);
       else {
         oval(23,-8,3.2,3.2,cream);
         oval(33,-13,3.2,3.2,cream);
@@ -227,6 +230,52 @@ export function createRibbonScene(canvas) {
     }
     path('M-10 -9Q0 -15 10 -10Q15 0 9 12Q-2 16 -10 11Q-15 -1 -10 -9Z',silk,ink,3);
     line('M-7 -4Q-6 -9 2 -8',cream,3);
+  }
+
+  // Spec 678: Pip at Bramble's gate, wearing a tied tail bow and admiring a mirror fold in the water trough.
+  function waterTrough(bowColour, mirror) {
+    at(636, 304, 1, 0, () => {
+      path('M-64 -16H64L56 20H-56Z', wash(-16, 20, '#b57b4a', '#7c4c2d'), ink, 3.5);
+      oval(0, -14, 62, 14, '#7ac6dc', ink, 3);
+      oval(0, -14, 52, 9, '#bceef7', null);
+      if (mirror) {
+        oval(-8, -14, 12, 5, '#ffb75c', '#8b4e24', 1.6);
+        if (bowColour) at(16, -14, .28, 0, () => bow(bowColour));
+        glint(-28, -22, .6, '#fffce0');
+        glint(34, -20, .7, '#fffce0');
+      }
+    });
+  }
+
+  function pipAtGate(bowColour, mirror, wag) {
+    at(504, 304, 1, 0, () => {
+      oval(0, 14, 46, 7, '#4d2b2b55');
+      // Fluffy orange tail wagging gently with the bow tied near its tip
+      at(-36, -6, 1, -.2 + wag * .35, () => {
+        path('M0 0C-34 -8 -44 -48 -20 -58Q-4 -64 4 -44C12 -24 14 -6 0 0Z', wash(-58, 0, '#ffae4c', '#e66c27'), ink, 3.5);
+        path('M-22 -55Q-10 -60 -3 -46Q-14 -42 -22 -55Z', '#fff1cc', null);
+        if (bowColour) at(-24, -44, .46, .25, () => bow(bowColour));
+      });
+      // Body & cream chest
+      path('M-32 10Q-34 -34 0 -36Q34 -34 32 10Z', wash(-36, 10, '#f88f37', '#d85c24'), ink, 3.5);
+      oval(4, -8, 17, 15, '#fff0c8', null);
+      // Head, ears, happy eyes when admiring mirror
+      at(4, -52, 1, mirror ? .1 : 0, () => {
+        path('M-28 -10L-30 -36Q-18 -34 -10 -18Q0 -22 10 -18Q18 -34 30 -36L28 -10C38 22 -38 22 -28 -10Z',
+          wash(-34, 16, '#ff9d3f', '#df6527'), ink, 3.5);
+        oval(0, 4, 21, 12, '#fff2cf', null);
+        if (mirror) {
+          line('M-15 -5Q-10 -12 -5 -5M5 -5Q10 -12 15 -5', ink, 3.2);
+        } else {
+          oval(-11, -5, 4.5, 5.5, '#2b1a22');
+          oval(11, -5, 4.5, 5.5, '#2b1a22');
+          oval(-10, -7, 1.8, 2, '#fff');
+          oval(12, -7, 1.8, 2, '#fff');
+        }
+        oval(0, 2, 4, 3, '#7b2c2a');
+        line('M-6 8Q0 13 6 8', ink, 2.4);
+      });
+    });
   }
 
   function hat(colour, tied, cheer) {
@@ -396,7 +445,7 @@ export function createRibbonScene(canvas) {
   let scene, frame, started, destroyed = false;
   let birdX = 778, from = birdX;
   function draw(now) {
-    const {at: bar, colour, result} = scene;
+    const {at: bar, colour, result, bow: pipBow = null, mirror = false, showPip = false, wag = 0} = scene;
     const t = motion.matches ? 2 : Math.max(0, (now - started) / 1000);
     const tangle = result === 'tangle';
     const happy = result === 'tied' || result === 'song';
@@ -413,6 +462,10 @@ export function createRibbonScene(canvas) {
       : .09 - .3 * sin(PI * step);
     c.drawImage(meadow,0,0,1000,360);
     bramble(5 * Math.tanh((birdX - 220) / 180),tilt,cheer,tangle && t > .33 && t < .44,colour,!tangle);
+    if (showPip || pipBow) {
+      if (showPip || mirror) waterTrough(pipBow, mirror);
+      pipAtGate(pipBow, mirror, wag);
+    }
     if (bar != null) {
       const glow = {red:'#ff6856',blue:'#65c9ff',gold:'#ffdc5f'}[colour] || cream;
       light(target,325,51,glow + 'b0');

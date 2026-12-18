@@ -1,0 +1,57 @@
+{
+  "inventory_id": "pack-151",
+  "spec": "docs/specs/151-meadow-comes-back.md",
+  "pins": {
+    "main": "2f03f7be78d094cb668219be70e11b3aa0267d1e",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "verdict": "fold",
+  "slice": "Act I S3 The Meadow Comes Back at marsh (Hob Pennick's flooded water-meadow beside Old marsh: 100-square survey regrowth, decomposers, meadow food web, human stewardship)",
+  "world_home": "marsh",
+  "families": [
+    "S3-I",
+    "S2-I"
+  ],
+  "topic_ids": [
+    "mt_0ajzcoKAKw",
+    "mt_7e-lG7YOWa",
+    "mt_BOG5zRYtQz",
+    "mt_M7XhBBzYof",
+    "mt_Sa48W7KXB5",
+    "mt_URTJbS3hhs",
+    "mt_Wyd-l-6H7G",
+    "mt_YB0qF5KX9C",
+    "mt_cM8YS6NXqi",
+    "mt_oB-L8EVdIP",
+    "mt_uVaS12lN1i",
+    "mt_xSs0xAd6i1",
+    "mt_zexbopQjG0"
+  ],
+  "five_tests": {
+    "need": {
+      "status": "met",
+      "evidence": "Hob's flooded water-meadow sits under mud with a fallen willow, so the explorer tracks five recovery visits to separate living, dead, and never-alive items, map food webs, and close the decomposer loop.",
+      "path": "docs/specs/151-meadow-comes-back.md"
+    },
+    "handle": {
+      "status": "met",
+      "evidence": "Tap five visit tabs on 100-square survey plots, sort ten meadow cards into Living/Dead/Never Alive trays, draw food-to-eater web arrows with What if? ripple highlighting, and close an eight-card decomposer ring.",
+      "path": "docs/specs/151-meadow-comes-back.md"
+    },
+    "demonstration": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no built world slice yet supplies an optional worked example preserving the child's draft per Spec 666."
+    },
+    "different_use": {
+      "status": "missing",
+      "evidence": "Proposal pack only; companion world slice at marsh and revisits (Act II, Act IV) are not yet built."
+    },
+    "lasts": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no marsh world persistence or next-day neighbour reaction is built yet."
+    }
+  },
+  "open_questions": [
+    "Confirm marsh stop placement and Act I entry under carrier 'Observe and record' (planned revisits: Act II, Act III, Act V/VI)."
+  ]
+}

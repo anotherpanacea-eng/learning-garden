@@ -1,5 +1,5 @@
 const copy={
- instruction:'Move a whole sentence with Earlier or Later. More than one order can work for a reader.',
+ instruction:'Use Earlier or Later to move a whole sentence. A reader might follow more than one order.',
  help:'Look at what the photograph itself shows. Read the museum record for a date, use or interpretation. Which sentence says more than this one source can show? Try naming who says it, or naming what is not known.',
  draftWarning:'Draft claim to inspect. This sentence says more than this source supports.',
  carefulNotice:'Careful source wording names what The Met reports or interprets.',

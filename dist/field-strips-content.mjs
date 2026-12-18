@@ -218,7 +218,7 @@ export const fieldStripsSource = {
 
 export const fieldStripsCopy = {
   "invitation": "Shade a first amount. Then take part of that amount. How much of the original field have you taken?",
-  "beforeStart": "After the storm, the orchard keeper is planning small patches within the field. Try a field on this work mat. The frame always shows one whole field.",
+  "beforeStart": "After the storm, the orchard keeper needs small patches. Plan them on this mat. The frame always shows one whole field.",
   "beforeOpen": "These are invented field plans, not measurements or planting advice. Open a plan to begin; you can change it and try the others whenever you like.",
   "cuts": "The equal cuts are already drawn. You choose how many strips and rows to take.",
   "Unsupported root": "This saved Field Strips format cannot be used by this version. Your original data is kept in our notes. Other places remain open.",

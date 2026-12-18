@@ -1,0 +1,34 @@
+{
+  "spec": "docs/specs/672-nile-cards.md",
+  "pins": {
+    "main": "ba15a6ecfd434dea1dccc2b5facea5764021a50e",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "tests": {
+    "need": {
+      "status": "met",
+      "evidence": "Pip mistakes a depiction of hope on an ancient artifact for a witnessed event, so Lucie's desk needs careful source readings.",
+      "path": "dist/world/content/nile-cards.json"
+    },
+    "handle": {
+      "status": "met",
+      "evidence": "Child inspects both Met Nile photographs with the brass glass, tries readings, and arranges comparison strips at Lucie's desk.",
+      "path": "dist/world/nile-cards.mjs"
+    },
+    "demonstration": {
+      "status": "met",
+      "evidence": "On request, Lucie demonstrates revising a label's certainty (dist/world/nile-cards.mjs) without replacing the child's own readings or strips.",
+      "path": "dist/world/nile-cards.mjs"
+    },
+    "different_use": {
+      "status": "met",
+      "evidence": "Spec 672 pairs two distinct ancient objects (sporting boat model and papyrus scroll) plus return strips on revisit in dist/world/nile-cards.mjs.",
+      "path": "dist/world/nile-cards.mjs"
+    },
+    "lasts": {
+      "status": "met",
+      "evidence": "story.nile persists in dist/world/first-page-core.mjs and changes Lucie's desk on return with her revised label and return strips (dist/world/nile-cards.mjs).",
+      "path": "dist/world/nile-cards.mjs"
+    }
+  }
+}

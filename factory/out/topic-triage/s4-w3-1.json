@@ -1,0 +1,297 @@
+{
+  "order": "TOPIC-TRIAGE-s4-w3-1",
+  "fleet": "LG-101",
+  "pins": {
+    "main": "d1e92c3e62353cf0892c888833f8979473f58a6c",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "review": "Opus proposal with Codex reconciliation against the pinned game. Later builds may change fit. Family suggests placement only.",
+  "fit": "2 close reuse with new content, 1 extra rule or evidence needed, 0 defer. No credit or prerequisites for play.",
+  "open_questions": [
+    "Which S4 proposals should be tested with actual sources and a new use on return?"
+  ],
+  "rows": [
+    {
+      "topic_id": "mt_4bJiGiMPmy",
+      "name": "Coasts & Beaches",
+      "place": null,
+      "character": "Unassigned",
+      "family": "S4-I",
+      "fit": 0,
+      "hard": [],
+      "soft": [],
+      "reason": "Léon’s bell boat has no coastline comparison. Revisit with sourced shore profiles at the proposed S4-E4 quay."
+    },
+    {
+      "topic_id": "mt_ytUG3yjCYt",
+      "name": "Ocean Animal Variety",
+      "place": "paris",
+      "character": "Lucie",
+      "family": "S4-I",
+      "fit": 1,
+      "hard": [],
+      "soft": [],
+      "reason": "Reuse the Nile glass and its several detail targets on a credited ocean image. Add a comparison linking visible features to named animal groups."
+    },
+    {
+      "topic_id": "mt_l6OpmOKMuT",
+      "name": "Ocean Food Chains",
+      "place": null,
+      "character": "Unassigned",
+      "family": "S4-II",
+      "fit": 0,
+      "hard": [],
+      "soft": [
+        "mt_m31_gPS8F1",
+        "mt_ytUG3yjCYt"
+      ],
+      "reason": "Ordering stage cues does not show energy transfer. Revisit with verified feeding links and directional arrows in the proposed S4-E4."
+    },
+    {
+      "topic_id": "mt_w2u9bXP9n7",
+      "name": "Rock Pool Habitats",
+      "place": "marsh",
+      "character": "Unassigned",
+      "family": "S4-I",
+      "fit": 1,
+      "hard": [],
+      "soft": [
+        "mt_4bJiGiMPmy",
+        "mt_ytUG3yjCYt"
+      ],
+      "reason": "Inspect marsh water levels. Add content on pools that rise and fall and a survival rule, labelling the fictional marsh separately from real shore facts."
+    },
+    {
+      "topic_id": "mt_mRCPP_Ab2W",
+      "name": "Whales & Dolphins Are Mammals",
+      "place": null,
+      "character": "Unassigned",
+      "family": "S4-I",
+      "fit": 0,
+      "hard": [],
+      "soft": [
+        "mt_ytUG3yjCYt"
+      ],
+      "reason": "Sorting animals by breathing and feeding needs an identification action. Borrowed Sorter is Library-only code, so revisit this in the Library."
+    },
+    {
+      "topic_id": "mt_oAg79ju344",
+      "name": "What Is the Ocean?",
+      "place": null,
+      "character": "Unassigned",
+      "family": "S4-I",
+      "fit": 0,
+      "hard": [],
+      "soft": [],
+      "reason": "Combining at the cauldron gives only a weak salt-water link. Revisit at ferry after the deferred globe prop is built."
+    },
+    {
+      "topic_id": "mt_m31_gPS8F1",
+      "name": "What Ocean Animals Need",
+      "place": null,
+      "character": "Unassigned",
+      "family": "S4-I",
+      "fit": 0,
+      "hard": [],
+      "soft": [
+        "mt_oAg79ju344"
+      ],
+      "reason": "No action matches animals to their food, shelter and conditions. Revisit at farm beside Dot's garden book once such an action is specified."
+    },
+    {
+      "topic_id": "mt__aHSZTm5k5",
+      "name": "Classifying Ocean Animals",
+      "place": null,
+      "character": "Unassigned",
+      "family": "S4-II",
+      "fit": 0,
+      "hard": [
+        "mt_mRCPP_Ab2W",
+        "mt_ytUG3yjCYt"
+      ],
+      "soft": [],
+      "reason": "Grouping by body features needs an identification key, which is not built. Revisit with item five in the Library."
+    },
+    {
+      "topic_id": "mt_AxGPeVRm__",
+      "name": "Coral Reefs",
+      "place": null,
+      "character": "Unassigned",
+      "family": "S4-II",
+      "fit": 0,
+      "hard": [
+        "mt_m31_gPS8F1",
+        "mt_ytUG3yjCYt"
+      ],
+      "soft": [
+        "mt_w2u9bXP9n7"
+      ],
+      "reason": "No reef-building or habitat-comparison action exists. Revisit at cafe only after the unbuilt S4-E2 backdrop proposal lands."
+    },
+    {
+      "topic_id": "mt_9EoS35vaYB",
+      "name": "Ocean Animal Adaptations",
+      "place": "paris",
+      "character": "Lucie",
+      "family": "S4-II",
+      "fit": 1,
+      "hard": [
+        "mt_m31_gPS8F1",
+        "mt_ytUG3yjCYt"
+      ],
+      "soft": [],
+      "reason": "Use Lucie's glass on sourced animal prints to find body features. Add a rule that links each feature to its environment."
+    },
+    {
+      "topic_id": "mt_sQpIV0-qY7",
+      "name": "Ocean Depth Zones",
+      "place": null,
+      "character": "Unassigned",
+      "family": "S4-II",
+      "fit": 0,
+      "hard": [
+        "mt_oAg79ju344",
+        "mt_ytUG3yjCYt"
+      ],
+      "soft": [],
+      "reason": "Lamp position cannot represent light absorbed in water. Revisit with sourced ocean depth and light profiles at the proposed S4-E4."
+    },
+    {
+      "topic_id": "mt_OnV_DTp5i8",
+      "name": "Ocean Food Webs",
+      "place": null,
+      "character": "Unassigned",
+      "family": "S4-II",
+      "fit": 0,
+      "hard": [
+        "mt_l6OpmOKMuT"
+      ],
+      "soft": [
+        "mt__aHSZTm5k5"
+      ],
+      "reason": "No action models branching feeding links or removal of a species. Revisit with the proposed S4-E5 web boards."
+    },
+    {
+      "topic_id": "mt_8QOeG3CuKc",
+      "name": "The Five Oceans",
+      "place": null,
+      "character": "Unassigned",
+      "family": "S4-II",
+      "fit": 0,
+      "hard": [
+        "mt_oAg79ju344"
+      ],
+      "soft": [
+        "mt_nRF_VRntrW"
+      ],
+      "reason": "Naming oceans on a map needs the globe, which is an unbuilt prop deferred at ferry. Revisit at ferry once the globe is built."
+    },
+    {
+      "topic_id": "mt_yxL1v4LuqR",
+      "name": "The Ocean Floor",
+      "place": "mill",
+      "character": "Unassigned",
+      "family": "S4-V",
+      "fit": 1,
+      "hard": [
+        "mt_oAg79ju344"
+      ],
+      "soft": [
+        "mt_sQpIV0-qY7"
+      ],
+      "reason": "Compare a length with a gap at mill. Add a vertical scale and verified depth and height figures with cited sources."
+    },
+    {
+      "topic_id": "mt_kCSy3Lsgme",
+      "name": "Tides, Waves & Currents",
+      "place": null,
+      "character": "Unassigned",
+      "family": "S4-IV",
+      "fit": 0,
+      "hard": [
+        "mt_4bJiGiMPmy",
+        "mt_oAg79ju344"
+      ],
+      "soft": [],
+      "reason": "A fictional marsh level does not distinguish tides, waves and currents. Revisit in the Library with recorded coastal observations and a tide model."
+    },
+    {
+      "topic_id": "mt_dRCnJEIwk4",
+      "name": "Deep-Sea Creatures",
+      "place": null,
+      "character": "Unassigned",
+      "family": "S4-V",
+      "fit": 0,
+      "hard": [
+        "mt_9EoS35vaYB",
+        "mt_sQpIV0-qY7"
+      ],
+      "soft": [
+        "mt_yxL1v4LuqR"
+      ],
+      "reason": "No action represents pressure, vents or light produced by organisms. Revisit alongside a sourced ocean depth profile in the Library."
+    },
+    {
+      "topic_id": "mt_1m5ItPiwUK",
+      "name": "Exploring the Ocean",
+      "place": "paris",
+      "character": "Lucie",
+      "family": "S4-III",
+      "fit": 1,
+      "hard": [
+        "mt_dRCnJEIwk4",
+        "mt_yxL1v4LuqR"
+      ],
+      "soft": [],
+      "reason": "Inspect an expedition print and revise a label as at the Nile desk. Add verified provenance and a contrasting account."
+    },
+    {
+      "topic_id": "mt_Te-ulgYMUd",
+      "name": "Ocean Animal Migrations",
+      "place": "farm",
+      "character": "Dot",
+      "family": "S4-II",
+      "fit": 1,
+      "hard": [
+        "mt_8QOeG3CuKc",
+        "mt_9EoS35vaYB"
+      ],
+      "soft": [
+        "mt_bK84sPehyP",
+        "mt_OnV_DTp5i8"
+      ],
+      "reason": "Read Dot’s supplied seasonal counts. Add dated ocean sightings at several sites and a way to link movement to feeding opportunities."
+    },
+    {
+      "topic_id": "mt_w4OYcWJs6H",
+      "name": "Ocean Ecosystems",
+      "place": null,
+      "character": "Unassigned",
+      "family": "S4-IV",
+      "fit": 0,
+      "hard": [
+        "mt_OnV_DTp5i8",
+        "mt_sQpIV0-qY7"
+      ],
+      "soft": [
+        "mt_Wyd-l-6H7G"
+      ],
+      "reason": "Living and non-living factors acting on each other need a systems action that no current carrier provides. Revisit at cafe after the food-web work."
+    },
+    {
+      "topic_id": "mt_J6uccv2Bo4",
+      "name": "Ocean Pollution & Harm",
+      "place": null,
+      "character": "Unassigned",
+      "family": "S4-IV",
+      "fit": 0,
+      "hard": [
+        "mt_w4OYcWJs6H"
+      ],
+      "soft": [
+        "mt_OnV_DTp5i8"
+      ],
+      "reason": "Comparing harms and interventions needs evidence from two accounts. Revisit at cafe after the proposed Act IV stage-control test."
+    }
+  ]
+}

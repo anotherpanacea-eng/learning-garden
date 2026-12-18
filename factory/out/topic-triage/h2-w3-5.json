@@ -1,0 +1,60 @@
+{
+  "order": "TOPIC-TRIAGE-h2-w3-5",
+  "fleet": "LG-101",
+  "pins": {
+    "main": "d1e92c3e62353cf0892c888833f8979473f58a6c",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "review": "Neon High proposal with Codex reconciliation against the pinned game. Later builds may change fit. Family suggests placement only.",
+  "fit": "2 close reuse with new content, 1 extra rule or evidence needed, 0 defer. No credit or prerequisites for play.",
+  "open_questions": [
+    "Which H2 proposals should be tested with actual sources and a new use on return?"
+  ],
+  "rows": [
+    {
+      "topic_id": "mt_rf23aL6KwH",
+      "name": "Printing Press & Renaissance",
+      "place": "paris",
+      "character": "Lucie",
+      "family": "H2-V",
+      "fit": 1,
+      "hard": [
+        "mt_pitjUcaAdy"
+      ],
+      "soft": [
+        "mt_UMOjbmLcbM"
+      ],
+      "reason": "Move Lucie's glass and bookmark a print; add missing reviewed primary sources, timeline dates, and a rule comparing manuscripts and prints."
+    },
+    {
+      "topic_id": "mt_UMOjbmLcbM",
+      "name": "Towns & Trade",
+      "place": null,
+      "character": "Unassigned",
+      "family": "H2-III",
+      "fit": 0,
+      "hard": [
+        "mt_bjlY5TE1y-"
+      ],
+      "soft": [
+        "mt_Zy-CKUkq34"
+      ],
+      "reason": "No playable action models guilds, urban growth, or charter governance, and reviewed primary sources are missing; revisit in a specialist Library history activity."
+    },
+    {
+      "topic_id": "mt_uuB3owTqNY",
+      "name": "Women in the Middle Ages",
+      "place": null,
+      "character": "Unassigned",
+      "family": "H2-II",
+      "fit": 0,
+      "hard": [
+        "mt_bjlY5TE1y-"
+      ],
+      "soft": [
+        "mt_LuwHnQItF_"
+      ],
+      "reason": "No playable action compares accounts of medieval social roles or biographies, and reviewed primary sources are missing; revisit in a Library history activity."
+    }
+  ]
+}

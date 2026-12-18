@@ -13,7 +13,7 @@ const source = deepFreeze({
   "format": 1,
   "id": "endings-shelf-1",
   "story": {
-    "hook": "The librarian writes to the library in Vadoalto. Long words, careful endings. Dot will not let it go out with a slip.",
+    "hook": "The librarian is writing to Vadoalto’s library. “Will you check the ends of these long words for me?” asks Dot.",
     "short": [
       "The librarian writes a letter full of long words. You check the endings before Dot puts it in the post bag."
     ],

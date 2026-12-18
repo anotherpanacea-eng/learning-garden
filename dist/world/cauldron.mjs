@@ -15,6 +15,8 @@ import {paintMending} from './barn-picture.mjs';
 import {createReader, localVoice, requestWords} from './narration.mjs';
 import {guideCues} from './guide-voice.mjs';
 import {attachValley} from './valley.mjs';
+import {attachDialogue} from './dialogue-ui.mjs';
+import {attachCutscene} from './cutscene-ui.mjs';
 
 const byId = id => document.getElementById(id);
 const names = {barn: 'barn', shopA: 'first shop', cottage: 'cottage', shopB: 'second shop', boat: 'boat'};
@@ -187,13 +189,20 @@ function choice(text, label, action) {
   return button;
 }
 
+function ingredientAmount(item, count) {
+  return count + ' ' + INGREDIENTS[item][count === 1 ? 'name' : 'many'];
+}
+
 function showRecipe(scene, element, recipe, round) {
   const items = Object.entries(recipe.items).map(([item, count]) => {
     const picture = document.createElement('span');
     const ingredient = INGREDIENTS[item];
     for (let i = 0; i < count; i++) picture.append(stamp(scene, item, ingredient.icon));
+    const label = document.createElement('b');
+    label.textContent = ingredientAmount(item, count);
+    picture.append(label);
     picture.setAttribute('role', 'img');
-    picture.setAttribute('aria-label', `${count} ${count === 1 ? ingredient.name : ingredient.many} needed, ${round.bag[item] ?? 0} in the bag`);
+    picture.setAttribute('aria-label', `${label.textContent} needed, ${round.bag[item] ?? 0} in the bag`);
     return picture;
   });
   const water = document.createElement('span');
@@ -201,6 +210,11 @@ function showRecipe(scene, element, recipe, round) {
   water.className = 'jug-row';
   water.setAttribute('role', 'img');
   showWater(water, ...recipe.water);
+  // Keep the request in its own units, even if the measuring jug has finer marks.
+  const label = document.createElement('b');
+  const fraction = recipe.water.join('/');
+  label.textContent = fraction === '1/2' ? 'Half a jug' : fraction + ' jug';
+  water.append(label);
   element.replaceChildren(...items, water);
 }
 
@@ -237,7 +251,7 @@ function stepWords(step, spoken) {
     case 'visit': return `Someone at the ${place} needs help. Go and talk to them.`;
     case 'gather': {
       if (spoken) return `For the ${place} potion, find these. ${countedNames(step.missing)}`;
-      const list = step.missing.map(({item, count}) => INGREDIENTS[item].icon.repeat(count)).join(' ');
+      const list = step.missing.map(({item, count}) => INGREDIENTS[item].icon + ' ' + ingredientAmount(item, count)).join(', ');
       return `Find ${list} for the ${place} potion.`;
     }
     case 'mix': return `You have everything! Mix the potion at the cauldron${spoken ? '' : ' 🥣'}.`;
@@ -515,6 +529,8 @@ export function attachCauldron(scene) {
     return true;
   }
 
+  const cutsceneOwnedActors = new Set();
+
   function setNearby(hero, autoPick = false) {
     day?.nearby();
     let best = reach;
@@ -523,7 +539,7 @@ export function attachCauldron(scene) {
       if (!actor.marker.visible) continue;
       const distance = Math.hypot(actor.x - hero.x, actor.y - hero.y);
       // Leave the feet on the action point. Give the two figures room to meet.
-      if (!actor.moored) {
+      if (!actor.moored && !cutsceneOwnedActors.has(actor.id)) {
         const side = actor.id === 'coven' || actor.id === 'library' ? -1 : 1;
         const gap = Math.max(0, 1 - distance / 45);
         actor.marker.x = actor.x + side * gap * 37;
@@ -585,8 +601,8 @@ export function attachCauldron(scene) {
     }
     reader.stop(requestStatus);
     const caught = event === 'catch';
-    aside.textContent = caught ? 'Plink! “My nose is saved!”' :
-      '“Ah… AH… CHOO! That’s my nose!”';
+    aside.textContent = caught ? 'Plink! “My nose thanks you.”' :
+      '“Ah… AH… CHOO! Right up my nose!”';
     if (muted) return;
     const soundDrop = () => {
       if (!request.open || drip.hidden || document.hidden) return;
@@ -599,6 +615,7 @@ export function attachCauldron(scene) {
     }
   }
   byId('pip-nose').onclick = () => splash('sneeze');
+  byId('pip-jug').onclick = () => day.jug.open('leak');
   byId('pip-bucket').onclick = () => splash('catch');
   hear.addEventListener('click', quietDrip);
   window.addEventListener('pagehide', quietDrip);
@@ -628,7 +645,125 @@ export function attachCauldron(scene) {
   const spell = byId('cast-spell');
   spell.addEventListener('click', () => theatre.open(round.school));
   const breakfast = attachBreakfast({playSound, stopNotes, stopHearing});
-  const showShopToy = attachClockwork({playSound, stopNotes, stopHearing});
+  // Spec 675: pass lazy farm callbacks because `const farms` is declared later in this scope.
+  const showShopToy = attachClockwork({
+    playSound, stopNotes, stopHearing, round,
+    save: () => farms.changed(),
+    isTemporary: () => farms.temporary,
+  });
+  const dialogue = attachDialogue({
+    read,
+    stopHearing,
+    onEvent(ev) {
+      if (ev === 'open.barn_request' && request.open) {
+        const target = !byId('barn-pictures').hidden ? byId('barn-pictures') : byId('close-request');
+        target.focus({preventScroll: true});
+        return true;
+      }
+      return false;
+    },
+  });
+  const cutsceneStage = (() => {
+    let walkRaf = 0;
+    const savedActorPos = new Map();
+    const reactingActors = new Set();
+    let savedCameraFollow = null;
+    const cueMap = {
+      chime: () => playSound(660, 880, .18, 'pluck'),
+      supper_bell: () => playSound(523, 784, .22, 'pluck'),
+      cheer: () => playSound(587, 880, .2, 'peep'),
+    };
+    function resolveMarker(name, markersDoc) {
+      const def = markersDoc?.markers?.[name];
+      if (def?.relativeTo === 'valley.barn.position') {
+        return {x: valley.barn.position.x + (def.dx ?? 0), y: valley.barn.position.y + (def.dy ?? 0)};
+      }
+      const mapMarker = scene.farm?.markers?.[name];
+      if (mapMarker) return {x: mapMarker.x, y: mapMarker.y};
+      return null;
+    }
+    function stopWalk() {
+      if (walkRaf) { cancelAnimationFrame(walkRaf); walkRaf = 0; }
+    }
+    return {
+      resolveMarker,
+      camera(name, pt, ms) {
+        const cam = scene.cameras?.main;
+        if (!cam || !pt) return;
+        if (!savedCameraFollow) {
+          savedCameraFollow = {
+            roundPixels: cam.roundPixels ?? true,
+            lerpX: cam.lerp?.x ?? 1,
+            lerpY: cam.lerp?.y ?? 1,
+            offsetX: cam.followOffset?.x ?? 0,
+            offsetY: cam.followOffset?.y ?? 0,
+          };
+        }
+        if (ms <= 0 || typeof cam.pan !== 'function') cam.centerOn?.(pt.x, pt.y);
+        else cam.pan(pt.x, pt.y, ms, 'Sine.easeInOut', true);
+      },
+      walk(actorId, toName, pt, ms) {
+        stopWalk();
+        const actor = actors.find(a => a.id === actorId);
+        if (!actor?.marker || !pt) return;
+        cutsceneOwnedActors.add(actorId);
+        if (!savedActorPos.has(actorId)) savedActorPos.set(actorId, {x: actor.marker.x, y: actor.marker.y});
+        if (ms <= 0) {
+          actor.marker.setPosition?.(pt.x, pt.y);
+          return;
+        }
+        const startX = actor.marker.x, startY = actor.marker.y;
+        const t0 = performance.now();
+        const tick = now => {
+          const p = Math.min(1, (now - t0) / ms);
+          actor.marker.setPosition?.(startX + (pt.x - startX) * p, startY + (pt.y - startY) * p);
+          if (p < 1) walkRaf = requestAnimationFrame(tick);
+          else walkRaf = 0;
+        };
+        walkRaf = requestAnimationFrame(tick);
+      },
+      react(actorId) {
+        reactingActors.add(actorId);
+        actors.find(a => a.id === actorId)?.cheer?.();
+      },
+      sound(cue) {
+        if (muted) return;
+        (cueMap[cue] ?? (() => playSound(580)))();
+      },
+      cancel() {
+        stopWalk();
+        for (const [actorId, pos] of savedActorPos.entries()) {
+          actors.find(a => a.id === actorId)?.marker?.setPosition?.(pos.x, pos.y);
+        }
+        savedActorPos.clear();
+        for (const actorId of reactingActors) {
+          actors.find(a => a.id === actorId)?.settle?.();
+        }
+        reactingActors.clear();
+        cutsceneOwnedActors.clear();
+        const cam = scene.cameras?.main;
+        if (savedCameraFollow && scene.hero && cam?.startFollow) {
+          cam.panEffect?.reset?.();
+          const f = savedCameraFollow;
+          cam.startFollow(scene.hero, f.roundPixels, f.lerpX, f.lerpY);
+          cam.setFollowOffset?.(f.offsetX, f.offsetY);
+        }
+        savedCameraFollow = null;
+      },
+    };
+  })();
+  const cutscene = attachCutscene({
+    read,
+    stopHearing,
+    playSound,
+    reducedMotion: () => scene.still.matches,
+    stage: cutsceneStage,
+  });
+  byId('barn-talk').addEventListener('click', () => {
+    if (!request.open || requestId !== 'barn') return;
+    cutscene.skip();
+    void dialogue.open('./content/dialogue/barn.ink.json', round, {opener: byId('barn-talk')});
+  });
 
   function renderRequest() {
     if (!requestId) return;
@@ -667,6 +802,7 @@ export function attachCauldron(scene) {
     byId('barn-pictures').hidden = mended || Boolean(decision);
     byId('barn-pictures').setAttribute('aria-label', `The ${names[requestId]} recipe`);
     if (!mended) showRecipe(scene, byId('barn-pictures'), site.recipe, round);
+    byId('barn-talk').hidden = requestId !== 'barn' || Boolean(decision);
     byId('help-neighbour').hidden = mended || Boolean(decision) || round.potion || round.job !== requestId;
     hear.hidden = mended || Boolean(decision);
     byId('deliver-potion').hidden = mended || Boolean(decision) || !round.potion || round.job !== requestId;
@@ -989,6 +1125,11 @@ export function attachCauldron(scene) {
     if (requestId === 'barn') {
       day.refresh();
       showBarn(1300, previous);
+      if (!repaint) {
+        void cutscene.play('./content/cutscenes/barn-mended.json', {
+          onDone: () => { if (request.open) byId('close-request').focus({preventScroll: true}); },
+        });
+      }
     }
     if (requestId !== 'boat') byId('barn-title').textContent = text;
     byId('barn-result').classList.add('confirmed');
@@ -1009,6 +1150,8 @@ export function attachCauldron(scene) {
 
   function beginRepair(repaint) {
     stopHearing();
+    dialogue.close({returnFocus: false});
+    cutscene.skip();
     describe(byId('barn-result'), '');
     decision = {repaint, colour: null, business: null};
     if (siteById[requestId].kind === 'boat') {
@@ -1056,9 +1199,23 @@ export function attachCauldron(scene) {
   panel.querySelector('form').addEventListener('submit', closeMixing);
   panel.addEventListener('cancel', closeMixing);
   request.querySelector('form').addEventListener('submit', stopHearing);
-  request.addEventListener('cancel', stopHearing);
+  request.addEventListener('cancel', e => {
+    if (dialogue.openState) {
+      e.preventDefault();
+      dialogue.close({returnFocus: true});
+      return;
+    }
+    if (cutscene.playing) {
+      e.preventDefault();
+      cutscene.skip();
+      return;
+    }
+    stopHearing();
+  });
   request.addEventListener('close', () => {
     if (request.open) return;
+    dialogue.close({returnFocus: false});
+    cutscene.skip();
     // Wait until the dialog is out of the way before the neighbour waves.
     if (byId('barn-result').classList.contains('confirmed')) {
       actors.find(actor => actor.id === requestId)?.cheer?.();
@@ -1175,6 +1332,8 @@ export function attachCauldron(scene) {
     breakfast.offer(false);
     sky.reset();
     theatre.reset();
+    dialogue.close({returnFocus: false});
+    cutscene.skip();
     stopHearing();
     cancelDrag();
     // Another farm (or a fresh visit) starts its own guide: no request opened yet.

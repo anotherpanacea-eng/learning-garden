@@ -1,0 +1,55 @@
+{
+  "inventory_id": "pack-257",
+  "spec": "docs/specs/257-reshelving-the-library.md",
+  "pins": {
+    "main": "2f03f7be78d094cb668219be70e11b3aa0267d1e",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "verdict": "fold",
+  "slice": "Act I/II E1/E3 Re-shelving the Library at cafe (adapts #library/shelves beside Willowbank's Library door: book roles/parts, main topics, note tables, linking words, author purpose)",
+  "world_home": "cafe",
+  "families": [
+    "E3-I",
+    "E1-I"
+  ],
+  "topic_ids": [
+    "mt_1KCwbGvm1F",
+    "mt_OltpfaX7l6",
+    "mt_QCWWmDMYZR",
+    "mt_VEwM7ClYYE",
+    "mt_XeMZdf2Y9W",
+    "mt_ZhUuT__i2H",
+    "mt_aFvsj35QzC",
+    "mt_gZIo5oiBMt",
+    "mt_mLPEMpYb_R",
+    "mt_sMAcZW6vWM",
+    "mt_w4wKFP3jud"
+  ],
+  "five_tests": {
+    "need": {
+      "status": "met",
+      "evidence": "Unpacking damp books beside the Library door lets young readers learn what title pages, tables of contents, glossaries, and indexes do, pull main topics and short table notes, trace cause links, and spot an author's purpose.",
+      "path": "docs/specs/257-reshelving-the-library.md"
+    },
+    "handle": {
+      "status": "met",
+      "evidence": "Sort seven covers onto story/poem/fact shelves identifying author vs illustrator, tap structural parts inside turnable sample books, match key details to main topics, place supplied note cards in tables, and hunt order/cause link words.",
+      "path": "docs/specs/257-reshelving-the-library.md"
+    },
+    "demonstration": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no built world slice yet supplies an optional worked example preserving the child's draft per Spec 666."
+    },
+    "different_use": {
+      "status": "missing",
+      "evidence": "Proposal pack only; companion world slice at cafe and revisits (Act II) are not yet built."
+    },
+    "lasts": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no cafe world persistence or next-day neighbour reaction is built yet."
+    }
+  },
+  "open_questions": [
+    "Adapts standalone #library/shelves onto Willowbank (cafe) beside the Library door entrance; confirm Act I/II entry under carrier 'Inspect a source' (planned revisits: Act II)."
+  ]
+}

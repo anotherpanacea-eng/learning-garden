@@ -1,0 +1,591 @@
+{
+ "order": "TOPIC-TRIAGE-l3-batch-1",
+ "fleet": "fleet-coordination#2012",
+ "pins": {
+  "main": "e369ed7765f78856ec2e188baf0de0795df2e47e",
+  "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+ },
+ "review": "Claude Opus pass for independent Codex review. Candidate homes only. Hard edges need support before a coverage claim. Soft edges are suggestions. Neither restricts access. Strictly fictional and unscored. The owner has ruled that feelings topics may appear on screen if handled gently, so this revision brings the weave's in-world topics on screen. Gently means: a feelings moment belongs to an invented neighbour first, usually Pip; the player may join in (breathe along, offer a word for Pip, look back through the storybook) or skip; nothing asks the player to say, pick or type how they feel; nothing is recorded, checked or used to infer empathy, kindness or any trait; no household or family data. The weave's family-companion topics stay off screen, as the weave proposes, and topics that would need real groups or lives stay under I3. map repeats the merged L1-L3 story weave's proposed act and beat for comparison; it is not a placement decision.",
+ "fit": "0 close reuse, 15 partial fit, 15 no suitable action identified. Family is an authoring suggestion.",
+ "open_questions": [
+  "Several partial fits reuse one line (Bramble going pink, Ember's birthday mentions). Is one neighbour moment enough to carry more than one topic, or should each topic get its own?",
+  "The story weave puts stereotypes, prejudice and different lives into Act III neighbour scenes. I3 forbids allegorising real-world inequality onto animals. Should those rows stay off screen, as this pass recommends?"
+ ],
+ "remaining": "L3 batch 1 of 3: the 15 Emotional Literacy and 15 Empathy & Social Awareness IDs, grouped by Marble domain, from the 88 L3 IDs in the I4 remainder at the main pin. Batches 2 and 3 hold Friendship & Cooperation with Responsible Decision-Making (34), and Self-Awareness with Self-Regulation & Resilience (24). No L3 prerequisite has support, so every chain is incomplete or has no hard prerequisite.",
+ "rows": [
+  {
+   "topic_id": "mt_9Y5-GjF2B0",
+   "name": "Triggers and Causes of Feelings",
+   "place": "cafe",
+   "character": "Pip",
+   "family": "L3-I",
+   "fit": 1,
+   "hard": [],
+   "soft": [
+    "mt_ggcamLzXAy"
+   ],
+   "chain": "no hard prerequisite",
+   "map": "Act I · L3_story",
+   "action": "The orchard keeper looks down for the extra apple. “Oh. You've eaten it.” Ask what happened just before she said it.",
+   "reuse": "Partial. A reply on the existing tale: an event, then a neighbour's reaction. The player's own triggers stay off screen.",
+   "source": "dist/world/content/orchard.json (apples trade)",
+   "question": null
+  },
+  {
+   "topic_id": "mt_E5ju6kQSu3",
+   "name": "Hidden and Masked Feelings",
+   "place": "cafe",
+   "character": "Bramble",
+   "family": "L3-III",
+   "fit": 1,
+   "hard": [
+    "mt_kvrvpQris4"
+   ],
+   "soft": [
+    "mt_rymBfJmvFl"
+   ],
+   "chain": "missing immediate prerequisite",
+   "map": "Act III · L3_story",
+   "action": "At Ember's birthday Bramble goes a bit pink, says she just likes the colours on the ribbons, then adds “Mostly.” Ask whether her words tell the whole story.",
+   "reuse": "Partial. Prompt only on the existing tale. Never ask the player about hiding their own feelings.",
+   "source": "dist/world/content/birthday.json (tale)",
+   "question": null
+  },
+  {
+   "topic_id": "mt_KA5j5OeGvw",
+   "name": "Emotions and Decision-Making",
+   "place": null,
+   "character": null,
+   "family": "L3-IV",
+   "fit": 0,
+   "hard": [
+    "mt_Ytd8XC3eQr"
+   ],
+   "soft": [
+    "mt_RhntJz7p_6"
+   ],
+   "chain": "missing immediate prerequisite",
+   "map": "Act IV · L3_story",
+   "action": "No neighbour makes a choice in a strong mood and then a different one when calm.",
+   "reuse": "Unsuitable today. A fictional before-and-after would be new story, not a reprice.",
+   "source": "factory/out/investigate/L1-L3-story-weave.md",
+   "question": "Could the Act IV Meeting show a neighbour change a hasty vote after a pause, without asking the player to?"
+  },
+  {
+   "topic_id": "mt_LhkP_KKIRS",
+   "name": "Naming Basic Emotions",
+   "place": "farm",
+   "character": "Pip",
+   "family": "L3-I",
+   "fit": 1,
+   "hard": [],
+   "soft": [],
+   "chain": "no hard prerequisite",
+   "map": "Act I · L3_story",
+   "action": "In Ask around, Ember stands on a stool trying on a napkin crown. Pip could say he thinks she looks excited, and the player may offer another word for Ember or tap on.",
+   "reuse": "Partial. A gentle line on an existing picture. Any word is welcome and none is checked, so it never becomes a face-matching quiz. The Paris feelings question still reminds that a picture only lets us guess.",
+   "source": "dist/world/ask-around.mjs, dist/world/content/first-page.json (visits), dist/world/content/bookstall.json (feelings), dist/world/archive-core.mjs",
+   "question": null
+  },
+  {
+   "topic_id": "mt_MOY_2Cqalz",
+   "name": "Emotion Vocabulary",
+   "place": "cafe",
+   "character": "Ember",
+   "family": "L3-II",
+   "fit": 1,
+   "hard": [
+    "mt_LhkP_KKIRS"
+   ],
+   "soft": [],
+   "chain": "missing immediate prerequisite",
+   "map": "Act II · L3_story",
+   "action": "When a plate is short, the supper guests say “Grumble!” Ask for a better word for how the short guest might feel, with no right answer.",
+   "reuse": "Partial. An open reply after the existing check. Nothing records or checks the word.",
+   "source": "dist/world/content/supper.json, dist/world/supper-core.mjs",
+   "question": null
+  },
+  {
+   "topic_id": "mt_Ytd8XC3eQr",
+   "name": "How Emotions Feel in Your Body",
+   "place": "cafe",
+   "character": "Bramble",
+   "family": "L3-II",
+   "fit": 1,
+   "hard": [
+    "mt_9Y5-GjF2B0"
+   ],
+   "soft": [],
+   "chain": "missing immediate prerequisite",
+   "map": "Act II · L3_story",
+   "action": "Bramble goes a bit pink after telling Pip about her grandmother's knots. Ask what changed in her face before she answered.",
+   "reuse": "Partial. A body signal in a fictional neighbour only. Never ask about the player's body.",
+   "source": "dist/world/content/birthday.json (tale)",
+   "question": null
+  },
+  {
+   "topic_id": "mt_cEQqskOaoo",
+   "name": "Emotional Patterns Over Time",
+   "place": null,
+   "character": "Pip",
+   "family": "L3-V",
+   "fit": 0,
+   "hard": [
+    "mt_KA5j5OeGvw"
+   ],
+   "soft": [
+    "mt_bkMDDstwwG",
+    "mt_H8dEMH_wik",
+    "mt_Jd2aWEUJ9G",
+    "mt_nIl1kKZHsk"
+   ],
+   "chain": "missing immediate prerequisite",
+   "map": "Act V · L3_story",
+   "action": "No scene looks back over a neighbour's moods. In the weave's Act V beat, Pip could notice in his sketchbook that he gets grumbly before supper most days.",
+   "reuse": "Proposed, gently. Pip notices his own pattern aloud. The player is never asked about theirs, and nothing is kept.",
+   "source": "factory/out/investigate/L1-L3-story-weave.md",
+   "question": "Could Pip's Act V sketchbook carry his own small mood notes, with no page for the player's?"
+  },
+  {
+   "topic_id": "mt_dlm3NspUyy",
+   "name": "Mixed and Conflicting Emotions",
+   "place": "cafe",
+   "character": "Ember",
+   "family": "L3-III",
+   "fit": 1,
+   "hard": [
+    "mt_MOY_2Cqalz",
+    "mt_rymBfJmvFl"
+   ],
+   "soft": [],
+   "chain": "missing immediate prerequisite",
+   "map": "Act III · L3_story",
+   "action": "Ember has mentioned her birthday eleven times this week, “By accident”. Ask what two things she might be feeling at once.",
+   "reuse": "Partial. Prompt on the existing arrival line, open-ended and unchecked.",
+   "source": "dist/world/content/birthday.json (arrival)",
+   "question": null
+  },
+  {
+   "topic_id": "mt_gf4RUcACLg",
+   "name": "Brain Science of Emotions",
+   "place": null,
+   "character": null,
+   "family": "L3-V",
+   "fit": 0,
+   "hard": [
+    "mt_KA5j5OeGvw",
+    "mt_Ytd8XC3eQr"
+   ],
+   "soft": [
+    "mt_0VOZSVjo6c"
+   ],
+   "chain": "missing immediate prerequisite",
+   "map": "Act V · L3_family",
+   "action": "No action involves the brain.",
+   "reuse": "Unsuitable. Library reading or a talk with a grown-up.",
+   "source": "factory/out/investigate/L1-L3-story-weave.md",
+   "question": null
+  },
+  {
+   "topic_id": "mt_ggcamLzXAy",
+   "name": "Feelings Change and Differ",
+   "place": "farm",
+   "character": "Pip",
+   "family": "L3-I",
+   "fit": 1,
+   "hard": [],
+   "soft": [
+    "mt_LhkP_KKIRS"
+   ],
+   "chain": "no hard prerequisite",
+   "map": "Act I · L3_story",
+   "action": "In Ask around, the same question gets six different answers: Ember wants a title, the baker keeps bread, Bramble is not sure. Ask why the same knock lands differently at each door.",
+   "reuse": "Partial. A second prompt on the same doors. The Keeper mystery stays unchanged.",
+   "source": "dist/world/ask-around.mjs, dist/world/content/first-page.json (visits)",
+   "question": null
+  },
+  {
+   "topic_id": "mt_kvrvpQris4",
+   "name": "Expressing Feelings with Words",
+   "place": "cafe",
+   "character": "Ember",
+   "family": "L3-I",
+   "fit": 1,
+   "hard": [],
+   "soft": [
+    "mt_9Y5-GjF2B0",
+    "mt_Iwg2diBSyW"
+   ],
+   "chain": "no hard prerequisite",
+   "map": "Act I · L3_story",
+   "action": "When a plate is short, the supper guests say in words how many each one needs. Ask what the guest said instead of grabbing a puff.",
+   "reuse": "Partial. Modelled by neighbours only. The player's own feelings stay off screen.",
+   "source": "dist/world/content/supper.json, dist/world/supper-core.mjs",
+   "question": null
+  },
+  {
+   "topic_id": "mt_mydcMoa8gN",
+   "name": "Emotional Intelligence",
+   "place": null,
+   "character": null,
+   "family": "L3-VI",
+   "fit": 0,
+   "hard": [
+    "mt_cEQqskOaoo",
+    "mt_p-8Hlf6_9k"
+   ],
+   "soft": [],
+   "chain": "missing immediate prerequisite",
+   "map": "Act VI · L3_family",
+   "action": "The topic is a model of the player's own emotional skills.",
+   "reuse": "Unsuitable on screen. Keep it for an optional talk with a grown-up, never recorded.",
+   "source": "factory/out/investigate/L1-L3-story-weave.md",
+   "question": null
+  },
+  {
+   "topic_id": "mt_nIl1kKZHsk",
+   "name": "Culture and Experience Shape Emotions",
+   "place": null,
+   "character": null,
+   "family": "L3-III",
+   "fit": 0,
+   "hard": [
+    "mt_E5ju6kQSu3"
+   ],
+   "soft": [],
+   "chain": "missing immediate prerequisite",
+   "map": "Act III · L3_story",
+   "action": "No neighbour's reaction is linked to where they come from.",
+   "reuse": "Unsuitable today. Real cultures need I3 review. Invented towns must not stand in for real ones.",
+   "source": "factory/out/investigate/I3-far-places-synthesis.md",
+   "question": null
+  },
+  {
+   "topic_id": "mt_p-8Hlf6_9k",
+   "name": "Identity and Belonging in Adolescence",
+   "place": null,
+   "character": null,
+   "family": "L3-VI",
+   "fit": 0,
+   "hard": [
+    "mt_dlm3NspUyy",
+    "mt_gf4RUcACLg",
+    "mt_nIl1kKZHsk"
+   ],
+   "soft": [],
+   "chain": "missing immediate prerequisite",
+   "map": "Act VI · L3_family",
+   "action": "The topic is about the player's own identity.",
+   "reuse": "Unsuitable on screen. Keep it for an optional talk with a grown-up, never recorded.",
+   "source": "factory/out/investigate/L1-L3-story-weave.md",
+   "question": null
+  },
+  {
+   "topic_id": "mt_rymBfJmvFl",
+   "name": "Mild to Strong Emotions",
+   "place": "cafe",
+   "character": "Ember",
+   "family": "L3-II",
+   "fit": 1,
+   "hard": [
+    "mt_LhkP_KKIRS"
+   ],
+   "soft": [],
+   "chain": "missing immediate prerequisite",
+   "map": "Act II · L3_story",
+   "action": "Supper replies already range from “We need two each” to “Grumble!”. The guest's reply could grow from a little peckish to properly grumbly as the gap widens.",
+   "reuse": "Partial. A content change to existing replies. The intensity belongs to a fictional guest and nothing is asked of the player.",
+   "source": "dist/world/content/supper.json, dist/world/supper-core.mjs",
+   "question": null
+  },
+  {
+   "topic_id": "mt_2oswCNuapH",
+   "name": "Stereotypes and Individual Differences",
+   "place": null,
+   "character": null,
+   "family": "L3-III",
+   "fit": 0,
+   "hard": [
+    "mt_a6AYrbb7x4",
+    "mt_S7UTAhptLi"
+   ],
+   "soft": [],
+   "chain": "missing immediate prerequisite",
+   "map": "Act III · L3_story",
+   "action": "The valley's animal neighbours do not belong to human groups.",
+   "reuse": "Unsuitable. I3 forbids allegorising real groups onto animals. Library reading with a grown-up.",
+   "source": "factory/out/investigate/I3-far-places-synthesis.md",
+   "question": null
+  },
+  {
+   "topic_id": "mt_5XLhiqmocP",
+   "name": "Global Citizenship",
+   "place": null,
+   "character": null,
+   "family": "L3-VI",
+   "fit": 0,
+   "hard": [
+    "mt_DkzsZdyaL2",
+    "mt_oqvJJKCJXw",
+    "mt_VA126P6Wp5"
+   ],
+   "soft": [],
+   "chain": "missing immediate prerequisite",
+   "map": "Act VI · L3_family",
+   "action": "No action involves global issues.",
+   "reuse": "Unsuitable on screen. Keep it for an optional talk with a grown-up, never recorded.",
+   "source": "factory/out/investigate/L1-L3-story-weave.md",
+   "question": null
+  },
+  {
+   "topic_id": "mt_9NQEiYLQA3",
+   "name": "Seeing Someone Else's Point of View",
+   "place": "cafe",
+   "character": null,
+   "family": "L3-III",
+   "fit": 1,
+   "hard": [
+    "mt_wzUzVEBqJb"
+   ],
+   "soft": [
+    "mt_a6AYrbb7x4",
+    "mt_MOY_2Cqalz"
+   ],
+   "chain": "missing immediate prerequisite",
+   "map": "Act III · L3_story",
+   "action": "The orchard keeper thinks the low corner is just rainy. The map calls it the Sponge. Ask what each one believes about the same ground.",
+   "reuse": "Partial. Perspective as belief, not feelings. Never ask how the player would feel.",
+   "source": "dist/world/content/orchard.json (apples map)",
+   "question": null
+  },
+  {
+   "topic_id": "mt_DkzsZdyaL2",
+   "name": "The world contains many cultures, traditions",
+   "place": null,
+   "character": "Léon",
+   "family": "L3-III",
+   "fit": 0,
+   "hard": [
+    "mt_S7UTAhptLi"
+   ],
+   "soft": [
+    "mt_mDp-1vlL3R"
+   ],
+   "chain": "missing immediate prerequisite",
+   "map": "Act III · L3_story",
+   "action": "Postcards reach Les Saules, but no action shows a tradition.",
+   "reuse": "Unsuitable today. Real customs need I3 review before Léon's town shows any.",
+   "source": "dist/world/quay-core.mjs, dist/world/quay.mjs, factory/out/investigate/I3-far-places-synthesis.md",
+   "question": null
+  },
+  {
+   "topic_id": "mt_HFN1pGASpZ",
+   "name": "Prejudice and Discrimination",
+   "place": null,
+   "character": null,
+   "family": "L3-IV",
+   "fit": 0,
+   "hard": [
+    "mt_2oswCNuapH",
+    "mt_a6AYrbb7x4"
+   ],
+   "soft": [
+    "mt_yCmYV9ruQu"
+   ],
+   "chain": "missing immediate prerequisite",
+   "map": "Act IV · L3_story",
+   "action": "No neighbour is treated unfairly for who they are.",
+   "reuse": "Unsuitable. I3 forbids allegorising discrimination onto animals. Library reading with a grown-up.",
+   "source": "factory/out/investigate/I3-far-places-synthesis.md",
+   "question": null
+  },
+  {
+   "topic_id": "mt_OJVkWvIaM_",
+   "name": "Similarities & Differences",
+   "place": "farm",
+   "character": "Pip",
+   "family": "L3-II",
+   "fit": 1,
+   "hard": [],
+   "soft": [
+    "mt_wRlf0g2MbB"
+   ],
+   "chain": "no hard prerequisite",
+   "map": "Act II · L3_story",
+   "action": "In Ask around, each neighbour keeps something different: bread, a gate, the letters. Ask what all six still have in common.",
+   "reuse": "Partial. Prompt only. Never ask about the player's family, food or celebrations.",
+   "source": "dist/world/ask-around.mjs, dist/world/content/first-page.json (visits)",
+   "question": null
+  },
+  {
+   "topic_id": "mt_S7UTAhptLi",
+   "name": "Different Lives and Experiences",
+   "place": null,
+   "character": null,
+   "family": "L3-III",
+   "fit": 0,
+   "hard": [
+    "mt_OJVkWvIaM_"
+   ],
+   "soft": [
+    "mt_9NQEiYLQA3",
+    "mt_a6AYrbb7x4"
+   ],
+   "chain": "missing immediate prerequisite",
+   "map": "Act III · L3_story",
+   "action": "No neighbour faces poverty, disability or moving country, and none should stand in for those lives.",
+   "reuse": "Unsuitable. Real lives need attributed sources under I3.",
+   "source": "factory/out/investigate/I3-far-places-synthesis.md",
+   "question": null
+  },
+  {
+   "topic_id": "mt_VA126P6Wp5",
+   "name": "Sympathy Versus Empathy",
+   "place": null,
+   "character": null,
+   "family": "L3-VI",
+   "fit": 0,
+   "hard": [
+    "mt_cOknxrYhwL",
+    "mt_oqvJJKCJXw"
+   ],
+   "soft": [],
+   "chain": "missing immediate prerequisite",
+   "map": "Act VI · L3_family",
+   "action": "No action involves listening to another's account.",
+   "reuse": "Unsuitable on screen. Keep it for an optional talk with a grown-up, never recorded.",
+   "source": "factory/out/investigate/L1-L3-story-weave.md",
+   "question": null
+  },
+  {
+   "topic_id": "mt_a6AYrbb7x4",
+   "name": "Vocabulary: social awareness",
+   "place": null,
+   "character": null,
+   "family": "L3-III",
+   "fit": 0,
+   "hard": [],
+   "soft": [],
+   "chain": "no hard prerequisite",
+   "map": "Act III · L3_story",
+   "action": "No action uses words like bias or equity.",
+   "reuse": "Unsuitable. Vocabulary stays in the Library.",
+   "source": "docs/six-act-strands.md",
+   "question": null
+  },
+  {
+   "topic_id": "mt_cOknxrYhwL",
+   "name": "Questioning Your Own Biases",
+   "place": "farm",
+   "character": "Pip",
+   "family": "L3-IV",
+   "fit": 1,
+   "hard": [
+    "mt_2oswCNuapH"
+   ],
+   "soft": [
+    "mt_HFN1pGASpZ",
+    "mt_Mb1JUJmnbX"
+   ],
+   "chain": "missing immediate prerequisite",
+   "map": "Act IV · L3_story",
+   "action": "Dot says Mrs Keeping isn’t the Keeper. Pip wonders why he guessed from her name. The archive models the same restraint: wonder without pretending to know.",
+   "reuse": "Partial. Pip questions his own assumption on screen. The player is never asked about theirs.",
+   "source": "dist/world/ask-around.mjs, dist/world/content/first-page.json (visits), dist/world/content/bookstall.json (feelings), dist/world/archive-core.mjs",
+   "question": null
+  },
+  {
+   "topic_id": "mt_lAvS72LOUO",
+   "name": "Everyday Kindness and Care",
+   "place": "saules",
+   "character": "Pip",
+   "family": "L3-I",
+   "fit": 1,
+   "hard": [
+    "mt_wRlf0g2MbB"
+   ],
+   "soft": [
+    "mt_LhkP_KKIRS",
+    "mt_wzUzVEBqJb"
+   ],
+   "chain": "missing immediate prerequisite",
+   "map": "Act I · L3_story",
+   "action": "Pip reads each postcard and carries the pinwheel, star or flowers to the right window. Ask who will find the gift.",
+   "reuse": "Partial. A reply after delivery. The delivery is a position task. Never score kindness.",
+   "source": "dist/world/quay-core.mjs, dist/world/quay.mjs",
+   "question": null
+  },
+  {
+   "topic_id": "mt_mDp-1vlL3R",
+   "name": "Fairness, Equality and Equity",
+   "place": "cafe",
+   "character": "Ember",
+   "family": "L3-IV",
+   "fit": 1,
+   "hard": [
+    "mt_9NQEiYLQA3",
+    "mt_a6AYrbb7x4"
+   ],
+   "soft": [],
+   "chain": "missing immediate prerequisite",
+   "map": "Act IV · L3_story",
+   "action": "At supper the player passes a puff from a full plate to a short one until every guest has the same. Ask whether the same is always fair.",
+   "reuse": "Partial. Equal shares only. Equity needs an order where guests need different amounts, which is a content change.",
+   "source": "dist/world/content/supper.json, dist/world/supper-core.mjs",
+   "question": null
+  },
+  {
+   "topic_id": "mt_oqvJJKCJXw",
+   "name": "Systemic Inequality and Allyship",
+   "place": null,
+   "character": null,
+   "family": "L3-V",
+   "fit": 0,
+   "hard": [
+    "mt_HFN1pGASpZ",
+    "mt_mDp-1vlL3R"
+   ],
+   "soft": [],
+   "chain": "missing immediate prerequisite",
+   "map": "Act V · L3_family",
+   "action": "No action involves real inequality.",
+   "reuse": "Unsuitable. I3 forbids allegorising it. Attributed reading with a grown-up.",
+   "source": "factory/out/investigate/L1-L3-story-weave.md",
+   "question": null
+  },
+  {
+   "topic_id": "mt_wRlf0g2MbB",
+   "name": "Vocabulary: understanding others",
+   "place": null,
+   "character": null,
+   "family": "L3-I",
+   "fit": 0,
+   "hard": [],
+   "soft": [],
+   "chain": "no hard prerequisite",
+   "map": "Act I · L3_story",
+   "action": "No action defines words like perspective or community.",
+   "reuse": "Unsuitable. Vocabulary stays in the Library.",
+   "source": "docs/six-act-strands.md",
+   "question": null
+  },
+  {
+   "topic_id": "mt_wzUzVEBqJb",
+   "name": "Other People's Feelings and Thoughts",
+   "place": "cafe",
+   "character": "Mira",
+   "family": "L3-II",
+   "fit": 1,
+   "hard": [
+    "mt_wRlf0g2MbB"
+   ],
+   "soft": [],
+   "chain": "missing immediate prerequisite",
+   "map": "Act II · L3_story",
+   "action": "In Mira's rehearsal the bow comes early and Pip calls “Too soon!” What might Mira have expected? What surprised Pip?",
+   "reuse": "Partial. Prompt on the existing rehearsal. Thoughts, not feelings, and no right answer.",
+   "source": "dist/world/loft.mjs",
+   "question": null
+  }
+ ]
+}

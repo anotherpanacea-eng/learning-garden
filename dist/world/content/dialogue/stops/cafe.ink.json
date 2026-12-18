@@ -1,0 +1,340 @@
+{
+  "inkVersion": 21,
+  "listDefs": {},
+  "root": [
+    [
+      {
+        "->": "start"
+      },
+      [
+        "done",
+        {
+          "#n": "g-0"
+        }
+      ],
+      null
+    ],
+    "done",
+    {
+      "cafe_after_party": [
+        "^My birthday ribbon is tied right to the chair! Thank you for bringing your tray idea to the café. ",
+        "#",
+        "^speaker:ember ",
+        "/#",
+        "#",
+        "^line:cafe.birthday_1",
+        "/#",
+        "\n",
+        "end",
+        null
+      ],
+      "cafe_celebrated": [
+        "^The town supper filled every bench, and everyone wants to hear where Willow Brook goes next. ",
+        "#",
+        "^speaker:dot ",
+        "/#",
+        "#",
+        "^line:cafe.celebrated_1",
+        "/#",
+        "\n",
+        "end",
+        null
+      ],
+      "cafe_gathering": [
+        [
+          "^My birthday cups are all in a row. I keep straightening them. The Loft curtain’s stitched, too. ",
+          "#",
+          "^speaker:ember ",
+          "/#",
+          "#",
+          "^line:cafe.gathering_1",
+          "/#",
+          "\n",
+          "ev",
+          "str",
+          "^Can I help with the drinks tray? ",
+          "#",
+          "^line:cafe.choice.drinks",
+          "/#",
+          "/str",
+          "/ev",
+          {
+            "*": ".^.c-0",
+            "flg": 4
+          },
+          "ev",
+          "str",
+          "^Tell me about the evening show. ",
+          "#",
+          "^line:cafe.choice.show",
+          "/#",
+          "/str",
+          "/ev",
+          {
+            "*": ".^.c-1",
+            "flg": 4
+          },
+          {
+            "c-0": [
+              "\n",
+              {
+                "->": "drinks_note"
+              },
+              null
+            ],
+            "c-1": [
+              "\n",
+              {
+                "->": "show_note"
+              },
+              null
+            ]
+          }
+        ],
+        null
+      ],
+      "cafe_morning": [
+        [
+          "^Plates are clinking in the kitchen, and I am looking for Duckling under every tin! ",
+          "#",
+          "^speaker:baker ",
+          "/#",
+          "#",
+          "^line:cafe.morning_1",
+          "/#",
+          "\n",
+          "ev",
+          "str",
+          "^Where is Duckling hiding? ",
+          "#",
+          "^line:cafe.choice.duckling",
+          "/#",
+          "/str",
+          "/ev",
+          {
+            "*": ".^.c-0",
+            "flg": 4
+          },
+          "ev",
+          "str",
+          "^Who runs the Story Loft upstairs? ",
+          "#",
+          "^line:cafe.choice.loft",
+          "/#",
+          "/str",
+          "/ev",
+          {
+            "*": ".^.c-1",
+            "flg": 4
+          },
+          {
+            "c-0": [
+              "\n",
+              {
+                "->": "duckling_clue"
+              },
+              null
+            ],
+            "c-1": [
+              "\n",
+              {
+                "->": "loft_clue"
+              },
+              null
+            ]
+          }
+        ],
+        null
+      ],
+      "drinks_note": [
+        "^One batch serves two guests. Keep the jars separate. 100 mL of cloud-water and 150 mL of star-water. ",
+        "#",
+        "^speaker:ember ",
+        "/#",
+        "#",
+        "^line:cafe.gathering_drinks",
+        "/#",
+        "\n",
+        "end",
+        null
+      ],
+      "duckling_clue": [
+        "^Duckling loves a warm corner. Before I start baking, could you check under the bowl, behind the biscuit tin and inside my big flour hat? ",
+        "#",
+        "^speaker:baker ",
+        "/#",
+        "#",
+        "^line:cafe.morning_duckling",
+        "/#",
+        "\n",
+        "end",
+        null
+      ],
+      "global decl": [
+        "ev",
+        false,
+        {
+          "VAR=": "story_page"
+        },
+        false,
+        {
+          "VAR=": "story_birthday"
+        },
+        false,
+        {
+          "VAR=": "story_celebrated"
+        },
+        "/ev",
+        "end",
+        null
+      ],
+      "loft_clue": [
+        "^Dot and Mira! Climb up whenever you like to swap cues or try the stage lamps. ",
+        "#",
+        "^speaker:baker ",
+        "/#",
+        "#",
+        "^line:cafe.morning_loft",
+        "/#",
+        "\n",
+        "end",
+        null
+      ],
+      "show_note": [
+        "^Come upstairs for rehearsal. Will you give me my cue to bow? I want to see where the flying hat lands. ",
+        "#",
+        "^speaker:mira ",
+        "/#",
+        "#",
+        "^line:cafe.gathering_show",
+        "/#",
+        "\n",
+        "end",
+        null
+      ],
+      "start": [
+        "ev",
+        {
+          "VAR?": "story_celebrated"
+        },
+        "/ev",
+        [
+          {
+            "->": ".^.b",
+            "c": true
+          },
+          {
+            "b": [
+              "\n",
+              {
+                "->": "cafe_celebrated"
+              },
+              {
+                "->": "start.5"
+              },
+              null
+            ]
+          }
+        ],
+        [
+          {
+            "->": ".^.b"
+          },
+          {
+            "b": [
+              "\n",
+              "ev",
+              {
+                "VAR?": "story_birthday"
+              },
+              "/ev",
+              [
+                {
+                  "->": ".^.b",
+                  "c": true
+                },
+                {
+                  "b": [
+                    "\n",
+                    {
+                      "->": "cafe_after_party"
+                    },
+                    {
+                      "->": ".^.^.^.6"
+                    },
+                    null
+                  ]
+                }
+              ],
+              [
+                {
+                  "->": ".^.b"
+                },
+                {
+                  "b": [
+                    "\n",
+                    "ev",
+                    {
+                      "VAR?": "story_page"
+                    },
+                    "/ev",
+                    [
+                      {
+                        "->": ".^.b",
+                        "c": true
+                      },
+                      {
+                        "b": [
+                          "\n",
+                          {
+                            "->": "cafe_gathering"
+                          },
+                          {
+                            "->": ".^.^.^.6"
+                          },
+                          null
+                        ]
+                      }
+                    ],
+                    [
+                      {
+                        "->": ".^.b"
+                      },
+                      {
+                        "b": [
+                          "\n",
+                          {
+                            "->": "cafe_morning"
+                          },
+                          {
+                            "->": ".^.^.^.6"
+                          },
+                          null
+                        ]
+                      }
+                    ],
+                    "nop",
+                    "\n",
+                    {
+                      "->": ".^.^.^.6"
+                    },
+                    null
+                  ]
+                }
+              ],
+              "nop",
+              "\n",
+              {
+                "->": "start.5"
+              },
+              null
+            ]
+          }
+        ],
+        "nop",
+        "\n",
+        null
+      ]
+    }
+  ]
+}

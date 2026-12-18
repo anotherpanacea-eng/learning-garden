@@ -1,0 +1,275 @@
+{
+  "inkVersion": 21,
+  "listDefs": {},
+  "root": [
+    [
+      {
+        "->": "start"
+      },
+      [
+        "done",
+        {
+          "#n": "g-0"
+        }
+      ],
+      null
+    ],
+    "done",
+    {
+      "act_3_active": [
+        [
+          "^Boats from Vadoalto tied up right beside my skiff! Trade rates are written clearly on the wooden tray. ",
+          "#",
+          "^speaker:otter ",
+          "/#",
+          "#",
+          "^line:a36.ferry.act3_1",
+          "/#",
+          "\n",
+          "ev",
+          "str",
+          "^How many apples trade for a loaf? ",
+          "#",
+          "^line:a36.ferry.choice.rate",
+          "/#",
+          "/str",
+          "/ev",
+          {
+            "*": ".^.c-0",
+            "flg": 4
+          },
+          "ev",
+          "str",
+          "^Is the island nest still warm? ",
+          "#",
+          "^line:a36.ferry.choice.nest",
+          "/#",
+          "/str",
+          "/ev",
+          {
+            "*": ".^.c-1",
+            "flg": 4
+          },
+          {
+            "c-0": [
+              "\n",
+              {
+                "->": "rate_note"
+              },
+              null
+            ],
+            "c-1": [
+              "\n",
+              {
+                "->": "nest_note"
+              },
+              null
+            ]
+          }
+        ],
+        null
+      ],
+      "act_3_quiet": [
+        "^The river landing is calm today; once the upstream boats arrive we can set out the trade tray. ",
+        "#",
+        "^speaker:otter ",
+        "/#",
+        "#",
+        "^line:a36.ferry.act3_quiet",
+        "/#",
+        "\n",
+        "end",
+        null
+      ],
+      "act_6_hatched": [
+        "^Come quick to the island! After the long rain, the dragon egg has hatched and a tiny dragon is peeking over the reeds! ",
+        "#",
+        "^speaker:otter ",
+        "/#",
+        "#",
+        "^line:a36.ferry.act6_hatched",
+        "/#",
+        "\n",
+        "end",
+        null
+      ],
+      "act_6_routes": [
+        "^A courier leaving at nine for three hours each way returns at fifteen hundred — and in heavy rain only the bridge road keeps parcels dry! ",
+        "#",
+        "^speaker:otter ",
+        "/#",
+        "#",
+        "^line:a36.ferry.act6_routes",
+        "/#",
+        "\n",
+        "end",
+        null
+      ],
+      "global decl": [
+        "ev",
+        false,
+        {
+          "VAR=": "act_3_started"
+        },
+        false,
+        {
+          "VAR=": "act_6_started"
+        },
+        false,
+        {
+          "VAR=": "act_6_warned"
+        },
+        "/ev",
+        "end",
+        null
+      ],
+      "nest_note": [
+        "^Warm and humming softly through the reeds! Whatever happens in the valley, we will keep watch over it. ",
+        "#",
+        "^speaker:otter ",
+        "/#",
+        "#",
+        "^line:a36.ferry.act3_nest",
+        "/#",
+        "\n",
+        "end",
+        null
+      ],
+      "rate_note": [
+        "^Five apples for one big round loaf — check the baskets carefully so both banks leave happy. ",
+        "#",
+        "^speaker:otter ",
+        "/#",
+        "#",
+        "^line:a36.ferry.act3_rate",
+        "/#",
+        "\n",
+        "end",
+        null
+      ],
+      "start": [
+        "ev",
+        {
+          "VAR?": "act_6_warned"
+        },
+        "/ev",
+        [
+          {
+            "->": ".^.b",
+            "c": true
+          },
+          {
+            "b": [
+              "\n",
+              {
+                "->": "act_6_hatched"
+              },
+              {
+                "->": "start.5"
+              },
+              null
+            ]
+          }
+        ],
+        [
+          {
+            "->": ".^.b"
+          },
+          {
+            "b": [
+              "\n",
+              "ev",
+              {
+                "VAR?": "act_6_started"
+              },
+              "/ev",
+              [
+                {
+                  "->": ".^.b",
+                  "c": true
+                },
+                {
+                  "b": [
+                    "\n",
+                    {
+                      "->": "act_6_routes"
+                    },
+                    {
+                      "->": ".^.^.^.6"
+                    },
+                    null
+                  ]
+                }
+              ],
+              [
+                {
+                  "->": ".^.b"
+                },
+                {
+                  "b": [
+                    "\n",
+                    "ev",
+                    {
+                      "VAR?": "act_3_started"
+                    },
+                    "/ev",
+                    [
+                      {
+                        "->": ".^.b",
+                        "c": true
+                      },
+                      {
+                        "b": [
+                          "\n",
+                          {
+                            "->": "act_3_active"
+                          },
+                          {
+                            "->": ".^.^.^.6"
+                          },
+                          null
+                        ]
+                      }
+                    ],
+                    [
+                      {
+                        "->": ".^.b"
+                      },
+                      {
+                        "b": [
+                          "\n",
+                          {
+                            "->": "act_3_quiet"
+                          },
+                          {
+                            "->": ".^.^.^.6"
+                          },
+                          null
+                        ]
+                      }
+                    ],
+                    "nop",
+                    "\n",
+                    {
+                      "->": ".^.^.^.6"
+                    },
+                    null
+                  ]
+                }
+              ],
+              "nop",
+              "\n",
+              {
+                "->": "start.5"
+              },
+              null
+            ]
+          }
+        ],
+        "nop",
+        "\n",
+        null
+      ]
+    }
+  ]
+}

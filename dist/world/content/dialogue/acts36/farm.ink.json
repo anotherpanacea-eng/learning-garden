@@ -1,0 +1,330 @@
+{
+  "inkVersion": 21,
+  "listDefs": {},
+  "root": [
+    [
+      {
+        "->": "start"
+      },
+      [
+        "done",
+        {
+          "#n": "g-0"
+        }
+      ],
+      null
+    ],
+    "done",
+    {
+      "act_3_active": [
+        [
+          "^Flat wide boats from Vadoalto are waiting by the landing, and the valley's upstream story is under way! ",
+          "#",
+          "^speaker:pip ",
+          "/#",
+          "#",
+          "^line:a36.farm.act3_1",
+          "/#",
+          "\n",
+          "ev",
+          "str",
+          "^What comes after the river exchange? ",
+          "#",
+          "^line:a36.farm.choice.keeper",
+          "/#",
+          "/str",
+          "/ev",
+          {
+            "*": ".^.c-0",
+            "flg": 4
+          },
+          "ev",
+          "str",
+          "^Let us pack seedlings for the river. ",
+          "#",
+          "^line:a36.farm.choice.pack",
+          "/#",
+          "/str",
+          "/ev",
+          {
+            "*": ".^.c-1",
+            "flg": 4
+          },
+          {
+            "c-0": [
+              "\n",
+              {
+                "->": "keeper_clue"
+              },
+              null
+            ],
+            "c-1": [
+              "\n",
+              {
+                "->": "pack_seedlings"
+              },
+              null
+            ]
+          }
+        ],
+        null
+      ],
+      "act_3_before": [
+        "^The upstream letter rests on the farmhouse table whenever you feel ready to head across Willow Bridge. ",
+        "#",
+        "^speaker:pip ",
+        "/#",
+        "#",
+        "^line:a36.farm.act3_before",
+        "/#",
+        "\n",
+        "end",
+        null
+      ],
+      "act_4": [
+        "^The town has two stories about the flood, and everyone keeps checking the low orchard corner. ",
+        "#",
+        "^speaker:pip ",
+        "/#",
+        "#",
+        "^line:a36.farm.act4_1",
+        "/#",
+        "\n",
+        "end",
+        null
+      ],
+      "act_5": [
+        "^What’s our question? Make something, then keep it or revise it. Write down what it can’t tell us. ",
+        "#",
+        "^speaker:pip ",
+        "/#",
+        "#",
+        "^line:a36.farm.act5_1",
+        "/#",
+        "\n",
+        "end",
+        null
+      ],
+      "act_6": [
+        "^Willowbank, by Willow Brook. The Ways are open, and a newcomer is walking up to the bridge! ",
+        "#",
+        "^speaker:pip ",
+        "/#",
+        "#",
+        "^line:a36.farm.act6_1",
+        "/#",
+        "\n",
+        "end",
+        null
+      ],
+      "global decl": [
+        "ev",
+        false,
+        {
+          "VAR=": "act_3_started"
+        },
+        false,
+        {
+          "VAR=": "act_4_started"
+        },
+        false,
+        {
+          "VAR=": "act_5_started"
+        },
+        false,
+        {
+          "VAR=": "act_6_ended"
+        },
+        "/ev",
+        "end",
+        null
+      ],
+      "keeper_clue": [
+        "^Share three chapters across Willow Bridge to finish Act Three and read Page Three in my parcel! ",
+        "#",
+        "^speaker:pip ",
+        "/#",
+        "#",
+        "^line:a36.farm.act3_keeper",
+        "/#",
+        "\n",
+        "end",
+        null
+      ],
+      "pack_seedlings": [
+        "^Four apple seedlings per bundle. Nuria wants to compare roots in wet and dry ground. ",
+        "#",
+        "^speaker:pip ",
+        "/#",
+        "#",
+        "^line:a36.farm.act3_pack",
+        "/#",
+        "\n",
+        "end",
+        null
+      ],
+      "start": [
+        "ev",
+        {
+          "VAR?": "act_6_ended"
+        },
+        "/ev",
+        [
+          {
+            "->": ".^.b",
+            "c": true
+          },
+          {
+            "b": [
+              "\n",
+              {
+                "->": "act_6"
+              },
+              {
+                "->": "start.5"
+              },
+              null
+            ]
+          }
+        ],
+        [
+          {
+            "->": ".^.b"
+          },
+          {
+            "b": [
+              "\n",
+              "ev",
+              {
+                "VAR?": "act_5_started"
+              },
+              "/ev",
+              [
+                {
+                  "->": ".^.b",
+                  "c": true
+                },
+                {
+                  "b": [
+                    "\n",
+                    {
+                      "->": "act_5"
+                    },
+                    {
+                      "->": ".^.^.^.6"
+                    },
+                    null
+                  ]
+                }
+              ],
+              [
+                {
+                  "->": ".^.b"
+                },
+                {
+                  "b": [
+                    "\n",
+                    "ev",
+                    {
+                      "VAR?": "act_4_started"
+                    },
+                    "/ev",
+                    [
+                      {
+                        "->": ".^.b",
+                        "c": true
+                      },
+                      {
+                        "b": [
+                          "\n",
+                          {
+                            "->": "act_4"
+                          },
+                          {
+                            "->": ".^.^.^.6"
+                          },
+                          null
+                        ]
+                      }
+                    ],
+                    [
+                      {
+                        "->": ".^.b"
+                      },
+                      {
+                        "b": [
+                          "\n",
+                          "ev",
+                          {
+                            "VAR?": "act_3_started"
+                          },
+                          "/ev",
+                          [
+                            {
+                              "->": ".^.b",
+                              "c": true
+                            },
+                            {
+                              "b": [
+                                "\n",
+                                {
+                                  "->": "act_3_active"
+                                },
+                                {
+                                  "->": ".^.^.^.6"
+                                },
+                                null
+                              ]
+                            }
+                          ],
+                          [
+                            {
+                              "->": ".^.b"
+                            },
+                            {
+                              "b": [
+                                "\n",
+                                {
+                                  "->": "act_3_before"
+                                },
+                                {
+                                  "->": ".^.^.^.6"
+                                },
+                                null
+                              ]
+                            }
+                          ],
+                          "nop",
+                          "\n",
+                          {
+                            "->": ".^.^.^.6"
+                          },
+                          null
+                        ]
+                      }
+                    ],
+                    "nop",
+                    "\n",
+                    {
+                      "->": ".^.^.^.6"
+                    },
+                    null
+                  ]
+                }
+              ],
+              "nop",
+              "\n",
+              {
+                "->": "start.5"
+              },
+              null
+            ]
+          }
+        ],
+        "nop",
+        "\n",
+        null
+      ]
+    }
+  ]
+}

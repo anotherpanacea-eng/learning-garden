@@ -1,0 +1,32 @@
+{
+  "spec": "docs/specs/646-wicks-shadow-theatre.md",
+  "pins": {
+    "main": "ba15a6ecfd434dea1dccc2b5facea5764021a50e",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "tests": {
+    "need": {
+      "status": "met",
+      "evidence": "Spec 646 names S6-I: friends have lost their hats on Wick's stage and players choosing a school cast a shadow spell to restore them.",
+      "path": "dist/world/shadow.mjs"
+    },
+    "handle": {
+      "status": "met",
+      "evidence": "Child moves the lamp along stops to aim projected hats, and lifting Wick clears the shadow (preventing casting) while returning Wick restores projection in dist/world/shadow.mjs & dist/world/shadow-core.mjs.",
+      "path": "dist/world/shadow-core.mjs"
+    },
+    "demonstration": {
+      "status": "met",
+      "evidence": "Optional 'Show me' button toggles an isolated example lamp stop (stops[0] in dist/world/shadow.mjs) without overwriting the player's own stage arrangement.",
+      "path": "dist/world/shadow.mjs"
+    },
+    "different_use": {
+      "status": "missing",
+      "evidence": "Spec 646 claims S6-I shadow play, but no second light-and-shadow encounter is built in /world/ yet."
+    },
+    "lasts": {
+      "status": "missing",
+      "evidence": "Spec 646 explicitly names S6-I (so it is subject to Spec 666 \u00a72), and currently leaves no persistent farm mark or town reaction."
+    }
+  }
+}

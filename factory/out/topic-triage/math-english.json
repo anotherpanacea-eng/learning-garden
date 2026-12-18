@@ -1,0 +1,948 @@
+{
+ "order": "TOPIC-TRIAGE-math-english",
+ "fleet": "fleet-coordination#2011",
+ "pins": {
+  "main": "e369ed7765f78856ec2e188baf0de0795df2e47e",
+  "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+ },
+ "review": "Claude Opus pass for independent Codex review. Candidate homes only. Hard edges need support before a coverage claim. Soft edges are suggestions. Neither restricts access. Systematic fluency, phonics, handwriting and grammar stay in the Library. The valley has no free-text input, so composition stays off screen or in the Library. map repeats the merged six-act map's proposed act, surface and nearest pack for comparison; it is not a placement decision.",
+ "fit": "4 close reuse, 17 partial fit, 26 no suitable action identified. Family is an authoring suggestion.",
+ "open_questions": [
+  "mt_BFJ-ch_8QU: the Codex review recommends Act II's Measuring Walk (pack-208) as the primary home, with the marsh clip as partial practice only, and topic-coverage.csv left as \"not yet mapped\" until evidence and prerequisite gaps are resolved. PR 651 proposed the marsh clip. Does the owner confirm the Measuring Walk?",
+  "The review recommends that optional spoken work stay available for the composition, debate and research rows without awarding composition coverage. Does the owner agree?",
+  "The review recommends no extra vocabulary prompts on Bobbin's track or the reed clip unless a prompt helps the current action. Does the owner agree?"
+ ],
+ "remaining": "The 16 mathematics and 31 English IDs left by the I4 subtraction filter, recomputed at the main pin after PR 649 merged; the 207-ID set is unchanged from 622779c0 and d257ebc5. Chain uses the same support test for every prerequisite: a Library pack, a mapped coverage row or an I1 playable row. A triage row is not support.",
+ "rows": [
+  {
+   "topic_id": "mt_02DH7sGXCi",
+   "name": "Joining Letters",
+   "place": null,
+   "character": null,
+   "family": "E1-II",
+   "fit": 0,
+   "hard": [
+    "mt_WBfj79OqXz"
+   ],
+   "soft": [
+    "mt_H7DquwQi_F"
+   ],
+   "chain": "complete chain",
+   "map": "Act II · library · pack-251",
+   "action": "No world action involves writing by hand.",
+   "reuse": "Unsuitable. Handwriting stays in the Library and off screen.",
+   "source": "curriculum/topic-coverage.csv, factory/packs.json",
+   "question": null
+  },
+  {
+   "topic_id": "mt_PvU3eoikev",
+   "name": "Onsets & Rimes",
+   "place": null,
+   "character": null,
+   "family": "E1-I",
+   "fit": 0,
+   "hard": [],
+   "soft": [
+    "mt_4GiE83rJF_",
+    "mt_UvNrOXny1i"
+   ],
+   "chain": "no hard prerequisite",
+   "map": "Act I · library · pack-250",
+   "action": "No world action blends or swaps sounds.",
+   "reuse": "Unsuitable. Phonics stays in the Library.",
+   "source": "curriculum/topic-coverage.csv, factory/packs.json",
+   "question": null
+  },
+  {
+   "topic_id": "mt_2NfIKEYdbm",
+   "name": "Agreement in sentences",
+   "place": null,
+   "character": null,
+   "family": "E2-II",
+   "fit": 0,
+   "hard": [
+    "mt_9yFAtUkoYr",
+    "mt_sZXPK1FnRB",
+    "mt_u7Jxjjatkh"
+   ],
+   "soft": [],
+   "chain": "complete chain",
+   "map": "Act II · world · pack-255",
+   "action": "No world action builds or edits a sentence.",
+   "reuse": "Unsuitable. Grammar stays in the Library.",
+   "source": "curriculum/topic-coverage.csv, factory/packs.json",
+   "question": null
+  },
+  {
+   "topic_id": "mt_6lHBTwQPrS",
+   "name": "Question Words",
+   "place": "farm",
+   "character": "Pip",
+   "family": "E2-I",
+   "fit": 1,
+   "hard": [],
+   "soft": [
+    "mt_mB7DVai-Uf"
+   ],
+   "chain": "no hard prerequisite",
+   "map": "Act I · world · pack-251",
+   "action": "In Ask around, Pip knocks on six doors with one question. Ask which word would find out where the parcel came from, or when.",
+   "reuse": "Partial. A second prompt on the same doors. The neighbours' answers stay unchanged, and so does the Keeper mystery.",
+   "source": "dist/world/ask-around.mjs, dist/world/content/first-page.json (visits)",
+   "question": null
+  },
+  {
+   "topic_id": "mt_WzOyJFKDIu",
+   "name": "Domain Vocabulary Across Subject Areas",
+   "place": "marsh",
+   "character": "Nuria",
+   "family": "E2-III",
+   "fit": 1,
+   "hard": [
+    "mt_6-MYToNZ39"
+   ],
+   "soft": [
+    "mt_f_dMmvzxwo"
+   ],
+   "chain": "complete chain",
+   "map": "Act III · library · pack-259",
+   "action": "Nuria's sketch keeps two words apart: the drawing shows 200 to 250 cm, and she estimated 240. Ask what each word lets someone claim.",
+   "reuse": "Partial. Reply lines on the existing scope note. Subject words elsewhere stay in the Library.",
+   "source": "dist/world/content/reed-post.json (parcel, scope), dist/world/reed.mjs",
+   "question": null
+  },
+  {
+   "topic_id": "mt_j2idD_jq73",
+   "name": "Commas Before Joining Words",
+   "place": null,
+   "character": null,
+   "family": "E2-III",
+   "fit": 0,
+   "hard": [
+    "mt_ntqNLHsj5n",
+    "mt_wq-1OJ_8s5"
+   ],
+   "soft": [],
+   "chain": "complete chain",
+   "map": "Act III · library · pack-269",
+   "action": "No world action punctuates a sentence.",
+   "reuse": "Unsuitable. Grammar stays in the Library.",
+   "source": "curriculum/topic-coverage.csv, factory/packs.json",
+   "question": null
+  },
+  {
+   "topic_id": "mt_5n-O41lUgn",
+   "name": "Connecting reading to experience",
+   "place": null,
+   "character": null,
+   "family": "E3-I",
+   "fit": 0,
+   "hard": [],
+   "soft": [
+    "mt_LE7nFEwS12",
+    "mt_mLPEMpYb_R",
+    "mt_scBgiMKhG_"
+   ],
+   "chain": "no hard prerequisite",
+   "map": "Act I · world · pack-257",
+   "action": "Linking a story to the reader's own life would mean asking about the player.",
+   "reuse": "Unsuitable on screen. Keep it for an optional talk with a grown-up, never recorded.",
+   "source": "docs/six-act-strands.md",
+   "question": null
+  },
+  {
+   "topic_id": "mt_8-POYyg7GJ",
+   "name": "Predicting what happens next",
+   "place": "cafe",
+   "character": "Mira",
+   "family": "E3-I",
+   "fit": 1,
+   "hard": [],
+   "soft": [
+    "mt_sSQlLOnAow"
+   ],
+   "chain": "no hard prerequisite",
+   "map": "Act I · world · pack-257",
+   "action": "In the Story Loft, Mira checks her cue order before the curtain. Ask what will happen when the bow comes before the joke.",
+   "reuse": "Partial. The show is a performance, not a text. L2-E1 already uses the same order for checking.",
+   "source": "dist/world/loft.mjs, dist/world/loft-stage.mjs",
+   "question": null
+  },
+  {
+   "topic_id": "mt_E5KC4AnRLW",
+   "name": "Reading between the lines",
+   "place": "farm",
+   "character": "Pip",
+   "family": "E3-II",
+   "fit": 2,
+   "hard": [
+    "mt_sSQlLOnAow"
+   ],
+   "soft": [],
+   "chain": "complete chain",
+   "map": "Act II · world · pack-261",
+   "action": "Ask around already asks inferences from what neighbours say. Bramble says she keeps a gate, “Probably”, and the book asks whether she sounded certain.",
+   "reuse": "Close reuse. New thought prompts in first-page.json change the case without touching askingAround.",
+   "source": "dist/world/ask-around.mjs, dist/world/content/first-page.json (visits)",
+   "question": null
+  },
+  {
+   "topic_id": "mt_GLY3R3YSlf",
+   "name": "Comparing Characters Across Stories",
+   "place": "cafe",
+   "character": null,
+   "family": "E3-III",
+   "fit": 1,
+   "hard": [
+    "mt_sSQlLOnAow"
+   ],
+   "soft": [
+    "mt_32B7xjUPwF",
+    "mt_aFvsj35QzC",
+    "mt_ggcamLzXAy",
+    "mt_wvcFlwOrDl"
+   ],
+   "chain": "complete chain",
+   "map": "Act III · world · pack-267",
+   "action": "The orchard keeper's grandad never mentioned a marsh, but the map calls the corner the Sponge. Ask what each account says about the same place.",
+   "reuse": "Partial. The map reply already asks what fits Grandad's story. Comparing characters across two stories needs a second text.",
+   "source": "dist/world/content/orchard.json (apples map)",
+   "question": null
+  },
+  {
+   "topic_id": "mt_LH714Riydn",
+   "name": "Knowing What You Don't Know",
+   "place": "paris",
+   "character": "Lucie",
+   "family": "E3-I",
+   "fit": 0,
+   "hard": [],
+   "soft": [
+    "mt_lp3qyEujIv",
+    "mt_TDUpy57QVM"
+   ],
+   "chain": "no hard prerequisite",
+   "map": "Act I · world · pack-257",
+   "action": "The archive's Neither stamp marks what no source settles. It is about evidence, not half-known words.",
+   "reuse": "Unsuitable. Noticing a vocabulary gap needs words the player can query. Keep it with L2 practice in the Library.",
+   "source": "dist/world/archive-core.mjs",
+   "question": null
+  },
+  {
+   "topic_id": "mt_QB4qIGJIIj",
+   "name": "Author's word choices",
+   "place": "cafe",
+   "character": null,
+   "family": "E3-III",
+   "fit": 1,
+   "hard": [
+    "mt_GugVunb2lI"
+   ],
+   "soft": [
+    "mt_32B7xjUPwF"
+   ],
+   "chain": "missing earlier ancestor",
+   "map": "Act III · world · pack-265",
+   "action": "The spoon seller's joke turns on timing: he looks both ways before saying “Two spoons.” Ask why the pause makes it funny.",
+   "reuse": "Partial. A reply on an existing tale. Structure, tone and perspective across a longer text stay in the Library.",
+   "source": "dist/world/content/orchard.json (spoon tale)",
+   "question": null
+  },
+  {
+   "topic_id": "mt_ak_ZgoMKRQ",
+   "name": "Quoting Accurately from Texts",
+   "place": null,
+   "character": null,
+   "family": "E3-IV",
+   "fit": 0,
+   "hard": [
+    "mt_ukLvUD8DFA"
+   ],
+   "soft": [],
+   "chain": "missing earlier ancestor",
+   "map": "Act IV · world · pack-270",
+   "action": "The archive asks for stamps, not quotations. Nothing lets the player copy words exactly.",
+   "reuse": "Unsuitable without text entry or a phrase picker.",
+   "source": "dist/world/archive-core.mjs",
+   "question": null
+  },
+  {
+   "topic_id": "mt_gMSFymQlrW",
+   "name": "Evaluating Arguments in Non-Fiction",
+   "place": "marsh",
+   "character": "Nuria",
+   "family": "E3-V",
+   "fit": 1,
+   "hard": [
+    "mt_dmFnJzxKwz",
+    "mt_jIcgbCmziD",
+    "mt_V6456X6pJE"
+   ],
+   "soft": [],
+   "chain": "missing earlier ancestor",
+   "map": "Act V · world · pack-273",
+   "action": "Nuria's 240 cm is her estimate inside what her drawing shows. Ask which part a reader can check from the sketch.",
+   "reuse": "Partial. Separates evidence from estimate, not a whole argument. Bias and rhetoric wait for the Act IV Meeting.",
+   "source": "dist/world/content/reed-post.json (parcel, scope)",
+   "question": null
+  },
+  {
+   "topic_id": "mt_rQ2YJJi4uh",
+   "name": "Self-Correcting While Reading",
+   "place": null,
+   "character": null,
+   "family": "E3-II",
+   "fit": 0,
+   "hard": [
+    "mt__KHQttMde3"
+   ],
+   "soft": [
+    "mt_GugVunb2lI",
+    "mt_klyw-tdlhP",
+    "mt_N8CpN1EJrP",
+    "mt_V-ldQp56bF"
+   ],
+   "chain": "missing earlier ancestor",
+   "map": "Act II · library · pack-252",
+   "action": "The world reads its own text aloud. No action checks a player's decoding.",
+   "reuse": "Unsuitable. Reading practice stays in the Library.",
+   "source": "dist/world/guide-voice.mjs",
+   "question": null
+  },
+  {
+   "topic_id": "mt_scBgiMKhG_",
+   "name": "Reading for Meaning",
+   "place": "paris",
+   "character": "Lucie",
+   "family": "E3-I",
+   "fit": 1,
+   "hard": [],
+   "soft": [
+    "mt_klyw-tdlhP"
+   ],
+   "chain": "no hard prerequisite",
+   "map": "Act I · world · pack-257",
+   "action": "Each archive question needs the reader to understand it before choosing Photo, Dates or Neither.",
+   "reuse": "Partial. A correct stamp does not show that a text was understood. Keep the idea as a reply, not a measure.",
+   "source": "dist/world/archive-core.mjs",
+   "question": null
+  },
+  {
+   "topic_id": "mt_xjl6AEhnjk",
+   "name": "Characters' Viewpoints and Responses",
+   "place": "farm",
+   "character": "Pip",
+   "family": "E3-IV",
+   "fit": 1,
+   "hard": [
+    "mt_zlSoIKPyId"
+   ],
+   "soft": [
+    "mt_5n-O41lUgn",
+    "mt_9NQEiYLQA3",
+    "mt_GLY3R3YSlf"
+   ],
+   "chain": "complete chain",
+   "map": "Act IV · world · pack-273",
+   "action": "In Ask around, six neighbours answer the same question in six ways. Ask how Ember's answer differs from the baker's.",
+   "reuse": "Partial. Prompt only. Narrator and point of view in a longer story stay in the Library.",
+   "source": "dist/world/ask-around.mjs, dist/world/content/first-page.json (visits)",
+   "question": null
+  },
+  {
+   "topic_id": "mt_BLzNxSSdWu",
+   "name": "Writing Character & Dialogue",
+   "place": null,
+   "character": null,
+   "family": "E4-V",
+   "fit": 0,
+   "hard": [
+    "mt_j6ENpc8--_",
+    "mt_tn1rY9GbEZ",
+    "mt_vauULTecMH"
+   ],
+   "soft": [],
+   "chain": "missing immediate prerequisite",
+   "map": "Act V · world · pack-276",
+   "action": "The Loft lets the player order cues, not write lines.",
+   "reuse": "Unsuitable without text entry. Dialogue writing stays off screen or in the Library.",
+   "source": "dist/world/loft.mjs",
+   "question": null
+  },
+  {
+   "topic_id": "mt_I65kFjWwnF",
+   "name": "Revising and editing",
+   "place": null,
+   "character": null,
+   "family": "E4-III",
+   "fit": 0,
+   "hard": [
+    "mt_o8ciHks8t2",
+    "mt_OyOYHlZ2_T"
+   ],
+   "soft": [
+    "mt_p_jxNLdus4",
+    "mt_QEr24lqzvH"
+   ],
+   "chain": "complete chain",
+   "map": "Act III · world · pack-277",
+   "action": "Mira revises a cue order, not writing.",
+   "reuse": "Unsuitable. Proof-reading needs the player's own text.",
+   "source": "dist/world/loft.mjs",
+   "question": null
+  },
+  {
+   "topic_id": "mt_Qcsl1Z1x0l",
+   "name": "Research & Source Evaluation",
+   "place": null,
+   "character": null,
+   "family": "E4-VI",
+   "fit": 0,
+   "hard": [
+    "mt_curkA82CmO",
+    "mt_dRLP8g0SAg",
+    "mt_sdmm_m60qX",
+    "mt_zCUIJLdK_s"
+   ],
+   "soft": [],
+   "chain": "missing immediate prerequisite",
+   "map": "Act VI · world · pack-277",
+   "action": "The archive compares two sources for single questions. Nothing gathers notes or writes a summary.",
+   "reuse": "Unsuitable. Its four immediate prerequisites lack support.",
+   "source": "dist/world/archive-core.mjs",
+   "question": null
+  },
+  {
+   "topic_id": "mt_Qxyikkkzam",
+   "name": "Persuasive Writing",
+   "place": null,
+   "character": null,
+   "family": "E4-V",
+   "fit": 0,
+   "hard": [
+    "mt_cB7hV8sw7X",
+    "mt_IX37F4rNed",
+    "mt_tn1rY9GbEZ",
+    "mt_v5DyOEpbbr"
+   ],
+   "soft": [
+    "mt_gMSFymQlrW",
+    "mt_s6-6FYb5UQ"
+   ],
+   "chain": "missing immediate prerequisite",
+   "map": "Act V · world · pack-271",
+   "action": "No world action writes an argument.",
+   "reuse": "Unsuitable. The Act IV Meeting could later prompt spoken reasons off screen.",
+   "source": "docs/specs/120-keeper-of-the-ways.md",
+   "question": null
+  },
+  {
+   "topic_id": "mt_ZxdfRbwkKM",
+   "name": "Evidence-Based Writing",
+   "place": null,
+   "character": null,
+   "family": "E4-IV",
+   "fit": 0,
+   "hard": [
+    "mt_QCWWmDMYZR"
+   ],
+   "soft": [
+    "mt_FW9_8F52bw"
+   ],
+   "chain": "complete chain",
+   "map": "Act IV · world · pack-270",
+   "action": "The archive draws evidence from a photograph and date cards, but the player stamps rather than writes.",
+   "reuse": "Unsuitable for writing. The evidence step already lives at the archive.",
+   "source": "dist/world/archive-core.mjs",
+   "question": null
+  },
+  {
+   "topic_id": "mt__MDiDU9Vck",
+   "name": "Writing to inform",
+   "place": null,
+   "character": null,
+   "family": "E4-II",
+   "fit": 0,
+   "hard": [
+    "mt_o8ciHks8t2",
+    "mt_PJyCGJz5Hv"
+   ],
+   "soft": [],
+   "chain": "complete chain",
+   "map": "Act II · world · pack-258",
+   "action": "Nuria's letter is printed and sealed for Dot. The player does not compose it.",
+   "reuse": "Unsuitable. Drawing or dictating an informative note would be an off-screen task.",
+   "source": "dist/world/reed.mjs, dist/world/content/reed-post.json",
+   "question": null
+  },
+  {
+   "topic_id": "mt_cB7hV8sw7X",
+   "name": "Writing for an audience",
+   "place": null,
+   "character": null,
+   "family": "E4-IV",
+   "fit": 0,
+   "hard": [
+    "mt_82KKv0Fca3",
+    "mt_9P9o6d0Qm3"
+   ],
+   "soft": [
+    "mt_AvJMWQbDsr"
+   ],
+   "chain": "complete chain",
+   "map": "Act IV · world · pack-271",
+   "action": "No world action writes for a reader.",
+   "reuse": "Unsuitable. Library or off screen.",
+   "source": "curriculum/topic-coverage.csv, factory/packs.json",
+   "question": null
+  },
+  {
+   "topic_id": "mt_curkA82CmO",
+   "name": "Writing a Précis",
+   "place": null,
+   "character": null,
+   "family": "E4-V",
+   "fit": 0,
+   "hard": [
+    "mt_sMAcZW6vWM"
+   ],
+   "soft": [],
+   "chain": "missing earlier ancestor",
+   "map": "Act V · world · pack-277",
+   "action": "No longer passage to summarise.",
+   "reuse": "Unsuitable. Library only.",
+   "source": "curriculum/topic-coverage.csv, factory/packs.json",
+   "question": null
+  },
+  {
+   "topic_id": "mt_dRLP8g0SAg",
+   "name": "Research & Note-Taking",
+   "place": null,
+   "character": null,
+   "family": "E4-III",
+   "fit": 0,
+   "hard": [
+    "mt_FW9_8F52bw"
+   ],
+   "soft": [
+    "mt_curkA82CmO"
+   ],
+   "chain": "complete chain",
+   "map": "Act III · world · pack-270",
+   "action": "The archive's two sources do not make a bibliography.",
+   "reuse": "Unsuitable. Library only.",
+   "source": "dist/world/archive-core.mjs",
+   "question": null
+  },
+  {
+   "topic_id": "mt_hp2qJ-QRBn",
+   "name": "Basic Informational Writing",
+   "place": null,
+   "character": null,
+   "family": "E4-III",
+   "fit": 0,
+   "hard": [
+    "mt__MDiDU9Vck"
+   ],
+   "soft": [
+    "mt_82KKv0Fca3"
+   ],
+   "chain": "missing immediate prerequisite",
+   "map": "Act III · world · pack-278",
+   "action": "No world action composes text.",
+   "reuse": "Unsuitable. Its immediate prerequisite, writing to inform, has no home either.",
+   "source": "curriculum/topic-coverage.csv, factory/packs.json",
+   "question": null
+  },
+  {
+   "topic_id": "mt_j6ENpc8--_",
+   "name": "Planning Narratives",
+   "place": "cafe",
+   "character": "Mira",
+   "family": "E4-II",
+   "fit": 1,
+   "hard": [],
+   "soft": [
+    "mt_32B7xjUPwF",
+    "mt_82KKv0Fca3",
+    "mt_v5DyOEpbbr"
+   ],
+   "chain": "no hard prerequisite",
+   "map": "Act II · world · pack-258",
+   "action": "Mira plans the hat, light and bow cues before the curtain. Ask what each cue does for the story she wants to tell.",
+   "reuse": "Partial. Planning a performance, not writing. Characters and settings stay with the Library.",
+   "source": "dist/world/loft.mjs, dist/world/loft-stage.mjs",
+   "question": null
+  },
+  {
+   "topic_id": "mt_tn1rY9GbEZ",
+   "name": "Cohesion and Transitions Across Writing",
+   "place": null,
+   "character": null,
+   "family": "E4-V",
+   "fit": 0,
+   "hard": [
+    "mt_4-vfMgmCVB",
+    "mt_hjtbA3g-Nn",
+    "mt_uvILgZq9HN"
+   ],
+   "soft": [],
+   "chain": "complete chain",
+   "map": "Act V · world · pack-277",
+   "action": "No world action writes paragraphs.",
+   "reuse": "Unsuitable. Library only.",
+   "source": "curriculum/topic-coverage.csv, factory/packs.json",
+   "question": null
+  },
+  {
+   "topic_id": "mt_zCUIJLdK_s",
+   "name": "Developed Informational and Explanatory Writing",
+   "place": null,
+   "character": null,
+   "family": "E4-V",
+   "fit": 0,
+   "hard": [
+    "mt_AHAFw-atka",
+    "mt_cB7hV8sw7X",
+    "mt_tn1rY9GbEZ",
+    "mt_v5DyOEpbbr"
+   ],
+   "soft": [],
+   "chain": "missing immediate prerequisite",
+   "map": "Act V · world · pack-277",
+   "action": "No world action writes a report.",
+   "reuse": "Unsuitable. Two immediate prerequisites lack support.",
+   "source": "curriculum/topic-coverage.csv, factory/packs.json",
+   "question": null
+  },
+  {
+   "topic_id": "mt_Yrjn8jAt1c",
+   "name": "Formal Debates",
+   "place": null,
+   "character": null,
+   "family": "E5-V",
+   "fit": 0,
+   "hard": [
+    "mt_z07UNAIsNc"
+   ],
+   "soft": [
+    "mt_Qxyikkkzam"
+   ],
+   "chain": "complete chain",
+   "map": "Act V · world · pack-275",
+   "action": "No world action holds a debate.",
+   "reuse": "Unsuitable on screen. Speaking and listening need people off screen. Screen completion does not certify them.",
+   "source": "docs/six-act-strands.md",
+   "question": null
+  },
+  {
+   "topic_id": "mt__YRJ23GuIK",
+   "name": "Two written numerals between 1 and 10",
+   "place": "farm",
+   "character": "Bobbin",
+   "family": "M1-I",
+   "fit": 1,
+   "hard": [],
+   "soft": [
+    "mt__h7hvT4tEb"
+   ],
+   "chain": "no hard prerequisite",
+   "map": "Act I · library · pack-210",
+   "action": "Bobbin's track numbers its stops 0 to 5. Before winding, ask whether Bear's stop or Bobbin's start has the greater number.",
+   "reuse": "Partial. Prompt only. Numerals above 5 need a longer track, so keep 6 to 10 in the Library.",
+   "source": "dist/world/clockwork-core.mjs, dist/world/clockwork.mjs",
+   "question": null
+  },
+  {
+   "topic_id": "mt_sYpKWbq5ra",
+   "name": "One More Each Time",
+   "place": "farm",
+   "character": "Bobbin",
+   "family": "M1-I",
+   "fit": 2,
+   "hard": [
+    "mt_dmNvjroCPT"
+   ],
+   "soft": [],
+   "chain": "complete chain",
+   "map": "Act I · library · pack-210",
+   "action": "Each extra turn of Bobbin's key moves him one stop farther. Wind once more than last time and see where he lands.",
+   "reuse": "Close reuse. New rounds in the clockwork content change the case. trip is unchanged.",
+   "source": "dist/world/clockwork-core.mjs (trip)",
+   "question": null
+  },
+  {
+   "topic_id": "mt_18fK9sQdIz",
+   "name": "Written Multiplication",
+   "place": null,
+   "character": null,
+   "family": "M2-IV",
+   "fit": 0,
+   "hard": [
+    "mt_DyGBW3ZHh3",
+    "mt_K5jM7vlVhA"
+   ],
+   "soft": [],
+   "chain": "missing immediate prerequisite",
+   "map": "Act IV · world · pack-191",
+   "action": "No world action uses a written layout.",
+   "reuse": "Unsuitable. Formal methods stay in the Library.",
+   "source": "curriculum/topic-coverage.csv, factory/packs.json",
+   "question": null
+  },
+  {
+   "topic_id": "mt_DyGBW3ZHh3",
+   "name": "Written Multiplication & Division",
+   "place": null,
+   "character": null,
+   "family": "M2-III",
+   "fit": 0,
+   "hard": [
+    "mt_wQ89AEXhz3",
+    "mt_zOWwLxa77y"
+   ],
+   "soft": [
+    "mt_aPBzD28_mT"
+   ],
+   "chain": "missing immediate prerequisite",
+   "map": "Act III · world · pack-191",
+   "action": "Supper splits puffs among plates without an equation.",
+   "reuse": "Unsuitable for written methods. Library only.",
+   "source": "dist/world/supper-core.mjs",
+   "question": null
+  },
+  {
+   "topic_id": "mt_EmR5n58jZt",
+   "name": "Multi-Step Multiply & Divide",
+   "place": "cafe",
+   "character": "Ember",
+   "family": "M2-IV",
+   "fit": 1,
+   "hard": [
+    "mt_DyGBW3ZHh3",
+    "mt_wh3UqnWsa7"
+   ],
+   "soft": [],
+   "chain": "missing immediate prerequisite",
+   "map": "Act IV · world · pack-191",
+   "action": "Ember's birthday adds one 100 mL and 150 mL batch per pair of guests. Ask how much each jar needs for six guests.",
+   "reuse": "Partial. A scaling problem the jars already hold. Its immediate prerequisites have no support, and correspondence problems stay open.",
+   "source": "dist/world/birthday-core.mjs, dist/world/content/birthday.json",
+   "question": null
+  },
+  {
+   "topic_id": "mt_HhuSDxwDNM",
+   "name": "Times tables",
+   "place": "cafe",
+   "character": "Pip",
+   "family": "M2-II",
+   "fit": 1,
+   "hard": [
+    "mt_nvdpxAJTBG",
+    "mt_PZ909yPrEC"
+   ],
+   "soft": [],
+   "chain": "complete chain",
+   "map": "Act II · library · pack-190",
+   "action": "The Loft dish takes pennies and nickels. Ask how many pennies make two nickels, then three.",
+   "reuse": "Partial. Counting in fives with coins. Recall of the 2, 5 and 10 tables stays in the Library.",
+   "source": "dist/world/loft-core.mjs, dist/world/orchard-coins.mjs",
+   "question": null
+  },
+  {
+   "topic_id": "mt_wQ89AEXhz3",
+   "name": "Times tables (age 7+)",
+   "place": null,
+   "character": null,
+   "family": "M2-III",
+   "fit": 0,
+   "hard": [
+    "mt_HhuSDxwDNM"
+   ],
+   "soft": [
+    "mt_IzQvs7k_sE"
+   ],
+   "chain": "missing immediate prerequisite",
+   "map": "Act III · library · pack-190",
+   "action": "No world quantity comes in threes, fours or eights.",
+   "reuse": "Unsuitable. Fluency stays in the Library.",
+   "source": "curriculum/topic-coverage.csv, factory/packs.json",
+   "question": null
+  },
+  {
+   "topic_id": "mt_wh3UqnWsa7",
+   "name": "Multiplication as repeated addition (age 6+)",
+   "place": "cafe",
+   "character": "Ember",
+   "family": "M2-II",
+   "fit": 1,
+   "hard": [
+    "mt_HhuSDxwDNM"
+   ],
+   "soft": [
+    "mt_GRWwTDZ3wD"
+   ],
+   "chain": "missing immediate prerequisite",
+   "map": "Act II · world · pack-190",
+   "action": "Supper serves 2 to 4 plates with the same bites on each. Ask how many puffs four plates of three need before scooping.",
+   "reuse": "Partial. New orders in supper.json fit. Its hard prerequisite, the 2, 5 and 10 tables, has no support, and arrays need a new picture.",
+   "source": "dist/world/supper-core.mjs, dist/world/content/supper.json",
+   "question": null
+  },
+  {
+   "topic_id": "mt_zOWwLxa77y",
+   "name": "Reading ×, ÷, and = Symbols",
+   "place": "cafe",
+   "character": "Ember",
+   "family": "M2-II",
+   "fit": 1,
+   "hard": [
+    "mt_LpSuPgL31x",
+    "mt_PZ909yPrEC"
+   ],
+   "soft": [
+    "mt_8RmpkDxT9L"
+   ],
+   "chain": "complete chain",
+   "map": "Act II · world · pack-190",
+   "action": "Supper is served without typing an equation. After Toasty!, show the number sentence for the table, such as 4 × 3 = 12.",
+   "reuse": "Partial. A display after serving, not a new rule. Division symbols need a sharing caption too.",
+   "source": "dist/world/supper-core.mjs, factory/out/investigate/world-coverage-audit.md",
+   "question": null
+  },
+  {
+   "topic_id": "mt_hyvHv2BCwb",
+   "name": "Decomposing a shape into more equal shares",
+   "place": "farm",
+   "character": null,
+   "family": "M3-II",
+   "fit": 2,
+   "hard": [
+    "mt_xACS3rWWDp"
+   ],
+   "soft": [],
+   "chain": "complete chain",
+   "map": "Act III · world · pack-196",
+   "action": "The cauldron's jugs come with 2, 3, 4 or 6 equal marks; the boat asks for 1/3 on a 6-mark jug. Pour the barn's half on its 2-mark jug, then shop A's half on its 4-mark jug, and compare the size of one mark.",
+   "reuse": "Close reuse. Recipe content chooses the jug. The fill rule is unchanged.",
+   "source": "dist/world/cauldron-core.mjs, dist/world/core.mjs (SITES recipes), dist/world/content/valley.json (barn recipe)",
+   "question": null
+  },
+  {
+   "topic_id": "mt_i2F1nWxJjv",
+   "name": "Numbers on a number line",
+   "place": null,
+   "character": null,
+   "family": "M4-VI",
+   "fit": 0,
+   "hard": [
+    "mt_QhFEDyIwSO",
+    "mt_uDJY0X0hgo"
+   ],
+   "soft": [],
+   "chain": "missing earlier ancestor",
+   "map": "Act VI · world · pack-195",
+   "action": "No world action solves an inequality.",
+   "reuse": "Unsuitable. Library only.",
+   "source": "curriculum/topic-coverage.csv, factory/packs.json",
+   "question": null
+  },
+  {
+   "topic_id": "mt_-af65bxfdp",
+   "name": "Measuring Liquids & Masses",
+   "place": "cafe",
+   "character": "Ember",
+   "family": "M5-III",
+   "fit": 1,
+   "hard": [
+    "mt_6oxQPNLHNv"
+   ],
+   "soft": [],
+   "chain": "missing earlier ancestor",
+   "map": "Act III · world · pack-208",
+   "action": "Ember's 500 mL jars fill in 50 mL scoops. Ask how many scoops fill a jar before pouring.",
+   "reuse": "Partial. Millilitres only. Grams, kilograms and word problems need a new object. Its earlier ancestors lack support.",
+   "source": "dist/world/birthday-core.mjs",
+   "question": null
+  },
+  {
+   "topic_id": "mt_BFJ-ch_8QU",
+   "name": "Comparing and ordering measurements",
+   "place": "marsh",
+   "character": null,
+   "family": "M5-II",
+   "fit": 1,
+   "hard": [
+    "mt_DOe893F6gN"
+   ],
+   "soft": [
+    "mt_U0waNfD8PB"
+   ],
+   "chain": "missing earlier ancestor",
+   "map": "Act II · world · pack-208",
+   "action": "Primary home is Act II's Measuring Walk (pack-208). The marsh already gives partial practice: pin the morning waterline with the clip and judge later as higher, same or lower, comparing two waterlines. The harder return could have Pip line up three planks, put them in order, then choose one to span the mill gap, including a tie on replay.",
+   "reuse": "Partial. Ordering several measures and recording <, > and = are still open. topic-coverage.csv already lists the topic as \"not yet mapped\"; leave it unchanged until evidence and prerequisite gaps are resolved.",
+   "source": "factory/packs.json (pack-208), dist/world/reed-core.mjs, curriculum/topic-coverage.csv, factory/out/investigate/six-act-pack-map.json",
+   "question": null
+  },
+  {
+   "topic_id": "mt_zkFbMLpu3U",
+   "name": "Comparing Capacity",
+   "place": "cafe",
+   "character": "Ember",
+   "family": "M5-I",
+   "fit": 1,
+   "hard": [
+    "mt_NtJYlJdUe9"
+   ],
+   "soft": [],
+   "chain": "complete chain",
+   "map": "Act I · world · pack-208",
+   "action": "Ember's jars both hold 500 mL and fill in 50 mL scoops. Which jar has more shows a difference in contents, not capacity. To elicit capacity, ask which would hold more when full and allow \"the same\", or provide unequal vessels.",
+   "reuse": "Partial. Both jars share one capacity, so a capacity comparison needs the \"the same\" answer or a new unequal vessel.",
+   "source": "dist/world/birthday-core.mjs, dist/world/birthday-jars.mjs",
+   "question": null
+  },
+  {
+   "topic_id": "mt_j5YqQnN6xe",
+   "name": "Constructing mathematical arguments",
+   "place": null,
+   "character": null,
+   "family": "M7-V",
+   "fit": 0,
+   "hard": [
+    "mt_2ESZh70NyS"
+   ],
+   "soft": [
+    "mt_cdMlC7EpTJ",
+    "mt_VKW8lOcFaw"
+   ],
+   "chain": "complete chain",
+   "map": "Act V · world · pack-205",
+   "action": "Supper's What if? tries a second seating but asks for no argument.",
+   "reuse": "Unsuitable. Multi-step proofs stay in the Library.",
+   "source": "dist/world/supper-core.mjs",
+   "question": null
+  },
+  {
+   "topic_id": "mt_lMz9nAs7VO",
+   "name": "Early Maths Vocabulary",
+   "place": "marsh",
+   "character": null,
+   "family": "M7-I",
+   "fit": 2,
+   "hard": [],
+   "soft": [
+    "mt__h7hvT4tEb",
+    "mt_qeZYF6HZ4o",
+    "mt_yBJyCfhtem"
+   ],
+   "chain": "no hard prerequisite",
+   "map": "Act I · world · pack-204",
+   "action": "The reed clip already uses higher, same and lower, and the mill answers “Too short!” or “A runway!” Ask the player which word fits before the reply.",
+   "reuse": "Close reuse. Words already in the replies. Shape and position words live at the quay.",
+   "source": "dist/world/content/reed-post.json (taglines), dist/world/content/mill.json, dist/world/quay-core.mjs",
+   "question": null
+  }
+ ]
+}

@@ -1,0 +1,62 @@
+{
+  "inventory_id": "pack-184",
+  "spec": "docs/specs/184-grain-loft.md",
+  "pins": {
+    "main": "2f03f7be78d094cb668219be70e11b3aa0267d1e",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "verdict": "fold",
+  "slice": "Act I M5/M7 The Grain Loft at mill (top loft above Brook mill: 3-D solid surfaces, 2-D face prints, V-E-F tallies, cross-section slices, layered unit-cube volume)",
+  "world_home": "mill",
+  "families": [
+    "M5-I"
+  ],
+  "topic_ids": [
+    "mt_5TBUFnCy5-",
+    "mt_IuHa5UI5od",
+    "mt_KJeEeTutJI",
+    "mt_Mnodea7mG_",
+    "mt_NSC3LT_-ch",
+    "mt_QNxFnxikCN",
+    "mt_Qcp2d_kuta",
+    "mt_REwgr0d_ss",
+    "mt_UooUHC_V7U",
+    "mt_d7XktBQPxm",
+    "mt_fEuoBYw6bU",
+    "mt_mnEVZNkX3p",
+    "mt_nRksLqt-iR",
+    "mt_nTL-owFJTF",
+    "mt_sBcRdUfAzV",
+    "mt_vJUa62bxeR",
+    "mt_vnJEztczji",
+    "mt_wUSbRt3-qw",
+    "mt_yGv8doDAmp"
+  ],
+  "five_tests": {
+    "need": {
+      "status": "met",
+      "evidence": "When the storm tips the mill's Grain Loft and Pip's apple rolls off a crate, the miller asks what rolls, slides, or stacks cleanly away from the hatch, Bramble calls a round flour print \"a cylinder\", Pip counts only visible crate blocks, Nuria fits 2-foot seedling crates into her 6x4x2 river hold, and Wren uncovers a chalked corners-edges-faces table on the beam.",
+      "path": "docs/specs/184-grain-loft.md"
+    },
+    "handle": {
+      "status": "met",
+      "evidence": "Turn seven loft solids on a tipping plank to predict roll/slide/stay, stamp faces into flour trays, chalk faces, string edges, and dot vertices on a rotatable solid at the Tally Beam, cut solids to inspect glowing cross-sections, and stack 1 to 6 unit-cube layers.",
+      "path": "docs/specs/184-grain-loft.md"
+    },
+    "demonstration": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no built world slice yet supplies an optional worked example preserving the child's draft per Spec 666."
+    },
+    "different_use": {
+      "status": "missing",
+      "evidence": "Proposal pack only; companion world slice at mill and revisits (Act III) are not yet built."
+    },
+    "lasts": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no mill world persistence or next-day neighbour reaction is built yet."
+    }
+  },
+  "open_questions": [
+    "Confirm mill top-loft placement alongside Brook mill's hoist and bridge, and Act I entry under carrier 'Pour, combine or pay' (planned revisits: Act III)."
+  ]
+}

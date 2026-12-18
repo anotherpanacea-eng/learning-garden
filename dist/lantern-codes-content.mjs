@@ -15,7 +15,7 @@ export const lanternCodeSource={
   example:'A different pair agree that a raised flag means the bakery is open and a lowered flag means it is closed. If the baker changes those meanings but the visitor keeps the old card, they may disagree even though the visitor sees the flag clearly.',
   limit:'A made-up model: real rain does not hide every short flash. Here, pretend rain hides short flashes; Dot sees only the long flashes, with no clues from the missing places. Each Send is one framed message. Sender beats do not include message-boundary time.',
   cost:'Sender beats: a short flash takes 1, a long flash 3, and each gap 1. Short, gap, long takes 1 + 1 + 3 = 5. This is a model cost, not a timed challenge.',
-  goal:'Dot can read all the messages in this pretend rain. Keep this design, or try another. A different code might do the same job.',
+  goal:'Dot can read every message in this pretend rain. Keep this design or try another. A different code could work too.',
   outcomes:{unassigned:'This message has no pattern yet. Add a short or long flash.',invisible:'No flashes reach Dot in this model rain. Silence is not an assigned message here.', 'no-card':'Dot sees the flashes, but has no agreed card. Give her a copy of your meanings.',unlisted:'Dot’s card has no matching pattern for what she sees. Compare the two cards.',ambiguous:'More than one meaning on Dot’s card looks like this. These messages need different visible patterns.',read:'Dot’s card gives the message you intended.', 'read-other':'Dot’s card gives a different message. Your two cards do not agree for this signal.'}
  }
 };

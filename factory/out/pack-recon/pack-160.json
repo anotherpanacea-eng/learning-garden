@@ -1,0 +1,51 @@
+{
+  "inventory_id": "pack-160",
+  "spec": "docs/specs/160-small-worlds.md",
+  "pins": {
+    "main": "2f03f7be78d094cb668219be70e11b3aa0267d1e",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "verdict": "fold",
+  "slice": "Act IV S2 Small Worlds at ferry (adapts #science/lens brass microscope bench onto Lake ferry source station: lens focusing, magnification ruler, animal vs plant cell compare, first-looks archive)",
+  "world_home": "ferry",
+  "families": [
+    "S2-IV"
+  ],
+  "topic_ids": [
+    "mt_1VIE8FlZvL",
+    "mt_7hB8s5eOP1",
+    "mt_C7FNeIDGc6",
+    "mt_VfA4xo4kUv",
+    "mt_bABr-c2DfV",
+    "mt_fhqBH9scsU",
+    "mt_g9RcQOhU5d",
+    "mt_lMLeNLDRO8"
+  ],
+  "five_tests": {
+    "need": {
+      "status": "met",
+      "evidence": "When the cellar brass microscope shows only dark through Pip's whole bun, Bramble mistakes a round air bubble for a giant cell, the baker inspects budding yeast, and Pip's pond jar teems with swimmers—prompting explorers to build thin wet mounts, compare animal/plant cells, and rank zoom-ladder tissues (Spec 160:19-22).",
+      "path": "docs/specs/160-small-worlds.md"
+    },
+    "handle": {
+      "status": "met",
+      "evidence": "Sequence microscope setup steps and slide coarse/fine focus across 40x and 400x slides (catching artifact air bubbles), sort shared vs plant-only cell structures, order five zoom-ladder levels, and match single-celled pond swimmers to jobs.",
+      "path": "docs/specs/160-small-worlds.md"
+    },
+    "demonstration": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no built world slice yet supplies an optional worked example preserving the child's draft per Spec 666."
+    },
+    "different_use": {
+      "status": "missing",
+      "evidence": "Proposal pack only; companion world slice at ferry and revisits (Act V) are not yet built."
+    },
+    "lasts": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no ferry world persistence or next-day neighbour reaction is built yet."
+    }
+  },
+  "open_questions": [
+    "Adapts standalone #science/lens onto Lake ferry under Act IV carrier 'Inspect a source' (planned revisits: Act V)."
+  ]
+}

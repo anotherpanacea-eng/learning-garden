@@ -9,14 +9,36 @@
   "sample": {"start": 0, "bear": 2},
   "deliveries": {
     "toys": {"item": "duck", "finish": "A duck parade!"},
-    "bakery": {"item": "cake", "finish": "A cake with a wobble!"},
+    "bakery": {"item": "cake", "finish": "Three floors of cake. Hang on, cherry!"},
     "flowers": {"item": "bouquet", "finish": "A bouquet blooms into a parasol!"},
     "books": {"item": "book", "finish": "A paper dragon unfolds!"},
     "sweets": {"item": "lolly", "finish": "A lolly takes a spin!"}
   },
   "mishaps": {
-    "sleep": "Bobbin snoozes. Try turning the key!",
+    "sleep": "Bobbin’s asleep on the job. Turn the key!",
     "short": "Hic! Bear is still waiting.",
     "past": "Whoosh! Past Bear and facing back."
+  },
+  "cards": {
+    "rounds": [
+      {"id": "A", "start": 0, "facing": 1, "parcel": 1, "bear": 3},
+      {"id": "B", "start": 4, "facing": 1, "parcel": "carried", "bear": 2},
+      {"id": "C", "start": 1, "facing": 1, "parcel": 2, "bear": 0}
+    ],
+    "sample": {
+      "start": 0,
+      "facing": 1,
+      "parcel": "carried",
+      "bear": 1,
+      "steps": [
+        {"row": ["give", "forward"], "line": "Oops. I gave it before he got there."},
+        {"row": ["forward", "give"], "line": "Same cards. Different order."}
+      ]
+    },
+    "intro": "Lay the cards. Bobbin does exactly what they say.",
+    "marketIntro": "The market cart dropped off a parcel for Bear. Lay the cards.",
+    "pinnedIntro": "Your cards are still pinned up. Try them on a new parcel?",
+    "contrast": "Bobbin is clockwork with no computer inside — he only follows the cards in order.",
+    "sleep": "Bobbin snoozes. Lay a card to wake him."
   }
 }

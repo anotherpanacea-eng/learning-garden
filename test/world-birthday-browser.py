@@ -38,6 +38,10 @@ def free_party(page):
     expect(page.locator('#birthday-share')).to_be_hidden()
     expect(page.locator('#birthday-guests button[value="4"]')).to_have_attribute('aria-pressed', 'true')
     amounts(page, 0, 0)
+    page.locator('#birthday-jump').press('Enter')
+    expect(page.locator('#birthday-cloud')).to_be_focused()
+    expect(page.locator('#birthday-cloud')).to_be_in_viewport(ratio=.98)
+    expect(page.locator('#birthday-portions')).to_be_in_viewport(ratio=.98)
     # The joke and the knots never wait for a fitting tray.
     page.locator('#birthday-bell').tap()
     expect(page.locator('#birthday-words')).to_contain_text('flame')

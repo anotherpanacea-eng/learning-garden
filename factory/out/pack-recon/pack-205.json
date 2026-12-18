@@ -1,0 +1,67 @@
+{
+  "inventory_id": "pack-205",
+  "spec": "docs/specs/205-hard-problems.md",
+  "pins": {
+    "main": "2f03f7be78d094cb668219be70e11b3aa0267d1e",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "verdict": "fold",
+  "slice": "Act III M7 The Problem Shelf at farm (Wren Halloway's multi-step shelf beside the Keeper's Desk: Understand/Plan/Do/Look-back workflow, skeptic proof chains, precision/units, Shortcut Lens, modeling cycle)",
+  "world_home": "farm",
+  "families": [
+    "M7-III"
+  ],
+  "topic_ids": [
+    "mt_3rTIyJDw7-",
+    "mt_8xVHooT4aI",
+    "mt_9KmVWCuh5_",
+    "mt_CUmjcE7W6c",
+    "mt_FAXjFkgG6X",
+    "mt_FieL-vVTI_",
+    "mt_GpltXPoaoc",
+    "mt_HY8Yycu_rz",
+    "mt_IwEOCN6bL1",
+    "mt_K3R0yaHVcx",
+    "mt_O_UOTiMvT_",
+    "mt_RKeheOL9uo",
+    "mt_SmghasIvbT",
+    "mt_ZJC7JnnPCu",
+    "mt__Itf4aQZUj",
+    "mt_a3dov8CZkq",
+    "mt_d-WZC2OyMB",
+    "mt_hImiKNiaNh",
+    "mt_hlGKg5M7qJ",
+    "mt_mQcWGh02no",
+    "mt_mywsN77hGZ",
+    "mt_pyMD_SIiYO",
+    "mt_xfwv0M83mJ",
+    "mt_yqZiX6vS7D"
+  ],
+  "five_tests": {
+    "need": {
+      "status": "met",
+      "evidence": "After the seed exchange leaves scraps on every chair, Wren gathers the stack onto the Keeper's Desk and reads the baker's honey-bun note—prompting Pip to ask what the irrelevant squeaky wheel has to do with the multi-step sum (companion 36-44).",
+      "path": "docs/specs/205-hard-problems.md"
+    },
+    "handle": {
+      "status": "met",
+      "evidence": "Break town slips into Found/Extra/Missing boxes with pre-check estimates on Plan Cards, build since/so/because chains or flag broken proof steps, attach exact units and rounding targets, inspect shortcut splits in the Structure Lens, and iterate assumptions on a Model Workshop cycle.",
+      "path": "docs/specs/205-hard-problems.md"
+    },
+    "demonstration": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no built world slice yet supplies an optional worked example preserving the child's draft per Spec 666."
+    },
+    "different_use": {
+      "status": "missing",
+      "evidence": "Proposal pack only; companion world slice at farm and revisits (Act V, Act VI) are not yet built."
+    },
+    "lasts": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no farm world persistence or next-day neighbour reaction is built yet."
+    }
+  },
+  "open_questions": [
+    "Confirm farm / Keeper's Desk shelf placement and Act III entry under carrier 'Observe and record' (planned revisits: Act V, Act VI)."
+  ]
+}

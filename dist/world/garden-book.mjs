@@ -2,6 +2,7 @@ import {busiest, plans, seasonForMonth, sighting} from './garden-core.mjs';
 import {showPicture} from './paint.mjs';
 import {paintGarden} from './garden-plants.mjs';
 import {paintRail} from './garden-scene.mjs';
+import {hasPageOneRead} from './first-page-core.mjs';
 
 const days = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
 const times = ['morning', 'noon', 'teatime'];
@@ -88,7 +89,7 @@ export function attachGarden(scene, round, farms, refresh, audio) {
     const saved = round.story?.garden;
     el('kept').hidden = !saved;
     el('kept').textContent = saved ? 'In Dot’s book · ' + schedule[saved] : '';
-    el('share').hidden = !round.story?.page;
+    el('share').hidden = !hasPageOneRead(round.story);
     el('share').disabled = saved === plan;
     el('share').textContent = saved === plan ? 'Plan offered' : saved ? 'Replace my plan' : 'Offer my plan';
   }
@@ -114,7 +115,7 @@ export function attachGarden(scene, round, farms, refresh, audio) {
     el('best').textContent = peak + (old ? ' Before, ' + schedule[previous].toLowerCase() + ' gave ' + old.count + ' at most.' : '');
     el('zero').textContent = title + ' · Monday morning. Dot looked and saw 0 sparrows.';
     el('lost').textContent = '◩  ' + days[week.findIndex(row => row[0] === null)] + ' morning. Dot lost this note. We don’t know how many.';
-    el('extra').textContent = plan === 'all' ? 'Your own plan skips nothing. The lost note is still lost.' : 'Try another plan for this same week. What did Dot miss?';
+    el('extra').textContent = plan === 'all' ? 'You planned every check. Dot’s lost note is still missing.' : 'Try another plan for this same week. What did Dot miss?';
     notePlan();
     look(0, plan === 'tea' ? 2 : 0);
   }
@@ -156,7 +157,7 @@ export function attachGarden(scene, round, farms, refresh, audio) {
   }
 
   el('share').onclick = () => {
-    if (!dialog.open || !round.story?.page || round.story.garden === plan) return;
+    if (!dialog.open || !hasPageOneRead(round.story) || round.story.garden === plan) return;
     round.story = {...round.story, garden: plan};
     farms.changed();
     refresh();

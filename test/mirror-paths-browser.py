@@ -1,6 +1,6 @@
 """Turn the Light427: actual-app Chromium, synthetic notebooks and local speech.
 One complete native journey, independent SVG physics and bounded responsive and
-ownership probes. Exact halfway ties use fractional synthetic click coordinates;
+ownership probes. Halfway ties and ±82.6° use fractional synthetic click coordinates.
 ordinary board taps use Chromium touchscreen events. No hardware, audible speech, Safari or learning qualification.
 """
 import sys
@@ -124,7 +124,7 @@ def tap(p, ident, angle, turn=0, radius=135, fractional=False):
     v=direction(CASES[ident][0]+turn*90+angle)
     xy=b.evaluate('(e,p)=>{const q=new DOMPoint(...p).matrixTransform(e.getScreenCTM());return [q.x,q.y]}',point(v,radius))
     # MouseEvent client coordinates are integer WebIDL fields in Chromium.
-    # Preserve exact doubles only for the finite tie oracle; ordinary taps stay native.
+    # Preserve exact doubles for ties and the 82.5° cutoff. Native rounding can move 82.6° inside.
     if fractional:b.evaluate("(e,xy)=>{const event=new MouseEvent('click',{bubbles:true});Object.defineProperties(event,{clientX:{value:xy[0]},clientY:{value:xy[1]}});e.dispatchEvent(event)}",xy)
     else:p.touchscreen.tap(*xy)
 
@@ -191,8 +191,8 @@ def journey(browser,base):
             if ident=='curtain':
                 for aim,expected in [(7.5,15),(-7.5,0),(74,75),(-74,-75),(22,15)]:
                     tap(p,ident,aim,fractional=abs(aim)==7.5);geometry(p,ident,expected)
-                for aim,radius in [(180,135),(0,59),(0,206),(82.6,135),(-82.6,135)]:
-                    old=state(p);tap(p,ident,aim,radius=radius);ok(state(p)==old,'invalid front/radial aim ignored')
+                for aim,radius in [(180,135),(0,59),(0,206),(82.6,135),(-82.6,135),(85,135),(-85,135)]:
+                    old=state(p);tap(p,ident,aim,radius=radius,fractional=abs(aim)==82.6);ok(state(p)==old,'invalid front/radial aim ignored')
                 tap(p,ident,75);ok(p.locator(selector('cw')).is_disabled(),'upper bound refuses clockwise step')
                 tap(p,ident,-75);ok(p.locator(selector('ccw')).is_disabled(),'lower bound refuses counterclockwise step')
                 tap(p,ident,30);layout(p,'build-820')
@@ -312,7 +312,7 @@ def responsive_and_unseen(browser,base):
 def main():
     server=host.Server(('127.0.0.1',0),host.functools.partial(host.Quiet,directory=str(host.ROOT/'dist')))
     host.threading.Thread(target=server.serve_forever,daemon=True).start()
-    base=f'http://127.0.0.1:{server.server_port}/'
+    base=f'http://127.0.0.1:{server.server_port}/library.html'
     print('Artifacts: '+str(OUT),flush=True)
     try:
         with host.sync_playwright() as pw:

@@ -193,7 +193,7 @@ export function attachLetterCat(round, audio) {
       press.cat = cat;
       press.love = love;
       love = 0;
-      el('reply').textContent = 'Those eyes are following your fish.';
+      el('reply').textContent = 'One fish. Two eyes following it.';
     }
     const {x, y} = where(e);
     toy = {x, y, turn: press.held.turn, angle: (y - 340) / 900, size: 1, flick: Math.sin(x / 37), air: true};

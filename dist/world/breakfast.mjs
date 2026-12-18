@@ -45,7 +45,7 @@ export function attachBreakfast({playSound, stopNotes, stopHearing}) {
       if (i === hide) key.setAttribute('aria-description', clues[i]);
       else key.removeAttribute('aria-description');
     });
-    words.textContent = 'Peas for breakfast! Can you spot Duckling?';
+    words.textContent = 'Peas for breakfast! Where’s Duckling hiding?';
     again.hidden = true;
     paint(1);
   }

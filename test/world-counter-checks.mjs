@@ -130,3 +130,64 @@ loadRound(round, emptyProgress());
 assert.equal(round.ribbons, undefined);
 assert.equal(round.supper, undefined);
 console.log('Counters: four tables, equal totals, every ribbon position, 27 songs and independent farm recovery passed.');
+
+// Lift one plate. The only new puff in either puzzle comes from the oven.
+import * as regroup from '../dist/world/regroup-core.mjs';
+assert.deepEqual(orders.map(regroup.offers), [null, {guests: 2, bites: 3}, null, {guests: 3, bites: 4}]);
+assert.equal(regroup.liftPlate([1]), null);
+for (const [guests, bites] of [[2, 3], [3, 4]]) {
+  const start = regroup.liftPlate(Array(guests + 1).fill(guests));
+  assert.equal(regroup.ring(start, bites), 'short');
+  const extra = regroup.bake(start);
+  const filled = regroup.fillFromTray(extra, bites);
+  assert.equal(regroup.ring(filled, bites), 'served');
+  assert.equal(regroup.tray(filled), 1);
+  assert.equal(regroup.fillFromTray(filled, bites), filled);
+  assert.equal(regroup.ring(regroup.adjust(filled, 0, 1), bites), 'over');
+  assert.equal(regroup.ring(regroup.adjust(filled, 0, -1), bites), 'short');
+  const double = regroup.adjust(start, 0, 2);
+  const uneven = regroup.fillFromTray(double, bites);
+  assert.equal(regroup.ring(uneven, bites), 'uneven');
+  const fixed = regroup.shift(uneven, 0, guests - 1);
+  assert.deepEqual(fixed, regroup.fillFromTray(start, bites));
+  assert.deepEqual(fixed, regroup.adjust(regroup.adjust(uneven, 0, -1), guests - 1, 1));
+  for (const index of [-1, guests, null, '1', 0.5]) assert.equal(regroup.adjust(start, index, 1), start);
+  for (const amount of [-2, 0, '1', 3]) assert.equal(regroup.adjust(start, 1, amount), start);
+
+  // Enumerate every distribution of the original and baked totals.
+  for (let code = 0; code < 6 ** (guests + 1); code++) {
+    const d = Array.from({length: guests + 1}, (_, i) => Math.floor(code / 6 ** i) % 6);
+    const sum = d.reduce((a,b) => a+b, 0);
+    if (sum !== guests * bites && sum !== guests * bites + 1) continue;
+    const state = Object.freeze({dishes: Object.freeze(d), guests});
+    const check = (actual, expected) => {
+      if (expected.every((n,i) => n === d[i])) assert.equal(actual, state);
+      assert.deepEqual(actual.dishes, expected);
+      assert.equal(regroup.total(actual), sum);
+    };
+    function transfer(from, to, count) {
+      const out = [...d];
+      if (d[from] >= count && d[to] + count <= 5) {
+        out[from] -= count;
+        out[to] += count;
+      }
+      return out;
+    }
+    for (let i = 0; i <= guests; i++) {
+      for (let j = 0; j <= guests; j++) check(regroup.shift(state, i, j), transfer(i, j, 1));
+      if (i < guests) {
+        check(regroup.adjust(state, i, -1), transfer(i, guests, 1));
+        for (const n of [1, 2]) check(regroup.adjust(state, i, n), transfer(guests, i, n));
+      }
+    }
+    const expected = [...d];
+    for (let i = 0; i < guests; i++) {
+      const count = Math.max(0, Math.min(expected[guests], bites - d[i]));
+      expected[i] += count;
+      expected[guests] -= count;
+    }
+    check(regroup.fillFromTray(state, bites), expected);
+    if (d[guests] === 5) assert.equal(regroup.bake(state), state);
+    else assert.deepEqual(regroup.bake(state).dishes, [...d.slice(0, -1), d[guests] + 1]);
+  }
+}

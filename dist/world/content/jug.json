@@ -1,0 +1,26 @@
+{
+  "opening": "One jug. Can we take two orders in one trip?",
+  "task": "Pick two. Will they fit? Pour to check.",
+  "prediction": "Will it spill, reach the rim or leave room?",
+  "tomorrow": "Who should we visit first tomorrow?",
+  "orders": [
+    ["barn", "boat", "shopB", "cottage", "shopA"],
+    ["cottage", "shopB", "barn", "shopA", "boat"]
+  ],
+  "changes": {
+    "shopA": {"water": [1, 3], "jug": 3},
+    "boat": {"water": [1, 2], "jug": 6}
+  },
+  "neighbours": {
+    "barn": {"name": "Barn", "greeting": "Same order for me. But yesterday’s partner changed!"},
+    "shopA": {"name": "Baker", "greeting": "One mark out of three. Little loaf today!"},
+    "cottage": {"name": "Cottage", "greeting": "Same as yesterday. Did Otter change?"},
+    "shopB": {"name": "Magpie", "greeting": "Still three of four!"},
+    "boat": {"name": "Otter", "greeting": "Three of six today. A bigger skiff!"}
+  },
+  "spare": [
+    {"site": "small", "water": [1, 4], "jug": 8},
+    {"site": "large", "water": [3, 4], "jug": 4}
+  ],
+  "example": "Two eighths fill a quarter of the jug. Three more quarters fill it to the brim."
+}

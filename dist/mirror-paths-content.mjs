@@ -1,7 +1,7 @@
 // Original finite copy for the plane-mirror construction bench (spec 427).
 export const mirrorCopy=Object.freeze({
  title:'Turn the Light',chooser:'Choose a mirror picture',introduction:'Plan where one selected light path goes after a flat mirror.',
- request:'Plan a path from the mirror’s hit point toward the green guide mark. The guide mark is a drawn point, not another object blocking light.',
+ request:'Start where the light hits the mirror. Plan a path toward the green guide mark. It’s a point in the drawing. It won’t block the light.',
  returnRequest:'Plan the path back toward the lamp. Here the lamp is also the return mark.',
  framing:'This is a geometric picture of one selected light path. Real lamps send light many ways. The drawn lines are guides, not lines you would normally see in the air.',
  normal:'The normal is a guide at right angles to the mirror at the hit point. It is not another light path. Measure both angles from this guide, not from the mirror’s surface.',

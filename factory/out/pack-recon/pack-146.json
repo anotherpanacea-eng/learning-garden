@@ -1,0 +1,53 @@
+{
+  "inventory_id": "pack-146",
+  "spec": "docs/specs/146-bell-and-drum.md",
+  "pins": {
+    "main": "ba15a6ecfd434dea1dccc2b5facea5764021a50e",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "verdict": "fold",
+  "slice": "Act II S6 Sound Bench beside the Story Loft studio (new loudness/pitch vibration rule)",
+  "world_home": "cafe",
+  "families": [
+    "S6-II"
+  ],
+  "topic_ids": [
+    "mt_DQk9oDE7gr",
+    "mt_KTSoXcO7OL",
+    "mt_LxK9OKZQZX",
+    "mt_Pau0aqLNgp",
+    "mt_VBl1T1sFCM",
+    "mt_YPSx5pbpVl",
+    "mt_ZL9qVVnpwN",
+    "mt__00ZSLnB7p",
+    "mt_ph4xZVMiVq",
+    "mt_ydtcIBwHB9"
+  ],
+  "five_tests": {
+    "need": {
+      "status": "met",
+      "evidence": "Testing loudness and pitch on Dot's studio sound bench explains how vibrations travel to the ear.",
+      "path": "docs/specs/146-bell-and-drum.md"
+    },
+    "handle": {
+      "status": "met",
+      "evidence": "Three sound-makers chosen by tab: a drum with rice on the skin, a ruler held over a table edge, and a stretched string.",
+      "path": "docs/specs/146-bell-and-drum.md"
+    },
+    "demonstration": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no built world slice yet supplies an optional worked example that preserves the child's draft per Spec 666 \u00a72."
+    },
+    "different_use": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no companion world slice spec currently supplies a second representation or return visit."
+    },
+    "lasts": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no world farm persistence or next-day neighbour reaction is built yet."
+    }
+  },
+  "open_questions": [
+    "Confirm audio-off visual vibration feedback (rice bounce and string amplitude) meets silent-play rules."
+  ]
+}

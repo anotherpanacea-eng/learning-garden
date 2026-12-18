@@ -113,7 +113,7 @@ assert.equal(lateReply(late(uneven)), 'Cloud-water is 1 scoop over. Star-water i
 const fixed = adjust(adjust(uneven, 'cloud', -1), 'star', 1);
 assert.deepEqual(late(fixed), {cloud: 0, star: 0, matches: true});
 assert.deepEqual(addBatch(zero), fixed);
-assert.match(lateReply(late(fixed)), /Save those two/);
+assert.match(lateReply(late(fixed)), /Two glasses filled.*Mine’s the wet one/);
 assert.equal(lateReply(late(adjust(zero, 'star', 2))), 'Cloud-water is 2 scoops short. Star-water is 1 scoop short.');
 // The example plays exactly that sequence on its own tray.
 assert.deepEqual(lateDemo.map(s => s.tray), [zero, uneven, fixed]);
@@ -166,3 +166,70 @@ assert.deepEqual(bunDemo.map(s => offer(bun, s.coins).result), ['short', 'short'
 for (const words of [...bunDemo.map(s => s.words), ...bunDishes.map(d => bunReply(d)), bunReply([])])
   assert.doesNotMatch(words, /Pip (is|as) (the )?seller|baker('s| is)? (the )?(customer|buyer)/i, words);
 console.log('Baker’s change: three dishes, edited replies, all 511 dishes, a 7¢ variation, Pip’s example and roles passed.');
+
+// Spec 687 (L2-E1): Check-first stage order, next-take goal cards, and differentiated Dot help.
+import {readFileSync} from 'node:fs';
+import {stageGoals, checkStageOrder, dotHelpPrompt} from '../dist/world/loft-core.mjs';
+import {scanCopySource} from '../scripts/check-child-copy.mjs';
+
+const loftCoreSource = readFileSync(new URL('../dist/world/loft-core.mjs', import.meta.url), 'utf8');
+assert.ok(!/\b(document|window|fetch|Phaser|localStorage|indexedDB)\b/.test(loftCoreSource),
+  'loft-core.mjs must remain DOM-free and storage-free');
+assert.deepEqual(scanCopySource(loftCoreSource, {path: 'dist/world/loft-core.mjs'}), []);
+const loftUiSource = readFileSync(new URL('../dist/world/loft.mjs', import.meta.url), 'utf8');
+assert.deepEqual(scanCopySource(loftUiSource, {path: 'dist/world/loft.mjs'}), []);
+
+assert.deepEqual(stageGoals.map(g => g.id), ['hat-before-bow', 'light-first', 'surprise-bow']);
+// Step 1: check-first -> plan -> revise sequence.
+const initialOrder = Object.freeze(['hat', 'light', 'bow']);
+const initialCheck = checkStageOrder(initialOrder, null);
+assert.equal(initialCheck.valid, true);
+assert.equal(initialCheck.goalId, null);
+assert.equal(initialCheck.matchesGoal, null);
+assert.equal(initialCheck.lightFirst, false);
+assert.equal(initialCheck.earlyBow, false);
+const plannedBeforeSwap = checkStageOrder(initialOrder, 'light-first');
+assert.equal(plannedBeforeSwap.matchesGoal, false);
+assert.equal(plannedBeforeSwap.lightFirst, false);
+const revisedOrder = Object.freeze(['light', 'hat', 'bow']);
+const revisedCheck = checkStageOrder(revisedOrder, 'light-first');
+assert.equal(revisedCheck.valid, true);
+assert.equal(revisedCheck.matchesGoal, true);
+assert.equal(revisedCheck.lightFirst, true);
+
+// Step 2: distinguishing 'light-first' from Mira's opening order.
+const miraOpenCheck = checkStageOrder(['bow', 'light', 'hat'], 'light-first');
+assert.equal(miraOpenCheck.matchesGoal, false);
+assert.equal(miraOpenCheck.lightFirst, false);
+assert.equal(miraOpenCheck.earlyBow, true);
+
+// Step 3: goal checks (standard & magpie).
+assert.equal(checkStageOrder(['hat', 'light', 'bow'], 'hat-before-bow').matchesGoal, true);
+assert.equal(checkStageOrder(['bow', 'light', 'hat'], 'hat-before-bow').matchesGoal, false);
+const magpieSurprise = checkStageOrder(['bow', 'light', 'hat'], 'surprise-bow', {magpie: true});
+assert.equal(magpieSurprise.matchesGoal, true);
+assert.equal(magpieSurprise.earlyBow, true);
+assert.match(magpieSurprise.summary, /magpie/i);
+assert.equal(checkStageOrder(['light', 'hat', 'bow'], 'unknown-goal').matchesGoal, null);
+
+// Step 4: invalid / corrupted order input.
+for (const bad of [['hat', 'hat', 'bow'], ['hat', 'light'], 'bad', null, undefined]) {
+  const badRes = checkStageOrder(bad, 'light-first');
+  assert.equal(badRes.valid, false);
+  assert.equal(badRes.matchesGoal, null);
+}
+
+// Step 5: Asking Dot before vs after self-try.
+const askBefore = dotHelpPrompt({triedSelf: false, goalId: 'light-first'});
+assert.equal(askBefore.kind, 'try-first-or-watch');
+assert.equal(askBefore.canOpenMira, true);
+assert.match(askBefore.text, /Check my order/i);
+const askAfter = dotHelpPrompt({triedSelf: true, goalId: 'light-first'});
+assert.equal(askAfter.kind, 'targeted-clue');
+assert.equal(askAfter.canOpenMira, true);
+assert.match(askAfter.text, /Light/);
+const askMagpie = dotHelpPrompt({triedSelf: true, goalId: 'surprise-bow', magpie: true});
+assert.equal(askMagpie.kind, 'targeted-clue');
+assert.equal(askMagpie.canOpenMira, true);
+assert.match(askMagpie.text, /magpie/i);
+console.log('Stage order (Spec 687 L2-E1): goals, check-first, invalid inputs, Ask Dot and copy scan passed.');

@@ -43,7 +43,7 @@ Companion to [spec 602](../specs/602-act-four-meeting.md). Every new child-facin
 | costs | What it costs | script (table headings) |
 | protects | What it protects | script (table headings) |
 | prompt | Which plan would you keep for Willowbank? | script |
-| worryPrompt | If something about it worries you, add the worry. Good plans have worries. | script (the Seedling job) |
+| worryPrompt | You can pick one thing that worries you, or choose No worry for now. | script (the Seedling job) |
 | keepHeading | Keep a plan for Willowbank | new |
 | noWorry | No worry for now | new |
 | keep | Keep this plan | new |
@@ -70,9 +70,9 @@ Companion to [spec 602](../specs/602-act-four-meeting.md). Every new child-facin
 
 | When | Speaker | Line |
 |---|---|---|
-| A kept Rain Paths result was offered in chapter 2 | The orchard keeper | I thought the model could tell us when the mill would flood. It only counts water in trays. I've changed my mind about what it tells us. |
+| A kept Rain Paths result was offered in chapter 2 | The orchard keeper | I thought the trays could tell me when the mill would flood. I’ve changed my mind. They tell me how much water is in the trays. I still need to watch the brook. |
 | Otherwise, the ledger evidence note was offered in chapter 1 | Pip | I was sure it was all the Sponge. Now I want to know how heavy those rains were. The counts don't tell us. |
-| Otherwise | The librarian | I thought we had to choose between certainty and doing nothing. We can keep a plan and write down what we still need to know. |
+| Otherwise | The librarian | I thought we had to wait until we knew everything. We can keep a plan now and write down what we still need to find out. |
 
 The Dutch archive line belongs to chapter 3, which has no reader yet, so it is not shipped.
 
@@ -90,7 +90,7 @@ The Dutch archive line belongs to chapter 3, which has no reader yet, so it is n
 
 **Longer** (script).
 
-> The meeting goes late. Nobody agrees about everything, and nobody pretends to. But somebody changed their mind tonight because of something they found out, and said so out loud, which takes nerve. By the time the lanterns are lit, the old map on the meeting board has new pencil on it: a line here, a question mark there, a small drawing of a reed. It isn't the same map it was this morning.
+> The meeting goes late. Nobody agrees about everything, and nobody pretends to. Somebody told the whole room what they’d found out and why it changed their mind. By the time the lanterns are lit, the old map on the meeting board has new pencil on it: a line here, a question mark there, a small drawing of a reed. It isn't the same map it was this morning.
 >
 > "That's what Hollis's pages were for," says {guide} on the walk home. "I think."
 

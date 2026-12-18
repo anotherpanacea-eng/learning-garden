@@ -10,7 +10,7 @@ export const sharedCases = [
   {
     "id": "notices",
     "title": "Two useful sides",
-    "request": "Find a factorization of 12x + 8. A shared factor can work even when a greater one exists.",
+    "request": "Find a factorization of 12x + 8. You can use a shared factor even if it isn’t the greatest one.",
     "A": 12,
     "B": 8
   },

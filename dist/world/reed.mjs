@@ -44,7 +44,7 @@ export function attachReed(round, farms, refresh, audio, toDock) {
     }
     input.setAttribute('aria-label', 'Slide the clip');
     input.setAttribute('aria-valuetext', 'Clip at ' + marker);
-    byId('reed-value').textContent = marker;
+    byId('reed-value').textContent = 'My clip · ' + marker;
     detail.textContent = 'The water is at ' + level + ' ' + (later ? 'later in the day' : 'in the morning') +
       '. The ' + (pinned ? 'morning' : 'sliding') + ' clip is at ' + marker + '. ' +
       (later ? 'Compare the water with the morning clip.' : 'What will change? The post is numbered from 0 to 5.');
@@ -60,6 +60,11 @@ export function attachReed(round, farms, refresh, audio, toDock) {
       reply.textContent = lines.pin + ' Is the water higher, the same or lower?';
     } else {
       reply.textContent = pinned ? 'Morning. The water met the clip at ' + marker + '.' : lines[result] || '';
+    }
+    if (later && (found || practice || result === 'leaf')) {
+      reply.textContent = 'Morning ' + marker + ' · Later ' + level + '. ' + reply.textContent;
+    } else if (!pinned && result) {
+      reply.textContent += ' Water at ' + level + '.';
     }
     stage.show({level, clip: marker, later: !!later, paired: !!(found || practice || result === 'leaf'),
       result: pinned && !later ? null : result || null});
@@ -96,7 +101,7 @@ export function attachReed(round, farms, refresh, audio, toDock) {
     input.setAttribute('aria-valuetext', 'Frame from ' + marker * step + ' to ' + (marker + 1) * step + ' cm');
     byId('reed-value').textContent = band;
     detail.textContent = (practice ? 'A different practice drawing.' : pack.sketch + '. Nuria marks a past storm.') +
-      ' Zero is ordinary level. The marks go up in steps of 50 cm to 250 cm. The dash is between ' +
+      ' Zero is the usual water level. Each step is 50 cm, up to 250 cm. The dash is between ' +
       bounds + ' cm. ' + input.getAttribute('aria-valuetext') + '.';
     main.hidden = !!printed && !seal;
     main.textContent = seal ? 'Go to Dot' : practice ? 'Try' : 'Print';
@@ -117,6 +122,10 @@ export function attachReed(round, farms, refresh, audio, toDock) {
       reply.textContent = result === 'above' ? pack.taglines.emptyAbove : pack.taglines.emptyBelow;
     } else {
       reply.textContent = practice ? marker === 0 ? 'Move up one space to put the dash inside.' : 'Try this frame. Does the dash fit?' : '';
+    }
+    if (!printed) {
+      const guide = (practice ? '' : 'The dash marks a past storm. ') + 'Each step is ' + step + ' ' + unit + '.';
+      reply.textContent = guide + ' ' + (reply.textContent || 'Is the dash inside your frame?');
     }
     stage.show({band: marker, mark: dash(), result: result || null, seal: seal || null});
   }

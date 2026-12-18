@@ -1,0 +1,57 @@
+{
+  "inventory_id": "pack-142",
+  "spec": "docs/specs/142-footprints-by-the-ford.md",
+  "pins": {
+    "main": "ba15a6ecfd434dea1dccc2b5facea5764021a50e",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "verdict": "fold",
+  "slice": "Act II S8 trackway table proposed at Vadoalto ford (new stride-measurement rule on mud trackway tray; distinct from original stone-slab story)",
+  "world_home": "vadoalto",
+  "families": [
+    "S8-II"
+  ],
+  "topic_ids": [
+    "mt_0T0Zf0YG6k",
+    "mt_1VSFoM44JU",
+    "mt_BnabTHkNIp",
+    "mt_DJh2JPwTf6",
+    "mt_JednrdYqpt",
+    "mt_QHKqckBdAk",
+    "mt_T8JGTJ-oNI",
+    "mt_Wpvuz3mvBq",
+    "mt_bKlnc7dyVK",
+    "mt_dpM1l5IOk6",
+    "mt_excSPNHJWZ",
+    "mt_iycQEai3dK",
+    "mt_uQljqc0J5j",
+    "mt_yrSdVrXrsF"
+  ],
+  "five_tests": {
+    "need": {
+      "status": "met",
+      "evidence": "Three-toed hollows discovered in a stone slab raise how to read trackways (proposed fold adapts the practice mud trackway tray to vadoalto, noting the companion text says Vadoalto has no stone slab).",
+      "path": "docs/specs/142-footprints-by-the-ford.md"
+    },
+    "handle": {
+      "status": "met",
+      "evidence": "Top-down mud trackway practice tray with a movable ruler edge and stride markers.",
+      "path": "docs/specs/142-footprints-by-the-ford.md"
+    },
+    "demonstration": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no built world slice yet supplies an optional worked example that preserves the child's draft per Spec 666 \u00a72."
+    },
+    "different_use": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no companion world slice spec currently supplies a second representation or return visit."
+    },
+    "lasts": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no world farm persistence or next-day neighbour reaction is built yet."
+    }
+  },
+  "open_questions": [
+    "Confirm hosting at vadoalto ford and whether a future S8 fossil-comparison slice supplies test 4 (different use)."
+  ]
+}

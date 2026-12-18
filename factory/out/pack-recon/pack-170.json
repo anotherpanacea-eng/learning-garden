@@ -1,0 +1,64 @@
+{
+  "inventory_id": "pack-170",
+  "spec": "docs/specs/170-restless-ground.md",
+  "pins": {
+    "main": "2f03f7be78d094cb668219be70e11b3aa0267d1e",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "verdict": "fold",
+  "slice": "Act III S7/S8 The Restless Ground at vadoalto (adapts #workshop/ground beside Nuria's market hall at Vadoalto: volcano viscosity, plate boundary motions, seismometer magnitudes, Watch Desk uncertainty, Shake Table)",
+  "world_home": "vadoalto",
+  "families": [
+    "S7-III",
+    "S8-III"
+  ],
+  "topic_ids": [
+    "mt_-JnOhdei6F",
+    "mt_BLQ2_OXPod",
+    "mt_JmMtZCifJB",
+    "mt_NVr4AhsvIq",
+    "mt_QtIAWOcoQT",
+    "mt_S9SKah-yi_",
+    "mt_W4j7T_PnGH",
+    "mt_Wu-ftkzoiE",
+    "mt_XrvPx5kUfO",
+    "mt_ZJu8s-Q1xa",
+    "mt_ZRoQVXf_aD",
+    "mt__kFxuAgs6d",
+    "mt_cpDpjJaE5u",
+    "mt_dSeFrAWE4v",
+    "mt_e29VrLfmYt",
+    "mt_edaoZRkK6M",
+    "mt_jwElFY7Syd",
+    "mt_mdZ3nBWChW",
+    "mt_rML9unnd9x",
+    "mt_yDZbQODIwp"
+  ],
+  "five_tests": {
+    "need": {
+      "status": "met",
+      "evidence": "When Wren finds an old 'Ground shivers' ledger column and Nuria builds Vadoalto's market hall, explorers need calm tools to distinguish magma/lava styles, measure magnitude vs intensity, read multi-signal volcano alerts, and brace structures with honest limits.",
+      "path": "docs/specs/170-restless-ground.md"
+    },
+    "handle": {
+      "status": "met",
+      "evidence": "Trace magma-to-lava paths in a volcano cutaway, mix Runny/Sticky and Low/High gas on Honey and Water eruptions, test plate-edge motions, run Shake Table braces within a 5-coin budget against Shakes 1 to 6, and balance Vadoalto's Plan Grid priorities.",
+      "path": "docs/specs/170-restless-ground.md"
+    },
+    "demonstration": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no built world slice yet supplies an optional worked example preserving the child's draft per Spec 666."
+    },
+    "different_use": {
+      "status": "missing",
+      "evidence": "Proposal pack only; companion world slice at vadoalto and revisits (Act IV, Act V) are not yet built."
+    },
+    "lasts": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no vadoalto world persistence or next-day neighbour reaction is built yet."
+    }
+  },
+  "open_questions": [
+    "Confirm vadoalto market-hall placement (paired beside Nuria's hall construction) and Act III entry under carrier 'Measure and fit' (planned revisits: Act IV, Act V)."
+  ]
+}

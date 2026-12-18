@@ -46,9 +46,21 @@
 #loft-cues [data-cue=light]::before { content:'🏮' / ''; }
 #loft-cues [data-cue=bow]::before { content:'🙇' / ''; }
 #loft-lines button { font-size:.92rem; }
+#loft-plan-strip { margin-top:10px; display:grid; gap:7px; }
+#loft-plan-strip button { font-size:.88rem; min-width:44px; }
+#loft-goals { padding:6px; border-radius:12px; background:#fff7df; border:1px solid #d4a66a; }
+#loft-check-note, #loft-dot-note, #loft-sketch-note { margin:0; font-size:.9rem; font-weight:600; }
+#loft-check-note { padding:6px 10px; border-left:4px solid #215952; background:#f5fbf8; }
+#loft-dot-note { padding:6px 10px; border-left:4px solid #8c2339; background:#fff6f0; }
+#loft-sketch-note { color:#1b564d; }
 #loft table { border-collapse:collapse; width:100%; margin-top:12px; }
 #loft :is(th,td) { text-align:center; border:1px solid #94623a; padding:6px 2px; background:#fffaec; }
 #loft th { background:#f6d396; }
+#loft td button { width:100%; padding-inline:2px; }
+#loft td button[aria-pressed=true] { text-decoration:underline double; }
+#loft #loft-goal-now, #loft #loft-recipe {
+  color:#174b42; background:#e3f1e1; border-left:4px solid #215952; padding:5px 8px; font-weight:700;
+}
 #loft #loft-card { margin-top:4px; width:100%; background:#fff0c9; border-color:#c28b42; }
 #loft-late { margin-top:10px; padding:10px; border-radius:16px; background:#fff9e7; box-shadow:inset 0 0 0 2px #e2bd84; }
 #loft #loft-late-title { font:bold 1.12rem Georgia,serif; margin:0; color:#782437; outline:0; }

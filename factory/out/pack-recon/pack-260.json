@@ -1,0 +1,51 @@
+{
+  "inventory_id": "pack-260",
+  "spec": "docs/specs/260-then-now-and-next.md",
+  "pins": {
+    "main": "2f03f7be78d094cb668219be70e11b3aa0267d1e",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "verdict": "fold",
+  "slice": "Act II E2 Then, Now and Next at farm (adapts #library/tenses into the farm's Willowbank Weather logbook: simple past/present/future, progressive, present perfect, tense consistency)",
+  "world_home": "farm",
+  "families": [
+    "E2-II"
+  ],
+  "topic_ids": [
+    "mt_7D-vlii8F-",
+    "mt_KIG5FQI5fC",
+    "mt_Of-WsrRQ8B",
+    "mt_enj1sMcfOT",
+    "mt_mkDqmejLMw",
+    "mt_mpktt3wj1M",
+    "mt_npRaYRhU2V",
+    "mt_yBJyCfhtem"
+  ],
+  "five_tests": {
+    "need": {
+      "status": "met",
+      "evidence": "Drafting Willowbank's weather log across past storms, ongoing rain, and upcoming forecasts leaves writers unsure when to pick simple past, progressive, or 'has rained', or how to hold one verb tense steady across an entry.",
+      "path": "docs/specs/260-then-now-and-next.md"
+    },
+    "handle": {
+      "status": "met",
+      "evidence": "Place past, progressive, future, and present-perfect verbs onto a Log Line visual timeline, construct be + -ing action contrasts, sort twenty irregular past verbs onto four family shelves, and tap unintended tense slips inside weather entries.",
+      "path": "docs/specs/260-then-now-and-next.md"
+    },
+    "demonstration": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no built world slice yet supplies an optional worked example preserving the child's draft per Spec 666."
+    },
+    "different_use": {
+      "status": "missing",
+      "evidence": "Proposal pack only; companion world slice at farm and revisits (Act III) are not yet built."
+    },
+    "lasts": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no farm world persistence or next-day neighbour reaction is built yet."
+    }
+  },
+  "open_questions": [
+    "Adapts standalone #library/tenses to the farm stop alongside the weather log and Seedlings garden; confirm Act II entry under carrier 'Observe and record' (planned revisits: Act III)."
+  ]
+}

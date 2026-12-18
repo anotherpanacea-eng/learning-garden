@@ -1165,7 +1165,7 @@ export const feedingBoardCopy = {
   "a other hunting": "Only the owl is a carnivore, because a carnivore must hunt its own food.** Feedback: **A carnivore eats animal foods. It does not have to hunt them. The vulture eats animal remains.",
   "b fits": "Both are carnivores: the owl eats small animals and the vulture eats animal remains.** Feedback: **Mice, voles and bones of dead animals all supply animal material. A hunter and a scavenger can share this group.",
   "controls": "Try the idea** · **Clue** · **Another example** · **Source** · **Word help** · **Hear** · **Working together** · **Skip for now** · **Back to my animal** · **Back to my idea** · **Previous step** · **Next step** · **Close this example** · **Close this source",
-  "together explanation": "Choose Working together if a grown-up is helping with this case. This is a report from you, not a test.",
+  "together explanation": "If a grown-up is helping with this case, choose Working together. This is your own report. It isn’t a test.",
   "teaching title": "Food decides the group",
   "1 rabbit clover picture basket shown": "The rabbit eats plant foods, so the rabbit goes in Herbivore.",
   "2 barn owl mouse picture basket shown": "The barn owl eats animal foods, so the barn owl goes in Carnivore.",

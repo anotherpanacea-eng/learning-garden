@@ -445,7 +445,7 @@ export const mixingTableCopy = {
   "Table footer": "The printed rows repeat the whole recipe. Your pot's row shows what you made; it may differ.",
   "Current-pot ratio line, when its first ingredient is positive": "{second ingredient} divided by {first ingredient}: {b}/{a}. This row describes your pot.",
   "For a current pot with first ingredient0": "Division by zero is not defined. Use the ordered counts and the picture instead.",
-  "Together explanation": "Choose Working together if a grown-up is helping with this invitation. It is your report, not a test.",
+  "Together explanation": "If a grown-up is helping with this invitation, choose Working together. This is your own report. It isn’t a test.",
   "Optional spoken reason note": "Tell a grown-up in your own words or point to a group. Nothing spoken is recorded or marked.",
   "Return greeting": "Your pots are here. Keep changing them. Earlier stripes still show the amounts they used.",
   "Bridge action": "Take this group to Whole Batches",

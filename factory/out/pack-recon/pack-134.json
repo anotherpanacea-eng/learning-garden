@@ -1,0 +1,63 @@
+{
+  "inventory_id": "pack-134",
+  "spec": "docs/specs/134-nile-year.md",
+  "pins": {
+    "main": "ba15a6ecfd434dea1dccc2b5facea5764021a50e",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "verdict": "merge",
+  "slice": "Spec 672 Nile cards at Lucie's desk (partial content fold live; map card and three-season flood wheel require new rules)",
+  "world_home": "paris",
+  "families": [
+    "H2-II",
+    "M5-II",
+    "S7-II"
+  ],
+  "topic_ids": [
+    "mt_8UL1opbJEt",
+    "mt_B1LdSGMP66",
+    "mt_EXlmTURK_o",
+    "mt_IR8kIjZn_V",
+    "mt_KsKLVW_ssY",
+    "mt_P0HBNfp46z",
+    "mt_PPNDO7BUrY",
+    "mt_V_kAitNbLN",
+    "mt_bhEuF-CCuY",
+    "mt_iFkd0CTwlA",
+    "mt_kgTN6yk4oE",
+    "mt_lSFwVU7V9g",
+    "mt_szw1Ln490b",
+    "mt_xAG0aMeAIN",
+    "mt_yNGrY9xJ8Y"
+  ],
+  "five_tests": {
+    "need": {
+      "status": "met",
+      "evidence": "Lucie's desk connects Willowbank's flood record keeping to ancient Nile sources.",
+      "path": "docs/specs/134-nile-year.md"
+    },
+    "handle": {
+      "status": "met",
+      "evidence": "Spec 672 ships two inspectable Met Nile plates and strips; proposal pack-134 additionally specifies an unbuilt schematic map card and three-season flood wheel.",
+      "path": "dist/world/nile-cards.mjs"
+    },
+    "demonstration": {
+      "status": "met",
+      "evidence": "Spec 672 Nile cards ship an optional worked comparison/clue step at Lucie's desk leaving the player's own readings untouched; pack-134's map/wheel remain unbuilt.",
+      "path": "dist/world/nile-cards.mjs"
+    },
+    "different_use": {
+      "status": "met",
+      "evidence": "Live nile-cards.mjs pairs two distinct artifacts (boat model and papyrus scroll) with return strips across visits.",
+      "path": "dist/world/nile-cards.mjs"
+    },
+    "lasts": {
+      "status": "met",
+      "evidence": "story.nile persists in first-page-core.mjs and triggers Lucie's revised label and return strips on subsequent visits (nile-cards.mjs).",
+      "path": "dist/world/nile-cards.mjs"
+    }
+  },
+  "open_questions": [
+    "Spec 672 already shipped two Nile plates, return strips, and story.nile revised-label reaction at paris; confirm whether pack-134's unbuilt schematic map card and three-season flood wheel merge into an H2 follow-up slice."
+  ]
+}

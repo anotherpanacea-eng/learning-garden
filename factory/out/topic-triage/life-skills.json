@@ -1,0 +1,504 @@
+{
+ "order": "TOPIC-TRIAGE-life-skills",
+ "fleet": "fleet-coordination#2009",
+ "pins": {
+  "main": "d257ebc56ea8e38df7df862dd900b2ac7f07e399",
+  "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+ },
+ "review": "Claude Opus pass for independent Codex review. Candidate homes only. Hard edges need support before a coverage claim. Soft edges are suggestions. Neither restricts access. Every situation is pretend: fictional prices and purses, no household money, no personal finances collected, no real-money transactions and no financial advice.",
+ "fit": "0 close reuse, 8 partial fit, 18 no suitable action identified. Family is an authoring suggestion.",
+ "open_questions": [
+  "Should a pretend purse that carries coins between stalls exist at all? Saving, looking after money, borrowing and planning all stop at the same missing state.",
+  "Which, if any, of the five Entrepreneurship rows without a home should wait for Bramble's pretend ribbon commission from the market pass?",
+  "Do Ways to Pay and Scams & Online Safety belong only in the Library, with a grown-up, rather than in the valley?"
+ ],
+ "remaining": "The 26 L1 IDs left by the I4 subtraction filter, recomputed at the main pin: the six-act plan, minus IDs in packs.json, minus mapped coverage rows, minus I1's 30 playable rows, minus the clockwork and market passes. Chain uses the same support test for every prerequisite: a Library pack, a mapped coverage row or an I1 playable row. A triage row is not support.",
+ "rows": [
+  {
+   "topic_id": "mt_SsS7GptD_o",
+   "name": "What Money Is",
+   "place": "cafe",
+   "character": "Pip",
+   "family": "L1-I",
+   "fit": 1,
+   "hard": [],
+   "soft": [],
+   "chain": "no hard prerequisite",
+   "action": "The orchard keeper offers Pip an extra apple and he hands back a damp core. The spoon seller wants four exact cents. Ask why the core settles nothing while four pennies buy a spoon.",
+   "reuse": "Prompt and reply only, using the apple tale and the spoon ask. offer is unchanged. The step from swapping things to coins, and digital money, need their own scene.",
+   "source": "dist/world/orchard.mjs, dist/world/orchard-core.mjs, dist/world/content/orchard.json",
+   "question": null
+  },
+  {
+   "topic_id": "mt_FNSeo9_T2Z",
+   "name": "Looking After Money",
+   "place": null,
+   "character": "Pip",
+   "family": "L1-II",
+   "fit": 0,
+   "hard": [
+    "mt_FIkqA0qhnj"
+   ],
+   "soft": [],
+   "chain": "missing immediate prerequisite",
+   "action": "Every stall starts with a fresh dish. Coins never travel with Pip between the orchard and the Loft, so nothing can be kept safe or lost.",
+   "reuse": "Unsuitable. Keeping money safe needs a pretend purse that persists between visits, which no current save key holds.",
+   "source": "dist/world/orchard.mjs, dist/world/orchard-core.mjs, dist/world/content/orchard.json, dist/world/loft.mjs, dist/world/loft-core.mjs, dist/world/first-page-core.mjs (readStory)",
+   "question": "Could Pip's satchel hold a few story coins between stalls without modelling anyone's real money?"
+  },
+  {
+   "topic_id": "mt_K8_RYIvrTV",
+   "name": "Ways to Pay",
+   "place": null,
+   "character": null,
+   "family": "L1-III",
+   "fit": 0,
+   "hard": [
+    "mt_RNRymbz5SO"
+   ],
+   "soft": [
+    "mt_FNSeo9_T2Z"
+   ],
+   "chain": "missing immediate prerequisite",
+   "action": "The valley has 1¢, 5¢ and 10¢ coins only. Cards, contactless and online payment have no art, rule or story need here.",
+   "reuse": "Unsuitable. A pretend card has no coins to count, and its safety lesson needs a grown-up.",
+   "source": "dist/world/orchard.mjs, dist/world/orchard-core.mjs, dist/world/content/orchard.json, dist/world/orchard-coins.mjs",
+   "question": "Leave for the Library, or try a pretend token at the Vadoalto river market first?"
+  },
+  {
+   "topic_id": "mt_zrCyqhngYm",
+   "name": "Saving Money",
+   "place": null,
+   "character": "Dot",
+   "family": "L1-II",
+   "fit": 0,
+   "hard": [
+    "mt_SsS7GptD_o"
+   ],
+   "soft": [
+    "mt__ab4knIaSL"
+   ],
+   "chain": "missing immediate prerequisite",
+   "action": "Pip spends at each stall and nothing is set aside. Ember's jars fill and empty within one visit.",
+   "reuse": "Unsuitable. Saving needs a goal and a balance that survives a visit. A story jar would be a new save fact, not a reprice.",
+   "source": "dist/world/orchard.mjs, dist/world/orchard-core.mjs, dist/world/content/orchard.json, dist/world/birthday-core.mjs",
+   "question": "Could the town save pretend coins towards new ferry pennants, with the total kept as one story code?"
+  },
+  {
+   "topic_id": "mt_uSUqTjOl8m",
+   "name": "Banks & Saving",
+   "place": null,
+   "character": null,
+   "family": "L1-II",
+   "fit": 0,
+   "hard": [
+    "mt_zrCyqhngYm"
+   ],
+   "soft": [
+    "mt_FNSeo9_T2Z"
+   ],
+   "chain": "missing immediate prerequisite",
+   "action": "No bank, account or interest exists. The post office sorts letters, not money.",
+   "reuse": "Unsuitable. Waits on a saving action first. Interest belongs in the Library.",
+   "source": "dist/world/content/first-page.json (visits), dist/world/orchard.mjs, dist/world/orchard-core.mjs, dist/world/content/orchard.json",
+   "question": null
+  },
+  {
+   "topic_id": "mt_bAy4dmP1-A",
+   "name": "Borrowing & Debt",
+   "place": null,
+   "character": "Bramble",
+   "family": "L1-IV",
+   "fit": 0,
+   "hard": [
+    "mt_uSUqTjOl8m"
+   ],
+   "soft": [
+    "mt_Qzbh-_v0Gq"
+   ],
+   "chain": "missing immediate prerequisite",
+   "action": "Proposed spec 678 lends Bramble's strip and the magpie's square and both come back. Nothing is owed or repaid with more.",
+   "reuse": "Unsuitable for debt. A lent object can open the idea of giving back. Interest and credit need the missing saving action and stated assumptions.",
+   "source": "docs/specs/678-pips-tail-bow.md (proposed, not on main), dist/world/ribbon-core.mjs",
+   "question": "Should borrowing wait until a pretend purse exists?"
+  },
+  {
+   "topic_id": "mt_r1hw-KenpK",
+   "name": "Financial Planning",
+   "place": null,
+   "character": null,
+   "family": "L1-II",
+   "fit": 0,
+   "hard": [
+    "mt_Qzbh-_v0Gq",
+    "mt_uSUqTjOl8m"
+   ],
+   "soft": [],
+   "chain": "missing immediate prerequisite",
+   "action": "No price or purse carries over, so no longer-term goal can be set or reached.",
+   "reuse": "Unsuitable. Budgeting Pocket Money already has scoped practice in the Library's gathering budget. Keep longer planning there.",
+   "source": "dist/world/orchard.mjs, dist/world/orchard-core.mjs, dist/world/content/orchard.json, curriculum/topic-coverage.csv, dist/gathering-budget-ui.mjs",
+   "question": null
+  },
+  {
+   "topic_id": "mt_My0OL6fhGL",
+   "name": "Advertising & Spending",
+   "place": "cafe",
+   "character": "Pip",
+   "family": "L1-III",
+   "fit": 1,
+   "hard": [
+    "mt__ab4knIaSL"
+   ],
+   "soft": [
+    "mt_RNRymbz5SO"
+   ],
+   "chain": "missing immediate prerequisite",
+   "action": "Stall keepers already add extras: an apple for the road and a spoon for luck. Ask whether the free extra changed what Pip came to buy.",
+   "reuse": "Reply lines only. offer and the prices stay fixed. Advertising that targets real buyers is out of scope, and no feeling is inferred from a tap.",
+   "source": "dist/world/orchard.mjs, dist/world/orchard-core.mjs, dist/world/content/orchard.json",
+   "question": null
+  },
+  {
+   "topic_id": "mt_cSz7XTxVAx",
+   "name": "Taxes & Public Services",
+   "place": null,
+   "character": "Dot",
+   "family": "L1-III",
+   "fit": 0,
+   "hard": [
+    "mt_uP9faJlnRq"
+   ],
+   "soft": [
+    "mt_udgPy5oAvR"
+   ],
+   "chain": "missing immediate prerequisite",
+   "action": "The ferry, the mill and the footbridge are mended in story, but no shared fund pays for them.",
+   "reuse": "Unsuitable today. I4 sends Act IV Meeting comparisons to existing stage or page controls first.",
+   "source": "factory/out/investigate/I4-recurring-carriers-synthesis.md, dist/world/cauldron-core.mjs",
+   "question": "Could the Act IV Meeting ask who pays to mend the ferry pennants, using invented town accounts only?"
+  },
+  {
+   "topic_id": "mt_asRwlPZXC3",
+   "name": "Jobs People Do",
+   "place": "farm",
+   "character": "Pip",
+   "family": "L1-I",
+   "fit": 1,
+   "hard": [],
+   "soft": [
+    "mt_SsS7GptD_o"
+   ],
+   "chain": "no hard prerequisite",
+   "action": "In Ask around, the baker keeps bread, Bramble keeps a gate and Dot sorts the letters. Ask who in the street each job helps.",
+   "reuse": "A second question on the same doors. Keep the Keeper mystery and its answers unchanged. Hollis stays offstage. Linking interests to future jobs stays out.",
+   "source": "dist/world/ask-around.mjs, dist/world/content/first-page.json (visits)",
+   "question": null
+  },
+  {
+   "topic_id": "mt_uP9faJlnRq",
+   "name": "Earning Money",
+   "place": "cafe",
+   "character": "Dot",
+   "family": "L1-II",
+   "fit": 1,
+   "hard": [
+    "mt_asRwlPZXC3"
+   ],
+   "soft": [],
+   "chain": "missing immediate prerequisite",
+   "action": "At the Loft the baker pays a dime for a 6¢ seat, and in the bun variation Pip pays her for a bun. Ask what each of them did to be paid.",
+   "reuse": "Prompt only on the existing dish. Pay for skill and hours needs a comparison no current toy holds. Children's earnings are not asked about.",
+   "source": "dist/world/loft.mjs, dist/world/loft-core.mjs",
+   "question": null
+  },
+  {
+   "topic_id": "mt_udgPy5oAvR",
+   "name": "How the Economy Works",
+   "place": null,
+   "character": null,
+   "family": "L1-III",
+   "fit": 0,
+   "hard": [
+    "mt_asRwlPZXC3",
+    "mt_RNRymbz5SO"
+   ],
+   "soft": [
+    "mt_My0OL6fhGL"
+   ],
+   "chain": "missing immediate prerequisite",
+   "action": "Each stall has one fixed price. Nothing changes a price with how many apples are left or who wants them.",
+   "reuse": "Unsuitable. A price that moves needs a new rule and a stated, invented reason.",
+   "source": "dist/world/orchard.mjs, dist/world/orchard-core.mjs, dist/world/content/orchard.json",
+   "question": "Could the Vadoalto river market show one price on two days with an invented reason, without a score?"
+  },
+  {
+   "topic_id": "mt_0Rx1ISxXFE",
+   "name": "Global Trade",
+   "place": null,
+   "character": "Léon",
+   "family": "L1-III",
+   "fit": 0,
+   "hard": [
+    "mt_udgPy5oAvR"
+   ],
+   "soft": [
+    "mt_HPf-dVtA3p"
+   ],
+   "chain": "missing immediate prerequisite",
+   "action": "Postcards and parcels already travel to Les Saules and Vadoalto. Every place uses the same cents.",
+   "reuse": "Unsuitable. Imports, exports and other currencies need new art and an I3 source review of any real currency.",
+   "source": "dist/world/quay-core.mjs, dist/world/reed-core.mjs, dist/world/orchard.mjs, dist/world/orchard-core.mjs, dist/world/content/orchard.json",
+   "question": "Is a parcel that crosses the border with a customs label worth a brief after the Act III letters?"
+  },
+  {
+   "topic_id": "mt_HPf-dVtA3p",
+   "name": "Fair Trade & Ethics",
+   "place": null,
+   "character": null,
+   "family": "L1-III",
+   "fit": 0,
+   "hard": [
+    "mt_RNRymbz5SO"
+   ],
+   "soft": [
+    "mt__ab4knIaSL"
+   ],
+   "chain": "missing immediate prerequisite",
+   "action": "Nobody says who carved the spoons or grew the apples, or what they were paid.",
+   "reuse": "Unsuitable. Fair pay needs an invented maker and a comparison. Real producers need I3 sourcing.",
+   "source": "dist/world/orchard.mjs, dist/world/orchard-core.mjs, dist/world/content/orchard.json",
+   "question": null
+  },
+  {
+   "topic_id": "mt_pOstrrS763",
+   "name": "Teamwork in Business",
+   "place": "cafe",
+   "character": "Dot",
+   "family": "L1-I",
+   "fit": 1,
+   "hard": [],
+   "soft": [
+    "mt_phpn6KhCAv"
+   ],
+   "chain": "no hard prerequisite",
+   "action": "The Loft has Stage, Tickets, Audience and Drinks counters. Mira checks the cue order while the player settles the baker's change. Ask who did which job tonight.",
+   "reuse": "Prompt only across the existing Loft steps. Dividing tasks by strengths is not modelled.",
+   "source": "dist/world/loft.mjs (Stage, Tickets), dist/world/loft-stage.mjs",
+   "question": null
+  },
+  {
+   "topic_id": "mt_phpn6KhCAv",
+   "name": "Making a Simple Plan",
+   "place": null,
+   "character": "Bramble",
+   "family": "L1-II",
+   "fit": 0,
+   "hard": [
+    "mt_RTwmvr9R7V"
+   ],
+   "soft": [
+    "mt_Qzbh-_v0Gq"
+   ],
+   "chain": "missing immediate prerequisite",
+   "action": "Bramble sells ribbons at 5¢ but nobody decides what to make, what it needs or what to charge.",
+   "reuse": "Unsuitable. A plan needs choices the player makes before selling. The market pass's pretend commission is the nearest idea.",
+   "source": "dist/world/orchard.mjs, dist/world/orchard-core.mjs, dist/world/content/orchard.json, factory/out/topic-triage/market.json",
+   "question": "Could the ribbon commission start with a short plan of thread, time and price?"
+  },
+  {
+   "topic_id": "mt_RTwmvr9R7V",
+   "name": "Having a Business Idea",
+   "place": "cafe",
+   "character": "Pip",
+   "family": "L1-V",
+   "fit": 1,
+   "hard": [
+    "mt_CrGnpVjnk8",
+    "mt_vpMDMbx4pc"
+   ],
+   "soft": [],
+   "chain": "missing immediate prerequisite",
+   "action": "The spoon seller has no change and asks for exact coins. Ask Pip what someone could bring to the market to help.",
+   "reuse": "Prompt and reply only. Spotting the problem fits. Inventing versus improving needs a choice the market does not offer.",
+   "source": "dist/world/orchard.mjs, dist/world/orchard-core.mjs, dist/world/content/orchard.json",
+   "question": null
+  },
+  {
+   "topic_id": "mt_M2Gou3O6qT",
+   "name": "Marketing Basics",
+   "place": null,
+   "character": "Bramble",
+   "family": "L1-III",
+   "fit": 0,
+   "hard": [
+    "mt_vpMDMbx4pc"
+   ],
+   "soft": [
+    "mt_RTwmvr9R7V"
+   ],
+   "chain": "missing immediate prerequisite",
+   "action": "No stall has a sign the player can make or change.",
+   "reuse": "Unsuitable today. I4 keeps the Sign Painter kind as a visual extension and tries Bramble's border before a Sign Shop.",
+   "source": "factory/out/investigate/I4-recurring-carriers-synthesis.md, factory/packs.json",
+   "question": "Should a stall sign wait for the Sign Painter kind?"
+  },
+  {
+   "topic_id": "mt_bAYy0ytbfC",
+   "name": "Pitching an Idea",
+   "place": null,
+   "character": null,
+   "family": "L1-V",
+   "fit": 0,
+   "hard": [
+    "mt_phpn6KhCAv"
+   ],
+   "soft": [
+    "mt_M2Gou3O6qT"
+   ],
+   "chain": "missing immediate prerequisite",
+   "action": "No toy asks the player to present an idea to an audience.",
+   "reuse": "Unsuitable. Speaking to others is an off-screen activity. Screen completion cannot stand in for it.",
+   "source": "docs/six-act-strands.md",
+   "question": null
+  },
+  {
+   "topic_id": "mt_dknMcCqvoY",
+   "name": "Learning from Failure",
+   "place": null,
+   "character": null,
+   "family": "L1-V",
+   "fit": 0,
+   "hard": [
+    "mt_RTwmvr9R7V"
+   ],
+   "soft": [
+    "mt_phpn6KhCAv"
+   ],
+   "chain": "missing immediate prerequisite",
+   "action": "Several toys allow a retry, such as a short plank at the mill. None has a business try, fail and change its plan.",
+   "reuse": "Unsuitable. A retry in a measuring toy is not a business decision. Real failure stories need I3 sourcing.",
+   "source": "dist/world/mill-core.mjs, dist/world/orchard.mjs, dist/world/orchard-core.mjs, dist/world/content/orchard.json",
+   "question": null
+  },
+  {
+   "topic_id": "mt_QepALf3bin",
+   "name": "Social Enterprise",
+   "place": null,
+   "character": null,
+   "family": "L1-V",
+   "fit": 0,
+   "hard": [
+    "mt_RTwmvr9R7V"
+   ],
+   "soft": [
+    "mt_cq711F7ruL"
+   ],
+   "chain": "missing immediate prerequisite",
+   "action": "No stall sells in order to help someone else.",
+   "reuse": "Unsuitable. Needs a business idea first and a stated, invented purpose.",
+   "source": "dist/world/orchard.mjs, dist/world/orchard-core.mjs, dist/world/content/orchard.json",
+   "question": null
+  },
+  {
+   "topic_id": "mt_b0sXYFblDL",
+   "name": "Ethics in Business",
+   "place": "cafe",
+   "character": "Dot",
+   "family": "L1-IV",
+   "fit": 1,
+   "hard": [
+    "mt_cq711F7ruL"
+   ],
+   "soft": [
+    "mt_HPf-dVtA3p",
+    "mt_QepALf3bin",
+    "mt_tqgZH11cP5"
+   ],
+   "chain": "missing immediate prerequisite",
+   "action": "The Loft dish already shows when the change is wrong. Ask whether the extra penny should go back even if the customer would never notice.",
+   "reuse": "Reply only, extending the market pass's good-seller row. Workers and the environment stay open.",
+   "source": "dist/world/loft.mjs, dist/world/loft-core.mjs, factory/out/topic-triage/market.json",
+   "question": null
+  },
+  {
+   "topic_id": "mt_rxJ2O_9Lkr",
+   "name": "Real Entrepreneurs",
+   "place": null,
+   "character": null,
+   "family": "L1-V",
+   "fit": 0,
+   "hard": [
+    "mt_RTwmvr9R7V"
+   ],
+   "soft": [
+    "mt_dknMcCqvoY"
+   ],
+   "chain": "missing immediate prerequisite",
+   "action": "The source names real young founders. No neighbour can stand in for them.",
+   "reuse": "Unsuitable for the valley. Keep it in the Library with a reviewed source. Never invent quotes.",
+   "source": "curriculum/marble/topics.json",
+   "question": null
+  },
+  {
+   "topic_id": "mt_tqgZH11cP5",
+   "name": "Supply Chains",
+   "place": "cafe",
+   "character": "Pip",
+   "family": "L1-III",
+   "fit": 1,
+   "hard": [
+    "mt_9gpUHWVKMR",
+    "mt_RgQxPddV8v"
+   ],
+   "soft": [
+    "mt_0Rx1ISxXFE"
+   ],
+   "chain": "missing immediate prerequisite",
+   "action": "The orchard keeper's grandad planted the trees and she sells the apples to Pip. Ask what happened to the apples between the tree and Pip's satchel.",
+   "reuse": "Prompt only, using the map reply. Making and transport steps are not playable. Its hard prerequisite, Costs & Revenue, had no home in the market pass.",
+   "source": "dist/world/orchard.mjs, dist/world/orchard-core.mjs, dist/world/content/orchard.json",
+   "question": null
+  },
+  {
+   "topic_id": "mt_7SsduPB2tP",
+   "name": "Scaling Up",
+   "place": null,
+   "character": null,
+   "family": "L1-V",
+   "fit": 0,
+   "hard": [
+    "mt_9gpUHWVKMR"
+   ],
+   "soft": [
+    "mt_pOstrrS763",
+    "mt_r1hw-KenpK"
+   ],
+   "chain": "missing immediate prerequisite",
+   "action": "Ember's jars scale a recipe for more guests. That is proportion, not a business growing.",
+   "reuse": "Unsuitable. Hiring and reaching more customers need costs and revenue first.",
+   "source": "dist/world/birthday-core.mjs",
+   "question": null
+  },
+  {
+   "topic_id": "mt_W5euSyU2sO",
+   "name": "Scams & Online Safety",
+   "place": null,
+   "character": null,
+   "family": "L1-VI",
+   "fit": 0,
+   "hard": [
+    "mt_FNSeo9_T2Z",
+    "mt_K8_RYIvrTV"
+   ],
+   "soft": [
+    "mt_tzMr83pS8v"
+   ],
+   "chain": "missing immediate prerequisite",
+   "action": "The game has no online payment or messages to fake. The Paris archive compares sources, but a scam is not a source question.",
+   "reuse": "Unsuitable. Protecting personal information is for a grown-up and the Library. Never collect details in play.",
+   "source": "dist/world/archive-core.mjs",
+   "question": null
+  }
+ ]
+}

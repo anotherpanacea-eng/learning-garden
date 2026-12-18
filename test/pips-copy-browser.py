@@ -197,8 +197,8 @@ if __name__=='__main__':
    if not chrome and Path(mac).exists():chrome=mac
    browser=pw.chromium.launch(headless=True,**({'executable_path':chrome} if chrome else {}))
    try:
-    if not os.environ.get('PIPS_PAGE_ONLY'):run(browser,f'http://127.0.0.1:{server.server_port}/')
-    run_page_copy(browser,f'http://127.0.0.1:{server.server_port}/')
+    if not os.environ.get('PIPS_PAGE_ONLY'):run(browser,f'http://127.0.0.1:{server.server_port}/library.html')
+    run_page_copy(browser,f'http://127.0.0.1:{server.server_port}/library.html')
    finally:browser.close()
  finally:server.shutdown()
  print(f'Pip’s Copy browser checks: {checks} passed. Synthetic artifacts: {OUT}')

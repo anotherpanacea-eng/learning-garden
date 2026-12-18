@@ -9,7 +9,7 @@ export function pileSource(id){
  const r=pileRules.find(x=>x.id===id);if(!r)return null;
  const gap=r.maxTake+1;
  const frames=r.lastLoses?[
-  {pile:1,text:'One seed, on your turn. You must take it, so you lose. This is a tricky number to be left with.'},
+  {pile:1,text:'One seed left. It’s your turn, so you have to take it and lose. That’s a tricky number to be left with.'},
   {pile:5,text:'Five seeds. Whatever you take, your rival can leave you one. Try taking 1, 2 or 3 and count what they could take.'},
   {pile:6,text:'From six, take one and leave five. Now your rival has the tricky pile.'},
   {pile:9,text:'The tricky numbers are 1, 5, 9, 13… One more than a multiple of four. Changing who wins changed the plan.'}

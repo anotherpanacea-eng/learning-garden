@@ -1,0 +1,64 @@
+{
+  "inventory_id": "pack-173",
+  "spec": "docs/specs/173-stones-that-remember.md",
+  "pins": {
+    "main": "2f03f7be78d094cb668219be70e11b3aa0267d1e",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "verdict": "fold",
+  "slice": "Act III S8 Stones that Remember at vadoalto (adapts #living/dig quarry dig bench beside Vadoalto ridge/quarry: grid-record before lifting, coprolite vs teeth diet clues, stratigraphy, 35 m Life Rope)",
+  "world_home": "vadoalto",
+  "families": [
+    "S8-III",
+    "S7-III",
+    "S2-III"
+  ],
+  "topic_ids": [
+    "mt_1VSFoM44JU",
+    "mt_1dXhJp6qLJ",
+    "mt_6Z42wJaKYG",
+    "mt_BnabTHkNIp",
+    "mt_GheLsWvrJ4",
+    "mt_IP0PTVfTXp",
+    "mt_JBWMqZVO7S",
+    "mt_QHKqckBdAk",
+    "mt_T8JGTJ-oNI",
+    "mt_ZJu8s-Q1xa",
+    "mt_bqL8DD1SbV",
+    "mt_dpM1l5IOk6",
+    "mt_gTDqxYkLs9",
+    "mt_iycQEai3dK",
+    "mt_lWqmKn5Jvr",
+    "mt_mqQ-DtH5m-",
+    "mt_mwirOvigWD",
+    "mt_oH1XC8aQYn",
+    "mt_u0TeRwRII_"
+  ],
+  "five_tests": {
+    "need": {
+      "status": "met",
+      "evidence": "When storm water washes labels off stones in the drawer and Bramble mistakes a coprolite for a dragon egg, explorers learn why recording square and rock layer before lifting matters, what dung vs teeth prove about diet, and how cliff layers track changing life.",
+      "path": "docs/specs/173-stones-that-remember.md"
+    },
+    "handle": {
+      "status": "met",
+      "evidence": "Inspect and record grid/layer coordinates before digging fossils out of a 4x4 bank (observing what happens if dug first), slice and magnify coprolites beside tooth clues, compare five cliff rock strata, and mark milestones along a 35 m Life Rope.",
+      "path": "docs/specs/173-stones-that-remember.md"
+    },
+    "demonstration": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no built world slice yet supplies an optional worked example preserving the child's draft per Spec 666."
+    },
+    "different_use": {
+      "status": "missing",
+      "evidence": "Proposal pack only; companion world slice at vadoalto and revisits (Act V) are not yet built."
+    },
+    "lasts": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no vadoalto world persistence or next-day neighbour reaction is built yet."
+    }
+  },
+  "open_questions": [
+    "Adapts #living/dig onto Vadoalto's high quarry bank under Act III carrier 'Inspect a source' (planned revisits: Act V)."
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "inventory_id": "pack-200",
+  "spec": "docs/specs/200-out-of-a-hundred.md",
+  "pins": {
+    "main": "2f03f7be78d094cb668219be70e11b3aa0267d1e",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "verdict": "fold",
+  "slice": "Act IV M3 Out of a Hundred at paris (adapts *Gazette* #library/percent corner beside Travelers' Archive: 100/200-square shading, three-name jars, Harvest Board base-switching, exact-cent sequential changes, Claim Desk wholes)",
+  "world_home": "paris",
+  "families": [
+    "M3-IV",
+    "M7-IV"
+  ],
+  "topic_ids": [
+    "mt_4K1dr204Hi",
+    "mt_4ubP_RMg9o",
+    "mt_ALUrJpY0cZ",
+    "mt_ESgc4YBw-a",
+    "mt_PNSyfH56eQ",
+    "mt_Vi4Vo5xs_g",
+    "mt_W17Kbwm0-u",
+    "mt_XWSGuFW7It",
+    "mt_ZM9mhHsyYZ",
+    "mt__Itf4aQZUj",
+    "mt_hlGKg5M7qJ",
+    "mt_iEXqN48w3x",
+    "mt_xAf2bu9wYK"
+  ],
+  "five_tests": {
+    "need": {
+      "status": "met",
+      "evidence": "At the orchard Harvest Board marked \"130% of last year\", Ember protests nothing can exceed all of it; Pip reads \"50% off\" in the Gazette and asks for fifty apples; Bramble hears \"40% of low fields\" as nearly half until the orchard keeper counts 12 of 30; and the baker's +10%/-10% cider lands at $1.98.",
+      "path": "docs/specs/200-out-of-a-hundred.md"
+    },
+    "handle": {
+      "status": "met",
+      "evidence": "Shade rows of 10% and singles of 1% across up to two 10x10 squares (to 200%), tag jars with matching fraction/decimal/percent cards, swap base totals on Harvest Board bars, step exact-cent percent multipliers forward/backward, and complete incomplete town Claim Cards.",
+      "path": "docs/specs/200-out-of-a-hundred.md"
+    },
+    "demonstration": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no built world slice yet supplies an optional worked example preserving the child's draft per Spec 666."
+    },
+    "different_use": {
+      "status": "missing",
+      "evidence": "Proposal pack only; companion world slice at paris and revisits (Act V) are not yet built."
+    },
+    "lasts": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no paris world persistence or next-day neighbour reaction is built yet."
+    }
+  },
+  "open_questions": [
+    "Adapts *Gazette* #library/percent onto Travelers' Archive (paris) for Act IV entry under carrier 'Pour, combine or pay' (planned revisits: Act V)."
+  ]
+}

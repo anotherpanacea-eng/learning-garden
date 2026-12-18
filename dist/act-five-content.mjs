@@ -6,7 +6,7 @@ export const actFiveContent={
   hook:'The last pages are blank, headed *For the next Keeper*. What do you want to find out?',
   opening:{
     short:['The last pages are empty. Across the top Hollis wrote *For the next Keeper*. "So," says {guide}. "What do you want to find out?"'],
-    longer:['The rest of the pages come apart all at once, the way a stack of pancakes does when you lift the top one. They\'re blank. Every single one. Pip turns them over, in case Hollis wrote on the backs. Hollis didn\'t. Across the top of the first page is a heading in the long thin handwriting, and nothing else: *For the next Keeper.* "I think that might be you," says Dot. "Or all of us. But mostly you." {guide} sits down on the bakery step. "So," they say. "What do you want to find out?"']
+    longer:['Pip lifts a corner. The rest of the pages come apart all at once. They\'re blank. Every single one. Pip turns them over, in case Hollis wrote on the backs. Hollis didn\'t. Across the top of the first page is a heading in the long thin handwriting, and nothing else: *For the next Keeper.* "I think that might be you," says Dot. "Or all of us. But mostly you." {guide} sits down on the bakery step. "So," they say. "What do you want to find out?"']
   },
   page:{
     title:'Page 5: For the next Keeper',
@@ -45,7 +45,7 @@ export const actFiveContent={
      limits:[{id:'one-hedge',text:"We only watched one hedge."},{id:'fell-asleep',text:"We fell asleep some nights."},{id:'smallest-visitors',text:"We couldn't see the smallest visitors."}]},
     {id:'gazette',title:'The Willowbank Gazette',invitation:'"Willowbank has a lot of news and no proper newspaper."',
      short:['The librarian made the Gazette for the meeting. Now everyone wants another one. Who will write it?'],
-     longer:['Since the meeting, people keep stopping the librarian in the street to ask when the next Gazette is coming out. "I only made it for the meeting," says the librarian, who is secretly delighted. "I can\'t write a whole newspaper by myself." Dot offers to deliver it. Pip offers to draw the pictures. Bramble offers to write a column called *Bramble Was Right*. Nobody has offered to find out what\'s actually happening, which is the main thing.'],
+     longer:['Since the meeting, people keep stopping the librarian in the street to ask when the next Gazette is coming out. "I only made it for the meeting," says the librarian, smoothing out the first copy yet again. "I can\'t write a whole newspaper by myself." Dot offers to deliver it. Pip offers to draw the pictures. Bramble offers to write a column called *Bramble Was Right*. Who’s going to go and find out what’s happening?'],
      keeperNote:'A good report says what happened, where, when and who saw it. It keeps what people saw separate from what they think about it. An opinion piece is allowed to argue, and it says so at the top.',
      jobs:[
       {tier:'Sprout',host:'Puppet Notice Printer',href:'#loft/printer',line:'The librarian: "Pick a picture and a headline for the front page."'},
@@ -56,7 +56,7 @@ export const actFiveContent={
      limits:[{id:'few-people',text:"We only asked a few people."},{id:'news-after',text:"Some news happened after we printed."},{id:'column-unchecked',text:"Bramble's column is not checked."}]},
     {id:'sky-night',title:'A sky-watching night',invitation:'"The library has a telescope nobody has used in years."',
      short:['There\'s a telescope in the library attic. It\'s dusty. The miller\'s cat is sitting on it. What could we see?'],
-     longer:['Up in the library attic, under a sheet, under a box, under the miller\'s cat, there is a telescope. It has brass legs and a lens cap with a heron drawn on it. "Hollis\'s," says the librarian, quietly. "They used to watch the moon from the mill roof." Nobody has used it since. Pip wants to see the moon. Dot wants to see a planet. Ember wants to see a dragon-shaped star and is very sure there is one.'],
+     longer:['Up in the library attic, under a sheet, under a box, under the miller\'s cat, there is a telescope. It has brass legs and a lens cap with a heron drawn on it. "Hollis\'s," says the librarian, quietly. "They used to watch the moon from the mill roof." Nobody has used it since. Pip wants to see the moon. Dot wants to see a planet. Ember is quite sure there’s a dragon-shaped star. She’s looking for the tail.'],
      keeperNote:'The Moon looks different from night to night because we see different amounts of its sunlit side. A planet looks like a steady bright star that moves slowly against the others over many nights.',
      jobs:[
       {tier:'Sprout',host:'Sky notes',href:'#almanac/sky',line:'Pip: "Draw the Moon tonight, the shape it really is. Then draw it again in a few days."'},
@@ -66,7 +66,7 @@ export const actFiveContent={
      limits:[{id:'cloudy',text:"Some nights were cloudy."},{id:'one-roof',text:"We only watched from one roof."},{id:'blurry',text:"The telescope is old and a bit blurry."}]},
     {id:'travelling-show',title:'A travelling show',invitation:'"Vadoalto has never seen a Willowbank show."',
      short:['Nuria says Vadoalto has never seen a puppet show. Could the Story Loft take one up the river?'],
-     longer:['In her last letter, Nuria mentioned, very casually, that Vadoalto has never had a puppet show. Not once. The librarian read that line out loud three times. A travelling show means a show that fits in a boat, puppets that survive a river trip, a story people upstream will understand, and at least a few words in Spanish. "And a heron," says the librarian. "It still needs a heron."'],
+     longer:['In her last letter, Nuria mentioned, very casually, that Vadoalto has never had a puppet show. Not once. The librarian read that line aloud three times. By the third reading, it had voices. A travelling show means a show that fits in a boat, puppets that survive a river trip, a story people upstream will understand, and at least a few words in Spanish. "And a heron," says the librarian. "It still needs a heron."'],
      keeperNote:'A show for a new audience has to make sense to people who don\'t know Willowbank. Telling a story to strangers is a good way to find out which bits only made sense to you.',
      jobs:[
       {tier:'Sprout',host:'Story Loft',href:'#loft',line:'The librarian: "Make a short scene for the show. It has to fit in one box."'},
@@ -77,7 +77,7 @@ export const actFiveContent={
      limits:[{id:'local-jokes',text:"Some jokes only work in Willowbank."},{id:'spanish-words',text:"We didn't know all the Spanish words."},{id:'one-town',text:"Only one town has seen it so far."}]},
     {id:'courier-route',title:'A new courier route',invitation:'"There must be a quicker way down to Les Saules."',
      short:['Letters to Léon take three days. {courier} thinks there\'s a quicker way. Where could it go?'],
-     longer:['Letters to Léon take three days, because they go by the long valley road and wait at every village for the post bag. {courier} is sure there\'s a quicker way. Dot is sure there isn\'t. Bramble says her grandmother\'s ribbons used to go somewhere downstream, and digs out a scrap of old map from her hat. It shows a path nobody uses, along the brook, then up over a little hill. "It might be quicker," says {guide}. "Or it might be a goat track. Let\'s find out."'],
+     longer:['A letter to Léon spends three days on the long valley road. At every village it waits for the post bag. {courier} is sure there\'s a quicker way. Dot is sure there isn\'t. Bramble says her grandmother\'s ribbons used to go somewhere downstream, and digs out a scrap of old map from her hat. It shows a path nobody uses, along the brook, then up over a little hill. "It might be quicker," says {guide}. "Or it might be a goat track. Let\'s find out."'],
      keeperNote:'A quicker route is only better if it\'s safe in every season you need it. Planning a route means knowing the distance, the time, the ground, and what to do if a way is closed.',
      jobs:[
       {tier:'Sprout',host:'Cartographer\'s Table',href:'#workshop/maps',line:'{courier}: "Help me follow Bramble\'s old path on the map, one turn at a time."'},
@@ -116,7 +116,7 @@ export const actFiveContent={
     madeDone:'First version made.',
     showTitle:'Someone sees it',
     changeTitle:'Change',
-    changes:[{id:'changed',text:'We changed one thing.'},{id:'kept',text:'We kept it as it was. Keeping it the same is a choice too.'}],
+    changes:[{id:'changed',text:'We changed one thing.'},{id:'kept',text:'We looked again and kept it as it was.'}],
     changeSave:'Keep this choice',
     changeEarlier:'A choice from an earlier version.',
     keepTitle:'Keep',
@@ -133,7 +133,7 @@ export const actFiveContent={
   ending:{
     title:'A Question of Our Own',
     short:['Your project goes into the Keeper\'s Pages. On the last line is one thing it can\'t tell us yet. Hollis would have liked that line.'],
-    longer:['{guide} helps you bind your project into the Keeper\'s Pages, right behind *For the next Keeper*. Your first version is there, wobbly in places, and the version after it. On the last line you\'ve written the thing your project can\'t tell us yet.','Pip reads that line twice. "Why put the bit you don\'t know?"','"Because the next Keeper will want to know where to start," says {guide}.','The baker, passing with a tray, looks over your shoulder. "Hollis always wrote that bit," he says. "Every page. Drove the miller mad."'],
+    longer:['{guide} helps you bind your project into the Keeper\'s Pages, right behind *For the next Keeper*. There’s your first version, and the choice you made when you looked again. On the last line you\'ve written the thing your project can\'t tell us yet.','Pip reads that line twice. "Why put the bit you don\'t know?"','"Because the next Keeper will want to know where to start," says {guide}.','The baker, passing with a tray, looks over your shoulder. "Hollis always wrote that bit," he says. "Every page. Drove the miller mad."'],
     seasons:{spring:'The windowsill is empty for the first time all year. The baker puts a geranium there instead.',summer:'You bind the page outside, in the long evening, with Pip holding the corners down.',autumn:'A leaf ends up pressed between your pages. You leave it in.',winter:'You bind the page by the café fire, and Ember breathes on the glue to dry it.'},
     almanac:'*Act V: A Question of Your Own. Our project: {project}. What it can\'t tell us yet: {limit}.*',
     between:'*Nuria\'s letters are getting longer. The last one ends: "We should do this properly. Every week."*',

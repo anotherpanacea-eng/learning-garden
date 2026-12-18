@@ -22,15 +22,17 @@ export function singInRain(scene, canvas, art, lantern, audio, words) {
   const answer = document.createElement('span');
   answer.id = 'storm-answer';
   answer.setAttribute('role', 'status');
-  controls.append(hint, answer);
+  controls.append(hint);
   frame.append(controls);
+  frame.after(answer);
 
   const tune = [], settled = new Set();
   const song = {art, players, settled, notes: [], beat, duration: 3500};
   const sound = document.getElementById('keeper-sound');
-  let finish, timer, ember, start;
+  let finish, timer, ember, start, lit, audible;
   function quiet() {
     clearTimeout(timer);
+    lit?.classList.remove('singing');
     audio.stopNotes();
   }
   // A late painting joins the current flight without restarting the tune.
@@ -67,11 +69,18 @@ export function singInRain(scene, canvas, art, lantern, audio, words) {
     const calls = song.reply ? song.notes : [note];
     song.duration = calls.length * beat + (song.reply ? 800 : 460);
     picture(song.duration);
+    audible = sound.getAttribute('aria-pressed') !== 'true';
     function hum(i) {
-      if (document.hidden || sound.getAttribute('aria-pressed') === 'true') return;
-      const hz = players[calls[i]].hz;
-      audio.playSound(hz, hz, .39, 'hum');
+      if (document.hidden) return;
+      lit?.classList.remove('singing');
+      lit = controls.querySelector('[data-note="' + calls[i] + '"]');
+      lit.classList.add('singing');
+      if (audible) {
+        const hz = players[calls[i]].hz;
+        audio.playSound(hz, hz, .39, 'hum');
+      }
       if (i + 1 < calls.length) timer = setTimeout(() => hum(i + 1), beat);
+      else timer = setTimeout(() => lit.classList.remove('singing'), beat);
     }
     hum(0);
   }
@@ -85,11 +94,21 @@ export function singInRain(scene, canvas, art, lantern, audio, words) {
     b.addEventListener('click', () => sing(note));
     b.addEventListener('keydown', e => { if (e.repeat && e.key === ' ') e.preventDefault(); });
     if (note === 'ember') ember = b;
+    else {
+      const label = document.createElement('span');
+      label.className = 'storm-pitch';
+      label.textContent = words.pitch[note];
+      b.append(label);
+    }
     controls.append(b);
   }
   const events = new AbortController();
   const options = {signal: events.signal};
-  sound.addEventListener('click', quiet, options);
+  // Muting ends the audio for this phrase. Keep showing the sequence.
+  sound.addEventListener('click', () => {
+    audible = false;
+    audio.stopNotes();
+  }, options);
   document.getElementById('keeper-hear').addEventListener('click', () => {
     // Stop a reply for the reader, but let the rain fall during the opening.
     if (song.notes.length) pause();
@@ -104,5 +123,6 @@ export function singInRain(scene, canvas, art, lantern, audio, words) {
     finish?.();
     quiet();
     controls.remove();
+    answer.remove();
   };
 }

@@ -1,0 +1,63 @@
+{
+  "inventory_id": "pack-197",
+  "spec": "docs/specs/197-joining-fractions.md",
+  "pins": {
+    "main": "2f03f7be78d094cb668219be70e11b3aa0267d1e",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "verdict": "fold",
+  "slice": "Act III M3 Joining Fractions at ribbon (Bramble's Ropewalk dye shed behind ribbon gate: equivalent split/group chains, whole-spool improper/mixed conversions, common-cut addition/subtraction)",
+  "world_home": "ribbon",
+  "families": [
+    "M3-III",
+    "M2-III"
+  ],
+  "topic_ids": [
+    "mt_-V7EnqU7gG",
+    "mt_09sySPqM9Z",
+    "mt_14T5yPXUq_",
+    "mt_70qDTI14td",
+    "mt_AYzE1EAvI0",
+    "mt_CBHwluE6Lp",
+    "mt_Ep7TDFuYUa",
+    "mt_FHIAv6dfhU",
+    "mt_FP-mjXaq3B",
+    "mt_Kr3IyA6m-O",
+    "mt_VgOePicFYK",
+    "mt_ZLqYE7la4Z",
+    "mt_a1FdAsRKOF",
+    "mt_b7T-CjOYUR",
+    "mt_e7filQgayF",
+    "mt_ebPelt-qAl",
+    "mt_gNUE4B3vuk",
+    "mt_o_p-3tCxiM",
+    "mt_vKcxX6iNOA"
+  ],
+  "five_tests": {
+    "need": {
+      "status": "met",
+      "evidence": "Joining 3/8 m blue and 2/8 m gold bows for a chair leads Pip to add bottoms (`5/16`), prompting hands-on ribbons and spools that prove why equivalent splitting scales both terms, improper fractions pack into whole spools, and unlike fractions need a common cut.",
+      "path": "docs/specs/197-joining-fractions.md"
+    },
+    "handle": {
+      "status": "met",
+      "evidence": "Split and group a meter ribbon against an uncut reference (with Add-1 contrast warning), snap 1/b pieces into full whole spools on a 0 to 4 line, build decompositions on Joining Table, and pick shared denominators on Common Cut ribbons.",
+      "path": "docs/specs/197-joining-fractions.md"
+    },
+    "demonstration": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no built world slice yet supplies an optional worked example preserving the child's draft per Spec 666."
+    },
+    "different_use": {
+      "status": "missing",
+      "evidence": "Proposal pack only; companion world slice at ribbon and revisits (Act IV) are not yet built."
+    },
+    "lasts": {
+      "status": "missing",
+      "evidence": "Proposal pack only; no ribbon world persistence or next-day neighbour reaction is built yet."
+    }
+  },
+  "open_questions": [
+    "Confirm ribbon gate / Ropewalk dye-shed placement alongside live ribbon-core/bow benches and Act III entry under carrier 'Pour, combine or pay' (planned revisits: Act IV)."
+  ]
+}

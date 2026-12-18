@@ -1,0 +1,692 @@
+{
+ "order": "TOPIC-TRIAGE-l3-batch-2",
+ "fleet": "fleet-coordination#2013",
+ "pins": {
+  "main": "e369ed7765f78856ec2e188baf0de0795df2e47e",
+  "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+ },
+ "review": "Claude Opus pass for independent Codex review. Candidate homes only. Hard edges need support before a coverage claim. Soft edges are suggestions. Neither restricts access. Strictly fictional and unscored. The owner has ruled that feelings topics may appear on screen if handled gently, so this revision brings the weave's in-world topics on screen. Gently means: a feelings moment belongs to an invented neighbour first, usually Pip; the player may join in (breathe along, offer a word for Pip, look back through the storybook) or skip; nothing asks the player to say, pick or type how they feel; nothing is recorded, checked or used to infer empathy, kindness or any trait; no household or family data. The weave's family-companion topics stay off screen, as the weave proposes, and topics that would need real groups or lives stay under I3. map repeats the merged L1-L3 story weave's proposed act and beat for comparison; it is not a placement decision.",
+ "fit": "0 close reuse, 14 partial fit, 20 no suitable action identified. Family is an authoring suggestion.",
+ "open_questions": [
+  "Mira's rehearsal carries three partial fits here (feedback, group work, roles), and disagreement waits on it. Should the weave's proposed turn before the curtain be specced before any of them is used?",
+  "Bullying, peer pressure, bystanders, digital citizenship and everyday safety stay off screen, as the weave also proposes. Should the Library hold a grown-up's prompt sheet for them, or nothing at all?"
+ ],
+ "remaining": "L3 batch 2 of 3: the 17 Friendship & Cooperation and 17 Responsible Decision-Making IDs, grouped by Marble domain, from the 88 L3 IDs in the I4 remainder at the main pin. No L3 prerequisite has support, so every chain is incomplete or has no hard prerequisite.",
+ "rows": [
+  {
+   "topic_id": "mt_33zncDHC3N",
+   "name": "Giving and Receiving Feedback",
+   "place": "cafe",
+   "character": "Mira",
+   "family": "L3-IV",
+   "fit": 1,
+   "hard": [
+    "mt_QxsoqVUt6u"
+   ],
+   "soft": [
+    "mt_Ag9NSWJu-X",
+    "mt_rqLMfiw61L",
+    "mt_sXRHr7tfS5"
+   ],
+   "chain": "missing immediate prerequisite",
+   "map": "Act IV · L3_story",
+   "action": "Pip calls “Too soon!” when the bow comes early. Mira checks her order and moves the bow last. Ask what Pip's words told her and what she did with them.",
+   "reuse": "Partial. A reply on the existing rehearsal. Feedback on the player's own work stays off screen.",
+   "source": "dist/world/loft.mjs",
+   "question": null
+  },
+  {
+   "topic_id": "mt_6xj94tmpi-",
+   "name": "Difficult Ethical Choices",
+   "place": null,
+   "character": null,
+   "family": "L3-IV",
+   "fit": 0,
+   "hard": [
+    "mt_RhntJz7p_6"
+   ],
+   "soft": [
+    "mt_CVywzrjT_c",
+    "mt_dlm3NspUyy",
+    "mt_h_shhH-6DC"
+   ],
+   "chain": "missing immediate prerequisite",
+   "map": "Act IV · L3_story",
+   "action": "Spec 120's Act IV argument, a higher wall or some marsh given back to the brook, is not built.",
+   "reuse": "Unsuitable today. Wait for the Meeting, which I4 sends to existing stage or page controls first.",
+   "source": "docs/specs/120-keeper-of-the-ways.md",
+   "question": "Should the Act IV Meeting show two neighbours with good reasons on each side, and no vote counted?"
+  },
+  {
+   "topic_id": "mt_8StiXnYq1u",
+   "name": "Leadership Styles and Influence",
+   "place": null,
+   "character": null,
+   "family": "L3-VI",
+   "fit": 0,
+   "hard": [
+    "mt_33zncDHC3N",
+    "mt_NCrbQe0LdB"
+   ],
+   "soft": [],
+   "chain": "missing immediate prerequisite",
+   "map": "Act VI · L3_story",
+   "action": "No neighbour leads a group.",
+   "reuse": "Unsuitable today.",
+   "source": "factory/out/investigate/L1-L3-story-weave.md",
+   "question": null
+  },
+  {
+   "topic_id": "mt_AbnwmKD8oe",
+   "name": "Helping Others Resolve Conflicts",
+   "place": null,
+   "character": null,
+   "family": "L3-IV",
+   "fit": 0,
+   "hard": [
+    "mt_Ag9NSWJu-X",
+    "mt_iWGnyUyN2j",
+    "mt_w4nSIDhIgC"
+   ],
+   "soft": [
+    "mt_9NQEiYLQA3"
+   ],
+   "chain": "missing immediate prerequisite",
+   "map": "Act IV · L3_story",
+   "action": "Pip gives Mira feedback on the bow. The rehearsal shows neither competing wishes nor a third neighbour helping them reach agreement.",
+   "reuse": "Unsuitable today. Mediation needs two sides and a helper.",
+   "source": "dist/world/loft.mjs",
+   "question": "Could the weave's turn before the curtain let the player suggest a swap of roles, with no preferred answer?"
+  },
+  {
+   "topic_id": "mt_Ag9NSWJu-X",
+   "name": "Communication Vocabulary",
+   "place": null,
+   "character": null,
+   "family": "L3-III",
+   "fit": 0,
+   "hard": [],
+   "soft": [],
+   "chain": "no hard prerequisite",
+   "map": "Act III · L3_story",
+   "action": "No action defines words like compromise or assertive.",
+   "reuse": "Unsuitable. Vocabulary stays in the Library.",
+   "source": "docs/six-act-strands.md",
+   "question": null
+  },
+  {
+   "topic_id": "mt_FwI7q7DSIx",
+   "name": "Taking Turns and Sharing",
+   "place": "cafe",
+   "character": "Ember",
+   "family": "L3-II",
+   "fit": 1,
+   "hard": [
+    "mt_NS5t-Jzlh8"
+   ],
+   "soft": [],
+   "chain": "missing immediate prerequisite",
+   "map": "Act II · L3_story",
+   "action": "At supper the player passes puffs between plates until every guest has the same. Ask what changed for the guest who had too few.",
+   "reuse": "Partial. Sharing only. Taking turns has no existing action; the weave proposes one in the rehearsal.",
+   "source": "dist/world/content/supper.json, dist/world/supper-core.mjs",
+   "question": null
+  },
+  {
+   "topic_id": "mt_HBcvu0UxYe",
+   "name": "Makes someone a good friend",
+   "place": "cafe",
+   "character": "Bramble",
+   "family": "L3-II",
+   "fit": 1,
+   "hard": [],
+   "soft": [
+    "mt_NS5t-Jzlh8"
+   ],
+   "chain": "no hard prerequisite",
+   "map": "Act II · L3_story",
+   "action": "At Ember's birthday Bramble ties a blue bow on Pip, though it may have been meant for the chairs. Ask what she did for Pip.",
+   "reuse": "Partial. Prompt only. Unfriendly behaviour is not modelled and should not be invented for a quiz.",
+   "source": "dist/world/content/birthday.json (blue)",
+   "question": null
+  },
+  {
+   "topic_id": "mt_I9iSzpGRn5",
+   "name": "Understanding Bullying",
+   "place": null,
+   "character": null,
+   "family": "L3-III",
+   "fit": 0,
+   "hard": [
+    "mt_h-z88yf9Pn",
+    "mt_Wc6cOTQ1bA"
+   ],
+   "soft": [
+    "mt_9NQEiYLQA3"
+   ],
+   "chain": "missing immediate prerequisite",
+   "map": "Act III · L3_family",
+   "action": "No neighbour hurts another on purpose.",
+   "reuse": "Unsuitable on screen. Keep it for an optional talk with a grown-up, never recorded.",
+   "source": "factory/out/investigate/L1-L3-story-weave.md",
+   "question": null
+  },
+  {
+   "topic_id": "mt_JiZ3H90Xg8",
+   "name": "Risk, Uncertainty, and Cognitive Bias",
+   "place": null,
+   "character": null,
+   "family": "L3-V",
+   "fit": 0,
+   "hard": [
+    "mt_6xj94tmpi-",
+    "mt_RNeEF1JU4J"
+   ],
+   "soft": [],
+   "chain": "missing immediate prerequisite",
+   "map": "Act V · L3_story",
+   "action": "Nuria's 240 cm is marked as an estimate, but no choice weighs a risk.",
+   "reuse": "Unsuitable. Cognitive bias stays in the Library.",
+   "source": "dist/world/content/reed-post.json (scope)",
+   "question": null
+  },
+  {
+   "topic_id": "mt_JivEBTD_KV",
+   "name": "Peer Pressure and Resisting It",
+   "place": null,
+   "character": null,
+   "family": "L3-IV",
+   "fit": 0,
+   "hard": [
+    "mt_h-z88yf9Pn",
+    "mt_RhntJz7p_6",
+    "mt_yCmYV9ruQu"
+   ],
+   "soft": [
+    "mt_rqLMfiw61L"
+   ],
+   "chain": "missing immediate prerequisite",
+   "map": "Act IV · L3_family",
+   "action": "No neighbour presses another to do wrong.",
+   "reuse": "Unsuitable on screen. Keep it for an optional talk with a grown-up, never recorded.",
+   "source": "factory/out/investigate/L1-L3-story-weave.md",
+   "question": null
+  },
+  {
+   "topic_id": "mt_LPYPuSaxv_",
+   "name": "Ethical Frameworks and Moral Reasoning",
+   "place": null,
+   "character": null,
+   "family": "L3-VI",
+   "fit": 0,
+   "hard": [
+    "mt_h_shhH-6DC",
+    "mt_JivEBTD_KV",
+    "mt_WtO50EZQkf"
+   ],
+   "soft": [],
+   "chain": "missing immediate prerequisite",
+   "map": "Act VI · L3_family",
+   "action": "No action compares ethical frameworks.",
+   "reuse": "Unsuitable on screen. Keep it for an optional talk with a grown-up, never recorded.",
+   "source": "factory/out/investigate/L1-L3-story-weave.md",
+   "question": null
+  },
+  {
+   "topic_id": "mt_NCrbQe0LdB",
+   "name": "Honest Conversations and Conflict Repair",
+   "place": null,
+   "character": null,
+   "family": "L3-IV",
+   "fit": 0,
+   "hard": [
+    "mt_AbnwmKD8oe",
+    "mt_nqM2OW0Qlm"
+   ],
+   "soft": [],
+   "chain": "missing immediate prerequisite",
+   "map": "Act IV · L3_story",
+   "action": "No two neighbours fall out and repair it.",
+   "reuse": "Unsuitable today. The weave places repair in the Act IV dispute, which is not built.",
+   "source": "factory/out/investigate/L1-L3-story-weave.md",
+   "question": null
+  },
+  {
+   "topic_id": "mt_NS5t-Jzlh8",
+   "name": "Vocabulary: working with others",
+   "place": null,
+   "character": null,
+   "family": "L3-II",
+   "fit": 0,
+   "hard": [],
+   "soft": [],
+   "chain": "no hard prerequisite",
+   "map": "Act II · L3_story",
+   "action": "No action defines cooperate, include or disagree respectfully.",
+   "reuse": "Unsuitable. Vocabulary stays in the Library.",
+   "source": "docs/six-act-strands.md",
+   "question": null
+  },
+  {
+   "topic_id": "mt_PdYlsA33jB",
+   "name": "Asking for Help",
+   "place": "farm",
+   "character": null,
+   "family": "L3-I",
+   "fit": 1,
+   "hard": [],
+   "soft": [
+    "mt_f8n4txtLej",
+    "mt_NS5t-Jzlh8",
+    "mt_YbX3LD0Eca"
+   ],
+   "chain": "no hard prerequisite",
+   "map": "Act I · L3_story",
+   "action": "Nearly every visit opens with a neighbour asking for help: “Can you mend my barn?” Ask what the neighbour did first before the barn got fixed.",
+   "reuse": "Partial. Neighbours model asking. The player is never asked whether they need help.",
+   "source": "dist/world/content/valley.json (barn), dist/world/cauldron-core.mjs",
+   "question": null
+  },
+  {
+   "topic_id": "mt_QxsoqVUt6u",
+   "name": "Working Well in a Group",
+   "place": "cafe",
+   "character": "Mira",
+   "family": "L3-II",
+   "fit": 1,
+   "hard": [
+    "mt_FwI7q7DSIx",
+    "mt_YbX3LD0Eca"
+   ],
+   "soft": [
+    "mt_Ag9NSWJu-X",
+    "mt_mB7DVai-Uf",
+    "mt_wwdRhPyz6s"
+   ],
+   "chain": "missing immediate prerequisite",
+   "map": "Act II · L3_story",
+   "action": "The Loft has Stage, Tickets, Audience and Drinks counters. Ask what the show needs from each counter before the curtain.",
+   "reuse": "Partial. Prompt only across the existing counters. Contributing one's own idea needs a new choice.",
+   "source": "dist/world/loft.mjs",
+   "question": null
+  },
+  {
+   "topic_id": "mt_RNeEF1JU4J",
+   "name": "Ethics in Real-World Issues",
+   "place": null,
+   "character": null,
+   "family": "L3-V",
+   "fit": 0,
+   "hard": [
+    "mt_6xj94tmpi-"
+   ],
+   "soft": [
+    "mt_cOknxrYhwL",
+    "mt_h_shhH-6DC",
+    "mt_iodbOOmEQs",
+    "mt_Mb1JUJmnbX"
+   ],
+   "chain": "missing immediate prerequisite",
+   "map": "Act V · L3_story",
+   "action": "No real-world issue appears in play, and a personal position should not be collected.",
+   "reuse": "Unsuitable on screen. Keep it for an optional talk with a grown-up, never recorded.",
+   "source": "factory/out/investigate/L1-L3-story-weave.md",
+   "question": null
+  },
+  {
+   "topic_id": "mt_RhntJz7p_6",
+   "name": "Stop, Think, Then Choose",
+   "place": "farm",
+   "character": "Bobbin",
+   "family": "L3-II",
+   "fit": 1,
+   "hard": [
+    "mt_UHQfb-n-w3"
+   ],
+   "soft": [
+    "mt_h-z88yf9Pn",
+    "mt_q7zxOloj_L",
+    "mt_QR3vxbN1o4"
+   ],
+   "chain": "missing immediate prerequisite",
+   "map": "Act II · L3_story",
+   "action": "Before releasing Bobbin, the player chooses how many turns to wind. Ask what will happen at each count before letting go.",
+   "reuse": "Partial. The pause before release is a counting plan, not a social choice. Prompt only.",
+   "source": "dist/world/clockwork.mjs, dist/world/clockwork-core.mjs",
+   "question": null
+  },
+  {
+   "topic_id": "mt_UHQfb-n-w3",
+   "name": "Actions and Their Consequences",
+   "place": "mill",
+   "character": null,
+   "family": "L3-II",
+   "fit": 1,
+   "hard": [
+    "mt_uTKgmWqSoI"
+   ],
+   "soft": [],
+   "chain": "missing immediate prerequisite",
+   "map": "Act II · L3_story",
+   "action": "A short plank at the mill gives “Too short! The wheel got a bath.” Ask whose flour would have got wet.",
+   "reuse": "Partial. The mill shows a consequence for someone else. The reply exists. Nothing is scored.",
+   "source": "dist/world/content/mill.json, dist/world/mill-core.mjs",
+   "question": null
+  },
+  {
+   "topic_id": "mt_Wc6cOTQ1bA",
+   "name": "Right and Wrong Choices",
+   "place": "cafe",
+   "character": "Dot",
+   "family": "L3-II",
+   "fit": 1,
+   "hard": [
+    "mt_uTKgmWqSoI"
+   ],
+   "soft": [
+    "mt_UHQfb-n-w3"
+   ],
+   "chain": "missing immediate prerequisite",
+   "map": "Act II · L3_story",
+   "action": "The Loft dish shows when the change is wrong. Ask whether a penny should go back to the baker even if she would never notice.",
+   "reuse": "Partial. Shares the market pass's good-seller row and the life-skills ethics row. Reply only.",
+   "source": "dist/world/loft.mjs, dist/world/loft-core.mjs, factory/out/topic-triage/market.json",
+   "question": null
+  },
+  {
+   "topic_id": "mt_WtO50EZQkf",
+   "name": "Online Identity and Misinformation",
+   "place": null,
+   "character": null,
+   "family": "L3-V",
+   "fit": 0,
+   "hard": [
+    "mt_JiZ3H90Xg8",
+    "mt_zIzJGkaj0Q"
+   ],
+   "soft": [],
+   "chain": "missing immediate prerequisite",
+   "map": "Act V · L3_family",
+   "action": "The valley is offline. No online identity or feed exists.",
+   "reuse": "Unsuitable on screen. Keep it for an optional talk with a grown-up, never recorded.",
+   "source": "factory/out/investigate/L1-L3-story-weave.md",
+   "question": null
+  },
+  {
+   "topic_id": "mt_X7Tu94-a2m",
+   "name": "Friendships change over time",
+   "place": null,
+   "character": "Léon",
+   "family": "L3-III",
+   "fit": 0,
+   "hard": [
+    "mt_HBcvu0UxYe"
+   ],
+   "soft": [
+    "mt_iWGnyUyN2j"
+   ],
+   "chain": "missing immediate prerequisite",
+   "map": "Act III · L3_story",
+   "action": "Léon is a new correspondent in Act III. No current scene shows a friendship forming or fading.",
+   "reuse": "Unsuitable today. Hollis stays offstage until Act VI, so the old Keeper's absence is not a friendship story yet.",
+   "source": "docs/specs/120-keeper-of-the-ways.md",
+   "question": null
+  },
+  {
+   "topic_id": "mt_YbX3LD0Eca",
+   "name": "Listening to Others",
+   "place": "farm",
+   "character": "Pip",
+   "family": "L3-II",
+   "fit": 1,
+   "hard": [
+    "mt_NS5t-Jzlh8"
+   ],
+   "soft": [
+    "mt_mB7DVai-Uf"
+   ],
+   "chain": "missing immediate prerequisite",
+   "map": "Act II · L3_story",
+   "action": "In Ask around, the book follows each answer with a question about what was actually said, such as whether the librarian said which book. Ask what the neighbour said before guessing.",
+   "reuse": "Partial. Listening to a written answer. Looking at a speaker and waiting are off screen.",
+   "source": "dist/world/ask-around.mjs, dist/world/content/first-page.json (visits)",
+   "question": null
+  },
+  {
+   "topic_id": "mt_h-z88yf9Pn",
+   "name": "Vocabulary: ethics and citizenship",
+   "place": null,
+   "character": null,
+   "family": "L3-III",
+   "fit": 0,
+   "hard": [],
+   "soft": [],
+   "chain": "no hard prerequisite",
+   "map": "Act III · L3_story",
+   "action": "No action defines rights, upstander or bystander.",
+   "reuse": "Unsuitable. Vocabulary stays in the Library.",
+   "source": "docs/six-act-strands.md",
+   "question": null
+  },
+  {
+   "topic_id": "mt_h_shhH-6DC",
+   "name": "Community Rights and Responsibilities",
+   "place": null,
+   "character": null,
+   "family": "L3-IV",
+   "fit": 0,
+   "hard": [
+    "mt_h-z88yf9Pn",
+    "mt_rkrG2w7WXI"
+   ],
+   "soft": [],
+   "chain": "missing immediate prerequisite",
+   "map": "Act IV · L3_story",
+   "action": "No town meeting exists yet.",
+   "reuse": "Unsuitable today. Act IV Meeting.",
+   "source": "docs/specs/120-keeper-of-the-ways.md",
+   "question": null
+  },
+  {
+   "topic_id": "mt_iWGnyUyN2j",
+   "name": "Resolving Disagreements with Friends",
+   "place": null,
+   "character": null,
+   "family": "L3-III",
+   "fit": 0,
+   "hard": [
+    "mt_Ag9NSWJu-X",
+    "mt_HBcvu0UxYe",
+    "mt_YbX3LD0Eca"
+   ],
+   "soft": [
+    "mt_kvrvpQris4",
+    "mt_wwdRhPyz6s"
+   ],
+   "chain": "missing immediate prerequisite",
+   "map": "Act III · L3_story",
+   "action": "In Mira's rehearsal Pip calls “Too soon!” and Mira moves the bow last. That is feedback taken, not two wishes worked out.",
+   "reuse": "Unsuitable today. A disagreement needs each neighbour to say what they want and try an order together. Personal situations stay outside the valley.",
+   "source": "dist/world/loft.mjs",
+   "question": "Could the weave's turn before the curtain have Mira and Pip each say what they want and try an order together? That turn needs its own spec before players negotiate roles or turns."
+  },
+  {
+   "topic_id": "mt_nqM2OW0Qlm",
+   "name": "Social Cues and Group Dynamics",
+   "place": "cafe",
+   "character": "Ember",
+   "family": "L3-IV",
+   "fit": 1,
+   "hard": [
+    "mt_rqLMfiw61L",
+    "mt_z98J_Zg2L3"
+   ],
+   "soft": [],
+   "chain": "missing immediate prerequisite",
+   "map": "Act IV · L3_story",
+   "action": "Ember has mentioned her birthday eleven times “by accident”. Ask what she might be hinting without saying it.",
+   "reuse": "Partial. Subtext and hints from a fictional neighbour. In-groups, exclusion and gossip stay out and are not invented.",
+   "source": "dist/world/content/birthday.json (arrival)",
+   "question": null
+  },
+  {
+   "topic_id": "mt_q3vRl4dddK",
+   "name": "Everyday Safety Awareness",
+   "place": null,
+   "character": null,
+   "family": "L3-I",
+   "fit": 0,
+   "hard": [],
+   "soft": [
+    "mt_uTKgmWqSoI"
+   ],
+   "chain": "no hard prerequisite",
+   "map": "Act I · L3_family",
+   "action": "Real safety rules belong to a player's own grown-ups.",
+   "reuse": "Unsuitable on screen. Keep it for an optional talk with a grown-up, never recorded.",
+   "source": "factory/out/investigate/L1-L3-story-weave.md",
+   "question": null
+  },
+  {
+   "topic_id": "mt_rkrG2w7WXI",
+   "name": "Rules and agreements exist",
+   "place": "cafe",
+   "character": null,
+   "family": "L3-II",
+   "fit": 1,
+   "hard": [
+    "mt_uTKgmWqSoI"
+   ],
+   "soft": [
+    "mt_Wc6cOTQ1bA"
+   ],
+   "chain": "missing immediate prerequisite",
+   "map": "Act II · L3_story",
+   "action": "The spoon seller asks for exact coins because he has no change, only spoons. Ask why his stall has that rule.",
+   "reuse": "Partial. Reply on the existing ask. Following a rule when unwatched is not observable.",
+   "source": "dist/world/content/orchard.json (spoon)",
+   "question": null
+  },
+  {
+   "topic_id": "mt_rqLMfiw61L",
+   "name": "Assertive Communication",
+   "place": "cafe",
+   "character": null,
+   "family": "L3-IV",
+   "fit": 1,
+   "hard": [
+    "mt_Ag9NSWJu-X",
+    "mt_iWGnyUyN2j"
+   ],
+   "soft": [
+    "mt_35-DhMh_Yr"
+   ],
+   "chain": "missing immediate prerequisite",
+   "map": "Act IV · L3_story",
+   "action": "The spoon seller says “Pay me exactly, please.” Ask how he says what he needs without being pushy.",
+   "reuse": "Partial. Modelled by a neighbour only. Saying no is not practised on screen.",
+   "source": "dist/world/content/orchard.json (spoon)",
+   "question": null
+  },
+  {
+   "topic_id": "mt_uTKgmWqSoI",
+   "name": "Vocabulary: making decisions and keeping safe",
+   "place": null,
+   "character": null,
+   "family": "L3-I",
+   "fit": 0,
+   "hard": [],
+   "soft": [],
+   "chain": "no hard prerequisite",
+   "map": "Act I · L3_story",
+   "action": "No action defines consequence, trusted adult or safe.",
+   "reuse": "Unsuitable. Vocabulary stays with the Library and a grown-up.",
+   "source": "docs/six-act-strands.md",
+   "question": null
+  },
+  {
+   "topic_id": "mt_w4nSIDhIgC",
+   "name": "Roles in a Group",
+   "place": "cafe",
+   "character": "Mira",
+   "family": "L3-II",
+   "fit": 1,
+   "hard": [
+    "mt_QxsoqVUt6u"
+   ],
+   "soft": [
+    "mt_Ag9NSWJu-X"
+   ],
+   "chain": "missing immediate prerequisite",
+   "map": "Act II · L3_story",
+   "action": "In the Loft, Mira runs the stage while the player settles the tickets. Ask what job each one has tonight.",
+   "reuse": "Partial. Roles are fixed by the counters. Choosing a role is the weave's proposed turn before the curtain.",
+   "source": "dist/world/loft.mjs",
+   "question": null
+  },
+  {
+   "topic_id": "mt_yCmYV9ruQu",
+   "name": "Bystanders and Upstanders",
+   "place": null,
+   "character": null,
+   "family": "L3-III",
+   "fit": 0,
+   "hard": [
+    "mt_h-z88yf9Pn",
+    "mt_I9iSzpGRn5"
+   ],
+   "soft": [
+    "mt_lAvS72LOUO"
+   ],
+   "chain": "missing immediate prerequisite",
+   "map": "Act III · L3_family",
+   "action": "No neighbour witnesses unkindness.",
+   "reuse": "Unsuitable on screen. Keep it for an optional talk with a grown-up, never recorded.",
+   "source": "factory/out/investigate/L1-L3-story-weave.md",
+   "question": null
+  },
+  {
+   "topic_id": "mt_z98J_Zg2L3",
+   "name": "Self-Reflection in Relationships",
+   "place": "cafe",
+   "character": "Pip",
+   "family": "L3-IV",
+   "fit": 1,
+   "hard": [
+    "mt_rqLMfiw61L"
+   ],
+   "soft": [
+    "mt_33zncDHC3N",
+    "mt_H8dEMH_wik",
+    "mt_rpug2tkYhb"
+   ],
+   "chain": "missing immediate prerequisite",
+   "map": "Act IV · L3_story",
+   "action": "After the rehearsal, Pip could wonder aloud whether shouting “Too soon!” helped Mira or just startled her.",
+   "reuse": "Partial. A gentle line for Pip about his own part. The player's friendships are never asked about.",
+   "source": "dist/world/loft.mjs",
+   "question": null
+  },
+  {
+   "topic_id": "mt_zIzJGkaj0Q",
+   "name": "Basic digital citizenship",
+   "place": null,
+   "character": null,
+   "family": "L3-III",
+   "fit": 0,
+   "hard": [
+    "mt_h-z88yf9Pn",
+    "mt_q3vRl4dddK"
+   ],
+   "soft": [
+    "mt_I9iSzpGRn5"
+   ],
+   "chain": "missing immediate prerequisite",
+   "map": "Act III · L3_family",
+   "action": "The valley is offline with no chat.",
+   "reuse": "Unsuitable on screen. Keep it for an optional talk with a grown-up, never recorded.",
+   "source": "factory/out/investigate/L1-L3-story-weave.md",
+   "question": null
+  }
+ ]
+}
