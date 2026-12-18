@@ -1,0 +1,50 @@
+{
+  "id": "TOPIC-TRIAGE-m3-ferry",
+  "type": "TOPIC-TRIAGE",
+  "tier": "A",
+  "batch": "willowbank-maths",
+  "inputs": {
+    "pins": {
+      "main": "9a0aa5de209cbc25a5e090ffe04ae2a4ea252db3",
+      "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+    },
+    "files": [
+      "curriculum/six-act-topic-plan.csv",
+      "curriculum/marble/dependencies.json",
+      "factory/lesson-brief.md",
+      "factory/orders/willowbank-next/SLICE-BUILD-ferry-market.json"
+    ],
+    "topic_ids": [
+      "mt_ePXg_XyCKU",
+      "mt_ESgc4YBw-a",
+      "mt_PNSyfH56eQ",
+      "mt_h0gJcSuwdL",
+      "mt_2OtRUM_0zW",
+      "mt_FnUJMXPUZX",
+      "mt_kLQOzZYrd5",
+      "mt_nOCPx5qw0Z",
+      "mt_xAf2bu9wYK",
+      "mt_ALUrJpY0cZ",
+      "mt_ATYLKt0je-",
+      "mt_FspV_imUGK",
+      "mt_XWSGuFW7It",
+      "mt_1badik7iKJ",
+      "mt_tpT9brpI6D",
+      "mt_iEXqN48w3x",
+      "mt_5mIcmKRCgA",
+      "mt_yK51ZnKA8m"
+    ],
+    "seat": "Neon High",
+    "brief": "Check the proposed Floating Market 3-baskets-for-2-bundles exchange across 9, 10, 11, and 12 baskets, separate counting from proportional reasoning, and triage all 18 Ratio & Proportion topics honestly."
+  },
+  "output": "factory/out/topic-triage/m3-ferry.json",
+  "checks": [
+    "Match topic names and direct hard/soft edges to the pinned Marble source.",
+    "Separate proposed spec actions from built runtime; leave unsupported topics unassigned."
+  ],
+  "accept": "LG-100 candidate routes only. Cite observable player action, missing evidence, and a plausible return. Leave unsupported topics unassigned.",
+  "forbid": [
+    "Act III production promotion or invented playtest results",
+    "New save fields, scoring, credit or atlas edits"
+  ]
+}

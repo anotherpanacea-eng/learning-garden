@@ -1,0 +1,149 @@
+{
+  "order": "TOPIC-TRIAGE-h1-inquiry",
+  "fleet": "LG-100",
+  "pins": {
+    "main": "9a0aa5de209cbc25a5e090ffe04ae2a4ea252db3",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "review": "Neon High pass revised after Codex Astra 6.3 review. Completes all 90 History topics in Marble pin 96a7933. Candidate homes only. Hard edges need established instructional support before any coverage claim.",
+  "fit": "2 close reuse, 4 partial fit, 1 unassigned. Family is an authoring suggestion.",
+  "open_questions": [
+    "mt_VXcua6-txq (Vocabulary: historical thinking, 20 Marble terms) is a hard prerequisite for 5 of the other 6 H1 topics, yet only a few terms ('source', 'BCE') appear in child-facing copy. Should Act II-III bookstall/Nile returns introduce additional terms naturally or log a design exception for early readers?",
+    "Turning bookstall.json's passive source note ('catalogue date Jan 29, 1910 does not establish the exact moment taken') into one optional question slip would upgrade Questioning Historical Sources (mt_TTzJTF-OkG) from passive reading to active source criticism."
+  ],
+  "rows": [
+    {
+      "topic_id": "mt_9REmUc8r4D",
+      "name": "Evidence from the Past",
+      "place": "paris",
+      "character": "Lucie and Pip",
+      "family": "H1-I",
+      "fit": 2,
+      "hard": [
+        "mt_VXcua6-txq"
+      ],
+      "soft": [
+        "mt_LE7nFEwS12"
+      ],
+      "action": "Player inspects a real 1910 Paris flood photograph (PH8646) with Lucie's brass glass, reads two dated archive cards, inspects two Nile museum object cards, and stamps whether each question is answered by the photograph, the date cards, or neither.",
+      "reuse": "Close reuse for primary physical/documentary evidence from the past. Hard prerequisite Vocabulary: historical thinking (mt_VXcua6-txq) is only partial here and requires support before any coverage claim.",
+      "source": "dist/world/bookstall.mjs, dist/world/content/bookstall.json (PH8646 photo + Archives de Paris date cards + slips), dist/world/nile-cards.mjs, dist/world/content/nile-cards.json, dist/world/windows.mjs"
+    },
+    {
+      "topic_id": "mt_Lu4H4mbsqO",
+      "name": "Evidence Versus Interpretation",
+      "place": "paris",
+      "character": "Lucie and Pip",
+      "family": "H1-II",
+      "fit": 2,
+      "hard": [
+        "mt_TTzJTF-OkG",
+        "mt_VXcua6-txq",
+        "mt_wWlZoLQBR6"
+      ],
+      "soft": [
+        "mt_IlyE-Sm8k5",
+        "mt_TDUpy57QVM",
+        "mt_ZxdfRbwkKM"
+      ],
+      "action": "Player stamps 'neither' when asked what street residents felt ('Neither source tells us how they felt. We can wonder without pretending to know'), selects competing readings on two Nile museum cards, requests Lucie's demonstrated label revision ('Show me how Lucie changes it', #book-nile-revise), and lays interpretation strips on return.",
+      "reuse": "Close reuse distinguishing surviving evidence from historians' interpretations (with Lucie supplying the demonstrated label revision rather than the player writing a label). Scoped practice reference exists elsewhere; all three hard prerequisites (mt_TTzJTF-OkG, mt_VXcua6-txq, mt_wWlZoLQBR6) are partial here.",
+      "source": "dist/world/bookstall.mjs, dist/world/content/bookstall.json (PH8646 photo + Archives de Paris date cards + slips), dist/world/nile-cards.mjs, dist/world/content/nile-cards.json, dist/world/windows.mjs"
+    },
+    {
+      "topic_id": "mt_TTzJTF-OkG",
+      "name": "Questioning Historical Sources",
+      "place": "paris",
+      "character": "Lucie",
+      "family": "H1-II",
+      "fit": 1,
+      "hard": [
+        "mt_2GDBmKCJxs",
+        "mt_VXcua6-txq"
+      ],
+      "soft": [
+        "mt_E5KC4AnRLW",
+        "mt_Y6P9y1Rz-u",
+        "mt_ukLvUD8DFA"
+      ],
+      "action": "Bookstall source notes identify the photographer (Identite judiciaire), catalogue date (Jan 29, 1910 vs. exact moment photographed), and modern Archives de Paris summaries; on Nile cards the player triggers Lucie's demonstrated label revision (#book-nile-revise).",
+      "reuse": "Partial. Player tests what each source can answer, but 'who made this, when, and why?' is given in passive source notes rather than queried through an interactive slip. Scoped practice reference exists elsewhere; both hard edges are partial.",
+      "source": "dist/world/bookstall.mjs, dist/world/content/bookstall.json (PH8646 photo + Archives de Paris date cards + slips), dist/world/nile-cards.mjs, dist/world/content/nile-cards.json, dist/world/windows.mjs",
+      "question": "Could one optional slip at Lucie's desk ask what the catalogue date (Jan 29) can and cannot prove about when the photo was taken?"
+    },
+    {
+      "topic_id": "mt_wWlZoLQBR6",
+      "name": "Checking Sources Against Each Other",
+      "place": "paris",
+      "character": "Lucie",
+      "family": "H1-II",
+      "fit": 1,
+      "hard": [
+        "mt_TTzJTF-OkG",
+        "mt_VXcua6-txq"
+      ],
+      "soft": [
+        "mt_2GDBmKCJxs",
+        "mt_ZxdfRbwkKM",
+        "mt_hbe_kdE_7C"
+      ],
+      "action": "Player compares the 1910 street photograph against the Archives de Paris gauge-date cards to see which source answers each slip, and compares two Nile artefact cards on Lucie's desk.",
+      "reuse": "Partial. Checks complementary sources (what each shows), not corroborating whether two independent witnesses agree or disagree on the same claimed fact. Scoped practice reference exists elsewhere; both hard edges are partial.",
+      "source": "dist/world/bookstall.mjs, dist/world/content/bookstall.json (PH8646 photo + Archives de Paris date cards + slips), dist/world/nile-cards.mjs, dist/world/content/nile-cards.json, dist/world/windows.mjs"
+    },
+    {
+      "topic_id": "mt_2GDBmKCJxs",
+      "name": "Different Accounts of the Same Event",
+      "place": "paris",
+      "character": "Lucie and Pip",
+      "family": "H1-I",
+      "fit": 1,
+      "hard": [
+        "mt_9REmUc8r4D",
+        "mt_VXcua6-txq"
+      ],
+      "soft": [
+        "mt_GLY3R3YSlf",
+        "mt_wvcFlwOrDl"
+      ],
+      "action": "Nile cards present multiple genuine readings of the same artefact, and the Library (outside the walking world) holds two eyewitness storm accounts (dist/storm-accounts-content.mjs).",
+      "reuse": "Partial. In the walking world, players compare readings of an artefact rather than two genuine eyewitness accounts of the same event that disagree. Both hard edges need support.",
+      "source": "dist/world/bookstall.mjs, dist/world/content/bookstall.json (PH8646 photo + Archives de Paris date cards + slips), dist/world/nile-cards.mjs, dist/world/content/nile-cards.json, dist/world/windows.mjs"
+    },
+    {
+      "topic_id": "mt_VXcua6-txq",
+      "name": "Vocabulary: historical thinking",
+      "place": "paris",
+      "character": "Lucie",
+      "family": "H1-I",
+      "fit": 1,
+      "hard": [],
+      "soft": [
+        "mt_WzOyJFKDIu"
+      ],
+      "action": "Bookstall uses 'source', 'record', 'date cards', and 'photograph'; Nile cards use 'card', 'label', and 'BCE' (content/nile-cards.json:33,84) during play.",
+      "reuse": "Partial. Only a small subset of Marble's 20 historical-thinking vocabulary entries appears ('source', 'BCE'); primary/secondary source, artefact, chronology, AD/CE, century, decade, era, excavation, archaeologist, interpretation, corroborate, bias, and perspective are absent from child-facing play.",
+      "source": "dist/world/bookstall.mjs, dist/world/content/bookstall.json (PH8646 photo + Archives de Paris date cards + slips), dist/world/nile-cards.mjs, dist/world/content/nile-cards.json, dist/world/windows.mjs",
+      "question": "Which Act III-IV archive returns should introduce primary/secondary source, artefact, chronology, and corroborate without turning Lucie's stall into a glossary drill?"
+    },
+    {
+      "topic_id": "mt_IlyE-Sm8k5",
+      "name": "Understanding People in Their Own Time",
+      "place": null,
+      "character": "Lucie",
+      "family": "H1-III",
+      "fit": 0,
+      "hard": [
+        "mt_2GDBmKCJxs"
+      ],
+      "soft": [
+        "mt_32B7xjUPwF",
+        "mt_VXcua6-txq"
+      ],
+      "action": "No suitable action: refusing to guess 1910 residents' feelings models epistemic humility, not judging historical actors' decisions by the context and values of their own time.",
+      "reuse": "Unassigned. Hard prerequisite Different Accounts of the Same Event is partial only.",
+      "source": "dist/world/bookstall.mjs, dist/world/content/bookstall.json (PH8646 photo + Archives de Paris date cards + slips), dist/world/nile-cards.mjs, dist/world/content/nile-cards.json, dist/world/windows.mjs",
+      "question": "Should Understanding People in Their Own Time live in an Act IV-V historical-world encounter (e.g. Ancient Egypt, Greece/Rome, or Medieval trade) where period context is directly visible?"
+    }
+  ]
+}
