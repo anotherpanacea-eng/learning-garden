@@ -123,12 +123,39 @@ def show_me(page):
     expect(text).to_contain_text('dragon egg')
     page.locator('#tray-next').tap()
     expect(text).to_contain_text('find out who knows')
+    shown = page.locator('#tray-demo-frame img')
+    expect(shown).to_have_attribute('src', re.compile('museum-tooth'))
+    expect(shown).to_have_attribute('alt', re.compile('^The museum card'))
+    expect(text).not_to_contain_text('T. rex lived')
     page.locator('#tray-back').tap()
     expect(page.locator('#tray-demo')).to_be_hidden()
     expect(page.locator('#tray-show')).to_be_focused()
     after = page.locator('#tray').evaluate(
         't => [...t.querySelectorAll("[data-stamp]")].map(b => b.getAttribute("aria-pressed")).join() + "|" + t.querySelector("#tray-photo").src')
     assert before == after, 'Show me leaves the tray as it was'
+
+
+def in_view(page, selector):
+    box = page.locator(selector).bounding_box()
+    height = page.viewport_size['height']
+    assert box and box['y'] >= 0 and box['y'] + box['height'] <= height, (selector, box, height)
+
+
+def phone_replies(page):
+    # At 320 x 568 the reply appears by the controls just tapped, in the same single status line.
+    page.set_viewport_size({'width': 320, 'height': 568})
+    thing(page, 'scale')
+    page.locator('#tray-stamps [data-stamp="story"]').tap()
+    expect(page.locator(status)).to_contain_text(REPLIES['scale', 'story'])
+    in_view(page, status)
+    in_view(page, '#tray-stamps [data-stamp="story"]')
+    thing(page, 'tooth')
+    page.locator('#tray-read').tap()
+    page.locator('#tray-unroll').tap()
+    expect(page.locator(status)).to_contain_text('Bramble:')
+    in_view(page, status)
+    in_view(page, '#tray-tag')
+    assert page.locator('[role=status]#tray-status').count() == 1
 
 
 def sizes(page):
@@ -172,6 +199,83 @@ def marsh(page, sign):
     assert ('Bramble is looking for more stones by the bank.' in text) == sign, text
     if sign:
         assert text.index('Look for the waterline') < text.index('Bramble is looking'), 'the water text comes first'
+
+
+def first_visit_tray(page):
+    ribbon_stall(page)
+    open_tray(page)
+    expect(page.locator('#tray-sign')).to_contain_text('Dragon bones')
+    expect(page.locator('[data-thing]')).to_have_count(3)
+    orchard['close_market'](page)
+
+
+def grown_up(page):
+    first['back_to_path'](page)
+    farm['panel'](page)
+
+
+def switches(page):
+    # Cancelling the farm picker keeps this visit's sign.
+    grown_up(page)
+    tap(page, 'Choose a farm')
+    tap(page, 'Back to this visit')
+    ribbon_stall(page)
+    open_tray(page)
+    expect(page.locator('#tray-sign')).to_have_text('Real tooth? Ask at the Library.')
+    orchard['close_market'](page)
+    # A new farm, without a reload, starts a new visit: no footprint and no marsh line.
+    grown_up(page)
+    tap(page, 'Choose a farm')
+    farm['explore'](page)
+    farm['panel'](page)
+    farm['create'](page, 'Bee')
+    marsh(page, False)
+    first_visit_tray(page)
+    # Straight from one saved farm to another.
+    ribbon_stall(page)
+    open_tray(page)
+    offer_sign(page, 'ask-library', 'Real tooth? Ask at the Library.')
+    orchard['close_market'](page)
+    grown_up(page)
+    tap(page, 'Choose a farm')
+    farm['pick_farm'](page, 'Sunflower')
+    marsh(page, False)
+    first_visit_tray(page)
+
+
+HOLD = """() => {
+  const real = window.fetch;
+  window.trayHeld = [];
+  window.fetch = (url, ...rest) => String(url).includes('content/tray.json')
+    ? new Promise((ok, fail) => window.trayHeld.push(good => good ? real(url, ...rest).then(ok, fail) : fail(new Error('held'))))
+    : real(url, ...rest);
+}"""
+
+
+def late_open(browser, origin):
+    context = browser.new_context(has_touch=True, viewport={'width': 390, 'height': 740})
+    for case in ('double', 'switch', 'fail'):
+        page = context.new_page()
+        page.set_default_timeout(15000)
+        farm['begin'](page, origin)
+        farm['explore'](page)
+        page.evaluate(HOLD)
+        ribbon_stall(page)
+        opener = page.locator('#tray-open')
+        opener.tap()
+        if case == 'double':
+            opener.tap()
+            page.evaluate('() => window.trayHeld.forEach(go => go(true))')
+            expect(page.locator('#tray')).to_have_count(1)
+        else:
+            page.locator('#market-apples').tap()
+            page.evaluate(f'() => window.trayHeld.forEach(go => go({str(case == "switch").lower()}))')
+            page.wait_for_timeout(300)
+            expect(page.locator('#tray')).to_have_count(0)
+            expect(opener).to_be_hidden()
+            expect(opener).to_have_text('Bramble’s curiosity tray')
+        page.close()
+    context.close()
 
 
 def temporary(browser, origin):
@@ -224,6 +328,7 @@ def main():
                 ribbon_both(page)
                 show_me(page)
                 sizes(page)
+                phone_replies(page)
                 page.set_viewport_size({'width': 1024, 'height': 768})
                 ribbon_purchase(page)  # the stall still works with the tray open
                 offer_sign(page, 'ask-library', 'Real tooth? Ask at the Library.')
@@ -237,6 +342,7 @@ def main():
                 ribbon_stall(page)
                 ribbon_purchase(page)
                 orchard['close_market'](page)
+                switches(page)
                 # Offline reopen: the sign was for that visit only; the photographs come from the worker.
                 context.set_offline(True)
                 farm['reload_farm'](page, 'Sunflower')
@@ -246,21 +352,14 @@ def main():
                 expect(page.locator('#tray-sign')).to_contain_text('Dragon bones')
                 thing(page, 'tooth')
                 orchard['close_market'](page)
-                # A second farm opens the first-visit tray.
-                page.reload()
-                farm['explore'](page)
-                farm['panel'](page)
-                farm['create'](page, 'Bee')
-                ribbon_stall(page)
-                open_tray(page)
-                expect(page.locator('[data-thing]')).to_have_count(3)
-                orchard['close_market'](page)
                 assert not errors, errors
                 context.close()
                 temporary(browser, origin)
+                late_open(browser, origin)
                 print('Tray: looks with sound off, nine replies, side-by-side, both ribbon outcomes by key and drag, '
-                      'Show me untouched, 320 and wide, unchanged stall, visit-only sign with footprint and marsh line, '
-                      'offline reopen, second farm and temporary visit passed.')
+                      'Show me untouched with the museum card, 320 and wide with replies in view, delayed and stale openings, '
+                      'farm switch without reload, unchanged stall, visit-only sign with footprint and marsh line, '
+                      'offline reopen and temporary visit passed.')
         finally:
             server.shutdown()
 

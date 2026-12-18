@@ -13,6 +13,11 @@ export function visitSign(round) {
   return round && typeof round === 'object' ? signs.get(round) : undefined;
 }
 
+// A real farm change starts a new visit; a cancelled switch or a kept visit does not.
+export function endVisit(round) {
+  if (round && typeof round === 'object') signs.delete(round);
+}
+
 export function offerSign(round, code) {
   if (!SIGNS.includes(code) || !round || typeof round !== 'object') return false;
   signs.set(round, code);

@@ -1,3 +1,4 @@
+import {endVisit} from './tray-core.mjs';
 import {applyRound, emptyProgress, formatProgressPreview, loadRound, makeCopy, previewCopy, previewLegacy, readableFarm} from './farm-data.mjs';
 import {readStory} from './first-page-core.mjs';
 import {canChooseArrival, chooseArrival, mergeStory} from './story-layer-core.mjs';
@@ -133,6 +134,7 @@ export function attachFarmPanel(round, welcome, refreshRound, resetWalk) {
     if (panel.open) panel.close();
     // A picture chosen at bedtime belongs to the visit already on screen.
     if (!stayHere) {
+      endVisit(round);
       loadRound(round, farm?.progress ?? emptyProgress());
       resetWalk();
       refreshRound();

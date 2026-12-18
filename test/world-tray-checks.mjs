@@ -1,7 +1,7 @@
 // Spec 676 · Bramble's curiosity tray: replies, ribbon, visit-only sign, sources.
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {STAMPS, SIGNS, FAR, MARSH_LINE, visitSign, offerSign, reply, unroll, step, marshText} from '../dist/world/tray-core.mjs';
+import {STAMPS, SIGNS, FAR, MARSH_LINE, visitSign, offerSign, endVisit, reply, unroll, step, marshText} from '../dist/world/tray-core.mjs';
 
 const tray = JSON.parse(readFileSync(new URL('../dist/world/content/tray.json', import.meta.url), 'utf8'));
 const things = tray.things.map(t => t.id);
@@ -43,7 +43,7 @@ assert.deepEqual(tooth.looks.map(l => [l.label, l.x, l.y]), [['The row', .34, .3
 const foot = tray.footprint;
 assert.deepEqual(foot.looks.map(l => [l.label, l.x, l.y]), [['The toes', .53, .79], ['The next print', .35, .23]]);
 assert.equal(foot.question, 'What was left behind?');
-assert.match(foot.card, /Nobody knows which animal/);
+assert.match(foot.card, /doesn’t say which dinosaur/);
 assert.doesNotMatch(JSON.stringify(foot), /rex|tyrannosaur/i);
 assert.equal(foot.credit.rights, 'Public domain');
 for (const item of [tooth, foot]) assert.ok(readFileSync(new URL('../dist/world/' + item.photo.slice(2), import.meta.url)).length > 50000);
@@ -81,4 +81,11 @@ for (const water of ['Morning 3 · Later 5', 'Look for the waterline in the reed
   assert.equal(marshText(water, round), water + ' ' + MARSH_LINE);
 }
 
-console.log('Tray: nine replies, undecided stone, sourced tooth and footprint, ribbon, visit-only sign and marsh line passed.');
+// 4. A real farm change ends the visit, so the same round object carries no sign into the next farm.
+const kept = {story: {}};
+offerSign(kept, 'ask-library');
+endVisit(kept);
+assert.equal(visitSign(kept), undefined);
+assert.equal(marshText('Look for the waterline in the reeds.', kept), 'Look for the waterline in the reeds.');
+
+console.log('Tray: nine replies, undecided stone, sourced tooth and footprint, ribbon, visit-only sign ended by a farm change, and marsh line passed.');

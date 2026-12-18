@@ -64,7 +64,7 @@ async function eggPicture() {
 const html = s => String(s).replace(/[&<>"]/g, ch => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[ch]));
 
 export function attachTray(host, round, refresh, audio = {}) {
-  let content, panel, glasses = [], thing = null, stamps = {}, slot = 0, unrolled = false, demoStep = 0, cardRead = false;
+  let content, panel, opening = null, glasses = [], thing = null, stamps = {}, slot = 0, unrolled = false, demoStep = 0, cardRead = false;
   const sound = (...args) => audio.playSound?.(...args);
   const opener = document.createElement('button');
   opener.id = 'tray-open';
@@ -75,7 +75,13 @@ export function attachTray(host, round, refresh, audio = {}) {
   host.append(opener);
 
   const $ = id => panel?.querySelector('#tray-' + id);
-  const say = text => { $('status').textContent = text; };
+  // One status line, moved beside the controls just used so a phone shows the reply.
+  const say = (text, near) => {
+    const line = $('status');
+    if (near && line.previousElementSibling !== near) near.after(line);
+    line.textContent = text;
+    if (near) line.scrollIntoView({block: 'nearest'});
+  };
   const things = () => [...content.things, ...(visitSign(round) === 'ask-library' ? [content.footprint] : [])];
   const pictures = {};
   const src = item => item.photo ?? pictures[item.id];
@@ -102,7 +108,15 @@ export function attachTray(host, round, refresh, audio = {}) {
 
   async function open() {
     if (panel) return close();
-    try { await load(); } catch { opener.textContent = 'The tray hasn’t arrived yet. Try again soon.'; return; }
+    if (opening) return;
+    // Closing or changing stall while the content loads cancels this opening.
+    const ticket = opening = {};
+    try { await load(); } catch {
+      if (opening === ticket) { opening = null; opener.textContent = 'The tray hasn’t arrived yet. Try again soon.'; }
+      return;
+    }
+    if (opening !== ticket) return;
+    opening = null;
     panel = document.createElement('section');
     panel.id = 'tray';
     panel.setAttribute('aria-label', content.title);
@@ -132,7 +146,7 @@ export function attachTray(host, round, refresh, audio = {}) {
       <div id="tray-ribbon" hidden>
         <p>Bramble unrolls a ribbon along the tray. Where does the T. rex tag go?</p>
         <ol id="tray-tags"></ol>
-        <div class="tray-row">
+        <div class="tray-row" id="tray-ribbon-keys">
           <button id="tray-earlier">Move towards today</button>
           <button id="tray-later">Move further back</button>
           <button id="tray-unroll">Unroll the ribbon</button>
@@ -176,7 +190,7 @@ export function attachTray(host, round, refresh, audio = {}) {
       b.onclick = () => {
         const look = thing.looks.find(l => l.id === b.dataset.look);
         glass.aim(look.x, look.y);
-        say(look.label + ': ' + look.text);
+        say(look.label + ': ' + look.text, $('looks'));
       };
     }
     const footprint = thing.id === 'footprint';
@@ -188,12 +202,12 @@ export function attachTray(host, round, refresh, audio = {}) {
         `<button data-stamp="${s.id}" aria-pressed="${stamps[thing.id] === s.id}">${html(s.label)}</button>`).join('');
     for (const b of $('stamps').querySelectorAll('[data-stamp]')) b.onclick = () => stamp(b.dataset.stamp);
     for (const b of $('stamps').querySelectorAll('[data-choice]')) {
-      b.onclick = () => { say(thing.choices.find(c => c.id === b.dataset.choice).reply); sound(392, 330, .1, 'pluck'); };
+      b.onclick = () => { say(thing.choices.find(c => c.id === b.dataset.choice).reply, $('stamps')); sound(392, 330, .1, 'pluck'); };
     }
     $('read').hidden = thing.id !== 'tooth' && !footprint;
     $('card').hidden = true;
     $('credit').innerHTML = creditLine(thing);
-    say(thing.name + '. Move the glass, or choose a look.');
+    say(thing.name + '. Move the glass, or choose a look.', $('things'));
   }
 
   function readCard() {
@@ -211,9 +225,9 @@ export function attachTray(host, round, refresh, audio = {}) {
     for (const b of $('stamps').querySelectorAll('[data-stamp]')) b.setAttribute('aria-pressed', String(b.dataset.stamp === id));
     sound(140, 110, .09, 'pluck');
     const r = reply(content, thing.id, id);
-    say(r.who + ': “' + r.text + '”');
     if (r.card) readCard();
     if (r.side) side();
+    say(r.who + ': “' + r.text + '”', r.side ? $('pairs') : $('stamps'));
   }
 
   function side() {
@@ -233,7 +247,7 @@ export function attachTray(host, round, refresh, audio = {}) {
         const p = content.side.pairs.find(x => x.id === b.dataset.pair);
         pair.tooth.aim(...p.tooth);
         pair.stone.aim(...p.stone);
-        say(p.text + ' Bramble: “' + content.side.bramble + '”');
+        say(p.text + ' Bramble: “' + content.side.bramble + '”', $('pairs'));
       };
     }
     panel.querySelector('[data-pair]').focus({preventScroll: true});
@@ -279,7 +293,7 @@ export function attachTray(host, round, refresh, audio = {}) {
     slot = to;
     tags();
     sound(520, 560, .05, 'pluck');
-    say('The T. rex tag is ' + content.ribbon.slots[slot] + '.');
+    say('The T. rex tag is ' + content.ribbon.slots[slot] + '.', $('ribbon-keys'));
   }
   function showRibbon() {
     $('ribbon').hidden = false;
@@ -307,9 +321,12 @@ export function attachTray(host, round, refresh, audio = {}) {
     if (!panel) return;
     const pick = () => {
       const on = content.demo.steps[demoStep].on;
-      const pic = on === 'egg' && pictures.egg ? pictures.egg : pictures.heron;
+      const tooth = content.things.find(t => t.id === 'tooth');
+      const [pic, alt] = on === 'card' ? [tooth.photo, 'The museum card on the tray: ' + tooth.alt]
+        : on === 'egg' && pictures.egg ? [pictures.egg, 'The dragon egg from the island.']
+        : [pictures.heron, 'A grey heron, the same bird as at the Old marsh.'];
       if (img.getAttribute('src') !== pic) img.src = pic;
-      img.alt = on === 'egg' ? 'The dragon egg from the island.' : 'A grey heron, the same bird as at the Old marsh.';
+      img.alt = alt;
       frame.setAttribute('aria-label', 'The librarian’s spare card. ' + img.alt);
     };
     const glass = attachGlass(frame, img);
@@ -340,7 +357,7 @@ export function attachTray(host, round, refresh, audio = {}) {
       slot = result.slot;
       tags();
       sound(260, 200, .3, 'pluck');
-      say('Bramble: “' + result.words + '”');
+      say('Bramble: “' + result.words + '”', $('ribbon-keys'));
     };
     $('show').onclick = () => ($('demo').hidden ? showDemo() : endDemo());
     $('signs-open').onclick = () => {
@@ -354,7 +371,7 @@ export function attachTray(host, round, refresh, audio = {}) {
         if (!offerSign(round, b.dataset.sign)) return;
         const sign = content.signs.find(s => s.id === b.dataset.sign);
         $('sign').textContent = sign.text;
-        say('Bramble hangs the new sign. “Thank you! It’s up for today.”');
+        say('Bramble hangs the new sign. “Thank you! It’s up for today.”', $('signs'));
         sound(659, 880, .2, 'pluck');
         refresh();
       };
@@ -363,6 +380,7 @@ export function attachTray(host, round, refresh, audio = {}) {
   }
 
   function close() {
+    opening = null;
     if (!panel) return;
     dropGlasses();
     for (const g of demoGlass) g.destroy();
