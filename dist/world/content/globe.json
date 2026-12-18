@@ -14,9 +14,18 @@
    "question": "How deep does it go?",
    "evidence": {
     "name": "The Pacific Ocean",
-    "line": "On average the Pacific is about 4 kilometres deep. Its deepest place, the Mariana Trench, is about 11 kilometres down.",
-    "photo": null,
-    "credit": null
+    "line": "On average the Pacific is about 4 kilometres deep. Its deepest spot is Challenger Deep, in the Mariana Trench, about 11 kilometres down.",
+    "photo": "./content/globe-photos/pacific.jpg",
+    "credit": {
+     "title": "Pacific Ocean size",
+     "by": "Image courtesy of the NOAA Office of Ocean Exploration and Research, Deepwater Wonders of Wake.",
+     "rights": "Public domain",
+     "source": "https://oceanexplorer.noaa.gov/ocean-fact/pacific-size/",
+     "licence": null,
+     "changes": "Scaled down to 560 pixels wide and recompressed with its embedded description and credit kept; cropped on screen to fit the card."
+    },
+    "alt": "Calm open water of the Pacific Ocean",
+    "fit": "cover"
    }
   },
   {
@@ -29,9 +38,18 @@
    "question": "Is the ice there all year?",
    "evidence": {
     "name": "Arctic sea ice",
-    "line": "Arctic sea ice shrinks every summer and grows back every winter. Some thick ice near the North Pole lasts all year.",
-    "photo": null,
-    "credit": null
+    "line": "Arctic sea ice shrinks in summer and grows in winter. Some thick ice near the North Pole lasts all year.",
+    "photo": "./content/globe-photos/arctic.jpg",
+    "credit": {
+     "title": "Arctic sea ice",
+     "by": "U.S. Geological Survey / photo by Jessica K Robertson",
+     "rights": "Public domain",
+     "source": "https://www.usgs.gov/media/images/arctic-sea-ice-32",
+     "licence": null,
+     "changes": "Scaled down to 560 pixels wide and recompressed; cropped on screen to fit the card."
+    },
+    "alt": "Broken sea ice floating on dark Arctic water",
+    "fit": "cover"
    }
   },
   {
@@ -45,8 +63,17 @@
    "evidence": {
     "name": "Weddell seal",
     "line": "Weddell seals live on the sea ice around Antarctica, farther south than any other seal. They keep breathing holes open in the ice.",
-    "photo": null,
-    "credit": null
+    "photo": "./content/globe-photos/weddell.jpg",
+    "credit": {
+     "title": "Seal Pup Kisses",
+     "by": "William Link / USGS",
+     "rights": "CC0 1.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Seal_Pup_Kisses_(16596318588).jpg",
+     "licence": "https://creativecommons.org/publicdomain/zero/1.0/",
+     "changes": "Scaled down to 560 pixels wide and recompressed; cropped on screen to fit the card."
+    },
+    "alt": "A Weddell seal pup nuzzling its mother on the ice",
+    "fit": "cover"
    }
   },
   {
@@ -59,9 +86,18 @@
    "question": "Does it rain there every day?",
    "evidence": {
     "name": "Amazon rain",
-    "line": "Not every day. The Amazon has wet months with heavy rain and drier months with about half as much. Even in the dry months the forest stays green.",
-    "photo": null,
-    "credit": null
+    "line": "It doesn’t rain every day. Around Manaus, rain falls much more often in March than in August.",
+    "photo": "./content/globe-photos/amazon.jpg",
+    "credit": {
+     "title": "Equatorial Rainforest, Manaus, Brazil",
+     "by": "Thyrome",
+     "rights": "CC0 1.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Equatorial_Rainforest,_Manaus,_Brazil.jpg",
+     "licence": "https://creativecommons.org/publicdomain/zero/1.0/",
+     "changes": "Scaled down to 560 pixels wide and recompressed; cropped on screen to fit the card."
+    },
+    "alt": "Tall green rainforest trees near Manaus, Brazil",
+    "fit": "cover"
    }
   }
  ],
@@ -71,44 +107,100 @@
    "name": "Humpback whale",
    "need": "Comes up to breathe air. Eats tiny animals in cold seas, far north and far south, and has babies in warm seas.",
    "babies": "A mother humpback feeds her calf milk.",
-   "photo": null,
-   "credit": null
+   "photo": "./content/globe-photos/humpback.jpg",
+   "credit": {
+    "title": "Humpback whale breaching",
+    "by": "NOAA via U.S. Geological Survey",
+    "rights": "Public domain",
+    "source": "https://www.usgs.gov/media/images/humpback-whale-breaching",
+    "licence": null,
+    "changes": "Scaled down to 560 pixels wide and recompressed; cropped on screen to fit the card."
+   },
+   "oxygen": "Its lungs take oxygen from the air.",
+   "alt": "A humpback whale leaping out of the sea",
+   "fit": "cover"
   },
   {
    "id": "bear",
    "name": "Polar bear",
    "need": "Needs sea ice to hunt seals from, in the far north.",
-   "photo": null,
-   "credit": null
+   "photo": "./content/globe-photos/bear.jpg",
+   "credit": {
+    "title": "Male polar bear on pack ice",
+    "by": "USFWS",
+    "rights": "Public domain",
+    "source": "https://www.fws.gov/media/male-polar-bear-pack-ice",
+    "licence": null,
+    "changes": "Scaled down to 560 pixels wide and recompressed; cropped on screen to fit the card."
+   },
+   "alt": "A polar bear on pack ice",
+   "fit": "cover"
   },
   {
    "id": "penguin",
    "name": "Emperor penguin",
-   "need": "Needs ice to raise chicks on, in the far south.",
-   "photo": null,
-   "credit": null
+   "need": "Emperor penguins keep their eggs warm on the ice through the Antarctic winter.",
+   "photo": "./content/globe-photos/emperor.jpg",
+   "credit": {
+    "title": "Emperor penguin",
+    "by": "Kevin Schafer / Earth Justice",
+    "rights": "Public domain",
+    "source": "https://www.fws.gov/media/emperor-penguin",
+    "licence": null,
+    "changes": "Scaled down to 560 pixels wide and recompressed; cropped on screen to fit the card."
+   },
+   "alt": "An emperor penguin standing on snow",
+   "fit": "cover"
   },
   {
    "id": "leatherback",
    "name": "Leatherback turtle",
-   "need": "Breathes air and crosses warm oceans. In summer it follows jellyfish north to Canada’s cool waters. It stays away from Antarctic ice.",
-   "photo": null,
-   "credit": null
+   "need": "Breathes air and crosses warm oceans. In summer it follows jellyfish north to Canada’s cool waters. Leatherbacks swim in cool seas, but they don’t live beside Antarctica’s ice.",
+   "photo": "./content/globe-photos/leatherback.jpg",
+   "credit": {
+    "title": "Leatherback sea turtle",
+    "by": "Claudia Lombard / USFWS",
+    "rights": "Public domain",
+    "source": "https://www.fws.gov/media/leatherback-sea-turtle",
+    "licence": null,
+    "changes": "Scaled down to 560 pixels wide and recompressed; cropped on screen to fit the card."
+   },
+   "alt": "A leatherback turtle on a sandy beach",
+   "fit": "cover"
   },
   {
    "id": "sloth",
-   "name": "Three-toed sloth",
-   "need": "Needs tall, warm, wet forest with leaves to eat.",
-   "photo": null,
-   "credit": null
+   "name": "Brown-throated three-toed sloth",
+   "need": "It eats leaves high in the trees.",
+   "photo": "./content/globe-photos/sloth.jpg",
+   "credit": {
+    "title": "Bradypus variegatus",
+    "by": "Christian Mehlführer (Chmehl), curves and noise reduction by Lycaon",
+    "rights": "CC BY 2.5",
+    "source": "https://commons.wikimedia.org/wiki/File%3ABradypus_variegatus.jpg",
+    "licence": "https://creativecommons.org/licenses/by/2.5/",
+    "changes": "Scaled down to 560 pixels wide and recompressed from the Commons file (which already had curves and noise reduction by Lycaon); cropped on screen to fit the card."
+   },
+   "alt": "A brown-throated three-toed sloth hanging in a tree",
+   "fit": "cover"
   },
   {
    "id": "flyingfish",
-   "name": "Flying fish",
-   "need": "Breathes water with gills, in warm open ocean.",
-   "babies": "Flying fish lay eggs in the sea.",
-   "photo": null,
-   "credit": null
+   "name": "Tropical two-wing flyingfish",
+   "need": "Lives in warm open ocean, like the sea around Hawaii.",
+   "babies": "Two-wing flyingfish lay their eggs out in the open sea.",
+   "photo": "./content/globe-photos/flying-fish.jpg",
+   "credit": {
+    "title": "Exocoetus volitans",
+    "by": "Steve Taylor via iNaturalist",
+    "rights": "CC BY 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Exocoetus_volitans_403671903.jpg",
+    "licence": "https://creativecommons.org/licenses/by/4.0/",
+    "changes": "Scaled down to 560 pixels wide and recompressed; shown whole, not cropped."
+   },
+   "oxygen": "Its gills take oxygen from the water.",
+   "alt": "A tropical two-wing flyingfish with its long fins spread",
+   "fit": "contain"
   }
  ],
  "replies": {
@@ -192,7 +284,7 @@
    "antarctic": {
     "fits": false,
     "who": "dot",
-    "text": "Leatherbacks swim into cool southern water, but not this far. Antarctic ice is too cold for them."
+    "text": "Leatherbacks swim in cool seas, but they don’t live beside Antarctica’s ice."
    },
    "canopy": {
     "fits": false,
@@ -305,7 +397,7 @@
  "pip": {
   "mixup": "Pip puts the humpback with the flying fish. “It swims, so it’s a fish!”",
   "spout": "Do fish do that?",
-  "columns": "Look at the babies line. A whale mother feeds her calf milk, like a cow or a cat or you. Animals that feed their babies milk are mammals. Most fish lay eggs, and this flying fish does.",
+  "columns": "Look at the babies lines and the oxygen lines. A whale mother feeds her calf milk, like a cow or a cat or you. Animals that feed their babies milk are mammals. Most fish lay eggs, and this flyingfish does. Its gills take oxygen from the water; the whale comes up to breathe air.",
   "cup": "Pip dips a cup in the blue and tastes it first. “Bleh! Salty!”",
   "cupDot": "Sea water is salty. The lake is fresh water."
  },
@@ -313,7 +405,7 @@
   "rows": [
    {
     "id": "breathes",
-    "label": "Breathes",
+    "label": "Gets oxygen from",
     "choices": [
      "air",
      "water"
@@ -336,9 +428,18 @@
  "demo": {
   "card": {
    "name": "Walrus",
-   "need": "Needs ice to rest on, in cold northern seas, and air to breathe.",
-   "photo": null,
-   "credit": null
+   "need": "A walrus comes up for air. It rests on sea ice or on land.",
+   "photo": "./content/globe-photos/walrus.jpg",
+   "credit": {
+    "title": "Two walrus cows warily eye the photographer",
+    "by": "Joel Garlich-Miller / USFWS",
+    "rights": "Public domain",
+    "source": "https://www.fws.gov/media/walrus",
+    "licence": null,
+    "changes": "Scaled down to 560 pixels wide and recompressed; cropped on screen to fit the card."
+   },
+   "alt": "Two walruses resting on ice",
+   "fit": "cover"
   },
   "steps": [
    "Dot holds up a walrus card. She tips the spare globe until the north end of the pin points at her. “The far north, where the pin comes out.” She puts the walrus at Northern seas and ice edge.",

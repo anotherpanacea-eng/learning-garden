@@ -45,14 +45,14 @@ for (const pin of pins) assert.ok(!/\bpenguins? live/i.test(reply(globe, 'pengui
 
 // 4. The cards alone fill Fish or whale? and separate the two cold regions.
 const card = id => globe.cards.find(c => c.id === id);
-const face = id => [card(id).need, card(id).babies ?? ''].join(' ');
-assert.match(face('humpback'), /breathe air/i);
+const face = id => [card(id).need, card(id).oxygen ?? '', card(id).babies ?? ''].join(' ');
+assert.match(face('humpback'), /oxygen from the air/i);
 assert.match(face('humpback'), /milk/i);
-assert.match(face('flyingfish'), /breathes water/i);
-assert.match(face('flyingfish'), /Flying fish lay eggs/);
-for (const c of globe.cards) assert.ok(!/\bfish lay eggs/i.test(face(c.id).replace(/Flying fish lay eggs/, '')));
+assert.match(face('flyingfish'), /oxygen from the water/i);
+assert.match(face('flyingfish'), /flyingfish lay their eggs/);
+for (const c of globe.cards) assert.ok(!/\bfish lay (their )?eggs/i.test(face(c.id).replace(/two-wing flyingfish lay their eggs/i, '')));
 assert.match(card('leatherback').need, /Canada/);
-assert.match(card('leatherback').need, /away from Antarctic ice/);
+assert.match(card('leatherback').need, /don’t live beside Antarctica’s ice/);
 assert.equal(globe.columns.rows.length, 2);
 for (const p of globe.pins) assert.ok(p.question.endsWith('?') && p.evidence.line && p.postcard);
 
@@ -117,5 +117,17 @@ assert.deepEqual(chooseArrival({globe: 'ocean'}, 'letter'), {globe: 'ocean', arr
 const empty = {places: {}, bag: {}};
 assert.match(formatProgressPreview({...empty, story: {globe: 'antarctic'}}), /a postcard for Dot/);
 assert.doesNotMatch(formatProgressPreview({...empty, story: {globe: 'moon'}}), /postcard/);
+
+// Photos: every card and return card has a local photo, alt text and a full credit.
+const shown = [...globe.cards, globe.demo.card, ...globe.pins.map(p => p.evidence)];
+assert.equal(shown.length, 11);
+for (const item of shown) {
+  assert.match(item.photo, /^\.\/content\/globe-photos\/[a-z-]+\.jpg$/);
+  assert.ok(readFileSync(new URL('../dist/world/' + item.photo.slice(2), import.meta.url)).length > 10000);
+  assert.ok(item.alt && item.credit.title && item.credit.by && item.credit.rights && item.credit.source.startsWith('https://') && item.credit.changes);
+  if (/^CC BY/.test(item.credit.rights)) assert.match(item.credit.licence, /creativecommons\.org\/licenses\/by\//);
+}
+assert.equal(card('flyingfish').fit, 'contain', 'the flyingfish is shown whole');
+assert.equal(globe.columns.rows[0].label, 'Gets oxygen from');
 
 console.log('Globe: 24 replies, pin and poles, placements, lenient postcard and open arrival passed.');

@@ -21,6 +21,7 @@ export const runtimePaths = Object.freeze([
   'seed-owl-core.mjs', 'seed-owl.mjs', 'seed-owl.css', 'ribbon-box-core.mjs', 'ribbon-box.mjs',
   'ribbon-box.css', 'field-games.css',
   'content/globe.json', 'content/globe-land.json', 'globe-core.mjs', 'globe.mjs', 'globe.css',
+  'content/globe-photos/amazon.jpg', 'content/globe-photos/arctic.jpg', 'content/globe-photos/bear.jpg', 'content/globe-photos/emperor.jpg', 'content/globe-photos/flying-fish.jpg', 'content/globe-photos/humpback.jpg', 'content/globe-photos/leatherback.jpg', 'content/globe-photos/pacific.jpg', 'content/globe-photos/sloth.jpg', 'content/globe-photos/walrus.jpg', 'content/globe-photos/weddell.jpg',
   'content/jug.json', 'jug-core.mjs', 'jug.mjs', 'jug.css', 'regroup-core.mjs', 'regroup.mjs',
   'content/supper.json', 'supper-core.mjs', 'supper-scene.mjs', 'counter.css', 'counter.mjs', 'square.mjs',
   'content/ribbons.json', 'ribbon-core.mjs', 'ribbon-scene.mjs', 'bow-core.mjs', 'bow.mjs', 'bow.css',

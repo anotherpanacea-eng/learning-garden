@@ -1,6 +1,6 @@
 # 677 · Where does the whale live?
 
-Fleet custody [#2006](https://github.com/anotherpanacea-eng/fleet-coordination/issues/2006) · I1 encounter S4-E1 from the [five-strands synthesis](../../factory/out/investigate/I1-five-strands-synthesis.md) · Slice spec by Claude Opus. Codex review amendments against main `75dc528f` ([custody](https://github.com/anotherpanacea-eng/fleet-coordination/issues/2108)). Original game pin `d257ebc5` (after PR 651), Marble pin `96a7933754af672e1bfdbf7ecb05c325860c6e0d`. Spec only: no build, save, content or art change in this PR.
+Fleet custody [#2006](https://github.com/anotherpanacea-eng/fleet-coordination/issues/2006) · I1 encounter S4-E1 from the [five-strands synthesis](../../factory/out/investigate/I1-five-strands-synthesis.md) · Slice spec by Claude. Codex review amendments against main `75dc528f` ([custody](https://github.com/anotherpanacea-eng/fleet-coordination/issues/2108)). Original game pin `d257ebc5` (after PR 651), Marble pin `96a7933754af672e1bfdbf7ecb05c325860c6e0d`. The build lands on the same branch (PR 660).
 
 ## 1. The scene
 
@@ -134,7 +134,7 @@ All five are roots at the pin, so no chain has a missing ancestor. The two soft 
 
 Following I3 decisions 1, 8 and 10 and its source review:
 
-- **Globe outline.** Candidate: Natural Earth 1:110m land polygons, which are in the public domain. Verify the licence and simplify to a small local file before the build. No borders.
+- **Globe outline.** Natural Earth 1:110m land polygons (version 4.1.0, public domain), rounded to 0.1° in a small local file. No borders. See the source audit.
 - **Photographs on cards, drawings on pins.** Every evidence card (the six, the walrus and any extra return card from §6) uses a real photograph with a source line on the card’s back. The flag pins on the globe and the small markers placed there are drawings in the valley’s style. Candidate photographs, all to be checked before integration:
   - Public domain (US Fish and Wildlife Service): humpback whale <https://www.fws.gov/media/humpback-whale-1>, polar bear <https://www.fws.gov/media/polar-bearjpg>, emperor penguin <https://www.fws.gov/media/emperor-penguin>, leatherback turtle <https://www.fws.gov/media/leatherback-sea-turtle>, walrus <https://www.fws.gov/media/walrus>.
   - Attribution or licence terms to verify: flying fish <https://commons.wikimedia.org/wiki/File:Flying_Fish_%287609403272%29.jpg> (check the required attribution, and identify the species shown so the card’s name and egg line match it); three-toed sloth <https://commons.wikimedia.org/wiki/File:Brown-throated_three-toed_sloth_male.jpg> (check the share-alike terms and whether they suit a cropped card picture).

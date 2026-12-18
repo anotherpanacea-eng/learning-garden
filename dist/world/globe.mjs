@@ -15,7 +15,8 @@ const whale = `<svg viewBox="0 0 120 64" width="96" height="51" aria-hidden="tru
 const SEA = [61, 143, 191], LAND = [124, 176, 106], ICE = [240, 246, 251];
 let mask;
 
-// Rasterise the hand-traced outline once: 2 = ice, 1 = land, 0 = sea.
+// Rasterise the Natural Earth 1:110m land layer once (public domain): 2 = ice, 1 = land, 0 = sea.
+// Greenland and Antarctica are drawn as ice. The cap north of 80° is a picture of sea ice, not a measured edge.
 function buildMask(land) {
   const w = 720, h = 360, c = document.createElement('canvas');
   c.width = w; c.height = h;
@@ -180,9 +181,15 @@ export function attachGlobe(round, farms, audio = {}, onPostcard = () => {}) {
     let v = postcard ? turnTo(pinOf(postcard)) : view(START.spin, START.tip);
     let placed = [], card = null, chosen = null, hits = {pins: [], markers: [], rear: []}, step = 0;
     const photo = (item, cls = '') => item.photo
-      ? `<img class="globe-photo ${cls}" src="${item.photo}" alt="${item.alt ?? item.name}">`
+      ? `<img class="globe-photo ${item.fit === 'contain' ? 'globe-photo-whole' : ''} ${cls}" src="${item.photo}" alt="${item.alt ?? item.name}">`
       : `<span class="globe-photo globe-photo-pending ${cls}" role="img" aria-label="Photograph of ${item.name} to come">${item.name}</span>`;
-    const credit = item => item.credit ? `<small class="globe-credit">${item.credit}</small>` : '';
+    const credit = item => item.credit ? `<small class="globe-credit">Photo: ${item.credit.by}</small>` : '';
+    const link = (href, text) => href ? `<a href="${href}" target="_blank" rel="noopener">${text}</a>` : text;
+    const credits = [...cards, demo.card, ...pins.map(p => p.evidence)].filter(i => i.credit).map(i => `<li>
+      <b>${i.name}</b>: “${i.credit.title}” by ${i.credit.by}. ${link(i.credit.licence, i.credit.rights)}.
+      Source: ${link(i.credit.source, i.credit.source)}. Changes: ${i.credit.changes}</li>`).join('');
+    const clues = columns.cards.map(id => cardOf(id)).map(c =>
+      `<li><b>${c.name}</b>: ${c.oxygen} <i>Babies:</i> ${c.babies}</li>`).join('');
     dialog.insertAdjacentHTML('beforeend', `<div class="globe-scroll">
       <div id="globe-pip">${whale}<p>${pip.mixup} The whale peeks down and blows a spout of stars over his hat.
         <strong>The whale asks: “${pip.spout}”</strong></p></div>
@@ -194,7 +201,7 @@ export function attachGlobe(round, farms, audio = {}, onPostcard = () => {}) {
       <h2>Cards</h2>
       <div id="globe-cards" role="group" aria-label="Animal cards">${cards.map(c => `
         <button class="globe-card" data-card="${c.id}" aria-pressed="false">${photo(c)}<b>${c.name}</b>
-          <span>${c.need}</span>${c.babies ? `<span><i>Babies:</i> ${c.babies}</span>` : ''}${credit(c)}</button>`).join('')}</div>
+          <span>${c.need}</span>${c.oxygen ? `<span><i>Oxygen:</i> ${c.oxygen}</span>` : ''}${c.babies ? `<span><i>Babies:</i> ${c.babies}</span>` : ''}</button>`).join('')}</div>
       <h2>Pins</h2>
       <ul id="globe-pins">${pins.map(p => `<li><button data-pin="${p.id}">${p.label}</button><small>${p.extent}</small></li>`).join('')}</ul>
       <div id="globe-stage">
@@ -215,23 +222,25 @@ export function attachGlobe(round, farms, audio = {}, onPostcard = () => {}) {
         <button id="globe-postcard" hidden>${postcards.offer}</button>
         <button id="globe-leave">Leave</button></div>
       <div id="globe-columns" hidden>
+        <p>What the cards say:</p><ul id="globe-clues">${clues}</ul>
         <table><caption>Fish or whale?</caption>
           <thead><tr><td></td>${columns.cards.map(id => `<th scope="col">${names[id]}</th>`).join('')}</tr></thead>
           <tbody>${columns.rows.map(row => `<tr><th scope="row">${row.label}</th>${columns.cards.map(id => `<td>
             <div role="group" aria-label="${names[id]}, ${row.label.toLowerCase()}">${row.choices.map(choice =>
               `<button data-cell="${id}:${row.id}" data-choice="${choice}" aria-pressed="false">${choice}</button>`).join('')}</div></td>`).join('')}</tr>`).join('')}</tbody>
         </table>
-        <p>Dot: “${pip.columns}”</p>
+        <p id="globe-columns-dot" hidden>Dot: “${pip.columns}”</p>
         <button id="globe-columns-close">Close</button></div>
       <div id="globe-postcards" hidden role="group" aria-label="${postcards.offer}">
         ${pins.map(p => `<button data-postcard="${p.id}">${p.postcard}</button>`).join('')}
         <button id="globe-postcards-later">Not now</button></div>
       <div id="globe-demo" hidden>
-        <div class="globe-card">${photo(demo.card)}<b>${demo.card.name}</b><span>Needs: ${demo.card.need.replace(/^Needs /, '')}</span>${credit(demo.card)}</div>
+        <div class="globe-card">${photo(demo.card)}<b>${demo.card.name}</b><span>${demo.card.need}</span>${credit(demo.card)}</div>
         <canvas id="globe-spare" aria-hidden="true"></canvas>
         <p id="globe-demo-text" role="status"></p>
         <div class="globe-row"><button id="globe-next">Next</button><button id="globe-back">Back to my globe</button></div></div>
       <p id="globe-note" role="status"></p>
+      <details id="globe-credits"><summary>Photo credits</summary><ul>${credits}</ul></details>
     </div>`);
     const $ = id => dialog.querySelector('#globe-' + id);
     const line = $('line'), canvas = $('canvas');
@@ -362,6 +371,9 @@ export function attachGlobe(round, farms, audio = {}, onPostcard = () => {}) {
     for (const b of dialog.querySelectorAll('[data-cell]')) {
       b.onclick = () => {
         for (const other of dialog.querySelectorAll(`[data-cell="${b.dataset.cell}"]`)) other.setAttribute('aria-pressed', String(other === b));
+        // Dot speaks once every cell has a choice; the clues above are there from the start.
+        const filled = new Set([...dialog.querySelectorAll('[data-cell][aria-pressed=true]')].map(x => x.dataset.cell));
+        $('columns-dot').hidden = filled.size < columns.cards.length * columns.rows.length;
       };
     }
     $('cup').onclick = () => {

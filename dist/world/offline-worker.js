@@ -1,6 +1,6 @@
 /* Generated for dist/world by scripts/build-world-offline.mjs. */
 const generation = {
-  "fingerprint": "d18257ed6560cd6f0c3fb0e1b284f35019d78c4f9353ac31d40ce574782d1289",
+  "fingerprint": "c139039199a35b4ba8561f1031b9d720ab622440ecea3f4fa0f39fdb6f9cfbbe",
   "assets": [
     [
       "../act-two-content.mjs",
@@ -392,11 +392,55 @@ const generation = {
     ],
     [
       "content/globe-land.json",
-      "7cdc9e8340502ab70b25ada99da7fae8fd249b9a4867d1f1d4a93987d80b9b3e"
+      "e42af8ccd700878d50ecd77e76381b9df23e45831b414a9dde6b5c0801e5f7dd"
+    ],
+    [
+      "content/globe-photos/amazon.jpg",
+      "1d953f008e91b2d8582c4cf3015370b34d01297f4aad190007311b9f138b2a80"
+    ],
+    [
+      "content/globe-photos/arctic.jpg",
+      "349c772566eb2206b7b4d8b05c49e6dd1132ba86d505d575cac3b783179bc569"
+    ],
+    [
+      "content/globe-photos/bear.jpg",
+      "3ac702eb681c338b848284a9c0ede812bc85431fff755ec499c162260247fc24"
+    ],
+    [
+      "content/globe-photos/emperor.jpg",
+      "720b1ca7805f45b58f216a40f5378158b9b37b84c07926aa81a22f25dbb834a8"
+    ],
+    [
+      "content/globe-photos/flying-fish.jpg",
+      "7b1bea03b4ade769f3152bb19a08d3c2f38691dd9496eac7477fca3a659422d5"
+    ],
+    [
+      "content/globe-photos/humpback.jpg",
+      "4c94774a8ce74f333d85f49e9192d687d5f7419dc332d9a0f979b3baa6780f46"
+    ],
+    [
+      "content/globe-photos/leatherback.jpg",
+      "a3c4ad9c24d8c14f1827fb9542b60ee8c83dbc902aef5a90a172fe02ef2785e1"
+    ],
+    [
+      "content/globe-photos/pacific.jpg",
+      "294434bfefb4d64b35d8ddc427924c468bc9c2e3dd9fabc8e81ae3c2c3a55775"
+    ],
+    [
+      "content/globe-photos/sloth.jpg",
+      "0c1049c8dd22b6ca393f567169bd8ac17ae9bc1b12d9ade06b13cb4e9645de3a"
+    ],
+    [
+      "content/globe-photos/walrus.jpg",
+      "041d5ece3492b5cf20f7e2a076c122d138ad7f8760eab0e4bd3ebdc516013d3f"
+    ],
+    [
+      "content/globe-photos/weddell.jpg",
+      "23b2975024b3d062e9eb79bdef6480653554105445d8ea7143c3ccc002a61664"
     ],
     [
       "content/globe.json",
-      "c3cdb6a30b77c433a828e9cee2bbab2a1decb68bbb0937069a7978d04b55c2bd"
+      "afe8203630a709212fd9c54c65096a41016e358e870a7c4a427ca5edc50a61bd"
     ],
     [
       "content/jug.json",
@@ -552,11 +596,11 @@ const generation = {
     ],
     [
       "globe.css",
-      "159cb5b96e0990adf97ff20b16313b39ba129d1df26b7087cf9d907e6b587d9d"
+      "b98ba0437e1819877d734bbfe3f70c1a6288d8be0f0ebaeaa57ca5a8caab85ce"
     ],
     [
       "globe.mjs",
-      "ba9c1c09a2b33b43b63d512c58c96445fae95dea6add36563546233788805244"
+      "a923fbafe2a743b8a173bfae9540de67d143464ea345a09ec6e4c2b169e9e4a2"
     ],
     [
       "guide-voice.mjs",

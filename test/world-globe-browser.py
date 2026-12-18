@@ -1,4 +1,5 @@
 """Turn Dot's globe, place cards, keep a postcard and find it again offline (spec 677)."""
+import json
 import os
 from pathlib import Path
 import re
@@ -117,7 +118,13 @@ def columns(page):
     expect(cell.first).to_have_attribute('aria-pressed', 'true')
     cell.last.tap()
     expect(cell.first).to_have_attribute('aria-pressed', 'false')
-    expect(page.locator('#globe-columns')).to_contain_text('Dot:')
+    expect(page.locator('#globe-clues')).to_contain_text('oxygen from the air')
+    expect(page.locator('#globe-clues')).to_contain_text('oxygen from the water')
+    expect(page.locator('#globe-columns-dot')).to_be_hidden()
+    for cell, choice in (('humpback:breathes', 'air'), ('humpback:babies', 'fed milk'),
+                         ('flyingfish:breathes', 'water'), ('flyingfish:babies', 'from eggs')):
+        page.locator(f'[data-cell="{cell}"][data-choice="{choice}"]').press('Enter')
+    expect(page.locator('#globe-columns-dot')).to_be_visible()
     page.locator('#globe-columns-close').tap()
     expect(page.locator('#globe-fish')).to_be_focused()
 
@@ -155,7 +162,46 @@ def fits(page):
         assert not small, small
 
 
+def photos(page):
+    # Every photo on show has loaded from this server (or the offline worker) and decoded.
+    broken = page.locator('#globe img').evaluate_all(
+        'imgs => imgs.filter(i => i.offsetParent && !(i.complete && i.naturalWidth > 0)).map(i => i.src)')
+    assert not broken, broken
+    assert page.locator('#globe img').evaluate_all(
+        'imgs => imgs.every(i => new URL(i.src).origin === location.origin)'), 'no third-party image'
+    credits = page.locator('#globe-credits li')
+    expect(credits).to_have_count(11)
+    expect(page.locator('#globe-credits')).to_contain_text('CC BY 4.0')
+    expect(page.locator('#globe-credits')).to_contain_text('Steve Taylor')
+
+
+def decoded_all(page):
+    # Decode every one of the 11 bundled photos, not only the ones on screen.
+    return page.evaluate('''async () => {
+      const g = await (await fetch('./content/globe.json')).json();
+      const items = [...g.cards, g.demo.card, ...g.pins.map(p => p.evidence)];
+      const sizes = await Promise.all(items.map(async i => {
+        const img = new Image(); img.src = i.photo; await img.decode(); return img.naturalWidth;
+      }));
+      return sizes;
+    }''')
+
+
+def pin_postcard(page, code, saved=True):
+    if not page.locator('#globe-postcard').is_visible():
+        card(page, 'humpback')
+        pin(page, 'ocean')
+    page.locator('#globe-postcard').tap()
+    page.locator(f'[data-postcard="{code}"]').tap()
+    expect(page.locator('#globe-note')).to_contain_text('Dot pins it')
+    if saved:
+        expect(page.locator('#globe-note')).not_to_contain_text('Just for this visit')
+    else:
+        expect(page.locator('#globe-note')).to_contain_text('Just for this visit')
+
+
 def postcard(page):
+    photos(page)
     page.locator('#globe-postcard').tap()
     page.locator('[data-postcard="antarctic"]').tap()
     expect(page.locator('#globe-note')).to_contain_text('Dot pins it')
@@ -173,8 +219,112 @@ def returning(page):
     assert 'South Pole' in label(page) or 'Antarctic' in label(page), label(page)
     page.locator('#globe-evidence-open').tap()
     expect(page.locator('#globe-evidence')).to_be_visible()
+    assert page.locator('#globe-evidence img').evaluate('i => i.complete && i.naturalWidth > 0')
+    expect(page.locator('#globe-evidence')).to_contain_text('Photo:')
     expect(page.locator('#globe-placed button')).to_have_count(0)
     page.locator('#globe-leave').tap()
+
+
+QUESTIONS = {'ocean': 'How deep', 'arctic': 'ice there all year', 'antarctic': 'Who lives', 'canopy': 'rain there every day'}
+
+
+def every_postcard(page):
+    # Each choice, offline: its question, its lit pin and its card travel together.
+    for code, question in QUESTIONS.items():
+        open_globe(page)
+        pin_postcard(page, code)
+        page.locator('#globe-leave').tap()
+        assert row(page)['progress']['story']['globe'] == code
+        farm['reload_farm'](page, 'Sunflower')
+        to_ferry(page)
+        open_globe(page)
+        expect(page.locator('#globe-return')).to_contain_text(question)
+        page.locator('#globe-evidence-open').tap()
+        assert page.locator('#globe-evidence img').evaluate('i => i.complete && i.naturalWidth > 0'), code
+        page.locator('#globe-leave').tap()
+
+
+def export_restore(page):
+    # Export farm A with its postcard, restore it as a new farm, and the postcard returns.
+    story['back_to_path'](page)
+    farm['panel'](page)
+    data = json.loads(farm['download'](page, 'Save a copy'))
+    assert data['progress']['story']['globe'] == 'canopy'
+    tap(page, 'Close grown-up panel')
+    story['valley']['import_copy'](page, json.dumps(data).encode(), 'Snail')
+    to_ferry(page)
+    open_globe(page)
+    expect(page.locator('#globe-return')).to_contain_text(QUESTIONS['canopy'])
+    page.locator('#globe-leave').tap()
+
+
+def mail(page):
+    # Deliver once before opening the globe, then carry a fresh letter: while the globe is
+    # open the parent page is inert; closing it gives the same letter back to hand over.
+    give = page.locator('#give-mail')
+    for round_ in (1, 2):
+        story['back_to_path'](page)
+        tap(page, 'Open valley map')
+        tap(page, 'Travel to Vadoalto')
+        tap(page, 'Pack a parcel')
+        for _ in range(4):
+            tap(page, 'Move up')
+        tap(page, 'Print')
+        tap(page, 'Shell' if round_ == 1 else 'Star')
+        tap(page, 'Go to Dot')
+        expect(give).to_have_text('Hand to Dot')
+        seal = 'shell' if round_ == 1 else 'star'
+        expect(page.locator('#mail-info')).to_contain_text(seal + ' letter')
+        if round_ == 2:
+            open_globe(page)
+            assert page.evaluate("() => !!document.querySelector('#give-mail').closest('body') && document.querySelector('dialog#globe').matches(':modal')")
+            box = give.bounding_box()
+            if box:
+                top = page.evaluate('([x, y]) => document.elementFromPoint(x, y)?.closest("dialog")?.id', [box['x'] + 5, box['y'] + 5])
+                assert top == 'globe', 'the globe covers the parent while open'
+            page.keyboard.press('Tab')
+            assert page.evaluate("() => document.activeElement.closest('dialog')?.id") == 'globe'
+            expect(page.locator('#mail-info')).to_contain_text('star letter')
+            page.locator('#globe-close').tap()
+            expect(page.locator('#globe-open')).to_be_focused()
+            expect(page.locator('#mail-info')).to_contain_text('star letter')
+        give.tap()
+        expect(page.locator('#mail-info')).to_contain_text(seal + ' seal')
+        expect(give).to_be_hidden()
+
+
+def temporary(browser, origin):
+    # Without keeping a farm, a postcard lasts for this visit only.
+    context = browser.new_context(has_touch=True, viewport={'width': 740, 'height': 360})
+    page = context.new_page()
+    page.set_default_timeout(15000)
+    page.add_init_script("window.AudioContext = undefined; window.webkitAudioContext = undefined;")
+    farm['begin'](page, origin)
+    farm['explore'](page)
+    to_ferry(page)
+    page.locator('#globe-open').focus()
+    page.keyboard.press('Enter')
+    expect(page.locator('#globe-canvas')).to_be_visible()
+    # Short landscape, keyboard only, sound off.
+    expect(page.locator('#globe-close')).to_be_in_viewport(ratio=.99)
+    assert page.locator('#globe').evaluate('d => d.scrollWidth <= d.clientWidth')
+    page.locator('[data-card="bear"]').press('Enter')
+    page.locator('[data-pin="arctic"]').press('Enter')
+    expect(page.locator('#globe-line')).to_contain_text('Yes')
+    page.locator('#globe-postcard').press('Enter')
+    page.locator('[data-postcard="arctic"]').press('Enter')
+    expect(page.locator('#globe-note')).to_contain_text('Just for this visit')
+    page.keyboard.press('Escape')
+    page.locator('#globe-open').press('Enter')
+    expect(page.locator('#globe-return')).to_contain_text(QUESTIONS['arctic'])
+    page.keyboard.press('Escape')
+    page.reload()
+    page.wait_for_function('() => window.__worldWalk?.()')
+    farm['explore'](page)
+    to_ferry(page)
+    open_globe(page)
+    expect(page.locator('#globe-return')).to_have_count(0)
+    context.close()
 
 
 def main():
@@ -203,6 +353,8 @@ def main():
                 fits(page)
                 page.set_viewport_size({'width': 1024, 'height': 768})
                 postcard(page)
+                sizes = decoded_all(page)
+                assert len(sizes) == 11 and all(w >= 400 for w in sizes), sizes
                 assert 'placed' not in str(row(page)['progress']), 'placements are not saved'
                 context.set_offline(True)
                 farm['reload_farm'](page, 'Sunflower')
@@ -224,9 +376,18 @@ def main():
                 to_ferry(page)
                 open_globe(page)
                 expect(page.locator('#globe-return')).to_be_visible()
+                page.locator('#globe-leave').tap()
+                every_postcard(page)
+                assert sizes == decoded_all(page), 'all 11 photos decode offline'
+                context.set_offline(False)
+                export_restore(page)
+                mail(page)
                 assert not errors, errors
                 context.close()
-                print('Globe: turning, pin and poles, 24-reply placements, Fish or whale?, Show me, sizes, postcard and offline return passed.')
+                temporary(browser, origin)
+                print('Globe: turning, pin and poles, 24-reply placements, Fish or whale?, Show me, sizes, 11 photos and credits, '
+                      'all four postcards offline, clean second farm, export and restore, mail with the globe open, '
+                      'and a temporary visit in short landscape passed.')
         finally:
             server.shutdown()
 
