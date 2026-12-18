@@ -1,6 +1,6 @@
 # After the Storm: current roadmap
 
-[Pip’s spare jug and equivalent fractions](https://github.com/anotherpanacea-eng/learning-garden/pull/728)
+[Pip’s spare jug and equivalent fractions](https://github.com/anotherpanacea-eng/learning-garden/pull/728) · [Compare two pours](https://github.com/anotherpanacea-eng/learning-garden/pull/732#issuecomment-7829192906) · [Ember’s two orders for six puffs](https://github.com/anotherpanacea-eng/learning-garden/pull/733)
 
 Willowbank prose releases · [Valley play and storm captions](https://github.com/anotherpanacea-eng/learning-garden/pull/725#issuecomment-7817949503) · [Conversations and staged scenes](https://github.com/anotherpanacea-eng/learning-garden/pull/726#issuecomment-7818218816) · [Library activities](https://github.com/anotherpanacea-eng/learning-garden/pull/724) · [Library stories](https://github.com/anotherpanacea-eng/learning-garden/pull/727).
 

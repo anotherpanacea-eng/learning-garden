@@ -50,6 +50,7 @@
     ],
     "waiting": "Some puffs are still waiting.",
     "uneven": "These plates don’t match.",
+    "start": "Tap the pile, then a plate.",
     "pick": "Where does it go?",
     "empty": "Nothing to move there.",
     "pile": "Pile",

@@ -342,9 +342,15 @@ export function attachCounter(round, farms, refresh, audio, openBirthday) {
         dot.textContent = ' · ';
         title.append(dot);
       }
-      title.append(onePuff(bites) + ' each');
-      sample.innerHTML = puff.repeat(bites);
-      sample.setAttribute('aria-label', dishes(guests) + ', ' + onePuff(bites) + ' each');
+      if (game && !example) {
+        title.textContent = onePuff(guests * bites);
+        sample.hidden = true;
+        sample.removeAttribute('aria-label');
+      } else {
+        title.append(onePuff(bites) + ' each');
+        sample.innerHTML = puff.repeat(bites);
+        sample.setAttribute('aria-label', dishes(guests) + ', ' + onePuff(bites) + ' each');
+      }
       targets.setAttribute('aria-label', (replay() ? tag + ', ' : 'Place puffs on ') + dishes(guests));
       if (example) go.textContent = teaching() ? 'Move one' : 'Done';
       else go.innerHTML = bell + 'Ring';
@@ -636,7 +642,7 @@ export function attachCounter(round, farms, refresh, audio, openBirthday) {
   }
   // Ember's order: a pile and plates over six puffs. Nothing here is saved or credited.
   const newGame = (card, done) => ({card, done, table: orderTable(), source: null, fuller: [],
-    reply: {words: '', result: ''}, baked: false, gift: null});
+    reply: {words: pack.challenge.start, result: ''}, baked: false, gift: null});
   function drawOrder() {
     const c = pack.challenge, card = c.cards[game.card], t = game.table, plates = guestPlates(t);
     const done = Boolean(game.done[game.card]), both = done && game.card === 1;
@@ -644,7 +650,7 @@ export function attachCounter(round, farms, refresh, audio, openBirthday) {
     piece('close').setAttribute('aria-label', c.close);
     orderCard.textContent = card.text;
     piece('hint').innerHTML = card.each ? onDish(card.each) + '<span>× ?</span>' : '<i class=dish>?</i>'.repeat(card.plates);
-    pileButton.innerHTML = '<b>' + pileOf(t) + '</b>' + heap(pileOf(t)) + '<span>' + c.pile + '</span>';
+    pileButton.innerHTML = heap(pileOf(t)) + '<span>' + c.pile + ' · ' + pileOf(t) + '</span>';
     pileButton.setAttribute('aria-label', c.pile + ', ' + onePuff(pileOf(t)));
     pileButton.setAttribute('aria-pressed', String(game.source === t.guests));
     pileButton.disabled = done;
@@ -754,7 +760,7 @@ export function attachCounter(round, farms, refresh, audio, openBirthday) {
   }
   function orderWords() {
     const plates = guestPlates(game.table), pile = pileOf(game.table);
-    return [pack.challenge.cards[game.card].text,
+    return [title.textContent + '.', pack.challenge.cards[game.card].text,
       upper(spoken(plates.length)) + (plates.length === 1 ? ' plate.' : ' plates.'),
       upper(plates.map(spoken).join(', ')) + '.',
       pile ? upper(spoken(pile)) + ' in the pile.' : 'The pile is empty.',

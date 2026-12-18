@@ -427,7 +427,7 @@
 }
 #ember-order-plates { display: grid; grid-template-columns: repeat(auto-fill, minmax(52px, 1fr)); gap: 5px; }
 #ember-order-plates button {
-  min-height: 60px; color: #164d3d; border: 2px solid #306457; border-radius: 50%;
+  min-height: 60px; padding-top: 21px; color: #164d3d; border: 2px solid #306457; border-radius: 50%;
   background: radial-gradient(closest-side, #fbfffc 62%, #d6ede1 65% 88%, #b9dccb);
 }
 #ember-order .order-puffs { display: flex; flex-wrap: wrap; justify-content: center; max-width: 46px; }

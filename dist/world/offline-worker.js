@@ -1,6 +1,6 @@
 /* Generated for dist/world by scripts/build-world-offline.mjs. */
 const generation = {
-  "fingerprint": "503855cf41e34f9e4d524c0b1a48e2205aa196f85646a4ed8ab9481e19c2b7a1",
+  "fingerprint": "ab2040d0bb479740cc849ad779b8f8b2ff041abf0e14d2932faf476fe08d08ac",
   "assets": [
     [
       "../act-two-content.mjs",
@@ -428,7 +428,7 @@ const generation = {
     ],
     [
       "content/supper.json",
-      "2a15dc6a5cbd7f5e2f76d9afba3c46d9387489fb6abd29fae752edab12fdc2cc"
+      "f7668fc21b3c5332ef0925fd1c56f3d1e67558d000a3c2494b36aeebdb2b8066"
     ],
     [
       "content/valley.json",
@@ -444,11 +444,11 @@ const generation = {
     ],
     [
       "counter.css",
-      "c410dc4615b2d237bbda858c167a005777bd688764d5462a6a36fecc35bcf06a"
+      "5085e5b7be812505b17a35157463d4d97374ec70e07e91007bfb9ae6d8624a6e"
     ],
     [
       "counter.mjs",
-      "dfbde6ab016f9d4d7077f60ed3e3cc51916c5267a88259720cce36b4e05cdc55"
+      "b7d5a6e71a9e589f36bca9f96451927f388e3d0b8dde4a387524e527752ac23d"
     ],
     [
       "craft-picture.mjs",
@@ -896,11 +896,11 @@ const generation = {
     ],
     [
       "supper-core.mjs",
-      "38a52c64a40de66431888c49a6e89e5950d871d2438eba2e89cd581667683070"
+      "9d65ee4ac799037017511973b1e8f416874123afe56e555fdcd45e6a774d64d8"
     ],
     [
       "supper-scene.mjs",
-      "c2b8668e869c3e59127b2385d8038881a5baa6b1a423afcc239f0eca4c6037cc"
+      "62f7bd18b7d1783c3defe0ca985405dfa8191cdbee9e8abbd93b4497cc84d9f2"
     ],
     [
       "valley-core.mjs",

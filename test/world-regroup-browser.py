@@ -303,6 +303,8 @@ def puff_orders(page):
 
     later.tap()
     expect(card).to_have_text('Two guests. How many each?')
+    expect(get('#counter-title')).to_have_text('6 puffs')
+    expect(get('#order-sample')).to_be_hidden()
     table(6, 0)
     said = heard()
     assert 'Two guests. How many each?' in said and not re.search(r'3|three', said, re.I), said
@@ -342,6 +344,7 @@ def puff_orders(page):
     row(page, 2, 2, 2)
     expect(get('#counter-reply')).to_have_attribute('data-result', 'served')
     expect(offer).to_be_focused()
+    expect(get('#counter-title')).to_have_text('2 puffs each')
     assert counter['saved'](page) == before
     offer.tap()  # closing discarded everything
     expect(card).to_have_text('Two each. How many plates?')
