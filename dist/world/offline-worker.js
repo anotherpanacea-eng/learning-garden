@@ -1,6 +1,6 @@
 /* Generated for dist/world by scripts/build-world-offline.mjs. */
 const generation = {
-  "fingerprint": "bd873bd41392a56cb366a6dc0a5b1f0d21e388e03b63f5ff806762520e1aa63a",
+  "fingerprint": "9fc2bb3b3db1097d46b2ac555402f85ecb4c09d875e6e8b1e94848496d4b0b58",
   "assets": [
     [
       "../act-two-content.mjs",
@@ -431,6 +431,18 @@ const generation = {
       "2a15dc6a5cbd7f5e2f76d9afba3c46d9387489fb6abd29fae752edab12fdc2cc"
     ],
     [
+      "content/tray-photos/footprints.jpg",
+      "dab88162a9dd0a6bacd89c144e8b81712680d556322d8e4ecdaf7a88a8421b0a"
+    ],
+    [
+      "content/tray-photos/museum-tooth.jpg",
+      "160e4c055997b3531503664f927992ae4019e3b5a2f3a3c5b59bd0c629418200"
+    ],
+    [
+      "content/tray.json",
+      "981c426df2e61e544b275dbb9772ba4c33b31bf6a11d3e9d87f9481cd44f30de"
+    ],
+    [
       "content/valley.json",
       "fa7f9ae044fbc21ac039321794c2c58741cf6a266be292125cb4210113009ec7"
     ],
@@ -572,7 +584,7 @@ const generation = {
     ],
     [
       "index.html",
-      "2b015f83d1e0c669851145e983fd4e38753057c5cbe5565991e718f8ff79e6c5"
+      "dc20820c275d6743812820e5922c1bf0a8830f715c4c16d5331c62f84a764bb7"
     ],
     [
       "invitation.css",
@@ -720,7 +732,7 @@ const generation = {
     ],
     [
       "orchard.mjs",
-      "7040aa89a71f7d5b6f05b12def73075ae542ad6ce67accc57979d2d1110eb7b0"
+      "a741c291d081a979b60881eb1f4e8a5988433e7ef18d6fb5c4ec37bc2660a941"
     ],
     [
       "paint.mjs",
@@ -903,12 +915,24 @@ const generation = {
       "c2b8668e869c3e59127b2385d8038881a5baa6b1a423afcc239f0eca4c6037cc"
     ],
     [
+      "tray-core.mjs",
+      "af969887597920ded48535b64f652a0512e071aa45c9312bc2843d5a09a95080"
+    ],
+    [
+      "tray.css",
+      "da67b7737959abc56e422efba3b9cbea4cb5158592dcf5c6b6def1d077fe39a8"
+    ],
+    [
+      "tray.mjs",
+      "365f2577de4a77f90c111c0be71aafa6cba0601250c87ae19143486bcd494721"
+    ],
+    [
       "valley-core.mjs",
       "0ed53955029ab0495540e418efedf1e66d58487944e104ae44c0d74f9d6cdb9b"
     ],
     [
       "valley.mjs",
-      "f6dcbb9664d2e719cbf7046080ef22e97a0592bd52d4f6d8322440c5a07cff6e"
+      "a4bcfc03f4e1f6def450231f6972b031b0d1b274b30145f835e6714a84ae90ee"
     ],
     [
       "vendor/ink.mjs",
