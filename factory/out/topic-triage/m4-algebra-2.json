@@ -1,0 +1,229 @@
+{
+  "order": "TOPIC-TRIAGE-m4-algebra-2",
+  "fleet": "LG-100",
+  "pins": {
+    "main": "41d90bbba669d38938bc3ff12a79d2aacab2fc6a",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "review": "Neon High Wave 4 triage pass revised after Codex Astra 6.3 review. Candidate homes only. Safety-flagged topics require separate authoritative source review. Hard edges need established instructional support before any coverage claim.",
+  "fit": "0 close reuse, 0 partial fit, 12 unassigned. Family is an authoring suggestion.",
+  "open_questions": [
+    "Library #workshop/balance sits behind the Library door and is not yet a walking-world toy: should Act IV Brook mill gain a symbolic balance bench for linear equations and rearranging formulae?",
+    "Simultaneous Equations and Quadratic Graphs sit at M4-VI (with quadratics marked optional specialist stretch in docs/six-act-strands.md): confirm whether both stay deferred to Act V-VI planning."
+  ],
+  "rows": [
+    {
+      "topic_id": "mt_YFS7JFk64p",
+      "name": "Equations with Two Unknowns",
+      "place": null,
+      "character": "Bobbin and Dot",
+      "family": "M4-IV",
+      "fit": 0,
+      "hard": [
+        "mt_i9rJbuFO3p"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: orchard-core.mjs handles concrete coin payment and change without asking the player to list solution pairs for a symbolic equation with two unknowns.",
+      "reuse": "Unassigned. Two-unknown symbolic solution sets are absent in /world/ (hard prerequisite Writing Algebraic Equations needs support first).",
+      "source": "dist/world/ribbon-core.mjs, dist/world/ribbon-box-core.mjs, dist/world/clockwork-core.mjs, dist/world/mill-core.mjs, dist/world/orchard-core.mjs, dist/world/content/valley.json",
+      "question": "Could an Act IV market-pack ledger ask the player to find all whole-number pairs that fill a fixed weight or cost target?"
+    },
+    {
+      "topic_id": "mt_QhFEDyIwSO",
+      "name": "Solving Linear Equations",
+      "place": null,
+      "character": "Bobbin",
+      "family": "M4-IV",
+      "fit": 0,
+      "hard": [
+        "mt_VUQNveSYjQ",
+        "mt_i9rJbuFO3p",
+        "mt_vHzVa3SURC"
+      ],
+      "soft": [
+        "mt_FX4a2Q8XXN"
+      ],
+      "action": "No suitable walking-world player action: no balance or inverse-operation equation solver exists inside /world/ (Library #workshop/balance lives behind the Library door).",
+      "reuse": "Unassigned. Solving linear equations is absent in /world/ (hard prerequisites inverse operations, equation writing, and substitution need support first).",
+      "source": "dist/world/ribbon-core.mjs, dist/world/ribbon-box-core.mjs, dist/world/clockwork-core.mjs, dist/world/mill-core.mjs, dist/world/orchard-core.mjs, dist/world/content/valley.json",
+      "question": "Should Act IV Brook mill host a balance-scale equation bench bridging #workshop/balance into the walking world?"
+    },
+    {
+      "topic_id": "mt_z5iwdZyeDr",
+      "name": "Algebraic Transformations",
+      "place": null,
+      "character": "Bobbin",
+      "family": "M4-IV",
+      "fit": 0,
+      "hard": [
+        "mt_KwdjWEmMNo",
+        "mt_QhFEDyIwSO"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no world toy performs inverse-operation transformations on both sides of an equation to isolate a variable.",
+      "reuse": "Unassigned. Symbolic equation transformation is absent in /world/ (hard prerequisites Algebraic Notation and Solving Linear Equations need support first).",
+      "source": "dist/world/ribbon-core.mjs, dist/world/ribbon-box-core.mjs, dist/world/clockwork-core.mjs, dist/world/mill-core.mjs, dist/world/orchard-core.mjs, dist/world/content/valley.json",
+      "question": "Should inverse-operation steps share the same Act IV Brook mill balance bench as linear equation solving?"
+    },
+    {
+      "topic_id": "mt_3qrCtdoVAU",
+      "name": "Simple formulae",
+      "place": null,
+      "character": "Bobbin and Dot",
+      "family": "M4-V",
+      "fit": 0,
+      "hard": [
+        "mt_QhFEDyIwSO",
+        "mt_VUQNveSYjQ",
+        "mt_vHzVa3SURC"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no world toy rearranges standard mathematical or scientific formulae to change the subject.",
+      "reuse": "Unassigned. Changing the subject of a formula is absent in /world/ and is a needed M4-V bridge for quantitative S6-V physics.",
+      "source": "dist/world/ribbon-core.mjs, dist/world/ribbon-box-core.mjs, dist/world/clockwork-core.mjs, dist/world/mill-core.mjs, dist/world/orchard-core.mjs, dist/world/content/valley.json",
+      "question": "Could Brook mill link formula rearrangement directly to physical mill/journey formulae once linear equation transformations are established?"
+    },
+    {
+      "topic_id": "mt_KhS7K1Mgrw",
+      "name": "Expanding Double Brackets",
+      "place": null,
+      "character": "Bobbin",
+      "family": "M4-V",
+      "fit": 0,
+      "hard": [
+        "mt_FX4a2Q8XXN",
+        "mt_nNNVrLqPW3"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no world toy multiplies binomials via grid method or collects resulting quadratic and linear terms.",
+      "reuse": "Unassigned. Expanding double brackets is absent in /world/ (hard prerequisites Expanding Single Brackets and Collecting Like Terms need support first).",
+      "source": "dist/world/ribbon-core.mjs, dist/world/ribbon-box-core.mjs, dist/world/clockwork-core.mjs, dist/world/mill-core.mjs, dist/world/orchard-core.mjs, dist/world/content/valley.json",
+      "question": "Should binomial grid expansion live as an optional Act V extension on the Brook mill area-model bench?"
+    },
+    {
+      "topic_id": "mt_HRKzwEQJgO",
+      "name": "Nth-Term Rules",
+      "place": null,
+      "character": "Bramble and Bobbin",
+      "family": "M4-V",
+      "fit": 0,
+      "hard": [
+        "mt_yXO7lQ9Yn7"
+      ],
+      "soft": [
+        "mt_QhFEDyIwSO"
+      ],
+      "action": "No suitable walking-world player action: no world toy derives an nth-term expression from a common difference and zero-term or tests membership in an arithmetic sequence.",
+      "reuse": "Unassigned. Symbolic nth-term rules are absent in /world/ (hard prerequisite Generating Sequences needs support first).",
+      "source": "dist/world/ribbon-core.mjs, dist/world/ribbon-box-core.mjs, dist/world/clockwork-core.mjs, dist/world/mill-core.mjs, dist/world/orchard-core.mjs, dist/world/content/valley.json",
+      "question": "Could an Act V clockwork or ribbon-counting bench test whether a distant stop number belongs to a chosen arithmetic rule?"
+    },
+    {
+      "topic_id": "mt_hVpGOEz2kG",
+      "name": "Coordinates (age 11+)",
+      "place": null,
+      "character": "Dot and Léon",
+      "family": "M4-III",
+      "fit": 0,
+      "hard": [
+        "mt_R4AY0LKxfl",
+        "mt_i5_HnoFOYw",
+        "mt_uDJY0X0hgo"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: walking across Willowbank valley uses free canvas navigation without a labelled four-quadrant signed coordinate grid.",
+      "reuse": "Unassigned. Four-quadrant coordinate reading and plotting are absent in /world/ (direct hard prerequisites in coordinate geometry and signed fractions need separate support).",
+      "source": "dist/world/ribbon-core.mjs, dist/world/ribbon-box-core.mjs, dist/world/clockwork-core.mjs, dist/world/mill-core.mjs, dist/world/orchard-core.mjs, dist/world/content/valley.json",
+      "question": "Should an Act III-IV harbour or map-table grid at Lake ferry introduce four-quadrant coordinates with positive and negative axes?"
+    },
+    {
+      "topic_id": "mt_WBdHkc2HTf",
+      "name": "Linear Function Graphs",
+      "place": null,
+      "character": "Bobbin and Dot",
+      "family": "M4-V",
+      "fit": 0,
+      "hard": [
+        "mt_hVpGOEz2kG",
+        "mt_vHzVa3SURC",
+        "mt_z5iwdZyeDr"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no walking-world toy plots linear functions or links constant rate of change to straight-line slope (authored Library journeys sit behind the Library door).",
+      "reuse": "Unassigned. Linear function graphs are absent in /world/ (hard prerequisites four-quadrant coordinates, substitution, and algebraic transformations need support first).",
+      "source": "dist/world/ribbon-core.mjs, dist/world/ribbon-box-core.mjs, dist/world/clockwork-core.mjs, dist/world/mill-core.mjs, dist/world/orchard-core.mjs, dist/world/content/valley.json",
+      "question": "Could Brook mill plot rate-of-fill or ferry-distance tables onto a live coordinate grid in Act V?"
+    },
+    {
+      "topic_id": "mt_-3udyo6VyB",
+      "name": "Plotting Linear Graphs",
+      "place": null,
+      "character": "Bobbin and Dot",
+      "family": "M4-V",
+      "fit": 0,
+      "hard": [
+        "mt_WBdHkc2HTf"
+      ],
+      "soft": [
+        "mt_3qrCtdoVAU"
+      ],
+      "action": "No suitable walking-world player action: no world toy builds value tables for linear equations, reduces to y = mx + c, or calculates gradient from two points.",
+      "reuse": "Unassigned. Plotting linear graphs and computing gradient are absent in /world/ (hard prerequisite Linear Function Graphs needs support first).",
+      "source": "dist/world/ribbon-core.mjs, dist/world/ribbon-box-core.mjs, dist/world/clockwork-core.mjs, dist/world/mill-core.mjs, dist/world/orchard-core.mjs, dist/world/content/valley.json",
+      "question": "Should gradient-from-two-points share the Act V Brook mill graphing table with Linear Function Graphs?"
+    },
+    {
+      "topic_id": "mt_Yw27nweoTj",
+      "name": "Estimating answers (age 13+)",
+      "place": null,
+      "character": "Bobbin and Dot",
+      "family": "M4-V",
+      "fit": 0,
+      "hard": [
+        "mt_-3udyo6VyB"
+      ],
+      "soft": [
+        "mt_GZuoYaDdWd"
+      ],
+      "action": "No suitable walking-world player action: no world toy reads graphical estimates or approximate solutions from plotted linear or curved graphs.",
+      "reuse": "Unassigned. Graphical estimation is absent in /world/ (hard prerequisite Plotting Linear Graphs needs support first).",
+      "source": "dist/world/ribbon-core.mjs, dist/world/ribbon-box-core.mjs, dist/world/clockwork-core.mjs, dist/world/mill-core.mjs, dist/world/orchard-core.mjs, dist/world/content/valley.json",
+      "question": "Could an Act V journey-planning chart ask the player to estimate intermediate times or costs from a plotted line?"
+    },
+    {
+      "topic_id": "mt_mqgu72aCMz",
+      "name": "Simultaneous Equations",
+      "place": null,
+      "character": "Bobbin and Dot",
+      "family": "M4-VI",
+      "fit": 0,
+      "hard": [
+        "mt_-3udyo6VyB",
+        "mt_QhFEDyIwSO"
+      ],
+      "soft": [
+        "mt_YFS7JFk64p"
+      ],
+      "action": "No suitable walking-world player action: no world toy solves two linear constraints together by graph intersection or algebraic elimination/substitution.",
+      "reuse": "Unassigned. Simultaneous equations are absent in /world/ (hard prerequisites Plotting Linear Graphs and Solving Linear Equations need support first).",
+      "source": "dist/world/ribbon-core.mjs, dist/world/ribbon-box-core.mjs, dist/world/clockwork-core.mjs, dist/world/mill-core.mjs, dist/world/orchard-core.mjs, dist/world/content/valley.json",
+      "question": "Should two-constraint journey or supply planning in Act VI host simultaneous equations as a graph-intersection puzzle?"
+    },
+    {
+      "topic_id": "mt_GZuoYaDdWd",
+      "name": "Quadratic Graphs",
+      "place": null,
+      "character": "Bobbin",
+      "family": "M4-VI",
+      "fit": 0,
+      "hard": [
+        "mt_-3udyo6VyB"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no world toy plots parabolic graphs, distinguishes curves from lines, or estimates roots from a quadratic curve.",
+      "reuse": "Unassigned. Marked optional specialist stretch in docs/six-act-strands.md (M4-VI); absent in /world/ (hard prerequisite Plotting Linear Graphs needs support first).",
+      "source": "dist/world/ribbon-core.mjs, dist/world/ribbon-box-core.mjs, dist/world/clockwork-core.mjs, dist/world/mill-core.mjs, dist/world/orchard-core.mjs, dist/world/content/valley.json",
+      "question": "Should Quadratic Graphs stay an optional Act VI Library/specialist extension rather than a main walking-world stop?"
+    }
+  ]
+}

@@ -1,0 +1,232 @@
+{
+  "order": "TOPIC-TRIAGE-s6-energy-2",
+  "fleet": "LG-100",
+  "pins": {
+    "main": "41d90bbba669d38938bc3ff12a79d2aacab2fc6a",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "review": "Neon High Wave 4 triage pass revised after Codex Astra 6.3 review. Candidate homes only. Safety-flagged topics require separate authoritative source review. Hard edges need established instructional support before any coverage claim.",
+  "fit": "0 close reuse, 0 partial fit, 13 unassigned. Family is an authoring suggestion.",
+  "open_questions": [
+    "Library already has #workshop/lantern (explanation reference for mt_DA7-JYRvtP Building a simple circuit) and #workshop/switch-table behind the Library door, while hard prerequisite mt_9nxyFoYD_b (What uses electricity at home) remains unassigned: should Wick’s lantern bench in /world/ adopt a low-voltage battery circuit sequence after an electrical-safety review?",
+    "Per docs/six-act-strands.md (S6-IV/S6-V), Ohm law (V = IR) and quantitative series/parallel rules must follow M4 substitution/equation support."
+  ],
+  "rows": [
+    {
+      "topic_id": "mt_NzCNuABT3E",
+      "name": "Circuit vocabulary",
+      "place": null,
+      "character": "Wick and Bobbin",
+      "family": "S6-II",
+      "fit": 0,
+      "hard": [],
+      "soft": [],
+      "action": "No suitable walking-world player action: circuit terminology (cell, battery, switch, current, voltage, resistance, conductor, insulator, series, parallel) is absent inside /world/ (Library #workshop/lantern sits behind the Library door).",
+      "reuse": "Unassigned in /world/. Circuit vocabulary is not yet interactively taught in the walking world.",
+      "source": "dist/world/mill.mjs, dist/world/regatta.mjs, dist/world/storm-window.mjs, dist/world/content/valley.json, curriculum/topic-coverage.csv",
+      "question": "Should Wick’s workshop table introduce low-voltage circuit vocabulary alongside a walking-world lantern circuit?"
+    },
+    {
+      "topic_id": "mt_DA7-JYRvtP",
+      "name": "Building a simple circuit",
+      "place": null,
+      "character": "Wick and Bobbin",
+      "family": "S6-I",
+      "fit": 0,
+      "hard": [
+        "mt_9nxyFoYD_b"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no circuit-building toy exists inside /world/ (Library #workshop/lantern, dist/lantern-circuit-ui.mjs, holds an explanation reference behind the Library door). SAFETY-FLAGGED for low-voltage cell vs. mains-electricity boundary review.",
+      "reuse": "Unassigned in /world/. Hard prerequisite What uses electricity at home (mt_9nxyFoYD_b) is unassigned; keep linked to Library #workshop/lantern until a reviewed walking-world lantern bench is built.",
+      "source": "dist/world/mill.mjs, dist/world/regatta.mjs, dist/world/storm-window.mjs, dist/world/content/valley.json, curriculum/topic-coverage.csv",
+      "question": "Safety review required before any build: should Wick’s lantern repair bench bring a battery-only simple circuit loop into Act I-II?"
+    },
+    {
+      "topic_id": "mt_NNNbPccwB4",
+      "name": "Will the bulb light up?",
+      "place": null,
+      "character": "Wick and Bobbin",
+      "family": "S6-I",
+      "fit": 0,
+      "hard": [
+        "mt_DA7-JYRvtP"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: testing whether a lamp lights in a complete vs. broken battery loop is absent inside /world/ (Library #workshop/lantern is separate). SAFETY-FLAGGED for electrical safety boundary.",
+      "reuse": "Unassigned in /world/. Hard prerequisite Building a simple circuit has no walking-world build yet.",
+      "source": "dist/world/mill.mjs, dist/world/regatta.mjs, dist/world/storm-window.mjs, dist/world/content/valley.json, curriculum/topic-coverage.csv",
+      "question": "Safety review required before any build: could Wick’s lantern-check tray ask the player to predict and test open vs. closed battery loops?"
+    },
+    {
+      "topic_id": "mt_Hah24nbToi",
+      "name": "How switches work",
+      "place": null,
+      "character": "Wick and Bobbin",
+      "family": "S6-II",
+      "fit": 0,
+      "hard": [
+        "mt_NNNbPccwB4"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: opening and closing a switch to control a lamp or buzzer is absent inside /world/ (Library #workshop/switch-table lives behind the Library door). SAFETY-FLAGGED for electrical safety boundary.",
+      "reuse": "Unassigned in /world/. Hard prerequisite Will the bulb light up? needs walking-world support first.",
+      "source": "dist/world/mill.mjs, dist/world/regatta.mjs, dist/world/storm-window.mjs, dist/world/content/valley.json, curriculum/topic-coverage.csv",
+      "question": "Safety review required before any build: should Wick’s porch-lantern switch bring #workshop/switch-table mechanics into Act II?"
+    },
+    {
+      "topic_id": "mt_d-EKO-pKkP",
+      "name": "Conductors and insulators",
+      "place": null,
+      "character": "Wick and Bobbin",
+      "family": "S6-II",
+      "fit": 0,
+      "hard": [
+        "mt_DA7-JYRvtP"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: testing everyday materials (metal, wood, plastic, string) inside a low-voltage circuit gap is absent inside /world/. SAFETY-FLAGGED for shock/water/mains-hazard safety review.",
+      "reuse": "Unassigned in /world/. Hard prerequisite Building a simple circuit needs walking-world support first.",
+      "source": "dist/world/mill.mjs, dist/world/regatta.mjs, dist/world/storm-window.mjs, dist/world/content/valley.json, curriculum/topic-coverage.csv",
+      "question": "Safety review required before any build: could Wick’s battery-tester bench sort conductors and insulators with an explicit mains-safety contrast?"
+    },
+    {
+      "topic_id": "mt_vFT_GbkP9m",
+      "name": "More batteries, brighter bulb",
+      "place": null,
+      "character": "Wick and Bobbin",
+      "family": "S6-II",
+      "fit": 0,
+      "hard": [
+        "mt_Hah24nbToi",
+        "mt_NzCNuABT3E"
+      ],
+      "soft": [
+        "mt_X_aDUBh-HF"
+      ],
+      "action": "No suitable walking-world player action: varying the number or voltage of cells in a series loop to observe lamp brightness or buzzer loudness is absent inside /world/. SAFETY-FLAGGED for cell safety / no short-circuit or mains guidance.",
+      "reuse": "Unassigned in /world/. Hard prerequisites How switches work and Circuit vocabulary need support first.",
+      "source": "dist/world/mill.mjs, dist/world/regatta.mjs, dist/world/storm-window.mjs, dist/world/content/valley.json, curriculum/topic-coverage.csv",
+      "question": "Safety review required before any build: could Wick’s lighthouse-lamp bench test one vs. two low-voltage cells safely in Act II-III?"
+    },
+    {
+      "topic_id": "mt_NzNLYDb9CZ",
+      "name": "Drawing circuits with proper symbols",
+      "place": null,
+      "character": "Wick and Bobbin",
+      "family": "S6-III",
+      "fit": 0,
+      "hard": [
+        "mt_vFT_GbkP9m"
+      ],
+      "soft": [
+        "mt_-QY08-88rw"
+      ],
+      "action": "No suitable walking-world player action: drawing circuits with standard schematic symbols (cell, wire, bulb, switch, buzzer, motor) is absent inside /world/.",
+      "reuse": "Unassigned. Standard schematic circuit symbols are absent in /world/ (hard prerequisite More batteries, brighter bulb needs support first).",
+      "source": "dist/world/mill.mjs, dist/world/regatta.mjs, dist/world/storm-window.mjs, dist/world/content/valley.json, curriculum/topic-coverage.csv",
+      "question": "Could Wick’s notebook translate a built lantern circuit into standard schematic symbols in Act III?"
+    },
+    {
+      "topic_id": "mt_loYPGHJ8lm",
+      "name": "Reading and drawing circuit diagrams",
+      "place": null,
+      "character": "Wick and Bobbin",
+      "family": "S6-III",
+      "fit": 0,
+      "hard": [],
+      "soft": [],
+      "action": "No suitable walking-world player action: reading and drawing standard circuit diagrams to diagnose complete vs. broken paths is absent inside /world/.",
+      "reuse": "Unassigned. Circuit-diagram reading and authoring are absent in /world/.",
+      "source": "dist/world/mill.mjs, dist/world/regatta.mjs, dist/world/storm-window.mjs, dist/world/content/valley.json, curriculum/topic-coverage.csv",
+      "question": "Should Wick’s schematic bench pair reading broken-circuit diagrams with building matching loops in Act III?"
+    },
+    {
+      "topic_id": "mt_2_YoprauaJ",
+      "name": "Static electricity and sparks",
+      "place": null,
+      "character": "Wick and Bobbin",
+      "family": "S6-III",
+      "fit": 0,
+      "hard": [],
+      "soft": [
+        "mt_2bnXrfS4Iq",
+        "mt_d-EKO-pKkP"
+      ],
+      "action": "No suitable walking-world player action: friction-induced static charge attraction/repulsion and spark discharge are absent inside /world/. SAFETY-FLAGGED to distinguish harmless static sparks from lightning and mains hazards.",
+      "reuse": "Unassigned. Static electricity experiments are absent in /world/.",
+      "source": "dist/world/mill.mjs, dist/world/regatta.mjs, dist/world/storm-window.mjs, dist/world/content/valley.json, curriculum/topic-coverage.csv",
+      "question": "Safety review required before any build: could a dry-winter wool-and-paper-flecks check at Wick’s bench introduce static charge safely?"
+    },
+    {
+      "topic_id": "mt_2bnXrfS4Iq",
+      "name": "Current, voltage, and what they measure",
+      "place": null,
+      "character": "Wick and Bobbin",
+      "family": "S6-IV",
+      "fit": 0,
+      "hard": [
+        "mt_NzCNuABT3E",
+        "mt_NzNLYDb9CZ",
+        "mt_vFT_GbkP9m"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: measuring and contrasting current (amperes) with potential difference (volts) is absent inside /world/. SAFETY-FLAGGED for low-voltage model vs. mains boundary.",
+      "reuse": "Unassigned. Current and voltage measurement are absent in /world/ (all three hard prerequisites need support first).",
+      "source": "dist/world/mill.mjs, dist/world/regatta.mjs, dist/world/storm-window.mjs, dist/world/content/valley.json, curriculum/topic-coverage.csv",
+      "question": "Safety review required before any build: should Act IV Wick’s bench add simulated ammeter and voltmeter gauges to qualitative circuit layouts?"
+    },
+    {
+      "topic_id": "mt_-QY08-88rw",
+      "name": "Why circuit components behave differently",
+      "place": null,
+      "character": "Wick and Bobbin",
+      "family": "S6-IV",
+      "fit": 0,
+      "hard": [
+        "mt_NzCNuABT3E",
+        "mt_vFT_GbkP9m"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: comparing how bulbs, buzzers, switches, and other circuit components affect brightness, loudness, and behaviour in a circuit is absent inside /world/. SAFETY-FLAGGED for simulation-only / explicit short-circuit protection (never wire a bare conductor across a battery).",
+      "reuse": "Unassigned. Component behaviour comparisons are absent in /world/ (hard prerequisites Circuit vocabulary and More batteries, brighter bulb need support first).",
+      "source": "dist/world/mill.mjs, dist/world/regatta.mjs, dist/world/storm-window.mjs, dist/world/content/valley.json, curriculum/topic-coverage.csv",
+      "question": "Safety review required before any build: could a simulated, short-circuit-protected Act IV circuit bench compare bulb brightness, buzzer loudness, and switch behaviour across components?"
+    },
+    {
+      "topic_id": "mt_H3ZDK0EYNV",
+      "name": "Ohm's Law: voltage, current, resistance",
+      "place": null,
+      "character": "Wick and Bobbin",
+      "family": "S6-IV",
+      "fit": 0,
+      "hard": [
+        "mt_2bnXrfS4Iq"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: quantitative Ohm law calculations (V = IR) and resistance opposition to current are absent inside /world/.",
+      "reuse": "Unassigned. Per docs/six-act-strands.md (S6-IV), requires M4 substitution/equation support alongside Current, voltage, and what they measure before quantitative circuit rules.",
+      "source": "dist/world/mill.mjs, dist/world/regatta.mjs, dist/world/storm-window.mjs, dist/world/content/valley.json, curriculum/topic-coverage.csv",
+      "question": "Should Ohm law (V = IR) land in Act IV-V only after M4 formula substitution and qualitative current/voltage benches exist?"
+    },
+    {
+      "topic_id": "mt_loEMaQ8kFA",
+      "name": "Series vs parallel circuits",
+      "place": null,
+      "character": "Wick and Bobbin",
+      "family": "S6-V",
+      "fit": 0,
+      "hard": [
+        "mt_H3ZDK0EYNV",
+        "mt_NzCNuABT3E"
+      ],
+      "soft": [
+        "mt_-QY08-88rw"
+      ],
+      "action": "No suitable walking-world player action: quantitative series vs. parallel rules for current, voltage, and resistance are absent inside /world/. SAFETY-FLAGGED for household mains-wiring safety boundary.",
+      "reuse": "Unassigned. Per docs/six-act-strands.md (S6-V), follows the Ohm law / M4 formula bridge (hard prerequisites Ohm law and Circuit vocabulary need support first).",
+      "source": "dist/world/mill.mjs, dist/world/regatta.mjs, dist/world/storm-window.mjs, dist/world/content/valley.json, curriculum/topic-coverage.csv",
+      "question": "Safety review required before any build: could a string of festival lanterns contrast series vs. parallel branches on a low-voltage simulated bench in Act V?"
+    }
+  ]
+}

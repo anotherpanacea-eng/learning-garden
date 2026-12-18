@@ -1,0 +1,254 @@
+{
+  "order": "TOPIC-TRIAGE-s6-forces-1",
+  "fleet": "LG-100",
+  "pins": {
+    "main": "41d90bbba669d38938bc3ff12a79d2aacab2fc6a",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "review": "Neon High Wave 4 triage pass revised after Codex Astra 6.3 review. Candidate homes only. Safety-flagged topics require separate authoritative source review. Hard edges need established instructional support before any coverage claim.",
+  "fit": "0 close reuse, 1 partial fit, 13 unassigned. Family is an authoring suggestion.",
+  "open_questions": [
+    "Rabbit’s morning paper-boat regatta (dist/world/regatta.mjs at farm) already varies wind push strength (Puff/Breeze/Gust) and direction (left/right) against a steady duckling: should an Act I-II companion add pulls (towing rope) and stopping/drag so Pushes & Pulls has a fuller two-way foundation?",
+    "Library #workshop already holds a scoped-practice reference for mt_-p_xp4hMvh (Friction & Surfaces), plus #workshop/hinge and #workshop/lift behind the Library door: which of these should get a walking-world bench at Brook mill in Act II-III?"
+  ],
+  "rows": [
+    {
+      "topic_id": "mt_B3W5EfimJw",
+      "name": "Pushes & Pulls",
+      "place": "farm",
+      "character": "Rabbit and Pip",
+      "family": "S6-I",
+      "fit": 1,
+      "hard": [],
+      "soft": [
+        "mt_k7GOtslF-x"
+      ],
+      "action": "Live in dist/world/regatta.mjs and regatta-core.mjs (morning souvenir at farm when day.phase is paper with lantern and pennant): the player swipes or taps three wind push strengths (Puff, Breeze, Gust; speed factors 0.73, 1.0, 1.38) to push Rabbit’s paper boat across a fixed reach against the steady duckling while crossing direction alternates right and left on successive runs, observing how a soft vs. big push changes motion.",
+      "reuse": "Partial fit only: exercises player-chosen push strength across alternating crossings changing how fast an object moves, without pulls, stopping/collision interactions, or comparing heavy vs. light objects.",
+      "source": "dist/world/regatta.mjs, dist/world/regatta-core.mjs, dist/world/mill.mjs, dist/world/mill-core.mjs, dist/world/valley.mjs, dist/world/content/valley.json, curriculum/topic-coverage.csv"
+    },
+    {
+      "topic_id": "mt_RlILL2sccX",
+      "name": "Testing Push & Pull Designs",
+      "place": null,
+      "character": "Rabbit and Bobbin",
+      "family": "S6-I",
+      "fit": 0,
+      "hard": [
+        "mt_B3W5EfimJw"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: regatta.mjs lets the player pick among three preset wind pushes, not design, build, and iterate a push-or-pull solution to solve a motion problem.",
+      "reuse": "Unassigned. Engineering design/test of push-pull mechanisms is absent in /world/ (hard prerequisite Pushes & Pulls has only a partial fit at farm).",
+      "source": "dist/world/regatta.mjs, dist/world/regatta-core.mjs, dist/world/mill.mjs, dist/world/mill-core.mjs, dist/world/valley.mjs, dist/world/content/valley.json, curriculum/topic-coverage.csv",
+      "question": "Could an Act II Brook mill ramp-and-bumper bench let the player test and revise a push/pull device to deliver a parcel to a target mark?"
+    },
+    {
+      "topic_id": "mt_GBY8enpzO0",
+      "name": "Forces Vocabulary",
+      "place": null,
+      "character": "Bobbin and Rabbit",
+      "family": "S6-I",
+      "fit": 0,
+      "hard": [],
+      "soft": [],
+      "action": "No suitable walking-world player action: regatta.mjs uses everyday phrases (\"soft push\", \"big push\") without introducing or contrasting pull, friction, gravity, magnet, attract, or repel.",
+      "reuse": "Unassigned. Core forces vocabulary is not taught interactively in /world/.",
+      "source": "dist/world/regatta.mjs, dist/world/regatta-core.mjs, dist/world/mill.mjs, dist/world/mill-core.mjs, dist/world/valley.mjs, dist/world/content/valley.json, curriculum/topic-coverage.csv",
+      "question": "Should Brook mill pair everyday push/pull tests with an illustrated forces word card once friction and magnet benches exist?"
+    },
+    {
+      "topic_id": "mt_-p_xp4hMvh",
+      "name": "Friction & Surfaces",
+      "place": null,
+      "character": "Bobbin",
+      "family": "S6-II",
+      "fit": 0,
+      "hard": [
+        "mt_B3W5EfimJw",
+        "mt_GBY8enpzO0"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop compares how objects move across different surface textures (Library #workshop carries a scoped-practice reference in dist/learning-invitations.mjs behind the Library door).",
+      "reuse": "Unassigned in /world/. Keep linked to Library #workshop until a walking-world surface-ramp comparison exists (hard prerequisites Pushes & Pulls and Forces Vocabulary need fuller support).",
+      "source": "dist/world/regatta.mjs, dist/world/regatta-core.mjs, dist/world/mill.mjs, dist/world/mill-core.mjs, dist/world/valley.mjs, dist/world/content/valley.json, curriculum/topic-coverage.csv",
+      "question": "Should Brook mill add a three-surface cart track (smooth board, cobbles, wet moss) extending its existing plank runway?"
+    },
+    {
+      "topic_id": "mt_lcf8lx-LkZ",
+      "name": "Contact & Non-Contact Forces",
+      "place": null,
+      "character": "Bobbin and Wick",
+      "family": "S6-II",
+      "fit": 0,
+      "hard": [
+        "mt_-p_xp4hMvh",
+        "mt_GBY8enpzO0"
+      ],
+      "soft": [
+        "mt_k7GOtslF-x"
+      ],
+      "action": "No suitable walking-world player action: no toy contrasts contact forces (push, pull, friction) with non-contact forces acting across a gap (magnetism, gravity).",
+      "reuse": "Unassigned. Contact vs. non-contact force classification is absent in /world/ (hard prerequisites Friction & Surfaces and Forces Vocabulary need support first).",
+      "source": "dist/world/regatta.mjs, dist/world/regatta-core.mjs, dist/world/mill.mjs, dist/world/mill-core.mjs, dist/world/valley.mjs, dist/world/content/valley.json, curriculum/topic-coverage.csv",
+      "question": "Could Bobbin’s bench let the player sort which moves need touching (pushing a cart) versus acting across empty air (magnet, falling acorn)?"
+    },
+    {
+      "topic_id": "mt_9NvuqZKNiV",
+      "name": "Magnetic Materials",
+      "place": null,
+      "character": "Bobbin",
+      "family": "S6-II",
+      "fit": 0,
+      "hard": [
+        "mt_lcf8lx-LkZ"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no magnet-testing interaction exists in /world/ to test which materials are attracted to a magnet and which metals are non-magnetic.",
+      "reuse": "Unassigned. Magnetic material sorting is absent in /world/ (hard prerequisite Contact & Non-Contact Forces needs support first).",
+      "source": "dist/world/regatta.mjs, dist/world/regatta-core.mjs, dist/world/mill.mjs, dist/world/mill-core.mjs, dist/world/valley.mjs, dist/world/content/valley.json, curriculum/topic-coverage.csv",
+      "question": "Could Bobbin’s lost-nails tray at Brook mill let the player sweep a magnet across wood, brass, copper, iron, and stone?"
+    },
+    {
+      "topic_id": "mt_jgNB2752b9",
+      "name": "Magnetic Poles",
+      "place": null,
+      "character": "Bobbin",
+      "family": "S6-II",
+      "fit": 0,
+      "hard": [
+        "mt_9NvuqZKNiV"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no world toy lets the player flip bar magnets to test north/south attraction and repulsion.",
+      "reuse": "Unassigned. Magnetic poles are absent in /world/ (hard prerequisite Magnetic Materials needs support first).",
+      "source": "dist/world/regatta.mjs, dist/world/regatta-core.mjs, dist/world/mill.mjs, dist/world/mill-core.mjs, dist/world/valley.mjs, dist/world/content/valley.json, curriculum/topic-coverage.csv",
+      "question": "Could an Act II Brook mill magnetic-boat or clasp puzzle demonstrate like poles repelling and unlike poles attracting?"
+    },
+    {
+      "topic_id": "mt_56aspHjU19",
+      "name": "Magnetic Fields",
+      "place": null,
+      "character": "Bobbin",
+      "family": "S6-III",
+      "fit": 0,
+      "hard": [
+        "mt_jgNB2752b9"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no world toy maps magnetic field lines or tests how a plotting compass responds around a magnet.",
+      "reuse": "Unassigned. Magnetic fields are absent in /world/ (hard prerequisite Magnetic Poles needs support first).",
+      "source": "dist/world/regatta.mjs, dist/world/regatta-core.mjs, dist/world/mill.mjs, dist/world/mill-core.mjs, dist/world/valley.mjs, dist/world/content/valley.json, curriculum/topic-coverage.csv",
+      "question": "Should a compass-and-bar-magnet table at Lake ferry or Brook mill introduce field direction in Act III?"
+    },
+    {
+      "topic_id": "mt_k7GOtslF-x",
+      "name": "Drawing Force Diagrams",
+      "place": null,
+      "character": "Bobbin and Dot",
+      "family": "S6-III",
+      "fit": 0,
+      "hard": [],
+      "soft": [],
+      "action": "No suitable walking-world player action: no toy lets the player place, orient, or scale force arrows on an object.",
+      "reuse": "Unassigned. Force-diagram representation is absent in /world/.",
+      "source": "dist/world/regatta.mjs, dist/world/regatta-core.mjs, dist/world/mill.mjs, dist/world/mill-core.mjs, dist/world/valley.mjs, dist/world/content/valley.json, curriculum/topic-coverage.csv",
+      "question": "Could Brook mill overlay editable push/drag arrows on a cart or ferry scene as the visual bridge into Act III-IV forces?"
+    },
+    {
+      "topic_id": "mt_3WMADSy0mA",
+      "name": "Balanced & Unbalanced Forces",
+      "place": null,
+      "character": "Bobbin and Rabbit",
+      "family": "S6-IV",
+      "fit": 0,
+      "hard": [
+        "mt_-p_xp4hMvh",
+        "mt_B3W5EfimJw",
+        "mt_k7GOtslF-x"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: regatta.mjs varies a single wind push without opposing forces balancing or unbalancing motion (Library #workshop/lift and #workshop/balance stay behind the Library door).",
+      "reuse": "Unassigned in /world/. Balanced vs. unbalanced force reasoning needs opposing-force controls (hard prerequisites Friction & Surfaces, Pushes & Pulls, and Drawing Force Diagrams need support first).",
+      "source": "dist/world/regatta.mjs, dist/world/regatta-core.mjs, dist/world/mill.mjs, dist/world/mill-core.mjs, dist/world/valley.mjs, dist/world/content/valley.json, curriculum/topic-coverage.csv",
+      "question": "Could a two-sided tug-rope or sail-vs-current bench at Lake ferry let the player test equal opposing pulls versus an unbalanced pull?"
+    },
+    {
+      "topic_id": "mt_AlLYwCm92a",
+      "name": "Predicting Motion Patterns",
+      "place": null,
+      "character": "Bobbin and Rabbit",
+      "family": "S6-III",
+      "fit": 0,
+      "hard": [
+        "mt_3WMADSy0mA"
+      ],
+      "soft": [
+        "mt_OUv-QXmW7_"
+      ],
+      "action": "No suitable walking-world player action: no world toy lets the player observe a repeating motion pattern (such as a swing, pendulum, or rolling track) and predict future motion.",
+      "reuse": "Unassigned. Motion-pattern prediction is absent in /world/ (hard prerequisite Balanced & Unbalanced Forces needs support first).",
+      "source": "dist/world/regatta.mjs, dist/world/regatta-core.mjs, dist/world/mill.mjs, dist/world/mill-core.mjs, dist/world/valley.mjs, dist/world/content/valley.json, curriculum/topic-coverage.csv",
+      "question": "Could the mill clock pendulum or lantern swing host an Act III motion-pattern observation and prediction check?"
+    },
+    {
+      "topic_id": "mt_AvrQauS_zX",
+      "name": "Gravity & Falling Objects",
+      "place": null,
+      "character": "Bobbin and Pip",
+      "family": "S6-III",
+      "fit": 0,
+      "hard": [
+        "mt_GBY8enpzO0",
+        "mt_k7GOtslF-x",
+        "mt_lcf8lx-LkZ"
+      ],
+      "soft": [
+        "mt_3WMADSy0mA"
+      ],
+      "action": "No suitable walking-world player action: no world interaction investigates gravity pulling objects downward toward Earth.",
+      "reuse": "Unassigned. Gravitational pull experiments are absent in /world/ (hard prerequisites Forces Vocabulary, Drawing Force Diagrams, and Contact & Non-Contact Forces need support first).",
+      "source": "dist/world/regatta.mjs, dist/world/regatta-core.mjs, dist/world/mill.mjs, dist/world/mill-core.mjs, dist/world/valley.mjs, dist/world/content/valley.json, curriculum/topic-coverage.csv",
+      "question": "Could an Act III orchard-drop or waterwheel test contrast downward pull with upward support or air drag?"
+    },
+    {
+      "topic_id": "mt_Y9k86G8BBT",
+      "name": "Air Resistance & Friction",
+      "place": null,
+      "character": "Bobbin and Rabbit",
+      "family": "S6-III",
+      "fit": 0,
+      "hard": [
+        "mt_-p_xp4hMvh",
+        "mt_GBY8enpzO0",
+        "mt_k7GOtslF-x"
+      ],
+      "soft": [
+        "mt_AvrQauS_zX"
+      ],
+      "action": "No suitable walking-world player action: no world toy varies sail size, canopy shape, or hull shape to investigate air resistance, water resistance, or drag.",
+      "reuse": "Unassigned. Drag and fluid resistance tests are absent in /world/ (hard prerequisites Friction & Surfaces, Forces Vocabulary, and Drawing Force Diagrams need support first).",
+      "source": "dist/world/regatta.mjs, dist/world/regatta-core.mjs, dist/world/mill.mjs, dist/world/mill-core.mjs, dist/world/valley.mjs, dist/world/content/valley.json, curriculum/topic-coverage.csv",
+      "question": "Could Rabbit’s paper boat or a paper-parachute test at North woods compare broad vs. narrow shapes against air or water resistance?"
+    },
+    {
+      "topic_id": "mt_Q2k3fSwyzQ",
+      "name": "Levers, Pulleys & Gears",
+      "place": null,
+      "character": "Bobbin",
+      "family": "S6-III",
+      "fit": 0,
+      "hard": [
+        "mt_3WMADSy0mA"
+      ],
+      "soft": [
+        "mt_AvrQauS_zX",
+        "mt_F3ATPTCYm6"
+      ],
+      "action": "No suitable walking-world player action: mill.mjs cuts planks to span a 1-5 space gap and pushes a cart across without interactive levers, pulleys, or gear trains (Library #workshop/hinge and #workshop/lift live behind the Library door).",
+      "reuse": "Unassigned in /world/. Simple-machine force multiplication is absent in /world/ (hard prerequisite Balanced & Unbalanced Forces needs support first).",
+      "source": "dist/world/regatta.mjs, dist/world/regatta-core.mjs, dist/world/mill.mjs, dist/world/mill-core.mjs, dist/world/valley.mjs, dist/world/content/valley.json, curriculum/topic-coverage.csv",
+      "question": "Should Act III Brook mill add a lever-fulcrum or waterwheel-gear bench extending the Library #workshop/hinge and #workshop/lift mechanics?"
+    }
+  ]
+}

@@ -1,0 +1,235 @@
+{
+  "order": "TOPIC-TRIAGE-s6-forces-2",
+  "fleet": "LG-100",
+  "pins": {
+    "main": "41d90bbba669d38938bc3ff12a79d2aacab2fc6a",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "review": "Neon High Wave 4 triage pass revised after Codex Astra 6.3 review. Candidate homes only. Safety-flagged topics require separate authoritative source review. Hard edges need established instructional support before any coverage claim.",
+  "fit": "0 close reuse, 0 partial fit, 13 unassigned. Family is an authoring suggestion.",
+  "open_questions": [
+    "Quantitative physics topics here (Mass vs Weight, Speed, Newton Second Law, Moments/Pressure/Hooke Law) depend on M4 formula substitution and rearrangement: should they stay gated in Act IV-V behind M4?",
+    "Electromagnets and Motors sit in S6-VI as optional specialist engineering topics and require electrical/thermal/moving-part safety review before any hands-on instructions."
+  ],
+  "rows": [
+    {
+      "topic_id": "mt_F3ATPTCYm6",
+      "name": "Force & Motion Vocabulary",
+      "place": null,
+      "character": "Bobbin and Lucie",
+      "family": "S6-IV",
+      "fit": 0,
+      "hard": [],
+      "soft": [],
+      "action": "No suitable walking-world player action: technical force-and-motion terminology (newtons, resultant, equilibrium, acceleration, terminal velocity) is absent in /world/.",
+      "reuse": "Unassigned. Higher-level force/motion vocabulary has no walking-world encounter today.",
+      "source": "dist/world/regatta.mjs, dist/world/regatta-core.mjs, dist/world/mill.mjs, dist/world/mill-core.mjs, dist/world/valley.mjs, dist/world/content/valley.json, curriculum/topic-coverage.csv",
+      "question": "Should Act IV Brook mill introduce newtons and resultant-force terms alongside interactive force arrows?"
+    },
+    {
+      "topic_id": "mt_AiWlJfvC3O",
+      "name": "Resultant Forces",
+      "place": null,
+      "character": "Bobbin",
+      "family": "S6-IV",
+      "fit": 0,
+      "hard": [
+        "mt_B3W5EfimJw",
+        "mt_F3ATPTCYm6",
+        "mt_k7GOtslF-x",
+        "mt_lcf8lx-LkZ"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no world toy combines opposing or aligned forces in newtons to compute net resultant force and predict acceleration.",
+      "reuse": "Unassigned. Resultant-force calculation is absent in /world/ (all four hard prerequisites need support first).",
+      "source": "dist/world/regatta.mjs, dist/world/regatta-core.mjs, dist/world/mill.mjs, dist/world/mill-core.mjs, dist/world/valley.mjs, dist/world/content/valley.json, curriculum/topic-coverage.csv",
+      "question": "Could an Act IV Lake ferry wind-and-current calculator combine forward push and opposing drag into a single resultant arrow?"
+    },
+    {
+      "topic_id": "mt_sUVeVXzRuq",
+      "name": "Mass vs Weight",
+      "place": null,
+      "character": "Bobbin and Dot",
+      "family": "S6-IV",
+      "fit": 0,
+      "hard": [
+        "mt_AvrQauS_zX"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no world toy distinguishes mass (kg) from gravitational weight (W = mg in newtons) across different gravity strengths.",
+      "reuse": "Unassigned. Mass-vs-weight distinction is absent in /world/ (hard prerequisite Gravity & Falling Objects and M4 substitution need support first).",
+      "source": "dist/world/regatta.mjs, dist/world/regatta-core.mjs, dist/world/mill.mjs, dist/world/mill-core.mjs, dist/world/valley.mjs, dist/world/content/valley.json, curriculum/topic-coverage.csv",
+      "question": "Could an Act IV-V space-postcard or Library balance comparison contrast a fixed mass on Earth versus the Moon?"
+    },
+    {
+      "topic_id": "mt_OUv-QXmW7_",
+      "name": "Reading Distance-Time Graphs",
+      "place": null,
+      "character": "Dot and Bobbin",
+      "family": "S6-III",
+      "fit": 0,
+      "hard": [],
+      "soft": [
+        "mt_kLQOzZYrd5"
+      ],
+      "action": "No suitable walking-world player action: no world toy displays or interprets distance-time graphs showing steady speed, rest, or faster/slower sections.",
+      "reuse": "Unassigned. Distance-time graph reading is absent in /world/.",
+      "source": "dist/world/regatta.mjs, dist/world/regatta-core.mjs, dist/world/mill.mjs, dist/world/mill-core.mjs, dist/world/valley.mjs, dist/world/content/valley.json, curriculum/topic-coverage.csv",
+      "question": "Could Lake ferry log a crossing as a simple distance-time trace (docked, steady crossing, return) for the player to read?"
+    },
+    {
+      "topic_id": "mt_q-1a86ydgU",
+      "name": "Speed & Distance-Time Graphs",
+      "place": null,
+      "character": "Dot and Bobbin",
+      "family": "S6-III",
+      "fit": 0,
+      "hard": [
+        "mt_OUv-QXmW7_"
+      ],
+      "soft": [
+        "mt_kLQOzZYrd5"
+      ],
+      "action": "No suitable walking-world player action: regatta-core.mjs animates crossing times internally without exposing measured distance, elapsed time, speed = distance / time, or gradient.",
+      "reuse": "Unassigned. Quantitative speed calculation and graph gradient are absent in /world/ (hard prerequisite Reading Distance-Time Graphs needs support first).",
+      "source": "dist/world/regatta.mjs, dist/world/regatta-core.mjs, dist/world/mill.mjs, dist/world/mill-core.mjs, dist/world/valley.mjs, dist/world/content/valley.json, curriculum/topic-coverage.csv",
+      "question": "Should a measured river-reach log pair Reading Distance-Time Graphs with computing speed = distance / time in Act III-IV?"
+    },
+    {
+      "topic_id": "mt_-OndzpVsrv",
+      "name": "Relative Motion",
+      "place": null,
+      "character": "Léon and Bobbin",
+      "family": "S6-IV",
+      "fit": 0,
+      "hard": [
+        "mt_q-1a86ydgU"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no world toy compares speeds of two moving boats or carts from each other’s moving reference frame.",
+      "reuse": "Unassigned. Relative motion is absent in /world/ (hard prerequisite Speed & Distance-Time Graphs needs support first).",
+      "source": "dist/world/regatta.mjs, dist/world/regatta-core.mjs, dist/world/mill.mjs, dist/world/mill-core.mjs, dist/world/valley.mjs, dist/world/content/valley.json, curriculum/topic-coverage.csv",
+      "question": "Could two passing boats on the lake (same direction vs. opposite direction) illustrate relative speed in Act IV?"
+    },
+    {
+      "topic_id": "mt_tXxxCFl32J",
+      "name": "Newton's First & Second Laws",
+      "place": null,
+      "character": "Bobbin",
+      "family": "S6-V",
+      "fit": 0,
+      "hard": [
+        "mt_AiWlJfvC3O"
+      ],
+      "soft": [
+        "mt_Y9k86G8BBT",
+        "mt_sUVeVXzRuq"
+      ],
+      "action": "No suitable walking-world player action: no world toy tests inertia or calculates acceleration from F = ma across varied masses and net forces.",
+      "reuse": "Unassigned. Newton First and Second Laws are absent in /world/ (requires Resultant Forces plus M4 formula rearrangement support).",
+      "source": "dist/world/regatta.mjs, dist/world/regatta-core.mjs, dist/world/mill.mjs, dist/world/mill-core.mjs, dist/world/valley.mjs, dist/world/content/valley.json, curriculum/topic-coverage.csv",
+      "question": "Should Act V Brook mill pair empty vs. loaded carts under equal pulls to show heavier mass accelerating more slowly before introducing F = ma?"
+    },
+    {
+      "topic_id": "mt_fbYbe3YSVj",
+      "name": "Newton's Third Law",
+      "place": null,
+      "character": "Bobbin and Léon",
+      "family": "S6-V",
+      "fit": 0,
+      "hard": [
+        "mt_tXxxCFl32J"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no world toy demonstrates equal-and-opposite force pairs acting on two separate interacting objects (such as pushing off a dock in a boat).",
+      "reuse": "Unassigned. Newton Third Law is absent in /world/ (hard prerequisite Newton First & Second Laws needs support first).",
+      "source": "dist/world/regatta.mjs, dist/world/regatta-core.mjs, dist/world/mill.mjs, dist/world/mill-core.mjs, dist/world/valley.mjs, dist/world/content/valley.json, curriculum/topic-coverage.csv",
+      "question": "Could pushing off the dock in Léon’s boat illustrate action-reaction pairs acting on boat and jetty in Act V?"
+    },
+    {
+      "topic_id": "mt_fkwcCB5px7",
+      "name": "Deformation & Fluid Pressure",
+      "place": null,
+      "character": "Bobbin and Léon",
+      "family": "S6-V",
+      "fit": 0,
+      "hard": [],
+      "soft": [
+        "mt_AiWlJfvC3O"
+      ],
+      "action": "No suitable walking-world player action: no world toy investigates elastic/plastic deformation of springs or fluid pressure increasing with water depth.",
+      "reuse": "Unassigned. Deformation and fluid pressure are absent in /world/.",
+      "source": "dist/world/regatta.mjs, dist/world/regatta-core.mjs, dist/world/mill.mjs, dist/world/mill-core.mjs, dist/world/valley.mjs, dist/world/content/valley.json, curriculum/topic-coverage.csv",
+      "question": "Could an Act V Brook mill spring scale and sluice-gate depth gauge explore stretching and water pressure separately?"
+    },
+    {
+      "topic_id": "mt_vuNjYx3qOy",
+      "name": "Moments, Pressure & Hooke's Law",
+      "place": null,
+      "character": "Bobbin",
+      "family": "S6-V",
+      "fit": 0,
+      "hard": [
+        "mt_Q2k3fSwyzQ"
+      ],
+      "soft": [
+        "mt_AiWlJfvC3O"
+      ],
+      "action": "No suitable walking-world player action: no world toy computes turning moments (force x distance), solid pressure (force / area), or spring extension (F = kx).",
+      "reuse": "Unassigned. Quantitative moments, pressure, and Hooke law are absent in /world/ (hard prerequisite Levers, Pulleys & Gears plus M4 formula support needed first).",
+      "source": "dist/world/regatta.mjs, dist/world/regatta-core.mjs, dist/world/mill.mjs, dist/world/mill-core.mjs, dist/world/valley.mjs, dist/world/content/valley.json, curriculum/topic-coverage.csv",
+      "question": "Should Act V Brook mill add numeric load-and-distance levers and spring-extension tables once M4 substitution is live?"
+    },
+    {
+      "topic_id": "mt_xkn2sf93WJ",
+      "name": "Investigating Forces",
+      "place": null,
+      "character": "Bobbin and Dot",
+      "family": "S6-V",
+      "fit": 0,
+      "hard": [
+        "mt_vuNjYx3qOy"
+      ],
+      "soft": [
+        "mt_tXxxCFl32J"
+      ],
+      "action": "No suitable walking-world player action: no world bench lets the player plan a multi-trial force investigation, control variables, record repeated readings, and evaluate anomalies.",
+      "reuse": "Unassigned. Independent force investigation is absent in /world/ (hard prerequisite Moments, Pressure & Hooke Law plus S1 fair-test practices needed first).",
+      "source": "dist/world/regatta.mjs, dist/world/regatta-core.mjs, dist/world/mill.mjs, dist/world/mill-core.mjs, dist/world/valley.mjs, dist/world/content/valley.json, curriculum/topic-coverage.csv",
+      "question": "Should Investigating Forces pair S1 fair-test logging with Brook mill spring or ramp trials in Act V?"
+    },
+    {
+      "topic_id": "mt_2qkn8Lhc8e",
+      "name": "Electromagnets",
+      "place": null,
+      "character": "Bobbin",
+      "family": "S6-VI",
+      "fit": 0,
+      "hard": [
+        "mt_2bnXrfS4Iq",
+        "mt_56aspHjU19"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no world toy builds or tests an electromagnet coil with varying turns or current. SAFETY-FLAGGED for electrical/coil-heating review before any real-world build prompt.",
+      "reuse": "Unassigned. Optional specialist S6-VI topic; absent in /world/ (hard prerequisites Current, voltage, and what they measure and Magnetic Fields need support first).",
+      "source": "dist/world/regatta.mjs, dist/world/regatta-core.mjs, dist/world/mill.mjs, dist/world/mill-core.mjs, dist/world/valley.mjs, dist/world/content/valley.json, curriculum/topic-coverage.csv",
+      "question": "Safety review required before any build: should Electromagnets stay an optional Act VI simulated crane bench at Brook mill with explicit no-short-circuit guidance?"
+    },
+    {
+      "topic_id": "mt__7BVYUN180",
+      "name": "Motors & the Motor Effect",
+      "place": null,
+      "character": "Bobbin",
+      "family": "S6-VI",
+      "fit": 0,
+      "hard": [
+        "mt_2qkn8Lhc8e"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no world toy explores the motor effect, Fleming left-hand rule, or electric motor construction. SAFETY-FLAGGED for electrical and moving-part safety review.",
+      "reuse": "Unassigned. Optional specialist S6-VI topic per docs/six-act-strands.md; absent in /world/ (hard prerequisite Electromagnets needs support first).",
+      "source": "dist/world/regatta.mjs, dist/world/regatta-core.mjs, dist/world/mill.mjs, dist/world/mill-core.mjs, dist/world/valley.mjs, dist/world/content/valley.json, curriculum/topic-coverage.csv",
+      "question": "Safety review required before any build: should Motors & the Motor Effect stay an optional Act VI specialist pack behind the Library door?"
+    }
+  ]
+}

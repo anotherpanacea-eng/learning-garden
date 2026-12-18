@@ -1,0 +1,52 @@
+{
+  "id": "TOPIC-TRIAGE-s6-forces-1",
+  "type": "TOPIC-TRIAGE",
+  "tier": "A",
+  "batch": "willowbank-science",
+  "inputs": {
+    "pins": {
+      "main": "41d90bbba669d38938bc3ff12a79d2aacab2fc6a",
+      "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+    },
+    "files": [
+      "curriculum/six-act-topic-plan.csv",
+      "curriculum/marble/dependencies.json",
+      "factory/lesson-brief.md",
+      "dist/world/regatta.mjs",
+      "dist/world/regatta-core.mjs",
+      "dist/world/mill.mjs",
+      "dist/world/mill-core.mjs",
+      "dist/world/valley.mjs",
+      "dist/world/content/valley.json",
+      "curriculum/topic-coverage.csv"
+    ],
+    "topic_ids": [
+      "mt_B3W5EfimJw",
+      "mt_RlILL2sccX",
+      "mt_GBY8enpzO0",
+      "mt_-p_xp4hMvh",
+      "mt_lcf8lx-LkZ",
+      "mt_9NvuqZKNiV",
+      "mt_jgNB2752b9",
+      "mt_56aspHjU19",
+      "mt_k7GOtslF-x",
+      "mt_3WMADSy0mA",
+      "mt_AlLYwCm92a",
+      "mt_AvrQauS_zX",
+      "mt_Y9k86G8BBT",
+      "mt_Q2k3fSwyzQ"
+    ],
+    "seat": "Neon High",
+    "brief": "Triage the first 14 untriaged Forces & Motion (S6) topics — pushes/pulls, friction, gravity, magnets, force diagrams, balanced forces, and simple machines — against Willowbank at pinned main."
+  },
+  "output": "factory/out/topic-triage/s6-forces-1.json",
+  "checks": [
+    "Match topic names and direct hard/soft edges to the pinned Marble source.",
+    "Cite live regatta push-strength mechanics honestly (partial only; no pulls/mass) and distinguish Library rooms (#workshop, #workshop/lift, #workshop/hinge) from walking-world actions."
+  ],
+  "accept": "LG-100 candidate routes only. Cite observable walking-world player action, missing evidence, safety/prerequisite flags, and a plausible return. Leave unsupported topics unassigned.",
+  "forbid": [
+    "Claiming mill plank-length measurement teaches levers, pulleys, or gears",
+    "New save fields, scoring, credit or atlas edits"
+  ]
+}
