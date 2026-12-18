@@ -1,0 +1,198 @@
+{
+  "order": "TOPIC-TRIAGE-w05a-m1",
+  "fleet": "LG-103",
+  "pins": {
+    "main": "97e1a0ce87b039a7d97110b8d0218e3658389365",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "review": "Neon High LG-103 Wave 5 triage pass revised after Codex Astra 6.3 review. Candidate homes only. World fit, Library references, and human-listened/paper-only practice kept distinct. Hard chains traced against main (97e1a0ce) and Wave 4 (#738).",
+  "fit": "0 close reuse, 3 partial fit, 8 unassigned. Family is an authoring suggestion.",
+  "open_questions": [
+    "Three partial fits (fit: 1) are live at 97e1a0ce: mt_qeZYF6HZ4o (Positional Language) at saules via dist/world/quay.mjs + content/bell-boat.json (above/below and left/right relative to shop signs), plus mt_Y9XKzLrUAZ (Turns & Directions) and mt_TdV9YGJEoY (Position, direction, and movement) at farm via Bobbin’s card row in clockwork-core.mjs + content/window.json (half-turn reversal + directional steps on a 1-D rail; quarter/three-quarter/full turns and clockwise/anticlockwise right-angle turns remain absent).",
+    "High Ford opposite-bank test (for LG-104 / LG-105): when the player returns from the opposite bank across the ford, \"tap left\" inverts — extend turns and direction vocabulary against 2-D landmark reversal rather than colour-only cues.",
+    "Library holds scoped/authored references for mt_zuKAX6lcYR (#numbers/return, returning-orders-ui.mjs) and mt_MFfYcnv6Tv (#adventure/geometry-stretch-activity, broad-content.mjs) behind the Library door; neither is live in /world/."
+  ],
+  "rows": [
+    {
+      "topic_id": "mt_zuKAX6lcYR",
+      "name": "Subtraction as taking away or separating",
+      "place": null,
+      "character": "Pip and Ember",
+      "family": "M1-I",
+      "fit": 0,
+      "hard": [
+        "mt_dmNvjroCPT"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: orchard-core.mjs and loft-core.mjs check price + change = paid by counting on, and supper-core.mjs adjusts equal plates without asking a start-with-N, take-away-K, how-many-remain question (Library #numbers/return, returning-orders-ui.mjs, holds a scoped-practice reference behind the Library door).",
+      "reuse": "Unassigned in /world/. Keep linked to Library #numbers/return until a walking-world take-away and inverse-starting-amount prompt exists; hard ancestor mt_dmNvjroCPT is already triaged on main.",
+      "source": "dist/world/quay.mjs, dist/world/quay-core.mjs, dist/world/content/bell-boat.json, dist/world/clockwork-core.mjs, dist/world/content/window.json, dist/world/orchard-core.mjs, dist/world/supper-core.mjs, dist/world/mill-core.mjs, dist/world/shadow-core.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could a cafe tray or farm basket check ask both take-away (\"7 puffs, 2 eaten, how many left?\") and the inverse (\"3 left after 2 were taken — how many started?\")?"
+    },
+    {
+      "topic_id": "mt_qeZYF6HZ4o",
+      "name": "Positional Language",
+      "place": "saules",
+      "character": "Léon",
+      "family": "M5-I",
+      "fit": 1,
+      "hard": [],
+      "soft": [],
+      "action": "Live in dist/world/quay.mjs, quay-core.mjs, and content/bell-boat.json at saules (Léon’s canal landing): the player reads relative address cards (\"Above the flower\", \"Below the moon\", \"One right of the flower, then up\", \"One left of the moon, then down\") and taps the matching shutter window on the canal facade.",
+      "reuse": "Partial fit only: exercises above/below and left/right (next to) in a flat 2-D viewer frame from the boat, without in-front-of/behind depth or player-produced spoken position descriptions.",
+      "source": "dist/world/quay.mjs, dist/world/quay-core.mjs, dist/world/content/bell-boat.json, dist/world/clockwork-core.mjs, dist/world/content/window.json, dist/world/orchard-core.mjs, dist/world/supper-core.mjs, dist/world/mill-core.mjs, dist/world/shadow-core.mjs, curriculum/topic-coverage.csv, factory/packs.json"
+    },
+    {
+      "topic_id": "mt_Y9XKzLrUAZ",
+      "name": "Turns & Directions",
+      "place": "farm",
+      "character": "Bobbin",
+      "family": "M5-I",
+      "fit": 1,
+      "hard": [
+        "mt_qeZYF6HZ4o"
+      ],
+      "soft": [
+        "mt_-hTTat0mBR"
+      ],
+      "action": "Live in dist/world/clockwork-core.mjs (runCards) and dist/world/content/window.json (round B: start 4, facing +1, bear 2) at Bobbin’s shop on the farm map: the player sequences Turn round (half-turn reversal) before Forward, Forward, Give to deliver the parcel, whereas omitting Turn round fails to reach Bear.",
+      "reuse": "Partial fit only: exercises directional forward movement and a 180-degree half-turn reversal on a 1-D six-stop rail, without quarter, three-quarter, or whole turns (hard prerequisite mt_qeZYF6HZ4o has a partial fit at saules).",
+      "source": "dist/world/quay.mjs, dist/world/quay-core.mjs, dist/world/content/bell-boat.json, dist/world/clockwork-core.mjs, dist/world/content/window.json, dist/world/orchard-core.mjs, dist/world/supper-core.mjs, dist/world/mill-core.mjs, dist/world/shadow-core.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Should the High Ford reversed-bank crossing or a 2-D clockwork turntable add quarter, three-quarter, and whole turns without colour cues?"
+    },
+    {
+      "topic_id": "mt_TdV9YGJEoY",
+      "name": "Position, direction, and movement",
+      "place": "farm",
+      "character": "Bobbin",
+      "family": "M5-II",
+      "fit": 1,
+      "hard": [
+        "mt_Y9XKzLrUAZ",
+        "mt_qeZYF6HZ4o"
+      ],
+      "soft": [],
+      "action": "Live in dist/world/clockwork-core.mjs (runCards) and dist/world/content/window.json (round B) at Bobbin’s shop on the farm map: the player gives explicit Forward and Turn round movement instructions along a straight rail to reverse heading and deliver a parcel.",
+      "reuse": "Partial fit only: exercises straight-line directional movement and half-turn reversal on a 1-D rail, without clockwise/anticlockwise right-angle quarter-turn vocabulary or 2-D heading changes (hard prerequisites mt_Y9XKzLrUAZ and mt_qeZYF6HZ4o are both partial fits).",
+      "source": "dist/world/quay.mjs, dist/world/quay-core.mjs, dist/world/content/bell-boat.json, dist/world/clockwork-core.mjs, dist/world/content/window.json, dist/world/orchard-core.mjs, dist/world/supper-core.mjs, dist/world/mill-core.mjs, dist/world/shadow-core.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could a 2-D floor-tile path at Brook mill or the High Ford add explicit clockwise and anticlockwise quarter-turn cards?"
+    },
+    {
+      "topic_id": "mt_8OAGVdeTJ_",
+      "name": "Understanding angles",
+      "place": null,
+      "character": "Bobbin",
+      "family": "M5-II",
+      "fit": 0,
+      "hard": [
+        "mt_TdV9YGJEoY"
+      ],
+      "soft": [
+        "mt_sBcRdUfAzV"
+      ],
+      "action": "No suitable walking-world player action: shadow-core.mjs moves a lamp horizontally along three linear stops without turning or representing angles as a property of shape or turn.",
+      "reuse": "Unassigned. Angle-as-turn and angle-as-shape-corner are absent in /world/ (hard prerequisite mt_TdV9YGJEoY needs support first).",
+      "source": "dist/world/quay.mjs, dist/world/quay-core.mjs, dist/world/content/bell-boat.json, dist/world/clockwork-core.mjs, dist/world/content/window.json, dist/world/orchard-core.mjs, dist/world/supper-core.mjs, dist/world/mill-core.mjs, dist/world/shadow-core.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could Brook mill’s hinged plank or gate post let the player sweep an opening angle and link turn size to corner shape?"
+    },
+    {
+      "topic_id": "mt_MFfYcnv6Tv",
+      "name": "Right Angles & Turns",
+      "place": null,
+      "character": "Bobbin",
+      "family": "M5-II",
+      "fit": 0,
+      "hard": [
+        "mt_8OAGVdeTJ_",
+        "mt_TdV9YGJEoY"
+      ],
+      "soft": [
+        "mt_e4V6hvcuEJ"
+      ],
+      "action": "No suitable walking-world player action: no stop in /world/ tests right angles or links two/three/four right angles to half, three-quarter, and full turns (Library #adventure/geometry-stretch-activity holds an authored-task reference in dist/broad-content.mjs behind the Library door).",
+      "reuse": "Unassigned in /world/. Hard prerequisites mt_8OAGVdeTJ_ and mt_TdV9YGJEoY need support first.",
+      "source": "dist/world/quay.mjs, dist/world/quay-core.mjs, dist/world/content/bell-boat.json, dist/world/clockwork-core.mjs, dist/world/content/window.json, dist/world/orchard-core.mjs, dist/world/supper-core.mjs, dist/world/mill-core.mjs, dist/world/shadow-core.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could a Brook mill carpenter’s square check corners for exact right angles and stack 1, 2, 3, and 4 quarter turns?"
+    },
+    {
+      "topic_id": "mt_h0CVtqI2xo",
+      "name": "Types of angles",
+      "place": null,
+      "character": "Bobbin",
+      "family": "M5-III",
+      "fit": 0,
+      "hard": [
+        "mt_MFfYcnv6Tv"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop identifies or orders acute versus obtuse angles relative to a right angle.",
+      "reuse": "Unassigned. Acute/obtuse angle comparison is absent in /world/ (hard prerequisite mt_MFfYcnv6Tv needs support first).",
+      "source": "dist/world/quay.mjs, dist/world/quay-core.mjs, dist/world/content/bell-boat.json, dist/world/clockwork-core.mjs, dist/world/content/window.json, dist/world/orchard-core.mjs, dist/world/supper-core.mjs, dist/world/mill-core.mjs, dist/world/shadow-core.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could Brook mill’s roof-brace or gate-hinge bench ask the player to sort angles smaller than, equal to, or larger than a carpenter’s square?"
+    },
+    {
+      "topic_id": "mt_e4V6hvcuEJ",
+      "name": "Types of angles (age 8+)",
+      "place": null,
+      "character": "Bobbin",
+      "family": "M5-III",
+      "fit": 0,
+      "hard": [],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop uses or interprets geometric diagram conventions such as right-angle squares, equal-length tick marks, or equal-angle arcs.",
+      "reuse": "Unassigned. Standard geometric diagram markings are absent in /world/ (pack-181/182 propose mill work).",
+      "source": "dist/world/quay.mjs, dist/world/quay-core.mjs, dist/world/content/bell-boat.json, dist/world/clockwork-core.mjs, dist/world/content/window.json, dist/world/orchard-core.mjs, dist/world/supper-core.mjs, dist/world/mill-core.mjs, dist/world/shadow-core.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Should Brook mill blueprints introduce tick marks, right-angle squares, and angle arcs when players compare roof trusses in Act III?"
+    },
+    {
+      "topic_id": "mt_3S10OOGPqu",
+      "name": "What Is an Angle?",
+      "place": null,
+      "character": "Bobbin and Lucie",
+      "family": "M5-III",
+      "fit": 0,
+      "hard": [
+        "mt_MFfYcnv6Tv",
+        "mt_h0CVtqI2xo"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop models an angle as two rays meeting at a shared vertex across real objects and 2-D shapes.",
+      "reuse": "Unassigned. Vertex-and-ray angle definition is absent in /world/ (hard prerequisites mt_MFfYcnv6Tv and mt_h0CVtqI2xo need support first).",
+      "source": "dist/world/quay.mjs, dist/world/quay-core.mjs, dist/world/content/bell-boat.json, dist/world/clockwork-core.mjs, dist/world/content/window.json, dist/world/orchard-core.mjs, dist/world/supper-core.mjs, dist/world/mill-core.mjs, dist/world/shadow-core.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could Brook mill or the Paris map desk highlight two rays meeting at a landmark vertex to separate arm length from turn size?"
+    },
+    {
+      "topic_id": "mt_qUGMyMYn9m",
+      "name": "Degrees and turns",
+      "place": null,
+      "character": "Bobbin and Léon",
+      "family": "M5-III",
+      "fit": 0,
+      "hard": [
+        "mt_3S10OOGPqu"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop measures turns in degrees or links 1 degree to 1/360 of a full turn.",
+      "reuse": "Unassigned. Degree-based turn measurement is absent in /world/ (hard prerequisite mt_3S10OOGPqu needs support first).",
+      "source": "dist/world/quay.mjs, dist/world/quay-core.mjs, dist/world/content/bell-boat.json, dist/world/clockwork-core.mjs, dist/world/content/window.json, dist/world/orchard-core.mjs, dist/world/supper-core.mjs, dist/world/mill-core.mjs, dist/world/shadow-core.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could Léon’s compass dial or the mill wheel link quarter/half/full turns to 90, 180, and 360 degrees?"
+    },
+    {
+      "topic_id": "mt_4MFUAsbx_6",
+      "name": "Measuring angles",
+      "place": null,
+      "character": "Bobbin and Dot",
+      "family": "M5-III",
+      "fit": 0,
+      "hard": [
+        "mt_e4V6hvcuEJ",
+        "mt_qUGMyMYn9m"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop provides a protractor to measure, draw, or sketch angles in whole-number degrees.",
+      "reuse": "Unassigned. Protractor measurement and angle sketching are absent in /world/ (hard prerequisites mt_e4V6hvcuEJ and mt_qUGMyMYn9m need support first).",
+      "source": "dist/world/quay.mjs, dist/world/quay-core.mjs, dist/world/content/bell-boat.json, dist/world/clockwork-core.mjs, dist/world/content/window.json, dist/world/orchard-core.mjs, dist/world/supper-core.mjs, dist/world/mill-core.mjs, dist/world/shadow-core.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Should an Act III-IV mill or survey-table protractor let players align the baseline and vertex to measure real crossing angles?"
+    }
+  ]
+}

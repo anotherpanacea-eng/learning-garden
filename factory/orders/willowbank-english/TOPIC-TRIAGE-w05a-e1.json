@@ -1,0 +1,50 @@
+{
+  "id": "TOPIC-TRIAGE-w05a-e1",
+  "type": "TOPIC-TRIAGE",
+  "tier": "A",
+  "batch": "willowbank-english",
+  "inputs": {
+    "pins": {
+      "main": "97e1a0ce87b039a7d97110b8d0218e3658389365",
+      "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+    },
+    "files": [
+      "curriculum/six-act-topic-plan.csv",
+      "curriculum/marble/dependencies.json",
+      "curriculum/topic-coverage.csv",
+      "factory/lesson-brief.md",
+      "factory/packs.json",
+      "docs/six-act-strands.md",
+      "dist/world/bookstall.mjs",
+      "dist/world/paper-quay.mjs",
+      "dist/word-room-content.mjs",
+      "dist/writing-revision-content.mjs"
+    ],
+    "topic_ids": [
+      "mt_mLPEMpYb_R",
+      "mt_sSQlLOnAow",
+      "mt_aFvsj35QzC",
+      "mt_VEwM7ClYYE",
+      "mt_1KCwbGvm1F",
+      "mt_XeMZdf2Y9W",
+      "mt_ZhUuT__i2H",
+      "mt_sMAcZW6vWM",
+      "mt_86DyHo9zO3",
+      "mt_h3vmvQW5Wa",
+      "mt_S2fP8rUwrl"
+    ],
+    "seat": "Neon High",
+    "brief": "LG-100 candidate review. Reading Comprehension (7), Phonics & Word Reading (1), Vocabulary (2), Grammar & Punctuation (1). Work from a read-aloud and a printed slip. Which detail came from the page? Ask Lucie to pass the same news to a friend and to the Gazette. Identify what needs a human listener. These are prompts to test. Leave weak fits unassigned. Look up the original pack reviews and actual game action for each ID."
+  },
+  "output": "factory/out/topic-triage/w05a-e1.json",
+  "checks": [
+    "Recheck current main, active work and exact IDs before claiming files. Match names and direct hard and soft edges, then trace all hard ancestors.",
+    "Describe an observed action, a gap and a different use. Check the Library separately. Cite a file or state what evidence is missing."
+  ],
+  "accept": "Distinct IDs, honest world fit, evidence, proposed act family and unresolved prerequisites. Recheck earlier rows that depend on these topics.",
+  "forbid": [
+    "Grade gates, inferred mastery or new credit",
+    "Runtime, save, atlas or deployment changes",
+    "Invented observations or copying research prose"
+  ]
+}

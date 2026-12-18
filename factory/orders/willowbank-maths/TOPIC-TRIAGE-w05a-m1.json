@@ -1,0 +1,50 @@
+{
+  "id": "TOPIC-TRIAGE-w05a-m1",
+  "type": "TOPIC-TRIAGE",
+  "tier": "A",
+  "batch": "willowbank-maths",
+  "inputs": {
+    "pins": {
+      "main": "97e1a0ce87b039a7d97110b8d0218e3658389365",
+      "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+    },
+    "files": [
+      "curriculum/six-act-topic-plan.csv",
+      "curriculum/marble/dependencies.json",
+      "curriculum/topic-coverage.csv",
+      "factory/lesson-brief.md",
+      "factory/packs.json",
+      "docs/six-act-strands.md",
+      "dist/world/mill-core.mjs",
+      "dist/world/orchard-core.mjs",
+      "dist/world/shadow-core.mjs",
+      "dist/world/supper-core.mjs"
+    ],
+    "topic_ids": [
+      "mt_zuKAX6lcYR",
+      "mt_qeZYF6HZ4o",
+      "mt_Y9XKzLrUAZ",
+      "mt_TdV9YGJEoY",
+      "mt_8OAGVdeTJ_",
+      "mt_MFfYcnv6Tv",
+      "mt_h0CVtqI2xo",
+      "mt_e4V6hvcuEJ",
+      "mt_3S10OOGPqu",
+      "mt_qUGMyMYn9m",
+      "mt_4MFUAsbx_6"
+    ],
+    "seat": "Neon High",
+    "brief": "LG-100 candidate review. Addition & Subtraction (1), Geometry (10). Compare removing one object with the inverse question about what was there before. Then test the high ford on paper. A child turns the map and marks the same crossing from the other bank. Separate recognizing colour from understanding a turn. These are prompts to test. Leave weak fits unassigned. Look up the original pack reviews and actual game action for each ID."
+  },
+  "output": "factory/out/topic-triage/w05a-m1.json",
+  "checks": [
+    "Recheck current main, active work and exact IDs before claiming files. Match names and direct hard and soft edges, then trace all hard ancestors.",
+    "Describe an observed action, a gap and a different use. Check the Library separately. Cite a file or state what evidence is missing."
+  ],
+  "accept": "Distinct IDs, honest world fit, evidence, proposed act family and unresolved prerequisites. Recheck earlier rows that depend on these topics.",
+  "forbid": [
+    "Grade gates, inferred mastery or new credit",
+    "Runtime, save, atlas or deployment changes",
+    "Invented observations or copying research prose"
+  ]
+}

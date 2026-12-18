@@ -1,0 +1,238 @@
+{
+  "order": "TOPIC-TRIAGE-w05b-m2",
+  "fleet": "LG-103",
+  "pins": {
+    "main": "97e1a0ce87b039a7d97110b8d0218e3658389365",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "review": "Neon High LG-103 Wave 5 triage pass revised after Codex Astra 6.3 review. Candidate homes only. World fit, Library references, and human-listened/paper-only practice kept distinct. Hard chains traced against main (97e1a0ce) and Wave 4 (#738).",
+  "fit": "0 close reuse, 2 partial fit, 11 unassigned. Family is an authoring suggestion.",
+  "open_questions": [
+    "Two genuine partial fits (fit: 1) are live at 97e1a0ce: mt_Lb2ZnMdkYR (Properties of Operations) at cafe via supper-core.mjs anotherTable + Ember’s six-puff challenge (concrete commutativity 2x3 vs. 3x2 only, missing associative/distributive strategies), and mt_A-FyLLLLzy (Shape patterns) at ribbon via ribbon-box-core.mjs (repeating colour/shape unit completion only, missing numeric pattern rules and Library #numbers/paving growing squares).",
+    "Watch Marble’s title vs. description on mt_MCu_SNg_OW: its pinned title names arrays for multiplication, while its pinned description specifies short division of up to four-digit numbers by a one-digit number with remainders in context.",
+    "Candidate prompt for LG-104 review: on Ember’s supper trays (cafe), turn a 2x3 tray sideways to 3x2 and then undo one step to test commutativity vs. inverse reasoning without forcing premature formal bracket notation."
+  ],
+  "rows": [
+    {
+      "topic_id": "mt_9QzSnn8m80",
+      "name": "Positive and Negative Numbers",
+      "place": null,
+      "character": "Dot and Bobbin",
+      "family": "M1-IV",
+      "fit": 0,
+      "hard": [
+        "mt_RVK655t391"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop represents opposite directions/quantities with positive and negative signs (elevation, temperature, floors, debt/credit).",
+      "reuse": "Unassigned. Signed opposite-quantity reasoning is absent in /world/ (hard prerequisite mt_RVK655t391 needs support first).",
+      "source": "dist/world/supper-core.mjs, dist/world/content/supper.json, dist/world/regroup-core.mjs, dist/world/ribbon-core.mjs, dist/world/ribbon-box-core.mjs, dist/world/orchard-core.mjs, dist/world/loft-core.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could a Brook mill flood-post and basement-loft ledger contrast positive and negative offsets from the ground sill?"
+    },
+    {
+      "topic_id": "mt_uDJY0X0hgo",
+      "name": "Fractions on a number line (age 11+)",
+      "place": null,
+      "character": "Bobbin and Dot",
+      "family": "M1-IV",
+      "fit": 0,
+      "hard": [
+        "mt_9QzSnn8m80",
+        "mt_PsylzZ9lHW",
+        "mt_RVK655t391"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop orders signed integers, decimals, and fractions on a number line or compares them with =, !=, <, >, <=, >=.",
+      "reuse": "Unassigned. Signed rational ordering and inequality symbols are absent in /world/ (hard prerequisites mt_9QzSnn8m80, mt_PsylzZ9lHW, and mt_RVK655t391 need support first).",
+      "source": "dist/world/supper-core.mjs, dist/world/content/supper.json, dist/world/regroup-core.mjs, dist/world/ribbon-core.mjs, dist/world/ribbon-box-core.mjs, dist/world/orchard-core.mjs, dist/world/loft-core.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Should signed rational ordering stay paired with a Library zoomable number-line bench in Act IV?"
+    },
+    {
+      "topic_id": "mt_K5jM7vlVhA",
+      "name": "All times tables to 12×12",
+      "place": null,
+      "character": "Ember and Bobbin",
+      "family": "M2-II",
+      "fit": 0,
+      "hard": [
+        "mt_wQ89AEXhz3"
+      ],
+      "soft": [
+        "mt_7rJM8eWUfw"
+      ],
+      "action": "No suitable walking-world player action: supper-core.mjs caps tables at 4 guests by 5 bites (max 20) and does not exercise full multiplication and division recall up to 12x12.",
+      "reuse": "Unassigned. Full 12x12 multiplication/division practice is absent in /world/ (hard prerequisite mt_wQ89AEXhz3 is triaged on main; pack-190/191 propose cafe/ferry).",
+      "source": "dist/world/supper-core.mjs, dist/world/content/supper.json, dist/world/regroup-core.mjs, dist/world/ribbon-core.mjs, dist/world/ribbon-box-core.mjs, dist/world/orchard-core.mjs, dist/world/loft-core.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could a cafe banquet or ferry crate-packing table offer optional larger-factor arrays without turning into a timed drill?"
+    },
+    {
+      "topic_id": "mt_MCu_SNg_OW",
+      "name": "Arrays for multiplication (age 9+)",
+      "place": null,
+      "character": "Ember and Léon",
+      "family": "M2-III",
+      "fit": 0,
+      "hard": [
+        "mt_GDG9_SZmsO",
+        "mt_WX30dzi4dt"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: Marble’s pinned description covers dividing up to four-digit numbers by a one-digit number using short division and interpreting remainders in context; supper-core.mjs only shares up to 20 puffs with a single spare.",
+      "reuse": "Unassigned. Multi-digit short division with contextual remainders is absent in /world/ (hard prerequisites mt_GDG9_SZmsO and mt_WX30dzi4dt are triaged on main; pack-191 proposes ferry).",
+      "source": "dist/world/supper-core.mjs, dist/world/content/supper.json, dist/world/regroup-core.mjs, dist/world/ribbon-core.mjs, dist/world/ribbon-box-core.mjs, dist/world/orchard-core.mjs, dist/world/loft-core.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Should multi-digit short division and contextual remainder rounding live in a ferry-cargo manifest tool in Act III?"
+    },
+    {
+      "topic_id": "mt_q9EaJc2FP8",
+      "name": "Long multiplication",
+      "place": null,
+      "character": "Léon and Bobbin",
+      "family": "M2-III",
+      "fit": 0,
+      "hard": [
+        "mt_18fK9sQdIz"
+      ],
+      "soft": [
+        "mt_AQo4u7O4sM"
+      ],
+      "action": "No suitable walking-world player action: no stop exercises written multi-digit or two-digit-by-two-digit long multiplication.",
+      "reuse": "Unassigned. Written long multiplication is absent in /world/ (hard prerequisite mt_18fK9sQdIz is triaged on main; pack-191 proposes ferry).",
+      "source": "dist/world/supper-core.mjs, dist/world/content/supper.json, dist/world/regroup-core.mjs, dist/world/ribbon-core.mjs, dist/world/ribbon-box-core.mjs, dist/world/orchard-core.mjs, dist/world/loft-core.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could an area-grid cargo manifest at Lake ferry bridge partial products into formal long multiplication in Act III?"
+    },
+    {
+      "topic_id": "mt_8jFSnXxqQD",
+      "name": "Brackets in Expressions",
+      "place": null,
+      "character": "Ember and Bobbin",
+      "family": "M2-IV",
+      "fit": 0,
+      "hard": [
+        "mt_p-nbe0w_lf"
+      ],
+      "soft": [
+        "mt_XLP1IM3Qbb"
+      ],
+      "action": "No suitable walking-world player action: no stop uses parentheses, brackets, or braces in numerical expressions or compares how grouping changes a total.",
+      "reuse": "Unassigned. Bracketed expression evaluation is absent in /world/ (hard prerequisite mt_p-nbe0w_lf is triaged on main; defer formal notation until an action exposes grouping).",
+      "source": "dist/world/supper-core.mjs, dist/world/content/supper.json, dist/world/regroup-core.mjs, dist/world/ribbon-core.mjs, dist/world/ribbon-box-core.mjs, dist/world/orchard-core.mjs, dist/world/loft-core.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could two contrasting cafe tray orders — e.g. 2 x (3 + 1) vs. (2 x 3) + 1 — motivate brackets before abstract drills?"
+    },
+    {
+      "topic_id": "mt_4WaKWECpcv",
+      "name": "Writing Number Sentences",
+      "place": null,
+      "character": "Ember and Bobbin",
+      "family": "M2-IV",
+      "fit": 0,
+      "hard": [
+        "mt_8jFSnXxqQD"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop asks the player to write or interpret un-evaluated numerical expressions describing a multi-step calculation.",
+      "reuse": "Unassigned. Writing and interpreting numerical expressions is absent in /world/ (hard prerequisite mt_8jFSnXxqQD needs support first).",
+      "source": "dist/world/supper-core.mjs, dist/world/content/supper.json, dist/world/regroup-core.mjs, dist/world/ribbon-core.mjs, dist/world/ribbon-box-core.mjs, dist/world/orchard-core.mjs, dist/world/loft-core.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could a cafe order-ticket builder let the player pick which expression matches a pictured tray layout without computing first?"
+    },
+    {
+      "topic_id": "mt_jHgRQ4hR0g",
+      "name": "Order of operations",
+      "place": null,
+      "character": "Bobbin and Ember",
+      "family": "M2-IV",
+      "fit": 0,
+      "hard": [
+        "mt_8jFSnXxqQD"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop tests conventional order of operations across mixed addition, subtraction, multiplication, division, and brackets.",
+      "reuse": "Unassigned. Order-of-operations convention is absent in /world/ (hard prerequisite mt_8jFSnXxqQD needs support first; also a hard prerequisite for M4 Using Simple Formulae).",
+      "source": "dist/world/supper-core.mjs, dist/world/content/supper.json, dist/world/regroup-core.mjs, dist/world/ribbon-core.mjs, dist/world/ribbon-box-core.mjs, dist/world/orchard-core.mjs, dist/world/loft-core.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Should order of operations sit beside bracketed cafe/ferry order tickets in Act III-IV ahead of M4 formulae?"
+    },
+    {
+      "topic_id": "mt_RXnyhCRYXA",
+      "name": "Multi-step problems: choosing operations",
+      "place": null,
+      "character": "Ember and Pip",
+      "family": "M2-III",
+      "fit": 0,
+      "hard": [
+        "mt_WsM4EmdOLe",
+        "mt_p-nbe0w_lf"
+      ],
+      "soft": [
+        "mt_jHgRQ4hR0g"
+      ],
+      "action": "No suitable walking-world player action: each stop currently runs one fixed arithmetic relationship (making change at orchard/loft, equal plates at cafe) rather than asking the player to choose among all four operations across a multi-step problem.",
+      "reuse": "Unassigned. Open operation-selection across multi-step problems is absent in /world/ (hard prerequisites mt_WsM4EmdOLe and mt_p-nbe0w_lf are triaged on main).",
+      "source": "dist/world/supper-core.mjs, dist/world/content/supper.json, dist/world/regroup-core.mjs, dist/world/ribbon-core.mjs, dist/world/ribbon-box-core.mjs, dist/world/orchard-core.mjs, dist/world/loft-core.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could a festival-prep checklist combine buying trays, sharing across tables, and counting leftovers so the player chooses which operations fit each step?"
+    },
+    {
+      "topic_id": "mt_VUQNveSYjQ",
+      "name": "Using inverse operations",
+      "place": null,
+      "character": "Pip and Ember",
+      "family": "M2-V",
+      "fit": 0,
+      "hard": [
+        "mt_RXnyhCRYXA",
+        "mt_jHgRQ4hR0g"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: orchard-core.mjs checks price + change = paid and regroup-core.mjs shifts puffs between plates and tray, without asking the player to use inverse operations explicitly to check or undo multi-operation calculations.",
+      "reuse": "Unassigned. Explicit inverse-operation checking across +, -, x, and / is absent in /world/ (hard prerequisites mt_RXnyhCRYXA and mt_jHgRQ4hR0g need support first).",
+      "source": "dist/world/supper-core.mjs, dist/world/content/supper.json, dist/world/regroup-core.mjs, dist/world/ribbon-core.mjs, dist/world/ribbon-box-core.mjs, dist/world/orchard-core.mjs, dist/world/loft-core.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could turning an Ember tray step backwards (\"undo what was packed to recover the starting pile\") seed inverse reasoning before symbolic equation solving?"
+    },
+    {
+      "topic_id": "mt_Lb2ZnMdkYR",
+      "name": "Properties of Operations",
+      "place": "cafe",
+      "character": "Ember",
+      "family": "M2-II",
+      "fit": 1,
+      "hard": [
+        "mt_C9ZfT-4cgn",
+        "mt_gtTl3R5buH"
+      ],
+      "soft": [],
+      "action": "Live in dist/world/supper-core.mjs (anotherTable) and dist/world/content/supper.json (Ember’s six-puff challenge at cafe): the player builds both 3 plates of 2 puffs and 2 plates of 3 puffs from the same 6-puff pile and swaps guest count with share size via What if?.",
+      "reuse": "Partial fit only: models concrete commutativity for small equal-group tables (2x3 vs. 3x2) without associative or distributive multiplication/division strategies or symbolic notation; hard prerequisites mt_C9ZfT-4cgn and mt_gtTl3R5buH are triaged on main.",
+      "source": "dist/world/supper-core.mjs, dist/world/content/supper.json, dist/world/regroup-core.mjs, dist/world/ribbon-core.mjs, dist/world/ribbon-box-core.mjs, dist/world/orchard-core.mjs, dist/world/loft-core.mjs, curriculum/topic-coverage.csv, factory/packs.json"
+    },
+    {
+      "topic_id": "mt_w6MxaaoMXZ",
+      "name": "Patterns in Times Tables",
+      "place": null,
+      "character": "Ember and Bobbin",
+      "family": "M2-II",
+      "fit": 0,
+      "hard": [
+        "mt_Lb2ZnMdkYR",
+        "mt_WX30dzi4dt"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop displays an addition or multiplication table for the player to spot and explain arithmetic patterns (such as even/odd products or multiples of 5/9).",
+      "reuse": "Unassigned. Multiplication/addition-table pattern analysis is absent in /world/ (hard prerequisite mt_Lb2ZnMdkYR has only a partial fit at cafe; mt_WX30dzi4dt is triaged on main).",
+      "source": "dist/world/supper-core.mjs, dist/world/content/supper.json, dist/world/regroup-core.mjs, dist/world/ribbon-core.mjs, dist/world/ribbon-box-core.mjs, dist/world/orchard-core.mjs, dist/world/loft-core.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could a cafe menu-grid chart highlight rows and diagonals so players spot and explain why every 2x row is even and every 5x column ends in 0 or 5?"
+    },
+    {
+      "topic_id": "mt_A-FyLLLLzy",
+      "name": "Shape patterns",
+      "place": "ribbon",
+      "character": "Bramble",
+      "family": "M4-I",
+      "fit": 1,
+      "hard": [
+        "mt_w6MxaaoMXZ"
+      ],
+      "soft": [],
+      "action": "Live in dist/world/ribbon-core.mjs (repeatPart, firstTangle) and dist/world/ribbon-box-core.mjs (aba, aab, abc, matchRibbon, ribbonStrip) at ribbon (Bramble’s gate): the player identifies a repeating 3-tile colour/shape rule and places the missing tile in a 9-tile strip (Library #numbers/paving, garden-paving-ui.mjs, and #checkin/patterns hold separate growing-square references behind the Library door).",
+      "reuse": "Partial fit only: exercises fixed repeating colour/shape motifs without generating numeric rule patterns or explaining non-explicit emergent features; hard prerequisite mt_w6MxaaoMXZ is unassigned.",
+      "source": "dist/world/supper-core.mjs, dist/world/content/supper.json, dist/world/regroup-core.mjs, dist/world/ribbon-core.mjs, dist/world/ribbon-box-core.mjs, dist/world/orchard-core.mjs, dist/world/loft-core.mjs, curriculum/topic-coverage.csv, factory/packs.json"
+    }
+  ]
+}

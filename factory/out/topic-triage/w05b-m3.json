@@ -1,0 +1,137 @@
+{
+  "order": "TOPIC-TRIAGE-w05b-m3",
+  "fleet": "LG-103",
+  "pins": {
+    "main": "97e1a0ce87b039a7d97110b8d0218e3658389365",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "review": "Neon High LG-103 Wave 5 triage pass revised after Codex Astra 6.3 review. Candidate homes only. World fit, Library references, and human-listened/paper-only practice kept distinct. Hard chains traced against main (97e1a0ce) and Wave 4 (#738).",
+  "fit": "0 close reuse, 0 partial fit, 7 unassigned. Family is an authoring suggestion.",
+  "open_questions": [
+    "All 7 topics in w05b-m3 are unassigned in /world/ at 97e1a0ce: dist/world/quay-core.mjs explicitly notes that canal window addresses are relative to shop signs in the viewer’s frame (\"They do not use world coordinates\"), while Library #workshop/maps (dist/cartographer-ui.mjs) holds scoped-practice references for mt_jBQS-CicNn, mt_oDlduFnemk, and mt_snlqRCiA1R behind the Library door.",
+    "High Ford / landing paper-grid prompt: keep route landmarks (knot, bend, asymmetric silhouette) distinct from fixed (x, y) coordinates, and verify coordinate labels survive greyscale without colour cues."
+  ],
+  "rows": [
+    {
+      "topic_id": "mt_u23IGDxOpk",
+      "name": "Parallel and perpendicular lines",
+      "place": null,
+      "character": "Bobbin",
+      "family": "M5-II",
+      "fit": 0,
+      "hard": [
+        "mt_MFfYcnv6Tv"
+      ],
+      "soft": [
+        "mt_qeZYF6HZ4o"
+      ],
+      "action": "No suitable walking-world player action: mill-core.mjs measures single horizontal plank spans without identifying horizontal, vertical, parallel, or perpendicular line pairs.",
+      "reuse": "Unassigned. Parallel and perpendicular line identification is absent in /world/ (hard prerequisite mt_MFfYcnv6Tv is Library-only; pack-181 proposes mill).",
+      "source": "dist/world/quay.mjs, dist/world/quay-core.mjs, dist/world/mill-core.mjs, dist/world/shadow-core.mjs, dist/world/valley.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could Brook mill’s fence-and-beam repair ask the player to pick rails that stay parallel versus posts that meet perpendicularly?"
+    },
+    {
+      "topic_id": "mt_QysgF57dxh",
+      "name": "Lines, Rays & Angles",
+      "place": null,
+      "character": "Bobbin and Dot",
+      "family": "M5-III",
+      "fit": 0,
+      "hard": [
+        "mt_h0CVtqI2xo",
+        "mt_u23IGDxOpk"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: shadow-core.mjs uses one point-source ray internally without asking the player to draw or classify points, lines, line segments, rays, angles, and parallel/perpendicular pairs in 2-D figures.",
+      "reuse": "Unassigned. Point/line/segment/ray classification is absent in /world/ (hard prerequisites mt_h0CVtqI2xo and mt_u23IGDxOpk need support first).",
+      "source": "dist/world/quay.mjs, dist/world/quay-core.mjs, dist/world/mill-core.mjs, dist/world/shadow-core.mjs, dist/world/valley.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could a Brook mill drafting card contrast a fixed plank (line segment), a lamp beam (ray), and perpendicular joints on a 2-D frame?"
+    },
+    {
+      "topic_id": "mt_jBQS-CicNn",
+      "name": "First Quadrant Coordinates",
+      "place": null,
+      "character": "Léon and Dot",
+      "family": "M5-III",
+      "fit": 0,
+      "hard": [],
+      "soft": [
+        "mt_TdV9YGJEoY"
+      ],
+      "action": "No suitable walking-world player action: quay-core.mjs uses relative shop-sign addresses rather than a numbered 2-D coordinate grid (Library #workshop/maps, dist/cartographer-ui.mjs, holds a scoped-practice reference for first-quadrant intersections 0-5 behind the Library door).",
+      "reuse": "Unassigned in /world/. Keep linked to Library #workshop/maps until a walking-world numbered landing grid exists (pack-187 proposes vadoalto).",
+      "source": "dist/world/quay.mjs, dist/world/quay-core.mjs, dist/world/mill-core.mjs, dist/world/shadow-core.mjs, dist/world/valley.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could a harbour chart at Lake ferry or Vadoalto pair across-first/up-second grid labels with landmark recovery when the page is turned?"
+    },
+    {
+      "topic_id": "mt_i5_HnoFOYw",
+      "name": "Coordinates (age 8+)",
+      "place": null,
+      "character": "Léon and Dot",
+      "family": "M5-III",
+      "fit": 0,
+      "hard": [
+        "mt_jBQS-CicNn"
+      ],
+      "soft": [
+        "mt_Xt1cRqaBOW"
+      ],
+      "action": "No suitable walking-world player action: no stop plots vertex coordinates on a grid and connects sides to complete a specified polygon.",
+      "reuse": "Unassigned. Coordinate polygon construction is absent in /world/ (hard prerequisite mt_jBQS-CicNn is Library-only; pack-187/194 propose vadoalto/ribbon).",
+      "source": "dist/world/quay.mjs, dist/world/quay-core.mjs, dist/world/mill-core.mjs, dist/world/shadow-core.mjs, dist/world/valley.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could a harbour buoy-or-garden-plot map ask the player to place the missing fourth corner coordinate to complete a rectangle or kite?"
+    },
+    {
+      "topic_id": "mt_oDlduFnemk",
+      "name": "Numbers on a number line",
+      "place": null,
+      "character": "Léon and Dot",
+      "family": "M5-III",
+      "fit": 0,
+      "hard": [
+        "mt_QysgF57dxh"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: despite its generic bundled title, Marble’s description defines a perpendicular-axis coordinate system with origin (0,0) and ordered pairs (x, y) distinguishing (4,2) from (2,4); Library #workshop/maps (cartographer-ui.mjs) holds a scoped-practice reference behind the Library door.",
+      "reuse": "Unassigned in /world/. Hard prerequisite mt_QysgF57dxh is unassigned; keep linked to Library #workshop/maps.",
+      "source": "dist/world/quay.mjs, dist/world/quay-core.mjs, dist/world/mill-core.mjs, dist/world/shadow-core.mjs, dist/world/valley.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could the harbour grid contrast (4,2) with (2,4) on the same boat-slip chart using shape/letter markers legible in greyscale?"
+    },
+    {
+      "topic_id": "mt_snlqRCiA1R",
+      "name": "Plotting points in the first quadrant",
+      "place": null,
+      "character": "Léon and Dot",
+      "family": "M5-III",
+      "fit": 0,
+      "hard": [
+        "mt_oDlduFnemk"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop in /world/ plots and interprets first-quadrant ordered pairs to solve a route or landmark problem (Library #workshop/maps, cartographer-ui.mjs, holds a scoped-practice reference behind the Library door).",
+      "reuse": "Unassigned in /world/. Hard prerequisite mt_oDlduFnemk is Library-only; distinguish landmark routes from coordinate endpoints.",
+      "source": "dist/world/quay.mjs, dist/world/quay-core.mjs, dist/world/mill-core.mjs, dist/world/shadow-core.mjs, dist/world/valley.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Should first-quadrant route-endpoint plotting extend the same harbour chart as mt_jBQS-CicNn and mt_oDlduFnemk?"
+    },
+    {
+      "topic_id": "mt_R4AY0LKxfl",
+      "name": "Coordinates (age 10+)",
+      "place": null,
+      "character": "Léon and Dot",
+      "family": "M5-IV",
+      "fit": 0,
+      "hard": [
+        "mt_RVK655t391",
+        "mt_i5_HnoFOYw",
+        "mt_snlqRCiA1R"
+      ],
+      "soft": [
+        "mt_SH7QgFl8-v"
+      ],
+      "action": "No suitable walking-world player action: no stop in /world/ uses a four-quadrant coordinate grid with negative x and y axes.",
+      "reuse": "Unassigned. Full four-quadrant coordinates are absent in /world/ (hard prerequisites mt_RVK655t391, mt_i5_HnoFOYw, and mt_snlqRCiA1R need support first; also upstream of M4 Coordinates).",
+      "source": "dist/world/quay.mjs, dist/world/quay-core.mjs, dist/world/mill-core.mjs, dist/world/shadow-core.mjs, dist/world/valley.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Should an Act IV valley-wide survey grid centered at Brook mill (0,0) introduce four-quadrant signed coordinates across all four compass directions?"
+    }
+  ]
+}

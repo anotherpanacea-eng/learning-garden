@@ -1,0 +1,354 @@
+{
+  "order": "TOPIC-TRIAGE-w05b-m1",
+  "fleet": "LG-103",
+  "pins": {
+    "main": "97e1a0ce87b039a7d97110b8d0218e3658389365",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "review": "Neon High LG-103 Wave 5 triage pass revised after Codex Astra 6.3 review. Candidate homes only. World fit, Library references, and human-listened/paper-only practice kept distinct. Hard chains traced against main (97e1a0ce) and Wave 4 (#738).",
+  "fit": "0 close reuse, 0 partial fit, 20 unassigned. Family is an authoring suggestion.",
+  "open_questions": [
+    "All 20 topics in w05b-m1 are unassigned in /world/ at 97e1a0ce: Library already houses scoped-practice/authored references behind the Library door for mt_OvyoRo47K- (#numbers/join), mt_xmmgAzxe5j (#numbers/exchange), mt_r0VXbfAmsH (#numbers/exchange), mt_THl9GLxwoL (#numbers/exchange, #checkin/number), and mt_aPBzD28_mT (#checkin/number).",
+    "Note on Wave 3/4 planning lineage: mt_fR0UtsSREU (Reading and writing numbers to 20) depends on mt_oAK9GXSfqV (Writing digits 0-9), which is paper-only on main — keep that paper-only disposition explicit for authors without treating it as an access gate.",
+    "Candidate stall-inventory design: trade 10 loose acorns/apples for 1 tied bundle on a farm/market stock card (testing a zero-placeholder tens or ones slot), while keeping numbers above 10,000 and multi-representation scales in dedicated Library tools."
+  ],
+  "rows": [
+    {
+      "topic_id": "mt_OvyoRo47K-",
+      "name": "Addition as combining or putting together two",
+      "place": null,
+      "character": "Pip and Dot",
+      "family": "M1-I",
+      "fit": 0,
+      "hard": [
+        "mt_dmNvjroCPT"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: orchard.mjs sums coin denominations into one dish to match a price or change rather than combining two distinct counted collections to find their total (Library #numbers/join, joining-orders-ui.mjs, holds a scoped-practice reference behind the Library door).",
+      "reuse": "Unassigned in /world/. Keep linked to Library #numbers/join until a walking-world two-group combining task exists; hard prerequisite mt_dmNvjroCPT is triaged on main.",
+      "source": "dist/world/orchard.mjs, dist/world/orchard-core.mjs, dist/world/supper-core.mjs, dist/world/regroup-core.mjs, dist/world/loft-core.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could Dot’s farm harvest crate combine two pictured baskets of apples into one total with an optional regrouping follow-up?"
+    },
+    {
+      "topic_id": "mt_fR0UtsSREU",
+      "name": "Reading and writing numbers to 20",
+      "place": null,
+      "character": "Pip and Dot",
+      "family": "M1-I",
+      "fit": 0,
+      "hard": [
+        "mt_dmNvjroCPT",
+        "mt_oAK9GXSfqV"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop asks the player to read and write numerals from 0 to 20 (hard prerequisite mt_oAK9GXSfqV Writing digits 0-9 is paper-only on main).",
+      "reuse": "Unassigned. Numeral writing stays paper/offline-evidenced; reading numerals to 20 needs a dedicated stall-card check.",
+      "source": "dist/world/orchard.mjs, dist/world/orchard-core.mjs, dist/world/supper-core.mjs, dist/world/regroup-core.mjs, dist/world/loft-core.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Should reading numerals to 20 live on a farm crate label check while physical digit formation stays offline on paper?"
+    },
+    {
+      "topic_id": "mt_xmmgAzxe5j",
+      "name": "The teen numbers",
+      "place": null,
+      "character": "Pip and Dot",
+      "family": "M1-II",
+      "fit": 0,
+      "hard": [
+        "mt_dmNvjroCPT",
+        "mt_fR0UtsSREU"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop models teen numbers (11-19) as one ten-bundle plus loose ones (Library #numbers/exchange, bundle-exchange-ui.mjs, holds a scoped-practice reference for 13 and 16 behind the Library door).",
+      "reuse": "Unassigned in /world/. Keep linked to Library #numbers/exchange; hard prerequisite mt_fR0UtsSREU is unassigned.",
+      "source": "dist/world/orchard.mjs, dist/world/orchard-core.mjs, dist/world/supper-core.mjs, dist/world/regroup-core.mjs, dist/world/loft-core.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could a farm/market stock card let the player pack ten loose apples into a tied bundle and see 13 or 17 written as 1 ten and loose ones?"
+    },
+    {
+      "topic_id": "mt_r0VXbfAmsH",
+      "name": "A Ten Is Ten Ones",
+      "place": null,
+      "character": "Pip and Dot",
+      "family": "M1-II",
+      "fit": 0,
+      "hard": [
+        "mt_xmmgAzxe5j"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop lets the player wrap/unwrap ten loose pieces into a single ten-unit bundle (Library #numbers/exchange, bundle-exchange-ui.mjs, holds a scoped-practice reference behind the Library door).",
+      "reuse": "Unassigned in /world/. Hard prerequisite mt_xmmgAzxe5j has Library support only.",
+      "source": "dist/world/orchard.mjs, dist/world/orchard-core.mjs, dist/world/supper-core.mjs, dist/world/regroup-core.mjs, dist/world/loft-core.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Should trading ten loose pieces for one tied bundle on a market stock card bring #numbers/exchange into Act II?"
+    },
+    {
+      "topic_id": "mt_THl9GLxwoL",
+      "name": "The two digits of a two-digit number",
+      "place": null,
+      "character": "Pip and Dot",
+      "family": "M1-II",
+      "fit": 0,
+      "hard": [
+        "mt_r0VXbfAmsH",
+        "mt_xmmgAzxe5j"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop decomposes two-digit numerals into tens and ones or tests an empty tens/ones place (Library #numbers/exchange and #checkin/number hold references behind the Library door).",
+      "reuse": "Unassigned in /world/. Hard prerequisites mt_r0VXbfAmsH and mt_xmmgAzxe5j are Library-only today.",
+      "source": "dist/world/orchard.mjs, dist/world/orchard-core.mjs, dist/world/supper-core.mjs, dist/world/regroup-core.mjs, dist/world/loft-core.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could the market stock card highlight zero placeholders (such as 20 vs. 2 and 30 vs. 3) when wrapping exact tens?"
+    },
+    {
+      "topic_id": "mt_8gy7uxRlF6",
+      "name": "A Hundred Is Ten Tens",
+      "place": null,
+      "character": "Dot and Bobbin",
+      "family": "M1-II",
+      "fit": 0,
+      "hard": [
+        "mt_THl9GLxwoL",
+        "mt_r0VXbfAmsH"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop groups ten tens-bundles into one hundred-crate.",
+      "reuse": "Unassigned. Hundred-as-ten-tens exchange is absent in /world/ (hard prerequisites mt_THl9GLxwoL and mt_r0VXbfAmsH need walking-world support first).",
+      "source": "dist/world/orchard.mjs, dist/world/orchard-core.mjs, dist/world/supper-core.mjs, dist/world/regroup-core.mjs, dist/world/loft-core.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could a Brook mill grain-sack store pack ten 10-bundles into one 100-crate in Act II-III?"
+    },
+    {
+      "topic_id": "mt_aPBzD28_mT",
+      "name": "The three digits of a three-digit number",
+      "place": null,
+      "character": "Dot and Bobbin",
+      "family": "M1-II",
+      "fit": 0,
+      "hard": [
+        "mt_8gy7uxRlF6",
+        "mt_THl9GLxwoL"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop maps three-digit numerals to hundreds, tens, and ones including internal zeros (Library #checkin/number and #adventure/number-explore hold authored-task references in dist/broad-content.mjs behind the Library door).",
+      "reuse": "Unassigned in /world/. Hard prerequisites mt_8gy7uxRlF6 and mt_THl9GLxwoL need walking-world support first.",
+      "source": "dist/world/orchard.mjs, dist/world/orchard-core.mjs, dist/world/supper-core.mjs, dist/world/regroup-core.mjs, dist/world/loft-core.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could the mill grain ledger test three-digit crates with a missing tens column (such as 205 vs. 250)?"
+    },
+    {
+      "topic_id": "mt_jY7uf0Cb7o",
+      "name": "Place value of each digit",
+      "place": null,
+      "character": "Dot and Lucie",
+      "family": "M1-III",
+      "fit": 0,
+      "hard": [
+        "mt_aPBzD28_mT"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop decomposes four-digit numbers into thousands, hundreds, tens, and ones.",
+      "reuse": "Unassigned. Four-digit place value is absent in /world/ (hard prerequisite mt_aPBzD28_mT is Library-only; pack-133/138/188 propose paris/woods).",
+      "source": "dist/world/orchard.mjs, dist/world/orchard-core.mjs, dist/world/supper-core.mjs, dist/world/regroup-core.mjs, dist/world/loft-core.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Should four-digit place value stay in a Library ledger or pair with Paris archive catalogue numbers in Act III?"
+    },
+    {
+      "topic_id": "mt_QqG6IdmTSE",
+      "name": "Place Value × 10 Pattern",
+      "place": null,
+      "character": "Bobbin and Dot",
+      "family": "M1-III",
+      "fit": 0,
+      "hard": [
+        "mt_jY7uf0Cb7o"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop demonstrates the x10 / divide-by-10 shift between adjacent place-value columns.",
+      "reuse": "Unassigned. Base-ten scaling between adjacent places is absent in /world/ (hard prerequisite mt_jY7uf0Cb7o needs support first).",
+      "source": "dist/world/orchard.mjs, dist/world/orchard-core.mjs, dist/world/supper-core.mjs, dist/world/regroup-core.mjs, dist/world/loft-core.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could Brook mill’s crate-and-bundle ledger show shifting a digit one column left multiplying its value by 10?"
+    },
+    {
+      "topic_id": "mt_U0waNfD8PB",
+      "name": "Comparing and ordering numbers",
+      "place": null,
+      "character": "Pip and Dot",
+      "family": "M1-II",
+      "fit": 0,
+      "hard": [
+        "mt_THl9GLxwoL"
+      ],
+      "soft": [
+        "mt__YRJ23GuIK"
+      ],
+      "action": "No suitable walking-world player action: no stop asks the player to compare and order two-digit numbers with >, =, and < using place value.",
+      "reuse": "Unassigned. Symbolic comparison of two-digit numbers is absent in /world/ (hard prerequisite mt_THl9GLxwoL is Library-only).",
+      "source": "dist/world/orchard.mjs, dist/world/orchard-core.mjs, dist/world/supper-core.mjs, dist/world/regroup-core.mjs, dist/world/loft-core.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could two neighbouring stall stock cards ask which harvest is larger using tens first, then ones, with <, =, and >?"
+    },
+    {
+      "topic_id": "mt_9L3NQqgqRd",
+      "name": "Representing Numbers",
+      "place": null,
+      "character": "Dot and Bobbin",
+      "family": "M1-II",
+      "fit": 0,
+      "hard": [
+        "mt_aPBzD28_mT",
+        "mt_pAcaehday5"
+      ],
+      "soft": [
+        "mt_THl9GLxwoL"
+      ],
+      "action": "No suitable walking-world player action: mill-core.mjs uses a 0-5 plank scale without representing or estimating three-digit numbers on a number line or varied models.",
+      "reuse": "Unassigned. Multi-representation number estimation is absent in /world/ (hard prerequisites mt_aPBzD28_mT and mt_pAcaehday5 need support first).",
+      "source": "dist/world/orchard.mjs, dist/world/orchard-core.mjs, dist/world/supper-core.mjs, dist/world/regroup-core.mjs, dist/world/loft-core.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could a valley road-marker line let players estimate and place three-digit distances between benchmark posts?"
+    },
+    {
+      "topic_id": "mt_AQcVRBddko",
+      "name": "Ordering Numbers to 1000",
+      "place": null,
+      "character": "Dot and Bobbin",
+      "family": "M1-III",
+      "fit": 0,
+      "hard": [
+        "mt_U0waNfD8PB",
+        "mt_aPBzD28_mT"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop orders numbers up to 1000 using >, =, and <.",
+      "reuse": "Unassigned. Ordering to 1000 is absent in /world/ (hard prerequisites mt_U0waNfD8PB and mt_aPBzD28_mT need support first).",
+      "source": "dist/world/orchard.mjs, dist/world/orchard-core.mjs, dist/world/supper-core.mjs, dist/world/regroup-core.mjs, dist/world/loft-core.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Should ordering three-digit shipments extend the same stock-card comparison bench at farm or woods?"
+    },
+    {
+      "topic_id": "mt_vXRzMbiPff",
+      "name": "Negative Numbers",
+      "place": null,
+      "character": "Dot and Bobbin",
+      "family": "M1-IV",
+      "fit": 0,
+      "hard": [
+        "mt_M2v1A9OEuM"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop counts backwards past zero into negative numbers.",
+      "reuse": "Unassigned. Crossing zero into negative counts is absent in /world/ (hard prerequisite mt_M2v1A9OEuM Counting Within 1,000 is triaged on main).",
+      "source": "dist/world/orchard.mjs, dist/world/orchard-core.mjs, dist/world/supper-core.mjs, dist/world/regroup-core.mjs, dist/world/loft-core.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could Brook mill’s flood-gauge or winter porch thermometer introduce counting down past zero into negative marks?"
+    },
+    {
+      "topic_id": "mt_lC_Q5mSL_I",
+      "name": "Numbers to 10,000",
+      "place": null,
+      "character": "Dot and Lucie",
+      "family": "M1-III",
+      "fit": 0,
+      "hard": [
+        "mt_9L3NQqgqRd",
+        "mt_jY7uf0Cb7o"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop represents or estimates quantities up to 10,000.",
+      "reuse": "Unassigned. Four-digit representation and estimation sit better in a dedicated Library number-line/ledger tool (hard prerequisites mt_9L3NQqgqRd and mt_jY7uf0Cb7o needed first).",
+      "source": "dist/world/orchard.mjs, dist/world/orchard-core.mjs, dist/world/supper-core.mjs, dist/world/regroup-core.mjs, dist/world/loft-core.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Should numbers up to 10,000 live in a Library archive-catalogue representation rather than small walking-world stalls?"
+    },
+    {
+      "topic_id": "mt_MHaiUd2FLA",
+      "name": "Comparing Large Numbers",
+      "place": null,
+      "character": "Dot and Lucie",
+      "family": "M1-III",
+      "fit": 0,
+      "hard": [
+        "mt_AQcVRBddko",
+        "mt_jY7uf0Cb7o",
+        "mt_lC_Q5mSL_I"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop orders or compares multi-digit numbers beyond 1000.",
+      "reuse": "Unassigned. Large-number comparison is absent in /world/ (hard prerequisites mt_AQcVRBddko, mt_jY7uf0Cb7o, and mt_lC_Q5mSL_I needed first).",
+      "source": "dist/world/orchard.mjs, dist/world/orchard-core.mjs, dist/world/supper-core.mjs, dist/world/regroup-core.mjs, dist/world/loft-core.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Should comparing large numbers stay paired with Library archive-catalogue or distance tables?"
+    },
+    {
+      "topic_id": "mt_1KkvzwYxbR",
+      "name": "Negative numbers in context",
+      "place": null,
+      "character": "Dot and Bobbin",
+      "family": "M1-IV",
+      "fit": 0,
+      "hard": [
+        "mt_vXRzMbiPff"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop interprets negative values in temperature, elevation/water-depth, or balance contexts.",
+      "reuse": "Unassigned. Contextual signed numbers are absent in /world/ (hard prerequisite mt_vXRzMbiPff needs support first).",
+      "source": "dist/world/orchard.mjs, dist/world/orchard-core.mjs, dist/world/supper-core.mjs, dist/world/regroup-core.mjs, dist/world/loft-core.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could Brook mill’s winter gauge compare metres below/above the sill and degrees below/above freezing?"
+    },
+    {
+      "topic_id": "mt_JwP9QFv6gQ",
+      "name": "Reading and writing numbers (age 9+)",
+      "place": null,
+      "character": "Lucie and Bobbin",
+      "family": "M1-III",
+      "fit": 0,
+      "hard": [
+        "mt_MHaiUd2FLA",
+        "mt_QqG6IdmTSE"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop reads, writes, expands, or compares whole numbers up to 1,000,000.",
+      "reuse": "Unassigned. Million-scale place value belongs in a Library representation rather than a small market stall (hard prerequisites mt_MHaiUd2FLA and mt_QqG6IdmTSE needed first).",
+      "source": "dist/world/orchard.mjs, dist/world/orchard-core.mjs, dist/world/supper-core.mjs, dist/world/regroup-core.mjs, dist/world/loft-core.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Should million-scale expanded form and place value live in a Library archive/population-book tool?"
+    },
+    {
+      "topic_id": "mt_RVK655t391",
+      "name": "Measuring temperature",
+      "place": null,
+      "character": "Dot and Bobbin",
+      "family": "M1-IV",
+      "fit": 0,
+      "hard": [
+        "mt_1KkvzwYxbR"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop calculates signed intervals across zero (such as -4 degrees to +7 degrees) in temperature, finance, or sea-level contexts.",
+      "reuse": "Unassigned. Crossing-zero interval calculation is absent in /world/ (hard prerequisite mt_1KkvzwYxbR needs support first).",
+      "source": "dist/world/orchard.mjs, dist/world/orchard-core.mjs, dist/world/supper-core.mjs, dist/world/regroup-core.mjs, dist/world/loft-core.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could a winter-to-spring thermometer card beside Dot’s Garden Book ask how many degrees warmed from -3 to +5?"
+    },
+    {
+      "topic_id": "mt_Gag_h98jWP",
+      "name": "Reading and writing numbers to 10,000,000",
+      "place": null,
+      "character": "Lucie and Bobbin",
+      "family": "M1-III",
+      "fit": 0,
+      "hard": [
+        "mt_JwP9QFv6gQ"
+      ],
+      "soft": [
+        "mt_EDgw64OmfA"
+      ],
+      "action": "No suitable walking-world player action: no stop reads, orders, or determines digit values in numbers up to 10,000,000.",
+      "reuse": "Unassigned. Ten-million-scale numbers belong in a Library representation (hard prerequisite mt_JwP9QFv6gQ needs support first).",
+      "source": "dist/world/orchard.mjs, dist/world/orchard-core.mjs, dist/world/supper-core.mjs, dist/world/regroup-core.mjs, dist/world/loft-core.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Should ten-million-scale place value stay behind the Library door in an atlas/archive-scale number tool?"
+    },
+    {
+      "topic_id": "mt_PsylzZ9lHW",
+      "name": "Fractions on a number line",
+      "place": null,
+      "character": "Bobbin and Lucie",
+      "family": "M1-IV",
+      "fit": 0,
+      "hard": [
+        "mt_Gag_h98jWP"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop places positive and negative integers, decimals, and fractions on one unified number line.",
+      "reuse": "Unassigned. Unified rational number-line representation is absent in /world/ (hard prerequisite mt_Gag_h98jWP needs support first).",
+      "source": "dist/world/orchard.mjs, dist/world/orchard-core.mjs, dist/world/supper-core.mjs, dist/world/regroup-core.mjs, dist/world/loft-core.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Should a Library zoomable number line host unified integer, decimal, and fraction placement in Act IV?"
+    }
+  ]
+}

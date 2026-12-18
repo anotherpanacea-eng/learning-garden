@@ -1,0 +1,201 @@
+{
+  "order": "TOPIC-TRIAGE-w05a-e1",
+  "fleet": "LG-103",
+  "pins": {
+    "main": "97e1a0ce87b039a7d97110b8d0218e3658389365",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "review": "Neon High LG-103 Wave 5 triage pass revised after Codex Astra 6.3 review. Candidate homes only. World fit, Library references, and human-listened/paper-only practice kept distinct. Hard chains traced against main (97e1a0ce) and Wave 4 (#738).",
+  "fit": "0 close reuse, 0 partial fit, 11 unassigned. Family is an authoring suggestion.",
+  "open_questions": [
+    "None of these 11 English topics have a live walking-world player action at 97e1a0ce: Lucie’s bookstall (bookstall.mjs at paris) checks historical source attribution (photo vs. dates vs. neither) rather than story retelling, book structure, note-taking, or formal/informal register.",
+    "Listening to Texts Read Aloud (mt_mLPEMpYb_R), retelling stories, and spoken register shifts require a real human listener; never infer spoken comprehension or oral fluency from a Hear-button click.",
+    "Candidate prompt for LG-104 review: at paris/cafe, pair one printed slip with two versions of the same Willowbank news — a friendly note to Pip versus a formal Gazette notice for Lucie — so the player compares register choices with a visible reader consequence."
+  ],
+  "rows": [
+    {
+      "topic_id": "mt_mLPEMpYb_R",
+      "name": "Listening to Texts Read Aloud",
+      "place": null,
+      "character": "Lucie and Pip",
+      "family": "E3-I",
+      "fit": 0,
+      "hard": [],
+      "soft": [],
+      "action": "No suitable walking-world player action: bookstall.mjs and dialogue-ui.mjs offer an optional device-local Hear button without interactive read-aloud comprehension discussion or human-listened Q&A. Needs a human listener.",
+      "reuse": "Unassigned. Reading/listening comprehension beyond independent decoding cannot be inferred from audio playback taps; pack-257 and pack-265 propose cafe story reads not yet built in /world/.",
+      "source": "dist/world/bookstall.mjs, dist/world/archive-core.mjs, dist/world/content/bookstall.json, dist/world/dialogue-ui.mjs, dist/world/loft-core.mjs, dist/world/paper-quay.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could a shared read-aloud card at the cafe pair spoken audio with a grown-up conversation prompt rather than a tap-only quiz?"
+    },
+    {
+      "topic_id": "mt_sSQlLOnAow",
+      "name": "Characters, settings, and events",
+      "place": null,
+      "character": "Lucie and Mira",
+      "family": "E3-I",
+      "fit": 0,
+      "hard": [
+        "mt_mLPEMpYb_R"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: bookstall.mjs tests source attribution on a Paris flood photograph and loft-core.mjs orders three stage cues (light, hat, bow), without asking the player to identify characters, settings, and major events or retell stories.",
+      "reuse": "Unassigned. Story-element identification and retelling are absent in /world/ (pack-261 proposes cafe story work; hard prerequisite mt_mLPEMpYb_R is unassigned and human-listened).",
+      "source": "dist/world/bookstall.mjs, dist/world/archive-core.mjs, dist/world/content/bookstall.json, dist/world/dialogue-ui.mjs, dist/world/loft-core.mjs, dist/world/paper-quay.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could Mira’s Story Loft or the cafe add a three-card who/where/what-happened retell frame with a human listener?"
+    },
+    {
+      "topic_id": "mt_aFvsj35QzC",
+      "name": "Main Topic of Informational Texts",
+      "place": null,
+      "character": "Lucie",
+      "family": "E3-II",
+      "fit": 0,
+      "hard": [
+        "mt_mLPEMpYb_R"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: bookstall.mjs checks single factual details against photo/dates/neither without asking the player to name the main topic of an informational passage or connect key details across it.",
+      "reuse": "Unassigned. Informational main-topic synthesis is absent in /world/ (pack-257 proposes cafe work; hard prerequisite mt_mLPEMpYb_R needs support first).",
+      "source": "dist/world/bookstall.mjs, dist/world/archive-core.mjs, dist/world/content/bookstall.json, dist/world/dialogue-ui.mjs, dist/world/loft-core.mjs, dist/world/paper-quay.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could Lucie’s archive desk pair a two-paragraph valley gazette clipping with a headline-and-key-detail matching check?"
+    },
+    {
+      "topic_id": "mt_VEwM7ClYYE",
+      "name": "Story Sequence and Central Message",
+      "place": null,
+      "character": "Mira and Lucie",
+      "family": "E3-II",
+      "fit": 0,
+      "hard": [
+        "mt_E5KC4AnRLW",
+        "mt_sSQlLOnAow"
+      ],
+      "soft": [
+        "mt_V-ldQp56bF",
+        "mt_aFvsj35QzC",
+        "mt_mLPEMpYb_R"
+      ],
+      "action": "No suitable walking-world player action: loft-core.mjs sequences three comic stage cues (light, hat, bow) rather than narrative story events and central message/moral across a story or linked non-fiction facts.",
+      "reuse": "Unassigned. Narrative event sequencing and central-message inference are absent in /world/ (hard prerequisites mt_E5KC4AnRLW and mt_sSQlLOnAow need support first).",
+      "source": "dist/world/bookstall.mjs, dist/world/archive-core.mjs, dist/world/content/bookstall.json, dist/world/dialogue-ui.mjs, dist/world/loft-core.mjs, dist/world/paper-quay.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Should Story Loft’s rehearsal board distinguish comedy cue order from retelling a full story’s sequence and central message?"
+    },
+    {
+      "topic_id": "mt_1KCwbGvm1F",
+      "name": "Understanding print",
+      "place": null,
+      "character": "Lucie and Pip",
+      "family": "E1-I",
+      "fit": 0,
+      "hard": [],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop explicitly teaches or checks left-to-right, top-to-bottom print directionality or page-by-page book concepts.",
+      "reuse": "Unassigned. Early concepts-of-print work is absent in /world/ (pack-257 candidate at cafe; best handled alongside real physical books with an adult).",
+      "source": "dist/world/bookstall.mjs, dist/world/archive-core.mjs, dist/world/content/bookstall.json, dist/world/dialogue-ui.mjs, dist/world/loft-core.mjs, dist/world/paper-quay.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Should Understanding print remain adult-guided with physical books rather than a screen-tap proxy?"
+    },
+    {
+      "topic_id": "mt_XeMZdf2Y9W",
+      "name": "Book Features and Author's Reasons",
+      "place": null,
+      "character": "Lucie",
+      "family": "E3-I",
+      "fit": 0,
+      "hard": [
+        "mt_1KCwbGvm1F"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: bookstall.mjs displays a single mounted photograph and two loose date cards rather than front cover, back cover, title page, or an author’s supporting reasons in an informational text.",
+      "reuse": "Unassigned. Book-part identification and author-reason analysis are absent in /world/ (hard prerequisite mt_1KCwbGvm1F is unassigned).",
+      "source": "dist/world/bookstall.mjs, dist/world/archive-core.mjs, dist/world/content/bookstall.json, dist/world/dialogue-ui.mjs, dist/world/loft-core.mjs, dist/world/paper-quay.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could Lucie’s bookstall let the player inspect a folded valley pamphlet’s cover, title page, and claim-reason slip?"
+    },
+    {
+      "topic_id": "mt_ZhUuT__i2H",
+      "name": "Non-Fiction Text Features",
+      "place": null,
+      "character": "Lucie",
+      "family": "E3-II",
+      "fit": 0,
+      "hard": [
+        "mt_XeMZdf2Y9W",
+        "mt_aFvsj35QzC"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop in /world/ uses a table of contents, headings, glossary, or index to locate non-fiction information.",
+      "reuse": "Unassigned. Non-fiction structural navigation is absent in /world/ (hard prerequisites mt_XeMZdf2Y9W and mt_aFvsj35QzC need support first).",
+      "source": "dist/world/bookstall.mjs, dist/world/archive-core.mjs, dist/world/content/bookstall.json, dist/world/dialogue-ui.mjs, dist/world/loft-core.mjs, dist/world/paper-quay.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could Lucie’s archive binder add clickable headings, contents, and a short glossary so players find a flood fact by structure rather than scanning linearly?"
+    },
+    {
+      "topic_id": "mt_sMAcZW6vWM",
+      "name": "Main Ideas & Note-Taking",
+      "place": null,
+      "character": "Lucie and Dot",
+      "family": "E3-III",
+      "fit": 0,
+      "hard": [
+        "mt_VEwM7ClYYE",
+        "mt_ZhUuT__i2H",
+        "mt_aFvsj35QzC"
+      ],
+      "soft": [
+        "mt_E5KC4AnRLW",
+        "mt_rQ2YJJi4uh"
+      ],
+      "action": "No suitable walking-world player action: bookstall.mjs bookmarks one of three visual details (boat, windows, rail) without summarizing multi-paragraph main ideas or recording structured notes/tables.",
+      "reuse": "Unassigned. Multi-paragraph note-taking and summary are absent in /world/ (hard prerequisites mt_VEwM7ClYYE, mt_ZhUuT__i2H, and mt_aFvsj35QzC need support first; pack-270 proposes paris notes).",
+      "source": "dist/world/bookstall.mjs, dist/world/archive-core.mjs, dist/world/content/bookstall.json, dist/world/dialogue-ui.mjs, dist/world/loft-core.mjs, dist/world/paper-quay.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could Lucie’s Gazette notebook ask the player to distill two short archive clips into a three-box note card before drafting a notice?"
+    },
+    {
+      "topic_id": "mt_86DyHo9zO3",
+      "name": "Formal and Informal English",
+      "place": null,
+      "character": "Lucie and Dot",
+      "family": "E2-III",
+      "fit": 0,
+      "hard": [],
+      "soft": [
+        "mt_4A7FYmvVhA",
+        "mt_NP101Zl-4g"
+      ],
+      "action": "No suitable walking-world player action: no stop compares formal versus informal English across audiences, purposes, and contexts (Library #post/register sits behind the Library door).",
+      "reuse": "Unassigned in /world/. Spoken register shifts also need human listening; pack-271 proposes register work at cafe.",
+      "source": "dist/world/bookstall.mjs, dist/world/archive-core.mjs, dist/world/content/bookstall.json, dist/world/dialogue-ui.mjs, dist/world/loft-core.mjs, dist/world/paper-quay.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could Lucie ask the player to pass the same valley news once as a cosy note to Pip and once as a formal Gazette bulletin?"
+    },
+    {
+      "topic_id": "mt_h3vmvQW5Wa",
+      "name": "Choosing Formal Vocabulary",
+      "place": null,
+      "character": "Lucie",
+      "family": "E2-III",
+      "fit": 0,
+      "hard": [
+        "mt_86DyHo9zO3"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop contrasts informal phrases with formal vocabulary choices (such as find out vs. discover) in context (Library #post/register is outside /world/).",
+      "reuse": "Unassigned in /world/. Hard prerequisite mt_86DyHo9zO3 needs support first.",
+      "source": "dist/world/bookstall.mjs, dist/world/archive-core.mjs, dist/world/content/bookstall.json, dist/world/dialogue-ui.mjs, dist/world/loft-core.mjs, dist/world/paper-quay.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Should formal-vocabulary swaps live on the same Gazette-vs-friend slip table as mt_86DyHo9zO3?"
+    },
+    {
+      "topic_id": "mt_S2fP8rUwrl",
+      "name": "Standard English",
+      "place": null,
+      "character": "Lucie",
+      "family": "E2-VI",
+      "fit": 0,
+      "hard": [
+        "mt_h3vmvQW5Wa"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop compares spoken versus written grammar/register or Standard English against dialect respect across real audiences (Library #post/register is separate).",
+      "reuse": "Unassigned in /world/. Retain dialect respect per docs/six-act-strands.md (E2-VI); spoken register requires a human listener (hard prerequisite mt_h3vmvQW5Wa needs support first).",
+      "source": "dist/world/bookstall.mjs, dist/world/archive-core.mjs, dist/world/content/bookstall.json, dist/world/dialogue-ui.mjs, dist/world/loft-core.mjs, dist/world/paper-quay.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "How should an Act IV-VI Gazette encounter model Standard English for public notices while explicitly respecting neighbours’ spoken dialect?"
+    }
+  ]
+}
