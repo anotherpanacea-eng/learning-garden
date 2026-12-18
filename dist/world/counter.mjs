@@ -1,8 +1,8 @@
 import {readContent, valley} from './core.mjs';
-import {scoop, move, serve, anotherTable} from './supper-core.mjs';
+import {scoop, move, serve, anotherTable, orderTable, addPlate, removePlate, movePuff, checkOrder} from './supper-core.mjs';
 import {colours, pitches, repeatPart, firstTangle} from './ribbon-core.mjs';
 import {attachRegroup} from './regroup.mjs';
-import {offers, guests as guestPlates, shift, adjust, ring as checkGuests} from './regroup-core.mjs';
+import {offers, guests as guestPlates, shift, adjust, ring as checkGuests, bake, tray as pileOf} from './regroup-core.mjs';
 import {attachBow} from './bow.mjs';
 
 const byId = id => document.getElementById(id);
@@ -14,6 +14,12 @@ const notes = part => part.map(c => c || 'empty').join(', ');
 const group = line => line.join(' + ') + ' = ' + line.reduce((sum, n) => sum + n, 0);
 const onePuff = n => n + (n === 1 ? ' puff' : ' puffs');
 const dishes = n => n + (n === 1 ? ' plate' : ' plates');
+const named = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight'];
+const spoken = n => named[n] ?? String(n);
+const upper = s => s[0].toUpperCase() + s.slice(1);
+const make = (tag, props) => Object.assign(document.createElement(tag), props);
+const heap = n => '<span class=order-puffs aria-hidden=true>' + puff.repeat(n) + '</span>';
+const onDish = n => '<i class=dish>' + puff.repeat(n) + '</i>';
 
 function loadCounter(kitchen) {
   const path = kitchen ? './content/supper.json' : './content/ribbons.json';
@@ -39,7 +45,7 @@ export function attachCounter(round, farms, refresh, audio, openBirthday) {
   const model = byId('play-part');
   let sourcePlate, phrase, afterSupper, tableServed = false;
   const welcome = () => kitchen && typeof afterSupper === 'function';
-  let served;
+  let served, game = null, orderReady = false;
   const ember = attachRegroup({puff, bell, onePuff, play: startPuzzle, leave: leavePuzzle,
     replace: replaceBatch, ring: ringPuzzle, text});
   const locked = () => welcome() && tableServed && !ember.state;
@@ -52,9 +58,33 @@ export function attachCounter(round, farms, refresh, audio, openBirthday) {
   tables.id = 'supper-tables';
   gathering.append(tableTitle, tables);
   view.prepend(gathering);
+  // Ember's order (679b): a nested view of six loose puffs, kept apart from the served table.
+  const orderOpen = make('button', {id: 'ember-order-open', type: 'button', hidden: true});
+  next.after(orderOpen);
+  const sheet = make('section', {id: 'ember-order', hidden: true});
+  sheet.setAttribute('aria-labelledby', 'ember-order-title');
+  sheet.innerHTML = '<div id=ember-order-head><h2 id=ember-order-title></h2>' +
+    '<div id=ember-order-ask><span id=ember-order-hint aria-hidden=true></span><p id=ember-order-card tabindex=-1></p></div>' +
+    '<button id=ember-order-close type=button>✕</button></div>' +
+    '<div id=ember-order-board><button id=ember-order-pile type=button></button><div id=ember-order-plates role=group></div></div>' +
+    '<div id=ember-order-tools><button id=ember-order-remove type=button></button><button id=ember-order-add type=button></button>' +
+    '<button id=ember-order-show type=button></button><button id=ember-order-ring type=button></button></div>' +
+    '<p id=ember-order-reply role=status aria-atomic=true></p>' +
+    '<div id=ember-order-tables hidden><div></div><p><span></span> <strong id=ember-order-total></strong></p></div>' +
+    '<div id=ember-order-end><button id=ember-order-next type=button hidden></button><button id=ember-order-bake type=button hidden></button>' +
+    '<div id=ember-order-gift role=group aria-labelledby=ember-order-who hidden><span id=ember-order-who></span>' +
+    '<button type=button data-who=pip>Pip</button><button type=button data-who=ember>Ember</button></div>' +
+    '<p id=ember-order-thanks role=status hidden></p></div>' +
+    '<dialog id=ember-order-demo aria-labelledby=ember-order-demo-title><h2 id=ember-order-demo-title></h2><p></p>' +
+    '<p class=order-total></p><ul></ul><button id=ember-order-demo-close type=button></button></dialog>';
+  byId('counter-work').after(sheet);
+  const piece = id => byId('ember-order-' + id);
+  const [orderCard, pileButton, platesBox, addButton, dropButton, showButton, orderRing, orderReply, orderTables,
+    laterButton, bakeButton, giftBox, thanks, demo] = ['card', 'pile', 'plates', 'add', 'remove', 'show', 'ring',
+    'reply', 'tables', 'next', 'bake', 'gift', 'thanks', 'demo'].map(piece);
   const birthday = byId('birthday-open');
   birthday.onclick = e => {
-    if (!stage || !kitchen || welcome() || example || drag || ember.state) return;
+    if (!stage || !kitchen || welcome() || example || drag || ember.state || game) return;
     interrupt();
     openBirthday(e);
   };
@@ -74,7 +104,7 @@ export function attachCounter(round, farms, refresh, audio, openBirthday) {
   go.before(together);
   const words = (text, values) => text.replace(/\{(\w+)\}/g, (_, key) => values[key]);
   function showGathering() {
-    gathering.hidden = !welcome() || Boolean(example || ember.state);
+    gathering.hidden = !welcome() || Boolean(example || ember.state || game);
     together.hidden = !welcome() || Boolean(example) || tableServed;
     if (!welcome()) return;
     together.textContent = pack.welcome.together;
@@ -156,7 +186,7 @@ export function attachCounter(round, farms, refresh, audio, openBirthday) {
   }
   function showMemory() {
     const saved = last();
-    memory.hidden = Boolean(welcome() || example || ember.state || !saved);
+    memory.hidden = Boolean(welcome() || example || ember.state || game || !saved);
     if (memory.hidden) return;
     memory.textContent = kitchen ? saved.guests + ' × ' + saved.bites : 'Replay';
     memory.setAttribute('aria-label', kitchen ? 'Last table, ' + dishes(saved.guests) + ' of ' + saved.bites : 'Replay saved ribbons');
@@ -176,6 +206,9 @@ export function attachCounter(round, farms, refresh, audio, openBirthday) {
     ember.stop();
     served = null;
     go.hidden = false;
+    orderReady = false;
+    orderOpen.hidden = true;
+    closeOrder();
   }
   function fresh() {
     interrupt();
@@ -269,8 +302,12 @@ export function attachCounter(round, farms, refresh, audio, openBirthday) {
     release();
     clearSource();
     const puzzle = ember.state;
-    ember.offer.hidden = Boolean(!served || example || puzzle);
-    go.hidden = Boolean(puzzle);
+    ember.offer.hidden = Boolean(!served || example || puzzle || game);
+    go.hidden = Boolean(puzzle || (game && !example));
+    orderOpen.hidden = !orderReady || Boolean(example || puzzle || game);
+    if (kitchen) orderOpen.replaceChildren(make('span', {innerHTML: puff}), pack.challenge.offer);
+    sheet.hidden = !game || Boolean(example);
+    if (game && !example) drawOrder();
     showMemory();
     drawTools();
     text();
@@ -278,7 +315,7 @@ export function attachCounter(round, farms, refresh, audio, openBirthday) {
     next.hidden = Boolean(example) || welcome() && !tableServed;
     next.textContent = welcome() ? (round.story?.tables >= 6 ? pack.welcome.finish : pack.welcome.next) : 'Next';
     go.disabled = welcome() && tableServed && !example;
-    birthday.hidden = !kitchen || welcome() || Boolean(example || puzzle);
+    birthday.hidden = !kitchen || welcome() || Boolean(example || puzzle || game);
     bowOpen.hidden = kitchen || Boolean(example);
     tune.hidden = kitchen || Boolean(example);
     tune.textContent = composing ? 'Puzzle' : 'My tune';
@@ -305,9 +342,15 @@ export function attachCounter(round, farms, refresh, audio, openBirthday) {
         dot.textContent = ' · ';
         title.append(dot);
       }
-      title.append(onePuff(bites) + ' each');
-      sample.innerHTML = puff.repeat(bites);
-      sample.setAttribute('aria-label', dishes(guests) + ', ' + onePuff(bites) + ' each');
+      if (game && !example) {
+        title.textContent = onePuff(guests * bites);
+        sample.hidden = true;
+        sample.removeAttribute('aria-label');
+      } else {
+        title.append(onePuff(bites) + ' each');
+        sample.innerHTML = puff.repeat(bites);
+        sample.setAttribute('aria-label', dishes(guests) + ', ' + onePuff(bites) + ' each');
+      }
       targets.setAttribute('aria-label', (replay() ? tag + ', ' : 'Place puffs on ') + dishes(guests));
       if (example) go.textContent = teaching() ? 'Move one' : 'Done';
       else go.innerHTML = bell + 'Ring';
@@ -575,6 +618,8 @@ export function attachCounter(round, farms, refresh, audio, openBirthday) {
         served = {next: goal, plates: [...draft]};
         ember.offer.hidden = false;
       }
+      orderReady = guests === 3 && bites === 2;
+      orderOpen.hidden = !orderReady;
       if (welcome()) {
         showGathering();
         next.hidden = false;
@@ -595,9 +640,193 @@ export function attachCounter(round, farms, refresh, audio, openBirthday) {
     text(words(message, {bites, plate, given: row[0]}) + extra, result, row);
     audio.playSound(result === 'served' ? 830 : 380, result === 'served' ? 990 : 140, .35);
   }
+  // Ember's order: a pile and plates over six puffs. Nothing here is saved or credited.
+  const newGame = (card, done) => ({card, done, table: orderTable(), source: null, fuller: [],
+    reply: {words: pack.challenge.start, result: ''}, baked: false, gift: null});
+  function drawOrder() {
+    const c = pack.challenge, card = c.cards[game.card], t = game.table, plates = guestPlates(t);
+    const done = Boolean(game.done[game.card]), both = done && game.card === 1;
+    piece('title').textContent = c.title + ' · ' + 'AB'[game.card];
+    piece('close').setAttribute('aria-label', c.close);
+    orderCard.textContent = card.text;
+    piece('hint').innerHTML = card.each ? onDish(card.each) + '<span>× ?</span>' : '<i class=dish>?</i>'.repeat(card.plates);
+    pileButton.innerHTML = heap(pileOf(t)) + '<span>' + c.pile + ' · ' + pileOf(t) + '</span>';
+    pileButton.setAttribute('aria-label', c.pile + ', ' + onePuff(pileOf(t)));
+    pileButton.setAttribute('aria-pressed', String(game.source === t.guests));
+    pileButton.disabled = done;
+    platesBox.setAttribute('aria-label', dishes(plates.length));
+    while (platesBox.children.length > plates.length) platesBox.lastElementChild.remove();
+    plates.forEach((n, i) => {
+      const b = platesBox.children[i] ?? platesBox.appendChild(make('button', {type: 'button'}));
+      b.dataset.index = i;
+      b.dataset.fuller = String(Boolean(game.fuller[i]));
+      b.disabled = done;
+      b.setAttribute('aria-label', 'Plate ' + (i + 1) + ', ' + onePuff(n));
+      b.setAttribute('aria-pressed', String(game.source === i));
+      b.innerHTML = '<b>' + n + '</b>' + heap(n);
+    });
+    addButton.innerHTML = '+<i class=dish></i>';
+    addButton.setAttribute('aria-label', c.add);
+    addButton.disabled = done || t.guests >= 6;
+    dropButton.innerHTML = '−<i class=dish></i>';
+    dropButton.setAttribute('aria-label', c.remove);
+    dropButton.disabled = done || t.guests <= 1;
+    showButton.textContent = c.show;
+    orderRing.innerHTML = bell + c.ring;
+    orderRing.disabled = done;
+    piece('tools').hidden = both;
+    orderReply.dataset.result = game.reply.result;
+    orderReply.textContent = game.reply.words;
+    laterButton.textContent = c.next;
+    laterButton.hidden = !done || game.card === 1;
+    orderTables.hidden = !both;
+    if (both) {
+      orderTables.firstElementChild.replaceChildren(...game.done.map(row => {
+        const figure = make('figure', {innerHTML: '<div aria-hidden=true>' + row.map(onDish).join('') + '</div><figcaption></figcaption>'});
+        figure.setAttribute('aria-label', dishes(row.length) + ', ' + onePuff(row[0]) + ' each');
+        figure.lastChild.textContent = row.length + ' × ' + row[0];
+        return figure;
+      }));
+      orderTables.querySelector('p > span').textContent = c.both;
+      piece('total').textContent = onePuff(game.done[0].reduce((sum, n) => sum + n, 0));
+    }
+    bakeButton.innerHTML = puff + c.bake;
+    bakeButton.hidden = !both || game.baked;
+    piece('who').textContent = c.who;
+    giftBox.hidden = !game.baked || Boolean(game.gift);
+    thanks.hidden = !game.gift;
+  }
+  function say(words, result) {
+    game.reply = {words, result};
+    drawOrder();
+  }
+  // Tap or Enter on a dish with puffs, then on where one goes.
+  function pick(i) {
+    if (!game || game.done[game.card]) return;
+    const from = game.source;
+    game.source = null;
+    if (from == null) {
+      if (!game.table.dishes[i]) return say(pack.challenge.empty, '');
+      game.source = i;
+      audio.playSound(410);
+      return say(pack.challenge.pick, 'pick');
+    }
+    if (from !== i) {
+      game.table = movePuff(game.table, from, i);
+      game.fuller = [];
+      audio.playSound(340, 690, .23);
+    }
+    say('', '');
+  }
+  function resize(change) {
+    if (!game || game.done[game.card]) return;
+    const after = change(game.table);
+    if (after === game.table) return;
+    Object.assign(game, {table: after, source: null, fuller: []});
+    audio.playSound(change === addPlate ? 560 : 320);
+    say('', '');
+    const used = change === addPlate ? addButton : dropButton;
+    if (used.disabled) (used === addButton ? dropButton : addButton).focus();
+  }
+  // The bell names only what is on the table. It never fixes or fills anything.
+  function ringOrder() {
+    if (!game || game.done[game.card]) return;
+    const c = pack.challenge, card = c.cards[game.card], plates = guestPlates(game.table);
+    const result = checkOrder(game.table, card), most = Math.max(...plates);
+    game.source = null;
+    game.fuller = result === 'uneven' ? plates.map(n => n === most) : [];
+    if (result === 'served') game.done[game.card] = plates;
+    say(result === 'served' ? pack.served : card[result] ?? c[result], result);
+    audio.playSound(result === 'served' ? 830 : 380, result === 'served' ? 990 : 140, .35);
+    if (result === 'served') (game.card ? bakeButton : laterButton).focus();
+  }
+  // Eight puffs on their own tray; the six-puff table is untouched.
+  function showMe() {
+    if (!game) return;
+    const c = pack.challenge, card = c.cards[game.card];
+    const row = card.each ? Array(8 / card.each).fill(card.each) : Array(card.plates).fill(8 / card.plates);
+    const [heading, line, total, list, back] = demo.children;
+    heading.textContent = c.show;
+    line.textContent = card.show;
+    total.textContent = onePuff(8);
+    list.replaceChildren(...row.map((n, i) => {
+      const item = make('li', {innerHTML: onDish(n)});
+      item.setAttribute('aria-label', 'Plate ' + (i + 1) + ', ' + onePuff(n));
+      return item;
+    }));
+    back.textContent = c.mine;
+    demo.showModal();
+    back.focus();
+  }
+  function orderWords() {
+    const plates = guestPlates(game.table), pile = pileOf(game.table);
+    return [title.textContent + '.', pack.challenge.cards[game.card].text,
+      upper(spoken(plates.length)) + (plates.length === 1 ? ' plate.' : ' plates.'),
+      upper(plates.map(spoken).join(', ')) + '.',
+      pile ? upper(spoken(pile)) + ' in the pile.' : 'The pile is empty.',
+      game.reply.words, game.gift && pack.challenge.thanks[game.gift]].filter(Boolean).join(' ');
+  }
+  function openOrder() {
+    if (!stage || !orderReady || example || game || ember.state) return;
+    interrupt();
+    game = newGame(0, []);
+    render();
+    orderCard.focus();
+    audio.playSound(480, 640);
+  }
+  function closeOrder() {
+    game = null;
+    sheet.hidden = true;
+    if (demo.open) demo.close();
+  }
+  function leaveOrder() {
+    if (!game) return;
+    closeOrder();
+    render();
+    orderOpen.focus();
+  }
+  orderOpen.addEventListener('click', openOrder);
+  piece('close').addEventListener('click', leaveOrder);
+  pileButton.addEventListener('click', () => game && pick(game.table.guests));
+  platesBox.addEventListener('click', e => {
+    const b = e.target.closest('button');
+    if (b) pick(Number(b.dataset.index));
+  });
+  addButton.addEventListener('click', () => resize(addPlate));
+  dropButton.addEventListener('click', () => resize(removePlate));
+  showButton.addEventListener('click', showMe);
+  orderRing.addEventListener('click', ringOrder);
+  laterButton.addEventListener('click', () => {
+    if (!game?.done[0] || game.card) return;
+    game = newGame(1, game.done);
+    drawOrder();
+    orderCard.focus();
+    audio.playSound(520, 700);
+  });
+  bakeButton.addEventListener('click', () => {
+    if (!game?.done[1] || game.baked) return;
+    game.baked = true;
+    game.table = bake(game.table);
+    drawOrder();
+    giftBox.querySelector('button').focus();
+    audio.playSound(600, 880, .3);
+  });
+  giftBox.addEventListener('click', e => {
+    const who = e.target.closest('button')?.dataset.who;
+    if (!who || !game?.baked || game.gift) return;
+    game.gift = who;
+    game.table = {...game.table, dishes: [...guestPlates(game.table), 0]};
+    thanks.dataset.who = who;
+    thanks.replaceChildren(stage.giftPortrait(who), pack.challenge.thanks[who]);
+    drawOrder();
+    piece('close').focus();
+    audio.playSound(720, 990, .3);
+  });
+  piece('demo-close').addEventListener('click', () => demo.close());
+  demo.addEventListener('close', () => { if (game) showButton.focus(); });
   // The original draft and its saved order stay on the other table.
   function startPuzzle() {
-    if (!served || example || ember.state) return;
+    if (!served || example || ember.state || game) return;
     interrupt();
     served.whiskers = draft.map((_, i) => stage.hasCream(i));
     seat(served.next.guests, -1);
@@ -720,7 +949,7 @@ export function attachCounter(round, farms, refresh, audio, openBirthday) {
     audio.playSound(480);
   });
   memory.addEventListener('click', () => {
-    if (!last() || welcome() || example || ember.state) return;
+    if (!last() || welcome() || example || ember.state || game) return;
     example = 'saved';
     render();
     help.focus({preventScroll: true});
@@ -772,6 +1001,7 @@ export function attachCounter(round, farms, refresh, audio, openBirthday) {
     audio.playSound(520, 700);
   });
   hear.addEventListener('click', () => {
+    if (game && !example) return audio.speak(orderWords());
     const state = Array.from(targets.children, b => b.getAttribute('aria-label')).join('. ');
     const answer = kitchen ? reply.textContent.replace('×', 'times').replaceAll('=', 'equals').replaceAll('+', 'plus') : reply.textContent;
     const instruction = directions.textContent;
@@ -801,6 +1031,7 @@ export function attachCounter(round, farms, refresh, audio, openBirthday) {
   dialog.addEventListener('cancel', e => {
     e.preventDefault();
     if (stage && example) leaveExample();
+    else if (game) leaveOrder();
     else close();
   });
   async function open(id, onSupper) {
