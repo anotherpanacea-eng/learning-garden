@@ -5,7 +5,7 @@
     "main": "41d90bbba669d38938bc3ff12a79d2aacab2fc6a",
     "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
   },
-  "review": "Neon High with Codex review. Fit describes current Willowbank actions. Library resources and paper trials are listed separately from playable world matches. Prerequisites inform teaching, never access.",
+  "review": "Neon High with Codex review. Fit describes current world play. Families suggest possible acts. Within an act, teach prerequisites first. A topic listed here may still lack teaching support. Keep play open.",
   "fit": "0 close reuse, 2 partial fit, 10 unassigned. Families are suggestions.",
   "open_questions": [
     "Can a player predict who loses a shadow when Wick is lifted, then show why?"
@@ -25,7 +25,8 @@
       "action": "Players choose notes for Ember to echo. They never use the tune to send a message across a distance.",
       "reuse": "Propose a ferry signal bench where learners send simple light flashes or sound calls across water.",
       "source": "dist/world/storm-song.mjs, dist/world/content/first-page.json",
-      "question": "Should ferry signals combine lantern flashes and bell calls, or focus on one mode?"
+      "question": "Should ferry signals combine lantern flashes and bell calls, or focus on one mode?",
+      "chain": "All prerequisites triaged, teaching unverified"
     },
     {
       "topic_id": "mt_4i-FKXDDXh",
@@ -41,21 +42,23 @@
       "action": "Players move a lit lamp but cannot switch it off to test what stays visible in darkness.",
       "reuse": "Propose a shuttered lantern nook at woods comparing unlit objects in darkness against glowing sources.",
       "source": "dist/world/shadow.mjs, dist/world/shadow-core.mjs",
-      "question": "Should the dark nook live at woods as its own scene or share farm's lamp stage?"
+      "question": "Should the dark nook live at woods as its own scene or share farm's lamp stage?",
+      "chain": "All prerequisites triaged, teaching unverified"
     },
     {
       "topic_id": "mt_YPSx5pbpVl",
       "name": "Light & Sound Vocabulary",
       "place": null,
       "character": "Ember",
-      "family": "S6-II",
+      "family": "S6-I",
       "fit": 0,
       "hard": [],
       "soft": [],
       "action": "The storm song names three pitches. Players cannot try words such as reflect and absorb against contrasting materials.",
       "reuse": "Defer a standalone vocabulary drill. Pair each term with a live contrast inside its matching bench.",
       "source": "dist/world/storm-song.mjs, dist/world/content/first-page.json",
-      "question": null
+      "question": null,
+      "chain": "No hard prerequisites"
     },
     {
       "topic_id": "mt_VBl1T1sFCM",
@@ -72,14 +75,15 @@
       "action": "Ember echoes notes and Bramble’s ribbons play tones. Neither shows the source vibrating.",
       "reuse": "Propose a mill bench where plucking bands and damping a drum link visible vibration to sound.",
       "source": "dist/world/storm-song.mjs, dist/world/ribbon-core.mjs, dist/world/counter.mjs",
-      "question": "Could one mill instrument bench teach both vibration basics and strike-strength volume together?"
+      "question": "Could one mill instrument bench teach both vibration basics and strike-strength volume together?",
+      "chain": "All prerequisites triaged, teaching unverified"
     },
     {
       "topic_id": "mt_Oru08pKlxd",
       "name": "How Shadows Form",
       "place": "farm",
       "character": "Wick",
-      "family": "S6-I",
+      "family": "S6-II",
       "fit": 1,
       "hard": [
         "mt_4i-FKXDDXh",
@@ -90,7 +94,8 @@
       "action": "Lift Wick and light gets through. Put Wick back and a shadow returns. Players can move the lamp sideways but cannot vary shadow size.",
       "reuse": "Extend farm's shadow stage with closer or farther lamp positions and opaque, translucent, and clear cutouts.",
       "source": "dist/world/shadow.mjs, dist/world/shadow-core.mjs",
-      "question": "Should farm's shadow stage add distance sliders and material swaps, or keep Wick's stage simple?"
+      "question": "Should farm's shadow stage add distance sliders and material swaps, or keep Wick's stage simple?",
+      "chain": "All prerequisites triaged, teaching unverified"
     },
     {
       "topic_id": "mt_3yuqKww2tU",
@@ -104,9 +109,10 @@
       ],
       "soft": [],
       "action": "The Library’s Shadow Yard uses sunlight to estimate height. It does not address eye protection.",
-      "reuse": "Leave eye protection in the Library pending a separate safety and source review.",
+      "reuse": "Leave unassigned pending a separate source and safety review.",
       "source": "dist/shadow-yard-content.mjs",
-      "question": null
+      "question": null,
+      "chain": "All prerequisites triaged, teaching unverified"
     },
     {
       "topic_id": "mt_gLy3ZgZWiN",
@@ -123,7 +129,8 @@
       "action": "Wick blocks light from a lamp. Players cannot turn the light with a mirror or compare reflective surfaces.",
       "reuse": "Propose a marsh lantern table testing how mirrors, tin, wood, and cloth bounce an aimed beam.",
       "source": "dist/world/shadow.mjs, dist/world/shadow-core.mjs",
-      "question": "Should reflection stay a surface-comparison bench at marsh, or include angled mirror redirection puzzles?"
+      "question": "Should reflection stay a surface-comparison bench at marsh, or include angled mirror redirection puzzles?",
+      "chain": "All prerequisites triaged, teaching unverified"
     },
     {
       "topic_id": "mt_KTSoXcO7OL",
@@ -140,7 +147,8 @@
       "action": "Players choose low, middle and high notes for Ember to echo. They cannot change a physical property to alter pitch.",
       "reuse": "Extend Bramble's ribbon rack or Ember's stage so changing length or tension drives audible pitch shifts.",
       "source": "dist/world/storm-song.mjs, dist/world/content/first-page.json, dist/world/ribbon-core.mjs, dist/world/counter.mjs",
-      "question": "Should tunable length or tension extend Ember's farm song or move onto Bramble's ribbon bench?"
+      "question": "Should tunable length or tension extend Ember's farm song or move onto Bramble's ribbon bench?",
+      "chain": "All prerequisites triaged, teaching unverified"
     },
     {
       "topic_id": "mt_Pau0aqLNgp",
@@ -156,7 +164,8 @@
       "action": "The dragons echo a tune from fixed positions. Players cannot step away and compare loudness.",
       "reuse": "Propose a ferry walk where moving near, mid, and far from a dock bell compares loudness.",
       "source": "dist/world/storm-song.mjs, dist/world/ribbon-core.mjs, dist/world/counter.mjs",
-      "question": "Should distance fading pair visual sound rings with audio so muted devices can still play?"
+      "question": "Should distance fading pair visual sound rings with audio so muted devices can still play?",
+      "chain": "All prerequisites triaged, teaching unverified"
     },
     {
       "topic_id": "mt_ydtcIBwHB9",
@@ -173,7 +182,8 @@
       "action": "The song and ribbons play notes. Players cannot change the material between a sound source and a listener.",
       "reuse": "Propose a mill or ferry listening post comparing one steady tap through wood, water, and open air.",
       "source": "dist/world/storm-song.mjs, dist/world/ribbon-core.mjs, dist/world/counter.mjs",
-      "question": null
+      "question": null,
+      "chain": "All prerequisites triaged, teaching unverified"
     },
     {
       "topic_id": "mt__00ZSLnB7p",
@@ -190,14 +200,15 @@
       "action": "The dragons let players vary pitch. There is no corresponding control for the strength of a vibration.",
       "reuse": "Propose a mill drum control where gentle versus firm strikes show wider swings alongside louder sound.",
       "source": "dist/world/storm-song.mjs, dist/world/ribbon-core.mjs, dist/world/counter.mjs",
-      "question": null
+      "question": null,
+      "chain": "All prerequisites triaged, teaching unverified"
     },
     {
       "topic_id": "mt_6w2g7aoPgz",
       "name": "How We See Objects",
       "place": null,
       "character": "Café host",
-      "family": "S6-II",
+      "family": "S6-III",
       "fit": 0,
       "hard": [
         "mt_gLy3ZgZWiN",
@@ -209,7 +220,8 @@
       "action": "Players can block light on its way to Wick’s screen. They cannot trace reflected light from an object to an eye.",
       "reuse": "Propose a cafe dark-box puzzle where learners place light arrows from lamp to object to eye.",
       "source": "dist/world/shadow.mjs, dist/world/shadow-core.mjs",
-      "question": "Could a proposed mirror activity also let a player trace light from an object to an eye?"
+      "question": "Could a proposed mirror activity also let a player trace light from an object to an eye?",
+      "chain": "All prerequisites triaged, teaching unverified"
     }
   ]
 }

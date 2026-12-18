@@ -5,7 +5,7 @@
     "main": "41d90bbba669d38938bc3ff12a79d2aacab2fc6a",
     "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
   },
-  "review": "Neon High with Codex review. Fit describes current Willowbank actions. Library resources and paper trials are listed separately from playable world matches. Prerequisites inform teaching, never access.",
+  "review": "Neon High with Codex review. Fit describes current world play. Families suggest possible acts. Within an act, teach prerequisites first. A topic listed here may still lack teaching support. Keep play open.",
   "fit": "0 close reuse, 0 partial fit, 4 unassigned. Families are suggestions.",
   "open_questions": [
     "Which prompt can a parent use with paper while keeping the child’s work off the device?"
@@ -23,7 +23,8 @@
       "action": "Prop Box pairs lowercase letters with spoken sounds. Picking a letter reveals nothing about how the player holds a pencil.",
       "reuse": "Defer from the app. Posture and pencil grip need human observation via an optional paper card.",
       "source": "dist/word-room-content.mjs",
-      "question": "Should these paper-observed E1-I writing skills live only as optional printable parent cards outside the app?"
+      "question": "Should these paper-observed E1-I writing skills live only as optional printable parent cards outside the app?",
+      "chain": "No hard prerequisites"
     },
     {
       "topic_id": "mt_H7DquwQi_F",
@@ -39,7 +40,8 @@
       "action": "The Library’s Line Table lets players move line breaks in supplied verse. Players do not form capital letters.",
       "reuse": "Defer digital drawing. Propose an optional paper copy sheet for writing capital titles with adult guidance.",
       "source": "dist/poem-lines-content.mjs",
-      "question": null
+      "question": null,
+      "chain": "All prerequisites triaged, teaching unverified"
     },
     {
       "topic_id": "mt_DMvKfP4uGC",
@@ -55,7 +57,8 @@
       "action": "Prop Box groups letters for blending sounds. Handwriting groups letters by shared strokes instead.",
       "reuse": "Keep off screen. Propose an optional paper guide regrouping familiar lowercase letters by shared starting strokes.",
       "source": "dist/word-room-content.mjs",
-      "question": "Which handwriting curriculum's starting-stroke families should optional lowercase paper guides follow?"
+      "question": "Which handwriting curriculum's starting-stroke families should optional lowercase paper guides follow?",
+      "chain": "All prerequisites triaged, teaching unverified"
     },
     {
       "topic_id": "mt_oAK9GXSfqV",
@@ -71,7 +74,8 @@
       "action": "Paris bookstall lets players inspect photo hotspots (boat, windows, rail), open slips, and read date cards. The activity omits writing digits 0-9.",
       "reuse": "Skip screen tracing. Propose an optional paper bookstall slip for handwriting digits 0-9 with adult observation.",
       "source": "dist/world/content/bookstall.json",
-      "question": null
+      "question": null,
+      "chain": "No hard prerequisites"
     }
   ]
 }

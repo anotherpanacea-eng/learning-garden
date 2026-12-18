@@ -5,7 +5,7 @@
     "main": "41d90bbba669d38938bc3ff12a79d2aacab2fc6a",
     "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
   },
-  "review": "Neon High with Codex review. Fit describes current Willowbank actions. Library resources and paper trials are listed separately from playable world matches. Prerequisites inform teaching, never access.",
+  "review": "Neon High with Codex review. Fit describes current world play. Families suggest possible acts. Within an act, teach prerequisites first. A topic listed here may still lack teaching support. Keep play open.",
   "fit": "0 close reuse, 0 partial fit, 15 unassigned. Families are suggestions.",
   "open_questions": [
     "Will a player who pairs suns with moons change bags when only the moon count changes?"
@@ -25,7 +25,8 @@
       "action": "The Library bags give each position an equal chance. A bag with more suns still uses a fair draw.",
       "reuse": "Try a spinner with two equal sectors, then enlarge one sector. Ask which colour Pip would choose.",
       "source": "dist/chance-line-content.mjs, dist/chance-line-core.mjs",
-      "question": "Can Pip give both colours the same chance by changing the sector sizes?"
+      "question": "Can Pip give both colours the same chance by changing the sector sizes?",
+      "chain": "All prerequisites triaged, teaching unverified"
     },
     {
       "topic_id": "mt_iFFKZd-Vgv",
@@ -39,7 +40,8 @@
       "action": "Chance Line names unlikely, even and likely shares. Its questions stay within counter bags.",
       "reuse": "Propose an event mat with Pip matching everyday scenarios to impossible, unlikely, even, likely, and certain.",
       "source": "dist/chance-line-content.mjs, dist/chance-line-core.mjs",
-      "question": "Should everyday chance cards avoid household-dependent routines so likelihood labels stay clear for every child?"
+      "question": "Should everyday chance cards avoid household-dependent routines so likelihood labels stay clear for every child?",
+      "chain": "No hard prerequisites"
     },
     {
       "topic_id": "mt_UcGn2hjhYU",
@@ -55,7 +57,8 @@
       "action": "Players can pin one bag at a time and compare two shares. They never order three events together.",
       "reuse": "Give Pip three bags to arrange from least to most likely to yield a sun.",
       "source": "dist/chance-line-content.mjs, dist/chance-line-core.mjs",
-      "question": null
+      "question": null,
+      "chain": "All prerequisites triaged, teaching unverified"
     },
     {
       "topic_id": "mt_-c4Ca_nBzX",
@@ -74,7 +77,8 @@
       "action": "The Library asks for the chance of one sun among four counters. It supplies the fraction choices.",
       "reuse": "Propose varied token jars with Pip so learners write single favorable outcomes as unit fractions.",
       "source": "dist/chance-line-content.mjs, dist/chance-line-core.mjs",
-      "question": "Should unit-fraction probability wait until learners meet equal-part fractions in an earlier act?"
+      "question": "Can the player use a unit fraction to explain why one sun among four counters gives a one-quarter chance?",
+      "chain": "Untriaged prerequisites in full chain: mt_zuKAX6lcYR"
     },
     {
       "topic_id": "mt_J4j7d3iAfg",
@@ -92,7 +96,8 @@
       "action": "In Seed Stall the player can predict and try up to three runs of six replacement draws. The experiment length is fixed.",
       "reuse": "Propose a Pip experiment bench with coins, spinners, and flexible trial lengths beyond six-seed runs.",
       "source": "dist/seed-stall-core.mjs",
-      "question": "Should Pip's first world experiments keep replacement draws before introducing draws without replacement?"
+      "question": "Should Pip's first world experiments keep replacement draws before introducing draws without replacement?",
+      "chain": "All prerequisites triaged, teaching unverified"
     },
     {
       "topic_id": "mt_Zt30Gxi-qp",
@@ -109,7 +114,8 @@
       "action": "Library bags use two marks and fixed counts. Players cannot construct a sample space with several colours.",
       "reuse": "Propose custom bags with Pip where learners count favorable and total tokens to calculate simple probabilities.",
       "source": "dist/chance-line-content.mjs, dist/chance-line-core.mjs",
-      "question": null
+      "question": null,
+      "chain": "Untriaged prerequisites in full chain: mt_zuKAX6lcYR"
     },
     {
       "topic_id": "mt_-bMnJcPJy8",
@@ -126,7 +132,8 @@
       "action": "Seed Stall counts six draws per run. Chance Line marks a theoretical share. Neither plots a running proportion alongside that share.",
       "reuse": "Let Pip chart the observed share beside a fixed prediction. Include runs that move away from it.",
       "source": "dist/seed-stall-core.mjs, dist/chance-line-content.mjs",
-      "question": "Which batch sizes best contrast noisy short runs with steadier long-run proportions for learners?"
+      "question": "Which batch sizes best contrast noisy short runs with steadier long-run proportions for learners?",
+      "chain": "Untriaged prerequisites in full chain: mt_zuKAX6lcYR"
     },
     {
       "topic_id": "mt_3fwYu7imd4",
@@ -144,7 +151,8 @@
       "action": "Chance Line names the chance of each mark in a two-mark bag. The player never has to complete a probability distribution.",
       "reuse": "Propose three-token bags with Pip where learners assign each share and check all shares total one.",
       "source": "dist/chance-line-content.mjs, dist/chance-line-core.mjs",
-      "question": null
+      "question": null,
+      "chain": "Untriaged prerequisites in full chain: mt_zuKAX6lcYR"
     },
     {
       "topic_id": "mt_t0g2SlP404",
@@ -162,7 +170,8 @@
       "action": "Library pins mark twelfths between zero and one. There is no way to align decimal and percentage labels.",
       "reuse": "Propose a Pip scale toggling fraction, decimal, and percent labels along the 0 to 1 line.",
       "source": "dist/chance-line-content.mjs, dist/chance-line-core.mjs",
-      "question": "Should decimal and percent scale labels wait for upper acts while M6-IV starts with fraction benchmarks?"
+      "question": "Can Pip align the same chance in fraction and decimal form before adding percentages?",
+      "chain": "Untriaged prerequisites in full chain: mt_zuKAX6lcYR"
     },
     {
       "topic_id": "mt_XfyqXLqzpx",
@@ -179,7 +188,8 @@
       "action": "The Library names the chances of both marks. The player can read the second share without deriving it from the first.",
       "reuse": "Cover the moon count. Ask Pip to find its chance from the chance of a sun, then uncover it.",
       "source": "dist/chance-line-content.mjs, dist/chance-line-core.mjs",
-      "question": "Should complementary events be paired with probabilities summing to one inside the same Pip encounter?"
+      "question": "Should complementary events be paired with probabilities summing to one inside the same Pip encounter?",
+      "chain": "Untriaged prerequisites in full chain: mt_zuKAX6lcYR"
     },
     {
       "topic_id": "mt_sHJqh6UUya",
@@ -196,14 +206,15 @@
       "action": "Seed Stall counts the results of replacement draws from a visible bag. The player never estimates what a hidden bag contains.",
       "reuse": "Propose a mystery bag with Pip where learners tally draws and estimate hidden proportions.",
       "source": "dist/seed-stall-core.mjs",
-      "question": "Should mystery bags let learners decide when they have enough draws before peeking inside?"
+      "question": "Should mystery bags let learners decide when they have enough draws before peeking inside?",
+      "chain": "Untriaged prerequisites in full chain: mt_zuKAX6lcYR"
     },
     {
       "topic_id": "mt_vmQJAtAFuy",
       "name": "The Probability Scale",
       "place": null,
       "character": "Pip",
-      "family": "M6-III",
+      "family": "M6-IV",
       "fit": 0,
       "hard": [
         "mt_Zt30Gxi-qp"
@@ -212,9 +223,10 @@
         "mt_xAf2bu9wYK"
       ],
       "action": "The Library line starts from a numbered bag. It never asks where a familiar event belongs before offering numbers.",
-      "reuse": "Propose a word-anchored line with Pip for placing everyday events before fraction ticks appear.",
+      "reuse": "After fraction work, ask Pip to label two numerical positions with everyday likelihood words and explain his choices.",
       "source": "dist/chance-line-content.mjs, dist/chance-line-core.mjs",
-      "question": null
+      "question": null,
+      "chain": "Untriaged prerequisites in full chain: mt_zuKAX6lcYR"
     },
     {
       "topic_id": "mt_1YwOCMMwD8",
@@ -230,7 +242,8 @@
       "action": "Sun and moon marks are mutually exclusive. The Library bags cannot show an item that belongs to two overlapping groups.",
       "reuse": "Defer from chance-line. Propose a two-attribute Venn sorting tray with Pip in a later act.",
       "source": "dist/chance-line-content.mjs, dist/chance-line-core.mjs",
-      "question": "Do Venn diagrams belong with Pip's probability track or a separate sorting and logic activity?"
+      "question": "Do Venn diagrams belong with Pip's probability track or a separate sorting and logic activity?",
+      "chain": "Untriaged prerequisites in full chain: mt_zuKAX6lcYR"
     },
     {
       "topic_id": "mt_GDtFU5fyUv",
@@ -249,7 +262,8 @@
       "action": "Seed Stall repeats single draws. There is no record of branching outcomes for a pair of draws.",
       "reuse": "Defer from single-stage tools. Propose a two-step branching board with Pip to list paired outcomes.",
       "source": "dist/seed-stall-core.mjs, dist/chance-line-content.mjs",
-      "question": "Should Pip's first tree diagrams use two equal-share stages before unequal branch weights?"
+      "question": "Should Pip's first tree diagrams use two equal-share stages before unequal branch weights?",
+      "chain": "Untriaged prerequisites in full chain: mt_zuKAX6lcYR"
     },
     {
       "topic_id": "mt_eSv_w46u6H",
@@ -265,7 +279,8 @@
       "action": "Bag totals count each mark once. They never require a player to account for a shared region.",
       "reuse": "Defer until Venn sorting exists. Extend that proposed Pip tray to tally overlap, union, and outside regions.",
       "source": "dist/chance-line-content.mjs, dist/chance-line-core.mjs",
-      "question": null
+      "question": null,
+      "chain": "Untriaged prerequisites in full chain: mt_zuKAX6lcYR"
     }
   ]
 }
