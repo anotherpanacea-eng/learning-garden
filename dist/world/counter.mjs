@@ -303,7 +303,7 @@ export function attachCounter(round, farms, refresh, audio, openBirthday) {
     clearSource();
     const puzzle = ember.state;
     ember.offer.hidden = Boolean(!served || example || puzzle || game);
-    go.hidden = Boolean(puzzle || game);
+    go.hidden = Boolean(puzzle || (game && !example));
     orderOpen.hidden = !orderReady || Boolean(example || puzzle || game);
     if (kitchen) orderOpen.replaceChildren(make('span', {innerHTML: puff}), pack.challenge.offer);
     sheet.hidden = !game || Boolean(example);
