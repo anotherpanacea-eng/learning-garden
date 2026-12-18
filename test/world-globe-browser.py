@@ -61,6 +61,45 @@ def turning(page):
     expect(line).to_contain_text('North')
     page.locator('[data-turn="whole"]').tap()
     expect(line).to_contain_text('North is up.')
+    # From the opening, spin right twice and tip away twice: 40 degrees south, open sea.
+    # The words and the sea cup read the same point.
+    for turn in ('spin-right', 'spin-right', 'tip-away', 'tip-away'):
+        page.locator(f'[data-turn="{turn}"]').tap()
+    expect(line).to_contain_text('You are looking at the open ocean.')
+    assert 'Africa' not in label(page), label(page)
+    expect(page.locator('#globe-cup')).to_be_visible()
+    page.locator('[data-turn="whole"]').tap()
+
+
+MARKER = """async ([pin, i]) => {
+  const g = await import('./globe-core.mjs');
+  const c = document.querySelector('#globe-canvas'), r = c.getBoundingClientRect();
+  const pins = {ocean: [15, -155], arctic: [62, -58], antarctic: [-72, 15], canopy: [-4, -62]};
+  const [lat, lon] = pins[pin], p = g.project({lat, lon}, g.view(+c.dataset.spin, +c.dataset.tip));
+  return {x: r.left + (.5 + .34 * p.x - 1 / 14 + i / 22) * r.width, y: r.top + (.5 - .34 * p.y + 1 / 14) * r.height};
+}"""
+
+
+def stacked(page):
+    # Two animals at one pin on a phone: tapping the second chooses the second.
+    page.set_viewport_size({'width': 390, 'height': 844})
+    line = page.locator('#globe-line')
+    placed = page.locator('#globe-placed button')
+    expect(placed.first).to_have_text(re.compile('^Humpback whale at'))  # the humpback is already at Ocean
+    start = placed.count()
+    card(page, 'bear')
+    pin(page, 'ocean')
+    expect(placed).to_have_count(start + 1)
+    page.locator('#globe-canvas').scroll_into_view_if_needed()
+    bear = page.evaluate(MARKER, ['ocean', 1])
+    page.mouse.click(bear['x'], bear['y'])
+    expect(line).to_contain_text('Polar bear at')
+    page.locator('#globe-off').tap()
+    texts = placed.all_inner_texts()
+    assert not any(t.startswith('Polar bear') for t in texts), texts
+    assert sum(t.startswith('Humpback whale at') for t in texts) == 2, texts  # both whales stay
+    expect(placed).to_have_count(start)
+    page.set_viewport_size({'width': 1024, 'height': 768})
 
 
 REAR = """async name => {
@@ -105,8 +144,15 @@ def placing(page):
     expect(line).to_contain_text('The whale asks:')
     assert line.inner_text().endswith('?”'), line.inner_text()
     placed.nth(2).press('Enter')
+    expect(placed.nth(2)).to_be_focused()
+    expect(placed.nth(2)).to_have_attribute('aria-pressed', 'true')
     page.locator('#globe-off').press('Enter')
     expect(placed).to_have_count(2)
+    expect(placed.first).to_be_focused()
+    # The northern extent can be read before anything is placed.
+    arctic = page.locator('[data-pin="arctic"]')
+    extent = page.locator('#' + arctic.get_attribute('aria-describedby'))
+    expect(extent).to_have_text(re.compile('.+'))
 
 
 def columns(page):
@@ -140,8 +186,13 @@ def show_me(page):
     while page.locator('#globe-next').is_visible():
         page.locator('#globe-next').tap()
         seen.append(text.inner_text())
-        if len(seen) == 2:
-            assert spare.evaluate('c => c.dataset.tip') in ('180', '-180'), 'step 2: north below south'
+        if len(seen) >= 2:
+            assert spare.evaluate('c => c.dataset.tip') in ('180', '-180'), 'north below south'
+            walrus = spare.evaluate("""async c => {
+              const g = await import('./globe-core.mjs'), v = g.view(+c.dataset.spin, +c.dataset.tip);
+              return {z: g.project({lat: 62, lon: -58}, v).z, north: g.poles(v).north.y};
+            }""")
+            assert walrus['z'] > .2 and walrus['north'] < -.2, ('the walrus stays in view, north down', walrus)
     assert len(set(seen)) == 3, seen
     page.locator('#globe-back').tap()
     expect(page.locator('#globe-demo')).to_be_hidden()
@@ -348,6 +399,7 @@ def main():
                 open_globe(page)
                 turning(page)
                 placing(page)
+                stacked(page)
                 columns(page)
                 show_me(page)
                 fits(page)

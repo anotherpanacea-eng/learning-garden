@@ -45,15 +45,21 @@ function distance(a, b) {
 }
 
 // One sentence for the live region: which pole or which named area faces the player.
-export function describe(v, areas) {
+// surface(lat, lon) is what the globe draws there (0 sea, 1 land, 2 ice), the same test as the sea cup.
+// A name is used only when it is close and of the same kind; otherwise the cue is just sea, land or ice.
+const NAMED = rad(20);
+export function describe(v, areas, surface = () => null) {
   const centre = facing(v);
   const {north} = poles(v);
   let where;
   if (centre.lat > 62) where = 'The North Pole faces you.';
   else if (centre.lat < -62) where = 'The South Pole faces you.';
   else {
-    const near = areas.reduce((best, area) => distance(area, centre) < distance(best, centre) ? area : best);
-    where = 'You are looking at ' + near.name + '.';
+    const kind = surface(centre.lat, centre.lon);
+    const fits = areas.filter(area => kind === null || (kind === 0) === / Ocean$/.test(area.name));
+    const near = kind === 2 ? null : fits.reduce((best, area) => !best || distance(area, centre) < distance(best, centre) ? area : best, null);
+    where = near && (kind === null || distance(near, centre) < NAMED) ? 'You are looking at ' + near.name + '.'
+      : 'You are looking at ' + ['the open ocean', 'land', 'ice'][kind] + '.';
   }
   const up = north.y > .2 ? 'North is up.' : north.y < -.2 ? 'North is down, below the South Pole.' :
     north.z > 0 ? 'The north end of the pin points at you.' : 'The north end of the pin points away.';

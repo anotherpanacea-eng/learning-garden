@@ -203,7 +203,7 @@ export function attachGlobe(round, farms, audio = {}, onPostcard = () => {}) {
         <button class="globe-card" data-card="${c.id}" aria-pressed="false">${photo(c)}<b>${c.name}</b>
           <span>${c.need}</span>${c.oxygen ? `<span><i>Oxygen:</i> ${c.oxygen}</span>` : ''}${c.babies ? `<span><i>Babies:</i> ${c.babies}</span>` : ''}</button>`).join('')}</div>
       <h2>Pins</h2>
-      <ul id="globe-pins">${pins.map(p => `<li><button data-pin="${p.id}">${p.label}</button><small>${p.extent}</small></li>`).join('')}</ul>
+      <ul id="globe-pins">${pins.map(p => `<li><button data-pin="${p.id}" aria-describedby="globe-extent-${p.id}">${p.label}</button><small id="globe-extent-${p.id}">${p.extent}</small></li>`).join('')}</ul>
       <div id="globe-stage">
         <canvas id="globe-canvas" tabindex="0" role="img"></canvas>
         <div class="globe-row" id="globe-turns">
@@ -251,7 +251,7 @@ export function attachGlobe(round, farms, audio = {}, onPostcard = () => {}) {
       hits = render(canvas, v, {pins, lit: postcard, placed, chosen, names});
       canvas.dataset.spin = v.spin;
       canvas.dataset.tip = v.tip;
-      const words = describe(v, content.areas);
+      const words = describe(v, content.areas, mask.at);
       canvas.setAttribute('aria-label', 'Globe. ' + words);
       const centre = unproject(0, 0, v);
       $('cup').hidden = !centre || mask.at(centre.lat, centre.lon) !== 0;
@@ -263,6 +263,7 @@ export function attachGlobe(round, farms, audio = {}, onPostcard = () => {}) {
       line.textContent = draw();
     }
     function list() {
+      const focused = $('placed').contains(document.activeElement);
       $('placed').replaceChildren(...placed.map(([c, p]) => {
         const li = document.createElement('li'), b = document.createElement('button');
         b.textContent = names[c] + ' at ' + pinOf(p).label;
@@ -274,6 +275,7 @@ export function attachGlobe(round, farms, audio = {}, onPostcard = () => {}) {
       $('none').hidden = placed.length > 0;
       $('off').disabled = !chosen;
       $('postcard').hidden = placed.length === 0;
+      if (focused) ($('placed').querySelector('[aria-pressed=true]') ?? $('placed').querySelector('button') ?? $('cards').querySelector('button')).focus();
     }
     function choose(pair) {
       chosen = pair;
@@ -343,7 +345,11 @@ export function attachGlobe(round, farms, audio = {}, onPostcard = () => {}) {
       if (moved) { line.textContent = draw(); sound(190, 160, .05); return; }
       const rect = canvas.getBoundingClientRect(), k = canvas.width / rect.width;
       const x = (e.clientX - rect.left) * k, y = (e.clientY - rect.top) * k, near = canvas.width / 16;
-      const hit = list => list.find(h => Math.hypot(h.x - x, h.y - y) < near);
+      // The closest thing in reach, so a tap on one of two neighbouring animals picks that one.
+      const hit = list => list.reduce((best, h) => {
+        const d = Math.hypot(h.x - x, h.y - y);
+        return d < near && (!best || d < best.d) ? {h, d} : best;
+      }, null)?.h;
       const marker = hit(hits.markers), pin = hit(hits.pins), rear = hit(hits.rear);
       if (marker) choose([marker.card, marker.pin]);
       else if (pin) drop(pin.id);
@@ -358,7 +364,7 @@ export function attachGlobe(round, farms, audio = {}, onPostcard = () => {}) {
       chosen = null;
       list();
       draw();
-      $('cards').querySelector('button').focus();
+      ($('placed').querySelector('button') ?? $('cards').querySelector('button')).focus();
     };
 
     $('fish').onclick = () => {
@@ -382,7 +388,8 @@ export function attachGlobe(round, farms, audio = {}, onPostcard = () => {}) {
     };
 
     // Show me: a spare globe. The player's own globe, angle and cards stay as they were.
-    const demoViews = [view(pinOf('arctic').lon, 90), view(pinOf('arctic').lon, 180), view(pinOf('arctic').lon, 180)];
+    // Turned upside down and half way round, the northern seas stay on the near side.
+    const demoViews = [view(pinOf('arctic').lon, 90), view(pinOf('arctic').lon + 180, 180), view(pinOf('arctic').lon + 180, 180)];
     function demoStep() {
       const spare = $('spare');
       spare.width = spare.height = 360;

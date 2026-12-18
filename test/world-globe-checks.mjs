@@ -72,6 +72,13 @@ assert.notDeepEqual(poles(tip(view(0, 0), 30)), poles(view(0, 0)));
 assert.match(describe(view(0, 180), globe.areas), /North is down, below the South Pole/);
 assert.match(describe(view(0, 90), globe.areas), /North Pole faces you/);
 assert.match(describe(view(-150, 0), globe.areas), /Pacific Ocean/);
+// With the drawn surface, a name is used only when close and of the same kind.
+const sea = () => 0, ground = () => 1, ice = () => 2;
+assert.match(describe(view(0, -40), globe.areas, sea), /You are looking at the open ocean\./);
+assert.doesNotMatch(describe(view(0, -40), globe.areas, sea), /Africa/);
+assert.match(describe(view(20, 5), globe.areas, ground), /You are looking at Africa\./);
+assert.match(describe(view(-150, 0), globe.areas, sea), /Pacific Ocean/);
+assert.match(describe(view(-45, 55), globe.areas, ice), /You are looking at ice\./);
 for (const p of globe.pins) {
   const v = turnTo(p), c = unproject(0, 0, v);
   assert.ok(near(c.lat, p.lat, 1e-6) && near(((c.lon - p.lon + 540) % 360) - 180, 0, 1e-6), p.id + ' centred');
