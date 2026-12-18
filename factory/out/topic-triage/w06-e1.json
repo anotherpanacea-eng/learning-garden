@@ -1,0 +1,196 @@
+{
+  "order": "TOPIC-TRIAGE-w06-e1",
+  "fleet": "LG-103",
+  "pins": {
+    "main": "97e1a0ce87b039a7d97110b8d0218e3658389365",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "review": "Neon High LG-103 Wave 6 English triage pass revised after Codex Astra 6.3 review. Candidate homes only. World fit, Library references, and human-listened/written practice kept distinct. Hard chains traced against main (97e1a0ce), Wave 4 (#738), and Wave 5 (#739).",
+  "fit": "0 close reuse, 0 partial fit, 11 unassigned. Family is an authoring suggestion.",
+  "open_questions": [
+    "All 11 topics in w06-e1 are unassigned in /world/ at 97e1a0ce. Behind the Library door, #loft/bridges (sentence-bridges-ui.mjs) holds explanation references for Joining Words with And and Subordinate clauses, and #loft/printer (puppet-notice-ui.mjs) holds a scoped-practice reference for Starting and Ending Sentences.",
+    "Candidate prompt for LG-104: at paris/cafe, let Lucie ask for the same valley news twice (friendly note to Pip vs. formal Gazette slip) so sentence joining, punctuation, pronoun clarity, and agreement carry a visible reader consequence without becoming a drill.",
+    "Oral sentence production (mt_N8CpN1EJrP), oral plural usage (mt_18qkgxr_-T), and unknown-word discussion (mt_6-MYToNZ39) require a human listener; keep screen interactions distinct from spoken fluency."
+  ],
+  "rows": [
+    {
+      "topic_id": "mt_N8CpN1EJrP",
+      "name": "Building sentences",
+      "place": null,
+      "character": "Lucie and Pip",
+      "family": "E2-I",
+      "fit": 0,
+      "hard": [],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop lets the player assemble, expand, or judge complete sentences versus fragments (spoken sentence production also requires a human listener).",
+      "reuse": "Unassigned. Complete-sentence building is absent in /world/ today.",
+      "source": "dist/world/paper-quay.mjs, dist/world/bookstall.mjs, dist/world/dialogue-ui.mjs, dist/word-room-content.mjs, dist/writing-revision-content.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could a cafe or paris message slip let the player turn a fragment into a complete thought that a neighbour can actually act on?"
+    },
+    {
+      "topic_id": "mt_yBJyCfhtem",
+      "name": "Basic Nouns & Verbs",
+      "place": null,
+      "character": "Lucie and Pip",
+      "family": "E2-I",
+      "fit": 0,
+      "hard": [],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop contrasts naming words (nouns) and action words (verbs) or lets the player swap them to change a message’s meaning.",
+      "reuse": "Unassigned. Noun/verb role practice is absent in /world/ today.",
+      "source": "dist/world/paper-quay.mjs, dist/world/bookstall.mjs, dist/world/dialogue-ui.mjs, dist/word-room-content.mjs, dist/writing-revision-content.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could a valley sign-or-parcel slip ask the player to pair who/what (noun) with what happens (verb) to fix a broken note?"
+    },
+    {
+      "topic_id": "mt_YXVQaufkKO",
+      "name": "Joining Words with 'And'",
+      "place": null,
+      "character": "Lucie and Mira",
+      "family": "E2-I",
+      "fit": 0,
+      "hard": [
+        "mt_N8CpN1EJrP"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop in /world/ joins words or clauses using \"and\" (Library #loft/bridges, dist/sentence-bridges-ui.mjs, holds an explanation reference behind the Library door).",
+      "reuse": "Unassigned in /world/. Keep linked to Library #loft/bridges; hard prerequisite mt_N8CpN1EJrP is unassigned.",
+      "source": "dist/world/paper-quay.mjs, dist/world/bookstall.mjs, dist/world/dialogue-ui.mjs, dist/word-room-content.mjs, dist/writing-revision-content.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could a Story Loft or Gazette note let the player join two short errand slips with \"and\" before sending them?"
+    },
+    {
+      "topic_id": "mt_18qkgxr_-T",
+      "name": "Regular Plural Nouns",
+      "place": null,
+      "character": "Pip and Lucie",
+      "family": "E2-I",
+      "fit": 0,
+      "hard": [],
+      "soft": [
+        "mt_yBJyCfhtem"
+      ],
+      "action": "No suitable walking-world player action: UI counters pluralise words automatically (\"1 sparrow\" / \"2 sparrows\") without asking the player to form -s/-es plurals orally or in writing.",
+      "reuse": "Unassigned. Regular plural formation is absent in /world/; oral plural use needs a human listener.",
+      "source": "dist/world/paper-quay.mjs, dist/world/bookstall.mjs, dist/world/dialogue-ui.mjs, dist/word-room-content.mjs, dist/writing-revision-content.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could a market crate label check ask the player to match singular vs. -s/-es plural tags to one vs. many items?"
+    },
+    {
+      "topic_id": "mt_QEr24lqzvH",
+      "name": "Starting and Ending Sentences",
+      "place": null,
+      "character": "Lucie and Mira",
+      "family": "E2-I",
+      "fit": 0,
+      "hard": [
+        "mt_N8CpN1EJrP"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop in /world/ edits sentence-opening capitals or chooses between full stop, question mark, and exclamation mark (Library #loft/printer, dist/puppet-notice-ui.mjs, holds a scoped-practice reference behind the Library door).",
+      "reuse": "Unassigned in /world/. Keep linked to Library #loft/printer; hard prerequisite mt_N8CpN1EJrP is unassigned.",
+      "source": "dist/world/paper-quay.mjs, dist/world/bookstall.mjs, dist/world/dialogue-ui.mjs, dist/word-room-content.mjs, dist/writing-revision-content.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could Lucie’s Gazette slip contrast how ending the same words with \".\", \"?\" or \"!\" changes how a neighbour reacts?"
+    },
+    {
+      "topic_id": "mt_ntqNLHsj5n",
+      "name": "Commas in lists",
+      "place": null,
+      "character": "Lucie and Dot",
+      "family": "E2-II",
+      "fit": 0,
+      "hard": [
+        "mt_QEr24lqzvH"
+      ],
+      "soft": [
+        "mt_N8CpN1EJrP"
+      ],
+      "action": "No suitable walking-world player action: no stop asks the player to punctuate list items with commas inside a sentence.",
+      "reuse": "Unassigned. List-comma punctuation is absent in /world/ (hard prerequisite mt_QEr24lqzvH is Library-only).",
+      "source": "dist/world/paper-quay.mjs, dist/world/bookstall.mjs, dist/world/dialogue-ui.mjs, dist/word-room-content.mjs, dist/writing-revision-content.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could a farm shopping slip show how missing list commas confuse which items go into Pip’s basket?"
+    },
+    {
+      "topic_id": "mt_sZXPK1FnRB",
+      "name": "Pronouns",
+      "place": null,
+      "character": "Lucie and Mira",
+      "family": "E2-II",
+      "fit": 0,
+      "hard": [
+        "mt_yBJyCfhtem"
+      ],
+      "soft": [
+        "mt_N8CpN1EJrP"
+      ],
+      "action": "No suitable walking-world player action: no stop replaces repeated nouns with personal, possessive, or indefinite pronouns.",
+      "reuse": "Unassigned. Pronoun selection is absent in /world/ (hard prerequisite mt_yBJyCfhtem is unassigned).",
+      "source": "dist/world/paper-quay.mjs, dist/world/bookstall.mjs, dist/world/dialogue-ui.mjs, dist/word-room-content.mjs, dist/writing-revision-content.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could a short valley postcard let the player replace clumsy repeated names with fitting pronouns while keeping the meaning clear?"
+    },
+    {
+      "topic_id": "mt_u7Jxjjatkh",
+      "name": "Subject-verb agreement",
+      "place": null,
+      "character": "Lucie",
+      "family": "E2-II",
+      "fit": 0,
+      "hard": [
+        "mt_18qkgxr_-T",
+        "mt_yBJyCfhtem"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop checks singular versus plural subject-verb agreement in player-chosen sentences.",
+      "reuse": "Unassigned. Subject-verb agreement is absent in /world/ (hard prerequisites mt_18qkgxr_-T and mt_yBJyCfhtem are unassigned).",
+      "source": "dist/world/paper-quay.mjs, dist/world/bookstall.mjs, dist/world/dialogue-ui.mjs, dist/word-room-content.mjs, dist/writing-revision-content.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could Lucie’s proof desk contrast a single-duck note (\"The duck waits\") with a pair-of-ducks note (\"The ducks wait\")?"
+    },
+    {
+      "topic_id": "mt_wq-1OJ_8s5",
+      "name": "Subordinate clauses",
+      "place": null,
+      "character": "Lucie and Mira",
+      "family": "E2-II",
+      "fit": 0,
+      "hard": [
+        "mt_N8CpN1EJrP",
+        "mt_YXVQaufkKO"
+      ],
+      "soft": [
+        "mt_mB7DVai-Uf",
+        "mt_u1-UfD0rTH"
+      ],
+      "action": "No suitable walking-world player action: no stop in /world/ joins clauses with coordinating (and, but, or) or subordinating (when, if, that, because) conjunctions (Library #loft/bridges, dist/sentence-bridges-ui.mjs, holds an explanation reference behind the Library door).",
+      "reuse": "Unassigned in /world/. Keep linked to Library #loft/bridges; hard prerequisites mt_N8CpN1EJrP and mt_YXVQaufkKO need support first.",
+      "source": "dist/world/paper-quay.mjs, dist/world/bookstall.mjs, dist/world/dialogue-ui.mjs, dist/word-room-content.mjs, dist/writing-revision-content.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could a Gazette weather or ferry notice contrast \"because\", \"if\", and \"but\" so the chosen join changes what the reader does?"
+    },
+    {
+      "topic_id": "mt_9yFAtUkoYr",
+      "name": "Pronouns for clarity",
+      "place": null,
+      "character": "Lucie and Mira",
+      "family": "E2-II",
+      "fit": 0,
+      "hard": [
+        "mt_sZXPK1FnRB"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop tests ambiguous pronoun references or reflexive pronouns across a two-character message.",
+      "reuse": "Unassigned. Pronoun disambiguation for clarity is absent in /world/ (hard prerequisite mt_sZXPK1FnRB is unassigned).",
+      "source": "dist/world/paper-quay.mjs, dist/world/bookstall.mjs, dist/world/dialogue-ui.mjs, dist/word-room-content.mjs, dist/writing-revision-content.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could an ambiguous note (\"Pip told Dot she forgot the pail\") ask the player to fix the pronoun so the right neighbour brings it?"
+    },
+    {
+      "topic_id": "mt_6-MYToNZ39",
+      "name": "Discussing and Questioning New Words",
+      "place": null,
+      "character": "Lucie and Pip",
+      "family": "E2-I",
+      "fit": 0,
+      "hard": [],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop invites the player to ask about unknown words in a read text and link them to familiar vocabulary. Needs a human listener/discussion partner.",
+      "reuse": "Unassigned. Interactive vocabulary questioning belongs in shared reading with a grown-up rather than a tap-only quiz.",
+      "source": "dist/world/paper-quay.mjs, dist/world/bookstall.mjs, dist/world/dialogue-ui.mjs, dist/word-room-content.mjs, dist/writing-revision-content.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could a shared story card include an optional grown-up \"word wonder\" prompt beside unfamiliar valley words?"
+    }
+  ]
+}

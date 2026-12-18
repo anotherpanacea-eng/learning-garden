@@ -1,0 +1,260 @@
+{
+  "order": "TOPIC-TRIAGE-w06-e2",
+  "fleet": "LG-103",
+  "pins": {
+    "main": "97e1a0ce87b039a7d97110b8d0218e3658389365",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "review": "Neon High LG-103 Wave 6 English triage pass revised after Codex Astra 6.3 review. Candidate homes only. World fit, Library references, and human-listened/written practice kept distinct. Hard chains traced against main (97e1a0ce), Wave 4 (#738), and Wave 5 (#739).",
+  "fit": "0 close reuse, 0 partial fit, 13 unassigned. Family is an authoring suggestion.",
+  "open_questions": [
+    "All 13 Writing Composition topics in w06-e2 are unassigned in /world/ at 97e1a0ce. Behind the Library door, #post/instructions (instruction-ui.mjs), #post/#loft (letter-trail-ui.mjs, message-ui.mjs, loft-content.mjs), and #workshop/windows (two-windows-ui.mjs) hold scoped-practice/explanation references for 4 of these topics.",
+    "Candidate delivery-note prompt for LG-104: let a second reader follow a draft direction slip to a door; when two doors match the vague draft, the player revises the note to fix the real delivery outcome (no automated prose grader per docs/six-act-strands.md E4-VI).",
+    "Oral rehearsal (mt_PJyCGJz5Hv) and teacher/peer feedback dialogue (mt_OyOYHlZ2_T) require a human listener/audience; never claim independent writing or self-evaluation from card selection alone."
+  ],
+  "rows": [
+    {
+      "topic_id": "mt_o8ciHks8t2",
+      "name": "Writing Process Vocabulary",
+      "place": null,
+      "character": "Lucie and Mira",
+      "family": "E4-II",
+      "fit": 0,
+      "hard": [],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop distinguishes writing-process concepts (plan, draft, revise, edit, proofread, audience, purpose, genre) in play.",
+      "reuse": "Unassigned. Writing-process metalanguage is absent in /world/ today.",
+      "source": "dist/world/loft.mjs, dist/world/loft-core.mjs, dist/world/paper-quay.mjs, dist/world/bookstall.mjs, dist/word-room-content.mjs, dist/writing-revision-content.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could Lucie’s Gazette bench label its separate plan, draft, and revise slips so the player sees each distinct move in action?"
+    },
+    {
+      "topic_id": "mt_PJyCGJz5Hv",
+      "name": "Saying Sentences Before Writing Them",
+      "place": null,
+      "character": "Mira and Pip",
+      "family": "E4-I",
+      "fit": 0,
+      "hard": [
+        "mt_N8CpN1EJrP",
+        "mt_o8ciHks8t2"
+      ],
+      "soft": [
+        "mt_4A7FYmvVhA"
+      ],
+      "action": "No suitable walking-world player action: no stop asks the player to rehearse a sentence aloud before writing it down. Requires a real human listener and offline writing.",
+      "reuse": "Unassigned. Oral sentence composition before writing cannot be evidenced by button taps (hard prerequisites mt_N8CpN1EJrP and mt_o8ciHks8t2 are unassigned).",
+      "source": "dist/world/loft.mjs, dist/world/loft-core.mjs, dist/world/paper-quay.mjs, dist/world/bookstall.mjs, dist/word-room-content.mjs, dist/writing-revision-content.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Should oral rehearsal stay a grown-up table prompt paired with paper notes rather than a screen substitute?"
+    },
+    {
+      "topic_id": "mt_nDAcXoPa0c",
+      "name": "Simple Stories with Beginning and Ending",
+      "place": null,
+      "character": "Mira",
+      "family": "E4-I",
+      "fit": 0,
+      "hard": [
+        "mt_PJyCGJz5Hv",
+        "mt_o8ciHks8t2"
+      ],
+      "soft": [
+        "mt_M5PPDJStGm",
+        "mt_WBfj79OqXz",
+        "mt_sSQlLOnAow"
+      ],
+      "action": "No suitable walking-world player action: loft-core.mjs orders three stage cues (light, hat, bow) rather than writing sequenced sentences for a beginning-middle-ending story.",
+      "reuse": "Unassigned. Independent narrative sentence writing is absent in /world/ (hard prerequisites mt_PJyCGJz5Hv and mt_o8ciHks8t2 are unassigned).",
+      "source": "dist/world/loft.mjs, dist/world/loft-core.mjs, dist/world/paper-quay.mjs, dist/world/bookstall.mjs, dist/word-room-content.mjs, dist/writing-revision-content.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could Story Loft pair a three-beat picture strip with an optional paper-or-dictated beginning, middle, and ending caption?"
+    },
+    {
+      "topic_id": "mt_lIs10UMkPG",
+      "name": "Building Writing Stamina",
+      "place": null,
+      "character": "Lucie and Dot",
+      "family": "E4-II",
+      "fit": 0,
+      "hard": [
+        "mt_nDAcXoPa0c",
+        "mt_o8ciHks8t2"
+      ],
+      "soft": [
+        "mt_02DH7sGXCi",
+        "mt__MDiDU9Vck",
+        "mt_kvrvpQris4"
+      ],
+      "action": "No suitable walking-world player action: no stop supports sustained multi-purpose writing across recounts, letters, and instructions.",
+      "reuse": "Unassigned. Sustained writing stamina belongs primarily to real human-read writing on paper/desk (hard prerequisites mt_nDAcXoPa0c and mt_o8ciHks8t2 are unassigned).",
+      "source": "dist/world/loft.mjs, dist/world/loft-core.mjs, dist/world/paper-quay.mjs, dist/world/bookstall.mjs, dist/word-room-content.mjs, dist/writing-revision-content.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could valley postcards and instruction slips offer optional printable/paper writing invitations without pretending a tap builds stamina?"
+    },
+    {
+      "topic_id": "mt_AvJMWQbDsr",
+      "name": "Organising Writing into Paragraphs",
+      "place": null,
+      "character": "Lucie",
+      "family": "E4-II",
+      "fit": 0,
+      "hard": [
+        "mt_lIs10UMkPG",
+        "mt_nDAcXoPa0c",
+        "mt_o8ciHks8t2"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop groups related sentences into themed paragraphs or adds headings/sub-headings in non-narrative writing.",
+      "reuse": "Unassigned. Paragraph organisation is absent in /world/ (all three hard prerequisites are unassigned).",
+      "source": "dist/world/loft.mjs, dist/world/loft-core.mjs, dist/world/paper-quay.mjs, dist/world/bookstall.mjs, dist/word-room-content.mjs, dist/writing-revision-content.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could a Gazette notice board ask the player to sort mixed valley notes into two headed paragraphs (e.g., Ferry Times vs. Market Stalls)?"
+    },
+    {
+      "topic_id": "mt_9P9o6d0Qm3",
+      "name": "Planning Ideas Before Writing",
+      "place": null,
+      "character": "Lucie and Pip",
+      "family": "E4-II",
+      "fit": 0,
+      "hard": [
+        "mt_PJyCGJz5Hv",
+        "mt_o8ciHks8t2"
+      ],
+      "soft": [
+        "mt_4A7FYmvVhA",
+        "mt_AvJMWQbDsr",
+        "mt_lIs10UMkPG",
+        "mt_nDAcXoPa0c"
+      ],
+      "action": "No suitable walking-world player action: no stop in /world/ plans keywords or sentence-by-sentence notes before drafting (Library #post/instructions, dist/instruction-ui.mjs, holds a scoped-practice reference behind the Library door).",
+      "reuse": "Unassigned in /world/. Keep linked to Library #post/instructions; hard prerequisites mt_PJyCGJz5Hv and mt_o8ciHks8t2 are unassigned.",
+      "source": "dist/world/loft.mjs, dist/world/loft-core.mjs, dist/world/paper-quay.mjs, dist/world/bookstall.mjs, dist/word-room-content.mjs, dist/writing-revision-content.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could a parcel-note planner ask the player to pick who, where, and landmark clues before writing a delivery slip?"
+    },
+    {
+      "topic_id": "mt_82KKv0Fca3",
+      "name": "Writing Craft Vocabulary",
+      "place": null,
+      "character": "Lucie",
+      "family": "E4-III",
+      "fit": 0,
+      "hard": [],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop introduces writing-craft terms (form, structure, register, tone, voice, coherence, evidence, perspective) as deliberate author choices.",
+      "reuse": "Unassigned. Writing-craft vocabulary is absent in /world/ today.",
+      "source": "dist/world/loft.mjs, dist/world/loft-core.mjs, dist/world/paper-quay.mjs, dist/world/bookstall.mjs, dist/word-room-content.mjs, dist/writing-revision-content.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Should Act III-IV Gazette cards introduce tone, register, and audience alongside side-by-side reader reactions?"
+    },
+    {
+      "topic_id": "mt_v5DyOEpbbr",
+      "name": "Choosing Form and Tone for Your Audience",
+      "place": null,
+      "character": "Lucie",
+      "family": "E4-III",
+      "fit": 0,
+      "hard": [
+        "mt_82KKv0Fca3",
+        "mt_9P9o6d0Qm3"
+      ],
+      "soft": [
+        "mt_86DyHo9zO3",
+        "mt_QB4qIGJIIj",
+        "mt_QR3vxbN1o4"
+      ],
+      "action": "No suitable walking-world player action: no stop in /world/ adapts form, tone, and register to different audiences (Library #post, #loft via dist/letter-trail-ui.mjs, and #post/instructions via dist/instruction-ui.mjs hold scoped-practice/explanation references behind the Library door).",
+      "reuse": "Unassigned in /world/. Keep linked to Library #post/#loft/#post/instructions; hard prerequisites mt_82KKv0Fca3 and mt_9P9o6d0Qm3 need support first.",
+      "source": "dist/world/loft.mjs, dist/world/loft-core.mjs, dist/world/paper-quay.mjs, dist/world/bookstall.mjs, dist/word-room-content.mjs, dist/writing-revision-content.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could sending the same valley news to Pip versus the Gazette test audience-driven form and tone in Act III?"
+    },
+    {
+      "topic_id": "mt_4A4RpX-Go9",
+      "name": "Shared Research Projects",
+      "place": null,
+      "character": "Lucie and Dot",
+      "family": "E4-II",
+      "fit": 0,
+      "hard": [],
+      "soft": [
+        "mt_mLPEMpYb_R",
+        "mt_o8ciHks8t2"
+      ],
+      "action": "No suitable walking-world player action: bookstall.mjs checks single source slips without guiding a shared research-and-writing project across gathered facts.",
+      "reuse": "Unassigned. Shared research writing requires gathering and synthesizing notes with a human partner.",
+      "source": "dist/world/loft.mjs, dist/world/loft-core.mjs, dist/world/paper-quay.mjs, dist/world/bookstall.mjs, dist/word-room-content.mjs, dist/writing-revision-content.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could an Act III-IV valley notice project gather clues from two stops (e.g., marsh waterline + archive dates) into one shared bulletin?"
+    },
+    {
+      "topic_id": "mt_FW9_8F52bw",
+      "name": "Short Research Projects",
+      "place": null,
+      "character": "Lucie and Dot",
+      "family": "E4-III",
+      "fit": 0,
+      "hard": [
+        "mt_4A4RpX-Go9"
+      ],
+      "soft": [
+        "mt_82KKv0Fca3",
+        "mt_r8XnXwRA6g",
+        "mt_sMAcZW6vWM"
+      ],
+      "action": "No suitable walking-world player action: no stop supports conducting a short research project across multiple sources with organised notes.",
+      "reuse": "Unassigned. Multi-source short research writing is absent in /world/ (hard prerequisite mt_4A4RpX-Go9 is unassigned).",
+      "source": "dist/world/loft.mjs, dist/world/loft-core.mjs, dist/world/paper-quay.mjs, dist/world/bookstall.mjs, dist/word-room-content.mjs, dist/writing-revision-content.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could Act IV-V Paris archive projects structure short multi-source note cards ahead of a town-meeting handout?"
+    },
+    {
+      "topic_id": "mt_AHAFw-atka",
+      "name": "Layout and Formatting in Informational Writing",
+      "place": null,
+      "character": "Lucie",
+      "family": "E4-IV",
+      "fit": 0,
+      "hard": [
+        "mt_AvJMWQbDsr"
+      ],
+      "soft": [
+        "mt_82KKv0Fca3"
+      ],
+      "action": "No suitable walking-world player action: no stop lets the player choose headings, sub-headings, bullets, or tables to structure explanatory writing.",
+      "reuse": "Unassigned. Informational layout design is absent in /world/ (hard prerequisite mt_AvJMWQbDsr is unassigned).",
+      "source": "dist/world/loft.mjs, dist/world/loft-core.mjs, dist/world/paper-quay.mjs, dist/world/bookstall.mjs, dist/word-room-content.mjs, dist/writing-revision-content.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could the Gazette press let the player compare a wall-of-text notice against a headed bullet/table layout for ferry riders?"
+    },
+    {
+      "topic_id": "mt_OyOYHlZ2_T",
+      "name": "Responding to Writing Feedback",
+      "place": null,
+      "character": "Lucie and Mira",
+      "family": "E4-I",
+      "fit": 0,
+      "hard": [],
+      "soft": [
+        "mt_8dstvf-KKb",
+        "mt_U_8iVFZuHH",
+        "mt_klyw-tdlhP",
+        "mt_nDAcXoPa0c",
+        "mt_o8ciHks8t2"
+      ],
+      "action": "No suitable walking-world player action: no stop in /world/ has the player re-read their own draft aloud and revise it in response to reader questions (Library #post/#loft dist/message-ui.mjs, #post/instructions dist/instruction-ui.mjs, and #workshop/windows dist/two-windows-ui.mjs hold scoped-practice references behind the Library door). Requires a human listener/reader.",
+      "reuse": "Unassigned in /world/. Keep linked to Library #post/#loft/#post/instructions; note Marble defines this explicitly as teacher/peer-scaffolded revision.",
+      "source": "dist/world/loft.mjs, dist/world/loft-core.mjs, dist/world/paper-quay.mjs, dist/world/bookstall.mjs, dist/word-room-content.mjs, dist/writing-revision-content.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could a delivery-note check where two doors fit the vague draft show the player a real reader’s confusion and invite a revision?"
+    },
+    {
+      "topic_id": "mt_vauULTecMH",
+      "name": "Narrative Writing",
+      "place": null,
+      "character": "Mira",
+      "family": "E4-V",
+      "fit": 0,
+      "hard": [
+        "mt_nDAcXoPa0c"
+      ],
+      "soft": [
+        "mt_82KKv0Fca3"
+      ],
+      "action": "No suitable walking-world player action: no stop in /world/ supports authoring developed narratives with setting, character dialogue, and plot (Library #loft, dist/loft-content.mjs, holds a scoped-practice reference behind the Library door).",
+      "reuse": "Unassigned in /world/. Keep linked to Library #loft; sustained narrative writing requires a human audience, never an automated prose grader (hard prerequisite mt_nDAcXoPa0c is unassigned).",
+      "source": "dist/world/loft.mjs, dist/world/loft-core.mjs, dist/world/paper-quay.mjs, dist/world/bookstall.mjs, dist/word-room-content.mjs, dist/writing-revision-content.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Should extended narrative writing stay an optional Act V Story Loft / human-audience invitation rather than a walking-world tap task?"
+    }
+  ]
+}
