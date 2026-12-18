@@ -1,0 +1,54 @@
+{
+  "id": "TOPIC-TRIAGE-m3-jug",
+  "type": "TOPIC-TRIAGE",
+  "tier": "A",
+  "batch": "willowbank-maths",
+  "inputs": {
+    "pins": {
+      "main": "75dc528f255e7633890749e64c68d05320fb9227",
+      "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+    },
+    "files": [
+      "curriculum/six-act-topic-plan.csv",
+      "curriculum/marble/dependencies.json",
+      "factory/lesson-brief.md",
+      "dist/world/jug-core.mjs",
+      "dist/world/content/jug.json",
+      "dist/world/jug.mjs"
+    ],
+    "topic_ids": [
+      "mt_g3W0mdADVu",
+      "mt_-hTTat0mBR",
+      "mt_vKcxX6iNOA",
+      "mt_cFltwUQi-d",
+      "mt_xACS3rWWDp",
+      "mt_MyGblah2yY",
+      "mt_IfEgu0X449",
+      "mt_SsLWS_APM7",
+      "mt_FbDKeLfBCo",
+      "mt_Kr3IyA6m-O",
+      "mt_a1FdAsRKOF",
+      "mt_k2WE0-22-4",
+      "mt_CBHwluE6Lp",
+      "mt_HnKbuCliNS",
+      "mt_FP-mjXaq3B",
+      "mt_Ep7TDFuYUa",
+      "mt_idbKDrf9qZ",
+      "mt_3y7xKP9MjU",
+      "mt_ndGqFPWyen",
+      "mt_ebPelt-qAl"
+    ],
+    "seat": "Opus",
+    "brief": "Compare two equal amounts under different markings, then plan two orders that fill the jug. Which actions show equivalence and which only show fit? Sketch one different next-morning use, with a plausible error a player can test."
+  },
+  "output": "factory/out/topic-triage/m3-jug.json",
+  "checks": [
+    "Match topic names and direct edges to the pinned source.",
+    "Check the route against playable actions. Treat later builds separately."
+  ],
+  "accept": "LG-100 candidate routes only. Cite the observable action and identify the missing evidence for each partial match. Leave unsupported topics unassigned.",
+  "forbid": [
+    "New progress restrictions, learner records or credit",
+    "Changing the atlas or inventing source evidence"
+  ]
+}
