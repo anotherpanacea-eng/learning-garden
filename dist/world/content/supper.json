@@ -29,6 +29,45 @@
   "over": "Cream moustache! {bites} each. Take one off plate {plate}.",
   "uneven": "Enough for everyone! {bites} each. Pass one from plate {plate}.",
   "served": "Toasty!",
+  "challenge": {
+    "title": "Ember’s order",
+    "offer": "Ember’s order",
+    "cards": [
+      {
+        "text": "Two each. How many plates?",
+        "each": 2,
+        "swapped": "You gave more than two to a plate.",
+        "other": "Two on every plate.",
+        "show": "Two on each plate. Count the plates."
+      },
+      {
+        "text": "Two guests. How many each?",
+        "plates": 2,
+        "swapped": "There’s a plate with no guest.",
+        "other": "Two guests, a plate each.",
+        "show": "Two plates. The same on each."
+      }
+    ],
+    "waiting": "Some puffs are still waiting.",
+    "uneven": "These plates don’t match.",
+    "pick": "Where does it go?",
+    "empty": "Nothing to move there.",
+    "pile": "Pile",
+    "add": "Add a plate",
+    "remove": "Take a plate away",
+    "show": "Show me",
+    "ring": "Ring",
+    "close": "Close the order",
+    "next": "Card B",
+    "both": "Both tables:",
+    "bake": "Bake one more",
+    "who": "Who gets the spare?",
+    "mine": "My table",
+    "thanks": {
+      "pip": "Pip munches the spare puff. “Warm and fluffy!”",
+      "ember": "Ember keeps the spare puff. “For my dragon friend!”"
+    }
+  },
   "spare": "A spare! “I know a dragon who’d like that.”",
   "full": "That scoop won’t fit. Take one back.",
   "lesson": [
