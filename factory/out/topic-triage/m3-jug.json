@@ -6,11 +6,10 @@
     "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
   },
   "review": "Claude pass for Codex review. Candidate homes only. Hard edges need support before a coverage claim. Soft edges are suggestions. Neither restricts access.",
-  "fit": "4 close reuse, 11 partial fit, 5 no suitable action identified. Family is an authoring suggestion.",
+  "fit": "3 close reuse, 12 partial fit, 5 no suitable action identified. Family is an authoring suggestion.",
   "open_questions": [
-    "Equivalence or fit: should the next morning ask for the bar before the second pour, so that 'it fits' and 'same size' come apart in play?",
-    "Next-morning return: start with Otter (3 of 6) and ask where its top will land before pouring it with Barn. The plausible error is 'three is more than one, so Otter is more than Barn'; the bar tests it.",
-    "Is a blank six-section jug to mark a small next-morning action or a new toy?"
+    "Equivalence or fit: should the next morning keep the Bar closed until the player places it, so that 'it fits' and 'same size' come apart in play? Today it opens at 6 of 12, which is Barn's answer.",
+    "Next-morning return: before pouring, ask 'Lower, level, or higher?' with nothing preselected. Otter (3 of 6) against Barn (1 of 2), then Baker (1 of 3) against Barn. The plausible error is 'more marks means more water'; the pour tests it. Optional, with the quick route kept."
   ],
   "rows": [
     {
@@ -19,7 +18,7 @@
       "place": "farm",
       "character": "Pip, Barn and Baker",
       "family": "M3-I",
-      "fit": 2,
+      "fit": 1,
       "hard": [
         "mt_cFltwUQi-d",
         "mt_vKcxX6iNOA"
@@ -28,7 +27,7 @@
         "mt_8RmpkDxT9L"
       ],
       "action": "Put Barn (1 of 2) in the jug alone and choose We need another trip: the program reports 6 up. Take Barn off, put Baker (2 of 4) in alone and do the same: 6 up again. With the Bar set before the first order, both tops land on the same bar. The player chooses the orders and the bar; the program draws heights and says the twelfths.",
-      "reuse": "Close reuse. The source asks only to recognise that 2/4 and 1/2 are equal, and Barn and Baker show it on yesterday's board. It does not show that the player can write 1/2 of 6 = 3. Both hard edges are scoped practice elsewhere (fraction trail, sharing counter), not reviewed support in this encounter.",
+      "reuse": "Partial. The source has two parts. Recognising that 2/4 and 1/2 are equal is supported: Barn and Baker stop at the same height on yesterday's board. Writing a simple fraction of a quantity (1/2 of 6 = 3) is not supported: the program states every quantity and the player never writes or calculates one. Both hard edges are scoped practice elsewhere (fraction trail, sharing counter), not reviewed support in this encounter.",
       "source": "dist/world/jug.mjs (attachJug: place, reveal, alone, bar, finish), dist/world/jug-core.mjs (height, board, pour, alone), dist/world/content/jug.json, dist/world/core.mjs (SITES recipes)"
     },
     {
@@ -62,7 +61,7 @@
         "mt_ndGqFPWyen"
       ],
       "soft": [],
-      "action": "Strongest pair of actions: set the Bar where you think Barn will end, pour Barn with any partner, and read 'First order at 6, bar at 6'. Then put Baker first with the bar untouched and pour again: the first order ends at the same bar. Same point, so same size. 'It fits' cannot do this: Cottage (2 of 3) and Otter (2 of 6) also reach the brim together, yet their first orders end at different bars.",
+      "action": "Strongest pair of actions: pour Barn first with any partner and leave the Bar where Barn's top ends. Then put Baker first, keep the bar where it was and pour again: the first order ends at the same bar. Same point, so same size. 'It fits' cannot do this: Cottage (2 of 3) and Otter (2 of 6) also reach the brim together, yet their first orders end at different bars. The Bar opens at 6 of 12 (jug.mjs, bar button), which is already Barn's answer, so this pair confirms equivalence but does not test a prediction.",
       "reuse": "Close reuse. The jug is a vertical scale and the Bar a single point on it; the player moves the bar and chooses which order goes first. The program reports both positions but never says 'equal'. All three hard edges are scoped practice references, supported only through the bar and Marks here.",
       "source": "dist/world/jug.mjs (attachJug: place, reveal, alone, bar, finish), dist/world/jug-core.mjs (height, board, pour, alone), dist/world/content/jug.json, dist/world/core.mjs (SITES recipes)"
     },
@@ -113,7 +112,7 @@
       ],
       "soft": [],
       "action": "Barn's order is 1 of 2: one of two equal sections. Alone in the shared jug it stops at 6 with 6 spaces left, and another half (Baker's 2 of 4) fills the rest.",
-      "reuse": "Partial. The player recognises and names a half but does not find one by halving an object, shape or quantity. The hard edge (equal sharing) is scoped practice at the cafe and post.",
+      "reuse": "Partial. The player chooses Barn's order, which arrives already labelled 1/2 and drawn in two sections. What we can observe is the choice and where its top ends, not the player naming a half or finding one by halving an object, shape or quantity. The hard edge (equal sharing) is scoped practice at the cafe and post.",
       "source": "dist/world/jug.mjs (attachJug: place, reveal, alone, bar, finish), dist/world/jug-core.mjs (height, board, pour, alone), dist/world/content/jug.json, dist/world/core.mjs (SITES recipes)"
     },
     {
@@ -128,7 +127,7 @@
       ],
       "soft": [],
       "action": "Baker's 2 of 4 and Magpie's 3 of 4 use jugs in quarters, and Show me's spare jug uses eighths to make a quarter. No order is exactly one quarter.",
-      "reuse": "Partial. Quarters appear only as non-unit amounts and in the demonstration; the player never finds one of four equal parts. The hard edge is itself only a partial fit here.",
+      "reuse": "Partial. Order buttons arrive labelled (2/4, 3/4) with their sections drawn, so the observable action is choosing and pouring an order. The player does not name, find or write a quarter. 1/4 never appears as an order.",
       "source": "dist/world/jug.mjs (attachJug: place, reveal, alone, bar, finish), dist/world/jug-core.mjs (height, board, pour, alone), dist/world/content/jug.json, dist/world/core.mjs (SITES recipes)"
     },
     {
@@ -210,8 +209,8 @@
       "soft": [
         "mt_YzM5goBctT"
       ],
-      "action": "The Bar moves in twelfths from 1 to 11 on the shared jug and Marks shows the ticks. Placing the bar before pouring is placing a predicted point.",
-      "reuse": "Partial. A vertical scale, not a labelled 0-to-1 line, and the player places predictions, not named fractions.",
+      "action": "The Bar moves in twelfths from 1 to 11 on the shared jug and Marks shows the ticks. It opens at 6 of 12, so a placement counts as a prediction only when the player moves it before pouring an order that does not end at 6.",
+      "reuse": "Partial. A vertical scale, not a labelled 0-to-1 line. The player can place a point but is never asked to, and the opening position gives away every half-jug order.",
       "source": "dist/world/jug.mjs (attachJug: place, reveal, alone, bar, finish), dist/world/jug-core.mjs (height, board, pour, alone), dist/world/content/jug.json, dist/world/core.mjs (SITES recipes)"
     },
     {
@@ -225,10 +224,10 @@
         "mt_Ep7TDFuYUa"
       ],
       "soft": [],
-      "action": "Proposed: a next-morning card shows an empty six-section jug and asks the player to mark Barn's half before Otter arrives. The player generates 3 of 6; pouring checks it against the bar.",
-      "reuse": "Partial and new. Today's jug supplies equivalents but never asks the player to generate one or explain. The proposed card is a later build, not current play.",
+      "action": "Proposed, optional, no new toy: on the next morning, before pouring, ask 'Lower, level, or higher?' with nothing preselected. First compare Otter's 3 of 6 with Barn's 1 of 2 (level), then Baker's 1 of 3 with Barn on the return board (lower). The player commits to a prediction, then the pour checks it. This tests the plausible idea that more marks mean more water. Players who skip it keep the quick route.",
+      "reuse": "Partial and new. Today's jug supplies equivalents but never asks the player to predict or explain one. The comparison is a later build, not current play.",
       "source": "dist/world/jug.mjs (attachJug: place, reveal, alone, bar, finish), dist/world/jug-core.mjs (height, board, pour, alone), dist/world/content/jug.json, dist/world/core.mjs (SITES recipes)",
-      "question": "Is marking a blank jug a small enough new action for the next morning, or a new toy?"
+      "question": "Should the comparison open before the first pour, or only after the player has served one order?"
     },
     {
       "topic_id": "mt_ebPelt-qAl",
@@ -242,7 +241,7 @@
         "mt_FP-mjXaq3B"
       ],
       "soft": [],
-      "action": "Barn 1 of 2, Baker 2 of 4 and Otter 3 of 6 all stop at 6 of 12. With Marks on, each section is 6, 3 or 2 twelfths: twice as many sections, each half the size.",
+      "action": "Barn 1 of 2, Baker 2 of 4 and Otter 3 of 6 all stop at 6 of 12. With Marks on, the sections are 6, 3 and 2 twelfths. Halves to quarters doubles the count and halves each section; halves to sixths triples the count and makes each section a third as large.",
       "reuse": "Partial. The family is visible but the player is never asked why it works, and one hard edge is not yet mapped. Tenths and hundredths are absent.",
       "source": "dist/world/jug.mjs (attachJug: place, reveal, alone, bar, finish), dist/world/jug-core.mjs (height, board, pour, alone), dist/world/content/jug.json, dist/world/core.mjs (SITES recipes)"
     },
