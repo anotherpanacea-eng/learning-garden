@@ -55,13 +55,22 @@
 #garden-pages #garden-hint { margin: 4px 0 12px; text-align: center; font-size: .92rem; }
 #garden-line, #garden-words { font: 1.11rem Georgia,serif; }
 #garden-line { font-style: italic; }
-#garden-tools { display: flex; gap: 8px; margin-top: 13px; }
-#garden-tools button { flex: 1; }
+#garden-tools { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 13px; }
+#garden-tools button { flex: 1 1 8.5rem; min-height: 44px; }
 #garden-share { color: white; background: var(--leaf); border-color: #413523; }
 #garden-share:disabled { background: #e9debb; color: #5d492e; cursor: default; }
 #garden-kept { font-size: .92rem; color: var(--leaf); font-weight: 650; }
 #garden-example { margin-top: 10px; padding: 14px; background: #fff9eb; border: 2px dashed #b28a4b; }
 #garden-back { margin-top: 10px; }
+#garden-claim {
+  margin-bottom: 12px; padding: 12px;
+  background: #fff9eb; border: 2px solid var(--leaf); border-radius: 10px;
+}
+#garden-claim-prompt { font: 1rem/1.35 Georgia,serif; color: #2b241d; }
+#garden-claim-reply { font-weight: 600; color: var(--leaf); min-height: 1.4em; }
+#garden-claim-choices, #garden-claim-nav { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+#garden-claim-choices button, #garden-claim-nav button { flex: 1 1 7.5rem; min-height: 44px; min-width: 44px; }
+#garden-claim-choices button[aria-pressed=true] { color: #fffbe9; background: var(--leaf); border-color: var(--leaf); }
 #garden-record {
   background: var(--paper);
   padding: 12px 14px;

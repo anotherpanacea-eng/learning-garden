@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {seasonForMonth, plans, sighting, busiest} from '../dist/world/garden-core.mjs';
+import {seasonForMonth, plans, sighting, busiest, busiestAll, CLAIM_STEPS, claimStepResponse} from '../dist/world/garden-core.mjs';
 import {seasonForMonth as librarySeason} from '../dist/act-two-core.mjs';
 import {readStory, openAt} from '../dist/world/first-page-core.mjs';
 import {emptyProgress, loadRound, makeCopy, previewCopy} from '../dist/world/farm-data.mjs';
@@ -103,4 +103,48 @@ for (const garden of [null, false, true, 0, 'Morning', 'morning ', 'future', [],
   assert.equal(readStory({garden}), undefined);
   assert.deepEqual(previewCopy(makeCopy({...base, story: {...otherStory, garden}})).progress.story, otherStory);
 }
-console.log('Garden book: seasons, observed zero, skipped/lost notes, busiest visits, plan comparisons and independent portable plans passed.');
+
+// busiestAll reports every tied peak visit and lost-note count without altering busiest().
+let tiedCount = 0;
+for (const [season, page] of Object.entries(pages)) {
+  for (const plan of plans) {
+    const all = busiestAll(page.week, plan);
+    const first = busiest(page.week, plan);
+    assert.equal(all.count, first.count);
+    assert.deepEqual(all.cells[0], {day: first.day, time: first.time});
+    assert.equal(all.lost, plan === 'tea' ? 0 : 1, `${season}/${plan} lost count`);
+    if (all.cells.length > 1) tiedCount++;
+  }
+}
+assert.equal(tiedCount, 7, 'actual garden-book.json has 7 tied season/plan combinations');
+assert.equal(busiestAll(Array.from({length: 7}, () => [null, null, null]), 'all'), null);
+assert.equal(busiestAll(pages.spring.week, 'invalid'), null);
+
+// Check Dot's claim pure responses: zero score words, distinguishes tie / lost / zero / skipped / peak.
+assert.deepEqual(CLAIM_STEPS, ['spring-morning', 'spring-zero', 'spring-noon', 'autumn-return']);
+const sp = pages.spring.week, au = pages.autumn.week;
+assert.equal(claimStepResponse(sp, 'morning', 'spring-morning', 6, 0).kind, 'tie');
+assert.equal(claimStepResponse(sp, 'morning', 'spring-morning', 2, 0).kind, 'lost');
+assert.equal(claimStepResponse(sp, 'morning', 'spring-morning', 0, 0).kind, 'zero');
+assert.equal(claimStepResponse(sp, 'morning', 'spring-morning', 3, 0).kind, 'claim');
+assert.equal(claimStepResponse(sp, 'morning', 'spring-morning', 0, 2).kind, 'skipped');
+assert.equal(claimStepResponse(sp, 'both', 'spring-zero', 0, 2).kind, 'peak');
+assert.match(claimStepResponse(sp, 'all', 'spring-zero', 5, 1).text, /Saturday at noon had 5 sparrows/);
+assert.doesNotMatch(claimStepResponse(sp, 'all', 'spring-zero', 5, 1).text, /tie for the most/);
+assert.match(claimStepResponse(sp, 'all', 'spring-morning', 5, 1).text, /Saturday at noon had 5 sparrows — looking outside mornings finds even more/);
+assert.match(claimStepResponse(sp, 'tea', 'spring-morning', 1, 2).text, /Tuesday teatime also had 2 sparrows/);
+assert.equal(claimStepResponse(sp, 'tea', 'spring-morning', 2, 2).kind, 'other');
+assert.match(claimStepResponse(sp, 'tea', 'spring-morning', 2, 2).text, /Wednesday teatime had 1 sparrow — fewer than Thursday morning’s 2/);
+assert.doesNotMatch(claimStepResponse(sp, 'tea', 'spring-morning', 2, 2).text, /even more/);
+assert.equal(claimStepResponse(sp, 'all', 'spring-noon', 5, 1).kind, 'peak');
+assert.equal(claimStepResponse(au, 'tea', 'autumn-return', 6, 2).kind, 'plan-peak');
+assert.match(claimStepResponse(au, 'morning', 'autumn-return', 2, 0).text, /On Mornings, 2 sparrows on Wednesday morning/);
+assert.equal(claimStepResponse(au, 'all', 'autumn-return', 1, 1).kind, 'peak');
+for (const step of CLAIM_STEPS) {
+  const wk = step === 'autumn-return' ? au : sp;
+  for (const p of plans) for (let d = 0; d < 7; d++) for (let t = 0; t < 3; t++) {
+    const r = claimStepResponse(wk, p, step, d, t);
+    assert.ok(!/\b(wrong|correct|score|points?)\b/i.test(r.text), r.text);
+  }
+}
+console.log('Garden book: seasons, observed zero, skipped/lost notes, busiest ties, Check Dot claim responses, plan comparisons and independent portable plans passed.');

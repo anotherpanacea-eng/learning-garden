@@ -453,6 +453,7 @@
         <p id="garden-words">“No sparrows on the rail on Monday morning,” reads Dot. Pip points. “Then who was there at teatime?”</p>
         <div id="garden-tools">
           <button id="garden-help" aria-expanded="false" aria-controls="garden-example">Try it with Dot</button>
+          <button id="garden-claim-open" aria-expanded="false" aria-controls="garden-claim">Check Dot’s claim</button>
           <button id="garden-share" hidden>Offer my plan</button>
         </div>
         <p id="garden-kept" role="status" hidden></p>
@@ -467,6 +468,16 @@
         </div>
       </section>
       <section id="garden-record" aria-label="Sparrow notes">
+        <div id="garden-claim" hidden>
+          <h2 id="garden-claim-title">Check Dot’s claim</h2>
+          <p id="garden-claim-prompt"></p>
+          <div id="garden-claim-choices" role="group" aria-label="Answer Dot" hidden></div>
+          <p id="garden-claim-reply" role="status"></p>
+          <div id="garden-claim-nav">
+            <button id="garden-claim-next" type="button">Next question</button>
+            <button id="garden-claim-close" type="button">Back to my plan</button>
+          </div>
+        </div>
         <h2>When shall we look?</h2>
         <div id="garden-plans" role="group" aria-label="Choose a plan"></div>
         <table id="garden-table" aria-label="Sparrows at each visit">

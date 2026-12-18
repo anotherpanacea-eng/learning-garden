@@ -57,8 +57,11 @@ def try_plans(page):
     expect(friday.last).to_have_text('5')
     page.locator('#garden-sound').tap()
     expect(page.locator('#garden-sound')).to_have_attribute('aria-pressed', 'true')
+    expect(page.locator('#garden-hint')).to_contain_text('watch them hop')
     targets.last.tap()
+    expect(page.locator('#garden-hint')).to_contain_text('Sparrow 5 hops.')
     page.locator('#garden-sound').tap()
+    expect(page.locator('#garden-hint')).to_contain_text('play their notes')
     page.locator('[data-plan=tea]').tap()
     expect(friday.first).to_have_attribute('data-state', 'skipped')
     page.locator('[data-plan=all]').press('Enter')
@@ -96,6 +99,102 @@ def try_plans(page):
     page.emulate_media(reduced_motion='reduce')
     page.set_viewport_size({'width': 1024, 'height': 768})
     assert records(page) == before
+    story['back_to_path'](page)
+
+
+def check_dots_claim(page):
+    # Optional "Check Dot's claim": hides automatic busiest highlights and readout, runs non-leading
+    # Spring -> Autumn steps, fits 320px portrait cleanly, and leaves saved plan untouched.
+    before = row(page)['progress']
+    open_garden(page)
+    # Quick route honestly reports ties and 0-5 lost-note uncertainty.
+    page.locator('#garden-seasons [data-season=spring]').tap()
+    page.locator('[data-plan=morning]').tap()
+    expect(page.locator('#garden-best')).to_contain_text('Tie: Thursday morning, Sunday morning.')
+    expect(page.locator('#garden-best')).to_contain_text('could be higher, up to 5')
+    page.locator('[data-plan=all]').tap()
+    expect(page.locator('#garden-best')).to_contain_text('could tie 5')
+    # Start challenge from Summer/tea at Friday teatime so we verify exact restoration (including sighting) on exit.
+    page.locator('#garden-seasons [data-season=summer]').tap()
+    page.locator('[data-plan=tea]').tap()
+    page.locator('#garden-table tbody tr').nth(4).locator('button').last.tap()
+    expect(page.locator('#garden-caption')).to_contain_text('Friday teatime · 5 sparrows')
+    page.locator('#garden-claim-open').tap()
+    expect(page.locator('#garden-claim')).to_be_visible()
+    expect(page.locator('#garden-best')).to_be_hidden()
+    expect(page.locator('#garden-find')).to_be_hidden()
+    expect(page.locator('#garden-table .busiest')).to_have_count(0)
+    expect(page.locator('#garden-claim-prompt')).to_contain_text('only morning when I saw two sparrows')
+    # Step 1: Sunday AM tie, Wednesday AM lost, Monday AM zero.
+    rows = page.locator('#garden-table tbody tr')
+    rows.nth(6).locator('button').first.tap()
+    expect(page.locator('#garden-claim-reply')).to_contain_text('Sunday morning also had 2')
+    rows.nth(2).locator('button').first.tap()
+    expect(page.locator('#garden-claim-reply')).to_contain_text('Missing note')
+    rows.nth(0).locator('button').first.tap()
+    expect(page.locator('#garden-claim-reply')).to_contain_text('real check')
+    # Step 2: Monday zero question -> switch to AM + tea -> scan unhighlighted table for 4; plan change clears stale reply.
+    page.locator('#garden-claim-next').tap()
+    page.locator('#garden-claim-choices [data-choice="only-morning"]').tap()
+    page.locator('[data-plan=both]').tap()
+    expect(page.locator('#garden-table .busiest')).to_have_count(0)
+    rows.nth(0).locator('button').last.tap()
+    expect(page.locator('#garden-claim-reply')).to_contain_text('Monday teatime had 4 sparrows')
+    page.locator('[data-plan=all]').tap()
+    expect(page.locator('#garden-claim-reply')).to_have_text('')
+    rows.nth(5).locator('button').nth(1).tap()
+    expect(page.locator('#garden-claim-reply')).to_contain_text('Saturday at noon had 5 sparrows')
+    expect(page.locator('#garden-claim-reply')).not_to_contain_text('tie for the most')
+    # Step 3: balanced dash choices + Saturday noon check on All three -> scan for 5.
+    page.locator('#garden-claim-next').tap()
+    expect(page.locator('#garden-claim-choices [data-choice="dash-is-zero"]')).to_be_visible()
+    expect(page.locator('#garden-claim-choices [data-choice="dash-not-zero"]')).to_be_visible()
+    page.locator('[data-plan=all]').tap()
+    rows.nth(5).locator('button').nth(1).tap()
+    expect(page.locator('#garden-claim-reply')).to_contain_text('Saturday at noon had 5')
+    # Step 4: Autumn deliberately reset to Teatimes only with non-leading initial prompt.
+    page.locator('#garden-claim-next').tap()
+    expect(page.locator('[data-plan=tea]')).to_have_attribute('aria-pressed', 'true')
+    expect(page.locator('#garden-claim-prompt')).not_to_contain_text('change')
+    expect(page.locator('#garden-claim-choices')).to_be_hidden()
+    # Independent tap on Sun Tea (4) unlocks the separate follow-up choice only afterward.
+    rows.nth(6).locator('button').last.tap()
+    expect(page.locator('#garden-claim-reply')).to_contain_text('Sunday teatime')
+    expect(page.locator('#garden-claim-choices [data-choice="try-other"]')).to_be_visible()
+    # Switch to All three and find Tuesday noon (5) at 320px; reply must scroll into view!
+    page.set_viewport_size({'width': 320, 'height': 568})
+    page.locator('[data-plan=all]').tap()
+    expect(page.locator('#garden-claim-reply')).to_have_text('')
+    rows.nth(1).locator('button').nth(1).tap()
+    expect(page.locator('#garden-claim-reply')).to_contain_text('Tuesday at noon had 5')
+    box = page.locator('#garden-claim-reply').bounding_box()
+    assert box and box['y'] >= 0 and box['y'] + box['height'] <= 568, box
+    assert page.locator('#garden').evaluate('d => d.scrollWidth <= d.clientWidth + 1')
+    small = page.locator('#garden-claim button:visible, #garden-plans button:visible, #garden-table button:visible')
+    assert small.evaluate_all('bs => bs.every(b => b.offsetHeight >= 44 && b.offsetWidth >= 44)')
+    page.set_viewport_size({'width': 1024, 'height': 768})
+    # Exit restores prior Summer/tea snapshot INCLUDING Friday teatime sighting, highlights, and leaves saved farm untouched.
+    page.locator('#garden-claim-close').tap()
+    expect(page.locator('#garden-claim')).to_be_hidden()
+    expect(page.locator('#garden-claim-open')).to_be_focused()
+    expect(page.locator('#garden-seasons [data-season=summer]')).to_have_attribute('aria-pressed', 'true')
+    expect(page.locator('[data-plan=tea]')).to_have_attribute('aria-pressed', 'true')
+    expect(page.locator('#garden-caption')).to_contain_text('Friday teatime · 5 sparrows')
+    expect(page.locator('#garden-best')).to_be_visible()
+    expect(page.locator('#garden-table .busiest')).to_have_count(1)
+    # Turning back to the saved season tab (Summer) restores plan AND Friday teatime sighting; turning to another season restores plan!
+    page.locator('#garden-claim-open').tap()
+    expect(page.locator('[data-plan=morning]')).to_have_attribute('aria-pressed', 'true')
+    page.locator('#garden-seasons [data-season=summer]').tap()
+    expect(page.locator('#garden-claim')).to_be_hidden()
+    expect(page.locator('[data-plan=tea]')).to_have_attribute('aria-pressed', 'true')
+    expect(page.locator('#garden-caption')).to_contain_text('Friday teatime · 5 sparrows')
+    page.locator('#garden-claim-open').tap()
+    page.locator('#garden-seasons [data-season=winter]').tap()
+    expect(page.locator('#garden-claim')).to_be_hidden()
+    expect(page.locator('[data-plan=tea]')).to_have_attribute('aria-pressed', 'true')
+    close_garden(page)
+    assert row(page)['progress'] == before
     story['back_to_path'](page)
 
 
@@ -172,10 +271,11 @@ def main():
                 expect(page.locator('#offline-message')).to_have_text('This world is ready offline.', timeout=15000)
                 farm['create'](page, 'Sunflower')
                 try_plans(page)
+                check_dots_claim(page)
                 offer_plan(page, context, origin)
                 assert not errors, errors
                 context.close()
-                print('Garden: four seasons, notes, time plans, played birds, farm mark, stale tab and offline copy passed.')
+                print('Garden: four seasons, notes, time plans, played birds, Check Dot claim challenge, farm mark, stale tab and offline copy passed.')
         finally:
             server.shutdown()
 
