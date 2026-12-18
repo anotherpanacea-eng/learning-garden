@@ -7,9 +7,10 @@
 
 ## 1. Exact Exchange Check Across 9, 10, 11, and 12 Baskets
 
-Fixed stall agreement in Spec 680 §3.2 (`market-rate-core.mjs`): `rate = {baskets: 3, bundles: 2}`.  
-State invariant: `{bank, mat, lots}` with non-negative safe integers, `0 <= mat < 3`. Total baskets `N = bank + mat + 3 * lots`.  
-Completed lots yield `bundles = 2 * lots` (an incomplete mat yields `0` bundles).  
+- Fixed stall agreement in Spec 680 §3.2 (`market-rate-core.mjs`): `rate = {baskets: 3, bundles: 2}`.
+- State invariant: `{bank, mat, lots}` with non-negative safe integers, `0 <= mat < 3`. Total baskets `N = bank + mat + 3 * lots`.
+- Completed lots yield `bundles = 2 * lots` (an incomplete mat yields `0` bundles).
+
 Predicates:
 - `spareOffered(state, rate)` ⇔ `bank === 0 && lots > 0 && mat > 0 && mat < 3`
 - Single-spare handback offered ⇔ `spareOffered(state, rate) && tally(state, rate).waiting === 1` (where `waiting = bank + mat`)

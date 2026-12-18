@@ -21,19 +21,28 @@
 
 ### Core concept: **“Listen to the gap”** (optional strip at the storm window, keeping `singInRain` untouched)
 
-1. **Why this single idea first:** It converts the storm film’s quantitative cue (`FLASHES` wait times) into an active **compare → predict → test** loop on the existing `storm-window.mjs` canvas — zero new room, zero new save field, zero scoring, and zero edits to Ember’s rain song.
+1. **Why this single idea first:** It adapts the storm film’s flash-to-thunder wait cue into a separate practice **compare → predict → test** loop on the existing `storm-window.mjs` canvas (with a later non-storm sight-to-sound transfer on the existing `valley.mjs` scene) — zero new room, zero new save field, zero scoring, and zero edits to Ember’s rain song.
 2. **Accurate scientific inference (per NWS lightning-thunder guidance):**
    - A **longer flash-to-thunder interval** tells us **that specific lightning flash occurred farther away** than a flash with a shorter interval (because light reaches us almost instantly while sound travels much more slowly).
    - **Important real-world limit:** Two successive flashes can occur in **different parts of a storm**, so two intervals alone **do not prove** the storm’s overall direction of travel or guarantee what the third interval will be!
-3. **One testable prediction at the storm window (sound-off and reduced-motion safe):**
-   - **Observe:** A gentle sky-edge brighten (steady `"Flash"` badge in reduced motion; never a full-screen strobe) starts a visible 1-second pulsing beat counter (`1, 2, 3…`), and a visible ripple ring + `"Rumble!"` marks thunder.
-   - **Step 1 — Compare two flashes:** Flash A gives `1` beat; Flash B gives `3` beats. Dot asks: **“Which flash was farther away?”** (`Flash A` / `Flash B` / `Same`).
-   - **Step 2 — Predict within the illustrated model (preserving honest uncertainty):** Before Flash C, Dot asks: *“In this story storm, Flash A was 1 beat and Flash B was 3 beats. If the storm keeps moving the same way, what might Flash C be — or can we be sure?”* Choices: **Longer than 3**, **Shorter than 3**, or **Can’t tell for sure (lightning can strike in a different part of the storm!)**.
-   - **Both answers are respected:** Predicting `"Longer than 3"` is tested directly against the illustrated model’s Flash C (`5` beats), AND choosing **`"Can’t tell for sure"`** is explicitly affirmed as a smart real-world inference! A second optional contrast (`4` beats → `2` beats) shows that a shorter wait means a *closer* flash.
-   - **Explicit model boundary (child-visible):** Counting beats compares which flash was closer or farther — never `"1 second = 1 mile"` and never when it is safe to go outside.
-4. **One different use on a later visit (Test 4 transfer — controlled puddle/dish comparison at the farm):**
-   - On a later sunny visit at the farm (`farm`, beside Dot’s garden beds), instead of comparing raw marsh waterlines (where runoff and soil seepage confound evaporation!), place **two identical shallow stone saucers of rainwater** side by side on a non-porous windowsill/bench — **one open in warm sun + breeze** and **one covered with a glass lid (or shaded)**, both filled to the same starting mark.
-   - The player predicts which saucer’s mark will be **lower, higher, or the same** by teatime, then checks both saucers. Controlling out seepage/runoff lets the player honestly attribute the uncovered saucer’s drop to water going back into the air (`Rain & Puddles` `mt_TlLE4cZgOr`).
+3. **One testable prediction at the storm window (sound-off and reduced-motion safe; separate from film timings):**
+   - **Separate practice examples:** Keep the storm film’s actual timings (`0.6 s → 2.0 s → 3.0 s` in `storm-film.mjs`) separate from these storm-window practice rounds, which use clean whole-beat examples (`1`, `3`, `5` beats; plus a `4 → 2` contrast).
+   - **Observe (sound-off & reduced-motion safe):** A gentle sky-edge brighten (steady `"Flash"` badge in reduced motion; never a full-screen strobe) starts a visible 1-second beat counter (`1, 2, 3…`, shown as calm numbered steps without pulsing in reduced motion), and a visible ripple ring (steady ring in reduced motion) + `"Rumble!"` caption marks thunder so every beat can be counted with sound off.
+   - **Step 1 — Compare two practice flashes:** Flash A gives `1` beat; Flash B gives `3` beats. Dot asks: **“Which flash was farther away?”** (`Flash A` / `Flash B` / `Same`, varying which flash is farther across rounds).
+   - **Step 2a — “What’s your guess?” (prediction only; all choices handled):** Before Flash C, Dot asks: *“In these practice beats, Flash A was 1 beat and Flash B was 3 beats. What’s your guess for Flash C?”* Three short, evenly matched choices avoid telegraphing an answer by length or tone: **`Shorter than 3`**, **`About 3`**, or **`Longer than 3`**. Every choice gets a real response before testing:
+     - `Shorter than 3` → *“You thought sooner. Let’s count.”*
+     - `About 3` → *“You thought about the same wait. Let’s count.”*
+     - `Longer than 3` → *“You thought a longer wait. Let’s count.”*
+     Flash C then plays out all **5 beats** visibly (`1 · 2 · 3 · 4 · 5` → `"Rumble!"`) so the player can count and compare their prediction against `5` even with sound off and reduced motion on.
+   - **Step 2b — “Can we be sure?” (separate uncertainty check):** After comparing, Dot asks separately: *“In a real storm, if two waits get longer, can we be sure the next flash will wait longer too?”* Two short, balanced buttons — **`Yes, always`** or **`No, not for sure`** (no explanatory hint in the button label). Choosing **`No, not for sure`** is affirmed because real lightning can strike in a different part of a storm; choosing **`Yes, always`** leads into a gentle contrast (`4` beats → `2` beats) showing that a shorter wait can follow next and means that flash was *closer*.
+   - **Explicit model boundary (child-visible, no safety advice):** Counting beats compares only which flash was closer or farther — never `"1 second = 1 mile"` and never safety advice or when it is safe to go outside.
+4. **One different use on a later visit (Test 4 transfer of the sight-to-sound gap — valley mallet & knock):**
+   - On a later clear visit in the valley (`valley.mjs`), transfer the **same sight-before-sound gap** to a non-storm event: a visible mallet strike across the valley (steady `"Strike"` badge in reduced motion) starts the same visible 1-second beat counter until a captioned **`"Knock!"`** arrives (sound-off and reduced-motion safe).
+   - Compare a near strike (`1` beat to `"Knock!"`) with a far strike across the valley (`4` beats to `"Knock!"`), letting the player judge which strike was farther away or predict and count another strike using the same sight-to-sound gap, with no storm or safety framing.
+5. **Separate weather idea (distinct from the gap — controlled saucer evaporation at the farm):**
+   - Keep shallow stone saucers as a **separate** `Rain & Puddles` (`mt_TlLE4cZgOr`) idea at the farm (`farm`, beside Dot’s garden beds), rather than a second use of the flash-to-rumble gap, because a child can solve the saucers without using any sight-to-sound gap.
+   - Place **two identical non-porous shallow stone saucers of rainwater** side by side in the same spot (matching sun, breeze, and temperature while ruling out soil seepage and runoff), filled to the same starting mark, with **one variable changed**: **lid off vs. clear lid on** in the same conditions.
+   - The player predicts whether the uncovered saucer’s mark will be **lower, higher, or the same** by teatime, then checks both saucers directly.
 
 ---
 
