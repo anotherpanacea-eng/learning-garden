@@ -1,0 +1,360 @@
+{
+  "order": "TOPIC-TRIAGE-m2-supper",
+  "fleet": "LG-100",
+  "pins": {
+    "main": "75dc528f255e7633890749e64c68d05320fb9227",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "review": "Claude pass for Codex review. Candidate homes only. Hard edges need support before a coverage claim. Soft edges are suggestions. Neither restricts access.",
+  "fit": "1 close reuse, 9 partial fit, 10 no suitable action identified. Family is an authoring suggestion.",
+  "open_questions": [
+    "Two each or share between two: every direction gives both numbers, so neither meaning is tested. Should Ember's regroup hide the share size?",
+    "Harder variation: seven puffs, two plates. One is left over on Ember's tray. The player chooses who gets it, and the neighbour answers.",
+    "Keep the quick route: Fill all plates in the welcome and the existing Help practice stay as they are."
+  ],
+  "rows": [
+    {
+      "topic_id": "mt_PZ909yPrEC",
+      "name": "Multiplication as repeated addition",
+      "place": "cafe",
+      "character": "Ember and Pip",
+      "family": "M2-I",
+      "fit": 2,
+      "hard": [
+        "mt_OvyoRo47K-"
+      ],
+      "soft": [
+        "mt_nvdpxAJTBG"
+      ],
+      "action": "Fill the sunny window's three plates with two puffs each and ring: the reply shows 3 × 2 = and the running sum 2 + 2 + 2. Welcome and free play both ask for this.",
+      "reuse": "Close reuse. The player makes the equal sets; the program checks the bell and writes the sum and product only after a served table. The hard edge (combining) is scoped practice at the joining orders.",
+      "source": "dist/world/counter.mjs (ring, startPuzzle, ringPuzzle, showDirections), dist/world/supper-core.mjs (scoop, move, serve, anotherTable), dist/world/regroup-core.mjs (offers, adjust), dist/world/content/supper.json"
+    },
+    {
+      "topic_id": "mt_LpSuPgL31x",
+      "name": "Division as equal sharing",
+      "place": "cafe",
+      "character": "Ember and Pip",
+      "family": "M2-I",
+      "fit": 1,
+      "hard": [
+        "mt_zuKAX6lcYR"
+      ],
+      "soft": [],
+      "action": "After the sunny window is served (three pairs), Ember offers one fewer plate. The six puffs come off the lifted plate onto her tray and the player moves them until two plates have three each. Ringing an uneven but complete table replies 'Enough for everyone! Pass one'.",
+      "reuse": "Partial. Every direction states both the number of plates and the puffs on each, so the player fills to a known size and never finds the share. Grouping (how many plates of two) is never asked: the plate count comes from the guests. The hard edge is scoped practice only.",
+      "source": "dist/world/counter.mjs (ring, startPuzzle, ringPuzzle, showDirections), dist/world/supper-core.mjs (scoop, move, serve, anotherTable), dist/world/regroup-core.mjs (offers, adjust), dist/world/content/supper.json",
+      "question": "Should Ember's regroup say only 'Share these between two' and leave the size for the player to find?"
+    },
+    {
+      "topic_id": "mt_iNdrM2-oJf",
+      "name": "What Division Means",
+      "place": "cafe",
+      "character": "Ember and Pip",
+      "family": "M2-I",
+      "fit": 1,
+      "hard": [
+        "mt_LpSuPgL31x"
+      ],
+      "soft": [],
+      "action": "Both meanings appear on screen but the program supplies them: 'Make 3 equal groups. Put 2 puffs on each plate.' gives the group count and the size together.",
+      "reuse": "Partial. The source asks the player to interpret a quotient as share size or group count. Here neither is unknown. The hard edge is itself a partial fit.",
+      "source": "dist/world/counter.mjs (ring, startPuzzle, ringPuzzle, showDirections), dist/world/supper-core.mjs (scoop, move, serve, anotherTable), dist/world/regroup-core.mjs (offers, adjust), dist/world/content/supper.json",
+      "question": "Which one unknown should each meaning hide: the size for sharing, the plate count for grouping?"
+    },
+    {
+      "topic_id": "mt_C9ZfT-4cgn",
+      "name": "Commutative Multiplication",
+      "place": "cafe",
+      "character": "Ember and Pip",
+      "family": "M2-I",
+      "fit": 1,
+      "hard": [
+        "mt_PZ909yPrEC"
+      ],
+      "soft": [
+        "mt_GRWwTDZ3wD"
+      ],
+      "action": "Welcome serves the sunny window (3 plates of 2) and the little nook (2 plates of 3). In free play, the Last table button (3 × 2) and then Try 2 plates show the swapped table (anotherTable) in place of the player's own. The bites and plates trade places; the total stays six.",
+      "reuse": "Partial. The player sees both orders and can compare, but nothing shows that division does not commute, and the What if? table is drawn by the program.",
+      "source": "dist/world/counter.mjs (ring, startPuzzle, ringPuzzle, showDirections), dist/world/supper-core.mjs (scoop, move, serve, anotherTable), dist/world/regroup-core.mjs (offers, adjust), dist/world/content/supper.json",
+      "question": "Is the What if? swap enough, or should the player build the swapped table themselves?"
+    },
+    {
+      "topic_id": "mt_GRWwTDZ3wD",
+      "name": "Arrays for multiplication",
+      "place": "cafe",
+      "character": "Ember and Pip",
+      "family": "M2-I",
+      "fit": 1,
+      "hard": [
+        "mt_LpSuPgL31x",
+        "mt_PZ909yPrEC"
+      ],
+      "soft": [],
+      "action": "A served table lays plates in a row with equal puffs on each: a one-row picture of rows and columns.",
+      "reuse": "Partial. Plates of puffs are equal groups, not a rectangular array, and division situations are only partly present (see equal sharing).",
+      "source": "dist/world/counter.mjs (ring, startPuzzle, ringPuzzle, showDirections), dist/world/supper-core.mjs (scoop, move, serve, anotherTable), dist/world/regroup-core.mjs (offers, adjust), dist/world/content/supper.json",
+      "question": "Would the long table (4 plates of 3) read as an array if puffs stood in a grid?"
+    },
+    {
+      "topic_id": "mt_0u4KLbvBa1",
+      "name": "Odd and even numbers",
+      "place": "cafe",
+      "character": "Ember and Pip",
+      "family": "M2-I",
+      "fit": 1,
+      "hard": [
+        "mt_LpSuPgL31x"
+      ],
+      "soft": [
+        "mt_nvdpxAJTBG"
+      ],
+      "action": "Proposed harder variation: seven puffs and two plates. One puff is left on Ember's tray after both plates hold three, and the program's spare line already exists for a leftover.",
+      "reuse": "Partial and new. No current table has an odd total to share between two; every order divides evenly. The variation is a later build.",
+      "source": "dist/world/counter.mjs (ring, startPuzzle, ringPuzzle, showDirections), dist/world/supper-core.mjs (scoop, move, serve, anotherTable), dist/world/regroup-core.mjs (offers, adjust), dist/world/content/supper.json",
+      "question": "Is an odd number shared between two the right first leftover?"
+    },
+    {
+      "topic_id": "mt_xZvDCYA5Ae",
+      "name": "Unknown in Multiplication & Division",
+      "place": "cafe",
+      "character": "Ember and Pip",
+      "family": "M2-II",
+      "fit": 1,
+      "hard": [
+        "mt_GDG9_SZmsO"
+      ],
+      "soft": [],
+      "action": "In Ember's regroup the player has six puffs and two plates and must reach the stated size: 2 × ? = 6 made with hands. The size is told, so only the moves are unknown.",
+      "reuse": "Partial. The source wants the unknown found; here it is given. The hard edge is an explanation reference only.",
+      "source": "dist/world/counter.mjs (ring, startPuzzle, ringPuzzle, showDirections), dist/world/supper-core.mjs (scoop, move, serve, anotherTable), dist/world/regroup-core.mjs (offers, adjust), dist/world/content/supper.json",
+      "question": "Would hiding the size in the regroup turn this into a genuine unknown factor?"
+    },
+    {
+      "topic_id": "mt_GDG9_SZmsO",
+      "name": "Division as Unknown Factor",
+      "place": "cafe",
+      "character": "Ember and Pip",
+      "family": "M2-II",
+      "fit": 1,
+      "hard": [
+        "mt_gtTl3R5buH",
+        "mt_iNdrM2-oJf"
+      ],
+      "soft": [],
+      "action": "Ember's regroup: the long table (4 plates of 3) becomes 3 plates of 4 in free play. Twelve puffs, three plates, the size that makes twelve.",
+      "reuse": "Partial. As above the size is stated. One hard edge is not yet mapped and the other is a partial fit.",
+      "source": "dist/world/counter.mjs (ring, startPuzzle, ringPuzzle, showDirections), dist/world/supper-core.mjs (scoop, move, serve, anotherTable), dist/world/regroup-core.mjs (offers, adjust), dist/world/content/supper.json"
+    },
+    {
+      "topic_id": "mt_Zdv-b-iW5K",
+      "name": "Multiplication and Division Word Problems",
+      "place": "cafe",
+      "character": "Ember and Pip",
+      "family": "M2-II",
+      "fit": 1,
+      "hard": [
+        "mt_gtTl3R5buH",
+        "mt_iNdrM2-oJf"
+      ],
+      "soft": [],
+      "action": "Each table is a small spoken equal-groups problem with an action answer.",
+      "reuse": "Partial. Totals stay within 12, arrays and measurement are absent, and one hard edge is not yet mapped.",
+      "source": "dist/world/counter.mjs (ring, startPuzzle, ringPuzzle, showDirections), dist/world/supper-core.mjs (scoop, move, serve, anotherTable), dist/world/regroup-core.mjs (offers, adjust), dist/world/content/supper.json"
+    },
+    {
+      "topic_id": "mt_gtTl3R5buH",
+      "name": "What Multiplication Means",
+      "place": "cafe",
+      "character": "Ember and Pip",
+      "family": "M2-I",
+      "fit": 1,
+      "hard": [
+        "mt_B1zj1RwQ3a",
+        "mt_PZ909yPrEC"
+      ],
+      "soft": [],
+      "action": "After a served table the reply writes 3 × 2 = with the sum beside it: the product as the total in three groups of two.",
+      "reuse": "Partial. The interpretation is shown, not asked for, and hard edge mt_B1zj1RwQ3a (arrays as sums of equal addends) is not yet mapped.",
+      "source": "dist/world/counter.mjs (ring, startPuzzle, ringPuzzle, showDirections), dist/world/supper-core.mjs (scoop, move, serve, anotherTable), dist/world/regroup-core.mjs (offers, adjust), dist/world/content/supper.json"
+    },
+    {
+      "topic_id": "mt_p-nbe0w_lf",
+      "name": "Division with remainders",
+      "place": null,
+      "character": "Ember and Pip",
+      "family": "M2-II",
+      "fit": 0,
+      "hard": [
+        "mt_AR-K72OIIO",
+        "mt_MCu_SNg_OW",
+        "mt_q9EaJc2FP8"
+      ],
+      "soft": [],
+      "action": "No suitable action: the source is multi-step four-operation problems with written equations, far above one spare puff.",
+      "reuse": "Unassigned. The leftover variation touches the idea of a remainder, but the topic's hard edges are written multiplication and short division.",
+      "source": "dist/world/counter.mjs (ring, startPuzzle, ringPuzzle, showDirections), dist/world/supper-core.mjs (scoop, move, serve, anotherTable), dist/world/regroup-core.mjs (offers, adjust), dist/world/content/supper.json",
+      "question": "Does a remainder in context need its own home before this topic is triaged again?"
+    },
+    {
+      "topic_id": "mt_WsM4EmdOLe",
+      "name": "Division with remainders (age 10+)",
+      "place": null,
+      "character": "Ember and Pip",
+      "family": "M2-II",
+      "fit": 0,
+      "hard": [
+        "mt_MCu_SNg_OW"
+      ],
+      "soft": [
+        "mt_XLP1IM3Qbb"
+      ],
+      "action": "No suitable action: formal long division.",
+      "reuse": "Unassigned.",
+      "source": "dist/world/counter.mjs (ring, startPuzzle, ringPuzzle, showDirections), dist/world/supper-core.mjs (scoop, move, serve, anotherTable), dist/world/regroup-core.mjs (offers, adjust), dist/world/content/supper.json",
+      "question": "Leave for a written-method home."
+    },
+    {
+      "topic_id": "mt_B1zj1RwQ3a",
+      "name": "Arrays for multiplication (age 7+)",
+      "place": null,
+      "character": "Ember and Pip",
+      "family": "M2-I",
+      "fit": 0,
+      "hard": [
+        "mt_GRWwTDZ3wD",
+        "mt_PZ909yPrEC"
+      ],
+      "soft": [],
+      "action": "No suitable action: plates are not rectangular arrays and no equation is written by the player.",
+      "reuse": "Unassigned.",
+      "source": "dist/world/counter.mjs (ring, startPuzzle, ringPuzzle, showDirections), dist/world/supper-core.mjs (scoop, move, serve, anotherTable), dist/world/regroup-core.mjs (offers, adjust), dist/world/content/supper.json",
+      "question": "See the long-table array question above."
+    },
+    {
+      "topic_id": "mt_UTnDKQkVX5",
+      "name": "Rows & Columns in Rectangles",
+      "place": null,
+      "character": "Ember and Pip",
+      "family": "M2-I",
+      "fit": 0,
+      "hard": [
+        "mt_B1zj1RwQ3a"
+      ],
+      "soft": [],
+      "action": "No suitable action: no rectangle is partitioned.",
+      "reuse": "Unassigned.",
+      "source": "dist/world/counter.mjs (ring, startPuzzle, ringPuzzle, showDirections), dist/world/supper-core.mjs (scoop, move, serve, anotherTable), dist/world/regroup-core.mjs (offers, adjust), dist/world/content/supper.json",
+      "question": "Where could a rectangle be split into rows and columns of squares?"
+    },
+    {
+      "topic_id": "mt_nZkL5-XjRX",
+      "name": "Factor Pairs & Commutativity",
+      "place": null,
+      "character": "Ember and Pip",
+      "family": "M2-III",
+      "fit": 0,
+      "hard": [
+        "mt_K5jM7vlVhA"
+      ],
+      "soft": [
+        "mt_Lb2ZnMdkYR"
+      ],
+      "action": "No suitable action at this level: the hard edge is all tables to 12 × 12 recall.",
+      "reuse": "Unassigned. Not yet mapped hard edge.",
+      "source": "dist/world/counter.mjs (ring, startPuzzle, ringPuzzle, showDirections), dist/world/supper-core.mjs (scoop, move, serve, anotherTable), dist/world/regroup-core.mjs (offers, adjust), dist/world/content/supper.json",
+      "question": "Later act."
+    },
+    {
+      "topic_id": "mt_WX30dzi4dt",
+      "name": "Fluent multiplication and division facts",
+      "place": null,
+      "character": "Ember and Pip",
+      "family": "M2-II",
+      "fit": 0,
+      "hard": [
+        "mt_HhuSDxwDNM",
+        "mt_wQ89AEXhz3"
+      ],
+      "soft": [
+        "mt_GDG9_SZmsO"
+      ],
+      "action": "No suitable action: fluency is not asked, and the strands forbid a fact-recall gate.",
+      "reuse": "Unassigned.",
+      "source": "dist/world/counter.mjs (ring, startPuzzle, ringPuzzle, showDirections), dist/world/supper-core.mjs (scoop, move, serve, anotherTable), dist/world/regroup-core.mjs (offers, adjust), dist/world/content/supper.json",
+      "question": "Is fluency ever a goal for this counter, or always practice by hand?"
+    },
+    {
+      "topic_id": "mt_pjfmCMMPjO",
+      "name": "Mental multiplication and division",
+      "place": null,
+      "character": "Ember and Pip",
+      "family": "M2-II",
+      "fit": 0,
+      "hard": [
+        "mt_K5jM7vlVhA"
+      ],
+      "soft": [
+        "mt_jY7uf0Cb7o"
+      ],
+      "action": "No suitable action: the counter is hands-on, not mental calculation.",
+      "reuse": "Unassigned.",
+      "source": "dist/world/counter.mjs (ring, startPuzzle, ringPuzzle, showDirections), dist/world/supper-core.mjs (scoop, move, serve, anotherTable), dist/world/regroup-core.mjs (offers, adjust), dist/world/content/supper.json",
+      "question": "Later act."
+    },
+    {
+      "topic_id": "mt_AR-K72OIIO",
+      "name": "Multiply & Add Problems",
+      "place": null,
+      "character": "Ember and Pip",
+      "family": "M2-II",
+      "fit": 0,
+      "hard": [
+        "mt_18fK9sQdIz",
+        "mt_EmR5n58jZt"
+      ],
+      "soft": [
+        "mt_Lb2ZnMdkYR"
+      ],
+      "action": "No suitable action: distributive and correspondence problems are absent.",
+      "reuse": "Unassigned.",
+      "source": "dist/world/counter.mjs (ring, startPuzzle, ringPuzzle, showDirections), dist/world/supper-core.mjs (scoop, move, serve, anotherTable), dist/world/regroup-core.mjs (offers, adjust), dist/world/content/supper.json",
+      "question": "Later act."
+    },
+    {
+      "topic_id": "mt_6-j1NO2ZUH",
+      "name": "Multiplicative Comparison",
+      "place": null,
+      "character": "Ember and Pip",
+      "family": "M2-II",
+      "fit": 0,
+      "hard": [
+        "mt_U4cIBXVug4",
+        "mt_Zdv-b-iW5K"
+      ],
+      "soft": [],
+      "action": "No suitable action: no table compares 'times as many'.",
+      "reuse": "Unassigned. The floating market's Pip's three more (spec 680) is a nearer home.",
+      "source": "dist/world/counter.mjs (ring, startPuzzle, ringPuzzle, showDirections), dist/world/supper-core.mjs (scoop, move, serve, anotherTable), dist/world/regroup-core.mjs (offers, adjust), dist/world/content/supper.json",
+      "question": "Would the floating market suit this better?"
+    },
+    {
+      "topic_id": "mt_LlMl2PbaZe",
+      "name": "Multiplying and dividing",
+      "place": null,
+      "character": "Ember and Pip",
+      "family": "M2-IV",
+      "fit": 0,
+      "hard": [
+        "mt_QqG6IdmTSE",
+        "mt_kDMKJ5Ztt6"
+      ],
+      "soft": [],
+      "action": "No suitable action: multiplying and dividing by 10, 100 and 1000.",
+      "reuse": "Unassigned.",
+      "source": "dist/world/counter.mjs (ring, startPuzzle, ringPuzzle, showDirections), dist/world/supper-core.mjs (scoop, move, serve, anotherTable), dist/world/regroup-core.mjs (offers, adjust), dist/world/content/supper.json",
+      "question": "Later act."
+    }
+  ]
+}

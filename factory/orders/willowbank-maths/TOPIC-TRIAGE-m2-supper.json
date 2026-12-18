@@ -1,0 +1,54 @@
+{
+  "id": "TOPIC-TRIAGE-m2-supper",
+  "type": "TOPIC-TRIAGE",
+  "tier": "A",
+  "batch": "willowbank-maths",
+  "inputs": {
+    "pins": {
+      "main": "75dc528f255e7633890749e64c68d05320fb9227",
+      "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+    },
+    "files": [
+      "curriculum/six-act-topic-plan.csv",
+      "curriculum/marble/dependencies.json",
+      "factory/lesson-brief.md",
+      "dist/world/supper-core.mjs",
+      "dist/world/content/supper.json",
+      "dist/world/counter.mjs"
+    ],
+    "topic_ids": [
+      "mt_LpSuPgL31x",
+      "mt_GRWwTDZ3wD",
+      "mt_PZ909yPrEC",
+      "mt_C9ZfT-4cgn",
+      "mt_0u4KLbvBa1",
+      "mt_B1zj1RwQ3a",
+      "mt_UTnDKQkVX5",
+      "mt_GDG9_SZmsO",
+      "mt_nZkL5-XjRX",
+      "mt_WX30dzi4dt",
+      "mt_pjfmCMMPjO",
+      "mt_Zdv-b-iW5K",
+      "mt_AR-K72OIIO",
+      "mt_xZvDCYA5Ae",
+      "mt_iNdrM2-oJf",
+      "mt_gtTl3R5buH",
+      "mt_p-nbe0w_lf",
+      "mt_6-j1NO2ZUH",
+      "mt_LlMl2PbaZe",
+      "mt_WsM4EmdOLe"
+    ],
+    "seat": "Opus",
+    "brief": "Separate equal sharing, making groups and counting. Check which of three pairs versus two threes the welcome and free counters actually let players make. Sketch a new use with a leftover and a choice of guest or dish. Keep the quick route."
+  },
+  "output": "factory/out/topic-triage/m2-supper.json",
+  "checks": [
+    "Match topic names and direct edges to the pinned source.",
+    "Check the route against playable actions. Treat later builds separately."
+  ],
+  "accept": "LG-100 candidate routes only. Cite the observable action and identify the missing evidence for each partial match. Leave unsupported topics unassigned.",
+  "forbid": [
+    "New progress restrictions, learner records or credit",
+    "Changing the atlas or inventing source evidence"
+  ]
+}
