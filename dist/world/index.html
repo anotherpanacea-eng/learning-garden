@@ -1861,7 +1861,11 @@
     // A rapid offline reload can interrupt a module fetch before the game starts.
     // Try the same module once more. Leave a persistent failure to the Retry button.
     const openPath = () => import('./walk.mjs');
-    openPath().catch(openPath).catch(() => {
+    openPath().catch(async () => {
+      // Let the browser finish cancelling the previous group of requests first.
+      await new Promise(resolve => setTimeout(resolve, 250));
+      return openPath();
+    }).catch(() => {
       document.querySelector('#load-message').textContent = 'The path didn’t open.';
       retry.hidden = false;
     });

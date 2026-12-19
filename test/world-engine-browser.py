@@ -265,6 +265,34 @@ def walk_landscape(page, context, origin, server):
     print('WebGL landscape: gesture, route, collision, interruption, and save preservation passed.')
 
 
+def interrupted_import(browser, origin):
+    # Exercise an interrupted module graph before Phaser creates the first canvas.
+    for persistent in (False, True):
+        page = browser.new_page(service_workers='block', has_touch=True)
+        page.set_default_timeout(15000)
+        attempts = []
+
+        def interrupt(route):
+            attempts.append(route.request.url)
+            if persistent or len(attempts) == 1:
+                route.abort('aborted')
+            else:
+                route.continue_()
+
+        path = '**/world/act-six-rain.mjs'
+        page.route(path, interrupt)
+        page.goto(origin + '/world/')
+        if persistent:
+            expect(page.locator('#retry')).to_be_visible()
+            page.unroute(path)
+            page.locator('#retry').tap()
+        page.wait_for_function('() => window.__worldWalk?.()')
+        expect(page.locator('#game canvas')).to_have_count(1)
+        expect(page.locator('#retry')).to_be_hidden()
+        assert len(attempts) == 2, attempts
+        page.close()
+
+
 def walk_small_portrait(browser, origin):
     page = browser.new_page(viewport={'width': 390, 'height': 650}, service_workers='block', has_touch=True, reduced_motion='reduce')
     page.set_default_timeout(6000)
@@ -331,6 +359,7 @@ def main():
                 page.set_default_timeout(7000)
                 walk_landscape(page, context, origin, server)
             with pw.chromium.launch(args=['--disable-webgl'], **options) as browser:
+                interrupted_import(browser, origin)
                 walk_small_portrait(browser, origin)
         finally:
             server.shutdown()
