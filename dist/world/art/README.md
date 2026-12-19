@@ -90,3 +90,9 @@ Guessing Owl take 1 has four equally scaled 200-pixel cells in clue order (rest,
 ## Broom flight and coven
 
 LG-126 uses Gemini's selected hero-broom take 1 and folk-witch-plum-pair take 1. The owner selected the seated rider with staggered boots and the hedgehog with a planted broom. Cut the rider as hero-broom and the two poses as folk-witch-plum-ask,folk-witch-plum-cheer. Use the manifest sizes and the anchors and atlas commands above in an empty staging directory. Rename sprites.png and sprites.json to flight.png and flight.json, update the image name in the metadata, and rebuild the offline inventory. The witch waves within talking distance. The original standing figure and drawn broom remain available if the sheet fails to load.
+
+## Three valley films
+
+The café, Paris archive and Bramble’s gate offer the approved 34, 32 and 31 second Willowbank recuts. The square H.264 copies retain the 864 px, 24 fps animation and the original synthesized scores. The posters come from the same cuts. The English cues in [short-films.mjs](../short-films.mjs) supply both the captions and the readable story. Paris is an imagined flight, separate from Lucie’s historical sources.
+
+The Library keeps its original players, including the gate’s timed example. Watching a valley film does not record an example or change a farm.

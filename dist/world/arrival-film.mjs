@@ -1,6 +1,6 @@
 // The Library keeps its original player. Here the film itself is the clock,
 // including when paused, replayed or showing still illustrations.
-export function mountArrival(panel, caption, failed) {
+export function mountArrival(panel, caption, failed, {file = 'arrival-storm', duration = 68} = {}) {
   const video = panel.querySelector('video');
   const controls = panel.querySelector('.storm-controls');
   const toggle = panel.querySelector('[data-storm=toggle]');
@@ -24,11 +24,12 @@ export function mountArrival(panel, caption, failed) {
     dispose();
     failed();
   }
+  const stamp = t => Math.floor(t / 60) + ':' + String(Math.floor(t % 60)).padStart(2, '0');
   function update() {
-    const t = Math.min(68, video.currentTime);
+    const t = Math.min(duration, video.currentTime);
     caption(t);
-    progress.style.width = (100 * t / 68) + '%';
-    const time = Math.floor(t / 60) + ':' + String(Math.floor(t % 60)).padStart(2, '0') + ' / 1:08';
+    progress.style.width = (100 * t / duration) + '%';
+    const time = stamp(t) + ' / ' + stamp(duration);
     if (clock.textContent !== time) clock.textContent = time;
   }
   function tick() {
@@ -72,9 +73,11 @@ export function mountArrival(panel, caption, failed) {
   story.addEventListener('toggle', () => { if (story.open) pause(); }, {signal});
   document.addEventListener('visibilitychange', () => { if (document.hidden) pause(); }, {signal});
 
+  window.addEventListener('pagehide', pause, {signal});
+
   // Use a complete response from the offline cache, even on browsers that
   // would otherwise make byte-range requests for inline video.
-  fetch(new URL('./art/arrival-storm.mp4', import.meta.url), {signal})
+  fetch(new URL('./art/' + file + '.mp4', import.meta.url), {signal})
     .then(response => {
       if (!response.ok) throw new Error('Film unavailable');
       return response.blob();
