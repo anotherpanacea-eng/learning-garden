@@ -1,0 +1,329 @@
+{
+  "order": "TOPIC-TRIAGE-w10-m4",
+  "fleet": "LG-103",
+  "pins": {
+    "main": "97e1a0ce87b039a7d97110b8d0218e3658389365",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "review": "Neon High LG-103 Wave 10 Mathematics triage pass (revised after Codex Astra 6.3 review). Candidate homes only. Live /world/ fit verified against main (97e1a0ce); upstream Marble title/description mismatches flagged; prerequisite statuses traced against main (97e1a0ce) and external draft triage candidates.",
+  "fit": "0 close reuse, 0 partial fit, 16 unassigned. Family is an authoring suggestion.",
+  "open_questions": [
+    "All 16 Mathematical Thinking (M4) meta-practice topics in w10-m4 are unassigned in /world/ at 97e1a0ce.",
+    "Upstream Marble title/description mismatches flagged: many Mathematical Thinking rows inherit generic content titles (\"Numbers on a number line\", \"Shape patterns\", \"Understanding fractions\", \"Working with money\", \"Fractions on a number line\", \"Times tables\") while their descriptions actually specify cross-cutting mathematical practices (strategic tool selection, using structure, connecting representations, mathematical precision, modeling, and generalizing).",
+    "Teacher-guided multi-step planning (mt_O_UOTiMvT_, mt_RKeheOL9uo) and open representation explanations work best as cross-strand practice rubrics embedded across Library #numbers and Act III-IV valley projects."
+  ],
+  "rows": [
+    {
+      "topic_id": "mt_O_UOTiMvT_",
+      "name": "Guided Multi-Step Problem Solving",
+      "place": null,
+      "character": "Bobbin and Dot",
+      "family": "M7-II",
+      "fit": 0,
+      "hard": [
+        "mt_WkKkb7W9Qd"
+      ],
+      "soft": [
+        "mt_QR3vxbN1o4",
+        "mt_VAWV_l7J0D",
+        "mt_klyw-tdlhP",
+        "mt_m1W6nTQJ2b"
+      ],
+      "action": "No suitable walking-world player action: no stop guides multi-step problem planning where the player filters relevant facts and picks operations.",
+      "reuse": "Unassigned. Guided multi-step planning belongs across Act II-III tasks (hard prerequisite mt_WkKkb7W9Qd is unassigned).",
+      "source": "dist/world/supper-core.mjs, dist/world/content/supper.json, dist/world/counter.mjs, dist/world/orchard.mjs, dist/world/mill.mjs, dist/world/jug.mjs, dist/world/ribbon-core.mjs, dist/whole-batches-ui.mjs, dist/parcel-packing-ui.mjs, factory/out/investigate/world-coverage-audit.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could a two-step mill repair order include one extra decoy fact so players identify relevant information first?"
+    },
+    {
+      "topic_id": "mt_zMEvtigoM3",
+      "name": "Numbers on a number line",
+      "place": null,
+      "character": "Bobbin",
+      "family": "M7-II",
+      "fit": 0,
+      "hard": [
+        "mt_20WfHhnL39"
+      ],
+      "soft": [
+        "mt_cqSf213hSa",
+        "mt_glPPG-kTQY"
+      ],
+      "action": "No suitable walking-world player action: Marble’s pinned description covers selecting among number lines, hundred squares, rulers, and part-whole models strategically; live stops fix one tool per scene.",
+      "reuse": "Unassigned. Strategic tool selection across early math models is absent in /world/ (hard prerequisite mt_20WfHhnL39 is unassigned; note Marble’s title mismatches its tool-selection description).",
+      "source": "dist/world/supper-core.mjs, dist/world/content/supper.json, dist/world/counter.mjs, dist/world/orchard.mjs, dist/world/mill.mjs, dist/world/jug.mjs, dist/world/ribbon-core.mjs, dist/whole-batches-ui.mjs, dist/parcel-packing-ui.mjs, factory/out/investigate/world-coverage-audit.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could a Library #numbers toolbox let learners pick between a number line, hundred square, or part-whole bar for each problem?"
+    },
+    {
+      "topic_id": "mt_DW2D1c0fKx",
+      "name": "Shape patterns",
+      "place": null,
+      "character": "Bobbin and Bramble",
+      "family": "M7-II",
+      "fit": 0,
+      "hard": [
+        "mt_uG2mjHFOlO"
+      ],
+      "soft": [
+        "mt_QCgbiVrwnp",
+        "mt_THl9GLxwoL"
+      ],
+      "action": "No suitable walking-world player action: Marble’s pinned description covers looking for and using mathematical structure across operations, place value, and shapes; live stops do not teach cross-domain structural transfer.",
+      "reuse": "Unassigned. Cross-domain use of mathematical structure is absent in /world/ (hard prerequisite mt_uG2mjHFOlO has a partial fit at cafe).",
+      "source": "dist/world/supper-core.mjs, dist/world/content/supper.json, dist/world/counter.mjs, dist/world/orchard.mjs, dist/world/mill.mjs, dist/world/jug.mjs, dist/world/ribbon-core.mjs, dist/whole-batches-ui.mjs, dist/parcel-packing-ui.mjs, factory/out/investigate/world-coverage-audit.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could comparing how 10-bundles simplify sums and how symmetry simplifies tiling highlight \"using structure\" explicitly?"
+    },
+    {
+      "topic_id": "mt_mQcWGh02no",
+      "name": "Choosing the right strategy",
+      "place": null,
+      "character": "Bobbin",
+      "family": "M7-III",
+      "fit": 0,
+      "hard": [
+        "mt_zMEvtigoM3"
+      ],
+      "soft": [
+        "mt_SrrsLiJkr3",
+        "mt_e4x3l2JeLI"
+      ],
+      "action": "No suitable walking-world player action: no stop asks the player to choose strategically among mental methods, jottings, formal algorithms, and calculators for multi-digit/decimal/fraction arithmetic.",
+      "reuse": "Unassigned. Strategic calculation-method selection belongs in Act III-IV Library #numbers (hard prerequisite mt_zMEvtigoM3 is unassigned).",
+      "source": "dist/world/supper-core.mjs, dist/world/content/supper.json, dist/world/counter.mjs, dist/world/orchard.mjs, dist/world/mill.mjs, dist/world/jug.mjs, dist/world/ribbon-core.mjs, dist/whole-batches-ui.mjs, dist/parcel-packing-ui.mjs, factory/out/investigate/world-coverage-audit.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could presenting \"299 + 150\" beside \"487 + 368\" ask which calls for mental compensation vs. written columns?"
+    },
+    {
+      "topic_id": "mt_2jbUekyTu4",
+      "name": "Extending Table Patterns",
+      "place": null,
+      "character": "Bobbin and Ember",
+      "family": "M7-III",
+      "fit": 0,
+      "hard": [
+        "mt_fZTn0W_iZR"
+      ],
+      "soft": [
+        "mt_IzQvs7k_sE",
+        "mt_wQ89AEXhz3"
+      ],
+      "action": "No suitable walking-world player action: no stop generalizes multiplication-table patterns to derive unknown facts from known ones and describe sequence rules.",
+      "reuse": "Unassigned. Generalizing table patterns is absent in /world/ (hard prerequisite mt_fZTn0W_iZR is unassigned).",
+      "source": "dist/world/supper-core.mjs, dist/world/content/supper.json, dist/world/counter.mjs, dist/world/orchard.mjs, dist/world/mill.mjs, dist/world/jug.mjs, dist/world/ribbon-core.mjs, dist/whole-batches-ui.mjs, dist/parcel-packing-ui.mjs, factory/out/investigate/world-coverage-audit.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could a cafe tray grid ask players to derive 7 x 6 from 5 x 6 + 2 x 6 and explain the rule?"
+    },
+    {
+      "topic_id": "mt_RKeheOL9uo",
+      "name": "Multi-Step Problem Solving",
+      "place": null,
+      "character": "Bobbin and Dot",
+      "family": "M7-III",
+      "fit": 0,
+      "hard": [
+        "mt_O_UOTiMvT_"
+      ],
+      "soft": [
+        "mt_95zxYqpP7m",
+        "mt_N8CpN1EJrP",
+        "mt_QaYfeVL-0C",
+        "mt_XuHmIn2xje"
+      ],
+      "action": "No suitable walking-world player action: no stop coaches guided multi-step mixed-operation planning with explicit reasonableness checks.",
+      "reuse": "Unassigned. Guided mixed-operation multi-step problem solving fits Act III-IV projects (hard prerequisite mt_O_UOTiMvT_ is unassigned).",
+      "source": "dist/world/supper-core.mjs, dist/world/content/supper.json, dist/world/counter.mjs, dist/world/orchard.mjs, dist/world/mill.mjs, dist/world/jug.mjs, dist/world/ribbon-core.mjs, dist/whole-batches-ui.mjs, dist/parcel-packing-ui.mjs, factory/out/investigate/world-coverage-audit.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could an Act III market-day supply planner ask players to estimate a rough range before calculating two steps?"
+    },
+    {
+      "topic_id": "mt_FAXjFkgG6X",
+      "name": "Shape patterns (age 7+)",
+      "place": null,
+      "character": "Bobbin",
+      "family": "M7-III",
+      "fit": 0,
+      "hard": [
+        "mt_DW2D1c0fKx"
+      ],
+      "soft": [
+        "mt_aPBzD28_mT",
+        "mt_u23IGDxOpk",
+        "mt_wvcFlwOrDl"
+      ],
+      "action": "No suitable walking-world player action: Marble’s pinned description covers applying place-value patterns to three-digit operations, multiplication/division structure, and shape-property classification; no stop covers this.",
+      "reuse": "Unassigned. Intermediate structural reasoning belongs in Act III-IV Library #numbers (hard prerequisite mt_DW2D1c0fKx is unassigned).",
+      "source": "dist/world/supper-core.mjs, dist/world/content/supper.json, dist/world/counter.mjs, dist/world/orchard.mjs, dist/world/mill.mjs, dist/world/jug.mjs, dist/world/ribbon-core.mjs, dist/whole-batches-ui.mjs, dist/parcel-packing-ui.mjs, factory/out/investigate/world-coverage-audit.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could spotting when 304 - 199 equals 305 - 200 build structural flexibility in Act III?"
+    },
+    {
+      "topic_id": "mt_dXq9VWm31W",
+      "name": "Understanding fractions",
+      "place": null,
+      "character": "Bobbin and Dot",
+      "family": "M7-III",
+      "fit": 0,
+      "hard": [
+        "mt_EBYGhd8X3x"
+      ],
+      "soft": [
+        "mt_19j_5AuuQI",
+        "mt_Kr3IyA6m-O"
+      ],
+      "action": "No suitable walking-world player action: Marble’s pinned description covers moving fluently across stories, diagrams, and equations with three-digit numbers and fractions; no stop assesses cross-representation explanation.",
+      "reuse": "Unassigned. Cross-representation fluency with three-digit numbers and fractions belongs in Act III-IV Library #numbers (hard prerequisite mt_EBYGhd8X3x is unassigned).",
+      "source": "dist/world/supper-core.mjs, dist/world/content/supper.json, dist/world/counter.mjs, dist/world/orchard.mjs, dist/world/mill.mjs, dist/world/jug.mjs, dist/world/ribbon-core.mjs, dist/whole-batches-ui.mjs, dist/parcel-packing-ui.mjs, factory/out/investigate/world-coverage-audit.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could asking players to match a farm water-jug diagram to both a story and a symbolic equation bridge representations?"
+    },
+    {
+      "topic_id": "mt_HY8Yycu_rz",
+      "name": "Understanding fractions (age 7+)",
+      "place": null,
+      "character": "Lucie and Bobbin",
+      "family": "M7-III",
+      "fit": 0,
+      "hard": [
+        "mt_TMoHjMhRS2"
+      ],
+      "soft": [
+        "mt_6oxQPNLHNv",
+        "mt_B8JOz79O6t",
+        "mt_a1FdAsRKOF"
+      ],
+      "action": "No suitable walking-world player action: Marble’s pinned description covers mathematical precision in place-value/fraction vocabulary, measurement units, and notation; no stop checks precision explicitly.",
+      "reuse": "Unassigned in /world/. Mathematical precision belongs across Act III-IV tasks (hard prerequisite mt_TMoHjMhRS2 holds Library scoped-practice references at #cafe/batches and #post/packing).",
+      "source": "dist/world/supper-core.mjs, dist/world/content/supper.json, dist/world/counter.mjs, dist/world/orchard.mjs, dist/world/mill.mjs, dist/world/jug.mjs, dist/world/ribbon-core.mjs, dist/whole-batches-ui.mjs, dist/parcel-packing-ui.mjs, factory/out/investigate/world-coverage-audit.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could mill and farm notebooks flag omitted units or ambiguous fraction wording before logging an entry?"
+    },
+    {
+      "topic_id": "mt_iQYPw8bMfN",
+      "name": "Working with money",
+      "place": null,
+      "character": "Pip and Bobbin",
+      "family": "M7-III",
+      "fit": 0,
+      "hard": [
+        "mt_f67qGDhyfi"
+      ],
+      "soft": [
+        "mt_DLcEzmmj2r",
+        "mt_mayItsxMUu"
+      ],
+      "action": "No suitable walking-world player action: Marble’s pinned description covers modeling measurement, money, and time problems with chosen representations and contextual interpretation; live stalls are fixed single-step prompts.",
+      "reuse": "Unassigned. Contextual measurement/money/time modeling fits Act III-IV floating-market projects (hard prerequisite mt_f67qGDhyfi is unassigned).",
+      "source": "dist/world/supper-core.mjs, dist/world/content/supper.json, dist/world/counter.mjs, dist/world/orchard.mjs, dist/world/mill.mjs, dist/world/jug.mjs, dist/world/ribbon-core.mjs, dist/whole-batches-ui.mjs, dist/parcel-packing-ui.mjs, factory/out/investigate/world-coverage-audit.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could an Act III ferry-and-market day planner combine coin budgets, travel minutes, and basket weights?"
+    },
+    {
+      "topic_id": "mt_d-WZC2OyMB",
+      "name": "Choosing mathematical tools",
+      "place": null,
+      "character": "Bobbin",
+      "family": "M7-IV",
+      "fit": 0,
+      "hard": [
+        "mt_mQcWGh02no"
+      ],
+      "soft": [
+        "mt_Ep7TDFuYUa",
+        "mt_IL86kadLSS"
+      ],
+      "action": "No suitable walking-world player action: no stop lets players choose strategically among mental, written, diagrammatic, fraction-model, and calculator-check tools.",
+      "reuse": "Unassigned. Strategic tool/calculator selection belongs in Act IV Library #numbers (hard prerequisite mt_mQcWGh02no is unassigned).",
+      "source": "dist/world/supper-core.mjs, dist/world/content/supper.json, dist/world/counter.mjs, dist/world/orchard.mjs, dist/world/mill.mjs, dist/world/jug.mjs, dist/world/ribbon-core.mjs, dist/whole-batches-ui.mjs, dist/parcel-packing-ui.mjs, factory/out/investigate/world-coverage-audit.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could an Act IV Library workbench provide a toggleable fraction bar, scratchpad, and check-calculator while asking which fits best?"
+    },
+    {
+      "topic_id": "mt_3VmBdlAeOZ",
+      "name": "Fractions on a number line",
+      "place": null,
+      "character": "Bobbin",
+      "family": "M7-IV",
+      "fit": 0,
+      "hard": [
+        "mt_dXq9VWm31W"
+      ],
+      "soft": [
+        "mt_AQo4u7O4sM",
+        "mt_TqDq6jyOmL"
+      ],
+      "action": "No suitable walking-world player action: Marble’s pinned description covers connecting stories, diagrams, number lines, and equations for multiplication, fractions, and decimals; no stop integrates all four.",
+      "reuse": "Unassigned. Multi-representation quantitative reasoning belongs in Act IV Library #numbers (hard prerequisite mt_dXq9VWm31W is unassigned).",
+      "source": "dist/world/supper-core.mjs, dist/world/content/supper.json, dist/world/counter.mjs, dist/world/orchard.mjs, dist/world/mill.mjs, dist/world/jug.mjs, dist/world/ribbon-core.mjs, dist/whole-batches-ui.mjs, dist/parcel-packing-ui.mjs, factory/out/investigate/world-coverage-audit.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could linking a number line, area model, and decimal equation for one mill problem reinforce multi-representation fluency?"
+    },
+    {
+      "topic_id": "mt_mywsN77hGZ",
+      "name": "Mathematical Precision",
+      "place": null,
+      "character": "Lucie and Bobbin",
+      "family": "M7-IV",
+      "fit": 0,
+      "hard": [
+        "mt_HY8Yycu_rz"
+      ],
+      "soft": [
+        "mt_h0CVtqI2xo",
+        "mt_y1n0Zwhoca"
+      ],
+      "action": "No suitable walking-world player action: no stop explicitly checks precise fraction/decimal vocabulary, angle-type naming, units, and relational symbols (=, <, >, /, x).",
+      "reuse": "Unassigned. Intermediate mathematical precision belongs across Act IV Library tasks (hard prerequisite mt_HY8Yycu_rz is unassigned).",
+      "source": "dist/world/supper-core.mjs, dist/world/content/supper.json, dist/world/counter.mjs, dist/world/orchard.mjs, dist/world/mill.mjs, dist/world/jug.mjs, dist/world/ribbon-core.mjs, dist/whole-batches-ui.mjs, dist/parcel-packing-ui.mjs, factory/out/investigate/world-coverage-audit.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could an Act IV proof-check ask players to fix misused \"=\", \"<\", or missing degree/unit symbols in a draft report?"
+    },
+    {
+      "topic_id": "mt_K3R0yaHVcx",
+      "name": "Modelling with multiplication and fractions",
+      "place": null,
+      "character": "Bobbin and Dot",
+      "family": "M7-IV",
+      "fit": 0,
+      "hard": [
+        "mt_iQYPw8bMfN"
+      ],
+      "soft": [
+        "mt_GzcJEVkNRn",
+        "mt_d8al9JcajP"
+      ],
+      "action": "No suitable walking-world player action: no stop models multi-topic real-world problems combining multiplication, area, fractions, and unit conversion.",
+      "reuse": "Unassigned. Cross-topic mathematical modeling belongs in Act IV valley engineering projects (hard prerequisite mt_iQYPw8bMfN is unassigned).",
+      "source": "dist/world/supper-core.mjs, dist/world/content/supper.json, dist/world/counter.mjs, dist/world/orchard.mjs, dist/world/mill.mjs, dist/world/jug.mjs, dist/world/ribbon-core.mjs, dist/whole-batches-ui.mjs, dist/parcel-packing-ui.mjs, factory/out/investigate/world-coverage-audit.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could designing a valley garden expansion combine area tiling, fractional seed packets, and meter-to-centimeter conversions?"
+    },
+    {
+      "topic_id": "mt_SmghasIvbT",
+      "name": "Multi-Step Problem Solving",
+      "place": null,
+      "character": "Bobbin",
+      "family": "M7-IV",
+      "fit": 0,
+      "hard": [
+        "mt_RKeheOL9uo"
+      ],
+      "soft": [
+        "mt_3y7xKP9MjU",
+        "mt_TDUpy57QVM",
+        "mt_WtcFrxGOgw"
+      ],
+      "action": "No suitable walking-world player action: no stop asks players to decompose and self-monitor multi-step problems spanning four operations, fractions, and area/volume.",
+      "reuse": "Unassigned. Independent multi-step problem monitoring fits Act IV-V Library projects (hard prerequisite mt_RKeheOL9uo is unassigned).",
+      "source": "dist/world/supper-core.mjs, dist/world/content/supper.json, dist/world/counter.mjs, dist/world/orchard.mjs, dist/world/mill.mjs, dist/world/jug.mjs, dist/world/ribbon-core.mjs, dist/whole-batches-ui.mjs, dist/parcel-packing-ui.mjs, factory/out/investigate/world-coverage-audit.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could a step-tracker scratchpad let Act IV-V learners list sub-steps and check off progress mid-problem?"
+    },
+    {
+      "topic_id": "mt_aivrWs6jrS",
+      "name": "Times tables (age 8+)",
+      "place": null,
+      "character": "Bobbin",
+      "family": "M7-IV",
+      "fit": 0,
+      "hard": [
+        "mt_2jbUekyTu4"
+      ],
+      "soft": [
+        "mt_Ep7TDFuYUa",
+        "mt_GzcJEVkNRn",
+        "mt_hbe_kdE_7C"
+      ],
+      "action": "No suitable walking-world player action: Marble’s pinned description covers generalizing times-table and equivalent-fraction patterns to derive facts and state general rules; no stop teaches this.",
+      "reuse": "Unassigned. Repeated-reasoning generalization belongs in Act IV Library #numbers (hard prerequisite mt_2jbUekyTu4 is unassigned).",
+      "source": "dist/world/supper-core.mjs, dist/world/content/supper.json, dist/world/counter.mjs, dist/world/orchard.mjs, dist/world/mill.mjs, dist/world/jug.mjs, dist/world/ribbon-core.mjs, dist/whole-batches-ui.mjs, dist/parcel-packing-ui.mjs, factory/out/investigate/world-coverage-audit.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could spotting equivalent-fraction scaling patterns let learners state the general rule for generating equivalent fractions?"
+    }
+  ]
+}
