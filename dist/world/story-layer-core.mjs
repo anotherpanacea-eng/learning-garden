@@ -15,7 +15,7 @@ export {
 
 const KNOWN_ACTS = Object.freeze(['III', 'IV', 'V', 'VI']);
 const LATER_PLAN = /^[a-z][a-z-]{0,39}$/;
-const ELIGIBLE_ONLY_KEYS = new Set(['reading', 'nile', 'cards', 'bow']);
+const ELIGIBLE_ONLY_KEYS = new Set(['reading', 'nile', 'cards', 'bow', 'globe']);
 const plain = value => {
   if (value === null || typeof value !== 'object') return false;
   const proto = Object.getPrototypeOf(value);
