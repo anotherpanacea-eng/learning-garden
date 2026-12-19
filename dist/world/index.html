@@ -74,6 +74,7 @@
       </svg></button>
     <div id="repair-words">
       <p id="duck-trail" hidden>“Duckling?” calls the baker.</p>
+      <label id="story-direction" for="story-tag" hidden>Story → <span></span></label>
       <p id="guide-line" role="status"></p>
       <p id="voice-guide-status" role="status"></p>
     </div>
@@ -130,11 +131,14 @@
     <button id="farm-action" type="button" hidden></button>
   </footer>
   <dialog id="farm-picker" aria-labelledby="farm-picker-title">
-    <h1 id="farm-picker-title">Choose a farm</h1>
-    <div id="farm-pictures" class="farm-pictures"></div>
-    <button id="just-explore" type="button">Just explore</button>
-    <button id="back-to-visit" type="button" hidden>Back to this visit</button>
-    <p id="picker-message" role="status"></p>
+    <h1 id="farm-picker-title" tabindex="-1" autofocus>Choose a farm</h1>
+    <div id="farm-options">
+      <div id="farm-pictures" class="farm-pictures"></div>
+      <button id="start-new-farm" type="button" hidden>Start a new farm</button>
+      <button id="just-explore" type="button">Just explore</button>
+      <button id="back-to-visit" type="button" hidden>Back to this visit</button>
+      <p id="picker-message" role="status"></p>
+    </div>
   </dialog>
   <dialog id="grown-up-panel" aria-labelledby="grown-up-title">
     <form method="dialog" class="dialog-heading">

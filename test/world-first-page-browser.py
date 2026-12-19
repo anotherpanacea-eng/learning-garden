@@ -111,7 +111,7 @@ def first_helpings(page):
     right.tap()
 
 
-def table(page, number, manual=False):
+def table(page, number, manual=False, picture='0'):
     guests, bites = ORDERS[number - 1]
     expect(page.locator('#counter')).to_be_visible()
     expect(page.locator('#counter-spots button')).to_have_count(guests)
@@ -152,7 +152,7 @@ def table(page, number, manual=False):
     expect(bell).to_be_disabled()
     for plate in page.locator('#counter-spots button').all():
         expect(plate).to_be_disabled()
-    assert row(page)['progress']['story']['tables'] == number
+    assert row(page, picture)['progress']['story']['tables'] == number
     # The path is hidden while serving. Check the text now and its visibility on return.
     expect(page.locator('#story-tag')).to_contain_text(f'{number}/6')
     kept = records(page)

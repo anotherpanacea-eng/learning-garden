@@ -173,11 +173,11 @@ export function attachWelcome(scene, pause) {
   };
   window.addEventListener('pagehide', () => { if (theatre) backToTitle(); });
   let finish, stop;
-  function open(start) {
+  function open(start, fresh = false) {
     if (dialog.open) return;
     pause();
     finish = start;
-    button.textContent = start ? 'Start a farm' : 'Back to the valley';
+    button.textContent = start ? 'Start a farm' : fresh ? 'Enter the valley' : 'Back to the valley';
     explore.hidden = dialog.querySelector('#welcome-save').hidden = !start;
     if (start) button.setAttribute('aria-describedby', 'welcome-save');
     else button.removeAttribute('aria-describedby');

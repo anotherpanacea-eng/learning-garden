@@ -1,6 +1,6 @@
 /* Generated for dist/world by scripts/build-world-offline.mjs. */
 const generation = {
-  "fingerprint": "b2b952b55735210348af55bfaf8e43f885e9968d03001674ebb781ef5b6b74f1",
+  "fingerprint": "91d7515184950a915e1c9ad2a407f0864335c4c5a0df1a08b19364d441fd63c9",
   "assets": [
     [
       "../act-two-content.mjs",
@@ -196,7 +196,7 @@ const generation = {
     ],
     [
       "cauldron.mjs",
-      "bfe89852c059898a50a2e639e96f1a39129287a4975905971b085bf36d228727"
+      "8fe682cd51ee701d65b200e5f1f01edb8584c7c2c48bcb9d1a5f24dfd8645e44"
     ],
     [
       "celebration.css",
@@ -492,7 +492,7 @@ const generation = {
     ],
     [
       "farm-panel.mjs",
-      "d93915a6011bc9478c944895aca0b588268b1728cde728e15b5852d64025c987"
+      "e28280c595cfd3e995f97e58eefd6cf61d17800fc44527e02a43df718ddb7cf7"
     ],
     [
       "farm-store.mjs",
@@ -508,11 +508,11 @@ const generation = {
     ],
     [
       "first-page.css",
-      "07bc0b1fbda36edbd64c5e8bd896b37fd2754d103fd652d25ae1ee95b3a4114b"
+      "aab9cca1e56f46faa3884dea69ba0475acd45ccdc9d0f8faca3868dfaa824723"
     ],
     [
       "first-page.mjs",
-      "87a97f280b6cc69d6280b6774d7c0fcc535c60cf05b4e82e8113f4e357060e05"
+      "e28c518e6bdb1cdf3d0b248a7d2cbe5f52e7a74545a668d76c162dbc6cde072b"
     ],
     [
       "garden-book.mjs",
@@ -572,7 +572,7 @@ const generation = {
     ],
     [
       "index.html",
-      "2b015f83d1e0c669851145e983fd4e38753057c5cbe5565991e718f8ff79e6c5"
+      "58d6e89ed4ead7bce8df61141570ade36f078ccb565cbea5fa72d51e9e663472"
     ],
     [
       "invitation.css",
@@ -980,7 +980,7 @@ const generation = {
     ],
     [
       "walk.css",
-      "cbb19203208f789ec4fd1da06f2f5c7e2c1a12e62c88d4fe33a9c9538653f7c6"
+      "2f75c375a8d26102533142a5dab1c85aead7ec09b894c77c0474b559a2699363"
     ],
     [
       "walk.mjs",
@@ -992,7 +992,7 @@ const generation = {
     ],
     [
       "welcome.mjs",
-      "e94b1b103d82e0d99f9e4192f99ceae0f910ec7b066ede31727c1f37c02cc8c1"
+      "2badcc64dafc1f65c8facc93a13c1d4f3daa54455625dfc985c290593522faa5"
     ],
     [
       "whale.css",
