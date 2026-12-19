@@ -1,0 +1,329 @@
+{
+  "order": "TOPIC-TRIAGE-w10-s3",
+  "fleet": "LG-103",
+  "pins": {
+    "main": "97e1a0ce87b039a7d97110b8d0218e3658389365",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "review": "Neon High LG-103 Wave 10 Science triage pass (revised after Codex Astra 6.3 review). Candidate homes only. World fit, existing Library/Act IV references, mandatory USGS/FEMA hazard safety gates, specialist genetics review, and wildlife-safety bounds kept explicit; prerequisite statuses traced against main (97e1a0ce) and external draft triage candidates.",
+  "fit": "0 close reuse, 0 partial fit, 18 unassigned. Family is an authoring suggestion.",
+  "open_questions": [
+    "All 18 topics in w10-s3 (14 Insects & Minibeasts S3 + 4 Volcanoes & Earthquakes S7) are unassigned in /world/ at 97e1a0ce.",
+    "MANDATORY SAFETY & SOURCE-REVIEW GATE (docs/six-act-strands.md S7-VI): mt__pMF-Xb0TE (Earthquake Safety: drop, cover, and hold on) and mt_cpDpjJaE5u (Natural Disaster Solutions) require authoritative USGS / FEMA / Red Cross source review before any child-facing text — never present a game simulation as real emergency or evacuation diagnosis; separately, mt_LTb0ZReMR2 (Caring for minibeasts) should remind children to observe gently without picking up stinging, biting, or unfamiliar insects.",
+    "The 14 Insects & Minibeasts rows complete the North woods / Old marsh field-guide strand opened in w07-s1, while the 4 Volcanoes & Earthquakes rows finish the S7 earth-hazards strand from w06-s3/w06-s4."
+  ],
+  "rows": [
+    {
+      "topic_id": "mt_LTb0ZReMR2",
+      "name": "Caring for minibeasts",
+      "place": null,
+      "character": "Dot and Pip",
+      "family": "S3-I",
+      "fit": 0,
+      "hard": [
+        "mt_BI6oGIO-xM"
+      ],
+      "soft": [
+        "mt_QH-Fs97twT"
+      ],
+      "action": "No suitable walking-world player action: no stop teaches gentle minibeast observation ethics (looking carefully, returning logs/stones, leaving stinging/biting insects untouched) or why minibeasts help gardens.",
+      "reuse": "Unassigned. Minibeast care and ecological value are absent in /world/ (hard prerequisite mt_BI6oGIO-xM is unassigned).",
+      "source": "dist/world/valley.mjs, dist/world/content/valley.json, dist/world/content/first-page.json, dist/world/content/strings.acts36.en.json, dist/world/garden-book.mjs, dist/world/marsh-scene.mjs, dist/act-four-content.mjs, dist/living-spiral-content.mjs, dist/living-spiral-ui.mjs, dist/life-stages-content.mjs, dist/food-links-content.mjs, dist/body-clues-content.mjs, factory/out/topic-triage/s8-w3-3.json, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could Dot’s North woods magnifying card start with a gentle \"look, don’t poke; return the log gently\" etiquette check?"
+    },
+    {
+      "topic_id": "mt_zir5yyAzUB",
+      "name": "Minibeast Habitats",
+      "place": null,
+      "character": "Dot",
+      "family": "S3-I",
+      "fit": 0,
+      "hard": [
+        "mt_yR1moI5kX1"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop in /world/ matches minibeasts to micro-habitat conditions (damp under-log, underground soil, sunny leaves, wet pond; behind the Library door, dist/living-spiral-content.mjs:3-10 already includes Library habitat matching such as woodlice under damp cover).",
+      "reuse": "Unassigned in /world/. Minibeast micro-habitats stay behind the Library door in #living until a walking-world log-lift activity exists (hard prerequisite mt_yR1moI5kX1 is unassigned).",
+      "source": "dist/world/valley.mjs, dist/world/content/valley.json, dist/world/content/first-page.json, dist/world/content/strings.acts36.en.json, dist/world/garden-book.mjs, dist/world/marsh-scene.mjs, dist/act-four-content.mjs, dist/living-spiral-content.mjs, dist/living-spiral-ui.mjs, dist/life-stages-content.mjs, dist/food-links-content.mjs, dist/body-clues-content.mjs, factory/out/topic-triage/s8-w3-3.json, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could a four-corner meadow/marsh map match woodlice, earthworms, butterflies, and pond skaters to their micro-habitats?"
+    },
+    {
+      "topic_id": "mt_07Geg7LITa",
+      "name": "Camouflage, warning colours, and mimicry",
+      "place": null,
+      "character": "Dot",
+      "family": "S3-II",
+      "fit": 0,
+      "hard": [
+        "mt_oNWXXAn3cn"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop contrasts insect camouflage (stick/leaf insects), warning stripes (wasps), and Batesian mimicry (harmless hoverflies).",
+      "reuse": "Unassigned. Insect camouflage, warning colors, and mimicry are absent in /world/ (hard prerequisite mt_oNWXXAn3cn is unassigned).",
+      "source": "dist/world/valley.mjs, dist/world/content/valley.json, dist/world/content/first-page.json, dist/world/content/strings.acts36.en.json, dist/world/garden-book.mjs, dist/world/marsh-scene.mjs, dist/act-four-content.mjs, dist/living-spiral-content.mjs, dist/living-spiral-ui.mjs, dist/life-stages-content.mjs, dist/food-links-content.mjs, dist/body-clues-content.mjs, factory/out/topic-triage/s8-w3-3.json, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could a meadow \"spot the insect\" lens pair camouflaged stick bugs with hoverflies mimicking wasp stripes?"
+    },
+    {
+      "topic_id": "mt_M7YrfAZk8u",
+      "name": "Incredible insects: record-breakers",
+      "place": null,
+      "character": "Dot and Pip",
+      "family": "S3-II",
+      "fit": 0,
+      "hard": [
+        "mt_oNWXXAn3cn"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop explores insect record-breakers (dung beetle strength, dragonfly speed, flea jump ratios, bombardier beetle defense) with proportional comparisons.",
+      "reuse": "Unassigned. Insect record-breakers fit Dot’s field-guide curiosity cards (hard prerequisite mt_oNWXXAn3cn is unassigned).",
+      "source": "dist/world/valley.mjs, dist/world/content/valley.json, dist/world/content/first-page.json, dist/world/content/strings.acts36.en.json, dist/world/garden-book.mjs, dist/world/marsh-scene.mjs, dist/act-four-content.mjs, dist/living-spiral-content.mjs, dist/living-spiral-ui.mjs, dist/life-stages-content.mjs, dist/food-links-content.mjs, dist/body-clues-content.mjs, factory/out/topic-triage/s8-w3-3.json, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could comparing a flea’s 150x body-length jump to a human jumping over a tall valley barn connect insect facts to scale?"
+    },
+    {
+      "topic_id": "mt_hsN-YvCNQY",
+      "name": "Insect life cycles: complete metamorphosis",
+      "place": null,
+      "character": "Dot",
+      "family": "S3-II",
+      "fit": 0,
+      "hard": [
+        "mt_Wr6DDgr_kH"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop models complete metamorphosis (egg -> larva -> pupa -> adult) across butterflies, beetles, flies, and ladybugs.",
+      "reuse": "Unassigned in /world/. Detailed complete metamorphosis is absent in /world/ (hard prerequisite mt_Wr6DDgr_kH holds a Library scoped-practice reference at #living).",
+      "source": "dist/world/valley.mjs, dist/world/content/valley.json, dist/world/content/first-page.json, dist/world/content/strings.acts36.en.json, dist/world/garden-book.mjs, dist/world/marsh-scene.mjs, dist/act-four-content.mjs, dist/living-spiral-content.mjs, dist/living-spiral-ui.mjs, dist/life-stages-content.mjs, dist/food-links-content.mjs, dist/body-clues-content.mjs, factory/out/topic-triage/s8-w3-3.json, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could comparing ladybug larva-to-adult transformation alongside caterpillars show complete metamorphosis beyond butterflies?"
+    },
+    {
+      "topic_id": "mt_guaaD6Dn2M",
+      "name": "Social insects: ants and bees",
+      "place": null,
+      "character": "Dot",
+      "family": "S3-II",
+      "fit": 0,
+      "hard": [
+        "mt_oNWXXAn3cn"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop explores social-insect colony organization (queens, workers, drones; division of labor in ant tunnels and beehives).",
+      "reuse": "Unassigned. Social insect colonies are absent in /world/ (hard prerequisite mt_oNWXXAn3cn is unassigned).",
+      "source": "dist/world/valley.mjs, dist/world/content/valley.json, dist/world/content/first-page.json, dist/world/content/strings.acts36.en.json, dist/world/garden-book.mjs, dist/world/marsh-scene.mjs, dist/act-four-content.mjs, dist/living-spiral-content.mjs, dist/living-spiral-ui.mjs, dist/life-stages-content.mjs, dist/food-links-content.mjs, dist/body-clues-content.mjs, factory/out/topic-triage/s8-w3-3.json, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could a cutaway beehive or ant-nest notebook card trace forager, builder, and nurse roles in a colony?"
+    },
+    {
+      "topic_id": "mt_SZJ1mN7Vfk",
+      "name": "Bees and pollination",
+      "place": null,
+      "character": "Dot",
+      "family": "S3-II",
+      "fit": 0,
+      "hard": [
+        "mt_guaaD6Dn2M"
+      ],
+      "soft": [
+        "mt_QH-Fs97twT"
+      ],
+      "action": "No suitable walking-world player action: no stop models bee-and-flower mutual dependence (nectar food, pollen transfer, seed/fruit production).",
+      "reuse": "Unassigned. Bees and pollination are absent in /world/ (hard prerequisite mt_guaaD6Dn2M is unassigned).",
+      "source": "dist/world/valley.mjs, dist/world/content/valley.json, dist/world/content/first-page.json, dist/world/content/strings.acts36.en.json, dist/world/garden-book.mjs, dist/world/marsh-scene.mjs, dist/act-four-content.mjs, dist/living-spiral-content.mjs, dist/living-spiral-ui.mjs, dist/life-stages-content.mjs, dist/food-links-content.mjs, dist/body-clues-content.mjs, factory/out/topic-triage/s8-w3-3.json, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could an orchard-blossom lens trace pollen grains moving from bee legs to flowers to form valley apples?"
+    },
+    {
+      "topic_id": "mt_7_XXh9NCp0",
+      "name": "Insect Adaptations",
+      "place": null,
+      "character": "Dot and Lucie",
+      "family": "S3-IV",
+      "fit": 0,
+      "hard": [
+        "mt_07Geg7LITa"
+      ],
+      "soft": [
+        "mt_ShAptVcQR3"
+      ],
+      "action": "No suitable walking-world player action: no stop examines insect evolution and natural-selection case studies (peppered moths, stick insects, and ant-mimicking spiders — explicitly identified as arachnids used for comparison rather than insects).",
+      "reuse": "Unassigned. Insect evolutionary adaptations fit Act IV-V archive/field cards (hard prerequisite mt_07Geg7LITa is unassigned).",
+      "source": "dist/world/valley.mjs, dist/world/content/valley.json, dist/world/content/first-page.json, dist/world/content/strings.acts36.en.json, dist/world/garden-book.mjs, dist/world/marsh-scene.mjs, dist/act-four-content.mjs, dist/living-spiral-content.mjs, dist/living-spiral-ui.mjs, dist/life-stages-content.mjs, dist/food-links-content.mjs, dist/body-clues-content.mjs, factory/out/topic-triage/s8-w3-3.json, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could pairing soot-darkened vs. lichen-covered bark slides introduce the classic peppered-moth selection case?"
+    },
+    {
+      "topic_id": "mt_Oz8yNPNtub",
+      "name": "Insect anatomy in depth",
+      "place": null,
+      "character": "Dot and Bobbin",
+      "family": "S3-III",
+      "fit": 0,
+      "hard": [
+        "mt_oNWXXAn3cn"
+      ],
+      "soft": [
+        "mt_07Geg7LITa"
+      ],
+      "action": "No suitable walking-world player action: no stop explores compound eyes, spiracles, specialized mouthparts (mandibles, proboscis), molting, or engineering biomimicry.",
+      "reuse": "Unassigned. Detailed insect anatomy and biomimicry fit Act III-IV Library/workshop cards (hard prerequisite mt_oNWXXAn3cn is unassigned).",
+      "source": "dist/world/valley.mjs, dist/world/content/valley.json, dist/world/content/first-page.json, dist/world/content/strings.acts36.en.json, dist/world/garden-book.mjs, dist/world/marsh-scene.mjs, dist/act-four-content.mjs, dist/living-spiral-content.mjs, dist/living-spiral-ui.mjs, dist/life-stages-content.mjs, dist/food-links-content.mjs, dist/body-clues-content.mjs, factory/out/topic-triage/s8-w3-3.json, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could Bobbin’s workshop pair beetle mouthparts and honeycomb hexagons with human biomimicry inventions?"
+    },
+    {
+      "topic_id": "mt_a9VnPBhoYs",
+      "name": "Insect communication and behaviour",
+      "place": null,
+      "character": "Dot",
+      "family": "S3-III",
+      "fit": 0,
+      "hard": [
+        "mt_guaaD6Dn2M"
+      ],
+      "soft": [
+        "mt_M7YrfAZk8u"
+      ],
+      "action": "No suitable walking-world player action: no stop investigates insect communication and behavior (bee waggle dance, ant pheromone trails, firefly flashes, cricket chirps, monarch migration).",
+      "reuse": "Unassigned. Insect communication and behavior are absent in /world/ (hard prerequisite mt_guaaD6Dn2M is unassigned).",
+      "source": "dist/world/valley.mjs, dist/world/content/valley.json, dist/world/content/first-page.json, dist/world/content/strings.acts36.en.json, dist/world/garden-book.mjs, dist/world/marsh-scene.mjs, dist/act-four-content.mjs, dist/living-spiral-content.mjs, dist/living-spiral-ui.mjs, dist/life-stages-content.mjs, dist/food-links-content.mjs, dist/body-clues-content.mjs, factory/out/topic-triage/s8-w3-3.json, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could an evening meadow card decode firefly flash signals and honeybee waggle-dance direction angles?"
+    },
+    {
+      "topic_id": "mt_r6oKXpN0er",
+      "name": "Insects in ecosystems",
+      "place": null,
+      "character": "Dot",
+      "family": "S3-III",
+      "fit": 0,
+      "hard": [
+        "mt_QH-Fs97twT",
+        "mt_SZJ1mN7Vfk"
+      ],
+      "soft": [
+        "mt_oB-L8EVdIP"
+      ],
+      "action": "No suitable walking-world player action: no stop maps the multiple ecological roles of insects (pollinators, decomposers, food base, natural pest control) or tests what happens if they vanish.",
+      "reuse": "Unassigned in /world/. Ecological roles of insects are absent in /world/ (hard prerequisite mt_QH-Fs97twT holds a Library scoped-practice reference at #living; mt_SZJ1mN7Vfk is unassigned).",
+      "source": "dist/world/valley.mjs, dist/world/content/valley.json, dist/world/content/first-page.json, dist/world/content/strings.acts36.en.json, dist/world/garden-book.mjs, dist/world/marsh-scene.mjs, dist/act-four-content.mjs, dist/living-spiral-content.mjs, dist/living-spiral-ui.mjs, dist/life-stages-content.mjs, dist/food-links-content.mjs, dist/body-clues-content.mjs, factory/out/topic-triage/s8-w3-3.json, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could an Act III-IV valley thought-experiment board trace how birds, flowers, and fallen leaves depend on insects?"
+    },
+    {
+      "topic_id": "mt_5_Zr9xXDNH",
+      "name": "The most successful animals on Earth",
+      "place": null,
+      "character": "Dot and Lucie",
+      "family": "S3-IV",
+      "fit": 0,
+      "hard": [
+        "mt_4vHa3I5bNj"
+      ],
+      "soft": [
+        "mt_r6oKXpN0er"
+      ],
+      "action": "No suitable walking-world player action: no stop examines why insects represent over half of described animal species (small size, fast reproduction, flight, versatile exoskeleton).",
+      "reuse": "Unassigned in /world/. Insect evolutionary success belongs in Act IV field/archive cards (hard prerequisite mt_4vHa3I5bNj holds a Library scoped-practice reference at #living).",
+      "source": "dist/world/valley.mjs, dist/world/content/valley.json, dist/world/content/first-page.json, dist/world/content/strings.acts36.en.json, dist/world/garden-book.mjs, dist/world/marsh-scene.mjs, dist/act-four-content.mjs, dist/living-spiral-content.mjs, dist/living-spiral-ui.mjs, dist/life-stages-content.mjs, dist/food-links-content.mjs, dist/body-clues-content.mjs, factory/out/topic-triage/s8-w3-3.json, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could a species-count bar chart at Dot’s desk visually compare insect diversity against mammals, birds, and fish?"
+    },
+    {
+      "topic_id": "mt__EL7DHjf5R",
+      "name": "Threats to insects and conservation",
+      "place": null,
+      "character": "Dot",
+      "family": "S3-IV",
+      "fit": 0,
+      "hard": [
+        "mt_r6oKXpN0er"
+      ],
+      "soft": [
+        "mt_LTb0ZReMR2"
+      ],
+      "action": "No suitable walking-world player action: no stop examines threats to insect populations (habitat loss, pesticides, light pollution, climate) or constructive actions like pollinator gardens.",
+      "reuse": "Unassigned. Insect conservation fits Act IV-V valley stewardship / wildflower-strip planning (hard prerequisite mt_r6oKXpN0er is unassigned).",
+      "source": "dist/world/valley.mjs, dist/world/content/valley.json, dist/world/content/first-page.json, dist/world/content/strings.acts36.en.json, dist/world/garden-book.mjs, dist/world/marsh-scene.mjs, dist/act-four-content.mjs, dist/living-spiral-content.mjs, dist/living-spiral-ui.mjs, dist/life-stages-content.mjs, dist/food-links-content.mjs, dist/body-clues-content.mjs, factory/out/topic-triage/s8-w3-3.json, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could planting native wildflower borders and shielding bright night lamps model practical insect conservation in Act IV?"
+    },
+    {
+      "topic_id": "mt_ShAptVcQR3",
+      "name": "Types of Metamorphosis",
+      "place": null,
+      "character": "Dot",
+      "family": "S3-III",
+      "fit": 0,
+      "hard": [
+        "mt_hsN-YvCNQY"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop contrasts complete metamorphosis (egg -> larva -> pupa -> adult) with incomplete metamorphosis (egg -> nymph -> adult molting).",
+      "reuse": "Unassigned. Comparing complete vs. incomplete metamorphosis is absent in /world/ (hard prerequisite mt_hsN-YvCNQY is unassigned).",
+      "source": "dist/world/valley.mjs, dist/world/content/valley.json, dist/world/content/first-page.json, dist/world/content/strings.acts36.en.json, dist/world/garden-book.mjs, dist/world/marsh-scene.mjs, dist/act-four-content.mjs, dist/living-spiral-content.mjs, dist/living-spiral-ui.mjs, dist/life-stages-content.mjs, dist/food-links-content.mjs, dist/body-clues-content.mjs, factory/out/topic-triage/s8-w3-3.json, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could placing an Old marsh dragonfly nymph beside a butterfly chrysalis contrast incomplete and complete metamorphosis?"
+    },
+    {
+      "topic_id": "mt__pMF-Xb0TE",
+      "name": "Earthquake Safety",
+      "place": null,
+      "character": "Lucie and Bobbin",
+      "family": "S7-I",
+      "fit": 0,
+      "hard": [],
+      "soft": [
+        "mt_e29VrLfmYt"
+      ],
+      "action": "No suitable walking-world player action: no stop teaches earthquake preparedness actions (drop, cover, and hold on; stay away from windows; tell a trusted adult). MANDATORY SAFETY & SOURCE-REVIEW GATE (USGS / FEMA / Red Cross / S7-VI): requires authoritative review before any child-facing build.",
+      "reuse": "Unassigned. Authoritative earthquake-safety instruction requires mandatory emergency-agency source review before authoring.",
+      "source": "dist/world/valley.mjs, dist/world/content/valley.json, dist/world/content/first-page.json, dist/world/content/strings.acts36.en.json, dist/world/garden-book.mjs, dist/world/marsh-scene.mjs, dist/act-four-content.mjs, dist/living-spiral-content.mjs, dist/living-spiral-ui.mjs, dist/life-stages-content.mjs, dist/food-links-content.mjs, dist/body-clues-content.mjs, factory/out/topic-triage/s8-w3-3.json, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Mandatory USGS/FEMA source review required: should Earthquake Safety live in a calm, source-audited Library safety card?"
+    },
+    {
+      "topic_id": "mt_adpdEaKEBC",
+      "name": "Fast & Slow Earth Changes",
+      "place": null,
+      "character": "Dot and Bobbin",
+      "family": "S7-II",
+      "fit": 0,
+      "hard": [],
+      "soft": [
+        "mt_S9SKah-yi_",
+        "mt_e29VrLfmYt"
+      ],
+      "action": "No suitable walking-world player action: while Paris archive holds a partial fit for the closely overlapping Rapid earth changes topic (mt_ZJu8s-Q1xa, s8-w3-3.json:256-268), no stop directly contrasts quick events (eruptions, earthquakes) against slow weathering and erosion by wind and water.",
+      "reuse": "Unassigned in /world/. Contrast with Paris’s partial fit for Rapid earth changes (s8-w3-3.json:256-268): slow wind/water erosion versus rapid Earth-surface changes needs explicit side-by-side comparison.",
+      "source": "dist/world/valley.mjs, dist/world/content/valley.json, dist/world/content/first-page.json, dist/world/content/strings.acts36.en.json, dist/world/garden-book.mjs, dist/world/marsh-scene.mjs, dist/act-four-content.mjs, dist/living-spiral-content.mjs, dist/living-spiral-ui.mjs, dist/life-stages-content.mjs, dist/food-links-content.mjs, dist/body-clues-content.mjs, factory/out/topic-triage/s8-w3-3.json, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could sorting valley river-bank erosion beside sudden landslide/eruption postcards contrast slow and fast Earth changes?"
+    },
+    {
+      "topic_id": "mt_W4j7T_PnGH",
+      "name": "Eruption Types & Volcano Shape",
+      "place": null,
+      "character": "Lucie and Dot",
+      "family": "S7-IV",
+      "fit": 0,
+      "hard": [
+        "mt_QtIAWOcoQT",
+        "mt_dSeFrAWE4v"
+      ],
+      "soft": [
+        "mt_-JnOhdei6F"
+      ],
+      "action": "No suitable walking-world player action: no stop links magma viscosity to gentle effusive vs. violent explosive eruptions and resulting shield vs. composite volcano shapes.",
+      "reuse": "Unassigned. Eruption types and volcano shapes belong in Act IV globe-wall / Library geology packs (hard prerequisites mt_QtIAWOcoQT and mt_dSeFrAWE4v are unassigned).",
+      "source": "dist/world/valley.mjs, dist/world/content/valley.json, dist/world/content/first-page.json, dist/world/content/strings.acts36.en.json, dist/world/garden-book.mjs, dist/world/marsh-scene.mjs, dist/act-four-content.mjs, dist/living-spiral-content.mjs, dist/living-spiral-ui.mjs, dist/life-stages-content.mjs, dist/food-links-content.mjs, dist/body-clues-content.mjs, factory/out/topic-triage/s8-w3-3.json, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could comparing runny honey (shield volcano) vs. thick paste (steep stratovolcano) model magma viscosity safely?"
+    },
+    {
+      "topic_id": "mt_cpDpjJaE5u",
+      "name": "Natural Disaster Solutions",
+      "place": null,
+      "character": "Bobbin and Lucie",
+      "family": "S7-IV",
+      "fit": 0,
+      "hard": [
+        "mt_JmMtZCifJB",
+        "mt_ZJu8s-Q1xa"
+      ],
+      "soft": [
+        "mt_YB0qF5KX9C"
+      ],
+      "action": "No suitable walking-world player action: dist/act-four-content.mjs:121-156 (and strings.acts36.en.json:5-6) presents a supplied Wall/Sponge/Some of Each valley flood choice without letting learners generate and compare their own multiple engineering solutions against earthquake, flood, or volcanic hazards. MANDATORY SAFETY & SOURCE-REVIEW GATE (USGS / FEMA / S7-VI): keep model trade-offs distinct from real emergency or evacuation advice.",
+      "reuse": "Unassigned in /world/. Generating and evaluating hazard-mitigation solutions goes beyond choosing among supplied Act IV flood plans and requires authoritative source review (hard prerequisite mt_ZJu8s-Q1xa has a partial fit at paris on main; mt_JmMtZCifJB is unassigned).",
+      "source": "dist/world/valley.mjs, dist/world/content/valley.json, dist/world/content/first-page.json, dist/world/content/strings.acts36.en.json, dist/world/garden-book.mjs, dist/world/marsh-scene.mjs, dist/act-four-content.mjs, dist/living-spiral-content.mjs, dist/living-spiral-ui.mjs, dist/life-stages-content.mjs, dist/food-links-content.mjs, dist/body-clues-content.mjs, factory/out/topic-triage/s8-w3-3.json, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Mandatory source review required: could comparing valley floodwalls, absorbent marshland, and elevated piers model flood-mitigation trade-offs safely?"
+    }
+  ]
+}

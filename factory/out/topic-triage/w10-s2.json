@@ -1,0 +1,308 @@
+{
+  "order": "TOPIC-TRIAGE-w10-s2",
+  "fleet": "LG-103",
+  "pins": {
+    "main": "97e1a0ce87b039a7d97110b8d0218e3658389365",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "review": "Neon High LG-103 Wave 10 Science triage pass (revised after Codex Astra 6.3 review). Candidate homes only. World fit, existing Library/Act IV references, mandatory USGS/FEMA hazard safety gates, specialist genetics review, and wildlife-safety bounds kept explicit; prerequisite statuses traced against main (97e1a0ce) and external draft triage candidates.",
+  "fit": "0 close reuse, 0 partial fit, 16 unassigned. Family is an authoring suggestion.",
+  "open_questions": [
+    "All 16 advanced Ecosystems & Habitats (S3) topics in w10-s2 are unassigned in /world/ at 97e1a0ce and belong in Act IV-VI Library / Paris archive ecology and evolution modules.",
+    "SPECIALIST-REVIEW-FLAGGED (docs/six-act-strands.md S2-VI/S3-VI): genetics and heredity rows (mt_rOqo-8GeKt Genetic Mutation, mt_k1HXbEwG8f Variation in Species, mt_o7FJPDsHiW Predicting Inherited Traits / Punnett squares) require specialist biology review and must stay focused on general plant/animal genetics without personal family-trait probing.",
+    "Environmental-impact topics (mt_xSs0xAd6i1, mt_JSUGQ5Repv, mt_YvCgDM0Scg, mt_-r3B4FQyX3) should pair scientific evidence with constructive stewardship (like mt_7e-lG7YOWa) and avoid alarmist framing."
+  ],
+  "rows": [
+    {
+      "topic_id": "mt_7e-lG7YOWa",
+      "name": "Communities Protecting Resources",
+      "place": null,
+      "character": "Dot and Lucie",
+      "family": "S3-IV",
+      "fit": 0,
+      "hard": [
+        "mt_VI5kdtf28e",
+        "mt_YB0qF5KX9C",
+        "mt_deexfCHU9m"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop combines community case studies showing how science ideas guide local conservation and resource protection.",
+      "reuse": "Unassigned in /world/. Community conservation research fits Act IV-V town-meeting dossiers (hard prerequisite mt_deexfCHU9m has a partial fit at cafe on main; mt_VI5kdtf28e and mt_YB0qF5KX9C are unassigned).",
+      "source": "dist/world/valley.mjs, dist/world/content/valley.json, dist/world/content/first-page.json, dist/world/content/strings.acts36.en.json, dist/world/garden-book.mjs, dist/world/marsh-scene.mjs, dist/act-four-content.mjs, dist/living-spiral-content.mjs, dist/living-spiral-ui.mjs, dist/life-stages-content.mjs, dist/food-links-content.mjs, dist/body-clues-content.mjs, factory/out/topic-triage/s8-w3-3.json, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could an Act IV valley watershed dossier combine science evidence from three communities restoring river marshes?"
+    },
+    {
+      "topic_id": "mt_B8lX8OCzGu",
+      "name": "Evidence-Based Classification",
+      "place": null,
+      "character": "Dot and Lucie",
+      "family": "S3-IV",
+      "fit": 0,
+      "hard": [
+        "mt_IY3KwGLZgk"
+      ],
+      "soft": [
+        "mt_8VA40Tumth"
+      ],
+      "action": "No suitable walking-world player action: no stop asks the player to justify biological classification decisions using specific diagnostic evidence.",
+      "reuse": "Unassigned. Evidence-based taxonomic justification belongs in Act IV-V Library biology (hard prerequisite mt_IY3KwGLZgk is unassigned).",
+      "source": "dist/world/valley.mjs, dist/world/content/valley.json, dist/world/content/first-page.json, dist/world/content/strings.acts36.en.json, dist/world/garden-book.mjs, dist/world/marsh-scene.mjs, dist/act-four-content.mjs, dist/living-spiral-content.mjs, dist/living-spiral-ui.mjs, dist/life-stages-content.mjs, dist/food-links-content.mjs, dist/body-clues-content.mjs, factory/out/topic-triage/s8-w3-3.json, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could tricky edge cases (whale vs. fish, bat vs. bird, mushroom vs. plant) ask players to justify classification with evidence?"
+    },
+    {
+      "topic_id": "mt_0ajzcoKAKw",
+      "name": "Matter Cycling in Ecosystems",
+      "place": null,
+      "character": "Dot",
+      "family": "S3-IV",
+      "fit": 0,
+      "hard": [
+        "mt_M7XhBBzYof",
+        "mt_oB-L8EVdIP"
+      ],
+      "soft": [
+        "mt_NDZYiLvApW",
+        "mt_PYPs2yD2sn",
+        "mt_w4OYcWJs6H"
+      ],
+      "action": "No suitable walking-world player action: no stop models matter cycling among plants, animals, decomposers, and soil/air in an ecosystem.",
+      "reuse": "Unassigned. Matter cycling through ecosystems fits Act IV-V Dot’s compost/marsh cycle model (hard prerequisites mt_M7XhBBzYof and mt_oB-L8EVdIP are unassigned).",
+      "source": "dist/world/valley.mjs, dist/world/content/valley.json, dist/world/content/first-page.json, dist/world/content/strings.acts36.en.json, dist/world/garden-book.mjs, dist/world/marsh-scene.mjs, dist/act-four-content.mjs, dist/living-spiral-content.mjs, dist/living-spiral-ui.mjs, dist/life-stages-content.mjs, dist/food-links-content.mjs, dist/body-clues-content.mjs, factory/out/topic-triage/s8-w3-3.json, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could tracing autumn leaves through fungi/earthworms back into spring seedlings visualize matter cycling at North woods?"
+    },
+    {
+      "topic_id": "mt_URTJbS3hhs",
+      "name": "Food Webs & Interdependence",
+      "place": null,
+      "character": "Dot",
+      "family": "S3-V",
+      "fit": 0,
+      "hard": [
+        "mt_M7XhBBzYof",
+        "mt_oB-L8EVdIP",
+        "mt_uVaS12lN1i"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop constructs full food webs showing multi-species interdependence and cascading population changes.",
+      "reuse": "Unassigned. Constructing and analyzing food webs belongs in Act V ecology labs (all three hard prerequisites are unassigned).",
+      "source": "dist/world/valley.mjs, dist/world/content/valley.json, dist/world/content/first-page.json, dist/world/content/strings.acts36.en.json, dist/world/garden-book.mjs, dist/world/marsh-scene.mjs, dist/act-four-content.mjs, dist/living-spiral-content.mjs, dist/living-spiral-ui.mjs, dist/life-stages-content.mjs, dist/food-links-content.mjs, dist/body-clues-content.mjs, factory/out/topic-triage/s8-w3-3.json, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could an Act V marsh-and-meadow web builder test how removing a top predator ripples down two trophic levels?"
+    },
+    {
+      "topic_id": "mt_BOG5zRYtQz",
+      "name": "Energy Loss Between Levels",
+      "place": null,
+      "character": "Dot and Lucie",
+      "family": "S3-V",
+      "fit": 0,
+      "hard": [
+        "mt_URTJbS3hhs",
+        "mt_uVaS12lN1i"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop explains energy loss between trophic levels or interprets pyramids of numbers and biomass.",
+      "reuse": "Unassigned. Trophic energy loss and biomass pyramids belong in Act V-VI Library ecology (hard prerequisites mt_URTJbS3hhs and mt_uVaS12lN1i are unassigned).",
+      "source": "dist/world/valley.mjs, dist/world/content/valley.json, dist/world/content/first-page.json, dist/world/content/strings.acts36.en.json, dist/world/garden-book.mjs, dist/world/marsh-scene.mjs, dist/act-four-content.mjs, dist/living-spiral-content.mjs, dist/living-spiral-ui.mjs, dist/life-stages-content.mjs, dist/food-links-content.mjs, dist/body-clues-content.mjs, factory/out/topic-triage/s8-w3-3.json, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could a stacked energy-pyramid chart show why Willowbank supports far more reeds and insects than herons?"
+    },
+    {
+      "topic_id": "mt_wWpa5fFDZP",
+      "name": "Pollination & Pollinator Decline",
+      "place": null,
+      "character": "Dot",
+      "family": "S3-V",
+      "fit": 0,
+      "hard": [
+        "mt_WNBHZ1d94L"
+      ],
+      "soft": [
+        "mt_URTJbS3hhs"
+      ],
+      "action": "No suitable walking-world player action: no stop investigates insect pollination’s role in crop/wild-plant reproduction and the ecological consequences of pollinator decline.",
+      "reuse": "Unassigned. Pollination and pollinator decline fit Act V orchard/meadow stewardship dossiers (hard prerequisite mt_WNBHZ1d94L is unassigned).",
+      "source": "dist/world/valley.mjs, dist/world/content/valley.json, dist/world/content/first-page.json, dist/world/content/strings.acts36.en.json, dist/world/garden-book.mjs, dist/world/marsh-scene.mjs, dist/act-four-content.mjs, dist/living-spiral-content.mjs, dist/living-spiral-ui.mjs, dist/life-stages-content.mjs, dist/food-links-content.mjs, dist/body-clues-content.mjs, factory/out/topic-triage/s8-w3-3.json, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could an Act V orchard-harvest model compare fruit yields with healthy vs. declining meadow pollinator strips?"
+    },
+    {
+      "topic_id": "mt_xSs0xAd6i1",
+      "name": "Biodiversity & Resilience",
+      "place": null,
+      "character": "Dot and Lucie",
+      "family": "S3-V",
+      "fit": 0,
+      "hard": [
+        "mt_URTJbS3hhs"
+      ],
+      "soft": [
+        "mt_JSUGQ5Repv"
+      ],
+      "action": "No suitable walking-world player action: no stop models why higher biodiversity buffers an ecosystem against disturbance or examines human threats to biodiversity.",
+      "reuse": "Unassigned. Biodiversity and ecosystem resilience belong in Act V-VI Library ecology (hard prerequisite mt_URTJbS3hhs is unassigned).",
+      "source": "dist/world/valley.mjs, dist/world/content/valley.json, dist/world/content/first-page.json, dist/world/content/strings.acts36.en.json, dist/world/garden-book.mjs, dist/world/marsh-scene.mjs, dist/act-four-content.mjs, dist/living-spiral-content.mjs, dist/living-spiral-ui.mjs, dist/life-stages-content.mjs, dist/food-links-content.mjs, dist/body-clues-content.mjs, factory/out/topic-triage/s8-w3-3.json, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could comparing a single-crop patch against a mixed-meadow food web show why biodiversity adds resilience?"
+    },
+    {
+      "topic_id": "mt_ohUnzoI_nx",
+      "name": "Evidence for Evolution",
+      "place": null,
+      "character": "Lucie and Dot",
+      "family": "S3-V",
+      "fit": 0,
+      "hard": [],
+      "soft": [
+        "mt_FuVEZ1Ac9s"
+      ],
+      "action": "No suitable walking-world player action: no stop synthesizes fossil-record strata, homologous comparative anatomy, and biogeographic distribution as evidence for evolution.",
+      "reuse": "Unassigned. Multi-line evidence for evolution belongs in Act V-VI Paris archive / Library biology.",
+      "source": "dist/world/valley.mjs, dist/world/content/valley.json, dist/world/content/first-page.json, dist/world/content/strings.acts36.en.json, dist/world/garden-book.mjs, dist/world/marsh-scene.mjs, dist/act-four-content.mjs, dist/living-spiral-content.mjs, dist/living-spiral-ui.mjs, dist/life-stages-content.mjs, dist/food-links-content.mjs, dist/body-clues-content.mjs, factory/out/topic-triage/s8-w3-3.json, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could Lucie’s archive compare whale flipper, bat wing, and human hand bone diagrams alongside fossil strata?"
+    },
+    {
+      "topic_id": "mt_rOqo-8GeKt",
+      "name": "Genetic Mutation",
+      "place": null,
+      "character": "Lucie",
+      "family": "S3-VI",
+      "fit": 0,
+      "hard": [
+        "mt_6aJUzBYGNs"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop models random DNA sequence mutations or explains that most are neutral, some harmful, and rare ones beneficial. SPECIALIST-REVIEW-FLAGGED: specialist genetics pack (S2-VI/S3-VI).",
+      "reuse": "Unassigned. Genetic mutation belongs in a specialist-reviewed Act VI Library genetics module (hard prerequisite mt_6aJUzBYGNs is unassigned).",
+      "source": "dist/world/valley.mjs, dist/world/content/valley.json, dist/world/content/first-page.json, dist/world/content/strings.acts36.en.json, dist/world/garden-book.mjs, dist/world/marsh-scene.mjs, dist/act-four-content.mjs, dist/living-spiral-content.mjs, dist/living-spiral-ui.mjs, dist/life-stages-content.mjs, dist/food-links-content.mjs, dist/body-clues-content.mjs, factory/out/topic-triage/s8-w3-3.json, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Specialist genetics review required: should Genetic Mutation stay inside a reviewed Act VI Library genetics room?"
+    },
+    {
+      "topic_id": "mt_JSUGQ5Repv",
+      "name": "Species Distribution & Change",
+      "place": null,
+      "character": "Dot and Lucie",
+      "family": "S3-V",
+      "fit": 0,
+      "hard": [
+        "mt_Wyd-l-6H7G"
+      ],
+      "soft": [
+        "mt_URTJbS3hhs"
+      ],
+      "action": "No suitable walking-world player action: no stop models how climate shifts, habitat loss, pollution, or invasive species shift geographic species ranges.",
+      "reuse": "Unassigned. Species range shifts and distribution change belong in Act V-VI globe-wall ecology dossiers (hard prerequisite mt_Wyd-l-6H7G is unassigned).",
+      "source": "dist/world/valley.mjs, dist/world/content/valley.json, dist/world/content/first-page.json, dist/world/content/strings.acts36.en.json, dist/world/garden-book.mjs, dist/world/marsh-scene.mjs, dist/act-four-content.mjs, dist/living-spiral-content.mjs, dist/living-spiral-ui.mjs, dist/life-stages-content.mjs, dist/food-links-content.mjs, dist/body-clues-content.mjs, factory/out/topic-triage/s8-w3-3.json, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could Dot’s globe wall animate shifting bird and tree ranges across warming decades using verified field datasets?"
+    },
+    {
+      "topic_id": "mt_Be1A88GUpu",
+      "name": "The Carbon Cycle",
+      "place": null,
+      "character": "Dot and Lucie",
+      "family": "S3-VI",
+      "fit": 0,
+      "hard": [
+        "mt_0ajzcoKAKw",
+        "mt_mquPi2IP-J",
+        "mt_zM5vu31jgl"
+      ],
+      "soft": [
+        "mt_URTJbS3hhs"
+      ],
+      "action": "No suitable walking-world player action: no stop traces carbon atoms across photosynthesis, respiration, feeding, decomposition, and combustion.",
+      "reuse": "Unassigned. The carbon cycle belongs in Act VI Library Earth-and-life systems (all three hard prerequisites are unassigned).",
+      "source": "dist/world/valley.mjs, dist/world/content/valley.json, dist/world/content/first-page.json, dist/world/content/strings.acts36.en.json, dist/world/garden-book.mjs, dist/world/marsh-scene.mjs, dist/act-four-content.mjs, dist/living-spiral-content.mjs, dist/living-spiral-ui.mjs, dist/life-stages-content.mjs, dist/food-links-content.mjs, dist/body-clues-content.mjs, factory/out/topic-triage/s8-w3-3.json, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could an Act VI interactive carbon-cycle diagram link S2 photosynthesis/respiration directly to S5 atmospheric CO2?"
+    },
+    {
+      "topic_id": "mt_YvCgDM0Scg",
+      "name": "Toxins Building Up in Food Chains",
+      "place": null,
+      "character": "Dot and Lucie",
+      "family": "S3-VI",
+      "fit": 0,
+      "hard": [
+        "mt_URTJbS3hhs"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop models bioaccumulation (toxins building up within an individual organism over time) or biomagnification (concentrations rising across trophic levels up a food chain).",
+      "reuse": "Unassigned. Bioaccumulation and biomagnification belong in Act VI Library environmental-science labs (hard prerequisite mt_URTJbS3hhs is unassigned).",
+      "source": "dist/world/valley.mjs, dist/world/content/valley.json, dist/world/content/first-page.json, dist/world/content/strings.acts36.en.json, dist/world/garden-book.mjs, dist/world/marsh-scene.mjs, dist/act-four-content.mjs, dist/living-spiral-content.mjs, dist/living-spiral-ui.mjs, dist/life-stages-content.mjs, dist/food-links-content.mjs, dist/body-clues-content.mjs, factory/out/topic-triage/s8-w3-3.json, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could a simulated marsh-food-chain counter contrast toxin buildup inside one organism (bioaccumulation) with concentration rising into top-predator birds (biomagnification)?"
+    },
+    {
+      "topic_id": "mt_k1HXbEwG8f",
+      "name": "Variation in Species",
+      "place": null,
+      "character": "Lucie",
+      "family": "S3-VI",
+      "fit": 0,
+      "hard": [
+        "mt_6aJUzBYGNs"
+      ],
+      "soft": [
+        "mt_AylKwhbDWM"
+      ],
+      "action": "No suitable walking-world player action: no stop distinguishes continuous vs. discontinuous variation or genetic vs. environmental causes. SPECIALIST-REVIEW-FLAGGED: use plant/animal examples, zero personal medical/blood-type probing.",
+      "reuse": "Unassigned. Continuous vs. discontinuous species variation belongs in a specialist-reviewed Act VI Library genetics pack (hard prerequisite mt_6aJUzBYGNs is unassigned).",
+      "source": "dist/world/valley.mjs, dist/world/content/valley.json, dist/world/content/first-page.json, dist/world/content/strings.acts36.en.json, dist/world/garden-book.mjs, dist/world/marsh-scene.mjs, dist/act-four-content.mjs, dist/living-spiral-content.mjs, dist/living-spiral-ui.mjs, dist/life-stages-content.mjs, dist/food-links-content.mjs, dist/body-clues-content.mjs, factory/out/topic-triage/s8-w3-3.json, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Specialist genetics review required: could leaf length (continuous) vs. flower color morphs (discontinuous) teach variation cleanly?"
+    },
+    {
+      "topic_id": "mt_FuVEZ1Ac9s",
+      "name": "How Natural Selection Works",
+      "place": null,
+      "character": "Lucie and Dot",
+      "family": "S3-VI",
+      "fit": 0,
+      "hard": [
+        "mt_k1HXbEwG8f",
+        "mt_rOqo-8GeKt"
+      ],
+      "soft": [
+        "mt_IY3KwGLZgk",
+        "mt_YNrrNE23dZ",
+        "mt_mKNmXqz_Oo",
+        "mt_mqQ-DtH5m-"
+      ],
+      "action": "No suitable walking-world player action: no stop models natural selection (heritable variation + competition + differential survival and reproductive success -> allele-frequency shift across generations). SPECIALIST-REVIEW-FLAGGED for genetics/evolution accuracy.",
+      "reuse": "Unassigned. Quantitative natural-selection modeling belongs in a specialist-reviewed Act VI Library evolution lab (hard prerequisites mt_k1HXbEwG8f and mt_rOqo-8GeKt are unassigned).",
+      "source": "dist/world/valley.mjs, dist/world/content/valley.json, dist/world/content/first-page.json, dist/world/content/strings.acts36.en.json, dist/world/garden-book.mjs, dist/world/marsh-scene.mjs, dist/act-four-content.mjs, dist/living-spiral-content.mjs, dist/living-spiral-ui.mjs, dist/life-stages-content.mjs, dist/food-links-content.mjs, dist/body-clues-content.mjs, factory/out/topic-triage/s8-w3-3.json, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Specialist genetics review required: could a multi-generation beetle-population simulator chart allele-frequency shifts driven by both survival and differential reproduction?"
+    },
+    {
+      "topic_id": "mt_-r3B4FQyX3",
+      "name": "Extinction & Rapid Change",
+      "place": null,
+      "character": "Lucie and Dot",
+      "family": "S3-VI",
+      "fit": 0,
+      "hard": [
+        "mt_FuVEZ1Ac9s"
+      ],
+      "soft": [
+        "mt_44HkROUnzE",
+        "mt_JSUGQ5Repv"
+      ],
+      "action": "No suitable walking-world player action: no stop examines how rapid environmental change outpaces adaptation and drives historical or modern extinction.",
+      "reuse": "Unassigned. Extinction and adaptation-rate limits belong in Act VI Library / archive biology (hard prerequisite mt_FuVEZ1Ac9s is unassigned).",
+      "source": "dist/world/valley.mjs, dist/world/content/valley.json, dist/world/content/first-page.json, dist/world/content/strings.acts36.en.json, dist/world/garden-book.mjs, dist/world/marsh-scene.mjs, dist/act-four-content.mjs, dist/living-spiral-content.mjs, dist/living-spiral-ui.mjs, dist/life-stages-content.mjs, dist/food-links-content.mjs, dist/body-clues-content.mjs, factory/out/topic-triage/s8-w3-3.json, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could pairing fossil extinction events with conservation recovery stories keep Act VI extinction study grounded and hopeful?"
+    },
+    {
+      "topic_id": "mt_o7FJPDsHiW",
+      "name": "Predicting Inherited Traits",
+      "place": null,
+      "character": "Lucie",
+      "family": "S3-VI",
+      "fit": 0,
+      "hard": [
+        "mt_6aJUzBYGNs"
+      ],
+      "soft": [
+        "mt_0sELh0MYWb"
+      ],
+      "action": "No suitable walking-world player action: no stop models dominant/recessive allele inheritance or uses Punnett squares to predict offspring trait probabilities. SPECIALIST-REVIEW-FLAGGED: specialist genetics pack (S2-VI/S3-VI).",
+      "reuse": "Unassigned. Punnett-square heredity belongs in a specialist-reviewed Act VI Library genetics lab (hard prerequisite mt_6aJUzBYGNs is unassigned).",
+      "source": "dist/world/valley.mjs, dist/world/content/valley.json, dist/world/content/first-page.json, dist/world/content/strings.acts36.en.json, dist/world/garden-book.mjs, dist/world/marsh-scene.mjs, dist/act-four-content.mjs, dist/living-spiral-content.mjs, dist/living-spiral-ui.mjs, dist/life-stages-content.mjs, dist/food-links-content.mjs, dist/body-clues-content.mjs, factory/out/topic-triage/s8-w3-3.json, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Specialist genetics review required: could Mendel’s pea-flower color crosses teach Punnett squares in Act VI?"
+    }
+  ]
+}
