@@ -74,7 +74,7 @@
       ],
       "soft": [],
       "action": "No suitable walking-world player action: Ask Around (first-page.json:198) checks one spoken clue (\"Probably\") for Bramble’s certainty without analysing sustained character traits/motivations from text evidence or distinguishing the reader’s own viewpoint.",
-      "reuse": "Unassigned in /world/ (hard prerequisites mt_ukLvUD8DFA and mt_xjl6AEhnjk have partial fits at ribbon and farm respectively).",
+      "reuse": "Unassigned in /world/ (hard prerequisites mt_ukLvUD8DFA and mt_xjl6AEhnjk have partial fits at ribbon and farm respectively). Treat the early encounter as exposure only. Point to what a character did. Revisit motives after comparing how characters respond. Check the full hard chain before independent use (planned through Act IV).",
       "source": "dist/world/ask-around.mjs, dist/world/content/first-page.json, dist/world/bookstall.mjs, dist/world/content/bookstall.json, dist/world/content/valley.json, dist/learning-invitations.mjs, dist/whole-batches-ui.mjs, dist/parcel-packing-ui.mjs, dist/two-windows-ui.mjs, dist/living-adaptive-content.mjs, dist/travelers-archive-ui.mjs, curriculum/topic-coverage.csv, factory/packs.json",
       "question": "Could a short Act III valley letter compare why two neighbours disagree about a bridge repair and ask what the player thinks?"
     },
@@ -108,7 +108,7 @@
         "mt_xjl6AEhnjk"
       ],
       "action": "No suitable walking-world player action: no stop in /world/ contrasts first-person and third-person narration or examines how narrator perspective shapes a story (Library #workshop/windows, dist/two-windows-ui.mjs, holds a scoped-practice reference behind the Library door).",
-      "reuse": "Unassigned in /world/. Keep linked to Library #workshop/windows (hard prerequisite mt_KmPZ5diLEP is unassigned).",
+      "reuse": "Unassigned in /world/. Keep linked to Library #workshop/windows (hard prerequisite mt_KmPZ5diLEP is unassigned). Treat the early encounter as exposure only. Identify the speaker now. Compare two accounts after working with contrasting viewpoints. Check the full hard chain before independent use (planned through Act IV).",
       "source": "dist/world/ask-around.mjs, dist/world/content/first-page.json, dist/world/bookstall.mjs, dist/world/content/bookstall.json, dist/world/content/valley.json, dist/learning-invitations.mjs, dist/whole-batches-ui.mjs, dist/parcel-packing-ui.mjs, dist/two-windows-ui.mjs, dist/living-adaptive-content.mjs, dist/travelers-archive-ui.mjs, curriculum/topic-coverage.csv, factory/packs.json",
       "question": "Could pairing Pip’s diary entry with a third-person valley chronicle bring narrator point-of-view contrast into Act III?"
     },

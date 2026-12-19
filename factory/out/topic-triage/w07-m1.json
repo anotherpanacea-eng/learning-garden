@@ -183,7 +183,7 @@
         "mt_sYpKWbq5ra"
       ],
       "action": "No suitable walking-world player action: no stop asks the player to find 10 more or 10 less than a two-digit number mentally without counting by ones.",
-      "reuse": "Unassigned. Mental 10-more/10-less jumps are absent in /world/ (hard prerequisite mt_THl9GLxwoL is unassigned).",
+      "reuse": "Unassigned. Mental 10-more/10-less jumps are absent in /world/ (hard prerequisite mt_THl9GLxwoL is unassigned). Treat the early encounter as exposure only. Move one bundle now. Predict the numeral change after composing tens and ones. Check the full hard chain before independent use (planned through Act II).",
       "source": "dist/world/orchard.mjs, dist/world/orchard-core.mjs, dist/world/content/orchard.json, dist/world/loft-core.mjs, dist/world/loft.mjs, dist/world/counter.mjs, dist/world/supper-core.mjs, dist/balance-stall-ui.mjs, dist/broad-content.mjs, dist/joining-ledger-ui.mjs, dist/returning-ledger-ui.mjs, curriculum/topic-coverage.csv, factory/packs.json",
       "question": "Could a parcel-bundle shelf of ten-packs let players add or remove one whole bundle to see only the tens digit change?"
     },

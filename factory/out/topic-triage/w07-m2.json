@@ -18,7 +18,7 @@
       "name": "Transformations on a grid",
       "place": null,
       "character": "Bramble and Bobbin",
-      "family": "M3-III",
+      "family": "M5-III",
       "fit": 0,
       "hard": [],
       "soft": [],
@@ -32,7 +32,7 @@
       "name": "2-D shapes (age 8+)",
       "place": null,
       "character": "Bramble",
-      "family": "M3-III",
+      "family": "M5-II",
       "fit": 0,
       "hard": [
         "mt_SH7QgFl8-v",
@@ -40,7 +40,7 @@
       ],
       "soft": [],
       "action": "No suitable walking-world player action: no live stop on main identifies or draws lines of symmetry in 2-D shapes across orientations (Library #checkin/geometry and #adventure/geometry-explore hold authored-task references behind the Library door).",
-      "reuse": "Unassigned in /world/. Keep linked to Library #checkin/geometry and #adventure/geometry-explore (hard prerequisites mt_SH7QgFl8-v and mt_sBcRdUfAzV are unassigned).",
+      "reuse": "Unassigned in /world/. Keep linked to Library #checkin/geometry and #adventure/geometry-explore (hard prerequisites mt_SH7QgFl8-v and mt_sBcRdUfAzV are unassigned). Treat the early encounter as exposure only. Fold a picture for a first look. Revisit the line of symmetry after reflecting a shape on a grid. Check the full hard chain before independent use (planned through Act III).",
       "source": "dist/world/orchard.mjs, dist/world/orchard-coins.mjs, dist/world/orchard-core.mjs, dist/world/content/orchard.json, dist/world/loft-core.mjs, dist/world/loft.mjs, dist/world/valley.mjs, dist/world/clockwork.mjs, dist/world/mill.mjs, dist/coin-counter-ui.mjs, dist/market-change-content.mjs, dist/preparation-clock-content.mjs, dist/broad-content.mjs, dist/whole-batches-ui.mjs, dist/parcel-packing-ui.mjs, curriculum/topic-coverage.csv, factory/packs.json",
       "question": "Could Bramble’s ribbon-folding table introduce line-symmetry checks across horizontal, vertical, and diagonal folds?"
     },
@@ -49,7 +49,7 @@
       "name": "Coin Values",
       "place": "cafe",
       "character": "Pip",
-      "family": "M3-I",
+      "family": "M5-II",
       "fit": 1,
       "hard": [
         "mt_fR0UtsSREU"
@@ -65,7 +65,7 @@
       "name": "Telling Time: Hours and Half Hours",
       "place": null,
       "character": "Bobbin and Ember",
-      "family": "M3-I",
+      "family": "M5-II",
       "fit": 0,
       "hard": [
         "mt__N55B7u7HD",
@@ -75,7 +75,7 @@
         "mt_-hTTat0mBR"
       ],
       "action": "No suitable walking-world player action: clockwork.mjs steers a parcel along turns rather than reading hour and half-past clock hands (Library #workshop/clock, dist/preparation-clock-content.mjs, holds a scoped-practice reference behind the Library door).",
-      "reuse": "Unassigned in /world/. Keep linked to Library #workshop/clock (note Marble lists mt__N55B7u7HD Telling time to the minute as a hard prerequisite alongside mt_fR0UtsSREU; flag inverted order).",
+      "reuse": "Unassigned in /world/. Keep linked to Library #workshop/clock (note Marble lists mt__N55B7u7HD Telling time to the minute as a hard prerequisite alongside mt_fR0UtsSREU; flag inverted order). Start with a model clock. Check the pin’s minute-reading dependency within Act II before independent use.",
       "source": "dist/world/orchard.mjs, dist/world/orchard-coins.mjs, dist/world/orchard-core.mjs, dist/world/content/orchard.json, dist/world/loft-core.mjs, dist/world/loft.mjs, dist/world/valley.mjs, dist/world/clockwork.mjs, dist/world/mill.mjs, dist/coin-counter-ui.mjs, dist/market-change-content.mjs, dist/preparation-clock-content.mjs, dist/broad-content.mjs, dist/whole-batches-ui.mjs, dist/parcel-packing-ui.mjs, curriculum/topic-coverage.csv, factory/packs.json",
       "question": "Could the ferry timetable bell-clock show o’clock and half-past departures in /world/ while recording a Marble prerequisite note on mt__N55B7u7HD?"
     },
@@ -84,7 +84,7 @@
       "name": "Pounds & Pence Notation",
       "place": null,
       "character": "Pip",
-      "family": "M3-II",
+      "family": "M5-II",
       "fit": 0,
       "hard": [
         "mt_cPZwlUk8Nd"
@@ -100,7 +100,7 @@
       "name": "Adding money and giving change",
       "place": "cafe",
       "character": "Pip and Bramble",
-      "family": "M3-II",
+      "family": "M5-II",
       "fit": 1,
       "hard": [
         "mt_pbuhUQJjtt"
@@ -118,7 +118,7 @@
       "name": "Halves and quarters (age 7+)",
       "place": null,
       "character": "Pip",
-      "family": "M3-II",
+      "family": "M5-II",
       "fit": 0,
       "hard": [
         "mt_cChv2j_-Da"
@@ -134,7 +134,7 @@
       "name": "Measuring Perimeters",
       "place": null,
       "character": "Bobbin and Dot",
-      "family": "M3-III",
+      "family": "M5-II",
       "fit": 0,
       "hard": [
         "mt_6oxQPNLHNv"
@@ -152,7 +152,7 @@
       "name": "Perimeters of polygons",
       "place": null,
       "character": "Bobbin and Dot",
-      "family": "M3-III",
+      "family": "M5-II",
       "fit": 0,
       "hard": [
         "mt_wE7-Gs9ENL"
@@ -170,7 +170,7 @@
       "name": "Understanding Area",
       "place": null,
       "character": "Bobbin and Dot",
-      "family": "M3-III",
+      "family": "M5-II",
       "fit": 0,
       "hard": [],
       "soft": [
@@ -186,7 +186,7 @@
       "name": "Area (age 8+)",
       "place": null,
       "character": "Bobbin and Dot",
-      "family": "M3-III",
+      "family": "M5-II",
       "fit": 0,
       "hard": [
         "mt_6xNmQLzuqm"
@@ -202,7 +202,7 @@
       "name": "Precise Maths Communication",
       "place": null,
       "character": "Lucie and Bobbin",
-      "family": "M4-II",
+      "family": "M7-II",
       "fit": 0,
       "hard": [
         "mt_lMz9nAs7VO"
