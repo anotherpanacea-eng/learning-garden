@@ -154,7 +154,7 @@
         "mt_yBJyCfhtem"
       ],
       "action": "No suitable walking-world player action: valley signs use possessive apostrophes (\"Bramble’s gate\", \"Pip’s Copy\") passively without asking the player to place or correct singular possessive apostrophes.",
-      "reuse": "Unassigned. Singular possessive apostrophe practice is absent in /world/ (hard prerequisite mt_18qkgxr_-T is unassigned).",
+      "reuse": "Unassigned. Singular possessive apostrophe practice is absent in /world/ (hard prerequisite mt_18qkgxr_-T is unassigned). Keep E1 as source owner. Use E2 to show how punctuation changes who owns an object.",
       "source": "dist/world/bookstall.mjs, dist/world/content/bookstall.json, dist/world/paper-quay.mjs, dist/world/ask-around.mjs, dist/world/content/valley.json, dist/word-room-content.mjs, dist/learning-invitations.mjs, curriculum/topic-coverage.csv, factory/packs.json",
       "question": "Could a lost-and-found tag bench ask the player to add the possessive apostrophe to owner labels (\"Pip’s hat\", \"Dot’s jar\")?"
     },
@@ -163,7 +163,7 @@
       "name": "Spelling Contracted Forms",
       "place": null,
       "character": "Lucie and Pip",
-      "family": "E2-II",
+      "family": "E1-II",
       "fit": 0,
       "hard": [
         "mt_BhYJZUsErp",
@@ -206,7 +206,7 @@
       ],
       "soft": [],
       "action": "No suitable walking-world player action: no stop contrasts singular vs. regular-plural vs. irregular-plural possessive apostrophes (girl’s / girls’ / children’s).",
-      "reuse": "Unassigned. Plural possessive apostrophe practice is absent in /world/ (hard prerequisites mt_Z3G_97fnha and mt_nFBLNoChD0 are unassigned).",
+      "reuse": "Unassigned. Plural possessive apostrophe practice is absent in /world/ (hard prerequisites mt_Z3G_97fnha and mt_nFBLNoChD0 are unassigned). E1 owns the spelling. The E2 revision compares one owner with several owners in a sentence.",
       "source": "dist/world/bookstall.mjs, dist/world/content/bookstall.json, dist/world/paper-quay.mjs, dist/world/ask-around.mjs, dist/world/content/valley.json, dist/word-room-content.mjs, dist/learning-invitations.mjs, curriculum/topic-coverage.csv, factory/packs.json",
       "question": "Could a valley coat-hook label puzzle contrast one duck’s scarf, three ducks’ scarves, and the children’s boots?"
     },
