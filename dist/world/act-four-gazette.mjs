@@ -1,6 +1,7 @@
 import {classifyEvidenceCards} from './act-four-core.mjs';
+import {mountCaption} from './headline.mjs';
 
-export function mountGazette({root, content, complete}) {
+export function mountGazette({root, content, story, complete}) {
   root.innerHTML = `
     <div class="a4-paper">
       <strong>The Willowbank Gazette</strong>
@@ -35,6 +36,7 @@ export function mountGazette({root, content, complete}) {
   const get = id => root.querySelector('#a4-' + id);
   root.querySelectorAll('.a4-paper b').forEach((b, i) => { b.textContent = content.headlines[i]; });
   get('photo').src = new URL('./art/archive-paris-1910-ph8646.jpg', import.meta.url);
+  mountCaption(get('photo').parentElement, story?.reading);
   const chosen = new Set();
   const note = get('label-note');
   const label = get('label');

@@ -1,4 +1,5 @@
 import {choices, example, move, opening, rate, tally} from './market-rate-core.mjs';
+import {mountReedMat} from './reed-trade.mjs';
 import {stamp} from './paint.mjs';
 
 // Both entrances open a fresh mat. Only the explicit offer can change a story.
@@ -13,6 +14,7 @@ export function attachFloatingMarket(scene, round, audio, onHandback, chapter) {
       <button id="boats-leave">Leave it</button>
     </div>
     <p id="boats-wait" role="status"></p>
+    <div id="boats-extra" hidden></div>
     <div id="boats-game" hidden>
       <div id="boats-guide"><span id="boats-pip"></span><div><p id="boats-intro"></p><b id="boats-rate"></b></div></div>
       <p id="boats-need"></p>
@@ -124,14 +126,17 @@ export function attachFloatingMarket(scene, round, audio, onHandback, chapter) {
     }
   }
 
+  el('extra').addEventListener('click', () => audio.stopHearing());
   panel.addEventListener('click', e => {
     const btn = e.target.closest('button');
     if (!btn || !panel.open || !visit || btn.disabled) return;
+    if (el('extra').contains(btn)) return;
     if (btn === offer) {
       if (started() && demo === null && hasDraft()) chapter.offer();
       return render();
     }
     if (btn === el('hear')) {
+      if (el('game').hidden) return audio.speak(el('extra').innerText);
       const text = ['intro', 'rate', 'need', 'bank', 'tally', 'note', 'tip'].map(el)
         .filter(line => !line.hidden && line.textContent).map(line => line.textContent);
       return audio.speak(text.join(' '));
@@ -173,7 +178,7 @@ export function attachFloatingMarket(scene, round, audio, onHandback, chapter) {
     audio.stopHearing();
     opener = event;
     opener?.focus({preventScroll: true});
-    el('hear').disabled = el('game').hidden = true;
+    el('hear').disabled = el('game').hidden = el('extra').hidden = true;
     el('wait').textContent = 'Tying up the boat…';
     el('title').textContent = 'Floating market';
     panel.showModal();
@@ -187,6 +192,8 @@ export function attachFloatingMarket(scene, round, audio, onHandback, chapter) {
       }
       if (turn !== token) return;
       visit = opening();
+      mountReedMat(el('extra'), round, el('game'));
+      el('extra').hidden = false;
       demo = hint = null;
       el('intro').textContent = copy.opening;
       el('rate').textContent = copy.order;
@@ -202,6 +209,8 @@ export function attachFloatingMarket(scene, round, audio, onHandback, chapter) {
   function close(restore = true) {
     ++turn;
     visit = null;
+    el('extra').onclick = null;
+    el('extra').replaceChildren();
     if (panel.open) {
       audio.stopHearing();
       panel.close();

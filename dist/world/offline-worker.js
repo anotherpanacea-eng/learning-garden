@@ -1,6 +1,6 @@
 /* Generated for dist/world by scripts/build-world-offline.mjs. */
 const generation = {
-  "fingerprint": "b94dff46991b6598a4c9c1b7ca00cc007360cfc076d46ff5786d736147dbc33a",
+  "fingerprint": "50c18298ec755e5c879402ca7ee82d44bf76dad83b9d9e9c0dc600f3ad0f154d",
   "assets": [
     [
       "../act-two-content.mjs",
@@ -28,11 +28,11 @@ const generation = {
     ],
     [
       "act-five-panel.mjs",
-      "18a7e86821378bdca400c5d8d416efc1c8675db1f204591486bbf0db51f13c0d"
+      "e2d772bb94cd9cf57ad3f64154c43c2604bb4bc6436ad8d773e037818466c3b0"
     ],
     [
       "act-five-paths.mjs",
-      "501753c4ad25848ef1f25e4a08a3a2ac558bac7555a801c870138b518b2adfe2"
+      "45c53e69b377e6bf2e6e4e4d3c5ab1e306eb43e35c898fbe09722890e301d015"
     ],
     [
       "act-five-props.css",
@@ -56,11 +56,11 @@ const generation = {
     ],
     [
       "act-four-evidence.css",
-      "e406f1022b2b26143fb622ab6b8f2e6f54d4af0febf7190dfcdb62f46e7ae20f"
+      "771b079731a80607429fb59b765d458d1186253c604430051e14ba5a01de151a"
     ],
     [
       "act-four-gazette.mjs",
-      "8b018e4b998fd6c44e2e06e4daaef534fc60b9146db6591ebcff59333f41912c"
+      "e7000611568b6cac46970a65f185e2d7e99e9a9b51b5ddc428980e0c0dbbebf6"
     ],
     [
       "act-four-meeting.css",
@@ -811,6 +811,14 @@ const generation = {
       "37ae1fa70b74b7b6cd845c13ea531ccb2108d28364c71729c6a0cdcb0c576b5c"
     ],
     [
+      "headline-core.mjs",
+      "263d99bcc7d102fafb5f709c8407eac8ac1b59547f4fad36004c3412aec20364"
+    ],
+    [
+      "headline.mjs",
+      "3d399937ebe0f13a6902fc059ff9b9a2ba3c85eb69e807aa5400d0edc8167898"
+    ],
+    [
       "hearth.css",
       "7bba939e22008bde0560312015443e262aa990a6618c30d076bb7684c8036ef6"
     ],
@@ -924,11 +932,11 @@ const generation = {
     ],
     [
       "market-rate.css",
-      "4bfc81c1d25d6399cf7119b85f21a5fb36eeb3a13361a2d4becd4043a9e71f6e"
+      "e4c45bba04cc20d81e57f6205b2b7d9b930e773ad177a2b5939e7f03086dfb16"
     ],
     [
       "market-rate.mjs",
-      "4b32b47022ddfc89c8d2e8861cf72cb37772e4f6987d01e0bc24c8c70d33c84d"
+      "83cf3a305e6cc864321cb8865de88117432f2ec926dfe30fca431b866a127409"
     ],
     [
       "marsh-scene.mjs",
@@ -1057,6 +1065,14 @@ const generation = {
     [
       "reed-core.mjs",
       "efcb63e66b68964e7fa7925a9a783d79518744991584b7896feeb214156a25ad"
+    ],
+    [
+      "reed-trade-core.mjs",
+      "a23ec859e3cb9a5ca5d826e1449b252771c919bc70276bbf664f5c9947dd172e"
+    ],
+    [
+      "reed-trade.mjs",
+      "510dd6a1882f149982ae5013cda0c3f5174ac263e0790fe32009577c46b2c1fd"
     ],
     [
       "reed.css",

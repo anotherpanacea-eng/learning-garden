@@ -3,6 +3,8 @@ import {startAct, revealPage, chooseActFivePath, recordActFiveStep, endActFive} 
 import {actFiveWorldView, pathProgress} from './act-five-core.mjs';
 import {boundPicture} from './act-five-props.mjs';
 import {add, button, mountPath} from './act-five-paths.mjs';
+import {mountReedReturn} from './reed-trade.mjs';
+import {mountDispatch} from './headline.mjs';
 
 export const actFiveDescriptor = Object.freeze({
   act: 'V', label: 'Act V · A Question of Your Own',
@@ -143,6 +145,10 @@ export function attachActFive(scene, round, farms, refresh, audio, keeper, final
     } else if (path) {
       mountPath({
         root: body, path, readonly: browse || state.frozen, binding,
+        practice(table) {
+          if (path.id === 'sponge-again') mountReedReturn(table, round);
+          if (path.id === 'gazette') mountDispatch(table, round.story?.reading);
+        },
         progress: () => pathProgress(round.story, path.id),
         record: (step, value) => body.isConnected && apply(recordActFiveStep(round.story, path.id, step, value)),
       });

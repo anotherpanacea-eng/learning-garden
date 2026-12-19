@@ -23,7 +23,7 @@ function focus(node) {
 
 // This page owns the draft. Changing paths or closing the journal discards
 // the prop, the question and the small version without making a save.
-export function mountPath({root, path, readonly, progress, record, binding}) {
+export function mountPath({root, path, readonly, progress, record, binding, practice}) {
   const ask = add(root, 'section', '', 'a5-paper');
   add(ask, 'h2', path.ask);
   const size = add(ask, 'p', path.make);
@@ -40,6 +40,7 @@ export function mountPath({root, path, readonly, progress, record, binding}) {
   const work = add(root, 'section');
   const title = add(work, 'h2', 'Try it here or make it on paper');
   add(work, 'p', 'This is a practice table. Going back or closing the book clears the table.');
+  practice?.(work);
   mountProp(add(work, 'div'), path.id);
   if (readonly) return;
   if (!progress().made) {

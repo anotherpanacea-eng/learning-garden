@@ -30,21 +30,21 @@
 }
 #boats-slots { align-content: center; }
 #boats-slots i:not(.apple) { width: 88%; height: 21px; border-radius: 7px; border: 2px dashed #95592e; }
-#boats-board .apple {
+#boats-board .apple, .reed-stores .apple {
   width: 24px; height: 22px;
   background:
     radial-gradient(circle at 28% 37%, #ff9372 6%, #cf392a 8% 20%, #823227 21% 25%, transparent 27%),
     radial-gradient(circle at 72% 37%, #da4432 20%, #823227 21% 25%, transparent 27%),
     radial-gradient(circle at 50% 25%, #ed703d 20%, #823227 21% 25%, transparent 27%);
 }
-#boats-board .apple::after {
+#boats-board .apple::after, .reed-stores .apple::after {
   display: block; content: ""; border-radius: 2px 2px 7px 7px; border: 2px solid #753e27;
   background: repeating-linear-gradient(90deg, #eab763 0 4px, #be743c 4px 6px);
   height: 9px; margin-top: 9px;
 }
 #boats-board #boats-reeds { grid-template-columns: repeat(2,1fr); grid-auto-rows: 34px; }
-#boats-reeds span { display: flex; gap: 4px; }
-#boats-reeds i {
+#boats-reeds span, .reed-pairs span { display: flex; gap: 4px; }
+#boats-reeds i, .reed-pairs i {
   display: block; width: 13px; height: 28px; transform: rotate(10deg); border-radius: 3px;
   background: linear-gradient(transparent 41%, #794021 41% 57%, transparent 57%),
     repeating-linear-gradient(90deg, #556237 0 2px, #c8b74b 2px 4px);
@@ -90,3 +90,29 @@
   #boats-board b { font-size: .8rem; }
   #boats #boats-tally { margin: 0; }
 }
+
+.reed-job { margin: .4rem 0; }
+.reed-job [data-reed=open] { width: 100%; }
+.reed-practice { padding: 6px 0; }
+.reed-row { display: flex; flex-wrap: wrap; gap: 6px; margin: 5px 0; }
+.reed-row button { flex: 1 1 5rem; }
+#act-five .reed-row button { flex-basis: 6.75rem; }
+#act-five .reed-row [data-reed=send] { flex-basis: 100%; }
+:is(#boats, #act-five) .reed-job :is(button[aria-pressed=true], [data-reed=try], [data-reed=send]) {
+  color: #fff9e4; background: #215c54; border-color: #14453e;
+}
+.reed-count, .reed-goal { color: #164f46; font-weight: 700; }
+.reed-reply { color: #74371c; }
+.reed-stores { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; text-align: center; }
+.reed-stores > div { padding: 3px 0; border-radius: 12px; background: #dfebbf; }
+.reed-stores > div:nth-child(2) { background: #f7d290; }
+.reed-stores > div:last-child { background: #c4e5e5; }
+.reed-bank, .reed-mat, .reed-pairs {
+  display: grid; grid-template-columns: repeat(3, 1fr); justify-items: center;
+  margin: 3px auto; max-width: 7rem; min-height: 96px; grid-auto-rows: 24px;
+}
+.reed-mat i:not(.apple) { width: 24px; height: 21px; border-radius: 7px; border: 2px dashed #95592e; }
+.reed-pairs { grid-template-columns: 1fr 1fr; grid-auto-rows: 34px; }
+.reed-job summary { display: list-item; cursor: pointer; padding: 12px 0; min-height: 44px; color: #184a42; font-weight: bold; }
+.reed-job details[open] { background: #f7e1b0; padding: 0 8px 8px; border-radius: 12px; }
+.reed-demo { background: #fff9e4; text-align: center; padding: .4rem; margin-top: .3rem; }
