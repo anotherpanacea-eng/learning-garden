@@ -110,6 +110,9 @@ export function attachFirstPage(scene, round, farms, refresh, audio, serve, town
   }
   function reminder() {
     updateOffers();
+    // Page 2 can change the farm reading while this map stays open below it.
+    if (dialog.open && current === 'map' && !amounts.hidden &&
+        amounts.querySelector('[aria-pressed=true]')?.dataset.code !== farms.preferences.reading) readPage();
     const at = openAt(round.story);
     // Two farms can share a cover but have different invitations.
     const hint = byId('story-direction');
@@ -164,28 +167,96 @@ export function attachFirstPage(scene, round, farms, refresh, audio, serve, town
       scene: current === 'feast' ? 'supper' : current,
       tables: round.story?.tables ?? 0, lantern: valley.colours[round.day?.lantern], trace, orchard,
     }, duration);
+    if (map && el('patch')) {
+      const hint = orchard ? pack.map.compare.lift : pack.map.compare.point;
+      el('patch').setAttribute('aria-label', hint);
+      el('point').textContent = hint;
+    }
     el('orchard').setAttribute('aria-pressed', String(orchard));
     el('caption').textContent = trace ? pack.map.trace : orchard ? pack.map.overlay : map ? '' : pack[current].caption;
   }
   function readPage() {
-    const code = round.story?.reading ?? 'short';
+    const code = farms.preferences.reading;
     const lines = pack.map.readings[code].paragraphs;
-    for (const b of amounts.children) b.setAttribute('aria-pressed', String(b.dataset.code === code));
+    for (const b of amounts.querySelectorAll('[data-code]')) b.setAttribute('aria-pressed', String(b.dataset.code === code));
     el('copy').replaceChildren(...lines.map(paragraph), paragraph(pack.map.question));
     cues = [code, 'question', 'limit'];
     narration = [...lines.map(line => line.replaceAll('[smudged word]', 'smudged word')),
       pack.map.question.replace(/^Mira:/, 'Mira asks:'), pack.map.limit].join(' ');
   }
+  function parcelText() {
+    const code = farms.preferences.reading;
+    const section = pack[current];
+    const lines = section[code] ?? section.lines;
+    const paragraphs = lines.map(paragraph);
+    if (current === 'label' && code === 'original') paragraphs[0].className = 'keeper-address-copy';
+    el('copy').replaceChildren(...paragraphs);
+    // Only the full account matches the recording. Use the local reader for the variants.
+    cues = lines === section.lines ? [current] : null;
+    narration = lines.join(' ');
+  }
+  function offerChoices() {
+    amounts.hidden = false;
+    button(amounts, 'How I like to play', () => {
+      audio.stopHearing();
+      farms.editPreferences((prefs, key) => {
+        if (key === 'reading') {
+          if (current === 'map') readPage();
+          else parcelText();
+        }
+      });
+    }).id = 'keeper-choices';
+  }
+  function compareMaps() {
+    const text = pack.map.compare;
+    const point = paragraph('');
+    point.id = 'keeper-point';
+    el('overlay').after(point);
+    button(el('frame'), '', () => el('orchard').click()).id = 'keeper-patch';
+    const panel = document.createElement('section');
+    panel.id = 'keeper-compare';
+    const ink = paragraph('“' + text.ink + '…”');
+    ink.id = 'keeper-ink';
+    ink.hidden = true;
+    panel.append(paragraph(text.seen));
+    const note = button(panel, text.note, () => {
+      audio.stopHearing();
+      ink.hidden = !ink.hidden;
+      note.setAttribute('aria-expanded', String(!ink.hidden));
+    });
+    note.setAttribute('aria-expanded', 'false');
+    note.setAttribute('aria-controls', ink.id);
+    const answer = paragraph('');
+    answer.setAttribute('role', 'status');
+    const voice = paragraph('');
+    voice.setAttribute('role', 'status');
+    panel.append(ink, paragraph(text.water), paragraph(text.ask));
+    for (const [choice, response] of text.responses) {
+      button(panel, choice, () => {
+        audio.stopHearing();
+        answer.textContent = response;
+        answer.scrollIntoView({block: 'nearest'});
+      });
+    }
+    panel.append(answer);
+    button(panel, text.hear, () => {
+      const quote = ink.hidden ? '' : text.ink.replace('[smudged word]', 'smudged word.');
+      const lines = [text.seen, text.note, quote, text.water, text.ask, answer.textContent];
+      void audio.read(null, lines.join(' '), voice);
+    });
+    panel.append(voice);
+    el('words').prepend(panel);
+  }
   function mapControls() {
     for (const code of readings) {
       const b = button(amounts, pack.map.readings[code].label, () => {
-        if ((round.story?.reading ?? 'short') === code) return;
+        if (farms.preferences.reading === code) return;
         audio.stopHearing();
         keep({reading: code});
-        readPage();
       });
       b.dataset.code = code;
     }
+    offerChoices();
     readPage();
     const words = document.createElement('details');
     const label = document.createElement('summary');
@@ -196,6 +267,7 @@ export function attachFirstPage(scene, round, farms, refresh, audio, serve, town
       if (words.open && words.isConnected) words.scrollIntoView({block: 'nearest'});
     });
     el('words').replaceChildren(words);
+    compareMaps();
     el('notes').append(paragraph(pack.map.limit));
   }
   function updateVoice() {
@@ -209,6 +281,7 @@ export function attachFirstPage(scene, round, farms, refresh, audio, serve, town
       audio.stopHearing();
       offer.focus({preventScroll: true});
       farms.keepHere(() => {
+        reminder();
         const note = paragraph('Farm saved with Page 1.');
         note.setAttribute('role', 'status');
         offer.replaceWith(note);
@@ -217,7 +290,13 @@ export function attachFirstPage(scene, round, farms, refresh, audio, serve, town
     });
   }
 
+  function clearComparison() {
+    el('patch')?.remove();
+    el('point')?.remove();
+    el('words').replaceChildren();
+  }
   function show(name) {
+    clearComparison();
     audio.stopHearing();
     current = name;
     trace = orchard = false;
@@ -301,6 +380,10 @@ export function attachFirstPage(scene, round, farms, refresh, audio, serve, town
     }
     if (name === 'drying' && tables === 6) cues.push('afterSix');
     narration = (name === 'storm' ? section.caption + ' ' : '') + spoken.join(' ');
+    if (name === 'parcel' || name === 'label') {
+      offerChoices();
+      parcelText();
+    }
     const go = (label, to) => button(actions, label, () => show(to));
     switch (name) {
       case 'storm':
@@ -375,6 +458,7 @@ export function attachFirstPage(scene, round, farms, refresh, audio, serve, town
     audio.stopHearing();
     stop?.();
     el('picture').append(el('caption'));
+    clearComparison();
     const text = pack.visits;
     const answer = text.places.find(item => item.id === place);
     let asked = round.story?.asked ?? [];

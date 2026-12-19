@@ -134,3 +134,6 @@
   #celebration .town-night canvas { max-width: 58svh; }
   #celebration video { max-height: 46svh; }
 }
+
+#celebration .ledger-choice { margin-block: .4em; font-size: .94rem; color: #573826; }
+#celebration-choices { margin-bottom: .7rem; }
