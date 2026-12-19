@@ -177,11 +177,15 @@ export function paintedHero(scene, x, y) {
   const shade = shadow(scene, 1, -1, 35, 11, 0);
   const person = sprite(scene, 'hero', 0, 0, 40);
   // The four 96 × 144 rows have their feet at (48, 140). Keep the standing
-  // portrait available for rest, flight, reduced motion and a missing sheet.
+  // portrait available for rest, reduced motion and missing artwork.
   const walk = scene.textures.exists('hero-walk')
     ? scene.add.image(0, 0, 'hero-walk', 0).setOrigin(.5, 140 / 144).setScale(.5).setVisible(false)
     : null;
-  const broom = birchBroom(scene);
+  // Keep the same ground point, shadow and hat mount in either flight pose.
+  const rider = hasArt(scene, 'hero-broom', 'flight')
+    ? scene.add.image(0, 0, 'flight', 'hero-broom').setOrigin(.5, 1).setScale(.5).setVisible(false)
+    : null;
+  const broom = rider ?? birchBroom(scene);
   const brim = scene.add.container(-2, -51);
   const group = scene.add.container(x, y, [shade, broom, person, brim]);
   if (walk) group.addAt(walk, 3);
@@ -207,11 +211,13 @@ export function paintedHero(scene, x, y) {
       lift = pose % 2 ? 3 : 0;
     }
     walk?.setVisible(walking);
-    person.setVisible(!walking);
+    person.setVisible(!walking && !(flying && rider));
     person.y = flying ? -12 - (still ? 0 : Math.sin(time / 330) * 2) : 0;
     broom.setVisible(flying);
     broom.y = person.y;
-    brim.y = person.y - 51 - lift;
+    // Keep borrowed hats on the gold brim, above the seated traveller's eyes.
+    brim.x = flying && rider ? 0 : -2;
+    brim.y = person.y - (flying && rider ? 58 : 51) - lift;
     shade.setAlpha(flying ? .5 : 1);
   };
   return group;
@@ -369,9 +375,26 @@ export function paintActor(scene, actor) {
   const shade = shadow(scene, 2, 0, width * .94, width * .32, 0);
   const col = neighbours.indexOf(actor.id);
   const reacts = col >= 0 && scene.textures.exists('townsfolk');
-  const picture = reacts
-    ? scene.add.image(0, 1, 'townsfolk', col).setOrigin(.5, 140 / 144).setScale(.5)
-    : sprite(scene, name, 0, item ? -3 : 1, width);
+  const plum = actor.id === 'coven' && hasArt(scene, 'folk-witch-plum-ask', 'flight')
+    && hasArt(scene, 'folk-witch-plum-cheer', 'flight');
+  const picture = plum
+    ? sprite(scene, 'folk-witch-plum-ask', 0, 1, width, 0, 'flight')
+    : reacts
+      ? scene.add.image(0, 1, 'townsfolk', col).setOrigin(.5, 140 / 144).setScale(.5)
+      : sprite(scene, name, 0, item ? -3 : 1, width);
+  if (plum) {
+    // The coven leaves when the lesson starts, so wave on approach.
+    actor.greet = near => {
+      // Step onto the plaza, below the Library door’s hit area and left of Granny.
+      const distance = Math.hypot(scene.hero.x - actor.x, scene.hero.y - actor.y);
+      const step = Math.max(0, Math.min(1, (80 - distance) / 40));
+      marker.setPosition(actor.x - 37 * step, actor.y + 17 * step);
+      marker.setDepth(near ? .55 : .25);
+      const frame = near ? 'folk-witch-plum-cheer' : 'folk-witch-plum-ask';
+      if (picture.frame.name !== frame) picture.setFrame(frame);
+    };
+    actor.settle = () => actor.greet(false);
+  }
   if (reacts) {
     let timer;
     actor.settle = () => {

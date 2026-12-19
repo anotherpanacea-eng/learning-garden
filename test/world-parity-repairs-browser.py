@@ -247,10 +247,14 @@ def journey(browser, origin):
     use(page, 1944, 648, 'Talk to the coven')
     expect(page.get_by_role('button', name='Fly on the broom')).to_be_visible()
     move_close(page, 1320, 888)
+    feet = walking['position'](page)
     tap(page, 'Fly on the broom')
+    expect(page.locator('#broom-mode')).to_have_attribute('aria-pressed', 'true')
+    assert walking['position'](page) == feet, 'the rider lifts off without shifting the ground point'
     walking['tap_world'](page, 1320, 984)
     walking['wait_for_position'](page, 1320, 984)
     tap(page, 'Fly on the broom')
+    expect(page.locator('#broom-mode')).to_have_attribute('aria-pressed', 'false')
     assert page.evaluate('''() => {
       const {x,y} = window.__worldWalk().hero;
       return window.testMap.canStand(window.testMap.map, x, y);
