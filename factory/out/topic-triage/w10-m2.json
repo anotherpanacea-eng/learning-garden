@@ -28,7 +28,7 @@
       ],
       "soft": [],
       "action": "No suitable walking-world player action: no stop represents and describes the new position of a shape after reflection or translation while noting shape congruence.",
-      "reuse": "Unassigned. Grid reflections and translations belong in Act V Library geometry (all four hard prerequisites are unassigned).",
+      "reuse": "Unassigned. Grid reflections and translations belong in the Library’s geometry activities (all four hard prerequisites are unassigned).",
       "source": "dist/world/ribbon-core.mjs, dist/world/counter.mjs, dist/world/content/ribbons.json, dist/world/ribbon-box-core.mjs, dist/world/mill.mjs, dist/world/clockwork-core.mjs, dist/broad-content.mjs, dist/cartographer-ui.mjs, factory/out/investigate/world-coverage-audit.md, curriculum/topic-coverage.csv, factory/packs.json",
       "question": "Could a valley tile-stencil bench track vertex coordinates before and after a grid slide or mirror flip?"
     },
@@ -46,7 +46,7 @@
         "mt_eiB3-6pu6a"
       ],
       "action": "No suitable walking-world player action: no stop uses rectangle properties (equal opposite sides, 90-degree corners) to deduce missing lengths and angles.",
-      "reuse": "Unassigned. Deducing missing rectangle measurements belongs in Act V Library geometry (hard prerequisite mt_Xt1cRqaBOW is unassigned).",
+      "reuse": "Unassigned. Deducing missing rectangle measurements belongs in the Library’s geometry activities (hard prerequisite mt_Xt1cRqaBOW is unassigned).",
       "source": "dist/world/ribbon-core.mjs, dist/world/counter.mjs, dist/world/content/ribbons.json, dist/world/ribbon-box-core.mjs, dist/world/mill.mjs, dist/world/clockwork-core.mjs, dist/broad-content.mjs, dist/cartographer-ui.mjs, factory/out/investigate/world-coverage-audit.md, curriculum/topic-coverage.csv, factory/packs.json",
       "question": "Could a carpenter’s partial window-frame blueprint ask players to deduce unlabeled side lengths and right angles?"
     },
@@ -64,7 +64,7 @@
         "mt_8H2kO4k2B9"
       ],
       "action": "No suitable walking-world player action: no stop draws 2-D shapes accurately from given side dimensions and angles with a ruler and protractor.",
-      "reuse": "Unassigned. Ruler-and-protractor 2-D drawing belongs in Act V Library drafting tools plus paper practice (hard prerequisite mt_4MFUAsbx_6 is unassigned).",
+      "reuse": "Unassigned. Ruler-and-protractor 2-D drawing belongs in the Library’s drafting activities and on paper (hard prerequisite mt_4MFUAsbx_6 is unassigned).",
       "source": "dist/world/ribbon-core.mjs, dist/world/counter.mjs, dist/world/content/ribbons.json, dist/world/ribbon-box-core.mjs, dist/world/mill.mjs, dist/world/clockwork-core.mjs, dist/broad-content.mjs, dist/cartographer-ui.mjs, factory/out/investigate/world-coverage-audit.md, curriculum/topic-coverage.csv, factory/packs.json",
       "question": "Could a virtual drafting table at Brook mill let players construct triangles and quadrilaterals to given lengths and angles?"
     },
@@ -81,7 +81,7 @@
       ],
       "soft": [],
       "action": "No suitable walking-world player action: no stop builds simple 3-D shapes from nets and describes their properties.",
-      "reuse": "Unassigned. Building 3-D solids and nets belongs in Act V Library geometry and printable paper cutouts (hard prerequisites mt_vnJEztczji and mt_wUSbRt3-qw are unassigned).",
+      "reuse": "Unassigned. Building 3-D solids and nets belongs in the Library’s geometry activities and printable paper cutouts (hard prerequisites mt_vnJEztczji and mt_wUSbRt3-qw are unassigned).",
       "source": "dist/world/ribbon-core.mjs, dist/world/counter.mjs, dist/world/content/ribbons.json, dist/world/ribbon-box-core.mjs, dist/world/mill.mjs, dist/world/clockwork-core.mjs, dist/broad-content.mjs, dist/cartographer-ui.mjs, factory/out/investigate/world-coverage-audit.md, curriculum/topic-coverage.csv, factory/packs.json",
       "question": "Could printable parcel-box nets pair with a virtual fold-up preview in the Library?"
     },
@@ -99,7 +99,7 @@
       ],
       "soft": [],
       "action": "No suitable walking-world player action: no stop uses interior angle-sum rules to calculate missing angles in triangles, quadrilaterals, and regular polygons.",
-      "reuse": "Unassigned. Polygon interior angle-sum calculations belong in Act V Library geometry (all three hard prerequisites are unassigned).",
+      "reuse": "Unassigned. Polygon interior angle-sum calculations belong in the Library’s geometry activities (all three hard prerequisites are unassigned).",
       "source": "dist/world/ribbon-core.mjs, dist/world/counter.mjs, dist/world/content/ribbons.json, dist/world/ribbon-box-core.mjs, dist/world/mill.mjs, dist/world/clockwork-core.mjs, dist/broad-content.mjs, dist/cartographer-ui.mjs, factory/out/investigate/world-coverage-audit.md, curriculum/topic-coverage.csv, factory/packs.json",
       "question": "Could a stained-glass lantern puzzle ask players to compute missing angles in triangular and hexagonal panes?"
     },
@@ -131,7 +131,7 @@
       ],
       "soft": [],
       "action": "No suitable walking-world player action: no stop translates simple shapes on the four-quadrant coordinate plane or reflects them across the x- and y-axes.",
-      "reuse": "Unassigned. Four-quadrant translations and axis reflections belong in Act V-VI Library geometry (all three hard prerequisites are unassigned). Treat the early encounter as exposure only. Slide a paper shape first. Revisit reflections with signed coordinates once negative numbers are available. Check the full hard chain before independent use (planned through Act IV).",
+      "reuse": "Unassigned. Four-quadrant translations and axis reflections belong in the Library’s geometry activities (all three hard prerequisites are unassigned). Treat the early encounter as exposure only. Slide a paper shape first. Revisit reflections with signed coordinates once negative numbers are available. Check the full hard chain before independent use (planned through Act IV).",
       "source": "dist/world/ribbon-core.mjs, dist/world/counter.mjs, dist/world/content/ribbons.json, dist/world/ribbon-box-core.mjs, dist/world/mill.mjs, dist/world/clockwork-core.mjs, dist/broad-content.mjs, dist/cartographer-ui.mjs, factory/out/investigate/world-coverage-audit.md, curriculum/topic-coverage.csv, factory/packs.json",
       "question": "Could an Act V-VI coordinate-map desk mirror a bridge outline across the x- and y-axes?"
     },
@@ -149,7 +149,7 @@
       ],
       "soft": [],
       "action": "No suitable walking-world player action: no stop calculates missing angles around a point (360 degrees), on a straight line (180 degrees), or vertically opposite.",
-      "reuse": "Unassigned. Point, straight-line, and vertical-angle facts belong in Act V Library geometry (all three hard prerequisites are unassigned).",
+      "reuse": "Unassigned. Point, straight-line, and vertical-angle facts belong in the Library’s geometry activities (all three hard prerequisites are unassigned).",
       "source": "dist/world/ribbon-core.mjs, dist/world/counter.mjs, dist/world/content/ribbons.json, dist/world/ribbon-box-core.mjs, dist/world/mill.mjs, dist/world/clockwork-core.mjs, dist/broad-content.mjs, dist/cartographer-ui.mjs, factory/out/investigate/world-coverage-audit.md, curriculum/topic-coverage.csv, factory/packs.json",
       "question": "Could crossed wooden truss beams at Brook mill illustrate vertical angles and 180-degree straight-line pairs?"
     },
@@ -166,7 +166,7 @@
       ],
       "soft": [],
       "action": "No suitable walking-world player action: no stop solves 3-D problems involving cubes, prisms, cylinders, pyramids, cones, spheres, and visualizing 2-D cross-sections.",
-      "reuse": "Unassigned. 3-D properties and cross-sections belong in Act VI Library geometry (hard prerequisites mt_REwgr0d_ss and mt_wUSbRt3-qw are unassigned).",
+      "reuse": "Unassigned. 3-D properties and cross-sections belong in the Library’s geometry activities (hard prerequisites mt_REwgr0d_ss and mt_wUSbRt3-qw are unassigned).",
       "source": "dist/world/ribbon-core.mjs, dist/world/counter.mjs, dist/world/content/ribbons.json, dist/world/ribbon-box-core.mjs, dist/world/mill.mjs, dist/world/clockwork-core.mjs, dist/broad-content.mjs, dist/cartographer-ui.mjs, factory/out/investigate/world-coverage-audit.md, curriculum/topic-coverage.csv, factory/packs.json",
       "question": "Could slicing a virtual clay cylinder, cone, or cube at different angles visualize 2-D cross-sections in Act VI?"
     },
@@ -184,7 +184,7 @@
       ],
       "soft": [],
       "action": "No suitable walking-world player action: Marble’s pinned description covers deriving and applying area formulas (triangles, parallelograms, trapezoids) and volume formulas (prisms, cylinders); no stop teaches these.",
-      "reuse": "Unassigned. Area and prism/cylinder volume formula derivations belong in Act VI Library geometry (all three hard prerequisites are unassigned; note Marble’s title mismatches its area/volume description).",
+      "reuse": "Unassigned. Derive polygon areas and the volume of a prism with a polygon base in Act IV Library geometry. Show the cylinder as a stack of equal disks for exposure only. Wait for circle area (mt_svFa6_mjO_, M5-V) before deriving cylinder volume. All three hard prerequisites are unassigned. The Marble title differs from its area and volume description.",
       "source": "dist/world/ribbon-core.mjs, dist/world/counter.mjs, dist/world/content/ribbons.json, dist/world/ribbon-box-core.mjs, dist/world/mill.mjs, dist/world/clockwork-core.mjs, dist/broad-content.mjs, dist/cartographer-ui.mjs, factory/out/investigate/world-coverage-audit.md, curriculum/topic-coverage.csv, factory/packs.json",
       "question": "Could deriving trapezoid area by doubling into a parallelogram and cylinder volume via circular base x height anchor Act VI geometry?"
     },
@@ -201,7 +201,7 @@
       ],
       "soft": [],
       "action": "No suitable walking-world player action: no stop performs and describes coordinate translations, rotations, and reflections while establishing congruence of image and preimage.",
-      "reuse": "Unassigned. Rigid coordinate transformations and congruence belong in Act VI Library geometry (hard prerequisites mt_hVpGOEz2kG and mt_lxaM6iVpdr are unassigned). Treat the early encounter as exposure only. Try a whole-number translation with the guide. Revisit the full grid after signed coordinates and fractional positions. Check the full hard chain before independent use (planned through Act IV).",
+      "reuse": "Unassigned. Rigid coordinate transformations and congruence belong in the Library’s geometry activities (hard prerequisites mt_hVpGOEz2kG and mt_lxaM6iVpdr are unassigned). Treat the early encounter as exposure only. Try a whole-number translation with the guide. Revisit the full grid after signed coordinates and fractional positions. Check the full hard chain before independent use (planned through Act IV).",
       "source": "dist/world/ribbon-core.mjs, dist/world/counter.mjs, dist/world/content/ribbons.json, dist/world/ribbon-box-core.mjs, dist/world/mill.mjs, dist/world/clockwork-core.mjs, dist/broad-content.mjs, dist/cartographer-ui.mjs, factory/out/investigate/world-coverage-audit.md, curriculum/topic-coverage.csv, factory/packs.json",
       "question": "Could chaining a translation and a 90-degree rotation on a coordinate grid verify preserved side lengths and angles?"
     },
@@ -218,7 +218,7 @@
       ],
       "soft": [],
       "action": "No suitable walking-world player action: no stop draws and measures segments/angles accurately with ruler and protractor or extracts real dimensions from scale drawings.",
-      "reuse": "Unassigned. Scale drawings and precision measurement belong in Act VI Library / cartography labs (hard prerequisites mt_4MFUAsbx_6 and mt_hdrMoiTgqu are unassigned).",
+      "reuse": "Unassigned. Scale drawings and precision measurement belong in the Library / cartography labs (hard prerequisites mt_4MFUAsbx_6 and mt_hdrMoiTgqu are unassigned).",
       "source": "dist/world/ribbon-core.mjs, dist/world/counter.mjs, dist/world/content/ribbons.json, dist/world/ribbon-box-core.mjs, dist/world/mill.mjs, dist/world/clockwork-core.mjs, dist/broad-content.mjs, dist/cartographer-ui.mjs, factory/out/investigate/world-coverage-audit.md, curriculum/topic-coverage.csv, factory/packs.json",
       "question": "Could reading real valley distances and bearing angles from an architectural scale plan ground Act VI drafting?"
     },
@@ -235,7 +235,7 @@
       ],
       "soft": [],
       "action": "No suitable walking-world player action: Marble’s pinned description covers geometric notation for points, lines, parallel/perpendicular lines, right angles, and symmetric polygons; no stop teaches formal notation.",
-      "reuse": "Unassigned. Conventional geometric terms and notation belong in Act VI Library geometry (hard prerequisites mt_8H2kO4k2B9 and mt_liIW336odh are unassigned).",
+      "reuse": "Unassigned. Conventional geometric terms and notation belong in the Library’s geometry activities (hard prerequisites mt_8H2kO4k2B9 and mt_liIW336odh are unassigned).",
       "source": "dist/world/ribbon-core.mjs, dist/world/counter.mjs, dist/world/content/ribbons.json, dist/world/ribbon-box-core.mjs, dist/world/mill.mjs, dist/world/clockwork-core.mjs, dist/broad-content.mjs, dist/cartographer-ui.mjs, factory/out/investigate/world-coverage-audit.md, curriculum/topic-coverage.csv, factory/packs.json",
       "question": "Could an Act VI blueprint legend introduce hash marks, parallel arrows, and perpendicular symbols?"
     },
@@ -252,7 +252,7 @@
       ],
       "soft": [],
       "action": "No suitable walking-world player action: no stop derives and illustrates diagonal, symmetry, and angle properties of triangles, quadrilaterals, and circles.",
-      "reuse": "Unassigned. Geometric property deduction belongs in Act VI Library geometry (hard prerequisites mt_WtIFJSCQIT and mt_liIW336odh are unassigned).",
+      "reuse": "Unassigned. Geometric property deduction belongs in the Library’s geometry activities (hard prerequisites mt_WtIFJSCQIT and mt_liIW336odh are unassigned).",
       "source": "dist/world/ribbon-core.mjs, dist/world/counter.mjs, dist/world/content/ribbons.json, dist/world/ribbon-box-core.mjs, dist/world/mill.mjs, dist/world/clockwork-core.mjs, dist/broad-content.mjs, dist/cartographer-ui.mjs, factory/out/investigate/world-coverage-audit.md, curriculum/topic-coverage.csv, factory/packs.json",
       "question": "Could sorting quadrilaterals by whether their diagonals bisect perpendicularly connect properties deductively?"
     },
@@ -269,7 +269,7 @@
       ],
       "soft": [],
       "action": "No suitable walking-world player action: no stop solves multi-step unknown-angle problems combining 360-degree point, 180-degree line, and vertical-angle properties.",
-      "reuse": "Unassigned. Multi-step angle-reasoning problems belong in Act VI Library geometry (hard prerequisites mt_QDTO3GAgcq and mt_oqziWKry-L are unassigned).",
+      "reuse": "Unassigned. Multi-step angle-reasoning problems belong in the Library’s geometry activities (hard prerequisites mt_QDTO3GAgcq and mt_oqziWKry-L are unassigned).",
       "source": "dist/world/ribbon-core.mjs, dist/world/counter.mjs, dist/world/content/ribbons.json, dist/world/ribbon-box-core.mjs, dist/world/mill.mjs, dist/world/clockwork-core.mjs, dist/broad-content.mjs, dist/cartographer-ui.mjs, factory/out/investigate/world-coverage-audit.md, curriculum/topic-coverage.csv, factory/packs.json",
       "question": "Should multi-step angle chases sit inside an Act VI Library truss-design puzzle?"
     },
@@ -288,7 +288,7 @@
         "mt_KwdjWEmMNo"
       ],
       "action": "No suitable walking-world player action: no stop derives the 180-degree triangle sum, generalizes (n - 2) x 180 degrees for n-gons, or computes interior/exterior angles of regular polygons.",
-      "reuse": "Unassigned. Polygon angle-sum derivation belongs in Act VI Library geometry (hard prerequisites mt_cdMlC7EpTJ and mt_tedML_iu4Y are unassigned).",
+      "reuse": "Unassigned. Polygon angle-sum derivation belongs in the Library’s geometry activities (hard prerequisites mt_cdMlC7EpTJ and mt_tedML_iu4Y are unassigned).",
       "source": "dist/world/ribbon-core.mjs, dist/world/counter.mjs, dist/world/content/ribbons.json, dist/world/ribbon-box-core.mjs, dist/world/mill.mjs, dist/world/clockwork-core.mjs, dist/broad-content.mjs, dist/cartographer-ui.mjs, factory/out/investigate/world-coverage-audit.md, curriculum/topic-coverage.csv, factory/packs.json",
       "question": "Could triangulating pentagons, hexagons, and octagons from one vertex let learners derive (n - 2) x 180 degrees themselves?"
     }

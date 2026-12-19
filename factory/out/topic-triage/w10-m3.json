@@ -26,7 +26,7 @@
       ],
       "soft": [],
       "action": "No suitable walking-world player action: no stop teaches triangle congruence criteria (SSS, SAS, ASA, RHS/HL) or standard triangle ABC labeling.",
-      "reuse": "Unassigned. Triangle congruence proofs belong in Act VI Library geometry (hard prerequisites mt_Jf8xcX4UTq and mt_WtIFJSCQIT are unassigned).",
+      "reuse": "Unassigned. Triangle congruence proofs belong in the Library’s geometry activities (hard prerequisites mt_Jf8xcX4UTq and mt_WtIFJSCQIT are unassigned).",
       "source": "dist/world/ribbon-core.mjs, dist/world/counter.mjs, dist/world/content/ribbons.json, dist/world/ribbon-box-core.mjs, dist/world/mill.mjs, dist/world/clockwork-core.mjs, dist/broad-content.mjs, dist/cartographer-ui.mjs, factory/out/investigate/world-coverage-audit.md, curriculum/topic-coverage.csv, factory/packs.json",
       "question": "Could an Act VI bridge-truss checker test which three-measurement clues guarantee congruent triangles (and why SSA does not guarantee congruence in general)?"
     },
@@ -42,7 +42,7 @@
       ],
       "soft": [],
       "action": "No suitable walking-world player action: no stop explores corresponding, alternate interior, and co-interior angles formed by parallel lines cut by a transversal.",
-      "reuse": "Unassigned. Parallel-line transversal angles belong in Act VI Library geometry (hard prerequisite mt_tedML_iu4Y is unassigned).",
+      "reuse": "Unassigned. Parallel-line transversal angles belong in the Library’s geometry activities (hard prerequisite mt_tedML_iu4Y is unassigned).",
       "source": "dist/world/ribbon-core.mjs, dist/world/counter.mjs, dist/world/content/ribbons.json, dist/world/ribbon-box-core.mjs, dist/world/mill.mjs, dist/world/clockwork-core.mjs, dist/broad-content.mjs, dist/cartographer-ui.mjs, factory/out/investigate/world-coverage-audit.md, curriculum/topic-coverage.csv, factory/packs.json",
       "question": "Could diagonal bracing across parallel fence rails anchor corresponding and alternate interior angles visually?"
     },
@@ -59,7 +59,7 @@
       ],
       "soft": [],
       "action": "No suitable walking-world player action: no stop calculates circle circumference (C = pi*d) or area (A = pi*r^2) or solves composite circular-part problems.",
-      "reuse": "Unassigned. Circle circumference and area belong in Act VI Library geometry (hard prerequisites mt_tAJH5BrpOx and mt_xq3YHZ2zeR are unassigned).",
+      "reuse": "Unassigned. Circle circumference and area belong in Act V Library geometry (hard prerequisites mt_tAJH5BrpOx and mt_xq3YHZ2zeR are unassigned). Use polygon areas and prisms from the earlier row here. Return to the cylinder once the circular base can be measured.",
       "source": "dist/world/ribbon-core.mjs, dist/world/counter.mjs, dist/world/content/ribbons.json, dist/world/ribbon-box-core.mjs, dist/world/mill.mjs, dist/world/clockwork-core.mjs, dist/broad-content.mjs, dist/cartographer-ui.mjs, factory/out/investigate/world-coverage-audit.md, curriculum/topic-coverage.csv, factory/packs.json",
       "question": "Could measuring Brook mill’s waterwheel rim vs. diameter estimate pi before applying C = pi*d and A = pi*r^2?"
     },
@@ -78,7 +78,7 @@
         "mt_XWSGuFW7It"
       ],
       "action": "No suitable walking-world player action: Marble’s pinned description covers geometric similarity and constructing enlargements by scale factor and center; no stop covers similarity.",
-      "reuse": "Unassigned. Similarity and scale-factor enlargements belong in Act VI Library geometry (hard prerequisites mt_2OtRUM_0zW and mt_K0Y15w48SY are unassigned; note Marble’s title mismatches its similarity description).",
+      "reuse": "Unassigned. Similarity and scale-factor enlargements belong in the Library’s geometry activities (hard prerequisites mt_2OtRUM_0zW and mt_K0Y15w48SY are unassigned; note Marble’s title mismatches its similarity description).",
       "source": "dist/world/ribbon-core.mjs, dist/world/counter.mjs, dist/world/content/ribbons.json, dist/world/ribbon-box-core.mjs, dist/world/mill.mjs, dist/world/clockwork-core.mjs, dist/broad-content.mjs, dist/cartographer-ui.mjs, factory/out/investigate/world-coverage-audit.md, curriculum/topic-coverage.csv, factory/packs.json",
       "question": "Could enlarging a map emblem from a projection center on a coordinate grid connect similarity to scale factors?"
     },
@@ -94,7 +94,7 @@
       ],
       "soft": [],
       "action": "No suitable walking-world player action: Marble’s pinned description covers ruler-and-compass constructions (perpendicular bisector, perpendicular through a point, angle bisector); no stop offers compass constructions.",
-      "reuse": "Unassigned. Ruler-and-compass constructions belong in Act VI Library drafting tools plus paper practice (hard prerequisite mt_Jf8xcX4UTq is unassigned).",
+      "reuse": "Unassigned. Ruler-and-compass constructions belong in the Library’s drafting activities and on paper (hard prerequisite mt_Jf8xcX4UTq is unassigned).",
       "source": "dist/world/ribbon-core.mjs, dist/world/counter.mjs, dist/world/content/ribbons.json, dist/world/ribbon-box-core.mjs, dist/world/mill.mjs, dist/world/clockwork-core.mjs, dist/broad-content.mjs, dist/cartographer-ui.mjs, factory/out/investigate/world-coverage-audit.md, curriculum/topic-coverage.csv, factory/packs.json",
       "question": "Could a virtual compass-and-straightedge workbench let learners construct perpendicular and angle bisectors step by step?"
     },
@@ -112,7 +112,7 @@
         "mt_3qrCtdoVAU"
       ],
       "action": "No suitable walking-world player action: Marble’s pinned description covers applying the Pythagorean Theorem (a^2 + b^2 = c^2) in right-triangle and coordinate contexts; no stop covers it.",
-      "reuse": "Unassigned. The Pythagorean Theorem belongs in Act VI Library geometry (hard prerequisite mt_J03RFlVdas is unassigned; note Marble’s title mismatches its Pythagorean description).",
+      "reuse": "Unassigned. The Pythagorean Theorem belongs in the Library’s geometry activities (hard prerequisite mt_J03RFlVdas is unassigned; note Marble’s title mismatches its Pythagorean description).",
       "source": "dist/world/ribbon-core.mjs, dist/world/counter.mjs, dist/world/content/ribbons.json, dist/world/ribbon-box-core.mjs, dist/world/mill.mjs, dist/world/clockwork-core.mjs, dist/broad-content.mjs, dist/cartographer-ui.mjs, factory/out/investigate/world-coverage-audit.md, curriculum/topic-coverage.csv, factory/packs.json",
       "question": "Could sizing a diagonal gate brace or measuring straight-line distance across Willowbank lake apply a^2 + b^2 = c^2?"
     },
@@ -129,7 +129,7 @@
       ],
       "soft": [],
       "action": "No suitable walking-world player action: no stop uses sin, cos, and tan trigonometric ratios in right triangles to find unknown sides and angles.",
-      "reuse": "Unassigned. Right-triangle trigonometry belongs in Act VI Library geometry (hard prerequisites mt_1VmTUxBrNd and mt_3qrCtdoVAU are unassigned).",
+      "reuse": "Unassigned. Right-triangle trigonometry belongs in the Library’s geometry activities (hard prerequisites mt_1VmTUxBrNd and mt_3qrCtdoVAU are unassigned).",
       "source": "dist/world/ribbon-core.mjs, dist/world/counter.mjs, dist/world/content/ribbons.json, dist/world/ribbon-box-core.mjs, dist/world/mill.mjs, dist/world/clockwork-core.mjs, dist/broad-content.mjs, dist/cartographer-ui.mjs, factory/out/investigate/world-coverage-audit.md, curriculum/topic-coverage.csv, factory/packs.json",
       "question": "Could estimating tall-oak height from ground distance and sight-line angle introduce tan/sin/cos in Act VI?"
     },

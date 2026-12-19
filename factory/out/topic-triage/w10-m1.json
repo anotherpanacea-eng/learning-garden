@@ -202,7 +202,7 @@
       ],
       "soft": [],
       "action": "No suitable walking-world player action: no stop describes position shifts on a grid as unit translations left/right and up/down.",
-      "reuse": "Unassigned in /world/. Describing grid translations belongs in Act IV Library / map packs (hard prerequisite mt_jBQS-CicNn holds a Library scoped-practice reference at #workshop/maps; mt_SH7QgFl8-v is unassigned).",
+      "reuse": "Unassigned in /world/. Describing grid translations belongs in the Library’s map activities (hard prerequisite mt_jBQS-CicNn holds a Library scoped-practice reference at #workshop/maps; mt_SH7QgFl8-v is unassigned).",
       "source": "dist/world/ribbon-core.mjs, dist/world/counter.mjs, dist/world/content/ribbons.json, dist/world/ribbon-box-core.mjs, dist/world/mill.mjs, dist/world/clockwork-core.mjs, dist/broad-content.mjs, dist/cartographer-ui.mjs, factory/out/investigate/world-coverage-audit.md, curriculum/topic-coverage.csv, factory/packs.json",
       "question": "Could Dot’s harbor map grid log ferry shifts as \"3 right, 2 up\" translation steps?"
     },
@@ -219,7 +219,7 @@
       ],
       "soft": [],
       "action": "No suitable walking-world player action: no live stop on main lets the player complete a symmetric figure across a given line of symmetry.",
-      "reuse": "Unassigned in /world/. Completing symmetric figures belongs in Act IV Bramble’s table / Library geometry (hard prerequisite mt_hRZyKvz1KN holds Library references at #checkin/geometry and #adventure/geometry-explore; mt_SH7QgFl8-v is unassigned). Treat the early encounter as exposure only. Try a mirror first. Ask for a drawing on a second visit after grid transformations. Check the full hard chain before independent use (planned through Act III).",
+      "reuse": "Unassigned in /world/. Try symmetry at Bramble’s table or in Library geometry (hard prerequisite mt_hRZyKvz1KN holds Library references at #checkin/geometry and #adventure/geometry-explore; mt_SH7QgFl8-v is unassigned). Treat the early encounter as exposure only. Try a mirror first. Ask for a drawing on a second visit after grid transformations (mt_SH7QgFl8-v). Check the full hard chain before independent use (planned through Act III).",
       "source": "dist/world/ribbon-core.mjs, dist/world/counter.mjs, dist/world/content/ribbons.json, dist/world/ribbon-box-core.mjs, dist/world/mill.mjs, dist/world/clockwork-core.mjs, dist/broad-content.mjs, dist/cartographer-ui.mjs, factory/out/investigate/world-coverage-audit.md, curriculum/topic-coverage.csv, factory/packs.json",
       "question": "Could Bramble’s folded-cloth mirror grid ask players to paint the matching half across a horizontal, vertical, or diagonal mirror line?"
     },
@@ -250,7 +250,7 @@
       ],
       "soft": [],
       "action": "No suitable walking-world player action: no stop identifies cubes, cuboids, and other 3-D solids from 2-D drawings, nets, or orthographic views.",
-      "reuse": "Unassigned. Identifying 3-D shapes from 2-D drawings belongs in Act V Library geometry (hard prerequisites mt_vJUa62bxeR and mt_vnJEztczji are unassigned).",
+      "reuse": "Unassigned. Identifying 3-D shapes from 2-D drawings belongs in the Library’s geometry activities (hard prerequisites mt_vJUa62bxeR and mt_vnJEztczji are unassigned).",
       "source": "dist/world/ribbon-core.mjs, dist/world/counter.mjs, dist/world/content/ribbons.json, dist/world/ribbon-box-core.mjs, dist/world/mill.mjs, dist/world/clockwork-core.mjs, dist/broad-content.mjs, dist/cartographer-ui.mjs, factory/out/investigate/world-coverage-audit.md, curriculum/topic-coverage.csv, factory/packs.json",
       "question": "Could matching architectural blueprint sketches at Brook mill to 3-D wooden blocks build 2-D-to-3-D visualization?"
     },
@@ -266,7 +266,7 @@
       ],
       "soft": [],
       "action": "No suitable walking-world player action: no stop estimates and compares acute, obtuse, and reflex angles in degrees.",
-      "reuse": "Unassigned. Estimating and classifying angles in degrees belongs in Act IV-V Library geometry (hard prerequisite mt_qUGMyMYn9m is unassigned).",
+      "reuse": "Unassigned. Estimating and classifying angles in degrees belongs in the Library’s geometry activities (hard prerequisite mt_qUGMyMYn9m is unassigned).",
       "source": "dist/world/ribbon-core.mjs, dist/world/counter.mjs, dist/world/content/ribbons.json, dist/world/ribbon-box-core.mjs, dist/world/mill.mjs, dist/world/clockwork-core.mjs, dist/broad-content.mjs, dist/cartographer-ui.mjs, factory/out/investigate/world-coverage-audit.md, curriculum/topic-coverage.csv, factory/packs.json",
       "question": "Could aiming a mill waterwheel vane or sundial gnomon practice estimating acute, obtuse, and reflex angles?"
     },
@@ -284,7 +284,7 @@
       ],
       "soft": [],
       "action": "No suitable walking-world player action: no stop treats angle measure as additive or solves unknown-angle diagram equations.",
-      "reuse": "Unassigned. Additive angle-measure equations belong in Act IV-V Library geometry (all three hard prerequisites are unassigned).",
+      "reuse": "Unassigned. Additive angle-measure equations belong in the Library’s geometry activities (all three hard prerequisites are unassigned).",
       "source": "dist/world/ribbon-core.mjs, dist/world/counter.mjs, dist/world/content/ribbons.json, dist/world/ribbon-box-core.mjs, dist/world/mill.mjs, dist/world/clockwork-core.mjs, dist/broad-content.mjs, dist/cartographer-ui.mjs, factory/out/investigate/world-coverage-audit.md, curriculum/topic-coverage.csv, factory/packs.json",
       "question": "Could splitting a 90-degree roof corner brace into two smaller angles teach additive angle equations?"
     }
