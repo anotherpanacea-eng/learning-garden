@@ -1,5 +1,7 @@
 # After the Storm: current roadmap
 
+[Willowbank 1.0 · iPad walking and zoom recovery checks](https://github.com/anotherpanacea-eng/learning-garden/pull/768#issuecomment-7869697169)
+
 [Willowbank 1.1 · Ferry and Gazette release checks](https://github.com/anotherpanacea-eng/learning-garden/pull/767#issuecomment-7869300905) · [Five curriculum orders](../factory/orders/willowbank-11/README.md)
 
 [Willowbank release checks · Dot’s globe, Bramble’s tray, the Garden Book and the flying lesson](https://github.com/anotherpanacea-eng/learning-garden/pull/736#issuecomment-7868886364)
