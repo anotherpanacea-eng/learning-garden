@@ -52,6 +52,8 @@ def film(page):
     expect(play).to_have_text('Pause')
     video = page.locator('.storm-stage video')
     expect(video).to_be_in_viewport(ratio=.99)
+    expect(page.locator('#storm-shelter')).to_be_in_viewport(ratio=.99)
+    expect(page.locator('#storm-shelter')).to_contain_text('30 minutes after the last thunder')
     assert abs(video.evaluate('v => v.duration') - 68) < .05
     assert video.evaluate('v => v.muted && v.playsInline')
     if page.evaluate("matchMedia('(prefers-reduced-motion: reduce)').matches"):
@@ -72,9 +74,9 @@ def film(page):
     assert clock.get_attribute('style') == held
     line = page.locator('#storm-line')
     for t, text, count in [(36.2, 'Flash!', 0), (36.7, 'Less than a second', 0),
-                           (40.6, 'One', 1), (41.6, 'Two!', 2), (43.2, 'Your turn', 0),
+                           (40.6, 'One', 1), (41.6, 'Two!', 2), (43.2, 'Dot counts again', 0),
                            (44.1, 'One', 1), (45.2, 'Two', 2), (46.1, 'Three!', 3),
-                           (51, 'farther away', 0), (66, 'still tied up', 0)]:
+                           (51, 'may be farther off', 0), (55, 'Who knows?', 0), (58, 'next morning', 0), (66, 'still tied up', 0)]:
         video.evaluate('(v, t) => { v.currentTime = t }', t)
         expect(line).to_contain_text(text)
         expect(line.locator('b')).to_have_count(count)
@@ -89,7 +91,11 @@ def film(page):
     expect(play).to_have_text('Pause')
     page.locator('#welcome summary').tap()
     expect(play).to_have_text('Play')
-    expect(page.locator('#welcome details')).to_contain_text('snail')
+    transcript = page.locator('#welcome details')
+    expect(transcript).to_contain_text('snail')
+    expect(transcript).to_contain_text('A pot is only for this story')
+    expect(transcript).to_contain_text('The next morning')
+    expect(transcript).not_to_contain_text('storm is moving away')
     page.keyboard.press('Escape')
     expect(watch).to_be_focused()
     expect(page.locator('.storm-screen')).to_have_count(0)

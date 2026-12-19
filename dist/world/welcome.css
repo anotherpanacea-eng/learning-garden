@@ -93,8 +93,12 @@
 #welcome[open][data-film] { display: block; width: min(96vw, 72svh, 680px); }
 .storm-screen { padding: 10px; }
 #welcome .storm-stage {
-  width: min(100%, 95svh - 304px); aspect-ratio: 1; position: relative;
+  width: min(100%, 95svh - 424px); aspect-ratio: 1; position: relative;
   max-height: none; border-radius: 16px; margin: 0 auto;
+}
+#welcome #storm-shelter {
+  font-size: .9rem; line-height: 1.25; text-align: left; padding: .35rem;
+  margin: .3rem auto; max-width: 36rem; color: #174438; background: #fff3d3; border-radius: .45rem;
 }
 .storm-stage video { display: block; width: 100%; height: 100%; border-radius: inherit; }
 @media (prefers-reduced-motion: reduce) {
@@ -133,7 +137,7 @@
 @media (orientation: landscape) {
   #welcome[open][data-film] { width: min(96vw, 1080px); }
   .storm-screen { display: grid; grid-template-columns: minmax(0,1fr) minmax(250px,1fr); align-items: center; gap: 8px; }
-  #welcome .storm-stage { width: min(100%, 95svh - 28px); }
+  #welcome .storm-stage { width: min(100%, 95svh - 170px); }
 }
 @media (orientation: landscape) and (max-height: 540px), (orientation: portrait) and (max-height: 665px) {
   #welcome section { padding: 8px 11px 12px; }
