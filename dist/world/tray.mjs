@@ -64,7 +64,7 @@ async function eggPicture() {
 const html = s => String(s).replace(/[&<>"]/g, ch => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[ch]));
 
 export function attachTray(host, round, refresh, audio = {}) {
-  let content, panel, opening = null, glasses = [], thing = null, stamps = {}, slot = 0, unrolled = false, demoStep = 0, cardRead = false;
+  let content, panel, opening = null, glasses = [], thing = null, stamps = {}, slot = 0, unrolled = false, demoStep = 0, cardRead = false, shown = [], demoTicket = null;
   const sound = (...args) => audio.playSound?.(...args);
   const opener = document.createElement('button');
   opener.id = 'tray-open';
@@ -117,6 +117,8 @@ export function attachTray(host, round, refresh, audio = {}) {
     }
     if (opening !== ticket) return;
     opening = null;
+    // This opening's things. A sign offered now changes the next opening, not this one.
+    shown = things();
     panel = document.createElement('section');
     panel.id = 'tray';
     panel.setAttribute('aria-label', content.title);
@@ -124,7 +126,7 @@ export function attachTray(host, round, refresh, audio = {}) {
     panel.innerHTML = `
       <p class="tray-sign" id="tray-sign">${html(sign ? sign.text : content.sign)}</p>
       <p id="tray-status" role="status">${html('Bramble: “' + (sign ? sign.line : content.opening) + '”')}</p>
-      <div class="tray-row" id="tray-things" role="group" aria-label="On the tray">${things().map(t =>
+      <div class="tray-row" id="tray-things" role="group" aria-label="On the tray">${shown.map(t =>
         `<button data-thing="${t.id}" aria-pressed="false">${html(t.name)}</button>`).join('')}</div>
       <div id="tray-look" hidden>
         <div class="tray-frame" id="tray-frame" tabindex="0" role="img"><img id="tray-photo" alt=""></div>
@@ -174,7 +176,7 @@ export function attachTray(host, round, refresh, audio = {}) {
   }
 
   function choose(id) {
-    thing = things().find(t => t.id === id);
+    thing = shown.find(t => t.id === id);
     for (const b of panel.querySelectorAll('[data-thing]')) b.setAttribute('aria-pressed', String(b.dataset.thing === id));
     dropGlasses();
     $('look').hidden = false;
@@ -313,12 +315,17 @@ export function attachTray(host, round, refresh, audio = {}) {
   }
   let demoGlass = [];
   async function showDemo() {
+    // Dismissing Show me or closing the tray while the egg decodes makes this showing stale.
+    const ticket = demoTicket = {};
     $('demo').hidden = false;
     $('show').setAttribute('aria-expanded', 'true');
+    $('next').hidden = true;
+    $('back').onclick = endDemo;
+    $('demo-text').textContent = 'Opening the example…';
     const frame = $('demo-frame'), img = frame.querySelector('img');
     pictures.heron ??= heronPicture();
     try { pictures.egg ??= await eggPicture(); } catch { pictures.egg = null; }
-    if (!panel) return;
+    if (!panel || demoTicket !== ticket) return;
     const pick = () => {
       const on = content.demo.steps[demoStep].on;
       const tooth = content.things.find(t => t.id === 'tooth');
@@ -329,18 +336,20 @@ export function attachTray(host, round, refresh, audio = {}) {
       img.alt = alt;
       frame.setAttribute('aria-label', 'The librarian’s spare card. ' + img.alt);
     };
+    for (const g of demoGlass) g.destroy();
     const glass = attachGlass(frame, img);
     demoGlass = [glass];
-    const run = n => { demo(n); pick(); img.decode?.().then(() => demo(n)).catch(() => {}); };
+    const run = n => { demo(n); pick(); img.decode?.().then(() => { if (demoTicket === ticket && demoStep === n) demo(n); }).catch(() => {}); };
     run(0);
     $('next').onclick = () => { run(Math.min(demoStep + 1, content.demo.steps.length - 1)); ($('next').hidden ? $('back') : $('next')).focus(); };
-    $('back').onclick = endDemo;
     $('next').focus({preventScroll: true});
   }
   function endDemo() {
+    demoTicket = null;
     for (const g of demoGlass) g.destroy();
     demoGlass = [];
     $('demo').hidden = true;
+    $('demo-text').textContent = '';
     $('show').setAttribute('aria-expanded', 'false');
     $('show').focus({preventScroll: true});
   }
@@ -381,6 +390,8 @@ export function attachTray(host, round, refresh, audio = {}) {
 
   function close() {
     opening = null;
+    demoTicket = null;
+    shown = [];
     if (!panel) return;
     dropGlasses();
     for (const g of demoGlass) g.destroy();

@@ -1,0 +1,48 @@
+{
+  "id": "TOPIC-TRIAGE-m1-counting",
+  "type": "TOPIC-TRIAGE",
+  "tier": "A",
+  "batch": "willowbank-maths",
+  "inputs": {
+    "pins": {
+      "main": "9a0aa5de209cbc25a5e090ffe04ae2a4ea252db3",
+      "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+    },
+    "files": [
+      "curriculum/six-act-topic-plan.csv",
+      "curriculum/marble/dependencies.json",
+      "factory/lesson-brief.md",
+      "dist/world/garden-book.mjs",
+      "dist/world/supper-core.mjs",
+      "dist/world/content/supper.json",
+      "dist/world/orchard.mjs",
+      "dist/world/loft.mjs"
+    ],
+    "topic_ids": [
+      "mt_7rJM8eWUfw",
+      "mt_IzQvs7k_sE",
+      "mt_M2v1A9OEuM",
+      "mt_M5PPDJStGm",
+      "mt_OkSJfrmFb_",
+      "mt_WcfaSfVT33",
+      "mt__h7hvT4tEb",
+      "mt_aHAM29nidj",
+      "mt_dmNvjroCPT",
+      "mt_nvdpxAJTBG",
+      "mt_pAcaehday5",
+      "mt_yqAL6O5i_v"
+    ],
+    "seat": "Neon High",
+    "brief": "Triage all 12 Counting & Cardinality topics against current Willowbank Act I-II play on main, distinguishing small-set one-to-one counting (0..12) from unbuilt counting to 100/1000 and higher skip-counting."
+  },
+  "output": "factory/out/topic-triage/m1-counting.json",
+  "checks": [
+    "Match topic names and direct hard/soft edges to the pinned Marble source.",
+    "Separate observed 0..12 counts from higher counting ranges (20, 100, 1000); leave unsupported topics unassigned."
+  ],
+  "accept": "LG-100 candidate routes only. Cite observable player action, missing evidence, and a plausible return. Leave unsupported topics unassigned.",
+  "forbid": [
+    "New save fields, scoring, credit or atlas edits",
+    "Overclaiming counting to 100 or 1000 from small-set scenes"
+  ]
+}

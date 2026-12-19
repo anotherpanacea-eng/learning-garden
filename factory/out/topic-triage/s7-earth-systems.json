@@ -1,0 +1,328 @@
+{
+  "order": "TOPIC-TRIAGE-s7-earth-systems",
+  "fleet": "LG-100",
+  "pins": {
+    "main": "9a0aa5de209cbc25a5e090ffe04ae2a4ea252db3",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "review": "Neon High pass revised after Codex Astra 6.3 review. Completes all 18 Earth's Systems topics on main 9a0aa5de (excluding unmerged draft PRs #659/#660). Candidate homes only.",
+  "fit": "0 close reuse, 4 partial fit, 14 unassigned. Family is an authoring suggestion.",
+  "open_questions": [
+    "S7->S8 prerequisite bottleneck: mt_R6YoRXkRxS (Properties of materials — comparing rocks by hardness, texture, colour) has no hard prerequisite of its own and directly unlocks both mt_mwirOvigWD (How fossils form) and mt_yhhprm7dZK (Rocks and soil). Giving rock-sorting an Act II-III home unblocks S8-E3 cleanly.",
+    "None of the 14 unassigned topics are claimed via unmerged drafts (#659 dragon bones, #660 whale globe); re-triage mt_nRF_VRntrW / mt_LsY4-T2fU7 once #660 lands."
+  ],
+  "rows": [
+    {
+      "topic_id": "mt_-G6erQvLig",
+      "name": "Finding patterns in data",
+      "place": null,
+      "character": "Dot and Mira",
+      "family": "S7-IV",
+      "fit": 0,
+      "hard": [
+        "mt_KsKLVW_ssY",
+        "mt_bqL8DD1SbV"
+      ],
+      "soft": [
+        "mt_0_K-GrKQpd",
+        "mt_vAP_A986IQ"
+      ],
+      "action": "No suitable action: Willowbank's valley map is fictional; no real-world map data analysis of long-period Earth feature patterns (mountain belts, trenches, volcanoes) exists.",
+      "reuse": "Unassigned. Both hard edges (Shapes of land and water, Types of rocks) are partial or unassigned.",
+      "source": "dist/world/garden-core.mjs (seasonForMonth), dist/world/garden-book.mjs, dist/world/content/garden-book.json, dist/world/valley.mjs (marsh waterline), dist/world/content/valley.json, dist/world/content/first-page.json (old map)",
+      "question": "Could an Act IV-V globe/map card pack pair real landform maps with slow geological processes?"
+    },
+    {
+      "topic_id": "mt_0_K-GrKQpd",
+      "name": "Rock layers and Earth's history",
+      "place": null,
+      "character": "Mira and the librarian",
+      "family": "S7-III",
+      "fit": 0,
+      "hard": [],
+      "soft": [
+        "mt_wUSbRt3-qw"
+      ],
+      "action": "No suitable action on main: no cross-section diagrams of Earth's interior (crust, mantle, cores) or ordered sedimentary rock strata exist yet (planned for later S8-E4 rock-layers slice).",
+      "reuse": "Unassigned. Needs a dedicated strata/cross-section toy, not a length or magnifying-glass tool.",
+      "source": "dist/world/garden-core.mjs (seasonForMonth), dist/world/garden-book.mjs, dist/world/content/garden-book.json, dist/world/valley.mjs (marsh waterline), dist/world/content/valley.json, dist/world/content/first-page.json (old map)",
+      "question": "Confirm whether Rock layers and Earth's history anchors the planned S8-E4 bank-strata encounter in Act IV-V?"
+    },
+    {
+      "topic_id": "mt_Gm12BzcCfX",
+      "name": "Weather vs climate",
+      "place": null,
+      "character": "Dot and Léon",
+      "family": "S7-IV",
+      "fit": 0,
+      "hard": [
+        "mt_NYsz6QgaaE"
+      ],
+      "soft": [
+        "mt_AB-TEMXSGJ",
+        "mt_zCGwH1OQZa"
+      ],
+      "action": "No suitable action: Garden Book warns that one week cannot show usual weather, but no multi-region world climate comparison exists on main.",
+      "reuse": "Unassigned. Hard edge mt_NYsz6QgaaE is unassigned.",
+      "source": "dist/world/garden-core.mjs (seasonForMonth), dist/world/garden-book.mjs, dist/world/content/garden-book.json, dist/world/valley.mjs (marsh waterline), dist/world/content/valley.json, dist/world/content/first-page.json (old map)",
+      "question": "Should regional climate comparison live on Dot's globe wall alongside Climate Zones in Act IV?"
+    },
+    {
+      "topic_id": "mt_HZvTriQWTh",
+      "name": "Local weather patterns",
+      "place": "farm",
+      "character": "Dot",
+      "family": "S7-II",
+      "fit": 1,
+      "hard": [
+        "mt_go5i87u2b9"
+      ],
+      "soft": [
+        "mt_bj1YCgNWUx"
+      ],
+      "action": "Garden Book records seasonal weekly observations at the farm rail, and Library #weather (outside the walking world) lets players log daily weather categories over a month.",
+      "reuse": "Partial. No temperature or rainfall measurement recording exists in the walking world, and Garden Book logs sparrow counts rather than weather conditions. Hard edge Seasonal changes is partial.",
+      "source": "dist/world/garden-core.mjs (seasonForMonth), dist/world/garden-book.mjs, dist/world/content/garden-book.json, dist/world/valley.mjs (marsh waterline), dist/world/content/valley.json, dist/world/content/first-page.json (old map)"
+    },
+    {
+      "topic_id": "mt_KsKLVW_ssY",
+      "name": "Shapes of land and water",
+      "place": "marsh",
+      "character": "Pip and Mira",
+      "family": "S7-I",
+      "fit": 1,
+      "hard": [],
+      "soft": [
+        "mt_go5i87u2b9"
+      ],
+      "action": "The valley map and Page 1's old map depict valley landforms and water bodies (brook, marsh/Sponge, lake, hills, island, high ford) visually as the player travels between stops.",
+      "reuse": "Partial. The player navigates a fictional valley map rather than developing a model representing real mountains, valleys, plains, rivers, lakes, and oceans.",
+      "source": "dist/world/garden-core.mjs (seasonForMonth), dist/world/garden-book.mjs, dist/world/content/garden-book.json, dist/world/valley.mjs (marsh waterline), dist/world/content/valley.json, dist/world/content/first-page.json (old map)"
+    },
+    {
+      "topic_id": "mt_LKagN9GJPX",
+      "name": "Earth's atmosphere",
+      "place": null,
+      "character": "Dot",
+      "family": "S7-V",
+      "fit": 0,
+      "hard": [
+        "mt_0_K-GrKQpd",
+        "mt_Gm12BzcCfX",
+        "mt_nRF_VRntrW"
+      ],
+      "soft": [
+        "mt_KRNU0IOKfO",
+        "mt_Qkewo5M3_c",
+        "mt_bqL8DD1SbV",
+        "mt_fkcxpeYP85",
+        "mt_rML9unnd9x",
+        "mt_zCGwH1OQZa"
+      ],
+      "action": "No suitable action: no system interaction model links geosphere, biosphere, hydrosphere, and atmosphere.",
+      "reuse": "Unassigned. All three hard prerequisites are unassigned or partial.",
+      "source": "dist/world/garden-core.mjs (seasonForMonth), dist/world/garden-book.mjs, dist/world/content/garden-book.json, dist/world/valley.mjs (marsh waterline), dist/world/content/valley.json, dist/world/content/first-page.json (old map)",
+      "question": "Should connected Earth spheres wait until Act V after rock layers, water distribution, and climate have separate homes?"
+    },
+    {
+      "topic_id": "mt_LsY4-T2fU7",
+      "name": "Salt Water vs Fresh Water",
+      "place": null,
+      "character": "Léon and Dot",
+      "family": "S7-IV",
+      "fit": 0,
+      "hard": [
+        "mt_nRF_VRntrW"
+      ],
+      "soft": [
+        "mt_KRNU0IOKfO",
+        "mt_r8XnXwRA6g"
+      ],
+      "action": "No suitable action on main: no comparison or graphing of salt-water versus fresh-water reservoir proportions exists yet (PR #660 whale globe is still in draft and focuses on ocean habitats, not reservoir graphing).",
+      "reuse": "Unassigned. Hard edge Where water is found on Earth is partial only.",
+      "source": "dist/world/garden-core.mjs (seasonForMonth), dist/world/garden-book.mjs, dist/world/content/garden-book.json, dist/world/valley.mjs (marsh waterline), dist/world/content/valley.json, dist/world/content/first-page.json (old map)",
+      "question": "Could an Act IV ferry-globe or marsh-water return graph Earth's salt vs. fresh water reservoirs cleanly?"
+    },
+    {
+      "topic_id": "mt_NYsz6QgaaE",
+      "name": "Seasonal changes (age 8+)",
+      "place": null,
+      "character": "Dot",
+      "family": "S7-III",
+      "fit": 0,
+      "hard": [
+        "mt_HZvTriQWTh"
+      ],
+      "soft": [
+        "mt_ChjMU2GDJa",
+        "mt_r8XnXwRA6g",
+        "mt_zCGwH1OQZa"
+      ],
+      "action": "No suitable action: Garden Book tables track sparrow sightings per season, not tables/graphs of typical seasonal weather conditions (temperature, rainfall).",
+      "reuse": "Unassigned. Hard edge Local weather patterns is partial only.",
+      "source": "dist/world/garden-core.mjs (seasonForMonth), dist/world/garden-book.mjs, dist/world/content/garden-book.json, dist/world/valley.mjs (marsh waterline), dist/world/content/valley.json, dist/world/content/first-page.json (old map)",
+      "question": "Should typical seasonal weather tables/bars pair with a later Act III-IV weather station return?"
+    },
+    {
+      "topic_id": "mt_R6YoRXkRxS",
+      "name": "Properties of materials",
+      "place": null,
+      "character": "Bramble and Mira",
+      "family": "S7-I",
+      "fit": 0,
+      "hard": [],
+      "soft": [
+        "mt_SwaNNdm_Ks"
+      ],
+      "action": "No suitable action on main: no encounter lets the player compare and group real rock types by hardness, texture, and colour. (Important S7->S8 bridge: hard prerequisite of both How fossils form and Rocks and soil.)",
+      "reuse": "Unassigned. Must be taught before claiming How fossils form (mt_mwirOvigWD) or Rocks and soil (mt_yhhprm7dZK).",
+      "source": "dist/world/garden-core.mjs (seasonForMonth), dist/world/garden-book.mjs, dist/world/content/garden-book.json, dist/world/valley.mjs (marsh waterline), dist/world/content/valley.json, dist/world/content/first-page.json (old map)",
+      "question": "Where in Act II-III (mill bank or Old marsh stones) should a verified rock-sorting tray teach hardness, texture, and colour to unlock the S7->S8 fossil-formation chain?"
+    },
+    {
+      "topic_id": "mt_bqL8DD1SbV",
+      "name": "Types of rocks",
+      "place": null,
+      "character": "Mira",
+      "family": "S7-III",
+      "fit": 0,
+      "hard": [],
+      "soft": [],
+      "action": "No suitable action: none of the rock-cycle and geological-process vocabulary (igneous, sedimentary, metamorphic, erosion, weathering, deposition, sediment, strata, permeable, impermeable) appears in world play.",
+      "reuse": "Unassigned. Belongs with Act III-IV rock and bank-strata encounters.",
+      "source": "dist/world/garden-core.mjs (seasonForMonth), dist/world/garden-book.mjs, dist/world/content/garden-book.json, dist/world/valley.mjs (marsh waterline), dist/world/content/valley.json, dist/world/content/first-page.json (old map)",
+      "question": "Which Act III-IV geology stop introduces sedimentary/igneous/metamorphic and permeable/impermeable alongside real rock photos?"
+    },
+    {
+      "topic_id": "mt_go5i87u2b9",
+      "name": "Seasonal changes",
+      "place": "farm",
+      "character": "Dot",
+      "family": "S7-I",
+      "fit": 1,
+      "hard": [],
+      "soft": [
+        "mt_bj1YCgNWUx"
+      ],
+      "action": "Dot's Garden Book turns through four illustrated seasonal pages (Spring, Summer, Autumn, Winter) tied to seasonForMonth, showing pea blossom, summer shade, autumn dry pods, and winter frost on the same kitchen beds.",
+      "reuse": "Partial. Visually observes seasonal plant and garden changes across four seasons, but does not describe seasonal weather patterns systematically or observe/compare day-length variation.",
+      "source": "dist/world/garden-core.mjs (seasonForMonth), dist/world/garden-book.mjs, dist/world/content/garden-book.json, dist/world/valley.mjs (marsh waterline), dist/world/content/valley.json, dist/world/content/first-page.json (old map)"
+    },
+    {
+      "topic_id": "mt_m6UaSmrQVG",
+      "name": "Preventing Erosion",
+      "place": null,
+      "character": "The miller and Dot",
+      "family": "S7-III",
+      "fit": 0,
+      "hard": [
+        "mt_KsKLVW_ssY"
+      ],
+      "soft": [],
+      "action": "No suitable action: Page 1's old map shows the Sponge marsh turned into an orchard, but no encounter lets players compare multiple solutions to slow wind or water erosion.",
+      "reuse": "Unassigned. Hard edge Shapes of land and water is partial only.",
+      "source": "dist/world/garden-core.mjs (seasonForMonth), dist/world/garden-book.mjs, dist/world/content/garden-book.json, dist/world/valley.mjs (marsh waterline), dist/world/content/valley.json, dist/world/content/first-page.json (old map)",
+      "question": "Could an Act III-IV Old marsh bank-stabilisation bench compare reeds, stone walls, and bare soil against water flow?"
+    },
+    {
+      "topic_id": "mt_mwirOvigWD",
+      "name": "How fossils form",
+      "place": null,
+      "character": "Bramble and the librarian",
+      "family": "S7-II",
+      "fit": 0,
+      "hard": [
+        "mt_R6YoRXkRxS"
+      ],
+      "soft": [
+        "mt_Sa48W7KXB5"
+      ],
+      "action": "No suitable action on main: no fossil-formation sequence exists yet (Spec 676 / PR #659 explicitly excludes how fossils form, deferring mechanism to S8-E3 after S7 rock properties).",
+      "reuse": "Unassigned. Hard prerequisite Properties of materials (mt_R6YoRXkRxS) is unassigned here and must precede any fossil-formation claim.",
+      "source": "dist/world/garden-core.mjs (seasonForMonth), dist/world/garden-book.mjs, dist/world/content/garden-book.json, dist/world/valley.mjs (marsh waterline), dist/world/content/valley.json, dist/world/content/first-page.json (old map)",
+      "question": "Confirm S8-E3 (mill-mud print -> rock fossilisation sequence) waits until mt_R6YoRXkRxS (rock properties) has a verified home?"
+    },
+    {
+      "topic_id": "mt_nRF_VRntrW",
+      "name": "Where water is found on Earth",
+      "place": "marsh",
+      "character": "Léon and Dot",
+      "family": "S7-II",
+      "fit": 1,
+      "hard": [
+        "mt_KsKLVW_ssY"
+      ],
+      "soft": [
+        "mt_Pl-nsjYGZ3"
+      ],
+      "action": "Willowbank's valley map shows Willow Brook, Old marsh, and the lake, and Old marsh logs changing waterlines.",
+      "reuse": "Partial. Shows fictional local river/marsh/lake liquid water only; omits oceans, glaciers, underground water, and solid (ice) vs. liquid states on Earth.",
+      "source": "dist/world/garden-core.mjs (seasonForMonth), dist/world/garden-book.mjs, dist/world/content/garden-book.json, dist/world/valley.mjs (marsh waterline), dist/world/content/valley.json, dist/world/content/first-page.json (old map)"
+    },
+    {
+      "topic_id": "mt_qixeaiswFP",
+      "name": "How Organisms Shape Habitats",
+      "place": null,
+      "character": "Dot",
+      "family": "S7-II",
+      "fit": 0,
+      "hard": [
+        "mt_L1469gt34A"
+      ],
+      "soft": [],
+      "action": "No suitable action: no evidence-backed argument examines how plants or animals physically reshape their habitat (e.g., beaver dams, tree roots cracking rock).",
+      "reuse": "Unassigned. Hard edge What Living Things Need is unmapped here.",
+      "source": "dist/world/garden-core.mjs (seasonForMonth), dist/world/garden-book.mjs, dist/world/content/garden-book.json, dist/world/valley.mjs (marsh waterline), dist/world/content/valley.json, dist/world/content/first-page.json (old map)",
+      "question": "Could an Old marsh reed-and-bank encounter show how reed roots hold mud and shape the bank?"
+    },
+    {
+      "topic_id": "mt_vAP_A986IQ",
+      "name": "Erosion and weathering",
+      "place": null,
+      "character": "The miller and Dot",
+      "family": "S7-III",
+      "fit": 0,
+      "hard": [
+        "mt_bqL8DD1SbV",
+        "mt_m6UaSmrQVG"
+      ],
+      "soft": [
+        "mt_R6YoRXkRxS"
+      ],
+      "action": "No suitable action: Old marsh records waterlines, not observations or measurements of weathering or erosion rate by water, ice, wind, or vegetation.",
+      "reuse": "Unassigned. Both hard edges (Types of rocks, Preventing Erosion) are unassigned.",
+      "source": "dist/world/garden-core.mjs (seasonForMonth), dist/world/garden-book.mjs, dist/world/content/garden-book.json, dist/world/valley.mjs (marsh waterline), dist/world/content/valley.json, dist/world/content/first-page.json (old map)",
+      "question": "Should erosion-rate measurement pair with Preventing Erosion at the Act III-IV marsh bank?"
+    },
+    {
+      "topic_id": "mt_yhhprm7dZK",
+      "name": "Rocks and soil",
+      "place": null,
+      "character": "Dot",
+      "family": "S7-II",
+      "fit": 0,
+      "hard": [
+        "mt_R6YoRXkRxS"
+      ],
+      "soft": [],
+      "action": "No suitable action: the kitchen garden beds are painted scenery; no encounter inspects soil composition (rock particles + organic matter) or compares soil drainage/texture properties.",
+      "reuse": "Unassigned. Hard prerequisite Properties of materials (mt_R6YoRXkRxS) is unassigned.",
+      "source": "dist/world/garden-core.mjs (seasonForMonth), dist/world/garden-book.mjs, dist/world/content/garden-book.json, dist/world/valley.mjs (marsh waterline), dist/world/content/valley.json, dist/world/content/first-page.json (old map)",
+      "question": "Could Dot's garden beds host a simple soil-jar or drainage check (sandy vs. marsh clay vs. garden loam) after rock properties?"
+    },
+    {
+      "topic_id": "mt_zCGwH1OQZa",
+      "name": "Evaporation and condensation",
+      "place": null,
+      "character": "Dot",
+      "family": "S7-II",
+      "fit": 0,
+      "hard": [],
+      "soft": [],
+      "action": "No suitable player action: although 'runoff' appears in staged story strings (content/strings.acts36.en.json:39), no world activity teaches or sequences evaporation, condensation, precipitation, collection, transpiration, water vapour, runoff, and groundwater.",
+      "reuse": "Unassigned. A stray term in dialogue strings does not supply a water-cycle sequence model.",
+      "source": "dist/world/garden-core.mjs (seasonForMonth), dist/world/garden-book.mjs, dist/world/content/garden-book.json, dist/world/valley.mjs (marsh waterline), dist/world/content/valley.json, dist/world/content/first-page.json (old map)",
+      "question": "Should water-cycle vocabulary enter alongside the Wave 1 puddle-evaporation return at Old marsh?"
+    }
+  ]
+}

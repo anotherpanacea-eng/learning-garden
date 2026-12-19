@@ -462,7 +462,7 @@ def ending(page, kept):
     page.set_viewport_size({'width': 568, 'height': 320})
     page.locator('#celebration-letter').tap()
     fits(page, '#celebration')
-    for line in ['Nuria', 'Upstream asked first', 'To be continued…']:
+    for line in ['Nuria', 'Upstream asked first', 'Act III · Go upstream with Nuria’s letter.']:
         expect(page.locator('#celebration')).to_contain_text(line)
     page.keyboard.press('Escape')
     expect(page.locator('#celebration')).to_be_hidden()

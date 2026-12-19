@@ -1,0 +1,50 @@
+{
+  "id": "TOPIC-TRIAGE-s6-light-sound",
+  "type": "TOPIC-TRIAGE",
+  "tier": "A",
+  "batch": "willowbank-science",
+  "inputs": {
+    "pins": {
+      "main": "41d90bbba669d38938bc3ff12a79d2aacab2fc6a",
+      "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+    },
+    "files": [
+      "curriculum/six-act-topic-plan.csv",
+      "curriculum/marble/dependencies.json",
+      "factory/lesson-brief.md",
+      "dist/shadow-yard-content.mjs",
+      "dist/world/content/first-page.json",
+      "dist/world/counter.mjs",
+      "dist/world/ribbon-core.mjs",
+      "dist/world/shadow-core.mjs",
+      "dist/world/shadow.mjs",
+      "dist/world/storm-song.mjs"
+    ],
+    "topic_ids": [
+      "mt_ZL9qVVnpwN",
+      "mt_4i-FKXDDXh",
+      "mt_YPSx5pbpVl",
+      "mt_VBl1T1sFCM",
+      "mt_Oru08pKlxd",
+      "mt_3yuqKww2tU",
+      "mt_gLy3ZgZWiN",
+      "mt_KTSoXcO7OL",
+      "mt_Pau0aqLNgp",
+      "mt_ydtcIBwHB9",
+      "mt__00ZSLnB7p",
+      "mt_6w2g7aoPgz"
+    ],
+    "seat": "Neon High",
+    "brief": "Check what moving Wick, choosing dragon notes and placing ribbon colours actually lets a player vary. Separate physical causes from screen feedback."
+  },
+  "output": "factory/out/topic-triage/s6-light-sound.json",
+  "checks": [
+    "Match IDs, names and direct hard and soft prerequisites to the Marble pin.",
+    "Check the cited player action and identify the missing evidence before assigning a world stop."
+  ],
+  "accept": "LG-100 candidate routes only. Distinguish existing play, Library activities and proposed returns.",
+  "forbid": [
+    "Scoring, recording a child or changing a save",
+    "New credit, atlas changes or gates on play"
+  ]
+}

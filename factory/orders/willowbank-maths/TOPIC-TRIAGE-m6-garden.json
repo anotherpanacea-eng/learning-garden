@@ -1,0 +1,53 @@
+{
+  "id": "TOPIC-TRIAGE-m6-garden",
+  "type": "TOPIC-TRIAGE",
+  "tier": "A",
+  "batch": "willowbank-maths",
+  "inputs": {
+    "pins": {
+      "main": "9a0aa5de209cbc25a5e090ffe04ae2a4ea252db3",
+      "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+    },
+    "files": [
+      "curriculum/six-act-topic-plan.csv",
+      "curriculum/marble/dependencies.json",
+      "factory/lesson-brief.md",
+      "dist/world/garden-core.mjs",
+      "dist/world/garden-book.mjs",
+      "dist/world/content/garden-book.json",
+      "dist/world/loft.mjs"
+    ],
+    "topic_ids": [
+      "mt_xppl18avyY",
+      "mt_c29FaCTNsx",
+      "mt_u5HkSxZECM",
+      "mt_ylXdiVRAYv",
+      "mt_1VSfm9yiLn",
+      "mt_VhBH8wrFC6",
+      "mt_ChjMU2GDJa",
+      "mt_r8XnXwRA6g",
+      "mt_H6LlpWgEYS",
+      "mt_Cqm8iy48UI",
+      "mt_fmm-P17Vka",
+      "mt_Cg8VPguS_V",
+      "mt_bESTSBB0wK",
+      "mt_IHipFGTFEY",
+      "mt_XSXnTQoQ4l",
+      "mt_eKJG-0eC6D",
+      "mt_BdAeZJUOir",
+      "mt_8atyuvPUZc"
+    ],
+    "seat": "Neon High",
+    "brief": "Audit Dot's Garden Book across all four seasons and schedules, distinguish genuine zeros from skipped and lost entries, locate where the game computes busiest automatically, and triage all 18 Data & Statistics topics honestly."
+  },
+  "output": "factory/out/topic-triage/m6-garden.json",
+  "checks": [
+    "Match topic names and direct hard/soft edges to the pinned Marble source.",
+    "Cite observed playable actions separately from proposed paper-trial challenges; leave unsupported topics unassigned."
+  ],
+  "accept": "LG-100 candidate routes only. Cite observable player action, missing evidence, and a plausible return. Leave unsupported topics unassigned.",
+  "forbid": [
+    "New save fields, progress restrictions, scoring or credit",
+    "Changing the atlas or inventing source evidence"
+  ]
+}

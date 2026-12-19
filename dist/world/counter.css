@@ -383,3 +383,163 @@
   #counter[data-mode=supper] #counter-tools button span { font-size: .78rem; }
   #counter-directions { margin-bottom: 3px; font-size: .87rem; }
 }
+
+/* Ember's order (679b): six loose puffs in a nested view beside the served table. */
+#ember-order-open[hidden], #ember-order[hidden], #ember-order [hidden], #ember-order-demo:not([open]) { display: none; }
+#counter-play:has(> #ember-order:not([hidden])) > #counter-work,
+#counter-play:has(> #ember-order:not([hidden])) #counter-reply { display: none; }
+#counter-actions #ember-order-open { background: #ffe9a8; border-color: #89502d; }
+#ember-order-open svg { width: 24px; height: 22px; vertical-align: middle; margin-right: 4px; }
+@media (max-width: 460px) { #ember-order-open svg { display: none; } }
+#ember-order {
+  display: grid; gap: 6px; margin: 0 0 6px; padding: 8px;
+  color: #503024; background: #fffaf0; border: 2px solid #9a6235; border-radius: 16px;
+  box-shadow: inset 0 -4px #f1cf96;
+}
+#ember-order button { min-width: 44px; min-height: 44px; }
+#ember-order button:focus-visible, #ember-order-card:focus-visible { outline: 3px solid #21584c; outline-offset: 2px; }
+#ember-order-head {
+  position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center; gap: 4px 6px;
+}
+#ember-order-title { grid-area: 1 / 1; margin: 0; font-size: 1rem; color: #7a3a1f; }
+#ember-order-close { grid-area: 1 / 2; padding: 0; font-size: 1.15rem; background: #fff5db; }
+#ember-order-ask {
+  grid-area: 2 / 1 / 3 / 3; display: flex; align-items: center; justify-content: center; gap: 8px;
+  padding: 4px 8px; background: #fff; border: 2px dashed #c08a50; border-radius: 12px;
+}
+#ember-order-card { margin: 0; color: #184f43; font-weight: 750; font-size: clamp(1rem, 3.6vw, 1.25rem); line-height: 1.2; }
+#ember-order-hint { display: flex; align-items: center; gap: 3px; flex-shrink: 0; color: #88401e; font-weight: 800; }
+#ember-order .dish {
+  display: inline-flex; flex-wrap: wrap; align-items: center; align-content: center; justify-content: center;
+  min-width: 30px; min-height: 22px; padding: 2px 4px; font-style: normal; font-weight: 800; color: #306457;
+  background: radial-gradient(closest-side, #fbfffc 60%, #d6ede1 64%); border: 2px solid #306457; border-radius: 50%;
+}
+#ember-order svg { width: 16px; height: 15px; flex: none; }
+#ember-order-board { display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: 6px; }
+#ember-order-pile, #ember-order-plates button {
+  position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 2px; padding: 4px; touch-action: manipulation; opacity: 1;
+}
+#ember-order-pile {
+  color: #522613; background: #ffdc92; border: 2px solid #773d27; border-radius: 18px;
+  box-shadow: inset 0 -5px #d9924f; font-size: .8rem;
+}
+#ember-order-plates { display: grid; grid-template-columns: repeat(auto-fill, minmax(52px, 1fr)); gap: 5px; }
+#ember-order-plates button {
+  min-height: 60px; padding-top: 21px; color: #164d3d; border: 2px solid #306457; border-radius: 50%;
+  background: radial-gradient(closest-side, #fbfffc 62%, #d6ede1 65% 88%, #b9dccb);
+}
+#ember-order .order-puffs { display: flex; flex-wrap: wrap; justify-content: center; max-width: 46px; }
+#ember-order-pile .order-puffs { max-width: 66px; }
+#ember-order-board b {
+  position: absolute; top: 1px; right: 1px; display: grid; place-items: center; width: 20px; height: 20px;
+  color: #ffeed0; background: #613524; border-radius: 50%; font-size: .75rem; font-variant-numeric: tabular-nums;
+}
+#ember-order-board [aria-pressed=true] { outline: 3px dashed #246855; outline-offset: 1px; box-shadow: 0 0 0 5px #fff17a; }
+#ember-order-plates [data-fuller=true] { box-shadow: 0 0 0 4px #ffe36b, 0 0 14px 5px #ffb641; }
+#ember-order-board button:disabled { opacity: 1; }
+#ember-order-tools { display: grid; grid-template-columns: repeat(4, minmax(44px, 1fr)); gap: 5px; }
+#ember-order-tools button {
+  display: flex; align-items: center; justify-content: center; gap: 2px;
+  padding: 2px 4px; font-size: .95rem; background: #fff5db;
+}
+#ember-order-tools .dish { min-width: 22px; min-height: 15px; padding: 0; }
+#counter #ember-order-ring { color: #fff8dd; background: #236251; border-color: #1e493e; }
+#ember-order-ring svg { width: 22px; height: 24px; }
+#ember-order-reply { min-height: 1.35em; margin: 0; text-align: center; font-weight: 700; color: #613620; }
+#ember-order-reply[data-result=served] { color: #1a594a; font-size: 1.2rem; }
+#ember-order-tables > div { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; }
+#ember-order-tables figure {
+  margin: 0; padding: 4px 8px; text-align: center;
+  background: #fff; border: 2px solid #c08a50; border-radius: 12px;
+}
+#ember-order-tables figure div { display: flex; gap: 3px; justify-content: center; }
+#ember-order-tables svg { width: 11px; height: 11px; }
+#ember-order-tables figcaption { font-weight: 800; color: #88401e; }
+#ember-order-tables p { margin: 4px 0 0; text-align: center; font-weight: 700; }
+#ember-order-end { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+#ember-order-end:not(:has(> :not([hidden]))) { display: none; }
+#ember-order-next, #ember-order-bake { padding: 4px 14px; background: #ffdc87; border-color: #89502d; }
+#ember-order-bake svg { width: 22px; height: 20px; vertical-align: middle; margin-right: 4px; }
+#ember-order-gift { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px; }
+#ember-order-gift span { flex-basis: 100%; text-align: center; font-weight: 700; }
+#ember-order-gift button { padding: 4px 16px; background: #fff5db; }
+#ember-order-thanks {
+  margin: 0; padding: 4px 10px; text-align: center; font-weight: 700;
+  color: #1a594a; background: #e8f6ee; border-radius: 12px;
+}
+#ember-order-thanks[data-who=ember] { color: #7a2f1f; background: #ffe5d4; }
+#ember-order-thanks { display: flex; gap: 6px; align-items: center; }
+#ember-order-thanks canvas { flex: none; width: 48px; height: 48px; }
+@media (prefers-reduced-motion: no-preference) {
+  #ember-order-thanks:not([hidden]) canvas { animation: order-hop .5s ease-out 2; }
+  #ember-order-plates [data-fuller=true] { animation: order-glow .9s ease-in-out 2 alternate; }
+}
+@keyframes order-hop { 50% { transform: translateY(-8px) rotate(-10deg); } }
+@keyframes order-glow { to { box-shadow: 0 0 0 2px #ffe36b, 0 0 6px 2px #ffb641; } }
+#ember-order-demo[open] {
+  display: grid; justify-items: center; gap: 4px; width: min(22rem, 92vw); text-align: center;
+  color: #67273c; background: #fff0dd; border: 3px solid #603824; border-radius: 18px;
+}
+#ember-order-demo::backdrop { background: #27131cab; }
+#ember-order-demo h2, #ember-order-demo p { margin: 0; }
+#ember-order-demo .order-total { font-weight: 800; color: #88401e; }
+#ember-order-demo ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 4px 0; padding: 0; list-style: none; }
+#ember-order-demo .dish { min-width: 58px; min-height: 40px; }
+#ember-order-demo svg { width: 18px; height: 17px; }
+#ember-order-demo button { padding: 4px 16px; background: #fff5db; }
+@media (max-width: 400px) {
+  #ember-order { padding: 6px; gap: 5px; }
+  #ember-order-board { grid-template-columns: 72px minmax(0, 1fr); }
+  #ember-order-plates { grid-template-columns: repeat(auto-fill, minmax(46px, 1fr)); }
+  #ember-order-pile .order-puffs { max-width: 54px; }
+  #ember-order-tools button { font-size: .84rem; padding-inline: 2px; }
+  #ember-order-ring svg { display: none; }
+}
+@media (max-height: 540px) and (min-width: 535px) {
+  #ember-order { padding: 5px 7px; gap: 4px; margin: 0; }
+  #ember-order-title { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  #ember-order-ask { grid-area: 1 / 1; padding: 2px 6px; }
+  #ember-order-card { font-size: .95rem; }
+  #ember-order-pile, #ember-order-plates button { min-height: 50px; }
+  #ember-order .order-puffs svg { width: 13px; height: 12px; }
+  #ember-order-tools button { font-size: .85rem; }
+  #ember-order-ring svg { display: none; }
+  #ember-order-reply { font-size: .9rem; }
+}
+
+/* Ember’s second tray. The real plates stay under it. */
+#try-tray { background: #ffe4a2; color: #66351d; }
+#try-tray[hidden], #little-tray:not([open]), #batch-planner:not([open]) { display: none; }
+#little-tray, #batch-planner {
+  width: min(36rem, 96vw); max-height: 96svh; overflow: auto;
+  background: #fff7de; border: 3px solid #79452b; border-radius: 20px;
+  color: #4d3021; padding: clamp(8px, 2vw, 20px); line-height: 1.35;
+}
+#little-tray::backdrop, #batch-planner::backdrop { background: #172628bf; }
+#batch-planner :is(h2,p), #little-tray :is(h2,p) { margin: .4em 0; }
+:is(#batch-planner,#little-tray) button {
+  min-height: 44px; min-width: 44px; padding: 5px 8px; font-size: .95rem; line-height: 1.16;
+}
+:is(#batch-planner,#little-tray) button:focus-visible { outline: 3px solid #1a574d; outline-offset: 1px; }
+#little-tray div, .bp-head, .bp-tabs, .bp-oven, .bp-aside, .bp-tray {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 6px 0;
+}
+#little-tray div button, .bp-tabs button { flex: 1; }
+.bp-tabs button[aria-pressed=true], #bp-bake, #little-back { background: #205847; color: #fff9e8; }
+.bp-head h2 { flex: 1 1 100%; font-size: 1.3rem; }
+#bp-status, #little-tray [role=status] {
+  color: #18473b; background: #e0efcf; border-radius: 10px; padding: 8px; font-weight: 650;
+}
+#little-tray .order-puffs, .bp-puffs { display: flex; gap: 1px; flex-wrap: wrap; justify-content: center; }
+#little-tray svg { width: 31px; height: 31px; }
+.bp-puffs svg { width: 18px; height: 18px; }
+.bp-example { border: 2px solid #9d6847; border-radius: 18px; padding: 5px; background: white; }
+.bp-plates { display: grid; grid-template-columns: repeat(auto-fit,minmax(128px,1fr)); gap: 6px; padding: 0; }
+.bp-place { display: flex; gap: 2px; }
+.bp-place button:first-child { flex: 1; background: #e1efc8; }
+.bp-empty button:first-child { background: #fff0b8; border-style: dashed; }
+#bp-guess { font-weight: 700; }
+#bp-guess-label { flex-basis: 100%; }
+.bp-foot { font-size: .92rem; }

@@ -56,9 +56,9 @@ Named looks, relative to the crop: **The toes** (0.53, 0.79) “Three toes press
 
 ## Ribbon
 
-“Not to scale. Each fold is much, much longer than the whole ribbon.” The tags give only order: last market day, the storm, the first market at Willowbank, the first people, three folds, then the T. rex. “Long before any people” follows the AMNH and Smithsonian dates above; no number appears on the child’s side.
+“Not to scale. Each fold hides a very long stretch of time.” The tags give only order: last market day, the storm, the first market at Willowbank, the first people, three folds, then the T. rex. “Long before any people” follows the AMNH and Smithsonian dates above; no number appears on the child’s side.
 
 ## What stays open
 
-- Three independent content reviews before release (spec 676 §8). This audit is not one of them.
+- [The three independent content reviews and resolutions](../reviews/676-independent-content-review.md) are filed separately.
 - Whether the offered sign should last overnight (`story.sign`). The build uses §6’s visit-only fallback until the owner decides.

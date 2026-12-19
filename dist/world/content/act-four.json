@@ -1,0 +1,143 @@
+{
+  "title": "Act IV · The Town Has Two Stories",
+  "question": "Did we make the floods worse? What should we do now?",
+  "page": {
+    "title": "The year of the fine harvest",
+    "short": "In year 22 the town drained the Sponge. The apples were wonderful. Five years later the brook rose higher than Hollis had ever marked before. Did one cause the other?",
+    "longer": "Hollis wrote that in their twenty-second year of keeping, the town drained the Sponge to make new orchard fields, and straightened the brook so it would run past them quickly. That autumn the orchard had the best harvest anyone remembered. Five years later, the brook came 120 centimeters up the flood post. “So draining the Sponge caused the floods,” says Pip. Bramble, who has been listening from the gate, snorts. “My hat and my boots both got wet that year too. Doesn't mean my hat did it.”",
+    "original": "Year 22. The Sponge is drained and the brook cut straight past the new fields. The orchard keepers are very pleased and so, I admit, am I: the apples this autumn are [smudged]. Year 27. The brook to 120 at the post, the highest in my keeping. Wet years, or our doing? I have only my own post to go by. Vadoalto keeps a rain gauge. [smudged] someone should ask them."
+  },
+  "guide": {
+    "opening": [
+      "Mira writes on a card, Mostly the rain, and pins it to the library door.",
+      "“I'll put my guess up first,” says Mira, “so I can't pretend later.”"
+    ],
+    "intermediate": [
+      "Mira reads the card on the library door again. “Still my guess. I'll keep checking it.”"
+    ],
+    "ending": [
+      "Mira unpins the card from the library door. “I wrote mostly the rain. I was sure. I can't show that either.”",
+      "“So I've changed my mind. It could be the rain and the Sponge together. That's a better question than I had.”",
+      "Mira writes the new idea under the old one, and leaves the old one showing."
+    ]
+  },
+  "mind": {
+    "orchard": {
+      "speaker": "The orchard keeper",
+      "line": "I thought the trays could tell me when the mill would flood. I’ve changed my mind. They tell me how much water is in the trays. I still need to watch the brook."
+    },
+    "account": {
+      "speaker": "Pip",
+      "line": "I was sure it was all the Sponge. Now I want to know how heavy those rains were. The counts don't tell us."
+    },
+    "fallback": {
+      "speaker": "The librarian",
+      "line": "I thought we had to wait until we knew everything. We can keep a plan now and write down what we still need to find out."
+    }
+  },
+  "chapters": {
+    "account": {
+      "title": "Hollis’s ledger",
+      "stop": "Willowbank café",
+      "offer": "Offer the ledger comparison"
+    },
+    "orchard": {
+      "title": "Two trays of rain",
+      "stop": "Old marsh",
+      "offer": "Offer the tray comparison"
+    },
+    "gazette": {
+      "title": "Two headlines",
+      "stop": "Paris archive",
+      "offer": "Offer the Gazette exhibit"
+    },
+    "meeting": {
+      "title": "The town meeting",
+      "stop": "Willowbank café"
+    }
+  },
+  "rain": [
+    6,
+    5,
+    6,
+    8
+  ],
+  "trays": {
+    "capacity": 8,
+    "priorStored": 2,
+    "newRain": 6,
+    "bare": 3,
+    "sponge": 6
+  },
+  "cards": [
+    {
+      "id": "reeds",
+      "text": "Reeds grow between the trees.",
+      "kind": "saw"
+    },
+    {
+      "id": "cause",
+      "text": "The reeds made the puddle.",
+      "kind": "guessed"
+    },
+    {
+      "id": "trees",
+      "text": "Three apple trees stand in water.",
+      "kind": "saw"
+    }
+  ],
+  "headlines": [
+    "JUST A BAD STORM, SAYS MILLER",
+    "WE MADE IT WORSE, SAYS LIBRARIAN"
+  ],
+  "strips": [
+    {
+      "id": "boats",
+      "text": "Boats sit beside buildings.",
+      "kind": "saw"
+    },
+    {
+      "id": "week",
+      "text": "It rained for a week.",
+      "kind": "guessed"
+    },
+    {
+      "id": "dry",
+      "text": "All the homes stayed dry.",
+      "kind": "guessed"
+    },
+    {
+      "id": "boards",
+      "text": "Wooden boards cross on the left.",
+      "kind": "saw"
+    }
+  ],
+  "plans": [
+    {
+      "id": "wall",
+      "label": "The Wall",
+      "orchard": "Keep the trees. Protect the town with a wall above the mill. It needs stone and people to mend it.",
+      "river": "Water may reach Les Saules faster. We need to check downstream.",
+      "roost": "The dragons may have to stay on the flooded island."
+    },
+    {
+      "id": "sponge",
+      "label": "The Sponge",
+      "orchard": "Give the low fields back to the marsh. The orchard keepers lose trees and income.",
+      "river": "Reeds could slow the water on its way to the mill and Les Saules.",
+      "roost": "The dragons could nest in the quiet wet fields near town."
+    },
+    {
+      "id": "some-of-each",
+      "label": "Some of Each",
+      "orchard": "Use less stone for a lower wall by the mill. Give up a few trees for a small wet meadow.",
+      "river": "The meadow may slow some water. Check what gets past the wall toward Les Saules.",
+      "roost": "The dragons could share the edge of the meadow."
+    }
+  ],
+  "worries": [
+    "What if the next flood is higher?",
+    "How will the orchard keepers manage?",
+    "Where will the dragons sleep?"
+  ]
+}

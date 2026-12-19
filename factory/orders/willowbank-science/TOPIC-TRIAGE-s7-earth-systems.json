@@ -1,0 +1,54 @@
+{
+  "id": "TOPIC-TRIAGE-s7-earth-systems",
+  "type": "TOPIC-TRIAGE",
+  "tier": "A",
+  "batch": "willowbank-science",
+  "inputs": {
+    "pins": {
+      "main": "9a0aa5de209cbc25a5e090ffe04ae2a4ea252db3",
+      "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+    },
+    "files": [
+      "curriculum/six-act-topic-plan.csv",
+      "curriculum/marble/dependencies.json",
+      "factory/lesson-brief.md",
+      "dist/world/garden-core.mjs",
+      "dist/world/garden-book.mjs",
+      "dist/world/content/garden-book.json",
+      "dist/world/valley.mjs",
+      "dist/world/content/valley.json"
+    ],
+    "topic_ids": [
+      "mt_-G6erQvLig",
+      "mt_0_K-GrKQpd",
+      "mt_Gm12BzcCfX",
+      "mt_HZvTriQWTh",
+      "mt_KsKLVW_ssY",
+      "mt_LKagN9GJPX",
+      "mt_LsY4-T2fU7",
+      "mt_NYsz6QgaaE",
+      "mt_R6YoRXkRxS",
+      "mt_bqL8DD1SbV",
+      "mt_go5i87u2b9",
+      "mt_m6UaSmrQVG",
+      "mt_mwirOvigWD",
+      "mt_nRF_VRntrW",
+      "mt_qixeaiswFP",
+      "mt_vAP_A986IQ",
+      "mt_yhhprm7dZK",
+      "mt_zCGwH1OQZa"
+    ],
+    "seat": "Neon High",
+    "brief": "Triage all 18 Earth's Systems topics against main 9a0aa5de, explicitly charting the S7->S8 rock/fossil prerequisite bridge (Properties of materials -> How fossils form -> Rock layers) and keeping unbuilt mechanisms unassigned."
+  },
+  "output": "factory/out/topic-triage/s7-earth-systems.json",
+  "checks": [
+    "Match topic names and direct hard/soft edges to the pinned Marble source.",
+    "Separate observed world stops on main from unmerged draft slices (#659, #660); leave unsupported topics unassigned."
+  ],
+  "accept": "LG-100 candidate routes only. Cite observable player action, missing evidence, and a plausible return. Leave unsupported topics unassigned.",
+  "forbid": [
+    "Claiming unmerged draft PRs (#659, #660) as landed runtime on main",
+    "New save fields, scoring, credit or atlas edits"
+  ]
+}

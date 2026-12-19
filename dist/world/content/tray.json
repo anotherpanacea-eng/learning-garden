@@ -132,14 +132,14 @@
         "label": "The toes",
         "x": 0.53,
         "y": 0.79,
-        "text": "Three toes pressed into the mud."
+        "text": "Three toes, preserved in rock."
       },
       {
         "id": "next",
-        "label": "The next print",
+        "label": "Another print",
         "x": 0.35,
         "y": 0.23,
-        "text": "Another print, a step further on."
+        "text": "Another three-toed print nearby."
       }
     ],
     "card": "Footprints in rock, from long before any people. This card doesn’t say which dinosaur made these prints.",
@@ -148,12 +148,12 @@
       {
         "id": "part",
         "label": "Part of the animal",
-        "reply": "Look again: no bone or tooth here. These are prints, pressed into mud. They show something an animal did. It walked here."
+        "reply": "Look again: no bone or tooth here. These are prints, preserved in rock. They show something an animal did."
       },
       {
         "id": "did",
         "label": "Something it did",
-        "reply": "Yes. An animal walked here, long ago. The tooth was part of an animal. A print shows something an animal did."
+        "reply": "Yes. An animal pressed its foot here, long ago. The tooth was part of an animal. A print shows something an animal did."
       }
     ]
   },
@@ -165,11 +165,11 @@
       },
       "real": {
         "who": "Ember",
-        "text": "I’m real in Willowbank. But you won’t find dragon scales in a museum anywhere. Dragons are story."
+        "text": "I know that scorch mark. That’s my scale! I’m a dragon in this story."
       },
       "cant": {
         "who": "Ember",
-        "text": "You can tell. I’m right here. I’m a story dragon."
+        "text": "You can’t tell just by looking. It’s mine. I’m a story dragon."
       }
     },
     "tooth": {
@@ -257,9 +257,9 @@
       "in the third fold",
       "beyond all three folds"
     ],
-    "far": "Yes, way out there. Long before any people.",
+    "far": "Yes, before any people. Now see how far back it really goes: way out there.",
     "near": "Further. Much further. Long before any people.",
-    "note": "Not to scale. Each fold is much, much longer than the whole ribbon."
+    "note": "Not to scale. Each fold hides a very long stretch of time."
   },
   "signs": [
     {
@@ -287,7 +287,7 @@
       },
       {
         "on": "egg",
-        "text": "The librarian: “The dragon egg from the island. A good story, and it’s a story. No museum has a dragon egg.”",
+        "text": "The librarian: “The dragon egg from the island. It belongs in our story, along with Ember.”",
         "stamp": "Story"
       },
       {

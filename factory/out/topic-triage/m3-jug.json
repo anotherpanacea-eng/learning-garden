@@ -1,0 +1,353 @@
+{
+  "order": "TOPIC-TRIAGE-m3-jug",
+  "fleet": "LG-100",
+  "pins": {
+    "main": "75dc528f255e7633890749e64c68d05320fb9227",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "review": "Claude pass for Codex review. Candidate homes only. Hard edges need support before a coverage claim. Soft edges are suggestions. Neither restricts access.",
+  "fit": "3 close reuse, 12 partial fit, 5 no suitable action identified. Family is an authoring suggestion.",
+  "open_questions": [
+    "Equivalence or fit: should the next morning keep the Bar closed until the player places it, so that 'it fits' and 'same size' come apart in play? Today it opens at 6 of 12, which is Barn's answer.",
+    "Next-morning return: before pouring, ask 'Lower, level, or higher?' with nothing preselected. Otter (3 of 6) against Barn (1 of 2), then Baker (1 of 3) against Barn. The plausible error is 'more marks means more water'; the pour tests it. Optional, with the quick route kept."
+  ],
+  "rows": [
+    {
+      "topic_id": "mt_MyGblah2yY",
+      "name": "Understanding fractions",
+      "place": "farm",
+      "character": "Pip, Barn and Baker",
+      "family": "M3-I",
+      "fit": 1,
+      "hard": [
+        "mt_cFltwUQi-d",
+        "mt_vKcxX6iNOA"
+      ],
+      "soft": [
+        "mt_8RmpkDxT9L"
+      ],
+      "action": "Put Barn (1 of 2) in the jug alone and choose We need another trip: the program reports 6 up. Take Barn off, put Baker (2 of 4) in alone and do the same: 6 up again. With the Bar set before the first order, both tops land on the same bar. The player chooses the orders and the bar; the program draws heights and says the twelfths.",
+      "reuse": "Partial. The source has two parts. Recognising that 2/4 and 1/2 are equal is supported: Barn and Baker stop at the same height on yesterday's board. Writing a simple fraction of a quantity (1/2 of 6 = 3) is not supported: the program states every quantity and the player never writes or calculates one. Both hard edges are scoped practice elsewhere (fraction trail, sharing counter), not reviewed support in this encounter.",
+      "source": "dist/world/jug.mjs (attachJug: place, reveal, alone, bar, finish), dist/world/jug-core.mjs (height, board, pour, alone), dist/world/content/jug.json, dist/world/core.mjs (SITES recipes)"
+    },
+    {
+      "topic_id": "mt_FbDKeLfBCo",
+      "name": "Equivalent fractions",
+      "place": "farm",
+      "character": "Pip, Barn, Baker and Otter",
+      "family": "M3-II",
+      "fit": 2,
+      "hard": [
+        "mt_MyGblah2yY",
+        "mt_vKcxX6iNOA"
+      ],
+      "soft": [
+        "mt_Kr3IyA6m-O"
+      ],
+      "action": "Compare the order buttons' jug pictures: Barn's two sections with one marked and Baker's four sections with two marked fill to the same height. On the next morning Otter's six sections with three marked join the family. Each picture is a diagram the player reads and stacks.",
+      "reuse": "Close reuse for recognising and showing with a diagram. The player does not draw a diagram; the program supplies three. The hard edge on Understanding fractions is an explanation reference only.",
+      "source": "dist/world/jug.mjs (attachJug: place, reveal, alone, bar, finish), dist/world/jug-core.mjs (height, board, pour, alone), dist/world/content/jug.json, dist/world/core.mjs (SITES recipes)"
+    },
+    {
+      "topic_id": "mt_Ep7TDFuYUa",
+      "name": "Equivalent fractions on a number line",
+      "place": "farm",
+      "character": "Pip",
+      "family": "M3-II",
+      "fit": 2,
+      "hard": [
+        "mt_FbDKeLfBCo",
+        "mt_NoB20kVa4w",
+        "mt_ndGqFPWyen"
+      ],
+      "soft": [],
+      "action": "Strongest pair of actions: pour Barn first with any partner and leave the Bar where Barn's top ends. Then put Baker first, keep the bar where it was and pour again: the first order ends at the same bar. Same point, so same size. 'It fits' cannot do this: Cottage (2 of 3) and Otter (2 of 6) also reach the brim together, yet their first orders end at different bars. The Bar opens at 6 of 12 (jug.mjs, bar button), which is already Barn's answer, so this pair confirms equivalence but does not test a prediction.",
+      "reuse": "Close reuse. The jug is a vertical scale and the Bar a single point on it; the player moves the bar and chooses which order goes first. The program reports both positions but never says 'equal'. All three hard edges are scoped practice references, supported only through the bar and Marks here.",
+      "source": "dist/world/jug.mjs (attachJug: place, reveal, alone, bar, finish), dist/world/jug-core.mjs (height, board, pour, alone), dist/world/content/jug.json, dist/world/core.mjs (SITES recipes)"
+    },
+    {
+      "topic_id": "mt_a1FdAsRKOF",
+      "name": "Simple Fraction Sums",
+      "place": "farm",
+      "character": "Pip, Cottage and Baker",
+      "family": "M3-II",
+      "fit": 2,
+      "hard": [
+        "mt_Kr3IyA6m-O"
+      ],
+      "soft": [
+        "mt_OvyoRo47K-"
+      ],
+      "action": "On the next morning, Cottage (2 of 3) and Baker (1 of 3) share a denominator. Pour them together: right to the brim, 12 of 12. Cottage and Magpie (3 of 4) are not like denominators, and they spill.",
+      "reuse": "Close reuse within one whole. The player picks the pair and pours; the program adds and says brim, room or splash in twelfths, not in thirds. No written sum. The hard edge (number line) is scoped practice only.",
+      "source": "dist/world/jug.mjs (attachJug: place, reveal, alone, bar, finish), dist/world/jug-core.mjs (height, board, pour, alone), dist/world/content/jug.json, dist/world/core.mjs (SITES recipes)"
+    },
+    {
+      "topic_id": "mt_ndGqFPWyen",
+      "name": "Fractions of a whole",
+      "place": "farm",
+      "character": "Pip",
+      "family": "M3-I",
+      "fit": 1,
+      "hard": [
+        "mt_Xp-rj46S2w",
+        "mt_cFltwUQi-d",
+        "mt_vKcxX6iNOA"
+      ],
+      "soft": [],
+      "action": "Each order button shows its own jug split into equal sections with some marked: Magpie's 3 of 4 is three quarter-sections. Turning on Marks shows twelfths on the shared jug.",
+      "reuse": "Partial. The player reads a/b as a sections of size 1/b but never partitions a whole. Hard edge mt_Xp-rj46S2w (splitting shapes into two, three or four equal shares) is not yet mapped, so thirds and sixths would need inline support before any claim.",
+      "source": "dist/world/jug.mjs (attachJug: place, reveal, alone, bar, finish), dist/world/jug-core.mjs (height, board, pour, alone), dist/world/content/jug.json, dist/world/core.mjs (SITES recipes)",
+      "question": "Could a next-morning card let the player mark one section of an unmarked jug before seeing the order?"
+    },
+    {
+      "topic_id": "mt_-hTTat0mBR",
+      "name": "What Is a Half?",
+      "place": "farm",
+      "character": "Pip and Barn",
+      "family": "M3-I",
+      "fit": 1,
+      "hard": [
+        "mt_LpSuPgL31x"
+      ],
+      "soft": [],
+      "action": "Barn's order is 1 of 2: one of two equal sections. Alone in the shared jug it stops at 6 with 6 spaces left, and another half (Baker's 2 of 4) fills the rest.",
+      "reuse": "Partial. The player chooses Barn's order, which arrives already labelled 1/2 and drawn in two sections. What we can observe is the choice and where its top ends, not the player naming a half or finding one by halving an object, shape or quantity. The hard edge (equal sharing) is scoped practice at the cafe and post.",
+      "source": "dist/world/jug.mjs (attachJug: place, reveal, alone, bar, finish), dist/world/jug-core.mjs (height, board, pour, alone), dist/world/content/jug.json, dist/world/core.mjs (SITES recipes)"
+    },
+    {
+      "topic_id": "mt_g3W0mdADVu",
+      "name": "Finding halves and quarters (age 5+)",
+      "place": "farm",
+      "character": "Pip, Baker and Magpie",
+      "family": "M3-I",
+      "fit": 1,
+      "hard": [
+        "mt_-hTTat0mBR"
+      ],
+      "soft": [],
+      "action": "Baker's 2 of 4 and Magpie's 3 of 4 use jugs in quarters, and Show me's spare jug uses eighths to make a quarter. No order is exactly one quarter.",
+      "reuse": "Partial. Order buttons arrive labelled (2/4, 3/4) with their sections drawn, so the observable action is choosing and pouring an order. The player does not name, find or write a quarter. 1/4 never appears as an order.",
+      "source": "dist/world/jug.mjs (attachJug: place, reveal, alone, bar, finish), dist/world/jug-core.mjs (height, board, pour, alone), dist/world/content/jug.json, dist/world/core.mjs (SITES recipes)"
+    },
+    {
+      "topic_id": "mt_cFltwUQi-d",
+      "name": "Fractions of amounts",
+      "place": "farm",
+      "character": "Pip",
+      "family": "M3-I",
+      "fit": 1,
+      "hard": [
+        "mt_-hTTat0mBR",
+        "mt_g3W0mdADVu",
+        "mt_vKcxX6iNOA"
+      ],
+      "soft": [
+        "mt_LpSuPgL31x"
+      ],
+      "action": "Orders ask for 2/4 and 3/4 of the jug yesterday and 1/3 today: fractions of a length (the jug's height). The player recognises and compares them by stacking.",
+      "reuse": "Partial. Recognise and name are present; find and write are not. 1/4 never appears as an order.",
+      "source": "dist/world/jug.mjs (attachJug: place, reveal, alone, bar, finish), dist/world/jug-core.mjs (height, board, pour, alone), dist/world/content/jug.json, dist/world/core.mjs (SITES recipes)"
+    },
+    {
+      "topic_id": "mt_vKcxX6iNOA",
+      "name": "Fraction Notation",
+      "place": "farm",
+      "character": "Pip",
+      "family": "M3-II",
+      "fit": 1,
+      "hard": [],
+      "soft": [],
+      "action": "Order buttons read 'Barn 1/2', 'Baker 2/4' and 'Magpie 3/4' beside jugs whose section count is the bottom number and whose marked count is the top.",
+      "reuse": "Partial. The notation is read, never written, and none of the source's terms (numerator, denominator, simplest form) is used.",
+      "source": "dist/world/jug.mjs (attachJug: place, reveal, alone, bar, finish), dist/world/jug-core.mjs (height, board, pour, alone), dist/world/content/jug.json, dist/world/core.mjs (SITES recipes)",
+      "question": "Should a later card name numerator and denominator, or is reading the picture enough for this strand?"
+    },
+    {
+      "topic_id": "mt_IfEgu0X449",
+      "name": "Comparing fractions",
+      "place": "farm",
+      "character": "Pip, Baker and Magpie",
+      "family": "M3-II",
+      "fit": 1,
+      "hard": [
+        "mt_Kr3IyA6m-O"
+      ],
+      "soft": [
+        "mt_hyvHv2BCwb"
+      ],
+      "action": "Put Baker (2 of 4) first with the Bar set, then Magpie (3 of 4) first: same denominator, Magpie ends higher. Next morning, Baker's 1 of 3 sits below Barn's 1 of 2: unit fractions.",
+      "reuse": "Partial. The player can order two amounts with the bar, but nothing asks for an ordering of three or a statement of which is larger.",
+      "source": "dist/world/jug.mjs (attachJug: place, reveal, alone, bar, finish), dist/world/jug-core.mjs (height, board, pour, alone), dist/world/content/jug.json, dist/world/core.mjs (SITES recipes)"
+    },
+    {
+      "topic_id": "mt_HnKbuCliNS",
+      "name": "Comparing fractions (age 8+)",
+      "place": "farm",
+      "character": "Pip",
+      "family": "M3-II",
+      "fit": 1,
+      "hard": [
+        "mt_IfEgu0X449",
+        "mt_ndGqFPWyen"
+      ],
+      "soft": [],
+      "action": "Same numerator: next morning's Baker 1 of 3 against Barn 1 of 2. Same denominator: Baker 2 of 4 against Magpie 3 of 4 yesterday. The bar shows which top is higher.",
+      "reuse": "Partial. Reasoning about size is possible; recording with >, = or < is absent, and both hard edges are partial fits here.",
+      "source": "dist/world/jug.mjs (attachJug: place, reveal, alone, bar, finish), dist/world/jug-core.mjs (height, board, pour, alone), dist/world/content/jug.json, dist/world/core.mjs (SITES recipes)"
+    },
+    {
+      "topic_id": "mt_Kr3IyA6m-O",
+      "name": "Fractions on a number line",
+      "place": "farm",
+      "character": "Pip",
+      "family": "M3-II",
+      "fit": 1,
+      "hard": [
+        "mt_cFltwUQi-d"
+      ],
+      "soft": [
+        "mt_YzM5goBctT"
+      ],
+      "action": "The Bar moves in twelfths from 1 to 11 on the shared jug and Marks shows the ticks. It opens at 6 of 12, so a placement counts as a prediction only when the player moves it before pouring an order that does not end at 6.",
+      "reuse": "Partial. A vertical scale, not a labelled 0-to-1 line. The player can place a point but is never asked to, and the opening position gives away every half-jug order.",
+      "source": "dist/world/jug.mjs (attachJug: place, reveal, alone, bar, finish), dist/world/jug-core.mjs (height, board, pour, alone), dist/world/content/jug.json, dist/world/core.mjs (SITES recipes)"
+    },
+    {
+      "topic_id": "mt_FP-mjXaq3B",
+      "name": "Equivalent fractions (age 8+)",
+      "place": "farm",
+      "character": "Pip",
+      "family": "M3-II",
+      "fit": 1,
+      "hard": [
+        "mt_Ep7TDFuYUa"
+      ],
+      "soft": [],
+      "action": "Proposed, optional, no new toy: on the next morning, before pouring, ask 'Lower, level, or higher?' with nothing preselected. First compare Otter's 3 of 6 with Barn's 1 of 2 (level), then Baker's 1 of 3 with Barn on the return board (lower). The player commits to a prediction, then the pour checks it. This tests the plausible idea that more marks mean more water. Players who skip it keep the quick route.",
+      "reuse": "Partial and new. Today's jug supplies equivalents but never asks the player to predict or explain one. The comparison is a later build, not current play.",
+      "source": "dist/world/jug.mjs (attachJug: place, reveal, alone, bar, finish), dist/world/jug-core.mjs (height, board, pour, alone), dist/world/content/jug.json, dist/world/core.mjs (SITES recipes)",
+      "question": "Should the comparison open before the first pour, or only after the player has served one order?"
+    },
+    {
+      "topic_id": "mt_ebPelt-qAl",
+      "name": "Equivalent fractions (age 9+)",
+      "place": "farm",
+      "character": "Pip",
+      "family": "M3-II",
+      "fit": 1,
+      "hard": [
+        "mt_Ep7TDFuYUa",
+        "mt_FP-mjXaq3B"
+      ],
+      "soft": [],
+      "action": "Barn 1 of 2, Baker 2 of 4 and Otter 3 of 6 all stop at 6 of 12. With Marks on, the sections are 6, 3 and 2 twelfths. Halves to quarters doubles the count and halves each section; halves to sixths triples the count and makes each section a third as large.",
+      "reuse": "Partial. The family is visible but the player is never asked why it works, and one hard edge is not yet mapped. Tenths and hundredths are absent.",
+      "source": "dist/world/jug.mjs (attachJug: place, reveal, alone, bar, finish), dist/world/jug-core.mjs (height, board, pour, alone), dist/world/content/jug.json, dist/world/core.mjs (SITES recipes)"
+    },
+    {
+      "topic_id": "mt_CBHwluE6Lp",
+      "name": "Adding Fractions (Same Denominator)",
+      "place": "farm",
+      "character": "Pip, Magpie and Baker",
+      "family": "M3-II",
+      "fit": 1,
+      "hard": [
+        "mt_a1FdAsRKOF"
+      ],
+      "soft": [],
+      "action": "Pour Magpie (3 of 4) with Baker (2 of 4): splash, 3 over the rim. The overflow is a result greater than one whole.",
+      "reuse": "Partial. The program reports twelfths, not 5/4, and nothing is written. The hard edge is not yet mapped.",
+      "source": "dist/world/jug.mjs (attachJug: place, reveal, alone, bar, finish), dist/world/jug-core.mjs (height, board, pour, alone), dist/world/content/jug.json, dist/world/core.mjs (SITES recipes)"
+    },
+    {
+      "topic_id": "mt_xACS3rWWDp",
+      "name": "Halves & Quarters of Shapes",
+      "place": null,
+      "character": "Pip",
+      "family": "M3-I",
+      "fit": 0,
+      "hard": [
+        "mt_-hTTat0mBR",
+        "mt_g3W0mdADVu"
+      ],
+      "soft": [],
+      "action": "No suitable action: the jug never asks the player to partition a circle or rectangle.",
+      "reuse": "Unassigned. The sharing counter already holds scoped practice for this topic.",
+      "source": "dist/world/jug.mjs (attachJug: place, reveal, alone, bar, finish), dist/world/jug-core.mjs (height, board, pour, alone), dist/world/content/jug.json, dist/world/core.mjs (SITES recipes)",
+      "question": "Is there a shape-partition moment anywhere in Act I, or does this stay with the sharing counter?"
+    },
+    {
+      "topic_id": "mt_k2WE0-22-4",
+      "name": "Unit fractions",
+      "place": null,
+      "character": "Pip",
+      "family": "M3-I",
+      "fit": 0,
+      "hard": [
+        "mt_cFltwUQi-d"
+      ],
+      "soft": [
+        "mt_LpSuPgL31x"
+      ],
+      "action": "No suitable action: the jug measures one continuous amount, not a discrete set of objects.",
+      "reuse": "Unassigned. M2 Ember's supper or the sharing counter is a likelier home for fractions of a set.",
+      "source": "dist/world/jug.mjs (attachJug: place, reveal, alone, bar, finish), dist/world/jug-core.mjs (height, board, pour, alone), dist/world/content/jug.json, dist/world/core.mjs (SITES recipes)",
+      "question": "Would Ember's supper, with a set of plates, suit a fraction of a set?"
+    },
+    {
+      "topic_id": "mt_idbKDrf9qZ",
+      "name": "Fractions as parts of shapes",
+      "place": null,
+      "character": "Pip",
+      "family": "M3-II",
+      "fit": 0,
+      "hard": [
+        "mt_Xp-rj46S2w",
+        "mt_ndGqFPWyen"
+      ],
+      "soft": [],
+      "action": "No suitable action: equal areas of a partitioned shape are not in the jug.",
+      "reuse": "Unassigned. One hard edge is not yet mapped.",
+      "source": "dist/world/jug.mjs (attachJug: place, reveal, alone, bar, finish), dist/world/jug-core.mjs (height, board, pour, alone), dist/world/content/jug.json, dist/world/core.mjs (SITES recipes)",
+      "question": "Where in the valley could a player partition an area into equal parts?"
+    },
+    {
+      "topic_id": "mt_3y7xKP9MjU",
+      "name": "Fractions of amounts (harder)",
+      "place": null,
+      "character": "Pip",
+      "family": "M3-II",
+      "fit": 0,
+      "hard": [
+        "mt_k2WE0-22-4"
+      ],
+      "soft": [
+        "mt_CBHwluE6Lp"
+      ],
+      "action": "No suitable action: the program computes every quantity; the player is never asked to calculate a fraction of a number.",
+      "reuse": "Unassigned. Reading '8 of 12' off the jug is not solving a problem.",
+      "source": "dist/world/jug.mjs (attachJug: place, reveal, alone, bar, finish), dist/world/jug-core.mjs (height, board, pour, alone), dist/world/content/jug.json, dist/world/core.mjs (SITES recipes)",
+      "question": "Is a calculated quantity ever the player's job in Act I?"
+    },
+    {
+      "topic_id": "mt_SsLWS_APM7",
+      "name": "Comparing fractions (age 7+)",
+      "place": null,
+      "character": "Pip",
+      "family": "M3-II",
+      "fit": 0,
+      "hard": [
+        "mt_a1FdAsRKOF",
+        "mt_k2WE0-22-4"
+      ],
+      "soft": [
+        "mt_IfEgu0X449"
+      ],
+      "action": "No suitable action for the whole description: tenths and subtraction are absent, and comparison is covered more narrowly above.",
+      "reuse": "Unassigned. A broad problem-solving topic; one hard edge is not yet mapped and the other is unassigned here.",
+      "source": "dist/world/jug.mjs (attachJug: place, reveal, alone, bar, finish), dist/world/jug-core.mjs (height, board, pour, alone), dist/world/content/jug.json, dist/world/core.mjs (SITES recipes)",
+      "question": "Should this broad topic be split before triage, or left until tenths have a home?"
+    }
+  ]
+}

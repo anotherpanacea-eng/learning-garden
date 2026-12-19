@@ -7,6 +7,14 @@
     linear-gradient(#ffefbf, #ffda86 calc(100% - 16px), #a03529 0, #7a2322);
   box-shadow: inset 0 2px #fff6ce88, inset 0 -2px #ffbd6b55, 0 2px #592920, 0 4px 7px #35270f45;
 }
+#story-direction:not([hidden]) {
+  display: block;
+  color: #852c21;
+  font-weight: 800;
+  cursor: pointer;
+  pointer-events: auto;
+}
+#story-direction:hover { text-decoration: underline; }
 #story-tag svg { width: 24px; height: 24px; margin-left: 4px; transform: rotate(-6deg); }
 #story-tag strong { color: #fff6cc; font-size: .8rem; line-height: 1; padding-left: 2px; }
 #story-tag span {
@@ -53,6 +61,7 @@
 #keeper-copy p { margin: 0 0 .8em; }
 #keeper-copy p:first-child::first-letter { color: #9e4626; font-size: 1.4em; }
 #keeper-words:not([hidden]) + #keeper-buttons { margin-top: 6px; }
+#keeper-words details { scroll-margin-block: 4px; }
 #keeper-words summary { cursor: pointer; min-height: 44px; padding-block: 10px; font-weight: 600; color: var(--deep); }
 #keeper-words p { margin: 0 0 .45em; }
 #keeper-readings, #keeper-buttons, #keeper-overlay { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
@@ -383,3 +392,22 @@
   justify-content: flex-end;
   gap: 10px;
 }
+
+#keeper-copy .keeper-address-copy {
+  max-width: 21em; padding: .7em 1em; background: #fff8dd; color: #46331e;
+  border: 1px solid #ac8051; border-left: .4em double #966331; font-weight: 700;
+}
+#keeper #keeper-patch {
+  position: absolute; top: 25%; left: 25%; width: 49%; height: 44%;
+  min-height: 44px; background: transparent; padding: 0; box-shadow: none;
+  border: 2px dashed #205848; border-radius: 48%; transform: none;
+}
+#keeper-point { margin: 6px 0; color: #215847; font-weight: 650; text-align: center; }
+#keeper-compare {
+  padding: 10px 12px; margin: 4px 0 12px; border-left: 4px solid #9c6330;
+  background: #fff9e6; color: #472f1f; line-height: 1.35;
+}
+#keeper-ink { font: italic 1.06rem/1.4 Georgia, serif; padding: 6px 0; }
+#keeper-compare button { margin: 3px 3px 4px 0; }
+#keeper-compare p[role=status]:empty { display: none; }
+#keeper-compare p[role=status] { padding-block: 5px; color: var(--deep); font-weight: bold; }

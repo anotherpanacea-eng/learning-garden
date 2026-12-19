@@ -1,7 +1,7 @@
 // Spec 676 · Bramble's curiosity tray: replies, ribbon, visit-only sign, sources.
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {STAMPS, SIGNS, FAR, MARSH_LINE, visitSign, offerSign, endVisit, reply, unroll, step, marshText} from '../dist/world/tray-core.mjs';
+import {STAMPS, SIGNS, FAR, FOLD, MARSH_LINE, visitSign, offerSign, endVisit, reply, unroll, step, marshText} from '../dist/world/tray-core.mjs';
 
 const tray = JSON.parse(readFileSync(new URL('../dist/world/content/tray.json', import.meta.url), 'utf8'));
 const things = tray.things.map(t => t.id);
@@ -41,7 +41,9 @@ assert.deepEqual(tooth.looks.map(l => [l.label, l.x, l.y]), [['The row', .34, .3
 
 // Footprint: a trace, maker unnamed, never tied to the tooth.
 const foot = tray.footprint;
-assert.deepEqual(foot.looks.map(l => [l.label, l.x, l.y]), [['The toes', .53, .79], ['The next print', .35, .23]]);
+assert.deepEqual(foot.looks.map(l => [l.label, l.x, l.y]), [['The toes', .53, .79], ['Another print', .35, .23]]);
+assert.doesNotMatch(JSON.stringify(foot), /\bsteps?\b|next print|walked/i, 'the picture alone shows no successive steps');
+assert.doesNotMatch(all, /no museum|museum anywhere/i, 'story claims stay about these story objects');
 assert.equal(foot.question, 'What was left behind?');
 assert.match(foot.card, /doesn’t say which dinosaur/);
 assert.doesNotMatch(JSON.stringify(foot), /rex|tyrannosaur/i);
@@ -53,11 +55,13 @@ assert.equal(tray.ribbon.slots.length, FAR + 1);
 for (let slot = 0; slot <= FAR; slot++) {
   const r = unroll(tray, slot);
   assert.equal(r.slot, FAR);
-  if (slot === FAR) {
-    assert.equal(r.words, 'Yes, way out there. Long before any people.');
+  if (slot >= FOLD) {
+    assert.equal(r.words, tray.ribbon.far, 'every fold is before people too');
     assert.doesNotMatch(r.words, /Further/);
   } else assert.equal(r.words, 'Further. Much further. Long before any people.');
 }
+assert.equal(tray.ribbon.slots[FOLD], 'in the first fold');
+assert.doesNotMatch(tray.ribbon.note, /longer than the whole ribbon/);
 assert.equal(step(0, -1), 0);
 assert.equal(step(FAR, 1), FAR);
 assert.match(tray.ribbon.note, /Not to scale/);

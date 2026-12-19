@@ -10,7 +10,7 @@ orchard = runpy.run_path(str(Path(__file__).with_name('world-orchard-browser.py'
 first, farm, walking, tap, row = orchard['first'], orchard['farm'], orchard['walking'], orchard['tap'], orchard['row']
 status = '#tray-status'
 REPLIES = {
-    ('scale', 'story'): 'I am in a story', ('scale', 'real'): 'Dragons are story', ('scale', 'cant'): 'I’m a story dragon',
+    ('scale', 'story'): 'I am in a story', ('scale', 'real'): 'dragon in this story', ('scale', 'cant'): 'I’m a story dragon',
     ('tooth', 'real'): 'read the card', ('tooth', 'story'): 'a museum looks after it', ('tooth', 'cant'): 'Looking alone',
     ('stone', 'cant'): 'beside the museum tooth', ('stone', 'real'): 'Is it a tooth at all?', ('stone', 'story'): 'Is it a tooth at all?',
 }
@@ -94,7 +94,7 @@ def ribbon(page, keyboard_slots, expected):
 def ribbon_both(page):
     expect(page.locator('#tray-ribbon')).to_be_visible()
     expect(page.locator('#tray-ribbon')).to_contain_text('Not to scale')
-    ribbon(page, 5, 'Further. Much further. Long before any people.')  # between the folds
+    ribbon(page, 3, 'Further. Much further. Long before any people.')  # beside the first people
     page.locator('#tray-leave').tap()
     expect(page.locator('#tray')).to_have_count(0)
     expect(page.locator('#tray-open')).to_be_focused()
@@ -107,7 +107,7 @@ def ribbon_both(page):
     page.locator('#tray-tag').drag_to(page.locator('#tray-tags li').last)
     expect(page.locator('#tray-tags li').last.locator('#tray-tag')).to_be_visible()
     page.locator('#tray-unroll').tap()
-    expect(page.locator(status)).to_have_text('Bramble: “Yes, way out there. Long before any people.”')
+    expect(page.locator(status)).to_have_text('Bramble: “Yes, before any people. Now see how far back it really goes: way out there.”')
     expect(page.locator(status)).not_to_contain_text('Further')
 
 
@@ -302,6 +302,86 @@ def temporary(browser, origin):
     context.close()
 
 
+def sign_change(browser, origin):
+    # A footprint offered by one sign stays usable after another sign goes up, until the player leaves.
+    context = browser.new_context(has_touch=True, viewport={'width': 1024, 'height': 768})
+    page = context.new_page()
+    page.set_default_timeout(15000)
+    errors = []
+    page.on('pageerror', lambda e: errors.append(str(e)))
+    farm['begin'](page, origin)
+    farm['explore'](page)
+    ribbon_stall(page)
+    open_tray(page)
+    offer_sign(page, 'ask-library', 'Real tooth? Ask at the Library.')
+    page.locator('#tray-leave').tap()
+    open_tray(page)
+    offer_sign(page, 'lovely-stones', 'Lovely stones, 2¢. Dragon scales not for sale.')
+    thing(page, 'footprint')
+    expect(page.locator('#tray-stamps')).to_contain_text('What was left behind?')
+    page.locator('[data-look="toes"]').tap()
+    expect(page.locator(status)).to_contain_text('Three toes')
+    page.locator('[data-choice="did"]').tap()
+    expect(page.locator(status)).to_contain_text('something an animal did')
+    page.locator('#tray-read').tap()
+    expect(page.locator('#tray-card')).to_contain_text('Footprints in rock')
+    page.locator('#tray-leave').tap()
+    open_tray(page)
+    expect(page.locator('[data-thing="footprint"]')).to_have_count(0)
+    expect(page.locator('[data-thing]')).to_have_count(3)
+    assert not errors, errors
+    context.close()
+
+
+HOLD_EGG = """() => {
+  const real = HTMLImageElement.prototype.decode;
+  window.eggHeld = [];
+  HTMLImageElement.prototype.decode = function () {
+    if (!this.src.includes('art/willowbank.png')) return real.call(this);
+    return new Promise(go => window.eggHeld.push(go)).then(() => real.call(this));
+  };
+}"""
+
+
+def late_egg(browser, origin):
+    # The real willowbank.png decode finishes only after Show me is dismissed, or after the tray is closed and reopened.
+    context = browser.new_context(has_touch=True, viewport={'width': 1024, 'height': 768})
+    for case in ('dismiss', 'close'):
+        page = context.new_page()
+        page.set_default_timeout(15000)
+        errors = []
+        page.on('pageerror', lambda e: errors.append(str(e)))
+        farm['begin'](page, origin)
+        farm['explore'](page)
+        ribbon_stall(page)
+        page.evaluate(HOLD_EGG)
+        open_tray(page)
+        glass = page.locator('#tray-demo .book-glass')
+        page.locator('#tray-show').tap()
+        page.wait_for_function('() => window.eggHeld.length > 0')
+        if case == 'dismiss':
+            page.locator('#tray-show').tap()
+            expect(page.locator('#tray-demo')).to_be_hidden()
+        else:
+            page.locator('#tray-leave').tap()
+            expect(page.locator('#tray')).to_have_count(0)
+            open_tray(page)
+        page.evaluate('() => window.eggHeld.splice(0).forEach(go => go())')
+        page.wait_for_timeout(500)
+        expect(glass).to_have_count(0)
+        expect(page.locator('#tray-demo')).to_be_hidden()
+        expect(page.locator('#tray-demo-text')).to_have_text('')
+        page.locator('#tray-show').tap()
+        expect(page.locator('#tray-demo-text')).to_contain_text('A heron')
+        page.locator('#tray-next').tap()
+        expect(page.locator('#tray-demo-text')).to_contain_text('dragon egg')
+        page.wait_for_timeout(300)
+        expect(glass).to_have_count(1)
+        assert not errors, (case, errors)
+        page.close()
+    context.close()
+
+
 def main():
     chrome = os.environ.get('CHROME_PATH')
     options = {'executable_path': chrome} if chrome else {'channel': 'chromium'}
@@ -356,8 +436,10 @@ def main():
                 context.close()
                 temporary(browser, origin)
                 late_open(browser, origin)
+                sign_change(browser, origin)
+                late_egg(browser, origin)
                 print('Tray: looks with sound off, nine replies, side-by-side, both ribbon outcomes by key and drag, '
-                      'Show me untouched with the museum card, 320 and wide with replies in view, delayed and stale openings, '
+                      'Show me untouched with the museum card, 320 and wide with replies in view, delayed and stale openings, sign change mid-visit, late egg after dismiss and close, '
                       'farm switch without reload, unchanged stall, visit-only sign with footprint and marsh line, '
                       'offline reopen and temporary visit passed.')
         finally:

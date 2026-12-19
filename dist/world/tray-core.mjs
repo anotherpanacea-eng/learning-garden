@@ -6,6 +6,7 @@ export const STAMPS = ['real', 'story', 'cant'];
 export const SIGNS = ['ask-library', 'lovely-stones', 'dinosaurs-real'];
 export const MARSH_LINE = 'Bramble is looking for more stones by the bank.';
 export const FAR = 7; // the slot beyond all three folds
+export const FOLD = 4; // the first fold: from here on, every slot is before any people
 
 const signs = new WeakMap();
 
@@ -29,9 +30,9 @@ export function reply(content, thing, stamp) {
 }
 
 // Where the tag ends up after Bramble unrolls the ribbon is always the same.
-// Only her words depend on where the player hung it.
+// Only her words depend on where the player hung it: any fold is before people too.
 export function unroll(content, slot) {
-  return {slot: FAR, words: slot === FAR ? content.ribbon.far : content.ribbon.near};
+  return {slot: FAR, words: slot >= FOLD ? content.ribbon.far : content.ribbon.near};
 }
 
 export const step = (slot, by) => Math.max(0, Math.min(FAR, slot + by));
