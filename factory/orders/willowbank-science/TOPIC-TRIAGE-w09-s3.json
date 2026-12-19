@@ -1,0 +1,48 @@
+{
+  "id": "TOPIC-TRIAGE-w09-s3",
+  "type": "TOPIC-TRIAGE",
+  "tier": "A",
+  "batch": "willowbank-science",
+  "inputs": {
+    "pins": {
+      "main": "97e1a0ce87b039a7d97110b8d0218e3658389365",
+      "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+    },
+    "files": [
+      "curriculum/six-act-topic-plan.csv",
+      "curriculum/marble/dependencies.json",
+      "curriculum/topic-coverage.csv",
+      "factory/lesson-brief.md",
+      "factory/packs.json",
+      "docs/six-act-strands.md",
+      "dist/world/garden-core.mjs"
+    ],
+    "topic_ids": [
+      "mt_SdIWVjzopp",
+      "mt_pJ5zsocdNx",
+      "mt_nwSWPTENmv",
+      "mt_6N-4TqCleR",
+      "mt_-gkJdxJUQT",
+      "mt_OMmiuv9ZLH",
+      "mt_JpQUM1129q",
+      "mt_I047mKeeaq",
+      "mt_pu2mmK27UA",
+      "mt_qzbgwaUQOA",
+      "mt_okUMpHsV-P",
+      "mt_J40cOn7VWn"
+    ],
+    "seat": "Neon High",
+    "brief": "LG-100 candidate review. The Human Body (12). Check an orchard observation against another season. Defer human health claims for qualified review and keep personal data out. These are prompts to test. Leave weak fits unassigned. Look up the original pack reviews and actual game action for each ID."
+  },
+  "output": "factory/out/topic-triage/w09-s3.json",
+  "checks": [
+    "Recheck current main, active work and exact IDs before claiming files. Match names and direct hard and soft edges, then trace all hard ancestors.",
+    "Describe an observed action, a gap and a different use. Check the Library separately. Cite a file or state what evidence is missing."
+  ],
+  "accept": "Distinct IDs, honest world fit, evidence, proposed act family and unresolved prerequisites. Recheck earlier rows that depend on these topics.",
+  "forbid": [
+    "Grade gates, inferred mastery or new credit",
+    "Runtime, save, atlas or deployment changes",
+    "Invented observations or copying research prose"
+  ]
+}

@@ -1,0 +1,297 @@
+{
+  "order": "TOPIC-TRIAGE-w09-s1",
+  "fleet": "LG-103",
+  "pins": {
+    "main": "97e1a0ce87b039a7d97110b8d0218e3658389365",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "review": "Neon High LG-103 Wave 9 Science triage pass (revised after Codex Astra 6.3 review). Candidate homes only. World fit, existing partial Library modules (#living/bodies, #living/layers), mandatory specialist body/health/puberty review gates, and offline microscopy bounds kept explicit; prerequisite statuses traced against main (97e1a0ce) and external draft triage candidates.",
+  "fit": "0 close reuse, 0 partial fit, 16 unassigned. Family is an authoring suggestion.",
+  "open_questions": [
+    "All 16 Organisms & Life Processes (S2) topics in w09-s1 are unassigned in /world/ at 97e1a0ce: farm links outward to Library #living/plants and woods to #living/notebook (valley.json) with no live walking-world biology interaction today.",
+    "SPECIALIST-REVIEW-FLAGGED (docs/six-act-strands.md S2-V/S2-VI): human-body topics (mt_83gRQ9OPkc, mt_g4YSiOCS8g, mt_DbXWivdJFB, mt_YSyjTZfjvv) and inheritance/trait topics (mt_h4abSktujo, mt_1wxwg782yX, mt_cEzX5r7kp0, mt_Tls5qJ4p0L) require specialist biology/health review and strictly zero personal health, medical, or family-trait assessment.",
+    "Plant water transport, soil/air/water growth, and animal structure comparisons (mt_fDoE-pL6Jv, mt_GF6L7J4MNN, mt_lutxvMlkwS, mt_8VA40Tumth, mt_3-ii06P4YS) fit Dot’s farm and North woods notebook in Act II-IV."
+  ],
+  "rows": [
+    {
+      "topic_id": "mt_fDoE-pL6Jv",
+      "name": "Animal Body Groups",
+      "place": null,
+      "character": "Dot",
+      "family": "S2-I",
+      "fit": 0,
+      "hard": [
+        "mt_zVLOm6U7bh"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop compares external body structures across fish, amphibians, reptiles, birds, and mammals.",
+      "reuse": "Unassigned. Comparing vertebrate external body structures is absent in /world/ (hard prerequisite mt_zVLOm6U7bh is unassigned).",
+      "source": "dist/world/valley.mjs, dist/world/content/valley.json, dist/world/garden-book.mjs, dist/world/marsh-scene.mjs, dist/plant-study-ui.mjs, dist/cell-studio-content.mjs, dist/living-layers-content.mjs, dist/app.mjs, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could Dot’s valley field guide compare feathers, scales, fur, gills, and wings across local river and meadow animals?"
+    },
+    {
+      "topic_id": "mt_83gRQ9OPkc",
+      "name": "Body Parts & Senses",
+      "place": null,
+      "character": "Dot and Lucie",
+      "family": "S2-I",
+      "fit": 0,
+      "hard": [],
+      "soft": [
+        "mt_fDoE-pL6Jv"
+      ],
+      "action": "No suitable walking-world player action: no stop identifies basic human body parts and associates each with its sense. SPECIALIST-REVIEW-FLAGGED: general educational anatomy only, zero personal health assessment (S2-VI).",
+      "reuse": "Unassigned. Human body parts and senses belong in a specialist-reviewed early Library biology card.",
+      "source": "dist/world/valley.mjs, dist/world/content/valley.json, dist/world/garden-book.mjs, dist/world/marsh-scene.mjs, dist/plant-study-ui.mjs, dist/cell-studio-content.mjs, dist/living-layers-content.mjs, dist/app.mjs, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Specialist body review required: should Body Parts & Senses stay in a general illustrated Library storybook card?"
+    },
+    {
+      "topic_id": "mt_g4YSiOCS8g",
+      "name": "Skeletons & Muscles",
+      "place": null,
+      "character": "Dot and Lucie",
+      "family": "S2-II",
+      "fit": 0,
+      "hard": [
+        "mt_fDoE-pL6Jv"
+      ],
+      "soft": [
+        "mt_83gRQ9OPkc",
+        "mt_SdIWVjzopp"
+      ],
+      "action": "No suitable walking-world player action: no stop explains how skeletons and muscles support, protect, and move humans and other vertebrates. SPECIALIST-REVIEW-FLAGGED for human-body accuracy.",
+      "reuse": "Unassigned. Skeletons and muscles belong in a reviewed Act II-III Library biology pack (hard prerequisite mt_fDoE-pL6Jv is unassigned; placed in S2-II per docs/six-act-strands.md:220).",
+      "source": "dist/world/valley.mjs, dist/world/content/valley.json, dist/world/garden-book.mjs, dist/world/marsh-scene.mjs, dist/plant-study-ui.mjs, dist/cell-studio-content.mjs, dist/living-layers-content.mjs, dist/app.mjs, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could comparing a bird wing skeleton, fish backbone, and human arm model in the Library show shared support/movement jobs?"
+    },
+    {
+      "topic_id": "mt_GF6L7J4MNN",
+      "name": "Water Transport in Plants",
+      "place": null,
+      "character": "Dot",
+      "family": "S2-II",
+      "fit": 0,
+      "hard": [
+        "mt_6xsEXxKdUX"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop investigates water transport through plant stems using colored-water stem observations.",
+      "reuse": "Unassigned. Plant water-transport investigations are absent in /world/ (hard prerequisite mt_6xsEXxKdUX is unassigned; placed in S2-II per docs/six-act-strands.md:220).",
+      "source": "dist/world/valley.mjs, dist/world/content/valley.json, dist/world/garden-book.mjs, dist/world/marsh-scene.mjs, dist/plant-study-ui.mjs, dist/cell-studio-content.mjs, dist/living-layers-content.mjs, dist/app.mjs, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could a timed colored-water celery-stem notebook in Dot’s shed trace water rising through stem tubes?"
+    },
+    {
+      "topic_id": "mt_lutxvMlkwS",
+      "name": "What Plants Need to Thrive",
+      "place": null,
+      "character": "Dot",
+      "family": "S2-III",
+      "fit": 0,
+      "hard": [
+        "mt_3v0VNkwquK"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: farm links outward to Library #living/plants without a live walking-world comparison of air, light, water, soil nutrients, and room to grow.",
+      "reuse": "Unassigned in /world/. Comparing full plant growth requirements is absent in /world/ (hard prerequisite mt_3v0VNkwquK holds a Library scoped-practice reference at #living/plants).",
+      "source": "dist/world/valley.mjs, dist/world/content/valley.json, dist/world/garden-book.mjs, dist/world/marsh-scene.mjs, dist/plant-study-ui.mjs, dist/cell-studio-content.mjs, dist/living-layers-content.mjs, dist/app.mjs, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could comparing crowded vs. spaced seedlings in Dot’s greenhouse expand #living/plants into nutrients and space?"
+    },
+    {
+      "topic_id": "mt_h4abSktujo",
+      "name": "Inheritance Vocabulary",
+      "place": null,
+      "character": "Lucie and Dot",
+      "family": "S2-IV",
+      "fit": 0,
+      "hard": [],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop teaches variation/inheritance terminology (inherited vs. acquired trait, variation, offspring, species, genetic, environment). SPECIALIST-REVIEW-FLAGGED: use plant/animal examples, zero personal family-trait probing.",
+      "reuse": "Unassigned. Inheritance vocabulary belongs in an Act IV-V Library biology folio.",
+      "source": "dist/world/valley.mjs, dist/world/content/valley.json, dist/world/garden-book.mjs, dist/world/marsh-scene.mjs, dist/plant-study-ui.mjs, dist/cell-studio-content.mjs, dist/living-layers-content.mjs, dist/app.mjs, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could valley flower colors and seed shapes ground inherited vs. acquired vocabulary cleanly without personal family examples?"
+    },
+    {
+      "topic_id": "mt_1wxwg782yX",
+      "name": "Inherited characteristics",
+      "place": null,
+      "character": "Dot and Lucie",
+      "family": "S2-III",
+      "fit": 0,
+      "hard": [
+        "mt_h4abSktujo"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop interprets data showing plants and animals inherit traits from parents with individual variation across siblings.",
+      "reuse": "Unassigned. Inherited-trait data analysis fits Act III-IV farm-crop/wildlife notebooks (hard prerequisite mt_h4abSktujo is unassigned).",
+      "source": "dist/world/valley.mjs, dist/world/content/valley.json, dist/world/garden-book.mjs, dist/world/marsh-scene.mjs, dist/plant-study-ui.mjs, dist/cell-studio-content.mjs, dist/living-layers-content.mjs, dist/app.mjs, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could tracking sunflower height and petal count across parent and offspring beds teach inherited variation visually?"
+    },
+    {
+      "topic_id": "mt_cEzX5r7kp0",
+      "name": "Offspring resemble parents",
+      "place": null,
+      "character": "Dot",
+      "family": "S2-II",
+      "fit": 0,
+      "hard": [
+        "mt_1wxwg782yX",
+        "mt_oR6dwRj2Ll"
+      ],
+      "soft": [
+        "mt_-vsLvsxp0L"
+      ],
+      "action": "No suitable walking-world player action: no stop compares young plants/animals with their parents to observe both inherited resemblances and individual differences.",
+      "reuse": "Unassigned. Offspring-parent resemblance observation is absent in /world/ (hard prerequisites mt_1wxwg782yX and mt_oR6dwRj2Ll are unassigned).",
+      "source": "dist/world/valley.mjs, dist/world/content/valley.json, dist/world/garden-book.mjs, dist/world/marsh-scene.mjs, dist/plant-study-ui.mjs, dist/cell-studio-content.mjs, dist/living-layers-content.mjs, dist/app.mjs, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could matching valley ducklings and seedlings to parent traits highlight resemblance without identical copies?"
+    },
+    {
+      "topic_id": "mt_Tls5qJ4p0L",
+      "name": "Traits: inherited and environmental",
+      "place": null,
+      "character": "Dot and Lucie",
+      "family": "S2-IV",
+      "fit": 0,
+      "hard": [
+        "mt_1wxwg782yX",
+        "mt_h4abSktujo"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop uses evidence to show how both inheritance and environment (sunlight, water, soil) shape organism traits.",
+      "reuse": "Unassigned. Genetic-plus-environmental trait modeling fits Act IV farm/Library biology (hard prerequisites mt_1wxwg782yX and mt_h4abSktujo are unassigned).",
+      "source": "dist/world/valley.mjs, dist/world/content/valley.json, dist/world/garden-book.mjs, dist/world/marsh-scene.mjs, dist/plant-study-ui.mjs, dist/cell-studio-content.mjs, dist/living-layers-content.mjs, dist/app.mjs, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could growing genetically identical cuttings from the same parent plant in shade vs. sun show environmental influence on leaf size and height?"
+    },
+    {
+      "topic_id": "mt_DbXWivdJFB",
+      "name": "Types of Teeth",
+      "place": null,
+      "character": "Lucie and Dot",
+      "family": "S2-III",
+      "fit": 0,
+      "hard": [
+        "mt_Ruk2-lyGPZ"
+      ],
+      "soft": [
+        "mt_13CtLTcWUB",
+        "mt_I047mKeeaq"
+      ],
+      "action": "No suitable walking-world player action: no stop identifies human incisors, canines, and molars and links tooth shape to eating function. SPECIALIST-REVIEW-FLAGGED: reviewed human-body pack, zero personal dental/health assessment.",
+      "reuse": "Unassigned. Human tooth types belong in a specialist-reviewed Act III Library body/diet pack (hard prerequisite mt_Ruk2-lyGPZ is unassigned).",
+      "source": "dist/world/valley.mjs, dist/world/content/valley.json, dist/world/garden-book.mjs, dist/world/marsh-scene.mjs, dist/plant-study-ui.mjs, dist/cell-studio-content.mjs, dist/living-layers-content.mjs, dist/app.mjs, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Specialist review required: should Types of Teeth pair with animal herbivore/carnivore skulls in a reviewed Library folio?"
+    },
+    {
+      "topic_id": "mt_UR5LvBeyF1",
+      "name": "Variation & Survival Advantage",
+      "place": null,
+      "character": "Dot and Lucie",
+      "family": "S2-IV",
+      "fit": 0,
+      "hard": [
+        "mt_1wxwg782yX",
+        "mt_h4abSktujo"
+      ],
+      "soft": [
+        "mt_cM8YS6NXqi"
+      ],
+      "action": "No suitable walking-world player action: no stop uses evidence to explain how variation within a species gives survival or reproductive advantages.",
+      "reuse": "Unassigned. Variation and survival advantage fit Act IV-V nature-archive simulations (hard prerequisites mt_1wxwg782yX and mt_h4abSktujo are unassigned).",
+      "source": "dist/world/valley.mjs, dist/world/content/valley.json, dist/world/garden-book.mjs, dist/world/marsh-scene.mjs, dist/plant-study-ui.mjs, dist/cell-studio-content.mjs, dist/living-layers-content.mjs, dist/app.mjs, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could an Act IV meadow-beetle camouflage simulation show how color variation affects survival across seasons?"
+    },
+    {
+      "topic_id": "mt_LRzjbo1Fn6",
+      "name": "How animals adapt to environments",
+      "place": null,
+      "character": "Dot and Lucie",
+      "family": "S2-V",
+      "fit": 0,
+      "hard": [
+        "mt_UR5LvBeyF1",
+        "mt_lWqmKn5Jvr"
+      ],
+      "soft": [
+        "mt_9EoS35vaYB",
+        "mt_Wyd-l-6H7G",
+        "mt_gTDqxYkLs9"
+      ],
+      "action": "No suitable walking-world player action: no stop links organism-environment adaptations to evolutionary change over many generations.",
+      "reuse": "Unassigned. Adaptation leading to evolution fits Act V Paris archive / globe-wall island studies (hard prerequisites mt_UR5LvBeyF1 and mt_lWqmKn5Jvr are unassigned).",
+      "source": "dist/world/valley.mjs, dist/world/content/valley.json, dist/world/garden-book.mjs, dist/world/marsh-scene.mjs, dist/plant-study-ui.mjs, dist/cell-studio-content.mjs, dist/living-layers-content.mjs, dist/app.mjs, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could island finch-beak postcards at Dot’s globe wall show how environment-linked adaptation accumulates over generations?"
+    },
+    {
+      "topic_id": "mt_IzlVK0Eony",
+      "name": "Senses, Brain & Responses",
+      "place": null,
+      "character": "Dot and Lucie",
+      "family": "S2-IV",
+      "fit": 0,
+      "hard": [
+        "mt_83gRQ9OPkc"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop models how animals receive sensory information, process it in the brain, and respond differently.",
+      "reuse": "Unassigned. Sensory-processing response models belong in Act IV Library biology (hard prerequisite mt_83gRQ9OPkc is unassigned).",
+      "source": "dist/world/valley.mjs, dist/world/content/valley.json, dist/world/garden-book.mjs, dist/world/marsh-scene.mjs, dist/plant-study-ui.mjs, dist/cell-studio-content.mjs, dist/living-layers-content.mjs, dist/app.mjs, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could tracing how an owl hears a rustle, processes sound, and turns its head model sense -> brain -> response?"
+    },
+    {
+      "topic_id": "mt_8VA40Tumth",
+      "name": "Structures for Survival",
+      "place": null,
+      "character": "Dot",
+      "family": "S2-IV",
+      "fit": 0,
+      "hard": [
+        "mt_6xsEXxKdUX",
+        "mt_g4YSiOCS8g"
+      ],
+      "soft": [
+        "mt_C7FNeIDGc6"
+      ],
+      "action": "No suitable walking-world player action: no stop asks the player to construct an argument linking internal and external plant/animal structures to survival, growth, behavior, and reproduction.",
+      "reuse": "Unassigned. Structure-and-function argumentation fits Act IV Dot’s field notebook (hard prerequisites mt_6xsEXxKdUX and mt_g4YSiOCS8g are unassigned).",
+      "source": "dist/world/valley.mjs, dist/world/content/valley.json, dist/world/garden-book.mjs, dist/world/marsh-scene.mjs, dist/plant-study-ui.mjs, dist/cell-studio-content.mjs, dist/living-layers-content.mjs, dist/app.mjs, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could pairing cactus spines, duck webbed feet, and tree bark ask players to argue how each structure supports survival?"
+    },
+    {
+      "topic_id": "mt_YSyjTZfjvv",
+      "name": "Nutrient Transport in Animals",
+      "place": null,
+      "character": "Lucie and Dot",
+      "family": "S2-V",
+      "fit": 0,
+      "hard": [
+        "mt_BX4D8cCFtQ",
+        "mt_Ruk2-lyGPZ"
+      ],
+      "soft": [
+        "mt_K8DJzqbksM"
+      ],
+      "action": "No suitable walking-world player action: no stop models how the circulatory system delivers digested nutrients and water through animal bodies. SPECIALIST-REVIEW-FLAGGED: reviewed body pack, zero personal health assessment.",
+      "reuse": "Unassigned. Animal nutrient/water transport belongs in a specialist-reviewed Act V Library biology room (hard prerequisites mt_BX4D8cCFtQ and mt_Ruk2-lyGPZ are unassigned).",
+      "source": "dist/world/valley.mjs, dist/world/content/valley.json, dist/world/garden-book.mjs, dist/world/marsh-scene.mjs, dist/plant-study-ui.mjs, dist/cell-studio-content.mjs, dist/living-layers-content.mjs, dist/app.mjs, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Should Nutrient Transport in Animals stay inside the reviewed Act V Library anatomy room?"
+    },
+    {
+      "topic_id": "mt_3-ii06P4YS",
+      "name": "Plants Grow from Air & Water",
+      "place": null,
+      "character": "Dot",
+      "family": "S2-IV",
+      "fit": 0,
+      "hard": [
+        "mt_lutxvMlkwS"
+      ],
+      "soft": [
+        "mt_GF6L7J4MNN"
+      ],
+      "action": "No suitable walking-world player action: no stop combines mass-balance evidence (showing soil alone cannot account for plant growth) with air/carbon-dioxide and water uptake evidence to argue plants build most mass from air and water.",
+      "reuse": "Unassigned. Air-and-water plant mass evidence fits Act IV farm/Library science (hard prerequisite mt_lutxvMlkwS is unassigned).",
+      "source": "dist/world/valley.mjs, dist/world/content/valley.json, dist/world/garden-book.mjs, dist/world/marsh-scene.mjs, dist/plant-study-ui.mjs, dist/cell-studio-content.mjs, dist/living-layers-content.mjs, dist/app.mjs, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could pairing a potted-willow soil-mass puzzle with a sealed-chamber CO2-uptake clue anchor why air and water supply plant growth mass?"
+    }
+  ]
+}
