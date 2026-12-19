@@ -1,0 +1,298 @@
+{
+  "order": "TOPIC-TRIAGE-w10-m3",
+  "fleet": "LG-103",
+  "pins": {
+    "main": "97e1a0ce87b039a7d97110b8d0218e3658389365",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "review": "Neon High LG-103 Wave 10 Mathematics triage pass (revised after Codex Astra 6.3 review). Candidate homes only. Live /world/ fit verified against main (97e1a0ce); upstream Marble title/description mismatches flagged; prerequisite statuses traced against main (97e1a0ce) and external draft triage candidates.",
+  "fit": "0 close reuse, 3 partial fit, 13 unassigned. Family is an authoring suggestion.",
+  "open_questions": [
+    "3 partial fits in /world/ at 97e1a0ce, all at cafe: mt_IM1G_7QzTa (real-world-to-math representation connections) via dist/world/counter.mjs:148-157,359-364 (translating a guest order into plate arrangements with corresponding multiplication and repeated addition); mt_uG2mjHFOlO (Spotting mathematical patterns) via dist/world/supper-core.mjs:26-34 (anotherTable) and counter.mjs:330-335,953-961 (saved-table replay comparing alternative equal-group layouts for the same total); and mt_fLOkq-HfPB (Using objects to model real problems) via dist/world/content/supper.json:37-48, supper-core.mjs:44-72, and counter.mjs:651-666,731-741 (modeling sharing orders with six movable puffs and adjustable plates). All 13 remaining topics in w10-m3 (7 advanced Geometry + 6 Mathematical Thinking) are unassigned in /world/.",
+    "Upstream Marble title/description mismatches flagged: mt_y-BuQAfw4B (\"Coordinates\") covers geometric similarity and enlargements by scale factor; mt_ZrsqGVG-Wt (\"Understanding angles\") covers ruler-and-compass geometric constructions; mt_1VmTUxBrNd (\"Types of angles\") covers the Pythagorean Theorem (a^2 + b^2 = c^2).",
+    "Capstone geometry topics (congruence, transversals, circles, similarity, compass constructions, Pythagorean theorem, basic trigonometry) belong in Act VI Library geometry packs."
+  ],
+  "rows": [
+    {
+      "topic_id": "mt_167X6Ax8P7",
+      "name": "Angles in triangles (age 12+)",
+      "place": null,
+      "character": "Lucie and Bobbin",
+      "family": "M5-IV",
+      "fit": 0,
+      "hard": [
+        "mt_Jf8xcX4UTq",
+        "mt_WtIFJSCQIT"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop teaches triangle congruence criteria (SSS, SAS, ASA, RHS/HL) or standard triangle ABC labeling.",
+      "reuse": "Unassigned. Triangle congruence proofs belong in Act VI Library geometry (hard prerequisites mt_Jf8xcX4UTq and mt_WtIFJSCQIT are unassigned).",
+      "source": "dist/world/ribbon-core.mjs, dist/world/counter.mjs, dist/world/content/ribbons.json, dist/world/ribbon-box-core.mjs, dist/world/mill.mjs, dist/world/clockwork-core.mjs, dist/broad-content.mjs, dist/cartographer-ui.mjs, factory/out/investigate/world-coverage-audit.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could an Act VI bridge-truss checker test which three-measurement clues guarantee congruent triangles (and why SSA does not guarantee congruence in general)?"
+    },
+    {
+      "topic_id": "mt_H_pNJ3ZI_S",
+      "name": "Angles with parallel lines",
+      "place": null,
+      "character": "Bobbin",
+      "family": "M5-III",
+      "fit": 0,
+      "hard": [
+        "mt_tedML_iu4Y"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop explores corresponding, alternate interior, and co-interior angles formed by parallel lines cut by a transversal.",
+      "reuse": "Unassigned. Parallel-line transversal angles belong in Act VI Library geometry (hard prerequisite mt_tedML_iu4Y is unassigned).",
+      "source": "dist/world/ribbon-core.mjs, dist/world/counter.mjs, dist/world/content/ribbons.json, dist/world/ribbon-box-core.mjs, dist/world/mill.mjs, dist/world/clockwork-core.mjs, dist/broad-content.mjs, dist/cartographer-ui.mjs, factory/out/investigate/world-coverage-audit.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could diagonal bracing across parallel fence rails anchor corresponding and alternate interior angles visually?"
+    },
+    {
+      "topic_id": "mt_svFa6_mjO_",
+      "name": "Circles: Circumference & Area",
+      "place": null,
+      "character": "Bobbin",
+      "family": "M5-V",
+      "fit": 0,
+      "hard": [
+        "mt_tAJH5BrpOx",
+        "mt_xq3YHZ2zeR"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop calculates circle circumference (C = pi*d) or area (A = pi*r^2) or solves composite circular-part problems.",
+      "reuse": "Unassigned. Circle circumference and area belong in Act VI Library geometry (hard prerequisites mt_tAJH5BrpOx and mt_xq3YHZ2zeR are unassigned).",
+      "source": "dist/world/ribbon-core.mjs, dist/world/counter.mjs, dist/world/content/ribbons.json, dist/world/ribbon-box-core.mjs, dist/world/mill.mjs, dist/world/clockwork-core.mjs, dist/broad-content.mjs, dist/cartographer-ui.mjs, factory/out/investigate/world-coverage-audit.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could measuring Brook mill’s waterwheel rim vs. diameter estimate pi before applying C = pi*d and A = pi*r^2?"
+    },
+    {
+      "topic_id": "mt_y-BuQAfw4B",
+      "name": "Coordinates (age 12+)",
+      "place": null,
+      "character": "Bobbin and Lucie",
+      "family": "M5-IV",
+      "fit": 0,
+      "hard": [
+        "mt_2OtRUM_0zW",
+        "mt_K0Y15w48SY"
+      ],
+      "soft": [
+        "mt_XWSGuFW7It"
+      ],
+      "action": "No suitable walking-world player action: Marble’s pinned description covers geometric similarity and constructing enlargements by scale factor and center; no stop covers similarity.",
+      "reuse": "Unassigned. Similarity and scale-factor enlargements belong in Act VI Library geometry (hard prerequisites mt_2OtRUM_0zW and mt_K0Y15w48SY are unassigned; note Marble’s title mismatches its similarity description).",
+      "source": "dist/world/ribbon-core.mjs, dist/world/counter.mjs, dist/world/content/ribbons.json, dist/world/ribbon-box-core.mjs, dist/world/mill.mjs, dist/world/clockwork-core.mjs, dist/broad-content.mjs, dist/cartographer-ui.mjs, factory/out/investigate/world-coverage-audit.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could enlarging a map emblem from a projection center on a coordinate grid connect similarity to scale factors?"
+    },
+    {
+      "topic_id": "mt_ZrsqGVG-Wt",
+      "name": "Understanding angles (age 12+)",
+      "place": null,
+      "character": "Bobbin",
+      "family": "M5-IV",
+      "fit": 0,
+      "hard": [
+        "mt_Jf8xcX4UTq"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: Marble’s pinned description covers ruler-and-compass constructions (perpendicular bisector, perpendicular through a point, angle bisector); no stop offers compass constructions.",
+      "reuse": "Unassigned. Ruler-and-compass constructions belong in Act VI Library drafting tools plus paper practice (hard prerequisite mt_Jf8xcX4UTq is unassigned).",
+      "source": "dist/world/ribbon-core.mjs, dist/world/counter.mjs, dist/world/content/ribbons.json, dist/world/ribbon-box-core.mjs, dist/world/mill.mjs, dist/world/clockwork-core.mjs, dist/broad-content.mjs, dist/cartographer-ui.mjs, factory/out/investigate/world-coverage-audit.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could a virtual compass-and-straightedge workbench let learners construct perpendicular and angle bisectors step by step?"
+    },
+    {
+      "topic_id": "mt_1VmTUxBrNd",
+      "name": "Types of angles (age 13+)",
+      "place": null,
+      "character": "Bobbin and Lucie",
+      "family": "M5-V",
+      "fit": 0,
+      "hard": [
+        "mt_J03RFlVdas"
+      ],
+      "soft": [
+        "mt_3qrCtdoVAU"
+      ],
+      "action": "No suitable walking-world player action: Marble’s pinned description covers applying the Pythagorean Theorem (a^2 + b^2 = c^2) in right-triangle and coordinate contexts; no stop covers it.",
+      "reuse": "Unassigned. The Pythagorean Theorem belongs in Act VI Library geometry (hard prerequisite mt_J03RFlVdas is unassigned; note Marble’s title mismatches its Pythagorean description).",
+      "source": "dist/world/ribbon-core.mjs, dist/world/counter.mjs, dist/world/content/ribbons.json, dist/world/ribbon-box-core.mjs, dist/world/mill.mjs, dist/world/clockwork-core.mjs, dist/broad-content.mjs, dist/cartographer-ui.mjs, factory/out/investigate/world-coverage-audit.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could sizing a diagonal gate brace or measuring straight-line distance across Willowbank lake apply a^2 + b^2 = c^2?"
+    },
+    {
+      "topic_id": "mt_KB_Czd7RQH",
+      "name": "Trigonometry basics",
+      "place": null,
+      "character": "Bobbin and Lucie",
+      "family": "M5-VI",
+      "fit": 0,
+      "hard": [
+        "mt_1VmTUxBrNd",
+        "mt_3qrCtdoVAU"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop uses sin, cos, and tan trigonometric ratios in right triangles to find unknown sides and angles.",
+      "reuse": "Unassigned. Right-triangle trigonometry belongs in Act VI Library geometry (hard prerequisites mt_1VmTUxBrNd and mt_3qrCtdoVAU are unassigned).",
+      "source": "dist/world/ribbon-core.mjs, dist/world/counter.mjs, dist/world/content/ribbons.json, dist/world/ribbon-box-core.mjs, dist/world/mill.mjs, dist/world/clockwork-core.mjs, dist/broad-content.mjs, dist/cartographer-ui.mjs, factory/out/investigate/world-coverage-audit.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could estimating tall-oak height from ground distance and sight-line angle introduce tan/sin/cos in Act VI?"
+    },
+    {
+      "topic_id": "mt_RFeVlw0QvX",
+      "name": "Finding efficient methods",
+      "place": null,
+      "character": "Pip and Bobbin",
+      "family": "M7-I",
+      "fit": 0,
+      "hard": [],
+      "soft": [
+        "mt_nvdpxAJTBG",
+        "mt_sYpKWbq5ra"
+      ],
+      "action": "No suitable walking-world player action: no stop explicitly invites the player to notice a repeated calculation pattern and use it to count faster or predict a result.",
+      "reuse": "Unassigned. Noticing repeated calculation shortcuts is absent in /world/.",
+      "source": "dist/world/supper-core.mjs, dist/world/content/supper.json, dist/world/counter.mjs, dist/world/orchard.mjs, dist/world/mill.mjs, dist/world/jug.mjs, dist/world/ribbon-core.mjs, dist/whole-batches-ui.mjs, dist/parcel-packing-ui.mjs, factory/out/investigate/world-coverage-audit.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could a repeating stamp-sheet or crate-stack check ask players to predict the next total without recounting from 1?"
+    },
+    {
+      "topic_id": "mt_20WfHhnL39",
+      "name": "Hands-On Problem Solving",
+      "place": null,
+      "character": "Pip",
+      "family": "M7-I",
+      "fit": 0,
+      "hard": [],
+      "soft": [
+        "mt_yqAL6O5i_v"
+      ],
+      "action": "No suitable walking-world player action: live stops supply one fixed prop per scene rather than letting the player choose among familiar concrete tools (counters, fingers, ten frames) to solve a problem.",
+      "reuse": "Unassigned. Choosing concrete math tools freely is absent in /world/.",
+      "source": "dist/world/supper-core.mjs, dist/world/content/supper.json, dist/world/counter.mjs, dist/world/orchard.mjs, dist/world/mill.mjs, dist/world/jug.mjs, dist/world/ribbon-core.mjs, dist/whole-batches-ui.mjs, dist/parcel-packing-ui.mjs, factory/out/investigate/world-coverage-audit.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could an open farm/cafe math tray offer a ten-frame, number path, or coin bowl and let the player pick their own tool?"
+    },
+    {
+      "topic_id": "mt_WkKkb7W9Qd",
+      "name": "Making Sense of Problems",
+      "place": null,
+      "character": "Pip and Dot",
+      "family": "M7-I",
+      "fit": 0,
+      "hard": [],
+      "soft": [
+        "mt_8dstvf-KKb",
+        "mt_OvyoRo47K-",
+        "mt_S4G6GLKr1-",
+        "mt_dmNvjroCPT",
+        "mt_mLPEMpYb_R"
+      ],
+      "action": "No suitable walking-world player action: no stop asks the player to restate what a problem asks, pick a representation, and explain a pathway to the solution.",
+      "reuse": "Unassigned. Explicit problem-sensemaking and pathway explanation are absent in /world/.",
+      "source": "dist/world/supper-core.mjs, dist/world/content/supper.json, dist/world/counter.mjs, dist/world/orchard.mjs, dist/world/mill.mjs, dist/world/jug.mjs, dist/world/ribbon-core.mjs, dist/whole-batches-ui.mjs, dist/parcel-packing-ui.mjs, factory/out/investigate/world-coverage-audit.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could a two-step \"what are we finding?\" prompt before an errand build sense-making habits without heavy text?"
+    },
+    {
+      "topic_id": "mt_IM1G_7QzTa",
+      "name": "Real-World to Maths Connections",
+      "place": "cafe",
+      "character": "Ember",
+      "family": "M7-I",
+      "fit": 1,
+      "hard": [],
+      "soft": [
+        "mt_PgsHGYJMH-",
+        "mt_yJmvUCCym7"
+      ],
+      "action": "Live in dist/world/counter.mjs:148-157,359-364 at cafe: the player translates a spoken supper order into concrete plate arrangements and sees the corresponding repeated-addition and multiplication representations.",
+      "reuse": "Partial fit only: maps a small equal-groups cafe scenario onto plates and symbolic repeated addition/multiplication, without general two-way translation across drawings, tables, or bar models.",
+      "source": "dist/world/supper-core.mjs, dist/world/content/supper.json, dist/world/counter.mjs, dist/world/orchard.mjs, dist/world/mill.mjs, dist/world/jug.mjs, dist/world/ribbon-core.mjs, dist/whole-batches-ui.mjs, dist/parcel-packing-ui.mjs, factory/out/investigate/world-coverage-audit.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could adding a bar-model view beside Ember’s plates extend cafe’s representation bridge?"
+    },
+    {
+      "topic_id": "mt_uG2mjHFOlO",
+      "name": "Spotting mathematical patterns",
+      "place": "cafe",
+      "character": "Ember",
+      "family": "M7-I",
+      "fit": 1,
+      "hard": [],
+      "soft": [
+        "mt_OvyoRo47K-",
+        "mt_xmmgAzxe5j"
+      ],
+      "action": "Live in dist/world/supper-core.mjs:26-34 (anotherTable) and counter.mjs:330-335,953-961 at cafe: via saved-table replay, Ember offers an alternative table with the same total (preferring swapped factors such as 2 plates of 3 vs. 3 plates of 2, or another equal-product layout like 4 x 1 for 2 x 2).",
+      "reuse": "Partial fit only: demonstrates equal-product table rearrangement on saved-table replay (1-4 plates x 1-5 puffs), without covering addition commutativity or broader numerical pattern spotting.",
+      "source": "dist/world/supper-core.mjs, dist/world/content/supper.json, dist/world/counter.mjs, dist/world/orchard.mjs, dist/world/mill.mjs, dist/world/jug.mjs, dist/world/ribbon-core.mjs, dist/whole-batches-ui.mjs, dist/parcel-packing-ui.mjs, factory/out/investigate/world-coverage-audit.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could adding a side-by-side comparison asking why both supper tables used the exact same number of puffs deepen pattern noticing?"
+    },
+    {
+      "topic_id": "mt_fLOkq-HfPB",
+      "name": "Using objects to model real problems",
+      "place": "cafe",
+      "character": "Ember",
+      "family": "M7-I",
+      "fit": 1,
+      "hard": [],
+      "soft": [
+        "mt_xppl18avyY",
+        "mt_yJmvUCCym7"
+      ],
+      "action": "Live in dist/world/content/supper.json:37-48, dist/world/supper-core.mjs:44-72, and dist/world/counter.mjs:651-666,731-741 at cafe: Ember’s order asks the player to model two sharing problems concretely with six movable puffs and adjustable plates.",
+      "reuse": "Partial fit only: models two authored equal-sharing situations using movable puffs and plates, without broader free-choice drawing or equation modeling across varied problem types.",
+      "source": "dist/world/supper-core.mjs, dist/world/content/supper.json, dist/world/counter.mjs, dist/world/orchard.mjs, dist/world/mill.mjs, dist/world/jug.mjs, dist/world/ribbon-core.mjs, dist/whole-batches-ui.mjs, dist/parcel-packing-ui.mjs, factory/out/investigate/world-coverage-audit.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could an open cafe-order sketchbook let players model fresh sharing and combining stories with puffs or coins?"
+    },
+    {
+      "topic_id": "mt_f67qGDhyfi",
+      "name": "Connecting maths to real life",
+      "place": null,
+      "character": "Pip and Bobbin",
+      "family": "M7-II",
+      "fit": 0,
+      "hard": [
+        "mt_fLOkq-HfPB"
+      ],
+      "soft": [
+        "mt_1VSfm9yiLn",
+        "mt_3JgrHY221M"
+      ],
+      "action": "No suitable walking-world player action: no stop asks the player to represent a real-world problem with a bar model/number sentence and interpret the computed answer back in context.",
+      "reuse": "Unassigned in /world/. Modeling with bar diagrams and contextual answer interpretation is absent in /world/ (hard prerequisite mt_fLOkq-HfPB has a partial fit at cafe).",
+      "source": "dist/world/supper-core.mjs, dist/world/content/supper.json, dist/world/counter.mjs, dist/world/orchard.mjs, dist/world/mill.mjs, dist/world/jug.mjs, dist/world/ribbon-core.mjs, dist/whole-batches-ui.mjs, dist/parcel-packing-ui.mjs, factory/out/investigate/world-coverage-audit.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could a ferry-passenger capacity puzzle ask players to interpret what a leftover number means for the real boat?"
+    },
+    {
+      "topic_id": "mt_EBYGhd8X3x",
+      "name": "Connecting Representations",
+      "place": null,
+      "character": "Bobbin and Lucie",
+      "family": "M7-II",
+      "fit": 0,
+      "hard": [
+        "mt_IM1G_7QzTa"
+      ],
+      "soft": [
+        "mt_8RmpkDxT9L",
+        "mt_ehGS_uVSJv"
+      ],
+      "action": "No suitable walking-world player action: no stop asks the player to explain how a story, drawing, and number sentence correspond piece by piece.",
+      "reuse": "Unassigned in /world/. Connecting representations explicitly is absent in /world/ (hard prerequisite mt_IM1G_7QzTa has a partial fit at cafe).",
+      "source": "dist/world/supper-core.mjs, dist/world/content/supper.json, dist/world/counter.mjs, dist/world/orchard.mjs, dist/world/mill.mjs, dist/world/jug.mjs, dist/world/ribbon-core.mjs, dist/whole-batches-ui.mjs, dist/parcel-packing-ui.mjs, factory/out/investigate/world-coverage-audit.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could tapping each number in an equation to highlight the matching part of a farm picture train representation linking?"
+    },
+    {
+      "topic_id": "mt_fZTn0W_iZR",
+      "name": "Generalising Patterns",
+      "place": null,
+      "character": "Bobbin",
+      "family": "M7-II",
+      "fit": 0,
+      "hard": [
+        "mt_RFeVlw0QvX"
+      ],
+      "soft": [
+        "mt_kw7xmp68rU",
+        "mt_m1W6nTQJ2b"
+      ],
+      "action": "No suitable walking-world player action: no stop asks the player to generalize a calculation pattern or write a rule predicting later sequence terms.",
+      "reuse": "Unassigned. Generalizing calculation patterns and sequence rules is absent in /world/ (hard prerequisite mt_RFeVlw0QvX is unassigned).",
+      "source": "dist/world/supper-core.mjs, dist/world/content/supper.json, dist/world/counter.mjs, dist/world/orchard.mjs, dist/world/mill.mjs, dist/world/jug.mjs, dist/world/ribbon-core.mjs, dist/whole-batches-ui.mjs, dist/parcel-packing-ui.mjs, factory/out/investigate/world-coverage-audit.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could a stepping-stone bridge sequence ask players to state the rule and predict the 10th step?"
+    }
+  ]
+}

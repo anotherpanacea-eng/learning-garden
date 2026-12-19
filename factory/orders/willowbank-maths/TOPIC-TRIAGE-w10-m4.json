@@ -1,0 +1,53 @@
+{
+  "id": "TOPIC-TRIAGE-w10-m4",
+  "type": "TOPIC-TRIAGE",
+  "tier": "A",
+  "batch": "willowbank-maths",
+  "inputs": {
+    "pins": {
+      "main": "97e1a0ce87b039a7d97110b8d0218e3658389365",
+      "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+    },
+    "files": [
+      "curriculum/six-act-topic-plan.csv",
+      "curriculum/marble/dependencies.json",
+      "curriculum/topic-coverage.csv",
+      "factory/lesson-brief.md",
+      "factory/packs.json",
+      "docs/six-act-strands.md",
+      "dist/world/clockwork-core.mjs",
+      "dist/world/ribbon-core.mjs"
+    ],
+    "topic_ids": [
+      "mt_O_UOTiMvT_",
+      "mt_zMEvtigoM3",
+      "mt_DW2D1c0fKx",
+      "mt_mQcWGh02no",
+      "mt_2jbUekyTu4",
+      "mt_RKeheOL9uo",
+      "mt_FAXjFkgG6X",
+      "mt_dXq9VWm31W",
+      "mt_HY8Yycu_rz",
+      "mt_iQYPw8bMfN",
+      "mt_d-WZC2OyMB",
+      "mt_3VmBdlAeOZ",
+      "mt_mywsN77hGZ",
+      "mt_K3R0yaHVcx",
+      "mt_SmghasIvbT",
+      "mt_aivrWs6jrS"
+    ],
+    "seat": "Neon High",
+    "brief": "LG-100 candidate review. Mathematical Thinking (16). Offer two plans with the same result. Ask what would break one plan and let the player test it. These are prompts to test. Leave weak fits unassigned. Look up the original pack reviews and actual game action for each ID."
+  },
+  "output": "factory/out/topic-triage/w10-m4.json",
+  "checks": [
+    "Recheck current main, active work and exact IDs before claiming files. Match names and direct hard and soft edges, then trace all hard ancestors.",
+    "Describe an observed action, a gap and a different use. Check the Library separately. Cite a file or state what evidence is missing."
+  ],
+  "accept": "Distinct IDs, honest world fit, evidence, proposed act family and unresolved prerequisites. Recheck earlier rows that depend on these topics.",
+  "forbid": [
+    "Grade gates, inferred mastery or new credit",
+    "Runtime, save, atlas or deployment changes",
+    "Invented observations or copying research prose"
+  ]
+}
