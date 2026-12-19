@@ -51,6 +51,7 @@ function pour() {
       const difference = [!run.sameStart && 'starting water', !run.sameRain && 'rain'].filter(Boolean).join(' and ');
       const verdict = !run.fair ? `Match the ${difference} to test the cover. Change either tray.` :
         +v.bareRain === 0 ? 'No rain fell. Try a shower before testing Pip’s bet.' :
+        run.tie && !run.bare.runoffNew ? 'A fair tie! Neither spilled. Can you make a tie where both spill?' :
         run.tie ? 'A fair tie! That settles “always” for these trays.' :
           'Fair test. Reeds spilled less this time. Can you make a tie?';
       return record('Bare', run.bare) + record('Reeds', run.reeds) +

@@ -89,6 +89,8 @@ def trays(page, job):
     assert check(job) != fair
     choose(job, bareRain=0, guess='more')
     assert check(job) != different
+    choose(job, bareRain=1, reedsRain=1, guess='same')
+    assert 'both spill' in check(job)
 
 
 def headlines(page, job):

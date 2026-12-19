@@ -23,7 +23,7 @@
 #act-five [data-return] .task label { justify-content: space-between; margin: .5rem 0; }
 #act-five [data-return] input { width: 1.3rem; height: 1.3rem; accent-color: #18574e; }
 #act-five [data-return] select {
-  min-height: 44px; min-width: 0; max-width: 100%;
+  height: max(46px, 2.7em); min-width: 44px; max-width: 100%;
   font: inherit; color: #143f38; background: #fffef5;
   border: 2px solid #276458; border-radius: .6rem; padding: .3rem;
 }
