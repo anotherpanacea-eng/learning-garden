@@ -106,7 +106,7 @@ export const actThreeDescriptor = Object.freeze({
   },
 });
 
-export function attachActThree(scene, round, farms, refresh, audio, onReturnToKeeper, handback, ford) {
+export function attachActThree(scene, round, farms, refresh, audio, onReturnToKeeper, handback, ford, nextAct) {
   const url = new URL('./content/act-three.json', import.meta.url);
   let loadedContent = null;
   const preload = readContent(url).then(data => {
@@ -204,7 +204,8 @@ export function attachActThree(scene, round, farms, refresh, audio, onReturnToKe
               ? `<blockquote>${escapeHtml(pageData.quote)}</blockquote><p>${escapeHtml(pageData.after)}</p>`
               : pageData.paragraphs.map(p => `<p>${escapeHtml(p)}</p>`).join('')}
           </div>
-          <p>${escapeHtml(content.page.note)}</p>
+          <p>Hollis was the Keeper.</p>
+          <button type="button" id="act3-next" class="act3-primary">${round.story.acts.IV?.started ? 'Revisit Page 4' : 'Continue · Page 4'}</button>
         </section>
       ` : `
         <section class="act3-card">
@@ -288,6 +289,12 @@ export function attachActThree(scene, round, farms, refresh, audio, onReturnToKe
     const btn = event.target.closest('button');
     if (!btn) return;
     if (btn.id === 'act3-panel-close') return close(true);
+    if (btn.id === 'act3-next') {
+      const trigger = opener;
+      close(false);
+      nextAct(trigger);
+      return;
+    }
     if (btn.id === 'act3-back-keeper') {
       close(false);
       onReturnToKeeper?.();
