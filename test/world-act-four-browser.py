@@ -126,6 +126,12 @@ def play(page, origin):
         click('#a4-keep-plan')
         click('#a4-end')
         expect(page.locator('#act-four')).to_contain_text('Pip says' if i == 1 else 'librarian says')
+        if i == 1:
+            # A later tray offer cannot change who spoke at the meeting.
+            click('#a4-back')
+            investigate(page, 'orchard')
+            click('#a4-replay')
+            expect(page.locator('#act-four')).to_contain_text('Pip says')
         resume(name)
         assert record(i)['ended'] and record(i)['plan'] == plan
     for i, name, value in [(3, 'Frog', 'future'), (4, 'Moon', 7)]:

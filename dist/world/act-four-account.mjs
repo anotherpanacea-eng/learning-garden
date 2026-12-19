@@ -122,9 +122,18 @@ export function mountAccount({root, content, rows, complete}) {
         ? 'The brook flooded while the Sponge was still there. What else could have made it rise?'
         : 'It came after the drainage. How hard did it rain that year? Nuria counted storms, but a count can’t tell us their strength.';
     } else {
-      reason = earlier
-        ? 'Even with the Sponge, the brook could flood. But the earlier marks are lower. Could the marsh have held some water back?'
-        : 'The water rose higher than either early mark. Without the marsh, could more water have reached the mill at once?';
+      const highBefore = Math.max(...rows.filter(([y]) => y < 22).map(([, cm]) => cm));
+      const highAfter = Math.max(...rows.filter(([y]) => y > 22).map(([, cm]) => cm));
+      const mark = rows.find(([y]) => y === year)[1];
+      if (earlier) {
+        reason = highAfter > mark
+          ? 'The brook flooded even with the Sponge. A later mark is higher. Could the marsh have held some water back?'
+          : 'The brook could flood even with the Sponge. Could it still have slowed some of the water?';
+      } else {
+        reason = mark > highBefore
+          ? 'The water rose higher than any early mark. Without the marsh, could more water have reached the mill at once?'
+          : 'This mark is no higher than the highest early one. How might we test the two surfaces with the same rain?';
+      }
     }
     reply.textContent = `Year ${year}. ${reason} Pip tips the hat. “What if we tried the same rain on two bits of ground?”`;
   }

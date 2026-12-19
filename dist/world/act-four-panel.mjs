@@ -128,7 +128,8 @@ export function attachActFour(scene, round, farms, refresh, audio, keeper) {
       submit = button(foot, 'offer', offer, () => {
         if (submit.disabled || !dialog.open || !root.isConnected) return;
         if (!apply(offerChapter(round.story, 'IV', code))) return;
-        if (code !== 'gazette') {
+        // An extra exhibit can join the book, never the meeting that already happened.
+        if (!view().ended && code !== 'gazette') {
           round.visitWork ??= {};
           round.visitWork[code === 'orchard' ? 'suppliedTray' : 'ledgerRainCompare'] = true;
         }
