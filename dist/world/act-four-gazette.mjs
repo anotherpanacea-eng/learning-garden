@@ -1,6 +1,7 @@
 import {classifyEvidenceCards} from './act-four-core.mjs';
+import {mountCaption} from './headline.mjs';
 
-export function mountGazette({root, content, complete}) {
+export function mountGazette({root, content, story, complete}) {
   root.innerHTML = `
     <div class="a4-paper">
       <strong>The Willowbank Gazette</strong>
@@ -9,10 +10,12 @@ export function mountGazette({root, content, complete}) {
     <p>Pip reads the headlines. Then he tries them the other way round. “Which one goes with the photo?”</p>
     <p>“Neither,” says the librarian. “This is a real flood in Paris. It can’t settle our argument about Willowbank.”</p>
     <div class="a4-box a4-exhibit">
+      <div id="a4-photo-desk">
       <figure>
         <img id="a4-photo" alt="Floodwater along a row of buildings. Boats float beside them. On the left, wooden boards cross to form a railing. A person leans from an upstairs window.">
         <figcaption>Quai des Grands-Augustins, Paris, 1910<br>Paris Musées / Musée Carnavalet – Histoire de Paris · PH8646 · CC0</figcaption>
       </figure>
+      </div>
       <div>
         <p>Make a label for the library window. Pick the two things you can see. Tap again to take a strip off.</p>
         <details id="a4-example">
@@ -35,6 +38,7 @@ export function mountGazette({root, content, complete}) {
   const get = id => root.querySelector('#a4-' + id);
   root.querySelectorAll('.a4-paper b').forEach((b, i) => { b.textContent = content.headlines[i]; });
   get('photo').src = new URL('./art/archive-paris-1910-ph8646.jpg', import.meta.url);
+  mountCaption(get('photo-desk'), story?.reading);
   const chosen = new Set();
   const note = get('label-note');
   const label = get('label');

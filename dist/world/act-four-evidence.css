@@ -91,3 +91,40 @@
 #act-four #a4-strips { display: grid; gap: 6px; }
 #act-four #a4-strips button { text-align: left; }
 #act-four #a4-strips button[aria-pressed="true"]::before { content: '✓ '; }
+
+/* Keep this small practice desk inside the existing chapter and project. */
+:is(#act-four, #act-five) .headline {
+  background: #fff9e9;
+  border: 2px solid #99582f;
+  border-radius: 12px;
+  padding: 0 8px;
+  margin-block: 10px;
+  color: #392819;
+}
+:is(#act-four, #act-five) .headline summary {
+  padding: 10px 2px;
+  cursor: pointer;
+  color: #17524c;
+  font-weight: bold;
+  min-height: 44px;
+}
+.headline [role=group]:not([hidden]) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-block: 8px;
+}
+.headline [role=group] button { flex: auto; }
+.headline button[aria-pressed=true]::before { content: '✓ '; }
+:is(#act-four, #act-five) .headline-proof {
+  font: bold 1.2rem/1.35 Georgia, serif;
+  background: white;
+  padding: 10px 5px;
+  border-block: 3px double #743e25;
+}
+.headline [role=status]:not(:empty) {
+  scroll-margin-block: 10px;
+  padding: 8px;
+  background: #e4f2da;
+  color: #153f36;
+}

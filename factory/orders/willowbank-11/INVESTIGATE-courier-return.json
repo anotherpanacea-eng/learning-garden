@@ -1,0 +1,33 @@
+{
+  "id": "INVESTIGATE-courier-return",
+  "type": "INVESTIGATE",
+  "tier": "A",
+  "batch": "willowbank-11",
+  "inputs": {
+    "pins": {
+      "main": "78402b3513a500fcd1a06fe21e4ceebd6ff17445",
+      "spec": "7af86847fd729a319675a8c1a3d870791848c615",
+      "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+    },
+    "card": "LG-134",
+    "seat": "Codex paper design, Neon High critique",
+    "files": [
+      "factory/lesson-brief.md",
+      "docs/specs/666-learning-in-the-world.md",
+      "dist/world/high-ford-core.mjs",
+      "dist/world/act-five-paths.mjs"
+    ],
+    "brief": "LG-134 · Prepare a neutral observation guide only. No build until an independent muted High Ford walk and a voluntary return have been observed. Leave direct travel available."
+  },
+  "output": "Adult observation sheet. Record only anonymized behavior, including no opportunity to observe.",
+  "checks": [
+    "Separate a guided trip, a spontaneous walk back and an unprompted later visit.",
+    "After observation, assess landmarks and turns from the far bank before asking anyone to shorten a route. If direction is hidden, stop.",
+    "Check the source actions and hard prerequisites. Leave unobserved outcomes open."
+  ],
+  "accept": "Legible paper material only. Keep observation and build decisions on the linked Fleet card.",
+  "forbid": [
+    "Curriculum credit, age labels or new save fields",
+    "Shipping a game change or inventing a playtest result"
+  ]
+}

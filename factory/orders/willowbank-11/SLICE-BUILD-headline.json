@@ -1,0 +1,33 @@
+{
+  "id": "SLICE-BUILD-headline",
+  "type": "SLICE-BUILD",
+  "tier": "A",
+  "batch": "willowbank-11",
+  "inputs": {
+    "pins": {
+      "main": "78402b3513a500fcd1a06fe21e4ceebd6ff17445",
+      "spec": "7af86847fd729a319675a8c1a3d870791848c615",
+      "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+    },
+    "card": "LG-131",
+    "seat": "Codex implementation, independent Claude review",
+    "files": [
+      "factory/lesson-brief.md",
+      "docs/specs/697-ferry-and-gazette.md",
+      "dist/world/act-four-gazette.mjs",
+      "dist/world/act-five-paths.mjs"
+    ],
+    "brief": "LG-131 · Rework a claim about the duration of rain in the Paris archive. Give the Gazette a conflicting eyewitness report on a different subject."
+  },
+  "output": "Two editable drafts, evidence-specific feedback and browser journeys in the shared 697 PR.",
+  "checks": [
+    "Accept a visible fact or open question. Separate a possible week of rain from evidence of its duration.",
+    "Correct a misattribution. Accept an accurate attribution or seek another witness. Preserve the existing exhibit and project choices.",
+    "Check silent play, independent support changes, keyboard, touch, narrow view, temporary play and offline reopen."
+  ],
+  "accept": "Independent clearance on the combined head and release checks from AGENTS.md.",
+  "forbid": [
+    "Curriculum credit, age labels or new save fields",
+    "Changing the original offers or project conditions"
+  ]
+}
