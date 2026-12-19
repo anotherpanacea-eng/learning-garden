@@ -139,6 +139,74 @@ def touch(cdp, stage, *points):
              'touchPoints': [{'x': x, 'y': y, 'id': identifier} for identifier, x, y in points]})
 
 
+def recover_touch(browser, origin):
+    # A browser gesture can take the contacts away from the walking surface.
+    page = browser.new_page(viewport={'width': 820, 'height': 1180}, is_mobile=True,
+                            has_touch=True, service_workers='block')
+    page.set_default_timeout(5000)
+    errors = []
+    page.on('pageerror', lambda error: errors.append(str(error)))
+    page.goto(origin + '/world/')
+    start_visit(page)
+    cdp = page.context.new_cdp_session(page)
+    x, y = thumb_center(page)
+    before = position(page)
+    touch(cdp, 'touchStart', (0, x + 24, y))
+    wait_for_motion(page, before)
+    # Release the real browser capture, but hide the end notifications from the game.
+    page.evaluate("""() => {
+      window.missingEnd = new AbortController();
+      for (const type of ['pointerup', 'pointercancel', 'lostpointercapture']) {
+        window.addEventListener(type, e => e.stopImmediatePropagation(),
+          {capture: true, signal: missingEnd.signal});
+      }
+    }""")
+    touch(cdp, 'touchCancel')
+    page.evaluate('missingEnd.abort()')
+    page.wait_for_function("() => !document.querySelector('#knob').style.transform")
+    assert_still(page)
+    before = position(page)
+    touch(cdp, 'touchStart', (0, x - 24, y))
+    wait_for_motion(page, before)
+    touch(cdp, 'touchEnd')
+    assert position(page)[0] < before[0], 'fresh touch did not steer'
+    assert_still(page)
+
+    # Lifting two fingers must not turn the first contact into a walk.
+    touch(cdp, 'touchStart', (0, 520, 580))
+    touch(cdp, 'touchStart', (0, 520, 580), (1, 300, 580))
+    touch(cdp, 'touchMove', (0, 520, 580), (1, 200, 580))
+    touch(cdp, 'touchEnd')
+    assert_still(page)
+    assert page.evaluate('visualViewport.scale') == 1
+
+    # Pinching on a reading panel is allowed. If the viewport does zoom
+    # during a press, let the player zoom out even over the game.
+    def allows_gesture(selector):
+        return page.locator(selector).evaluate("""el => el.dispatchEvent(
+          new Event('gesturestart', {bubbles: true, cancelable: true}))""")
+
+    assert allows_gesture('#header-buttons details p')
+    assert allows_gesture('#grown-up-panel')
+    assert not allows_gesture('#field-actions')
+    before = position(page)
+    touch(cdp, 'touchStart', (0, x + 24, y))
+    wait_for_motion(page, before)
+    cdp.send('Emulation.setPageScaleFactor', {'pageScaleFactor': 1.5})
+    page.wait_for_function("() => !document.querySelector('#knob').style.transform")
+    assert_still(page)
+    touch(cdp, 'touchEnd')
+    assert allows_gesture('#game canvas')
+    assert page.locator('#game canvas').evaluate("el => getComputedStyle(el).touchAction !== 'none'")
+    cdp.send('Emulation.setPageScaleFactor', {'pageScaleFactor': 1})
+    page.wait_for_function("() => getComputedStyle(document.querySelector('#game canvas')).touchAction === 'none'")
+    tap_visible(page, 360, 360)
+    wait_for_position(page, 360, 360)
+    assert not errors, errors
+    page.context.close()
+    print('Tablet: lost release, two fingers, zoom recovery and fresh controls passed.')
+
+
 def walk_landscape(page, context, origin, server):
     url = origin + '/world/'
     server.prototype = True
@@ -354,6 +422,7 @@ def main():
         options = {'executable_path': chrome} if chrome else {'channel': 'chromium'}
         try:
             with pw.chromium.launch(args=['--enable-unsafe-swiftshader'], **options) as browser:
+                recover_touch(browser, origin)
                 context = browser.new_context(viewport={'width': 1024, 'height': 768}, service_workers='block', has_touch=True)
                 page = context.new_page()
                 page.set_default_timeout(7000)

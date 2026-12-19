@@ -101,9 +101,10 @@ details[open] { padding-bottom: 10px; }
 #hear-guide { pointer-events: auto; }
 #hear-guide { flex: none; min-width: 44px; padding-inline: 8px; }
 
-main { position: absolute; inset: 0; overflow: hidden; background: #94ba77; touch-action: none; }
+main { position: absolute; inset: 0; overflow: hidden; background: #94ba77; }
+body:not(.walking-zoomed) :is(main, #game canvas, footer, #thumbstick, #header-buttons > button, #guide button, #visit-keep) { touch-action: none; }
 #game { position: absolute; inset: 0; }
-#game canvas { display: block; touch-action: none; }
+#game canvas { display: block; }
 #load-panel {
   position: absolute;
   inset: 0;
@@ -141,7 +142,6 @@ footer {
   border-radius: 50%;
   background: radial-gradient(circle, #67452736 44%, #fff4c999 46%, #f0c882ba 69%, #f4e8bf 70%);
   box-shadow: 0 2px 3px #5e471e6e;
-  touch-action: none;
   user-select: none;
   cursor: grab;
 }

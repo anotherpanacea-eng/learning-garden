@@ -150,8 +150,28 @@ class FarmScene extends Phaser.Scene {
     // A new press can interrupt a guided walk or a directed pickup.
     window.addEventListener('pointerdown', () => {
       if (this.route.at(-1)?.pickup || this.route.at(-1)?.guide) reset();
-      if (this.gesture?.direct || this.gesture?.guide) this.gesture.dragged = true;
+      // A second contact turns a pending map tap into a gesture, even
+      // when only the second finger moves.
+      if (this.gesture?.element === canvas) this.gesture.dragged = true;
     }, true);
+    // Safari can start a native gesture across two different controls.
+    // Leave reading panels alone and always allow a way back out of zoom.
+    const viewport = window.visualViewport;
+    if (viewport) {
+      let scale = viewport.scale;
+      document.body.classList.toggle('walking-zoomed', scale > 1);
+      viewport.addEventListener('resize', () => {
+        if (scale === viewport.scale) return;
+        scale = viewport.scale;
+        document.body.classList.toggle('walking-zoomed', scale > 1);
+        this.cancelPress();
+      });
+    }
+    document.addEventListener('gesturestart', e => {
+      if (viewport?.scale > 1 || !e.target.closest?.('#game, footer, #header-buttons > button, #guide button, #visit-keep')) return;
+      e.preventDefault();
+      if (this.gesture?.element === canvas) this.gesture.dragged = true;
+    }, {passive: false});
     controls.querySelector('details').addEventListener('toggle', e => {
       if (e.target.open && (this.route.at(-1)?.pickup || this.route.at(-1)?.guide)) reset();
     });
@@ -345,11 +365,11 @@ class FarmScene extends Phaser.Scene {
 
   press(e, element) {
     if (e.button !== 0 || (!e.isPrimary && element !== thumbstick)) return;
-    if (this.gesture) {
-      if (this.gesture.element === thumbstick || element !== thumbstick) return;
-      const previous = this.gesture;
-      this.gesture = null;
-      if (previous.element.hasPointerCapture(previous.id)) previous.element.releasePointerCapture(previous.id);
+    const previous = this.gesture;
+    if (previous) {
+      const stillHeld = previous.id !== e.pointerId && previous.element.hasPointerCapture(previous.id);
+      if (stillHeld && (previous.element === thumbstick || element !== thumbstick)) return;
+      this.cancelPress();
     }
     this.gesture = {id: e.pointerId, element, x: e.clientX, y: e.clientY, dragged: false};
     if (element !== thumbstick && e.isPrimary && !covered(e)) {
@@ -419,15 +439,19 @@ class FarmScene extends Phaser.Scene {
     knob.style.transform = '';
   }
 
+  cancelPress() {
+    const gesture = this.gesture;
+    this.gesture = null;
+    if (gesture?.element.hasPointerCapture(gesture.id)) gesture.element.releasePointerCapture(gesture.id);
+    this.resetStick();
+  }
+
   stopWalking() {
     this.cauldron?.interrupt();
     this.cauldron?.cancelDrag();
     this.keysHeld.clear();
     this.route = [];
-    const gesture = this.gesture;
-    this.gesture = null;
-    if (gesture?.element.hasPointerCapture(gesture.id)) gesture.element.releasePointerCapture(gesture.id);
-    this.resetStick();
+    this.cancelPress();
     this.clearTarget();
   }
 
@@ -490,6 +514,10 @@ class FarmScene extends Phaser.Scene {
   }
 
   moveHero(elapsed) {
+    // A system interruption can drop capture without delivering an end
+    // event. Stop on the next frame, even before another finger lands.
+    const held = this.gesture;
+    if (held && !held.element.hasPointerCapture(held.id)) this.cancelPress();
     let budget = WALK_SPEED * Math.min(elapsed, 90) / 1000;
     const x = Number(this.keysHeld.has('ArrowRight')) - Number(this.keysHeld.has('ArrowLeft'));
     const y = Number(this.keysHeld.has('ArrowDown')) - Number(this.keysHeld.has('ArrowUp'));
