@@ -174,6 +174,10 @@ def visit(page, origin):
     hit('[data-a5-bind=night-garden]')
     expect(page.locator('#a5-save')).to_have_text('Farm saved.')
     expect(page.locator('#a5-ending')).to_contain_text(paths[night]['limits'][-1]['text'])
+    # The last active table was the Sponge. The illustrated binding follows the kept page.
+    cover = page.locator('#a5-ending').get_by_role('img', name='Flowers beside a lantern')
+    expect(cover).to_be_visible()
+    fits(page)
     assert page.locator('#a5-season').inner_text() in content['seasons'].values()
     expected.update(ended=True, kept=night)
     assert record() == expected
@@ -188,6 +192,7 @@ def visit(page, origin):
     journal()
     expect(page.locator('#a5-ending')).to_be_visible()
     expect(page.locator('#a5-season')).to_be_hidden()
+    expect(cover).to_be_visible()
     hit('#a5-back')
     expect(dialog.locator('[data-a5-bind]:enabled')).to_have_count(0)
     hit('#a5-replay')
@@ -199,6 +204,7 @@ def visit(page, origin):
     expect(page.locator('#a5-ending')).to_contain_text('Your project is bound')
     expect(page.locator('#a5-season')).to_be_hidden()
     expect(page.locator('#a5-ending')).not_to_contain_text(paths[night]['title'])
+    expect(page.locator('#a5-ending').get_by_role('img')).to_have_count(0)
     assert record('2') == filtered and first['records'](page) == frozen
 
 

@@ -80,3 +80,9 @@ The owner selected 23 original Gemini illustrations from the pond and library or
 - Take 1 — ground-sand, ground-soil, ground-dock, rock, tree-pine, flowers-pink, mushrooms, fence-h, reeds, lily-pads, ground-grass-light, flowers-yellow
 
 For each selected original, run `python3 scripts/world-art-sheet.py cut originals/NAME-N.jpg --as NAME --keyed landscape` in a fresh staging folder with just this set. Check each name and size and run the partial manifest check. Generate anchors with `python3 scripts/world-art-sheet.py anchors landscape anchors.json`, then `python3 scripts/world-art-pack.py atlas landscape anchors.json packed`. Copy the packed sprites pair as scenery.png and scenery.json, set the metadata image to scenery.png and rebuild the world offline worker. Retain the keyed originals outside the repository.
+
+## Town repairs and the Guessing Owl
+
+LG-126 uses the owner's selections from LG-95 orders 20–27 in order (takes 2, 2, 1, 1, 2, 2, 2, 1). Gemini Neon High used the built-in Nano Banana generator with the existing game references. The image tool did not display a version. The originals stay outside the repository. Run the sprite step above with width 384, then pack by order name without the take number and with anchors at the bottom centre. Rename the pair to repairs.png and repairs.json and update the image name. The sound cottage stays in the original sheet. Both shop lots use the same set of businesses.
+
+Guessing Owl take 1 has four equally scaled 200-pixel cells in clue order (rest, colour, shape, water). Keep the feet on row 197 even when the owl dips. The original card is the fallback.

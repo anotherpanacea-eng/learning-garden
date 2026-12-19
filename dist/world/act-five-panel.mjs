@@ -1,6 +1,7 @@
 import {readContent} from './core.mjs';
 import {startAct, revealPage, chooseActFivePath, recordActFiveStep, endActFive} from './story-layer-core.mjs';
 import {actFiveWorldView, pathProgress} from './act-five-core.mjs';
+import {boundPicture} from './act-five-props.mjs';
 import {add, button, mountPath} from './act-five-paths.mjs';
 
 export const actFiveDescriptor = Object.freeze({
@@ -97,6 +98,7 @@ export function attachActFive(scene, round, farms, refresh, audio, keeper, final
     const kept = state.keptSummary;
     if (kept) {
       const path = content.paths.find(p => p.id === kept.id);
+      leaf.append(boundPicture(path));
       add(leaf, 'h3', path.title);
       add(leaf, 'p', path.ask);
       const last = path.limits.find(l => l.id === kept.limit);

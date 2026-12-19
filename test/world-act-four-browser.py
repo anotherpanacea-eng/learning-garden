@@ -101,6 +101,7 @@ def play(page, origin):
     click('#a4-keep-plan')
     click('#a4-end')
     expect(page.locator('#act-four')).to_contain_text('orchard keeper says')
+    expect(page.get_by_role('img', name='The Wall. Keep the trees.')).to_be_visible()
     expect(page.locator('#a4-pin')).to_contain_text('changed my mind')
     saved()
     assert record(0).get('ended'), record(0)
@@ -110,6 +111,10 @@ def play(page, origin):
     expect(page.locator('#a4-keep-plan')).to_be_disabled()
     expect(page.locator('#a4-plan-status')).to_contain_text('The Wall')
     assert record(0)['plan'] == 'wall' and record(0)['ended']
+    # Looking at another plan must never substitute its art for the saved one.
+    click('#a4-end')
+    expect(page.get_by_role('img', name='The Wall. Keep the trees.')).to_be_visible()
+    expect(page.locator('.a4-signed-map')).to_contain_text('Orchard')
     click('#a4-back')
     investigate(page, 'gazette')
     saved()
@@ -126,6 +131,7 @@ def play(page, origin):
         click('#a4-keep-plan')
         click('#a4-end')
         expect(page.locator('#act-four')).to_contain_text('Pip says' if i == 1 else 'librarian says')
+        expect(page.locator('.a4-signed-map')).to_contain_text('Marsh' if i == 1 else 'Trees + reeds')
         if i == 1:
             # A later tray offer cannot change who spoke at the meeting.
             click('#a4-back')

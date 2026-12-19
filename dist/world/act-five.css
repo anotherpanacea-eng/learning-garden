@@ -50,3 +50,9 @@
 #act-five .a5-limits { display: grid; gap: 8px; }
 #act-five blockquote { margin: .6em 0; padding: .7rem; background: #ebf1d8; color: #264731; }
 #valley[open][data-view=caption]:has(#a5-open:not([hidden])) { max-height: 78svh; overflow-y: auto; }
+.a5-stitched { width: min(100%, 22rem); margin: .35rem auto; }
+.a5-stitched svg { display: block; }
+#a5-ending { display: flow-root; }
+@media (min-width: 48rem) {
+  .a5-stitched { float: right; width: 41%; margin: 0 0 .5rem .85rem; }
+}

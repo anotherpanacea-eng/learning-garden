@@ -192,6 +192,31 @@ export function attachActThree(scene, round, farms, refresh, audio, onReturnToKe
       ` : tab === 'page3' && view.pageRevealed ? `
         <section class="act3-card" aria-label="${escapeHtml(content.page.title)}">
           <h2>${escapeHtml(content.page.title)}</h2>
+          <svg class="act3-damp-page" viewBox="0 0 420 162" role="img" aria-label="Hollis’s damp letter. A long, thin H is still clear beside the smudge." stroke="#603e2a" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5">
+            <ellipse cx="210" cy="127" rx="186" ry="21" stroke="none" fill="#8c562c" opacity=".14"/>
+            <g transform="rotate(-4 210 80)">
+              <path fill="#c99152" d="M82 30L332 23L352 131L71 141Z"/>
+              <path fill="#ffebba" d="M62 12Q183 18 335 13Q319 89 350 128Q198 123 61 134Q77 78 62 12Z"/>
+              <path fill="#efd59e" stroke="none" d="M64 14Q136 17 194 17L198 71L71 74Z"/>
+              <path d="M194 17L201 127M71 74L329 69" stroke="#ca995d" fill="none" opacity=".6"/>
+              <path d="M63 131Q73 102 71 75Q96 57 112 83T164 108Q198 114 206 126Z" fill="#d1b882" stroke="#bc995a" opacity=".65"/>
+              <g stroke="#54496a" stroke-width="4" fill="none">
+                <path d="M97 34H189M93 51H142M154 51H263M99 64H177M190 63H294M101 81H224M94 98H121M166 97H203"/>
+                <path d="M240 88Q257 69 251 91L243 114M277 76Q265 105 269 110T297 107M234 101L281 89"/>
+              </g>
+              <path fill="#565076" stroke="none" opacity=".6" d="M109 94Q112 81 131 88Q143 81 149 90T170 94Q174 108 158 106Q149 121 137 108Q122 112 109 94"/>
+              <circle cx="294" cy="99" r="3" fill="#54496a" stroke="none"/>
+            </g>
+            <g transform="translate(313 9)">
+              <path fill="#6dbab8" d="M1 90Q-15 22 86 0L71 25L54 34L65 34Q46 78 1 90Z"/>
+              <path d="M-22 114Q24 42 74 9" fill="none" stroke="#ffecaa" stroke-width="6"/>
+              <path d="M-22 114Q24 42 74 9" fill="none" stroke-width="1.8"/>
+            </g>
+            <path fill="#386864" d="M24 81H53V93Q69 100 67 126Q60 141 14 132Q6 103 24 93Z"/>
+            <rect x="20" y="73" width="37" height="13" rx="5" fill="#f4bd57"/>
+            <ellipse cx="39" cy="74" rx="17" ry="5" fill="#463152"/>
+            <path d="M27 100Q18 106 20 116" fill="none" stroke="#c2e8cd" stroke-width="5"/>
+          </svg>
           <p>${escapeHtml(content.page.reveal)}</p>
           <div class="act3-controls" role="group" aria-label="Choose Page 3 reading length">
             ${readings.map(code => `

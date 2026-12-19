@@ -5,7 +5,7 @@ import {actFourWorldView} from './act-four-core.mjs';
 import {mountAccount} from './act-four-account.mjs';
 import {mountOrchard} from './act-four-orchard.mjs';
 import {mountGazette} from './act-four-gazette.mjs';
-import {mountMeeting} from './act-four-meeting.mjs';
+import {mountMeeting, sketch} from './act-four-meeting.mjs';
 
 const activities = {account: mountAccount, orchard: mountOrchard, gazette: mountGazette, meeting: mountMeeting};
 const labels = {short: 'Short', longer: 'Longer', original: 'Water-stained original'};
@@ -110,13 +110,22 @@ export function attachActFour(scene, round, farms, refresh, audio, keeper, proje
     if (state.ended) button(parent, 'replay', 'Read the ending again', () => show('ending'));
   }
   function ending(parent, state) {
-    const plan = content.plans.find(p => p.id === state.plan);
-    add(parent, 'h2', 'The map we changed');
-    if (plan) add(parent, 'p', 'The town kept ' + plan.label + '. ' + plan.roost, 'a4-note');
+    const plan = state.planKind === 'known' && content.plans.find(p => p.id === state.plan);
+    add(parent, 'h2', 'The map we changed').dataset.a4Read = '';
+    const spread = add(parent, 'div', '', 'a4-plan-spread');
+    const copy = add(spread, 'div');
+    copy.dataset.a4Read = '';
+    if (plan) {
+      add(copy, 'p', 'The town kept ' + plan.label + '. ' + plan.roost, 'a4-note');
+      const map = add(spread, 'div', '', 'a4-signed-map');
+      map.setAttribute('role', 'img');
+      map.setAttribute('aria-label', plan.label + '. ' + plan.orchard + ' ' + plan.river + ' A thumbprint covers the mill roof.');
+      map.innerHTML = sketch(plan.id, true);
+    }
     const speaker = content.mind[state.mindChangeSpeaker];
-    add(parent, 'p', speaker.speaker + ' says, “' + speaker.line + '”');
-    pin(parent, state);
-    add(parent, 'p', 'Bramble holds the map flat while Pip draws the new plan. When she lifts her paw, the mill has a thumbprint for a roof.');
+    add(copy, 'p', speaker.speaker + ' says, “' + speaker.line + '”');
+    pin(copy, state);
+    add(parent, 'p', 'Bramble holds the map flat while Pip draws the new plan. When she lifts her hand, the mill has a thumbprint for a roof.').dataset.a4Read = '';
     button(parent, 'next', round.story.acts.V?.started ? 'Revisit Page 5' : 'Continue · Page 5', () => {
       const trigger = opener;
       close(false);

@@ -1,5 +1,7 @@
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
+import {repairFrame} from '../dist/world/paint.mjs';
+import {BUSINESSES} from '../dist/world/core.mjs';
 import {canStand, farmFromTiled, routeTo, walkBy} from '../dist/world/walk-core.mjs';
 
 const raw = JSON.parse(readFileSync(new URL('../dist/world/maps/farm.json', import.meta.url)));
@@ -42,5 +44,21 @@ assert.ok(slide.x <= 11 * 48 - 10 && slide.y > west.y, 'diagonal pressure slides
 const corner = {width: 2, height: 2, size: 48, blocked: [false, true, true, false]};
 const stoppedAtCorner = walkBy(corner, center(0, 0), 65, 65);
 assert.ok(stoppedAtCorner.x <= 38 && stoppedAtCorner.y <= 38, 'touching blocked corners cannot be crossed diagonally');
+
+// Both lots may host any trade, and they must return to their own damaged
+// fronts when the player switches to a fresh farm.
+const {frames} = JSON.parse(readFileSync(new URL('../dist/world/art/repairs.json', import.meta.url)));
+for (const [lot, ruin] of [['shopA','shop-ruin-a'], ['shopB','shop-ruin-b'], ['cottage','cottage-ruin']]) {
+  assert.equal(repairFrame(lot, false, BUSINESSES[0]), ruin);
+  assert.ok(frames[ruin]);
+  assert.equal(repairFrame(lot, true, null), null, 'retain the original art for a repair without a trade');
+  if (lot === 'cottage') continue;
+  for (const business of BUSINESSES) {
+    const key = repairFrame(lot, true, business);
+    assert.equal(key, 'shop-' + business.id);
+    assert.equal(frames[key].frame.w, 384);
+    assert.deepEqual(frames[key].pivot, {x: .5, y: 1});
+  }
+}
 
 console.log('Engine walking checks passed: Tiled geometry, reachability, clearance, and movement.');

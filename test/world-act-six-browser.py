@@ -195,6 +195,7 @@ def play(page, origin):
             expect(page.locator('#keeper')).to_contain_text(village)
         resume(i)
         expect(page.locator('#a6-page6')).to_be_visible()
+        expect(page.locator('#a6-bridge').get_by_role('img', name='Blue, gold and red ribbons')).to_be_visible()
         hit('#a6-review-rain')
         expect(page.locator('#a6-water')).to_have_attribute('data-scene', scene)
         expect(dialog.locator('[id^=a6-use-]:enabled')).to_have_count(0)

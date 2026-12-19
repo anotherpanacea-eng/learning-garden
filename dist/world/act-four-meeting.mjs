@@ -1,6 +1,6 @@
 // The same bend in Willow Brook in all three sketches. The water never
 // rises or falls here. This is a proposal, not a prediction of the flood.
-function sketch(plan) {
+export function sketch(plan, signed = false) {
   const mixed = plan === 'some-of-each', wet = plan === 'sponge' || mixed;
   const wall = mixed ? 'M137 171 Q202 162 231 141 Q270 121 304 214'
     : 'M-8 166 Q130 211 231 141 Q270 121 304 214 T421 286';
@@ -57,6 +57,11 @@ function sketch(plan) {
     <path d="M447 232Q470 202 512 222Q541 239 487 243T447 232" fill="#c7ac73"/>
     ${use('house',47,85,.8)}${use('house',145,81,.78)}${use('house',94,91,1.06)}
     ${use('house',408,111,1.15)}
+    ${signed ? `<g transform="translate(409 51) rotate(-9)" fill="none" stroke="#ffdc9a" stroke-width="3">
+      <path fill="#a53f28" stroke="#6e3c2c" d="M-46 14C-48-10-21-37 6-33Q41-31 45 7Q42 27 16 19Q-3 7-25 21Q-43 30-46 14Z"/>
+      <path d="M-39 14C-41-6-19-27 3-27Q33-27 39 6M-32 17Q-42 3-14-17Q19-33 32 6Q36 17 23 14"/>
+      <path d="M-26 13C-34 5-15-14 0-14Q18-14 25 8M18 11Q7-18-12-2Q-22 5-19 12M-13 7Q-3-6 9 6"/>
+    </g>` : ''}
     <g transform="translate(450 116)" fill="none" stroke="#76452c">
       <circle r="31" fill="#f1ce8b" stroke-width="7"/>
       <path d="M0-30V30M-30 0H30M-21-21L21 21M-21 21L21-21" stroke-width="5"/>
