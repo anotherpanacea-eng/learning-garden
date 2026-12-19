@@ -1,0 +1,278 @@
+{
+  "order": "TOPIC-TRIAGE-w10-e4",
+  "fleet": "LG-103",
+  "pins": {
+    "main": "97e1a0ce87b039a7d97110b8d0218e3658389365",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "review": "Neon High LG-103 Wave 10 English triage pass (revised after Codex Astra 6.3 review). Candidate homes only. World fit, US-English terminology alignment, neutral dialect framing, and Library prerequisite references kept explicit; prerequisite statuses traced against main (97e1a0ce) and external draft triage candidates.",
+  "fit": "0 close reuse, 0 partial fit, 15 unassigned. Family is an authoring suggestion.",
+  "open_questions": [
+    "All 15 advanced Grammar & Punctuation (E2) topics in w10-e4 are unassigned in /world/ at 97e1a0ce and belong in Act V-VI Paris archive / Library editing seminars.",
+    "Stylistic composition and grammar-for-effect topics (mt_ZO2iP89cld, mt_HCweOHWSiu, mt_T9IXrlxfx2, mt_N5tiL3uIeq, mt_N5tciHU8cE) work best when paired with real extended writing and optional human/mentor feedback.",
+    "Behind the Library door, hard prerequisite mt_wq-1OJ_8s5 (#loft/bridges) already provides an explanation reference for five clause/conjunction rows in this batch."
+  ],
+  "rows": [
+    {
+      "topic_id": "mt_LN_g2b3d34",
+      "name": "Conjunctions, Prepositions and Interjections",
+      "place": null,
+      "character": "Lucie",
+      "family": "E2-V",
+      "fit": 0,
+      "hard": [
+        "mt_VY3rBq8RyP",
+        "mt_uorNrPTh6U",
+        "mt_wq-1OJ_8s5"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop explains the grammatical functions of conjunctions, prepositions, and interjections across sentences.",
+      "reuse": "Unassigned in /world/. Word-class functional analysis belongs in Act V Library editing (hard prerequisite mt_wq-1OJ_8s5 holds a Library explanation reference at #loft/bridges; mt_VY3rBq8RyP and mt_uorNrPTh6U are unassigned).",
+      "source": "dist/world/bookstall.mjs, dist/world/paper-quay.mjs, dist/world/content/valley.json, dist/puppet-notice-ui.mjs, dist/sentence-bridges-ui.mjs, dist/writing-revision-content.mjs, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could tagging conjunctions, prepositions, and interjections inside a Story Loft script clarify how each shapes meaning?"
+    },
+    {
+      "topic_id": "mt_npRaYRhU2V",
+      "name": "Consistent verb tense",
+      "place": null,
+      "character": "Lucie",
+      "family": "E2-V",
+      "fit": 0,
+      "hard": [
+        "mt_Of-WsrRQ8B",
+        "mt_mpktt3wj1M"
+      ],
+      "soft": [
+        "mt_mkDqmejLMw"
+      ],
+      "action": "No suitable walking-world player action: no stop diagnoses and fixes inappropriate verb-tense shifts across multi-sentence paragraphs.",
+      "reuse": "Unassigned. Maintaining consistent verb tense across paragraphs belongs in Act V Library proofreading (hard prerequisites mt_Of-WsrRQ8B and mt_mpktt3wj1M are unassigned).",
+      "source": "dist/world/bookstall.mjs, dist/world/paper-quay.mjs, dist/world/content/valley.json, dist/puppet-notice-ui.mjs, dist/sentence-bridges-ui.mjs, dist/writing-revision-content.mjs, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could an Act V valley chronicle proofread ask players to spot and fix accidental past-to-present tense slips?"
+    },
+    {
+      "topic_id": "mt_S7CnyZCnxg",
+      "name": "Correlative Conjunctions",
+      "place": null,
+      "character": "Lucie",
+      "family": "E2-V",
+      "fit": 0,
+      "hard": [
+        "mt_wq-1OJ_8s5"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop practices correlative conjunction pairs (either/or, neither/nor, both/and, not only/but also, whether/or).",
+      "reuse": "Unassigned in /world/. Correlative conjunctions belong in Act V Library editing (hard prerequisite mt_wq-1OJ_8s5 holds a Library explanation reference at #loft/bridges).",
+      "source": "dist/world/bookstall.mjs, dist/world/paper-quay.mjs, dist/world/content/valley.json, dist/puppet-notice-ui.mjs, dist/sentence-bridges-ui.mjs, dist/writing-revision-content.mjs, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could balancing parallel halves of \"not only ... but also\" and \"neither ... nor\" sentences sharpen Act V archive writing?"
+    },
+    {
+      "topic_id": "mt_hzkNpp2PdV",
+      "name": "Grammar Terms: Voice and Punctuation",
+      "place": null,
+      "character": "Lucie",
+      "family": "E2-V",
+      "fit": 0,
+      "hard": [
+        "mt_-tcJeAhK5k",
+        "mt_gbTyzvnWzr"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop teaches voice and punctuation grammar terms (subject, object, active/passive voice, ellipsis, hyphen, colon, semicolon, bullet points).",
+      "reuse": "Unassigned. Voice and punctuation terminology belongs in Act V-VI Library reference guides (hard prerequisites mt_-tcJeAhK5k and mt_gbTyzvnWzr are unassigned).",
+      "source": "dist/world/bookstall.mjs, dist/world/paper-quay.mjs, dist/world/content/valley.json, dist/puppet-notice-ui.mjs, dist/sentence-bridges-ui.mjs, dist/writing-revision-content.mjs, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Should advanced grammar terms stay anchored to worked Paris archive editing examples?"
+    },
+    {
+      "topic_id": "mt_QpmVikVaqY",
+      "name": "Hyphens in Prefixed Words",
+      "place": null,
+      "character": "Lucie",
+      "family": "E2-V",
+      "fit": 0,
+      "hard": [
+        "mt_70Ys4i1AB1"
+      ],
+      "soft": [
+        "mt_cU3LcEVkBQ"
+      ],
+      "action": "No suitable walking-world player action: no stop teaches hyphenating compound modifiers and prefixed words to resolve ambiguity (\"re-cover\" vs. \"recover\", \"man-eating shark\").",
+      "reuse": "Unassigned. Disambiguating hyphens belong in Act V Paris archive copy-editing (hard prerequisite mt_70Ys4i1AB1 is unassigned).",
+      "source": "dist/world/bookstall.mjs, dist/world/paper-quay.mjs, dist/world/content/valley.json, dist/puppet-notice-ui.mjs, dist/sentence-bridges-ui.mjs, dist/writing-revision-content.mjs, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could playful meaning pairs (\"re-sign\" vs. \"resign\", \"small-town baker\" vs. \"small town baker\") teach hyphen clarity?"
+    },
+    {
+      "topic_id": "mt_xYjD_kA70s",
+      "name": "Punctuating Clauses",
+      "place": null,
+      "character": "Lucie",
+      "family": "E2-V",
+      "fit": 0,
+      "hard": [
+        "mt_wq-1OJ_8s5"
+      ],
+      "soft": [
+        "mt_j2idD_jq73"
+      ],
+      "action": "No suitable walking-world player action: no stop practices choosing semicolons, colons, or dashes between independent clauses based on logical relationship.",
+      "reuse": "Unassigned in /world/. Independent-clause punctuation belongs in Act V-VI Library editing (hard prerequisite mt_wq-1OJ_8s5 holds a Library explanation reference at #loft/bridges).",
+      "source": "dist/world/bookstall.mjs, dist/world/paper-quay.mjs, dist/world/content/valley.json, dist/puppet-notice-ui.mjs, dist/sentence-bridges-ui.mjs, dist/writing-revision-content.mjs, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could contrasting semicolon (parallel link), colon (explanation), and dash (dramatic turn) between two clauses anchor Act V-VI style?"
+    },
+    {
+      "topic_id": "mt_Q2Eud_PPz6",
+      "name": "Punctuating Titles of Works",
+      "place": null,
+      "character": "Lucie",
+      "family": "E2-V",
+      "fit": 0,
+      "hard": [],
+      "soft": [
+        "mt_-mw3JeIjhU"
+      ],
+      "action": "No suitable walking-world player action: no stop teaches italicizing/underlining longer works (books, plays) versus using quotation marks for shorter works (poems, songs, articles).",
+      "reuse": "Unassigned. Title formatting conventions belong in Act V bookstall bibliography / Library editing.",
+      "source": "dist/world/bookstall.mjs, dist/world/paper-quay.mjs, dist/world/content/valley.json, dist/puppet-notice-ui.mjs, dist/sentence-bridges-ui.mjs, dist/writing-revision-content.mjs, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could Lucie’s bookstall catalog ask players to format book titles in italics and short-poem titles in quotation marks?"
+    },
+    {
+      "topic_id": "mt_k7VtbWdfDO",
+      "name": "The subjunctive mood",
+      "place": null,
+      "character": "Lucie",
+      "family": "E2-VI",
+      "fit": 0,
+      "hard": [
+        "mt_wq-1OJ_8s5"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop teaches the formal subjunctive mood (\"If I were you\", \"I suggest that he go\") for hypotheticals and demands.",
+      "reuse": "Unassigned in /world/. Subjunctive mood belongs in Act VI Library formal-register editing (hard prerequisite mt_wq-1OJ_8s5 holds a Library explanation reference at #loft/bridges).",
+      "source": "dist/world/bookstall.mjs, dist/world/paper-quay.mjs, dist/world/content/valley.json, dist/puppet-notice-ui.mjs, dist/sentence-bridges-ui.mjs, dist/writing-revision-content.mjs, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could Act VI town-charter drafts contrast formal subjunctive proposals with everyday phrasing?"
+    },
+    {
+      "topic_id": "mt_ZO2iP89cld",
+      "name": "Varying Sentence Structure",
+      "place": null,
+      "character": "Lucie",
+      "family": "E2-V",
+      "fit": 0,
+      "hard": [
+        "mt_wq-1OJ_8s5"
+      ],
+      "soft": [
+        "mt_YQ64pzcLDl"
+      ],
+      "action": "No suitable walking-world player action: no stop practices expanding, combining, and reducing sentences with appositives and embedded clauses for rhythm and style.",
+      "reuse": "Unassigned in /world/. Sentence-structure variation belongs in Act V-VI Library writing workshops (hard prerequisite mt_wq-1OJ_8s5 holds a Library explanation reference at #loft/bridges).",
+      "source": "dist/world/bookstall.mjs, dist/world/paper-quay.mjs, dist/world/content/valley.json, dist/puppet-notice-ui.mjs, dist/sentence-bridges-ui.mjs, dist/writing-revision-content.mjs, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could a sentence-combining bench compare a choppy four-sentence draft against a tightened version with an appositive?"
+    },
+    {
+      "topic_id": "mt_lsO9O-_eZH",
+      "name": "Advanced Punctuation for Clarity",
+      "place": null,
+      "character": "Lucie",
+      "family": "E2-VI",
+      "fit": 0,
+      "hard": [
+        "mt_m3-eXac3aP",
+        "mt_uycuqPaiJ1",
+        "mt_xYjD_kA70s"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop integrates semicolons, colons, dashes, parentheses, ellipses, and coordinate/nonrestrictive commas for stylistic clarity.",
+      "reuse": "Unassigned. Advanced punctuation synthesis belongs in Act VI Paris archive editing (all three hard prerequisites are unassigned).",
+      "source": "dist/world/bookstall.mjs, dist/world/paper-quay.mjs, dist/world/content/valley.json, dist/puppet-notice-ui.mjs, dist/sentence-bridges-ui.mjs, dist/writing-revision-content.mjs, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could an Act VI final-proof desk ask players to choose punctuation that clarifies a complex historical excerpt?"
+    },
+    {
+      "topic_id": "mt_IdFxLz-UW9",
+      "name": "Phrases & Clauses",
+      "place": null,
+      "character": "Lucie",
+      "family": "E2-VI",
+      "fit": 0,
+      "hard": [
+        "mt_EbiGRVK8uR",
+        "mt_YQ64pzcLDl"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop analyzes phrase/clause roles or diagnoses misplaced and dangling modifiers.",
+      "reuse": "Unassigned. Phrase/clause syntax and modifier repair belong in Act VI Library editing (hard prerequisites mt_EbiGRVK8uR and mt_YQ64pzcLDl are unassigned).",
+      "source": "dist/world/bookstall.mjs, dist/world/paper-quay.mjs, dist/world/content/valley.json, dist/puppet-notice-ui.mjs, dist/sentence-bridges-ui.mjs, dist/writing-revision-content.mjs, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could humorous misplaced-modifier notices (\"Walking by the river, the bridge looked tall\") make dangling modifiers easy to spot?"
+    },
+    {
+      "topic_id": "mt_HCweOHWSiu",
+      "name": "Literary and Language Terminology",
+      "place": null,
+      "character": "Lucie",
+      "family": "E2-VI",
+      "fit": 0,
+      "hard": [
+        "mt_IdFxLz-UW9",
+        "mt_hzkNpp2PdV"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop assesses precise linguistic and literary terminology across reading, writing, and spoken discussion.",
+      "reuse": "Unassigned. Integrated linguistic/literary terminology belongs in Act VI Library close-reading seminars (hard prerequisites mt_IdFxLz-UW9 and mt_hzkNpp2PdV are unassigned).",
+      "source": "dist/world/bookstall.mjs, dist/world/paper-quay.mjs, dist/world/content/valley.json, dist/puppet-notice-ui.mjs, dist/sentence-bridges-ui.mjs, dist/writing-revision-content.mjs, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Should Act VI linguistic terminology live inside close-reading annotations rather than standalone flashcards?"
+    },
+    {
+      "topic_id": "mt_T9IXrlxfx2",
+      "name": "Types of Sentences",
+      "place": null,
+      "character": "Lucie",
+      "family": "E2-VI",
+      "fit": 0,
+      "hard": [
+        "mt_IdFxLz-UW9",
+        "mt_YQ64pzcLDl"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop teaches choosing among simple, compound, complex, and compound-complex sentences deliberately for meaning and style.",
+      "reuse": "Unassigned. Structural sentence-type synthesis belongs in Act VI Library writing workshops (hard prerequisites mt_IdFxLz-UW9 and mt_YQ64pzcLDl are unassigned).",
+      "source": "dist/world/bookstall.mjs, dist/world/paper-quay.mjs, dist/world/content/valley.json, dist/puppet-notice-ui.mjs, dist/sentence-bridges-ui.mjs, dist/writing-revision-content.mjs, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could an Act VI essay-drafting bench highlight how mixing short simple sentences with complex ones controls pacing?"
+    },
+    {
+      "topic_id": "mt_N5tiL3uIeq",
+      "name": "Grammar for Effect",
+      "place": null,
+      "character": "Lucie",
+      "family": "E2-VI",
+      "fit": 0,
+      "hard": [
+        "mt_T9IXrlxfx2",
+        "mt_aVZJhPbc_1"
+      ],
+      "soft": [
+        "mt_N5tciHU8cE"
+      ],
+      "action": "No suitable walking-world player action: no stop analyzes how authors’ deliberate grammatical choices (sentence length, passive voice, fronted adverbials, listing) shape reader response.",
+      "reuse": "Unassigned. Analyzing grammar for stylistic effect belongs in Act VI Paris archive seminars (hard prerequisites mt_T9IXrlxfx2 and mt_aVZJhPbc_1 are unassigned).",
+      "source": "dist/world/bookstall.mjs, dist/world/paper-quay.mjs, dist/world/content/valley.json, dist/puppet-notice-ui.mjs, dist/sentence-bridges-ui.mjs, dist/writing-revision-content.mjs, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could comparing a terse three-word sentence after a long winding sentence illustrate grammar-driven suspense?"
+    },
+    {
+      "topic_id": "mt_N5tciHU8cE",
+      "name": "Verb Voice and Mood",
+      "place": null,
+      "character": "Lucie",
+      "family": "E2-VI",
+      "fit": 0,
+      "hard": [
+        "mt_gbTyzvnWzr",
+        "mt_k7VtbWdfDO"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop teaches choosing deliberately across active/passive voice and indicative, imperative, subjunctive, and conditional verb moods.",
+      "reuse": "Unassigned. Deliberate voice and mood control belongs in Act VI Library writing seminars (hard prerequisites mt_gbTyzvnWzr and mt_k7VtbWdfDO are unassigned).",
+      "source": "dist/world/bookstall.mjs, dist/world/paper-quay.mjs, dist/world/content/valley.json, dist/puppet-notice-ui.mjs, dist/sentence-bridges-ui.mjs, dist/writing-revision-content.mjs, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could Act VI civic-speech and scientific-abstract edits contrast imperative calls, conditional scenarios, and passive methods?"
+    }
+  ]
+}
