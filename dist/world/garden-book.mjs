@@ -1,4 +1,4 @@
-import {busiest, plans, seasonForMonth, sighting} from './garden-core.mjs';
+import {busiest, busiestAll, CLAIM_STEPS, claimStepResponse, plans, seasonForMonth, sighting} from './garden-core.mjs';
 import {showPicture} from './paint.mjs';
 import {paintGarden} from './garden-plants.mjs';
 import {paintRail} from './garden-scene.mjs';
@@ -13,6 +13,36 @@ const when = (day, time) => days[day] + ' ' + (time === 1 ? 'at ' : '') + times[
 const birds = n => n + (n === 1 ? ' sparrow' : ' sparrows');
 const description = ({state, count}) => state === 'skipped' ? 'We didn’t plan to look' :
   state === 'lost' ? 'Dot’s note is missing' : birds(count) + ' on the rail';
+function claimPrompt(step, plan) {
+  if (step === 'spring-morning') return {
+    prompt: '“Thursday was the only morning when I saw two sparrows,” says Dot. ' +
+      (plan === 'tea' ? 'Which plan shows mornings?' : 'Tap a note to check her claim.'),
+  };
+  if (step === 'spring-zero') {
+    if (plan !== 'morning') return {prompt: 'What did Dot see later on Monday? Tap the busiest visit you can find on this plan.'};
+    return {
+      prompt: '“Monday morning has 0,” says Pip. “What does that tell us about Monday?”',
+      choices: [
+        {id: 'only-morning', label: 'We know the rail was empty then', reply: 'Dot checked that morning. Try Teatime to see who came later.'},
+        {id: 'all-day', label: 'We know it was empty all day', reply: 'Let’s test that. Try AM + tea and check Monday again.'},
+        {id: 'keep-plan', label: 'Keep mornings only', reply: 'We’ll keep our morning notes. The rest of Monday is still a mystery.'},
+      ],
+    };
+  }
+  if (step === 'spring-noon') {
+    if (plan === 'all') return {prompt: 'Saturday noon used to show a dash. Tap that visit. What did the dash hide?'};
+    if (plan !== 'both') return {prompt: 'There’s a dash at noon on Saturday. Which plan lets you look then?'};
+    return {
+      prompt: 'Saturday teatime shows 0. Saturday noon shows a dash (—). Do they mean the same thing?',
+      choices: [
+        {id: 'dash-is-zero', label: 'The dash means 0 birds', reply: 'Let’s test that. Try All three and check Saturday noon.'},
+        {id: 'dash-not-zero', label: 'The dash means we skipped it', reply: 'We skipped noon. Try All three and tap Saturday noon to see who was there.'},
+        {id: 'keep-both', label: 'Keep AM + tea', reply: 'We’ll leave noon a mystery. Shall we try another week?'},
+      ],
+    };
+  }
+  return {prompt: 'Here’s Dot’s autumn page. Tap the busiest visit you can find on this plan.'};
+}
 
 function button(parent, text, onClick) {
   const b = document.createElement('button');
@@ -33,8 +63,12 @@ export function attachGarden(scene, round, farms, refresh, audio) {
   const canvas = el('scene'), example = el('example');
   const seasons = el('seasons'), choices = el('plans'), rail = el('birds');
   const table = el('table').tBodies[0];
-  let book, season, plan, previous, day, time, stop, visit = 0;
+  let book, season, plan, previous, day, time, stop, visit = 0, claim = null;
   el('sound').append(document.querySelector('#mute-world svg').cloneNode(true));
+  const isMuted = () => el('sound').getAttribute('aria-pressed') === 'true';
+  const hintFor = view => view.count === null ? 'Pick a number in the book to see that visit.' :
+    view.count === 0 ? 'Dot saw an empty rail. Tap her pencil.' :
+    isMuted() ? 'Tap the sparrows to watch them hop.' : 'Tap the sparrows to play their notes.';
 
   function picture(action, singer, duration) {
     stop?.();
@@ -51,24 +85,23 @@ export function attachGarden(scene, round, farms, refresh, audio) {
       audio.playSound(278, 240, .095, 'pluck');
       return;
     }
-    el('hint').textContent = 'Sparrow ' + (index + 1) + ' sings. Play another note!';
+    el('hint').textContent = isMuted() ? 'Sparrow ' + (index + 1) + ' hops.' : 'Sparrow ' + (index + 1) + ' sings. Play another note!';
     picture('sing', index, 720);
     const pitch = [659, 740, 880, 988, 1109][index];
     audio.playSound(pitch, pitch * 1.5, .16, 'pluck');
   }
 
-  function look(d, hour, reveal = false) {
+  function look(d, hour, reveal = false, selected = true) {
     day = d;
     time = hour;
     const page = book[season];
     const view = sighting(page.week, plan, day, time);
     for (const cell of table.querySelectorAll('button')) {
-      cell.setAttribute('aria-pressed', String(cell === table.rows[d].cells[hour + 1].firstChild));
+      cell.setAttribute('aria-pressed', String(selected && cell === table.rows[d].cells[hour + 1].firstChild));
     }
     const text = when(day, time) + ' · ' + description(view);
     el('caption').textContent = text;
-    el('hint').textContent = view.count === null ? 'Pick a number in the book to see that visit.' :
-      view.count === 0 ? 'Dot saw an empty rail. Tap her pencil.' : 'Tap the sparrows to play their notes.';
+    el('hint').textContent = hintFor(view);
     canvas.setAttribute('aria-label', page.caption + ' ' + text + '.');
     rail.replaceChildren();
     if (view.count === 0) {
@@ -89,7 +122,7 @@ export function attachGarden(scene, round, farms, refresh, audio) {
     const saved = round.story?.garden;
     el('kept').hidden = !saved;
     el('kept').textContent = saved ? 'In Dot’s book · ' + schedule[saved] : '';
-    el('share').hidden = !hasPageOneRead(round.story);
+    el('share').hidden = Boolean(claim) || !hasPageOneRead(round.story);
     el('share').disabled = saved === plan;
     el('share').textContent = saved === plan ? 'Plan offered' : saved ? 'Replace my plan' : 'Offer my plan';
   }
@@ -101,23 +134,95 @@ export function attachGarden(scene, round, farms, refresh, audio) {
     for (const option of seasons.children) option.setAttribute('aria-pressed', String(option.dataset.season === season));
     for (const choice of choices.children) choice.setAttribute('aria-pressed', String(choice.dataset.plan === plan));
     const best = busiest(week, plan);
+    const summary = busiestAll(week, plan);
+    const hiding = Boolean(claim);
     week.forEach((row, d) => row.forEach((_, hour) => {
       const cell = table.rows[d].cells[hour + 1].firstChild;
       const item = sighting(week, plan, d, hour);
       cell.dataset.state = item.state;
       cell.textContent = item.state === 'skipped' ? '—' : item.state === 'lost' ? '◩' : item.count;
-      const busy = item.count === best.count;
+      const busy = !hiding && item.count === best.count;
       cell.classList.toggle('busiest', busy);
       cell.setAttribute('aria-label', when(d, hour) + '. ' + description(item) + (busy ? '. Busiest' : ''));
     }));
-    const peak = schedule[plan] + ' · Most at once, ' + birds(best.count) + '. First seen ' + when(best.day, best.time) + '.';
+    const moments = summary.cells.map(c => when(c.day, c.time)).join(', ');
+    const where = summary.cells.length > 1 ? 'Tie: ' + moments + '.' : 'Seen ' + moments + '.';
+    const caveat = summary.lost ? (best.count >= 5 ? ' 1 note missing (could tie 5).' : ' 1 note missing (could be higher, up to 5).') : '';
+    const peak = schedule[plan] + ' · Most at once, ' + birds(best.count) + '. ' + where + caveat;
     const old = previous && busiest(week, previous);
     el('best').textContent = peak + (old ? ' Before, ' + schedule[previous].toLowerCase() + ' gave ' + old.count + ' at most.' : '');
+    el('best').hidden = hiding;
+    el('find').hidden = hiding;
     el('zero').textContent = title + ' · Monday morning. Dot looked and saw 0 sparrows.';
     el('lost').textContent = '◩  ' + days[week.findIndex(row => row[0] === null)] + ' morning. Dot lost this note. We don’t know how many.';
     el('extra').textContent = plan === 'all' ? 'You planned every check. Dot’s lost note is still missing.' : 'Try another plan for this same week. What did Dot miss?';
     notePlan();
-    look(0, plan === 'tea' ? 2 : 0);
+    look(0, plan === 'tea' ? 2 : 0, false, !claim);
+  }
+  function renderClaim() {
+    const box = el('claim'), openBtn = el('claim-open');
+    box.hidden = !claim;
+    openBtn.setAttribute('aria-expanded', String(Boolean(claim)));
+    if (!claim) return;
+    const step = CLAIM_STEPS[claim.index];
+    const spec = claimPrompt(step, plan);
+    el('claim-title').textContent = book[season].title + ' · ' + (claim.index + 1) + ' of 4 · ' + schedule[plan];
+    el('claim-prompt').textContent = spec.prompt;
+    const choices = el('claim-choices');
+    choices.replaceChildren();
+    const list = spec.choices ?? [];
+    if (step === 'autumn-return' && claim.autumnAnswered && plan === 'tea') {
+      list.push({id: 'try-other', label: 'Want to look at another time?', reply: 'Try AM + tea or All three. What else did Dot see?'});
+    }
+    choices.hidden = !list.length;
+    for (const ch of list) {
+      const b = button(choices, ch.label, () => {
+        claim.picked = ch.id;
+        for (const x of choices.children) x.setAttribute('aria-pressed', String(x === b));
+        claim.reply = ch.reply;
+        el('claim-reply').textContent = claim.reply;
+        el('claim-reply').scrollIntoView({block: 'nearest'});
+      });
+      b.dataset.choice = ch.id;
+      b.setAttribute('aria-pressed', String(claim.picked === ch.id));
+    }
+    el('claim-reply').textContent = claim.reply || '';
+    const last = claim.index === CLAIM_STEPS.length - 1;
+    el('claim-next').hidden = last;
+  }
+  function startClaimStep(index) {
+    claim.index = index;
+    claim.picked = null;
+    claim.reply = '';
+    claim.autumnAnswered = false;
+    const step = CLAIM_STEPS[index];
+    if (step === 'spring-morning') { season = 'spring'; plan = 'morning'; }
+    else if (step === 'spring-zero') { season = 'spring'; plan = 'morning'; }
+    else if (step === 'spring-noon') { season = 'spring'; plan = 'both'; }
+    else if (step === 'autumn-return') { season = 'autumn'; plan = 'tea'; }
+    previous = null;
+    help(false);
+    update();
+    renderClaim();
+    el('claim-title').focus({preventScroll: true});
+    el('claim').scrollIntoView({block: 'start'});
+  }
+  function openClaim() {
+    if (claim) return closeClaim();
+    claim = {saved: {season, plan, previous, day, time}, index: 0, picked: null, reply: '', autumnAnswered: false};
+    startClaimStep(0);
+  }
+  function closeClaim() {
+    if (!claim) return;
+    const {saved} = claim;
+    claim = null;
+    season = saved.season;
+    plan = saved.plan;
+    previous = saved.previous;
+    renderClaim();
+    update();
+    look(saved.day, saved.time);
+    el('claim-open').focus();
   }
   function help(show) {
     example.hidden = !show;
@@ -129,10 +234,17 @@ export function attachGarden(scene, round, farms, refresh, audio) {
     for (const [key, page] of Object.entries(book)) {
       const turn = button(seasons, page.title, () => {
         if (season === key) return;
+        const restored = claim ? claim.saved : null;
+        if (claim) {
+          plan = restored.plan;
+          claim = null;
+          renderClaim();
+        }
         season = key;
-        previous = null;
+        previous = restored && key === restored.season ? restored.previous : null;
         help(false);
         update();
+        if (restored && key === restored.season) look(restored.day, restored.time);
       });
       turn.dataset.season = key;
     }
@@ -143,6 +255,13 @@ export function attachGarden(scene, round, farms, refresh, audio) {
         plan = key;
         help(false);
         update();
+        if (claim) {
+          claim.reply = '';
+          claim.picked = null;
+          claim.autumnAnswered = false;
+          renderClaim();
+          el('claim').scrollIntoView({block: 'start'});
+        }
       });
       choice.dataset.plan = key;
       choice.setAttribute('aria-label', schedule[key]);
@@ -152,7 +271,17 @@ export function attachGarden(scene, round, farms, refresh, audio) {
       th.scope = 'row';
       th.textContent = name.slice(0, 3);
       row.append(th);
-      times.forEach((_, hour) => button(row.insertCell(), '', e => look(d, hour, e.detail > 0)));
+      times.forEach((_, hour) => button(row.insertCell(), '', e => {
+        look(d, hour, !claim && e.detail > 0);
+        if (claim) {
+          const step = CLAIM_STEPS[claim.index];
+          const res = claimStepResponse(book[season].week, plan, step, d, hour);
+          claim.reply = res.text;
+          if (step === 'autumn-return' && plan === 'tea' && res.kind === 'plan-peak') claim.autumnAnswered = true;
+          renderClaim();
+          el('claim-reply').scrollIntoView({block: 'nearest'});
+        }
+      }));
     });
   }
 
@@ -169,7 +298,20 @@ export function attachGarden(scene, round, farms, refresh, audio) {
     choices.querySelector('[aria-pressed=true]').focus({preventScroll: true});
     el('record').scrollIntoView({block: 'start'});
   };
-  el('help').onclick = () => help(example.hidden);
+  el('help').onclick = () => { if (claim) closeClaim(); help(example.hidden); };
+  el('claim-open').onclick = openClaim;
+  el('claim-close').onclick = closeClaim;
+  el('claim-next').onclick = () => {
+    if (!claim) return;
+    if (claim.index + 1 < CLAIM_STEPS.length) startClaimStep(claim.index + 1);
+  };
+  el('sound').addEventListener('click', () => {
+    if (!dialog.open || !book) return;
+    queueMicrotask(() => {
+      if (!dialog.open || !book) return;
+      el('hint').textContent = hintFor(sighting(book[season].week, plan, day, time));
+    });
+  });
   el('back').onclick = () => {
     help(false);
     el('help').focus();
@@ -206,6 +348,8 @@ export function attachGarden(scene, round, farms, refresh, audio) {
     season = seasonForMonth(new Date().getMonth());
     plan = round.story?.garden ?? 'morning';
     previous = null;
+    claim = null;
+    renderClaim();
     help(false);
     update();
     el('wait').hidden = true;
@@ -216,6 +360,8 @@ export function attachGarden(scene, round, farms, refresh, audio) {
   function close() {
     if (!dialog.open) return;
     ++visit;
+    claim = null;
+    renderClaim();
     stop?.();
     dialog.close();
   }

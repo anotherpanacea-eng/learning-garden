@@ -1,6 +1,6 @@
 /* Generated for dist/world by scripts/build-world-offline.mjs. */
 const generation = {
-  "fingerprint": "b2b952b55735210348af55bfaf8e43f885e9968d03001674ebb781ef5b6b74f1",
+  "fingerprint": "1b203dda08b41c074b9a1c2308dfbc679cc77d878c39c4ff44a578dd2194cf43",
   "assets": [
     [
       "../act-two-content.mjs",
@@ -516,11 +516,11 @@ const generation = {
     ],
     [
       "garden-book.mjs",
-      "ff341e2b49b391d3a27cf4a5261d6579b8f19cd36ebac3a829ea177e961c4440"
+      "4e35d6522fa7517a43e45da72ab9885bcdcf6cc1527e737943e1e381b8ad0014"
     ],
     [
       "garden-core.mjs",
-      "715dd03307856453af79326e4775fdaf2356bd51d07b0e64898b3bba9c4710b9"
+      "dc6c5f350b82bc212bf3b51951eee0d5483cf433b4df0bbf632c753958e95a06"
     ],
     [
       "garden-plants.mjs",
@@ -532,7 +532,7 @@ const generation = {
     ],
     [
       "garden.css",
-      "4481c7bc2db7177f90bc6496c6296269c63ce880af2b99427bd914e2eea18eb5"
+      "c0d6b67b51a0d16ae1f5b7554134dce513159d72c6b5d3346c92ec26cc348ac6"
     ],
     [
       "glass.mjs",
@@ -572,7 +572,7 @@ const generation = {
     ],
     [
       "index.html",
-      "2b015f83d1e0c669851145e983fd4e38753057c5cbe5565991e718f8ff79e6c5"
+      "68081f535527becd37a4b26176ff89be063d836c363c65cd00583289ea914da7"
     ],
     [
       "invitation.css",
