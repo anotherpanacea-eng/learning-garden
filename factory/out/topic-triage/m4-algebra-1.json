@@ -42,7 +42,7 @@
         "mt_RVK655t391"
       ],
       "action": "No suitable walking-world player action: ribbon-core.mjs and ribbon-box-core.mjs work with repeating colour motifs (aba, aab, abc) rather than additive linear number sequences with a constant step.",
-      "reuse": "Unassigned. Constant-difference number sequences are absent in /world/ (hard prerequisite Shape patterns is separate). Treat the early encounter as exposure only. Notice the next term now. Return to the rule after writing and evaluating a number sentence. Check the full hard chain before independent use (planned through Act III).",
+      "reuse": "Unassigned. Constant-difference number sequences are absent in /world/ (hard prerequisite Shape patterns is separate). Treat the early encounter as exposure only. Notice the next term now. Return to the rule after working with patterns in the times tables. Check the full hard chain before independent use (planned through Act III).",
       "source": "dist/world/ribbon-core.mjs, dist/world/ribbon-box-core.mjs, dist/world/clockwork-core.mjs, dist/world/mill-core.mjs, dist/world/orchard-core.mjs, dist/world/content/valley.json",
       "question": "Should Bramble’s gate or Brook mill add a step-by-step pegboard where a constant jump generates a growing number sequence?"
     },
