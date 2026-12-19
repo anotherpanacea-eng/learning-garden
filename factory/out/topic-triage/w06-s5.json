@@ -206,7 +206,7 @@
       ],
       "soft": [],
       "action": "No suitable walking-world player action: no stop observes heating/cooling state changes or measures melting/freezing/boiling temperatures in degrees Celsius. SAFETY-FLAGGED for thermal/burn safety review before any hands-on prompt.",
-      "reuse": "Unassigned. Heating/cooling state changes require thermal safety wording review (hard prerequisites mt_1JFUNQDwAJ and mt_htAYR-iCFF are unassigned).",
+      "reuse": "Unassigned. Heating/cooling state changes require thermal safety wording review (hard prerequisites mt_1JFUNQDwAJ and mt_htAYR-iCFF are unassigned). Treat the early encounter as exposure only. Describe the visible change now. Revisit the explanation after learning particle diagrams. Check the full hard chain before independent use (planned through Act III).",
       "source": "dist/world/garden-book.mjs, dist/world/regatta.mjs, dist/world/mill.mjs, dist/world/marsh-scene.mjs, dist/world/content/valley.json, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
       "question": "Safety review required before any build: could a simulated winter ice-to-water thermometer check at the farm model melting/freezing at 0 C safely?"
     },
@@ -225,7 +225,7 @@
         "mt_fhqVdj4BYr"
       ],
       "action": "No suitable walking-world player action: no stop in /world/ models evaporation and condensation in the water cycle or links evaporation rate to temperature (Library #science and #science/window, dist/cold-window-ui.mjs, hold explanation references behind the Library door).",
-      "reuse": "Unassigned in /world/. Keep linked to Library #science and #science/window (hard prerequisites mt_Pl-nsjYGZ3 and mt_ahSqW_kK1b are unassigned; note Draft Spec 694 #735 proposes a separate controlled two-saucer farm check).",
+      "reuse": "Unassigned in /world/. Keep linked to Library #science and #science/window (hard prerequisites mt_Pl-nsjYGZ3 and mt_ahSqW_kK1b are unassigned; note Draft Spec 694 #735 proposes a separate controlled two-saucer farm check). Treat the early encounter as exposure only. Track the water level first. Explain what happened to the water after working with particle diagrams. Check the full hard chain before independent use (planned through Act III).",
       "source": "dist/world/garden-book.mjs, dist/world/regatta.mjs, dist/world/mill.mjs, dist/world/marsh-scene.mjs, dist/world/content/valley.json, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
       "question": "Could pairing a controlled lid-off vs. lid-on farm saucer check with #science/window condensation cover evaporation and condensation, while adding a separate warm-vs-cool contrast for temperature’s effect on evaporation rate?"
     },
