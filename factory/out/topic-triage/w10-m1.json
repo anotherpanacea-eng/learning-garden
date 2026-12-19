@@ -18,7 +18,7 @@
       "name": "Building & Drawing Shapes",
       "place": null,
       "character": "Bobbin and Bramble",
-      "family": "M3-I",
+      "family": "M5-I",
       "fit": 0,
       "hard": [
         "mt_yGv8doDAmp"
@@ -34,7 +34,7 @@
       "name": "Combining Simple Shapes",
       "place": null,
       "character": "Bramble and Bobbin",
-      "family": "M3-I",
+      "family": "M5-I",
       "fit": 0,
       "hard": [
         "mt_KJeEeTutJI"
@@ -52,7 +52,7 @@
       "name": "Flat vs Solid Shapes",
       "place": null,
       "character": "Bobbin",
-      "family": "M3-I",
+      "family": "M5-I",
       "fit": 0,
       "hard": [
         "mt_KJeEeTutJI",
@@ -69,7 +69,7 @@
       "name": "2-D faces on 3-D shapes",
       "place": null,
       "character": "Bobbin",
-      "family": "M3-I",
+      "family": "M5-I",
       "fit": 0,
       "hard": [
         "mt_KJeEeTutJI",
@@ -87,7 +87,7 @@
       "name": "Building with 3-D Shapes",
       "place": null,
       "character": "Bobbin",
-      "family": "M3-I",
+      "family": "M5-I",
       "fit": 0,
       "hard": [
         "mt_Qcp2d_kuta"
@@ -105,7 +105,7 @@
       "name": "Composing Shapes",
       "place": null,
       "character": "Bramble",
-      "family": "M3-I",
+      "family": "M5-I",
       "fit": 0,
       "hard": [
         "mt_KJeEeTutJI",
@@ -122,7 +122,7 @@
       "name": "Edges, vertices, and faces",
       "place": null,
       "character": "Bobbin",
-      "family": "M3-II",
+      "family": "M5-II",
       "fit": 0,
       "hard": [
         "mt_Qcp2d_kuta",
@@ -141,7 +141,7 @@
       "name": "Patterns & Sequences",
       "place": "ribbon",
       "character": "Bramble",
-      "family": "M3-II",
+      "family": "M4-I",
       "fit": 1,
       "hard": [],
       "soft": [
@@ -149,7 +149,7 @@
         "mt_nvdpxAJTBG"
       ],
       "action": "Live in dist/world/ribbon-core.mjs, counter.mjs, and content/ribbons.json at Bramble’s gate (ribbon): the player repairs and extends three authored repeating color/pitch sequences (ABx4, AABx3, ABCx2) and composes a three-slot repeating My tune sequence.",
-      "reuse": "Partial fit only: restricted to a fixed three-color ribbon palette with three authored repeating-pattern repairs and a short repeat composer, without growing/numeric sequences or general multi-attribute mathematical patterns (agrees with world-coverage-audit.md:35,99,122).",
+      "reuse": "Partial fit only: restricted to a fixed three-color ribbon palette with three authored repeating-pattern repairs and a short repeat composer, without growing/numeric sequences or general multi-attribute mathematical patterns (agrees with world-coverage-audit.md:35,99,122). M5 owns the source. The ribbon task asks for a repeating rule in M4.",
       "source": "dist/world/ribbon-core.mjs, dist/world/counter.mjs, dist/world/content/ribbons.json, dist/world/ribbon-box-core.mjs, dist/world/mill.mjs, dist/world/clockwork-core.mjs, dist/broad-content.mjs, dist/cartographer-ui.mjs, factory/out/investigate/world-coverage-audit.md, curriculum/topic-coverage.csv, factory/packs.json",
       "question": "Could adding a prompt to mark the repeating core unit before repair deepen ribbon-pattern transfer?"
     },
@@ -158,7 +158,7 @@
       "name": "Sorting 2-D and 3-D shapes",
       "place": null,
       "character": "Bobbin",
-      "family": "M3-II",
+      "family": "M5-II",
       "fit": 0,
       "hard": [
         "mt_Mnodea7mG_",
@@ -175,7 +175,7 @@
       "name": "2-D shapes (age 7+)",
       "place": null,
       "character": "Bobbin",
-      "family": "M3-III",
+      "family": "M5-II",
       "fit": 0,
       "hard": [
         "mt_Mnodea7mG_",
@@ -194,7 +194,7 @@
       "name": "Describing Movements",
       "place": null,
       "character": "Bobbin and Léon",
-      "family": "M3-IV",
+      "family": "M5-III",
       "fit": 0,
       "hard": [
         "mt_SH7QgFl8-v",
@@ -211,7 +211,7 @@
       "name": "Lines of symmetry",
       "place": null,
       "character": "Bramble",
-      "family": "M3-IV",
+      "family": "M5-II",
       "fit": 0,
       "hard": [
         "mt_SH7QgFl8-v",
@@ -219,7 +219,7 @@
       ],
       "soft": [],
       "action": "No suitable walking-world player action: no live stop on main lets the player complete a symmetric figure across a given line of symmetry.",
-      "reuse": "Unassigned in /world/. Completing symmetric figures belongs in Act IV Bramble’s table / Library geometry (hard prerequisite mt_hRZyKvz1KN holds Library references at #checkin/geometry and #adventure/geometry-explore; mt_SH7QgFl8-v is unassigned).",
+      "reuse": "Unassigned in /world/. Completing symmetric figures belongs in Act IV Bramble’s table / Library geometry (hard prerequisite mt_hRZyKvz1KN holds Library references at #checkin/geometry and #adventure/geometry-explore; mt_SH7QgFl8-v is unassigned). Treat the early encounter as exposure only. Try a mirror first. Ask for a drawing on a second visit after grid transformations. Check the full hard chain before independent use (planned through Act III).",
       "source": "dist/world/ribbon-core.mjs, dist/world/counter.mjs, dist/world/content/ribbons.json, dist/world/ribbon-box-core.mjs, dist/world/mill.mjs, dist/world/clockwork-core.mjs, dist/broad-content.mjs, dist/cartographer-ui.mjs, factory/out/investigate/world-coverage-audit.md, curriculum/topic-coverage.csv, factory/packs.json",
       "question": "Could Bramble’s folded-cloth mirror grid ask players to paint the matching half across a horizontal, vertical, or diagonal mirror line?"
     },
@@ -228,7 +228,7 @@
       "name": "Nets of 3-D Shapes",
       "place": null,
       "character": "Bobbin",
-      "family": "M3-IV",
+      "family": "M5-IV",
       "fit": 0,
       "hard": [],
       "soft": [],
@@ -242,7 +242,7 @@
       "name": "3-D shapes (age 9+)",
       "place": null,
       "character": "Bobbin",
-      "family": "M3-V",
+      "family": "M5-IV",
       "fit": 0,
       "hard": [
         "mt_vJUa62bxeR",
@@ -259,7 +259,7 @@
       "name": "Estimating Angles",
       "place": null,
       "character": "Bobbin",
-      "family": "M3-IV",
+      "family": "M5-III",
       "fit": 0,
       "hard": [
         "mt_qUGMyMYn9m"
@@ -275,7 +275,7 @@
       "name": "Measuring angles (age 9+)",
       "place": null,
       "character": "Bobbin",
-      "family": "M3-IV",
+      "family": "M5-III",
       "fit": 0,
       "hard": [
         "mt_4MFUAsbx_6",

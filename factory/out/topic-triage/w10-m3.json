@@ -18,7 +18,7 @@
       "name": "Angles in triangles (age 12+)",
       "place": null,
       "character": "Lucie and Bobbin",
-      "family": "M3-VI",
+      "family": "M5-IV",
       "fit": 0,
       "hard": [
         "mt_Jf8xcX4UTq",
@@ -35,7 +35,7 @@
       "name": "Angles with parallel lines",
       "place": null,
       "character": "Bobbin",
-      "family": "M3-VI",
+      "family": "M5-III",
       "fit": 0,
       "hard": [
         "mt_tedML_iu4Y"
@@ -51,7 +51,7 @@
       "name": "Circles: Circumference & Area",
       "place": null,
       "character": "Bobbin",
-      "family": "M3-VI",
+      "family": "M5-V",
       "fit": 0,
       "hard": [
         "mt_tAJH5BrpOx",
@@ -68,7 +68,7 @@
       "name": "Coordinates (age 12+)",
       "place": null,
       "character": "Bobbin and Lucie",
-      "family": "M3-VI",
+      "family": "M5-IV",
       "fit": 0,
       "hard": [
         "mt_2OtRUM_0zW",
@@ -87,7 +87,7 @@
       "name": "Understanding angles (age 12+)",
       "place": null,
       "character": "Bobbin",
-      "family": "M3-VI",
+      "family": "M5-IV",
       "fit": 0,
       "hard": [
         "mt_Jf8xcX4UTq"
@@ -103,7 +103,7 @@
       "name": "Types of angles (age 13+)",
       "place": null,
       "character": "Bobbin and Lucie",
-      "family": "M3-VI",
+      "family": "M5-V",
       "fit": 0,
       "hard": [
         "mt_J03RFlVdas"
@@ -121,7 +121,7 @@
       "name": "Trigonometry basics",
       "place": null,
       "character": "Bobbin and Lucie",
-      "family": "M3-VI",
+      "family": "M5-VI",
       "fit": 0,
       "hard": [
         "mt_1VmTUxBrNd",
@@ -138,7 +138,7 @@
       "name": "Finding efficient methods",
       "place": null,
       "character": "Pip and Bobbin",
-      "family": "M4-I",
+      "family": "M7-I",
       "fit": 0,
       "hard": [],
       "soft": [
@@ -155,7 +155,7 @@
       "name": "Hands-On Problem Solving",
       "place": null,
       "character": "Pip",
-      "family": "M4-I",
+      "family": "M7-I",
       "fit": 0,
       "hard": [],
       "soft": [
@@ -171,7 +171,7 @@
       "name": "Making Sense of Problems",
       "place": null,
       "character": "Pip and Dot",
-      "family": "M4-I",
+      "family": "M7-I",
       "fit": 0,
       "hard": [],
       "soft": [
@@ -191,7 +191,7 @@
       "name": "Real-World to Maths Connections",
       "place": "cafe",
       "character": "Ember",
-      "family": "M4-I",
+      "family": "M7-I",
       "fit": 1,
       "hard": [],
       "soft": [
@@ -208,7 +208,7 @@
       "name": "Spotting mathematical patterns",
       "place": "cafe",
       "character": "Ember",
-      "family": "M4-I",
+      "family": "M7-I",
       "fit": 1,
       "hard": [],
       "soft": [
@@ -225,7 +225,7 @@
       "name": "Using objects to model real problems",
       "place": "cafe",
       "character": "Ember",
-      "family": "M4-I",
+      "family": "M7-I",
       "fit": 1,
       "hard": [],
       "soft": [
@@ -242,7 +242,7 @@
       "name": "Connecting maths to real life",
       "place": null,
       "character": "Pip and Bobbin",
-      "family": "M4-II",
+      "family": "M7-II",
       "fit": 0,
       "hard": [
         "mt_fLOkq-HfPB"
@@ -261,7 +261,7 @@
       "name": "Connecting Representations",
       "place": null,
       "character": "Bobbin and Lucie",
-      "family": "M4-II",
+      "family": "M7-II",
       "fit": 0,
       "hard": [
         "mt_IM1G_7QzTa"
@@ -280,7 +280,7 @@
       "name": "Generalising Patterns",
       "place": null,
       "character": "Bobbin",
-      "family": "M4-II",
+      "family": "M7-II",
       "fit": 0,
       "hard": [
         "mt_RFeVlw0QvX"

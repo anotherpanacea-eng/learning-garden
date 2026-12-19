@@ -18,7 +18,7 @@
       "name": "Transformations on a Grid",
       "place": null,
       "character": "Bramble and Bobbin",
-      "family": "M3-V",
+      "family": "M5-III",
       "fit": 0,
       "hard": [
         "mt_SH7QgFl8-v",
@@ -37,7 +37,7 @@
       "name": "Understanding angles (age 9+)",
       "place": null,
       "character": "Bobbin",
-      "family": "M3-V",
+      "family": "M5-III",
       "fit": 0,
       "hard": [
         "mt_Xt1cRqaBOW"
@@ -55,7 +55,7 @@
       "name": "2-D shapes (age 10+)",
       "place": null,
       "character": "Bobbin",
-      "family": "M3-V",
+      "family": "M5-IV",
       "fit": 0,
       "hard": [
         "mt_4MFUAsbx_6"
@@ -73,7 +73,7 @@
       "name": "3-D shapes (age 10+)",
       "place": null,
       "character": "Bobbin",
-      "family": "M3-V",
+      "family": "M5-IV",
       "fit": 0,
       "hard": [
         "mt_vnJEztczji",
@@ -90,7 +90,7 @@
       "name": "Angles in triangles (age 10+)",
       "place": null,
       "character": "Bobbin",
-      "family": "M3-V",
+      "family": "M5-III",
       "fit": 0,
       "hard": [
         "mt_e4V6hvcuEJ",
@@ -108,7 +108,7 @@
       "name": "Parts of a circle",
       "place": null,
       "character": "Bobbin",
-      "family": "M3-V",
+      "family": "M5-V",
       "fit": 0,
       "hard": [],
       "soft": [],
@@ -122,7 +122,7 @@
       "name": "Translating and reflecting shapes",
       "place": null,
       "character": "Bobbin and Lucie",
-      "family": "M3-V",
+      "family": "M5-III",
       "fit": 0,
       "hard": [
         "mt_R4AY0LKxfl",
@@ -131,7 +131,7 @@
       ],
       "soft": [],
       "action": "No suitable walking-world player action: no stop translates simple shapes on the four-quadrant coordinate plane or reflects them across the x- and y-axes.",
-      "reuse": "Unassigned. Four-quadrant translations and axis reflections belong in Act V-VI Library geometry (all three hard prerequisites are unassigned).",
+      "reuse": "Unassigned. Four-quadrant translations and axis reflections belong in Act V-VI Library geometry (all three hard prerequisites are unassigned). Treat the early encounter as exposure only. Slide a paper shape first. Revisit reflections with signed coordinates once negative numbers are available. Check the full hard chain before independent use (planned through Act IV).",
       "source": "dist/world/ribbon-core.mjs, dist/world/counter.mjs, dist/world/content/ribbons.json, dist/world/ribbon-box-core.mjs, dist/world/mill.mjs, dist/world/clockwork-core.mjs, dist/broad-content.mjs, dist/cartographer-ui.mjs, factory/out/investigate/world-coverage-audit.md, curriculum/topic-coverage.csv, factory/packs.json",
       "question": "Could an Act V-VI coordinate-map desk mirror a bridge outline across the x- and y-axes?"
     },
@@ -140,7 +140,7 @@
       "name": "Understanding angles (age 10+)",
       "place": null,
       "character": "Bobbin",
-      "family": "M3-V",
+      "family": "M5-III",
       "fit": 0,
       "hard": [
         "mt_89riIKwGYp",
@@ -158,7 +158,7 @@
       "name": "3-D shapes (age 11+)",
       "place": null,
       "character": "Bobbin",
-      "family": "M3-VI",
+      "family": "M5-IV",
       "fit": 0,
       "hard": [
         "mt_REwgr0d_ss",
@@ -175,7 +175,7 @@
       "name": "Angles in triangles (age 11+)",
       "place": null,
       "character": "Bobbin",
-      "family": "M3-VI",
+      "family": "M5-IV",
       "fit": 0,
       "hard": [
         "mt_ML5t7n2-U8",
@@ -193,7 +193,7 @@
       "name": "Coordinate Transformations",
       "place": null,
       "character": "Bobbin and Lucie",
-      "family": "M3-VI",
+      "family": "M5-III",
       "fit": 0,
       "hard": [
         "mt_hVpGOEz2kG",
@@ -201,7 +201,7 @@
       ],
       "soft": [],
       "action": "No suitable walking-world player action: no stop performs and describes coordinate translations, rotations, and reflections while establishing congruence of image and preimage.",
-      "reuse": "Unassigned. Rigid coordinate transformations and congruence belong in Act VI Library geometry (hard prerequisites mt_hVpGOEz2kG and mt_lxaM6iVpdr are unassigned).",
+      "reuse": "Unassigned. Rigid coordinate transformations and congruence belong in Act VI Library geometry (hard prerequisites mt_hVpGOEz2kG and mt_lxaM6iVpdr are unassigned). Treat the early encounter as exposure only. Try a whole-number translation with the guide. Revisit the full grid after signed coordinates and fractional positions. Check the full hard chain before independent use (planned through Act IV).",
       "source": "dist/world/ribbon-core.mjs, dist/world/counter.mjs, dist/world/content/ribbons.json, dist/world/ribbon-box-core.mjs, dist/world/mill.mjs, dist/world/clockwork-core.mjs, dist/broad-content.mjs, dist/cartographer-ui.mjs, factory/out/investigate/world-coverage-audit.md, curriculum/topic-coverage.csv, factory/packs.json",
       "question": "Could chaining a translation and a 90-degree rotation on a coordinate grid verify preserved side lengths and angles?"
     },
@@ -210,7 +210,7 @@
       "name": "Measuring angles (age 11+)",
       "place": null,
       "character": "Bobbin and Lucie",
-      "family": "M3-VI",
+      "family": "M5-IV",
       "fit": 0,
       "hard": [
         "mt_4MFUAsbx_6",
@@ -227,7 +227,7 @@
       "name": "Types of angles (age 11+)",
       "place": null,
       "character": "Lucie and Bobbin",
-      "family": "M3-VI",
+      "family": "M5-III",
       "fit": 0,
       "hard": [
         "mt_8H2kO4k2B9",
@@ -244,7 +244,7 @@
       "name": "Properties of triangles and quadrilaterals",
       "place": null,
       "character": "Lucie and Bobbin",
-      "family": "M3-VI",
+      "family": "M5-IV",
       "fit": 0,
       "hard": [
         "mt_WtIFJSCQIT",
@@ -261,7 +261,7 @@
       "name": "Understanding angles (age 11+)",
       "place": null,
       "character": "Bobbin",
-      "family": "M3-VI",
+      "family": "M5-III",
       "fit": 0,
       "hard": [
         "mt_QDTO3GAgcq",
@@ -278,7 +278,7 @@
       "name": "Angle sums in triangles and polygons",
       "place": null,
       "character": "Lucie and Bobbin",
-      "family": "M3-VI",
+      "family": "M5-III",
       "fit": 0,
       "hard": [
         "mt_cdMlC7EpTJ",
