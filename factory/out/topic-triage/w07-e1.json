@@ -1,0 +1,149 @@
+{
+  "order": "TOPIC-TRIAGE-w07-e1",
+  "fleet": "LG-103",
+  "pins": {
+    "main": "97e1a0ce87b039a7d97110b8d0218e3658389365",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "review": "Neon High LG-103 Wave 7 triage pass (revised after Codex Astra 6.3 review). Candidate homes only. Live /world/ fit vs. behind-the-Library-door atlas references verified against main (97e1a0ce); hard chains traced across main and Waves 4-6.",
+  "fit": "0 close reuse, 1 partial fit, 7 unassigned. Family is an authoring suggestion.",
+  "open_questions": [
+    "1 partial fit in /world/ at 97e1a0ce: mt_JVVKT-_AD9 (Using Multiple Sources) at paris via bookstall.mjs:113-140 and content/bookstall.json:44-103 (checking Photo, Dates, or Neither against six questions). The remaining 7 English topics in w07-e1 are unassigned in /world/; 4 of those 7 (plus mt_JVVKT-_AD9 at #archive) hold Library scoped-practice references behind the Library door (#words, #paris, #cafe/batches, #post/packing, #workshop/windows, #living, #archive).",
+    "Reading aloud / phonics decoding of inflectional endings and affixes (mt__CMXZiPfTV, mt_HrgDjxcWvf) requires a human listener for oral pronunciation checks; keep any walking-world word-building cards clearly scoped to meaning and morpheme recognition.",
+    "mt_KmPZ5diLEP (Character Traits and Motivation) stays unassigned because Ask Around (first-page.json:198, partial fit for mt_ukLvUD8DFA) checks a single clue word (\"Probably\") rather than sustained character analysis or contrasting the reader’s own point of view."
+  ],
+  "rows": [
+    {
+      "topic_id": "mt__CMXZiPfTV",
+      "name": "Reading Inflectional Endings",
+      "place": null,
+      "character": "Lucie and Pip",
+      "family": "E1-I",
+      "fit": 0,
+      "hard": [
+        "mt__KHQttMde3"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop practises reading words with common inflectional endings (-s, -es, -ing, -ed, -er, -est), the prefix un-, or multi-syllable decoding (and oral word reading needs a human listener).",
+      "reuse": "Unassigned. Inflectional-ending and prefix un- decoding is absent in /world/ (hard prerequisite mt__KHQttMde3 is unassigned).",
+      "source": "dist/world/ask-around.mjs, dist/world/content/first-page.json, dist/world/bookstall.mjs, dist/world/content/bookstall.json, dist/world/content/valley.json, dist/learning-invitations.mjs, dist/whole-batches-ui.mjs, dist/parcel-packing-ui.mjs, dist/two-windows-ui.mjs, dist/living-adaptive-content.mjs, dist/travelers-archive-ui.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could an Act II-III bookstall word-card strip pair root words with inflectional endings (-ed/-ing/-er) and the prefix un- for meaning while keeping aloud reading parent-listened?"
+    },
+    {
+      "topic_id": "mt_HrgDjxcWvf",
+      "name": "Prefixes and suffixes",
+      "place": null,
+      "character": "Lucie and Pip",
+      "family": "E1-II",
+      "fit": 0,
+      "hard": [
+        "mt__CMXZiPfTV"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop in /world/ practises common prefix and suffix morphology or reading aloud new affixed words (Library #words and #paris, dist/learning-invitations.mjs, hold scoped-practice references behind the Library door).",
+      "reuse": "Unassigned in /world/. Keep linked to Library #words and #paris (hard prerequisite mt__CMXZiPfTV is unassigned).",
+      "source": "dist/world/ask-around.mjs, dist/world/content/first-page.json, dist/world/bookstall.mjs, dist/world/content/bookstall.json, dist/world/content/valley.json, dist/learning-invitations.mjs, dist/whole-batches-ui.mjs, dist/parcel-packing-ui.mjs, dist/two-windows-ui.mjs, dist/living-adaptive-content.mjs, dist/travelers-archive-ui.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could bookstall parcel labels introduce un-, re-, pre-, and -ful/-less root-word checks in Act II-III?"
+    },
+    {
+      "topic_id": "mt_OlhMP7ShFT",
+      "name": "Pictures and Text Working Together",
+      "place": null,
+      "character": "Lucie and Pip",
+      "family": "E3-I",
+      "fit": 0,
+      "hard": [],
+      "soft": [
+        "mt_1KCwbGvm1F"
+      ],
+      "action": "No suitable walking-world player action: no stop in /world/ asks the player to explain how an illustration supports or extends accompanying text (Library #cafe/batches and #post/packing hold scoped-practice references behind the Library door).",
+      "reuse": "Unassigned in /world/. Keep linked to Library #cafe/batches and #post/packing (soft prerequisite mt_1KCwbGvm1F is unassigned).",
+      "source": "dist/world/ask-around.mjs, dist/world/content/first-page.json, dist/world/bookstall.mjs, dist/world/content/bookstall.json, dist/world/content/valley.json, dist/learning-invitations.mjs, dist/whole-batches-ui.mjs, dist/parcel-packing-ui.mjs, dist/two-windows-ui.mjs, dist/living-adaptive-content.mjs, dist/travelers-archive-ui.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could an illustrated valley postcard ask what the picture shows that the written caption left unsaid?"
+    },
+    {
+      "topic_id": "mt_KmPZ5diLEP",
+      "name": "Character Traits and Motivation",
+      "place": null,
+      "character": "Bramble and Lucie",
+      "family": "E3-III",
+      "fit": 0,
+      "hard": [
+        "mt_ukLvUD8DFA",
+        "mt_xjl6AEhnjk"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: Ask Around (first-page.json:198) checks one spoken clue (\"Probably\") for Bramble’s certainty without analysing sustained character traits/motivations from text evidence or distinguishing the reader’s own viewpoint.",
+      "reuse": "Unassigned in /world/ (hard prerequisites mt_ukLvUD8DFA and mt_xjl6AEhnjk have partial fits at ribbon and farm respectively). Treat the early encounter as exposure only. Point to what a character did. Revisit motives after comparing how characters respond. Check the full hard chain before independent use (planned through Act IV).",
+      "source": "dist/world/ask-around.mjs, dist/world/content/first-page.json, dist/world/bookstall.mjs, dist/world/content/bookstall.json, dist/world/content/valley.json, dist/learning-invitations.mjs, dist/whole-batches-ui.mjs, dist/parcel-packing-ui.mjs, dist/two-windows-ui.mjs, dist/living-adaptive-content.mjs, dist/travelers-archive-ui.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could a short Act III valley letter compare why two neighbours disagree about a bridge repair and ask what the player thinks?"
+    },
+    {
+      "topic_id": "mt_k-V37x3zsF",
+      "name": "How authors support their points",
+      "place": null,
+      "character": "Lucie and Dot",
+      "family": "E3-IV",
+      "fit": 0,
+      "hard": [
+        "mt_OltpfaX7l6"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop presents an informational text and asks the player to evaluate whether the author’s reasons and evidence are sound, relevant, and sufficient.",
+      "reuse": "Unassigned. Evaluating informational reasoning and evidence is absent in /world/ (hard prerequisite mt_OltpfaX7l6 is unassigned).",
+      "source": "dist/world/ask-around.mjs, dist/world/content/first-page.json, dist/world/bookstall.mjs, dist/world/content/bookstall.json, dist/world/content/valley.json, dist/learning-invitations.mjs, dist/whole-batches-ui.mjs, dist/parcel-packing-ui.mjs, dist/two-windows-ui.mjs, dist/living-adaptive-content.mjs, dist/travelers-archive-ui.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could Act IV’s town-meeting pamphlets ask players to check which claim has relevant evidence rather than mere opinion?"
+    },
+    {
+      "topic_id": "mt_E_OryWIYkn",
+      "name": "Narrator's Point of View",
+      "place": null,
+      "character": "Lucie",
+      "family": "E3-III",
+      "fit": 0,
+      "hard": [
+        "mt_KmPZ5diLEP"
+      ],
+      "soft": [
+        "mt_xjl6AEhnjk"
+      ],
+      "action": "No suitable walking-world player action: no stop in /world/ contrasts first-person and third-person narration or examines how narrator perspective shapes a story (Library #workshop/windows, dist/two-windows-ui.mjs, holds a scoped-practice reference behind the Library door).",
+      "reuse": "Unassigned in /world/. Keep linked to Library #workshop/windows (hard prerequisite mt_KmPZ5diLEP is unassigned). Treat the early encounter as exposure only. Identify the speaker now. Compare two accounts after working with contrasting viewpoints. Check the full hard chain before independent use (planned through Act IV).",
+      "source": "dist/world/ask-around.mjs, dist/world/content/first-page.json, dist/world/bookstall.mjs, dist/world/content/bookstall.json, dist/world/content/valley.json, dist/learning-invitations.mjs, dist/whole-batches-ui.mjs, dist/parcel-packing-ui.mjs, dist/two-windows-ui.mjs, dist/living-adaptive-content.mjs, dist/travelers-archive-ui.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could pairing Pip’s diary entry with a third-person valley chronicle bring narrator point-of-view contrast into Act III?"
+    },
+    {
+      "topic_id": "mt_S3XMQOYt_D",
+      "name": "Supporting ideas with evidence",
+      "place": null,
+      "character": "Lucie and Dot",
+      "family": "E3-IV",
+      "fit": 0,
+      "hard": [
+        "mt_k-V37x3zsF"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop in /world/ matches specific author claims to the exact supporting reasons and evidence in an informational passage (Library #paris and #living hold scoped-practice references behind the Library door).",
+      "reuse": "Unassigned in /world/. Keep linked to Library #paris and #living (hard prerequisite mt_k-V37x3zsF is unassigned).",
+      "source": "dist/world/ask-around.mjs, dist/world/content/first-page.json, dist/world/bookstall.mjs, dist/world/content/bookstall.json, dist/world/content/valley.json, dist/learning-invitations.mjs, dist/whole-batches-ui.mjs, dist/parcel-packing-ui.mjs, dist/two-windows-ui.mjs, dist/living-adaptive-content.mjs, dist/travelers-archive-ui.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could Lucie’s archive dossier ask players to pin each fact slip to the exact claim it supports?"
+    },
+    {
+      "topic_id": "mt_JVVKT-_AD9",
+      "name": "Using Multiple Sources",
+      "place": "paris",
+      "character": "Lucie",
+      "family": "E3-IV",
+      "fit": 1,
+      "hard": [],
+      "soft": [
+        "mt_Cqm8iy48UI",
+        "mt_ZhUuT__i2H"
+      ],
+      "action": "Live in dist/world/bookstall.mjs:113-140 and dist/world/content/bookstall.json:44-103 at Paris archive (paris): the player checks Photo, Dates, or Neither across six questions to decide which source can answer each question (valley.json also links paris outward to Library #archive, dist/travelers-archive-ui.mjs).",
+      "reuse": "Partial fit only: directly exercises source selection across two supplied sources (Photo vs. Dates vs. Neither), without independent search across multiple print/digital sources or multi-source synthesis.",
+      "source": "dist/world/ask-around.mjs, dist/world/content/first-page.json, dist/world/bookstall.mjs, dist/world/content/bookstall.json, dist/world/content/valley.json, dist/learning-invitations.mjs, dist/whole-batches-ui.mjs, dist/parcel-packing-ui.mjs, dist/two-windows-ui.mjs, dist/living-adaptive-content.mjs, dist/travelers-archive-ui.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could an Act IV archive mystery ask players to combine facts across a ferry timetable, a field note, and a postcard together?"
+    }
+  ]
+}

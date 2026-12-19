@@ -1,0 +1,281 @@
+{
+  "order": "TOPIC-TRIAGE-w07-s1",
+  "fleet": "LG-103",
+  "pins": {
+    "main": "97e1a0ce87b039a7d97110b8d0218e3658389365",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "review": "Neon High LG-103 Wave 7 triage pass (revised after Codex Astra 6.3 review). Candidate homes only. Live /world/ fit vs. behind-the-Library-door atlas references verified against main (97e1a0ce); hard chains traced across main and Waves 4-6.",
+  "fit": "0 close reuse, 0 partial fit, 16 unassigned. Family is an authoring suggestion.",
+  "open_questions": [
+    "All 16 Science topics in w07-s1 are unassigned in /world/ at 97e1a0ce: 11 of the 16 hold explanation or scoped-practice references behind the Library door (#living, #living/movement, #living/plants, #workshop/mending, #workshop/design, #science/rain, #workshop/fair, #science/evidence, #post/lost-and-found).",
+    "valley.json links farm outward to #living/plants, woods outward to #living/notebook, and marsh outward to #science/evidence without live walking-world biology, material-deformation, or design-brief interactions.",
+    "The 8 Insects & Minibeasts topics form a self-contained nature-notebook strand (what is a minibeast -> common naming -> movement/food-chain/body-plan -> insect vs. non-insect -> dichotomous key) that pairs directly with North woods and Old marsh."
+  ],
+  "rows": [
+    {
+      "topic_id": "mt_ppENoD8vf1",
+      "name": "Local Plants & Animals",
+      "place": null,
+      "character": "Dot",
+      "family": "S3-I",
+      "fit": 0,
+      "hard": [
+        "mt_Fw0bbM1e_g",
+        "mt_cM8YS6NXqi"
+      ],
+      "soft": [
+        "mt_w2u9bXP9n7",
+        "mt_xVW5U41tbp",
+        "mt_zir5yyAzUB"
+      ],
+      "action": "No suitable walking-world player action: no stop in /world/ asks the player to identify and name local plants and animals in microhabitats like under a log or in a pond (Library #living, dist/living-spiral-ui.mjs, holds an explanation reference behind the Library door).",
+      "reuse": "Unassigned in /world/. Keep linked to Library #living (hard prerequisites mt_Fw0bbM1e_g and mt_cM8YS6NXqi are Library-only/unassigned).",
+      "source": "dist/world/valley.mjs, dist/world/content/valley.json, dist/world/garden-book.mjs, dist/world/marsh-scene.mjs, dist/world/reed.mjs, dist/world/mill.mjs, dist/living-spiral-ui.mjs, dist/life-stages-content.mjs, dist/body-movement-ui.mjs, dist/food-links-content.mjs, dist/body-clues-content.mjs, dist/mending-shed-content.mjs, dist/plant-study-ui.mjs, dist/design-table-content.mjs, dist/rain-paths-ui.mjs, dist/fair-test-ui.mjs, dist/water-evidence-ui.mjs, dist/lost-found-content.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could North woods and Old marsh let the player lift a fallen log or peek at the pond edge to log local plants and creatures?"
+    },
+    {
+      "topic_id": "mt_BI6oGIO-xM",
+      "name": "What is a minibeast?",
+      "place": null,
+      "character": "Dot and Pip",
+      "family": "S3-I",
+      "fit": 0,
+      "hard": [],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop introduces minibeasts (invertebrates without backbones) or conducts a magnifying-glass bug hunt under logs, stones, and leaves.",
+      "reuse": "Unassigned. Introductory minibeast observation is absent in /world/.",
+      "source": "dist/world/valley.mjs, dist/world/content/valley.json, dist/world/garden-book.mjs, dist/world/marsh-scene.mjs, dist/world/reed.mjs, dist/world/mill.mjs, dist/living-spiral-ui.mjs, dist/life-stages-content.mjs, dist/body-movement-ui.mjs, dist/food-links-content.mjs, dist/body-clues-content.mjs, dist/mending-shed-content.mjs, dist/plant-study-ui.mjs, dist/design-table-content.mjs, dist/rain-paths-ui.mjs, dist/fair-test-ui.mjs, dist/water-evidence-ui.mjs, dist/lost-found-content.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could Dot’s magnifying glass at North woods open an under-log minibeast spotter card?"
+    },
+    {
+      "topic_id": "mt_Wr6DDgr_kH",
+      "name": "Caterpillar to butterfly",
+      "place": null,
+      "character": "Dot",
+      "family": "S3-I",
+      "fit": 0,
+      "hard": [
+        "mt_BI6oGIO-xM"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop in /world/ sequences egg -> caterpillar -> chrysalis -> butterfly metamorphosis (Library #living, dist/life-stages-content.mjs, holds a scoped-practice reference behind the Library door).",
+      "reuse": "Unassigned in /world/. Keep linked to Library #living (hard prerequisite mt_BI6oGIO-xM is unassigned).",
+      "source": "dist/world/valley.mjs, dist/world/content/valley.json, dist/world/garden-book.mjs, dist/world/marsh-scene.mjs, dist/world/reed.mjs, dist/world/mill.mjs, dist/living-spiral-ui.mjs, dist/life-stages-content.mjs, dist/body-movement-ui.mjs, dist/food-links-content.mjs, dist/body-clues-content.mjs, dist/mending-shed-content.mjs, dist/plant-study-ui.mjs, dist/design-table-content.mjs, dist/rain-paths-ui.mjs, dist/fair-test-ui.mjs, dist/water-evidence-ui.mjs, dist/lost-found-content.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could a seasonal meadow milkweed/nettle patch track egg, caterpillar, chrysalis, and butterfly across visits?"
+    },
+    {
+      "topic_id": "mt_yR1moI5kX1",
+      "name": "Common minibeasts: naming and recognising",
+      "place": null,
+      "character": "Dot and Pip",
+      "family": "S3-I",
+      "fit": 0,
+      "hard": [
+        "mt_BI6oGIO-xM"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop teaches recognition and naming of common minibeasts (ladybird, ant, bee, butterfly, spider, snail, worm, woodlouse, caterpillar, beetle).",
+      "reuse": "Unassigned. Minibeast naming and recognition are absent in /world/ (hard prerequisite mt_BI6oGIO-xM is unassigned).",
+      "source": "dist/world/valley.mjs, dist/world/content/valley.json, dist/world/garden-book.mjs, dist/world/marsh-scene.mjs, dist/world/reed.mjs, dist/world/mill.mjs, dist/living-spiral-ui.mjs, dist/life-stages-content.mjs, dist/body-movement-ui.mjs, dist/food-links-content.mjs, dist/body-clues-content.mjs, dist/mending-shed-content.mjs, dist/plant-study-ui.mjs, dist/design-table-content.mjs, dist/rain-paths-ui.mjs, dist/fair-test-ui.mjs, dist/water-evidence-ui.mjs, dist/lost-found-content.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could a North woods field-sketch tray let players identify beetles, woodlice, snails, worms, and spiders without treating any as pests?"
+    },
+    {
+      "topic_id": "mt__7hXSTbu9s",
+      "name": "How minibeasts move",
+      "place": null,
+      "character": "Dot",
+      "family": "S3-I",
+      "fit": 0,
+      "hard": [
+        "mt_yR1moI5kX1"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop in /world/ compares crawling, flying, slithering, jumping, and burrowing or counts legs as a first grouping clue (Library #living/movement, dist/body-movement-ui.mjs, holds an explanation reference behind the Library door).",
+      "reuse": "Unassigned in /world/. Keep linked to Library #living/movement (hard prerequisite mt_yR1moI5kX1 is unassigned).",
+      "source": "dist/world/valley.mjs, dist/world/content/valley.json, dist/world/garden-book.mjs, dist/world/marsh-scene.mjs, dist/world/reed.mjs, dist/world/mill.mjs, dist/living-spiral-ui.mjs, dist/life-stages-content.mjs, dist/body-movement-ui.mjs, dist/food-links-content.mjs, dist/body-clues-content.mjs, dist/mending-shed-content.mjs, dist/plant-study-ui.mjs, dist/design-table-content.mjs, dist/rain-paths-ui.mjs, dist/fair-test-ui.mjs, dist/water-evidence-ui.mjs, dist/lost-found-content.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could Dot’s notebook sort valley minibeasts by how they move and how many legs they have?"
+    },
+    {
+      "topic_id": "mt_QH-Fs97twT",
+      "name": "Minibeasts in the food chain",
+      "place": null,
+      "character": "Dot",
+      "family": "S3-II",
+      "fit": 0,
+      "hard": [
+        "mt_yR1moI5kX1"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop in /world/ builds simple garden food chains showing minibeasts eating plants and being eaten by birds or hedgehogs (Library #living, dist/food-links-content.mjs, holds a scoped-practice reference behind the Library door).",
+      "reuse": "Unassigned in /world/. Keep linked to Library #living (hard prerequisite mt_yR1moI5kX1 is unassigned).",
+      "source": "dist/world/valley.mjs, dist/world/content/valley.json, dist/world/garden-book.mjs, dist/world/marsh-scene.mjs, dist/world/reed.mjs, dist/world/mill.mjs, dist/living-spiral-ui.mjs, dist/life-stages-content.mjs, dist/body-movement-ui.mjs, dist/food-links-content.mjs, dist/body-clues-content.mjs, dist/mending-shed-content.mjs, dist/plant-study-ui.mjs, dist/design-table-content.mjs, dist/rain-paths-ui.mjs, dist/fair-test-ui.mjs, dist/water-evidence-ui.mjs, dist/lost-found-content.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could an Act II garden card link leaf -> caterpillar -> valley sparrow into a three-card food chain?"
+    },
+    {
+      "topic_id": "mt_oNWXXAn3cn",
+      "name": "The insect body plan",
+      "place": null,
+      "character": "Dot",
+      "family": "S3-II",
+      "fit": 0,
+      "hard": [
+        "mt_yR1moI5kX1"
+      ],
+      "soft": [
+        "mt__7hXSTbu9s"
+      ],
+      "action": "No suitable walking-world player action: no stop labels the insect body plan (head, thorax, abdomen, six thorax-attached legs, antennae, exoskeleton).",
+      "reuse": "Unassigned. Insect anatomy is absent in /world/ (hard prerequisite mt_yR1moI5kX1 is unassigned).",
+      "source": "dist/world/valley.mjs, dist/world/content/valley.json, dist/world/garden-book.mjs, dist/world/marsh-scene.mjs, dist/world/reed.mjs, dist/world/mill.mjs, dist/living-spiral-ui.mjs, dist/life-stages-content.mjs, dist/body-movement-ui.mjs, dist/food-links-content.mjs, dist/body-clues-content.mjs, dist/mending-shed-content.mjs, dist/plant-study-ui.mjs, dist/design-table-content.mjs, dist/rain-paths-ui.mjs, dist/fair-test-ui.mjs, dist/water-evidence-ui.mjs, dist/lost-found-content.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could Dot’s magnifying lens let players tap head, thorax, abdomen, antennae, and six legs on a meadow beetle?"
+    },
+    {
+      "topic_id": "mt_4vHa3I5bNj",
+      "name": "Not all minibeasts are insects",
+      "place": null,
+      "character": "Dot",
+      "family": "S3-II",
+      "fit": 0,
+      "hard": [
+        "mt_oNWXXAn3cn"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop in /world/ distinguishes insects (6 legs, 3 body parts) from spiders, woodlice, worms, and snails (Library #living, dist/body-clues-content.mjs, holds a scoped-practice reference behind the Library door).",
+      "reuse": "Unassigned in /world/. Keep linked to Library #living (hard prerequisite mt_oNWXXAn3cn is unassigned).",
+      "source": "dist/world/valley.mjs, dist/world/content/valley.json, dist/world/garden-book.mjs, dist/world/marsh-scene.mjs, dist/world/reed.mjs, dist/world/mill.mjs, dist/living-spiral-ui.mjs, dist/life-stages-content.mjs, dist/body-movement-ui.mjs, dist/food-links-content.mjs, dist/body-clues-content.mjs, dist/mending-shed-content.mjs, dist/plant-study-ui.mjs, dist/design-table-content.mjs, dist/rain-paths-ui.mjs, dist/fair-test-ui.mjs, dist/water-evidence-ui.mjs, dist/lost-found-content.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could a North woods sorting jar play \"Insect or another minibeast?\" using leg count and body segments?"
+    },
+    {
+      "topic_id": "mt__bhJX2SuFJ",
+      "name": "Sorting and Identifying Minibeasts",
+      "place": null,
+      "character": "Dot",
+      "family": "S3-II",
+      "fit": 0,
+      "hard": [
+        "mt_4vHa3I5bNj"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop in /world/ uses branching yes/no dichotomous keys to identify minibeasts (Library #living, dist/body-clues-content.mjs, holds a scoped-practice reference behind the Library door).",
+      "reuse": "Unassigned in /world/. Keep linked to Library #living (hard prerequisite mt_4vHa3I5bNj is unassigned).",
+      "source": "dist/world/valley.mjs, dist/world/content/valley.json, dist/world/garden-book.mjs, dist/world/marsh-scene.mjs, dist/world/reed.mjs, dist/world/mill.mjs, dist/living-spiral-ui.mjs, dist/life-stages-content.mjs, dist/body-movement-ui.mjs, dist/food-links-content.mjs, dist/body-clues-content.mjs, dist/mending-shed-content.mjs, dist/plant-study-ui.mjs, dist/design-table-content.mjs, dist/rain-paths-ui.mjs, dist/fair-test-ui.mjs, dist/water-evidence-ui.mjs, dist/lost-found-content.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could Dot’s field guide step through two or three yes/no questions to name an unfamiliar pond or woodland creature?"
+    },
+    {
+      "topic_id": "mt_auVZZEuXjs",
+      "name": "Describing Material Properties",
+      "place": null,
+      "character": "Bobbin",
+      "family": "S5-I",
+      "fit": 0,
+      "hard": [
+        "mt_ZAJvTcroFO"
+      ],
+      "soft": [
+        "mt_1JFUNQDwAJ"
+      ],
+      "action": "No suitable walking-world player action: no stop compares physical material properties such as hard/soft, stretchy/stiff, shiny/dull, rough/smooth, waterproof/absorbent, or transparent/opaque.",
+      "reuse": "Unassigned. Describing everyday material properties is absent in /world/ (hard prerequisite mt_ZAJvTcroFO is triaged on main).",
+      "source": "dist/world/valley.mjs, dist/world/content/valley.json, dist/world/garden-book.mjs, dist/world/marsh-scene.mjs, dist/world/reed.mjs, dist/world/mill.mjs, dist/living-spiral-ui.mjs, dist/life-stages-content.mjs, dist/body-movement-ui.mjs, dist/food-links-content.mjs, dist/body-clues-content.mjs, dist/mending-shed-content.mjs, dist/plant-study-ui.mjs, dist/design-table-content.mjs, dist/rain-paths-ui.mjs, dist/fair-test-ui.mjs, dist/water-evidence-ui.mjs, dist/lost-found-content.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could Brook mill’s patch box ask which material is waterproof, flexible, or transparent for a leaky lantern or roof?"
+    },
+    {
+      "topic_id": "mt_wf-SJhZ1kC",
+      "name": "Changing Shapes of Solids",
+      "place": null,
+      "character": "Bobbin",
+      "family": "S5-I",
+      "fit": 0,
+      "hard": [
+        "mt_auVZZEuXjs"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop in /world/ investigates changing solid shapes by squashing, bending, twisting, and stretching (Library #workshop/mending, dist/mending-shed-content.mjs, holds a scoped-practice reference behind the Library door).",
+      "reuse": "Unassigned in /world/. Keep linked to Library #workshop/mending (hard prerequisite mt_auVZZEuXjs is unassigned).",
+      "source": "dist/world/valley.mjs, dist/world/content/valley.json, dist/world/garden-book.mjs, dist/world/marsh-scene.mjs, dist/world/reed.mjs, dist/world/mill.mjs, dist/living-spiral-ui.mjs, dist/life-stages-content.mjs, dist/body-movement-ui.mjs, dist/food-links-content.mjs, dist/body-clues-content.mjs, dist/mending-shed-content.mjs, dist/plant-study-ui.mjs, dist/design-table-content.mjs, dist/rain-paths-ui.mjs, dist/fair-test-ui.mjs, dist/water-evidence-ui.mjs, dist/lost-found-content.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could Brook mill’s workshop bench test which solid materials bend, twist, stretch, or stay rigid?"
+    },
+    {
+      "topic_id": "mt_3v0VNkwquK",
+      "name": "What Plants Need to Grow",
+      "place": null,
+      "character": "Dot",
+      "family": "S2-I",
+      "fit": 0,
+      "hard": [
+        "mt_L1469gt34A"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: farm links outward to Library #living/plants (dist/plant-study-ui.mjs holds a scoped-practice reference behind the Library door) without a live walking-world check on water, light, and temperature for plant growth.",
+      "reuse": "Unassigned in /world/. Keep linked to Library #living/plants (hard prerequisite mt_L1469gt34A is unassigned).",
+      "source": "dist/world/valley.mjs, dist/world/content/valley.json, dist/world/garden-book.mjs, dist/world/marsh-scene.mjs, dist/world/reed.mjs, dist/world/mill.mjs, dist/living-spiral-ui.mjs, dist/life-stages-content.mjs, dist/body-movement-ui.mjs, dist/food-links-content.mjs, dist/body-clues-content.mjs, dist/mending-shed-content.mjs, dist/plant-study-ui.mjs, dist/design-table-content.mjs, dist/rain-paths-ui.mjs, dist/fair-test-ui.mjs, dist/water-evidence-ui.mjs, dist/lost-found-content.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could Dot’s farm windowsill compare watered/lit seedlings against dry or shaded pots over visits?"
+    },
+    {
+      "topic_id": "mt_hi8cVycbwn",
+      "name": "Modelling with Sketches",
+      "place": null,
+      "character": "Bobbin",
+      "family": "S1-I",
+      "fit": 0,
+      "hard": [
+        "mt_XirhnAB6Ye"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop asks the player to sketch or build a simple model showing how an object’s shape helps its function.",
+      "reuse": "Unassigned. Function-focused sketching/modelling is absent in /world/ (hard prerequisite mt_XirhnAB6Ye is unassigned).",
+      "source": "dist/world/valley.mjs, dist/world/content/valley.json, dist/world/garden-book.mjs, dist/world/marsh-scene.mjs, dist/world/reed.mjs, dist/world/mill.mjs, dist/living-spiral-ui.mjs, dist/life-stages-content.mjs, dist/body-movement-ui.mjs, dist/food-links-content.mjs, dist/body-clues-content.mjs, dist/mending-shed-content.mjs, dist/plant-study-ui.mjs, dist/design-table-content.mjs, dist/rain-paths-ui.mjs, dist/fair-test-ui.mjs, dist/water-evidence-ui.mjs, dist/lost-found-content.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could Bobbin’s workbench ask players to choose or annotate a scoop/spout shape that solves a spilling-water problem?"
+    },
+    {
+      "topic_id": "mt_nNYo5A-7Bl",
+      "name": "Comparing Design Solutions",
+      "place": null,
+      "character": "Bobbin and Dot",
+      "family": "S1-II",
+      "fit": 0,
+      "hard": [
+        "mt_ZFwPZaDJ0_",
+        "mt_hi8cVycbwn"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop in /world/ analyses test data from two candidate design solutions to compare strengths and weaknesses (Library #workshop/design, dist/design-table-content.mjs, holds a scoped-practice reference behind the Library door).",
+      "reuse": "Unassigned in /world/. Keep linked to Library #workshop/design (hard prerequisites mt_ZFwPZaDJ0_ and mt_hi8cVycbwn are Library-only/unassigned).",
+      "source": "dist/world/valley.mjs, dist/world/content/valley.json, dist/world/garden-book.mjs, dist/world/marsh-scene.mjs, dist/world/reed.mjs, dist/world/mill.mjs, dist/living-spiral-ui.mjs, dist/life-stages-content.mjs, dist/body-movement-ui.mjs, dist/food-links-content.mjs, dist/body-clues-content.mjs, dist/mending-shed-content.mjs, dist/plant-study-ui.mjs, dist/design-table-content.mjs, dist/rain-paths-ui.mjs, dist/fair-test-ui.mjs, dist/water-evidence-ui.mjs, dist/lost-found-content.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could comparing two rain-bag or boat-hull test cards at Brook mill bring design-comparison evidence into /world/?"
+    },
+    {
+      "topic_id": "mt_Hw70LI5xza",
+      "name": "Observation vs Interpretation",
+      "place": null,
+      "character": "Dot and Lucie",
+      "family": "S1-II",
+      "fit": 0,
+      "hard": [],
+      "soft": [
+        "mt_klyw-tdlhP"
+      ],
+      "action": "No suitable walking-world player action: marsh links outward to Library #science/evidence, and five Library rooms (#living/plants, #science/rain, #workshop/fair, #science/evidence, #post/lost-and-found) hold scoped-practice/explanation references behind the Library door; reed.mjs:55-56 distinguishes observed water-level change from its unknown cause in feedback without asking the player to independently classify observation versus interpretation (matching world-coverage-audit.md:67), and orchard.json’s Sponge map note is flavour text.",
+      "reuse": "Unassigned in /world/. Keep linked to Library #science/evidence and #post/lost-and-found (soft prerequisite mt_klyw-tdlhP is triaged on main).",
+      "source": "dist/world/valley.mjs, dist/world/content/valley.json, dist/world/garden-book.mjs, dist/world/marsh-scene.mjs, dist/world/reed.mjs, dist/world/mill.mjs, dist/living-spiral-ui.mjs, dist/life-stages-content.mjs, dist/body-movement-ui.mjs, dist/food-links-content.mjs, dist/body-clues-content.mjs, dist/mending-shed-content.mjs, dist/plant-study-ui.mjs, dist/design-table-content.mjs, dist/rain-paths-ui.mjs, dist/fair-test-ui.mjs, dist/water-evidence-ui.mjs, dist/lost-found-content.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could Old marsh’s puddle log ask the player to sort what they directly saw (\"muddy bank\") from what they guessed (\"flooded last night\")?"
+    },
+    {
+      "topic_id": "mt_Z5-fSCOBep",
+      "name": "Simple Design Problems",
+      "place": null,
+      "character": "Bobbin",
+      "family": "S1-III",
+      "fit": 0,
+      "hard": [
+        "mt_nNYo5A-7Bl"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop in /world/ defines a design problem with explicit success criteria and material/time/cost constraints (Library #workshop/design, dist/design-table-content.mjs, holds a scoped-practice reference behind the Library door).",
+      "reuse": "Unassigned in /world/. Keep linked to Library #workshop/design (hard prerequisite mt_nNYo5A-7Bl is Library-only/unassigned).",
+      "source": "dist/world/valley.mjs, dist/world/content/valley.json, dist/world/garden-book.mjs, dist/world/marsh-scene.mjs, dist/world/reed.mjs, dist/world/mill.mjs, dist/living-spiral-ui.mjs, dist/life-stages-content.mjs, dist/body-movement-ui.mjs, dist/food-links-content.mjs, dist/body-clues-content.mjs, dist/mending-shed-content.mjs, dist/plant-study-ui.mjs, dist/design-table-content.mjs, dist/rain-paths-ui.mjs, dist/fair-test-ui.mjs, dist/water-evidence-ui.mjs, dist/lost-found-content.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could an Act III mill-bridge repair brief ask players to separate must-have criteria from budget and material constraints?"
+    }
+  ]
+}
