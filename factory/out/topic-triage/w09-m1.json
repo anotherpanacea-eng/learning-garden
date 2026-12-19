@@ -1,0 +1,275 @@
+{
+  "order": "TOPIC-TRIAGE-w09-m1",
+  "fleet": "LG-103",
+  "pins": {
+    "main": "97e1a0ce87b039a7d97110b8d0218e3658389365",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "review": "Neon High LG-103 Wave 9 Mathematics triage pass (revised after Codex Astra 6.3 review). Candidate homes only. Live /world/ fit verified against main (97e1a0ce); upstream Marble title/description mismatches flagged; prerequisite statuses traced against main (97e1a0ce) and external draft triage candidates.",
+  "fit": "0 close reuse, 3 partial fit, 12 unassigned. Family is an authoring suggestion.",
+  "open_questions": [
+    "3 partial fits in /world/ at 97e1a0ce, all at farm: mt_SXbZ3bC9z7 (Comparing fractions) via dist/world/jug.mjs:53-69,392-425 (#jug-vs Compare mode) and jug-core.mjs (compare, RIM=12 with 6 as half-benchmark); mt_ZLqYE7la4Z (Addition and subtraction word problems) via dist/world/content/jug.json:2-4,11 (Cottage 2/3 and Baker 1/3 combined visually); and mt_e7filQgayF (Fraction Word Problems) via dist/world/jug.mjs:245-257 and content/jug.json:2-4 (predicting whether two unlike-denominator orders exceed, equal, or fall short of one whole before pouring). All 12 remaining Fractions topics in w09-m1 are unassigned in /world/.",
+    "Upstream Marble title/description mismatches flagged: mt_Fl7b8q9pI1 and mt_Ii1hV4V5ql carry \"Decimal place value\" titles while describing rounding decimals to whole numbers or one decimal place; mt_AYzE1EAvI0 and mt_HJA2Oz-Zh1 both carry \"Fractions of a whole\" titles while describing whole-number-as-fraction equivalence and fraction-by-whole-number multiplication word problems respectively.",
+    "Decimal rounding, mixed numbers, and fraction multiplication/division belong in Act III-V Library #numbers or farm/mill expansions rather than Act I jug pours."
+  ],
+  "rows": [
+    {
+      "topic_id": "mt_Fl7b8q9pI1",
+      "name": "Decimal place value",
+      "place": null,
+      "character": "Bobbin",
+      "family": "M3-III",
+      "fit": 0,
+      "hard": [
+        "mt_TqDq6jyOmL"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: Marble’s pinned description covers rounding decimals with one decimal place to the nearest whole number; no stop rounds decimals.",
+      "reuse": "Unassigned in /world/. Rounding tenths to whole numbers belongs in Act IV Library #numbers (hard prerequisite mt_TqDq6jyOmL holds a Library scoped-practice reference at #numbers/hundredths).",
+      "source": "dist/world/jug.mjs, dist/world/jug-core.mjs, dist/world/content/jug.json, dist/world/birthday.mjs, dist/hundredths-ui.mjs, dist/fraction-trail-ui.mjs, factory/out/topic-triage/m3-jug.json, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could a farm rain-gauge or river-depth log practice rounding 1-decimal-place readings to the nearest whole centimeter?"
+    },
+    {
+      "topic_id": "mt_wB-GBDkoNr",
+      "name": "Decimals and fractions",
+      "place": null,
+      "character": "Bobbin and Pip",
+      "family": "M3-III",
+      "fit": 0,
+      "hard": [
+        "mt_TqDq6jyOmL"
+      ],
+      "soft": [
+        "mt_3y7xKP9MjU",
+        "mt_CBHwluE6Lp"
+      ],
+      "action": "No suitable walking-world player action: no stop solves measure and money problems combining fractions and decimals to two decimal places.",
+      "reuse": "Unassigned in /world/. Measure/money decimal-fraction problems fit Act IV Library #numbers (hard prerequisite mt_TqDq6jyOmL holds a Library scoped-practice reference at #numbers/hundredths).",
+      "source": "dist/world/jug.mjs, dist/world/jug-core.mjs, dist/world/content/jug.json, dist/world/birthday.mjs, dist/hundredths-ui.mjs, dist/fraction-trail-ui.mjs, factory/out/topic-triage/m3-jug.json, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could an Act IV floating-market bill pair $0.25/$0.50/$0.75 prices with quarter- and half-kilogram produce bags?"
+    },
+    {
+      "topic_id": "mt_DRlbMok2lT",
+      "name": "Fraction-Decimal Equivalents",
+      "place": null,
+      "character": "Bobbin and Dot",
+      "family": "M3-III",
+      "fit": 0,
+      "hard": [
+        "mt_TqDq6jyOmL"
+      ],
+      "soft": [
+        "mt_Ep7TDFuYUa"
+      ],
+      "action": "No suitable walking-world player action: jug-core.mjs pours quarters and halves without linking 1/4, 1/2, and 3/4 to decimal equivalents (0.25, 0.5, 0.75).",
+      "reuse": "Unassigned in /world/. Quarter/half decimal equivalents belong in Act IV Library #numbers (hard prerequisite mt_TqDq6jyOmL holds a Library scoped-practice reference at #numbers/hundredths).",
+      "source": "dist/world/jug.mjs, dist/world/jug-core.mjs, dist/world/content/jug.json, dist/world/birthday.mjs, dist/hundredths-ui.mjs, dist/fraction-trail-ui.mjs, factory/out/topic-triage/m3-jug.json, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could adding a decimal-liter toggle beside the farm jug’s 1/4, 1/2, and 3/4 marks bridge fractions into 0.25, 0.5, and 0.75?"
+    },
+    {
+      "topic_id": "mt_AYzE1EAvI0",
+      "name": "Fractions of a whole (age 8+)",
+      "place": null,
+      "character": "Pip and Dot",
+      "family": "M3-II",
+      "fit": 0,
+      "hard": [
+        "mt_ndGqFPWyen"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: jug-core.mjs restricts water orders to parts <= whole (up to 1 whole jug), without expressing whole numbers like 3 as 3/1 or recognizing 6/1 = 6.",
+      "reuse": "Unassigned in /world/. Expressing whole numbers as fractions is absent in /world/ (hard prerequisite mt_ndGqFPWyen has a partial fit at farm and a Library scoped-practice reference at #cafe/fractions).",
+      "source": "dist/world/jug.mjs, dist/world/jug-core.mjs, dist/world/content/jug.json, dist/world/birthday.mjs, dist/hundredths-ui.mjs, dist/fraction-trail-ui.mjs, factory/out/topic-triage/m3-jug.json, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could filling multiple whole jugs on the farm bench show 1 = 4/4, 2 = 8/4, and 3 = 3/1 visually?"
+    },
+    {
+      "topic_id": "mt_SXbZ3bC9z7",
+      "name": "Comparing fractions (age 9+)",
+      "place": "farm",
+      "character": "Pip",
+      "family": "M3-II",
+      "fit": 1,
+      "hard": [
+        "mt_HnKbuCliNS",
+        "mt_ebPelt-qAl"
+      ],
+      "soft": [],
+      "action": "Live in dist/world/jug.mjs:52-70 (#jug-vs Compare mode) and jug-core.mjs (compare, RIM=12 with 6 marked as half) at farm: the player compares two fractions with different denominators on a shared 12-unit visual scale, guessing lower, level, or higher before pouring.",
+      "reuse": "Partial fit only: compares pairs of proper fractions whose denominators divide 12 on a visual 12-unit scale with a 1/2 mark, without ordering three or more fractions or computing symbolic common denominators/numerators (hard prerequisites mt_HnKbuCliNS and mt_ebPelt-qAl also have partial fits at farm).",
+      "source": "dist/world/jug.mjs, dist/world/jug-core.mjs, dist/world/content/jug.json, dist/world/birthday.mjs, dist/hundredths-ui.mjs, dist/fraction-trail-ui.mjs, factory/out/topic-triage/m3-jug.json, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could an Act IV farm-jug compare challenge ask players to order three jugs and justify which sits above or below 1/2?"
+    },
+    {
+      "topic_id": "mt_Ii1hV4V5ql",
+      "name": "Decimal place value (age 9+)",
+      "place": null,
+      "character": "Bobbin",
+      "family": "M3-III",
+      "fit": 0,
+      "hard": [
+        "mt_Fl7b8q9pI1"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: Marble’s pinned description covers rounding two-decimal-place numbers to the nearest whole number and to one decimal place; no stop rounds hundredths.",
+      "reuse": "Unassigned. Rounding two-decimal-place values belongs in Act IV-V Library #numbers (hard prerequisite mt_Fl7b8q9pI1 is unassigned).",
+      "source": "dist/world/jug.mjs, dist/world/jug-core.mjs, dist/world/content/jug.json, dist/world/birthday.mjs, dist/hundredths-ui.mjs, dist/fraction-trail-ui.mjs, factory/out/topic-triage/m3-jug.json, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could rounding market weights like 2.47 kg to 2.5 kg or 2 kg anchor Act IV decimal rounding?"
+    },
+    {
+      "topic_id": "mt_sA2OvTiech",
+      "name": "Decimals to three places",
+      "place": null,
+      "character": "Bobbin and Lucie",
+      "family": "M1-III",
+      "fit": 0,
+      "hard": [
+        "mt_933BohS9BH"
+      ],
+      "soft": [
+        "mt_Ii1hV4V5ql"
+      ],
+      "action": "No suitable walking-world player action: no stop solves problems involving numbers with up to three decimal places (thousandths).",
+      "reuse": "Unassigned. Thousandths decimal problems belong in Act V Library #numbers (hard prerequisite mt_933BohS9BH is unassigned). M3 owns the source. The proposed M1 task involves computation to three decimal places.",
+      "source": "dist/world/jug.mjs, dist/world/jug-core.mjs, dist/world/content/jug.json, dist/world/birthday.mjs, dist/hundredths-ui.mjs, dist/fraction-trail-ui.mjs, factory/out/topic-triage/m3-jug.json, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could Act V science-lab mass or timing readings (e.g. 1.245 s) ground three-decimal-place problems?"
+    },
+    {
+      "topic_id": "mt_HJA2Oz-Zh1",
+      "name": "Fractions of a whole (age 9+)",
+      "place": null,
+      "character": "Ember and Pip",
+      "family": "M3-IV",
+      "fit": 0,
+      "hard": [
+        "mt_TgHxujL81r"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: birthday.mjs scales whole mL quantities by whole numbers rather than solving word problems multiplying a fraction by a whole number with fraction equations.",
+      "reuse": "Unassigned. Multiplying a fraction by a whole number belongs in Act IV cafe/farm recipe cards (hard prerequisite mt_TgHxujL81r is unassigned).",
+      "source": "dist/world/jug.mjs, dist/world/jug-core.mjs, dist/world/content/jug.json, dist/world/birthday.mjs, dist/hundredths-ui.mjs, dist/fraction-trail-ui.mjs, factory/out/topic-triage/m3-jug.json, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could multiplying 3/4 cup of berries across 5 valley pies anchor fraction-by-whole-number word problems?"
+    },
+    {
+      "topic_id": "mt_o_p-3tCxiM",
+      "name": "Mixed numbers and improper fractions",
+      "place": null,
+      "character": "Pip and Dot",
+      "family": "M3-III",
+      "fit": 0,
+      "hard": [
+        "mt_09sySPqM9Z",
+        "mt_AYzE1EAvI0",
+        "mt_vKcxX6iNOA"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: jug-core.mjs:7,31-34 caps each individual water order at 1 whole (though combined pours can spill past RIM=12), and never converts between improper fractions (6/5) and mixed numbers (1 1/5).",
+      "reuse": "Unassigned in /world/. Mixed numbers and improper fractions are absent in /world/ (hard prerequisite mt_vKcxX6iNOA has a partial fit at farm and a Library scoped-practice reference at #cafe/fractions; mt_09sySPqM9Z and mt_AYzE1EAvI0 are unassigned).",
+      "source": "dist/world/jug.mjs, dist/world/jug-core.mjs, dist/world/content/jug.json, dist/world/birthday.mjs, dist/hundredths-ui.mjs, dist/fraction-trail-ui.mjs, factory/out/topic-triage/m3-jug.json, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could a two-jug overflow bench at the farm convert 5/4 into 1 1/4 jug visually?"
+    },
+    {
+      "topic_id": "mt_70qDTI14td",
+      "name": "Adding and subtracting mixed numbers",
+      "place": null,
+      "character": "Pip and Dot",
+      "family": "M3-III",
+      "fit": 0,
+      "hard": [
+        "mt_VgOePicFYK",
+        "mt_o_p-3tCxiM"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: jug-core.mjs pours proper fractions summing near 1 whole jug without adding or subtracting mixed numbers with like denominators.",
+      "reuse": "Unassigned in /world/. Adding and subtracting mixed numbers is absent in /world/ (hard prerequisite mt_VgOePicFYK has a partial fit at farm in draft PR #741; mt_o_p-3tCxiM is unassigned).",
+      "source": "dist/world/jug.mjs, dist/world/jug-core.mjs, dist/world/content/jug.json, dist/world/birthday.mjs, dist/hundredths-ui.mjs, dist/fraction-trail-ui.mjs, factory/out/topic-triage/m3-jug.json, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could combining 1 3/4 and 2 2/4 jugs for orchard watering teach regrouping mixed numbers?"
+    },
+    {
+      "topic_id": "mt_ZLqYE7la4Z",
+      "name": "Addition and subtraction word problems",
+      "place": "farm",
+      "character": "Pip",
+      "family": "M3-III",
+      "fit": 1,
+      "hard": [
+        "mt_70qDTI14td"
+      ],
+      "soft": [],
+      "action": "Live in dist/world/jug.mjs and dist/world/content/jug.json:2-4,11 at farm: the player solves a contextual like-denominator addition word problem with visual jug models (combining Cottage 2/3 and Baker 1/3; see factory/out/topic-triage/m3-jug.json:81-82).",
+      "reuse": "Partial fit only: exercises visual contextual addition of like-denominator proper fractions without fraction subtraction, mixed numbers, or written equations (hard prerequisite mt_70qDTI14td is unassigned).",
+      "source": "dist/world/jug.mjs, dist/world/jug-core.mjs, dist/world/content/jug.json, dist/world/birthday.mjs, dist/hundredths-ui.mjs, dist/fraction-trail-ui.mjs, factory/out/topic-triage/m3-jug.json, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could ribbon-cutting or recipe-leftover stories add subtraction and written equations to farm’s like-denominator jug problems?"
+    },
+    {
+      "topic_id": "mt_PL9VkDwXfh",
+      "name": "Comparing fractions (age 10+)",
+      "place": null,
+      "character": "Pip and Bobbin",
+      "family": "M3-III",
+      "fit": 0,
+      "hard": [
+        "mt_SXbZ3bC9z7",
+        "mt_b7T-CjOYUR"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: jug.mjs compares proper fractions <= 1 only, without comparing and ordering fractions greater than 1 via common denominators or benchmarks.",
+      "reuse": "Unassigned in /world/. Comparing fractions greater than 1 belongs in Act V Library #numbers (hard prerequisite mt_SXbZ3bC9z7 has a partial fit at farm; mt_b7T-CjOYUR is unassigned).",
+      "source": "dist/world/jug.mjs, dist/world/jug-core.mjs, dist/world/content/jug.json, dist/world/birthday.mjs, dist/hundredths-ui.mjs, dist/fraction-trail-ui.mjs, factory/out/topic-triage/m3-jug.json, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could comparing timber lengths like 7/4 m and 11/6 m at Brook mill extend fraction comparison above 1?"
+    },
+    {
+      "topic_id": "mt_e7filQgayF",
+      "name": "Fraction Word Problems",
+      "place": "farm",
+      "character": "Pip",
+      "family": "M3-III",
+      "fit": 1,
+      "hard": [
+        "mt_14T5yPXUq_"
+      ],
+      "soft": [
+        "mt_ZLqYE7la4Z"
+      ],
+      "action": "Live in dist/world/jug.mjs:245-257 and dist/world/content/jug.json:2-4 at farm: the player predicts whether two unlike-denominator water orders exceed, equal, or fall short of one whole, then checks visually by pouring.",
+      "reuse": "Partial fit only: exercises benchmark-to-1 estimation and visual checking on unlike-denominator addition stories, without fraction subtraction, written equations, or arbitrary-denominator word problems (hard prerequisite mt_14T5yPXUq_ is unassigned).",
+      "source": "dist/world/jug.mjs, dist/world/jug-core.mjs, dist/world/content/jug.json, dist/world/birthday.mjs, dist/hundredths-ui.mjs, dist/fraction-trail-ui.mjs, factory/out/topic-triage/m3-jug.json, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could adding subtraction and written equation checks extend farm’s unlike-denominator benchmark estimation?"
+    },
+    {
+      "topic_id": "mt_AabJisinfi",
+      "name": "Multiplying fractions (age 10+)",
+      "place": null,
+      "character": "Bobbin and Ember",
+      "family": "M3-IV",
+      "fit": 0,
+      "hard": [
+        "mt_TgHxujL81r",
+        "mt_b7T-CjOYUR"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop multiplies a fraction by a fraction, interprets (a/b) x q as parts of parts, or simplifies fraction products.",
+      "reuse": "Unassigned. Fraction-by-fraction multiplication belongs in Act V Library #numbers (hard prerequisites mt_TgHxujL81r and mt_b7T-CjOYUR are unassigned).",
+      "source": "dist/world/jug.mjs, dist/world/jug-core.mjs, dist/world/content/jug.json, dist/world/birthday.mjs, dist/hundredths-ui.mjs, dist/fraction-trail-ui.mjs, factory/out/topic-triage/m3-jug.json, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could an Act V garden-plot area grid show 2/3 of 3/4 of a bed visually?"
+    },
+    {
+      "topic_id": "mt_1PAWhRhpdg",
+      "name": "Dividing by Fractions",
+      "place": null,
+      "character": "Ember and Bobbin",
+      "family": "M3-IV",
+      "fit": 0,
+      "hard": [
+        "mt_AabJisinfi"
+      ],
+      "soft": [
+        "mt_4Km38F4L-6",
+        "mt_ifPDOYvUqm"
+      ],
+      "action": "No suitable walking-world player action: no stop models dividing a whole number by a unit fraction (e.g. 4 / (1/5) = 20) or explains why the quotient exceeds the dividend.",
+      "reuse": "Unassigned. Dividing a whole number by a unit fraction belongs in Act V Library #numbers (hard prerequisite mt_AabJisinfi is unassigned).",
+      "source": "dist/world/jug.mjs, dist/world/jug-core.mjs, dist/world/content/jug.json, dist/world/birthday.mjs, dist/hundredths-ui.mjs, dist/fraction-trail-ui.mjs, factory/out/topic-triage/m3-jug.json, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could slicing 4 loaves into 1/5-loaf shares show visually why 4 divided by 1/5 equals 20?"
+    }
+  ]
+}

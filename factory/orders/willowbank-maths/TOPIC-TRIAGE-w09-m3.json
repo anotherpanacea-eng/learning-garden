@@ -1,0 +1,52 @@
+{
+  "id": "TOPIC-TRIAGE-w09-m3",
+  "type": "TOPIC-TRIAGE",
+  "tier": "A",
+  "batch": "willowbank-maths",
+  "inputs": {
+    "pins": {
+      "main": "97e1a0ce87b039a7d97110b8d0218e3658389365",
+      "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+    },
+    "files": [
+      "curriculum/six-act-topic-plan.csv",
+      "curriculum/marble/dependencies.json",
+      "curriculum/topic-coverage.csv",
+      "factory/lesson-brief.md",
+      "factory/packs.json",
+      "docs/six-act-strands.md",
+      "dist/world/mill-core.mjs",
+      "dist/world/shadow-core.mjs"
+    ],
+    "topic_ids": [
+      "mt_OzRZ89GrQW",
+      "mt_6_O6THdEDK",
+      "mt_jHv4BgRK8B",
+      "mt_4m8BimI4G5",
+      "mt_3XJkeIn6J6",
+      "mt_4emC463IyW",
+      "mt_WfrE_4r-kY",
+      "mt_Jvvh5P06NV",
+      "mt_mFJ-2ZF6Tk",
+      "mt_UNzojLkNdm",
+      "mt_IL86kadLSS",
+      "mt_GzcJEVkNRn",
+      "mt_AQo4u7O4sM",
+      "mt_eMtV6tBSJm",
+      "mt_eiB3-6pu6a"
+    ],
+    "seat": "Neon High",
+    "brief": "LG-100 candidate review. Measurement (15). At the ford, trace an instruction from the traveller’s point of view. Compare a turn, a distance and a position. Keep only the action relevant to each row. These are prompts to test. Leave weak fits unassigned. Look up the original pack reviews and actual game action for each ID."
+  },
+  "output": "factory/out/topic-triage/w09-m3.json",
+  "checks": [
+    "Recheck current main, active work and exact IDs before claiming files. Match names and direct hard and soft edges, then trace all hard ancestors.",
+    "Describe an observed action, a gap and a different use. Check the Library separately. Cite a file or state what evidence is missing."
+  ],
+  "accept": "Distinct IDs, honest world fit, evidence, proposed act family and unresolved prerequisites. Recheck earlier rows that depend on these topics.",
+  "forbid": [
+    "Grade gates, inferred mastery or new credit",
+    "Runtime, save, atlas or deployment changes",
+    "Invented observations or copying research prose"
+  ]
+}
