@@ -1,0 +1,54 @@
+{
+  "id": "TOPIC-TRIAGE-w08-m1",
+  "type": "TOPIC-TRIAGE",
+  "tier": "A",
+  "batch": "willowbank-maths",
+  "inputs": {
+    "pins": {
+      "main": "97e1a0ce87b039a7d97110b8d0218e3658389365",
+      "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+    },
+    "files": [
+      "curriculum/six-act-topic-plan.csv",
+      "curriculum/marble/dependencies.json",
+      "curriculum/topic-coverage.csv",
+      "factory/lesson-brief.md",
+      "factory/packs.json",
+      "docs/six-act-strands.md",
+      "dist/world/orchard-core.mjs",
+      "dist/world/supper-core.mjs"
+    ],
+    "topic_ids": [
+      "mt_PgsHGYJMH-",
+      "mt_yJmvUCCym7",
+      "mt_PpWSHA-0kv",
+      "mt_QCgbiVrwnp",
+      "mt_ezc2m_0dzN",
+      "mt_3e_PQxwC12",
+      "mt_T76hKqXf0z",
+      "mt_Zx1xZM-RbX",
+      "mt_ehGS_uVSJv",
+      "mt_wzAZ8qFDc4",
+      "mt_TiQbi027PE",
+      "mt_zxST3MarI9",
+      "mt_QaYfeVL-0C",
+      "mt_oDU_8zMZjp",
+      "mt_XuHmIn2xje",
+      "mt_19j_5AuuQI",
+      "mt_HFRYjTb-Z5"
+    ],
+    "seat": "Neon High",
+    "brief": "LG-100 candidate review. Addition & Subtraction (17). Let a customer take some of the goods away. Can the player reconstruct the original amount and explain what one digit represents? These are prompts to test. Leave weak fits unassigned. Look up the original pack reviews and actual game action for each ID."
+  },
+  "output": "factory/out/topic-triage/w08-m1.json",
+  "checks": [
+    "Recheck current main, active work and exact IDs before claiming files. Match names and direct hard and soft edges, then trace all hard ancestors.",
+    "Describe an observed action, a gap and a different use. Check the Library separately. Cite a file or state what evidence is missing."
+  ],
+  "accept": "Distinct IDs, honest world fit, evidence, proposed act family and unresolved prerequisites. Recheck earlier rows that depend on these topics.",
+  "forbid": [
+    "Grade gates, inferred mastery or new credit",
+    "Runtime, save, atlas or deployment changes",
+    "Invented observations or copying research prose"
+  ]
+}

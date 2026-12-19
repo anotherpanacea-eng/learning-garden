@@ -1,0 +1,310 @@
+{
+  "order": "TOPIC-TRIAGE-w08-m1",
+  "fleet": "LG-103",
+  "pins": {
+    "main": "97e1a0ce87b039a7d97110b8d0218e3658389365",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "review": "Neon High LG-103 Wave 8 Mathematics triage pass (revised after Codex Astra 6.3 review). Candidate homes only. Live /world/ fit verified against main (97e1a0ce); upstream Marble title/description mismatches flagged; hard chains traced across main and Waves 4-7.",
+  "fit": "0 close reuse, 3 partial fit, 14 unassigned. Family is an authoring suggestion.",
+  "open_questions": [
+    "3 partial fits in /world/ at 97e1a0ce: mt_yJmvUCCym7 (Addition and subtraction word problems within 10) and mt_ezc2m_0dzN (Finding a missing number in addition / unknown-addend subtraction) at cafe via orchard.mjs, orchard-core.mjs (price + return = tender), content/orchard.json, and loft-core.mjs / loft.mjs:54-59,326-347 (four change scenarios across three complements to 10¢ plus the exact-payment 4¢ spoon); and mt_19j_5AuuQI (Numbers on a number line) at mill via the equally spaced 0-5 ruler (dist/world/index.html:1468-1484, mill.mjs:26-32) alongside Bobbin’s bidirectional 0-5 interval track (clockwork-core.mjs:8-17, content/window.json:3-7). All 14 remaining topics in w08-m1 are unassigned in /world/.",
+    "loft-core.mjs:50-54 demonstrates counting on with pennies from 6¢ (\"seven, eight, nine... Ten!\") in the bun demo, but players do not practice counting back or choosing count-on/count-back strategies independently, so mt_PpWSHA-0kv stays unassigned.",
+    "Multi-digit mental/written addition (mt_wzAZ8qFDc4, mt_TiQbi027PE, mt_HFRYjTb-Z5) and extending number-line diagrams from 0-5 to sums/differences within 100 fit Act II-III Brook mill ruler/ledger or Library #numbers expansions."
+  ],
+  "rows": [
+    {
+      "topic_id": "mt_PgsHGYJMH-",
+      "name": "Representing Addition and Subtraction",
+      "place": null,
+      "character": "Pip and Ember",
+      "family": "M1-I",
+      "fit": 0,
+      "hard": [
+        "mt_OvyoRo47K-",
+        "mt_zuKAX6lcYR"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: orchard.mjs places coins to make change from 10¢ and supper-core.mjs moves puffs on plates, without asking the player to represent general addition and subtraction situations with objects, drawings, and mental images.",
+      "reuse": "Unassigned in /world/. General object/drawing representation of addition and subtraction is absent in /world/ (hard prerequisites mt_OvyoRo47K- and mt_zuKAX6lcYR hold Library scoped-practice references at #numbers/join and #numbers/return).",
+      "source": "dist/world/orchard.mjs, dist/world/orchard-core.mjs, dist/world/content/orchard.json, dist/world/loft-core.mjs, dist/world/loft.mjs, dist/world/supper-core.mjs, dist/world/counter.mjs, dist/world/mill.mjs, dist/world/index.html, dist/world/clockwork-core.mjs, dist/world/content/window.json, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could a farm basket or bakery tray card let players drag counters or draw dots to model both combining and taking away?"
+    },
+    {
+      "topic_id": "mt_yJmvUCCym7",
+      "name": "Addition and subtraction word problems",
+      "place": "cafe",
+      "character": "Pip",
+      "family": "M1-I",
+      "fit": 1,
+      "hard": [
+        "mt_PgsHGYJMH-"
+      ],
+      "soft": [],
+      "action": "Live in dist/world/orchard.mjs, orchard-core.mjs, content/orchard.json (apples 7¢ from 10¢; ribbon 5¢ from 10¢; spoon 4¢ exact) and loft-core.mjs / loft.mjs:54-59,326-347 (bun 6¢ and baker’s 6¢ ticket from 10¢) at cafe: the player solves short addition/missing-addend word problems within 10 using coin objects.",
+      "reuse": "Partial fit only: exercises four change-to-10¢ scenarios and one exact-payment story within 10 using coins, without varied take-away, compare, or drawing-based problems (hard prerequisite mt_PgsHGYJMH- is unassigned).",
+      "source": "dist/world/orchard.mjs, dist/world/orchard-core.mjs, dist/world/content/orchard.json, dist/world/loft-core.mjs, dist/world/loft.mjs, dist/world/supper-core.mjs, dist/world/counter.mjs, dist/world/mill.mjs, dist/world/index.html, dist/world/clockwork-core.mjs, dist/world/content/window.json, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could adding simple \"how many left\" and \"how many more\" bakery stories within 10 round out early word problems at cafe?"
+    },
+    {
+      "topic_id": "mt_PpWSHA-0kv",
+      "name": "Addition and subtraction strategies",
+      "place": null,
+      "character": "Pip",
+      "family": "M1-I",
+      "fit": 0,
+      "hard": [
+        "mt_OvyoRo47K-",
+        "mt_sYpKWbq5ra",
+        "mt_zuKAX6lcYR"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: loft-core.mjs:50-54 models counting on from 6¢ in the bun demo (\"seven, eight, nine... Ten!\") without asking the player to independently use counting-on and counting-back strategies.",
+      "reuse": "Unassigned in /world/. Independent count-on/count-back practice is absent (hard prerequisite mt_sYpKWbq5ra has close reuse at farm on main; mt_OvyoRo47K- and mt_zuKAX6lcYR hold Library scoped-practice references at #numbers/join and #numbers/return).",
+      "source": "dist/world/orchard.mjs, dist/world/orchard-core.mjs, dist/world/content/orchard.json, dist/world/loft-core.mjs, dist/world/loft.mjs, dist/world/supper-core.mjs, dist/world/counter.mjs, dist/world/mill.mjs, dist/world/index.html, dist/world/clockwork-core.mjs, dist/world/content/window.json, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could a stepping-stone track along the creek let players hop forward to count on and hop backward to count back?"
+    },
+    {
+      "topic_id": "mt_QCgbiVrwnp",
+      "name": "Addition in any order",
+      "place": null,
+      "character": "Ember and Pip",
+      "family": "M1-I",
+      "fit": 0,
+      "hard": [
+        "mt_OvyoRo47K-"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: supper-core.mjs flips equal-group multiplication factors (anotherTable) rather than showing that two addends can be added in any order (a + b = b + a).",
+      "reuse": "Unassigned in /world/. Commutative property of addition is absent in /world/ (hard prerequisite mt_OvyoRo47K- holds a Library scoped-practice reference at #numbers/join).",
+      "source": "dist/world/orchard.mjs, dist/world/orchard-core.mjs, dist/world/content/orchard.json, dist/world/loft-core.mjs, dist/world/loft.mjs, dist/world/supper-core.mjs, dist/world/counter.mjs, dist/world/mill.mjs, dist/world/index.html, dist/world/clockwork-core.mjs, dist/world/content/window.json, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could a two-basket apple table ask whether 3 + 7 and 7 + 3 fill the same crate?"
+    },
+    {
+      "topic_id": "mt_ezc2m_0dzN",
+      "name": "Finding a missing number in addition",
+      "place": "cafe",
+      "character": "Pip",
+      "family": "M1-I",
+      "fit": 1,
+      "hard": [
+        "mt_OvyoRo47K-",
+        "mt_zuKAX6lcYR"
+      ],
+      "soft": [],
+      "action": "Live in dist/world/orchard.mjs, orchard-core.mjs (price + return = tender), content/orchard.json (7¢ + ? = 10¢; 5¢ + ? = 10¢), and loft-core.mjs / loft.mjs:54-59,326-347 (6¢ + ? = 10¢) at cafe: the player finds the unknown addend that completes a 10¢ payment.",
+      "reuse": "Partial fit only: directly models finding the unknown addend for three complements to 10¢ in a coin dish, without explicitly linking 10 − p = ? to p + ? = 10 symbolically or varying the total (hard prerequisites mt_OvyoRo47K- and mt_zuKAX6lcYR hold Library scoped-practice references at #numbers/join and #numbers/return).",
+      "source": "dist/world/orchard.mjs, dist/world/orchard-core.mjs, dist/world/content/orchard.json, dist/world/loft-core.mjs, dist/world/loft.mjs, dist/world/supper-core.mjs, dist/world/counter.mjs, dist/world/mill.mjs, dist/world/index.html, dist/world/clockwork-core.mjs, dist/world/content/window.json, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could showing \"10 − 7 = ?\" beside \"7 + ? = 10\" on the market tally slip make the subtraction/unknown-addend bridge explicit?"
+    },
+    {
+      "topic_id": "mt_3e_PQxwC12",
+      "name": "Fluent addition and subtraction",
+      "place": null,
+      "character": "Pip and Ember",
+      "family": "M1-II",
+      "fit": 0,
+      "hard": [
+        "mt_m1W6nTQJ2b"
+      ],
+      "soft": [
+        "mt_THl9GLxwoL"
+      ],
+      "action": "No suitable walking-world player action: no stop practices fluent addition/subtraction recall to 20 or deriving related facts up to 100 (e.g. 3 + 7 = 10 -> 30 + 70 = 100).",
+      "reuse": "Unassigned in /world/. Fluent facts to 20 and derived facts to 100 are absent in /world/ (hard prerequisite mt_m1W6nTQJ2b holds Library authored-task references at #checkin/operations and #adventure/operations-support).",
+      "source": "dist/world/orchard.mjs, dist/world/orchard-core.mjs, dist/world/content/orchard.json, dist/world/loft-core.mjs, dist/world/loft.mjs, dist/world/supper-core.mjs, dist/world/counter.mjs, dist/world/mill.mjs, dist/world/index.html, dist/world/clockwork-core.mjs, dist/world/content/window.json, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could a quick post-office bundle board link single-stamp sums to ten-pack sums up to 100?"
+    },
+    {
+      "topic_id": "mt_T76hKqXf0z",
+      "name": "Grouping numbers to add",
+      "place": null,
+      "character": "Ember and Pip",
+      "family": "M1-I",
+      "fit": 0,
+      "hard": [
+        "mt_OvyoRo47K-",
+        "mt_QCgbiVrwnp"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop lets the player regroup three addends in different pairs to see that the sum stays the same.",
+      "reuse": "Unassigned in /world/. Associative property of addition is absent in /world/ (hard prerequisite mt_OvyoRo47K- holds a Library scoped-practice reference at #numbers/join; mt_QCgbiVrwnp is unassigned).",
+      "source": "dist/world/orchard.mjs, dist/world/orchard-core.mjs, dist/world/content/orchard.json, dist/world/loft-core.mjs, dist/world/loft.mjs, dist/world/supper-core.mjs, dist/world/counter.mjs, dist/world/mill.mjs, dist/world/index.html, dist/world/clockwork-core.mjs, dist/world/content/window.json, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could a three-crate cafe delivery invite players to pair two easy crates first before adding the third?"
+    },
+    {
+      "topic_id": "mt_Zx1xZM-RbX",
+      "name": "Adding Three Small Numbers",
+      "place": null,
+      "character": "Pip and Ember",
+      "family": "M1-II",
+      "fit": 0,
+      "hard": [
+        "mt_T76hKqXf0z"
+      ],
+      "soft": [
+        "mt_e8CZ7E5qW7"
+      ],
+      "action": "No suitable walking-world player action: no stop asks the player to add three one-digit numbers using make-10 pairing strategies.",
+      "reuse": "Unassigned. Adding three one-digit numbers is absent in /world/ (hard prerequisite mt_T76hKqXf0z is unassigned).",
+      "source": "dist/world/orchard.mjs, dist/world/orchard-core.mjs, dist/world/content/orchard.json, dist/world/loft-core.mjs, dist/world/loft.mjs, dist/world/supper-core.mjs, dist/world/counter.mjs, dist/world/mill.mjs, dist/world/index.html, dist/world/clockwork-core.mjs, dist/world/content/window.json, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could a three-item bakery order card highlight spotting two prices that make 10 first?"
+    },
+    {
+      "topic_id": "mt_ehGS_uVSJv",
+      "name": "Inverse: addition undoes subtraction",
+      "place": null,
+      "character": "Pip and Bobbin",
+      "family": "M1-II",
+      "fit": 0,
+      "hard": [
+        "mt_ezc2m_0dzN"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: orchard.mjs checks change by adding price + return, without asking the player to use addition to verify a subtraction calculation or invert both ways.",
+      "reuse": "Unassigned. Explicit inverse-operation checking is absent in /world/ (hard prerequisite mt_ezc2m_0dzN has a partial fit at cafe).",
+      "source": "dist/world/orchard.mjs, dist/world/orchard-core.mjs, dist/world/content/orchard.json, dist/world/loft-core.mjs, dist/world/loft.mjs, dist/world/supper-core.mjs, dist/world/counter.mjs, dist/world/mill.mjs, dist/world/index.html, dist/world/clockwork-core.mjs, dist/world/content/window.json, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could Bobbin’s mill ledger ask players to check a subtraction tally by adding the result back?"
+    },
+    {
+      "topic_id": "mt_wzAZ8qFDc4",
+      "name": "Mental and written addition and subtraction",
+      "place": null,
+      "character": "Bobbin and Ember",
+      "family": "M1-II",
+      "fit": 0,
+      "hard": [
+        "mt_UQnAFPs83F"
+      ],
+      "soft": [
+        "mt_VAWV_l7J0D"
+      ],
+      "action": "No suitable walking-world player action: no stop solves mixed mental and written addition/subtraction problems across numbers, quantities, and measures.",
+      "reuse": "Unassigned. Mental and written contextual addition/subtraction belongs in Act II-III or Library #numbers (hard prerequisite mt_UQnAFPs83F is Library-only/unassigned).",
+      "source": "dist/world/orchard.mjs, dist/world/orchard-core.mjs, dist/world/content/orchard.json, dist/world/loft-core.mjs, dist/world/loft.mjs, dist/world/supper-core.mjs, dist/world/counter.mjs, dist/world/mill.mjs, dist/world/index.html, dist/world/clockwork-core.mjs, dist/world/content/window.json, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could mill timber and cafe pantry tallies pair mental shortcuts with written column checks?"
+    },
+    {
+      "topic_id": "mt_TiQbi027PE",
+      "name": "Adding numbers",
+      "place": null,
+      "character": "Pip and Bobbin",
+      "family": "M1-II",
+      "fit": 0,
+      "hard": [
+        "mt_Zx1xZM-RbX",
+        "mt_cChv2j_-Da"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop adds up to four two-digit numbers using place-value and operation-property strategies.",
+      "reuse": "Unassigned. Multi-addend two-digit addition is absent in /world/ (hard prerequisites mt_Zx1xZM-RbX and mt_cChv2j_-Da are unassigned).",
+      "source": "dist/world/orchard.mjs, dist/world/orchard-core.mjs, dist/world/content/orchard.json, dist/world/loft-core.mjs, dist/world/loft.mjs, dist/world/supper-core.mjs, dist/world/counter.mjs, dist/world/mill.mjs, dist/world/index.html, dist/world/clockwork-core.mjs, dist/world/content/window.json, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could a four-stop valley harvest tally ask players to sum four two-digit basket counts by grouping tens and ones?"
+    },
+    {
+      "topic_id": "mt_zxST3MarI9",
+      "name": "Addition and subtraction strategies (age 7+)",
+      "place": null,
+      "character": "Bobbin and Lucie",
+      "family": "M1-II",
+      "fit": 0,
+      "hard": [
+        "mt_aPBzD28_mT",
+        "mt_cChv2j_-Da"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop asks the player to explain why an addition or subtraction strategy works using place value and properties of operations.",
+      "reuse": "Unassigned in /world/. Explaining strategy validity is absent in /world/ (hard prerequisite mt_aPBzD28_mT holds Library authored-task references at #checkin/number and #adventure/number-explore; mt_cChv2j_-Da is unassigned).",
+      "source": "dist/world/orchard.mjs, dist/world/orchard-core.mjs, dist/world/content/orchard.json, dist/world/loft-core.mjs, dist/world/loft.mjs, dist/world/supper-core.mjs, dist/world/counter.mjs, dist/world/mill.mjs, dist/world/index.html, dist/world/clockwork-core.mjs, dist/world/content/window.json, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could comparing two neighbors’ mental tricks on a chalk slate ask which explanation uses tens and ones validly?"
+    },
+    {
+      "topic_id": "mt_QaYfeVL-0C",
+      "name": "Estimating by rounding",
+      "place": null,
+      "character": "Bobbin",
+      "family": "M1-III",
+      "fit": 0,
+      "hard": [
+        "mt_ehGS_uVSJv"
+      ],
+      "soft": [
+        "mt_ewmuMMPAzP"
+      ],
+      "action": "No suitable walking-world player action: no stop estimates sums or differences by rounding and checks answers with inverse operations.",
+      "reuse": "Unassigned. Rounding estimation and inverse checks are absent in /world/ (hard prerequisite mt_ehGS_uVSJv is unassigned).",
+      "source": "dist/world/orchard.mjs, dist/world/orchard-core.mjs, dist/world/content/orchard.json, dist/world/loft-core.mjs, dist/world/loft.mjs, dist/world/supper-core.mjs, dist/world/counter.mjs, dist/world/mill.mjs, dist/world/index.html, dist/world/clockwork-core.mjs, dist/world/content/window.json, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could a ferry cargo weight estimator ask whether a rounded sum catches an overloaded boat before exact checking?"
+    },
+    {
+      "topic_id": "mt_oDU_8zMZjp",
+      "name": "Mental addition and subtraction (age 7+)",
+      "place": null,
+      "character": "Bobbin and Pip",
+      "family": "M1-III",
+      "fit": 0,
+      "hard": [
+        "mt_aPBzD28_mT"
+      ],
+      "soft": [
+        "mt_cChv2j_-Da"
+      ],
+      "action": "No suitable walking-world player action: no stop mentally adds or subtracts ones from a three-digit number.",
+      "reuse": "Unassigned in /world/. Three-digit plus/minus ones is absent in /world/ (hard prerequisite mt_aPBzD28_mT holds Library authored-task references at #checkin/number and #adventure/number-explore).",
+      "source": "dist/world/orchard.mjs, dist/world/orchard-core.mjs, dist/world/content/orchard.json, dist/world/loft-core.mjs, dist/world/loft.mjs, dist/world/supper-core.mjs, dist/world/counter.mjs, dist/world/mill.mjs, dist/world/index.html, dist/world/clockwork-core.mjs, dist/world/content/window.json, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could a river-mile marker sign practice adding and subtracting single miles across 100-boundaries (e.g. 298 + 5)?"
+    },
+    {
+      "topic_id": "mt_XuHmIn2xje",
+      "name": "Missing number problems (age 7+)",
+      "place": null,
+      "character": "Bobbin and Pip",
+      "family": "M1-III",
+      "fit": 0,
+      "hard": [
+        "mt_yTWxkzzoOZ"
+      ],
+      "soft": [
+        "mt_SrrsLiJkr3"
+      ],
+      "action": "No suitable walking-world player action: no stop solves multi-digit missing-number addition/subtraction problems using place value and number facts.",
+      "reuse": "Unassigned. Multi-digit missing-number problems are absent in /world/ (hard prerequisite mt_yTWxkzzoOZ is Library-only/unassigned).",
+      "source": "dist/world/orchard.mjs, dist/world/orchard-core.mjs, dist/world/content/orchard.json, dist/world/loft-core.mjs, dist/world/loft.mjs, dist/world/supper-core.mjs, dist/world/counter.mjs, dist/world/mill.mjs, dist/world/index.html, dist/world/clockwork-core.mjs, dist/world/content/window.json, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could a smudged mill invoice with missing digits in the tens or hundreds place exercise place-value missing-number reasoning?"
+    },
+    {
+      "topic_id": "mt_19j_5AuuQI",
+      "name": "Numbers on a number line",
+      "place": "mill",
+      "character": "Bobbin",
+      "family": "M1-II",
+      "fit": 1,
+      "hard": [],
+      "soft": [
+        "mt_9L3NQqgqRd",
+        "mt_cChv2j_-Da"
+      ],
+      "action": "Live at Brook mill (dist/world/index.html:1468-1484, mill.mjs:26-32): the player represents whole-number lengths on an equally spaced 0-5 ruler, and Bobbin’s clockwork toy (clockwork-core.mjs:8-17, content/window.json:3-7) exercises bidirectional intervals on a 0-5 track.",
+      "reuse": "Partial fit only: restricted to a 0-5 scale without full number-line arithmetic diagrams representing sums and differences within 100.",
+      "source": "dist/world/orchard.mjs, dist/world/orchard-core.mjs, dist/world/content/orchard.json, dist/world/loft-core.mjs, dist/world/loft.mjs, dist/world/supper-core.mjs, dist/world/counter.mjs, dist/world/mill.mjs, dist/world/index.html, dist/world/clockwork-core.mjs, dist/world/content/window.json, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could Brook mill’s long measuring bench extend the 0-5 ruler into a 0-to-100 number line for jump-forward sums and jump-back differences?"
+    },
+    {
+      "topic_id": "mt_HFRYjTb-Z5",
+      "name": "Fluent adding and subtracting within 1000",
+      "place": null,
+      "character": "Bobbin",
+      "family": "M1-III",
+      "fit": 0,
+      "hard": [
+        "mt_SrrsLiJkr3",
+        "mt_ewmuMMPAzP"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop builds fluent addition and subtraction within 1000 using place-value strategies and algorithms.",
+      "reuse": "Unassigned. Fluent calculation within 1000 fits Act III or Library #numbers (hard prerequisites mt_SrrsLiJkr3 and mt_ewmuMMPAzP are unassigned).",
+      "source": "dist/world/orchard.mjs, dist/world/orchard-core.mjs, dist/world/content/orchard.json, dist/world/loft-core.mjs, dist/world/loft.mjs, dist/world/supper-core.mjs, dist/world/counter.mjs, dist/world/mill.mjs, dist/world/index.html, dist/world/clockwork-core.mjs, dist/world/content/window.json, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Should fluent three-digit addition/subtraction stay in Library #numbers ledgers paired with Act III cargo tallies?"
+    }
+  ]
+}
