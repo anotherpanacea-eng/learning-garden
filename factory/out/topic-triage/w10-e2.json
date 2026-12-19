@@ -1,0 +1,262 @@
+{
+  "order": "TOPIC-TRIAGE-w10-e2",
+  "fleet": "LG-103",
+  "pins": {
+    "main": "97e1a0ce87b039a7d97110b8d0218e3658389365",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "review": "Neon High LG-103 Wave 10 English triage pass (revised after Codex Astra 6.3 review). Candidate homes only. World fit, US-English terminology alignment, neutral dialect framing, and Library prerequisite references kept explicit; prerequisite statuses traced against main (97e1a0ce) and external draft triage candidates.",
+  "fit": "0 close reuse, 0 partial fit, 14 unassigned. Family is an authoring suggestion.",
+  "open_questions": [
+    "All 14 intermediate Grammar & Punctuation (E2) topics in w10-e2 are unassigned in /world/ at 97e1a0ce.",
+    "US-ENGLISH TERMINOLOGY & DIALECT NOTE: mt_-mw3JeIjhU (\"inverted commas/speech marks\") and mt_m3-eXac3aP (\"brackets\" for parentheses) should use US terms (\"quotation marks\", \"parentheses\"); mt_ay0qkGj0jg (Standard English Verbs) must frame standard written conventions as register choices rather than stigmatizing home dialects.",
+    "Direct-speech punctuation, fronted adverbials, plural vs. possessive nouns, and commas for clarity (mt_-mw3JeIjhU, mt_0QJoKWABdC, mt_bn5ggh84qD, mt_VMS3kDQ8sA) fit Act III-IV Lucie’s bookstall / Paris archive copy-editing desk."
+  ],
+  "rows": [
+    {
+      "topic_id": "mt_KIG5FQI5fC",
+      "name": "Irregular past tense verbs",
+      "place": null,
+      "character": "Lucie",
+      "family": "E2-II",
+      "fit": 0,
+      "hard": [
+        "mt_enj1sMcfOT"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop practices irregular past-tense verb forms (sat, hid, told, went, came, ran) contrasted with regular -ed verbs.",
+      "reuse": "Unassigned. Irregular past-tense verb forms are absent in /world/ (hard prerequisite mt_enj1sMcfOT is unassigned).",
+      "source": "dist/world/bookstall.mjs, dist/world/paper-quay.mjs, dist/world/content/valley.json, dist/puppet-notice-ui.mjs, dist/sentence-bridges-ui.mjs, dist/writing-revision-content.mjs, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could a valley story-editing card fix playful over-regularized verbs (\"goed\", \"runned\", \"hided\") in Pip’s diary?"
+    },
+    {
+      "topic_id": "mt_-mw3JeIjhU",
+      "name": "Punctuating Direct Speech",
+      "place": null,
+      "character": "Mira and Lucie",
+      "family": "E2-III",
+      "fit": 0,
+      "hard": [
+        "mt_QEr24lqzvH"
+      ],
+      "soft": [
+        "mt_FGCFUCqJBB",
+        "mt_u1-UfD0rTH"
+      ],
+      "action": "No suitable walking-world player action: dialogue displays quotation marks passively without asking the player to punctuate direct speech accurately.",
+      "reuse": "Unassigned in /world/. Punctuating direct speech is absent in /world/ (hard prerequisite mt_QEr24lqzvH holds a Library scoped-practice reference at #loft/printer; use US \"quotation marks\").",
+      "source": "dist/world/bookstall.mjs, dist/world/paper-quay.mjs, dist/world/content/valley.json, dist/puppet-notice-ui.mjs, dist/sentence-bridges-ui.mjs, dist/writing-revision-content.mjs, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could a Story Loft script-to-storybook converter practice adding quotation marks and speaker commas around spoken lines?"
+    },
+    {
+      "topic_id": "mt_7D-vlii8F-",
+      "name": "The Present Perfect Tense",
+      "place": null,
+      "character": "Lucie",
+      "family": "E2-III",
+      "fit": 0,
+      "hard": [
+        "mt_enj1sMcfOT"
+      ],
+      "soft": [
+        "mt_Of-WsrRQ8B",
+        "mt_u7Jxjjatkh"
+      ],
+      "action": "No suitable walking-world player action: no stop contrasts present perfect (\"He has gone out\") against simple past (\"He went out\") for ongoing relevance vs. completed past time.",
+      "reuse": "Unassigned. Present perfect vs. simple past contrast is absent in /world/ (hard prerequisite mt_enj1sMcfOT is unassigned).",
+      "source": "dist/world/bookstall.mjs, dist/world/paper-quay.mjs, dist/world/content/valley.json, dist/puppet-notice-ui.mjs, dist/sentence-bridges-ui.mjs, dist/writing-revision-content.mjs, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could comparing two valley notes (\"The ferry left\" vs. \"The ferry has left\") illustrate present perfect nuance?"
+    },
+    {
+      "topic_id": "mt_8bIXVKTdtK",
+      "name": "Abstract nouns",
+      "place": null,
+      "character": "Lucie",
+      "family": "E2-III",
+      "fit": 0,
+      "hard": [
+        "mt_yBJyCfhtem"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop distinguishes abstract nouns naming ideas, qualities, and states (bravery, kindness, curiosity) from concrete nouns.",
+      "reuse": "Unassigned. Abstract nouns are absent in /world/ (hard prerequisite mt_yBJyCfhtem is unassigned).",
+      "source": "dist/world/bookstall.mjs, dist/world/paper-quay.mjs, dist/world/content/valley.json, dist/puppet-notice-ui.mjs, dist/sentence-bridges-ui.mjs, dist/writing-revision-content.mjs, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could sorting valley clue words into concrete nouns perceived by the senses (\"thunder\", \"lantern\") vs. abstract nouns (\"courage\", \"kindness\") anchor abstract nouns?"
+    },
+    {
+      "topic_id": "mt_X1L9DoUwjF",
+      "name": "Comparatives & Superlatives",
+      "place": null,
+      "character": "Lucie and Bobbin",
+      "family": "E2-III",
+      "fit": 0,
+      "hard": [
+        "mt_j351evNNnB"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop practices forming and choosing comparative (-er/more) vs. superlative (-est/most) adjectives and adverbs.",
+      "reuse": "Unassigned. Comparatives and superlatives are absent in /world/ (hard prerequisite mt_j351evNNnB is unassigned).",
+      "source": "dist/world/bookstall.mjs, dist/world/paper-quay.mjs, dist/world/content/valley.json, dist/puppet-notice-ui.mjs, dist/sentence-bridges-ui.mjs, dist/writing-revision-content.mjs, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could comparing two vs. three valley bridges (\"wider\" vs. \"widest\") practice comparative and superlative forms?"
+    },
+    {
+      "topic_id": "mt_EbiGRVK8uR",
+      "name": "Expanded noun phrases (age 8+)",
+      "place": null,
+      "character": "Lucie",
+      "family": "E2-III",
+      "fit": 0,
+      "hard": [
+        "mt_cU3LcEVkBQ"
+      ],
+      "soft": [
+        "mt_VY3rBq8RyP"
+      ],
+      "action": "No suitable walking-world player action: no stop expands noun phrases with modifying nouns and prepositional phrases (\"the stone bridge beside the old mill\").",
+      "reuse": "Unassigned. Preposition-modified expanded noun phrases are absent in /world/ (hard prerequisite mt_cU3LcEVkBQ is unassigned).",
+      "source": "dist/world/bookstall.mjs, dist/world/paper-quay.mjs, dist/world/content/valley.json, dist/puppet-notice-ui.mjs, dist/sentence-bridges-ui.mjs, dist/writing-revision-content.mjs, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could lost-parcel clues add prepositional phrases (\"the blue tin with the brass clasp\") to pinpoint one item?"
+    },
+    {
+      "topic_id": "mt_0QJoKWABdC",
+      "name": "Fronted Adverbials and Commas",
+      "place": null,
+      "character": "Lucie",
+      "family": "E2-III",
+      "fit": 0,
+      "hard": [
+        "mt_uorNrPTh6U"
+      ],
+      "soft": [
+        "mt_ntqNLHsj5n"
+      ],
+      "action": "No suitable walking-world player action: no stop practices moving adverbials to the front of a sentence and punctuating them with a comma.",
+      "reuse": "Unassigned. Fronted adverbials and commas are absent in /world/ (hard prerequisite mt_uorNrPTh6U is unassigned).",
+      "source": "dist/world/bookstall.mjs, dist/world/paper-quay.mjs, dist/world/content/valley.json, dist/puppet-notice-ui.mjs, dist/sentence-bridges-ui.mjs, dist/writing-revision-content.mjs, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could an Act III story-opener bench shift time/place phrases to the front (\"After the rain, the marsh rose\") with a comma check?"
+    },
+    {
+      "topic_id": "mt_J5cx6S_eT9",
+      "name": "Grammar Terms: Pronouns and Determiners",
+      "place": null,
+      "character": "Lucie",
+      "family": "E2-III",
+      "fit": 0,
+      "hard": [
+        "mt_B8JOz79O6t",
+        "mt_qzwQAOfurw"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop teaches grammar terms determiner, pronoun, possessive pronoun, and adverbial.",
+      "reuse": "Unassigned. Pronoun/determiner terminology belongs in Act III-IV Library editing sheets (hard prerequisites mt_B8JOz79O6t and mt_qzwQAOfurw are unassigned).",
+      "source": "dist/world/bookstall.mjs, dist/world/paper-quay.mjs, dist/world/content/valley.json, dist/puppet-notice-ui.mjs, dist/sentence-bridges-ui.mjs, dist/writing-revision-content.mjs, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Should pronoun/determiner terminology remain embedded inside Library editing examples rather than isolated drills?"
+    },
+    {
+      "topic_id": "mt_bn5ggh84qD",
+      "name": "Plural vs Possessive in Nouns",
+      "place": null,
+      "character": "Lucie",
+      "family": "E2-III",
+      "fit": 0,
+      "hard": [
+        "mt_18qkgxr_-T",
+        "mt_Z3G_97fnha",
+        "mt_mKAZTqItRG"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop tests distinguishing plural -s (\"three ducks\") from singular possessive -’s (\"the duck’s feather\") and plural possessive -s’.",
+      "reuse": "Unassigned. Plural vs. possessive noun punctuation is absent in /world/ (all three hard prerequisites are unassigned).",
+      "source": "dist/world/bookstall.mjs, dist/world/paper-quay.mjs, dist/world/content/valley.json, dist/puppet-notice-ui.mjs, dist/sentence-bridges-ui.mjs, dist/writing-revision-content.mjs, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could a valley sign-painter proofread \"apple’s for sale\" errors to contrast plural -s and possessive -’s?"
+    },
+    {
+      "topic_id": "mt_Of-WsrRQ8B",
+      "name": "Simple Past, Present and Future",
+      "place": null,
+      "character": "Lucie",
+      "family": "E2-III",
+      "fit": 0,
+      "hard": [
+        "mt_enj1sMcfOT"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop practices forming and sustaining simple past, present, and future tenses consistently.",
+      "reuse": "Unassigned. Simple past/present/future verb-tense control is absent in /world/ (hard prerequisite mt_enj1sMcfOT is unassigned).",
+      "source": "dist/world/bookstall.mjs, dist/world/paper-quay.mjs, dist/world/content/valley.json, dist/puppet-notice-ui.mjs, dist/sentence-bridges-ui.mjs, dist/writing-revision-content.mjs, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could a valley weather log toggle yesterday (past), today (present), and tomorrow (future) sentences cleanly?"
+    },
+    {
+      "topic_id": "mt_ay0qkGj0jg",
+      "name": "Standard English Verbs",
+      "place": null,
+      "character": "Lucie",
+      "family": "E2-III",
+      "fit": 0,
+      "hard": [
+        "mt_enj1sMcfOT"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop teaches standard written verb forms (\"we were\", \"I did\") for formal written register (frame neutrally as register choice without stigmatizing home dialects).",
+      "reuse": "Unassigned. Standard written verb forms fit Act III-IV Library copy-editing (hard prerequisite mt_enj1sMcfOT is unassigned).",
+      "source": "dist/world/bookstall.mjs, dist/world/paper-quay.mjs, dist/world/content/valley.json, dist/puppet-notice-ui.mjs, dist/sentence-bridges-ui.mjs, dist/writing-revision-content.mjs, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could formal town-council notices model standard written verb forms while respecting home dialects?"
+    },
+    {
+      "topic_id": "mt_VVx0hPPSKi",
+      "name": "Adjective Order in Sentences",
+      "place": null,
+      "character": "Lucie",
+      "family": "E2-IV",
+      "fit": 0,
+      "hard": [
+        "mt_EbiGRVK8uR",
+        "mt_cU3LcEVkBQ"
+      ],
+      "soft": [
+        "mt_X1L9DoUwjF",
+        "mt_j351evNNnB"
+      ],
+      "action": "No suitable walking-world player action: no stop explores conventional English adjective ordering (opinion-size-age-shape-color-origin-material-purpose).",
+      "reuse": "Unassigned. Adjective order in sentences belongs in Act IV Library editing cards (hard prerequisites mt_EbiGRVK8uR and mt_cU3LcEVkBQ are unassigned).",
+      "source": "dist/world/bookstall.mjs, dist/world/paper-quay.mjs, dist/world/content/valley.json, dist/puppet-notice-ui.mjs, dist/sentence-bridges-ui.mjs, dist/writing-revision-content.mjs, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could playful scrambled valley descriptions (\"the wooden old little boat\" -> \"the little old wooden boat\") make adjective order intuitive?"
+    },
+    {
+      "topic_id": "mt_m3-eXac3aP",
+      "name": "Brackets and dashes for parenthesis",
+      "place": null,
+      "character": "Lucie",
+      "family": "E2-IV",
+      "fit": 0,
+      "hard": [
+        "mt_ntqNLHsj5n"
+      ],
+      "soft": [
+        "mt_-mw3JeIjhU"
+      ],
+      "action": "No suitable walking-world player action: no stop practices using parentheses, dashes, and commas to set off removable parenthetical information.",
+      "reuse": "Unassigned. Parenthetical punctuation belongs in Act IV-V Library editing (hard prerequisite mt_ntqNLHsj5n is unassigned; use US \"parentheses\" rather than UK \"brackets\").",
+      "source": "dist/world/bookstall.mjs, dist/world/paper-quay.mjs, dist/world/content/valley.json, dist/puppet-notice-ui.mjs, dist/sentence-bridges-ui.mjs, dist/writing-revision-content.mjs, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could an archive editing card let players test removing a parenthetical aside to confirm the core sentence still stands?"
+    },
+    {
+      "topic_id": "mt_VMS3kDQ8sA",
+      "name": "Commas to avoid ambiguity",
+      "place": null,
+      "character": "Lucie",
+      "family": "E2-IV",
+      "fit": 0,
+      "hard": [
+        "mt_ntqNLHsj5n"
+      ],
+      "soft": [
+        "mt_0QJoKWABdC"
+      ],
+      "action": "No suitable walking-world player action: no stop practices using commas to prevent humorous or serious misreading of ambiguous sentences.",
+      "reuse": "Unassigned. Commas to avoid ambiguity fit Act IV-V Lucie’s proofreader desk (hard prerequisite mt_ntqNLHsj5n is unassigned).",
+      "source": "dist/world/bookstall.mjs, dist/world/paper-quay.mjs, dist/world/content/valley.json, dist/puppet-notice-ui.mjs, dist/sentence-bridges-ui.mjs, dist/writing-revision-content.mjs, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could classic ambiguous notices (\"Let’s eat Ember\" vs. \"Let’s eat, Ember\") make comma clarity immediately memorable?"
+    }
+  ]
+}

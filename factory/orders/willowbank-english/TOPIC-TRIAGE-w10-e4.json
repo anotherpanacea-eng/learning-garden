@@ -1,0 +1,53 @@
+{
+  "id": "TOPIC-TRIAGE-w10-e4",
+  "type": "TOPIC-TRIAGE",
+  "tier": "A",
+  "batch": "willowbank-english",
+  "inputs": {
+    "pins": {
+      "main": "97e1a0ce87b039a7d97110b8d0218e3658389365",
+      "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+    },
+    "files": [
+      "curriculum/six-act-topic-plan.csv",
+      "curriculum/marble/dependencies.json",
+      "curriculum/topic-coverage.csv",
+      "factory/lesson-brief.md",
+      "factory/packs.json",
+      "docs/six-act-strands.md",
+      "dist/world/paper-quay.mjs",
+      "dist/word-room-content.mjs",
+      "dist/writing-revision-content.mjs"
+    ],
+    "topic_ids": [
+      "mt_LN_g2b3d34",
+      "mt_npRaYRhU2V",
+      "mt_S7CnyZCnxg",
+      "mt_hzkNpp2PdV",
+      "mt_QpmVikVaqY",
+      "mt_xYjD_kA70s",
+      "mt_Q2Eud_PPz6",
+      "mt_k7VtbWdfDO",
+      "mt_ZO2iP89cld",
+      "mt_lsO9O-_eZH",
+      "mt_IdFxLz-UW9",
+      "mt_HCweOHWSiu",
+      "mt_T9IXrlxfx2",
+      "mt_N5tiL3uIeq",
+      "mt_N5tciHU8cE"
+    ],
+    "seat": "Neon High",
+    "brief": "LG-100 candidate review. Grammar & Punctuation (15). Ask for the same message twice, once for a friend and once for the Gazette. Preserve meaning while changing the wording. These are prompts to test. Leave weak fits unassigned. Look up the original pack reviews and actual game action for each ID."
+  },
+  "output": "factory/out/topic-triage/w10-e4.json",
+  "checks": [
+    "Recheck current main, active work and exact IDs before claiming files. Match names and direct hard and soft edges, then trace all hard ancestors.",
+    "Describe an observed action, a gap and a different use. Check the Library separately. Cite a file or state what evidence is missing."
+  ],
+  "accept": "Distinct IDs, honest world fit, evidence, proposed act family and unresolved prerequisites. Recheck earlier rows that depend on these topics.",
+  "forbid": [
+    "Grade gates, inferred mastery or new credit",
+    "Runtime, save, atlas or deployment changes",
+    "Invented observations or copying research prose"
+  ]
+}
