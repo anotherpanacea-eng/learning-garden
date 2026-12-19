@@ -271,8 +271,10 @@ def test_earned_route_and_full_act3_arc(page, origin):
         assert final_act3['ended'] is True
         assert final_act3['page'] is True
         page.locator('#act3-panel-close').tap()
-        # Underlying Page 1 control already synced to 'original'; reopen Page 1 and switch cleanly back to 'short'.
-        expect(page.locator('#keeper-readings button[aria-pressed="true"]')).to_contain_text('Water-stained original')
+        # The closed book rebuilds its controls on open. Verify the farm and the visible Page.
+        expect(page.locator('#keeper')).to_be_hidden()
+        assert row(page, '0')['progress']['story']['reading'] == 'original'
+        expect(page.locator('#story-direction')).to_contain_text('Page 3')
         first['open_story'](page)
         expect(page.locator('#keeper-readings button[aria-pressed="true"]')).to_contain_text('Water-stained original')
         page.locator('#keeper-readings').get_by_role('button', name='Short', exact=True).tap()
