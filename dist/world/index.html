@@ -16,6 +16,7 @@
   <link rel="stylesheet" href="./bookstall.css">
   <link rel="stylesheet" href="./first-page.css">
   <link rel="stylesheet" href="./orchard.css">
+  <link rel="stylesheet" href="./market-rate.css">
   <link rel="stylesheet" href="./garden.css">
   <link rel="stylesheet" href="./jug.css">
   <link rel="stylesheet" href="./seed-owl.css">
@@ -328,6 +329,10 @@
       </div>
       </section>
     </div>
+    <div id="boats-return" hidden>
+      <span role="status">Dot: “Still here. Nobody trades just one.”</span>
+      <button id="boats-take" type="button">Take the basket</button>
+    </div>
     <div id="mail-strip" hidden>
       <span id="mail-seal" aria-hidden="true"></span>
       <span id="mail-info" role="status"></span>
@@ -343,6 +348,7 @@
       <button id="heron-open" type="button" class="local-toy" hidden>Watch the heron</button>
       <button class="local-toy" id="counter-open" type="button" hidden></button>
       <button class="local-toy" id="loft-open" type="button" hidden>Story Loft</button>
+      <button class="local-toy" id="boats-open" type="button" hidden>Floating market</button>
       <button class="local-toy" id="market-open" type="button" hidden>Market</button>
       <button class="local-toy" id="jug-open" type="button" hidden>Pip’s jug</button>
       <button class="local-toy" id="garden-open" type="button" hidden>Garden book</button>
@@ -492,6 +498,10 @@
       </div>
       <button id="market-sound" data-mute-world aria-label="Mute world sounds" aria-pressed="false"></button>
       <button id="market-close" aria-label="Leave the market">×</button>
+    </div>
+    <div id="market-return" hidden>
+      <span role="status">“Back where it started.”</span>
+      <button id="market-take" type="button">Take the basket</button>
     </div>
     <p id="market-wait" role="status"></p>
     <div id="market-green" hidden>
@@ -795,6 +805,7 @@
     </div>
     <p id="quay-away" role="status"></p>
     <div id="quay-wait" aria-hidden="true">
+      <div id="boats-visit"><div class="boats-skiff"></div></div>
       <div id="leon-visit">
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 180" fill="none" stroke="#4b2b30" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">
           <path d="M9 150Q58 142 100 151Q188 137 246 152Q225 178 116 172Q26 174 9 150Z" fill="#6bcadb" stroke="#397e95" stroke-width="2.4"/>
