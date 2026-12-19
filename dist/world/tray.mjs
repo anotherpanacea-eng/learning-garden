@@ -117,7 +117,8 @@ export function attachTray(host, round, refresh, audio = {}) {
     }
     if (opening !== ticket) return;
     opening = null;
-    // This opening's things. A sign offered now changes the next opening, not this one.
+    opener.textContent = content.open;
+    // Keep the same objects until the next visit, even if the sign changes.
     shown = things();
     panel = document.createElement('section');
     panel.id = 'tray';
@@ -186,7 +187,7 @@ export function attachTray(host, round, refresh, audio = {}) {
     img.alt = thing.alt;
     $('frame').setAttribute('aria-label', thing.name + '. ' + thing.alt + ' Arrow keys move the glass.');
     const glass = glassOn($('frame'), img, thing.bounds);
-    img.decode?.().then(() => glass.show(false)).catch(() => {});
+    img.decode?.().then(() => { if (glasses.includes(glass)) glass.show(false); }).catch(() => {});
     $('looks').innerHTML = thing.looks.map(l => `<button data-look="${l.id}">${html(l.label)}</button>`).join('');
     for (const b of $('looks').querySelectorAll('[data-look]')) {
       b.onclick = () => {

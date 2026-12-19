@@ -43,7 +43,7 @@ The saw-edged rim is visible, so **Famous Dinosaur Species** is touched with one
 | Local file | `dist/world/content/tray-photos/footprints.jpg`: cropped to x 600, y 468, w 1120, h 840 (two prints, as checked), then scaled to 960 × 720 and recompressed |
 | Maker | Not named. The card never links the prints to the T. rex tooth. |
 
-Named looks, relative to the crop: **The toes** (0.53, 0.79) “Three toes pressed into the mud.” and **The next print** (0.35, 0.23) “Another print, a step further on.”
+Named looks, relative to the crop: **The toes** (0.53, 0.79) “Three toes, preserved in rock.” and **Another print** (0.35, 0.23) “Another three-toed print nearby.”
 
 **Question on the card:** “What was left behind?” The distinction comes from the [National Park Service](https://www.nps.gov/subjects/fossils/body-fossils.htm): body fossils are parts of the living thing, such as bones and teeth, while trace fossils such as footprints record what it did. The tooth was part of an animal. The print records something an animal did: it walked here.
 
