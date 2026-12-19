@@ -39,6 +39,10 @@ def play(page, origin):
         for selector in selectors:
             page.locator(selector).tap()
 
+    # A player should need more than "pick the middle one" across these three jobs.
+    def position(selector):
+        return page.locator(selector).evaluate("b => [...b.parentElement.querySelectorAll('button')].indexOf(b)")
+
     def fits():
         for width, height in ((820, 1180), (390, 844), (320, 568)):
             page.set_viewport_size({'width': width, 'height': height})
@@ -100,11 +104,13 @@ def play(page, origin):
     hit('#a6-prep summary', '#a6-flour', '[data-start="5"]')
     expect(page.locator('#a6-sacks')).to_contain_text('attic')
     expect(page.locator('#a6-deadline')).to_contain_text('one whole hour')
+    deadline = position('[data-start="5"]')
     hit('#a6-french summary', '[data-warning=wrongTime]')
     expect(page.locator('#a6-warning-note')).to_contain_text('this evening')
     hit('#a6-hear')
     warning = page.evaluate('window.spoken')
     assert 'Léon' in warning and 'Le ruisseau' not in warning and 'Ce soir' not in warning
+    warning_position = position('[data-warning=correct]')
     hit('[data-warning=correct]')
     expect(page.locator('#a6-warning-note')).to_contain_text('tomorrow morning')
     fits()
@@ -117,6 +123,7 @@ def play(page, origin):
     hit('#a6-journey', '#a6-pack summary', '[data-pack=apples]', '#a6-trace summary', '[data-trace=bridge]')
     expect(page.locator('#a6-box')).to_contain_text('Apples')
     expect(page.locator('#a6-trace-note')).to_contain_text('Vadoalto')
+    assert {deadline, warning_position, position('[data-trace=bridge]')} == {0, 1, 2}
     fits()
     hit('#a6-close')
     assert first['records'](page) == before

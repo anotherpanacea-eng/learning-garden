@@ -19,7 +19,7 @@ export const runtimePaths = Object.freeze([
   'content/act-six.json', 'act-six-core.mjs', 'act-six-panel.mjs', 'act-six-routes.mjs',
   'act-six-exchange.mjs', 'act-six-rain.mjs', 'act-six-journey.mjs', 'act-six-ending.mjs', 'act-six.css',
   'content/act-five.json', 'act-five-core.mjs', 'act-five-panel.mjs', 'act-five-paths.mjs',
-  'act-five-props.mjs', 'act-five.css', 'act-five-props.css',
+  'act-five-props.mjs', 'act-five.css', 'act-five-props.css', 'returns.mjs', 'returns-core.mjs', 'returns.css',
   'content/act-four.json', 'act-four-panel.mjs', 'act-four-core.mjs', 'act-four-account.mjs',
   'act-four-orchard.mjs', 'act-four-gazette.mjs', 'act-four-meeting.mjs',
   'headline-core.mjs', 'headline.mjs',

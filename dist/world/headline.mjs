@@ -11,8 +11,8 @@ const photo = {
 
 const dispatch = {
   title: 'Check the noon edition',
-  short: 'The headline and the note disagree. Say who saw what, or ask another witness before printing.',
-  full: 'One witness sent a note to the Gazette. The headline tells a different story. Edit it to name the person and report what they saw. Or hold the story and send a question to someone else who was there.',
+  short: 'Compare the note with Pip’s headline. Say who saw what, or ask another witness before printing.',
+  full: 'The orchard keeper sent a note to the Gazette. Does Pip’s headline match it? Edit the headline to say who saw what. Or hold the story and send a question to someone else who was there.',
   leads: {keeper: 'The keeper says…', plain: 'No name', hold: 'Ask a second witness'},
   claims: {none: 'No reeds past the post', past: 'Reeds past the post'},
   example: 'Dot writes, “I saw a boot in the ferry.” Pip prints “A pair of boots!” Cross out “a pair” and name Dot. Now it reads “Dot saw one boot in the ferry.”',

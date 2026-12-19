@@ -58,6 +58,7 @@ def play(page, origin):
     page.locator('#seed-owl-open').tap()
     page.locator('#owl-pin').tap()
     page.keyboard.press('Escape')
+    expect(page.locator('#visit-status')).to_have_text('Farm saved.')
     farm['reload_farm'](page, 'Sunflower')
     saved = story['row'](page)['progress']
     assert saved == {**before['progress'], 'worldMarks': {'windowRule': True}}, saved

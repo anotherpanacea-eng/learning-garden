@@ -1,0 +1,44 @@
+#act-five [data-return] {
+  margin: .8rem 0;
+  padding: .35rem clamp(.55rem, 2.5vw, 1rem);
+  background: #fff8df;
+  border: 2px solid #a8723f;
+  border-radius: 14px;
+  box-shadow: 0 3px #76402226;
+}
+#act-five [data-return] summary {
+  color: #174e47;
+  font-weight: 750;
+  min-height: 44px;
+  line-height: 1.35;
+  padding: .7rem 0;
+}
+#act-five [data-return] label {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  min-height: 44px;
+  gap: .45rem;
+}
+#act-five [data-return] .task label { justify-content: space-between; margin: .5rem 0; }
+#act-five [data-return] input { width: 1.3rem; height: 1.3rem; accent-color: #18574e; }
+#act-five [data-return] select {
+  height: max(46px, 2.7em); min-width: 44px; max-width: 100%;
+  font: inherit; color: #143f38; background: #fffef5;
+  border: 2px solid #276458; border-radius: .6rem; padding: .3rem;
+}
+#act-five [data-return] fieldset {
+  margin: .5rem 0; min-width: 0; padding: 0 .5rem; border: 1px solid #996336;
+}
+#act-five [data-return] legend { font-weight: bold; color: #80431e; }
+#act-five [data-return] .ticket {
+  padding: .55rem; background: #fffef6;
+  border-block: 1px dashed #9f6741; font-weight: 600;
+}
+#act-five [data-return] [role=status]:not(:empty) {
+  scroll-margin-block: 12px; padding: .7rem; border-radius: .65rem;
+  background: #e0efda; color: #153e37;
+}
+#act-five [data-return] .grouping { color: #145550; margin: .4rem 0; }
+#act-five [data-return]:not(:has(.extra:checked)) .detail,
+#act-five [data-return]:not(:has(.pictures:checked)) .grouping { display: none; }

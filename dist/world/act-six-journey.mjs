@@ -17,8 +17,8 @@ export function mountJourney(root, plan) {
       <p>Imagine the river path is still wet and the ford is shut. Which Way could Dot take?</p>
       <div class="a6-actions">
         <button data-trace="river">River path</button>
-        <button data-trace="bridge">Bridge road</button>
         <button data-trace="ford">High ford</button>
+        <button data-trace="bridge">Bridge road</button>
       </div>
       <p id="a6-trace-note" role="status"></p>
     </details>

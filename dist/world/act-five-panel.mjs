@@ -7,6 +7,7 @@ import {mountReedReturn} from './reed-trade.mjs';
 import {mountDispatch} from './headline.mjs';
 import {playPreferences} from './farm-data.mjs';
 import {mountShower} from './second-shower.mjs';
+import {mountReturns} from './returns.mjs';
 import {mountLedger} from './missing-date.mjs';
 
 export const actFiveDescriptor = Object.freeze({
@@ -80,7 +81,7 @@ export function attachActFive(scene, round, farms, refresh, audio, keeper, final
       const leaf = add(root, 'div', '', 'a5-paper');
       add(leaf, 'h2', 'Page 5 · ' + content.page);
       add(leaf, 'p', content.opening);
-      if (round.story.reading !== 'short') add(leaf, 'p', content.longer);
+      if (playPreferences(round).reading !== 'short') add(leaf, 'p', content.longer);
       add(leaf, 'strong', 'Choose one question. You can swap and come back.');
     }
     const grid = add(root, 'div', '', 'a5-grid');
@@ -153,14 +154,18 @@ export function attachActFive(scene, round, farms, refresh, audio, keeper, final
       mountPath({
         root: body, path, readonly: browse || state.frozen, binding,
         practice(table) {
+          const prefs = playPreferences(round);
+          const planFirst = prefs.math === 'plan' && path.id === 'sponge-again';
+          if (planFirst) mountReturns(table, prefs, path.id);
           if (path.id === 'sponge-again') {
             mountReedReturn(table, round);
-            mountShower(table, playPreferences(round), true);
+            mountShower(table, prefs, true);
           }
           if (path.id === 'gazette') {
-            mountDispatch(table, round.story?.reading);
-            mountLedger(table, playPreferences(round), true);
+            mountDispatch(table, prefs.reading);
+            mountLedger(table, prefs, true);
           }
+          if (!planFirst) mountReturns(table, prefs, path.id);
         },
         progress: () => pathProgress(round.story, path.id),
         record: (step, value) => body.isConnected && apply(recordActFiveStep(round.story, path.id, step, value)),
