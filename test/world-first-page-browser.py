@@ -199,7 +199,7 @@ def phone_opening(page):
     page.set_viewport_size(original)
 
 
-def parcel_first(page):
+def parcel_first(page, *, manual_first_table=True):
     before = records(page)
     story_on_path(page)
     open_story(page, from_map=True)
@@ -221,7 +221,7 @@ def parcel_first(page):
     original = page.viewport_size
     page.set_viewport_size({'width': 568, 'height': 320})
     expect(page.locator('#counter-go')).to_be_in_viewport(ratio=1)
-    table(page, 1, manual=True)
+    table(page, 1, manual=manual_first_table)
     expect(page.locator('#counter-next')).to_be_in_viewport(ratio=1)
     page.set_viewport_size(original)
     page.locator('#counter-next').tap()
