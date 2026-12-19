@@ -1,0 +1,57 @@
+{
+  "title": "Act VI · The Opening of the Ways",
+  "letter": [
+    "Dear Willowbank,",
+    "We have been talking, here in Vadoalto. Our bakers want your apples. Your basket-makers want our reed. Everybody wants your café’s honey cake. I have a complaint. The honey is ours! So let's do it properly: every week, for good, not just when somebody remembers. We will need to decide who carries what, and which Way, and what to do when a Way is closed. I am coming down on Thursday with a list.",
+    "P.S. Send a couple of Pip’s drawings. Our baker wants to see how a fox draws an apple.",
+    "Nuria"
+  ],
+  "goods": [
+    {
+      "id": "apples",
+      "label": "Apples",
+      "way": "up",
+      "hint": "Vadoalto's bakers want the apples."
+    },
+    {
+      "id": "reed",
+      "label": "Reed bundles",
+      "way": "down",
+      "hint": "Willowbank's basket-makers want the reed."
+    },
+    {
+      "id": "honey",
+      "label": "A jar of honey",
+      "way": "down",
+      "hint": "Nuria says the honey is Vadoalto's, so it comes down the river."
+    },
+    {
+      "id": "drawings",
+      "label": "Pip's drawings",
+      "way": "up",
+      "hint": "Vadoalto wants Pip's drawings, for some reason."
+    }
+  ],
+  "letter6": [
+    "To whoever is keeping the record,",
+    "I addressed this parcel to the Keeper of the Ways because I didn't know your name. I still don't, and that is all right.",
+    "For forty years I read the flood post and walked the Ways. I wrote down what the water did, and I kept the paths open between our towns, because the brook doesn't stop at the edge of Willowbank and neither should we.",
+    "My legs prefer the seaside now. So I wrapped up my pages and sent them home for someone to carry on. Then the storm came, and I thought they were lost.",
+    "They found you anyway. Perhaps you mended a bridge, or wrote in the almanac, or carried a letter upstream. Perhaps you argued about the wall. Then you had already started.",
+    "Anyone can be the Keeper of the Ways. The job belongs to whoever keeps the record and keeps the ways open. It's yours for as long as you want it. When someone new arrives, show them the post.",
+    "Hollis"
+  ],
+  "rain": {
+    "wall": "The water climbs the new wall and stops. Behind it, the orchard is dry and the mill boards hold. Downstream, past the end of the wall, the water spreads wide over the meadow by Léon's ferry, and the ferry can't run for two days. That’s what happened in this story. Another wall or another storm could give a different result.",
+    "sponge": "The water reaches the low fields and spreads out. The reeds bend under it. It slows. The miller watches the post. This time the water stays below the boards. The tray model can’t tell us how much time the town gained, if any. At the low corner, three apple trees stand up to their knees in water. The orchard keeper sighs, and goes to check on the reeds.",
+    "some-of-each": "The short wall turns the brook toward the wet meadow. By dusk the meadow is a lake. One row of apple trees stands in the shallows. At the mill, the water laps the top board. The floor stays dry.",
+    "plain": "By evening the brook fills the low places. The boards are in at the mill. The flour is up in the attic. Half the village stands watching the water climb the post. After a long while, it stops."
+  },
+  "seasons": {
+    "spring": "Blossom on every ribbon post, and the brook high, loud and staying where it should.",
+    "summer": "The high ford is open, and Bramble's red ribbon flaps in the warm wind.",
+    "autumn": "Bramble shakes a yellow leaf out of a knot and ties it again.",
+    "winter": "Snow settles on the ribbon posts. Along the bridge road, a line of lanterns comes bobbing home."
+  },
+  "village": "Willowbank, by Willow Brook. The Ways are open."
+}
