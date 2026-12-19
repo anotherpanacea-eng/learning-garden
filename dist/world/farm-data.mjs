@@ -4,7 +4,7 @@ import {readTrip} from './jug-core.mjs';
 import {readBridge} from './mill-core.mjs';
 import {readSupper} from './supper-core.mjs';
 import {readRibbons} from './ribbon-core.mjs';
-import {readStory} from './first-page-core.mjs';
+import {readings, readStory} from './first-page-core.mjs';
 import {mergeStory} from './story-layer-core.mjs';
 import {readBookmark} from './archive-core.mjs';
 import {readQuay} from './quay-core.mjs';
@@ -19,6 +19,17 @@ const schoolIds = SCHOOLS.map(school => school.id);
 const businessIds = BUSINESSES.map(business => business.id);
 const object = value => value !== null && typeof value === 'object' && !Array.isArray(value);
 const count = value => Number.isSafeInteger(value) && value >= 0;
+
+const mathChoices = ['pictures', 'work', 'plan'];
+
+// Defaults are presentation only. Keep absent and unfamiliar values intact on disk.
+export function playPreferences(source) {
+  const reading = source.story?.reading;
+  return {
+    math: mathChoices.includes(source.mathChoice) ? source.mathChoice : 'pictures',
+    reading: readings.includes(reading) ? reading : 'short',
+  };
+}
 
 export function emptyProgress() {
   return {bag: {}, picked: [], potion: false, places: {}};
@@ -62,6 +73,7 @@ export function applyRound(previous, round) {
   const story = round.story ? mergeStory(previous.story, round.story) : previous.story;
   return {...previous, ...(round.day && {day: round.day}), ...(round.bridge && {bridge: round.bridge}),
     ...(marks && {worldMarks: {...(object(previous.worldMarks) ? previous.worldMarks : {}), ...marks}}),
+    ...(mathChoices.includes(round.mathChoice) && {mathChoice: round.mathChoice}),
     ...(round.trip && {trip: round.trip}),
     ...(round.supper && {supper: round.supper}), ...(round.ribbons && {ribbons: round.ribbons}),
     ...(round.marsh && {marsh: round.marsh}), ...(round.mail && {mail: round.mail}),
@@ -73,6 +85,7 @@ export function applyRound(previous, round) {
 
 export function loadRound(round, progress) {
   round.close();
+  round.mathChoice = mathChoices.includes(progress.mathChoice) ? progress.mathChoice : undefined;
   round.worldMarks = readWorldMarks(progress.worldMarks);
   round.trip = readTrip(progress.trip, siteIds);
   round.day = readDay(progress.day);
@@ -130,6 +143,7 @@ function portableProgress(progress) {
   const marsh = readMarsh(progress.marsh), mail = readMail(progress.mail);
   return {day: readDay(progress.day), ...(bridge && {bridge}), ...(supper && {supper}), ...(ribbons && {ribbons}),
     ...(marsh && {marsh}), ...(mail && {mail}), ...(quay && {quay}), ...(bookmark && {bookmark}),
+    ...(mathChoices.includes(progress.mathChoice) && {mathChoice: progress.mathChoice}),
     ...(story && {story}), ...(trip && {trip}), ...(worldMarks && {worldMarks}),
     bag, places, picked: [...new Set(progress.picked ?? [])], potion: progress.potion === true,
     school: schoolIds.includes(progress.school) ? progress.school : null,
