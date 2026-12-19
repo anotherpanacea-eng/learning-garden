@@ -273,14 +273,14 @@
       "name": "Square and cube numbers",
       "place": null,
       "character": "Lucie and Bobbin",
-      "family": "M2-VI",
+      "family": "M1-V",
       "fit": 0,
       "hard": [
         "mt_X5cypSGoGU"
       ],
       "soft": [],
       "action": "No suitable walking-world player action: Marble’s pinned description covers integer powers and real roots (powers of 2, 3, 4, 5 and exact roots vs. decimal approximations); no stop covers roots or higher powers.",
-      "reuse": "Unassigned. Integer powers and real roots belong in Act VI Library #numbers (hard prerequisite mt_X5cypSGoGU is unassigned).",
+      "reuse": "Unassigned. Integer powers and real roots belong in Act VI Library #numbers (hard prerequisite mt_X5cypSGoGU is unassigned). Treat the early encounter as exposure only. Build a square or cube from equal rows first. Check the unusual ratio dependency before asking for independent use of powers. Check the full hard chain before independent use (planned through Act VI).",
       "source": "dist/world/orchard.mjs, dist/world/loft-core.mjs, dist/world/supper-core.mjs, dist/world/birthday.mjs, dist/world/jug-core.mjs, dist/world/valley.mjs, curriculum/topic-coverage.csv, factory/packs.json",
       "question": "Should powers and exact vs. approximate roots pair with Act VI geometry/Pythagorean Library packs?"
     },

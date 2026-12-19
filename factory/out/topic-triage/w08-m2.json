@@ -188,7 +188,7 @@
         "mt_nvdpxAJTBG"
       ],
       "action": "No suitable walking-world player action: no stop models 10, 20, ..., 90 explicitly as one to nine tens and zero ones.",
-      "reuse": "Unassigned in /world/. Multiples of 10 place-value structure is absent in /world/ (hard prerequisite mt_r0VXbfAmsH holds a Library scoped-practice reference at #numbers/exchange).",
+      "reuse": "Unassigned in /world/. Multiples of 10 place-value structure is absent in /world/ (hard prerequisite mt_r0VXbfAmsH holds a Library scoped-practice reference at #numbers/exchange). Treat the early encounter as exposure only. Count bundles with help. Generalize the pattern after exchanging ten ones for a ten. Check the full hard chain before independent use (planned through Act II).",
       "source": "dist/world/orchard.mjs, dist/world/loft-core.mjs, dist/world/supper-core.mjs, dist/world/birthday.mjs, dist/world/jug-core.mjs, dist/world/valley.mjs, curriculum/topic-coverage.csv, factory/packs.json",
       "question": "Could stacking 10-cent dimes or 10-stick timber bundles show 30 as 3 tens and 0 ones?"
     },
@@ -223,7 +223,7 @@
         "mt_OvyoRo47K-"
       ],
       "action": "No suitable walking-world player action: supper-core.mjs deals equal shares without asking whether a group up to 20 is odd or even by pairing.",
-      "reuse": "Unassigned in /world/. Odd-or-even pairing is absent (hard prerequisite mt_nvdpxAJTBG has a partial fit at cafe in m1-counting.json and Library references at #checkin/patterns and #adventure/patterns-support).",
+      "reuse": "Unassigned in /world/. Odd-or-even pairing is absent (hard prerequisite mt_nvdpxAJTBG has a partial fit at cafe in m1-counting.json and Library references at #checkin/patterns and #adventure/patterns-support). Treat the early encounter as exposure only. Pair the objects now. Revisit odd and even patterns after counting in twos. Check the full hard chain before independent use (planned through Act II).",
       "source": "dist/world/orchard.mjs, dist/world/loft-core.mjs, dist/world/supper-core.mjs, dist/world/birthday.mjs, dist/world/jug-core.mjs, dist/world/valley.mjs, curriculum/topic-coverage.csv, factory/packs.json",
       "question": "Could pairing boots or dancing ducks at the festival ask whether a group up to 20 pairs evenly or leaves one odd out?"
     },

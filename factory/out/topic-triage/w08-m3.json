@@ -231,7 +231,7 @@
       ],
       "soft": [],
       "action": "No suitable walking-world player action: no stop practices subtracting multiples of 10 (10-90) from multiples of 10 using ten-bundles or place-value reasoning.",
-      "reuse": "Unassigned in /world/. Subtracting multiples of 10 is absent in /world/ (hard prerequisite mt_zuKAX6lcYR holds a Library scoped-practice reference at #numbers/return; mt_zfy1gOEewd is unassigned).",
+      "reuse": "Unassigned in /world/. Subtracting multiples of 10 is absent in /world/ (hard prerequisite mt_zuKAX6lcYR holds a Library scoped-practice reference at #numbers/return; mt_zfy1gOEewd is unassigned). Treat the early encounter as exposure only. Remove a physical bundle first. Predict the written result after exchanging tens and ones. Check the full hard chain before independent use (planned through Act II).",
       "source": "dist/world/orchard.mjs, dist/world/loft-core.mjs, dist/world/supper-core.mjs, dist/world/birthday.mjs, dist/world/jug-core.mjs, dist/world/valley.mjs, curriculum/topic-coverage.csv, factory/packs.json",
       "question": "Could starting with seven bundles of ten and unloading three bundles model 70 - 30 = 40 as 7 tens minus 3 tens?"
     },
@@ -291,7 +291,7 @@
       "name": "Decimals and fractions (age 11+)",
       "place": null,
       "character": "Lucie and Bobbin",
-      "family": "M2-V",
+      "family": "M3-III",
       "fit": 0,
       "hard": [
         "mt_4K1dr204Hi",
@@ -299,7 +299,7 @@
       ],
       "soft": [],
       "action": "No suitable walking-world player action: jug-core.mjs pours quarter/half/eighth measures without converting fluently between terminating decimals and fractions (e.g. 3.5 <-> 7/2, 0.375 <-> 3/8).",
-      "reuse": "Unassigned. Fluent terminating-decimal and fraction equivalence belongs in Act V-VI Library #numbers (hard prerequisites mt_4K1dr204Hi and mt_W17Kbwm0-u are unassigned).",
+      "reuse": "Unassigned. Fluent terminating-decimal and fraction equivalence belongs in Act V-VI Library #numbers (hard prerequisites mt_4K1dr204Hi and mt_W17Kbwm0-u are unassigned). Treat the early encounter as exposure only. Pair familiar decimals and fractions with help. Revisit less familiar equivalents after fraction multiplication. Check the full hard chain before independent use (planned through Act IV).",
       "source": "dist/world/orchard.mjs, dist/world/loft-core.mjs, dist/world/supper-core.mjs, dist/world/birthday.mjs, dist/world/jug-core.mjs, dist/world/valley.mjs, curriculum/topic-coverage.csv, factory/packs.json",
       "question": "Could an Act V-VI kitchen/workshop conversion card pair 0.25, 0.5, 0.75, and 0.375 with 1/4, 1/2, 3/4, and 3/8?"
     }
