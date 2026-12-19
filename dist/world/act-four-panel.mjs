@@ -6,6 +6,9 @@ import {mountAccount} from './act-four-account.mjs';
 import {mountOrchard} from './act-four-orchard.mjs';
 import {mountGazette} from './act-four-gazette.mjs';
 import {mountMeeting, sketch} from './act-four-meeting.mjs';
+import {playPreferences} from './farm-data.mjs';
+import {mountShower} from './second-shower.mjs';
+import {mountLedger} from './missing-date.mjs';
 
 const activities = {account: mountAccount, orchard: mountOrchard, gazette: mountGazette, meeting: mountMeeting};
 const labels = {short: 'Short', longer: 'Longer', original: 'Water-stained original'};
@@ -133,6 +136,10 @@ export function attachActFour(scene, round, farms, refresh, audio, keeper, proje
     }, true);
   }
   function chapter(parent, code, state) {
+    // Practice has no offer callback. Only the original chapter job can
+    // supply evidence to the meeting.
+    if (code === 'orchard') mountShower(parent, playPreferences(round));
+    if (code === 'account') mountLedger(parent, playPreferences(round));
     const root = add(parent, 'section');
     const offer = content.chapters[code].offer;
     const foot = add(parent, 'div', '', 'a4-actions');

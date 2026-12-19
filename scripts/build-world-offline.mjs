@@ -23,6 +23,8 @@ export const runtimePaths = Object.freeze([
   'content/act-four.json', 'act-four-panel.mjs', 'act-four-core.mjs', 'act-four-account.mjs',
   'act-four-orchard.mjs', 'act-four-gazette.mjs', 'act-four-meeting.mjs',
   'headline-core.mjs', 'headline.mjs',
+  'second-shower-core.mjs', 'second-shower.mjs', 'art/second-shower.webp',
+  'missing-date-core.mjs', 'missing-date.mjs', 'art/missing-date.webp',
   'act-four.css', 'act-four-evidence.css', 'act-four-meeting.css',
   'content/act-three.json', 'act-three-core.mjs', 'act-three-panel.mjs',
   'act-three-seeds.mjs', 'act-three-route.mjs', 'act-three-letters.mjs', 'act-three.css',

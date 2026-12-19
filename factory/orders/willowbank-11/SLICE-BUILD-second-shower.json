@@ -6,7 +6,7 @@
   "inputs": {
     "pins": {
       "main": "e07159e7c597b3b3aeb345c1424d58478fa16f1d",
-      "spec": "77d3fedd3e774917e88c0efb147971bbff117363",
+      "spec": "def69d9db6265092fdc0f38707a3a357bc163498",
       "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
     },
     "card": "LG-132",
