@@ -1,6 +1,6 @@
 /* Generated for dist/world by scripts/build-world-offline.mjs. */
 const generation = {
-  "fingerprint": "4a600d8edd1277fc72c4fe811cc571ec7299e9c635380cf83e458423ce81ecc4",
+  "fingerprint": "e354f86d5bd0c97a509ca3d12864dadc3581c8fae557a4acbe6c02db3a1a3fea",
   "assets": [
     [
       "../act-two-content.mjs",
@@ -21,6 +21,30 @@ const generation = {
     [
       "../town-film.mjs",
       "7deee4a7d81fe266135de8bb21e1a84991787b337fc1e5662b332cf027b57cf3"
+    ],
+    [
+      "act-five-core.mjs",
+      "9992a5e7dc39caf9643d461b872605c816bc293c326ed39ac41c0085c26aa768"
+    ],
+    [
+      "act-five-panel.mjs",
+      "260b6b8fdd8058db8d62af293cbd6b2b25ee19c5ee9d6422adc86c231cdd65e4"
+    ],
+    [
+      "act-five-paths.mjs",
+      "501753c4ad25848ef1f25e4a08a3a2ac558bac7555a801c870138b518b2adfe2"
+    ],
+    [
+      "act-five-props.css",
+      "9f8900491ed3fad21dda3b5556df3a165342fb4e711711601bb298ada2f11096"
+    ],
+    [
+      "act-five-props.mjs",
+      "402e6cb0226e37f104f92dc652c9ca639ee139e8c3544bb65ade6ec8f13830f6"
+    ],
+    [
+      "act-five.css",
+      "abdbc2d083162c68714f8c9f12689b65ba856988dd623762fc794adb1c4a77c7"
     ],
     [
       "act-four-account.mjs",
@@ -52,7 +76,7 @@ const generation = {
     ],
     [
       "act-four-panel.mjs",
-      "e1faa9f31c4d6b29c50f529c73fb4d8438cda198c54fc3aceb5fc69ed6c84816"
+      "5b499c671981fc00b1150fbfab35bec7fce8ba9d386a8637dd2e39193a5cf23a"
     ],
     [
       "act-four.css",
@@ -289,6 +313,10 @@ const generation = {
     [
       "clockwork.mjs",
       "638465e063063d5349dc6afbe5510aaeea3d1db137aff0844c65af4128d168a2"
+    ],
+    [
+      "content/act-five.json",
+      "0bf4ad1253112043a9666d735546901fa6e2626ba8aedcd4ecc30e14c93d0758"
     ],
     [
       "content/act-four.json",
@@ -588,7 +616,7 @@ const generation = {
     ],
     [
       "first-page.mjs",
-      "81e02750be780e54c421381ff1321d67ea71ebb4e34f8d821baf093e0dd15d56"
+      "fab0187c024b56586aeef1581aae2c4227b66a2b9b46827a2c3197eed831b603"
     ],
     [
       "garden-book.mjs",
@@ -664,7 +692,7 @@ const generation = {
     ],
     [
       "index.html",
-      "ae05ce7df723e82e4169011671ea07f55b22ed4c2059c3da15a1b0b3dd938fe9"
+      "1eb29cd5e60ddff82b71e31c898c05c4dd6a9c7aeb5557d1ab8d17dd563bd423"
     ],
     [
       "invitation.css",
@@ -1012,7 +1040,7 @@ const generation = {
     ],
     [
       "valley.mjs",
-      "54e9213768716905351f0fd9b5d8c62dfee77f9791820cf1ff76fc8975b9cbe1"
+      "9e3ac7cc5a6ef9b77e41dd91ab079486bf623b0aa74979b4e32fdda5aee01952"
     ],
     [
       "vendor/ink.mjs",

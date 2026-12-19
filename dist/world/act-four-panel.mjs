@@ -38,7 +38,7 @@ export const actFourDescriptor = Object.freeze({
   },
 });
 
-export function attachActFour(scene, round, farms, refresh, audio, keeper) {
+export function attachActFour(scene, round, farms, refresh, audio, keeper, projects) {
   const dialog = add(document.body, 'dialog');
   dialog.id = 'act-four';
   dialog.setAttribute('aria-labelledby', 'a4-title');
@@ -117,7 +117,11 @@ export function attachActFour(scene, round, farms, refresh, audio, keeper) {
     add(parent, 'p', speaker.speaker + ' says, “' + speaker.line + '”');
     pin(parent, state);
     add(parent, 'p', 'Bramble holds the map flat while Pip draws the new plan. When she lifts her paw, the mill has a thumbprint for a roof.');
-    add(parent, 'p', 'To be continued…');
+    button(parent, 'next', round.story.acts.V?.started ? 'Revisit Page 5' : 'Continue · Page 5', () => {
+      const trigger = opener;
+      close(false);
+      projects(trigger);
+    }, true);
   }
   function chapter(parent, code, state) {
     const root = add(parent, 'section');

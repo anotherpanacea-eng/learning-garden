@@ -1,0 +1,146 @@
+{
+  "title": "A Question of Your Own",
+  "page": "For the next Keeper",
+  "opening": "The last pages come apart all at once. They’re blank. Pip turns them over in case Hollis wrote on the backs.",
+  "longer": "There’s a line at the top of the first sheet. “For the next Keeper,” reads Dot. “I think that might be you.”",
+  "paths": [
+    {
+      "id": "night-garden",
+      "title": "A night garden",
+      "limits": [
+        {
+          "id": "one-hedge",
+          "text": "We only watched one hedge."
+        },
+        {
+          "id": "fell-asleep",
+          "text": "We fell asleep some nights."
+        },
+        {
+          "id": "smallest-visitors",
+          "text": "We couldn't see the smallest visitors."
+        }
+      ],
+      "ask": "Who visits the hedge after dark?",
+      "small": "Watch one flower for one evening.",
+      "make": "Make a little book of the nights. Leave a space for a night you missed.",
+      "show": "The orchard keeper holds the lantern close. “On a night when you saw no moths, what would you draw?” Pip offers a very small picture of himself asleep."
+    },
+    {
+      "id": "gazette",
+      "title": "The Willowbank Gazette",
+      "limits": [
+        {
+          "id": "few-people",
+          "text": "We only asked a few people."
+        },
+        {
+          "id": "news-after",
+          "text": "Some news happened after we printed."
+        },
+        {
+          "id": "column-unchecked",
+          "text": "Bramble's column is not checked."
+        }
+      ],
+      "ask": "How will the village know what happened and who saw it?",
+      "small": "Lay out one story and one picture.",
+      "make": "Make a front page. Give Bramble room for an opinion.",
+      "show": "Dot holds up the paper at the bakery door. “Bramble was right!” she calls. Bramble sticks her head out of the queue. “About which thing?”"
+    },
+    {
+      "id": "sky-night",
+      "title": "A sky-watching night",
+      "limits": [
+        {
+          "id": "cloudy",
+          "text": "Some nights were cloudy."
+        },
+        {
+          "id": "one-roof",
+          "text": "We only watched from one roof."
+        },
+        {
+          "id": "blurry",
+          "text": "The telescope is old and a bit blurry."
+        }
+      ],
+      "ask": "What changes in the sky from one night to the next?",
+      "small": "Make two sketches from the mill roof.",
+      "make": "Put a few nights in order. How will you show when the clouds got in the way?",
+      "show": "Ember looks through the telescope. “Black as ink.” Pip takes the cap off. A heron painted on the lid stares up at him. “We’ll need a mark for nights we couldn’t see.”"
+    },
+    {
+      "id": "travelling-show",
+      "title": "A travelling show",
+      "limits": [
+        {
+          "id": "local-jokes",
+          "text": "Some jokes only work in Willowbank."
+        },
+        {
+          "id": "spanish-words",
+          "text": "We didn't know all the Spanish words."
+        },
+        {
+          "id": "one-town",
+          "text": "Only one town has seen it so far."
+        }
+      ],
+      "ask": "Which part of the show might puzzle someone in Vadoalto?",
+      "small": "Pack one joke into the boat box.",
+      "make": "Get a puppet scene ready to travel. Try it with a stage that fits in a boat.",
+      "show": "Nuria sits on an upturned bucket to watch. The bucket rolls. From the planks she asks, “Will I need to tell them about the ducks first?”"
+    },
+    {
+      "id": "courier-route",
+      "title": "A new courier route",
+      "limits": [
+        {
+          "id": "one-season",
+          "text": "We only walked it in one season."
+        },
+        {
+          "id": "goat",
+          "text": "The goat may move."
+        },
+        {
+          "id": "spring-floods",
+          "text": "We haven’t tried it in the spring floods."
+        }
+      ],
+      "ask": "When would you take the shortcut to Les Saules?",
+      "small": "Mark one turn and one warning.",
+      "make": "Draw a route for a courier who has never walked it. Show where a shortcut could go wrong.",
+      "show": "Léon sends the map back with a hoofprint in the corner. “Is this where I turn,” he writes, “or is this where you met the goat?”"
+    },
+    {
+      "id": "sponge-again",
+      "title": "The Sponge, again",
+      "limits": [
+        {
+          "id": "daytime",
+          "text": "We only counted in daytime."
+        },
+        {
+          "id": "few-months",
+          "text": "It's only been a few months."
+        },
+        {
+          "id": "frogs-hide",
+          "text": "Frogs hide."
+        }
+      ],
+      "ask": "What can two visits tell you about the low corner?",
+      "small": "Compare one mark on two visits.",
+      "make": "Put your notes about the reeds, the frogs and the water side by side.",
+      "show": "Bramble crouches by the post and sits down in the mud. Three frogs jump out of the reeds. “Did you count those three already?”"
+    }
+  ],
+  "seasons": {
+    "spring": "The windowsill is empty for the first time all year. The baker puts a geranium there instead.",
+    "summer": "You bind the page outside, in the long evening, with Pip holding the corners down.",
+    "autumn": "A leaf ends up pressed between your pages. You leave it in.",
+    "winter": "You bind the page by the café fire, and Ember breathes on the glue to dry it."
+  }
+}
