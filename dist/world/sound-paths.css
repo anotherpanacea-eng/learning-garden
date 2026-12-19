@@ -1,0 +1,30 @@
+.sp-lab {container-type:inline-size}
+.sp-lab p {margin:.5rem 0}
+.sp-lab h2,.sp-lab h3 {font-size:1.15rem; margin:.15rem 0 .45rem; color:#743c28}
+.sp-lab .sp-support {min-height:44px; display:flex; align-items:center; gap:.4rem}
+.sp-lab .sp-paper,.sp-lab .sp-later {padding:.55rem .7rem; border-radius:.6rem; background:#ffedb9; color:#432a21}
+.sp-short .sp-more {display:none}
+.sp-lab .wb-row {margin-block:.55rem}
+.sp-lab .sp-nav {justify-content:space-between; border-top:1px solid #b58a5b; margin-top:1rem; padding-top:.65rem}
+.sp-lab button.sp-go {background:#145449; color:#fffbed}
+.sp-picks,.sp-workers {display:grid; gap:.5rem; grid-template-columns:repeat(3,minmax(0,1fr)); margin:.5rem 0}
+.sp-workers,.sp-workers ~ .sp-picks {grid-template-columns:repeat(2,minmax(0,1fr))}
+.sp-workers > div {text-align:center; background:#fee5a8; padding:.4rem; border-radius:.6rem}
+.sp-lab .sp-picks button {display:flex; flex-direction:column; justify-content:flex-start; align-items:center; gap:.3rem; font-size:.97rem; padding:.3rem .15rem}
+.sp-lab fieldset .sp-picks button, .sp-workers ~ .sp-picks button {justify-content:center}
+.sp-ink {display:block; overflow:hidden; width:100%; max-width:12rem; margin:auto; border-radius:.45rem; background:linear-gradient(#96d5e6,#ffeec3)}
+.sp-ink svg {width:100%; display:block}
+.sp-later {display:flex; gap:.65rem; align-items:center}
+.sp-later .sp-ink {flex:0 0 30%}
+.sp-board {padding:.6rem; background:#213e48; color:#ffefbd; border-radius:.8rem; box-shadow:inset 0 0 0 3px #ab6e39}
+.sp-line + .sp-line {margin-top:.5rem}
+.sp-track {display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); margin-top:.25rem}
+.sp-track span {min-height:2.45rem; display:grid; align-content:center; text-align:center; font-size:.89rem}
+.sp-track .sp-route {background:#345761; border:1px solid #c0d2d2; color:white; border-radius:.42rem}
+.sp-track .sp-marker {background:#ffce6e; color:#422918; font-weight:bold; border-radius:50%; outline:2px solid #fffeef}
+.sp-marker:empty::before {content:'◆'}
+.sp-history {background:#f1e1bd; padding:.45rem .6rem; border-left:4px solid #9c5832; display:flex; flex-wrap:wrap; gap:.4rem 1rem; margin:.4rem 0}
+@container (width < 23rem) {
+  .sp-lab .sp-picks {gap:.25rem}
+  .sp-lab fieldset .sp-picks button {font-size:.9rem; padding-inline:0}
+}

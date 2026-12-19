@@ -1,3 +1,5 @@
+import {mountCrate} from './last-crate.mjs';
+import {study} from './workshop.mjs';
 import {readContent} from './core.mjs';
 import {actTwoContent} from '../act-two-content.mjs';
 import {startAct, revealPage, offerChapter, keepActFourPlan, endAct} from './story-layer-core.mjs';
@@ -139,7 +141,10 @@ export function attachActFour(scene, round, farms, refresh, audio, keeper, proje
     // Practice has no offer callback. Only the original chapter job can
     // supply evidence to the meeting.
     if (code === 'orchard') mountShower(parent, playPreferences(round));
-    if (code === 'account') mountLedger(parent, playPreferences(round));
+    if (code === 'account') {
+      mountLedger(parent, playPreferences(round));
+      study(parent, 'crate-file', 'Check the two shop diaries', node => mountCrate(node, playPreferences(round)));
+    }
     const root = add(parent, 'section');
     const offer = content.chapters[code].offer;
     const foot = add(parent, 'div', '', 'a4-actions');
@@ -159,7 +164,7 @@ export function attachActFour(scene, round, farms, refresh, audio, keeper, proje
     }
     const active = () => dialog.open && root.isConnected;
     activities[code]({
-      root, content, rows: actTwoContent.page.rows, story: round.story, session, view: state,
+      root, content, rows: actTwoContent.page.rows, story: round.story, prefs: playPreferences(round), session, view: state,
       complete() { if (submit && active()) submit.disabled = false; },
       keep(plan) {
         if (active() && view().canKeepPlan && apply(keepActFourPlan(round.story, raw(), plan))) {

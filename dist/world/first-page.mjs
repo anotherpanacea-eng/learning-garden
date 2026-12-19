@@ -1,3 +1,5 @@
+import {openWorkshop} from './workshop.mjs';
+import {mountSound} from './sound-paths.mjs';
 import {readContent, valley} from './core.mjs';
 import {canCelebrate, offers} from './loft-core.mjs';
 import {hasPageOneRead, openAt, readings} from './first-page-core.mjs';
@@ -474,6 +476,9 @@ export function attachFirstPage(scene, round, farms, refresh, audio, serve, town
     switch (name) {
       case 'storm':
         go(pack.morning, 'parcel');
+        button(el('notes'), 'Dot’s sound paths', event => {
+          openWorkshop(event.currentTarget, 'Dot’s second guess', mountSound, farms, audio);
+        }).id = 'sound-paths-open';
         if (!page && !inheritedAct1 && tables < 6) go(pack.supper.title, 'supper');
         if (canChooseArrival(farms.effectiveStoryRaw?.())) {
           const linkBtn = button(el('notes'), 'Arrive at a later chapter…', event => arrivals.open(event.currentTarget));

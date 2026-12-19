@@ -738,6 +738,7 @@ export function attachValley(scene, round, farms, library, audio) {
     byId('stop-story').textContent = localStory(current, day);
     toMill.hidden = current?.id !== 'mill';
     byId('seed-owl-open').hidden = current?.id !== 'farm';
+    byId('knocks-open').hidden = current?.id !== 'farm';
     byId('debug-open').hidden = current?.id !== 'farm';
     ford.enter.hidden = current !== gate;
     byId('ribbon-box-open').hidden = current?.id !== 'ribbon';
@@ -886,7 +887,7 @@ export function attachValley(scene, round, farms, library, audio) {
   // A touch in WebKit can leave focus on the outer dialog. Give the
   // nested activity a stable button to return to, including after replay.
   panel.addEventListener('click', event => {
-    if (event.target.closest('#jug-open, #garden-open, #loft-open, #market-open, #debug-open, #wind-open')) actThree.cancelPending?.();
+    if (event.target.closest('#jug-open, #garden-open, #loft-open, #market-open, #debug-open, #wind-open, #knocks-open')) actThree.cancelPending?.();
     event.target.closest('.local-toy')?.focus({preventScroll: true});
   }, true);
   byId('short-watch').addEventListener('click', () => {

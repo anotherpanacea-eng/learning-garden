@@ -1,0 +1,41 @@
+#proof-desk {
+  box-sizing: border-box;
+  width: min(38rem,96vw);
+  max-width: 96vw;
+  max-height: 92vh;
+  max-height: 92dvh;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: .5rem clamp(.6rem,3vw,1.2rem) 1rem;
+  border: 3px solid #bc8642;
+  border-radius: 1rem;
+  background: #fff8e7;
+  color: #302825;
+}
+#proof-desk::backdrop { background: rgb(23 43 48 / 56%); }
+#proof-desk h1 { margin: 0; line-height: 1.2; color: #144d46; font-size: 1.35rem; }
+#proof-desk [hidden],
+#proof-desk:not(:has([data-long]:checked)) .proof-more { display: none; }
+#proof-desk svg { display: block; border-radius: .75rem; width: 100%; margin-block: .5rem; }
+#proof-desk textarea {
+  font: inherit;
+  font-size: max(16px,1rem);
+  width: 100%;
+  color: inherit;
+  background: white;
+  border: 2px solid #835731;
+  border-radius: .5rem;
+  padding: .5rem;
+  box-sizing: border-box;
+  resize: vertical;
+  min-height: 4rem;
+  user-select: text;
+  -webkit-user-select: text;
+  touch-action: auto;
+}
+#proof-desk textarea:read-only { background: #ffedc0; }
+#proof-desk [data-lines] label { font-weight: bold; display: block; margin-block: .7rem; }
+#proof-desk summary, #proof-desk [data-lines] label { color: #155046; }
+#proof-desk #proof-warning { border-left: 4px solid #9c6438; padding: .5rem; background: #fff0c8; }
+#proof-desk :focus-visible { outline: 3px solid #84346c; outline-offset: 2px; }
+#proof-desk label:has([data-long]) { display: inline-flex; min-height: 44px; align-items: center; gap: .35em; }
