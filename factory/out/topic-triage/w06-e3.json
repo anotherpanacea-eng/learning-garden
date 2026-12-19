@@ -1,0 +1,314 @@
+{
+  "order": "TOPIC-TRIAGE-w06-e3",
+  "fleet": "LG-103",
+  "pins": {
+    "main": "97e1a0ce87b039a7d97110b8d0218e3658389365",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "review": "Neon High LG-103 Wave 6 English triage pass revised after Codex Astra 6.3 review. Candidate homes only. World fit, Library references, and human-listened/written practice kept distinct. Hard chains traced against main (97e1a0ce), Wave 4 (#738), and Wave 5 (#739).",
+  "fit": "0 close reuse, 1 partial fit, 16 unassigned. Family is an authoring suggestion.",
+  "open_questions": [
+    "One genuine partial fit (fit: 1) in w06-e3 at 97e1a0ce: mt_ukLvUD8DFA (Inferring Characters’ Feelings and Motives) at ribbon via Ask Around (dist/world/ask-around.mjs, content/first-page.json), which asks whether Bramble sounded certain and highlights the clue \"Probably\" (independent reading and full textual-evidence justification remain gaps). All other 16 rows are unassigned in /world/: Lucie’s bookstall (bookstall.mjs at paris) checks historical source attribution (H1), not prose fact-vs-opinion, paragraph cohesion, or phonics decoding.",
+    "Phonics & Word Reading (mt_frDIaXzWbx, mt_F978c32kDr, mt__KHQttMde3) must stay in explicit phonics/Library activities and human-listened reading — never infer decoding or blending from choosing a pictured valley sign.",
+    "Candidate prompt for LG-104: extend Lucie’s source slips with a short two-paragraph valley report distinguishing what the text explicitly states, what a picture shows, and what a narrator can only infer or opine."
+  ],
+  "rows": [
+    {
+      "topic_id": "mt_4-vfMgmCVB",
+      "name": "Cohesion within paragraphs",
+      "place": null,
+      "character": "Lucie",
+      "family": "E2-III",
+      "fit": 0,
+      "hard": [
+        "mt_AvJMWQbDsr"
+      ],
+      "soft": [
+        "mt_9yFAtUkoYr"
+      ],
+      "action": "No suitable walking-world player action: no stop builds cohesion within a paragraph using pronouns, linking adverbials (then, after that, firstly), or synonyms.",
+      "reuse": "Unassigned. Intra-paragraph cohesion is absent in /world/ (hard prerequisite mt_AvJMWQbDsr is unassigned).",
+      "source": "dist/world/ask-around.mjs, dist/world/content/first-page.json, dist/world/bookstall.mjs, dist/world/archive-core.mjs, dist/world/content/bookstall.json, dist/world/loft.mjs, dist/world/paper-quay.mjs, dist/word-room-content.mjs, dist/writing-revision-content.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could a Gazette draft slip ask the player to add time links and pronouns so a choppy recount flows cleanly?"
+    },
+    {
+      "topic_id": "mt_uvILgZq9HN",
+      "name": "Linking paragraphs with adverbials",
+      "place": null,
+      "character": "Lucie",
+      "family": "E2-III",
+      "fit": 0,
+      "hard": [
+        "mt_4-vfMgmCVB"
+      ],
+      "soft": [
+        "mt_0QJoKWABdC"
+      ],
+      "action": "No suitable walking-world player action: no stop links separate paragraphs using time, place, or numbering adverbials.",
+      "reuse": "Unassigned. Cross-paragraph adverbial cohesion is absent in /world/ (hard prerequisite mt_4-vfMgmCVB is unassigned).",
+      "source": "dist/world/ask-around.mjs, dist/world/content/first-page.json, dist/world/bookstall.mjs, dist/world/archive-core.mjs, dist/world/content/bookstall.json, dist/world/loft.mjs, dist/world/paper-quay.mjs, dist/word-room-content.mjs, dist/writing-revision-content.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could a two-paragraph valley travel notice test how \"meanwhile\" vs. \"beyond the bridge\" guides the reader between paragraphs?"
+    },
+    {
+      "topic_id": "mt_hjtbA3g-Nn",
+      "name": "Paragraph Cohesion",
+      "place": null,
+      "character": "Lucie",
+      "family": "E2-V",
+      "fit": 0,
+      "hard": [
+        "mt_4-vfMgmCVB",
+        "mt_uvILgZq9HN"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop applies extended cross-paragraph cohesive devices including deliberate repetition, adverbials, and ellipsis.",
+      "reuse": "Unassigned. Extended paragraph cohesion is absent in /world/ (hard prerequisites mt_4-vfMgmCVB and mt_uvILgZq9HN are unassigned).",
+      "source": "dist/world/ask-around.mjs, dist/world/content/first-page.json, dist/world/bookstall.mjs, dist/world/archive-core.mjs, dist/world/content/bookstall.json, dist/world/loft.mjs, dist/world/paper-quay.mjs, dist/word-room-content.mjs, dist/writing-revision-content.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Should multi-paragraph cohesion sit in an Act IV-V Gazette editorial desk with human-read drafts?"
+    },
+    {
+      "topic_id": "mt_ukLvUD8DFA",
+      "name": "Inferring Characters' Feelings and Motives",
+      "place": "ribbon",
+      "character": "Bramble and Pip",
+      "family": "E3-II",
+      "fit": 1,
+      "hard": [
+        "mt_E5KC4AnRLW"
+      ],
+      "soft": [
+        "mt_8-POYyg7GJ",
+        "mt_VEwM7ClYYE",
+        "mt_WzOyJFKDIu",
+        "mt_rQ2YJJi4uh"
+      ],
+      "action": "Live in Ask Around (dist/world/ask-around.mjs, dist/world/content/first-page.json:198) at Bramble’s gate (ribbon): after Bramble says “I keep a gate. That’s different. Probably.”, the scene asks whether Bramble sounded certain and highlights the verbal clue “Probably”.",
+      "reuse": "Partial fit only: exercises inferring uncertainty/attitude from a short spoken-style line and highlighting one clue word, without independent prose reading or multi-sentence textual-evidence justification (hard prerequisite mt_E5KC4AnRLW Reading between the lines is triaged on main).",
+      "source": "dist/world/ask-around.mjs, dist/world/content/first-page.json, dist/world/bookstall.mjs, dist/world/archive-core.mjs, dist/world/content/bookstall.json, dist/world/loft.mjs, dist/world/paper-quay.mjs, dist/word-room-content.mjs, dist/writing-revision-content.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could a short two-scene valley letter extend this clue-checking into independent reading of a character’s motive?"
+    },
+    {
+      "topic_id": "mt_IX37F4rNed",
+      "name": "Justifying Views About Texts",
+      "place": null,
+      "character": "Lucie and Mira",
+      "family": "E3-III",
+      "fit": 0,
+      "hard": [
+        "mt_ukLvUD8DFA"
+      ],
+      "soft": [
+        "mt_2ESZh70NyS"
+      ],
+      "action": "No suitable walking-world player action: no stop asks the player to justify an interpretation of a read text with supporting reasons and evidence.",
+      "reuse": "Unassigned. Reasoned textual justification is absent in /world/ (hard prerequisite mt_ukLvUD8DFA is unassigned).",
+      "source": "dist/world/ask-around.mjs, dist/world/content/first-page.json, dist/world/bookstall.mjs, dist/world/archive-core.mjs, dist/world/content/bookstall.json, dist/world/loft.mjs, dist/world/paper-quay.mjs, dist/word-room-content.mjs, dist/writing-revision-content.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could a town-meeting letter desk ask the player to pair a viewpoint with the exact supporting line from a neighbour’s note?"
+    },
+    {
+      "topic_id": "mt_fL1Xz8ostr",
+      "name": "Expressive and Sensory Language",
+      "place": null,
+      "character": "Mira and Lucie",
+      "family": "E3-II",
+      "fit": 0,
+      "hard": [
+        "mt_mLPEMpYb_R"
+      ],
+      "soft": [
+        "mt_6-MYToNZ39",
+        "mt_VLu59hpQ4T"
+      ],
+      "action": "No suitable walking-world player action: no stop examines recurring literary language or sensory words in stories and poems.",
+      "reuse": "Unassigned. Sensory/literary language discussion is absent in /world/ and benefits from a human discussion partner (hard prerequisite mt_mLPEMpYb_R is unassigned).",
+      "source": "dist/world/ask-around.mjs, dist/world/content/first-page.json, dist/world/bookstall.mjs, dist/world/archive-core.mjs, dist/world/content/bookstall.json, dist/world/loft.mjs, dist/world/paper-quay.mjs, dist/word-room-content.mjs, dist/writing-revision-content.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could a Story Loft poem card highlight sensory phrases and invite a spoken choice of which phrase paints the clearest picture?"
+    },
+    {
+      "topic_id": "mt_QCWWmDMYZR",
+      "name": "Main Topic & Key Details",
+      "place": null,
+      "character": "Lucie",
+      "family": "E3-III",
+      "fit": 0,
+      "hard": [
+        "mt_aFvsj35QzC"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop asks the player to identify the main topic of a multi-paragraph informational text and each paragraph’s focus.",
+      "reuse": "Unassigned. Multi-paragraph informational synthesis is absent in /world/ (hard prerequisite mt_aFvsj35QzC is unassigned).",
+      "source": "dist/world/ask-around.mjs, dist/world/content/first-page.json, dist/world/bookstall.mjs, dist/world/archive-core.mjs, dist/world/content/bookstall.json, dist/world/loft.mjs, dist/world/paper-quay.mjs, dist/word-room-content.mjs, dist/writing-revision-content.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could a multi-paragraph river-history clipping at paris ask which paragraph answers each reader question?"
+    },
+    {
+      "topic_id": "mt_zlSoIKPyId",
+      "name": "Retelling Stories with Structure",
+      "place": null,
+      "character": "Mira",
+      "family": "E3-II",
+      "fit": 0,
+      "hard": [
+        "mt_sSQlLOnAow"
+      ],
+      "soft": [
+        "mt_V-ldQp56bF"
+      ],
+      "action": "No suitable walking-world player action: loft-core.mjs sequences three comedy cues rather than retelling a story with beginning-middle-ending structure and textual evidence. Oral retelling also requires a human listener.",
+      "reuse": "Unassigned. Structured story retelling is absent in /world/ (hard prerequisite mt_sSQlLOnAow is unassigned).",
+      "source": "dist/world/ask-around.mjs, dist/world/content/first-page.json, dist/world/bookstall.mjs, dist/world/archive-core.mjs, dist/world/content/bookstall.json, dist/world/loft.mjs, dist/world/paper-quay.mjs, dist/word-room-content.mjs, dist/writing-revision-content.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could Story Loft host a beginning/middle/ending retell prompt for a human listener after a chapter?"
+    },
+    {
+      "topic_id": "mt_aVZJhPbc_1",
+      "name": "Text Features & Presentation",
+      "place": null,
+      "character": "Lucie",
+      "family": "E3-III",
+      "fit": 0,
+      "hard": [
+        "mt_fL1Xz8ostr"
+      ],
+      "soft": [
+        "mt_ZhUuT__i2H"
+      ],
+      "action": "No suitable walking-world player action: no stop analyses how text layout, bold print, diagrams, and language choices shape meaning and reader effect.",
+      "reuse": "Unassigned. Presentational-feature analysis is absent in /world/ (hard prerequisite mt_fL1Xz8ostr is unassigned).",
+      "source": "dist/world/ask-around.mjs, dist/world/content/first-page.json, dist/world/bookstall.mjs, dist/world/archive-core.mjs, dist/world/content/bookstall.json, dist/world/loft.mjs, dist/world/paper-quay.mjs, dist/word-room-content.mjs, dist/writing-revision-content.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could two mock valley broadsheets contrast how headline, diagram, and layout change what a hurried reader notices first?"
+    },
+    {
+      "topic_id": "mt_OltpfaX7l6",
+      "name": "Why the author wrote it",
+      "place": null,
+      "character": "Lucie",
+      "family": "E3-III",
+      "fit": 0,
+      "hard": [
+        "mt_XeMZdf2Y9W"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop distinguishes the reader’s own viewpoint from an informational author’s purpose and point of view.",
+      "reuse": "Unassigned. Author-purpose and point-of-view contrast is absent in /world/ (hard prerequisite mt_XeMZdf2Y9W is unassigned).",
+      "source": "dist/world/ask-around.mjs, dist/world/content/first-page.json, dist/world/bookstall.mjs, dist/world/archive-core.mjs, dist/world/content/bookstall.json, dist/world/loft.mjs, dist/world/paper-quay.mjs, dist/word-room-content.mjs, dist/writing-revision-content.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could two valley notices about the mill or marsh (one promoting trade, one urging caution) ask why each author wrote it?"
+    },
+    {
+      "topic_id": "mt_V6456X6pJE",
+      "name": "Fact vs opinion",
+      "place": null,
+      "character": "Lucie",
+      "family": "E3-III",
+      "fit": 0,
+      "hard": [
+        "mt_OltpfaX7l6"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: bookstall.mjs checks which source (photo/dates/neither) answers a question rather than classifying prose statements as verifiable fact versus subjective opinion.",
+      "reuse": "Unassigned. Fact-versus-opinion distinction in prose is absent in /world/ (hard prerequisite mt_OltpfaX7l6 is unassigned).",
+      "source": "dist/world/ask-around.mjs, dist/world/content/first-page.json, dist/world/bookstall.mjs, dist/world/archive-core.mjs, dist/world/content/bookstall.json, dist/world/loft.mjs, dist/world/paper-quay.mjs, dist/word-room-content.mjs, dist/writing-revision-content.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could Lucie’s Gazette slip desk sort verifiable valley measurements from neighbours’ opinions in the same town-meeting leaflet?"
+    },
+    {
+      "topic_id": "mt_jIcgbCmziD",
+      "name": "Purpose, audience, and context",
+      "place": null,
+      "character": "Lucie",
+      "family": "E3-IV",
+      "fit": 0,
+      "hard": [
+        "mt_V6456X6pJE",
+        "mt_aVZJhPbc_1"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop compares how academic, popular, and persuasive texts shift conventions, register, and tone for different audiences and contexts.",
+      "reuse": "Unassigned. Audience/purpose/context analysis is absent in /world/ (hard prerequisites mt_V6456X6pJE and mt_aVZJhPbc_1 are unassigned).",
+      "source": "dist/world/ask-around.mjs, dist/world/content/first-page.json, dist/world/bookstall.mjs, dist/world/archive-core.mjs, dist/world/content/bookstall.json, dist/world/loft.mjs, dist/world/paper-quay.mjs, dist/word-room-content.mjs, dist/writing-revision-content.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could Act IV-V Paris archive folders compare a museum catalogue card, a newspaper report, and a persuasive town flyer on the same event?"
+    },
+    {
+      "topic_id": "mt_dmFnJzxKwz",
+      "name": "Using and Evaluating Textual Evidence",
+      "place": null,
+      "character": "Lucie",
+      "family": "E3-IV",
+      "fit": 0,
+      "hard": [
+        "mt_IX37F4rNed",
+        "mt_ukLvUD8DFA"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: bookstall.mjs attributes single clues to a historical photograph or two date cards without citing specific prose lines or evaluating strong versus weak textual evidence.",
+      "reuse": "Unassigned. Prose textual-evidence evaluation is absent in /world/ (hard prerequisites mt_IX37F4rNed and mt_ukLvUD8DFA are unassigned).",
+      "source": "dist/world/ask-around.mjs, dist/world/content/first-page.json, dist/world/bookstall.mjs, dist/world/archive-core.mjs, dist/world/content/bookstall.json, dist/world/loft.mjs, dist/world/paper-quay.mjs, dist/word-room-content.mjs, dist/writing-revision-content.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could Act IV’s town-meeting dossier ask which quoted sentence actually proves a claim versus which is weak or off-topic?"
+    },
+    {
+      "topic_id": "mt_frDIaXzWbx",
+      "name": "Knowing all letters",
+      "place": null,
+      "character": "Lucie and Pip",
+      "family": "E1-I",
+      "fit": 0,
+      "hard": [
+        "mt_1KCwbGvm1F"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop in /world/ teaches or checks recognising and naming all uppercase and lowercase letters in alphabetical order (keep decoding out of pictured valley signs).",
+      "reuse": "Unassigned in /world/. Letter-name mastery belongs in explicit phonics/Library rooms and human-listened practice (hard prerequisite mt_1KCwbGvm1F is unassigned).",
+      "source": "dist/world/ask-around.mjs, dist/world/content/first-page.json, dist/world/bookstall.mjs, dist/world/archive-core.mjs, dist/world/content/bookstall.json, dist/world/loft.mjs, dist/world/paper-quay.mjs, dist/word-room-content.mjs, dist/writing-revision-content.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Should Knowing all letters stay in explicit Library word-room / adult-guided phonics rather than pictured world signs?"
+    },
+    {
+      "topic_id": "mt_F978c32kDr",
+      "name": "Single Letter Sounds",
+      "place": null,
+      "character": "Lucie and Pip",
+      "family": "E1-I",
+      "fit": 0,
+      "hard": [
+        "mt_frDIaXzWbx"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop in /world/ practises consonant and short/long vowel grapheme-phoneme responses (never infer phonics from tapping a pictured sign). Requires a human listener for oral phoneme response.",
+      "reuse": "Unassigned in /world/. Explicit single-letter sound practice belongs in dedicated phonics rooms with adult listening (hard prerequisite mt_frDIaXzWbx is unassigned).",
+      "source": "dist/world/ask-around.mjs, dist/world/content/first-page.json, dist/world/bookstall.mjs, dist/world/archive-core.mjs, dist/world/content/bookstall.json, dist/world/loft.mjs, dist/world/paper-quay.mjs, dist/word-room-content.mjs, dist/writing-revision-content.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Should Single Letter Sounds remain in explicit Library word-room phonics with adult-listened verification?"
+    },
+    {
+      "topic_id": "mt__KHQttMde3",
+      "name": "Blending Sounds to Read Words",
+      "place": null,
+      "character": "Lucie and Pip",
+      "family": "E1-I",
+      "fit": 0,
+      "hard": [
+        "mt_F978c32kDr",
+        "mt_PvU3eoikev"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop in /world/ asks the player to blend graphemes to decode unfamiliar words aloud (choosing a pictured sign would bypass decoding). Requires a human listener.",
+      "reuse": "Unassigned in /world/. Explicit phonic blending belongs in Library phonics activities with human listening (hard prerequisites mt_F978c32kDr and mt_PvU3eoikev Onsets & Rimes need explicit phonics support).",
+      "source": "dist/world/ask-around.mjs, dist/world/content/first-page.json, dist/world/bookstall.mjs, dist/world/archive-core.mjs, dist/world/content/bookstall.json, dist/world/loft.mjs, dist/world/paper-quay.mjs, dist/word-room-content.mjs, dist/writing-revision-content.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Should Blending Sounds to Read Words stay strictly in dedicated phonics practice without picture-sign giveaways?"
+    },
+    {
+      "topic_id": "mt_sdmm_m60qX",
+      "name": "Literary Evidence in Writing",
+      "place": null,
+      "character": "Lucie and Mira",
+      "family": "E4-V",
+      "fit": 0,
+      "hard": [
+        "mt_ukLvUD8DFA"
+      ],
+      "soft": [
+        "mt_FW9_8F52bw",
+        "mt_WzOyJFKDIu"
+      ],
+      "action": "No suitable walking-world player action: no stop supports writing literary analysis or reflective essays drawing cited evidence from literary texts.",
+      "reuse": "Unassigned. Extended evidence-based literary writing requires a human audience in Act V-VI (hard prerequisite mt_ukLvUD8DFA is unassigned).",
+      "source": "dist/world/ask-around.mjs, dist/world/content/first-page.json, dist/world/bookstall.mjs, dist/world/archive-core.mjs, dist/world/content/bookstall.json, dist/world/loft.mjs, dist/world/paper-quay.mjs, dist/word-room-content.mjs, dist/writing-revision-content.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Should Literary Evidence in Writing live as an Act V-VI human-audience Library/archive notebook invitation?"
+    }
+  ]
+}

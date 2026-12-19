@@ -1,0 +1,57 @@
+{
+  "id": "TOPIC-TRIAGE-w06-e3",
+  "type": "TOPIC-TRIAGE",
+  "tier": "A",
+  "batch": "willowbank-english",
+  "inputs": {
+    "pins": {
+      "main": "97e1a0ce87b039a7d97110b8d0218e3658389365",
+      "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+    },
+    "files": [
+      "curriculum/six-act-topic-plan.csv",
+      "curriculum/marble/dependencies.json",
+      "curriculum/topic-coverage.csv",
+      "factory/lesson-brief.md",
+      "factory/packs.json",
+      "docs/six-act-strands.md",
+      "dist/world/bookstall.mjs",
+      "dist/world/loft.mjs",
+      "dist/world/paper-quay.mjs",
+      "dist/word-room-content.mjs",
+      "dist/writing-revision-content.mjs"
+    ],
+    "topic_ids": [
+      "mt_4-vfMgmCVB",
+      "mt_uvILgZq9HN",
+      "mt_hjtbA3g-Nn",
+      "mt_ukLvUD8DFA",
+      "mt_IX37F4rNed",
+      "mt_fL1Xz8ostr",
+      "mt_QCWWmDMYZR",
+      "mt_zlSoIKPyId",
+      "mt_aVZJhPbc_1",
+      "mt_OltpfaX7l6",
+      "mt_V6456X6pJE",
+      "mt_jIcgbCmziD",
+      "mt_dmFnJzxKwz",
+      "mt_frDIaXzWbx",
+      "mt_F978c32kDr",
+      "mt__KHQttMde3",
+      "mt_sdmm_m60qX"
+    ],
+    "seat": "Neon High",
+    "brief": "LG-100 candidate review. Grammar & Punctuation (3), Reading Comprehension (10), Phonics & Word Reading (3), Writing Composition (1). Ask for the same message twice, once for a friend and once for the Gazette. Preserve meaning while changing the wording. Use Lucie’s source slips. Distinguish what a caption says, what a picture supports and what a character can only guess. Check the Library word activities first. Leave decoding and spelling there when choosing a sign would give away the answer. Ask a second reader to follow a draft delivery note. Revise the ambiguous direction when the parcel lands at the wrong door. These are prompts to test. Leave weak fits unassigned. Look up the original pack reviews and actual game action for each ID."
+  },
+  "output": "factory/out/topic-triage/w06-e3.json",
+  "checks": [
+    "Recheck current main, active work and exact IDs before claiming files. Match names and direct hard and soft edges, then trace all hard ancestors.",
+    "Describe an observed action, a gap and a different use. Check the Library separately. Cite a file or state what evidence is missing."
+  ],
+  "accept": "Distinct IDs, honest world fit, evidence, proposed act family and unresolved prerequisites. Recheck earlier rows that depend on these topics.",
+  "forbid": [
+    "Grade gates, inferred mastery or new credit",
+    "Runtime, save, atlas or deployment changes",
+    "Invented observations or copying research prose"
+  ]
+}
