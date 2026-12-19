@@ -60,7 +60,7 @@
       ],
       "soft": [],
       "action": "No suitable walking-world player action: Marble’s pinned description covers converting standard measurement units using decimal notation up to three decimal places (e.g. 5 cm = 0.05 m); absent in /world/.",
-      "reuse": "Unassigned. Decimal metric unit conversion is absent in /world/ (hard prerequisites mt_Zks8xyInSG and mt_wPgpMJ0-PA are unassigned).",
+      "reuse": "Unassigned. Decimal metric unit conversion is absent in /world/ (hard prerequisites mt_Zks8xyInSG and mt_wPgpMJ0-PA are unassigned). Treat the early encounter as exposure only. Compare the pictured scales now. Work out the decimal conversion after scaling by tens. Check the full hard chain before independent use (planned through Act IV).",
       "source": "dist/world/mill-core.mjs, dist/world/orchard-core.mjs, dist/world/jug-core.mjs, dist/world/supper-core.mjs, dist/world/garden-book.mjs, curriculum/topic-coverage.csv, factory/packs.json",
       "question": "Could an Act IV mill blueprint convert between mm, cm, and m using decimal notation?"
     },

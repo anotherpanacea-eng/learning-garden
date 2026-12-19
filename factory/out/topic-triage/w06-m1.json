@@ -26,7 +26,7 @@
       ],
       "soft": [],
       "action": "No suitable walking-world player action: jug-core.mjs uses pre-marked vertical liquid scales rather than partitioning circles and rectangles into halves, thirds, and fourths or showing equal shares of identical wholes with different shapes.",
-      "reuse": "Unassigned. Geometric shape partitioning into equal shares is absent in /world/ today.",
+      "reuse": "Unassigned. Geometric shape partitioning into equal shares is absent in /world/ today. Treat the early encounter as exposure only. Fold paper with a guide. Return to equal shares on a new shape after subdividing the same whole. Check the full hard chain before independent use (planned through Act II).",
       "source": "dist/world/jug.mjs, dist/world/jug-core.mjs, dist/world/content/jug.json, dist/world/birthday-core.mjs, curriculum/topic-coverage.csv, factory/packs.json",
       "question": "Could an Act I-II cafe pie or farm-bed partition board let the player cut identical squares/circles into equal halves, thirds, or quarters in two different shapes?"
     },
@@ -108,7 +108,7 @@
       ],
       "soft": [],
       "action": "No suitable walking-world player action: no stop in /world/ matches tenths or hundredths fractions to decimal equivalents (Library #numbers/hundredths, dist/hundredths-ui.mjs, holds a scoped-practice reference behind the Library door).",
-      "reuse": "Unassigned in /world/. Keep linked to Library #numbers/hundredths (hard prerequisites mt_W17Kbwm0-u and mt_doX1BhmFgk are unassigned).",
+      "reuse": "Unassigned in /world/. Keep linked to Library #numbers/hundredths (hard prerequisites mt_W17Kbwm0-u and mt_doX1BhmFgk are unassigned). Treat the early encounter as exposure only. Shade tenths first. Translate between labels after introducing decimal notation. Check the full hard chain before independent use (planned through Act III).",
       "source": "dist/world/jug.mjs, dist/world/jug-core.mjs, dist/world/content/jug.json, dist/world/birthday-core.mjs, curriculum/topic-coverage.csv, factory/packs.json",
       "question": "Should decimal-fraction equivalence for tenths and hundredths stay linked to #numbers/hundredths until Act III decimals land in /world/?"
     },
