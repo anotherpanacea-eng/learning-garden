@@ -1,0 +1,299 @@
+{
+  "order": "TOPIC-TRIAGE-w08-e1",
+  "fleet": "LG-103",
+  "pins": {
+    "main": "97e1a0ce87b039a7d97110b8d0218e3658389365",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "review": "Neon High LG-103 Wave 8 English triage pass (revised after Codex Astra 6.3 review). Candidate homes only. World fit, oral human-listener bounds, and US-English alignment flags kept explicit; hard chains traced across main and Waves 4-7.",
+  "fit": "0 close reuse, 0 partial fit, 17 unassigned. Family is an authoring suggestion.",
+  "open_questions": [
+    "All 17 topics in w08-e1 (1 Grammar & Punctuation + 16 Phonics & Word Reading) are unassigned in /world/ at 97e1a0ce and have no Library atlas references yet.",
+    "Oral reading fluency, expression/prosody, rhyming aloud, and phonics decoding (especially mt_4GiE83rJF_, mt_ZhvwM6LMBL, mt_V-ldQp56bF, mt_14OR-MhGJ9) require a human listener (parent/adult) rather than automatic grading; visual word-tile or matching activities can only support recognition, never replace aloud reading.",
+    "Compound words (mt_70Ys4i1AB1), contractions (mt_t1JXeNgKcu), and irregular plurals (mt_nFBLNoChD0) fit short visual word-card benches at Lucie’s bookstall or post office more naturally than systematic phonics drills."
+  ],
+  "rows": [
+    {
+      "topic_id": "mt_nFBLNoChD0",
+      "name": "Irregular Plural Nouns",
+      "place": null,
+      "character": "Lucie and Pip",
+      "family": "E2-I",
+      "fit": 0,
+      "hard": [
+        "mt_18qkgxr_-T"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop practices forming or choosing irregular plural nouns (children, teeth, mice, geese) against regular -s/-es plurals.",
+      "reuse": "Unassigned. Irregular plural nouns are absent in /world/ (hard prerequisite mt_18qkgxr_-T is unassigned).",
+      "source": "dist/world/bookstall.mjs, dist/world/content/bookstall.json, dist/world/paper-quay.mjs, dist/world/ask-around.mjs, dist/world/content/valley.json, dist/word-room-content.mjs, dist/learning-invitations.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could an Act II bookstall inventory slip ask players to fix \"mouses\" and \"gooses\" into mice and geese?"
+    },
+    {
+      "topic_id": "mt_9-OHslmt1g",
+      "name": "Consonant Digraphs",
+      "place": null,
+      "character": "Pip and Lucie",
+      "family": "E1-I",
+      "fit": 0,
+      "hard": [
+        "mt_F978c32kDr"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop decodes or spells consonant digraphs and other consonant spellings (ch, sh, th, ck, tch, ng, ph, wh); oral phonics reading also needs a human listener.",
+      "reuse": "Unassigned. Consonant-digraph phonics instruction is absent in /world/ (hard prerequisite mt_F978c32kDr is unassigned).",
+      "source": "dist/world/bookstall.mjs, dist/world/content/bookstall.json, dist/world/paper-quay.mjs, dist/world/ask-around.mjs, dist/world/content/valley.json, dist/word-room-content.mjs, dist/learning-invitations.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Should systematic phonics digraph practice live in a dedicated parent-assisted Library phonics shelf rather than a valley stop?"
+    },
+    {
+      "topic_id": "mt_4GiE83rJF_",
+      "name": "Rhyming words",
+      "place": null,
+      "character": "Pip and Mira",
+      "family": "E1-I",
+      "fit": 0,
+      "hard": [],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop asks the player to recognize, produce, or recite rhyming words or predictable rhyming poems (producing/reciting rhymes also needs a human listener).",
+      "reuse": "Unassigned. Interactive rhyming and poem recitation are absent in /world/.",
+      "source": "dist/world/bookstall.mjs, dist/world/content/bookstall.json, dist/world/paper-quay.mjs, dist/world/ask-around.mjs, dist/world/content/valley.json, dist/word-room-content.mjs, dist/learning-invitations.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could Mira’s Story Loft offer a rhyme-pair echo game with a parent-read poetry card?"
+    },
+    {
+      "topic_id": "mt_BtMbZibZUj",
+      "name": "Vowel Digraphs",
+      "place": null,
+      "character": "Pip and Lucie",
+      "family": "E1-I",
+      "fit": 0,
+      "hard": [
+        "mt_F978c32kDr"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop decodes or spells vowel digraphs (ai, ay, ee, ea, oa, oe, oo, oi, oy) or contrasts alternate sounds; oral reading needs a human listener.",
+      "reuse": "Unassigned. Vowel-digraph phonics is absent in /world/ (hard prerequisite mt_F978c32kDr is unassigned).",
+      "source": "dist/world/bookstall.mjs, dist/world/content/bookstall.json, dist/world/paper-quay.mjs, dist/world/ask-around.mjs, dist/world/content/valley.json, dist/word-room-content.mjs, dist/learning-invitations.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Should vowel-digraph word sorting live in a dedicated Library phonics bench alongside consonant digraphs?"
+    },
+    {
+      "topic_id": "mt_70Ys4i1AB1",
+      "name": "Compound Words",
+      "place": null,
+      "character": "Lucie and Pip",
+      "family": "E1-I",
+      "fit": 0,
+      "hard": [],
+      "soft": [
+        "mt_UvNrOXny1i",
+        "mt__KHQttMde3"
+      ],
+      "action": "No suitable walking-world player action: valley place names like Willowbank appear as labels without asking the player to split or build compound words from two component words.",
+      "reuse": "Unassigned. Compound-word building and splitting are absent in /world/.",
+      "source": "dist/world/bookstall.mjs, dist/world/content/bookstall.json, dist/world/paper-quay.mjs, dist/world/ask-around.mjs, dist/world/content/valley.json, dist/word-room-content.mjs, dist/learning-invitations.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could a valley sign-painting tray combine \"willow + bank\", \"sun + flower\", and \"foot + bridge\" into compound words?"
+    },
+    {
+      "topic_id": "mt_fMd7v87IiI",
+      "name": "Diphthongs and complex vowels",
+      "place": null,
+      "character": "Pip and Lucie",
+      "family": "E1-I",
+      "fit": 0,
+      "hard": [],
+      "soft": [
+        "mt_BtMbZibZUj"
+      ],
+      "action": "No suitable walking-world player action: no stop teaches diphthongs and complex vowel patterns (ow, ou, ew, ue, ie, aw, au, final -y); oral decoding requires a human listener.",
+      "reuse": "Unassigned. Diphthong and complex-vowel phonics are absent in /world/.",
+      "source": "dist/world/bookstall.mjs, dist/world/content/bookstall.json, dist/world/paper-quay.mjs, dist/world/ask-around.mjs, dist/world/content/valley.json, dist/word-room-content.mjs, dist/learning-invitations.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Should diphthong and complex-vowel sets stay grouped in a dedicated Library phonics progression?"
+    },
+    {
+      "topic_id": "mt_a6m7PqTuJN",
+      "name": "R-Controlled Vowel Sounds",
+      "place": null,
+      "character": "Pip and Lucie",
+      "family": "E1-I",
+      "fit": 0,
+      "hard": [
+        "mt_F978c32kDr"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop teaches r-controlled vowel patterns (ar, er, ir, ur, or, ore); oral decoding requires a human listener.",
+      "reuse": "Unassigned. R-controlled vowel phonics are absent in /world/ (hard prerequisite mt_F978c32kDr is unassigned).",
+      "source": "dist/world/bookstall.mjs, dist/world/content/bookstall.json, dist/world/paper-quay.mjs, dist/world/ask-around.mjs, dist/world/content/valley.json, dist/word-room-content.mjs, dist/learning-invitations.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could a Library sound-card shelf pair r-controlled words (barn, bird, fern, shore) with audio read-aloud?"
+    },
+    {
+      "topic_id": "mt_t1JXeNgKcu",
+      "name": "Reading Contractions",
+      "place": null,
+      "character": "Lucie and Pip",
+      "family": "E1-I",
+      "fit": 0,
+      "hard": [
+        "mt__KHQttMde3"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: valley dialogue uses contractions naturally without asking the player to read, expand, or explain which letters the apostrophe omits.",
+      "reuse": "Unassigned. Explicit contraction reading and analysis are absent in /world/ (hard prerequisite mt__KHQttMde3 is unassigned).",
+      "source": "dist/world/bookstall.mjs, dist/world/content/bookstall.json, dist/world/paper-quay.mjs, dist/world/ask-around.mjs, dist/world/content/valley.json, dist/word-room-content.mjs, dist/learning-invitations.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could a post-office note card pair short contractions (\"can’t\", \"we’ll\", \"it’s\") with their two-word forms?"
+    },
+    {
+      "topic_id": "mt_YKkCM63fSC",
+      "name": "Reading High-Frequency Words by Sight",
+      "place": null,
+      "character": "Pip and Lucie",
+      "family": "E1-I",
+      "fit": 0,
+      "hard": [
+        "mt_frDIaXzWbx"
+      ],
+      "soft": [
+        "mt__KHQttMde3"
+      ],
+      "action": "No suitable walking-world player action: no stop practices automatic sight reading of high-frequency and exception words (oral recognition requires a human listener).",
+      "reuse": "Unassigned. Sight-word reading practice is absent in /world/ (hard prerequisite mt_frDIaXzWbx is unassigned).",
+      "source": "dist/world/bookstall.mjs, dist/world/content/bookstall.json, dist/world/paper-quay.mjs, dist/world/ask-around.mjs, dist/world/content/valley.json, dist/word-room-content.mjs, dist/learning-invitations.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Should high-frequency exception word flashcards stay in a brief parent-assisted Library warm-up rather than an adventure stop?"
+    },
+    {
+      "topic_id": "mt_ZhvwM6LMBL",
+      "name": "Reading fluently",
+      "place": null,
+      "character": "Pip and Lucie",
+      "family": "E1-II",
+      "fit": 0,
+      "hard": [
+        "mt_YKkCM63fSC",
+        "mt__KHQttMde3"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop guides decodable-book aloud reading and repeated rereading for accuracy and fluency (requires a human listener).",
+      "reuse": "Unassigned. Aloud reading fluency is absent in /world/ (hard prerequisites mt_YKkCM63fSC and mt__KHQttMde3 are unassigned).",
+      "source": "dist/world/bookstall.mjs, dist/world/content/bookstall.json, dist/world/paper-quay.mjs, dist/world/ask-around.mjs, dist/world/content/valley.json, dist/word-room-content.mjs, dist/learning-invitations.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could Willowbank offer printable or parent-shared short decodable storylets in the Library for read-aloud practice?"
+    },
+    {
+      "topic_id": "mt_C7abt7pRr6",
+      "name": "Split Digraphs and Magic E",
+      "place": null,
+      "character": "Pip and Lucie",
+      "family": "E1-I",
+      "fit": 0,
+      "hard": [
+        "mt_BtMbZibZUj"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop contrasts CVC words with split-digraph / silent-e long-vowel words (a-e, e-e, i-e, o-e, u-e).",
+      "reuse": "Unassigned. Split-digraph / magic-e phonics are absent in /world/ (hard prerequisite mt_BtMbZibZUj is unassigned).",
+      "source": "dist/world/bookstall.mjs, dist/world/content/bookstall.json, dist/world/paper-quay.mjs, dist/world/ask-around.mjs, dist/world/content/valley.json, dist/word-room-content.mjs, dist/learning-invitations.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could a playful sliding-tile word bench flip \"cap -> cape\", \"kit -> kite\", and \"hop -> hope\" with read-aloud audio?"
+    },
+    {
+      "topic_id": "mt_UvNrOXny1i",
+      "name": "Syllables",
+      "place": null,
+      "character": "Pip and Mira",
+      "family": "E1-I",
+      "fit": 0,
+      "hard": [],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop asks the player to count, clap, blend, or divide spoken and written words into syllables.",
+      "reuse": "Unassigned. Syllable segmentation and counting are absent in /world/.",
+      "source": "dist/world/bookstall.mjs, dist/world/content/bookstall.json, dist/world/paper-quay.mjs, dist/world/ask-around.mjs, dist/world/content/valley.json, dist/word-room-content.mjs, dist/learning-invitations.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could Mira’s drum or ribbon-tap bench let players clap out 1-, 2-, and 3-syllable valley names?"
+    },
+    {
+      "topic_id": "mt_roAgL1rQRF",
+      "name": "Trigraphs",
+      "place": null,
+      "character": "Pip and Lucie",
+      "family": "E1-I",
+      "fit": 0,
+      "hard": [],
+      "soft": [
+        "mt_9-OHslmt1g",
+        "mt_BtMbZibZUj"
+      ],
+      "action": "No suitable walking-world player action: no stop decodes or spells trigraphs (igh, air, ear, are); oral decoding needs a human listener.",
+      "reuse": "Unassigned. Trigraph phonics are absent in /world/.",
+      "source": "dist/world/bookstall.mjs, dist/world/content/bookstall.json, dist/world/paper-quay.mjs, dist/world/ask-around.mjs, dist/world/content/valley.json, dist/word-room-content.mjs, dist/learning-invitations.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Should trigraph sets (igh, air, ear, are) stay in the same parent-supported Library phonics shelf?"
+    },
+    {
+      "topic_id": "mt_OgJPbGkrYk",
+      "name": "Alternative Spellings for Known Sounds",
+      "place": null,
+      "character": "Lucie and Pip",
+      "family": "E1-II",
+      "fit": 0,
+      "hard": [
+        "mt_9-OHslmt1g",
+        "mt_BtMbZibZUj",
+        "mt_F978c32kDr",
+        "mt__KHQttMde3"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop sorts alternative graphemes for the same phoneme (e.g. ge/dge, kn/gn, wr); oral decoding requires a human listener.",
+      "reuse": "Unassigned. Alternative grapheme-phoneme correspondences are absent in /world/ (all four hard prerequisites are unassigned).",
+      "source": "dist/world/bookstall.mjs, dist/world/content/bookstall.json, dist/world/paper-quay.mjs, dist/world/ask-around.mjs, dist/world/content/valley.json, dist/word-room-content.mjs, dist/learning-invitations.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could a Library word-detective tray group \"knot/gnat\" and \"wrist/wren\" by their shared starting sound?"
+    },
+    {
+      "topic_id": "mt_V-ldQp56bF",
+      "name": "Reading with Expression and Accuracy",
+      "place": null,
+      "character": "Mira and Lucie",
+      "family": "E1-II",
+      "fit": 0,
+      "hard": [
+        "mt_ZhvwM6LMBL"
+      ],
+      "soft": [
+        "mt_N8CpN1EJrP",
+        "mt_OgJPbGkrYk"
+      ],
+      "action": "No suitable walking-world player action: no stop coaches aloud reading prosody, pacing, or self-correction from context (requires a human listener).",
+      "reuse": "Unassigned. Expressive aloud reading is absent in /world/ (hard prerequisite mt_ZhvwM6LMBL is unassigned).",
+      "source": "dist/world/bookstall.mjs, dist/world/content/bookstall.json, dist/world/paper-quay.mjs, dist/world/ask-around.mjs, dist/world/content/valley.json, dist/word-room-content.mjs, dist/learning-invitations.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could Mira’s Story Loft scripts double as two-voice parent-and-child read-aloud scenes?"
+    },
+    {
+      "topic_id": "mt_kVzAFMuFc4",
+      "name": "Syllables (age 6+)",
+      "place": null,
+      "character": "Lucie and Pip",
+      "family": "E1-II",
+      "fit": 0,
+      "hard": [
+        "mt_UvNrOXny1i",
+        "mt__KHQttMde3"
+      ],
+      "soft": [
+        "mt_OgJPbGkrYk"
+      ],
+      "action": "No suitable walking-world player action: no stop breaks multi-syllable words into vowel-anchored syllable chunks for decoding.",
+      "reuse": "Unassigned. Multi-syllable chunking is absent in /world/ (hard prerequisites mt_UvNrOXny1i and mt__KHQttMde3 are unassigned).",
+      "source": "dist/world/bookstall.mjs, dist/world/content/bookstall.json, dist/world/paper-quay.mjs, dist/world/ask-around.mjs, dist/world/content/valley.json, dist/word-room-content.mjs, dist/learning-invitations.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could a bookstall label-cutter let players split longer valley words into syllable cards before blending them?"
+    },
+    {
+      "topic_id": "mt_14OR-MhGJ9",
+      "name": "Decoding unfamiliar words",
+      "place": null,
+      "character": "Lucie",
+      "family": "E1-II",
+      "fit": 0,
+      "hard": [
+        "mt_YKkCM63fSC"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop practices decoding unfamiliar exception words using morphology and etymology (oral pronunciation needs a human listener).",
+      "reuse": "Unassigned. Exception-word morphological decoding is absent in /world/ (hard prerequisite mt_YKkCM63fSC is unassigned).",
+      "source": "dist/world/bookstall.mjs, dist/world/content/bookstall.json, dist/world/paper-quay.mjs, dist/world/ask-around.mjs, dist/world/content/valley.json, dist/word-room-content.mjs, dist/learning-invitations.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could Lucie’s archive desk pair unusual travel-log words with root clues and spoken audio?"
+    }
+  ]
+}

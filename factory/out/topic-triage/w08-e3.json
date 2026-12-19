@@ -1,0 +1,184 @@
+{
+  "order": "TOPIC-TRIAGE-w08-e3",
+  "fleet": "LG-103",
+  "pins": {
+    "main": "97e1a0ce87b039a7d97110b8d0218e3658389365",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "review": "Neon High LG-103 Wave 8 English triage pass (revised after Codex Astra 6.3 review). Candidate homes only. World fit, oral human-listener bounds, and US-English alignment flags kept explicit; hard chains traced across main and Waves 4-7.",
+  "fit": "0 close reuse, 0 partial fit, 10 unassigned. Family is an authoring suggestion.",
+  "open_questions": [
+    "All 10 advanced Spelling & Word Study topics in w08-e3 are unassigned in /world/ at 97e1a0ce and fit Act IV-VI Paris archive / Library #words & #paris editing desks rather than early walking-world stops.",
+    "REGIONAL-CURRICULUM & SPELLING NOTE: mt_U_HQXCnAaG (plough vs. plow, co-ordinate) and mt_u3OuIXqmAo (UK practice/practise noun-verb split) contain UK-specific orthography; separately, mt_sJyZW4qYUG (UK statutory spelling list) and mt_4PA9IrxtCQ (UK curriculum-stage provenance) reflect UK curriculum framing — flag both orthography and list provenance for US-English alignment before authoring copy.",
+    "Dictionary lookup (mt_6W5zzDIGZH) pairs cleanly with Lucie’s Library / Paris archive reference shelves."
+  ],
+  "rows": [
+    {
+      "topic_id": "mt_tHtjfjjFrl",
+      "name": "Suffixes (age 7+)",
+      "place": null,
+      "character": "Lucie",
+      "family": "E1-III",
+      "fit": 0,
+      "hard": [
+        "mt_FYK8m6eHQm"
+      ],
+      "soft": [
+        "mt_QdMMLRYWhn"
+      ],
+      "action": "No suitable walking-world player action: no stop practices spelling -ation, -ly, -ous, or less common endings (-sure/-ture, -sion/-tion) in context.",
+      "reuse": "Unassigned. Productive intermediate suffix spelling is absent in /world/ (hard prerequisite mt_FYK8m6eHQm is unassigned).",
+      "source": "dist/world/bookstall.mjs, dist/world/content/bookstall.json, dist/world/paper-quay.mjs, dist/world/ask-around.mjs, dist/world/content/valley.json, dist/word-room-content.mjs, dist/learning-invitations.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could an Act III-IV bookstall proofreader slip check -ation, -ous, and -tion/-sion spellings in short valley notices?"
+    },
+    {
+      "topic_id": "mt_6W5zzDIGZH",
+      "name": "Using a Dictionary to Check Spellings",
+      "place": null,
+      "character": "Lucie",
+      "family": "E1-II",
+      "fit": 0,
+      "hard": [
+        "mt_frDIaXzWbx"
+      ],
+      "soft": [
+        "mt_ZhUuT__i2H"
+      ],
+      "action": "No suitable walking-world player action: no stop provides an alphabetical dictionary lookup using the first two or three letters to verify and correct spellings.",
+      "reuse": "Unassigned. Alphabetical dictionary spelling lookup is absent in /world/ (hard prerequisite mt_frDIaXzWbx is unassigned).",
+      "source": "dist/world/bookstall.mjs, dist/world/content/bookstall.json, dist/world/paper-quay.mjs, dist/world/ask-around.mjs, dist/world/content/valley.json, dist/word-room-content.mjs, dist/learning-invitations.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could Lucie’s bookstall keep a compact valley glossary with guide-word tabs for alphabetical spelling checks?"
+    },
+    {
+      "topic_id": "mt_y8sicbhMci",
+      "name": "Spellings from Greek, French and Latin",
+      "place": null,
+      "character": "Lucie",
+      "family": "E1-IV",
+      "fit": 0,
+      "hard": [
+        "mt_tHtjfjjFrl"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop explores etymological spelling patterns from Greek (ch=/k/), French (ch=/sh/, -gue, -que), and Latin (sc=/s/).",
+      "reuse": "Unassigned. Etymological spelling patterns belong in Act IV Paris archive / Library #words (hard prerequisite mt_tHtjfjjFrl is unassigned).",
+      "source": "dist/world/bookstall.mjs, dist/world/content/bookstall.json, dist/world/paper-quay.mjs, dist/world/ask-around.mjs, dist/world/content/valley.json, dist/word-room-content.mjs, dist/learning-invitations.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could Lucie’s Paris archive drawer sort Greek, French, and Latin word origins (\"chorus\", \"chef\", \"antique\", \"science\")?"
+    },
+    {
+      "topic_id": "mt_U_HQXCnAaG",
+      "name": "Advanced Spelling Conventions",
+      "place": null,
+      "character": "Lucie",
+      "family": "E1-V",
+      "fit": 0,
+      "hard": [
+        "mt_y8sicbhMci"
+      ],
+      "soft": [
+        "mt_T6nrrf2K43"
+      ],
+      "action": "No suitable walking-world player action: no stop teaches advanced spelling conventions (-fer stress doubling, prefix hyphens, ie/ei after c, varied ough sounds).",
+      "reuse": "Unassigned. Advanced spelling conventions belong in Act V Library editing cards (hard prerequisite mt_y8sicbhMci is unassigned; adapt UK \"plough\"/\"co-ordinate\" examples to US house style).",
+      "source": "dist/world/bookstall.mjs, dist/world/content/bookstall.json, dist/world/paper-quay.mjs, dist/world/ask-around.mjs, dist/world/content/valley.json, dist/word-room-content.mjs, dist/learning-invitations.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Should Willowbank adapt UK-specific examples (e.g. plow vs. plough) when authoring Act V spelling-convention cards?"
+    },
+    {
+      "topic_id": "mt_u3OuIXqmAo",
+      "name": "Homophones (age 9+)",
+      "place": null,
+      "character": "Lucie",
+      "family": "E1-V",
+      "fit": 0,
+      "hard": [
+        "mt_37QCuGOxFe"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop tests upper-elementary homophones and commonly confused words (affect/effect, advice/advise, complement/compliment, there/their/they’re).",
+      "reuse": "Unassigned. Advanced homophone editing fits Act IV-V archive proofreading (hard prerequisite mt_37QCuGOxFe is unassigned; note UK \"practice/practise\" verb split differs in US English).",
+      "source": "dist/world/bookstall.mjs, dist/world/content/bookstall.json, dist/world/paper-quay.mjs, dist/world/ask-around.mjs, dist/world/content/valley.json, dist/word-room-content.mjs, dist/learning-invitations.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could an Act V archive-editor desk focus on US-standard confused pairs (affect/effect, advice/advise, complement/compliment, there/their/they’re)?"
+    },
+    {
+      "topic_id": "mt_XK7NYt61cO",
+      "name": "Silent Letters in Words",
+      "place": null,
+      "character": "Lucie",
+      "family": "E1-IV",
+      "fit": 0,
+      "hard": [
+        "mt_y8sicbhMci"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop teaches silent-letter patterns (knight, island, doubt, subtle) using word history and related families (sign/signal).",
+      "reuse": "Unassigned. Silent-letter etymology fits Act IV-V Paris archive / Library #words (hard prerequisite mt_y8sicbhMci is unassigned).",
+      "source": "dist/world/bookstall.mjs, dist/world/content/bookstall.json, dist/world/paper-quay.mjs, dist/world/ask-around.mjs, dist/world/content/valley.json, dist/word-room-content.mjs, dist/learning-invitations.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could Lucie’s etymology cards link silent-letter words to their audible cousins (\"sign/signal\", \"crumb/crumble\")?"
+    },
+    {
+      "topic_id": "mt_9hBs430cU4",
+      "name": "Spelling -able & -ible",
+      "place": null,
+      "character": "Lucie",
+      "family": "E1-V",
+      "fit": 0,
+      "hard": [
+        "mt_tHtjfjjFrl"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop practices choosing -able/-ible and -ably/-ibly from root-word patterns.",
+      "reuse": "Unassigned. -able/-ible suffix rules fit Act V Library editing practice (hard prerequisite mt_tHtjfjjFrl is unassigned).",
+      "source": "dist/world/bookstall.mjs, dist/world/content/bookstall.json, dist/world/paper-quay.mjs, dist/world/ask-around.mjs, dist/world/content/valley.json, dist/word-room-content.mjs, dist/learning-invitations.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could an Act V Paris archive copy-desk card contrast whole-root -able words (\"dependable\") with bound-stem -ible words (\"visible\")?"
+    },
+    {
+      "topic_id": "mt_sJyZW4qYUG",
+      "name": "Spelling Word Lists (age 9+)",
+      "place": null,
+      "character": "Lucie",
+      "family": "E1-V",
+      "fit": 0,
+      "hard": [
+        "mt_O2dS6gvClw"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop practices upper-elementary irregular spelling word lists (Marble cites UK statutory spelling lists).",
+      "reuse": "Unassigned. Upper-elementary irregular word lists fit a Library notebook (hard prerequisite mt_O2dS6gvClw is unassigned; review UK/US spelling variants).",
+      "source": "dist/world/bookstall.mjs, dist/world/content/bookstall.json, dist/world/paper-quay.mjs, dist/world/ask-around.mjs, dist/world/content/valley.json, dist/word-room-content.mjs, dist/learning-invitations.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Should irregular high-utility words be curated into a US-aligned Act V Library spelling list rather than raw UK statutory tables?"
+    },
+    {
+      "topic_id": "mt_2X9Cd38eSJ",
+      "name": "Suffixes (age 9+)",
+      "place": null,
+      "character": "Lucie",
+      "family": "E1-V",
+      "fit": 0,
+      "hard": [
+        "mt_tHtjfjjFrl"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop practices Latin/French suffix endings (-cious/-tious, -cial/-tial, -ant/-ance vs. -ent/-ence).",
+      "reuse": "Unassigned. Latin/French suffix orthography fits Act V Paris archive / Library editing (hard prerequisite mt_tHtjfjjFrl is unassigned).",
+      "source": "dist/world/bookstall.mjs, dist/world/content/bookstall.json, dist/world/paper-quay.mjs, dist/world/ask-around.mjs, dist/world/content/valley.json, dist/word-room-content.mjs, dist/learning-invitations.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could Lucie’s Paris archive pair -ant/-ance and -ent/-ence clues (\"observant/observance\", \"confident/confidence\")?"
+    },
+    {
+      "topic_id": "mt_4PA9IrxtCQ",
+      "name": "Applying Spelling Rules to Complex Words",
+      "place": null,
+      "character": "Lucie",
+      "family": "E1-VI",
+      "fit": 0,
+      "hard": [
+        "mt_sJyZW4qYUG",
+        "mt_y8sicbhMci"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop assesses applying full spelling patterns consistently across complex subject-specific writing.",
+      "reuse": "Unassigned. Cross-curricular complex spelling belongs in Act VI Library / Paris archive capstone editing (hard prerequisites mt_sJyZW4qYUG and mt_y8sicbhMci are unassigned).",
+      "source": "dist/world/bookstall.mjs, dist/world/content/bookstall.json, dist/world/paper-quay.mjs, dist/world/ask-around.mjs, dist/world/content/valley.json, dist/word-room-content.mjs, dist/learning-invitations.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Should Act VI subject-specific spelling checks live inside capstone science and history archive proofreading?"
+    }
+  ]
+}
