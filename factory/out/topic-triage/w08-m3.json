@@ -299,7 +299,7 @@
       ],
       "soft": [],
       "action": "No suitable walking-world player action: jug-core.mjs pours quarter/half/eighth measures without converting fluently between terminating decimals and fractions (e.g. 3.5 <-> 7/2, 0.375 <-> 3/8).",
-      "reuse": "Unassigned. Fluent terminating-decimal and fraction equivalence belongs in Act V-VI Library #numbers (hard prerequisites mt_4K1dr204Hi and mt_W17Kbwm0-u are unassigned). Treat the early encounter as exposure only. Pair familiar decimals and fractions with help. Revisit less familiar equivalents after fraction multiplication. Check the full hard chain before independent use (planned through Act IV).",
+      "reuse": "Unassigned. Introduce terminating decimals and their equivalent fractions in Act III at Library #numbers (hard prerequisites mt_4K1dr204Hi and mt_W17Kbwm0-u are unassigned). Treat the early encounter as exposure only. Pair familiar decimals and fractions with help. Revisit less familiar equivalents after fraction multiplication. Check the full hard chain before independent use (planned through Act IV).",
       "source": "dist/world/orchard.mjs, dist/world/loft-core.mjs, dist/world/supper-core.mjs, dist/world/birthday.mjs, dist/world/jug-core.mjs, dist/world/valley.mjs, curriculum/topic-coverage.csv, factory/packs.json",
       "question": "Could an Act V-VI kitchen/workshop conversion card pair 0.25, 0.5, 0.75, and 0.375 with 1/4, 1/2, 3/4, and 3/8?"
     }
