@@ -35,6 +35,7 @@
   <link rel="stylesheet" href="./nest.css">
   <link rel="stylesheet" href="./breakfast.css">
   <link rel="stylesheet" href="./welcome.css">
+  <link rel="stylesheet" href="./short-films.css">
   <link rel="stylesheet" href="./loft.css">
   <link rel="stylesheet" href="./celebration.css">
   <link rel="stylesheet" href="./act-three.css">
@@ -370,9 +371,32 @@
       <button class="local-toy" id="act3-seeds-open" type="button" hidden>Seed exchange</button>
       <button class="local-toy" id="act3-route-open" type="button" hidden>High ford route</button>
       <button class="local-toy" id="act3-letters-open" type="button" hidden>River letters</button>
+      <button class="local-toy" id="short-watch" type="button" hidden></button>
       <button id="visit-room"></button>
     </div>
   </dialog>
+
+  <template id="short-screen">
+    <dialog id="short-film" aria-labelledby="short-title">
+      <div class="dialog-heading">
+        <h1 id="short-title"></h1>
+        <button type="button" autofocus>Back</button>
+      </div>
+      <video playsinline muted preload="auto" aria-labelledby="short-title" aria-describedby="short-line"></video>
+      <div class="short-reading">
+        <p id="short-line"></p>
+        <div class="storm-controls" hidden>
+          <div class="storm-track" aria-hidden="true"><i data-storm="prog"></i></div>
+          <span data-storm="time"></span>
+          <button type="button" data-storm="toggle">Pause</button>
+          <button type="button" data-storm="sound">Turn sound on</button>
+        </div>
+        <details>
+          <summary>Read the story</summary>
+        </details>
+      </div>
+    </dialog>
+  </template>
 
   <dialog id="birthday" aria-labelledby="birthday-title">
     <div class="dialog-heading">

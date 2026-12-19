@@ -1,6 +1,6 @@
 /* Generated for dist/world by scripts/build-world-offline.mjs. */
 const generation = {
-  "fingerprint": "ca2683a99ff91f165b7afc80f8949b30f2f4b3e0a9f2f4053e16aebcd62e80ad",
+  "fingerprint": "72c0f93a722e52c0a742c6817e68c5667ca82199a603d6810e33c3d473c59c87",
   "assets": [
     [
       "../act-two-content.mjs",
@@ -144,7 +144,7 @@ const generation = {
     ],
     [
       "arrival-film.mjs",
-      "a56ba310bb92660b8dc322bf91d8d4a1b8616c27d4276d469f6eb6c64cea3f97"
+      "5e21105cc4a4b84e10d41ffe8d17cb7e5c85f8adb7b9c22f38e2419c229a2f98"
     ],
     [
       "art/archive-paris-1910-ph8646.jpg",
@@ -207,12 +207,28 @@ const generation = {
       "ef0fe300bf35aab230a49017c5ec3d7403de8a96ebfd2796a41dea3b4e777972"
     ],
     [
+      "art/postcard-home.jpg",
+      "79f778faafac47328b76304bf3d4b054764252117e1262026d71bfc7a69ae86a"
+    ],
+    [
+      "art/postcard-home.mp4",
+      "5b684f24a4becff869d2f3239bf57233bfd3f881fca2e9ba2f8aa0d4e7684815"
+    ],
+    [
       "art/repairs.json",
       "15245b876a1e7a5baea47840b5ac28455327348206894da102b9cae710df4169"
     ],
     [
       "art/repairs.png",
       "9c92c26743d3d5e40e73328fd7d83dc2ac6db1ad5d0567f933a4fa29dd40726a"
+    ],
+    [
+      "art/ribbon-gate.jpg",
+      "043200551e304aeba3c9199531c7a72be180bd953e7bd982b25eb0b8dcfdc3c1"
+    ],
+    [
+      "art/ribbon-gate.mp4",
+      "a6fd81e1db69ad1cb56ba2a59fdc088061c287747a906a23ba2f5ddaad29fedc"
     ],
     [
       "art/scenery.json",
@@ -233,6 +249,14 @@ const generation = {
     [
       "art/townsfolk.png",
       "61f4230dd21f273d8c65cf81ff4fbbb6cc142c8cf52adc8fe1073bbc1eaf2edc"
+    ],
+    [
+      "art/welcome-back-supper.jpg",
+      "74ec434810722745fcef7c535f755a78a4e3c1b4f3dec7beb3a93356e3a20bc8"
+    ],
+    [
+      "art/welcome-back-supper.mp4",
+      "80ecc4eabb74ffe8fc0279a0f85086320b2672483123df23ccfb466c027561a3"
     ],
     [
       "art/willowbank.json",
@@ -748,7 +772,7 @@ const generation = {
     ],
     [
       "index.html",
-      "daad9c095d04c59c992d4a0f991aa7fe62bcdcad1b47408a74d71e259e7ae133"
+      "3941651209a01e1f5938b2dc79a35adddc2ec4d3ca6c44440029ec87808226da"
     ],
     [
       "invitation.css",
@@ -1051,6 +1075,14 @@ const generation = {
       "ec2ade8acf13d37155e23088ab910d6cef3d65c469b044ded3ada15eb02f40a5"
     ],
     [
+      "short-films.css",
+      "f95a4a6030c375176b1abaccbafdcf30bc2ca6d77dda43c1d13b797fb9297ae3"
+    ],
+    [
+      "short-films.mjs",
+      "3dd0226c6b5ed910b3b5efb7e36dc58dfd4461f0b3a128abeec51cf3f60811af"
+    ],
+    [
       "sky-loom.mjs",
       "d4fa45e71566f4bf3a4b6948730430d63e80624606f53148e031632f8b68f26f"
     ],
@@ -1096,7 +1128,7 @@ const generation = {
     ],
     [
       "valley.mjs",
-      "32e63017592043694c6141b6c64523c0e64d1d82387dae292ea67d1a6e4cca5f"
+      "1549fb174f8864543e0e0419af69ff853c833393b669cb8625e80c391125726b"
     ],
     [
       "vendor/ink.mjs",

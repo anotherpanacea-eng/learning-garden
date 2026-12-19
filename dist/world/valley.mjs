@@ -1,3 +1,4 @@
+import {attachShortFilms} from './short-films.mjs';
 import {valley as content} from './core.mjs';
 import {advanceDay} from './valley-core.mjs';
 import {attachRiverbank} from './riverbank.mjs';
@@ -141,6 +142,7 @@ function paintBridge(g, bridge) {
 
 export function attachValley(scene, round, farms, library, audio) {
   const {playSound} = audio;
+  const films = attachShortFilms(audio);
   const owl = attachSeedOwl(round, farms);
   const ford = attachHighFord(scene);
   const ribbonBox = attachRibbonBox(round, farms);
@@ -739,6 +741,7 @@ export function attachValley(scene, round, farms, library, audio) {
     byId('act3-letters-open').hidden = !folded || !['saules', 'vadoalto'].includes(current?.id);
     toCounter.hidden = !['cafe', 'ribbon'].includes(current?.id);
     toCounter.textContent = current?.id === 'cafe' ? 'Serve Ember' : 'Tie ribbons';
+    films.offer(current?.id);
     visit.hidden = !current;
     if (current) visit.textContent = 'Visit ' + current.room + ' online';
     if (folded) {
@@ -803,11 +806,13 @@ export function attachValley(scene, round, farms, library, audio) {
   panel.addEventListener('close', () => {
     actThree.cancelPending?.();
     if (panel.open) return;
+    films.close();
     stopScene();
     if (!document.querySelector('dialog[open]') && document.activeElement !== byId('wick-go') &&
         document.activeElement !== byId('farm-action')) map.focus({preventScroll: true});
   });
   function reset() {
+    films.close();
     mill.close();
     birthday.close();
     counter.close();
@@ -864,6 +869,11 @@ export function attachValley(scene, round, farms, library, audio) {
     if (event.target.closest('#jug-open, #garden-open, #loft-open, #market-open')) actThree.cancelPending?.();
     event.target.closest('.local-toy')?.focus({preventScroll: true});
   }, true);
+  byId('short-watch').addEventListener('click', () => {
+    actThree.cancelPending?.();
+    square.stop();
+    films.watch(here()?.id);
+  });
   toMill.addEventListener('click', () => { actThree.cancelPending?.(); if (here()?.id === 'mill') void mill.open(); });
   toBook.addEventListener('click', () => { actThree.cancelPending?.(); if (here()?.id === 'paris') void book.open(); });
   toQuay.addEventListener('click', () => {

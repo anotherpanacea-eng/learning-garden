@@ -10,6 +10,9 @@ const placeholder = '/* Insert the generated generation here. */ null';
 export const runtimePaths = Object.freeze([
   '../act-two-content.mjs', '../town-film.mjs', '../assets/town-film-poster.jpg',
   '../assets/town-film-take2.mp4', '../assets/town-film-take2.vtt',
+  'short-films.mjs', 'short-films.css',
+  'art/welcome-back-supper.mp4', 'art/welcome-back-supper.jpg',
+  'art/postcard-home.mp4', 'art/postcard-home.jpg', 'art/ribbon-gate.mp4', 'art/ribbon-gate.jpg',
   'welcome.mjs', 'welcome.css', 'arrival-film.mjs', 'art/arrival-storm.mp4', 'art/arrival-stills.webp',
   'loft-core.mjs', 'loft.mjs', 'loft-stage.mjs', 'loft.css',
   'celebration.mjs', 'celebration.css',
