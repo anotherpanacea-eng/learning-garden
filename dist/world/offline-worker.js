@@ -1,6 +1,6 @@
 /* Generated for dist/world by scripts/build-world-offline.mjs. */
 const generation = {
-  "fingerprint": "d8684a1114125e74107f40bdff0f1de4d1456acc328218e57a510d9ded27744d",
+  "fingerprint": "0611263ea6c09f48154dfe06272a9136595b0a7d0e7adbf74d79d4f1a6843b3b",
   "assets": [
     [
       "../act-two-content.mjs",
@@ -579,6 +579,22 @@ const generation = {
       "7a45619469b3d14b2a168da6cea33104250977180f6e897153aa1f44ae8e0ff0"
     ],
     [
+      "high-ford-core.mjs",
+      "0819e1f11492289300f5aa97d84323083bb2deb87da9fdf9486d6b3a4a065bc5"
+    ],
+    [
+      "high-ford-scene.mjs",
+      "6b26fbd4ca716bf581755f192829a83057d82b38a058dcd3bcae984bfe77ab2c"
+    ],
+    [
+      "high-ford.css",
+      "f5bbaa40846423d1d377f5a9b1329de64a1724534245cd47b9c683ee5852acb8"
+    ],
+    [
+      "high-ford.mjs",
+      "ff48069ca99c4a7ddb9903ac1fa7e6f3e67f736d55999f20a7207dd9079aa85e"
+    ],
+    [
       "index.html",
       "d0e2019ac8fd098354f74a9bb8b78d6cef592e0c7b669f57e7cc2770112860a3"
     ],
@@ -928,7 +944,7 @@ const generation = {
     ],
     [
       "valley.mjs",
-      "6cff42360a64ef0d707a98d7afbb3eb7872994b8e20742bedd6cf7e708f90555"
+      "b1a8f87c86ba18523cd6af898ecdcd690651b010c9a1ef0f6c83256f2287e519"
     ],
     [
       "vendor/ink.mjs",

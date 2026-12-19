@@ -5,6 +5,7 @@ import {attachMooring, windowStory} from './mooring.mjs';
 import {envelope, hasArt, millCat, sprite, stamp} from './paint.mjs';
 import {giveToDot} from './reed-core.mjs';
 import {attachSeedOwl} from './seed-owl.mjs';
+import {attachHighFord} from './high-ford.mjs';
 import {attachRibbonBox} from './ribbon-box.mjs';
 import {attachDialogue} from './dialogue-ui.mjs';
 import {attachJug} from './jug.mjs';
@@ -136,6 +137,7 @@ function paintBridge(g, bridge) {
 export function attachValley(scene, round, farms, library, audio) {
   const {playSound} = audio;
   const owl = attachSeedOwl(round, farms);
+  const ford = attachHighFord(scene);
   const ribbonBox = attachRibbonBox(round, farms);
   byId('seed-owl-open').onclick = event => owl.open(event.currentTarget);
   byId('ribbon-box-open').onclick = event => ribbonBox.open(event.currentTarget);
@@ -688,6 +690,7 @@ export function attachValley(scene, round, farms, library, audio) {
     byId('stop-story').textContent = localStory(current, day);
     toMill.hidden = current?.id !== 'mill';
     byId('seed-owl-open').hidden = current?.id !== 'farm';
+    ford.enter.hidden = current !== gate;
     byId('ribbon-box-open').hidden = current?.id !== 'ribbon';
     const neighbour = neighbours[current?.id];
     talk.hidden = !neighbour;
@@ -771,6 +774,7 @@ export function attachValley(scene, round, farms, library, audio) {
     reed.close();
     if (dialogue.openState) dialogue.close({returnFocus: false});
     owl.close();
+    ford.close();
     ribbonBox.close();
     jug.close();
     garden.close();
