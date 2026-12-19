@@ -909,7 +909,9 @@ export function attachCauldron(scene) {
       if (actor.id === 'egg') refreshNest();
       if (!actor.site) continue;
       const stage = round.places[actor.id];
-      const shop = BUSINESSES.find(business => business.id === stage?.business);
+      // A portable farm can carry extra fields. Only a mended shop owns a sign.
+      const shop = actor.site.kind === 'shop' && stage?.state === 'mended'
+        ? BUSINESSES.find(business => business.id === stage.business) : null;
       paintSite(actor, stage, shop);
       if (!actor.showShop) actor.marker.setText(shop ? `${actor.icon}${shop.icon}` : actor.icon);
     }

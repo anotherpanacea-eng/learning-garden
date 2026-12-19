@@ -192,7 +192,7 @@ export function attachActThree(scene, round, farms, refresh, audio, onReturnToKe
       ` : tab === 'page3' && view.pageRevealed ? `
         <section class="act3-card" aria-label="${escapeHtml(content.page.title)}">
           <h2>${escapeHtml(content.page.title)}</h2>
-          <svg class="act3-damp-page" viewBox="0 0 420 162" role="img" aria-label="Hollis’s damp letter. A long, thin H is still clear below the smudge." stroke="#603e2a" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5">
+          <svg class="act3-damp-page" viewBox="0 0 420 162" role="img" aria-label="Hollis’s damp letter. A long, thin H is still clear beside the smudge." stroke="#603e2a" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5">
             <ellipse cx="210" cy="127" rx="186" ry="21" stroke="none" fill="#8c562c" opacity=".14"/>
             <g transform="rotate(-4 210 80)">
               <path fill="#c99152" d="M82 30L332 23L352 131L71 141Z"/>
