@@ -16,6 +16,7 @@
   <link rel="stylesheet" href="./bookstall.css">
   <link rel="stylesheet" href="./first-page.css">
   <link rel="stylesheet" href="./orchard.css">
+  <link rel="stylesheet" href="./market-rate.css">
   <link rel="stylesheet" href="./garden.css">
   <link rel="stylesheet" href="./jug.css">
   <link rel="stylesheet" href="./seed-owl.css">
@@ -74,6 +75,7 @@
       </svg></button>
     <div id="repair-words">
       <p id="duck-trail" hidden>“Duckling?” calls the baker.</p>
+      <label id="story-direction" for="story-tag" hidden>Story → <span></span></label>
       <p id="guide-line" role="status"></p>
       <p id="voice-guide-status" role="status"></p>
     </div>
@@ -130,11 +132,14 @@
     <button id="farm-action" type="button" hidden></button>
   </footer>
   <dialog id="farm-picker" aria-labelledby="farm-picker-title">
-    <h1 id="farm-picker-title">Choose a farm</h1>
-    <div id="farm-pictures" class="farm-pictures"></div>
-    <button id="just-explore" type="button">Just explore</button>
-    <button id="back-to-visit" type="button" hidden>Back to this visit</button>
-    <p id="picker-message" role="status"></p>
+    <h1 id="farm-picker-title" tabindex="-1" autofocus>Choose a farm</h1>
+    <div id="farm-options">
+      <div id="farm-pictures" class="farm-pictures"></div>
+      <button id="start-new-farm" type="button" hidden>Start a new farm</button>
+      <button id="just-explore" type="button">Just explore</button>
+      <button id="back-to-visit" type="button" hidden>Back to this visit</button>
+      <p id="picker-message" role="status"></p>
+    </div>
   </dialog>
   <dialog id="grown-up-panel" aria-labelledby="grown-up-title">
     <form method="dialog" class="dialog-heading">
@@ -324,6 +329,10 @@
       </div>
       </section>
     </div>
+    <div id="boats-return" hidden>
+      <span role="status">Dot: “Still here. Nobody trades just one.”</span>
+      <button id="boats-take" type="button">Take the basket</button>
+    </div>
     <div id="mail-strip" hidden>
       <span id="mail-seal" aria-hidden="true"></span>
       <span id="mail-info" role="status"></span>
@@ -339,6 +348,7 @@
       <button id="heron-open" type="button" class="local-toy" hidden>Watch the heron</button>
       <button class="local-toy" id="counter-open" type="button" hidden></button>
       <button class="local-toy" id="loft-open" type="button" hidden>Story Loft</button>
+      <button class="local-toy" id="boats-open" type="button" hidden>Floating market</button>
       <button class="local-toy" id="market-open" type="button" hidden>Market</button>
       <button class="local-toy" id="jug-open" type="button" hidden>Pip’s jug</button>
       <button class="local-toy" id="garden-open" type="button" hidden>Garden book</button>
@@ -488,6 +498,10 @@
       </div>
       <button id="market-sound" data-mute-world aria-label="Mute world sounds" aria-pressed="false"></button>
       <button id="market-close" aria-label="Leave the market">×</button>
+    </div>
+    <div id="market-return" hidden>
+      <span role="status">“Back where it started.”</span>
+      <button id="market-take" type="button">Take the basket</button>
     </div>
     <p id="market-wait" role="status"></p>
     <div id="market-green" hidden>
@@ -791,6 +805,7 @@
     </div>
     <p id="quay-away" role="status"></p>
     <div id="quay-wait" aria-hidden="true">
+      <div id="boats-visit"><div class="boats-skiff"></div></div>
       <div id="leon-visit">
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 180" fill="none" stroke="#4b2b30" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">
           <path d="M9 150Q58 142 100 151Q188 137 246 152Q225 178 116 172Q26 174 9 150Z" fill="#6bcadb" stroke="#397e95" stroke-width="2.4"/>

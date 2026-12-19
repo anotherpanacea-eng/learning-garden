@@ -263,3 +263,51 @@
   #jug-dialog[data-vs=on] #jug-vs { grid-column: 1; grid-row: 1 / span 3; }
   #jug-dialog[data-vs=on] #jug-choices > :not(#jug-vs) { grid-column: 2; }
 }
+
+/* The flask has its own delivery slips. The regular jug stays on the bench. */
+#jug-dialog[data-vs] #jug-flask { display: none; }
+#jug-dialog #jug-settings {
+  display: block; margin: 0 auto 6px; background: #fffaf0; color: var(--deep);
+}
+#jug-note { margin: 0 0 8px; font-weight: 650; line-height: 1.32; text-align: center; }
+#jug-plan { max-width: 32rem; margin: auto; text-align: center; }
+#jug-plan p { margin: 6px auto; line-height: 1.3; }
+#jug-plan #jug-portions {
+  text-align: left; font-weight: 650; color: var(--deep);
+  background: #fffdf2; border: 1px solid #b99761; border-radius: 12px;
+  padding: 5px 10px; margin: 6px 0;
+}
+.jug-strip {
+  --parts: 12;
+  --fill: #83cfe9;
+  height: 20px; margin: 3px auto;
+  border: 2px solid var(--water); border-radius: 4px;
+  background: repeating-linear-gradient(to right, transparent 0 calc(100% / var(--parts) - 2px),
+    var(--water) calc(100% / var(--parts) - 2px) calc(100% / var(--parts))),
+    linear-gradient(to right, var(--fill) var(--amount), white var(--amount));
+}
+#jug-portions > :last-child .jug-strip { --fill: #79d4bc; }
+#jug-flasks { margin: 7px 0; }
+#jug-dialog #jug-plan button { background: #fffaf0; }
+#jug-dialog #jug-plan button[aria-pressed=true] { background: #bdebd7; box-shadow: inset 0 0 0 3px var(--water); }
+#jug-dialog #jug-try { width: min(15rem, 100%); }
+#jug-dialog #jug-try:enabled { background: var(--tide); color: white; border-color: var(--deep); }
+#jug-proof:not(:empty) { padding: 6px; font-weight: 650; color: var(--deep); background: #fffdf2; border-radius: 8px; }
+#jug-plan-help { margin: 6px 0; padding: 0 8px; background: #fffae9; border-radius: 10px; }
+#jug-plan-help summary { min-height: 44px; padding: 10px 0; cursor: pointer; font-weight: 650; }
+#jug-plan-help .jug-strip { --fill: #f3c472; }
+#jug-dialog :is(#jug-plan button, #jug-plan summary, #jug-settings):focus-visible { outline: 3px solid #553575; outline-offset: 2px; }
+#jug-outcome {
+  display: flex; align-items: center; margin: 9px auto 5px;
+  --mark: calc(100% / 14);
+}
+#jug-outcome .jug-strip {
+  margin: 0; width: calc(12 * var(--mark));
+  background: repeating-linear-gradient(to right, transparent 0 calc(100% / 12 - 2px),
+    var(--water) calc(100% / 12 - 2px) calc(100% / 12)),
+    linear-gradient(to right, #83cfe9 var(--first), #79d4bc var(--first));
+}
+#jug-outcome span { height: 20px; width: calc(var(--mark) * var(--marks)); box-shadow: inset 0 0 0 2px var(--water); }
+#jug-flask-water { background: #79d4bc; }
+#jug-room { background: white; }
+#jug-spill { background: repeating-linear-gradient(45deg, #ae4125 0 3px, #ffe3c0 3px 6px); }

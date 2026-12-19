@@ -12,6 +12,17 @@ For example, the [market](out/topic-triage/market.json) already lets a player gi
 
 For a real place, historical claim or living community, apply [I3](out/investigate/I3-far-places-synthesis.md). Include the source, what it can establish, what it leaves uncertain and the review still owed. Keep invented neighbours separate from attributed accounts. Offer a way in for someone who skipped the earlier lesson.
 
+## Two routes into every new encounter
+
+Include the following in each new educational order and its spec, or link the exact section that answers it. Apply it to every encounter in a batch, including a new use of a familiar toy. Use the existing brief, checks and review notes.
+
+1. **Accessible start.** What can the player do immediately? Give actual short words, a picture or manipulable object and a visible response with sound off. What does optional help show on separate material? Keep the same story opportunity after skipping help or the challenge.
+2. **Deeper question.** Give the player a choice that needs a different kind of thinking. Show one concrete problem, a plausible mistake, another valid approach and the response to each. A larger number, a longer passage or a faster clock alone is insufficient. Let a player start here without a compulsory warm-up.
+3. **Independent choices.** How does a player change the reading without reducing the reasoning, or take more help with the task while keeping the full text? Name what stays on the table when they switch and where the idea is useful again. For a lesson without arithmetic, keep math settings out of the way.
+4. **Proof.** For a spec, walk through both routes from entry to return. For a build, demonstrate them in play. Include a switch mid-attempt, silent play and a return. Check the shared story result, the player’s own work and a skipped visit. Record any unsupported case in the existing review.
+
+A reviewer sends an incomplete proposal back before a build and a missing route back before release. The [opening batch](orders/willowbank-choices/README.md) gives examples. This is a content review requirement. Schema validation alone cannot establish that the thinking changed.
+
 ## Challenge the move
 
 Only when a new mechanic is unsettled, invite Gemini to challenge the central action in Opus’s draft. Ask for one more surprising way to use the same toy within the same asset, time and save limits. What can the player try, what visibly changes and what might tempt them to try the opposite?

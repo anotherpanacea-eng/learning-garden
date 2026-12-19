@@ -14,6 +14,7 @@ import {attachLoft} from './loft.mjs';
 import {attachCelebration} from './celebration.mjs';
 import {attachBirthday} from './birthday.mjs';
 import {attachMarket} from './orchard.mjs';
+import {attachFloatingMarket} from './market-rate.mjs';
 import {attachFirstPage} from './first-page.mjs';
 import {attachBookstall} from './bookstall.mjs';
 import {mountStall} from './bookstall-scene.mjs';
@@ -190,6 +191,18 @@ export function attachValley(scene, round, farms, library, audio) {
   const reed = attachReed(round, farms, () => { refresh(); mailStrip(); }, audio, () => travel(ferry));
   const garden = attachGarden(scene, round, farms, refresh, audio);
   const market = attachMarket(scene, round, farms, refresh, audio);
+  const boatsOpen = byId('boats-open');
+  const boats = attachFloatingMarket(scene, round, audio, handback);
+  boatsOpen.onclick = boats.open;
+  function handback() {
+    byId('boats-return').hidden = here() !== ferry || round.spareVisit !== 'landing';
+  }
+  byId('boats-take').onclick = () => {
+    if (here() !== ferry || round.spareVisit !== 'landing') return;
+    round.spareVisit = undefined;
+    handback();
+    boatsOpen.focus();
+  };
   const loft = attachLoft(scene, round, farms, refresh, audio);
   const ending = attachCelebration(scene, round, farms, refresh, audio);
   byId('loft-open').onclick = loft.open;
@@ -440,6 +453,7 @@ export function attachValley(scene, round, farms, library, audio) {
   }
 
   const invitations = {
+    ferry: [boatsOpen, 'boats-visit'],
     mill: [toMill, 'mill-wait'],
     cafe: [toCounter, 'ember-visit'],
     ribbon: [toCounter, 'bramble-visit'],
@@ -464,6 +478,7 @@ export function attachValley(scene, round, farms, library, audio) {
       return;
     }
     const guest = byId(invitations[stop.id][1]).firstElementChild.cloneNode(true);
+    if (stop === ferry) guest.append(stamp(scene, 'fox', '🦊'));
     const picture = stop === landing && round.quay;
     const pair = stop === marsh && round.marsh;
     const meal = stop === cafe && round.supper, row = stop === gate && round.ribbons;
@@ -684,6 +699,8 @@ export function attachValley(scene, round, farms, library, audio) {
     byId('garden-open').hidden = current?.id !== 'farm';
     byId('loft-open').hidden = current !== cafe;
     byId('market-open').hidden = current !== cafe;
+    boatsOpen.hidden = current !== ferry;
+    handback();
     toCounter.hidden = !['cafe', 'ribbon'].includes(current?.id);
     toCounter.textContent = current?.id === 'cafe' ? 'Serve Ember' : 'Tie ribbons';
     visit.hidden = !current;
@@ -763,6 +780,7 @@ export function attachValley(scene, round, farms, library, audio) {
     garden.close();
     ending.close();
     loft.close();
+    boats.close();
     market.close();
     story.close();
     herons.close();
@@ -771,7 +789,11 @@ export function attachValley(scene, round, farms, library, audio) {
     stopScene();
     if (panel.open) panel.close();
   }
-  window.addEventListener('pagehide', reset);
+  window.addEventListener('pagehide', () => {
+    round.spareVisit = undefined;
+    handback();
+    reset();
+  });
   let lastStop;
   function nearby() {
     const stop = here();

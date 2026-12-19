@@ -151,6 +151,8 @@ def save_repair_and_race(browser, origin):
     assert unsaved['progress']['bag']['acorn'] == 1
     assert get_farms(page)[0]['progress']['bag']['acorn'] == 0
     tap(other, 'Choose a farm')
+    expect(other.locator('#picker-message')).to_contain_text('save a copy')
+    expect(other.locator('#start-new-farm')).to_be_hidden()
     tap(other, 'Back to this visit')
     expect(other.locator('#bag-acorn')).to_have_text('1')
     expect(other.locator('#visit-status')).to_have_text('This visit isn’t saved.')
@@ -162,7 +164,7 @@ def save_repair_and_race(browser, origin):
     panel(page)
     create(page, 'Bee')
     # The barn request was opened on the Sunflower farm; the new farm's guide starts over.
-    expect(page.locator('#guide-line')).to_contain_text('talk to the neighbour')
+    expect(page.locator('#guide-line')).to_have_text('Find Pip’s broken barn.')
     expect(page.locator('#farm-hero-name')).to_have_text('')
     reach(page, 264, 408, 'Talk to the neighbour')
     expect(page.get_by_role('dialog', name='Can you mend my barn?')).to_be_visible()

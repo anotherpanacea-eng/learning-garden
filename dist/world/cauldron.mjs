@@ -247,7 +247,7 @@ function stepWords(step, spoken) {
   const site = siteById[step.site];
   const place = site && names[site.id];
   switch (step.code) {
-    case 'first-visit': return `Broken barn? Go talk to the neighbour.`;
+    case 'first-visit': return spoken ? 'Broken barn? Go talk to the neighbour.' : 'Find Pip’s broken barn.';
     case 'visit': return `Someone at the ${place} needs help. Go and talk to them.`;
     case 'gather': {
       if (spoken) return `For the ${place} potion, find these. ${countedNames(step.missing)}`;
