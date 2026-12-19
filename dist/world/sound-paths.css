@@ -28,3 +28,4 @@
   .sp-lab .sp-picks {gap:.25rem}
   .sp-lab fieldset .sp-picks button {font-size:.9rem; padding-inline:0}
 }
+.sp-valley {display:grid; grid-template-columns:3fr 1fr 1fr; background:linear-gradient(#a5dcdf,#b5d781); padding:.4rem; border-radius:.5em; margin-top:.6rem; color:#153d36; font-weight:bold}

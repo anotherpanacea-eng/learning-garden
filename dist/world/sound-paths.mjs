@@ -33,8 +33,8 @@ const pictures = {
   pot: land + '<path fill="#d37849" d="M35 20H85L76 58H44Z"/><rect fill="#f69e63" x="29" y="16" width="62" height="10" rx="4"/>',
   picnic: land + '<path fill="#d59e63" d="M21 22H27V56H21ZM93 22H99V56H93Z"/><path fill="#b15139" d="M9 24L60 5L111 24Z"/><path d="M38 39H82M44 39V56M76 39V56"/>',
   window: '<path fill="#ffe4a0" d="M-1-1H121V71H-1Z"/><path fill="#93d6e2" d="M21 4H99V43H21ZM60 4V43M21 23H99"/><rect x="16" y="46" width="88" height="15" fill="#ad734c" rx="5"/>',
-  school: land + '<path fill="#edbe81" d="M11 21H109V57H11Z"/><path fill="#99503e" d="M4 22L60 4L116 22Z"/><path fill="#f8ebb8" d="M31 27H89V57H31Z"/>',
-  house: land + '<path fill="#fff1bf" d="M19 30L60 4L101 30V58H19Z"/><path fill="#ba644b" d="M8 32L60 2L112 32L105 37L60 13L15 37Z"/>',
+  school: '<path fill="#a7bd84" d="M-1-1H121V71H-1Z"/><path fill="#fbdda6" d="M6 5H114V65H6ZM19 5V65M101 5V65M6 35H40M80 35H114M60 5V21M60 49V65"/>',
+  house: '<path fill="#a7bd84" d="M-1-1H121V71H-1Z"/><path fill="#f8ce99" d="M15 5H105V65H15ZM15 32H40M80 38H105M35 5V32M84 38V65M59 5V21M59 49V65"/>',
   join: '<g fill="#3695bc"><circle cx="17" cy="24" r="5"/><circle cx="27" cy="41" r="5"/><circle cx="39" cy="16" r="5"/><circle cx="92" cy="33" r="17"/></g><path d="M45 33H66L58 25M66 33L58 41"/>',
   rain: '<path fill="#fdfcf2" d="M8 27Q2 7 31 12Q48 -6 68 12Q93 4 109 27Z"/><path stroke="#1d628c" stroke-width="4" d="M24 37L19 52M47 45L42 60M70 37L65 52M93 45L88 60"/>',
   fill: pool + '<path fill="#4a9fc5" d="M20 38Q60 60 100 38Z"/>',
@@ -45,7 +45,7 @@ const pictures = {
   blanket: hill + '<path fill="#dedce4" d="M-4 20Q20 17 48 20T124 20V44Q80 41 53 44T-4 44Z"/>',
   crop: '<path fill="#fbf6e9" d="M-2 -2H122V72H-2Z"/><path d="M13 21V10H24M96 10H107V21M13 49V60H24M96 60H107V49"/>',
 };
-const dot = '<circle fill="#f89554" cx="60" cy="43" r="9"/><path fill="#fff6d2" d="M55 45Q60 50 65 45"/>';
+const centerRoom = '<rect fill="#fffde3" x="40" y="21" width="40" height="28"/><circle fill="#226458" cx="60" cy="35" r="8"/>';
 function sketch(root, ink) {
   const frame = add(root, 'span', '', 'sp-ink');
   frame.setAttribute('aria-hidden', 'true');
@@ -73,12 +73,13 @@ function shelter(root, home) {
   add(root, 'p', 'Stay away from windows, doors, plumbing and corded devices.');
   add(root, 'p', home ? 'Pick the inner room in the sturdy house with plumbing. The open picnic shelter leaves you outside.' :
     'Pick the inner room in the sturdy school with electricity. The pot is only for our story.');
-  const inside = [home ? 'Inner room at home' : 'Inner room at school', (home ? pictures.house : pictures.school) + dot];
-  const window = ['Seat by a window', pictures.window];
-  const choices = home ? [window, ['Picnic shelter', pictures.picnic], inside] : [inside, ['Pot outside', pictures.pot], window];
+  add(root, 'p', 'Look down through the roof. The dot marks the room in the middle.');
+  const inside = [home ? 'Inner room at home' : 'Inner room at school', (home ? pictures.house : pictures.school) + centerRoom];
+  const seat = ['Seat by a window', pictures.window];
+  const choices = home ? [seat, ['Picnic shelter', pictures.picnic], inside] : [inside, ['Pot outside', pictures.pot], seat];
   choose(root, choices, i => {
-    note.textContent = choices[i] === inside ? 'The inner room puts walls between you and the storm. Keep away from windows and doors.' :
-      choices[i] === window ? 'Glass is too close. Move to the inner room, away from windows.' :
+    note.textContent = choices[i] === inside ? 'This fully enclosed ' + (home ? 'house' : 'school') + ' gives shelter. Stay in the inner room, away from windows and doors.' :
+      choices[i] === seat ? 'Glass is too close. Move to the inner room, away from windows.' :
         'That’s still outside. Go inside the building right away, away from windows.';
   });
   const note = reply(root);
@@ -91,7 +92,9 @@ function rain(root) {
   const cards = [2, 0, 1].map(i => {
     const b = button(tray, '', () => {
       picked.push(i);
+      const next = cards.find(part => !picked.includes(Number(part.dataset.stage)));
       update();
+      (next ?? undo).focus();
     });
     sketch(b, [pictures.join, pictures.rain, pictures.fill][i]);
     add(b, 'span', rainOrder[i]);
@@ -99,7 +102,11 @@ function rain(root) {
     return b;
   });
   const note = reply(root);
-  const undo = button(root, 'Take one back', () => { picked.pop(); update(); });
+  const undo = button(root, 'Take one back', () => {
+    const last = picked.pop();
+    update();
+    cards.find(part => Number(part.dataset.stage) === last).focus();
+  });
   function update() {
     undo.disabled = !picked.length;
     cards.forEach(b => {
@@ -110,7 +117,7 @@ function rain(root) {
     note.textContent = picked.map(i => rainOrder[i]).join(' → ');
     if (picked.length === 3) note.textContent += picked.every((n, i) => i === n) ?
       '. Water from the cloud reached the dip.' : '. Trace a drop from the cloud to the dip. What comes first?';
-    if (root.contains(document.activeElement) && document.activeElement.disabled) undo.focus();
+
   }
   update();
   const later = add(root, 'div', '', 'sp-later');
@@ -131,11 +138,14 @@ function classify(root, set) {
   const holder = add(root, 'div');
   for (const [key, label, fit] of set) {
     const frame = add(holder, 'fieldset');
-    add(frame, 'legend', label);
-    sketch(frame, pictures[key]);
+    add(frame, 'legend', 'Sky ' + holder.childElementCount);
+    const drawing = sketch(frame, pictures[key]);
+    drawing.removeAttribute('aria-hidden');
+    drawing.setAttribute('role', 'img');
+    drawing.setAttribute('aria-label', label);
     const kinds = ['cumulus', 'stratus', 'too little'];
     const labels = [['Puffy heaps'], ['Low blanket'], ['Too little']];
-    const buttons = choose(frame, labels, i => {
+    choose(frame, labels, i => {
       note.textContent = fit === kinds[i] ? fit === 'too little' ? 'The edges are missing. Either shape could fit.' :
         label + ' → ' + fit + '.' : fit === 'too little' ? 'Can you see the whole shape in this crop?' :
           'Look again. Which edge can you trace? ' + label + '.';
@@ -203,7 +213,8 @@ function guess(root) {
   add(root, 'p', 'Dot has two waits to the first thunder. One step, then three. What would you guess for the third?');
   const trial = add(root, 'div', '', 'sp-paper');
   add(trial, 'b', 'First · 1      Second · 3');
-  const echo = add(trial, 'p', 'You can skip the guess.');
+  const echo = reply(trial);
+  echo.textContent = 'You can skip the guess.';
   const options = [['Shorter than 3'], ['About 3'], ['Longer than 3']];
   const picks = choose(root, options, i => { echo.textContent = 'Your guess · ' + options[i][0]; });
   const reveal = button(root, 'Open both endings', () => {
@@ -214,12 +225,13 @@ function guess(root) {
   }, 'sp-go');
   const endings = add(root, 'div');
   endings.hidden = true;
-  const title = add(endings, 'h3', 'Same beginning, two endings');
+  const title = add(endings, 'h3', 'Two endings and another try');
   title.tabIndex = -1;
   histories.forEach((row, i) => {
+    if (i === 2) add(endings, 'b', 'Now change the middle wait');
     const strip = add(endings, 'div', '', 'sp-history');
     add(strip, 'b', row.join(' → '));
-    add(strip, 'span', ['Two more than 3.', 'One less than 3.', 'A rise, then a fall again.'][i]);
+    add(strip, 'span', ['Two more than 3.', 'One less than 3.', 'Up to 4, then down to 2.'][i]);
   });
   add(endings, 'p', 'Even if your guess matched one ending, the other could happen too. Each flash can be in a different place. These waits can’t tell Dot which way a storm is going or what comes next.');
   add(endings, 'p', 'The first two rows begin exactly alike. The last row changes the middle wait to four.', 'sp-more');
@@ -228,7 +240,8 @@ function guess(root) {
 function mallets(root) {
   add(root, 'p', 'A clear day in the valley. Which worker is farther from Dot? Dot stays put. The air stays the same.');
   add(root, 'p', 'Both mallets touch wood at Strike. Tap one step at a time until both knocks reach Dot. These waits are stretched for the drawing.');
-  add(root, 'p', 'The drawings don’t show the real size of the valley or how far anyone could hear a knock.', 'sp-more');
+  add(root, 'p', 'This isn’t a map to scale. It can’t tell us how far real knocks carry.');
+  add(root, 'p', 'Dot sees each mallet strike almost at once. The sound still has air to cross.', 'sp-more');
   const workers = ['Pip', 'Bear'];
   let pair = 0, steps = 0;
   const images = add(root, 'div', '', 'sp-workers');
@@ -243,7 +256,7 @@ function mallets(root) {
   });
   const row = add(root, 'div', '', 'wb-row');
   const advance = button(row, 'One step', () => { steps++; draw(); }, 'sp-go');
-  const replay = button(row, 'Replay', () => { steps = 0; draw(); });
+  button(row, 'Replay', () => { steps = 0; draw(); });
   const caption = reply(root);
   const choices = choose(root, [['Pip is farther'], ['Bear is farther']], i => {
     const lengths = knocks[pair];
@@ -252,11 +265,15 @@ function mallets(root) {
     note.textContent = (i === far ? 'You picked the longer wait.' : 'That knock arrived first.') +
       ' The four-step wait belongs to ' + workers[far] + ', farther up the valley.';
     strips(board, lengths, 4, workers);
+    const valley = add(board, 'div', '', 'sp-valley');
+    add(valley, 'span', workers[far]);
+    add(valley, 'span', workers[1 - far]);
+    add(valley, 'span', 'Dot');
   });
   const answer = add(root, 'div');
   const note = reply(answer);
   const board = add(answer, 'div', '', 'sp-board');
-  const swap = button(answer, 'Swap workers', () => { pair = 1 - pair; steps = 0; draw(); advance.focus(); });
+  button(answer, 'Swap workers', () => { pair = 1 - pair; steps = 0; draw(); advance.focus(); });
   function draw() {
     const waits = knocks[pair];
     answer.hidden = true;

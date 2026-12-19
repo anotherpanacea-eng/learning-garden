@@ -1,6 +1,6 @@
 /* Generated for dist/world by scripts/build-world-offline.mjs. */
 const generation = {
-  "fingerprint": "04c3a783436a3801abf4a215b9587ae4f8737554115ea6380e33735687e79396",
+  "fingerprint": "dfd80950b5a4beb476b54962c0429eac0ffaec44ef9ace292cd06c72feba0f18",
   "assets": [
     [
       "../act-two-content.mjs",
@@ -1372,11 +1372,11 @@ const generation = {
     ],
     [
       "sound-paths.css",
-      "11b00440b49ef4218654f3198f2eb3e2a03dd0746000b5989ef1779415e723c9"
+      "14f57a0ca6141137a87013788fe63c1e47b4f51dcb71954a2f5ef9b7eeb798a2"
     ],
     [
       "sound-paths.mjs",
-      "8cda73b65844bd3e8bc72b15500dd62c269581d3ae7aee618a8889377fd9f966"
+      "61fe8c3d418c228816accdbfa7560443313ec426e4640fa3a7aafd1e5a876c95"
     ],
     [
       "square.mjs",
@@ -1512,7 +1512,7 @@ const generation = {
     ],
     [
       "welcome.mjs",
-      "77cec8e2e76fce2bd2e3c7a154d975ad63690fcfa9192488d89239352a822510"
+      "5b42dd5c22d333ca13dca6e5a5fbaf19b5bdf345221422b58115fd1f902575b6"
     ],
     [
       "whale.css",
