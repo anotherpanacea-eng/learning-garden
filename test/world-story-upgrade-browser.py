@@ -97,7 +97,9 @@ def keep_with_prior(page, origin):
     farm['create'](page, 'Bee')
     farm['reload_farm'](page, 'Sunflower')
     # Page 1 (parcel, six tables, the old map), two other offers and the first show.
-    first['parcel_first'](page)
+    # The prior release predates today's supper directions and feedback.
+    # Use Fill all plates here. The current first-page journey checks manual service.
+    first['parcel_first'](page, manual_first_table=False)
     page.locator('#page-market').tap()
     page.locator('#market-share').tap()
     page.locator('#market-close').tap()
