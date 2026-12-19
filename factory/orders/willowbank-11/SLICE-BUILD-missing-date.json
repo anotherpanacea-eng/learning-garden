@@ -1,0 +1,32 @@
+{
+  "id": "SLICE-BUILD-missing-date",
+  "type": "SLICE-BUILD",
+  "tier": "A",
+  "batch": "willowbank-11",
+  "inputs": {
+    "pins": {
+      "main": "e07159e7c597b3b3aeb345c1424d58478fa16f1d",
+      "spec": "77d3fedd3e774917e88c0efb147971bbff117363",
+      "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+    },
+    "card": "LG-133",
+    "seat": "Codex integration, Opus lesson work, Neon High difficulty and art",
+    "files": [
+      "factory/lesson-brief.md",
+      "docs/specs/698-marsh-and-ledger.md",
+      "dist/world/act-four-account.mjs",
+      "dist/world/act-five-paths.mjs"
+    ],
+    "brief": "Order two ledger records and examine a causal claim. Date a fair dispatch and distinguish a shared date from a shared cause at the Gazette."
+  },
+  "output": "Optional Act IV investigation and Act V return with offline illustrations, rules and browser checks.",
+  "checks": [
+    "Check alternative comparisons, uncertain dates and the dry copy.",
+    "Try the return first, switch supports mid-attempt and test sound off, keyboard, touch and offline play."
+  ],
+  "accept": "Independent clearance on the combined head and release checks from AGENTS.md.",
+  "forbid": [
+    "Curriculum credit, age labels or new save fields",
+    "Changing the original offers or project conditions"
+  ]
+}

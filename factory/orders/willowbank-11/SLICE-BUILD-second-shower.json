@@ -1,0 +1,32 @@
+{
+  "id": "SLICE-BUILD-second-shower",
+  "type": "SLICE-BUILD",
+  "tier": "A",
+  "batch": "willowbank-11",
+  "inputs": {
+    "pins": {
+      "main": "e07159e7c597b3b3aeb345c1424d58478fa16f1d",
+      "spec": "77d3fedd3e774917e88c0efb147971bbff117363",
+      "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+    },
+    "card": "LG-132",
+    "seat": "Codex integration, Opus lesson work, Neon High difficulty and art",
+    "files": [
+      "factory/lesson-brief.md",
+      "docs/specs/698-marsh-and-ledger.md",
+      "dist/world/act-four-orchard.mjs",
+      "dist/world/act-five-paths.mjs"
+    ],
+    "brief": "Set up a fresh nearly full pair and predict runoff. Repair either unequal start or rain at the Sponge project."
+  },
+  "output": "Optional Act IV investigation and Act V return with offline illustrations, rules and browser checks.",
+  "checks": [
+    "Check conservation and both directions of repair. Accept a fair tie.",
+    "Try the return first, switch supports mid-attempt and test sound off, keyboard, touch and offline play."
+  ],
+  "accept": "Independent clearance on the combined head and release checks from AGENTS.md.",
+  "forbid": [
+    "Curriculum credit, age labels or new save fields",
+    "Changing the original offers or project conditions"
+  ]
+}
