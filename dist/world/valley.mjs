@@ -22,6 +22,7 @@ import {attachActFour} from './act-four-panel.mjs';
 import {attachActThree} from './act-three-panel.mjs';
 import {attachBirthday} from './birthday.mjs';
 import {attachMarket} from './orchard.mjs';
+import {marshText} from './tray-core.mjs';
 
 import {attachFirstPage} from './first-page.mjs';
 import {attachBookstall} from './bookstall.mjs';
@@ -481,7 +482,8 @@ export function attachValley(scene, round, farms, library, audio) {
       return round.ribbons ? 'Play your tune!' : 'Can you fix the magpie’s tune?';
     }
     if (stop.id === 'marsh') {
-      return round.marsh ? 'Morning ' + round.marsh.morning + ' · Later ' + round.marsh.later : stop.story;
+      // Spec 676: a sign offered at Bramble's tray adds a line after the water text.
+      return marshText(round.marsh ? 'Morning ' + round.marsh.morning + ' · Later ' + round.marsh.later : stop.story, round);
     }
     if (stop.id === 'vadoalto') {
       return round.mail?.carried ? 'Another letter? Nuria’s ready to print.' : 'Help Nuria mail her storm sketch.';
