@@ -185,7 +185,7 @@ function courier() {
     draw() {
       const warning = spring ? 'In spring the brook might flood the path. The long road stays high.'
         : 'The dotted path follows the brook past a goat and over the hill to Les Saules.';
-      return [open ? warning : 'The long road from Willowbank to Les Saules takes three days.', `
+      return [open ? warning : 'A letter to Léon takes three days on the long road. It waits for the mailbag at every village.', `
         <rect width="360" height="180" fill="#6c5050"/>
         <path d="M17 15L119 7L229 16L341 7V162L229 172L119 162L17 172Z" fill="#fbe4ab"/>
         <path d="M119 7L229 16V172L119 162Z" fill="#eac68d" stroke="#c59867"/>

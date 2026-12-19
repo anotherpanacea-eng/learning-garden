@@ -39,7 +39,7 @@ export function mountPath({root, path, readonly, progress, record, binding}) {
   }
   const work = add(root, 'section');
   const title = add(work, 'h2', 'Try it here or make it on paper');
-  add(work, 'p', 'This is a practice table. Your draft stays here until you switch projects or leave.');
+  add(work, 'p', 'This is a practice table. Going back or closing the book clears the table.');
   mountProp(add(work, 'div'), path.id);
   if (readonly) return;
   if (!progress().made) {
