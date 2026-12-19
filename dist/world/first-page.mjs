@@ -375,7 +375,7 @@ export function attachFirstPage(scene, round, farms, refresh, audio, serve, town
     clearComparison();
     audio.stopHearing();
     current = name;
-    musicBox(round.story, true);
+    musicBox(round.story, true, name === 'storm');
     trace = orchard = false;
     const section = pack[name], map = name === 'map';
     const {parcel, tables = 0, page} = round.story ?? {};

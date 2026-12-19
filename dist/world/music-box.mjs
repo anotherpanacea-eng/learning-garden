@@ -56,7 +56,6 @@ export function attachMusicBox(leaf, audio) {
   const wind = control('Wind the box', false);
   const before = control('Before repairs', true);
   box.append(summary, line, pins, wind, before, status);
-  leaf.prepend(box);
   box.addEventListener('toggle', () => {
     if (box.open) box.scrollIntoView({block: 'nearest'});
     else {
@@ -65,9 +64,14 @@ export function attachMusicBox(leaf, audio) {
     }
   });
 
-  return function refresh(story, reset = false) {
+  return function refresh(story, reset = false, afterActions = false) {
     const next = boxStage(story);
-    if (reset) box.open = false;
+    if (reset) {
+      box.open = false;
+      // Keep both ways into the game visible on the storm page.
+      if (afterActions) leaf.querySelector('#keeper-buttons').after(box);
+      else leaf.prepend(box);
+    }
     if (next === stage && !reset) return;
     if (playing) audio.stopHearing();
     stage = next;

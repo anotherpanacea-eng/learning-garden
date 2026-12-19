@@ -1,6 +1,6 @@
 /* Generated for dist/world by scripts/build-world-offline.mjs. */
 const generation = {
-  "fingerprint": "d5a1aae87ec799e38b7d866a45811afa02b2121ff6b14107ff08b4f57f3039da",
+  "fingerprint": "38d4067d11fcb313942b3c191cd59fe2f516388ecd7adaef7998fa41663ab545",
   "assets": [
     [
       "../act-two-content.mjs",
@@ -764,11 +764,11 @@ const generation = {
     ],
     [
       "first-page.css",
-      "58f2475087a1e28faa70ce6a379381b672015c6bf7fb1a67980abd8d7797fa08"
+      "476e9e54bd9a874552c8ea0a4c07fde6a6e91c736f087fa6500634aeed48150a"
     ],
     [
       "first-page.mjs",
-      "85b6bd023e37092334e752f67ddab1d44a5f20d540b2ad16ac3259b32fd95357"
+      "e88ca725f634b769f2f5c074c4eedc8a9d1e1d03bfc8771bd19fda8fd2cabdf5"
     ],
     [
       "garden-book.mjs",
@@ -996,7 +996,7 @@ const generation = {
     ],
     [
       "music-box.mjs",
-      "d7187e9df0ca4a290bfb8ccb6f66aad9c23256ed296681ef763274863b3346a8"
+      "8bef35f449bd1e0780215407179091541155c08557f168ef1abe6c4e25cb7a6b"
     ],
     [
       "music/both-pins.mp3",
