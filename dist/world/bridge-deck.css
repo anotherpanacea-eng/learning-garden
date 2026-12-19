@@ -1,0 +1,26 @@
+.wb-study .deck-pair {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: .45rem;
+}
+.wb-study .deck-model {
+  display: block;
+  width: min(100%, 16rem);
+  height: auto;
+  max-height: none;
+  margin: .35rem auto;
+  border: 1px solid #b37731;
+  border-radius: .65rem;
+}
+.wb-study .deck-dots { display: none; }
+.wb-study.deck-pictures .deck-dots { display: inline; color: #1d615a; margin-left: .2em; letter-spacing: .1em; }
+.wb-study .deck-bench [data-test-art] {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: .35rem;
+}
+.wb-study .deck-bench fieldset { min-width: 0; }
+.wb-study .deck-bench label { display: flex; gap: .35rem; flex-wrap: wrap; align-items: center; margin: .25rem 0; }
+.wb-study .deck-help label { display: flex; gap: .35rem; align-items: center; min-height: 44px; }
+.wb-study .deck-help input { width: 1.25rem; height: 1.25rem; accent-color: #1d615a; }

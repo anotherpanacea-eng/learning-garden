@@ -1,0 +1,27 @@
+#workshop {
+  box-sizing: border-box; width: min(42rem,96vw); max-width: 96vw;
+  max-height: 92vh; max-height: 92dvh; overflow: auto; overscroll-behavior: contain;
+  color: #292623; background: #fff8e7; padding: 0 clamp(.6rem,3vw,1.2rem) 1rem;
+  border: 3px solid #785432; border-radius: 1rem;
+}
+#workshop::backdrop {background: rgb(23 43 48 / 56%)}
+#workshop .wb-title {display:flex; align-items:center; justify-content:space-between; gap:.5rem}
+#workshop h1 {font-size:1.4rem; line-height:1.2; color:#144d46}
+.wb-fold {margin:1rem 0; border-block:2px solid #bf9862; text-align:left}
+.wb-fold > summary {cursor:pointer; padding:.85rem .2rem; color:#174d43; background:#fff3ce; font-weight:bold; line-height:1.4}
+.wb-study {font:inherit; font-size:1rem; text-align:left; color:#302825; line-height:1.45; overflow-wrap:anywhere; min-width:0; padding-block:.5rem}
+.wb-study :is(fieldset,section,div) {min-width:0}
+.wb-study fieldset {margin:.5rem 0; border:1px solid #926f44; padding:.5rem; border-radius:.5rem}
+.wb-study legend {max-width:100%; font-weight:bold; padding-inline:.2em}
+.wb-study .wb-row {display:flex; flex-wrap:wrap; gap:.5rem; align-items:center}
+dialog .wb-study :is(button,select), #workshop-close {
+  box-sizing:border-box; min-width:44px; min-height:44px; max-width:100%;
+  white-space:normal; line-height:1.25; font-size:1rem; font-weight:bold;
+  background:#fffdf4; color:#144d46; padding:.45rem .6rem; border:2px solid #285952; border-radius:.7rem;
+}
+dialog .wb-study select {height:max(46px,2.7em)}
+dialog .wb-study button[aria-pressed=true] {background:#154e46; color:white}
+dialog .wb-study :disabled {opacity:.65}
+dialog .wb-study [role=status]:not(:empty) {padding:.5em; border-left:4px solid #86562b; background:#fff1c6; color:#372819}
+dialog :is(.wb-fold,#workshop) :focus-visible, #workshop :focus-visible {outline:3px solid #84346c; outline-offset:2px}
+dialog .wb-study summary {display:list-item; box-sizing:border-box; min-height:44px; padding-block:.7rem; cursor:pointer}

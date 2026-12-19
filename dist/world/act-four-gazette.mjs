@@ -1,3 +1,7 @@
+import {study} from './workshop.mjs';
+import {mountDeck} from './bridge-deck.mjs';
+import {mountWind} from './wind-bag.mjs';
+import {playPreferences} from './farm-data.mjs';
 import {classifyEvidenceCards} from './act-four-core.mjs';
 import {mountCaption} from './headline.mjs';
 
@@ -39,6 +43,9 @@ export function mountGazette({root, content, story, complete}) {
   root.querySelectorAll('.a4-paper b').forEach((b, i) => { b.textContent = content.headlines[i]; });
   get('photo').src = new URL('./art/archive-paris-1910-ph8646.jpg', import.meta.url);
   mountCaption(get('photo-desk'), story?.reading);
+  const prefs = playPreferences({story});
+  study(root, 'wind-log', 'Check the race report', node => mountWind(node, prefs, true));
+  study(root, 'bridge-test', 'Test Pip’s bridge sketch', node => mountDeck(node, prefs));
   const chosen = new Set();
   const note = get('label-note');
   const label = get('label');
