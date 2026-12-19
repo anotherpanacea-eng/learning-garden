@@ -1,0 +1,259 @@
+{
+  "order": "TOPIC-TRIAGE-w09-m4",
+  "fleet": "LG-103",
+  "pins": {
+    "main": "97e1a0ce87b039a7d97110b8d0218e3658389365",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "review": "Neon High LG-103 Wave 9 Mathematics triage pass (revised after Codex Astra 6.3 review). Candidate homes only. Live /world/ fit verified against main (97e1a0ce); upstream Marble title/description mismatches flagged; prerequisite statuses traced against main (97e1a0ce) and external draft triage candidates.",
+  "fit": "0 close reuse, 0 partial fit, 14 unassigned. Family is an authoring suggestion.",
+  "open_questions": [
+    "All 14 topics in w09-m4 (13 Measurement + 1 Fractions) are unassigned in /world/ at 97e1a0ce and belong in Act IV-V Library #numbers / mill-engineering packs.",
+    "Upstream Marble title/description mismatches flagged: mt_5HV4mbgSGH (\"Fractions on a number line\") covers four-operation measurement word problems with fractions/decimals; mt_2yas4Unc8o (\"Telling time to the minute\") covers converting time units; mt_IuHa5UI5od (\"Measuring length\") covers unit-cube volume concepts; mt_nTL-owFJTF (\"Estimating answers\") covers right-rectangular-prism volume formulas (V = l x w x h = B x h).",
+    "Metric/imperial conversion (mt_p6MhZJYYPN, mt_3tPI0HqqcN) pairs naturally with US customary + metric travel postcards in Act IV-V."
+  ],
+  "rows": [
+    {
+      "topic_id": "mt_NSC3LT_-ch",
+      "name": "Estimating volume",
+      "place": null,
+      "character": "Bobbin and Ember",
+      "family": "M3-IV",
+      "fit": 0,
+      "hard": [
+        "mt_y1n0Zwhoca"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: birthday.mjs pours exact 50 mL scoops rather than estimating cuboid volume with 1 cm^3 blocks or estimating container capacities.",
+      "reuse": "Unassigned in /world/. Estimating 3-D volume with unit cubes and container capacity belongs in Act IV Library #numbers (hard prerequisite mt_y1n0Zwhoca holds a Library authored-task reference at #adventure/measurement-explore).",
+      "source": "dist/world/orchard.mjs, dist/world/orchard-core.mjs, dist/world/content/orchard.json, dist/world/loft-core.mjs, dist/world/loft.mjs, dist/world/mill.mjs, dist/world/birthday.mjs, dist/coin-counter-ui.mjs, dist/returning-orders-ui.mjs, dist/preparation-clock-content.mjs, dist/broad-content.mjs, dist/measuring-recipes-ui.mjs, factory/out/investigate/world-coverage-audit.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could packing small spice boxes with 1 cm^3 sugar cubes introduce 3-D volume estimation alongside liquid capacity?"
+    },
+    {
+      "topic_id": "mt_5HV4mbgSGH",
+      "name": "Fractions on a number line",
+      "place": null,
+      "character": "Bobbin and Ember",
+      "family": "M3-IV",
+      "fit": 0,
+      "hard": [
+        "mt_Zks8xyInSG",
+        "mt_mFJ-2ZF6Tk"
+      ],
+      "soft": [
+        "mt_Vi4Vo5xs_g"
+      ],
+      "action": "No suitable walking-world player action: Marble’s pinned description covers four-operation measurement word problems with fractions or decimals on diagrams/number lines; no stop solves these.",
+      "reuse": "Unassigned. Multi-operation fraction/decimal measurement problems belong in Act IV-V Library #numbers (hard prerequisites mt_Zks8xyInSG and mt_mFJ-2ZF6Tk are unassigned).",
+      "source": "dist/world/orchard.mjs, dist/world/orchard-core.mjs, dist/world/content/orchard.json, dist/world/loft-core.mjs, dist/world/loft.mjs, dist/world/mill.mjs, dist/world/birthday.mjs, dist/coin-counter-ui.mjs, dist/returning-orders-ui.mjs, dist/preparation-clock-content.mjs, dist/broad-content.mjs, dist/measuring-recipes-ui.mjs, factory/out/investigate/world-coverage-audit.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could an Act IV expedition supply ledger combine fractional distances, weights, and travel times on a bar/number-line model?"
+    },
+    {
+      "topic_id": "mt_p6MhZJYYPN",
+      "name": "Metric & Imperial Conversion",
+      "place": null,
+      "character": "Lucie and Bobbin",
+      "family": "M3-V",
+      "fit": 0,
+      "hard": [
+        "mt_Zks8xyInSG"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop teaches approximate conversions between metric units and imperial or US customary units (inches, pounds, and pints — noting imperial pints ~568 mL differ from US pints ~473 mL).",
+      "reuse": "Unassigned. Metric-to-imperial/customary conversion fits Act V travel-archive postcards (hard prerequisite mt_Zks8xyInSG is unassigned).",
+      "source": "dist/world/orchard.mjs, dist/world/orchard-core.mjs, dist/world/content/orchard.json, dist/world/loft-core.mjs, dist/world/loft.mjs, dist/world/mill.mjs, dist/world/birthday.mjs, dist/coin-counter-ui.mjs, dist/returning-orders-ui.mjs, dist/preparation-clock-content.mjs, dist/broad-content.mjs, dist/measuring-recipes-ui.mjs, factory/out/investigate/world-coverage-audit.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could pairing a Paris metric market receipt with an imperial vs. US customary recipe card ground approximate conversion while flagging the pint-size difference?"
+    },
+    {
+      "topic_id": "mt_n0AlyLQwC9",
+      "name": "Perimeter of Compound Shapes",
+      "place": null,
+      "character": "Bobbin",
+      "family": "M3-IV",
+      "fit": 0,
+      "hard": [
+        "mt_WtcFrxGOgw"
+      ],
+      "soft": [
+        "mt_eMtV6tBSJm"
+      ],
+      "action": "No suitable walking-world player action: no stop calculates the perimeter of composite rectilinear shapes in centimeters and meters (including deducing unlabeled side lengths).",
+      "reuse": "Unassigned in /world/. Composite rectilinear perimeter belongs in Act IV mill/fence puzzles (hard prerequisite mt_WtcFrxGOgw holds Library authored-task references at #checkin/measurement and #adventure/measurement-stretch-activity).",
+      "source": "dist/world/orchard.mjs, dist/world/orchard-core.mjs, dist/world/content/orchard.json, dist/world/loft-core.mjs, dist/world/loft.mjs, dist/world/mill.mjs, dist/world/birthday.mjs, dist/coin-counter-ui.mjs, dist/returning-orders-ui.mjs, dist/preparation-clock-content.mjs, dist/broad-content.mjs, dist/measuring-recipes-ui.mjs, factory/out/investigate/world-coverage-audit.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could an L-shaped courtyard fence puzzle omit one side length so players deduce it before summing perimeter?"
+    },
+    {
+      "topic_id": "mt_2yas4Unc8o",
+      "name": "Telling time to the minute (age 9+)",
+      "place": null,
+      "character": "Léon and Lucie",
+      "family": "M3-IV",
+      "fit": 0,
+      "hard": [
+        "mt_IL86kadLSS",
+        "mt_d8al9JcajP"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: Marble’s pinned description covers converting between units of time (hours/minutes, minutes/seconds, years/months, weeks/days); no stop converts time units.",
+      "reuse": "Unassigned. Time-unit conversion problems fit Act IV ferry/almanac packs (hard prerequisites mt_IL86kadLSS and mt_d8al9JcajP are unassigned).",
+      "source": "dist/world/orchard.mjs, dist/world/orchard-core.mjs, dist/world/content/orchard.json, dist/world/loft-core.mjs, dist/world/loft.mjs, dist/world/mill.mjs, dist/world/birthday.mjs, dist/coin-counter-ui.mjs, dist/returning-orders-ui.mjs, dist/preparation-clock-content.mjs, dist/broad-content.mjs, dist/measuring-recipes-ui.mjs, factory/out/investigate/world-coverage-audit.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could converting a 2-hour-15-minute ferry loop into minutes or a 10-week growing season into days ground time conversions?"
+    },
+    {
+      "topic_id": "mt_ML5t7n2-U8",
+      "name": "Area of Triangles & Parallelograms",
+      "place": null,
+      "character": "Bobbin",
+      "family": "M3-V",
+      "fit": 0,
+      "hard": [
+        "mt_eiB3-6pu6a"
+      ],
+      "soft": [
+        "mt_AabJisinfi",
+        "mt_Jvg8X0N5u0",
+        "mt_liIW336odh"
+      ],
+      "action": "No suitable walking-world player action: no stop derives or applies parallelogram (A = b x h) and triangle (A = 1/2 x b x h) area formulas.",
+      "reuse": "Unassigned. Parallelogram and triangle area formulas belong in Act V Library geometry/mill packs (hard prerequisite mt_eiB3-6pu6a is unassigned).",
+      "source": "dist/world/orchard.mjs, dist/world/orchard-core.mjs, dist/world/content/orchard.json, dist/world/loft-core.mjs, dist/world/loft.mjs, dist/world/mill.mjs, dist/world/birthday.mjs, dist/coin-counter-ui.mjs, dist/returning-orders-ui.mjs, dist/preparation-clock-content.mjs, dist/broad-content.mjs, dist/measuring-recipes-ui.mjs, factory/out/investigate/world-coverage-audit.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could cutting a parallelogram paper sail into a rectangle and halving it into two triangles derive both formulas visually?"
+    },
+    {
+      "topic_id": "mt_SqhXQhAEUf",
+      "name": "Measurement Conversions",
+      "place": null,
+      "character": "Bobbin and Lucie",
+      "family": "M3-V",
+      "fit": 0,
+      "hard": [
+        "mt_2VpdPjvewx",
+        "mt_5HV4mbgSGH"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop solves multi-step unit-conversion problems using decimal notation across measurement contexts.",
+      "reuse": "Unassigned. Multi-step decimal unit conversions belong in Act V Library #numbers (hard prerequisites mt_2VpdPjvewx and mt_5HV4mbgSGH are unassigned).",
+      "source": "dist/world/orchard.mjs, dist/world/orchard-core.mjs, dist/world/content/orchard.json, dist/world/loft-core.mjs, dist/world/loft.mjs, dist/world/mill.mjs, dist/world/birthday.mjs, dist/coin-counter-ui.mjs, dist/returning-orders-ui.mjs, dist/preparation-clock-content.mjs, dist/broad-content.mjs, dist/measuring-recipes-ui.mjs, factory/out/investigate/world-coverage-audit.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could an Act V river-cargo manifest convert grams/kilograms and milliliters/liters with decimals in two-step problems?"
+    },
+    {
+      "topic_id": "mt_IuHa5UI5od",
+      "name": "Measuring length (age 10+)",
+      "place": null,
+      "character": "Bobbin",
+      "family": "M3-V",
+      "fit": 0,
+      "hard": [
+        "mt_NSC3LT_-ch"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: Marble’s pinned description defines solid volume via packing with unit cubes; no stop models 3-D unit-cube packing.",
+      "reuse": "Unassigned. Unit-cube volume concepts belong in Act V Library #numbers (hard prerequisite mt_NSC3LT_-ch is unassigned; note Marble’s title mismatches its volume description).",
+      "source": "dist/world/orchard.mjs, dist/world/orchard-core.mjs, dist/world/content/orchard.json, dist/world/loft-core.mjs, dist/world/loft.mjs, dist/world/mill.mjs, dist/world/birthday.mjs, dist/coin-counter-ui.mjs, dist/returning-orders-ui.mjs, dist/preparation-clock-content.mjs, dist/broad-content.mjs, dist/measuring-recipes-ui.mjs, factory/out/investigate/world-coverage-audit.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could an interactive 3-D crate packer let players fill a cargo box layer by layer with unit cubes?"
+    },
+    {
+      "topic_id": "mt_d7XktBQPxm",
+      "name": "Counting Unit Cubes",
+      "place": null,
+      "character": "Bobbin",
+      "family": "M3-V",
+      "fit": 0,
+      "hard": [
+        "mt_IuHa5UI5od"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop measures solid volumes by counting cubic cm, cubic in, or cubic ft unit cubes.",
+      "reuse": "Unassigned. Counting unit cubes for volume belongs in Act V Library #numbers (hard prerequisite mt_IuHa5UI5od is unassigned).",
+      "source": "dist/world/orchard.mjs, dist/world/orchard-core.mjs, dist/world/content/orchard.json, dist/world/loft-core.mjs, dist/world/loft.mjs, dist/world/mill.mjs, dist/world/birthday.mjs, dist/coin-counter-ui.mjs, dist/returning-orders-ui.mjs, dist/preparation-clock-content.mjs, dist/broad-content.mjs, dist/measuring-recipes-ui.mjs, factory/out/investigate/world-coverage-audit.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could counting visible and hidden cubes in layered timber stacks bridge unit cubes into l x w x h?"
+    },
+    {
+      "topic_id": "mt_nTL-owFJTF",
+      "name": "Estimating answers (age 10+)",
+      "place": null,
+      "character": "Bobbin",
+      "family": "M3-V",
+      "fit": 0,
+      "hard": [
+        "mt_d7XktBQPxm"
+      ],
+      "soft": [
+        "mt_XLP1IM3Qbb"
+      ],
+      "action": "No suitable walking-world player action: Marble’s pinned description derives and applies V = l x w x h and V = B x h for right rectangular prisms in cm^3 and m^3; no stop computes 3-D prism volumes.",
+      "reuse": "Unassigned. Rectangular-prism volume formulas belong in Act V Library #numbers (hard prerequisite mt_d7XktBQPxm is unassigned; note Marble’s title mismatches its volume description).",
+      "source": "dist/world/orchard.mjs, dist/world/orchard-core.mjs, dist/world/content/orchard.json, dist/world/loft-core.mjs, dist/world/loft.mjs, dist/world/mill.mjs, dist/world/birthday.mjs, dist/coin-counter-ui.mjs, dist/returning-orders-ui.mjs, dist/preparation-clock-content.mjs, dist/broad-content.mjs, dist/measuring-recipes-ui.mjs, factory/out/investigate/world-coverage-audit.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could comparing two differently shaped barge holds with V = l x w x h ground prism volume calculations?"
+    },
+    {
+      "topic_id": "mt_3tPI0HqqcN",
+      "name": "Miles & Kilometres",
+      "place": null,
+      "character": "Lucie and Léon",
+      "family": "M3-V",
+      "fit": 0,
+      "hard": [
+        "mt_p6MhZJYYPN"
+      ],
+      "soft": [
+        "mt_SoDP1fSQEB"
+      ],
+      "action": "No suitable walking-world player action: no stop converts between miles and kilometers using 5 miles ~= 8 km.",
+      "reuse": "Unassigned. Miles-to-kilometers conversion fits Act V globe-wall / travel-archive distance cards (hard prerequisite mt_p6MhZJYYPN is unassigned).",
+      "source": "dist/world/orchard.mjs, dist/world/orchard-core.mjs, dist/world/content/orchard.json, dist/world/loft-core.mjs, dist/world/loft.mjs, dist/world/mill.mjs, dist/world/birthday.mjs, dist/coin-counter-ui.mjs, dist/returning-orders-ui.mjs, dist/preparation-clock-content.mjs, dist/broad-content.mjs, dist/measuring-recipes-ui.mjs, factory/out/investigate/world-coverage-audit.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could road-sign postcards from France (km) and the US (miles) practice the 5 miles ~= 8 km conversion?"
+    },
+    {
+      "topic_id": "mt_MJZA90uc6H",
+      "name": "Perimeter (age 10+)",
+      "place": null,
+      "character": "Bobbin and Dot",
+      "family": "M3-V",
+      "fit": 0,
+      "hard": [
+        "mt_eiB3-6pu6a"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop explores systematically how shapes with the same area can have different perimeters and vice versa.",
+      "reuse": "Unassigned. Same-area/different-perimeter exploration fits Act V garden-bed optimization puzzles (hard prerequisite mt_eiB3-6pu6a is unassigned).",
+      "source": "dist/world/orchard.mjs, dist/world/orchard-core.mjs, dist/world/content/orchard.json, dist/world/loft-core.mjs, dist/world/loft.mjs, dist/world/mill.mjs, dist/world/birthday.mjs, dist/coin-counter-ui.mjs, dist/returning-orders-ui.mjs, dist/preparation-clock-content.mjs, dist/broad-content.mjs, dist/measuring-recipes-ui.mjs, factory/out/investigate/world-coverage-audit.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could designing a 24-square-meter farm plot with the least fencing teach area/perimeter independence directly?"
+    },
+    {
+      "topic_id": "mt_5TBUFnCy5-",
+      "name": "Volume as additive",
+      "place": null,
+      "character": "Bobbin",
+      "family": "M3-V",
+      "fit": 0,
+      "hard": [
+        "mt_nTL-owFJTF"
+      ],
+      "soft": [
+        "mt_JH_6RpNWjr"
+      ],
+      "action": "No suitable walking-world player action: no stop decomposes composite solid figures into non-overlapping right rectangular prisms to find total additive volume.",
+      "reuse": "Unassigned. Additive volume of composite solids belongs in Act V Library geometry packs (hard prerequisite mt_nTL-owFJTF is unassigned).",
+      "source": "dist/world/orchard.mjs, dist/world/orchard-core.mjs, dist/world/content/orchard.json, dist/world/loft-core.mjs, dist/world/loft.mjs, dist/world/mill.mjs, dist/world/birthday.mjs, dist/coin-counter-ui.mjs, dist/returning-orders-ui.mjs, dist/preparation-clock-content.mjs, dist/broad-content.mjs, dist/measuring-recipes-ui.mjs, factory/out/investigate/world-coverage-audit.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could calculating the timber volume of a stepped dock pier teach decomposing composite prisms?"
+    },
+    {
+      "topic_id": "mt_gx6KQK5-Kx",
+      "name": "Area with Fractions",
+      "place": null,
+      "character": "Bobbin and Dot",
+      "family": "M2-V",
+      "fit": 0,
+      "hard": [
+        "mt_AabJisinfi",
+        "mt_eiB3-6pu6a"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop tiles a rectangle with fractional side lengths using unit-fraction squares to verify area equals product of fractional sides.",
+      "reuse": "Unassigned. Fractional-side-length rectangular area belongs in Act V Library #numbers (hard prerequisites mt_AabJisinfi and mt_eiB3-6pu6a are unassigned).",
+      "source": "dist/world/jug.mjs, dist/world/jug-core.mjs, dist/world/content/jug.json, dist/world/birthday.mjs, dist/hundredths-ui.mjs, dist/fraction-trail-ui.mjs, factory/out/topic-triage/m3-jug.json, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could tiling a 2/3 m by 3/4 m seed tray with squares 1/12 m on a side (each covering 1/144 m^2, 8 x 9 = 72 squares = 1/2 m^2) connect fraction multiplication to area?"
+    }
+  ]
+}

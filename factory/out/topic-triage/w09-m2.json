@@ -1,0 +1,275 @@
+{
+  "order": "TOPIC-TRIAGE-w09-m2",
+  "fleet": "LG-103",
+  "pins": {
+    "main": "97e1a0ce87b039a7d97110b8d0218e3658389365",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "review": "Neon High LG-103 Wave 9 Mathematics triage pass (revised after Codex Astra 6.3 review). Candidate homes only. Live /world/ fit verified against main (97e1a0ce); upstream Marble title/description mismatches flagged; prerequisite statuses traced against main (97e1a0ce) and external draft triage candidates.",
+  "fit": "0 close reuse, 2 partial fit, 13 unassigned. Family is an authoring suggestion.",
+  "open_questions": [
+    "2 partial fits in /world/ at 97e1a0ce, both at cafe: mt_-vvVxpOHG2 (Ordering Events in Time) via Story Loft (dist/world/loft-core.mjs:81-107 and loft.mjs:205-222,284, reordering three events and checking first, before, and after); and mt_6J1wmCWf41 (Money Addition & Subtraction) via dist/world/orchard.mjs, orchard-core.mjs, content/orchard.json, and loft-core.mjs / loft.mjs:54-70 (four change-from-10¢ scenarios across three complements plus the exact-payment 4¢ spoon; aligns with world-coverage-audit.md:37,93,95). All 13 remaining topics in w09-m2 are unassigned in /world/.",
+    "Upstream Marble title/description mismatch flagged: mt_gNUE4B3vuk (\"Mixed & Improper Fractions\") actually covers all four formal written operations across positive and negative integers, decimals, proper/improper fractions, and mixed numbers.",
+    "Advanced fraction division and signed rational-number arithmetic (mt_ifPDOYvUqm through mt_J339bO7qLe) belong in Act V-VI Library #numbers modules."
+  ],
+  "rows": [
+    {
+      "topic_id": "mt_ifPDOYvUqm",
+      "name": "Dividing fractions (unit fractions)",
+      "place": null,
+      "character": "Ember and Bobbin",
+      "family": "M2-V",
+      "fit": 0,
+      "hard": [
+        "mt_4Km38F4L-6",
+        "mt_AabJisinfi"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop models dividing a unit fraction by a nonzero whole number (e.g. (1/3) / 4 = 1/12) with visual models and inverse reasoning.",
+      "reuse": "Unassigned. Dividing a unit fraction by a whole number belongs in Act V Library #numbers (hard prerequisites mt_4Km38F4L-6 and mt_AabJisinfi are unassigned).",
+      "source": "dist/world/jug.mjs, dist/world/jug-core.mjs, dist/world/content/jug.json, dist/world/birthday.mjs, dist/hundredths-ui.mjs, dist/fraction-trail-ui.mjs, factory/out/topic-triage/m3-jug.json, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could sharing 1/3 of a pie equally among 4 guests illustrate (1/3) / 4 = 1/12 visually?"
+    },
+    {
+      "topic_id": "mt_rCMdwG-YOE",
+      "name": "Dividing unit fractions and whole numbers",
+      "place": null,
+      "character": "Ember and Bobbin",
+      "family": "M2-V",
+      "fit": 0,
+      "hard": [
+        "mt_1PAWhRhpdg",
+        "mt_ifPDOYvUqm"
+      ],
+      "soft": [
+        "mt_HJA2Oz-Zh1"
+      ],
+      "action": "No suitable walking-world player action: no stop solves real-world word problems contrasting whole-number-by-unit-fraction and unit-fraction-by-whole-number division.",
+      "reuse": "Unassigned. Real-world unit-fraction division belongs in Act V Library #numbers (hard prerequisites mt_1PAWhRhpdg and mt_ifPDOYvUqm are unassigned).",
+      "source": "dist/world/jug.mjs, dist/world/jug-core.mjs, dist/world/content/jug.json, dist/world/birthday.mjs, dist/hundredths-ui.mjs, dist/fraction-trail-ui.mjs, factory/out/topic-triage/m3-jug.json, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could pairing two cafe stories (splitting 1/2 pan among 3 trays vs. 3 pans into 1/2-pan servings) prevent operation confusion?"
+    },
+    {
+      "topic_id": "mt_VKW8lOcFaw",
+      "name": "Multiplication as scaling",
+      "place": null,
+      "character": "Bobbin and Ember",
+      "family": "M2-V",
+      "fit": 0,
+      "hard": [
+        "mt_AabJisinfi"
+      ],
+      "soft": [
+        "mt_ebPelt-qAl",
+        "mt_gx6KQK5-Kx"
+      ],
+      "action": "No suitable walking-world player action: no stop predicts whether multiplying by a fraction > 1, = 1, or < 1 enlarges, preserves, or shrinks a quantity without computing.",
+      "reuse": "Unassigned. Multiplication as scaling belongs in Act V Library #numbers / floating-market ratio packs (hard prerequisite mt_AabJisinfi is unassigned).",
+      "source": "dist/world/jug.mjs, dist/world/jug-core.mjs, dist/world/content/jug.json, dist/world/birthday.mjs, dist/hundredths-ui.mjs, dist/fraction-trail-ui.mjs, factory/out/topic-triage/m3-jug.json, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could a map-scale and recipe-scaler slider ask players to predict larger/same/smaller before revealing the exact product?"
+    },
+    {
+      "topic_id": "mt_lvaSGHwvQ5",
+      "name": "Real-world fraction multiplication",
+      "place": null,
+      "character": "Ember and Bobbin",
+      "family": "M2-V",
+      "fit": 0,
+      "hard": [
+        "mt_AabJisinfi"
+      ],
+      "soft": [
+        "mt_VKW8lOcFaw",
+        "mt_gx6KQK5-Kx"
+      ],
+      "action": "No suitable walking-world player action: no stop solves real-world word problems multiplying fractions and mixed numbers with visual models or equations.",
+      "reuse": "Unassigned. Real-world fraction and mixed-number multiplication belongs in Act V Library #numbers (hard prerequisite mt_AabJisinfi is unassigned).",
+      "source": "dist/world/jug.mjs, dist/world/jug-core.mjs, dist/world/content/jug.json, dist/world/birthday.mjs, dist/hundredths-ui.mjs, dist/fraction-trail-ui.mjs, factory/out/topic-triage/m3-jug.json, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could Act V mill carpentry and recipe orders ground mixed-number multiplication problems?"
+    },
+    {
+      "topic_id": "mt_9Y96vxG_LH",
+      "name": "Dividing fractions",
+      "place": null,
+      "character": "Bobbin and Lucie",
+      "family": "M2-VI",
+      "fit": 0,
+      "hard": [
+        "mt_AabJisinfi",
+        "mt_ifPDOYvUqm"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop models general fraction-by-fraction division with visual strip models, reciprocal reasoning, and word problems.",
+      "reuse": "Unassigned. General fraction-by-fraction division belongs in Act VI Library #numbers (hard prerequisites mt_AabJisinfi and mt_ifPDOYvUqm are unassigned).",
+      "source": "dist/world/jug.mjs, dist/world/jug-core.mjs, dist/world/content/jug.json, dist/world/birthday.mjs, dist/hundredths-ui.mjs, dist/fraction-trail-ui.mjs, factory/out/topic-triage/m3-jug.json, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could measuring how many 3/8-meter ribbon strips fit into a 3/4-meter roll build intuition before reciprocal rules?"
+    },
+    {
+      "topic_id": "mt_gNUE4B3vuk",
+      "name": "Mixed & Improper Fractions",
+      "place": null,
+      "character": "Lucie and Bobbin",
+      "family": "M2-VI",
+      "fit": 0,
+      "hard": [
+        "mt_14T5yPXUq_",
+        "mt_AabJisinfi",
+        "mt_ifPDOYvUqm"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop applies all four formal written operations across positive and negative integers, decimals, and mixed/improper fractions.",
+      "reuse": "Unassigned. Full signed rational-number arithmetic belongs in Act VI Library #numbers (all three hard prerequisites are unassigned).",
+      "source": "dist/world/jug.mjs, dist/world/jug-core.mjs, dist/world/content/jug.json, dist/world/birthday.mjs, dist/hundredths-ui.mjs, dist/fraction-trail-ui.mjs, factory/out/topic-triage/m3-jug.json, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Should full signed rational-number four-operation fluency stay in an Act VI Library capstone ledger?"
+    },
+    {
+      "topic_id": "mt_J339bO7qLe",
+      "name": "Multiplying fractions (age 11+)",
+      "place": null,
+      "character": "Bobbin and Lucie",
+      "family": "M2-VI",
+      "fit": 0,
+      "hard": [
+        "mt_ALUrJpY0cZ"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop teaches fractions and percentages as multiplicative operators (e.g. 3/4 of 200 = 3/4 x 200 = 150).",
+      "reuse": "Unassigned. Fractions and percentages as operators belong in Act V-VI Library #numbers (hard prerequisite mt_ALUrJpY0cZ is unassigned).",
+      "source": "dist/world/jug.mjs, dist/world/jug-core.mjs, dist/world/content/jug.json, dist/world/birthday.mjs, dist/hundredths-ui.mjs, dist/fraction-trail-ui.mjs, factory/out/topic-triage/m3-jug.json, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could Act V-VI market discounts and harvest shares connect \"of\" directly to fraction and percentage multiplication?"
+    },
+    {
+      "topic_id": "mt_-vvVxpOHG2",
+      "name": "Ordering Events in Time",
+      "place": "cafe",
+      "character": "Mira",
+      "family": "M3-I",
+      "fit": 1,
+      "hard": [],
+      "soft": [],
+      "action": "Live in Story Loft (dist/world/loft-core.mjs:81-107 and dist/world/loft.mjs:205-222,284) at cafe: the player reorders three stage events and checks sequence goals using first, before, and after.",
+      "reuse": "Partial fit only: exercises event sequencing with first, before, and after across three puppet-show cues, without broader calendar or time-of-day chronology (today, yesterday, tomorrow, morning, afternoon, evening).",
+      "source": "dist/world/orchard.mjs, dist/world/orchard-core.mjs, dist/world/content/orchard.json, dist/world/loft-core.mjs, dist/world/loft.mjs, dist/world/mill.mjs, dist/world/birthday.mjs, dist/coin-counter-ui.mjs, dist/returning-orders-ui.mjs, dist/preparation-clock-content.mjs, dist/broad-content.mjs, dist/measuring-recipes-ui.mjs, factory/out/investigate/world-coverage-audit.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could a valley morning-afternoon-evening errand strip extend Story Loft’s cue ordering into calendar and day-time language?"
+    },
+    {
+      "topic_id": "mt_bj1YCgNWUx",
+      "name": "Days, Weeks, Months & Years",
+      "place": null,
+      "character": "Lucie and Pip",
+      "family": "M3-I",
+      "fit": 0,
+      "hard": [
+        "mt_-vvVxpOHG2"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: garden-book.mjs shows seasons without teaching calendar language across days of the week, weeks, months, and years.",
+      "reuse": "Unassigned in /world/. Calendar dates, days, weeks, months, and years are absent in /world/ (hard prerequisite mt_-vvVxpOHG2 has a partial fit at cafe).",
+      "source": "dist/world/orchard.mjs, dist/world/orchard-core.mjs, dist/world/content/orchard.json, dist/world/loft-core.mjs, dist/world/loft.mjs, dist/world/mill.mjs, dist/world/birthday.mjs, dist/coin-counter-ui.mjs, dist/returning-orders-ui.mjs, dist/preparation-clock-content.mjs, dist/broad-content.mjs, dist/measuring-recipes-ui.mjs, factory/out/investigate/world-coverage-audit.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could the ferry pier’s calendar poster link days of the week, months, and seasonal arrivals?"
+    },
+    {
+      "topic_id": "mt_skYly2Qm01",
+      "name": "Measuring length",
+      "place": null,
+      "character": "Bobbin",
+      "family": "M3-I",
+      "fit": 0,
+      "hard": [
+        "mt_uhuxX8sg9f"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: mill.mjs compares one plank directly to a gap without ordering three objects by length or comparing two objects indirectly via a third reference object.",
+      "reuse": "Unassigned in /world/. Three-object ordering and indirect transitive length comparison are absent in /world/ (hard prerequisite mt_uhuxX8sg9f has a partial fit at mill in draft PR #741).",
+      "source": "dist/world/orchard.mjs, dist/world/orchard-core.mjs, dist/world/content/orchard.json, dist/world/loft-core.mjs, dist/world/loft.mjs, dist/world/mill.mjs, dist/world/birthday.mjs, dist/coin-counter-ui.mjs, dist/returning-orders-ui.mjs, dist/preparation-clock-content.mjs, dist/broad-content.mjs, dist/measuring-recipes-ui.mjs, factory/out/investigate/world-coverage-audit.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could comparing two distant mill beams using one portable measuring stick introduce indirect length comparison?"
+    },
+    {
+      "topic_id": "mt_6J1wmCWf41",
+      "name": "Money Addition & Subtraction",
+      "place": "cafe",
+      "character": "Pip",
+      "family": "M3-II",
+      "fit": 1,
+      "hard": [
+        "mt_AF2BeFQwfX",
+        "mt_zuKAX6lcYR"
+      ],
+      "soft": [],
+      "action": "Live in dist/world/orchard.mjs, orchard-core.mjs, content/orchard.json (apples 7¢ from 10¢; ribbon 5¢ from 10¢; spoon 4¢ exact) and loft-core.mjs / loft.mjs:54-59,326-347 (bun 6¢ and baker’s 6¢ ticket from 10¢) at cafe: the player solves simple money addition and giving-change problems in cents.",
+      "reuse": "Partial fit only: restricted to displayed single-item stalls within 10¢ using 1¢, 5¢, and 10¢ cent coins, without multi-item addition or larger totals (hard prerequisite mt_AF2BeFQwfX has a partial fit at cafe in draft PR #743 and Library #workshop/coins; mt_zuKAX6lcYR holds a Library scoped-practice reference at #numbers/return).",
+      "source": "dist/world/orchard.mjs, dist/world/orchard-core.mjs, dist/world/content/orchard.json, dist/world/loft-core.mjs, dist/world/loft.mjs, dist/world/mill.mjs, dist/world/birthday.mjs, dist/coin-counter-ui.mjs, dist/returning-orders-ui.mjs, dist/preparation-clock-content.mjs, dist/broad-content.mjs, dist/measuring-recipes-ui.mjs, factory/out/investigate/world-coverage-audit.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could adding two-item basket totals up to 25¢ at the floating market expand cafe’s cent-change stalls?"
+    },
+    {
+      "topic_id": "mt_6XCURuNwPw",
+      "name": "Sequence intervals of time",
+      "place": null,
+      "character": "Bobbin and Léon",
+      "family": "M3-II",
+      "fit": 0,
+      "hard": [
+        "mt_TcG90kS8nu",
+        "mt__N55B7u7HD"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop compares or sequences intervals of time (e.g. 20 minutes vs. 1 hour vs. half an hour).",
+      "reuse": "Unassigned. Comparing and sequencing time intervals is absent in /world/ (hard prerequisites mt_TcG90kS8nu and mt__N55B7u7HD are unassigned).",
+      "source": "dist/world/orchard.mjs, dist/world/orchard-core.mjs, dist/world/content/orchard.json, dist/world/loft-core.mjs, dist/world/loft.mjs, dist/world/mill.mjs, dist/world/birthday.mjs, dist/coin-counter-ui.mjs, dist/returning-orders-ui.mjs, dist/preparation-clock-content.mjs, dist/broad-content.mjs, dist/measuring-recipes-ui.mjs, factory/out/investigate/world-coverage-audit.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could Léon’s ferry schedule sort short crossings, lunch stops, and full valley loops from shortest to longest duration?"
+    },
+    {
+      "topic_id": "mt_HNOPGJYiRK",
+      "name": "Telling Time: Minutes",
+      "place": null,
+      "character": "Bobbin and Ember",
+      "family": "M3-II",
+      "fit": 0,
+      "hard": [
+        "mt_0XxyaQLRhn"
+      ],
+      "soft": [
+        "mt_nvdpxAJTBG"
+      ],
+      "action": "No suitable walking-world player action: no stop tells or sets clock hands to five-minute intervals including quarter past and quarter to.",
+      "reuse": "Unassigned in /world/. Five-minute clock reading is absent in /world/ (hard prerequisite mt_0XxyaQLRhn holds a Library scoped-practice reference at #workshop/clock).",
+      "source": "dist/world/orchard.mjs, dist/world/orchard-core.mjs, dist/world/content/orchard.json, dist/world/loft-core.mjs, dist/world/loft.mjs, dist/world/mill.mjs, dist/world/birthday.mjs, dist/coin-counter-ui.mjs, dist/returning-orders-ui.mjs, dist/preparation-clock-content.mjs, dist/broad-content.mjs, dist/measuring-recipes-ui.mjs, factory/out/investigate/world-coverage-audit.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could the ferry bell-clock add five-minute, quarter-past, and quarter-to departure settings?"
+    },
+    {
+      "topic_id": "mt_xWg0lI_gG4",
+      "name": "Comparing lengths by measuring",
+      "place": null,
+      "character": "Bobbin",
+      "family": "M3-II",
+      "fit": 0,
+      "hard": [
+        "mt_e4x3l2JeLI",
+        "mt_skYly2Qm01"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: mill.mjs checks non-standard plank units without measuring two objects in standard units to compute how much longer one is than the other.",
+      "reuse": "Unassigned in /world/. Computing standard-unit length differences is absent in /world/ (hard prerequisite mt_e4x3l2JeLI holds Library authored-task references at #checkin/measurement and #adventure/measurement-support; mt_skYly2Qm01 is unassigned).",
+      "source": "dist/world/orchard.mjs, dist/world/orchard-core.mjs, dist/world/content/orchard.json, dist/world/loft-core.mjs, dist/world/loft.mjs, dist/world/mill.mjs, dist/world/birthday.mjs, dist/coin-counter-ui.mjs, dist/returning-orders-ui.mjs, dist/preparation-clock-content.mjs, dist/broad-content.mjs, dist/measuring-recipes-ui.mjs, factory/out/investigate/world-coverage-audit.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could trimming an overhanging timber at Brook mill ask how many centimeters longer the board is than the bridge span?"
+    },
+    {
+      "topic_id": "mt_DLcEzmmj2r",
+      "name": "Addition and subtraction word problems",
+      "place": null,
+      "character": "Bobbin",
+      "family": "M3-II",
+      "fit": 0,
+      "hard": [
+        "mt_xWg0lI_gG4"
+      ],
+      "soft": [
+        "mt_cChv2j_-Da"
+      ],
+      "action": "No suitable walking-world player action: no stop solves addition and subtraction length word problems within 100 using drawings and equations.",
+      "reuse": "Unassigned. Length word problems within 100 are absent in /world/ (hard prerequisite mt_xWg0lI_gG4 is unassigned).",
+      "source": "dist/world/orchard.mjs, dist/world/orchard-core.mjs, dist/world/content/orchard.json, dist/world/loft-core.mjs, dist/world/loft.mjs, dist/world/mill.mjs, dist/world/birthday.mjs, dist/coin-counter-ui.mjs, dist/returning-orders-ui.mjs, dist/preparation-clock-content.mjs, dist/broad-content.mjs, dist/measuring-recipes-ui.mjs, factory/out/investigate/world-coverage-audit.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could ribbon-cutting and rope-splicing orders within 100 cm anchor measurement word problems in Act II-III?"
+    }
+  ]
+}
