@@ -215,9 +215,9 @@ export function paintedHero(scene, x, y) {
     person.y = flying ? -12 - (still ? 0 : Math.sin(time / 330) * 2) : 0;
     broom.setVisible(flying);
     broom.y = person.y;
-    // The seated traveller's hat is slightly lower and further right.
-    brim.x = flying && rider ? 4 : -2;
-    brim.y = person.y - (flying && rider ? 48 : 51) - lift;
+    // Keep borrowed hats on the gold brim, above the seated traveller's eyes.
+    brim.x = flying && rider ? 0 : -2;
+    brim.y = person.y - (flying && rider ? 58 : 51) - lift;
     shade.setAlpha(flying ? .5 : 1);
   };
   return group;
@@ -385,8 +385,11 @@ export function paintActor(scene, actor) {
   if (plum) {
     // The coven leaves when the lesson starts, so wave on approach.
     actor.greet = near => {
-      // Leave room for the wave on the library side, clear of Granny on the right.
-      if (near) marker.x = Math.min(actor.x, scene.hero.x) - 37;
+      // Step onto the plaza, below the Library door’s hit area and left of Granny.
+      const distance = Math.hypot(scene.hero.x - actor.x, scene.hero.y - actor.y);
+      const step = Math.max(0, Math.min(1, (80 - distance) / 40));
+      marker.setPosition(actor.x - 37 * step, actor.y + 17 * step);
+      marker.setDepth(near ? .55 : .25);
       const frame = near ? 'folk-witch-plum-cheer' : 'folk-witch-plum-ask';
       if (picture.frame.name !== frame) picture.setFrame(frame);
     };
