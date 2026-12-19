@@ -1,6 +1,6 @@
 /* Generated for dist/world by scripts/build-world-offline.mjs. */
 const generation = {
-  "fingerprint": "84ead91ece3d6e7c78ef805251b97882d5cc7909dbe211784b288595f8bb639a",
+  "fingerprint": "ce70b68143e169e12680f07238ff9570d02fa10b020f99e8d3703243db4cffa8",
   "assets": [
     [
       "../act-two-content.mjs",
@@ -28,7 +28,7 @@ const generation = {
     ],
     [
       "act-five-panel.mjs",
-      "4c94b73c0eedb9de686da007244b479e85902f1a7b6d7d0ad3b0516fedf2c30c"
+      "a3783036577176361a7f4cdb80f8b106b29f66378e509a6f37d25ed66fa9bef3"
     ],
     [
       "act-five-paths.mjs",
@@ -60,7 +60,7 @@ const generation = {
     ],
     [
       "act-four-gazette.mjs",
-      "774c5ee2642b60a36d962d145812b207f6f3e8bf27e2007281fa4621161aafff"
+      "5fd288819b1f136d6b51333ea347eab969386f745ed64437ae36c73ca058cd47"
     ],
     [
       "act-four-meeting.css",
@@ -76,7 +76,7 @@ const generation = {
     ],
     [
       "act-four-panel.mjs",
-      "e78ade05a557ab13f0f6cf4808a315f291a78b0b133acd9b6ddd66b1a5aed155"
+      "2d0b1f54f642faab27accde33db06dd4b4e388f4ed99cdbc9276758d014aea6a"
     ],
     [
       "act-four.css",
@@ -792,7 +792,7 @@ const generation = {
     ],
     [
       "first-page.mjs",
-      "1fd731cbafffbdf5be72e6b70203c97a476f8e3985ebce71dcb024ddecd9c59e"
+      "9d09d972595adf76c6766c4d755ab61cfa93b4d27753296c6507f807b4deaed6"
     ],
     [
       "garden-book.mjs",
@@ -888,7 +888,7 @@ const generation = {
     ],
     [
       "index.html",
-      "3173d9b3180200169453eb8ec8ba77f105fbee7752297e8de99146dabead61e4"
+      "a808167257f0e047479999b3cf970184002567b3e6987d6b0d8d425a5fa8ab24"
     ],
     [
       "invitation.css",
@@ -917,6 +917,18 @@ const generation = {
     [
       "lantern-river.mjs",
       "3fc93a5ebd0b3cf1fcd1f35a9eb3bf8297d924b5f5a4fe46c82448947764d9e6"
+    ],
+    [
+      "last-crate-core.mjs",
+      "00d12093058e0cdb42e811031e07cf242f6e5096bd91c95a9c7e4d2380ffa4ae"
+    ],
+    [
+      "last-crate.css",
+      "af18ecaa2fffff2a3ec28299dbad82d2099e6a70993005c1603b8acfa5c4470a"
+    ],
+    [
+      "last-crate.mjs",
+      "f9127469a6ca17ad9c377ee8c7fef89e2704080a0a5e12747c0024f7a343ba09"
     ],
     [
       "letter-cat.css",
@@ -1183,6 +1195,14 @@ const generation = {
       "6dbb4de686b7fcfbb4763cf17798d87b5f24593db50de8ef867ef637d9db4fb4"
     ],
     [
+      "proof-desk.css",
+      "7f36123496d4c56e7714540e17698e7115bcbd476b7414959620bcb339c203f2"
+    ],
+    [
+      "proof-desk.mjs",
+      "b30c6aac33cb46e87da93da5916387efb7a53bf417d6daf2599609da4df1256a"
+    ],
+    [
       "quay-core.mjs",
       "5d28304a477205a2e1d7b12b1163a56dd3ad2ce59f4dff8968f2d9b38f76ffc2"
     ],
@@ -1347,6 +1367,18 @@ const generation = {
       "979f2cd9a33e9401e5675d39127ab2ec6a0e45bc8b35719caad5612b761f5368"
     ],
     [
+      "sound-paths-core.mjs",
+      "9789caaed05d044fd32f800ac18258621a6e2887d40b1b4793d18fcb35dc6d0f"
+    ],
+    [
+      "sound-paths.css",
+      "14f57a0ca6141137a87013788fe63c1e47b4f51dcb71954a2f5ef9b7eeb798a2"
+    ],
+    [
+      "sound-paths.mjs",
+      "bc7c31777f7d111e38e9cdb87fb5eae0cf0220a51b2f24aa2ac4f1f5126e483a"
+    ],
+    [
       "square.mjs",
       "3f05fc0a532096a50c9365ac0d85f9eff2fabc7b493769cb0dfcba22deb37f0f"
     ],
@@ -1396,7 +1428,7 @@ const generation = {
     ],
     [
       "valley.mjs",
-      "1795861edb08c06ad9d551ef821a15707e746be03b2b2fb0b55ec9ec35a67353"
+      "78e9b6583298018c29c07404e76a9b129fc791612f3839ca0b3a2fa21cbf6b07"
     ],
     [
       "vendor/ink.mjs",
@@ -1476,11 +1508,11 @@ const generation = {
     ],
     [
       "welcome.css",
-      "fa564d2c0c4662860fd6cba6f64d829957b5e9a3bbbfab6793f0c3500282bb42"
+      "a221bc40b228d96384e41dea37f850bc6bea511ffcfc885f88307f325d92289e"
     ],
     [
       "welcome.mjs",
-      "fee5a4fe4810ddf99c73627960f72c273ab3bb60079204f7e0ba7b90d3e52131"
+      "e2913705520991c494c619f2e62bc947aa9e8da9ffe89f7d285138ae1ab91d6d"
     ],
     [
       "whale.css",
@@ -1520,7 +1552,7 @@ const generation = {
     ],
     [
       "workshop.mjs",
-      "841ed21a34aa0df8ec3137adf5bb9c3adbb8622e251896e3951b9ee0f62dc0d4"
+      "0eb7b23bd69e49d2bc0c7cb25a8a1fc4ad78416361e34cecd2f717cf473eb142"
     ]
   ]
 };

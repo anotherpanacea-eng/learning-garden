@@ -1,0 +1,33 @@
+.crate-file .crate-sleeves {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(min(13rem,100%),1fr));
+  gap:.5rem;
+}
+.crate-file .crate-page {
+  margin:.5rem 0;
+  padding:.7rem;
+  border:1px solid #bd996c;
+  border-left:5px solid #935338;
+  border-radius:.2rem .6rem .6rem .2rem;
+  background:repeating-linear-gradient(#fffaf0 0 1.6rem,#e7e1c8 1.6rem calc(1.6rem + 1px));
+  box-shadow:0 2px 2px #87592933;
+}
+.crate-file .crate-page strong {font-size:1.15em; color:#763c26}
+.crate-file .crate-page p {margin:.35em 0}
+.crate-file .crate-page p:empty {margin:0}
+.crate-file .crate-count {display:inline-flex; gap:4px; margin-right:5px; vertical-align:middle}
+.crate-file .crate-count i {display:inline-block; width:1.35em; height:1.35em}
+.crate-file .crate-box {
+  border:2px solid #673316;
+  background:linear-gradient(45deg,transparent 44%,#884421 45% 55%,transparent 56%),
+    linear-gradient(-45deg,transparent 44%,#884421 45% 55%,transparent 56%), #ffce81;
+}
+.crate-file .crate-actor {
+  background:radial-gradient(circle at 50% 29%,#23584e 27%,transparent 29%),
+    radial-gradient(ellipse at 50% 112%,#23584e 41%,transparent 43%);
+}
+.crate-file label {display:flex; align-items:center; gap:.45rem; flex-wrap:wrap; min-height:44px}
+.crate-file .crate-page label {margin-top:.6em}
+.crate-file [data-crate-words] {width:1.4rem; height:1.4rem; accent-color:#144d46}
+.crate-file button {margin-block:.2em}
+.crate-file summary {font-weight:bold; color:#144d46}

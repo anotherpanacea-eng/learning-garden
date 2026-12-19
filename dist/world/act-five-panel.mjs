@@ -1,3 +1,6 @@
+import {mountCrate} from './last-crate.mjs';
+import {study} from './workshop.mjs';
+import {addProof} from './proof-desk.mjs';
 import {readContent} from './core.mjs';
 import {startAct, revealPage, chooseActFivePath, recordActFiveStep, endActFive} from './story-layer-core.mjs';
 import {actFiveWorldView, pathProgress} from './act-five-core.mjs';
@@ -164,6 +167,10 @@ export function attachActFive(scene, round, farms, refresh, audio, keeper, final
           if (path.id === 'gazette') {
             mountDispatch(table, prefs.reading);
             mountLedger(table, prefs, true);
+            study(table, 'crate-cast', 'Check the opening night report', node => mountCrate(node, prefs, true));
+            addProof(table, prefs, false, audio.stopHearing);
+          } else if (path.id === 'travelling-show') {
+            addProof(table, prefs, true, audio.stopHearing);
           }
           if (!planFirst) mountReturns(table, prefs, path.id);
         },

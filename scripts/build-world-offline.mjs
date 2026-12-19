@@ -35,6 +35,8 @@ export const runtimePaths = Object.freeze([
   'nest.mjs', 'nest.css', 'little-dragon.mjs', 'art/island-nest.webp',
   'regatta.mjs', 'regatta-core.mjs', 'regatta-picture.mjs',
   'cauldron-core.mjs', 'cauldron.mjs', 'content/valley.json', 'core.mjs', 'farm-data.mjs', 'farm-panel.mjs', 'farm-store.mjs',
+  'last-crate.mjs', 'last-crate-core.mjs', 'last-crate.css', 'proof-desk.mjs', 'proof-desk.css',
+  'sound-paths.mjs', 'sound-paths-core.mjs', 'sound-paths.css',
   'workshop.mjs', 'workshop.css',
   'debug-rail.mjs', 'debug-rail.css', 'debug-rail-core.mjs',
   'wind-bag.mjs', 'wind-bag.css', 'wind-bag-core.mjs',

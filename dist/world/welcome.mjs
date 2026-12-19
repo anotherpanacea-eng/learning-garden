@@ -79,9 +79,10 @@ export function attachWelcome(scene, pause) {
     theatre = panel;
     panel.className = 'storm-screen';
     panel.innerHTML = `
-      <div class="storm-stage">
-        <video playsinline muted preload="auto" aria-label="Pip and Dot shelter from the storm" aria-describedby="storm-line"></video>
+      <div class="storm-picture"><div class="storm-stage">
+        <video playsinline muted preload="auto" aria-label="Pip and Dot in their storybook flowerpot" aria-describedby="storm-line storm-shelter"></video>
       </div>
+      <p id="storm-shelter">A pot is only for this story. Hear thunder? Get inside a fully enclosed building like a school or house right away. Stay away from windows. Stay inside for at least 30 minutes after the last thunder.</p></div>
       <div class="storm-reading">
         <h2 id="storm-heading">The night of the storm</h2>
         <p id="storm-line">Loading the film…</p>
@@ -99,28 +100,28 @@ export function attachWelcome(scene, pause) {
       [0, 'The island floods. Time to fly!', 0],
       [3, 'A wing clips the barn roof.', 1],
       [5.5, 'Drip! Right on Dot’s cap.', 2],
-      [9, 'Quick, into the flowerpot!', 3],
+      [9, 'In this story, they tuck into a pot.', 3],
       [12, 'Dot · “Someone’s still outside!”', 3],
       [15, 'In comes Pip with the snail.', 4],
       [18, 'A sparrow lands on Pip’s head.', 5],
       [21, 'Pip · “That’s my ear.”', 5],
       [24, 'Pip · “Try the other one. It’s dry.”', 6],
       [27.5, 'Four friends. One warm, dry tail.', 6],
-      [30, 'Dot · “How close is the lightning?”', 7],
-      [32.7, 'Dot · “Count seconds from the flash to the rumble.”', 7],
+      [30, 'Pip · “Why so quiet, Dot?”', 7],
+      [32.7, 'Dot · “I’m listening for the first thunder after each flash.”', 7],
       [36, 'Lightning · Flash!', 7],
       [36.6, 'Thunder · Rumble! Less than a second.', 7],
-      [39.5, 'Lightning · Flash! Count with Dot.', 7],
+      [39.5, 'Lightning · Flash! Dot counts.', 7],
       [40.5, 'Counting · One…', 7, 1],
       [41.5, 'Thunder · Two! A rumble after two seconds.', 7, 2],
-      [43, 'Lightning · Flash! Your turn.', 7],
+      [43, 'Lightning · Flash! Dot counts again.', 7],
       [44, 'Counting · One…', 7, 1],
       [45, 'Counting · Two…', 7, 2],
-      [46, 'Thunder · Three! A soft rumble.', 7, 3],
+      [46, 'Thunder · Three! A rumble.', 7, 3],
       [48, 'Pip · “Three! Was that longer?”', 8],
-      [50.4, 'Dot · “A longer wait means the lightning was farther away.”', 8],
-      [54, 'The storm is moving away.', 8],
-      [57, 'The sunflower lifts its head.', 9],
+      [50.4, 'Dot · “Even the nearest part may be farther off.”', 8],
+      [54, 'Pip · “And the next one?” Dot · “Who knows?”', 8],
+      [57, 'The next morning, the sunflower lifts its head.', 9],
       [60, 'Something lands in the wet grass.', 10],
       [64, 'A soggy parcel, still tied up.', 11],
     ];
@@ -134,7 +135,7 @@ export function attachWelcome(scene, pause) {
     const controls = panel.querySelector('.storm-controls');
     const story = panel.querySelector('details');
     const stage = panel.querySelector('.storm-stage');
-    story.querySelector('p').textContent = cues.map(([,text]) => text).join(' ');
+    story.querySelector('p').textContent = panel.querySelector('#storm-shelter').textContent + ' ' + cues.map(([,text]) => text).join(' ');
     let current;
     function caption(time) {
       const cue = cues.findLast(([start]) => start <= time);
