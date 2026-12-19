@@ -117,8 +117,11 @@ export function attachFarmPanel(round, welcome, refreshRound, resetWalk) {
   let canReturnToVisit = false;
   let afterKeeping;
 
-  function editPreferences(onChange) {
-    openPreferences(playPreferences(round), (key, value) => {
+  function editPreferences(onChange, currentMath) {
+    const current = playPreferences(round);
+    // An activity can temporarily show a different problem from its farm default.
+    if (currentMath) current.math = currentMath;
+    openPreferences(current, (key, value) => {
       setPreference(round, key, value);
       // A settings change must not settle an open task or rewrite other
       // fields of an older farm. Build from the latest queued revision.
