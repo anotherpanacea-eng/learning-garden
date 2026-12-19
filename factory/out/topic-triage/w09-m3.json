@@ -1,0 +1,264 @@
+{
+  "order": "TOPIC-TRIAGE-w09-m3",
+  "fleet": "LG-103",
+  "pins": {
+    "main": "97e1a0ce87b039a7d97110b8d0218e3658389365",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "review": "Neon High LG-103 Wave 9 Mathematics triage pass (revised after Codex Astra 6.3 review). Candidate homes only. Live /world/ fit verified against main (97e1a0ce); upstream Marble title/description mismatches flagged; prerequisite statuses traced against main (97e1a0ce) and external draft triage candidates.",
+  "fit": "0 close reuse, 0 partial fit, 15 unassigned. Family is an authoring suggestion.",
+  "open_questions": [
+    "All 15 Measurement (M3) topics in w09-m3 are unassigned in /world/ at 97e1a0ce.",
+    "Explicitly excluded near-miss (agrees with world-coverage-audit.md:205,219): mt_6_O6THdEDK (Giving Change) and mt_mFJ-2ZF6Tk (Estimating and comparing money) specify British pounds and pence (£ and p), whereas live orchard.mjs and loft-core.mjs use 1¢/5¢/10¢ practice cents.",
+    "Upstream Marble title/description mismatches flagged: mt_4m8BimI4G5 (\"Telling time to the minute\") actually describes reading clocks to the nearest five minutes with a.m./p.m. and 12/24-hour notation; mt_3XJkeIn6J6 (\"Estimating answers\") covers estimating and reading time to the nearest minute; mt_IL86kadLSS (\"Numbers on a number line\") covers elapsed-time word problems in minutes; mt_GzcJEVkNRn (\"Understanding angles\") covers multiplying side lengths to find rectangular areas; mt_eiB3-6pu6a (\"Estimating answers\") covers area (l x w) and perimeter (2l + 2w) formulas and estimating irregular areas."
+  ],
+  "rows": [
+    {
+      "topic_id": "mt_OzRZ89GrQW",
+      "name": "Estimating Lengths",
+      "place": null,
+      "character": "Bobbin",
+      "family": "M5-II",
+      "fit": 0,
+      "hard": [
+        "mt_e4x3l2JeLI"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop estimates lengths of familiar objects in inches, feet, centimeters, or meters.",
+      "reuse": "Unassigned in /world/. Standard-unit length estimation is absent in /world/ (hard prerequisite mt_e4x3l2JeLI holds Library authored-task references at #checkin/measurement and #adventure/measurement-support).",
+      "source": "dist/world/orchard.mjs, dist/world/orchard-core.mjs, dist/world/content/orchard.json, dist/world/loft-core.mjs, dist/world/loft.mjs, dist/world/mill.mjs, dist/world/birthday.mjs, dist/coin-counter-ui.mjs, dist/returning-orders-ui.mjs, dist/preparation-clock-content.mjs, dist/broad-content.mjs, dist/measuring-recipes-ui.mjs, factory/out/investigate/world-coverage-audit.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could a valley workshop guessing game ask whether a birdhouse, plank, or boat is closer to 20 cm, 1 m, or 3 m?"
+    },
+    {
+      "topic_id": "mt_6_O6THdEDK",
+      "name": "Giving Change",
+      "place": null,
+      "character": "Pip",
+      "family": "M5-II",
+      "fit": 0,
+      "hard": [
+        "mt_6J1wmCWf41",
+        "mt_pbuhUQJjtt"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: Marble’s pinned description specifies giving change using British pounds and pence (£ and p), whereas live orchard.mjs and loft-core.mjs use practice cents within 10¢ (matching world-coverage-audit.md:205,219).",
+      "reuse": "Unassigned in /world/. Pounds-and-pence change problems are absent in /world/ (hard prerequisite mt_6J1wmCWf41 has a partial fit at cafe in cents; mt_pbuhUQJjtt is unassigned).",
+      "source": "dist/world/orchard.mjs, dist/world/orchard-core.mjs, dist/world/content/orchard.json, dist/world/loft-core.mjs, dist/world/loft.mjs, dist/world/mill.mjs, dist/world/birthday.mjs, dist/coin-counter-ui.mjs, dist/returning-orders-ui.mjs, dist/preparation-clock-content.mjs, dist/broad-content.mjs, dist/measuring-recipes-ui.mjs, factory/out/investigate/world-coverage-audit.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Should £/p currency variants stay optional travel-archive cards while Willowbank stalls remain in cents and dollars?"
+    },
+    {
+      "topic_id": "mt_jHv4BgRK8B",
+      "name": "Measuring with different units",
+      "place": null,
+      "character": "Bobbin",
+      "family": "M5-II",
+      "fit": 0,
+      "hard": [
+        "mt_e4x3l2JeLI"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop measures one object with two different length units (e.g. inches vs. feet or cm vs. m) to compare why smaller units yield larger counts.",
+      "reuse": "Unassigned in /world/. Dual-unit measurement comparison is absent in /world/ (hard prerequisite mt_e4x3l2JeLI holds Library authored-task references at #checkin/measurement and #adventure/measurement-support).",
+      "source": "dist/world/orchard.mjs, dist/world/orchard-core.mjs, dist/world/content/orchard.json, dist/world/loft-core.mjs, dist/world/loft.mjs, dist/world/mill.mjs, dist/world/birthday.mjs, dist/coin-counter-ui.mjs, dist/returning-orders-ui.mjs, dist/preparation-clock-content.mjs, dist/broad-content.mjs, dist/measuring-recipes-ui.mjs, factory/out/investigate/world-coverage-audit.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could measuring the same mill bench in hand-spans/inches and feet/meters highlight the inverse unit-size relationship?"
+    },
+    {
+      "topic_id": "mt_4m8BimI4G5",
+      "name": "Telling time to the minute (age 7+)",
+      "place": null,
+      "character": "Bobbin and Léon",
+      "family": "M5-II",
+      "fit": 0,
+      "hard": [
+        "mt_HNOPGJYiRK"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop reads analog and digital clocks to five minutes using a.m., p.m., and 12-hour/24-hour notation.",
+      "reuse": "Unassigned. Analog/digital a.m./p.m. and 12/24-hour clock reading are absent in /world/ (hard prerequisite mt_HNOPGJYiRK is unassigned).",
+      "source": "dist/world/orchard.mjs, dist/world/orchard-core.mjs, dist/world/content/orchard.json, dist/world/loft-core.mjs, dist/world/loft.mjs, dist/world/mill.mjs, dist/world/birthday.mjs, dist/coin-counter-ui.mjs, dist/returning-orders-ui.mjs, dist/preparation-clock-content.mjs, dist/broad-content.mjs, dist/measuring-recipes-ui.mjs, factory/out/investigate/world-coverage-audit.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could the ferry timetable contrast morning a.m. and afternoon p.m. departures beside a 24-hour rail card?"
+    },
+    {
+      "topic_id": "mt_3XJkeIn6J6",
+      "name": "Estimating answers (age 7+)",
+      "place": null,
+      "character": "Bobbin and Léon",
+      "family": "M5-II",
+      "fit": 0,
+      "hard": [
+        "mt_4m8BimI4G5",
+        "mt_6XCURuNwPw"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: Marble’s pinned description covers estimating and reading time to the nearest minute and comparing seconds, minutes, and hours; no stop covers minute-level time estimation.",
+      "reuse": "Unassigned. Minute-precision clock reading and duration units are absent in /world/ (hard prerequisites mt_4m8BimI4G5 and mt_6XCURuNwPw are unassigned).",
+      "source": "dist/world/orchard.mjs, dist/world/orchard-core.mjs, dist/world/content/orchard.json, dist/world/loft-core.mjs, dist/world/loft.mjs, dist/world/mill.mjs, dist/world/birthday.mjs, dist/coin-counter-ui.mjs, dist/returning-orders-ui.mjs, dist/preparation-clock-content.mjs, dist/broad-content.mjs, dist/measuring-recipes-ui.mjs, factory/out/investigate/world-coverage-audit.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could timing a short boat crossing in seconds vs. minutes ground time-unit comparisons at the ferry?"
+    },
+    {
+      "topic_id": "mt_4emC463IyW",
+      "name": "Comparing Time Durations",
+      "place": null,
+      "character": "Léon and Bobbin",
+      "family": "M5-II",
+      "fit": 0,
+      "hard": [
+        "mt_3XJkeIn6J6"
+      ],
+      "soft": [
+        "mt_EXlmTURK_o"
+      ],
+      "action": "No suitable walking-world player action: no stop compares durations of events or calculates elapsed time between start and end times.",
+      "reuse": "Unassigned. Calculating and comparing event durations is absent in /world/ (hard prerequisite mt_3XJkeIn6J6 is unassigned).",
+      "source": "dist/world/orchard.mjs, dist/world/orchard-core.mjs, dist/world/content/orchard.json, dist/world/loft-core.mjs, dist/world/loft.mjs, dist/world/mill.mjs, dist/world/birthday.mjs, dist/coin-counter-ui.mjs, dist/returning-orders-ui.mjs, dist/preparation-clock-content.mjs, dist/broad-content.mjs, dist/measuring-recipes-ui.mjs, factory/out/investigate/world-coverage-audit.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could comparing two ferry routes’ departure and arrival times teach duration calculation in Act III?"
+    },
+    {
+      "topic_id": "mt_WfrE_4r-kY",
+      "name": "12-hour and 24-hour time",
+      "place": null,
+      "character": "Léon and Lucie",
+      "family": "M5-II",
+      "fit": 0,
+      "hard": [
+        "mt_4m8BimI4G5"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop converts between analog and digital 12-hour and 24-hour clock formats.",
+      "reuse": "Unassigned. 12-hour and 24-hour clock conversion fits Act III-IV travel timetables (hard prerequisite mt_4m8BimI4G5 is unassigned).",
+      "source": "dist/world/orchard.mjs, dist/world/orchard-core.mjs, dist/world/content/orchard.json, dist/world/loft-core.mjs, dist/world/loft.mjs, dist/world/mill.mjs, dist/world/birthday.mjs, dist/coin-counter-ui.mjs, dist/returning-orders-ui.mjs, dist/preparation-clock-content.mjs, dist/broad-content.mjs, dist/measuring-recipes-ui.mjs, factory/out/investigate/world-coverage-audit.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could Paris train tickets (14:30) paired with valley clock faces (2:30 p.m.) teach 12/24-hour conversion naturally?"
+    },
+    {
+      "topic_id": "mt_Jvvh5P06NV",
+      "name": "Area by Tiling",
+      "place": null,
+      "character": "Bobbin and Dot",
+      "family": "M5-II",
+      "fit": 0,
+      "hard": [
+        "mt_y1n0Zwhoca"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop tiles a rectangle with unit squares to show area equals rows times columns.",
+      "reuse": "Unassigned in /world/. Unit-square tiling connected to side-length multiplication is absent in /world/ (hard prerequisite mt_y1n0Zwhoca holds a Library authored-task reference at #adventure/measurement-explore).",
+      "source": "dist/world/orchard.mjs, dist/world/orchard-core.mjs, dist/world/content/orchard.json, dist/world/loft-core.mjs, dist/world/loft.mjs, dist/world/mill.mjs, dist/world/birthday.mjs, dist/coin-counter-ui.mjs, dist/returning-orders-ui.mjs, dist/preparation-clock-content.mjs, dist/broad-content.mjs, dist/measuring-recipes-ui.mjs, factory/out/investigate/world-coverage-audit.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could tiling a garden bed with 1-meter paving squares bridge counting squares directly into length x width?"
+    },
+    {
+      "topic_id": "mt_mFJ-2ZF6Tk",
+      "name": "Estimating and comparing money",
+      "place": null,
+      "character": "Pip and Bobbin",
+      "family": "M5-II",
+      "fit": 0,
+      "hard": [
+        "mt_6_O6THdEDK",
+        "mt_6oxQPNLHNv"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop estimates, compares, and calculates mixed measures including pounds-and-pence money.",
+      "reuse": "Unassigned in /world/. Mixed measure and £/p money calculations are absent in /world/ (hard prerequisite mt_6oxQPNLHNv has a partial fit at cafe in draft PR #741 and Library #cafe/recipes; mt_6_O6THdEDK is unassigned).",
+      "source": "dist/world/orchard.mjs, dist/world/orchard-core.mjs, dist/world/content/orchard.json, dist/world/loft-core.mjs, dist/world/loft.mjs, dist/world/mill.mjs, dist/world/birthday.mjs, dist/coin-counter-ui.mjs, dist/returning-orders-ui.mjs, dist/preparation-clock-content.mjs, dist/broad-content.mjs, dist/measuring-recipes-ui.mjs, factory/out/investigate/world-coverage-audit.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could an Act III-IV market supply sheet compare lengths, weights, liquids, and prices in Willowbank’s standard units?"
+    },
+    {
+      "topic_id": "mt_UNzojLkNdm",
+      "name": "Telling time to the minute (age 8+)",
+      "place": null,
+      "character": "Léon and Bobbin",
+      "family": "M5-II",
+      "fit": 0,
+      "hard": [
+        "mt_4m8BimI4G5"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop tells and writes time to the exact minute on analog and digital clocks.",
+      "reuse": "Unassigned. Exact-minute clock reading is absent in /world/ (hard prerequisite mt_4m8BimI4G5 is unassigned).",
+      "source": "dist/world/orchard.mjs, dist/world/orchard-core.mjs, dist/world/content/orchard.json, dist/world/loft-core.mjs, dist/world/loft.mjs, dist/world/mill.mjs, dist/world/birthday.mjs, dist/coin-counter-ui.mjs, dist/returning-orders-ui.mjs, dist/preparation-clock-content.mjs, dist/broad-content.mjs, dist/measuring-recipes-ui.mjs, factory/out/investigate/world-coverage-audit.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could a harbor clock with draggable minute hand check exact-minute arrival logs?"
+    },
+    {
+      "topic_id": "mt_IL86kadLSS",
+      "name": "Numbers on a number line",
+      "place": null,
+      "character": "Léon and Bobbin",
+      "family": "M5-II",
+      "fit": 0,
+      "hard": [
+        "mt_4emC463IyW",
+        "mt_UNzojLkNdm"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: Marble’s pinned description covers elapsed-time word problems in minutes using a number line; no stop models elapsed-time number lines.",
+      "reuse": "Unassigned. Elapsed-time number-line word problems are absent in /world/ (hard prerequisites mt_4emC463IyW and mt_UNzojLkNdm are unassigned).",
+      "source": "dist/world/orchard.mjs, dist/world/orchard-core.mjs, dist/world/content/orchard.json, dist/world/loft-core.mjs, dist/world/loft.mjs, dist/world/mill.mjs, dist/world/birthday.mjs, dist/coin-counter-ui.mjs, dist/returning-orders-ui.mjs, dist/preparation-clock-content.mjs, dist/broad-content.mjs, dist/measuring-recipes-ui.mjs, factory/out/investigate/world-coverage-audit.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could hopping forward by 10-minute and 5-minute arches on a timetable line solve ferry wait-time problems?"
+    },
+    {
+      "topic_id": "mt_GzcJEVkNRn",
+      "name": "Understanding angles (age 8+)",
+      "place": null,
+      "character": "Bobbin and Dot",
+      "family": "M5-II",
+      "fit": 0,
+      "hard": [
+        "mt_Jvvh5P06NV"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: Marble’s pinned description covers multiplying side lengths to find rectangular areas and representing products as rectangles; no stop models area multiplication.",
+      "reuse": "Unassigned. Multiplicative rectangular area models are absent in /world/ (hard prerequisite mt_Jvvh5P06NV is unassigned; note Marble’s title mismatches its area description).",
+      "source": "dist/world/orchard.mjs, dist/world/orchard-core.mjs, dist/world/content/orchard.json, dist/world/loft-core.mjs, dist/world/loft.mjs, dist/world/mill.mjs, dist/world/birthday.mjs, dist/coin-counter-ui.mjs, dist/returning-orders-ui.mjs, dist/preparation-clock-content.mjs, dist/broad-content.mjs, dist/measuring-recipes-ui.mjs, factory/out/investigate/world-coverage-audit.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could Dot’s seed-bed planner link 4 m x 6 m beds directly to rectangular multiplication arrays?"
+    },
+    {
+      "topic_id": "mt_AQo4u7O4sM",
+      "name": "Area and the distributive property",
+      "place": null,
+      "character": "Bobbin and Dot",
+      "family": "M5-III",
+      "fit": 0,
+      "hard": [
+        "mt_GzcJEVkNRn"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop splits a tiled rectangle of sides a and (b + c) to demonstrate a x (b + c) = a x b + a x c.",
+      "reuse": "Unassigned. Area models of the distributive property belong in Act IV Library #numbers / farm-plot expansions (hard prerequisite mt_GzcJEVkNRn is unassigned).",
+      "source": "dist/world/orchard.mjs, dist/world/orchard-core.mjs, dist/world/content/orchard.json, dist/world/loft-core.mjs, dist/world/loft.mjs, dist/world/mill.mjs, dist/world/birthday.mjs, dist/coin-counter-ui.mjs, dist/returning-orders-ui.mjs, dist/preparation-clock-content.mjs, dist/broad-content.mjs, dist/measuring-recipes-ui.mjs, factory/out/investigate/world-coverage-audit.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could splitting a 4 x 7 garden bed into 4 x 5 (carrots) and 4 x 2 (herbs) demonstrate the distributive property visually?"
+    },
+    {
+      "topic_id": "mt_eMtV6tBSJm",
+      "name": "Area of compound shapes",
+      "place": null,
+      "character": "Bobbin and Dot",
+      "family": "M5-III",
+      "fit": 0,
+      "hard": [
+        "mt_GzcJEVkNRn"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop decomposes L-shaped or rectilinear figures into non-overlapping rectangles to sum their areas.",
+      "reuse": "Unassigned. Additive area of rectilinear compound shapes fits Act IV mill/courtyard layouts (hard prerequisite mt_GzcJEVkNRn is unassigned).",
+      "source": "dist/world/orchard.mjs, dist/world/orchard-core.mjs, dist/world/content/orchard.json, dist/world/loft-core.mjs, dist/world/loft.mjs, dist/world/mill.mjs, dist/world/birthday.mjs, dist/coin-counter-ui.mjs, dist/returning-orders-ui.mjs, dist/preparation-clock-content.mjs, dist/broad-content.mjs, dist/measuring-recipes-ui.mjs, factory/out/investigate/world-coverage-audit.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could finding the floor area of an L-shaped mill deck by slicing it two different ways teach additive area?"
+    },
+    {
+      "topic_id": "mt_eiB3-6pu6a",
+      "name": "Estimating answers (age 9+)",
+      "place": null,
+      "character": "Bobbin and Dot",
+      "family": "M5-II",
+      "fit": 0,
+      "hard": [
+        "mt_GzcJEVkNRn",
+        "mt_WtcFrxGOgw"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: Marble’s pinned description covers applying A = l x w (in cm^2 or m^2) and P = 2l + 2w (in cm or m) and estimating irregular areas; no stop covers area/perimeter formulas.",
+      "reuse": "Unassigned in /world/. Area/perimeter formulas and irregular-area estimation belong in Act IV Library #numbers (hard prerequisite mt_WtcFrxGOgw holds Library authored-task references at #checkin/measurement and #adventure/measurement-stretch-activity; mt_GzcJEVkNRn is unassigned).",
+      "source": "dist/world/orchard.mjs, dist/world/orchard-core.mjs, dist/world/content/orchard.json, dist/world/loft-core.mjs, dist/world/loft.mjs, dist/world/mill.mjs, dist/world/birthday.mjs, dist/coin-counter-ui.mjs, dist/returning-orders-ui.mjs, dist/preparation-clock-content.mjs, dist/broad-content.mjs, dist/measuring-recipes-ui.mjs, factory/out/investigate/world-coverage-audit.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could estimating Willowbank pond’s area on a 1-meter grid alongside rectangular garden formulas pair exact and irregular area?"
+    }
+  ]
+}
