@@ -1,3 +1,4 @@
+import {attachWorkshop} from './workshop.mjs';
 import {attachShortFilms} from './short-films.mjs';
 import {valley as content} from './core.mjs';
 import {advanceDay} from './valley-core.mjs';
@@ -146,6 +147,7 @@ function paintBridge(g, bridge) {
 export function attachValley(scene, round, farms, library, audio) {
   const {playSound} = audio;
   const films = attachShortFilms(audio);
+  attachWorkshop(farms, audio);
   const owl = attachSeedOwl(round, farms);
   const ford = attachHighFord(scene);
   const ribbonBox = attachRibbonBox(round, farms);
@@ -736,9 +738,11 @@ export function attachValley(scene, round, farms, library, audio) {
     byId('stop-story').textContent = localStory(current, day);
     toMill.hidden = current?.id !== 'mill';
     byId('seed-owl-open').hidden = current?.id !== 'farm';
+    byId('debug-open').hidden = current?.id !== 'farm';
     ford.enter.hidden = current !== gate;
     byId('ribbon-box-open').hidden = current?.id !== 'ribbon';
     byId('globe-open').hidden = current?.id !== 'ferry';
+    byId('wind-open').hidden = current?.id !== 'ferry';
     const neighbour = neighbours[current?.id];
     talk.hidden = !neighbour;
     talk.textContent = neighbour ? 'Talk to ' + neighbour : '';
@@ -882,7 +886,7 @@ export function attachValley(scene, round, farms, library, audio) {
   // A touch in WebKit can leave focus on the outer dialog. Give the
   // nested activity a stable button to return to, including after replay.
   panel.addEventListener('click', event => {
-    if (event.target.closest('#jug-open, #garden-open, #loft-open, #market-open')) actThree.cancelPending?.();
+    if (event.target.closest('#jug-open, #garden-open, #loft-open, #market-open, #debug-open, #wind-open')) actThree.cancelPending?.();
     event.target.closest('.local-toy')?.focus({preventScroll: true});
   }, true);
   byId('short-watch').addEventListener('click', () => {

@@ -1,0 +1,54 @@
+.wind-study canvas {
+  width: 100%;
+  display: block;
+  border: 2px solid #936331;
+  border-radius: 16px;
+  background: #d2ecd9;
+}
+.wind-study .wind-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: .3rem;
+  padding: 0;
+  margin: .55rem 0;
+  list-style: none;
+}
+.wind-study .wind-grid[hidden],
+.wind-study:not(:has(.wind-long:checked)) .wind-more,
+.wind-study:not(:has(.wind-pics:checked)) .wind-curl,
+.wind-study .wind-preview:empty { display: none; }
+.wind-study.wb-study .wind-grid button, .wind-study .wind-grid li {
+  min-width: 0;
+  width: 100%;
+  padding: .4rem .08rem;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  line-height: 1.25;
+  text-align: center;
+  border-radius: 12px;
+  border: 2px solid #a06532;
+  color: #593317;
+  background: #ffefbd;
+  box-shadow: inset 0 -3px #f3c67d;
+  font-size: .92rem;
+  overflow-wrap: anywhere;
+}
+.wind-study.wb-study .wind-grid button:is(:hover,:focus-visible) { background: #ffe39d; }
+.wind-study.wb-study .wind-grid button:active { transform: translateY(2px); box-shadow: none; }
+.wind-study .wind-grid small { font-size: .85rem; }
+.wind-study .wind-curl { width: 40px; height: 30px; fill: none; stroke: #14574e; stroke-width: 3; stroke-linecap: round; }
+.wind-study .wind-grid li { color: #15483b; background: #e5f4e6; border-color: #528878; box-shadow: none; }
+.wind-study .wind-grid li:last-child { border-color: #186353; background: #c2edd8; }
+.wind-study .wind-log { scroll-margin: .6rem; }
+.wind-study .wind-total { font-weight: 700; }
+.wind-study .wind-label { color: #175443; font-weight: 750; }
+.wind-study .wind-files fieldset { margin-block: .8rem; }
+.wind-study .wind-files [aria-pressed="true"] { color: white; background: #174e47; }
+.wind-study { container-type: inline-size; }
+@container (width < 21rem) {
+  .wind-study .wind-grid {grid-template-columns: repeat(2, minmax(0, 1fr));}
+  .wind-study.wb-study .wind-grid button, .wind-study .wind-grid li { font-size: 1rem; }
+}
+.wind-change .wb-row + .wb-row { margin-block-start: .6rem; }
+.wind-change label { display: flex; flex-wrap: wrap; gap: .35rem; align-items: center; }

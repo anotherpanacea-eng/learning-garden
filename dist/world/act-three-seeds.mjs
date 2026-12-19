@@ -1,3 +1,5 @@
+import {study} from './workshop.mjs';
+import {mountDebug} from './debug-rail.mjs';
 import {SEED_BUNDLES, checkSeedBundles} from './act-three-core.mjs';
 import {offerChapter} from './story-layer-core.mjs';
 import {canContinueChapterOpen, escapeHtml, loadChapterContent, renderWithFocus, restoreChapterOpener} from './act-three-panel.mjs';
@@ -64,6 +66,7 @@ export function attachActThreeSeeds(round, farms, refresh, audio, ensureContent)
     const copy = content.chapters.seeds;
     const started = round.story?.acts?.III?.started === true;
     const offered = Boolean(round.story?.acts?.III?.offers?.includes('seeds'));
+    const exercise = dialog.querySelector('#seed-debug');
     renderWithFocus(dialog, `
       <div class="dialog-heading">
         <div>
@@ -107,6 +110,8 @@ export function attachActThreeSeeds(round, farms, refresh, audio, ensureContent)
       </div>
       <p id="act3-seeds-note" role="status">${escapeHtml(started ? offerNote || (offered ? copy.kept : '') : content.ui.offerDisabledHint)}</p>
     `, '#act3-seeds-title', paintBundles);
+    if (exercise) dialog.append(exercise);
+    else study(dialog, 'seed-debug', 'Check the seed sorter', node => mountDebug(node, farms.preferences, true));
   }
 
   function close(restoreFocus = true) {
@@ -136,6 +141,7 @@ export function attachActThreeSeeds(round, farms, refresh, audio, ensureContent)
   }
 
   dialog.addEventListener('click', event => {
+    if (event.target.closest('#seed-debug')) return;
     const btn = event.target.closest('button');
     if (!btn) return;
     if (btn.id === 'act3-seeds-close') return close(true);

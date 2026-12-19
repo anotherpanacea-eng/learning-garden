@@ -1,6 +1,6 @@
 /* Generated for dist/world by scripts/build-world-offline.mjs. */
 const generation = {
-  "fingerprint": "90a6e16e7cf776a2986274c4a8bd8f19dab6a816de358e79d9eeba687701e283",
+  "fingerprint": "84ead91ece3d6e7c78ef805251b97882d5cc7909dbe211784b288595f8bb639a",
   "assets": [
     [
       "../act-two-content.mjs",
@@ -60,7 +60,7 @@ const generation = {
     ],
     [
       "act-four-gazette.mjs",
-      "f2284c027ba33d59d950a6ef3c2f1268630bc75869fbaf1b5bace34c11388206"
+      "774c5ee2642b60a36d962d145812b207f6f3e8bf27e2007281fa4621161aafff"
     ],
     [
       "act-four-meeting.css",
@@ -100,7 +100,7 @@ const generation = {
     ],
     [
       "act-six-panel.mjs",
-      "3598c14b5608948d3c7f15dab76d9395c2f0000d655626b6ec3a1ae616ea0b24"
+      "1056211c46e9a6541466d4aaadf12588d2c72b8b25b8e6a79839540c9ede867d"
     ],
     [
       "act-six-rain.mjs",
@@ -132,7 +132,7 @@ const generation = {
     ],
     [
       "act-three-seeds.mjs",
-      "73d952e8daf5102e4b6aff00eddfc24af10c7c5f9a17e573a95ac621ea1b05d0"
+      "9a0f303a3f6fa786796a0228533e4ebccd855eb8343c9ae165a35b5d650b6241"
     ],
     [
       "act-three.css",
@@ -357,6 +357,18 @@ const generation = {
     [
       "breakfast.mjs",
       "c5ed8a12bb189c2015ff0ecda05b652f1ec1564e04a58fb46defb5facc593dd8"
+    ],
+    [
+      "bridge-deck-core.mjs",
+      "9c4db06a9c8fa92f2d3581635362ab90360d1a3a9cee6cd9d86dcc00eeb9e78e"
+    ],
+    [
+      "bridge-deck.css",
+      "23196d7cc1e2a812ac8d22b81c7681a9f2929f5347741c4ed59bc345ee05f1c0"
+    ],
+    [
+      "bridge-deck.mjs",
+      "69554e3bc52301e67de0cf6854fa10ebdb4793f8a1b0869938540d1e8208bf8b"
     ],
     [
       "cat-counter.mjs",
@@ -719,6 +731,18 @@ const generation = {
       "b5a99c3b8a778ae5e9d4718dc344bba3e0e0ba325de8609bd9cb36f5a853dec3"
     ],
     [
+      "debug-rail-core.mjs",
+      "d90a91b7716f5340e09ab2c002b21d31154fe07ee3df72b3b710527fcbe7d05e"
+    ],
+    [
+      "debug-rail.css",
+      "54327161403d6c0e7fe4dc10872428d6853992bb9c8f3b991507098615928fce"
+    ],
+    [
+      "debug-rail.mjs",
+      "597ffc1ff2423a918707ac5529cb467b0c47227eef9cc4381b12ccedb63e8ec1"
+    ],
+    [
       "dialogue-core.mjs",
       "b6890d6733f6f1c4a3fa6805cf61eac4e5928244d4e6a6bdf0c07adea7f9596a"
     ],
@@ -864,7 +888,7 @@ const generation = {
     ],
     [
       "index.html",
-      "f3720dff1aeddcbd2a84930f71458d47b1135ce9505dc7ac93ab23301afd39ea"
+      "3173d9b3180200169453eb8ec8ba77f105fbee7752297e8de99146dabead61e4"
     ],
     [
       "invitation.css",
@@ -1372,7 +1396,7 @@ const generation = {
     ],
     [
       "valley.mjs",
-      "04c718f820dff1dd0f944db7645cce97b85ed0889550c3324505e8a0e4707be7"
+      "1795861edb08c06ad9d551ef821a15707e746be03b2b2fb0b55ec9ec35a67353"
     ],
     [
       "vendor/ink.mjs",
@@ -1471,12 +1495,32 @@ const generation = {
       "2c27397e374a9836eb751d0fb53ced73bb15c51011547fe1a885ed472fd35816"
     ],
     [
+      "wind-bag-core.mjs",
+      "e23932f7128155ba0bf48339e9392d319146e18800db432c6ed90df23d3f8ec0"
+    ],
+    [
+      "wind-bag.css",
+      "deb9cb119e78726604c79cf9082c4ab6f2a1292e794fa65d7a80494ed880dd72"
+    ],
+    [
+      "wind-bag.mjs",
+      "74213af963bb2228b2738ad2b0d0da0cf234107e1335196c5e7d4c65f709e0da"
+    ],
+    [
       "windows.css",
       "3c57cca025c7ab508f91a80cc57d8f7d3fd8ab70552d71e51eada50b2935615c"
     ],
     [
       "windows.mjs",
       "116fc72f35286555feb93016e9c1612c35aab42aead8cee1d51809f95c88bf19"
+    ],
+    [
+      "workshop.css",
+      "e988eeba3ef83f7202c52d6b9ee9f3d526b943b7d71fabaa4d87836b3df59b20"
+    ],
+    [
+      "workshop.mjs",
+      "841ed21a34aa0df8ec3137adf5bb9c3adbb8622e251896e3951b9ee0f62dc0d4"
     ]
   ]
 };
