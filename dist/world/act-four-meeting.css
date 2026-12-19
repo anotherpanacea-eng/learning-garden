@@ -18,20 +18,21 @@
   background: #1a5a53; color: #fff7dc; border-color: #123c38;
 }
 #a4-meeting button[aria-pressed=true] { box-shadow: inset 0 -4px #f5c86b; }
-#a4-meeting .a4-plan-spread {
+#act-four .a4-plan-spread {
   display: grid;
   gap: 12px;
   align-items: start;
   grid-template-columns: repeat(auto-fit,minmax(min(100%,20rem),1fr));
 }
-#a4-meeting-map {
+#a4-meeting-map, .a4-signed-map {
   border-radius: 12px;
   background: #f9dc9b;
   border: 4px double #84532b;
   box-shadow: 0 3px #89552755;
   overflow: hidden;
 }
-#a4-meeting-map svg { display: block; width: 100%; height: auto; }
+.a4-signed-map { align-self: center; }
+#a4-meeting-map svg, .a4-signed-map svg { display: block; width: 100%; height: auto; }
 #a4-plan-details { color: #443020; font: 1.05rem/1.35 Georgia, serif; }
 #a4-plan-details strong { display: block; margin-bottom: .4em; color: #164c46; }
 #a4-plan-details p { margin: .42em 0; padding-left: .6em; border-left: 4px solid #69893d; }

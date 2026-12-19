@@ -214,6 +214,7 @@ def test_earned_route_and_full_act3_arc(page, origin):
         expect(page.locator('#act3-page3-copy')).to_contain_text('Those need keeping too')
 
         expect(page.locator('#act3-next')).to_have_text('Continue · Page 4')
+        expect(page.locator('#act-three-panel').get_by_role('img', name='Hollis’s damp letter')).to_be_visible()
         # 4th offer (letters): check non-preselected assembly, cross-visit & intra-visit slot order variation, offer & Escape focus visibility.
         page.locator('#act3-tab-story').tap()
         page.locator('[data-open-chapter="letters"]').tap()

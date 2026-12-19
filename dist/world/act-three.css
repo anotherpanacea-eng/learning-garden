@@ -104,3 +104,7 @@ dialog[id^="act-three-"] blockquote {
     max-height: 60svh;
   }
 }
+.act3-damp-page { display: block; width: min(100%, 22rem); margin: .5rem auto; }
+@media (min-width: 48rem) {
+  .act3-damp-page { float: right; width: 36%; margin: 0 0 .6rem 1rem; }
+}

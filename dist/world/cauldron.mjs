@@ -263,7 +263,7 @@ function stepWords(step, spoken) {
   }
 }
 
-function paintSite(actor, stage) {
+function paintSite(actor, stage, business) {
   const drawing = actor.building;
   drawing.clear();
   const repaired = stage?.state === 'mended';
@@ -285,7 +285,9 @@ function paintSite(actor, stage) {
     return;
   }
   if (actor.town) {
-    townFront(drawing, repaired, colour);
+    const painted = actor.changeFront?.(repaired, business, colour);
+    if (repaired || !painted) townFront(drawing, repaired, colour);
+    actor.showShop?.(repaired && !painted ? business : null);
     return;
   }
   drawing.fillStyle(repaired ? colour : 0x887367).fillRect(-29, -34, 58, 35);
@@ -907,10 +909,9 @@ export function attachCauldron(scene) {
       if (actor.id === 'egg') refreshNest();
       if (!actor.site) continue;
       const stage = round.places[actor.id];
-      paintSite(actor, stage);
       const shop = BUSINESSES.find(business => business.id === stage?.business);
-      if (actor.showShop) actor.showShop(shop);
-      else actor.marker.setText(shop ? `${actor.icon}${shop.icon}` : actor.icon);
+      paintSite(actor, stage, shop);
+      if (!actor.showShop) actor.marker.setText(shop ? `${actor.icon}${shop.icon}` : actor.icon);
     }
     byId('potion-bag').hidden = !round.potion;
     flask(round.potion, SCHOOLS.find(school => school.id === round.school)?.color ?? null);

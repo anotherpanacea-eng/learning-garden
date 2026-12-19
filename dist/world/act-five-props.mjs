@@ -15,8 +15,7 @@ const barn = `<path fill="#cd6450" d="M-32 0V-36L0 -62L32 -36V0Z"/>
 const reeds = `<path fill="#90ad54" d="M0 0Q-12 -20 -11 -33Q0 -22 0 0Q1 -20 11 -30Q11 -16 0 0"/>
   <path d="M0 0V-43"/><rect x="-4" y="-54" width="8" height="19" rx="4" fill="#ac5c39"/>`;
 
-function garden() {
-  let page = 0;
+function garden(page = 0) {
   const visitors = [0, 2, 1, 3, 0, 1, 2];
   const flower = open => `
     <path fill="#b58250" d="M-19 0V-58L-13 -62V0Z"/>
@@ -66,7 +65,7 @@ function gazette() {
       ['headline', 'Swap headline', () => { lead = (lead + 1) % titles.length; }],
       ['picture', 'Swap picture', () => { orchard = !orchard; }],
     ],
-    draw() {
+    draw(cover = false) {
       const opinion = lead === 1;
       const report = lead === 2 ? 'The orchard keeper saw reeds past the post this week.'
         : 'Pip saw the barn fall in the storm.';
@@ -74,12 +73,13 @@ function gazette() {
         <rect width="360" height="180" fill="#37675d"/>
         <path d="M17 8H345L340 170L17 174Z" fill="${paper}"/>
         <path d="M28 45H329M28 50H329" stroke-width="2"/>
+        ${cover ? '<path d="M49 28H306M174 76H311M174 94H297" stroke="#705452" stroke-width="8"/>' : `
         <g fill="${ink}" stroke="none" font-family="Georgia,serif" font-weight="bold" text-anchor="middle">
           <text x="180" y="37" font-size="27">Willowbank Gazette</text>
           <text x="245" y="80" fill="#9c3c28" font-size="19">${opinion ? 'OPINION' : 'NEWS'}</text>
           <text x="243" y="106" font-size="20">${opinion ? 'Bramble' : titles[lead]}</text>
           ${opinion ? '<text x="243" y="129" font-size="20">Was Right</text>' : ''}
-        </g>
+        </g>`}
         <path d="M30 65H149V154H30Z" fill="#aadce0"/>
         <path d="M31 133Q60 120 148 133V152H31Z" fill="${orchard ? '#6ca8b1' : '#9db470'}" stroke="none"/>
         ${orchard ? repeat(4, i => at(49 + 26 * i, 136, reeds, 1 + .15 * (i % 2))) : at(89, 139, barn, .93)}
@@ -218,7 +218,7 @@ function sponge() {
       ['frog', 'Mark a frog', () => { counts[week] = Math.min(9, counts[week] + 1); }],
       ['undo', 'Take one off', () => { counts[week] = Math.max(0, counts[week] - 1); }],
     ],
-    draw() {
+    draw(cover = false) {
       const stems = week ? 5 : 3;
       return [`Visit ${week + 1}. ${stems} reed heads. The water reaches the ${week ? 'second' : 'first'} mark. Each mark is 10 cm. Frog tally for each visit, ${counts[0]} and ${counts[1]}.${counts[week] === 9 ? " This row is full." : ""}`, `
         <rect width="360" height="180" fill="#f3d79d"/>
@@ -229,10 +229,10 @@ function sponge() {
         ${repeat(stems, n => at(21 + 30 * n, 146 - week * 22, reeds, 1.3 + .3 * (n % 2)))}
         ${repeat(week ? 3 : 1, n => at(168 + n * 48, 140 - week * 22, frog))}
         <path d="M148 151H189M312 153H345M201 166H240" stroke="#bde4d1" stroke-width="4"/>
-        <rect x="150" y="9" width="121" height="51" rx="6" fill="${paper}"/>
+        ${cover ? '' : `<rect x="150" y="9" width="121" height="51" rx="6" fill="${paper}"/>
         <path d="M211 10V58" stroke-width="2"/>
         ${repeat(2, i => `<text x="${181 + 60 * i}" y="43" text-anchor="middle" font-size="24" font-weight="bold" fill="${ink}" stroke="none">${counts[i]}</text>`)}
-        <path d="M${163 + 60 * week} 51h35" stroke="#af4e32" stroke-width="5"/>
+        <path d="M${163 + 60 * week} 51h35" stroke="#af4e32" stroke-width="5"/>`}
       `];
     },
   };
@@ -242,6 +242,44 @@ const make = {
   'night-garden': garden, gazette, 'sky-night': skyNight,
   'travelling-show': show, 'courier-route': courier, 'sponge-again': sponge,
 };
+
+// Keepsake, not a record of the temporary experiment. Frame a detail of
+// the project and keep the editable headline and tally out of the picture.
+const covers = {
+  'night-garden': 'Flowers beside a lantern at dusk',
+  gazette: 'The barn on the front page',
+  'sky-night': 'Hollis’s telescope and the heron lens cap',
+  'travelling-show': 'Pip and the heron on the little stage',
+  'courier-route': 'A letter on the folded map',
+  'sponge-again': 'Reeds, a frog and the measuring post',
+};
+
+export function boundPicture(path) {
+  const description = covers[path.id];
+  const prop = path.id === 'night-garden' ? garden(1) : make[path.id]();
+  const [, picture] = prop.draw(true);
+  const frame = document.createElement('div');
+  frame.className = 'a5-stitched';
+  frame.setAttribute('role', 'img');
+  frame.setAttribute('aria-label', description + '. One new red stitch in the spine.');
+  frame.innerHTML = `<svg viewBox="0 0 448 246" aria-hidden="true" fill="none" stroke="${ink}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+    <rect x="8" y="8" width="431" height="226" rx="15" fill="#276961"/>
+    <rect x="30" y="13" width="404" height="212" rx="9" fill="#cd9955"/>
+    <rect x="30" y="10" width="401" height="208" rx="8" fill="${paper}"/>
+    <path d="M47 15V210" stroke="#c99d6a"/>
+    <rect x="58" y="21" width="366" height="186" rx="3" fill="#bc8543"/>
+    <svg x="61" y="24" width="360" height="180" viewBox="0 0 360 180" overflow="hidden">
+      ${picture}
+    </svg>
+    ${repeat(5, i => at(0, 35 + i * 37, `
+      <circle cx="39" r="5" fill="${ink}"/><path d="M39 0Q-5 -16 6 8" stroke-width="10"/>
+      <path d="M39 0Q-5 -16 6 8" stroke="${i === 4 ? '#ec5341' : '#ffd189'}" stroke-width="5"/>`))}
+    <path d="M39 183C5 246 93 242 84 213C76 191 47 231 116 240" stroke="#b33930" stroke-width="5"/>
+    <path d="M347 192H390V242L368 226L347 242Z" fill="#ce4e3c"/>
+    ${at(369, 209, star, 1.4)}
+  </svg>`;
+  return frame;
+}
 
 export function mountProp(root, id) {
   const {prompt, actions, draw} = make[id]();
