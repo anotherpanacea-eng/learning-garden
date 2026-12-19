@@ -366,8 +366,11 @@ export function paintActor(scene, actor) {
     actor.moored = true;
     const base = actor.y + 30;
     shadow(scene, actor.x, base - 5, 108, 20, -1.5);
-    actor.onBuilding = p => Math.abs(p.x - actor.x) < 48 && p.y > base - 56 && p.y <= base;
-    return sprite(scene, 'library', actor.x, base, 104, -.3, 'scenery');
+    // Anchor the fallback tap box at the door. The bottom ten pixels of
+    // the illustration sit behind the witches when they step aside.
+    actor.onBuilding = p => Math.abs(p.x - actor.x) < 48 && p.y > base - 56 && p.y <= base - 10;
+    const library = sprite(scene, 'library', 0, base - actor.y, 104, 0, 'scenery');
+    return scene.add.container(actor.x, actor.y, [library]).setDepth(-.3);
   }
   const [name, width] = actorFrames[actor.item ?? actor.id] ?? [];
   if (!name || !hasArt(scene, name)) return null;
@@ -382,16 +385,38 @@ export function paintActor(scene, actor) {
     : reacts
       ? scene.add.image(0, 1, 'townsfolk', col).setOrigin(.5, 140 / 144).setScale(.5)
       : sprite(scene, name, 0, item ? -3 : 1, width);
+  const marker = scene.add.container(actor.x, actor.y, [shade, picture]).setDepth(.25);
   if (plum) {
+    const witches = [['plum', picture]];
+    // Keep the original solo lesson if either companion is missing.
+    const pair = ['teal', 'rose'].every(colour => ['ask', 'cheer'].every(pose =>
+      hasArt(scene, 'folk-witch-' + colour + '-' + pose, 'flight')));
+    if (pair) {
+      picture.x = -8;
+      shade.x -= 8;
+      for (const [colour, x] of [['teal', -40], ['rose', 21]]) {
+        const companion = sprite(scene, 'folk-witch-' + colour + '-ask', x, 18, 30, 0, 'flight');
+        marker.add([shadow(scene, x, 17, 28, 9, 0), companion]);
+        witches.push([colour, companion]);
+      }
+      // The whole group leads to one existing conversation.
+      actor.onBuilding = p => witches.some(([, art]) => art.getBounds().contains(p.x, p.y));
+    }
     // The coven leaves when the lesson starts, so wave on approach.
     actor.greet = near => {
       // Step onto the plaza, below the Library door’s hit area and left of Granny.
       const distance = Math.hypot(scene.hero.x - actor.x, scene.hero.y - actor.y);
       const step = Math.max(0, Math.min(1, (80 - distance) / 40));
-      marker.setPosition(actor.x - 37 * step, actor.y + 17 * step);
+      marker.setPosition(actor.x - (pair ? 58 : 37) * step, actor.y + (pair ? 0 : 17 * step));
+      if (pair) {
+        shade.y = 17 * step;
+        picture.y = 1 + shade.y;
+      }
       marker.setDepth(near ? .55 : .25);
-      const frame = near ? 'folk-witch-plum-cheer' : 'folk-witch-plum-ask';
-      if (picture.frame.name !== frame) picture.setFrame(frame);
+      for (const [colour, art] of witches) {
+        const frame = 'folk-witch-' + colour + (near ? '-cheer' : '-ask');
+        if (art.frame.name !== frame) art.setFrame(frame);
+      }
     };
     actor.settle = () => actor.greet(false);
   }
@@ -407,7 +432,6 @@ export function paintActor(scene, actor) {
       timer = scene.time.delayedCall(2000, actor.settle);
     };
   }
-  const marker = scene.add.container(actor.x, actor.y, [shade, picture]).setDepth(.25);
   if (actor.id === 'egg' && hasArt(scene, 'willow')) {
     shadow(scene, actor.x - 19, actor.y - 12, 86, 23, -.48);
     sprite(scene, 'willow', actor.x - 19, actor.y - 12, 104, -.45);

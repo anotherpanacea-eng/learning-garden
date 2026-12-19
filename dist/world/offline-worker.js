@@ -1,6 +1,6 @@
 /* Generated for dist/world by scripts/build-world-offline.mjs. */
 const generation = {
-  "fingerprint": "d5f931c6ea08f2f3dbf7311f7c61a5c2fb0a9a2b64f58af69396c1201bbff34f",
+  "fingerprint": "b94dff46991b6598a4c9c1b7ca00cc007360cfc076d46ff5786d736147dbc33a",
   "assets": [
     [
       "../act-two-content.mjs",
@@ -164,11 +164,11 @@ const generation = {
     ],
     [
       "art/flight.json",
-      "c5f5d606bb7f5d2e394999dc9f3d778354fdd112978539eaf933e90faa7a8dbd"
+      "b9340b544ff5f48c5c824fa2a63c88ad18eacf7cc7ae95eb6329d064071ade42"
     ],
     [
       "art/flight.png",
-      "3f2ab6e65ac0202a27fcc0ecd0e20d9ce7ac84300a27955a6700cc1bfa4238d3"
+      "087264c5011a3bf344ebc2277b7076773933a2ccf689560fd1622abd2058daaa"
     ],
     [
       "art/flooded-island.webp",
@@ -1012,7 +1012,7 @@ const generation = {
     ],
     [
       "paint.mjs",
-      "19809613e271a7a567ae1a43d170273cde253b538ccbdc73749ec07d3e45e82d"
+      "9451ca6bd54402fb07c9e4d2fd3cefe8fdb9c067dba29449edc70165aa1cc732"
     ],
     [
       "paper-fish.mjs",
