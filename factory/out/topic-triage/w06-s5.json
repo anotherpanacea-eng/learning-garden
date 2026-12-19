@@ -1,0 +1,249 @@
+{
+  "order": "TOPIC-TRIAGE-w06-s5",
+  "fleet": "LG-103",
+  "pins": {
+    "main": "97e1a0ce87b039a7d97110b8d0218e3658389365",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "review": "Neon High LG-103 Wave 6 Science triage pass (revised after Codex Astra 6.3 review). Candidate homes only. World fit, Library references, specialist body/genetics review, and mandatory hazard/safety review flags kept explicit. Hard chains traced against main (97e1a0ce), Wave 4 (#738), Wave 5 (#739), and Wave 6 English/Math.",
+  "fit": "0 close reuse, 0 partial fit, 14 unassigned. Family is an authoring suggestion.",
+  "open_questions": [
+    "All 14 topics in w06-s5 (Scientific Inquiry 7, Matter & Materials 6, The Human Body 1) are unassigned in /world/ at 97e1a0ce: Garden Book reads pre-recorded sparrow tables and regatta varies one wind push without explicit fair-test setup, variable control, data logging, or state-change investigation.",
+    "Behind the Library door, existing scoped-practice/explanation rooms already cover 5 of these topics: Recording Data (#workshop, #living/plants, #living/notebook, #science/rain, #living/notebook/rain, #workshop/fair), Fair testing (#workshop, #living/plants, #science/rain, #workshop/fair), Classifying living things (#living/notebook, #living/notebook/rain), Objects vs Materials (#workshop/mending), and Evaporation & the Water Cycle (#science, #science/window).",
+    "SAFETY & SPECIALIST FLAGS: mt_Pl-nsjYGZ3 (Heating & Cooling Changes) requires thermal/burn safety review before any hands-on prompt; mt_0sELh0MYWb (DNA & Genes) requires specialist genetics review per docs/six-act-strands.md (S2-VI). Note also Draft Spec 694 (#735) proposes a controlled two-saucer farm evaporation check (lid off vs. clear lid on) once reviewed."
+  ],
+  "rows": [
+    {
+      "topic_id": "mt_XirhnAB6Ye",
+      "name": "Asking scientific questions",
+      "place": null,
+      "character": "Dot and Pip",
+      "family": "S1-I",
+      "fit": 0,
+      "hard": [],
+      "soft": [
+        "mt_Hw70LI5xza",
+        "mt_S4G6GLKr1-",
+        "mt_f8n4txtLej",
+        "mt_klyw-tdlhP"
+      ],
+      "action": "No suitable walking-world player action: no stop invites the player to formulate scientific questions and decide whether observation, testing, or research best answers them.",
+      "reuse": "Unassigned. Question-formulation and inquiry-method choice are absent in /world/ today.",
+      "source": "dist/world/garden-book.mjs, dist/world/regatta.mjs, dist/world/mill.mjs, dist/world/marsh-scene.mjs, dist/world/content/valley.json, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could Dot’s field notebook start an investigation by sorting which valley questions need looking, testing, or checking an archive?"
+    },
+    {
+      "topic_id": "mt_Wa44s-f8Ws",
+      "name": "Simple tests and experiments",
+      "place": null,
+      "character": "Dot and Bobbin",
+      "family": "S1-I",
+      "fit": 0,
+      "hard": [
+        "mt_vJO5Bxk4z-"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: regatta.mjs tests preset wind pushes without asking the player to design a simple test and use recorded observations to answer a question.",
+      "reuse": "Unassigned. Guided simple-test inquiry is absent in /world/ (hard prerequisite mt_vJO5Bxk4z- Observing with simple equipment is triaged on main).",
+      "source": "dist/world/garden-book.mjs, dist/world/regatta.mjs, dist/world/mill.mjs, dist/world/marsh-scene.mjs, dist/world/content/valley.json, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could a Brook mill material-swap repair test two materials on the same plank job and ask what the result shows?"
+    },
+    {
+      "topic_id": "mt_ZFwPZaDJ0_",
+      "name": "Recording Data",
+      "place": null,
+      "character": "Dot",
+      "family": "S1-II",
+      "fit": 0,
+      "hard": [
+        "mt_Wa44s-f8Ws"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: garden-book.mjs reads Dot’s pre-recorded seasonal sparrow tables rather than having the player gather and record their own data into a table or tally chart (six Library rooms — #workshop, #living/plants, #living/notebook, #science/rain, #living/notebook/rain, #workshop/fair — hold scoped-practice references behind the Library door).",
+      "reuse": "Unassigned in /world/. Keep linked to Library #living/notebook and #workshop/fair until a walking-world player-recording log exists (hard prerequisite mt_Wa44s-f8Ws is unassigned).",
+      "source": "dist/world/garden-book.mjs, dist/world/regatta.mjs, dist/world/mill.mjs, dist/world/marsh-scene.mjs, dist/world/content/valley.json, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could a walking-world marsh waterline or farm saucer log let the player enter their own morning and afternoon observations into a table?"
+    },
+    {
+      "topic_id": "mt_qgb76wHN2X",
+      "name": "Fair testing",
+      "place": null,
+      "character": "Dot and Bobbin",
+      "family": "S1-III",
+      "fit": 0,
+      "hard": [
+        "mt_Wa44s-f8Ws"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop in /world/ asks the player to set up a controlled fair test changing exactly one variable at a time (Library #workshop, #living/plants, #science/rain, and #workshop/fair hold scoped-practice references behind the Library door).",
+      "reuse": "Unassigned in /world/. Keep linked to Library #workshop/fair (hard prerequisite mt_Wa44s-f8Ws is unassigned; note Draft Spec 694 #735 proposes a one-variable lid-on vs. lid-off saucer check).",
+      "source": "dist/world/garden-book.mjs, dist/world/regatta.mjs, dist/world/mill.mjs, dist/world/marsh-scene.mjs, dist/world/content/valley.json, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could Brook mill’s material repair or Dot’s two-saucer test bring explicit one-variable fair-test setup into /world/?"
+    },
+    {
+      "topic_id": "mt_nUnowllzaN",
+      "name": "Measuring accurately",
+      "place": null,
+      "character": "Dot and Bobbin",
+      "family": "S1-II",
+      "fit": 0,
+      "hard": [
+        "mt_vJO5Bxk4z-"
+      ],
+      "soft": [
+        "mt_NtJYlJdUe9"
+      ],
+      "action": "No suitable walking-world player action: no stop takes systematic standard-unit scientific measurements with thermometers, rulers, or data loggers.",
+      "reuse": "Unassigned. Standard scientific instrument measurement is absent in /world/ (hard prerequisite mt_vJO5Bxk4z- is triaged on main).",
+      "source": "dist/world/garden-book.mjs, dist/world/regatta.mjs, dist/world/mill.mjs, dist/world/marsh-scene.mjs, dist/world/content/valley.json, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could a farm porch thermometer and rain-gauge millimetre scale introduce systematic standard measurement in Act II-III?"
+    },
+    {
+      "topic_id": "mt_7IFpDVNsmt",
+      "name": "Classifying living things",
+      "place": null,
+      "character": "Dot",
+      "family": "S1-II",
+      "fit": 0,
+      "hard": [
+        "mt_ZFwPZaDJ0_",
+        "mt_nUnowllzaN"
+      ],
+      "soft": [
+        "mt_c29FaCTNsx"
+      ],
+      "action": "No suitable walking-world player action: Marble’s pinned description covers gathering, classifying, and presenting data in tables, bar charts, labelled diagrams, and keys (Library #living/notebook and #living/notebook/rain hold scoped-practice references behind the Library door).",
+      "reuse": "Unassigned in /world/. Keep linked to Library #living/notebook (hard prerequisites mt_ZFwPZaDJ0_ and mt_nUnowllzaN need support first).",
+      "source": "dist/world/garden-book.mjs, dist/world/regatta.mjs, dist/world/mill.mjs, dist/world/marsh-scene.mjs, dist/world/content/valley.json, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could Dot’s field notebook add a simple branching identification key for valley leaves or pond creatures?"
+    },
+    {
+      "topic_id": "mt_7VrR1GzhrN",
+      "name": "Drawing conclusions from evidence",
+      "place": null,
+      "character": "Dot and Lucie",
+      "family": "S1-III",
+      "fit": 0,
+      "hard": [
+        "mt_7IFpDVNsmt",
+        "mt_qgb76wHN2X"
+      ],
+      "soft": [
+        "mt_6eTZUwKQZr",
+        "mt_lIs10UMkPG"
+      ],
+      "action": "No suitable walking-world player action: no stop asks the player to report inquiry findings orally/in writing, draw conclusions from their own data, and suggest test improvements (oral reporting also needs a human listener).",
+      "reuse": "Unassigned. Inquiry conclusion-reporting and method critique are absent in /world/ (hard prerequisites mt_7IFpDVNsmt and mt_qgb76wHN2X are Library-only/unassigned).",
+      "source": "dist/world/garden-book.mjs, dist/world/regatta.mjs, dist/world/mill.mjs, dist/world/marsh-scene.mjs, dist/world/content/valley.json, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could an Act III-IV low-fields investigation ask which of two explanations survives a new observation and what to check next?"
+    },
+    {
+      "topic_id": "mt_5r47Pvstyn",
+      "name": "Objects vs Materials",
+      "place": null,
+      "character": "Bobbin",
+      "family": "S5-I",
+      "fit": 0,
+      "hard": [],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop in /world/ distinguishes an object from the material it is made of (Library #workshop/mending, dist/mending-shed-content.mjs, holds a scoped-practice reference behind the Library door).",
+      "reuse": "Unassigned in /world/. Keep linked to Library #workshop/mending.",
+      "source": "dist/world/garden-book.mjs, dist/world/regatta.mjs, dist/world/mill.mjs, dist/world/marsh-scene.mjs, dist/world/content/valley.json, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could Brook mill’s repair bench let the player test two different materials (wood vs. cloth/tin) for the same plank or roof patch?"
+    },
+    {
+      "topic_id": "mt_1JFUNQDwAJ",
+      "name": "States of Matter Vocabulary",
+      "place": null,
+      "character": "Bobbin and Dot",
+      "family": "S5-II",
+      "fit": 0,
+      "hard": [],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop classifies solids, liquids, and gases using observable property vocabulary (rigid, flows, keeps shape, fills container).",
+      "reuse": "Unassigned. States-of-matter vocabulary is absent in /world/.",
+      "source": "dist/world/garden-book.mjs, dist/world/regatta.mjs, dist/world/mill.mjs, dist/world/marsh-scene.mjs, dist/world/content/valley.json, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could a farm-and-cafe kitchen tray contrast solid ice/stone, liquid water, and air-filled bellows/steam using property cards?"
+    },
+    {
+      "topic_id": "mt_ahSqW_kK1b",
+      "name": "Changes & Separation Vocabulary",
+      "place": null,
+      "character": "Bobbin and Ember",
+      "family": "S5-II",
+      "fit": 0,
+      "hard": [],
+      "soft": [],
+      "action": "No suitable walking-world player action: cauldron-core.mjs brews fantasy potions without teaching scientific state-change and separation terms (dissolve, solution, evaporate, condense, melt, freeze, filter).",
+      "reuse": "Unassigned. Process vocabulary for changes of state and separation is absent in /world/ (keep fantasy potion brewing separate from real chemistry).",
+      "source": "dist/world/garden-book.mjs, dist/world/regatta.mjs, dist/world/mill.mjs, dist/world/marsh-scene.mjs, dist/world/content/valley.json, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could a non-magical kitchen/marsh bench introduce dissolving, filtering, melting, and evaporating vocabulary?"
+    },
+    {
+      "topic_id": "mt_htAYR-iCFF",
+      "name": "Drawing Particle Diagrams",
+      "place": null,
+      "character": "Bobbin and Lucie",
+      "family": "S5-III",
+      "fit": 0,
+      "hard": [],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop draws or interprets dot particle diagrams for solids, liquids, and gases.",
+      "reuse": "Unassigned. Particle-diagram representation fits an Act III-IV Library matter lab.",
+      "source": "dist/world/garden-book.mjs, dist/world/regatta.mjs, dist/world/mill.mjs, dist/world/marsh-scene.mjs, dist/world/content/valley.json, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Should particle diagrams live in a Library zoom-in matter model in Act III-IV?"
+    },
+    {
+      "topic_id": "mt_Pl-nsjYGZ3",
+      "name": "Heating & Cooling Changes",
+      "place": null,
+      "character": "Ember and Dot",
+      "family": "S5-II",
+      "fit": 0,
+      "hard": [
+        "mt_1JFUNQDwAJ",
+        "mt_htAYR-iCFF"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop observes heating/cooling state changes or measures melting/freezing/boiling temperatures in degrees Celsius. SAFETY-FLAGGED for thermal/burn safety review before any hands-on prompt.",
+      "reuse": "Unassigned. Heating/cooling state changes require thermal safety wording review (hard prerequisites mt_1JFUNQDwAJ and mt_htAYR-iCFF are unassigned). Treat the early encounter as exposure only. Describe the visible change now. Revisit the explanation after learning particle diagrams. Check the full hard chain before independent use (planned through Act III).",
+      "source": "dist/world/garden-book.mjs, dist/world/regatta.mjs, dist/world/mill.mjs, dist/world/marsh-scene.mjs, dist/world/content/valley.json, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Safety review required before any build: could a simulated winter ice-to-water thermometer check at the farm model melting/freezing at 0 C safely?"
+    },
+    {
+      "topic_id": "mt_Qkewo5M3_c",
+      "name": "Evaporation & the Water Cycle",
+      "place": null,
+      "character": "Dot",
+      "family": "S5-II",
+      "fit": 0,
+      "hard": [
+        "mt_Pl-nsjYGZ3",
+        "mt_ahSqW_kK1b"
+      ],
+      "soft": [
+        "mt_fhqVdj4BYr"
+      ],
+      "action": "No suitable walking-world player action: no stop in /world/ models evaporation and condensation in the water cycle or links evaporation rate to temperature (Library #science and #science/window, dist/cold-window-ui.mjs, hold explanation references behind the Library door).",
+      "reuse": "Unassigned in /world/. Keep linked to Library #science and #science/window (hard prerequisites mt_Pl-nsjYGZ3 and mt_ahSqW_kK1b are unassigned; note Draft Spec 694 #735 proposes a separate controlled two-saucer farm check). Treat the early encounter as exposure only. Track the water level first. Explain what happened to the water after working with particle diagrams. Check the full hard chain before independent use (planned through Act III).",
+      "source": "dist/world/garden-book.mjs, dist/world/regatta.mjs, dist/world/mill.mjs, dist/world/marsh-scene.mjs, dist/world/content/valley.json, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could pairing a controlled lid-off vs. lid-on farm saucer check with #science/window condensation cover evaporation and condensation, while adding a separate warm-vs-cool contrast for temperature’s effect on evaporation rate?"
+    },
+    {
+      "topic_id": "mt_0sELh0MYWb",
+      "name": "DNA & Genes",
+      "place": null,
+      "character": "Lucie",
+      "family": "S2-V",
+      "fit": 0,
+      "hard": [
+        "mt_6aJUzBYGNs"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop models DNA double-helix base pairing or genes coding for proteins. SPECIALIST-REVIEW-FLAGGED: specialist genetics pack per docs/six-act-strands.md (S2-VI).",
+      "reuse": "Unassigned. Molecular genetics belongs in a specialist-reviewed Act V-VI Library module (hard prerequisite mt_6aJUzBYGNs is unassigned).",
+      "source": "dist/world/garden-book.mjs, dist/world/regatta.mjs, dist/world/mill.mjs, dist/world/marsh-scene.mjs, dist/world/content/valley.json, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Should DNA & Genes remain an optional Act V-VI specialist-reviewed Library pack?"
+    }
+  ]
+}
