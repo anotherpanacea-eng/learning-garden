@@ -206,6 +206,9 @@ def test_earned_route_and_full_act3_arc(page, origin):
         page.locator('[data-act3-reading="short"]').tap()
         expect(page.locator('[data-act3-reading="short"]')).to_be_focused()
         expect(page.locator('#act3-page3-copy')).to_contain_text('Nuria names the writer: Hollis')
+        page.locator('#act3-tab-ending').tap()
+        expect(page.locator('#act-three-panel')).to_contain_text('She knows the handwriting.')
+        page.locator('#act3-tab-page3').tap()
         # Switching to 'original' updates both Page 3 and underlying Page 1 controls when panel closes.
         page.locator('[data-act3-reading="original"]').tap()
         expect(page.locator('#act3-page3-copy')).to_contain_text('Those need keeping too')

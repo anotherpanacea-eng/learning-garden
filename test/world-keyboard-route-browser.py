@@ -38,6 +38,8 @@ def route(browser, origin):
     context = browser.new_context(has_touch=True, service_workers='block', reduced_motion='reduce',
                                   viewport={'width': 1024, 'height': 768})
     context.add_init_script(TONES)
+    voice = runpy.run_path(str(Path(__file__).with_name('world-voice-browser.py')))
+    context.add_init_script(voice['PROBE'])
     errors = []
     context.on('weberror', lambda event: errors.append(str(event.error)))
     page = context.new_page()
@@ -106,11 +108,25 @@ def route(browser, origin):
     expect(mute).to_have_attribute('aria-pressed', 'true')
     assert page.locator('[data-mute-world][aria-pressed=false]').count() == 0
     farm['explore'](page)
+    page.locator('#hear-guide').press('Enter')
+    expect(page.locator('#voice-guide-status')).to_have_text('Sound is off.')
+    assert page.evaluate('!__tones && !__voiceProbe.starts.length && !__voiceProbe.spoken.length')
     mute.press('Enter')
     expect(mute).to_have_attribute('aria-pressed', 'false')
     page.reload()
     page.wait_for_function('() => window.__worldWalk?.()')
     expect(mute).to_have_attribute('aria-pressed', 'false')
+    assert farm['get_farms'](page) == saved
+    # Safari may deny access to the tab preference. In-memory controls still work.
+    page.add_init_script("""Object.defineProperty(window, 'sessionStorage', {
+      get() { throw new DOMException('Unavailable', 'SecurityError'); }
+    })""")
+    page.reload()
+    page.wait_for_function('() => window.__worldWalk?.()')
+    farm['explore'](page)
+    for state in ('true', 'false'):
+        mute.press('Enter')
+        expect(mute).to_have_attribute('aria-pressed', state)
     assert farm['get_farms'](page) == saved
     assert not errors, errors
     context.close()
