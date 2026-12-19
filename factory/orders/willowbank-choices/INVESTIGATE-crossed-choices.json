@@ -1,0 +1,39 @@
+{
+  "id": "INVESTIGATE-crossed-choices",
+  "type": "INVESTIGATE",
+  "tier": "A",
+  "batch": "willowbank-choices",
+  "inputs": {
+    "pins": {
+      "main": "21b35b7d603d1d9a01d2afd64b19013bc6761314",
+      "spec": "68f91fbfa7d1a37da4abfc489643be34aef0d135",
+      "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d",
+      "chooser": "5835d93acaf2160bb99bd4bdb6ef4913f1c3d054"
+    },
+    "seat": "Gemini Neon High",
+    "card": "LG-125",
+    "files": [
+      "docs/specs/696-choose-math-and-reading.md",
+      "factory/lesson-brief.md",
+      "docs/specs/666-learning-in-the-world.md",
+      "docs/specs/667-task-factory.md",
+      "test/world-journey-browser.py",
+      "test/world-first-visit-browser.py",
+      "test/world-farm-browser.py",
+      "test/world-story-upgrade-browser.py"
+    ],
+    "brief": "Spec 696, §3. Check the new standing review requirement against all three lessons. Prepare the nine cases using the spec now. Run them only on the combined build identified by Codex. Return the first falsifying example per route and distinguish observed behavior from predictions."
+  },
+  "output": "factory/out/investigate/crossed-choices.md with the build SHA, reproduction steps, results and open gaps.",
+  "checks": [
+    "Trace nine pairs and the two detailed crossed farms in §3, including offline switches. Exercise speech-independent entry, touch and keyboard.",
+    "In each toy challenge a plausible mistake and an alternate valid solution. Identify the decision that changes with depth and the story result shared by both routes.",
+    "Withhold clearance where either route, saved independence or evidence is missing. Check a future lesson proposal with only longer copy against the new rule. It must be returned."
+  ],
+  "accept": "Codex reproduces each result against the recorded integration head. Return failures to the named order with a minimal replay.",
+  "forbid": [
+    "Changing the game or treating a fixture as an observed player",
+    "Inferring ability, locking routes, telemetry or curriculum credit",
+    "Merging or deploying as part of this order"
+  ]
+}

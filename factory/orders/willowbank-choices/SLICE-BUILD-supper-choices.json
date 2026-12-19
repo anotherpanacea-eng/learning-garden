@@ -1,0 +1,40 @@
+{
+  "id": "SLICE-BUILD-supper-choices",
+  "type": "SLICE-BUILD",
+  "tier": "A",
+  "batch": "willowbank-choices",
+  "inputs": {
+    "pins": {
+      "main": "21b35b7d603d1d9a01d2afd64b19013bc6761314",
+      "spec": "68f91fbfa7d1a37da4abfc489643be34aef0d135",
+      "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d",
+      "chooser": "5835d93acaf2160bb99bd4bdb6ef4913f1c3d054"
+    },
+    "seat": "Claude Opus",
+    "card": "LG-124",
+    "files": [
+      "docs/specs/696-choose-math-and-reading.md",
+      "factory/lesson-brief.md",
+      "docs/specs/679b-puff-orders.md",
+      "dist/world/counter.mjs",
+      "dist/world/supper-core.mjs",
+      "dist/world/content/supper.json",
+      "test/world-counter-checks.mjs",
+      "test/world-counter-browser.py",
+      "test/world-first-page-browser.py"
+    ],
+    "brief": "Spec 696, §2 Ember. Offer single scoops, reversible grouping and a minimum whole-batch decision at the first welcome table and free counter. Keep the current six-puff offers. Preserve the actual sitting while the player investigates."
+  },
+  "output": "Supper-only PR with a worked example on a separate tray and tests for real table counts.",
+  "checks": [
+    "Deal by sight, group six by twos, then share six between two. A reader may keep full text during a supported share. Verify sound-off instructions.",
+    "Try two, three and four batches of six for seven guests needing two each. Show shortage, smallest sufficient plan and a larger valid plan. Account for leftovers. Try nine guests immediately, then again as a fresh problem after sleep without relying on a saved answer.",
+    "Switch modes with one occupied plate. Skip and return. Verify the original attempt, Next, one real bell per table, both supper orders and no double credit. Run counter and first-page suites."
+  ],
+  "accept": "One scoped build PR with tests. Follow the batch README and spec 696. Independent Codex clearance at final head before integration.",
+  "forbid": [
+    "Changing table totals or requiring a completed sample before the first meal",
+    "Inferring ability, locking routes, telemetry or curriculum credit",
+    "Merging or deploying as part of this order"
+  ]
+}
