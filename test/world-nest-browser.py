@@ -76,9 +76,12 @@ def play(page):
     expect(page.locator('#mute-world')).to_have_attribute('aria-pressed', 'true')
     field = page.locator('#nest-field')
     song = page.locator('#nest-song')
-    quiet = song.screenshot()
+    # Compare the canvas's own pixels: an element screenshot also catches Chrome re-rastering
+    # the CSS background behind it, which can differ between two shots of an unchanged canvas.
+    pixels = lambda: song.evaluate('canvas => canvas.toDataURL()')
+    quiet = pixels()
     field.tap()
-    hello = song.screenshot()
+    hello = pixels()
     assert hello != quiet, 'a tap needs a visible answer even in silence'
 
     cdp = page.context.new_cdp_session(page)
@@ -92,12 +95,12 @@ def play(page):
 
     arc = [(.16, .78), (.34, .45), (.5, .2), (.66, .45), (.84, .78)]
     trace(arc)
-    answer = song.screenshot()
+    answer = pixels()
     assert answer != hello
     trace(arc[:3], 'touchCancel')
-    assert song.screenshot() == answer, 'cancelling a stroke must not send a call'
+    assert pixels() == answer, 'cancelling a stroke must not send a call'
     trace([(.5, .65), (.5, .35), (.5, -.04)])
-    assert song.screenshot() == answer, 'a slipped stroke must not send a call'
+    assert pixels() == answer, 'a slipped stroke must not send a call'
     # Three deliberate notes should not turn into a nine-note scale on the way back.
     nest.get_by_role('button', name='Mute world sounds').tap()
     page.evaluate("""() => {
@@ -119,7 +122,7 @@ def play(page):
     assert page.evaluate('heard') == [294, 494, 294] * 2
 
     tap(page, 'Ember’s hum')
-    assert song.screenshot() != answer
+    assert pixels() != answer
     for pitch in ('High', 'Low'):
         page.get_by_role('button', name=pitch + ' hum', exact=True).press('Enter')
         expect(reply).to_contain_text(re.compile(pitch, re.I))
