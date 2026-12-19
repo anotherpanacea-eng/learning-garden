@@ -1,0 +1,240 @@
+{
+  "order": "TOPIC-TRIAGE-s6-energy-1",
+  "fleet": "LG-100",
+  "pins": {
+    "main": "41d90bbba669d38938bc3ff12a79d2aacab2fc6a",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "review": "Neon High Wave 4 triage pass revised after Codex Astra 6.3 review. Candidate homes only. Safety-flagged topics require separate authoritative source review. Hard edges need established instructional support before any coverage claim.",
+  "fit": "0 close reuse, 0 partial fit, 13 unassigned. Family is an authoring suggestion.",
+  "open_questions": [
+    "Brook mill (valley.json) currently links outward to Library #mill/energy (\"The Mill’s Energy Book\") while its walking-world toy (mill.mjs) measures plank spans: which S6 energy-transfer mechanics should eventually live inside the walking world vs. stay in #mill/energy?",
+    "Quantitative work, efficiency, and power (S6-V) require M4 formula substitution/rearrangement and elapsed-time measurement (as Library watts-desk-ui.mjs already notes)."
+  ],
+  "rows": [
+    {
+      "topic_id": "mt_iGSfQg3g5c",
+      "name": "Sunlight warms things up",
+      "place": null,
+      "character": "Dot and Pip",
+      "family": "S6-I",
+      "fit": 0,
+      "hard": [],
+      "soft": [
+        "mt_go5i87u2b9"
+      ],
+      "action": "No suitable walking-world player action: no stop compares warming of surfaces or water in direct sunlight versus shade. SAFETY-FLAGGED for sun-safety wording (never stare at the sun).",
+      "reuse": "Unassigned. Sunlight warming observations are absent in /world/.",
+      "source": "dist/world/mill.mjs, dist/world/regatta.mjs, dist/world/storm-window.mjs, dist/world/content/valley.json, curriculum/topic-coverage.csv",
+      "question": "Could Dot’s farm sill compare a sunlit stone vs. shaded stone warming beside a sun-safe note in Act I-II?"
+    },
+    {
+      "topic_id": "mt_2agkUcdah9",
+      "name": "Building shade from the sun",
+      "place": null,
+      "character": "Pip and Dot",
+      "family": "S6-I",
+      "fit": 0,
+      "hard": [
+        "mt_iGSfQg3g5c"
+      ],
+      "soft": [
+        "mt_hi8cVycbwn"
+      ],
+      "action": "No suitable walking-world player action: no world toy lets the player design and test a shade canopy to keep a surface or seedlings cooler in sunlight. SAFETY-FLAGGED for sun-safety wording (never stare at the sun; outdoor sun/UV protection).",
+      "reuse": "Unassigned. Shade-structure engineering is absent in /world/ (hard prerequisite Sunlight warms things up needs support first).",
+      "source": "dist/world/mill.mjs, dist/world/regatta.mjs, dist/world/storm-window.mjs, dist/world/content/valley.json, curriculum/topic-coverage.csv",
+      "question": "Safety review required before any build: could Pip test different cloth/leaf shade covers over a seedling tray at the farm alongside explicit sun-safety wording?"
+    },
+    {
+      "topic_id": "mt_akBotspaf2",
+      "name": "Naming types of energy",
+      "place": null,
+      "character": "Bobbin and Lucie",
+      "family": "S6-II",
+      "fit": 0,
+      "hard": [],
+      "soft": [],
+      "action": "No suitable walking-world player action: mill.mjs does not introduce energy vocabulary inside /world/ (valley.json links mill outward to Library #mill/energy behind the Library door).",
+      "reuse": "Unassigned in /world/. Energy-type vocabulary sits outside the walking world today.",
+      "source": "dist/world/mill.mjs, dist/world/regatta.mjs, dist/world/storm-window.mjs, dist/world/content/valley.json, curriculum/topic-coverage.csv",
+      "question": "Should Brook mill pair its waterwheel visual with an interactive energy-naming card linking to Library #mill/energy?"
+    },
+    {
+      "topic_id": "mt_2Um22lTBZV",
+      "name": "Speed and energy",
+      "place": null,
+      "character": "Rabbit and Bobbin",
+      "family": "S6-III",
+      "fit": 0,
+      "hard": [
+        "mt_B3W5EfimJw",
+        "mt_akBotspaf2"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: regatta.mjs varies push strength and boat speed visually without introducing kinetic energy or linking greater speed to greater energy.",
+      "reuse": "Unassigned. Relating speed to energy is absent in /world/ (hard prerequisites Pushes & Pulls [partial] and Naming types of energy [unassigned] need fuller support).",
+      "source": "dist/world/mill.mjs, dist/world/regatta.mjs, dist/world/storm-window.mjs, dist/world/content/valley.json, curriculum/topic-coverage.csv",
+      "question": "Could a Brook mill rolling-ball track show a faster ball pushing a block farther down the lane to connect speed with energy?"
+    },
+    {
+      "topic_id": "mt_1MLi55bPnt",
+      "name": "What happens when things collide",
+      "place": null,
+      "character": "Bobbin and Rabbit",
+      "family": "S6-III",
+      "fit": 0,
+      "hard": [
+        "mt_2Um22lTBZV"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no world toy lets the player predict and observe changes in motion, sound, or warmth when two objects collide.",
+      "reuse": "Unassigned. Collision energy transfer is absent in /world/ (hard prerequisite Speed and energy needs support first).",
+      "source": "dist/world/mill.mjs, dist/world/regatta.mjs, dist/world/storm-window.mjs, dist/world/content/valley.json, curriculum/topic-coverage.csv",
+      "question": "Could an Act III Brook mill marble-or-cart collision track let players vary launch speed and observe impact transfer?"
+    },
+    {
+      "topic_id": "mt_X_aDUBh-HF",
+      "name": "How energy travels around",
+      "place": null,
+      "character": "Bobbin and Wick",
+      "family": "S6-III",
+      "fit": 0,
+      "hard": [
+        "mt_DA7-JYRvtP",
+        "mt_akBotspaf2"
+      ],
+      "soft": [
+        "mt_4i-FKXDDXh",
+        "mt_VBl1T1sFCM"
+      ],
+      "action": "No suitable walking-world player action: no world activity asks the player to trace or evidence energy moving from place to place by sound, light, heat, and electric current.",
+      "reuse": "Unassigned. Multi-pathway energy transfer is absent in /world/ (hard prerequisites Building a simple circuit and Naming types of energy need support first).",
+      "source": "dist/world/mill.mjs, dist/world/regatta.mjs, dist/world/storm-window.mjs, dist/world/content/valley.json, curriculum/topic-coverage.csv",
+      "question": "Could Brook mill trace one lantern-and-wheel chain across light, sound, warmth, and electrical pathways in Act III?"
+    },
+    {
+      "topic_id": "mt_K1-HopEJAB",
+      "name": "Building an energy-converting device",
+      "place": null,
+      "character": "Bobbin",
+      "family": "S6-III",
+      "fit": 0,
+      "hard": [
+        "mt_X_aDUBh-HF"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no world toy lets the player design, test, and refine a device converting energy from one form to another.",
+      "reuse": "Unassigned. Energy-converter engineering is absent in /world/ (hard prerequisite How energy travels around needs support first).",
+      "source": "dist/world/mill.mjs, dist/world/regatta.mjs, dist/world/storm-window.mjs, dist/world/content/valley.json, curriculum/topic-coverage.csv",
+      "question": "Could an Act III Brook mill waterwheel-to-bell or windmill-to-lantern build let players test and refine energy conversion?"
+    },
+    {
+      "topic_id": "mt_Jvg_r4yWaY",
+      "name": "Energy stores and transfers",
+      "place": null,
+      "character": "Bobbin",
+      "family": "S6-III",
+      "fit": 0,
+      "hard": [
+        "mt_2Um22lTBZV",
+        "mt_X_aDUBh-HF",
+        "mt_akBotspaf2"
+      ],
+      "soft": [
+        "mt_EQQWKz03P8"
+      ],
+      "action": "No suitable walking-world player action: energy stores and transfer pathways are not modelled inside /world/ (Library #mill/energy sits behind the Library door).",
+      "reuse": "Unassigned in /world/. Keep linked to Library #mill/energy until a walking-world store-and-pathway model is authored (all three hard prerequisites need support first).",
+      "source": "dist/world/mill.mjs, dist/world/regatta.mjs, dist/world/storm-window.mjs, dist/world/content/valley.json, curriculum/topic-coverage.csv",
+      "question": "Should Brook mill host a walking-world waterwheel-store diagram synchronized with Library #mill/energy in Act III?"
+    },
+    {
+      "topic_id": "mt_68pIoiiG4g",
+      "name": "Energy can't be created or destroyed",
+      "place": null,
+      "character": "Bobbin",
+      "family": "S6-IV",
+      "fit": 0,
+      "hard": [
+        "mt_Jvg_r4yWaY",
+        "mt_akBotspaf2"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: energy conservation and thermal dissipation to surroundings are not exercised inside /world/ (Library #mill/energy sits behind the Library door).",
+      "reuse": "Unassigned in /world/. Conservation of energy needs explicit total-input vs. useful-plus-dissipated tracking (hard prerequisites Energy stores and transfers and Naming types of energy needed first).",
+      "source": "dist/world/mill.mjs, dist/world/regatta.mjs, dist/world/storm-window.mjs, dist/world/content/valley.json, curriculum/topic-coverage.csv",
+      "question": "Could an Act IV Brook mill energy ledger track useful grinding output plus friction warmth summing to the same total?"
+    },
+    {
+      "topic_id": "mt_ySnOkVIu22",
+      "name": "Conduction, convection, and radiation",
+      "place": null,
+      "character": "Bobbin and Dot",
+      "family": "S6-V",
+      "fit": 0,
+      "hard": [
+        "mt_Jvg_r4yWaY"
+      ],
+      "soft": [
+        "mt_b6kZgqolEd"
+      ],
+      "action": "No suitable walking-world player action: conduction, convection, and radiation are absent in /world/. SAFETY-FLAGGED for thermal/burn safety review before any hot-object or kitchen prompt.",
+      "reuse": "Unassigned. Heat-transfer mechanisms are absent in /world/ (hard prerequisite Energy stores and transfers needs support first).",
+      "source": "dist/world/mill.mjs, dist/world/regatta.mjs, dist/world/storm-window.mjs, dist/world/content/valley.json, curriculum/topic-coverage.csv",
+      "question": "Safety review required before any build: could an Act V café/hearth diagram contrast metal spoon conduction, rising warm air, and hearth radiation without unsafe kitchen prompts?"
+    },
+    {
+      "topic_id": "mt_JyfLtl_nhw",
+      "name": "Efficiency, Sankey diagrams, and work done",
+      "place": null,
+      "character": "Bobbin",
+      "family": "S6-V",
+      "fit": 0,
+      "hard": [
+        "mt_68pIoiiG4g"
+      ],
+      "soft": [
+        "mt_AiWlJfvC3O",
+        "mt_PNSyfH56eQ"
+      ],
+      "action": "No suitable walking-world player action: work = force x distance, efficiency ratios, and Sankey diagrams are absent inside /world/ (Library #workshop/lift and #mill/energy sit behind the Library door).",
+      "reuse": "Unassigned in /world/. Requires Energy can’t be created or destroyed plus M4 formula substitution/rearrangement support.",
+      "source": "dist/world/mill.mjs, dist/world/regatta.mjs, dist/world/storm-window.mjs, dist/world/content/valley.json, curriculum/topic-coverage.csv",
+      "question": "Should quantitative work done and Sankey efficiency stay linked to Library #workshop/lift and #mill/energy until Act V?"
+    },
+    {
+      "topic_id": "mt_ckpA3oZQ44",
+      "name": "Power: watts and energy per second",
+      "place": null,
+      "character": "Bobbin",
+      "family": "S6-V",
+      "fit": 0,
+      "hard": [
+        "mt_68pIoiiG4g"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: power = energy / time in watts is absent inside /world/ (Library #mill/energy / watts-desk-ui.mjs sits behind the Library door).",
+      "reuse": "Unassigned in /world/. Requires elapsed-time measurement and M4 formula support alongside Energy can’t be created or destroyed.",
+      "source": "dist/world/mill.mjs, dist/world/regatta.mjs, dist/world/storm-window.mjs, dist/world/content/valley.json, curriculum/topic-coverage.csv",
+      "question": "Should Watts Desk stay in Library #mill/energy or surface a timed mill-hoist trial in Act V?"
+    },
+    {
+      "topic_id": "mt_w2A8D76ymp",
+      "name": "Renewable vs non-renewable energy",
+      "place": null,
+      "character": "Bobbin and Dot",
+      "family": "S6-V",
+      "fit": 0,
+      "hard": [],
+      "soft": [
+        "mt_Jvg_r4yWaY",
+        "mt_mTpV-0rtkO"
+      ],
+      "action": "No suitable walking-world player action: no world activity compares renewable resources (wind, solar, hydro, biomass) against finite non-renewable resources and their environmental trade-offs.",
+      "reuse": "Unassigned. Energy-resource comparison is absent in /world/.",
+      "source": "dist/world/mill.mjs, dist/world/regatta.mjs, dist/world/storm-window.mjs, dist/world/content/valley.json, curriculum/topic-coverage.csv",
+      "question": "Could an Act V valley power-planning board compare Brook mill’s waterwheel, hilltop wind, solar, and coal trade-offs?"
+    }
+  ]
+}

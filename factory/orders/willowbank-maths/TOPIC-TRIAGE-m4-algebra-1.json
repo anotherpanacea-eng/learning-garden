@@ -1,0 +1,48 @@
+{
+  "id": "TOPIC-TRIAGE-m4-algebra-1",
+  "type": "TOPIC-TRIAGE",
+  "tier": "A",
+  "batch": "willowbank-maths",
+  "inputs": {
+    "pins": {
+      "main": "41d90bbba669d38938bc3ff12a79d2aacab2fc6a",
+      "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+    },
+    "files": [
+      "curriculum/six-act-topic-plan.csv",
+      "curriculum/marble/dependencies.json",
+      "factory/lesson-brief.md",
+      "dist/world/ribbon-core.mjs",
+      "dist/world/ribbon-box-core.mjs",
+      "dist/world/clockwork-core.mjs",
+      "dist/world/mill-core.mjs",
+      "dist/world/content/valley.json"
+    ],
+    "topic_ids": [
+      "mt_gu0NPDvlhY",
+      "mt_hBZwbst0ow",
+      "mt_fxPtngwUfz",
+      "mt_yXO7lQ9Yn7",
+      "mt_Jvg8X0N5u0",
+      "mt_i9rJbuFO3p",
+      "mt_KwdjWEmMNo",
+      "mt_g_fkAqmz72",
+      "mt_vHzVa3SURC",
+      "mt_nNNVrLqPW3",
+      "mt_FX4a2Q8XXN",
+      "mt_uESbzWCZIq"
+    ],
+    "seat": "Neon High",
+    "brief": "Triage the first 12 untriaged Algebra (M4) topics — systematic listing, sequences, simple formulae, notation, substitution, and algebraic expression manipulation — against Willowbank at pinned main."
+  },
+  "output": "factory/out/topic-triage/m4-algebra-1.json",
+  "checks": [
+    "Match topic names and direct hard/soft edges to the pinned Marble source.",
+    "Distinguish repeating colour patterns and concrete card steps from symbolic algebra; leave unsupported topics unassigned."
+  ],
+  "accept": "LG-100 candidate routes only. Cite observable walking-world player action, missing evidence, safety/prerequisite flags, and a plausible return. Leave unsupported topics unassigned.",
+  "forbid": [
+    "Counting repeating colour patterns or concrete plank lengths as symbolic algebra",
+    "New save fields, scoring, credit or atlas edits"
+  ]
+}

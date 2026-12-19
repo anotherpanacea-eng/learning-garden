@@ -1,0 +1,48 @@
+{
+  "id": "TOPIC-TRIAGE-s6-energy-2",
+  "type": "TOPIC-TRIAGE",
+  "tier": "A",
+  "batch": "willowbank-science",
+  "inputs": {
+    "pins": {
+      "main": "41d90bbba669d38938bc3ff12a79d2aacab2fc6a",
+      "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+    },
+    "files": [
+      "curriculum/six-act-topic-plan.csv",
+      "curriculum/marble/dependencies.json",
+      "factory/lesson-brief.md",
+      "dist/world/mill.mjs",
+      "dist/world/content/valley.json",
+      "curriculum/topic-coverage.csv",
+      "docs/six-act-strands.md"
+    ],
+    "topic_ids": [
+      "mt_NzCNuABT3E",
+      "mt_DA7-JYRvtP",
+      "mt_NNNbPccwB4",
+      "mt_Hah24nbToi",
+      "mt_d-EKO-pKkP",
+      "mt_vFT_GbkP9m",
+      "mt_NzNLYDb9CZ",
+      "mt_loYPGHJ8lm",
+      "mt_2_YoprauaJ",
+      "mt_2bnXrfS4Iq",
+      "mt_-QY08-88rw",
+      "mt_H3ZDK0EYNV",
+      "mt_loEMaQ8kFA"
+    ],
+    "seat": "Neon High",
+    "brief": "Triage the remaining 13 untriaged Energy (S6) topics — electrical circuits, switches, conductors/insulators, brightness/voltage, circuit diagrams, static electricity, current/voltage, Ohm law, and series vs parallel — completing Energy (28/28) and bringing S6 to 57/80 against pinned main (with the remaining 23 Waves, Light & Sound topics covered by Wave 3 / #2129)."
+  },
+  "output": "factory/out/topic-triage/s6-energy-2.json",
+  "checks": [
+    "Match topic names and direct hard/soft edges to the pinned Marble source.",
+    "Distinguish Library rooms (#workshop/lantern, #workshop/switch-table) from walking-world interactions; flag electrical safety boundaries and the M4 Ohm-law bridge."
+  ],
+  "accept": "LG-100 candidate routes only. Cite observable walking-world player action, missing evidence, safety/prerequisite flags, and a plausible return. Leave unsupported topics unassigned.",
+  "forbid": [
+    "Claiming Library #workshop/lantern or #workshop/switch-table counts as a live walking-world circuit encounter",
+    "New save fields, scoring, credit or atlas edits"
+  ]
+}

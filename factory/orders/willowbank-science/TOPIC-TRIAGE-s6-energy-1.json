@@ -1,0 +1,49 @@
+{
+  "id": "TOPIC-TRIAGE-s6-energy-1",
+  "type": "TOPIC-TRIAGE",
+  "tier": "A",
+  "batch": "willowbank-science",
+  "inputs": {
+    "pins": {
+      "main": "41d90bbba669d38938bc3ff12a79d2aacab2fc6a",
+      "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+    },
+    "files": [
+      "curriculum/six-act-topic-plan.csv",
+      "curriculum/marble/dependencies.json",
+      "factory/lesson-brief.md",
+      "dist/world/mill.mjs",
+      "dist/world/regatta.mjs",
+      "dist/world/storm-window.mjs",
+      "dist/world/content/valley.json",
+      "docs/six-act-strands.md"
+    ],
+    "topic_ids": [
+      "mt_iGSfQg3g5c",
+      "mt_2agkUcdah9",
+      "mt_akBotspaf2",
+      "mt_2Um22lTBZV",
+      "mt_1MLi55bPnt",
+      "mt_X_aDUBh-HF",
+      "mt_K1-HopEJAB",
+      "mt_Jvg_r4yWaY",
+      "mt_68pIoiiG4g",
+      "mt_ySnOkVIu22",
+      "mt_JyfLtl_nhw",
+      "mt_ckpA3oZQ44",
+      "mt_w2A8D76ymp"
+    ],
+    "seat": "Neon High",
+    "brief": "Triage the first 13 untriaged Energy (S6) topics — sunlight warming, shade design, speed/collisions, energy vocabulary, stores/transfers, conservation, heat transfer, efficiency/work, power, and renewables — against Willowbank at pinned main."
+  },
+  "output": "factory/out/topic-triage/s6-energy-1.json",
+  "checks": [
+    "Match topic names and direct hard/soft edges to the pinned Marble source.",
+    "Distinguish Library links (#mill/energy, #workshop/lift) from live walking-world interactions; flag heat/sun safety and M4 formula bridges."
+  ],
+  "accept": "LG-100 candidate routes only. Cite observable walking-world player action, missing evidence, safety/prerequisite flags, and a plausible return. Leave unsupported topics unassigned.",
+  "forbid": [
+    "Claiming valley.json link to Library #mill/energy or regatta boat animation constitutes a walking-world energy lesson",
+    "New save fields, scoring, credit or atlas edits"
+  ]
+}
