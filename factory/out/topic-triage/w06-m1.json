@@ -1,0 +1,357 @@
+{
+  "order": "TOPIC-TRIAGE-w06-m1",
+  "fleet": "LG-103",
+  "pins": {
+    "main": "97e1a0ce87b039a7d97110b8d0218e3658389365",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "review": "Neon High LG-103 Wave 6 Mathematics triage pass revised after Codex Astra 6.3 review. Candidate homes only. World fit, Library references, and human-listened explanation kept distinct. Hard chains traced against main (97e1a0ce), Wave 4 (#738), Wave 5 (#739), and Wave 6 English (#740).",
+  "fit": "0 close reuse, 2 partial fit, 18 unassigned. Family is an authoring suggestion.",
+  "open_questions": [
+    "Two partial fits (fit: 1) are live at farm via Pip’s water jug (dist/world/jug-core.mjs pour/pairs + content/jug.json): mt_VgOePicFYK (Fraction Addition Concepts) and mt_-V7EnqU7gG (Adding fractions with related denominators such as 2/8 + 3/4 = 1 or 1/3 + 2/3 = 1). Subtraction, mixed sums beyond 1 whole, and symbolic equations remain gaps.",
+    "All decimal and percentage topics (14 rows) are absent in /world/ at 97e1a0ce. Behind the Library door, #cafe/fractions (fraction-trail-ui.mjs) and #numbers/hundredths (hundredths-ui.mjs) hold scoped-practice references for mt_NoB20kVa4w and mt_TqDq6jyOmL.",
+    "Candidate follow-on for LG-104: empty part of Pip’s jug and ask the player to reconstruct the missing pour so fraction joining also exercises inverse/subtraction reasoning."
+  ],
+  "rows": [
+    {
+      "topic_id": "mt_Xp-rj46S2w",
+      "name": "Splitting shapes into equal parts (age 7+)",
+      "place": null,
+      "character": "Pip and Ember",
+      "family": "M3-I",
+      "fit": 0,
+      "hard": [
+        "mt_hyvHv2BCwb",
+        "mt_xACS3rWWDp"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: jug-core.mjs uses pre-marked vertical liquid scales rather than partitioning circles and rectangles into halves, thirds, and fourths or showing equal shares of identical wholes with different shapes.",
+      "reuse": "Unassigned. Geometric shape partitioning into equal shares is absent in /world/ today. Treat the early encounter as exposure only. Fold paper with a guide. Return to equal shares on a new shape after subdividing the same whole. Check the full hard chain before independent use (planned through Act II).",
+      "source": "dist/world/jug.mjs, dist/world/jug-core.mjs, dist/world/content/jug.json, dist/world/birthday-core.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could an Act I-II cafe pie or farm-bed partition board let the player cut identical squares/circles into equal halves, thirds, or quarters in two different shapes?"
+    },
+    {
+      "topic_id": "mt_NoB20kVa4w",
+      "name": "Fractions on a number line (age 8+)",
+      "place": null,
+      "character": "Pip and Dot",
+      "family": "M3-II",
+      "fit": 0,
+      "hard": [
+        "mt_Kr3IyA6m-O",
+        "mt_ndGqFPWyen"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: jug.mjs shows vertical cylinder marks rather than partitioning a 0-to-1 horizontal number line into b equal intervals to mark a/b (Library #cafe/fractions, dist/fraction-trail-ui.mjs, holds a scoped-practice reference behind the Library door).",
+      "reuse": "Unassigned in /world/. Keep linked to Library #cafe/fractions.",
+      "source": "dist/world/jug.mjs, dist/world/jug-core.mjs, dist/world/content/jug.json, dist/world/birthday-core.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could Brook mill’s ruler or a trail-marker bar extend 0-to-1 partitioning into /world/ in Act II?"
+    },
+    {
+      "topic_id": "mt_YzM5goBctT",
+      "name": "Tenths",
+      "place": null,
+      "character": "Pip and Dot",
+      "family": "M3-II",
+      "fit": 0,
+      "hard": [
+        "mt_cFltwUQi-d"
+      ],
+      "soft": [
+        "mt_nvdpxAJTBG"
+      ],
+      "action": "No suitable walking-world player action: jug-core.mjs works on a 12-unit scale (halves, thirds, quarters, sixths, eighths) with no tenths partition or counting up/down in tenths.",
+      "reuse": "Unassigned. Tenths partitioning and dividing by 10 are absent in /world/.",
+      "source": "dist/world/jug.mjs, dist/world/jug-core.mjs, dist/world/content/jug.json, dist/world/birthday-core.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could a 10-mark measuring glass at the cafe or farm introduce counting up and down in tenths?"
+    },
+    {
+      "topic_id": "mt_W17Kbwm0-u",
+      "name": "Decimal & Percent Notation",
+      "place": null,
+      "character": "Lucie and Bobbin",
+      "family": "M3-III",
+      "fit": 0,
+      "hard": [],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop uses decimal points, tenths/hundredths/thousandths notation, or the % symbol.",
+      "reuse": "Unassigned. Decimal and percentage notation is absent in /world/.",
+      "source": "dist/world/jug.mjs, dist/world/jug-core.mjs, dist/world/content/jug.json, dist/world/birthday-core.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Should Act III market/archive price and rainfall slips introduce decimal and percentage notation together?"
+    },
+    {
+      "topic_id": "mt_doX1BhmFgk",
+      "name": "Tenths (age 8+)",
+      "place": null,
+      "character": "Pip and Bobbin",
+      "family": "M3-II",
+      "fit": 0,
+      "hard": [
+        "mt_YzM5goBctT"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: Marble’s pinned description covers counting up and down in hundredths and dividing tenths by 10; no hundredths scale exists in /world/.",
+      "reuse": "Unassigned. Hundredths counting and partitioning are absent in /world/ (hard prerequisite mt_YzM5goBctT is unassigned).",
+      "source": "dist/world/jug.mjs, dist/world/jug-core.mjs, dist/world/content/jug.json, dist/world/birthday-core.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could a 100-square seed tray or Library #numbers/hundredths bridge tenths into hundredths?"
+    },
+    {
+      "topic_id": "mt_TqDq6jyOmL",
+      "name": "Decimal equivalents of tenths and hundredths",
+      "place": null,
+      "character": "Pip and Bobbin",
+      "family": "M3-II",
+      "fit": 0,
+      "hard": [
+        "mt_W17Kbwm0-u",
+        "mt_doX1BhmFgk"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop in /world/ matches tenths or hundredths fractions to decimal equivalents (Library #numbers/hundredths, dist/hundredths-ui.mjs, holds a scoped-practice reference behind the Library door).",
+      "reuse": "Unassigned in /world/. Keep linked to Library #numbers/hundredths (hard prerequisites mt_W17Kbwm0-u and mt_doX1BhmFgk are unassigned). Treat the early encounter as exposure only. Shade tenths first. Translate between labels after introducing decimal notation. Check the full hard chain before independent use (planned through Act III).",
+      "source": "dist/world/jug.mjs, dist/world/jug-core.mjs, dist/world/content/jug.json, dist/world/birthday-core.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Should decimal-fraction equivalence for tenths and hundredths stay linked to #numbers/hundredths until Act III decimals land in /world/?"
+    },
+    {
+      "topic_id": "mt_NaqEP8xDhZ",
+      "name": "Converting tenths to hundredths",
+      "place": null,
+      "character": "Bobbin",
+      "family": "M3-III",
+      "fit": 0,
+      "hard": [
+        "mt_doX1BhmFgk",
+        "mt_ebPelt-qAl"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop converts tenths to hundredths to add mixed tenths and hundredths fractions.",
+      "reuse": "Unassigned. Converting tenths to hundredths for addition is absent in /world/ (hard prerequisite mt_doX1BhmFgk is unassigned).",
+      "source": "dist/world/jug.mjs, dist/world/jug-core.mjs, dist/world/content/jug.json, dist/world/birthday-core.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could a 100-tile seed-or-tile tray pair 3 strips of ten (3/10) with 4 single tiles (4/100) to make 34/100?"
+    },
+    {
+      "topic_id": "mt_Vi4Vo5xs_g",
+      "name": "Decimals for Tenths & Hundredths",
+      "place": null,
+      "character": "Bobbin",
+      "family": "M3-III",
+      "fit": 0,
+      "hard": [
+        "mt_NaqEP8xDhZ",
+        "mt_TqDq6jyOmL",
+        "mt_W17Kbwm0-u"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop reads and writes decimal numbers as fractions with denominators 10 or 100.",
+      "reuse": "Unassigned. Decimal-to-fraction conversion for tenths/hundredths is absent in /world/ (hard prerequisite mt_TqDq6jyOmL is Library-only).",
+      "source": "dist/world/jug.mjs, dist/world/jug-core.mjs, dist/world/content/jug.json, dist/world/birthday-core.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could market metric weights or rain gauges translate between 0.62 and 62/100 in Act III?"
+    },
+    {
+      "topic_id": "mt_09sySPqM9Z",
+      "name": "Understanding fractions (age 9+)",
+      "place": null,
+      "character": "Pip",
+      "family": "M3-II",
+      "fit": 0,
+      "hard": [
+        "mt_ndGqFPWyen"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: jug.mjs pours whole pre-filled orders rather than building a/b step by step as a repeated sum of unit fractions 1/b + 1/b + ... (e.g. 3/5 = 1/5 + 1/5 + 1/5).",
+      "reuse": "Unassigned. Unit-fraction iteration/decomposition notation is absent in /world/ (hard prerequisite mt_ndGqFPWyen Fractions of a whole is triaged on main).",
+      "source": "dist/world/jug.mjs, dist/world/jug-core.mjs, dist/world/content/jug.json, dist/world/birthday-core.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could Pip’s jug offer a single-mark ladle so the player builds 3/4 as three separate 1/4 pours?"
+    },
+    {
+      "topic_id": "mt_kDMKJ5Ztt6",
+      "name": "Dividing by 10 and 100",
+      "place": null,
+      "character": "Bobbin",
+      "family": "M3-III",
+      "fit": 0,
+      "hard": [
+        "mt_TqDq6jyOmL",
+        "mt_doX1BhmFgk"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop divides one- or two-digit numbers by 10 and 100 to inspect ones, tenths, and hundredths digit shifts.",
+      "reuse": "Unassigned. Decimal place-value division by 10 and 100 is absent in /world/ (hard prerequisite mt_doX1BhmFgk is unassigned).",
+      "source": "dist/world/jug.mjs, dist/world/jug-core.mjs, dist/world/content/jug.json, dist/world/birthday-core.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could a Brook mill scale ledger show dividing 24 units by 10 and 100 shifting digits into tenths and hundredths?"
+    },
+    {
+      "topic_id": "mt_TgHxujL81r",
+      "name": "Multiplying fractions",
+      "place": null,
+      "character": "Pip and Ember",
+      "family": "M3-IV",
+      "fit": 0,
+      "hard": [
+        "mt_09sySPqM9Z"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: birthday-core.mjs scales whole mL recipes (100/150 mL) and jug-core.mjs combines two fixed orders without multiplying proper fractions or mixed numbers by whole numbers.",
+      "reuse": "Unassigned. Multiplying fractions by whole numbers is absent in /world/ (hard prerequisite mt_09sySPqM9Z is unassigned).",
+      "source": "dist/world/jug.mjs, dist/world/jug-core.mjs, dist/world/content/jug.json, dist/world/birthday-core.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could a cafe baking batch scale 2/5-cup measures across 3 trays into 6/5 = 1 and 1/5 cups in Act IV?"
+    },
+    {
+      "topic_id": "mt_ZM9mhHsyYZ",
+      "name": "Understanding Percentages",
+      "place": null,
+      "character": "Bobbin and Dot",
+      "family": "M3-III",
+      "fit": 0,
+      "hard": [
+        "mt_Vi4Vo5xs_g",
+        "mt_W17Kbwm0-u"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop introduces the % symbol as parts per hundred or converts percentages to /100 fractions and decimals.",
+      "reuse": "Unassigned. Percentage concepts are absent in /world/ (hard prerequisites mt_Vi4Vo5xs_g and mt_W17Kbwm0-u are unassigned).",
+      "source": "dist/world/jug.mjs, dist/world/jug-core.mjs, dist/world/content/jug.json, dist/world/birthday-core.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could a 100-square garden-plot or harvest chart introduce per-cent as parts out of 100 in Act III?"
+    },
+    {
+      "topic_id": "mt_4ubP_RMg9o",
+      "name": "Percentage and decimal equivalents",
+      "place": null,
+      "character": "Bobbin and Dot",
+      "family": "M3-III",
+      "fit": 0,
+      "hard": [
+        "mt_ZM9mhHsyYZ"
+      ],
+      "soft": [
+        "mt_DRlbMok2lT"
+      ],
+      "action": "No suitable walking-world player action: no stop solves problems linking percentage, decimal, and fraction equivalents for 1/2, 1/4, 1/5, 2/5, 4/5.",
+      "reuse": "Unassigned. Fraction-decimal-percentage equivalence problems are absent in /world/ (hard prerequisite mt_ZM9mhHsyYZ needs support first).",
+      "source": "dist/world/jug.mjs, dist/world/jug-core.mjs, dist/world/content/jug.json, dist/world/birthday-core.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could an Act III market discount or cistern-fill gauge match 1/4, 0.25, and 25% on the same dial?"
+    },
+    {
+      "topic_id": "mt_4Km38F4L-6",
+      "name": "Fractions of a whole (age 10+)",
+      "place": null,
+      "character": "Ember and Pip",
+      "family": "M3-IV",
+      "fit": 0,
+      "hard": [
+        "mt_TgHxujL81r"
+      ],
+      "soft": [
+        "mt_WsM4EmdOLe"
+      ],
+      "action": "No suitable walking-world player action: supper-core.mjs shares whole puffs (leaving a single spare) without interpreting a/b as a divided by b to yield fractional or mixed-number shares.",
+      "reuse": "Unassigned. Fraction-as-division sharing (e.g. 3 loaves among 4 guests = 3/4 each) is absent in /world/ (hard prerequisite mt_TgHxujL81r is unassigned).",
+      "source": "dist/world/jug.mjs, dist/world/jug-core.mjs, dist/world/content/jug.json, dist/world/birthday-core.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could Ember’s cafe share 3 whole loaves equally across 4 plates so each plate receives 3/4?"
+    },
+    {
+      "topic_id": "mt_4K1dr204Hi",
+      "name": "Decimals and fractions (age 10+)",
+      "place": null,
+      "character": "Bobbin",
+      "family": "M3-IV",
+      "fit": 0,
+      "hard": [
+        "mt_4Km38F4L-6",
+        "mt_4ubP_RMg9o",
+        "mt_W17Kbwm0-u"
+      ],
+      "soft": [
+        "mt_ZM9mhHsyYZ"
+      ],
+      "action": "No suitable walking-world player action: no stop links fraction division to decimal equivalents (such as 3/8 = 0.375) across fractions, decimals, and percentages.",
+      "reuse": "Unassigned. Fraction-to-decimal division equivalence is absent in /world/ (hard prerequisites mt_4Km38F4L-6, mt_4ubP_RMg9o, and mt_W17Kbwm0-u need support first).",
+      "source": "dist/world/jug.mjs, dist/world/jug-core.mjs, dist/world/content/jug.json, dist/world/birthday-core.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Should general fraction-to-decimal division live in an Act IV Library/mill conversion ledger?"
+    },
+    {
+      "topic_id": "mt_IegHBHERVa",
+      "name": "Decimal place value (age 8+)",
+      "place": null,
+      "character": "Dot and Bobbin",
+      "family": "M3-III",
+      "fit": 0,
+      "hard": [
+        "mt_TqDq6jyOmL"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop compares decimal numbers up to two decimal places.",
+      "reuse": "Unassigned. Comparing two-decimal-place numbers is absent in /world/ (hard prerequisite mt_TqDq6jyOmL is Library-only).",
+      "source": "dist/world/jug.mjs, dist/world/jug-core.mjs, dist/world/content/jug.json, dist/world/birthday-core.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could a farm rainfall gauge or market weight scale compare two-decimal readings (e.g. 1.45 vs. 1.54)?"
+    },
+    {
+      "topic_id": "mt_933BohS9BH",
+      "name": "Comparing Decimals",
+      "place": null,
+      "character": "Dot and Bobbin",
+      "family": "M3-III",
+      "fit": 0,
+      "hard": [
+        "mt_IegHBHERVa"
+      ],
+      "soft": [
+        "mt_kdWoAel3Zl"
+      ],
+      "action": "No suitable walking-world player action: no stop compares decimals to hundredths or thousandths using place-value reasoning and >, =, < symbols.",
+      "reuse": "Unassigned. Decimal comparison with inequality symbols is absent in /world/ (hard prerequisite mt_IegHBHERVa is unassigned).",
+      "source": "dist/world/jug.mjs, dist/world/jug-core.mjs, dist/world/content/jug.json, dist/world/birthday-core.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could a mill tolerance card compare decimal lengths like 0.4 vs. 0.38 to test place-value reasoning?"
+    },
+    {
+      "topic_id": "mt_kdWoAel3Zl",
+      "name": "Tenths (age 9+)",
+      "place": null,
+      "character": "Bobbin",
+      "family": "M3-III",
+      "fit": 0,
+      "hard": [
+        "mt_Vi4Vo5xs_g"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: Marble’s pinned description covers thousandths and their relation to tenths and hundredths (e.g. 35/1000 = 0.035); no thousandths scale exists in /world/.",
+      "reuse": "Unassigned. Thousandths place value is absent in /world/ (hard prerequisite mt_Vi4Vo5xs_g is unassigned).",
+      "source": "dist/world/jug.mjs, dist/world/jug-core.mjs, dist/world/content/jug.json, dist/world/birthday-core.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Should thousandths live in a Library metric/precision-scale tool (mm to m, g to kg) in Act III-IV?"
+    },
+    {
+      "topic_id": "mt_VgOePicFYK",
+      "name": "Fraction Addition Concepts",
+      "place": "farm",
+      "character": "Pip",
+      "family": "M3-II",
+      "fit": 1,
+      "hard": [
+        "mt_09sySPqM9Z",
+        "mt_CBHwluE6Lp"
+      ],
+      "soft": [],
+      "action": "Live in dist/world/jug-core.mjs (pour, pairs, alone) and content/jug.json at farm: the player picks two water orders and pours them together into one shared 12-unit jug to test whether their parts join to reach the brim (exact), fall short, or spill.",
+      "reuse": "Partial fit only: models fraction addition as joining parts to make 1 whole visually, without separating/subtracting parts or decomposing a single fraction into multiple symbolic same-denominator sums (hard prerequisite mt_09sySPqM9Z is unassigned).",
+      "source": "dist/world/jug.mjs, dist/world/jug-core.mjs, dist/world/content/jug.json, dist/world/birthday-core.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could emptying one poured order from a full jug add the separating/subtraction half of Fraction Addition Concepts?"
+    },
+    {
+      "topic_id": "mt_-V7EnqU7gG",
+      "name": "Adding fractions (different denominators)",
+      "place": "farm",
+      "character": "Pip",
+      "family": "M3-III",
+      "fit": 1,
+      "hard": [
+        "mt_VgOePicFYK",
+        "mt_ebPelt-qAl"
+      ],
+      "soft": [],
+      "action": "Live in dist/world/jug-core.mjs (pour, board) and content/jug.json (spare: 2/8 + 3/4 = 1; morning orders mixing halves, thirds, quarters, sixths on a shared 12-unit brim) at farm: the player combines two orders with related denominators (multiples of one another) to reach the exact brim.",
+      "reuse": "Partial fit only: exercises combining related-denominator fractions visually to 1 whole without subtraction, sums other than 1, or explicit symbolic common-denominator rewriting (hard prerequisite mt_VgOePicFYK is a partial fit here).",
+      "source": "dist/world/jug.mjs, dist/world/jug-core.mjs, dist/world/content/jug.json, dist/world/birthday-core.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could a follow-on jug card show the equivalent common-denominator equation beside the poured rim?"
+    }
+  ]
+}
