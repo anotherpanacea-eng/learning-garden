@@ -1,0 +1,58 @@
+{
+  "id": "TOPIC-TRIAGE-w09-e2",
+  "type": "TOPIC-TRIAGE",
+  "tier": "A",
+  "batch": "willowbank-english",
+  "inputs": {
+    "pins": {
+      "main": "97e1a0ce87b039a7d97110b8d0218e3658389365",
+      "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+    },
+    "files": [
+      "curriculum/six-act-topic-plan.csv",
+      "curriculum/marble/dependencies.json",
+      "curriculum/topic-coverage.csv",
+      "factory/lesson-brief.md",
+      "factory/packs.json",
+      "docs/six-act-strands.md",
+      "dist/world/bookstall.mjs",
+      "dist/word-room-content.mjs",
+      "dist/writing-revision-content.mjs"
+    ],
+    "topic_ids": [
+      "mt_t06dHX2ZYw",
+      "mt_tX0R4-4WXy",
+      "mt_sUVOS2jH3J",
+      "mt_WRlJ0-hAOG",
+      "mt_-1okUh0Jdv",
+      "mt_LCJNRaRXtW",
+      "mt_iv-BJS9W60",
+      "mt_jO0gHMk7Ti",
+      "mt_PetJM-AYz9",
+      "mt_xsk3iuNVVI",
+      "mt_5FREdVoS8s",
+      "mt_XnRhhEqJLJ",
+      "mt_kJ4xXKL_nO",
+      "mt_II6iw4BmJI",
+      "mt_Hqz5y_tWz2",
+      "mt_x2sWtfTeYT",
+      "mt_wGxq92Na5g",
+      "mt_1GF5MeNZPA",
+      "mt_tIi6L1n7kF",
+      "mt_9k1qcpvVi_"
+    ],
+    "seat": "Neon High",
+    "brief": "LG-100 candidate review. Reading Comprehension (20). Use Lucie’s source slips. Distinguish what a caption says, what a picture supports and what a character can only guess. These are prompts to test. Leave weak fits unassigned. Look up the original pack reviews and actual game action for each ID."
+  },
+  "output": "factory/out/topic-triage/w09-e2.json",
+  "checks": [
+    "Recheck current main, active work and exact IDs before claiming files. Match names and direct hard and soft edges, then trace all hard ancestors.",
+    "Describe an observed action, a gap and a different use. Check the Library separately. Cite a file or state what evidence is missing."
+  ],
+  "accept": "Distinct IDs, honest world fit, evidence, proposed act family and unresolved prerequisites. Recheck earlier rows that depend on these topics.",
+  "forbid": [
+    "Grade gates, inferred mastery or new credit",
+    "Runtime, save, atlas or deployment changes",
+    "Invented observations or copying research prose"
+  ]
+}

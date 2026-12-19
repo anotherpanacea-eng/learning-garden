@@ -1,0 +1,293 @@
+{
+  "order": "TOPIC-TRIAGE-w09-e4",
+  "fleet": "LG-103",
+  "pins": {
+    "main": "97e1a0ce87b039a7d97110b8d0218e3658389365",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "review": "Neon High LG-103 Wave 9 English triage pass (revised after Codex Astra 6.3 review). Candidate homes only. World fit, human-listener/reader writing bounds, and Library prerequisite references kept explicit; hard chains traced against main (97e1a0ce) and open draft PRs #738-#746.",
+  "fit": "0 close reuse, 0 partial fit, 15 unassigned. Family is an authoring suggestion.",
+  "open_questions": [
+    "All 15 topics in w09-e4 (3 Reading Comprehension, 1 Vocabulary E2, 11 Writing Composition) are unassigned in /world/ at 97e1a0ce.",
+    "Free writing composition, poetry recitation, and aloud sharing (mt_nYU6x2E2T8 through mt_s6-6FYb5UQ) need human listeners/readers for authentic evaluation, while children can still practice oral sentence rehearsal and independent self-revision on their own with optional human feedback available.",
+    "Behind the Library door, hard prerequisites mt_OyOYHlZ2_T (#post, #loft) and mt_v5DyOEpbbr (#post) already hold scoped-practice references for early message/letter writing."
+  ],
+  "rows": [
+    {
+      "topic_id": "mt_furAIwoO9t",
+      "name": "How Language Choices Affect the Reader",
+      "place": null,
+      "character": "Lucie",
+      "family": "E3-V",
+      "fit": 0,
+      "hard": [
+        "mt_hJW7hVflm3"
+      ],
+      "soft": [
+        "mt_fL1Xz8ostr"
+      ],
+      "action": "No suitable walking-world player action: no stop evaluates how authors’ word choices, imagery, and figurative language affect the reader.",
+      "reuse": "Unassigned. Evaluating language impact belongs in Act V Library reading (hard prerequisite mt_hJW7hVflm3 is unassigned).",
+      "source": "dist/world/bookstall.mjs, dist/world/content/bookstall.json, dist/world/ask-around.mjs, dist/world/content/first-page.json, dist/world/loft.mjs, dist/world/content/valley.json, dist/whole-batches-ui.mjs, dist/parcel-packing-ui.mjs, dist/two-windows-ui.mjs, dist/message-ui.mjs, dist/letter-trail-ui.mjs, dist/word-room-content.mjs, dist/writing-revision-content.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could a two-version valley description ask how swapping calm verbs for storm verbs changes reader mood?"
+    },
+    {
+      "topic_id": "mt_DVSHx3YMkN",
+      "name": "Figurative Language and Literary Devices",
+      "place": null,
+      "character": "Lucie",
+      "family": "E3-VI",
+      "fit": 0,
+      "hard": [
+        "mt_furAIwoO9t"
+      ],
+      "soft": [
+        "mt_dmFnJzxKwz"
+      ],
+      "action": "No suitable walking-world player action: no stop analyzes figurative and connotative language, tone, personification, allusion, and irony in context.",
+      "reuse": "Unassigned. Figurative language and literary-device analysis belong in Act V-VI Library reading (hard prerequisite mt_furAIwoO9t is unassigned).",
+      "source": "dist/world/bookstall.mjs, dist/world/content/bookstall.json, dist/world/ask-around.mjs, dist/world/content/first-page.json, dist/world/loft.mjs, dist/world/content/valley.json, dist/whole-batches-ui.mjs, dist/parcel-packing-ui.mjs, dist/two-windows-ui.mjs, dist/message-ui.mjs, dist/letter-trail-ui.mjs, dist/word-room-content.mjs, dist/writing-revision-content.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Should personification, allusion, and irony analysis live in an Act V-VI Paris archive close-reading room?"
+    },
+    {
+      "topic_id": "mt_aClzPBiS9k",
+      "name": "Poetic forms and conventions",
+      "place": null,
+      "character": "Mira and Lucie",
+      "family": "E3-VI",
+      "fit": 0,
+      "hard": [
+        "mt_DVSHx3YMkN",
+        "mt_gR5_n99Ntt"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop analyzes sonnet/ballad/free-verse conventions, meter, rhyme scheme, and sound devices (alliteration, assonance, onomatopoeia).",
+      "reuse": "Unassigned. Poetic forms and sound-device analysis belong in Act VI Story Loft / Library studies (hard prerequisites mt_DVSHx3YMkN and mt_gR5_n99Ntt are unassigned).",
+      "source": "dist/world/bookstall.mjs, dist/world/content/bookstall.json, dist/world/ask-around.mjs, dist/world/content/first-page.json, dist/world/loft.mjs, dist/world/content/valley.json, dist/whole-batches-ui.mjs, dist/parcel-packing-ui.mjs, dist/two-windows-ui.mjs, dist/message-ui.mjs, dist/letter-trail-ui.mjs, dist/word-room-content.mjs, dist/writing-revision-content.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could Mira’s Act VI poetry folio compare rhyme scheme and sound devices in a ballad versus free verse?"
+    },
+    {
+      "topic_id": "mt_MlmIrLb_7x",
+      "name": "Advanced Figurative Language",
+      "place": null,
+      "character": "Lucie",
+      "family": "E2-VI",
+      "fit": 0,
+      "hard": [
+        "mt_DVSHx3YMkN",
+        "mt_E5YbLvMgLL",
+        "mt_furAIwoO9t"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop analyzes advanced figurative devices (pun, oxymoron, extended metaphor, irony) or distinguishes connotation from denotation.",
+      "reuse": "Unassigned. Advanced figurative language and connotation/denotation belong in Act VI Library reading (all three hard prerequisites are unassigned).",
+      "source": "dist/world/bookstall.mjs, dist/world/content/bookstall.json, dist/world/ask-around.mjs, dist/world/content/first-page.json, dist/world/loft.mjs, dist/world/content/valley.json, dist/whole-batches-ui.mjs, dist/parcel-packing-ui.mjs, dist/two-windows-ui.mjs, dist/message-ui.mjs, dist/letter-trail-ui.mjs, dist/word-room-content.mjs, dist/writing-revision-content.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could contrasting denotation vs. connotation pairs (\"curious\" vs. \"nosy\", \"thrifty\" vs. \"stingy\") anchor Act VI vocabulary craft?"
+    },
+    {
+      "topic_id": "mt_nYU6x2E2T8",
+      "name": "Sharing and Publishing Your Writing",
+      "place": null,
+      "character": "Mira and Lucie",
+      "family": "E4-I",
+      "fit": 0,
+      "hard": [],
+      "soft": [
+        "mt_ZhvwM6LMBL"
+      ],
+      "action": "No suitable walking-world player action: no stop lets the child read their own writing aloud clearly to peers/adults or format and publish a piece digitally (aloud sharing requires a human listener).",
+      "reuse": "Unassigned. Sharing and publishing student writing belongs in a parent-shared Library print/export notebook.",
+      "source": "dist/world/bookstall.mjs, dist/world/content/bookstall.json, dist/world/ask-around.mjs, dist/world/content/first-page.json, dist/world/loft.mjs, dist/world/content/valley.json, dist/whole-batches-ui.mjs, dist/parcel-packing-ui.mjs, dist/two-windows-ui.mjs, dist/message-ui.mjs, dist/letter-trail-ui.mjs, dist/word-room-content.mjs, dist/writing-revision-content.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could the Library offer a printable valley gazette sheet so children can publish and read their own work aloud offline?"
+    },
+    {
+      "topic_id": "mt_91f1XFvGZq",
+      "name": "Writing opinions",
+      "place": null,
+      "character": "Lucie and Pip",
+      "family": "E4-I",
+      "fit": 0,
+      "hard": [
+        "mt_PJyCGJz5Hv",
+        "mt_o8ciHks8t2"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop composes early opinion pieces naming a topic/book and stating a preference via drawing, dictation, or writing.",
+      "reuse": "Unassigned. Early opinion composition requires open-ended writing/drawing and adult reading (hard prerequisites mt_PJyCGJz5Hv and mt_o8ciHks8t2 are unassigned).",
+      "source": "dist/world/bookstall.mjs, dist/world/content/bookstall.json, dist/world/ask-around.mjs, dist/world/content/first-page.json, dist/world/loft.mjs, dist/world/content/valley.json, dist/whole-batches-ui.mjs, dist/parcel-packing-ui.mjs, dist/two-windows-ui.mjs, dist/message-ui.mjs, dist/letter-trail-ui.mjs, dist/word-room-content.mjs, dist/writing-revision-content.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could a gentle bookstall opinion card prompt a child to name a favorite valley spot and dictate or write one reason why?"
+    },
+    {
+      "topic_id": "mt_WKxX-b86Vr",
+      "name": "Structured Opinion Writing",
+      "place": null,
+      "character": "Lucie",
+      "family": "E4-II",
+      "fit": 0,
+      "hard": [
+        "mt_91f1XFvGZq"
+      ],
+      "soft": [
+        "mt_82KKv0Fca3"
+      ],
+      "action": "No suitable walking-world player action: no stop scaffolds structured opinion writing with topic intro, stated point of view, linking words, and conclusion.",
+      "reuse": "Unassigned. Structured opinion composition belongs in Act II-III Library writing studio with human feedback (hard prerequisite mt_91f1XFvGZq is unassigned).",
+      "source": "dist/world/bookstall.mjs, dist/world/content/bookstall.json, dist/world/ask-around.mjs, dist/world/content/first-page.json, dist/world/loft.mjs, dist/world/content/valley.json, dist/whole-batches-ui.mjs, dist/parcel-packing-ui.mjs, dist/two-windows-ui.mjs, dist/message-ui.mjs, dist/letter-trail-ui.mjs, dist/word-room-content.mjs, dist/writing-revision-content.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could a valley town-board opinion planner organize claim, two linked reasons, and a closing line for adult review?"
+    },
+    {
+      "topic_id": "mt_YNe6siFTFq",
+      "name": "Writing Poetry",
+      "place": null,
+      "character": "Mira",
+      "family": "E4-II",
+      "fit": 0,
+      "hard": [
+        "mt_4GiE83rJF_"
+      ],
+      "soft": [
+        "mt_PJyCGJz5Hv",
+        "mt_ZBMcX2oRor",
+        "mt_fL1Xz8ostr",
+        "mt_o8ciHks8t2"
+      ],
+      "action": "No suitable walking-world player action: no stop guides writing original poems exploring rhythm/rhyme or reciting them from memory (requires a human listener).",
+      "reuse": "Unassigned. Poetry composition and recitation belong in Act II-III Story Loft notebooks with human sharing (hard prerequisite mt_4GiE83rJF_ is unassigned).",
+      "source": "dist/world/bookstall.mjs, dist/world/content/bookstall.json, dist/world/ask-around.mjs, dist/world/content/first-page.json, dist/world/loft.mjs, dist/world/content/valley.json, dist/whole-batches-ui.mjs, dist/parcel-packing-ui.mjs, dist/two-windows-ui.mjs, dist/message-ui.mjs, dist/letter-trail-ui.mjs, dist/word-room-content.mjs, dist/writing-revision-content.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could Mira’s Story Loft offer seasonal haiku and couplet notebooks meant to be read aloud at home?"
+    },
+    {
+      "topic_id": "mt_FGCFUCqJBB",
+      "name": "Rehearsing and Varying Sentences",
+      "place": null,
+      "character": "Mira and Lucie",
+      "family": "E4-III",
+      "fit": 0,
+      "hard": [
+        "mt_PJyCGJz5Hv"
+      ],
+      "soft": [
+        "mt_o8ciHks8t2"
+      ],
+      "action": "No suitable walking-world player action: no stop practices orally rehearsing sentences before writing or building varied sentence structures and dialogue (children can rehearse aloud independently, with a human listener needed only for oral feedback).",
+      "reuse": "Unassigned. Oral sentence rehearsal and syntactic variety belong in Act III Library writing workshops (hard prerequisite mt_PJyCGJz5Hv is unassigned).",
+      "source": "dist/world/bookstall.mjs, dist/world/content/bookstall.json, dist/world/ask-around.mjs, dist/world/content/first-page.json, dist/world/loft.mjs, dist/world/content/valley.json, dist/whole-batches-ui.mjs, dist/parcel-packing-ui.mjs, dist/two-windows-ui.mjs, dist/message-ui.mjs, dist/letter-trail-ui.mjs, dist/word-room-content.mjs, dist/writing-revision-content.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could a sentence-stretcher warm-up prompt kids to say a sentence aloud two different ways before writing it down?"
+    },
+    {
+      "topic_id": "mt_pis4novXWQ",
+      "name": "Revising and editing (age 7+)",
+      "place": null,
+      "character": "Lucie",
+      "family": "E4-III",
+      "fit": 0,
+      "hard": [
+        "mt_82KKv0Fca3",
+        "mt_I65kFjWwnF"
+      ],
+      "soft": [
+        "mt_HWYAspz-LK"
+      ],
+      "action": "No suitable walking-world player action: no stop guides evaluating and editing writing for effectiveness, grammar/vocabulary consistency, and proofreading errors.",
+      "reuse": "Unassigned. Intermediate revising and proofreading belong in Act III Library #post / editing workshops (hard prerequisites mt_82KKv0Fca3 and mt_I65kFjWwnF are unassigned).",
+      "source": "dist/world/bookstall.mjs, dist/world/content/bookstall.json, dist/world/ask-around.mjs, dist/world/content/first-page.json, dist/world/loft.mjs, dist/world/content/valley.json, dist/whole-batches-ui.mjs, dist/parcel-packing-ui.mjs, dist/two-windows-ui.mjs, dist/message-ui.mjs, dist/letter-trail-ui.mjs, dist/word-room-content.mjs, dist/writing-revision-content.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could Lucie’s proofreader desk offer sample valley notices with deliberate consistency and punctuation flaws to fix?"
+    },
+    {
+      "topic_id": "mt_HWYAspz-LK",
+      "name": "Revising and editing (age 8+)",
+      "place": null,
+      "character": "Lucie",
+      "family": "E4-IV",
+      "fit": 0,
+      "hard": [
+        "mt_82KKv0Fca3",
+        "mt_OyOYHlZ2_T",
+        "mt_nYU6x2E2T8"
+      ],
+      "soft": [
+        "mt_6eTZUwKQZr"
+      ],
+      "action": "No suitable walking-world player action: no stop guides independent critical rereading of one’s own writing to spot unclear meaning or weak word choice without prompts (children can self-revise independently, with optional human evaluation available).",
+      "reuse": "Unassigned in /world/. Independent self-revision belongs in Act IV Library writing studio (hard prerequisites mt_82KKv0Fca3 and mt_nYU6x2E2T8 are unassigned; mt_OyOYHlZ2_T holds Library scoped-practice references at #post and #loft).",
+      "source": "dist/world/bookstall.mjs, dist/world/content/bookstall.json, dist/world/ask-around.mjs, dist/world/content/first-page.json, dist/world/loft.mjs, dist/world/content/valley.json, dist/whole-batches-ui.mjs, dist/parcel-packing-ui.mjs, dist/two-windows-ui.mjs, dist/message-ui.mjs, dist/letter-trail-ui.mjs, dist/word-room-content.mjs, dist/writing-revision-content.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could a self-check \"read it like a stranger\" checklist accompany children’s own drafts in the Library writing studio?"
+    },
+    {
+      "topic_id": "mt_LMX-nZETLM",
+      "name": "Vivid Word Choices",
+      "place": null,
+      "character": "Lucie and Mira",
+      "family": "E4-III",
+      "fit": 0,
+      "hard": [
+        "mt_FGCFUCqJBB"
+      ],
+      "soft": [
+        "mt_82KKv0Fca3",
+        "mt_86DyHo9zO3"
+      ],
+      "action": "No suitable walking-world player action: no stop coaches selecting precise, vivid words and phrases for specific descriptive effects in writing.",
+      "reuse": "Unassigned. Vivid word choice in composition fits Act III-IV Library writing cards (hard prerequisite mt_FGCFUCqJBB is unassigned).",
+      "source": "dist/world/bookstall.mjs, dist/world/content/bookstall.json, dist/world/ask-around.mjs, dist/world/content/first-page.json, dist/world/loft.mjs, dist/world/content/valley.json, dist/whole-batches-ui.mjs, dist/parcel-packing-ui.mjs, dist/two-windows-ui.mjs, dist/message-ui.mjs, dist/letter-trail-ui.mjs, dist/word-room-content.mjs, dist/writing-revision-content.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could a valley postcard revision bench swap bland verbs (\"went\", \"saw\") for sharper descriptive choices?"
+    },
+    {
+      "topic_id": "mt_av-uRBrhwT",
+      "name": "Planning, Revising and Editing Writing",
+      "place": null,
+      "character": "Lucie",
+      "family": "E4-V",
+      "fit": 0,
+      "hard": [
+        "mt_HWYAspz-LK",
+        "mt_pis4novXWQ"
+      ],
+      "soft": [
+        "mt_HCweOHWSiu",
+        "mt_TDUpy57QVM",
+        "mt_v5yDTWEiyQ"
+      ],
+      "action": "No suitable walking-world player action: no stop guides full-cycle planning, audience/purpose revision, and proofreading of extended writing (needs human feedback).",
+      "reuse": "Unassigned. Extended planning, revision, and proofreading belong in Act V-VI Library / Paris archive workshops (hard prerequisites mt_HWYAspz-LK and mt_pis4novXWQ are unassigned).",
+      "source": "dist/world/bookstall.mjs, dist/world/content/bookstall.json, dist/world/ask-around.mjs, dist/world/content/first-page.json, dist/world/loft.mjs, dist/world/content/valley.json, dist/whole-batches-ui.mjs, dist/parcel-packing-ui.mjs, dist/two-windows-ui.mjs, dist/message-ui.mjs, dist/letter-trail-ui.mjs, dist/word-room-content.mjs, dist/writing-revision-content.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Should Act V-VI extended writing revision pair peer/adult rubrics with archive publication projects?"
+    },
+    {
+      "topic_id": "mt_9lN0SpKlEH",
+      "name": "Writing Across Genres",
+      "place": null,
+      "character": "Lucie and Mira",
+      "family": "E4-V",
+      "fit": 0,
+      "hard": [
+        "mt_v5DyOEpbbr"
+      ],
+      "soft": [
+        "mt_BLzNxSSdWu"
+      ],
+      "action": "No suitable walking-world player action: no stop practices writing across varied non-narrative genres (scripts, poetry, formal/personal letters, talk notes) matching form and register to audience.",
+      "reuse": "Unassigned in /world/. Cross-genre writing belongs in Act V-VI Library writing workshops with human review (hard prerequisite mt_v5DyOEpbbr holds a Library scoped-practice reference at #post).",
+      "source": "dist/world/bookstall.mjs, dist/world/content/bookstall.json, dist/world/ask-around.mjs, dist/world/content/first-page.json, dist/world/loft.mjs, dist/world/content/valley.json, dist/whole-batches-ui.mjs, dist/parcel-packing-ui.mjs, dist/two-windows-ui.mjs, dist/message-ui.mjs, dist/letter-trail-ui.mjs, dist/word-room-content.mjs, dist/writing-revision-content.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could Act V-VI town-meeting tasks invite writing a formal letter, a short script, or talk notes for different valley audiences?"
+    },
+    {
+      "topic_id": "mt_s6-6FYb5UQ",
+      "name": "Writing Techniques for Effect",
+      "place": null,
+      "character": "Lucie",
+      "family": "E4-VI",
+      "fit": 0,
+      "hard": [
+        "mt_9lN0SpKlEH",
+        "mt_DVSHx3YMkN",
+        "mt_LMX-nZETLM"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop coaches applying rhetorical and literary devices (rhetorical questions, tricolon, anaphora, contrast) for impact in original writing.",
+      "reuse": "Unassigned. Rhetorical writing techniques belong in Act VI Paris archive / Library capstone writing with human coaching (all three hard prerequisites are unassigned).",
+      "source": "dist/world/bookstall.mjs, dist/world/content/bookstall.json, dist/world/ask-around.mjs, dist/world/content/first-page.json, dist/world/loft.mjs, dist/world/content/valley.json, dist/whole-batches-ui.mjs, dist/parcel-packing-ui.mjs, dist/two-windows-ui.mjs, dist/message-ui.mjs, dist/letter-trail-ui.mjs, dist/word-room-content.mjs, dist/writing-revision-content.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could Act VI town-speech drafts explore contrast and parallel phrasing alongside H1/L2 civic debates?"
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "id": "TOPIC-TRIAGE-w09-e1",
+  "type": "TOPIC-TRIAGE",
+  "tier": "A",
+  "batch": "willowbank-english",
+  "inputs": {
+    "pins": {
+      "main": "97e1a0ce87b039a7d97110b8d0218e3658389365",
+      "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+    },
+    "files": [
+      "curriculum/six-act-topic-plan.csv",
+      "curriculum/marble/dependencies.json",
+      "curriculum/topic-coverage.csv",
+      "factory/lesson-brief.md",
+      "factory/packs.json",
+      "docs/six-act-strands.md",
+      "dist/world/bookstall.mjs",
+      "dist/word-room-content.mjs",
+      "dist/writing-revision-content.mjs"
+    ],
+    "topic_ids": [
+      "mt_gZIo5oiBMt",
+      "mt_thsY1ZesaU",
+      "mt_gR5_n99Ntt",
+      "mt_v33BwiyRnd",
+      "mt_yHQacItlhf",
+      "mt_w4wKFP3jud",
+      "mt_H0ajATAlus",
+      "mt_ujwtRoYJ34",
+      "mt_8FwtdJzeDh",
+      "mt_ZanQuV90qi",
+      "mt_nKS_vCYrg3",
+      "mt_A0htaNaK7b",
+      "mt_j32D5DZX7x",
+      "mt_Eehl12cSnN",
+      "mt_KbCCmLmxYN",
+      "mt_4IxR66uGLc",
+      "mt_0MfpLj0Uhb",
+      "mt_oVwNnjYPUY"
+    ],
+    "seat": "Neon High",
+    "brief": "LG-100 candidate review. Reading Comprehension (18). Use Lucie’s source slips. Distinguish what a caption says, what a picture supports and what a character can only guess. These are prompts to test. Leave weak fits unassigned. Look up the original pack reviews and actual game action for each ID."
+  },
+  "output": "factory/out/topic-triage/w09-e1.json",
+  "checks": [
+    "Recheck current main, active work and exact IDs before claiming files. Match names and direct hard and soft edges, then trace all hard ancestors.",
+    "Describe an observed action, a gap and a different use. Check the Library separately. Cite a file or state what evidence is missing."
+  ],
+  "accept": "Distinct IDs, honest world fit, evidence, proposed act family and unresolved prerequisites. Recheck earlier rows that depend on these topics.",
+  "forbid": [
+    "Grade gates, inferred mastery or new credit",
+    "Runtime, save, atlas or deployment changes",
+    "Invented observations or copying research prose"
+  ]
+}
