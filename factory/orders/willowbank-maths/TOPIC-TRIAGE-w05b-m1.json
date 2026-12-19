@@ -1,0 +1,57 @@
+{
+  "id": "TOPIC-TRIAGE-w05b-m1",
+  "type": "TOPIC-TRIAGE",
+  "tier": "A",
+  "batch": "willowbank-maths",
+  "inputs": {
+    "pins": {
+      "main": "97e1a0ce87b039a7d97110b8d0218e3658389365",
+      "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+    },
+    "files": [
+      "curriculum/six-act-topic-plan.csv",
+      "curriculum/marble/dependencies.json",
+      "curriculum/topic-coverage.csv",
+      "factory/lesson-brief.md",
+      "factory/packs.json",
+      "docs/six-act-strands.md",
+      "dist/world/orchard-core.mjs",
+      "dist/world/supper-core.mjs"
+    ],
+    "topic_ids": [
+      "mt_OvyoRo47K-",
+      "mt_fR0UtsSREU",
+      "mt_xmmgAzxe5j",
+      "mt_r0VXbfAmsH",
+      "mt_THl9GLxwoL",
+      "mt_8gy7uxRlF6",
+      "mt_aPBzD28_mT",
+      "mt_jY7uf0Cb7o",
+      "mt_QqG6IdmTSE",
+      "mt_U0waNfD8PB",
+      "mt_9L3NQqgqRd",
+      "mt_AQcVRBddko",
+      "mt_vXRzMbiPff",
+      "mt_lC_Q5mSL_I",
+      "mt_MHaiUd2FLA",
+      "mt_1KkvzwYxbR",
+      "mt_JwP9QFv6gQ",
+      "mt_RVK655t391",
+      "mt_Gag_h98jWP",
+      "mt_PsylzZ9lHW"
+    ],
+    "seat": "Neon High",
+    "brief": "LG-100 candidate review. Addition & Subtraction (1), Number Representation & Place Value (19). Use a stall inventory. Trade ten loose pieces for a tied bundle. What changes on the stock card and what stays the same? Try a missing place and audit which larger values need a Library representation. These are prompts to test. Leave weak fits unassigned. Look up the original pack reviews and actual game action for each ID."
+  },
+  "output": "factory/out/topic-triage/w05b-m1.json",
+  "checks": [
+    "Recheck current main, active work and exact IDs before claiming files. Match names and direct hard and soft edges, then trace all hard ancestors.",
+    "Describe an observed action, a gap and a different use. Check the Library separately. Cite a file or state what evidence is missing."
+  ],
+  "accept": "Distinct IDs, honest world fit, evidence, proposed act family and unresolved prerequisites. Recheck earlier rows that depend on these topics.",
+  "forbid": [
+    "Grade gates, inferred mastery or new credit",
+    "Runtime, save, atlas or deployment changes",
+    "Invented observations or copying research prose"
+  ]
+}

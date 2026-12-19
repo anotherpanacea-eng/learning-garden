@@ -1,0 +1,44 @@
+{
+  "id": "TOPIC-TRIAGE-w05b-m3",
+  "type": "TOPIC-TRIAGE",
+  "tier": "A",
+  "batch": "willowbank-maths",
+  "inputs": {
+    "pins": {
+      "main": "97e1a0ce87b039a7d97110b8d0218e3658389365",
+      "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+    },
+    "files": [
+      "curriculum/six-act-topic-plan.csv",
+      "curriculum/marble/dependencies.json",
+      "curriculum/topic-coverage.csv",
+      "factory/lesson-brief.md",
+      "factory/packs.json",
+      "docs/six-act-strands.md",
+      "dist/world/mill-core.mjs",
+      "dist/world/shadow-core.mjs"
+    ],
+    "topic_ids": [
+      "mt_u23IGDxOpk",
+      "mt_QysgF57dxh",
+      "mt_jBQS-CicNn",
+      "mt_i5_HnoFOYw",
+      "mt_oDlduFnemk",
+      "mt_snlqRCiA1R",
+      "mt_R4AY0LKxfl"
+    ],
+    "seat": "Neon High",
+    "brief": "LG-100 candidate review. Geometry (7). Mark the landing on a paper grid, turn the page and recover the same place. Separate a route from a coordinate and keep labels usable without colour. These are prompts to test. Leave weak fits unassigned. Look up the original pack reviews and actual game action for each ID."
+  },
+  "output": "factory/out/topic-triage/w05b-m3.json",
+  "checks": [
+    "Recheck current main, active work and exact IDs before claiming files. Match names and direct hard and soft edges, then trace all hard ancestors.",
+    "Describe an observed action, a gap and a different use. Check the Library separately. Cite a file or state what evidence is missing."
+  ],
+  "accept": "Distinct IDs, honest world fit, evidence, proposed act family and unresolved prerequisites. Recheck earlier rows that depend on these topics.",
+  "forbid": [
+    "Grade gates, inferred mastery or new credit",
+    "Runtime, save, atlas or deployment changes",
+    "Invented observations or copying research prose"
+  ]
+}
