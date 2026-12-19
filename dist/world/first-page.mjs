@@ -99,11 +99,24 @@ export function attachFirstPage(scene, round, farms, refresh, audio, serve, town
       'The gathering is ready! You can keep playing, too.';
     bookmark();
   }
+  function townChapter() {
+    if (!round.story?.acts?.IV?.started) return;
+    button(actions, 'Page 4 · The town meeting', () => {
+      close();
+      void town.actFour.open(tag);
+    }).id = 'page-act4';
+  }
   function direction(at) {
     const story = round.story;
     const river = story?.acts?.III;
+    const townAct = story?.acts?.IV;
+    if (townAct?.started) {
+      if (townAct.ended) return 'Act IV · See the town plan';
+      if (townAct.offers?.length >= 2) return 'Café · Town meeting';
+      return townAct.offers?.includes('account') ? 'Old marsh · Rain trays' : 'Café · Hollis’s ledger';
+    }
     if (river?.started) {
-      if (river.page) return 'Revisit Page 3 · The Ways';
+      if (river.page) return 'Page 3 · Continue to Page 4';
       if (river.ended) return 'Act III · Open Page 3';
       if (river.offers?.length >= 3) return 'Act III · Send the boats';
       const stops = {market: 'Lake ferry', seeds: 'Old marsh', route: 'Bramble’s gate', letters: 'Les Saules'};
@@ -135,7 +148,7 @@ export function attachFirstPage(scene, round, farms, refresh, audio, serve, town
     tag.setAttribute('aria-describedby', hint.id);
     const cover = at === 'map' ? 'map' : round.story?.parcel ? 'drying' : 'parcel';
     const tables = at === 'supper' || at === 'feast' ? round.story.tables : 0;
-    const mark = cover + tables + (round.story?.acts?.III?.started ? 'river' : '');
+    const mark = cover + tables + (round.story?.acts?.IV?.started ? 'town' : '') + (round.story?.acts?.III?.started ? 'river' : '');
     if (tag.dataset.cover === mark) return;
     tag.dataset.cover = mark;
 
@@ -155,6 +168,7 @@ export function attachFirstPage(scene, round, farms, refresh, audio, serve, town
     title.textContent = 'Story';
     tag.append(title);
     if (round.story?.acts?.III?.started) destination = 'Beyond Willow Bridge';
+    if (round.story?.acts?.IV?.started) destination = 'The Town Has Two Stories';
     tag.setAttribute('aria-label', 'Story · ' + destination);
     tag.title = destination;
     barnLabel.textContent = label;
@@ -363,6 +377,7 @@ export function attachFirstPage(scene, round, farms, refresh, audio, serve, town
           }).id = 'inherited-act3';
         }
       }
+      townChapter();
       button(actions, pack.replay, () => show('storm')).id = 'inherited-replay';
       putAwayOrKeep();
       picture(0);
@@ -466,6 +481,7 @@ export function attachFirstPage(scene, round, farms, refresh, audio, serve, town
           close();
           void town.actThree?.open(event.currentTarget, 'page3');
         }).id = 'page-ways';
+        townChapter();
         updateOffers();
         putAwayOrKeep();
         break;

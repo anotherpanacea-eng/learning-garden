@@ -12,6 +12,7 @@ import {attachJug} from './jug.mjs';
 import {attachGarden} from './garden-book.mjs';
 import {attachLoft} from './loft.mjs';
 import {attachCelebration} from './celebration.mjs';
+import {attachActFour} from './act-four-panel.mjs';
 import {attachActThree} from './act-three-panel.mjs';
 import {attachBirthday} from './birthday.mjs';
 import {attachMarket} from './orchard.mjs';
@@ -203,7 +204,7 @@ export function attachValley(scene, round, farms, library, audio) {
     boatsOpen.focus();
   };
   const loft = attachLoft(scene, round, farms, refresh, audio);
-  let actThree;
+  let actThree, actFour;
   const ending = attachCelebration(scene, round, farms, refresh, audio, trigger => actThree?.open(trigger));
   byId('loft-open').onclick = loft.open;
   const story = attachFirstPage(scene, round, farms, refresh, audio, () => {
@@ -212,8 +213,16 @@ export function attachValley(scene, round, farms, library, audio) {
     if (panel.open) draw('arrival');
     else open('arrival');
     void counter.open('cafe', () => story.open());
-  }, {market, garden, birthday, loft, ending, actThree: {open: (t, tab) => actThree?.open(t, tab), cancelPending: () => actThree?.cancelPending?.()}});
-  actThree = attachActThree(scene, round, farms, refresh, audio, () => story.open(), handback, ford);
+  }, {market, garden, birthday, loft, ending, actFour: {open: t => actFour.open(t)}, actThree: {open: (t, tab) => actThree?.open(t, tab), cancelPending: () => actThree?.cancelPending?.()}});
+  actThree = attachActThree(scene, round, farms, refresh, audio, () => story.open(), handback, ford, t => actFour.open(t));
+  actFour = attachActFour(scene, round, farms, refresh, audio, () => story.open());
+  const townDoors = {account: 'cafe', meeting: 'cafe', orchard: 'marsh', gazette: 'paris'};
+  for (const code of Object.keys(townDoors)) {
+    byId('a4-open-' + code).onclick = e => {
+      actThree.cancelPending();
+      void actFour.open(e.currentTarget, code);
+    };
+  }
   boatsOpen.onclick = event => {
     actThree.cancelPending();
     actThree.market.open(event.currentTarget);
@@ -711,6 +720,9 @@ export function attachValley(scene, round, farms, library, audio) {
     byId('market-open').hidden = current !== cafe;
     boatsOpen.hidden = current !== ferry;
     handback();
+    for (const [code, place] of Object.entries(townDoors)) {
+      byId('a4-open-' + code).hidden = !folded || current?.id !== place;
+    }
     byId('act3-seeds-open').hidden = !folded || current !== marsh;
     byId('act3-route-open').hidden = !folded || current !== gate;
     byId('act3-letters-open').hidden = !folded || !['saules', 'vadoalto'].includes(current?.id);
@@ -798,6 +810,7 @@ export function attachValley(scene, round, farms, library, audio) {
     ending.close();
     loft.close();
     market.close();
+    actFour.reset();
     actThree.reset();
     story.close();
     herons.close();
@@ -872,6 +885,6 @@ export function attachValley(scene, round, farms, library, audio) {
   return {
     jug, nearby, startPaper, moth, herons, marshAt, stopCalls: river.stopCalls,
     refresh() { reset(); lead(round.potion); refresh(); },
-    get open() { return panel.open || owl.active() || ribbonBox.active() || chat.open || jug.active || story.active() || herons.active || actThree.active(); },
+    get open() { return panel.open || owl.active() || ribbonBox.active() || chat.open || jug.active || story.active() || herons.active || actThree.active() || actFour.active(); },
   };
 }
