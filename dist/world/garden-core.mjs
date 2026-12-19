@@ -62,17 +62,13 @@ export function claimStepResponse(week, plan, step, day, time) {
   const isPeak = Boolean(peak && item.state === 'seen' && item.count === peak.count);
   const peakList = peak ? peak.cells.map(c => whenText(c.day, c.time)).join(' and ') : '';
   if (step === 'spring-morning') {
-    if (item.state === 'skipped') return {kind: 'skipped', challenged: false, text: 'We didn’t plan to look then (—). Check the morning column first.'};
-    if (item.state === 'lost') return {kind: 'lost', challenged: true, text: 'Missing note — ' + at + ' could have been 0, 2, or up to 5 sparrows. We can’t be sure.'};
-    if (item.count === 0) return {kind: 'zero', challenged: false, text: 'Dot looked on ' + at + ' and saw 0 sparrows. A zero is a real check, not a missing note.'};
-    if (time !== 0) {
-      if (item.count > 2) return {kind: 'other-time', challenged: true, text: at + ' had ' + birdText(item.count) + ' — looking outside mornings finds even more than Thursday morning’s 2.'};
-      if (item.count === 2) return {kind: 'other-time', challenged: true, text: at + ' also had 2 sparrows — Thursday morning isn’t the only visit with 2.'};
-      return {kind: 'other', challenged: false, text: at + ' had ' + birdText(item.count) + ' — fewer than Thursday morning’s 2. Keep scanning for a tie, a higher count, or a missing note.'};
-    }
-    if (day === 3) return {kind: 'claim', challenged: false, text: 'Thursday morning has 2. Scan the rest of the morning column — is there another 2, or a missing note?'};
+    if (item.state === 'skipped') return {kind: 'skipped', challenged: false, text: plan === 'tea' ? 'We skipped the mornings. Try a plan with morning visits.' : 'We skipped that visit. Look down the morning column.'};
+    if (item.state === 'lost') return {kind: 'lost', challenged: false, text: 'Missing note! We don’t know if Dot saw 2 on ' + at + '. What can the other mornings tell us?'};
+    if (time !== 0) return {kind: 'other-time', challenged: false, text: at + ' had ' + birdText(item.count) + '. Dot’s claim is about mornings. ' + (plan === 'tea' ? 'Try a plan that shows mornings.' : 'Check the morning column.')};
+    if (item.count === 0) return {kind: 'zero', challenged: false, text: 'Dot looked on ' + at + ' and saw 0 sparrows. That was a real check.'};
+    if (day === 3) return {kind: 'claim', challenged: false, text: 'Thursday morning has 2. Did Dot see 2 on any other morning?'};
     if (item.count === 2) return {kind: 'tie', challenged: true, text: at + ' also had 2 sparrows — so Thursday wasn’t the only morning.'};
-    return {kind: 'other', challenged: false, text: at + ' had ' + birdText(item.count) + '. Keep scanning the morning column for a tie or a missing note.'};
+    return {kind: 'other', challenged: false, text: at + ' had ' + birdText(item.count) + '. Can you find another morning with 2?'};
   }
   if (step === 'spring-zero') {
     if (item.state === 'skipped') return {kind: 'skipped', challenged: false, text: 'Skipped on this plan (—). Try switching plans if you want to inspect that hour.'};
@@ -85,7 +81,7 @@ export function claimStepResponse(week, plan, step, day, time) {
     return {kind: 'seen', challenged: false, text: at + ' had ' + birdText(item.count) + '.' + (plan === 'morning' ? '' : ' Is there a busier visit in the table?')};
   }
   if (step === 'spring-noon') {
-    if (item.state === 'skipped') return {kind: 'skipped', challenged: false, text: at + ' is marked — (we didn’t plan to look). Switch to All three to check noon.'};
+    if (item.state === 'skipped') return {kind: 'skipped', challenged: false, text: at + ' is marked — (we didn’t plan to look). Try All three to check that visit.'};
     if (item.state === 'lost') return {kind: 'lost', challenged: false, text: at + ' is still missing (◩), so it could still tie 5.'};
     if (plan === 'all' && isPeak) {
       return {kind: 'peak', challenged: true, text: at + ' had ' + birdText(item.count) + '! A dash (—) meant we hadn’t looked yet, not 0. Wednesday morning is still missing and could tie 5.'};
@@ -97,7 +93,7 @@ export function claimStepResponse(week, plan, step, day, time) {
     if (item.state === 'skipped') return {kind: 'skipped', challenged: false, text: at + ' is marked — (not checked on ' + PLAN_NAMES[plan] + ').'};
     if (item.state === 'lost') return {kind: 'lost', challenged: true, text: at + ' is missing (◩) — we don’t know how many came then.'};
     if (plan === 'all' && isPeak) {
-      return {kind: 'peak', challenged: true, text: at + ' had ' + birdText(item.count) + ' — the busiest visit on All three, and Tuesday morning is still missing.'};
+      return {kind: 'peak', challenged: true, text: at + ' had ' + birdText(item.count) + ' — the most Dot saw. The missing Tuesday morning note could tie 5.'};
     }
     if (isPeak) {
       const tie = peak.cells.length > 1 ? ' (' + peakList + ' tie)' : '';

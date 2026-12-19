@@ -13,36 +13,36 @@ const when = (day, time) => days[day] + ' ' + (time === 1 ? 'at ' : '') + times[
 const birds = n => n + (n === 1 ? ' sparrow' : ' sparrows');
 const description = ({state, count}) => state === 'skipped' ? 'We didn’t plan to look' :
   state === 'lost' ? 'Dot’s note is missing' : birds(count) + ' on the rail';
-const CLAIM_PROMPTS = {
-  'spring-morning': {
-    title: 'Check Dot’s claim · 1 of 4 (Spring)',
-    prompt: 'Dot says: “Thursday was the only morning when I saw two sparrows.” Do you agree, or tap a cell in the book that changes her answer?',
-    choices: [],
-  },
-  'spring-zero': {
-    title: 'Check Dot’s claim · 2 of 4 (Spring)',
-    prompt: 'Pip asks: “Monday morning has 0. What does that tell us about Monday?” Choose an answer, or switch plans to check another time.',
-    choices: [
-      {id: 'only-morning', label: 'Only that morning was empty', reply: 'Good distinction — 0 at morning only tells us about morning. Try switching to Teatime or AM + tea and tap the busiest cell you see.'},
-      {id: 'all-day', label: 'No sparrows came all Monday', reply: 'Let’s test that! Switch to Teatime or AM + tea to see whether Monday stayed at 0.'},
-      {id: 'keep-plan', label: 'Keep mornings only', reply: 'Fair enough — keeping mornings only means we only know morning counts. Whenever you’re ready, try another plan or move on.'},
-    ],
-  },
-  'spring-noon': {
-    title: 'Check Dot’s claim · 3 of 4 (Spring)',
-    prompt: 'Dot says: “Saturday teatime is 0, and noon is marked —. Does — mean 0?” Choose an answer, or switch plans.',
-    choices: [
-      {id: 'dash-is-zero', label: '— means 0 sparrows', reply: 'Let’s test that! A dash (—) means we didn’t plan to look. Switch to All three to see whether Saturday noon really was 0.'},
-      {id: 'dash-not-zero', label: '— means we didn’t look', reply: 'Right — — means skipped, not 0. Tap All three to see what happened at noon, then tap the busiest cell.'},
-      {id: 'keep-both', label: 'Keep AM + tea', reply: 'Keeping AM + tea leaves noon unseen (—). You can switch to All three to check Saturday noon, or move on to a new week.'},
-    ],
-  },
-  'autumn-return': {
-    title: 'Check Dot’s claim · 4 of 4 (Autumn · Teatimes only)',
-    prompt: 'Fresh week on Teatimes only. Here is Autumn’s page. What would you tell Dot is the busiest visit here?',
-    choices: [],
-  },
-};
+function claimPrompt(step, plan) {
+  if (step === 'spring-morning') return {
+    prompt: '“Thursday was the only morning when I saw two sparrows,” says Dot. ' +
+      (plan === 'tea' ? 'Which plan shows mornings?' : 'Tap a note to check her claim.'),
+  };
+  if (step === 'spring-zero') {
+    if (plan !== 'morning') return {prompt: 'What did Dot see later on Monday? Tap the busiest visit you can find on this plan.'};
+    return {
+      prompt: '“Monday morning has 0,” says Pip. “What does that tell us about Monday?”',
+      choices: [
+        {id: 'only-morning', label: 'We know the rail was empty then', reply: 'Dot checked that morning. Try Teatime to see who came later.'},
+        {id: 'all-day', label: 'We know it was empty all day', reply: 'Let’s test that. Try AM + tea and check Monday again.'},
+        {id: 'keep-plan', label: 'Keep mornings only', reply: 'We’ll keep our morning notes. The rest of Monday is still a mystery.'},
+      ],
+    };
+  }
+  if (step === 'spring-noon') {
+    if (plan === 'all') return {prompt: 'Saturday noon used to show a dash. Tap that visit. What did the dash hide?'};
+    if (plan !== 'both') return {prompt: 'There’s a dash at noon on Saturday. Which plan lets you look then?'};
+    return {
+      prompt: 'Saturday teatime shows 0. Saturday noon shows a dash (—). Do they mean the same thing?',
+      choices: [
+        {id: 'dash-is-zero', label: 'The dash means 0 birds', reply: 'Let’s test that. Try All three and check Saturday noon.'},
+        {id: 'dash-not-zero', label: 'The dash means we skipped it', reply: 'We skipped noon. Try All three and tap Saturday noon to see who was there.'},
+        {id: 'keep-both', label: 'Keep AM + tea', reply: 'We’ll leave noon a mystery. Shall we try another week?'},
+      ],
+    };
+  }
+  return {prompt: 'Here’s Dot’s autumn page. Tap the busiest visit you can find on this plan.'};
+}
 
 function button(parent, text, onClick) {
   const b = document.createElement('button');
@@ -91,13 +91,13 @@ export function attachGarden(scene, round, farms, refresh, audio) {
     audio.playSound(pitch, pitch * 1.5, .16, 'pluck');
   }
 
-  function look(d, hour, reveal = false) {
+  function look(d, hour, reveal = false, selected = true) {
     day = d;
     time = hour;
     const page = book[season];
     const view = sighting(page.week, plan, day, time);
     for (const cell of table.querySelectorAll('button')) {
-      cell.setAttribute('aria-pressed', String(cell === table.rows[d].cells[hour + 1].firstChild));
+      cell.setAttribute('aria-pressed', String(selected && cell === table.rows[d].cells[hour + 1].firstChild));
     }
     const text = when(day, time) + ' · ' + description(view);
     el('caption').textContent = text;
@@ -157,7 +157,7 @@ export function attachGarden(scene, round, farms, refresh, audio) {
     el('lost').textContent = '◩  ' + days[week.findIndex(row => row[0] === null)] + ' morning. Dot lost this note. We don’t know how many.';
     el('extra').textContent = plan === 'all' ? 'You planned every check. Dot’s lost note is still missing.' : 'Try another plan for this same week. What did Dot miss?';
     notePlan();
-    look(0, plan === 'tea' ? 2 : 0);
+    look(0, plan === 'tea' ? 2 : 0, false, !claim);
   }
   function renderClaim() {
     const box = el('claim'), openBtn = el('claim-open');
@@ -165,21 +165,23 @@ export function attachGarden(scene, round, farms, refresh, audio) {
     openBtn.setAttribute('aria-expanded', String(Boolean(claim)));
     if (!claim) return;
     const step = CLAIM_STEPS[claim.index];
-    const spec = CLAIM_PROMPTS[step];
-    el('claim-title').textContent = spec.title;
+    const spec = claimPrompt(step, plan);
+    el('claim-title').textContent = book[season].title + ' · ' + (claim.index + 1) + ' of 4 · ' + schedule[plan];
     el('claim-prompt').textContent = spec.prompt;
     const choices = el('claim-choices');
     choices.replaceChildren();
-    const list = spec.choices.slice();
+    const list = spec.choices ?? [];
     if (step === 'autumn-return' && claim.autumnAnswered && plan === 'tea') {
-      list.push({id: 'try-other', label: 'Want to look at another time?', reply: 'Switch to AM + tea or All three in the plan row above to see what Teatimes missed.'});
+      list.push({id: 'try-other', label: 'Want to look at another time?', reply: 'Try AM + tea or All three. What else did Dot see?'});
     }
     choices.hidden = !list.length;
     for (const ch of list) {
       const b = button(choices, ch.label, () => {
         claim.picked = ch.id;
         for (const x of choices.children) x.setAttribute('aria-pressed', String(x === b));
-        el('claim-reply').textContent = ch.reply;
+        claim.reply = ch.reply;
+        el('claim-reply').textContent = claim.reply;
+        el('claim-reply').scrollIntoView({block: 'nearest'});
       });
       b.dataset.choice = ch.id;
       b.setAttribute('aria-pressed', String(claim.picked === ch.id));
@@ -202,13 +204,13 @@ export function attachGarden(scene, round, farms, refresh, audio) {
     help(false);
     update();
     renderClaim();
-    el('claim').scrollIntoView({block: 'nearest'});
+    el('claim-title').focus({preventScroll: true});
+    el('claim').scrollIntoView({block: 'start'});
   }
   function openClaim() {
     if (claim) return closeClaim();
     claim = {saved: {season, plan, previous, day, time}, index: 0, picked: null, reply: '', autumnAnswered: false};
     startClaimStep(0);
-    el('claim-close').focus({preventScroll: true});
   }
   function closeClaim() {
     if (!claim) return;
@@ -220,7 +222,7 @@ export function attachGarden(scene, round, farms, refresh, audio) {
     renderClaim();
     update();
     look(saved.day, saved.time);
-    el('claim-open').focus({preventScroll: true});
+    el('claim-open').focus();
   }
   function help(show) {
     example.hidden = !show;
@@ -255,7 +257,10 @@ export function attachGarden(scene, round, farms, refresh, audio) {
         update();
         if (claim) {
           claim.reply = '';
+          claim.picked = null;
+          claim.autumnAnswered = false;
           renderClaim();
+          el('claim').scrollIntoView({block: 'start'});
         }
       });
       choice.dataset.plan = key;

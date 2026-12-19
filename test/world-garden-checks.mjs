@@ -131,11 +131,14 @@ assert.equal(claimStepResponse(sp, 'morning', 'spring-morning', 0, 2).kind, 'ski
 assert.equal(claimStepResponse(sp, 'both', 'spring-zero', 0, 2).kind, 'peak');
 assert.match(claimStepResponse(sp, 'all', 'spring-zero', 5, 1).text, /Saturday at noon had 5 sparrows/);
 assert.doesNotMatch(claimStepResponse(sp, 'all', 'spring-zero', 5, 1).text, /tie for the most/);
-assert.match(claimStepResponse(sp, 'all', 'spring-morning', 5, 1).text, /Saturday at noon had 5 sparrows — looking outside mornings finds even more/);
-assert.match(claimStepResponse(sp, 'tea', 'spring-morning', 1, 2).text, /Tuesday teatime also had 2 sparrows/);
-assert.equal(claimStepResponse(sp, 'tea', 'spring-morning', 2, 2).kind, 'other');
-assert.match(claimStepResponse(sp, 'tea', 'spring-morning', 2, 2).text, /Wednesday teatime had 1 sparrow — fewer than Thursday morning’s 2/);
-assert.doesNotMatch(claimStepResponse(sp, 'tea', 'spring-morning', 2, 2).text, /even more/);
+// The claim is about mornings only. Missing, skipped and later visits never disprove it.
+for (const p of plans) for (let d = 0; d < 7; d++) for (let t = 0; t < 3; t++) {
+  const reply = claimStepResponse(sp, p, 'spring-morning', d, t);
+  assert.equal(reply.challenged, p !== 'tea' && d === 6 && t === 0, p + '/' + d + '/' + t);
+  if (t !== 0 && reply.kind !== 'skipped') assert.match(reply.text, /about mornings/);
+}
+assert.match(claimStepResponse(sp, 'tea', 'spring-morning', 1, 2).text, /Tuesday teatime had 2 sparrows/);
+assert.match(claimStepResponse(sp, 'all', 'spring-morning', 5, 1).text, /Saturday at noon had 5 sparrows/);
 assert.equal(claimStepResponse(sp, 'all', 'spring-noon', 5, 1).kind, 'peak');
 assert.equal(claimStepResponse(au, 'tea', 'autumn-return', 6, 2).kind, 'plan-peak');
 assert.match(claimStepResponse(au, 'morning', 'autumn-return', 2, 0).text, /On Mornings, 2 sparrows on Wednesday morning/);
