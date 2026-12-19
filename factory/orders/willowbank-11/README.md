@@ -1,0 +1,13 @@
+# Willowbank 1.1 · Five returns
+
+The owner admitted all five. The first two share [spec 697](../../../docs/specs/697-ferry-and-gazette.md) and the project practice tables. Preserve the quick trade and archive label. Check a fresh visit and a return with different reading and math supports. No grade selector or automatic credit.
+
+| Fleet | Assignment | Evidence to look for |
+|---|---|---|
+| [LG-130](https://github.com/anotherpanacea-eng/fleet-coordination/blob/fleet-custody-state/backlog/cards/LG-130.json) | [Ferry mat](SLICE-BUILD-reed-trade.json) | Try the two-basket rescue and the shorter fence. Check the saved plan and a skipped market. |
+| [LG-131](https://github.com/anotherpanacea-eng/fleet-coordination/blob/fleet-custody-state/backlog/cards/LG-131.json) | [Gazette editor](SLICE-BUILD-headline.json) | Correct a misattribution. Accept an accurate attribution or seek another witness. Preserve the existing exhibit and project choices. |
+| [LG-132](https://github.com/anotherpanacea-eng/fleet-coordination/blob/fleet-custody-state/backlog/cards/LG-132.json) | [Marsh paper trial](INVESTIGATE-marsh-shower.json) | Repair either an uneven rainfall or an unequal start. No claim that the model establishes the cause of a town flood. |
+| [LG-133](https://github.com/anotherpanacea-eng/fleet-coordination/blob/fleet-custody-state/backlog/cards/LG-133.json) | [Ledger paper trial](INVESTIGATE-ledger-date.json) | Distinguish dates from causes in a new dispatch, even if the dates match. |
+| [LG-134](https://github.com/anotherpanacea-eng/fleet-coordination/blob/fleet-custody-state/backlog/cards/LG-134.json) | [High Ford observation](INVESTIGATE-courier-return.json) | After observation, assess landmarks and turns from the far bank before asking anyone to shorten a route. If direction is hidden, stop. |
+
+Run the paper trials once a player brings an earlier idea to the fence or dispatch in a different way. A scripted browser pass checks access only. Keep observation separate from instruction at High Ford. Leave the courier build on hold until an independent muted walk and a voluntary return have both been seen.

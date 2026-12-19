@@ -1,0 +1,33 @@
+{
+  "id": "INVESTIGATE-marsh-shower",
+  "type": "INVESTIGATE",
+  "tier": "A",
+  "batch": "willowbank-11",
+  "inputs": {
+    "pins": {
+      "main": "78402b3513a500fcd1a06fe21e4ceebd6ff17445",
+      "spec": "7af86847fd729a319675a8c1a3d870791848c615",
+      "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+    },
+    "card": "LG-132",
+    "seat": "Codex paper design, Neon High critique",
+    "files": [
+      "factory/lesson-brief.md",
+      "docs/specs/666-learning-in-the-world.md",
+      "dist/world/act-four-core.mjs",
+      "dist/world/act-four-orchard.mjs"
+    ],
+    "brief": "LG-132 · Prepare a paper trial only. Wait for a player to use the ferry or Gazette idea differently on return before running it. Compare both covers when seven of eight spaces are already occupied."
+  },
+  "output": "Player and facilitator sheets for two visits, including separate help and prerequisite check.",
+  "checks": [
+    "Show where all six drops go. Accept a count of empty spaces or runoff.",
+    "Repair either an uneven rainfall or an unequal start. No claim that the model establishes the cause of a town flood.",
+    "Check the source actions and hard prerequisites. Leave unobserved outcomes open."
+  ],
+  "accept": "Legible paper material only. Keep observation and build decisions on the linked Fleet card.",
+  "forbid": [
+    "Curriculum credit, age labels or new save fields",
+    "Shipping a game change or inventing a playtest result"
+  ]
+}
