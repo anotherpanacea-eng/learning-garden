@@ -169,6 +169,11 @@ function rail(root) {
     mark();
     if (count === row.length) {
       note.textContent += result === 'delivered' ? ' Delivered! Try both rows at a new stop.' : ' Bear is waiting. Try swapping two cards.';
+      if (predict.selectedIndex > 0) {
+        const end = pose.parcel === 'bear' ? 'With Bear' :
+          pose.carrying ? 'In Bobbin’s paws' : 'At stop ' + pose.parcel;
+        note.textContent += ' Your guess · ' + predict.value + '. End · ' + end + '.';
+      }
       strip.children[0].focus({preventScroll: true});
     }
   }

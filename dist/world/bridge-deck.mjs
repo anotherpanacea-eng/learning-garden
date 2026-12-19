@@ -76,12 +76,12 @@ function bench(root) {
         <legend>${strip.name} · ${strip.cost} tokens</legend>
         <div data-art></div>
         <div class="wb-row">
-          <button type="button" data-add aria-label="Add to ${key}">Add one</button>
-          <button type="button" data-remove aria-label="Take off ${key}">Take one off</button>
-          <button type="button" data-mark aria-label="Mark ${key}">Mark last held</button>
+          <button type="button" data-add aria-label="Add one to ${key}">Add one</button>
+          <button type="button" data-remove aria-label="Take one off ${key}">Take one off</button>
+          <button type="button" data-mark aria-label="Mark last held, ${key}">Mark last held</button>
         </div>
         <p role="status" data-test></p>
-        <p>Most held at 4 squares <b data-card></b></p>
+        <p>Most marked at 4 squares <b data-card></b></p>
       </fieldset>`).join('')}
     </div>
     <fieldset>
@@ -106,7 +106,7 @@ function bench(root) {
   for (const [key, strip] of Object.entries(strips)) {
     const panel = find('[data-sample=' + key + ']');
     const get = selector => panel.querySelector(selector);
-    let load = 0, marked = null;
+    let load = 0, marked = null, sagged = false;
     const note = get('[data-test]');
     function draw() {
       const width = key === 'reed' ? span : 4;
@@ -115,25 +115,21 @@ function bench(root) {
       get('[data-card]').innerHTML = marked === null ? '—' : marked + counters(marked);
       note.textContent = width !== 4 ? '2 squares. No test here yet. Reset the supports.' :
         !load ? '4 squares. Center empty.' : result === 'sag' ?
-          load + ' made it sag. Mark the load just before this.' :
-          load + ' held. Try one more.';
+          load + ' made it sag. Take one off. Mark what held.' :
+          load + (sagged ? ' held. Mark this load.' : ' held. Try one more.');
       get('[data-add]').disabled = width !== 4 || result === 'sag';
       get('[data-remove]').disabled = !load;
-      get('[data-mark]').disabled = width !== 4;
+      get('[data-mark]').disabled = result !== 'level';
     }
-    get('[data-add]').onclick = () => { load++; draw(); note.scrollIntoView({block: 'nearest'}); };
-    get('[data-remove]').onclick = () => { load--; draw(); };
+    get('[data-add]').onclick = () => { sagged = false; load++; draw(); note.scrollIntoView({block: 'nearest'}); };
+    get('[data-remove]').onclick = () => { sagged = testLoad(key, 4, load) === 'sag'; load--; draw(); };
     get('[data-mark]').onclick = () => {
-      if (!load) {
-        note.textContent = 'Add a counter first.';
-        return;
-      }
-      marked = Math.max(marked ?? 0, Math.min(load, strip.holds));
+      marked = Math.max(marked ?? 0, load);
       draw();
-      note.textContent = 'The card shows the most held so far. ' + marked + (marked === 1 ? ' counter.' : ' counters.');
+      note.textContent = 'The card shows the most you marked. ' + marked + (marked === 1 ? ' counter.' : ' counters.');
       get('[data-card]').scrollIntoView({block: 'nearest'});
     };
-    reset[key] = () => { load = 0; draw(); };
+    reset[key] = () => { sagged = false; load = 0; draw(); };
     draw();
   }
   for (const btn of root.querySelectorAll('[data-span]')) {

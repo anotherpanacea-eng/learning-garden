@@ -73,8 +73,10 @@ def visit(page, origin):
     button(bench, 'Card 1, Pick up').press('Enter')
     button(bench, 'Card 2, Forward').tap()
     expect(button(bench, 'Card 2, Pick up')).to_be_focused()
+    picks.select_option(label='Still at 1')
     button(bench, 'Run').tap()
     expect(message).to_contain_text('Delivered!')
+    expect(message).to_contain_text('Your guess · Still at 1. End · With Bear.')
     bench.get_by_text('Add a card · up to eight', exact=True).tap()
     turn = button(bench, 'Turn')
     for _ in range(4):
