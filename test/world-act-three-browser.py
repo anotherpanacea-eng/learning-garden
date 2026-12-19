@@ -214,7 +214,10 @@ def test_earned_route_and_full_act3_arc(page, origin):
         page.locator('#act3-tab-story').tap()
         page.locator('[data-open-chapter="letters"]').tap()
         expect(page.locator('#act3-letters-offer')).to_be_disabled()
-        expect(page.locator('#act-three-letters')).to_contain_text('Write to Nuria upstream')
+        letters = page.locator('#act-three-letters')
+        expect(letters).to_contain_text('Nuria drew her flood post')
+        expect(letters).to_contain_text('yesterday’s weather from downstream')
+        expect(letters).to_contain_text('The water touched the bridge')
         expect(page.locator('[data-slot="greeting"][aria-pressed="true"]')).to_have_count(0)
         visit1_orders = page.evaluate("""() => ['greeting', 'topic', 'question'].map(
             slot => [...document.querySelectorAll(`[data-slot="${slot}"]`)].map(b => b.dataset.value)
