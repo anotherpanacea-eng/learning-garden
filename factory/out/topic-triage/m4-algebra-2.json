@@ -44,7 +44,7 @@
         "mt_FX4a2Q8XXN"
       ],
       "action": "No suitable walking-world player action: no balance or inverse-operation equation solver exists inside /world/ (Library #workshop/balance lives behind the Library door).",
-      "reuse": "Unassigned. Solving linear equations is absent in /world/ (hard prerequisites inverse operations, equation writing, and substitution need support first).",
+      "reuse": "Unassigned. Solving linear equations is absent in /world/ (hard prerequisites inverse operations, equation writing, and substitution need support first). Treat the early encounter as exposure only. Balance objects first. Solve for an unknown only after practicing inverse operations. Check the full hard chain before independent use (planned through Act V).",
       "source": "dist/world/ribbon-core.mjs, dist/world/ribbon-box-core.mjs, dist/world/clockwork-core.mjs, dist/world/mill-core.mjs, dist/world/orchard-core.mjs, dist/world/content/valley.json",
       "question": "Should Act IV Brook mill host a balance-scale equation bench bridging #workshop/balance into the walking world?"
     },
@@ -61,7 +61,7 @@
       ],
       "soft": [],
       "action": "No suitable walking-world player action: no world toy performs inverse-operation transformations on both sides of an equation to isolate a variable.",
-      "reuse": "Unassigned. Symbolic equation transformation is absent in /world/ (hard prerequisites Algebraic Notation and Solving Linear Equations need support first).",
+      "reuse": "Unassigned. Symbolic equation transformation is absent in /world/ (hard prerequisites Algebraic Notation and Solving Linear Equations need support first). Treat the early encounter as exposure only. Try one equivalent rearrangement with tiles. Revisit symbolic steps after undoing an operation. Check the full hard chain before independent use (planned through Act V).",
       "source": "dist/world/ribbon-core.mjs, dist/world/ribbon-box-core.mjs, dist/world/clockwork-core.mjs, dist/world/mill-core.mjs, dist/world/orchard-core.mjs, dist/world/content/valley.json",
       "question": "Should inverse-operation steps share the same Act IV Brook mill balance bench as linear equation solving?"
     },
@@ -132,7 +132,7 @@
       ],
       "soft": [],
       "action": "No suitable walking-world player action: walking across Willowbank valley uses free canvas navigation without a labelled four-quadrant signed coordinate grid.",
-      "reuse": "Unassigned. Four-quadrant coordinate reading and plotting are absent in /world/ (direct hard prerequisites in coordinate geometry and signed fractions need separate support).",
+      "reuse": "Unassigned. Four-quadrant coordinate reading and plotting are absent in /world/ (direct hard prerequisites in coordinate geometry and signed fractions need separate support). Treat the early encounter as exposure only. Locate a whole-number point now. Return to fractional and signed coordinates after the number-line work. Check the full hard chain before independent use (planned through Act IV).",
       "source": "dist/world/ribbon-core.mjs, dist/world/ribbon-box-core.mjs, dist/world/clockwork-core.mjs, dist/world/mill-core.mjs, dist/world/orchard-core.mjs, dist/world/content/valley.json",
       "question": "Should an Act III-IV harbour or map-table grid at Lake ferry introduce four-quadrant coordinates with positive and negative axes?"
     },

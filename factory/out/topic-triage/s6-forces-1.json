@@ -187,7 +187,7 @@
         "mt_OUv-QXmW7_"
       ],
       "action": "No suitable walking-world player action: no world toy lets the player observe a repeating motion pattern (such as a swing, pendulum, or rolling track) and predict future motion.",
-      "reuse": "Unassigned. Motion-pattern prediction is absent in /world/ (hard prerequisite Balanced & Unbalanced Forces needs support first).",
+      "reuse": "Unassigned. Motion-pattern prediction is absent in /world/ (hard prerequisite Balanced & Unbalanced Forces needs support first). Treat the early encounter as exposure only. Describe the repeated motion first. Predict a changed path after comparing balanced and unbalanced forces. Check the full hard chain before independent use (planned through Act IV).",
       "source": "dist/world/regatta.mjs, dist/world/regatta-core.mjs, dist/world/mill.mjs, dist/world/mill-core.mjs, dist/world/valley.mjs, dist/world/content/valley.json, curriculum/topic-coverage.csv",
       "question": "Could the mill clock pendulum or lantern swing host an Act III motion-pattern observation and prediction check?"
     },
@@ -246,7 +246,7 @@
         "mt_F3ATPTCYm6"
       ],
       "action": "No suitable walking-world player action: mill.mjs cuts planks to span a 1-5 space gap and pushes a cart across without interactive levers, pulleys, or gear trains (Library #workshop/hinge and #workshop/lift live behind the Library door).",
-      "reuse": "Unassigned in /world/. Simple-machine force multiplication is absent in /world/ (hard prerequisite Balanced & Unbalanced Forces needs support first).",
+      "reuse": "Unassigned in /world/. Simple-machine force multiplication is absent in /world/ (hard prerequisite Balanced & Unbalanced Forces needs support first). Treat the early encounter as exposure only. Watch the lever move first. Explain what changes when the load moves after exploring force balance. Check the full hard chain before independent use (planned through Act IV).",
       "source": "dist/world/regatta.mjs, dist/world/regatta-core.mjs, dist/world/mill.mjs, dist/world/mill-core.mjs, dist/world/valley.mjs, dist/world/content/valley.json, curriculum/topic-coverage.csv",
       "question": "Should Act III Brook mill add a lever-fulcrum or waterwheel-gear bench extending the Library #workshop/hinge and #workshop/lift mechanics?"
     }
