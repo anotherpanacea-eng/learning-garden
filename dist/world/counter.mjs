@@ -1,3 +1,4 @@
+import {attachBatchPlanner} from './batch-planner.mjs';
 import {readContent, valley} from './core.mjs';
 import {scoop, move, serve, anotherTable, orderTable, addPlate, removePlate, movePuff, checkOrder} from './supper-core.mjs';
 import {colours, pitches, repeatPart, firstTangle} from './ribbon-core.mjs';
@@ -82,6 +83,73 @@ export function attachCounter(round, farms, refresh, audio, openBirthday) {
   const [orderCard, pileButton, platesBox, addButton, dropButton, showButton, orderRing, orderReply, orderTables,
     laterButton, bakeButton, giftBox, thanks, demo] = ['card', 'pile', 'plates', 'add', 'remove', 'show', 'ring',
     'reply', 'tables', 'next', 'bake', 'gift', 'thanks', 'demo'].map(piece);
+  // A second tray never owns the real plates, the bell or the story callback.
+  const tryTray = make('button', {type: 'button', id: 'try-tray', hidden: true});
+  help.after(tryTray);
+  const batch = attachBatchPlanner({audio, puff, farms, onPreferences: chooseTray,
+    onBack: () => tryTray.focus()});
+  const little = make('dialog', {id: 'little-tray'});
+  little.setAttribute('aria-labelledby', 'little-goal');
+  little.innerHTML = '<h2 id="little-goal">Sample tray</h2><p></p>' +
+    '<div><button></button><button></button></div><p role="status"></p>' +
+    '<button id="little-hear">Hear</button><button id="little-edit">How I like to play</button>' +
+    '<button id="little-back">Back to the table</button>';
+  document.body.append(little);
+  let pair = [0, 0], practiceOrder = null, practicing = false;
+  function drawPair() {
+    const {reading} = farms.preferences;
+    little.querySelector('p').textContent = reading === 'short' ? 'Tap each plate twice. Tap again to empty it.' :
+      reading === 'original' ? 'Ember’s ticket · 2 guests · 2 each. Tap to add one. Tap a full plate to empty it.' :
+      'Pip and Dot want two puffs each. Tap a plate to give it one puff. Tap a full plate to start that plate again.';
+    little.querySelectorAll('div button').forEach((b, i) => {
+      b.innerHTML = heap(pair[i]) + '<b>' + pair[i] + ' / 2</b>';
+      b.setAttribute('aria-label', 'Plate ' + (i + 1) + ', ' + onePuff(pair[i]) + ' of 2');
+      b.onclick = () => { pair[i] = (pair[i] + 1) % 3; drawPair(); };
+    });
+    little.querySelector('[role=status]').textContent = pair.every(n => n === 2)
+      ? 'Two each. 2 + 2 = 4 puffs.' : 'Plate 1 has ' + pair[0] + '. Plate 2 has ' + pair[1] + '.';
+    byId('little-hear').hidden = !audio.localVoice();
+  }
+  byId('little-hear').onclick = () => audio.speak([...little.querySelectorAll('p')].map(p => p.textContent).join(' '));
+  byId('little-edit').onclick = chooseTray;
+  byId('little-back').onclick = () => little.close();
+  little.onclose = () => audio.stopHearing();
+  function trayLabel() {
+    tryTray.textContent = practicing ? 'How I like to play' :
+      {pictures: 'Sample tray', work: 'Share six', plan: 'Plan batches'}[farms.preferences.math];
+  }
+  function chooseTray() {
+    quiet();
+    const before = farms.preferences.math;
+    farms.editPreferences(() => {
+      trayLabel();
+      if (little.open) drawPair();
+      if (practicing) drawOrder();
+      batch.refresh();
+    });
+    document.querySelector('#play-preferences[open]').addEventListener('close', () => {
+      if (!dialog.open || before === farms.preferences.math) return;
+      little.close();
+      batch.close();
+      if (practicing) leaveOrder();
+      openTray();
+    }, {once: true});
+  }
+  function openTray() {
+    if (practicing) return chooseTray();
+    interrupt();
+    if (farms.preferences.math === 'plan') return batch.open();
+    if (farms.preferences.math === 'work') {
+      practicing = true;
+      game = practiceOrder ?? newGame(0, []);
+      render();
+      orderCard.focus();
+      return;
+    }
+    drawPair();
+    little.showModal();
+  }
+  tryTray.onclick = openTray;
   const birthday = byId('birthday-open');
   birthday.onclick = e => {
     if (!stage || !kitchen || welcome() || example || drag || ember.state || game) return;
@@ -306,13 +374,15 @@ export function attachCounter(round, farms, refresh, audio, openBirthday) {
     go.hidden = Boolean(puzzle || (game && !example));
     orderOpen.hidden = !orderReady || Boolean(example || puzzle || game);
     if (kitchen) orderOpen.replaceChildren(make('span', {innerHTML: puff}), pack.challenge.offer);
+    tryTray.hidden = !kitchen || Boolean(example || puzzle || game && !practicing || tableServed);
+    if (kitchen) trayLabel();
     sheet.hidden = !game || Boolean(example);
     if (game && !example) drawOrder();
     showMemory();
     drawTools();
     text();
     showGathering();
-    next.hidden = Boolean(example) || welcome() && !tableServed;
+    next.hidden = Boolean(example || practicing) || welcome() && !tableServed;
     next.textContent = welcome() ? (round.story?.tables >= 6 ? pack.welcome.finish : pack.welcome.next) : 'Next';
     go.disabled = welcome() && tableServed && !example;
     birthday.hidden = !kitchen || welcome() || Boolean(example || puzzle || game);
@@ -343,7 +413,7 @@ export function attachCounter(round, farms, refresh, audio, openBirthday) {
         title.append(dot);
       }
       if (game && !example) {
-        title.textContent = onePuff(guests * bites);
+        title.textContent = onePuff(6);
         sample.hidden = true;
         sample.removeAttribute('aria-label');
       } else {
@@ -618,6 +688,7 @@ export function attachCounter(round, farms, refresh, audio, openBirthday) {
         served = {next: goal, plates: [...draft]};
         ember.offer.hidden = false;
       }
+      if (welcome()) tryTray.hidden = true;
       orderReady = guests === 3 && bites === 2;
       orderOpen.hidden = !orderReady;
       if (welcome()) {
@@ -643,12 +714,18 @@ export function attachCounter(round, farms, refresh, audio, openBirthday) {
   // Ember's order: a pile and plates over six puffs. Nothing here is saved or credited.
   const newGame = (card, done) => ({card, done, table: orderTable(), source: null, fuller: [],
     reply: {words: pack.challenge.start, result: ''}, baked: false, gift: null});
+  function practiceCard(card) {
+    if (!practicing || farms.preferences.reading === 'short') return card.text;
+    if (farms.preferences.reading === 'original') return 'Ticket · 6 puffs · ' + card.text;
+    return game.card ? 'Pip and Dot share six puffs equally. How many does each get?' :
+      'Ember puts two puffs on every plate. How many plates can she fill with six?';
+  }
   function drawOrder() {
     const c = pack.challenge, card = c.cards[game.card], t = game.table, plates = guestPlates(t);
     const done = Boolean(game.done[game.card]), both = done && game.card === 1;
     piece('title').textContent = c.title + ' · ' + 'AB'[game.card];
     piece('close').setAttribute('aria-label', c.close);
-    orderCard.textContent = card.text;
+    orderCard.textContent = practiceCard(card);
     piece('hint').innerHTML = card.each ? onDish(card.each) + '<span>× ?</span>' : '<i class=dish>?</i>'.repeat(card.plates);
     pileButton.innerHTML = heap(pileOf(t)) + '<span>' + c.pile + ' · ' + pileOf(t) + '</span>';
     pileButton.setAttribute('aria-label', c.pile + ', ' + onePuff(pileOf(t)));
@@ -760,7 +837,7 @@ export function attachCounter(round, farms, refresh, audio, openBirthday) {
   }
   function orderWords() {
     const plates = guestPlates(game.table), pile = pileOf(game.table);
-    return [title.textContent + '.', pack.challenge.cards[game.card].text,
+    return [title.textContent + '.', practiceCard(pack.challenge.cards[game.card]),
       upper(spoken(plates.length)) + (plates.length === 1 ? ' plate.' : ' plates.'),
       upper(plates.map(spoken).join(', ')) + '.',
       pile ? upper(spoken(pile)) + ' in the pile.' : 'The pile is empty.',
@@ -781,9 +858,12 @@ export function attachCounter(round, farms, refresh, audio, openBirthday) {
   }
   function leaveOrder() {
     if (!game) return;
+    const sampleGame = practicing;
+    if (sampleGame) practiceOrder = game;
+    practicing = false;
     closeOrder();
     render();
-    orderOpen.focus();
+    (sampleGame ? tryTray : orderOpen).focus();
   }
   orderOpen.addEventListener('click', openOrder);
   piece('close').addEventListener('click', leaveOrder);
@@ -1011,6 +1091,12 @@ export function attachCounter(round, farms, refresh, audio, openBirthday) {
   });
 
   function clear() {
+    practicing = false;
+    practiceOrder = null;
+    pair = [0, 0];
+    little.close();
+    batch.reset();
+    tryTray.hidden = true;
     bowStrip.close();
     interrupt();
     discard();
