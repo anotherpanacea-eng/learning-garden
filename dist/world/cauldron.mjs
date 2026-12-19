@@ -13,6 +13,7 @@ import {attachBreakfast} from './breakfast.mjs';
 import {attachClockwork} from './clockwork.mjs';
 import {paintLeak} from './pip.mjs';
 import {paintMending} from './barn-picture.mjs';
+import {attachScore} from './score.mjs';
 import {createReader, localVoice, requestWords} from './narration.mjs';
 import {guideCues} from './guide-voice.mjs';
 import {attachValley} from './valley.mjs';
@@ -458,9 +459,15 @@ export function attachCauldron(scene) {
     }
   }
 
-  const reader = createReader(() => sound ??= new AudioContext());
-  const stopHearing = () => reader.stop();
+  const context = () => sound ??= new AudioContext();
+  const reader = createReader(context);
+  let score;
+  function stopHearing() {
+    score?.stop();
+    reader.stop();
+  }
   function read(id, text, status) {
+    score.stop();
     return reader.read(id, text, status, muted);
   }
   function speak(text) {
@@ -1320,6 +1327,7 @@ export function attachCauldron(scene) {
     button.setAttribute('aria-pressed', String(muted));
     button.addEventListener('click', () => {
       muted = !muted;
+      score.sync();
       try {
         if (muted) sessionStorage.setItem('willowbank-muted', '1');
         else sessionStorage.removeItem('willowbank-muted');
@@ -1359,7 +1367,9 @@ export function attachCauldron(scene) {
     stopHearing();
     stopNotes();
   });
+  score = attachScore(round, context, () => muted, reader);
   const farms = attachFarmPanel(round, welcome, () => {
+    score.reset();
     for (const actor of actors) actor.settle?.();
     nest.reset();
     breakfast.offer(false);
@@ -1382,6 +1392,7 @@ export function attachCauldron(scene) {
   const library = attachLibraryDoor(farms, () => scene.stopWalking());
   day = attachValley(scene, round, farms, library, {
     playSound, read, speak, stopHearing, localVoice, stopNotes,
+    moment: score.moment,
     music: (clip, status, finish) => reader.music(clip, status, muted, finish),
   });
 

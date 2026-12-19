@@ -502,8 +502,10 @@ export function attachFirstPage(scene, round, farms, refresh, audio, serve, town
         break;
       case 'reveal':
         button(actions, pack.read, () => {
-          if (!inheritedAct1) keep({page: true});
+          const first = !inheritedAct1 && !round.story?.page;
+          if (first) keep({page: true});
           show('map');
+          if (first) audio.moment(1, dialog);
         });
         break;
       case 'map':
@@ -519,8 +521,9 @@ export function attachFirstPage(scene, round, farms, refresh, audio, serve, town
         button(actions, invitations.show, town.loft.open).id = 'page-show';
         button(actions, 'Celebrate', event => {
           if (!canCelebrate(round.story)) return;
-          if (!round.story.celebrated) keep({celebrated: true});
-          town.ending.open(event);
+          const first = !round.story.celebrated;
+          if (first) keep({celebrated: true});
+          town.ending.open(event, 'party', first);
         }).id = 'page-celebrate';
         button(actions, 'Page 2', event => town.ending.open(event, 'ledger')).id = 'page-ledger';
         button(actions, 'Nuria’s letter', event => town.ending.open(event, 'letter')).id = 'page-letter';

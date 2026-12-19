@@ -54,6 +54,7 @@ export function attachWelcome(scene, pause) {
       <p id="welcome-save">Only farms save your progress.</p>
       <button type="button" autofocus aria-describedby="welcome-save">Start a farm</button>
       <button type="button" id="welcome-explore" aria-describedby="welcome-save">Just explore</button>
+      <label class="score-switch"><input data-score type="checkbox"> Music while I play</label>
     </section>`;
   document.body.append(dialog);
   const button = dialog.querySelector('[autofocus]');

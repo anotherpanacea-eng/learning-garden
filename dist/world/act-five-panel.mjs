@@ -65,7 +65,10 @@ export function attachActFive(scene, round, farms, refresh, audio, keeper, final
     const bind = button(root, 'bind-' + path.id, 'Bind this page · ' + path.title, () => {
       const state = view();
       if (!bind.isConnected || !state.canEnd || !state.bindablePaths.includes(path.id)) return;
-      if (apply(endActFive(round.story, path.id))) show('ending', state.seasonCode);
+      if (apply(endActFive(round.story, path.id))) {
+        show('ending', state.seasonCode);
+        audio.moment(5, dialog);
+      }
     }, true);
     bind.dataset.a5Bind = path.id;
   }

@@ -46,6 +46,7 @@ export function createReader(getContext) {
     active = reading;
     if (muted) {
       if (music) stop();
+      reading.unavailable = true;
       if (status) status.textContent = 'Sound is off.';
       return;
     }
@@ -94,6 +95,7 @@ export function createReader(getContext) {
       }
     }
     function unavailable() {
+      reading.unavailable = true;
       if (active === reading && status) status.textContent = text + ' Couldn’t play the voice. Try Hear again.';
     }
     try {
@@ -118,5 +120,5 @@ export function createReader(getContext) {
   function stopMusic() {
     if (active?.music) stop();
   }
-  return {read, stop, music, stopMusic};
+  return {read, stop, music, stopMusic, get busy() { return !!active && !active.unavailable; }};
 }
