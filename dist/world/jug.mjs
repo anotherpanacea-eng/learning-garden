@@ -541,8 +541,12 @@ export function attachJug(scene, round, farms, audio, exits) {
     el('proof').scrollIntoView({block: 'nearest'});
   };
 
+  function currentTask() {
+    return !el('plan').hidden ? 'plan' : vs ? 'work' : 'pictures';
+  }
   function refreshText() {
-    const {math, reading} = farms.preferences ?? {math: 'pictures', reading: 'short'};
+    const math = currentTask();
+    const {reading} = farms.preferences ?? {math: 'pictures', reading: 'short'};
     const mathName = {pictures: 'Pictures', work: 'Work it out', plan: 'Plan ahead'};
     const textName = {short: 'Short', longer: 'Full story', original: 'Original clues'};
     el('settings').textContent = mathName[math] + ' · ' + textName[reading] + ' · Change';
@@ -568,7 +572,7 @@ export function attachJug(scene, round, farms, audio, exits) {
     farms.editPreferences((prefs, key) => {
       if (key === 'math') changeTask(prefs.math);
       else refreshText();
-    });
+    }, currentTask());
   };
   el('flask').onclick = () => { changeTask('plan'); el('settings').focus(); };
   el('vs-back').onclick = el('return').onclick = () => {
