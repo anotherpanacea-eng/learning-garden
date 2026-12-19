@@ -100,6 +100,12 @@ export function attachFirstPage(scene, round, farms, refresh, audio, serve, town
     bookmark();
   }
   function townChapter() {
+    if (round.story?.acts?.V?.started) {
+      button(actions, 'Page 5 · For the next Keeper', () => {
+        close();
+        void town.actFive.open(tag);
+      }).id = 'page-act5';
+    }
     if (!round.story?.acts?.IV?.started) return;
     button(actions, 'Page 4 · The town meeting', () => {
       close();
@@ -109,9 +115,14 @@ export function attachFirstPage(scene, round, farms, refresh, audio, serve, town
   function direction(at) {
     const story = round.story;
     const river = story?.acts?.III;
+    const journal = story?.acts?.V;
+    if (journal?.started) {
+      if (journal.ended) return 'Page 5 · Read your project';
+      return journal.path ? 'Page 5 · Your project' : 'Page 5 · Pick a question';
+    }
     const townAct = story?.acts?.IV;
     if (townAct?.started) {
-      if (townAct.ended) return 'Act IV · See the town plan';
+      if (townAct.ended) return 'Page 4 · Meeting ending → Page 5';
       if (townAct.offers?.length >= 2) return 'Café · Town meeting';
       return townAct.offers?.includes('account') ? 'Old marsh · Rain trays' : 'Café · Hollis’s ledger';
     }
@@ -148,7 +159,7 @@ export function attachFirstPage(scene, round, farms, refresh, audio, serve, town
     tag.setAttribute('aria-describedby', hint.id);
     const cover = at === 'map' ? 'map' : round.story?.parcel ? 'drying' : 'parcel';
     const tables = at === 'supper' || at === 'feast' ? round.story.tables : 0;
-    const mark = cover + tables + (round.story?.acts?.IV?.started ? 'town' : '') + (round.story?.acts?.III?.started ? 'river' : '');
+    const mark = cover + tables + (round.story?.acts?.V?.started ? 'projects' : '') + (round.story?.acts?.IV?.started ? 'town' : '') + (round.story?.acts?.III?.started ? 'river' : '');
     if (tag.dataset.cover === mark) return;
     tag.dataset.cover = mark;
 
@@ -169,6 +180,7 @@ export function attachFirstPage(scene, round, farms, refresh, audio, serve, town
     tag.append(title);
     if (round.story?.acts?.III?.started) destination = 'Beyond Willow Bridge';
     if (round.story?.acts?.IV?.started) destination = 'The Town Has Two Stories';
+    if (round.story?.acts?.V?.started) destination = 'A Question of Your Own';
     tag.setAttribute('aria-label', 'Story · ' + destination);
     tag.title = destination;
     barnLabel.textContent = label;
