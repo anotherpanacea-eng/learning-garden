@@ -4,11 +4,13 @@
 
 Use the selected instrumental arrangements of *The Mended Box*, made with Google Flow Music (Lyria). One performance supplies the tune, winding sounds and interrupted turns. Package only the game cuts, stripped of account metadata and cover art. Keep the sessions, lyrics, stems and rejected takes out of the repository.
 
+Codex cuts all four intermediate MP3s from that same performance. The listening prototype already isolated the eight attacks, including the third and sixth, and made a lower answering part by playing selected plucks an octave down. Reuse those sounds. No separate stems or new generations needed.
+
 ## A story object
 
 The storm knocks a little box off the sill. Put a small, plainly labelled **Music box** disclosure in Story beside the existing reading material, reachable on the storm and map, including inherited arrivals. Keep the main action and the way to leave easy to find. Show what changed in a sentence and on eight positions. Mark the missing pins by shape as well as colour. A player with sound off can follow every repair. Wind by choice, stop immediately or replay. At homecoming point back to the box. No autoplay, looping, quiz, task requirement or background score.
 
-Use the current farm’s validated story view, taking the furthest confirmed milestone. An inherited act or a later act already underway includes its earlier repairs. No separate music save, migration, credit, write on listen or dependence on reading amount. Temporary play follows the same story for the visit. Reopening a chapter never rolls back a repair.
+Use the current farm’s validated story view, taking the furthest confirmed milestone. An inherited act or a later act already underway includes its earlier repairs. No separate music save, migration, curriculum credit, write on listen or dependence on reading amount. Temporary play follows the same story for the visit. Reopening a chapter never rolls back a repair.
 
 | Through | What you hear |
 | --- | --- |
@@ -19,7 +21,7 @@ Use the current farm’s validated story view, taking the furthest confirmed mil
 | IV · Meeting ending | The sixth pin fits. Hear the whole short turn with its answer. |
 | V · Return, and all of VI | The chosen homecoming recording with the guitar and the last turn of the box. |
 
-Use act endings, not the number of revealed Pages. Pages 4 and 5 can be visible on entry. Do not require a particular project, route or season. Keep the damaged opening available for comparison once repairs start, without changing the farm.
+The homecoming starts at `act5.ended` (or an existing Act VI start), never on entering Act V. Use act endings, not the number of revealed Pages. Pages 4 and 5 can be visible on entry. Do not require a particular project, route or season. Keep the damaged opening available for comparison once repairs start, without changing the farm.
 
 ## Playback and release
 
