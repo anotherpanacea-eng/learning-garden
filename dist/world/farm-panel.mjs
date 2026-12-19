@@ -55,6 +55,9 @@ export function attachFarmPanel(round, welcome, refreshRound, resetWalk) {
   const choices = byId('new-farm-pictures');
   const persistence = byId('persistence-note');
   const pickerMessage = byId('picker-message');
+  const startNew = byId('start-new-farm');
+  const options = byId('farm-options');
+  const pickerTitle = byId('farm-picker-title');
   const backToVisit = byId('back-to-visit');
   const name = byId('hero-name');
   const fileInput = byId('farm-file');
@@ -115,6 +118,11 @@ export function attachFarmPanel(round, welcome, refreshRound, resetWalk) {
   }
 
   function clearSelection() {
+    if (selection.parentElement === picker) {
+      panel.append(selection);
+      options.hidden = false;
+      pickerTitle.textContent = 'Choose a farm';
+    }
     staged = null;
     selectedPicture = null;
     selection.hidden = true;
@@ -150,6 +158,7 @@ export function attachFarmPanel(round, welcome, refreshRound, resetWalk) {
     clearSelection();
     if (panel.open) panel.close();
     pictures.replaceChildren();
+    startNew.hidden = true;
     pickerMessage.textContent = '';
     canReturnToVisit = fromVisit;
     backToVisit.hidden = !fromVisit;
@@ -161,6 +170,8 @@ export function attachFarmPanel(round, welcome, refreshRound, resetWalk) {
       pickerMessage.textContent = 'Farms could not be read.';
       return;
     }
+    if (trouble) pickerMessage.textContent = 'Go back and save a copy before starting a new farm.';
+    else startNew.hidden = false;
     for (const farm of farms) {
       if (!readableFarm(farm)) {
         pickerMessage.textContent = 'A farm could not open in this version.';
@@ -193,8 +204,13 @@ export function attachFarmPanel(round, welcome, refreshRound, resetWalk) {
     selection.hidden = false;
     status();
     if (!candidate.progress) return;
-    const taken = new Set((await listFarms() ?? []).map(farm => farm.picture));
+    const farms = await listFarms();
     if (staged !== candidate) return;
+    if (!farms && options.hidden) {
+      byId('farm-preview').textContent = 'Farms could not be read. Cancel and try again.';
+      return;
+    }
+    const taken = new Set((farms ?? []).map(farm => farm.picture));
     for (let index = 0; choices.childElementCount < symbols.length; index++) {
       const face = picture(index);
       if (taken.has(face.key)) continue;
@@ -230,12 +246,33 @@ export function attachFarmPanel(round, welcome, refreshRound, resetWalk) {
     });
   }
 
+  // Lend the chooser the existing confirmation controls. A fresh candidate
+  // never uses keepVisit(), which would snapshot the farm we are leaving.
+  startNew.addEventListener('click', async () => {
+    if (working || pending || trouble || !picker.open) return;
+    pickerTitle.textContent = 'Start a new farm';
+    options.hidden = true;
+    picker.append(selection);
+    const warning = canReturnToVisit && !owner ? ' This unsaved visit will end.' : '';
+    const choosing = choosePicture({progress: emptyProgress()},
+      'Choose a picture to start at the storm. Your other farms stay.' + warning);
+    picker.scrollTop = 0;
+    byId('cancel-farm').focus({preventScroll: true});
+    await choosing;
+    if (picker.open && options.hidden) choices.firstElementChild?.focus();
+  });
+  function cancelFresh() {
+    clearSelection();
+    startNew.focus();
+  }
   byId('just-explore').addEventListener('click', () => enter(null));
   backToVisit.addEventListener('click', () => picker.close());
   // Browser checks wait on this to know whether the picker or the world is up.
   picker.addEventListener('close', () => { document.body.dataset.visit = 'playing'; });
   picker.addEventListener('cancel', event => {
     event.preventDefault();
+    if (working) return;
+    if (options.hidden) return cancelFresh();
     if (canReturnToVisit) picker.close();
     else enter(null);
   });
@@ -258,13 +295,13 @@ export function attachFarmPanel(round, welcome, refreshRound, resetWalk) {
     void keepHere(() => gear.focus({preventScroll: true}));
   });
   // Opening with Enter moves focus straight to a picture. Wait for a new press.
-  panel.addEventListener('keydown', event => {
+  for (const dialog of [picker, panel]) dialog.addEventListener('keydown', event => {
     if (event.repeat && event.target.matches('button') && (event.key === 'Enter' || event.key === ' ')) event.preventDefault();
   });
   panel.addEventListener('close', () => {
     if (panel.open) return;
     afterKeeping = undefined;
-    if (!working) clearSelection();
+    if (!working && !picker.open) clearSelection();
   });
   panel.addEventListener('cancel', event => { if (working) event.preventDefault(); });
   byId('choose-farm').addEventListener('click', () => openPicker(true));
@@ -308,6 +345,7 @@ export function attachFarmPanel(round, welcome, refreshRound, resetWalk) {
     }
   });
   byId('cancel-farm').addEventListener('click', () => {
+    if (options.hidden) return cancelFresh();
     if (afterKeeping) panel.close();
     else clearSelection();
   });
@@ -320,8 +358,10 @@ export function attachFarmPanel(round, welcome, refreshRound, resetWalk) {
       if (!store) throw new Error('No farm storage');
       const result = await store.create({...staged, id: crypto.randomUUID(), picture: selectedPicture});
       if (result.status === 'saved') {
-        const done = afterKeeping;
+        const fresh = selection.parentElement === picker;
+        const done = fresh ? undefined : afterKeeping;
         enter(result.farm, Boolean(done));
+        if (fresh) welcome.open(undefined, true);
         done?.();
         void checkPersistence(result.first);
       } else if (result.status === 'occupied') {
@@ -332,7 +372,9 @@ export function attachFarmPanel(round, welcome, refreshRound, resetWalk) {
         throw new Error('The farm could not be read.');
       }
     } catch {
-      byId('farm-preview').textContent = 'The farm could not be saved. You can keep playing or save a copy.';
+      byId('farm-preview').textContent = options.hidden
+        ? 'The new farm could not be saved. Cancel and try again.'
+        : 'The farm could not be saved. You can keep playing or save a copy.';
     } finally {
       working = false;
       status();

@@ -74,6 +74,7 @@ export function attachFirstPage(scene, round, farms, refresh, audio, serve, town
   const size = new ResizeObserver(() => requestAnimationFrame(bookmark));
   for (const part of [book, voiceStatus, el('leaf'), el('picture')]) size.observe(part);
 
+  const invitations = {market: 'Weekly market', garden: 'Garden book', birthday: 'Ember’s birthday', show: 'First show'};
   function updateOffers() {
     const status = byId('page-offers');
     if (!status) return;
@@ -84,7 +85,7 @@ export function attachFirstPage(scene, round, farms, refresh, audio, serve, town
     celebrate.hidden = !canCelebrate(round.story);
     celebrate.textContent = done ? 'Replay celebration' : 'Celebrate';
     byId('page-ledger').hidden = byId('page-letter').hidden = !(done || inheritedLetter);
-    for (const key of ['market', 'garden', 'birthday', 'show']) {
+    for (const key of Object.keys(invitations)) {
       const b = byId('page-' + key);
       b.dataset.offered = String(given.includes(key));
       b.setAttribute('aria-description', given.includes(key) ? 'Idea offered' : 'Open invitation');
@@ -94,9 +95,28 @@ export function attachFirstPage(scene, round, farms, refresh, audio, serve, town
       'The gathering is ready! You can keep playing, too.';
     bookmark();
   }
+  function direction(at) {
+    const story = round.story;
+    if (at === 'storm') return 'Open parcel';
+    if (at === 'drying') return 'Serve supper at the café';
+    if (at === 'supper') return `Café · Serve table ${story.tables + 1}`;
+    if (at === 'feast') return story.parcel ? 'Follow Dot' : 'Find the parcel';
+    if (!hasPageOneRead(story) && !story.celebrated) return 'Read Page 1';
+    if (story.celebrated || story.arrival?.choice === 'letter') return 'Read Nuria’s letter';
+    if (canCelebrate(story)) return 'Celebrate';
+    const given = offers(story);
+    const next = Object.keys(invitations).find(key => !given.includes(key));
+    return `Offer an idea · Try ${invitations[next]}`;
+  }
   function reminder() {
     updateOffers();
     const at = openAt(round.story);
+    // Two farms can share a cover but have different invitations.
+    const hint = byId('story-direction');
+    const words = direction(at);
+    if (hint.firstElementChild.textContent !== words) hint.firstElementChild.textContent = words;
+    hint.hidden = false;
+    tag.setAttribute('aria-describedby', hint.id);
     const cover = at === 'map' ? 'map' : round.story?.parcel ? 'drying' : 'parcel';
     const tables = at === 'supper' || at === 'feast' ? round.story.tables : 0;
     const mark = cover + tables;
@@ -324,10 +344,10 @@ export function attachFirstPage(scene, round, farms, refresh, audio, serve, town
         status.id = 'page-offers';
         status.setAttribute('role', 'status');
         actions.append(status);
-        button(actions, 'Weekly market', town.market.open).id = 'page-market';
-        button(actions, 'Garden book', town.garden.open).id = 'page-garden';
-        button(actions, 'Ember’s birthday', town.birthday.open).id = 'page-birthday';
-        button(actions, 'First show', town.loft.open).id = 'page-show';
+        button(actions, invitations.market, town.market.open).id = 'page-market';
+        button(actions, invitations.garden, town.garden.open).id = 'page-garden';
+        button(actions, invitations.birthday, town.birthday.open).id = 'page-birthday';
+        button(actions, invitations.show, town.loft.open).id = 'page-show';
         button(actions, 'Celebrate', event => {
           if (!canCelebrate(round.story)) return;
           if (!round.story.celebrated) keep({celebrated: true});
