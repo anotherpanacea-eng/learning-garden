@@ -98,7 +98,7 @@ export function attachCounter(round, farms, refresh, audio, openBirthday) {
   let pair = [0, 0], practiceOrder = null, practicing = false;
   function drawPair() {
     const {reading} = farms.preferences;
-    little.querySelector('p').textContent = reading === 'short' ? 'Tap each plate twice. Tap again to empty it.' :
+    little.querySelector('p').textContent = reading === 'short' ? '2 guests. 2 puffs each. Tap to add one. Tap a full plate to empty it.' :
       reading === 'original' ? 'Ember’s ticket · 2 guests · 2 each. Tap to add one. Tap a full plate to empty it.' :
       'Pip and Dot want two puffs each. Tap a plate to give it one puff. Tap a full plate to start that plate again.';
     little.querySelectorAll('div button').forEach((b, i) => {

@@ -36,7 +36,7 @@ export function mountWarning(root) {
         'At 6 the water’s already here. Count back one hour.';
     };
   }
-  for (const code of ['wrongDirection', 'correct', 'wrongTime']) {
+  for (const code of ['correct', 'wrongDirection', 'wrongTime']) {
     const b = document.createElement('button');
     b.lang = 'fr';
     b.dataset.warning = code;

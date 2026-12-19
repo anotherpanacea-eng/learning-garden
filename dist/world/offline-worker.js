@@ -1,6 +1,6 @@
 /* Generated for dist/world by scripts/build-world-offline.mjs. */
 const generation = {
-  "fingerprint": "ba4c2901ee9c3d497bff2ca2d3df9058b23cf7f9a9a361c97f6f78734d73f402",
+  "fingerprint": "d1ddf4da683330bcbdc45aa8fddbbb3825e95d1d70fb183b2c2743ae9d70d896",
   "assets": [
     [
       "../act-two-content.mjs",
@@ -28,7 +28,7 @@ const generation = {
     ],
     [
       "act-five-panel.mjs",
-      "57daa4c1d5cd8d6cd8897bf3f644146b1db1d2d021eec8de68cc64a225838982"
+      "4c94b73c0eedb9de686da007244b479e85902f1a7b6d7d0ad3b0516fedf2c30c"
     ],
     [
       "act-five-paths.mjs",
@@ -96,7 +96,7 @@ const generation = {
     ],
     [
       "act-six-journey.mjs",
-      "ecfb6277fea64c9fdef9d082eef1bad7f17300b2972c9028992d6ba1684eb177"
+      "7f357042b11892d919d71ecfe815e773766a4a7e6f624c7d780267b1218a8ae9"
     ],
     [
       "act-six-panel.mjs",
@@ -104,7 +104,7 @@ const generation = {
     ],
     [
       "act-six-rain.mjs",
-      "25976d4b0a969715c09f6a5b6447ba8572dad86ff11950edfb823590b8171142"
+      "f0926b7bc7b1e199eac1e735ec19d7f27fdd7743928bf2b2ba9a0fa8de6de269"
     ],
     [
       "act-six-routes.mjs",
@@ -704,7 +704,7 @@ const generation = {
     ],
     [
       "counter.mjs",
-      "f3914070f43f9a57d098d22b01b5d1b8f4addd0daed8a262573f0c484e291f49"
+      "f0ffbe265a76fe2e666f762427ddba3d75879fbb93c576c6b80458d6ba0170cd"
     ],
     [
       "craft-picture.mjs",
@@ -824,7 +824,7 @@ const generation = {
     ],
     [
       "headline.mjs",
-      "3d399937ebe0f13a6902fc059ff9b9a2ba3c85eb69e807aa5400d0edc8167898"
+      "d1d56c64d22e514de9f96cd6a542515ad6897d7b887cd9483586bb3d74967b3e"
     ],
     [
       "hearth.css",
@@ -864,7 +864,7 @@ const generation = {
     ],
     [
       "index.html",
-      "0e6b125dc4b7e92e3039f5b99df54001c9d32650bb8623aa8613596784a7256f"
+      "f3720dff1aeddcbd2a84930f71458d47b1135ce9505dc7ac93ab23301afd39ea"
     ],
     [
       "invitation.css",
@@ -1217,6 +1217,18 @@ const generation = {
     [
       "regroup.mjs",
       "703dafb80599bfaf5b2807aa33352dae138389d3623fb6dc77a0a759611ad2f9"
+    ],
+    [
+      "returns-core.mjs",
+      "91e92344836cdd324634cd8d000d302a5170e7405b5324474d2b79cc8a1adb8d"
+    ],
+    [
+      "returns.css",
+      "71226a7a244c6d4314207155dc7a4d48f51837407a36f5697b071702cc2bfae7"
+    ],
+    [
+      "returns.mjs",
+      "90eaa8b17595453915a68b6197220227b16ec948206d6ee3fa20ed242a39b63f"
     ],
     [
       "ribbon-box-core.mjs",

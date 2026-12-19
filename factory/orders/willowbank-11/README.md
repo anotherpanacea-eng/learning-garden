@@ -11,3 +11,7 @@ The owner admitted all five. The first two share [spec 697](../../../docs/specs/
 | [LG-134](https://github.com/anotherpanacea-eng/fleet-coordination/blob/fleet-custody-state/backlog/cards/LG-134.json) | [High Ford observation](INVESTIGATE-courier-return.json) | After observation, assess landmarks and turns from the far bank before asking anyone to shorten a route. If direction is hidden, stop. |
 
 The owner authorized the two playable trials under [spec 698](../../../docs/specs/698-marsh-and-ledger.md). Keep the earlier paper orders for comparison. The paper trials and the fence or dispatch observation are optional. A scripted browser pass checks access only. Keep observation separate from instruction at High Ford. Leave the courier build on hold until an independent muted walk and a voluntary return have both been seen.
+
+## LG-136 and LG-138
+
+[Four returns](../../../docs/specs/701-four-returns.md) adds the changed-rate ticket, open tray comparison, two editions and witness timeline on the Act V practice tables. [Difficulty findings](../../out/investigate/willowbank-difficulty.md) distinguish the original tasks from their extensions. [Six further studies](../../../docs/specs/702-next-encounters.md) are proposals only. The courier is still held.

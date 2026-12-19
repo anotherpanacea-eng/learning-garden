@@ -1,5 +1,7 @@
 # After the Storm: current roadmap
 
+[Willowbank · Four returns and qualification checks](https://github.com/anotherpanacea-eng/learning-garden/pull/772#issuecomment-7874503741) · [Difficulty across six acts](../factory/out/investigate/willowbank-difficulty.md) · [Proposed next encounters](specs/702-next-encounters.md)
+
 [Willowbank · Six-act score release checks](https://github.com/anotherpanacea-eng/learning-garden/pull/771#issuecomment-7873813984) · [Eight notes for Willowbank](specs/700-willowbank-score.md)
 
 [Willowbank · Music box release checks](https://github.com/anotherpanacea-eng/learning-garden/pull/770#issuecomment-7871208942) · [Repairs across the acts](specs/699-willowbank-music-box.md)

@@ -2,7 +2,7 @@
 
 LG-137 · 19 December 2026 · Investigation and proposed specifications only
 
-Start with **Bobbin**. The current card runner can already show where a plan breaks, and a second test can expose a lucky fix. Then **the regatta** and **Willow Bridge**. Both can be checked against exact cases. Pair **the two accounts** with **writing** once the editor’s audience and privacy boundaries have been reviewed. The **storm** needs a correction to its framing before a child trial. No builds, player trials, curriculum credit or new farm data authorized here. Leave High Ford and the courier unchanged.
+Start with **Bobbin**. The current card runner can already show where a plan breaks, and a second test can expose a lucky fix. Then **the regatta** and **Willow Bridge**. Both can be checked against exact cases. The two accounts can proceed independently. Before writing, review who can see the editor and what it keeps. The **storm** needs a correction to its framing before a child trial. No builds, player trials, curriculum credit or new farm data authorized here. Leave High Ford and the courier unchanged.
 
 ## What the six proposals share
 
@@ -34,7 +34,7 @@ Try the repaired row at 1 facing right with parcel at 2 and Bear at 3. Then move
 
 Act III, sending goods by water → Act IV, testing a claim. Keep the [race](../../dist/world/regatta.mjs) deterministic. [Rabbit’s note](../../dist/world/valley.mjs) requires a particular morning state, so offer a separate practice race directly at Dot’s ferry too. Leave the market untouched.
 
-Load four identical-backed tiles, one Puff, two Breeze and one Gust. Preview each wind by hand. Then draw uniformly, return the tile and mix each time. Record one result or run four together, showing each draw in order. One tile gives Duckling the win, two give a tie and one gives the boat the win. Line the four possible tiles up beside the four observed outcomes. Two ties are expected in four draws on average. Four wins for Duckling are possible too.
+Load four identical-backed tiles, one Puff, two Breeze and one Gust. Preview each wind by hand. Then draw uniformly, return the tile and mix each time. Record one result or run four together, showing each draw in order. Only the draw is random. Puff gives Duckling the win, Breeze a tie and Gust the boat a win. Line the four possible tiles up beside the four observed outcomes. Two ties are expected in four draws on average. Four wins for Duckling are possible too.
 
 Now let the player change one tile to make a boat win more likely than a tie. Replacing a Breeze with a Gust works. Replacing Puff with Gust makes a win and tie equally likely. Test both bags, retaining separate tallies. Never reroll a surprising sample to fit a prediction.
 
