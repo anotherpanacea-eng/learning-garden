@@ -1,0 +1,307 @@
+{
+  "order": "TOPIC-TRIAGE-w08-m3",
+  "fleet": "LG-103",
+  "pins": {
+    "main": "97e1a0ce87b039a7d97110b8d0218e3658389365",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "review": "Neon High LG-103 Wave 8 Mathematics triage pass (revised after Codex Astra 6.3 review). Candidate homes only. Live /world/ fit verified against main (97e1a0ce); upstream Marble title/description mismatches flagged; hard chains traced across main and Waves 4-7.",
+  "fit": "0 close reuse, 0 partial fit, 17 unassigned. Family is an authoring suggestion.",
+  "open_questions": [
+    "All 17 topics in w08-m3 (12 Number Representation & Place Value, 4 Addition & Subtraction, 1 Fractions) are unassigned in /world/ at 97e1a0ce.",
+    "Upstream Marble title/description mismatches flagged for awareness: mt__casygEB85 (\"Decimal place value\") actually teaches rounding decimals and whole numbers; mt_U9sme87C32 covers rounding to decimal places and significant figures; mt_RWUY7_IXvw (\"Numbers on a number line\") covers absolute value as distance from zero; mt_VVn1IXjkzn (\"Estimating by rounding\") covers rounding error bounds (a < x <= b).",
+    "Upper-elementary and middle-school precision/bounds/absolute-value topics (mt_HLUqHJ9Y7n, mt_U9sme87C32, mt_RWUY7_IXvw, mt_VVn1IXjkzn, mt_SBkTGjiZjZ) belong in Act V-VI Library #numbers / Paris archive modules."
+  ],
+  "rows": [
+    {
+      "topic_id": "mt_NLSfvB9vUl",
+      "name": "Rounding to 10, 100, 1000",
+      "place": null,
+      "character": "Bobbin",
+      "family": "M1-III",
+      "fit": 0,
+      "hard": [
+        "mt_jY7uf0Cb7o"
+      ],
+      "soft": [
+        "mt_AQcVRBddko",
+        "mt_QaYfeVL-0C"
+      ],
+      "action": "No suitable walking-world player action: no stop rounds whole numbers to the nearest 10, 100, or 1000.",
+      "reuse": "Unassigned. Whole-number rounding to 10, 100, or 1000 is absent in /world/ (hard prerequisite mt_jY7uf0Cb7o is unassigned).",
+      "source": "dist/world/orchard.mjs, dist/world/loft-core.mjs, dist/world/supper-core.mjs, dist/world/birthday.mjs, dist/world/jug-core.mjs, dist/world/valley.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could a number-line signpost at Brook mill show which 10 or 100 a boat weight sits closest to?"
+    },
+    {
+      "topic_id": "mt_tAtMET4EIU",
+      "name": "Counting forwards and backwards (age 9+)",
+      "place": null,
+      "character": "Bobbin and Lucie",
+      "family": "M1-IV",
+      "fit": 0,
+      "hard": [
+        "mt_9XVFje6Tyr",
+        "mt_QqG6IdmTSE"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop counts forwards and backwards in steps of powers of 10 up to 1,000,000.",
+      "reuse": "Unassigned. Power-of-ten step counting fits Act IV Library #numbers (hard prerequisites mt_9XVFje6Tyr and mt_QqG6IdmTSE are unassigned).",
+      "source": "dist/world/orchard.mjs, dist/world/loft-core.mjs, dist/world/supper-core.mjs, dist/world/birthday.mjs, dist/world/jug-core.mjs, dist/world/valley.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could an Act IV archive odometer step forward and back by 100, 1,000, and 10,000 across milestone dates or distances?"
+    },
+    {
+      "topic_id": "mt_To9HdLy8vq",
+      "name": "Roman numerals to 1000",
+      "place": null,
+      "character": "Lucie",
+      "family": "M1-IV",
+      "fit": 0,
+      "hard": [
+        "mt_MewIRdzpzz"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop reads Roman numerals up to 1000 (M) or decodes historical years written in Roman numerals.",
+      "reuse": "Unassigned. Roman numerals to 1000 fit Act IV Paris archive / historical cornerstone dates (hard prerequisite mt_MewIRdzpzz is unassigned).",
+      "source": "dist/world/orchard.mjs, dist/world/loft-core.mjs, dist/world/supper-core.mjs, dist/world/birthday.mjs, dist/world/jug-core.mjs, dist/world/valley.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could Paris archive monument plaques and book title pages ask players to decode Roman-numeral years up to M?"
+    },
+    {
+      "topic_id": "mt_5NwqN6pf_A",
+      "name": "Rounding Large Numbers",
+      "place": null,
+      "character": "Bobbin and Lucie",
+      "family": "M1-IV",
+      "fit": 0,
+      "hard": [
+        "mt_NLSfvB9vUl",
+        "mt_QqG6IdmTSE"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop rounds whole numbers up to 1,000,000 to the nearest 10, 100, 1,000, 10,000, or 100,000.",
+      "reuse": "Unassigned. Rounding large numbers up to 1,000,000 belongs in Act IV Library #numbers (hard prerequisites mt_NLSfvB9vUl and mt_QqG6IdmTSE are unassigned).",
+      "source": "dist/world/orchard.mjs, dist/world/loft-core.mjs, dist/world/supper-core.mjs, dist/world/birthday.mjs, dist/world/jug-core.mjs, dist/world/valley.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could rounding city populations on Dot’s globe wall practice choosing 1,000 vs. 10,000 vs. 100,000 precision?"
+    },
+    {
+      "topic_id": "mt_xMt1TLTs--",
+      "name": "Working with Large Numbers",
+      "place": null,
+      "character": "Lucie and Bobbin",
+      "family": "M1-IV",
+      "fit": 0,
+      "hard": [
+        "mt_5NwqN6pf_A",
+        "mt_JwP9QFv6gQ"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop solves practical problems reading, writing, ordering, comparing, and rounding numbers up to 1,000,000.",
+      "reuse": "Unassigned. Practical million-scale place-value problems fit Act IV-V archive data (hard prerequisites mt_5NwqN6pf_A and mt_JwP9QFv6gQ are unassigned).",
+      "source": "dist/world/orchard.mjs, dist/world/loft-core.mjs, dist/world/supper-core.mjs, dist/world/birthday.mjs, dist/world/jug-core.mjs, dist/world/valley.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could comparing mountain elevations and river lengths on globe-wall cards anchor million-scale number problems?"
+    },
+    {
+      "topic_id": "mt__casygEB85",
+      "name": "Decimal place value",
+      "place": null,
+      "character": "Bobbin and Lucie",
+      "family": "M1-IV",
+      "fit": 0,
+      "hard": [
+        "mt_5NwqN6pf_A",
+        "mt_Ac7oMWhyPw"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: Marble’s pinned description covers rounding decimals to any place and rounding whole numbers to a required accuracy; no stop exercises decimal rounding.",
+      "reuse": "Unassigned. Rounding decimals to specified places belongs in Act IV-V Library #numbers (hard prerequisites mt_5NwqN6pf_A and mt_Ac7oMWhyPw are unassigned).",
+      "source": "dist/world/orchard.mjs, dist/world/loft-core.mjs, dist/world/supper-core.mjs, dist/world/birthday.mjs, dist/world/jug-core.mjs, dist/world/valley.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could rounding rainfall or river-gauge readings to tenths and hundredths ground decimal rounding in Act IV-V?"
+    },
+    {
+      "topic_id": "mt_XNmGwNggdU",
+      "name": "Numbers to Ten Million",
+      "place": null,
+      "character": "Lucie and Bobbin",
+      "family": "M1-V",
+      "fit": 0,
+      "hard": [
+        "mt_Gag_h98jWP",
+        "mt__casygEB85"
+      ],
+      "soft": [
+        "mt_RVK655t391"
+      ],
+      "action": "No suitable walking-world player action: no stop combines reading, ordering, rounding, and negative-number problems up to 10,000,000.",
+      "reuse": "Unassigned. Ten-million-scale and negative-number problem-solving fits Act V Library #numbers (hard prerequisites mt_Gag_h98jWP and mt__casygEB85 are unassigned).",
+      "source": "dist/world/orchard.mjs, dist/world/loft-core.mjs, dist/world/supper-core.mjs, dist/world/birthday.mjs, dist/world/jug-core.mjs, dist/world/valley.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could an Act V world-atlas expedition log pair large population numbers with below-zero polar temperatures?"
+    },
+    {
+      "topic_id": "mt_EDgw64OmfA",
+      "name": "Place Value × 10 and ÷ 10",
+      "place": null,
+      "character": "Bobbin",
+      "family": "M1-IV",
+      "fit": 0,
+      "hard": [
+        "mt_QqG6IdmTSE"
+      ],
+      "soft": [
+        "mt_kdWoAel3Zl"
+      ],
+      "action": "No suitable walking-world player action: no stop demonstrates that each adjacent place-value column is 10 times the column to its right and 1/10 of the column to its left.",
+      "reuse": "Unassigned. Multiplicative base-ten place-value structure is absent in /world/ (hard prerequisite mt_QqG6IdmTSE is unassigned).",
+      "source": "dist/world/orchard.mjs, dist/world/loft-core.mjs, dist/world/supper-core.mjs, dist/world/birthday.mjs, dist/world/jug-core.mjs, dist/world/valley.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could a sliding place-value ribbon at Brook mill shift digits left (x10) and right (/10) across columns?"
+    },
+    {
+      "topic_id": "mt_HLUqHJ9Y7n",
+      "name": "Patterns with Powers of Ten",
+      "place": null,
+      "character": "Bobbin and Lucie",
+      "family": "M1-V",
+      "fit": 0,
+      "hard": [
+        "mt_EDgw64OmfA",
+        "mt_LlMl2PbaZe"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop connects multiplying/dividing by powers of 10 with decimal-point shifts and whole-number exponent notation (10^3 = 1000).",
+      "reuse": "Unassigned. Powers-of-ten patterns and exponents fit Act V Library #numbers / space-scale packs (hard prerequisites mt_EDgw64OmfA and mt_LlMl2PbaZe are unassigned).",
+      "source": "dist/world/orchard.mjs, dist/world/loft-core.mjs, dist/world/supper-core.mjs, dist/world/birthday.mjs, dist/world/jug-core.mjs, dist/world/valley.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could space-distance cards in S8/Act V connect decimal shifts directly to 10^2, 10^3, and 10^6 notation?"
+    },
+    {
+      "topic_id": "mt_U9sme87C32",
+      "name": "Decimal place value (age 11+)",
+      "place": null,
+      "character": "Lucie and Bobbin",
+      "family": "M1-VI",
+      "fit": 0,
+      "hard": [
+        "mt__casygEB85"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: Marble’s pinned description covers rounding numbers and measures to specified decimal places or significant figures; no stop teaches significant figures.",
+      "reuse": "Unassigned. Decimal-place and significant-figure rounding belongs in Act VI Library #numbers / science measurement (hard prerequisite mt__casygEB85 is unassigned).",
+      "source": "dist/world/orchard.mjs, dist/world/loft-core.mjs, dist/world/supper-core.mjs, dist/world/birthday.mjs, dist/world/jug-core.mjs, dist/world/valley.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Should significant-figure rounding live in an Act VI science-instrument precision module?"
+    },
+    {
+      "topic_id": "mt_RWUY7_IXvw",
+      "name": "Numbers on a number line",
+      "place": null,
+      "character": "Bobbin and Lucie",
+      "family": "M1-V",
+      "fit": 0,
+      "hard": [
+        "mt_9QzSnn8m80"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: Marble’s pinned description covers absolute value of rational numbers as distance from zero and distinguishing magnitude from ordering; no stop teaches absolute value.",
+      "reuse": "Unassigned. Absolute value and magnitude belong in Act V-VI Library #numbers (hard prerequisite mt_9QzSnn8m80 is unassigned).",
+      "source": "dist/world/orchard.mjs, dist/world/loft-core.mjs, dist/world/supper-core.mjs, dist/world/birthday.mjs, dist/world/jug-core.mjs, dist/world/valley.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could contrasting elevation below sea level (-12 m) and debt/temperature drop distinguish magnitude from order on a vertical number line?"
+    },
+    {
+      "topic_id": "mt_VVn1IXjkzn",
+      "name": "Estimating by rounding",
+      "place": null,
+      "character": "Lucie and Bobbin",
+      "family": "M1-VI",
+      "fit": 0,
+      "hard": [
+        "mt_U9sme87C32"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: Marble’s pinned description covers rounding error intervals (a < x <= b) and upper/lower bounds of rounded values; no stop teaches error bounds.",
+      "reuse": "Unassigned. Rounding bounds and error intervals belong in Act VI Library #numbers (hard prerequisite mt_U9sme87C32 is unassigned).",
+      "source": "dist/world/orchard.mjs, dist/world/loft-core.mjs, dist/world/supper-core.mjs, dist/world/birthday.mjs, dist/world/jug-core.mjs, dist/world/valley.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could an Act VI mill-engineering tolerance card introduce lower and upper bounds for a rounded timber length?"
+    },
+    {
+      "topic_id": "mt_HJTuIGHvcR",
+      "name": "Subtracting multiples of 10",
+      "place": null,
+      "character": "Pip and Bobbin",
+      "family": "M1-I",
+      "fit": 0,
+      "hard": [
+        "mt_zfy1gOEewd",
+        "mt_zuKAX6lcYR"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop practices subtracting multiples of 10 (10-90) from multiples of 10 using ten-bundles or place-value reasoning.",
+      "reuse": "Unassigned in /world/. Subtracting multiples of 10 is absent in /world/ (hard prerequisite mt_zuKAX6lcYR holds a Library scoped-practice reference at #numbers/return; mt_zfy1gOEewd is unassigned).",
+      "source": "dist/world/orchard.mjs, dist/world/loft-core.mjs, dist/world/supper-core.mjs, dist/world/birthday.mjs, dist/world/jug-core.mjs, dist/world/valley.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could starting with seven bundles of ten and unloading three bundles model 70 - 30 = 40 as 7 tens minus 3 tens?"
+    },
+    {
+      "topic_id": "mt_xPqczp7zPX",
+      "name": "Mentally adding hundreds to 3-digit numbers",
+      "place": null,
+      "character": "Bobbin",
+      "family": "M1-III",
+      "fit": 0,
+      "hard": [
+        "mt_aPBzD28_mT",
+        "mt_izien3ZX51"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop mentally adds or subtracts hundreds from a three-digit number.",
+      "reuse": "Unassigned in /world/. Three-digit plus/minus hundreds is absent in /world/ (hard prerequisite mt_aPBzD28_mT holds Library references at #checkin/number and #adventure/number-explore; mt_izien3ZX51 is unassigned).",
+      "source": "dist/world/orchard.mjs, dist/world/loft-core.mjs, dist/world/supper-core.mjs, dist/world/birthday.mjs, dist/world/jug-core.mjs, dist/world/valley.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could adding and unloading 100-crates on the barge tally practice changing only the hundreds digit mentally?"
+    },
+    {
+      "topic_id": "mt_aHQ9kNt3is",
+      "name": "Mentally adding tens to 3-digit numbers",
+      "place": null,
+      "character": "Bobbin",
+      "family": "M1-III",
+      "fit": 0,
+      "hard": [
+        "mt_aPBzD28_mT",
+        "mt_izien3ZX51"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop mentally adds or subtracts tens from a three-digit number (including crossing a hundred).",
+      "reuse": "Unassigned in /world/. Three-digit plus/minus tens is absent in /world/ (hard prerequisite mt_aPBzD28_mT holds Library references at #checkin/number and #adventure/number-explore; mt_izien3ZX51 is unassigned).",
+      "source": "dist/world/orchard.mjs, dist/world/loft-core.mjs, dist/world/supper-core.mjs, dist/world/birthday.mjs, dist/world/jug-core.mjs, dist/world/valley.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could ferry-ticket or cargo rolls of ten step three-digit counts up and down across hundred boundaries?"
+    },
+    {
+      "topic_id": "mt_G3sVFQNCme",
+      "name": "Checking Answers by Rounding",
+      "place": null,
+      "character": "Bobbin and Lucie",
+      "family": "M1-IV",
+      "fit": 0,
+      "hard": [
+        "mt_5NwqN6pf_A",
+        "mt_QaYfeVL-0C"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop uses rounding to check calculation answers and judge appropriate accuracy in context.",
+      "reuse": "Unassigned. Checking answers by rounding fits Act IV Library #numbers (hard prerequisites mt_5NwqN6pf_A and mt_QaYfeVL-0C are unassigned).",
+      "source": "dist/world/orchard.mjs, dist/world/loft-core.mjs, dist/world/supper-core.mjs, dist/world/birthday.mjs, dist/world/jug-core.mjs, dist/world/valley.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could a valley festival budget ask players to catch a miscalculated bill quickly by rounding before checking exact totals?"
+    },
+    {
+      "topic_id": "mt_SBkTGjiZjZ",
+      "name": "Decimals and fractions (age 11+)",
+      "place": null,
+      "character": "Lucie and Bobbin",
+      "family": "M2-V",
+      "fit": 0,
+      "hard": [
+        "mt_4K1dr204Hi",
+        "mt_W17Kbwm0-u"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: jug-core.mjs pours quarter/half/eighth measures without converting fluently between terminating decimals and fractions (e.g. 3.5 <-> 7/2, 0.375 <-> 3/8).",
+      "reuse": "Unassigned. Fluent terminating-decimal and fraction equivalence belongs in Act V-VI Library #numbers (hard prerequisites mt_4K1dr204Hi and mt_W17Kbwm0-u are unassigned).",
+      "source": "dist/world/orchard.mjs, dist/world/loft-core.mjs, dist/world/supper-core.mjs, dist/world/birthday.mjs, dist/world/jug-core.mjs, dist/world/valley.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could an Act V-VI kitchen/workshop conversion card pair 0.25, 0.5, 0.75, and 0.375 with 1/4, 1/2, 3/4, and 3/8?"
+    }
+  ]
+}

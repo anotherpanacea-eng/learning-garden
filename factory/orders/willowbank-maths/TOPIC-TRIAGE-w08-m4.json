@@ -1,0 +1,56 @@
+{
+  "id": "TOPIC-TRIAGE-w08-m4",
+  "type": "TOPIC-TRIAGE",
+  "tier": "A",
+  "batch": "willowbank-maths",
+  "inputs": {
+    "pins": {
+      "main": "97e1a0ce87b039a7d97110b8d0218e3658389365",
+      "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+    },
+    "files": [
+      "curriculum/six-act-topic-plan.csv",
+      "curriculum/marble/dependencies.json",
+      "curriculum/topic-coverage.csv",
+      "factory/lesson-brief.md",
+      "factory/packs.json",
+      "docs/six-act-strands.md",
+      "dist/world/loft.mjs",
+      "dist/world/orchard-core.mjs",
+      "dist/world/supper-core.mjs"
+    ],
+    "topic_ids": [
+      "mt_isojCL9yy-",
+      "mt_8A3pZNOp7Z",
+      "mt_y1XCVsIelg",
+      "mt_gxCIASSezX",
+      "mt_0Wg5F97osg",
+      "mt_ZOJ6EbdPOb",
+      "mt_FvEq4heNBx",
+      "mt_ilPrU0cbtT",
+      "mt_XLP1IM3Qbb",
+      "mt_SoDP1fSQEB",
+      "mt_vmW2cb5c7A",
+      "mt_QU5R7Aajy9",
+      "mt_xhoOWnhtHq",
+      "mt_X5cypSGoGU",
+      "mt_rxInpOQ74w",
+      "mt_hCVPYlF-7Y",
+      "mt_bO-njVOige",
+      "mt_b4lbTOJYwI"
+    ],
+    "seat": "Neon High",
+    "brief": "LG-100 candidate review. Multiplication & Division (15), Number Representation & Place Value (3). Rearrange the same supper into different rows. Predict the shortage before moving a puff, then check by regrouping. Let a customer take some of the goods away. Can the player reconstruct the original amount and explain what one digit represents? These are prompts to test. Leave weak fits unassigned. Look up the original pack reviews and actual game action for each ID."
+  },
+  "output": "factory/out/topic-triage/w08-m4.json",
+  "checks": [
+    "Recheck current main, active work and exact IDs before claiming files. Match names and direct hard and soft edges, then trace all hard ancestors.",
+    "Describe an observed action, a gap and a different use. Check the Library separately. Cite a file or state what evidence is missing."
+  ],
+  "accept": "Distinct IDs, honest world fit, evidence, proposed act family and unresolved prerequisites. Recheck earlier rows that depend on these topics.",
+  "forbid": [
+    "Grade gates, inferred mastery or new credit",
+    "Runtime, save, atlas or deployment changes",
+    "Invented observations or copying research prose"
+  ]
+}

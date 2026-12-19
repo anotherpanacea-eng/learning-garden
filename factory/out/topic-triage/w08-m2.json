@@ -1,0 +1,315 @@
+{
+  "order": "TOPIC-TRIAGE-w08-m2",
+  "fleet": "LG-103",
+  "pins": {
+    "main": "97e1a0ce87b039a7d97110b8d0218e3658389365",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "review": "Neon High LG-103 Wave 8 Mathematics triage pass (revised after Codex Astra 6.3 review). Candidate homes only. Live /world/ fit verified against main (97e1a0ce); upstream Marble title/description mismatches flagged; hard chains traced across main and Waves 4-7.",
+  "fit": "0 close reuse, 0 partial fit, 17 unassigned. Family is an authoring suggestion.",
+  "open_questions": [
+    "All 17 topics in w08-m2 (4 Addition & Subtraction + 13 Number Representation & Place Value) are unassigned in /world/ at 97e1a0ce.",
+    "Early numeral/word writing topics (mt_9IzhGUZ30z, mt_x8TshvbbQT, mt_76SPWvdI7r, mt_XV0B4kWwqL, mt_VFsuftfvYM) should distinguish digital numeral selection from paper handwriting.",
+    "Roman numerals to 100 (mt_MewIRdzpzz) pairs naturally with Lucie’s archive / H2 Ancient Rome postcards and clock faces in Act III-IV."
+  ],
+  "rows": [
+    {
+      "topic_id": "mt_CDa5AVakLE",
+      "name": "Two-step addition and subtraction problems",
+      "place": null,
+      "character": "Bobbin and Ember",
+      "family": "M1-III",
+      "fit": 0,
+      "hard": [
+        "mt_XuHmIn2xje",
+        "mt_mpS-JK_p_m"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop poses two-step contextual addition/subtraction problems asking the player to choose operations and explain their method.",
+      "reuse": "Unassigned. Two-step contextual problem-solving is absent in /world/ (hard prerequisites mt_XuHmIn2xje and mt_mpS-JK_p_m are unassigned).",
+      "source": "dist/world/orchard.mjs, dist/world/loft-core.mjs, dist/world/supper-core.mjs, dist/world/birthday.mjs, dist/world/jug-core.mjs, dist/world/valley.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could an Act III market-day supply ledger pose two-step delivery-and-change problems where players choose their own method?"
+    },
+    {
+      "topic_id": "mt_-F_Lv_apzH",
+      "name": "Adding and subtracting (age 9+)",
+      "place": null,
+      "character": "Bobbin and Lucie",
+      "family": "M1-IV",
+      "fit": 0,
+      "hard": [
+        "mt_CDa5AVakLE",
+        "mt_Yw1_4Nfsql"
+      ],
+      "soft": [
+        "mt_MWXPiaTnEu"
+      ],
+      "action": "No suitable walking-world player action: no stop poses multi-step contextual addition/subtraction problems with larger multi-digit numbers.",
+      "reuse": "Unassigned. Multi-step larger-number problems belong in Act IV or Library #numbers (hard prerequisites mt_CDa5AVakLE and mt_Yw1_4Nfsql are unassigned).",
+      "source": "dist/world/orchard.mjs, dist/world/loft-core.mjs, dist/world/supper-core.mjs, dist/world/birthday.mjs, dist/world/jug-core.mjs, dist/world/valley.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Should multi-step large-number supply budgets live in Act IV town-meeting / ferry-expansion ledgers?"
+    },
+    {
+      "topic_id": "mt_MWXPiaTnEu",
+      "name": "Mental addition and subtraction (age 9+)",
+      "place": null,
+      "character": "Bobbin",
+      "family": "M1-IV",
+      "fit": 0,
+      "hard": [
+        "mt_oDU_8zMZjp"
+      ],
+      "soft": [
+        "mt_QqG6IdmTSE"
+      ],
+      "action": "No suitable walking-world player action: no stop practices mental addition and subtraction with large numbers using place-value and derived-fact shortcuts.",
+      "reuse": "Unassigned. Mental calculation with large numbers is absent in /world/ (hard prerequisite mt_oDU_8zMZjp is unassigned).",
+      "source": "dist/world/orchard.mjs, dist/world/loft-core.mjs, dist/world/supper-core.mjs, dist/world/birthday.mjs, dist/world/jug-core.mjs, dist/world/valley.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could Act IV ferry-route distance cards practice mental rounding-and-adjusting shortcuts on four- and five-digit numbers?"
+    },
+    {
+      "topic_id": "mt_M1tnXqmYbn",
+      "name": "Adding and subtracting (age 10+)",
+      "place": null,
+      "character": "Lucie and Bobbin",
+      "family": "M1-V",
+      "fit": 0,
+      "hard": [
+        "mt_-F_Lv_apzH",
+        "mt_Gag_h98jWP"
+      ],
+      "soft": [
+        "mt_JH_6RpNWjr"
+      ],
+      "action": "No suitable walking-world player action: no stop solves multi-step contextual problems with numbers up to 10,000,000 and decimals.",
+      "reuse": "Unassigned. Multi-step problems to ten million and decimals fit Act V archive/expedition datasets (hard prerequisites mt_-F_Lv_apzH and mt_Gag_h98jWP are unassigned).",
+      "source": "dist/world/orchard.mjs, dist/world/loft-core.mjs, dist/world/supper-core.mjs, dist/world/birthday.mjs, dist/world/jug-core.mjs, dist/world/valley.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could Act V world-geography population and river-discharge tables provide real contexts for multi-step large-number/decimal problems?"
+    },
+    {
+      "topic_id": "mt_9IzhGUZ30z",
+      "name": "Number Words to Twenty",
+      "place": null,
+      "character": "Pip and Lucie",
+      "family": "M1-I",
+      "fit": 0,
+      "hard": [
+        "mt__KHQttMde3",
+        "mt_fR0UtsSREU"
+      ],
+      "soft": [
+        "mt_YKkCM63fSC"
+      ],
+      "action": "No suitable walking-world player action: no stop asks the player to read and write number words from \"one\" to \"twenty\" (handwriting stays off-screen/paper).",
+      "reuse": "Unassigned. Number words to twenty are absent in /world/ (hard prerequisites mt__KHQttMde3 and mt_fR0UtsSREU are unassigned).",
+      "source": "dist/world/orchard.mjs, dist/world/loft-core.mjs, dist/world/supper-core.mjs, dist/world/birthday.mjs, dist/world/jug-core.mjs, dist/world/valley.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could Lucie’s parcel labels match numeral crates (1-20) to written word tags (\"fourteen\", \"eighteen\")?"
+    },
+    {
+      "topic_id": "mt_x8TshvbbQT",
+      "name": "Reading and writing numbers to 100",
+      "place": null,
+      "character": "Pip",
+      "family": "M1-I",
+      "fit": 0,
+      "hard": [
+        "mt_M5PPDJStGm",
+        "mt_fR0UtsSREU"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop practices reading and writing numerals from 0 to 100.",
+      "reuse": "Unassigned. Numerals to 100 are absent in /world/ (hard prerequisites mt_M5PPDJStGm and mt_fR0UtsSREU are unassigned).",
+      "source": "dist/world/orchard.mjs, dist/world/loft-core.mjs, dist/world/supper-core.mjs, dist/world/birthday.mjs, dist/world/jug-core.mjs, dist/world/valley.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could a valley house-number or parcel-slot board practice reading and placing numerals from 0 to 100?"
+    },
+    {
+      "topic_id": "mt_76SPWvdI7r",
+      "name": "Number Words to 100",
+      "place": null,
+      "character": "Lucie and Pip",
+      "family": "M1-II",
+      "fit": 0,
+      "hard": [
+        "mt_9IzhGUZ30z",
+        "mt_x8TshvbbQT"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop practices reading and writing numbers up to 100 in words.",
+      "reuse": "Unassigned. Number words to 100 are absent in /world/ (hard prerequisites mt_9IzhGUZ30z and mt_x8TshvbbQT are unassigned).",
+      "source": "dist/world/orchard.mjs, dist/world/loft-core.mjs, dist/world/supper-core.mjs, dist/world/birthday.mjs, dist/world/jug-core.mjs, dist/world/valley.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could valley check/receipt cards pair numerals up to 100 with hyphenated word forms (\"forty-two\")?"
+    },
+    {
+      "topic_id": "mt_kJGCjnuelW",
+      "name": "Place value understanding and number facts",
+      "place": null,
+      "character": "Pip and Bobbin",
+      "family": "M1-II",
+      "fit": 0,
+      "hard": [
+        "mt_THl9GLxwoL"
+      ],
+      "soft": [
+        "mt_s2mfRBoTal"
+      ],
+      "action": "No suitable walking-world player action: no stop uses two-digit place-value understanding and number facts together to solve problems.",
+      "reuse": "Unassigned in /world/. Place-value problem-solving is absent in /world/ (hard prerequisite mt_THl9GLxwoL holds Library references at #checkin/number, #adventure/number-support, and #numbers/exchange).",
+      "source": "dist/world/orchard.mjs, dist/world/loft-core.mjs, dist/world/supper-core.mjs, dist/world/birthday.mjs, dist/world/jug-core.mjs, dist/world/valley.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could a post-office pack-of-ten riddle board ask how many full bundles and loose stamps fill an order?"
+    },
+    {
+      "topic_id": "mt_XV0B4kWwqL",
+      "name": "Reading and writing numbers to 120",
+      "place": null,
+      "character": "Pip",
+      "family": "M1-I",
+      "fit": 0,
+      "hard": [
+        "mt_M5PPDJStGm",
+        "mt_x8TshvbbQT"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop counts forward from arbitrary starts up to 120 or reads/writes numerals across the 100 boundary to 120.",
+      "reuse": "Unassigned. Counting and reading numerals to 120 across 100 is absent in /world/ (hard prerequisites mt_M5PPDJStGm and mt_x8TshvbbQT are unassigned).",
+      "source": "dist/world/orchard.mjs, dist/world/loft-core.mjs, dist/world/supper-core.mjs, dist/world/birthday.mjs, dist/world/jug-core.mjs, dist/world/valley.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could stepping past ticket 99 -> 100 -> 101..120 at the ferry kiosk address the tricky 100-boundary count?"
+    },
+    {
+      "topic_id": "mt_zfy1gOEewd",
+      "name": "The multiples of 10",
+      "place": null,
+      "character": "Pip and Bobbin",
+      "family": "M1-I",
+      "fit": 0,
+      "hard": [
+        "mt_r0VXbfAmsH"
+      ],
+      "soft": [
+        "mt_nvdpxAJTBG"
+      ],
+      "action": "No suitable walking-world player action: no stop models 10, 20, ..., 90 explicitly as one to nine tens and zero ones.",
+      "reuse": "Unassigned in /world/. Multiples of 10 place-value structure is absent in /world/ (hard prerequisite mt_r0VXbfAmsH holds a Library scoped-practice reference at #numbers/exchange).",
+      "source": "dist/world/orchard.mjs, dist/world/loft-core.mjs, dist/world/supper-core.mjs, dist/world/birthday.mjs, dist/world/jug-core.mjs, dist/world/valley.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could stacking 10-cent dimes or 10-stick timber bundles show 30 as 3 tens and 0 ones?"
+    },
+    {
+      "topic_id": "mt_izien3ZX51",
+      "name": "10 or 100 More or Less",
+      "place": null,
+      "character": "Bobbin",
+      "family": "M1-II",
+      "fit": 0,
+      "hard": [
+        "mt_aPBzD28_mT",
+        "mt_kw7xmp68rU"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop finds 10 or 100 more or less than a given number up to 1000.",
+      "reuse": "Unassigned in /world/. 10-or-100-more/less shifts are absent in /world/ (hard prerequisite mt_aPBzD28_mT holds Library references at #checkin/number and #adventure/number-explore; mt_kw7xmp68rU is unassigned).",
+      "source": "dist/world/orchard.mjs, dist/world/loft-core.mjs, dist/world/supper-core.mjs, dist/world/birthday.mjs, dist/world/jug-core.mjs, dist/world/valley.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could a mill grain-sack counter let players add or remove one 10-bag or one 100-crate and predict the new total?"
+    },
+    {
+      "topic_id": "mt_hniI4E-OCE",
+      "name": "Odd or Even",
+      "place": null,
+      "character": "Pip and Ember",
+      "family": "M1-I",
+      "fit": 0,
+      "hard": [
+        "mt_nvdpxAJTBG"
+      ],
+      "soft": [
+        "mt_OvyoRo47K-"
+      ],
+      "action": "No suitable walking-world player action: supper-core.mjs deals equal shares without asking whether a group up to 20 is odd or even by pairing.",
+      "reuse": "Unassigned in /world/. Odd-or-even pairing is absent (hard prerequisite mt_nvdpxAJTBG has a partial fit at cafe in m1-counting.json and Library references at #checkin/patterns and #adventure/patterns-support).",
+      "source": "dist/world/orchard.mjs, dist/world/loft-core.mjs, dist/world/supper-core.mjs, dist/world/birthday.mjs, dist/world/jug-core.mjs, dist/world/valley.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could pairing boots or dancing ducks at the festival ask whether a group up to 20 pairs evenly or leaves one odd out?"
+    },
+    {
+      "topic_id": "mt_VFsuftfvYM",
+      "name": "Reading and writing numbers to 1000",
+      "place": null,
+      "character": "Bobbin and Lucie",
+      "family": "M1-II",
+      "fit": 0,
+      "hard": [
+        "mt_76SPWvdI7r",
+        "mt_aPBzD28_mT"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop converts numbers up to 1000 between numerals, number names, and expanded form (e.g. 347 = 300 + 40 + 7).",
+      "reuse": "Unassigned in /world/. Three-digit numerals, names, and expanded form are absent in /world/ (hard prerequisite mt_aPBzD28_mT holds Library references at #checkin/number and #adventure/number-explore; mt_76SPWvdI7r is unassigned).",
+      "source": "dist/world/orchard.mjs, dist/world/loft-core.mjs, dist/world/supper-core.mjs, dist/world/birthday.mjs, dist/world/jug-core.mjs, dist/world/valley.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could an Act III cargo manifest toggle between expanded crates (300 + 40 + 7), digits (347), and words?"
+    },
+    {
+      "topic_id": "mt_R2ccrI-nKD",
+      "name": "The multiples of 100",
+      "place": null,
+      "character": "Bobbin",
+      "family": "M1-II",
+      "fit": 0,
+      "hard": [
+        "mt_8gy7uxRlF6"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop models 100 through 900 explicitly as 1 to 9 hundreds with 0 tens and 0 ones.",
+      "reuse": "Unassigned. Multiples-of-100 place-value structure is absent in /world/ (hard prerequisite mt_8gy7uxRlF6 is unassigned).",
+      "source": "dist/world/orchard.mjs, dist/world/loft-core.mjs, dist/world/supper-core.mjs, dist/world/birthday.mjs, dist/world/jug-core.mjs, dist/world/valley.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could loading 100-grain crates onto Léon’s barge show 400 as 4 hundreds, 0 tens, and 0 ones?"
+    },
+    {
+      "topic_id": "mt_9XVFje6Tyr",
+      "name": "1000 More or Less",
+      "place": null,
+      "character": "Bobbin",
+      "family": "M1-III",
+      "fit": 0,
+      "hard": [
+        "mt_izien3ZX51",
+        "mt_jY7uf0Cb7o"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop practices finding 1000 more or less than a given number.",
+      "reuse": "Unassigned. 1000-more/less shifts are absent in /world/ (hard prerequisites mt_izien3ZX51 and mt_jY7uf0Cb7o are unassigned).",
+      "source": "dist/world/orchard.mjs, dist/world/loft-core.mjs, dist/world/supper-core.mjs, dist/world/birthday.mjs, dist/world/jug-core.mjs, dist/world/valley.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could an Act III-IV archive ledger step river-distance or population counts up and down by 1000?"
+    },
+    {
+      "topic_id": "mt__sMrmOv3bx",
+      "name": "Place Value Problem-Solving",
+      "place": null,
+      "character": "Bobbin and Lucie",
+      "family": "M1-III",
+      "fit": 0,
+      "hard": [
+        "mt_jY7uf0Cb7o"
+      ],
+      "soft": [
+        "mt_NLSfvB9vUl"
+      ],
+      "action": "No suitable walking-world player action: no stop solves practical place-value problems with large positive numbers.",
+      "reuse": "Unassigned. Large-number place-value problem-solving fits Act III-IV Library #numbers (hard prerequisite mt_jY7uf0Cb7o is unassigned).",
+      "source": "dist/world/orchard.mjs, dist/world/loft-core.mjs, dist/world/supper-core.mjs, dist/world/birthday.mjs, dist/world/jug-core.mjs, dist/world/valley.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could Act IV archive map scales and cargo tallies ground large-number place-value puzzles?"
+    },
+    {
+      "topic_id": "mt_MewIRdzpzz",
+      "name": "Roman numerals to 100",
+      "place": null,
+      "character": "Lucie",
+      "family": "M1-III",
+      "fit": 0,
+      "hard": [],
+      "soft": [
+        "mt_jY7uf0Cb7o"
+      ],
+      "action": "No suitable walking-world player action: no stop teaches reading Roman numerals I to C or contrasts them with place-value systems containing zero.",
+      "reuse": "Unassigned. Roman numerals to 100 are absent in /world/.",
+      "source": "dist/world/orchard.mjs, dist/world/loft-core.mjs, dist/world/supper-core.mjs, dist/world/birthday.mjs, dist/world/jug-core.mjs, dist/world/valley.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could Lucie’s H2 Ancient Rome postcards and a town-hall clock face introduce Roman numerals I to C alongside why zero matters?"
+    }
+  ]
+}
