@@ -122,7 +122,7 @@
       ],
       "soft": [],
       "action": "No suitable walking-world player action: no stop interprets data showing plants and animals inherit traits from parents with individual variation across siblings.",
-      "reuse": "Unassigned. Inherited-trait data analysis fits Act III-IV farm-crop/wildlife notebooks (hard prerequisite mt_h4abSktujo is unassigned).",
+      "reuse": "Unassigned. Inherited-trait data analysis fits Act III-IV farm-crop/wildlife notebooks (hard prerequisite mt_h4abSktujo is unassigned). Treat the early encounter as exposure only. Observe fictional examples only. Defer inheritance explanations to specialist review and a vocabulary lesson. Check the full hard chain before independent use (planned through Act IV).",
       "source": "dist/world/valley.mjs, dist/world/content/valley.json, dist/world/garden-book.mjs, dist/world/marsh-scene.mjs, dist/plant-study-ui.mjs, dist/cell-studio-content.mjs, dist/living-layers-content.mjs, dist/app.mjs, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
       "question": "Could tracking sunflower height and petal count across parent and offspring beds teach inherited variation visually?"
     },
@@ -141,7 +141,7 @@
         "mt_-vsLvsxp0L"
       ],
       "action": "No suitable walking-world player action: no stop compares young plants/animals with their parents to observe both inherited resemblances and individual differences.",
-      "reuse": "Unassigned. Offspring-parent resemblance observation is absent in /world/ (hard prerequisites mt_1wxwg782yX and mt_oR6dwRj2Ll are unassigned).",
+      "reuse": "Unassigned. Offspring-parent resemblance observation is absent in /world/ (hard prerequisites mt_1wxwg782yX and mt_oR6dwRj2Ll are unassigned). Treat the early encounter as exposure only. Notice differences in fictional animals only. Revisit inheritance after specialist review and the earlier traits lesson. Check the full hard chain before independent use (planned through Act IV).",
       "source": "dist/world/valley.mjs, dist/world/content/valley.json, dist/world/garden-book.mjs, dist/world/marsh-scene.mjs, dist/plant-study-ui.mjs, dist/cell-studio-content.mjs, dist/living-layers-content.mjs, dist/app.mjs, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
       "question": "Could matching valley ducklings and seedlings to parent traits highlight resemblance without identical copies?"
     },
