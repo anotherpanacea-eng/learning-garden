@@ -34,7 +34,8 @@ def lesson(browser, origin, width, companion_x):
     walking['tap_visible'](page, companion_x, 644)
     expect(page.get_by_role('button', name='Talk to the coven')).to_be_visible()
     walking['wait_for_position'](page, 1944, 648)
-    walking['tap_visible'](page, companion_x - 58, 644)
+    # The hat is directly in front of the Library after Teal moves.
+    walking['tap_visible'](page, companion_x - 58, 632)
     broom = page.get_by_role('button', name='Fly on the broom')
     expect(broom).to_be_visible()
     assert not errors, errors

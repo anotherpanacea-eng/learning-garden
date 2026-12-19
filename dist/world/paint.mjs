@@ -366,8 +366,11 @@ export function paintActor(scene, actor) {
     actor.moored = true;
     const base = actor.y + 30;
     shadow(scene, actor.x, base - 5, 108, 20, -1.5);
-    actor.onBuilding = p => Math.abs(p.x - actor.x) < 48 && p.y > base - 56 && p.y <= base;
-    return sprite(scene, 'library', actor.x, base, 104, -.3, 'scenery');
+    // Anchor the fallback tap box at the door. The bottom ten pixels of
+    // the illustration sit behind the witches when they step aside.
+    actor.onBuilding = p => Math.abs(p.x - actor.x) < 48 && p.y > base - 56 && p.y <= base - 10;
+    const library = sprite(scene, 'library', 0, base - actor.y, 104, 0, 'scenery');
+    return scene.add.container(actor.x, actor.y, [library]).setDepth(-.3);
   }
   const [name, width] = actorFrames[actor.item ?? actor.id] ?? [];
   if (!name || !hasArt(scene, name)) return null;
