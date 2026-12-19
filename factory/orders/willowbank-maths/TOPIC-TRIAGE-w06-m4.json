@@ -1,0 +1,52 @@
+{
+  "id": "TOPIC-TRIAGE-w06-m4",
+  "type": "TOPIC-TRIAGE",
+  "tier": "A",
+  "batch": "willowbank-maths",
+  "inputs": {
+    "pins": {
+      "main": "97e1a0ce87b039a7d97110b8d0218e3658389365",
+      "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+    },
+    "files": [
+      "curriculum/six-act-topic-plan.csv",
+      "curriculum/marble/dependencies.json",
+      "curriculum/topic-coverage.csv",
+      "factory/lesson-brief.md",
+      "factory/packs.json",
+      "docs/six-act-strands.md",
+      "dist/world/orchard-core.mjs",
+      "dist/world/supper-core.mjs"
+    ],
+    "topic_ids": [
+      "mt_Ac7oMWhyPw",
+      "mt_lNGpnILM5C",
+      "mt_7XcCG43ZZW",
+      "mt_e8CZ7E5qW7",
+      "mt_ghF3Vv6taM",
+      "mt__we2TDqnJx",
+      "mt_m1W6nTQJ2b",
+      "mt_glPPG-kTQY",
+      "mt__t4afSyZRm",
+      "mt_cChv2j_-Da",
+      "mt_ewmuMMPAzP",
+      "mt_SrrsLiJkr3",
+      "mt_mpS-JK_p_m",
+      "mt_Yw1_4Nfsql",
+      "mt_JH_6RpNWjr"
+    ],
+    "seat": "Neon High",
+    "brief": "LG-100 candidate review. Number Representation & Place Value (2), Addition & Subtraction (13). Let a customer take some of the goods away. Can the player reconstruct the original amount and explain what one digit represents? These are prompts to test. Leave weak fits unassigned. Look up the original pack reviews and actual game action for each ID."
+  },
+  "output": "factory/out/topic-triage/w06-m4.json",
+  "checks": [
+    "Recheck current main, active work and exact IDs before claiming files. Match names and direct hard and soft edges, then trace all hard ancestors.",
+    "Describe an observed action, a gap and a different use. Check the Library separately. Cite a file or state what evidence is missing."
+  ],
+  "accept": "Distinct IDs, honest world fit, evidence, proposed act family and unresolved prerequisites. Recheck earlier rows that depend on these topics.",
+  "forbid": [
+    "Grade gates, inferred mastery or new credit",
+    "Runtime, save, atlas or deployment changes",
+    "Invented observations or copying research prose"
+  ]
+}

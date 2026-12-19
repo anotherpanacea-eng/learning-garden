@@ -1,0 +1,272 @@
+{
+  "order": "TOPIC-TRIAGE-w06-m4",
+  "fleet": "LG-103",
+  "pins": {
+    "main": "97e1a0ce87b039a7d97110b8d0218e3658389365",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "review": "Neon High LG-103 Wave 6 Mathematics triage pass revised after Codex Astra 6.3 review. Candidate homes only. World fit, Library references, and human-listened explanation kept distinct. Hard chains traced against main (97e1a0ce), Wave 4 (#738), Wave 5 (#739), and Wave 6 English (#740).",
+  "fit": "0 close reuse, 1 partial fit, 14 unassigned. Family is an authoring suggestion.",
+  "open_questions": [
+    "One partial fit (fit: 1) is live in /world/ at 97e1a0ce: mt_e8CZ7E5qW7 (Number bonds to 9 / making 10) at cafe via dist/world/orchard.mjs + content/orchard.json (7c + 3c = 10c apples, 5c + 5c = 10c ribbon) and loft-core.mjs bun (6c + 4c = 10c), missing the other pairs to 10 (1+9, 2+8, 8+2, 9+1) and general recall.",
+    "All other 14 topics (decimal place value, part-part-whole decomposition, mental fluency within 5/10/20/100, written columnar addition/subtraction up to 4+ digits, and decimal addition/subtraction) are unassigned in /world/. Library #checkin/operations and #adventure/operations-support hold authored-task references for mt_m1W6nTQJ2b behind the Library door.",
+    "No timed speed drills: keep fluency invitations calm and strategy-based per CONTRIBUTING.md and AGENTS.md."
+  ],
+  "rows": [
+    {
+      "topic_id": "mt_Ac7oMWhyPw",
+      "name": "Reading and writing numbers (age 10+)",
+      "place": null,
+      "character": "Bobbin",
+      "family": "M1-III",
+      "fit": 0,
+      "hard": [
+        "mt_933BohS9BH",
+        "mt_kdWoAel3Zl"
+      ],
+      "soft": [
+        "mt_EDgw64OmfA"
+      ],
+      "action": "No suitable walking-world player action: no stop reads, writes, or compares decimal numbers to thousandths in base-ten numerals, number names, and expanded form.",
+      "reuse": "Unassigned. Thousandths decimal place value is absent in /world/ (hard prerequisites mt_933BohS9BH and mt_kdWoAel3Zl are unassigned).",
+      "source": "dist/world/orchard.mjs, dist/world/orchard-core.mjs, dist/world/content/orchard.json, dist/world/loft-core.mjs, dist/world/supper-core.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Should thousandths expanded form live in a Library precision-measurement ledger rather than small stall coins?"
+    },
+    {
+      "topic_id": "mt_lNGpnILM5C",
+      "name": "Reading Decimal Places",
+      "place": null,
+      "character": "Bobbin",
+      "family": "M1-III",
+      "fit": 0,
+      "hard": [
+        "mt_Ac7oMWhyPw"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop identifies the place value of individual digits in numbers given to three decimal places.",
+      "reuse": "Unassigned. Three-decimal-place digit identification is absent in /world/ (hard prerequisite mt_Ac7oMWhyPw is unassigned).",
+      "source": "dist/world/orchard.mjs, dist/world/orchard-core.mjs, dist/world/content/orchard.json, dist/world/loft-core.mjs, dist/world/supper-core.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could a Library metric ledger highlight tenths, hundredths, and thousandths digits in metre/kilogram readings?"
+    },
+    {
+      "topic_id": "mt_7XcCG43ZZW",
+      "name": "Numbers up to 10 into pairs",
+      "place": null,
+      "character": "Pip and Ember",
+      "family": "M1-I",
+      "fit": 0,
+      "hard": [
+        "mt_OvyoRo47K-"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: orchard.json lets the player make 5c two ways (nickel vs. five pennies) and supper.json splits 6 into equal plates, without decomposing numbers up to 10 into varied two-part pairs (e.g. 7 = 3+4 = 5+2).",
+      "reuse": "Unassigned. Flexible part-part-whole pair decomposition up to 10 is absent in /world/ (hard prerequisite mt_OvyoRo47K- is Library-only).",
+      "source": "dist/world/orchard.mjs, dist/world/orchard-core.mjs, dist/world/content/orchard.json, dist/world/loft-core.mjs, dist/world/supper-core.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could a two-basket farm harvest check ask for two different ways to split 7 or 8 apples between Pip and Dot?"
+    },
+    {
+      "topic_id": "mt_e8CZ7E5qW7",
+      "name": "Number bonds to 9",
+      "place": "cafe",
+      "character": "Pip",
+      "family": "M1-I",
+      "fit": 1,
+      "hard": [
+        "mt_7XcCG43ZZW"
+      ],
+      "soft": [],
+      "action": "Live in dist/world/orchard.mjs, orchard-core.mjs (offer), content/orchard.json (apples: 7c + 3c = 10c; ribbon: 5c + 5c = 10c) and loft-core.mjs (bun: 6c + 4c = 10c) at cafe: the player places coins to find the complement that makes 10 cents from 5, 6, or 7 cents.",
+      "reuse": "Partial fit only: exercises making 10 from 5, 6, and 7 in a dime-change dish without covering 1+9, 2+8, 8+2, 9+1 or abstract number-bond recall (hard prerequisite mt_7XcCG43ZZW is unassigned).",
+      "source": "dist/world/orchard.mjs, dist/world/orchard-core.mjs, dist/world/content/orchard.json, dist/world/loft-core.mjs, dist/world/supper-core.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could rotating dime-change prices from 1c to 9c cover every complement to 10 across market visits?"
+    },
+    {
+      "topic_id": "mt_ghF3Vv6taM",
+      "name": "Fluent adding and subtracting within 5",
+      "place": null,
+      "character": "Pip",
+      "family": "M1-I",
+      "fit": 0,
+      "hard": [
+        "mt_OvyoRo47K-",
+        "mt_zuKAX6lcYR"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop builds or checks broad addition and subtraction fluency across all pairs within 5.",
+      "reuse": "Unassigned. Strategy-based fluency within 5 is absent in /world/ (hard prerequisites mt_OvyoRo47K- and mt_zuKAX6lcYR are Library-only; keep any future fluency calm and untimed).",
+      "source": "dist/world/orchard.mjs, dist/world/orchard-core.mjs, dist/world/content/orchard.json, dist/world/loft-core.mjs, dist/world/supper-core.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Should calm untimed within-5 number-fact warmups stay in Library #checkin/operations rather than /world/?"
+    },
+    {
+      "topic_id": "mt__we2TDqnJx",
+      "name": "Fluent adding and subtracting within 10",
+      "place": null,
+      "character": "Pip",
+      "family": "M1-I",
+      "fit": 0,
+      "hard": [
+        "mt_e8CZ7E5qW7",
+        "mt_ghF3Vv6taM"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: orchard/loft change checks cover only three dime complements (5, 6, 7), not broad addition and subtraction fluency within 10.",
+      "reuse": "Unassigned. Broad fluency within 10 is absent in /world/ (hard prerequisites mt_e8CZ7E5qW7 [partial] and mt_ghF3Vv6taM need fuller support).",
+      "source": "dist/world/orchard.mjs, dist/world/orchard-core.mjs, dist/world/content/orchard.json, dist/world/loft-core.mjs, dist/world/supper-core.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could varied untimed coin-change stalls and a calm Library number-bond deck support within-10 fluency?"
+    },
+    {
+      "topic_id": "mt_m1W6nTQJ2b",
+      "name": "Addition and subtraction within 20",
+      "place": null,
+      "character": "Pip and Dot",
+      "family": "M1-II",
+      "fit": 0,
+      "hard": [
+        "mt__we2TDqnJx",
+        "mt_e8CZ7E5qW7"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop in /world/ exercises make-ten or bridging-ten strategies for addition and subtraction within 20 (Library #checkin/operations and #adventure/operations-support hold authored-task references in dist/broad-content.mjs behind the Library door).",
+      "reuse": "Unassigned in /world/. Keep linked to Library #checkin/operations (hard prerequisites mt__we2TDqnJx and mt_e8CZ7E5qW7 [partial] need fuller support).",
+      "source": "dist/world/orchard.mjs, dist/world/orchard-core.mjs, dist/world/content/orchard.json, dist/world/loft-core.mjs, dist/world/supper-core.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could a two-tray bakery order (e.g. 8 + 5 by filling a 10-tray first) model make-ten within 20?"
+    },
+    {
+      "topic_id": "mt_glPPG-kTQY",
+      "name": "Adding within 100",
+      "place": null,
+      "character": "Dot and Bobbin",
+      "family": "M1-II",
+      "fit": 0,
+      "hard": [
+        "mt_THl9GLxwoL",
+        "mt_m1W6nTQJ2b"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop adds two-digit numbers with one-digit numbers or multiples of 10 using place-value bundles.",
+      "reuse": "Unassigned. Place-value addition within 100 is absent in /world/ (hard prerequisites mt_THl9GLxwoL and mt_m1W6nTQJ2b are Library-only).",
+      "source": "dist/world/orchard.mjs, dist/world/orchard-core.mjs, dist/world/content/orchard.json, dist/world/loft-core.mjs, dist/world/supper-core.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could the farm stock-card ten-bundle tray add a bundle of 10 or loose pieces to a two-digit inventory?"
+    },
+    {
+      "topic_id": "mt__t4afSyZRm",
+      "name": "Fluent adding and subtracting within 20",
+      "place": null,
+      "character": "Pip and Dot",
+      "family": "M1-II",
+      "fit": 0,
+      "hard": [
+        "mt__we2TDqnJx",
+        "mt_m1W6nTQJ2b"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop supports broad mental addition/subtraction fluency within 20 across all one-digit pairs.",
+      "reuse": "Unassigned. Untimed mental fluency within 20 is absent in /world/ (hard prerequisite mt_m1W6nTQJ2b is Library-only).",
+      "source": "dist/world/orchard.mjs, dist/world/orchard-core.mjs, dist/world/content/orchard.json, dist/world/loft-core.mjs, dist/world/supper-core.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Should mental within-20 strategy practice stay calm and untimed in a Library room?"
+    },
+    {
+      "topic_id": "mt_cChv2j_-Da",
+      "name": "Fluent adding and subtracting within 100",
+      "place": null,
+      "character": "Dot and Bobbin",
+      "family": "M1-II",
+      "fit": 0,
+      "hard": [
+        "mt__t4afSyZRm",
+        "mt_glPPG-kTQY"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop exercises place-value addition and subtraction strategies across the full 0-100 range.",
+      "reuse": "Unassigned. Fluent two-digit addition/subtraction within 100 is absent in /world/ (hard prerequisites mt__t4afSyZRm and mt_glPPG-kTQY are unassigned).",
+      "source": "dist/world/orchard.mjs, dist/world/orchard-core.mjs, dist/world/content/orchard.json, dist/world/loft-core.mjs, dist/world/supper-core.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could market stall ledgers with 10-bundles and loose coins bridge into two-digit addition/subtraction in Act II-III?"
+    },
+    {
+      "topic_id": "mt_ewmuMMPAzP",
+      "name": "Addition and subtraction within 1000",
+      "place": null,
+      "character": "Dot and Bobbin",
+      "family": "M1-II",
+      "fit": 0,
+      "hard": [
+        "mt_aPBzD28_mT",
+        "mt_cChv2j_-Da"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop composes/decomposes tens and hundreds to add and subtract within 1000.",
+      "reuse": "Unassigned. Three-digit concrete/place-value addition and subtraction are absent in /world/ (hard prerequisites mt_aPBzD28_mT and mt_cChv2j_-Da need support first).",
+      "source": "dist/world/orchard.mjs, dist/world/orchard-core.mjs, dist/world/content/orchard.json, dist/world/loft-core.mjs, dist/world/supper-core.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could Brook mill’s grain-sack store model composing 10 tens into a 100-crate when combining shipments?"
+    },
+    {
+      "topic_id": "mt_SrrsLiJkr3",
+      "name": "Adding and subtracting (age 7+)",
+      "place": null,
+      "character": "Bobbin and Dot",
+      "family": "M1-III",
+      "fit": 0,
+      "hard": [
+        "mt_cChv2j_-Da",
+        "mt_ewmuMMPAzP"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop teaches formal written columnar addition and subtraction up to three digits.",
+      "reuse": "Unassigned. Formal three-digit columnar algorithms belong in a dedicated workspace or paper practice (hard prerequisite mt_ewmuMMPAzP is unassigned).",
+      "source": "dist/world/orchard.mjs, dist/world/orchard-core.mjs, dist/world/content/orchard.json, dist/world/loft-core.mjs, dist/world/supper-core.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Should formal written columnar addition/subtraction stay in a Library slate/paper activity linked from Act III?"
+    },
+    {
+      "topic_id": "mt_mpS-JK_p_m",
+      "name": "Adding and subtracting (age 8+)",
+      "place": null,
+      "character": "Bobbin",
+      "family": "M1-III",
+      "fit": 0,
+      "hard": [
+        "mt_SrrsLiJkr3",
+        "mt_jY7uf0Cb7o"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop exercises formal four-digit columnar addition and subtraction.",
+      "reuse": "Unassigned. Four-digit columnar calculation is absent in /world/ (hard prerequisites mt_SrrsLiJkr3 and mt_jY7uf0Cb7o are unassigned).",
+      "source": "dist/world/orchard.mjs, dist/world/orchard-core.mjs, dist/world/content/orchard.json, dist/world/loft-core.mjs, dist/world/supper-core.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Should four-digit columnar practice stay behind the Library door alongside archive/cargo ledgers?"
+    },
+    {
+      "topic_id": "mt_Yw1_4Nfsql",
+      "name": "Fluent addition and subtraction (age 9+)",
+      "place": null,
+      "character": "Bobbin",
+      "family": "M1-III",
+      "fit": 0,
+      "hard": [
+        "mt_mpS-JK_p_m"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop exercises columnar addition and subtraction beyond four digits.",
+      "reuse": "Unassigned. Multi-digit standard algorithm practice beyond four digits belongs in Library/paper work (hard prerequisite mt_mpS-JK_p_m is unassigned).",
+      "source": "dist/world/orchard.mjs, dist/world/orchard-core.mjs, dist/world/content/orchard.json, dist/world/loft-core.mjs, dist/world/supper-core.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Should 5+ digit columnar calculation remain a Library ledger extension?"
+    },
+    {
+      "topic_id": "mt_JH_6RpNWjr",
+      "name": "Addition and subtraction strategies (age 10+)",
+      "place": null,
+      "character": "Bobbin and Dot",
+      "family": "M1-III",
+      "fit": 0,
+      "hard": [
+        "mt_Ac7oMWhyPw",
+        "mt_Yw1_4Nfsql"
+      ],
+      "soft": [
+        "mt_EDgw64OmfA"
+      ],
+      "action": "No suitable walking-world player action: no stop adds or subtracts decimal numbers to hundredths using place-value strategies or written methods.",
+      "reuse": "Unassigned. Decimal addition and subtraction to hundredths are absent in /world/ (hard prerequisites mt_Ac7oMWhyPw and mt_Yw1_4Nfsql are unassigned).",
+      "source": "dist/world/orchard.mjs, dist/world/orchard-core.mjs, dist/world/content/orchard.json, dist/world/loft-core.mjs, dist/world/supper-core.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could Act III-IV market prices or rainfall totals in hundredths introduce decimal alignment and regrouping?"
+    }
+  ]
+}

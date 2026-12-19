@@ -1,0 +1,326 @@
+{
+  "order": "TOPIC-TRIAGE-w06-m3",
+  "fleet": "LG-103",
+  "pins": {
+    "main": "97e1a0ce87b039a7d97110b8d0218e3658389365",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "review": "Neon High LG-103 Wave 6 Mathematics triage pass revised after Codex Astra 6.3 review. Candidate homes only. World fit, Library references, and human-listened explanation kept distinct. Hard chains traced against main (97e1a0ce), Wave 4 (#738), Wave 5 (#739), and Wave 6 English (#740).",
+  "fit": "0 close reuse, 1 partial fit, 17 unassigned. Family is an authoring suggestion.",
+  "open_questions": [
+    "One partial fit (fit: 1) is live in /world/ at 97e1a0ce: mt_cqSf213hSa (Measuring length with same-size units end-to-end) at mill via dist/world/mill.mjs + mill-core.mjs (\"Start at 0. Count the spaces\", 0-5 equal spaces without gaps or overlaps).",
+    "All other 17 rows (unit conversion, standard rulers, measurement line plots, angle sums, and 2-D/3-D shape classification) are unassigned in /world/. Behind the Library door, #checkin/measurement, #adventure/measurement-support, #workshop/maps, #checkin/geometry, and #adventure/geometry-support hold references for 4 rows.",
+    "Watch Marble’s titles vs. descriptions in w06-m3: mt_ghK1mnEstc (\"Halves and quarters...\") is fractional-inch measurement line plots; mt_bfhng6mOuy (\"Angles in triangles...\") is defining vs. non-defining shape attributes; mt_zuOGOGFAKb is drawing shapes with specified attributes; mt_Xt1cRqaBOW (\"Understanding angles...\") is quadrilateral category hierarchy."
+  ],
+  "rows": [
+    {
+      "topic_id": "mt_d8al9JcajP",
+      "name": "Converting measurement units",
+      "place": null,
+      "character": "Bobbin and Léon",
+      "family": "M5-III",
+      "fit": 0,
+      "hard": [
+        "mt_6oxQPNLHNv",
+        "mt_EXlmTURK_o"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop converts between measurement units (km/m, hr/min, min/sec, yr/month, week/day).",
+      "reuse": "Unassigned. Unit conversion is absent in /world/ (hard prerequisites mt_6oxQPNLHNv and mt_EXlmTURK_o need support first).",
+      "source": "dist/world/mill.mjs, dist/world/mill-core.mjs, dist/world/shadow-core.mjs, dist/world/quay-core.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could a Lake ferry timetable and distance board convert hours to minutes and kilometres to metres in Act III?"
+    },
+    {
+      "topic_id": "mt_Zks8xyInSG",
+      "name": "Converting measurement units (age 9+)",
+      "place": null,
+      "character": "Bobbin",
+      "family": "M5-III",
+      "fit": 0,
+      "hard": [
+        "mt_d8al9JcajP"
+      ],
+      "soft": [
+        "mt_LlMl2PbaZe"
+      ],
+      "action": "No suitable walking-world player action: no stop builds metric conversion tables across km/m/cm/mm, kg/g, l/mL, or hr/min/sec.",
+      "reuse": "Unassigned. Metric conversion tables are absent in /world/ (hard prerequisite mt_d8al9JcajP is unassigned).",
+      "source": "dist/world/mill.mjs, dist/world/mill-core.mjs, dist/world/shadow-core.mjs, dist/world/quay-core.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could Brook mill’s timber-and-water supply table convert larger metric units into smaller units in a two-column chart?"
+    },
+    {
+      "topic_id": "mt_cqSf213hSa",
+      "name": "Measuring length (age 6+)",
+      "place": "mill",
+      "character": "Bobbin",
+      "family": "M5-I",
+      "fit": 1,
+      "hard": [
+        "mt_KaF0SQvaiu"
+      ],
+      "soft": [
+        "mt_skYly2Qm01"
+      ],
+      "action": "Live in dist/world/mill.mjs and mill-core.mjs at mill: the player starts a plank at 0 and counts equal end-to-end spaces (0 to 5) with no gaps or overlaps to span a river gap (Library #checkin/measurement and #workshop/maps hold separate references behind the Library door).",
+      "reuse": "Partial fit only: exercises zero-aligned end-to-end unit iteration on one fixed 0-5 plank runway without measuring arbitrary objects or placing loose tiles manually.",
+      "source": "dist/world/mill.mjs, dist/world/mill-core.mjs, dist/world/shadow-core.mjs, dist/world/quay-core.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could a second measurement check lay loose unit tiles end-to-end with a deliberate gap/overlap distractor?"
+    },
+    {
+      "topic_id": "mt_e4x3l2JeLI",
+      "name": "Measuring length (age 7+)",
+      "place": null,
+      "character": "Bobbin",
+      "family": "M5-II",
+      "fit": 0,
+      "hard": [
+        "mt_cqSf213hSa"
+      ],
+      "soft": [
+        "mt_DOe893F6gN"
+      ],
+      "action": "No suitable walking-world player action: mill.mjs provides one fixed plank slider without letting the player choose among rulers, metre sticks, and measuring tapes (Library #checkin/measurement and #adventure/measurement-support hold authored-task references behind the Library door).",
+      "reuse": "Unassigned in /world/. Keep linked to Library #checkin/measurement; hard prerequisite mt_cqSf213hSa is a partial fit at mill.",
+      "source": "dist/world/mill.mjs, dist/world/mill-core.mjs, dist/world/shadow-core.mjs, dist/world/quay-core.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could Brook mill ask which tool (short ruler vs. long tape) fits measuring a button, a plank, and the whole bridge?"
+    },
+    {
+      "topic_id": "mt_mayItsxMUu",
+      "name": "Measuring & Plotting Lengths",
+      "place": null,
+      "character": "Dot and Bobbin",
+      "family": "M5-II",
+      "fit": 0,
+      "hard": [
+        "mt_e4x3l2JeLI"
+      ],
+      "soft": [
+        "mt_1VSfm9yiLn"
+      ],
+      "action": "No suitable walking-world player action: no stop measures several objects to the nearest whole unit and plots their lengths on a line plot.",
+      "reuse": "Unassigned. Measurement line plots are absent in /world/ (hard prerequisite mt_e4x3l2JeLI is Library-only).",
+      "source": "dist/world/mill.mjs, dist/world/mill-core.mjs, dist/world/shadow-core.mjs, dist/world/quay-core.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could Dot’s greenhouse measure beanstalk or twig lengths and dot-plot them along a numbered bar?"
+    },
+    {
+      "topic_id": "mt_ghK1mnEstc",
+      "name": "Halves and quarters (age 8+)",
+      "place": null,
+      "character": "Bobbin and Dot",
+      "family": "M5-III",
+      "fit": 0,
+      "hard": [
+        "mt_mayItsxMUu"
+      ],
+      "soft": [
+        "mt_ndGqFPWyen"
+      ],
+      "action": "No suitable walking-world player action: Marble’s pinned description covers measuring lengths to nearest half and quarter unit and displaying data on a fractional line plot; absent in /world/.",
+      "reuse": "Unassigned. Half- and quarter-unit measurement line plots are absent in /world/ (hard prerequisite mt_mayItsxMUu needs support first).",
+      "source": "dist/world/mill.mjs, dist/world/mill-core.mjs, dist/world/shadow-core.mjs, dist/world/quay-core.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could Brook mill’s offcut-wood rack plot plank lengths to the nearest half and quarter unit on a fractional line plot?"
+    },
+    {
+      "topic_id": "mt_42QD6nYjiZ",
+      "name": "Measurement Line Plots",
+      "place": null,
+      "character": "Bobbin and Dot",
+      "family": "M5-III",
+      "fit": 0,
+      "hard": [
+        "mt_ghK1mnEstc"
+      ],
+      "soft": [
+        "mt_VgOePicFYK"
+      ],
+      "action": "No suitable walking-world player action: no stop plots 1/2, 1/4, and 1/8 unit measurements on a line plot or solves fraction addition/subtraction questions from the plot.",
+      "reuse": "Unassigned. Fractional measurement line-plot arithmetic is absent in /world/ (hard prerequisite mt_ghK1mnEstc is unassigned; soft prerequisite Fraction Addition Concepts is partial at farm).",
+      "source": "dist/world/mill.mjs, dist/world/mill-core.mjs, dist/world/shadow-core.mjs, dist/world/quay-core.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could an Act III-IV rainwater or ribbon-offcut line plot ask for the total or difference of two plotted eighth-unit lengths?"
+    },
+    {
+      "topic_id": "mt_oqziWKry-L",
+      "name": "Angle Sum Rules",
+      "place": null,
+      "character": "Bobbin",
+      "family": "M5-III",
+      "fit": 0,
+      "hard": [
+        "mt_e4V6hvcuEJ",
+        "mt_qUGMyMYn9m"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop applies angle sums at a point (360 degrees), on a straight line (180 degrees), or vertically opposite equal angles to find missing angles.",
+      "reuse": "Unassigned. Geometric angle-sum rules are absent in /world/ (hard prerequisites mt_e4V6hvcuEJ and mt_qUGMyMYn9m are unassigned).",
+      "source": "dist/world/mill.mjs, dist/world/mill-core.mjs, dist/world/shadow-core.mjs, dist/world/quay-core.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could Brook mill’s wheel-spokes and crossing-beams puzzles use 180-degree and 360-degree angle sums to find a missing brace angle?"
+    },
+    {
+      "topic_id": "mt_KJeEeTutJI",
+      "name": "2-D shapes",
+      "place": null,
+      "character": "Bramble and Bobbin",
+      "family": "M5-I",
+      "fit": 0,
+      "hard": [],
+      "soft": [],
+      "action": "No suitable walking-world player action: ribbon-box-core.mjs uses circle/triangle/diamond marks as colour-blind accessibility symbols without asking the player to identify and name circles, triangles, rectangles, and squares (Library #checkin/geometry holds an authored-task reference behind the Library door).",
+      "reuse": "Unassigned in /world/. Keep linked to Library #checkin/geometry.",
+      "source": "dist/world/mill.mjs, dist/world/mill-core.mjs, dist/world/shadow-core.mjs, dist/world/quay-core.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could Bramble’s banner-patch basket ask the player to sort and name circles, triangles, squares, and rectangles in varied orientations?"
+    },
+    {
+      "topic_id": "mt_Qcp2d_kuta",
+      "name": "3-D shapes",
+      "place": null,
+      "character": "Bobbin and Pip",
+      "family": "M5-I",
+      "fit": 0,
+      "hard": [],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop asks the player to recognise and name 3-D solids (cubes, cuboids, pyramids, spheres, cylinders, cones).",
+      "reuse": "Unassigned. 3-D solid naming is absent in /world/.",
+      "source": "dist/world/mill.mjs, dist/world/mill-core.mjs, dist/world/shadow-core.mjs, dist/world/quay-core.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could Bobbin’s toy-shop shelf sort parcel boxes, canisters, cones, and balls into named 3-D solids?"
+    },
+    {
+      "topic_id": "mt_yGv8doDAmp",
+      "name": "3-D shapes (age 5+)",
+      "place": null,
+      "character": "Bobbin and Bramble",
+      "family": "M5-I",
+      "fit": 0,
+      "hard": [
+        "mt_KJeEeTutJI",
+        "mt_Qcp2d_kuta"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop compares 2-D and 3-D shapes by counting sides, corners/vertices, flat faces, and curved surfaces.",
+      "reuse": "Unassigned. Informal 2-D/3-D attribute comparison is absent in /world/ (hard prerequisites mt_KJeEeTutJI and mt_Qcp2d_kuta need support first).",
+      "source": "dist/world/mill.mjs, dist/world/mill-core.mjs, dist/world/shadow-core.mjs, dist/world/quay-core.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could a toy-shop sorting tray ask which parcels roll vs. stack flat and count corners and edges?"
+    },
+    {
+      "topic_id": "mt_sBcRdUfAzV",
+      "name": "2-D shapes (age 6+)",
+      "place": null,
+      "character": "Bramble and Bobbin",
+      "family": "M5-II",
+      "fit": 0,
+      "hard": [
+        "mt_KJeEeTutJI",
+        "mt_yGv8doDAmp"
+      ],
+      "soft": [
+        "mt_bfhng6mOuy"
+      ],
+      "action": "No suitable walking-world player action: bow-core.mjs checks mirror colour symmetry on a 1-D strip without naming 2-D polygon sides or testing vertical line symmetry on 2-D shapes (Library #adventure/geometry-support holds an authored-task reference behind the Library door).",
+      "reuse": "Unassigned in /world/. Keep linked to Library #adventure/geometry-support (hard prerequisite mt_yGv8doDAmp is unassigned).",
+      "source": "dist/world/mill.mjs, dist/world/mill-core.mjs, dist/world/shadow-core.mjs, dist/world/quay-core.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could Bramble’s paper-folding pennant bench test vertical line symmetry and side counts on 2-D banner shapes?"
+    },
+    {
+      "topic_id": "mt_bfhng6mOuy",
+      "name": "Angles in triangles (age 6+)",
+      "place": null,
+      "character": "Bramble and Bobbin",
+      "family": "M5-II",
+      "fit": 0,
+      "hard": [
+        "mt_KJeEeTutJI",
+        "mt_yGv8doDAmp"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: Marble’s pinned description covers separating defining attributes (closed, three-sided) from non-defining attributes (colour, orientation, size); absent in /world/.",
+      "reuse": "Unassigned. Defining vs. non-defining shape attributes are absent in /world/ (hard prerequisites mt_KJeEeTutJI and mt_yGv8doDAmp need support first).",
+      "source": "dist/world/mill.mjs, dist/world/mill-core.mjs, dist/world/shadow-core.mjs, dist/world/quay-core.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could Bramble’s sign-board include rotated, tilted, and differently coloured triangles beside an open three-segment shape?"
+    },
+    {
+      "topic_id": "mt_zuOGOGFAKb",
+      "name": "Angles in triangles (age 7+)",
+      "place": null,
+      "character": "Bobbin",
+      "family": "M5-II",
+      "fit": 0,
+      "hard": [
+        "mt_bfhng6mOuy",
+        "mt_sBcRdUfAzV"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: Marble’s pinned description covers recognising and drawing shapes with specified attributes (triangles, quadrilaterals, pentagons, hexagons, cubes); absent in /world/.",
+      "reuse": "Unassigned. Attribute-driven polygon/cube drawing is absent in /world/ (hard prerequisite mt_bfhng6mOuy is unassigned).",
+      "source": "dist/world/mill.mjs, dist/world/mill-core.mjs, dist/world/shadow-core.mjs, dist/world/quay-core.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could Brook mill’s pegboard ask players to build a closed 5-sided or 6-sided window frame to spec?"
+    },
+    {
+      "topic_id": "mt_Xt1cRqaBOW",
+      "name": "Understanding angles (age 8+)",
+      "place": null,
+      "character": "Bobbin",
+      "family": "M5-II",
+      "fit": 0,
+      "hard": [
+        "mt_sBcRdUfAzV",
+        "mt_zuOGOGFAKb"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: Marble’s pinned description covers shared quadrilateral categories (rhombuses, rectangles, squares) and non-examples; absent in /world/.",
+      "reuse": "Unassigned. Quadrilateral subcategory reasoning is absent in /world/ (hard prerequisite mt_zuOGOGFAKb is unassigned).",
+      "source": "dist/world/mill.mjs, dist/world/mill-core.mjs, dist/world/shadow-core.mjs, dist/world/quay-core.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could a mill window-pane sorter test whether a tilted square still counts as both a rectangle and a rhombus?"
+    },
+    {
+      "topic_id": "mt_r8c43QB6wx",
+      "name": "Classifying shapes by line properties",
+      "place": null,
+      "character": "Bobbin",
+      "family": "M5-III",
+      "fit": 0,
+      "hard": [
+        "mt_QysgF57dxh",
+        "mt_Xt1cRqaBOW"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop classifies 2-D figures by parallel/perpendicular sides or right-triangle angles.",
+      "reuse": "Unassigned. Line-and-angle-based shape classification is absent in /world/ (hard prerequisites mt_QysgF57dxh and mt_Xt1cRqaBOW are unassigned).",
+      "source": "dist/world/mill.mjs, dist/world/mill-core.mjs, dist/world/shadow-core.mjs, dist/world/quay-core.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could a Brook mill truss sorter classify braces by right angles and parallel vs. perpendicular rails?"
+    },
+    {
+      "topic_id": "mt_8H2kO4k2B9",
+      "name": "Regular and irregular polygons",
+      "place": null,
+      "character": "Bobbin and Bramble",
+      "family": "M5-III",
+      "fit": 0,
+      "hard": [
+        "mt_Xt1cRqaBOW"
+      ],
+      "soft": [
+        "mt_YUJ5pwalqL"
+      ],
+      "action": "No suitable walking-world player action: no stop contrasts regular versus irregular polygons using both equal sides and equal angles.",
+      "reuse": "Unassigned. Regular vs. irregular polygon reasoning is absent in /world/ (hard prerequisite mt_Xt1cRqaBOW is unassigned).",
+      "source": "dist/world/mill.mjs, dist/world/mill-core.mjs, dist/world/shadow-core.mjs, dist/world/quay-core.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could a tile-floor puzzle contrast a rhombus (equal sides, unequal angles) and rectangle (equal angles, unequal sides) against a regular square?"
+    },
+    {
+      "topic_id": "mt_liIW336odh",
+      "name": "Classifying shapes by properties",
+      "place": null,
+      "character": "Bobbin",
+      "family": "M5-III",
+      "fit": 0,
+      "hard": [
+        "mt_8H2kO4k2B9",
+        "mt_r8c43QB6wx"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop builds or tests a hierarchical property tree where subcategory shapes inherit parent category properties.",
+      "reuse": "Unassigned. Hierarchical 2-D shape classification is absent in /world/ (hard prerequisites mt_8H2kO4k2B9 and mt_r8c43QB6wx are unassigned).",
+      "source": "dist/world/mill.mjs, dist/world/mill-core.mjs, dist/world/shadow-core.mjs, dist/world/quay-core.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could an Act III-IV mill geometry folio organise quadrilaterals and triangles into an inheritance diagram?"
+    }
+  ]
+}

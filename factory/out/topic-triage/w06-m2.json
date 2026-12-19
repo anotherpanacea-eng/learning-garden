@@ -1,0 +1,278 @@
+{
+  "order": "TOPIC-TRIAGE-w06-m2",
+  "fleet": "LG-103",
+  "pins": {
+    "main": "97e1a0ce87b039a7d97110b8d0218e3658389365",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "review": "Neon High LG-103 Wave 6 Mathematics triage pass revised after Codex Astra 6.3 review. Candidate homes only. World fit, Library references, and human-listened explanation kept distinct. Hard chains traced against main (97e1a0ce), Wave 4 (#738), Wave 5 (#739), and Wave 6 English (#740).",
+  "fit": "0 close reuse, 5 partial fit, 11 unassigned. Family is an authoring suggestion.",
+  "open_questions": [
+    "Five partial fits (fit: 1) are live in /world/ at 97e1a0ce: mt_NtJYlJdUe9 (Measurable Attributes of Objects), mt_uhuxX8sg9f (Comparing Lengths & Heights), and mt_KaF0SQvaiu (Measuring length and height) at mill via dist/world/mill.mjs + mill-core.mjs (measuring 0-5 plank spaces against river gaps), plus mt_4lp_b5Pzik (Capacity and volume) and mt_6oxQPNLHNv (Calculating with measurements) at cafe via dist/world/birthday.mjs + birthday-core.mjs + content/birthday.json (adding/removing 50 mL scoops up to 500 mL, reused in loft-core.mjs; length and mass calculation remain gaps).",
+    "Mass/weight measurement, standard unit selection, clock/calendar facts, factor pairs/primes, and general unlike-denominator fraction arithmetic remain unassigned in /world/ (Library holds scoped-practice references at #cafe/batches, #cafe/recipes, and #workshop/clock behind the Library door).",
+    "Note on mt_TcG90kS8nu (Comparing durations): regatta.mjs at farm compares faster vs. slower paper-boat crossings against a steady duckling, without earlier/later time language — kept unassigned unless duration/earlier-later framing is added."
+  ],
+  "rows": [
+    {
+      "topic_id": "mt_U4cIBXVug4",
+      "name": "Multiplicative Comparison",
+      "place": null,
+      "character": "Ember and Bobbin",
+      "family": "M2-II",
+      "fit": 0,
+      "hard": [
+        "mt_gtTl3R5buH"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: supper-core.mjs counts equal plates and birthday-core.mjs scales 2-guest batches without asking the player to interpret multiplication equations as \"N times as many\" multiplicative comparisons (Library #cafe/batches, dist/whole-batches-ui.mjs, holds a scoped-practice reference behind the Library door).",
+      "reuse": "Unassigned in /world/. Keep linked to Library #cafe/batches; hard prerequisites in M2 multiplication are triaged on main/Wave 5.",
+      "source": "dist/world/mill.mjs, dist/world/mill-core.mjs, dist/world/birthday.mjs, dist/world/birthday-core.mjs, dist/world/content/birthday.json, dist/world/loft-core.mjs, dist/world/jug-core.mjs, dist/world/regatta.mjs, dist/world/supper-core.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could a cafe tray card contrast \"3 more puffs\" (additive) with \"3 times as many puffs\" (multiplicative)?"
+    },
+    {
+      "topic_id": "mt_FHIAv6dfhU",
+      "name": "Factors, multiples, and primes",
+      "place": null,
+      "character": "Bobbin and Ember",
+      "family": "M2-III",
+      "fit": 0,
+      "hard": [
+        "mt_K5jM7vlVhA",
+        "mt_nZkL5-XjRX"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: supper-core.mjs caps totals at 20 and does not find all factor pairs up to 100, prime numbers, or common factors/multiples.",
+      "reuse": "Unassigned. Factors, multiples, and primes are absent in /world/.",
+      "source": "dist/world/mill.mjs, dist/world/mill-core.mjs, dist/world/birthday.mjs, dist/world/birthday-core.mjs, dist/world/content/birthday.json, dist/world/loft-core.mjs, dist/world/jug-core.mjs, dist/world/regatta.mjs, dist/world/supper-core.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could a Brook mill gear-or-crate packing bench ask which rectangular arrays work for 12 vs. 13 (prime) crates?"
+    },
+    {
+      "topic_id": "mt_b7T-CjOYUR",
+      "name": "Simplifying Fractions",
+      "place": null,
+      "character": "Pip and Bobbin",
+      "family": "M3-III",
+      "fit": 0,
+      "hard": [
+        "mt_FHIAv6dfhU",
+        "mt_ebPelt-qAl",
+        "mt_vKcxX6iNOA"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: jug.mjs shows visual equivalent marks (e.g. 2/8 = 1/4, 3/6 = 1/2) without asking the player to use common factors to simplify fractions symbolically or common multiples for common denominators.",
+      "reuse": "Unassigned. Symbolic fraction simplification via common factors is absent in /world/ (hard prerequisite mt_FHIAv6dfhU is unassigned).",
+      "source": "dist/world/mill.mjs, dist/world/mill-core.mjs, dist/world/birthday.mjs, dist/world/birthday-core.mjs, dist/world/content/birthday.json, dist/world/loft-core.mjs, dist/world/jug-core.mjs, dist/world/regatta.mjs, dist/world/supper-core.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could a cafe recipe ledger ask players to reduce 6/8 or 4/12 to simplest markings using common factors?"
+    },
+    {
+      "topic_id": "mt_14T5yPXUq_",
+      "name": "Adding Fractions (Unlike Denominators)",
+      "place": null,
+      "character": "Pip",
+      "family": "M3-III",
+      "fit": 0,
+      "hard": [
+        "mt_-V7EnqU7gG",
+        "mt_b7T-CjOYUR"
+      ],
+      "soft": [
+        "mt_o_p-3tCxiM"
+      ],
+      "action": "No suitable walking-world player action: jug-core.mjs combines related-denominator orders to 1 whole on a fixed 12-unit scale without adding/subtracting arbitrary unlike denominators (such as 2/3 + 1/4) or mixed numbers symbolically.",
+      "reuse": "Unassigned. General unlike-denominator fraction addition/subtraction is absent in /world/ (hard prerequisite mt_b7T-CjOYUR is unassigned).",
+      "source": "dist/world/mill.mjs, dist/world/mill-core.mjs, dist/world/birthday.mjs, dist/world/birthday-core.mjs, dist/world/content/birthday.json, dist/world/loft-core.mjs, dist/world/jug-core.mjs, dist/world/regatta.mjs, dist/world/supper-core.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could a later Act III-IV recipe bench combine unlike fractional cups like 1/3 + 1/4 using a shared grid?"
+    },
+    {
+      "topic_id": "mt_NtJYlJdUe9",
+      "name": "Measurable Attributes of Objects",
+      "place": "mill",
+      "character": "Bobbin and Ember",
+      "family": "M5-I",
+      "fit": 1,
+      "hard": [],
+      "soft": [],
+      "action": "Live across dist/world/mill.mjs (plank length short/fit/long at mill), dist/world/jug.mjs (water level lower/level/higher at farm), and dist/world/birthday.mjs (scoop volume short/over/just right at cafe): the player interacts directly with measurable length and capacity attributes.",
+      "reuse": "Partial fit only: exercises comparing length and liquid capacity interactively without mass/weight comparison (heavier/lighter) or naming attributes explicitly.",
+      "source": "dist/world/mill.mjs, dist/world/mill-core.mjs, dist/world/birthday.mjs, dist/world/birthday-core.mjs, dist/world/content/birthday.json, dist/world/loft-core.mjs, dist/world/jug-core.mjs, dist/world/regatta.mjs, dist/world/supper-core.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could adding a two-pan weight balance at Brook mill or farm complete the length-capacity-weight attribute triad?"
+    },
+    {
+      "topic_id": "mt_uhuxX8sg9f",
+      "name": "Comparing Lengths & Heights",
+      "place": "mill",
+      "character": "Bobbin",
+      "family": "M5-I",
+      "fit": 1,
+      "hard": [
+        "mt_NtJYlJdUe9"
+      ],
+      "soft": [],
+      "action": "Live in dist/world/mill.mjs and mill-core.mjs (crossing) at mill: the player lengthens or shortens a plank and compares it directly against the river gap, getting short, fit, or long feedback.",
+      "reuse": "Partial fit only: compares horizontal plank length against a gap without vertical height comparison or double/half comparative language (hard prerequisite mt_NtJYlJdUe9 is a partial fit here).",
+      "source": "dist/world/mill.mjs, dist/world/mill-core.mjs, dist/world/birthday.mjs, dist/world/birthday-core.mjs, dist/world/content/birthday.json, dist/world/loft-core.mjs, dist/world/jug-core.mjs, dist/world/regatta.mjs, dist/world/supper-core.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could a second barn-or-garden check compare tall vs. short sunflowers and double/half plank lengths?"
+    },
+    {
+      "topic_id": "mt_KaF0SQvaiu",
+      "name": "Measuring length and height (age 5+)",
+      "place": "mill",
+      "character": "Bobbin",
+      "family": "M5-I",
+      "fit": 1,
+      "hard": [
+        "mt_uhuxX8sg9f"
+      ],
+      "soft": [],
+      "action": "Live in dist/world/mill.mjs and mill-core.mjs (crossing, readBridge) at mill: the player measures a river gap in non-standard \"spaces\" (0 to 5 starting from zero), cuts a matching plank, and keeps the last plank record.",
+      "reuse": "Partial fit only: measures and records horizontal length in non-standard spaces (0-5) without standard cm/m units or height measurement (hard prerequisite mt_uhuxX8sg9f is a partial fit here).",
+      "source": "dist/world/mill.mjs, dist/world/mill-core.mjs, dist/world/birthday.mjs, dist/world/birthday-core.mjs, dist/world/content/birthday.json, dist/world/loft-core.mjs, dist/world/jug-core.mjs, dist/world/regatta.mjs, dist/world/supper-core.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could Brook mill offer a standard centimetre/metre tape on a later visit once non-standard spaces are familiar?"
+    },
+    {
+      "topic_id": "mt_-P1kdZhHbL",
+      "name": "Measuring mass and weight (age 4+)",
+      "place": null,
+      "character": "Pip and Dot",
+      "family": "M5-I",
+      "fit": 0,
+      "hard": [
+        "mt_NtJYlJdUe9"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop compares two objects directly by mass or weight (heavier/lighter).",
+      "reuse": "Unassigned. Direct weight/mass comparison is absent in /world/ (hard prerequisite mt_NtJYlJdUe9 lacks weight).",
+      "source": "dist/world/mill.mjs, dist/world/mill-core.mjs, dist/world/birthday.mjs, dist/world/birthday-core.mjs, dist/world/content/birthday.json, dist/world/loft-core.mjs, dist/world/jug-core.mjs, dist/world/regatta.mjs, dist/world/supper-core.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could a two-pan balance beside Dot’s orchard stall compare apples, acorns, and stones as heavier or lighter?"
+    },
+    {
+      "topic_id": "mt_4lp_b5Pzik",
+      "name": "Capacity and volume",
+      "place": "cafe",
+      "character": "Ember",
+      "family": "M5-II",
+      "fit": 1,
+      "hard": [
+        "mt_zkFbMLpu3U"
+      ],
+      "soft": [],
+      "action": "Live in dist/world/birthday.mjs, birthday-core.mjs (adjust, addBatch, checkTray, 50 mL scoops up to 500 mL) at cafe and reused in loft-core.mjs for two late ducks: the player pours and adjusts cloud-water (100 mL) and star-water (150 mL) in standard mL increments (Library #cafe/recipes and #cafe/batches hold separate scoped-practice references behind the Library door).",
+      "reuse": "Partial fit only: exercises measuring in fixed 50 mL increments inside a 500 mL jar without free recording, non-standard cup comparisons, or real physical pouring (hard prerequisite mt_zkFbMLpu3U Comparing Capacity is triaged on main).",
+      "source": "dist/world/mill.mjs, dist/world/mill-core.mjs, dist/world/birthday.mjs, dist/world/birthday-core.mjs, dist/world/content/birthday.json, dist/world/loft-core.mjs, dist/world/jug-core.mjs, dist/world/regatta.mjs, dist/world/supper-core.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could a follow-on cafe card let players record total mL for both jars combined and compare against a 1-litre pitcher?"
+    },
+    {
+      "topic_id": "mt_zd0YkB3xNj",
+      "name": "Measuring mass and weight",
+      "place": null,
+      "character": "Dot and Bobbin",
+      "family": "M5-I",
+      "fit": 0,
+      "hard": [
+        "mt_-P1kdZhHbL"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop measures or records mass/weight using non-standard weights or grams/kilograms.",
+      "reuse": "Unassigned. Mass/weight measurement is absent in /world/ (hard prerequisite mt_-P1kdZhHbL is unassigned).",
+      "source": "dist/world/mill.mjs, dist/world/mill-core.mjs, dist/world/birthday.mjs, dist/world/birthday-core.mjs, dist/world/content/birthday.json, dist/world/loft-core.mjs, dist/world/jug-core.mjs, dist/world/regatta.mjs, dist/world/supper-core.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could a market weighing scale weigh produce in acorns/stones first and grams on a later visit?"
+    },
+    {
+      "topic_id": "mt_DOe893F6gN",
+      "name": "Choosing measurement units",
+      "place": null,
+      "character": "Bobbin and Ember",
+      "family": "M5-II",
+      "fit": 0,
+      "hard": [
+        "mt_4lp_b5Pzik",
+        "mt_KaF0SQvaiu",
+        "mt_zd0YkB3xNj"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: each stop uses one fixed scale (spaces at mill, mL at cafe) without asking the player to choose appropriate standard units (m/cm, kg/g, C, l/mL) for a task (Library #cafe/recipes, dist/measuring-recipes-ui.mjs, holds a scoped-practice reference behind the Library door).",
+      "reuse": "Unassigned in /world/. Keep linked to Library #cafe/recipes; hard prerequisites in mass and temperature measurement need support first.",
+      "source": "dist/world/mill.mjs, dist/world/mill-core.mjs, dist/world/birthday.mjs, dist/world/birthday-core.mjs, dist/world/content/birthday.json, dist/world/loft-core.mjs, dist/world/jug-core.mjs, dist/world/regatta.mjs, dist/world/supper-core.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could a valley supply checklist ask which unit (cm vs. m, g vs. kg, mL vs. L) fits measuring a ribbon, bridge, or kettle?"
+    },
+    {
+      "topic_id": "mt_6oxQPNLHNv",
+      "name": "Calculating with measurements",
+      "place": "cafe",
+      "character": "Ember",
+      "family": "M5-II",
+      "fit": 1,
+      "hard": [
+        "mt_BFJ-ch_8QU",
+        "mt_DOe893F6gN"
+      ],
+      "soft": [],
+      "action": "Live in dist/world/birthday.mjs (:131-140, adjust and addBatch), birthday-core.mjs, and content/birthday.json (:24-54) at cafe: the player adds and removes 50 mL increments of cloud-water (100 mL per pair) and star-water (150 mL per pair) to calculate target volumes up to 500 mL (Library #cafe/recipes, dist/measuring-recipes-ui.mjs, holds a separate scoped-practice reference behind the Library door).",
+      "reuse": "Partial fit only: exercises adding and subtracting standard mL liquid capacity quantities only; length (m/cm/mm) and mass (kg/g) measurement calculations remain gaps (hard prerequisite mt_DOe893F6gN is Library-only).",
+      "source": "dist/world/mill.mjs, dist/world/mill-core.mjs, dist/world/birthday.mjs, dist/world/birthday-core.mjs, dist/world/content/birthday.json, dist/world/loft-core.mjs, dist/world/jug-core.mjs, dist/world/regatta.mjs, dist/world/supper-core.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could a Brook mill timber-cutting order add standard centimetre length arithmetic alongside cafe mL calculations?"
+    },
+    {
+      "topic_id": "mt_TcG90kS8nu",
+      "name": "Comparing durations",
+      "place": null,
+      "character": "Rabbit and Dot",
+      "family": "M5-I",
+      "fit": 0,
+      "hard": [],
+      "soft": [],
+      "action": "No suitable walking-world player action: regatta.mjs compares which boat reaches the reeds first without contrasting time language (quicker, slower, earlier, later) or comparing event durations.",
+      "reuse": "Unassigned. Comparative duration and earlier/later sequencing are absent in /world/.",
+      "source": "dist/world/mill.mjs, dist/world/mill-core.mjs, dist/world/birthday.mjs, dist/world/birthday-core.mjs, dist/world/content/birthday.json, dist/world/loft-core.mjs, dist/world/jug-core.mjs, dist/world/regatta.mjs, dist/world/supper-core.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could the ferry timetable or regatta finish card pair quicker/slower crossings with earlier/later boat arrivals?"
+    },
+    {
+      "topic_id": "mt__N55B7u7HD",
+      "name": "Telling time to the minute",
+      "place": null,
+      "character": "Léon and Dot",
+      "family": "M5-II",
+      "fit": 0,
+      "hard": [
+        "mt_TcG90kS8nu"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop reads or records time in hours, minutes, and seconds.",
+      "reuse": "Unassigned. Recording time in hours, minutes, and seconds is absent in /world/ (hard prerequisite mt_TcG90kS8nu is unassigned).",
+      "source": "dist/world/mill.mjs, dist/world/mill-core.mjs, dist/world/birthday.mjs, dist/world/birthday-core.mjs, dist/world/content/birthday.json, dist/world/loft-core.mjs, dist/world/jug-core.mjs, dist/world/regatta.mjs, dist/world/supper-core.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could Lake ferry’s departure clock let the player read and set departure times to the minute?"
+    },
+    {
+      "topic_id": "mt_2XDGT5tei1",
+      "name": "Number of minutes in an hour",
+      "place": null,
+      "character": "Léon and Bobbin",
+      "family": "M5-II",
+      "fit": 0,
+      "hard": [
+        "mt__N55B7u7HD"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop in /world/ teaches 60 minutes in an hour or 24 hours in a day (Library #workshop/clock, dist/preparation-clock-content.mjs, holds a scoped-practice reference behind the Library door).",
+      "reuse": "Unassigned in /world/. Keep linked to Library #workshop/clock (hard prerequisite mt__N55B7u7HD is unassigned).",
+      "source": "dist/world/mill.mjs, dist/world/mill-core.mjs, dist/world/birthday.mjs, dist/world/birthday-core.mjs, dist/world/content/birthday.json, dist/world/loft-core.mjs, dist/world/jug-core.mjs, dist/world/regatta.mjs, dist/world/supper-core.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could a ferry-and-bakery schedule card connect 60 minutes to 1 hour and morning/evening hours in a 24-hour day?"
+    },
+    {
+      "topic_id": "mt_EXlmTURK_o",
+      "name": "Time Units and Calendar Facts",
+      "place": null,
+      "character": "Dot and Lucie",
+      "family": "M5-II",
+      "fit": 0,
+      "hard": [
+        "mt_2XDGT5tei1"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: Garden Book uses 4 generic seasonal weeks (Monday-Sunday) without teaching 60 seconds per minute, days per month, 365 days per year, or leap years.",
+      "reuse": "Unassigned. Calendar-length and seconds-per-minute facts are absent in /world/ (hard prerequisite mt_2XDGT5tei1 is Library-only).",
+      "source": "dist/world/mill.mjs, dist/world/mill-core.mjs, dist/world/birthday.mjs, dist/world/birthday-core.mjs, dist/world/content/birthday.json, dist/world/loft-core.mjs, dist/world/jug-core.mjs, dist/world/regatta.mjs, dist/world/supper-core.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could Lucie’s almanac wall calendar compare month lengths and leap years when dating valley archive clippings?"
+    }
+  ]
+}
