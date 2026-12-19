@@ -1,0 +1,220 @@
+{
+  "order": "TOPIC-TRIAGE-m4-algebra-1",
+  "fleet": "LG-100",
+  "pins": {
+    "main": "41d90bbba669d38938bc3ff12a79d2aacab2fc6a",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "review": "Neon High Wave 4 triage pass revised after Codex Astra 6.3 review. Candidate homes only. Safety-flagged topics require separate authoritative source review. Hard edges need established instructional support before any coverage claim.",
+  "fit": "0 close reuse, 0 partial fit, 12 unassigned. Family is an authoring suggestion.",
+  "open_questions": [
+    "None of these 12 Algebra topics have a live symbolic player action in /world/ today; should Brook mill host an Act II-IV pattern-table and rule bench for M4 before symbolic notation enters in Act III-IV?",
+    "mt_vHzVa3SURC (Substituting into Formulae) is a prerequisite bridge for quantitative S6-IV/S6-V science formulae (Ohm law, speed, work, power): should M4 substitution land ahead of quantitative physics slices?"
+  ],
+  "rows": [
+    {
+      "topic_id": "mt_gu0NPDvlhY",
+      "name": "Systematic Listing",
+      "place": null,
+      "character": "Bobbin and Pip",
+      "family": "M4-II",
+      "fit": 0,
+      "hard": [],
+      "soft": [
+        "mt_XLP1IM3Qbb"
+      ],
+      "action": "No suitable walking-world player action: Bobbin’s clockwork card row (clockwork-core.mjs) runs one chosen card sequence and Bramble’s ribbon box checks one colour repeat, without asking the player to list all possible combinations systematically.",
+      "reuse": "Unassigned. Exhaustive systematic listing is absent in /world/.",
+      "source": "dist/world/ribbon-core.mjs, dist/world/ribbon-box-core.mjs, dist/world/clockwork-core.mjs, dist/world/mill-core.mjs, dist/world/orchard-core.mjs, dist/world/content/valley.json",
+      "question": "Could an Act II parcel-or-ribbon pairing board at Bramble’s gate or Brook mill let the player build and check a complete table of combinations?"
+    },
+    {
+      "topic_id": "mt_hBZwbst0ow",
+      "name": "Linear number sequences",
+      "place": null,
+      "character": "Bramble and Dot",
+      "family": "M4-II",
+      "fit": 0,
+      "hard": [
+        "mt_A-FyLLLLzy"
+      ],
+      "soft": [
+        "mt_RVK655t391"
+      ],
+      "action": "No suitable walking-world player action: ribbon-core.mjs and ribbon-box-core.mjs work with repeating colour motifs (aba, aab, abc) rather than additive linear number sequences with a constant step.",
+      "reuse": "Unassigned. Constant-difference number sequences are absent in /world/ (hard prerequisite Shape patterns is separate). Treat the early encounter as exposure only. Notice the next term now. Return to the rule after working with patterns in the times tables. Check the full hard chain before independent use (planned through Act III).",
+      "source": "dist/world/ribbon-core.mjs, dist/world/ribbon-box-core.mjs, dist/world/clockwork-core.mjs, dist/world/mill-core.mjs, dist/world/orchard-core.mjs, dist/world/content/valley.json",
+      "question": "Should Bramble’s gate or Brook mill add a step-by-step pegboard where a constant jump generates a growing number sequence?"
+    },
+    {
+      "topic_id": "mt_fxPtngwUfz",
+      "name": "Number Pattern Relationships",
+      "place": null,
+      "character": "Bramble and Bobbin",
+      "family": "M4-III",
+      "fit": 0,
+      "hard": [
+        "mt_A-FyLLLLzy",
+        "mt_i5_HnoFOYw"
+      ],
+      "soft": [
+        "mt_h0gJcSuwdL"
+      ],
+      "action": "No suitable walking-world player action: no toy compares two numerical patterns side by side or pairs corresponding terms into ordered pairs.",
+      "reuse": "Unassigned. Requires separate instructional support for both pattern rules and coordinate pairing before any coverage claim.",
+      "source": "dist/world/ribbon-core.mjs, dist/world/ribbon-box-core.mjs, dist/world/clockwork-core.mjs, dist/world/mill-core.mjs, dist/world/orchard-core.mjs, dist/world/content/valley.json",
+      "question": "Could Brook mill pair two linked gear or basket counts into a side-by-side table before introducing coordinate plotting?"
+    },
+    {
+      "topic_id": "mt_yXO7lQ9Yn7",
+      "name": "Generating Sequences",
+      "place": null,
+      "character": "Bobbin and Bramble",
+      "family": "M4-III",
+      "fit": 0,
+      "hard": [
+        "mt_hBZwbst0ow"
+      ],
+      "soft": [
+        "mt_vHzVa3SURC"
+      ],
+      "action": "No suitable walking-world player action: no stop generates terms of a numerical sequence from a stated term-to-term or position-to-term rule.",
+      "reuse": "Unassigned. Sequence generation from numerical rules is absent in /world/ (hard prerequisite Linear number sequences needs support first).",
+      "source": "dist/world/ribbon-core.mjs, dist/world/ribbon-box-core.mjs, dist/world/clockwork-core.mjs, dist/world/mill-core.mjs, dist/world/orchard-core.mjs, dist/world/content/valley.json",
+      "question": "Should Brook mill’s rule bench let the player dial a start number and step rule to predict the fifth or tenth stop on a track?"
+    },
+    {
+      "topic_id": "mt_Jvg8X0N5u0",
+      "name": "Using Simple Formulae",
+      "place": null,
+      "character": "Dot and Bobbin",
+      "family": "M4-III",
+      "fit": 0,
+      "hard": [
+        "mt_jHgRQ4hR0g"
+      ],
+      "soft": [
+        "mt_4WaKWECpcv"
+      ],
+      "action": "No suitable walking-world player action: mill-core.mjs and cauldron-core.mjs check fixed concrete quantities without asking the player to evaluate a word or symbol formula.",
+      "reuse": "Unassigned. Word/symbol formula evaluation is absent in /world/ (hard prerequisite Order of operations requires separate support). Treat the early encounter as exposure only. Try substituting one value with help. Return to multi-operation formulas after order of operations. Check the full hard chain before independent use (planned through Act IV).",
+      "source": "dist/world/ribbon-core.mjs, dist/world/ribbon-box-core.mjs, dist/world/clockwork-core.mjs, dist/world/mill-core.mjs, dist/world/orchard-core.mjs, dist/world/content/valley.json",
+      "question": "Could Dot’s farm bed fencing or café tray totals introduce a plain-word formula card before letter notation?"
+    },
+    {
+      "topic_id": "mt_i9rJbuFO3p",
+      "name": "Writing Algebraic Equations",
+      "place": null,
+      "character": "Bobbin and Dot",
+      "family": "M4-III",
+      "fit": 0,
+      "hard": [
+        "mt_4WaKWECpcv"
+      ],
+      "soft": [
+        "mt_jHgRQ4hR0g"
+      ],
+      "action": "No suitable walking-world player action: no world toy lets the player translate a story relation into an equation with a letter standing for an unknown.",
+      "reuse": "Unassigned. Symbolic equation authoring is absent in /world/ (hard prerequisite Writing Number Sentences needs separate support). Treat the early encounter as exposure only. Model the quantities with counters first. Write an equation on a second visit after practicing number sentences. Check the full hard chain before independent use (planned through Act IV).",
+      "source": "dist/world/ribbon-core.mjs, dist/world/ribbon-box-core.mjs, dist/world/clockwork-core.mjs, dist/world/mill-core.mjs, dist/world/orchard-core.mjs, dist/world/content/valley.json",
+      "question": "Should Brook mill introduce one-letter mystery-box equations after concrete number sentences are established?"
+    },
+    {
+      "topic_id": "mt_KwdjWEmMNo",
+      "name": "Algebraic Notation",
+      "place": null,
+      "character": "Bobbin and Lucie",
+      "family": "M4-III",
+      "fit": 0,
+      "hard": [
+        "mt_Jvg8X0N5u0",
+        "mt_i9rJbuFO3p"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no world toy introduces algebraic conventions such as ab, 3y, a^2, fraction-bar division, or grouping brackets.",
+      "reuse": "Unassigned. Algebraic notation conventions are absent in /world/ (hard prerequisites Using Simple Formulae and Writing Algebraic Equations need support first). Treat the early encounter as exposure only. Read a pictured unknown first. Write the shorthand after working with number sentences. Check the full hard chain before independent use (planned through Act IV).",
+      "source": "dist/world/ribbon-core.mjs, dist/world/ribbon-box-core.mjs, dist/world/clockwork-core.mjs, dist/world/mill-core.mjs, dist/world/orchard-core.mjs, dist/world/content/valley.json",
+      "question": "Where in Act III-IV should Brook mill or the Library desk bridge from plain-word rules to standard algebraic shorthand?"
+    },
+    {
+      "topic_id": "mt_g_fkAqmz72",
+      "name": "Expressions & Equations Vocabulary",
+      "place": null,
+      "character": "Lucie and Bobbin",
+      "family": "M4-III",
+      "fit": 0,
+      "hard": [
+        "mt_KwdjWEmMNo"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no world encounter distinguishes expression, equation, term, variable, coefficient, and formula.",
+      "reuse": "Unassigned. Algebraic metalanguage is absent in /world/ (hard prerequisite Algebraic Notation needs support first). Treat the early encounter as exposure only. Match the language to a concrete balance now. Revisit the words when the player can write both sides. Check the full hard chain before independent use (planned through Act IV).",
+      "source": "dist/world/ribbon-core.mjs, dist/world/ribbon-box-core.mjs, dist/world/clockwork-core.mjs, dist/world/mill-core.mjs, dist/world/orchard-core.mjs, dist/world/content/valley.json",
+      "question": "Should Lucie’s archive notes carry a visual glossary card distinguishing expressions from equations once notation is introduced?"
+    },
+    {
+      "topic_id": "mt_vHzVa3SURC",
+      "name": "Substituting into Formulae",
+      "place": null,
+      "character": "Bobbin and Dot",
+      "family": "M4-IV",
+      "fit": 0,
+      "hard": [
+        "mt_KwdjWEmMNo"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no world toy substitutes chosen numerical values (including negatives or fractions) into algebraic expressions or formulae.",
+      "reuse": "Unassigned. Formula substitution is absent in /world/ and is also a needed M4 bridge before quantitative S6-IV/S6-V science formulae.",
+      "source": "dist/world/ribbon-core.mjs, dist/world/ribbon-box-core.mjs, dist/world/clockwork-core.mjs, dist/world/mill-core.mjs, dist/world/orchard-core.mjs, dist/world/content/valley.json",
+      "question": "Should an Act IV Brook mill workbench let the player test numbers in a formula card and see the physical output change?"
+    },
+    {
+      "topic_id": "mt_nNNVrLqPW3",
+      "name": "Collecting Like Terms",
+      "place": null,
+      "character": "Bobbin",
+      "family": "M4-IV",
+      "fit": 0,
+      "hard": [
+        "mt_g_fkAqmz72"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no world toy simplifies symbolic expressions by grouping and combining like terms.",
+      "reuse": "Unassigned. Algebraic simplification is absent in /world/ (hard prerequisite Expressions & Equations Vocabulary needs support first).",
+      "source": "dist/world/ribbon-core.mjs, dist/world/ribbon-box-core.mjs, dist/world/clockwork-core.mjs, dist/world/mill-core.mjs, dist/world/orchard-core.mjs, dist/world/content/valley.json",
+      "question": "Could a Brook mill crate-sorting ledger bundle matching lettered parts into simplified totals before bracket expansion?"
+    },
+    {
+      "topic_id": "mt_FX4a2Q8XXN",
+      "name": "Expanding Single Brackets",
+      "place": null,
+      "character": "Bobbin",
+      "family": "M4-IV",
+      "fit": 0,
+      "hard": [
+        "mt_nNNVrLqPW3"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no world toy expands single brackets using the distributive property over symbolic sums or negative multipliers.",
+      "reuse": "Unassigned. Symbolic bracket expansion is absent in /world/ (hard prerequisite Collecting Like Terms needs support first).",
+      "source": "dist/world/ribbon-core.mjs, dist/world/ribbon-box-core.mjs, dist/world/clockwork-core.mjs, dist/world/mill-core.mjs, dist/world/orchard-core.mjs, dist/world/content/valley.json",
+      "question": "Should area-model rectangles at Brook mill link multiplicative distributivity (M2) to single-bracket expansion in Act IV?"
+    },
+    {
+      "topic_id": "mt_uESbzWCZIq",
+      "name": "Factorising Expressions",
+      "place": null,
+      "character": "Bobbin",
+      "family": "M4-IV",
+      "fit": 0,
+      "hard": [
+        "mt_FX4a2Q8XXN"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no world toy extracts common numerical or algebraic factors to rewrite an expression in bracketed form.",
+      "reuse": "Unassigned. Factorising symbolic expressions is absent in /world/ (hard prerequisite Expanding Single Brackets needs support first).",
+      "source": "dist/world/ribbon-core.mjs, dist/world/ribbon-box-core.mjs, dist/world/clockwork-core.mjs, dist/world/mill-core.mjs, dist/world/orchard-core.mjs, dist/world/content/valley.json",
+      "question": "Should factorising live beside bracket expansion on the same Brook mill area-model bench as its inverse move?"
+    }
+  ]
+}

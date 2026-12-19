@@ -1,0 +1,48 @@
+{
+  "id": "TOPIC-TRIAGE-m4-algebra-2",
+  "type": "TOPIC-TRIAGE",
+  "tier": "A",
+  "batch": "willowbank-maths",
+  "inputs": {
+    "pins": {
+      "main": "41d90bbba669d38938bc3ff12a79d2aacab2fc6a",
+      "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+    },
+    "files": [
+      "curriculum/six-act-topic-plan.csv",
+      "curriculum/marble/dependencies.json",
+      "factory/lesson-brief.md",
+      "dist/world/ribbon-core.mjs",
+      "dist/world/clockwork-core.mjs",
+      "dist/world/mill-core.mjs",
+      "dist/world/orchard-core.mjs",
+      "dist/world/content/valley.json"
+    ],
+    "topic_ids": [
+      "mt_YFS7JFk64p",
+      "mt_QhFEDyIwSO",
+      "mt_z5iwdZyeDr",
+      "mt_3qrCtdoVAU",
+      "mt_KhS7K1Mgrw",
+      "mt_HRKzwEQJgO",
+      "mt_hVpGOEz2kG",
+      "mt_WBdHkc2HTf",
+      "mt_-3udyo6VyB",
+      "mt_Yw27nweoTj",
+      "mt_mqgu72aCMz",
+      "mt_GZuoYaDdWd"
+    ],
+    "seat": "Neon High",
+    "brief": "Triage the remaining 12 untriaged Algebra (M4) topics — equations, rearranging formulae, coordinates, linear/quadratic graphs, nth-term rules, and simultaneous constraints — completing 100% of M4 against Willowbank at pinned main."
+  },
+  "output": "factory/out/topic-triage/m4-algebra-2.json",
+  "checks": [
+    "Match topic names and direct hard/soft edges to the pinned Marble source.",
+    "Keep exact pinned Marble names in row.name while keeping age/grade wording out of all free text; leave unsupported topics unassigned."
+  ],
+  "accept": "LG-100 candidate routes only. Cite observable walking-world player action, missing evidence, safety/prerequisite flags, and a plausible return. Leave unsupported topics unassigned.",
+  "forbid": [
+    "Counting concrete trade counts or free valley walking as symbolic equations or four-quadrant coordinate plotting",
+    "New save fields, scoring, credit or atlas edits"
+  ]
+}
