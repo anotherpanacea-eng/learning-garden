@@ -1,6 +1,6 @@
 /* Generated for dist/world by scripts/build-world-offline.mjs. */
 const generation = {
-  "fingerprint": "a3133243a1d07ba1d8d286939c1b28798be06f69806420158701467a5347c2b7",
+  "fingerprint": "ba4c2901ee9c3d497bff2ca2d3df9058b23cf7f9a9a361c97f6f78734d73f402",
   "assets": [
     [
       "../act-two-content.mjs",
@@ -368,7 +368,7 @@ const generation = {
     ],
     [
       "cauldron.mjs",
-      "f7124ccb40c5d7cab6558cfaa5381ccd12730434bad1681ce7e4ff0c3193bffd"
+      "41b734d4864e9042458b127a5808ca040ac17c03a98c708528f4cf14b0c6b591"
     ],
     [
       "celebration.css",
@@ -1248,7 +1248,7 @@ const generation = {
     ],
     [
       "score.mjs",
-      "7b79a9a8baef13e4bbb8a171ea316a1a28dfe4021260665eba55b511221c2878"
+      "6e8cd374ef51e763ece771312a7a09db963164391dd5396c45c0d5240a1314d8"
     ],
     [
       "second-shower-core.mjs",

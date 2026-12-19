@@ -84,7 +84,9 @@ def visit(browser, origin):
     opening['seed'](page, {
         '0': {'parcel': True, 'tables': 6},
         '1': {'arrival': {'choice': 'mended'}},
-        '2': {'arrival': {'choice': 'letter'}},
+        '2': {'parcel': True, 'tables': 6, 'page': True, 'garden': 'tea',
+              'market': True, 'birthday': True, 'celebrated': True,
+              'acts': {'III': {'started': True, 'offers': ['market', 'route', 'letters']}}},
         '3': {'acts': {'III': {'started': True, 'ended': True}}},
         '4': {'acts': {'IV': {'started': True, 'ended': True}}},
         '5': {'acts': {'V': {'started': True, 'ended': True}}},
@@ -114,6 +116,33 @@ def visit(browser, origin):
     voice['stopped'](page, 0)
     story['open_story'](page)
     voice['no_late_audio'](page, 1, 0)
+    # Force a pending guide reading at send time. Keep the original boat chime
+    # without starting another tune over the voice.
+    farm['reload_farm'](page, 'Snail')
+    story['open_story'](page)
+    page.locator('#page-act3').tap()
+    expect(page.locator('#act3-end-btn')).to_be_enabled()
+    page.evaluate('''() => {
+      const proto = BaseAudioContext.prototype;
+      const create = proto.createOscillator;
+      window.tones = [];
+      proto.createOscillator = function() {
+        const tone = create.call(this);
+        const set = tone.frequency.setValueAtTime;
+        tone.frequency.setValueAtTime = function(hz, time) {
+          tones.push(hz);
+          return set.call(this, hz, time);
+        };
+        return tone;
+      };
+      __voiceProbe.delay = true;
+      document.querySelector('#hear-guide').click();
+    }''')
+    page.wait_for_function('__voiceProbe.pending.length > 0')
+    page.locator('#act3-end-btn').tap()
+    expect(page.locator('#act3-page3-btn')).to_be_visible()
+    assert page.evaluate('tones.filter(x => x === 740).length') == 1
+    assert not page.evaluate('__voiceProbe.cues')
     assert not errors, errors
     ctx.close()
 

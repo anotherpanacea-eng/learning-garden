@@ -467,7 +467,7 @@ export function attachCauldron(scene) {
     reader.stop();
   }
   function read(id, text, status) {
-    score.stop();
+    score?.stop();
     return reader.read(id, text, status, muted);
   }
   function speak(text) {
@@ -1393,7 +1393,10 @@ export function attachCauldron(scene) {
   day = attachValley(scene, round, farms, library, {
     playSound, read, speak, stopHearing, localVoice, stopNotes,
     moment: score.moment,
-    music: (clip, status, finish) => reader.music(clip, status, muted, finish),
+    music(clip, status, finish) {
+      score.stop();
+      return reader.music(clip, status, muted, finish);
+    },
   });
 
   return {

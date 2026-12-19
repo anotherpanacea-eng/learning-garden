@@ -34,7 +34,12 @@ export function attachScore(round, context, muted, reader) {
   async function play(act, kind, host, fallback) {
     stop();
     const track = {act, host, controller: new AbortController()};
-    if (!eligible(track)) return;
+    // The boat chime can still acknowledge a send while a voice owns the reader.
+    function chime() {
+      if (fallback && host.open && host.isConnected && !muted() && !document.hidden &&
+          document.body.dataset.visit === 'playing') fallback();
+    }
+    if (!eligible(track)) return chime();
     current = track;
     try {
       const ctx = context();
@@ -45,7 +50,10 @@ export function attachScore(round, context, muted, reader) {
       if (!response.ok) throw new Error('Missing cue');
       const buffer = await ctx.decodeAudioData(await response.arrayBuffer());
       if (current !== track) return;
-      if (!eligible(track)) return stop();
+      if (!eligible(track)) {
+        stop();
+        return chime();
+      }
       const source = ctx.createBufferSource();
       const gain = ctx.createGain();
       const now = ctx.currentTime;
@@ -70,7 +78,7 @@ export function attachScore(round, context, muted, reader) {
     } catch {
       if (current !== track) return;
       current = null;
-      if (eligible(track)) fallback?.();
+      chime();
     }
   }
 
@@ -126,7 +134,6 @@ export function attachScore(round, context, muted, reader) {
     stop, sync,
     reset() { stop(); heard.clear(); },
     moment(act, host, fallback) {
-      if (!enabled) return fallback?.();
       void play(act, 'Moment', host, fallback);
     },
   };
