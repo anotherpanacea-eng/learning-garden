@@ -1,5 +1,7 @@
 # After the Storm: current roadmap
 
+[Willowbank · Debugging, chance and bridge models](https://github.com/anotherpanacea-eng/learning-garden/pull/773#issuecomment-7875245997) · [Six optional encounters](specs/702-next-encounters.md)
+
 [Willowbank · Four returns and qualification checks](https://github.com/anotherpanacea-eng/learning-garden/pull/772#issuecomment-7874503741) · [Difficulty across six acts](../factory/out/investigate/willowbank-difficulty.md) · [Proposed next encounters](specs/702-next-encounters.md)
 
 [Willowbank · Six-act score release checks](https://github.com/anotherpanacea-eng/learning-garden/pull/771#issuecomment-7873813984) · [Eight notes for Willowbank](specs/700-willowbank-score.md)
