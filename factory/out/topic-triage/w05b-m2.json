@@ -61,7 +61,7 @@
         "mt_7rJM8eWUfw"
       ],
       "action": "No suitable walking-world player action: supper-core.mjs caps tables at 4 guests by 5 bites (max 20) and does not exercise full multiplication and division recall up to 12x12.",
-      "reuse": "Unassigned. Full 12x12 multiplication/division practice is absent in /world/ (hard prerequisite mt_wQ89AEXhz3 is triaged on main; pack-190/191 propose cafe/ferry).",
+      "reuse": "Unassigned. Full 12x12 multiplication/division practice is absent in /world/ (hard prerequisite mt_wQ89AEXhz3 is triaged on main; pack-190/191 propose cafe/ferry). Treat the early encounter as exposure only. Keep the small array available. Extend to unfamiliar tables only after the earlier table work. Check the full hard chain before independent use (planned through Act III).",
       "source": "dist/world/supper-core.mjs, dist/world/content/supper.json, dist/world/regroup-core.mjs, dist/world/ribbon-core.mjs, dist/world/ribbon-box-core.mjs, dist/world/orchard-core.mjs, dist/world/loft-core.mjs, curriculum/topic-coverage.csv, factory/packs.json",
       "question": "Could a cafe banquet or ferry crate-packing table offer optional larger-factor arrays without turning into a timed drill?"
     },
@@ -96,7 +96,7 @@
         "mt_AQo4u7O4sM"
       ],
       "action": "No suitable walking-world player action: no stop exercises written multi-digit or two-digit-by-two-digit long multiplication.",
-      "reuse": "Unassigned. Written long multiplication is absent in /world/ (hard prerequisite mt_18fK9sQdIz is triaged on main; pack-191 proposes ferry).",
+      "reuse": "Unassigned. Written long multiplication is absent in /world/ (hard prerequisite mt_18fK9sQdIz is triaged on main; pack-191 proposes ferry). Treat the early encounter as exposure only. Group equal bundles now. Ask for a written method after place-value multiplication. Check the full hard chain before independent use (planned through Act IV).",
       "source": "dist/world/supper-core.mjs, dist/world/content/supper.json, dist/world/regroup-core.mjs, dist/world/ribbon-core.mjs, dist/world/ribbon-box-core.mjs, dist/world/orchard-core.mjs, dist/world/loft-core.mjs, curriculum/topic-coverage.csv, factory/packs.json",
       "question": "Could an area-grid cargo manifest at Lake ferry bridge partial products into formal long multiplication in Act III?"
     },
@@ -165,7 +165,7 @@
         "mt_jHgRQ4hR0g"
       ],
       "action": "No suitable walking-world player action: each stop currently runs one fixed arithmetic relationship (making change at orchard/loft, equal plates at cafe) rather than asking the player to choose among all four operations across a multi-step problem.",
-      "reuse": "Unassigned. Open operation-selection across multi-step problems is absent in /world/ (hard prerequisites mt_WsM4EmdOLe and mt_p-nbe0w_lf are triaged on main).",
+      "reuse": "Unassigned. Open operation-selection across multi-step problems is absent in /world/ (hard prerequisites mt_WsM4EmdOLe and mt_p-nbe0w_lf are triaged on main). Treat the early encounter as exposure only. Choose the first operation with objects. Combine steps after written multiplication and division practice. Check the full hard chain before independent use (planned through Act IV).",
       "source": "dist/world/supper-core.mjs, dist/world/content/supper.json, dist/world/regroup-core.mjs, dist/world/ribbon-core.mjs, dist/world/ribbon-box-core.mjs, dist/world/orchard-core.mjs, dist/world/loft-core.mjs, curriculum/topic-coverage.csv, factory/packs.json",
       "question": "Could a festival-prep checklist combine buying trays, sharing across tables, and counting leftovers so the player chooses which operations fit each step?"
     },
@@ -215,7 +215,7 @@
       ],
       "soft": [],
       "action": "No suitable walking-world player action: no stop displays an addition or multiplication table for the player to spot and explain arithmetic patterns (such as even/odd products or multiples of 5/9).",
-      "reuse": "Unassigned. Multiplication/addition-table pattern analysis is absent in /world/ (hard prerequisite mt_Lb2ZnMdkYR has only a partial fit at cafe; mt_WX30dzi4dt is triaged on main).",
+      "reuse": "Unassigned. Multiplication/addition-table pattern analysis is absent in /world/ (hard prerequisite mt_Lb2ZnMdkYR has only a partial fit at cafe; mt_WX30dzi4dt is triaged on main). Treat the early encounter as exposure only. Notice repeated groups first. Compare rows across tables after building those tables. Check the full hard chain before independent use (planned through Act III).",
       "source": "dist/world/supper-core.mjs, dist/world/content/supper.json, dist/world/regroup-core.mjs, dist/world/ribbon-core.mjs, dist/world/ribbon-box-core.mjs, dist/world/orchard-core.mjs, dist/world/loft-core.mjs, curriculum/topic-coverage.csv, factory/packs.json",
       "question": "Could a cafe menu-grid chart highlight rows and diagonals so players spot and explain why every 2x row is even and every 5x column ends in 0 or 5?"
     },
@@ -224,14 +224,14 @@
       "name": "Shape patterns",
       "place": "ribbon",
       "character": "Bramble",
-      "family": "M4-I",
+      "family": "M4-II",
       "fit": 1,
       "hard": [
         "mt_w6MxaaoMXZ"
       ],
       "soft": [],
       "action": "Live in dist/world/ribbon-core.mjs (repeatPart, firstTangle) and dist/world/ribbon-box-core.mjs (aba, aab, abc, matchRibbon, ribbonStrip) at ribbon (Bramble’s gate): the player identifies a repeating 3-tile colour/shape rule and places the missing tile in a 9-tile strip (Library #numbers/paving, garden-paving-ui.mjs, and #checkin/patterns hold separate growing-square references behind the Library door).",
-      "reuse": "Partial fit only: exercises fixed repeating colour/shape motifs without generating numeric rule patterns or explaining non-explicit emergent features; hard prerequisite mt_w6MxaaoMXZ is unassigned.",
+      "reuse": "Partial fit only: exercises fixed repeating colour/shape motifs without generating numeric rule patterns or explaining non-explicit emergent features; hard prerequisite mt_w6MxaaoMXZ is unassigned. M2 owns the source. The player generalizes a pattern rule here, which is the M4 task. Treat the early encounter as exposure only. Repeat a shape motif first. Generalize the number rule only after the table patterns. Check the full hard chain before independent use (planned through Act III).",
       "source": "dist/world/supper-core.mjs, dist/world/content/supper.json, dist/world/regroup-core.mjs, dist/world/ribbon-core.mjs, dist/world/ribbon-box-core.mjs, dist/world/orchard-core.mjs, dist/world/loft-core.mjs, curriculum/topic-coverage.csv, factory/packs.json"
     }
   ]
