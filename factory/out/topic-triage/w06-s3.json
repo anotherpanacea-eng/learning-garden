@@ -1,0 +1,320 @@
+{
+  "order": "TOPIC-TRIAGE-w06-s3",
+  "fleet": "LG-103",
+  "pins": {
+    "main": "97e1a0ce87b039a7d97110b8d0218e3658389365",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "review": "Neon High LG-103 Wave 6 Science triage pass (revised after Codex Astra 6.3 review). Candidate homes only. World fit, Library references, specialist body/genetics review, and mandatory hazard/safety review flags kept explicit. Hard chains traced against main (97e1a0ce), Wave 4 (#738), Wave 5 (#739), and Wave 6 English/Math.",
+  "fit": "0 close reuse, 0 partial fit, 17 unassigned. Family is an authoring suggestion.",
+  "open_questions": [
+    "All 17 topics in w06-s3 (Animals of the World 7, Ecosystems & Habitats 6, Volcanoes & Earthquakes 4) are unassigned in /world/ at 97e1a0ce. Behind the Library door, #living (living-spiral-ui.mjs / living-spiral-content.mjs) holds explanation and scoped-practice references for Habitat Vocabulary (mt_Fw0bbM1e_g) and Habitats & Basic Needs (mt_cM8YS6NXqi).",
+    "Genetics (mt_6aJUzBYGNs Chromosomes, Genes & DNA) requires specialist biology review and sits in Act IV-V Library packs (docs/six-act-strands.md S2-VI/S3-VI).",
+    "Earthquake and volcano topics (mt_e29VrLfmYt, mt_S9SKah-yi_, mt_NVr4AhsvIq) begin the S7 geological hazard chain — keep model explanations separate from real-world emergency/evacuation advice (S7-VI)."
+  ],
+  "rows": [
+    {
+      "topic_id": "mt_NDZYiLvApW",
+      "name": "Biodiversity",
+      "place": null,
+      "character": "Dot",
+      "family": "S3-IV",
+      "fit": 0,
+      "hard": [
+        "mt_EaWjCyn8W2",
+        "mt_R7LEuZjTmx"
+      ],
+      "soft": [
+        "mt_5S4byWDX6n",
+        "mt_Bztatrv-_v",
+        "mt_H8OgKZbgGe"
+      ],
+      "action": "No suitable walking-world player action: no stop models species biodiversity or keystone-species ripple effects across an ecosystem.",
+      "reuse": "Unassigned. Biodiversity and keystone-species modelling are absent in /world/ (hard prerequisites mt_EaWjCyn8W2 and mt_R7LEuZjTmx are unassigned).",
+      "source": "dist/world/garden-book.mjs, dist/world/valley.mjs, dist/world/content/valley.json, dist/world/marsh-scene.mjs, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could an Act IV valley marsh-vs-draining proposal show how removing one key marsh species ripples across birds and insects?"
+    },
+    {
+      "topic_id": "mt_5S4byWDX6n",
+      "name": "Endangered & Extinct Species",
+      "place": null,
+      "character": "Dot and Lucie",
+      "family": "S3-IV",
+      "fit": 0,
+      "hard": [
+        "mt_EaWjCyn8W2",
+        "mt_v3Vz_Pgjjv"
+      ],
+      "soft": [
+        "mt_DCelLx_H1A",
+        "mt_DbI1kNg_0R",
+        "mt_Wyd-l-6H7G"
+      ],
+      "action": "No suitable walking-world player action: no stop examines causes of endangerment and extinction (habitat loss, pollution, invasive species, climate change).",
+      "reuse": "Unassigned. Endangerment and extinction causes are absent in /world/ (hard prerequisites mt_EaWjCyn8W2 and mt_v3Vz_Pgjjv are unassigned).",
+      "source": "dist/world/garden-book.mjs, dist/world/valley.mjs, dist/world/content/valley.json, dist/world/marsh-scene.mjs, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could Lucie’s nature archive compare habitat-loss and pollution case studies without frightening young readers?"
+    },
+    {
+      "topic_id": "mt_pWwV_8OgXD",
+      "name": "Protecting Endangered Animals",
+      "place": null,
+      "character": "Dot and Lucie",
+      "family": "S3-IV",
+      "fit": 0,
+      "hard": [
+        "mt_5S4byWDX6n"
+      ],
+      "soft": [
+        "mt_50SdpkNH49",
+        "mt_CBxOcjh69x",
+        "mt_NDZYiLvApW"
+      ],
+      "action": "No suitable walking-world player action: no stop compares conservation interventions (reserves, breeding programmes, habitat corridors).",
+      "reuse": "Unassigned. Conservation-strategy comparison is absent in /world/ (hard prerequisite mt_5S4byWDX6n is unassigned).",
+      "source": "dist/world/garden-book.mjs, dist/world/valley.mjs, dist/world/content/valley.json, dist/world/marsh-scene.mjs, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could an Act IV-V conservation postcard pair show trade-offs between reserves, wildlife corridors, and restoration?"
+    },
+    {
+      "topic_id": "mt_wHN14Unk7h",
+      "name": "Animal Communication",
+      "place": null,
+      "character": "Dot and Pip",
+      "family": "S3-II",
+      "fit": 0,
+      "hard": [
+        "mt_v3Vz_Pgjjv"
+      ],
+      "soft": [
+        "mt_R7LEuZjTmx"
+      ],
+      "action": "No suitable walking-world player action: birds and whales appear in story/ambient sound without comparing biological animal communication (birdsong, whale calls, bee dances).",
+      "reuse": "Unassigned. Animal-communication science is absent in /world/ (hard prerequisite mt_v3Vz_Pgjjv is unassigned).",
+      "source": "dist/world/garden-book.mjs, dist/world/valley.mjs, dist/world/content/valley.json, dist/world/marsh-scene.mjs, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could an Act II-III field-guide listening card compare warning calls, territory songs, and bee waggle dances (with visual captions)?"
+    },
+    {
+      "topic_id": "mt_fpPLWFIRVo",
+      "name": "Animal Intelligence",
+      "place": null,
+      "character": "Dot and Lucie",
+      "family": "S3-III",
+      "fit": 0,
+      "hard": [
+        "mt_wHN14Unk7h"
+      ],
+      "soft": [
+        "mt_Bztatrv-_v",
+        "mt_IzlVK0Eony"
+      ],
+      "action": "No suitable walking-world player action: no stop investigates animal tool use, problem-solving, or mirror recognition studies.",
+      "reuse": "Unassigned. Animal-cognition case studies are absent in /world/ (hard prerequisite mt_wHN14Unk7h is unassigned).",
+      "source": "dist/world/garden-book.mjs, dist/world/valley.mjs, dist/world/content/valley.json, dist/world/marsh-scene.mjs, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could Lucie’s library shelf feature documented crow/octopus tool-use postcards distinct from Willowbank’s talking storybook animals?"
+    },
+    {
+      "topic_id": "mt_CBxOcjh69x",
+      "name": "Invasive Species",
+      "place": null,
+      "character": "Dot",
+      "family": "S3-IV",
+      "fit": 0,
+      "hard": [
+        "mt_EaWjCyn8W2",
+        "mt_v3Vz_Pgjjv"
+      ],
+      "soft": [
+        "mt_5S4byWDX6n"
+      ],
+      "action": "No suitable walking-world player action: no stop models how introduced invasive species outcompete native populations.",
+      "reuse": "Unassigned. Invasive-species dynamics are absent in /world/ (hard prerequisites mt_EaWjCyn8W2 and mt_v3Vz_Pgjjv are unassigned).",
+      "source": "dist/world/garden-book.mjs, dist/world/valley.mjs, dist/world/content/valley.json, dist/world/marsh-scene.mjs, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could an Act IV marsh-stewardship card model how an introduced weed or crayfish alters native pond life?"
+    },
+    {
+      "topic_id": "mt_H8OgKZbgGe",
+      "name": "Symbiosis",
+      "place": null,
+      "character": "Dot",
+      "family": "S3-III",
+      "fit": 0,
+      "hard": [
+        "mt_EaWjCyn8W2"
+      ],
+      "soft": [
+        "mt_DCelLx_H1A",
+        "mt_R7LEuZjTmx"
+      ],
+      "action": "No suitable walking-world player action: no stop classifies mutualism, commensalism, and parasitism across paired species.",
+      "reuse": "Unassigned. Symbiosis classification is absent in /world/ (hard prerequisite mt_EaWjCyn8W2 is unassigned).",
+      "source": "dist/world/garden-book.mjs, dist/world/valley.mjs, dist/world/content/valley.json, dist/world/marsh-scene.mjs, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could an Act III nature card pair bees/flowers (mutualism) with ticks/deer (parasitism) and remora/shark (commensalism) to contrast mutual benefit with one-sided relationships?"
+    },
+    {
+      "topic_id": "mt_Fw0bbM1e_g",
+      "name": "Habitat Vocabulary",
+      "place": null,
+      "character": "Dot",
+      "family": "S3-I",
+      "fit": 0,
+      "hard": [],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop in /world/ teaches habitat, microhabitat, and biome vocabulary interactively (Library #living, dist/living-spiral-ui.mjs, holds an explanation reference behind the Library door).",
+      "reuse": "Unassigned in /world/. Keep linked to Library #living until a walking-world habitat-sorting field card exists.",
+      "source": "dist/world/garden-book.mjs, dist/world/valley.mjs, dist/world/content/valley.json, dist/world/marsh-scene.mjs, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could Dot’s field notebook match woodland, pond, meadow, and under-log microhabitat words to valley stops?"
+    },
+    {
+      "topic_id": "mt_Sa48W7KXB5",
+      "name": "Living, Dead & Never Alive",
+      "place": null,
+      "character": "Dot and Pip",
+      "family": "S3-I",
+      "fit": 0,
+      "hard": [
+        "mt_zexbopQjG0"
+      ],
+      "soft": [
+        "mt_j7cer_Nmor",
+        "mt_zVLOm6U7bh"
+      ],
+      "action": "No suitable walking-world player action: no stop asks the player to sort objects into living, once-living (dead), and never-alive categories.",
+      "reuse": "Unassigned. Living/dead/never-alive classification is absent in /world/ (hard prerequisite mt_zexbopQjG0 is unassigned).",
+      "source": "dist/world/garden-book.mjs, dist/world/valley.mjs, dist/world/content/valley.json, dist/world/marsh-scene.mjs, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could a farm-and-woods basket sort a fresh sprout, a fallen wooden branch, and a pebble into living, once-living, and never-alive?"
+    },
+    {
+      "topic_id": "mt_cM8YS6NXqi",
+      "name": "Habitats & Basic Needs",
+      "place": null,
+      "character": "Dot",
+      "family": "S3-I",
+      "fit": 0,
+      "hard": [
+        "mt_Fw0bbM1e_g",
+        "mt_L1469gt34A",
+        "mt_Sa48W7KXB5"
+      ],
+      "soft": [
+        "mt_4uPnLieBPN",
+        "mt_FZ_ixwU1p1",
+        "mt_m31_gPS8F1",
+        "mt_oLHXfLujmh",
+        "mt_zir5yyAzUB"
+      ],
+      "action": "No suitable walking-world player action: no stop in /world/ matches organisms to habitats that supply their basic needs and interdependence (Library #living, dist/living-spiral-content.mjs, holds a scoped-practice reference behind the Library door).",
+      "reuse": "Unassigned in /world/. Keep linked to Library #living (all three hard prerequisites need walking-world support).",
+      "source": "dist/world/garden-book.mjs, dist/world/valley.mjs, dist/world/content/valley.json, dist/world/marsh-scene.mjs, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could Old marsh and North woods pair organisms with their habitat needs in an Act II field-guide card?"
+    },
+    {
+      "topic_id": "mt_YB0qF5KX9C",
+      "name": "Human impact on environments",
+      "place": null,
+      "character": "Dot and Lucie",
+      "family": "S3-IV",
+      "fit": 0,
+      "hard": [],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop teaches environmental-impact terminology (pollution, deforestation, conservation, biodiversity, renewable/non-renewable) interactively.",
+      "reuse": "Unassigned. Environmental-impact vocabulary fits Act IV town-meeting planning.",
+      "source": "dist/world/garden-book.mjs, dist/world/valley.mjs, dist/world/content/valley.json, dist/world/marsh-scene.mjs, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could Act IV’s town-meeting dossier introduce conservation and habitat-impact terms alongside marsh proposals?"
+    },
+    {
+      "topic_id": "mt_A1Xfu5p5KT",
+      "name": "Animal Life Cycles",
+      "place": null,
+      "character": "Dot",
+      "family": "S3-II",
+      "fit": 0,
+      "hard": [
+        "mt_1J5fwxNDxL",
+        "mt_4IVWRAZoNC",
+        "mt_7EqhgErJyU"
+      ],
+      "soft": [
+        "mt_AylKwhbDWM",
+        "mt_ShAptVcQR3"
+      ],
+      "action": "No suitable walking-world player action: no stop compares metamorphosis (amphibians, insects) against direct development (mammals, birds).",
+      "reuse": "Unassigned. Comparative animal life cycles are absent in /world/ (all three hard prerequisites are unassigned).",
+      "source": "dist/world/garden-book.mjs, dist/world/valley.mjs, dist/world/content/valley.json, dist/world/marsh-scene.mjs, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could Old marsh’s seasonal notebook contrast tadpole-to-frog metamorphosis against duckling-to-adult duck growth?"
+    },
+    {
+      "topic_id": "mt_6aJUzBYGNs",
+      "name": "Chromosomes, Genes & DNA",
+      "place": null,
+      "character": "Lucie",
+      "family": "S3-V",
+      "fit": 0,
+      "hard": [
+        "mt_VfA4xo4kUv"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop models chromosomes, genes, DNA double helix, or the history of its discovery. SPECIALIST-REVIEW-FLAGGED: specialist genetics pack per S2-VI/S3-VI.",
+      "reuse": "Unassigned. Genetics belongs in a specialist-reviewed Act V-VI Library module (hard prerequisite mt_VfA4xo4kUv is unassigned).",
+      "source": "dist/world/garden-book.mjs, dist/world/valley.mjs, dist/world/content/valley.json, dist/world/marsh-scene.mjs, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Should Chromosomes, Genes & DNA stay in a specialist-reviewed Act V-VI Library genetics pack?"
+    },
+    {
+      "topic_id": "mt_uUa6cgv8zV",
+      "name": "Earth Is Made of Rock",
+      "place": null,
+      "character": "Bobbin and Dot",
+      "family": "S7-I",
+      "fit": 0,
+      "hard": [],
+      "soft": [],
+      "action": "No suitable walking-world player action: scenery depicts rocks visually without investigating Earth’s rocky crust and solid earth materials.",
+      "reuse": "Unassigned. Earth-rock foundations are absent in /world/.",
+      "source": "dist/world/valley.mjs, dist/world/bookstall.mjs, dist/world/storm-film.mjs, dist/world/content/valley.json, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could a valley quarry or riverbed stone tray introduce rock as Earth’s solid outer material?"
+    },
+    {
+      "topic_id": "mt_e29VrLfmYt",
+      "name": "What Is an Earthquake",
+      "place": null,
+      "character": "Lucie and Bobbin",
+      "family": "S7-III",
+      "fit": 0,
+      "hard": [],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop introduces earthquakes or distinguishes weak versus strong ground shaking. SAFETY-FLAGGED: keep hazard/safety wording source-reviewed (USGS) before any build.",
+      "reuse": "Unassigned. Earthquake basics are absent in /world/.",
+      "source": "dist/world/valley.mjs, dist/world/bookstall.mjs, dist/world/storm-film.mjs, dist/world/content/valley.json, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Source review required before any build: should earthquake topics live on Dot’s globe wall / archive cards in Act III?"
+    },
+    {
+      "topic_id": "mt_S9SKah-yi_",
+      "name": "What Is a Volcano",
+      "place": null,
+      "character": "Lucie and Dot",
+      "family": "S7-III",
+      "fit": 0,
+      "hard": [],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop introduces volcanoes or lava emerging through Earth’s surface.",
+      "reuse": "Unassigned. Volcano basics are absent in /world/.",
+      "source": "dist/world/valley.mjs, dist/world/bookstall.mjs, dist/world/storm-film.mjs, dist/world/content/valley.json, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could illustrated globe-wall geology postcards introduce volcanoes alongside safe scientific diagrams?"
+    },
+    {
+      "topic_id": "mt_NVr4AhsvIq",
+      "name": "Why Earthquakes Happen",
+      "place": null,
+      "character": "Lucie and Bobbin",
+      "family": "S7-III",
+      "fit": 0,
+      "hard": [
+        "mt_e29VrLfmYt"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop models underground rock movement/fault slip releasing seismic energy.",
+      "reuse": "Unassigned. Fault-slip earthquake cause is absent in /world/ (hard prerequisite mt_e29VrLfmYt is unassigned).",
+      "source": "dist/world/valley.mjs, dist/world/bookstall.mjs, dist/world/storm-film.mjs, dist/world/content/valley.json, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could a sliding-wood-block fault model in a Library geology lab demonstrate sudden slip releasing shaking energy?"
+    }
+  ]
+}

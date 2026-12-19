@@ -1,0 +1,299 @@
+{
+  "order": "TOPIC-TRIAGE-w06-s2",
+  "fleet": "LG-103",
+  "pins": {
+    "main": "97e1a0ce87b039a7d97110b8d0218e3658389365",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "review": "Neon High LG-103 Wave 6 Science triage pass (revised after Codex Astra 6.3 review). Candidate homes only. World fit, Library references, specialist body/genetics review, and mandatory hazard/safety review flags kept explicit. Hard chains traced against main (97e1a0ce), Wave 4 (#738), Wave 5 (#739), and Wave 6 English/Math.",
+  "fit": "0 close reuse, 0 partial fit, 16 unassigned. Family is an authoring suggestion.",
+  "open_questions": [
+    "All 16 topics in w06-s2 (8 The Human Body + 8 Animals of the World) are unassigned in /world/ at 97e1a0ce.",
+    "All 8 Human Body topics (mt_C7FNeIDGc6 through mt_QK-ZZb7UUN) are SPECIALIST-REVIEW-FLAGGED per docs/six-act-strands.md (S2-V/S2-VI): require specialist body/health review and must keep zero personal health, medical, or dietary assessment; best kept in dedicated Library packs.",
+    "The 8 Animals of the World topics (S3) pair naturally with Dot’s globe wall / postcard archive (desert, polar, nocturnal, camouflage, minibeasts, adaptations) in Act II-IV without pretending valley fauna alone covers global biomes."
+  ],
+  "rows": [
+    {
+      "topic_id": "mt_C7FNeIDGc6",
+      "name": "Cells, Tissues & Organs",
+      "place": null,
+      "character": "Lucie and Dot",
+      "family": "S2-III",
+      "fit": 0,
+      "hard": [],
+      "soft": [
+        "mt_lp1eTsQen7",
+        "mt_pJ5zsocdNx",
+        "mt_tiPyEkm4cU"
+      ],
+      "action": "No suitable walking-world player action: no stop models the cells -> tissues -> organs -> organ-systems hierarchy. SPECIALIST-REVIEW-FLAGGED (reviewed biology pack).",
+      "reuse": "Unassigned. Body-organisation hierarchy belongs in a reviewed Library biology room.",
+      "source": "dist/world/garden-book.mjs, dist/world/valley.mjs, dist/world/content/valley.json, dist/world/marsh-scene.mjs, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Should Cells, Tissues & Organs live in a reviewed Act III-IV Library anatomy folio?"
+    },
+    {
+      "topic_id": "mt_cxJRc15osy",
+      "name": "Basic Body Needs",
+      "place": null,
+      "character": "Dot and Lucie",
+      "family": "S2-I",
+      "fit": 0,
+      "hard": [],
+      "soft": [
+        "mt_lp1eTsQen7",
+        "mt_tiPyEkm4cU"
+      ],
+      "action": "No suitable walking-world player action: no stop teaches food, water, sleep, and exercise as general body needs. SPECIALIST-REVIEW-FLAGGED: zero personal health or habit assessment (docs/six-act-strands.md S2-VI).",
+      "reuse": "Unassigned. Human body-needs content requires specialist health review and stays purely general/educational.",
+      "source": "dist/world/garden-book.mjs, dist/world/valley.mjs, dist/world/content/valley.json, dist/world/marsh-scene.mjs, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Specialist health review required: should Basic Body Needs stay in a general Library storybook pack with zero personal tracking?"
+    },
+    {
+      "topic_id": "mt_tiPyEkm4cU",
+      "name": "How Breathing Works",
+      "place": null,
+      "character": "Lucie and Dot",
+      "family": "S2-II",
+      "fit": 0,
+      "hard": [],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop models breathing air into lungs for oxygen exchange. SPECIALIST-REVIEW-FLAGGED: reviewed body pack, zero personal health assessment.",
+      "reuse": "Unassigned. Respiratory basics belong in a reviewed Library body pack.",
+      "source": "dist/world/garden-book.mjs, dist/world/valley.mjs, dist/world/content/valley.json, dist/world/marsh-scene.mjs, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Should How Breathing Works live in a specialist-reviewed Library anatomy card?"
+    },
+    {
+      "topic_id": "mt_lp1eTsQen7",
+      "name": "The Heart & Blood",
+      "place": null,
+      "character": "Lucie and Dot",
+      "family": "S2-II",
+      "fit": 0,
+      "hard": [],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop models the heart pumping blood through vessels. SPECIALIST-REVIEW-FLAGGED: reviewed body pack, zero personal health assessment.",
+      "reuse": "Unassigned. Heart-and-blood basics belong in a reviewed Library body pack.",
+      "source": "dist/world/garden-book.mjs, dist/world/valley.mjs, dist/world/content/valley.json, dist/world/marsh-scene.mjs, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Should The Heart & Blood live beside How Breathing Works in a reviewed Library pack?"
+    },
+    {
+      "topic_id": "mt_QhLAeAlHI0",
+      "name": "Balanced Diet & Food Groups",
+      "place": null,
+      "character": "Dot and Lucie",
+      "family": "S2-II",
+      "fit": 0,
+      "hard": [
+        "mt_cxJRc15osy"
+      ],
+      "soft": [
+        "mt_E1wR8IfCV6"
+      ],
+      "action": "No suitable walking-world player action: no stop classifies major food groups or balanced nutrition. SPECIALIST-REVIEW-FLAGGED: requires specialist nutrition review and strictly zero personal diet or body assessment (S2-VI).",
+      "reuse": "Unassigned. Food-group nutrition requires careful specialist review (hard prerequisite mt_cxJRc15osy is unassigned).",
+      "source": "dist/world/garden-book.mjs, dist/world/valley.mjs, dist/world/content/valley.json, dist/world/marsh-scene.mjs, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Specialist nutrition review required: should Balanced Diet & Food Groups stay in a reviewed Library module without personal meal judging?"
+    },
+    {
+      "topic_id": "mt_g_M4Vh_pK7",
+      "name": "Heart & Blood Circulation",
+      "place": null,
+      "character": "Lucie",
+      "family": "S2-III",
+      "fit": 0,
+      "hard": [
+        "mt_C7FNeIDGc6",
+        "mt_lp1eTsQen7"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop models the four-chambered heart and double circulatory loop. SPECIALIST-REVIEW-FLAGGED: reviewed body pack, zero personal health assessment.",
+      "reuse": "Unassigned. Detailed circulation belongs in a reviewed Library anatomy model (hard prerequisites mt_C7FNeIDGc6 and mt_lp1eTsQen7 are unassigned).",
+      "source": "dist/world/garden-book.mjs, dist/world/valley.mjs, dist/world/content/valley.json, dist/world/marsh-scene.mjs, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Should Heart & Blood Circulation stay in a specialist-reviewed Act III-IV Library diagram?"
+    },
+    {
+      "topic_id": "mt_zPDDJLAl-J",
+      "name": "How the Lungs Work",
+      "place": null,
+      "character": "Lucie",
+      "family": "S2-III",
+      "fit": 0,
+      "hard": [
+        "mt_C7FNeIDGc6",
+        "mt_tiPyEkm4cU"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop traces trachea -> bronchi -> bronchioles -> alveoli gas exchange. SPECIALIST-REVIEW-FLAGGED: reviewed body pack, zero personal health assessment.",
+      "reuse": "Unassigned. Detailed lung anatomy belongs in a reviewed Library model (hard prerequisites mt_C7FNeIDGc6 and mt_tiPyEkm4cU are unassigned).",
+      "source": "dist/world/garden-book.mjs, dist/world/valley.mjs, dist/world/content/valley.json, dist/world/marsh-scene.mjs, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Should How the Lungs Work pair with Heart & Blood Circulation in a reviewed Library anatomy room?"
+    },
+    {
+      "topic_id": "mt_QK-ZZb7UUN",
+      "name": "Circulation & Breathing Together",
+      "place": null,
+      "character": "Lucie",
+      "family": "S2-IV",
+      "fit": 0,
+      "hard": [
+        "mt_g_M4Vh_pK7",
+        "mt_zPDDJLAl-J"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop links lung oxygenation, heart pumping, and cellular oxygen delivery together. SPECIALIST-REVIEW-FLAGGED: reviewed body pack, zero personal health assessment.",
+      "reuse": "Unassigned. Integrated cardiopulmonary biology belongs in a reviewed Act IV Library module (hard prerequisites mt_g_M4Vh_pK7 and mt_zPDDJLAl-J are unassigned).",
+      "source": "dist/world/garden-book.mjs, dist/world/valley.mjs, dist/world/content/valley.json, dist/world/marsh-scene.mjs, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Should Circulation & Breathing Together serve as an integrated Act IV Library diagram?"
+    },
+    {
+      "topic_id": "mt_v3Vz_Pgjjv",
+      "name": "Animals Everywhere",
+      "place": null,
+      "character": "Dot and Lucie",
+      "family": "S3-I",
+      "fit": 0,
+      "hard": [],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop surveys global animal distribution across land, water, air, and every continent.",
+      "reuse": "Unassigned. Global animal-habitat overview is absent in /world/ (fits postcard/globe-wall expansion).",
+      "source": "dist/world/garden-book.mjs, dist/world/valley.mjs, dist/world/content/valley.json, dist/world/marsh-scene.mjs, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could postcards arriving at Dot’s landing globe wall introduce animals across continents and habitats?"
+    },
+    {
+      "topic_id": "mt_pwo81ls_J-",
+      "name": "Animal Camouflage",
+      "place": null,
+      "character": "Dot",
+      "family": "S3-II",
+      "fit": 0,
+      "hard": [
+        "mt_v3Vz_Pgjjv"
+      ],
+      "soft": [
+        "mt_V_wIdRZLsG"
+      ],
+      "action": "No suitable walking-world player action: no stop tests how animal colours and patterns conceal prey or predators against matching backgrounds.",
+      "reuse": "Unassigned. Camouflage observation/testing is absent in /world/ (hard prerequisite mt_v3Vz_Pgjjv is unassigned).",
+      "source": "dist/world/garden-book.mjs, dist/world/valley.mjs, dist/world/content/valley.json, dist/world/marsh-scene.mjs, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could an Act II-III North woods spotting card contrast camouflaged moths/owls against bark versus bright sky?"
+    },
+    {
+      "topic_id": "mt_V_wIdRZLsG",
+      "name": "Nocturnal Animals",
+      "place": null,
+      "character": "Dot",
+      "family": "S3-II",
+      "fit": 0,
+      "hard": [
+        "mt_v3Vz_Pgjjv"
+      ],
+      "soft": [
+        "mt_oLHXfLujmh"
+      ],
+      "action": "No suitable walking-world player action: valley evening/dusk scenes depict a moth visually without comparing nocturnal adaptations (large eyes, keen hearing) against daytime animals.",
+      "reuse": "Unassigned. Nocturnal-adaptation study is absent in /world/ (hard prerequisite mt_v3Vz_Pgjjv is unassigned).",
+      "source": "dist/world/garden-book.mjs, dist/world/valley.mjs, dist/world/content/valley.json, dist/world/marsh-scene.mjs, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could the Act V night-garden moth walk compare nocturnal vs. daytime animal adaptations?"
+    },
+    {
+      "topic_id": "mt_0zqOTjjW2k",
+      "name": "Desert Animals",
+      "place": null,
+      "character": "Dot and Lucie",
+      "family": "S3-II",
+      "fit": 0,
+      "hard": [
+        "mt_V_wIdRZLsG",
+        "mt_v3Vz_Pgjjv"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop explores desert animals (camels, fennec foxes, meerkats) and heat/water survival adaptations.",
+      "reuse": "Unassigned. Desert-animal study is absent in /world/ (hard prerequisites mt_V_wIdRZLsG and mt_v3Vz_Pgjjv are unassigned).",
+      "source": "dist/world/garden-book.mjs, dist/world/valley.mjs, dist/world/content/valley.json, dist/world/marsh-scene.mjs, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could an illustrated desert postcard at Dot’s globe wall contrast desert water-saving traits with local marsh animals?"
+    },
+    {
+      "topic_id": "mt_D4lyx0iYyB",
+      "name": "Polar Animals",
+      "place": null,
+      "character": "Dot and Lucie",
+      "family": "S3-II",
+      "fit": 0,
+      "hard": [
+        "mt_pwo81ls_J-",
+        "mt_v3Vz_Pgjjv"
+      ],
+      "soft": [
+        "mt_0zqOTjjW2k",
+        "mt_7OJjLOl0fz",
+        "mt_9EoS35vaYB",
+        "mt_aO018DkCun"
+      ],
+      "action": "No suitable walking-world player action: no stop compares Arctic vs. Antarctic polar animals and cold-survival adaptations.",
+      "reuse": "Unassigned. Polar-animal study is absent in /world/ (hard prerequisites mt_pwo81ls_J- and mt_v3Vz_Pgjjv are unassigned).",
+      "source": "dist/world/garden-book.mjs, dist/world/valley.mjs, dist/world/content/valley.json, dist/world/marsh-scene.mjs, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could polar expedition postcards distinguish Arctic bears/foxes from Antarctic penguins and link to S4 polar packs?"
+    },
+    {
+      "topic_id": "mt_Bztatrv-_v",
+      "name": "Predator Hunting Strategies",
+      "place": null,
+      "character": "Dot",
+      "family": "S3-III",
+      "fit": 0,
+      "hard": [
+        "mt_pwo81ls_J-"
+      ],
+      "soft": [
+        "mt_13CtLTcWUB",
+        "mt_V_wIdRZLsG",
+        "mt_YynJoQcm_M"
+      ],
+      "action": "No suitable walking-world player action: no stop compares predator hunting strategies (pack hunting, ambush, webs, specialised tongues).",
+      "reuse": "Unassigned. Predator strategy comparison is absent in /world/ (hard prerequisite mt_pwo81ls_J- is unassigned).",
+      "source": "dist/world/garden-book.mjs, dist/world/valley.mjs, dist/world/content/valley.json, dist/world/marsh-scene.mjs, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could a field-guide card compare heron ambush fishing at the marsh with owl and spider hunting strategies?"
+    },
+    {
+      "topic_id": "mt_EaWjCyn8W2",
+      "name": "Structural Adaptations",
+      "place": null,
+      "character": "Dot",
+      "family": "S3-III",
+      "fit": 0,
+      "hard": [
+        "mt_0zqOTjjW2k",
+        "mt_Bztatrv-_v",
+        "mt_D4lyx0iYyB",
+        "mt_pwo81ls_J-"
+      ],
+      "soft": [
+        "mt_LRzjbo1Fn6",
+        "mt_bK84sPehyP"
+      ],
+      "action": "No suitable walking-world player action: no stop contrasts structural body adaptations with behavioural adaptations across environments.",
+      "reuse": "Unassigned. Structural vs. behavioural adaptation comparison is absent in /world/ (all four hard prerequisites are unassigned).",
+      "source": "dist/world/garden-book.mjs, dist/world/valley.mjs, dist/world/content/valley.json, dist/world/marsh-scene.mjs, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could an Act III-IV wildlife sorting tray distinguish structural traits (webbed feet, beak shape) from behavioural traits (migration, burrowing)?"
+    },
+    {
+      "topic_id": "mt_R7LEuZjTmx",
+      "name": "The World of Minibeasts",
+      "place": null,
+      "character": "Dot and Pip",
+      "family": "S3-I",
+      "fit": 0,
+      "hard": [
+        "mt_v3Vz_Pgjjv"
+      ],
+      "soft": [
+        "mt_fDoE-pL6Jv",
+        "mt_oLHXfLujmh"
+      ],
+      "action": "No suitable walking-world player action: no stop explores insects, spiders, worms, snails, and centipedes or contrasts minibeast diversity with vertebrates.",
+      "reuse": "Unassigned. Minibeast diversity study is absent in /world/ (hard prerequisite mt_v3Vz_Pgjjv is unassigned).",
+      "source": "dist/world/garden-book.mjs, dist/world/valley.mjs, dist/world/content/valley.json, dist/world/marsh-scene.mjs, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could a North woods log-lift magnifying card introduce insects, spiders, snails, and worms in their microhabitats?"
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "id": "TOPIC-TRIAGE-w06-s2",
+  "type": "TOPIC-TRIAGE",
+  "tier": "A",
+  "batch": "willowbank-science",
+  "inputs": {
+    "pins": {
+      "main": "97e1a0ce87b039a7d97110b8d0218e3658389365",
+      "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+    },
+    "files": [
+      "curriculum/six-act-topic-plan.csv",
+      "curriculum/marble/dependencies.json",
+      "curriculum/topic-coverage.csv",
+      "factory/lesson-brief.md",
+      "factory/packs.json",
+      "docs/six-act-strands.md",
+      "dist/world/garden-core.mjs",
+      "dist/world/reed-core.mjs"
+    ],
+    "topic_ids": [
+      "mt_C7FNeIDGc6",
+      "mt_cxJRc15osy",
+      "mt_tiPyEkm4cU",
+      "mt_lp1eTsQen7",
+      "mt_QhLAeAlHI0",
+      "mt_g_M4Vh_pK7",
+      "mt_zPDDJLAl-J",
+      "mt_QK-ZZb7UUN",
+      "mt_v3Vz_Pgjjv",
+      "mt_pwo81ls_J-",
+      "mt_V_wIdRZLsG",
+      "mt_0zqOTjjW2k",
+      "mt_D4lyx0iYyB",
+      "mt_Bztatrv-_v",
+      "mt_EaWjCyn8W2",
+      "mt_R7LEuZjTmx"
+    ],
+    "seat": "Neon High",
+    "brief": "LG-100 candidate review. The Human Body (8), Animals of the World (8). Check an orchard observation against another season. Defer human health claims for qualified review and keep personal data out. Follow one named species from the orchard to the marsh. Use an observation that could change a habitat prediction. Flag sources and image rights. These are prompts to test. Leave weak fits unassigned. Look up the original pack reviews and actual game action for each ID."
+  },
+  "output": "factory/out/topic-triage/w06-s2.json",
+  "checks": [
+    "Recheck current main, active work and exact IDs before claiming files. Match names and direct hard and soft edges, then trace all hard ancestors.",
+    "Describe an observed action, a gap and a different use. Check the Library separately. Cite a file or state what evidence is missing."
+  ],
+  "accept": "Distinct IDs, honest world fit, evidence, proposed act family and unresolved prerequisites. Recheck earlier rows that depend on these topics.",
+  "forbid": [
+    "Grade gates, inferred mastery or new credit",
+    "Runtime, save, atlas or deployment changes",
+    "Invented observations or copying research prose"
+  ]
+}

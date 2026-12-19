@@ -1,0 +1,344 @@
+{
+  "order": "TOPIC-TRIAGE-w06-s1",
+  "fleet": "LG-103",
+  "pins": {
+    "main": "97e1a0ce87b039a7d97110b8d0218e3658389365",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "review": "Neon High LG-103 Wave 6 Science triage pass (revised after Codex Astra 6.3 review). Candidate homes only. World fit, Library references, specialist body/genetics review, and mandatory hazard/safety review flags kept explicit. Hard chains traced against main (97e1a0ce), Wave 4 (#738), Wave 5 (#739), and Wave 6 English/Math.",
+  "fit": "0 close reuse, 0 partial fit, 20 unassigned. Family is an authoring suggestion.",
+  "open_questions": [
+    "All 20 Organisms & Life Processes (S2) topics in w06-s1 are unassigned in /world/ at 97e1a0ce: farm and woods link outward to Library #living/plants and #living/notebook (valley.json) — while marsh links to #science/evidence — and none has a live walking-world biology interaction today.",
+    "Human organ-system and nutrition topics (mt_E1wR8IfCV6, mt_Ruk2-lyGPZ, mt_BX4D8cCFtQ, mt_0NlbulkB5P) require specialist health/body review and must never include personal health or dietary assessment (docs/six-act-strands.md S2-V/S2-VI).",
+    "Microscopy (mt_VfA4xo4kUv) and life-cycle diagrams (mt_7EqhgErJyU) fit Act III-IV Library/workbench models rather than small farm props; keep model observations distinct from field specimens."
+  ],
+  "rows": [
+    {
+      "topic_id": "mt_L1469gt34A",
+      "name": "What Living Things Need",
+      "place": null,
+      "character": "Dot and Pip",
+      "family": "S2-I",
+      "fit": 0,
+      "hard": [],
+      "soft": [
+        "mt_j7cer_Nmor",
+        "mt_zVLOm6U7bh",
+        "mt_zexbopQjG0"
+      ],
+      "action": "No suitable walking-world player action: farm links to Library #living/plants (valley.json) without a live walking-world check comparing water, food, air, and shelter needs of living things.",
+      "reuse": "Unassigned in /world/. Plant and animal survival needs are absent inside /world/ today.",
+      "source": "dist/world/garden-book.mjs, dist/world/valley.mjs, dist/world/content/valley.json, dist/world/marsh-scene.mjs, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could Dot’s farm greenhouse let the player adjust water, light, and air for seedlings to observe what living things need?"
+    },
+    {
+      "topic_id": "mt_E1wR8IfCV6",
+      "name": "Animal Nutrition",
+      "place": null,
+      "character": "Dot and Ember",
+      "family": "S2-II",
+      "fit": 0,
+      "hard": [
+        "mt_L1469gt34A"
+      ],
+      "soft": [
+        "mt_13CtLTcWUB"
+      ],
+      "action": "No suitable walking-world player action: no stop contrasts how animals obtain nutrition from food versus plants making their own food. SPECIALIST-REVIEW-FLAGGED: no personal dietary assessment (docs/six-act-strands.md S2-VI).",
+      "reuse": "Unassigned. Animal nutrition concepts are absent in /world/ (hard prerequisite mt_L1469gt34A is unassigned).",
+      "source": "dist/world/garden-book.mjs, dist/world/valley.mjs, dist/world/content/valley.json, dist/world/marsh-scene.mjs, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Specialist body/health review required before any build: could a farm-animals feeding card compare herbivore, carnivore, and plant nutrition safely?"
+    },
+    {
+      "topic_id": "mt_zVLOm6U7bh",
+      "name": "Naming Common Animals",
+      "place": null,
+      "character": "Dot and Pip",
+      "family": "S2-I",
+      "fit": 0,
+      "hard": [],
+      "soft": [],
+      "action": "No suitable walking-world player action: Willowbank depicts ducks, sparrows, a rabbit, otter, mouse, and magpie visually without asking the player to classify animals into fish, amphibians, reptiles, birds, and mammals.",
+      "reuse": "Unassigned. Major vertebrate group naming is absent in /world/.",
+      "source": "dist/world/garden-book.mjs, dist/world/valley.mjs, dist/world/content/valley.json, dist/world/marsh-scene.mjs, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could Dot’s valley field-guide card ask the player to sort observed river/meadow animals into birds, mammals, fish, amphibians, and reptiles?"
+    },
+    {
+      "topic_id": "mt_oR6dwRj2Ll",
+      "name": "Animal Life Stages",
+      "place": null,
+      "character": "Dot and Pip",
+      "family": "S2-II",
+      "fit": 0,
+      "hard": [
+        "mt_zVLOm6U7bh"
+      ],
+      "soft": [
+        "mt_-vsLvsxp0L",
+        "mt_L1469gt34A"
+      ],
+      "action": "No suitable walking-world player action: no stop orders animal offspring-to-adult life stages (e.g. egg -> tadpole -> frog, chick -> bird).",
+      "reuse": "Unassigned. Basic animal life stages are absent in /world/ (hard prerequisite mt_zVLOm6U7bh is unassigned).",
+      "source": "dist/world/garden-book.mjs, dist/world/valley.mjs, dist/world/content/valley.json, dist/world/marsh-scene.mjs, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could Old marsh’s pond-side sketchbook sequence frog, duck, and moth life stages across seasons?"
+    },
+    {
+      "topic_id": "mt_Ruk2-lyGPZ",
+      "name": "The Digestive System",
+      "place": null,
+      "character": "Dot and Lucie",
+      "family": "S2-II",
+      "fit": 0,
+      "hard": [
+        "mt_E1wR8IfCV6"
+      ],
+      "soft": [
+        "mt_JpQUM1129q"
+      ],
+      "action": "No suitable walking-world player action: no stop maps mouth, oesophagus, stomach, small intestine, and large intestine functions. SPECIALIST-REVIEW-FLAGGED: reviewed human-body pack required, zero personal health assessment.",
+      "reuse": "Unassigned. Human digestive-system anatomy belongs in a specialist-reviewed Act II-III Library body pack (hard prerequisite mt_E1wR8IfCV6 is unassigned).",
+      "source": "dist/world/garden-book.mjs, dist/world/valley.mjs, dist/world/content/valley.json, dist/world/marsh-scene.mjs, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Should The Digestive System stay in a specialist-reviewed Library body pack rather than a walking-world stall?"
+    },
+    {
+      "topic_id": "mt_1J5fwxNDxL",
+      "name": "Animal Classification Vocabulary",
+      "place": null,
+      "character": "Dot and Lucie",
+      "family": "S2-II",
+      "fit": 0,
+      "hard": [],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop introduces vertebrate/invertebrate and life-cycle classification vocabulary interactively.",
+      "reuse": "Unassigned. Animal-classification vocabulary is absent in /world/.",
+      "source": "dist/world/garden-book.mjs, dist/world/valley.mjs, dist/world/content/valley.json, dist/world/marsh-scene.mjs, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could Dot’s field notebook introduce vertebrate/invertebrate sorting cards at North woods?"
+    },
+    {
+      "topic_id": "mt_7EqhgErJyU",
+      "name": "Drawing Life Cycle Diagrams",
+      "place": null,
+      "character": "Dot",
+      "family": "S2-II",
+      "fit": 0,
+      "hard": [],
+      "soft": [
+        "mt_xppl18avyY"
+      ],
+      "action": "No suitable walking-world player action: no stop lets the player build or label life-cycle diagrams comparing plants, complete/incomplete metamorphosis, birds, and mammals.",
+      "reuse": "Unassigned. Life-cycle diagramming is absent in /world/.",
+      "source": "dist/world/garden-book.mjs, dist/world/valley.mjs, dist/world/content/valley.json, dist/world/marsh-scene.mjs, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could Dot’s sketchbook let the player place stage arrows and labels on a flowering-plant vs. moth life-cycle wheel?"
+    },
+    {
+      "topic_id": "mt_4IVWRAZoNC",
+      "name": "Life Cycles of Organisms",
+      "place": null,
+      "character": "Dot",
+      "family": "S2-II",
+      "fit": 0,
+      "hard": [
+        "mt_1J5fwxNDxL",
+        "mt_7EqhgErJyU",
+        "mt_oR6dwRj2Ll"
+      ],
+      "soft": [
+        "mt_WNBHZ1d94L"
+      ],
+      "action": "No suitable walking-world player action: no stop compares diverse organism life cycles around the shared stages of birth, growth, reproduction, and death.",
+      "reuse": "Unassigned. Cross-organism life-cycle modelling is absent in /world/ (all three hard prerequisites are unassigned).",
+      "source": "dist/world/garden-book.mjs, dist/world/valley.mjs, dist/world/content/valley.json, dist/world/marsh-scene.mjs, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could comparing frog, sunflower, and sparrow cycles in Dot’s almanac highlight shared life-cycle stages in Act II-III?"
+    },
+    {
+      "topic_id": "mt_K8DJzqbksM",
+      "name": "Organ Systems Vocabulary",
+      "place": null,
+      "character": "Lucie and Dot",
+      "family": "S2-III",
+      "fit": 0,
+      "hard": [],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop introduces organ-system terminology (circulatory, digestive, respiratory, skeletal, nervous). SPECIALIST-REVIEW-FLAGGED: reviewed body pack, no personal health assessment.",
+      "reuse": "Unassigned. Organ-system vocabulary belongs in a reviewed Library body folio.",
+      "source": "dist/world/garden-book.mjs, dist/world/valley.mjs, dist/world/content/valley.json, dist/world/marsh-scene.mjs, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Should Organ Systems Vocabulary live in a specialist-reviewed Library anatomy atlas?"
+    },
+    {
+      "topic_id": "mt_BX4D8cCFtQ",
+      "name": "The Circulatory System",
+      "place": null,
+      "character": "Lucie and Dot",
+      "family": "S2-III",
+      "fit": 0,
+      "hard": [
+        "mt_K8DJzqbksM",
+        "mt_Ruk2-lyGPZ"
+      ],
+      "soft": [
+        "mt_g4YSiOCS8g",
+        "mt_g_M4Vh_pK7"
+      ],
+      "action": "No suitable walking-world player action: no stop models heart, blood vessels, and blood circulation. SPECIALIST-REVIEW-FLAGGED: reviewed body pack, zero personal health assessment.",
+      "reuse": "Unassigned. Circulatory-system biology belongs in a reviewed Act III Library body pack (hard prerequisites mt_K8DJzqbksM and mt_Ruk2-lyGPZ are unassigned).",
+      "source": "dist/world/garden-book.mjs, dist/world/valley.mjs, dist/world/content/valley.json, dist/world/marsh-scene.mjs, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Should The Circulatory System stay behind the Library door in a specialist-reviewed anatomy room?"
+    },
+    {
+      "topic_id": "mt_j7cer_Nmor",
+      "name": "Common Plants & Trees",
+      "place": null,
+      "character": "Dot",
+      "family": "S2-I",
+      "fit": 0,
+      "hard": [],
+      "soft": [],
+      "action": "No suitable walking-world player action: scenery depicts oaks, pines, willows, and meadow flowers visually without asking the player to identify wild/garden plants or contrast deciduous versus evergreen trees.",
+      "reuse": "Unassigned. Plant and deciduous/evergreen identification is absent in /world/.",
+      "source": "dist/world/garden-book.mjs, dist/world/valley.mjs, dist/world/content/valley.json, dist/world/marsh-scene.mjs, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could a seasonal North woods leaf-and-needle check contrast winter-bare oak/willow with year-round pine?"
+    },
+    {
+      "topic_id": "mt_13CtLTcWUB",
+      "name": "Herbivores, Carnivores & Omnivores",
+      "place": null,
+      "character": "Dot and Pip",
+      "family": "S2-I",
+      "fit": 0,
+      "hard": [
+        "mt_zVLOm6U7bh"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop classifies animals into herbivores, carnivores, and omnivores from diet clues.",
+      "reuse": "Unassigned. Herbivore/carnivore/omnivore sorting is absent in /world/ (hard prerequisite mt_zVLOm6U7bh is unassigned).",
+      "source": "dist/world/garden-book.mjs, dist/world/valley.mjs, dist/world/content/valley.json, dist/world/marsh-scene.mjs, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could a meadow-and-woods clue board sort observed valley animals by what they eat?"
+    },
+    {
+      "topic_id": "mt_zexbopQjG0",
+      "name": "Living Things Vocabulary",
+      "place": null,
+      "character": "Dot and Lucie",
+      "family": "S2-I",
+      "fit": 0,
+      "hard": [],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop introduces alive, dead, never-been-alive, or life-process vocabulary interactively.",
+      "reuse": "Unassigned. Living-things vocabulary is absent in /world/.",
+      "source": "dist/world/garden-book.mjs, dist/world/valley.mjs, dist/world/content/valley.json, dist/world/marsh-scene.mjs, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could Dot’s farm yard tray pair living-process terms with sorting a sprouting bean, a fallen leaf, and a river stone?"
+    },
+    {
+      "topic_id": "mt_xT6jPzyj92",
+      "name": "Parts of a Plant",
+      "place": null,
+      "character": "Dot",
+      "family": "S2-I",
+      "fit": 0,
+      "hard": [
+        "mt_j7cer_Nmor"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop labels roots, stem, leaves, and flowers on flowering plants or trunk and branches on trees (farm links outward to Library #living/plants).",
+      "reuse": "Unassigned in /world/. Basic plant-part structure is absent inside /world/ (hard prerequisite mt_j7cer_Nmor is unassigned).",
+      "source": "dist/world/garden-book.mjs, dist/world/valley.mjs, dist/world/content/valley.json, dist/world/marsh-scene.mjs, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could Dot’s kitchen garden let players inspect a pulled radish/sunflower to label roots, stem, leaves, and flower?"
+    },
+    {
+      "topic_id": "mt_0B64gfJf7j",
+      "name": "Seeds & Plant Growth",
+      "place": null,
+      "character": "Dot",
+      "family": "S2-II",
+      "fit": 0,
+      "hard": [
+        "mt_L1469gt34A"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop tracks how seeds and bulbs germinate and grow into mature plants over visits (farm links outward to Library #living/plants).",
+      "reuse": "Unassigned in /world/. Seed/bulb germination observation is absent inside /world/ (hard prerequisite mt_L1469gt34A is unassigned).",
+      "source": "dist/world/garden-book.mjs, dist/world/valley.mjs, dist/world/content/valley.json, dist/world/marsh-scene.mjs, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could a multi-day farm windowsill pot track a sprouting seed and bulb across visits?"
+    },
+    {
+      "topic_id": "mt_6xsEXxKdUX",
+      "name": "How Plant Parts Work",
+      "place": null,
+      "character": "Dot",
+      "family": "S2-II",
+      "fit": 0,
+      "hard": [
+        "mt_xT6jPzyj92"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop investigates how roots absorb water, stems transport it, leaves make food, and flowers produce seeds.",
+      "reuse": "Unassigned. Plant-part function investigations are absent in /world/ (hard prerequisite mt_xT6jPzyj92 is unassigned).",
+      "source": "dist/world/garden-book.mjs, dist/world/valley.mjs, dist/world/content/valley.json, dist/world/marsh-scene.mjs, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could a coloured-water cut-celery stem demonstration in Dot’s shed illustrate stem water transport, paired with a rooted seedling specimen to show root uptake?"
+    },
+    {
+      "topic_id": "mt_WNBHZ1d94L",
+      "name": "Pollination & Seed Dispersal",
+      "place": null,
+      "character": "Dot",
+      "family": "S2-II",
+      "fit": 0,
+      "hard": [
+        "mt_0B64gfJf7j",
+        "mt_6xsEXxKdUX"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop models pollination, seed formation, and wind/animal/water seed dispersal.",
+      "reuse": "Unassigned. Pollination and seed dispersal are absent in /world/ (hard prerequisites mt_0B64gfJf7j and mt_6xsEXxKdUX are unassigned).",
+      "source": "dist/world/garden-book.mjs, dist/world/valley.mjs, dist/world/content/valley.json, dist/world/marsh-scene.mjs, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could a meadow breeze-and-bee card compare dandelion wind dispersal, burrs, and berry seeds in Act II-III?"
+    },
+    {
+      "topic_id": "mt_lWqmKn5Jvr",
+      "name": "Evolution vocabulary",
+      "place": null,
+      "character": "Lucie and Dot",
+      "family": "S2-V",
+      "fit": 0,
+      "hard": [],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop introduces adaptation, natural selection, extinction, fossil record, or species vocabulary.",
+      "reuse": "Unassigned. Evolution vocabulary belongs in Act IV-V fossil/archive work.",
+      "source": "dist/world/garden-book.mjs, dist/world/valley.mjs, dist/world/content/valley.json, dist/world/marsh-scene.mjs, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Should Evolution vocabulary pair with Act IV-V fossil-tray and island-adaptation studies?"
+    },
+    {
+      "topic_id": "mt_VfA4xo4kUv",
+      "name": "Cells Under the Microscope",
+      "place": null,
+      "character": "Lucie and Dot",
+      "family": "S2-IV",
+      "fit": 0,
+      "hard": [],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop provides a light-microscope simulation to observe and record cell structure.",
+      "reuse": "Unassigned. Cell microscopy is absent in /world/ and fits an Act IV Library/archive microscope bench.",
+      "source": "dist/world/garden-book.mjs, dist/world/valley.mjs, dist/world/content/valley.json, dist/world/marsh-scene.mjs, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Should Cells Under the Microscope live in an Act IV Library microscope bench rather than a roadside stop?"
+    },
+    {
+      "topic_id": "mt_0NlbulkB5P",
+      "name": "Digestion & Enzymes",
+      "place": null,
+      "character": "Lucie and Dot",
+      "family": "S2-IV",
+      "fit": 0,
+      "hard": [
+        "mt_Ruk2-lyGPZ"
+      ],
+      "soft": [
+        "mt_7hB8s5eOP1",
+        "mt_sDmrVCfzqt"
+      ],
+      "action": "No suitable walking-world player action: no stop models physical/chemical digestion and biological enzyme action. SPECIALIST-REVIEW-FLAGGED: reviewed biology/body pack, zero personal health assessment.",
+      "reuse": "Unassigned. Enzyme digestion belongs in a specialist-reviewed Act IV-V Library biology room (hard prerequisite mt_Ruk2-lyGPZ is unassigned).",
+      "source": "dist/world/garden-book.mjs, dist/world/valley.mjs, dist/world/content/valley.json, dist/world/marsh-scene.mjs, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Should Digestion & Enzymes stay behind the Library door in a specialist-reviewed Act IV-V biology module?"
+    }
+  ]
+}
