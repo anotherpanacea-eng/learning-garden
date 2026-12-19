@@ -1,0 +1,266 @@
+{
+  "order": "TOPIC-TRIAGE-w10-e1",
+  "fleet": "LG-103",
+  "pins": {
+    "main": "97e1a0ce87b039a7d97110b8d0218e3658389365",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "review": "Neon High LG-103 Wave 10 English triage pass (revised after Codex Astra 6.3 review). Candidate homes only. World fit, US-English terminology alignment, neutral dialect framing, and Library prerequisite references kept explicit; prerequisite statuses traced against main (97e1a0ce) and external draft triage candidates.",
+  "fit": "0 close reuse, 0 partial fit, 14 unassigned. Family is an authoring suggestion.",
+  "open_questions": [
+    "All 14 early-to-intermediate Grammar & Punctuation (E2) topics in w10-e1 are unassigned in /world/ at 97e1a0ce.",
+    "US-ENGLISH TERMINOLOGY NOTE: Marble descriptions use UK terms (\"full stop\" for period, \"inverted commas/speech marks\" for quotation marks) and UK school-year labels — adapt terminology to US English (\"period\", \"quotation marks\") before authoring child-facing copy.",
+    "Behind the Library door, hard prerequisites mt_QEr24lqzvH (#loft/printer) and mt_wq-1OJ_8s5 (#loft/bridges) already hold scoped-practice/explanation references."
+  ],
+  "rows": [
+    {
+      "topic_id": "mt_of2GggtxFl",
+      "name": "Spaces Between Words",
+      "place": null,
+      "character": "Pip and Lucie",
+      "family": "E2-I",
+      "fit": 0,
+      "hard": [
+        "mt_N8CpN1EJrP"
+      ],
+      "soft": [
+        "mt_1KCwbGvm1F"
+      ],
+      "action": "No suitable walking-world player action: no stop lets the player separate run-together words with spaces to mark word boundaries in print.",
+      "reuse": "Unassigned. Separating words with spaces is absent in /world/ (hard prerequisite mt_N8CpN1EJrP is unassigned).",
+      "source": "dist/world/bookstall.mjs, dist/world/paper-quay.mjs, dist/world/content/valley.json, dist/puppet-notice-ui.mjs, dist/sentence-bridges-ui.mjs, dist/writing-revision-content.mjs, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could a squashed postcard at Les Saules let players tap gaps between run-together words before reading aloud?"
+    },
+    {
+      "topic_id": "mt_uM6q_KBWKy",
+      "name": "Capitals for Names, Days and I",
+      "place": null,
+      "character": "Pip and Lucie",
+      "family": "E2-I",
+      "fit": 0,
+      "hard": [],
+      "soft": [
+        "mt_QEr24lqzvH"
+      ],
+      "action": "No suitable walking-world player action: no stop asks the player to capitalize proper names, days of the week, and the pronoun \"I\".",
+      "reuse": "Unassigned. Early capitalization of names, days, and \"I\" is absent in /world/.",
+      "source": "dist/world/bookstall.mjs, dist/world/paper-quay.mjs, dist/world/content/valley.json, dist/puppet-notice-ui.mjs, dist/sentence-bridges-ui.mjs, dist/writing-revision-content.mjs, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could a valley postcard stamp ask players to capitalize \"Pip\", \"Tuesday\", and \"I\" while leaving common nouns lowercase?"
+    },
+    {
+      "topic_id": "mt_TfOiog-ALs",
+      "name": "Grammar words: letter, word, sentence",
+      "place": null,
+      "character": "Lucie",
+      "family": "E2-I",
+      "fit": 0,
+      "hard": [
+        "mt_N8CpN1EJrP"
+      ],
+      "soft": [
+        "mt_QEr24lqzvH"
+      ],
+      "action": "No suitable walking-world player action: no stop teaches basic print/grammar terminology (letter, capital letter, word, singular, plural, sentence, period, question mark, exclamation mark).",
+      "reuse": "Unassigned. Introductory grammar terminology is absent in /world/ (hard prerequisite mt_N8CpN1EJrP is unassigned).",
+      "source": "dist/world/bookstall.mjs, dist/world/paper-quay.mjs, dist/world/content/valley.json, dist/puppet-notice-ui.mjs, dist/sentence-bridges-ui.mjs, dist/writing-revision-content.mjs, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Should early grammar metalanguage live on Lucie’s bookstall reference strip using US terms (\"period\" instead of \"full stop\")?"
+    },
+    {
+      "topic_id": "mt_VY3rBq8RyP",
+      "name": "Prepositions",
+      "place": null,
+      "character": "Pip and Bramble",
+      "family": "E2-I",
+      "fit": 0,
+      "hard": [],
+      "soft": [
+        "mt_mB7DVai-Uf"
+      ],
+      "action": "No suitable walking-world player action: quay.mjs places spatial objects visually without asking the player to choose or use prepositions (to, from, in, out, on, off, for, by, with) in sentences.",
+      "reuse": "Unassigned. Grammatical preposition practice is absent in /world/.",
+      "source": "dist/world/bookstall.mjs, dist/world/paper-quay.mjs, dist/world/quay.mjs, dist/world/content/valley.json, dist/puppet-notice-ui.mjs, dist/sentence-bridges-ui.mjs, dist/writing-revision-content.mjs, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could a valley parcel-delivery note ask players to pick the right preposition (\"on\", \"under\", \"from\", \"with\") to match the picture?"
+    },
+    {
+      "topic_id": "mt_mKAZTqItRG",
+      "name": "Apostrophes: Contraction and Possession",
+      "place": null,
+      "character": "Lucie",
+      "family": "E2-II",
+      "fit": 0,
+      "hard": [
+        "mt_IntmJBg4VQ",
+        "mt_Z3G_97fnha"
+      ],
+      "soft": [
+        "mt_QEr24lqzvH"
+      ],
+      "action": "No suitable walking-world player action: no stop contrasts apostrophes for contraction against apostrophes for singular possession in writing.",
+      "reuse": "Unassigned. Distinguishing contraction vs. possessive apostrophes is absent in /world/ (hard prerequisites mt_IntmJBg4VQ and mt_Z3G_97fnha are unassigned).",
+      "source": "dist/world/bookstall.mjs, dist/world/paper-quay.mjs, dist/world/content/valley.json, dist/puppet-notice-ui.mjs, dist/sentence-bridges-ui.mjs, dist/writing-revision-content.mjs, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could a valley sign-editing bench sort \"Pip’s hat\" (ownership) from \"Pip’s coming\" (contraction)?"
+    },
+    {
+      "topic_id": "mt_RioBUxHz1X",
+      "name": "Determiners and articles",
+      "place": null,
+      "character": "Lucie",
+      "family": "E2-II",
+      "fit": 0,
+      "hard": [
+        "mt_yBJyCfhtem"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop practices choosing determiners (a/an/the and this/that/these/those) accurately before nouns.",
+      "reuse": "Unassigned. Determiners and articles are absent in /world/ (hard prerequisite mt_yBJyCfhtem is unassigned).",
+      "source": "dist/world/bookstall.mjs, dist/world/paper-quay.mjs, dist/world/content/valley.json, dist/puppet-notice-ui.mjs, dist/sentence-bridges-ui.mjs, dist/writing-revision-content.mjs, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could a market counter label slip practice picking singular this/that vs. plural these/those, and nearby this/these vs. distant that/those?"
+    },
+    {
+      "topic_id": "mt_cU3LcEVkBQ",
+      "name": "Expanded noun phrases",
+      "place": null,
+      "character": "Lucie and Mira",
+      "family": "E2-II",
+      "fit": 0,
+      "hard": [
+        "mt_yBJyCfhtem"
+      ],
+      "soft": [
+        "mt_N8CpN1EJrP",
+        "mt_f_dMmvzxwo"
+      ],
+      "action": "No suitable walking-world player action: no stop expands bare nouns into descriptive noun phrases (\"the blue butterfly\", \"the old, creaky door\").",
+      "reuse": "Unassigned. Expanded noun phrases are absent in /world/ (hard prerequisite mt_yBJyCfhtem is unassigned).",
+      "source": "dist/world/bookstall.mjs, dist/world/paper-quay.mjs, dist/world/content/valley.json, dist/puppet-notice-ui.mjs, dist/sentence-bridges-ui.mjs, dist/writing-revision-content.mjs, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could an Act II lost-and-found poster ask players to add two precise adjectives so neighbors can spot the exact lost coat?"
+    },
+    {
+      "topic_id": "mt_u1-UfD0rTH",
+      "name": "Four Types of Sentences",
+      "place": null,
+      "character": "Lucie and Mira",
+      "family": "E2-II",
+      "fit": 0,
+      "hard": [
+        "mt_N8CpN1EJrP",
+        "mt_QEr24lqzvH"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop classifies or writes the four sentence types (statement, question, exclamation, command) by grammatical form.",
+      "reuse": "Unassigned in /world/. Four sentence types are absent in /world/ (hard prerequisite mt_QEr24lqzvH holds a Library scoped-practice reference at #loft/printer; mt_N8CpN1EJrP is unassigned).",
+      "source": "dist/world/bookstall.mjs, dist/world/paper-quay.mjs, dist/world/content/valley.json, dist/puppet-notice-ui.mjs, dist/sentence-bridges-ui.mjs, dist/writing-revision-content.mjs, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could Mira’s Story Loft cue cards sort stage lines into statement, question, exclamation, and command?"
+    },
+    {
+      "topic_id": "mt_qzwQAOfurw",
+      "name": "Grammar Terms: Nouns, Verbs and Tense",
+      "place": null,
+      "character": "Lucie",
+      "family": "E2-II",
+      "fit": 0,
+      "hard": [
+        "mt_TfOiog-ALs"
+      ],
+      "soft": [
+        "mt_cU3LcEVkBQ",
+        "mt_mKAZTqItRG",
+        "mt_ntqNLHsj5n",
+        "mt_u1-UfD0rTH"
+      ],
+      "action": "No suitable walking-world player action: no stop teaches elementary grammar terminology (noun, noun phrase, verb, adjective, adverb, tense, apostrophe, comma) in discussion.",
+      "reuse": "Unassigned. Elementary parts-of-speech terminology belongs in Library word activities or bookstall reference sheets (hard prerequisite mt_TfOiog-ALs is unassigned).",
+      "source": "dist/world/bookstall.mjs, dist/world/paper-quay.mjs, dist/world/content/valley.json, dist/puppet-notice-ui.mjs, dist/sentence-bridges-ui.mjs, dist/writing-revision-content.mjs, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Should grammar terminology cards stay tucked inside Lucie’s Library editing bench rather than interrupting early valley exploration?"
+    },
+    {
+      "topic_id": "mt_enj1sMcfOT",
+      "name": "Past, Present and Progressive Tense",
+      "place": null,
+      "character": "Lucie",
+      "family": "E2-II",
+      "fit": 0,
+      "hard": [
+        "mt_yBJyCfhtem"
+      ],
+      "soft": [
+        "mt_I65kFjWwnF",
+        "mt_N8CpN1EJrP",
+        "mt_qzwQAOfurw"
+      ],
+      "action": "No suitable walking-world player action: no stop practices consistent past, present, and progressive verb tenses (\"she is drumming\", \"he was shouting\").",
+      "reuse": "Unassigned. Past, present, and progressive verb-tense consistency is absent in /world/ (hard prerequisite mt_yBJyCfhtem is unassigned).",
+      "source": "dist/world/bookstall.mjs, dist/world/paper-quay.mjs, dist/world/content/valley.json, dist/puppet-notice-ui.mjs, dist/sentence-bridges-ui.mjs, dist/writing-revision-content.mjs, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could a valley travel-log postcard practice keeping past vs. present progressive verbs consistent across one entry?"
+    },
+    {
+      "topic_id": "mt_j351evNNnB",
+      "name": "Adjectives vs adverbs",
+      "place": null,
+      "character": "Lucie",
+      "family": "E2-II",
+      "fit": 0,
+      "hard": [
+        "mt_cU3LcEVkBQ"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop contrasts choosing adjectives for nouns (\"She is quick\") versus adverbs for verbs/adjectives (\"She ran quickly\").",
+      "reuse": "Unassigned. Adjectives vs. adverbs practice is absent in /world/ (hard prerequisite mt_cU3LcEVkBQ is unassigned).",
+      "source": "dist/world/bookstall.mjs, dist/world/paper-quay.mjs, dist/world/content/valley.json, dist/puppet-notice-ui.mjs, dist/sentence-bridges-ui.mjs, dist/writing-revision-content.mjs, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could a Story Loft editing slip contrast adjectives and adverbs (\"a loud voice\" vs. \"she spoke loudly\")?"
+    },
+    {
+      "topic_id": "mt_2l06snztdP",
+      "name": "Choosing A or An",
+      "place": null,
+      "character": "Lucie and Pip",
+      "family": "E2-II",
+      "fit": 0,
+      "hard": [
+        "mt_RioBUxHz1X"
+      ],
+      "soft": [
+        "mt_yBJyCfhtem"
+      ],
+      "action": "No suitable walking-world player action: no stop teaches choosing \"a\" vs. \"an\" by initial consonant or vowel sound (including sound-based cases like \"an hour\", \"a unicorn\").",
+      "reuse": "Unassigned. Choosing \"a\" or \"an\" by sound is absent in /world/ (hard prerequisite mt_RioBUxHz1X is unassigned).",
+      "source": "dist/world/bookstall.mjs, dist/world/paper-quay.mjs, dist/world/content/valley.json, dist/puppet-notice-ui.mjs, dist/sentence-bridges-ui.mjs, dist/writing-revision-content.mjs, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could a valley parcel-inventory card include tricky sound-based items (\"an hour\", \"a unicorn\") alongside regular nouns?"
+    },
+    {
+      "topic_id": "mt_uorNrPTh6U",
+      "name": "Expressing Time, Place and Cause",
+      "place": null,
+      "character": "Lucie",
+      "family": "E2-III",
+      "fit": 0,
+      "hard": [
+        "mt_VY3rBq8RyP",
+        "mt_wq-1OJ_8s5"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop combines conjunctions (when, before, after, while, because), adverbs (then, soon, therefore), and prepositions (during, because of) to express time, place, and cause.",
+      "reuse": "Unassigned in /world/. Expressing time, place, and cause across clauses is absent in /world/ (hard prerequisite mt_wq-1OJ_8s5 holds a Library explanation reference at #loft/bridges; mt_VY3rBq8RyP is unassigned).",
+      "source": "dist/world/bookstall.mjs, dist/world/paper-quay.mjs, dist/world/content/valley.json, dist/puppet-notice-ui.mjs, dist/sentence-bridges-ui.mjs, dist/writing-revision-content.mjs, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could an Act III flood-timeline article ask players to pick time, place, or cause connectors to link short facts?"
+    },
+    {
+      "topic_id": "mt_B8JOz79O6t",
+      "name": "Grammar Terms: Clauses and Conjunctions",
+      "place": null,
+      "character": "Lucie",
+      "family": "E2-III",
+      "fit": 0,
+      "hard": [
+        "mt_qzwQAOfurw"
+      ],
+      "soft": [
+        "mt_wq-1OJ_8s5"
+      ],
+      "action": "No suitable walking-world player action: no stop teaches intermediate grammar terms (preposition, conjunction, clause, subordinate clause, direct speech, quotation marks).",
+      "reuse": "Unassigned. Clause-and-conjunction terminology belongs in Act III Library editing guides (hard prerequisite mt_qzwQAOfurw is unassigned; adapt \"inverted commas\" to US \"quotation marks\").",
+      "source": "dist/world/bookstall.mjs, dist/world/paper-quay.mjs, dist/world/content/valley.json, dist/puppet-notice-ui.mjs, dist/sentence-bridges-ui.mjs, dist/writing-revision-content.mjs, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Should intermediate grammar terminology use US terms (\"quotation marks\") consistently across Library guides?"
+    }
+  ]
+}

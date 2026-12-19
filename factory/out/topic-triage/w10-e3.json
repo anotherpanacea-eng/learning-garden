@@ -1,0 +1,264 @@
+{
+  "order": "TOPIC-TRIAGE-w10-e3",
+  "fleet": "LG-103",
+  "pins": {
+    "main": "97e1a0ce87b039a7d97110b8d0218e3658389365",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "review": "Neon High LG-103 Wave 10 English triage pass (revised after Codex Astra 6.3 review). Candidate homes only. World fit, US-English terminology alignment, neutral dialect framing, and Library prerequisite references kept explicit; prerequisite statuses traced against main (97e1a0ce) and external draft triage candidates.",
+  "fit": "0 close reuse, 0 partial fit, 14 unassigned. Family is an authoring suggestion.",
+  "open_questions": [
+    "All 14 Grammar & Punctuation (E2) topics in w10-e3 are unassigned in /world/ at 97e1a0ce and belong in Act IV-V Library / Paris archive copy-editing desks.",
+    "US-ENGLISH SPELLING & TERMINOLOGY NOTE: mt_p3tZiUaWAa should default to US -ize (noting UK -ise only as variant) and mt_-tcJeAhK5k should use US \"parentheses\" alongside \"brackets\" where appropriate.",
+    "Upstream Marble title/description note: mt_7SfQuXgNtd carries an \"Expanded noun phrases\" title in Marble while its description specifically focuses on forming and using prepositional phrases as adjective or adverb phrases."
+  ],
+  "rows": [
+    {
+      "topic_id": "mt_p3tZiUaWAa",
+      "name": "Converting Words into Verbs",
+      "place": null,
+      "character": "Lucie",
+      "family": "E2-IV",
+      "fit": 0,
+      "hard": [
+        "mt_tHtjfjjFrl",
+        "mt_yBJyCfhtem"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop converts nouns and adjectives into verbs with -ate, -ize, and -ify suffixes or examines how word-class shifts change sentence structure.",
+      "reuse": "Unassigned. Verb-forming suffixes belong in Act IV-V Library word activities or editing packs (hard prerequisites mt_tHtjfjjFrl and mt_yBJyCfhtem are unassigned; default to US -ize).",
+      "source": "dist/world/bookstall.mjs, dist/world/paper-quay.mjs, dist/world/content/valley.json, dist/puppet-notice-ui.mjs, dist/sentence-bridges-ui.mjs, dist/writing-revision-content.mjs, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could Lucie’s word-building bench pair adjectives/nouns with -ate, -ize, and -ify (\"clear -> clarify\", \"modern -> modernize\")?"
+    },
+    {
+      "topic_id": "mt_7SfQuXgNtd",
+      "name": "Expanded noun phrases (age 9+)",
+      "place": null,
+      "character": "Lucie",
+      "family": "E2-IV",
+      "fit": 0,
+      "hard": [
+        "mt_EbiGRVK8uR",
+        "mt_VY3rBq8RyP"
+      ],
+      "soft": [
+        "mt_0QJoKWABdC",
+        "mt_uorNrPTh6U"
+      ],
+      "action": "No suitable walking-world player action: Marble’s pinned description covers forming prepositional phrases functioning as adjective or adverb phrases; no stop exercises this.",
+      "reuse": "Unassigned. Prepositional phrases as adjectival/adverbial modifiers belong in Act IV-V Library editing (hard prerequisites mt_EbiGRVK8uR and mt_VY3rBq8RyP are unassigned).",
+      "source": "dist/world/bookstall.mjs, dist/world/paper-quay.mjs, dist/world/content/valley.json, dist/puppet-notice-ui.mjs, dist/sentence-bridges-ui.mjs, dist/writing-revision-content.mjs, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could sorting prepositional phrases by whether they describe a noun (\"the house by the bridge\") or a verb (\"walked across the bridge\") teach modifier function?"
+    },
+    {
+      "topic_id": "mt_7oZ2YenzhX",
+      "name": "Fixing Fragments & Run-Ons",
+      "place": null,
+      "character": "Lucie",
+      "family": "E2-IV",
+      "fit": 0,
+      "hard": [
+        "mt_N8CpN1EJrP",
+        "mt_wq-1OJ_8s5"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop diagnoses and repairs sentence fragments and run-on sentences with proper punctuation or conjunctions.",
+      "reuse": "Unassigned in /world/. Fixing fragments and run-ons belongs in Act IV-V Library editing (hard prerequisite mt_wq-1OJ_8s5 holds a Library explanation reference at #loft/bridges; mt_N8CpN1EJrP is unassigned).",
+      "source": "dist/world/bookstall.mjs, dist/world/paper-quay.mjs, dist/world/content/valley.json, dist/puppet-notice-ui.mjs, dist/sentence-bridges-ui.mjs, dist/writing-revision-content.mjs, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could Lucie’s newspaper copy-desk ask players to repair broken fragments and fused run-ons before printing the valley gazette?"
+    },
+    {
+      "topic_id": "mt_-tcJeAhK5k",
+      "name": "Grammar Terms: Modal Verbs and Clauses",
+      "place": null,
+      "character": "Lucie",
+      "family": "E2-V",
+      "fit": 0,
+      "hard": [
+        "mt_J5cx6S_eT9"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop teaches clause-and-modality grammar terms (modal verb, relative pronoun, relative clause, parenthesis, dash, cohesion, ambiguity).",
+      "reuse": "Unassigned. Clause-and-modality terminology belongs in Act V Library editing guides (hard prerequisite mt_J5cx6S_eT9 is unassigned).",
+      "source": "dist/world/bookstall.mjs, dist/world/paper-quay.mjs, dist/world/content/valley.json, dist/puppet-notice-ui.mjs, dist/sentence-bridges-ui.mjs, dist/writing-revision-content.mjs, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Should modal and relative-clause terminology stay embedded in Act V archive editing tooltips?"
+    },
+    {
+      "topic_id": "mt_N9zffZxuu5",
+      "name": "Modal Verbs and Possibility",
+      "place": null,
+      "character": "Lucie",
+      "family": "E2-IV",
+      "fit": 0,
+      "hard": [
+        "mt_Of-WsrRQ8B",
+        "mt_enj1sMcfOT"
+      ],
+      "soft": [
+        "mt_7D-vlii8F-",
+        "mt_ay0qkGj0jg"
+      ],
+      "action": "No suitable walking-world player action: no stop practices choosing modal verbs (can, may, must, might, could, should, would) and modal adverbs (perhaps, surely) to calibrate possibility and necessity.",
+      "reuse": "Unassigned. Modal verbs and adverbs of possibility fit Act IV-V weather/science claim editing (hard prerequisites mt_Of-WsrRQ8B and mt_enj1sMcfOT are unassigned).",
+      "source": "dist/world/bookstall.mjs, dist/world/paper-quay.mjs, dist/world/content/valley.json, dist/puppet-notice-ui.mjs, dist/sentence-bridges-ui.mjs, dist/writing-revision-content.mjs, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could tuning weather forecasts from \"might rain\" to \"will rain\" connect modal verbs directly to evidence strength?"
+    },
+    {
+      "topic_id": "mt_mkDqmejLMw",
+      "name": "Progressive and Continuous Tenses",
+      "place": null,
+      "character": "Lucie",
+      "family": "E2-IV",
+      "fit": 0,
+      "hard": [
+        "mt_Of-WsrRQ8B"
+      ],
+      "soft": [
+        "mt_enj1sMcfOT"
+      ],
+      "action": "No suitable walking-world player action: no stop contrasts past, present, and future progressive verb forms (\"was walking\", \"am walking\", \"will be walking\").",
+      "reuse": "Unassigned. Progressive/continuous tenses belong in Act IV Library editing (hard prerequisite mt_Of-WsrRQ8B is unassigned).",
+      "source": "dist/world/bookstall.mjs, dist/world/paper-quay.mjs, dist/world/content/valley.json, dist/puppet-notice-ui.mjs, dist/sentence-bridges-ui.mjs, dist/writing-revision-content.mjs, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could a three-panel storm log contrast \"was rising\", \"is rising\", and \"will be rising\" in context?"
+    },
+    {
+      "topic_id": "mt_YQ64pzcLDl",
+      "name": "Relative Clauses",
+      "place": null,
+      "character": "Lucie",
+      "family": "E2-IV",
+      "fit": 0,
+      "hard": [
+        "mt_wq-1OJ_8s5"
+      ],
+      "soft": [
+        "mt_9yFAtUkoYr"
+      ],
+      "action": "No suitable walking-world player action: no stop builds complex sentences with relative clauses starting with who, whose, whom, which, that, where, when, or why.",
+      "reuse": "Unassigned in /world/. Relative clauses belong in Act IV-V Library editing (hard prerequisite mt_wq-1OJ_8s5 holds a Library explanation reference at #loft/bridges).",
+      "source": "dist/world/bookstall.mjs, dist/world/paper-quay.mjs, dist/world/content/valley.json, dist/puppet-notice-ui.mjs, dist/sentence-bridges-ui.mjs, dist/writing-revision-content.mjs, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could combining two choppy archive clues into one relative-clause sentence (\"The keeper, who kept the map, ...\") make clause embedding concrete?"
+    },
+    {
+      "topic_id": "mt_qw6mhOl-Qy",
+      "name": "Verb Prefixes and Meaning",
+      "place": null,
+      "character": "Lucie",
+      "family": "E2-IV",
+      "fit": 0,
+      "hard": [
+        "mt_T6nrrf2K43"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop practices verb prefixes (dis-, de-, mis-, over-, re-) to modify verb actions precisely.",
+      "reuse": "Unassigned. Verb prefixes belong in Act IV-V Library word activities (hard prerequisite mt_T6nrrf2K43 is unassigned).",
+      "source": "dist/world/bookstall.mjs, dist/world/paper-quay.mjs, dist/world/content/valley.json, dist/puppet-notice-ui.mjs, dist/sentence-bridges-ui.mjs, dist/writing-revision-content.mjs, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could a mill-instruction slip contrast \"overfill/refill\", \"misread/reread\", and \"connect/disconnect\"?"
+    },
+    {
+      "topic_id": "mt_gbTyzvnWzr",
+      "name": "Active and passive voice",
+      "place": null,
+      "character": "Lucie",
+      "family": "E2-IV",
+      "fit": 0,
+      "hard": [
+        "mt_enj1sMcfOT",
+        "mt_u7Jxjjatkh"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop contrasts active and passive voice or examines how passive voice shifts emphasis in formal/objective writing.",
+      "reuse": "Unassigned. Active vs. passive voice could start with an Act IV edit and return in an Act V science report (hard prerequisites mt_enj1sMcfOT and mt_u7Jxjjatkh are unassigned).",
+      "source": "dist/world/bookstall.mjs, dist/world/paper-quay.mjs, dist/world/content/valley.json, dist/puppet-notice-ui.mjs, dist/sentence-bridges-ui.mjs, dist/writing-revision-content.mjs, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could comparing \"Pip dropped the parcel\" with \"The parcel was dropped\" show how passive voice hides or shifts the agent?"
+    },
+    {
+      "topic_id": "mt_wUyAZJikAA",
+      "name": "Bullet Point Punctuation",
+      "place": null,
+      "character": "Lucie",
+      "family": "E2-V",
+      "fit": 0,
+      "hard": [
+        "mt_ntqNLHsj5n"
+      ],
+      "soft": [
+        "mt_uycuqPaiJ1"
+      ],
+      "action": "No suitable walking-world player action: no stop practices consistent capitalization, end punctuation, and parallel structure across bulleted lists.",
+      "reuse": "Unassigned. Bullet-point formatting and parallel structure belong in Act V Library report editing (hard prerequisite mt_ntqNLHsj5n is unassigned).",
+      "source": "dist/world/bookstall.mjs, dist/world/paper-quay.mjs, dist/world/content/valley.json, dist/puppet-notice-ui.mjs, dist/sentence-bridges-ui.mjs, dist/writing-revision-content.mjs, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could formatting a town-meeting supply checklist practice consistent punctuation and parallel verbs across bullets?"
+    },
+    {
+      "topic_id": "mt_mpktt3wj1M",
+      "name": "Choosing Tenses for Precise Meaning",
+      "place": null,
+      "character": "Lucie",
+      "family": "E2-V",
+      "fit": 0,
+      "hard": [
+        "mt_7D-vlii8F-",
+        "mt_mkDqmejLMw"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop practices selecting verb tenses deliberately to convey exact sequences, states, and conditions.",
+      "reuse": "Unassigned. Choosing verb tenses for precise timing belongs in Act V Library editing (hard prerequisites mt_7D-vlii8F- and mt_mkDqmejLMw are unassigned).",
+      "source": "dist/world/bookstall.mjs, dist/world/paper-quay.mjs, dist/world/content/valley.json, dist/puppet-notice-ui.mjs, dist/sentence-bridges-ui.mjs, dist/writing-revision-content.mjs, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could sequencing two past events in an archive report (\"By the time the ferry arrived, the mist had cleared\") teach tense precision?"
+    },
+    {
+      "topic_id": "mt_uycuqPaiJ1",
+      "name": "Colons and Semicolons in Lists",
+      "place": null,
+      "character": "Lucie",
+      "family": "E2-V",
+      "fit": 0,
+      "hard": [
+        "mt_ntqNLHsj5n"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop practices introducing lists with colons and separating complex items with semicolons.",
+      "reuse": "Unassigned. Colons and semicolons in complex lists belong in Act V Paris archive editing (hard prerequisite mt_ntqNLHsj5n is unassigned).",
+      "source": "dist/world/bookstall.mjs, dist/world/paper-quay.mjs, dist/world/content/valley.json, dist/puppet-notice-ui.mjs, dist/sentence-bridges-ui.mjs, dist/writing-revision-content.mjs, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could punctuating a multi-city itinerary (\"Paris, France; Lyon, France; and Geneva, Switzerland\") motivate list semicolons clearly?"
+    },
+    {
+      "topic_id": "mt_0wUwxyBs5y",
+      "name": "Commas After Introductory Elements",
+      "place": null,
+      "character": "Lucie",
+      "family": "E2-V",
+      "fit": 0,
+      "hard": [
+        "mt_0QJoKWABdC"
+      ],
+      "soft": [
+        "mt_ntqNLHsj5n"
+      ],
+      "action": "No suitable walking-world player action: no stop practices separating introductory words, phrases, and dependent clauses with a comma.",
+      "reuse": "Unassigned. Commas after introductory elements belong in Act V Library editing (hard prerequisite mt_0QJoKWABdC is unassigned).",
+      "source": "dist/world/bookstall.mjs, dist/world/paper-quay.mjs, dist/world/content/valley.json, dist/puppet-notice-ui.mjs, dist/sentence-bridges-ui.mjs, dist/writing-revision-content.mjs, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could an archive copy-desk card contrast introductory words (\"Meanwhile,\"), phrases, and clauses?"
+    },
+    {
+      "topic_id": "mt_AfIzLRvMgW",
+      "name": "Commas with yes, no, and names",
+      "place": null,
+      "character": "Lucie",
+      "family": "E2-IV",
+      "fit": 0,
+      "hard": [
+        "mt_ntqNLHsj5n",
+        "mt_u1-UfD0rTH"
+      ],
+      "soft": [
+        "mt_-mw3JeIjhU"
+      ],
+      "action": "No suitable walking-world player action: no stop practices setting off \"yes\"/\"no\", tag questions (\", isn’t it?\"), and direct address (\", Pip,\") with commas.",
+      "reuse": "Unassigned. Direct-address and tag-question commas fit Act IV-V dialogue editing (hard prerequisites mt_ntqNLHsj5n and mt_u1-UfD0rTH are unassigned).",
+      "source": "dist/world/bookstall.mjs, dist/world/paper-quay.mjs, dist/world/content/valley.json, dist/puppet-notice-ui.mjs, dist/sentence-bridges-ui.mjs, dist/writing-revision-content.mjs, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could a Story Loft script-editing sheet check commas around \"Yes,\", \"No,\", and character names in direct address?"
+    }
+  ]
+}
