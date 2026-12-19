@@ -112,7 +112,7 @@
         "mt_wf-SJhZ1kC"
       ],
       "action": "No suitable walking-world player action: no stop classifies everyday substances as solids, liquids, or gases based on observable properties and behavior.",
-      "reuse": "Unassigned. Classifying solids, liquids, and gases is absent in /world/ (all four hard prerequisites are unassigned).",
+      "reuse": "Unassigned. Classifying solids, liquids, and gases is absent in /world/ (all four hard prerequisites are unassigned). Treat the early encounter as exposure only. Sort observable examples now. Explain the states after learning how to represent particles. Check the full hard chain before independent use (planned through Act III).",
       "source": "dist/world/valley.mjs, dist/world/content/valley.json, dist/world/mill.mjs, dist/world/cauldron-core.mjs, dist/mending-shed-content.mjs, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
       "question": "Could a kitchen-and-mill sorting board classify ice, flour, honey, water, air in bellows, and steam into solid, liquid, and gas?"
     },

@@ -237,7 +237,7 @@
         "mt_yhhprm7dZK"
       ],
       "action": "No suitable walking-world player action: no stop models igneous, sedimentary, and metamorphic rock transformations across the rock cycle (parallels mt_z7AJZapsJj in open draft PR #742).",
-      "reuse": "Unassigned. The rock cycle belongs in Act III-IV Earth-science packs (hard prerequisite mt_R6YoRXkRxS Properties of materials was previously triaged as unassigned in s7-earth-systems.json).",
+      "reuse": "Unassigned. The rock cycle belongs in Act III-IV Earth-science packs (hard prerequisite mt_R6YoRXkRxS Properties of materials was previously triaged as unassigned in s7-earth-systems.json). S5 owns the materials topic. The proposed S7 lesson traces a rock through Earth processes.",
       "source": "dist/world/valley.mjs, dist/world/content/valley.json, dist/world/mill.mjs, dist/world/cauldron-core.mjs, dist/mending-shed-content.mjs, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
       "question": "Should mt_NckKLZ3uCE and mt_z7AJZapsJj (draft PR #742) share one unified valley stone-tray and rock-cycle module?"
     },
