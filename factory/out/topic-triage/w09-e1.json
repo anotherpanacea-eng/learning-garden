@@ -1,0 +1,332 @@
+{
+  "order": "TOPIC-TRIAGE-w09-e1",
+  "fleet": "LG-103",
+  "pins": {
+    "main": "97e1a0ce87b039a7d97110b8d0218e3658389365",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "review": "Neon High LG-103 Wave 9 English triage pass (revised after Codex Astra 6.3 review). Candidate homes only. World fit, human-listener/reader writing bounds, and Library prerequisite references kept explicit; hard chains traced against main (97e1a0ce) and open draft PRs #738-#746.",
+  "fit": "0 close reuse, 0 partial fit, 18 unassigned. Family is an authoring suggestion.",
+  "open_questions": [
+    "All 18 Reading Comprehension (E3) topics in w09-e1 are unassigned in /world/ at 97e1a0ce: live bookstall.mjs checks source selection (Photo/Dates/Neither) and ask-around.mjs:54-66 offers an optional discussion of certainty (without checking the learner’s answer), with no live teaching of literary text types, themes/morals, informational text structure, firsthand vs. secondhand accounts, or multi-text synthesis.",
+    "Group reading discussions (mt_thsY1ZesaU), poetry/play aloud performance (mt_gR5_n99Ntt), and peer book recommendations (mt_0MfpLj0Uhb) require a human listener or peer/family partner rather than solo software grading.",
+    "Firsthand vs. secondhand accounts (mt_j32D5DZX7x), combining texts (mt_8FwtdJzeDh), and informational text structure (mt_oVwNnjYPUY) pair directly with Lucie’s Paris archive and H1/H2 historical source cards in Act III-IV."
+  ],
+  "rows": [
+    {
+      "topic_id": "mt_gZIo5oiBMt",
+      "name": "Different Types of Texts",
+      "place": null,
+      "character": "Lucie and Pip",
+      "family": "E3-I",
+      "fit": 0,
+      "hard": [],
+      "soft": [
+        "mt_mLPEMpYb_R"
+      ],
+      "action": "No suitable walking-world player action: no stop contrasts storybooks, poems, and nonfiction texts or asks the player to name the roles of author and illustrator.",
+      "reuse": "Unassigned. Recognizing text types and author/illustrator roles is absent in /world/.",
+      "source": "dist/world/bookstall.mjs, dist/world/content/bookstall.json, dist/world/ask-around.mjs, dist/world/content/first-page.json, dist/world/loft.mjs, dist/world/content/valley.json, dist/whole-batches-ui.mjs, dist/parcel-packing-ui.mjs, dist/two-windows-ui.mjs, dist/message-ui.mjs, dist/letter-trail-ui.mjs, dist/word-room-content.mjs, dist/writing-revision-content.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could Lucie’s bookstall sort three valley volumes (storybook, poem booklet, field guide) and ask what the author vs. illustrator made?"
+    },
+    {
+      "topic_id": "mt_thsY1ZesaU",
+      "name": "Discussing Texts as a Group",
+      "place": null,
+      "character": "Mira and Lucie",
+      "family": "E3-I",
+      "fit": 0,
+      "hard": [],
+      "soft": [
+        "mt_mB7DVai-Uf",
+        "mt_mLPEMpYb_R"
+      ],
+      "action": "No suitable walking-world player action: no stop facilitates live group book discussion, turn-taking, and listening to peers (requires a real family/peer reading circle).",
+      "reuse": "Unassigned. Group reading discussion belongs in parent/peer-shared reading prompts rather than solo grading.",
+      "source": "dist/world/bookstall.mjs, dist/world/content/bookstall.json, dist/world/ask-around.mjs, dist/world/content/first-page.json, dist/world/loft.mjs, dist/world/content/valley.json, dist/whole-batches-ui.mjs, dist/parcel-packing-ui.mjs, dist/two-windows-ui.mjs, dist/message-ui.mjs, dist/letter-trail-ui.mjs, dist/word-room-content.mjs, dist/writing-revision-content.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could Mira’s Story Loft offer optional \"talk together\" discussion cards for a child and adult to share after a chapter?"
+    },
+    {
+      "topic_id": "mt_gR5_n99Ntt",
+      "name": "Forms of Poetry and Performance",
+      "place": null,
+      "character": "Mira",
+      "family": "E3-III",
+      "fit": 0,
+      "hard": [
+        "mt_V-ldQp56bF"
+      ],
+      "soft": [
+        "mt_YNe6siFTFq"
+      ],
+      "action": "No suitable walking-world player action: loft.mjs arranges stage cues for a puppet show without examining free verse, narrative poetry, or haiku features or rehearsing aloud performance (oral performance requires a human listener).",
+      "reuse": "Unassigned. Poetry forms and aloud performance are absent in /world/ (hard prerequisite mt_V-ldQp56bF is unassigned).",
+      "source": "dist/world/bookstall.mjs, dist/world/content/bookstall.json, dist/world/ask-around.mjs, dist/world/content/first-page.json, dist/world/loft.mjs, dist/world/content/valley.json, dist/whole-batches-ui.mjs, dist/parcel-packing-ui.mjs, dist/two-windows-ui.mjs, dist/message-ui.mjs, dist/letter-trail-ui.mjs, dist/word-room-content.mjs, dist/writing-revision-content.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could Mira’s Story Loft host short haiku and narrative-verse playbills with parent-listened read-aloud cues?"
+    },
+    {
+      "topic_id": "mt_v33BwiyRnd",
+      "name": "Story Lessons and Morals",
+      "place": null,
+      "character": "Lucie and Mira",
+      "family": "E3-II",
+      "fit": 0,
+      "hard": [
+        "mt_zlSoIKPyId"
+      ],
+      "soft": [
+        "mt_E5KC4AnRLW"
+      ],
+      "action": "No suitable walking-world player action: no stop asks the player to determine the central lesson or moral of a story/fable and justify it with textual details.",
+      "reuse": "Unassigned. Determining story lessons and morals from text details is absent in /world/ (hard prerequisite mt_zlSoIKPyId is unassigned).",
+      "source": "dist/world/bookstall.mjs, dist/world/content/bookstall.json, dist/world/ask-around.mjs, dist/world/content/first-page.json, dist/world/loft.mjs, dist/world/content/valley.json, dist/whole-batches-ui.mjs, dist/parcel-packing-ui.mjs, dist/two-windows-ui.mjs, dist/message-ui.mjs, dist/letter-trail-ui.mjs, dist/word-room-content.mjs, dist/writing-revision-content.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could an Act II-III Story Loft fable card ask which detail in the story best supports its lesson?"
+    },
+    {
+      "topic_id": "mt_yHQacItlhf",
+      "name": "Themes and messages",
+      "place": null,
+      "character": "Lucie and Mira",
+      "family": "E3-III",
+      "fit": 0,
+      "hard": [
+        "mt_sSQlLOnAow",
+        "mt_v33BwiyRnd"
+      ],
+      "soft": [
+        "mt_thsY1ZesaU"
+      ],
+      "action": "No suitable walking-world player action: no stop identifies recurring themes (friendship, bravery) or traditional-tale conventions across myths, legends, and fairy stories.",
+      "reuse": "Unassigned. Recurring literary themes and conventions are absent in /world/ (hard prerequisites mt_sSQlLOnAow and mt_v33BwiyRnd are unassigned).",
+      "source": "dist/world/bookstall.mjs, dist/world/content/bookstall.json, dist/world/ask-around.mjs, dist/world/content/first-page.json, dist/world/loft.mjs, dist/world/content/valley.json, dist/whole-batches-ui.mjs, dist/parcel-packing-ui.mjs, dist/two-windows-ui.mjs, dist/message-ui.mjs, dist/letter-trail-ui.mjs, dist/word-room-content.mjs, dist/writing-revision-content.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could Lucie’s storybook shelf compare shared quest or trickster patterns across two short folktales?"
+    },
+    {
+      "topic_id": "mt_w4wKFP3jud",
+      "name": "Connecting Ideas in Texts",
+      "place": null,
+      "character": "Lucie and Dot",
+      "family": "E3-III",
+      "fit": 0,
+      "hard": [
+        "mt_QCWWmDMYZR",
+        "mt_aFvsj35QzC"
+      ],
+      "soft": [
+        "mt_r8XnXwRA6g"
+      ],
+      "action": "No suitable walking-world player action: no stop traces sequence, cause-and-effect, or comparison connections across sentences and paragraphs in an informational text.",
+      "reuse": "Unassigned. Connecting informational ideas and logical links is absent in /world/ (hard prerequisites mt_QCWWmDMYZR and mt_aFvsj35QzC are unassigned).",
+      "source": "dist/world/bookstall.mjs, dist/world/content/bookstall.json, dist/world/ask-around.mjs, dist/world/content/first-page.json, dist/world/loft.mjs, dist/world/content/valley.json, dist/whole-batches-ui.mjs, dist/parcel-packing-ui.mjs, dist/two-windows-ui.mjs, dist/message-ui.mjs, dist/letter-trail-ui.mjs, dist/word-room-content.mjs, dist/writing-revision-content.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could Dot’s marsh field report ask players to link cause-and-effect sentences using sequence and signal words?"
+    },
+    {
+      "topic_id": "mt_H0ajATAlus",
+      "name": "Morals in Fables, Folktales and Myths",
+      "place": null,
+      "character": "Lucie and Mira",
+      "family": "E3-III",
+      "fit": 0,
+      "hard": [
+        "mt_v33BwiyRnd"
+      ],
+      "soft": [
+        "mt_yHQacItlhf"
+      ],
+      "action": "No suitable walking-world player action: no stop explains how specific story details convey a moral across fables, folktales, and myths.",
+      "reuse": "Unassigned. Text-evidenced morals across folktales and myths are absent in /world/ (hard prerequisite mt_v33BwiyRnd is unassigned).",
+      "source": "dist/world/bookstall.mjs, dist/world/content/bookstall.json, dist/world/ask-around.mjs, dist/world/content/first-page.json, dist/world/loft.mjs, dist/world/content/valley.json, dist/whole-batches-ui.mjs, dist/parcel-packing-ui.mjs, dist/two-windows-ui.mjs, dist/message-ui.mjs, dist/letter-trail-ui.mjs, dist/word-room-content.mjs, dist/writing-revision-content.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could pairing an Aesop fable with a world folktale at the bookstall highlight how key actions reveal the moral?"
+    },
+    {
+      "topic_id": "mt_ujwtRoYJ34",
+      "name": "Structural terminology",
+      "place": null,
+      "character": "Lucie and Mira",
+      "family": "E3-III",
+      "fit": 0,
+      "hard": [
+        "mt_gZIo5oiBMt"
+      ],
+      "soft": [
+        "mt_aVZJhPbc_1"
+      ],
+      "action": "No suitable walking-world player action: no stop teaches literary structural terms (chapter, scene, stanza) or how successive sections build on earlier ones.",
+      "reuse": "Unassigned. Literary structural terminology is absent in /world/ (hard prerequisite mt_gZIo5oiBMt is unassigned).",
+      "source": "dist/world/bookstall.mjs, dist/world/content/bookstall.json, dist/world/ask-around.mjs, dist/world/content/first-page.json, dist/world/loft.mjs, dist/world/content/valley.json, dist/whole-batches-ui.mjs, dist/parcel-packing-ui.mjs, dist/two-windows-ui.mjs, dist/message-ui.mjs, dist/letter-trail-ui.mjs, dist/word-room-content.mjs, dist/writing-revision-content.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could Lucie’s binding bench label chapters, scenes, and stanzas and ask what a second stanza adds to the first?"
+    },
+    {
+      "topic_id": "mt_8FwtdJzeDh",
+      "name": "Combining information from texts",
+      "place": null,
+      "character": "Lucie",
+      "family": "E3-III",
+      "fit": 0,
+      "hard": [
+        "mt_w4wKFP3jud"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: bookstall.mjs picks which single source (Photo or Dates) answers a question without integrating information from two texts on the same topic to speak or write knowledgeably.",
+      "reuse": "Unassigned. Integrating information across two texts is absent in /world/ (hard prerequisite mt_w4wKFP3jud is unassigned).",
+      "source": "dist/world/bookstall.mjs, dist/world/content/bookstall.json, dist/world/ask-around.mjs, dist/world/content/first-page.json, dist/world/loft.mjs, dist/world/content/valley.json, dist/whole-batches-ui.mjs, dist/parcel-packing-ui.mjs, dist/two-windows-ui.mjs, dist/message-ui.mjs, dist/letter-trail-ui.mjs, dist/word-room-content.mjs, dist/writing-revision-content.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could an Act III-IV archive card combine one valley letter and one river-gauge note to answer a two-part question?"
+    },
+    {
+      "topic_id": "mt_ZanQuV90qi",
+      "name": "Cultural Allusions and Word Meaning",
+      "place": null,
+      "character": "Lucie",
+      "family": "E3-IV",
+      "fit": 0,
+      "hard": [
+        "mt_fL1Xz8ostr"
+      ],
+      "soft": [
+        "mt_SUOhjmRqv9"
+      ],
+      "action": "No suitable walking-world player action: no stop interprets literary vocabulary or mythological/cultural allusions (e.g. Herculean, Achilles’ heel) in context.",
+      "reuse": "Unassigned. Cultural allusions and literary word meaning fit Act IV Paris archive / Library reading (hard prerequisite mt_fL1Xz8ostr is unassigned).",
+      "source": "dist/world/bookstall.mjs, dist/world/content/bookstall.json, dist/world/ask-around.mjs, dist/world/content/first-page.json, dist/world/loft.mjs, dist/world/content/valley.json, dist/whole-batches-ui.mjs, dist/parcel-packing-ui.mjs, dist/two-windows-ui.mjs, dist/message-ui.mjs, dist/letter-trail-ui.mjs, dist/word-room-content.mjs, dist/writing-revision-content.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could Lucie’s myth-and-history postcards connect allusions like \"Achilles’ heel\" back to H2 Greek myth cards?"
+    },
+    {
+      "topic_id": "mt_nKS_vCYrg3",
+      "name": "Explaining Events & Ideas",
+      "place": null,
+      "character": "Lucie and Dot",
+      "family": "E3-IV",
+      "fit": 0,
+      "hard": [
+        "mt_w4wKFP3jud"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop asks the player to explain historical or scientific events and procedures using specific textual evidence on causes and steps.",
+      "reuse": "Unassigned. Explaining informational events and procedures with evidence is absent in /world/ (hard prerequisite mt_w4wKFP3jud is unassigned).",
+      "source": "dist/world/bookstall.mjs, dist/world/content/bookstall.json, dist/world/ask-around.mjs, dist/world/content/first-page.json, dist/world/loft.mjs, dist/world/content/valley.json, dist/whole-batches-ui.mjs, dist/parcel-packing-ui.mjs, dist/two-windows-ui.mjs, dist/message-ui.mjs, dist/letter-trail-ui.mjs, dist/word-room-content.mjs, dist/writing-revision-content.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could an Act IV science or history dossier ask players to cite the exact sentence explaining why a mechanism worked?"
+    },
+    {
+      "topic_id": "mt_A0htaNaK7b",
+      "name": "Finding Theme and Summarising",
+      "place": null,
+      "character": "Lucie",
+      "family": "E3-IV",
+      "fit": 0,
+      "hard": [
+        "mt_H0ajATAlus"
+      ],
+      "soft": [
+        "mt_sMAcZW6vWM"
+      ],
+      "action": "No suitable walking-world player action: no stop determines a text’s theme from details and composes an objective summary free of personal opinion.",
+      "reuse": "Unassigned. Objective literary summarizing and theme finding belong in Act IV Library reading (hard prerequisite mt_H0ajATAlus is unassigned).",
+      "source": "dist/world/bookstall.mjs, dist/world/content/bookstall.json, dist/world/ask-around.mjs, dist/world/content/first-page.json, dist/world/loft.mjs, dist/world/content/valley.json, dist/whole-batches-ui.mjs, dist/parcel-packing-ui.mjs, dist/two-windows-ui.mjs, dist/message-ui.mjs, dist/letter-trail-ui.mjs, dist/word-room-content.mjs, dist/writing-revision-content.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could a bookstall summary-card check ask players to weed out personal opinions from an objective three-line summary?"
+    },
+    {
+      "topic_id": "mt_j32D5DZX7x",
+      "name": "Firsthand and Secondhand Accounts",
+      "place": null,
+      "character": "Lucie",
+      "family": "E3-IV",
+      "fit": 0,
+      "hard": [
+        "mt_OltpfaX7l6"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop compares a firsthand account (diary, letter) with a secondhand account (biography, report) of the same event.",
+      "reuse": "Unassigned. Firsthand vs. secondhand account comparison fits Act IV Paris archive / H1 inquiry (hard prerequisite mt_OltpfaX7l6 is unassigned).",
+      "source": "dist/world/bookstall.mjs, dist/world/content/bookstall.json, dist/world/ask-around.mjs, dist/world/content/first-page.json, dist/world/loft.mjs, dist/world/content/valley.json, dist/whole-batches-ui.mjs, dist/parcel-packing-ui.mjs, dist/two-windows-ui.mjs, dist/message-ui.mjs, dist/letter-trail-ui.mjs, dist/word-room-content.mjs, dist/writing-revision-content.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could pairing a traveler’s own storm diary with a later newspaper report introduce firsthand vs. secondhand accounts in Act IV?"
+    },
+    {
+      "topic_id": "mt_Eehl12cSnN",
+      "name": "In-Depth Character and Setting Analysis",
+      "place": null,
+      "character": "Lucie and Mira",
+      "family": "E3-IV",
+      "fit": 0,
+      "hard": [
+        "mt_KmPZ5diLEP"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop guides in-depth analysis of a character, setting, or event using specific thoughts, words, actions, and interactions from a text.",
+      "reuse": "Unassigned. In-depth character and setting analysis fits Act IV Library reading (hard prerequisite mt_KmPZ5diLEP is unassigned).",
+      "source": "dist/world/bookstall.mjs, dist/world/content/bookstall.json, dist/world/ask-around.mjs, dist/world/content/first-page.json, dist/world/loft.mjs, dist/world/content/valley.json, dist/whole-batches-ui.mjs, dist/parcel-packing-ui.mjs, dist/two-windows-ui.mjs, dist/message-ui.mjs, dist/letter-trail-ui.mjs, dist/word-room-content.mjs, dist/writing-revision-content.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could an Act IV Story Loft character-dossier trace how a character’s words and actions reveal their hidden goal?"
+    },
+    {
+      "topic_id": "mt_KbCCmLmxYN",
+      "name": "Interpreting visual information in texts",
+      "place": null,
+      "character": "Dot and Lucie",
+      "family": "E3-IV",
+      "fit": 0,
+      "hard": [
+        "mt_OlhMP7ShFT"
+      ],
+      "soft": [
+        "mt_H6LlpWgEYS"
+      ],
+      "action": "No suitable walking-world player action: garden-book.mjs lets players switch observation schedules and compare resulting maxima without interpreting embedded charts, diagrams, timelines, or animations alongside informational text to explain how visuals extend prose.",
+      "reuse": "Unassigned in /world/. Interpreting embedded visual/quantitative text features is absent in /world/ (hard prerequisite mt_OlhMP7ShFT holds Library scoped-practice references at #cafe/batches and #post/packing).",
+      "source": "dist/world/bookstall.mjs, dist/world/content/bookstall.json, dist/world/ask-around.mjs, dist/world/content/first-page.json, dist/world/loft.mjs, dist/world/content/valley.json, dist/whole-batches-ui.mjs, dist/parcel-packing-ui.mjs, dist/two-windows-ui.mjs, dist/message-ui.mjs, dist/letter-trail-ui.mjs, dist/word-room-content.mjs, dist/writing-revision-content.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could pairing a valley timeline or weather diagram with a short article ask what the visual adds to the prose?"
+    },
+    {
+      "topic_id": "mt_4IxR66uGLc",
+      "name": "Poems, Drama & Prose",
+      "place": null,
+      "character": "Mira and Lucie",
+      "family": "E3-IV",
+      "fit": 0,
+      "hard": [
+        "mt_gR5_n99Ntt",
+        "mt_ujwtRoYJ34"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop compares structural conventions across poems (verse, meter), drama (cast, stage directions, dialogue), and prose (chapters, paragraphs).",
+      "reuse": "Unassigned. Comparing poetry, drama, and prose structures fits Act IV Story Loft / Library (hard prerequisites mt_gR5_n99Ntt and mt_ujwtRoYJ34 are unassigned).",
+      "source": "dist/world/bookstall.mjs, dist/world/content/bookstall.json, dist/world/ask-around.mjs, dist/world/content/first-page.json, dist/world/loft.mjs, dist/world/content/valley.json, dist/whole-batches-ui.mjs, dist/parcel-packing-ui.mjs, dist/two-windows-ui.mjs, dist/message-ui.mjs, dist/letter-trail-ui.mjs, dist/word-room-content.mjs, dist/writing-revision-content.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could Mira’s Story Loft show the exact same valley moment written as a poem, a play script, and a story paragraph?"
+    },
+    {
+      "topic_id": "mt_0MfpLj0Uhb",
+      "name": "Recommending Books",
+      "place": null,
+      "character": "Lucie",
+      "family": "E3-IV",
+      "fit": 0,
+      "hard": [
+        "mt_yHQacItlhf"
+      ],
+      "soft": [
+        "mt_mLPEMpYb_R",
+        "mt_v5yDTWEiyQ"
+      ],
+      "action": "No suitable walking-world player action: no stop invites the player to recommend real books to peers with reasoned arguments (belongs in family/peer reading life).",
+      "reuse": "Unassigned. Book recommendation and reasoned peer sharing sit outside solo walking-world toys (hard prerequisite mt_yHQacItlhf is unassigned).",
+      "source": "dist/world/bookstall.mjs, dist/world/content/bookstall.json, dist/world/ask-around.mjs, dist/world/content/first-page.json, dist/world/loft.mjs, dist/world/content/valley.json, dist/whole-batches-ui.mjs, dist/parcel-packing-ui.mjs, dist/two-windows-ui.mjs, dist/message-ui.mjs, dist/letter-trail-ui.mjs, dist/word-room-content.mjs, dist/writing-revision-content.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could Lucie’s bookstall keep an optional printable/family reading-shelf card where kids jot a book recommendation for someone else?"
+    },
+    {
+      "topic_id": "mt_oVwNnjYPUY",
+      "name": "Structure of information texts",
+      "place": null,
+      "character": "Lucie",
+      "family": "E3-IV",
+      "fit": 0,
+      "hard": [
+        "mt_ujwtRoYJ34"
+      ],
+      "soft": [
+        "mt_w4wKFP3jud"
+      ],
+      "action": "No suitable walking-world player action: no stop identifies informational text structures (chronology, comparison, cause/effect, problem/solution) and explains how structure conveys ideas.",
+      "reuse": "Unassigned. Informational text-structure analysis belongs in Act IV Library reading (hard prerequisite mt_ujwtRoYJ34 is unassigned).",
+      "source": "dist/world/bookstall.mjs, dist/world/content/bookstall.json, dist/world/ask-around.mjs, dist/world/content/first-page.json, dist/world/loft.mjs, dist/world/content/valley.json, dist/whole-batches-ui.mjs, dist/parcel-packing-ui.mjs, dist/two-windows-ui.mjs, dist/message-ui.mjs, dist/letter-trail-ui.mjs, dist/word-room-content.mjs, dist/writing-revision-content.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could an archive sorting bench classify four short valley pamphlets into timeline, compare, cause/effect, and problem/solution?"
+    }
+  ]
+}

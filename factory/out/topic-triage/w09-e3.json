@@ -1,0 +1,289 @@
+{
+  "order": "TOPIC-TRIAGE-w09-e3",
+  "fleet": "LG-103",
+  "pins": {
+    "main": "97e1a0ce87b039a7d97110b8d0218e3658389365",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "review": "Neon High LG-103 Wave 9 English triage pass (revised after Codex Astra 6.3 review). Candidate homes only. World fit, human-listener/reader writing bounds, and Library prerequisite references kept explicit; hard chains traced against main (97e1a0ce) and open draft PRs #738-#746.",
+  "fit": "0 close reuse, 0 partial fit, 16 unassigned. Family is an authoring suggestion.",
+  "open_questions": [
+    "All 16 Vocabulary (E2, per docs/six-act-strands.md:31) topics in w09-e3 are unassigned in /world/ at 97e1a0ce: Library #words already exists behind the Library door for scoped prefix/suffix exploration, while live walking-world stops do not teach shades of meaning, word sorting, root families, idioms, similes/metaphors, thesaurus use, or register.",
+    "Using acquired vocabulary in original speech and writing (mt_NP101Zl-4g, mt_OLwNsTI6C7) requires a human listener/reader for authentic evaluation.",
+    "Dialects & Registers (mt_1ro8W1cZYn) must frame regional varieties and formal/informal registers neutrally and respectfully without caricaturing any dialect."
+  ],
+  "rows": [
+    {
+      "topic_id": "mt_VLu59hpQ4T",
+      "name": "Shades of Meaning",
+      "place": null,
+      "character": "Lucie and Pip",
+      "family": "E2-I",
+      "fit": 0,
+      "hard": [],
+      "soft": [
+        "mt_oL9s_bufDp"
+      ],
+      "action": "No suitable walking-world player action: no stop distinguishes shades of meaning among related verbs (walk/march/tiptoe) or adjectives of intensity (warm/hot/scalding).",
+      "reuse": "Unassigned. Shades-of-meaning word nuance is absent in /world/.",
+      "source": "dist/world/bookstall.mjs, dist/world/content/bookstall.json, dist/world/ask-around.mjs, dist/world/content/first-page.json, dist/world/loft.mjs, dist/world/content/valley.json, dist/whole-batches-ui.mjs, dist/parcel-packing-ui.mjs, dist/two-windows-ui.mjs, dist/message-ui.mjs, dist/letter-trail-ui.mjs, dist/word-room-content.mjs, dist/writing-revision-content.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could a Story Loft word-ladder order \"whisper -> speak -> shout\" or \"cool -> chilly -> freezing\" by intensity?"
+    },
+    {
+      "topic_id": "mt_oL9s_bufDp",
+      "name": "Sorting & Categorising Words",
+      "place": null,
+      "character": "Pip and Lucie",
+      "family": "E2-I",
+      "fit": 0,
+      "hard": [],
+      "soft": [
+        "mt_dmNvjroCPT"
+      ],
+      "action": "No suitable walking-world player action: no stop sorts objects/words into conceptual categories or matches common verb/adjective opposites (antonyms).",
+      "reuse": "Unassigned. Conceptual word sorting and early antonyms are absent in /world/.",
+      "source": "dist/world/bookstall.mjs, dist/world/content/bookstall.json, dist/world/ask-around.mjs, dist/world/content/first-page.json, dist/world/loft.mjs, dist/world/content/valley.json, dist/whole-batches-ui.mjs, dist/parcel-packing-ui.mjs, dist/two-windows-ui.mjs, dist/message-ui.mjs, dist/letter-trail-ui.mjs, dist/word-room-content.mjs, dist/writing-revision-content.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could a valley market shelf sort word cards into foods, tools, and weather while pairing simple opposites?"
+    },
+    {
+      "topic_id": "mt_NP101Zl-4g",
+      "name": "Using New Vocabulary",
+      "place": null,
+      "character": "Pip and Lucie",
+      "family": "E2-I",
+      "fit": 0,
+      "hard": [],
+      "soft": [
+        "mt_6-MYToNZ39"
+      ],
+      "action": "No suitable walking-world player action: no stop checks using newly learned conversation or read-aloud vocabulary in the child’s own speech and writing (requires a human listener/reader).",
+      "reuse": "Unassigned. Authentic spoken/written vocabulary transfer needs parent/adult conversation.",
+      "source": "dist/world/bookstall.mjs, dist/world/content/bookstall.json, dist/world/ask-around.mjs, dist/world/content/first-page.json, dist/world/loft.mjs, dist/world/content/valley.json, dist/whole-batches-ui.mjs, dist/parcel-packing-ui.mjs, dist/two-windows-ui.mjs, dist/message-ui.mjs, dist/letter-trail-ui.mjs, dist/word-room-content.mjs, dist/writing-revision-content.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could optional end-of-chapter \"word of the walk\" prompts invite kids to use a new word aloud with a family member?"
+    },
+    {
+      "topic_id": "mt_aw0PldeT_L",
+      "name": "Word Parts as Clues",
+      "place": null,
+      "character": "Lucie and Pip",
+      "family": "E2-I",
+      "fit": 0,
+      "hard": [],
+      "soft": [
+        "mt_6-MYToNZ39"
+      ],
+      "action": "No suitable walking-world player action: no stop in /world/ uses -ed, -s, un-, or -er as clues to infer the meaning of unfamiliar words.",
+      "reuse": "Unassigned. Using basic affixes as meaning clues is absent in /world/.",
+      "source": "dist/world/bookstall.mjs, dist/world/content/bookstall.json, dist/world/ask-around.mjs, dist/world/content/first-page.json, dist/world/loft.mjs, dist/world/content/valley.json, dist/whole-batches-ui.mjs, dist/parcel-packing-ui.mjs, dist/two-windows-ui.mjs, dist/message-ui.mjs, dist/letter-trail-ui.mjs, dist/word-room-content.mjs, dist/writing-revision-content.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could a post-office label puzzle ask what \"repack\" or \"untie\" means by spotting the prefix and root?"
+    },
+    {
+      "topic_id": "mt_f_dMmvzxwo",
+      "name": "Defining Words",
+      "place": null,
+      "character": "Lucie and Dot",
+      "family": "E2-I",
+      "fit": 0,
+      "hard": [
+        "mt_oL9s_bufDp"
+      ],
+      "soft": [
+        "mt_6-MYToNZ39"
+      ],
+      "action": "No suitable walking-world player action: no stop defines words by category plus key attributes (e.g. \"a duck is a bird that swims\").",
+      "reuse": "Unassigned. Category-plus-attribute word defining is absent in /world/ (hard prerequisite mt_oL9s_bufDp is unassigned).",
+      "source": "dist/world/bookstall.mjs, dist/world/content/bookstall.json, dist/world/ask-around.mjs, dist/world/content/first-page.json, dist/world/loft.mjs, dist/world/content/valley.json, dist/whole-batches-ui.mjs, dist/parcel-packing-ui.mjs, dist/two-windows-ui.mjs, dist/message-ui.mjs, dist/letter-trail-ui.mjs, dist/word-room-content.mjs, dist/writing-revision-content.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could Dot’s valley field-guide cards build definitions from [category] + [defining trait] tiles?"
+    },
+    {
+      "topic_id": "mt_UEe3MC5RZc",
+      "name": "Root Words & Inflections",
+      "place": null,
+      "character": "Lucie",
+      "family": "E2-II",
+      "fit": 0,
+      "hard": [
+        "mt_aw0PldeT_L"
+      ],
+      "soft": [
+        "mt_FYK8m6eHQm"
+      ],
+      "action": "No suitable walking-world player action: no stop identifies root words and inflectional forms (look/looks/looked/looking) or how suffixes form nouns and adjectives.",
+      "reuse": "Unassigned. Root words and derivational/inflectional clues are absent in /world/ (hard prerequisite mt_aw0PldeT_L is unassigned).",
+      "source": "dist/world/bookstall.mjs, dist/world/content/bookstall.json, dist/world/ask-around.mjs, dist/world/content/first-page.json, dist/world/loft.mjs, dist/world/content/valley.json, dist/whole-batches-ui.mjs, dist/parcel-packing-ui.mjs, dist/two-windows-ui.mjs, dist/message-ui.mjs, dist/letter-trail-ui.mjs, dist/word-room-content.mjs, dist/writing-revision-content.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could Lucie’s word-bench group \"help / helper / helpful / helpless\" around one shared root tile?"
+    },
+    {
+      "topic_id": "mt_p1imGSFgJT",
+      "name": "Word Families and Root Words",
+      "place": null,
+      "character": "Lucie",
+      "family": "E2-III",
+      "fit": 0,
+      "hard": [
+        "mt_UEe3MC5RZc"
+      ],
+      "soft": [
+        "mt_aw0PldeT_L"
+      ],
+      "action": "No suitable walking-world player action: no stop explores larger morphological word families linked in form and meaning (e.g. solve -> solution, dissolve, insoluble).",
+      "reuse": "Unassigned. Morphological word families fit Act III Library #words (hard prerequisite mt_UEe3MC5RZc is unassigned).",
+      "source": "dist/world/bookstall.mjs, dist/world/content/bookstall.json, dist/world/ask-around.mjs, dist/world/content/first-page.json, dist/world/loft.mjs, dist/world/content/valley.json, dist/whole-batches-ui.mjs, dist/parcel-packing-ui.mjs, dist/two-windows-ui.mjs, dist/message-ui.mjs, dist/letter-trail-ui.mjs, dist/word-room-content.mjs, dist/writing-revision-content.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could a word-family tree in Library #words connect valley science terms like \"solve\", \"solution\", and \"dissolve\"?"
+    },
+    {
+      "topic_id": "mt_SUOhjmRqv9",
+      "name": "Literal vs Figurative Language",
+      "place": null,
+      "character": "Mira and Lucie",
+      "family": "E2-III",
+      "fit": 0,
+      "hard": [
+        "mt_fL1Xz8ostr"
+      ],
+      "soft": [
+        "mt_VLu59hpQ4T"
+      ],
+      "action": "No suitable walking-world player action: no stop distinguishes literal from nonliteral/figurative phrasing in context.",
+      "reuse": "Unassigned. Literal vs. figurative language contrast is absent in /world/ (hard prerequisite mt_fL1Xz8ostr is unassigned).",
+      "source": "dist/world/bookstall.mjs, dist/world/content/bookstall.json, dist/world/ask-around.mjs, dist/world/content/first-page.json, dist/world/loft.mjs, dist/world/content/valley.json, dist/whole-batches-ui.mjs, dist/parcel-packing-ui.mjs, dist/two-windows-ui.mjs, dist/message-ui.mjs, dist/letter-trail-ui.mjs, dist/word-room-content.mjs, dist/writing-revision-content.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could pairing a literal illustration with a figurative expression (\"raining cats and dogs\") clarify nonliteral language?"
+    },
+    {
+      "topic_id": "mt_E5YbLvMgLL",
+      "name": "Antonyms & Synonyms",
+      "place": null,
+      "character": "Lucie",
+      "family": "E2-III",
+      "fit": 0,
+      "hard": [
+        "mt_VLu59hpQ4T"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop uses synonym and antonym relationships to refine word precision.",
+      "reuse": "Unassigned. Synonyms and antonyms for precision are absent in /world/ (hard prerequisite mt_VLu59hpQ4T is unassigned).",
+      "source": "dist/world/bookstall.mjs, dist/world/content/bookstall.json, dist/world/ask-around.mjs, dist/world/content/first-page.json, dist/world/loft.mjs, dist/world/content/valley.json, dist/whole-batches-ui.mjs, dist/parcel-packing-ui.mjs, dist/two-windows-ui.mjs, dist/message-ui.mjs, dist/letter-trail-ui.mjs, dist/word-room-content.mjs, dist/writing-revision-content.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could a bookstall editing slip swap vague words like \"nice\" or \"big\" for sharper synonyms or antonyms in context?"
+    },
+    {
+      "topic_id": "mt_x_Lg4RASVU",
+      "name": "Greek and Latin Roots for Word Meaning",
+      "place": null,
+      "character": "Lucie",
+      "family": "E2-IV",
+      "fit": 0,
+      "hard": [
+        "mt_p1imGSFgJT"
+      ],
+      "soft": [
+        "mt_T6nrrf2K43"
+      ],
+      "action": "No suitable walking-world player action: no stop uses Greek and Latin roots and affixes (bio-, geo-, tele-, -graph, -scope) to deduce unfamiliar word meanings.",
+      "reuse": "Unassigned. Greek and Latin roots belong in Act IV Paris archive / Library #words (hard prerequisite mt_p1imGSFgJT is unassigned).",
+      "source": "dist/world/bookstall.mjs, dist/world/content/bookstall.json, dist/world/ask-around.mjs, dist/world/content/first-page.json, dist/world/loft.mjs, dist/world/content/valley.json, dist/whole-batches-ui.mjs, dist/parcel-packing-ui.mjs, dist/two-windows-ui.mjs, dist/message-ui.mjs, dist/letter-trail-ui.mjs, dist/word-room-content.mjs, dist/writing-revision-content.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could Lucie’s Paris archive build a Greek-and-Latin root deck linking science words (\"thermometer\", \"telescope\", \"biography\")?"
+    },
+    {
+      "topic_id": "mt_IoGOSAQ8bz",
+      "name": "Idioms & Proverbs",
+      "place": null,
+      "character": "Lucie and Mira",
+      "family": "E2-IV",
+      "fit": 0,
+      "hard": [
+        "mt_SUOhjmRqv9"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop interprets common idioms, adages, and proverbs in context.",
+      "reuse": "Unassigned. Idioms, adages, and proverbs fit Act IV Library / Story Loft reading (hard prerequisite mt_SUOhjmRqv9 is unassigned).",
+      "source": "dist/world/bookstall.mjs, dist/world/content/bookstall.json, dist/world/ask-around.mjs, dist/world/content/first-page.json, dist/world/loft.mjs, dist/world/content/valley.json, dist/whole-batches-ui.mjs, dist/parcel-packing-ui.mjs, dist/two-windows-ui.mjs, dist/message-ui.mjs, dist/letter-trail-ui.mjs, dist/word-room-content.mjs, dist/writing-revision-content.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could an Act IV proverb postcard match sayings like \"a stitch in time saves nine\" to real valley situations?"
+    },
+    {
+      "topic_id": "mt_hJW7hVflm3",
+      "name": "Similes & Metaphors",
+      "place": null,
+      "character": "Mira and Lucie",
+      "family": "E2-IV",
+      "fit": 0,
+      "hard": [
+        "mt_SUOhjmRqv9"
+      ],
+      "soft": [
+        "mt_fL1Xz8ostr"
+      ],
+      "action": "No suitable walking-world player action: no stop identifies similes (\"like/as\") and metaphors or explains the imagery they create.",
+      "reuse": "Unassigned. Similes and metaphors fit Act IV Story Loft / Library reading (hard prerequisite mt_SUOhjmRqv9 is unassigned).",
+      "source": "dist/world/bookstall.mjs, dist/world/content/bookstall.json, dist/world/ask-around.mjs, dist/world/content/first-page.json, dist/world/loft.mjs, dist/world/content/valley.json, dist/whole-batches-ui.mjs, dist/parcel-packing-ui.mjs, dist/two-windows-ui.mjs, dist/message-ui.mjs, dist/letter-trail-ui.mjs, dist/word-room-content.mjs, dist/writing-revision-content.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could a valley nature-journal prompt distinguish similes from metaphors describing the autumn river and storm?"
+    },
+    {
+      "topic_id": "mt_1ro8W1cZYn",
+      "name": "Dialects & Registers",
+      "place": null,
+      "character": "Lucie",
+      "family": "E2-V",
+      "fit": 0,
+      "hard": [
+        "mt_86DyHo9zO3"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop compares dialects and formal vs. informal registers across stories, dramas, and poems.",
+      "reuse": "Unassigned. Dialects and registers belong in Act V Paris archive / Library reading (hard prerequisite mt_86DyHo9zO3 is unassigned; keep regional varieties respectful and non-stereotyped).",
+      "source": "dist/world/bookstall.mjs, dist/world/content/bookstall.json, dist/world/ask-around.mjs, dist/world/content/first-page.json, dist/world/loft.mjs, dist/world/content/valley.json, dist/whole-batches-ui.mjs, dist/parcel-packing-ui.mjs, dist/two-windows-ui.mjs, dist/message-ui.mjs, dist/letter-trail-ui.mjs, dist/word-room-content.mjs, dist/writing-revision-content.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could comparing a casual postcard to Pip with a formal town-council notice teach register shifts neutrally?"
+    },
+    {
+      "topic_id": "mt_saW7PxtPxw",
+      "name": "Using a Thesaurus to Choose Words",
+      "place": null,
+      "character": "Lucie",
+      "family": "E2-IV",
+      "fit": 0,
+      "hard": [
+        "mt_E5YbLvMgLL"
+      ],
+      "soft": [
+        "mt_6W5zzDIGZH"
+      ],
+      "action": "No suitable walking-world player action: no stop teaches using a thesaurus and filtering synonym suggestions by context, connotation, and register.",
+      "reuse": "Unassigned. Context-aware thesaurus use belongs in Act IV-V Library editing (hard prerequisite mt_E5YbLvMgLL is unassigned).",
+      "source": "dist/world/bookstall.mjs, dist/world/content/bookstall.json, dist/world/ask-around.mjs, dist/world/content/first-page.json, dist/world/loft.mjs, dist/world/content/valley.json, dist/whole-batches-ui.mjs, dist/parcel-packing-ui.mjs, dist/two-windows-ui.mjs, dist/message-ui.mjs, dist/letter-trail-ui.mjs, dist/word-room-content.mjs, dist/writing-revision-content.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could a thesaurus-trap puzzle show why swapping \"thin\" for \"skeletal\" or \"slender\" changes tone completely?"
+    },
+    {
+      "topic_id": "mt_WZnwITSWr8",
+      "name": "Vocabulary Strategies",
+      "place": null,
+      "character": "Lucie",
+      "family": "E2-V",
+      "fit": 0,
+      "hard": [
+        "mt_saW7PxtPxw",
+        "mt_y8sicbhMci"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop combines context clues, Greek/Latin roots, and reference lookups to determine and verify multiple-meaning words.",
+      "reuse": "Unassigned. Integrated vocabulary strategies belong in Act V-VI Library / Paris archive reading (hard prerequisites mt_saW7PxtPxw and mt_y8sicbhMci are unassigned).",
+      "source": "dist/world/bookstall.mjs, dist/world/content/bookstall.json, dist/world/ask-around.mjs, dist/world/content/first-page.json, dist/world/loft.mjs, dist/world/content/valley.json, dist/whole-batches-ui.mjs, dist/parcel-packing-ui.mjs, dist/two-windows-ui.mjs, dist/message-ui.mjs, dist/letter-trail-ui.mjs, dist/word-room-content.mjs, dist/writing-revision-content.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could an Act V archive reading desk ask players to predict an unfamiliar word from context and roots before checking the glossary?"
+    },
+    {
+      "topic_id": "mt_OLwNsTI6C7",
+      "name": "Academic Vocabulary",
+      "place": null,
+      "character": "Lucie",
+      "family": "E2-VI",
+      "fit": 0,
+      "hard": [
+        "mt_WZnwITSWr8",
+        "mt_h3vmvQW5Wa"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop develops and assesses deploying general academic and domain-specific vocabulary accurately in speech and writing (needs human feedback).",
+      "reuse": "Unassigned. Academic vocabulary deployment belongs in Act VI cross-curricular Library essays and talks (hard prerequisites mt_WZnwITSWr8 and mt_h3vmvQW5Wa are unassigned).",
+      "source": "dist/world/bookstall.mjs, dist/world/content/bookstall.json, dist/world/ask-around.mjs, dist/world/content/first-page.json, dist/world/loft.mjs, dist/world/content/valley.json, dist/whole-batches-ui.mjs, dist/parcel-packing-ui.mjs, dist/two-windows-ui.mjs, dist/message-ui.mjs, dist/letter-trail-ui.mjs, dist/word-room-content.mjs, dist/writing-revision-content.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Should Act VI academic vocabulary live across science, history, and civics archive dossiers rather than standalone word drills?"
+    }
+  ]
+}
