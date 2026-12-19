@@ -1,186 +1,76 @@
-# 694 · Listen to the gap (storm-window flash distance and controlled two-saucer farm return)
+# 694 · Listen to the gap
 
-Fleet custody [#2130](https://github.com/anotherpanacea-eng/fleet-coordination/issues/2130) · Draft slice specification for independent review and mandatory NOAA/NWS safety/source audit before any build. **This PR changes no runtime, save, atlas, art, or deployment file.** Game `main` `9a0aa5de209cbc25a5e090ffe04ae2a4ea252db3`, Marble `96a7933754af672e1bfdbf7ecb05c325860c6e0d`.
+[Custody #2130](https://github.com/anotherpanacea-eng/fleet-coordination/issues/2130) · Design for an optional Act I encounter. **The build and final player copy are on hold for §6.** This change adds no gameplay, save fields, art or curriculum credit.
 
-Builds on [spec 693](693-storm-film-pilot.md), [spec 666](666-learning-in-the-world.md), [spec 620](620-world-core-split.md), and the weather-and-storms triage analysis in draft [PR #734](https://github.com/anotherpanacea-eng/learning-garden/pull/734).
+## 1. Dot's question
 
----
+In [the storm film](693-storm-film-pilot.md), Dot counts from the flash to the rumble. Did a longer wait mean the next wait had to be longer too? Let the player try a guess, see how it worked out and find out what two counts alone can tell them.
 
-## 1. Story placement and the scene
+In [the Keeper story](120-keeper-of-the-ways.md), the opening on Page 1 gives us a place to do this without sending anybody on a new errand. Offer **Listen to the gap** beside Ember's song. Keep the song immediately playable. No film, sound, timed response, prior visit or answer is required. Leaving the activity never blocks the story, a destination or a song.
 
-- **Act & story placement:**
-  - **Primary encounter — Act I, Page 1 (*The night the dragons ran*):** Optional side strip beside Ember’s three-pitch call-and-response (`dist/world/storm-window.mjs`, `dist/world/storm-song.mjs`, `singInRain`). In the arrival storm film (`dist/world/storm-film.mjs` and Spec 693), Dot counts seconds between lightning and thunder (`0.6 s`, `2.0 s`, `3.0 s`), yet the interactive storm window currently offers no weather observation or prediction.
-  - **Paired farm return — Act I/II Farm (`farm`):** Optional side check beside Dot’s kitchen garden beds (`dist/world/garden-book.mjs`, `dist/world/valley.mjs`): **Dot’s two rainwater saucers**.
-  - **Out of scope:** No Act III scenes or gates (Act III remains subject to the owner LG-97 playtest decision).
-- **Zero gating:** Nothing blocks progress. The player can ignore the strip, leave at any moment, or keep playing Ember’s rain song (`singInRain`) untouched.
+At game [97e1a0ce](https://github.com/anotherpanacea-eng/learning-garden/tree/97e1a0ce87b039a7d97110b8d0218e3658389365), `dist/world/storm-film.mjs` has three passive waits of 0.6, 2 and 3 seconds. `first-page.mjs` calls `singInRain` in `storm-song.mjs`, which uses the picture in `storm-window.mjs` and four native song controls. Use a separate practice strip at that window. Its whole beats are new illustrated examples, never a transcript of the film.
 
----
+## 2. The first visit
 
-## 2. What this model can and cannot show
+Follow the [weather study](https://github.com/anotherpanacea-eng/learning-garden/blob/97e1a0ce87b039a7d97110b8d0218e3658389365/factory/out/investigate/neon-weather-storms-20261218.md#L25-L45). Labels here describe the proposed interaction for review. They await the source check in §6.
 
-Stated before any build, following NOAA/NWS thunder physics (`weather.gov/safety/lightning-science-thunder`) and lightning safety guidance (`weather.gov/safety/lightning-tips`):
+1. **Compare.** Give the observer a fixed spot. Each picture represents one flash at one distance. Explain that the light gets to Dot before the sound. In the picture, the farther the sound has to travel, the longer Dot waits. Start each row with a steady **Flash** badge. Reveal one numbered beat per second. Show **Rumble!** with the last number. Keep the two strips and counts in view together. Ask which flash was farther away with choices **A**, **B**, **Same**. Start with A at 1 and B at 3. For a different choice, point to the extra two beats in B's row. Allow a replay, another answer or moving on. Offer optional extra comparisons after step 5 with 3 then 1 and 2 then 2, so no single position or automatic trend works.
+2. **Guess.** With the 1 and 3 still in view, ask for a prediction for C relative to B. Offer **Shorter than 3**, **About 3** or **Longer than 3**. Echo the chosen guess in a short line beside B before the test starts. All three get a turn at the same experiment. Leave the result hidden. The player can also skip the guess and watch.
+3. **Count.** Play C from the beginning. Keep each new numeral visible as the row grows through **1 · 2 · 3 · 4 · 5**. Only now compare five with three. For a shorter guess, show the two extra beats instead of a shorter row. For about the same, align the first three and point out the remaining two. For longer, mark the two extra beats that matched the guess. With no guess, show only the comparison. No score or judgment of the guess.
+4. **Can we be sure?** Ask a separate question about real storms. If the second wait is longer than the first, must the third be longer than the second? Offer **Yes, always** and **No, not for sure**. For “No”, affirm uncertainty. For “Yes”, ask the player to test that rule before explaining the result. A different flash can come from another part of the storm. The comparison concerns individual flashes and does not establish the storm's direction. A successful guess still leaves this question open.
+5. **Try a different ending.** For “Yes”, play a second illustrated example. For “No”, offer it as an optional check. Show **1 → 4 → 2**. The first two waits increased again, then the third dropped from four beats to two. Count all three visibly. The last flash in this example was closer than the second. Return to the question and explain why the next wait is uncertain. Keep both examples available so the player can point to the increase in each and their different endings. A bare 4 → 2 pair would omit the increase the question depends on.
 
-- **What flash-to-thunder intervals can show:** Light reaches an observer almost instantaneously while sound travels much more slowly through air. In the **illustrated single-bolt story model**, comparing two beat-counted intervals shows **which specific flash was farther away** (a longer wait belongs to a farther flash; a shorter wait belongs to a closer flash). In the **real world**, the flash-to-thunder wait estimates distance to the **nearest part of the lightning channel**, because a single lightning channel can extend for miles across the sky.
-- **What two intervals CANNOT prove in the real world:** Two successive lightning flashes can strike from **different parts of a storm** (or along channels at different distances). Two intervals alone do **not** establish the storm’s overall direction of travel or guarantee what the third interval will be. Therefore, **"Can’t tell for sure"** MUST be preserved and affirmed as a legitimate real-world inference alongside testing a prediction within the illustrated story storm.
-- **Forbidden claims and safety boundaries (mandatory):**
-  1. Never state `"1 second = 1 mile"` (sound travels ~343 m/s, roughly 1 mile per 5 seconds, not 1 second).
-  2. Never imply that any beat count signals when it is safe to go outside (lightning can strike miles from rain; counting is never an all-clear timer).
-  3. Never present Pip and Dot’s storybook shelter (barn eaves or upturned terracotta flowerpot in `storm-film.mjs` / Spec 693) as real-world lightning shelter.
-  4. Never encourage children to stand at or observe a real thunderstorm from a **window** (NOAA/NWS explicitly advises staying inside a substantial enclosed building with electricity or plumbing — or a hard-topped metal vehicle with windows rolled up — and staying away from windows during thunderstorms).
-- **Why the Farm return uses two controlled saucers (not raw marsh waterlines):** At Old marsh, water level changes can come from upstream runoff, drainage, or soil seepage. Placing two identical non-porous shallow stone saucers of rainwater side by side on the farm sill — **identical sun, wind, and temperature exposure**, differing **only** by one clear glass lid over the covered saucer, filled to the same starting mark — holds exposure constant and controls out seepage and runoff so the player can attribute the uncovered saucer’s drop to water going back into the air. (Do **not** mix shade with the lid; an uncovered shaded saucer still evaporates.)
+**Show me** uses a spare card. Dot follows the two beats in one row, then four in the other. She lines up their starts, points to the extra two beats and identifies the farther flash in her pair. Back restores the player's phase, rows, guess, feedback and focus on Show me. Leave the answer in the player's own trial to the player.
 
----
+## 3. A different use on a later visit
 
-## 3. Observed at the pin (`9a0aa5de`)
+In a later slice, on a clear visit in the valley (`dist/world/valley.mjs`), let the player locate the farther of two workers by the delay between a visible mallet strike and its **Knock!** caption. Start the count at contact, with a steady **Strike** badge. Hold the viewpoint fixed. Use equally sized pictures, identical swings, equal sound levels if enabled and no distance labels before the choice. Give one worker a one-beat delay and the other four. Swap their order on another round. After the choice, show both strips and reveal their positions in the valley. See whether the player reuses the wait without a storm prompt. No real-time tapping or hearing required. This follow-up needs its own review and remains open to a first-time visitor. No saved flag unlocks it.
 
-- **Storm film (`dist/world/storm-film.mjs:26`):** `FLASHES = [[18, 18.6], [21.5, 23.5], [25, 28]]` (`0.6 s`, `2.0 s`, `3.0 s`), mirrored +18 s in Spec 693 (`36.0/36.6`, `39.5/41.5`, `43.0/46.0`). Passive playback only.
-- **Storm window (`dist/world/storm-window.mjs`, `dist/world/storm-song.mjs`):** Four native buttons (`low`, `middle`, `high`, `ember`) over a `720 × 460` canvas. Zero weather observation or prediction.
-- **Farm & Garden Book (`dist/world/garden-book.mjs`, `dist/world/valley.mjs`):** `farm` already hosts Dot’s kitchen beds and Garden Book; `marsh` logs morning/later waterlines (`round.marsh`). Neither currently models evaporation.
-- **Offline worker (`scripts/build-world-offline.mjs`):** Any future build adds its new module(s) and JSON to the manifest and regenerates `dist/world/offline-worker.js`.
+The farm saucers belong to a separate **Rain & Puddles** proposal. It can compare identical starting marks and exposure with only the clear lid changed. Evaporation never tests the sight-to-sound comparison. No farm controls or saucer logic belong in this build.
 
----
+## 4. What counts as teaching
 
-## 4. Proposed pure core (`dist/world/storm-gap-core.mjs`, planned)
-
-Renderer-free pure module importing nothing outside `*-core.mjs` (Spec 620 §3). No timers, no DOM, no storage. Never throws on invalid input; returns explicit error codes.
-
-```js
-export const MIN_BEATS = 1;
-export const MAX_BEATS = 10;
-export const MIN_FLASH_GAP_MS = 3000; // <= 0.33 Hz; strictly below WCAG 2.3.1 3 Hz threshold
-
-// Fixed integer beat counts (1 beat = 1 second pulse, readable with sound off).
-export const TRIALS = Object.freeze([
-  Object.freeze({id: 'receding', first: 1, second: 3, third: 5}),
-  Object.freeze({id: 'closer',   first: 4, second: 2, third: 1}),
-]);
-
-// fartherFlash(first, second)
-// Valid: integer first, second in [MIN_BEATS, MAX_BEATS]
-// Returns {ok: true, result: 'first' | 'second' | 'same', first, second, diff: Math.abs(first - second)}
-// Invalid (non-integer, NaN, out of [1, 10]): {ok: false, code: 'INVALID_BEATS'}
-export function fartherFlash(first, second) { ... }
-
-// compareReply(trial, choice)
-// Valid: trial with integer first/second/third in [1, 10], choice in {'first', 'second', 'same'}
-// Returns {ok: true, code: 'MATCH_FARTHER' | 'CONTRAST_LONGER' | 'EQUAL_WAIT',
-//          farther: 'first' | 'second' | 'same', first, second, diff}
-// Invalid: {ok: false, code: 'INVALID_TRIAL' | 'INVALID_CHOICE'}
-export function compareReply(trial, choice) { ... }
-
-// predictReply(trial, choice)
-// Valid: trial with integer first/second/third in [1, 10], choice in {'longer', 'shorter', 'cant-tell'}
-// Always affirms 'cant-tell' as a valid real-world inference; compares 'longer'/'shorter'
-// against trial.third relative to trial.second inside the illustrated model only.
-// Returns {ok: true, code: 'REAL_WORLD_UNCERTAIN' | 'MODEL_MATCH' | 'MODEL_CONTRAST',
-//          second, third, delta: third - second}
-// Invalid: {ok: false, code: 'INVALID_TRIAL' | 'INVALID_CHOICE'}
-export function predictReply(trial, choice) { ... }
-
-// canTriggerFlash(lastFlashMs, nowMs)
-// Enforces MIN_FLASH_GAP_MS across short trials, rapid replay clicks, and Show me.
-// Valid: finite numbers with nowMs >= lastFlashMs (or lastFlashMs === null)
-// Returns {ok: true, allowed: boolean, waitMs: number}
-// Invalid (NaN / non-finite / negative clock delta): {ok: false, code: 'INVALID_TIME'}
-export function canTriggerFlash(lastFlashMs, nowMs) { ... }
-
-// saucerAfternoon(condition)
-// Controlled two-saucer farm check: identical non-porous saucers, identical sun + breeze,
-// starting mark 4 of 5. Only variable between open-sun and covered-sun is the clear glass lid.
-// Valid condition: 'open-sun' | 'covered-sun' | 'open-drizzle'
-// Returns {ok: true, code: 'EVAPORATED' | 'TRAPPED_BY_LID' | 'RAIN_ADDED', start: 4, afternoon: 2 | 4 | 5, delta: -2 | 0 | 1}
-// Invalid: {ok: false, code: 'INVALID_CONDITION'}
-export function saucerAfternoon(condition) { ... }
-```
-
-### Renderer-free trace (planned unit test)
-
-| Step | Call | Result | Pedagogical / contract boundary verified |
-| --- | --- | --- | --- |
-| 1 | `fartherFlash(1, 3)` | `{ok: true, result: 'second', first: 1, second: 3, diff: 2}` | Longer beat wait → second flash farther in model |
-| 2 | `fartherFlash(0, 3)` / `fartherFlash(1.5, 3)` | `{ok: false, code: 'INVALID_BEATS'}` | Deterministic invalid-input boundary (`[1, 10]` integers only) |
-| 3 | `compareReply(TRIALS[0], 'first')` | `{ok: true, code: 'CONTRAST_LONGER', farther: 'second', first: 1, second: 3, diff: 2}` | Neutral contrast explaining `3 > 1` (no `"wrong"` or score) |
-| 4 | `predictReply(TRIALS[0], 'cant-tell')` | `{ok: true, code: 'REAL_WORLD_UNCERTAIN', second: 3, third: 5, delta: 2}` | Affirms real-world uncertainty + reveals model Flash 3 (`5`) |
-| 5 | `predictReply(TRIALS[0], 'longer')` | `{ok: true, code: 'MODEL_MATCH', second: 3, third: 5, delta: 2}` | Illustrated model match only; no storm-direction proof or mile claim |
-| 6 | `predictReply(TRIALS[0], 'safe')` | `{ok: false, code: 'INVALID_CHOICE'}` | Rejects unknown prediction choices cleanly |
-| 7 | `canTriggerFlash(1000, 2500)` vs `canTriggerFlash(1000, 4000)` | `{ok: true, allowed: false, waitMs: 1500}` vs `{ok: true, allowed: true, waitMs: 0}` | Enforces `>= 3000 ms` minimum flash spacing across short trials, replay, and `Show me` |
-| 8 | `saucerAfternoon('open-sun')` vs `saucerAfternoon('covered-sun')` | `afternoon: 2` (`EVAPORATED`) vs `afternoon: 4` (`TRAPPED_BY_LID`) | Same non-porous saucer & identical sun/breeze; clear lid isolates evaporation |
-| 9 | `saucerAfternoon('open-drizzle')` / `saucerAfternoon('shaded')` | `afternoon: 5` (`RAIN_ADDED`) / `{ok: false, code: 'INVALID_CONDITION'}` | Rain adds water; unmodeled shaded condition rejected |
-
----
-
-## 5. Demonstration (`Show me`)
-
-**Show me** opens a separate spare card using one neutral pair (`2` beats then `4` beats) that leaves the player’s own trial state and `singInRain` untouched; **Back** restores focus to **Show me**.
-
-1. Flash 1: count `1, 2` → rumble.
-2. Flash 2 (spaced `>= 3000 ms` after Flash 1): count `1, 2, 3, 4` → rumble.
-3. Dot’s planned demonstration line (final child-facing wording **blocked on Section 8 NOAA/NWS audit** before build): explains that the longer count means the second flash was farther away in our picture, and that in a real storm we cannot predict where the next flash will strike — keeping all safety phrasing strictly aligned with audited NOAA/NWS shelter rules (substantial enclosed building with electricity or plumbing, away from windows; never watching a real storm from a window, never counting an all-clear).
-
----
-
-## 6. Host and save boundary
-
-- **First build:** Visit-only, **zero new save fields** (`round.story` untouched). Leaving the storm window or farm drops the trial state cleanly.
-- **No overlap with `singInRain`:** The optional **Listen to the gap** toggle opens below/beside the rain-song frame; toggling back restores `singInRain` without altering the player’s hummed tune.
-
----
-
-## 7. Presentation, sound-off, reduced motion, and photosensitivity
-
-- **Photosensitivity (WCAG 2.3.1 / Spec 693):** **No full-screen flare or rapid strobe.** A lightning cue is a gentle sky-edge tint change gated by `canTriggerFlash` (`MIN_FLASH_GAP_MS = 3000 ms`, `<= 0.33 Hz`, enforced continuously across short trials, replay button presses, and `Show me`), paired with a steady `"Flash"` badge.
-- **Sound off:** 100% playable muted. Each beat illuminates a visible numeral (`1`, `2`, `3…`), and thunder displays a visible ripple ring + `"Rumble!"` text badge.
-- **Reduced motion:** Steady illustration with discrete step-by-step numeral and `"Flash"` / `"Rumble!"` text updates (no shaking canvas or pulsing fade).
-- **Touch & 320 px:** All buttons `≥ 44 × 44` CSS px, zero horizontal overflow at `320 × 568` and `568 × 320`, and status reply scrolled into view beside the tapped controls.
-
----
-
-## 8. Mandatory safety & source-review gate (Before ANY build)
-
-Per `docs/six-act-strands.md` (`S7-VI`) and independent spec review, **no build or child-facing copy for this slice may start until all three items clear**:
-
-1. **Mandatory NOAA/NWS lightning safety & physics audit:** Conduct a separate source audit against **NOAA/NWS Lightning Safety** (`weather.gov/safety/lightning-tips`) and **NOAA/NWS Science of Thunder** (`weather.gov/safety/lightning-science-thunder`) before any build (UK Met Office guidance may be cross-checked in addition, never as a substitute for NOAA/NWS). Because even the `Show me` demonstration touches storm behaviour, this gate applies before **any** implementation begins.
-2. **Bright line between story and real shelter:** Any safety wording must explicitly distinguish Willowbank’s fictional flowerpot/barn eaves from real lightning safety: go inside a **substantial enclosed building with wiring or plumbing** (or a hard-topped metal vehicle with windows rolled up), **stay away from windows**, and wait at least **30 minutes after the last thunder** before going back outside. Never encourage watching a real thunderstorm from a window.
-3. **Prerequisite honesty:** Clearing safety wording does **not** establish `mt_4pLvMN8uzL` (*Storm Safety*) or `mt_IhWzO4sQPg` (*Cloud Types*) as taught prerequisites. Both remain unassigned until dedicated, source-reviewed encounters exist.
-
----
-
-## 9. Upstream design study (Jane & Marble)
-
-- **Jane (`LESSONS.md` at `c29aa5a6132b3e0857ce68d4eb0439f570350f77`, study only):** Studied only the separate worked example (`Show me` using its own spare `2` vs `4` pair) and clean return to the player’s own attempt without altering it. No grading, mastery check, boss encounter, age/grade placement, code, or upstream prose is adopted.
-- **Marble (`96a7933754af672e1bfdbf7ecb05c325860c6e0d`, study & ID crosswalk only):** Inspected `mt_BO_AHGLCk0` (*Thunder & Lightning*) and `mt_TlLE4cZgOr` (*Rain & Puddles*) and their hard-prerequisite edges in `dependencies.json`. No upstream prose or code is incorporated.
-
----
-
-## 10. Five tests (Spec 666 §2) and hard-prerequisite crosswalk
-
-Per Spec 666 §2, tests 2, 4, and 5 are **explicitly deferred** in this first visit-only slice; therefore any curriculum claim stays **partial** until later slices supply hands-on manipulation, a true flash-distance transfer, and a durable town consequence.
+[Spec 666](666-learning-in-the-world.md) §2 and [spec 49](49-six-act-curriculum.md) §§5 and 8 apply. This first visit can support a limited comparison. It cannot establish coverage of Thunder & Lightning.
 
 ```text
 Five tests:
-1 need: Dot counted seconds between lightning and thunder in the storm film, and wonders which flash was farther away — and whether two counts can tell us the next one
-2 handle: DEFERRED (partial in first build) — watching beat-counted pairs and picking a comparison/prediction alone does not manipulate a physical object; interactive beat-tapping or placing/removing the clear lid on the farm saucer is scoped in Open Question 2 / follow-on build
-3 demonstration: Dot's spare card (2 beats vs. 4 beats) walks through comparing two intervals and leaves the player's own trial and Ember's rain song untouched
-4 different use: DEFERRED (later slice) — the Farm's controlled two-saucer check practices evaporation (Rain & Puddles), not flash-distance / light-vs-sound reasoning; a true different use of flash-distance belongs to a later S6 wave/echo slice
-5 lasts: DEFERRED (later slice) — visit-only in first build (no save field or durable town consequence); lasting mark/reaction held for owner ruling
+1 need: Dot needs to know what her counts let her predict.
+2 handle: Deferred. Choosing a guess and watching the count do not manipulate the interval.
+3 demonstration: Dot compares 2 and 4 on her own card and hands the player's attempt back intact.
+4 different use: Deferred to the clear-day mallet encounter in §3. Verify transfer in play.
+5 lasts: Deferred. No lasting mark, saved result or changed greeting in this visit-only slice.
 ```
 
-| Candidate | Direct hard prerequisites (`96a7933`) | Current status | Planned claim |
-| --- | --- | --- | --- |
-| Thunder & Lightning `mt_BO_AHGLCk0` | Storm Safety `mt_4pLvMN8uzL` (unassigned), Cloud Types `mt_IhWzO4sQPg` (unassigned) | not yet mapped | **Partial only** (relative distance via light-faster-than-sound in an illustrated model; electricity origin, real-world safety, and both hard prerequisites require separate encounters + mandatory NOAA/NWS review) |
-| Rain & Puddles `mt_TlLE4cZgOr` | none | not yet mapped | **Partial only** (controlled two-saucer evaporation with identical sun/breeze and clear lid; cloud-to-rain link stays separate) |
+The story slot is Act I. The [weather triage](https://github.com/anotherpanacea-eng/learning-garden/blob/97e1a0ce87b039a7d97110b8d0218e3658389365/factory/out/topic-triage/s7-weather-1.json) proposes **S7-II** for the topic. An early observation can invite curiosity without advancing a lesson or certifying prerequisites. The [strand guide](../six-act-strands.md) reserves fuller forecast reasoning for S7-IV and cautions against safety advice from models in S7-VI.
 
----
+| Pinned Marble topic | Direct hard prerequisites | What is missing |
+| --- | --- | --- |
+| Thunder & Lightning `mt_BO_AHGLCk0` | Storm Safety and Cloud Types | The strip compares delays only. The origin of lightning and the two prerequisite lessons remain separate. |
+| Storm Safety `mt_4pLvMN8uzL` | None | Unassigned. Requires independently reviewed teaching. |
+| Cloud Types `mt_IhWzO4sQPg` | Rain & Puddles | Unassigned. A sky illustration cannot supply cloud identification practice. |
+| Rain & Puddles `mt_TlLE4cZgOr` | None | Indirect prerequisite. The separate saucer idea leaves the rain formation link open. |
 
-## 11. Planned checks (before any build merges)
+## 5. How it should behave
 
-1. Pure Node unit suite (`test/world-storm-gap-checks.mjs`): exhaustive trace over `TRIALS`, invalid inputs (`INVALID_BEATS`, `INVALID_TRIAL`, `INVALID_CHOICE`, `INVALID_TIME`, `INVALID_CONDITION`), `canTriggerFlash` `>= 3000 ms` enforcement across short trials / rapid replay / `Show me`, zero score/wrong/mile/all-clear/watch-at-window strings, and controlled saucer outcomes.
-2. Chrome journey (`test/world-storm-gap-browser.py`): `singInRain` unaffected before/during/after; muted play; `reduced-motion: reduce`; `320 × 568` & `568 × 320` layout + 44 px targets + reply in viewport; `Show me` leaves player trial untouched; flash spacing `>= 3000 ms` verified across short trial, replay, and `Show me`; farm saucer contrast; offline worker check.
-3. Mandatory NOAA/NWS safety/source audit plus three-provider content review filed under `docs/reviews/` before release.
+Use a renderer-free core following [spec 620](620-world-core-split.md). Keep timing and interaction in the presenter. The core compares integer counts, stores nothing and never infers the motion of the storm. Use these behavior checks instead of a second store for examples.
 
----
+| Check | Expected behavior |
+| --- | --- |
+| Compare 1/3, 3/1, 2/2 | Second, first, equal respectively. Show the absolute difference, including zero. |
+| Guess shorter, about the same or longer against 3 | Acknowledge each without revealing C. In whole-beat examples “about” means the same displayed count. Test 2, 3 and 5 as shorter, equal and longer in the core. The opening always reveals 5. |
+| Answer the certainty question | Either answer is independent of the guess. Check the guaranteed and optional routes to 1/4/2. |
+| Invalid inputs | Reject missing or malformed trials, counts outside integers 1–10, nonfinite values, unknown choices and choices from another phase. Return explicit invalid-trial, invalid-beats or invalid-choice results without throwing or advancing. |
+| Rapid replay and help | One active sequence. Space all lightning onsets by at least 3,000 ms, including help, replay and reopen within this visit. A new onset also waits for the previous rumble. Test 2,999 and 3,000 ms after a completed short run. Reject reversed or nonfinite times. |
 
-## 12. Open questions for review and the owner
+- Use a small steady cue. No bright flare, pulsing or full-screen change. Never prefill future numbers. Space onsets using a shared monotonic clock for the visit, including the spare example. Hide, exit and cancellation silence pending sounds and stop pending callbacks. When interrupted mid-count, preserve prior completed rows and the guess, and offer to replay the interrupted row from its start. Never dump missed beats on return.
+- Playable with sound off and reduced motion together. Keep captions, stable numerals and a readable summary when each count finishes. Use native controls, visible keyboard focus and a coherent reading order. Keep each prompt and its choices together, scroll replies into view and keep targets at least 44 × 44 CSS pixels. Test at 320 × 568 and 568 × 320 without horizontal overflow.
+- Pause any pending song reply while the strip is active. Keep Ember's tune intact. Back restores the song controls and focus to the strip opener. Leaving the window drops trial state. Add no save, progress, account or analytics fields.
+- Before a future build lands, exercise the table in unit tests and the whole interaction in a muted keyboard and touch browser journey. Cover both answers, help mid-try, repeat taps, hiding and reopening, song continuity, leaving early, no farm writes and offline replay. Include new assets in the world manifest and regenerate the worker.
 
-1. **Safety wording placement (after mandatory NOAA/NWS audit clears):** Once the NOAA/NWS audit passes, should the first build keep shelter guidance inside a dedicated `Storm Safety` card and limit `Show me` purely to relative distance + uncertainty, or include one audited shelter line inside `Show me`?
-2. **Test 2 ("Something to handle"):** Should the first build include hands-on controls — tapping along to count Dot’s beats (with a single-tap accessible alternative) and placing/lifting the clear glass lid onto one of the two identical farm saucers — so Spec 666 §2 Test 2 is met rather than deferred?
+## 6. Review required before implementation
+
+1. **Before any build, final player wording or child trial**, file a separate NOAA/NWS review of the model, demonstration, uncertainty wording, imagery and film context against [the science of thunder](https://www.weather.gov/safety/lightning-science-thunder) and [lightning safety guidance](https://www.weather.gov/safety/lightning-tips). This design review does not clear that gate. No distance conversion, storm tracking, all-clear timer, observation of a real storm from a window or presentation of the story's shelter as real guidance. Keep safety instruction in its own reviewed encounter.
+2. **Before the same work**, record explicit support plans for both direct prerequisites and the indirect dependency, or obtain and document an owner exception under spec 49 §8. A source check alone cannot teach either prerequisite. No coverage change follows from this spec.
+3. **Before release**, file the independent three-provider content review under `docs/reviews/` and separately verify the implemented encounter. Test any later transfer or persistent change in its own slice.
+
+Sources checked on 18 December 2026. [Jane's lesson guide](https://github.com/kentlangley/Jane/blob/c29aa5a6132b3e0857ce68d4eb0439f570350f77/LESSONS.md) informed the separate worked example. [Marble's teaching research](https://github.com/withmarbleapp/os-taxonomy/blob/d0e68328407b5c60a45f1e40bc0ef3a4e601284e/data/teaching-research.json) suggested counting the delay. We limit the inference to individual events and test uncertainty separately. The crosswalk uses the game's [pinned dependencies](https://github.com/withmarbleapp/os-taxonomy/blob/96a7933754af672e1bfdbf7ecb05c325860c6e0d/data/dependencies.json). No upstream prose, code, grading or progression rules are incorporated.
