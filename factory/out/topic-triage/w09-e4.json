@@ -113,7 +113,7 @@
       ],
       "soft": [],
       "action": "No suitable walking-world player action: no stop composes early opinion pieces naming a topic/book and stating a preference via drawing, dictation, or writing.",
-      "reuse": "Unassigned. Early opinion composition requires open-ended writing/drawing and adult reading (hard prerequisites mt_PJyCGJz5Hv and mt_o8ciHks8t2 are unassigned).",
+      "reuse": "Unassigned. Early opinion composition requires open-ended writing/drawing and adult reading (hard prerequisites mt_PJyCGJz5Hv and mt_o8ciHks8t2 are unassigned). Treat the early encounter as exposure only. Offer a preference first. Draft and revise a reason after introducing the writing process. Check the full hard chain before independent use (planned through Act II).",
       "source": "dist/world/bookstall.mjs, dist/world/content/bookstall.json, dist/world/ask-around.mjs, dist/world/content/first-page.json, dist/world/loft.mjs, dist/world/content/valley.json, dist/whole-batches-ui.mjs, dist/parcel-packing-ui.mjs, dist/two-windows-ui.mjs, dist/message-ui.mjs, dist/letter-trail-ui.mjs, dist/word-room-content.mjs, dist/writing-revision-content.mjs, curriculum/topic-coverage.csv, factory/packs.json",
       "question": "Could a gentle bookstall opinion card prompt a child to name a favorite valley spot and dictate or write one reason why?"
     },
