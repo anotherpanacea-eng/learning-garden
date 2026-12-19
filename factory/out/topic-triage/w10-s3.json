@@ -311,7 +311,7 @@
       "name": "Natural Disaster Solutions",
       "place": null,
       "character": "Bobbin and Lucie",
-      "family": "S7-IV",
+      "family": "S7-VI",
       "fit": 0,
       "hard": [
         "mt_JmMtZCifJB",
@@ -321,7 +321,7 @@
         "mt_YB0qF5KX9C"
       ],
       "action": "No suitable walking-world player action: dist/act-four-content.mjs:121-156 (and strings.acts36.en.json:5-6) presents a supplied Wall/Sponge/Some of Each valley flood choice without letting learners generate and compare their own multiple engineering solutions against earthquake, flood, or volcanic hazards. MANDATORY SAFETY & SOURCE-REVIEW GATE (USGS / FEMA / S7-VI): keep model trade-offs distinct from real emergency or evacuation advice.",
-      "reuse": "Unassigned in /world/. Generating and evaluating hazard-mitigation solutions goes beyond choosing among supplied Act IV flood plans and requires authoritative source review (hard prerequisite mt_ZJu8s-Q1xa has a partial fit at paris on main; mt_JmMtZCifJB is unassigned).",
+      "reuse": "Unassigned in /world/. Generating and evaluating hazard-mitigation solutions goes beyond choosing among supplied Act IV flood plans and requires authoritative source review (hard prerequisite mt_ZJu8s-Q1xa has a partial fit at paris on main; mt_JmMtZCifJB is unassigned). Compare proposed solutions only after the reviewed hazard-design sequence. Everyday play remains open.",
       "source": "dist/world/valley.mjs, dist/world/content/valley.json, dist/world/content/first-page.json, dist/world/content/strings.acts36.en.json, dist/world/garden-book.mjs, dist/world/marsh-scene.mjs, dist/act-four-content.mjs, dist/living-spiral-content.mjs, dist/living-spiral-ui.mjs, dist/life-stages-content.mjs, dist/food-links-content.mjs, dist/body-clues-content.mjs, factory/out/topic-triage/s8-w3-3.json, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
       "question": "Mandatory source review required: could comparing valley floodwalls, absorbent marshland, and elevated piers model flood-mitigation trade-offs safely?"
     }
