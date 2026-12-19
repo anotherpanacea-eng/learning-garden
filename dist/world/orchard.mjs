@@ -179,12 +179,20 @@ export function attachMarket(scene, round, farms, refresh, audio) {
     picture('arrive', 1700);
   }
 
+  el('take').onclick = () => {
+    if (!dialog.open || round.spareVisit !== 'orchard') return;
+    round.spareVisit = undefined;
+    el('return').hidden = true;
+    el('title').focus();
+  };
+
   async function open(e) {
     if (dialog.open) return;
     const turn = ++visit;
     scene.stopWalking();
     audio.stopHearing();
     e.currentTarget.focus({preventScroll: true});
+    el('return').hidden = round.spareVisit !== 'orchard';
     el('green').hidden = true;
     el('title').textContent = 'Three red apples';
     el('wait').hidden = false;

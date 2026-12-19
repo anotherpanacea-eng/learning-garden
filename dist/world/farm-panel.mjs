@@ -36,6 +36,8 @@ function setPreference(target, key, value) {
 // One editor for the gear, the staged picture and any open activity.
 // It sits above the caller so changing the text never closes the task.
 function openPreferences(current, change) {
+  // A second open can precede the previous dialog’s queued close event.
+  document.querySelector('#play-preferences:not([open])')?.remove();
   const editor = document.createElement('dialog');
   editor.id = 'play-preferences';
   editor.setAttribute('aria-labelledby', 'play-preferences-title');
@@ -195,7 +197,7 @@ export function attachFarmPanel(round, welcome, refreshRound, resetWalk) {
     status();
   }
 
-  function enter(farm, stayHere = false) {
+  function enter(farm, stayHere = false, spare = undefined) {
     document.body.dataset.visit = 'playing';
     owner = farm;
     trouble = '';
@@ -215,6 +217,7 @@ export function attachFarmPanel(round, welcome, refreshRound, resetWalk) {
       }
     } else {
       loadRound(round, farm?.progress ?? emptyProgress());
+      round.spareVisit = spare;
       resetWalk();
       refreshRound();
     }
@@ -433,7 +436,9 @@ export function attachFarmPanel(round, welcome, refreshRound, resetWalk) {
       if (result.status === 'saved') {
         const fresh = selection.parentElement === picker;
         const done = fresh ? undefined : afterKeeping;
-        enter(result.farm, Boolean(done));
+        // Keeping this visit preserves the handback. Starting or importing replaces it.
+        const spare = !fresh && !staged.recovery ? round.spareVisit : undefined;
+        enter(result.farm, Boolean(done), spare);
         if (fresh) welcome.open(undefined, true);
         done?.();
         void checkPersistence(result.first);
