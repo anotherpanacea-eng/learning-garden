@@ -12,6 +12,8 @@ import {attachJug} from './jug.mjs';
 import {attachGarden} from './garden-book.mjs';
 import {attachLoft} from './loft.mjs';
 import {attachCelebration} from './celebration.mjs';
+import {attachActSix} from './act-six-panel.mjs';
+import {isIslandEggHatched} from './act-six-core.mjs';
 import {attachActFive} from './act-five-panel.mjs';
 import {attachActFour} from './act-four-panel.mjs';
 import {attachActThree} from './act-three-panel.mjs';
@@ -205,7 +207,7 @@ export function attachValley(scene, round, farms, library, audio) {
     boatsOpen.focus();
   };
   const loft = attachLoft(scene, round, farms, refresh, audio);
-  let actThree, actFour, actFive;
+  let actThree, actFour, actFive, actSix;
   const ending = attachCelebration(scene, round, farms, refresh, audio, trigger => actThree?.open(trigger));
   byId('loft-open').onclick = loft.open;
   const story = attachFirstPage(scene, round, farms, refresh, audio, () => {
@@ -214,10 +216,11 @@ export function attachValley(scene, round, farms, library, audio) {
     if (panel.open) draw('arrival');
     else open('arrival');
     void counter.open('cafe', () => story.open());
-  }, {market, garden, birthday, loft, ending, actFive: {open: t => actFive.open(t)}, actFour: {open: t => actFour.open(t)}, actThree: {open: (t, tab) => actThree?.open(t, tab), cancelPending: () => actThree?.cancelPending?.()}});
+  }, {market, garden, birthday, loft, ending, actSix: {open: t => actSix.open(t)}, actFive: {open: t => actFive.open(t)}, actFour: {open: t => actFour.open(t)}, actThree: {open: (t, tab) => actThree?.open(t, tab), cancelPending: () => actThree?.cancelPending?.()}});
   actThree = attachActThree(scene, round, farms, refresh, audio, () => story.open(), handback, ford, t => actFour.open(t));
   actFour = attachActFour(scene, round, farms, refresh, audio, () => story.open(), t => actFive.open(t));
-  actFive = attachActFive(scene, round, farms, refresh, audio, () => story.open());
+  actFive = attachActFive(scene, round, farms, refresh, audio, () => story.open(), t => actSix.open(t));
+  actSix = attachActSix(scene, round, farms, refresh, audio, () => story.open());
   byId('a5-open').onclick = e => {
     actThree.cancelPending();
     void actFive.open(e.currentTarget, true);
@@ -458,6 +461,7 @@ export function attachValley(scene, round, farms, library, audio) {
       const sum = guests > 1 ? Array(guests).fill(bites).join('\u202f+\u202f') + '\u202f=\u202f' : '';
       return 'Count with Ember! ' + sum + (guests * bites);
     }
+    if (stop.id === 'ferry' && isIslandEggHatched(round.story)) return 'Sail to the island. Meet the little dragon in the nest.';
     if (stop.id === 'ferry' && round.egg) return 'Sail to the island. Hum to the egg in its nest.';
     if (stop.id === 'ribbon') {
       return round.ribbons ? 'Play your tune!' : 'Can you fix the magpie’s tune?';
@@ -817,6 +821,7 @@ export function attachValley(scene, round, farms, library, audio) {
     ending.close();
     loft.close();
     market.close();
+    actSix.reset();
     actFive.reset();
     actFour.reset();
     actThree.reset();
@@ -893,6 +898,6 @@ export function attachValley(scene, round, farms, library, audio) {
   return {
     jug, nearby, startPaper, moth, herons, marshAt, stopCalls: river.stopCalls,
     refresh() { reset(); lead(round.potion); refresh(); },
-    get open() { return panel.open || owl.active() || ribbonBox.active() || chat.open || jug.active || story.active() || herons.active || actThree.active() || actFour.active() || actFive.active(); },
+    get open() { return panel.open || owl.active() || ribbonBox.active() || chat.open || jug.active || story.active() || herons.active || actThree.active() || actFour.active() || actFive.active() || actSix.active(); },
   };
 }

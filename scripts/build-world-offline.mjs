@@ -13,6 +13,8 @@ export const runtimePaths = Object.freeze([
   'welcome.mjs', 'welcome.css', 'arrival-film.mjs', 'art/arrival-storm.mp4', 'art/arrival-stills.webp',
   'loft-core.mjs', 'loft.mjs', 'loft-stage.mjs', 'loft.css',
   'celebration.mjs', 'celebration.css',
+  'content/act-six.json', 'act-six-core.mjs', 'act-six-panel.mjs', 'act-six-routes.mjs',
+  'act-six-exchange.mjs', 'act-six-rain.mjs', 'act-six-journey.mjs', 'act-six-ending.mjs', 'act-six.css',
   'content/act-five.json', 'act-five-core.mjs', 'act-five-panel.mjs', 'act-five-paths.mjs',
   'act-five-props.mjs', 'act-five.css', 'act-five-props.css',
   'content/act-four.json', 'act-four-panel.mjs', 'act-four-core.mjs', 'act-four-account.mjs',

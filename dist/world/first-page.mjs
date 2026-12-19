@@ -100,6 +100,19 @@ export function attachFirstPage(scene, round, farms, refresh, audio, serve, town
     bookmark();
   }
   function townChapter() {
+    const vi = round.story?.acts?.VI;
+    if (vi?.started) {
+      const finished = vi.ended && vi.page;
+      if (finished) {
+        const line = document.createElement('p');
+        line.textContent = 'Willowbank, by Willow Brook. The Ways are open.';
+        actions.append(line);
+      }
+      button(actions, finished ? 'Page 6 · Hollis’s letter' : 'Act VI · The Opening of the Ways', () => {
+        close();
+        void town.actSix.open(tag);
+      }).id = 'page-act6';
+    }
     if (round.story?.acts?.V?.started) {
       button(actions, 'Page 5 · For the next Keeper', () => {
         close();
@@ -115,9 +128,16 @@ export function attachFirstPage(scene, round, farms, refresh, audio, serve, town
   function direction(at) {
     const story = round.story;
     const river = story?.acts?.III;
+    const vi = story?.acts?.VI;
+    if (vi?.started) {
+      if (vi.ended && vi.page) return 'Page 6 · Hollis’s letter';
+      if (vi.journey || vi.ended) return 'Read Hollis’s letter';
+      if (!vi.plan) return 'Compare the three Ways';
+      return vi.warned ? 'Send the first parcel' : 'Warn Léon about the rain';
+    }
     const journal = story?.acts?.V;
     if (journal?.started) {
-      if (journal.ended) return 'Page 5 · Read your project';
+      if (journal.ended) return 'Page 5 · Continue to Act VI';
       return journal.path ? 'Page 5 · Your project' : 'Page 5 · Pick a question';
     }
     const townAct = story?.acts?.IV;
@@ -159,7 +179,7 @@ export function attachFirstPage(scene, round, farms, refresh, audio, serve, town
     tag.setAttribute('aria-describedby', hint.id);
     const cover = at === 'map' ? 'map' : round.story?.parcel ? 'drying' : 'parcel';
     const tables = at === 'supper' || at === 'feast' ? round.story.tables : 0;
-    const mark = cover + tables + (round.story?.acts?.V?.started ? 'projects' : '') + (round.story?.acts?.IV?.started ? 'town' : '') + (round.story?.acts?.III?.started ? 'river' : '');
+    const mark = cover + tables + (round.story?.acts?.VI?.started ? 'ways' : '') + (round.story?.acts?.V?.started ? 'projects' : '') + (round.story?.acts?.IV?.started ? 'town' : '') + (round.story?.acts?.III?.started ? 'river' : '');
     if (tag.dataset.cover === mark) return;
     tag.dataset.cover = mark;
 
@@ -181,6 +201,7 @@ export function attachFirstPage(scene, round, farms, refresh, audio, serve, town
     if (round.story?.acts?.III?.started) destination = 'Beyond Willow Bridge';
     if (round.story?.acts?.IV?.started) destination = 'The Town Has Two Stories';
     if (round.story?.acts?.V?.started) destination = 'A Question of Your Own';
+    if (round.story?.acts?.VI?.started) destination = 'The Opening of the Ways';
     tag.setAttribute('aria-label', 'Story · ' + destination);
     tag.title = destination;
     barnLabel.textContent = label;

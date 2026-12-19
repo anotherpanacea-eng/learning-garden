@@ -1,3 +1,5 @@
+import {hatchling} from './little-dragon.mjs';
+
 // Ground points stay in world units. The atlas is drawn at twice game size.
 const atlas = 'willowbank';
 export const hasArt = (scene, name, sheet = atlas) => scene.textures.exists(sheet) && scene.textures.get(sheet).has(name);
@@ -230,7 +232,29 @@ function animateWhenAllowed(scene, marker, tween) {
 // Columns in manifest order. The second row celebrates the same five repairs.
 const neighbours = ['barn', 'shopA', 'cottage', 'shopB', 'boat'];
 
+function dragonStamp() {
+  const canvas = document.createElement('canvas');
+  canvas.width = canvas.height = 180;
+  const c = canvas.getContext('2d');
+  c.scale(.44, .44);
+  c.translate(10, -52);
+  hatchling(c);
+  return canvas;
+}
+
+export function hatchedMarker(scene, x, y) {
+  const key = 'island-hatchling';
+  if (!scene.textures.exists(key)) scene.textures.addCanvas(key, dragonStamp());
+  return scene.add.image(x, y, key).setOrigin(.5, 1).setDisplaySize(49, 49).setDepth(.55);
+}
+
 export function portrait(scene, id, mended) {
+  if (id === 'hatchling') {
+    const icon = dragonStamp();
+    icon.className = 'stamp';
+    icon.setAttribute('aria-hidden', 'true');
+    return icon;
+  }
   const col = neighbours.indexOf(id);
   if (mended !== undefined && col >= 0 && scene.textures.exists('townsfolk')) {
     // Show the bottom 112 px of each cell, skipping the transparent headroom.

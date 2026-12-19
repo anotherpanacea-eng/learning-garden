@@ -1,4 +1,4 @@
-import {littleDragon} from './little-dragon.mjs';
+import {littleDragon, hatchling} from './little-dragon.mjs';
 
 const notes = [293.66, 329.63, 369.99, 440, 493.88];
 const pitch = ({y}) => Math.max(0, Math.min(4, Math.floor((545 - y) / 85)));
@@ -49,21 +49,61 @@ function spark(c, x, y, r) {
   c.restore();
 }
 
-function paint(c, phrase, wake, progress, hiccup) {
+function openNest(c, dragon) {
+  // Willow twigs and rushes at dusk, with the dragon above the broken shell.
+  c.save();
+  c.lineCap = 'round';
+  for (const side of [-1, 1]) {
+    c.save();
+    c.translate(320, 0);
+    c.scale(side, 1);
+    for (let n = 0; n < 5; n++) {
+      const x = 198 + n * 22;
+      c.lineWidth = 16;
+      c.strokeStyle = n % 2 ? '#40877b' : '#286269';
+      c.beginPath();
+      c.moveTo(x, 521);
+      c.quadraticCurveTo(x + 20, 388, x + n * 20 - 56, 240 - n * 29);
+      c.stroke();
+    }
+    c.restore();
+  }
+  c.fillStyle = '#593946';
+  c.beginPath();
+  c.ellipse(320, 480, 303, 130, 0, 0, 2*Math.PI);
+  c.fill();
+  for (let i = 0; i < 10; i++) {
+    c.beginPath();
+    c.ellipse(320, 462 + i * 6, 304 - i * 4, 94, (i % 3 - 1) / 9, 0, 2*Math.PI);
+    c.lineWidth = 11;
+    c.strokeStyle = ['#be7645', '#e6ae63', '#734342'][i % 3];
+    c.stroke();
+  }
+  c.translate(100, 49);
+  c.scale(1.14, 1.14);
+  hatchling(c, {...dragon, x: (dragon.x - 100) / 1.14, y: (dragon.y - 49) / 1.14});
+  c.restore();
+}
+
+function paint(c, phrase, wake, progress, hiccup, hatched) {
   c.clearRect(0,0,640,640);
   const target = phrase?.at(progress*phrase.calls.length) ?? {x:405,y:225};
-  c.save();
-  c.translate(114,82);
-  littleDragon(c, {x:target.x-114,y:target.y-82,wake,hiccup});
-  // Soft reflected light along the rim puts the shadow inside the shell.
-  const glow = c.createRadialGradient(191,220,74,200,247,215);
-  glow.addColorStop(0,'#ffc65500');
-  glow.addColorStop(.65,'#ffc35434');
-  glow.addColorStop(1,'#fff58aba');
-  c.globalCompositeOperation = 'source-atop';
-  c.fillStyle = glow;
-  c.fillRect(0,-12,400,490);
-  c.restore();
+  if (hatched) {
+    openNest(c, {...target, wake, hiccup});
+  } else {
+    c.save();
+    c.translate(114,82);
+    littleDragon(c, {x:target.x-114,y:target.y-82,wake,hiccup});
+    // Soft reflected light along the rim puts the shadow inside the shell.
+    const glow = c.createRadialGradient(191,220,74,200,247,215);
+    glow.addColorStop(0,'#ffc65500');
+    glow.addColorStop(.65,'#ffc35434');
+    glow.addColorStop(1,'#fff58aba');
+    c.globalCompositeOperation = 'source-atop';
+    c.fillStyle = glow;
+    c.fillRect(0,-12,400,490);
+    c.restore();
+  }
   if (!phrase) return;
   const {points, calls} = phrase;
   c.lineCap = c.lineJoin = 'round';
@@ -97,9 +137,22 @@ export function attachNest({playSound, stopNotes}) {
   const c = key('song').getContext('2d');
   c?.setTransform(1080/640,0,0,1080/640,0,0);
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  let sent, stroke, frame, quiet = false;
+  let sent, stroke, frame, quiet = false, hatched = false;
+  const title = key('title'), hint = key('hint');
+  const originalTitle = title.textContent;
+  const originalHint = Array.from(hint.childNodes);
+  function setHatch(value) {
+    hatched = value;
+    dialog.dataset.hatched = String(value);
+    title.textContent = value ? 'A little dragon' : originalTitle;
+    if (value) {
+      const draw = document.createElement('strong');
+      draw.textContent = 'Draw a tune across the nest.';
+      hint.replaceChildren('The egg hatched after the rain! ', draw);
+    } else hint.replaceChildren(...originalHint);
+  }
   function still() {
-    if (c) paint(c, sent, 0, 1, 0);
+    if (c) paint(c, sent, 0, 1, 0, hatched);
     reply.textContent = sent?.reply ?? 'Can you make it hum back?';
   }
   function stop() {
@@ -146,7 +199,7 @@ export function attachNest({playSound, stopNotes}) {
         const wake = clamp(t/235) * clamp(1-finish/470);
         const hiccup = Math.sin(Math.PI*clamp((finish-90)/260));
         const progress = inReply || hearBoth ? clamp(elapsed/span) : 1;
-        paint(c,sent,wake,progress,hiccup);
+        paint(c,sent,wake,progress,hiccup,hatched);
       }
       if (finish < 480) frame = requestAnimationFrame(move);
       else still();
@@ -178,7 +231,7 @@ export function attachNest({playSound, stopNotes}) {
       stroke.calls.push(p);
       if (stroke.calls.length > 9) stroke.calls.shift();
     }
-    if (c) paint(c,tune(stroke.points,stroke.calls),1,1,0);
+    if (c) paint(c,tune(stroke.points,stroke.calls),1,1,0,hatched);
   }
   dialog.addEventListener('pointerdown', e => {
     if (!e.isPrimary || stroke) { pause(); return; }
@@ -216,13 +269,21 @@ export function attachNest({playSound, stopNotes}) {
   window.addEventListener('pagehide',pause);
   return {
     get open() { return dialog.open; },
-    show() {
+    show(afterRain) {
+      stop();
+      setHatch(afterRain);
       sent = null;
       still();
       dialog.showModal();
       field.focus({preventScroll:true});
     },
     pause,
-    reset() { if (dialog.open) { stop(); dialog.close(); } },
+    reset() {
+      if (dialog.open) { stop(); dialog.close(); }
+      sent = null;
+      setHatch(false);
+      reply.textContent = '';
+      c?.clearRect(0, 0, 640, 640);
+    },
   };
 }

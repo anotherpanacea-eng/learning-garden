@@ -14,7 +14,7 @@ export const actFiveDescriptor = Object.freeze({
   },
 });
 
-export function attachActFive(scene, round, farms, refresh, audio, keeper) {
+export function attachActFive(scene, round, farms, refresh, audio, keeper, finale) {
   const dialog = add(document.body, 'dialog');
   dialog.id = 'act-five';
   dialog.setAttribute('aria-labelledby', 'a5-title');
@@ -105,7 +105,11 @@ export function attachActFive(scene, round, farms, refresh, audio, keeper) {
     add(leaf, 'p', 'Your project is bound into the Keeper’s Pages.');
     if (season) add(leaf, 'p', content.seasons[season]).id = 'a5-season';
     add(leaf, 'p', 'Mira runs her finger down the spine. “Here’s where Hollis stopped writing.” Pip slides his paw down one more stitch.');
-    add(leaf, 'p', 'To be continued…');
+    button(leaf, 'next', round.story.acts.VI?.started ? 'Revisit Act VI' : 'Continue · The Opening of the Ways', () => {
+      const trigger = opener;
+      close(false);
+      finale(trigger);
+    }, true);
   }
   function show(code, season) {
     audio.stopHearing();

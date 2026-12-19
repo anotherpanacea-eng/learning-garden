@@ -1,0 +1,55 @@
+#act-six {
+  width: min(56rem, calc(100vw - 16px));
+  max-width: calc(100vw - 16px);
+  max-height: calc(100svh - 16px);
+  padding: clamp(10px, 2.6vw, 24px);
+  border: 3px solid #6c432a;
+  border-radius: 20px;
+  background: #f7e3bc;
+  color: #412e22;
+  font-size: 1.06rem;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+  overscroll-behavior: contain;
+}
+#act-six, #act-six * { box-sizing: border-box; }
+#act-six::backdrop { background: #142a2eb0; }
+#act-six :is(h1,h2,h3) { margin: .5em 0; font-family: Georgia, serif; line-height: 1.18; color: #174e47; }
+#act-six h1 { font-size: clamp(1.35rem, 4.5vw, 2rem); }
+#act-six h2 { font-size: 1.36rem; }
+#act-six p { margin: .55em 0; }
+#act-six button {
+  min-height: 44px; min-width: 44px; max-width: 100%;
+  font: inherit; font-weight: 700;
+  padding: 8px 12px;
+  line-height: 1.2;
+  white-space: normal;
+  border: 2px solid #1d544c;
+  background: #fff9e6;
+  color: #184a42;
+  border-radius: 14px;
+  cursor: pointer;
+}
+#act-six :is(button:enabled:hover, button[aria-pressed=true], .a6-primary:enabled) { background: #18574e; color: #fff8e3; }
+#act-six :focus-visible { outline: 3px solid #682199; outline-offset: 2px; }
+#act-six .a6-actions, #act-six .a6-head { display: flex; align-items: center; gap: 8px; margin: .55em 0; }
+#act-six .a6-actions { flex-wrap: wrap; }
+#act-six .a6-head { justify-content: space-between; margin-top: 0; }
+#a6-close { flex-shrink: 0; }
+#act-six .a6-paper {
+  padding: clamp(10px, 2.4vw, 20px);
+  border: 1px solid #b38853;
+  border-left: 6px double #b35838;
+  border-radius: 5px 16px 16px 5px;
+  background: #fffbee;
+  margin: 12px 0;
+  box-shadow: 0 3px 0 #8b5f3525;
+}
+#act-six .a6-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,18rem),1fr)); gap: 12px; }
+#act-six .a6-grid article { margin: 0; }
+#act-six .a6-stack { display: grid; gap: 8px; }
+#act-six blockquote { margin: .6em 0; padding: .7rem; background: #ebf1d8; color: #264731; }
+#act-six summary { min-height: 44px; padding: 10px 0; font-weight: bold; color: #174e47; cursor: pointer; }
+#act-six svg { display: block; width: 100%; height: auto; max-width: 36rem; margin: .5em auto; }
+#act-six .a6-note { color: #5e3822; font-weight: 600; }
+#act-six details { margin-block: .6em; border-block-start: 1px solid #b38853; }

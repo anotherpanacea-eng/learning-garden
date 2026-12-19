@@ -1,6 +1,6 @@
 /* Generated for dist/world by scripts/build-world-offline.mjs. */
 const generation = {
-  "fingerprint": "e354f86d5bd0c97a509ca3d12864dadc3581c8fae557a4acbe6c02db3a1a3fea",
+  "fingerprint": "73bf0a60e7908f8eaf841d167aca4477fd580edae7b269bf81d01b44985cfef6",
   "assets": [
     [
       "../act-two-content.mjs",
@@ -28,7 +28,7 @@ const generation = {
     ],
     [
       "act-five-panel.mjs",
-      "260b6b8fdd8058db8d62af293cbd6b2b25ee19c5ee9d6422adc86c231cdd65e4"
+      "24d9405250e749cb322f677c703d8e1e76f2af72fe581af172035406a461d278"
     ],
     [
       "act-five-paths.mjs",
@@ -81,6 +81,38 @@ const generation = {
     [
       "act-four.css",
       "9a62329c0e3bcb935cca62b1b07746207ee70ae2c97821e0cf4bbe8223188bd2"
+    ],
+    [
+      "act-six-core.mjs",
+      "cee7774cbe580e0720c611befa612045873612992e3a37a188af14824b95d10f"
+    ],
+    [
+      "act-six-ending.mjs",
+      "ca1e4d1d4639d6a65e04d618486c2a4c2233392bec57083f8324f2d637fd25d8"
+    ],
+    [
+      "act-six-exchange.mjs",
+      "760a5198563862f7ba7e7bf0fd3ba2f1eab136923073ef5c246b87d88bb12b62"
+    ],
+    [
+      "act-six-journey.mjs",
+      "ecfb6277fea64c9fdef9d082eef1bad7f17300b2972c9028992d6ba1684eb177"
+    ],
+    [
+      "act-six-panel.mjs",
+      "1e432f03174799d13cdb9ea7a57d8247407d09774ded78bbfe0d118f83ef869e"
+    ],
+    [
+      "act-six-rain.mjs",
+      "25976d4b0a969715c09f6a5b6447ba8572dad86ff11950edfb823590b8171142"
+    ],
+    [
+      "act-six-routes.mjs",
+      "3a5d6d6350c7e9e88d0a4e62e8b911499ba579d09254e976ae2dd86cca8a45e3"
+    ],
+    [
+      "act-six.css",
+      "a3ef3a50081e2021ad22f67ca03e10574a9cc803eba0e5d989756b0528c11d91"
     ],
     [
       "act-three-core.mjs",
@@ -284,7 +316,7 @@ const generation = {
     ],
     [
       "cauldron.mjs",
-      "8fe682cd51ee701d65b200e5f1f01edb8584c7c2c48bcb9d1a5f24dfd8645e44"
+      "40c682b92ba650ed2e634e5d37c46d65433f074de4c45b98cf9a081a31643b48"
     ],
     [
       "celebration.css",
@@ -321,6 +353,10 @@ const generation = {
     [
       "content/act-four.json",
       "18ecd38adc7fd891afecf8a53b48789a05c3e700d3722fa1e046d4690a524e2f"
+    ],
+    [
+      "content/act-six.json",
+      "ef9e71e476326a56c4abcba2df7d44e9941dcddfd4826f05be1e01983c3f39d8"
     ],
     [
       "content/act-three.json",
@@ -616,7 +652,7 @@ const generation = {
     ],
     [
       "first-page.mjs",
-      "fab0187c024b56586aeef1581aae2c4227b66a2b9b46827a2c3197eed831b603"
+      "cf1228e5011ea3f89751e37441d9092f1895ca9b72fb2c5244b94c658943714d"
     ],
     [
       "garden-book.mjs",
@@ -692,7 +728,7 @@ const generation = {
     ],
     [
       "index.html",
-      "1eb29cd5e60ddff82b71e31c898c05c4dd6a9c7aeb5557d1ab8d17dd563bd423"
+      "66f6ad7a41474c156cc723f63c794124593fa884b81eb1d59188e21b66468ef5"
     ],
     [
       "invitation.css",
@@ -736,7 +772,7 @@ const generation = {
     ],
     [
       "little-dragon.mjs",
-      "1cf72055e40ec4385120d4186daf609790e8bfe4e0ac35b3c862eb7dff0b7541"
+      "60b09205aa355282835cfe01b1781df424d21d2fbe244270cfc0ec324bb3321a"
     ],
     [
       "loft-core.mjs",
@@ -820,11 +856,11 @@ const generation = {
     ],
     [
       "nest.css",
-      "8b22325b44b36bfa1647801859b59c5adbafd60b6b0258e571e6920d0b958c1f"
+      "86e4c45b59d53e73ce7304e9156ce699726bb02955c0fdf470dc2901a1c3a78b"
     ],
     [
       "nest.mjs",
-      "b9982dd46441fb5646a5c5059692dc0cd69ecffaf3f193a2c0fcb9484cfc2602"
+      "8367d8112d54c921861c89576138fb359bbdac7d0a2d219a81c6253d2b8919f1"
     ],
     [
       "nile-cards.mjs",
@@ -856,7 +892,7 @@ const generation = {
     ],
     [
       "paint.mjs",
-      "4e75a7b91a4b6b58932829e73c42619426c7ce709c26054718e84046041b0689"
+      "d3e233b5a30fe9ac835384393c65e8210b0581f590eeef9a4c9b135fe3048e6d"
     ],
     [
       "paper-fish.mjs",
@@ -1040,7 +1076,7 @@ const generation = {
     ],
     [
       "valley.mjs",
-      "9e3ac7cc5a6ef9b77e41dd91ab079486bf623b0aa74979b4e32fdda5aee01952"
+      "32e63017592043694c6141b6c64523c0e64d1d82387dae292ea67d1a6e4cca5f"
     ],
     [
       "vendor/ink.mjs",
