@@ -8,6 +8,8 @@ import {giveToDot} from './reed-core.mjs';
 import {attachSeedOwl} from './seed-owl.mjs';
 import {attachHighFord} from './high-ford.mjs';
 import {attachRibbonBox} from './ribbon-box.mjs';
+import {attachGlobe} from './globe.mjs';
+import {readGlobe} from './globe-core.mjs';
 import {attachDialogue} from './dialogue-ui.mjs';
 import {attachJug} from './jug.mjs';
 import {attachGarden} from './garden-book.mjs';
@@ -20,6 +22,7 @@ import {attachActFour} from './act-four-panel.mjs';
 import {attachActThree} from './act-three-panel.mjs';
 import {attachBirthday} from './birthday.mjs';
 import {attachMarket} from './orchard.mjs';
+import {marshText} from './tray-core.mjs';
 
 import {attachFirstPage} from './first-page.mjs';
 import {attachBookstall} from './bookstall.mjs';
@@ -148,6 +151,9 @@ export function attachValley(scene, round, farms, library, audio) {
   const ribbonBox = attachRibbonBox(round, farms);
   byId('seed-owl-open').onclick = event => owl.open(event.currentTarget);
   byId('ribbon-box-open').onclick = event => ribbonBox.open(event.currentTarget);
+  // Spec 677: Dot's globe at the ferry. Only a pinned postcard is saved.
+  const globe = attachGlobe(round, farms, audio, () => refresh());
+  byId('globe-open').onclick = event => globe.open(event.currentTarget);
 
   // Share the barn presenter, but keep a stop's focus and asynchronous load independent.
   const talk = byId('stop-talk'), chat = byId('stop-chat');
@@ -362,6 +368,13 @@ export function attachValley(scene, round, farms, library, audio) {
       painting.fillStyle(0xf8c55b).fillCircle(x, y - 5, 4);
       pennant(painting, flag, x, y, 43);
     }
+    if (readGlobe(round.story?.globe)) {
+      // Spec 677: the player's postcard on Dot's post table, behind her.
+      const x = ferry.x + 38, y = ferry.y - 58;
+      painting.fillStyle(0x51382e).fillRect(x - 1, y - 1, 20, 15);
+      painting.fillStyle(0xfff6db).fillRect(x, y, 18, 13);
+      painting.fillStyle({ocean: 0x3d8fbf, arctic: 0xd8eef8, antarctic: 0xf4f7fb, canopy: 0x5c9a4c}[round.story.globe]).fillRect(x + 2, y + 2, 14, 7);
+    }
   }
 
   function here() {
@@ -469,7 +482,8 @@ export function attachValley(scene, round, farms, library, audio) {
       return round.ribbons ? 'Play your tune!' : 'Can you fix the magpie’s tune?';
     }
     if (stop.id === 'marsh') {
-      return round.marsh ? 'Morning ' + round.marsh.morning + ' · Later ' + round.marsh.later : stop.story;
+      // Spec 676: a sign offered at Bramble's tray adds a line after the water text.
+      return marshText(round.marsh ? 'Morning ' + round.marsh.morning + ' · Later ' + round.marsh.later : stop.story, round);
     }
     if (stop.id === 'vadoalto') {
       return round.mail?.carried ? 'Another letter? Nuria’s ready to print.' : 'Help Nuria mail her storm sketch.';
@@ -724,6 +738,7 @@ export function attachValley(scene, round, farms, library, audio) {
     byId('seed-owl-open').hidden = current?.id !== 'farm';
     ford.enter.hidden = current !== gate;
     byId('ribbon-box-open').hidden = current?.id !== 'ribbon';
+    byId('globe-open').hidden = current?.id !== 'ferry';
     const neighbour = neighbours[current?.id];
     talk.hidden = !neighbour;
     talk.textContent = neighbour ? 'Talk to ' + neighbour : '';
@@ -821,6 +836,7 @@ export function attachValley(scene, round, farms, library, audio) {
     owl.close();
     ford.close();
     ribbonBox.close();
+    globe.close();
     jug.close();
     garden.close();
     ending.close();
@@ -908,6 +924,6 @@ export function attachValley(scene, round, farms, library, audio) {
   return {
     jug, nearby, startPaper, moth, herons, marshAt, stopCalls: river.stopCalls,
     refresh() { reset(); lead(round.potion); refresh(); },
-    get open() { return panel.open || owl.active() || ribbonBox.active() || chat.open || jug.active || story.active() || herons.active || actThree.active() || actFour.active() || actFive.active() || actSix.active(); },
+    get open() { return panel.open || owl.active() || ribbonBox.active() || globe.active() || chat.open || jug.active || story.active() || herons.active || actThree.active() || actFour.active() || actFive.active() || actSix.active(); },
   };
 }

@@ -1,3 +1,4 @@
+import {endVisit} from './tray-core.mjs';
 import {applyRound, emptyProgress, formatProgressPreview, loadRound, makeCopy, playPreferences, previewCopy, previewLegacy, readableFarm} from './farm-data.mjs';
 import {readStory} from './first-page-core.mjs';
 import {canChooseArrival, chooseArrival, mergeStory} from './story-layer-core.mjs';
@@ -219,6 +220,7 @@ export function attachFarmPanel(round, welcome, refreshRound, resetWalk) {
         round.storyRaw = mergeStory(round.storyRaw, round.story);
       }
     } else {
+      endVisit(round);
       loadRound(round, farm?.progress ?? emptyProgress());
       round.spareVisit = spare;
       resetWalk();

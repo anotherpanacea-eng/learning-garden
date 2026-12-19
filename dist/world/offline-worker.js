@@ -1,6 +1,6 @@
 /* Generated for dist/world by scripts/build-world-offline.mjs. */
 const generation = {
-  "fingerprint": "72c0f93a722e52c0a742c6817e68c5667ca82199a603d6810e33c3d473c59c87",
+  "fingerprint": "30b3f78aca10a6d97d6df4d347caf4773b11a66114ac2ae014607b8941ff2baf",
   "assets": [
     [
       "../act-two-content.mjs",
@@ -164,11 +164,11 @@ const generation = {
     ],
     [
       "art/flight.json",
-      "c5f5d606bb7f5d2e394999dc9f3d778354fdd112978539eaf933e90faa7a8dbd"
+      "b9340b544ff5f48c5c824fa2a63c88ad18eacf7cc7ae95eb6329d064071ade42"
     ],
     [
       "art/flight.png",
-      "3f2ab6e65ac0202a27fcc0ecd0e20d9ce7ac84300a27955a6700cc1bfa4238d3"
+      "087264c5011a3bf344ebc2277b7076773933a2ccf689560fd1622abd2058daaa"
     ],
     [
       "art/flooded-island.webp",
@@ -571,6 +571,58 @@ const generation = {
       "102b46ae898d1540b8d8f40bb63db0153b9331369410fd6cf5f3e5d5c30c8343"
     ],
     [
+      "content/globe-land.json",
+      "e42af8ccd700878d50ecd77e76381b9df23e45831b414a9dde6b5c0801e5f7dd"
+    ],
+    [
+      "content/globe-photos/amazon.jpg",
+      "1d953f008e91b2d8582c4cf3015370b34d01297f4aad190007311b9f138b2a80"
+    ],
+    [
+      "content/globe-photos/arctic.jpg",
+      "349c772566eb2206b7b4d8b05c49e6dd1132ba86d505d575cac3b783179bc569"
+    ],
+    [
+      "content/globe-photos/bear.jpg",
+      "3ac702eb681c338b848284a9c0ede812bc85431fff755ec499c162260247fc24"
+    ],
+    [
+      "content/globe-photos/emperor.jpg",
+      "720b1ca7805f45b58f216a40f5378158b9b37b84c07926aa81a22f25dbb834a8"
+    ],
+    [
+      "content/globe-photos/flying-fish.jpg",
+      "7b1bea03b4ade769f3152bb19a08d3c2f38691dd9496eac7477fca3a659422d5"
+    ],
+    [
+      "content/globe-photos/humpback.jpg",
+      "4c94774a8ce74f333d85f49e9192d687d5f7419dc332d9a0f979b3baa6780f46"
+    ],
+    [
+      "content/globe-photos/leatherback.jpg",
+      "a3c4ad9c24d8c14f1827fb9542b60ee8c83dbc902aef5a90a172fe02ef2785e1"
+    ],
+    [
+      "content/globe-photos/pacific.jpg",
+      "294434bfefb4d64b35d8ddc427924c468bc9c2e3dd9fabc8e81ae3c2c3a55775"
+    ],
+    [
+      "content/globe-photos/sloth.jpg",
+      "0c1049c8dd22b6ca393f567169bd8ac17ae9bc1b12d9ade06b13cb4e9645de3a"
+    ],
+    [
+      "content/globe-photos/walrus.jpg",
+      "041d5ece3492b5cf20f7e2a076c122d138ad7f8760eab0e4bd3ebdc516013d3f"
+    ],
+    [
+      "content/globe-photos/weddell.jpg",
+      "23b2975024b3d062e9eb79bdef6480653554105445d8ea7143c3ccc002a61664"
+    ],
+    [
+      "content/globe.json",
+      "afe8203630a709212fd9c54c65096a41016e358e870a7c4a427ca5edc50a61bd"
+    ],
+    [
       "content/jug.json",
       "ecf3a3a3c1fca85c7838554da09b46cfb20f7a0f5afbc67658a98b20a27abb73"
     ],
@@ -613,6 +665,18 @@ const generation = {
     [
       "content/supper.json",
       "f7668fc21b3c5332ef0925fd1c56f3d1e67558d000a3c2494b36aeebdb2b8066"
+    ],
+    [
+      "content/tray-photos/footprints.jpg",
+      "dab88162a9dd0a6bacd89c144e8b81712680d556322d8e4ecdaf7a88a8421b0a"
+    ],
+    [
+      "content/tray-photos/museum-tooth.jpg",
+      "160e4c055997b3531503664f927992ae4019e3b5a2f3a3c5b59bd0c629418200"
+    ],
+    [
+      "content/tray.json",
+      "51a7ccafc7d0cdc88c9897f94121a238976305645fe6320989025e5e20b08a0b"
     ],
     [
       "content/valley.json",
@@ -672,11 +736,11 @@ const generation = {
     ],
     [
       "farm-data.mjs",
-      "10550319e1255089d5944d3d000d4471c7f2512f71664c86ba0630e11aa4024b"
+      "9b385865abdb0c389b985f701b9ab6a8a6b74024d92346402e0e6c9ac98caf48"
     ],
     [
       "farm-panel.mjs",
-      "4ad0c344123658eb3451dee8d1a5c46660f14dea3b6f5c3c5066ada041b0332d"
+      "1ca10a40dc3e18a7af60f62b9a2d918c85e287e7e5ac5ec68b605e95f1491894"
     ],
     [
       "farm-store.mjs",
@@ -688,7 +752,7 @@ const generation = {
     ],
     [
       "first-page-core.mjs",
-      "2687ce4a2b84955f09f51eb6a2bbc47e7af55edf5c52d36fd494f025338f4f0d"
+      "bddb05074405332b81b1543dbfd066feec275d935f3ded1f9843492406f30607"
     ],
     [
       "first-page.css",
@@ -700,11 +764,11 @@ const generation = {
     ],
     [
       "garden-book.mjs",
-      "ff341e2b49b391d3a27cf4a5261d6579b8f19cd36ebac3a829ea177e961c4440"
+      "116590ecb5783d2517bf71b8ee3849b8930e066f7b62403f9c160c103e0b9a48"
     ],
     [
       "garden-core.mjs",
-      "715dd03307856453af79326e4775fdaf2356bd51d07b0e64898b3bba9c4710b9"
+      "dc6c5f350b82bc212bf3b51951eee0d5483cf433b4df0bbf632c753958e95a06"
     ],
     [
       "garden-plants.mjs",
@@ -716,11 +780,23 @@ const generation = {
     ],
     [
       "garden.css",
-      "4481c7bc2db7177f90bc6496c6296269c63ce880af2b99427bd914e2eea18eb5"
+      "c0d6b67b51a0d16ae1f5b7554134dce513159d72c6b5d3346c92ec26cc348ac6"
     ],
     [
       "glass.mjs",
       "df707ce9e0f691ebf11807067a1fc8ff16ebd24dc0f00dd0f7e5c0784c8cdef2"
+    ],
+    [
+      "globe-core.mjs",
+      "3003100e9f1656a185d810a3d057ccd29e94fdb5b29b04cf4f68258fbbdd3503"
+    ],
+    [
+      "globe.css",
+      "b98ba0437e1819877d734bbfe3f70c1a6288d8be0f0ebaeaa57ca5a8caab85ce"
+    ],
+    [
+      "globe.mjs",
+      "5157c8cf8d6bca9e6e655755a51d7e5e908dd5643d420ecdb0ce724d6e2b2a0d"
     ],
     [
       "guide-voice.mjs",
@@ -772,7 +848,7 @@ const generation = {
     ],
     [
       "index.html",
-      "3941651209a01e1f5938b2dc79a35adddc2ec4d3ca6c44440029ec87808226da"
+      "56921aab73bef9f9b354f3617f61fd68316f4e2af5ead9d445295a4ccbafa338"
     ],
     [
       "invitation.css",
@@ -932,11 +1008,11 @@ const generation = {
     ],
     [
       "orchard.mjs",
-      "ef5a4b86d7727e1fffe2cb27873cb75378faed7b71a0d164ed993616c9434793"
+      "0a6bf0b2bdf90a692d928ec689fce71169b266c3d2313411167c3309c31f3998"
     ],
     [
       "paint.mjs",
-      "19809613e271a7a567ae1a43d170273cde253b538ccbdc73749ec07d3e45e82d"
+      "519971d5695becd28056da80f81aa3cfc460d4a43d6cadbcdb40f6903b0da554"
     ],
     [
       "paper-fish.mjs",
@@ -1112,7 +1188,7 @@ const generation = {
     ],
     [
       "story-layer-core.mjs",
-      "0687a09352cea89984cf4c9f750d0fe1391fb88f89b98e61f845efe5bb09097e"
+      "aa52efdf8e0d0ce1fb994291561aa49c16972e463a894ac2bcb73cc444ae9097"
     ],
     [
       "supper-core.mjs",
@@ -1123,12 +1199,24 @@ const generation = {
       "62f7bd18b7d1783c3defe0ca985405dfa8191cdbee9e8abbd93b4497cc84d9f2"
     ],
     [
+      "tray-core.mjs",
+      "07e9a6a75004ae776887925ddea83fc7f302ace1fd63a70449e2d85629a2246a"
+    ],
+    [
+      "tray.css",
+      "da67b7737959abc56e422efba3b9cbea4cb5158592dcf5c6b6def1d077fe39a8"
+    ],
+    [
+      "tray.mjs",
+      "dbf7fe0cd3fa3b590188589b5ba3b1cb0b0a21ee260f1ee8f4ebd537148279d2"
+    ],
+    [
       "valley-core.mjs",
       "0ed53955029ab0495540e418efedf1e66d58487944e104ae44c0d74f9d6cdb9b"
     ],
     [
       "valley.mjs",
-      "1549fb174f8864543e0e0419af69ff853c833393b669cb8625e80c391125726b"
+      "04c718f820dff1dd0f944db7645cce97b85ed0889550c3324505e8a0e4707be7"
     ],
     [
       "vendor/ink.mjs",

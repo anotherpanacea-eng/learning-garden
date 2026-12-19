@@ -16,11 +16,13 @@
   <link rel="stylesheet" href="./bookstall.css">
   <link rel="stylesheet" href="./first-page.css">
   <link rel="stylesheet" href="./orchard.css">
+  <link rel="stylesheet" href="./tray.css">
   <link rel="stylesheet" href="./market-rate.css">
   <link rel="stylesheet" href="./garden.css">
   <link rel="stylesheet" href="./jug.css">
   <link rel="stylesheet" href="./seed-owl.css">
   <link rel="stylesheet" href="./ribbon-box.css">
+  <link rel="stylesheet" href="./globe.css">
   <link rel="stylesheet" href="./birthday.css">
   <link rel="stylesheet" href="./morning.css">
   <link rel="stylesheet" href="./invitation.css">
@@ -363,6 +365,7 @@
       <button class="local-toy" id="garden-open" type="button" hidden>Garden book</button>
       <button class="local-toy" id="seed-owl-open" type="button" hidden>Guessing Owl</button>
       <button class="local-toy" id="ribbon-box-open" type="button" hidden>Ribbon box</button>
+      <button class="local-toy" id="globe-open" type="button" hidden>Dot’s globe</button>
       <button class="local-toy" id="stop-talk" type="button" hidden></button>
       <button class="local-toy" id="a4-open-account" type="button" hidden>Hollis’s ledger</button>
       <button class="local-toy" id="a4-open-meeting" type="button" hidden>Town meeting</button>
@@ -502,6 +505,7 @@
         <p id="garden-words">“No sparrows on the rail on Monday morning,” reads Dot. Pip points. “Then who was there at teatime?”</p>
         <div id="garden-tools">
           <button id="garden-help" aria-expanded="false" aria-controls="garden-example">Try it with Dot</button>
+          <button id="garden-claim-open" aria-expanded="false" aria-controls="garden-claim">Check Dot’s claim</button>
           <button id="garden-share" hidden>Offer my plan</button>
         </div>
         <p id="garden-kept" role="status" hidden></p>
@@ -516,6 +520,16 @@
         </div>
       </section>
       <section id="garden-record" aria-label="Sparrow notes">
+        <div id="garden-claim" hidden>
+          <h2 id="garden-claim-title" tabindex="-1" aria-describedby="garden-claim-prompt">Check Dot’s claim</h2>
+          <p id="garden-claim-prompt"></p>
+          <div id="garden-claim-choices" role="group" aria-label="Answer Dot" hidden></div>
+          <p id="garden-claim-reply" role="status"></p>
+          <div id="garden-claim-nav">
+            <button id="garden-claim-next" type="button">Next question</button>
+            <button id="garden-claim-close" type="button">Back to my plan</button>
+          </div>
+        </div>
         <h2>When shall we look?</h2>
         <div id="garden-plans" role="group" aria-label="Choose a plan"></div>
         <table id="garden-table" aria-label="Sparrows at each visit">
@@ -585,6 +599,7 @@
         <button id="market-share" hidden>Show the town my idea</button>
         <span id="market-pin" role="status" hidden>An apple on the post for your idea.</span>
       </div>
+      <div id="market-tray"></div>
     </div>
   </dialog>
 
