@@ -1,5 +1,7 @@
 # After the Storm: current roadmap
 
+[Willowbank · Music box release checks](https://github.com/anotherpanacea-eng/learning-garden/pull/770#issuecomment-7871208942) · [Repairs across the acts](specs/699-willowbank-music-box.md)
+
 [Willowbank 1.1 · Marsh and ledger release checks](https://github.com/anotherpanacea-eng/learning-garden/pull/769#issuecomment-7870323779) · [Pip’s boots and the day the geese ran](specs/698-marsh-and-ledger.md)
 
 [Willowbank 1.0 · iPad walking and zoom recovery checks](https://github.com/anotherpanacea-eng/learning-garden/pull/768#issuecomment-7869697169)

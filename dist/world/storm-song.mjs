@@ -109,10 +109,10 @@ export function singInRain(scene, canvas, art, lantern, audio, words) {
     audible = false;
     audio.stopNotes();
   }, options);
-  document.getElementById('keeper-hear').addEventListener('click', () => {
-    // Stop a reply for the reader, but let the rain fall during the opening.
-    if (song.notes.length) pause();
-  }, options);
+  // Silence Ember's scheduled answer before the reader or the music box.
+  document.getElementById('keeper').addEventListener('click', event => {
+    if (song.notes.length && event.target.closest('#keeper-hear, #music-box button')) pause();
+  }, {...options, capture: true});
   document.addEventListener('visibilitychange', () => { if (document.hidden) pause(); }, options);
   window.addEventListener('pagehide', pause, options);
   // Slow artwork can finish after the still frame, even with motion off.

@@ -44,6 +44,8 @@ export const runtimePaths = Object.freeze([
   'content/supper.json', 'supper-core.mjs', 'supper-scene.mjs', 'counter.css', 'batch-planner.mjs', 'counter.mjs', 'square.mjs',
   'content/ribbons.json', 'ribbon-core.mjs', 'ribbon-scene.mjs', 'bow-core.mjs', 'bow.mjs', 'bow.css',
   'content/bell-boat.json', 'quay-core.mjs', 'quay.mjs', 'quay.css', 'quay-scene.mjs', 'quay-houses.mjs', 'bell-boat.mjs',
+  'music-box.mjs', 'music/broken.mp3', 'music/spring.mp3', 'music/first-pin.mp3',
+  'music/echo.mp3', 'music/both-pins.mp3', 'music/home.mp3',
   'narration.mjs', 'voices/barn.mp3', 'voices/shopA.mp3', 'voices/cottage.mp3', 'voices/shopB.mp3',
   'voices/boat.mp3', 'voices/half.mp3', 'voices/level.mp3',
   'guide-voice.mjs', 'voices/cues.mjs', 'voices/stage.mp3', 'voices/map.mp3',
