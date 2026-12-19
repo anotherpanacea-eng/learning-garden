@@ -1,0 +1,47 @@
+{
+  "id": "TOPIC-TRIAGE-s7-weather-2",
+  "type": "TOPIC-TRIAGE",
+  "tier": "A",
+  "batch": "willowbank-science",
+  "inputs": {
+    "pins": {
+      "main": "9a0aa5de209cbc25a5e090ffe04ae2a4ea252db3",
+      "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+    },
+    "files": [
+      "curriculum/six-act-topic-plan.csv",
+      "curriculum/marble/dependencies.json",
+      "factory/lesson-brief.md",
+      "dist/world/storm-film.mjs",
+      "dist/world/storm-window.mjs",
+      "dist/world/index.html",
+      "dist/weather-tally-core.mjs"
+    ],
+    "topic_ids": [
+      "mt_AghN5YcCHX",
+      "mt_AB-TEMXSGJ",
+      "mt_-UAxilUtUt",
+      "mt_JmMtZCifJB",
+      "mt_DbI1kNg_0R",
+      "mt_TMOzMCE17H",
+      "mt_6EfevRyeFW",
+      "mt_VI5kdtf28e",
+      "mt_3pgTpuetKi",
+      "mt_-YYnLLIZh5",
+      "mt_fkcxpeYP85",
+      "mt_iiUdDUEEGY"
+    ],
+    "seat": "Neon High",
+    "brief": "Triage the second 12 Weather & Climate topics against observed storm film, storm window, and valley behaviour, keeping advanced climate/hazard/atmosphere claims unassigned and flagging every safety or hazard claim for separate source review."
+  },
+  "output": "factory/out/topic-triage/s7-weather-2.json",
+  "checks": [
+    "Match topic names and direct hard/soft edges to the pinned Marble source.",
+    "Flag hazard, safety, and climate claims for separate source review; leave unsupported topics unassigned."
+  ],
+  "accept": "LG-100 candidate routes only. Cite observable player action, missing evidence, safety review flags, and a plausible return. Leave unsupported topics unassigned.",
+  "forbid": [
+    "Model-as-safety-guidance or evacuation diagnosis",
+    "New save fields, scoring, credit or atlas edits"
+  ]
+}

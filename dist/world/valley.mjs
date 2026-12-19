@@ -1,3 +1,4 @@
+import {attachShortFilms} from './short-films.mjs';
 import {valley as content} from './core.mjs';
 import {advanceDay} from './valley-core.mjs';
 import {attachRiverbank} from './riverbank.mjs';
@@ -5,6 +6,7 @@ import {attachMooring, windowStory} from './mooring.mjs';
 import {envelope, hasArt, millCat, sprite, stamp} from './paint.mjs';
 import {giveToDot} from './reed-core.mjs';
 import {attachSeedOwl} from './seed-owl.mjs';
+import {attachHighFord} from './high-ford.mjs';
 import {attachRibbonBox} from './ribbon-box.mjs';
 import {attachGlobe} from './globe.mjs';
 import {readGlobe} from './globe-core.mjs';
@@ -13,8 +15,14 @@ import {attachJug} from './jug.mjs';
 import {attachGarden} from './garden-book.mjs';
 import {attachLoft} from './loft.mjs';
 import {attachCelebration} from './celebration.mjs';
+import {attachActSix} from './act-six-panel.mjs';
+import {isIslandEggHatched} from './act-six-core.mjs';
+import {attachActFive} from './act-five-panel.mjs';
+import {attachActFour} from './act-four-panel.mjs';
+import {attachActThree} from './act-three-panel.mjs';
 import {attachBirthday} from './birthday.mjs';
 import {attachMarket} from './orchard.mjs';
+
 import {attachFirstPage} from './first-page.mjs';
 import {attachBookstall} from './bookstall.mjs';
 import {mountStall} from './bookstall-scene.mjs';
@@ -136,7 +144,9 @@ function paintBridge(g, bridge) {
 
 export function attachValley(scene, round, farms, library, audio) {
   const {playSound} = audio;
+  const films = attachShortFilms(audio);
   const owl = attachSeedOwl(round, farms);
+  const ford = attachHighFord(scene);
   const ribbonBox = attachRibbonBox(round, farms);
   byId('seed-owl-open').onclick = event => owl.open(event.currentTarget);
   byId('ribbon-box-open').onclick = event => ribbonBox.open(event.currentTarget);
@@ -193,8 +203,19 @@ export function attachValley(scene, round, farms, library, audio) {
   const reed = attachReed(round, farms, () => { refresh(); mailStrip(); }, audio, () => travel(ferry));
   const garden = attachGarden(scene, round, farms, refresh, audio);
   const market = attachMarket(scene, round, farms, refresh, audio);
+  const boatsOpen = byId('boats-open');
+  function handback() {
+    byId('boats-return').hidden = here() !== ferry || round.spareVisit !== 'landing';
+  }
+  byId('boats-take').onclick = () => {
+    if (here() !== ferry || round.spareVisit !== 'landing') return;
+    round.spareVisit = undefined;
+    handback();
+    boatsOpen.focus();
+  };
   const loft = attachLoft(scene, round, farms, refresh, audio);
-  const ending = attachCelebration(scene, round, farms, refresh, audio);
+  let actThree, actFour, actFive, actSix;
+  const ending = attachCelebration(scene, round, farms, refresh, audio, trigger => actThree?.open(trigger));
   byId('loft-open').onclick = loft.open;
   const story = attachFirstPage(scene, round, farms, refresh, audio, () => {
     if (!scene.travelTo(cafe)) return;
@@ -202,7 +223,29 @@ export function attachValley(scene, round, farms, library, audio) {
     if (panel.open) draw('arrival');
     else open('arrival');
     void counter.open('cafe', () => story.open());
-  }, {market, garden, birthday, loft, ending});
+  }, {market, garden, birthday, loft, ending, actSix: {open: t => actSix.open(t)}, actFive: {open: t => actFive.open(t)}, actFour: {open: t => actFour.open(t)}, actThree: {open: (t, tab) => actThree?.open(t, tab), cancelPending: () => actThree?.cancelPending?.()}});
+  actThree = attachActThree(scene, round, farms, refresh, audio, () => story.open(), handback, ford, t => actFour.open(t));
+  actFour = attachActFour(scene, round, farms, refresh, audio, () => story.open(), t => actFive.open(t));
+  actFive = attachActFive(scene, round, farms, refresh, audio, () => story.open(), t => actSix.open(t));
+  actSix = attachActSix(scene, round, farms, refresh, audio, () => story.open());
+  byId('a5-open').onclick = e => {
+    actThree.cancelPending();
+    void actFive.open(e.currentTarget, true);
+  };
+  const townDoors = {account: 'cafe', meeting: 'cafe', orchard: 'marsh', gazette: 'paris'};
+  for (const code of Object.keys(townDoors)) {
+    byId('a4-open-' + code).onclick = e => {
+      actThree.cancelPending();
+      void actFour.open(e.currentTarget, code);
+    };
+  }
+  boatsOpen.onclick = event => {
+    actThree.cancelPending();
+    actThree.market.open(event.currentTarget);
+  };
+  byId('act3-seeds-open').onclick = e => actThree.seeds.open(e.currentTarget);
+  byId('act3-route-open').onclick = e => actThree.route.open(e.currentTarget);
+  byId('act3-letters-open').onclick = e => actThree.letters.open(e.currentTarget);
   const jug = attachJug(scene, round, farms, audio, {
     story: () => story.open(),
     map() {
@@ -282,6 +325,7 @@ export function attachValley(scene, round, farms, library, audio) {
   function refresh(handingOver = false) {
     const {lantern: light, pennant: flag, phase, colour} = round.day ?? {};
     story.refresh();
+    actThree.refresh();
     mooring.place(round.quay);
     const stop = panel.open && here();
     if (stop && invitations[stop.id]) {
@@ -374,6 +418,7 @@ export function attachValley(scene, round, farms, library, audio) {
   }
 
   function travel(stop) {
+    actThree?.cancelPending?.();
     if (!scene.travelTo(stop)) return;
     playSound(390);
     draw('arrival');
@@ -430,6 +475,7 @@ export function attachValley(scene, round, farms, library, audio) {
       const sum = guests > 1 ? Array(guests).fill(bites).join('\u202f+\u202f') + '\u202f=\u202f' : '';
       return 'Count with Ember! ' + sum + (guests * bites);
     }
+    if (stop.id === 'ferry' && isIslandEggHatched(round.story)) return 'Sail to the island. Meet the little dragon in the nest.';
     if (stop.id === 'ferry' && round.egg) return 'Sail to the island. Hum to the egg in its nest.';
     if (stop.id === 'ribbon') {
       return round.ribbons ? 'Play your tune!' : 'Can you fix the magpie’s tune?';
@@ -450,6 +496,7 @@ export function attachValley(scene, round, farms, library, audio) {
   }
 
   const invitations = {
+    ferry: [boatsOpen, 'boats-visit'],
     mill: [toMill, 'mill-wait'],
     cafe: [toCounter, 'ember-visit'],
     ribbon: [toCounter, 'bramble-visit'],
@@ -474,6 +521,7 @@ export function attachValley(scene, round, farms, library, audio) {
       return;
     }
     const guest = byId(invitations[stop.id][1]).firstElementChild.cloneNode(true);
+    if (stop === ferry) guest.append(stamp(scene, 'fox', '🦊'));
     const picture = stop === landing && round.quay;
     const pair = stop === marsh && round.marsh;
     const meal = stop === cafe && round.supper, row = stop === gate && round.ribbons;
@@ -678,6 +726,7 @@ export function attachValley(scene, round, farms, library, audio) {
     story.entrance(folded ? current.id : null,
       !watching && !dawn && (!folded || current.id === 'farm' || current === cafe));
     toBook.hidden = current?.id !== 'paris';
+    byId('a5-open').hidden = !folded || current?.id !== 'paris';
     toQuay.hidden = current !== landing;
     toHeron.hidden = current !== marsh;
     toReed.hidden = !['marsh', 'vadoalto'].includes(current?.id);
@@ -685,6 +734,7 @@ export function attachValley(scene, round, farms, library, audio) {
     byId('stop-story').textContent = localStory(current, day);
     toMill.hidden = current?.id !== 'mill';
     byId('seed-owl-open').hidden = current?.id !== 'farm';
+    ford.enter.hidden = current !== gate;
     byId('ribbon-box-open').hidden = current?.id !== 'ribbon';
     byId('globe-open').hidden = current?.id !== 'ferry';
     const neighbour = neighbours[current?.id];
@@ -694,8 +744,17 @@ export function attachValley(scene, round, farms, library, audio) {
     byId('garden-open').hidden = current?.id !== 'farm';
     byId('loft-open').hidden = current !== cafe;
     byId('market-open').hidden = current !== cafe;
+    boatsOpen.hidden = current !== ferry;
+    handback();
+    for (const [code, place] of Object.entries(townDoors)) {
+      byId('a4-open-' + code).hidden = !folded || current?.id !== place;
+    }
+    byId('act3-seeds-open').hidden = !folded || current !== marsh;
+    byId('act3-route-open').hidden = !folded || current !== gate;
+    byId('act3-letters-open').hidden = !folded || !['saules', 'vadoalto'].includes(current?.id);
     toCounter.hidden = !['cafe', 'ribbon'].includes(current?.id);
     toCounter.textContent = current?.id === 'cafe' ? 'Serve Ember' : 'Tie ribbons';
+    films.offer(current?.id);
     visit.hidden = !current;
     if (current) visit.textContent = 'Visit ' + current.room + ' online';
     if (folded) {
@@ -753,20 +812,27 @@ export function attachValley(scene, round, farms, library, audio) {
     panel.close();
     library.show(stop);
   });
-  unfold.addEventListener('click', () => draw('map'));
+  unfold.addEventListener('click', () => {
+    actThree.cancelPending?.();
+    draw('map');
+  });
   panel.addEventListener('close', () => {
+    actThree.cancelPending?.();
     if (panel.open) return;
+    films.close();
     stopScene();
     if (!document.querySelector('dialog[open]') && document.activeElement !== byId('wick-go') &&
         document.activeElement !== byId('farm-action')) map.focus({preventScroll: true});
   });
   function reset() {
+    films.close();
     mill.close();
     birthday.close();
     counter.close();
     reed.close();
     if (dialogue.openState) dialogue.close({returnFocus: false});
     owl.close();
+    ford.close();
     ribbonBox.close();
     globe.close();
     jug.close();
@@ -774,6 +840,10 @@ export function attachValley(scene, round, farms, library, audio) {
     ending.close();
     loft.close();
     market.close();
+    actSix.reset();
+    actFive.reset();
+    actFour.reset();
+    actThree.reset();
     story.close();
     herons.close();
     book.close();
@@ -781,7 +851,11 @@ export function attachValley(scene, round, farms, library, audio) {
     stopScene();
     if (panel.open) panel.close();
   }
-  window.addEventListener('pagehide', reset);
+  window.addEventListener('pagehide', () => {
+    round.spareVisit = undefined;
+    handback();
+    reset();
+  });
   let lastStop;
   function nearby() {
     const stop = here();
@@ -806,21 +880,30 @@ export function attachValley(scene, round, farms, library, audio) {
   // A touch in WebKit can leave focus on the outer dialog. Give the
   // nested activity a stable button to return to, including after replay.
   panel.addEventListener('click', event => {
+    if (event.target.closest('#jug-open, #garden-open, #loft-open, #market-open')) actThree.cancelPending?.();
     event.target.closest('.local-toy')?.focus({preventScroll: true});
   }, true);
-  toMill.addEventListener('click', () => { if (here()?.id === 'mill') void mill.open(); });
-  toBook.addEventListener('click', () => { if (here()?.id === 'paris') void book.open(); });
+  byId('short-watch').addEventListener('click', () => {
+    actThree.cancelPending?.();
+    square.stop();
+    films.watch(here()?.id);
+  });
+  toMill.addEventListener('click', () => { actThree.cancelPending?.(); if (here()?.id === 'mill') void mill.open(); });
+  toBook.addEventListener('click', () => { actThree.cancelPending?.(); if (here()?.id === 'paris') void book.open(); });
   toQuay.addEventListener('click', () => {
+    actThree.cancelPending?.();
     mooring.stop();
     if (here() === landing) void quay.open();
   });
-  toHeron.addEventListener('click', watchHeron);
+  toHeron.addEventListener('click', () => { actThree.cancelPending?.(); watchHeron(); });
   toReed.addEventListener('click', () => {
+    actThree.cancelPending?.();
     river.stop();
     const id = here()?.id;
     if (id === 'marsh' || id === 'vadoalto') void reed.open(id);
   });
   toCounter.addEventListener('click', () => {
+    actThree.cancelPending?.();
     square.stop();
     const id = here()?.id;
     if (id === 'cafe' || id === 'ribbon') void counter.open(id);
@@ -828,6 +911,7 @@ export function attachValley(scene, round, farms, library, audio) {
   near.addEventListener('click', () => { if (here()) open('arrival'); });
   map.hidden = false;
   map.addEventListener('click', () => {
+    actThree.cancelPending?.();
     open(round.day?.phase === 'dusk' && here()?.id === 'farm' ? 'arrival' : 'map');
   });
   function startPaper() {
@@ -838,6 +922,6 @@ export function attachValley(scene, round, farms, library, audio) {
   return {
     jug, nearby, startPaper, moth, herons, marshAt, stopCalls: river.stopCalls,
     refresh() { reset(); lead(round.potion); refresh(); },
-    get open() { return panel.open || owl.active() || ribbonBox.active() || globe.active() || chat.open || jug.active || story.active() || herons.active; },
+    get open() { return panel.open || owl.active() || ribbonBox.active() || globe.active() || chat.open || jug.active || story.active() || herons.active || actThree.active() || actFour.active() || actFive.active() || actSix.active(); },
   };
 }

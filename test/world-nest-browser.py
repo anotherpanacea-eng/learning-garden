@@ -94,10 +94,13 @@ def play(page):
     trace(arc)
     answer = song.screenshot()
     assert answer != hello
+    # Compare the actual strokes. Compositing the moving scenery behind the
+    # rounded canvas can change screenshot pixels even with identical ink.
+    ink = song.evaluate('canvas => canvas.toDataURL()')
     trace(arc[:3], 'touchCancel')
-    assert song.screenshot() == answer, 'cancelling a stroke must not send a call'
+    assert song.evaluate('canvas => canvas.toDataURL()') == ink, 'cancelling a stroke must not send a call'
     trace([(.5, .65), (.5, .35), (.5, -.04)])
-    assert song.screenshot() == answer, 'a slipped stroke must not send a call'
+    assert song.evaluate('canvas => canvas.toDataURL()') == ink, 'a slipped stroke must not send a call'
     # Three deliberate notes should not turn into a nine-note scale on the way back.
     nest.get_by_role('button', name='Mute world sounds').tap()
     page.evaluate("""() => {

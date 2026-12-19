@@ -1,6 +1,6 @@
 import {packets, rules, sortPacket, spare, striped} from './seed-owl-core.mjs';
 
-const owl = `<svg viewBox="0 0 106 104" aria-hidden="true" width="96" height="94">
+const cardOwl = `<svg viewBox="0 0 106 104" aria-hidden="true" width="96" height="94">
   <g fill="#eeb755" stroke="#603c25" stroke-width="3" stroke-linejoin="round">
     <path d="M8 97H98M34 87v10m37-10v10" stroke-width="5" stroke-linecap="round"/>
     <rect x="15" y="34" width="75" height="57" rx="24" fill="#568675"/>
@@ -50,7 +50,7 @@ export function attachSeedOwl(round, farms) {
         <button id="owl-close" aria-label="Close the Guessing Owl">×</button>
       </div>
       <div class="owl-scroll">
-        <div id="owl-window">${owl}<div><strong>Bobbin’s window</strong>
+        <div id="owl-window">${cardOwl}<div><strong>Bobbin’s window</strong>
           <p>A made-up clockwork sorter. It only follows your rule.</p>
           <p>For our pretend seeds, dry tags mean orchard. Wet tags mean marsh.</p>
         </div></div>
@@ -78,6 +78,12 @@ export function attachSeedOwl(round, farms) {
         <div class="owl-row"><button id="owl-pin">Pin this rule card</button></div>
         <p id="owl-note" role="status"></p>
       </div>`;
+    // Keep the working card in place if the painted strip is unavailable.
+    const card = el('window').querySelector('svg');
+    const owl = new Image();
+    owl.alt = '';
+    owl.onload = () => card.replaceWith(owl);
+    owl.src = new URL('./art/guessing-owl.png', import.meta.url);
     dialog.addEventListener('cancel', e => { e.preventDefault(); close(); });
     el('close').onclick = close;
     el('table').onclick = () => {

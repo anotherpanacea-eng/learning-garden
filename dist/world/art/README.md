@@ -80,3 +80,19 @@ The owner selected 23 original Gemini illustrations from the pond and library or
 - Take 1 — ground-sand, ground-soil, ground-dock, rock, tree-pine, flowers-pink, mushrooms, fence-h, reeds, lily-pads, ground-grass-light, flowers-yellow
 
 For each selected original, run `python3 scripts/world-art-sheet.py cut originals/NAME-N.jpg --as NAME --keyed landscape` in a fresh staging folder with just this set. Check each name and size and run the partial manifest check. Generate anchors with `python3 scripts/world-art-sheet.py anchors landscape anchors.json`, then `python3 scripts/world-art-pack.py atlas landscape anchors.json packed`. Copy the packed sprites pair as scenery.png and scenery.json, set the metadata image to scenery.png and rebuild the world offline worker. Retain the keyed originals outside the repository.
+
+## Town repairs and the Guessing Owl
+
+LG-126 uses the owner's selections from LG-95 orders 20–27 in order (takes 2, 2, 1, 1, 2, 2, 2, 1). Gemini Neon High used the built-in Nano Banana generator with the existing game references. The image tool did not display a version. The originals stay outside the repository. Run the sprite step above with width 384, then pack by order name without the take number and with anchors at the bottom centre. Rename the pair to repairs.png and repairs.json and update the image name. The sound cottage stays in the original sheet. Both shop lots use the same set of businesses.
+
+Guessing Owl take 1 has four equally scaled 200-pixel cells in clue order (rest, colour, shape, water). Keep the feet on row 197 even when the owl dips. The original card is the fallback.
+
+## Broom flight and coven
+
+LG-126 uses Gemini's selected hero-broom take 1 and folk-witch-plum-pair take 1. The owner selected the seated rider with staggered boots and the hedgehog with a planted broom. Cut the rider as hero-broom and the two poses as folk-witch-plum-ask,folk-witch-plum-cheer. Use the manifest sizes and the anchors and atlas commands above in an empty staging directory. Rename sprites.png and sprites.json to flight.png and flight.json, update the image name in the metadata, and rebuild the offline inventory. The witch waves within talking distance. The original standing figure and drawn broom remain available if the sheet fails to load.
+
+## Three valley films
+
+The café, Paris archive and Bramble’s gate offer the approved 34, 32 and 31 second Willowbank recuts. The square H.264 copies retain the 864 px, 24 fps animation and the original synthesized scores. The posters come from the same cuts. The English cues in [short-films.mjs](../short-films.mjs) supply both the captions and the readable story. Paris is an imagined flight, separate from Lucie’s historical sources.
+
+The Library keeps its original players, including the gate’s timed example. Watching a valley film does not record an example or change a farm.

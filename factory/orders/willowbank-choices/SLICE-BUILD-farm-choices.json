@@ -1,0 +1,45 @@
+{
+  "id": "SLICE-BUILD-farm-choices",
+  "type": "SLICE-BUILD",
+  "tier": "A",
+  "batch": "willowbank-choices",
+  "inputs": {
+    "pins": {
+      "main": "21b35b7d603d1d9a01d2afd64b19013bc6761314",
+      "spec": "68f91fbfa7d1a37da4abfc489643be34aef0d135",
+      "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d",
+      "chooser": "5835d93acaf2160bb99bd4bdb6ef4913f1c3d054"
+    },
+    "seat": "Codex",
+    "card": "LG-123",
+    "files": [
+      "docs/specs/696-choose-math-and-reading.md",
+      "factory/lesson-brief.md",
+      "docs/specs/681-world-story-layer-and-arrivals.md",
+      "dist/world/farm-panel.mjs",
+      "dist/world/farm-data.mjs",
+      "dist/world/first-page-core.mjs",
+      "dist/world/story-layer-core.mjs",
+      "dist/world/index.html",
+      "test/world-farm-browser.py",
+      "test/world-story-upgrade-browser.py"
+    ],
+    "brief": "Spec 696, §1. Offer optional independent math and reading choices when selecting a picture and in the gear. Own shared controls and storage. Make the same editor callable during an activity. Resolve one default per dimension without writing defaults on open. Supply the integration point for the other three authors.",
+    "chooser_files": [
+      "docs/specs/695-fresh-farm-and-story-directions.md",
+      "test/world-opening-browser.py"
+    ]
+  },
+  "output": "Farm controls and save compatibility PR with an example of changing each choice independently.",
+  "checks": [
+    "Try every combination on a saved and temporary visit. Change one choice, reopen offline, copy and restore. Confirm the other choice and a second farm are unchanged.",
+    "Exercise both new-farm paths including the returning chooser in PR 754. Cancel, abort a write and collide with another tab. Keep a temporary visit and reopen an old save without losing its reading.",
+    "Compare chapter eligibility, unknown data and existing progress before and after. Run farm, upgrade, story-layer, opening and journey checks."
+  ],
+  "accept": "One scoped build PR with tests. Follow the batch README and spec 696. Independent Claude Opus clearance at final head before integration.",
+  "forbid": [
+    "Writing settings to the departing farm or storing a second reading preference",
+    "Inferring ability, locking routes, telemetry or curriculum credit",
+    "Merging or deploying as part of this order"
+  ]
+}

@@ -1,0 +1,78 @@
+/* The café's landscape grid assigns several toys to the same cell.
+   Give the whole row room to wrap, as at the other two film stops. */
+#valley[open][data-view=caption]:has(#local-stop #short-watch:not([hidden])) {
+  max-height: 78svh;
+  overflow-y: auto;
+}
+@media (min-width: 480px) and (max-height: 480px) {
+  #valley[open][data-view=caption]:has(#local-stop #short-watch:not([hidden])) {
+    grid-template-columns: minmax(0, 1fr) auto;
+    max-height: calc(100svh - 12px);
+  }
+  #valley[data-view=caption] #local-stop:has(#short-watch:not([hidden])) {
+    display: flex;
+    grid-column: 1 / -1;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+}
+#valley #local-stop #short-watch {
+  padding: 3px 10px;
+  background: #18564d;
+  color: #fff8df;
+  border-color: #103e39;
+  font-weight: bold;
+  line-height: 1.15;
+  max-width: 100%;
+}
+#short-film {
+  padding: 10px 12px;
+  width: min(44rem, calc(100% - 10px));
+  max-height: calc(100dvh - 10px);
+  overflow: auto;
+  background: #fff6de;
+  color: #442c24;
+  text-align: center;
+}
+#short-film::backdrop { background: #1a1424db; }
+#short-film .dialog-heading {
+  position: sticky;
+  top: -10px;
+  background: #fff6de;
+  z-index: 1;
+  margin-bottom: 6px;
+}
+#short-title { color: #13493f; font-size: clamp(1.1rem, 4vmin, 1.65rem); text-align: left; }
+#short-film button { padding-inline: 10px; font-weight: bold; }
+#short-film video {
+  display: block;
+  width: min(100%, max(155px, 100dvh - 285px));
+  aspect-ratio: 1;
+  margin: auto;
+  border-radius: 12px;
+  background: #302436;
+}
+#short-line { font-size: 1.08rem; line-height: 1.25; min-height: 2.5em; margin: 6px 0; }
+#short-film summary {
+  display: grid;
+  place-items: center;
+  min-height: 44px;
+  color: #124d43;
+  font-weight: bold;
+  text-decoration: underline;
+  cursor: pointer;
+}
+#short-film details p { text-align: left; margin: .5em auto; max-width: 36ch; }
+@media (min-aspect-ratio: 4/3) and (min-width: 480px) {
+  #short-film[open] {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(228px, .85fr);
+    align-items: start;
+    column-gap: 12px;
+    width: min(64rem, calc(100% - 10px));
+  }
+  #short-film .dialog-heading { grid-column: 1 / -1; }
+  #short-film video { width: min(100%, max(150px, 100dvh - 98px)); }
+  #short-film .short-reading { align-self: center; }
+  #short-film video[hidden] + .short-reading { grid-column: 1 / -1; }
+}

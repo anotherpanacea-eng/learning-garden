@@ -69,3 +69,10 @@
   #nest-keys span { display: none; }
   #nest-hint strong { display: inline; }
 }
+/* The whole-egg painting belongs only to the lullaby before the rain. */
+#island-nest[data-hatched="true"] #nest-song {
+  background:
+    radial-gradient(circle at 78% 15%, #ffeeb6 0 6%, #f9cf7b55 6.5%, transparent 18%),
+    linear-gradient(#39395e, #db8780 39%, #ffd898 54%, #77bbbe 54.5%, #23546b);
+}
+#farm-action canvas.stamp { background: none; width: auto; }

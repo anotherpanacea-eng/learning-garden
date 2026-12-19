@@ -1,3 +1,5 @@
+import {hatchling} from './little-dragon.mjs';
+
 // Ground points stay in world units. The atlas is drawn at twice game size.
 const atlas = 'willowbank';
 export const hasArt = (scene, name, sheet = atlas) => scene.textures.exists(sheet) && scene.textures.get(sheet).has(name);
@@ -70,17 +72,23 @@ export function paintObstacles(scene, data) {
   const objects = data.layers.find(layer => layer.name === 'Obstacles');
   const ground = scene.add.graphics().setDepth(-1.6);
   const {width, tilewidth: size} = data;
-  let house = 0;
+  // Keep each lot independent even when both neighbours choose the same trade.
+  scene.fronts = {};
+  const lots = [['ShopA', 'shopA', 'cafe'], ['Cottage', 'cottage', 'cottage'], ['ShopB', 'shopB', 'shop']];
   objects.data.forEach((tile, index) => {
     const col = index % width, row = Math.floor(index / width);
     const x = (col + .5) * size, y = (row + 1) * size - 5;
     // Leave the stone at the head of the path low, below the last cap.
     const grove = tile === 6 && col >= 33 && (row < 6 || (row === 6 && col === 42)) && hasArt(scene, 'tree');
     if (tile === 10) {
-      const name = ['farmhouse', 'cafe', 'cottage', 'shop'][house++];
       const cx = x + size * 1.5, bottom = y + 2 * size;
+      const [, id, name = 'farmhouse'] = lots.find(([marker]) => {
+        const door = scene.farm.markers[marker];
+        return door && Math.abs(door.x - cx) < size && door.y > bottom && door.y < bottom + size;
+      }) ?? [];
       shadow(scene, cx + 6, bottom - 17, 199, 52, -1.5);
-      sprite(scene, hasArt(scene, name) ? name : 'farmhouse', cx, bottom + 7, 192, -1);
+      const wall = sprite(scene, hasArt(scene, name) ? name : 'farmhouse', cx, bottom + 7, 192, -1);
+      if (id) scene.fronts[id] = wall;
     } else if (tile === 7 || grove) {
       const river = row >= 14;
       // Alternate evergreens and oaks on existing solid tiles. Keep the
@@ -169,11 +177,15 @@ export function paintedHero(scene, x, y) {
   const shade = shadow(scene, 1, -1, 35, 11, 0);
   const person = sprite(scene, 'hero', 0, 0, 40);
   // The four 96 × 144 rows have their feet at (48, 140). Keep the standing
-  // portrait available for rest, flight, reduced motion and a missing sheet.
+  // portrait available for rest, reduced motion and missing artwork.
   const walk = scene.textures.exists('hero-walk')
     ? scene.add.image(0, 0, 'hero-walk', 0).setOrigin(.5, 140 / 144).setScale(.5).setVisible(false)
     : null;
-  const broom = birchBroom(scene);
+  // Keep the same ground point, shadow and hat mount in either flight pose.
+  const rider = hasArt(scene, 'hero-broom', 'flight')
+    ? scene.add.image(0, 0, 'flight', 'hero-broom').setOrigin(.5, 1).setScale(.5).setVisible(false)
+    : null;
+  const broom = rider ?? birchBroom(scene);
   const brim = scene.add.container(-2, -51);
   const group = scene.add.container(x, y, [shade, broom, person, brim]);
   if (walk) group.addAt(walk, 3);
@@ -199,11 +211,13 @@ export function paintedHero(scene, x, y) {
       lift = pose % 2 ? 3 : 0;
     }
     walk?.setVisible(walking);
-    person.setVisible(!walking);
+    person.setVisible(!walking && !(flying && rider));
     person.y = flying ? -12 - (still ? 0 : Math.sin(time / 330) * 2) : 0;
     broom.setVisible(flying);
     broom.y = person.y;
-    brim.y = person.y - 51 - lift;
+    // Keep borrowed hats on the gold brim, above the seated traveller's eyes.
+    brim.x = flying && rider ? 0 : -2;
+    brim.y = person.y - (flying && rider ? 58 : 51) - lift;
     shade.setAlpha(flying ? .5 : 1);
   };
   return group;
@@ -230,7 +244,29 @@ function animateWhenAllowed(scene, marker, tween) {
 // Columns in manifest order. The second row celebrates the same five repairs.
 const neighbours = ['barn', 'shopA', 'cottage', 'shopB', 'boat'];
 
+function dragonStamp() {
+  const canvas = document.createElement('canvas');
+  canvas.width = canvas.height = 180;
+  const c = canvas.getContext('2d');
+  c.scale(.44, .44);
+  c.translate(10, -52);
+  hatchling(c);
+  return canvas;
+}
+
+export function hatchedMarker(scene, x, y) {
+  const key = 'island-hatchling';
+  if (!scene.textures.exists(key)) scene.textures.addCanvas(key, dragonStamp());
+  return scene.add.image(x, y, key).setOrigin(.5, 1).setDisplaySize(49, 49).setDepth(.55);
+}
+
 export function portrait(scene, id, mended) {
+  if (id === 'hatchling') {
+    const icon = dragonStamp();
+    icon.className = 'stamp';
+    icon.setAttribute('aria-hidden', 'true');
+    return icon;
+  }
   const col = neighbours.indexOf(id);
   if (mended !== undefined && col >= 0 && scene.textures.exists('townsfolk')) {
     // Show the bottom 112 px of each cell, skipping the transparent headroom.
@@ -300,6 +336,29 @@ export function heldFlask(scene) {
   };
 }
 
+// A legacy repair can lack a business. Keep its existing shop until one is chosen.
+export function repairFrame(id, mended, business) {
+  if (!mended) return {shopA: 'shop-ruin-a', shopB: 'shop-ruin-b', cottage: 'cottage-ruin'}[id];
+  return id !== 'cottage' && business ? 'shop-' + business.id : null;
+}
+
+// Paint just the plaster beside the attic window, leaving timber, sign and glass intact.
+// Coordinates are local to the 2x artwork. The cottage has a timber attic instead.
+function paintPlaster(g, wall, colour) {
+  const x = wall.x - 96 - g.x, y = wall.y - wall.displayHeight - g.y;
+  const panel = points => g.fillStyle(colour, .72).fillPoints(
+    points.map(([a, b]) => ({x: x + a / 2, y: y + b / 2})), true);
+  if (wall.frame.name === 'cottage') {
+    panel([[126,199],[170,187],[170,210],[128,222]]);
+    panel([[276,161],[355,140],[355,154],[293,170],[286,184]]);
+    return;
+  }
+  const books = wall.frame.name === 'shop-books';
+  const left = books ? 207 : 198, right = books ? 245 : 249;
+  panel([[185,158],[left,books ? 124 : 137],[left,148],[right,136],[right,108],[275,137]]);
+  panel([[left,books ? 121 : 134],[225,81],[right,105],[229,94],[left,108]]);
+}
+
 export function paintActor(scene, actor) {
   // Keep the Library on its original action point, below the supper
   // table. The door stays put when the traveller approaches.
@@ -316,9 +375,26 @@ export function paintActor(scene, actor) {
   const shade = shadow(scene, 2, 0, width * .94, width * .32, 0);
   const col = neighbours.indexOf(actor.id);
   const reacts = col >= 0 && scene.textures.exists('townsfolk');
-  const picture = reacts
-    ? scene.add.image(0, 1, 'townsfolk', col).setOrigin(.5, 140 / 144).setScale(.5)
-    : sprite(scene, name, 0, item ? -3 : 1, width);
+  const plum = actor.id === 'coven' && hasArt(scene, 'folk-witch-plum-ask', 'flight')
+    && hasArt(scene, 'folk-witch-plum-cheer', 'flight');
+  const picture = plum
+    ? sprite(scene, 'folk-witch-plum-ask', 0, 1, width, 0, 'flight')
+    : reacts
+      ? scene.add.image(0, 1, 'townsfolk', col).setOrigin(.5, 140 / 144).setScale(.5)
+      : sprite(scene, name, 0, item ? -3 : 1, width);
+  if (plum) {
+    // The coven leaves when the lesson starts, so wave on approach.
+    actor.greet = near => {
+      // Step onto the plaza, below the Library door’s hit area and left of Granny.
+      const distance = Math.hypot(scene.hero.x - actor.x, scene.hero.y - actor.y);
+      const step = Math.max(0, Math.min(1, (80 - distance) / 40));
+      marker.setPosition(actor.x - 37 * step, actor.y + 17 * step);
+      marker.setDepth(near ? .55 : .25);
+      const frame = near ? 'folk-witch-plum-cheer' : 'folk-witch-plum-ask';
+      if (picture.frame.name !== frame) picture.setFrame(frame);
+    };
+    actor.settle = () => actor.greet(false);
+  }
   if (reacts) {
     let timer;
     actor.settle = () => {
@@ -344,7 +420,23 @@ export function paintActor(scene, actor) {
     shade.setFillStyle(0x2f7778, .38);
   }
   if (actor.site) {
-    // A plaque belongs on the façade even when the merchant steps aside.
+    const wall = scene.fronts?.[actor.id];
+    if (wall) {
+      const original = wall.frame.name;
+      actor.changeFront = (mended, business, colour) => {
+        const key = repairFrame(actor.id, mended, business);
+        const painted = key && hasArt(scene, key, 'repairs');
+        // Older farms may have mended a shop before choosing its business.
+        const sheet = painted ? 'repairs' : atlas;
+        const frame = painted ? key : original;
+        if (wall.texture.key !== sheet || wall.frame.name !== frame) {
+          wall.setTexture(sheet, frame).setOrigin(.5, 1).setScale(192 / wall.width);
+        }
+        if (mended && (painted || original === 'cottage')) paintPlaster(actor.building, wall, colour);
+        return painted;
+      };
+    }
+    // Use a separate plaque only when the fallback building has no sign.
     let sign;
     actor.showShop = business => {
       if (!business) return sign?.setVisible(false);
