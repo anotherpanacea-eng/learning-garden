@@ -1,6 +1,6 @@
 /* Generated for dist/world by scripts/build-world-offline.mjs. */
 const generation = {
-  "fingerprint": "e2f4ca0f6b30f07f8d4718acd423e75e104077a562fd2c728cbd8d3ba6a71c45",
+  "fingerprint": "c5dcb0b24f1864d75a5c2a9a2bf45fb2b20e04cbcbdc35c4962d2ed78b9c7cfc",
   "assets": [
     [
       "../act-two-content.mjs",
@@ -28,7 +28,7 @@ const generation = {
     ],
     [
       "act-five-panel.mjs",
-      "e2d772bb94cd9cf57ad3f64154c43c2604bb4bc6436ad8d773e037818466c3b0"
+      "0af45ba72a0213305727a77da76f6f770071aef8e1f4a1b828fcf32920dfbc92"
     ],
     [
       "act-five-paths.mjs",
@@ -56,7 +56,7 @@ const generation = {
     ],
     [
       "act-four-evidence.css",
-      "771b079731a80607429fb59b765d458d1186253c604430051e14ba5a01de151a"
+      "88c88237528143749d208e9bdb74d54d30a95297391e27dd1c9279dfe0b366c9"
     ],
     [
       "act-four-gazette.mjs",
@@ -76,7 +76,7 @@ const generation = {
     ],
     [
       "act-four-panel.mjs",
-      "94d99b80495a82ac05a6da03eb07d50f8ce517303270b4f0488766fd5aa589b8"
+      "e15fa7045a4fcd8d2a1c4b4ab88c6d2142651f6cf8077a43a498f0a63e355c8f"
     ],
     [
       "act-four.css",
@@ -199,6 +199,10 @@ const generation = {
       "f001844304ca22d6f9353af82b25e28f221d31e92242eb2b3d993b5e9d812f90"
     ],
     [
+      "art/missing-date.webp",
+      "8441ca6997276beb634e4c6848313caf61fdcbd817ded30ee1915d6787ac7cd0"
+    ],
+    [
       "art/nile-boat-dp341852.jpg",
       "41e83e8f51cbf174d087e85da0b0e4c56bc00e541e1b67b800d331a9be0d6b76"
     ],
@@ -237,6 +241,10 @@ const generation = {
     [
       "art/scenery.png",
       "f069d5d8fe4e84080fbdfd2566fd41fdab400c3f302639848e27a86794aa775a"
+    ],
+    [
+      "art/second-shower.webp",
+      "6b10008ffba699d7d4d1f0fa83e9ca4d5cb49d4f73cb07279844a32f5446b97a"
     ],
     [
       "art/shadow-players.png",
@@ -959,6 +967,14 @@ const generation = {
       "a5cd8c372855ce3ed18979658dac71060c476ec856197933f5e0420325899742"
     ],
     [
+      "missing-date-core.mjs",
+      "cc9165dbc7c928c4ea0f483800087916a2b134864452de5efa44876cce9b65b8"
+    ],
+    [
+      "missing-date.mjs",
+      "d0d5f11436250326b8bfc771c4834b84d97ebd5d974509916a58329ff0a3def1"
+    ],
+    [
       "mooring.mjs",
       "34c4b854614c0260ba0678cd57a5c5269c70fdf49959b2f1fd70bcfba453431f"
     ],
@@ -1129,6 +1145,14 @@ const generation = {
     [
       "riverbank.mjs",
       "5c66b522b942f1804931ff85f96baf16b11f6832b4bac1508a703fadac36921c"
+    ],
+    [
+      "second-shower-core.mjs",
+      "88ff9307ede7d65c1e0a0a86fae72ddd81ae2ad6a52d8c7f7a994b3fe76196f8"
+    ],
+    [
+      "second-shower.mjs",
+      "d348e476dba6361291f931c9ab88e78197d6c11c529582db0e4a05226c0ec81d"
     ],
     [
       "seed-owl-core.mjs",

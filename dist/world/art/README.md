@@ -98,3 +98,12 @@ The café, Paris archive and Bramble’s gate offer the approved 34, 32 and 31 s
 The Library keeps its original players, including the gate’s timed example. Watching a valley film does not record an example or change a farm.
 
 The owner selected take 1 for both new companions, the teal badger and the rose calico (LG-95 orders 37 and 38). Gemini Neon High used its built-in Nano Banana generator with the game’s style key, original coven and approved plum strip. The generator did not report a version. Cut each strip with its folk-witch-teal or folk-witch-rose prefix and the paired -ask and -cheer suffixes, then pack all seven frames together as above. All three witches share the existing flying lesson. If either companion is missing, Plum still gives the lesson alone.
+
+## Rain trays and the town ledger
+
+The two [spec 698](../../../docs/specs/698-marsh-and-ledger.md) illustrations are original game art. Separate Gemini Neon High sessions used the built-in image generator and Willowbank’s Bramble and Morning references. The generator reported no image model version. Each full 1344 × 756 JPEG was scaled to 640 × 360 with cwebp at quality 86. The originals stay outside the game.
+
+- `second-shower.webp` shows the boots by the reeds.
+- `missing-date.webp` shows the open ledger and an apple.
+
+All the evidence is in the activity itself. These pictures contain no dates or measurements.
