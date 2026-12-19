@@ -112,6 +112,10 @@ def visit(page, origin):
     lab.get_by_role('checkbox').tap()
     expect(sheet.locator('.sp-board').first).to_contain_text('B · 2 left')
     button('Reset').tap()
+    sheet.get_by_role('combobox').last.select_option('1')
+    button('Move both').tap()
+    expect(lab.get_by_role('status')).to_contain_text('longer path')
+    sheet.get_by_role('combobox').last.select_option('3')
     sheet.get_by_role('combobox').first.select_option('3')
     for _ in range(3):
         button('Move both').tap()

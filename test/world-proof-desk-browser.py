@@ -126,7 +126,7 @@ def visit(page, origin, engine):
     before = farm['get_farms'](page)
     project(page, 'travelling-show')
     page.locator('#cue-open').tap()
-    for beat, word in [(1, 'boards'), (2, 'Duckling steps')]:
+    for beat, word in [(1, 'boards'), (2, 'Duckling steps'), (0, 'beside the drum')]:
         desk.locator(f'[data-try="{beat}"]').tap()
         expect(desk.locator('[data-reading]')).to_contain_text(word)
     fields = write(page, desk)

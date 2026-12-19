@@ -45,7 +45,7 @@ const pictures = {
   blanket: hill + '<path fill="#dedce4" d="M-4 20Q20 17 48 20T124 20V44Q80 41 53 44T-4 44Z"/>',
   crop: '<path fill="#fbf6e9" d="M-2 -2H122V72H-2Z"/><path d="M13 21V10H24M96 10H107V21M13 49V60H24M96 60H107V49"/>',
 };
-const centerRoom = '<rect fill="#fffde3" x="40" y="21" width="40" height="28"/><circle fill="#226458" cx="60" cy="35" r="8"/>';
+const centerRoom = '<rect fill="#fffde3" x="40" y="21" width="40" height="28"/>';
 function sketch(root, ink) {
   const frame = add(root, 'span', '', 'sp-ink');
   frame.setAttribute('aria-hidden', 'true');
@@ -73,12 +73,12 @@ function shelter(root, home) {
   add(root, 'p', 'Stay away from windows, doors, plumbing and corded devices.');
   add(root, 'p', home ? 'Pick the inner room in the sturdy house with plumbing. The open picnic shelter leaves you outside.' :
     'Pick the inner room in the sturdy school with electricity. The pot is only for our story.');
-  add(root, 'p', 'Look down through the roof. The dot marks the room in the middle.');
+  add(root, 'p', 'Look down through the roof to find the inner room.');
   const inside = [home ? 'Inner room at home' : 'Inner room at school', (home ? pictures.house : pictures.school) + centerRoom];
   const seat = ['Seat by a window', pictures.window];
   const choices = home ? [seat, ['Picnic shelter', pictures.picnic], inside] : [inside, ['Pot outside', pictures.pot], seat];
   choose(root, choices, i => {
-    note.textContent = choices[i] === inside ? 'This fully enclosed ' + (home ? 'house' : 'school') + ' gives shelter. Stay in the inner room, away from windows and doors.' :
+    note.textContent = choices[i] === inside ? 'This fully enclosed ' + (home ? 'house' : 'school') + ' gives shelter. Stay away from windows and doors. Lightning can travel through pipes and wires. Avoid plumbing and corded devices.' :
       choices[i] === seat ? 'Glass is too close. Move to the inner room, away from windows.' :
         'That’s still outside. Go inside the building right away, away from windows.';
   });
@@ -126,11 +126,11 @@ function rain(root) {
 }
 
 const clouds = [
-  ['heaps', 'Round heaps with a flatter base', 'cumulus'],
+  ['heaps', 'Several rounded tops share a flat bottom', 'cumulus'],
   ['sheet', 'A low, even layer across the sky', 'stratus'],
   ['blanket', 'Low, smooth cover from edge to edge', 'stratus'],
-  ['crop', 'A close crop with no cloud edges', 'too little'],
-  ['puffs', 'Puffy tops with flat bottoms', 'cumulus'],
+  ['crop', 'Only white fills this little square', 'too little'],
+  ['puffs', 'Curved tops sit above short straight lines', 'cumulus'],
 ];
 function classify(root, set) {
   add(root, 'p', 'Look at the whole shape. Cumulus clouds make puffy heaps with flatter bases. Stratus clouds lie low like a blanket.');
@@ -197,7 +197,7 @@ function compare(root) {
     const tie = lengths[0] === lengths[1];
     note.textContent = !steps ? 'Pick two lengths. Which sound will reach Dot first?' :
       steps < Math.min(...lengths) ? 'Step ' + steps + '. Both are still traveling.' :
-      tie ? 'They arrive together. Try a shorter path for B.' :
+      tie ? (end === 1 ? 'They arrive together. Try a longer path for B.' : 'They arrive together. Try a shorter path for B.') :
       steps < end ? 'One sound has arrived. Keep moving the other.' :
         (lengths[0] > lengths[1] ? 'A' : 'B') + ' took longer. Its nearest part was farther from Dot. Try trading lengths.';
     next.disabled = steps === end;

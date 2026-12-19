@@ -1,6 +1,6 @@
 /* Generated for dist/world by scripts/build-world-offline.mjs. */
 const generation = {
-  "fingerprint": "dfd80950b5a4beb476b54962c0429eac0ffaec44ef9ace292cd06c72feba0f18",
+  "fingerprint": "ce70b68143e169e12680f07238ff9570d02fa10b020f99e8d3703243db4cffa8",
   "assets": [
     [
       "../act-two-content.mjs",
@@ -928,7 +928,7 @@ const generation = {
     ],
     [
       "last-crate.mjs",
-      "49f5da0984d49d59ede46e34d1285b700ed1f219fd3dc486496096c2d43a5907"
+      "f9127469a6ca17ad9c377ee8c7fef89e2704080a0a5e12747c0024f7a343ba09"
     ],
     [
       "letter-cat.css",
@@ -1200,7 +1200,7 @@ const generation = {
     ],
     [
       "proof-desk.mjs",
-      "d2015f8b37f5930c163ee5cd108360e1678b4510f3fe56022b7eddceb76964a0"
+      "b30c6aac33cb46e87da93da5916387efb7a53bf417d6daf2599609da4df1256a"
     ],
     [
       "quay-core.mjs",
@@ -1376,7 +1376,7 @@ const generation = {
     ],
     [
       "sound-paths.mjs",
-      "61fe8c3d418c228816accdbfa7560443313ec426e4640fa3a7aafd1e5a876c95"
+      "bc7c31777f7d111e38e9cdb87fb5eae0cf0220a51b2f24aa2ac4f1f5126e483a"
     ],
     [
       "square.mjs",
@@ -1512,7 +1512,7 @@ const generation = {
     ],
     [
       "welcome.mjs",
-      "5b42dd5c22d333ca13dca6e5a5fbaf19b5bdf345221422b58115fd1f902575b6"
+      "e2913705520991c494c619f2e62bc947aa9e8da9ffe89f7d285138ae1ab91d6d"
     ],
     [
       "whale.css",

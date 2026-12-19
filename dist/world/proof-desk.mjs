@@ -58,7 +58,7 @@ function openDesk(opener, prefs, cue) {
       'Dot is at the stall with the paper in her paw. Your caption is the only clue she has.'}</p>
     <svg viewBox="0 0 360 164" role="img" stroke="#523631" stroke-width="2.5" stroke-linejoin="round"></svg>
     <div class="wb-row"><button type="button" data-cover>Cover picture</button>
-      ${cue ? '<button type="button" data-try="1">Try first tap</button><button type="button" data-try="2">Try second tap</button>'
+      ${cue ? '<button type="button" data-try="1">Try first tap</button><button type="button" data-try="2">Try second tap</button><button type="button" data-try="0">Before the taps</button>'
             : '<button type="button" data-try="1">Add a stool</button>'}</div>
     <p role="status" data-reading></p>
     ${cue ? '' : `<details><summary>Harder · What did she hear?</summary>

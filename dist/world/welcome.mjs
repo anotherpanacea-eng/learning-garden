@@ -80,7 +80,7 @@ export function attachWelcome(scene, pause) {
     panel.className = 'storm-screen';
     panel.innerHTML = `
       <div class="storm-picture"><div class="storm-stage">
-        <video playsinline muted preload="auto" aria-label="Pip and Dot shelter from the storm" aria-describedby="storm-line storm-shelter"></video>
+        <video playsinline muted preload="auto" aria-label="Pip and Dot in their storybook flowerpot" aria-describedby="storm-line storm-shelter"></video>
       </div>
       <p id="storm-shelter">A pot is only for this story. Hear thunder? Get inside a fully enclosed building like a school or house right away. Stay away from windows. Stay inside for at least 30 minutes after the last thunder.</p></div>
       <div class="storm-reading">
@@ -108,7 +108,7 @@ export function attachWelcome(scene, pause) {
       [24, 'Pip · “Try the other one. It’s dry.”', 6],
       [27.5, 'Four friends. One warm, dry tail.', 6],
       [30, 'Pip · “Why so quiet, Dot?”', 7],
-      [32.7, 'Dot · “I’m listening for the first sound after each flash.”', 7],
+      [32.7, 'Dot · “I’m listening for the first thunder after each flash.”', 7],
       [36, 'Lightning · Flash!', 7],
       [36.6, 'Thunder · Rumble! Less than a second.', 7],
       [39.5, 'Lightning · Flash! Dot counts.', 7],
@@ -117,7 +117,7 @@ export function attachWelcome(scene, pause) {
       [43, 'Lightning · Flash! Dot counts again.', 7],
       [44, 'Counting · One…', 7, 1],
       [45, 'Counting · Two…', 7, 2],
-      [46, 'Thunder · Three! A soft rumble.', 7, 3],
+      [46, 'Thunder · Three! A rumble.', 7, 3],
       [48, 'Pip · “Three! Was that longer?”', 8],
       [50.4, 'Dot · “Even the nearest part may be farther off.”', 8],
       [54, 'Pip · “And the next one?” Dot · “Who knows?”', 8],

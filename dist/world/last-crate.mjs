@@ -78,14 +78,14 @@ function compare(root, show) {
   find('[data-swimmer]').onclick = () => note(spare, 'That’s Pip’s guess. Which words did Dot write?');
   find('[data-event]').onclick = () => note(spare, 'Dot saw two get off. Try the middle stop to see where they got on.');
   const selected = new Set();
-  const distinct = show ? 'Monday’s rehearsal and Tuesday’s show can have different casts.' :
+  const distinct = show ? 'The rehearsal list names four actors. The usher counts four on stage at Tuesday’s first bell. Matching numbers count different things. The list can’t confirm the usher’s count.' :
     'The boat loaded two. The shop could still have received one. What happened in between?';
   function explain() {
     if (selected.size !== 2) return 'Pick two. Tap one again to put it back.';
     const [a,b] = selected;
     if (compareClaims(a,b) === 'different') {
-      if (a.count !== b.count) return distinct;
-      return show ? 'Four on both days. But a cast list can’t tell us who took the stage on Tuesday.' :
+      if (a.count !== b.count) return show ? 'Four in the rehearsal cast and three on stage the next day could both be true.' : distinct;
+      return show ? distinct :
         'Both say two. One counts the loading, the other the arrival. Which two count only the arrival?';
     }
     return show ? 'Three and four at the same bell. Both can’t be the exact total. Which record could check it?' :
@@ -162,7 +162,7 @@ function archive(root) {
   find('[data-copy]').onclick = () => note(copy, 'One account, printed twice. Nobody else counted for the paper.');
   const choices = {
     quay:'“Two crates loaded, according to the quay tally.” Lucie leaves the arrival count open.',
-    exact:'That is the first diary’s count. Check the other diary before printing an exact total.',
+    exact:'The first diary says one crate arrived. The other diary says two for the same delivery. Which count could we check?',
     wait:'Lucie writes “Delivery count uncertain” and keeps both diaries.',
     slip:'Four signatures. Check the trip number, shop and item on each slip.',
   };
