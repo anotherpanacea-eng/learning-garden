@@ -113,7 +113,7 @@ assert.equal(lateReply(late(uneven)), 'Cloud-water is 1 scoop over. Star-water i
 const fixed = adjust(adjust(uneven, 'cloud', -1), 'star', 1);
 assert.deepEqual(late(fixed), {cloud: 0, star: 0, matches: true});
 assert.deepEqual(addBatch(zero), fixed);
-assert.match(lateReply(late(fixed)), /Save those two/);
+assert.match(lateReply(late(fixed)), /Two glasses filled.*Mine’s the wet one/);
 assert.equal(lateReply(late(adjust(zero, 'star', 2))), 'Cloud-water is 2 scoops short. Star-water is 1 scoop short.');
 // The example plays exactly that sequence on its own tray.
 assert.deepEqual(lateDemo.map(s => s.tray), [zero, uneven, fixed]);

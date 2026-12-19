@@ -44,7 +44,7 @@ export const crossingCards=freeze([
 ]);
 
 export const twoCrossingsCopy=freeze({
- instruction:'Compare two crossings. Keep the lines parallel, or lean one line to see which rule needs that condition.',
+ instruction:'Compare two crossings. Try parallel lines, then lean one line. Which rule needs the lines to stay parallel?',
  modelNote:'An exact paper model of straight lines in a flat plane. The drawn portions can be extended. This is not a protractor or a building plan.',
  legend:'The highlights pick two angles to compare. They do not say the angles are equal. Matching arrow marks on the two lines mean parallel.',
  header:'Follow a two-crossing example. The worked settings stay fixed here.',

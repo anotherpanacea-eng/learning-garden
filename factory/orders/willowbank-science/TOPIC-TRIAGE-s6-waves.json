@@ -1,0 +1,48 @@
+{
+  "id": "TOPIC-TRIAGE-s6-waves",
+  "type": "TOPIC-TRIAGE",
+  "tier": "A",
+  "batch": "willowbank-science",
+  "inputs": {
+    "pins": {
+      "main": "41d90bbba669d38938bc3ff12a79d2aacab2fc6a",
+      "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+    },
+    "files": [
+      "curriculum/six-act-topic-plan.csv",
+      "curriculum/marble/dependencies.json",
+      "factory/lesson-brief.md",
+      "dist/shadow-yard-content.mjs",
+      "dist/world/counter.mjs",
+      "dist/world/ribbon-core.mjs",
+      "dist/world/shadow-core.mjs",
+      "dist/world/shadow.mjs",
+      "dist/world/storm-song.mjs"
+    ],
+    "topic_ids": [
+      "mt_n5_Jt4ExUd",
+      "mt_SFOSbVnrJ8",
+      "mt_ph4xZVMiVq",
+      "mt_qZro923zvz",
+      "mt_DQk9oDE7gr",
+      "mt_PifbJOuXrG",
+      "mt_LxK9OKZQZX",
+      "mt_qzGADV-NGe",
+      "mt_FVERuBoCD1",
+      "mt_XSp-S0wter",
+      "mt_w5HzPpOUmj"
+    ],
+    "seat": "Neon High",
+    "brief": "Test whether the world demonstrates propagation, rays or information transfer beyond repeating a pattern. Leave topics without a working model open."
+  },
+  "output": "factory/out/topic-triage/s6-waves.json",
+  "checks": [
+    "Match IDs, names and direct hard and soft prerequisites to the Marble pin.",
+    "Check the cited player action and identify the missing evidence before assigning a world stop."
+  ],
+  "accept": "LG-100 candidate routes only. Distinguish existing play, Library activities and proposed returns.",
+  "forbid": [
+    "Scoring, recording a child or changing a save",
+    "New credit, atlas changes or gates on play"
+  ]
+}

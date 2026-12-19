@@ -1,6 +1,6 @@
 // Original finite number rules and teaching. Upstream work is design study only.
 export const mixerCases=Object.freeze([
- {id:'sum',title:'Two library clues',question:'Can you combine the rows so one letter disappears? Check a pair in both originals.',rows:[[1,1,7],[1,-1,1]]},
+ {id:'sum',title:'Two library clues',question:'Can you combine the rows so one letter disappears? Check a pair in both original equations.',rows:[[1,1,7],[1,-1,1]]},
  {id:'difference',title:'Another pair of clues',question:'Try adding or subtracting. What happens to the y column?',rows:[[2,1,9],[1,1,5]]},
  {id:'scale',title:'A larger row',question:'Try changing a whole row before combining. Include its right-hand side.',rows:[[1,2,8],[3,-1,3]]},
  {id:'thirds',title:'The next demonstration',question:'A fitting pair may use fractions. Keep the fractions exact.',rows:[[2,1,4],[1,-1,0]]},

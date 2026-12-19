@@ -81,6 +81,11 @@ export function attachMarket(scene, round, farms, refresh, audio) {
     const rect = dish.getBoundingClientRect();
     remove(coinAt(coins, (e.clientX - rect.left) * 480 / rect.width, (e.clientY - rect.top) * 146 / rect.height));
   };
+  el('jump').onclick = () => {
+    (el(1).disabled ? el('undo') : el(1)).focus({preventScroll: true});
+    el('tag').scrollIntoView({block: 'start'});
+    el('coins').scrollIntoView({block: 'nearest'});
+  };
   el('undo').onclick = () => remove(coins.length - 1);
   el('clear').onclick = () => change([]);
   el('offer').onclick = () => {
@@ -174,12 +179,20 @@ export function attachMarket(scene, round, farms, refresh, audio) {
     picture('arrive', 1700);
   }
 
+  el('take').onclick = () => {
+    if (!dialog.open || round.spareVisit !== 'orchard') return;
+    round.spareVisit = undefined;
+    el('return').hidden = true;
+    el('title').focus();
+  };
+
   async function open(e) {
     if (dialog.open) return;
     const turn = ++visit;
     scene.stopWalking();
     audio.stopHearing();
     e.currentTarget.focus({preventScroll: true});
+    el('return').hidden = round.spareVisit !== 'orchard';
     el('green').hidden = true;
     el('title').textContent = 'Three red apples';
     el('wait').hidden = false;

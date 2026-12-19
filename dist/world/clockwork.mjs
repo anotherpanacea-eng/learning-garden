@@ -56,7 +56,6 @@ export function attachClockwork({playSound, stopNotes, stopHearing, round = null
   let cardDemoStep = 0;
   let cardPose = null;
   let cardStatusLine = '';
-  let cardStatusDetail = '';
 
   const note = (pitch, duration = .16) => playSound(pitch, pitch, duration, 'pluck');
   const cardRound = () => pack.cards.rounds[cardIndex];
@@ -106,10 +105,11 @@ export function attachClockwork({playSound, stopNotes, stopHearing, round = null
     status.firstElementChild.textContent = line;
     status.lastElementChild.textContent = detail;
   }
-  function sayCard(line, detail = '') {
+  function sayCard(line) {
     cardStatusLine = line;
-    cardStatusDetail = detail;
-    say(line, detail);
+    // During an animated run announce only the start and finish. At a pause,
+    // distances must agree with the picture, including after Show me.
+    say(line, cardRunning ? '' : cardDetail(cardPose));
   }
   function describe() {
     if (result === 'catch') return say(delivery.finish, 'Bear has the ' + delivery.item + '.');
@@ -145,7 +145,7 @@ export function attachClockwork({playSound, stopNotes, stopHearing, round = null
       return delivery.finish + ' Bear has the ' + delivery.item + '.';
     }
     if (finalStep.carrying) {
-      if (diffBear === 0) return 'Bobbin stopped right by Bear with the parcel.';
+      if (diffBear === 0) return 'Bobbin’s beside Bear. Still holding the parcel.';
       const passed = (finalStep.at - r.bear) * (r.bear - r.start) > 0;
       return 'Bobbin stopped with the parcel, ' + steps(diffBear) + (passed ? ' past Bear.' : ' from Bear.');
     }
@@ -157,13 +157,13 @@ export function attachClockwork({playSound, stopNotes, stopHearing, round = null
     return 'Bobbin stopped, ' + steps(diffBear) + ' from Bear.';
   }
 
-  function cardRoundDetail(r) {
-    const bearDiff = Math.abs(r.bear - r.start);
-    const bearSide = r.bear > r.start ? 'right' : 'left';
-    const parcelNote = r.parcel === 'carried'
-      ? 'Parcel on Bobbin’s back.'
-      : 'Parcel ' + steps(Math.abs(r.parcel - r.start)) + (r.parcel > r.start ? ' right.' : ' left.');
-    return 'Bobbin faces ' + (r.facing === 1 ? 'right. ' : 'left. ') + 'Bear is ' + steps(bearDiff) + ' ' + bearSide + '. ' + parcelNote;
+  function cardDetail({at, facing, bear, parcel}) {
+    const distance = to => to === at ? 'here' :
+      steps(Math.abs(to - at)) + (to > at ? ' right' : ' left');
+    const parcelNote = parcel === 'carried' ? 'Parcel on Bobbin’s back.' :
+      parcel === 'bear' ? 'Bear has the parcel.' : 'Parcel ' + distance(parcel) + '.';
+    return 'Bobbin faces ' + (facing === 1 ? 'right. ' : 'left. ') +
+      parcelNote + ' Bear ' + distance(bear) + '.';
   }
 
   function stepOutcomeLine(step, idx) {
@@ -291,12 +291,14 @@ export function attachClockwork({playSound, stopNotes, stopHearing, round = null
     pinEnabled = false;
     cardPose = initialCardPose(cardRound());
     paintCard(cardPose);
-    if (message !== null) sayCard(message, cardRoundDetail(cardRound()));
+    if (message !== null) {
+      const job = cardPose.carrying ? 'Take the parcel to Bear.' : 'Pick up the parcel and take it to Bear.';
+      sayCard(job + ' ' + message);
+    }
   }
 
   function restoreCardStatus() {
-    if (cardStatusLine) say(cardStatusLine, cardStatusDetail);
-    else say(cardPromptLine(), cardRoundDetail(cardRound()));
+    sayCard(cardStatusLine);
   }
 
   function enterCardMode() {
@@ -366,7 +368,7 @@ export function attachClockwork({playSound, stopNotes, stopHearing, round = null
           ? finalStepPrefix + ' Bear has the ' + delivery.item + '.'
           : finalStepPrefix + ' ' + summary)
       : summary;
-    sayCard(appendContrastOnce(combined), '');
+    sayCard(appendContrastOnce(combined));
     // Show all can skip the delivery step. Play it here only if it was skipped.
     if (trace.result === 'delivered' && !deliverySoundPlayed) cardEventSound('delivered');
   }
@@ -405,7 +407,7 @@ export function attachClockwork({playSound, stopNotes, stopHearing, round = null
       pinEnabled = false;
       cardPose = {...initialCardPose(r), result: 'sleep'};
       controls();
-      sayCard(appendContrastOnce(pack.cards.sleep), cardRoundDetail(r));
+      sayCard(appendContrastOnce(pack.cards.sleep));
       playSound(190, 95, .24);
       animate(590, t => paintCard({...cardPose, t}));
       return;
@@ -805,7 +807,7 @@ export function attachClockwork({playSound, stopNotes, stopHearing, round = null
     cardStepIdx = -1;
     cardRunning = cardStepping = pinEnabled = shownContrast = cardExample = false;
     cardPose = null;
-    cardStatusLine = cardStatusDetail = '';
+    cardStatusLine = '';
     const image = teddy = new Image();
     image.onload = () => {
       if (teddy === image && box.open && delivery && !frame && !example && !cardExample && !drag) {
@@ -837,7 +839,7 @@ export function attachClockwork({playSound, stopNotes, stopHearing, round = null
     cardInitialized = cardRunning = cardStepping = pinEnabled = shownContrast = cardExample = false;
     cardRow = [];
     cardTrace = cardPose = null;
-    cardStatusLine = cardStatusDetail = '';
+    cardStatusLine = '';
     selectedCard = cardStepIdx = -1;
     if (!open.hidden) open.focus();
   });

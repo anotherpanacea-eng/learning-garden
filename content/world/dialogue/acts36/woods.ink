@@ -20,7 +20,7 @@ VAR act_6_warned = false
 }
 
 === act_3 ===
-The high pine ridge stays dry even when the valley floor turns muddy! #speaker:guide #line:a36.woods.act3_1
+When the valley turns to mud, take the high ridge through the pines. It stays dry. #speaker:guide #line:a36.woods.act3_1
 + [Does the high path meet Bramble's ribbons? #line:a36.woods.choice.ribbons]
   -> ribbon_link
 + [Are the owls watching the brook? #line:a36.woods.choice.owls]
@@ -35,7 +35,7 @@ They hear the rain upstream long before the first drops reach our roof. #speaker
 -> END
 
 === act_4 ===
-Leaves hold raindrops like tiny cups before the water reaches the slope below. #speaker:guide #line:a36.woods.act4_1
+See how the leaves hold the rain in little cups? It takes longer to reach the slope below. #speaker:guide #line:a36.woods.act4_1
 -> END
 
 === act_5 ===

@@ -139,7 +139,7 @@ if __name__=='__main__':
    chrome=os.environ.get('CHROME_PATH');mac='/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
    if not chrome and Path(mac).exists():chrome=mac
    browser=pw.chromium.launch(headless=True,**({'executable_path':chrome} if chrome else {}))
-   try:run(browser,f'http://127.0.0.1:{server.server_port}/')
+   try:run(browser,f'http://127.0.0.1:{server.server_port}/library.html')
    finally:browser.close()
  finally:server.shutdown()
  print(f'Endings Shelf browser checks: {checks} passed. Synthetic artifacts: {OUT}')

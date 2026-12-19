@@ -1,0 +1,48 @@
+{
+  "id": "TOPIC-TRIAGE-s7-weather-1",
+  "type": "TOPIC-TRIAGE",
+  "tier": "A",
+  "batch": "willowbank-science",
+  "inputs": {
+    "pins": {
+      "main": "9a0aa5de209cbc25a5e090ffe04ae2a4ea252db3",
+      "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+    },
+    "files": [
+      "curriculum/six-act-topic-plan.csv",
+      "curriculum/marble/dependencies.json",
+      "factory/lesson-brief.md",
+      "dist/world/storm-film.mjs",
+      "dist/world/storm-window.mjs",
+      "dist/world/storm-song.mjs",
+      "dist/world/content/first-page.json",
+      "docs/specs/693-storm-film-pilot.md"
+    ],
+    "topic_ids": [
+      "mt_Dj2xr8CoI0",
+      "mt_TlLE4cZgOr",
+      "mt_4pLvMN8uzL",
+      "mt_PrWc-HZzDl",
+      "mt_jc9k_HJQGd",
+      "mt_URezjbU-6f",
+      "mt_j7cj9eWN7w",
+      "mt_IhWzO4sQPg",
+      "mt_hjJkBWruO6",
+      "mt_fhqVdj4BYr",
+      "mt_BO_AHGLCk0",
+      "mt_sA0RvWXSYY"
+    ],
+    "seat": "Neon High",
+    "brief": "Compare the storm film against the interactive storm window, prioritize one playable prediction and one later-visit return, flag all safety claims for separate source review, and triage the first 12 Weather & Climate topics."
+  },
+  "output": "factory/out/topic-triage/s7-weather-1.json",
+  "checks": [
+    "Match topic names and direct hard/soft edges to the pinned Marble source.",
+    "Flag every storm or hazard safety claim for separate authoritative source review; leave unsupported topics unassigned."
+  ],
+  "accept": "LG-100 candidate routes only. Cite observable player action, missing evidence, safety review flags, and a plausible return. Leave unsupported topics unassigned.",
+  "forbid": [
+    "Treating flash-to-thunder count as safety or evacuation guidance",
+    "New save fields, scoring, credit or atlas edits"
+  ]
+}

@@ -131,6 +131,12 @@ export function attachBirthday(scene, round, farms, refresh, audio) {
     el(kind).onclick = () => update(adjust(tray, kind, 1));
     el('less-' + kind).onclick = () => update(adjust(tray, kind, -1));
   }
+  el('jump').onclick = () => {
+    const control = !example.hidden ? 'next' : el('cloud').disabled ? 'less-cloud' : 'cloud';
+    el(control).focus({preventScroll: true});
+    el('recipe').scrollIntoView({block: 'start'});
+    el(control).scrollIntoView({block: 'nearest'});
+  };
   el('add').onclick = () => update(addBatch(tray));
   el('empty').onclick = () => {
     update(empty());

@@ -16,16 +16,16 @@
       "title": "The floating market",
       "place": "Lake ferry",
       "short": [
-        "Boats come down from Vadoalto with reed baskets and big round loaves. Everyone wants to trade. Nobody agrees on sizes."
+        "Trade apple baskets for reed bundles at Dot’s ferry. Can you patch the roof and save supper?"
       ],
       "longer": [
         "One morning there are boats at the landing: flat, wide boats from Vadoalto, loaded with reed baskets, round loaves as big as cartwheels, and jars of dark honey.",
         "The traders call out their wares in Spanish and English. “¡Pan, cestas, miel!” Bread, baskets, honey. Pip tries to trade one apple for one loaf. The baker from Vadoalto laughs so hard she has to sit down. “One of your apples,” she says, “for one of my loaves? We’ll need to talk about sizes.”"
       ],
-      "offerLabel": "Offer this trade rate",
-      "offeredLabel": "Trade rate offered",
-      "kept": "The traders chalk your proposal beside the ferry.",
-      "guide": "Pip brought apples. How much should he bring home? Load the other tray. Try the same deal with twice as much."
+      "offerLabel": "Offer this load",
+      "offeredLabel": "Load offered",
+      "kept": "Dot has your plan for the boat.",
+      "guide": "Put 3 apple baskets on the mat to trade for 2 reed bundles."
     },
     "seeds": {
       "title": "The seed exchange",
@@ -70,7 +70,7 @@
       "offerLabel": "Offer the river letters",
       "offeredLabel": "River letters offered",
       "kept": "Dot puts your draft in the postbag.",
-      "guide": "Dot wants river news. Write to Nuria upstream about the flood mark, or ask Léon downstream about rain at the bridge."
+      "guide": "Dot needs a water height from upstream and yesterday’s weather from downstream. Which letter will you answer?"
     }
   },
   "ending": {

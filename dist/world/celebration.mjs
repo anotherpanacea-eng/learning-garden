@@ -26,6 +26,8 @@ function ledger(inherited) {
         <button id="celebration-longer" data-reading="longer">Longer</button>
         <button id="celebration-original" data-reading="original">Water-stained original</button>
       </div>
+      <p class="ledger-choice">These buttons change just this visit to Page 2.</p>
+      <button id="celebration-choices">How I like to play</button>
       <div id="celebration-reading" aria-live="polite"></div>
     </section>
     <figure><table><caption>${page.datum}</caption>
@@ -112,7 +114,7 @@ export function attachCelebration(scene, round, farms, refresh, audio, onGoUpstr
     audio.stopHearing();
     audio.stopNotes();
     opener = event.currentTarget;
-    reading = ['original', 'longer'].includes(round.story?.reading) ? round.story.reading : 'short';
+    reading = farms.preferences.reading;
     document.body.append(dialog);
     turn(inherited && initial === 'party' ? 'ledger' : initial);
   }
@@ -146,7 +148,13 @@ export function attachCelebration(scene, round, farms, refresh, audio, onGoUpstr
     if (!button) return;
     if (button.id === 'celebration-close') close();
     else if (button.id === 'celebration-go-upstream') goUpstream();
-    else if (button.dataset.part) turn(button.dataset.part);
+    else if (button.id === 'celebration-choices') {
+      farms.editPreferences((prefs, key) => {
+        if (key !== 'reading') return;
+        read(prefs.reading);
+        refresh();
+      });
+    } else if (button.dataset.part) turn(button.dataset.part);
     else if (button.dataset.reading) read(button.dataset.reading);
   });
   dialog.addEventListener('cancel', event => { event.preventDefault(); close(); });

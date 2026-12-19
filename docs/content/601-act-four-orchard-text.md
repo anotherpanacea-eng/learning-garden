@@ -16,7 +16,7 @@ Companion to [spec 601](../specs/601-act-four-orchard.md). Every new child-facin
 
 | Key | Text |
 |---|---|
-| intro | Rain Paths gives two trays the same new rain. Keep a result there, then bring it down to the orchard. |
+| intro | In Rain Paths, two trays get the same rain. Keep a result there and bring it to the orchard. |
 | hostLabel | Visit Rain Paths |
 | offer | Offer this rain result |
 | kept | You kept a picture of the trays. Pip points at the storage spaces, then at the outlet. |

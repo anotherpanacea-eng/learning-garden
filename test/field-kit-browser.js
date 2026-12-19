@@ -51,7 +51,7 @@ const assert=require('node:assert/strict'),path=require('node:path'),fs=require(
    }
    const entries=(await state(p)).fieldKit.entries;eq(entries.length,3,'three explicit outcomes make three records');
    await p.reload();await p.locator('[data-field-card]').waitFor();eq((await state(p)).fieldKit.entries,entries,'reload retains exact frozen replies');
-   await go(p,host);await p.locator(`a[href="#field/${id}"]`).first().waitFor();await tap(p,`a[href="#field/${id}"]`);await p.locator('[data-field-card]').waitFor();
+   await go(p,host);await p.locator(`.field-entry-link a[href="#field/${id}"]`).first().waitFor();await tap(p,`.field-entry-link a[href="#field/${id}"]`);await p.locator('[data-field-card]').waitFor();
    if(artifacts&&width===390)await p.screenshot({path:path.join(artifacts,`${id}-screen.png`),fullPage:true});await p.close();
   }
   eq(replies.size,15,'all fifteen distinct authored responses exercised');

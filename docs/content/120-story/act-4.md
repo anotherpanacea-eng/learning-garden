@@ -24,9 +24,9 @@
 
 **Short:** The year the Sponge was drained, the apples were wonderful. Five years later came the first big flood. Does that mean one caused the other?
 
-**Longer:** {guide} lays page 1, page 2 and page 4 side by side on the library table. The map with the Sponge. The ledger of floods. The note about the fine harvest. "Year 22, the Sponge is drained," reads Pip. "Year 27, the biggest flood Hollis ever saw. That's it, then. Solved." Bramble, who has followed everyone into the library uninvited, shakes her head. "Five years apart. My hat and my boots both got wet that year too. That doesn't mean my hat did it." Pip opens his mouth to argue, then shuts it again. She has a point. "So how *would* we know?" asks {guide}.
+**Longer:** {guide} lays page 1, page 2 and page 4 side by side on the library table. The map with the Sponge. The ledger of floods. The note about the fine harvest. "Year 22, the Sponge is drained," reads Pip. "Year 27, the highest water Hollis had marked so far. That's it, then. Solved." Bramble, who has followed everyone into the library uninvited, shakes her head. "Five years apart. My hat and my boots both got wet that year too. That doesn't mean my hat did it." Pip opens his mouth to argue, then shuts it again. "So how *would* we know?" asks {guide}.
 
-**Keeper's note:** Two things happening one after the other is a clue. It is not yet a proof. To argue that one caused the other, you want a reason it could (a mechanism), a pattern that holds more than once, and some way of ruling out other causes, such as wetter years.
+**Keeper's note:** Which came first? That’s one clue. The order alone can’t tell us what caused the flood. To argue that one caused the other, you want a reason it could (a mechanism), a pattern that holds more than once, and some way of ruling out other causes, such as wetter years.
 
 **Jobs**
 
@@ -66,11 +66,11 @@ Kept: "A fair test, and an honest list of what it can't show. The miller pins bo
 
 ---
 
-## Chapter 3. The newspaper's two explanations, and what other places did
+## Chapter 3. Two headlines and a trip to the archive
 
 **Short:** The Gazette prints two headlines. They can't both be right. Or can they? The archive shows what other places did.
 
-**Longer:** The *Willowbank Gazette* comes out with two headlines side by side, because the librarian, who edits it, could not decide between them: **JUST A BAD STORM, SAYS MILLER** and **WE MADE IT WORSE, SAYS LIBRARIAN**. Pip reads both twice. "They can't both be right," he says. "Maybe they can," says {guide}. "A bit." Then the librarian opens the Travelers' Archive. "Willowbank isn't the first town to have this argument," they say. "Let's see what other places decided, and what happened after. Real places. Real floods."
+**Longer:** The *Willowbank Gazette* comes out with two headlines side by side, because the librarian, who edits it, could not decide between them: **JUST A BAD STORM, SAYS MILLER** and **WE MADE IT WORSE, SAYS LIBRARIAN**. Pip reads the left headline, then the right. He tries them the other way round. "They can't both be right," he says. "Maybe they can," says {guide}. "A bit." Then the librarian opens the Travelers' Archive. "Willowbank isn't the first town to have this argument," they say. "Let's see what other places decided, and what happened after. Real places. Real floods."
 
 **Keeper's note:** The archive's packs are real history, with sources. Paris measured its great flood of 1910 and studied it. Valencia moved its whole river after 1957. The Netherlands, famous for its dikes, chose in many places to give its rivers more room *(check each pack against its sources)*.
 
@@ -119,7 +119,7 @@ Kept: "Your notes go to the Gazette. Next week's edition has a correction, in ve
 **Sprout · [new: the meeting board]** {guide}: "Listen to each plan. Which one would you keep for Willowbank?"
 Kept: "Your plan goes in the almanac. Pip says it's a good one. Pip says that about all of them, but he means it this time."
 
-**Seedling · [new: the meeting board, with a worry]** The librarian: "Choose a plan. If something about it worries you, add the worry. Good plans have worries."
+**Seedling · [new: the meeting board, with a worry]** The librarian: "Choose a plan. You can pick one thing that worries you, or choose No worry for now."
 Kept: "Your plan and your worry go in the almanac together. The librarian says the worry is the most useful part."
 
 **Sapling · [Sentence Bridges]** Dot: "Say why, in one sentence. Use *because* for the reason and *but* for the problem."
@@ -138,10 +138,10 @@ Kept: "Your sentence is read out at the meeting. Bramble nods once, which from B
 
 **Someone changes their mind about what they can claim.** A line may refer only to a matching kept source/artifact, never merely an opened page. If none fits, use the fallback below. This is a story response, not proof of the explorer's understanding:
 
-- After a kept supplied tray comparison (chapter 2): the orchard keeper: "I thought the model could tell us when the mill would flood. It only counts water in trays. I've changed my mind about what it tells us."
+- After a kept supplied tray comparison (chapter 2): the orchard keeper: "I thought the trays could tell me when the mill would flood. I’ve changed my mind. They tell me how much water is in the trays. I still need to watch the brook."
 - After a kept source from the separately reviewed Dutch archive pack (chapter 3, future): the miller: "I thought nobody ever moved a dike back. This record shows a place that did. It doesn't decide what we do here."
 - After the kept ledger/rain-count comparison (chapter 1 or 2): Pip: "I was sure it was all the Sponge. Now I want to know how heavy those rains were. The counts don't tell us."
-- Fallback after the supported meeting: the librarian: "I thought we had to choose between certainty and doing nothing. We can keep a plan and write down what we still need to know."
+- Fallback after the supported meeting: the librarian: "I thought we had to wait until we knew everything. We can keep a plan now and write down what we still need to find out."
 
 **Then, always, the guide** ([spec 366](../../specs/366-guide-changes-their-mind.md)). This line refers to the guide's own card from the opening, never to the explorer's work, so the matching rule above does not apply to it:
 
@@ -156,7 +156,7 @@ Optional tail by guide: Mira draws a small question mark in the corner of her sk
 **Short:** Nobody agrees about everything. But the map on the meeting board has new pencil on it now.
 
 **Longer:**
-> The meeting goes late. Nobody agrees about everything, and nobody pretends to. But somebody changed their mind tonight because of something they found out, and said so out loud, which takes nerve. By the time the lanterns are lit, the old map on the meeting board has new pencil on it: a line here, a question mark there, a small drawing of a reed. It isn't the same map it was this morning.
+> The meeting goes late. Nobody agrees about everything, and nobody pretends to. Somebody told the whole room what they’d found out and why it changed their mind. By the time the lanterns are lit, the old map on the meeting board has new pencil on it: a line here, a question mark there, a small drawing of a reed. It isn't the same map it was this morning.
 >
 > "That's what Hollis's pages were for," says {guide} on the walk home. "I think."
 

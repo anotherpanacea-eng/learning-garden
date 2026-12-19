@@ -49,7 +49,7 @@ Page 4 shows the "When it comes free" line, then the chosen reading (Short, Long
 | Where | Text |
 | --- | --- |
 | Hub heading | Act IV · The Town Has Two Stories |
-| Carried question label | The question the town is carrying: Did we make the floods worse, and what should we do now? |
+| Carried question label | Did we make the floods worse? What should we do now? |
 | Under the label | The hook, then the opening at the chosen amount |
 | After the opening, at both amounts ([366](../specs/366-guide-changes-their-mind.md)) | {guide} writes on a card, *Mostly the rain*, and pins it to the library door. / "I'll put my guess up first," says {guide}, "so I can't pretend later." |
 | Chapter button | The old map and Hollis's account |

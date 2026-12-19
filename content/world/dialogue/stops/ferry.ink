@@ -26,13 +26,13 @@ Tall reeds, warm stones, and a nest that hums softly when the wind is calm. #spe
 -> END
 
 === dot_landing ===
-Dot checks every boat that ties up here, looking for letters from down the river. #speaker:otter #line:ferry.shore_dot
+Dot’s been down to the jetty twice to see if I’ve brought any letters from downriver. #speaker:otter #line:ferry.shore_dot
 -> END
 
 === ferry_page ===
-Once the skiff floats, I saved you the front seat! We can cross to the island whenever you like. #speaker:otter #line:ferry.page_1
+I’ve saved you the front seat. Once the skiff floats, we can cross to the island. #speaker:otter #line:ferry.page_1
 -> END
 
 === ferry_mail_done ===
-Dot got the letter safe and dry! Now the ferry flag flies high over the crossing. #speaker:dot #line:ferry.mail_1
+I got the letter safe and dry. Now the ferry flag flies high over the crossing. #speaker:dot #line:ferry.mail_1
 -> END

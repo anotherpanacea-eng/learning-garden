@@ -7,7 +7,7 @@ export const cafeEntrance = {
   start: 'cafe-substitute',
   ending: {
     title: 'More ideas welcome',
-    body: 'Dot turns the pretend café sign to “More ideas welcome.” Pip sets out blank paper menus. There is always room on this menu for another wonderfully odd idea.',
+    body: 'Dot turns the pretend café sign to “More ideas welcome.” Pip sets out blank paper menus. Dot leaves a space for a dish that hasn’t been invented yet.',
     projectTitle: 'Make a paper menu',
     project: 'If you like, draw a paper menu of imaginary dishes. Give each dish two describing words, such as warm and crunchy. Invite someone to pretend to order. If a dish is sold out, suggest another with the describing words they want. No real food is needed.'
   }

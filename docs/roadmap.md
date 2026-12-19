@@ -1,5 +1,9 @@
 # After the Storm: current roadmap
 
+[Pip’s spare jug and equivalent fractions](https://github.com/anotherpanacea-eng/learning-garden/pull/728) · [Compare two pours](https://github.com/anotherpanacea-eng/learning-garden/pull/732#issuecomment-7829192906) · [Ember’s two orders for six puffs](https://github.com/anotherpanacea-eng/learning-garden/pull/733)
+
+Willowbank prose releases · [Valley play and storm captions](https://github.com/anotherpanacea-eng/learning-garden/pull/725#issuecomment-7817949503) · [Conversations and staged scenes](https://github.com/anotherpanacea-eng/learning-garden/pull/726#issuecomment-7818218816) · [Library activities](https://github.com/anotherpanacea-eng/learning-garden/pull/724) · [Library stories](https://github.com/anotherpanacea-eng/learning-garden/pull/727).
+
 The later module-registration gap is closed by [batch 22’s qualification and release record](https://github.com/anotherpanacea-eng/learning-garden/pull/468#issuecomment-6659405946), under the existing child-copy contract. This remains a bounded source check, not a whole-app readability or curriculum-coverage claim.
 
 The existing activity clarity and save-preservation sweep, together with the reviewed child-copy registration batches, is consolidated in [PR467’s qualification and release record](https://github.com/anotherpanacea-eng/learning-garden/pull/467#issuecomment-6658570541). That record owns landing and hosted acceptance. Registration covers its pinned source cohort, not every later module or whole-app readability. The separate French story-text repair has its supplied Argon findings resolved; [PR462’s qualification and release record](https://github.com/anotherpanacea-eng/learning-garden/pull/462#issuecomment-6706865241) owns the final panel, acceptance and publication status. The original review, prompt and finding-by-finding resolution are in [462-french-panel](reviews/462-french-panel/resolution.md).
@@ -109,6 +113,16 @@ If an old world keeps opening, [check for an update](https://after-the-storm-lea
 Home now opens the world. The Willowbank Library opens the earlier After the Storm app, and legacy bookmarks still reach their activities. Production replaced the earlier site after parity and save recovery were verified, at the owner's direction. [Production release receipt](https://github.com/anotherpanacea-eng/learning-garden/pull/559#issuecomment-7620398463)
 
 #### Willowbank on December 17
+
+[Opening and storm captions](https://github.com/anotherpanacea-eng/learning-garden/pull/718#issuecomment-7811541357) now pair light and dark backgrounds with contrasting text. Turning a phone sideways keeps the picture and sound controls in view.
+
+[Watch the storm](https://github.com/anotherpanacea-eng/learning-garden/pull/717#issuecomment-7810283077) on the title screen. The original film has captions and optional sound. If you already have a farm, enter the valley and choose **Help → Replay the opening** to find the film.
+
+[Teaching with the sound off](https://github.com/anotherpanacea-eng/learning-garden/pull/716#issuecomment-7808915077) keeps directions beside the things children move and brings feedback into view. Pip’s orders show their fractions, the storm song shows its notes and Dot distinguishes a zero from a missed check.
+
+[Both supper tables](https://github.com/anotherpanacea-eng/learning-garden/pull/715#issuecomment-7807866903) show how to make equal groups and keep the order visible as the plates fill.
+
+Try the [Guessing Owl at the Farm and the ribbon box at Bramble’s gate](https://github.com/anotherpanacea-eng/learning-garden/pull/713#issuecomment-7807529476). Tuck a card to find a different problem on return. The gate, Old marsh and Paris archive also offer short conversations. These visits are independent of Act III.
 
 At the barn, choose **Talk to the neighbour** and then [Carry water with Pip](https://github.com/anotherpanacea-eng/learning-garden/pull/710#issuecomment-7804698812). On a saved farm, choose a neighbour after a trip. Sleep until morning and open **Pip’s jug** at the Farm to see whose order changed. After serving table 2 or 5 at welcome supper, choose **Ember needs a plate** to share the same six puffs another way.
 

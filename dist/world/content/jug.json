@@ -1,7 +1,30 @@
 {
-  "opening": "Two orders, one jug. Which neighbours fit together?",
-  "prediction": "What will the water do?",
+  "opening": "One jug. Can we take two orders in one trip?",
+  "task": "Pick two. Will they fit? Pour to check.",
+  "prediction": "Will it spill, reach the rim or leave room?",
   "tomorrow": "Who should we visit first tomorrow?",
+  "boardNote": {
+    "short": "",
+    "longer": "Pip has one paw on the handle. Put two orders in the jug and see if he can carry them together.",
+    "original": "Pip’s delivery slip · One jug. Two neighbours. Any water above the rim lands in my boots."
+  },
+  "compareNote": {
+    "short": "Pour each order on its own. Where will the second stop?",
+    "longer": "Pip lines up two empty jugs. He pours the first order. Where will the water stop when he pours the second into its own jug?",
+    "original": "Pip’s test · Stand two matching jugs side by side. Pour one order into each. Mark where you think the second will stop."
+  },
+  "plan": {
+    "orders": [
+      {"whole": 600, "magpie": [3, 4], "baker": [1, 3]},
+      {"whole": 600, "magpie": [3, 4], "baker": [1, 4]}
+    ],
+    "notes": {
+      "short": "One trip. Can the jug do it alone? If not, pick the smallest flask that works.",
+      "longer": "Pip can tuck a flask under his arm. Can he carry both orders in one trip with just the jug? If he needs a flask, find the smallest one.",
+      "original": "Pip’s packing list · One jug. A spare flask, only if I need it. Take the smallest one that lets me carry both orders in one trip."
+    },
+    "example": "A different jug holds 400 mL. Split it into four equal parts. Each holds 100 mL. Two parts hold 200 mL."
+  },
   "orders": [
     ["barn", "boat", "shopB", "cottage", "shopA"],
     ["cottage", "shopB", "barn", "shopA", "boat"]
@@ -12,13 +35,31 @@
   },
   "neighbours": {
     "barn": {"name": "Barn", "greeting": "Same order for me. But yesterday’s partner changed!"},
-    "shopA": {"name": "Baker", "greeting": "Only one of three today."},
+    "shopA": {"name": "Baker", "greeting": "One mark out of three. Little loaf today!"},
     "cottage": {"name": "Cottage", "greeting": "Same as yesterday. Did Otter change?"},
     "shopB": {"name": "Magpie", "greeting": "Still three of four!"},
     "boat": {"name": "Otter", "greeting": "Three of six today. A bigger skiff!"}
   },
   "spare": [
-    {"site": "small", "water": [1, 4], "jug": 4},
+    {"site": "small", "water": [1, 4], "jug": 8},
     {"site": "large", "water": [3, 4], "jug": 4}
-  ]
+  ],
+  "example": "Two eighths fill a quarter of the jug. Three more quarters fill it to the brim.",
+  "compare": {
+    "ask": "Lower, level or higher?",
+    "same": "Just as you said.",
+    "again": "Guess again, then pour.",
+    "pairs": [
+      {"morning": false, "first": "barn", "second": "shopA", "reason": "Baker’s marks are quarters. Two of them make one of Barn’s."},
+      {"morning": true, "first": "barn", "second": "boat", "reason": "Otter’s marks are smaller. Three of them make one of Barn’s.",
+        "then": "Three marks, one mark, same water. Do more marks mean more water? Try Baker!"},
+      {"morning": true, "first": "barn", "second": "shopA", "reason": "Baker’s one mark is a third. It is smaller than Barn’s half."},
+      {"morning": true, "first": "barn", "second": "cottage", "reason": "Cottage’s marks are thirds. Two of them go past Barn’s half."}
+    ],
+    "help": [
+      {"site": "thirds", "water": [2, 3], "jug": 3},
+      {"site": "sixths", "water": [1, 3], "jug": 6}
+    ],
+    "example": "Two thirds reach 8 of 12. Two sixths reach 4 of 12. Same two marks, different heights!"
+  }
 }

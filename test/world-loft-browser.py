@@ -175,11 +175,12 @@ def bakers_change(page, kept):
     fits(page, '#loft')
     for marker in ('#loft-apple', '#loft-bun-pin'):
         expect(page.locator(marker)).to_be_visible() if kept else expect(page.locator(marker)).to_be_hidden()
-    expect(page.locator('#loft-buns-words')).to_contain_text('back from the market' if kept else 'in a hurry')
+    expect(page.locator('#loft-buns-words')).to_contain_text('back from the market' if kept else 'counting crumbs')
     # Each opening starts one penny short; Another bun cycles exact, over, short.
     expect(page.locator('#loft-bun-total')).to_have_text('3 coins, 3¢ in the dish.')
     check = page.locator('#loft-bun-check')
     check.tap()
+    expect(reply).to_be_in_viewport(ratio=.98)
     expect(reply).to_have_text('6¢ and 3¢ make only 9¢. Pip needs 1¢ more.')
     page.locator('#loft-bun-next').tap()
     expect(reply).to_have_text('')
@@ -206,13 +207,8 @@ def bakers_change(page, kept):
     page.locator('[data-bun-coin="1"]').tap()
     page.locator('[data-bun-coin="5"]').tap()
     box = page.locator('#loft-bun-dish').bounding_box()
-    hits = page.locator('#loft-bun-dish').evaluate("""async (canvas) => {
-      const {coinAt} = await import('./orchard-coins.mjs');
-      for (let y = 0; y < 146; y += 4) for (let x = 0; x < 480; x += 4)
-        if (coinAt([1, 5], x, y) === 0) return [x, y];
-      return null;
-    }""")
-    page.locator('#loft-bun-dish').click(position={'x': hits[0] / 480 * box['width'], 'y': hits[1] / 146 * box['height']})
+    # Hit the penny's centre. Rounding a scaled rim coordinate can land on wood.
+    page.locator('#loft-bun-dish').click(position={'x': 78 / 480 * box['width'], 'y': 48 / 146 * box['height']})
     expect(page.locator('#loft-bun-total')).to_have_text('1 coin, 5¢ in the dish.')
     page.locator('#loft-bun-undo').tap()
     for _ in range(8):
@@ -272,7 +268,7 @@ def late_pair(page, kept):
     expect(page.locator('#loft-empty')).to_be_disabled()
     expect(page.locator('#loft-fold')).to_be_visible() if kept else expect(page.locator('#loft-fold')).to_be_hidden()
     expect(page.locator('#loft-late-words')).to_contain_text(
-        'I kept your birthday plan' if kept else 'Ember left this card at the counter')
+        'I kept your birthday plan' if kept else 'Ember left this card')
     expect(page.locator('#loft-serve')).to_have_text('Set out the tray for 2')
     assert ml(page) == ['0 mL', '0 mL']
     expect(page.locator('#loft [data-scoop=cloud][data-delta="-1"]')).to_be_disabled()
@@ -280,6 +276,9 @@ def late_pair(page, kept):
     expect(strip.locator('details')).to_contain_text('100 + 100 + 100 = 300 mL')
     expect(strip.locator('details')).to_contain_text('150 + 150 + 150 = 450 mL')
     strip.locator('summary').tap()
+    page.locator('#loft-serve').tap()
+    expect(reply).to_be_in_viewport(ratio=.98)
+    expect(page.locator('#loft-recipe')).to_be_in_viewport(ratio=.98)
     # The uneven pour swaps the portions; the check names each jar in scoops.
     scoop(page, 'cloud', 3)
     scoop(page, 'star', 2)
@@ -311,7 +310,7 @@ def late_pair(page, kept):
     scoop(page, 'cloud', 1, '-1')
     scoop(page, 'star', 1)
     page.locator('#loft-serve').tap()
-    expect(reply).to_contain_text('Save those two')
+    expect(reply).to_contain_text('Mine’s the wet one')
     for side in ('before', 'after'):
         assert reply.evaluate("(p, side) => parseFloat(getComputedStyle(p, '::' + side).width) > 0", side)
     expect(cups).to_have_text(cups_before)
@@ -600,8 +599,8 @@ def early_play(browser, origin):
     expect(page.locator('#loft-share')).to_be_hidden()
     expect(page.locator('#loft-magpie')).to_be_hidden()
     # Spec 687 §2.1 opening contrast is visible before first check/swap.
-    expect(page.locator('#loft-sketch-note')).to_contain_text('Dot asks if this running order fits')
-    expect(page.locator('#loft-sketch-note')).to_contain_text('unchecked strip done')
+    expect(page.locator('#loft-sketch-note')).to_contain_text('What should the audience see?')
+    expect(page.locator('#loft-sketch-note')).to_contain_text('Have you looked?” “Not yet.')
     page.locator('#loft-lines button').last.press('Enter')
     # Cancelling a cue selection (tapping the same slot twice) leaves triedSelf false.
     cues_at_open = page.locator('#loft-cues button').all_inner_texts()
@@ -610,19 +609,19 @@ def early_play(browser, origin):
     expect(page.locator('#loft-cues button')).to_have_text(cues_at_open)
     expect(page.locator('#loft-cues button').nth(0)).to_have_attribute('aria-pressed', 'false')
     page.locator('#loft-ask-dot').tap()
-    expect(page.locator('#loft-dot-note')).to_contain_text('Try tapping Check my order')
+    expect(page.locator('#loft-dot-note')).to_contain_text('tap Check my order')
     expect(page.locator('#loft-cues button')).to_have_text(cues_at_open)
     # Playing our own draft interrupts Mira, clears her sketchbook note, and preserves goal & pending swap.
     page.locator('#loft-goal-toggle').tap()
     page.locator('#loft-goals [data-goal-id="light-first"]').tap()
     page.locator('#loft-cues button').nth(0).tap()
     page.locator('#loft-demo').tap()
-    expect(page.locator('#loft-sketch-note')).to_contain_text('leaves yours untouched')
+    expect(page.locator('#loft-sketch-note')).to_contain_text('Yours stays as you left it')
     expect(page.locator('#loft-next')).to_be_visible()
     page.locator('#loft-play').tap()
     expect(page.locator('#loft-caption')).to_contain_text('Encore!')
     expect(page.locator('#loft-next')).to_be_hidden()
-    expect(page.locator('#loft-sketch-note')).not_to_contain_text('leaves yours untouched')
+    expect(page.locator('#loft-sketch-note')).not_to_contain_text('Yours stays as you left it')
     expect(page.locator('#loft-goals [data-goal-id="light-first"]')).to_have_attribute('aria-pressed', 'true')
     expect(page.locator('#loft-cues button').nth(0)).to_have_attribute('aria-pressed', 'true')
     expect(page.locator('#loft-cues button')).to_have_text(cues_at_open)
@@ -644,12 +643,18 @@ def early_play(browser, origin):
     expect(page.locator('#loft-check-note')).to_contain_text('Matches “Lamp on first”')
     page.locator('#loft-ask-dot').tap()
     expect(page.locator('#loft-dot-note')).to_contain_text('Mira puts Light in slot 1')
+    expect(page.locator('#loft-dot-note')).to_be_in_viewport(ratio=.98)
+    page.locator('#loft-goal-toggle').tap()
+    expect(page.locator('#loft-goals')).to_be_hidden()
     # Cue swap clears stale notes while Mira still leaves cues, line, goal, and pending swap untouched.
     page.locator('#loft-cues button').nth(0).tap()
     page.locator('#loft-cues button').nth(1).tap()
     expect(page.locator('#loft-check-note')).to_have_text('')
     expect(page.locator('#loft-dot-note')).to_have_text('')
     page.locator('#loft-cues button').first.tap()
+    expect(page.locator('#loft-goal-now')).to_contain_text('Lamp on first')
+    expect(page.locator('#loft-goal-now')).to_be_in_viewport(ratio=.98)
+    page.locator('#loft-goal-toggle').tap()
     saved_draft = page.locator('#loft-cues button').all_inner_texts()
     # Reset back to 320px phone check for Mira and sibling counters.
     # Mira's steps fit a narrow phone and keep the stage draft.
@@ -670,6 +675,7 @@ def early_play(browser, origin):
             page.locator('[data-coin="5"]').tap()
             page.locator('#loft summary:visible').tap()
             expect(page.locator('#loft-dish')).to_contain_text('11¢')
+            expect(page.locator('#loft-dish')).to_contain_text('Over a dime! Take one back')
             # Undo disables itself on the last coin; the keyboard keeps its place.
             page.locator('#loft-undo').press('Enter')
             repainted(page)
@@ -692,13 +698,24 @@ def early_play(browser, origin):
             expect(page.locator('#loft details:visible')).to_contain_text('This example uses the Morning plan.')
             expect(page.locator('#loft [data-plan-id="1"]')).to_have_attribute('aria-pressed', 'true')
             expect(page.locator('#loft tbody td')).to_have_text(tea)
-            tap(page, 'All day')
+            tap(page, 'Morning + tea')
+            counts = page.locator('#loft tbody button')
+            expect(counts).to_have_text(['0 seen', '6 seen'])
+            counts.first.press('Enter')
+            expect(counts.first).to_have_attribute('aria-pressed', 'true')
+            expect(page.locator('#loft-counts')).to_contain_text('Dot looked and saw no ducks')
+            counts.last.press('Enter')
+            expect(page.locator('#loft-counts')).to_contain_text('2 checks marked')
+            tap(page, 'Morning, noon + tea')
+            expect(page.locator('#loft-counts')).to_be_empty()
+            expect(counts).to_have_text(['0 seen', '2 seen', '6 seen'])
+            expect(counts.first).to_have_attribute('aria-pressed', 'false')
             expect(page.locator('#loft tbody td')).to_have_text([
                 '0 seen', '2 seen', '6 seen', '? Lost', '3 seen', '4 seen'])
         if door == 'Drinks':
             for _ in range(4):
                 tap(page, 'Add a cup')
-            expect(page.locator('#loft-tray')).to_contain_text('late pair')
+            expect(page.locator('#loft-tray')).to_contain_text('Two late ducks')
             for _ in range(2):
                 tap(page, 'Add a cup')
             expect(page.locator('#loft-tray')).to_contain_text('All six')

@@ -1,0 +1,29 @@
+{
+  "id": "SLICE-BUILD-farm",
+  "type": "SLICE-BUILD",
+  "tier": "A",
+  "batch": "willowbank-teaching",
+  "inputs": {
+    "pins": {
+      "main": "8bca5a741f36a69f61eae411636cd16327362a8b"
+    },
+    "files": [
+      "dist/world/cauldron.mjs",
+      "dist/world/jug.mjs",
+      "dist/world/clockwork.mjs"
+    ],
+    "seat": "Codex with Opus and Neon High review",
+    "brief": "LG-102. Restore the visible teaching cues with sound off. Barn repairs, Pip’s jug, Bobbin’s parcel."
+  },
+  "output": "dist/world/cauldron.mjs",
+  "checks": [
+    "Keep the pictures. Add two moonpetals, one acorn and half a jug beside them. Show what is still needed while gathering. Don’t convert the requested fraction into jug marks for the player.",
+    "Print the original marks beside each jug. Prompt the player to choose two and predict before pouring. Keep twelfths optional. Read only the active example.",
+    "Name the job first. “Pick up the parcel and take it to Bear.” Label the start and destinations. Keep the route for the player to solve."
+  ],
+  "accept": "Check the visible goal, player action and response on a small phone. Keep examples separate from the player’s own work and retain offline play.",
+  "forbid": [
+    "Scoring or changing saved progress",
+    "Requiring speech, revealing solutions before an attempt or adding new recordings"
+  ]
+}

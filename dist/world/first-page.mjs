@@ -74,6 +74,7 @@ export function attachFirstPage(scene, round, farms, refresh, audio, serve, town
   const size = new ResizeObserver(() => requestAnimationFrame(bookmark));
   for (const part of [book, voiceStatus, el('leaf'), el('picture')]) size.observe(part);
 
+  const invitations = {market: 'Weekly market', garden: 'Garden book', birthday: 'Ember’s birthday', show: 'First show'};
   function updateOffers() {
     const status = byId('page-offers');
     if (!status) return;
@@ -88,7 +89,7 @@ export function attachFirstPage(scene, round, farms, refresh, audio, serve, town
     if (act3) act3.hidden = round.story?.acts?.III?.started !== true;
     const page3 = byId('page-ways');
     if (page3) page3.hidden = round.story?.acts?.III?.page !== true;
-    for (const key of ['market', 'garden', 'birthday', 'show']) {
+    for (const key of Object.keys(invitations)) {
       const b = byId('page-' + key);
       b.dataset.offered = String(given.includes(key));
       b.setAttribute('aria-description', given.includes(key) ? 'Idea offered' : 'Open invitation');
@@ -98,13 +99,43 @@ export function attachFirstPage(scene, round, farms, refresh, audio, serve, town
       'The gathering is ready! You can keep playing, too.';
     bookmark();
   }
+  function direction(at) {
+    const story = round.story;
+    const river = story?.acts?.III;
+    if (river?.started) {
+      if (river.page) return 'Revisit Page 3 · The Ways';
+      if (river.ended) return 'Act III · Open Page 3';
+      if (river.offers?.length >= 3) return 'Act III · Send the boats';
+      const stops = {market: 'Lake ferry', seeds: 'Old marsh', route: 'Bramble’s gate', letters: 'Les Saules'};
+      const next = Object.keys(stops).find(id => !river.offers?.includes(id));
+      return 'Act III · Try ' + stops[next];
+    }
+    if (at === 'storm') return 'Open parcel';
+    if (at === 'drying') return 'Serve supper at the café';
+    if (at === 'supper') return `Café · Serve table ${story.tables + 1}`;
+    if (at === 'feast') return story.parcel ? 'Follow Dot' : 'Find the parcel';
+    if (!hasPageOneRead(story) && !story.celebrated) return 'Read Page 1';
+    if (story.celebrated || story.arrival?.choice === 'letter') return 'Read Nuria’s letter';
+    if (canCelebrate(story)) return 'Celebrate';
+    const given = offers(story);
+    const next = Object.keys(invitations).find(key => !given.includes(key));
+    return `Offer an idea · Try ${invitations[next]}`;
+  }
   function reminder() {
     updateOffers();
-    if (pack && current === 'map' && amounts.children.length) readPage();
+    // Page 2 can change the farm reading while this map stays open below it.
+    if (dialog.open && current === 'map' && !amounts.hidden &&
+        amounts.querySelector('[aria-pressed=true]')?.dataset.code !== farms.preferences.reading) readPage();
     const at = openAt(round.story);
+    // Two farms can share a cover but have different invitations.
+    const hint = byId('story-direction');
+    const words = direction(at);
+    if (hint.firstElementChild.textContent !== words) hint.firstElementChild.textContent = words;
+    hint.hidden = false;
+    tag.setAttribute('aria-describedby', hint.id);
     const cover = at === 'map' ? 'map' : round.story?.parcel ? 'drying' : 'parcel';
     const tables = at === 'supper' || at === 'feast' ? round.story.tables : 0;
-    const mark = cover + tables;
+    const mark = cover + tables + (round.story?.acts?.III?.started ? 'river' : '');
     if (tag.dataset.cover === mark) return;
     tag.dataset.cover = mark;
 
@@ -123,6 +154,7 @@ export function attachFirstPage(scene, round, farms, refresh, audio, serve, town
     const title = document.createElement('strong');
     title.textContent = 'Story';
     tag.append(title);
+    if (round.story?.acts?.III?.started) destination = 'Beyond Willow Bridge';
     tag.setAttribute('aria-label', 'Story · ' + destination);
     tag.title = destination;
     barnLabel.textContent = label;
@@ -149,28 +181,96 @@ export function attachFirstPage(scene, round, farms, refresh, audio, serve, town
       scene: current === 'feast' ? 'supper' : current,
       tables: round.story?.tables ?? 0, lantern: valley.colours[round.day?.lantern], trace, orchard,
     }, duration);
+    if (map && el('patch')) {
+      const hint = orchard ? pack.map.compare.lift : pack.map.compare.point;
+      el('patch').setAttribute('aria-label', hint);
+      el('point').textContent = hint;
+    }
     el('orchard').setAttribute('aria-pressed', String(orchard));
     el('caption').textContent = trace ? pack.map.trace : orchard ? pack.map.overlay : map ? '' : pack[current].caption;
   }
   function readPage() {
-    const code = round.story?.reading ?? 'short';
+    const code = farms.preferences.reading;
     const lines = pack.map.readings[code].paragraphs;
-    for (const b of amounts.children) b.setAttribute('aria-pressed', String(b.dataset.code === code));
+    for (const b of amounts.querySelectorAll('[data-code]')) b.setAttribute('aria-pressed', String(b.dataset.code === code));
     el('copy').replaceChildren(...lines.map(paragraph), paragraph(pack.map.question));
     cues = [code, 'question', 'limit'];
     narration = [...lines.map(line => line.replaceAll('[smudged word]', 'smudged word')),
       pack.map.question.replace(/^Mira:/, 'Mira asks:'), pack.map.limit].join(' ');
   }
+  function parcelText() {
+    const code = farms.preferences.reading;
+    const section = pack[current];
+    const lines = section[code] ?? section.lines;
+    const paragraphs = lines.map(paragraph);
+    if (current === 'label' && code === 'original') paragraphs[0].className = 'keeper-address-copy';
+    el('copy').replaceChildren(...paragraphs);
+    // Only the full account matches the recording. Use the local reader for the variants.
+    cues = lines === section.lines ? [current] : null;
+    narration = lines.join(' ');
+  }
+  function offerChoices() {
+    amounts.hidden = false;
+    button(amounts, 'How I like to play', () => {
+      audio.stopHearing();
+      farms.editPreferences((prefs, key) => {
+        if (key === 'reading') {
+          if (current === 'map') readPage();
+          else parcelText();
+        }
+      });
+    }).id = 'keeper-choices';
+  }
+  function compareMaps() {
+    const text = pack.map.compare;
+    const point = paragraph('');
+    point.id = 'keeper-point';
+    el('overlay').after(point);
+    button(el('frame'), '', () => el('orchard').click()).id = 'keeper-patch';
+    const panel = document.createElement('section');
+    panel.id = 'keeper-compare';
+    const ink = paragraph('“' + text.ink + '…”');
+    ink.id = 'keeper-ink';
+    ink.hidden = true;
+    panel.append(paragraph(text.seen));
+    const note = button(panel, text.note, () => {
+      audio.stopHearing();
+      ink.hidden = !ink.hidden;
+      note.setAttribute('aria-expanded', String(!ink.hidden));
+    });
+    note.setAttribute('aria-expanded', 'false');
+    note.setAttribute('aria-controls', ink.id);
+    const answer = paragraph('');
+    answer.setAttribute('role', 'status');
+    const voice = paragraph('');
+    voice.setAttribute('role', 'status');
+    panel.append(ink, paragraph(text.water), paragraph(text.ask));
+    for (const [choice, response] of text.responses) {
+      button(panel, choice, () => {
+        audio.stopHearing();
+        answer.textContent = response;
+        answer.scrollIntoView({block: 'nearest'});
+      });
+    }
+    panel.append(answer);
+    button(panel, text.hear, () => {
+      const quote = ink.hidden ? '' : text.ink.replace('[smudged word]', 'smudged word.');
+      const lines = [text.seen, text.note, quote, text.water, text.ask, answer.textContent];
+      void audio.read(null, lines.join(' '), voice);
+    });
+    panel.append(voice);
+    el('words').prepend(panel);
+  }
   function mapControls() {
     for (const code of readings) {
       const b = button(amounts, pack.map.readings[code].label, () => {
-        if ((round.story?.reading ?? 'short') === code) return;
+        if (farms.preferences.reading === code) return;
         audio.stopHearing();
         keep({reading: code});
-        readPage();
       });
       b.dataset.code = code;
     }
+    offerChoices();
     readPage();
     const words = document.createElement('details');
     const label = document.createElement('summary');
@@ -181,6 +281,7 @@ export function attachFirstPage(scene, round, farms, refresh, audio, serve, town
       if (words.open && words.isConnected) words.scrollIntoView({block: 'nearest'});
     });
     el('words').replaceChildren(words);
+    compareMaps();
     el('notes').append(paragraph(pack.map.limit));
   }
   function updateVoice() {
@@ -194,6 +295,7 @@ export function attachFirstPage(scene, round, farms, refresh, audio, serve, town
       audio.stopHearing();
       offer.focus({preventScroll: true});
       farms.keepHere(() => {
+        reminder();
         const note = paragraph('Farm saved with Page 1.');
         note.setAttribute('role', 'status');
         offer.replaceWith(note);
@@ -202,7 +304,13 @@ export function attachFirstPage(scene, round, farms, refresh, audio, serve, town
     });
   }
 
+  function clearComparison() {
+    el('patch')?.remove();
+    el('point')?.remove();
+    el('words').replaceChildren();
+  }
   function show(name) {
+    clearComparison();
     audio.stopHearing();
     current = name;
     trace = orchard = false;
@@ -292,6 +400,10 @@ export function attachFirstPage(scene, round, farms, refresh, audio, serve, town
     }
     if (name === 'drying' && tables === 6) cues.push('afterSix');
     narration = (name === 'storm' ? section.caption + ' ' : '') + spoken.join(' ');
+    if (name === 'parcel' || name === 'label') {
+      offerChoices();
+      parcelText();
+    }
     const go = (label, to) => button(actions, label, () => show(to));
     switch (name) {
       case 'storm':
@@ -335,10 +447,10 @@ export function attachFirstPage(scene, round, farms, refresh, audio, serve, town
         status.id = 'page-offers';
         status.setAttribute('role', 'status');
         actions.append(status);
-        button(actions, 'Weekly market', town.market.open).id = 'page-market';
-        button(actions, 'Garden book', town.garden.open).id = 'page-garden';
-        button(actions, 'Ember’s birthday', town.birthday.open).id = 'page-birthday';
-        button(actions, 'First show', town.loft.open).id = 'page-show';
+        button(actions, invitations.market, town.market.open).id = 'page-market';
+        button(actions, invitations.garden, town.garden.open).id = 'page-garden';
+        button(actions, invitations.birthday, town.birthday.open).id = 'page-birthday';
+        button(actions, invitations.show, town.loft.open).id = 'page-show';
         button(actions, 'Celebrate', event => {
           if (!canCelebrate(round.story)) return;
           if (!round.story.celebrated) keep({celebrated: true});
@@ -374,6 +486,7 @@ export function attachFirstPage(scene, round, farms, refresh, audio, serve, town
     audio.stopHearing();
     stop?.();
     el('picture').append(el('caption'));
+    clearComparison();
     const text = pack.visits;
     const answer = text.places.find(item => item.id === place);
     let asked = round.story?.asked ?? [];

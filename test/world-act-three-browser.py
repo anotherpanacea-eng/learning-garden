@@ -34,7 +34,7 @@ def check_responsive(page, selector):
 
 def test_ungated_free_play(page):
     stops = [
-        ('Travel to Lake ferry', '#act3-market-open', '#act-three-market', '#act3-market-check', '#act3-market-offer', '#act3-market-close'),
+        ('Travel to Lake ferry', '#boats-open', '#boats', '[data-move=place]', '#act3-market-offer', '#boats-leave'),
         ('Travel to Old marsh', '#act3-seeds-open', '#act-three-seeds', '#act3-seeds-check', '#act3-seeds-offer', '#act3-seeds-close'),
         ('Travel to Bramble’s gate', '#act3-route-open', '#act-three-route', '#act3-route-check', '#act3-route-offer', '#act3-route-close'),
         ('Travel to Les Saules', '#act3-letters-open', '#act-three-letters', '#act3-letters-check', '#act3-letters-offer', '#act3-letters-close'),
@@ -86,7 +86,7 @@ def test_earned_route_and_full_act3_arc(page, origin):
     # Offer 3 chapters at narrow 320x568 viewport to verify restored opener focus stays visible onscreen even after #act3-end-btn inserts above.
     page.set_viewport_size({'width': 320, 'height': 568})
     for chapter, offer_sel, close_sel in (
-        ('market', '#act3-market-offer', '#act3-market-close'),
+        ('market', '#act3-market-offer', '#boats-leave'),
         ('seeds', '#act3-seeds-offer', '#act3-seeds-close'),
         ('route', '#act3-route-offer', '#act3-route-close'),
     ):
@@ -95,19 +95,15 @@ def test_earned_route_and_full_act3_arc(page, origin):
         expect(page.locator(offer_sel)).to_be_disabled()
         before_plan = row(page, '0')['revision']
         if chapter == 'market':
-            expect(page.locator('#act3-market-count')).to_have_text('0 loaves')
-            page.locator('[data-given="10"]').tap()
-            page.locator('#act3-market-more').tap()
-            page.locator('#act3-market-check').tap()
-            expect(page.locator('#act3-market-status')).to_contain_text('owes him 1 loaf')
-            expect(page.locator(offer_sel)).to_be_enabled()
-            page.locator('#act3-market-more').tap()
-            expect(page.locator('#act3-market-status')).to_have_text('')
-            page.locator('#act3-market-check').tap()
-            expect(page.locator('#act3-market-status')).to_contain_text('Even exchange')
-            page.locator('[data-rate-id="reeds"]').tap()
+            expect(page.locator('#boats-call')).to_contain_text('¡Pan, cestas, miel!')
+            page.locator('#boats-demo').tap()
+            expect(page.locator(offer_sel)).to_be_hidden()
+            page.locator('#boats-back').tap()
             expect(page.locator(offer_sel)).to_be_disabled()
-            page.locator('#act3-market-more').tap()
+            page.locator('[data-move=place]').tap()
+            page.locator('[data-move=lift]').tap()
+            expect(page.locator(offer_sel)).to_be_disabled()
+            page.locator('[data-move=place]').tap()
         elif chapter == 'seeds':
             expect(page.locator('[data-bundles][aria-pressed=true]')).to_have_count(0)
             page.locator('[data-bundles="4"]').tap()
@@ -145,7 +141,7 @@ def test_earned_route_and_full_act3_arc(page, origin):
             rev_before_dup = row(page, '0')['revision']
             page.locator(offer_sel).tap()
             assert row(page, '0')['revision'] == rev_before_dup, 'duplicate market offer wrote unnecessarily'
-        assert page.evaluate("(id) => { const d = document.querySelector('#act-three-' + id); return Boolean(d && d.contains(document.activeElement)); }", chapter)
+        assert page.evaluate("(id) => { const d = document.querySelector(id === 'market' ? '#boats' : '#act-three-' + id); return Boolean(d && d.contains(document.activeElement)); }", chapter)
         page.locator(close_sel).tap()
         expect(page.locator(f'[data-open-chapter="{chapter}"]')).to_be_focused()
         in_view = page.evaluate("""(ch) => {
@@ -286,8 +282,8 @@ def test_earned_route_and_full_act3_arc(page, origin):
         page.locator('#page-act3').tap()
         expect(page.locator('#act-three-panel')).to_be_visible()
         page.locator('[data-open-chapter="market"]').tap()
-        expect(page.locator('#act-three-market')).to_be_visible()
-        page.locator('#act3-market-close').tap()
+        expect(page.locator('#boats')).to_be_visible()
+        page.locator('#boats-leave').tap()
         page.locator('#act3-panel-close').tap()
         expect(page.locator('#act-three-panel')).to_be_hidden()
         page.keyboard.press('Escape')
@@ -305,7 +301,7 @@ def test_earned_route_and_full_act3_arc(page, origin):
     page.locator('#page-act3').tap()
     expect(page.locator('#act-three-panel')).to_be_visible()
     for chapter, dlg_sel, close_sel in (
-        ('market', '#act-three-market', '#act3-market-close'),
+        ('market', '#boats', '#boats-leave'),
         ('seeds', '#act-three-seeds', '#act3-seeds-close'),
         ('route', '#act-three-route', '#act3-route-close'),
         ('letters', '#act-three-letters', '#act3-letters-close'),
@@ -337,29 +333,29 @@ def test_delayed_free_play_cancellation(browser, origin):
         farm['begin'](p2, origin)
         farm['explore'](p2)
         tap(p2, 'Open valley map')
-        tap(p2, 'Travel to Lake ferry')
-        p2.locator('#act3-market-open').tap()
+        tap(p2, 'Travel to Vadoalto')
+        p2.locator('#act3-letters-open').tap()
         p2.keyboard.press('Escape')
         expect(p2.locator('#valley')).to_be_hidden()
 
         # Unfolding map must hide free-play chapter buttons cleanly, and stop-change cancels pending chapter opens.
         tap(p2, 'Open valley map')
-        tap(p2, 'Travel to Lake ferry')
-        expect(p2.locator('#act3-market-open')).to_be_visible()
+        tap(p2, 'Travel to Vadoalto')
+        expect(p2.locator('#act3-letters-open')).to_be_visible()
         p2.locator('#unfold').tap()
-        expect(p2.locator('#act3-market-open')).to_be_hidden()
+        expect(p2.locator('#act3-letters-open')).to_be_hidden()
 
-        tap(p2, 'Travel to Lake ferry')
-        p2.locator('#act3-market-open').tap()
+        tap(p2, 'Travel to Vadoalto')
+        p2.locator('#act3-letters-open').tap()
         p2.locator('#unfold').tap()
-        expect(p2.locator('#act3-market-open')).to_be_hidden()
+        expect(p2.locator('#act3-letters-open')).to_be_hidden()
         tap(p2, 'Travel to Old marsh')
         p2.locator('#act3-seeds-open').tap()
 
         for r in pending:
             r.continue_()
         p2.wait_for_timeout(300)
-        expect(p2.locator('#act-three-market')).to_be_hidden()
+        expect(p2.locator('#act-three-letters')).to_be_hidden()
         expect(p2.locator('#act-three-seeds')).to_be_visible()
         p2.locator('#act3-seeds-close').tap()
     finally:
@@ -404,12 +400,12 @@ def test_delayed_free_play_cancellation(browser, origin):
         farm['begin'](p4, origin)
         farm['explore'](p4)
         tap(p4, 'Open valley map')
-        tap(p4, 'Travel to Lake ferry')
-        p4.locator('#act3-market-open').tap()
-        expect(p4.locator('#act-three-market')).to_contain_text('This chapter is still drying. Try again soon.')
-        p4.locator('#act3-market-close').tap()
-        expect(p4.locator('#act-three-market')).to_be_hidden()
-        expect(p4.locator('#act3-market-open')).to_be_focused()
+        tap(p4, 'Travel to Vadoalto')
+        p4.locator('#act3-letters-open').tap()
+        expect(p4.locator('#act-three-letters')).to_contain_text('This chapter is still drying. Try again soon.')
+        p4.locator('#act3-letters-close').tap()
+        expect(p4.locator('#act-three-letters')).to_be_hidden()
+        expect(p4.locator('#act3-letters-open')).to_be_focused()
         assert not p4_errors
     finally:
         ctx4.close()
@@ -434,21 +430,20 @@ def test_delayed_free_play_cancellation(browser, origin):
         farm['begin'](p5, origin)
         farm['explore'](p5)
         tap(p5, 'Open valley map')
-        tap(p5, 'Travel to Lake ferry')
-        p5.locator('#act3-market-open').tap()
+        tap(p5, 'Travel to Vadoalto')
+        p5.locator('#act3-letters-open').tap()
         p5.locator('#unfold').tap()
-        tap(p5, 'Travel to Lake ferry')
-        p5.locator('#act3-market-open').tap()
-        expect(p5.locator('#act-three-market')).to_be_visible()
+        tap(p5, 'Travel to Vadoalto')
+        p5.locator('#act3-letters-open').tap()
+        expect(p5.locator('#act-three-letters')).to_be_visible()
         # Now fail the older pending request (#2) with 503 and verify the active chapter still works interactively.
         p5_reqs[1].fulfill(status=503, body='stale fail')
         p5.wait_for_timeout(200)
-        expect(p5.locator('#act3-market-count')).to_have_text('0 loaves')
-        p5.locator('#act3-market-more').tap()
-        p5.locator('#act3-market-check').tap()
-        expect(p5.locator('#act3-market-status')).to_contain_text('Even exchange:')
-        p5.locator('#act3-market-close').tap()
-        expect(p5.locator('#act-three-market')).to_be_hidden()
+        p5.locator('[data-value="hola-nuria"]').tap()
+        p5.locator('#act3-letters-check').tap()
+        expect(p5.locator('#act3-letters-status')).to_contain_text('Choose a card')
+        p5.locator('#act3-letters-close').tap()
+        expect(p5.locator('#act-three-letters')).to_be_hidden()
         assert not p5_errors
     finally:
         ctx5.close()
@@ -456,7 +451,7 @@ def test_delayed_free_play_cancellation(browser, origin):
 
 def test_map_story_entrance(page):
     chapters = (
-        ('market', '#act-three-market', '#act3-market-close'),
+        ('market', '#boats', '#boats-leave'),
         ('seeds', '#act-three-seeds', '#act3-seeds-close'),
         ('route', '#act-three-route', '#act3-route-close'),
         ('letters', '#act-three-letters', '#act3-letters-close'),
@@ -470,8 +465,8 @@ def test_map_story_entrance(page):
     page.locator('#inherited-act3').tap()
     expect(page.locator('#act-three-panel')).to_be_visible()
     page.locator('[data-open-chapter="market"]').tap()
-    expect(page.locator('#act-three-market')).to_be_visible()
-    page.locator('#act3-market-close').tap()
+    expect(page.locator('#boats')).to_be_visible()
+    page.locator('#boats-leave').tap()
     page.locator('#act3-panel-close').tap()
     expect(page.locator('#act-three-panel')).to_be_hidden()
 

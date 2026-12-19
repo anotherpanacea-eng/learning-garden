@@ -1,0 +1,347 @@
+{
+  "order": "TOPIC-TRIAGE-m3-ferry",
+  "fleet": "LG-100",
+  "pins": {
+    "main": "9a0aa5de209cbc25a5e090ffe04ae2a4ea252db3",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "review": "Neon High pass revised after Codex Astra 6.3 review. Candidate homes only against Spec 680 (0e4c28ce). No Act III promotion or invented playtest results.",
+  "fit": "0 close reuse, 2 partial fit, 16 unassigned. Family is an authoring suggestion.",
+  "open_questions": [
+    "Coordinated equal groups vs. proportional reasoning: predicting 8 bundles on Pip's fresh-day contrast (9->12) excludes one additive error (+3) but can still be solved by counting 4 groups of 2 (or 6+2). Stronger evidence needs asking how the player knows and testing another exact-lot quantity without pre-drawn mat groups.",
+    "Confirmed per Spec 680:94-106, 124-135, 146-156, 204: Set these aside for supper is opening-9 only; Decide later freezes the receipt and ends that trading round; round.spareVisit clears to undefined and is preserved across temporary-farm keep paths and cleared on loadRound/pagehide."
+  ],
+  "rows": [
+    {
+      "topic_id": "mt_ePXg_XyCKU",
+      "name": "Bar Models for Ratios",
+      "place": null,
+      "character": "Pip, Dot and the orchard keeper",
+      "family": "M3-III",
+      "fit": 0,
+      "hard": [],
+      "soft": [],
+      "action": "No suitable player action: proposed Spec 680 supplies a fixed 3-space mat; the player never draws bar models or tape diagrams to set up unequal sharing, scaling, or percentage problems.",
+      "reuse": "Unassigned. Concrete lot grouping at the ferry does not supply learner-drawn bar models or tape diagrams.",
+      "source": "docs/specs/680-floating-market-and-high-ford.md (at 0e4c28ce, §§3.1-3.6 & §5), factory/orders/willowbank-next/SLICE-BUILD-ferry-market.json (proposed encounter; not yet built on main)",
+      "question": "Which Act III-IV encounter asks the player to construct a bar model or tape diagram before reading off the answer?"
+    },
+    {
+      "topic_id": "mt_ESgc4YBw-a",
+      "name": "Percentages (age 9+)",
+      "place": null,
+      "character": "Pip and the Vadoalto baker",
+      "family": "M3-III",
+      "fit": 0,
+      "hard": [],
+      "soft": [],
+      "action": "No suitable player action: proposed Spec 680 shows a non-1:1 joke and 3-for-2 trade informally, without teaching or eliciting the required vocabulary (ratio, proportion, percentage, scale, equivalent, part-to-part, part-to-whole).",
+      "reuse": "Unassigned. Informal exchange play does not establish formal ratio and percentage vocabulary.",
+      "source": "docs/specs/680-floating-market-and-high-ford.md (at 0e4c28ce, §§3.1-3.6 & §5), factory/orders/willowbank-next/SLICE-BUILD-ferry-market.json (proposed encounter; not yet built on main)",
+      "question": "Which Act III-IV encounter introduces ratio, proportion, percentage, and part-to-part vs. part-to-whole vocabulary explicitly?"
+    },
+    {
+      "topic_id": "mt_PNSyfH56eQ",
+      "name": "Calculating Percentages",
+      "place": null,
+      "character": "Pip",
+      "family": "M3-III",
+      "fit": 0,
+      "hard": [
+        "mt_4K1dr204Hi",
+        "mt_ESgc4YBw-a"
+      ],
+      "soft": [
+        "mt_SoDP1fSQEB",
+        "mt_ePXg_XyCKU"
+      ],
+      "action": "No suitable action: the ferry mat trades whole baskets in lots of 3 for pairs of reed bundles; no percentages of amounts appear.",
+      "reuse": "Unassigned. Both hard edges (Decimals and fractions, ratio/percentage vocabulary) are unmapped here.",
+      "source": "docs/specs/680-floating-market-and-high-ford.md (at 0e4c28ce, §§3.1-3.6 & §5), factory/orders/willowbank-next/SLICE-BUILD-ferry-market.json (proposed encounter; not yet built on main)",
+      "question": "Which Act IV-V encounter deals in parts per hundred so percentage calculations arise from a real hundred-unit whole?"
+    },
+    {
+      "topic_id": "mt_h0gJcSuwdL",
+      "name": "Ratio Problems",
+      "place": "ferry",
+      "character": "Pip, Dot and the orchard keeper",
+      "family": "M3-III",
+      "fit": 1,
+      "hard": [
+        "mt_ESgc4YBw-a",
+        "mt_U4cIBXVug4",
+        "mt_ePXg_XyCKU"
+      ],
+      "soft": [
+        "mt_AabJisinfi"
+      ],
+      "action": "Proposed Spec 680 fresh-day contrast asks 'Three more than we started with. Three more bundles?' before bringing Pip's 3 baskets (9 traded -> 12 total baskets yielding 4 lots / 8 bundles, +2 not +3), and pulling a lot apart reverses 1 lot (leaving 12 total: 9 traded, 3 waiting, 6 bundles). Pending different-use return: Spec 680 §6 Test 4 (planning supplies for a seedling shipment at marsh).",
+      "reuse": "Partial and proposed (not yet built). Even with an optional prediction of 8 bundles, the task can still be solved by coordinated equal groups (4 groups of 2, or 6 + 2) and excludes one additive error without establishing proportional reasoning alone; only one rate (3:2) appears, and 10/11 follow a discrete step rule 2*floor(N/3). All three hard edges are unassigned or need inline support.",
+      "source": "docs/specs/680-floating-market-and-high-ford.md (at 0e4c28ce, §§3.1-3.6 & §5), factory/orders/willowbank-next/SLICE-BUILD-ferry-market.json (proposed encounter; not yet built on main)",
+      "question": "To separate proportional reasoning from equal-group counting, can a later return ask how the player knows and test a different exact-lot quantity (e.g., 15 baskets) without pre-drawn mat groups?"
+    },
+    {
+      "topic_id": "mt_2OtRUM_0zW",
+      "name": "Scale and similar shapes",
+      "place": null,
+      "character": "Pip",
+      "family": "M3-IV",
+      "fit": 0,
+      "hard": [
+        "mt_ESgc4YBw-a",
+        "mt_h0gJcSuwdL",
+        "mt_liIW336odh"
+      ],
+      "soft": [
+        "mt_ePXg_XyCKU",
+        "mt_eiB3-6pu6a"
+      ],
+      "action": "No suitable action: the floating market has no geometric shapes or scale factors.",
+      "reuse": "Unassigned. Belongs with map scaling or Copy Frame geometry rather than basket trading.",
+      "source": "docs/specs/680-floating-market-and-high-ford.md (at 0e4c28ce, §§3.1-3.6 & §5), factory/orders/willowbank-next/SLICE-BUILD-ferry-market.json (proposed encounter; not yet built on main)",
+      "question": "Could High Ford or a later Keeper's Map scale check host similar shapes and scale factors?"
+    },
+    {
+      "topic_id": "mt_FnUJMXPUZX",
+      "name": "Understanding fractions",
+      "place": "ferry",
+      "character": "Dot and the orchard keeper",
+      "family": "M3-III",
+      "fit": 1,
+      "hard": [
+        "mt_ESgc4YBw-a",
+        "mt_b7T-CjOYUR",
+        "mt_ePXg_XyCKU",
+        "mt_h0gJcSuwdL"
+      ],
+      "soft": [],
+      "action": "Proposed Spec 680 opening-day choice (only at opening 9 with 2 lots, 3 bank, 0 mat) lets the player allocate 9 baskets unequally into 6 traded (4 bundles for Dot's roof) and 3 parked in the keeper's skiff for supper, reversible via Put them back. Pending different-use return: Spec 680 §6 Test 4 (marsh seedling supply split).",
+      "reuse": "Partial and proposed (not yet built). Solvable by equal-group counting and subtraction (9 - 6 = 3) without fractions or simplifying fractions; supper control is opening-day only (Spec 680:94-106). All four hard edges are unassigned or partial here.",
+      "source": "docs/specs/680-floating-market-and-high-ford.md (at 0e4c28ce, §§3.1-3.6 & §5), factory/orders/willowbank-next/SLICE-BUILD-ferry-market.json (proposed encounter; not yet built on main)"
+    },
+    {
+      "topic_id": "mt_kLQOzZYrd5",
+      "name": "Compound Units",
+      "place": null,
+      "character": "Pip",
+      "family": "M3-V",
+      "fit": 0,
+      "hard": [
+        "mt_5mIcmKRCgA",
+        "mt_ATYLKt0je-",
+        "mt_tpT9brpI6D"
+      ],
+      "soft": [
+        "mt_3qrCtdoVAU",
+        "mt_FspV_imUGK"
+      ],
+      "action": "No suitable action: no speed, density, or unit-pricing compound unit division occurs at the landing.",
+      "reuse": "Unassigned. Depends on Proportion, Proportional Reasoning Vocabulary, and Unit Conversions.",
+      "source": "docs/specs/680-floating-market-and-high-ford.md (at 0e4c28ce, §§3.1-3.6 & §5), factory/orders/willowbank-next/SLICE-BUILD-ferry-market.json (proposed encounter; not yet built on main)",
+      "question": "Should compound units (distance/time on the river boat or cost/quantity at a later market) wait for Act V?"
+    },
+    {
+      "topic_id": "mt_nOCPx5qw0Z",
+      "name": "Dividing Quantities by Ratio",
+      "place": null,
+      "character": "Pip",
+      "family": "M3-IV",
+      "fit": 0,
+      "hard": [
+        "mt_ATYLKt0je-",
+        "mt_FnUJMXPUZX",
+        "mt_XWSGuFW7It",
+        "mt_ePXg_XyCKU"
+      ],
+      "soft": [],
+      "action": "No suitable action: the player trades baskets for a separate good (bundles) in discrete lots rather than dividing one given quantity into two parts in a specified a:b ratio expressed as a fraction of the whole.",
+      "reuse": "Unassigned. All four hard prerequisites are unmapped or partial.",
+      "source": "docs/specs/680-floating-market-and-high-ford.md (at 0e4c28ce, §§3.1-3.6 & §5), factory/orders/willowbank-next/SLICE-BUILD-ferry-market.json (proposed encounter; not yet built on main)",
+      "question": "Where in Acts IV-V does a single shared batch get split in a given part:part ratio (e.g., recipe or dye mixing)?"
+    },
+    {
+      "topic_id": "mt_xAf2bu9wYK",
+      "name": "One Quantity as a Fraction",
+      "place": null,
+      "character": "Pip",
+      "family": "M3-IV",
+      "fit": 0,
+      "hard": [
+        "mt_14T5yPXUq_",
+        "mt_4K1dr204Hi"
+      ],
+      "soft": [
+        "mt_ATYLKt0je-"
+      ],
+      "action": "No suitable action: the mat reports whole lots, bundles, and waiting baskets, never expressing one quantity as a fraction (<1 or >1) of another.",
+      "reuse": "Unassigned. Both hard edges are unmapped here.",
+      "source": "docs/specs/680-floating-market-and-high-ford.md (at 0e4c28ce, §§3.1-3.6 & §5), factory/orders/willowbank-next/SLICE-BUILD-ferry-market.json (proposed encounter; not yet built on main)",
+      "question": "Could a later comparison of bundles to baskets (2/3) or baskets to bundles (3/2) revisit this once unlike-denominator fractions are taught?"
+    },
+    {
+      "topic_id": "mt_ALUrJpY0cZ",
+      "name": "Percentages as Fractions",
+      "place": null,
+      "character": "Pip",
+      "family": "M3-IV",
+      "fit": 0,
+      "hard": [
+        "mt_PNSyfH56eQ"
+      ],
+      "soft": [
+        "mt_ATYLKt0je-"
+      ],
+      "action": "No suitable action: no parts-per-hundred, percentage-to-fraction/decimal conversion, or >100% change occurs at the ferry.",
+      "reuse": "Unassigned. Hard edge Calculating Percentages is unassigned.",
+      "source": "docs/specs/680-floating-market-and-high-ford.md (at 0e4c28ce, §§3.1-3.6 & §5), factory/orders/willowbank-next/SLICE-BUILD-ferry-market.json (proposed encounter; not yet built on main)",
+      "question": "Which Act IV-V measurement or ledger bench naturally uses parts per hundred?"
+    },
+    {
+      "topic_id": "mt_ATYLKt0je-",
+      "name": "Proportional Reasoning Vocabulary",
+      "place": null,
+      "character": "Pip",
+      "family": "M3-IV",
+      "fit": 0,
+      "hard": [],
+      "soft": [],
+      "action": "No suitable action: Spec 680 explicitly leaves direct/inverse proportion, unit rate, compound unit, and scale factor terminology untaught.",
+      "reuse": "Unassigned. Advanced multiplicative vocabulary belongs after concrete rate play.",
+      "source": "docs/specs/680-floating-market-and-high-ford.md (at 0e4c28ce, §§3.1-3.6 & §5), factory/orders/willowbank-next/SLICE-BUILD-ferry-market.json (proposed encounter; not yet built on main)",
+      "question": "At which Act IV-V bridge does the Keeper's notebook introduce formal rate and scale-factor terms?"
+    },
+    {
+      "topic_id": "mt_FspV_imUGK",
+      "name": "Proportion Graphs",
+      "place": null,
+      "character": "Pip",
+      "family": "M3-IV",
+      "fit": 0,
+      "hard": [],
+      "soft": [],
+      "action": "No suitable action: no double number lines, ratio tables, or straight-line graphs through the origin exist; moreover, 10 and 11 baskets yield a step function 2*floor(N/3), not a straight line.",
+      "reuse": "Unassigned. Needs a continuous or exact-scaling rate setting.",
+      "source": "docs/specs/680-floating-market-and-high-ford.md (at 0e4c28ce, §§3.1-3.6 & §5), factory/orders/willowbank-next/SLICE-BUILD-ferry-market.json (proposed encounter; not yet built on main)",
+      "question": "Would a later Act IV ferry-trip table (trips vs. bundles, exact multiples only) introduce a ratio table or double number line?"
+    },
+    {
+      "topic_id": "mt_XWSGuFW7It",
+      "name": "Ratio Notation",
+      "place": null,
+      "character": "Pip",
+      "family": "M3-IV",
+      "fit": 0,
+      "hard": [
+        "mt_ATYLKt0je-",
+        "mt_FHIAv6dfhU",
+        "mt_FnUJMXPUZX"
+      ],
+      "soft": [
+        "mt_FspV_imUGK"
+      ],
+      "action": "No suitable action: Spec 680 §5 explicitly excludes ratio notation (3:2), simplifying ratios, and converting between ratio and fraction form.",
+      "reuse": "Unassigned. All three hard edges are unmapped or partial.",
+      "source": "docs/specs/680-floating-market-and-high-ford.md (at 0e4c28ce, §§3.1-3.6 & §5), factory/orders/willowbank-next/SLICE-BUILD-ferry-market.json (proposed encounter; not yet built on main)",
+      "question": "Should formal a:b notation enter only after the player has compared two different stall rates in Act IV?"
+    },
+    {
+      "topic_id": "mt_1badik7iKJ",
+      "name": "Scale and similar shapes (age 11+)",
+      "place": null,
+      "character": "Pip",
+      "family": "M3-V",
+      "fit": 0,
+      "hard": [
+        "mt_2OtRUM_0zW",
+        "mt_ATYLKt0je-"
+      ],
+      "soft": [
+        "mt_FspV_imUGK",
+        "mt_tpT9brpI6D"
+      ],
+      "action": "No suitable action: no scale map distances or scale factor calculations appear at the floating market.",
+      "reuse": "Unassigned. Explanation reference exists elsewhere; both hard edges are unmapped here.",
+      "source": "docs/specs/680-floating-market-and-high-ford.md (at 0e4c28ce, §§3.1-3.6 & §5), factory/orders/willowbank-next/SLICE-BUILD-ferry-market.json (proposed encounter; not yet built on main)",
+      "question": "Does map-distance scaling belong on the Keeper's Valley Map in Act V rather than the ferry mat?"
+    },
+    {
+      "topic_id": "mt_tpT9brpI6D",
+      "name": "Unit Conversions",
+      "place": null,
+      "character": "Pip",
+      "family": "M3-IV",
+      "fit": 0,
+      "hard": [
+        "mt_2VpdPjvewx"
+      ],
+      "soft": [
+        "mt_ATYLKt0je-"
+      ],
+      "action": "No suitable action: baskets and reed bundles are trade goods, not standard metric/imperial measurement units with decimal conversions.",
+      "reuse": "Unassigned. Hard edge Decimal place value is unmapped here.",
+      "source": "docs/specs/680-floating-market-and-high-ford.md (at 0e4c28ce, §§3.1-3.6 & §5), factory/orders/willowbank-next/SLICE-BUILD-ferry-market.json (proposed encounter; not yet built on main)",
+      "question": "Should standard unit conversions live at the Mill or Measuring Desk in Act IV?"
+    },
+    {
+      "topic_id": "mt_iEXqN48w3x",
+      "name": "Percentages (age 12+)",
+      "place": null,
+      "character": "Pip",
+      "family": "M3-V",
+      "fit": 0,
+      "hard": [
+        "mt_4K1dr204Hi",
+        "mt_PNSyfH56eQ"
+      ],
+      "soft": [
+        "mt_ATYLKt0je-"
+      ],
+      "action": "No suitable action: no percentage increase/decrease, reverse percentages, or simple interest appear.",
+      "reuse": "Unassigned. Both hard edges are unmapped here.",
+      "source": "docs/specs/680-floating-market-and-high-ford.md (at 0e4c28ce, §§3.1-3.6 & §5), factory/orders/willowbank-next/SLICE-BUILD-ferry-market.json (proposed encounter; not yet built on main)",
+      "question": "Which Act V ledger or supply-planning encounter fits percentage change without turning the market into a finance drill?"
+    },
+    {
+      "topic_id": "mt_5mIcmKRCgA",
+      "name": "Proportion",
+      "place": null,
+      "character": "Pip",
+      "family": "M3-V",
+      "fit": 0,
+      "hard": [
+        "mt_ATYLKt0je-",
+        "mt_FspV_imUGK",
+        "mt_nOCPx5qw0Z",
+        "mt_yK51ZnKA8m"
+      ],
+      "soft": [
+        "mt_WBdHkc2HTf"
+      ],
+      "action": "No suitable action: no direct/inverse proportion equations or graphs exist, and the discrete 3-for-2 mat cannot model inverse proportion or fractional inputs (10 and 11 are flat steps).",
+      "reuse": "Unassigned. All four hard prerequisites are unassigned.",
+      "source": "docs/specs/680-floating-market-and-high-ford.md (at 0e4c28ce, §§3.1-3.6 & §5), factory/orders/willowbank-next/SLICE-BUILD-ferry-market.json (proposed encounter; not yet built on main)",
+      "question": "Could Act V pair a direct-proportion supply table with an inverse-proportion sharing-crew trip time?"
+    },
+    {
+      "topic_id": "mt_yK51ZnKA8m",
+      "name": "Ratio Notation and Relationships",
+      "place": null,
+      "character": "Pip",
+      "family": "M3-IV",
+      "fit": 0,
+      "hard": [
+        "mt_ATYLKt0je-",
+        "mt_FspV_imUGK",
+        "mt_XWSGuFW7It",
+        "mt_xAf2bu9wYK"
+      ],
+      "soft": [
+        "mt_WBdHkc2HTf"
+      ],
+      "action": "No suitable action: Spec 680 §5 explicitly ruled out this topic because ratio notation, simplification, and all four hard prerequisites are absent.",
+      "reuse": "Unassigned. All four hard prerequisites are unassigned here.",
+      "source": "docs/specs/680-floating-market-and-high-ford.md (at 0e4c28ce, §§3.1-3.6 & §5), factory/orders/willowbank-next/SLICE-BUILD-ferry-market.json (proposed encounter; not yet built on main)",
+      "question": "Wait until ratio notation, one quantity as a fraction, and ratio tables have dedicated Act IV homes before claiming this topic."
+    }
+  ]
+}

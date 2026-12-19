@@ -120,6 +120,11 @@ def listeners(page):
     return counts
 
 
+def heard(page):
+    page.locator('#book-hear').tap()
+    return page.evaluate('__voiceProbe.spoken.at(-1).text')
+
+
 def first_visit(page):
     """Paris bookmark, leaving early, readings kept across cards, Pip's label and back to Paris."""
     open_book(page)
@@ -133,6 +138,10 @@ def first_visit(page):
     expect(page.locator('#book-nile-pip')).to_contain_text('Who saw it happen?')
     expect(page.locator('#book-nile-strips')).to_be_hidden()
     expect(page.locator('#book-photo')).to_have_attribute('alt', __import__('re').compile('scales'))
+    spoken = heard(page)
+    assert 'Nauny’s papyrus' in spoken and 'What can these two cards tell us?' in spoken
+    assert 'Life, Belief, Both' in spoken and 'Who saw it happen?' in spoken
+    assert REVISED not in spoken and 'Here are two strips' not in spoken
     # Leaving before the change keeps nothing.
     page.keyboard.press('Escape')
     expect(page.locator('#book-open')).to_be_focused()
@@ -154,6 +163,9 @@ def first_visit(page):
     page.locator('#book-nile-readings [data-reading=both]').tap()
     expect(page.locator('#book-nile-reply')).to_contain_text('A fishing scene is different from a choice to bury the model.')
     expect(page.locator('#book-nile-lucie')).to_contain_text('Why put a little boat in a tomb?')
+    spoken = heard(page)
+    assert 'Model boat' in spoken and page.locator('#book-nile-reply').inner_text() in spoken
+    assert LABEL not in spoken and 'Who saw it happen?' not in spoken
     # The boat has no bounds: the glass samples past the papyrus limit.
     assert sample(page)['side'] > 110
     card(page, 'papyrus')
@@ -194,13 +206,23 @@ def returns(page, kept):
     expect(page.locator('#book-nile-pip')).to_be_hidden()
     expect(page.locator('#book-nile-strips')).to_be_visible()
     strips = page.locator('#book-nile-strip-row button')
+    choices = heard(page)
+    assert 'Something people did' in choices and 'Something people hoped for' in choices
+    assert 'They hoped her heart would balance.' not in choices
     strips.nth(1).tap()
     expect(page.locator('#book-nile-reasons')).to_contain_text('They hoped her heart would balance.')
+    spoken = heard(page)
+    assert REVISED in spoken and LABEL not in spoken
+    assert 'Here are two strips' in spoken and 'They hoped her heart would balance.' in spoken
+    assert 'Something people did' not in spoken
     card(page, 'boat')
     for i in range(2):
         strips.nth(i).tap()
     expect(page.locator('#book-nile-reasons li')).to_have_count(2)
     expect(page.locator('#book-nile-reasons')).to_contain_text('People fished from boats like this one.')
+    spoken = heard(page)
+    assert all(line in spoken for line in page.locator('#book-nile-reasons li').all_inner_texts())
+    assert 'They hoped her heart would balance.' not in spoken
     card(page, 'papyrus')
     expect(strips.nth(1)).to_have_attribute('aria-pressed', 'true')
     expect(strips.nth(0)).to_have_attribute('aria-pressed', 'false')
@@ -344,6 +366,8 @@ def main():
                 still_and_temporary(browser, origin)
                 failed_save(browser, origin)
                 context = context_for(browser)
+                probe = runpy.run_path(str(Path(__file__).with_name('world-voice-browser.py')))['PROBE']
+                context.add_init_script(probe + "__voiceProbe.voices = [{name:'Local',lang:'en-US',localService:true}];")
                 errors = []
                 context.on('weberror', lambda event: errors.append(str(event.error)))
                 page = context.new_page()

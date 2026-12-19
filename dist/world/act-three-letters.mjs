@@ -28,7 +28,7 @@ function buildSlotOptions(attemptSeq) {
   });
 }
 
-export function attachActThreeLetters(round, farms, refresh, audio, ensureContent) {
+export function attachActThreeLetters(round, farms, refresh, audio, ensureContent, ford) {
   const dialog = document.createElement('dialog');
   dialog.id = 'act-three-letters';
   dialog.setAttribute('aria-labelledby', 'act3-letters-title');
@@ -67,7 +67,7 @@ export function attachActThreeLetters(round, farms, refresh, audio, ensureConten
       <div class="act3-compare">
         <section class="act3-card" aria-label="Nuria upstream post">
           <h2>From Vadoalto · Nuria (ES / EN)</h2>
-          <p>“El río subió mucho.” The river rose a lot.</p>
+          <p>“El río subió mucho.” The river rose a lot. Nuria drew her flood post in the margin.</p>
         </section>
         <section class="act3-card" aria-label="Léon downstream post">
           <h2>From Les Saules · Léon (FR / EN)</h2>
@@ -90,6 +90,7 @@ export function attachActThreeLetters(round, farms, refresh, audio, ensureConten
         <div class="act3-controls">
           <button type="button" id="act3-letters-check" class="act3-primary">Check reply card</button>
         </div>
+        <button type="button" id="act3-courier">Guide the courier home</button>
         <p id="act3-letters-status" class="act3-status" role="status">${escapeHtml(statusText)}</p>
       </div>
       <div class="act3-controls">
@@ -131,6 +132,7 @@ export function attachActThreeLetters(round, farms, refresh, audio, ensureConten
   dialog.addEventListener('click', event => {
     const btn = event.target.closest('button');
     if (!btn) return;
+    if (btn.id === 'act3-courier') return ford.courier();
     if (btn.id === 'act3-letters-close') return close(true);
     if (btn.dataset.slot && btn.dataset.value) {
       cards = {...cards, [btn.dataset.slot]: btn.dataset.value};

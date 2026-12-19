@@ -6,7 +6,7 @@ const text=Object.freeze({
  entryTitle:'Comparing supply orders',entryIntro:'Two questions can use the same numbers. Open either picture to see what the answer counts.',
  chooseCompare:'Pip 23, Dot 11: compare two crates',chooseReturn:'Pip 23, return 11: change one crate',start:'Start these pictures',
  pipCrate:"Pip's crate",dotCrate:"Dot's crate",pipTable:"Pip's table",storeTray:'Store tray',answerTitle:'Our answer for this question',currentCheck:'Current check',earlierCheck:'Earlier check',keptTitle:'Kept draft',
- compareTitle:'Match two crates',comparePrompt:'Pip has 23 pretend seed counters. Dot has 11. Match the counters they both have. How many more counters does Pip have than Dot?',
+ compareTitle:'Match two crates',comparePrompt:'Pip has 23 pretend seed counters. Dot has 11. Pair one of Pip’s counters with one of Dot’s until you run out of pairs. How many more counters does Pip have?',
  compareSource:"Pip's crate: two tens and three ones make 23. Dot's crate: one ten and one one make 11.",
  compareStatus:'Matched: {paired} counters in each crate. Pip has {extra} unmatched. Dot has {dotLeft} unmatched.',
  matchTen:'Match one ten from each crate',undoTen:'Undo one matched ten pair',matchOne:'Match one loose counter from each crate',undoOne:'Undo one matched loose pair',resetCompare:'Reset this matching picture',

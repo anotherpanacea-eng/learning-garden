@@ -35,7 +35,7 @@ Only what is visible on the print: flooded street, rowboat, wooden railing, and 
 -> END
 
 === label_fact ===
-State what the source directly shows, separate observation from guess, and keep the real credit line beside the image. #speaker:lucie #line:a36.paris.act4_label
+What can you see in the picture? Say which parts are guesses. Keep the real credit line beside the picture. #speaker:lucie #line:a36.paris.act4_label
 -> END
 
 === act_5 ===

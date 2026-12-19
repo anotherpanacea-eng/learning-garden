@@ -1,10 +1,10 @@
 /* Generated for dist/world by scripts/build-world-offline.mjs. */
 const generation = {
-  "fingerprint": "09d8ba46d1c70ba40b2936491c7879509c8c956c7ae3121d3d597b99e2493ce5",
+  "fingerprint": "d8a7a4ea775c6f47af61eeb8d53c360c318e464ee0616c165560087a417f702a",
   "assets": [
     [
       "../act-two-content.mjs",
-      "7972c72a89d4251d29085bfdad922787123183a48a6392ec4582fc460e315287"
+      "8f75527f7c2cfa3ebdc2f28e10718514c10322e0b70ff75b893c7090b36594f3"
     ],
     [
       "../assets/town-film-poster.jpg",
@@ -24,19 +24,15 @@ const generation = {
     ],
     [
       "act-three-core.mjs",
-      "44c7d79672c9e0f4771e41f7389c1ab2aa909f72c1a0dbf89b85bdb72036679f"
+      "22a0a732cab873f9d1ff273f21e717f00730637adade5115726b608138e53f7b"
     ],
     [
       "act-three-letters.mjs",
-      "f5b97a8b7935ce9a641ca980142d291b35f06de103dbf0e7244e66fc2186731f"
-    ],
-    [
-      "act-three-market.mjs",
-      "42aebed1cd02c453bc1048966ffa0adf75bf5703da5ac65360c35e8da5c489a2"
+      "02e49bbe8701a1a43e308421fae4c8ac3087e8148792a0c7f0503cd80ad1d0c5"
     ],
     [
       "act-three-panel.mjs",
-      "e84f193ee6809cf8532e2126c9ff7e8625760ce5cba55da0762afce9b8e3219e"
+      "9b60431bde31f9a4b32dfadc9e0932527ba0cef192e76d2b1cebf2cd0e064708"
     ],
     [
       "act-three-route.mjs",
@@ -44,19 +40,31 @@ const generation = {
     ],
     [
       "act-three-seeds.mjs",
-      "8f327d00b7c5fbba6a518a80fd36db93ff6e34f8d4ca380caba73f7f1f702e00"
+      "73d952e8daf5102e4b6aff00eddfc24af10c7c5f9a17e573a95ac621ea1b05d0"
     ],
     [
       "act-three.css",
-      "800437e1a4a80d04222172746688a65457a65497d4d2dfb835772517a0e2178b"
+      "c9697f043815f203d6e28dfcaf58becbd45f52a82a17fd252577eacd156ada90"
     ],
     [
       "archive-core.mjs",
       "e3d10acd4c104d94fcdf09b67219e184ab6b931d6ac81b36672ff78dceb3b983"
     ],
     [
+      "arrival-film.mjs",
+      "a56ba310bb92660b8dc322bf91d8d4a1b8616c27d4276d469f6eb6c64cea3f97"
+    ],
+    [
       "art/archive-paris-1910-ph8646.jpg",
       "4c4e40076777f764f74477c907808e017c15e518e469448b2c4c2fd88af142ef"
+    ],
+    [
+      "art/arrival-stills.webp",
+      "978c5e3f7411954c07d51c31a26ce4e8728331207b968e6484f858826ccf949c"
+    ],
+    [
+      "art/arrival-storm.mp4",
+      "c7ce52a849fecea3d954b32b498c803e0e764b0af0ee32a6e6490de94a302411"
     ],
     [
       "art/breakfast.webp",
@@ -143,6 +151,10 @@ const generation = {
       "3730b9d25b2d16d40c2918ce29459c6e922efdebcb96aa83baea835ae38d3e17"
     ],
     [
+      "batch-planner.mjs",
+      "045ba79a6fd53caa8f286f77e635a07e464c00d0e18c9611536e42076cbd0817"
+    ],
+    [
       "bell-boat.mjs",
       "83359c5cec7707d8931dea504dfb0b920c2d8b6117441d28865b3292a9202698"
     ],
@@ -164,7 +176,7 @@ const generation = {
     ],
     [
       "birthday.mjs",
-      "3c7cb2d8f36a2c891feeb7bd67b70ba5fc0e36105b5e2536b5e8013ad5c91031"
+      "d9faecbf6bd3de66d0aadae611275f4b4f51cfa0a39911a353a9d8d6c7d728d2"
     ],
     [
       "bookstall-scene.mjs",
@@ -176,7 +188,7 @@ const generation = {
     ],
     [
       "bookstall.mjs",
-      "938a1ed6c5de19150d56e732b0a8b46ce1dff96f6f4f89ddf32caa8860fba862"
+      "6c6a08a2efa98bf66c56d1de560d21a70418cd3fb2a249e8e6a1c3ba0002d8ce"
     ],
     [
       "bow-core.mjs",
@@ -184,11 +196,11 @@ const generation = {
     ],
     [
       "bow.css",
-      "1368ef2fa093a27f3a32a0a1196ebccbd2bebebeb8949472f71c01f3bcc43e12"
+      "11cd717616de115bce17f89e30925a834ae2727bf8451b58027b3ea37bc6a184"
     ],
     [
       "bow.mjs",
-      "f91786f3a2f6bd0b5c47a9188ab3aef8b955279494eecf2434e96dd46741380f"
+      "c57058a7a64fc0f596fe8906b8058db1fb3b96b36a5a4b6581120744ae5ec5e3"
     ],
     [
       "breakfast-stage.mjs",
@@ -200,7 +212,7 @@ const generation = {
     ],
     [
       "breakfast.mjs",
-      "11024325ba506f2c84fbdcaf735db670a447181246c0dfa68a8031f8edad731b"
+      "c5ed8a12bb189c2015ff0ecda05b652f1ec1564e04a58fb46defb5facc593dd8"
     ],
     [
       "cat-counter.mjs",
@@ -212,15 +224,15 @@ const generation = {
     ],
     [
       "cauldron.mjs",
-      "59c44583fddfea08f363a0f28d80b27d8892875df4cc956078bba3deb280ca7e"
+      "8fe682cd51ee701d65b200e5f1f01edb8584c7c2c48bcb9d1a5f24dfd8645e44"
     ],
     [
       "celebration.css",
-      "b522f9ee6dba61532a203ef2d079d295ec70ee509c1687654598e4453360b318"
+      "7e5bbaf7c12255888c7465c34580747a3839f8b27daf853186562860226938a8"
     ],
     [
       "celebration.mjs",
-      "c5ff3cee09121c15adcc6a831dfb3550213d447ea10da33db0f2c5b2a2f5f28f"
+      "671c9a320e3e428e36f662ec322192ea51936186ac6790fad18c85aa99859e12"
     ],
     [
       "clockwork-core.mjs",
@@ -236,23 +248,23 @@ const generation = {
     ],
     [
       "clockwork.css",
-      "74537256abe8ed27649a09e2011900718653884ea490cae26d633e80025a4cdc"
+      "7966041cc6eccaf480560dd20558b69b16bb23e349d67fb926674598365fd3e0"
     ],
     [
       "clockwork.mjs",
-      "cd0ca6b2e736bd655fe7168182b5b40ee8f65fc1484be588c09ce7a5d7053299"
+      "638465e063063d5349dc6afbe5510aaeea3d1db137aff0844c65af4128d168a2"
     ],
     [
       "content/act-three.json",
-      "6163af4ea0a806e7627bd54a010d2d4048ca089612bac47b5abe327cad3e0d3a"
+      "391737ffba61734f641a1158ba120c7a77ab5282f9083ef841693177dbf8871f"
     ],
     [
       "content/bell-boat.json",
-      "6a856d86f4f644b08ba858010e0e20f9b5738e8b98a6a05b9f2e651e2d0d0d55"
+      "2a016990be63c6a78f94036d0011253ebeb5c6c0092a0d776b9a98156a3ee4a2"
     ],
     [
       "content/birthday.json",
-      "517bc85dbd9849c0e4db23e9865801d00f20ae13e66db14234652356c3db8a69"
+      "33118387e12023bdefea0f8286c6ea6f906af7e7f80378644affc1a091fb8cbc"
     ],
     [
       "content/bookstall.json",
@@ -264,19 +276,19 @@ const generation = {
     ],
     [
       "content/cutscenes/acts12/celebration-supper.json",
-      "f641839a0d4e369fe3b703e24cc84c0bbf3d342bc7bcb3572b37629c4518fb15"
+      "3adf9706c1b7b948613614c38796360aa5e5ca97a192f5bd679a73ef51c573e0"
     ],
     [
       "content/cutscenes/acts12/first-page.json",
-      "5add39d7bc161754ebbc881423c0b4e076a4782553b5e45ecf24c89a3004b1ae"
+      "74e1022929a15dbca6a7b3f4e971c8a2c88d13d7be7a2313d837f3ed9bc65d4c"
     ],
     [
       "content/cutscenes/acts12/first-show.json",
-      "a84be5e2e76d7b8787c4a0cf03e9ef29a3d7344496367c5ec94bce7612c1d6c5"
+      "60cf7f20d2a486e08f0a2f9f846557acc637ab4acc6874511bd65bdd0107a531"
     ],
     [
       "content/cutscenes/acts12/lantern-walk.json",
-      "19c5a90fa14b7b612decb69878ef9506139901ec20e1a94a9b7a22103f489c08"
+      "1534c9dc7a396ea97fa1de25007f40b52db36cc87795e38f9e5e90fa71982363"
     ],
     [
       "content/cutscenes/acts36-markers.json",
@@ -288,15 +300,15 @@ const generation = {
     ],
     [
       "content/cutscenes/acts36/act-4-town-meeting.json",
-      "2bea962f4922cd80669191f4421f99df43da1f8fe17275d6c15b492a1c27324e"
+      "1fa6212ed995681e8e0b26385435776f60629bf84c5c1547e96001ef3a77012f"
     ],
     [
       "content/cutscenes/acts36/act-5-return.json",
-      "5e18ebe4cc0754feef72fe2e64c11c1ff0c391e55b7dbfbda71fd5e6180fb480"
+      "5b9a6e0e51bb36933c4b500454df2a9e323d9b90d94f6c5721ea8072e585c885"
     ],
     [
       "content/cutscenes/acts36/act-6-ways-open.json",
-      "b90f268935731955460ca6b9c5aed6e49787470e011af00afbe2bbe843f04d08"
+      "2a1bb8c7b2e5a0cd8f632218c346cc451c703e6e47281b9166be8bcec59b687b"
     ],
     [
       "content/cutscenes/barn-mended.json",
@@ -316,11 +328,11 @@ const generation = {
     ],
     [
       "content/dialogue/acts36/cafe.ink.json",
-      "2f0c252b7f0cb051270ee45140c216a05381e652ed0e87360c7f609abd75814e"
+      "a343d868e70712d23922ae79e8c55c5cdfa197abea97d78a7929eb634e8136c3"
     ],
     [
       "content/dialogue/acts36/farm.ink.json",
-      "57dd2dd141b38985db64fce1ab85fd0fd305e00e268a3385e74a4a4f2d85e2ef"
+      "6dd6ab63c4052b9548248b13289d75866555515f9f426926ce55242002e28942"
     ],
     [
       "content/dialogue/acts36/ferry.ink.json",
@@ -328,31 +340,31 @@ const generation = {
     ],
     [
       "content/dialogue/acts36/marsh.ink.json",
-      "146b72c5e2090236a1c7130ccfa6f3bd98698e3655107c92d70965cd8c1031af"
+      "4f33766a02ade6a048901c731ee1ded86bee37c197cf21952902f78cd60b9c35"
     ],
     [
       "content/dialogue/acts36/mill.ink.json",
-      "8cd1e5a7aca35feb97a64416c75a25fd8cf1d6e493d07b1c63051ed2396b74eb"
+      "71424a86de6643792357bebe7ceff6bdacc22a3236e7948f7c2907191aa0c827"
     ],
     [
       "content/dialogue/acts36/paris.ink.json",
-      "1f9c34c93aeecf2973686ab0795b286b961feb15c7fca09a60b7f4f1ea65cbe8"
+      "60fbe91dac26c9c827020bbcb22e022383b6984bf224f5535f209436ce60e4e9"
     ],
     [
       "content/dialogue/acts36/ribbon.ink.json",
-      "126656ba947e9b425b1b23b077180b41dfdad29b1f201eb166c75779e6be67c6"
+      "45364a12de785af301f9325909d5898bda967948362ba67e13f731946790ded9"
     ],
     [
       "content/dialogue/acts36/saules.ink.json",
-      "e4b8b8c8995d60e32accf4ccc529ba574035808dd255e6b11dbb1aca3cb85da2"
+      "53837d5c75d34a449cde6a76af63edb1a7bd3a8b1d8e3da93d70c8c8a16c02f5"
     ],
     [
       "content/dialogue/acts36/vadoalto.ink.json",
-      "add3f94a535b2c59922f881cdbd78acc61e38182a4a8ef7bc42c2efb6ef6cb8c"
+      "45523d525a91ffac020ce039c4e2a0b19d660c051eb12ae27dc8fa90c89b8099"
     ],
     [
       "content/dialogue/acts36/woods.ink.json",
-      "2d629f8a5624149ccd638178e4ad76dad387290404b3776e0ace234d7df41d09"
+      "02fc6bc2a564e09bb8dd827ab733e519ac1c1047e0731cf43d5d0b84c07f2b59"
     ],
     [
       "content/dialogue/barn.ink.json",
@@ -364,47 +376,47 @@ const generation = {
     ],
     [
       "content/dialogue/stops/cafe.ink.json",
-      "740e04539ea1035d6b5761282462c978f253208d73d648984ab310467d3c0d97"
+      "d232d9e632d57134761cef40bd5a7c5ed35e9d310fe95b74bdff30803763d2a9"
     ],
     [
       "content/dialogue/stops/farm.ink.json",
-      "1b78790c8f74b553f16f268f7ac70c584919238867e3029ddf7315e0066545dc"
+      "7f3837196d24a9ebeb51767595251efbb475fe6850b019a1c3f306565c91432b"
     ],
     [
       "content/dialogue/stops/ferry.ink.json",
-      "dff4d8510f15b770e3f876c0fa35fe58e898b4e0d6400bcb2bd7049f68c68938"
+      "bfe9841dfaaff856021cefcf68a14b853f8453aa4b15421e8261adbee50e683e"
     ],
     [
       "content/dialogue/stops/marsh.ink.json",
-      "3a9d8f700d93b36377e568c8fde1df0bc37897484801b69373d8f22bb275398c"
+      "75a1f9f5f858ddd52d5b0b41698033243fab2bfc9b4264fb1d4dee4abd1c67d4"
     ],
     [
       "content/dialogue/stops/mill.ink.json",
-      "ff0a9ed7d58604539df05e23681253c9025b2fe2ebb4600cdb7f01cc4b7eda57"
+      "440eab6661f963a7c358a5b5183590df67f6f703233ea9df778f2d284ba23660"
     ],
     [
       "content/dialogue/stops/paris.ink.json",
-      "d742f19bbd614b4476bf97dff5db0366e5ad3f2117cbfc1d3ceccbf3329b6945"
+      "cf65c1aaa7b1c0effc4319181479a186c05e6e1b83ad8cd66a22675fb3db074b"
     ],
     [
       "content/dialogue/stops/ribbon.ink.json",
-      "6623ff8baf98e90a0b3a1d06fdfde9d9460fa6a63a7b0680fd0fcbfe17a67218"
+      "d5181300ff75be51fd3ef71188ccf33bafee8392c0a98ebab90aae621c7537a9"
     ],
     [
       "content/dialogue/stops/saules.ink.json",
-      "54fc7e547d3e46cf10d499e73fa707ea337ec2954e39c5e6cdf4f2c65288ef34"
+      "b9e4ee44c8e62c7ed266dd65af608206bcc4f6d404814a5397b14b090b8e0c87"
     ],
     [
       "content/dialogue/stops/vadoalto.ink.json",
-      "a0d56dee90c490cf79e8af006c8794eb8e77d512c453938f462ce373532be1f2"
+      "252ff6aa556bc32ad8a81233752c8740d5142fc6e106073d3b46329e174707eb"
     ],
     [
       "content/dialogue/stops/woods.ink.json",
-      "8f9122a9a77675ef38f8e98b9435d0e971851b370ef0b693403d66dea48c6f5d"
+      "d59fb2444bbd5f3939a091df66a0acd604c44930412ff4e8383008cbaf8422d1"
     ],
     [
       "content/first-page.json",
-      "4b6f6199869386727feb4aaf8a7750c70eb25d78be5a5b7675b3501fca81dff3"
+      "adc8c1f24d3992371446244bf9bb465ebb04b52e02b0f38bada20c72fdfab7ee"
     ],
     [
       "content/garden-book.json",
@@ -412,43 +424,47 @@ const generation = {
     ],
     [
       "content/jug.json",
-      "4ae0b7b5b1bd5957496a5e535c674f94e003c1405f28990540108dd6f450b090"
+      "ecf3a3a3c1fca85c7838554da09b46cfb20f7a0f5afbc67658a98b20a27abb73"
+    ],
+    [
+      "content/market-rate.json",
+      "171755e22dd372e15ca6e7c2a8038d6d378a24a890f7b24e3008ad5150763708"
     ],
     [
       "content/mill.json",
-      "12b2774c291ebd55cbe9c2d6ec3583dd236151776aadcde3cbe786277f47ba07"
+      "2ae78887679912ae2f5ef7b3cd3efcab064604597e13c5ffe0e452c030db2f52"
     ],
     [
       "content/nile-cards.json",
-      "6e621114f5ae3da52ff180e0163c84536de8c12c840def02a88c868c5ffb5d12"
+      "1b6fe24135802bb1b537a712f8b68c9b05d610e9aced642d558e1b4f8d5a6a20"
     ],
     [
       "content/orchard.json",
-      "40d212a8d064447cd1dd3998f671c1c00b7968977117c18d7bf34f4f1e8631e6"
+      "770bb3be7c4d7a56b7495355db308d7acf223ab7cb4af08f2c8070ced8c2f57e"
     ],
     [
       "content/reed-post.json",
-      "c6eeb35dea80c645fdd2522eb805a3edef762c4a58982cd6438441144fb118de"
+      "fe2b42276360acf1f3eaa6092a431725cdfedb89c2e7aa845b9887ee78bb2261"
     ],
     [
       "content/ribbons.json",
-      "758f89658da3ff9c07974081ad3954c0bd9d00a7b30056cf2fd1b7fe9fdc9d60"
+      "9494882c98f377e2a4ad16458b34fe6711703ecea57563cca17b633ed8d1aab9"
     ],
     [
       "content/strings.acts12.en.json",
-      "dc32ef1fd42d995f208b56fd43b804f0d4b72bf57d1279265a0fd8b51a4079ed"
+      "5a33f533735d218d6b162809d1396a485623c932654447fd919ce992d02da3fc"
     ],
     [
       "content/strings.acts36.en.json",
-      "d9f3c1c7091c091b2a6c87470ea642a5e0f828bd742b6750c9acdca96b523d2b"
+      "73b869960ae42eab339a540d8d49e1c08fcfe43c7c0739db2dced36a97bb8b37"
     ],
     [
       "content/strings.en.json",
-      "2d3d1f6c716dd5f5610f416f0b5e95fa3d97fd37f144057ffd87fec9c5e86237"
+      "3609f7c822ec20961099dba5830bc9af4622b7d2d0e8d1c3426d7ba6b29d0a0a"
     ],
     [
       "content/supper.json",
-      "db2754ed990aef332adfe7623406445665f8941ce5360463c1b61494591b69f3"
+      "f7668fc21b3c5332ef0925fd1c56f3d1e67558d000a3c2494b36aeebdb2b8066"
     ],
     [
       "content/valley.json",
@@ -456,7 +472,7 @@ const generation = {
     ],
     [
       "content/window.json",
-      "1a9506a609029d144b3a66578e4601d9abe2db378045512bce16975c8af76a42"
+      "0014223a477e94b3b5d6e7b9041f11a8a7f1f08f16cdca18a8eac5b630917e62"
     ],
     [
       "core.mjs",
@@ -464,11 +480,11 @@ const generation = {
     ],
     [
       "counter.css",
-      "fabaec26be9c506925a862d16a123493060ca367edc41b8542b2cb17bdc28c5e"
+      "146d7fd872aa4d720069440bab62b22255080e322317d368971cf27f96ccac5d"
     ],
     [
       "counter.mjs",
-      "0c36d510294ddf016770d9eb43438ff4b36049476813a13002e3bfcfdf97bd7e"
+      "f3914070f43f9a57d098d22b01b5d1b8f4addd0daed8a262573f0c484e291f49"
     ],
     [
       "craft-picture.mjs",
@@ -488,7 +504,7 @@ const generation = {
     ],
     [
       "dialogue-ui.mjs",
-      "9661c8918d49d479f9d3429c0a922ac6e26919441779c3e6703aa962dcaa578b"
+      "7b49e6f05dc5612f94747956a44d8a8290948ad6f09689ef2d09166e1da793ef"
     ],
     [
       "dialogue.css",
@@ -508,15 +524,19 @@ const generation = {
     ],
     [
       "farm-data.mjs",
-      "2dae1a74f380ef6cb446d3e340757028335ffdb2ef947ad11259ea86ff55cd7c"
+      "10550319e1255089d5944d3d000d4471c7f2512f71664c86ba0630e11aa4024b"
     ],
     [
       "farm-panel.mjs",
-      "5787c81647b2b663b00e4cd3f004c2633083366a6d1ffbc4f65651e58b74541b"
+      "4ad0c344123658eb3451dee8d1a5c46660f14dea3b6f5c3c5066ada041b0332d"
     ],
     [
       "farm-store.mjs",
       "62edea03bf4a23c13eb5337ec7bfaaabb07ffbde57e2255d85a461e061d20b49"
+    ],
+    [
+      "field-games.css",
+      "b8e7688e46dee704e5e56377d6d59fb9cf71b4dcbeb20aa235682afa2d96f844"
     ],
     [
       "first-page-core.mjs",
@@ -524,15 +544,15 @@ const generation = {
     ],
     [
       "first-page.css",
-      "32142566102f7698fe71120c4b57e0b03924abb6640de4674f46a769343c073d"
+      "c7e57fe85868cebe1242105a4439aa21719806fe7277ea74e8d98b49743a38e1"
     ],
     [
       "first-page.mjs",
-      "a2ff8317fe2a98f2b79a127e95013b94b8a20a7d24e33f18072ace29edd0b3c2"
+      "070f29bef42e99c9ee2a0b8a5ae2e3ecb52ce948c99015a0df1d6e7fe2e829ff"
     ],
     [
       "garden-book.mjs",
-      "3bb1cda3fb30f1ecc87187703b1f2f8b85b6253507b3fe0dbf918c81af178cb0"
+      "ff341e2b49b391d3a27cf4a5261d6579b8f19cd36ebac3a829ea177e961c4440"
     ],
     [
       "garden-core.mjs",
@@ -587,8 +607,24 @@ const generation = {
       "7a45619469b3d14b2a168da6cea33104250977180f6e897153aa1f44ae8e0ff0"
     ],
     [
+      "high-ford-core.mjs",
+      "0819e1f11492289300f5aa97d84323083bb2deb87da9fdf9486d6b3a4a065bc5"
+    ],
+    [
+      "high-ford-scene.mjs",
+      "6b26fbd4ca716bf581755f192829a83057d82b38a058dcd3bcae984bfe77ab2c"
+    ],
+    [
+      "high-ford.css",
+      "f5bbaa40846423d1d377f5a9b1329de64a1724534245cd47b9c683ee5852acb8"
+    ],
+    [
+      "high-ford.mjs",
+      "9effd8a9984d9e0ba8d965c37ba0811d7e108c664b7724147aac69dee8923b74"
+    ],
+    [
       "index.html",
-      "aba13f0b6be42594e636e0a9cc6ce4babfb42b30c48e07de4e1d590237aac76e"
+      "e16bbdc0ca89de4c285b8b737ff04f9f588fb84a3c26bcf8b902cff3697d2032"
     ],
     [
       "invitation.css",
@@ -596,15 +632,15 @@ const generation = {
     ],
     [
       "jug-core.mjs",
-      "5aeb295db7d60ef9804e8c479c870c1a3b9a38dccab6ab200c298ad1d1ac6c75"
+      "2a439ca196fe5e6ce63d7077d11c12ce64765a619867bc1ea53fc7e3e22ad8aa"
     ],
     [
       "jug.css",
-      "9e242e3c22fea00a564eead5a4cf28ca87c522cbdbcc7c4fbe4fd0d58bcbfa14"
+      "f5a2163135ab164ebee96c1de433deca48079bbb27579f9e542d3b11cf5c42ca"
     ],
     [
       "jug.mjs",
-      "0b1c5edaa1fcf6527dda9e4e36c945ea385ecbec2490bcd0dafff8839d72b785"
+      "241f4bc6a01adc99b66e38eba16525841166b4e1becc542183238c2ba49cfe04"
     ],
     [
       "keepers-map.mjs",
@@ -636,7 +672,7 @@ const generation = {
     ],
     [
       "loft-core.mjs",
-      "398fbc3498616e48b18ee7b2cf3d8857a671b855ff5b6eee9aed8d87cc9afa1f"
+      "e014b7ad131aea9ec3b3a495e76032fabb7b09b97aba3a211885c5b604b33bd0"
     ],
     [
       "loft-stage.mjs",
@@ -644,11 +680,11 @@ const generation = {
     ],
     [
       "loft.css",
-      "ef1167d456c552a2bb130bd6ccad1c6fe7eeac0187e7b3c9ea09f117914c0213"
+      "3250c6a12e2556b9cfd92757750226d8cfc203c56decb4dc697d52b7a6de6924"
     ],
     [
       "loft.mjs",
-      "6b07b7361dc687516c71bdbb5af9f6f8da2ef68eda7c22ef5f1785ea51344b93"
+      "c156f9cb52bd57523a2b12ded1aa7e0441cf9c1a82f70e8f296934dae4f54860"
     ],
     [
       "maps/farm-tiles.png",
@@ -657,6 +693,18 @@ const generation = {
     [
       "maps/farm.json",
       "cde43b4d472410a444c9d5683ec6c2efcb8f06aad5397e92211b3a103708fd91"
+    ],
+    [
+      "market-rate-core.mjs",
+      "a8d218a696142ce99e5b594ff2aa893459d37247f963b1f4dd2027558cb3b4d7"
+    ],
+    [
+      "market-rate.css",
+      "4bfc81c1d25d6399cf7119b85f21a5fb36eeb3a13361a2d4becd4043a9e71f6e"
+    ],
+    [
+      "market-rate.mjs",
+      "4b32b47022ddfc89c8d2e8861cf72cb37772e4f6987d01e0bc24c8c70d33c84d"
     ],
     [
       "marsh-scene.mjs",
@@ -672,11 +720,11 @@ const generation = {
     ],
     [
       "mill.css",
-      "81d8cec8809c0fb67776d7386f2a9306bcf99758cccffd0ba219ca4d150ec85d"
+      "144177ec747476c3932c9b098b766d8848c99b3c74f3434b79558441a794cefb"
     ],
     [
       "mill.mjs",
-      "5bd3d29fcd91d39cd2fdf8b2d8c1551c45a8457ea2b2da5e0dd008cf387fed62"
+      "a5cd8c372855ce3ed18979658dac71060c476ec856197933f5e0420325899742"
     ],
     [
       "mooring.mjs",
@@ -696,11 +744,11 @@ const generation = {
     ],
     [
       "moth.mjs",
-      "49b9583c0e6888c3960f600432c0b17c899523c3796563d82f2d56a45c311e84"
+      "42da5451a0c7f8365aba08a72765558421b7435c2f420138d963c09a95ae8bff"
     ],
     [
       "narration.mjs",
-      "8b050003eca36e0d55b3e7a873e058db57a03fa0bcd2ab1687ba074118f6e4ff"
+      "3cd7b7ca3478310a5a2ecceb95fa430c9b02e0b9e0869fff66facb42f6b1205b"
     ],
     [
       "nest.css",
@@ -712,7 +760,7 @@ const generation = {
     ],
     [
       "nile-cards.mjs",
-      "4ba28ca002cafc3c2759027c2f50cf444a13737cf61490e70caecb6cdda42439"
+      "d7d7840f0950270355207379771c9975a205d0c035767623644c721f2bd2ca1f"
     ],
     [
       "offline.mjs",
@@ -736,7 +784,7 @@ const generation = {
     ],
     [
       "orchard.mjs",
-      "c12047b1b82ff56eac555c2bbaa4f87b583f4c3d60fdb3305213163e7bf64704"
+      "ef5a4b86d7727e1fffe2cb27873cb75378faed7b71a0d164ed993616c9434793"
     ],
     [
       "paint.mjs",
@@ -744,7 +792,7 @@ const generation = {
     ],
     [
       "paper-fish.mjs",
-      "898b18848257ac29d36a0c6d3d1a31e5bdcc6b15362ee63ca25e5901bf995455"
+      "c89931d1fed0666ee0ef1adb659a9a6b9d935336dc80be11d5b99b280d7cdd87"
     ],
     [
       "paper-quay.mjs",
@@ -780,7 +828,7 @@ const generation = {
     ],
     [
       "quay.mjs",
-      "923cba47b924d7b199fa21dddb675ad565155819f9bb472977cba76f9588ae3d"
+      "c93f9354d5362286231386000f30ea0e4c4f6e63a817243e529605f6e748e03a"
     ],
     [
       "reed-core.mjs",
@@ -792,7 +840,7 @@ const generation = {
     ],
     [
       "reed.mjs",
-      "586f3637a1615fb134b7a73ca36b4456357d5bdd2fc8538ea8e098eb6ed0b994"
+      "07a3e8651e5d8d1539fd1ac422a211d22470e0a4178dda870590101d6fb17809"
     ],
     [
       "regatta-core.mjs",
@@ -804,7 +852,7 @@ const generation = {
     ],
     [
       "regatta.mjs",
-      "a3c9211dd8b54bd68d4f7f2d3b7ca4f4c0c865da8b0cdea6c1f620020d6d17ca"
+      "5b1c5d0f7897c52bb3aff71be71939b3538f30b6e7e5b8230816da0fe2f08ee0"
     ],
     [
       "regroup-core.mjs",
@@ -812,7 +860,19 @@ const generation = {
     ],
     [
       "regroup.mjs",
-      "0ec03eec6ad48bf996069af6a556c877c4e425f33e68b8ebbd32618e503609e7"
+      "703dafb80599bfaf5b2807aa33352dae138389d3623fb6dc77a0a759611ad2f9"
+    ],
+    [
+      "ribbon-box-core.mjs",
+      "e26c2d62c3ab6a8a05cb47e1f0ae353c946b9ee99fc8fad6597e44a8ecaf59ba"
+    ],
+    [
+      "ribbon-box.css",
+      "0c180261cc6b8df014a4a78b379dbcf09e2e2aaebddc4744e557f5637dc3a708"
+    ],
+    [
+      "ribbon-box.mjs",
+      "458efea92376ac9389cd3b1c49805b2bb376a0fbd0337fa84dcfac48a699e0e0"
     ],
     [
       "ribbon-core.mjs",
@@ -829,6 +889,18 @@ const generation = {
     [
       "riverbank.mjs",
       "5c66b522b942f1804931ff85f96baf16b11f6832b4bac1508a703fadac36921c"
+    ],
+    [
+      "seed-owl-core.mjs",
+      "1ff62fa5bd54cf561c4cbe239481b6849e711b293c0ec740636711d90508b426"
+    ],
+    [
+      "seed-owl.css",
+      "55f3be8f9c406f4b84363f842943b543b342a0c9bfefb34b9ce83f354c1e30db"
+    ],
+    [
+      "seed-owl.mjs",
+      "abb4164d77919d0cc6021c31c5e8d3142c224b368ddda84c9613203ad38fb996"
     ],
     [
       "shadow-core.mjs",
@@ -872,7 +944,7 @@ const generation = {
     ],
     [
       "storm-song.mjs",
-      "78cc9badd8e9098fc686e3dc243d177dfea7942292494dec0fb8cf33440a42e0"
+      "304572d03b722d0d68cc346f3be58e92a86fabb5f8317e5e02e30242a0d1476b"
     ],
     [
       "storm-window.mjs",
@@ -880,7 +952,7 @@ const generation = {
     ],
     [
       "story-arrivals.mjs",
-      "161648b06c1d1997da2380b784bf47635bdca44318e2ebbf609a74f51718d42a"
+      "844fb865d6c2d66145d542d8e2b72ad8846db88887b6360e7ca69ebd2e40d88e"
     ],
     [
       "story-layer-core.mjs",
@@ -888,11 +960,11 @@ const generation = {
     ],
     [
       "supper-core.mjs",
-      "38a52c64a40de66431888c49a6e89e5950d871d2438eba2e89cd581667683070"
+      "9d65ee4ac799037017511973b1e8f416874123afe56e555fdcd45e6a774d64d8"
     ],
     [
       "supper-scene.mjs",
-      "c2b8668e869c3e59127b2385d8038881a5baa6b1a423afcc239f0eca4c6037cc"
+      "62f7bd18b7d1783c3defe0ca985405dfa8191cdbee9e8abbd93b4497cc84d9f2"
     ],
     [
       "valley-core.mjs",
@@ -900,7 +972,7 @@ const generation = {
     ],
     [
       "valley.mjs",
-      "c29c9f945a62b4c4d92d27f8c7c88c6253d60a4d1350d2807c528cf30e4caa9c"
+      "492f99c060559c7d22dbedd791ee7a62ace7d89bfcf20924acd6257af3036fb8"
     ],
     [
       "vendor/ink.mjs",
@@ -972,7 +1044,7 @@ const generation = {
     ],
     [
       "walk.css",
-      "6d551363c554f7b84e146cc2d3785173480d18cd0c38acb9d2b8eb9ea10a85f9"
+      "53ef0856d795209fd8362802b0f57b733a4344a5ddfccc726cd8cb0c85e141be"
     ],
     [
       "walk.mjs",
@@ -980,11 +1052,11 @@ const generation = {
     ],
     [
       "welcome.css",
-      "a4db8c3495e786a884d7a92ca74d0ca5ade2c283b8b574cb591b073f273b61ff"
+      "143be192fbef46b00c9a22a9ca9c926b997570709c1ab5dd8bc8563d2f37fde5"
     ],
     [
       "welcome.mjs",
-      "1ea3dc1675b128c2ec2850d62713680c9a6f332cb27ea19ac7050c4ff59e90d7"
+      "2badcc64dafc1f65c8facc93a13c1d4f3daa54455625dfc985c290593522faa5"
     ],
     [
       "whale.css",

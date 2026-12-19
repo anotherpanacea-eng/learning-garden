@@ -56,7 +56,7 @@ export const chanceQuestions = [
     explanation: '1/4, because one of all four positions is Sun.'
   },
   {
-    prompt: 'Which bag gives Sun a greater chance: 3 Sun + 1 Moon or 6 Sun + 6 Moon?',
+    prompt: 'Which bag gives Sun a better chance? The one with 3 Sun and 1 Moon, or the one with 6 Sun and 6 Moon?',
     choices: [
       {label: 'Six Sun and six Moon', feedback: 'Six is a larger count, but six of twelve is only half.'},
       {label: 'Three Sun and one Moon', feedback: 'Three of four is three quarters, greater than half.'},

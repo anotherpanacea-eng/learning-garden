@@ -1,0 +1,242 @@
+{
+  "order": "TOPIC-TRIAGE-s7-weather-2",
+  "fleet": "LG-100",
+  "pins": {
+    "main": "9a0aa5de209cbc25a5e090ffe04ae2a4ea252db3",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "review": "Neon High pass revised after Codex Astra 6.3 review. Candidate homes only. All 12 topics stay unassigned until instruments, maps, atmospheric models, and multi-decade climate records exist; hazard/safety/climate claims remain flagged for separate source review.",
+  "fit": "0 close reuse, 0 partial fit, 12 unassigned. Family is an authoring suggestion.",
+  "open_questions": [
+    "All 11 unassigned S7-weather-2 topics require instruments, weather maps, atmospheric/solar mechanics, or multi-decade climate records that do not exist at the Page 1 storm window; keeping them unassigned preserves honesty under LG-100.",
+    "Mandatory safety & science review gate: mt_JmMtZCifJB (Designing for Weather Hazards), mt_6EfevRyeFW (Extreme Weather Events), mt_iiUdDUEEGY (Weather-Resistant Engineering), mt_DbI1kNg_0R (Climate Change Basics), and mt_VI5kdtf28e (Natural resources) require separate authoritative source review before any spec or child-facing copy."
+  ],
+  "rows": [
+    {
+      "topic_id": "mt_AghN5YcCHX",
+      "name": "Weather Forecasting",
+      "place": null,
+      "character": "Dot",
+      "family": "S7-IV",
+      "fit": 0,
+      "hard": [
+        "mt_IhWzO4sQPg",
+        "mt_sA0RvWXSYY"
+      ],
+      "soft": [
+        "mt_URezjbU-6f"
+      ],
+      "action": "No suitable action: satellites, radar, weather balloons, and computer forecast models do not appear in Willowbank or the storm window.",
+      "reuse": "Unassigned. Both hard edges (Cloud Types, Using Weather Instruments) are unassigned.",
+      "source": "dist/world/storm-film.mjs, dist/world/storm-window.mjs, dist/world/storm-song.mjs, dist/world/index.html (#garden-example), dist/weather-tally-core.mjs (Library #weather)",
+      "question": "Could an Act IV Library card pack show real meteorological tools (radar, weather balloons) alongside their forecast uncertainty?"
+    },
+    {
+      "topic_id": "mt_AB-TEMXSGJ",
+      "name": "Weather vs Climate",
+      "place": null,
+      "character": "Dot",
+      "family": "S7-III",
+      "fit": 0,
+      "hard": [
+        "mt_hjJkBWruO6",
+        "mt_jc9k_HJQGd"
+      ],
+      "soft": [
+        "mt_fI-8iqf_Id"
+      ],
+      "action": "No suitable player action: the optional cautionary sentence in #garden-example ('One week can't tell us why the birds came or what the weather is usually like') supplies no comparison of weather records against long-term climate.",
+      "reuse": "Unassigned. A single cautionary line without an interactive weather-vs-climate record comparison is insufficient for partial fit.",
+      "source": "dist/world/storm-film.mjs, dist/world/storm-window.mjs, dist/world/storm-song.mjs, dist/world/index.html (#garden-example), dist/weather-tally-core.mjs (Library #weather)",
+      "question": "Which Act III-IV encounter can let the player compare one day's or week's weather log against a 30-year regional climate table?"
+    },
+    {
+      "topic_id": "mt_-UAxilUtUt",
+      "name": "What Causes Wind",
+      "place": null,
+      "character": "Dot",
+      "family": "S7-III",
+      "fit": 0,
+      "hard": [
+        "mt_j7cj9eWN7w"
+      ],
+      "soft": [],
+      "action": "No suitable action: the storm film animates wind bending a sunflower without modelling uneven solar heating or rising warm air.",
+      "reuse": "Unassigned. Hard edge What Is Wind? is partial only.",
+      "source": "dist/world/storm-film.mjs, dist/world/storm-window.mjs, dist/world/storm-song.mjs, dist/world/index.html (#garden-example), dist/weather-tally-core.mjs (Library #weather)",
+      "question": "Where in Act III-IV could a simple sun-warmed land vs. cool water diagram model rising warm air and moving wind?"
+    },
+    {
+      "topic_id": "mt_JmMtZCifJB",
+      "name": "Designing for Weather Hazards",
+      "place": null,
+      "character": "Dot and the miller",
+      "family": "S7-VI",
+      "fit": 0,
+      "hard": [
+        "mt_URezjbU-6f"
+      ],
+      "soft": [
+        "mt_Gm12BzcCfX"
+      ],
+      "action": "No suitable action: repairing the clipped barn shingle is a single story task, not evaluating the merit of competing hazard-mitigation designs. SAFETY-FLAGGED for separate source review.",
+      "reuse": "Unassigned. Hard edge Weather Forecasting & Safety is unassigned; hazard design claims must undergo separate source review and never act as emergency advice.",
+      "source": "dist/world/storm-film.mjs, dist/world/storm-window.mjs, dist/world/storm-song.mjs, dist/world/index.html (#garden-example), dist/weather-tally-core.mjs (Library #weather)",
+      "question": "Safety review required before any build: could an Act V-VI marsh-flooding engineering comparison evaluate model trade-offs with an explicit 'model, not emergency advice' boundary?"
+    },
+    {
+      "topic_id": "mt_DbI1kNg_0R",
+      "name": "Climate Change Basics",
+      "place": null,
+      "character": "Dot",
+      "family": "S7-IV",
+      "fit": 0,
+      "hard": [
+        "mt_AB-TEMXSGJ",
+        "mt_fkcxpeYP85"
+      ],
+      "soft": [
+        "mt_-YYnLLIZh5",
+        "mt_KRNU0IOKfO",
+        "mt_TMOzMCE17H",
+        "mt_VI5kdtf28e"
+      ],
+      "action": "No suitable action: greenhouse gases, CO2, warming trends, ice melt, and sea-level rise do not appear in the storm film or valley. FLAGGED for separate scientific source review.",
+      "reuse": "Unassigned. Both hard edges (Weather vs Climate, The Atmosphere) are partial or unassigned; requires separate NASA/NOAA source audit before authoring.",
+      "source": "dist/world/storm-film.mjs, dist/world/storm-window.mjs, dist/world/storm-song.mjs, dist/world/index.html (#garden-example), dist/weather-tally-core.mjs (Library #weather)",
+      "question": "Should Climate Change Basics wait for Act IV-V after Weather vs Climate and The Atmosphere have reviewed multi-decade data cards?"
+    },
+    {
+      "topic_id": "mt_TMOzMCE17H",
+      "name": "Climate Zones",
+      "place": null,
+      "character": "Léon and Dot",
+      "family": "S7-IV",
+      "fit": 0,
+      "hard": [
+        "mt_AB-TEMXSGJ",
+        "mt_hjJkBWruO6"
+      ],
+      "soft": [
+        "mt_-YYnLLIZh5"
+      ],
+      "action": "No suitable action: Willowbank has one fictional temperate valley and no comparison of tropical, temperate, polar, arid, and mountain climate zones.",
+      "reuse": "Unassigned. Both hard edges are partial or unassigned.",
+      "source": "dist/world/storm-film.mjs, dist/world/storm-window.mjs, dist/world/storm-song.mjs, dist/world/index.html (#garden-example), dist/weather-tally-core.mjs (Library #weather)",
+      "question": "Does Climate Zones pair naturally with Dot's globe wall and verified far-place postcards in Act IV?"
+    },
+    {
+      "topic_id": "mt_6EfevRyeFW",
+      "name": "Extreme Weather Events",
+      "place": null,
+      "character": "Dot",
+      "family": "S7-IV",
+      "fit": 0,
+      "hard": [
+        "mt_-UAxilUtUt",
+        "mt_BO_AHGLCk0"
+      ],
+      "soft": [
+        "mt_fhqVdj4BYr"
+      ],
+      "action": "No suitable action: Willowbank depicts one fictional thunderstorm and island flood, not how hurricanes, tornadoes, droughts, and blizzards form or where they occur. SAFETY-FLAGGED for separate source review.",
+      "reuse": "Unassigned. Both hard edges are unassigned or partial; hazard/extreme-weather claims require separate NOAA/Met Office source review.",
+      "source": "dist/world/storm-film.mjs, dist/world/storm-window.mjs, dist/world/storm-song.mjs, dist/world/index.html (#garden-example), dist/weather-tally-core.mjs (Library #weather)",
+      "question": "Safety review required before any build: should Extreme Weather Events be an Act IV-V source-reviewed Library reference pack rather than a storm-window game?"
+    },
+    {
+      "topic_id": "mt_VI5kdtf28e",
+      "name": "Natural resources",
+      "place": null,
+      "character": "The miller",
+      "family": "S7-IV",
+      "fit": 0,
+      "hard": [
+        "mt_X_aDUBh-HF",
+        "mt_YB0qF5KX9C"
+      ],
+      "soft": [
+        "mt_Wyd-l-6H7G"
+      ],
+      "action": "No suitable action: neither the storm film nor the storm window examines energy/fuel sources or their environmental effects. FLAGGED for separate scientific source review.",
+      "reuse": "Unassigned. Both hard edges live outside the weather batch (Energy & Human Impact).",
+      "source": "dist/world/storm-film.mjs, dist/world/storm-window.mjs, dist/world/storm-song.mjs, dist/world/index.html (#garden-example), dist/weather-tally-core.mjs (Library #weather)",
+      "question": "Does Natural resources belong at the Act IV-V waterwheel/mill energy table rather than the storm window?"
+    },
+    {
+      "topic_id": "mt_3pgTpuetKi",
+      "name": "Reading Weather Maps",
+      "place": null,
+      "character": "Dot",
+      "family": "S7-IV",
+      "fit": 0,
+      "hard": [
+        "mt_AghN5YcCHX",
+        "mt_sA0RvWXSYY"
+      ],
+      "soft": [
+        "mt_AB-TEMXSGJ",
+        "mt_NYsz6QgaaE"
+      ],
+      "action": "No suitable action: no weather map with sun/rain/wind/temperature symbols or multi-month trend prediction exists in the world (Library #weather tracks single-category daily tallies only).",
+      "reuse": "Unassigned. Both hard edges (Weather Forecasting, Using Weather Instruments) are unassigned.",
+      "source": "dist/world/storm-film.mjs, dist/world/storm-window.mjs, dist/world/storm-song.mjs, dist/world/index.html (#garden-example), dist/weather-tally-core.mjs (Library #weather)",
+      "question": "Could an Act IV valley weather-map table let players spot multi-week trends and state qualified predictions?"
+    },
+    {
+      "topic_id": "mt_-YYnLLIZh5",
+      "name": "Sun-Driven Weather Systems",
+      "place": null,
+      "character": "Dot",
+      "family": "S7-V",
+      "fit": 0,
+      "hard": [
+        "mt_-UAxilUtUt",
+        "mt_fhqVdj4BYr"
+      ],
+      "soft": [
+        "mt_AB-TEMXSGJ",
+        "mt_iGSfQg3g5c"
+      ],
+      "action": "No suitable action: no uneven land-vs-water solar heating, air-pressure gradients, or ocean-current weather system model exists.",
+      "reuse": "Unassigned. Both hard edges (What Causes Wind, The Water Cycle) are unassigned.",
+      "source": "dist/world/storm-film.mjs, dist/world/storm-window.mjs, dist/world/storm-song.mjs, dist/world/index.html (#garden-example), dist/weather-tally-core.mjs (Library #weather)",
+      "question": "Should Sun-Driven Weather Systems sit in Act V alongside ocean-climate cards on the globe wall?"
+    },
+    {
+      "topic_id": "mt_fkcxpeYP85",
+      "name": "The Atmosphere",
+      "place": null,
+      "character": "Dot",
+      "family": "S7-III",
+      "fit": 0,
+      "hard": [
+        "mt_-UAxilUtUt"
+      ],
+      "soft": [],
+      "action": "No suitable action: air weight, air pressure, radiation protection, and atmospheric layers (troposphere) are absent from Willowbank.",
+      "reuse": "Unassigned. Hard edge What Causes Wind is unassigned.",
+      "source": "dist/world/storm-film.mjs, dist/world/storm-window.mjs, dist/world/storm-song.mjs, dist/world/index.html (#garden-example), dist/weather-tally-core.mjs (Library #weather)",
+      "question": "Where in Act III-IV can a simple observable demonstration of air having weight and pressure precede weather systems?"
+    },
+    {
+      "topic_id": "mt_iiUdDUEEGY",
+      "name": "Weather-Resistant Engineering",
+      "place": null,
+      "character": "The miller and Dot",
+      "family": "S7-VI",
+      "fit": 0,
+      "hard": [
+        "mt_6EfevRyeFW"
+      ],
+      "soft": [
+        "mt_-YYnLLIZh5",
+        "mt_JmMtZCifJB"
+      ],
+      "action": "No suitable action: hurricane-resistant roofs, flood barriers, tornado shelters, and early-warning systems are not modelled in the game. SAFETY-FLAGGED for separate source review.",
+      "reuse": "Unassigned. Hard edge Extreme Weather Events is unassigned; per S7-VI, engineering comparisons must never serve as safety or evacuation guidance.",
+      "source": "dist/world/storm-film.mjs, dist/world/storm-window.mjs, dist/world/storm-song.mjs, dist/world/index.html (#garden-example), dist/weather-tally-core.mjs (Library #weather)",
+      "question": "Safety review required before any build: should Weather-Resistant Engineering sit in Act VI as a source-reviewed design-tradeoff dossier paired with Old marsh flood history?"
+    }
+  ]
+}

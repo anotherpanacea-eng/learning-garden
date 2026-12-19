@@ -622,6 +622,22 @@ export function createSupperScene(canvas, lanternColour) {
   bakehouse();
   reduced.addEventListener('change', settle);
   return {
+    // Use the happy supper poses without disturbing the guests at the original table.
+    giftPortrait(who) {
+      const face = document.createElement('canvas');
+      face.width = face.height = 248;
+      face.setAttribute('aria-hidden', 'true');
+      const prior = c;
+      try {
+        c = face.getContext('2d');
+        c.lineJoin = c.lineCap = 'round';
+        if (who === 'ember') at(124, 237, 1, () => ember('served', 0, 1, 0, false));
+        else at(116, 220, 1.13, () => friend('Pip', 0, true, 0, false));
+      } finally {
+        c = prior;
+      }
+      return face;
+    },
     seat(count, table) {
       frosted.clear();
       party = seats[count];

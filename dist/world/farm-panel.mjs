@@ -1,4 +1,4 @@
-import {applyRound, emptyProgress, formatProgressPreview, loadRound, makeCopy, previewCopy, previewLegacy, readableFarm} from './farm-data.mjs';
+import {applyRound, emptyProgress, formatProgressPreview, loadRound, makeCopy, playPreferences, previewCopy, previewLegacy, readableFarm} from './farm-data.mjs';
 import {readStory} from './first-page-core.mjs';
 import {canChooseArrival, chooseArrival, mergeStory} from './story-layer-core.mjs';
 import {openFarmStore} from './farm-store.mjs';
@@ -28,6 +28,46 @@ function card(icon, label, action) {
   return button;
 }
 
+function setPreference(target, key, value) {
+  if (key === 'math') target.mathChoice = value;
+  else target.story = mergeStory(target.story, {reading: value});
+}
+
+// One editor for the gear, the staged picture and any open activity.
+// It sits above the caller so changing the text never closes the task.
+function openPreferences(current, change) {
+  // A second open can precede the previous dialog’s queued close event.
+  document.querySelector('#play-preferences:not([open])')?.remove();
+  const editor = document.createElement('dialog');
+  editor.id = 'play-preferences';
+  editor.setAttribute('aria-labelledby', 'play-preferences-title');
+  editor.innerHTML = `
+    <form method="dialog" class="dialog-heading">
+      <h1 id="play-preferences-title">How I like to play</h1>
+      <button type="submit" autofocus>Done</button>
+    </form>
+    <fieldset><legend>Math</legend>
+      <label><input type="radio" name="math" value="pictures"><span><strong>Try with pictures</strong>Fit two water strips.</span></label>
+      <label><input type="radio" name="math" value="work"><span><strong>Work it out</strong>Compare halves and quarters.</span></label>
+      <label><input type="radio" name="math" value="plan"><span><strong>Plan ahead</strong>Find how much more the jug must hold.</span></label>
+    </fieldset>
+    <fieldset><legend>Reading</legend>
+      <label><input type="radio" name="reading" value="short"><span><strong>Short</strong>Look for the reeds.</span></label>
+      <label><input type="radio" name="reading" value="longer"><span><strong>Full story</strong>Read what Pip and Dot noticed.</span></label>
+      <label><input type="radio" name="reading" value="original"><span><strong>Original clues</strong>Compare an old note with the map.</span></label>
+    </fieldset>`;
+  for (const input of editor.querySelectorAll('input')) {
+    input.checked = input.value === current[input.name];
+    input.onchange = () => change(input.name, input.value);
+  }
+  editor.onkeydown = event => {
+    if (event.repeat && (event.key === 'Enter' || event.key === ' ')) event.preventDefault();
+  };
+  editor.onclose = () => editor.remove();
+  document.body.append(editor);
+  editor.showModal();
+}
+
 function download(name, data) {
   const href = URL.createObjectURL(new Blob([data], {type: 'application/json'}));
   const anchor = document.createElement('a');
@@ -55,6 +95,9 @@ export function attachFarmPanel(round, welcome, refreshRound, resetWalk) {
   const choices = byId('new-farm-pictures');
   const persistence = byId('persistence-note');
   const pickerMessage = byId('picker-message');
+  const startNew = byId('start-new-farm');
+  const options = byId('farm-options');
+  const pickerTitle = byId('farm-picker-title');
   const backToVisit = byId('back-to-visit');
   const name = byId('hero-name');
   const fileInput = byId('farm-file');
@@ -74,7 +117,37 @@ export function attachFarmPanel(round, welcome, refreshRound, resetWalk) {
   let canReturnToVisit = false;
   let afterKeeping;
 
+  function editPreferences(onChange, currentMath) {
+    const current = playPreferences(round);
+    // An activity can temporarily show a different problem from its farm default.
+    if (currentMath) current.math = currentMath;
+    openPreferences(current, (key, value) => {
+      setPreference(round, key, value);
+      // A settings change must not settle an open task or rewrite other
+      // fields of an older farm. Build from the latest queued revision.
+      if (owner) queueSave(current => {
+        const progress = {...current.progress};
+        setPreference(progress, key, value);
+        return {progress};
+      });
+      onChange?.(playPreferences(round), key);
+    });
+  }
+
+  const settings = card('How I like to play', 'How I like to play', () => editPreferences());
+  byId('choose-farm').after(settings);
+  // The candidate may be a completely different farm. Stage these edits only
+  // on the proposed record, never on the visit behind the picker.
+  const setup = card('How I like to play', 'How I like to play', () => {
+    const candidate = staged.progress;
+    openPreferences(playPreferences(candidate), (key, value) => setPreference(candidate, key, value));
+  });
+  choices.after(setup);
+
   function status() {
+    settings.hidden = Boolean(staged);
+    setup.hidden = !staged?.progress;
+    setup.disabled = working;
     panel.classList.toggle('keep-from-day', Boolean(afterKeeping));
     visit.classList.toggle('save-failed', Boolean(trouble));
     visit.textContent = owner && !trouble ? pending ? 'Saving farm…' : 'Farm saved.' : 'This visit isn’t saved.';
@@ -115,6 +188,11 @@ export function attachFarmPanel(round, welcome, refreshRound, resetWalk) {
   }
 
   function clearSelection() {
+    if (selection.parentElement === picker) {
+      panel.append(selection);
+      options.hidden = false;
+      pickerTitle.textContent = 'Choose a farm';
+    }
     staged = null;
     selectedPicture = null;
     selection.hidden = true;
@@ -122,7 +200,7 @@ export function attachFarmPanel(round, welcome, refreshRound, resetWalk) {
     status();
   }
 
-  function enter(farm, stayHere = false) {
+  function enter(farm, stayHere = false, spare = undefined) {
     document.body.dataset.visit = 'playing';
     owner = farm;
     trouble = '';
@@ -132,8 +210,17 @@ export function attachFarmPanel(round, welcome, refreshRound, resetWalk) {
     if (picker.open) picker.close();
     if (panel.open) panel.close();
     // A picture chosen at bedtime belongs to the visit already on screen.
-    if (!stayHere) {
+    if (stayHere) {
+      // Keep the current location, ingredients and open visit. Only the two
+      // picture-time choices may differ from the staged snapshot.
+      round.mathChoice = farm.progress.mathChoice;
+      if (farm.progress.story?.reading !== undefined) {
+        round.story = {...round.story, reading: farm.progress.story.reading};
+        round.storyRaw = mergeStory(round.storyRaw, round.story);
+      }
+    } else {
       loadRound(round, farm?.progress ?? emptyProgress());
+      round.spareVisit = spare;
       resetWalk();
       refreshRound();
     }
@@ -150,6 +237,7 @@ export function attachFarmPanel(round, welcome, refreshRound, resetWalk) {
     clearSelection();
     if (panel.open) panel.close();
     pictures.replaceChildren();
+    startNew.hidden = true;
     pickerMessage.textContent = '';
     canReturnToVisit = fromVisit;
     backToVisit.hidden = !fromVisit;
@@ -161,6 +249,8 @@ export function attachFarmPanel(round, welcome, refreshRound, resetWalk) {
       pickerMessage.textContent = 'Farms could not be read.';
       return;
     }
+    if (trouble) pickerMessage.textContent = 'Go back and save a copy before starting a new farm.';
+    else startNew.hidden = false;
     for (const farm of farms) {
       if (!readableFarm(farm)) {
         pickerMessage.textContent = 'A farm could not open in this version.';
@@ -193,8 +283,13 @@ export function attachFarmPanel(round, welcome, refreshRound, resetWalk) {
     selection.hidden = false;
     status();
     if (!candidate.progress) return;
-    const taken = new Set((await listFarms() ?? []).map(farm => farm.picture));
+    const farms = await listFarms();
     if (staged !== candidate) return;
+    if (!farms && options.hidden) {
+      byId('farm-preview').textContent = 'Farms could not be read. Cancel and try again.';
+      return;
+    }
+    const taken = new Set((farms ?? []).map(farm => farm.picture));
     for (let index = 0; choices.childElementCount < symbols.length; index++) {
       const face = picture(index);
       if (taken.has(face.key)) continue;
@@ -230,12 +325,33 @@ export function attachFarmPanel(round, welcome, refreshRound, resetWalk) {
     });
   }
 
+  // Lend the chooser the existing confirmation controls. A fresh candidate
+  // never uses keepVisit(), which would snapshot the farm we are leaving.
+  startNew.addEventListener('click', async () => {
+    if (working || pending || trouble || !picker.open) return;
+    pickerTitle.textContent = 'Start a new farm';
+    options.hidden = true;
+    picker.append(selection);
+    const warning = canReturnToVisit && !owner ? ' This unsaved visit will end.' : '';
+    const choosing = choosePicture({progress: emptyProgress()},
+      'Choose a picture to start at the storm. Your other farms stay.' + warning);
+    picker.scrollTop = 0;
+    byId('cancel-farm').focus({preventScroll: true});
+    await choosing;
+    if (picker.open && options.hidden) choices.firstElementChild?.focus();
+  });
+  function cancelFresh() {
+    clearSelection();
+    startNew.focus();
+  }
   byId('just-explore').addEventListener('click', () => enter(null));
   backToVisit.addEventListener('click', () => picker.close());
   // Browser checks wait on this to know whether the picker or the world is up.
   picker.addEventListener('close', () => { document.body.dataset.visit = 'playing'; });
   picker.addEventListener('cancel', event => {
     event.preventDefault();
+    if (working) return;
+    if (options.hidden) return cancelFresh();
     if (canReturnToVisit) picker.close();
     else enter(null);
   });
@@ -258,13 +374,13 @@ export function attachFarmPanel(round, welcome, refreshRound, resetWalk) {
     void keepHere(() => gear.focus({preventScroll: true}));
   });
   // Opening with Enter moves focus straight to a picture. Wait for a new press.
-  panel.addEventListener('keydown', event => {
+  for (const dialog of [picker, panel]) dialog.addEventListener('keydown', event => {
     if (event.repeat && event.target.matches('button') && (event.key === 'Enter' || event.key === ' ')) event.preventDefault();
   });
   panel.addEventListener('close', () => {
     if (panel.open) return;
     afterKeeping = undefined;
-    if (!working) clearSelection();
+    if (!working && !picker.open) clearSelection();
   });
   panel.addEventListener('cancel', event => { if (working) event.preventDefault(); });
   byId('choose-farm').addEventListener('click', () => openPicker(true));
@@ -308,6 +424,7 @@ export function attachFarmPanel(round, welcome, refreshRound, resetWalk) {
     }
   });
   byId('cancel-farm').addEventListener('click', () => {
+    if (options.hidden) return cancelFresh();
     if (afterKeeping) panel.close();
     else clearSelection();
   });
@@ -320,8 +437,12 @@ export function attachFarmPanel(round, welcome, refreshRound, resetWalk) {
       if (!store) throw new Error('No farm storage');
       const result = await store.create({...staged, id: crypto.randomUUID(), picture: selectedPicture});
       if (result.status === 'saved') {
-        const done = afterKeeping;
-        enter(result.farm, Boolean(done));
+        const fresh = selection.parentElement === picker;
+        const done = fresh ? undefined : afterKeeping;
+        // Keeping this visit preserves the handback. Starting or importing replaces it.
+        const spare = !fresh && !staged.recovery ? round.spareVisit : undefined;
+        enter(result.farm, Boolean(done), spare);
+        if (fresh) welcome.open(undefined, true);
         done?.();
         void checkPersistence(result.first);
       } else if (result.status === 'occupied') {
@@ -332,7 +453,9 @@ export function attachFarmPanel(round, welcome, refreshRound, resetWalk) {
         throw new Error('The farm could not be read.');
       }
     } catch {
-      byId('farm-preview').textContent = 'The farm could not be saved. You can keep playing or save a copy.';
+      byId('farm-preview').textContent = options.hidden
+        ? 'The new farm could not be saved. Cancel and try again.'
+        : 'The farm could not be saved. You can keep playing or save a copy.';
     } finally {
       working = false;
       status();
@@ -446,19 +569,21 @@ export function attachFarmPanel(round, welcome, refreshRound, resetWalk) {
       }
       if (owner) queueSave(current => ({progress: applyRound(current.progress, round)}));
     },
+    get preferences() { return playPreferences(round); },
+    editPreferences,
     effectiveStoryRaw,
     commitArrival,
     get temporary() { return !owner; },
     // The current round may still be waiting for a write, or need a recovery copy.
     get savedNileLabel() { return owner?.progress.story?.nile === true; },
     keepHere,
-    modalOpen() { return panel.open || picker.open || welcome.visible; },
+    modalOpen() { return panel.open || picker.open || welcome.visible || Boolean(byId('play-preferences')?.open); },
     finishWrites() { return writes; },
     downloadCopy,
     visitNeedsCopy() {
       if (trouble) return true;
       if (owner) return false;
-      return Boolean(round.trip || round.day || round.bridge || round.supper || round.ribbons || round.marsh || round.mail || round.quay || round.bookmark || round.story ||
+      return Boolean(round.mathChoice || round.worldMarks || round.trip || round.day || round.bridge || round.supper || round.ribbons || round.marsh || round.mail || round.quay || round.bookmark || round.story ||
         round.picked.size || round.potion || round.school || round.broom || round.egg ||
         round.job !== 'barn' || Object.keys(round.places).length ||
         Object.values(round.bag).some(count => count > 0) || Object.values(round.pot).some(count => count > 0));

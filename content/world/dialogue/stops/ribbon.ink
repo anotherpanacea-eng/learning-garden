@@ -26,7 +26,7 @@ My grandmother tied ribbons on the high paths so nobody got turned around in fog
 -> END
 
 === ribbon_magpie ===
-That little thief borrowed a gold tassel twice already! Dot says it wants a part in the Loft show. #speaker:bramble #line:ribbon.open_magpie
+That magpie’s borrowed a gold tassel twice. Dot thinks it wants a part in the Loft show. #speaker:bramble #line:ribbon.open_magpie
 -> END
 
 === ribbon_page ===

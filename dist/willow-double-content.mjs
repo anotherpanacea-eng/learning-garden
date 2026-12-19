@@ -15,7 +15,7 @@ export const doubleSource={
  ],
  requestRule:{connector:'one-or-both',then:'lantern',else:'leaf'},
  text:{
-  intro:'Pip has four made-up parcels. This desk reads two clues on each. Choose a connector, then watch your rule choose one basket.',
+  intro:'Pip brings four made-up parcels. The desk reads two clues on each one. Choose a connector. Which basket will your rule pick?',
   predictionPrompt:'Before stepping, which basket do you think your rule will choose?',
   help:'Both needs two Yes answers. At least one needs one or two Yes answers, including two. Read both clues before choosing one branch.',
   requestMatch:'Your rule and Pip’s request chose the same basket for this parcel.',

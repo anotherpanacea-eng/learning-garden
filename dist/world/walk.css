@@ -239,11 +239,13 @@ dialog h2 { font-size: .9rem; margin: 0 0 6px; }
 #neighbour { float: left; margin: 0 20px 15px 0; }
 #neighbour:empty { display: none; }
 #neighbour .stamp { transform: scaleX(-1); }
-#barn-request #barn-pictures { gap: 22px; display: flex; justify-content: center; min-height: 60px; }
+#barn-request #barn-pictures { gap: clamp(6px, 2vw, 22px); display: flex; justify-content: center; min-height: 60px; }
 #neighbour .stamp { height: clamp(72px, 13vw, 123px); filter: drop-shadow(0 3px 1px #9a6b4540); }
 #potion-target:empty, #barn-result:has([data-message]:empty) { display: none; }
 #barn-pictures { padding: 10px; gap: 13px; margin-bottom: 12px; background: #ecd7aa; border-radius: 14px; }
-#barn-pictures > span { white-space: nowrap; }
+#barn-pictures > span, #recipe-pictures > span { text-align: center; }
+#request-jug, #recipe-jug { flex-direction: column; }
+#barn-pictures b, #recipe-pictures b { display: block; font-size: .94rem; line-height: 1.2; }
 #barn-pictures .stamp { height: 32px; }
 #barn-request button, #cauldron-panel button { font-weight: 600; }
 #pot-drop { background: #d6e6d7; }
@@ -338,8 +340,37 @@ button[aria-pressed='true'] { background: #c1d9e6; }
   #visit-keep small { display: none; }
 }
 #open-farm-panel { min-width: 44px; padding-inline: 8px; }
+#start-new-farm, #farm-picker #confirm-farm { background: #215847; color: #fff8de; }
+#farm-options > button { margin-block: 5px; }
+#farm-options > button:not(:last-of-type) { margin-right: 6px; }
+#farm-picker #new-farm-pictures [aria-pressed=true] {
+  background: #e4f5d3;
+  box-shadow: inset 0 0 0 3px #215847;
+  border-color: #215847;
+}
+#farm-picker #new-farm-pictures { display: grid; grid-template-columns: repeat(auto-fit, minmax(56px, 1fr)); }
+#farm-picker #new-farm-pictures button { padding: 3px; font-size: 1.45rem; }
 .farm-pictures { display: flex; gap: 8px; flex-wrap: wrap; margin-block: 8px; }
 .farm-pictures button { font-size: 1.7rem; padding-inline: 10px; min-width: 56px; }
+#new-farm > button { margin: 4px 0 10px; }
+#play-preferences { width: min(34rem, calc(100% - 18px)); padding-block: 8px 15px; scroll-padding-top: 5rem; }
+#play-preferences .dialog-heading {
+  position: sticky; top: -8px; margin: 0; padding-block: 6px; background: var(--parchment);
+}
+#play-preferences .dialog-heading button { background: #215847; color: #fff8de; }
+#play-preferences fieldset {
+  margin: 8px 0 0; padding: 4px 8px 8px; border: 1px solid #ba8648; border-radius: 12px; min-width: 0;
+}
+#play-preferences legend { color: #7b3524; font-weight: 800; padding: 0 5px; }
+#play-preferences label {
+  display: flex; align-items: center; gap: 10px; min-height: 44px;
+  padding: 6px 8px; color: var(--ink); border-radius: 8px; cursor: pointer;
+}
+#play-preferences input { margin: 0; scroll-margin-block: 2.5rem; width: 20px; height: 20px; flex: none; accent-color: #215847; }
+#play-preferences label:has(:checked) { background: #e6f5dc; box-shadow: inset 0 0 0 2px #215847; }
+#play-preferences label:has(:focus-visible) { outline: 3px solid #553575; }
+#play-preferences span { font-size: .95rem; }
+#play-preferences strong { display: block; color: var(--deep); font-size: 1.05rem; }
 #picker-message:empty, #farm-message:empty { display: none; }
 #hero-name-form label { display: block; }
 #hero-name { max-width: 100%; min-height: 44px; font: inherit; }

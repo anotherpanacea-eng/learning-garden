@@ -59,9 +59,9 @@
   },
   "lines": {
     "pinwheel": "The wind catches it!",
-    "star": "A star before dark!",
+    "star": "Special delivery. A star before dark!",
     "flowers": "The window’s in bloom!",
-    "washing": "A sock! Try the other window here.",
+    "washing": "A sock! Same house. Try the other window.",
     "pigeon": "Pigeon post! Start at the {sign}."
   }
 }

@@ -9,13 +9,13 @@
   "sample": {"start": 0, "bear": 2},
   "deliveries": {
     "toys": {"item": "duck", "finish": "A duck parade!"},
-    "bakery": {"item": "cake", "finish": "A cake with a wobble!"},
+    "bakery": {"item": "cake", "finish": "Three floors of cake. Hang on, cherry!"},
     "flowers": {"item": "bouquet", "finish": "A bouquet blooms into a parasol!"},
     "books": {"item": "book", "finish": "A paper dragon unfolds!"},
     "sweets": {"item": "lolly", "finish": "A lolly takes a spin!"}
   },
   "mishaps": {
-    "sleep": "Bobbin snoozes. Try turning the key!",
+    "sleep": "Bobbin’s asleep on the job. Turn the key!",
     "short": "Hic! Bear is still waiting.",
     "past": "Whoosh! Past Bear and facing back."
   },

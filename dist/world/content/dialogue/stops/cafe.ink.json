@@ -42,7 +42,7 @@
       ],
       "cafe_gathering": [
         [
-          "^Ember's birthday cups are lined up on the counter, and the Story Loft curtain is stitched. ",
+          "^My birthday cups are all in a row. I keep straightening them. The Loft curtain’s stitched, too. ",
           "#",
           "^speaker:ember ",
           "/#",
@@ -147,7 +147,7 @@
         null
       ],
       "drinks_note": [
-        "^Two guests share one batch: a hundred millilitres of cloud-water and a hundred and fifty of star-water, kept in separate jars. ",
+        "^One batch serves two guests. Keep the jars separate. 100 mL of cloud-water and 150 mL of star-water. ",
         "#",
         "^speaker:ember ",
         "/#",
@@ -159,7 +159,7 @@
         null
       ],
       "duckling_clue": [
-        "^Check the bowl, the biscuit tin, and the big flour hat — Duckling loves a warm corner. ",
+        "^Duckling loves a warm corner. Before I start baking, could you check under the bowl, behind the biscuit tin and inside my big flour hat? ",
         "#",
         "^speaker:baker ",
         "/#",
@@ -201,7 +201,7 @@
         null
       ],
       "show_note": [
-        "^Mira keeps bowing too early in rehearsal! Pip says the ducks laugh either way. ",
+        "^Come upstairs for rehearsal. Will you give me my cue to bow? I want to see where the flying hat lands. ",
         "#",
         "^speaker:mira ",
         "/#",

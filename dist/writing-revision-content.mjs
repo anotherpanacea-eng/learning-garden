@@ -60,7 +60,7 @@ const taste=task('pencil-taste','choice','A preference is not always a correctio
 });
 export const revisionTasks=[visitor,courier,changes,editing,plan,taste];
 export const revisionCopy=Object.freeze({
- label:'The Red Pencil',header:"Read the reader's request. What change would help?",invitation:'Try a short message aloud or on paper. Ask a person what needs clarifying, correcting, or deliberately keeping.',messageLabel:'Try my own message',
+ label:'The Red Pencil',header:"Read the reader's request. What change would help?",invitation:'Try a short message aloud or on paper. Ask someone what needs to be clearer, what needs fixing and what they’d keep just as it is.',messageLabel:'Try my own message',
  together:'Tell someone which reader your change helps. Ask them what they would clarify, correct or keep. These are questions to try, not a claim someone has read your writing.',summary:'Compare the draft with the stated request.',feedbackDetails:'Look at the line notes',
  grownup:"Revising and editing are overlapping processes, not a universal two-box taxonomy. The classification task supplies clear main-purpose examples. Notice checks use each frozen reader request; they do not assess independent composition or the truth of original prose. The writer may keep a stylistic preference. Existing original messages and case-note revision remain separate, with their own saving choices.",
  unavailableReader:"That reader's earlier draft is unavailable here. Its original stays in Notes."

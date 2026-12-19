@@ -1,0 +1,31 @@
+{
+  "id": "SLICE-BUILD-patterns",
+  "type": "SLICE-BUILD",
+  "tier": "A",
+  "batch": "willowbank-teaching",
+  "inputs": {
+    "pins": {
+      "main": "8bca5a741f36a69f61eae411636cd16327362a8b"
+    },
+    "files": [
+      "dist/world/bow.mjs",
+      "dist/world/counter.mjs",
+      "dist/world/storm-song.mjs",
+      "dist/world/regatta.mjs"
+    ],
+    "seat": "Codex with Opus and Neon High review",
+    "brief": "LG-102. Restore the visible teaching cues with sound off. Pip’s tail bow, Gate ribbons, Storm song, Duckling regatta."
+  },
+  "output": "dist/world/bow.mjs",
+  "checks": [
+    "Print the prediction question above the colours. Let players fold, compare both halves and revise the prediction.",
+    "Say “Pick a ribbon, then tap a bar.” Name the sample colours next to the swatches. Invite a player to look or listen for the change.",
+    "Put the note sequence next to the contour. Highlight each note as it sounds and keep the sequence readable with motion and sound off.",
+    "Keep the wind direction in the result and pair it with an arrow. Preserve the fast reduced-motion path."
+  ],
+  "accept": "Check the visible goal, player action and response on a small phone. Keep examples separate from the player’s own work and retain offline play.",
+  "forbid": [
+    "Scoring or changing saved progress",
+    "Requiring speech, revealing solutions before an attempt or adding new recordings"
+  ]
+}

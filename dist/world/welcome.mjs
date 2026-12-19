@@ -39,26 +39,145 @@ export function attachWelcome(scene, pause) {
   const dialog = document.createElement('dialog');
   dialog.id = 'welcome';
   dialog.setAttribute('aria-labelledby', 'welcome-title');
-  dialog.setAttribute('aria-describedby', 'welcome-story welcome-tip');
+  dialog.setAttribute('aria-describedby', 'welcome-story welcome-play welcome-tip');
   dialog.innerHTML = `
-    <canvas width="1440" height="920" aria-hidden="true"></canvas>
+    <div class="welcome-picture">
+      <canvas width="1440" height="920" aria-hidden="true"></canvas>
+      <button type="button" id="watch-storm"><span aria-hidden="true">▶</span> Watch the storm <small>1:08</small></button>
+    </div>
     <section>
       <div aria-hidden="true">✦　Willowbank　✦</div>
       <h1 id="welcome-title">After the Storm</h1>
-      <p id="welcome-story">A storm flooded the dragons’ island. They fled through Willowbank and knocked down the barn. Now Pip the fox has found a soggy parcel.</p>
-      <p id="welcome-tip">Follow the yellow arrow to help fix the barn. Tap <strong>Story</strong> to open Pip’s parcel.</p>
+      <p id="welcome-story">The dragons ran out of island. As they fled the flood, one wing clipped the barn roof.</p>
+      <p id="welcome-play">Explore the valley with Pip the fox. Build a bridge, share supper and solve a mystery. <strong>Who is the Keeper of the Ways?</strong></p>
+      <p id="welcome-tip">Follow the yellow arrow to fix the barn. Tap <strong>Story</strong> to open Pip’s soggy parcel.</p>
       <p id="welcome-save">Only farms save your progress.</p>
       <button type="button" autofocus aria-describedby="welcome-save">Start a farm</button>
       <button type="button" id="welcome-explore" aria-describedby="welcome-save">Just explore</button>
     </section>`;
   document.body.append(dialog);
-  const button = dialog.querySelector('button');
+  const button = dialog.querySelector('[autofocus]');
+  const watch = dialog.querySelector('#watch-storm');
+  const picture = dialog.querySelector('.welcome-picture');
+  const intro = dialog.querySelector('section');
+  let theatre, stopFilm;
+  function backToTitle() {
+    stopFilm?.();
+    stopFilm = undefined;
+    theatre.remove();
+    theatre = undefined;
+    picture.hidden = intro.hidden = false;
+    dialog.removeAttribute('data-film');
+    dialog.setAttribute('aria-labelledby', 'welcome-title');
+    dialog.setAttribute('aria-describedby', 'welcome-story welcome-play welcome-tip');
+    watch.focus({preventScroll: true});
+    dialog.scrollTop = 0;
+  }
+  watch.onclick = async () => {
+    const panel = document.createElement('div');
+    theatre = panel;
+    panel.className = 'storm-screen';
+    panel.innerHTML = `
+      <div class="storm-stage">
+        <video playsinline muted preload="auto" aria-label="Pip and Dot shelter from the storm" aria-describedby="storm-line"></video>
+      </div>
+      <div class="storm-reading">
+        <h2 id="storm-heading">The night of the storm</h2>
+        <p id="storm-line">Loading the film…</p>
+        <div class="storm-controls" hidden>
+          <div class="storm-track" aria-hidden="true"><i data-storm="prog"></i></div>
+          <span data-storm="time">0:00 / 1:08</span>
+          <button type="button" data-storm="toggle">Pause</button>
+          <button type="button" data-storm="sound">Turn sound on</button>
+        </div>
+        <button type="button" id="storm-back">Back to title</button>
+        <details><summary>Read the story</summary><p></p></details>
+      </div>`;
+    // Start, caption, reduced-motion illustration, completed seconds.
+    const cues = [
+      [0, 'The island floods. Time to fly!', 0],
+      [3, 'A wing clips the barn roof.', 1],
+      [5.5, 'Drip! Right on Dot’s cap.', 2],
+      [9, 'Quick, into the flowerpot!', 3],
+      [12, 'Dot · “Someone’s still outside!”', 3],
+      [15, 'In comes Pip with the snail.', 4],
+      [18, 'A sparrow lands on Pip’s head.', 5],
+      [21, 'Pip · “That’s my ear.”', 5],
+      [24, 'Pip · “Try the other one. It’s dry.”', 6],
+      [27.5, 'Four friends. One warm, dry tail.', 6],
+      [30, 'Dot · “How close is the lightning?”', 7],
+      [32.7, 'Dot · “Count seconds from the flash to the rumble.”', 7],
+      [36, 'Lightning · Flash!', 7],
+      [36.6, 'Thunder · Rumble! Less than a second.', 7],
+      [39.5, 'Lightning · Flash! Count with Dot.', 7],
+      [40.5, 'Counting · One…', 7, 1],
+      [41.5, 'Thunder · Two! A rumble after two seconds.', 7, 2],
+      [43, 'Lightning · Flash! Your turn.', 7],
+      [44, 'Counting · One…', 7, 1],
+      [45, 'Counting · Two…', 7, 2],
+      [46, 'Thunder · Three! A soft rumble.', 7, 3],
+      [48, 'Pip · “Three! Was that longer?”', 8],
+      [50.4, 'Dot · “A longer wait means the lightning was farther away.”', 8],
+      [54, 'The storm is moving away.', 8],
+      [57, 'The sunflower lifts its head.', 9],
+      [60, 'Something lands in the wet grass.', 10],
+      [64, 'A soggy parcel, still tied up.', 11],
+    ];
+    dialog.setAttribute('data-film', '');
+    picture.hidden = intro.hidden = true;
+    dialog.append(panel);
+    dialog.setAttribute('aria-labelledby', 'storm-heading');
+    dialog.removeAttribute('aria-describedby');
+    const back = panel.querySelector('#storm-back');
+    const line = panel.querySelector('#storm-line');
+    const controls = panel.querySelector('.storm-controls');
+    const story = panel.querySelector('details');
+    const stage = panel.querySelector('.storm-stage');
+    story.querySelector('p').textContent = cues.map(([,text]) => text).join(' ');
+    let current;
+    function caption(time) {
+      const cue = cues.findLast(([start]) => start <= time);
+      if (cue === current) return;
+      current = cue;
+      const [,text,still,count] = cue;
+      stage.style.backgroundPosition = (still % 4 * 100 / 3) + '% ' + (Math.floor(still / 4) * 50) + '%';
+      line.textContent = text;
+      if (count) {
+        const beats = document.createElement('span');
+        beats.setAttribute('aria-hidden', 'true');
+        for (let i = 1; i <= count; i++) {
+          const beat = document.createElement('b');
+          beat.textContent = i;
+          beats.append(beat);
+        }
+        line.prepend(beats);
+      }
+    }
+    function failed() {
+      if (theatre !== panel) return;
+      controls.hidden = stage.hidden = true;
+      line.textContent = 'The film couldn’t open. You can still read the story.';
+      story.open = true;
+      back.focus({preventScroll: true});
+    }
+    back.onclick = backToTitle;
+    back.focus({preventScroll: true});
+    dialog.scrollTop = 0;
+    try {
+      const {mountArrival} = await import('./arrival-film.mjs');
+      if (theatre !== panel) return;
+      stopFilm = mountArrival(panel, caption, failed);
+    } catch {
+      failed();
+    }
+  };
+  window.addEventListener('pagehide', () => { if (theatre) backToTitle(); });
   let finish, stop;
-  function open(start) {
+  function open(start, fresh = false) {
     if (dialog.open) return;
     pause();
     finish = start;
-    button.textContent = start ? 'Start a farm' : 'Back to the valley';
+    button.textContent = start ? 'Start a farm' : fresh ? 'Enter the valley' : 'Back to the valley';
     explore.hidden = dialog.querySelector('#welcome-save').hidden = !start;
     if (start) button.setAttribute('aria-describedby', 'welcome-save');
     else button.removeAttribute('aria-describedby');
@@ -83,7 +202,7 @@ export function attachWelcome(scene, pause) {
   const explore = dialog.querySelector('#welcome-explore');
   button.onclick = () => close(true);
   explore.onclick = () => close();
-  dialog.oncancel = e => { e.preventDefault(); close(); };
+  dialog.oncancel = e => { e.preventDefault(); if (theatre) backToTitle(); else close(); };
   replay.onclick = () => {
     if (document.body.dataset.visit !== 'playing') return;
     help.open = false;

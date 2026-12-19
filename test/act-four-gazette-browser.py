@@ -54,7 +54,7 @@ def run(base, browser):
         go(p, base, '#almanac/two-stories')
         ok(p.locator('a[href="#almanac/two-stories/gazette"]').count() == 1, f'{width}: the hub links chapter 3')
         go(p, base, '#almanac/two-stories/gazette'); p.locator('[data-a4-gazette]').wait_for()
-        ok('two explanations' in p.locator('#act-four-heading').inner_text(), f'{width}: chapter 3 heading')
+        ok('Two headlines and a trip to the archive' in p.locator('#act-four-heading').inner_text(), f'{width}: chapter 3 heading')
         ok(p.locator('[data-a4-gazette] svg[role="img"]').get_attribute('aria-label').startswith('The front page of the Willowbank Gazette'), f'{width}: the Gazette is described')
         heads = p.locator('[data-a4-gazette] .a4g-head').evaluate_all('els=>els.map(e=>e.textContent)')
         ok(len(heads) == 2 and 'MILLER' in heads[0] and 'LIBRARIAN' in heads[1], f'{width}: both headlines, side by side')

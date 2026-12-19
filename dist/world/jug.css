@@ -107,6 +107,7 @@
 #jug-steps { margin-top: 10px; }
 #jug-level { display: grid; place-items: center; cursor: ns-resize; border: 2px dashed var(--wood); border-radius: 10px; }
 #jug-level:focus-visible { outline: 3px solid #553575; outline-offset: 2px; }
+#jug-task { margin: 0 0 5px; text-align: center; font-weight: 650; color: var(--deep); }
 #jug-orders { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
 #jug-orders [data-site], #jug-level { touch-action: none; user-select: none; -webkit-user-select: none; }
 #jug-dialog #jug-orders [data-site] {
@@ -190,3 +191,123 @@
   #jug-scroll { grid-column: 1 / -1; }
   #jug-dialog #jug-exits button { flex: none; }
 }
+/* 679a Compare: two jugs on one twelfths scale, each poured alone. The board keeps its state underneath. */
+#jug-dialog[data-vs] :is(#jug-orders, #jug-actions, #jug-probe, #jug-switch, #jug-bar, #jug-ticks,
+  #jug-compare, #jug-line-bar, #jug-glass > .jug-vessel:first-child),
+#jug-dialog[data-vs] #jug-bench:has(#jug-demo[hidden]) { display: none; }
+#jug-dialog[data-vs] #jug-game { grid-template-columns: minmax(0, 1fr); }
+#jug-dialog[data-vs] #jug-task { font: bold 1.12rem Georgia, serif; margin-top: 4px; }
+#jug-dialog[data-vs] #jug-measure { width: 62%; }
+#jug-dialog[data-vs] #jug-demo {
+  flex-direction: row; align-items: flex-end; gap: 4px; padding-inline: 4px;
+  background: repeating-linear-gradient(to top, #205c6933 0 1px, transparent 1px var(--unit));
+}
+#jug-dialog[data-vs] #jug-demo span { flex: 1; border-radius: 0 0 9px 9px; }
+#jug-vs:not([hidden]), #jug-vs-play:not([hidden]) { display: grid; gap: 8px; }
+#jug-dialog #jug-vs-top { justify-content: space-between; }
+#jug-vs-pairs { flex: 1 1 auto; }
+#jug-dialog :is(#jug-vs-back, #jug-vs-pairs button, #jug-vs-guess button) { background: #fffaf0; }
+#jug-dialog #jug-vs-pairs button { display: inline-flex; align-items: center; gap: 4px; }
+#jug-vs-pairs .stamp { height: 28px; }
+#jug-dialog :is(#jug-vs-pairs, #jug-vs-guess) [aria-pressed=true] { background: #bdebd7; box-shadow: inset 0 0 0 3px var(--water); }
+#jug-dialog :is(#jug-vs, #jug-vs-play) button:focus-visible { outline: 3px solid #553575; outline-offset: 2px; }
+#jug-vs-guess button, #jug-vs-pour { flex: 1; }
+#jug-dialog #jug-vs-pour { background: var(--tide); color: white; border-color: var(--deep); }
+#jug-vs-strips {
+  position: relative; display: flex; justify-content: space-between; gap: clamp(10px, 4vw, 26px);
+  width: min(100%, 290px); height: calc(12 * var(--unit)); margin: 1.7rem auto 1.8rem;
+}
+#jug-vs-scale {
+  position: relative; flex: none; width: 24px;
+  border-right: 2px solid var(--water);
+  background: repeating-linear-gradient(to top, var(--water) 0 2px, transparent 2px var(--unit)) right / 8px 100% no-repeat;
+}
+#jug-vs-scale span { position: absolute; right: 10px; transform: translateY(50%); font: 700 .72rem/1 system-ui, sans-serif; color: var(--water); }
+#jug-vs-scale span:nth-child(1) { bottom: 100%; }
+#jug-vs-scale span:nth-child(2) { bottom: 50%; }
+#jug-vs-scale span:nth-child(3) { bottom: 0; }
+.jug-vs-jug {
+  --sections: 1;
+  position: relative; flex: 0 1 38%;
+  border-radius: 0 0 12px 12px; background: #ffffffac;
+  box-shadow: 0 0 0 3px var(--water), 0 6px 0 #1f575c22;
+}
+.jug-vs-jug::after {
+  content: ""; position: absolute; inset: 0 0 0 62%; pointer-events: none;
+  background: repeating-linear-gradient(to top, transparent 0 calc(100% / var(--sections) - 2px),
+    #94401c calc(100% / var(--sections) - 2px) calc(100% / var(--sections)));
+}
+.jug-vs-jug > b, .jug-vs-jug > small { position: absolute; left: 0; right: 0; text-align: center; white-space: nowrap; }
+.jug-vs-jug > b { bottom: calc(100% + 7px); color: var(--water); font: bold 1rem Georgia, serif; }
+.jug-vs-jug > small { top: calc(100% + 7px); font-weight: 700; }
+.jug-vs-water {
+  position: absolute; inset: auto 0 0; border-radius: 0 0 10px 10px;
+  background: linear-gradient(100deg, #5ab8d8, #9edbed);
+  box-shadow: inset 0 2px 0 #276276, inset 4px 0 0 #ffffff61;
+}
+#jug-vs-second .jug-vs-water { background: linear-gradient(100deg, #79d4bc, #bcefd9); }
+#jug-vs-line {
+  position: absolute; left: 24px; right: 0; pointer-events: none; translate: 0 1.5px;
+  border-top: 3px dashed #94401c;
+}
+#jug-vs-line[data-result=level] { border-top: 4px solid #f0a020; }
+#jug-vs-line:is([data-result=lower], [data-result=higher]) { border-bottom: 3px dashed #94401c; background: #fbb84238; }
+#jug-vs-previous { margin: 0; padding: 6px 10px; border-left: 4px solid #c89d60; border-radius: 6px; background: #fff4d2; font-size: .92rem; }
+@media (prefers-reduced-motion: no-preference) {
+  #jug-vs-second .jug-vs-water { transform-origin: bottom; animation: jug-fill .4s ease-out both; }
+}
+@media (min-width: 545px) and (max-height: 545px) {
+  #jug-dialog[data-vs=on] #jug-choices {
+    display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); column-gap: 14px; align-items: start;
+  }
+  #jug-dialog[data-vs=on] #jug-vs { grid-column: 1; grid-row: 1 / span 3; }
+  #jug-dialog[data-vs=on] #jug-choices > :not(#jug-vs) { grid-column: 2; }
+}
+
+/* The flask has its own delivery slips. The regular jug stays on the bench. */
+#jug-dialog[data-vs] #jug-flask { display: none; }
+#jug-dialog #jug-settings {
+  display: block; margin: 0 auto 6px; background: #fffaf0; color: var(--deep);
+}
+#jug-note { margin: 0 0 8px; font-weight: 650; line-height: 1.32; text-align: center; }
+#jug-plan { max-width: 32rem; margin: auto; text-align: center; }
+#jug-plan p { margin: 6px auto; line-height: 1.3; }
+#jug-plan #jug-portions {
+  text-align: left; font-weight: 650; color: var(--deep);
+  background: #fffdf2; border: 1px solid #b99761; border-radius: 12px;
+  padding: 5px 10px; margin: 6px 0;
+}
+.jug-strip {
+  --parts: 12;
+  --fill: #83cfe9;
+  height: 20px; margin: 3px auto;
+  border: 2px solid var(--water); border-radius: 4px;
+  background: repeating-linear-gradient(to right, transparent 0 calc(100% / var(--parts) - 2px),
+    var(--water) calc(100% / var(--parts) - 2px) calc(100% / var(--parts))),
+    linear-gradient(to right, var(--fill) var(--amount), white var(--amount));
+}
+#jug-portions > :last-child .jug-strip { --fill: #79d4bc; }
+#jug-flasks { margin: 7px 0; }
+#jug-dialog #jug-plan button { background: #fffaf0; }
+#jug-dialog #jug-plan button[aria-pressed=true] { background: #bdebd7; box-shadow: inset 0 0 0 3px var(--water); }
+#jug-dialog #jug-try { width: min(15rem, 100%); }
+#jug-dialog #jug-try:enabled { background: var(--tide); color: white; border-color: var(--deep); }
+#jug-proof:not(:empty) { padding: 6px; font-weight: 650; color: var(--deep); background: #fffdf2; border-radius: 8px; }
+#jug-plan-help { margin: 6px 0; padding: 0 8px; background: #fffae9; border-radius: 10px; }
+#jug-plan-help summary { min-height: 44px; padding: 10px 0; cursor: pointer; font-weight: 650; }
+#jug-plan-help .jug-strip { --fill: #f3c472; }
+#jug-dialog :is(#jug-plan button, #jug-plan summary, #jug-settings):focus-visible { outline: 3px solid #553575; outline-offset: 2px; }
+#jug-outcome {
+  display: flex; align-items: center; margin: 9px auto 5px;
+  --mark: calc(100% / 14);
+}
+#jug-outcome .jug-strip {
+  margin: 0; width: calc(12 * var(--mark));
+  background: repeating-linear-gradient(to right, transparent 0 calc(100% / 12 - 2px),
+    var(--water) calc(100% / 12 - 2px) calc(100% / 12)),
+    linear-gradient(to right, #83cfe9 var(--first), #79d4bc var(--first));
+}
+#jug-outcome span { height: 20px; width: calc(var(--mark) * var(--marks)); box-shadow: inset 0 0 0 2px var(--water); }
+#jug-flask-water { background: #79d4bc; }
+#jug-room { background: white; }
+#jug-spill { background: repeating-linear-gradient(45deg, #ae4125 0 3px, #ffe3c0 3px 6px); }

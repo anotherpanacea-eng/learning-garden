@@ -30,7 +30,7 @@ Tall green reeds that love wet clay — we weave them into sturdy market baskets
 -> END
 
 === vadoalto_market ===
-Willowbank apples trade well beside our warm bread! Come back when the big boats tie up. #speaker:nuria #line:vadoalto.market_1
+Willowbank apples trade well beside the bread. I ate one I meant to sell. Come back when the big boats tie up. #speaker:nuria #line:vadoalto.market_1
 -> END
 
 === vadoalto_celebrated ===

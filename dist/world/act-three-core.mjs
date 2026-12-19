@@ -4,33 +4,6 @@ import {ACT3_CHAPTERS, worldStoryView} from './story-layer-core.mjs';
 
 export {ACT3_CHAPTERS, readings};
 
-// Fallback-only market rate fixtures when Spec 680 Slice 1 is not yet landed.
-export const TRADE_RATES = Object.freeze([
-  Object.freeze({
-    id: 'loaves',
-    fromUnit: 'apple',
-    fromPer: 5,
-    toUnit: 'loaf',
-    toPer: 1,
-    cases: Object.freeze([
-      Object.freeze({givenFrom: 5, expectedTo: 1}),
-      Object.freeze({givenFrom: 10, expectedTo: 2}),
-      Object.freeze({givenFrom: 15, expectedTo: 3}),
-    ]),
-  }),
-  Object.freeze({
-    id: 'reeds',
-    fromUnit: 'apple-basket',
-    fromPer: 3,
-    toUnit: 'reed-bundle',
-    toPer: 2,
-    cases: Object.freeze([
-      Object.freeze({givenFrom: 9, expectedTo: 6}),
-      Object.freeze({givenFrom: 12, expectedTo: 8}),
-    ]),
-  }),
-]);
-
 export const SEED_BUNDLES = Object.freeze({
   perBundle: 4,
   totals: Object.freeze([8, 12, 16, 20]),
@@ -60,33 +33,6 @@ export const RIVER_REPLY_FIXTURES = Object.freeze({
     question: 'weather-yesterday',
   }),
 });
-
-export function checkTradeRate(rateId, givenFrom, receivedTo) {
-  const rate = TRADE_RATES.find(entry => entry.id === rateId);
-  if (!rate) {
-    return {ok: false, fromUnit: null, toUnit: null, expectedTo: null, relation: 'invalid'};
-  }
-  const validGiven = Number.isInteger(givenFrom) && givenFrom > 0 && givenFrom % rate.fromPer === 0;
-  const validReceived = Number.isInteger(receivedTo) && receivedTo >= 0;
-  if (!validGiven || !validReceived) {
-    return {
-      ok: false,
-      fromUnit: rate.fromUnit,
-      toUnit: rate.toUnit,
-      expectedTo: null,
-      relation: 'invalid',
-    };
-  }
-  const expectedTo = (givenFrom / rate.fromPer) * rate.toPer;
-  const relation = receivedTo === expectedTo ? 'exact' : receivedTo < expectedTo ? 'short' : 'over';
-  return {
-    ok: relation === 'exact',
-    fromUnit: rate.fromUnit,
-    toUnit: rate.toUnit,
-    expectedTo,
-    relation,
-  };
-}
 
 export function checkSeedBundles(total, bundles, perBundle) {
   const valid = Number.isInteger(total) && total > 0 &&

@@ -15,7 +15,7 @@ VAR story_celebrated = false
 }
 
 === marsh_quiet ===
-Shh — stand still by the water! A tall grey heron is counting ripples beside the flood post. #speaker:dot #line:marsh.quiet_1
+Shh. That grey heron by the flood post is counting ripples. Stand still a moment. #speaker:dot #line:marsh.quiet_1
 + [What is the wooden post for? #line:marsh.choice.post]
   -> post_info
 + [Will the heron fly away? #line:marsh.choice.heron]
@@ -30,7 +30,7 @@ Not if you step softly! Try lifting one foot or spreading your arms and watch th
 -> END
 
 === marsh_page ===
-Page One calls this low corner the Sponge! Look closely at the reeds and the damp waterline marks. #speaker:dot #line:marsh.page_1
+Page One calls this low corner the Sponge. Look for reeds and damp marks where the water was. #speaker:dot #line:marsh.page_1
 -> END
 
 === marsh_celebrated ===

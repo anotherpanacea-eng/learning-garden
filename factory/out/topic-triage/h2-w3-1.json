@@ -1,0 +1,317 @@
+{
+  "order": "TOPIC-TRIAGE-h2-w3-1",
+  "fleet": "LG-101",
+  "pins": {
+    "main": "d1e92c3e62353cf0892c888833f8979473f58a6c",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "review": "Neon High proposal with Codex reconciliation against the pinned game. Later builds may change fit. Family suggests placement only.",
+  "fit": "2 close reuse with new content, 1 extra rule or evidence needed, 0 defer. No credit or prerequisites for play.",
+  "open_questions": [
+    "Which H2 proposals should be tested with actual sources and a new use on return?"
+  ],
+  "rows": [
+    {
+      "topic_id": "mt_IR8kIjZn_V",
+      "name": "Discovering Tutankhamun's Tomb",
+      "place": "paris",
+      "character": "Lucie",
+      "family": "H2-I",
+      "fit": 1,
+      "hard": [
+        "mt_szw1Ln490b"
+      ],
+      "soft": [
+        "mt_bKlnc7dyVK",
+        "mt_bvxkT1nepy",
+        "mt_mmudyxf7bT"
+      ],
+      "reason": "Move Lucie's glass and bookmark an excavation print; source plates are missing, so add verified credits, visible dates, and exclude human remains."
+    },
+    {
+      "topic_id": "mt_bvxkT1nepy",
+      "name": "Egyptian Gods and the Afterlife",
+      "place": null,
+      "character": "Unassigned",
+      "family": "H2-I",
+      "fit": 0,
+      "hard": [
+        "mt_szw1Ln490b"
+      ],
+      "soft": [
+        "mt_mmudyxf7bT"
+      ],
+      "reason": "No safe playable action covers beliefs or body preparation, and human remains and sacred enactments are disallowed; revisit in sourced Library reading."
+    },
+    {
+      "topic_id": "mt_8UL1opbJEt",
+      "name": "Egypt, the Nile, and the Desert",
+      "place": null,
+      "character": "Unassigned",
+      "family": "H2-II",
+      "fit": 0,
+      "hard": [],
+      "soft": [],
+      "reason": "No playable globe or Africa map exists yet, and Willowbank cannot represent Egypt; revisit once a globe or sourced Library map exists."
+    },
+    {
+      "topic_id": "mt_P0HBNfp46z",
+      "name": "Everyday Life in Ancient Egypt",
+      "place": "paris",
+      "character": "Lucie",
+      "family": "H2-II",
+      "fit": 1,
+      "hard": [],
+      "soft": [
+        "mt_8UL1opbJEt"
+      ],
+      "reason": "Move Lucie's glass and bookmark daily life clues on a print; add verified museum plates, visible dates, location scale, and multiple clues."
+    },
+    {
+      "topic_id": "mt_iFkd0CTwlA",
+      "name": "Hieroglyphs and Papyrus",
+      "place": "paris",
+      "character": "Lucie",
+      "family": "H2-III",
+      "fit": 1,
+      "hard": [
+        "mt_szw1Ln490b"
+      ],
+      "soft": [
+        "mt_frDIaXzWbx",
+        "mt_P0HBNfp46z"
+      ],
+      "reason": "Move Lucie's glass and bookmark hieroglyphs on a papyrus print; add verified museum plates, sound and word symbol rules, and papyrus plant provenance."
+    },
+    {
+      "topic_id": "mt_E7avIa-tcE",
+      "name": "Pharaohs and Tutankhamun",
+      "place": null,
+      "character": "Unassigned",
+      "family": "H2-III",
+      "fit": 0,
+      "hard": [
+        "mt_szw1Ln490b"
+      ],
+      "soft": [],
+      "reason": "No playable action models royal rule or lawmaking, and no archive drawer exists yet; revisit in a sourced Library history story."
+    },
+    {
+      "topic_id": "mt_mmudyxf7bT",
+      "name": "Pyramids and the Great Sphinx",
+      "place": "paris",
+      "character": "Lucie",
+      "family": "H2-III",
+      "fit": 1,
+      "hard": [
+        "mt_szw1Ln490b"
+      ],
+      "soft": [
+        "mt_E7avIa-tcE",
+        "mt_Qcp2d_kuta"
+      ],
+      "reason": "Move Lucie's glass and bookmark monument features on a Giza print; add verified photo credits, visible dates, Africa location scale, and multiple clues."
+    },
+    {
+      "topic_id": "mt_szw1Ln490b",
+      "name": "Vocabulary: ancient egypt",
+      "place": null,
+      "character": "Unassigned",
+      "family": "H2-VI",
+      "fit": 0,
+      "hard": [],
+      "soft": [],
+      "reason": "No playable world tool supports a twenty term glossary or contextual vocabulary check; revisit in a source reviewed Library reference pack."
+    },
+    {
+      "topic_id": "mt_pTz6u49fQt",
+      "name": "Ancient Egypt on the Timeline",
+      "place": null,
+      "character": "Unassigned",
+      "family": "H2-II",
+      "fit": 0,
+      "hard": [
+        "mt_C3eNLQJlgt",
+        "mt_E7avIa-tcE"
+      ],
+      "soft": [
+        "mt_bj1YCgNWUx"
+      ],
+      "reason": "No playable timeline ordering or long span date comparison tool exists yet; revisit in a sourced Library chronology activity or future timeline tool."
+    },
+    {
+      "topic_id": "mt_kgTN6yk4oE",
+      "name": "Building the Pyramids",
+      "place": null,
+      "character": "Unassigned",
+      "family": "H2-III",
+      "fit": 0,
+      "hard": [
+        "mt_mmudyxf7bT",
+        "mt_szw1Ln490b"
+      ],
+      "soft": [
+        "mt_6oxQPNLHNv",
+        "mt_pTz6u49fQt"
+      ],
+      "reason": "Mill crossing only checks length against a gap and cannot model ramps, sledges, labour, or tomb evolution; revisit in a sourced Library pack."
+    },
+    {
+      "topic_id": "mt_B1ATUEVNPz",
+      "name": "Egyptian Gods and Goddesses",
+      "place": null,
+      "character": "Unassigned",
+      "family": "H2-III",
+      "fit": 0,
+      "hard": [
+        "mt_bvxkT1nepy"
+      ],
+      "soft": [],
+      "reason": "No archive drawer compares seven deities, and sacred enactments are disallowed; revisit in a sourced Library pack distinguishing mythology and history."
+    },
+    {
+      "topic_id": "mt_bEvMBUv4eG",
+      "name": "Egyptian Social Hierarchy",
+      "place": null,
+      "character": "Unassigned",
+      "family": "H2-II",
+      "fit": 0,
+      "hard": [
+        "mt_E7avIa-tcE",
+        "mt_P0HBNfp46z",
+        "mt_szw1Ln490b"
+      ],
+      "soft": [],
+      "reason": "No playable world tool sorts social tiers or compares inherited roles across society; revisit in a sourced Library pack or future archive drawer."
+    },
+    {
+      "topic_id": "mt_yNGrY9xJ8Y",
+      "name": "Egyptian Tomb Paintings and Artefacts",
+      "place": "paris",
+      "character": "Lucie",
+      "family": "H2-III",
+      "fit": 1,
+      "hard": [
+        "mt_IR8kIjZn_V",
+        "mt_szw1Ln490b"
+      ],
+      "soft": [
+        "mt_B1ATUEVNPz",
+        "mt_ZhUuT__i2H"
+      ],
+      "reason": "Reuse the Nile cards’ glass and open readings. Source and credit a dated painting alongside an object and compare what each suggests about burial."
+    },
+    {
+      "topic_id": "mt_cJ8CeyRKKs",
+      "name": "Mummification Step by Step",
+      "place": null,
+      "character": "Unassigned",
+      "family": "H2-VI",
+      "fit": 0,
+      "hard": [
+        "mt_bvxkT1nepy",
+        "mt_szw1Ln490b"
+      ],
+      "soft": [
+        "mt_B1ATUEVNPz",
+        "mt_g4YSiOCS8g"
+      ],
+      "reason": "Human remains and body preparation must stay out of Lucie's glass and world activities; revisit only in reviewed Library text without remains imagery."
+    },
+    {
+      "topic_id": "mt_V_kAitNbLN",
+      "name": "Scribes and the Rosetta Stone",
+      "place": "paris",
+      "character": "Lucie",
+      "family": "H2-III",
+      "fit": 1,
+      "hard": [
+        "mt_iFkd0CTwlA"
+      ],
+      "soft": [
+        "mt_bEvMBUv4eG",
+        "mt_frDIaXzWbx"
+      ],
+      "reason": "Reuse the Nile glass and its bounded view. Add a credited Rosetta Stone image, three script targets and evidence about decipherment."
+    },
+    {
+      "topic_id": "mt_lSFwVU7V9g",
+      "name": "Upper and Lower Egypt",
+      "place": null,
+      "character": "Unassigned",
+      "family": "H2-II",
+      "fit": 0,
+      "hard": [
+        "mt_8UL1opbJEt",
+        "mt_szw1Ln490b"
+      ],
+      "soft": [
+        "mt_cM8YS6NXqi",
+        "mt_P0HBNfp46z"
+      ],
+      "reason": "No playable Nile map or irrigation model exists, and Willowbank's marsh cannot stand in for Egypt; revisit in a sourced Library pack."
+    },
+    {
+      "topic_id": "mt_JdAnBKIDnw",
+      "name": "Ancient Egypt's Lasting Legacy",
+      "place": null,
+      "character": "Unassigned",
+      "family": "H2-V",
+      "fit": 0,
+      "hard": [
+        "mt_HZyUwycFvf",
+        "mt_PCX1jZZnf9"
+      ],
+      "soft": [
+        "mt_5OxKnrGEMP",
+        "mt__qlBYNP62H"
+      ],
+      "reason": "No playable tool compares four early civilisations or models legacy, and Wick's lamp cannot model astronomy; revisit in a sourced Library synthesis pack."
+    },
+    {
+      "topic_id": "mt_HZyUwycFvf",
+      "name": "Cleopatra and the End of Egypt",
+      "place": null,
+      "character": "Unassigned",
+      "family": "H2-IV",
+      "fit": 0,
+      "hard": [
+        "mt_PCX1jZZnf9",
+        "mt_pTz6u49fQt"
+      ],
+      "soft": [
+        "mt_5OxKnrGEMP",
+        "mt_vFYFvgrPgD"
+      ],
+      "reason": "No playable timeline, map, or competing source tool exists for Roman conquest, and staged violence is disallowed; revisit in a sourced Library pack."
+    },
+    {
+      "topic_id": "mt__qlBYNP62H",
+      "name": "Egyptian Art and Architecture",
+      "place": "paris",
+      "character": "Lucie",
+      "family": "H2-III",
+      "fit": 1,
+      "hard": [
+        "mt_kgTN6yk4oE",
+        "mt_yNGrY9xJ8Y"
+      ],
+      "soft": [],
+      "reason": "Move Lucie's glass and bookmark art conventions on relief prints; add verified comparison plates, monument dates, scale notes, and museum credits."
+    },
+    {
+      "topic_id": "mt_C3eNLQJlgt",
+      "name": "Egyptian Timelines and Maps",
+      "place": null,
+      "character": "Unassigned",
+      "family": "H2-II",
+      "fit": 0,
+      "hard": [],
+      "soft": [
+        "mt_2yas4Unc8o",
+        "mt_jBQS-CicNn"
+      ],
+      "reason": "No playable timeline builder or regional trade route map exists yet, and the globe remains unbuilt; revisit in a sourced Library chronology pack."
+    }
+  ]
+}

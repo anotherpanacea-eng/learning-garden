@@ -287,7 +287,7 @@ export const marketSignsCopy=Object.freeze({
  "discovery": "A word to wonder about. What could these parts mean together? Check a dictionary to see if it's there.",
  "bigger": "This tiny book has only selected words. Try a bigger dictionary together.",
  "model": "A tiny dictionary, written for this market. Real dictionaries have many more words on every page.",
- "storyBook": "Dot uses a bigger dictionary in the story. This tiny book has only selected pages.",
+ "storyBook": "Dot’s story dictionary is much bigger. This one has just a few selected pages. It’s kinder to the shelf.",
  "alphabet": "a b c d e f g h i j k l m n o p q r s t u v w x y z",
  "incomplete": "Some parts are still waiting. You can keep this version or keep trying.",
  "editable": "Your work is still here. You can change it.",

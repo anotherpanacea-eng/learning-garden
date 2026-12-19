@@ -68,6 +68,7 @@ def close_story(page):
 def first_helpings(page):
     place = page.locator('#supper-table-title')
     sitting = place.inner_text()
+    expect(page.locator('#counter-directions')).to_contain_text('2 equal groups. Put 2 puffs on each plate')
     left, right = page.locator('#counter-spots button').all()
     two = page.get_by_role('button', name='Scoop two', exact=True)
     two.tap()
@@ -98,7 +99,7 @@ def first_helpings(page):
     expect(pip).to_have_attribute('aria-pressed', 'true')
     reply = page.locator('#counter-reply')
     expect(reply).to_have_attribute('data-result', 'short')
-    expect(reply).to_contain_text('We have 1 each. We need 2 each.')
+    expect(reply).to_contain_text('1 each so far. We need 2 each.')
     expect(reply).to_contain_text('1 + 1 = 2')
     expect(reply).not_to_contain_text('×')
     expect(page.locator('#story-tag')).not_to_contain_text('/6')
@@ -110,7 +111,7 @@ def first_helpings(page):
     right.tap()
 
 
-def table(page, number, manual=False):
+def table(page, number, manual=False, picture='0'):
     guests, bites = ORDERS[number - 1]
     expect(page.locator('#counter')).to_be_visible()
     expect(page.locator('#counter-spots button')).to_have_count(guests)
@@ -151,7 +152,7 @@ def table(page, number, manual=False):
     expect(bell).to_be_disabled()
     for plate in page.locator('#counter-spots button').all():
         expect(plate).to_be_disabled()
-    assert row(page)['progress']['story']['tables'] == number
+    assert row(page, picture)['progress']['story']['tables'] == number
     # The path is hidden while serving. Check the text now and its visibility on return.
     expect(page.locator('#story-tag')).to_contain_text(f'{number}/6')
     kept = records(page)
@@ -198,7 +199,7 @@ def phone_opening(page):
     page.set_viewport_size(original)
 
 
-def parcel_first(page):
+def parcel_first(page, *, manual_first_table=True):
     before = records(page)
     story_on_path(page)
     open_story(page, from_map=True)
@@ -220,7 +221,7 @@ def parcel_first(page):
     original = page.viewport_size
     page.set_viewport_size({'width': 568, 'height': 320})
     expect(page.locator('#counter-go')).to_be_in_viewport(ratio=1)
-    table(page, 1, manual=True)
+    table(page, 1, manual=manual_first_table)
     expect(page.locator('#counter-next')).to_be_in_viewport(ratio=1)
     page.set_viewport_size(original)
     page.locator('#counter-next').tap()

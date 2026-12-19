@@ -1,7 +1,7 @@
 // Original model questions. Every working source freezes its controls and teaching.
 const jobs=[
  {id:'library',title:'Library loads',v0:0,initialMasses:[1,2],question:'Try one push, then let the carts coast. What happens to velocity when the next force is zero?'},
- {id:'loads',title:'Keep the pushes, swap the loads',v0:2,initialMasses:[2,4],question:'Keep your force cards fixed and swap the loads. What changes in the velocity histories?'},
+ {id:'loads',title:'Keep the pushes, swap the loads',v0:2,initialMasses:[2,4],question:'Leave the force cards in place and swap the loads. How does each velocity change over time?'},
  {id:'against',title:'Push against the motion',v0:-2,initialMasses:[2,4],question:'Can a rightward force be followed by a leftward velocity? Watch what changes during the second.'},
  {id:'return',title:'Back to the same velocity',v0:1,initialMasses:[1,2],question:'Find a program that returns to the starting velocity but changes it partway through.'},
  {id:'control',title:'A control pair',v0:0,initialMasses:[2,2],question:'Try equal loads and the same pushes. Then change just one load. What stays the same?'},

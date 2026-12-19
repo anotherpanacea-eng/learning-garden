@@ -24,6 +24,10 @@ def open_market(page):
     page.locator('#market-open').tap()
     expect(page.locator('#market')).to_be_visible()
     expect(page.locator('#market-dish')).to_be_visible()
+    page.locator('#market-jump').press('Enter')
+    expect(page.locator('#market-1')).to_be_focused()
+    expect(page.locator('#market-tag')).to_be_in_viewport(ratio=.98)
+    expect(page.locator('#market-1')).to_be_in_viewport(ratio=.98)
 
 
 def close_market(page):

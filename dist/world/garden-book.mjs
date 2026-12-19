@@ -115,7 +115,7 @@ export function attachGarden(scene, round, farms, refresh, audio) {
     el('best').textContent = peak + (old ? ' Before, ' + schedule[previous].toLowerCase() + ' gave ' + old.count + ' at most.' : '');
     el('zero').textContent = title + ' · Monday morning. Dot looked and saw 0 sparrows.';
     el('lost').textContent = '◩  ' + days[week.findIndex(row => row[0] === null)] + ' morning. Dot lost this note. We don’t know how many.';
-    el('extra').textContent = plan === 'all' ? 'Your own plan skips nothing. The lost note is still lost.' : 'Try another plan for this same week. What did Dot miss?';
+    el('extra').textContent = plan === 'all' ? 'You planned every check. Dot’s lost note is still missing.' : 'Try another plan for this same week. What did Dot miss?';
     notePlan();
     look(0, plan === 'tea' ? 2 : 0);
   }

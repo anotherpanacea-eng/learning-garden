@@ -39,8 +39,8 @@ export function homeContinuations(book){
 }
 export function homeWelcome(book){
  const v=arrivalView(book);
- if(v.decisionStatus==='chosen'&&v.choice==='mended')return {title:'Welcome to Willowbank.',body:'The first repairs happened before you arrived. There are new ideas to try together.'};
- if(v.decisionStatus==='chosen'&&v.choice==='letter')return {title:'A town full of possibilities.',body:'There are stories, questions, and neighbors to meet. Choose where you would like to begin.'};
+ if(v.decisionStatus==='chosen'&&v.choice==='mended')return {title:'Welcome to Willowbank.',body:'Some repairs are already done. There’s still room for another pair of hands.'};
+ if(v.decisionStatus==='chosen'&&v.choice==='letter')return {title:'A town full of possibilities.',body:'A letter has come downriver. Start there, or follow a question of your own.'};
  if(v.hasStoryProgress||v.status==='unavailable'||v.decisionStatus==='unreadable')return {title:'Welcome to Willowbank.',body:'Pick up an idea, follow a question, or find another way to help.'};
  return {title:'The storm has passed.',body:'Our neighbors are safe. Will you help make the garden welcoming again?'};
 }

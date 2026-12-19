@@ -3,7 +3,7 @@ const freeze=x=>{if(x&&typeof x==='object'){Object.values(x).forEach(freeze);Obj
 export const moonlightCopy=freeze({
   "title": "Moonlight Bench",
   "entry": "Why does the Moon’s shape seem to change?",
-  "opening": "Dot’s sky notes show different Moon shapes. Explore a model of the sunlight and our view.",
+  "opening": "Dot drew the Moon several ways. Why does it look different? Explore a model of sunlight and our view.",
   "model": "A simplified non-eclipse model, not tonight’s sky. Sizes and distances are not to scale.",
   "tilt": "The real Moon’s path is tilted. Most new and full moons do not make an eclipse. This flat model does not simulate eclipses.",
   "places": "Eight possible places for the same Moon, not eight moons at once.",

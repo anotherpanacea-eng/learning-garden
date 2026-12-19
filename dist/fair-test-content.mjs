@@ -2,7 +2,7 @@ import {configurations,heights,surfaces} from './workshop-core.mjs';
 
 export const pages=['plan','try','tell'];
 export const missions=[
- {id:'height',title:'Does ramp height change the landing distance?',purpose:'The parcel crew is planning a longer landing lane. Compare heights before advising them.'},
+ {id:'height',title:'Does ramp height change the landing distance?',purpose:'The parcel crew wants a longer landing lane. Compare the heights. What would you tell the crew?'},
  {id:'surface',title:'Does the landing surface change the distance?',purpose:'A porch needs a shorter delivery stop. Compare surfaces before advising the crew.'},
 ];
 export const modelNotice='Made-up model results, not real measurements. Each setup has three authored trials.';

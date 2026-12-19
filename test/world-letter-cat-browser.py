@@ -65,7 +65,7 @@ def letters(page):
     page.locator('#cat-close').tap()
     expect(stall).to_be_focused()
     header = page.locator('#book-cat')
-    note = header.get_by_text('One for the cat!', exact=True)
+    note = header.get_by_text('The cat claims one!', exact=True)
     questions = page.locator('#book-questions')
     questions.tap()
     # Go backwards from 1 to 6, 5, 4 and 3. Every real stamp misses, including the retry.

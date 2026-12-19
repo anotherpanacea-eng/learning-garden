@@ -1,0 +1,39 @@
+{
+  "id": "SLICE-BUILD-page-choices",
+  "type": "SLICE-BUILD",
+  "tier": "A",
+  "batch": "willowbank-choices",
+  "inputs": {
+    "pins": {
+      "main": "21b35b7d603d1d9a01d2afd64b19013bc6761314",
+      "spec": "68f91fbfa7d1a37da4abfc489643be34aef0d135",
+      "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d",
+      "chooser": "5835d93acaf2160bb99bd4bdb6ef4913f1c3d054"
+    },
+    "seat": "Claude Opus",
+    "card": "LG-124",
+    "files": [
+      "docs/specs/696-choose-math-and-reading.md",
+      "factory/lesson-brief.md",
+      "docs/specs/629-first-keepers-page.md",
+      "dist/world/first-page.mjs",
+      "dist/world/content/first-page.json",
+      "dist/world/celebration.mjs",
+      "test/world-first-page-browser.py",
+      "test/world-celebration-browser.py"
+    ],
+    "brief": "Spec 696, §2 parcel and Page 1. Apply the reading choice at the first available parcel text and Page 1. Keep the covered evidence hidden until its reveal. Offer a plain retelling, full account and legible original. Let a player compare sources and question causation even with short text."
+  },
+  "output": "Reading PR with a clue comparison, label transcription, prose review and Page 2 preference regression.",
+  "checks": [
+    "Match the reed patch to today’s orchard. Compare what is stated and what could be inferred. Accept more than one defensible interpretation. No quiz gate.",
+    "Show the same essential evidence with sound off and in read-aloud support. Switch reading with a plan active, leave for a detour and reopen. Keep math fixed.",
+    "Try supper first, an inherited Page and an older reading choice. Verify Page 2 local and farm changes in both orders. Run first-page and celebration suites."
+  ],
+  "accept": "One scoped build PR with tests. Follow the batch README and spec 696. Independent Codex clearance at final head before integration.",
+  "forbid": [
+    "Exposing the map early, asserting a proven cause or overwriting math through a reading choice",
+    "Inferring ability, locking routes, telemetry or curriculum credit",
+    "Merging or deploying as part of this order"
+  ]
+}

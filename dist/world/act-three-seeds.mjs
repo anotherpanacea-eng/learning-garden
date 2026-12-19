@@ -35,7 +35,7 @@ export function attachActThreeSeeds(round, farms, refresh, audio, ensureContent)
     ctx.fillRect(0, 0, canvas.width, canvas.height);
     ctx.fillStyle = '#2d4a3d';
     ctx.font = 'bold 16px system-ui, sans-serif';
-    ctx.fillText(plantSide === 'wet' ? 'Wet marsh edge · Carrizo reed thrives in wet soil' : 'Sunny hillside · Apple seedlings need drained soil', 18, 28);
+    ctx.fillText(plantSide === 'wet' ? 'Wet marsh edge · Reed (carrizo) thrives in wet soil' : 'Sunny hillside · Apple seedlings need drained soil', 18, 28);
     for (let b = 0; b < bundles; b++) {
       const bx = 24 + b * 118;
       ctx.fillStyle = '#d6a564';
@@ -73,10 +73,11 @@ export function attachActThreeSeeds(round, farms, refresh, audio, ensureContent)
         <button type="button" id="act3-seeds-close" aria-label="Close seed exchange">Close</button>
       </div>
       <div class="act3-card">
+        <p>“<span lang="es-ES">Carrizo</span>,” says Nuria. “Reed. We grow it by the river, where the ground is always wet.”</p>
         <p>${escapeHtml(copy.guide)}</p>
         <div class="act3-controls" role="group" aria-label="Compare ground moisture">
           <button type="button" id="act3-seeds-wet" aria-pressed="${String(plantSide === 'wet')}">Wet ground · Reed</button>
-          <button type="button" id="act3-seeds-dry" aria-pressed="${String(plantSide === 'dry')}">Dry ground · Apple</button>
+          <button type="button" id="act3-seeds-dry" aria-pressed="${String(plantSide === 'dry')}">Drained soil · Apple</button>
         </div>
         <canvas id="act3-seeds-canvas" class="act3-stage" width="640" height="148" role="img" aria-label="${bundles} bundles of ${perBundle} beside ${plantSide === 'wet' ? 'wet reed bank' : 'dry orchard row'}"></canvas>
         <div class="act3-controls" role="group" aria-label="Choose seedling order">

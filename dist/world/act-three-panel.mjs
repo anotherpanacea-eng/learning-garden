@@ -1,7 +1,7 @@
 import {readContent} from './core.mjs';
 import {actThreeWorldView, readings} from './act-three-core.mjs';
-import {endAct, revealPage, worldStoryView} from './story-layer-core.mjs';
-import {attachActThreeMarket} from './act-three-market.mjs';
+import {endAct, revealPage, worldStoryView, offerChapter} from './story-layer-core.mjs';
+import {attachFloatingMarket} from './market-rate.mjs';
 import {attachActThreeSeeds} from './act-three-seeds.mjs';
 import {attachActThreeRoute} from './act-three-route.mjs';
 import {attachActThreeLetters} from './act-three-letters.mjs';
@@ -106,7 +106,7 @@ export const actThreeDescriptor = Object.freeze({
   },
 });
 
-export function attachActThree(scene, round, farms, refresh, audio, onReturnToKeeper) {
+export function attachActThree(scene, round, farms, refresh, audio, onReturnToKeeper, handback, ford) {
   const url = new URL('./content/act-three.json', import.meta.url);
   let loadedContent = null;
   const preload = readContent(url).then(data => {
@@ -127,10 +127,19 @@ export function attachActThree(scene, round, farms, refresh, audio, onReturnToKe
     return loadedContent;
   }
 
-  const market = attachActThreeMarket(round, farms, refresh, audio, ensureContent);
+  const market = attachFloatingMarket(scene, round, audio, handback, {
+    offer() {
+      const next = offerChapter(round.story, 'III', 'market');
+      if (!next || next === round.story) return;
+      round.story = next;
+      farms.changed();
+      refresh();
+    },
+    restore(trigger) { restoreChapterOpener(trigger, 'market'); },
+  });
   const seeds = attachActThreeSeeds(round, farms, refresh, audio, ensureContent);
   const route = attachActThreeRoute(round, farms, refresh, audio, ensureContent);
-  const letters = attachActThreeLetters(round, farms, refresh, audio, ensureContent);
+  const letters = attachActThreeLetters(round, farms, refresh, audio, ensureContent, ford);
   const chapters = {market, seeds, route, letters};
 
   const dialog = document.createElement('dialog');
@@ -230,7 +239,7 @@ export function attachActThree(scene, round, farms, refresh, audio, onReturnToKe
   function resetState() {
     tab = 'story';
     reading = readings.includes(round.story?.reading) ? round.story.reading : 'short';
-    market.reset();
+    market.close(false);
     seeds.reset();
     route.reset();
     letters.reset();

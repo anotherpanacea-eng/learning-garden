@@ -1,0 +1,26 @@
+{
+  "id": "INVESTIGATE-act-four",
+  "type": "INVESTIGATE",
+  "tier": "A-deep",
+  "batch": "willowbank-wave3",
+  "inputs": {
+    "pins": {
+      "main": "d1e92c3e62353cf0892c888833f8979473f58a6c"
+    },
+    "files": [
+      "docs/specs/684-act-four-world-chapters.md"
+    ],
+    "seat": "Opus and Neon High independently, then Codex",
+    "brief": "Develop two independent Act IV visits. Compare evidence that could change the meeting without forcing a particular plan."
+  },
+  "output": "factory/out/investigate/act-four-comparison.md",
+  "checks": [
+    "Reconcile ledger rows and tray arithmetic with the sources.",
+    "Separate proposed additions from existing story rules."
+  ],
+  "accept": "A comparison and a proposed play observation only.",
+  "forbid": [
+    "Learner records, scores or new curriculum credit",
+    "Advancing the story release or changing Library progress"
+  ]
+}

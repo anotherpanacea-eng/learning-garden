@@ -97,3 +97,10 @@ dialog[id^="act-three-"] blockquote {
     grid-template-columns: 1fr;
   }
 }
+
+/* Leave room for the online visit below a full row of chapter activities. */
+@media (max-width: 430px) {
+  #valley[open][data-view=caption]:has(:is(#act3-route-open, #act3-seeds-open):not([hidden])) {
+    max-height: 60svh;
+  }
+}

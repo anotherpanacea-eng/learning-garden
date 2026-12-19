@@ -52,7 +52,7 @@ def play(page, context, origin):
     expect(page.locator('#offline-message')).to_have_text('This world is ready offline.', timeout=15000)
     page.keyboard.press('Escape')
 
-    # 1. Temporary farm with no saved tune borrows Bramble's strip; sound button has cloned SVG & toggles cleanly; tying promises visit-only ("I'll wear it all day!")
+    # 1. Temporary farm with no saved tune borrows Bramble's strip; sound button has cloned SVG & toggles cleanly; tying promises a visit-only bow
     dlg = open_gate_bow(page)
     sound_btn = page.locator('#bow-sound')
     expect(sound_btn.locator('svg')).to_have_count(1)
@@ -65,7 +65,7 @@ def play(page, context, origin):
     page.locator('#bow-fold').tap()
     expect(page.locator('#bow-status')).to_contain_text('Gold (diamond) meets gold.')
     page.locator('#bow-tie').tap()
-    expect(page.locator('#bow-status')).to_contain_text('I’ll wear it all day!')
+    expect(page.locator('#bow-status')).to_contain_text('Just for this visit! I’ll try not to wag.')
     close_gate(page)
 
     # 2. Seed saved farms:
@@ -127,6 +127,8 @@ def play(page, context, origin):
     page.locator('#choose-farm').tap()
     farm['pick_farm'](page, 'Sunflower')
     dlg = open_gate_bow(page)
+    expect(page.locator('#bow-question')).to_be_visible()
+    expect(page.locator('#bow-question')).to_contain_text('Guess, then fold')
     page.locator('[data-aim="gold"]').tap()
     before_help = strip_colours(page)
     help_btn = page.locator('#bow-help')
@@ -146,6 +148,7 @@ def play(page, context, origin):
     page.locator('#bow-fold').tap()
     expect(page.locator('#bow-status')).to_contain_text('It’s the same both ways!')
     expect(page.locator('#bow-folded .bow-loop')).to_have_count(1)
+    expect(page.locator('#bow-question')).to_contain_text('another guess')
     # Reduced-motion wag takes 1 square, Next square steps the remaining 5 and announces backwards mirror match
     page.locator('#bow-wag').tap()
     expect(page.locator('#bow-status')).to_contain_text('Square 6 unties')

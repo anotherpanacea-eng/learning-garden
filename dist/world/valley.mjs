@@ -4,6 +4,10 @@ import {attachRiverbank} from './riverbank.mjs';
 import {attachMooring, windowStory} from './mooring.mjs';
 import {envelope, hasArt, millCat, sprite, stamp} from './paint.mjs';
 import {giveToDot} from './reed-core.mjs';
+import {attachSeedOwl} from './seed-owl.mjs';
+import {attachHighFord} from './high-ford.mjs';
+import {attachRibbonBox} from './ribbon-box.mjs';
+import {attachDialogue} from './dialogue-ui.mjs';
 import {attachJug} from './jug.mjs';
 import {attachGarden} from './garden-book.mjs';
 import {attachLoft} from './loft.mjs';
@@ -11,6 +15,7 @@ import {attachCelebration} from './celebration.mjs';
 import {attachActThree} from './act-three-panel.mjs';
 import {attachBirthday} from './birthday.mjs';
 import {attachMarket} from './orchard.mjs';
+
 import {attachFirstPage} from './first-page.mjs';
 import {attachBookstall} from './bookstall.mjs';
 import {mountStall} from './bookstall-scene.mjs';
@@ -132,6 +137,33 @@ function paintBridge(g, bridge) {
 
 export function attachValley(scene, round, farms, library, audio) {
   const {playSound} = audio;
+  const owl = attachSeedOwl(round, farms);
+  const ford = attachHighFord(scene);
+  const ribbonBox = attachRibbonBox(round, farms);
+  byId('seed-owl-open').onclick = event => owl.open(event.currentTarget);
+  byId('ribbon-box-open').onclick = event => ribbonBox.open(event.currentTarget);
+
+  // Share the barn presenter, but keep a stop's focus and asynchronous load independent.
+  const talk = byId('stop-talk'), chat = byId('stop-chat');
+  const neighbours = {marsh: 'Dot', ribbon: 'Bramble', paris: 'Lucie'};
+  const strip = byId('dialogue-strip').cloneNode(true);
+  for (const el of [strip, ...strip.querySelectorAll('[id]')]) el.id = 'stop-' + el.id;
+  chat.append(strip);
+  const dialogue = attachDialogue({
+    read: audio.read, stopHearing: audio.stopHearing, prefix: 'stop-',
+    speakersUrl: './content/dialogue/acts12-speakers.json',
+    onDismiss: () => chat.close(),
+  });
+  chat.oncancel = event => {
+    event.preventDefault();
+    dialogue.close();
+  };
+  talk.onclick = () => {
+    const stop = here()?.id;
+    if (!neighbours[stop] || chat.open) return;
+    void dialogue.open(`./content/dialogue/stops/${stop}.ink.json`, round, {opener: talk});
+    chat.showModal();
+  };
   const mill = attachMill(round, farms, refresh, audio);
   const birthday = attachBirthday(scene, round, farms, refresh, audio);
   const counter = attachCounter(round, farms, refresh, audio, birthday.open);
@@ -160,6 +192,16 @@ export function attachValley(scene, round, farms, library, audio) {
   const reed = attachReed(round, farms, () => { refresh(); mailStrip(); }, audio, () => travel(ferry));
   const garden = attachGarden(scene, round, farms, refresh, audio);
   const market = attachMarket(scene, round, farms, refresh, audio);
+  const boatsOpen = byId('boats-open');
+  function handback() {
+    byId('boats-return').hidden = here() !== ferry || round.spareVisit !== 'landing';
+  }
+  byId('boats-take').onclick = () => {
+    if (here() !== ferry || round.spareVisit !== 'landing') return;
+    round.spareVisit = undefined;
+    handback();
+    boatsOpen.focus();
+  };
   const loft = attachLoft(scene, round, farms, refresh, audio);
   let actThree;
   const ending = attachCelebration(scene, round, farms, refresh, audio, trigger => actThree?.open(trigger));
@@ -171,8 +213,11 @@ export function attachValley(scene, round, farms, library, audio) {
     else open('arrival');
     void counter.open('cafe', () => story.open());
   }, {market, garden, birthday, loft, ending, actThree: {open: (t, tab) => actThree?.open(t, tab), cancelPending: () => actThree?.cancelPending?.()}});
-  actThree = attachActThree(scene, round, farms, refresh, audio, () => story.open());
-  byId('act3-market-open').onclick = e => actThree.market.open(e.currentTarget);
+  actThree = attachActThree(scene, round, farms, refresh, audio, () => story.open(), handback, ford);
+  boatsOpen.onclick = event => {
+    actThree.cancelPending();
+    actThree.market.open(event.currentTarget);
+  };
   byId('act3-seeds-open').onclick = e => actThree.seeds.open(e.currentTarget);
   byId('act3-route-open').onclick = e => actThree.route.open(e.currentTarget);
   byId('act3-letters-open').onclick = e => actThree.letters.open(e.currentTarget);
@@ -390,7 +435,7 @@ export function attachValley(scene, round, farms, library, audio) {
     }
     if (stop.id === 'mill' && day.phase === 'hang') return 'Wick waves at the sails. “Mum?”';
     if (stop.id === 'mill' && !['cloth', 'trim'].includes(day.phase)) {
-      return round.bridge ? 'The cat is back with another load!' : 'Can you get the miller’s cart across?';
+      return round.bridge ? 'Another load! Does that cat ever nap?' : 'Can you get the miller’s cart across?';
     }
     if (stop.id === 'cafe') {
       if (!round.supper) return 'Help Ember share the cloud puffs.';
@@ -406,7 +451,7 @@ export function attachValley(scene, round, farms, library, audio) {
       return round.marsh ? 'Morning ' + round.marsh.morning + ' · Later ' + round.marsh.later : stop.story;
     }
     if (stop.id === 'vadoalto') {
-      return round.mail?.carried ? 'Nuria can print another letter.' : 'Help Nuria mail her storm sketch.';
+      return round.mail?.carried ? 'Another letter? Nuria’s ready to print.' : 'Help Nuria mail her storm sketch.';
     }
     if (stop.id === 'paris' && round.bookmark) {
       return 'Your bookmark is at the ' + {boat: 'boat', windows: 'windows', rail: 'railing'}[round.bookmark] + '.';
@@ -418,6 +463,7 @@ export function attachValley(scene, round, farms, library, audio) {
   }
 
   const invitations = {
+    ferry: [boatsOpen, 'boats-visit'],
     mill: [toMill, 'mill-wait'],
     cafe: [toCounter, 'ember-visit'],
     ribbon: [toCounter, 'bramble-visit'],
@@ -442,6 +488,7 @@ export function attachValley(scene, round, farms, library, audio) {
       return;
     }
     const guest = byId(invitations[stop.id][1]).firstElementChild.cloneNode(true);
+    if (stop === ferry) guest.append(stamp(scene, 'fox', '🦊'));
     const picture = stop === landing && round.quay;
     const pair = stop === marsh && round.marsh;
     const meal = stop === cafe && round.supper, row = stop === gate && round.ribbons;
@@ -652,11 +699,18 @@ export function attachValley(scene, round, farms, library, audio) {
     toReed.textContent = current === marsh ? 'Find the hat' : 'Pack a parcel';
     byId('stop-story').textContent = localStory(current, day);
     toMill.hidden = current?.id !== 'mill';
+    byId('seed-owl-open').hidden = current?.id !== 'farm';
+    ford.enter.hidden = current !== gate;
+    byId('ribbon-box-open').hidden = current?.id !== 'ribbon';
+    const neighbour = neighbours[current?.id];
+    talk.hidden = !neighbour;
+    talk.textContent = neighbour ? 'Talk to ' + neighbour : '';
     byId('jug-open').hidden = current?.id !== 'farm';
     byId('garden-open').hidden = current?.id !== 'farm';
     byId('loft-open').hidden = current !== cafe;
     byId('market-open').hidden = current !== cafe;
-    byId('act3-market-open').hidden = !folded || current !== ferry;
+    boatsOpen.hidden = current !== ferry;
+    handback();
     byId('act3-seeds-open').hidden = !folded || current !== marsh;
     byId('act3-route-open').hidden = !folded || current !== gate;
     byId('act3-letters-open').hidden = !folded || !['saules', 'vadoalto'].includes(current?.id);
@@ -735,6 +789,10 @@ export function attachValley(scene, round, farms, library, audio) {
     birthday.close();
     counter.close();
     reed.close();
+    if (dialogue.openState) dialogue.close({returnFocus: false});
+    owl.close();
+    ford.close();
+    ribbonBox.close();
     jug.close();
     garden.close();
     ending.close();
@@ -748,7 +806,11 @@ export function attachValley(scene, round, farms, library, audio) {
     stopScene();
     if (panel.open) panel.close();
   }
-  window.addEventListener('pagehide', reset);
+  window.addEventListener('pagehide', () => {
+    round.spareVisit = undefined;
+    handback();
+    reset();
+  });
   let lastStop;
   function nearby() {
     const stop = here();
@@ -810,6 +872,6 @@ export function attachValley(scene, round, farms, library, audio) {
   return {
     jug, nearby, startPaper, moth, herons, marshAt, stopCalls: river.stopCalls,
     refresh() { reset(); lead(round.potion); refresh(); },
-    get open() { return panel.open || jug.active || story.active() || herons.active || actThree.active(); },
+    get open() { return panel.open || owl.active() || ribbonBox.active() || chat.open || jug.active || story.active() || herons.active || actThree.active(); },
   };
 }

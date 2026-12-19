@@ -1,5 +1,7 @@
 # Writing a lesson for an existing toy
 
+Read the [writing brief](orders/willowbank-prose/README.md) before drafting dialogue. Let the player try the idea before a neighbour gives the answer. Check the laugh and the teaching separately. Keep the action visible without sound.
+
 Start with a moment in the story. What does the player want to do, and which familiar object lets them try? Put the answers below in the existing slice spec. Keep any answer already in the [five tests](../docs/specs/666-learning-in-the-world.md) there and point to it. This is a writing aid for the [factory](../docs/specs/667-task-factory.md). No new file format or runtime is required.
 
 ## Before assigning a lesson
@@ -9,6 +11,17 @@ Use the [I4 map](out/investigate/I4-recurring-carriers-synthesis.md) to find an 
 For example, the [market](out/topic-triage/market.json) already lets a player give change. Change the price and the player still makes change. Hand Pip a dish from the baker and let him check it before he leaves. That needs a supplied dish and a way to correct it. The [existing rule](../dist/world/orchard-core.mjs) can still tell whether the return balances.
 
 For a real place, historical claim or living community, apply [I3](out/investigate/I3-far-places-synthesis.md). Include the source, what it can establish, what it leaves uncertain and the review still owed. Keep invented neighbours separate from attributed accounts. Offer a way in for someone who skipped the earlier lesson.
+
+## Two routes into every new encounter
+
+Include the following in each new educational order and its spec, or link the exact section that answers it. Apply it to every encounter in a batch, including a new use of a familiar toy. Use the existing brief, checks and review notes.
+
+1. **Accessible start.** What can the player do immediately? Give actual short words, a picture or manipulable object and a visible response with sound off. What does optional help show on separate material? Keep the same story opportunity after skipping help or the challenge.
+2. **Deeper question.** Give the player a choice that needs a different kind of thinking. Show one concrete problem, a plausible mistake, another valid approach and the response to each. A larger number, a longer passage or a faster clock alone is insufficient. Let a player start here without a compulsory warm-up.
+3. **Independent choices.** How does a player change the reading without reducing the reasoning, or take more help with the task while keeping the full text? Name what stays on the table when they switch and where the idea is useful again. For a lesson without arithmetic, keep math settings out of the way.
+4. **Proof.** For a spec, walk through both routes from entry to return. For a build, demonstrate them in play. Include a switch mid-attempt, silent play and a return. Check the shared story result, the player’s own work and a skipped visit. Record any unsupported case in the existing review.
+
+A reviewer sends an incomplete proposal back before a build and a missing route back before release. The [opening batch](orders/willowbank-choices/README.md) gives examples. This is a content review requirement. Schema validation alone cannot establish that the thinking changed.
 
 ## Challenge the move
 

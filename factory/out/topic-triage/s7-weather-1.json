@@ -1,0 +1,213 @@
+{
+  "order": "TOPIC-TRIAGE-s7-weather-1",
+  "fleet": "LG-100",
+  "pins": {
+    "main": "9a0aa5de209cbc25a5e090ffe04ae2a4ea252db3",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "review": "Neon High pass revised after Codex Astra 6.3 review. Candidate homes only. Safety claims flagged for separate authoritative source review. Hard edges need established instructional support before any coverage claim.",
+  "fit": "0 close reuse, 2 partial fit, 10 unassigned. Family is an authoring suggestion.",
+  "open_questions": [
+    "Prioritized single playable idea (revised): optional Listen to the gap strip beside singInRain (separate whole-beat practice rounds, sound-off and reduced-motion safe) asking 'Which flash was farther away?' across two beat-counted intervals, separating the Flash 3 (Flash C) forecast ('Shorter than 3' / 'About 3' / 'Longer than 3', counted out to 5 beats) from the real-storm uncertainty check ('Yes, always' / 'No, not for sure', with a 4 -> 2 contrast), and returning in the valley to compare two mallet-strike-to-captioned-'Knock!' delays (1 vs. 4 beats); keep the two-saucer farm check (lid off vs. clear lid on in matching sun, breeze, and temperature) as a separate Rain & Puddles idea.",
+    "Mandatory safety & prerequisite gates: mt_4pLvMN8uzL (Storm Safety), mt_URezjbU-6f (Weather Forecasting & Safety), and mt_BO_AHGLCk0 (Thunder & Lightning) require separate NOAA/NWS or Met Office source review; clearing safety wording alone does not establish Storm Safety or Cloud Types as prerequisites."
+  ],
+  "rows": [
+    {
+      "topic_id": "mt_Dj2xr8CoI0",
+      "name": "Dressing for the Weather",
+      "place": null,
+      "character": "Pip and Dot",
+      "family": "S7-I",
+      "fit": 0,
+      "hard": [],
+      "soft": [
+        "mt_PrWc-HZzDl",
+        "mt_jc9k_HJQGd"
+      ],
+      "action": "No suitable action: neither the storm film nor the storm window lets the player choose clothing or equipment for different weather conditions.",
+      "reuse": "Unassigned. Weather-preparation choices are absent in Willowbank today.",
+      "source": "dist/world/storm-film.mjs (FLASHES, rainAmt, windAmt), dist/world/storm-window.mjs, dist/world/storm-song.mjs (singInRain), dist/world/content/first-page.json, docs/specs/693-storm-film-pilot.md, dist/world/valley.mjs (marsh waterline)",
+      "question": "Could a morning doorstep pack check at the farm pair weather cues with practical gear choices in a later Act I/II slice?"
+    },
+    {
+      "topic_id": "mt_TlLE4cZgOr",
+      "name": "Rain & Puddles",
+      "place": "farm",
+      "character": "Pip and Dot",
+      "family": "S7-I",
+      "fit": 1,
+      "hard": [],
+      "soft": [
+        "mt_jc9k_HJQGd"
+      ],
+      "action": "Proposed separate farm weather idea (distinct from the Listen to the gap sight-to-sound return): place two identical non-porous shallow stone saucers of rainwater side by side beside Dot's garden beds in the same spot (matching sun, breeze, and temperature while ruling out soil seepage and runoff), filled to the same starting mark with one variable changed (lid off vs. clear lid on), and ask the player to predict whether the uncovered saucer's mark will be lower, higher, or the same by teatime before checking both saucers directly.",
+      "reuse": "Partial and proposed (not yet built; today the storm film only shows rain passively and Old marsh lacks a controlled comparison). Comparing lid off vs. clear lid on in matching conditions isolates whether open-air exposure lets the uncovered waterline drop while ruling out seepage, runoff, and shade/breeze confounds, without claiming this single check alone proves invisible evaporation mechanics, cloud formation, or rain-from-clouds (all still need support).",
+      "source": "dist/world/storm-film.mjs (FLASHES, rainAmt, windAmt), dist/world/storm-window.mjs, dist/world/storm-song.mjs (singInRain), dist/world/content/first-page.json, docs/specs/693-storm-film-pilot.md, dist/world/valley.mjs (marsh waterline)"
+    },
+    {
+      "topic_id": "mt_4pLvMN8uzL",
+      "name": "Storm Safety",
+      "place": null,
+      "character": "Pip, Dot and Ember",
+      "family": "S7-I",
+      "fit": 0,
+      "hard": [],
+      "soft": [
+        "mt_jc9k_HJQGd"
+      ],
+      "action": "No suitable player action: the storm film passively depicts Pip and Dot sheltering under barn eaves and in an upturned flowerpot, which is storybook fiction and NOT real lightning safety. SAFETY-FLAGGED for separate authoritative source review (NOAA/NWS or UK Met Office).",
+      "reuse": "Unassigned. Depicted storybook shelter cannot support real-world storm safety; any future safety encounter requires separate authoritative source review and explicit separation of story shelter from real enclosed-building/hard-topped-vehicle safety.",
+      "source": "dist/world/storm-film.mjs (FLASHES, rainAmt, windAmt), dist/world/storm-window.mjs, dist/world/storm-song.mjs (singInRain), dist/world/content/first-page.json, docs/specs/693-storm-film-pilot.md, dist/world/valley.mjs (marsh waterline)",
+      "question": "Safety review required before any build: where should a dedicated, source-reviewed lightning safety card sit so it stays clearly distinct from Pip's storybook flowerpot?"
+    },
+    {
+      "topic_id": "mt_PrWc-HZzDl",
+      "name": "Temperature & Thermometers",
+      "place": null,
+      "character": "Dot",
+      "family": "S7-I",
+      "fit": 0,
+      "hard": [],
+      "soft": [],
+      "action": "No suitable action: no thermometer or hot/warm/cool/cold temperature observation exists at the storm window or garden book.",
+      "reuse": "Unassigned. Temperature instruments are absent in the walking world.",
+      "source": "dist/world/storm-film.mjs (FLASHES, rainAmt, windAmt), dist/world/storm-window.mjs, dist/world/storm-song.mjs (singInRain), dist/world/content/first-page.json, docs/specs/693-storm-film-pilot.md, dist/world/valley.mjs (marsh waterline)",
+      "question": "Should a simple porch thermometer beside Dot's garden book pair seasonal pages with temperature readings in Act II/III?"
+    },
+    {
+      "topic_id": "mt_jc9k_HJQGd",
+      "name": "Types of Weather",
+      "place": null,
+      "character": "Dot and Pip",
+      "family": "S7-I",
+      "fit": 0,
+      "hard": [],
+      "soft": [],
+      "action": "No suitable walking-world player action: the storm film and Garden Book depict weather visually without asking the player to identify or describe weather types, and the storm window plays Ember's 3-pitch rain song only (Library #weather logs categories outside the walking world via weather-tally-core.mjs).",
+      "reuse": "Unassigned in the walking world. Keep linked to Library #weather until a walking-world weather-logging interaction exists.",
+      "source": "dist/world/storm-film.mjs (FLASHES, rainAmt, windAmt), dist/world/storm-window.mjs, dist/world/storm-song.mjs (singInRain), dist/world/content/first-page.json, docs/specs/693-storm-film-pilot.md, dist/world/valley.mjs (marsh waterline)",
+      "question": "Should Types of Weather stay with Library #weather (saveWeatherNote) or receive a walking-world morning sky check at the farm?"
+    },
+    {
+      "topic_id": "mt_URezjbU-6f",
+      "name": "Weather Forecasting & Safety",
+      "place": null,
+      "character": "Dot",
+      "family": "S7-II",
+      "fit": 0,
+      "hard": [
+        "mt_go5i87u2b9"
+      ],
+      "soft": [],
+      "action": "No suitable action: the storm window offers no questions about the purpose of forecasting or severe-weather preparation. SAFETY-FLAGGED for separate source review.",
+      "reuse": "Unassigned. Hard prerequisite Seasonal changes is unmapped here; any severe-weather preparation text requires authoritative source review.",
+      "source": "dist/world/storm-film.mjs (FLASHES, rainAmt, windAmt), dist/world/storm-window.mjs, dist/world/storm-song.mjs (singInRain), dist/world/content/first-page.json, docs/specs/693-storm-film-pilot.md, dist/world/valley.mjs (marsh waterline)",
+      "question": "Should forecasting purpose and preparation live in a source-reviewed Act III-IV weather-post card separate from the arrival storm?"
+    },
+    {
+      "topic_id": "mt_j7cj9eWN7w",
+      "name": "What Is Wind?",
+      "place": null,
+      "character": "Pip and Dot",
+      "family": "S7-I",
+      "fit": 0,
+      "hard": [],
+      "soft": [],
+      "action": "No suitable player action: the storm film passively animates wind bending a sunflower and tipping a wing, with no player control, breeze-vs-gale comparison, or wind test at the storm window.",
+      "reuse": "Unassigned. Depicted motion without player interaction is insufficient for a partial fit.",
+      "source": "dist/world/storm-film.mjs (FLASHES, rainAmt, windAmt), dist/world/storm-window.mjs, dist/world/storm-song.mjs (singInRain), dist/world/content/first-page.json, docs/specs/693-storm-film-pilot.md, dist/world/valley.mjs (marsh waterline)",
+      "question": "Could a hilltop kite/vane bench let the player test breeze versus gale effects on leaves, flags, and sails?"
+    },
+    {
+      "topic_id": "mt_IhWzO4sQPg",
+      "name": "Cloud Types",
+      "place": null,
+      "character": "Dot",
+      "family": "S7-II",
+      "fit": 0,
+      "hard": [
+        "mt_TlLE4cZgOr"
+      ],
+      "soft": [],
+      "action": "No suitable action: no cumulus, stratus, or cirrus cloud identification or vapour-cooling condensation model exists in the storm film or window.",
+      "reuse": "Unassigned. Hard edge Rain & Puddles is partial only.",
+      "source": "dist/world/storm-film.mjs (FLASHES, rainAmt, windAmt), dist/world/storm-window.mjs, dist/world/storm-song.mjs (singInRain), dist/world/content/first-page.json, docs/specs/693-storm-film-pilot.md, dist/world/valley.mjs (marsh waterline)",
+      "question": "Could a sky-window look at Old marsh or the hilltop introduce cumulus, stratus, and cirrus with verified photographs?"
+    },
+    {
+      "topic_id": "mt_hjJkBWruO6",
+      "name": "Geography & Local Weather",
+      "place": null,
+      "character": "Léon and Dot",
+      "family": "S7-II",
+      "fit": 0,
+      "hard": [
+        "mt_fI-8iqf_Id",
+        "mt_jc9k_HJQGd"
+      ],
+      "soft": [],
+      "action": "No suitable action: Willowbank shows one fictional valley; no tropical, desert, polar, altitude, or coastal weather comparison exists at the storm window.",
+      "reuse": "Unassigned. Both hard edges are unmapped or partial; geographic weather belongs with the ferry globe or far-place postcards.",
+      "source": "dist/world/storm-film.mjs (FLASHES, rainAmt, windAmt), dist/world/storm-window.mjs, dist/world/storm-song.mjs (singInRain), dist/world/content/first-page.json, docs/specs/693-storm-film-pilot.md, dist/world/valley.mjs (marsh waterline)",
+      "question": "Should Geography & Local Weather connect to Dot's globe wall / coast postcards (Act III-IV) rather than the local storm window?"
+    },
+    {
+      "topic_id": "mt_fhqVdj4BYr",
+      "name": "The Water Cycle",
+      "place": null,
+      "character": "Dot",
+      "family": "S7-II",
+      "fit": 0,
+      "hard": [
+        "mt_IhWzO4sQPg",
+        "mt_TlLE4cZgOr"
+      ],
+      "soft": [
+        "mt_Pl-nsjYGZ3",
+        "mt_PrWc-HZzDl",
+        "mt_nRF_VRntrW"
+      ],
+      "action": "No suitable action: rain and marsh water appear separately, with no closed evaporation -> condensation -> precipitation cycle in the world.",
+      "reuse": "Unassigned. Both hard edges (Cloud Types, Rain & Puddles) are unassigned or partial.",
+      "source": "dist/world/storm-film.mjs (FLASHES, rainAmt, windAmt), dist/world/storm-window.mjs, dist/world/storm-song.mjs (singInRain), dist/world/content/first-page.json, docs/specs/693-storm-film-pilot.md, dist/world/valley.mjs (marsh waterline)",
+      "question": "Does the water cycle fit best as a linked Act II-III loop connecting the marsh waterline, puddle drying, and sky clouds?"
+    },
+    {
+      "topic_id": "mt_BO_AHGLCk0",
+      "name": "Thunder & Lightning",
+      "place": "farm",
+      "character": "Dot and Pip",
+      "family": "S7-II",
+      "fit": 1,
+      "hard": [
+        "mt_4pLvMN8uzL",
+        "mt_IhWzO4sQPg"
+      ],
+      "soft": [],
+      "action": "Prioritized proposal Listen to the gap (optional strip beside singInRain at the storm window, using separate whole-beat practice rounds—1, 3, 5 beats plus a 4 -> 2 contrast—kept separate from storm-film.mjs timings, sound-off and reduced-motion safe) lets the player: (1) compare two beat-counted flash-to-thunder intervals asking 'Which flash was farther away?' (Flash A / Flash B / Same); (2) make a separate Flash 3 (Flash C) forecast ('Shorter than 3', 'About 3', or 'Longer than 3'), with every choice answered and all 5 beats counted visibly to compare; (3) answer a separate real-storm uncertainty check ('Can we be sure?' — 'Yes, always' vs. 'No, not for sure'), affirming 'No, not for sure' and showing a 4 -> 2 closer-flash contrast if 'Yes, always' is chosen; and (4) return on a later clear visit in the valley (valley.mjs) to compare two mallet-strike-to-captioned-'Knock!' delays (1 beat near vs. 4 beats far, sound-off and reduced-motion safe, no storm or safety framing).",
+      "reuse": "Partial, proposed (not yet built), and SAFETY-FLAGGED for separate source review. Two intervals compare individual flash distances only and do not establish storm direction or guarantee the next flash wait in real life; must never state '1 second = 1 mile', use counts as an all-clear, or render full-screen flashes (per Spec 693). Both hard prerequisites (mt_4pLvMN8uzL Storm Safety, mt_IhWzO4sQPg Cloud Types) are unassigned here and require separate instructional support (clearing safety wording alone does not establish either prerequisite).",
+      "source": "dist/world/storm-film.mjs (FLASHES, rainAmt, windAmt), dist/world/storm-window.mjs, dist/world/storm-song.mjs (singInRain), dist/world/content/first-page.json, docs/specs/693-storm-film-pilot.md, dist/world/valley.mjs (marsh waterline)",
+      "question": "Can Listen to the gap be paper-tested first once separate NOAA/NWS source review clears all thunder/lightning wording and explicit prerequisite plans exist for Storm Safety and Cloud Types?"
+    },
+    {
+      "topic_id": "mt_sA0RvWXSYY",
+      "name": "Using Weather Instruments",
+      "place": null,
+      "character": "Dot",
+      "family": "S7-II",
+      "fit": 0,
+      "hard": [
+        "mt_PrWc-HZzDl",
+        "mt_jc9k_HJQGd"
+      ],
+      "soft": [
+        "mt_HZvTriQWTh",
+        "mt_j7cj9eWN7w"
+      ],
+      "action": "No suitable action: no thermometer, rain gauge, wind vane, or anemometer exists in the walking world (Library #weather records qualitative categories only).",
+      "reuse": "Unassigned. Both hard edges are unassigned or partial.",
+      "source": "dist/world/storm-film.mjs (FLASHES, rainAmt, windAmt), dist/world/storm-window.mjs, dist/world/storm-song.mjs (singInRain), dist/world/content/first-page.json, docs/specs/693-storm-film-pilot.md, dist/world/valley.mjs (marsh waterline)",
+      "question": "Which Act III-IV stop (farm yard or hilltop station) should host a simple rain gauge, wind vane, and thermometer diary?"
+    }
+  ]
+}
