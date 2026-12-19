@@ -7,6 +7,7 @@ import {showPicture} from './paint.mjs';
 import {paintMap} from './keepers-map.mjs';
 import {askingAround} from './ask-around.mjs';
 import {paintWindow} from './storm-window.mjs';
+import {attachMusicBox} from './music-box.mjs';
 import {singInRain} from './storm-song.mjs';
 
 const byId = id => document.getElementById(id);
@@ -55,6 +56,7 @@ export function attachFirstPage(scene, round, farms, refresh, audio, serve, town
   });
 
   const book = el('book'), turn = el('turn');
+  const musicBox = attachMusicBox(el('leaf'), audio);
   function bookmark() {
     const end = book.scrollHeight - book.clientHeight;
     const back = book.scrollTop >= end - 1;
@@ -169,6 +171,7 @@ export function attachFirstPage(scene, round, farms, refresh, audio, serve, town
     return round.story?.arrival?.pages?.includes('letter') || round.story?.acts?.III?.started;
   }
   function reminder() {
+    if (dialog.open) musicBox(round.story);
     // A letter can open over the inherited Pages. Keep the same button for focus on return.
     if (dialog.open && letterRead() && byId('inherited-open-letter')) {
       byId('inherited-open-letter').textContent = 'Read the letter again';
@@ -372,6 +375,7 @@ export function attachFirstPage(scene, round, farms, refresh, audio, serve, town
     clearComparison();
     audio.stopHearing();
     current = name;
+    musicBox(round.story, true);
     trace = orchard = false;
     const section = pack[name], map = name === 'map';
     const {parcel, tables = 0, page} = round.story ?? {};
@@ -548,6 +552,7 @@ export function attachFirstPage(scene, round, farms, refresh, audio, serve, town
     if (!dialog.open) return;
     audio.stopHearing();
     stop?.();
+    musicBox(round.story, true);
     el('picture').append(el('caption'));
     clearComparison();
     const text = pack.visits;

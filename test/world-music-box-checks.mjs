@@ -1,0 +1,23 @@
+import assert from 'node:assert/strict';
+import {boxStage} from '../dist/world/music-box.mjs';
+import {startAct, endAct, offerChapter, openUpstreamLetter} from '../dist/world/story-layer-core.mjs';
+
+assert.equal(boxStage(), 'broken');
+assert.equal(boxStage({parcel: true, tables: 6}), 'broken');
+assert.equal(boxStage({arrival: {choice: 'mended'}}), 'spring');
+assert.equal(boxStage({arrival: {choice: 'letter'}}), 'first-pin');
+assert.equal(boxStage({acts: {V: {ended: 'yes'}}}), 'broken');
+assert.equal(boxStage({page: true}), 'spring');
+const celebration = {page: true, celebrated: true};
+assert.equal(boxStage(celebration), 'first-pin');
+let story = startAct(openUpstreamLetter(celebration), 'III');
+for (const chapter of ['market', 'seeds', 'route']) story = offerChapter(story, 'III', chapter);
+assert.equal(boxStage(story), 'first-pin');
+story = endAct(story, 'III');
+assert.equal(boxStage(story), 'echo');
+assert.equal(boxStage({acts: {IV: {started: true, page: true}}}), 'echo');
+assert.equal(boxStage({acts: {IV: {started: true, ended: true}}}), 'both-pins');
+assert.equal(boxStage({acts: {V: {started: true, page: true, path: 'gazette'}}}), 'both-pins');
+assert.equal(boxStage({acts: {V: {started: true, ended: true}}}), 'home');
+assert.equal(boxStage({acts: {VI: {started: true}}}), 'home');
+console.log('Music box follows story endings, inherited repairs and old farms.');

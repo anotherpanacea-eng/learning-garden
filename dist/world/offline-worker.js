@@ -1,6 +1,6 @@
 /* Generated for dist/world by scripts/build-world-offline.mjs. */
 const generation = {
-  "fingerprint": "c5dcb0b24f1864d75a5c2a9a2bf45fb2b20e04cbcbdc35c4962d2ed78b9c7cfc",
+  "fingerprint": "d5a1aae87ec799e38b7d866a45811afa02b2121ff6b14107ff08b4f57f3039da",
   "assets": [
     [
       "../act-two-content.mjs",
@@ -28,7 +28,7 @@ const generation = {
     ],
     [
       "act-five-panel.mjs",
-      "0af45ba72a0213305727a77da76f6f770071aef8e1f4a1b828fcf32920dfbc92"
+      "d4436bd6d12e4fb71b0a784f4398ad580ae20708581a56fe3eedb4df8d49c37b"
     ],
     [
       "act-five-paths.mjs",
@@ -368,7 +368,7 @@ const generation = {
     ],
     [
       "cauldron.mjs",
-      "2733d8279c7e4b34785b85701af8236623b0e89cdbe6402cab4928a1d0b70905"
+      "75138b1c99b2e042bcb2260b036528637da605a388eb5b365c9a90d0533341f4"
     ],
     [
       "celebration.css",
@@ -764,11 +764,11 @@ const generation = {
     ],
     [
       "first-page.css",
-      "c7e57fe85868cebe1242105a4439aa21719806fe7277ea74e8d98b49743a38e1"
+      "58f2475087a1e28faa70ce6a379381b672015c6bf7fb1a67980abd8d7797fa08"
     ],
     [
       "first-page.mjs",
-      "72e0977ef6c03ea9d5499405b63dc32cc199be4e78d987f07dc6b2ddb7e781c3"
+      "85b6bd023e37092334e752f67ddab1d44a5f20d540b2ad16ac3259b32fd95357"
     ],
     [
       "garden-book.mjs",
@@ -995,8 +995,36 @@ const generation = {
       "42da5451a0c7f8365aba08a72765558421b7435c2f420138d963c09a95ae8bff"
     ],
     [
+      "music-box.mjs",
+      "d7187e9df0ca4a290bfb8ccb6f66aad9c23256ed296681ef763274863b3346a8"
+    ],
+    [
+      "music/both-pins.mp3",
+      "44b252783054d4feaaaeaa7c1ac8a148bd521e113bc9fe1e74b2ee1325d49bf6"
+    ],
+    [
+      "music/broken.mp3",
+      "c945a07d841f1fc257b0d0dd2f1536207cdb471b0ac8bc605020c576f506445b"
+    ],
+    [
+      "music/echo.mp3",
+      "19fb8464ef61bfdf7c63b5a4c009e2908d1bb8830ead02f36fb1213ab8d5e2b5"
+    ],
+    [
+      "music/first-pin.mp3",
+      "7d8d8704636bcaa625012547f8bf0793e7e0b1be27765a8d0e96fab0c82ceb68"
+    ],
+    [
+      "music/home.mp3",
+      "b11c354dd5558795bb38b7546141c03cd563bd39b26bd7a144be9e6f4196454b"
+    ],
+    [
+      "music/spring.mp3",
+      "da8ea9fb3fbe03f15b3d73cfd69d7f679cfcb903e838b6503dc961e5128af940"
+    ],
+    [
       "narration.mjs",
-      "3cd7b7ca3478310a5a2ecceb95fa430c9b02e0b9e0869fff66facb42f6b1205b"
+      "7cc9ba038ee364c727c2687ea834aa8bf7368113066ef2bfb2463b5dfa810455"
     ],
     [
       "nest.css",
@@ -1216,7 +1244,7 @@ const generation = {
     ],
     [
       "storm-song.mjs",
-      "304572d03b722d0d68cc346f3be58e92a86fabb5f8317e5e02e30242a0d1476b"
+      "1e2560d932920b9064c5f1046db4e5330b57c0705e53215add4e3d81831ba8fd"
     ],
     [
       "storm-window.mjs",

@@ -411,3 +411,26 @@
 #keeper-compare button { margin: 3px 3px 4px 0; }
 #keeper-compare p[role=status]:empty { display: none; }
 #keeper-compare p[role=status] { padding-block: 5px; color: var(--deep); font-weight: bold; }
+
+#music-box {
+  margin: 2px 0 12px; padding: 0 12px; border-radius: 12px;
+  background: #174941; color: #fff5d9; box-shadow: inset 0 0 0 2px #cb924b;
+}
+#music-box summary { padding: 12px 0; min-height: 46px; font-weight: 700; cursor: pointer; color: #ffe5a0; }
+#music-box p { margin: 0; padding-bottom: 10px; color: inherit; line-height: 1.4; }
+#music-box p:empty { padding: 0; }
+#music-box button { margin: 0 6px 13px 0; min-height: 46px; color: #392210; background: #ffdf94; }
+#music-box :focus-visible { outline: 3px solid white; outline-offset: 2px; }
+.box-pins {
+  display: grid; grid-template-columns: repeat(8, 1fr); gap: 5px;
+  margin: 2px 0 12px; padding: 0 8px 4px; background: #102f29;
+  border-block: 4px ridge #edae62; border-radius: 4px;
+}
+.box-pins span { text-align: center; font: 600 14px/1.4 system-ui, sans-serif; }
+.box-pins span::before {
+  content: ''; display: block; height: var(--pin); box-sizing: border-box;
+  margin-bottom: 3px; border-radius: 0 0 5px 5px;
+  background: linear-gradient(90deg, #b97a33, #ffe499, #c78f45);
+  border-bottom: 3px solid #95602d;
+}
+.box-pins .missing::before { background: transparent; border: 2px dashed #efd396; border-top: none; }

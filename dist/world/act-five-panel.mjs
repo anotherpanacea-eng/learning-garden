@@ -112,6 +112,7 @@ export function attachActFive(scene, round, farms, refresh, audio, keeper, final
     add(leaf, 'p', 'Your project is bound into the Keeper’s Pages.');
     if (season) add(leaf, 'p', content.seasons[season]).id = 'a5-season';
     add(leaf, 'p', 'Mira runs her finger down the spine. “Here’s where Hollis stopped writing.” Pip slides his paw down one more stitch.');
+    add(leaf, 'p', 'Open the Keeper’s Pages and wind the music box. Someone’s playing along.');
     button(leaf, 'next', round.story.acts.VI?.started ? 'Revisit Act VI' : 'Continue · The Opening of the Ways', () => {
       const trigger = opener;
       close(false);

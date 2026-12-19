@@ -38,12 +38,14 @@ export function createReader(getContext) {
     active = null;
     silence(last);
     if (last.status) last.status.textContent = '';
+    last.music?.finish();
   }
-  async function read(id, text, status, muted) {
+  async function read(id, text, status, muted, music) {
     stop();
-    const reading = {controller: new AbortController(), sources: [], status};
+    const reading = {controller: new AbortController(), sources: [], status, music};
     active = reading;
     if (muted) {
+      if (music) stop();
       if (status) status.textContent = 'Sound is off.';
       return;
     }
@@ -57,7 +59,7 @@ export function createReader(getContext) {
         const tracks = new Map();
         for (const [name] of parts) {
           if (tracks.has(name)) continue;
-          const url = new URL('./voices/' + name + '.mp3', import.meta.url);
+          const url = music?.url ?? new URL('./voices/' + name + '.mp3', import.meta.url);
           const response = await fetch(url, {signal: reading.controller.signal});
           if (!response.ok) throw new Error('Missing narration');
           tracks.set(name, await context.decodeAudioData(await response.arrayBuffer()));
@@ -75,10 +77,19 @@ export function createReader(getContext) {
           reading.sources.push(source);
           when += length;
         }
-        reading.sources.at(-1).onended = () => { if (active === reading) active = null; };
+        reading.sources.at(-1).onended = () => {
+          if (active !== reading) return;
+          active = null;
+          music?.finish();
+        };
         return;
       } catch {
         if (active !== reading) return;
+        if (music) {
+          stop();
+          status.textContent = 'The tune couldn’t play. Try again.';
+          return;
+        }
         silence(reading);
       }
     }
@@ -99,5 +110,13 @@ export function createReader(getContext) {
       unavailable();
     }
   }
-  return {read, stop};
+  // A music track shares the exclusive audio slot, never the speech fallback.
+  function music(clip, status, muted, finish) {
+    status.textContent = '';
+    return read(clip, '', status, muted, {url: new URL('./music/' + clip + '.mp3', import.meta.url), finish});
+  }
+  function stopMusic() {
+    if (active?.music) stop();
+  }
+  return {read, stop, music, stopMusic};
 }

@@ -483,6 +483,7 @@ export function attachCauldron(scene) {
   const opened = new MutationObserver(changes => {
     if (changes.some(change => change.target.open)) {
       reader.stop(guideStatus);
+      reader.stopMusic();
       day?.moth.interrupt();
     }
   });
@@ -1379,7 +1380,10 @@ export function attachCauldron(scene) {
   });
 
   const library = attachLibraryDoor(farms, () => scene.stopWalking());
-  day = attachValley(scene, round, farms, library, {playSound, read, speak, stopHearing, localVoice, stopNotes});
+  day = attachValley(scene, round, farms, library, {
+    playSound, read, speak, stopHearing, localVoice, stopNotes,
+    music: (clip, status, finish) => reader.music(clip, status, muted, finish),
+  });
 
   return {
     setNearby,
