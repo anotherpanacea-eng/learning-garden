@@ -151,6 +151,8 @@ def save_repair_and_race(browser, origin):
     assert unsaved['progress']['bag']['acorn'] == 1
     assert get_farms(page)[0]['progress']['bag']['acorn'] == 0
     tap(other, 'Choose a farm')
+    expect(other.locator('#picker-message')).to_contain_text('save a copy')
+    expect(other.locator('#start-new-farm')).to_be_hidden()
     tap(other, 'Back to this visit')
     expect(other.locator('#bag-acorn')).to_have_text('1')
     expect(other.locator('#visit-status')).to_have_text('This visit isn’t saved.')

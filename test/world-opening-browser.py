@@ -69,6 +69,18 @@ def opening(browser, origin):
     page.keyboard.up('Enter')
     expect(page.locator('#confirm-farm')).to_be_disabled()
     tap(page, 'Choose Bee')
+    # Simulate the new record failing to commit, after a successful selection.
+    page.evaluate("""() => {
+      const add = IDBObjectStore.prototype.add;
+      IDBObjectStore.prototype.add = function(...args) {
+        IDBObjectStore.prototype.add = add;
+        const request = add.apply(this, args);
+        request.addEventListener('success', () => this.transaction.abort(), {once: true});
+        return request;
+      };
+    }""")
+    tap(page, 'Create farm')
+    expect(page.locator('#farm-preview')).to_contain_text('could not be saved')
     page.keyboard.press('Escape')
     expect(page.locator('#start-new-farm')).to_be_focused()
     tap(page, 'Back to this visit')
