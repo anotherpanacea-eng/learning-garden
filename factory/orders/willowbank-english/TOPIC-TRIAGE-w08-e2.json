@@ -1,0 +1,51 @@
+{
+  "id": "TOPIC-TRIAGE-w08-e2",
+  "type": "TOPIC-TRIAGE",
+  "tier": "A",
+  "batch": "willowbank-english",
+  "inputs": {
+    "pins": {
+      "main": "97e1a0ce87b039a7d97110b8d0218e3658389365",
+      "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+    },
+    "files": [
+      "curriculum/six-act-topic-plan.csv",
+      "curriculum/marble/dependencies.json",
+      "curriculum/topic-coverage.csv",
+      "factory/lesson-brief.md",
+      "factory/packs.json",
+      "docs/six-act-strands.md",
+      "dist/word-room-content.mjs",
+      "dist/writing-revision-content.mjs"
+    ],
+    "topic_ids": [
+      "mt_EqXlZfB4jp",
+      "mt_BhYJZUsErp",
+      "mt_AhfyJoTQtY",
+      "mt_QdMMLRYWhn",
+      "mt_zBUcAPDRPM",
+      "mt_Jq0MjURrRC",
+      "mt_p_jxNLdus4",
+      "mt_Z3G_97fnha",
+      "mt_IntmJBg4VQ",
+      "mt_FYK8m6eHQm",
+      "mt_HdI1y5KsBl",
+      "mt_37QCuGOxFe",
+      "mt_T6nrrf2K43",
+      "mt_O2dS6gvClw"
+    ],
+    "seat": "Neon High",
+    "brief": "LG-100 candidate review. Spelling & Word Study (14). Check the Library word activities first. Leave decoding and spelling there when choosing a sign would give away the answer. These are prompts to test. Leave weak fits unassigned. Look up the original pack reviews and actual game action for each ID."
+  },
+  "output": "factory/out/topic-triage/w08-e2.json",
+  "checks": [
+    "Recheck current main, active work and exact IDs before claiming files. Match names and direct hard and soft edges, then trace all hard ancestors.",
+    "Describe an observed action, a gap and a different use. Check the Library separately. Cite a file or state what evidence is missing."
+  ],
+  "accept": "Distinct IDs, honest world fit, evidence, proposed act family and unresolved prerequisites. Recheck earlier rows that depend on these topics.",
+  "forbid": [
+    "Grade gates, inferred mastery or new credit",
+    "Runtime, save, atlas or deployment changes",
+    "Invented observations or copying research prose"
+  ]
+}

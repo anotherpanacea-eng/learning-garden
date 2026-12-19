@@ -1,0 +1,270 @@
+{
+  "order": "TOPIC-TRIAGE-w08-e2",
+  "fleet": "LG-103",
+  "pins": {
+    "main": "97e1a0ce87b039a7d97110b8d0218e3658389365",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "review": "Neon High LG-103 Wave 8 English triage pass (revised after Codex Astra 6.3 review). Candidate homes only. World fit, oral human-listener bounds, and US-English alignment flags kept explicit; hard chains traced across main and Waves 4-7.",
+  "fit": "0 close reuse, 0 partial fit, 14 unassigned. Family is an authoring suggestion.",
+  "open_questions": [
+    "All 14 Spelling & Word Study topics in w08-e2 are unassigned in /world/ at 97e1a0ce and have no Library atlas references yet.",
+    "Dictation (mt_AhfyJoTQtY) and early phoneme-to-letter spelling (mt_BhYJZUsErp) depend on spoken audio or a human reader plus free text entry/handwriting; keep keyboard vs. paper spelling boundaries explicit.",
+    "mt_O2dS6gvClw references UK statutory spelling word lists: clarify whether Willowbank adapts statutory word lists to US-English spelling conventions where forms differ."
+  ],
+  "rows": [
+    {
+      "topic_id": "mt_EqXlZfB4jp",
+      "name": "Phonics Vocabulary",
+      "place": null,
+      "character": "Lucie",
+      "family": "E1-I",
+      "fit": 0,
+      "hard": [],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop teaches metalinguistic phonics terms (phoneme, grapheme, digraph, vowel, consonant, syllable, root word, prefix, suffix, homophone).",
+      "reuse": "Unassigned. Phonics and word-structure vocabulary is absent in /world/.",
+      "source": "dist/world/bookstall.mjs, dist/world/content/bookstall.json, dist/world/paper-quay.mjs, dist/world/ask-around.mjs, dist/world/content/valley.json, dist/word-room-content.mjs, dist/learning-invitations.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Should formal phonics metalanguage stay in Library #words reference cards rather than young-child valley dialogue?"
+    },
+    {
+      "topic_id": "mt_BhYJZUsErp",
+      "name": "Segmenting words into sounds",
+      "place": null,
+      "character": "Pip and Lucie",
+      "family": "E1-I",
+      "fit": 0,
+      "hard": [
+        "mt_EqXlZfB4jp",
+        "mt_F978c32kDr",
+        "mt_PvU3eoikev"
+      ],
+      "soft": [
+        "mt_WBfj79OqXz"
+      ],
+      "action": "No suitable walking-world player action: no stop segments spoken words into phonemes to spell CVC and phonetically regular words (needs spoken prompts and letter entry/paper).",
+      "reuse": "Unassigned. Phoneme-segmentation spelling is absent in /world/ (all three hard prerequisites are unassigned).",
+      "source": "dist/world/bookstall.mjs, dist/world/content/bookstall.json, dist/world/paper-quay.mjs, dist/world/ask-around.mjs, dist/world/content/valley.json, dist/word-room-content.mjs, dist/learning-invitations.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could a Library sound-box letter tray pair recorded spoken CVC words with movable letter tiles?"
+    },
+    {
+      "topic_id": "mt_AhfyJoTQtY",
+      "name": "Spelling from Dictation",
+      "place": null,
+      "character": "Lucie and Pip",
+      "family": "E1-I",
+      "fit": 0,
+      "hard": [
+        "mt_BhYJZUsErp",
+        "mt_EqXlZfB4jp",
+        "mt_QEr24lqzvH"
+      ],
+      "soft": [
+        "mt_Jq0MjURrRC"
+      ],
+      "action": "No suitable walking-world player action: no stop dictates spoken sentences for the learner to write from memory applying taught spelling and punctuation.",
+      "reuse": "Unassigned in /world/. Sentence dictation is absent in /world/ (hard prerequisites mt_BhYJZUsErp and mt_EqXlZfB4jp are unassigned; mt_QEr24lqzvH holds scoped Library practice at #loft/printer).",
+      "source": "dist/world/bookstall.mjs, dist/world/content/bookstall.json, dist/world/paper-quay.mjs, dist/world/ask-around.mjs, dist/world/content/valley.json, dist/word-room-content.mjs, dist/learning-invitations.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Should sentence dictation stay a parent-led or audio-guided Library notebook routine?"
+    },
+    {
+      "topic_id": "mt_QdMMLRYWhn",
+      "name": "Spelling Verb Endings",
+      "place": null,
+      "character": "Lucie and Pip",
+      "family": "E1-I",
+      "fit": 0,
+      "hard": [
+        "mt_BhYJZUsErp",
+        "mt_EqXlZfB4jp"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop practices spelling -s/-es, -ing, -ed, -er, and -est endings where the root word stays unchanged.",
+      "reuse": "Unassigned. Unchanged-root suffix spelling is absent in /world/ (hard prerequisites mt_BhYJZUsErp and mt_EqXlZfB4jp are unassigned).",
+      "source": "dist/world/bookstall.mjs, dist/world/content/bookstall.json, dist/world/paper-quay.mjs, dist/world/ask-around.mjs, dist/world/content/valley.json, dist/word-room-content.mjs, dist/learning-invitations.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could a post-office parcel-tag stamp add -ing, -ed, or -er onto unchanged root words?"
+    },
+    {
+      "topic_id": "mt_zBUcAPDRPM",
+      "name": "The Prefix un-",
+      "place": null,
+      "character": "Lucie and Pip",
+      "family": "E1-I",
+      "fit": 0,
+      "hard": [
+        "mt_BhYJZUsErp",
+        "mt_EqXlZfB4jp"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop practices spelling un- words or contrasting how un- reverses a root word’s meaning.",
+      "reuse": "Unassigned. Prefix un- spelling and meaning are absent in /world/ (hard prerequisites mt_BhYJZUsErp and mt_EqXlZfB4jp are unassigned).",
+      "source": "dist/world/bookstall.mjs, dist/world/content/bookstall.json, dist/world/paper-quay.mjs, dist/world/ask-around.mjs, dist/world/content/valley.json, dist/word-room-content.mjs, dist/learning-invitations.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could a valley sign-flipper toggle \"kind/unkind\", \"lock/unlock\", and \"tie/untie\" on a gate or parcel tag?"
+    },
+    {
+      "topic_id": "mt_Jq0MjURrRC",
+      "name": "Tricky words",
+      "place": null,
+      "character": "Pip and Lucie",
+      "family": "E1-I",
+      "fit": 0,
+      "hard": [
+        "mt_frDIaXzWbx"
+      ],
+      "soft": [
+        "mt_BhYJZUsErp"
+      ],
+      "action": "No suitable walking-world player action: no stop tests spelling common exception words or days of the week from memory.",
+      "reuse": "Unassigned. Exception-word spelling is absent in /world/ (hard prerequisite mt_frDIaXzWbx is unassigned).",
+      "source": "dist/world/bookstall.mjs, dist/world/content/bookstall.json, dist/world/paper-quay.mjs, dist/world/ask-around.mjs, dist/world/content/valley.json, dist/word-room-content.mjs, dist/learning-invitations.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could the ferry’s weekly calendar board reinforce days-of-the-week spelling alongside Library word cards?"
+    },
+    {
+      "topic_id": "mt_p_jxNLdus4",
+      "name": "Alternative Spellings for Sounds",
+      "place": null,
+      "character": "Lucie and Pip",
+      "family": "E1-II",
+      "fit": 0,
+      "hard": [
+        "mt_BhYJZUsErp",
+        "mt_EqXlZfB4jp",
+        "mt_F978c32kDr"
+      ],
+      "soft": [
+        "mt_OgJPbGkrYk"
+      ],
+      "action": "No suitable walking-world player action: no stop practices choosing alternative graphemes for known sounds (e.g. -tion, o for /ʌ/ as in love, a before ll) or spelling common homophones.",
+      "reuse": "Unassigned. Alternative-grapheme spelling is absent in /world/ (all three hard prerequisites are unassigned).",
+      "source": "dist/world/bookstall.mjs, dist/world/content/bookstall.json, dist/world/paper-quay.mjs, dist/world/ask-around.mjs, dist/world/content/valley.json, dist/word-room-content.mjs, dist/learning-invitations.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could Lucie’s word-sorting tray compare competing spellings for the same sound before stamping a label?"
+    },
+    {
+      "topic_id": "mt_Z3G_97fnha",
+      "name": "Apostrophes for possession",
+      "place": null,
+      "character": "Lucie and Bramble",
+      "family": "E2-II",
+      "fit": 0,
+      "hard": [
+        "mt_18qkgxr_-T"
+      ],
+      "soft": [
+        "mt_IntmJBg4VQ",
+        "mt_yBJyCfhtem"
+      ],
+      "action": "No suitable walking-world player action: valley signs use possessive apostrophes (\"Bramble’s gate\", \"Pip’s Copy\") passively without asking the player to place or correct singular possessive apostrophes.",
+      "reuse": "Unassigned. Singular possessive apostrophe practice is absent in /world/ (hard prerequisite mt_18qkgxr_-T is unassigned).",
+      "source": "dist/world/bookstall.mjs, dist/world/content/bookstall.json, dist/world/paper-quay.mjs, dist/world/ask-around.mjs, dist/world/content/valley.json, dist/word-room-content.mjs, dist/learning-invitations.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could a lost-and-found tag bench ask the player to add the possessive apostrophe to owner labels (\"Pip’s hat\", \"Dot’s jar\")?"
+    },
+    {
+      "topic_id": "mt_IntmJBg4VQ",
+      "name": "Spelling Contracted Forms",
+      "place": null,
+      "character": "Lucie and Pip",
+      "family": "E2-II",
+      "fit": 0,
+      "hard": [
+        "mt_BhYJZUsErp",
+        "mt_t1JXeNgKcu"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop asks the player to spell contractions and place the apostrophe where omitted letters belong.",
+      "reuse": "Unassigned. Spelling contracted forms is absent in /world/ (hard prerequisites mt_BhYJZUsErp and mt_t1JXeNgKcu are unassigned).",
+      "source": "dist/world/bookstall.mjs, dist/world/content/bookstall.json, dist/world/paper-quay.mjs, dist/world/ask-around.mjs, dist/world/content/valley.json, dist/word-room-content.mjs, dist/learning-invitations.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could a telegram-shortening stamp at the post office drop omitted letters and drop in the apostrophe?"
+    },
+    {
+      "topic_id": "mt_FYK8m6eHQm",
+      "name": "Suffixes",
+      "place": null,
+      "character": "Lucie",
+      "family": "E1-II",
+      "fit": 0,
+      "hard": [
+        "mt_BhYJZUsErp",
+        "mt_EqXlZfB4jp",
+        "mt_QdMMLRYWhn"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop practices root-changing suffix rules (drop final -e, change -y to -i, double final consonant) or -ment/-ness/-ful/-less/-ly spelling.",
+      "reuse": "Unassigned. Root-modifying suffix spelling rules are absent in /world/ (all three hard prerequisites are unassigned).",
+      "source": "dist/world/bookstall.mjs, dist/world/content/bookstall.json, dist/world/paper-quay.mjs, dist/world/ask-around.mjs, dist/world/content/valley.json, dist/word-room-content.mjs, dist/learning-invitations.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could Lucie’s bookstall letter press highlight when a root word drops -e, swaps -y to -i, or doubles its final consonant?"
+    },
+    {
+      "topic_id": "mt_HdI1y5KsBl",
+      "name": "Apostrophes for possession (age 7+)",
+      "place": null,
+      "character": "Lucie",
+      "family": "E2-III",
+      "fit": 0,
+      "hard": [
+        "mt_Z3G_97fnha",
+        "mt_nFBLNoChD0"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop contrasts singular vs. regular-plural vs. irregular-plural possessive apostrophes (girl’s / girls’ / children’s).",
+      "reuse": "Unassigned. Plural possessive apostrophe practice is absent in /world/ (hard prerequisites mt_Z3G_97fnha and mt_nFBLNoChD0 are unassigned).",
+      "source": "dist/world/bookstall.mjs, dist/world/content/bookstall.json, dist/world/paper-quay.mjs, dist/world/ask-around.mjs, dist/world/content/valley.json, dist/word-room-content.mjs, dist/learning-invitations.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could a valley coat-hook label puzzle contrast one duck’s scarf, three ducks’ scarves, and the children’s boots?"
+    },
+    {
+      "topic_id": "mt_37QCuGOxFe",
+      "name": "Homophones",
+      "place": null,
+      "character": "Lucie",
+      "family": "E1-III",
+      "fit": 0,
+      "hard": [
+        "mt_p_jxNLdus4"
+      ],
+      "soft": [
+        "mt_EqXlZfB4jp",
+        "mt_YKkCM63fSC"
+      ],
+      "action": "No suitable walking-world player action: no stop tests distinguishing and spelling homophones/near-homophones (accept/except, brake/break, grate/great) in context.",
+      "reuse": "Unassigned. Contextual homophone spelling is absent in /world/ (hard prerequisite mt_p_jxNLdus4 is unassigned).",
+      "source": "dist/world/bookstall.mjs, dist/world/content/bookstall.json, dist/world/paper-quay.mjs, dist/world/ask-around.mjs, dist/world/content/valley.json, dist/word-room-content.mjs, dist/learning-invitations.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could a playful misprinted valley notice board ask players to swap the wrong homophone (\"brake/break\", \"flower/flour\")?"
+    },
+    {
+      "topic_id": "mt_T6nrrf2K43",
+      "name": "Prefixes (age 7+)",
+      "place": null,
+      "character": "Lucie",
+      "family": "E1-III",
+      "fit": 0,
+      "hard": [
+        "mt_EqXlZfB4jp",
+        "mt_zBUcAPDRPM"
+      ],
+      "soft": [
+        "mt_FYK8m6eHQm"
+      ],
+      "action": "No suitable walking-world player action: no stop in /world/ practices spelling words with dis-, mis-, un-, re-, pre-, anti-, auto-, and super- while preserving root spelling.",
+      "reuse": "Unassigned. Multi-prefix spelling practice is absent in /world/ (hard prerequisites mt_EqXlZfB4jp and mt_zBUcAPDRPM are unassigned; note Library #words explores prefix meanings in reading).",
+      "source": "dist/world/bookstall.mjs, dist/world/content/bookstall.json, dist/world/paper-quay.mjs, dist/world/ask-around.mjs, dist/world/content/valley.json, dist/word-room-content.mjs, dist/learning-invitations.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could Lucie’s parcel-stamp rack combine dis-, mis-, re-, and pre- with valley root words to fix misaddressed labels?"
+    },
+    {
+      "topic_id": "mt_O2dS6gvClw",
+      "name": "Spelling Word Lists (age 7+)",
+      "place": null,
+      "character": "Lucie",
+      "family": "E1-III",
+      "fit": 0,
+      "hard": [
+        "mt_Jq0MjURrRC"
+      ],
+      "soft": [
+        "mt_p_jxNLdus4"
+      ],
+      "action": "No suitable walking-world player action: no stop practices spelling irregular statutory word lists (Marble cites UK statutory spelling lists).",
+      "reuse": "Unassigned. Irregular statutory word-list spelling is absent in /world/ (hard prerequisite mt_Jq0MjURrRC is unassigned).",
+      "source": "dist/world/bookstall.mjs, dist/world/content/bookstall.json, dist/world/paper-quay.mjs, dist/world/ask-around.mjs, dist/world/content/valley.json, dist/word-room-content.mjs, dist/learning-invitations.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Should Willowbank align this word list to US-English spelling where UK and US forms differ, and house it in a Library word notebook?"
+    }
+  ]
+}
