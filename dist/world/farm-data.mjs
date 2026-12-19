@@ -84,6 +84,7 @@ export function applyRound(previous, round) {
 }
 
 export function loadRound(round, progress) {
+  round.spareVisit = undefined;
   round.close();
   round.mathChoice = mathChoices.includes(progress.mathChoice) ? progress.mathChoice : undefined;
   round.worldMarks = readWorldMarks(progress.worldMarks);
