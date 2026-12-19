@@ -48,6 +48,8 @@ export function attachBatchPlanner({ audio, puff = '', farms, onPreferences, onB
   statusEl.id = 'bp-status';
   statusEl.setAttribute('role', 'status');
   statusEl.tabIndex = -1;
+  const board = document.createElement('div');
+  body.after(statusEl, board);
   const reading = () => (TEXT[farms?.preferences?.reading] ? farms.preferences.reading : 'short');
   const pile = n => `<span class="bp-puffs" aria-hidden="true">${puff.repeat(Math.max(0, n))}</span>`;
   const left = d => batchResult(ORDERS[tab].guests, d.baked, ORDERS[tab].size).made - sum(d.plates) - sum(Object.values(d.aside));
@@ -55,7 +57,8 @@ export function attachBatchPlanner({ audio, puff = '', farms, onPreferences, onB
   function status() {
     const o = ORDERS[tab], d = drafts[tab];
     if (tab === 'example') return '4 × 2 = 8. One batch of 5 is 3 short. Two batches make 10. I put two on each plate and keep 2 for later.';
-    if (!d.baked) return `${note}Predict how many batches, then bake. Each batch makes ${o.size}.`;
+    const prediction = 'My prediction is ' + plural(d.guess, 'batch', 'batches') + '. ';
+    if (!d.baked) return note + prediction + 'Tap Bake to try it.';
     const r = batchResult(o.guests, d.baked, o.size), tray = left(d), aside = sum(Object.values(d.aside));
     const empty = sum(d.plates.map(n => Math.max(0, 2 - n))), over = d.plates.some(n => n > 2);
     const head = `${plural(d.baked, 'batch makes', 'batches make')} ${r.made}. ${r.needed} are needed. `;
@@ -66,7 +69,7 @@ export function attachBatchPlanner({ audio, puff = '', farms, onPreferences, onB
     const count = ` ${sum(d.plates)} on plates, ${aside} aside, ${tray} on the tray.`;
     const done = over ? ' One plate has more than two.' : empty ? ` ${plural(empty, 'puff missing', 'puffs missing')}.`
       : tray ? ' Everyone has two. Move the extras aside.' : ' All shared!';
-    return note + head + plan + count + done;
+    return note + (d.guess === d.baked ? '' : prediction + 'Last bake · ') + head + plan + count + done;
   }
 
   function render() {
@@ -75,6 +78,7 @@ export function attachBatchPlanner({ audio, puff = '', farms, onPreferences, onB
     const tabs = Object.entries(ORDERS).map(([k, v]) =>
       `<button type="button" id="bp-tab-${k}" aria-pressed="${k === tab}">${v.tab}</button>`).join('');
     if (tab === 'example') {
+      board.replaceChildren();
       body.innerHTML = `<div role="group" class="bp-tabs" aria-label="Orders">${tabs}</div>
         <p id="bp-prompt">${TEXT[reading()].example}</p>
         <div class="bp-oven">${pile(5)} + ${pile(5)}</div>
@@ -89,14 +93,13 @@ export function attachBatchPlanner({ audio, puff = '', farms, onPreferences, onB
 <p id="bp-prompt">${TEXT[reading()][tab]}</p>
 <div class="bp-oven" role="group" aria-labelledby="bp-guess-label"><span id="bp-guess-label">My prediction:</span>
 <button type="button" id="bp-less" aria-label="One batch fewer">−</button><output id="bp-guess" aria-live="off">${plural(d.guess, 'batch', 'batches')}</output>
-<button type="button" id="bp-more" aria-label="One batch more">+</button><button type="button" id="bp-bake">Bake ${d.guess}</button></div>
-<div id="bp-tray" class="bp-tray" aria-label="Tray: ${plural(tray, 'puff', 'puffs')}">${pile(tray)}<span>Tray · ${tray}</span></div>
+<button type="button" id="bp-more" aria-label="One batch more">+</button><button type="button" id="bp-bake">Bake ${d.guess}</button></div>`;
+      board.innerHTML = `<div id="bp-tray" class="bp-tray" aria-label="Tray: ${plural(tray, 'puff', 'puffs')}">${pile(tray)}<span>Tray · ${tray}</span></div>
 <button type="button" id="bp-deal">Deal one to each place</button>
 <ul class="bp-plates" aria-label="Guests at the sample table">${plates}</ul>
 <div class="bp-aside" role="group" aria-label="Where should the extras go?">${spots}
 <button type="button" id="bp-unaside">Bring the extras back to the tray</button></div>`;
     }
-    body.querySelector('.bp-oven').after(statusEl);
     statusEl.textContent = status();
     note = '';
     const back = focusId && dlg.querySelector(`#${focusId}`);

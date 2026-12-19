@@ -116,7 +116,7 @@ export function attachCounter(round, farms, refresh, audio, openBirthday) {
   little.onclose = () => audio.stopHearing();
   function trayLabel() {
     tryTray.textContent = practicing ? 'How I like to play' :
-      {pictures: 'Sample tray', work: 'Share six', plan: 'Plan batches'}[farms.preferences.math];
+      {pictures: 'Sample tray', work: 'Share six', plan: 'Plan batches'}[farms.preferences.math] ?? 'Sample tray';
   }
   function chooseTray() {
     quiet();

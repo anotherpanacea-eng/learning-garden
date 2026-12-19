@@ -41,7 +41,9 @@ def journey(browser, origin):
     get('#ember-order-plates button').first.tap()
     expect(get('#ember-order-pile')).to_contain_text('5')
     choose('try-tray', 'math', 'plan')
+    status = get('#bp-status').element_handle()
     hit('bp-more')
+    assert status.evaluate('s => s.isConnected && s.innerText.includes("2 batches")')
     hit('bp-bake')
     expect(get('#bp-status')).to_contain_text('2 short')
     hit('bp-more')
@@ -88,6 +90,7 @@ def journey(browser, origin):
     hit('bp-back')
     assert first['row'](p)['progress']['story']['tables'] == 1
     hit('counter-close')
+    first['back_to_path'](p)
     for label in ('Open valley map', 'Travel to Willowbank', 'Serve Ember'):
         farm['tap'](p, label)
     hit('try-tray')
