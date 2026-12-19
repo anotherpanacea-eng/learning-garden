@@ -168,6 +168,7 @@
 .field-study select {
   min-width: 44px;
   min-height: 44px;
+  height: max(46px, 2.7em);
   background: #fff;
   color: var(--ink);
   border: 2px solid #296457;
@@ -176,6 +177,7 @@
   font: inherit;
 }
 .field-study [role=status]:not(:empty) {
+  scroll-margin-block: 6px;
   color: var(--ink);
   background: #e3f2e5;
   padding: .6rem .8rem;

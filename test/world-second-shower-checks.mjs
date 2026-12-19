@@ -23,8 +23,7 @@ for (const cover of ['bare', 'reeds']) {
 const reedsSix = checkPrediction('reeds', 6);
 assert.equal(reedsSix.kind, 'over');
 assert.equal(reedsSix.kept, 6, 'guess is never trimmed to the free space');
-assert.equal(reedsSix.room, 1);
-assert.equal(checkPrediction('bare', 6).spilled, 0);
+assert.equal(checkPrediction('bare', 6).kind, 'over');
 assert.equal(checkPrediction('bare', 7), null);
 assert.equal(checkPrediction('bare', null), null);
 

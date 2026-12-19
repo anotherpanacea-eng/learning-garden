@@ -32,7 +32,7 @@ export function orderFeedback(first) {
 
 const claims = {
   timing: {
-    backed: [true, `Year ${drained} comes before year ${flood}, and ${markAt(flood)} cm was the highest mark so far.`, `Hollis has no marks for ${gapYears}, so we cannot say when the rise began.`],
+    backed: [true, `Year ${drained} came first. We have no marks for ${gapYears}.`, `In year ${flood}, ${markAt(flood)} cm was the highest mark so far. We can’t tell when the rise began.`],
     check: [false, `The ledger already shows this part. Year ${drained} comes before year ${flood}.`, 'Checking is good. Save your question mark for what the ledger cannot show.'],
   },
   cause: {

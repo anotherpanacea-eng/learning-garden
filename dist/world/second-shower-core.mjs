@@ -23,7 +23,7 @@ export function checkPrediction(cover, kept, {start, rain} = FRESH) {
   const actual = pourCover(cover, start, rain);
   if (!actual || !Number.isSafeInteger(kept) || kept < 0 || kept > rain) return null;
   const kind = kept === actual.storedNew ? 'right' : kept > actual.storedNew ? 'over' : 'under';
-  return {kind, kept, spilled: rain - kept, room: SPACES - start, actual};
+  return {kind, kept, actual};
 }
 
 // The orchard rule only pours. Starts and rain are compared here.

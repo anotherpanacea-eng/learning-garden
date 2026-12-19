@@ -176,7 +176,10 @@ def play(page, origin):
 
     opening['seed'](page, {'0': {'reading': 'original', 'page': True, 'celebrated': True, 'acts': {
         'III': {'started': True, 'ended': True, 'page': True, 'offers': ['seeds', 'market', 'route']},
-        'IV': {'started': True, 'page': True}}}})
+        'IV': {'started': True, 'page': True}}},
+        '1': {'reading': 'original', 'page': True, 'celebrated': True, 'acts': {
+            'IV': {'started': True, 'page': True, 'offers': ['account', 'orchard'], 'plan': 'wall', 'ended': True},
+            'V': {'started': True, 'page': True}}}})
     page.context.set_offline(True)
     farm['reload_farm'](page, 'Sunflower')
     before = first['records'](page)
@@ -193,6 +196,29 @@ def play(page, origin):
     expect(offer).to_be_disabled()
     close(page)
     assert first['records'](page) == before
+
+    # Practice alongside a saved project. Its original controls still work,
+    # and advancing the project leaves an open practice draft alone.
+    opening['choose'](page)
+    farm['pick_farm'](page, 'Bee')
+    first['open_story'](page)
+    page.locator('#page-act5').tap()
+    for path in ('sponge-again', 'gazette'):
+        page.locator(f'[data-a5-path={path}]').tap()
+        expect(page.locator('#a5-save')).to_have_text('Farm saved.')
+        page.locator('#a5-ask').tap()
+        table = page.locator('#act-five .field-study')
+        table.locator(':scope > summary').tap()
+        before = first['records'](page)
+        choice = table.locator('[data-file=mira]' if path == 'gazette' else '[data-cover=bare] [data-shower-start]')
+        value = 'open' if path == 'gazette' else '2'
+        choice.select_option(value)
+        expect(page.locator('#a5-made')).to_be_visible()
+        assert first['records'](page) == before
+        page.locator('#a5-made').tap()
+        expect(page.locator('#a5-change-kept')).to_be_visible()
+        expect(choice).to_have_value(value)
+        page.locator('#a5-back').tap()
 
 
 if __name__ == '__main__':

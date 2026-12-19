@@ -1,6 +1,6 @@
 /* Generated for dist/world by scripts/build-world-offline.mjs. */
 const generation = {
-  "fingerprint": "755dbe908b5ac2314902f48dd7f68d3dcb8ce49cfbef77fc8db62d34e7613cfd",
+  "fingerprint": "c5dcb0b24f1864d75a5c2a9a2bf45fb2b20e04cbcbdc35c4962d2ed78b9c7cfc",
   "assets": [
     [
       "../act-two-content.mjs",
@@ -56,7 +56,7 @@ const generation = {
     ],
     [
       "act-four-evidence.css",
-      "b2db6e8b411ff9fc08ac9008562f9db8dc746d97ea1dc5160313c984743d1fc7"
+      "88c88237528143749d208e9bdb74d54d30a95297391e27dd1c9279dfe0b366c9"
     ],
     [
       "act-four-gazette.mjs",
@@ -968,11 +968,11 @@ const generation = {
     ],
     [
       "missing-date-core.mjs",
-      "11a36be6b9682ce8172b55627da504bf79cad878f2a2d529313706d32c797b33"
+      "cc9165dbc7c928c4ea0f483800087916a2b134864452de5efa44876cce9b65b8"
     ],
     [
       "missing-date.mjs",
-      "a09027da31c6447e22083beb0bd6688ce64d9d45599fb451c29d79a62c4eb9b9"
+      "d0d5f11436250326b8bfc771c4834b84d97ebd5d974509916a58329ff0a3def1"
     ],
     [
       "mooring.mjs",
@@ -1148,7 +1148,7 @@ const generation = {
     ],
     [
       "second-shower-core.mjs",
-      "643a0b73f6588919c8fe5930d772600468243c2679cdc9327f564a13da456e01"
+      "88ff9307ede7d65c1e0a0a86fae72ddd81ae2ad6a52d8c7f7a994b3fe76196f8"
     ],
     [
       "second-shower.mjs",

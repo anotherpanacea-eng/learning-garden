@@ -101,8 +101,6 @@ export function mountLedger(parent, prefs, challenge = false) {
   }
   const say = (el, f) => {
     el.innerHTML = f ? f.say + more(f.more) : ''
-    if (f) el.dataset.ok = f.ok
-    else delete el.dataset.ok
     show(el)
     if (f) el.scrollIntoView({block: 'nearest'})
   }
