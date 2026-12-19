@@ -41,7 +41,7 @@ def try_plans(page):
     expect(page.locator('#garden-caption')).to_contain_text('didn’t plan to look')
     page.locator('[data-plan=both]').tap()
     expect(page.locator('#garden-best')).to_contain_text('5 sparrows')
-    expect(page.locator('#garden-best')).to_contain_text('3 at most')
+    expect(page.locator('#garden-best')).to_contain_text('Highest count written down: 3 (one note missing).')
     page.locator('#garden-find').tap()
     expect(page.locator('#garden-caption')).to_contain_text('Friday teatime · 5 sparrows')
     targets = page.locator('#garden-birds button')

@@ -1,0 +1,32 @@
+#act-five .a5-prop {
+  margin-block: .6rem;
+  padding: clamp(6px, 2vw, 14px);
+  background: #fff4d9;
+  color: #453141;
+  border: 2px solid #b18453;
+  border-radius: 18px;
+  box-shadow: 0 3px #d1ac7a;
+}
+
+#act-five .a5-prop svg {
+  display: block;
+  width: 100%;
+  max-width: 28rem;
+  height: auto;
+  margin: .5rem auto;
+  border-radius: 12px;
+}
+
+#act-five .a5-prop p {
+  margin: .2em 0;
+  line-height: 1.4;
+}
+
+#act-five .a5-prop [role=status] {
+  margin-top: .65em;
+  padding-inline-start: .6em;
+  border-inline-start: 4px solid #358070;
+}
+
+#act-five .a5-prop .a5-actions { justify-content: center; }
+#act-five .a5-prop button { min-width: 44px; min-height: 44px; padding: .32em .65em; }

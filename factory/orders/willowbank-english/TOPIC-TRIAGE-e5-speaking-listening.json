@@ -1,0 +1,58 @@
+{
+  "id": "TOPIC-TRIAGE-e5-speaking-listening",
+  "type": "TOPIC-TRIAGE",
+  "tier": "A",
+  "batch": "willowbank-english",
+  "inputs": {
+    "pins": {
+      "main": "41d90bbba669d38938bc3ff12a79d2aacab2fc6a",
+      "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+    },
+    "files": [
+      "curriculum/six-act-topic-plan.csv",
+      "curriculum/marble/dependencies.json",
+      "factory/lesson-brief.md",
+      "dist/evidence-voice-content.mjs",
+      "dist/poem-lines-content.mjs",
+      "dist/word-room-content.mjs",
+      "dist/world/bookstall.mjs",
+      "dist/world/content/bookstall.json",
+      "dist/world/loft.mjs",
+      "dist/writing-revision-content.mjs"
+    ],
+    "topic_ids": [
+      "mt_f8n4txtLej",
+      "mt_4A7FYmvVhA",
+      "mt_n6GhzDPllD",
+      "mt_S0hzjAeLSK",
+      "mt_wwdRhPyz6s",
+      "mt_mB7DVai-Uf",
+      "mt_ZBMcX2oRor",
+      "mt_sXRHr7tfS5",
+      "mt_yrMniCJu_S",
+      "mt_ds2TOtP8I1",
+      "mt_iodbOOmEQs",
+      "mt_-DuXzMVVXQ",
+      "mt_bkvB7QYKwg",
+      "mt_LNYTNpJOGT",
+      "mt_Cc-QHVo747",
+      "mt_on7FHCDmi-",
+      "mt_VtqvUORa8K",
+      "mt_A4YUbzUFan",
+      "mt_ylFTYS80d1",
+      "mt_z07UNAIsNc"
+    ],
+    "seat": "Neon High",
+    "brief": "Separate opportunities to speak from observed discussion, retelling and performance. Look for a partner’s role and leave speech unrecorded."
+  },
+  "output": "factory/out/topic-triage/e5-speaking-listening.json",
+  "checks": [
+    "Match IDs, names and direct hard and soft prerequisites to the Marble pin.",
+    "Check the cited player action and identify the missing evidence before assigning a world stop."
+  ],
+  "accept": "LG-100 candidate routes only. Distinguish existing play, Library activities and proposed returns.",
+  "forbid": [
+    "Scoring, recording a child or changing a save",
+    "New credit, atlas changes or gates on play"
+  ]
+}

@@ -3,6 +3,28 @@
   "task": "Pick two. Will they fit? Pour to check.",
   "prediction": "Will it spill, reach the rim or leave room?",
   "tomorrow": "Who should we visit first tomorrow?",
+  "boardNote": {
+    "short": "",
+    "longer": "Pip has one paw on the handle. Put two orders in the jug and see if he can carry them together.",
+    "original": "Pip’s delivery slip · One jug. Two neighbours. Any water above the rim lands in my boots."
+  },
+  "compareNote": {
+    "short": "Pour each order on its own. Where will the second stop?",
+    "longer": "Pip lines up two empty jugs. He pours the first order. Where will the water stop when he pours the second into its own jug?",
+    "original": "Pip’s test · Stand two matching jugs side by side. Pour one order into each. Mark where you think the second will stop."
+  },
+  "plan": {
+    "orders": [
+      {"whole": 600, "magpie": [3, 4], "baker": [1, 3]},
+      {"whole": 600, "magpie": [3, 4], "baker": [1, 4]}
+    ],
+    "notes": {
+      "short": "One trip. Can the jug do it alone? If not, pick the smallest flask that works.",
+      "longer": "Pip can tuck a flask under his arm. Can he carry both orders in one trip with just the jug? If he needs a flask, find the smallest one.",
+      "original": "Pip’s packing list · One jug. A spare flask, only if I need it. Take the smallest one that lets me carry both orders in one trip."
+    },
+    "example": "A different jug holds 400 mL. Split it into four equal parts. Each holds 100 mL. Two parts hold 200 mL."
+  },
   "orders": [
     ["barn", "boat", "shopB", "cottage", "shopA"],
     ["cottage", "shopB", "barn", "shopA", "boat"]

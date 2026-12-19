@@ -2,6 +2,7 @@
 import {plans as gardenPlans} from './garden-core.mjs';
 import {readBow} from './bow-core.mjs';
 import {readCards} from './clockwork-core.mjs';
+import {readGlobe} from './globe-core.mjs';
 
 export const readings = ['short', 'longer', 'original'];
 const neighbours = ['cafe', 'bakery', 'library', 'post', 'gate', 'mill'];
@@ -142,6 +143,9 @@ export function readStory(value, options = {}) {
   // Spec 675: a pinned Bobbin card row (whole-field lenient). Not an Act II offer.
   const cards = readCards(value.cards);
   if (cards) story.cards = cards;
+  // Spec 677: Dot's postcard from the globe. Not an Act II offer.
+  const globe = readGlobe(value.globe);
+  if (globe) story.globe = globe;
   if (gardenPlans.includes(value.garden)) story.garden = value.garden;
   if (readings.includes(value.reading)) story.reading = value.reading;
   if (Array.isArray(value.asked)) {

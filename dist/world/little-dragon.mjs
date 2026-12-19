@@ -116,3 +116,27 @@ export function littleDragon(c, {x, y, wake, hiccup}) {
   oval(0, 10, 9 * hiccup, 11 * hiccup, ink);
   c.restore();
 }
+
+// Draw the same wide-awake hatchling on the path and in the singing nest.
+// A broken lower shell sits in front of the curled tail.
+export function hatchling(c, {x = 182, y = 185, wake = 0, hiccup = 0} = {}) {
+  c.save();
+  c.lineJoin = c.lineCap = 'round';
+  function shell(d, fill) {
+    const shape = new Path2D(d);
+    c.fillStyle = fill;
+    c.fill(shape);
+    c.strokeStyle = '#513148';
+    c.lineWidth = 5;
+    c.stroke(shape);
+  }
+  shell('M21 346L48 280L96 323L122 261L185 304L236 265L292 308L345 274L370 336Q193 468 21 346Z', '#ffdea4');
+  littleDragon(c, {x, y, wake: .82 + .18 * wake, hiccup});
+  const glaze = c.createLinearGradient(0, 330, 0, 452);
+  glaze.addColorStop(0, '#fff0b2');
+  glaze.addColorStop(.45, '#99e3cd');
+  glaze.addColorStop(1, '#367d88');
+  shell('M14 326L77 382L100 357L149 401L198 371L230 394L291 346L313 368L375 314Q361 458 199 459Q35 458 14 326Z', glaze);
+  shell('M297 448L326 407L336 427L373 407Q360 467 297 448Z', glaze);
+  c.restore();
+}

@@ -199,6 +199,8 @@ def test_letter_journey_and_offline(page, origin):
     expect(page.locator('#celebration')).to_contain_text('Nuria')
     page.locator('#celebration-close').tap()
 
+    expect(page.locator('#inherited-open-letter')).to_have_text('Read the letter again')
+    expect(page.locator('#keeper-copy')).not_to_contain_text('sealed letter')
     story_after_reads = row(page, '3')['progress']['story']
     assert story_after_reads == {'arrival': {'choice': 'letter', 'pages': ['page2', 'letter']}}, story_after_reads
     assert 'celebrated' not in story_after_reads

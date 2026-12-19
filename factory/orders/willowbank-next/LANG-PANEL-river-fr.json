@@ -1,0 +1,30 @@
+{
+  "id": "LANG-PANEL-river-fr",
+  "type": "LANG-PANEL",
+  "tier": "A",
+  "batch": "willowbank-next",
+  "inputs": {
+    "pins": {
+      "main": "d1e92c3e62353cf0892c888833f8979473f58a6c",
+      "candidate": "3c146b2338e03aed4f7c3fa1ad377f7c222e153f"
+    },
+    "seat": "Independent OpenAI, Claude Opus and Gemini Neon readers",
+    "files": [
+      "dist/world/content/act-three.json",
+      "dist/world/act-three-letters.mjs",
+      "dist/world/act-three-core.mjs"
+    ],
+    "brief": "LG-98 · #699. Read the entire France French companion independently per spec 117. Check the bridge report, glossary articles and downstream greeting. Report confidence and exact fixes. Stop if an input is missing."
+  },
+  "output": "docs/reviews/683-river-fr.md",
+  "checks": [
+    "Check all greetings, glosses, prompts and feedback against both destinations.",
+    "Check mixed replies, English clues and reading load. Identify audio separately."
+  ],
+  "accept": "Record each report and resolve every flag. Review changed lines again. Codex checks the integrated result.",
+  "forbid": [
+    "Sharing a verdict before the other readers finish",
+    "Language credit or assessment claims",
+    "Approving the other language"
+  ]
+}

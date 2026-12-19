@@ -1,0 +1,49 @@
+{
+  "id": "TOPIC-TRIAGE-m6-probability",
+  "type": "TOPIC-TRIAGE",
+  "tier": "A",
+  "batch": "willowbank-maths",
+  "inputs": {
+    "pins": {
+      "main": "41d90bbba669d38938bc3ff12a79d2aacab2fc6a",
+      "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+    },
+    "files": [
+      "curriculum/six-act-topic-plan.csv",
+      "curriculum/marble/dependencies.json",
+      "factory/lesson-brief.md",
+      "dist/chance-line-content.mjs",
+      "dist/chance-line-core.mjs",
+      "dist/seed-stall-core.mjs"
+    ],
+    "topic_ids": [
+      "mt_xSgAgg9Ej_",
+      "mt_iFFKZd-Vgv",
+      "mt_UcGn2hjhYU",
+      "mt_-c4Ca_nBzX",
+      "mt_J4j7d3iAfg",
+      "mt_Zt30Gxi-qp",
+      "mt_-bMnJcPJy8",
+      "mt_3fwYu7imd4",
+      "mt_t0g2SlP404",
+      "mt_XfyqXLqzpx",
+      "mt_sHJqh6UUya",
+      "mt_vmQJAtAFuy",
+      "mt_1YwOCMMwD8",
+      "mt_GDtFU5fyUv",
+      "mt_eSv_w46u6H"
+    ],
+    "seat": "Neon High",
+    "brief": "Compare chances before drawing. Check Pip’s sun counters against both Library activities and leave the world proposal on paper."
+  },
+  "output": "factory/out/topic-triage/m6-probability.json",
+  "checks": [
+    "Match IDs, names and direct hard and soft prerequisites to the Marble pin.",
+    "Check the cited player action and identify the missing evidence before assigning a world stop."
+  ],
+  "accept": "LG-100 candidate routes only. Distinguish existing play, Library activities and proposed returns.",
+  "forbid": [
+    "Scoring, recording a child or changing a save",
+    "New credit, atlas changes or gates on play"
+  ]
+}

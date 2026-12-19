@@ -19,7 +19,7 @@ function claimPrompt(step, plan) {
       (plan === 'tea' ? 'Which plan shows mornings?' : 'Tap a note to check her claim.'),
   };
   if (step === 'spring-zero') {
-    if (plan !== 'morning') return {prompt: 'What did Dot see later on Monday? Tap the busiest visit you can find on this plan.'};
+    if (plan !== 'morning') return {prompt: 'First check Monday teatime. Then find the busiest visit on this plan.'};
     return {
       prompt: '“Monday morning has 0,” says Pip. “What does that tell us about Monday?”',
       choices: [
@@ -133,7 +133,6 @@ export function attachGarden(scene, round, farms, refresh, audio) {
     el('line').textContent = caption;
     for (const option of seasons.children) option.setAttribute('aria-pressed', String(option.dataset.season === season));
     for (const choice of choices.children) choice.setAttribute('aria-pressed', String(choice.dataset.plan === plan));
-    const best = busiest(week, plan);
     const summary = busiestAll(week, plan);
     const hiding = Boolean(claim);
     week.forEach((row, d) => row.forEach((_, hour) => {
@@ -141,16 +140,17 @@ export function attachGarden(scene, round, farms, refresh, audio) {
       const item = sighting(week, plan, d, hour);
       cell.dataset.state = item.state;
       cell.textContent = item.state === 'skipped' ? '—' : item.state === 'lost' ? '◩' : item.count;
-      const busy = !hiding && item.count === best.count;
+      const busy = !hiding && item.count === summary.count;
       cell.classList.toggle('busiest', busy);
       cell.setAttribute('aria-label', when(d, hour) + '. ' + description(item) + (busy ? '. Busiest' : ''));
     }));
     const moments = summary.cells.map(c => when(c.day, c.time)).join(', ');
     const where = summary.cells.length > 1 ? 'Tie: ' + moments + '.' : 'Seen ' + moments + '.';
-    const caveat = summary.lost ? (best.count >= 5 ? ' 1 note missing (could tie 5).' : ' 1 note missing (could be higher, up to 5).') : '';
-    const peak = schedule[plan] + ' · Most at once, ' + birds(best.count) + '. ' + where + caveat;
-    const old = previous && busiest(week, previous);
-    el('best').textContent = peak + (old ? ' Before, ' + schedule[previous].toLowerCase() + ' gave ' + old.count + ' at most.' : '');
+    const caveat = summary.lost ? (summary.count >= 5 ? ' 1 note missing (could tie 5).' : ' 1 note missing (could be higher, up to 5).') : '';
+    const peak = schedule[plan] + ' · Most at once, ' + birds(summary.count) + '. ' + where + caveat;
+    const old = previous && busiestAll(week, previous);
+    el('best').textContent = peak + (old ? ' Earlier plan · ' + schedule[previous] +
+      '. Highest count written down: ' + old.count + (old.lost ? ' (one note missing).' : '.') : '');
     el('best').hidden = hiding;
     el('find').hidden = hiding;
     el('zero').textContent = title + ' · Monday morning. Dot looked and saw 0 sparrows.';

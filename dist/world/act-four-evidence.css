@@ -1,0 +1,93 @@
+#act-four :is(#a4-example, #a4-notes, #a4-full) summary {
+  min-height: 44px;
+  padding-block: 10px;
+  line-height: 1.4;
+  color: #235354;
+  font-weight: 700;
+}
+#act-four #a4-example svg { display: block; width: min(100%, 210px); }
+#act-four .a4-trays {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+  margin: 6px auto 12px;
+  max-width: 28rem;
+  text-align: center;
+}
+#act-four .a4-trays > div {
+  padding: 6px 3px;
+  border: 1px solid #a08159;
+  border-radius: 9px;
+  background: #f5dfbc;
+}
+#act-four #a4-sponge { background: #e0edcf; border-color: #739262; }
+#act-four .a4-wells,
+#act-four .a4-runoff {
+  display: grid;
+  justify-content: center;
+  gap: 3px;
+  grid-template-columns: repeat(4, minmax(0, 19px));
+  background: #fff9e8;
+  border: solid #826043;
+  border-width: 0 2px 3px;
+  border-radius: 0 0 8px 8px;
+  padding: 4px;
+  margin: 5px auto;
+  max-width: 100px;
+}
+#act-four .a4-runoff {
+  grid-template-columns: repeat(3, minmax(0, 19px));
+  min-height: 30px;
+  background: #dbf3f7;
+  max-width: 78px;
+  border-color: #417386;
+}
+#act-four .a4-trays i {
+  aspect-ratio: 1;
+  border: 1px dashed #816645;
+  border-radius: 50%;
+}
+#act-four .a4-trays .a4-old { background: #36506d; border: 2px solid #243f5f; }
+#act-four .a4-trays .a4-wet {
+  background: #71d5ea;
+  border: 2px solid #195674;
+  border-radius: 30% 60% 60%;
+}
+#act-four #a4-notes .a4-actions {
+  padding: 8px 0;
+  border-top: 1px solid #bda17c;
+}
+#act-four #a4-notes .a4-actions span { flex: 1 1 13rem; }
+#act-four .a4-paper {
+  background: #fffaf0;
+  color: #352b25;
+  font-family: Georgia, serif;
+  padding: 10px;
+  margin: 8px 0;
+  border-block: 3px double #6b5645;
+}
+#act-four .a4-paper strong {
+  display: block;
+  font-size: 1.35rem;
+  text-align: center;
+  border-bottom: 1px solid #6b5645;
+  margin-bottom: 8px;
+  padding-bottom: 6px;
+}
+#act-four .a4-paper > div {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  text-align: center;
+  gap: 8px;
+}
+#act-four .a4-exhibit {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  gap: 12px;
+  align-items: start;
+}
+#act-four .a4-exhibit figure { margin: 0; }
+#act-four #a4-photo { display: block; width: 100%; margin-bottom: 5px; }
+#act-four #a4-strips { display: grid; gap: 6px; }
+#act-four #a4-strips button { text-align: left; }
+#act-four #a4-strips button[aria-pressed="true"]::before { content: '✓ '; }

@@ -1,0 +1,38 @@
+{
+  "id": "TOPIC-TRIAGE-e1-handwriting",
+  "type": "TOPIC-TRIAGE",
+  "tier": "A",
+  "batch": "willowbank-english",
+  "inputs": {
+    "pins": {
+      "main": "41d90bbba669d38938bc3ff12a79d2aacab2fc6a",
+      "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+    },
+    "files": [
+      "curriculum/six-act-topic-plan.csv",
+      "curriculum/marble/dependencies.json",
+      "factory/lesson-brief.md",
+      "dist/poem-lines-content.mjs",
+      "dist/word-room-content.mjs",
+      "dist/world/content/bookstall.json"
+    ],
+    "topic_ids": [
+      "mt_WBfj79OqXz",
+      "mt_H7DquwQi_F",
+      "mt_DMvKfP4uGC",
+      "mt_oAK9GXSfqV"
+    ],
+    "seat": "Neon High",
+    "brief": "Identify which letter and numeral tasks require paper and a human observer. Avoid inferring pencil control from screen choices."
+  },
+  "output": "factory/out/topic-triage/e1-handwriting.json",
+  "checks": [
+    "Match IDs, names and direct hard and soft prerequisites to the Marble pin.",
+    "Check the cited player action and identify the missing evidence before assigning a world stop."
+  ],
+  "accept": "LG-100 candidate routes only. Distinguish existing play, Library activities and proposed returns.",
+  "forbid": [
+    "Scoring, recording a child or changing a save",
+    "New credit, atlas changes or gates on play"
+  ]
+}

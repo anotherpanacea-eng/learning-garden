@@ -1,0 +1,299 @@
+{
+  "title": "Bramble’s curiosity tray",
+  "open": "Bramble’s curiosity tray",
+  "sign": "Dragon bones, 2¢. From the time when dragons and people lived together!",
+  "opening": "Is it a dragon bone? Have a close look.",
+  "stamps": [
+    {
+      "id": "real",
+      "label": "Real animal"
+    },
+    {
+      "id": "story",
+      "label": "Story"
+    },
+    {
+      "id": "cant",
+      "label": "Can’t tell by looking"
+    }
+  ],
+  "things": [
+    {
+      "id": "stone",
+      "name": "The stone from the marsh",
+      "alt": "A pale, smooth, rounded stone with small pits.",
+      "looks": [
+        {
+          "id": "edge",
+          "label": "The edge",
+          "x": 0.83,
+          "y": 0.52,
+          "text": "Smooth and rounded all the way round."
+        },
+        {
+          "id": "pits",
+          "label": "The pits",
+          "x": 0.42,
+          "y": 0.4,
+          "text": "Little pits, as if water nibbled it."
+        }
+      ]
+    },
+    {
+      "id": "scale",
+      "name": "Ember’s scale",
+      "alt": "A mint-green dragon scale with a tiny scorch mark.",
+      "looks": [
+        {
+          "id": "overlap",
+          "label": "The overlap",
+          "x": 0.3,
+          "y": 0.42,
+          "text": "Its ridges overlap, like a fish scale."
+        },
+        {
+          "id": "shimmer",
+          "label": "The shimmer",
+          "x": 0.55,
+          "y": 0.3,
+          "text": "It shimmers mint and gold."
+        },
+        {
+          "id": "scorch",
+          "label": "The scorch",
+          "x": 0.66,
+          "y": 0.66,
+          "text": "A tiny scorch mark near the edge."
+        }
+      ]
+    },
+    {
+      "id": "tooth",
+      "name": "The museum tooth",
+      "photo": "./content/tray-photos/museum-tooth.jpg",
+      "alt": "A photograph of part of a T. rex tooth on grey cloth, with a ruler below it.",
+      "bounds": {
+        "width": 1600,
+        "height": 858,
+        "x": [
+          0,
+          1600
+        ],
+        "y": [
+          0,
+          745
+        ],
+        "cap": 320
+      },
+      "credit": {
+        "title": "Tyrannosaurus rex tooth, USNM PAL603855 (media NMNH-USNMPAL6038551)",
+        "by": "Smithsonian National Museum of Natural History, Paleobiology",
+        "rights": "CC0",
+        "licence": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "source": "https://www.si.edu/object/nmnhpaleobiology_11769142",
+        "changes": "Scaled from 1600 to 1200 pixels wide and recompressed. Not cropped."
+      },
+      "looks": [
+        {
+          "id": "row",
+          "label": "The row",
+          "x": 0.34,
+          "y": 0.36,
+          "text": "Tiny bumps run in a row."
+        },
+        {
+          "id": "crack",
+          "label": "The crack",
+          "x": 0.51,
+          "y": 0.48,
+          "text": "A dark crack cuts across the tooth."
+        }
+      ],
+      "card": "Part of a T. rex tooth, found in Montana in the United States. The Smithsonian looks after it. T. rex lived long before any people.",
+      "note": "For grown-ups: T. rex lived near the end of the Cretaceous, about 66 to 68 million years ago. That is when the animal lived, not a measurement of this tooth."
+    }
+  ],
+  "footprint": {
+    "id": "footprint",
+    "name": "The Library’s footprint card",
+    "photo": "./content/tray-photos/footprints.jpg",
+    "alt": "Two three-toed footprints pressed into pink rock.",
+    "credit": {
+      "title": "Dinosaur Tracks",
+      "by": "United States Geological Survey",
+      "rights": "Public domain",
+      "licence": null,
+      "source": "https://www.usgs.gov/media/images/dinosaur-tracks",
+      "changes": "Cropped to the two lower prints, scaled to 960 pixels wide and recompressed."
+    },
+    "looks": [
+      {
+        "id": "toes",
+        "label": "The toes",
+        "x": 0.53,
+        "y": 0.79,
+        "text": "Three toes, preserved in rock."
+      },
+      {
+        "id": "next",
+        "label": "Another print",
+        "x": 0.35,
+        "y": 0.23,
+        "text": "Another three-toed print nearby."
+      }
+    ],
+    "card": "Footprints in rock, from long before any people. This card doesn’t say which dinosaur made these prints.",
+    "question": "What was left behind?",
+    "choices": [
+      {
+        "id": "part",
+        "label": "Part of the animal",
+        "reply": "Look again: no bone or tooth here. These are prints, preserved in rock. They show something an animal did."
+      },
+      {
+        "id": "did",
+        "label": "Something it did",
+        "reply": "Yes. An animal pressed its foot here, long ago. The tooth was part of an animal. A print shows something an animal did."
+      }
+    ]
+  },
+  "replies": {
+    "scale": {
+      "story": {
+        "who": "Ember",
+        "text": "Thank you. I am in a story, and so is my scale."
+      },
+      "real": {
+        "who": "Ember",
+        "text": "I know that scorch mark. That’s my scale! I’m a dragon in this story."
+      },
+      "cant": {
+        "who": "Ember",
+        "text": "You can’t tell just by looking. It’s mine. I’m a story dragon."
+      }
+    },
+    "tooth": {
+      "real": {
+        "who": "The librarian",
+        "text": "Let’s read the card.",
+        "card": true
+      },
+      "story": {
+        "who": "The librarian",
+        "text": "This one has a card. It’s a real tooth, and a museum looks after it. Read it with me?"
+      },
+      "cant": {
+        "who": "The librarian",
+        "text": "Looking alone, fair enough. But the card tells us where it came from. Shall we read it?"
+      }
+    },
+    "stone": {
+      "cant": {
+        "who": "Bramble",
+        "text": "Hmm. Let’s put it beside the museum tooth.",
+        "side": true
+      },
+      "real": {
+        "who": "Bramble",
+        "text": "Is it a tooth at all? Let’s put it beside the museum tooth.",
+        "side": true
+      },
+      "story": {
+        "who": "Bramble",
+        "text": "Is it a tooth at all? Let’s put it beside the museum tooth.",
+        "side": true
+      }
+    }
+  },
+  "side": {
+    "pairs": [
+      {
+        "id": "edges",
+        "label": "Edge of the tooth, edge of the stone",
+        "tooth": [
+          0.34,
+          0.36
+        ],
+        "stone": [
+          0.83,
+          0.52
+        ],
+        "text": "The tooth’s edge has a row of tiny bumps. The stone’s edge is smooth."
+      },
+      {
+        "id": "middles",
+        "label": "Middle of the tooth, middle of the stone",
+        "tooth": [
+          0.51,
+          0.48
+        ],
+        "stone": [
+          0.42,
+          0.4
+        ],
+        "text": "The tooth has a long dark crack. The stone has little round pits."
+      }
+    ],
+    "bramble": "It doesn’t look like this tooth. Let’s call it a lovely stone for now."
+  },
+  "ribbon": {
+    "tags": [
+      "last market day",
+      "the storm",
+      "the first market at Willowbank",
+      "the first people",
+      "fold",
+      "fold",
+      "fold"
+    ],
+    "tooth": "T. rex",
+    "slots": [
+      "beside last market day",
+      "beside the storm",
+      "beside the first market at Willowbank",
+      "beside the first people",
+      "in the first fold",
+      "in the second fold",
+      "in the third fold",
+      "beyond all three folds"
+    ],
+    "far": "Yes, before any people. Now see how far back it really goes: way out there.",
+    "near": "Further. Much further. Long before any people.",
+    "note": "Not to scale. Each fold hides a very long stretch of time."
+  },
+  "signs": [
+    {
+      "id": "ask-library",
+      "text": "Real tooth? Ask at the Library.",
+      "line": "The librarian liked it so much she left another card."
+    },
+    {
+      "id": "lovely-stones",
+      "text": "Lovely stones, 2¢. Dragon scales not for sale.",
+      "line": "Ember stopped by to say she approves."
+    },
+    {
+      "id": "dinosaurs-real",
+      "text": "Dinosaurs were real. Dragons are story.",
+      "line": "People keep stopping to read it."
+    }
+  ],
+  "demo": {
+    "steps": [
+      {
+        "on": "heron",
+        "text": "The librarian: “A heron. I’ve seen one at the marsh. Herons are real animals, alive today.”",
+        "stamp": "Real animal"
+      },
+      {
+        "on": "egg",
+        "text": "The librarian: “The dragon egg from the island. It belongs in our story, along with Ember.”",
+        "stamp": "Story"
+      },
+      {
+        "on": "card",
+        "text": "The librarian: “And when I can’t tell from looking, I find out who knows.” She points at the museum card on the tray."
+      }
+    ]
+  }
+}

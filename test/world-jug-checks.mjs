@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import {SITES, readContent} from '../dist/world/core.mjs';
-import {height, board, add, mode, pour, pairs, alone, split, fitsFrame, readTrip, compare} from '../dist/world/jug-core.mjs';
+import {height, board, add, mode, pour, pairs, alone, split, fitsFrame, readTrip, compare, flaskTrip} from '../dist/world/jug-core.mjs';
 
 const pack = await readContent(new URL('../dist/world/content/jug.json', import.meta.url));
 const ids = SITES.map(({id}) => id);
@@ -94,3 +94,22 @@ assert.equal(compare(cottageRow, barnRow), 'lower');
 assert.equal(compare({site:'a', marks:3, jug:12, units:3}, {site:'b', marks:1, jug:4, units:3}), 'level');
 assert.equal(pack.compare.ask, 'Lower, level or higher?');
 assert.deepEqual(board(pack.compare.help).map(r => [r.marks, r.jug, r.units]), [[2,3,8],[2,6,4]]);
+
+// 696: changing the flask changes only spare capacity. Both slips use the
+// original 600 mL jug, even when Pip chooses two separate trips.
+for (const [i, baker, total, rooms] of [
+  [0, 200, 650, [-50, -25, 0, 50, null]],
+  [1, 150, 600, [0, 25, 50, 100, null]],
+]) {
+  const order = pack.plan.orders[i];
+  for (const [j, flask] of [0, 25, 50, 100, 'twice'].entries()) {
+    assert.deepEqual(flaskTrip(order, flask), {
+      part: 50, marks: [9, i ? 3 : 4], amounts: [450, baker],
+      total, needed: i ? 0 : 50, room: rooms[j]
+    });
+  }
+  if (i === 0) {
+    assert.equal(flaskTrip(order, 49).room, -1);
+    assert.equal(flaskTrip(order, 51).room, 1);
+  }
+}

@@ -67,3 +67,14 @@ export function readTrip(value, siteIds) {
       (value.morning !== undefined && typeof value.morning !== 'boolean')) return;
   return {site: value.site, morning: value.morning === true};
 }
+
+// A flask adds room, never changes the whole used to read an order.
+export function flaskTrip(order, choice) {
+  const part = order.whole / RIM;
+  const marks = [height(order.magpie), height(order.baker)];
+  const amounts = marks.map(n => n * part);
+  const total = amounts[0] + amounts[1];
+  const needed = Math.max(0, total - order.whole);
+  const room = choice === 'twice' ? null : order.whole + choice - total;
+  return {part, marks, amounts, total, needed, room};
+}

@@ -3,6 +3,7 @@ import {paintMarket} from './orchard-scene.mjs';
 import {drawDish, coinArt, coinAt} from './orchard-coins.mjs';
 import {offer} from './orchard-core.mjs';
 import {hasPageOneRead} from './first-page-core.mjs';
+import {attachTray} from './tray.mjs';
 
 const el = name => document.getElementById('market-' + name);
 const denominations = [1, 5, 10];
@@ -31,6 +32,8 @@ export function attachMarket(scene, round, farms, refresh, audio) {
   const example = el('example'), tale = el('tale');
   let stalls, stall, coins = [], step = 0, visit = 0, stopScene, stopDish;
   el('sound').append(document.querySelector('#mute-world svg').cloneNode(true));
+  // Spec 676: Bramble's curiosity tray, only at her ribbon stall.
+  const tray = attachTray(el('tray'), round, refresh, audio);
 
   function picture(event, duration = 0) {
     stopScene?.();
@@ -175,9 +178,17 @@ export function attachMarket(scene, round, farms, refresh, audio) {
     el('story').textContent = map ? 'Show the map' : 'Stay for a story';
     tale.textContent = map ? stall.map + '\n\n' + stall.tale : stall.tale;
     town();
+    tray.stall(stall.id);
     change([]);
     picture('arrive', 1700);
   }
+
+  el('take').onclick = () => {
+    if (!dialog.open || round.spareVisit !== 'orchard') return;
+    round.spareVisit = undefined;
+    el('return').hidden = true;
+    el('title').focus();
+  };
 
   async function open(e) {
     if (dialog.open) return;
@@ -185,6 +196,7 @@ export function attachMarket(scene, round, farms, refresh, audio) {
     scene.stopWalking();
     audio.stopHearing();
     e.currentTarget.focus({preventScroll: true});
+    el('return').hidden = round.spareVisit !== 'orchard';
     el('green').hidden = true;
     el('title').textContent = 'Three red apples';
     el('wait').hidden = false;
@@ -214,6 +226,7 @@ export function attachMarket(scene, round, farms, refresh, audio) {
     ++visit;
     stopScene?.();
     stopDish?.();
+    tray.close();
     coins = [];
     dialog.close();
   }

@@ -39,7 +39,7 @@ assert.deepEqual(freshView.pages, []);
 assert.equal(freshView.act3.started, false);
 assert.equal(freshView.act6.started, false);
 assert.equal(canChooseArrival({reading: 'longer', nile: true}), true);
-const freePlay = {cards: ['turn', 'forward'], bow: 'gold', nile: true};
+const freePlay = {cards: ['turn', 'forward'], bow: 'gold', nile: true, globe: 'antarctic'};
 for (const [key, value] of Object.entries(freePlay)) {
   assert.notEqual(formatProgressPreview({...emptyProgress(), story: {[key]: value}}), 'No progress in this town.');
 }

@@ -1,0 +1,39 @@
+{
+  "id": "TOPIC-TRIAGE-e3-thinking",
+  "type": "TOPIC-TRIAGE",
+  "tier": "A",
+  "batch": "willowbank-english",
+  "inputs": {
+    "pins": {
+      "main": "41d90bbba669d38938bc3ff12a79d2aacab2fc6a",
+      "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+    },
+    "files": [
+      "curriculum/six-act-topic-plan.csv",
+      "curriculum/marble/dependencies.json",
+      "factory/lesson-brief.md",
+      "dist/poem-lines-content.mjs",
+      "dist/word-room-content.mjs",
+      "dist/world/content/bookstall.json",
+      "dist/writing-revision-content.mjs"
+    ],
+    "topic_ids": [
+      "mt_GugVunb2lI",
+      "mt_lp3qyEujIv",
+      "mt_U_8iVFZuHH",
+      "mt_haNr13NIuN"
+    ],
+    "seat": "Neon High",
+    "brief": "Compare photograph, date and text evidence at Lucie’s stall. Distinguish source selection from explaining an inference or revising a draft."
+  },
+  "output": "factory/out/topic-triage/e3-thinking.json",
+  "checks": [
+    "Match IDs, names and direct hard and soft prerequisites to the Marble pin.",
+    "Check the cited player action and identify the missing evidence before assigning a world stop."
+  ],
+  "accept": "LG-100 candidate routes only. Distinguish existing play, Library activities and proposed returns.",
+  "forbid": [
+    "Scoring, recording a child or changing a save",
+    "New credit, atlas changes or gates on play"
+  ]
+}

@@ -2,7 +2,7 @@ import {actTwoContent as story} from '../act-two-content.mjs';
 import {townFilm, bindTownFilm, stopTownFilm} from '../town-film.mjs';
 import {showPicture} from './paint.mjs';
 import {paintShow} from './loft-stage.mjs';
-import {markInheritedRead} from './story-layer-core.mjs';
+import {markInheritedRead, openUpstreamLetter, startAct} from './story-layer-core.mjs';
 
 const {celebration, page, letter} = story;
 const panels = {party: celebration.title, ledger: page.title, letter: letter.title};
@@ -26,6 +26,8 @@ function ledger(inherited) {
         <button id="celebration-longer" data-reading="longer">Longer</button>
         <button id="celebration-original" data-reading="original">Water-stained original</button>
       </div>
+      <p class="ledger-choice">These buttons change just this visit to Page 2.</p>
+      <button id="celebration-choices">How I like to play</button>
       <div id="celebration-reading" aria-live="polite"></div>
     </section>
     <figure><table><caption>${page.datum}</caption>
@@ -38,20 +40,20 @@ function ledger(inherited) {
     <div class="town-controls">${pageButton('letter', 'Open the letter')}${inherited ? '' : pageButton('party', 'Back to the celebration')}</div>`;
 }
 
-function upstream(inherited) {
+function upstream(inherited, act3Started) {
   return `<section class="town-paper">
     <div class="town-seal" aria-hidden="true">V</div>
     ${letter.longer.map(line => `<p>${line}</p>`).join('')}
     <small>${letter.caption}</small>
   </section>
   <p>${letter.close}</p>
-  <p class="town-pause">To be continued…</p>
-  <div class="town-controls">${ledgerButton}${inherited ? '' : pageButton('party', 'Back to the celebration')}</div>`;
+  <p class="town-pause">${act3Started ? 'Act III · Beyond Willow Bridge is open.' : 'Act III · Go upstream with Nuria’s letter.'}</p>
+  <div class="town-controls"><button type="button" id="celebration-go-upstream">${act3Started ? 'Open Act III' : 'Go upstream'}</button>${ledgerButton}${inherited ? '' : pageButton('party', 'Back to the celebration')}</div>`;
 }
 
 // Earned celebration replay never writes to the save. Inherited 'letter' arrivals
 // can view Page 2 and Nuria's upstream letter explicitly without fabricating celebration.
-export function attachCelebration(scene, round, farms, refresh, audio) {
+export function attachCelebration(scene, round, farms, refresh, audio, onGoUpstream) {
   const dialog = document.createElement('dialog');
   dialog.id = 'celebration';
   dialog.setAttribute('aria-labelledby', 'celebration-title');
@@ -91,7 +93,7 @@ export function attachCelebration(scene, round, farms, refresh, audio) {
     dialog.innerHTML = `<div class="dialog-heading">
       <div><span>${label}</span><h1 tabindex="-1" id="celebration-title">${panels[target]}</h1></div>
       <button type="button" id="celebration-close">Back to the map</button>
-    </div>${target === 'party' ? party() : target === 'ledger' ? ledger(inheritedMode) : upstream(inheritedMode)}`;
+    </div>${target === 'party' ? party() : target === 'ledger' ? ledger(inheritedMode) : upstream(inheritedMode, round.story?.acts?.III?.started === true)}`;
     if (!dialog.open) dialog.showModal();
     dialog.scrollTop = 0;
     dialog.querySelector('h1').focus({preventScroll: true});
@@ -112,7 +114,7 @@ export function attachCelebration(scene, round, farms, refresh, audio) {
     audio.stopHearing();
     audio.stopNotes();
     opener = event.currentTarget;
-    reading = ['original', 'longer'].includes(round.story?.reading) ? round.story.reading : 'short';
+    reading = farms.preferences.reading;
     document.body.append(dialog);
     turn(inherited && initial === 'party' ? 'ledger' : initial);
   }
@@ -127,11 +129,32 @@ export function attachCelebration(scene, round, farms, refresh, audio) {
     opener = null;
     inheritedMode = false;
   }
+  function goUpstream() {
+    const returnTarget = opener;
+    const base = round.story;
+    if (base?.acts?.III?.started !== true) {
+      const opened = openUpstreamLetter(base);
+      const started = opened ? startAct(opened, 'III') : null;
+      if (!started) return;
+      round.story = started;
+      farms.changed();
+      refresh();
+    }
+    close();
+    void onGoUpstream?.(returnTarget);
+  }
   dialog.addEventListener('click', event => {
     const button = event.target.closest('button');
     if (!button) return;
     if (button.id === 'celebration-close') close();
-    else if (button.dataset.part) turn(button.dataset.part);
+    else if (button.id === 'celebration-go-upstream') goUpstream();
+    else if (button.id === 'celebration-choices') {
+      farms.editPreferences((prefs, key) => {
+        if (key !== 'reading') return;
+        read(prefs.reading);
+        refresh();
+      });
+    } else if (button.dataset.part) turn(button.dataset.part);
     else if (button.dataset.reading) read(button.dataset.reading);
   });
   dialog.addEventListener('cancel', event => { event.preventDefault(); close(); });
