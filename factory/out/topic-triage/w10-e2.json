@@ -10,7 +10,7 @@
   "open_questions": [
     "All 14 intermediate Grammar & Punctuation (E2) topics in w10-e2 are unassigned in /world/ at 97e1a0ce.",
     "US-ENGLISH TERMINOLOGY & DIALECT NOTE: mt_-mw3JeIjhU (\"inverted commas/speech marks\") and mt_m3-eXac3aP (\"brackets\" for parentheses) should use US terms (\"quotation marks\", \"parentheses\"); mt_ay0qkGj0jg (Standard English Verbs) must frame standard written conventions as register choices rather than stigmatizing home dialects.",
-    "Direct-speech punctuation, fronted adverbials, plural vs. possessive nouns, and commas for clarity (mt_-mw3JeIjhU, mt_0QJoKWABdC, mt_bn5ggh84qD, mt_VMS3kDQ8sA) fit Act III-IV Lucie’s bookstall / Paris archive copy-editing desk."
+    "Try direct speech in Act II at Lucie’s bookstall. Revisit opening phrases, plural and possessive forms and commas for clarity in Acts III and IV at the Paris archive."
   ],
   "rows": [
     {
@@ -34,7 +34,7 @@
       "name": "Punctuating Direct Speech",
       "place": null,
       "character": "Mira and Lucie",
-      "family": "E2-III",
+      "family": "E2-II",
       "fit": 0,
       "hard": [
         "mt_QEr24lqzvH"

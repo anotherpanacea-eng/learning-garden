@@ -26,7 +26,7 @@
       ],
       "soft": [],
       "action": "No suitable walking-world player action: no stop converts nouns and adjectives into verbs with -ate, -ize, and -ify suffixes or examines how word-class shifts change sentence structure.",
-      "reuse": "Unassigned. Verb-forming suffixes belong in Act IV-V Library #words / editing packs (hard prerequisites mt_tHtjfjjFrl and mt_yBJyCfhtem are unassigned; default to US -ize).",
+      "reuse": "Unassigned. Verb-forming suffixes belong in Act IV-V Library word activities or editing packs (hard prerequisites mt_tHtjfjjFrl and mt_yBJyCfhtem are unassigned; default to US -ize).",
       "source": "dist/world/bookstall.mjs, dist/world/paper-quay.mjs, dist/world/content/valley.json, dist/puppet-notice-ui.mjs, dist/sentence-bridges-ui.mjs, dist/writing-revision-content.mjs, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
       "question": "Could Lucie’s word-building bench pair adjectives/nouns with -ate, -ize, and -ify (\"clear -> clarify\", \"modern -> modernize\")?"
     },
@@ -151,7 +151,7 @@
       ],
       "soft": [],
       "action": "No suitable walking-world player action: no stop practices verb prefixes (dis-, de-, mis-, over-, re-) to modify verb actions precisely.",
-      "reuse": "Unassigned. Verb prefixes belong in Act IV-V Library #words (hard prerequisite mt_T6nrrf2K43 is unassigned).",
+      "reuse": "Unassigned. Verb prefixes belong in Act IV-V Library word activities (hard prerequisite mt_T6nrrf2K43 is unassigned).",
       "source": "dist/world/bookstall.mjs, dist/world/paper-quay.mjs, dist/world/content/valley.json, dist/puppet-notice-ui.mjs, dist/sentence-bridges-ui.mjs, dist/writing-revision-content.mjs, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
       "question": "Could a mill-instruction slip contrast \"overfill/refill\", \"misread/reread\", and \"connect/disconnect\"?"
     },
@@ -160,7 +160,7 @@
       "name": "Active and passive voice",
       "place": null,
       "character": "Lucie",
-      "family": "E2-V",
+      "family": "E2-IV",
       "fit": 0,
       "hard": [
         "mt_enj1sMcfOT",
@@ -168,7 +168,7 @@
       ],
       "soft": [],
       "action": "No suitable walking-world player action: no stop contrasts active and passive voice or examines how passive voice shifts emphasis in formal/objective writing.",
-      "reuse": "Unassigned. Active vs. passive voice belongs in Act V Paris archive / science-report editing (hard prerequisites mt_enj1sMcfOT and mt_u7Jxjjatkh are unassigned).",
+      "reuse": "Unassigned. Active vs. passive voice could start with an Act IV edit and return in an Act V science report (hard prerequisites mt_enj1sMcfOT and mt_u7Jxjjatkh are unassigned).",
       "source": "dist/world/bookstall.mjs, dist/world/paper-quay.mjs, dist/world/content/valley.json, dist/puppet-notice-ui.mjs, dist/sentence-bridges-ui.mjs, dist/writing-revision-content.mjs, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
       "question": "Could comparing \"Pip dropped the parcel\" with \"The parcel was dropped\" show how passive voice hides or shifts the agent?"
     },

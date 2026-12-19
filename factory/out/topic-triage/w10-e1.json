@@ -78,7 +78,7 @@
       ],
       "action": "No suitable walking-world player action: quay.mjs places spatial objects visually without asking the player to choose or use prepositions (to, from, in, out, on, off, for, by, with) in sentences.",
       "reuse": "Unassigned. Grammatical preposition practice is absent in /world/.",
-      "source": "dist/world/bookstall.mjs, dist/world/paper-quay.mjs, dist/world/content/valley.json, dist/puppet-notice-ui.mjs, dist/sentence-bridges-ui.mjs, dist/writing-revision-content.mjs, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "source": "dist/world/bookstall.mjs, dist/world/paper-quay.mjs, dist/world/quay.mjs, dist/world/content/valley.json, dist/puppet-notice-ui.mjs, dist/sentence-bridges-ui.mjs, dist/writing-revision-content.mjs, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
       "question": "Could a valley parcel-delivery note ask players to pick the right preposition (\"on\", \"under\", \"from\", \"with\") to match the picture?"
     },
     {
@@ -169,7 +169,7 @@
         "mt_u1-UfD0rTH"
       ],
       "action": "No suitable walking-world player action: no stop teaches elementary grammar terminology (noun, noun phrase, verb, adjective, adverb, tense, apostrophe, comma) in discussion.",
-      "reuse": "Unassigned. Elementary parts-of-speech terminology belongs in Library #words / bookstall reference sheets (hard prerequisite mt_TfOiog-ALs is unassigned).",
+      "reuse": "Unassigned. Elementary parts-of-speech terminology belongs in Library word activities or bookstall reference sheets (hard prerequisite mt_TfOiog-ALs is unassigned).",
       "source": "dist/world/bookstall.mjs, dist/world/paper-quay.mjs, dist/world/content/valley.json, dist/puppet-notice-ui.mjs, dist/sentence-bridges-ui.mjs, dist/writing-revision-content.mjs, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
       "question": "Should grammar terminology cards stay tucked inside Lucie’s Library editing bench rather than interrupting early valley exploration?"
     },
