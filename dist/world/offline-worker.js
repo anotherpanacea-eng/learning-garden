@@ -1,6 +1,6 @@
 /* Generated for dist/world by scripts/build-world-offline.mjs. */
 const generation = {
-  "fingerprint": "0611263ea6c09f48154dfe06272a9136595b0a7d0e7adbf74d79d4f1a6843b3b",
+  "fingerprint": "d8a7a4ea775c6f47af61eeb8d53c360c318e464ee0616c165560087a417f702a",
   "assets": [
     [
       "../act-two-content.mjs",
@@ -21,6 +21,30 @@ const generation = {
     [
       "../town-film.mjs",
       "7deee4a7d81fe266135de8bb21e1a84991787b337fc1e5662b332cf027b57cf3"
+    ],
+    [
+      "act-three-core.mjs",
+      "22a0a732cab873f9d1ff273f21e717f00730637adade5115726b608138e53f7b"
+    ],
+    [
+      "act-three-letters.mjs",
+      "02e49bbe8701a1a43e308421fae4c8ac3087e8148792a0c7f0503cd80ad1d0c5"
+    ],
+    [
+      "act-three-panel.mjs",
+      "9b60431bde31f9a4b32dfadc9e0932527ba0cef192e76d2b1cebf2cd0e064708"
+    ],
+    [
+      "act-three-route.mjs",
+      "9a01565b04dfca4900dd6e464f867ef8d43af545e251a45bce4c328bdc703ae0"
+    ],
+    [
+      "act-three-seeds.mjs",
+      "73d952e8daf5102e4b6aff00eddfc24af10c7c5f9a17e573a95ac621ea1b05d0"
+    ],
+    [
+      "act-three.css",
+      "c9697f043815f203d6e28dfcaf58becbd45f52a82a17fd252577eacd156ada90"
     ],
     [
       "archive-core.mjs",
@@ -128,7 +152,7 @@ const generation = {
     ],
     [
       "batch-planner.mjs",
-      "9e53ff432ba15ec39b53b94d74720e0a054086f6544554abb2224a7a23410bb9"
+      "045ba79a6fd53caa8f286f77e635a07e464c00d0e18c9611536e42076cbd0817"
     ],
     [
       "bell-boat.mjs",
@@ -208,7 +232,7 @@ const generation = {
     ],
     [
       "celebration.mjs",
-      "a498acefc23145fb6bf29fb7cc45801681167347b017bf56cb4e736e2ebd6d83"
+      "671c9a320e3e428e36f662ec322192ea51936186ac6790fad18c85aa99859e12"
     ],
     [
       "clockwork-core.mjs",
@@ -229,6 +253,10 @@ const generation = {
     [
       "clockwork.mjs",
       "638465e063063d5349dc6afbe5510aaeea3d1db137aff0844c65af4128d168a2"
+    ],
+    [
+      "content/act-three.json",
+      "391737ffba61734f641a1158ba120c7a77ab5282f9083ef841693177dbf8871f"
     ],
     [
       "content/bell-boat.json",
@@ -520,7 +548,7 @@ const generation = {
     ],
     [
       "first-page.mjs",
-      "869af7a7c22703152817902cd41c7239b86988bc35d819c2e8e6463495ae3025"
+      "070f29bef42e99c9ee2a0b8a5ae2e3ecb52ce948c99015a0df1d6e7fe2e829ff"
     ],
     [
       "garden-book.mjs",
@@ -592,11 +620,11 @@ const generation = {
     ],
     [
       "high-ford.mjs",
-      "ff48069ca99c4a7ddb9903ac1fa7e6f3e67f736d55999f20a7207dd9079aa85e"
+      "9effd8a9984d9e0ba8d965c37ba0811d7e108c664b7724147aac69dee8923b74"
     ],
     [
       "index.html",
-      "d0e2019ac8fd098354f74a9bb8b78d6cef592e0c7b669f57e7cc2770112860a3"
+      "e16bbdc0ca89de4c285b8b737ff04f9f588fb84a3c26bcf8b902cff3697d2032"
     ],
     [
       "invitation.css",
@@ -676,7 +704,7 @@ const generation = {
     ],
     [
       "market-rate.mjs",
-      "b30dfe1b1acc851fd28e67b93cc4799456f48a30b143c1526124e055070a438d"
+      "4b32b47022ddfc89c8d2e8861cf72cb37772e4f6987d01e0bc24c8c70d33c84d"
     ],
     [
       "marsh-scene.mjs",
@@ -944,7 +972,7 @@ const generation = {
     ],
     [
       "valley.mjs",
-      "b1a8f87c86ba18523cd6af898ecdcd690651b010c9a1ef0f6c83256f2287e519"
+      "492f99c060559c7d22dbedd791ee7a62ace7d89bfcf20924acd6257af3036fb8"
     ],
     [
       "vendor/ink.mjs",

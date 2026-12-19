@@ -67,7 +67,7 @@ export function attachBatchPlanner({ audio, puff = '', farms, onPreferences, onB
       : d.baked > r.minimum ? `Everyone can eat, but that bakes more than needed. ${plural(r.minimum, 'batch', 'batches')} would be enough.`
       : `Smallest plan that feeds everyone: ${plural(r.extra, 'extra puff', 'extra puffs')} to put aside.`;
     const count = ` ${sum(d.plates)} on plates, ${aside} aside, ${tray} on the tray.`;
-    const done = over ? ' One plate has more than two.' : empty ? ` ${plural(empty, 'puff missing', 'puffs missing')}.`
+    const done = over ? ' One plate has more than two.' : empty ? ` ${plural(empty, 'space left on the plates', 'spaces left on the plates')}.`
       : tray ? ' Everyone has two. Move the extras aside.' : ' All shared!';
     return note + (d.guess === d.baked ? '' : prediction + 'Last bake · ') + head + plan + count + done;
   }

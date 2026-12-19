@@ -85,6 +85,10 @@ export function attachFirstPage(scene, round, farms, refresh, audio, serve, town
     celebrate.hidden = !canCelebrate(round.story);
     celebrate.textContent = done ? 'Replay celebration' : 'Celebrate';
     byId('page-ledger').hidden = byId('page-letter').hidden = !(done || inheritedLetter);
+    const act3 = byId('page-act3');
+    if (act3) act3.hidden = round.story?.acts?.III?.started !== true;
+    const page3 = byId('page-ways');
+    if (page3) page3.hidden = round.story?.acts?.III?.page !== true;
     for (const key of Object.keys(invitations)) {
       const b = byId('page-' + key);
       b.dataset.offered = String(given.includes(key));
@@ -97,6 +101,15 @@ export function attachFirstPage(scene, round, farms, refresh, audio, serve, town
   }
   function direction(at) {
     const story = round.story;
+    const river = story?.acts?.III;
+    if (river?.started) {
+      if (river.page) return 'Revisit Page 3 · The Ways';
+      if (river.ended) return 'Act III · Open Page 3';
+      if (river.offers?.length >= 3) return 'Act III · Send the boats';
+      const stops = {market: 'Lake ferry', seeds: 'Old marsh', route: 'Bramble’s gate', letters: 'Les Saules'};
+      const next = Object.keys(stops).find(id => !river.offers?.includes(id));
+      return 'Act III · Try ' + stops[next];
+    }
     if (at === 'storm') return 'Open parcel';
     if (at === 'drying') return 'Serve supper at the café';
     if (at === 'supper') return `Café · Serve table ${story.tables + 1}`;
@@ -122,7 +135,7 @@ export function attachFirstPage(scene, round, farms, refresh, audio, serve, town
     tag.setAttribute('aria-describedby', hint.id);
     const cover = at === 'map' ? 'map' : round.story?.parcel ? 'drying' : 'parcel';
     const tables = at === 'supper' || at === 'feast' ? round.story.tables : 0;
-    const mark = cover + tables;
+    const mark = cover + tables + (round.story?.acts?.III?.started ? 'river' : '');
     if (tag.dataset.cover === mark) return;
     tag.dataset.cover = mark;
 
@@ -141,6 +154,7 @@ export function attachFirstPage(scene, round, farms, refresh, audio, serve, town
     const title = document.createElement('strong');
     title.textContent = 'Story';
     tag.append(title);
+    if (round.story?.acts?.III?.started) destination = 'Beyond Willow Bridge';
     tag.setAttribute('aria-label', 'Story · ' + destination);
     tag.title = destination;
     barnLabel.textContent = label;
@@ -342,6 +356,12 @@ export function attachFirstPage(scene, round, farms, refresh, audio, serve, town
       if (inheritedAct2) {
         button(actions, 'Read Page 2', event => town.ending.open(event, 'ledger')).id = 'inherited-read-page2';
         button(actions, 'Open the letter', event => town.ending.open(event, 'letter')).id = 'inherited-open-letter';
+        if (round.story?.acts?.III?.started === true) {
+          button(actions, 'Act III · Beyond Willow Bridge', event => {
+            close();
+            void town.actThree?.open(event.currentTarget);
+          }).id = 'inherited-act3';
+        }
       }
       button(actions, pack.replay, () => show('storm')).id = 'inherited-replay';
       putAwayOrKeep();
@@ -438,6 +458,14 @@ export function attachFirstPage(scene, round, farms, refresh, audio, serve, town
         }).id = 'page-celebrate';
         button(actions, 'Page 2', event => town.ending.open(event, 'ledger')).id = 'page-ledger';
         button(actions, 'Nuria’s letter', event => town.ending.open(event, 'letter')).id = 'page-letter';
+        button(actions, 'Act III · Beyond Willow Bridge', event => {
+          close();
+          void town.actThree?.open(event.currentTarget);
+        }).id = 'page-act3';
+        button(actions, 'Page 3 · The Ways', event => {
+          close();
+          void town.actThree?.open(event.currentTarget, 'page3');
+        }).id = 'page-ways';
         updateOffers();
         putAwayOrKeep();
         break;
@@ -498,6 +526,7 @@ export function attachFirstPage(scene, round, farms, refresh, audio, serve, town
   }
   async function open(place) {
     if (dialog.open) return;
+    town.actThree?.cancelPending?.();
     const request = ++visit;
     scene.stopWalking();
     byId('header-buttons').querySelector('details').open = false;

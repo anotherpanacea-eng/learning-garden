@@ -1,0 +1,129 @@
+{
+  "title": "Act III · Beyond Willow Bridge",
+  "subtitle": "Where the towns meet across the water",
+  "question": "The question the town is carrying: What does upstream know?",
+  "opening": {
+    "short": [
+      "Vadoalto is a day’s walk upstream, by the high ford. Nobody has walked it in years. The old fence posts have faded ribbons on them."
+    ],
+    "longer": [
+      "Upstream is closer than it sounds. Vadoalto is a day’s walk by the high ford, or half a day by boat if the river is kind. Nobody in Willowbank has made the trip in years, and nobody can quite say why. “We just stopped,” says the miller. “People used to come and go all the time. When I was small.”",
+      "On the old fence posts along the river path there are ribbons, faded almost white, tied in neat, careful knots. Pip holds one next to the bow Bramble tied on the parcel. They’re the same knot."
+    ]
+  },
+  "chapters": {
+    "market": {
+      "title": "The floating market",
+      "place": "Lake ferry",
+      "short": [
+        "Trade apple baskets for reed bundles at Dot’s ferry. Can you patch the roof and save supper?"
+      ],
+      "longer": [
+        "One morning there are boats at the landing: flat, wide boats from Vadoalto, loaded with reed baskets, round loaves as big as cartwheels, and jars of dark honey.",
+        "The traders call out their wares in Spanish and English. “¡Pan, cestas, miel!” Bread, baskets, honey. Pip tries to trade one apple for one loaf. The baker from Vadoalto laughs so hard she has to sit down. “One of your apples,” she says, “for one of my loaves? We’ll need to talk about sizes.”"
+      ],
+      "offerLabel": "Offer this load",
+      "offeredLabel": "Load offered",
+      "kept": "Dot has your plan for the boat.",
+      "guide": "Put 3 apple baskets on the mat to trade for 2 reed bundles."
+    },
+    "seeds": {
+      "title": "The seed exchange",
+      "place": "Old marsh",
+      "short": [
+        "Vadoalto grows a tall reed that loves wet ground. Willowbank grows apples. Each wants what the other has."
+      ],
+      "longer": [
+        "Nuria comes down on one of the boats, carrying a bundle of tall green reeds taller than she is. “Carrizo,” she says. “Reed. We grow it by the river, where the ground is always wet. It’s good for baskets and roofs, and it doesn’t mind a flood.”",
+        "The orchard keeper looks at the reeds, then towards the low corner of her orchard, then back at the reeds. Vadoalto wants apple seedlings; their orchard was flattened in the storm. Willowbank wants reed for baskets and roofs. Everyone wants honey."
+      ],
+      "offerLabel": "Offer the seedling bundles",
+      "offeredLabel": "Seedling bundles offered",
+      "kept": "Nuria adds your packing plan to her list.",
+      "guide": "Nuria needs one bundle of four seedlings in each crate. How many crates should she take? Try packing the same order a different way."
+    },
+    "route": {
+      "title": "The route by the high ford",
+      "place": "Bramble’s gate",
+      "short": [
+        "Pip sets off for Vadoalto by the old path. At every fork, there’s a faded ribbon. Someone tied them to show the way."
+      ],
+      "longer": [
+        "The first letter to Vadoalto goes by land, by the old path through the high ford, because Dot says a courier should know the way and not just the river. Pip sets off with a map, a sandwich, and a parcel of seedlings.",
+        "At the first fork there’s a post with a faded ribbon on it. Blue, on the left. At the second, gold, on the right. “Bramble’s grandmother,” says Wick. “She marked the whole way.” Halfway there, the ribbons stop. A new path has been cut straight across the old one, and nobody tied anything to it."
+      ],
+      "offerLabel": "Offer my route plan",
+      "offeredLabel": "Route plan offered",
+      "kept": "Dot pins your plan beside the courier timetable.",
+      "guide": "Pip needs a crossing. Choose a path and a time for Dot to meet him. Where will the next courier need a ribbon?"
+    },
+    "letters": {
+      "title": "Letters up and down the river",
+      "place": "Les Saules & Vadoalto",
+      "short": [
+        "Letters go up the river to Nuria in Vadoalto and down the river to Léon in Les Saules. Some are in Spanish. Some are in French."
+      ],
+      "longer": [
+        "Once the path is open, letters start to travel. Nuria writes from upstream, half in Spanish and half in English, with drawings of her flood post in the margins. Then a letter arrives from the other direction: Léon, who keeps the ferry at Les Saules, where Willow Brook meets the big river. His letters are in French and English and always slightly damp.",
+        "“Willowbank is in the middle,” says Dot, sorting the post. “Everyone’s letters come through us.” She says it as if she’s just been given an important job. She has."
+      ],
+      "offerLabel": "Offer the river letters",
+      "offeredLabel": "River letters offered",
+      "kept": "Dot puts your draft in the postbag.",
+      "guide": "Dot needs a water height from upstream and yesterday’s weather from downstream. Which letter will you answer?"
+    }
+  },
+  "ending": {
+    "button": "Send the boats & seedlings",
+    "title": "Both Ways Across Willow Bridge",
+    "short": [
+      "Seedlings go up the river. Reeds and honey come down. Nuria comes to visit, and the third page comes free. She knows the handwriting."
+    ],
+    "longer": [
+      "A parcel of apple seedlings goes up the river path. A bundle of reeds and a jar of Vadoalto honey come back down. Nuria comes with them, to see the mill and the famous Willowbank flood post. She stands in front of it for a long time, reading the marks.",
+      "“Ours has marks like this,” she says. “Somebody taught me to read them.”",
+      "While she’s standing beside you by the stove, the third page slides free from the drying bundle."
+    ],
+    "seasons": {
+      "spring": "In spring the brook runs high and fast, and the boats glide home quicker than they came.",
+      "summer": "In summer Nuria swims in the millpond while the miller pretends not to see.",
+      "autumn": "In autumn the apple seedlings travel upstream just in time for planting.",
+      "winter": "In winter the boats stay moored against the ice, so Nuria walks home by the high ford, following the ribbons."
+    }
+  },
+  "page": {
+    "button": "Open Page 3",
+    "title": "Page 3 · The Ways",
+    "reveal": "Nuria looks down at the damp sheet and goes very still. “I know this writing,” she says.",
+    "readings": {
+      "short": {
+        "label": "Short",
+        "paragraphs": [
+          "A letter about the Ways: the paths between the river towns, and the paths the water takes. Nuria names the writer: Hollis."
+        ]
+      },
+      "longer": {
+        "label": "Longer",
+        "paragraphs": [
+          "The page is a letter. It says there are three Ways between Willowbank and the towns upstream: the river path, the bridge road and the high ford. Then it says there are other ways too: “the water’s ways, which are where it goes when there is too much of it.”",
+          "Nuria puts her paw on the signature, a long thin H. “That’s Hollis,” she says. “Hollis taught me to read our flood post. Then they went to live by the sea.”"
+        ]
+      },
+      "original": {
+        "label": "Water-stained original",
+        "quote": "There are three Ways between Willowbank and Vadoalto: the river path, the bridge road and the high ford. Keep them open, even in winter, even when nobody seems to need them. Someone always does. There are also the water’s ways, which are where it goes when there is too much of it. Those need keeping too. A town that closes them [smudged] finds out where the water goes instead. H.",
+        "after": "“Hollis taught me,” says Nuria. “Every spring they came up the river path to check our post. Then one year they said their legs wanted the seaside, and they went. They never said they were the Keeper of anything.”"
+      }
+    },
+    "note": "Hollis was the Keeper. To be continued…"
+  },
+  "ui": {
+    "count": "{n} of 3 chapters offered to open the exchange.",
+    "ready": "Three chapters are ready. Send the boats and seedlings across Willow Bridge whenever you like.",
+    "sent": "The boats and seedlings have crossed both ways. Open Page 3 whenever you’re ready.",
+    "opened": "Page 3 is open. You can still bring a fourth chapter or replay any place any time.",
+    "backToKeeper": "Back to the Keeper’s Pages",
+    "close": "Close",
+    "offerDisabledHint": "Start Act III from Nuria’s upstream letter when you want to gather offers here. Playing here always works on any farm."
+  }
+}

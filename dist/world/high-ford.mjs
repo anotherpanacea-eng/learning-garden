@@ -154,5 +154,13 @@ export function attachHighFord(scene) {
     dialog.showModal();
     render();
   };
-  return {enter, close};
+  // This is a separate walk. Neither the mark nor a completed walk is an offer.
+  function courier() {
+    if (dialog.open) return;
+    state = {...start(), at: 2, home: true, mark: 'guide'};
+    overhead = false;
+    dialog.showModal();
+    render();
+  }
+  return {enter, close, courier};
 }

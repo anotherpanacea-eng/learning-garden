@@ -1,9 +1,8 @@
 import {choices, example, move, opening, rate, tally} from './market-rate-core.mjs';
 import {stamp} from './paint.mjs';
 
-// Reuse this same opener for the chapter. Only an explicit story action in
-// that future caller should ever offer a draft. The visit itself never saves.
-export function attachFloatingMarket(scene, round, audio, onHandback) {
+// Both entrances open a fresh mat. Only the explicit offer can change a story.
+export function attachFloatingMarket(scene, round, audio, onHandback, chapter) {
   const panel = document.createElement('dialog');
   panel.id = 'boats';
   panel.setAttribute('aria-labelledby', 'boats-title');
@@ -17,6 +16,7 @@ export function attachFloatingMarket(scene, round, audio, onHandback) {
     <div id="boats-game" hidden>
       <div id="boats-guide"><span id="boats-pip"></span><div><p id="boats-intro"></p><b id="boats-rate"></b></div></div>
       <p id="boats-need"></p>
+      <p id="boats-call" hidden><span lang="es-ES">¡Pan, cestas, miel!</span> Bread, baskets, honey.</p>
       <div id="boats-board">
         <div><b id="boats-bank"></b><div id="boats-apples" aria-hidden="true"></div></div>
         <div><b>Trade mat</b><div id="boats-slots" aria-hidden="true"></div></div>
@@ -40,6 +40,10 @@ export function attachFloatingMarket(scene, round, audio, onHandback) {
         <button data-move="later">Decide later</button>
         <button data-move="fresh">Fresh market day</button>
       </div>
+      <div id="boats-story" class="boats-row" hidden>
+        <button id="act3-market-offer" disabled>Offer this load</button>
+        <span id="boats-kept" role="status"></span>
+      </div>
       <p id="boats-tip" role="status"></p>
       <div class="boats-row" id="boats-help">
         <button id="boats-hint">A hint</button>
@@ -54,7 +58,10 @@ export function attachFloatingMarket(scene, round, audio, onHandback) {
   const el = name => panel.querySelector('#boats-' + name);
   const control = name => panel.querySelector('[data-move="' + name + '"]');
   el('pip').append(stamp(scene, 'fox', '🦊'));
-  let copy, visit, hint, demo, turn = 0;
+  let copy, visit, hint, demo, opener, turn = 0;
+  const offer = panel.querySelector('#act3-market-offer');
+  const started = () => round.story?.acts?.III?.started === true;
+  const hasDraft = () => visit.mat.mat > 0 || visit.mat.lots > 0;
   const steps = example();
   const plural = (n, unit) => n + ' ' + unit + (n === 1 ? '' : 's');
 
@@ -82,6 +89,11 @@ export function attachFloatingMarket(scene, round, audio, onHandback) {
       visit.day === 'fresh' ? 'Fresh market day' : 'Floating market';
     el('intro').hidden = showing || visit.day !== 'opening' || totals.baskets !== 9 || waiting !== 9;
     el('need').hidden = showing || visit.day !== 'opening';
+    const offered = round.story?.acts?.III?.offers?.includes('market');
+    el('call').hidden = el('story').hidden = showing || !started();
+    offer.disabled = showing || !started() || !hasDraft();
+    offer.textContent = offered ? 'Load offered' : 'Offer this load';
+    el('kept').textContent = offered ? 'Dot has your plan for the boat.' : '';
     const parked = !showing && visit.parked;
     el('bank').textContent = mat.bank + (parked ? ' in the skiff' : ' on the bank');
     el('apples').classList.toggle('skiff', parked);
@@ -115,6 +127,10 @@ export function attachFloatingMarket(scene, round, audio, onHandback) {
   panel.addEventListener('click', e => {
     const btn = e.target.closest('button');
     if (!btn || !panel.open || !visit || btn.disabled) return;
+    if (btn === offer) {
+      if (started() && demo === null && hasDraft()) chapter.offer();
+      return render();
+    }
     if (btn === el('hear')) {
       const text = ['intro', 'rate', 'need', 'bank', 'tally', 'note', 'tip'].map(el)
         .filter(line => !line.hidden && line.textContent).map(line => line.textContent);
@@ -155,7 +171,8 @@ export function attachFloatingMarket(scene, round, audio, onHandback) {
     const token = ++turn;
     scene.stopWalking();
     audio.stopHearing();
-    event?.currentTarget?.focus({preventScroll: true});
+    opener = event;
+    opener?.focus({preventScroll: true});
     el('hear').disabled = el('game').hidden = true;
     el('wait').textContent = 'Tying up the boat…';
     el('title').textContent = 'Floating market';
@@ -182,13 +199,18 @@ export function attachFloatingMarket(scene, round, audio, onHandback) {
     }
   }
 
-  function close() {
+  function close(restore = true) {
     ++turn;
     visit = null;
-    if (panel.open) { audio.stopHearing(); panel.close(); }
+    if (panel.open) {
+      audio.stopHearing();
+      panel.close();
+      if (restore) chapter.restore(opener);
+    }
+    opener = null;
   }
   el('leave').onclick = close;
   panel.addEventListener('cancel', e => { e.preventDefault(); close(); });
   panel.addEventListener('keydown', e => { if (e.key === 'Enter' && e.repeat) e.preventDefault(); });
-  return {open, close};
+  return {open, close, active: () => panel.open};
 }
