@@ -1,0 +1,321 @@
+{
+  "order": "TOPIC-TRIAGE-w08-m4",
+  "fleet": "LG-103",
+  "pins": {
+    "main": "97e1a0ce87b039a7d97110b8d0218e3658389365",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "review": "Neon High LG-103 Wave 8 Mathematics triage pass (revised after Codex Astra 6.3 review). Candidate homes only. Live /world/ fit verified against main (97e1a0ce); upstream Marble title/description mismatches flagged; hard chains traced across main and Waves 4-7.",
+  "fit": "0 close reuse, 0 partial fit, 18 unassigned. Family is an authoring suggestion.",
+  "open_questions": [
+    "All 18 topics in w08-m4 (15 Multiplication & Division + 3 Number Representation & Place Value) are unassigned in /world/ at 97e1a0ce.",
+    "Upstream Marble title/description mismatches flagged for awareness: mt_ZOJ6EbdPOb (\"Understanding fractions\") covers scaling by simple fractions and simple rates; mt_SoDP1fSQEB (\"Decimal place value\") covers multiplying decimals by whole numbers; mt_vmW2cb5c7A covers mental mixed-operation calculations (not ratio); mt_X5cypSGoGU covers order of operations BIDMAS/BODMAS (not ratio); mt_hCVPYlF-7Y (\"Square and cube numbers\") covers integer powers and real roots.",
+    "Most topics in w08-m4 span upper-elementary through middle-school arithmetic and number theory (primes, HCF/LCM, long multiplication, BIDMAS, signed multiplication, powers/roots, standard form, irrational numbers) and belong in Act IV-VI Library #numbers packs."
+  ],
+  "rows": [
+    {
+      "topic_id": "mt_isojCL9yy-",
+      "name": "Multiplying by Tens",
+      "place": null,
+      "character": "Bobbin",
+      "family": "M2-III",
+      "fit": 0,
+      "hard": [
+        "mt_WX30dzi4dt"
+      ],
+      "soft": [
+        "mt_aPBzD28_mT"
+      ],
+      "action": "No suitable walking-world player action: no stop multiplies one-digit whole numbers by multiples of 10 (10-90) using place value and properties.",
+      "reuse": "Unassigned. Multiplying by multiples of 10 is absent in /world/ (hard prerequisite mt_WX30dzi4dt is unassigned).",
+      "source": "dist/world/orchard.mjs, dist/world/loft-core.mjs, dist/world/supper-core.mjs, dist/world/birthday.mjs, dist/world/jug-core.mjs, dist/world/valley.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could packing 6 crates of 40 apples each connect 6 x 4 = 24 directly to 6 x 40 = 240?"
+    },
+    {
+      "topic_id": "mt_8A3pZNOp7Z",
+      "name": "Mental multiplication and division (age 9+)",
+      "place": null,
+      "character": "Bobbin",
+      "family": "M2-IV",
+      "fit": 0,
+      "hard": [
+        "mt_pjfmCMMPjO"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop practices mental multiplication and division using derived facts and place-value adjustments.",
+      "reuse": "Unassigned. Mental multiplication/division strategies belong in Act IV Library #numbers (hard prerequisite mt_pjfmCMMPjO is unassigned).",
+      "source": "dist/world/orchard.mjs, dist/world/loft-core.mjs, dist/world/supper-core.mjs, dist/world/birthday.mjs, dist/world/jug-core.mjs, dist/world/valley.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could a quick ferry-cargo mental check use halving/doubling and place-value shifts?"
+    },
+    {
+      "topic_id": "mt_y1XCVsIelg",
+      "name": "Prime numbers",
+      "place": null,
+      "character": "Lucie and Bobbin",
+      "family": "M2-IV",
+      "fit": 0,
+      "hard": [
+        "mt_FHIAv6dfhU"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop defines prime, composite, and prime-factor vocabulary or tests primality up to 100.",
+      "reuse": "Unassigned. Prime and composite numbers belong in Act IV Library #numbers (hard prerequisite mt_FHIAv6dfhU is unassigned).",
+      "source": "dist/world/orchard.mjs, dist/world/loft-core.mjs, dist/world/supper-core.mjs, dist/world/birthday.mjs, dist/world/jug-core.mjs, dist/world/valley.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could a bakery-tray rectangle puzzle ask which puff counts from 2 to 30 cannot form a rectangle with both dimensions greater than 1?"
+    },
+    {
+      "topic_id": "mt_gxCIASSezX",
+      "name": "Square and cube numbers",
+      "place": null,
+      "character": "Bobbin",
+      "family": "M2-IV",
+      "fit": 0,
+      "hard": [
+        "mt_K5jM7vlVhA"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop models square numbers, cube numbers, or exponent notation (^2, ^3).",
+      "reuse": "Unassigned. Square and cube numbers belong in Act IV Library #numbers (hard prerequisite mt_K5jM7vlVhA is unassigned).",
+      "source": "dist/world/orchard.mjs, dist/world/loft-core.mjs, dist/world/supper-core.mjs, dist/world/birthday.mjs, dist/world/jug-core.mjs, dist/world/valley.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could square courtyard tile grids and cubic wooden crate stacks introduce squared and cubed notation visually?"
+    },
+    {
+      "topic_id": "mt_0Wg5F97osg",
+      "name": "Factors, multiples, and primes (age 9+)",
+      "place": null,
+      "character": "Bobbin and Lucie",
+      "family": "M2-IV",
+      "fit": 0,
+      "hard": [
+        "mt_FHIAv6dfhU",
+        "mt_gxCIASSezX"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop solves multiplication/division problems combining factors, multiples, squares, and cubes.",
+      "reuse": "Unassigned. Factor/multiple/square/cube problem-solving belongs in Act IV-V Library #numbers (hard prerequisites mt_FHIAv6dfhU and mt_gxCIASSezX are unassigned).",
+      "source": "dist/world/orchard.mjs, dist/world/loft-core.mjs, dist/world/supper-core.mjs, dist/world/birthday.mjs, dist/world/jug-core.mjs, dist/world/valley.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Should combined factor/square/cube puzzles live in an Act IV-V Library number-workshop room?"
+    },
+    {
+      "topic_id": "mt_ZOJ6EbdPOb",
+      "name": "Understanding fractions",
+      "place": null,
+      "character": "Ember and Bobbin",
+      "family": "M2-IV",
+      "fit": 0,
+      "hard": [
+        "mt_6-j1NO2ZUH"
+      ],
+      "soft": [
+        "mt_3y7xKP9MjU"
+      ],
+      "action": "No suitable walking-world player action: Marble’s pinned description covers scaling by simple fractions and simple rate problems; birthday.mjs scales whole recipes by integer multiples (x2, x3) rather than scaling by fractions or solving general rate problems.",
+      "reuse": "Unassigned. Fraction scaling and simple rate problems belong in Act IV Library #numbers / floating-market ratio work (hard prerequisite mt_6-j1NO2ZUH is unassigned).",
+      "source": "dist/world/orchard.mjs, dist/world/loft-core.mjs, dist/world/supper-core.mjs, dist/world/birthday.mjs, dist/world/jug-core.mjs, dist/world/valley.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could scaling a recipe to 1/2 or 3/4 of a batch at the cafe connect directly to floating-market rate reasoning?"
+    },
+    {
+      "topic_id": "mt_FvEq4heNBx",
+      "name": "Dividing by two-digit numbers",
+      "place": null,
+      "character": "Bobbin",
+      "family": "M2-V",
+      "fit": 0,
+      "hard": [
+        "mt_MCu_SNg_OW"
+      ],
+      "soft": [
+        "mt_WsM4EmdOLe"
+      ],
+      "action": "No suitable walking-world player action: no stop divides up to 4-digit numbers by two-digit divisors using short division and contextual remainder interpretation.",
+      "reuse": "Unassigned. Two-digit division with remainder interpretation fits Act V Library #numbers (hard prerequisite mt_MCu_SNg_OW is unassigned).",
+      "source": "dist/world/orchard.mjs, dist/world/loft-core.mjs, dist/world/supper-core.mjs, dist/world/birthday.mjs, dist/world/jug-core.mjs, dist/world/valley.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could packing 1,250 apples into 24-apple crates highlight when remainders round up, drop, or become fractions?"
+    },
+    {
+      "topic_id": "mt_ilPrU0cbtT",
+      "name": "Estimation to check answers to calculations",
+      "place": null,
+      "character": "Bobbin",
+      "family": "M2-V",
+      "fit": 0,
+      "hard": [
+        "mt_G3sVFQNCme"
+      ],
+      "soft": [
+        "mt__casygEB85"
+      ],
+      "action": "No suitable walking-world player action: no stop uses multiplication/division estimation to check answers and judge contextual accuracy.",
+      "reuse": "Unassigned. Estimation checks for calculations belong in Act V Library #numbers (hard prerequisite mt_G3sVFQNCme is unassigned).",
+      "source": "dist/world/orchard.mjs, dist/world/loft-core.mjs, dist/world/supper-core.mjs, dist/world/birthday.mjs, dist/world/jug-core.mjs, dist/world/valley.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could checking whether an estimated ferry-fuel bill catches a misplaced digit reinforce estimation checks?"
+    },
+    {
+      "topic_id": "mt_XLP1IM3Qbb",
+      "name": "Long multiplication (age 10+)",
+      "place": null,
+      "character": "Bobbin",
+      "family": "M2-V",
+      "fit": 0,
+      "hard": [
+        "mt_q9EaJc2FP8"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop practices formal multi-digit long multiplication (up to 4 digits by 2 digits).",
+      "reuse": "Unassigned. Formal long multiplication belongs in Act V Library #numbers (hard prerequisite mt_q9EaJc2FP8 is unassigned).",
+      "source": "dist/world/orchard.mjs, dist/world/loft-core.mjs, dist/world/supper-core.mjs, dist/world/birthday.mjs, dist/world/jug-core.mjs, dist/world/valley.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Should multi-digit long multiplication stay in a dedicated Library #numbers ledger rather than a roadside scene?"
+    },
+    {
+      "topic_id": "mt_SoDP1fSQEB",
+      "name": "Decimal place value",
+      "place": null,
+      "character": "Bobbin and Ember",
+      "family": "M2-V",
+      "fit": 0,
+      "hard": [
+        "mt_XLP1IM3Qbb",
+        "mt_wPgpMJ0-PA"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: Marble’s pinned description covers multiplying decimals with up to two decimal places by whole numbers (e.g. 3.47 x 6); no stop multiplies decimals.",
+      "reuse": "Unassigned. Multiplying decimals by whole numbers fits Act V Library #numbers (hard prerequisites mt_XLP1IM3Qbb and mt_wPgpMJ0-PA are unassigned).",
+      "source": "dist/world/orchard.mjs, dist/world/loft-core.mjs, dist/world/supper-core.mjs, dist/world/birthday.mjs, dist/world/jug-core.mjs, dist/world/valley.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could pricing 6 ribbon lengths at $2.45 each anchor decimal-by-whole-number multiplication in Act V?"
+    },
+    {
+      "topic_id": "mt_vmW2cb5c7A",
+      "name": "Ratio (age 10+)",
+      "place": null,
+      "character": "Bobbin",
+      "family": "M2-V",
+      "fit": 0,
+      "hard": [
+        "mt_MWXPiaTnEu"
+      ],
+      "soft": [
+        "mt_XLP1IM3Qbb"
+      ],
+      "action": "No suitable walking-world player action: Marble’s pinned description covers mental mixed-operation calculations with large numbers using partitioning and compensation; no stop exercises this.",
+      "reuse": "Unassigned. Mental mixed-operation strategies belong in Act V Library #numbers (hard prerequisite mt_MWXPiaTnEu is unassigned).",
+      "source": "dist/world/orchard.mjs, dist/world/loft-core.mjs, dist/world/supper-core.mjs, dist/world/birthday.mjs, dist/world/jug-core.mjs, dist/world/valley.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Should mental partitioning and compensation challenges sit inside an Act V Library fluency deck?"
+    },
+    {
+      "topic_id": "mt_QU5R7Aajy9",
+      "name": "Rounding Answers",
+      "place": null,
+      "character": "Bobbin and Lucie",
+      "family": "M2-V",
+      "fit": 0,
+      "hard": [
+        "mt__casygEB85",
+        "mt_lU-2aTRB9f"
+      ],
+      "soft": [
+        "mt_ilPrU0cbtT"
+      ],
+      "action": "No suitable walking-world player action: no stop solves calculation problems requiring answers rounded to specified degrees of accuracy.",
+      "reuse": "Unassigned. Contextual accuracy rounding belongs in Act V Library #numbers (hard prerequisites mt__casygEB85 and mt_lU-2aTRB9f are unassigned).",
+      "source": "dist/world/orchard.mjs, dist/world/loft-core.mjs, dist/world/supper-core.mjs, dist/world/birthday.mjs, dist/world/jug-core.mjs, dist/world/valley.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could Act V science and expedition tables ask players to round computed averages to one or two decimal places?"
+    },
+    {
+      "topic_id": "mt_xhoOWnhtHq",
+      "name": "Factors, multiples, and primes (age 11+)",
+      "place": null,
+      "character": "Lucie and Bobbin",
+      "family": "M2-VI",
+      "fit": 0,
+      "hard": [
+        "mt_FHIAv6dfhU"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop teaches prime factorization trees, product notation, HCF/GCF, LCM, or unique factorization.",
+      "reuse": "Unassigned. Prime factorization and GCF/LCM belong in Act V-VI Library #numbers (hard prerequisite mt_FHIAv6dfhU is unassigned).",
+      "source": "dist/world/orchard.mjs, dist/world/loft-core.mjs, dist/world/supper-core.mjs, dist/world/birthday.mjs, dist/world/jug-core.mjs, dist/world/valley.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could an Act V-VI clockwork-gear puzzle show how LCM predicts when two geared wheels align again?"
+    },
+    {
+      "topic_id": "mt_X5cypSGoGU",
+      "name": "Ratio (age 11+)",
+      "place": null,
+      "character": "Bobbin and Lucie",
+      "family": "M2-VI",
+      "fit": 0,
+      "hard": [
+        "mt_jHgRQ4hR0g"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: Marble’s pinned description covers conventional order of operations (brackets/parentheses, powers, roots, reciprocals); no stop teaches order of operations.",
+      "reuse": "Unassigned. Order-of-operations evaluation belongs in Act V-VI Library #numbers (hard prerequisite mt_jHgRQ4hR0g is unassigned; note US PEMDAS vs. UK BIDMAS/BODMAS naming).",
+      "source": "dist/world/orchard.mjs, dist/world/loft-core.mjs, dist/world/supper-core.mjs, dist/world/birthday.mjs, dist/world/jug-core.mjs, dist/world/valley.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Should Willowbank teach the mathematical hierarchy with parentheses/exponents phrasing rather than relying on region-specific BIDMAS/BODMAS or PEMDAS acronyms?"
+    },
+    {
+      "topic_id": "mt_rxInpOQ74w",
+      "name": "Sign Rules for Multiplication",
+      "place": null,
+      "character": "Bobbin and Lucie",
+      "family": "M2-VI",
+      "fit": 0,
+      "hard": [
+        "mt_9QzSnn8m80"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop teaches multiplying and dividing positive and negative integers and rational numbers.",
+      "reuse": "Unassigned. Signed multiplication and division belong in Act VI Library #numbers (hard prerequisite mt_9QzSnn8m80 is unassigned).",
+      "source": "dist/world/orchard.mjs, dist/world/loft-core.mjs, dist/world/supper-core.mjs, dist/world/birthday.mjs, dist/world/jug-core.mjs, dist/world/valley.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Should signed-number multiplication and division live in an Act VI Library algebra-prep module?"
+    },
+    {
+      "topic_id": "mt_hCVPYlF-7Y",
+      "name": "Square and cube numbers",
+      "place": null,
+      "character": "Lucie and Bobbin",
+      "family": "M1-V",
+      "fit": 0,
+      "hard": [
+        "mt_X5cypSGoGU"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: Marble’s pinned description covers integer powers and real roots (powers of 2, 3, 4, 5 and exact roots vs. decimal approximations); no stop covers roots or higher powers.",
+      "reuse": "Unassigned. Integer powers and real roots belong in Act VI Library #numbers (hard prerequisite mt_X5cypSGoGU is unassigned). Treat the early encounter as exposure only. Build a square or cube from equal rows first. Check the unusual ratio dependency before asking for independent use of powers. Check the full hard chain before independent use (planned through Act VI).",
+      "source": "dist/world/orchard.mjs, dist/world/loft-core.mjs, dist/world/supper-core.mjs, dist/world/birthday.mjs, dist/world/jug-core.mjs, dist/world/valley.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Should powers and exact vs. approximate roots pair with Act VI geometry/Pythagorean Library packs?"
+    },
+    {
+      "topic_id": "mt_bO-njVOige",
+      "name": "Powers of Ten Notation",
+      "place": null,
+      "character": "Lucie",
+      "family": "M1-VI",
+      "fit": 0,
+      "hard": [
+        "mt_hCVPYlF-7Y"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop converts or compares numbers in scientific/standard form (A x 10^n, 1 <= A < 10).",
+      "reuse": "Unassigned. Scientific notation / standard form belongs in Act VI Library #numbers / space-scale astronomy packs (hard prerequisite mt_hCVPYlF-7Y is unassigned).",
+      "source": "dist/world/orchard.mjs, dist/world/loft-core.mjs, dist/world/supper-core.mjs, dist/world/birthday.mjs, dist/world/jug-core.mjs, dist/world/valley.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could Act VI space-and-microscope cards use scientific notation to compare planet distances and cell widths?"
+    },
+    {
+      "topic_id": "mt_b4lbTOJYwI",
+      "name": "Number Sets & Infinity",
+      "place": null,
+      "character": "Lucie",
+      "family": "M1-VI",
+      "fit": 0,
+      "hard": [
+        "mt_SBkTGjiZjZ",
+        "mt_hCVPYlF-7Y"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop contrasts infinite number sets (integers, rationals, reals) or distinguishes rational from irrational numbers on a number line.",
+      "reuse": "Unassigned. Number sets and irrational numbers belong in Act VI Library #numbers (hard prerequisites mt_SBkTGjiZjZ and mt_hCVPYlF-7Y are unassigned).",
+      "source": "dist/world/orchard.mjs, dist/world/loft-core.mjs, dist/world/supper-core.mjs, dist/world/birthday.mjs, dist/world/jug-core.mjs, dist/world/valley.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Should rational vs. irrational numbers pair with diagonal square lengths (sqrt(2)) and circle ratios (pi) in Act VI?"
+    }
+  ]
+}
