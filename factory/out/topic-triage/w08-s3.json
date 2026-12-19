@@ -1,0 +1,335 @@
+{
+  "order": "TOPIC-TRIAGE-w08-s3",
+  "fleet": "LG-103",
+  "pins": {
+    "main": "97e1a0ce87b039a7d97110b8d0218e3658389365",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "review": "Neon High LG-103 Wave 8 Science triage pass (revised after Codex Astra 6.3 review). Candidate homes only. World fit, chemical/thermal/electrical safety gates, oral human-listener bounds, and upstream Marble title mismatches kept explicit; hard chains traced against main (97e1a0ce) and open draft PRs #738-#745.",
+  "fit": "0 close reuse, 0 partial fit, 17 unassigned. Family is an authoring suggestion.",
+  "open_questions": [
+    "All 17 Scientific Inquiry (S1) topics in w08-s3 are unassigned in /world/ at 97e1a0ce: Garden Book on main reads pre-recorded sparrow tables without hypothesis revision, alternative explanations, correlation-vs-causation tests, variable control, or statistical graphing; reed.mjs:55-56 notes an unknown cause in feedback without player-driven inquiry.",
+    "Upstream Marble title/description mismatch flagged: mt_rDjtmDogJr is titled \"Classifying living things\" (with an age qualifier in Marble) while its description covers recording complex data in scientific diagrams, classification keys, tables, scatter graphs, bar graphs, and line graphs.",
+    "Oral science reporting (mt_nyPMkeHlVJ) requires a human listener, and full investigation risk assessment (mt_Ae56umVlTT) should reinforce safe lab/field boundaries before any hands-on task."
+  ],
+  "rows": [
+    {
+      "topic_id": "mt_obF-6VYRya",
+      "name": "Changing Your Mind with Evidence",
+      "place": null,
+      "character": "Dot",
+      "family": "S1-II",
+      "fit": 0,
+      "hard": [
+        "mt_Hw70LI5xza"
+      ],
+      "soft": [
+        "mt_TDUpy57QVM"
+      ],
+      "action": "No suitable walking-world player action: no stop in /world/ asks the player to state a prediction and revise their belief when surprising evidence contradicts it.",
+      "reuse": "Unassigned in /world/. Revising predictions from surprising evidence is absent in /world/ (hard prerequisite mt_Hw70LI5xza holds Library references at #living/plants, #science/rain, #workshop/fair, #science/evidence, and #post/lost-and-found).",
+      "source": "dist/world/valley.mjs, dist/world/content/valley.json, dist/world/garden-book.mjs, dist/world/regatta.mjs, dist/world/reed.mjs, dist/world/mill.mjs, dist/plant-study-ui.mjs, dist/design-table-content.mjs, dist/field-notebook-ui.mjs, dist/fair-test-ui.mjs, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could an Act II-III farm or marsh investigation invite players to update their first guess when a new observation breaks it?"
+    },
+    {
+      "topic_id": "mt_QrVF5n7vci",
+      "name": "Could there be another explanation?",
+      "place": null,
+      "character": "Dot and Lucie",
+      "family": "S1-III",
+      "fit": 0,
+      "hard": [
+        "mt_obF-6VYRya"
+      ],
+      "soft": [
+        "mt_Y6P9y1Rz-u"
+      ],
+      "action": "No suitable walking-world player action: reed.mjs:55-56 mentions an unknown cause in feedback without asking the player to generate and compare competing explanations for the same observation.",
+      "reuse": "Unassigned. Seeking alternative explanations is absent in /world/ (hard prerequisite mt_obF-6VYRya is unassigned).",
+      "source": "dist/world/valley.mjs, dist/world/content/valley.json, dist/world/garden-book.mjs, dist/world/regatta.mjs, dist/world/reed.mjs, dist/world/mill.mjs, dist/plant-study-ui.mjs, dist/design-table-content.mjs, dist/field-notebook-ui.mjs, dist/fair-test-ui.mjs, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could Old marsh’s dropped water level invite players to list two rival causes (dry weather vs. upstream beaver dam) and test between them?"
+    },
+    {
+      "topic_id": "mt_HveO1bOXpJ",
+      "name": "Comparing Possible Solutions",
+      "place": null,
+      "character": "Bobbin",
+      "family": "S1-III",
+      "fit": 0,
+      "hard": [
+        "mt_Z5-fSCOBep"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop generates and compares multiple candidate design solutions against explicit criteria and constraints.",
+      "reuse": "Unassigned in /world/. Comparing multiple candidate solutions is absent in /world/ (hard prerequisite mt_Z5-fSCOBep holds a Library scoped-practice reference at #workshop/design).",
+      "source": "dist/world/valley.mjs, dist/world/content/valley.json, dist/world/garden-book.mjs, dist/world/regatta.mjs, dist/world/reed.mjs, dist/world/mill.mjs, dist/plant-study-ui.mjs, dist/design-table-content.mjs, dist/field-notebook-ui.mjs, dist/fair-test-ui.mjs, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could Brook mill’s bridge-repair table score three competing designs against strength, cost, and build-time constraints?"
+    },
+    {
+      "topic_id": "mt_X0Tr8IYaEd",
+      "name": "Correlation vs Causation",
+      "place": null,
+      "character": "Dot and Lucie",
+      "family": "S1-IV",
+      "fit": 0,
+      "hard": [
+        "mt_QrVF5n7vci"
+      ],
+      "soft": [
+        "mt_hbe_kdE_7C"
+      ],
+      "action": "No suitable walking-world player action: no stop contrasts two variables that move together (correlation) against actual causal mechanisms.",
+      "reuse": "Unassigned. Correlation vs. causation reasoning fits Act IV data/journalism cards (hard prerequisite mt_QrVF5n7vci is unassigned).",
+      "source": "dist/world/valley.mjs, dist/world/content/valley.json, dist/world/garden-book.mjs, dist/world/regatta.mjs, dist/world/reed.mjs, dist/world/mill.mjs, dist/plant-study-ui.mjs, dist/design-table-content.mjs, dist/field-notebook-ui.mjs, dist/fair-test-ui.mjs, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could an Act IV valley almanac puzzle contrast ice-cream sales and sunburns (shared summer cause) to expose correlation without causation?"
+    },
+    {
+      "topic_id": "mt_eoPcc4nrBE",
+      "name": "Fair testing (age 8+)",
+      "place": null,
+      "character": "Bobbin",
+      "family": "S1-III",
+      "fit": 0,
+      "hard": [
+        "mt_HveO1bOXpJ"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop plans controlled prototype fair tests specifically looking for failure points to guide redesign.",
+      "reuse": "Unassigned. Prototype fair testing and failure-point diagnosis are absent in /world/ (hard prerequisite mt_HveO1bOXpJ is unassigned).",
+      "source": "dist/world/valley.mjs, dist/world/content/valley.json, dist/world/garden-book.mjs, dist/world/regatta.mjs, dist/world/reed.mjs, dist/world/mill.mjs, dist/plant-study-ui.mjs, dist/design-table-content.mjs, dist/field-notebook-ui.mjs, dist/fair-test-ui.mjs, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could testing a model ferry hull or rain shelter under heavier loads pinpoint which joint fails first for redesign?"
+    },
+    {
+      "topic_id": "mt_Psun-u_lPf",
+      "name": "Accurate Measurement",
+      "place": null,
+      "character": "Dot and Bobbin",
+      "family": "S1-IV",
+      "fit": 0,
+      "hard": [
+        "mt_nUnowllzaN"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop takes precise repeat readings across scientific instruments to check measurement consistency.",
+      "reuse": "Unassigned. Accurate repeat instrument measurement belongs in Act IV science labs (hard prerequisite mt_nUnowllzaN is unassigned).",
+      "source": "dist/world/valley.mjs, dist/world/content/valley.json, dist/world/garden-book.mjs, dist/world/regatta.mjs, dist/world/reed.mjs, dist/world/mill.mjs, dist/plant-study-ui.mjs, dist/design-table-content.mjs, dist/field-notebook-ui.mjs, dist/fair-test-ui.mjs, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could an Act IV weather-station log take three repeat rainfall or timing readings and spot an outlier?"
+    },
+    {
+      "topic_id": "mt_rDjtmDogJr",
+      "name": "Classifying living things (age 9+)",
+      "place": null,
+      "character": "Dot",
+      "family": "S1-IV",
+      "fit": 0,
+      "hard": [
+        "mt_7IFpDVNsmt"
+      ],
+      "soft": [
+        "mt_ChjMU2GDJa"
+      ],
+      "action": "No suitable walking-world player action: Marble’s pinned description covers recording complex data in diagrams, classification keys, tables, scatter graphs, bar graphs, and line graphs; garden-book.mjs:103-118 lets players switch observation schedules and compare resulting maxima without constructing scientific graphs or recording formats.",
+      "reuse": "Unassigned in /world/. Multi-format scientific data recording is absent in /world/ (hard prerequisite mt_7IFpDVNsmt holds Library scoped-practice references at #living/notebook and #living/notebook/rain; note Marble’s title mismatches its data-graphing description).",
+      "source": "dist/world/valley.mjs, dist/world/content/valley.json, dist/world/garden-book.mjs, dist/world/regatta.mjs, dist/world/reed.mjs, dist/world/mill.mjs, dist/plant-study-ui.mjs, dist/design-table-content.mjs, dist/field-notebook-ui.mjs, dist/fair-test-ui.mjs, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could Dot’s Act IV field atlas let players choose whether a dataset belongs in a bar chart, line graph, scatter plot, or branching key?"
+    },
+    {
+      "topic_id": "mt_ArVBEpMAPk",
+      "name": "Controlling variables",
+      "place": null,
+      "character": "Dot and Bobbin",
+      "family": "S1-IV",
+      "fit": 0,
+      "hard": [
+        "mt_eoPcc4nrBE",
+        "mt_qgb76wHN2X"
+      ],
+      "soft": [
+        "mt_CVywzrjT_c",
+        "mt_QR3vxbN1o4",
+        "mt_q7zxOloj_L"
+      ],
+      "action": "No suitable walking-world player action: no stop plans varied scientific inquiry types (observation over time, pattern-seeking, fair testing) while controlling variables.",
+      "reuse": "Unassigned in /world/. Inquiry planning and variable control are absent in /world/ (hard prerequisite mt_eoPcc4nrBE is unassigned; mt_qgb76wHN2X holds Library scoped-practice references at #workshop, #living/plants, #science/rain, and #workshop/fair).",
+      "source": "dist/world/valley.mjs, dist/world/content/valley.json, dist/world/garden-book.mjs, dist/world/regatta.mjs, dist/world/reed.mjs, dist/world/mill.mjs, dist/plant-study-ui.mjs, dist/design-table-content.mjs, dist/field-notebook-ui.mjs, dist/fair-test-ui.mjs, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could an Act IV experiment planner ask players to lock control variables before choosing which single variable to test?"
+    },
+    {
+      "topic_id": "mt_nyPMkeHlVJ",
+      "name": "Drawing conclusions from evidence (age 9+)",
+      "place": null,
+      "character": "Dot and Lucie",
+      "family": "S1-IV",
+      "fit": 0,
+      "hard": [
+        "mt_rDjtmDogJr"
+      ],
+      "soft": [
+        "mt_5PgQB0QkWi",
+        "mt_91f1XFvGZq",
+        "mt_9P9o6d0Qm3",
+        "mt_Y6P9y1Rz-u",
+        "mt_hp2qJ-QRBn"
+      ],
+      "action": "No suitable walking-world player action: no stop asks the player to report conclusions, causal links, and degree of trust in results orally and in writing (oral presentation also needs a human listener).",
+      "reuse": "Unassigned. Reporting conclusions and confidence levels belongs in Act IV-V Library notebooks (hard prerequisite mt_rDjtmDogJr is unassigned).",
+      "source": "dist/world/valley.mjs, dist/world/content/valley.json, dist/world/garden-book.mjs, dist/world/regatta.mjs, dist/world/reed.mjs, dist/world/mill.mjs, dist/plant-study-ui.mjs, dist/design-table-content.mjs, dist/field-notebook-ui.mjs, dist/fair-test-ui.mjs, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could Dot’s field report ask players to tag each conclusion as high, medium, or low confidence based on sample size and missing days?"
+    },
+    {
+      "topic_id": "mt_AstzvYDU2m",
+      "name": "Evidence Supporting Ideas",
+      "place": null,
+      "character": "Lucie and Dot",
+      "family": "S1-IV",
+      "fit": 0,
+      "hard": [
+        "mt_nyPMkeHlVJ"
+      ],
+      "soft": [
+        "mt_1GVAmcwAiO",
+        "mt_TDUpy57QVM",
+        "mt_X0Tr8IYaEd",
+        "mt_ukLvUD8DFA"
+      ],
+      "action": "No suitable walking-world player action: no stop evaluates how strong specific scientific evidence is in supporting or refuting competing claims.",
+      "reuse": "Unassigned. Evaluating strength of scientific evidence fits Act IV-V archive dossiers (hard prerequisite mt_nyPMkeHlVJ is unassigned).",
+      "source": "dist/world/valley.mjs, dist/world/content/valley.json, dist/world/garden-book.mjs, dist/world/regatta.mjs, dist/world/reed.mjs, dist/world/mill.mjs, dist/plant-study-ui.mjs, dist/design-table-content.mjs, dist/field-notebook-ui.mjs, dist/fair-test-ui.mjs, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could Act IV town-meeting dossiers ask players to rank which marsh evidence strongly supports or refutes a drainage claim?"
+    },
+    {
+      "topic_id": "mt_5PgQB0QkWi",
+      "name": "Fair testing (age 9+)",
+      "place": null,
+      "character": "Dot and Bobbin",
+      "family": "S1-IV",
+      "fit": 0,
+      "hard": [
+        "mt_7VrR1GzhrN",
+        "mt_ArVBEpMAPk"
+      ],
+      "soft": [
+        "mt_hbe_kdE_7C"
+      ],
+      "action": "No suitable walking-world player action: no stop uses prior test results to form new predictions and design follow-up comparative or fair tests.",
+      "reuse": "Unassigned. Iterative follow-up fair testing fits Act IV-V labs (hard prerequisites mt_7VrR1GzhrN and mt_ArVBEpMAPk are unassigned).",
+      "source": "dist/world/valley.mjs, dist/world/content/valley.json, dist/world/garden-book.mjs, dist/world/regatta.mjs, dist/world/reed.mjs, dist/world/mill.mjs, dist/plant-study-ui.mjs, dist/design-table-content.mjs, dist/field-notebook-ui.mjs, dist/fair-test-ui.mjs, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could a two-round mill or farm experiment ask players to design round 2 specifically to resolve an ambiguity left by round 1?"
+    },
+    {
+      "topic_id": "mt_1GVAmcwAiO",
+      "name": "Science Can Be Revised",
+      "place": null,
+      "character": "Lucie and Dot",
+      "family": "S1-V",
+      "fit": 0,
+      "hard": [
+        "mt_X0Tr8IYaEd"
+      ],
+      "soft": [
+        "mt_QrVF5n7vci",
+        "mt_v5yDTWEiyQ"
+      ],
+      "action": "No suitable walking-world player action: no stop examines historical or valley examples showing scientific knowledge is provisional and revised as better evidence arrives.",
+      "reuse": "Unassigned. Provisional nature of science fits Act V Paris archive / history-of-science dossiers (hard prerequisite mt_X0Tr8IYaEd is unassigned).",
+      "source": "dist/world/valley.mjs, dist/world/content/valley.json, dist/world/garden-book.mjs, dist/world/regatta.mjs, dist/world/reed.mjs, dist/world/mill.mjs, dist/plant-study-ui.mjs, dist/design-table-content.mjs, dist/field-notebook-ui.mjs, dist/fair-test-ui.mjs, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could Lucie’s Paris archive trace how continental-drift or fossil interpretations improved as stronger evidence emerged?"
+    },
+    {
+      "topic_id": "mt_Ae56umVlTT",
+      "name": "Controlling variables (age 11+)",
+      "place": null,
+      "character": "Bobbin and Dot",
+      "family": "S1-VI",
+      "fit": 0,
+      "hard": [
+        "mt_ArVBEpMAPk"
+      ],
+      "soft": [
+        "mt_QR3vxbN1o4",
+        "mt_WKxX-b86Vr"
+      ],
+      "action": "No suitable walking-world player action: no stop designs a full hypothesis-driven investigation specifying independent, dependent, and control variables, sample size, and risk assessment.",
+      "reuse": "Unassigned. Full experimental design with risk assessment belongs in Act V-VI Library science labs (hard prerequisite mt_ArVBEpMAPk is unassigned).",
+      "source": "dist/world/valley.mjs, dist/world/content/valley.json, dist/world/garden-book.mjs, dist/world/regatta.mjs, dist/world/reed.mjs, dist/world/mill.mjs, dist/plant-study-ui.mjs, dist/design-table-content.mjs, dist/field-notebook-ui.mjs, dist/fair-test-ui.mjs, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could an Act V-VI virtual lab planner include a brief safety-and-risk checklist alongside independent, dependent, and control variables?"
+    },
+    {
+      "topic_id": "mt_auJqTemMpI",
+      "name": "Repeated tests for reliability",
+      "place": null,
+      "character": "Dot and Bobbin",
+      "family": "S1-VI",
+      "fit": 0,
+      "hard": [
+        "mt_Psun-u_lPf"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop contrasts precision vs. accuracy, uses significant figures/standard form, or selects instruments to minimize measurement uncertainty.",
+      "reuse": "Unassigned. Precision, accuracy, and uncertainty belong in Act VI Library science measurement labs (hard prerequisite mt_Psun-u_lPf is unassigned).",
+      "source": "dist/world/valley.mjs, dist/world/content/valley.json, dist/world/garden-book.mjs, dist/world/regatta.mjs, dist/world/reed.mjs, dist/world/mill.mjs, dist/plant-study-ui.mjs, dist/design-table-content.mjs, dist/field-notebook-ui.mjs, dist/fair-test-ui.mjs, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could a target-shot / repeat-timing simulation contrast tight-but-off-center (precise) readings with centered-but-scattered (accurate mean) readings?"
+    },
+    {
+      "topic_id": "mt_YHsUhi4Prc",
+      "name": "Tables, charts, and graphs",
+      "place": null,
+      "character": "Dot and Bobbin",
+      "family": "S1-VI",
+      "fit": 0,
+      "hard": [
+        "mt_rDjtmDogJr"
+      ],
+      "soft": [
+        "mt_ChjMU2GDJa",
+        "mt_auJqTemMpI"
+      ],
+      "action": "No suitable walking-world player action: no stop builds SI-unit data tables, plots lines of best fit on scatter graphs, or calculates straight-line gradients.",
+      "reuse": "Unassigned. Quantitative SI tables, lines of best fit, and gradients belong in Act VI Library data labs (hard prerequisite mt_rDjtmDogJr is unassigned).",
+      "source": "dist/world/valley.mjs, dist/world/content/valley.json, dist/world/garden-book.mjs, dist/world/regatta.mjs, dist/world/reed.mjs, dist/world/mill.mjs, dist/plant-study-ui.mjs, dist/design-table-content.mjs, dist/field-notebook-ui.mjs, dist/fair-test-ui.mjs, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could an Act VI physics/weather plotting desk pair lines of best fit with M4 linear-slope calculations?"
+    },
+    {
+      "topic_id": "mt_3jmBpEepYX",
+      "name": "Drawing conclusions from evidence (age 12+)",
+      "place": null,
+      "character": "Dot and Lucie",
+      "family": "S1-VI",
+      "fit": 0,
+      "hard": [
+        "mt_YHsUhi4Prc",
+        "mt_nyPMkeHlVJ"
+      ],
+      "soft": [
+        "mt_99G6Msdzw-",
+        "mt_AstzvYDU2m",
+        "mt_ZxdfRbwkKM",
+        "mt__kFxuAgs6d"
+      ],
+      "action": "No suitable walking-world player action: no stop evaluates quantitative data trends against a hypothesis while distinguishing systematic from random errors.",
+      "reuse": "Unassigned. Quantitative trend evaluation and systematic vs. random error analysis belong in Act VI Library labs (hard prerequisites mt_YHsUhi4Prc and mt_nyPMkeHlVJ are unassigned).",
+      "source": "dist/world/valley.mjs, dist/world/content/valley.json, dist/world/garden-book.mjs, dist/world/regatta.mjs, dist/world/reed.mjs, dist/world/mill.mjs, dist/plant-study-ui.mjs, dist/design-table-content.mjs, dist/field-notebook-ui.mjs, dist/fair-test-ui.mjs, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could spotting a mis-zeroed scale (systematic error) vs. wind gusts (random error) ground error evaluation in Act VI?"
+    },
+    {
+      "topic_id": "mt_ThTbUuNb3p",
+      "name": "Writing Science Reports",
+      "place": null,
+      "character": "Lucie and Dot",
+      "family": "S1-VI",
+      "fit": 0,
+      "hard": [
+        "mt_3jmBpEepYX"
+      ],
+      "soft": [
+        "mt_Ae56umVlTT",
+        "mt_Qcsl1Z1x0l",
+        "mt_zCUIJLdK_s"
+      ],
+      "action": "No suitable walking-world player action: no stop guides structured SI-unit science report writing or explains how peer review and replication build scientific reliability.",
+      "reuse": "Unassigned. Structured science reporting, peer review, and replication belong in Act VI Library / Paris archive capstones (hard prerequisite mt_3jmBpEepYX is unassigned).",
+      "source": "dist/world/valley.mjs, dist/world/content/valley.json, dist/world/garden-book.mjs, dist/world/regatta.mjs, dist/world/reed.mjs, dist/world/mill.mjs, dist/plant-study-ui.mjs, dist/design-table-content.mjs, dist/field-notebook-ui.mjs, dist/fair-test-ui.mjs, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could an Act VI archive capstone ask players to review a peer’s mock valley report for missing controls or unreplicable steps?"
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "id": "TOPIC-TRIAGE-w08-s2",
+  "type": "TOPIC-TRIAGE",
+  "tier": "A",
+  "batch": "willowbank-science",
+  "inputs": {
+    "pins": {
+      "main": "97e1a0ce87b039a7d97110b8d0218e3658389365",
+      "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+    },
+    "files": [
+      "curriculum/six-act-topic-plan.csv",
+      "curriculum/marble/dependencies.json",
+      "curriculum/topic-coverage.csv",
+      "factory/lesson-brief.md",
+      "factory/packs.json",
+      "docs/six-act-strands.md",
+      "dist/world/mill-core.mjs"
+    ],
+    "topic_ids": [
+      "mt_Z_Wu_77ybI",
+      "mt_CyV7crZ8hl",
+      "mt_1hgck6ucII",
+      "mt_MBTVB-E-S7",
+      "mt_U_tJvy3cbB",
+      "mt_wfEfQuHOG-",
+      "mt_Sc_SorJhXW",
+      "mt_AN2kJE6I0s",
+      "mt_QKRYLwaOU8",
+      "mt_mTpV-0rtkO",
+      "mt_0e5rZxbAeR",
+      "mt_UoqUPI_uNz",
+      "mt_NckKLZ3uCE",
+      "mt_v0K6GRi4ZL",
+      "mt_zsYW61cn_q",
+      "mt_w83U-_noVR"
+    ],
+    "seat": "Neon High",
+    "brief": "LG-100 candidate review. Matter & Materials (16). Test two materials for the same repair. Keep all other conditions fixed and carry the choice to another job. These are prompts to test. Leave weak fits unassigned. Look up the original pack reviews and actual game action for each ID."
+  },
+  "output": "factory/out/topic-triage/w08-s2.json",
+  "checks": [
+    "Recheck current main, active work and exact IDs before claiming files. Match names and direct hard and soft edges, then trace all hard ancestors.",
+    "Describe an observed action, a gap and a different use. Check the Library separately. Cite a file or state what evidence is missing."
+  ],
+  "accept": "Distinct IDs, honest world fit, evidence, proposed act family and unresolved prerequisites. Recheck earlier rows that depend on these topics.",
+  "forbid": [
+    "Grade gates, inferred mastery or new credit",
+    "Runtime, save, atlas or deployment changes",
+    "Invented observations or copying research prose"
+  ]
+}
