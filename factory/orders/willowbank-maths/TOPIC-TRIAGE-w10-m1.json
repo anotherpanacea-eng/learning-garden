@@ -1,0 +1,53 @@
+{
+  "id": "TOPIC-TRIAGE-w10-m1",
+  "type": "TOPIC-TRIAGE",
+  "tier": "A",
+  "batch": "willowbank-maths",
+  "inputs": {
+    "pins": {
+      "main": "97e1a0ce87b039a7d97110b8d0218e3658389365",
+      "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+    },
+    "files": [
+      "curriculum/six-act-topic-plan.csv",
+      "curriculum/marble/dependencies.json",
+      "curriculum/topic-coverage.csv",
+      "factory/lesson-brief.md",
+      "factory/packs.json",
+      "docs/six-act-strands.md",
+      "dist/world/mill-core.mjs",
+      "dist/world/shadow-core.mjs"
+    ],
+    "topic_ids": [
+      "mt_2VR963szuk",
+      "mt_XjwUlmxdCT",
+      "mt_mnEVZNkX3p",
+      "mt_UooUHC_V7U",
+      "mt_QNxFnxikCN",
+      "mt_MqqR7VUoz1",
+      "mt_Mnodea7mG_",
+      "mt_WXW0hjNhph",
+      "mt_fEuoBYw6bU",
+      "mt_vJUa62bxeR",
+      "mt_Uq5vYqboCR",
+      "mt_hR2Y7NhMSY",
+      "mt_vnJEztczji",
+      "mt_wUSbRt3-qw",
+      "mt_YUJ5pwalqL",
+      "mt_89riIKwGYp"
+    ],
+    "seat": "Neon High",
+    "brief": "LG-100 candidate review. Geometry (16). At the ford, trace an instruction from the traveller’s point of view. Compare a turn, a distance and a position. Keep only the action relevant to each row. These are prompts to test. Leave weak fits unassigned. Look up the original pack reviews and actual game action for each ID."
+  },
+  "output": "factory/out/topic-triage/w10-m1.json",
+  "checks": [
+    "Recheck current main, active work and exact IDs before claiming files. Match names and direct hard and soft edges, then trace all hard ancestors.",
+    "Describe an observed action, a gap and a different use. Check the Library separately. Cite a file or state what evidence is missing."
+  ],
+  "accept": "Distinct IDs, honest world fit, evidence, proposed act family and unresolved prerequisites. Recheck earlier rows that depend on these topics.",
+  "forbid": [
+    "Grade gates, inferred mastery or new credit",
+    "Runtime, save, atlas or deployment changes",
+    "Invented observations or copying research prose"
+  ]
+}

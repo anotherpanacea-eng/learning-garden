@@ -1,0 +1,55 @@
+{
+  "id": "TOPIC-TRIAGE-w10-m3",
+  "type": "TOPIC-TRIAGE",
+  "tier": "A",
+  "batch": "willowbank-maths",
+  "inputs": {
+    "pins": {
+      "main": "97e1a0ce87b039a7d97110b8d0218e3658389365",
+      "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+    },
+    "files": [
+      "curriculum/six-act-topic-plan.csv",
+      "curriculum/marble/dependencies.json",
+      "curriculum/topic-coverage.csv",
+      "factory/lesson-brief.md",
+      "factory/packs.json",
+      "docs/six-act-strands.md",
+      "dist/world/clockwork-core.mjs",
+      "dist/world/mill-core.mjs",
+      "dist/world/ribbon-core.mjs",
+      "dist/world/shadow-core.mjs"
+    ],
+    "topic_ids": [
+      "mt_167X6Ax8P7",
+      "mt_H_pNJ3ZI_S",
+      "mt_svFa6_mjO_",
+      "mt_y-BuQAfw4B",
+      "mt_ZrsqGVG-Wt",
+      "mt_1VmTUxBrNd",
+      "mt_KB_Czd7RQH",
+      "mt_RFeVlw0QvX",
+      "mt_20WfHhnL39",
+      "mt_WkKkb7W9Qd",
+      "mt_IM1G_7QzTa",
+      "mt_uG2mjHFOlO",
+      "mt_fLOkq-HfPB",
+      "mt_f67qGDhyfi",
+      "mt_EBYGhd8X3x",
+      "mt_fZTn0W_iZR"
+    ],
+    "seat": "Neon High",
+    "brief": "LG-100 candidate review. Geometry (7), Mathematical Thinking (9). At the ford, trace an instruction from the traveller’s point of view. Compare a turn, a distance and a position. Keep only the action relevant to each row. Offer two plans with the same result. Ask what would break one plan and let the player test it. These are prompts to test. Leave weak fits unassigned. Look up the original pack reviews and actual game action for each ID."
+  },
+  "output": "factory/out/topic-triage/w10-m3.json",
+  "checks": [
+    "Recheck current main, active work and exact IDs before claiming files. Match names and direct hard and soft edges, then trace all hard ancestors.",
+    "Describe an observed action, a gap and a different use. Check the Library separately. Cite a file or state what evidence is missing."
+  ],
+  "accept": "Distinct IDs, honest world fit, evidence, proposed act family and unresolved prerequisites. Recheck earlier rows that depend on these topics.",
+  "forbid": [
+    "Grade gates, inferred mastery or new credit",
+    "Runtime, save, atlas or deployment changes",
+    "Invented observations or copying research prose"
+  ]
+}

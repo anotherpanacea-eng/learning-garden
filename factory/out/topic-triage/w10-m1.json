@@ -1,0 +1,292 @@
+{
+  "order": "TOPIC-TRIAGE-w10-m1",
+  "fleet": "LG-103",
+  "pins": {
+    "main": "97e1a0ce87b039a7d97110b8d0218e3658389365",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "review": "Neon High LG-103 Wave 10 Mathematics triage pass (revised after Codex Astra 6.3 review). Candidate homes only. Live /world/ fit verified against main (97e1a0ce); upstream Marble title/description mismatches flagged; prerequisite statuses traced against main (97e1a0ce) and external draft triage candidates.",
+  "fit": "0 close reuse, 1 partial fit, 15 unassigned. Family is an authoring suggestion.",
+  "open_questions": [
+    "1 partial fit in /world/ at 97e1a0ce: mt_WXW0hjNhph (Patterns & Sequences) at ribbon via dist/world/ribbon-core.mjs, counter.mjs, and content/ribbons.json (three authored pattern-repair/extension cases ABx4, AABx3, ABCx2 plus a 3-choice My tune repeat; agrees with world-coverage-audit.md:35,99,122). All 15 remaining Geometry topics in w10-m1 are unassigned in /world/.",
+    "Hands-on physical shape modeling (mt_2VR963szuk sticks/clay, mt_vJUa62bxeR modeling materials) works best with offline manipulatives alongside digital visualizers.",
+    "Behind the Library door, hard prerequisites mt_KJeEeTutJI (#checkin/geometry), mt_sBcRdUfAzV (#adventure/geometry-support), mt_jBQS-CicNn (#workshop/maps), and mt_hRZyKvz1KN (#checkin/geometry, #adventure/geometry-explore) hold existing references."
+  ],
+  "rows": [
+    {
+      "topic_id": "mt_2VR963szuk",
+      "name": "Building & Drawing Shapes",
+      "place": null,
+      "character": "Bobbin and Bramble",
+      "family": "M3-I",
+      "fit": 0,
+      "hard": [
+        "mt_yGv8doDAmp"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop models shapes by building from component sticks/clay or freehand drawing (physical building remains offline).",
+      "reuse": "Unassigned. Building and drawing basic shapes is absent in /world/ (hard prerequisite mt_yGv8doDAmp is unassigned).",
+      "source": "dist/world/ribbon-core.mjs, dist/world/counter.mjs, dist/world/content/ribbons.json, dist/world/ribbon-box-core.mjs, dist/world/mill.mjs, dist/world/clockwork-core.mjs, dist/broad-content.mjs, dist/cartographer-ui.mjs, factory/out/investigate/world-coverage-audit.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could a Brook mill pegboard let players snap sticks into triangles, squares, and rectangles?"
+    },
+    {
+      "topic_id": "mt_XjwUlmxdCT",
+      "name": "Combining Simple Shapes",
+      "place": null,
+      "character": "Bramble and Bobbin",
+      "family": "M3-I",
+      "fit": 0,
+      "hard": [
+        "mt_KJeEeTutJI"
+      ],
+      "soft": [
+        "mt_yGv8doDAmp"
+      ],
+      "action": "No suitable walking-world player action: no stop composes simple shapes (e.g. two triangles forming a rectangle) into larger shapes.",
+      "reuse": "Unassigned in /world/. Composing simple 2-D shapes is absent in /world/ (hard prerequisite mt_KJeEeTutJI holds a Library authored-task reference at #checkin/geometry).",
+      "source": "dist/world/ribbon-core.mjs, dist/world/counter.mjs, dist/world/content/ribbons.json, dist/world/ribbon-box-core.mjs, dist/world/mill.mjs, dist/world/clockwork-core.mjs, dist/broad-content.mjs, dist/cartographer-ui.mjs, factory/out/investigate/world-coverage-audit.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could Bramble’s patchwork-quilt tray let players join triangles and squares to build new larger shapes?"
+    },
+    {
+      "topic_id": "mt_mnEVZNkX3p",
+      "name": "Flat vs Solid Shapes",
+      "place": null,
+      "character": "Bobbin",
+      "family": "M3-I",
+      "fit": 0,
+      "hard": [
+        "mt_KJeEeTutJI",
+        "mt_Qcp2d_kuta"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop asks the player to sort flat (2-D) shapes from solid (3-D) shapes.",
+      "reuse": "Unassigned in /world/. Flat vs. solid shape sorting is absent in /world/ (hard prerequisite mt_KJeEeTutJI holds a Library authored-task reference at #checkin/geometry; mt_Qcp2d_kuta is unassigned).",
+      "source": "dist/world/ribbon-core.mjs, dist/world/counter.mjs, dist/world/content/ribbons.json, dist/world/ribbon-box-core.mjs, dist/world/mill.mjs, dist/world/clockwork-core.mjs, dist/broad-content.mjs, dist/cartographer-ui.mjs, factory/out/investigate/world-coverage-audit.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could sorting postcards and paper circles vs. wooden crates and cans at the post office contrast 2-D and 3-D shapes?"
+    },
+    {
+      "topic_id": "mt_UooUHC_V7U",
+      "name": "2-D faces on 3-D shapes",
+      "place": null,
+      "character": "Bobbin",
+      "family": "M3-I",
+      "fit": 0,
+      "hard": [
+        "mt_KJeEeTutJI",
+        "mt_Qcp2d_kuta",
+        "mt_mnEVZNkX3p"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop stamps or identifies 2-D flat faces on 3-D solids (circle on a cylinder, triangle on a pyramid).",
+      "reuse": "Unassigned in /world/. Identifying 2-D faces on 3-D shapes is absent in /world/ (hard prerequisite mt_KJeEeTutJI holds a Library authored-task reference at #checkin/geometry; mt_Qcp2d_kuta and mt_mnEVZNkX3p are unassigned).",
+      "source": "dist/world/ribbon-core.mjs, dist/world/counter.mjs, dist/world/content/ribbons.json, dist/world/ribbon-box-core.mjs, dist/world/mill.mjs, dist/world/clockwork-core.mjs, dist/broad-content.mjs, dist/cartographer-ui.mjs, factory/out/investigate/world-coverage-audit.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could pressing wooden blocks into an ink pad at Brook mill reveal the 2-D face footprints of cubes, cylinders, and prisms?"
+    },
+    {
+      "topic_id": "mt_QNxFnxikCN",
+      "name": "Building with 3-D Shapes",
+      "place": null,
+      "character": "Bobbin",
+      "family": "M3-I",
+      "fit": 0,
+      "hard": [
+        "mt_Qcp2d_kuta"
+      ],
+      "soft": [
+        "mt_2VR963szuk"
+      ],
+      "action": "No suitable walking-world player action: no stop composes 3-D solids (cubes, prisms, cones, cylinders) into composite 3-D structures.",
+      "reuse": "Unassigned. Composing 3-D shapes is absent in /world/ (hard prerequisite mt_Qcp2d_kuta is unassigned).",
+      "source": "dist/world/ribbon-core.mjs, dist/world/counter.mjs, dist/world/content/ribbons.json, dist/world/ribbon-box-core.mjs, dist/world/mill.mjs, dist/world/clockwork-core.mjs, dist/broad-content.mjs, dist/cartographer-ui.mjs, factory/out/investigate/world-coverage-audit.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could a simple mill-tower stacking bench combine wooden prisms, cylinders, and cones into composite builds?"
+    },
+    {
+      "topic_id": "mt_MqqR7VUoz1",
+      "name": "Composing Shapes",
+      "place": null,
+      "character": "Bramble",
+      "family": "M3-I",
+      "fit": 0,
+      "hard": [
+        "mt_KJeEeTutJI",
+        "mt_XjwUlmxdCT"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop composes rectangles, squares, trapezoids, triangles, half-circles, and quarter-circles into composite and iterated shapes.",
+      "reuse": "Unassigned in /world/. Iterated 2-D shape composition is absent in /world/ (hard prerequisite mt_KJeEeTutJI holds a Library authored-task reference at #checkin/geometry; mt_XjwUlmxdCT is unassigned).",
+      "source": "dist/world/ribbon-core.mjs, dist/world/counter.mjs, dist/world/content/ribbons.json, dist/world/ribbon-box-core.mjs, dist/world/mill.mjs, dist/world/clockwork-core.mjs, dist/broad-content.mjs, dist/cartographer-ui.mjs, factory/out/investigate/world-coverage-audit.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could Bramble’s banner-craft table snap trapezoids, triangles, and half-circles into layered festival bunting?"
+    },
+    {
+      "topic_id": "mt_Mnodea7mG_",
+      "name": "Edges, vertices, and faces",
+      "place": null,
+      "character": "Bobbin",
+      "family": "M3-II",
+      "fit": 0,
+      "hard": [
+        "mt_Qcp2d_kuta",
+        "mt_yGv8doDAmp"
+      ],
+      "soft": [
+        "mt_vnJEztczji"
+      ],
+      "action": "No suitable walking-world player action: no stop counts or describes faces, edges, and vertices of 3-D shapes.",
+      "reuse": "Unassigned. Counting 3-D edges, vertices, and faces is absent in /world/ (hard prerequisites mt_Qcp2d_kuta and mt_yGv8doDAmp are unassigned).",
+      "source": "dist/world/ribbon-core.mjs, dist/world/counter.mjs, dist/world/content/ribbons.json, dist/world/ribbon-box-core.mjs, dist/world/mill.mjs, dist/world/clockwork-core.mjs, dist/broad-content.mjs, dist/cartographer-ui.mjs, factory/out/investigate/world-coverage-audit.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could inspecting rotatable wooden solids at Brook mill highlight faces, edges, and vertices as players count them?"
+    },
+    {
+      "topic_id": "mt_WXW0hjNhph",
+      "name": "Patterns & Sequences",
+      "place": "ribbon",
+      "character": "Bramble",
+      "family": "M3-II",
+      "fit": 1,
+      "hard": [],
+      "soft": [
+        "mt_M5PPDJStGm",
+        "mt_nvdpxAJTBG"
+      ],
+      "action": "Live in dist/world/ribbon-core.mjs, counter.mjs, and content/ribbons.json at Bramble’s gate (ribbon): the player repairs and extends three authored repeating color/pitch sequences (ABx4, AABx3, ABCx2) and composes a three-slot repeating My tune sequence.",
+      "reuse": "Partial fit only: restricted to a fixed three-color ribbon palette with three authored repeating-pattern repairs and a short repeat composer, without growing/numeric sequences or general multi-attribute mathematical patterns (agrees with world-coverage-audit.md:35,99,122).",
+      "source": "dist/world/ribbon-core.mjs, dist/world/counter.mjs, dist/world/content/ribbons.json, dist/world/ribbon-box-core.mjs, dist/world/mill.mjs, dist/world/clockwork-core.mjs, dist/broad-content.mjs, dist/cartographer-ui.mjs, factory/out/investigate/world-coverage-audit.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could adding a prompt to mark the repeating core unit before repair deepen ribbon-pattern transfer?"
+    },
+    {
+      "topic_id": "mt_fEuoBYw6bU",
+      "name": "Sorting 2-D and 3-D shapes",
+      "place": null,
+      "character": "Bobbin",
+      "family": "M3-II",
+      "fit": 0,
+      "hard": [
+        "mt_Mnodea7mG_",
+        "mt_sBcRdUfAzV"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop compares and sorts mixed 2-D and 3-D shapes and everyday objects by geometric properties.",
+      "reuse": "Unassigned in /world/. Sorting 2-D and 3-D shapes by properties is absent in /world/ (hard prerequisite mt_sBcRdUfAzV holds a Library authored-task reference at #adventure/geometry-support; mt_Mnodea7mG_ is unassigned).",
+      "source": "dist/world/ribbon-core.mjs, dist/world/counter.mjs, dist/world/content/ribbons.json, dist/world/ribbon-box-core.mjs, dist/world/mill.mjs, dist/world/clockwork-core.mjs, dist/broad-content.mjs, dist/cartographer-ui.mjs, factory/out/investigate/world-coverage-audit.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could a two-circle Venn tray at Brook mill sort everyday valley objects by curved surfaces vs. flat faces?"
+    },
+    {
+      "topic_id": "mt_vJUa62bxeR",
+      "name": "2-D shapes (age 7+)",
+      "place": null,
+      "character": "Bobbin",
+      "family": "M3-III",
+      "fit": 0,
+      "hard": [
+        "mt_Mnodea7mG_",
+        "mt_sBcRdUfAzV"
+      ],
+      "soft": [
+        "mt_vnJEztczji"
+      ],
+      "action": "No suitable walking-world player action: no stop draws 2-D shapes or constructs and rotates 3-D models in varied orientations (physical clay/straw building remains offline).",
+      "reuse": "Unassigned in /world/. Drawing 2-D shapes and recognizing rotated 3-D shapes is absent in /world/ (hard prerequisite mt_sBcRdUfAzV holds a Library reference at #adventure/geometry-support; mt_Mnodea7mG_ is unassigned).",
+      "source": "dist/world/ribbon-core.mjs, dist/world/counter.mjs, dist/world/content/ribbons.json, dist/world/ribbon-box-core.mjs, dist/world/mill.mjs, dist/world/clockwork-core.mjs, dist/broad-content.mjs, dist/cartographer-ui.mjs, factory/out/investigate/world-coverage-audit.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could a rotatable prism/pyramid viewer test recognizing 3-D solids even when tilted onto a different face?"
+    },
+    {
+      "topic_id": "mt_Uq5vYqboCR",
+      "name": "Describing Movements",
+      "place": null,
+      "character": "Bobbin and Léon",
+      "family": "M3-IV",
+      "fit": 0,
+      "hard": [
+        "mt_SH7QgFl8-v",
+        "mt_jBQS-CicNn"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop describes position shifts on a grid as unit translations left/right and up/down.",
+      "reuse": "Unassigned in /world/. Describing grid translations belongs in Act IV Library / map packs (hard prerequisite mt_jBQS-CicNn holds a Library scoped-practice reference at #workshop/maps; mt_SH7QgFl8-v is unassigned).",
+      "source": "dist/world/ribbon-core.mjs, dist/world/counter.mjs, dist/world/content/ribbons.json, dist/world/ribbon-box-core.mjs, dist/world/mill.mjs, dist/world/clockwork-core.mjs, dist/broad-content.mjs, dist/cartographer-ui.mjs, factory/out/investigate/world-coverage-audit.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could Dot’s harbor map grid log ferry shifts as \"3 right, 2 up\" translation steps?"
+    },
+    {
+      "topic_id": "mt_hR2Y7NhMSY",
+      "name": "Lines of symmetry",
+      "place": null,
+      "character": "Bramble",
+      "family": "M3-IV",
+      "fit": 0,
+      "hard": [
+        "mt_SH7QgFl8-v",
+        "mt_hRZyKvz1KN"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no live stop on main lets the player complete a symmetric figure across a given line of symmetry.",
+      "reuse": "Unassigned in /world/. Completing symmetric figures belongs in Act IV Bramble’s table / Library geometry (hard prerequisite mt_hRZyKvz1KN holds Library references at #checkin/geometry and #adventure/geometry-explore; mt_SH7QgFl8-v is unassigned).",
+      "source": "dist/world/ribbon-core.mjs, dist/world/counter.mjs, dist/world/content/ribbons.json, dist/world/ribbon-box-core.mjs, dist/world/mill.mjs, dist/world/clockwork-core.mjs, dist/broad-content.mjs, dist/cartographer-ui.mjs, factory/out/investigate/world-coverage-audit.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could Bramble’s folded-cloth mirror grid ask players to paint the matching half across a horizontal, vertical, or diagonal mirror line?"
+    },
+    {
+      "topic_id": "mt_vnJEztczji",
+      "name": "Nets of 3-D Shapes",
+      "place": null,
+      "character": "Bobbin",
+      "family": "M3-IV",
+      "fit": 0,
+      "hard": [],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop folds or evaluates 2-D nets of cubes, cuboids, triangular prisms, or square-based pyramids.",
+      "reuse": "Unassigned. 3-D shape nets belong in Act IV-V Brook mill packaging / Library geometry.",
+      "source": "dist/world/ribbon-core.mjs, dist/world/counter.mjs, dist/world/content/ribbons.json, dist/world/ribbon-box-core.mjs, dist/world/mill.mjs, dist/world/clockwork-core.mjs, dist/broad-content.mjs, dist/cartographer-ui.mjs, factory/out/investigate/world-coverage-audit.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could folding cardboard parcel-box nets at the post office let players test which flat layouts actually close into a cube?"
+    },
+    {
+      "topic_id": "mt_wUSbRt3-qw",
+      "name": "3-D shapes (age 9+)",
+      "place": null,
+      "character": "Bobbin",
+      "family": "M3-V",
+      "fit": 0,
+      "hard": [
+        "mt_vJUa62bxeR",
+        "mt_vnJEztczji"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop identifies cubes, cuboids, and other 3-D solids from 2-D drawings, nets, or orthographic views.",
+      "reuse": "Unassigned. Identifying 3-D shapes from 2-D drawings belongs in Act V Library geometry (hard prerequisites mt_vJUa62bxeR and mt_vnJEztczji are unassigned).",
+      "source": "dist/world/ribbon-core.mjs, dist/world/counter.mjs, dist/world/content/ribbons.json, dist/world/ribbon-box-core.mjs, dist/world/mill.mjs, dist/world/clockwork-core.mjs, dist/broad-content.mjs, dist/cartographer-ui.mjs, factory/out/investigate/world-coverage-audit.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could matching architectural blueprint sketches at Brook mill to 3-D wooden blocks build 2-D-to-3-D visualization?"
+    },
+    {
+      "topic_id": "mt_YUJ5pwalqL",
+      "name": "Estimating Angles",
+      "place": null,
+      "character": "Bobbin",
+      "family": "M3-IV",
+      "fit": 0,
+      "hard": [
+        "mt_qUGMyMYn9m"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop estimates and compares acute, obtuse, and reflex angles in degrees.",
+      "reuse": "Unassigned. Estimating and classifying angles in degrees belongs in Act IV-V Library geometry (hard prerequisite mt_qUGMyMYn9m is unassigned).",
+      "source": "dist/world/ribbon-core.mjs, dist/world/counter.mjs, dist/world/content/ribbons.json, dist/world/ribbon-box-core.mjs, dist/world/mill.mjs, dist/world/clockwork-core.mjs, dist/broad-content.mjs, dist/cartographer-ui.mjs, factory/out/investigate/world-coverage-audit.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could aiming a mill waterwheel vane or sundial gnomon practice estimating acute, obtuse, and reflex angles?"
+    },
+    {
+      "topic_id": "mt_89riIKwGYp",
+      "name": "Measuring angles (age 9+)",
+      "place": null,
+      "character": "Bobbin",
+      "family": "M3-IV",
+      "fit": 0,
+      "hard": [
+        "mt_4MFUAsbx_6",
+        "mt_e4V6hvcuEJ",
+        "mt_oqziWKry-L"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop treats angle measure as additive or solves unknown-angle diagram equations.",
+      "reuse": "Unassigned. Additive angle-measure equations belong in Act IV-V Library geometry (all three hard prerequisites are unassigned).",
+      "source": "dist/world/ribbon-core.mjs, dist/world/counter.mjs, dist/world/content/ribbons.json, dist/world/ribbon-box-core.mjs, dist/world/mill.mjs, dist/world/clockwork-core.mjs, dist/broad-content.mjs, dist/cartographer-ui.mjs, factory/out/investigate/world-coverage-audit.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could splitting a 90-degree roof corner brace into two smaller angles teach additive angle equations?"
+    }
+  ]
+}
