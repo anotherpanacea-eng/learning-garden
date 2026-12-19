@@ -1,0 +1,281 @@
+{
+  "order": "TOPIC-TRIAGE-w08-s1",
+  "fleet": "LG-103",
+  "pins": {
+    "main": "97e1a0ce87b039a7d97110b8d0218e3658389365",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "review": "Neon High LG-103 Wave 8 Science triage pass (revised after Codex Astra 6.3 review). Candidate homes only. World fit, chemical/thermal/electrical safety gates, oral human-listener bounds, and upstream Marble title mismatches kept explicit; hard chains traced against main (97e1a0ce) and open draft PRs #738-#745.",
+  "fit": "0 close reuse, 0 partial fit, 15 unassigned. Family is an authoring suggestion.",
+  "open_questions": [
+    "All 15 Matter & Materials (S5) topics in w08-s1 are unassigned in /world/ at 97e1a0ce: Brook mill measures timber spans without comparing material properties, dissolving, separating mixtures, or particle models, and cauldron-core.mjs brews fantasy potions kept strictly separate from real chemistry.",
+    "SAFETY-FLAGGED TOPICS: mt_rbPioPELM1 (Irreversible Changes: burning, acid reactions), mt_Ge4Wtg6QMM (Advanced Material Properties: electrical and thermal conductivity), and mt_MVovx37Xct (thermal/electrical terms) require chemical/thermal/electrical safety review before authoring any hands-on prompt — keep virtual lab simulations clearly distinct from unsupervised home experiments.",
+    "Early material sorting and reuse (mt_SwaNNdm_Ks, mt_rTn43s8RNX, mt_zHnOGwHIEz, mt_GQpqoR5YOc, mt_e3-_toGuWf) fit Brook mill’s repair bench in Act II-III, whereas particle models and conservation of mass (mt_ehC1wsdmUz, mt_ylruY6VhOf, mt_b6kZgqolEd) belong in Act IV-V Library matter modules."
+  ],
+  "rows": [
+    {
+      "topic_id": "mt_SwaNNdm_Ks",
+      "name": "Grouping Materials",
+      "place": null,
+      "character": "Bobbin",
+      "family": "S5-I",
+      "fit": 0,
+      "hard": [
+        "mt_auVZZEuXjs"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop compares and groups everyday materials (wood, metal, glass, fabric, plastic) by simple physical properties.",
+      "reuse": "Unassigned. Grouping everyday materials by physical properties is absent in /world/ (hard prerequisite mt_auVZZEuXjs is unassigned).",
+      "source": "dist/world/valley.mjs, dist/world/content/valley.json, dist/world/mill.mjs, dist/world/cauldron-core.mjs, dist/mending-shed-content.mjs, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could Brook mill’s scrap-bin shelf let players sort wood, tin, glass, and cloth swatches by waterproof, rigid, or transparent?"
+    },
+    {
+      "topic_id": "mt_rTn43s8RNX",
+      "name": "Choosing the Right Material",
+      "place": null,
+      "character": "Bobbin",
+      "family": "S5-I",
+      "fit": 0,
+      "hard": [
+        "mt_SwaNNdm_Ks"
+      ],
+      "soft": [
+        "mt_MVovx37Xct"
+      ],
+      "action": "No suitable walking-world player action: no stop compares suitability of materials for specific uses or asks the player to justify why a material fits a job.",
+      "reuse": "Unassigned. Material-suitability justification is absent in /world/ (hard prerequisite mt_SwaNNdm_Ks is unassigned).",
+      "source": "dist/world/valley.mjs, dist/world/content/valley.json, dist/world/mill.mjs, dist/world/cauldron-core.mjs, dist/mending-shed-content.mjs, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could choosing materials for a rain-proof mail pouch versus a clear lantern pane teach material suitability at Brook mill?"
+    },
+    {
+      "topic_id": "mt_zHnOGwHIEz",
+      "name": "Classifying Materials",
+      "place": null,
+      "character": "Bobbin and Dot",
+      "family": "S5-I",
+      "fit": 0,
+      "hard": [
+        "mt_SwaNNdm_Ks"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop lets the player plan and carry out a classification test sorting materials by observable properties.",
+      "reuse": "Unassigned. Planning a material-classification investigation is absent in /world/ (hard prerequisite mt_SwaNNdm_Ks is unassigned).",
+      "source": "dist/world/valley.mjs, dist/world/content/valley.json, dist/world/mill.mjs, dist/world/cauldron-core.mjs, dist/mending-shed-content.mjs, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could Bobbin’s bench let players pick two test checks (bend test, drop-of-water test) to classify unknown parcel materials?"
+    },
+    {
+      "topic_id": "mt_GQpqoR5YOc",
+      "name": "Taking Apart & Rebuilding",
+      "place": null,
+      "character": "Bobbin",
+      "family": "S5-I",
+      "fit": 0,
+      "hard": [
+        "mt_5r47Pvstyn"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop disassembles an object made of small pieces and rebuilds the exact same pieces into a new object to show the pieces persist.",
+      "reuse": "Unassigned in /world/. Disassembly and rebuilding are absent in /world/ (hard prerequisite mt_5r47Pvstyn holds a Library scoped-practice reference at #workshop/mending).",
+      "source": "dist/world/valley.mjs, dist/world/content/valley.json, dist/world/mill.mjs, dist/world/cauldron-core.mjs, dist/mending-shed-content.mjs, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could a wooden block-and-peg tray at Brook mill take apart a small stool and reassemble the exact same pieces into a footbridge?"
+    },
+    {
+      "topic_id": "mt_e3-_toGuWf",
+      "name": "Testing Materials for Uses",
+      "place": null,
+      "character": "Bobbin",
+      "family": "S5-III",
+      "fit": 0,
+      "hard": [],
+      "soft": [
+        "mt_MVovx37Xct"
+      ],
+      "action": "No suitable walking-world player action: no stop uses evidence from comparative and fair tests to justify everyday uses of metals, wood, and plastic.",
+      "reuse": "Unassigned. Evidence-based material selection from fair tests is absent in /world/.",
+      "source": "dist/world/valley.mjs, dist/world/content/valley.json, dist/world/mill.mjs, dist/world/cauldron-core.mjs, dist/mending-shed-content.mjs, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could an Act III mill test table compare wood, metal, and canvas strength/waterproofness results before picking repair stock?"
+    },
+    {
+      "topic_id": "mt_YQkUdIHO8L",
+      "name": "Solids, Liquids & Gases",
+      "place": null,
+      "character": "Bobbin and Dot",
+      "family": "S5-II",
+      "fit": 0,
+      "hard": [
+        "mt_1JFUNQDwAJ",
+        "mt_Pl-nsjYGZ3",
+        "mt_SwaNNdm_Ks",
+        "mt_htAYR-iCFF"
+      ],
+      "soft": [
+        "mt_wf-SJhZ1kC"
+      ],
+      "action": "No suitable walking-world player action: no stop classifies everyday substances as solids, liquids, or gases based on observable properties and behavior.",
+      "reuse": "Unassigned. Classifying solids, liquids, and gases is absent in /world/ (all four hard prerequisites are unassigned).",
+      "source": "dist/world/valley.mjs, dist/world/content/valley.json, dist/world/mill.mjs, dist/world/cauldron-core.mjs, dist/mending-shed-content.mjs, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could a kitchen-and-mill sorting board classify ice, flour, honey, water, air in bellows, and steam into solid, liquid, and gas?"
+    },
+    {
+      "topic_id": "mt_MVovx37Xct",
+      "name": "Material Properties Vocabulary",
+      "place": null,
+      "character": "Bobbin and Lucie",
+      "family": "S5-III",
+      "fit": 0,
+      "hard": [],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop teaches technical material vocabulary (conductor, insulator, thermal, electrical, translucent, soluble, density) interactively. SAFETY-FLAGGED for thermal/electrical context review.",
+      "reuse": "Unassigned. Technical material-properties vocabulary belongs in Act III-IV Library/workshop reference cards.",
+      "source": "dist/world/valley.mjs, dist/world/content/valley.json, dist/world/mill.mjs, dist/world/cauldron-core.mjs, dist/mending-shed-content.mjs, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could an Act III-IV workshop glossary card pair transparent/translucent/opaque lantern glass with safe thermal-insulator examples?"
+    },
+    {
+      "topic_id": "mt_Ge4Wtg6QMM",
+      "name": "Advanced Material Properties",
+      "place": null,
+      "character": "Bobbin",
+      "family": "S5-III",
+      "fit": 0,
+      "hard": [
+        "mt_MVovx37Xct",
+        "mt_rTn43s8RNX"
+      ],
+      "soft": [
+        "mt_YQkUdIHO8L",
+        "mt_e3-_toGuWf"
+      ],
+      "action": "No suitable walking-world player action: no stop tests advanced properties (hardness, solubility, transparency, electrical/thermal conductivity, magnetism). SAFETY-FLAGGED: electrical/thermal conductivity must stay simulated or low-voltage-only with safety review.",
+      "reuse": "Unassigned. Advanced material-property testing belongs in an Act III-IV Library lab (hard prerequisites mt_MVovx37Xct and mt_rTn43s8RNX are unassigned).",
+      "source": "dist/world/valley.mjs, dist/world/content/valley.json, dist/world/mill.mjs, dist/world/cauldron-core.mjs, dist/mending-shed-content.mjs, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Safety review required: could a simulated Library test bench check magnetism, solubility, and safe low-voltage bulb circuits?"
+    },
+    {
+      "topic_id": "mt_Mf-T-fYRLX",
+      "name": "Dissolving & Solutions",
+      "place": null,
+      "character": "Dot and Ember",
+      "family": "S5-III",
+      "fit": 0,
+      "hard": [
+        "mt_Ge4Wtg6QMM",
+        "mt_ahSqW_kK1b"
+      ],
+      "soft": [
+        "mt_Qkewo5M3_c"
+      ],
+      "action": "No suitable walking-world player action: cauldron-core.mjs brews fantasy potions without modeling real dissolving into solutions or recovering dissolved salt/sugar by evaporation.",
+      "reuse": "Unassigned. Dissolving and evaporation recovery are absent in /world/ (hard prerequisites mt_Ge4Wtg6QMM and mt_ahSqW_kK1b are unassigned; keep separate from fantasy potions).",
+      "source": "dist/world/valley.mjs, dist/world/content/valley.json, dist/world/mill.mjs, dist/world/cauldron-core.mjs, dist/mending-shed-content.mjs, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could a clean farm-porch salt-water saucer test show salt dissolving invisibly and reappearing as crystals after evaporation?"
+    },
+    {
+      "topic_id": "mt_UKmtuAsSLN",
+      "name": "Reversible Changes",
+      "place": null,
+      "character": "Bobbin and Dot",
+      "family": "S5-III",
+      "fit": 0,
+      "hard": [
+        "mt_Mf-T-fYRLX",
+        "mt_Pl-nsjYGZ3"
+      ],
+      "soft": [
+        "mt_ahSqW_kK1b"
+      ],
+      "action": "No suitable walking-world player action: no stop demonstrates that dissolving, mixing, and melting/freezing are reversible physical changes forming no new substances.",
+      "reuse": "Unassigned. Reversible-change modeling is absent in /world/ (hard prerequisites mt_Mf-T-fYRLX and mt_Pl-nsjYGZ3 are unassigned).",
+      "source": "dist/world/valley.mjs, dist/world/content/valley.json, dist/world/mill.mjs, dist/world/cauldron-core.mjs, dist/mending-shed-content.mjs, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could pairing melting ice, dissolving salt, and sifting sand/pebbles show why reversible changes recover the original materials?"
+    },
+    {
+      "topic_id": "mt_rbPioPELM1",
+      "name": "Irreversible Changes",
+      "place": null,
+      "character": "Bobbin and Lucie",
+      "family": "S5-III",
+      "fit": 0,
+      "hard": [
+        "mt_UKmtuAsSLN"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop contrasts irreversible changes forming new substances (rusting, baking, burning, vinegar-bicarbonate reactions). SAFETY-FLAGGED: burning and acid reactions require strict chemical/fire safety review; keep simulated.",
+      "reuse": "Unassigned. Irreversible-change science belongs in a safety-reviewed Act III-IV Library module (hard prerequisite mt_UKmtuAsSLN is unassigned).",
+      "source": "dist/world/valley.mjs, dist/world/content/valley.json, dist/world/mill.mjs, dist/world/cauldron-core.mjs, dist/mending-shed-content.mjs, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Safety review required: could contrasting rusty mill iron and baked bread against melted ice illustrate irreversible changes safely?"
+    },
+    {
+      "topic_id": "mt_2b6CB0w3Yx",
+      "name": "Separating Mixtures",
+      "place": null,
+      "character": "Bobbin and Dot",
+      "family": "S5-III",
+      "fit": 0,
+      "hard": [
+        "mt_Mf-T-fYRLX",
+        "mt_YQkUdIHO8L",
+        "mt_ahSqW_kK1b"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop selects filtering, sieving, or evaporating to separate mixtures of solids and liquids.",
+      "reuse": "Unassigned. Mixture-separation decision-making is absent in /world/ (all three hard prerequisites are unassigned).",
+      "source": "dist/world/valley.mjs, dist/world/content/valley.json, dist/world/mill.mjs, dist/world/cauldron-core.mjs, dist/mending-shed-content.mjs, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could a river-sand, pebbles, and salty-water cleanup bench ask players to pick sieve, filter paper, and evaporation in order?"
+    },
+    {
+      "topic_id": "mt_ehC1wsdmUz",
+      "name": "Conservation of Mass",
+      "place": null,
+      "character": "Bobbin and Lucie",
+      "family": "S5-IV",
+      "fit": 0,
+      "hard": [
+        "mt_UKmtuAsSLN",
+        "mt_rbPioPELM1"
+      ],
+      "soft": [
+        "mt_ylruY6VhOf"
+      ],
+      "action": "No suitable walking-world player action: no stop weighs closed systems before and after melting, dissolving, or mixing to show conservation of mass.",
+      "reuse": "Unassigned. Conservation-of-mass balance experiments belong in Act IV Library matter lab (hard prerequisites mt_UKmtuAsSLN and mt_rbPioPELM1 are unassigned).",
+      "source": "dist/world/valley.mjs, dist/world/content/valley.json, dist/world/mill.mjs, dist/world/cauldron-core.mjs, dist/mending-shed-content.mjs, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could a sealed-jar balance simulation weigh ice melting and sugar dissolving to show total weight stays unchanged?"
+    },
+    {
+      "topic_id": "mt_ylruY6VhOf",
+      "name": "Matter Is Made of Particles",
+      "place": null,
+      "character": "Lucie and Bobbin",
+      "family": "S5-IV",
+      "fit": 0,
+      "hard": [
+        "mt_Pl-nsjYGZ3",
+        "mt_YQkUdIHO8L",
+        "mt_htAYR-iCFF"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop develops a sub-microscopic particle model explaining observable properties of solids, liquids, and gases.",
+      "reuse": "Unassigned. Introductory particle-matter modeling fits Act IV Library science rooms (all three hard prerequisites are unassigned).",
+      "source": "dist/world/valley.mjs, dist/world/content/valley.json, dist/world/mill.mjs, dist/world/cauldron-core.mjs, dist/mending-shed-content.mjs, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could a zoom-in lens over a sealed syringe of air vs. water show why gases compress easily while liquids compress very little under the same pressure?"
+    },
+    {
+      "topic_id": "mt_b6kZgqolEd",
+      "name": "The Particle Model",
+      "place": null,
+      "character": "Lucie and Bobbin",
+      "family": "S5-V",
+      "fit": 0,
+      "hard": [
+        "mt_YQkUdIHO8L",
+        "mt_htAYR-iCFF",
+        "mt_ylruY6VhOf"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop applies particle arrangement, spacing, and motion to explain density, compressibility, and water’s expansion upon freezing.",
+      "reuse": "Unassigned. Quantitative/explanatory particle model fits Act V Library science packs (all three hard prerequisites are unassigned).",
+      "source": "dist/world/valley.mjs, dist/world/content/valley.json, dist/world/mill.mjs, dist/world/cauldron-core.mjs, dist/mending-shed-content.mjs, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could an Act V winter-pond simulation use particle spacing to explain why ice floats on Willowbank’s lake?"
+    }
+  ]
+}

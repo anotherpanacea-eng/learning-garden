@@ -1,0 +1,296 @@
+{
+  "order": "TOPIC-TRIAGE-w08-s2",
+  "fleet": "LG-103",
+  "pins": {
+    "main": "97e1a0ce87b039a7d97110b8d0218e3658389365",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "review": "Neon High LG-103 Wave 8 Science triage pass (revised after Codex Astra 6.3 review). Candidate homes only. World fit, chemical/thermal/electrical safety gates, oral human-listener bounds, and upstream Marble title mismatches kept explicit; hard chains traced against main (97e1a0ce) and open draft PRs #738-#745.",
+  "fit": "0 close reuse, 0 partial fit, 16 unassigned. Family is an authoring suggestion.",
+  "open_questions": [
+    "All 16 chemistry and Earth-materials topics in w08-s2 are unassigned in /world/ at 97e1a0ce: 15 belong in Act V-VI Library / Paris archive science labs, with the single exception of mt_NckKLZ3uCE (The Rock Cycle, S7-III, Act III-IV).",
+    "MANDATORY CHEMICAL & THERMAL SAFETY GATE: mt_U_tJvy3cbB (distillation/heating), mt_AN2kJE6I0s (Acids, Alkalis & pH), mt_QKRYLwaOU8 (Acid Reactions & Salts), mt_UoqUPI_uNz (Exothermic/Endothermic reactions), mt_v0K6GRi4ZL (combustion/thermal decomposition/displacement), and mt_zsYW61cn_q (reactivity series/extraction) require lab-safety review before authoring any child-facing text — simulate on-screen only, never suggest unsupervised home acid/fire experiments.",
+    "Note mt_NckKLZ3uCE (The Rock Cycle in Matter & Materials) closely parallels mt_z7AJZapsJj (The Rock Cycle in Volcanoes & Earthquakes, triaged in open draft PR #742 w06-s4) and has hard prerequisite mt_R6YoRXkRxS (Properties of materials / rocks), previously triaged as unassigned in factory/out/topic-triage/s7-earth-systems.json."
+  ],
+  "rows": [
+    {
+      "topic_id": "mt_Z_Wu_77ybI",
+      "name": "Atoms, Elements & Compounds",
+      "place": null,
+      "character": "Lucie",
+      "family": "S5-V",
+      "fit": 0,
+      "hard": [
+        "mt_b6kZgqolEd"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop distinguishes atoms, elements, and compounds, models protons/neutrons/electrons, or interprets chemical symbols and formulas.",
+      "reuse": "Unassigned. Atomic structure and chemical formulas belong in Act V-VI Library chemistry modules (hard prerequisite mt_b6kZgqolEd is unassigned).",
+      "source": "dist/world/valley.mjs, dist/world/content/valley.json, dist/world/mill.mjs, dist/world/cauldron-core.mjs, dist/mending-shed-content.mjs, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Should Atoms, Elements & Compounds live in an Act V-VI Library periodic-model desk?"
+    },
+    {
+      "topic_id": "mt_CyV7crZ8hl",
+      "name": "How Materials Change State",
+      "place": null,
+      "character": "Lucie and Bobbin",
+      "family": "S5-V",
+      "fit": 0,
+      "hard": [
+        "mt_Pl-nsjYGZ3",
+        "mt_b6kZgqolEd"
+      ],
+      "soft": [
+        "mt_htAYR-iCFF"
+      ],
+      "action": "No suitable walking-world player action: no stop explains sublimation or interprets heating/cooling curve plateaus to identify melting and boiling points.",
+      "reuse": "Unassigned. Heating/cooling curves and phase transitions belong in Act V-VI Library physics/chemistry packs (hard prerequisites mt_Pl-nsjYGZ3 and mt_b6kZgqolEd are unassigned).",
+      "source": "dist/world/valley.mjs, dist/world/content/valley.json, dist/world/mill.mjs, dist/world/cauldron-core.mjs, dist/mending-shed-content.mjs, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could an Act V-VI simulated thermometer graph show why temperature flattens out while ice melts at 0 C?"
+    },
+    {
+      "topic_id": "mt_1hgck6ucII",
+      "name": "Physical vs Chemical Changes",
+      "place": null,
+      "character": "Lucie and Bobbin",
+      "family": "S5-V",
+      "fit": 0,
+      "hard": [
+        "mt_UKmtuAsSLN",
+        "mt_Z_Wu_77ybI",
+        "mt_ehC1wsdmUz",
+        "mt_rbPioPELM1"
+      ],
+      "soft": [
+        "mt_b6kZgqolEd"
+      ],
+      "action": "No suitable walking-world player action: no stop contrasts physical vs. chemical changes through particle rearrangement and conservation of mass.",
+      "reuse": "Unassigned. Physical vs. chemical change synthesis belongs in Act V-VI Library chemistry labs (all four hard prerequisites are unassigned).",
+      "source": "dist/world/valley.mjs, dist/world/content/valley.json, dist/world/mill.mjs, dist/world/cauldron-core.mjs, dist/mending-shed-content.mjs, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could a closed-flask mass-and-particle viewer compare melted wax with rusting iron?"
+    },
+    {
+      "topic_id": "mt_MBTVB-E-S7",
+      "name": "Pure Substances & Mixtures",
+      "place": null,
+      "character": "Lucie and Bobbin",
+      "family": "S5-V",
+      "fit": 0,
+      "hard": [
+        "mt_Mf-T-fYRLX",
+        "mt_Z_Wu_77ybI"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop distinguishes pure substances, mixtures, and formulations or uses sharp vs. range melting/boiling points to test purity.",
+      "reuse": "Unassigned. Pure substances, formulations, and melting-point purity checks belong in Act V-VI Library labs (hard prerequisites mt_Mf-T-fYRLX and mt_Z_Wu_77ybI are unassigned).",
+      "source": "dist/world/valley.mjs, dist/world/content/valley.json, dist/world/mill.mjs, dist/world/cauldron-core.mjs, dist/mending-shed-content.mjs, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could comparing pure water’s sharp freezing point with salty water illustrate purity testing in Act V-VI?"
+    },
+    {
+      "topic_id": "mt_U_tJvy3cbB",
+      "name": "Separating Mixtures",
+      "place": null,
+      "character": "Lucie and Bobbin",
+      "family": "S5-V",
+      "fit": 0,
+      "hard": [
+        "mt_2b6CB0w3Yx",
+        "mt_MBTVB-E-S7"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop selects and simulates filtration, distillation, crystallization, and paper chromatography. SAFETY-FLAGGED: distillation/heating stays simulated only.",
+      "reuse": "Unassigned. Advanced separation techniques belong in a safety-reviewed Act V-VI Library chemistry lab (hard prerequisites mt_2b6CB0w3Yx and mt_MBTVB-E-S7 are unassigned).",
+      "source": "dist/world/valley.mjs, dist/world/content/valley.json, dist/world/mill.mjs, dist/world/cauldron-core.mjs, dist/mending-shed-content.mjs, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Safety review required: could a simulated ink-chromatography card in Lucie’s archive separate pen pigments alongside virtual distillation?"
+    },
+    {
+      "topic_id": "mt_wfEfQuHOG-",
+      "name": "The Periodic Table",
+      "place": null,
+      "character": "Lucie",
+      "family": "S5-VI",
+      "fit": 0,
+      "hard": [
+        "mt_Z_Wu_77ybI"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop explores periodic-table groups/periods, Mendeleev’s predictions, or reactivity patterns across metals and non-metals.",
+      "reuse": "Unassigned. Periodic table organization belongs in Act VI Library chemistry packs (hard prerequisite mt_Z_Wu_77ybI is unassigned).",
+      "source": "dist/world/valley.mjs, dist/world/content/valley.json, dist/world/mill.mjs, dist/world/cauldron-core.mjs, dist/mending-shed-content.mjs, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could Lucie’s Act VI archive card puzzle recreate how Mendeleev left gaps to predict undiscovered elements?"
+    },
+    {
+      "topic_id": "mt_Sc_SorJhXW",
+      "name": "Metals vs Non-Metals",
+      "place": null,
+      "character": "Lucie and Bobbin",
+      "family": "S5-VI",
+      "fit": 0,
+      "hard": [
+        "mt_wfEfQuHOG-"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop compares metallic properties (malleability, luster, conductivity) against non-metals or links periodic position to reactivity.",
+      "reuse": "Unassigned. Metals vs. non-metals chemistry belongs in Act VI Library packs (hard prerequisite mt_wfEfQuHOG- is unassigned).",
+      "source": "dist/world/valley.mjs, dist/world/content/valley.json, dist/world/mill.mjs, dist/world/cauldron-core.mjs, dist/mending-shed-content.mjs, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Should Metals vs Non-Metals pair with The Periodic Table in an Act VI Library chemistry room?"
+    },
+    {
+      "topic_id": "mt_AN2kJE6I0s",
+      "name": "Acids, Alkalis & pH",
+      "place": null,
+      "character": "Lucie",
+      "family": "S5-VI",
+      "fit": 0,
+      "hard": [],
+      "soft": [
+        "mt_EXO1bJ3G_v",
+        "mt_Z_Wu_77ybI"
+      ],
+      "action": "No suitable walking-world player action: no stop introduces acids, alkalis/bases, hydrogen-ion concentration, the 0-14 pH scale, or color indicators. SAFETY-FLAGGED: strictly simulated lab model; never suggest unsupervised home chemical mixing.",
+      "reuse": "Unassigned. Acids, bases, and pH scale belong in a safety-reviewed Act VI Library lab.",
+      "source": "dist/world/valley.mjs, dist/world/content/valley.json, dist/world/mill.mjs, dist/world/cauldron-core.mjs, dist/mending-shed-content.mjs, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Safety review required: could a virtual red-cabbage/universal-indicator strip test safe everyday liquids on a 0-14 pH scale?"
+    },
+    {
+      "topic_id": "mt_QKRYLwaOU8",
+      "name": "Acid Reactions & Salts",
+      "place": null,
+      "character": "Lucie",
+      "family": "S5-VI",
+      "fit": 0,
+      "hard": [
+        "mt_AN2kJE6I0s"
+      ],
+      "soft": [
+        "mt_v0K6GRi4ZL"
+      ],
+      "action": "No suitable walking-world player action: no stop writes word equations for acid + metal, neutralization, or acid + metal oxide reactions. SAFETY-FLAGGED: strictly simulated chemistry module.",
+      "reuse": "Unassigned. Acid reactions and salts belong in a safety-reviewed Act VI Library chemistry module (hard prerequisite mt_AN2kJE6I0s is unassigned).",
+      "source": "dist/world/valley.mjs, dist/world/content/valley.json, dist/world/mill.mjs, dist/world/cauldron-core.mjs, dist/mending-shed-content.mjs, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Safety review required: should Acid Reactions & Salts remain an on-screen word-equation lab in Act VI?"
+    },
+    {
+      "topic_id": "mt_mTpV-0rtkO",
+      "name": "Earth's Atmosphere & CO2",
+      "place": null,
+      "character": "Dot and Lucie",
+      "family": "S5-V",
+      "fit": 0,
+      "hard": [],
+      "soft": [
+        "mt_Be1A88GUpu",
+        "mt_EQQWKz03P8"
+      ],
+      "action": "No suitable walking-world player action: no stop examines atmospheric composition (nitrogen, oxygen, CO2) or evidence linking human CO2 emissions to global climate change.",
+      "reuse": "Unassigned. Atmospheric composition and climate science fit Act V-VI Library / globe-wall Earth-systems dossiers (keep data source-reviewed).",
+      "source": "dist/world/valley.mjs, dist/world/content/valley.json, dist/world/mill.mjs, dist/world/cauldron-core.mjs, dist/mending-shed-content.mjs, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could Act V-VI globe-wall climate data cards pair NOAA/Mauna Loa CO2 graphs with atmospheric gas proportions?"
+    },
+    {
+      "topic_id": "mt_0e5rZxbAeR",
+      "name": "Finite Resources & Recycling",
+      "place": null,
+      "character": "Bobbin and Dot",
+      "family": "S5-V",
+      "fit": 0,
+      "hard": [],
+      "soft": [
+        "mt_mTpV-0rtkO",
+        "mt_zsYW61cn_q"
+      ],
+      "action": "No suitable walking-world player action: no stop evaluates finite raw materials, extraction impacts, recycling, or circular-economy material reuse.",
+      "reuse": "Unassigned. Finite resources and recycling belong in Act V town-stewardship / Library dossiers.",
+      "source": "dist/world/valley.mjs, dist/world/content/valley.json, dist/world/mill.mjs, dist/world/cauldron-core.mjs, dist/mending-shed-content.mjs, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could an Act V valley repair-vs-replace trade-off card connect local mending directly to finite resources and recycling?"
+    },
+    {
+      "topic_id": "mt_UoqUPI_uNz",
+      "name": "Reactions That Release or Absorb Heat",
+      "place": null,
+      "character": "Lucie and Bobbin",
+      "family": "S5-VI",
+      "fit": 0,
+      "hard": [],
+      "soft": [
+        "mt_68pIoiiG4g",
+        "mt_CyV7crZ8hl",
+        "mt_v0K6GRi4ZL"
+      ],
+      "action": "No suitable walking-world player action: no stop contrasts exothermic (heat-releasing) and endothermic (heat-absorbing) reactions. SAFETY-FLAGGED: strictly simulated thermal-reaction examples.",
+      "reuse": "Unassigned. Exothermic and endothermic reactions belong in a safety-reviewed Act VI Library chemistry lab.",
+      "source": "dist/world/valley.mjs, dist/world/content/valley.json, dist/world/mill.mjs, dist/world/cauldron-core.mjs, dist/mending-shed-content.mjs, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Safety review required: could virtual thermometer profiles of cold-packs vs. hand-warmers contrast endothermic and exothermic changes safely?"
+    },
+    {
+      "topic_id": "mt_NckKLZ3uCE",
+      "name": "The Rock Cycle",
+      "place": null,
+      "character": "Dot and Lucie",
+      "family": "S7-III",
+      "fit": 0,
+      "hard": [
+        "mt_R6YoRXkRxS"
+      ],
+      "soft": [
+        "mt_gv_uoHkdjR",
+        "mt_yhhprm7dZK"
+      ],
+      "action": "No suitable walking-world player action: no stop models igneous, sedimentary, and metamorphic rock transformations across the rock cycle (parallels mt_z7AJZapsJj in open draft PR #742).",
+      "reuse": "Unassigned. The rock cycle belongs in Act III-IV Earth-science packs (hard prerequisite mt_R6YoRXkRxS Properties of materials was previously triaged as unassigned in s7-earth-systems.json).",
+      "source": "dist/world/valley.mjs, dist/world/content/valley.json, dist/world/mill.mjs, dist/world/cauldron-core.mjs, dist/mending-shed-content.mjs, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Should mt_NckKLZ3uCE and mt_z7AJZapsJj (draft PR #742) share one unified valley stone-tray and rock-cycle module?"
+    },
+    {
+      "topic_id": "mt_v0K6GRi4ZL",
+      "name": "Types of Chemical Reaction",
+      "place": null,
+      "character": "Lucie",
+      "family": "S5-VI",
+      "fit": 0,
+      "hard": [
+        "mt_1hgck6ucII"
+      ],
+      "soft": [
+        "mt_Sc_SorJhXW"
+      ],
+      "action": "No suitable walking-world player action: no stop classifies combustion, oxidation, thermal decomposition, and displacement reactions. SAFETY-FLAGGED: combustion and thermal decomposition must stay strictly simulated.",
+      "reuse": "Unassigned. Chemical reaction types belong in a safety-reviewed Act VI Library chemistry module (hard prerequisite mt_1hgck6ucII is unassigned).",
+      "source": "dist/world/valley.mjs, dist/world/content/valley.json, dist/world/mill.mjs, dist/world/cauldron-core.mjs, dist/mending-shed-content.mjs, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Safety review required: should Types of Chemical Reaction stay inside an Act VI virtual chemistry notebook?"
+    },
+    {
+      "topic_id": "mt_zsYW61cn_q",
+      "name": "The Reactivity Series",
+      "place": null,
+      "character": "Lucie and Bobbin",
+      "family": "S5-VI",
+      "fit": 0,
+      "hard": [
+        "mt_Sc_SorJhXW",
+        "mt_v0K6GRi4ZL"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop orders metals in the reactivity series or explains metal displacement and industrial carbon extraction. SAFETY-FLAGGED: strictly simulated reactions.",
+      "reuse": "Unassigned. Reactivity series and metal extraction belong in a safety-reviewed Act VI Library chemistry lab (hard prerequisites mt_Sc_SorJhXW and mt_v0K6GRi4ZL are unassigned).",
+      "source": "dist/world/valley.mjs, dist/world/content/valley.json, dist/world/mill.mjs, dist/world/cauldron-core.mjs, dist/mending-shed-content.mjs, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Safety review required: could a virtual displacement matrix let Act VI learners deduce the reactivity order of metals from simulated observations?"
+    },
+    {
+      "topic_id": "mt_w83U-_noVR",
+      "name": "Ceramics, Polymers & Composites",
+      "place": null,
+      "character": "Bobbin and Lucie",
+      "family": "S5-VI",
+      "fit": 0,
+      "hard": [],
+      "soft": [
+        "mt_Sc_SorJhXW"
+      ],
+      "action": "No suitable walking-world player action: no stop compares properties and uses of ceramics, polymers, and composite materials.",
+      "reuse": "Unassigned. Ceramics, polymers, and composites fit Act V-VI Library materials-engineering dossiers.",
+      "source": "dist/world/valley.mjs, dist/world/content/valley.json, dist/world/mill.mjs, dist/world/cauldron-core.mjs, dist/mending-shed-content.mjs, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could an Act V-VI workshop materials folio contrast pottery ceramics, flexible polymers, and layered fiberglass/plywood composites?"
+    }
+  ]
+}
