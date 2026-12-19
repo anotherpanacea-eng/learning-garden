@@ -69,6 +69,8 @@ def play(page, origin):
     expect(reply).to_be_empty()
     expect(count).to_contain_text('Bank · 12')
     hit('try')
+    expect(box.locator('.reed-supper .apple')).to_have_count(3)
+    expect(box.locator('.reed-bank .apple')).to_have_count(9)
     hit('fill', 2)
     hit('one', 2)
     expect(count).to_contain_text('8 to market')

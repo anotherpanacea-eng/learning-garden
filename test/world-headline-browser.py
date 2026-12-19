@@ -109,6 +109,12 @@ def play(page, origin):
 
     opening['choose'](page)
     farm['pick_farm'](page, 'Bee')
+    paris()
+    page.locator('#a4-open-gazette').tap()
+    open_draft()
+    expect(desk.locator('[data-reading=full]')).to_have_attribute('aria-pressed', 'true')
+    page.locator('#a4-close').tap()
+    first['back_to_path'](page)
     first['open_story'](page)
     page.locator('#page-act5').tap()
     page.locator('[data-a5-path=gazette]').tap()

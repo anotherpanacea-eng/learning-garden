@@ -41,6 +41,7 @@ export function mountReedMat(box, round, quick) {
         <div>Bank<div class="reed-bank"></div></div>
         <div>Mat<div class="reed-mat"></div></div>
         <div>Reeds<div class="reed-pairs"></div></div>
+        <div class="reed-supper" hidden>Supper <i class="apple"></i><i class="apple"></i><i class="apple"></i></div>
       </div>
       <div role="status" aria-atomic="true">
         <p class="reed-count"></p>
@@ -88,6 +89,7 @@ export function mountReedMat(box, round, quick) {
     button('words').setAttribute('aria-pressed', String(words));
     button('pictures').setAttribute('aria-pressed', String(pictures));
     get('stores').hidden = !pictures;
+    get('supper').hidden = sponge || !ready;
     get('bank').innerHTML = '<i class="apple"></i>'.repeat(mat.bank);
     get('mat').innerHTML = '<i class="apple"></i>'.repeat(mat.mat) + '<i></i>'.repeat(3 - mat.mat);
     get('pairs').innerHTML = '<span><i></i><i></i></span>'.repeat(mat.lots);

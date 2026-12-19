@@ -1,6 +1,6 @@
 /* Generated for dist/world by scripts/build-world-offline.mjs. */
 const generation = {
-  "fingerprint": "50c18298ec755e5c879402ca7ee82d44bf76dad83b9d9e9c0dc600f3ad0f154d",
+  "fingerprint": "7bb783db1937aa5a5a270b2af0b73ddbb93063b74fdb3bf4d1677d7210a3dde8",
   "assets": [
     [
       "../act-two-content.mjs",
@@ -60,7 +60,7 @@ const generation = {
     ],
     [
       "act-four-gazette.mjs",
-      "e7000611568b6cac46970a65f185e2d7e99e9a9b51b5ddc428980e0c0dbbebf6"
+      "f2284c027ba33d59d950a6ef3c2f1268630bc75869fbaf1b5bace34c11388206"
     ],
     [
       "act-four-meeting.css",
@@ -932,7 +932,7 @@ const generation = {
     ],
     [
       "market-rate.css",
-      "e4c45bba04cc20d81e57f6205b2b7d9b930e773ad177a2b5939e7f03086dfb16"
+      "03ec8bbf7bef6a6a502336e6cca020f6785381f7dd5728448edba66f6964c86f"
     ],
     [
       "market-rate.mjs",
@@ -1072,7 +1072,7 @@ const generation = {
     ],
     [
       "reed-trade.mjs",
-      "510dd6a1882f149982ae5013cda0c3f5174ac263e0790fe32009577c46b2c1fd"
+      "4cfd00a50bf79620ee0327a3139a10156b9aac2356433d913d3a7dad73ac07d0"
     ],
     [
       "reed.css",
