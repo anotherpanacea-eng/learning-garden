@@ -1,0 +1,272 @@
+{
+  "order": "TOPIC-TRIAGE-w10-s1",
+  "fleet": "LG-103",
+  "pins": {
+    "main": "97e1a0ce87b039a7d97110b8d0218e3658389365",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "review": "Neon High LG-103 Wave 10 Science triage pass (revised after Codex Astra 6.3 review). Candidate homes only. World fit, existing Library/Act IV references, mandatory USGS/FEMA hazard safety gates, specialist genetics review, and wildlife-safety bounds kept explicit; prerequisite statuses traced against main (97e1a0ce) and external draft triage candidates.",
+  "fit": "0 close reuse, 0 partial fit, 14 unassigned. Family is an authoring suggestion.",
+  "open_questions": [
+    "All 14 topics in w10-s1 (6 Animals of the World + 8 Ecosystems & Habitats, strand S3) are unassigned in /world/ at 97e1a0ce.",
+    "Global wildlife topics (mt_goZW_hQUa4, mt_bK84sPehyP, mt_DCelLx_H1A, mt_YynJoQcm_M) pair naturally with Dot’s globe wall and travel postcards in Act II-IV without pretending local valley fauna alone covers rainforests or savannas.",
+    "Wildlife safety note on mt_muxjw0fxxN (Wild, Farm & Pet Animals): preserve clear guidance that wild animals should always be observed calmly from a safe distance."
+  ],
+  "rows": [
+    {
+      "topic_id": "mt_oLHXfLujmh",
+      "name": "Animal Homes",
+      "place": null,
+      "character": "Dot and Pip",
+      "family": "S3-I",
+      "fit": 0,
+      "hard": [
+        "mt_v3Vz_Pgjjv"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop matches animals to the homes they build or find (nests, burrows, hives, shells, webs) and how shelters protect young.",
+      "reuse": "Unassigned. Animal homes and shelter functions are absent in /world/ (hard prerequisite mt_v3Vz_Pgjjv is unassigned).",
+      "source": "dist/world/valley.mjs, dist/world/content/valley.json, dist/world/content/first-page.json, dist/world/content/strings.acts36.en.json, dist/world/garden-book.mjs, dist/world/marsh-scene.mjs, dist/act-four-content.mjs, dist/living-spiral-content.mjs, dist/living-spiral-ui.mjs, dist/life-stages-content.mjs, dist/food-links-content.mjs, dist/body-clues-content.mjs, factory/out/topic-triage/s8-w3-3.json, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could a North woods field-guide card match valley birds, rabbits, bees, and spiders to their shelters?"
+    },
+    {
+      "topic_id": "mt_goZW_hQUa4",
+      "name": "Animal Record-Holders",
+      "place": null,
+      "character": "Dot and Lucie",
+      "family": "S3-I",
+      "fit": 0,
+      "hard": [
+        "mt_v3Vz_Pgjjv"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop compares global animal record-holders (blue whale, cheetah, bee hummingbird, giraffe) against familiar scale benchmarks.",
+      "reuse": "Unassigned. Animal record-holders and size comparisons fit globe-wall postcards (hard prerequisite mt_v3Vz_Pgjjv is unassigned).",
+      "source": "dist/world/valley.mjs, dist/world/content/valley.json, dist/world/content/first-page.json, dist/world/content/strings.acts36.en.json, dist/world/garden-book.mjs, dist/world/marsh-scene.mjs, dist/act-four-content.mjs, dist/living-spiral-content.mjs, dist/living-spiral-ui.mjs, dist/life-stages-content.mjs, dist/food-links-content.mjs, dist/body-clues-content.mjs, factory/out/topic-triage/s8-w3-3.json, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could Dot’s globe wall compare a blue whale’s length to Willowbank’s ferry boat and a bee hummingbird to a thimble?"
+    },
+    {
+      "topic_id": "mt_muxjw0fxxN",
+      "name": "Wild, Farm & Pet Animals",
+      "place": null,
+      "character": "Dot and Pip",
+      "family": "S3-I",
+      "fit": 0,
+      "hard": [
+        "mt_v3Vz_Pgjjv"
+      ],
+      "soft": [
+        "mt_zVLOm6U7bh"
+      ],
+      "action": "No suitable walking-world player action: no stop contrasts wild animals, farm animals, and pets or teaches observing wild animals from a safe distance.",
+      "reuse": "Unassigned. Wild vs. farm vs. pet classification is absent in /world/ (hard prerequisite mt_v3Vz_Pgjjv is unassigned).",
+      "source": "dist/world/valley.mjs, dist/world/content/valley.json, dist/world/content/first-page.json, dist/world/content/strings.acts36.en.json, dist/world/garden-book.mjs, dist/world/marsh-scene.mjs, dist/act-four-content.mjs, dist/living-spiral-content.mjs, dist/living-spiral-ui.mjs, dist/life-stages-content.mjs, dist/food-links-content.mjs, dist/body-clues-content.mjs, factory/out/topic-triage/s8-w3-3.json, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could a valley sorting card distinguish farm animals, pets, and wild woodland creatures that should be watched gently from afar?"
+    },
+    {
+      "topic_id": "mt_bK84sPehyP",
+      "name": "Animal Migration",
+      "place": null,
+      "character": "Dot and Lucie",
+      "family": "S3-II",
+      "fit": 0,
+      "hard": [
+        "mt_v3Vz_Pgjjv"
+      ],
+      "soft": [
+        "mt_7OJjLOl0fz",
+        "mt_YynJoQcm_M"
+      ],
+      "action": "No suitable walking-world player action: no stop traces seasonal animal migrations (Arctic terns, monarch butterflies, wildebeest, humpback whales) linked to food and breeding.",
+      "reuse": "Unassigned. Global animal migration maps fit Dot’s globe wall in Act II-III (hard prerequisite mt_v3Vz_Pgjjv is unassigned).",
+      "source": "dist/world/valley.mjs, dist/world/content/valley.json, dist/world/content/first-page.json, dist/world/content/strings.acts36.en.json, dist/world/garden-book.mjs, dist/world/marsh-scene.mjs, dist/act-four-content.mjs, dist/living-spiral-content.mjs, dist/living-spiral-ui.mjs, dist/life-stages-content.mjs, dist/food-links-content.mjs, dist/body-clues-content.mjs, factory/out/topic-triage/s8-w3-3.json, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could seasonal ribbon pins across Dot’s globe wall trace monarch butterfly and Arctic tern migration routes?"
+    },
+    {
+      "topic_id": "mt_DCelLx_H1A",
+      "name": "Rainforest Animals",
+      "place": null,
+      "character": "Dot and Lucie",
+      "family": "S3-II",
+      "fit": 0,
+      "hard": [
+        "mt_v3Vz_Pgjjv"
+      ],
+      "soft": [
+        "mt_-0cjwyYhce",
+        "mt_oLHXfLujmh",
+        "mt_xVW5U41tbp"
+      ],
+      "action": "No suitable walking-world player action: no stop explores tropical rainforest layers (canopy, understory, forest floor) and the animals living in each layer.",
+      "reuse": "Unassigned. Rainforest habitat layers fit equatorial postcards at Dot’s globe wall (hard prerequisite mt_v3Vz_Pgjjv is unassigned).",
+      "source": "dist/world/valley.mjs, dist/world/content/valley.json, dist/world/content/first-page.json, dist/world/content/strings.acts36.en.json, dist/world/garden-book.mjs, dist/world/marsh-scene.mjs, dist/act-four-content.mjs, dist/living-spiral-content.mjs, dist/living-spiral-ui.mjs, dist/life-stages-content.mjs, dist/food-links-content.mjs, dist/body-clues-content.mjs, factory/out/topic-triage/s8-w3-3.json, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could a layered vertical postcard from an equatorial expedition place toucans, monkeys, frogs, and jaguars in their rainforest strata?"
+    },
+    {
+      "topic_id": "mt_YynJoQcm_M",
+      "name": "Savanna & Grassland Animals",
+      "place": null,
+      "character": "Dot and Lucie",
+      "family": "S3-II",
+      "fit": 0,
+      "hard": [
+        "mt_v3Vz_Pgjjv"
+      ],
+      "soft": [
+        "mt_muxjw0fxxN"
+      ],
+      "action": "No suitable walking-world player action: no stop compares African savanna and North American grassland herds and predator-prey interactions in open spaces.",
+      "reuse": "Unassigned. Savanna and grassland biome ecology fits globe-wall postcards (hard prerequisite mt_v3Vz_Pgjjv is unassigned).",
+      "source": "dist/world/valley.mjs, dist/world/content/valley.json, dist/world/content/first-page.json, dist/world/content/strings.acts36.en.json, dist/world/garden-book.mjs, dist/world/marsh-scene.mjs, dist/act-four-content.mjs, dist/living-spiral-content.mjs, dist/living-spiral-ui.mjs, dist/life-stages-content.mjs, dist/food-links-content.mjs, dist/body-clues-content.mjs, factory/out/topic-triage/s8-w3-3.json, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could comparing prairie dogs and bison with savanna zebras and elephants show why herds form on open grasslands?"
+    },
+    {
+      "topic_id": "mt_i4bDqjyglj",
+      "name": "Animal Groups & Survival",
+      "place": null,
+      "character": "Dot",
+      "family": "S3-III",
+      "fit": 0,
+      "hard": [
+        "mt_cM8YS6NXqi"
+      ],
+      "soft": [
+        "mt_YynJoQcm_M",
+        "mt_fDoE-pL6Jv",
+        "mt_guaaD6Dn2M"
+      ],
+      "action": "No suitable walking-world player action: no stop asks the player to argue from evidence how animal groups (herds, packs, colonies, flocks) help members survive.",
+      "reuse": "Unassigned in /world/. Group-survival argumentation is absent in /world/ (hard prerequisite mt_cM8YS6NXqi holds a Library scoped-practice reference at #living).",
+      "source": "dist/world/valley.mjs, dist/world/content/valley.json, dist/world/content/first-page.json, dist/world/content/strings.acts36.en.json, dist/world/garden-book.mjs, dist/world/marsh-scene.mjs, dist/act-four-content.mjs, dist/living-spiral-content.mjs, dist/living-spiral-ui.mjs, dist/life-stages-content.mjs, dist/food-links-content.mjs, dist/body-clues-content.mjs, factory/out/topic-triage/s8-w3-3.json, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could observing a flock of valley geese or a colony of bees ask what survival advantages group living provides?"
+    },
+    {
+      "topic_id": "mt_Wyd-l-6H7G",
+      "name": "Changing Environments",
+      "place": null,
+      "character": "Dot",
+      "family": "S3-III",
+      "fit": 0,
+      "hard": [
+        "mt_cM8YS6NXqi"
+      ],
+      "soft": [
+        "mt_EygMHKs8Ed",
+        "mt_Fw0bbM1e_g"
+      ],
+      "action": "No suitable walking-world player action: while first-page.json:19 narratively notes floodwater ruining the dragons’ dry roost, no interactive stop lets the player investigate how environmental changes (drought, flooding, clearing) affect real organisms.",
+      "reuse": "Unassigned in /world/. Environmental-change impacts are absent in /world/ (hard prerequisite mt_cM8YS6NXqi holds a Library scoped-practice reference at #living).",
+      "source": "dist/world/valley.mjs, dist/world/content/valley.json, dist/world/content/first-page.json, dist/world/content/strings.acts36.en.json, dist/world/garden-book.mjs, dist/world/marsh-scene.mjs, dist/act-four-content.mjs, dist/living-spiral-content.mjs, dist/living-spiral-ui.mjs, dist/life-stages-content.mjs, dist/food-links-content.mjs, dist/body-clues-content.mjs, factory/out/topic-triage/s8-w3-3.json, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could an Act III-IV dry-summer marsh scenario ask which pond organisms cope best and which struggle when water drops?"
+    },
+    {
+      "topic_id": "mt_M7XhBBzYof",
+      "name": "Ecology Vocabulary",
+      "place": null,
+      "character": "Dot and Lucie",
+      "family": "S3-III",
+      "fit": 0,
+      "hard": [],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop teaches ecological-role terms (producer, consumer, predator, prey, herbivore, carnivore, omnivore, decomposer, food web, nutrient cycle) interactively.",
+      "reuse": "Unassigned. Ecology vocabulary belongs in Act III-IV Dot’s field glossary / Library #living.",
+      "source": "dist/world/valley.mjs, dist/world/content/valley.json, dist/world/content/first-page.json, dist/world/content/strings.acts36.en.json, dist/world/garden-book.mjs, dist/world/marsh-scene.mjs, dist/act-four-content.mjs, dist/living-spiral-content.mjs, dist/living-spiral-ui.mjs, dist/life-stages-content.mjs, dist/food-links-content.mjs, dist/body-clues-content.mjs, factory/out/topic-triage/s8-w3-3.json, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could Dot’s nature-notebook glossary pair producer, consumer, and decomposer tags with real valley organisms?"
+    },
+    {
+      "topic_id": "mt_oB-L8EVdIP",
+      "name": "Food Chains & Energy Transfer",
+      "place": null,
+      "character": "Dot",
+      "family": "S3-III",
+      "fit": 0,
+      "hard": [
+        "mt_EygMHKs8Ed",
+        "mt_M7XhBBzYof"
+      ],
+      "soft": [
+        "mt_1LFVPjdGg-",
+        "mt_E1wR8IfCV6",
+        "mt_OnV_DTp5i8"
+      ],
+      "action": "No suitable walking-world player action: no stop constructs food chains showing producers, predators, prey, and directional energy arrows between trophic levels.",
+      "reuse": "Unassigned in /world/. Food-chain energy transfer is absent in /world/ (hard prerequisite mt_EygMHKs8Ed has a partial fit at marsh on main; mt_M7XhBBzYof is unassigned).",
+      "source": "dist/world/valley.mjs, dist/world/content/valley.json, dist/world/content/first-page.json, dist/world/content/strings.acts36.en.json, dist/world/garden-book.mjs, dist/world/marsh-scene.mjs, dist/act-four-content.mjs, dist/living-spiral-content.mjs, dist/living-spiral-ui.mjs, dist/life-stages-content.mjs, dist/food-links-content.mjs, dist/body-clues-content.mjs, factory/out/topic-triage/s8-w3-3.json, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could an Old marsh card builder connect reeds -> snail -> frog -> heron with energy-transfer arrows?"
+    },
+    {
+      "topic_id": "mt_AylKwhbDWM",
+      "name": "Grouping Living Things",
+      "place": null,
+      "character": "Dot",
+      "family": "S3-III",
+      "fit": 0,
+      "hard": [
+        "mt_1J5fwxNDxL",
+        "mt_ppENoD8vf1"
+      ],
+      "soft": [
+        "mt_4vHa3I5bNj",
+        "mt_OtShuvs3x8",
+        "mt__aHSZTm5k5",
+        "mt_zVLOm6U7bh"
+      ],
+      "action": "No suitable walking-world player action: no stop lets the player group the same set of living things in multiple valid ways by observable features.",
+      "reuse": "Unassigned in /world/. Multi-criteria organism grouping is absent in /world/ (hard prerequisite mt_ppENoD8vf1 holds a Library explanation reference at #living; mt_1J5fwxNDxL is unassigned).",
+      "source": "dist/world/valley.mjs, dist/world/content/valley.json, dist/world/content/first-page.json, dist/world/content/strings.acts36.en.json, dist/world/garden-book.mjs, dist/world/marsh-scene.mjs, dist/act-four-content.mjs, dist/living-spiral-content.mjs, dist/living-spiral-ui.mjs, dist/life-stages-content.mjs, dist/food-links-content.mjs, dist/body-clues-content.mjs, factory/out/topic-triage/s8-w3-3.json, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could Dot’s field tray ask players to sort the same 8 valley creatures first by habitat, then by body covering?"
+    },
+    {
+      "topic_id": "mt_brgde1Vx0P",
+      "name": "Classification Keys",
+      "place": null,
+      "character": "Dot",
+      "family": "S3-III",
+      "fit": 0,
+      "hard": [
+        "mt_1J5fwxNDxL",
+        "mt_AylKwhbDWM"
+      ],
+      "soft": [
+        "mt__bhJX2SuFJ"
+      ],
+      "action": "No suitable walking-world player action: no stop builds or uses multi-step classification keys across plants and animals in local and wider habitats.",
+      "reuse": "Unassigned. General biological classification keys are absent in /world/ (hard prerequisites mt_1J5fwxNDxL and mt_AylKwhbDWM are unassigned).",
+      "source": "dist/world/valley.mjs, dist/world/content/valley.json, dist/world/content/first-page.json, dist/world/content/strings.acts36.en.json, dist/world/garden-book.mjs, dist/world/marsh-scene.mjs, dist/act-four-content.mjs, dist/living-spiral-content.mjs, dist/living-spiral-ui.mjs, dist/life-stages-content.mjs, dist/food-links-content.mjs, dist/body-clues-content.mjs, factory/out/topic-triage/s8-w3-3.json, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could a North woods leaf-and-pond dichotomous key extend minibeast sorting to trees and amphibians?"
+    },
+    {
+      "topic_id": "mt_uVaS12lN1i",
+      "name": "Reading Food Web Diagrams",
+      "place": null,
+      "character": "Dot",
+      "family": "S3-IV",
+      "fit": 0,
+      "hard": [],
+      "soft": [
+        "mt_loYPGHJ8lm"
+      ],
+      "action": "No suitable walking-world player action: no stop reads food-web diagrams to trace multiple linked chains or predict ripple effects when one species is added or removed.",
+      "reuse": "Unassigned. Interpreting food-web diagrams fits Act IV Old marsh ecology studies.",
+      "source": "dist/world/valley.mjs, dist/world/content/valley.json, dist/world/content/first-page.json, dist/world/content/strings.acts36.en.json, dist/world/garden-book.mjs, dist/world/marsh-scene.mjs, dist/act-four-content.mjs, dist/living-spiral-content.mjs, dist/living-spiral-ui.mjs, dist/life-stages-content.mjs, dist/food-links-content.mjs, dist/body-clues-content.mjs, factory/out/topic-triage/s8-w3-3.json, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could an Act IV marsh food-web diagram let players toggle one species off and predict which two populations rise or fall?"
+    },
+    {
+      "topic_id": "mt_IY3KwGLZgk",
+      "name": "Classifying Organisms",
+      "place": null,
+      "character": "Dot and Lucie",
+      "family": "S3-IV",
+      "fit": 0,
+      "hard": [
+        "mt_AylKwhbDWM",
+        "mt_brgde1Vx0P"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop classifies living things broadly into micro-organisms, plants, and animals from shared observable traits.",
+      "reuse": "Unassigned. Broad taxonomic classification including micro-organisms fits Act IV-V Library biology (hard prerequisites mt_AylKwhbDWM and mt_brgde1Vx0P are unassigned).",
+      "source": "dist/world/valley.mjs, dist/world/content/valley.json, dist/world/content/first-page.json, dist/world/content/strings.acts36.en.json, dist/world/garden-book.mjs, dist/world/marsh-scene.mjs, dist/act-four-content.mjs, dist/living-spiral-content.mjs, dist/living-spiral-ui.mjs, dist/life-stages-content.mjs, dist/food-links-content.mjs, dist/body-clues-content.mjs, factory/out/topic-triage/s8-w3-3.json, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could pairing Dot’s pond specimens with Lucie’s Library microscope slides group micro-organisms, plants, and animals together?"
+    }
+  ]
+}
