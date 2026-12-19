@@ -42,7 +42,7 @@
         "mt_4A7FYmvVhA"
       ],
       "action": "No suitable walking-world player action: no stop asks the player to rehearse a sentence aloud before writing it down. Requires a real human listener and offline writing.",
-      "reuse": "Unassigned. Oral sentence composition before writing cannot be evidenced by button taps (hard prerequisites mt_N8CpN1EJrP and mt_o8ciHks8t2 are unassigned).",
+      "reuse": "Unassigned. Oral sentence composition before writing cannot be evidenced by button taps (hard prerequisites mt_N8CpN1EJrP and mt_o8ciHks8t2 are unassigned). Treat the early encounter as exposure only. Rehearse one line aloud. Revisit planning and revising it after naming those writing steps. Check the full hard chain before independent use (planned through Act II).",
       "source": "dist/world/loft.mjs, dist/world/loft-core.mjs, dist/world/paper-quay.mjs, dist/world/bookstall.mjs, dist/word-room-content.mjs, dist/writing-revision-content.mjs, curriculum/topic-coverage.csv, factory/packs.json",
       "question": "Should oral rehearsal stay a grown-up table prompt paired with paper notes rather than a screen substitute?"
     },
@@ -63,7 +63,7 @@
         "mt_sSQlLOnAow"
       ],
       "action": "No suitable walking-world player action: loft-core.mjs orders three stage cues (light, hat, bow) rather than writing sequenced sentences for a beginning-middle-ending story.",
-      "reuse": "Unassigned. Independent narrative sentence writing is absent in /world/ (hard prerequisites mt_PJyCGJz5Hv and mt_o8ciHks8t2 are unassigned).",
+      "reuse": "Unassigned. Independent narrative sentence writing is absent in /world/ (hard prerequisites mt_PJyCGJz5Hv and mt_o8ciHks8t2 are unassigned). Treat the early encounter as exposure only. Order three pictures now. Draft a second ending after learning how to plan and revise. Check the full hard chain before independent use (planned through Act II).",
       "source": "dist/world/loft.mjs, dist/world/loft-core.mjs, dist/world/paper-quay.mjs, dist/world/bookstall.mjs, dist/word-room-content.mjs, dist/writing-revision-content.mjs, curriculum/topic-coverage.csv, factory/packs.json",
       "question": "Could Story Loft pair a three-beat picture strip with an optional paper-or-dictated beginning, middle, and ending caption?"
     },
