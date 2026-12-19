@@ -1,0 +1,55 @@
+#a4-meeting { min-width: 0; }
+#a4-meeting .a4-plans {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  margin: 8px 0 12px;
+}
+#a4-meeting button { min-height: 44px; min-width: 44px; font-size: 1rem; }
+#a4-meeting .a4-plans button {
+  padding: 7px 4px;
+  line-height: 1.2;
+  border-radius: 10px 10px 4px 4px;
+  border: 2px solid #996234;
+  background: #ffefc3;
+  color: #533220;
+}
+#a4-meeting button[aria-pressed=true], #a4-keep-plan:enabled {
+  background: #1a5a53; color: #fff7dc; border-color: #123c38;
+}
+#a4-meeting button[aria-pressed=true] { box-shadow: inset 0 -4px #f5c86b; }
+#act-four .a4-plan-spread {
+  display: grid;
+  gap: 12px;
+  align-items: start;
+  grid-template-columns: repeat(auto-fit,minmax(min(100%,20rem),1fr));
+}
+#a4-meeting-map, .a4-signed-map {
+  border-radius: 12px;
+  background: #f9dc9b;
+  border: 4px double #84532b;
+  box-shadow: 0 3px #89552755;
+  overflow: hidden;
+}
+.a4-signed-map { align-self: center; }
+#a4-meeting-map svg, .a4-signed-map svg { display: block; width: 100%; height: auto; }
+#a4-plan-details { color: #443020; font: 1.05rem/1.35 Georgia, serif; }
+#a4-plan-details strong { display: block; margin-bottom: .4em; color: #164c46; }
+#a4-plan-details p { margin: .42em 0; padding-left: .6em; border-left: 4px solid #69893d; }
+#a4-plan-details p:nth-of-type(2) { border-color: #387d8a; }
+#a4-plan-details p:nth-of-type(3) { border-color: #b45b27; }
+#a4-meeting-example summary {
+  min-height: 44px; padding: 10px 4px; cursor: pointer; color: #194c49; font-weight: bold;
+}
+#a4-meeting .a4-worries { min-width: 0; margin-inline: 0; }
+#a4-meeting .a4-worries legend { padding: 0 6px; font-weight: bold; }
+#a4-meeting .a4-worries button { flex: 1 1 13rem; }
+#a4-meeting :is(button,summary):focus-visible, #a4-plan-status:focus-visible {
+  outline: 3px solid #693e82; outline-offset: 2px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  #a4-meeting .a4-plans button { animation: a4-pin .28s ease-out backwards; }
+  #a4-meeting .a4-plans button:nth-child(2) { animation-delay: .12s; }
+  #a4-meeting .a4-plans button:nth-child(3) { animation-delay: .24s; }
+  @keyframes a4-pin { from { transform: translateY(-6px) rotate(-2deg); } }
+}

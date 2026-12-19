@@ -26,7 +26,14 @@
   background: linear-gradient(#d3ecec, #fff8d8 75%, #c1dbab);
   padding: 8px; color: var(--deep);
 }
-#owl-window svg { flex: none; width: clamp(64px, 22vw, 100px); height: auto; }
+#owl-window :is(svg, img) {
+  flex: none; width: clamp(64px, 22vw, 100px); height: clamp(64px, 22vw, 100px);
+}
+/* Four square frames. The pose tracks the selected clue, never the result. */
+#owl-window img { object-fit: cover; object-position: left; }
+#owl-window[data-clue=colour] img { object-position: 33.333333% center; }
+#owl-window[data-clue=shape] img { object-position: 66.666667% center; }
+#owl-window[data-clue=water] img { object-position: right; }
 #owl-window p { margin: 2px 0; }
 #owl-window .owl-head { transform-origin: 53px 45px; }
 #owl-window[data-clue=colour] .owl-head { transform: rotate(-11deg); }

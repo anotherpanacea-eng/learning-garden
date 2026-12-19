@@ -3,10 +3,11 @@ import {CauldronRound, availablePickups, ingredients, nextRequest, nextStep} fro
 import {attachWelcome} from './welcome.mjs';
 import {attachFarmPanel} from './farm-panel.mjs';
 import {attachLibraryDoor} from './library-door.mjs';
-import {hasArt, heldFlask, paintActor, paintBarn, portrait, showPicture, signpost, stamp, townFront} from './paint.mjs';
+import {hasArt, hatchedMarker, heldFlask, paintActor, paintBarn, portrait, showPicture, signpost, stamp, townFront} from './paint.mjs';
 import {paintPot} from './pot-picture.mjs';
 import {attachSkyWhale} from './sky-whale.mjs';
 import {attachShadowTheatre} from './shadow.mjs';
+import {isIslandEggHatched} from './act-six-core.mjs';
 import {attachNest} from './nest.mjs';
 import {attachBreakfast} from './breakfast.mjs';
 import {attachClockwork} from './clockwork.mjs';
@@ -247,7 +248,7 @@ function stepWords(step, spoken) {
   const site = siteById[step.site];
   const place = site && names[site.id];
   switch (step.code) {
-    case 'first-visit': return `Broken barn? Go talk to the neighbour.`;
+    case 'first-visit': return spoken ? 'Broken barn? Go talk to the neighbour.' : 'Find Pip’s broken barn.';
     case 'visit': return `Someone at the ${place} needs help. Go and talk to them.`;
     case 'gather': {
       if (spoken) return `For the ${place} potion, find these. ${countedNames(step.missing)}`;
@@ -262,7 +263,7 @@ function stepWords(step, spoken) {
   }
 }
 
-function paintSite(actor, stage) {
+function paintSite(actor, stage, business) {
   const drawing = actor.building;
   drawing.clear();
   const repaired = stage?.state === 'mended';
@@ -284,7 +285,9 @@ function paintSite(actor, stage) {
     return;
   }
   if (actor.town) {
-    townFront(drawing, repaired, colour);
+    const painted = actor.changeFront?.(repaired, business, colour);
+    if (repaired || !painted) townFront(drawing, repaired, colour);
+    actor.showShop?.(repaired && !painted ? business : null);
     return;
   }
   drawing.fillStyle(repaired ? colour : 0x887367).fillRect(-29, -34, 58, 35);
@@ -328,6 +331,7 @@ export function attachCauldron(scene) {
       // The nest sits beside its approach tile, even when the hero is flying.
       actor.moored = true;
       actor.marker.setPosition(actor.x - 28, actor.y + 12).setDepth(.55);
+      actor.shell = actor.marker;
       actor.song = scene.add.text(actor.x - 66, actor.y - 45, '♫', {
         fontSize: '24px', color: '#4b2853', stroke: '#fff7bd', strokeThickness: 4, resolution: textResolution,
       }).setDepth(.6);
@@ -390,7 +394,9 @@ export function attachCauldron(scene) {
   let step = nextStep(round, seen);
   const controls = new Map();
   let nearby, sound, requestId, decision, markedJob;
+  // Keep a quiet tab quiet on reload. No sound setting belongs to a farm.
   let muted = false;
+  try { muted = sessionStorage.getItem('willowbank-muted') === '1'; } catch { /* Storage can be unavailable. */ }
   const voices = new Set();
   function stopNotes() {
     for (const tone of voices) tone.stop();
@@ -531,7 +537,26 @@ export function attachCauldron(scene) {
 
   const cutsceneOwnedActors = new Set();
 
+  const island = actors.find(actor => actor.id === 'egg');
+  function refreshNest() {
+    const hatched = isIslandEggHatched(round.story);
+    const label = hatched ? 'Meet the little dragon' : round.egg ? 'Hum to the egg' : 'Look at the egg';
+    if (island.label === label && island.hatched === hatched) return;
+    island.label = label;
+    island.hatched = hatched;
+    if (hatched) {
+      island.dragon ??= hatchedMarker(scene, island.shell.x, island.shell.y);
+      if (showingEgg) announce('');
+    }
+    island.shell.setVisible(!hatched);
+    island.dragon?.setVisible(hatched);
+    island.marker = hatched ? island.dragon : island.shell;
+    island.song.setVisible(hatched || round.egg);
+  }
+
   function setNearby(hero, autoPick = false) {
+    // The rain may arrive via Story without a cauldron action or a farm reload.
+    refreshNest();
     day?.nearby();
     let best = reach;
     nearby = null;
@@ -565,7 +590,7 @@ export function attachCauldron(scene) {
     const label = nearby?.label ?? '';
     if (action.textContent !== label) {
       action.replaceChildren();
-      if (nearby) action.append(portrait(scene, nearby.item ?? nearby.id), label);
+      if (nearby) action.append(portrait(scene, nearby.hatched ? 'hatchling' : nearby.item ?? nearby.id), label);
     }
     const hidden = !nearby;
     if (action.hidden !== hidden) action.hidden = hidden;
@@ -881,16 +906,14 @@ export function attachCauldron(scene) {
     syncPickups();
     for (const actor of actors) {
       actor.marker.setVisible(enabled(actor));
-      if (actor.id === 'egg') {
-        actor.label = round.egg ? 'Hum to the egg' : 'Look at the egg';
-        actor.song.setVisible(round.egg);
-      }
+      if (actor.id === 'egg') refreshNest();
       if (!actor.site) continue;
       const stage = round.places[actor.id];
-      paintSite(actor, stage);
-      const shop = BUSINESSES.find(business => business.id === stage?.business);
-      if (actor.showShop) actor.showShop(shop);
-      else actor.marker.setText(shop ? `${actor.icon}${shop.icon}` : actor.icon);
+      // A portable farm can carry extra fields. Only a mended shop owns a sign.
+      const shop = actor.site.kind === 'shop' && stage?.state === 'mended'
+        ? BUSINESSES.find(business => business.id === stage.business) : null;
+      paintSite(actor, stage, shop);
+      if (!actor.showShop) actor.marker.setText(shop ? `${actor.icon}${shop.icon}` : actor.icon);
     }
     byId('potion-bag').hidden = !round.potion;
     flask(round.potion, SCHOOLS.find(school => school.id === round.school)?.color ?? null);
@@ -938,10 +961,10 @@ export function attachCauldron(scene) {
     const target = guideTarget(scene.hero);
     button.hidden = !target;
     if (!target) return;
-    const name = target.portion ?? (target.id === 'barn' ? 'Pip' : 'the ' + (names[target.id] ?? target.id));
+    const name = target.hatched ? 'the little dragon' : target.portion ?? (target.id === 'barn' ? 'Pip' : 'the ' + (names[target.id] ?? target.id));
     const verb = nearby === target ? 'Back to ' : scene.flying ? 'Fly to ' : 'Walk to ';
     button.replaceChildren(button.querySelector('svg'), 'Repairs · ' + verb + name,
-      portrait(scene, target.item ?? target.id));
+      portrait(scene, target.hatched ? 'hatchling' : target.item ?? target.id));
   }
 
   function actorAt(point, direct) {
@@ -976,18 +999,22 @@ export function attachCauldron(scene) {
         {transform:'translateY(0)'}, {transform:'translateY(-7px)',offset:.32}, {transform:'translateY(0)'},
       ], {duration:360, easing:'ease-out'});
       playSound(480);
-    } else if (actor.id === 'egg' && round.egg) {
-      announce('');
-      nest.show();
     } else if (actor.id === 'coven' || actor.id === 'egg') {
       const broomLesson = actor.id === 'coven';
-      if (!(broomLesson ? round.learnBroom() : round.discoverEgg())) return;
-      farms.changed();
-      render();
-      setNearby(scene.hero);
-      keepFocus(hadFocus);
-      announce(broomLesson ? 'The coven taught you to fly.' : 'You found a warm dragon egg!', actor.icon, broomLesson ? null : 'egg');
-      playSound(630);
+      const discovered = broomLesson ? round.learnBroom() : round.discoverEgg();
+      if (discovered) {
+        farms.changed();
+        render();
+        setNearby(scene.hero);
+        keepFocus(hadFocus);
+      }
+      if (!broomLesson && (!discovered || isIslandEggHatched(round.story))) {
+        announce('');
+        nest.show(isIslandEggHatched(round.story));
+      } else if (discovered) {
+        announce(broomLesson ? 'The coven taught you to fly.' : 'You found a warm dragon egg!', actor.icon, broomLesson ? null : 'egg');
+        playSound(630);
+      }
     } else {
       if (pickupAt) announce('');
       if (actor.site) {
@@ -1289,8 +1316,13 @@ export function attachCauldron(scene) {
     playSound(550);
   });
   for (const button of muteButtons) {
+    button.setAttribute('aria-pressed', String(muted));
     button.addEventListener('click', () => {
       muted = !muted;
+      try {
+        if (muted) sessionStorage.setItem('willowbank-muted', '1');
+        else sessionStorage.removeItem('willowbank-muted');
+      } catch { /* The control still works for this visit. */ }
       for (const control of muteButtons) {
         control.setAttribute('aria-pressed', String(muted));
       }

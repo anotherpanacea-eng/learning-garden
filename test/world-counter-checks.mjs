@@ -191,3 +191,67 @@ for (const [guests, bites] of [[2, 3], [3, 4]]) {
     else assert.deepEqual(regroup.bake(state).dishes, [...d.slice(0, -1), d[guests] + 1]);
   }
 }
+
+// Ember's order (679b). Same {dishes, guests} shape as the strip: the last dish is the pile.
+import {orderTable, addPlate, removePlate, movePuff, checkOrder} from '../dist/world/supper-core.mjs';
+const challenge = pack('supper').challenge;
+const [cardA, cardB] = challenge.cards;
+assert.deepEqual(challenge.cards.map(c => [c.text, c.swapped]), [
+  ['Two each. How many plates?', 'You gave more than two to a plate.'],
+  ['Two guests. How many each?', 'There’s a plate with no guest.']]);
+assert.deepEqual([challenge.waiting, challenge.uneven], ['Some puffs are still waiting.', 'These plates don’t match.']);
+assert.doesNotMatch(JSON.stringify(challenge), /3|three/i, 'no card or reply names the missing number');
+
+const start = orderTable();
+assert.deepEqual(start, {dishes: [0, 6], guests: 1});
+function build(plates) {
+  let s = orderTable();
+  for (let n = 1; n < plates.length; n++) s = addPlate(s);
+  plates.forEach((count, i) => { for (let k = 0; k < count; k++) s = movePuff(s, s.guests, i); });
+  return s;
+}
+const check = plates => [cardA, cardB].map(card => checkOrder(build(plates), card));
+assert.deepEqual(build([2, 2, 2]), {dishes: [2, 2, 2, 0], guests: 3});
+assert.deepEqual(check([2, 2, 2]), ['served', 'swapped']);
+assert.deepEqual(check([3, 3]), ['swapped', 'served']);
+for (const plates of [[0], [3], [2, 2, 1]]) assert.deepEqual(check(plates), ['waiting', 'waiting']);
+for (const plates of [[4, 2], [3, 2, 1], [2, 2, 2, 0], [3, 3, 0]]) assert.deepEqual(check(plates), ['uneven', 'uneven']);
+for (const plates of [[6], [1, 1, 1, 1, 1, 1]]) assert.ok(!check(plates).includes('served'));
+assert.deepEqual(removePlate(build([2, 2, 2])), {dishes: [2, 2, 2], guests: 2});
+assert.deepEqual(addPlate(build([3, 3])), {dishes: [3, 3, 0, 0], guests: 3});
+const one = movePuff(start, 1, 0);
+assert.deepEqual(one, {dishes: [1, 5], guests: 1});
+assert.deepEqual(movePuff(one, 0, 1), start, 'the pile takes back its sixth puff');
+for (const [from, to] of [[0, 1], [1, 1], [-1, 0], [1, 2], [1.5, 0], ['1', 0], [null, 0], [1, '0']]) {
+  assert.equal(movePuff(start, from, to), start);
+}
+
+// Any mix of add, remove and move keeps exactly six puffs and never mutates the table.
+const freeze = s => Object.freeze({...s, dishes: Object.freeze([...s.dishes])});
+let table = freeze(start), seed = 97;
+const random = n => (seed = seed * 48271 % 2147483647) % n;
+for (let step = 0; step < 5000; step++) {
+  const op = random(4), from = random(table.guests + 1), to = random(table.guests + 1);
+  const after = op === 0 ? addPlate(table) : op === 1 ? removePlate(table) : movePuff(table, from, to);
+  assert.equal(after.dishes.length, after.guests + 1);
+  assert.ok(after.dishes.every(n => Number.isInteger(n) && n >= 0));
+  assert.equal(regroup.total(after), 6);
+  if (op === 0 && after !== table) assert.deepEqual(after.dishes, [...table.dishes.slice(0, -1), 0, regroup.tray(table)]);
+  if (op === 1 && after !== table) {
+    assert.equal(after.guests, table.guests - 1);
+    assert.equal(regroup.tray(after), regroup.tray(table) + table.dishes[table.guests - 1]);
+  }
+  if (op >= 2) {
+    if (from === to || !table.dishes[from]) assert.equal(after, table);
+    else if (to === table.guests || table.dishes[to] < 5) {
+      assert.deepEqual(after.dishes, table.dishes.map((n, i) => n - (i === from) + (i === to)));
+    }
+  }
+  table = freeze(after);
+}
+
+// The spare after B comes from the existing oven. The two portions stay three and three.
+const shared = build([3, 3]);
+assert.deepEqual(regroup.bake(shared), {dishes: [3, 3, 1], guests: 2});
+assert.deepEqual(shared.dishes, [3, 3, 0]);
+console.log('Ember’s order: cards, swapped replies, six conserved puffs and one baked spare passed.');

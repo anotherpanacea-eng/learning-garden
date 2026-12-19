@@ -4,6 +4,10 @@ Entry point for the multi-model task factory defined in [spec 667](../docs/specs
 
 > **Tooling scope note (Spec 667 §7 F1):** This slice provides the README, programmatic order/output validator with exported JSON Schema definitions (`scripts/factory-check.mjs`), live read-only status board (`scripts/factory-board.py`), and Node checks (`test/factory-checks.mjs`). It changes no runtime game, save, atlas, or deployment file.
 
+## Teaching at different depths
+
+For every new educational encounter, use the [two routes in the lesson brief](lesson-brief.md#two-routes-into-every-new-encounter). The reviewer checks that the first action is possible with support and the deeper question changes the reasoning. Keep both available immediately. See the [opening commissions](orders/willowbank-choices/README.md) for independent math and reading choices.
+
 ## Prose in the game
 
 Use the [whole-game writing brief and five investigations](orders/willowbank-prose/README.md) for everyday comedy, playable teaching dialogue, occasional longer scenes and caption timing. The reports are proposals. They do not publish new lines.

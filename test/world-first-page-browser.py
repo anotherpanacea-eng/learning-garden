@@ -111,7 +111,7 @@ def first_helpings(page):
     right.tap()
 
 
-def table(page, number, manual=False):
+def table(page, number, manual=False, picture='0'):
     guests, bites = ORDERS[number - 1]
     expect(page.locator('#counter')).to_be_visible()
     expect(page.locator('#counter-spots button')).to_have_count(guests)
@@ -152,7 +152,7 @@ def table(page, number, manual=False):
     expect(bell).to_be_disabled()
     for plate in page.locator('#counter-spots button').all():
         expect(plate).to_be_disabled()
-    assert row(page)['progress']['story']['tables'] == number
+    assert row(page, picture)['progress']['story']['tables'] == number
     # The path is hidden while serving. Check the text now and its visibility on return.
     expect(page.locator('#story-tag')).to_contain_text(f'{number}/6')
     kept = records(page)
@@ -199,7 +199,7 @@ def phone_opening(page):
     page.set_viewport_size(original)
 
 
-def parcel_first(page):
+def parcel_first(page, *, manual_first_table=True):
     before = records(page)
     story_on_path(page)
     open_story(page, from_map=True)
@@ -221,7 +221,7 @@ def parcel_first(page):
     original = page.viewport_size
     page.set_viewport_size({'width': 568, 'height': 320})
     expect(page.locator('#counter-go')).to_be_in_viewport(ratio=1)
-    table(page, 1, manual=True)
+    table(page, 1, manual=manual_first_table)
     expect(page.locator('#counter-next')).to_be_in_viewport(ratio=1)
     page.set_viewport_size(original)
     page.locator('#counter-next').tap()

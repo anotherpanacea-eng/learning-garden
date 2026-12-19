@@ -24,6 +24,15 @@
   "parcel": {
     "title": "A very wet parcel",
     "caption": "The next morning · The farm",
+    "short": [
+      "Pip pulls something wet from beside the flowerpot.",
+      "“It’s a parcel,” says Dot. “Most of it’s water.”",
+      "Can you read the label?"
+    ],
+    "original": [
+      "Pip eases a brown paper parcel out from behind the flowerpot. A corner of the label is tucked under the string.",
+      "“Wait,” says Mira. “Let me get my pencil.”"
+    ],
     "alt": "Pip the fox tugs at a soggy parcel beside a flowerpot. Dot, a ladybug, looks on.",
     "lines": [
       "The rain has stopped. Everything drips.",
@@ -34,6 +43,17 @@
   "label": {
     "title": "A smudge of ink",
     "caption": "A long, thin H on the string.",
+    "short": [
+      "To the Keeper of the Ways, Willowbank, by Willow Brook.",
+      "“Who’s that?” asks Pip.",
+      "The pages inside are stuck. Dot wants to dry them first."
+    ],
+    "original": [
+      "To the Keeper of the Ways, Willowbank, by Willow Brook.",
+      "Mira copies the address into her sketchbook. Beside it she draws the long, thin H from the string.",
+      "“Is that who sent it?” asks Pip. Mira puts a question mark by the H.",
+      "The pages inside are stuck fast. Dot takes them to dry."
+    ],
     "alt": "Wet brown paper, string and a smudged label.",
     "lines": [
       "The label is smudged, but you can still read it: To the Keeper of the Ways, Willowbank, by Willow Brook.",
@@ -102,6 +122,22 @@
           "The valley, drawn in my second year of keeping. Willow Brook from the high ford to the mill. The Sponge holds the spring water and lets it go [smudged word], so the mill boards are seldom needed. Reeds, frogs, a great many herons, one of them me. The bridge road runs on the dry side. Scale: one finger to a [smudged word] walk."
         ]
       }
+    },
+    "compare": {
+      "point": "Tap the reeds to see today’s orchard.",
+      "lift": "Lift the orchard to see the old reeds.",
+      "seen": "The old map shows reeds. Today’s map shows fruit trees in the same spot.",
+      "note": "What does the note say?",
+      "ink": "The Sponge holds the spring water and lets it go [smudged word]",
+      "water": "The Sponge held spring water, then let it go. The word that tells us how is missing.",
+      "ask": "Did planting the orchard cause the flood?",
+      "hear": "Hear the clues",
+      "responses": [
+        ["The maps prove it", "“How high did the water get before they planted the trees?” asks Pip. “And after?” Neither map shows flood heights."],
+        ["It might have", "If the marsh held water back, losing it might have mattered. We’d need more clues. How much rain fell?"],
+        ["I can’t tell", "Neither map tells us what caused the flood. We could look for a record of other floods."],
+        ["Show me another spot", "“I see boards on the bridge,” says Dot. “I think a cart could cross it. Let’s measure the cart before we try.”"]
+      ]
     },
     "question": "Mira: A map shows how someone drew a place. What might have changed?",
     "limit": "A fictional sketch, not to scale or real geography. This comparison alone does not show when, why or how the landscape changed.",

@@ -1,0 +1,40 @@
+{
+  "id": "SLICE-BUILD-jug-choices",
+  "type": "SLICE-BUILD",
+  "tier": "A",
+  "batch": "willowbank-choices",
+  "inputs": {
+    "pins": {
+      "main": "21b35b7d603d1d9a01d2afd64b19013bc6761314",
+      "spec": "68f91fbfa7d1a37da4abfc489643be34aef0d135",
+      "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d",
+      "chooser": "5835d93acaf2160bb99bd4bdb6ef4913f1c3d054"
+    },
+    "seat": "Claude Opus",
+    "card": "LG-124",
+    "files": [
+      "docs/specs/696-choose-math-and-reading.md",
+      "factory/lesson-brief.md",
+      "docs/specs/679-one-jug-and-six-puffs.md",
+      "docs/specs/679a-jug-comparison.md",
+      "dist/world/jug-core.mjs",
+      "dist/world/jug.mjs",
+      "dist/world/content/jug.json",
+      "test/world-jug-checks.mjs",
+      "test/world-jug-browser.py"
+    ],
+    "brief": "Spec 696, §2 Pip. At the first leak and Farm offer a visual fit, an equivalent-marks prediction or a fixed-volume flask problem. Make the hard question available in short words. Return to the player’s own trip."
+  },
+  "output": "Jug-only PR with calculations, a changed-order replay and a test for preserving the original prediction.",
+  "checks": [
+    "Show a supported strip match and compare one half with two quarters. Switch text mid-pour without changing the amounts. Switch away and back with a prediction pending.",
+    "From a 600 mL whole try flasks of 25, 50 and 100 mL for 450 plus 200. Distinguish insufficient, minimal and sufficient with spare room. Allow a second trip.",
+    "Use a separate example. Try 450 plus 150 immediately, then again as a fresh problem after sleep. Require no prior attempt or neighbour choice. Keep the ordinary delivery and morning greeting intact. Run the jug suites."
+  ],
+  "accept": "One scoped build PR with tests. Follow the batch README and spec 696. Independent Codex clearance at final head before integration.",
+  "forbid": [
+    "Changing the ordinary order board, delivering through a sample or making hints mandatory",
+    "Inferring ability, locking routes, telemetry or curriculum credit",
+    "Merging or deploying as part of this order"
+  ]
+}

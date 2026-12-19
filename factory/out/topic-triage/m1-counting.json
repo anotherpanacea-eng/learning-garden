@@ -1,0 +1,203 @@
+{
+  "order": "TOPIC-TRIAGE-m1-counting",
+  "fleet": "LG-100",
+  "pins": {
+    "main": "9a0aa5de209cbc25a5e090ffe04ae2a4ea252db3",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "review": "Neon High pass revised after Codex Astra 6.3 review. Completes Counting & Cardinality (14/14 total: 12 new topics here + 2 earlier in math-english.json) on main 9a0aa5de. Candidate homes only.",
+  "fit": "0 close reuse, 6 partial fit, 6 unassigned. Family is an authoring suggestion.",
+  "open_questions": [
+    "Act I-II world scenes request at most 12 objects (supper.json 4x3=12, even though supper-core.mjs/counter.mjs allow up to 4x5=20 reachable puffs across 4 plates; Garden Book 0..5, Loft 1..8, Orchard <=8 coins) and do not detect double-counting or skipped items, so One-to-one counting stays partial and 100/1000 counting stays unassigned."
+  ],
+  "rows": [
+    {
+      "topic_id": "mt_WcfaSfVT33",
+      "name": "One-to-one counting",
+      "place": "farm",
+      "character": "Dot, Ember and Pip",
+      "family": "M1-I",
+      "fit": 1,
+      "hard": [],
+      "soft": [],
+      "action": "Player taps sparrows on Dot's rail (garden-book.mjs:47-57,80-81 plays a pitch and names the bird's positional index, while allowing repeats or skips), moves 1- or 2-puff scoops onto plates (supper-core.mjs:2-6), and pours cups in Story Loft (loft.mjs:475-490 matches cup totals).",
+      "reuse": "Partial. Objects can be tapped or placed individually, but none of these scenes enforces a strict one-to-one counting sequence or detects double-counting or skipped items.",
+      "source": "dist/world/garden-book.mjs (0..5 tappable sparrows), dist/world/supper-core.mjs & dist/world/content/supper.json (6-puff orders & 1/2 scoops), dist/world/orchard.mjs (1c/5c/10c coins), dist/world/loft.mjs (1..8 cups)"
+    },
+    {
+      "topic_id": "mt_dmNvjroCPT",
+      "name": "How Many in Total?",
+      "place": "cafe",
+      "character": "Ember and Pip",
+      "family": "M1-I",
+      "fit": 1,
+      "hard": [
+        "mt_WcfaSfVT33"
+      ],
+      "soft": [],
+      "action": "In Ember's supper (requested orders up to 12 puffs in supper.json; reachable plate arrangements up to 5 puffs x 4 plates = 20 in supper-core.mjs:2-6 / counter.mjs:532-539) and Story Loft (1..8 cups), the player builds sets to match a requested total.",
+      "reuse": "Partial. Small-set totals match the final count, but nothing tests arrangement invariance (rearranging the same set and asking whether the total stayed the same without recounting).",
+      "source": "dist/world/garden-book.mjs (0..5 tappable sparrows), dist/world/supper-core.mjs & dist/world/content/supper.json (6-puff orders & 1/2 scoops), dist/world/orchard.mjs (1c/5c/10c coins), dist/world/loft.mjs (1..8 cups)"
+    },
+    {
+      "topic_id": "mt__h7hvT4tEb",
+      "name": "Comparing groups: more or fewer",
+      "place": "cafe",
+      "character": "Ember and Pip",
+      "family": "M1-I",
+      "fit": 1,
+      "hard": [],
+      "soft": [
+        "mt_yqAL6O5i_v"
+      ],
+      "action": "In Ember's supper (uneven/short/over plates) and Story Loft (cups vs. 4 then 6 duck seats), the player compares two sets to match or spot surplus/shortfall.",
+      "reuse": "Partial. Compares a set against a target or equal-plate requirement, but never explicitly asks which of two unrelated groups has more or fewer.",
+      "source": "dist/world/garden-book.mjs (0..5 tappable sparrows), dist/world/supper-core.mjs & dist/world/content/supper.json (6-puff orders & 1/2 scoops), dist/world/orchard.mjs (1c/5c/10c coins), dist/world/loft.mjs (1..8 cups)"
+    },
+    {
+      "topic_id": "mt_pAcaehday5",
+      "name": "Representing numbers with objects",
+      "place": "farm",
+      "character": "Dot and Pip",
+      "family": "M1-I",
+      "fit": 1,
+      "hard": [
+        "mt_dmNvjroCPT"
+      ],
+      "soft": [],
+      "action": "Garden Book pairs numerals 0..5 with pictured sparrows; Orchard pairs coin values (1c/5c/10c) with totals; Jug shows marks on a vertical 1..12 scale.",
+      "reuse": "Partial. Pictorial objects and numerals appear together, but no standard horizontal number line representation of whole numbers exists in Act I-II.",
+      "source": "dist/world/garden-book.mjs (0..5 tappable sparrows), dist/world/supper-core.mjs & dist/world/content/supper.json (6-puff orders & 1/2 scoops), dist/world/orchard.mjs (1c/5c/10c coins), dist/world/loft.mjs (1..8 cups)"
+    },
+    {
+      "topic_id": "mt_yqAL6O5i_v",
+      "name": "Counting objects to 20",
+      "place": "cafe",
+      "character": "Ember and Pip",
+      "family": "M1-I",
+      "fit": 1,
+      "hard": [
+        "mt_WcfaSfVT33",
+        "mt_dmNvjroCPT"
+      ],
+      "soft": [],
+      "action": "Ember's supper requests up to 12 puffs (4 guests x 3 bites in supper.json) while allowing up to 20 puffs across 4 plates of 5 (supper-core.mjs:2-6, counter.mjs:532-539); Story Loft pours up to 8 cups, and Orchard holds up to 8 coins.",
+      "reuse": "Partial. Requested supper totals stop at 12 (even though 20 puffs are reachable across 4 full plates of 5), and circular or scattered 13-to-20 counting arrangements are absent.",
+      "source": "dist/world/garden-book.mjs (0..5 tappable sparrows), dist/world/supper-core.mjs & dist/world/content/supper.json (6-puff orders & 1/2 scoops), dist/world/orchard.mjs (1c/5c/10c coins), dist/world/loft.mjs (1..8 cups)"
+    },
+    {
+      "topic_id": "mt_nvdpxAJTBG",
+      "name": "Counting in 2s",
+      "place": "cafe",
+      "character": "Ember and Pip",
+      "family": "M1-II",
+      "fit": 1,
+      "hard": [
+        "mt_M5PPDJStGm"
+      ],
+      "soft": [],
+      "action": "Ember's supper offers 2-puff scoops and 2-each tables (2, 4, 6), and Orchard market counts nickels (5c) and dimes (10c).",
+      "reuse": "Partial. Skip-counting by 2s, 5s, and 10s is usable as a strategy, though never explicitly elicited or checked as a counting sequence. Authored task reference exists elsewhere; hard edge Rote counting to 100 is unassigned here.",
+      "source": "dist/world/garden-book.mjs (0..5 tappable sparrows), dist/world/supper-core.mjs & dist/world/content/supper.json (6-puff orders & 1/2 scoops), dist/world/orchard.mjs (1c/5c/10c coins), dist/world/loft.mjs (1..8 cups)"
+    },
+    {
+      "topic_id": "mt_M5PPDJStGm",
+      "name": "Rote counting to 100",
+      "place": null,
+      "character": "Pip",
+      "family": "M1-I",
+      "fit": 0,
+      "hard": [
+        "mt_WcfaSfVT33"
+      ],
+      "soft": [],
+      "action": "No suitable action: no Willowbank activity counts forwards and backwards from 0 to 100 by ones from arbitrary starting numbers.",
+      "reuse": "Unassigned. Small-set scenes stay at or below 12 items.",
+      "source": "dist/world/garden-book.mjs (0..5 tappable sparrows), dist/world/supper-core.mjs & dist/world/content/supper.json (6-puff orders & 1/2 scoops), dist/world/orchard.mjs (1c/5c/10c coins), dist/world/loft.mjs (1..8 cups)",
+      "question": "Should counting forwards/backwards to 100 live in an Act II-III path-marker or hundred-square workshop bench rather than small-set cafe/farm scenes?"
+    },
+    {
+      "topic_id": "mt_OkSJfrmFb_",
+      "name": "Counting forwards and backwards (age 6+)",
+      "place": null,
+      "character": "Pip",
+      "family": "M1-II",
+      "fit": 0,
+      "hard": [
+        "mt_THl9GLxwoL",
+        "mt_nvdpxAJTBG"
+      ],
+      "soft": [],
+      "action": "No suitable action: Orchard dimes count in tens from 0 only, not forwards and backwards in tens from arbitrary non-multiples of 10.",
+      "reuse": "Unassigned. Both hard edges are partial or unmapped here.",
+      "source": "dist/world/garden-book.mjs (0..5 tappable sparrows), dist/world/supper-core.mjs & dist/world/content/supper.json (6-puff orders & 1/2 scoops), dist/world/orchard.mjs (1c/5c/10c coins), dist/world/loft.mjs (1..8 cups)",
+      "question": "Could a later market-ledger or signpost-step encounter count in tens from non-multiples (e.g., 14, 24, 34)?"
+    },
+    {
+      "topic_id": "mt_aHAM29nidj",
+      "name": "Counting forwards and backwards",
+      "place": null,
+      "character": "Pip",
+      "family": "M1-II",
+      "fit": 0,
+      "hard": [
+        "mt_nvdpxAJTBG"
+      ],
+      "soft": [],
+      "action": "No suitable action: Ember's supper has 3-bites orders (up to 4x3=12) and proposed Spec 680 trades lots of 3, but no scene practises counting forwards and backwards in steps of 3 from 0.",
+      "reuse": "Unassigned. Hard edge Counting in 2s is partial only.",
+      "source": "dist/world/garden-book.mjs (0..5 tappable sparrows), dist/world/supper-core.mjs & dist/world/content/supper.json (6-puff orders & 1/2 scoops), dist/world/orchard.mjs (1c/5c/10c coins), dist/world/loft.mjs (1..8 cups)",
+      "question": "Should counting in 3s connect to Bramble's 3-ribbon sets or Floating Market lots once Act III opens?"
+    },
+    {
+      "topic_id": "mt_IzQvs7k_sE",
+      "name": "Skip Counting (4s, 8s, 50s, 100s)",
+      "place": null,
+      "character": "Pip",
+      "family": "M1-II",
+      "fit": 0,
+      "hard": [
+        "mt_nvdpxAJTBG"
+      ],
+      "soft": [],
+      "action": "No suitable action: no Willowbank world scene counts in multiples of 4, 8, 50, and 100 (authored task reference exists elsewhere in the Library).",
+      "reuse": "Unassigned. Keep linked to Library task reference until an Act III-IV bulk-supply encounter needs 50s and 100s.",
+      "source": "dist/world/garden-book.mjs (0..5 tappable sparrows), dist/world/supper-core.mjs & dist/world/content/supper.json (6-puff orders & 1/2 scoops), dist/world/orchard.mjs (1c/5c/10c coins), dist/world/loft.mjs (1..8 cups)",
+      "question": "Does skip-counting in 4s/8s/50s/100s stay in the Library or join an Act III-IV mill/crate tally?"
+    },
+    {
+      "topic_id": "mt_7rJM8eWUfw",
+      "name": "Counting in 6s",
+      "place": null,
+      "character": "Pip",
+      "family": "M1-III",
+      "fit": 0,
+      "hard": [
+        "mt_IzQvs7k_sE"
+      ],
+      "soft": [],
+      "action": "No suitable action: no Willowbank encounter counts in multiples of 6, 7, 9, 25, and 1000.",
+      "reuse": "Unassigned. Hard edge Skip Counting (4s, 8s, 50s, 100s) is unassigned here.",
+      "source": "dist/world/garden-book.mjs (0..5 tappable sparrows), dist/world/supper-core.mjs & dist/world/content/supper.json (6-puff orders & 1/2 scoops), dist/world/orchard.mjs (1c/5c/10c coins), dist/world/loft.mjs (1..8 cups)",
+      "question": "Should 6s/7s/9s/25s/1000s sit with Act III-IV calendar/coin/bulk-crate encounters?"
+    },
+    {
+      "topic_id": "mt_M2v1A9OEuM",
+      "name": "Counting Within 1,000",
+      "place": null,
+      "character": "Pip",
+      "family": "M1-II",
+      "fit": 0,
+      "hard": [
+        "mt_nvdpxAJTBG"
+      ],
+      "soft": [
+        "mt_R2ccrI-nKD"
+      ],
+      "action": "No suitable action: no Willowbank world encounter counts within 1,000 or skip-counts by 100s.",
+      "reuse": "Unassigned. Hard edge Counting in 2s is partial only.",
+      "source": "dist/world/garden-book.mjs (0..5 tappable sparrows), dist/world/supper-core.mjs & dist/world/content/supper.json (6-puff orders & 1/2 scoops), dist/world/orchard.mjs (1c/5c/10c coins), dist/world/loft.mjs (1..8 cups)",
+      "question": "Which Act III-IV grain-sack or valley-distance ledger naturally reaches 1,000?"
+    }
+  ]
+}

@@ -50,7 +50,15 @@ def journey(browser, origin):
     voice['start_visit'](page, origin)
     assert page.evaluate('speechSynthesis.getVoices().length') == 0
     farm['panel'](page)
-    farm['create'](page, 'Sunflower')
+    # Only the full parcel text matches the offline recording. The other
+    # readings use device speech, which this rehearsal deliberately disables.
+    tap(page, 'Keep this farm')
+    tap(page, 'Choose Sunflower')
+    tap(page, 'How I like to play')
+    page.locator('#play-preferences input[value=longer]').check()
+    tap(page, 'Done')
+    tap(page, 'Create farm')
+    expect(page.locator('#visit-status')).to_have_text('Farm saved.')
     baseline = farm['get_farms'](page)
     expect(page.locator('#guide')).to_have_attribute('data-step', 'first-visit')
     page.locator('#mute-world').tap()
@@ -97,6 +105,7 @@ def journey(browser, origin):
     page.locator('#keeper-buttons').get_by_role('button', name='Morning at the farm', exact=True).tap()
     stopped(page, storm)
     silent_return(page, count(page))
+    expect(page.locator('#keeper-copy')).to_contain_text('Everything drips.')
     morning = reading(page, '#keeper-hear')
     repeat = reading(page, '#keeper-hear')
     stopped(page, morning)

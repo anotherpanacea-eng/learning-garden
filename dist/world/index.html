@@ -16,6 +16,7 @@
   <link rel="stylesheet" href="./bookstall.css">
   <link rel="stylesheet" href="./first-page.css">
   <link rel="stylesheet" href="./orchard.css">
+  <link rel="stylesheet" href="./market-rate.css">
   <link rel="stylesheet" href="./garden.css">
   <link rel="stylesheet" href="./jug.css">
   <link rel="stylesheet" href="./seed-owl.css">
@@ -34,8 +35,16 @@
   <link rel="stylesheet" href="./nest.css">
   <link rel="stylesheet" href="./breakfast.css">
   <link rel="stylesheet" href="./welcome.css">
+  <link rel="stylesheet" href="./short-films.css">
   <link rel="stylesheet" href="./loft.css">
   <link rel="stylesheet" href="./celebration.css">
+  <link rel="stylesheet" href="./act-three.css">
+  <link rel="stylesheet" href="./act-four.css">
+  <link rel="stylesheet" href="./act-six.css">
+  <link rel="stylesheet" href="./act-five.css">
+  <link rel="stylesheet" href="./act-five-props.css">
+  <link rel="stylesheet" href="./act-four-evidence.css">
+  <link rel="stylesheet" href="./act-four-meeting.css">
   <link rel="stylesheet" href="./dialogue.css">
   <link rel="stylesheet" href="./field-games.css">
 </head>
@@ -74,6 +83,7 @@
       </svg></button>
     <div id="repair-words">
       <p id="duck-trail" hidden>“Duckling?” calls the baker.</p>
+      <label id="story-direction" for="story-tag" hidden>Story → <span></span></label>
       <p id="guide-line" role="status"></p>
       <p id="voice-guide-status" role="status"></p>
     </div>
@@ -130,11 +140,14 @@
     <button id="farm-action" type="button" hidden></button>
   </footer>
   <dialog id="farm-picker" aria-labelledby="farm-picker-title">
-    <h1 id="farm-picker-title">Choose a farm</h1>
-    <div id="farm-pictures" class="farm-pictures"></div>
-    <button id="just-explore" type="button">Just explore</button>
-    <button id="back-to-visit" type="button" hidden>Back to this visit</button>
-    <p id="picker-message" role="status"></p>
+    <h1 id="farm-picker-title" tabindex="-1" autofocus>Choose a farm</h1>
+    <div id="farm-options">
+      <div id="farm-pictures" class="farm-pictures"></div>
+      <button id="start-new-farm" type="button" hidden>Start a new farm</button>
+      <button id="just-explore" type="button">Just explore</button>
+      <button id="back-to-visit" type="button" hidden>Back to this visit</button>
+      <p id="picker-message" role="status"></p>
+    </div>
   </dialog>
   <dialog id="grown-up-panel" aria-labelledby="grown-up-title">
     <form method="dialog" class="dialog-heading">
@@ -324,6 +337,10 @@
       </div>
       </section>
     </div>
+    <div id="boats-return" hidden>
+      <span role="status">Dot: “Still here. Nobody trades just one.”</span>
+      <button id="boats-take" type="button">Take the basket</button>
+    </div>
     <div id="mail-strip" hidden>
       <span id="mail-seal" aria-hidden="true"></span>
       <span id="mail-info" role="status"></span>
@@ -333,21 +350,53 @@
     <div id="local-stop">
       <p id="stop-story"></p>
       <button class="local-toy" id="mill-open" type="button" hidden>Build a bridge</button>
+      <button class="local-toy" id="a5-open" type="button" hidden>Blank Pages table</button>
       <button class="local-toy" id="book-open" type="button" hidden>Look closer</button>
       <button class="local-toy" id="quay-open" type="button" hidden>Deliver a picture</button>
       <button class="local-toy" id="reed-open" type="button" hidden></button>
       <button id="heron-open" type="button" class="local-toy" hidden>Watch the heron</button>
       <button class="local-toy" id="counter-open" type="button" hidden></button>
       <button class="local-toy" id="loft-open" type="button" hidden>Story Loft</button>
+      <button class="local-toy" id="boats-open" type="button" hidden>Floating market</button>
       <button class="local-toy" id="market-open" type="button" hidden>Market</button>
       <button class="local-toy" id="jug-open" type="button" hidden>Pip’s jug</button>
       <button class="local-toy" id="garden-open" type="button" hidden>Garden book</button>
       <button class="local-toy" id="seed-owl-open" type="button" hidden>Guessing Owl</button>
       <button class="local-toy" id="ribbon-box-open" type="button" hidden>Ribbon box</button>
       <button class="local-toy" id="stop-talk" type="button" hidden></button>
+      <button class="local-toy" id="a4-open-account" type="button" hidden>Hollis’s ledger</button>
+      <button class="local-toy" id="a4-open-meeting" type="button" hidden>Town meeting</button>
+      <button class="local-toy" id="a4-open-orchard" type="button" hidden>Rain trays</button>
+      <button class="local-toy" id="a4-open-gazette" type="button" hidden>Gazette</button>
+      <button class="local-toy" id="act3-seeds-open" type="button" hidden>Seed exchange</button>
+      <button class="local-toy" id="act3-route-open" type="button" hidden>High ford route</button>
+      <button class="local-toy" id="act3-letters-open" type="button" hidden>River letters</button>
+      <button class="local-toy" id="short-watch" type="button" hidden></button>
       <button id="visit-room"></button>
     </div>
   </dialog>
+
+  <template id="short-screen">
+    <dialog id="short-film" aria-labelledby="short-title">
+      <div class="dialog-heading">
+        <h1 id="short-title"></h1>
+        <button type="button" autofocus>Back</button>
+      </div>
+      <video playsinline muted preload="auto" aria-labelledby="short-title" aria-describedby="short-line"></video>
+      <div class="short-reading">
+        <p id="short-line"></p>
+        <div class="storm-controls" hidden>
+          <div class="storm-track" aria-hidden="true"><i data-storm="prog"></i></div>
+          <span data-storm="time"></span>
+          <button type="button" data-storm="toggle">Pause</button>
+          <button type="button" data-storm="sound">Turn sound on</button>
+        </div>
+        <details>
+          <summary>Read the story</summary>
+        </details>
+      </div>
+    </dialog>
+  </template>
 
   <dialog id="birthday" aria-labelledby="birthday-title">
     <div class="dialog-heading">
@@ -488,6 +537,10 @@
       </div>
       <button id="market-sound" data-mute-world aria-label="Mute world sounds" aria-pressed="false"></button>
       <button id="market-close" aria-label="Leave the market">×</button>
+    </div>
+    <div id="market-return" hidden>
+      <span role="status">“Back where it started.”</span>
+      <button id="market-take" type="button">Take the basket</button>
     </div>
     <p id="market-wait" role="status"></p>
     <div id="market-green" hidden>
@@ -791,6 +844,7 @@
     </div>
     <p id="quay-away" role="status"></p>
     <div id="quay-wait" aria-hidden="true">
+      <div id="boats-visit"><div class="boats-skiff"></div></div>
       <div id="leon-visit">
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 180" fill="none" stroke="#4b2b30" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">
           <path d="M9 150Q58 142 100 151Q188 137 246 152Q225 178 116 172Q26 174 9 150Z" fill="#6bcadb" stroke="#397e95" stroke-width="2.4"/>
@@ -1828,7 +1882,14 @@
   <script type="module">
     const retry = document.querySelector('#retry');
     retry.addEventListener('click', () => location.reload());
-    import('./walk.mjs').catch(() => {
+    // A rapid offline reload can interrupt a module fetch before the game starts.
+    // Try the same module once more. Leave a persistent failure to the Retry button.
+    const openPath = () => import('./walk.mjs');
+    openPath().catch(async () => {
+      // Let the browser finish cancelling the previous group of requests first.
+      await new Promise(resolve => setTimeout(resolve, 250));
+      return openPath();
+    }).catch(() => {
       document.querySelector('#load-message').textContent = 'The path didn’t open.';
       retry.hidden = false;
     });
