@@ -103,6 +103,15 @@ def route(browser, origin):
     page.wait_for_function('() => window.__worldWalk?.()')
     farm['walking']['start_opening'](page)
     assert farm['get_farms'](page) == saved
+    expect(mute).to_have_attribute('aria-pressed', 'true')
+    assert page.locator('[data-mute-world][aria-pressed=false]').count() == 0
+    farm['explore'](page)
+    mute.press('Enter')
+    expect(mute).to_have_attribute('aria-pressed', 'false')
+    page.reload()
+    page.wait_for_function('() => window.__worldWalk?.()')
+    expect(mute).to_have_attribute('aria-pressed', 'false')
+    assert farm['get_farms'](page) == saved
     assert not errors, errors
     context.close()
 

@@ -4,7 +4,7 @@
   "question": "The question the town is carrying: What does upstream know?",
   "opening": {
     "short": [
-      "Vadoalto is a day’s walk upstream, by the high ford. Nobody has walked it in years. The old fence posts have faded ribbons on them."
+      "Vadoalto is a day’s walk upstream. Nobody’s gone in years. Pip spots faded ribbons on the fence posts. The knots match Bramble’s bow."
     ],
     "longer": [
       "Upstream is closer than it sounds. Vadoalto is a day’s walk by the high ford, or half a day by boat if the river is kind. Nobody in Willowbank has made the trip in years, and nobody can quite say why. “We just stopped,” says the miller. “People used to come and go all the time. When I was small.”",
@@ -88,7 +88,7 @@
       "spring": "In spring the brook runs high and fast, and the boats glide home quicker than they came.",
       "summer": "In summer Nuria swims in the millpond while the miller pretends not to see.",
       "autumn": "In autumn the apple seedlings travel upstream just in time for planting.",
-      "winter": "In winter the boats stay moored against the ice, so Nuria walks home by the high ford, following the ribbons."
+      "winter": "In winter the boats stay moored against the ice, so Nuria takes the long bridge road home."
     }
   },
   "page": {
@@ -115,7 +115,7 @@
         "after": "“Hollis taught me,” says Nuria. “Every spring they came up the river path to check our post. Then one year they said their legs wanted the seaside, and they went. They never said they were the Keeper of anything.”"
       }
     },
-    "note": "Hollis was the Keeper. To be continued…"
+    "note": "Hollis was the Keeper."
   },
   "ui": {
     "count": "{n} of 3 chapters offered to open the exchange.",

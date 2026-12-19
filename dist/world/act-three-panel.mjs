@@ -163,6 +163,7 @@ export function attachActThree(scene, round, farms, refresh, audio, onReturnToKe
         : view.canEnd
           ? content.ui.ready
           : content.ui.count.replace('{n}', String(view.offerCount));
+    const length = activeReading === 'short' ? 'short' : 'longer';
     const pageData = content.page.readings[activeReading] ?? content.page.readings.short;
     const seasonLine = content.ending.seasons[view.seasonCode] ?? content.ending.seasons.autumn;
 
@@ -182,7 +183,7 @@ export function attachActThree(scene, round, farms, refresh, audio, onReturnToKe
       ${tab === 'ending' && view.ended ? `
         <section class="act3-card" aria-label="${escapeHtml(content.ending.title)}">
           <h2>${escapeHtml(content.ending.title)}</h2>
-          ${content.ending.longer.map(line => `<p>${escapeHtml(line)}</p>`).join('')}
+          ${content.ending[length].map(line => `<p>${escapeHtml(line)}</p>`).join('')}
           <p id="act3-season-line">${escapeHtml(seasonLine)}</p>
           <div class="act3-controls">
             ${!view.pageRevealed ? `<button type="button" id="act3-page3-btn" class="act3-primary">${escapeHtml(content.page.button)}</button>` : `<button type="button" id="act3-view-page3" class="act3-primary">Read Page 3</button>`}
@@ -210,7 +211,7 @@ export function attachActThree(scene, round, farms, refresh, audio, onReturnToKe
       ` : `
         <section class="act3-card">
           <p><strong>${escapeHtml(content.question)}</strong></p>
-          ${content.opening.longer.map(line => `<p>${escapeHtml(line)}</p>`).join('')}
+          ${content.opening[length].map(line => `<p>${escapeHtml(line)}</p>`).join('')}
           <p id="act3-progress-status" class="act3-status" role="status">${escapeHtml(progressText)}</p>
           <div class="act3-controls">
             ${view.canEnd ? `<button type="button" id="act3-end-btn" class="act3-primary">${escapeHtml(content.ending.button)}</button>` : ''}

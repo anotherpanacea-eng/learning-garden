@@ -45,8 +45,6 @@
   margin: 12px 0;
   box-shadow: 0 3px 0 #8b5f3525;
 }
-#act-six .a6-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,18rem),1fr)); gap: 12px; }
-#act-six .a6-grid article { margin: 0; }
 #act-six .a6-stack { display: grid; gap: 8px; }
 #act-six blockquote { margin: .6em 0; padding: .7rem; background: #ebf1d8; color: #264731; }
 #act-six summary { min-height: 44px; padding: 10px 0; font-weight: bold; color: #174e47; cursor: pointer; }

@@ -392,7 +392,9 @@ export function attachCauldron(scene) {
   let step = nextStep(round, seen);
   const controls = new Map();
   let nearby, sound, requestId, decision, markedJob;
+  // Keep a quiet tab quiet on reload. No sound setting belongs to a farm.
   let muted = false;
+  try { muted = sessionStorage.getItem('willowbank-muted') === '1'; } catch { /* Storage can be unavailable. */ }
   const voices = new Set();
   function stopNotes() {
     for (const tone of voices) tone.stop();
@@ -1311,8 +1313,13 @@ export function attachCauldron(scene) {
     playSound(550);
   });
   for (const button of muteButtons) {
+    button.setAttribute('aria-pressed', String(muted));
     button.addEventListener('click', () => {
       muted = !muted;
+      try {
+        if (muted) sessionStorage.setItem('willowbank-muted', '1');
+        else sessionStorage.removeItem('willowbank-muted');
+      } catch { /* The control still works for this visit. */ }
       for (const control of muteButtons) {
         control.setAttribute('aria-pressed', String(muted));
       }
