@@ -1,0 +1,320 @@
+{
+  "order": "TOPIC-TRIAGE-w09-s2",
+  "fleet": "LG-103",
+  "pins": {
+    "main": "97e1a0ce87b039a7d97110b8d0218e3658389365",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "review": "Neon High LG-103 Wave 9 Science triage pass (revised after Codex Astra 6.3 review). Candidate homes only. World fit, existing partial Library modules (#living/bodies, #living/layers), mandatory specialist body/health/puberty review gates, and offline microscopy bounds kept explicit; prerequisite statuses traced against main (97e1a0ce) and external draft triage candidates.",
+  "fit": "0 close reuse, 0 partial fit, 18 unassigned. Family is an authoring suggestion.",
+  "open_questions": [
+    "All 18 Organisms & Life Processes (S2) topics in w09-s2 are unassigned in /world/ at 97e1a0ce: 17 belong in Act V-VI Library biology and microscopy labs, with mt_PYPs2yD2sn (S2-IV) spanning Act IV-V. Behind the Library door, existing partial Library modules already touch several rows without full topic coverage: Cell Studio (#living/bodies, dist/cell-studio-content.mjs) and Living Layers (#living/layers, dist/living-layers-content.mjs — biological organization, Leaf Kitchen, Leaf Exchange, Pollen Path; dist/app.mjs:618-629).",
+    "SPECIALIST-REVIEW-FLAGGED (docs/six-act-strands.md S2-V/S2-VI): all human-anatomy, physiology, respiration, circulation, and immunity rows (mt_Qkl46lyris, mt_yefw2CQT4x, mt_lm0usBAF53, mt_zaXr5wcJD2, mt_V9SQS9gLFw, mt_mquPi2IP-J, mt_TKZefYXaVS, mt_TR2oTy9c2M, mt_1VIE8FlZvL) require specialist biology/medical-accuracy review and strictly zero personal health diagnosis or assessment.",
+    "Microscopy lab technique (mt_lMLeNLDRO8) requires hands-on optical instrument practice offline; an on-screen simulator can only model focusing, magnification, and labeled cell drawings."
+  ],
+  "rows": [
+    {
+      "topic_id": "mt_PYPs2yD2sn",
+      "name": "Energy from Food & the Sun",
+      "place": null,
+      "character": "Dot",
+      "family": "S2-IV",
+      "fit": 0,
+      "hard": [
+        "mt_3-ii06P4YS",
+        "mt_E1wR8IfCV6"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop traces food-chain energy from the sun into plants and onward to animals.",
+      "reuse": "Unassigned. Solar energy flow through food fits Act IV-V Dot’s nature notebook (hard prerequisites mt_3-ii06P4YS and mt_E1wR8IfCV6 are unassigned).",
+      "source": "dist/world/valley.mjs, dist/world/content/valley.json, dist/world/garden-book.mjs, dist/world/marsh-scene.mjs, dist/plant-study-ui.mjs, dist/cell-studio-content.mjs, dist/living-layers-content.mjs, dist/app.mjs, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could an Act IV-V sun -> leaf -> caterpillar -> sparrow energy-arrow model connect plant growth to animal food?"
+    },
+    {
+      "topic_id": "mt_bABr-c2DfV",
+      "name": "Parts of Plant and Animal Cells",
+      "place": null,
+      "character": "Lucie",
+      "family": "S2-V",
+      "fit": 0,
+      "hard": [
+        "mt_VfA4xo4kUv"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop in /world/ labels cell structures (cell wall, membrane, cytoplasm, nucleus, vacuole, mitochondria, ribosomes, chloroplasts) and their functions (behind the Library door, Cell Studio at #living/bodies, dist/cell-studio-content.mjs, provides a partial Library implementation).",
+      "reuse": "Unassigned in /world/. Cell structures and functions belong in Act V Library #living/bodies (hard prerequisite mt_VfA4xo4kUv is unassigned).",
+      "source": "dist/world/valley.mjs, dist/world/content/valley.json, dist/world/garden-book.mjs, dist/world/marsh-scene.mjs, dist/plant-study-ui.mjs, dist/cell-studio-content.mjs, dist/living-layers-content.mjs, dist/app.mjs, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Should Parts of Plant and Animal Cells expand existing Library Cell Studio (#living/bodies)?"
+    },
+    {
+      "topic_id": "mt_fhqBH9scsU",
+      "name": "Plant Cells vs Animal Cells",
+      "place": null,
+      "character": "Lucie",
+      "family": "S2-V",
+      "fit": 0,
+      "hard": [
+        "mt_bABr-c2DfV"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop in /world/ compares shared cell structures against plant-only structures (cell wall, large vacuole, chloroplasts; Library Cell Studio at #living/bodies, dist/cell-studio-content.mjs:48,61-65, offers a partial Library model).",
+      "reuse": "Unassigned in /world/. Comparing plant and animal cells belongs in Act V Library #living/bodies (hard prerequisite mt_bABr-c2DfV is unassigned).",
+      "source": "dist/world/valley.mjs, dist/world/content/valley.json, dist/world/garden-book.mjs, dist/world/marsh-scene.mjs, dist/plant-study-ui.mjs, dist/cell-studio-content.mjs, dist/living-layers-content.mjs, dist/app.mjs, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could placing a green-leaf specimen slide beside an animal cheek-cell diagram highlight plant-specific structures including chloroplasts visually?"
+    },
+    {
+      "topic_id": "mt_7hB8s5eOP1",
+      "name": "Cells to Organ Systems",
+      "place": null,
+      "character": "Lucie",
+      "family": "S2-V",
+      "fit": 0,
+      "hard": [
+        "mt_fhqBH9scsU"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop in /world/ models multicellular hierarchy from cells -> tissues -> organs -> organ systems -> organism (behind the Library door, Living Layers at #living/layers, dist/living-layers-content.mjs:164-168, provides a partial Library model).",
+      "reuse": "Unassigned in /world/. Multicellular biological hierarchy belongs in Act V Library #living/layers (hard prerequisite mt_fhqBH9scsU is unassigned).",
+      "source": "dist/world/valley.mjs, dist/world/content/valley.json, dist/world/garden-book.mjs, dist/world/marsh-scene.mjs, dist/plant-study-ui.mjs, dist/cell-studio-content.mjs, dist/living-layers-content.mjs, dist/app.mjs, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could extending Living Layers’ leaf cell -> leaf tissue -> leaf organ -> shoot system -> tree zoom slider cover multicellular hierarchy cleanly?"
+    },
+    {
+      "topic_id": "mt_zM5vu31jgl",
+      "name": "Photosynthesis",
+      "place": null,
+      "character": "Dot and Lucie",
+      "family": "S2-V",
+      "fit": 0,
+      "hard": [
+        "mt_fhqBH9scsU",
+        "mt_lutxvMlkwS"
+      ],
+      "soft": [
+        "mt_6Wx--Du8j3"
+      ],
+      "action": "No suitable walking-world player action: no stop in /world/ models photosynthesis converting carbon dioxide and water into glucose and oxygen using light, plus root mineral absorption (behind the Library door, Living Layers Leaf Kitchen at #living/layers, docs/specs/408-leaf-kitchen.md:82-85, provides a partial Library implementation).",
+      "reuse": "Unassigned in /world/. Photosynthesis biology belongs in Act V-VI Library #living/layers (hard prerequisites mt_fhqBH9scsU and mt_lutxvMlkwS are unassigned).",
+      "source": "dist/world/valley.mjs, dist/world/content/valley.json, dist/world/garden-book.mjs, dist/world/marsh-scene.mjs, dist/plant-study-ui.mjs, dist/cell-studio-content.mjs, dist/living-layers-content.mjs, dist/app.mjs, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could a simulated pondweed bubble-rate experiment vary light intensity to model photosynthesis in Act V-VI?"
+    },
+    {
+      "topic_id": "mt_g9RcQOhU5d",
+      "name": "Single-Celled Organisms",
+      "place": null,
+      "character": "Lucie",
+      "family": "S2-V",
+      "fit": 0,
+      "hard": [
+        "mt_VfA4xo4kUv"
+      ],
+      "soft": [
+        "mt_bABr-c2DfV"
+      ],
+      "action": "No suitable walking-world player action: no stop explores how unicellular organisms (bacteria, Amoeba) perform all life functions inside one cell.",
+      "reuse": "Unassigned. Single-celled organisms belong in an Act V-VI Library pond-drop microscope bench (hard prerequisite mt_VfA4xo4kUv is unassigned).",
+      "source": "dist/world/valley.mjs, dist/world/content/valley.json, dist/world/garden-book.mjs, dist/world/marsh-scene.mjs, dist/plant-study-ui.mjs, dist/cell-studio-content.mjs, dist/living-layers-content.mjs, dist/app.mjs, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could a virtual Old marsh pond-water drop under the Library microscope introduce Amoeba and single-celled life?"
+    },
+    {
+      "topic_id": "mt_Qkl46lyris",
+      "name": "The Human Skeleton",
+      "place": null,
+      "character": "Lucie",
+      "family": "S2-V",
+      "fit": 0,
+      "hard": [
+        "mt_g4YSiOCS8g"
+      ],
+      "soft": [
+        "mt_7hB8s5eOP1"
+      ],
+      "action": "No suitable walking-world player action: no stop details the four functions of the human skeleton (support, protection, movement, marrow blood-cell production). SPECIALIST-REVIEW-FLAGGED: reviewed anatomy pack, zero personal health assessment.",
+      "reuse": "Unassigned. Human skeletal anatomy belongs in a specialist-reviewed Act V Library biology module (hard prerequisite mt_g4YSiOCS8g is unassigned).",
+      "source": "dist/world/valley.mjs, dist/world/content/valley.json, dist/world/garden-book.mjs, dist/world/marsh-scene.mjs, dist/plant-study-ui.mjs, dist/cell-studio-content.mjs, dist/living-layers-content.mjs, dist/app.mjs, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Should The Human Skeleton live in the specialist-reviewed Act V-VI Library anatomy atlas?"
+    },
+    {
+      "topic_id": "mt_yefw2CQT4x",
+      "name": "Joints, Tendons & Ligaments",
+      "place": null,
+      "character": "Lucie and Bobbin",
+      "family": "S2-V",
+      "fit": 0,
+      "hard": [
+        "mt_Qkl46lyris"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop models joint biomechanics, tendons (muscle to bone), and ligaments (bone to bone). SPECIALIST-REVIEW-FLAGGED for anatomy accuracy.",
+      "reuse": "Unassigned. Joint biomechanics belongs in a reviewed Act V-VI Library anatomy lab (hard prerequisite mt_Qkl46lyris is unassigned).",
+      "source": "dist/world/valley.mjs, dist/world/content/valley.json, dist/world/garden-book.mjs, dist/world/marsh-scene.mjs, dist/plant-study-ui.mjs, dist/cell-studio-content.mjs, dist/living-layers-content.mjs, dist/app.mjs, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could an Act V-VI hinged arm-model diagram pair lever physics (S6) with tendon/ligament biomechanics?"
+    },
+    {
+      "topic_id": "mt_lm0usBAF53",
+      "name": "Muscles Work in Pairs",
+      "place": null,
+      "character": "Lucie",
+      "family": "S2-V",
+      "fit": 0,
+      "hard": [
+        "mt_yefw2CQT4x"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop models antagonistic muscle pairs (biceps contracting while triceps relaxes). SPECIALIST-REVIEW-FLAGGED for anatomy accuracy.",
+      "reuse": "Unassigned. Antagonistic muscle pairs belong in a reviewed Act V-VI Library anatomy lab (hard prerequisite mt_yefw2CQT4x is unassigned).",
+      "source": "dist/world/valley.mjs, dist/world/content/valley.json, dist/world/garden-book.mjs, dist/world/marsh-scene.mjs, dist/plant-study-ui.mjs, dist/cell-studio-content.mjs, dist/living-layers-content.mjs, dist/app.mjs, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could toggling flex/extend on a Library arm diagram show why muscles only pull and therefore work in opposing pairs?"
+    },
+    {
+      "topic_id": "mt_lMLeNLDRO8",
+      "name": "Using a Microscope",
+      "place": null,
+      "character": "Lucie",
+      "family": "S2-V",
+      "fit": 0,
+      "hard": [
+        "mt_VfA4xo4kUv"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop simulates preparing slides, focusing a light microscope, calculating magnification, and making labeled drawings (physical slide handling remains offline).",
+      "reuse": "Unassigned. Microscope procedure belongs in an Act V-VI Library virtual microscope bench (hard prerequisite mt_VfA4xo4kUv is unassigned).",
+      "source": "dist/world/valley.mjs, dist/world/content/valley.json, dist/world/garden-book.mjs, dist/world/marsh-scene.mjs, dist/plant-study-ui.mjs, dist/cell-studio-content.mjs, dist/living-layers-content.mjs, dist/app.mjs, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could an interactive Library focus-knob and objective-lens simulator prepare learners for real light-microscope work?"
+    },
+    {
+      "topic_id": "mt_zaXr5wcJD2",
+      "name": "Body Temperature Regulation",
+      "place": null,
+      "character": "Lucie",
+      "family": "S2-VI",
+      "fit": 0,
+      "hard": [],
+      "soft": [
+        "mt_mquPi2IP-J"
+      ],
+      "action": "No suitable walking-world player action: no stop models human thermoregulation (sweating, shivering, vasodilation, vasoconstriction). SPECIALIST-REVIEW-FLAGGED: reviewed physiology pack, zero personal medical assessment.",
+      "reuse": "Unassigned. Body temperature regulation belongs in a specialist-reviewed Act VI Library physiology module.",
+      "source": "dist/world/valley.mjs, dist/world/content/valley.json, dist/world/garden-book.mjs, dist/world/marsh-scene.mjs, dist/plant-study-ui.mjs, dist/cell-studio-content.mjs, dist/living-layers-content.mjs, dist/app.mjs, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Specialist physiology review required: should thermoregulation pair with Act VI homeostasis feedback loops?"
+    },
+    {
+      "topic_id": "mt_i80I-1MLP2",
+      "name": "How Diffusion Works",
+      "place": null,
+      "character": "Lucie",
+      "family": "S2-V",
+      "fit": 0,
+      "hard": [
+        "mt_bABr-c2DfV"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop models net particle movement down a concentration gradient (distinguishing simple diffusion of oxygen/CO2 across membranes from facilitated transport of glucose).",
+      "reuse": "Unassigned. Cellular diffusion belongs in an Act V-VI Library biology/particle lab (hard prerequisite mt_bABr-c2DfV is unassigned).",
+      "source": "dist/world/valley.mjs, dist/world/content/valley.json, dist/world/garden-book.mjs, dist/world/marsh-scene.mjs, dist/plant-study-ui.mjs, dist/cell-studio-content.mjs, dist/living-layers-content.mjs, dist/app.mjs, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could a particle-dot membrane animation connect S5 particle motion to simple oxygen/CO2 diffusion and note membrane carriers for glucose?"
+    },
+    {
+      "topic_id": "mt_V9SQS9gLFw",
+      "name": "Gas Exchange & Breathing",
+      "place": null,
+      "character": "Lucie",
+      "family": "S2-VI",
+      "fit": 0,
+      "hard": [
+        "mt_i80I-1MLP2"
+      ],
+      "soft": [
+        "mt_7hB8s5eOP1"
+      ],
+      "action": "No suitable walking-world player action: no stop models trachea/bronchi/alveoli structure or diaphragm/rib pressure-change breathing mechanics. SPECIALIST-REVIEW-FLAGGED: reviewed physiology pack, zero personal health assessment.",
+      "reuse": "Unassigned. Gas exchange and breathing mechanics belong in a specialist-reviewed Act VI Library anatomy lab (hard prerequisite mt_i80I-1MLP2 is unassigned).",
+      "source": "dist/world/valley.mjs, dist/world/content/valley.json, dist/world/garden-book.mjs, dist/world/marsh-scene.mjs, dist/plant-study-ui.mjs, dist/cell-studio-content.mjs, dist/living-layers-content.mjs, dist/app.mjs, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could a virtual bell-jar diaphragm model in the Library illustrate pressure-driven inhalation and exhalation?"
+    },
+    {
+      "topic_id": "mt_mquPi2IP-J",
+      "name": "Aerobic Respiration",
+      "place": null,
+      "character": "Lucie",
+      "family": "S2-VI",
+      "fit": 0,
+      "hard": [
+        "mt_V9SQS9gLFw"
+      ],
+      "soft": [
+        "mt_i80I-1MLP2"
+      ],
+      "action": "No suitable walking-world player action: no stop in /world/ teaches cellular aerobic respiration or its word equation (glucose + oxygen -> carbon dioxide + water; behind the Library door, Living Layers Leaf Exchange at #living/layers touches plant gas exchange without full cellular-respiration coverage).",
+      "reuse": "Unassigned in /world/. Aerobic respiration belongs in Act VI Library biology labs alongside #living/layers (hard prerequisite mt_V9SQS9gLFw is unassigned).",
+      "source": "dist/world/valley.mjs, dist/world/content/valley.json, dist/world/garden-book.mjs, dist/world/marsh-scene.mjs, dist/plant-study-ui.mjs, dist/cell-studio-content.mjs, dist/living-layers-content.mjs, dist/app.mjs, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could pairing photosynthesis and aerobic respiration side by side show how their inputs and outputs mirror each other?"
+    },
+    {
+      "topic_id": "mt_TKZefYXaVS",
+      "name": "Anaerobic Respiration",
+      "place": null,
+      "character": "Lucie",
+      "family": "S2-VI",
+      "fit": 0,
+      "hard": [
+        "mt_mquPi2IP-J"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop contrasts anaerobic muscle-cell metabolism (incomplete glucose breakdown producing lactate with lower energy yield) with aerobic respiration. SPECIALIST-REVIEW-FLAGGED: educational physiology only.",
+      "reuse": "Unassigned. Anaerobic respiration belongs in a reviewed Act VI Library physiology pack (hard prerequisite mt_mquPi2IP-J is unassigned).",
+      "source": "dist/world/valley.mjs, dist/world/content/valley.json, dist/world/garden-book.mjs, dist/world/marsh-scene.mjs, dist/plant-study-ui.mjs, dist/cell-studio-content.mjs, dist/living-layers-content.mjs, dist/app.mjs, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Should Anaerobic Respiration sit immediately after Aerobic Respiration in an Act VI Library cellular-energy module?"
+    },
+    {
+      "topic_id": "mt_TR2oTy9c2M",
+      "name": "Heart Structure & Double Circulation",
+      "place": null,
+      "character": "Lucie",
+      "family": "S2-VI",
+      "fit": 0,
+      "hard": [
+        "mt_BX4D8cCFtQ",
+        "mt_V9SQS9gLFw"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop models the four heart chambers, valves, coronary arteries, and double pulmonary/systemic circulation. SPECIALIST-REVIEW-FLAGGED: reviewed physiology pack, zero personal health assessment.",
+      "reuse": "Unassigned. Double circulation and heart anatomy belong in a specialist-reviewed Act VI Library module (hard prerequisites mt_BX4D8cCFtQ and mt_V9SQS9gLFw are unassigned).",
+      "source": "dist/world/valley.mjs, dist/world/content/valley.json, dist/world/garden-book.mjs, dist/world/marsh-scene.mjs, dist/plant-study-ui.mjs, dist/cell-studio-content.mjs, dist/living-layers-content.mjs, dist/app.mjs, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Should Heart Structure & Double Circulation live in the specialist-reviewed Act VI Library anatomy atlas?"
+    },
+    {
+      "topic_id": "mt_1VIE8FlZvL",
+      "name": "Pathogens & the Immune System",
+      "place": null,
+      "character": "Lucie",
+      "family": "S2-VI",
+      "fit": 0,
+      "hard": [
+        "mt_g9RcQOhU5d"
+      ],
+      "soft": [
+        "mt_7hB8s5eOP1"
+      ],
+      "action": "No suitable walking-world player action: no stop explains bacteria/virus/fungus pathogens or white-blood-cell phagocytosis and antibody immunity. SPECIALIST-REVIEW-FLAGGED: requires medical/public-health accuracy review, zero personal medical advice.",
+      "reuse": "Unassigned. Pathogens and immune defense belong in a specialist-reviewed Act VI Library biology dossier (hard prerequisite mt_g9RcQOhU5d is unassigned).",
+      "source": "dist/world/valley.mjs, dist/world/content/valley.json, dist/world/garden-book.mjs, dist/world/marsh-scene.mjs, dist/plant-study-ui.mjs, dist/cell-studio-content.mjs, dist/living-layers-content.mjs, dist/app.mjs, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Specialist health review required: should Pathogens & the Immune System stay strictly inside a reviewed Act VI Library pack?"
+    },
+    {
+      "topic_id": "mt_ck57CDFGet",
+      "name": "Plant Reproduction",
+      "place": null,
+      "character": "Dot",
+      "family": "S2-V",
+      "fit": 0,
+      "hard": [
+        "mt_WNBHZ1d94L"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop in /world/ labels flower reproductive anatomy or traces wind/insect pollination, fertilization, fruit/seed formation, and dispersal (behind the Library door, Living Layers Pollen Path at #living/layers offers a partial Library model).",
+      "reuse": "Unassigned in /world/. Detailed plant reproduction fits Act V Dot’s meadow/Library botany atlas alongside #living/layers (hard prerequisite mt_WNBHZ1d94L is unassigned).",
+      "source": "dist/world/valley.mjs, dist/world/content/valley.json, dist/world/garden-book.mjs, dist/world/marsh-scene.mjs, dist/plant-study-ui.mjs, dist/cell-studio-content.mjs, dist/living-layers-content.mjs, dist/app.mjs, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could a labeled meadow-flower dissection diagram contrast wind-pollinated grass with insect-pollinated blossoms?"
+    }
+  ]
+}

@@ -1,0 +1,218 @@
+{
+  "order": "TOPIC-TRIAGE-w09-s3",
+  "fleet": "LG-103",
+  "pins": {
+    "main": "97e1a0ce87b039a7d97110b8d0218e3658389365",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "review": "Neon High LG-103 Wave 9 Science triage pass (revised after Codex Astra 6.3 review). Candidate homes only. World fit, existing partial Library modules (#living/bodies, #living/layers), mandatory specialist body/health/puberty review gates, and offline microscopy bounds kept explicit; prerequisite statuses traced against main (97e1a0ce) and external draft triage candidates.",
+  "fit": "0 close reuse, 0 partial fit, 12 unassigned. Family is an authoring suggestion.",
+  "open_questions": [
+    "All 12 The Human Body (S2) topics in w09-s3 are unassigned in /world/ at 97e1a0ce.",
+    "MANDATORY SPECIALIST BODY, HEALTH & DEVELOPMENTAL-APPROPRIATENESS GATE (docs/six-act-strands.md S2-V/S2-VI): ALL 12 rows require specialist biology/health review and strictly zero personal health, medical, dietary, or body assessment; mt_pu2mmK27UA (Growing Up & Puberty) and mt_J40cOn7VWn (How the Body Stays in Balance — endocrine/insulin homeostasis) additionally require parent/owner developmental gating before any build and must stay behind the Library door, never as uninvited valley stops.",
+    "Note content overlap with Organisms & Life Processes rows (e.g. mt_I047mKeeaq Types of Teeth parallels mt_DbXWivdJFB; mt_6N-4TqCleR parallels mt_lm0usBAF53; mt_JpQUM1129q parallels mt_Ruk2-lyGPZ) — consolidate into unified specialist-reviewed Library body folios rather than duplicating lessons."
+  ],
+  "rows": [
+    {
+      "topic_id": "mt_SdIWVjzopp",
+      "name": "Bones & Muscles",
+      "place": null,
+      "character": "Lucie",
+      "family": "S2-II",
+      "fit": 0,
+      "hard": [],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop teaches that internal bones form a protective skeleton and attached muscles enable movement. SPECIALIST-REVIEW-FLAGGED: reviewed Library body pack, zero personal health assessment.",
+      "reuse": "Unassigned. Introductory bones-and-muscles overview belongs in a specialist-reviewed Library body folio.",
+      "source": "dist/world/valley.mjs, dist/world/content/valley.json, dist/world/garden-book.mjs, dist/world/marsh-scene.mjs, dist/plant-study-ui.mjs, dist/cell-studio-content.mjs, dist/living-layers-content.mjs, dist/app.mjs, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Specialist review required: should Bones & Muscles consolidate with mt_g4YSiOCS8g inside a single reviewed Library body pack?"
+    },
+    {
+      "topic_id": "mt_pJ5zsocdNx",
+      "name": "The Brain Controls the Body",
+      "place": null,
+      "character": "Lucie",
+      "family": "S2-II",
+      "fit": 0,
+      "hard": [],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop models the brain receiving sense messages and sending nerve signals to muscles. SPECIALIST-REVIEW-FLAGGED: reviewed body pack, zero personal assessment.",
+      "reuse": "Unassigned. Introductory brain-and-nerves concepts belong in a specialist-reviewed Library body folio.",
+      "source": "dist/world/valley.mjs, dist/world/content/valley.json, dist/world/garden-book.mjs, dist/world/marsh-scene.mjs, dist/plant-study-ui.mjs, dist/cell-studio-content.mjs, dist/living-layers-content.mjs, dist/app.mjs, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Specialist review required: should The Brain Controls the Body sit beside mt_IzlVK0Eony in a reviewed Library pack?"
+    },
+    {
+      "topic_id": "mt_nwSWPTENmv",
+      "name": "The Five Senses",
+      "place": null,
+      "character": "Dot and Lucie",
+      "family": "S2-I",
+      "fit": 0,
+      "hard": [],
+      "soft": [
+        "mt_83gRQ9OPkc",
+        "mt_pJ5zsocdNx"
+      ],
+      "action": "No suitable walking-world player action: no stop systematically explores sight, hearing, touch, taste, and smell organs and stimuli. SPECIALIST-REVIEW-FLAGGED: general sensory biology only.",
+      "reuse": "Unassigned. The five senses belong in a reviewed early Library body/sensory folio.",
+      "source": "dist/world/valley.mjs, dist/world/content/valley.json, dist/world/garden-book.mjs, dist/world/marsh-scene.mjs, dist/plant-study-ui.mjs, dist/cell-studio-content.mjs, dist/living-layers-content.mjs, dist/app.mjs, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Specialist review required: should The Five Senses consolidate with mt_83gRQ9OPkc in a reviewed Library storybook room?"
+    },
+    {
+      "topic_id": "mt_6N-4TqCleR",
+      "name": "How Muscles Move Bones",
+      "place": null,
+      "character": "Lucie",
+      "family": "S2-III",
+      "fit": 0,
+      "hard": [
+        "mt_SdIWVjzopp"
+      ],
+      "soft": [
+        "mt_OMmiuv9ZLH"
+      ],
+      "action": "No suitable walking-world player action: no stop explains how voluntary skeletal muscles work in contracting/relaxing pairs to move bones while involuntary muscles such as the heart work automatically. SPECIALIST-REVIEW-FLAGGED: reviewed body pack.",
+      "reuse": "Unassigned. Voluntary paired skeletal muscles and involuntary muscles belong in a specialist-reviewed Library body folio (hard prerequisite mt_SdIWVjzopp is unassigned).",
+      "source": "dist/world/valley.mjs, dist/world/content/valley.json, dist/world/garden-book.mjs, dist/world/marsh-scene.mjs, dist/plant-study-ui.mjs, dist/cell-studio-content.mjs, dist/living-layers-content.mjs, dist/app.mjs, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Specialist review required: should How Muscles Move Bones unify with mt_lm0usBAF53 inside the Library anatomy atlas?"
+    },
+    {
+      "topic_id": "mt_-gkJdxJUQT",
+      "name": "How the Eye Works",
+      "place": null,
+      "character": "Lucie",
+      "family": "S2-III",
+      "fit": 0,
+      "hard": [
+        "mt_nwSWPTENmv"
+      ],
+      "soft": [
+        "mt_pJ5zsocdNx"
+      ],
+      "action": "No suitable walking-world player action: no stop traces light entering through the pupil and lens onto the retina, which sends neural signals along the optic nerve to the brain. SPECIALIST-REVIEW-FLAGGED: reviewed anatomy/optics pack, zero vision screening.",
+      "reuse": "Unassigned. Eye anatomy and vision optics belong in a reviewed Act III-IV Library body/light module (hard prerequisite mt_nwSWPTENmv is unassigned).",
+      "source": "dist/world/valley.mjs, dist/world/content/valley.json, dist/world/garden-book.mjs, dist/world/marsh-scene.mjs, dist/plant-study-ui.mjs, dist/cell-studio-content.mjs, dist/living-layers-content.mjs, dist/app.mjs, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Specialist review required: could How the Eye Works connect S6 light-and-lenses diagrams with reviewed Library eye anatomy?"
+    },
+    {
+      "topic_id": "mt_OMmiuv9ZLH",
+      "name": "Naming Major Bones",
+      "place": null,
+      "character": "Lucie",
+      "family": "S2-III",
+      "fit": 0,
+      "hard": [
+        "mt_SdIWVjzopp"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop identifies major human bones (skull, spine/vertebrae, ribcage, pelvis, femur, humerus) and the skeleton’s three jobs. SPECIALIST-REVIEW-FLAGGED: reviewed body pack.",
+      "reuse": "Unassigned. Major bone identification belongs in a specialist-reviewed Library anatomy atlas (hard prerequisite mt_SdIWVjzopp is unassigned).",
+      "source": "dist/world/valley.mjs, dist/world/content/valley.json, dist/world/garden-book.mjs, dist/world/marsh-scene.mjs, dist/plant-study-ui.mjs, dist/cell-studio-content.mjs, dist/living-layers-content.mjs, dist/app.mjs, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Specialist review required: should Naming Major Bones consolidate with mt_Qkl46lyris in the Library anatomy atlas?"
+    },
+    {
+      "topic_id": "mt_JpQUM1129q",
+      "name": "The Digestive Journey",
+      "place": null,
+      "character": "Lucie",
+      "family": "S2-III",
+      "fit": 0,
+      "hard": [
+        "mt_cxJRc15osy"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop traces food through mouth, esophagus, stomach, small intestine, and large intestine. SPECIALIST-REVIEW-FLAGGED: reviewed body pack, zero personal diet assessment.",
+      "reuse": "Unassigned. Digestive-tract journey belongs in a specialist-reviewed Library body pack (hard prerequisite mt_cxJRc15osy is unassigned).",
+      "source": "dist/world/valley.mjs, dist/world/content/valley.json, dist/world/garden-book.mjs, dist/world/marsh-scene.mjs, dist/plant-study-ui.mjs, dist/cell-studio-content.mjs, dist/living-layers-content.mjs, dist/app.mjs, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Specialist review required: should The Digestive Journey consolidate with mt_Ruk2-lyGPZ (draft PR #742) in one reviewed Library module?"
+    },
+    {
+      "topic_id": "mt_I047mKeeaq",
+      "name": "Types of Teeth",
+      "place": null,
+      "character": "Lucie",
+      "family": "S2-III",
+      "fit": 0,
+      "hard": [],
+      "soft": [
+        "mt_JpQUM1129q"
+      ],
+      "action": "No suitable walking-world player action: no stop identifies incisors, canines, premolars, and molars or compares herbivore vs. carnivore teeth. SPECIALIST-REVIEW-FLAGGED: reviewed body pack, zero personal dental assessment.",
+      "reuse": "Unassigned. Tooth types and animal skull comparisons belong in a specialist-reviewed Library folio.",
+      "source": "dist/world/valley.mjs, dist/world/content/valley.json, dist/world/garden-book.mjs, dist/world/marsh-scene.mjs, dist/plant-study-ui.mjs, dist/cell-studio-content.mjs, dist/living-layers-content.mjs, dist/app.mjs, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Specialist review required: should mt_I047mKeeaq and mt_DbXWivdJFB share one unified Library tooth-form-and-function card?"
+    },
+    {
+      "topic_id": "mt_pu2mmK27UA",
+      "name": "Growing Up & Puberty",
+      "place": null,
+      "character": "Lucie",
+      "family": "S2-V",
+      "fit": 0,
+      "hard": [
+        "mt_cxJRc15osy"
+      ],
+      "soft": [
+        "mt_OSfCeIeBak",
+        "mt_QhLAeAlHI0"
+      ],
+      "action": "No suitable walking-world player action: no stop covers human developmental life stages from infancy through adolescence/puberty to later adulthood. MANDATORY SPECIALIST & PARENT-GATED REVIEW: keep strictly behind an opt-in, specialist-reviewed Library module, never in the open walking valley (S2-VI).",
+      "reuse": "Unassigned. Human development and puberty require dedicated specialist and parent-gated Library handling (hard prerequisite mt_cxJRc15osy is unassigned).",
+      "source": "dist/world/valley.mjs, dist/world/content/valley.json, dist/world/garden-book.mjs, dist/world/marsh-scene.mjs, dist/plant-study-ui.mjs, dist/cell-studio-content.mjs, dist/living-layers-content.mjs, dist/app.mjs, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Owner & specialist gating decision required: should Growing Up & Puberty be opt-in / parent-unlocked in a reviewed Library guide?"
+    },
+    {
+      "topic_id": "mt_qzbgwaUQOA",
+      "name": "The Nervous System",
+      "place": null,
+      "character": "Lucie",
+      "family": "S2-IV",
+      "fit": 0,
+      "hard": [
+        "mt_-gkJdxJUQT",
+        "mt_pJ5zsocdNx"
+      ],
+      "soft": [
+        "mt_IzlVK0Eony"
+      ],
+      "action": "No suitable walking-world player action: no stop maps the central nervous system (brain, spinal cord) and peripheral nerves coordinating sensation, thought, and motion. SPECIALIST-REVIEW-FLAGGED: reviewed body pack.",
+      "reuse": "Unassigned. Nervous-system overview belongs in a specialist-reviewed Act IV-V Library anatomy room (hard prerequisites mt_-gkJdxJUQT and mt_pJ5zsocdNx are unassigned).",
+      "source": "dist/world/valley.mjs, dist/world/content/valley.json, dist/world/garden-book.mjs, dist/world/marsh-scene.mjs, dist/plant-study-ui.mjs, dist/cell-studio-content.mjs, dist/living-layers-content.mjs, dist/app.mjs, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Specialist review required: should The Nervous System live in the reviewed Act IV-V Library anatomy atlas?"
+    },
+    {
+      "topic_id": "mt_okUMpHsV-P",
+      "name": "Neurons & Brain Structure",
+      "place": null,
+      "character": "Lucie",
+      "family": "S2-VI",
+      "fit": 0,
+      "hard": [
+        "mt_qzbgwaUQOA"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop explains synaptic impulses, brain lobes, neuroplasticity, or optical illusions as constructed perception. SPECIALIST-REVIEW-FLAGGED: reviewed neuroscience pack, zero personal cognitive/medical claims.",
+      "reuse": "Unassigned. Neurons, brain organization, and neuroplasticity belong in a specialist-reviewed Act VI Library module (hard prerequisite mt_qzbgwaUQOA is unassigned).",
+      "source": "dist/world/valley.mjs, dist/world/content/valley.json, dist/world/garden-book.mjs, dist/world/marsh-scene.mjs, dist/plant-study-ui.mjs, dist/cell-studio-content.mjs, dist/living-layers-content.mjs, dist/app.mjs, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Specialist review required: could safe visual optical-illusion cards in the Library illustrate active brain interpretation alongside reviewed neurobiology?"
+    },
+    {
+      "topic_id": "mt_J40cOn7VWn",
+      "name": "How the Body Stays in Balance",
+      "place": null,
+      "character": "Lucie",
+      "family": "S2-VI",
+      "fit": 0,
+      "hard": [
+        "mt_pu2mmK27UA"
+      ],
+      "soft": [
+        "mt_okUMpHsV-P"
+      ],
+      "action": "No suitable walking-world player action: no stop models negative-feedback homeostasis (blood glucose insulin/glucagon, body temperature) or endocrine-vs-nervous signaling. SPECIALIST-REVIEW-FLAGGED: reviewed physiology pack, strictly zero personal medical or diabetic management advice.",
+      "reuse": "Unassigned. Homeostasis and endocrine feedback loops belong in a specialist-reviewed Act VI Library physiology module (hard prerequisite mt_pu2mmK27UA is unassigned).",
+      "source": "dist/world/valley.mjs, dist/world/content/valley.json, dist/world/garden-book.mjs, dist/world/marsh-scene.mjs, dist/plant-study-ui.mjs, dist/cell-studio-content.mjs, dist/living-layers-content.mjs, dist/app.mjs, docs/six-act-strands.md, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Specialist medical/biology review required: should homeostasis stay purely conceptual inside an Act VI Library physiology room?"
+    }
+  ]
+}

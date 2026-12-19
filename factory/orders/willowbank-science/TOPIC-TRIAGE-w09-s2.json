@@ -1,0 +1,54 @@
+{
+  "id": "TOPIC-TRIAGE-w09-s2",
+  "type": "TOPIC-TRIAGE",
+  "tier": "A",
+  "batch": "willowbank-science",
+  "inputs": {
+    "pins": {
+      "main": "97e1a0ce87b039a7d97110b8d0218e3658389365",
+      "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+    },
+    "files": [
+      "curriculum/six-act-topic-plan.csv",
+      "curriculum/marble/dependencies.json",
+      "curriculum/topic-coverage.csv",
+      "factory/lesson-brief.md",
+      "factory/packs.json",
+      "docs/six-act-strands.md",
+      "dist/world/garden-core.mjs"
+    ],
+    "topic_ids": [
+      "mt_PYPs2yD2sn",
+      "mt_bABr-c2DfV",
+      "mt_fhqBH9scsU",
+      "mt_7hB8s5eOP1",
+      "mt_zM5vu31jgl",
+      "mt_g9RcQOhU5d",
+      "mt_Qkl46lyris",
+      "mt_yefw2CQT4x",
+      "mt_lm0usBAF53",
+      "mt_lMLeNLDRO8",
+      "mt_zaXr5wcJD2",
+      "mt_i80I-1MLP2",
+      "mt_V9SQS9gLFw",
+      "mt_mquPi2IP-J",
+      "mt_TKZefYXaVS",
+      "mt_TR2oTy9c2M",
+      "mt_1VIE8FlZvL",
+      "mt_ck57CDFGet"
+    ],
+    "seat": "Neon High",
+    "brief": "LG-100 candidate review. Organisms & Life Processes (18). Check an orchard observation against another season. Defer human health claims for qualified review and keep personal data out. These are prompts to test. Leave weak fits unassigned. Look up the original pack reviews and actual game action for each ID."
+  },
+  "output": "factory/out/topic-triage/w09-s2.json",
+  "checks": [
+    "Recheck current main, active work and exact IDs before claiming files. Match names and direct hard and soft edges, then trace all hard ancestors.",
+    "Describe an observed action, a gap and a different use. Check the Library separately. Cite a file or state what evidence is missing."
+  ],
+  "accept": "Distinct IDs, honest world fit, evidence, proposed act family and unresolved prerequisites. Recheck earlier rows that depend on these topics.",
+  "forbid": [
+    "Grade gates, inferred mastery or new credit",
+    "Runtime, save, atlas or deployment changes",
+    "Invented observations or copying research prose"
+  ]
+}
