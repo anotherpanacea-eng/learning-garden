@@ -23,6 +23,7 @@ export const runtimePaths = Object.freeze([
   'content/act-three.json', 'act-three-core.mjs', 'act-three-panel.mjs',
   'act-three-seeds.mjs', 'act-three-route.mjs', 'act-three-letters.mjs', 'act-three.css',
   'art/willowbank.json', 'art/willowbank.png', 'art/scenery.json', 'art/scenery.png', 'art/hero-walk.png', 'art/townsfolk.png',
+  'art/flight.json', 'art/flight.png',
   'art/repairs.json', 'art/repairs.png', 'art/guessing-owl.png', 'paint.mjs', 'landscape.mjs', 'evening.mjs', 'evening.css', 'lantern-river.mjs', 'river-picture.mjs', 'morning.mjs', 'morning.css',
   'breakfast.mjs', 'breakfast.css', 'breakfast-stage.mjs', 'art/breakfast.webp',
   'nest.mjs', 'nest.css', 'little-dragon.mjs', 'art/island-nest.webp',

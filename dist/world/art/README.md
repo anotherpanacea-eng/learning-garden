@@ -86,3 +86,7 @@ For each selected original, run `python3 scripts/world-art-sheet.py cut original
 LG-126 uses the owner's selections from LG-95 orders 20–27 in order (takes 2, 2, 1, 1, 2, 2, 2, 1). Gemini Neon High used the built-in Nano Banana generator with the existing game references. The image tool did not display a version. The originals stay outside the repository. Run the sprite step above with width 384, then pack by order name without the take number and with anchors at the bottom centre. Rename the pair to repairs.png and repairs.json and update the image name. The sound cottage stays in the original sheet. Both shop lots use the same set of businesses.
 
 Guessing Owl take 1 has four equally scaled 200-pixel cells in clue order (rest, colour, shape, water). Keep the feet on row 197 even when the owl dips. The original card is the fallback.
+
+## Broom flight and coven
+
+LG-126 uses Gemini's selected hero-broom take 1 and folk-witch-plum-pair take 1. The owner selected the seated rider with staggered boots and the hedgehog with a planted broom. Cut the rider as hero-broom and the two poses as folk-witch-plum-ask,folk-witch-plum-cheer. Use the manifest sizes and the anchors and atlas commands above in an empty staging directory. Rename sprites.png and sprites.json to flight.png and flight.json, update the image name in the metadata, and rebuild the offline inventory. The witch waves within talking distance. The original standing figure and drawn broom remain available if the sheet fails to load.
