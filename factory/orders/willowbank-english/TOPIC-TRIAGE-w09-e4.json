@@ -1,0 +1,55 @@
+{
+  "id": "TOPIC-TRIAGE-w09-e4",
+  "type": "TOPIC-TRIAGE",
+  "tier": "A",
+  "batch": "willowbank-english",
+  "inputs": {
+    "pins": {
+      "main": "97e1a0ce87b039a7d97110b8d0218e3658389365",
+      "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+    },
+    "files": [
+      "curriculum/six-act-topic-plan.csv",
+      "curriculum/marble/dependencies.json",
+      "curriculum/topic-coverage.csv",
+      "factory/lesson-brief.md",
+      "factory/packs.json",
+      "docs/six-act-strands.md",
+      "dist/world/bookstall.mjs",
+      "dist/world/loft.mjs",
+      "dist/world/paper-quay.mjs",
+      "dist/word-room-content.mjs",
+      "dist/writing-revision-content.mjs"
+    ],
+    "topic_ids": [
+      "mt_furAIwoO9t",
+      "mt_DVSHx3YMkN",
+      "mt_aClzPBiS9k",
+      "mt_MlmIrLb_7x",
+      "mt_nYU6x2E2T8",
+      "mt_91f1XFvGZq",
+      "mt_WKxX-b86Vr",
+      "mt_YNe6siFTFq",
+      "mt_FGCFUCqJBB",
+      "mt_pis4novXWQ",
+      "mt_HWYAspz-LK",
+      "mt_LMX-nZETLM",
+      "mt_av-uRBrhwT",
+      "mt_9lN0SpKlEH",
+      "mt_s6-6FYb5UQ"
+    ],
+    "seat": "Neon High",
+    "brief": "LG-100 candidate review. Reading Comprehension (3), Vocabulary (1), Writing Composition (11). Use Lucie’s source slips. Distinguish what a caption says, what a picture supports and what a character can only guess. Ask for the same message twice, once for a friend and once for the Gazette. Preserve meaning while changing the wording. Ask a second reader to follow a draft delivery note. Revise the ambiguous direction when the parcel lands at the wrong door. These are prompts to test. Leave weak fits unassigned. Look up the original pack reviews and actual game action for each ID."
+  },
+  "output": "factory/out/topic-triage/w09-e4.json",
+  "checks": [
+    "Recheck current main, active work and exact IDs before claiming files. Match names and direct hard and soft edges, then trace all hard ancestors.",
+    "Describe an observed action, a gap and a different use. Check the Library separately. Cite a file or state what evidence is missing."
+  ],
+  "accept": "Distinct IDs, honest world fit, evidence, proposed act family and unresolved prerequisites. Recheck earlier rows that depend on these topics.",
+  "forbid": [
+    "Grade gates, inferred mastery or new credit",
+    "Runtime, save, atlas or deployment changes",
+    "Invented observations or copying research prose"
+  ]
+}

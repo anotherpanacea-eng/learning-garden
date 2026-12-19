@@ -1,0 +1,345 @@
+{
+  "order": "TOPIC-TRIAGE-w09-e2",
+  "fleet": "LG-103",
+  "pins": {
+    "main": "97e1a0ce87b039a7d97110b8d0218e3658389365",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "review": "Neon High LG-103 Wave 9 English triage pass (revised after Codex Astra 6.3 review). Candidate homes only. World fit, human-listener/reader writing bounds, and Library prerequisite references kept explicit; hard chains traced against main (97e1a0ce) and open draft PRs #738-#746.",
+  "fit": "0 close reuse, 1 partial fit, 19 unassigned. Family is an authoring suggestion.",
+  "open_questions": [
+    "1 partial fit in /world/ at 97e1a0ce: mt_tIi6L1n7kF (Understanding drama and performance) at cafe via Story Loft (dist/world/loft.mjs:167-169,236-246), which explicitly contrasts staging choices, comic timing, and audience reactions. All 19 remaining upper-elementary and middle-school Reading Comprehension (E3) topics in w09-e2 are unassigned in /world/ and belong in Act IV-VI Paris archive / Library reading rooms rather than early roadside stops.",
+    "Wide independent reading across whole novels, plays, and nonfiction (mt_9k1qcpvVi_) happens primarily offline with real books; software can only track or prompt reflections, never substitute for full-book reading.",
+    "Multi-text synthesis without plagiarizing (mt_kJ4xXKL_nO), comparing multiple accounts (mt_5FREdVoS8s), and unreliable narrators (mt_x2sWtfTeYT) align strongly with Act V-VI Paris archive mystery dossiers and H1 historical inquiry."
+  ],
+  "rows": [
+    {
+      "topic_id": "mt_t06dHX2ZYw",
+      "name": "Text & Media Connections",
+      "place": null,
+      "character": "Mira and Lucie",
+      "family": "E3-IV",
+      "fit": 0,
+      "hard": [
+        "mt_OlhMP7ShFT"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop compares a written story/script with a visual or audio adaptation to trace specific text descriptions and stage directions.",
+      "reuse": "Unassigned in /world/. Text-to-media comparison belongs in Act IV Story Loft / Library (hard prerequisite mt_OlhMP7ShFT holds Library scoped-practice references at #cafe/batches and #post/packing).",
+      "source": "dist/world/bookstall.mjs, dist/world/content/bookstall.json, dist/world/ask-around.mjs, dist/world/content/first-page.json, dist/world/loft.mjs, dist/world/content/valley.json, dist/whole-batches-ui.mjs, dist/parcel-packing-ui.mjs, dist/two-windows-ui.mjs, dist/message-ui.mjs, dist/letter-trail-ui.mjs, dist/word-room-content.mjs, dist/writing-revision-content.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could comparing a short Story Loft script line with two staged illustrations highlight what matches or changes the text?"
+    },
+    {
+      "topic_id": "mt_tX0R4-4WXy",
+      "name": "Themes Across Cultures and Traditions",
+      "place": null,
+      "character": "Lucie",
+      "family": "E3-IV",
+      "fit": 0,
+      "hard": [
+        "mt_yHQacItlhf"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop compares shared themes or story patterns (quests, trickster tales) across traditional literature from different cultures.",
+      "reuse": "Unassigned. Cross-cultural theme comparison fits Act IV-V Paris archive / globe-wall story postcards (hard prerequisite mt_yHQacItlhf is unassigned).",
+      "source": "dist/world/bookstall.mjs, dist/world/content/bookstall.json, dist/world/ask-around.mjs, dist/world/content/first-page.json, dist/world/loft.mjs, dist/world/content/valley.json, dist/whole-batches-ui.mjs, dist/parcel-packing-ui.mjs, dist/two-windows-ui.mjs, dist/message-ui.mjs, dist/letter-trail-ui.mjs, dist/word-room-content.mjs, dist/writing-revision-content.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could Lucie’s world-story drawer pair two trickster or flood folktales from different traditions for theme comparison?"
+    },
+    {
+      "topic_id": "mt_sUVOS2jH3J",
+      "name": "Comparing Books",
+      "place": null,
+      "character": "Lucie",
+      "family": "E3-IV",
+      "fit": 0,
+      "hard": [
+        "mt_0MfpLj0Uhb"
+      ],
+      "soft": [
+        "mt_yHQacItlhf"
+      ],
+      "action": "No suitable walking-world player action: no stop makes structured comparisons within and across whole books on theme, character, setting, and craft.",
+      "reuse": "Unassigned. Cross-book comparison fits Act IV-V Library reading journals (hard prerequisite mt_0MfpLj0Uhb is unassigned).",
+      "source": "dist/world/bookstall.mjs, dist/world/content/bookstall.json, dist/world/ask-around.mjs, dist/world/content/first-page.json, dist/world/loft.mjs, dist/world/content/valley.json, dist/whole-batches-ui.mjs, dist/parcel-packing-ui.mjs, dist/two-windows-ui.mjs, dist/message-ui.mjs, dist/letter-trail-ui.mjs, dist/word-room-content.mjs, dist/writing-revision-content.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Should cross-book comparisons live in an optional Library reading notebook paired with real offline books?"
+    },
+    {
+      "topic_id": "mt_WRlJ0-hAOG",
+      "name": "Comparing Characters, Settings and Events",
+      "place": null,
+      "character": "Lucie and Mira",
+      "family": "E3-IV",
+      "fit": 0,
+      "hard": [
+        "mt_Eehl12cSnN"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop compares two characters, settings, or events in a story/drama using specific textual details.",
+      "reuse": "Unassigned. Comparing characters, settings, and events belongs in Act IV-V Library reading (hard prerequisite mt_Eehl12cSnN is unassigned).",
+      "source": "dist/world/bookstall.mjs, dist/world/content/bookstall.json, dist/world/ask-around.mjs, dist/world/content/first-page.json, dist/world/loft.mjs, dist/world/content/valley.json, dist/whole-batches-ui.mjs, dist/parcel-packing-ui.mjs, dist/two-windows-ui.mjs, dist/message-ui.mjs, dist/letter-trail-ui.mjs, dist/word-room-content.mjs, dist/writing-revision-content.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could an Act IV-V archive scene compare how two valley characters respond differently to the same storm?"
+    },
+    {
+      "topic_id": "mt_-1okUh0Jdv",
+      "name": "Comparing Structure in Information Texts",
+      "place": null,
+      "character": "Lucie",
+      "family": "E3-V",
+      "fit": 0,
+      "hard": [
+        "mt_oVwNnjYPUY"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop compares the overall organizational structures of two or more informational texts.",
+      "reuse": "Unassigned. Comparing informational text structures belongs in Act V Library / archive reading (hard prerequisite mt_oVwNnjYPUY is unassigned).",
+      "source": "dist/world/bookstall.mjs, dist/world/content/bookstall.json, dist/world/ask-around.mjs, dist/world/content/first-page.json, dist/world/loft.mjs, dist/world/content/valley.json, dist/whole-batches-ui.mjs, dist/parcel-packing-ui.mjs, dist/two-windows-ui.mjs, dist/message-ui.mjs, dist/letter-trail-ui.mjs, dist/word-room-content.mjs, dist/writing-revision-content.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could pairing a chronological storm log with a problem/solution flood pamphlet ask how structure shifts what stands out?"
+    },
+    {
+      "topic_id": "mt_LCJNRaRXtW",
+      "name": "Different viewpoints in texts",
+      "place": null,
+      "character": "Lucie",
+      "family": "E3-V",
+      "fit": 0,
+      "hard": [
+        "mt_E_OryWIYkn"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop distinguishes limited vs. omniscient narration or analyzes how narrator perspective shapes how events are told.",
+      "reuse": "Unassigned in /world/. Narrative-viewpoint analysis belongs in Act V Library reading (hard prerequisite mt_E_OryWIYkn holds a Library scoped-practice reference at #workshop/windows).",
+      "source": "dist/world/bookstall.mjs, dist/world/content/bookstall.json, dist/world/ask-around.mjs, dist/world/content/first-page.json, dist/world/loft.mjs, dist/world/content/valley.json, dist/whole-batches-ui.mjs, dist/parcel-packing-ui.mjs, dist/two-windows-ui.mjs, dist/message-ui.mjs, dist/letter-trail-ui.mjs, dist/word-room-content.mjs, dist/writing-revision-content.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could rewriting one valley scene from limited vs. omniscient viewpoint show what information disappears or appears?"
+    },
+    {
+      "topic_id": "mt_iv-BJS9W60",
+      "name": "Explaining Relationships in Texts",
+      "place": null,
+      "character": "Lucie and Dot",
+      "family": "E3-V",
+      "fit": 0,
+      "hard": [
+        "mt_w4wKFP3jud"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop traces interactions among people, ideas, or events across historical, scientific, or technical texts from specific evidence.",
+      "reuse": "Unassigned. Explaining complex relationships in informational texts fits Act V archive/science dossiers (hard prerequisite mt_w4wKFP3jud is unassigned).",
+      "source": "dist/world/bookstall.mjs, dist/world/content/bookstall.json, dist/world/ask-around.mjs, dist/world/content/first-page.json, dist/world/loft.mjs, dist/world/content/valley.json, dist/whole-batches-ui.mjs, dist/parcel-packing-ui.mjs, dist/two-windows-ui.mjs, dist/message-ui.mjs, dist/letter-trail-ui.mjs, dist/word-room-content.mjs, dist/writing-revision-content.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could an Act V history-of-science dossier ask how an invention, a scientist’s letters, and a map interacted?"
+    },
+    {
+      "topic_id": "mt_jO0gHMk7Ti",
+      "name": "How Authors Treat Similar Themes",
+      "place": null,
+      "character": "Lucie",
+      "family": "E3-V",
+      "fit": 0,
+      "hard": [
+        "mt_tX0R4-4WXy"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop compares how two authors within the same genre handle similar themes and topics differently.",
+      "reuse": "Unassigned. Same-genre thematic comparison belongs in Act V Library reading (hard prerequisite mt_tX0R4-4WXy is unassigned).",
+      "source": "dist/world/bookstall.mjs, dist/world/content/bookstall.json, dist/world/ask-around.mjs, dist/world/content/first-page.json, dist/world/loft.mjs, dist/world/content/valley.json, dist/whole-batches-ui.mjs, dist/parcel-packing-ui.mjs, dist/two-windows-ui.mjs, dist/message-ui.mjs, dist/letter-trail-ui.mjs, dist/word-room-content.mjs, dist/writing-revision-content.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could pairing two short mystery or adventure excerpts in the Library ask how each author treats the same theme, such as trust?"
+    },
+    {
+      "topic_id": "mt_PetJM-AYz9",
+      "name": "How Parts Build a Whole Text",
+      "place": null,
+      "character": "Lucie",
+      "family": "E3-V",
+      "fit": 0,
+      "hard": [
+        "mt_ujwtRoYJ34"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop analyzes how a sequence of chapters, scenes, or stanzas fits together to form a complete literary structure.",
+      "reuse": "Unassigned. Part-to-whole literary structure analysis belongs in Act V Library reading (hard prerequisite mt_ujwtRoYJ34 is unassigned).",
+      "source": "dist/world/bookstall.mjs, dist/world/content/bookstall.json, dist/world/ask-around.mjs, dist/world/content/first-page.json, dist/world/loft.mjs, dist/world/content/valley.json, dist/whole-batches-ui.mjs, dist/parcel-packing-ui.mjs, dist/two-windows-ui.mjs, dist/message-ui.mjs, dist/letter-trail-ui.mjs, dist/word-room-content.mjs, dist/writing-revision-content.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could mapping a three-stanza poem or three-scene Story Loft play show how the middle turning point connects beginning and end?"
+    },
+    {
+      "topic_id": "mt_xsk3iuNVVI",
+      "name": "Multimedia elements in texts",
+      "place": null,
+      "character": "Mira and Lucie",
+      "family": "E3-V",
+      "fit": 0,
+      "hard": [
+        "mt_OlhMP7ShFT"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop analyzes how illustrations, graphic-novel panels, or multimedia elements shape meaning, tone, or mood.",
+      "reuse": "Unassigned in /world/. Multimedia tone/meaning analysis fits Act V Library / Story Loft reading (hard prerequisite mt_OlhMP7ShFT holds Library scoped-practice references at #cafe/batches and #post/packing).",
+      "source": "dist/world/bookstall.mjs, dist/world/content/bookstall.json, dist/world/ask-around.mjs, dist/world/content/first-page.json, dist/world/loft.mjs, dist/world/content/valley.json, dist/whole-batches-ui.mjs, dist/parcel-packing-ui.mjs, dist/two-windows-ui.mjs, dist/message-ui.mjs, dist/letter-trail-ui.mjs, dist/word-room-content.mjs, dist/writing-revision-content.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could toggling lighting/framing on an illustrated valley card ask how visual tone shifts a caption’s mood?"
+    },
+    {
+      "topic_id": "mt_5FREdVoS8s",
+      "name": "Multiple Accounts of Events",
+      "place": null,
+      "character": "Lucie",
+      "family": "E3-V",
+      "fit": 0,
+      "hard": [
+        "mt_j32D5DZX7x"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop analyzes multiple accounts of the same event to compare similarities and differences in perspective.",
+      "reuse": "Unassigned. Multi-account perspective analysis fits Act V Paris archive / H1 history dossiers (hard prerequisite mt_j32D5DZX7x is unassigned).",
+      "source": "dist/world/bookstall.mjs, dist/world/content/bookstall.json, dist/world/ask-around.mjs, dist/world/content/first-page.json, dist/world/loft.mjs, dist/world/content/valley.json, dist/whole-batches-ui.mjs, dist/parcel-packing-ui.mjs, dist/two-windows-ui.mjs, dist/message-ui.mjs, dist/letter-trail-ui.mjs, dist/word-room-content.mjs, dist/writing-revision-content.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could an Act V Paris archive case file compare three eyewitness letters about the same flood or market dispute?"
+    },
+    {
+      "topic_id": "mt_XnRhhEqJLJ",
+      "name": "Summarising Non-Fiction Main Ideas",
+      "place": null,
+      "character": "Lucie",
+      "family": "E3-V",
+      "fit": 0,
+      "hard": [
+        "mt_sMAcZW6vWM"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop extracts two or more main ideas from an informational text and writes an objective summary supported by key details.",
+      "reuse": "Unassigned. Multi-main-idea nonfiction summarizing belongs in Act V Library reading (hard prerequisite mt_sMAcZW6vWM is unassigned).",
+      "source": "dist/world/bookstall.mjs, dist/world/content/bookstall.json, dist/world/ask-around.mjs, dist/world/content/first-page.json, dist/world/loft.mjs, dist/world/content/valley.json, dist/whole-batches-ui.mjs, dist/parcel-packing-ui.mjs, dist/two-windows-ui.mjs, dist/message-ui.mjs, dist/letter-trail-ui.mjs, dist/word-room-content.mjs, dist/writing-revision-content.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could an archive brief ask players to identify two distinct main ideas in an article and drop off-topic opinions from a summary?"
+    },
+    {
+      "topic_id": "mt_kJ4xXKL_nO",
+      "name": "Synthesising across multiple texts",
+      "place": null,
+      "character": "Lucie",
+      "family": "E3-V",
+      "fit": 0,
+      "hard": [
+        "mt_8FwtdJzeDh"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop synthesizes several texts on one topic into original notes without plagiarizing.",
+      "reuse": "Unassigned. Multi-text synthesis and anti-plagiarism attribution belong in Act V-VI Paris archive research (hard prerequisite mt_8FwtdJzeDh is unassigned).",
+      "source": "dist/world/bookstall.mjs, dist/world/content/bookstall.json, dist/world/ask-around.mjs, dist/world/content/first-page.json, dist/world/loft.mjs, dist/world/content/valley.json, dist/whole-batches-ui.mjs, dist/parcel-packing-ui.mjs, dist/two-windows-ui.mjs, dist/message-ui.mjs, dist/letter-trail-ui.mjs, dist/word-room-content.mjs, dist/writing-revision-content.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could an Act V-VI archive research card teach paraphrasing and source attribution across three short excerpts?"
+    },
+    {
+      "topic_id": "mt_II6iw4BmJI",
+      "name": "Analysing Text Structure",
+      "place": null,
+      "character": "Lucie",
+      "family": "E3-VI",
+      "fit": 0,
+      "hard": [
+        "mt_aVZJhPbc_1"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop analyzes how overall text organization and structural shifts shape meaning, style, and idea development.",
+      "reuse": "Unassigned. Advanced structural analysis belongs in Act VI Library reading (hard prerequisite mt_aVZJhPbc_1 is unassigned).",
+      "source": "dist/world/bookstall.mjs, dist/world/content/bookstall.json, dist/world/ask-around.mjs, dist/world/content/first-page.json, dist/world/loft.mjs, dist/world/content/valley.json, dist/whole-batches-ui.mjs, dist/parcel-packing-ui.mjs, dist/two-windows-ui.mjs, dist/message-ui.mjs, dist/letter-trail-ui.mjs, dist/word-room-content.mjs, dist/writing-revision-content.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Should Act VI text-structure analysis pair literary and historical essay excerpts in the Paris archive?"
+    },
+    {
+      "topic_id": "mt_Hqz5y_tWz2",
+      "name": "Plot Structure and Character Development",
+      "place": null,
+      "character": "Lucie and Mira",
+      "family": "E3-VI",
+      "fit": 0,
+      "hard": [
+        "mt_dmFnJzxKwz",
+        "mt_ukLvUD8DFA"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop traces plot episodes and how characters change across a full narrative arc in relation to setting and plot.",
+      "reuse": "Unassigned in /world/. Plot structure and character-arc analysis belong in Act V-VI Library reading (hard prerequisite mt_ukLvUD8DFA has a partial fit at ribbon; mt_dmFnJzxKwz is unassigned).",
+      "source": "dist/world/bookstall.mjs, dist/world/content/bookstall.json, dist/world/ask-around.mjs, dist/world/content/first-page.json, dist/world/loft.mjs, dist/world/content/valley.json, dist/whole-batches-ui.mjs, dist/parcel-packing-ui.mjs, dist/two-windows-ui.mjs, dist/message-ui.mjs, dist/letter-trail-ui.mjs, dist/word-room-content.mjs, dist/writing-revision-content.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could an Act V-VI narrative map trace how a character’s choices shift across exposition, turning point, and resolution?"
+    },
+    {
+      "topic_id": "mt_x2sWtfTeYT",
+      "name": "Narrative Perspective and Unreliable Narrators",
+      "place": null,
+      "character": "Lucie",
+      "family": "E3-VI",
+      "fit": 0,
+      "hard": [
+        "mt_Hqz5y_tWz2",
+        "mt_dmFnJzxKwz"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop analyzes limited/omniscient perspective or unreliable narrators creating suspense, irony, or humor.",
+      "reuse": "Unassigned. Unreliable-narrator and perspective craft belong in Act VI Paris archive / Library reading (hard prerequisites mt_Hqz5y_tWz2 and mt_dmFnJzxKwz are unassigned).",
+      "source": "dist/world/bookstall.mjs, dist/world/content/bookstall.json, dist/world/ask-around.mjs, dist/world/content/first-page.json, dist/world/loft.mjs, dist/world/content/valley.json, dist/whole-batches-ui.mjs, dist/parcel-packing-ui.mjs, dist/two-windows-ui.mjs, dist/message-ui.mjs, dist/letter-trail-ui.mjs, dist/word-room-content.mjs, dist/writing-revision-content.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could an Act VI mystery letter from an unreliable narrator ask players to spot clues that contradict the narrator’s claim?"
+    },
+    {
+      "topic_id": "mt_wGxq92Na5g",
+      "name": "Tracing Theme Across a Text",
+      "place": null,
+      "character": "Lucie",
+      "family": "E3-VI",
+      "fit": 0,
+      "hard": [
+        "mt_sMAcZW6vWM",
+        "mt_yHQacItlhf"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop traces how a theme develops across a whole text via key details and objective summary.",
+      "reuse": "Unassigned. Tracing theme development belongs in Act VI Library reading (hard prerequisites mt_sMAcZW6vWM and mt_yHQacItlhf are unassigned).",
+      "source": "dist/world/bookstall.mjs, dist/world/content/bookstall.json, dist/world/ask-around.mjs, dist/world/content/first-page.json, dist/world/loft.mjs, dist/world/content/valley.json, dist/whole-batches-ui.mjs, dist/parcel-packing-ui.mjs, dist/two-windows-ui.mjs, dist/message-ui.mjs, dist/letter-trail-ui.mjs, dist/word-room-content.mjs, dist/writing-revision-content.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Should theme-tracing cards live in an Act VI Library close-reading seminar?"
+    },
+    {
+      "topic_id": "mt_1GF5MeNZPA",
+      "name": "Critical comparison across texts",
+      "place": null,
+      "character": "Lucie",
+      "family": "E3-VI",
+      "fit": 0,
+      "hard": [
+        "mt_sUVOS2jH3J",
+        "mt_wGxq92Na5g"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop conducts critical comparisons across texts from different periods, genres, or cultures.",
+      "reuse": "Unassigned. Critical cross-text comparison belongs in Act VI Paris archive / Library capstones (hard prerequisites mt_sUVOS2jH3J and mt_wGxq92Na5g are unassigned).",
+      "source": "dist/world/bookstall.mjs, dist/world/content/bookstall.json, dist/world/ask-around.mjs, dist/world/content/first-page.json, dist/world/loft.mjs, dist/world/content/valley.json, dist/whole-batches-ui.mjs, dist/parcel-packing-ui.mjs, dist/two-windows-ui.mjs, dist/message-ui.mjs, dist/letter-trail-ui.mjs, dist/word-room-content.mjs, dist/writing-revision-content.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could an Act VI capstone dossier compare a historical speech and a poem addressing the same civic theme?"
+    },
+    {
+      "topic_id": "mt_tIi6L1n7kF",
+      "name": "Understanding drama and performance",
+      "place": "cafe",
+      "character": "Mira",
+      "family": "E3-VI",
+      "fit": 1,
+      "hard": [
+        "mt_Hqz5y_tWz2"
+      ],
+      "soft": [
+        "mt_x2sWtfTeYT"
+      ],
+      "action": "Live in Story Loft (dist/world/loft.mjs:167-169,236-246) at cafe: the player arranges three stage cues and contrasts how staging order changes comic timing and audience reaction.",
+      "reuse": "Partial fit only: explicitly contrasts staging choices, comic timing, and audience reaction across a single short puppet scene, without analyzing full scripts, set/lighting design, or competing theatrical productions (hard prerequisite mt_Hqz5y_tWz2 is unassigned).",
+      "source": "dist/world/bookstall.mjs, dist/world/content/bookstall.json, dist/world/ask-around.mjs, dist/world/content/first-page.json, dist/world/loft.mjs, dist/world/content/valley.json, dist/whole-batches-ui.mjs, dist/parcel-packing-ui.mjs, dist/two-windows-ui.mjs, dist/message-ui.mjs, dist/letter-trail-ui.mjs, dist/word-room-content.mjs, dist/writing-revision-content.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could Mira’s Story Loft compare two contrasting lighting and staging notes for a longer scripted scene?"
+    },
+    {
+      "topic_id": "mt_9k1qcpvVi_",
+      "name": "Wide Independent Reading Across Genres",
+      "place": null,
+      "character": "Lucie",
+      "family": "E3-VI",
+      "fit": 0,
+      "hard": [
+        "mt_0MfpLj0Uhb"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: wide independent reading of whole novels, plays, poetry, and nonfiction happens offline with real books rather than inside a short browser scene.",
+      "reuse": "Unassigned. Offline wide independent reading cannot be assessed inside /world/ (hard prerequisite mt_0MfpLj0Uhb is unassigned).",
+      "source": "dist/world/bookstall.mjs, dist/world/content/bookstall.json, dist/world/ask-around.mjs, dist/world/content/first-page.json, dist/world/loft.mjs, dist/world/content/valley.json, dist/whole-batches-ui.mjs, dist/parcel-packing-ui.mjs, dist/two-windows-ui.mjs, dist/message-ui.mjs, dist/letter-trail-ui.mjs, dist/word-room-content.mjs, dist/writing-revision-content.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could Lucie’s bookstall simply provide a curated printable reading-log keepsake to celebrate real-world books read offline?"
+    }
+  ]
+}
