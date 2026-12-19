@@ -1,6 +1,6 @@
 /* Generated for dist/world by scripts/build-world-offline.mjs. */
 const generation = {
-  "fingerprint": "38d4067d11fcb313942b3c191cd59fe2f516388ecd7adaef7998fa41663ab545",
+  "fingerprint": "ba4c2901ee9c3d497bff2ca2d3df9058b23cf7f9a9a361c97f6f78734d73f402",
   "assets": [
     [
       "../act-two-content.mjs",
@@ -28,7 +28,7 @@ const generation = {
     ],
     [
       "act-five-panel.mjs",
-      "d4436bd6d12e4fb71b0a784f4398ad580ae20708581a56fe3eedb4df8d49c37b"
+      "57daa4c1d5cd8d6cd8897bf3f644146b1db1d2d021eec8de68cc64a225838982"
     ],
     [
       "act-five-paths.mjs",
@@ -76,7 +76,7 @@ const generation = {
     ],
     [
       "act-four-panel.mjs",
-      "e15fa7045a4fcd8d2a1c4b4ab88c6d2142651f6cf8077a43a498f0a63e355c8f"
+      "e78ade05a557ab13f0f6cf4808a315f291a78b0b133acd9b6ddd66b1a5aed155"
     ],
     [
       "act-four.css",
@@ -100,7 +100,7 @@ const generation = {
     ],
     [
       "act-six-panel.mjs",
-      "1e432f03174799d13cdb9ea7a57d8247407d09774ded78bbfe0d118f83ef869e"
+      "3598c14b5608948d3c7f15dab76d9395c2f0000d655626b6ec3a1ae616ea0b24"
     ],
     [
       "act-six-rain.mjs",
@@ -124,7 +124,7 @@ const generation = {
     ],
     [
       "act-three-panel.mjs",
-      "a7e3cbadd6206f7a71d7dac3ce257e150c313fc11d7f163b7c0fd45d00321ca2"
+      "1699654bb524b2949921a38c1baf3006ba605ea78560f52ed86ce2f00f5b48a6"
     ],
     [
       "act-three-route.mjs",
@@ -368,7 +368,7 @@ const generation = {
     ],
     [
       "cauldron.mjs",
-      "75138b1c99b2e042bcb2260b036528637da605a388eb5b365c9a90d0533341f4"
+      "41b734d4864e9042458b127a5808ca040ac17c03a98c708528f4cf14b0c6b591"
     ],
     [
       "celebration.css",
@@ -376,7 +376,7 @@ const generation = {
     ],
     [
       "celebration.mjs",
-      "9e52cf551006467b6d8b05c9c0fd7751a0dcbb8bb714d7f4122aab03b2b53af6"
+      "d7907dbe5be8f09368097ae194a94071f0cc240154f7fd9b475b00793a1bdb8c"
     ],
     [
       "clockwork-core.mjs",
@@ -768,7 +768,7 @@ const generation = {
     ],
     [
       "first-page.mjs",
-      "e88ca725f634b769f2f5c074c4eedc8a9d1e1d03bfc8771bd19fda8fd2cabdf5"
+      "1fd731cbafffbdf5be72e6b70203c97a476f8e3985ebce71dcb024ddecd9c59e"
     ],
     [
       "garden-book.mjs",
@@ -864,7 +864,7 @@ const generation = {
     ],
     [
       "index.html",
-      "56921aab73bef9f9b354f3617f61fd68316f4e2af5ead9d445295a4ccbafa338"
+      "0e6b125dc4b7e92e3039f5b99df54001c9d32650bb8623aa8613596784a7256f"
     ],
     [
       "invitation.css",
@@ -999,6 +999,78 @@ const generation = {
       "8bef35f449bd1e0780215407179091541155c08557f168ef1abe6c4e25cb7a6b"
     ],
     [
+      "music/01-Moment.mp3",
+      "48ab6faf85d6692919d2dfd4603e199afa013aa63b402c826416056186a07c70"
+    ],
+    [
+      "music/01-Place.mp3",
+      "3aab59c945f115ac2c7c3a2090436609c22adbf5de943d8dfcd630b7167c111d"
+    ],
+    [
+      "music/01-Theme.mp3",
+      "98f1af8dd1b2332bb5ea3ee3d03fc859a1acce34aa7922ce038c790df79b6ed6"
+    ],
+    [
+      "music/02-Moment.mp3",
+      "d156e594d8864705a9914403654ebe3c4d8548e185b66a452fbc420ce3ae4616"
+    ],
+    [
+      "music/02-Place.mp3",
+      "d48948f6c945088be36274adfeca20497fe3212589f7f5fc5470b6cd892ebdf0"
+    ],
+    [
+      "music/02-Theme.mp3",
+      "ad12877e81acf6907ef4bb0cb0ba7ec816fce8cfb454a595f707eb51fab44c75"
+    ],
+    [
+      "music/03-Moment.mp3",
+      "e236215a0c58df9a8039c4008242fcfb52c0a2b41377e772d9a29bb16e55aafc"
+    ],
+    [
+      "music/03-Place.mp3",
+      "cef994c39a2c32537b88cc53bc7e20c604fcae04561171187e5c389d8bc1bc1b"
+    ],
+    [
+      "music/03-Theme.mp3",
+      "b2037b44951bce8ded0168fd69b5dd18edcd50ceaf088815ad69fd32f29225fc"
+    ],
+    [
+      "music/04-Moment.mp3",
+      "829da4f53b7ed27d775400c7d3130e7edf61ccc49d49e1165d76c275df5b7fee"
+    ],
+    [
+      "music/04-Place.mp3",
+      "da870b9116471ac0028006a4792fa0aadee52226424d67a3d7c13ca304abb3b7"
+    ],
+    [
+      "music/04-Theme.mp3",
+      "81e99e6dabd581b8f1ef5b3f4b3dafd68f6024a1a12b56f89eea33cb095e5304"
+    ],
+    [
+      "music/05-Moment.mp3",
+      "af6eb7cd7481a60f6318010ebdef19265f9d4ccd39b7a1abd5ed9f08ccd8704b"
+    ],
+    [
+      "music/05-Place.mp3",
+      "66bfe0b06222a2b458db6d7771974492fafcc5498bbda624f7d36c212ea17a27"
+    ],
+    [
+      "music/05-Theme.mp3",
+      "c346265af58ab1129f4cdfa1cf476208613bbd2b8cc856673f94b53505a78815"
+    ],
+    [
+      "music/06-Moment.mp3",
+      "e64ec2eb33877ff7c3e5389bc494d5fe2cc90dbda6ddc41500e2248c2667cfd2"
+    ],
+    [
+      "music/06-Place.mp3",
+      "874f19ff64946db21dc7b928b04e96350cc07f7d0fa7642d3c430e2b16905f49"
+    ],
+    [
+      "music/06-Theme.mp3",
+      "c757803453c5bdec8aba32c572c6bb96e163d444a59d01fe0df81abc6e690f5a"
+    ],
+    [
       "music/both-pins.mp3",
       "44b252783054d4feaaaeaa7c1ac8a148bd521e113bc9fe1e74b2ee1325d49bf6"
     ],
@@ -1024,7 +1096,7 @@ const generation = {
     ],
     [
       "narration.mjs",
-      "7cc9ba038ee364c727c2687ea834aa8bf7368113066ef2bfb2463b5dfa810455"
+      "97c0ac3f3e365b57c2d55485277f5ec4f1c7ffb9cb139305d4f57bce724d8772"
     ],
     [
       "nest.css",
@@ -1173,6 +1245,10 @@ const generation = {
     [
       "riverbank.mjs",
       "5c66b522b942f1804931ff85f96baf16b11f6832b4bac1508a703fadac36921c"
+    ],
+    [
+      "score.mjs",
+      "6e8cd374ef51e763ece771312a7a09db963164391dd5396c45c0d5240a1314d8"
     ],
     [
       "second-shower-core.mjs",
@@ -1364,11 +1440,11 @@ const generation = {
     ],
     [
       "welcome.css",
-      "143be192fbef46b00c9a22a9ca9c926b997570709c1ab5dd8bc8563d2f37fde5"
+      "fa564d2c0c4662860fd6cba6f64d829957b5e9a3bbbfab6793f0c3500282bb42"
     ],
     [
       "welcome.mjs",
-      "2badcc64dafc1f65c8facc93a13c1d4f3daa54455625dfc985c290593522faa5"
+      "fee5a4fe4810ddf99c73627960f72c273ab3bb60079204f7e0ba7b90d3e52131"
     ],
     [
       "whale.css",

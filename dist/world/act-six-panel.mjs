@@ -138,7 +138,10 @@ export function attachActSix(scene, round, farms, refresh, audio, keeper) {
     } else if (code === 'journey') {
       mountJourney(root, state.plan);
       button(foot, 'send', 'Send the first parcel', () => {
-        if (apply(sendFirstParcel(round.story))) show('supper');
+        if (apply(sendFirstParcel(round.story))) {
+          show('supper');
+          if (!state.journey) audio.moment(6, dialog);
+        }
       }, true);
     } else if (code === 'supper') {
       mountHomecoming(root);

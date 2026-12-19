@@ -1,5 +1,7 @@
 # After the Storm: current roadmap
 
+[Willowbank · Six-act score release checks](https://github.com/anotherpanacea-eng/learning-garden/pull/771#issuecomment-7873813984) · [Eight notes for Willowbank](specs/700-willowbank-score.md)
+
 [Willowbank · Music box release checks](https://github.com/anotherpanacea-eng/learning-garden/pull/770#issuecomment-7871208942) · [Repairs across the acts](specs/699-willowbank-music-box.md)
 
 [Willowbank 1.1 · Marsh and ledger release checks](https://github.com/anotherpanacea-eng/learning-garden/pull/769#issuecomment-7870323779) · [Pip’s boots and the day the geese ran](specs/698-marsh-and-ledger.md)

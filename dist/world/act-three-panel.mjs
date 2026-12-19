@@ -353,9 +353,9 @@ export function attachActThree(scene, round, farms, refresh, audio, onReturnToKe
       round.story = next;
       farms.changed();
       refresh();
-      audio.playSound?.(740);
       tab = 'ending';
       render();
+      audio.moment(3, dialog, () => audio.playSound?.(740));
       return;
     }
     if (btn.id === 'act3-page3-btn') {

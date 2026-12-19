@@ -105,7 +105,7 @@ export function attachCelebration(scene, round, farms, refresh, audio, onGoUpstr
     if (target === 'ledger') read(reading);
   }
 
-  function open(event, initial = 'party') {
+  function open(event, initial = 'party', first = false) {
     const earned = round.story?.celebrated === true;
     const inherited = !earned && round.story?.arrival?.choice === 'letter';
     if (dialog.open || (!earned && !inherited)) return;
@@ -117,6 +117,7 @@ export function attachCelebration(scene, round, farms, refresh, audio, onGoUpstr
     reading = farms.preferences.reading;
     document.body.append(dialog);
     turn(inherited && initial === 'party' ? 'ledger' : initial);
+    if (first && earned) audio.moment(2, dialog);
   }
 
   function close() {

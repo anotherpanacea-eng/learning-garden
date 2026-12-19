@@ -169,7 +169,11 @@ export function attachActFour(scene, round, farms, refresh, audio, keeper, proje
       end() {
         if (!active()) return;
         const now = view();
-        if (now.ended || (now.canEnd && apply(endAct(round.story, 'IV')))) show('ending');
+        if (now.ended) return show('ending');
+        if (now.canEnd && apply(endAct(round.story, 'IV'))) {
+          show('ending');
+          audio.moment(4, dialog);
+        }
       },
     });
   }

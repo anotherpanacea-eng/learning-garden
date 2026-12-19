@@ -159,3 +159,18 @@
   #welcome #watch-storm small { display: none; }
   #welcome section { padding-block: 5px 9px; }
 }
+
+.score-switch {
+  display: flex; align-items: center; justify-content: center; gap: 9px;
+  min-height: 44px; cursor: pointer; color: #154d41; font-weight: 700;
+}
+.score-switch input { width: 22px; height: 22px; accent-color: #185646; margin: 0; }
+#welcome .score-switch { margin: 6px auto 0; width: fit-content; }
+#header-buttons details p {
+  width: min(20rem, 92vw); max-height: calc(100svh - 174px); overflow-y: auto;
+  overscroll-behavior: contain;
+}
+#header-buttons #score-replay:not([hidden]) {
+  width: 100%; border-radius: 12px; margin: 3px 0 10px; font-size: 1rem;
+  font-weight: 700; background: #14564b; color: #fff9de;
+}
