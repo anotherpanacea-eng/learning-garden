@@ -29,7 +29,7 @@
   "checks": [
     "Show a supported strip match and compare one half with two quarters. Switch text mid-pour without changing the amounts. Switch away and back with a prediction pending.",
     "From a 600 mL whole try flasks of 25, 50 and 100 mL for 450 plus 200. Distinguish insufficient, minimal and sufficient with spare room. Allow a second trip.",
-    "Use a separate example. After sleep compare 450 plus 150. Keep the ordinary delivery and morning greeting intact. Run the jug suites."
+    "Use a separate example. Try 450 plus 150 immediately, then again as a fresh problem after sleep. Require no prior attempt or neighbour choice. Keep the ordinary delivery and morning greeting intact. Run the jug suites."
   ],
   "accept": "One scoped build PR with tests. Follow the batch README and spec 696. Independent Codex clearance at final head before integration.",
   "forbid": [

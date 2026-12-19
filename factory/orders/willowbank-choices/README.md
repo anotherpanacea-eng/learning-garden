@@ -8,7 +8,7 @@ The [commission](../../../docs/specs/696-choose-math-and-reading.md) covers farm
 |---|---|---|
 | [LG-123](https://github.com/anotherpanacea-eng/fleet-coordination/blob/fleet-custody-state/backlog/cards/LG-123.json) | [Farm preferences](SLICE-BUILD-farm-choices.json) | Codex owns the shared controls, storing choices, returning chooser and save compatibility. Publish the editor and the two independent values first. |
 | [LG-124](https://github.com/anotherpanacea-eng/fleet-coordination/blob/fleet-custody-state/backlog/cards/LG-124.json) | [Pip’s jug](SLICE-BUILD-jug-choices.json) | Opus owns the jug module, its content and its tests. Neon High challenges a valid alternative against the fixed whole. |
-| LG-124 | [Ember’s supper](SLICE-BUILD-supper-choices.json) | Opus owns the counter and supper modules, their content and counter tests. Check the kitchen plan and the ordinary bell separately. |
+| LG-124 | [Ember’s supper](SLICE-BUILD-supper-choices.json) | Opus owns the counter and supper modules, their content and counter tests. Check the kitchen plan and the ordinary bell separately. Run the first-page suite without editing it. |
 | LG-124 | [Parcel and Page 1](SLICE-BUILD-page-choices.json) | Opus owns the book, its content, Page 2 display and first-page tests. Codex checks the evidence in every version. |
 | [LG-125](https://github.com/anotherpanacea-eng/fleet-coordination/blob/fleet-custody-state/backlog/cards/LG-125.json) | [Mixed choices audit](INVESTIGATE-crossed-choices.json) | Neon High prepares the cases first, then runs them on the combined candidate. Codex reproduces findings. Keep design predictions separate from play evidence. |
 
