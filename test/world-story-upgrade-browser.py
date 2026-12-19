@@ -183,7 +183,7 @@ def webkit_ending(page, kept):
     page.locator('#celebration-ledger').tap()
     expect(page.locator('#celebration-title')).to_have_text('The flood ledger')
     page.locator('#celebration-letter').tap()
-    for line in ['Nuria', 'Upstream asked first', 'To be continued…']:
+    for line in ['Nuria', 'Upstream asked first', 'Act III · Go upstream with Nuria’s letter.']:
         expect(page.locator('#celebration')).to_contain_text(line)
     page.keyboard.press('Escape')
     expect(page.locator('#celebration')).to_be_hidden()

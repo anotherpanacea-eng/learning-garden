@@ -165,7 +165,19 @@ export function attachFirstPage(scene, round, farms, refresh, audio, serve, town
     const next = Object.keys(invitations).find(key => !given.includes(key));
     return `Offer an idea · Try ${invitations[next]}`;
   }
+  function letterRead() {
+    return round.story?.arrival?.pages?.includes('letter') || round.story?.acts?.III?.started;
+  }
   function reminder() {
+    // A letter can open over the inherited Pages. Keep the same button for focus on return.
+    if (dialog.open && letterRead() && byId('inherited-open-letter')) {
+      byId('inherited-open-letter').textContent = 'Read the letter again';
+      const detail = byId('inherited-letter-detail');
+      if (detail) {
+        detail.textContent = 'Nuria’s letter is here to read again. Every place in town stays open to play.';
+        narration = Array.from(el('copy').children, line => line.textContent).join(' ');
+      }
+    }
     updateOffers();
     // Page 2 can change the farm reading while this map stays open below it.
     if (dialog.open && current === 'map' && !amounts.hidden &&
@@ -389,6 +401,7 @@ export function attachFirstPage(scene, round, farms, refresh, audio, serve, town
             'The first page is waiting whenever you want to read it, and three town ideas will open your own celebration.',
           ];
       el('copy').replaceChildren(...lines.map(paragraph));
+      if (inheritedAct2) el('copy').lastElementChild.id = 'inherited-letter-detail';
       cues = [];
       narration = lines.join(' ');
       button(actions, 'Read Page 1', () => {
@@ -411,6 +424,7 @@ export function attachFirstPage(scene, round, farms, refresh, audio, serve, town
         }
       }
       townChapter();
+      reminder();
       button(actions, pack.replay, () => show('storm')).id = 'inherited-replay';
       putAwayOrKeep();
       picture(0);

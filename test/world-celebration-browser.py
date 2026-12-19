@@ -157,7 +157,7 @@ def read_pages(page, kept, inside=False):
         page.locator('#page-letter').tap()
     expect(page.locator('#celebration-title')).to_have_text('A letter from Vadoalto')
     expect(page.locator('#celebration video')).to_have_count(0)
-    for line in ['Nuria', 'Upstream asked first', 'To be continued…']:
+    for line in ['Nuria', 'Upstream asked first', 'Act III · Go upstream with Nuria’s letter.']:
         expect(page.locator('#celebration')).to_contain_text(line)
     page.locator('#celebration-close').tap()
     expect(page.locator('#celebration')).to_have_count(0)

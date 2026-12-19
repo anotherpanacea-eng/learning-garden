@@ -70,7 +70,7 @@ def test_earned_route_and_full_act3_arc(page, origin):
     # Snapshot BEFORE opening the letter to verify passive view makes zero writes.
     before_upstream = first['records'](page)
     page.locator('#celebration-letter').tap()
-    expect(page.locator('#celebration .town-pause')).to_have_text('To be continued…')
+    expect(page.locator('#celebration .town-pause')).to_have_text('Act III · Go upstream with Nuria’s letter.')
     page.keyboard.press('Escape')
     expect(page.locator('#celebration')).to_be_hidden()
     assert first['records'](page) == before_upstream, 'passive letter view must not write to the save'
@@ -79,6 +79,7 @@ def test_earned_route_and_full_act3_arc(page, origin):
     page.locator('#page-letter').tap()
     page.locator('#celebration-go-upstream').tap()
     check_responsive(page, '#act-three-panel')
+    expect(page.locator('#act-three-panel')).to_contain_text('When I was small.')
     story_started = row(page, '0')['progress']['story']
     assert story_started['celebrated'] is True
     assert story_started['acts']['III'] == {'letterOpened': True, 'started': True}
@@ -205,6 +206,9 @@ def test_earned_route_and_full_act3_arc(page, origin):
         page.locator('[data-act3-reading="short"]').tap()
         expect(page.locator('[data-act3-reading="short"]')).to_be_focused()
         expect(page.locator('#act3-page3-copy')).to_contain_text('Nuria names the writer: Hollis')
+        page.locator('#act3-tab-ending').tap()
+        expect(page.locator('#act-three-panel')).to_contain_text('She knows the handwriting.')
+        page.locator('#act3-tab-page3').tap()
         # Switching to 'original' updates both Page 3 and underlying Page 1 controls when panel closes.
         page.locator('[data-act3-reading="original"]').tap()
         expect(page.locator('#act3-page3-copy')).to_contain_text('Those need keeping too')
@@ -584,9 +588,11 @@ def test_inherited_letter_and_cross_farm_isolation(page, origin):
     page.locator('label[for="arrival-choice-letter"]').tap()
     page.locator('#arrival-join').tap()
     page.locator('#inherited-open-letter').tap()
-    expect(page.locator('#celebration .town-pause')).to_have_text('To be continued…')
+    expect(page.locator('#celebration .town-pause')).to_have_text('Act III · Go upstream with Nuria’s letter.')
     page.locator('#celebration-go-upstream').tap()
     expect(page.locator('#act-three-panel')).to_be_visible()
+    expect(page.locator('#act-three-panel')).to_contain_text('The knots match Bramble’s bow.')
+    expect(page.locator('#act-three-panel')).not_to_contain_text('When I was small.')
     saved = next(
         item['progress']['story']
         for item in first['records'](page)

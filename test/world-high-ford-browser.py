@@ -91,8 +91,7 @@ def play(page, context, origin):
     assert farm['get_farms'](page) == saved
     context.set_offline(True)
     farm['reload_farm'](page, 'Sunflower')
-    if page.locator('#mute-world').get_attribute('aria-pressed') != 'true':
-        page.locator('#mute-world').tap()
+    expect(page.locator('#mute-world')).to_have_attribute('aria-pressed', 'true')
     tap(page, 'Open valley map')
     tap(page, 'Travel to Bramble’s gate')
     enter.tap()

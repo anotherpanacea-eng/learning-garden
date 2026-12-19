@@ -1,6 +1,6 @@
 /* Generated for dist/world by scripts/build-world-offline.mjs. */
 const generation = {
-  "fingerprint": "73bf0a60e7908f8eaf841d167aca4477fd580edae7b269bf81d01b44985cfef6",
+  "fingerprint": "5f204d46a5b0814adb7efb9d4ddac89b45ce5741ec9f1bf0246f2ce174460abd",
   "assets": [
     [
       "../act-two-content.mjs",
@@ -108,11 +108,11 @@ const generation = {
     ],
     [
       "act-six-routes.mjs",
-      "3a5d6d6350c7e9e88d0a4e62e8b911499ba579d09254e976ae2dd86cca8a45e3"
+      "eeed330ec1e353e312591ff52b390392e21465305ccbf4d63aae73f96989543d"
     ],
     [
       "act-six.css",
-      "a3ef3a50081e2021ad22f67ca03e10574a9cc803eba0e5d989756b0528c11d91"
+      "c29ed74bb90f49aec0ab0f90919e6622e6743b244c3941bd8294f2010dac9d76"
     ],
     [
       "act-three-core.mjs",
@@ -124,7 +124,7 @@ const generation = {
     ],
     [
       "act-three-panel.mjs",
-      "9b8e81547248f59e7f557a7ad8e7eb0ce4756dec59268566ebe4290de098c4af"
+      "94c8f04414d6e7f4dff0a5f9ec550acfb7bc1f89499ece6b0dd2af57a665d8fa"
     ],
     [
       "act-three-route.mjs",
@@ -316,7 +316,7 @@ const generation = {
     ],
     [
       "cauldron.mjs",
-      "40c682b92ba650ed2e634e5d37c46d65433f074de4c45b98cf9a081a31643b48"
+      "1f4adc8ff2100a010d32513218e8c1139075bef6f6626f08f0f64ea0447dbcf9"
     ],
     [
       "celebration.css",
@@ -324,7 +324,7 @@ const generation = {
     ],
     [
       "celebration.mjs",
-      "671c9a320e3e428e36f662ec322192ea51936186ac6790fad18c85aa99859e12"
+      "9e52cf551006467b6d8b05c9c0fd7751a0dcbb8bb714d7f4122aab03b2b53af6"
     ],
     [
       "clockwork-core.mjs",
@@ -360,7 +360,7 @@ const generation = {
     ],
     [
       "content/act-three.json",
-      "391737ffba61734f641a1158ba120c7a77ab5282f9083ef841693177dbf8871f"
+      "86084c253583863d1f87037c58451ba61871b01d3918bc0901ff5ddc35925cd8"
     ],
     [
       "content/bell-boat.json",
@@ -652,7 +652,7 @@ const generation = {
     ],
     [
       "first-page.mjs",
-      "cf1228e5011ea3f89751e37441d9092f1895ca9b72fb2c5244b94c658943714d"
+      "72e0977ef6c03ea9d5499405b63dc32cc199be4e78d987f07dc6b2ddb7e781c3"
     ],
     [
       "garden-book.mjs",
@@ -728,7 +728,7 @@ const generation = {
     ],
     [
       "index.html",
-      "66f6ad7a41474c156cc723f63c794124593fa884b81eb1d59188e21b66468ef5"
+      "daad9c095d04c59c992d4a0f991aa7fe62bcdcad1b47408a74d71e259e7ae133"
     ],
     [
       "invitation.css",

@@ -64,7 +64,7 @@ export function mountRoutes({root, view}) {
     <article class="a6-paper">
       <h2>Three Ways to Vadoalto</h2>
       ${map(view.routeOffered)}
-      ${view.routeOffered ? '<p id="a6-route-ribbon">Bramble finds the fork you marked on the way to the high ford. She ties a fresh ribbon there.</p>' : ''}
+      ${view.routeOffered ? '<p id="a6-route-ribbon">Bramble unfolds the route you offered. At the fork she ties a fresh ribbon.</p>' : ''}
       <p>“It’s raining,” says Dot. “Pip packed a parcel of drawings. Which Way will keep them dry?”</p>
       <div class="a6-actions">${WAYS.map(({id}, i) =>
         `<button type="button" id="a6-way-${id}" data-way="${id}" aria-pressed="false">${i+1} · ${routes[id].name}<br>${routes[id].note}</button>`

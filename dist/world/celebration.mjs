@@ -47,7 +47,7 @@ function upstream(inherited, act3Started) {
     <small>${letter.caption}</small>
   </section>
   <p>${letter.close}</p>
-  <p class="town-pause">${act3Started ? 'Act III · Beyond Willow Bridge is open.' : 'To be continued…'}</p>
+  <p class="town-pause">${act3Started ? 'Act III · Beyond Willow Bridge is open.' : 'Act III · Go upstream with Nuria’s letter.'}</p>
   <div class="town-controls"><button type="button" id="celebration-go-upstream">${act3Started ? 'Open Act III' : 'Go upstream'}</button>${ledgerButton}${inherited ? '' : pageButton('party', 'Back to the celebration')}</div>`;
 }
 
