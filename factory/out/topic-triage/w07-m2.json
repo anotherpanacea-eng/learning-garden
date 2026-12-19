@@ -1,0 +1,220 @@
+{
+  "order": "TOPIC-TRIAGE-w07-m2",
+  "fleet": "LG-103",
+  "pins": {
+    "main": "97e1a0ce87b039a7d97110b8d0218e3658389365",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "review": "Neon High LG-103 Wave 7 triage pass (revised after Codex Astra 6.3 review). Candidate homes only. Live /world/ fit vs. behind-the-Library-door atlas references verified against main (97e1a0ce); hard chains traced across main and Waves 4-6.",
+  "fit": "0 close reuse, 2 partial fit, 10 unassigned. Family is an authoring suggestion.",
+  "open_questions": [
+    "2 partial fits in /world/ at 97e1a0ce, both at cafe (valley.mjs:682-683): mt_cPZwlUk8Nd (Coin Values) and mt_AF2BeFQwfX (Adding money and giving change) via orchard.mjs, orchard-coins.mjs, orchard-core.mjs, content/orchard.json, and loft-core.mjs (1c, 5c, 10c practice cents; ribbon stall explicitly contrasts one 5c nickel vs. five 1c pennies). All 10 remaining topics in w07-m2 are unassigned in /world/.",
+    "Upstream Marble graph/naming quirks flagged for owner/Codex awareness: (1) mt_0XxyaQLRhn (Telling Time: Hours and Half Hours) lists mt__N55B7u7HD (Telling time to the minute) as a hard prerequisite in pinned Marble (inverted pedagogical order); (2) mt_3tz3Otap5j carries a \"Halves and quarters\" title in Marble while its description covers US dollar bills, quarters, dimes, nickels, and pennies ($ and ¢).",
+    "8 of the 12 topics in w07-m2 hold authored-task, scoped-practice, or explanation references behind the Library door (#checkin/geometry, #adventure/geometry-explore, #workshop/coins, #workshop/clock, #checkin/measurement, #adventure/measurement-stretch-activity, #adventure/measurement-explore, #cafe/batches, #post/packing)."
+  ],
+  "rows": [
+    {
+      "topic_id": "mt_SH7QgFl8-v",
+      "name": "Transformations on a grid",
+      "place": null,
+      "character": "Bramble and Bobbin",
+      "family": "M5-III",
+      "fit": 0,
+      "hard": [],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop carries out or identifies grid reflections, vector translations, or 90/180-degree rotations about a centre point (clockwork.mjs moves along a path without grid-transformation coordinates).",
+      "reuse": "Unassigned. Coordinate/grid geometric transformations are absent in /world/.",
+      "source": "dist/world/orchard.mjs, dist/world/orchard-coins.mjs, dist/world/orchard-core.mjs, dist/world/content/orchard.json, dist/world/loft-core.mjs, dist/world/loft.mjs, dist/world/valley.mjs, dist/world/clockwork.mjs, dist/world/mill.mjs, dist/coin-counter-ui.mjs, dist/market-change-content.mjs, dist/preparation-clock-content.mjs, dist/broad-content.mjs, dist/whole-batches-ui.mjs, dist/parcel-packing-ui.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could an Act III-IV quilt or tile-map bench let players reflect, translate, and rotate shapes on a square grid?"
+    },
+    {
+      "topic_id": "mt_hRZyKvz1KN",
+      "name": "2-D shapes (age 8+)",
+      "place": null,
+      "character": "Bramble",
+      "family": "M5-II",
+      "fit": 0,
+      "hard": [
+        "mt_SH7QgFl8-v",
+        "mt_sBcRdUfAzV"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no live stop on main identifies or draws lines of symmetry in 2-D shapes across orientations (Library #checkin/geometry and #adventure/geometry-explore hold authored-task references behind the Library door).",
+      "reuse": "Unassigned in /world/. Keep linked to Library #checkin/geometry and #adventure/geometry-explore (hard prerequisites mt_SH7QgFl8-v and mt_sBcRdUfAzV are unassigned). Treat the early encounter as exposure only. Fold a picture for a first look. Revisit the line of symmetry after reflecting a shape on a grid. Check the full hard chain before independent use (planned through Act III).",
+      "source": "dist/world/orchard.mjs, dist/world/orchard-coins.mjs, dist/world/orchard-core.mjs, dist/world/content/orchard.json, dist/world/loft-core.mjs, dist/world/loft.mjs, dist/world/valley.mjs, dist/world/clockwork.mjs, dist/world/mill.mjs, dist/coin-counter-ui.mjs, dist/market-change-content.mjs, dist/preparation-clock-content.mjs, dist/broad-content.mjs, dist/whole-batches-ui.mjs, dist/parcel-packing-ui.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could Bramble’s ribbon-folding table introduce line-symmetry checks across horizontal, vertical, and diagonal folds?"
+    },
+    {
+      "topic_id": "mt_cPZwlUk8Nd",
+      "name": "Coin Values",
+      "place": "cafe",
+      "character": "Pip",
+      "family": "M5-II",
+      "fit": 1,
+      "hard": [
+        "mt_fR0UtsSREU"
+      ],
+      "soft": [],
+      "action": "Live in dist/world/orchard.mjs, orchard-coins.mjs, orchard-core.mjs, and loft-core.mjs at cafe (valley.mjs:682-683): the player recognises and places 1c, 5c, and 10c original practice cents (penny, nickel, dime) to pay or make change (Library #workshop/coins also holds an explanation reference).",
+      "reuse": "Partial fit only: covers 1c, 5c, and 10c practice cents without quarters, larger coins, or paper bills/notes (hard prerequisite mt_fR0UtsSREU is unassigned).",
+      "source": "dist/world/orchard.mjs, dist/world/orchard-coins.mjs, dist/world/orchard-core.mjs, dist/world/content/orchard.json, dist/world/loft-core.mjs, dist/world/loft.mjs, dist/world/valley.mjs, dist/world/clockwork.mjs, dist/world/mill.mjs, dist/coin-counter-ui.mjs, dist/market-change-content.mjs, dist/preparation-clock-content.mjs, dist/broad-content.mjs, dist/whole-batches-ui.mjs, dist/parcel-packing-ui.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Should Act III market stalls introduce a 25-cent quarter and a 1-dollar note alongside 1c, 5c, and 10c?"
+    },
+    {
+      "topic_id": "mt_0XxyaQLRhn",
+      "name": "Telling Time: Hours and Half Hours",
+      "place": null,
+      "character": "Bobbin and Ember",
+      "family": "M5-II",
+      "fit": 0,
+      "hard": [
+        "mt__N55B7u7HD",
+        "mt_fR0UtsSREU"
+      ],
+      "soft": [
+        "mt_-hTTat0mBR"
+      ],
+      "action": "No suitable walking-world player action: clockwork.mjs steers a parcel along turns rather than reading hour and half-past clock hands (Library #workshop/clock, dist/preparation-clock-content.mjs, holds a scoped-practice reference behind the Library door).",
+      "reuse": "Unassigned in /world/. Keep linked to Library #workshop/clock (note Marble lists mt__N55B7u7HD Telling time to the minute as a hard prerequisite alongside mt_fR0UtsSREU; flag inverted order). Start with a model clock. Check the pin’s minute-reading dependency within Act II before independent use.",
+      "source": "dist/world/orchard.mjs, dist/world/orchard-coins.mjs, dist/world/orchard-core.mjs, dist/world/content/orchard.json, dist/world/loft-core.mjs, dist/world/loft.mjs, dist/world/valley.mjs, dist/world/clockwork.mjs, dist/world/mill.mjs, dist/coin-counter-ui.mjs, dist/market-change-content.mjs, dist/preparation-clock-content.mjs, dist/broad-content.mjs, dist/whole-batches-ui.mjs, dist/parcel-packing-ui.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could the ferry timetable bell-clock show o’clock and half-past departures in /world/ while recording a Marble prerequisite note on mt__N55B7u7HD?"
+    },
+    {
+      "topic_id": "mt_pbuhUQJjtt",
+      "name": "Pounds & Pence Notation",
+      "place": null,
+      "character": "Pip",
+      "family": "M5-II",
+      "fit": 0,
+      "hard": [
+        "mt_cPZwlUk8Nd"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: Willowbank’s live coin dish uses practice cents (c) and never teaches British pound (£) or pence (p) notation.",
+      "reuse": "Unassigned. Pounds-and-pence (£/p) notation is absent in /world/ (hard prerequisite mt_cPZwlUk8Nd has a partial fit at cafe using cents).",
+      "source": "dist/world/orchard.mjs, dist/world/orchard-coins.mjs, dist/world/orchard-core.mjs, dist/world/content/orchard.json, dist/world/loft-core.mjs, dist/world/loft.mjs, dist/world/valley.mjs, dist/world/clockwork.mjs, dist/world/mill.mjs, dist/coin-counter-ui.mjs, dist/market-change-content.mjs, dist/preparation-clock-content.mjs, dist/broad-content.mjs, dist/whole-batches-ui.mjs, dist/parcel-packing-ui.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Should currency notation stay in cents/dollars for Willowbank and treat British £/p notation as an optional travel-archive postcard or regional variant?"
+    },
+    {
+      "topic_id": "mt_AF2BeFQwfX",
+      "name": "Adding money and giving change",
+      "place": "cafe",
+      "character": "Pip and Bramble",
+      "family": "M5-II",
+      "fit": 1,
+      "hard": [
+        "mt_pbuhUQJjtt"
+      ],
+      "soft": [
+        "mt_OvyoRo47K-"
+      ],
+      "action": "Live in dist/world/orchard.mjs, orchard-core.mjs, content/orchard.json (ribbon stall explicitly contrasts one 5c nickel with five 1c pennies for the same 5c change; apples 7c + 3c = 10c; spoon 4c exact) and loft-core.mjs (bun 6c + 4c = 10c) at cafe (Library #workshop/coins also holds a scoped-practice reference).",
+      "reuse": "Partial fit only: exercises combining 1c and 5c coins and making change within 10 cents, without larger multi-coin combinations or £/p notation (hard prerequisite mt_pbuhUQJjtt is unassigned).",
+      "source": "dist/world/orchard.mjs, dist/world/orchard-coins.mjs, dist/world/orchard-core.mjs, dist/world/content/orchard.json, dist/world/loft-core.mjs, dist/world/loft.mjs, dist/world/valley.mjs, dist/world/clockwork.mjs, dist/world/mill.mjs, dist/coin-counter-ui.mjs, dist/market-change-content.mjs, dist/preparation-clock-content.mjs, dist/broad-content.mjs, dist/whole-batches-ui.mjs, dist/parcel-packing-ui.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could an Act III floating-market stall ask for two different coin combinations that make 15c or 25c?"
+    },
+    {
+      "topic_id": "mt_3tz3Otap5j",
+      "name": "Halves and quarters (age 7+)",
+      "place": null,
+      "character": "Pip",
+      "family": "M5-II",
+      "fit": 0,
+      "hard": [
+        "mt_cChv2j_-Da"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: Marble’s pinned description covers word problems with dollar bills, quarters, dimes, nickels, and pennies using $ and ¢ symbols, whereas live orchard.mjs/loft-core.mjs only use 1¢/5¢/10¢ within 10¢ (Library #workshop/coins, dist/market-change-content.mjs, holds a scoped-practice reference behind the Library door).",
+      "reuse": "Unassigned in /world/. Keep linked to Library #workshop/coins (hard prerequisite mt_cChv2j_-Da is unassigned; note Marble’s \"Halves and quarters\" title mismatches its US-money description).",
+      "source": "dist/world/orchard.mjs, dist/world/orchard-coins.mjs, dist/world/orchard-core.mjs, dist/world/content/orchard.json, dist/world/loft-core.mjs, dist/world/loft.mjs, dist/world/valley.mjs, dist/world/clockwork.mjs, dist/world/mill.mjs, dist/coin-counter-ui.mjs, dist/market-change-content.mjs, dist/preparation-clock-content.mjs, dist/broad-content.mjs, dist/whole-batches-ui.mjs, dist/parcel-packing-ui.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could floating-market stalls add 25c quarters and $1 bills so players solve dollar-and-cent word problems in Act III?"
+    },
+    {
+      "topic_id": "mt_wE7-Gs9ENL",
+      "name": "Measuring Perimeters",
+      "place": null,
+      "character": "Bobbin and Dot",
+      "family": "M5-II",
+      "fit": 0,
+      "hard": [
+        "mt_6oxQPNLHNv"
+      ],
+      "soft": [
+        "mt_sBcRdUfAzV"
+      ],
+      "action": "No suitable walking-world player action: mill.mjs measures single straight plank spans rather than walking or adding all sides around a 2-D shape to find perimeter.",
+      "reuse": "Unassigned. Measuring perimeters of 2-D shapes is absent in /world/ (hard prerequisite mt_6oxQPNLHNv has a partial fit at cafe for mL capacity, not length).",
+      "source": "dist/world/orchard.mjs, dist/world/orchard-coins.mjs, dist/world/orchard-core.mjs, dist/world/content/orchard.json, dist/world/loft-core.mjs, dist/world/loft.mjs, dist/world/valley.mjs, dist/world/clockwork.mjs, dist/world/mill.mjs, dist/coin-counter-ui.mjs, dist/market-change-content.mjs, dist/preparation-clock-content.mjs, dist/broad-content.mjs, dist/whole-batches-ui.mjs, dist/parcel-packing-ui.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could Dot’s garden-bed edging or Bramble’s frame ribbon ask players to measure all four sides around a rectangle to find perimeter?"
+    },
+    {
+      "topic_id": "mt_WtcFrxGOgw",
+      "name": "Perimeters of polygons",
+      "place": null,
+      "character": "Bobbin and Dot",
+      "family": "M5-II",
+      "fit": 0,
+      "hard": [
+        "mt_wE7-Gs9ENL"
+      ],
+      "soft": [
+        "mt_GzcJEVkNRn"
+      ],
+      "action": "No suitable walking-world player action: no stop in /world/ computes polygon perimeters, finds an unknown side length, or compares same-perimeter/different-area rectangles (Library #checkin/measurement and #adventure/measurement-stretch-activity hold authored-task references behind the Library door).",
+      "reuse": "Unassigned in /world/. Keep linked to Library #checkin/measurement and #adventure/measurement-stretch-activity (hard prerequisite mt_wE7-Gs9ENL is unassigned).",
+      "source": "dist/world/orchard.mjs, dist/world/orchard-coins.mjs, dist/world/orchard-core.mjs, dist/world/content/orchard.json, dist/world/loft-core.mjs, dist/world/loft.mjs, dist/world/valley.mjs, dist/world/clockwork.mjs, dist/world/mill.mjs, dist/coin-counter-ui.mjs, dist/market-change-content.mjs, dist/preparation-clock-content.mjs, dist/broad-content.mjs, dist/whole-batches-ui.mjs, dist/parcel-packing-ui.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could a fence-plan puzzle at the farm compare two garden rectangles that use the same fencing length but enclose different beds?"
+    },
+    {
+      "topic_id": "mt_6xNmQLzuqm",
+      "name": "Understanding Area",
+      "place": null,
+      "character": "Bobbin and Dot",
+      "family": "M5-II",
+      "fit": 0,
+      "hard": [],
+      "soft": [
+        "mt_e4x3l2JeLI"
+      ],
+      "action": "No suitable walking-world player action: no stop covers a plane figure with unit squares without gaps or overlaps to build the concept of area.",
+      "reuse": "Unassigned. Unit-square area tiling is absent in /world/.",
+      "source": "dist/world/orchard.mjs, dist/world/orchard-coins.mjs, dist/world/orchard-core.mjs, dist/world/content/orchard.json, dist/world/loft-core.mjs, dist/world/loft.mjs, dist/world/valley.mjs, dist/world/clockwork.mjs, dist/world/mill.mjs, dist/coin-counter-ui.mjs, dist/market-change-content.mjs, dist/preparation-clock-content.mjs, dist/broad-content.mjs, dist/whole-batches-ui.mjs, dist/parcel-packing-ui.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could tiling a small courtyard hearth or garden bed with square flagstones introduce unit-square area?"
+    },
+    {
+      "topic_id": "mt_y1n0Zwhoca",
+      "name": "Area (age 8+)",
+      "place": null,
+      "character": "Bobbin and Dot",
+      "family": "M5-II",
+      "fit": 0,
+      "hard": [
+        "mt_6xNmQLzuqm"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop in /world/ measures areas in square cm, square m, square in, or square ft by counting unit squares (Library #adventure/measurement-explore holds an authored-task reference behind the Library door).",
+      "reuse": "Unassigned in /world/. Keep linked to Library #adventure/measurement-explore (hard prerequisite mt_6xNmQLzuqm is unassigned).",
+      "source": "dist/world/orchard.mjs, dist/world/orchard-coins.mjs, dist/world/orchard-core.mjs, dist/world/content/orchard.json, dist/world/loft-core.mjs, dist/world/loft.mjs, dist/world/valley.mjs, dist/world/clockwork.mjs, dist/world/mill.mjs, dist/coin-counter-ui.mjs, dist/market-change-content.mjs, dist/preparation-clock-content.mjs, dist/broad-content.mjs, dist/whole-batches-ui.mjs, dist/parcel-packing-ui.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could a farm seed-plot grid measure bed areas by counting square-metre tiles?"
+    },
+    {
+      "topic_id": "mt_TMoHjMhRS2",
+      "name": "Precise Maths Communication",
+      "place": null,
+      "character": "Lucie and Bobbin",
+      "family": "M7-II",
+      "fit": 0,
+      "hard": [
+        "mt_lMz9nAs7VO"
+      ],
+      "soft": [
+        "mt_U0waNfD8PB",
+        "mt_oIzycTBeE4"
+      ],
+      "action": "No suitable walking-world player action: no stop in /world/ explicitly assesses precise mathematical communication (correct vocabulary, specified units, and accurate symbols; Library #cafe/batches and #post/packing hold scoped-practice references behind the Library door).",
+      "reuse": "Unassigned in /world/. Keep linked to Library #cafe/batches and #post/packing (hard prerequisite mt_lMz9nAs7VO has close reuse at marsh on main).",
+      "source": "dist/world/orchard.mjs, dist/world/orchard-coins.mjs, dist/world/orchard-core.mjs, dist/world/content/orchard.json, dist/world/loft-core.mjs, dist/world/loft.mjs, dist/world/valley.mjs, dist/world/clockwork.mjs, dist/world/mill.mjs, dist/coin-counter-ui.mjs, dist/market-change-content.mjs, dist/preparation-clock-content.mjs, dist/broad-content.mjs, dist/whole-batches-ui.mjs, dist/parcel-packing-ui.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could mill and cafe order cards ask the player to catch a missing unit (e.g. 50 vs. 50 mL) before handing an order over?"
+    }
+  ]
+}

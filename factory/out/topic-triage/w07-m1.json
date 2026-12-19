@@ -1,0 +1,243 @@
+{
+  "order": "TOPIC-TRIAGE-w07-m1",
+  "fleet": "LG-103",
+  "pins": {
+    "main": "97e1a0ce87b039a7d97110b8d0218e3658389365",
+    "marble": "96a7933754af672e1bfdbf7ecb05c325860c6e0d"
+  },
+  "review": "Neon High LG-103 Wave 7 triage pass (revised after Codex Astra 6.3 review). Candidate homes only. Live /world/ fit vs. behind-the-Library-door atlas references verified against main (97e1a0ce); hard chains traced across main and Waves 4-6.",
+  "fit": "0 close reuse, 1 partial fit, 12 unassigned. Family is an authoring suggestion.",
+  "open_questions": [
+    "1 partial fit in /world/ at 97e1a0ce: mt_VAWV_l7J0D (Early Word Problems) at cafe via orchard.mjs/orchard.json (apples 7¢ + ? = 10¢; ribbon 5¢ + ? = 10¢; spoon 4¢ exact) and loft-core.mjs/loft.mjs:54-59,326-347 (bun 6¢ + ? = 10¢ plus the baker’s 6¢ ticket change story — four change scenarios across three distinct complements plus the exact-payment spoon). All 12 remaining rows in w07-m1 are unassigned in /world/.",
+    "6 of the 12 unassigned topics hold authored-task, scoped-practice, or explanation references behind the Library door (#workshop/balance, #checkin/reasoning, #checkin/number, #adventure/*, #numbers/join/ledger, #numbers/return/ledger).",
+    "orchard.mjs:21 and counter.mjs:14 print \"+\" and \"=\" inside feedback strings without \"−\" and without asking the player to read, write, or interpret arithmetic symbols, so mt_8RmpkDxT9L stays unassigned in /world/."
+  ],
+  "rows": [
+    {
+      "topic_id": "mt_s2mfRBoTal",
+      "name": "Number bonds",
+      "place": null,
+      "character": "Pip and Ember",
+      "family": "M1-I",
+      "fit": 0,
+      "hard": [
+        "mt_e8CZ7E5qW7",
+        "mt_ghF3Vv6taM"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: orchard.mjs and loft-core.mjs exercise three dime complements (7+3, 5+5, 6+4 = 10) without recalling addition and subtraction number bonds across 11 to 20.",
+      "reuse": "Unassigned in /world/. Recall of number bonds within 20 is absent (hard prerequisite mt_e8CZ7E5qW7 has a partial fit at cafe; mt_ghF3Vv6taM is unassigned).",
+      "source": "dist/world/orchard.mjs, dist/world/orchard-core.mjs, dist/world/content/orchard.json, dist/world/loft-core.mjs, dist/world/loft.mjs, dist/world/counter.mjs, dist/world/supper-core.mjs, dist/balance-stall-ui.mjs, dist/broad-content.mjs, dist/joining-ledger-ui.mjs, dist/returning-ledger-ui.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could market stalls priced up to 20 cents with a 20-cent purse extend dime complements into number bonds within 20?"
+    },
+    {
+      "topic_id": "mt_mr_Vk7FGzK",
+      "name": "Adding and subtracting",
+      "place": null,
+      "character": "Pip and Ember",
+      "family": "M1-I",
+      "fit": 0,
+      "hard": [
+        "mt_s2mfRBoTal"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: live cafe/orchard coin trades stay within 10 cents and supper-core.mjs builds equal groups of 1-5 puffs, with no general addition/subtraction to 20 including zero.",
+      "reuse": "Unassigned. Adding and subtracting one-digit and two-digit numbers to 20 is absent in /world/ (hard prerequisite mt_s2mfRBoTal is unassigned).",
+      "source": "dist/world/orchard.mjs, dist/world/orchard-core.mjs, dist/world/content/orchard.json, dist/world/loft-core.mjs, dist/world/loft.mjs, dist/world/counter.mjs, dist/world/supper-core.mjs, dist/balance-stall-ui.mjs, dist/broad-content.mjs, dist/joining-ledger-ui.mjs, dist/returning-ledger-ui.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could an Act II bakery order board practise adding and subtracting tray counts up to 20, including empty-plate zero cases?"
+    },
+    {
+      "topic_id": "mt_VAWV_l7J0D",
+      "name": "Early Word Problems",
+      "place": "cafe",
+      "character": "Pip",
+      "family": "M1-I",
+      "fit": 1,
+      "hard": [
+        "mt_mr_Vk7FGzK"
+      ],
+      "soft": [
+        "mt_yJmvUCCym7"
+      ],
+      "action": "Live in dist/world/orchard.mjs, orchard-core.mjs, content/orchard.json (apples: 7¢ from a dime; ribbon: 5¢ from a dime; spoon: 4¢ exact) and loft-core.mjs / loft.mjs:54-59,326-347 (bun 6¢ from a dime plus the baker’s 6¢ ticket change story) at cafe: the player solves short one-step missing-number money word problems within 10 cents.",
+      "reuse": "Partial fit only: exercises four missing-addend change scenarios (using three distinct complements to 10¢) and one exact-payment story within 10 cents, without covering totals from 11 to 20 or general take-away/compare word problems (hard prerequisite mt_mr_Vk7FGzK is unassigned).",
+      "source": "dist/world/orchard.mjs, dist/world/orchard-core.mjs, dist/world/content/orchard.json, dist/world/loft-core.mjs, dist/world/loft.mjs, dist/world/counter.mjs, dist/world/supper-core.mjs, dist/balance-stall-ui.mjs, dist/broad-content.mjs, dist/joining-ledger-ui.mjs, dist/returning-ledger-ui.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could adding 12-to-20-cent market errands with varied compare and take-away prompts broaden these one-step stories?"
+    },
+    {
+      "topic_id": "mt_8RmpkDxT9L",
+      "name": "Reading +, −, and = symbols",
+      "place": null,
+      "character": "Pip and Bobbin",
+      "family": "M1-I",
+      "fit": 0,
+      "hard": [
+        "mt_OvyoRo47K-",
+        "mt_fR0UtsSREU",
+        "mt_zuKAX6lcYR"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: orchard.mjs:21 and counter.mjs:14 display \"+\" and \"=\" in feedback text without \"−\" and without asking the player to read, write, or interpret +, −, and = symbols in number sentences.",
+      "reuse": "Unassigned. Interactive reading and writing of +, −, and = number sentences is absent in /world/ (all three hard prerequisites are unassigned).",
+      "source": "dist/world/orchard.mjs, dist/world/orchard-core.mjs, dist/world/content/orchard.json, dist/world/loft-core.mjs, dist/world/loft.mjs, dist/world/counter.mjs, dist/world/supper-core.mjs, dist/balance-stall-ui.mjs, dist/broad-content.mjs, dist/joining-ledger-ui.mjs, dist/returning-ledger-ui.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could a cafe receipt slip ask the player to choose +, −, or = to match a pictured plate or coin trade?"
+    },
+    {
+      "topic_id": "mt_AKAtWEwpcj",
+      "name": "Mental addition and subtraction (age 6+)",
+      "place": null,
+      "character": "Pip and Ember",
+      "family": "M1-II",
+      "fit": 0,
+      "hard": [
+        "mt_THl9GLxwoL",
+        "mt_mr_Vk7FGzK"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop adds or subtracts a two-digit number and ones mentally or with concrete/pictorial models.",
+      "reuse": "Unassigned. Two-digit plus/minus ones is absent in /world/ (hard prerequisites mt_THl9GLxwoL and mt_mr_Vk7FGzK are unassigned).",
+      "source": "dist/world/orchard.mjs, dist/world/orchard-core.mjs, dist/world/content/orchard.json, dist/world/loft-core.mjs, dist/world/loft.mjs, dist/world/counter.mjs, dist/world/supper-core.mjs, dist/balance-stall-ui.mjs, dist/broad-content.mjs, dist/joining-ledger-ui.mjs, dist/returning-ledger-ui.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could a post-office stamp sheet of tens and single stamps model adding and subtracting ones from a two-digit count?"
+    },
+    {
+      "topic_id": "mt_oIzycTBeE4",
+      "name": "What the equals sign means",
+      "place": null,
+      "character": "Bobbin",
+      "family": "M1-I",
+      "fit": 0,
+      "hard": [
+        "mt_8RmpkDxT9L"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop in /world/ tests whether equations are true or false or teaches \"=\" as \"is the same as\" (Library #workshop/balance, dist/balance-stall-ui.mjs, holds a scoped-practice reference behind the Library door).",
+      "reuse": "Unassigned in /world/. Keep linked to Library #workshop/balance (hard prerequisite mt_8RmpkDxT9L is unassigned).",
+      "source": "dist/world/orchard.mjs, dist/world/orchard-core.mjs, dist/world/content/orchard.json, dist/world/loft-core.mjs, dist/world/loft.mjs, dist/world/counter.mjs, dist/world/supper-core.mjs, dist/balance-stall-ui.mjs, dist/broad-content.mjs, dist/joining-ledger-ui.mjs, dist/returning-ledger-ui.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could a two-pan scale at Brook mill let players test whether two small sums balance to show \"=\" as sameness?"
+    },
+    {
+      "topic_id": "mt_3JgrHY221M",
+      "name": "Unknown in Addition & Subtraction",
+      "place": null,
+      "character": "Bobbin and Pip",
+      "family": "M1-II",
+      "fit": 0,
+      "hard": [
+        "mt_oIzycTBeE4"
+      ],
+      "soft": [
+        "mt_ehGS_uVSJv"
+      ],
+      "action": "No suitable walking-world player action: orchard.mjs finds missing change to 10 cents with coins without symbolic equations relating three whole numbers (Library #checkin/reasoning, #adventure/reasoning-support, and #workshop/balance hold authored-task/scoped-practice references behind the Library door).",
+      "reuse": "Unassigned in /world/. Keep linked to Library #workshop/balance and #checkin/reasoning (hard prerequisite mt_oIzycTBeE4 is Library-only/unassigned).",
+      "source": "dist/world/orchard.mjs, dist/world/orchard-core.mjs, dist/world/content/orchard.json, dist/world/loft-core.mjs, dist/world/loft.mjs, dist/world/counter.mjs, dist/world/supper-core.mjs, dist/balance-stall-ui.mjs, dist/broad-content.mjs, dist/joining-ledger-ui.mjs, dist/returning-ledger-ui.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could a market ledger with one smudged digit on either side of \"=\" bridge coin change into symbolic unknown-number equations?"
+    },
+    {
+      "topic_id": "mt_yTWxkzzoOZ",
+      "name": "Two-Step Word Problems",
+      "place": null,
+      "character": "Pip and Ember",
+      "family": "M1-II",
+      "fit": 0,
+      "hard": [
+        "mt_VAWV_l7J0D",
+        "mt_cChv2j_-Da"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop in /world/ poses two-step addition/subtraction word problems within 100 with unknowns in varied positions (Library #checkin/reasoning and #adventure/reasoning-explore hold authored-task references behind the Library door).",
+      "reuse": "Unassigned in /world/. Keep linked to Library #checkin/reasoning and #adventure/reasoning-explore (hard prerequisite mt_VAWV_l7J0D has a partial fit at cafe; mt_cChv2j_-Da is unassigned).",
+      "source": "dist/world/orchard.mjs, dist/world/orchard-core.mjs, dist/world/content/orchard.json, dist/world/loft-core.mjs, dist/world/loft.mjs, dist/world/counter.mjs, dist/world/supper-core.mjs, dist/balance-stall-ui.mjs, dist/broad-content.mjs, dist/joining-ledger-ui.mjs, dist/returning-ledger-ui.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could a two-errand river-market shopping list (buy two items, then check change from 50c or 100c) introduce two-step word problems?"
+    },
+    {
+      "topic_id": "mt_anAe11HAEH",
+      "name": "Two-Step Equations",
+      "place": null,
+      "character": "Bobbin and Lucie",
+      "family": "M1-III",
+      "fit": 0,
+      "hard": [
+        "mt_yTWxkzzoOZ"
+      ],
+      "soft": [
+        "mt_HFRYjTb-Z5",
+        "mt_NLSfvB9vUl"
+      ],
+      "action": "No suitable walking-world player action: no stop in /world/ solves four-operation two-step problems represented with a letter standing for the unknown (Library #adventure/operations-stretch-activity holds an authored-task reference behind the Library door).",
+      "reuse": "Unassigned in /world/. Keep linked to Library #adventure/operations-stretch-activity (hard prerequisite mt_yTWxkzzoOZ is Library-only/unassigned).",
+      "source": "dist/world/orchard.mjs, dist/world/orchard-core.mjs, dist/world/content/orchard.json, dist/world/loft-core.mjs, dist/world/loft.mjs, dist/world/counter.mjs, dist/world/supper-core.mjs, dist/balance-stall-ui.mjs, dist/broad-content.mjs, dist/joining-ledger-ui.mjs, dist/returning-ledger-ui.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Should letter-unknown two-step equations stay paired with M4 Algebra in Act III-IV rather than Act I-II stalls?"
+    },
+    {
+      "topic_id": "mt_kw7xmp68rU",
+      "name": "10 More or 10 Less",
+      "place": null,
+      "character": "Pip and Bobbin",
+      "family": "M1-I",
+      "fit": 0,
+      "hard": [
+        "mt_THl9GLxwoL"
+      ],
+      "soft": [
+        "mt_sYpKWbq5ra"
+      ],
+      "action": "No suitable walking-world player action: no stop asks the player to find 10 more or 10 less than a two-digit number mentally without counting by ones.",
+      "reuse": "Unassigned. Mental 10-more/10-less jumps are absent in /world/ (hard prerequisite mt_THl9GLxwoL is unassigned). Treat the early encounter as exposure only. Move one bundle now. Predict the numeral change after composing tens and ones. Check the full hard chain before independent use (planned through Act II).",
+      "source": "dist/world/orchard.mjs, dist/world/orchard-core.mjs, dist/world/content/orchard.json, dist/world/loft-core.mjs, dist/world/loft.mjs, dist/world/counter.mjs, dist/world/supper-core.mjs, dist/balance-stall-ui.mjs, dist/broad-content.mjs, dist/joining-ledger-ui.mjs, dist/returning-ledger-ui.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could a parcel-bundle shelf of ten-packs let players add or remove one whole bundle to see only the tens digit change?"
+    },
+    {
+      "topic_id": "mt_98c2qwEF7Q",
+      "name": "Place Value to 1000",
+      "place": null,
+      "character": "Bobbin and Lucie",
+      "family": "M1-III",
+      "fit": 0,
+      "hard": [
+        "mt_aPBzD28_mT"
+      ],
+      "soft": [
+        "mt_izien3ZX51"
+      ],
+      "action": "No suitable walking-world player action: no stop in /world/ solves practical place-value problems up to 1000 (Library #checkin/number and #adventure/number-stretch-activity hold authored-task references behind the Library door).",
+      "reuse": "Unassigned in /world/. Keep linked to Library #checkin/number and #adventure/number-stretch-activity (hard prerequisite mt_aPBzD28_mT is unassigned).",
+      "source": "dist/world/orchard.mjs, dist/world/orchard-core.mjs, dist/world/content/orchard.json, dist/world/loft-core.mjs, dist/world/loft.mjs, dist/world/counter.mjs, dist/world/supper-core.mjs, dist/balance-stall-ui.mjs, dist/broad-content.mjs, dist/joining-ledger-ui.mjs, dist/returning-ledger-ui.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could Act III river-cargo crates (hundreds, tens, ones) bring three-digit place-value problems into the valley?"
+    },
+    {
+      "topic_id": "mt_I5j1ZWo2cn",
+      "name": "Adding and subtracting tens mentally",
+      "place": null,
+      "character": "Pip and Bobbin",
+      "family": "M1-II",
+      "fit": 0,
+      "hard": [
+        "mt_THl9GLxwoL",
+        "mt_kw7xmp68rU"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop adds or subtracts multiples of 10 from a two-digit number mentally or with base-ten models.",
+      "reuse": "Unassigned. Adding and subtracting tens mentally is absent in /world/ (hard prerequisites mt_THl9GLxwoL and mt_kw7xmp68rU are unassigned).",
+      "source": "dist/world/orchard.mjs, dist/world/orchard-core.mjs, dist/world/content/orchard.json, dist/world/loft-core.mjs, dist/world/loft.mjs, dist/world/counter.mjs, dist/world/supper-core.mjs, dist/balance-stall-ui.mjs, dist/broad-content.mjs, dist/joining-ledger-ui.mjs, dist/returning-ledger-ui.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could stepping by 10-cent dimes or 10-stamp strips extend 10-more/10-less into adding and subtracting multiples of ten?"
+    },
+    {
+      "topic_id": "mt_UQnAFPs83F",
+      "name": "Adding two two-digit numbers",
+      "place": null,
+      "character": "Pip and Ember",
+      "family": "M1-II",
+      "fit": 0,
+      "hard": [
+        "mt_AKAtWEwpcj",
+        "mt_I5j1ZWo2cn"
+      ],
+      "soft": [],
+      "action": "No suitable walking-world player action: no stop in /world/ adds or subtracts two two-digit numbers (Library #numbers/join/ledger and #numbers/return/ledger hold explanation references behind the Library door).",
+      "reuse": "Unassigned in /world/. Keep linked to Library #numbers/join/ledger and #numbers/return/ledger (hard prerequisites mt_AKAtWEwpcj and mt_I5j1ZWo2cn are unassigned).",
+      "source": "dist/world/orchard.mjs, dist/world/orchard-core.mjs, dist/world/content/orchard.json, dist/world/loft-core.mjs, dist/world/loft.mjs, dist/world/counter.mjs, dist/world/supper-core.mjs, dist/balance-stall-ui.mjs, dist/broad-content.mjs, dist/joining-ledger-ui.mjs, dist/returning-ledger-ui.mjs, curriculum/topic-coverage.csv, factory/packs.json",
+      "question": "Could a two-stall cafe/market bill using dimes and pennies bridge mental two-digit addition into the Library ledgers?"
+    }
+  ]
+}
