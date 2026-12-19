@@ -18,7 +18,7 @@
       "name": "Estimating Lengths",
       "place": null,
       "character": "Bobbin",
-      "family": "M3-II",
+      "family": "M5-II",
       "fit": 0,
       "hard": [
         "mt_e4x3l2JeLI"
@@ -34,7 +34,7 @@
       "name": "Giving Change",
       "place": null,
       "character": "Pip",
-      "family": "M3-III",
+      "family": "M5-II",
       "fit": 0,
       "hard": [
         "mt_6J1wmCWf41",
@@ -51,7 +51,7 @@
       "name": "Measuring with different units",
       "place": null,
       "character": "Bobbin",
-      "family": "M3-II",
+      "family": "M5-II",
       "fit": 0,
       "hard": [
         "mt_e4x3l2JeLI"
@@ -67,7 +67,7 @@
       "name": "Telling time to the minute (age 7+)",
       "place": null,
       "character": "Bobbin and Léon",
-      "family": "M3-III",
+      "family": "M5-II",
       "fit": 0,
       "hard": [
         "mt_HNOPGJYiRK"
@@ -83,7 +83,7 @@
       "name": "Estimating answers (age 7+)",
       "place": null,
       "character": "Bobbin and Léon",
-      "family": "M3-III",
+      "family": "M5-II",
       "fit": 0,
       "hard": [
         "mt_4m8BimI4G5",
@@ -100,7 +100,7 @@
       "name": "Comparing Time Durations",
       "place": null,
       "character": "Léon and Bobbin",
-      "family": "M3-III",
+      "family": "M5-II",
       "fit": 0,
       "hard": [
         "mt_3XJkeIn6J6"
@@ -118,7 +118,7 @@
       "name": "12-hour and 24-hour time",
       "place": null,
       "character": "Léon and Lucie",
-      "family": "M3-III",
+      "family": "M5-II",
       "fit": 0,
       "hard": [
         "mt_4m8BimI4G5"
@@ -134,7 +134,7 @@
       "name": "Area by Tiling",
       "place": null,
       "character": "Bobbin and Dot",
-      "family": "M3-III",
+      "family": "M5-II",
       "fit": 0,
       "hard": [
         "mt_y1n0Zwhoca"
@@ -150,7 +150,7 @@
       "name": "Estimating and comparing money",
       "place": null,
       "character": "Pip and Bobbin",
-      "family": "M3-III",
+      "family": "M5-II",
       "fit": 0,
       "hard": [
         "mt_6_O6THdEDK",
@@ -167,7 +167,7 @@
       "name": "Telling time to the minute (age 8+)",
       "place": null,
       "character": "Léon and Bobbin",
-      "family": "M3-III",
+      "family": "M5-II",
       "fit": 0,
       "hard": [
         "mt_4m8BimI4G5"
@@ -183,7 +183,7 @@
       "name": "Numbers on a number line",
       "place": null,
       "character": "Léon and Bobbin",
-      "family": "M3-III",
+      "family": "M5-II",
       "fit": 0,
       "hard": [
         "mt_4emC463IyW",
@@ -200,7 +200,7 @@
       "name": "Understanding angles (age 8+)",
       "place": null,
       "character": "Bobbin and Dot",
-      "family": "M3-III",
+      "family": "M5-II",
       "fit": 0,
       "hard": [
         "mt_Jvvh5P06NV"
@@ -216,7 +216,7 @@
       "name": "Area and the distributive property",
       "place": null,
       "character": "Bobbin and Dot",
-      "family": "M3-IV",
+      "family": "M5-III",
       "fit": 0,
       "hard": [
         "mt_GzcJEVkNRn"
@@ -232,7 +232,7 @@
       "name": "Area of compound shapes",
       "place": null,
       "character": "Bobbin and Dot",
-      "family": "M3-IV",
+      "family": "M5-III",
       "fit": 0,
       "hard": [
         "mt_GzcJEVkNRn"
@@ -248,7 +248,7 @@
       "name": "Estimating answers (age 9+)",
       "place": null,
       "character": "Bobbin and Dot",
-      "family": "M3-IV",
+      "family": "M5-II",
       "fit": 0,
       "hard": [
         "mt_GzcJEVkNRn",

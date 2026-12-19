@@ -18,7 +18,7 @@
       "name": "Decimal place value",
       "place": null,
       "character": "Bobbin",
-      "family": "M2-IV",
+      "family": "M3-III",
       "fit": 0,
       "hard": [
         "mt_TqDq6jyOmL"
@@ -34,7 +34,7 @@
       "name": "Decimals and fractions",
       "place": null,
       "character": "Bobbin and Pip",
-      "family": "M2-IV",
+      "family": "M3-III",
       "fit": 0,
       "hard": [
         "mt_TqDq6jyOmL"
@@ -53,7 +53,7 @@
       "name": "Fraction-Decimal Equivalents",
       "place": null,
       "character": "Bobbin and Dot",
-      "family": "M2-IV",
+      "family": "M3-III",
       "fit": 0,
       "hard": [
         "mt_TqDq6jyOmL"
@@ -71,7 +71,7 @@
       "name": "Fractions of a whole (age 8+)",
       "place": null,
       "character": "Pip and Dot",
-      "family": "M2-III",
+      "family": "M3-II",
       "fit": 0,
       "hard": [
         "mt_ndGqFPWyen"
@@ -87,7 +87,7 @@
       "name": "Comparing fractions (age 9+)",
       "place": "farm",
       "character": "Pip",
-      "family": "M2-IV",
+      "family": "M3-II",
       "fit": 1,
       "hard": [
         "mt_HnKbuCliNS",
@@ -104,7 +104,7 @@
       "name": "Decimal place value (age 9+)",
       "place": null,
       "character": "Bobbin",
-      "family": "M2-IV",
+      "family": "M3-III",
       "fit": 0,
       "hard": [
         "mt_Fl7b8q9pI1"
@@ -120,7 +120,7 @@
       "name": "Decimals to three places",
       "place": null,
       "character": "Bobbin and Lucie",
-      "family": "M2-V",
+      "family": "M1-III",
       "fit": 0,
       "hard": [
         "mt_933BohS9BH"
@@ -129,7 +129,7 @@
         "mt_Ii1hV4V5ql"
       ],
       "action": "No suitable walking-world player action: no stop solves problems involving numbers with up to three decimal places (thousandths).",
-      "reuse": "Unassigned. Thousandths decimal problems belong in Act V Library #numbers (hard prerequisite mt_933BohS9BH is unassigned).",
+      "reuse": "Unassigned. Thousandths decimal problems belong in Act V Library #numbers (hard prerequisite mt_933BohS9BH is unassigned). M3 owns the source. The proposed M1 task involves computation to three decimal places.",
       "source": "dist/world/jug.mjs, dist/world/jug-core.mjs, dist/world/content/jug.json, dist/world/birthday.mjs, dist/hundredths-ui.mjs, dist/fraction-trail-ui.mjs, factory/out/topic-triage/m3-jug.json, curriculum/topic-coverage.csv, factory/packs.json",
       "question": "Could Act V science-lab mass or timing readings (e.g. 1.245 s) ground three-decimal-place problems?"
     },
@@ -138,7 +138,7 @@
       "name": "Fractions of a whole (age 9+)",
       "place": null,
       "character": "Ember and Pip",
-      "family": "M2-IV",
+      "family": "M3-IV",
       "fit": 0,
       "hard": [
         "mt_TgHxujL81r"
@@ -154,7 +154,7 @@
       "name": "Mixed numbers and improper fractions",
       "place": null,
       "character": "Pip and Dot",
-      "family": "M2-IV",
+      "family": "M3-III",
       "fit": 0,
       "hard": [
         "mt_09sySPqM9Z",
@@ -172,7 +172,7 @@
       "name": "Adding and subtracting mixed numbers",
       "place": null,
       "character": "Pip and Dot",
-      "family": "M2-IV",
+      "family": "M3-III",
       "fit": 0,
       "hard": [
         "mt_VgOePicFYK",
@@ -189,7 +189,7 @@
       "name": "Addition and subtraction word problems",
       "place": "farm",
       "character": "Pip",
-      "family": "M2-IV",
+      "family": "M3-III",
       "fit": 1,
       "hard": [
         "mt_70qDTI14td"
@@ -205,7 +205,7 @@
       "name": "Comparing fractions (age 10+)",
       "place": null,
       "character": "Pip and Bobbin",
-      "family": "M2-V",
+      "family": "M3-III",
       "fit": 0,
       "hard": [
         "mt_SXbZ3bC9z7",
@@ -222,7 +222,7 @@
       "name": "Fraction Word Problems",
       "place": "farm",
       "character": "Pip",
-      "family": "M2-V",
+      "family": "M3-III",
       "fit": 1,
       "hard": [
         "mt_14T5yPXUq_"
@@ -240,7 +240,7 @@
       "name": "Multiplying fractions (age 10+)",
       "place": null,
       "character": "Bobbin and Ember",
-      "family": "M2-V",
+      "family": "M3-IV",
       "fit": 0,
       "hard": [
         "mt_TgHxujL81r",
@@ -257,7 +257,7 @@
       "name": "Dividing by Fractions",
       "place": null,
       "character": "Ember and Bobbin",
-      "family": "M2-V",
+      "family": "M3-IV",
       "fit": 0,
       "hard": [
         "mt_AabJisinfi"

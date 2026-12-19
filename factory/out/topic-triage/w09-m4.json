@@ -18,7 +18,7 @@
       "name": "Estimating volume",
       "place": null,
       "character": "Bobbin and Ember",
-      "family": "M3-IV",
+      "family": "M5-IV",
       "fit": 0,
       "hard": [
         "mt_y1n0Zwhoca"
@@ -34,7 +34,7 @@
       "name": "Fractions on a number line",
       "place": null,
       "character": "Bobbin and Ember",
-      "family": "M3-IV",
+      "family": "M5-III",
       "fit": 0,
       "hard": [
         "mt_Zks8xyInSG",
@@ -53,7 +53,7 @@
       "name": "Metric & Imperial Conversion",
       "place": null,
       "character": "Lucie and Bobbin",
-      "family": "M3-V",
+      "family": "M5-III",
       "fit": 0,
       "hard": [
         "mt_Zks8xyInSG"
@@ -69,7 +69,7 @@
       "name": "Perimeter of Compound Shapes",
       "place": null,
       "character": "Bobbin",
-      "family": "M3-IV",
+      "family": "M5-III",
       "fit": 0,
       "hard": [
         "mt_WtcFrxGOgw"
@@ -87,7 +87,7 @@
       "name": "Telling time to the minute (age 9+)",
       "place": null,
       "character": "Léon and Lucie",
-      "family": "M3-IV",
+      "family": "M5-III",
       "fit": 0,
       "hard": [
         "mt_IL86kadLSS",
@@ -104,7 +104,7 @@
       "name": "Area of Triangles & Parallelograms",
       "place": null,
       "character": "Bobbin",
-      "family": "M3-V",
+      "family": "M5-III",
       "fit": 0,
       "hard": [
         "mt_eiB3-6pu6a"
@@ -124,7 +124,7 @@
       "name": "Measurement Conversions",
       "place": null,
       "character": "Bobbin and Lucie",
-      "family": "M3-V",
+      "family": "M5-III",
       "fit": 0,
       "hard": [
         "mt_2VpdPjvewx",
@@ -132,7 +132,7 @@
       ],
       "soft": [],
       "action": "No suitable walking-world player action: no stop solves multi-step unit-conversion problems using decimal notation across measurement contexts.",
-      "reuse": "Unassigned. Multi-step decimal unit conversions belong in Act V Library #numbers (hard prerequisites mt_2VpdPjvewx and mt_5HV4mbgSGH are unassigned).",
+      "reuse": "Unassigned. Multi-step decimal unit conversions belong in Act V Library #numbers (hard prerequisites mt_2VpdPjvewx and mt_5HV4mbgSGH are unassigned). Treat the early encounter as exposure only. Compare labeled units with help. Calculate the conversion after decimal scaling. Check the full hard chain before independent use (planned through Act IV).",
       "source": "dist/world/orchard.mjs, dist/world/orchard-core.mjs, dist/world/content/orchard.json, dist/world/loft-core.mjs, dist/world/loft.mjs, dist/world/mill.mjs, dist/world/birthday.mjs, dist/coin-counter-ui.mjs, dist/returning-orders-ui.mjs, dist/preparation-clock-content.mjs, dist/broad-content.mjs, dist/measuring-recipes-ui.mjs, factory/out/investigate/world-coverage-audit.md, curriculum/topic-coverage.csv, factory/packs.json",
       "question": "Could an Act V river-cargo manifest convert grams/kilograms and milliliters/liters with decimals in two-step problems?"
     },
@@ -141,7 +141,7 @@
       "name": "Measuring length (age 10+)",
       "place": null,
       "character": "Bobbin",
-      "family": "M3-V",
+      "family": "M5-IV",
       "fit": 0,
       "hard": [
         "mt_NSC3LT_-ch"
@@ -157,7 +157,7 @@
       "name": "Counting Unit Cubes",
       "place": null,
       "character": "Bobbin",
-      "family": "M3-V",
+      "family": "M5-IV",
       "fit": 0,
       "hard": [
         "mt_IuHa5UI5od"
@@ -173,7 +173,7 @@
       "name": "Estimating answers (age 10+)",
       "place": null,
       "character": "Bobbin",
-      "family": "M3-V",
+      "family": "M5-IV",
       "fit": 0,
       "hard": [
         "mt_d7XktBQPxm"
@@ -191,7 +191,7 @@
       "name": "Miles & Kilometres",
       "place": null,
       "character": "Lucie and Léon",
-      "family": "M3-V",
+      "family": "M5-III",
       "fit": 0,
       "hard": [
         "mt_p6MhZJYYPN"
@@ -209,7 +209,7 @@
       "name": "Perimeter (age 10+)",
       "place": null,
       "character": "Bobbin and Dot",
-      "family": "M3-V",
+      "family": "M5-III",
       "fit": 0,
       "hard": [
         "mt_eiB3-6pu6a"
@@ -225,7 +225,7 @@
       "name": "Volume as additive",
       "place": null,
       "character": "Bobbin",
-      "family": "M3-V",
+      "family": "M5-IV",
       "fit": 0,
       "hard": [
         "mt_nTL-owFJTF"
@@ -243,7 +243,7 @@
       "name": "Area with Fractions",
       "place": null,
       "character": "Bobbin and Dot",
-      "family": "M2-V",
+      "family": "M3-IV",
       "fit": 0,
       "hard": [
         "mt_AabJisinfi",
