@@ -96,7 +96,7 @@ Act II, Story Loft. Mira needs a marching verse for ducks. Use paper or an unrec
 
 Act III, lighting the quay. Adapt the Library’s spec 98 two-contact lantern model for Wick’s paper plan. Match a cell, lamp, switch and wires to standard symbols. Draw the connections by joining labeled terminals. Trace one continuous path through the lamp and back to the other cell terminal and predict whether the lamp lights. A neat rectangle with a gap fails. A bent path through both lamp contacts works. For the harder case, compare a rotated drawing with a tidy plan whose return wire stops one mark short. Accept drafts with gaps. Highlight any path that bypasses the lamp and ask for revision without running it. Show light only on reviewed closed paths through both lamp contacts. Keep the activity entirely on screen.
 
-**Help.** Follow one line to its actual endpoint. Wick traces a separate open switch and completes the loop. **Transfer.** Build the matching pretend lantern from a stranger’s diagram, then mark the broken connection on paper. **Later.** Leave a symbol key. A second lantern arrives drawn in an unfamiliar orientation. Require diagram and model review before a trial.
+**Help.** Follow one line to its actual endpoint. Wick traces a separate open switch and completes the loop. **Transfer.** Build the matching pretend lantern from a stranger’s diagram, then mark the broken connection on Wick’s on-screen plan. **Later.** Leave a symbol key. A second lantern arrives drawn in an unfamiliar orientation. Require diagram and model review before a trial.
 
 ### 11 · History · Supper behind the wall
 

@@ -1,6 +1,6 @@
 /* Generated for dist/world by scripts/build-world-offline.mjs. */
 const generation = {
-  "fingerprint": "ce70b68143e169e12680f07238ff9570d02fa10b020f99e8d3703243db4cffa8",
+  "fingerprint": "cdc7a4b5ac12e2c87fad687cc0f28d82f6b676f62eb48a14d0aabc07cb7ad4ec",
   "assets": [
     [
       "../act-two-content.mjs",
@@ -76,7 +76,7 @@ const generation = {
     ],
     [
       "act-four-panel.mjs",
-      "2d0b1f54f642faab27accde33db06dd4b4e388f4ed99cdbc9276758d014aea6a"
+      "8c9afba15fad03750064e42e3f816da7b1a5cc359a03f83921b66913dd9e994d"
     ],
     [
       "act-four.css",
@@ -100,7 +100,7 @@ const generation = {
     ],
     [
       "act-six-panel.mjs",
-      "1056211c46e9a6541466d4aaadf12588d2c72b8b25b8e6a79839540c9ede867d"
+      "8504dfd1c21387ac5fa27a62959de5e35575e3a1a0665ebc5fd239d42bbc9c2a"
     ],
     [
       "act-six-rain.mjs",
@@ -888,7 +888,7 @@ const generation = {
     ],
     [
       "index.html",
-      "a808167257f0e047479999b3cf970184002567b3e6987d6b0d8d425a5fa8ab24"
+      "cd14ea2bc3fb1d69ed4733d26f09424b6363ae1f07cb8a43dca5fe4209f57880"
     ],
     [
       "invitation.css",
@@ -960,7 +960,7 @@ const generation = {
     ],
     [
       "loft.mjs",
-      "c156f9cb52bd57523a2b12ded1aa7e0441cf9c1a82f70e8f296934dae4f54860"
+      "c18f334ae603a96d4bc3abc9c6d353e6f39aaaaecc71603fe03baf5f249d3346"
     ],
     [
       "maps/farm-tiles.png",
@@ -980,7 +980,7 @@ const generation = {
     ],
     [
       "market-rate.mjs",
-      "83cf3a305e6cc864321cb8865de88117432f2ec926dfe30fca431b866a127409"
+      "155ecada8ccc6883a2e49456df1d0a92ff1790856bd493a408927d1ac3ff4327"
     ],
     [
       "marsh-scene.mjs",
@@ -1187,6 +1187,18 @@ const generation = {
       "c4546e6d9de113e497958b8a32cab8b737ed9d973a2ebc11757c3436e39e11b3"
     ],
     [
+      "plan-ahead-core.mjs",
+      "a8617cf9686c515f369132cb671aa4eb1b186b3c6015da2776bd54740741793f"
+    ],
+    [
+      "plan-ahead.css",
+      "6a508b21e4a6785a0f3c59acb8d83665f8cd331bd71e8d1128bc4aa41f844a78"
+    ],
+    [
+      "plan-ahead.mjs",
+      "b722432cded075f8c546fed69da5da02663026a558819e4ce8bd3be35edbd03c"
+    ],
+    [
       "post-scene.mjs",
       "57c0db7cc44dd89a6632f881e8b6ac7e80e7d32ae0a41a7119a39588b5bd42e9"
     ],
@@ -1388,7 +1400,7 @@ const generation = {
     ],
     [
       "storm-song.mjs",
-      "1e2560d932920b9064c5f1046db4e5330b57c0705e53215add4e3d81831ba8fd"
+      "ae5c7ff596dbf4b0efbb427df454c95d0d4eb2306b61a79c314b67b3b44e9e50"
     ],
     [
       "storm-window.mjs",

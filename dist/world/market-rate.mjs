@@ -1,3 +1,5 @@
+import {mountPlan} from './plan-ahead.mjs';
+import {playPreferences} from './farm-data.mjs';
 import {choices, example, move, opening, rate, tally} from './market-rate-core.mjs';
 import {mountReedMat} from './reed-trade.mjs';
 import {stamp} from './paint.mjs';
@@ -193,6 +195,7 @@ export function attachFloatingMarket(scene, round, audio, onHandback, chapter) {
       if (turn !== token) return;
       visit = opening();
       mountReedMat(el('extra'), round, el('game'));
+      mountPlan(el('extra'), 'boats', playPreferences(round));
       el('extra').hidden = false;
       demo = hint = null;
       el('intro').textContent = copy.opening;

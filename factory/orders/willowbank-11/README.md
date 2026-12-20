@@ -14,4 +14,12 @@ The owner authorized the two playable trials under [spec 698](../../../docs/spec
 
 ## LG-136 and LG-138
 
-[Four returns](../../../docs/specs/701-four-returns.md) adds the changed-rate ticket, open tray comparison, two editions and witness timeline on the Act V practice tables. [Difficulty findings](../../out/investigate/willowbank-difficulty.md) distinguish the original tasks from their extensions. [Six further studies](../../../docs/specs/702-next-encounters.md) are proposals only. The courier is still held.
+[Four returns](../../../docs/specs/701-four-returns.md) adds the changed-rate ticket, open tray comparison, two editions and witness timeline on the Act V practice tables. [Difficulty findings](../../out/investigate/willowbank-difficulty.md) distinguish the original tasks from their extensions.
+
+## LG-139 through LG-148
+
+[Six optional encounters](../../../docs/specs/702-next-encounters.md) shipped in [#773](https://github.com/anotherpanacea-eng/learning-garden/pull/773) and [#774](https://github.com/anotherpanacea-eng/learning-garden/pull/774). Find Bobbin’s rail at the farm, the wind bag at the ferry, the bridge sketch at the Gazette, the crate in the archive, private writing at the Act V tables and the weather activity on Page 1. These remain practice. [Six proposed keepsakes](../../../docs/specs/704-what-the-town-keeps.md) require a separate build decision.
+
+[Four harder choices](../../../docs/specs/703-four-harder-choices.md) belong beside Tickets at the Loft, the floating market, the orchard and the three Ways. Compare both cases, then change reading support without losing the attempt. The [twelve further encounters](../../out/investigate/twelve-next-lessons.md) are proposals only. Neither batch changes curriculum credit.
+
+The [release rehearsal](../../out/investigate/willowbank-rehearsal-774.md) records the tested build and remaining household observations. Keep LG-134 on hold.

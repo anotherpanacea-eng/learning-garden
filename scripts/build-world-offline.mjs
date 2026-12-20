@@ -38,6 +38,7 @@ export const runtimePaths = Object.freeze([
   'last-crate.mjs', 'last-crate-core.mjs', 'last-crate.css', 'proof-desk.mjs', 'proof-desk.css',
   'sound-paths.mjs', 'sound-paths-core.mjs', 'sound-paths.css',
   'workshop.mjs', 'workshop.css',
+  'plan-ahead.mjs', 'plan-ahead-core.mjs', 'plan-ahead.css',
   'debug-rail.mjs', 'debug-rail.css', 'debug-rail-core.mjs',
   'wind-bag.mjs', 'wind-bag.css', 'wind-bag-core.mjs',
   'bridge-deck.mjs', 'bridge-deck.css', 'bridge-deck-core.mjs',

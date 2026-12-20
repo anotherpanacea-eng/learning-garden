@@ -1,3 +1,4 @@
+import {mountPlan} from './plan-ahead.mjs';
 import {showPicture} from './paint.mjs';
 import {paintShow} from './loft-stage.mjs';
 import {plans, sighting} from './garden-core.mjs';
@@ -152,6 +153,7 @@ export function attachLoft(scene, round, farms, refresh, audio) {
     dialog.innerHTML = markup;
     document.body.append(dialog);
     const get = id => dialog.querySelector('#loft-' + id);
+    mountPlan(get('buns').parentElement, 'bun', farms.preferences);
     const each = (selector, fn) => dialog.querySelectorAll(selector).forEach(fn);
     const canvas = dialog.querySelector('canvas');
     const given = offers(round.story);

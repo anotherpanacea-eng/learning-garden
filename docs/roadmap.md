@@ -1,5 +1,7 @@
 # After the Storm: current roadmap
 
+[Willowbank · Four harder choices and the six-act rehearsal](https://github.com/anotherpanacea-eng/learning-garden/pull/775#issuecomment-7877187815) · [Four choices](specs/703-four-harder-choices.md) · [Proposed keepsakes](specs/704-what-the-town-keeps.md) · [Twelve lesson proposals](../factory/out/investigate/twelve-next-lessons.md)
+
 [Willowbank · Last Crate, private writing and storm science](https://github.com/anotherpanacea-eng/learning-garden/pull/774#issuecomment-7875372783) · [Storm framing and source review](reviews/702-storm.md)
 
 [Willowbank · Debugging, chance and bridge models](https://github.com/anotherpanacea-eng/learning-garden/pull/773#issuecomment-7875245997) · [Six optional encounters](specs/702-next-encounters.md)
