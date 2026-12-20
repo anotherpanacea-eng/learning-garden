@@ -673,7 +673,7 @@ def early_play(browser, origin):
         fits(page, '#loft')
         if door == 'Tickets':
             page.locator('[data-coin="5"]').tap()
-            page.locator('#loft summary:visible').tap()
+            page.get_by_text('Show me how to count on', exact=True).tap()
             expect(page.locator('#loft-dish')).to_contain_text('11¢')
             expect(page.locator('#loft-dish')).to_contain_text('Over a dime! Take one back')
             # Undo disables itself on the last coin; the keyboard keeps its place.

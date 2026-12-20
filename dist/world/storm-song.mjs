@@ -109,9 +109,9 @@ export function singInRain(scene, canvas, art, lantern, audio, words) {
     audible = false;
     audio.stopNotes();
   }, options);
-  // Silence Ember's scheduled answer before the reader or the music box.
+  // Silence Ember's scheduled answer before the reader, the music box or Dot’s weather activity.
   document.getElementById('keeper').addEventListener('click', event => {
-    if (song.notes.length && event.target.closest('#keeper-hear, #music-box button')) pause();
+    if (song.notes.length && event.target.closest('#keeper-hear, #music-box button, #sound-paths-open')) pause();
   }, {...options, capture: true});
   document.addEventListener('visibilitychange', () => { if (document.hidden) pause(); }, options);
   window.addEventListener('pagehide', pause, options);

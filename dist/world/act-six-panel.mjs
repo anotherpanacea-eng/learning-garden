@@ -1,3 +1,4 @@
+import {mountPlan} from './plan-ahead.mjs';
 import {study} from './workshop.mjs';
 import {mountDeck} from './bridge-deck.mjs';
 import {readContent} from './core.mjs';
@@ -103,6 +104,7 @@ export function attachActSix(scene, round, farms, refresh, audio, keeper) {
     } else if (code === 'routes') {
       mountRoutes({root, content, view: state});
       study(root, 'bridge-trips', 'Test the bridge road', node => mountDeck(node, farms.preferences, true));
+      mountPlan(root, 'clock', farms.preferences);
       if (!state.ended) {
         add(root, 'h2', 'Which plan will you keep?');
         add(root, 'p', 'Trade every week with letters, apples, honey and reeds. Or start small with one Way, apples up and reeds down.');

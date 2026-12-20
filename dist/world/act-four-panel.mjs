@@ -1,3 +1,4 @@
+import {mountPlan} from './plan-ahead.mjs';
 import {mountCrate} from './last-crate.mjs';
 import {study} from './workshop.mjs';
 import {readContent} from './core.mjs';
@@ -141,6 +142,7 @@ export function attachActFour(scene, round, farms, refresh, audio, keeper, proje
     // Practice has no offer callback. Only the original chapter job can
     // supply evidence to the meeting.
     if (code === 'orchard') mountShower(parent, playPreferences(round));
+    if (code === 'orchard') mountPlan(parent, 'trays', playPreferences(round));
     if (code === 'account') {
       mountLedger(parent, playPreferences(round));
       study(parent, 'crate-file', 'Check the two shop diaries', node => mountCrate(node, playPreferences(round)));
