@@ -1,0 +1,24 @@
+#costume-rack { grid-column:1 / -1; min-width:0 }
+#costume-rack [hidden], #costume-rack .wb-study:not(.cr-pictures) svg,
+#costume-rack .wb-study:not(.cr-work) .cr-sum,
+#costume-rack .wb-study:not(.cr-words) .cr-more { display:none }
+#costume-rack label { display:flex; align-items:center; gap:.4rem; min-height:44px; cursor:pointer }
+#costume-rack input { width:1.3rem; height:1.3rem; margin:0 }
+#costume-rack .cr-grid {
+  display:grid; grid-template-columns:repeat(var(--columns,3),minmax(0,1fr)); gap:.3rem;
+  margin-block:.6rem;
+}
+#costume-rack .cr-grid:empty, #costume-rack .wb-row:empty { display:none }
+#costume-rack .cr-grid button {
+  padding:.25rem .1rem; font-size:.94rem; line-height:1.2; overflow-wrap:anywhere;
+  display:flex; flex-direction:column; justify-content:center; align-items:center; gap:.25rem;
+}
+#costume-rack svg { width:min(100%,4rem); height:auto; background:#fff1c4; border-radius:.6rem }
+#costume-rack button[aria-disabled=true]:not([aria-pressed=true]) { background:#e0d7c9; color:#524340 }
+#costume-rack .cr-rack { padding:.35rem; background:#714232; border-radius:1rem }
+#costume-rack .cr-rack button { background:#ffedc3; border:2px dashed #ae7b52 }
+#costume-rack .cr-rack .cr-filled { color:#144c42; background:#dcf3de; border:2px solid #285952 }
+#costume-rack .cr-rack .cr-crossed { background:#fcdac6; text-decoration:line-through }
+#costume-rack .cr-rack button[aria-pressed=true] { background:#16473e; color:#fff }
+#costume-rack .cr-rack button:focus-visible { outline-color:#fff }
+#costume-rack button[data-decision] { margin-bottom:.55rem }

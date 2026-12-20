@@ -166,7 +166,7 @@ export function attachActFour(scene, round, farms, refresh, audio, keeper, proje
     }
     const active = () => dialog.open && root.isConnected;
     activities[code]({
-      root, content, rows: actTwoContent.page.rows, story: round.story, prefs: playPreferences(round), session, view: state,
+      root, content, windBag: round.worldMarks?.windBag, rows: actTwoContent.page.rows, story: round.story, prefs: playPreferences(round), session, view: state,
       complete() { if (submit && active()) submit.disabled = false; },
       keep(plan) {
         if (active() && view().canKeepPlan && apply(keepActFourPlan(round.story, raw(), plan))) {

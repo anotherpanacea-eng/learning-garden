@@ -86,3 +86,40 @@ console.log('Farm data: legacy previews, exact visit settlement and private port
   assert.equal(game.worldMarks, undefined);
   assert.equal(Object.hasOwn(JSON.parse(makeCopy(older)).progress, 'worldMarks'), false);
 }
+
+// A mark belongs to this loaded farm. No migration, lost siblings or
+// resurrection when a second write follows a removal.
+{
+  const round = new CauldronRound();
+  const legacy = {windowRule: true, boxPatternRule: true};
+  const extra = {testCard: 'future', unknown: {choice: 4}};
+  const older = {...emptyProgress(), worldMarks: {...legacy, ...extra}};
+  for (const windBag of ['puff', 'gust']) {
+    loadRound(round, older);
+    assert.deepEqual(round.worldMarks, legacy);
+    round.worldMarks.windBag = windBag;
+    const saved = applyRound(older, round);
+    assert.deepEqual(saved.worldMarks, {...older.worldMarks, windBag});
+    const copy = previewCopy(makeCopy(saved)).progress;
+    assert.deepEqual(copy.worldMarks, {...legacy, windBag});
+    assert.match(formatProgressPreview(copy), windBag === 'puff' ? /Puff pennant/ : /Gust pennant/);
+    loadRound(round, saved);
+    delete round.worldMarks.windBag;
+    const cleared = applyRound(saved, round);
+    assert.deepEqual(applyRound(cleared, round).worldMarks, older.worldMarks);
+    assert.deepEqual(saved.worldMarks, {...older.worldMarks, windBag});
+    assert.deepEqual(previewCopy(makeCopy(cleared)).progress.worldMarks, legacy);
+    const single = {...emptyProgress(), worldMarks: {windBag}};
+    loadRound(round, single);
+    round.worldMarks = undefined;
+    assert.equal(Object.hasOwn(applyRound(single, round), 'worldMarks'), false);
+  }
+  for (const windBag of ['GUST', 'puff ', 1, true, ['puff'], {id: 'gust'}, null]) {
+    const invalid = {...older, worldMarks: {...legacy, windBag}};
+    loadRound(round, invalid);
+    assert.deepEqual(round.worldMarks, legacy);
+    assert.deepEqual(previewCopy(makeCopy(invalid)).progress.worldMarks, legacy);
+  }
+  loadRound(round, {...older, worldMarks: Object.create({...legacy, windBag: 'puff'})});
+  assert.equal(round.worldMarks, undefined);
+}

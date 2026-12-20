@@ -1,5 +1,7 @@
 # After the Storm: current roadmap
 
+[Willowbank · Ferry pennant and three new table studies](https://github.com/anotherpanacea-eng/learning-garden/pull/776#issuecomment-7877438370) · [Gazette return](specs/704-what-the-town-keeps.md) · [Costumes, lanterns and ribbon](specs/705-three-table-studies.md)
+
 [Willowbank · Four harder choices and the six-act rehearsal](https://github.com/anotherpanacea-eng/learning-garden/pull/775#issuecomment-7877187815) · [Four choices](specs/703-four-harder-choices.md) · [Proposed keepsakes](specs/704-what-the-town-keeps.md) · [Twelve lesson proposals](../factory/out/investigate/twelve-next-lessons.md)
 
 [Willowbank · Last Crate, private writing and storm science](https://github.com/anotherpanacea-eng/learning-garden/pull/774#issuecomment-7875372783) · [Storm framing and source review](reviews/702-storm.md)

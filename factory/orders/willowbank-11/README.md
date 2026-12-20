@@ -18,8 +18,14 @@ The owner authorized the two playable trials under [spec 698](../../../docs/spec
 
 ## LG-139 through LG-148
 
-[Six optional encounters](../../../docs/specs/702-next-encounters.md) shipped in [#773](https://github.com/anotherpanacea-eng/learning-garden/pull/773) and [#774](https://github.com/anotherpanacea-eng/learning-garden/pull/774). Find Bobbin’s rail at the farm, the wind bag at the ferry, the bridge sketch at the Gazette, the crate in the archive, private writing at the Act V tables and the weather activity on Page 1. These remain practice. [Six proposed keepsakes](../../../docs/specs/704-what-the-town-keeps.md) require a separate build decision.
+[Six optional encounters](../../../docs/specs/702-next-encounters.md) shipped in [#773](https://github.com/anotherpanacea-eng/learning-garden/pull/773) and [#774](https://github.com/anotherpanacea-eng/learning-garden/pull/774). Find Bobbin’s rail at the farm, the wind bag at the ferry, the bridge sketch at the Gazette, the crate in the archive, private writing at the Act V tables and the weather activity on Page 1. These remain practice. Of [six proposed keepsakes](../../../docs/specs/704-what-the-town-keeps.md), only the ferry pennant has production approval.
 
-[Four harder choices](../../../docs/specs/703-four-harder-choices.md) belong beside Tickets at the Loft, the floating market, the orchard and the three Ways. Compare both cases, then change reading support without losing the attempt. The [twelve further encounters](../../out/investigate/twelve-next-lessons.md) are proposals only. Neither batch changes curriculum credit.
+[Four harder choices](../../../docs/specs/703-four-harder-choices.md) belong beside Tickets at the Loft, the floating market, the orchard and the three Ways. Compare both cases, then change reading support without losing the attempt. The first three of [twelve further encounters](../../out/investigate/twelve-next-lessons.md) have production approval. Neither batch changes curriculum credit.
 
 The [release rehearsal](../../out/investigate/willowbank-rehearsal-774.md) records the tested build and remaining household observations. Keep LG-134 on hold.
+
+## LG-149 through LG-152
+
+Try the duckling’s wind bag at Lake ferry. Leave a pennant, open the Gazette at the Paris archive and check Rabbit’s spare bag. Switch pennants or take one back at the ferry. Confirm the invitation on reopening the Gazette. An unmarked farm may still inspect both bags.
+
+The [three table studies](../../../docs/specs/705-three-table-studies.md) are optional. Check the photo rack at the Loft’s Stage, the lantern strip in the Gazette and the ribbon model at the Floating Market. Compare the new cases and the transfer with the originals. No attempts, selections or answers from those studies persist.

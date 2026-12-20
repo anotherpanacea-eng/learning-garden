@@ -53,17 +53,25 @@ export function readableFarm(farm) {
     farm.version === farmVersion && count(farm.revision) && readableProgress(farm.progress);
 }
 
-// These two voluntary cards are keepsakes, never scores or saved answers.
+// These voluntary objects are keepsakes, never scores or saved answers.
 function readWorldMarks(raw) {
   if (!object(raw)) return;
   const marks = {};
-  if (raw.windowRule === true) marks.windowRule = true;
-  if (raw.boxPatternRule === true) marks.boxPatternRule = true;
+  if (Object.hasOwn(raw, 'windowRule') && raw.windowRule === true) marks.windowRule = true;
+  if (Object.hasOwn(raw, 'boxPatternRule') && raw.boxPatternRule === true) marks.boxPatternRule = true;
+  if (Object.hasOwn(raw, 'windBag') && (raw.windBag === 'puff' || raw.windBag === 'gust')) marks.windBag = raw.windBag;
   return Object.keys(marks).length ? marks : undefined;
 }
 
 export function applyRound(previous, round) {
-  const marks = readWorldMarks(round.worldMarks);
+  // The loaded round owns our three keys. Merging the old pennant back in
+  // would undo a child's decision to take it home. Leave future marks alone.
+  const {worldMarks, ...rest} = previous;
+  const marks = object(worldMarks) ? {...worldMarks} : {};
+  delete marks.windowRule;
+  delete marks.boxPatternRule;
+  delete marks.windBag;
+  Object.assign(marks, readWorldMarks(round.worldMarks));
   const bag = {...previous.bag};
   for (const id of bagIds) {
     if (id in round.bag || id in round.pot) bag[id] = (round.bag[id] ?? 0) + (round.pot[id] ?? 0);
@@ -71,8 +79,8 @@ export function applyRound(previous, round) {
   // An offline build may know only part of a later farm's story. Merge only
   // explicitly written story keys/children locally; portableProgress exports known codes only.
   const story = round.story ? mergeStory(previous.story, round.story) : previous.story;
-  return {...previous, ...(round.day && {day: round.day}), ...(round.bridge && {bridge: round.bridge}),
-    ...(marks && {worldMarks: {...(object(previous.worldMarks) ? previous.worldMarks : {}), ...marks}}),
+  return {...rest, ...(round.day && {day: round.day}), ...(round.bridge && {bridge: round.bridge}),
+    ...(Object.keys(marks).length && {worldMarks: marks}),
     ...(mathChoices.includes(round.mathChoice) && {mathChoice: round.mathChoice}),
     ...(round.trip && {trip: round.trip}),
     ...(round.supper && {supper: round.supper}), ...(round.ribbons && {ribbons: round.ribbons}),
@@ -187,6 +195,7 @@ export function formatProgressPreview(progress) {
   const objects = [
     marks?.windowRule && 'a rule for the owl',
     marks?.boxPatternRule && 'a ribbon pattern card',
+    marks?.windBag && (marks.windBag === 'puff' ? 'a Puff pennant' : 'a Gust pennant'),
     readTrip(progress?.trip, siteIds) && 'a water trip with Pip',
     progress?.bridge && 'a bridge at the mill',
     progress?.supper && 'a table at the café',

@@ -1,6 +1,6 @@
 /* Generated for dist/world by scripts/build-world-offline.mjs. */
 const generation = {
-  "fingerprint": "10d2d3ed160cdd3b56c9467a2e71d3be6025fb9095f25d4dc9ff676e6ad1157d",
+  "fingerprint": "a0282f49f383553822e5908768e75c98a1f7bb8d732c9ccf54c1307a3259ff41",
   "assets": [
     [
       "../act-two-content.mjs",
@@ -60,7 +60,7 @@ const generation = {
     ],
     [
       "act-four-gazette.mjs",
-      "5fd288819b1f136d6b51333ea347eab969386f745ed64437ae36c73ca058cd47"
+      "89e830a90d033d7011a041d6ba550a867c433ae7caf89c396b87580f4b20ea32"
     ],
     [
       "act-four-meeting.css",
@@ -76,7 +76,7 @@ const generation = {
     ],
     [
       "act-four-panel.mjs",
-      "8c9afba15fad03750064e42e3f816da7b1a5cc359a03f83921b66913dd9e994d"
+      "9e4cc05782ca46664f4fd8ccc8141f14d45abea21137ac65268a6b8bf8ea6a61"
     ],
     [
       "act-four.css",
@@ -711,6 +711,18 @@ const generation = {
       "3b85932a651d1a5a85ee899a876409c4130fe8354e1ca542ce433789b74e0091"
     ],
     [
+      "costume-rack-core.mjs",
+      "bb53358883d7289859f2c8e28f90998966639aa2fe7443becd275e3b9934b1b1"
+    ],
+    [
+      "costume-rack.css",
+      "bd6f53c917e92c661b0d465fa8f06be9e88afab5054bbe7ba1f431e06c4351e4"
+    ],
+    [
+      "costume-rack.mjs",
+      "8a228c7909bf382404bd5c8481366b793e6bd84b660db46de55f3b83e7fd5b5e"
+    ],
+    [
       "counter.css",
       "146d7fd872aa4d720069440bab62b22255080e322317d368971cf27f96ccac5d"
     ],
@@ -768,7 +780,7 @@ const generation = {
     ],
     [
       "farm-data.mjs",
-      "9b385865abdb0c389b985f701b9ab6a8a6b74024d92346402e0e6c9ac98caf48"
+      "bce15c037d5412ac19501116b1cbf44861290247125e162bfff5d952f9bd247a"
     ],
     [
       "farm-panel.mjs",
@@ -888,7 +900,7 @@ const generation = {
     ],
     [
       "index.html",
-      "cd14ea2bc3fb1d69ed4733d26f09424b6363ae1f07cb8a43dca5fe4209f57880"
+      "a0a1749630d998b2c9bb9e7295d32da8d3160f326b444b6e0ee40d029b6f123a"
     ],
     [
       "invitation.css",
@@ -917,6 +929,18 @@ const generation = {
     [
       "lantern-river.mjs",
       "3fc93a5ebd0b3cf1fcd1f35a9eb3bf8297d924b5f5a4fe46c82448947764d9e6"
+    ],
+    [
+      "lantern-time-core.mjs",
+      "bae6ba9d018487a80436320dfa817578b75137190e671bada872c6453e943784"
+    ],
+    [
+      "lantern-time.css",
+      "5fda20dd3ceeab8f5f905a7b0a6fd33646f356994e19fdc433b4d8750924d0f6"
+    ],
+    [
+      "lantern-time.mjs",
+      "299bc88a70416055a2440ee02123cfce96b3008a487896a9a582201384506adb"
     ],
     [
       "last-crate-core.mjs",
@@ -960,7 +984,7 @@ const generation = {
     ],
     [
       "loft.mjs",
-      "c18f334ae603a96d4bc3abc9c6d353e6f39aaaaecc71603fe03baf5f249d3346"
+      "bbc40064fd4208dcfa256c451006fd37834bc2fe7cee3a402665556ab3a95849"
     ],
     [
       "maps/farm-tiles.png",
@@ -980,7 +1004,7 @@ const generation = {
     ],
     [
       "market-rate.mjs",
-      "155ecada8ccc6883a2e49456df1d0a92ff1790856bd493a408927d1ac3ff4327"
+      "4a6265f89f699acf8ffef1ef9d7ec265d68acbae824eb37a5fd7c02144e235e7"
     ],
     [
       "marsh-scene.mjs",
@@ -1303,6 +1327,18 @@ const generation = {
       "161c5736828dd98272136b02b2261b2342d18e24a67b60eb6c767d05cc75c661"
     ],
     [
+      "ribbon-cut-core.mjs",
+      "c549754f88ec9aff630ebd703727385f796a8ba03a45a663f842f21cce396099"
+    ],
+    [
+      "ribbon-cut.css",
+      "90a26423522ad0e6988b197b5b96e382c36963990a8956a3e60cdfcb61297a8f"
+    ],
+    [
+      "ribbon-cut.mjs",
+      "5678070ecbe890f221a4b2fcc9112089d7dcacd824c3710cd92b87cedc92aa8f"
+    ],
+    [
       "ribbon-scene.mjs",
       "b0baacc797ea9a2e665a9fe2a82f0e940dcad6b1500413dca4612b5b0549a4d7"
     ],
@@ -1440,7 +1476,7 @@ const generation = {
     ],
     [
       "valley.mjs",
-      "78e9b6583298018c29c07404e76a9b129fc791612f3839ca0b3a2fa21cbf6b07"
+      "e936e8bfa668d1dfdfe1907f7ee39aeb1ea1bdd695107e3609b7daa59a812900"
     ],
     [
       "vendor/ink.mjs",
@@ -1551,6 +1587,14 @@ const generation = {
       "74213af963bb2228b2738ad2b0d0da0cf234107e1335196c5e7d4c65f709e0da"
     ],
     [
+      "wind-pennant.css",
+      "eb2c1a1fb3d219bf7bfe82abe6cce55e1e243f54b5f93e667f2b6bf868472525"
+    ],
+    [
+      "wind-pennant.mjs",
+      "26fe5d3b75170d108a89ec3ab0d06e701cbd25017950003cce31bcf4dfb70386"
+    ],
+    [
       "windows.css",
       "3c57cca025c7ab508f91a80cc57d8f7d3fd8ab70552d71e51eada50b2935615c"
     ],
@@ -1564,7 +1608,7 @@ const generation = {
     ],
     [
       "workshop.mjs",
-      "0eb7b23bd69e49d2bc0c7cb25a8a1fc4ad78416361e34cecd2f717cf473eb142"
+      "343d577d831490e2e419ede63645183c606d8ca3fe9e6ca0613a06f93bf66187"
     ]
   ]
 };
