@@ -1,6 +1,10 @@
 # 704 · What the neighbors bring back
 
-**LG-146 · Specification for review only.** Six optional objects give [702](702-next-encounters.md) its fifth test, a consequence another character can use later. A player might put a strip beside Dot’s workshop, come back offline and find Dot comparing two new knocks. The strip says nothing about what the player already knows. No implementation, migration or curriculum credit in this change.
+**LG-146 · Original design.** Six optional objects give [702](702-next-encounters.md) its fifth test, a consequence another character can use later. A player might put a strip beside Dot’s workshop, come back offline and find Dot comparing two new knocks. The strip says nothing about what the player already knows. These choices earn no curriculum credit.
+
+## Production scope · LG-149
+
+Only the ferry pennant and its Act IV Gazette invitation are admitted. The five other ideas remain proposals. Follow the rules below for the three known marks in this release, the two existing flags and `windBag`. No migration. Confirmed [Jane and Marble](705-three-table-studies.md) unchanged at the commits in §4. Reuse the four-tile wind model, its worked example and the original race log. Puff means duckling, Breeze means tie and Gust means boat. The Gazette has a spare bag. Compare all possible finishes with the recorded race, then correct a headline that names an impossible winner. A different pennant changes which headline can be true. Neither the race log nor a guess is stored. Show this new invitation separately on each Gazette visit. Offer the two spare bags to everyone, including a visitor without a pennant. The source control names the Gazette and clearly distinguishes a temporary visit. Test save, replacement, removal, copies, farm switching and a stale tab as in §5.
 
 ## 1 · Leave something for later
 
@@ -55,4 +59,4 @@ Retain [702 §§1–6](702-next-encounters.md) and the [five tests](666-learning
 3. In a browser switch between two farms with differing choices, temporary play and a new farm while a save or callback is pending. Verify the actual invitation and object as well as storage. Compare story and offers before and after. Use synthetic editor text and verify it never appears in copies, persistent storage, logs or requests.
 4. Check skipped entry, a changed case and a surprising valid answer at phone width with sound off, reduced motion, keyboard and touch. Verify support changes preserve work. A household observation remains separate evidence of whether anyone chooses to return or learns anything.
 
-**Decision for production.** Approve the six optional choices and the same-visit return rule before implementation. Start with the ferry bag (`windBag`) and its Act IV Gazette invitation to prove one complete cycle including removal and offline recovery before expanding to the other five. Keep the courier hold.
+**Decision for production.** The ferry cycle alone is approved, including the same-visit return rule. Start with the ferry bag (`windBag`) and its Act IV Gazette invitation to prove one complete cycle including removal and offline recovery before expanding to the other five. Keep the courier hold.
