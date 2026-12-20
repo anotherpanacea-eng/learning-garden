@@ -1,3 +1,5 @@
+import {mountRibbonCut} from './ribbon-cut.mjs';
+import {study} from './workshop.mjs';
 import {mountPlan} from './plan-ahead.mjs';
 import {playPreferences} from './farm-data.mjs';
 import {choices, example, move, opening, rate, tally} from './market-rate-core.mjs';
@@ -196,6 +198,7 @@ export function attachFloatingMarket(scene, round, audio, onHandback, chapter) {
       visit = opening();
       mountReedMat(el('extra'), round, el('game'));
       mountPlan(el('extra'), 'boats', playPreferences(round));
+      study(el('extra'), 'ribbon-cut', 'One cut for two bows', node => mountRibbonCut(node, playPreferences(round)));
       el('extra').hidden = false;
       demo = hint = null;
       el('intro').textContent = copy.opening;

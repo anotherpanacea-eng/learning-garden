@@ -1,0 +1,32 @@
+#lantern-time [hidden] { display:none }
+#lantern-time .lt-edition {
+  margin:.75rem 0; padding:.6rem;
+  border:1px solid #956632; border-radius:.6rem; background:#fff9e9;
+}
+#lantern-time .lt-strip {
+  display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); margin:.6rem 0;
+  gap:.25rem; background:linear-gradient(transparent 45%, #a36c37 45% 52%, transparent 52%);
+}
+#lantern-time .lt-strip button {
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  gap:.25rem; padding:.3rem .1rem; min-width:0; font-size:1rem;
+}
+#lantern-time .lt-strip button[aria-pressed=true] { box-shadow:inset 0 0 0 3px #f2c879 }
+#lantern-time .lt-strip strong { font-family:Georgia,serif; font-size:1.1rem }
+#lantern-time .lt-art {
+  display:block; margin:auto; width:min(5rem, 100%);
+  background:#f9edcc; border-radius:50%;
+}
+#lantern-time .lt-art svg { display:block; width:100% }
+#lantern-time .lt-report {
+  margin:.35rem 0 .65rem; padding:.4rem; background:#fff0c9; border-block:2px solid #885c2f;
+}
+#lantern-time .lt-report button {
+  font:700 1.06rem/1.5 Georgia,serif; padding:.2rem .4rem;
+  border:1px dashed #885c2f; border-radius:.3rem; margin:.15rem; text-align:left;
+}
+#lantern-time .lt-report button[aria-pressed=true] { text-decoration:underline 2px; text-underline-offset:3px }
+#lantern-time .lt-print:not(:empty) {
+  border-left:4px solid #20644f; background:#e2f1d9;
+  color:#143e31; font:700 1.1rem/1.45 Georgia,serif;
+}

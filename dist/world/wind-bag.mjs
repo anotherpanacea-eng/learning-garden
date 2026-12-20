@@ -22,6 +22,9 @@ function showRace(canvas, strength) {
   return () => cancelAnimationFrame(frame);
 }
 
+export const raceLog = 'Duckling won, then Boat, Boat, Duckling.';
+export const raceExample = 'In a bag with one Puff and one Gust, draw Puff. Put it back. Draw Puff again. Both races went to Duckling. Gust was there all along.';
+
 function archive(root) {
   root.innerHTML = `
     <p>“No ties,” says Pip. “There can’t have been a Breeze in the bag.”</p>
@@ -30,13 +33,13 @@ function archive(root) {
     <p class="wind-more">Pip wants to print that there was no Breeze. Look at the same races twice. What changes when the packing list turns up?</p>
     <div class="wind-files"></div>
     <details><summary>Show me another example</summary>
-      <p>In a bag with one Puff and one Gust, draw Puff. Put it back. Draw Puff again. Both races went to Duckling. Gust was there all along.</p>
+      <p>${raceExample}</p>
     </details>`;
   const files = root.querySelector('.wind-files');
   for (const list of [false, true]) {
     const box = document.createElement('fieldset');
     box.innerHTML = `<legend>${list ? 'Packing list found' : 'Race log alone'}</legend>
-      <p>Duckling won, then Boat, Boat, Duckling.</p>
+      <p>${raceLog}</p>
       ${list ? '<p>All four tiles in that bag: Puff, Puff, Gust, Gust.</p>' : ''}
       <p>Can we rule out Breeze?</p>
       <div class="wb-row"></div><p role="status"></p>`;

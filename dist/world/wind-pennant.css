@@ -1,0 +1,8 @@
+#ferry-pennant {border-block:2px solid #be9760; margin-bottom:.8rem}
+dialog .wb-study [data-pennant] {display:inline-flex; align-items:center; gap:.2rem}
+dialog .wb-study #pennant-remove[aria-disabled=true] {opacity:.7}
+.pennant-news [hidden] {display:none}
+.pennant-news .wb-row, #ferry-pennant .wb-row {margin-bottom:.6rem}
+.pennant-tiles {display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:.4rem; margin:.6rem 0}
+.pennant-tiles span {background:#fff2c7; color:#463219; border:2px solid #926137; text-align:center;
+  padding:.5rem; font-weight:bold; border-radius:.55rem; box-shadow:0 2px #ad8150}

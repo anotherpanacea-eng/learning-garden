@@ -1,3 +1,4 @@
+import {offerPennant} from './wind-pennant.mjs';
 import {mountSound} from './sound-paths.mjs';
 import {mountDebug} from './debug-rail.mjs';
 import {mountWind} from './wind-bag.mjs';
@@ -19,7 +20,7 @@ export function study(parent, id, label, build) {
   return fold;
 }
 
-export function attachWorkshop(farms, audio) {
+export function attachWorkshop(farms, audio, round) {
   function connect(id, title, build) {
     const opener = document.getElementById(id);
     opener.addEventListener('click', () => {
@@ -28,7 +29,10 @@ export function attachWorkshop(farms, audio) {
   }
   connect('debug-open', 'Bobbin’s rail', mountDebug);
   connect('knocks-open', 'Two mallets', (root, prefs) => mountSound(root, prefs, true));
-  connect('wind-open', 'The duckling’s wind bag', mountWind);
+  connect('wind-open', 'The duckling’s wind bag', (root, prefs) => {
+    mountWind(root, prefs);
+    offerPennant(root, round, farms);
+  });
 }
 
 export function openWorkshop(opener, title, build, farms, audio) {

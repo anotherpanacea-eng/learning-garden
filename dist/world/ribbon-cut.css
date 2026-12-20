@@ -1,0 +1,49 @@
+#ribbon-cut .rc-jobs {
+  display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.4rem;
+}
+#ribbon-cut .rc-aids, #ribbon-cut .rc-inputs {
+  display:flex; flex-wrap:wrap; gap:.3rem .65rem;
+}
+#ribbon-cut label {
+  display:flex; align-items:center; gap:.25rem; min-height:44px; max-width:100%;
+  cursor:pointer;
+}
+#ribbon-cut select { flex-shrink:0 }
+#ribbon-cut input { width:1.2rem; height:1.2rem; margin:0 }
+#ribbon-cut .rc-mat {
+  background:#fffef4; border-radius:.6rem; border:1px solid #bf9560;
+  padding:.5rem; margin:.65rem 0; color:#204a43;
+}
+#ribbon-cut .rc-guide {
+  position:relative; height:.45rem; margin:.25rem 0;
+  box-sizing:border-box; border:2px solid #663d20; border-bottom:none;
+}
+#ribbon-cut .rc-guide span {
+  position:absolute; height:100%; left:60%; border-left:2px solid #663d20;
+}
+#ribbon-cut .rc-strip { display:flex; height:1.65rem; margin:0 0 .45rem }
+#ribbon-cut .rc-strip > * {
+  flex:1; box-shadow:inset 0 0 0 1px #633525;
+  background:linear-gradient(#df8057,#ffc780 35%,#ea8556);
+}
+#ribbon-cut .rc-strip > b {
+  background:repeating-linear-gradient(-55deg,#9fe5d5 0 5px,#67bcac 5px 10px);
+  box-shadow:inset 0 0 0 1px #16463e;
+}
+#ribbon-cut .rc-strip i + b { position:relative }
+#ribbon-cut .rc-strip i + b::before {
+  content:""; position:absolute; left:0; top:-2px; bottom:-2px; border-left:2px dashed #35211b;
+}
+#ribbon-cut .rc-key { display:none }
+#ribbon-cut .rc-pictures .rc-key { display:flex; gap:.5rem; flex-wrap:wrap; font-size:.95rem }
+#ribbon-cut .rc-key > span { display:flex; align-items:center; gap:.15rem }
+#ribbon-cut .rc-key svg { width:1.65rem; height:1.65rem; fill:#ffad78 }
+#ribbon-cut .rc-key span + span svg { fill:#71c8b6 }
+#ribbon-cut .rc-pictures .rc-strip { height:2.65rem }
+#ribbon-cut .rc-pictures .rc-strip > * { border-radius:.35rem }
+#ribbon-cut .rc-total { font-weight:bold }
+#ribbon-cut .rc-sums { margin:.3rem 0 }
+#ribbon-cut .wb-study:not(.rc-words) > [data-cut] > .rc-detail,
+#ribbon-cut .wb-study:not(.rc-work) .rc-sums { display:none }
+#ribbon-cut .rc-check { width:100% }
+#ribbon-cut details { margin-top:.5rem }

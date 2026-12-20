@@ -147,7 +147,7 @@ function paintBridge(g, bridge) {
 export function attachValley(scene, round, farms, library, audio) {
   const {playSound} = audio;
   const films = attachShortFilms(audio);
-  attachWorkshop(farms, audio);
+  attachWorkshop(farms, audio, round);
   const owl = attachSeedOwl(round, farms);
   const ford = attachHighFord(scene);
   const ribbonBox = attachRibbonBox(round, farms);
