@@ -121,8 +121,7 @@ function boats(root, second) {
   add(root, 'p', 'Dot needs at least ' + s.goal + ' reed bundles. Keep 3 of 12 baskets for supper. Spend as few of the other 9 as you can.');
   add(root, 'p', 'Start fresh each time. A lot is one trade. You can mix boats and take extra reeds.');
   add(root, 'p', 'Count the bundles from both boats together. How many baskets are left?', 'pa-words');
-  add(root, 'p', '12 − 3 = 9. Can you spend less? Try A and B together. ' +
-    s.costA + ' + ' + s.costB + ' = ? baskets.', 'pa-work');
+  const sum = add(root, 'p', '', 'pa-work');
   const rows = add(root, 'div');
   function boat(name, cost, load) {
     const label = name.toUpperCase() + ' · ' + cost + ' baskets for ' + load + (load === 1 ? ' bundle' : ' bundles');
@@ -141,7 +140,12 @@ function boats(root, second) {
       left === bestReserve(s) ? 'Enough reeds for the fewest baskets!' : 'Enough reeds. Could you spend less?'));
   });
   const say = result(root);
-  rows.onchange = () => say('');
+  rows.onchange = () => {
+    say('');
+    sum.textContent = '12 − 3 = 9 to spend. Your lots cost ' +
+      a() + ' × ' + s.costA + ' + ' + b() + ' × ' + s.costB + ' = ? baskets.';
+  };
+  rows.onchange();
   help(root, 'Try one boat alone, then a mix. Compare the baskets spent.',
     'On another dock, each lot costs 2 baskets for 3 bundles. Two lots cost 4 and bring 6.');
 }

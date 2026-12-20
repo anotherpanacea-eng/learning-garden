@@ -238,6 +238,11 @@ def play(page, origin):
             written = active(box, i).locator('.pa-work')
             expect(written).to_be_visible()
             expect(written).to_contain_text('?')
+            if name == 'bun':
+                expect(written).to_have_text('8¢ + ? = 20¢' if i else '6¢ + ? = 10¢')
+            if name == 'boats':
+                active(box, i).locator('select[name=b]').select_option('2')
+                expect(written).to_contain_text('0 × 2 + 2 × 5' if i else '0 × 3 + 2 × 4')
         leave(page, name)
     assert first['records'](page) == records
 
