@@ -4,20 +4,20 @@ LG-145 follows the [difficulty study](../../factory/out/investigate/willowbank-d
 
 ## Invitation and evidence
 
-Keep each original activity. Beside it put a named fold open on the harder case for Plan ahead. Pictures opens the visual tools when the player unfolds the commission. Work starts with the simpler numbers and a written calculation to try. All can choose either case immediately. Keep both attempts intact during switches. Short gives the same facts, units and choices as longer readings. Extra detail and pictures toggle independently without changing controls, values or feedback. Each example uses separate numbers. Provide labeled taps and keyboard controls, visible results and hints without sound or time pressure. Never hide the existing route behind a solved example.
+Keep each original activity. Use the [701](701-four-returns.md) math and reading preferences. Only Plan ahead starts with the fold open and the harder case selected. Any player can close or reopen it. Pictures opens the visual tools when the player unfolds the commission. Work starts with the simpler numbers and a written calculation to try. Everyone can choose either case immediately. Keep both attempts intact during switches. Short gives the same facts, units and choices as longer readings. Extra detail and pictures toggle independently without changing controls, values or feedback. Each example uses separate numbers. Provide labeled taps and keyboard controls, visible results and hints without sound or time pressure. Never hide the existing route behind a solved example.
 
 Test both cases, an incorrect prediction and unexpected valid answer, minimum and boundary cases, skipped entry, a smaller screen, help, silent offline play and saved-farm isolation. Keep only the current visit’s scratch work. A player can try a different case on a later visit. There is no persistent fifth-test claim here. LG-146 is separate.
 
 ## II · Pip orders buns at the Loft ticket table
 
-The baker hands over a dish. Before adjusting it, predict too little, exact or too much. Compare that guess to the original offer. Make change with pennies and nickels. Check the player's own dish against the price and payment. On a second order make the same sum a different way. Show how many cents are still owed or must go back. Never count different orders of the same coins as different ways.
+The baker hands over a dish. Before adjusting it, predict too little, exact or too much. Compare that guess to the original offer. Make change with pennies and nickels. Check the player's own dish against the price and payment. Only for the box make the same sum a different way. Show how many cents are still owed or must go back. Never count different orders of the same coins as different ways.
 
-- First buy a 6¢ bun with 10¢. The baker offers three pennies. No nickel fits the 4¢ change. The worked example counts from 7¢ to 10¢.
+- First buy a 6¢ bun with 10¢. The baker offers three pennies. No nickel fits the 4¢ change. The worked example buys a 3¢ roll with 5¢ and counts from 3¢ to 5¢.
 - Plan a box costing 8¢, paid with 20¢. The baker offers three nickels. Accept all three ways of making 12¢. Keep the first correct combination visible while the player builds a different one. The hint trades one nickel for five pennies. The ticket and existing bun stay separate.
 
 ## III · Two skippers at the floating market
 
-Dot keeps three of twelve baskets for supper. With the nine left, trade any whole number of lots from two boats. A surplus of reeds is fine. First meet the request, then spend the fewest baskets. Let a player revise a costly success. Show each boat’s contribution and the unused baskets or shortfall.
+Dot keeps three of twelve baskets for supper. With the nine left, trade zero to five whole lots per boat. Every total over nine is a hypothetical shortfall. Never spend supper. A surplus of reeds is fine. First meet the request, then spend the fewest baskets. Let a player revise a costly success. Show each boat’s contribution and the unused baskets or shortfall.
 
 - At least six bundles. A takes three baskets for two bundles, B takes four for three. Three A lots work. Two B lots save a basket.
 - At least five bundles on the next sailing. A now takes two for one, B five for four. One of each is cheapest. Two B lots would spend supper. Keep that failure hypothetical. Hint by comparing a full load against a mix. On a separate dock, two lots costing two each buy six bundles at three per lot.
@@ -26,15 +26,15 @@ Dot keeps three of twelve baskets for supper. With the nine left, trade any whol
 
 Use the eight-space model in [698](698-marsh-and-ledger.md). New storage is bounded by remaining spaces, rain and the cover limit of three drops on bare ground or six on reeds. A fair comparison changes cover alone. Help Pip test his claim that reeds always spill less. Give two adjacent records, one showing an advantage (start two, rain five for both) and one a tie (start seven, rain six for both). Label the counts. Let the player explain the apparent disagreement by building a new test.
 
-- Choose both starts and both showers, predict the spill comparison, pour and inspect the counts. A confounded comparison may tie or reverse the result. Always distinguish an accurate prediction from a fair test. Hint by matching starts and rain. Model a separate equal two-drop shower on empty trays.
-- Harder brief. Keep a six-drop shower on both trays. Find a fair tie, then find the smallest equal starting level that still ties. Count stored drops already present, new storage and overflow independently. Five to eight already stored all work. At four, bare spills three and reeds two. Keep the player’s choice when showing that boundary. The generalization concerns these toy trays only.
+- Choose both starts (0–8) and both showers (1–6), predict which spills more or a tie, pour and inspect the counts. Finish with a fair test, whatever the prediction. A confounded comparison may tie or reverse the result. Always distinguish an accurate prediction from a fair test. Hint by matching starts and rain. Model a separate equal two-drop shower on empty trays.
+- Harder brief. Keep a six-drop shower on both trays. Choose both starts independently and predict as above. Any fair tie counts, including the recorded one. Then find the smallest equal starting level that still ties. Count stored drops already present, new storage and overflow independently. Five to eight already stored all work. Check the minimum against the full range. At four, bare spills three and reeds two. Keep the player’s choice when showing that boundary. The generalization concerns these toy trays only.
 
 ## VI · Dot’s last boat home
 
 At the existing dry-day timetable, keep the original 9 am round trip and all routes. Draw a labeled time strip for outward travel, work on shore and the trip back. Try departures on the hour from 8 am to noon. Show the resulting arrival and slack or delay. First get home by the deadline, then find the latest possible start. Earlier successes count. No High Ford landmarks or courier task.
 
-- Three hours each way, no stop, home by 4 pm. With a one-hour unloading delay the latest departure moves from 10 to 9 am.
-- Two hours out and three back, one hour to load and one to wait for the tide. Home by 3 pm. Cancel the wait and compare the two last departures, 8 and 9 am. Hint by working backwards from home. A separate drawing shows a 10 am departure with an hour each way and a noon return.
+- Both variants can be toggled freely in each case. Three hours each way, zero shore time before adding a delay, home by 4 pm. With a one-hour unloading delay the latest departure moves from 10 to 9 am.
+- Two hours out and three back, one hour to load and one to wait for the tide. Home by 3 pm. Only 8 am works with the wait. Cancel the wait and compare the two last departures, 8 and 9 am. Hint by working backwards from home. A separate drawing shows a 10 am departure with an hour each way and a noon return.
 
 ## Sources and prerequisites
 
