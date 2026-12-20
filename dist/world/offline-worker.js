@@ -1,6 +1,6 @@
 /* Generated for dist/world by scripts/build-world-offline.mjs. */
 const generation = {
-  "fingerprint": "a0282f49f383553822e5908768e75c98a1f7bb8d732c9ccf54c1307a3259ff41",
+  "fingerprint": "81db35f44b4121d58fee6ff98fc44f8816ad80288e08cdde470d0986dc84d1f0",
   "assets": [
     [
       "../act-two-content.mjs",
@@ -1584,15 +1584,15 @@ const generation = {
     ],
     [
       "wind-bag.mjs",
-      "74213af963bb2228b2738ad2b0d0da0cf234107e1335196c5e7d4c65f709e0da"
+      "6252e71db1b83ada2d242179e3b0d7b1fbb504ad6912881de0bd80d48dc35512"
     ],
     [
       "wind-pennant.css",
-      "eb2c1a1fb3d219bf7bfe82abe6cce55e1e243f54b5f93e667f2b6bf868472525"
+      "20260f8b2461305f1c6c7de9fcf639a29348d5b853399cc41494349d7afb4f7e"
     ],
     [
       "wind-pennant.mjs",
-      "26fe5d3b75170d108a89ec3ab0d06e701cbd25017950003cce31bcf4dfb70386"
+      "c41a3c89b3efc19801c554ae2960edaefa6241b8dcb8737404a1a310969b6903"
     ],
     [
       "windows.css",

@@ -1,3 +1,4 @@
+import {raceLog, raceExample} from './wind-bag.mjs';
 import {tally} from './wind-bag-core.mjs';
 
 const names = {puff: 'Puff', gust: 'Gust'};
@@ -77,13 +78,20 @@ export function checkBag(root, invitation, prefs) {
   root.classList.add('pennant-news');
   root.innerHTML = `
     <p>“I wrote three headlines,” says Rabbit. “One of them can’t happen.”</p>
-    <p>In the old races Duckling won twice and Boat won twice. No ties. This spare bag has different tiles.</p>
+    <p>Old race log · ${raceLog} No ties.</p>
+    <p>Choose a spare bag. These are its four tiles, not the race log.</p>
+    <label><input type="checkbox" class="pennant-more"> More words</label>
+    <p class="pennant-extra">After every race, the tile goes back in the bag. A tile can come up twice. A tile can also stay at the bottom.</p>
     <div class="wb-row"></div>
     <p>Puff lets Duckling win. Breeze gives a tie. Gust lets Boat win.</p>
     <p>Pick every headline that could happen on the next draw.</p>
     <details><summary>Show me another bag</summary>
-    <p>A bag holds one Gust and one Puff. Boat or Duckling could win. With no Breeze, a tie is impossible.</p></details>`;
+    <p>${raceExample} With no Breeze in that bag, a tie is impossible.</p></details>`;
   const row = root.querySelector('.wb-row');
+  const more = root.querySelector('.pennant-more');
+  more.checked = prefs?.reading === 'longer' || prefs?.reading === 'original';
+  more.onchange = () => { root.querySelector('.pennant-extra').hidden = !more.checked; };
+  more.onchange();
   const example = root.querySelector('details');
   const cases = new Map();
   for (const key of keys) {
@@ -134,5 +142,5 @@ export function checkBag(root, invitation, prefs) {
     for (const [id, box] of cases) box.hidden = key !== id;
   }
   buttons(row, open);
-  open(cases.has(invitation) ? invitation : 'puff');
+  open(invitation);
 }

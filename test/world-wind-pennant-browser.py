@@ -33,7 +33,10 @@ def paper(page, key):
     title = news.locator(':scope > summary')
     expect(title).to_contain_text(f'Your {key.title()} pennant' if key else 'spare bag')
     title.press('Enter')
-    expect(news.locator('[data-bag]:visible')).to_have_attribute('data-bag', key or 'puff')
+    if key:
+        expect(news.locator('[data-bag]:visible')).to_have_attribute('data-bag', key)
+    else:
+        expect(news.locator('[data-bag]:visible, [data-pennant][aria-pressed=true]')).to_have_count(0)
     for choice, win, impossible in [('puff', 'duck', 'boat'), ('gust', 'boat', 'duck')]:
         news.locator(f'[data-pennant={choice}]').tap()
         case = news.locator('[data-bag]:visible')
@@ -48,6 +51,9 @@ def paper(page, key):
             case.locator(f'[data-finish={outcome}]').press('Enter')
         case.locator('[data-print]').tap()
         expect(case.get_by_role('status')).to_contain_text('Ready to print')
+    news.locator('.pennant-more').press('Space')
+    expect(news.locator('[data-bag]:visible')).to_have_attribute('data-bag', 'gust')
+    expect(news.locator('[data-bag=gust] [aria-pressed=true]')).to_have_count(2)
     news.locator('[data-pennant=puff]').tap()
     title.press('Enter')
     title.press('Enter')
@@ -108,9 +114,12 @@ def play(page, origin):
     farm['pick_farm'](other, 'Sunflower')
     page.bring_to_front()
     panel = dock(page)
-    panel.evaluate("""p => {
+    # Queue writes and retain the closing panel's callback to fire on another farm.
+    assert panel.evaluate("""p => {
+      window.latePick = p.querySelector('[data-pennant=puff]').onclick;
       for (const s of ['[data-pennant=puff]', '#pennant-remove', '[data-pennant=gust]', '#pennant-remove'])
         p.querySelector(s).click();
+      return document.querySelector('#choose-farm').disabled;
     }""")
     leave(page)
     cleared = saved(page)
@@ -124,8 +133,20 @@ def play(page, origin):
     assert json.loads(recovery)['progress']['worldMarks'] == {'windBag': 'puff'}
     other.close()
     page.bring_to_front()
-    farm['reload_farm'](page, 'Sunflower')
+    opening['choose'](page)
+    farm['pick_farm'](page, 'Bee')
+    page.evaluate('latePick()')
     assert saved(page) == cleared
+    opening['choose'](page)
+    tap(page, 'Start a new farm')
+    tap(page, 'Choose Moon')
+    tap(page, 'Create farm')
+    tap(page, 'Enter the valley')
+    page.evaluate('latePick()')
+    assert 'worldMarks' not in saved(page)['4']['progress']
+    paper(page, None)
+    farm['reload_farm'](page, 'Sunflower')
+    assert saved(page)['0'] == cleared['0']
     paper(page, None)
     market['reed']['valley']['import_copy'](page, copy, 'Snail')
     paper(page, 'gust')
