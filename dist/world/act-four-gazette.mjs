@@ -46,7 +46,7 @@ export function mountGazette({root, content, story, windBag, prefs = playPrefere
   get('photo').src = new URL('./art/archive-paris-1910-ph8646.jpg', import.meta.url);
   mountCaption(get('photo-desk'), story?.reading);
   study(root, 'wind-log', 'Check the race report', node => mountWind(node, prefs, true));
-  study(root, 'pennant-news', pennantTitle(windBag), node => checkBag(node, windBag, prefs));
+  study(root, 'pennant-news', pennantTitle(windBag), node => checkBag(node, windBag));
   study(root, 'bridge-test', 'Test Pip’s bridge sketch', node => mountDeck(node, prefs));
   study(root, 'lantern-time', 'Which boat took the lanterns?', node => mountLantern(node, prefs));
   const chosen = new Set();

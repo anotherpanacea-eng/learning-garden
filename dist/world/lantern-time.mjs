@@ -98,7 +98,7 @@ function edition(parent, key) {
   const record = choices ? cover(pane, counts ? 'chart' : 'log') : pane;
   add(record, 'p', counts ? 'Mark the checked zero and the missing check. A dash means nobody looked.' :
     !choices ? 'Tap the mark for the bell.' :
-    'All departures through noon. Times are exact. Pick two marks that back your line. If the log ends too soon, use the bell and the last boat.');
+    'All departures through noon. Times are exact. Pick two marks that back your line.');
   const strip = add(record, 'div', '', 'lt-strip');
   for (const [id, value] of Object.entries(times || counts)) {
     const card = button(strip, '', () => {

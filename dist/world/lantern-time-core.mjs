@@ -40,7 +40,8 @@ export function reviewEdition(key, phrase, marks, choice) {
   if (!selected.has('bell')) return {hint: 'Mark the bell. The report counts from that sound.'};
   if (selected.size !== 2 || !selected.has(evidence)) {
     const other = boats.find(boat => selected.has(boat) && boat !== evidence);
-    if (!other) return {hint: 'Pair the bell with one boat. If both sailed earlier, mark the last one.'};
+    if (!other) return {hint: sailing ? 'Pair the bell with one boat. Which left after the bell?' :
+      'Both sailed earlier. Mark the last sailing and the bell.'};
     if (!sailing) return {hint: 'One more boat sailed before the bell. Pair the last sailing with the bell.'};
     return {hint: times[other] === times.bell
       ? 'Those stamps show the same time. Which stamp comes later?'

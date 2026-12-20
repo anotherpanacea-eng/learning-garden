@@ -88,6 +88,12 @@ def play(page, origin):
     tap(page, 'Leave it')
     assert farm['get_farms'](page) == before
 
+    # Revisit within this session before switching farms. The old drawing must be gone.
+    page.locator('#boats-open').tap()
+    expect(fold).to_have_count(1)
+    fold.locator(':scope > summary').tap()
+    expect(case.locator('[role=status]')).to_be_empty()
+    tap(page, 'Leave it')
     farm['reload_farm'](page, 'Bee')
     market['ferry'](page)
     market['visit'](page)

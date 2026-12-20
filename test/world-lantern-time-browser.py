@@ -9,13 +9,14 @@ plans = runpy.run_path(str(Path(__file__).with_name('world-plan-ahead-browser.py
 first, farm, tap = (plans[k] for k in ('first', 'farm', 'tap'))
 
 
-def open_table(page):
+def open_table(page, start_label=False):
     tap(page, 'Open valley map')
     if page.locator('#valley').get_attribute('data-view') != 'map':
         tap(page, 'Map')
     tap(page, 'Travel to Paris archive')
     page.locator('#a4-open-gazette').tap()
-    page.locator('[data-a4-strip=boats]').tap()
+    if start_label:
+        page.locator('[data-a4-strip=boats]').tap()
     table = page.locator('#lantern-time')
     table.locator(':scope > summary').press('Enter')
     expect(table.locator('.lt-edition:visible')).to_have_count(1)
@@ -45,7 +46,7 @@ def play(page, origin):
     page.context.set_offline(True)
     farm['reload_farm'](page, 'Sunflower')
     before = first['records'](page)
-    table = open_table(page)
+    table = open_table(page, start_label=True)
     expect(table.locator('[data-edition=stamp]')).to_be_visible()
     case = table.locator('.lt-edition:visible')
     for width, height in [(820, 1180), (568, 320), (320, 568)]:

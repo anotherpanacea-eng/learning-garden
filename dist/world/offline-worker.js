@@ -1,6 +1,6 @@
 /* Generated for dist/world by scripts/build-world-offline.mjs. */
 const generation = {
-  "fingerprint": "81db35f44b4121d58fee6ff98fc44f8816ad80288e08cdde470d0986dc84d1f0",
+  "fingerprint": "c610a410d216503f927d5453088871280258c06ab757b23d964e807864d4a7d1",
   "assets": [
     [
       "../act-two-content.mjs",
@@ -60,7 +60,7 @@ const generation = {
     ],
     [
       "act-four-gazette.mjs",
-      "89e830a90d033d7011a041d6ba550a867c433ae7caf89c396b87580f4b20ea32"
+      "5843f9f5172ed22cb399c869a1417260e7abf73a533bf86b7500830634be0453"
     ],
     [
       "act-four-meeting.css",
@@ -932,7 +932,7 @@ const generation = {
     ],
     [
       "lantern-time-core.mjs",
-      "bae6ba9d018487a80436320dfa817578b75137190e671bada872c6453e943784"
+      "f754011bcb344df93b5a46aa31a37a3ed2c82a68f3e11ced007ecedf2fe1e545"
     ],
     [
       "lantern-time.css",
@@ -940,7 +940,7 @@ const generation = {
     ],
     [
       "lantern-time.mjs",
-      "299bc88a70416055a2440ee02123cfce96b3008a487896a9a582201384506adb"
+      "e5442b04a7cfc32a6e31626b6ab994538dbf6afe02afe12ea2855c526ab6c4ad"
     ],
     [
       "last-crate-core.mjs",
@@ -1588,11 +1588,11 @@ const generation = {
     ],
     [
       "wind-pennant.css",
-      "20260f8b2461305f1c6c7de9fcf639a29348d5b853399cc41494349d7afb4f7e"
+      "d42a3ea8a2f4506ebb3f45613fdad71e196321cfb84375efa28399242236fcc9"
     ],
     [
       "wind-pennant.mjs",
-      "c41a3c89b3efc19801c554ae2960edaefa6241b8dcb8737404a1a310969b6903"
+      "16ac37bbab58c3d760c84d4e9dd5e58f6d2b31924750729c48a746bcd92d03c1"
     ],
     [
       "windows.css",

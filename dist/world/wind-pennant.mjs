@@ -74,24 +74,18 @@ export function pennantTitle(key) {
   return keys.includes(key) ? 'Your ' + names[key] + ' pennant · Check Rabbit’s bag' : 'Check Rabbit’s spare bag';
 }
 
-export function checkBag(root, invitation, prefs) {
+export function checkBag(root, invitation) {
   root.classList.add('pennant-news');
   root.innerHTML = `
     <p>“I wrote three headlines,” says Rabbit. “One of them can’t happen.”</p>
     <p>Old race log · ${raceLog} No ties.</p>
     <p>Choose a spare bag. These are its four tiles, not the race log.</p>
-    <label><input type="checkbox" class="pennant-more"> More words</label>
-    <p class="pennant-extra">After every race, the tile goes back in the bag. A tile can come up twice. A tile can also stay at the bottom.</p>
     <div class="wb-row"></div>
     <p>Puff lets Duckling win. Breeze gives a tie. Gust lets Boat win.</p>
     <p>Pick every headline that could happen on the next draw.</p>
     <details><summary>Show me another bag</summary>
     <p>${raceExample} With no Breeze in that bag, a tie is impossible.</p></details>`;
   const row = root.querySelector('.wb-row');
-  const more = root.querySelector('.pennant-more');
-  more.checked = prefs?.reading === 'longer' || prefs?.reading === 'original';
-  more.onchange = () => { root.querySelector('.pennant-extra').hidden = !more.checked; };
-  more.onchange();
   const example = root.querySelector('details');
   const cases = new Map();
   for (const key of keys) {
