@@ -10,7 +10,7 @@ At Learning Garden `81feb300`, each of the twelve candidates below has `fit = 0`
 
 Follow specs 49 §§5 and 8, 120, 666 §2 and 696. The act names the story invitation. The code names a reasoning family in `docs/six-act-strands.md`. Offer the first move, the full problem and the harder variation directly. Keep math and reading choices independent. Keep evidence and ambiguity intact when shortening text. Give every image a labeled equivalent, every sound a written cue and every drag a tap and keyboard path. Check at 320 px, muted, offline, in reduced motion and temporary play. No deadlines, microphone, learner profile or automatic judgment of an explanation. Help opens a separate example one move at a time. Closing it restores the exact draft and focus.
 
-Teach the listed hard links in order on a spare example before relying on them. Keep the visit open even if that support is skipped. Each transfer has a supplied case if the earlier visit never happened. **Later** describes a possible fifth test after separate persistence review. A player could choose to leave a fictional object. A subsequent visit would have to show its effect after sleep and offline reload. Keep all trial work visit-only, including any words the player writes.
+Teach the listed hard links in order on a spare example before relying on them. Keep the visit open even if that support is skipped. Each transfer has a supplied case if the earlier visit never happened. **Later** describes a possible fifth test after separate persistence review. A player could choose to leave a fictional object. A subsequent visit would have to show its effect after sleep and offline reload. Keep all trial work visit-only, including any words the player writes. Apply spec 702 discard and privacy checks to every free-text surface, including tags and verse. Offer prewritten tiles for the first digital trials. An unrecorded spoken option can support rehearsal. A silent response never demonstrates spoken language, listening or pronunciation. No scored equivalence.
 
 ## First table trials
 
@@ -24,7 +24,7 @@ Act II, Story Loft. Reuse the stage in `loft-stage.mjs`. Instead of sequencing a
 
 ### 2 · Reading · Which boat took the lanterns?
 
-**E3-IV · Interpreting visual information in texts · `mt_KbCCmLmxYN` · `w09-e1.json`.** First pair the object named by a sentence with its picture, then point out what the picture alone adds, covering the entry move for Pictures and Text Working Together `mt_OlhMP7ShFT`.
+**E3-IV · Interpreting visual information in texts · `mt_KbCCmLmxYN` · `w09-e1.json`.** On a spare seed packet, first pair the object named by a sentence with its picture, then point out what the picture alone adds, covering the entry move for Pictures and Text Working Together `mt_OlhMP7ShFT`.
 
 Act IV, Gazette. Extend `headline.mjs` beyond a single photo caption. The report says the lanterns left on the first boat after the bell. A strip shows the reed boat at 9, the bell at 10 and the apple boat at 11. Cover each source in turn. Match the bell to its mark, then underline the words and point to the two events needed to identify the apple boat. The first boat of the day is a tempting mistake. Move the bell beyond both boats. “We need another sailing time” now earns a blank line in the article.
 
@@ -40,17 +40,17 @@ Act III, outfitting a stall. The ribbon box plays patterns and the ferry compare
 
 ### 4 · Computing · Turn over the front page
 
-**C1-III · Recommendation Systems and Filter Bubbles · `mt_EedcpioR0v` · `c1-w3-1.json`.** Compare a hand-sorted tray with a computer reading a card, Computers in Everyday Life `mt_XbGfVhfiUz`. Run a short ordered rule, Step-by-Step Instructions `mt__p5n8z5soJ`. Distinguish the recorded first opening from what it can tell us, Data and Information for Computers `mt_kH1DzOPsXG`.
+**C1-III · Recommendation Systems and Filter Bubbles · `mt_EedcpioR0v` · `c1-w3-1.json`.** On a spare sorting bench, compare a hand-sorted tray with a computer reading a card, Computers in Everyday Life `mt_XbGfVhfiUz`. Run a short ordered rule, Step-by-Step Instructions `mt__p5n8z5soJ`. Distinguish a recorded card scan from what it can tell us about the sorter’s aim, Data and Information for Computers `mt_kH1DzOPsXG`.
 
-Act IV, Gazette. Use spec 691 C1-E4’s two accounts and fictional reader weeks beside `act-four-gazette.mjs`. Step through Bramble opening the miller first. The practice board repeats that account. Turn it over to find the librarian still in print. Reverse the initial opening for another reader. A missing headline can mean the board hid it. It says nothing about whether anyone agreed. Try two readers starting with the same story for different reasons.
+Act IV, Gazette. Use spec 691 C1-E4’s two accounts and fictional reader weeks beside `act-four-gazette.mjs`. Step through Bramble opening the miller first. The practice board repeats that account. Turn it over to find the librarian still in print. Reverse the initial opening for another reader. A missing headline can mean the board hid it. It says nothing about whether anyone agreed. Beyond 691, give the player two readers starting with the same story for different reasons. Predict what each sees. Swap the first opening on one board only, rerun the week and test whether the boards respond to reasons or just openings.
 
-**Help.** Look under the first card. Pip traces Rowan’s week on another board. **Transfer.** Switch to showing both accounts, then check whether a reader can find a competing account without deciding who is right. **Later.** Offer the existing proposed two-story pin and Léon’s fresh week. No observations of actual players.
+**Help.** Look under the first card. Pip traces Rowan’s week on another board. **Transfer.** At the bookstall, a rack repeats the first genre sampled. Choose one slot to rotate and use two sample weeks to check whether a reader can now find another genre. **Later.** Offer the existing proposed two-story pin and Léon’s fresh week. No observations of actual players.
 
 ## Second table trials
 
 ### 5 · Science · Pip’s sliding scenery
 
-**S6-II · Friction & Surfaces · `mt_-p_xp4hMvh` · `s6-forces-1.json`.** On a model sled push away and pull back, Pushes & Pulls `mt_B3W5EfimJw`. Label the direction of motion and the opposing rub, Forces Vocabulary `mt_GBY8enpzO0`.
+**S6-II · Friction & Surfaces · `mt_-p_xp4hMvh` · `s6-forces-1.json`.** On a spare model sled push away and pull back, Pushes & Pulls `mt_B3W5EfimJw`. Label the direction of motion and the opposing rub, Forces Vocabulary `mt_GBY8enpzO0`.
 
 Act II, moving the Story Loft moon. Reuse the stage and add a toy runway. Pick a finish line, predict which sample will stop the moon nearby, then release the same sled from the same ramp mark onto each surface. In this model it slides 2, 4 or 6 tiles before stopping. Compare only the level run after the ramp. Reveal that more friction slows the moving sled sooner here. Let the child reject Pip’s longer run when he also changed the release mark. A short slide is ideal for a close entrance.
 
@@ -68,13 +68,13 @@ Act II, Mira’s rehearsal. Read “Scritch. Scritch. The floorboards tickled Pi
 
 **E4-I · Writing opinions · `mt_91f1XFvGZq` · `w09-e4.json`.** Name plan, draft and revision, Writing Process Vocabulary `mt_o8ciHks8t2`. Join a subject and action, Building sentences `mt_N8CpN1EJrP`. With those two supports, rehearse the sentence before composing it, Saying Sentences Before Writing Them `mt_PJyCGJz5Hv`.
 
-Act IV, before the town meeting. Study the private draft and reread controls in `proof-desk.mjs`. Use paper for the first trial. Any typed option needs the privacy review in spec 702. Pick a bench by the queue or beside the stage. Draw, dictate to a companion or write the request. Add a reason a tired visitor could use. “By the queue because the queue is there” leaves the visitor’s problem untouched. A stage seat can also work if the visitor can see when the line moves. Revise for someone who needs a clear path through town.
+Act IV, before the town meeting. Study the private draft and reread controls in `proof-desk.mjs`. Use paper for the first trial. On screen pair a place tile with a reason, change the visitor, then replace just one tile to revise the request. Tile assembly alone gives no evidence of oral rehearsal or independent composition. Any typed option needs the privacy review in spec 702. Pick a bench by the queue or beside the stage. Draw, dictate to a companion or write the request. Add a reason a tired visitor could use. “By the queue because the queue is there” leaves the visitor’s problem untouched. A stage seat can also work if the visitor can see when the line moves. Revise for someone who needs a clear path through town.
 
 **Help.** Who benefits? On another sheet Lucie moves a lamp so late readers can see the sign. **Transfer.** Recommend one of two books for a performer who has only a short interval. **Later.** Leave only a bench token. An actor comes to sit there with an enormous costume.
 
 ### 8 · Computing · Two boxes, one beep
 
-**C1-I · AI in Daily Life · `mt_AzTrT5ySCx` · `clockwork.json`.** Locate input and output on a pretend reader and its paper counterpart, Computers in Everyday Life `mt_XbGfVhfiUz`. Distinguish a fixed response from a device using additional information, Smart Versus Not-Smart Devices `mt_WRRv1ABECC`. The word “smart” alone settles nothing.
+**C1-I · AI in Daily Life · `mt_AzTrT5ySCx` · `clockwork.json`.** Locate input and output on a pretend reader and its paper counterpart, Computers in Everyday Life `mt_XbGfVhfiUz`. Compare a timer with a light that also responds to daylight, Smart Versus Not-Smart Devices `mt_WRRv1ABECC`. Both can use written rules. Now compare a written lookup with a prediction fitted to examples. Both take input. What matters is how their rules were made.
 
 Act II, Bobbin’s bench. Extend `seed-owl-core.mjs` from sorting seeds to inspecting everyday tools. Two pretend spelling helpers beep at the same word. Turn over one instruction strip showing an exact lookup and one showing a predictor trained on example sentences. Match each explanation to its mechanism. Hide the strips and offer a third beep. Withhold judgment even if the suggestion looks clever. Ask which evidence would resolve it. A fixed lookup can give the better suggestion.
 
@@ -84,9 +84,9 @@ Act II, Bobbin’s bench. Extend `seed-owl-core.mjs` from sorting seeds to inspe
 
 ### 9 · Writing · The borrowed rhyme
 
-**E4-II · Writing Poetry · `mt_YNe6siFTFq` · `w09-e4.json`.** Pair “coat” with “boat” by the ending sound and compare “cart”, Rhyming words `mt_4GiE83rJF_`. Welcome different pronunciations.
+**E4-II · Writing Poetry · `mt_YNe6siFTFq` · `w09-e4.json`.** Pair “coat” with “boat” by the ending sound and compare “cart”, Rhyming words `mt_4GiE83rJF_`. Check the rhyme choices across accents before a trial. Welcome different pronunciations.
 
-Act II, Story Loft. Mira needs a marching verse for ducks. Use paper or an unrecorded performance for the trial. Echo a phrase on each step, then write or dictate a second line and rehearse it at a walking pace. Try “One wet duck in a very dry hat.” A rhyme can jam the march if the line has too many beats for the chosen steps. Repeating “one wet duck” without a rhyme can keep the procession together. Let the author choose and revise. Offer silent beat tiles and a covered-line memory rehearsal.
+Act II, Story Loft. Mira needs a marching verse for ducks. Use paper or an unrecorded performance for the trial. Echo a phrase on each step, then write or dictate a second line and rehearse it at a walking pace. Try “One wet duck in a very dry hat.” A rhyme can jam the march if the line has too many beats for the chosen steps. Repeating “one wet duck” without a rhyme can keep the procession together. Let the author choose and revise. On screen lay printed phrase tiles across four footprints. Move a word or add a rest. Step the ducks forward to see where each stress falls and try a different ending. Offer a covered-line memory rehearsal. A silent beat pattern alone gives no evidence of rhyme by ear.
 
 **Help.** Tap the stressed words. Mira marks the beats of “Boots by the door, boots on the floor” separately. **Transfer.** Rework the procession into a quiet farewell for one duck. **Later.** Leave a printed rhythm pattern only. The next flock arrives marching in threes.
 
@@ -94,7 +94,7 @@ Act II, Story Loft. Mira needs a marching verse for ducks. Use paper or an unrec
 
 **S6-III · Reading and drawing circuit diagrams · `mt_loYPGHJ8lm` · `s6-energy-2.json`.** No pinned hard prerequisites. Show a model switch opening and closing a path before asking for any diagram.
 
-Act III, lighting the quay. Adapt the Library’s spec 98 two-contact lantern model for Wick’s paper plan. Match a cell, lamp, switch and wires to standard symbols. Draw the connections by joining labeled terminals. Trace one continuous path through the lamp and back to the other cell terminal and predict whether the lamp lights. A neat rectangle with a gap fails. A bent path through both lamp contacts works. For the harder case, compare a rotated drawing with a tidy plan whose two leads meet the same lamp contact. Restrict the simulation to validated diagrams and keep it entirely on screen.
+Act III, lighting the quay. Adapt the Library’s spec 98 two-contact lantern model for Wick’s paper plan. Match a cell, lamp, switch and wires to standard symbols. Draw the connections by joining labeled terminals. Trace one continuous path through the lamp and back to the other cell terminal and predict whether the lamp lights. A neat rectangle with a gap fails. A bent path through both lamp contacts works. For the harder case, compare a rotated drawing with a tidy plan whose return wire stops one mark short. Accept drafts with gaps. Highlight any path that bypasses the lamp and ask for revision without running it. Show light only on reviewed closed paths through both lamp contacts. Keep the activity entirely on screen.
 
 **Help.** Follow one line to its actual endpoint. Wick traces a separate open switch and completes the loop. **Transfer.** Build the matching pretend lantern from a stranger’s diagram, then mark the broken connection on paper. **Later.** Leave a symbol key. A second lantern arrives drawn in an unfamiliar orientation. Require diagram and model review before a trial.
 
@@ -108,7 +108,7 @@ Act III, Lucie’s bookstall. Reuse the magnifier in `bookstall.mjs` with a sour
 
 ### 12 · History · Two plans for one hill
 
-**H2-V · Castle Design Through the Ages · `mt_doVAdMqfJg` · `h2-w3-4.json`.** First teach What Is a Castle? `mt_oN7fI4d_kU` through the two routes above, with a supplied gate-and-kitchen example if skipped.
+**H2-V · Castle Design Through the Ages · `mt_doVAdMqfJg` · `h2-w3-4.json`.** First teach What Is a Castle? `mt_oN7fI4d_kU` on a separate, supplied gate-and-kitchen example regardless of whether the earlier trial was visited.
 
 Act V, preparing an exhibit for the travelling show. Overlay two independently dated phases of one site. Match a surviving feature, trace one change to an approach and use dated evidence to order the plans. Stone alone cannot date a wall. A building can be new to one plan while an older wall remains. Compare the space available for daily work as well as defense. Test a proposed explanation against a source that leaves the builder’s intention uncertain.
 
