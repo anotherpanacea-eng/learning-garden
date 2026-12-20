@@ -75,9 +75,10 @@ function bun(root, second) {
   add(root, 'p', second
     ? 'A box costs 8¢. Pip pays 20¢. The baker hands him three nickels. Can you make the change two ways?'
     : 'A bun costs 6¢. Pip pays 10¢. The baker hands him three pennies. Can you fix his change?');
-  add(root, 'p', 'A penny is 1¢. A nickel is 5¢. How much did Pip get back?');
+  add(root, 'p', 'A penny is 1¢. A nickel is 5¢. Did Pip get the right change?');
   add(root, 'p', 'Count on from the price to what Pip paid. Compare that gap with the coins in his paw.', 'pa-words');
   add(root, 'p', second ? '5¢   5¢   5¢' : '1¢   1¢   1¢', 'pa-picture');
+  add(root, 'p', order.price + '¢ + ? = ' + order.paid + '¢', 'pa-work');
   const prediction = add(root, 'div');
   const reply = add(root, 'p');
   const dish = add(root, 'div');
@@ -112,17 +113,21 @@ function bun(root, second) {
     coins.textContent = 'Pennies ' + marks(p()) + ' · Nickels ' + marks(n(), '⬟');
   };
   dish.onchange();
-  help(root, 'Try trading five pennies for one nickel.', 'A roll costs 3¢. Pay 5¢. Count up from 3¢ with two pennies. 4¢, 5¢.');
+  help(root, second ? 'Try trading one nickel for five pennies.' : 'Count up from 6¢. Would a 5¢ nickel take you past 10¢?', 'A roll costs 3¢. Pay 5¢. Count up from 3¢ with two pennies. 4¢, 5¢.');
 }
 
 function boats(root, second) {
   const s = SAILINGS[Number(second)];
   add(root, 'p', 'Dot needs at least ' + s.goal + ' reed bundles. Keep 3 of 12 baskets for supper. Spend as few of the other 9 as you can.');
-  add(root, 'p', 'Each sailing starts with a fresh load. A lot is one whole trade. You can mix lots or bring back extra reeds.', 'pa-words');
+  add(root, 'p', 'Start fresh each time. A lot is one trade. You can mix boats and take extra reeds.');
+  add(root, 'p', 'Count the bundles from both boats together. How many baskets are left?', 'pa-words');
+  add(root, 'p', '12 − 3 = 9. Can you spend less? Try A and B together. ' +
+    s.costA + ' + ' + s.costB + ' = ? baskets.', 'pa-work');
   const rows = add(root, 'div');
   function boat(name, cost, load) {
     const label = name.toUpperCase() + ' · ' + cost + ' baskets for ' + load + (load === 1 ? ' bundle' : ' bundles');
-    const lots = count(rows, name, label + ' per lot. Lots', 0, 5);
+    add(rows, 'p', label + '.');
+    const lots = count(rows, name, 'Lots from boat ' + name.toUpperCase(), 0, 5);
     add(rows, 'p', marks(cost) + ' → ' + marks(load, '▥'), 'pa-picture');
     return lots;
   }
@@ -142,11 +147,13 @@ function boats(root, second) {
 }
 
 function trays(root, second) {
-  add(root, 'p', '“Reeds always spill less,” says Pip. Each tray holds 8 drops. Bare soil can take up to 3 new drops, reeds up to 6.');
+  add(root, 'p', '“Reeds always spill less,” says Pip. Each toy tray holds 8 drops. Bare soil can take up to 3 new drops, reeds up to 6.');
   add(root, 'p', 'Both start with 2, add 5 · bare spills 2, reeds 0. Both start with 7, add 6 · both spill 5.');
   add(root, 'p', second ? 'Add 6 drops to each. Find a fair tie. What’s the lowest start that still ties?' :
     'Try your own fair test. Change only the cover. Which tray will spill more?');
-  add(root, 'p', 'A drop needs an empty space. The start tells you how many spaces are already full. These are toy trays.', 'pa-words');
+  add(root, 'p', 'A drop needs an empty space. Count how many spaces are still empty.', 'pa-words');
+  add(root, 'p', 'Start means drops already in the tray.');
+  add(root, 'p', '8 − start = empty spaces. Rain − new drops kept = spill. Try 8 − 2 = ?', 'pa-work');
   const rows = add(root, 'div', '', 'wb-row');
   function tray(key, label, initial) {
     const field = add(rows, 'fieldset');
@@ -187,8 +194,10 @@ const hour = n => (n % 12 || 12) + (n < 12 ? ' am' : ' pm');
 function clock(root, second) {
   add(root, 'p', second ? 'Home by 3 pm. Allow 2 hours out, 1 to load and 3 back. Try with and without an hour for the tide.' :
     'Home by 4 pm. Allow 3 hours out and 3 back. Try with and without an hour to unload.');
-  add(root, 'p', 'Find the latest start each way.');
-  add(root, 'p', 'Leave on the hour. Time on shore comes between the two trips. Getting home right on the hour counts.', 'pa-words');
+  add(root, 'p', 'Leave on the hour. Find the latest start each way. Getting home right on time counts.');
+  add(root, 'p', 'Count time on shore between the two trips. Try moving your start one hour at a time.', 'pa-words');
+  add(root, 'p', second ? 'With the wait, allow 2 + 1 + 1 + 3 = ? hours.' :
+    'Without unloading, allow 3 + 3 = ? hours.', 'pa-work');
   const inputs = add(root, 'div', '', 'wb-row');
   const start = count(inputs, 'start', 'Set off', 12, 12, 8, hour);
   const delay = toggle(inputs, second ? 'Wait for tide · 1 hour' : 'Unload · 1 hour', second);
@@ -241,6 +250,7 @@ export function mountPlan(parent, kind, prefs) {
       box.onchange();
     }
     option('pictures', 'Pictures', prefs?.math === 'pictures');
+    option('work', 'Work it out', prefs?.math === 'work');
     option('words', 'More words', prefs?.reading !== 'short');
     const rounds = [first, second].map((name, i) => {
       const tab = button(cases, name, () => show(i));

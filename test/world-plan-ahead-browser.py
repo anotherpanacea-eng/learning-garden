@@ -176,6 +176,22 @@ def challenge(box, play):
 def play(page, origin):
     farm['begin'](page, origin)
     farm['explore'](page)
+    # Leaving a song for a study must stop its pending notes, even before muting.
+    song = runpy.run_path(str(Path(__file__).with_name('world-storm-song-browser.py')))
+    ember = song['open_song'](page)['ember']
+    ember.tap()
+    page.wait_for_function('heard.length > 0')
+    page.locator('#sound-paths-open').tap()
+    expect(page.locator('#workshop .sp-lab')).to_be_visible()
+    assert 0 < len(page.evaluate('heard.splice(0)')) < 5
+    page.wait_for_timeout(1600)  # Allow the other four beats to sound if still scheduled.
+    assert not page.evaluate('heard')
+    page.keyboard.press('Escape')
+    expect(page.locator('#sound-paths-open')).to_be_focused()
+    ember.tap()
+    song['heard'](page, song['EXAMPLE'])
+    page.keyboard.press('Escape')
+    first['back_to_path'](page)
     if page.locator('#mute-world').get_attribute('aria-pressed') != 'true':
         page.locator('#mute-world').tap()
     farm['panel'](page)
@@ -183,6 +199,7 @@ def play(page, origin):
     tap(page, 'Close grown-up panel')
     seed(page, 'Sunflower', 'plan')
     seed(page, 'Bee', 'pictures')
+    seed(page, 'Snail', 'work')
     page.context.set_offline(True)
     farm['reload_farm'](page, 'Sunflower')
     expect(page.locator('#mute-world')).to_have_attribute('aria-pressed', 'true')
@@ -208,6 +225,22 @@ def play(page, origin):
         leave(page, name)
     assert first['records'](page) == records
 
+    six['opening']['choose'](page)
+    farm['pick_farm'](page, 'Snail')
+    for name in stops:
+        box = visit(page, name)
+        expect(box).to_have_js_property('open', False)
+        box.locator(':scope > summary').tap()
+        expect(box.locator('[data-option=work]')).to_be_checked()
+        for i in (0, 1):
+            if i:
+                box.locator('[data-case="1"]').tap()
+            written = active(box, i).locator('.pa-work')
+            expect(written).to_be_visible()
+            expect(written).to_contain_text('?')
+        leave(page, name)
+    assert first['records'](page) == records
+
 
 if __name__ == '__main__':
     chrome = os.environ.get('CHROME_PATH')
@@ -220,4 +253,4 @@ if __name__ == '__main__':
             page.on('pageerror', lambda error: errors.append(str(error)))
             play(page, f'http://127.0.0.1:{server.server_port}')
             assert not errors, errors
-    print('Plan ahead passed offline at 320 px on two isolated farms.')
+    print('Plan ahead passed offline at 320 px on three isolated farms.')

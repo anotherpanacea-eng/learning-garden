@@ -1,3 +1,4 @@
+dialog .pa:not(.pa-work-on) .pa-work,
 dialog .pa:not(.pa-pictures-on) .pa-picture,
 dialog .pa:not(.pa-words-on) .pa-words,
 dialog .pa [hidden] { display:none }
@@ -13,3 +14,4 @@ dialog .pa .pa-picture {
 }
 dialog .pa .wb-row { margin-block:.45rem }
 dialog .pa [data-round] { border-top:1px solid #bf9862 }
+dialog .pa .pa-work { background:#fffdf4; color:#144d46; padding:.5rem; font-weight:bold }
