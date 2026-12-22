@@ -1,9 +1,9 @@
 Seat: codex
 Order id: SLICE-BUILD-scenery-codex
 Kit pin / spec pin / base commit: f9d2d7ed91fbbf33bf532924792d8ea364e5e38c / 8038d26f7ef7c9ca60d3e92d4e7cccd49ce54b00 / 008737a16812fa5160883cc2ea02e9aca8c3302a
-Head commit: 5b3c1a115b27248fa56f58fbafe1f93d8e06e458 (implementation, branched from kit). The next commit adds only this record.
-Started / finished (UTC), and wall-clock minutes spent: 2026-12-22 14:32 / 14:45, 13 minutes through build and initial checks. Final verification follows this record.
-Shared journey: pass
+Head commit: 5d2442f30a0b74f5dad06d5e08020ed7a6d7634e (implementation, branched from kit). The next commit updates only this record.
+Started / finished (UTC), and wall-clock minutes spent: 2026-12-22 14:32 / 14:46, 14 minutes through build and initial checks. Final verification follows this record.
+Shared journey: pass. A repeat at 57e2b320 missed the mill release button at line 155. The fold now mounts after the slider takes initial focus.
 Own browser test: test/world-sliding-scenery-browser.py pass
 Costume-rack browser, mill browser, run-checks.mjs: pass, pass, pass
 Chromium headless shell ran with --single-process --no-zygote because the sandbox denied multiprocess startup.
@@ -20,7 +20,7 @@ Files added or changed (git diff --stat against the kit pin, through the impleme
  scripts/build-world-offline.mjs       |   1 +
  test/world-sliding-scenery-browser.py | 166 ++++++++++++++
  test/world-sliding-scenery-checks.mjs |  30 +++
- 10 files changed, 691 insertions(+), 4 deletions(-)
+ 10 files changed, 692 insertions(+), 4 deletions(-)
 ```
 
 Places where spec 707, the hook contract or the journey were unclear, and what you did:
