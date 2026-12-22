@@ -1,6 +1,6 @@
 /* Generated for dist/world by scripts/build-world-offline.mjs. */
 const generation = {
-  "fingerprint": "60e6ccfdbb486d039e91640e9c378fdd043295b2a48cd9f143ad97ab05c11731",
+  "fingerprint": "906202b00cc1ab6fefbc0e99e997d5655c4653db876fee72c9cecb50f49f4c2a",
   "assets": [
     [
       "../act-two-content.mjs",
@@ -1024,7 +1024,7 @@ const generation = {
     ],
     [
       "mill.mjs",
-      "4bac44ddcf172e1df3bf47d071d5667a81c6eaa37ac87fd4d994a3784a1631d8"
+      "9b6378c70ceeab0e7d833f2a0cd101e1e9515498f4fd2a877ff2fe53e2a6bdc8"
     ],
     [
       "missing-date-core.mjs",
@@ -1420,7 +1420,7 @@ const generation = {
     ],
     [
       "sliding-scenery.css",
-      "57b251cbc32719c64377e4fa235197b732451ea986144911a5deaf9274328bc3"
+      "0005104663ad529fda67f28b620ed8dbee79fd98960584ac80c66017a853bce5"
     ],
     [
       "sliding-scenery.mjs",

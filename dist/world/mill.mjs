@@ -257,7 +257,10 @@ export function attachMill(round, farms, refresh, audio) {
     byId('mill-ask').textContent = 'Brook mill';
     hear.hidden = true;
     crate?.remove();
-    crate = study(dialog, 'stop-the-crate', 'Stop the crate', root => mountCrate(root, farms.preferences));
+    // The closed fold rides in the heading row, so the plank job keeps its fit.
+    crate = study(dialog.querySelector('.dialog-heading'), 'stop-the-crate', 'Stop the crate',
+      root => mountCrate(root, farms.preferences));
+    hear.before(crate);
     dialog.showModal();
     audio.playSound(380);
     try {
