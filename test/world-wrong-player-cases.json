@@ -20,7 +20,7 @@
     {
       "id": "dispatch-headline",
       "place": "Act V, Paris archive, Gazette dispatch",
-      "source": "spec 691 dispatch draft",
+      "source": "spec 697 Gazette correction",
       "mistakes": [
         {"id": "flips-report", "strategy": "Prints 'no reeds' as a plain fact when the keeper's note says reeds reached past the post.", "cue": "opposite"},
         {"id": "adds-no-to-source", "strategy": "Credits the keeper with a 'no' the keeper never wrote.", "cue": "word “no”"},
@@ -88,7 +88,7 @@
     {
       "id": "jug-flask",
       "place": "Act I, Farm, Pip's jug (Plan ahead)",
-      "source": "spec 679 jug flask trip",
+      "source": "spec 696 jug flask trip",
       "mistakes": [
         {"id": "jug-alone", "strategy": "Pours 450 mL and 200 mL into the 600 mL jug with no flask.", "cue": "50 mL spill"},
         {"id": "biggest-flask", "strategy": "Takes the biggest flask to be safe.", "cue": "to spare"},
@@ -99,10 +99,10 @@
     {
       "id": "jug-compare",
       "place": "Act I, Farm, Pip's jug (Compare)",
-      "source": "spec 679 jug compare, PR 728",
+      "source": "spec 679a jug compare, PR 732",
       "mistakes": [
-        {"id": "more-marks-higher", "strategy": "Says two of Baker's quarter marks stand higher than Barn's one half mark, counting marks.", "cue": "two of them make one"},
-        {"id": "fewer-marks-lower", "strategy": "Says Baker's two marks stand lower because a quarter is a small piece.", "cue": "two of them make one"}
+        {"id": "more-marks-higher", "prediction": "higher", "strategy": "Says two of Baker's quarter marks stand higher than Barn's one half mark, counting marks.", "cue": "two of them make one"},
+        {"id": "fewer-marks-lower", "prediction": "lower", "strategy": "Says Baker's two marks stand lower because a quarter is a small piece.", "cue": "two of them make one"}
       ],
       "valid": {"cue": "Just as you said"}
     },

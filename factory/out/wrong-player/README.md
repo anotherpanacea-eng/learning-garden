@@ -4,7 +4,9 @@
 
 ## Result
 
-All 33 mistakes passed the cue and distinct wording checks on this revision.
+All 33 mistakes passed the cue and distinct wording checks on this revision. Pip’s jug also checks that the reply repeats the child’s actual prediction. Reversing “higher” and “lower” used to pass because the explanations share the same arithmetic.
+
+For a new encounter, start with two mistakes that need different advice and one valid move. Try swapping two recorded replies. If the check accepts the swap, find the detail that distinguishes the choices and check it alongside the reason. A separate reading of the replies still matters. A sentence can contain the right words and give bad advice.
 
 To check the suite can fail, two replies were planted in a scratch copy and reverted: the lantern strip's tie reply changed to "Not quite. Try again." (caught as generic and as a lost cue) and Ember's uneven-plates reply changed to match the waiting-pile reply (caught as a lost cue and as a duplicate).
 
