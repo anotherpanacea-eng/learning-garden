@@ -1,10 +1,10 @@
 # Wrong-player run, main 008737a (2026-12-22)
 
-[`test/world-wrong-player-browser.py`](../../../test/world-wrong-player-browser.py) plays ten Willowbank encounters with 33 typical mistakes listed in [`test/world-wrong-player-cases.json`](../../../test/world-wrong-player-cases.json) and records the reply each one gets in the real game (Chromium, muted, 390 × 844, touch). It fails when a mistake gets no reply, a reply made only of stock words such as "Try again", a reply that has lost the fact about that mistake it should point at (its cue), or the same reply as another mistake or the valid move. Sources: LG-104, LG-63, spec 666 test 3.
+[`test/world-wrong-player-browser.py`](../../../test/world-wrong-player-browser.py) plays ten Willowbank encounters with 33 plausible mistakes listed in [`test/world-wrong-player-cases.json`](../../../test/world-wrong-player-cases.json) and records the reply each one gets in the real game (Chromium, muted, 390 × 844, touch). The suite checks for visible replies, filters stock phrases such as “Try again” and looks for each case’s cue as whole words. Within each encounter it compares the full wording against the other mistakes and one valid move, ignoring punctuation and case. These checks can miss differences in meaning. The scenarios come from LG-104 and LG-63. [Spec 666, test 3](../../../docs/specs/666-learning-in-the-world.md) covers optional demonstrations, which this run does not exercise.
 
 ## Result
 
-All 33 mistakes got a specific reply, different from every other mistake and from the valid move. Nothing here fails on main.
+All 33 mistakes passed the cue and distinct wording checks on this revision.
 
 To check the suite can fail, two replies were planted in a scratch copy and reverted: the lantern strip's tie reply changed to "Not quite. Try again." (caught as generic and as a lost cue) and Ember's uneven-plates reply changed to match the waiting-pile reply (caught as a lost cue and as a duplicate).
 
@@ -12,11 +12,11 @@ To check the suite can fail, two replies were planted in a scratch copy and reve
 
 1. **Jug compare.** "Two quarters stand higher" and "two quarters stand lower" get the same reason sentence ("Baker’s marks are quarters. Two of them make one of Barn’s."), differing only in "You said higher/lower". The reason answers both, so the suite passes, but a child who thinks a quarter is a tiny piece gets no word aimed at that idea.
 2. **Ember's order.** The order card names the symptom ("These plates don’t match.", "Some puffs are still waiting.") but not where, while Ember's free table says which plate to fix ("Pass one from plate 1"). Short is deliberate for this card; flagged only for the narrative designers.
-3. **Missing costume.** A misfiled photo gets "Check the bow. Keep holding photo 1." That names the detail to compare, as spec 705 asks, in five words.
+3. **Missing costume.** A misfiled photo gets "Check the bow. Keep holding photo 1." That names the detail to compare, as spec 705 asks.
 
 ## Mistakes for Gemini's edge-case pass
 
-Adding a mistake to an encounter here takes one entry in the case file and one line in its driver. Candidates not yet listed: ribbon cut with equal halves (1 : 1); jug flask with "two trips" chosen when one trip and a flask works; Ember's order with all six puffs on one plate; the garden duck report read with a dash as zero; marsh ledger asking for tree counts.
+Candidates not yet listed: ribbon cut with equal halves (1 : 1); jug flask with "two trips" chosen when one trip and a flask works; Ember's order with all six puffs on one plate; the garden duck report read with a dash as zero; marsh ledger asking for tree counts.
 
 ## Replies recorded
 
@@ -46,14 +46,14 @@ Adding a mistake to an encounter here takes one entry in the case file and one l
 | Files Mira's undated page on June 9 because the geese also appear on Dot's June 9 page. | Dot’s log goes on June 9. Only the geese link Mira’s page to June 9, and geese rushed past every day. |
 | Asks for another undated page to settle the day. | Another page with no date still lacks a day. |
 | Uses Dot's log, which has its own date, to date Mira's page. | Dot’s log has its own date. It cannot show Mira’s day. |
-| Once the date is settled, treats the date as explaining why the geese ran. | The day is settled now. It still does not say why the geese ran. |
+| Asks which day it was again when trying to find out why the geese ran. | The day is settled now. It still does not say why the geese ran. |
 | (valid move, for contrast) | Dot’s log goes on June 9. Mira’s copy gives June 9 too. There could be two rushes that day. |
 
 ### cast-count · Act V, Paris archive, Gazette cast list
 
 | Typical mistake | Reply the child sees |
 |---|---|
-| Takes the Monday cast list and the Tuesday usher's note as confirming each other because both say four. | The rehearsal list names four actors. The usher counts four on stage at Tuesday’s first bell. Matching numbers count different things. The list can’t confirm the usher’s count. |
+| Asked which counts clash, picks the two fours instead of comparing counts at the same bell. | The rehearsal list names four actors. The usher counts four on stage at Tuesday’s first bell. Matching numbers count different things. The list can’t confirm the usher’s count. |
 | Asks for Tuesday's ticket count to settle how many actors were on stage. | Twenty tickets tell us about the audience. Who counted the actors? |
 | (valid move, for contrast) | Three and four at the same bell. Both can’t be the exact total. Which record could check it? |
 
@@ -61,7 +61,7 @@ Adding a mistake to an encounter here takes one entry in the case file and one l
 
 | Typical mistake | Reply the child sees |
 |---|---|
-| Files a photo in a slot whose hat or bow does not match. | Check the bow. Keep holding photo 1. |
+| Matches the cap but puts the checked bow in the dotted bow’s slot. | Check the bow. Keep holding photo 1. |
 | After filing, picks a pair that is already on the rack as the missing outfit. | Already here · 4. Find the empty place. |
 | Takes a photo for the pair the torn bow cannot make. | The checked bow won’t reach around the crown. Cross it out. |
 | (valid move, for contrast) | Five outfits. The cap gets the torn bow all to itself. |
@@ -80,7 +80,7 @@ Adding a mistake to an encounter here takes one entry in the case file and one l
 
 | Typical mistake | Reply the child sees |
 |---|---|
-| Rings with puffs still on the pile. | Some puffs are still waiting. |
+| Gives one plate two puffs and rings with four still on the pile. | Some puffs are still waiting. |
 | Reads 'two each' as 'two plates' and puts three on each. | You gave more than two to a plate. |
 | Shares all six but leaves the plates unequal. | These plates don’t match. |
 | Reads 'two guests' as 'two each' and lays three plates. | There’s a plate with no guest. |
