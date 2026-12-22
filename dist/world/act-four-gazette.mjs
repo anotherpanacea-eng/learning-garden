@@ -1,3 +1,4 @@
+import {mountFrontPage} from './front-page.mjs';
 import {mountLantern} from './lantern-time.mjs';
 import {pennantTitle, checkBag} from './wind-pennant.mjs';
 import {study} from './workshop.mjs';
@@ -49,6 +50,7 @@ export function mountGazette({root, content, story, windBag, prefs = playPrefere
   study(root, 'pennant-news', pennantTitle(windBag), node => checkBag(node, windBag));
   study(root, 'bridge-test', 'Test Pip’s bridge sketch', node => mountDeck(node, prefs));
   study(root, 'lantern-time', 'Which boat took the lanterns?', node => mountLantern(node, prefs));
+  study(root, 'front-page', 'Turn over the front page', node => mountFrontPage(node, prefs));
   const chosen = new Set();
   const note = get('label-note');
   const label = get('label');

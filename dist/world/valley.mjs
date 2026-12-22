@@ -148,7 +148,7 @@ export function attachValley(scene, round, farms, library, audio) {
   const {playSound} = audio;
   const films = attachShortFilms(audio);
   attachWorkshop(farms, audio, round);
-  const owl = attachSeedOwl(round, farms);
+  const owl = attachSeedOwl(round, farms, audio);
   const ford = attachHighFord(scene);
   const ribbonBox = attachRibbonBox(round, farms);
   byId('seed-owl-open').onclick = event => owl.open(event.currentTarget);

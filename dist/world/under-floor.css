@@ -1,0 +1,22 @@
+#under-floor, #crowded-room {grid-column:1 / -1; min-width:0; max-width:100%}
+:is(#under-floor,#crowded-room) [hidden] {display:none}
+.uf-study {max-width:34rem; margin-inline:auto}
+.uf-study .wb-row {gap:.35rem; margin-block:.5rem}
+.uf-study .wb-row button {flex:1 1 auto}
+.uf-reading .wb-row {margin:0; flex:1 1 15rem}
+.uf-study .uf-cases button {flex:1 1 42%}
+.uf-study .uf-pane, .uf-study .uf-page {padding:.2rem .5rem .5rem; border:2px solid #b77549; border-radius:12px; background:#fff4d9}
+.uf-script, .uf-words {font:bold 1.1rem/1.5 Georgia,serif; color:#59263b; background:#fffdfa; padding:.45rem; border-left:4px solid #a83e51; white-space:pre-line}
+#loft .uf-words button {font:inherit; padding:.2rem .4rem}
+.uf-words button:is(:first-child,:nth-child(2),:last-child)::after, .uf-page button:last-child::after {content:"." / ""}
+#loft .uf-study button:disabled {opacity:1; border:2px dashed #a88363}
+.uf-study button svg {display:inline-block; width:1.28em; height:1.28em; vertical-align:middle; margin-right:.32em}
+.uf-stage svg {display:block; width:100%; height:auto}
+.uf-mark {background:#ffdf86; color:#4a2130; text-decoration:underline}
+.uf-help {background:#ffedbd; padding:.3rem .6rem}
+.uf-page button {text-align:left}
+
+.uf-pane > p:first-child {font-style:italic}
+.uf-study [data-volume=louder] {font-size:1.25em; font-weight:bold}
+.uf-study [data-volume=same] {font-size:1.1em}
+.uf-study .uf-slots button {flex:1 1 42%}

@@ -1,3 +1,7 @@
+import {study} from './workshop.mjs';
+import {mountRack} from './front-page.mjs';
+import {mountRoom} from './under-floor.mjs';
+import {mountSorter} from './two-boxes.mjs';
 import {stamp} from './archive-core.mjs';
 import {mountStall, markArt, envelopeArt, catArt} from './bookstall-scene.mjs';
 import {attachGlass} from './glass.mjs';
@@ -10,6 +14,9 @@ const pressed = (name, value) => el(name).setAttribute('aria-pressed', String(va
 
 export function attachBookstall(round, farms, refresh, audio) {
   const dialog = document.getElementById('bookstall');
+  const studies = document.createElement('div');
+  studies.id = 'book-studies';
+  el('desk').after(studies);
   const react = mountStall(el('stall'));
   const cat = attachLetterCat(round, audio);
   const windows = attachWindows(audio);
@@ -174,6 +181,7 @@ export function attachBookstall(round, farms, refresh, audio) {
   });
 
   function desk() {
+    studies.hidden = nileOn || !!overlay;
     for (const id of ['print', 'dates', 'sources', 'points', 'tools', 'post']) el(id).hidden = nileOn || el(id).hidden;
     el('cards').hidden = el('targets').hidden = el('nile-post').hidden = !nileOn;
     el('nile').textContent = nileOn ? 'Back to Paris' : 'Nile cards';
@@ -217,6 +225,7 @@ export function attachBookstall(round, farms, refresh, audio) {
   function show() {
     glass?.cancel();
     if (nileOn) return;
+    studies.hidden = !!overlay;
     const help = overlay === 'help', source = overlay === 'sources';
     const sorting = help || questions;
     el('title').textContent = help ? 'Practice' : source ? 'Our sources' : 'Lucie’s bookstall';
@@ -275,6 +284,7 @@ export function attachBookstall(round, farms, refresh, audio) {
 
   function cleanUp() {
     ++visit;
+    studies.replaceChildren();
     windows.close();
     audio.stopHearing();
     audio.stopNotes();
@@ -365,6 +375,10 @@ export function attachBookstall(round, farms, refresh, audio) {
       show();
       el('wait').textContent = '';
       el('desk').hidden = false;
+      // Keep each attempt while looking at a source. Leave it behind on exit.
+      study(studies, 'repeating-rack', 'The rack that repeats', node => mountRack(node, farms.preferences));
+      study(studies, 'crowded-room', 'A quiet, crowded room', node => mountRoom(node, farms.preferences));
+      study(studies, 'photo-sorter', 'The photo sorter', node => mountSorter(node, farms.preferences));
       aim(pack.details.find(item => item.id === round.bookmark) ?? pack.details[0]);
       react('wake');
       hearing();
