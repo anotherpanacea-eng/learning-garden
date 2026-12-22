@@ -253,7 +253,6 @@ export function attachMill(round, farms, refresh, audio) {
     message.textContent = '';
     byId('mill-ask').textContent = 'Brook mill';
     hear.hidden = true;
-    study(dialog, 'stop-the-crate', 'Stop the crate', root => mountCrate(root, farms.preferences));
     dialog.showModal();
     audio.playSound(380);
     try {
@@ -281,6 +280,8 @@ export function attachMill(round, farms, refresh, audio) {
       cleanUp();
       message.textContent = 'The cart is away. Come back and try again.';
     }
+    // Offer the fold after the plank takes focus so Enter stays on its summary.
+    study(dialog, 'stop-the-crate', 'Stop the crate', root => mountCrate(root, farms.preferences));
   }
   return {open, close};
 }
