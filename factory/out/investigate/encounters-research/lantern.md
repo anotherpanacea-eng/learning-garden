@@ -1,6 +1,6 @@
 # Wick’s lantern · what made the difference?
 
-Neon High built a standalone screen puzzle. Codex revised the contacts, checked the drawings against the simulation and tested it offline. The working file, Lantern.html, is in the local encounter packet. No part runs in Willowbank.
+Neon High built a standalone screen puzzle. Codex revised the contacts, checked the drawings against the simulation and tested it offline. The working file, Lantern.html, is in the local encounter packet. Repeating the 16 checks requires that packet, which is outside this repository. No part runs in Willowbank.
 
 Start with two ends that almost meet. Ask the player to predict what the lantern will do, then let them bridge the gap, break it again, and bend the connection. A tidy drawing can fail and a crooked path can work. On a fresh plan with the parts turned, ask them to mark the break. Keep the original plan out of sight until they commit to a prediction.
 

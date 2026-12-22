@@ -25,7 +25,7 @@ A reviewer sends an incomplete proposal back before a build and a missing route 
 
 ## Challenge the move
 
-Before a new build, give Gemini an early pass on the pictures, manipulation, worked example and reading choices. When a mechanic is unsettled, also invite Gemini to challenge the central action in Opus’s draft. Ask for one more surprising way to use the same toy within the same asset, time and save limits. What can the player try, what visibly changes and what might tempt them to try the opposite?
+When the interaction or its legibility is unsettled, give Gemini an early pass on the pictures, manipulation, worked example and reading choices. Invite a challenge to the central action in the draft. Ask for one more surprising way to use the same toy within the same asset, time and save limits. What can the player try, what visibly changes and what might tempt them to try the opposite?
 
 Have Opus check the alternative in the scene. Would this character want it? Can the player discover the idea by doing it? What happens if they skip help or return with no saved work? For a genuinely new mechanic collect the first ideas independently before this exchange.
 
