@@ -13,7 +13,7 @@
 | Declared references | 192 | 223 |
 | Willowbank references | 0 | 31 |
 
-One new game declaration, `willowbank` ("Willowbank walking world", route `#home`), carries every world reference. The world has no hash route for a single stop, so each scope names its stop or encounter.
+One new game declaration, `willowbank` ("Willowbank walking world", route `#willowbank`), opens `/world/`. The world has no hash route for a single stop, so each scope names its stop or encounter.
 
 ## How a verdict was decided
 
@@ -21,7 +21,7 @@ One new game declaration, `willowbank` ("Willowbank walking world", route `#home
 - **Record (`explanation`):** the game shows or explains the idea in a worked example or a reply, but the player's action does not need it. These are exposure, not practice, which matches the 15 December "example only" calls.
 - **Hold:** neither. The topic stays unmapped until an activity asks for the move.
 
-Every scope states what is not observed. A reference records what an activity offers. It is never learner evidence, placement or completion, and the world stores no answers.
+Every scope states what is not observed. A reference records what an activity offers. Saved farms can retain work such as a chosen plank length or a pinned card sequence. The atlas reads none of it and makes no claim about learning, placement or completion.
 
 ## The seventeen proposed additions
 

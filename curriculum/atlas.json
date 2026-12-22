@@ -1007,7 +1007,7 @@
       "id": "willowbank",
       "name": "Willowbank walking world",
       "status": "live",
-      "route": "#home",
+      "route": "#willowbank",
       "patterns": [
         "allocate",
         "experiment",
@@ -1015,7 +1015,7 @@
         "read",
         "compose"
       ],
-      "scope": "The walking world that opens from Home. Each declaration names one stop or encounter and one bounded action there. Story progress, greetings, pins and kept objects are story play, not evidence; the world stores no answers. A declaration is what an activity offers, not a placement, completion or learning claim."
+      "scope": "The link opens Willowbank at its entrance. Each declaration names a stop or encounter and one bounded action there. A saved farm can keep creations such as a bridge or a pinned program. Neither those keepsakes nor the activity descriptions establish placement, completion or learning."
     }
   ],
   "manualReferences": [

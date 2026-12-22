@@ -493,6 +493,13 @@ def activity_routes(browser, seed):
         try:
             p.locator('[data-home-entry]').wait_for()
             hop(p, route)
+            if route == '#willowbank':
+                # The walking world has its own document and opening screen.
+                p.wait_for_url(BASE + 'world/')
+                p.locator('#welcome-explore').wait_for()
+                ok(not any(x.endswith('/grownup-atlas.json') for x in req), 'Willowbank opens without the adult catalog')
+                route_receipt.append({'route': route, 'headings': [p.title()], 'status': 'opened current build'})
+                continue
             p.wait_for_function('!document.querySelector("main [data-home-entry]")')
             ok(p.evaluate('location.hash') == route, 'declared route retains exact hash ' + route)
             headings = p.locator('main h1,main h2').all_text_contents()
