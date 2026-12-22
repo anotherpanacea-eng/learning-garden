@@ -7,7 +7,7 @@
     "pins": {
       "main": "008737a16812fa5160883cc2ea02e9aca8c3302a",
       "spec": "8038d26f7ef7c9ca60d3e92d4e7cccd49ce54b00",
-      "kit": "1a600f4b5027590719deced8168a4e67995f8aa9"
+      "kit": "cf7f6a4a92dc06148fb90e8d06f082ff56984220"
     },
     "seat": "Codex, fresh session on the owner's machine, own worktree",
     "branch": "codex/bakeoff-sliding-scenery",
