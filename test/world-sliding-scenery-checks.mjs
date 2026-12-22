@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import {
-  slide, visit, chooseCase, record, changedBoth, atCloseWindow, beforeFlour, fairTest, give, windows, flourTile,
+  slide, visit, chooseCase, record, changedBoth, atCloseWindow, beforeFlour, crate, recordCrate, give, windows, flourTile,
 } from '../dist/world/sliding-scenery-core.mjs';
 
 // Every mat × mark pair returns the 707 §3 tile; only board-low stops at 3.
@@ -20,7 +20,13 @@ for (const [mat, top, middle] of [['a', 5, 3], ['b', 3, 2]]) {
 }
 assert.deepEqual([3, 4, 5].map(tile => beforeFlour({tile})), [true, false, false]);
 for (let mask = 0; mask < 8; mask++) {
-  assert.equal(fairTest({crate: !!(mask & 1), mark: !!(mask & 2), mat: !!(mask & 4)}), mask === 7);
+  const test = crate();
+  test.same = {crate: !!(mask & 1), mark: !!(mask & 2), mat: !!(mask & 4)};
+  recordCrate(test, slide('a', 'top'));
+  test.same.crate = test.same.mark = test.same.mat = true;
+  recordCrate(test, slide('b', 'top'));
+  assert.deepEqual(test.runs.map(r => r.fair), [mask === 7, mask === 7]);
+  assert.equal(give(test.runs, 'b', 'before'), mask === 7 ? 'given' : 'test first');
 }
 
 // One marker per mat and mark; a repeat moves to the end without adding one.
@@ -41,17 +47,32 @@ record(close, slide('felt', 'high'));
 record(close, slide('board', 'high'));
 assert.equal(changedBoth(close.at(-1), slide('board', 'low')), false, 'an older run must not count');
 
-// Giving the miller a mat: refused with no runs, with unfair runs, with a top
-// run of only one mat, or with middle-mark runs; accepted for B after fair top runs.
-const fair = (mat, mark, ok = true) => ({...slide(mat, mark), fair: ok});
-assert.equal(give([], 'b', 'before'), 'test first');
-assert.equal(give([fair('a', 'top', false), fair('b', 'top', false)], 'b', 'before'), 'test first');
-assert.equal(give([fair('b', 'top')], 'b', 'before'), 'test first');
-assert.equal(give([fair('a', 'middle'), fair('b', 'middle')], 'b', 'before'), 'test first');
-const both = [fair('a', 'top'), fair('b', 'top')];
-assert.equal(give(both, 'b', 'before'), 'given');
-assert.equal(give(both, 'a', 'before'), 'look again');
-for (const reason of ['farthest', 'rough']) assert.equal(give(both, 'b', reason), 'evidence');
+// Compare the actual markers, including out-of-order tests and replacements.
+const mill = crate();
+const offer = () => give(mill.runs, 'b', 'before');
+assert.equal(offer(), 'test first');
+recordCrate(mill, slide('a', 'top'));
+recordCrate(mill, slide('b', 'top'));
+assert.equal(offer(), 'test first');
+mill.same = {crate: true, mark: true, mat: true};
+recordCrate(mill, slide('b', 'middle'));
+recordCrate(mill, slide('b', 'middle'));
+assert.equal(mill.runs.at(-1).fair, false);
+recordCrate(mill, slide('a', 'top'));
+assert.ok(mill.runs.every(r => !r.fair));
+assert.equal(offer(), 'test first');
+recordCrate(mill, slide('a', 'middle'));
+assert.ok(mill.runs.filter(r => r.mark === 'middle').every(r => r.fair));
+assert.equal(offer(), 'test first');
+recordCrate(mill, slide('b', 'top'));
+assert.equal(offer(), 'given');
+assert.equal(give(mill.runs, 'a', 'before'), 'look again');
+for (const reason of ['farthest', 'rough']) assert.equal(give(mill.runs, 'b', reason), 'evidence');
+mill.same.mark = false;
+recordCrate(mill, slide('a', 'top'));
+assert.equal(mill.runs.length, 4);
+assert.ok(mill.runs.filter(r => r.mark === 'top').every(r => !r.fair));
+assert.equal(offer(), 'test first');
 
 // Case state, Pip's pair, and visit isolation.
 const state = visit('work');

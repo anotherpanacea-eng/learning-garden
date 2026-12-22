@@ -51,8 +51,15 @@ export function beforeFlour(run) {
   return run.tile < flourTile;
 }
 
-export function fairTest({crate, mark, mat}) {
-  return Boolean(crate && mark && mat);
+// A marker remembers the setup at release. Replacing either marker can
+// make or break the comparison at that mark.
+export function recordCrate({runs, same}, run) {
+  run.unchecked = Object.keys(same).filter(key => !same[key]);
+  const previous = record(runs, run);
+  const pair = runs.filter(r => r.mark === run.mark);
+  const fair = pair.length === 2 && pair.every(r => !r.unchecked.length);
+  for (const r of pair) r.fair = fair;
+  return previous;
 }
 
 export function crate() {
@@ -62,8 +69,8 @@ export function crate() {
 // The miller takes a mat only after fair top-mark runs of both mats and the
 // reason that matches them (707 §6). Nothing is given on any other answer.
 export function give(runs, mat, reason) {
-  const fair = m => runs.some(r => r.mat === m && r.mark === 'top' && r.fair);
-  if (!fair('a') || !fair('b')) return 'test first';
+  const top = runs.filter(r => r.mark === 'top' && r.fair);
+  if (top.length !== 2) return 'test first';
   if (reason !== 'before') return 'evidence';
-  return mat === 'b' ? 'given' : 'look again';
+  return beforeFlour(top.find(r => r.mat === mat)) ? 'given' : 'look again';
 }

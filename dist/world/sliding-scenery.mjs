@@ -1,5 +1,5 @@
 import {
-  slide, visit, chooseCase, record, changedBoth, atCloseWindow, fairTest, crate, give, windows, flourTile,
+  slide, visit, chooseCase, record, changedBoth, atCloseWindow, recordCrate, crate, give, windows, flourTile,
 } from './sliding-scenery-core.mjs';
 
 const mats = {board: 'Polished board', felt: 'Felt cloth', rug: 'Rough rug'};
@@ -527,16 +527,16 @@ export function mountScenery(root, prefs) {
 export function mountCrate(root, prefs) {
   root.classList.add('ss-root');
   const say = reading(root, prefs);
-  say.line(root, ['Stop the crate before the flour marker on tile 4.',
-    'The miller needs a crate to slide down the delivery chute and stop before the flour marker on tile 4. Two unlabelled mats, Mat A and Mat B, lie beside the chute.',
-    'The miller chalks a note: crates coming down the delivery chute must halt before the flour marker on tile 4. Mat A and Mat B lie beside the chute, unlabelled.']);
+  say.line(root, ['The crate starts at the top mark. Stop it before the flour on tile 4.',
+    'The miller sends crates from the top mark. Which mat stops the crate before the flour marker on tile 4?',
+    'The miller sends crates down the chute from the top mark. Which mat will stop a crate before it reaches the flour marker on tile 4?']);
   const state = crate();
-  const changes = {crate: 'crate changed', mark: 'chute mark changed', mat: 'more than the mat changed'};
+  const labels = {crate: 'Same crate', mark: 'Same chute mark', mat: 'Only the mat changes'};
   const setup = add(root, 'fieldset', '', 'ss-setup');
   add(setup, 'legend', 'Set up your test');
-  say.line(setup, ['Which things stay the same?', 'Turn on all three to make a fair test, where only the mat changes between runs.',
-    'Check all three fair-test switches before sliding a crate.']);
-  for (const [key, label] of Object.entries({crate: 'Same crate', mark: 'Same chute mark', mat: 'Only the mat changes'})) {
+  say.line(setup, ['What will you keep the same?', 'What needs to stay the same when you try the other mat?',
+    'Set up a fair comparison. What will you keep the same as you test the two mats?']);
+  for (const [key, label] of Object.entries(labels)) {
     const el = button(setup, 'toggle', label, () => {
       state.same[key] = !state.same[key];
       el.setAttribute('aria-pressed', String(state.same[key]));
@@ -547,12 +547,17 @@ export function mountCrate(root, prefs) {
   const paint = runway(root, flourTile, {mill: true});
   paint('a', 'top', []);
   controls(root, state, {top: 'Top mark', middle: 'Middle mark'}, paint, run => {
-    run.fair = fairTest(state.same);
-    run.note = run.fair ? 'fair test' : 'not a fair comparison · ' +
-      Object.keys(state.same).filter(key => !state.same[key]).map(key => changes[key]).join(', ');
-    record(state.runs, run);
+    const previous = recordCrate(state, run);
+    for (const r of state.runs) {
+      const other = r.mat === 'a' ? 'b' : 'a';
+      if (r.unchecked.length) r.note = 'not a fair comparison · Check “' + r.unchecked.map(key => labels[key]).join('”, “') + '”';
+      else if (r.fair) r.note = 'fair test';
+      else r.note = `Try ${millMats[other]} from the ${r.mark} mark too`;
+    }
     paint(run.mat, run.mark, state.runs, {animate: true});
-    say(words, `${millMats[run.mat]} · ${run.mark} mark · stopped on tile ${run.tile} · ${run.note}.`);
+    const mixed = changedBoth(previous, run) && !run.fair && !run.unchecked.length;
+    say(words, `${millMats[run.mat]} · ${run.mark} mark · stopped on tile ${run.tile} · ` +
+      (mixed ? 'Different marks! That’s not a fair comparison. ' : '') + run.note + '.');
     choose.hidden = false;
   }, say, true);
   const words = status(root);
@@ -567,10 +572,10 @@ export function mountCrate(root, prefs) {
   button(choose, 'give', 'Give the miller this mat', () => {
     if (!mat || !reason) return say(words, mat ? 'Pick a reason too.' : 'Pick Mat A or Mat B first.');
     say(words, {
-      'test first': 'Run a fair test of both mats first.',
+      'test first': 'The miller starts at the top mark. Run a fair test of both mats from there.',
       evidence: 'What did the fair test show?',
-      'look again': 'Mat A stopped on tile 5, past the marker. Look again.',
-      given: 'Mat B stopped on tile 3, before the flour marker. The miller lays Mat B under the chute.',
+      'look again': 'From the top mark, Mat A stopped on tile 5, past the marker. Look again.',
+      given: 'From the top mark, Mat B stopped on tile 3, before the flour marker. The miller lays Mat B under the chute.',
     }[give(state.runs, mat, reason)]);
   });
   model(root, 'This chute is a model. Its stopping tiles are invented for practising a fair test, not measured on real mats.');
