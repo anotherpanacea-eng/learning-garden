@@ -5,7 +5,7 @@ Seat: claude
 Order id: SLICE-BUILD-scenery-claude
 Kit pin / spec pin / base commit: cf7f6a4a / 8038d26f / cf7f6a4a (branch started at the kit pin)
 Head commit: aa1059cf0bbac74667abe9871a18f6dbdc10aee4 for all code and test runs; this record is the only later commit
-Started / finished (UTC), and wall-clock minutes spent: 13:10 / 14:35, about 85 minutes
+Started / finished (UTC), and wall-clock minutes spent: 13:10 / 13:57, about 47 minutes
 Shared journey: fail at test/world-sliding-scenery-journey-browser.py line 65 (choose), reached from pips_run line 136
 Own browser test: test/world-sliding-scenery-browser.py pass (three runs)
 Costume-rack browser, mill browser, run-checks.mjs: pass, pass, pass (400 source suites)
