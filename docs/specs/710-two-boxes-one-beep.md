@@ -30,7 +30,7 @@ Use only the four supplied cards and their fixed results below. No full dictiona
 
 ## 4. The cases
 
-A case picker offers **Get ready**, **Same beep**, **Hidden strips**, **The list wins**.
+A case picker offers **Get ready**, **Same beep**, **Hidden strips**, **The ferry sign**.
 
 **Get ready (hard prerequisites).** Separate from the boxes:
 1. *Computers in Everyday Life* (`mt_XbGfVhfiUz`). Tap the ticket going into a pretend reader and the “Come in” message coming out. Beside it a person checks the same ticket against a printed list and says “Come in.” Who checked the number in each case? The reader follows instructions automatically. The paper list needs a person.
@@ -46,7 +46,7 @@ Always available, never required.
 - **Try a word missing from the list** shows “Up in the hayloft” and the note “Hayloft is missing from the list.” Feed it to the left box. “No beep.” The list box would always beep for a missing word, so this must be the guesser. Show the farm example it knows.
 - **Listen to how loud the beep is** gets “Both beeps sound the same.” Leave the other checks available.
 
-**The list wins.** Show both boxes labelled with strips face up, even on direct entry. Feed “The ferry leaves from Dot’s landng.” Both beep. The list suggests **landing**. The guesser has never seen this beginning and suggests **planting**. Ask which ending fits the ferry sentence (**landing**, **planting**), then which box supplied it (**the guesser**, **the word list**). Bobbin points to the landing where the ferry ties up. “The guesser learned from farm sentences. This sentence is about the ferry.” Close with “A box that learned from examples is not always the better helper.”
+**The ferry sign.** Show both boxes labelled with strips face up, even on direct entry. Feed “The ferry leaves from Dot’s landng.” Both beep. The list suggests **landing**. The guesser has never seen this beginning and suggests **planting**. Ask which ending fits the ferry sentence (**landing**, **planting**), then which box supplied it (**the guesser**, **the word list**). Bobbin points to the landing where the ferry ties up. “The guesser learned from farm sentences. This sentence is about the ferry.” Close with “A box that learned from examples is not always the better helper.”
 
 ## 5. Help
 
