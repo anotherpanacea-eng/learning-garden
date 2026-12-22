@@ -45,6 +45,8 @@ def run(box, mat, tile, mark=None):
         box.locator(f'button[data-mark={mark}]').tap()
     box.locator('[data-release]').press('Enter')
     check(box, 'tile ' + str(tile))
+    expect(box.locator('[data-window] + div')).to_be_in_viewport(ratio=.99)
+    expect(box.locator('[role=status]')).to_be_in_viewport(ratio=.99)
     expect(box.locator('[data-marker]').last).to_have_attribute('data-tile', str(tile))
 
 
@@ -75,6 +77,8 @@ def play(page, origin):
     for direction, force in [('away', 'push'), ('toward', 'pull')]:
         ready.locator(f'[data-nudge={direction}] [data-force={force}]').tap()
         check(ready, force)
+    ready.locator('[data-arrow=along]').press('Enter')
+    expect(ready.locator('[role=status]')).to_be_in_viewport(ratio=.99)
     ready.locator('[data-arrow=against]').tap()
     check(ready, 'Friction')
     mats = show('mats')
@@ -111,6 +115,7 @@ def play(page, origin):
     check(pip, 'Two things changed')
     for _ in range(2):
         pip.locator('[data-release]').press('Enter')
+        expect(pip.locator('[data-window] + div')).to_be_in_viewport(ratio=.99)
         check(pip, 'tile 4')
         check(pip, '6 and 4')
     expect(pip.locator('[data-marker]')).to_have_count(3)

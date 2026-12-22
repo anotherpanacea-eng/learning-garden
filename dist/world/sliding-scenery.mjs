@@ -229,8 +229,9 @@ function runway(parent, target, {mill = false} = {}) {
   label.dataset.window = '';
   label.dataset.tile = target;
   const picture = add(stage, 'div', '', 'ss-picture');
-  const cards = add(stage, 'div', '', 'ss-cards');
-  return (mat, mark, runs, {animate = false, secret = false, preview = false} = {}) => {
+  // Keep a growing pile of markers out of the space between Let go and the slide.
+  const cards = add(parent, 'div', '', 'ss-cards');
+  function paint(mat, mark, runs, {animate = false, secret = false, preview = false} = {}) {
     const last = preview || secret ? null : runs.at(-1);
     picture.innerHTML = runwaySvg({mill, mat: last ? last.mat : mat, mark: last ? last.mark : mark, target, runs, last, secret});
     if (animate && last) animateRun(picture, mill, last);
@@ -245,7 +246,9 @@ function runway(parent, target, {mill = false} = {}) {
       if (!secret) card.dataset.mark = run.mark;
       card.dataset.tile = run.tile;
     }
-  };
+    if (animate) stage.scrollIntoView({block: 'nearest'});
+  }
+  return {paint, stage, cards};
 }
 
 // ---- Get ready: the hard prerequisites on a spare star sled.
@@ -316,7 +319,9 @@ function ready(parent, state, say) {
       add(set, 'div').innerHTML = nudgeArt(toward);
       choices(set, 'force', {push: 'Push', pull: 'Pull'}, null, key => {
         const cue = toward ? 'The arrow points back to Pip’s paw.' : 'The arrow points away from Pip’s paw.';
+        set.append(words);
         say(words, cue + (key === (toward ? 'pull' : 'push') ? ' That’s a ' + key + '.' : ' Try again.'));
+        words.scrollIntoView({block: 'nearest'});
       });
     }
     const quiz = add(parent, 'fieldset', '', 'ss-nudge');
@@ -325,8 +330,10 @@ function ready(parent, state, say) {
     art.innerHTML = frictionArt(null);
     choices(quiz, 'arrow', {along: 'Arrow 1 →', against: '← Arrow 2'}, null, key => {
       art.innerHTML = frictionArt(key);
+      quiz.append(words);
       say(words, key === 'against' ? 'Friction works against the moving sled. Arrow 2 points back.' :
         'Arrow 1 shows the way the sled moves. Friction works against that. Try again.');
+      words.scrollIntoView({block: 'nearest'});
     });
     parent.querySelector('[data-force]').focus();
   });
@@ -381,7 +388,7 @@ function help(parent, say) {
 function pip(parent, state, say) {
   say.line(parent, ['Pip tried two mats.', 'Pip pinned up two stops from an earlier rehearsal. Look at the tiles.',
     'Pip pins up two chalk cards from an earlier rehearsal: the polished board, and the felt cloth.']);
-  const paint = runway(parent, windows.pip);
+  const {paint, stage, cards} = runway(parent, windows.pip);
   paint('felt', 'high', state.runs, {secret: !state.revealed});
   add(parent, 'p', 'Pip says, “The board slides three times as far!”', 'ss-quote');
   choices(parent, 'reply', {agree: 'I agree', see: 'I need to see where you let go', unfair: 'That wasn’t fair'}, null, key => {
@@ -399,37 +406,49 @@ function pip(parent, state, say) {
   const question = add(parent, 'div');
   question.hidden = true;
   function reveal() {
+    check.before(words);
     check.hidden = true;
     state.revealed = true;
-    paint('felt', 'low', state.runs);
+    if (retry.hidden) paint('felt', 'low', state.runs);
     question.hidden = false;
     say(words, 'The board went from the high mark. The cloth went from the low mark.');
   }
   say.line(question, ['Pip changed the mat. What else changed?', 'For a fair test only the mat should change. What did Pip change besides the mat?',
     'Check Pip’s setup. What did Pip change besides the mat?']);
   choices(question, 'changed', {mat: 'The mat', mark: 'The release mark', sled: 'The sled'}, null, key => {
+    retry.before(words);
     say(words, {
       mat: 'We want to test the mat. Look at where Pip let go, too.',
       sled: 'It was the same moon sled. Look at the two marks.',
       mark: 'Two things changed. We can’t tell which one made the difference.',
     }[key]);
     retry.hidden = key !== 'mark';
+    if (retry.hidden) {
+      cards.before(stage);
+      paint('felt', 'low', state.runs);
+    } else {
+      release.before(stage);
+      paint('felt', 'high', state.runs, {preview: true});
+    }
+    words.scrollIntoView({block: 'nearest'});
   });
   const retry = add(question, 'div');
   retry.hidden = true;
   say.line(retry, ['Run the felt cloth from high.', 'Rerun the felt cloth from the high mark, so both mats start from the same spot.',
     'Give the felt cloth a fair run from the high mark, and compare.']);
-  button(retry, 'release', 'Let go from the high mark', () => {
+  const release = button(retry, 'release', 'Let go from the high mark', () => {
+    release.after(words);
     record(state.runs, slide('felt', 'high'));
     paint('felt', 'high', state.runs, {animate: true});
     say(words, ['Felt cloth stopped on tile 4. Both started high. Now it’s 6 and 4. The board went farther, but not three times as far.',
       'Felt cloth · high mark · stopped on tile 4. From the same mark it’s 6 and 4. The board still went farther, but not three times as far.',
       'Felt cloth · high mark · stopped on tile 4. The board still went farther, but 6 and 4. Three times as far came from changing two things.']);
+    words.scrollIntoView({block: 'nearest'});
   });
   help(parent, say);
 }
 
-function controls(parent, state, marks, paint, release, say, mill = false) {
+function controls(parent, state, marks, {paint, stage}, release, say, mill = false) {
   function select(key, value) {
     state[key] = value;
     paint(state.mat, state.mark, state.runs, {preview: true});
@@ -439,6 +458,7 @@ function controls(parent, state, marks, paint, release, say, mill = false) {
   const labels = Object.fromEntries(Object.keys(mill ? millMats : mats).map(key => [key, matLabel(key)]));
   choices(parent, 'mat', labels, state.mat, key => select('mat', key)).classList.add('ss-mats');
   if (marks) choices(parent, 'mark', marks, state.mark, key => select('mark', key));
+  parent.append(stage);
   button(parent, 'release', marks ? 'Let go' : 'Let go from the high mark', () => release(slide(state.mat, state.mark)));
 }
 
@@ -458,14 +478,14 @@ function rehearsal(parent, state, close, say) {
     panel.hidden = false;
     say(words, close ? 'Try it and see.' : 'Your prediction · ' + guesses[key] + '. Now try a run.');
   });
-  const paint = runway(parent, target);
-  paint(state.mat, state.mark, []);
+  const lane = runway(parent, target);
+  lane.paint(state.mat, state.mark, []);
   const panel = add(parent, 'div');
   panel.hidden = true;
-  controls(panel, state, close && {high: 'High mark', low: 'Low mark'}, paint, run => {
+  controls(panel, state, close && {high: 'High mark', low: 'Low mark'}, lane, run => {
     for (const el of predictions.children) el.disabled = true;
     const previous = record(state.runs, run);
-    paint(run.mat, run.mark, state.runs, {animate: true});
+    lane.paint(run.mat, run.mark, state.runs, {animate: true});
     const has = (mat, mark) => state.runs.some(r => r.mat === mat && r.mark === mark);
     const allHigh = Object.keys(mats).every(mat => has(mat, 'high'));
     let said = `${mats[run.mat]} · ${run.mark} mark · stopped on tile ${run.tile}.`;
@@ -484,6 +504,7 @@ function rehearsal(parent, state, close, say) {
       use.hidden = false;
     }
     say(words, said);
+    words.scrollIntoView({block: 'nearest'});
   }, say);
   const words = status(parent);
   say(words, close ? 'Answer first. Not sure is fine.' : 'Make a prediction first. Not sure is fine.');
@@ -491,8 +512,10 @@ function rehearsal(parent, state, close, say) {
   const use = button(parent, 'use', 'Use the felt cloth for the show', () => {
     state.kept = close ? state.runs.at(-1) : slide('felt', 'high');
     say(words, `Mira keeps the ${mats[state.kept.mat].toLowerCase()} from the ${state.kept.mark} mark for the rehearsal. It stops on tile ${state.kept.tile}.`);
+    words.scrollIntoView({block: 'nearest'});
   });
   use.hidden = true;
+  parent.append(lane.cards);
   help(parent, say);
 }
 
@@ -547,9 +570,10 @@ export function mountCrate(root, prefs) {
     el.dataset.toggle = key;
     el.setAttribute('aria-pressed', 'false');
   }
-  const paint = runway(root, flourTile, {mill: true});
-  paint('a', 'top', []);
-  controls(root, state, {top: 'Top mark', middle: 'Middle mark'}, paint, run => {
+  const chute = runway(root, flourTile, {mill: true});
+  chute.paint('a', 'top', []);
+  controls(root, state, {top: 'Top mark', middle: 'Middle mark'}, chute, run => {
+    chute.cards.before(words);
     const previous = recordCrate(state, run);
     for (const r of state.runs) {
       const other = r.mat === 'a' ? 'b' : 'a';
@@ -557,13 +581,15 @@ export function mountCrate(root, prefs) {
       else if (r.fair) r.note = 'fair test';
       else r.note = `Try ${millMats[other]} from the ${r.mark} mark too`;
     }
-    paint(run.mat, run.mark, state.runs, {animate: true});
+    chute.paint(run.mat, run.mark, state.runs, {animate: true});
     const mixed = changedBoth(previous, run) && !run.fair && !run.unchecked.length;
     say(words, `${millMats[run.mat]} · ${run.mark} mark · stopped on tile ${run.tile} · ` +
       (mixed ? 'Different marks! That’s not a fair comparison. ' : '') + run.note + '.');
     choose.hidden = false;
+    words.scrollIntoView({block: 'nearest'});
   }, say, true);
   const words = status(root);
+  root.append(chute.cards);
   say(words, 'Which things will you keep the same?');
   const choose = add(root, 'fieldset', '', 'ss-give');
   choose.hidden = true;
@@ -573,13 +599,15 @@ export function mountCrate(root, prefs) {
   say.line(choose, ['Why that mat?', 'Why that mat? Pick the reason your test shows.', 'Why that mat? Give the miller the reason your test supports.']);
   choices(choose, 'reason', {farthest: 'It went farthest', rough: 'It looked rough', before: 'It stopped before the marker'}, null, key => { reason = key; });
   button(choose, 'give', 'Give the miller this mat', () => {
-    if (!mat || !reason) return say(words, mat ? 'Pick a reason too.' : 'Pick Mat A or Mat B first.');
-    say(words, {
+    choose.append(words);
+    if (!mat || !reason) say(words, mat ? 'Pick a reason too.' : 'Pick Mat A or Mat B first.');
+    else say(words, {
       'test first': 'The miller starts at the top mark. Run a fair test of both mats from there.',
       evidence: 'What did the fair test show?',
       'look again': 'From the top mark, Mat A stopped on tile 5, past the marker. Look again.',
       given: 'From the top mark, Mat B stopped on tile 3, before the flour marker. The miller lays Mat B under the chute.',
     }[give(state.runs, mat, reason)]);
+    words.scrollIntoView({block: 'nearest'});
   });
   model(root, 'This chute is a model. Its stopping tiles are invented for practising a fair test, not measured on real mats.');
 }
