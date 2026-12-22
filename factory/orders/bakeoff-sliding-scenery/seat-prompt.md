@@ -6,13 +6,13 @@ Paste everything between the lines into a fresh session for each seat, unchanged
 
 You are building one optional teaching encounter for Learning Garden (`anotherpanacea-eng/learning-garden`), Willowbank world: **Pip’s sliding scenery**. Work alone and do not look at any other attempt.
 
-**Inputs, and nothing else.** Read these at the pinned commits named in your order, `factory/orders/bakeoff-sliding-scenery/<ORDER ID>.json` at the kit pin:
+**Inputs, and nothing else.** Your order is `factory/orders/bakeoff-sliding-scenery/<ORDER ID>.json` on branch `claude/project-thread-88gqln`. It names three pins: `main`, `spec` and `kit`. Read these at those pins:
 
-1. `docs/specs/707-pips-sliding-scenery.md` at the spec pin. This is the whole brief.
+1. `docs/specs/707-pips-sliding-scenery.md` at the spec pin (`git show <spec pin>:docs/specs/707-pips-sliding-scenery.md`). This is the whole brief.
 2. `factory/orders/bakeoff-sliding-scenery/hook-contract.md` and `test/world-sliding-scenery-journey-browser.py` at the kit pin.
 3. The game at the kit pin: `AGENTS.md`, `CONTRIBUTING.md`, and whatever game files you need to read (start with `dist/world/loft.mjs`, `dist/world/costume-rack*.{mjs,css}`, `dist/world/workshop.mjs`, `dist/world/mill.mjs`, and the two costume-rack tests).
 
-Do not fetch, list or read any branch, PR, issue or file whose name contains `bakeoff` other than the kit folder above, and nothing under `factory/out/bakeoff-sliding-scenery/`.
+Do not fetch, list or read any branch, PR, issue or file about the bake-off other than your order and the kit pin, and nothing under `factory/out/bakeoff-sliding-scenery/`.
 
 **Branch.** Start `<BRANCH>` from the kit pin. Before editing, take a Fleet custody checkout as `AGENTS.md` describes, on a new Fleet issue of your own, for the paths listed in your order. If the answer is `busy` because another bake-off build holds the paths, stop and say so. Do not wait in a loop.
 

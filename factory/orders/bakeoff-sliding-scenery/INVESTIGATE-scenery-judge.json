@@ -1,0 +1,32 @@
+{
+  "id": "INVESTIGATE-scenery-judge",
+  "type": "INVESTIGATE",
+  "tier": "A-deep",
+  "batch": "bakeoff-sliding-scenery",
+  "inputs": {
+    "pins": {
+      "spec": "8038d26f7ef7c9ca60d3e92d4e7cccd49ce54b00",
+      "kit": "1a600f4b5027590719deced8168a4e67995f8aa9",
+      "main": "008737a16812fa5160883cc2ea02e9aca8c3302a"
+    },
+    "seat": "Two independent judges from different vendors, each in a fresh session (suggested: Fable 5.2 and Gemini Neon High). Neither sees the key, the build records or the other judge.",
+    "files": [
+      "docs/specs/666-learning-in-the-world.md",
+      "factory/orders/bakeoff-sliding-scenery/rubric.md"
+    ],
+    "brief": "Score each anonymised bundle on rubric.md, then compare. Return one score sheet per judge.",
+    "related": "Spec 707 is docs/specs/707-pips-sliding-scenery.md on branch claude/project-thread-ggynbh at the spec pin (read it with git show <spec pin>:docs/specs/707-pips-sliding-scenery.md). The judges also get the three bundles bundle.py writes; never the key."
+  },
+  "output": "factory/out/investigate/bakeoff-sliding-scenery.md: both score sheets, the opened key, build records, must-fix counts, code size, and a recommendation on which seat should own which kind of encounter.",
+  "checks": [
+    "Every score has a file-and-line or play-step citation.",
+    "Must-fix findings are listed per build with file and line.",
+    "Where the two judges disagree, the report shows both and does not average them."
+  ],
+  "accept": "Owner reads the report. Codex reviews the winning build, if any, before anything lands.",
+  "forbid": [
+    "Opening the key before both score sheets are saved",
+    "Game, spec or save changes",
+    "Children's names, ages or family material"
+  ]
+}
