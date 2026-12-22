@@ -1,6 +1,6 @@
 # What a castle plan can tell Lucie
 
-Research for encounters 11 and 12. These are design decisions for review, with no child-facing material or asset licence implied. Follow [158](../../../docs/specs/158-castles-and-longships.md) for the earlier investigation and [690](../../../docs/specs/690-h2-world-history-arc.md) for source review. Reuse the bookstall magnifier only if a legible plan clears review.
+Research for encounters 11 and 12. These are design decisions for review, with no child-facing material or asset licence implied. Follow [158](../../../../docs/specs/158-castles-and-longships.md) for the earlier investigation and [690](../../../../docs/specs/690-h2-world-history-arc.md) for source review. Reuse the bookstall magnifier only if a legible plan clears review.
 
 ## 11 · Supper behind the wall
 
