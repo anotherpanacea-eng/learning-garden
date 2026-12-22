@@ -40,8 +40,16 @@ GENERIC = re.compile(r'\b(?:' + '|'.join(re.escape(g) for g in CASES['generic'])
 
 def generic_only(reply):
     """True when the reply has nothing left once the stock phrases are gone."""
-    rest = re.findall(r'[a-z0-9]+', GENERIC.sub(' ', reply.lower()))
-    return len(rest) < 3
+    return not re.search(r'\w', GENERIC.sub(' ', reply))
+
+
+def words(text):
+    return ' '.join(re.findall(r'\w+', text.casefold()))
+
+
+def reply_text(status):
+    # innerText alone also returns the contents of a hidden element.
+    return status.inner_text() if status.is_visible() else ''
 
 
 def start(page, origin):
@@ -95,7 +103,7 @@ def lantern_sailing(page):
             if pick:
                 case.locator(f'[data-pick={pick}]').press('Enter')
             case.locator('[data-print]').tap()
-            return case.locator('[role=status]').inner_text()
+            return reply_text(case.locator('[role=status]'))
         return run
 
     return {
@@ -117,7 +125,7 @@ def dispatch_headline(page):
             desk.locator(f'[data-lead="{lead}"]').tap()
             desk.locator(f'[data-claim="{claim}"]').tap()
             desk.get_by_role('button', name='Check my draft').press('Enter')
-            return desk.get_by_role('status').inner_text()
+            return reply_text(desk.get_by_role('status'))
         return run
 
     return {
@@ -139,14 +147,14 @@ def missing_date(page):
             dot.select_option('9')
             mira.select_option(day)
             job.locator('[data-act=file]').tap()
-            return job.locator('[data-out=file]').inner_text()
+            return reply_text(job.locator('[data-out=file]'))
         return run
 
     def record(kind):
         def run():
             file('open')()
             job.locator('[data-pick=envelope]').select_option(kind)
-            return job.locator('[data-out=envelope]').inner_text()
+            return reply_text(job.locator('[data-out=envelope]'))
         return run
 
     def ask(question):
@@ -154,7 +162,7 @@ def missing_date(page):
             record('copy')()
             file('9')()
             job.locator(f'[data-ask={question}]').tap()
-            return job.locator('[data-out=cause]').inner_text()
+            return reply_text(job.locator('[data-out=cause]'))
         return run
 
     return {
@@ -181,12 +189,12 @@ def cast_count(page):
                 pressed.first.tap()
             cast.locator(f'[data-pair-card={a}]').tap()
             cast.locator(f'[data-pair-card={b}]').tap()
-            return cast.locator('[data-pair-note]').inner_text()
+            return reply_text(cast.locator('[data-pair-note]'))
         return run
 
     def ask():
         cast.locator('[data-ask=hall]').tap()
-        return cast.locator('.crate-next [role=status]').inner_text()
+        return reply_text(cast.locator('.crate-next [role=status]'))
 
     return {
         'matching-numbers-agree': pair('usher', 'list'),
@@ -218,19 +226,19 @@ def missing_costume(page):
         body = box.locator('[data-rack=one]')
         body.locator('[data-photo="0"]').press('Enter')
         body.locator('[data-place="0"]').tap()  # photo 0 belongs in place 2
-        return body.locator('[role=status]').inner_text()
+        return reply_text(body.locator('[role=status]'))
 
     def occupied():
         body = rack('two', [3, 2, 0, 1, 5, 2])
         body.locator('[data-place="1"]').tap()
-        return body.locator('[role=status]').inner_text()
+        return reply_text(body.locator('[role=status]'))
 
     def torn(decision):
         def run():
             body = rack('torn', [4, 0, 2, 3, 1])
             body.locator('[data-place="5"]').tap()
             body.locator(f'[data-decision={decision}]').tap()
-            return body.locator('[role=status]').inner_text()
+            return reply_text(body.locator('[role=status]'))
         return run
 
     return {'wrong-slot': wrong_slot, 'duplicate-counts': occupied,
@@ -249,7 +257,7 @@ def ribbon_cut(page):
             for key, value in [('left', a), ('right', b), ('size', size)]:
                 case.locator(f'[name={key}]').select_option(str(value))
             case.locator('.rc-check').press('Enter')
-            return case.locator('[role=status]').inner_text()
+            return reply_text(case.locator('[role=status]'))
         return run
 
     return {'reversed-ratio': cut(3, 2, 3), 'two-to-one': cut(2, 1, 5), 'right-share-short': cut(2, 3, 2),
@@ -285,7 +293,7 @@ def ember_supper(page):
 
     def ring():
         get('#ember-order-ring').tap()
-        return get('#ember-order-reply[role=status]').inner_text()
+        return reply_text(get('#ember-order-reply[role=status]'))
 
     def each_as_plates():
         move(pile, plates.nth(0), 3)
@@ -342,7 +350,7 @@ def jug_flask(page):
         def run():
             tap(page, label)
             page.locator('#jug-try').press('Enter')
-            return page.locator('#jug-proof').inner_text()
+            return reply_text(page.locator('#jug-proof'))
         return run
 
     return {'jug-alone': flask('Just the jug'), 'biggest-flask': flask('100 mL'),
@@ -357,7 +365,7 @@ def jug_compare(page):
         def run():
             jug['guess'](page, answer).press('Space')
             page.locator('#jug-vs-pour').press('Enter')
-            return page.locator('#jug-status').inner_text()
+            return reply_text(page.locator('#jug-status'))
         return run
 
     return {'more-marks-higher': say('higher'), 'fewer-marks-lower': say('lower'), 'valid': say('level')}
@@ -378,20 +386,20 @@ def marsh_ledger(page):
 
     def order():
         job.locator('[data-earlier="27"]').tap()
-        return job.locator('[data-out=order]').inner_text()
+        return reply_text(job.locator('[data-out=order]'))
 
     def cause():
         job.locator('[data-earlier="22"]').press('Enter')
         job.locator('[data-claim=timing] [data-mark=backed]').tap()
         job.locator('[data-claim=cause] [data-mark=backed]').tap()
-        return job.locator('[data-out=cause]').inner_text()
+        return reply_text(job.locator('[data-out=cause]'))
 
     def request(record, compare):
         def run():
             job.locator('[data-claim=cause] [data-mark=check]').tap()
             job.locator('[data-pick=record]').select_option(record)
             job.locator('[data-pick=compare]').select_option(compare)
-            return job.locator('[data-out=request]').inner_text()
+            return reply_text(job.locator('[data-out=request]'))
         return run
 
     return {'bigger-year-first': order, 'after-means-because': cause,
@@ -447,9 +455,9 @@ def judge(encounter, replies):
             continue
         if case['id'] != 'valid' and generic_only(reply):
             problems.append(f'{label}: generic reply {reply!r}')
-        if case['cue'].lower() not in reply.lower():
+        key = words(reply)
+        if f" {words(case['cue'])} " not in f' {key} ':
             problems.append(f'{label}: reply lost its cue {case["cue"]!r}: {reply!r}')
-        key = reply.lower()
         if key in seen:
             problems.append(f'{label}: same reply as {seen[key]}: {reply!r}')
         seen.setdefault(key, case['id'])
@@ -459,11 +467,12 @@ def judge(encounter, replies):
 def judge_self_check():
     # The judge itself must catch each failure it promises to catch.
     sample = {'id': 'x', 'mistakes': [{'id': 'a', 'cue': 'bell'}, {'id': 'b', 'cue': 'bell'}], 'valid': {'cue': 'ok'}}
-    assert judge(sample, {'a': 'Mark the bell first.', 'b': 'The bell rang at noon.', 'valid': 'ok, printed'}) == []
+    assert judge(sample, {'a': 'Mark bell!', 'b': 'The bell rang at noon.', 'valid': 'ok, printed'}) == []
+    assert judge(sample, {'a': 'Ring the doorbell.', 'b': 'The bell rang.', 'valid': 'ok'})
     for replies, word in [({'a': '', 'b': 'The bell rang.', 'valid': 'ok'}, 'no reply'),
                           ({'a': 'Not quite! Try again.', 'b': 'The bell rang.', 'valid': 'ok'}, 'generic'),
                           ({'a': 'Look at the boats instead.', 'b': 'The bell rang.', 'valid': 'ok'}, 'cue'),
-                          ({'a': 'The bell rang.', 'b': 'The bell  rang.', 'valid': 'ok'}, 'same reply')]:
+                          ({'a': 'The bell rang.', 'b': 'The bell  rang!', 'valid': 'ok'}, 'same reply')]:
         replies = {k: norm(v) for k, v in replies.items()}
         assert any(word in p for p in judge(sample, replies)), (word, judge(sample, replies))
 

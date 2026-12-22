@@ -13,7 +13,7 @@
         {"id": "first-of-day", "edition": "first", "strategy": "Names the first boat of the day, the reed boat, instead of the first boat after the bell.", "cue": "before the bell"},
         {"id": "ignores-bell", "edition": "first", "strategy": "Marks only the two boats and leaves the bell out.", "cue": "bell"},
         {"id": "tie-as-later", "edition": "stamp", "strategy": "Treats a boat stamped at the same time as the bell as leaving after it.", "cue": "same time"},
-        {"id": "names-past-record", "edition": "late", "strategy": "Names the last listed boat even though both left before a noon bell.", "cue": "noon"}
+        {"id": "names-past-record", "edition": "late", "strategy": "Names the last listed boat even though both left before a noon bell.", "cue": "record stops"}
       ],
       "valid": {"edition": "first", "cue": "apple boat"}
     },
@@ -23,7 +23,7 @@
       "source": "spec 691 dispatch draft",
       "mistakes": [
         {"id": "flips-report", "strategy": "Prints 'no reeds' as a plain fact when the keeper's note says reeds reached past the post.", "cue": "opposite"},
-        {"id": "adds-no-to-source", "strategy": "Credits the keeper with a 'no' the keeper never wrote.", "cue": "keeper reports"},
+        {"id": "adds-no-to-source", "strategy": "Credits the keeper with a 'no' the keeper never wrote.", "cue": "word “no”"},
         {"id": "unattributed-fact", "strategy": "Prints the keeper's single report as plain fact with no name.", "cue": "one report"}
       ],
       "valid": {"cue": "another witness"}
@@ -36,7 +36,7 @@
         {"id": "shared-detail-dates", "strategy": "Files Mira's undated page on June 9 because the geese also appear on Dot's June 9 page.", "cue": "every day"},
         {"id": "another-undated", "strategy": "Asks for another undated page to settle the day.", "cue": "no date"},
         {"id": "other-writer-date", "strategy": "Uses Dot's log, which has its own date, to date Mira's page.", "cue": "own date"},
-        {"id": "date-means-cause", "strategy": "Once the date is settled, treats the date as explaining why the geese ran.", "cue": "why"}
+        {"id": "date-means-cause", "strategy": "Asks which day it was again when trying to find out why the geese ran.", "cue": "does not say why"}
       ],
       "valid": {"cue": "copy gives June 9"}
     },
@@ -45,7 +45,7 @@
       "place": "Act V, Paris archive, Gazette cast list",
       "source": "LG-last-crate cast cards",
       "mistakes": [
-        {"id": "matching-numbers-agree", "strategy": "Takes the Monday cast list and the Tuesday usher's note as confirming each other because both say four.", "cue": "rehearsal"},
+        {"id": "matching-numbers-agree", "strategy": "Asked which counts clash, picks the two fours instead of comparing counts at the same bell.", "cue": "different things"},
         {"id": "ticket-count", "strategy": "Asks for Tuesday's ticket count to settle how many actors were on stage.", "cue": "audience"}
       ],
       "valid": {"cue": "same bell"}
@@ -55,9 +55,9 @@
       "place": "Act II, Story Loft, costume rack",
       "source": "spec 705 LG-150",
       "mistakes": [
-        {"id": "wrong-slot", "strategy": "Files a photo in a slot whose hat or bow does not match.", "cue": "Check the"},
-        {"id": "duplicate-counts", "strategy": "After filing, picks a pair that is already on the rack as the missing outfit.", "cue": "Already"},
-        {"id": "photo-fixes-bow", "strategy": "Takes a photo for the pair the torn bow cannot make.", "cue": "reach"}
+        {"id": "wrong-slot", "strategy": "Matches the cap but puts the checked bow in the dotted bow’s slot.", "cue": "bow"},
+        {"id": "duplicate-counts", "strategy": "After filing, picks a pair that is already on the rack as the missing outfit.", "cue": "already here"},
+        {"id": "photo-fixes-bow", "strategy": "Takes a photo for the pair the torn bow cannot make.", "cue": "won’t reach"}
       ],
       "valid": {"cue": "Five outfits"}
     },
@@ -68,7 +68,7 @@
       "mistakes": [
         {"id": "reversed-ratio", "strategy": "Gives Pip three blocks and Dot two, reversing two-to-three.", "cue": "swapped"},
         {"id": "two-to-one", "strategy": "Fills the roll but gives Pip twice Dot's share.", "cue": "twice"},
-        {"id": "right-share-short", "strategy": "Keeps two-to-three but uses blocks too small for the roll.", "cue": "leaves"},
+        {"id": "right-share-short", "strategy": "Keeps two-to-three but uses blocks too small for the roll.", "cue": "ribbon over"},
         {"id": "right-share-long", "strategy": "Keeps two-to-three but uses blocks too big for the roll.", "cue": "past the roll"}
       ],
       "valid": {"cue": "Both bows fit"}
@@ -80,7 +80,7 @@
       "mistakes": [
         {"id": "leaves-pile", "strategy": "Rings with puffs still on the pile.", "cue": "waiting"},
         {"id": "each-as-plates", "strategy": "Reads 'two each' as 'two plates' and puts three on each.", "cue": "more than two"},
-        {"id": "unequal-plates", "strategy": "Shares all six but leaves the plates unequal.", "cue": "match"},
+        {"id": "unequal-plates", "strategy": "Shares all six but leaves the plates unequal.", "cue": "don’t match"},
         {"id": "plates-as-each", "strategy": "Reads 'two guests' as 'two each' and lays three plates.", "cue": "no guest"}
       ],
       "valid": {"cue": "Toasty"}
@@ -101,8 +101,8 @@
       "place": "Act I, Farm, Pip's jug (Compare)",
       "source": "spec 679 jug compare, PR 728",
       "mistakes": [
-        {"id": "more-marks-higher", "strategy": "Says two of Baker's quarter marks stand higher than Barn's one half mark, counting marks.", "cue": "quarters"},
-        {"id": "fewer-marks-lower", "strategy": "Says Baker's two marks stand lower because a quarter is a small piece.", "cue": "quarters"}
+        {"id": "more-marks-higher", "strategy": "Says two of Baker's quarter marks stand higher than Barn's one half mark, counting marks.", "cue": "two of them make one"},
+        {"id": "fewer-marks-lower", "strategy": "Says Baker's two marks stand lower because a quarter is a small piece.", "cue": "two of them make one"}
       ],
       "valid": {"cue": "Just as you said"}
     },
