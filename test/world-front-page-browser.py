@@ -147,7 +147,7 @@ def play(page, origin):
     choose(fold, 'Two readers, two reasons')
     pair(fold)
     choose(fold, 'One reader’s week')
-    expect(one).to_contain_text('storm stories that are hidden')
+    expect(one).to_contain_text('Only the miller’s story could have started this week')
     page.locator('#a4-close').tap()
     first['back_to_path'](page)
     rack = visit(page, '#book-open', '#repeating-rack')
