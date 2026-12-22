@@ -426,6 +426,7 @@ function render(){
   // Spec 322 §4: the explorer's look, set before any route returns early.
   if(!choosingExplorer&&styleOf(state)==='field-journal')document.documentElement.dataset.style='field-journal';else delete document.documentElement.dataset.style;
   const hash=location.hash||'#home', [root,slug,detail]=hash.slice(1).split('/');
+  if(hash==='#willowbank')return location.replace('/world/');
   // Spec 358: first use, a new day and opening a room, only for the chosen explorer.
   if(choosingExplorer||root==='atlas')setActiveRooms(null);else touchActiveRooms(hash);
   if(root!=='atlas'||choosingExplorer)resetGrownupAtlas();
