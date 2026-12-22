@@ -14,3 +14,15 @@
 .ss-stage strong { display:block; text-align:center; background:#ffdd96; padding:.3rem; color:#502637 }
 .ss-cards { display:flex; flex-wrap:wrap; gap:.3rem; background:#70432e }
 .ss-cards > div { flex:1 1 8rem; padding:.3rem; background:#fff2d4; font-weight:bold; line-height:1.3; color:#4c2430 }
+
+/* In short landscape share the heading row so the whole plank still fits. */
+@media (max-height:510px) and (min-width:530px) {
+  #mill[open]:has(#stop-the-crate:not([open])) {
+    display:grid; grid-template-columns:minmax(0,1fr) auto; column-gap:.4rem;
+  }
+  #mill :is(#mill-play,#mill-wait,#mill-message) { grid-column:1 / -1 }
+  #mill #stop-the-crate:not([open]) { grid-area:1 / 2; margin:0; border:0 }
+  #mill #stop-the-crate:not([open]) > summary {
+    box-sizing:border-box; min-height:44px; padding:.7rem .3rem; font-size:.9rem; border-radius:.6rem;
+  }
+}
