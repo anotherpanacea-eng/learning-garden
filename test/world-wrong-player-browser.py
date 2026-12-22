@@ -336,7 +336,7 @@ def pip_jug(page):
     page.locator('#pip-jug').tap()
 
     def settings(value):
-        page.locator('#jug-settings').press('Enter')
+        page.locator('#jug-settings').tap()  # a key sent while the jug is still taking focus can be lost
         editor = page.locator('#play-preferences[open]')
         editor.locator(f'input[value="{value}"]').press('Space')
         editor.get_by_role('button', name='Done').press('Enter')
