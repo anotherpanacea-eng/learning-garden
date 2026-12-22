@@ -89,6 +89,12 @@ def play(page, origin):
     expect(mats).to_contain_text('past the window')
     markers = mats.locator('[data-marker]').all_inner_texts()
     assert len(markers) == 3
+    for door, content in [('Tickets', '#loft-dish'), ('Audience', '#loft-garden'), ('Drinks', '#loft-tray')]:
+        tap(page, door)
+        expect(page.locator(content)).to_be_visible()
+    tap(page, 'Stage')
+    expect(mats).to_be_visible()
+    assert markers == mats.locator('[data-marker]').all_inner_texts()
     opener = mats.locator('[data-help] summary')
     opener.press('Enter')
     for _ in range(3):

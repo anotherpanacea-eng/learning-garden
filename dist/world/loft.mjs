@@ -611,7 +611,7 @@ export function attachLoft(scene, round, farms, refresh, audio) {
     get('leave').onclick = () => leave(true);
     pour(0);
     function visit(index) {
-      each('section', (panel,i) => panel.hidden = i !== index);
+      each(':scope > section', (panel,i) => panel.hidden = i !== index);
       each('[data-door]', (b,i) => b.setAttribute('aria-pressed', i === index));
       if (counters[index] !== 'Drinks') leave(false);
       if (counters[index] !== 'Tickets') leaveBuns(false);
