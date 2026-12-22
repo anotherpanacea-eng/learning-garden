@@ -14,12 +14,12 @@ Follow [49 §§5 and 8](49-six-act-curriculum.md), [120](120-keeper-of-the-ways.
 - **No typing in this slice.** The typed option is out of scope. Any later typed line must meet [702 §5](702-next-encounters.md)’s writing boundary in full (plain text in the open editor only, no storage, export, logs, model or network; cleared on discard, leaving, farm change or exit; warned before typing) and pass its own privacy review.
 - **Many good answers.** Several bench places and reasons are defensible. Feedback asks about the visitor; it never grades a choice. A circular reason (“by the queue because the queue is there”) gets “What about the queue helps the visitor?”, adapted from Marble’s research.
 - **Visit-only.** No `worldMarks`, `story`, `progress` or Library write. No timer or score.
-- **Independent settings.** `prefs.reading` sets tile wording length; `prefs.math` has no effect. A change keeps every placed tile.
+- **Independent settings.** The in-fold Reading control starts at `prefs.reading` and sets tile wording length; `prefs.math` has no effect. A change keeps every placed tile.
 - **Access.** Muted, 320 px, offline, temporary play, reduced motion, keyboard and touch. Tiles are buttons; placing is tap tile, tap slot. The town map is labelled. Vary the fitting choice’s position.
 
 ## 2. Where it lives
 
-Host: the Act IV panel. In `dist/world/act-four-panel.mjs`, when the meeting chapter is shown, add a closed `study()` fold **A bench for the queue** next to the meeting (not inside `mountMeeting`, so the meeting’s state stays separate). New `dist/world/queue-bench-core.mjs`, `dist/world/queue-bench.mjs` (also exports `mountInterval(node, prefs)` for §6) and CSS, added to `scripts/build-world-offline.mjs`. Tests `test/world-queue-bench-checks.mjs` and `test/world-queue-bench-browser.py`. Transfer host: Lucie’s bookstall (`attachBookstall`). Follow the private-draft pattern of `proof-desk.mjs` (draft and revision shown side by side, reread control) without its textarea.
+Host: the Act IV panel. In `dist/world/act-four-panel.mjs`, when the meeting chapter is shown, add a closed `study()` fold **A bench for the queue** next to the meeting (not inside `mountMeeting`, so the meeting’s state stays separate). New `dist/world/queue-bench-core.mjs`, `dist/world/queue-bench.mjs` (also exports `mountInterval(node, prefs)` for §6) and CSS, added to `scripts/build-world-offline.mjs`. Tests `test/world-queue-bench-checks.mjs` and `test/world-queue-bench-browser.py`. Transfer host: Lucie’s bookstall (`attachBookstall`). Follow the private-draft pattern of `proof-desk.mjs` (draft and revision shown side by side, reread control) without its textarea. Follow [706 §2](706-turn-over-the-front-page.md#2-where-it-lives) for the bookstall visit and local Reading control.
 
 ## 3. The request
 
@@ -40,6 +40,7 @@ Always available, never required.
 - “the queue is there” gets “What about the queue helps the visitor?” At the stage point out where the queue really is.
 - “it is a nice colour” gets “How does the colour help this visitor?”
 - “it keeps the middle path clear” helps the carter. For the tired visitor, ask how the seat helps with the wait.
+
 **Read it back** shows the whole sentence together, wrapping on a narrow screen, and hides the map until the player returns to editing.
 
 **Change the visitor (revision).** Show the tired visitor’s completed request as **draft**. If none is complete, supply “Put the bench by the door queue because the line is long and slow.” Leave any unfinished work in Write the request alone. Copy the draft into **revision** for the carter. Invite one change, then let the player swap tiles and reread as often as needed. Keep the draft unchanged beside the revision (stack on a phone). The player chooses which to give the hall manager.
@@ -71,7 +72,7 @@ Fold **A book for the interval**, fully supplied. A performer has only a short i
 
 ## 8. Checks before landing a build
 
-Core: check §4 replies for both visitors, especially a bench blocking the very path it claims to clear. Revision leaves the draft untouched. Browser, muted 320 × 640, offline, reduced motion: open the Act IV panel, open the fold by keyboard, open Change the visitor first with the supplied draft, step Get ready, write and read back a request, use the circular reason and swap it, change the visitor and revise, try help without losing either version, preview the paper sheet, then change both book and reason at the bookstall. Confirm no `textarea` or `input[type=text]` exists in either fold. Meeting state and offers unchanged after the fold is used. Second farm and temporary farm start fresh; saved data byte-identical. Existing Act IV and bookstall suites still pass.
+Core: check §4 replies for both visitors, especially a bench blocking the very path it claims to clear. Revision leaves the draft untouched. Browser, muted 320 × 640, offline, reduced motion: open the Act IV panel, open the fold by keyboard, open Change the visitor first with the supplied draft, step Get ready, write and read back a request, use the circular reason and swap it, change the visitor and revise, switch reading and try help without losing either version, preview the paper sheet, then change both book and reason at the bookstall. Reopen the stall and check the recommendation has cleared. Confirm no `textarea` or `input[type=text]` exists in either fold. Meeting state and offers unchanged after the fold is used. Second farm and temporary farm start fresh; saved data byte-identical. Existing Act IV and bookstall suites still pass.
 
 ## 9. Study record
 

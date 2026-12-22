@@ -14,12 +14,16 @@ Follow [49 §§5 and 8](49-six-act-curriculum.md), [120](120-keeper-of-the-ways.
 - **Fictional readers only.** Bramble, the baker, the orchard keeper and Rowan. The player operates their pretend choices. The player is never a reader: no record of what the player opens, prefers or reads, in the fold or anywhere else. No real platform names.
 - **Visit-only.** State lives in memory for this opening. No `worldMarks`, `story`, `progress` or Library write. No timer, score or tally.
 - **Deterministic rule.** One declared rule, printed on the board’s back: “Each day show one more story like the first one opened, until the front is full of that kind.” No randomness.
-- **Independent settings.** `prefs.math` picks the first case (`pictures` and `work`: One reader’s week; `plan`: Two readers, two reasons). `prefs.reading` changes wording only and keeps every card position.
+- **Independent settings.** `prefs.math` picks the first case (`pictures` and `work`: One reader’s week; `plan`: Two readers, two reasons). Use the case picker to switch without losing either board. Reading changes the prompts while keeping the headlines, predictions and card positions.
 - **Access.** Muted, 320 px, offline, temporary play, reduced motion, keyboard and touch. Card sides and piles carry text labels. Turning a card over is a button. Vary the position of the fitting choice between questions; keep it stable within a question.
 
 ## 2. Where it lives
 
 Host: `mountGazette` in `dist/world/act-four-gazette.mjs`. After the existing `study(... 'lantern-time' ...)` line add `study(root, 'front-page', 'Turn over the front page', node => mountFrontPage(node, prefs))`. New `dist/world/front-page-core.mjs` (pure) and `dist/world/front-page.mjs` (DOM, also exports `mountRack(node, prefs)` for §6), plus CSS. Add to `scripts/build-world-offline.mjs`. Tests: `test/world-front-page-checks.mjs` and `test/world-front-page-browser.py`. Transfer host: Lucie’s bookstall dialog from `attachBookstall` in `dist/world/bookstall.mjs`, as a closed `study()` fold.
+
+**Bookstall visits (706, 708, 709, 710).** Put the closed studies after `#book-desk` when the desk opens successfully. Hide them during Help, Sources and Nile cards without losing the attempt. The dialog survives closing, so remove the studies in `cleanUp()` and mount afresh with `farms.preferences` on the next visit.
+
+**Reading.** In each fold, start the local Reading control from `prefs.reading`, as in `lantern-time.mjs`. Offer short prompts, fuller directions or the original character’s wording. Keep the evidence and work in place. Never write the choice back to the farm.
 
 ## 3. The model
 
@@ -32,7 +36,7 @@ A reader’s week starts with S1 and W1 on the front. The player opens one for t
 A case picker offers **Get ready**, **One reader’s week**, **Two readers, two reasons**.
 
 **Get ready (hard prerequisites, on a spare sorting bench).** Three short steps with **Next**, separate from the board:
-1. *Computers in Everyday Life* (`mt_XbGfVhfiUz`). Bobbin sorts a tray of seed cards by hand. Beside it a pretend card reader reads a printed mark and drops each card left or right. The player taps the **input** (the card) and the **output** (the tray it lands in) on the reader.
+1. *Computers in Everyday Life* (`mt_XbGfVhfiUz`). Bobbin sorts a tray of seed cards by hand. Beside it a pretend card reader reads a printed mark and drops each card into a tray. The player taps the **input** (the card) and the **output** (the tray it lands in) on the reader.
 2. *Step-by-Step Instructions* (`mt__p5n8z5soJ`). Put stars on the left, even if they also have a stripe. Read down and stop at the first match. “Star? Put it left. Stripe? Put it right. Otherwise put it in the middle.” Step through four cards (plain, stripe, star, striped star). Swap the first two lines and rerun. Only the striped star moves, from left to right.
 3. *Data and Information for Computers* (`mt_kH1DzOPsXG`). A scan log line reads “Card 3 · star · left.” Which can the log tell us: **why Bobbin starred it**, **which tray card 3 went to**, or **both**? Only the tray. Explain: “The log records what was scanned. It can’t tell what Bobbin was thinking.”
 Always available, never required.
@@ -66,7 +70,7 @@ Fold **The rack that repeats** at Lucie’s bookstall, fully supplied. A pretend
 
 ## 8. Checks before landing a build
 
-Core: day-1 front is S1 and W1; day 2 keeps both and adds S2 or W2 to match the opening, days 3 to 5 show only that side’s three cards, and the hidden pile always holds the rest; swapping one reader’s opening changes only that board; reasons never change any board. Browser, muted 320 × 640, offline, reduced motion: open the Gazette, open the fold by keyboard, step Get ready, run Bramble’s week, turn the board over, reverse the opening, run both readers, swap one, open help and confirm boards unchanged, then complete the bookstall fold. Second farm and temporary farm open fresh; saved farm data byte-identical. Existing Gazette and bookstall suites still pass.
+Core: day-1 front is S1 and W1; day 2 keeps both and adds S2 or W2 to match the opening, days 3 to 5 show only that side’s three cards, and the hidden pile always holds the rest; swapping one reader’s opening changes only that board; reasons never change any board. Browser, muted 320 × 640, offline, reduced motion: open the Gazette, open the fold by keyboard, step Get ready, run Bramble’s week, switch reading without losing the prediction, turn the board over, reverse the opening, run both readers, swap one, open help and confirm boards unchanged, then complete the bookstall fold. Reopen the stall and check the rack starts fresh. With `plan` check that the paired readers open first. Second farm and temporary farm open fresh; saved farm data byte-identical. Existing Gazette and bookstall suites still pass.
 
 ## 9. Study record
 

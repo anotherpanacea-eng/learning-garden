@@ -14,12 +14,12 @@ Follow [49 §§5 and 8](49-six-act-curriculum.md), [120](120-keeper-of-the-ways.
 - **Pretend machines only.** Both boxes are invented and labelled “pretend.” No real product names. The player types nothing; every word to check is supplied on a card. No real spell checker, model or network call.
 - **Withhold judgement.** The fold never says one kind of box is smarter or better. One case shows the fixed list giving the better suggestion.
 - **Visit-only.** No `worldMarks`, `story`, `progress` or Library write. No timer or score.
-- **Independent settings.** `prefs.reading` sets strip and card length; `prefs.math` has no effect. A change keeps every match and choice.
+- **Independent settings.** The in-fold Reading control starts at `prefs.reading` and changes the strip explanations and directions only. Keep all four input sentences fixed; `prefs.math` has no effect. A change keeps every match and choice.
 - **Access.** Muted (every beep has a written “Beep!” cue and a shaking outline that reduced motion replaces with a border), 320 px, offline, temporary play, keyboard and touch. Vary the fitting choice’s position.
 
 ## 2. Where it lives
 
-Host: `attachSeedOwl` in `dist/world/seed-owl.mjs`. Append a closed `study()` fold **Two boxes, one beep** at the end of `.owl-scroll`. New `dist/world/two-boxes-core.mjs` (pure; fixed results for the supplied cards) and `dist/world/two-boxes.mjs` (also exports `mountSorter(node, prefs)` for §6), plus CSS, added to `scripts/build-world-offline.mjs`. Tests `test/world-two-boxes-checks.mjs` and `test/world-two-boxes-browser.py`. Transfer host: Lucie’s bookstall (`attachBookstall`), closed fold.
+Host: `attachSeedOwl` in `dist/world/seed-owl.mjs`. Append a closed `study()` fold **Two boxes, one beep** at the end of `.owl-scroll`. New `dist/world/two-boxes-core.mjs` (pure; fixed results for the supplied cards) and `dist/world/two-boxes.mjs` (also exports `mountSorter(node, prefs)` for §6), plus CSS, added to `scripts/build-world-offline.mjs`. Tests `test/world-two-boxes-checks.mjs` and `test/world-two-boxes-browser.py`. Transfer host: Lucie’s bookstall (`attachBookstall`), closed fold. Follow [706 §2](706-turn-over-the-front-page.md#2-where-it-lives) for the bookstall visit and local Reading control.
 
 ## 3. The two boxes
 
@@ -73,7 +73,7 @@ Fold **The photo sorter**, fully supplied. A pretend photo sorter for Lucie’s 
 
 ## 8. Checks before landing a build
 
-Core: both boxes suggest *bridge* for *brige* and *orchard* for *orchrd*; for *hayloft* the list box beeps and suggests *haylofts* while the guesser stays silent; for *landng* the list suggests *landing* and the guesser *planting*. Browser, muted 320 × 640, offline, reduced motion: open Bobbin’s window, open the fold by keyboard, step Get ready, start with Hidden strips and test the missing word before uncovering the box, then complete the other cases, open help and confirm matches unchanged, then complete the bookstall fold. Confirm `worldMarks.windowRule` and the owl’s sort are unchanged. Second farm and temporary farm start fresh; saved data byte-identical. Existing seed-owl and bookstall suites still pass.
+Core: both boxes suggest *bridge* for *brige* and *orchard* for *orchrd*; for *hayloft* the list box beeps and suggests *haylofts* while the guesser stays silent; for *landng* the list suggests *landing* and the guesser *planting*. Browser, muted 320 × 640, offline, reduced motion: open Bobbin’s window, open the fold by keyboard, step Get ready, start with Hidden strips and test the missing word before uncovering the box, then complete the other cases, switch reading and open help with matches unchanged, then complete the bookstall fold. Reopen the stall and check the sorter starts fresh. Confirm `worldMarks.windowRule` and the owl’s sort are unchanged. Second farm and temporary farm start fresh; saved data byte-identical. Existing seed-owl and bookstall suites still pass.
 
 ## 9. Study record
 

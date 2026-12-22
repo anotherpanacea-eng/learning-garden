@@ -15,12 +15,12 @@ Follow [49 §§5 and 8](49-six-act-curriculum.md), [120](120-keeper-of-the-ways.
 - **Two defensible readings.** Where a line can be played more than one way, any reading is accepted once the player points to a word that supports it. The game never decides a line is “really” scary or funny.
 - **Visit-only.** No `worldMarks`, `story`, `progress` or Library write. No timer or score.
 - **Sound is optional.** Every line is printed. Offer **Hear it** when `audio.localVoice()` is available and `#mute-world` is unpressed. Use the Loft’s `audio.speak(couplet)` so world mute applies. Call `audio.stopHearing()` on leaving Get ready, closing the fold or leaving the Loft. Silent play is complete but is never described as listening.
-- **Independent settings.** `prefs.reading` sets line length (`short` uses the lines below; `longer` and `original` add one sentence of stage direction around each, same key words). `prefs.math` has no effect. Every selection survives a reading change.
+- **Independent settings.** The in-fold Reading control starts at `prefs.reading` and sets line length (`short` uses the lines below; `longer` and `original` add one sentence of stage direction around each, same key words). `prefs.math` has no effect. Every selection survives a reading change.
 - **Access.** Muted, 320 px, offline, temporary play, reduced motion, keyboard and touch. Each selectable word or phrase is a button labelled with its text. Cue cards carry text and an icon. Vary the fitting choice’s position across questions.
 
 ## 2. Where it lives
 
-Host: `attachLoft` in `dist/world/loft.mjs`, `study(get('stage'), 'under-floor', 'Something under the floor', root => mountFloor(root, farms.preferences, audio))` after the costume rack and any scenery fold. New `dist/world/under-floor-core.mjs`, `dist/world/under-floor.mjs` (also exports `mountRoom(node, prefs)` for §5) and CSS, added to `scripts/build-world-offline.mjs`. Tests `test/world-under-floor-checks.mjs` and `test/world-under-floor-browser.py`. Transfer host: Lucie’s bookstall (`attachBookstall`), closed `study()` fold.
+Host: `attachLoft` in `dist/world/loft.mjs`, `study(get('stage'), 'under-floor', 'Something under the floor', root => mountFloor(root, farms.preferences, audio))` after the costume rack and any scenery fold. New `dist/world/under-floor-core.mjs`, `dist/world/under-floor.mjs` (also exports `mountRoom(node, prefs)` for §5) and CSS, added to `scripts/build-world-offline.mjs`. Tests `test/world-under-floor-checks.mjs` and `test/world-under-floor-browser.py`. Transfer host: Lucie’s bookstall (`attachBookstall`), closed `study()` fold. Follow [706 §2](706-turn-over-the-front-page.md#2-where-it-lives) for the bookstall visit and local Reading control.
 
 ## 3. The cases
 
@@ -59,7 +59,7 @@ Fold **A quiet, crowded room** at Lucie’s bookstall, fully supplied. Two short
 
 ## 7. Checks before landing a build
 
-Core: slot fits (*Scritch* drummer, *tickled* Pip); any how-to-play card accepted with a sound or feeling word and prompted again for any other word; *caught* is the only changed word; “no word here does” fits the plain line; the sound continues but its source is unknown, and all three volumes work. Browser, muted 320 × 640, offline, reduced motion: open the Loft, open the fold by keyboard, run Get ready silently and confirm the printed route and grown-up note, enter One word changed before Find the cues, then complete all three cases, open help and confirm selections unchanged, switch reading mid-case and confirm selections kept, then complete the bookstall fold. Second farm and temporary farm start fresh; saved data byte-identical. Existing Loft and bookstall suites still pass.
+Core: slot fits (*Scritch* drummer, *tickled* Pip); any how-to-play card accepted with a sound or feeling word and prompted again for any other word; *caught* is the only changed word; “no word here does” fits the plain line; the sound continues but its source is unknown, and all three volumes work. Browser, muted 320 × 640, offline, reduced motion: open the Loft, open the fold by keyboard, run Get ready silently and confirm the printed route and grown-up note, enter One word changed before Find the cues, then complete all three cases, open help and confirm selections unchanged, switch reading mid-case and confirm selections kept, then complete the bookstall fold and check its selections clear on leaving the stall. Second farm and temporary farm start fresh; saved data byte-identical. Existing Loft and bookstall suites still pass.
 
 ## 8. Study record
 
