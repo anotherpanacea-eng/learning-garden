@@ -6,6 +6,8 @@ Entry point for the multi-model task factory defined in [spec 667](../docs/specs
 
 ## Teaching at different depths
 
+For the [three tracks after the scenery comparison](orders/willowbank-encounters/README.md), use the [teaching checks](lesson-brief.md#try-to-break-the-lesson) before calling a journey complete.
+
 For every new educational encounter, use the [two routes in the lesson brief](lesson-brief.md#two-routes-into-every-new-encounter). The reviewer checks that the first action is possible with support and the deeper question changes the reasoning. Keep both available immediately. See the [opening commissions](orders/willowbank-choices/README.md) for independent math and reading choices.
 
 ## Prose in the game

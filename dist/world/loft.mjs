@@ -1,3 +1,4 @@
+import {mountFloor} from './under-floor.mjs';
 import {mountScenery} from './sliding-scenery.mjs';
 import {mountCostume} from './costume-rack.mjs';
 import {study} from './workshop.mjs';
@@ -139,6 +140,7 @@ export function attachLoft(scene, round, farms, refresh, audio) {
     hush?.();
     drop?.();
     dropBun?.();
+    audio.stopHearing();
     dialog.close();
     dialog.remove();
     dialog = null;
@@ -159,6 +161,7 @@ export function attachLoft(scene, round, farms, refresh, audio) {
     mountPlan(get('buns').parentElement, 'bun', farms.preferences);
     study(get('stage'), 'costume-rack', 'Pip’s missing costume', root => mountCostume(root, farms.preferences));
     study(get('stage'), 'sliding-scenery', 'Pip’s sliding scenery', root => mountScenery(root, farms.preferences));
+    study(get('stage'), 'under-floor', 'Scritch, scritch', root => mountFloor(root, farms.preferences, audio));
     const each = (selector, fn) => dialog.querySelectorAll(selector).forEach(fn);
     const canvas = dialog.querySelector('canvas');
     const given = offers(round.story);
@@ -616,7 +619,7 @@ export function attachLoft(scene, round, farms, refresh, audio) {
       if (counters[index] !== 'Drinks') leave(false);
       if (counters[index] !== 'Tickets') leaveBuns(false);
       if (index === 0) direct();
-      else { stop?.(); hush(); step = -1; }
+      else { audio.stopHearing(); stop?.(); hush(); step = -1; }
     }
     each('[data-door]', (b,i) => b.onclick = () => visit(i));
     dialog.oncancel = e => { e.preventDefault(); close(); };

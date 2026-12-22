@@ -1,0 +1,29 @@
+{
+  "id": "INVESTIGATE-duck-march",
+  "type": "INVESTIGATE",
+  "tier": "A-deep",
+  "batch": "willowbank-encounters",
+  "inputs": {
+    "pins": {
+      "main": "58da0001d2f6535eba7dbdc99c04f8a4aab77979"
+    },
+    "files": [
+      "factory/lesson-brief.md",
+      "factory/out/investigate/twelve-next-lessons.md"
+    ],
+    "seat": "Codex coordinates. See the named contributors in the batch README.",
+    "brief": "LG-164. Compare three independently written four-beat rehearsals on a single brief."
+  },
+  "output": "Isolated rehearsal and comparison note",
+  "checks": [
+    "Try an overflowing rhyme and a marching repetition.",
+    "Cover the words, try a rest and change the mood. Silent timing cannot establish rhyme by ear."
+  ],
+  "accept": "Codex reviews the study. Separate approval before building into the game.",
+  "forbid": [
+    "Personal data or curriculum awards",
+    "Changes to saved farms",
+    "High Ford changes",
+    "Production changes"
+  ]
+}

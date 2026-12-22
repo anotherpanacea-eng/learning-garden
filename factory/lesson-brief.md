@@ -25,11 +25,24 @@ A reviewer sends an incomplete proposal back before a build and a missing route 
 
 ## Challenge the move
 
-Only when a new mechanic is unsettled, invite Gemini to challenge the central action in Opus’s draft. Ask for one more surprising way to use the same toy within the same asset, time and save limits. What can the player try, what visibly changes and what might tempt them to try the opposite?
+When the interaction or its legibility is unsettled, give Gemini an early pass on the pictures, manipulation, worked example and reading choices. Invite a challenge to the central action in the draft. Ask for one more surprising way to use the same toy within the same asset, time and save limits. What can the player try, what visibly changes and what might tempt them to try the opposite?
 
 Have Opus check the alternative in the scene. Would this character want it? Can the player discover the idea by doing it? What happens if they skip help or return with no saved work? For a genuinely new mechanic collect the first ideas independently before this exchange.
 
 Codex keeps the stronger move or combines details that work together. Put the choice and one playtest question in the existing spec or PR. Preserve a good original without rewriting it for house style. If Codex combines drafts, an uninvolved Claude reviewer must clear the result under [the factory rules](../docs/specs/667-task-factory.md). A wording fix or a known regression needs no creative round.
+
+## Try to break the lesson
+
+The [scenery trial](out/investigate/bakeoff-sliding-scenery.md) had three passing journeys. Two versions let the miller accept a claim before either mat ran. Before building, name the decision the player owns and the evidence they can use. Put a wrong turn in the existing journey. Check the child’s view as well as the core.
+
+1. **Guess early.** Inspect the picture, title, reading variants and accessible names before the first move. Does any of them answer the question?
+2. **Get lucky.** Try the fitting choice with no evidence or an unrelated reason. Ask what supports it. Keep free exploration and valid alternatives open.
+3. **Change one thing.** Repeat a comparison with a different condition. Replace stale results and make sure the explanation still fits.
+4. **Answer a different question.** Recognize what the player did establish. At the mill both mats work halfway down. Explain why the top still matters.
+5. **Turn sound off.** Try a narrow screen, reduced motion, keyboard and touch. Switch reading levels mid-attempt. Keep the same work, choices and evidence. Never infer hearing from text.
+6. **Move the idea.** Give it a different purpose elsewhere. Enter there first, check help preserves the work, then leave and try another farm.
+
+Record the decisive examples alongside the ordinary tests or review. If a check doesn't apply, explain why. A scripted journey demonstrates program behavior. Only a playtest can tell us what a player understood.
 
 ## A brief another writer can use
 

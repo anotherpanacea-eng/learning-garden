@@ -1,0 +1,9 @@
+/* Lucie's paper sits on the same dark blue desk as the album. */
+#book-studies .wb-fold {
+  background: #fff9e7;
+  border-radius: .75rem;
+  overflow-wrap: anywhere;
+}
+#book-studies .wb-fold > summary { padding-inline: .75rem; border-radius: .75rem; }
+#book-studies .wb-study { padding-inline: .5rem; }
+#book-studies .wb-fold > summary:focus-visible { outline-offset: -4px; }

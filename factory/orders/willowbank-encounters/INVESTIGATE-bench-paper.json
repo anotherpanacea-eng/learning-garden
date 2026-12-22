@@ -1,0 +1,30 @@
+{
+  "id": "INVESTIGATE-bench-paper",
+  "type": "INVESTIGATE",
+  "tier": "A-deep",
+  "batch": "willowbank-encounters",
+  "inputs": {
+    "pins": {
+      "main": "58da0001d2f6535eba7dbdc99c04f8a4aab77979"
+    },
+    "files": [
+      "factory/lesson-brief.md",
+      "factory/out/investigate/twelve-next-lessons.md",
+      "docs/specs/709-a-bench-for-the-queue.md"
+    ],
+    "seat": "Codex coordinates. See the named contributors in the batch README.",
+    "brief": "LG-164. Invite an oral, drawn or written request."
+  },
+  "output": "Printable sheet and separate facilitation page",
+  "checks": [
+    "Keep the first draft when the carter arrives.",
+    "Check whether the path stays clear. Give the child room to keep the location and change the reason."
+  ],
+  "accept": "Codex reviews the study. Separate approval before building into the game.",
+  "forbid": [
+    "Personal data or curriculum awards",
+    "Changes to saved farms",
+    "High Ford changes",
+    "Production changes"
+  ]
+}

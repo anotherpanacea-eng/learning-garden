@@ -1,0 +1,30 @@
+{
+  "id": "SLICE-BUILD-two-boxes",
+  "type": "SLICE-BUILD",
+  "tier": "A",
+  "batch": "willowbank-encounters",
+  "inputs": {
+    "pins": {
+      "main": "58da0001d2f6535eba7dbdc99c04f8a4aab77979"
+    },
+    "files": [
+      "factory/lesson-brief.md",
+      "factory/out/investigate/twelve-next-lessons.md",
+      "docs/specs/710-two-boxes-one-beep.md"
+    ],
+    "seat": "Codex coordinates. See the named contributors in the batch README.",
+    "brief": "LG-163. Compare two spelling helpers with matching outputs."
+  },
+  "output": "Owl window and photo sorter",
+  "checks": [
+    "Test an ambiguous beep and a decisive missing word.",
+    "Distinguish the printed rule from the training examples on a new sign.",
+    "Open the second use first. Switch reading, mute and revisit offline at 320 px. Verify farm isolation."
+  ],
+  "accept": "Independent implementation review and existing release checks.",
+  "forbid": [
+    "Personal data or curriculum awards",
+    "Changes to saved farms",
+    "High Ford changes"
+  ]
+}

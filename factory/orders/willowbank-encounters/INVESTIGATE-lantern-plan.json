@@ -1,0 +1,30 @@
+{
+  "id": "INVESTIGATE-lantern-plan",
+  "type": "INVESTIGATE",
+  "tier": "A-deep",
+  "batch": "willowbank-encounters",
+  "inputs": {
+    "pins": {
+      "main": "58da0001d2f6535eba7dbdc99c04f8a4aab77979"
+    },
+    "files": [
+      "factory/lesson-brief.md",
+      "factory/out/investigate/twelve-next-lessons.md",
+      "docs/specs/98-lantern-circuit-bench.md"
+    ],
+    "seat": "Codex coordinates. See the named contributors in the batch README.",
+    "brief": "LG-165. Prototype Wick’s terminal puzzle off the live site."
+  },
+  "output": "Local lantern study and findings",
+  "checks": [
+    "Distinguish physical connection from appearance. Try gap, bent loop and bypass.",
+    "No simulated light on an open or bypassed route."
+  ],
+  "accept": "Codex reviews the study. Separate approval before building into the game.",
+  "forbid": [
+    "Personal data or curriculum awards",
+    "Changes to saved farms",
+    "High Ford changes",
+    "Production changes"
+  ]
+}

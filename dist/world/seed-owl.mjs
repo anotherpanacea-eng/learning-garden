@@ -1,3 +1,5 @@
+import {study} from './workshop.mjs';
+import {mountBoxes} from './two-boxes.mjs';
 import {packets, rules, sortPacket, spare, striped} from './seed-owl-core.mjs';
 
 const cardOwl = `<svg viewBox="0 0 106 104" aria-hidden="true" width="96" height="94">
@@ -33,7 +35,7 @@ function table() {
   </table>`;
 }
 
-export function attachSeedOwl(round, farms) {
+export function attachSeedOwl(round, farms, audio) {
   let dialog, origin;
   const el = id => dialog.querySelector('#owl-' + id);
 
@@ -78,6 +80,8 @@ export function attachSeedOwl(round, farms) {
         <div class="owl-row"><button id="owl-pin">Pin this rule card</button></div>
         <p id="owl-note" role="status"></p>
       </div>`;
+    study(dialog.querySelector('.owl-scroll'), 'two-boxes', 'Two boxes, one beep',
+      node => mountBoxes(node, farms.preferences, audio));
     // Keep the working card in place if the painted strip is unavailable.
     const card = el('window').querySelector('svg');
     const owl = new Image();
