@@ -213,7 +213,6 @@ function bramble(pane, prompt) {
       missing.querySelector('button').focus();
       say('Compare the front with your prediction. Turn the board over to check the pile.');
     } else {
-      reverse.textContent = 'Try the miller first again';
       reverse.hidden = false;
       reverse.focus();
       say('Now it’s the storm stories that are hidden. Only the first opening changed.');
@@ -240,6 +239,7 @@ function bramble(pane, prompt) {
     guess = null;
     sawPile = false;
     storm = !storm;
+    reverse.textContent = storm ? 'Try the librarian first' : 'Try the miller first again';
     paint(edition(storm ? 'S' : 'W', day), 'Day 1');
     reverse.hidden = prediction.hidden = inference.hidden = missing.hidden = true;
     for (const btn of pane.querySelectorAll('[data-answer]')) {

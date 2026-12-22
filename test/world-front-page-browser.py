@@ -70,6 +70,18 @@ def bramble(pane):
     choose(pane, 'Turn the board over')
     assert titles(pane) == ['S1', 'S2', 'S3']
 
+    # A second miller-first run must offer the librarian again.
+    choose(pane, 'Try the miller first again')
+    choose(pane, 'Open the miller’s story for Bramble')
+    choose(pane, 'Only storm stories')
+    choose(pane, 'Next day')
+    choose(pane, 'Next day')
+    choose(pane, 'The board hid it')
+    expect(pane.get_by_text('Nothing at all')).to_be_hidden()
+    choose(pane, 'Turn the board over')
+    choose(pane, 'She opened the miller’s story first')
+    expect(pane.get_by_role('button', name='Try the librarian first', exact=True)).to_be_visible()
+
 
 def pair(fold):
     two = fold.locator('[data-reader=two]')

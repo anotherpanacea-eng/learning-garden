@@ -33,7 +33,7 @@ function reading(root, prefs) {
   root.classList.add('uf-study');
   const directions = [];
   const levels = ['short', 'longer', 'original'];
-  let level = Math.max(0, levels.indexOf(prefs.reading));
+  let level = levels.includes(prefs.reading) ? levels.indexOf(prefs.reading) : 2;
   const bar = add(root, 'div', '', 'wb-row uf-reading');
   add(bar, 'strong', 'Reading');
   const buttons = row(bar, ['Short', 'Longer', 'Original'], (_, i) => {

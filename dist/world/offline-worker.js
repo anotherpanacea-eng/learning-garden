@@ -1,6 +1,6 @@
 /* Generated for dist/world by scripts/build-world-offline.mjs. */
 const generation = {
-  "fingerprint": "19d17e2270ae14623260574f82f605525d4be2a3fbdd48b6f5615c16490499b7",
+  "fingerprint": "ecc9fd43b6e1de639675659f2ac3e692f733ad61652581c332f8548e6f95651f",
   "assets": [
     [
       "../act-two-content.mjs",
@@ -820,7 +820,7 @@ const generation = {
     ],
     [
       "front-page.mjs",
-      "793408cf66d34e531d737552603019ed27155e625e813c4d688f262f41eca1b5"
+      "4ee8e64d1ce7cd88dcfa6864155875d1d1c6c9544a1f0becd1a934ff8c35b4e2"
     ],
     [
       "garden-book.mjs",
@@ -1504,7 +1504,7 @@ const generation = {
     ],
     [
       "two-boxes.css",
-      "ddaa7a88c5eb6055997163d12ad7f4d7d1f8a32f6ef082253f405df3a79e962e"
+      "84848b9f28f38fc214839c1ad76602b589e1bfd8341e34c51187aaf404859037"
     ],
     [
       "two-boxes.mjs",
@@ -1520,7 +1520,7 @@ const generation = {
     ],
     [
       "under-floor.mjs",
-      "80c425dce7d9a74ac667d488405a146f2af957831e3f2895aad28cf48f0933b0"
+      "0802ef21d0ac4c4cf8bcec7392e99c38eb4e23457d25c0a5c265e615bd73b547"
     ],
     [
       "valley-core.mjs",
