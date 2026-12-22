@@ -1,5 +1,7 @@
 # Hook contract · Pip’s sliding scenery
 
+Revised 22 December 2026 for spec 707 at `02adce5c` (combined build): the mill give step, one marker per mat and mark, and Pip’s hidden marks. The copy frozen for the bake-off is on PR 778.
+
 The shared journey `test/world-sliding-scenery-journey-browser.py` finds controls only through the attributes below. They are the whole of the bake-off’s constraint on markup. Layout, art, wording beyond the quoted lines in spec 707, CSS, module structure and the core API are the builder’s choice. A builder may add any other attributes.
 
 Spec 707 governs behaviour. Where this page and 707 seem to disagree, stop and report rather than pick one.
@@ -21,7 +23,7 @@ Spec 707 governs behaviour. Where this page and 707 seem to disagree, stop and r
 | `[data-mat=board\|felt\|rug]` | Mat choice buttons. The chosen one has `aria-pressed="true"`. In the mill: `[data-mat=a\|b]`. |
 | `[data-mark=high\|low]` | Release-mark choice buttons where the case lets the player choose (`close`). In the mill: `[data-mark=top\|middle]`. Absent or disabled where the mark is fixed. |
 | `[data-release]` | The one button that lets the sled (or crate) go. |
-| `[data-marker]` | A stopped-run marker. Carries `data-mat`, `data-mark` and `data-tile` (whole number as text) and visible text naming the mat and tile. Pip’s two supplied runs in `pip` are markers too. |
+| `[data-marker]` | A stopped-run marker. Carries `data-mat`, `data-mark` and `data-tile` (whole number as text) and visible text naming the mat and tile. One per mat and mark: a repeat run replaces its marker. Pip’s two supplied runs in `pip` are markers too; they carry no `data-mark`, and no mark in their text, until the player replies. |
 | `[data-window]` | Mira’s window mark (Loft) or the flour marker (mill), with `data-tile`. |
 
 A run is finished, for the journey, when its new `[data-marker]` exists and the pane’s status names its tile. With reduced motion that should be immediate; the journey waits up to five seconds.
@@ -39,7 +41,9 @@ A run is finished, for the journey, when its new `[data-marker]` exists and the 
 | `[data-changed=mat\|mark\|sled]` | `pip` | What Pip changed besides the mat. |
 | `[data-answer=yes\|no\|unsure]` | `close` | “Can any mat stop at tile 3 from the high mark?” |
 | `[data-toggle=crate\|mark\|mat]` | mill | The three fair-test toggles, as checkboxes or `aria-pressed` buttons. |
-| `[data-reason=before\|farthest\|rough]` | mill | The three reasons, in that order. |
+| `[data-give-mat=a\|b]` | mill | The mat to give the miller, a separate choice from the run’s `[data-mat]` buttons (707 §6, revised). |
+| `[data-reason=farthest\|rough\|before]` | mill | The three reasons, in that order (707 §6 order; the fitting one last). |
+| `[data-give]` | mill | **Give the miller this mat**. Its reply goes to the fold’s status line. |
 
 ## Help and settings
 

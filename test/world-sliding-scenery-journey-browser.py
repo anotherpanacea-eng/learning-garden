@@ -1,9 +1,11 @@
-"""Bake-off journey for Pip's sliding scenery (spec 707), frozen before any build.
+"""Journey for Pip's sliding scenery (spec 707, as revised at 02adce5c).
 
-Written from spec 707 and factory/orders/bakeoff-sliding-scenery/hook-contract.md
-only. Builders must not edit this file. It plays the whole encounter muted,
-offline, at 320 px with reduced motion, then the mill transfer, and checks two
-farms stay isolated and saved data is unchanged.
+Written from spec 707 and factory/orders/bakeoff-sliding-scenery/hook-contract.md.
+The bake-off froze an earlier copy on PR 778; this one follows the revision:
+the flour marker on tile 4, one marker per mat and mark, Pip's cards hiding the
+release mark until a reply, and a separate step to give the miller a mat. It
+plays the whole encounter muted, offline, at 320 px with reduced motion, then
+the mill transfer, and checks two farms stay isolated and saved data is unchanged.
 """
 import os
 from pathlib import Path
@@ -67,12 +69,14 @@ def choose(pane, hook, value):
 
 
 def run(pane, mat, mark=None, tile=None):
-    before = pane.locator('[data-marker]').count()
+    shown = markers(pane)
+    again = any(m[0] == mat and (mark is None or m[1] == mark) for m in shown)
     choose(pane, 'mat', mat)
     if mark:
         choose(pane, 'mark', mark)
     pane.locator('[data-release]').press('Enter')
-    expect(pane.locator('[data-marker]')).to_have_count(before + 1, timeout=RUN)
+    # One marker per mat and mark: a repeat replaces its marker (707 §3).
+    expect(pane.locator('[data-marker]')).to_have_count(len(shown) + (0 if again else 1), timeout=RUN)
     made = markers(pane)[-1]
     if tile is not None:
         assert made[0] == mat and made[2] == str(tile), made
@@ -127,10 +131,14 @@ def three_mats(page, fold):
 
 def pips_run(fold):
     pane = case(fold, 'pip')
-    assert sorted(markers(pane)) == sorted([['board', 'high', '6'], ['felt', 'low', '2']]), markers(pane)
+    # Before a reply the cards name only the mat and the tile.
+    assert sorted(markers(pane)) == sorted([['board', None, '6'], ['felt', None, '2']]), markers(pane)
+    cards = ' '.join(pane.locator('[data-marker]').all_inner_texts()).lower()
+    assert 'high' not in cards and 'low' not in cards, cards
     replies = pane.locator('[data-reply]').evaluate_all('xs => xs.map(x => x.dataset.reply)')
     assert replies == ['agree', 'see', 'unfair'], replies
     pane.locator('[data-reply=unfair]').tap()
+    assert sorted(markers(pane)) == sorted([['board', 'high', '6'], ['felt', 'low', '2']]), markers(pane)
     pane.locator('[data-changed=mark]').tap()
     said(pane)
     run(pane, 'felt', 'high', tile=4)
@@ -141,6 +149,7 @@ def close_entrance(fold):
     pane = case(fold, 'close')
     expect(pane.locator('[data-window]')).to_have_attribute('data-tile', '3')
     pane.locator('[data-answer=no]').tap()
+    assert '6, 4 and 2' not in said(pane), 'the reply gave away the stops'
     run(pane, 'felt', 'high', tile=4)
     assert run(pane, 'board', 'low', tile=3)[1] == 'low'
     pane.locator('[data-use]').tap()
@@ -153,7 +162,7 @@ def mill(page):
     fold = page.locator('#mill details#stop-the-crate')
     fold.locator(':scope > summary').press('Enter')
     expect(fold.locator('[data-release]')).to_be_visible()
-    expect(fold.locator('[data-window]')).to_have_attribute('data-tile', '3')
+    expect(fold.locator('[data-window]')).to_have_attribute('data-tile', '4')
 
     def toggle(name, on):
         el = fold.locator(f'[data-toggle={name}]')
@@ -168,13 +177,23 @@ def mill(page):
     for name in ('crate', 'mark', 'mat'):
         toggle(name, True)
     run(fold, 'a', 'top', tile=5)
+    expect(fold.locator('[data-marker]')).to_have_count(1)
+
+    def give(mat, reason):
+        fold.locator(f'[data-give-mat={mat}]').tap()
+        fold.locator(f'[data-reason={reason}]').tap()
+        fold.locator('[data-give]').tap()
+        return said(fold)
+
+    early = give('b', 'before')
     run(fold, 'b', 'top', tile=3)
     expect(fold.locator('[data-marker]').last).to_contain_text(re.compile('fair test', re.I))
-    choose(fold, 'mat', 'b')
-    fold.locator('[data-reason=farthest]').tap()
-    nudge = said(fold)
-    fold.locator('[data-reason=before]').tap()
-    assert said(fold) != nudge
+    reasons = fold.locator('[data-reason]').evaluate_all('xs => xs.map(x => x.dataset.reason)')
+    assert reasons == ['farthest', 'rough', 'before'], reasons
+    nudge = give('b', 'farthest')
+    wrong = give('a', 'before')
+    given = give('b', 'before')
+    assert len({early, nudge, wrong, given}) == 4, (early, nudge, wrong, given)
     fits(fold)
     page.keyboard.press('Escape')
 

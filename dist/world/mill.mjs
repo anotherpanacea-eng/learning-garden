@@ -1,3 +1,5 @@
+import {study} from './workshop.mjs';
+import {mountCrate} from './sliding-scenery.mjs';
 import {crossing} from './mill-core.mjs';
 
 const byId = id => document.getElementById(id);
@@ -232,6 +234,7 @@ export function attachMill(round, farms, refresh, audio) {
   function close() {
     if (!dialog.open) return;
     cleanUp();
+    byId('stop-the-crate')?.remove();
     dialog.close();
   }
   byId('mill-close').addEventListener('click', () => { audio.playSound(290); close(); });
@@ -277,6 +280,8 @@ export function attachMill(round, farms, refresh, audio) {
       cleanUp();
       message.textContent = 'The cart is away. Come back and try again.';
     }
+    // Offer the fold after the plank takes focus so Enter stays on its summary.
+    study(dialog, 'stop-the-crate', 'Stop the crate', root => mountCrate(root, farms.preferences));
   }
   return {open, close};
 }
