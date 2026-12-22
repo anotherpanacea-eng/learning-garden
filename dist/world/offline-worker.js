@@ -1,6 +1,6 @@
 /* Generated for dist/world by scripts/build-world-offline.mjs. */
 const generation = {
-  "fingerprint": "e8fbe73376d4cd940547241e08af1be3239f9e36840b8d07089a5079eda6652d",
+  "fingerprint": "445f6e22ff5a04ccb3c163512eb52d9c16c7d30f1991ef742f8a69aee32adf04",
   "assets": [
     [
       "../act-two-content.mjs",
@@ -1424,7 +1424,7 @@ const generation = {
     ],
     [
       "sliding-scenery.mjs",
-      "7416b60aef1ccad4ddab4e70f309b6cc86e7b58720b397f2a327dca7822eba6b"
+      "02534d2c7ff722e0f6fc915f157a8804545032ffacf2a4507473f05d93a8ec5b"
     ],
     [
       "sound-paths-core.mjs",

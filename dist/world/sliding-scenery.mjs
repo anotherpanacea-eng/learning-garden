@@ -3,7 +3,6 @@ import {
 } from './sliding-scenery-core.mjs';
 
 const mats = {board: 'Polished board', felt: 'Felt cloth', rug: 'Rough rug'};
-const feels = {board: 'straight lines', felt: 'wavy lines', rug: 'bumpy dots'};
 const millMats = {a: 'Mat A', b: 'Mat B'};
 const cases = {ready: 'Get ready', mats: 'Three mats', pip: 'Pip’s longer run', close: 'A close entrance'};
 const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -189,16 +188,16 @@ function runwaySvg({mill, mat, mark, target, runs, last, secret}) {
      <path d="M0 0H22Q14 50 22 92H0ZM360 0H338Q346 50 338 92H360Z" fill="#a8364c" opacity=".85"/>`;
   return `<svg viewBox="0 0 360 190" aria-hidden="true">${backdrop}${sign}
     <path d="M12 ${g.marks[hi][1] - 10}L${g.x0} ${g.y}H${x1}V${g.y + 14}H12Z" fill="${mill ? '#c99a63' : '#dfba80'}" stroke="#643e21" stroke-width="1.8" stroke-linejoin="round"/>
-    ${track(mat, g.x0, x1, g.y)}
-    <g font-size="12" font-weight="700">
+    ${track(secret ? 'plain' : mat, g.x0, x1, g.y)}
+    ${secret ? '' : `<g font-size="12" font-weight="700">
       <circle cx="${g.marks[hi][0]}" cy="${g.marks[hi][1] + 4}" r="${mark === hi ? 6.5 : 4.5}" fill="${mark === hi ? ink.push : '#fff4d2'}" stroke="${ink.push}" stroke-width="2"/>
-      <text x="${g.marks[hi][0] - 12}" y="${g.marks[hi][1] - 16}" fill="${ink.push}">${g.names[hi]}</text>
+      <text x="24" y="16" fill="${ink.push}">${g.names[hi]}</text>
       <rect x="${g.marks[lo][0] - 5}" y="${g.marks[lo][1] - 1}" width="${mark === lo ? 11 : 8}" height="${mark === lo ? 11 : 8}" transform="rotate(45 ${g.marks[lo][0]} ${g.marks[lo][1] + 4})" fill="${mark === lo ? ink.pull : '#fff4d2'}" stroke="${ink.pull}" stroke-width="2"/>
       <text x="${g.marks[lo][0] - 16}" y="${g.marks[lo][1] + 26}" fill="${ink.pull}">${g.names[lo]}</text>
-    </g>
+    </g>`}
     ${Array.from({length: g.tiles}, (_, i) => `<path d="M${g.x0 + (i + 1) * g.w} ${g.y}V${g.y + 14}" stroke="#7b5231"/>
       <text x="${tileX(g, i + 1)}" y="${g.y + 56}" text-anchor="middle" font-size="13" font-weight="700" fill="#4f311b">${i + 1}</text>`).join('')}
-    <g class="ss-prop">${at(pos[0], pos[1], mill ? box : moon)}</g>
+    ${secret ? '' : `<g class="ss-prop">${at(pos[0], pos[1], mill ? box : moon)}</g>`}
     ${last ? `<g class="ss-forces">${at(pos[0], pos[1], forces)}</g>` : ''}
     ${pins(g, runs, !secret)}
   </svg>`;
@@ -290,7 +289,7 @@ function ready(parent, state, say) {
       'Pip’s paw gives a push, and the star sled skims away across the table.'],
     ['Pull on the string brings the sled back to Pip.', 'Pull on the string brings the star sled back toward Pip. The arrow labelled pull points back.',
       'A tug on the string, a pull, draws the star sled back to Pip.'],
-    ['The cloth rubs against the sled. That rubbing works against the way it moves.',
+    ['Pip pushes again. The cloth rubs on the sled. This rubbing is friction. It slows the sled down.',
       'Pip pushes again, onto a rough cloth. The sled slows and stops. The cloth rubs against the sled. That rubbing works against the way it moves.',
       'One more push, onto rough cloth. The sled slows and stops. The cloth rubs against the sled. That rubbing works against the way it moves.'],
   ];
@@ -360,9 +359,9 @@ function help(parent, say) {
   const example = add(fold, 'div', '', 'ss-picture');
   const words = add(fold, 'p');
   const copy = [
-    ['1. Both mats get a run from the same mark.', '1. The smooth tray gets a run from the same mark on the ramp.', '1. The smooth tray goes first, from the same mark.'],
-    ['2. The only change is the mat.', '2. Now the woolly sock, from that same mark. The only change is the mat.', '2. Then the woolly sock, from that same mark. The only change is the mat.'],
-    ['3. Compare where each stopped.', '3. Compare where each stopped. The woolly sock rubbed more and stopped sooner.', '3. Compare where each stopped: 4 and 2. Only the mat changed, so the mat made the difference.'],
+    ['1. Start at the dot. Try the smooth tray.', '1. Let the sled go from the dot onto the smooth tray.', '1. Pip starts the star sled at the dot and lets it slide onto the smooth tray.'],
+    ['2. Same sled. Same dot. Now try the woolly sock.', '2. Now the woolly sock, from that same mark. The only change is the mat.', '2. Then the woolly sock, from that same mark. The only change is the mat.'],
+    ['3. The sled stopped at 4 on the tray and 2 on the sock. Only the mat changed.', '3. The sled stopped at 4 on the tray and 2 on the sock. The sock rubbed more, so the sled stopped sooner.', '3. Compare where the sled stopped on the tray and the sock. Only the mat changed, so the mat made the difference between 4 and 2.'],
   ];
   let step = 0;
   const paint = () => {
@@ -392,18 +391,21 @@ function pip(parent, state, say) {
   });
   const words = status(parent);
   say(words, 'What would you say to Pip?');
-  const check = button(parent, 'check', 'Check where Pip let go', reveal);
+  const check = button(parent, 'check', 'Show Pip’s marks', () => {
+    reveal();
+    question.querySelector('button').focus();
+  });
   check.hidden = true;
   const question = add(parent, 'div');
   question.hidden = true;
   function reveal() {
     check.hidden = true;
     state.revealed = true;
-    paint('felt', 'high', state.runs, {preview: state.runs.length === 2});
+    paint('felt', 'low', state.runs);
     question.hidden = false;
     say(words, 'The board went from the high mark. The cloth went from the low mark.');
   }
-  say.line(question, ['What else did Pip change?', 'For a fair test only the mat should change. What did Pip change besides the mat?',
+  say.line(question, ['Pip changed the mat. What else changed?', 'For a fair test only the mat should change. What did Pip change besides the mat?',
     'Check Pip’s setup. What did Pip change besides the mat?']);
   choices(question, 'changed', {mat: 'The mat', mark: 'The release mark', sled: 'The sled'}, null, key => {
     say(words, {
@@ -411,17 +413,18 @@ function pip(parent, state, say) {
       sled: 'It was the same moon sled. Look at the two marks.',
       mark: 'Two things changed. We can’t tell which one made the difference.',
     }[key]);
-    if (key === 'mark') retry.hidden = false;
+    retry.hidden = key !== 'mark';
   });
   const retry = add(question, 'div');
   retry.hidden = true;
   say.line(retry, ['Run the felt cloth from high.', 'Rerun the felt cloth from the high mark, so both mats start from the same spot.',
     'Give the felt cloth a fair run from the high mark, and compare.']);
-  choices(retry, 'mat', {felt: matLabel('felt')}, 'felt', () => {}).classList.add('ss-mats');
   button(retry, 'release', 'Let go from the high mark', () => {
     record(state.runs, slide('felt', 'high'));
     paint('felt', 'high', state.runs, {animate: true});
-    say(words, 'Felt cloth · high mark · stopped on tile 4. The board still went farther, but 6 and 4. Three times as far came from changing two things.');
+    say(words, ['Felt cloth stopped on tile 4. Both started high. Now it’s 6 and 4. The board went farther, but not three times as far.',
+      'Felt cloth · high mark · stopped on tile 4. From the same mark it’s 6 and 4. The board still went farther, but not three times as far.',
+      'Felt cloth · high mark · stopped on tile 4. The board still went farther, but 6 and 4. Three times as far came from changing two things.']);
   });
   help(parent, say);
 }
