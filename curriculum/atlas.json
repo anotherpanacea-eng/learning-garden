@@ -1002,6 +1002,20 @@
         "build"
       ],
       "scope": "Two stations: compare two made-up bags from a supplied same-way rain test, tag each one's strength and weakness and recommend from the data; then build a crate brief from tiles, turning vague wishes into checkable musts and sorting musts from limits. Made-up numbers; no real testing, sketching or building."
+    },
+    {
+      "id": "willowbank",
+      "name": "Willowbank walking world",
+      "status": "live",
+      "route": "#home",
+      "patterns": [
+        "allocate",
+        "experiment",
+        "search",
+        "read",
+        "compose"
+      ],
+      "scope": "The walking world that opens from Home. Each declaration names one stop or encounter and one bounded action there. Story progress, greetings, pins and kept objects are story play, not evidence; the world stores no answers. A declaration is what an activity offers, not a placement, completion or learning claim."
     }
   ],
   "manualReferences": [
@@ -1921,6 +1935,223 @@
       "kind": "scoped-practice",
       "source": "dist/design-table-content.mjs",
       "scope": "Tile placements on a supplied made-up brief: place the need, user, musts and limits, flip vague wishes to checkable musts and sort musts from limits. Writing a brief unaided, testing and building are not observed."
+    },
+    {
+      "game": "willowbank",
+      "topicId": "mt_19j_5AuuQI",
+      "kind": "scoped-practice",
+      "source": "dist/world/clockwork.mjs",
+      "scope": "Bobbin's wind-up rail: wind the key one click for each gap between Bobbin and Bear on a track numbered 0–5, rightward or leftward, then release. Whole-number jumps within 5 only; no sums or differences beyond the track and no written number sentences. The screen-reader status line states the distance. A miss shows where Bobbin stopped without explaining the count."
+    },
+    {
+      "game": "willowbank",
+      "topicId": "mt_B3W5EfimJw",
+      "kind": "scoped-practice",
+      "source": "dist/world/regatta.mjs",
+      "scope": "Paper-boat regatta from Rabbit's note: give the same boat a Puff, Breeze or Gust push against a steadily paddling duck and see it trail, tie or win. Compares push strengths on one object. Pulls, direction changes, slowing down and predicting direction are not observed; Sail is a separate story trip, not a control."
+    },
+    {
+      "game": "willowbank",
+      "topicId": "mt_WXW0hjNhph",
+      "kind": "scoped-practice",
+      "source": "dist/world/counter.mjs",
+      "scope": "Bramble's ribbon gate: find and mend the wrong bow in an AB, AAB or ABC colour repeat, and fill bare posts to continue the ABC repeat. Three colours and three authored rows. Describing the rule and inventing a pattern are not observed; My tune is separate creative play."
+    },
+    {
+      "game": "willowbank",
+      "topicId": "mt_qeZYF6HZ4o",
+      "kind": "scoped-practice",
+      "source": "dist/world/quay.mjs",
+      "scope": "Paper Quay at Saules: follow a postcard address (one house left or right of a sign, then the window above or below) and deliver the gift; a wrong house or floor gets its own reply. Six requests on a viewer-relative three-by-two row. Following position words only; describing a position, and in front of or behind, are not observed."
+    },
+    {
+      "game": "willowbank",
+      "topicId": "mt_6J1wmCWf41",
+      "kind": "scoped-practice",
+      "source": "dist/world/orchard.mjs",
+      "scope": "Cloud Orchard stalls: pay an exact 4¢ price, or make the change from a dime for a 7¢ or 5¢ item with 1¢ and 5¢ coins; the dish reports short, over or exact. Single items within 10¢; totalling two prices and pounds-and-pence notation are not observed."
+    },
+    {
+      "game": "willowbank",
+      "topicId": "mt_6J1wmCWf41",
+      "kind": "scoped-practice",
+      "source": "dist/world/loft.mjs",
+      "scope": "Story Loft bun return: check whether a dish of change from a dime for Pip's 6¢ bun is short, right or over, and fix it with 1¢ and 5¢ coins. One price and one tender; an optional demo counts on from 6¢ to 10¢ first."
+    },
+    {
+      "game": "willowbank",
+      "topicId": "mt_9REmUc8r4D",
+      "kind": "scoped-practice",
+      "source": "dist/world/bookstall.mjs",
+      "scope": "Lucie's bookstall: after inspecting one real 1910 Paris flood photograph and two modern date-card summaries, stamp each question Photo, Dates or Neither. Judges which surviving source can settle a question, including questions neither settles. One photograph and two summaries; objects, buildings and conflicting accounts are absent, and historical-thinking vocabulary is not taught here."
+    },
+    {
+      "game": "willowbank",
+      "topicId": "mt_BFJ-ch_8QU",
+      "kind": "scoped-practice",
+      "source": "dist/world/reed.mjs",
+      "scope": "Marsh reed post: pin the morning waterline with a clip, then say whether the later level is higher, the same or lower. Two readings on one 0–5 post. Ordering three or more measures and recording with <, > or = are not observed."
+    },
+    {
+      "game": "willowbank",
+      "topicId": "mt_Cqm8iy48UI",
+      "kind": "scoped-practice",
+      "source": "dist/world/garden-book.mjs",
+      "scope": "Dot's sparrow book: read a seven-day, three-visit table, telling a seen zero from a skipped visit and a lost note, and in Check Dot's claim tap the visits that support or challenge her claim under a chosen schedule. Pre-filled counts of 0–5; completing a table and reading a timetable are not observed."
+    },
+    {
+      "game": "willowbank",
+      "topicId": "mt_KaF0SQvaiu",
+      "kind": "scoped-practice",
+      "source": "dist/world/mill.mjs",
+      "scope": "Mill brook planks: set a plank to a whole number of marked spaces, counted from a shared zero, to cross a 2-, 3- or 4-space gap. Non-standard unit spaces; recording a measurement, standard units and rulers are not observed."
+    },
+    {
+      "game": "willowbank",
+      "topicId": "mt_uhuxX8sg9f",
+      "kind": "scoped-practice",
+      "source": "dist/world/mill.mjs",
+      "scope": "Mill brook planks: compare a plank with the gap it must cross; the cart finds it too short, a fit, or a longer runway. One plank against one gap; heights, two separate objects and the words double and half are not observed."
+    },
+    {
+      "game": "willowbank",
+      "topicId": "mt_yqAL6O5i_v",
+      "kind": "scoped-practice",
+      "source": "dist/world/cauldron.mjs",
+      "scope": "Cauldron repairs: count exactly three to five of each named ingredient from a larger gathered supply into the pot; the brew checks each count. Sets of five or fewer; counts up to 20 and scattered arrangements are not observed."
+    },
+    {
+      "game": "willowbank",
+      "topicId": "mt_h0gJcSuwdL",
+      "kind": "explanation",
+      "source": "dist/world/birthday.mjs",
+      "scope": "Ember's birthday tray: a worked lesson shows that two more guests need a whole 100 mL + 150 mL batch, not 100 mL more in each jar. On the player's own tray (two, four or six guests) an Add batch button can do the scaling, so finding a missing value by multiplication is not required. Ratio notation is absent."
+    },
+    {
+      "game": "willowbank",
+      "topicId": "mt_C9ZfT-4cgn",
+      "kind": "explanation",
+      "source": "dist/world/counter.mjs",
+      "scope": "Ember's supper counter: after a served table, What if? re-seats the same puffs as 2 × 3 instead of 3 × 2, or 3 × 4 instead of 4 × 3, and shows the equation. Concrete examples only; arrays, choosing the easier order and the division clause are not observed."
+    },
+    {
+      "game": "willowbank",
+      "topicId": "mt_ezc2m_0dzN",
+      "kind": "explanation",
+      "source": "dist/world/loft.mjs",
+      "scope": "Story Loft bun return: an optional demo counts on from the 6¢ price to the dime to find the change. The player can then count coins without treating the change as a missing addend."
+    },
+    {
+      "game": "willowbank",
+      "topicId": "mt_-hTTat0mBR",
+      "kind": "scoped-practice",
+      "source": "dist/world/cauldron.mjs",
+      "scope": "Cauldron repairs: fill one of two equal marks on the barn jug, or two of four on a shop jug, before pouring a half. Halves of a pre-marked jug only; halving a set and judging equal versus unequal parts are not asked."
+    },
+    {
+      "game": "willowbank",
+      "topicId": "mt_4lp_b5Pzik",
+      "kind": "scoped-practice",
+      "source": "dist/world/birthday.mjs",
+      "scope": "Ember's birthday tray: pour 50 mL scoops into two marked 500 mL jars to reach the amounts a guest count needs, then test the tray. Millilitres in 50 mL steps; litres and the player's own recording are not observed."
+    },
+    {
+      "game": "willowbank",
+      "topicId": "mt_AF2BeFQwfX",
+      "kind": "scoped-practice",
+      "source": "dist/world/orchard.mjs",
+      "scope": "Cloud Orchard ribbon stall: give 5¢ back from a dime as one 5¢ coin or as five 1¢ coins; both are accepted. One amount and two coin sets; systematic listing of combinations is not asked."
+    },
+    {
+      "game": "willowbank",
+      "topicId": "mt_FbDKeLfBCo",
+      "kind": "scoped-practice",
+      "source": "dist/world/cauldron.mjs",
+      "scope": "Cauldron repairs: a half is one mark on the two-mark barn jug and two marks on a four-mark shop jug, and the brew accepts the same amount either way. Pre-marked jugs; no fraction symbols or fraction wall."
+    },
+    {
+      "game": "willowbank",
+      "topicId": "mt_FbDKeLfBCo",
+      "kind": "scoped-practice",
+      "source": "dist/world/jug.mjs",
+      "scope": "Pip's jug: before pouring, predict whether a second order strip ends lower, level or higher than the first on one shared jug, where 1 of 2 and 2 of 4 reach the same height and 2 of 3 does not. Heights on one physical scale; no fraction symbols."
+    },
+    {
+      "game": "willowbank",
+      "topicId": "mt_zkFbMLpu3U",
+      "kind": "scoped-practice",
+      "source": "dist/world/jug.mjs",
+      "scope": "Pip's jug: predict lower, level or higher for a second order strip, then pour two strips into one jug and see exact, short (a gap below the brim) or over (drops above the rim). One shared jug; comparing two different containers is not asked."
+    },
+    {
+      "game": "willowbank",
+      "topicId": "mt_Hw70LI5xza",
+      "kind": "explanation",
+      "source": "dist/world/reed.mjs",
+      "scope": "Marsh reed post: replies separate what the clip and water show from what changed (“The water rose one mark. The clip stayed put.”). The player is not asked which conclusion the marks cannot support."
+    },
+    {
+      "game": "willowbank",
+      "topicId": "mt_LpSuPgL31x",
+      "kind": "scoped-practice",
+      "source": "dist/world/counter.mjs",
+      "scope": "Ember's supper counter: scoop puffs onto two to four plates and pass single puffs between plates until every guest has the same; plates with the right total but unequal shares are named uneven. At most five per plate and twelve in all; grouping and division notation are not observed."
+    },
+    {
+      "game": "willowbank",
+      "topicId": "mt_Lu4H4mbsqO",
+      "kind": "explanation",
+      "source": "dist/world/bookstall.mjs",
+      "scope": "Lucie's bookstall: the source panel and stamp replies say what one photograph and two modern date summaries can and cannot establish. The player does not build or compare interpretations."
+    },
+    {
+      "game": "willowbank",
+      "topicId": "mt_Oru08pKlxd",
+      "kind": "explanation",
+      "source": "dist/world/shadow.mjs",
+      "scope": "Wick's shadow stage: moving the lamp behind a fixed puppet sends its shadow-hat to a different friend, showing blocked light making a shadow. Shadow size and the explanation are not asked; the projection is computed by the game."
+    },
+    {
+      "game": "willowbank",
+      "topicId": "mt_PZ909yPrEC",
+      "kind": "scoped-practice",
+      "source": "dist/world/counter.mjs",
+      "scope": "Ember's supper counter: make equal plates for orders such as three guests with two puffs each, then see 3 × 2 = 2 + 2 + 2. Equal groups up to twelve; arrays are not used and the equation is shown, not written."
+    },
+    {
+      "game": "willowbank",
+      "topicId": "mt_TTzJTF-OkG",
+      "kind": "explanation",
+      "source": "dist/world/bookstall.mjs",
+      "scope": "Lucie's bookstall: the credit panel says what the museum record and the modern summaries can and cannot establish about the photograph. The player does not question a source independently."
+    },
+    {
+      "game": "willowbank",
+      "topicId": "mt_cFltwUQi-d",
+      "kind": "scoped-practice",
+      "source": "dist/world/cauldron.mjs",
+      "scope": "Cauldron repairs: fill 2 of 3, 3 of 4, or a third of a six-mark jug (two marks) before pouring. Fractions of a pre-marked jug only; fractions of a set or a length, and writing fractions, are not observed."
+    },
+    {
+      "game": "willowbank",
+      "topicId": "mt_cPZwlUk8Nd",
+      "kind": "explanation",
+      "source": "dist/world/orchard.mjs",
+      "scope": "Cloud Orchard: coins are labelled 1¢, 5¢ and 10¢, and the ribbon stall accepts one 5¢ coin or five 1¢ coins for the same change. The player is not asked for an equivalent value without the labels."
+    },
+    {
+      "game": "willowbank",
+      "topicId": "mt_cqSf213hSa",
+      "kind": "scoped-practice",
+      "source": "dist/world/mill.mjs",
+      "scope": "Mill brook planks: a plank's length is the count of equal spaces from the shared zero to its end. Spaces are pre-aligned, so laying units end to end without gaps is not the player's job."
+    },
+    {
+      "game": "willowbank",
+      "topicId": "mt__p5n8z5soJ",
+      "kind": "scoped-practice",
+      "source": "dist/world/clockwork.mjs",
+      "scope": "Bobbin's card rail: lay up to eight forward, turn, pick-up and give cards so clockwork Bobbin carries a parcel to Bear, then run them. He follows them exactly and in order, and a worked pair shows the same two cards failing in the other order. A fixed card set on a six-stop rail; written instructions for everyday tasks are not observed."
     }
   ],
   "increments": [
