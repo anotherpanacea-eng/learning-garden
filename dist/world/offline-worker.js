@@ -1,6 +1,6 @@
 /* Generated for dist/world by scripts/build-world-offline.mjs. */
 const generation = {
-  "fingerprint": "c610a410d216503f927d5453088871280258c06ab757b23d964e807864d4a7d1",
+  "fingerprint": "4414a687fd87479f7e3da26a3947499d57c68151b5ec3ef9812dd13b77966bda",
   "assets": [
     [
       "../act-two-content.mjs",
@@ -900,7 +900,7 @@ const generation = {
     ],
     [
       "index.html",
-      "a0a1749630d998b2c9bb9e7295d32da8d3160f326b444b6e0ee40d029b6f123a"
+      "4607dfc45d1007b2ca42a52c9ff0ff08042e0b0eeb110f2aeb2a621f8c4a8ab3"
     ],
     [
       "invitation.css",
@@ -984,7 +984,7 @@ const generation = {
     ],
     [
       "loft.mjs",
-      "bbc40064fd4208dcfa256c451006fd37834bc2fe7cee3a402665556ab3a95849"
+      "c3263e26ea0b29d98b5ce11567b68bd6932e1d1e79a46c495dcc7bab9064d3c9"
     ],
     [
       "maps/farm-tiles.png",
@@ -1024,7 +1024,7 @@ const generation = {
     ],
     [
       "mill.mjs",
-      "a5cd8c372855ce3ed18979658dac71060c476ec856197933f5e0420325899742"
+      "d53d5bee9a1cea8f9f48109fd2db443a401dcf7223c3f64a3fd25bb7cb3259c1"
     ],
     [
       "missing-date-core.mjs",
@@ -1413,6 +1413,18 @@ const generation = {
     [
       "sky-whale.mjs",
       "979f2cd9a33e9401e5675d39127ab2ec6a0e45bc8b35719caad5612b761f5368"
+    ],
+    [
+      "sliding-scenery-core.mjs",
+      "a3e810f30dcdfccc67ee5bf6d535c440439ae083e0f4954a506a0add872f3336"
+    ],
+    [
+      "sliding-scenery.css",
+      "9e1f71fd3b949b37df1ecd33ecdedbb11d4a67c009f92fc7ce92827bbbce09b2"
+    ],
+    [
+      "sliding-scenery.mjs",
+      "e6a23f4523d5f549fdcbdd9ac5dfb812b8536216d8b65b4f645c1c051f71224c"
     ],
     [
       "sound-paths-core.mjs",

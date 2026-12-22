@@ -1,3 +1,5 @@
+import {study} from './workshop.mjs';
+import {mountCrate} from './sliding-scenery.mjs';
 import {crossing} from './mill-core.mjs';
 
 const byId = id => document.getElementById(id);
@@ -232,6 +234,7 @@ export function attachMill(round, farms, refresh, audio) {
   function close() {
     if (!dialog.open) return;
     cleanUp();
+    byId('stop-the-crate')?.remove();
     dialog.close();
   }
   byId('mill-close').addEventListener('click', () => { audio.playSound(290); close(); });
@@ -250,6 +253,7 @@ export function attachMill(round, farms, refresh, audio) {
     message.textContent = '';
     byId('mill-ask').textContent = 'Brook mill';
     hear.hidden = true;
+    study(dialog, 'stop-the-crate', 'Stop the crate', root => mountCrate(root, farms.preferences));
     dialog.showModal();
     audio.playSound(380);
     try {

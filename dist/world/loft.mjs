@@ -1,3 +1,4 @@
+import {mountScenery} from './sliding-scenery.mjs';
 import {mountCostume} from './costume-rack.mjs';
 import {study} from './workshop.mjs';
 import {mountPlan} from './plan-ahead.mjs';
@@ -157,6 +158,7 @@ export function attachLoft(scene, round, farms, refresh, audio) {
     const get = id => dialog.querySelector('#loft-' + id);
     mountPlan(get('buns').parentElement, 'bun', farms.preferences);
     study(get('stage'), 'costume-rack', 'Pip’s missing costume', root => mountCostume(root, farms.preferences));
+    study(get('stage'), 'sliding-scenery', 'Pip’s sliding scenery', root => mountScenery(root, farms.preferences));
     const each = (selector, fn) => dialog.querySelectorAll(selector).forEach(fn);
     const canvas = dialog.querySelector('canvas');
     const given = offers(round.story);
