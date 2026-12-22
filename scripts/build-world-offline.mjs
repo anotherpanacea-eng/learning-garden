@@ -41,6 +41,7 @@ export const runtimePaths = Object.freeze([
   'wind-pennant.mjs', 'wind-pennant.css',
   'lantern-time.mjs', 'lantern-time.css', 'lantern-time-core.mjs',
   'costume-rack.mjs', 'costume-rack.css', 'costume-rack-core.mjs',
+  'sliding-scenery.mjs', 'sliding-scenery.css', 'sliding-scenery-core.mjs',
   'ribbon-cut.mjs', 'ribbon-cut.css', 'ribbon-cut-core.mjs',
   'plan-ahead.mjs', 'plan-ahead-core.mjs', 'plan-ahead.css',
   'debug-rail.mjs', 'debug-rail.css', 'debug-rail-core.mjs',

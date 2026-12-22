@@ -1,0 +1,20 @@
+#sliding-scenery, #stop-the-crate { grid-column:1 / -1; min-width:0 }
+.ss-fold [hidden] { display:none }
+.ss-fold h3 { font-size:1rem; margin:.9rem 0 .3rem }
+.ss-fold .ss-note { font-size:.9rem; font-style:italic; color:#4a3b30 }
+.ss-fold .ss-reading { margin-bottom:.4rem }
+.ss-fold .ss-cases { margin-block:.4rem .6rem }
+.ss-fold svg { display:block; width:100%; height:auto; background:#fff6dd; border-radius:.6rem; margin-block:.4rem }
+.ss-fold .ss-picture { max-width:22rem }
+.ss-fold .ss-runway { max-width:34rem }
+.ss-fold .ss-step { font-weight:bold }
+.ss-fold .ss-nudge { margin-block:.4rem; padding:.3rem; border:1px dashed #926f44; border-radius:.6rem }
+.ss-fold .ss-window { font-weight:bold; margin:.2rem 0 .5rem }
+.ss-fold .ss-markers { margin:.4rem 0; padding-left:1.2rem }
+.ss-fold .ss-markers li { margin-block:.15rem }
+.ss-fold .ss-help { margin-top:.8rem; border-top:1px solid #bf9862 }
+.ss-fold .ss-toggle { display:flex; align-items:center; gap:.5rem; min-height:44px; cursor:pointer }
+.ss-fold .ss-toggle input { width:1.3rem; height:1.3rem; margin:0; flex:none }
+.ss-fold .ss-test { font-weight:bold; margin:.3rem 0 0 }
+.ss-fold button[data-release] { margin-block:.5rem }
+#mill #stop-the-crate { margin-top:.8rem; background:#fffaf0; border-radius:.5rem; padding-inline:.3rem }

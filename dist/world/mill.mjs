@@ -1,4 +1,6 @@
 import {crossing} from './mill-core.mjs';
+import {study} from './workshop.mjs';
+import {mountCrate} from './sliding-scenery.mjs';
 
 const byId = id => document.getElementById(id);
 const spaces = n => n + (n === 1 ? ' space' : ' spaces');
@@ -229,9 +231,13 @@ export function attachMill(round, farms, refresh, audio) {
     byId('mill-play').hidden = true;
     window.speechSynthesis?.removeEventListener('voiceschanged', updateVoice);
   }
+  // Stop the crate is visit-only: a fresh fold for every opening of the mill.
+  let crate = null;
   function close() {
     if (!dialog.open) return;
     cleanUp();
+    crate?.remove();
+    crate = null;
     dialog.close();
   }
   byId('mill-close').addEventListener('click', () => { audio.playSound(290); close(); });
@@ -250,6 +256,8 @@ export function attachMill(round, farms, refresh, audio) {
     message.textContent = '';
     byId('mill-ask').textContent = 'Brook mill';
     hear.hidden = true;
+    crate?.remove();
+    crate = study(dialog, 'stop-the-crate', 'Stop the crate', root => mountCrate(root, farms.preferences));
     dialog.showModal();
     audio.playSound(380);
     try {
@@ -270,8 +278,11 @@ export function attachMill(round, farms, refresh, audio) {
       show();
       updateVoice();
       window.speechSynthesis?.addEventListener('voiceschanged', updateVoice);
-      input.focus({preventScroll: true});
-      dialog.scrollTop = 0;
+      // A player who already opened Stop the crate keeps their place there.
+      if (!crate?.contains(document.activeElement)) {
+        input.focus({preventScroll: true});
+        dialog.scrollTop = 0;
+      }
     } catch {
       if (!dialog.open || current !== visit) return;
       cleanUp();
