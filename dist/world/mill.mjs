@@ -1,4 +1,6 @@
 import {crossing} from './mill-core.mjs';
+import {study} from './workshop.mjs';
+import {mountCrate} from './sliding-scenery.mjs';
 
 const byId = id => document.getElementById(id);
 const spaces = n => n + (n === 1 ? ' space' : ' spaces');
@@ -227,6 +229,7 @@ export function attachMill(round, farms, refresh, audio) {
     stage = null;
     picture.replaceChildren();
     byId('mill-play').hidden = true;
+    dialog.querySelector('#stop-the-crate')?.remove();
     window.speechSynthesis?.removeEventListener('voiceschanged', updateVoice);
   }
   function close() {
@@ -267,6 +270,8 @@ export function attachMill(round, farms, refresh, audio) {
       picture.append(canvas);
       stage = createMillScene(canvas);
       byId('mill-play').hidden = false;
+      dialog.querySelector('#stop-the-crate')?.remove();
+      study(dialog, 'stop-the-crate', 'Stop the crate', root => mountCrate(root, farms.preferences));
       show();
       updateVoice();
       window.speechSynthesis?.addEventListener('voiceschanged', updateVoice);

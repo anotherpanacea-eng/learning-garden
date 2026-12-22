@@ -1,0 +1,376 @@
+#sliding-scenery {
+  grid-column: 1 / -1;
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+#stop-the-crate {
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+  margin: 6px 0 0;
+}
+
+#sliding-scenery *,
+#stop-the-crate * {
+  box-sizing: border-box;
+}
+
+#sliding-scenery > summary,
+#stop-the-crate > summary {
+  display: list-item;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 10px 8px;
+  line-height: 1.3;
+  cursor: pointer;
+}
+
+#sliding-scenery [hidden],
+#stop-the-crate [hidden] {
+  display: none;
+}
+
+.ss-root {
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.ss-root p {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.ss-root .ss-lead,
+.ss-root .ss-copy,
+.ss-root .ss-quote {
+  font-size: .96rem;
+  line-height: 1.4;
+}
+
+.ss-root .ss-quote {
+  padding: 6px 10px;
+  border-left: 4px solid #8c2339;
+  background: #fff6e6;
+  font-weight: 700;
+}
+
+.ss-root .ss-note,
+.ss-root .ss-model-note {
+  font-size: .88rem;
+  color: #4f3a29;
+}
+
+.ss-root .ss-model-note {
+  padding-top: 6px;
+  border-top: 1px dashed #b98d59;
+}
+
+.ss-root .ss-reading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.ss-root .ss-reading-label {
+  font-size: .9rem;
+  font-weight: 700;
+  color: #543722;
+}
+
+.ss-root .ss-cases,
+.ss-root .wb-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 6px;
+  min-width: 0;
+}
+
+:is(#sliding-scenery, #stop-the-crate) .ss-root button {
+  min-width: 44px;
+  min-height: 44px;
+  max-width: 100%;
+  padding: 8px 10px;
+  font: inherit;
+  font-size: .94rem;
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-align: center;
+  border-radius: 11px;
+  border: 2px solid #285952;
+  background: #fffdf4;
+  color: #144d46;
+  box-shadow: 0 2px 0 #0000001c;
+  cursor: pointer;
+}
+
+:is(#sliding-scenery, #stop-the-crate) .ss-root button[aria-pressed="true"] {
+  background: #154e46;
+  color: #fffbe9;
+  border-color: #0e3530;
+}
+
+:is(#sliding-scenery, #stop-the-crate) .ss-root button.ss-go {
+  background: #8c2339;
+  color: #fff9e3;
+  border-color: #591829;
+}
+
+:is(#sliding-scenery, #stop-the-crate) .ss-root button.ss-use {
+  background: #fff0c4;
+  color: #4e2b1d;
+  border-color: #9e6530;
+}
+
+:is(#sliding-scenery, #stop-the-crate) .ss-root button.ss-use[aria-pressed="true"] {
+  background: #1d5c4e;
+  color: #fffbe9;
+  border-color: #103a31;
+}
+
+.ss-root button:focus-visible,
+#sliding-scenery summary:focus-visible,
+#stop-the-crate summary:focus-visible {
+  outline: 3px solid #84346c;
+  outline-offset: 2px;
+}
+
+.ss-pane {
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.ss-pane-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.ss-window-badge,
+.ss-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: .86rem;
+  font-weight: 700;
+  background: #e2f1e6;
+  color: #154c43;
+  border: 1.5px solid #285952;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.ss-card {
+  margin: 0;
+  padding: 8px;
+  border: 1.5px solid #9d7548;
+  border-radius: 10px;
+  background: #fffaf0;
+  min-inline-size: 0;
+  max-width: 100%;
+  display: grid;
+  gap: 8px;
+}
+
+.ss-card legend {
+  font-weight: 700;
+  font-size: .94rem;
+  color: #4b2d1d;
+  background: #fffaf0;
+  padding: 0 6px;
+  max-width: 100%;
+}
+
+.ss-stage-wrap {
+  width: 100%;
+  max-width: 100%;
+  overflow: hidden;
+  border-radius: 10px;
+  border: 1.5px solid #9d7548;
+  background: #fff9e7;
+}
+
+.ss-stage,
+.ss-nudge-art,
+.ss-help-art {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: 100%;
+}
+
+.ss-nudges {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: 8px;
+  min-width: 0;
+}
+
+.ss-mats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
+  gap: 6px;
+}
+
+.ss-root .ss-mat-btn {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 8px;
+  text-align: left;
+  padding: 6px 8px;
+}
+
+.ss-mat-text {
+  display: grid;
+  gap: 1px;
+  min-width: 0;
+}
+
+.ss-mat-text small {
+  font-size: .78rem;
+  font-weight: 600;
+  opacity: .9;
+}
+
+.ss-swatch {
+  flex: none;
+  width: 34px;
+  height: 17px;
+  display: block;
+}
+
+.ss-markers {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  gap: 6px;
+  min-width: 0;
+}
+
+.ss-markers:empty {
+  display: none;
+}
+
+.ss-marker {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 8px;
+  border-radius: 8px;
+  border: 1.5px solid #9b7348;
+  background: #fff7e0;
+  font-size: .88rem;
+  font-weight: 700;
+  color: #3f2818;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.ss-marker-hit,
+.ss-marker-fair {
+  background: #e1f3e5;
+  border-color: #246357;
+  color: #13473e;
+}
+
+.ss-marker-unfair {
+  background: #fce4d8;
+  border-color: #9e2a2b;
+  color: #6b1d1e;
+}
+
+.ss-finding {
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1.5px solid #246357;
+  background: #e5f4e8;
+  color: #13463d;
+  font-size: .92rem;
+  font-weight: 700;
+}
+
+.ss-root .ss-status:not(:empty) {
+  padding: 8px 10px;
+  border-left: 4px solid #86562b;
+  background: #fff1c6;
+  color: #372819;
+  font-size: .93rem;
+  font-weight: 700;
+  border-radius: 4px;
+}
+
+.ss-help {
+  margin: 2px 0 0;
+  border: 1.5px solid #9d7548;
+  border-radius: 10px;
+  background: #fffdf5;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.ss-help > summary {
+  display: list-item;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 10px;
+  font-weight: 700;
+  color: #154e46;
+  cursor: pointer;
+}
+
+.ss-help-body {
+  padding: 0 10px 10px;
+  display: grid;
+  gap: 8px;
+}
+
+.ss-step-line,
+.ss-help-step {
+  font-weight: 700;
+  color: #3e2718;
+}
+
+/* Keep the closed mill transfer fold inside the mill dialog viewport without
+   overflowing short landscape screens when the bridge plank activity is active. */
+@media (max-height: 510px) and (min-width: 530px) {
+  #mill:has(#stop-the-crate:not([open])) {
+    width: min(98vw, calc((100svh - 202px) * 1.7857 + 190px));
+  }
+  #stop-the-crate:not([open]) {
+    margin: 2px 0 0;
+  }
+  #stop-the-crate:not([open]) > summary {
+    padding: 8px 6px;
+    font-size: .9rem;
+    min-height: 44px;
+  }
+}
+
+@media (max-height: 410px) and (min-width: 530px) {
+  #mill:has(#stop-the-crate:not([open])) {
+    width: min(98vw, calc((100svh - 202px) * 1.7857 + 262px));
+  }
+}
+
+@media (max-width: 420px) {
+  .ss-root button {
+    padding: 7px 8px;
+    font-size: .9rem;
+  }
+  .ss-mats,
+  .ss-markers {
+    grid-template-columns: 1fr;
+  }
+}
