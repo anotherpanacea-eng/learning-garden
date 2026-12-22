@@ -1,0 +1,57 @@
+{
+  "id": "SLICE-BUILD-scenery-claude",
+  "type": "SLICE-BUILD",
+  "tier": "A",
+  "batch": "bakeoff-sliding-scenery",
+  "inputs": {
+    "pins": {
+      "main": "008737a16812fa5160883cc2ea02e9aca8c3302a",
+      "spec": "8038d26f7ef7c9ca60d3e92d4e7cccd49ce54b00",
+      "kit": "f9d2d7ed91fbbf33bf532924792d8ea364e5e38c"
+    },
+    "seat": "Claude Opus, in a fresh cloud project thread with no bake-off history",
+    "branch": "the thread's own claude/ branch",
+    "files": [
+      "factory/orders/bakeoff-sliding-scenery/hook-contract.md",
+      "factory/orders/bakeoff-sliding-scenery/seat-prompt.md",
+      "test/world-sliding-scenery-journey-browser.py",
+      "dist/world/loft.mjs",
+      "dist/world/costume-rack-core.mjs",
+      "dist/world/costume-rack.mjs",
+      "dist/world/costume-rack.css",
+      "dist/world/workshop.mjs",
+      "dist/world/mill.mjs",
+      "test/world-costume-rack-checks.mjs",
+      "test/world-costume-rack-browser.py"
+    ],
+    "custody_paths": [
+      "dist/world/sliding-scenery-core.mjs",
+      "dist/world/sliding-scenery.mjs",
+      "dist/world/sliding-scenery.css",
+      "dist/world/loft.mjs",
+      "dist/world/mill.mjs",
+      "dist/world/index.html",
+      "dist/world/offline-worker.js",
+      "scripts/build-world-offline.mjs",
+      "test/world-sliding-scenery-checks.mjs",
+      "test/world-sliding-scenery-browser.py",
+      "factory/out/bakeoff-sliding-scenery/"
+    ],
+    "brief": "Build spec 707 in full from the spec pin, starting the branch at the kit pin. Use seat-prompt.md word for word. Work alone: read no other bake-off branch, PR or build record.",
+    "related": "Spec 707 is docs/specs/707-pips-sliding-scenery.md on branch claude/project-thread-ggynbh at the spec pin (read it with git show <spec pin>:docs/specs/707-pips-sliding-scenery.md)."
+  },
+  "output": "A playable build on its own branch, a draft PR titled 'Bake-off build (do not merge)', and factory/out/bakeoff-sliding-scenery/claude.md from build-record.md.",
+  "checks": [
+    "test/world-sliding-scenery-journey-browser.py passes unedited at the final head, or the record says exactly where it fails.",
+    "The seat's own core and browser tests, test/world-costume-rack-browser.py, test/world-mill-browser.py and node scripts/run-checks.mjs pass.",
+    "No change outside custody_paths. No saved state, score, timer or story flag."
+  ],
+  "accept": "Blind comparison under INVESTIGATE-scenery-judge. Only a winning build, if any, goes to Codex for ordinary independent review and landing.",
+  "forbid": [
+    "Editing spec 707, the hook contract, the shared journey or anything else in this batch folder",
+    "Reading another bake-off build, branch, PR or record",
+    "Naming the model or vendor in code, comments or commit messages",
+    "Merging, deploying or requesting review",
+    "Children's names, ages or family material"
+  ]
+}
