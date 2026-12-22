@@ -1,12 +1,16 @@
-import {slide, visit, chooseCase, atCloseWindow, fairTest} from './sliding-scenery-core.mjs';
+import {
+  slide, visit, chooseCase, record, changedBoth, atCloseWindow, fairTest, crate, give, windows, flourTile,
+} from './sliding-scenery-core.mjs';
 
 const mats = {board: 'Polished board', felt: 'Felt cloth', rug: 'Rough rug'};
+const feels = {board: 'straight lines', felt: 'wavy lines', rug: 'bumpy dots'};
 const millMats = {a: 'Mat A', b: 'Mat B'};
 const cases = {ready: 'Get ready', mats: 'Three mats', pip: 'Pip’s longer run', close: 'A close entrance'};
+const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 function add(parent, tag, text = '', cls = '') {
   const el = document.createElement(tag);
-  el.className = cls;
+  if (cls) el.className = cls;
   el.textContent = text;
   parent.append(el);
   return el;
@@ -16,158 +20,286 @@ function button(parent, hook, text, act) {
   const el = add(parent, 'button', text);
   el.type = 'button';
   el.setAttribute('data-' + hook, '');
-  el.onclick = act;
+  el.addEventListener('click', act);
   return el;
 }
 
 function choices(parent, hook, labels, selected, act) {
   const row = add(parent, 'div', '', 'wb-row');
   function press(value) {
-    for (const el of row.children) el.setAttribute('aria-pressed', String(el.dataset[hook] === value));
+    for (const el of row.children) el.setAttribute('aria-pressed', String(el.getAttribute('data-' + hook) === value));
   }
   for (const [key, text] of Object.entries(labels)) {
-    const el = button(row, hook, text, () => {
+    const el = button(row, hook, '', () => {
       press(key);
       act(key);
     });
-    el.dataset[hook] = key;
+    el.setAttribute('data-' + hook, key);
+    if (typeof text === 'string') el.textContent = text;
+    else el.append(...text);
   }
   press(selected);
   return row;
 }
 
+// One reading choice per fold. say(el, copy) writes plain text, or the
+// short/longer/original version of a three-part copy, and rewrites it when the
+// choice changes. Runs, markers and choices are never touched by a rewrite.
 function reading(root, prefs) {
-  const lines = [];
-  let level = prefs.reading || 'original';
-  add(root, 'strong', 'Reading');
-  choices(root, 'reading', {short: 'Short', longer: 'Longer', original: 'Original'}, level, key => {
+  const shown = new Map();
+  let level = ['short', 'longer', 'original'].includes(prefs.reading) ? prefs.reading : 'original';
+  const pick = copy => typeof copy === 'string' ? copy : copy[['short', 'longer', 'original'].indexOf(level)];
+  const bar = add(root, 'div', '', 'wb-row ss-reading');
+  bar.setAttribute('role', 'group');
+  bar.setAttribute('aria-label', 'Words');
+  add(bar, 'span', 'Words', 'ss-reading-label');
+  const row = choices(bar, 'reading', {short: 'Short', longer: 'Longer', original: 'Original'}, level, key => {
     level = key;
-    for (const rewrite of lines) rewrite();
+    for (const [el, copy] of shown) el.textContent = pick(copy);
   });
-  return (parent, short, longer, original) => {
-    const el = add(parent, 'p');
-    const rewrite = () => { el.textContent = {short, longer, original}[level]; };
-    lines.push(rewrite);
-    rewrite();
+  row.classList.remove('wb-row');
+  row.classList.add('ss-reading-choices');
+  const say = (el, copy) => {
+    shown.set(el, copy);
+    el.textContent = pick(copy);
+    return el;
   };
+  say.line = (parent, copy, cls = '') => say(add(parent, 'p', '', cls), copy);
+  return say;
 }
 
-function status(parent, text) {
-  const el = add(parent, 'p', text);
+function status(parent) {
+  const el = add(parent, 'p', '', 'ss-status');
   el.setAttribute('role', 'status');
   return el;
 }
 
-const star = '<path fill="#ffce49" d="M0 -37L5 -26L17 -25L8 -16L11 -5L0 -11L-11 -5L-8 -16L-17 -25L-5 -26Z"/>';
-const moon = '<path fill="#ffe390" d="M5 -42A19 19 0 1 0 19 -12Q-8 -12 5 -42Z"/><path d="M-7 -24q3 4 6 0" fill="none"/>';
-const crate = '<rect x="-13" y="-28" width="26" height="27" fill="#e8a352"/><path d="M-12 -27L12 -2M12 -27L-12 -2"/>';
-function sled(prop) {
-  return '<g stroke="#502e2a" stroke-width="2.5" stroke-linejoin="round">' +
-    (prop === crate ? crate : prop + '<path fill="#d78342" d="M-19 -8H16L22 -12Q23 0 13 0H-16Z"/>') + '</g>';
+// ---- Pictures. Every one is decorative (aria-hidden): the status line and
+// marker cards carry the same facts in words.
+
+const pattern = {
+  board: (x0, x1, y) => `<path d="M${x0 + 4} ${y + 4}H${x1 - 4}M${x0 + 4} ${y + 8}H${x1 - 4}M${x0 + 4} ${y + 11}H${x1 - 4}" stroke="#9a6431" stroke-width="1.2"/>`,
+  felt(x0, x1, y) {
+    let d = '';
+    for (let x = x0 + 4; x < x1 - 12; x += 16) {
+      d += `M${x} ${y + 5}q4 -3.5 8 0t8 0M${x} ${y + 10.5}q4 -3.5 8 0t8 0`;
+    }
+    return `<path d="${d}" fill="none" stroke="#23574f" stroke-width="1.3"/>`;
+  },
+  rug(x0, x1, y) {
+    let dots = '';
+    for (let x = x0 + 7; x < x1 - 4; x += 11) dots += `<circle cx="${x}" cy="${y + 4.5}" r="1.7"/><circle cx="${x + 5}" cy="${y + 10}" r="1.7"/>`;
+    return `<g fill="#6d3823">${dots}</g>`;
+  },
+  plain: (x0, x1, y) => `<path d="M${x0 + 6} ${y + 7}H${x1 - 6}" stroke="#9b8667" stroke-width="1.2" stroke-dasharray="6 5"/>`,
+};
+const fills = {board: ['#f3d293', '#6c4526'], felt: ['#9fd2c3', '#23574f'], rug: ['#e5a277', '#6d3823'], plain: ['#e4d6b8', '#5b432b']};
+
+function track(mat, x0, x1, y) {
+  const kind = pattern[mat] ? mat : 'plain';
+  const [fill, edge] = fills[kind];
+  return `<rect x="${x0}" y="${y}" width="${x1 - x0}" height="14" rx="2" fill="${fill}" stroke="${edge}" stroke-width="1.5"/>${pattern[kind](x0, x1, y)}`;
 }
 
-const tiles = Array.from({length: 8}, (_, i) => i + 1);
-const center = tile => 75 + tile * 32;
-const textures = {
-  board: 'M0 4h32M0 9h32',
-  felt: 'M0 6q4 -7 8 0t8 0t8 0t8 0',
-  rug: 'M4 4h1M12 9h1M20 4h1M28 9h1',
-};
+function swatch(mat) {
+  const kind = pattern[mat] ? mat : 'plain';
+  const art = kind === 'plain' ?
+    `<text x="18" y="13" text-anchor="middle" font-size="11" font-weight="700" fill="#3a291a">${mat.toUpperCase()}</text>` :
+    pattern[kind](1, 35, 2);
+  return `<svg class="ss-swatch" aria-hidden="true" viewBox="0 0 36 18"><rect x="1" y="1" width="34" height="16" rx="3" fill="${fills[kind][0]}" stroke="${fills[kind][1]}" stroke-width="1.5"/>${art}</svg>`;
+}
 
-// Coordinates share the same 32-unit tiles for the prop, target and flags.
-function runway(parent, target, mill = false) {
-  const box = add(parent, 'div', '', 'ss-stage');
-  const label = add(box, 'strong', mill ? 'Flour line · far edge of tile 3' : 'Mira’s window · tile ' + target);
+function matLabel(key) {
+  const art = document.createElement('span');
+  art.innerHTML = swatch(key);
+  return [art.firstChild, mats[key] ?? millMats[key]];
+}
+
+const star = `<path d="M-20 12H18Q24 12 25 7" fill="none" stroke="#633a1d" stroke-width="3" stroke-linecap="round"/>
+  <rect x="-18" y="4" width="34" height="7" rx="2" fill="#cf8a49" stroke="#593218" stroke-width="1.6"/>
+  <path d="M0 -17L4 -7L15 -6L7 1L9 11L0 5L-9 11L-7 1L-15 -6L-4 -7Z" fill="#ffd85e" stroke="#6c4516" stroke-width="1.6" stroke-linejoin="round"/>`;
+const moon = `<path d="M-15 8H14Q19 8 20 4" fill="none" stroke="#61371c" stroke-width="2.6" stroke-linecap="round"/>
+  <rect x="-14" y="1" width="27" height="6" rx="2" fill="#cf8a49" stroke="#593218" stroke-width="1.4"/>
+  <circle cy="-12" r="11" fill="#ffe78c" stroke="#6c4516" stroke-width="1.5"/>
+  <path d="M4 -20A9 9 0 0 0 4 -4A7 7 0 0 1 4 -20Z" fill="#f2bd48"/><circle cx="-4" cy="-14" r="1.4" fill="#6c4516"/>
+  <path d="M-6 -9Q-2 -6 2 -9" fill="none" stroke="#6c4516" stroke-width="1.2" stroke-linecap="round"/>`;
+const box = `<rect x="-14" y="-14" width="28" height="22" rx="2.5" fill="#d99752" stroke="#5c361a" stroke-width="1.8"/>
+  <path d="M-14 -3H14M-4 -14V8M4 -14V8M-11 -11L11 5" stroke="#855025" stroke-width="1.4"/>`;
+const at = (x, y, art) => `<g transform="translate(${x} ${y})">${art}</g>`;
+const paw = `<g fill="#d9874c" stroke="#5b341e" stroke-width="1.6"><ellipse cy="4" rx="11" ry="9"/>
+  <circle cx="-7" cy="-6" r="4"/><circle cy="-9" r="4"/><circle cx="7" cy="-6" r="4"/></g>`;
+const ink = {moving: '#145f55', friction: '#9e2a2b', push: '#145f55', pull: '#6f2f63'};
+
+// A labelled arrow from x1 to x2 at height y.
+function arrow(x1, x2, y, label, color, size = 12) {
+  const dir = Math.sign(x2 - x1);
+  return `<g class="ss-arrow" fill="none" stroke="${color}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M${x1} ${y}H${x2}M${x2 - dir * 8} ${y - 6}L${x2} ${y}L${x2 - dir * 8} ${y + 6}"/>
+    ${label ? `<text x="${(x1 + x2) / 2}" y="${y - 7}" text-anchor="middle" font-size="${size}" font-weight="700" fill="${color}" stroke="#fffdf3" stroke-width="4" paint-order="stroke">${label}</text>` : ''}</g>`;
+}
+
+// Moving points along the run above the sled; friction points back under it.
+const forces = `${arrow(-10, 26, -40, 'moving', ink.moving)}${arrow(14, -22, 29, '', ink.friction)}
+  <text x="-4" y="45" text-anchor="middle" font-size="12" font-weight="700" fill="${ink.friction}">friction</text>`;
+
+const geometry = {
+  loft: {x0: 80, w: 33, tiles: 8, y: 98, rest: 92, marks: {high: [26, 50], low: [54, 72]}, names: {high: 'High', low: 'Low'}},
+  mill: {x0: 86, w: 42, tiles: 6, y: 96, rest: 88, marks: {top: [28, 48], middle: [56, 70]}, names: {top: 'Top', middle: 'Middle'}},
+};
+const tileX = (g, tile) => g.x0 + (tile - .5) * g.w;
+const shapes = {board: 'square', felt: 'circle', rug: 'triangle', a: 'circle', b: 'square'};
+
+function pins(g, runs, showMarks) {
+  return runs.map((run, i) => {
+    const same = runs.slice(0, i).filter(r => r.tile === run.tile).length;
+    const x = tileX(g, run.tile) - 8 + same * 10, y = 168;
+    const color = run.fair === false ? ink.friction : fills[pattern[run.mat] ? run.mat : 'plain'][1];
+    const shape = {
+      square: `<rect x="${x - 4}" y="${y - 4}" width="8" height="8"/>`,
+      circle: `<circle cx="${x}" cy="${y}" r="4.5"/>`,
+      triangle: `<path d="M${x} ${y - 5}L${x + 5} ${y + 4}H${x - 5}Z"/>`,
+    }[shapes[run.mat]];
+    const tag = run.mat.length === 1 ? run.mat.toUpperCase() : showMarks ? run.mark[0].toUpperCase() : '';
+    return `<g fill="${color}" stroke="#fff" stroke-width="1">${shape}</g>` +
+      (tag ? `<text x="${x}" y="${y + 16}" text-anchor="middle" font-size="10" font-weight="700" fill="${color}">${tag}</text>` : '');
+  }).join('');
+}
+
+function runwaySvg({mill, mat, mark, target, runs, last, secret}) {
+  const g = geometry[mill ? 'mill' : 'loft'];
+  const x1 = g.x0 + g.tiles * g.w;
+  const tx = tileX(g, target);
+  const pos = last ? [tileX(g, last.tile), g.rest] : g.marks[mark];
+  const [hi, lo] = Object.keys(g.marks);
+  const sign = mill ?
+    `<g transform="translate(${tx} 10)">
+      <path d="M0 24V${g.y}" stroke="#9e2a2b" stroke-width="2.2" stroke-dasharray="4 3"/>
+      <path d="M-15 24Q-17 8 -8 4H8Q17 8 15 24Z" fill="#fbf4e2" stroke="#8a5a2e" stroke-width="1.6"/>
+      <path d="M-6 4L-4 -1H4L6 4" fill="none" stroke="#8a5a2e" stroke-width="1.6"/>
+      <text y="18" text-anchor="middle" font-size="9" font-weight="700" fill="#9e2a2b">FLOUR</text></g>` :
+    `<g transform="translate(${tx - 16} 12)">
+      <rect width="32" height="28" rx="4" fill="#d9eef2" stroke="#533120" stroke-width="2"/>
+      <path d="M16 0V28M0 14H32" stroke="#533120" stroke-width="1.6"/>
+      <path d="M16 28V${g.y - 12}" stroke="#533120" stroke-width="1.5" stroke-dasharray="3 3"/></g>`;
+  const backdrop = mill ?
+    `<rect width="360" height="190" rx="10" fill="#efdcb8"/>
+     <path d="M0 22H360M0 46H360M0 70H360" stroke="#d8bf92" stroke-width="2"/>
+     <path d="M300 8a26 26 0 1 0 1 0ZM301 8V60M275 34H327M283 16L319 52M319 16L283 52" fill="none" stroke="#b98d59" stroke-width="3"/>` :
+    `<rect width="360" height="190" rx="10" fill="#fff9e7"/>
+     <path d="M0 0H22Q14 50 22 92H0ZM360 0H338Q346 50 338 92H360Z" fill="#a8364c" opacity=".85"/>`;
+  return `<svg viewBox="0 0 360 190" aria-hidden="true">${backdrop}${sign}
+    <path d="M12 ${g.marks[hi][1] - 10}L${g.x0} ${g.y}H${x1}V${g.y + 14}H12Z" fill="${mill ? '#c99a63' : '#dfba80'}" stroke="#643e21" stroke-width="1.8" stroke-linejoin="round"/>
+    ${track(mat, g.x0, x1, g.y)}
+    <g font-size="12" font-weight="700">
+      <circle cx="${g.marks[hi][0]}" cy="${g.marks[hi][1] + 4}" r="${mark === hi ? 6.5 : 4.5}" fill="${mark === hi ? ink.push : '#fff4d2'}" stroke="${ink.push}" stroke-width="2"/>
+      <text x="${g.marks[hi][0] - 12}" y="${g.marks[hi][1] - 16}" fill="${ink.push}">${g.names[hi]}</text>
+      <rect x="${g.marks[lo][0] - 5}" y="${g.marks[lo][1] - 1}" width="${mark === lo ? 11 : 8}" height="${mark === lo ? 11 : 8}" transform="rotate(45 ${g.marks[lo][0]} ${g.marks[lo][1] + 4})" fill="${mark === lo ? ink.pull : '#fff4d2'}" stroke="${ink.pull}" stroke-width="2"/>
+      <text x="${g.marks[lo][0] - 16}" y="${g.marks[lo][1] + 26}" fill="${ink.pull}">${g.names[lo]}</text>
+    </g>
+    ${Array.from({length: g.tiles}, (_, i) => `<path d="M${g.x0 + (i + 1) * g.w} ${g.y}V${g.y + 14}" stroke="#7b5231"/>
+      <text x="${tileX(g, i + 1)}" y="${g.y + 56}" text-anchor="middle" font-size="13" font-weight="700" fill="#4f311b">${i + 1}</text>`).join('')}
+    <g class="ss-prop">${at(pos[0], pos[1], mill ? box : moon)}</g>
+    ${last ? `<g class="ss-forces">${at(pos[0], pos[1], forces)}</g>` : ''}
+    ${pins(g, runs, !secret)}
+  </svg>`;
+}
+
+// Draw the finished run once, then slide the drawing from the release mark.
+function animateRun(picture, mill, run) {
+  if (reduced()) return;
+  const g = geometry[mill ? 'mill' : 'loft'];
+  const [sx, sy] = g.marks[run.mark];
+  const ex = tileX(g, run.tile), ey = g.rest;
+  const foot = `translate(${g.x0 - ex}px,0)`;
+  const options = {duration: 1000};
+  picture.querySelector('.ss-prop').animate([
+    {transform: `translate(${sx - ex}px,${sy - ey}px) rotate(36deg)`, easing: 'ease-in'},
+    {transform: foot, offset: .3, easing: 'ease-out'},
+    {transform: 'none'},
+  ], options);
+  picture.querySelector('.ss-forces').animate([
+    {transform: foot, opacity: 0},
+    {transform: foot, opacity: 1, offset: .3, easing: 'ease-out'},
+    {transform: 'none', opacity: 1},
+  ], options);
+}
+
+function runway(parent, target, {mill = false} = {}) {
+  const stage = add(parent, 'div', '', 'ss-stage');
+  const label = add(stage, 'strong', mill ? 'Flour marker · tile ' + target : 'Mira’s window · tile ' + target);
   label.dataset.window = '';
   label.dataset.tile = target;
-  const picture = add(box, 'div');
-  const cards = add(box, 'div', '', 'ss-cards');
+  const picture = add(stage, 'div', '', 'ss-picture');
+  const cards = add(stage, 'div', '', 'ss-cards');
   return (mat, mark, runs, {animate = false, secret = false, preview = false} = {}) => {
-    const low = mark === 'low' || mark === 'middle';
-    const start = low ? [60, 92] : [20, 63];
     const last = preview || secret ? null : runs.at(-1);
-    const x = last ? center(last.tile) : start[0];
-    const y = last ? 114 : start[1];
-    const flags = runs.slice(-3);
-    const targetX = center(target);
-    picture.innerHTML = `<svg viewBox="0 0 356 260" aria-hidden="true">
-      <path fill="#263854" d="M0 0H356V260H0Z"/>
-      <path fill="#394e70" d="M0 102Q96 34 160 87T356 63V114H0Z"/>
-      <path fill="#ffdf90" d="M118 20l3 6 6 3-6 3-3 6-3-6-6-3 6-3ZM327 42l2 5 5 2-5 2-2 5-2-5-5-2 5-2Z"/>
-      ${mill ? `<path d="M${targetX + 16} 55v73" stroke="#fff" stroke-width="5" stroke-dasharray="8 3"/>` :
-        `<g stroke="#ffd587" stroke-width="4" fill="#82674e" transform="translate(${targetX} 0)">
-        <path d="M-20 97V48a20 20 0 0 1 40 0V97Z"/><path d="M0 28V97M-20 60H20M0 101v13"/></g>`}
-      <path fill="#b76a40" stroke="#f9c380" stroke-width="3" d="M2 51L91 114V128H2Z"/>
-      <path d="M13 68l10 -13M55 98l10 -13" stroke="white" stroke-width="4"/>
-      <g fill="#fff4cd" stroke="#69371f" stroke-width="3" paint-order="stroke" font-size="17" font-weight="bold">
-        <text x="5" y="91">${mill ? 'top' : 'high'}</text><text x="13" y="119">${mill ? 'middle' : 'low'}</text>
-      </g>
-      ${tiles.map(t => `<g transform="translate(${center(t)-16} 114)">
-        <rect width="32" height="39" fill="#ffedbe" stroke="#72452f"/>
-        <path d="${textures[mat] || 'M0 6H32'}" stroke="#8d4c32" fill="none" stroke-linecap="round" stroke-width="3"/>
-        <text x="16" y="34" text-anchor="middle" font-size="21" fill="#472637">${t}</text></g>`).join('')}
-      ${flags.map((run,i) => `<text x="${center(run.tile)}" y="${170 + flags.slice(0,i).filter(r => r.tile === run.tile).length * 19}"
-        fill="#fff2ae" text-anchor="middle" font-size="18">▴${i+1}</text>`).join('')}
-      <g class="ss-prop" transform="translate(${x} ${y})">${sled(mill ? crate : moon)}</g>
-      ${last ? `<g class="ss-arrows" transform="translate(${x} 0)" fill="white" font-size="17" font-weight="bold" text-anchor="middle">
-        <text y="231">moving →</text><text y="252">← friction</text></g>` : ''}
-    </svg>`;
-    if (animate && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      const options = {duration: 1050};
-      picture.querySelector('.ss-prop').animate([
-        {transform: `translate(${start[0]}px,${start[1]}px) rotate(35deg)`, easing:'ease-in'},
-        {transform:'translate(91px,114px)', offset:.32, easing:'ease-out'},
-        {transform:`translate(${x}px,114px)`},
-      ], options);
-      picture.querySelector('.ss-arrows').animate([
-        {transform:'translate(91px,0)', offset:0},
-        {transform:'translate(91px,0)', offset:.32, easing:'ease-out'},
-        {transform:`translate(${x}px,0)`},
-      ], options);
-    }
+    picture.innerHTML = runwaySvg({mill, mat: last ? last.mat : mat, mark: last ? last.mark : mark, target, runs, last, secret});
+    if (animate && last) animateRun(picture, mill, last);
     cards.replaceChildren();
-    flags.forEach((run, i) => {
+    for (const run of runs) {
       const name = (mill ? millMats : mats)[run.mat];
-      const card = add(cards, 'div', `▴${i+1} ${name} · tile ${run.tile}` +
-        (secret ? '' : ' · ' + run.mark) + (run.note ? ' · ' + run.note : ''));
-      Object.assign(card.dataset, {marker:'', mat:run.mat, mark:run.mark, tile:run.tile});
-    });
+      const card = add(cards, 'div', '', 'ss-marker' + (run.fair === false ? ' ss-unfair' : ''));
+      card.innerHTML = swatch(run.mat);
+      add(card, 'span', [name, secret ? '' : run.mark + ' mark', 'tile ' + run.tile, run.note].filter(Boolean).join(' · '));
+      card.dataset.marker = '';
+      card.dataset.mat = run.mat;
+      if (!secret) card.dataset.mark = run.mark;
+      card.dataset.tile = run.tile;
+    }
   };
 }
 
-function ready(parent, state, line) {
-  line(parent, 'Try a star sled.', 'Pip has a spare star sled. Watch which way it goes.', 'Before the moon goes on stage, try these moves on Pip’s worktable.');
-  const lesson = add(parent, 'div');
-  const words = status(parent, '');
+// ---- Get ready: the hard prerequisites on a spare star sled.
+
+const table = '<rect x="8" y="84" width="344" height="16" rx="4" fill="#d9ad74" stroke="#674122" stroke-width="1.8"/>';
+const readyArt = [
+  `${at(56, 74, paw)}<g class="ss-star">${at(198, 72, star)}</g>${arrow(84, 150, 58, 'push', ink.push, 14)}
+   <text x="56" y="116" text-anchor="middle" font-size="12" font-weight="700" fill="#59351e">Pip’s paw</text>`,
+  `${at(56, 74, paw)}<path d="M68 74Q126 80 186 76" fill="none" stroke="#6e4425" stroke-width="2.2" stroke-dasharray="4 3"/>
+   <g class="ss-star">${at(204, 72, star)}</g>${arrow(168, 102, 50, 'pull', ink.pull, 14)}
+   <text x="56" y="116" text-anchor="middle" font-size="12" font-weight="700" fill="#59351e">Pip’s paw</text>`,
+  `${track('rug', 86, 326, 76)}${at(46, 72, paw)}<g class="ss-star">${at(206, 65, star)}</g>
+   ${arrow(232, 286, 50, 'moving', ink.moving, 13)}${arrow(214, 156, 102, '', ink.friction)}
+   <text x="185" y="120" text-anchor="middle" font-size="13" font-weight="700" fill="${ink.friction}">friction</text>`,
+];
+const readyFrom = ['translate(-120px,0)', 'translate(70px,0)', 'translate(-110px,0)'];
+
+function nudgeArt(toward) {
+  return `<svg viewBox="0 0 240 84" aria-hidden="true"><rect width="240" height="84" rx="8" fill="#fffaf0"/>
+    <rect x="6" y="64" width="228" height="12" rx="3" fill="#d9ad74" stroke="#674122" stroke-width="1.5"/>${at(38, 54, paw)}
+    ${toward ? `<path d="M50 54Q102 60 156 56" fill="none" stroke="#6e4425" stroke-width="2" stroke-dasharray="4 3"/>${at(172, 52, star)}${arrow(136, 86, 34, '', ink.pull)}` :
+    `${at(146, 52, star)}${arrow(62, 114, 34, '', ink.push)}`}</svg>`;
+}
+
+function frictionArt(placed) {
+  return `<svg viewBox="0 0 320 112" aria-hidden="true"><rect width="320" height="112" rx="8" fill="#fffaf0"/>
+    <rect x="8" y="66" width="304" height="14" rx="3" fill="#d9ad74" stroke="#674122" stroke-width="1.5"/>
+    ${track('rug', 44, 290, 60)}${at(154, 49, star)}
+    ${arrow(180, 248, 32, placed === 'against' ? 'Arrow 1 · moving' : 'Arrow 1', ink.moving)}
+    ${arrow(162, 96, 92, '', ink.friction)}
+    <text x="130" y="108" text-anchor="middle" font-size="12" font-weight="700" fill="${ink.friction}">${placed === 'against' ? 'Arrow 2 · friction' : 'Arrow 2'}</text></svg>`;
+}
+
+function ready(parent, state, say) {
+  say.line(parent, ['Try a star sled first.', 'Before the moon goes on stage, try pushes, pulls and rubbing on Pip’s spare star sled.',
+    'Backstage, on Pip’s worktable, a spare star sled waits. Check push, pull and friction before stepping onto the runway.']);
+  const lesson = add(parent, 'div', '', 'ss-picture');
+  const words = status(parent);
   const steps = [
-    'Push sends the star sled away from Pip’s paw.',
-    'Pull on the string brings the sled back to Pip.',
-    'Pip pushes again. The sled slows and stops. The cloth rubs against the sled. That rubbing works against the way it moves.',
-    'Look at each nudge. Is it a push or a pull?',
+    ['Push sends the star sled away from Pip’s paw.', 'Push sends the star sled away from Pip’s paw. The arrow labelled push points away.',
+      'Pip’s paw gives a push, and the star sled skims away across the table.'],
+    ['Pull on the string brings the sled back to Pip.', 'Pull on the string brings the star sled back toward Pip. The arrow labelled pull points back.',
+      'A tug on the string, a pull, draws the star sled back to Pip.'],
+    ['The cloth rubs against the sled. That rubbing works against the way it moves.',
+      'Pip pushes again, onto a rough cloth. The sled slows and stops. The cloth rubs against the sled. That rubbing works against the way it moves.',
+      'One more push, onto rough cloth. The sled slows and stops. The cloth rubs against the sled. That rubbing works against the way it moves.'],
   ];
-  function picture(toward, label, rough = false) {
-    return `<svg viewBox="0 0 310 103" aria-hidden="true">
-      <rect y="77" width="310" height="17" rx="6" fill="#ac6235"/>
-      ${rough ? '<path d="M50 76H300" stroke="#652d4b" stroke-width="9" stroke-dasharray="5 3"/>' : ''}
-      <g fill="#bf7036" stroke="#592e21" stroke-width="2">
-        <ellipse cx="28" cy="58" rx="19" ry="14"/><circle cx="12" cy="39" r="6"/><circle cx="28" cy="34" r="7"/><circle cx="44" cy="39" r="6"/>
-      </g>
-      ${toward ? '<path d="M44 58Q99 71 155 69" stroke="#5a3521" fill="none" stroke-width="3"/>' : ''}
-      <g class="ss-star" transform="translate(${toward ? 174 : 235} 75)">${sled(star)}</g>
-      <g fill="#42203a" font-weight="bold" font-size="20">
-        <text x="10" y="21">Pip</text><text x="86" y="24">${label} ${toward ? '⟵' : '⟶'}</text>
-        ${rough ? '<text x="78" y="62">← friction</text>' : ''}
-      </g></svg>`;
-  }
   function teach() {
-    words.textContent = steps[state.step];
-    lesson.innerHTML = picture(state.step === 1, ['push','pull','moving'][state.step], state.step === 2);
-    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      const pull = state.step === 1;
-      lesson.querySelector('.ss-star').animate([
-        {transform: pull ? 'translate(235px,75px)' : 'translate(66px,75px)'},
-        {transform: pull ? 'translate(174px,75px)' : 'translate(235px,75px)'},
-      ], {duration:900, easing:state.step === 2 ? 'ease-out' : 'ease-in-out'});
+    say(words, steps[state.step]);
+    lesson.innerHTML = `<svg viewBox="0 0 360 124" aria-hidden="true"><rect width="360" height="124" rx="10" fill="#fff9e7"/>${table}${readyArt[state.step]}</svg>`;
+    if (!reduced()) {
+      lesson.querySelector('.ss-star').animate([{transform: readyFrom[state.step]}, {transform: 'none'}],
+        {duration: 900, easing: state.step === 2 ? 'ease-out' : 'ease-in-out'});
     }
   }
   teach();
@@ -175,234 +307,271 @@ function ready(parent, state, line) {
     if (++state.step < 3) return teach();
     next.hidden = true;
     lesson.replaceChildren();
-    words.textContent = steps[3];
-    for (const direction of ['away','toward']) {
+    say(words, ['Is each nudge a push or a pull?', 'Look at each picture. Is the star sled moving away from Pip or coming back? Pick push or pull.',
+      'Two cue cards. For each, is it a push or a pull?']);
+    for (const direction of ['away', 'toward']) {
       const toward = direction === 'toward';
-      const box = add(parent, 'fieldset');
-      box.dataset.nudge = direction;
-      add(box, 'legend', toward ? 'Toward Pip' : 'Away from Pip');
-      add(box, 'div').innerHTML = picture(toward, '');
-      choices(box, 'force', {push:'Push', pull:'Pull'}, null, key => {
+      const set = add(parent, 'fieldset', '', 'ss-nudge');
+      set.dataset.nudge = direction;
+      add(set, 'legend', toward ? 'Sled coming toward Pip' : 'Sled moving away from Pip');
+      add(set, 'div').innerHTML = nudgeArt(toward);
+      choices(set, 'force', {push: 'Push', pull: 'Pull'}, null, key => {
         const cue = toward ? 'The arrow points back to Pip’s paw.' : 'The arrow points away from Pip’s paw.';
-        words.textContent = cue + (key === (toward ? 'pull' : 'push') ? ' That’s a ' + key + '.' : ' Try again.');
+        say(words, cue + (key === (toward ? 'pull' : 'push') ? ' That’s a ' + key + '.' : ' Try again.'));
       });
     }
-    add(parent, 'p', 'The star moves right →. Which arrow gets the friction label?');
-    choices(parent, 'arrow', {along:'→ Along', against:'← Against'}, null, key => {
-      words.textContent = key === 'against' ? '← Friction works against the moving sled.' : '→ That shows the way the sled moves. Try again.';
+    const quiz = add(parent, 'fieldset', '', 'ss-nudge');
+    add(quiz, 'legend', 'The star moves right. Which arrow gets the friction label?');
+    const art = add(quiz, 'div');
+    art.innerHTML = frictionArt(null);
+    choices(quiz, 'arrow', {along: 'Arrow 1 →', against: '← Arrow 2'}, null, key => {
+      art.innerHTML = frictionArt(key);
+      say(words, key === 'against' ? 'Friction works against the moving sled. Arrow 2 points back.' :
+        'Arrow 1 shows the way the sled moves. Friction works against that. Try again.');
     });
     parent.querySelector('[data-force]').focus();
   });
 }
 
-function help(parent) {
-  const fold = add(parent, 'details');
-  fold.dataset.help = '';
-  const opener = add(fold, 'summary', 'Check where Pip let go');
-  fold.ontoggle = () => { if (!fold.open && parent.isConnected) opener.focus({preventScroll:true}); };
-  const example = add(fold, 'div');
-  const words = add(fold, 'p', 'Try a star sled on two mats.');
-  let step = 0;
-  const next = button(fold, 'help-next', 'Next', () => {
-    step = step % 3 + 1;
-    words.textContent = [
-      'Let the same star sled go from high both times.',
-      'Only the mat changes. Look at the straight lines and the bumps.',
-      'Board · tile 6. Rug · tile 2. The rug stopped the star sooner.',
-    ][step-1];
-    example.innerHTML = ['board','rug'].map(mat => {
-      const {tile} = slide(mat, 'high');
-      return `<strong>${mats[mat]}</strong><svg viewBox="0 0 356 107" aria-hidden="true">
-        <path d="M8 43L91 75H347" stroke="#ad673f" fill="none" stroke-width="6"/>
-        <text x="10" y="76" font-size="20">high</text>
-        ${tiles.map(t => `<g transform="translate(${center(t)-16} 69)">
-          <path d="${textures[mat]}" fill="none" stroke="#4c2331" stroke-width="4" stroke-linecap="round"/>
-          <text x="10" y="33" font-size="20">${t}</text></g>`).join('')}
-        <g class="ss-example" style="transform:translate(${center(tile)}px,68px)">${sled(star)}</g></svg>`;
-    }).join('');
-    if (step === 1 && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      for (const prop of example.querySelectorAll('.ss-example')) {
-        prop.animate([
-          {transform:'translate(8px,42px)'},
-          {transform:'translate(91px,68px)', offset:.35, easing:'ease-out'},
-          {transform:prop.style.transform},
-        ], 1100);
-      }
-    }
-    next.textContent = step === 3 ? 'Show again' : 'Next';
-  });
+// ---- Help: a separate worked example that builds one step at a time.
+
+function helpArt(step) {
+  const x0 = 58, w = 46, x1 = x0 + 5 * w;
+  const lane = (y, mat, tile, label) => `<path d="M12 ${y - 26}L${x0} ${y}V${y + 14}H12Z" fill="#e6c38d" stroke="#6f4725" stroke-width="1.5"/>
+    <circle cx="24" cy="${y - 13}" r="4.5" fill="${ink.push}"/>${track(mat, x0, x1, y)}
+    ${[1, 2, 3, 4].map(t => `<path d="M${x0 + t * w} ${y}V${y + 14}" stroke="#855a36"/>`).join('')}
+    <text x="12" y="${y - 32}" font-size="12" font-weight="700" fill="${fills[mat][1]}">${label}</text>
+    <g class="ss-example">${at(x0 + (tile - .5) * w, y - 10, star)}</g>`;
+  return `<svg viewBox="0 0 300 168" aria-hidden="true"><rect width="300" height="168" rx="8" fill="#fffdf3" stroke="#caa26b" stroke-width="1.2"/>
+    ${lane(62, 'board', 4, 'Smooth tray')}
+    ${step >= 1 ? lane(124, 'felt', 2, 'Woolly sock') : ''}
+    ${[1, 2, 3, 4, 5].map(t => `<text x="${x0 + (t - .5) * w}" y="160" text-anchor="middle" font-size="12" font-weight="700" fill="#543620">${t}</text>`).join('')}
+    ${step >= 2 ? `<path d="M${x0 + 3.5 * w} 78V146M${x0 + 1.5 * w} 140V146" stroke="#59351e" stroke-width="2" stroke-dasharray="3 3"/>` : ''}
+  </svg>`;
 }
 
-function pip(parent, state, line) {
-  line(parent, 'Pip tried two mats.', 'Pip shows two stops. Look at the tiles.', 'Pip has pinned up two stops from an earlier rehearsal.');
-  const paint = runway(parent, 4);
-  paint('felt', 'high', state.runs, {secret:true});
-  add(parent, 'p', 'Pip says, “The board slides three times as far!”');
-  choices(parent, 'reply', {agree:'I agree', see:'I need to see where you let go', unfair:'That wasn’t fair'}, null, key => {
-    check.hidden = key !== 'agree';
-    if (key === 'agree') words.textContent = 'Shall we check where I let go?';
+function help(parent, say) {
+  const fold = add(parent, 'details', '', 'ss-help');
+  fold.dataset.help = '';
+  const opener = add(fold, 'summary', 'Check where Pip let go');
+  fold.addEventListener('toggle', () => { if (!fold.open && parent.isConnected) opener.focus({preventScroll: true}); });
+  say.line(fold, ['A spare star sled on its own little runway.', 'Pip tests two spare mats with a second star sled. Your runway stays as it is.',
+    'Pip’s rehearsal card: a second star sled on its own spare runway.']);
+  const example = add(fold, 'div', '', 'ss-picture');
+  const words = add(fold, 'p');
+  const copy = [
+    ['1. Both mats get a run from the same mark.', '1. The smooth tray gets a run from the same mark on the ramp.', '1. The smooth tray goes first, from the same mark.'],
+    ['2. The only change is the mat.', '2. Now the woolly sock, from that same mark. The only change is the mat.', '2. Then the woolly sock, from that same mark. The only change is the mat.'],
+    ['3. Compare where each stopped.', '3. Compare where each stopped. The woolly sock rubbed more and stopped sooner.', '3. Compare where each stopped: 4 and 2. Only the mat changed, so the mat made the difference.'],
+  ];
+  let step = 0;
+  const paint = () => {
+    example.innerHTML = helpArt(step);
+    say(words, copy[step]);
+    next.textContent = step === 2 ? 'Start again' : 'Next';
+  };
+  const next = button(fold, 'help-next', 'Next', () => {
+    step = (step + 1) % 3;
+    paint();
+  });
+  paint();
+}
+
+// ---- The three Loft cases.
+
+function pip(parent, state, say) {
+  say.line(parent, ['Pip tried two mats.', 'Pip pinned up two stops from an earlier rehearsal. Look at the tiles.',
+    'Pip pins up two chalk cards from an earlier rehearsal: the polished board, and the felt cloth.']);
+  const paint = runway(parent, windows.pip);
+  paint('felt', 'high', state.runs, {secret: !state.revealed});
+  add(parent, 'p', 'Pip says, “The board slides three times as far!”', 'ss-quote');
+  choices(parent, 'reply', {agree: 'I agree', see: 'I need to see where you let go', unfair: 'That wasn’t fair'}, null, key => {
+    check.hidden = key !== 'agree' || state.revealed;
+    if (key === 'agree' && !state.revealed) say(words, 'Shall we check where I let go?');
     else reveal();
   });
-  const words = status(parent, 'What would you say to Pip?');
+  const words = status(parent);
+  say(words, 'What would you say to Pip?');
   const check = button(parent, 'check', 'Check where Pip let go', reveal);
   check.hidden = true;
   const question = add(parent, 'div');
   question.hidden = true;
   function reveal() {
     check.hidden = true;
-    paint('felt', 'high', state.runs, {preview:state.runs.length === 2});
+    state.revealed = true;
+    paint('felt', 'high', state.runs, {preview: state.runs.length === 2});
     question.hidden = false;
-    words.textContent = 'Board from high. Cloth from low. What changed besides the mat?';
+    say(words, 'The board went from the high mark. The cloth went from the low mark.');
   }
-  add(question, 'p', 'What did Pip change besides the mat?');
-  choices(question, 'changed', {mat:'The mat', mark:'The release mark', sled:'The sled'}, null, key => {
-    words.textContent = {
-      mat:'We see two mats. Look at where Pip let go, too.',
-      sled:'It was the same moon sled. Look at the two marks.',
-      mark:'Two things changed. We can’t tell which one made the difference.',
-    }[key];
+  say.line(question, ['What else did Pip change?', 'For a fair test only the mat should change. What did Pip change besides the mat?',
+    'Check Pip’s setup. What did Pip change besides the mat?']);
+  choices(question, 'changed', {mat: 'The mat', mark: 'The release mark', sled: 'The sled'}, null, key => {
+    say(words, {
+      mat: 'We want to test the mat. Look at where Pip let go, too.',
+      sled: 'It was the same moon sled. Look at the two marks.',
+      mark: 'Two things changed. We can’t tell which one made the difference.',
+    }[key]);
     if (key === 'mark') retry.hidden = false;
   });
   const retry = add(question, 'div');
   retry.hidden = true;
-  choices(retry, 'mat', {felt:mats.felt}, 'felt', () => {});
+  say.line(retry, ['Run the felt cloth from high.', 'Rerun the felt cloth from the high mark, so both mats start from the same spot.',
+    'Give the felt cloth a fair run from the high mark, and compare.']);
+  choices(retry, 'mat', {felt: matLabel('felt')}, 'felt', () => {}).classList.add('ss-mats');
   button(retry, 'release', 'Let go from the high mark', () => {
-    state.runs[2] = slide('felt','high');
-    paint('felt','high',state.runs, {animate:true});
-    words.textContent = 'Felt cloth · high mark · stopped on tile 4. The board still went farther, but 6 and 4. Three times as far came from changing two things.';
+    record(state.runs, slide('felt', 'high'));
+    paint('felt', 'high', state.runs, {animate: true});
+    say(words, 'Felt cloth · high mark · stopped on tile 4. The board still went farther, but 6 and 4. Three times as far came from changing two things.');
   });
-  help(parent);
+  help(parent, say);
 }
 
-function controls(parent, state, marks, paint, release) {
+function controls(parent, state, marks, paint, release, say, mill = false) {
   function select(key, value) {
     state[key] = value;
-    paint(state.mat, state.mark, state.runs, {preview:true});
+    paint(state.mat, state.mark, state.runs, {preview: true});
   }
-  const mill = state.mark === 'top';
-  add(parent, 'p', mill ? 'Choose a mat for the chute.' : 'Choose a mat · straight board, wavy felt or bumpy rug.');
-  choices(parent, 'mat', mill ? millMats : mats, state.mat, key => select('mat', key));
+  say.line(parent, mill ? 'Choose a mat for the chute.' : ['Choose a mat.', 'Choose a mat: straight lines, wavy lines or bumpy dots.',
+    'Choose a stage mat: the polished board’s straight lines, the felt’s soft waves, or the rug’s bumps.']);
+  const labels = Object.fromEntries(Object.keys(mill ? millMats : mats).map(key => [key, matLabel(key)]));
+  choices(parent, 'mat', labels, state.mat, key => select('mat', key)).classList.add('ss-mats');
   if (marks) choices(parent, 'mark', marks, state.mark, key => select('mark', key));
   button(parent, 'release', marks ? 'Let go' : 'Let go from the high mark', () => release(slide(state.mat, state.mark)));
 }
 
-function rehearsal(parent, state, close, line) {
-  if (close) line(parent, 'Mira moves the window to tile 3.', 'Mira needs a closer stop. Try both marks for tile 3.', 'Mira moves the window nearer the wings, to tile 3. This time you can change where you let go.');
-  else line(parent, 'Pip goes too far! Mira needs the moon on tile 4.', 'Pip keeps sliding past the window. Help Mira stop the moon on tile 4 for the first show.', 'For the first show, Mira wants the painted moon to glide to the window on tile 4. Pip keeps sending it sailing past.');
+function rehearsal(parent, state, close, say) {
+  if (close) {
+    say.line(parent, ['Mira moves the window to tile 3.', 'Mira moves the window nearer the wings, to tile 3. Now you can change the mat and where you let go.',
+      'New stage blocking: Mira shifts the window nearer the wings, to tile 3. This time you may change where you let go.']);
+  } else {
+    say.line(parent, ['Pip goes too far! Mira needs the moon on tile 4.', 'Mira wants the painted moon to stop at the window on tile 4, but Pip keeps sending it past. Test the three mats with the same sled from the same mark.',
+      'Rehearsal note from Mira: the painted moon must glide onto the stage and stop by the window on tile 4, not sail into the wings.']);
+  }
+  const target = close ? windows.close : windows.mats;
   add(parent, 'strong', close ? 'Can any mat stop at tile 3 from the high mark?' : 'Which mat will stop the moon at the window?');
-  const guesses = close ? {yes:'Yes', no:'No', unsure:'Not sure'} : {...mats, unsure:'Not sure'};
-  const predictions = choices(parent, close ? 'answer' : 'predict', guesses, null, key => {
+  const guesses = close ? {yes: 'Yes', no: 'No', unsure: 'Not sure'} : {...mats, unsure: 'Not sure'};
+  const predictions = choices(parent, close ? 'answer' : 'predict', guesses, state.predict ?? null, key => {
     state.predict = key;
     panel.hidden = false;
-    words.textContent = 'Your prediction · ' + guesses[key] + '. Try a run.';
+    say(words, close ? 'Try it and see.' : 'Your prediction · ' + guesses[key] + '. Now try a run.');
   });
-  const paint = runway(parent, close ? 3 : 4);
+  const paint = runway(parent, target);
   paint(state.mat, state.mark, []);
   const panel = add(parent, 'div');
   panel.hidden = true;
-  controls(panel, state, close && {high:'High mark', low:'Low mark'}, paint, run => {
+  controls(panel, state, close && {high: 'High mark', low: 'Low mark'}, paint, run => {
     for (const el of predictions.children) el.disabled = true;
-    const changed = state.runs.some(r => r.mat !== run.mat && r.mark !== run.mark);
-    const previous = state.runs.findIndex(r => r.mat === run.mat && r.mark === run.mark);
-    if (previous >= 0) state.runs.splice(previous, 1);
-    state.runs.push(run);
-    paint(run.mat, run.mark, state.runs, {animate:true});
+    const previous = record(state.runs, run);
+    paint(run.mat, run.mark, state.runs, {animate: true});
     const has = (mat, mark) => state.runs.some(r => r.mat === mat && r.mark === mark);
     const allHigh = Object.keys(mats).every(mat => has(mat, 'high'));
-    words.textContent = `${mats[run.mat]} · ${run.mark} mark · stopped on tile ${run.tile}.`;
+    let said = `${mats[run.mat]} · ${run.mark} mark · stopped on tile ${run.tile}.`;
     if (close) {
-      if (changed) words.textContent += ' That changed the mat and the mark together.';
-      if (atCloseWindow(run)) words.textContent += ' Right at the window!';
-      if (allHigh) finding.textContent = 'From high the stops are 6, 4 and 2. None stops at tile 3.';
-      if (has('felt','high') && has('felt','low')) cloth.textContent = 'Felt cloth can’t stop at 3 from either mark (4 or 2).';
-      use.textContent = 'Use ' + mats[run.mat].toLowerCase() + ' from ' + run.mark + ' for rehearsal';
+      if (changedBoth(previous, run)) said += ' That changed the mat and the mark together.';
+      if (atCloseWindow(run)) said += ' Right at the window!';
+      if (allHigh) finding.textContent = 'From the high mark the stops are 6, 4 and 2. None stops at tile 3.';
+      if (has('felt', 'high') && has('felt', 'low')) other.textContent = 'Felt cloth can’t stop at 3 from either mark (4 or 2).';
+      use.textContent = `Keep ${mats[run.mat].toLowerCase()} from ${run.mark} for the rehearsal`;
       use.hidden = false;
     } else if (allHigh) {
       finding.textContent = 'More rubbing between sled and mat stopped the moving sled sooner here. The felt cloth stops it at the window.';
-      if (state.predict === 'rug') cloth.textContent = 'You picked the rough rug. It stopped on tile 2, short of the window.';
-      if (state.predict === 'board') cloth.textContent = 'You picked the polished board. It stopped on tile 6, past the window.';
+      const wrong = {rug: 'You picked the rough rug. It stopped on tile 2, short of the window.',
+        board: 'You picked the polished board. It stopped on tile 6, past the window.'};
+      other.textContent = wrong[state.predict] ?? '';
       use.hidden = false;
     }
-  });
-  const words = status(parent, 'Make a prediction first. Not sure is fine.');
-  const finding = add(parent, 'p'), cloth = add(parent, 'p');
+    say(words, said);
+  }, say);
+  const words = status(parent);
+  say(words, close ? 'Answer first. Not sure is fine.' : 'Make a prediction first. Not sure is fine.');
+  const finding = add(parent, 'p', '', 'ss-finding'), other = add(parent, 'p');
   const use = button(parent, 'use', 'Use the felt cloth for the show', () => {
-    state.kept = close ? state.runs.at(-1) : slide('felt','high');
-    kept.textContent = `Mira’s rehearsal · ${mats[state.kept.mat]} from ${state.kept.mark}, tile ${state.kept.tile}.`;
-    words.textContent = kept.textContent;
+    state.kept = close ? state.runs.at(-1) : slide('felt', 'high');
+    say(words, `Mira keeps the ${mats[state.kept.mat].toLowerCase()} from the ${state.kept.mark} mark for the rehearsal. It stops on tile ${state.kept.tile}.`);
   });
   use.hidden = true;
-  const kept = add(parent, 'p');
-  help(parent);
+  help(parent, say);
 }
 
-function model(root) {
-  const fold = add(root, 'details');
+function model(root, copy) {
+  const fold = add(root, 'details', '', 'ss-model');
   add(fold, 'summary', 'For grown-ups');
-  add(fold, 'p', 'This is a model. The stopping tiles are invented for this game. They don’t predict distances on real materials.');
+  add(fold, 'p', copy);
 }
 
 export function mountScenery(root, prefs) {
+  root.classList.add('ss-root');
   const state = visit(prefs.math);
-  const line = reading(root, prefs);
+  const say = reading(root, prefs);
   const panes = {};
   function show(key) {
     const current = chooseCase(state, key);
     for (const [name, pane] of Object.entries(panes)) pane.hidden = name !== key;
     const pane = panes[key];
     if (pane.hasChildNodes()) return;
-    if (key === 'ready') ready(pane, current, line);
-    else if (key === 'pip') pip(pane, current, line);
-    else rehearsal(pane, current, key === 'close', line);
+    if (key === 'ready') ready(pane, current, say);
+    else if (key === 'pip') pip(pane, current, say);
+    else rehearsal(pane, current, key === 'close', say);
   }
-  choices(root, 'case', cases, state.current, show);
+  choices(root, 'case', cases, state.current, show).classList.add('ss-cases');
   for (const name of Object.keys(cases)) {
     panes[name] = add(root, 'section');
     panes[name].dataset.pane = name;
   }
   show(state.current);
-  model(root);
+  model(root, 'This runway is a model. Its stopping tiles are invented to show one idea: more rubbing between sled and mat stops a moving sled sooner. They don’t predict distances on real materials.');
 }
 
+// ---- A different use at the mill (707 §6).
+
 export function mountCrate(root, prefs) {
-  const line = reading(root, prefs);
-  line(root, 'Stop before the flour line at the end of tile 3.', 'The miller needs a crate to stop before the flour line at the far edge of tile 3.', 'Slide the crate down the delivery chute. The miller marked the far edge of tile 3 with flour. Can you stop before that line?');
-  const state = {mat:'a', mark:'top', runs:[]};
-  const same = {crate:false, mark:false, mat:false};
-  const changes = {crate:'crate changed', mark:'chute mark changed', mat:'more than the mat changed'};
-  const setup = add(root, 'fieldset');
-  add(setup, 'legend', 'Set up your comparison');
-  for (const [key, label] of Object.entries({crate:'Same crate', mark:'Same chute mark', mat:'Only the mat changes'})) {
+  root.classList.add('ss-root');
+  const say = reading(root, prefs);
+  say.line(root, ['Stop the crate before the flour marker on tile 4.',
+    'The miller needs a crate to slide down the delivery chute and stop before the flour marker on tile 4. Two unlabelled mats, Mat A and Mat B, lie beside the chute.',
+    'The miller chalks a note: crates coming down the delivery chute must halt before the flour marker on tile 4. Mat A and Mat B lie beside the chute, unlabelled.']);
+  const state = crate();
+  const changes = {crate: 'crate changed', mark: 'chute mark changed', mat: 'more than the mat changed'};
+  const setup = add(root, 'fieldset', '', 'ss-setup');
+  add(setup, 'legend', 'Set up your test');
+  say.line(setup, ['Which things stay the same?', 'Turn on all three to make a fair test, where only the mat changes between runs.',
+    'Check all three fair-test switches before sliding a crate.']);
+  for (const [key, label] of Object.entries({crate: 'Same crate', mark: 'Same chute mark', mat: 'Only the mat changes'})) {
     const el = button(setup, 'toggle', label, () => {
-      same[key] = !same[key];
-      el.setAttribute('aria-pressed', String(same[key]));
+      state.same[key] = !state.same[key];
+      el.setAttribute('aria-pressed', String(state.same[key]));
     });
     el.dataset.toggle = key;
     el.setAttribute('aria-pressed', 'false');
   }
-  const paint = runway(root, 3, true);
-  paint('a','top',[]);
-  const tested = new Set();
-  controls(root, state, {top:'Top mark', middle:'Middle mark'}, paint, run => {
-    const fair = fairTest(same);
-    run.note = fair ? 'fair test' : 'not a fair comparison · ' +
-      Object.keys(same).filter(key => !same[key]).map(key => changes[key]).join(', ');
-    if (fair && run.mark === 'top') tested.add(run.mat);
-    state.runs.push(run);
-    if (state.runs.length > 3) state.runs.shift();
-    paint(run.mat, run.mark, state.runs, {animate:true});
-    words.textContent = `${millMats[run.mat]} · ${run.mark} mark · stopped on tile ${run.tile} · ${run.note}.`;
-    reason.hidden = false;
+  const paint = runway(root, flourTile, {mill: true});
+  paint('a', 'top', []);
+  controls(root, state, {top: 'Top mark', middle: 'Middle mark'}, paint, run => {
+    run.fair = fairTest(state.same);
+    run.note = run.fair ? 'fair test' : 'not a fair comparison · ' +
+      Object.keys(state.same).filter(key => !state.same[key]).map(key => changes[key]).join(', ');
+    record(state.runs, run);
+    paint(run.mat, run.mark, state.runs, {animate: true});
+    say(words, `${millMats[run.mat]} · ${run.mark} mark · stopped on tile ${run.tile} · ${run.note}.`);
+    choose.hidden = false;
+  }, say, true);
+  const words = status(root);
+  say(words, 'Which things will you keep the same?');
+  const choose = add(root, 'fieldset', '', 'ss-give');
+  choose.hidden = true;
+  add(choose, 'legend', 'Choose for the miller');
+  let mat = null, reason = null;
+  choices(choose, 'give-mat', {a: 'Mat A', b: 'Mat B'}, null, key => { mat = key; });
+  say.line(choose, ['Why that mat?', 'Why that mat? Pick the reason your test shows.', 'Why that mat? Give the miller the reason your test supports.']);
+  choices(choose, 'reason', {farthest: 'It went farthest', rough: 'It looked rough', before: 'It stopped before the marker'}, null, key => { reason = key; });
+  button(choose, 'give', 'Give the miller this mat', () => {
+    if (!mat || !reason) return say(words, mat ? 'Pick a reason too.' : 'Pick Mat A or Mat B first.');
+    say(words, {
+      'test first': 'Run a fair test of both mats first.',
+      evidence: 'What did the fair test show?',
+      'look again': 'Mat A stopped on tile 5, past the marker. Look again.',
+      given: 'Mat B stopped on tile 3, before the flour marker. The miller lays Mat B under the chute.',
+    }[give(state.runs, mat, reason)]);
   });
-  const words = status(root, 'Which things will you keep the same?');
-  const reason = add(root, 'div');
-  reason.hidden = true;
-  add(reason, 'p', 'Pick a mat above for the miller to use from the top. Why that mat?');
-  choices(reason, 'reason', {before:'It stopped before the marker', farthest:'It went farthest', rough:'It looked rough'}, null, key => {
-    if (key !== 'before') words.textContent = 'What did the fair test show?';
-    else if (tested.size < 2) words.textContent = 'Try both mats from the top with all three switches on.';
-    else if (state.mat === 'a') words.textContent = 'Mat A reached tile 5, past the flour. Which mat stopped sooner?';
-    else words.textContent = 'Mat B stopped on tile 3, just before the flour line. Mat A went past to tile 5.';
-  });
-  model(root);
+  model(root, 'This chute is a model. Its stopping tiles are invented for practising a fair test, not measured on real mats.');
 }

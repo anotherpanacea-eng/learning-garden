@@ -1,6 +1,6 @@
 /* Generated for dist/world by scripts/build-world-offline.mjs. */
 const generation = {
-  "fingerprint": "0252b89f516aad0b7be25aca1853ba22e8bc8baa6371c2452d9f2eb384c6477f",
+  "fingerprint": "f8d1f4055113395d00cfc253c6e4d1070a9042c263be6bf5fa4a88941489683b",
   "assets": [
     [
       "../act-two-content.mjs",
@@ -1416,15 +1416,15 @@ const generation = {
     ],
     [
       "sliding-scenery-core.mjs",
-      "a3e810f30dcdfccc67ee5bf6d535c440439ae083e0f4954a506a0add872f3336"
+      "05c7629e6c5bc0dd81a9a35992bf77a48a7110c116a226fc47c4c94a0e01fa57"
     ],
     [
       "sliding-scenery.css",
-      "31158ac34b9037ddc58c59445913b2feb422d9c68be8e3f59563ec7f26d26841"
+      "7bd229c241657bb81213c0f629a0f6b19611ddf7ea75586c1e40e14a710c7ea1"
     ],
     [
       "sliding-scenery.mjs",
-      "e6a23f4523d5f549fdcbdd9ac5dfb812b8536216d8b65b4f645c1c051f71224c"
+      "ce6c8466261e023320f4c8d9aa00d8aaec69d6611521b1fd8f145d676fcec346"
     ],
     [
       "sound-paths-core.mjs",
