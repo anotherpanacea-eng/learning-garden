@@ -61,7 +61,7 @@ def case(fold, name):
 
 
 def choose(pane, hook, value):
-    el = pane.locator(f'[data-{hook}={value}]')
+    el = pane.locator(f'[data-{hook}={value}]:not([data-marker])')
     if el.count() and el.is_visible() and el.is_enabled():
         el.tap()
 

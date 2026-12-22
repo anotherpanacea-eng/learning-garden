@@ -48,3 +48,10 @@ Two judges from different vendors score independently. Neither is told which sea
 - Two blind score sheets exist under the rubric.
 - `factory/out/investigate/bakeoff-sliding-scenery.md` records the scores, the key, both judges’ reasons, the review fixes each build would need, and a recommendation on which seat should own which kind of encounter.
 - At most one build goes to Codex for review. The other two PRs are closed unmerged and their branches kept for reference.
+
+## Kit revisions
+
+| Kit pin | Change | Seats that built on it |
+| --- | --- | --- |
+| `cf7f6a4` | First freeze | Claude |
+| see orders | Journey `choose()` skips `[data-marker]`, which the contract also gives `data-mat`, so a contract-following build no longer trips a strict locator in Pip’s longer run and the mill. Found by the first seat. The first build passes the revised journey unchanged. | Codex, Gemini |
