@@ -75,7 +75,7 @@ def play(page, origin):
         ready.locator('[data-next]').press('Enter')
         check(ready, cue)
         if cue == 'rubbing':
-            for level in ('short', 'longer', 'original'):
+            for level in ('original', 'longer', 'short'):
                 fold.locator(f'[data-reading={level}]').tap()
                 check(ready, 'friction')
     expect(ready.locator('[data-arrow=along]')).to_have_accessible_name('Arrow 1, right')
