@@ -1,18 +1,22 @@
-# Pip’s sliding scenery · three builds, one recoverable score sheet
+# Pip’s sliding scenery · three builds and two blind readings
 
-**22 December 2026.** Three seats independently built the same encounter. The [protocol](../../orders/bakeoff-sliding-scenery/README.md) called for two blind judges. Only [Neon’s sheet](bakeoff-sliding-scenery/neon-judge.md) has scores and reasons. The [Fable fragment](bakeoff-sliding-scenery/fable-judge.md) ends at the heading. Its key is reported separately and cannot stand in for a score sheet. The two-judge requirement remains unmet.
+**22 December 2026.** Three seats independently built the same encounter under the [comparison protocol](../../orders/bakeoff-sliding-scenery/README.md). [Fable 5.2](bakeoff-sliding-scenery/fable-judge.md) and [Neon High](bakeoff-sliding-scenery/neon-judge.md) scored separate shuffles. The first copy of Fable’s sheet was truncated. Its author restored the complete output in `e820e0f0`. The original shuffle file for Fable was unavailable for independent inspection. The sheet’s key agrees with the cited patch lines and build sizes.
 
 ## What we can verify
 
 All three used game revision `008737a1` and [spec 707 as tested](https://github.com/anotherpanacea-eng/learning-garden/blob/8038d26f7ef7c9ca60d3e92d4e7cccd49ce54b00/docs/specs/707-pips-sliding-scenery.md). Claude started on kit `cf7f6a4a`. Its first run found a selector that mistook result markers for buttons. The other two started on the corrected kit `f9d2d7ed`. All three unchanged builds passed that same corrected journey offline at 320 px.
 
-| Build | Revision | Neon’s key | Points out of 24 | Required fixes |
-| --- | --- | --- | ---: | ---: |
-| [Claude Opus #781](https://github.com/anotherpanacea-eng/learning-garden/pull/781) | `57e6f227` | B | 16 | 6 |
-| [Codex #782](https://github.com/anotherpanacea-eng/learning-garden/pull/782) | `798dee05` | A | 16 | 5 |
-| [Gemini #783](https://github.com/anotherpanacea-eng/learning-garden/pull/783) | `ff3021ab` | C | 19 | 5 |
+Each score is out of 24. The final number in each column counts the changes the judge required.
 
-Neon preferred C, then A, then B. The judge and the preferred build came from the same vendor. Claude built in a cloud session and the others ran locally. One encounter in different environments with one verifiable judge cannot establish a general model ranking or a speed comparison.
+| Build | Revision | Fable · letter / score / fixes | Neon · letter / score / fixes |
+| --- | --- | --- | --- |
+| [Claude Opus #781](https://github.com/anotherpanacea-eng/learning-garden/pull/781) | `57e6f227` | A / 18 / 2 | B / 16 / 6 |
+| [Codex #782](https://github.com/anotherpanacea-eng/learning-garden/pull/782) | `798dee05` | B / 22 / 0 | A / 16 / 5 |
+| [Gemini #783](https://github.com/anotherpanacea-eng/learning-garden/pull/783) | `ff3021ab` | C / 17 / 2 | C / 19 / 5 |
+
+**Fable preferred Codex** for the fair-test sequence and phone layout, with Claude second. **Neon preferred Gemini** for its pictures, worked examples and reading levels, with Codex second despite its points tie with Claude. Both flagged the visible release marks in #781, the premature answer in #783 and the untested mill decisions in both.
+
+Neon preferred a build from its own vendor. A single encounter cannot establish why. Claude built in a cloud session and the others ran locally. Use these observations to guide the next trial, without inferring an overall model ranking or comparing speed.
 
 ## What to carry into the game
 
