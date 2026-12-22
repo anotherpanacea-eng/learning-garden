@@ -54,4 +54,4 @@ Two judges from different vendors score independently. Neither is told which sea
 | Kit pin | Change | Seats that built on it |
 | --- | --- | --- |
 | `cf7f6a4` | First freeze | Claude |
-| see orders | Journey `choose()` skips `[data-marker]`, which the contract also gives `data-mat`, so a contract-following build no longer trips a strict locator in Pip’s longer run and the mill. Found by the first seat. The first build passes the revised journey unchanged. | Codex, Gemini |
+| `f9d2d7e` | Journey `choose()` skips `[data-marker]`, which the contract also gives `data-mat`, so a contract-following build no longer trips a strict locator in Pip’s longer run and the mill. Found by the first seat. The first build passes the revised journey unchanged. | Codex, Gemini |
