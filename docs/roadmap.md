@@ -1,5 +1,7 @@
 # After the Storm: current roadmap
 
+[Willowbank · Grown-up atlas update](https://github.com/anotherpanacea-eng/learning-garden/pull/780#issuecomment-7963633878) · [Coverage decisions](../factory/out/investigate/world-coverage-verdicts.md) · [Feedback on common mistakes](../factory/out/wrong-player/README.md) · [Pip’s sliding scenery](specs/707-pips-sliding-scenery.md)
+
 [Willowbank · Ferry pennant and three new table studies](https://github.com/anotherpanacea-eng/learning-garden/pull/776#issuecomment-7877438370) · [Gazette return](specs/704-what-the-town-keeps.md) · [Costumes, lanterns and ribbon](specs/705-three-table-studies.md)
 
 [Willowbank · Four harder choices and the six-act rehearsal](https://github.com/anotherpanacea-eng/learning-garden/pull/775#issuecomment-7877187815) · [Four choices](specs/703-four-harder-choices.md) · [Proposed keepsakes](specs/704-what-the-town-keeps.md) · [Twelve lesson proposals](../factory/out/investigate/twelve-next-lessons.md)
