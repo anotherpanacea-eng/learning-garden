@@ -25,7 +25,7 @@ from playwright.sync_api import expect, sync_playwright
 HERE = Path(__file__).parent
 CASES = json.loads((HERE / 'world-wrong-player-cases.json').read_text())
 plan = runpy.run_path(str(HERE / 'world-plan-ahead-browser.py'))
-first, farm, tap = plan['first'], plan['farm'], plan['tap']
+farm, tap = plan['farm'], plan['tap']
 opening = runpy.run_path(str(HERE / 'world-opening-browser.py'))
 jug = runpy.run_path(str(HERE / 'world-jug-browser.py'))
 market = runpy.run_path(str(HERE / 'world-market-rate-browser.py'))
@@ -57,9 +57,6 @@ def start(page, origin):
     farm['explore'](page)
     if page.locator('#mute-world').get_attribute('aria-pressed') != 'true':
         page.locator('#mute-world').tap()
-    farm['panel'](page)
-    expect(page.locator('#offline-message')).to_have_text('This world is ready offline.', timeout=45000)
-    tap(page, 'Close grown-up panel')
 
 
 def travel(page, stop):
@@ -96,12 +93,11 @@ def lantern_sailing(page):
             expect(case).to_have_attribute('data-edition', key)
             case.locator('[data-pick=clue]').press('Enter')
             pressed = case.locator('[data-mark][aria-pressed=true]')
-            while pressed.count():
+            for _ in range(pressed.count()):
                 pressed.first.tap()
             for mark in marks:
                 case.locator(f'[data-mark={mark}]').tap()
-            if pick:
-                case.locator(f'[data-pick={pick}]').press('Enter')
+            case.locator(f'[data-pick={pick}]').press('Enter')
             case.locator('[data-print]').tap()
             return reply_text(case.locator('[role=status]'))
         return run
@@ -185,7 +181,7 @@ def cast_count(page):
     def pair(a, b):
         def run():
             pressed = cast.locator('[data-pair-card][aria-pressed=true]')
-            while pressed.count():
+            for _ in range(pressed.count()):
                 pressed.first.tap()
             cast.locator(f'[data-pair-card={a}]').tap()
             cast.locator(f'[data-pair-card={b}]').tap()
@@ -233,16 +229,19 @@ def missing_costume(page):
         body.locator('[data-place="1"]').tap()
         return reply_text(body.locator('[role=status]'))
 
-    def torn(decision):
-        def run():
-            body = rack('torn', [4, 0, 2, 3, 1])
-            body.locator('[data-place="5"]').tap()
-            body.locator(f'[data-decision={decision}]').tap()
-            return reply_text(body.locator('[role=status]'))
-        return run
+    def torn():
+        body = rack('torn', [4, 0, 2, 3, 1])
+        body.locator('[data-place="5"]').tap()
+        body.locator('[data-decision=take]').tap()
+        return reply_text(body.locator('[role=status]'))
+
+    def cross():
+        body = box.locator('[data-rack=torn]')
+        body.locator('[data-decision=cross]').tap()
+        return reply_text(body.locator('[role=status]'))
 
     return {'wrong-slot': wrong_slot, 'duplicate-counts': occupied,
-            'photo-fixes-bow': torn('take'), 'valid': torn('cross')}
+            'photo-fixes-bow': torn, 'valid': cross}
 
 
 def ribbon_cut(page):
@@ -295,8 +294,12 @@ def ember_supper(page):
         get('#ember-order-ring').tap()
         return reply_text(get('#ember-order-reply[role=status]'))
 
+    def leaves_pile():
+        move(pile, plates.nth(0), 2)
+        return ring()
+
     def each_as_plates():
-        move(pile, plates.nth(0), 3)
+        move(pile, plates.nth(0))
         add.tap()
         move(pile, plates.nth(1), 3)
         return ring()
@@ -324,7 +327,7 @@ def ember_supper(page):
         return ring()
 
     # Card A ("Two each") then card B ("Two guests"), in the game's own order.
-    return {'leaves-pile': ring, 'each-as-plates': each_as_plates, 'unequal-plates': unequal,
+    return {'leaves-pile': leaves_pile, 'each-as-plates': each_as_plates, 'unequal-plates': unequal,
             'valid': valid, 'plates-as-each': plates_as_each}
 
 
@@ -422,7 +425,7 @@ ENCOUNTERS = {
 
 
 def play(browser, origin, encounter):
-    context = browser.new_context(has_touch=True, reduced_motion='reduce', viewport={'width': 390, 'height': 844})
+    context = browser.new_context(service_workers='block', has_touch=True, reduced_motion='reduce', viewport={'width': 390, 'height': 844})
     page = context.new_page()
     page.set_default_timeout(8000)
     errors = []

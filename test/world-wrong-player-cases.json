@@ -78,7 +78,7 @@
       "place": "Act I, Willowbank, Ember's counter",
       "source": "spec 679b Ember's order",
       "mistakes": [
-        {"id": "leaves-pile", "strategy": "Rings with puffs still on the pile.", "cue": "waiting"},
+        {"id": "leaves-pile", "strategy": "Gives one plate two puffs and rings with four still on the pile.", "cue": "waiting"},
         {"id": "each-as-plates", "strategy": "Reads 'two each' as 'two plates' and puts three on each.", "cue": "more than two"},
         {"id": "unequal-plates", "strategy": "Shares all six but leaves the plates unequal.", "cue": "don’t match"},
         {"id": "plates-as-each", "strategy": "Reads 'two guests' as 'two each' and lays three plates.", "cue": "no guest"}
