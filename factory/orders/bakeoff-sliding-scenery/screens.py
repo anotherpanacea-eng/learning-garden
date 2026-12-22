@@ -2,12 +2,16 @@
 
     CHROME_PATH=... python3 -I screens.py <build worktree> <out folder>
 """
-import os, sys
+import os, subprocess, sys
 from pathlib import Path
-tree, out = Path(sys.argv[1]), Path(sys.argv[2]); out.mkdir(parents=True, exist_ok=True)
+tree, out = (Path(arg).resolve() for arg in sys.argv[1:])
+out.mkdir(parents=True, exist_ok=True)
+# Use the corrected comparison journey even for the first build, which predates it.
+journey = 'test/world-sliding-scenery-journey-browser.py'
+src = subprocess.check_output(['git', 'show', 'f9d2d7ed91fbbf33bf532924792d8ea364e5e38c:' + journey],
+                              cwd=Path(__file__).resolve().parent, text=True)
 os.chdir(tree); sys.path.insert(0, str(tree / 'test'))
-src = (tree / 'test/world-sliding-scenery-journey-browser.py').read_text()
-g = {'__name__': 'journey', '__file__': str(tree / 'test/world-sliding-scenery-journey-browser.py')}
+g = {'__name__': 'journey', '__file__': str(tree / journey)}
 exec(compile(src, g['__file__'], 'exec'), g)
 orig, n = g['fits'], [0]
 def fits(fold):

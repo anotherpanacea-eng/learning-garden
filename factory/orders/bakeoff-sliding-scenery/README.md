@@ -2,9 +2,11 @@
 
 **Owner-approved 22 December 2026.** Three seats each build encounter 5 of [twelve next lessons](../../out/investigate/twelve-next-lessons.md#5--science--pips-sliding-scenery) from the same frozen spec, [707](../../../docs/specs/707-pips-sliding-scenery.md), in isolation. Two blind judges then score the builds. The question is which seat builds the best teaching encounters, so that later slices are assigned by evidence rather than by assumption ([667 §2](../../../docs/specs/667-task-factory.md#2-seats)). Building one encounter three times is wasteful by design. Nothing here is deployed. Only a winning build, if any, goes to Codex for ordinary review and landing.
 
+**Replay note.** This is the original protocol. The [report](../../out/investigate/bakeoff-sliding-scenery.md) records the actual kit revisions and the missing second score sheet. For a historical replay use spec `8038d26f`, the [original hooks](https://github.com/anotherpanacea-eng/learning-garden/blob/f9d2d7ed91fbbf33bf532924792d8ea364e5e38c/factory/orders/bakeoff-sliding-scenery/hook-contract.md) and `bundle.py --kit f9d2d7ed` with the three build revisions in the report. [screens.py](screens.py) reads that same corrected journey from Git. Use a checkout with the kit history. The combined lesson has its own revised controls.
+
 ## What is frozen
 
-Every seat receives the same inputs at the same pins (see `pins` in each order):
+The protocol freezes these inputs. The kit revisions below record the selector repair.
 
 | Input | Where |
 | --- | --- |
@@ -37,7 +39,7 @@ Each seat ends with `factory/out/bakeoff-sliding-scenery/<seat>.md` on its own b
 
 ## Judging
 
-When all three draft PRs exist, run [bundle.py](bundle.py) from a learning-garden checkout. It writes three anonymised bundles (diff against the kit pin with seat names, branch names and commit messages removed, plus a short screen recording script) labelled with shuffled letters, and a separate key file. Give the judges the bundles, spec 707 and [rubric.md](rubric.md). Do not give them the key or the build records.
+When all three draft PRs exist, run [bundle.py](bundle.py) from a learning-garden checkout. It writes three anonymised bundles (diff against the kit pin with seat names, branch names and commit messages removed, plus replay instructions) labelled with shuffled letters, and a separate key file. Give the judges the bundles, spec 707 and [rubric.md](rubric.md). Do not give them the key or the build records.
 
 Two judges from different vendors score independently. Neither is told which seats took part. Where the two disagree on the winner, the report says so and does not average it away.
 
