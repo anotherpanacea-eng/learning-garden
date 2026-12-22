@@ -74,6 +74,12 @@ def play(page, origin):
     for cue in ['Pull', 'rubbing', 'nudge']:
         ready.locator('[data-next]').press('Enter')
         check(ready, cue)
+        if cue == 'rubbing':
+            for level in ('short', 'longer', 'original'):
+                fold.locator(f'[data-reading={level}]').tap()
+                check(ready, 'friction')
+    expect(ready.locator('[data-arrow=along]')).to_have_accessible_name('Arrow 1, right')
+    expect(ready.locator('[data-arrow=against]')).to_have_accessible_name('Arrow 2, left')
     for direction, force in [('away', 'push'), ('toward', 'pull')]:
         ready.locator(f'[data-nudge={direction}] [data-force={force}]').tap()
         check(ready, force)
@@ -178,11 +184,13 @@ def play(page, origin):
     assert 'fair test' not in ' '.join(mill.locator('[data-marker]').all_inner_texts())
     run(mill, 'a', 3, 'middle')
     check(mill, 'fair test')
-    give('b', 'before', 'top mark')
+    give('b', 'before', 'Both mats stopped the crate in time from the middle')
+    check(mill, 'top mark')
+    expect(mill.locator('[data-marker]').filter(has_text='fair test')).to_have_count(2)
     run(mill, 'b', 3, 'top')
     expect(mill.locator('[data-marker]')).to_have_count(4)
     expect(mill.locator('[data-marker]').filter(has_text='fair test')).to_have_count(4)
-    give('b', 'rough', 'What did the fair test show?')
+    give('b', 'rough', 'Where did the crate stop from the top mark?')
     give('a', 'before', 'Look again')
     give('b', 'before', 'before the flour marker')
     leave(page)

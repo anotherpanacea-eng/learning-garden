@@ -293,8 +293,8 @@ function ready(parent, state, say) {
     ['Pull on the string brings the sled back to Pip.', 'Pull on the string brings the star sled back toward Pip. The arrow labelled pull points back.',
       'A tug on the string, a pull, draws the star sled back to Pip.'],
     ['Pip pushes again. The cloth rubs on the sled. This rubbing is friction. It slows the sled down.',
-      'Pip pushes again, onto a rough cloth. The sled slows and stops. The cloth rubs against the sled. That rubbing works against the way it moves.',
-      'One more push, onto rough cloth. The sled slows and stops. The cloth rubs against the sled. That rubbing works against the way it moves.'],
+      'Pip pushes again, onto a rough cloth. The sled slows and stops. The cloth rubs against the sled. That rubbing is friction. It works against the way the sled moves.',
+      'One more push, onto rough cloth. The sled slows and stops. The cloth rubs against the sled. That rubbing is friction. It works against the way the sled moves.'],
   ];
   function teach() {
     say(words, steps[state.step]);
@@ -328,13 +328,15 @@ function ready(parent, state, say) {
     add(quiz, 'legend', 'The star moves right. Which arrow gets the friction label?');
     const art = add(quiz, 'div');
     art.innerHTML = frictionArt(null);
-    choices(quiz, 'arrow', {along: 'Arrow 1 →', against: '← Arrow 2'}, null, key => {
+    const arrows = choices(quiz, 'arrow', {along: 'Arrow 1 →', against: '← Arrow 2'}, null, key => {
       art.innerHTML = frictionArt(key);
       quiz.append(words);
       say(words, key === 'against' ? 'Friction works against the moving sled. Arrow 2 points back.' :
         'Arrow 1 shows the way the sled moves. Friction works against that. Try again.');
       words.scrollIntoView({block: 'nearest'});
     });
+    arrows.querySelector('[data-arrow=along]').setAttribute('aria-label', 'Arrow 1, right');
+    arrows.querySelector('[data-arrow=against]').setAttribute('aria-label', 'Arrow 2, left');
     parent.querySelector('[data-force]').focus();
   });
 }
@@ -602,8 +604,9 @@ export function mountCrate(root, prefs) {
     choose.append(words);
     if (!mat || !reason) say(words, mat ? 'Pick a reason too.' : 'Pick Mat A or Mat B first.');
     else say(words, {
-      'test first': 'The miller starts at the top mark. Run a fair test of both mats from there.',
-      evidence: 'What did the fair test show?',
+      'test first': 'Try both mats from the top mark. Use the same crate. Change only the mat.',
+      'middle only': 'That was a fair test. Both mats stopped the crate in time from the middle. The miller starts at the top mark. Try both mats from there.',
+      evidence: 'Where did the crate stop from the top mark?',
       'look again': 'From the top mark, Mat A stopped on tile 5, past the marker. Look again.',
       given: 'From the top mark, Mat B stopped on tile 3, before the flour marker. The miller lays Mat B under the chute.',
     }[give(state.runs, mat, reason)]);

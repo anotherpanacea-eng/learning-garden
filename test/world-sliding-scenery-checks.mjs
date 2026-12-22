@@ -63,7 +63,8 @@ assert.ok(mill.runs.every(r => !r.fair));
 assert.equal(offer(), 'test first');
 recordCrate(mill, slide('a', 'middle'));
 assert.ok(mill.runs.filter(r => r.mark === 'middle').every(r => r.fair));
-assert.equal(offer(), 'test first');
+assert.equal(offer(), 'middle only');
+assert.equal(give(mill.runs, 'a', 'rough'), 'middle only');
 recordCrate(mill, slide('b', 'top'));
 assert.equal(offer(), 'given');
 assert.equal(give(mill.runs, 'a', 'before'), 'look again');
@@ -72,7 +73,13 @@ mill.same.mark = false;
 recordCrate(mill, slide('a', 'top'));
 assert.equal(mill.runs.length, 4);
 assert.ok(mill.runs.filter(r => r.mark === 'top').every(r => !r.fair));
+assert.equal(offer(), 'middle only');
+recordCrate(mill, slide('b', 'middle'));
 assert.equal(offer(), 'test first');
+mill.same.mark = true;
+recordCrate(mill, slide('a', 'top'));
+recordCrate(mill, slide('b', 'middle'));
+assert.equal(offer(), 'given', 'a later middle test must not hide a fair top pair');
 
 // Case state, Pip's pair, and visit isolation.
 const state = visit('work');

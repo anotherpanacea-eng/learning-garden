@@ -70,7 +70,10 @@ export function crate() {
 // reason that matches them (707 §6). Nothing is given on any other answer.
 export function give(runs, mat, reason) {
   const top = runs.filter(r => r.mark === 'top' && r.fair);
-  if (top.length !== 2) return 'test first';
+  if (top.length !== 2) {
+    const middle = runs.filter(r => r.mark === 'middle' && r.fair);
+    return middle.length === 2 ? 'middle only' : 'test first';
+  }
   if (reason !== 'before') return 'evidence';
   return beforeFlour(top.find(r => r.mat === mat)) ? 'given' : 'look again';
 }
