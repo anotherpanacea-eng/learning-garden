@@ -2,7 +2,7 @@
 
 Encounter 7 of [twelve next lessons](../../factory/out/investigate/twelve-next-lessons.md) (LG-147) · Act IV, before the town meeting · Draft for review, 22 December 2026 · Docs only
 
-The town has one spare bench to set out before the meeting about the low fields. Visitors will queue at the hall door and watch from beside the stage. The player recommends where the bench should go and gives a reason a tired visitor could use, then revises the request for a different visitor by changing one part.
+The town has one spare bench to set out before the meeting about the low fields. Visitors will queue at the hall door and watch from beside the stage. The player recommends where the bench should go and gives a reason a tired visitor could use, then revises the request for a different visitor one tile at a time.
 
 **Paper first.** The first household trial uses the printable sheet in §5, with drawing, dictation to a grown-up or writing. The on-screen fold uses printed tiles only. Tiles give no evidence of oral rehearsal or independent composition, and the spec never says they do. Building needs separate approval. No player trial, curriculum credit, atlas or coverage change is authorised here.
 
@@ -23,41 +23,43 @@ Host: the Act IV panel. In `dist/world/act-four-panel.mjs`, when the meeting cha
 
 ## 3. The request
 
-A small labelled map of the hall: **the door queue**, **beside the stage**, **the middle path**. A request sentence has three slots: **Put the bench** [place tile] **because** [reason tile] **for** [visitor tile]. Visitors: **a tired visitor** (sore feet, will wait a long time) and **a carter with a wide barrow** (needs a clear path through the hall). Reasons, printed: “the line is long and slow,” “you can see when the line moves,” “it keeps the middle path clear,” “the queue is there,” “it is a nice colour.”
+The hall map shows the queue and stage on opposite sides of a narrow middle path. From the stage you can see the line. A bench in the path blocks a wide barrow. Show the visitor above the request, fixed for each case. A tired visitor has sore feet and a long wait. A carter needs room for the barrow. The sentence has two slots, **Put the bench** [place] **because** [reason]. Offer **by the door queue**, **beside the stage** and **in the middle path** with the five reasons below.
 
 ## 4. The cases
 
 A case picker offers **Get ready**, **Write the request**, **Change the visitor**.
 
 **Get ready (hard prerequisites).** Three short steps, separate from the hall:
-1. *Writing Process Vocabulary* (`mt_o8ciHks8t2`). Lucie’s lamp note appears as three cards labelled **plan**, **draft** and **revision**: a sketch of where the lamp could go, a first note, and the note changed so late readers can see the sign. The player matches each label to its card.
-2. *Building sentences* (`mt_N8CpN1EJrP`). Join a subject tile and an action tile: **The visitor** + **sits down**. A second pair with no action (**The visitor** + **the bench**) is offered; Lucie asks what the visitor does.
-3. *Saying Sentences Before Writing Them* (`mt_PJyCGJz5Hv`). “Say your sentence to someone nearby, or in your head, before you place it.” A **Ready** button continues. Nothing is recorded and nothing claims the sentence was said.
+1. *Writing Process Vocabulary* (`mt_o8ciHks8t2`). Lucie’s lamp note appears as three cards for **plan**, **draft** and **revision**: a sketch of where the lamp could go, a first note, and the note changed so late readers can see the sign. Show how the note changed, then let the player match the loose labels to the cards.
+2. *Building sentences* (`mt_N8CpN1EJrP`). Join a subject tile and an action tile: **The visitor** + **sits down**. A second pair with no action (**The visitor** + **the bench**) is offered; Lucie asks what the visitor does. Tap **sits down** to replace **the bench**, then reread the repaired sentence.
+3. *Saying Sentences Before Writing Them* (`mt_PJyCGJz5Hv`). Show the visitor and an empty seat. “Try saying what the visitor does before you put the words down.” Let the player join **The visitor** and **takes a seat**. Nothing is recorded and nothing claims the sentence was said.
 Always available, never required.
 
-**Write the request (full problem).** Visitor: the tired visitor. The player fills the three slots. Any place is accepted. The reason tile drives the reply:
-- “the line is long and slow” with the door queue, or “you can see when the line moves” with beside the stage: Lucie reads it back and says who it helps.
-- “the queue is there”: “What about the queue helps the visitor?” The tile stays; the player may swap it.
-- “it is a nice colour”: “Would a tired visitor care about that?” The tile stays.
-- “it keeps the middle path clear”: accepted as a reason, and Lucie asks whether it helps a tired visitor or someone else.
-A **Read it back** control shows the whole sentence as one line and hides the map, so the player rereads the request as the hall manager would. Keep the draft visible as **draft**.
+**Write the request (full problem).** Show the tired visitor. Let the player fill both slots. Keep every choice editable in both cases. For any bench in the middle path, first ask “Can the barrow get through with the bench there?” Never credit that placement with clearing the path. For either side spot, use these replies:
+- “the line is long and slow” or “you can see when the line moves” helps the tired visitor rest or keep watch. For the carter, ask what the barrow needs.
+- “the queue is there” gets “What about the queue helps the visitor?” At the stage point out where the queue really is.
+- “it is a nice colour” gets “How does the colour help this visitor?”
+- “it keeps the middle path clear” helps the carter. For the tired visitor, ask how the seat helps with the wait.
+**Read it back** shows the whole sentence together, wrapping on a narrow screen, and hides the map until the player returns to editing.
 
-**Change the visitor (revision).** The visitor becomes the carter. Show the first request as **draft** and a copy as **revision**. The player may replace exactly one tile per turn and read it back. The middle path is a poor place for the carter; Lucie asks “Can the barrow get through?” A revision that moves the bench out of the middle path, or changes the reason to “it keeps the middle path clear,” is read back with who it helps. Both versions stay side by side; the player chooses which to give the hall manager.
+**Change the visitor (revision).** Show the tired visitor’s completed request as **draft**. If none is complete, supply “Put the bench by the door queue because the line is long and slow.” Leave any unfinished work in Write the request alone. Copy the draft into **revision** for the carter. Invite one change, then let the player swap tiles and reread as often as needed. Keep the draft unchanged beside the revision (stack on a phone). The player chooses which to give the hall manager.
+
+**Help · Who benefits?** From either request, offer Lucie’s lamp example on a separate sheet. Step through “Put the lamp by the door because people need to see the step,” then “Late readers can’t see the sign.” Move the lamp beside the sign and read the revised reason, “so late readers can read it.” Closing help returns focus and leaves both versions and any tile in hand untouched.
 
 ## 5. Paper sheet
 
-One printable page in the same fold (**Print a paper version**): the hall map, the two visitors, and three lines: *Put the bench ___ because ___.* / *For the carter, I changed ___.* / a box to draw the hall. A grown-up note: draw, dictate or write; say the sentence first if that helps; nothing is collected.
+Open **Paper version** in the fold. Show the hall map, the two visitors and space for *Put the bench ___ because ___.* / *For the carter, I changed ___.* / a box to draw the hall. **Print** prints just this page. A grown-up note: draw, dictate or write; say the sentence first if that helps; nothing is collected.
 
 ## 6. A different use at the bookstall
 
-Fold **A book for the interval**, fully supplied. A performer has only a short interval between scenes. Two books on Lucie’s counter: **a book of short poems** and **a long adventure novel**. The player builds “I recommend [book] because [reason]” from tiles (“each poem is quick to finish,” “it has a dragon on the cover,” “it is very long”). Lucie asks about the interval for any reason that ignores it. Then the performer says they have the whole evening free; the player revises one tile.
+Fold **A book for the interval**, fully supplied. A performer has only a short interval between scenes. Two books on Lucie’s counter: **a book of short poems** and **a long adventure novel**. The player builds “I recommend [book] because [reason]” from tiles (“each poem is quick to finish,” “it has a dragon on the cover,” “it is very long”). If the reason describes the other book, Lucie asks which book it describes. Otherwise ask how the reason fits the time available. Then the performer has the whole evening and wants one long story. Keep the first recommendation visible and let the player change either or both tiles, for example from quick poems to the long novel because “it is very long.”
 
 ## 7. Five tests and claims
 
     Five tests:
     1 need: The hall manager must decide where one spare bench goes before the meeting about the low fields.
-    2 handle: Place a place, reason and visitor tile, read the request back, revise one tile for a new visitor.
-    3 demonstration: Lucie's lamp note shows plan, draft and revision on separate cards, leaving the player's request untouched.
+    2 handle: Pair a place and reason, read the request back and revise it for a new visitor.
+    3 demonstration: Lucie moves a lamp and revises her reason for late readers without disturbing the player's request.
     4 different use: At Lucie's bookstall, recommend a book to a performer with a short interval, then revise for a free evening.
     5 lasts: later, after separate persistence review. Only a bench token stays in the hall; an actor in an enormous costume comes to sit there. Not built here.
 
@@ -69,7 +71,7 @@ Fold **A book for the interval**, fully supplied. A performer has only a short i
 
 ## 8. Checks before landing a build
 
-Core: every place is accepted; each reason tile gives its §4 reply; the revision allows one tile change per turn and keeps the draft unchanged. Browser, muted 320 × 640, offline, reduced motion: open the Act IV panel, open the fold by keyboard, step Get ready, write and read back a request, use the circular reason and swap it, change the visitor and revise one tile, open the paper sheet, then complete the bookstall fold. Confirm no `textarea` or `input[type=text]` exists in either fold. Meeting state and offers unchanged after the fold is used. Second farm and temporary farm start fresh; saved data byte-identical. Existing Act IV and bookstall suites still pass.
+Core: check §4 replies for both visitors, especially a bench blocking the very path it claims to clear. Revision leaves the draft untouched. Browser, muted 320 × 640, offline, reduced motion: open the Act IV panel, open the fold by keyboard, open Change the visitor first with the supplied draft, step Get ready, write and read back a request, use the circular reason and swap it, change the visitor and revise, try help without losing either version, preview the paper sheet, then change both book and reason at the bookstall. Confirm no `textarea` or `input[type=text]` exists in either fold. Meeting state and offers unchanged after the fold is used. Second farm and temporary farm start fresh; saved data byte-identical. Existing Act IV and bookstall suites still pass.
 
 ## 9. Study record
 
