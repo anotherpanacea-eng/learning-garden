@@ -1,0 +1,65 @@
+{
+  "lantern-sailing": {
+    "first-of-day": "That boat left before the bell. Compare its time with the other boat’s.",
+    "ignores-bell": "Mark the bell. The report counts from that sound.",
+    "tie-as-later": "Those stamps show the same time. Which stamp comes later?",
+    "names-past-record": "The bell rang at noon. The record stops there. Can we name the next boat yet?",
+    "valid": "Apple boat takes the lanterns! The bell rang at 10 and that boat left at 11."
+  },
+  "dispatch-headline": {
+    "flips-report": "The keeper reports reeds past the post at noon. Your line says the opposite. Check the note.",
+    "adds-no-to-source": "The keeper reports reeds past the post. The word “no” turns that report upside down.",
+    "unattributed-fact": "Who saw them? We have just one report. Name the person who sent it or check with someone else.",
+    "valid": "Ready for print. We can report what the keeper said. We still need another witness to check it."
+  },
+  "missing-date": {
+    "shared-detail-dates": "Dot’s log goes on June 9. Only the geese link Mira’s page to June 9, and geese rushed past every day.",
+    "another-undated": "Another page with no date still lacks a day.",
+    "other-writer-date": "Dot’s log has its own date. It cannot show Mira’s day.",
+    "date-means-cause": "The day is settled now. It still does not say why the geese ran.",
+    "valid": "Dot’s log goes on June 9. Mira’s copy gives June 9 too. There could be two rushes that day."
+  },
+  "cast-count": {
+    "matching-numbers-agree": "The rehearsal list names four actors. The usher counts four on stage at Tuesday’s first bell. Matching numbers count different things. The list can’t confirm the usher’s count.",
+    "ticket-count": "Twenty tickets tell us about the audience. Who counted the actors?",
+    "valid": "Three and four at the same bell. Both can’t be the exact total. Which record could check it?"
+  },
+  "missing-costume": {
+    "wrong-slot": "Check the bow. Keep holding photo 1.",
+    "duplicate-counts": "Already here · 4. Find the empty place.",
+    "photo-fixes-bow": "The checked bow won’t reach around the crown. Cross it out.",
+    "valid": "Five outfits. The cap gets the torn bow all to itself."
+  },
+  "ribbon-cut": {
+    "reversed-ratio": "The whole roll fits. The shares are swapped. Dot needs the longer bow.",
+    "two-to-one": "The whole roll fits. Pip has twice as much as Dot! Dot needs the longer bow. Pip gets two of five parts.",
+    "right-share-short": "The bows share it two to three. The drawing leaves ribbon over. Try changing the block size.",
+    "right-share-long": "The bows share it two to three. The drawing runs past the roll. Try changing the block size.",
+    "valid": "Both bows fit! Pip gets 6 and Dot gets 9. The roll is 15 handspans long."
+  },
+  "ember-supper": {
+    "leaves-pile": "Some puffs are still waiting.",
+    "each-as-plates": "You gave more than two to a plate.",
+    "unequal-plates": "These plates don’t match.",
+    "valid": "Toasty!",
+    "plates-as-each": "There’s a plate with no guest."
+  },
+  "jug-flask": {
+    "jug-alone": "9 + 4 = 13 marks. The jug holds 12. 50 mL spill. Try more room or two trips.",
+    "biggest-flask": "9 + 4 = 13 marks. The jug holds 12. The flask adds 2 marks. 50 mL to spare. Could Pip carry less?",
+    "too-small-flask": "9 + 4 = 13 marks. The jug holds 12. The flask adds half a mark. 25 mL spill. Try more room or two trips.",
+    "valid": "9 + 4 = 13 marks. The jug holds 12. The flask adds one mark. The smallest flask that fits is 50 mL."
+  },
+  "jug-compare": {
+    "more-marks-higher": "Barn stops at 6 of 12. Baker stops at 6 of 12. Level. You said higher. Baker’s marks are quarters. Two of them make one of Barn’s.",
+    "fewer-marks-lower": "Barn stops at 6 of 12. Baker stops at 6 of 12. Level. You said lower. Baker’s marks are quarters. Two of them make one of Barn’s.",
+    "valid": "Barn stops at 6 of 12. Baker stops at 6 of 12. Level. Just as you said."
+  },
+  "marsh-ledger": {
+    "bigger-year-first": "Year 27 is 5 years after year 22. Try the other page first. Bigger year numbers come later.",
+    "after-means-because": "Look again at year 22. They straightened the brook that same year. Two changes came together, so the ledger cannot tell which one raised the water, or if rain did.",
+    "rain-for-heights": "Rain notes show rain, not heights on the post. Compare the rain itself, or ask for post marks.",
+    "orchard-for-water": "Apples and trees tell us about the orchard, not the water. Pick a record of rain or of the brook.",
+    "valid": "Compare storms before and after the work. Did the rain change too? We still can’t separate draining the marsh from straightening the brook. If more rain fell after year 22, rain could explain some of the rise."
+  }
+}

@@ -1,0 +1,122 @@
+{
+  "about": "Typical wrong strategies for ten Willowbank encounters. test/world-wrong-player-browser.py plays each one and checks the reply. A cue is a fact about the mistake itself (the number, word or event it ignores), chosen from the encounter's situation rather than copied from today's wording, so a reply that loses the cue has gone generic for that mistake.",
+  "generic": [
+    "try again", "not quite", "oops", "wrong", "incorrect", "nope", "keep trying",
+    "have another go", "almost", "check again", "look again", "think again", "hmm"
+  ],
+  "encounters": [
+    {
+      "id": "lantern-sailing",
+      "place": "Act IV, Paris archive, Gazette lantern strip",
+      "source": "spec 705 LG-151",
+      "mistakes": [
+        {"id": "first-of-day", "edition": "first", "strategy": "Names the first boat of the day, the reed boat, instead of the first boat after the bell.", "cue": "before the bell"},
+        {"id": "ignores-bell", "edition": "first", "strategy": "Marks only the two boats and leaves the bell out.", "cue": "bell"},
+        {"id": "tie-as-later", "edition": "stamp", "strategy": "Treats a boat stamped at the same time as the bell as leaving after it.", "cue": "same time"},
+        {"id": "names-past-record", "edition": "late", "strategy": "Names the last listed boat even though both left before a noon bell.", "cue": "noon"}
+      ],
+      "valid": {"edition": "first", "cue": "apple boat"}
+    },
+    {
+      "id": "dispatch-headline",
+      "place": "Act V, Paris archive, Gazette dispatch",
+      "source": "spec 691 dispatch draft",
+      "mistakes": [
+        {"id": "flips-report", "strategy": "Prints 'no reeds' as a plain fact when the keeper's note says reeds reached past the post.", "cue": "opposite"},
+        {"id": "adds-no-to-source", "strategy": "Credits the keeper with a 'no' the keeper never wrote.", "cue": "keeper reports"},
+        {"id": "unattributed-fact", "strategy": "Prints the keeper's single report as plain fact with no name.", "cue": "one report"}
+      ],
+      "valid": {"cue": "another witness"}
+    },
+    {
+      "id": "missing-date",
+      "place": "Act V, Paris archive, Gazette fair pages",
+      "source": "LG-133 missing-date",
+      "mistakes": [
+        {"id": "shared-detail-dates", "strategy": "Files Mira's undated page on June 9 because the geese also appear on Dot's June 9 page.", "cue": "every day"},
+        {"id": "another-undated", "strategy": "Asks for another undated page to settle the day.", "cue": "no date"},
+        {"id": "other-writer-date", "strategy": "Uses Dot's log, which has its own date, to date Mira's page.", "cue": "own date"},
+        {"id": "date-means-cause", "strategy": "Once the date is settled, treats the date as explaining why the geese ran.", "cue": "why"}
+      ],
+      "valid": {"cue": "copy gives June 9"}
+    },
+    {
+      "id": "cast-count",
+      "place": "Act V, Paris archive, Gazette cast list",
+      "source": "LG-last-crate cast cards",
+      "mistakes": [
+        {"id": "matching-numbers-agree", "strategy": "Takes the Monday cast list and the Tuesday usher's note as confirming each other because both say four.", "cue": "rehearsal"},
+        {"id": "ticket-count", "strategy": "Asks for Tuesday's ticket count to settle how many actors were on stage.", "cue": "audience"}
+      ],
+      "valid": {"cue": "same bell"}
+    },
+    {
+      "id": "missing-costume",
+      "place": "Act II, Story Loft, costume rack",
+      "source": "spec 705 LG-150",
+      "mistakes": [
+        {"id": "wrong-slot", "strategy": "Files a photo in a slot whose hat or bow does not match.", "cue": "Check the"},
+        {"id": "duplicate-counts", "strategy": "After filing, picks a pair that is already on the rack as the missing outfit.", "cue": "Already"},
+        {"id": "photo-fixes-bow", "strategy": "Takes a photo for the pair the torn bow cannot make.", "cue": "reach"}
+      ],
+      "valid": {"cue": "Five outfits"}
+    },
+    {
+      "id": "ribbon-cut",
+      "place": "Act III, Lake ferry floating market, cutting mat",
+      "source": "spec 705 LG-152",
+      "mistakes": [
+        {"id": "reversed-ratio", "strategy": "Gives Pip three blocks and Dot two, reversing two-to-three.", "cue": "swapped"},
+        {"id": "two-to-one", "strategy": "Fills the roll but gives Pip twice Dot's share.", "cue": "twice"},
+        {"id": "right-share-short", "strategy": "Keeps two-to-three but uses blocks too small for the roll.", "cue": "leaves"},
+        {"id": "right-share-long", "strategy": "Keeps two-to-three but uses blocks too big for the roll.", "cue": "past the roll"}
+      ],
+      "valid": {"cue": "Both bows fit"}
+    },
+    {
+      "id": "ember-supper",
+      "place": "Act I, Willowbank, Ember's counter",
+      "source": "spec 679b Ember's order",
+      "mistakes": [
+        {"id": "leaves-pile", "strategy": "Rings with puffs still on the pile.", "cue": "waiting"},
+        {"id": "each-as-plates", "strategy": "Reads 'two each' as 'two plates' and puts three on each.", "cue": "more than two"},
+        {"id": "unequal-plates", "strategy": "Shares all six but leaves the plates unequal.", "cue": "match"},
+        {"id": "plates-as-each", "strategy": "Reads 'two guests' as 'two each' and lays three plates.", "cue": "no guest"}
+      ],
+      "valid": {"cue": "Toasty"}
+    },
+    {
+      "id": "jug-flask",
+      "place": "Act I, Farm, Pip's jug (Plan ahead)",
+      "source": "spec 679 jug flask trip",
+      "mistakes": [
+        {"id": "jug-alone", "strategy": "Pours 450 mL and 200 mL into the 600 mL jug with no flask.", "cue": "50 mL spill"},
+        {"id": "biggest-flask", "strategy": "Takes the biggest flask to be safe.", "cue": "to spare"},
+        {"id": "too-small-flask", "strategy": "Takes a flask smaller than the overflow.", "cue": "25 mL spill"}
+      ],
+      "valid": {"cue": "smallest flask"}
+    },
+    {
+      "id": "jug-compare",
+      "place": "Act I, Farm, Pip's jug (Compare)",
+      "source": "spec 679 jug compare, PR 728",
+      "mistakes": [
+        {"id": "more-marks-higher", "strategy": "Says two of Baker's quarter marks stand higher than Barn's one half mark, counting marks.", "cue": "quarters"},
+        {"id": "fewer-marks-lower", "strategy": "Says Baker's two marks stand lower because a quarter is a small piece.", "cue": "quarters"}
+      ],
+      "valid": {"cue": "Just as you said"}
+    },
+    {
+      "id": "marsh-ledger",
+      "place": "Act IV, Willowbank, Hollis's ledger",
+      "source": "LG-133 marsh ledger",
+      "mistakes": [
+        {"id": "bigger-year-first", "strategy": "Puts year 27 before year 22.", "cue": "5 years after"},
+        {"id": "after-means-because", "strategy": "Calls the draining the proven cause because the high mark came after it.", "cue": "straightened"},
+        {"id": "rain-for-heights", "strategy": "Asks for rain notes to compare post heights.", "cue": "not heights"},
+        {"id": "orchard-for-water", "strategy": "Asks for the apple harvest to explain the water.", "cue": "orchard"}
+      ],
+      "valid": {"cue": "before and after"}
+    }
+  ]
+}
