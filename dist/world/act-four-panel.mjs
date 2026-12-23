@@ -1,3 +1,4 @@
+import {mountBench} from './queue-bench.mjs';
 import {mountPlan} from './plan-ahead.mjs';
 import {mountCrate} from './last-crate.mjs';
 import {study} from './workshop.mjs';
@@ -141,6 +142,7 @@ export function attachActFour(scene, round, farms, refresh, audio, keeper, proje
   function chapter(parent, code, state) {
     // Practice has no offer callback. Only the original chapter job can
     // supply evidence to the meeting.
+    if (code === 'meeting') study(parent, 'queue-bench', 'A bench for the queue', node => mountBench(node, playPreferences(round)));
     if (code === 'orchard') mountShower(parent, playPreferences(round));
     if (code === 'orchard') mountPlan(parent, 'trays', playPreferences(round));
     if (code === 'account') {

@@ -1,0 +1,31 @@
+{
+  "id": "SLICE-BUILD-borrowed-rhyme",
+  "type": "SLICE-BUILD",
+  "tier": "A",
+  "batch": "willowbank-rehearsals",
+  "inputs": {
+    "pins": {
+      "main": "45ca82a5ff88a081cb029f3ee6222eb8fb70e23f",
+      "spec": "1da3a9bb489bf62528ce251992dd9f3d1ca48916"
+    },
+    "files": [
+      "factory/lesson-brief.md",
+      "factory/out/investigate/twelve-next-lessons.md",
+      "docs/specs/711-the-borrowed-rhyme.md"
+    ],
+    "seat": "Codex coordinates. See the named contributors in the batch README.",
+    "brief": "LG-167. Stage the teapot version with a reversible farewell."
+  },
+  "output": "Four footprints in the Story Loft",
+  "checks": [
+    "Copy exactly once, including a rest or an empty line. Switching cannot rewrite either draft.",
+    "Step a fifth beat into the puddle and try repetition. Check covered status, example isolation and the freedom to keep an extra beat.",
+    "Use touch and keyboard, mute, short and longer directions, reduced motion, offline, two farms and a temporary visit."
+  ],
+  "accept": "Independent implementation review and existing release checks.",
+  "forbid": [
+    "Personal data or curriculum awards",
+    "Changes to saved farms",
+    "High Ford changes"
+  ]
+}

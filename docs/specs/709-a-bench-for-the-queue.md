@@ -1,10 +1,10 @@
 # 709 · A bench for the queue
 
-Encounter 7 of [twelve next lessons](../../factory/out/investigate/twelve-next-lessons.md) (LG-147) · Act IV, before the town meeting · Draft for review, 22 December 2026 · Docs only
+Encounter 7 of [twelve next lessons](../../factory/out/investigate/twelve-next-lessons.md) (LG-147) · Act IV, before the town meeting · Reviewed in [#777](https://github.com/anotherpanacea-eng/learning-garden/pull/777) · LG-166 production authorized
 
 The town has one spare bench to set out before the meeting about the low fields. Visitors will queue at the hall door and watch from beside the stage. The player recommends where the bench should go and gives a reason a tired visitor could use, then revises the request for a different visitor one tile at a time.
 
-**Paper first.** The first household trial uses the printable sheet in §5, with drawing, dictation to a grown-up or writing. The on-screen fold uses printed tiles only. Tiles give no evidence of oral rehearsal or independent composition, and the spec never says they do. Building needs separate approval. No player trial, curriculum credit, atlas or coverage change is authorised here.
+**Paper first.** The first household trial uses the printable sheet in §5, with drawing, dictation to a grown-up or writing. The on-screen fold uses printed tiles only. Tiles give no evidence of oral rehearsal or independent composition, and the spec never says they do. The owner has approved the tile version for production alongside the [printable trial](../../factory/out/investigate/encounters-writing/bench.html). The paper prompt lets a writer keep the location. No household observation, curriculum credit, atlas or coverage change is implied.
 
 ## 1. Rules this slice keeps
 
@@ -49,7 +49,7 @@ Always available, never required.
 
 ## 5. Paper sheet
 
-Open **Paper version** in the fold. Show the hall map, the two visitors and space for *Put the bench ___ because ___.* / *For the carter, I changed ___.* / a box to draw the hall. **Print** prints just this page. A grown-up note: draw, dictate or write; say the sentence first if that helps; nothing is collected.
+Open **Paper version** in the fold. Show the hall map, the two visitors and space for *Put the bench ___ because ___.* / *For the carter, I would ___.* / a box to draw the hall. **Print** prints just this page. A grown-up note: draw, dictate or write; say the sentence first if that helps; nothing is collected.
 
 ## 6. A different use at the bookstall
 

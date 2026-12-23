@@ -1,0 +1,30 @@
+{
+  "id": "SLICE-BUILD-queue-bench",
+  "type": "SLICE-BUILD",
+  "tier": "A",
+  "batch": "willowbank-rehearsals",
+  "inputs": {
+    "pins": {
+      "main": "45ca82a5ff88a081cb029f3ee6222eb8fb70e23f"
+    },
+    "files": [
+      "factory/lesson-brief.md",
+      "factory/out/investigate/twelve-next-lessons.md",
+      "docs/specs/709-a-bench-for-the-queue.md"
+    ],
+    "seat": "Codex coordinates. See the named contributors in the batch README.",
+    "brief": "LG-166. Recommend a bench using evidence, then change the reader."
+  },
+  "output": "Town meeting and a book for the interval",
+  "checks": [
+    "A clear path can stay clear. Accept a new reason without a move. The carter can also need a different place.",
+    "Print only the paper sheet. Keep the meeting offers unchanged.",
+    "Use touch and keyboard, mute, short and longer directions, reduced motion, offline, two farms and a temporary visit."
+  ],
+  "accept": "Independent implementation review and existing release checks.",
+  "forbid": [
+    "Personal data or curriculum awards",
+    "Changes to saved farms",
+    "High Ford changes"
+  ]
+}

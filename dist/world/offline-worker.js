@@ -1,6 +1,6 @@
 /* Generated for dist/world by scripts/build-world-offline.mjs. */
 const generation = {
-  "fingerprint": "ecc9fd43b6e1de639675659f2ac3e692f733ad61652581c332f8548e6f95651f",
+  "fingerprint": "d0f0b5b57aa8f799726cf58cdcf5288db7dfabf9032cdbfb8557a8a7b6c40fc7",
   "assets": [
     [
       "../act-two-content.mjs",
@@ -76,7 +76,7 @@ const generation = {
     ],
     [
       "act-four-panel.mjs",
-      "9e4cc05782ca46664f4fd8ccc8141f14d45abea21137ac65268a6b8bf8ea6a61"
+      "1e2cbbd5c9800da37edd8413c0eb3dbb154d5ae556d6b3d6a6899166b8ca3cc4"
     ],
     [
       "act-four.css",
@@ -332,7 +332,23 @@ const generation = {
     ],
     [
       "bookstall.mjs",
-      "0f1d1285a846681c23600ba51383bd35b638336cb30d9de48d642677cddb2946"
+      "4622626c6e257d3fb17ea51bc94d8244a1646d8213aef38bb199a7334d1fb60d"
+    ],
+    [
+      "borrowed-rhyme-art.mjs",
+      "d7d5468dde91985c71218df4a5a87b33f3cd597852528546407823d8da27f56c"
+    ],
+    [
+      "borrowed-rhyme-core.mjs",
+      "c9638246d4a92a20b77b91e2b2568d7146bb4e7390df09eb9533d7fe491b8353"
+    ],
+    [
+      "borrowed-rhyme.css",
+      "c8366f4b20238fead812c9eeb21a3f9e8635b05cf2cfb8c0701f3de6c294a4a9"
+    ],
+    [
+      "borrowed-rhyme.mjs",
+      "ec15fb9cda2ff1618d1afb69763eed6e6e070796ddfeecc8f1c48aff9da80a2d"
     ],
     [
       "bow-core.mjs",
@@ -916,7 +932,7 @@ const generation = {
     ],
     [
       "index.html",
-      "0ad9dff68259cffdcbf2e3cf2c069843ccf032751606e7601b73a678ae1aa410"
+      "04265c28d4e4d2825d410b505a7825756054c95c16337b55bbd974d62ae655a7"
     ],
     [
       "invitation.css",
@@ -941,6 +957,22 @@ const generation = {
     [
       "landscape.mjs",
       "4d8e0c436575acb5044877c71a9d5b652323cbe97eb56fe56fb2ea88794eb133"
+    ],
+    [
+      "lantern-plan-art.mjs",
+      "1edf43ec7295029d8d87e20491f9637031db4e1f8bfee7eb24ea3da741c8878c"
+    ],
+    [
+      "lantern-plan-core.mjs",
+      "ef182265f331881a8536b60d01fe5f2f1ebae97e184f97f6c8c40ff3628c2bbe"
+    ],
+    [
+      "lantern-plan.css",
+      "e8765f8ca19e65ae6dec0d9ee25cae75a9a33dc0290cbbdb7a8b19dd0759fec9"
+    ],
+    [
+      "lantern-plan.mjs",
+      "d433a1582c6fa86635c98caa58b1b77f0eadf7fb47fdd15d63b22a3f04c83905"
     ],
     [
       "lantern-river.mjs",
@@ -1000,7 +1032,7 @@ const generation = {
     ],
     [
       "loft.mjs",
-      "08bbe3905e7105278b0c70ad2c5a693a59ce0147767de1a8bf1a6e92ae714942"
+      "182fef29ac79fffa29f2efc531bdb2175d56b9daa3c98ac309a0a81007fec6d7"
     ],
     [
       "maps/farm-tiles.png",
@@ -1275,6 +1307,18 @@ const generation = {
       "c93f9354d5362286231386000f30ea0e4c4f6e63a817243e529605f6e748e03a"
     ],
     [
+      "queue-bench-core.mjs",
+      "58aebcfbb7f8a9fbf245f0e0db033f97675e31e4254e24046ad9ed1c483476f8"
+    ],
+    [
+      "queue-bench.css",
+      "c0c910b7288167dda121b332c7591aa7e0a6ae5e9072979f784fc467958d41f6"
+    ],
+    [
+      "queue-bench.mjs",
+      "79bdd480b7de003cb2ce20cee422810cbb3d49ac7837b925641e3b67a8f33333"
+    ],
+    [
       "reed-core.mjs",
       "efcb63e66b68964e7fa7925a9a783d79518744991584b7896feeb214156a25ad"
     ],
@@ -1528,7 +1572,7 @@ const generation = {
     ],
     [
       "valley.mjs",
-      "253c7384fd93a277a37e8a9aac691d3efd93b0a2ee499e69a214642ebdea6834"
+      "e3147df27365fa1f04391285755bb05b29d145f7bc903a62d0fe8babb1d17489"
     ],
     [
       "vendor/ink.mjs",

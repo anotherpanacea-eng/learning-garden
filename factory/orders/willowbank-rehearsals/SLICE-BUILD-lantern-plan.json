@@ -1,0 +1,31 @@
+{
+  "id": "SLICE-BUILD-lantern-plan",
+  "type": "SLICE-BUILD",
+  "tier": "A",
+  "batch": "willowbank-rehearsals",
+  "inputs": {
+    "pins": {
+      "main": "45ca82a5ff88a081cb029f3ee6222eb8fb70e23f",
+      "spec": "1da3a9bb489bf62528ce251992dd9f3d1ca48916"
+    },
+    "files": [
+      "factory/lesson-brief.md",
+      "factory/out/investigate/twelve-next-lessons.md",
+      "docs/specs/712-wicks-lantern.md"
+    ],
+    "seat": "Codex coordinates. See the named contributors in the batch README.",
+    "brief": "LG-168. Help Wick follow an unfamiliar paper plan."
+  },
+  "output": "Quay workshop at Les Saules",
+  "checks": [
+    "Check all sixteen arrangements in both switch positions. Pause bypasses before testing.",
+    "Inspect both working drawings, the crossover, the gap, the turn and the paused links at phone width. A working route may differ from the one given.",
+    "Use touch and keyboard, mute, short and longer directions, reduced motion, offline, two farms and a temporary visit."
+  ],
+  "accept": "Independent implementation review and existing release checks.",
+  "forbid": [
+    "Personal data or curriculum awards",
+    "Changes to saved farms",
+    "High Ford changes"
+  ]
+}

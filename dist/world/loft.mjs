@@ -1,3 +1,4 @@
+import {mountRhyme} from './borrowed-rhyme.mjs';
 import {mountFloor} from './under-floor.mjs';
 import {mountScenery} from './sliding-scenery.mjs';
 import {mountCostume} from './costume-rack.mjs';
@@ -161,6 +162,7 @@ export function attachLoft(scene, round, farms, refresh, audio) {
     mountPlan(get('buns').parentElement, 'bun', farms.preferences);
     study(get('stage'), 'costume-rack', 'Pip’s missing costume', root => mountCostume(root, farms.preferences));
     study(get('stage'), 'sliding-scenery', 'Pip’s sliding scenery', root => mountScenery(root, farms.preferences));
+    study(get('stage'), 'borrowed-rhyme', 'The borrowed rhyme', root => mountRhyme(root, farms.preferences));
     study(get('stage'), 'under-floor', 'Scritch, scritch', root => mountFloor(root, farms.preferences, audio));
     const each = (selector, fn) => dialog.querySelectorAll(selector).forEach(fn);
     const canvas = dialog.querySelector('canvas');
