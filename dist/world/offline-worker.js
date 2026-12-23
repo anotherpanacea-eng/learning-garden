@@ -1,6 +1,6 @@
 /* Generated for dist/world by scripts/build-world-offline.mjs. */
 const generation = {
-  "fingerprint": "dceb5567dc41a6972bb8d62f28df1bb76dab5c404880a7f06ba7ab47a40dce2f",
+  "fingerprint": "f93a9543f1af1a25e370c1bcc5f97cb3d8cc3ad6d1168c56596dfac9114774e7",
   "assets": [
     [
       "../act-two-content.mjs",
@@ -672,7 +672,7 @@ const generation = {
     ],
     [
       "content/nile-cards.json",
-      "1b6fe24135802bb1b537a712f8b68c9b05d610e9aced642d558e1b4f8d5a6a20"
+      "58a19b2c59b70ddae79a111805732ea138ab7528a768f3874643449f27c103f9"
     ],
     [
       "content/orchard.json",
@@ -712,7 +712,7 @@ const generation = {
     ],
     [
       "content/tray.json",
-      "b344e614c0651a26e92a6f6a9669ced1d8bb318dea09ae3f61b41012179e1e7e"
+      "9a27cca7056d2f8b13a3bc58e7d62109f8c8f987e2f342d1bc2b4f91227bf548"
     ],
     [
       "content/valley.json",
