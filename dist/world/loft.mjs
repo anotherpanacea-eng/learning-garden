@@ -225,7 +225,7 @@ export function attachLoft(scene, round, farms, refresh, audio) {
       draw();
       caption.textContent = selected >= 0 ? cues[order[selected]] + ' picked. Choose its partner.' :
         magpie ? 'The magpie flutters in. Swap two cards to move its bow.' :
-        'Pip has one hat. The ducks are seated. Dot says “' + lines[line] + '”';
+        'Dot has one hat. The ducks are seated. Dot says “' + lines[line] + '”';
     }
     each('[data-slot]', (b,i) => b.onclick = () => {
       if (selected === -1) selected = i;
