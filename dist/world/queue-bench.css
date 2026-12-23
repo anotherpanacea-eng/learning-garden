@@ -1,0 +1,45 @@
+.qb { background:#fff7df; padding:.5rem; border-radius:.55rem; }
+.qb .wb-row { gap:.45rem; margin:.5rem 0; }
+.qb .wb-row button { flex:1 1 auto; }
+.qb .qb-visitor { font:bold 1.12rem/1.4 Georgia,serif; color:#144b42; }
+.qb-hall, .qb-lamp {
+  display:block; margin:.5rem auto; width:min(100%,27rem); border:2px solid #735334; border-radius:.55rem;
+}
+.qb-lamp { width:min(100%,15rem); }
+.qb-pair { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr)); gap:.65rem; margin:.65rem 0; }
+.qb-note {
+  padding:.65rem; border:1px solid #b38c59; border-top:4px double #a9673d;
+  box-shadow:0 3px #d6b47e; background:#fffdf1; font:1.14rem/1.45 Georgia,serif;
+}
+.qb-note strong { display:block; color:#774020; font:bold 1rem/1.3 system-ui,sans-serif; }
+.qb-line { margin:.35rem 0; line-height:2; }
+:is(#act-four,#bookstall) .qb-line button {
+  border-style:dashed; border-radius:5px; margin:.18rem 0; padding:.35rem; vertical-align:middle;
+}
+.qb-reply { background:#e1efda; border-inline-start:4px solid #23544b; padding:.5rem; }
+.qb-books {
+  display:flex; gap:.5rem; padding:0 .4rem; border-bottom:6px solid #915939; box-shadow:0 2px #4f3627;
+}
+.qb-books strong {
+  flex:1; text-align:center; padding:.65rem .25rem; border:2px solid #764729; border-radius:5px 8px 0 0;
+  background:linear-gradient(90deg,#b67944 4%,#fce1a4 7%); color:#593019; font:bold 1.04rem/1.3 Georgia,serif;
+}
+.qb-books strong + strong { background:linear-gradient(90deg,#17584e 4%,#c5e4d6 7%); color:#14483c; }
+.qb-sheet { padding:.6rem; color:#34281d; background:white; font:1.1rem/1.35 Georgia,serif; }
+.qb-sheet div { min-height:2.3em; border-bottom:1px solid #645344; margin:.6em 0; }
+.qb-sheet .qb-sketch { min-height:1.5in; padding:.5em; border:1px dashed #825937; }
+.qb-print { display:none; }
+@media print {
+  html:has(.qb-print), body:has(> .qb-print) {
+    display:block !important; height:auto !important; overflow:visible !important; background:white !important; margin:0; padding:0;
+  }
+  body:has(> .qb-print) > :not(.qb-print), body:has(> .qb-print) dialog::backdrop { display:none !important; }
+  .qb-print { display:block; padding:0; font-size:12pt; }
+  .qb-print .qb-hall { width:3.6in; }
+  .qb-print h2, .qb-print p { margin:.5em 0; }
+}
+
+.qb-line button small {
+  display:block; margin-top:.25em; padding:.3em; background:#ffe19c; color:#52321c; font-size:.95rem;
+}
+.qb-spoken { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }

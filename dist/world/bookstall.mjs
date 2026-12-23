@@ -1,3 +1,4 @@
+import {mountInterval} from './queue-bench.mjs';
 import {study} from './workshop.mjs';
 import {mountRack} from './front-page.mjs';
 import {mountRoom} from './under-floor.mjs';
@@ -379,6 +380,7 @@ export function attachBookstall(round, farms, refresh, audio) {
       study(studies, 'repeating-rack', 'The rack that repeats', node => mountRack(node, farms.preferences));
       study(studies, 'crowded-room', 'A quiet, crowded room', node => mountRoom(node, farms.preferences));
       study(studies, 'photo-sorter', 'The photo sorter', node => mountSorter(node, farms.preferences));
+      study(studies, 'interval-books', 'A book for the interval', node => mountInterval(node, farms.preferences));
       aim(pack.details.find(item => item.id === round.bookmark) ?? pack.details[0]);
       react('wake');
       hearing();

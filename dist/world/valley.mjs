@@ -1,4 +1,5 @@
-import {attachWorkshop} from './workshop.mjs';
+import {mountLantern} from './lantern-plan.mjs';
+import {attachWorkshop, openWorkshop} from './workshop.mjs';
 import {attachShortFilms} from './short-films.mjs';
 import {valley as content} from './core.mjs';
 import {advanceDay} from './valley-core.mjs';
@@ -267,6 +268,7 @@ export function attachValley(scene, round, farms, library, audio) {
   const book = attachBookstall(round, farms, refresh, audio);
   const toBook = byId('book-open');
   const toQuay = byId('quay-open');
+  const toLantern = byId('lantern-plan-open');
   const toReed = byId('reed-open'), give = byId('give-mail');
   byId('mail-strip').prepend(stamp(scene, 'dot', '🐞'));
   const pip = landmark(scene, 'fox', cafe.x - 49, cafe.y + 6, 41, '🦊');
@@ -732,6 +734,7 @@ export function attachValley(scene, round, farms, library, audio) {
     toBook.hidden = current?.id !== 'paris';
     byId('a5-open').hidden = !folded || current?.id !== 'paris';
     toQuay.hidden = current !== landing;
+    toLantern.hidden = current !== landing;
     toHeron.hidden = current !== marsh;
     toReed.hidden = !['marsh', 'vadoalto'].includes(current?.id);
     toReed.textContent = current === marsh ? 'Find the hat' : 'Pack a parcel';
@@ -854,6 +857,7 @@ export function attachValley(scene, round, farms, library, audio) {
     story.close();
     herons.close();
     book.close();
+    byId('workshop')?.close();
     quay.close();
     stopScene();
     if (panel.open) panel.close();
@@ -897,6 +901,12 @@ export function attachValley(scene, round, farms, library, audio) {
   });
   toMill.addEventListener('click', () => { actThree.cancelPending?.(); if (here()?.id === 'mill') void mill.open(); });
   toBook.addEventListener('click', () => { actThree.cancelPending?.(); if (here()?.id === 'paris') void book.open(); });
+  toLantern.addEventListener('click', () => {
+    if (here() !== landing || toLantern.hidden || !panel.open) return;
+    actThree.cancelPending?.();
+    mooring.stop();
+    openWorkshop(toLantern, 'Wick’s lantern', mountLantern, farms, audio);
+  });
   toQuay.addEventListener('click', () => {
     actThree.cancelPending?.();
     mooring.stop();

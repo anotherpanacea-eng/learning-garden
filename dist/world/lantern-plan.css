@@ -1,0 +1,13 @@
+.lp-lab p {margin:.5rem 0}
+.lp-lab strong {display:block; color:#174d43; margin:.5rem 0}
+.lp-grid, .lp-cards {display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.45rem; margin:.5rem 0}
+.lp-cards {grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr))}
+.lp-page {border-top:2px solid #bd9662; padding-top:.25rem}
+.lp-sheet {
+  background:#fff9e9; border:2px solid #b18c5c; border-radius:.85rem;
+  box-shadow:0 .2rem #54341020; margin:.5rem auto .75rem; max-width:24rem;
+}
+.lp-sheet svg {display:block; width:100%; height:auto}
+.lp-grid button svg {display:block; width:4rem; margin:auto}
+#workshop .lp-page button.lp-test {background:#fbd47a; border-color:#78411d; color:#562d12; width:100%}
+#workshop .lp-page > button:not(.lp-test) {width:100%}
