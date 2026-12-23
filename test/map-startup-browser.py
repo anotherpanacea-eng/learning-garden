@@ -58,7 +58,7 @@ def main():
 
     server = Server(('127.0.0.1', 0), functools.partial(Quiet, directory=str(ROOT / 'dist')))
     threading.Thread(target=server.serve_forever, daemon=True).start()
-    base = f'http://127.0.0.1:{server.server_port}/'
+    base = f'http://127.0.0.1:{server.server_port}/library.html'
     cases = []
     with sync_playwright() as pw:
         options = {'headless': True, 'args': ['--disable-quic']}

@@ -3,6 +3,7 @@
 Invented generic fixtures only. Ordinary flow uses native app and speech code;
 quota, stale-control and capacity probes are separately labelled below.
 """
+from urllib.parse import urljoin
 import copy
 import functools
 import http.server
@@ -90,7 +91,7 @@ def main():
         daemon_threads=True
     server=Server(('127.0.0.1',0),functools.partial(Quiet,directory=str(ROOT/'dist')))
     threading.Thread(target=server.serve_forever,daemon=True).start()
-    base=os.environ.get('WATTS_TEST_URL',f'http://127.0.0.1:{server.server_port}/').rstrip('/')+'/'
+    base=urljoin(os.environ.get('WATTS_TEST_URL',f'http://127.0.0.1:{server.server_port}/').rstrip('/')+'/','library.html')
     with sync_playwright() as pw:
         browser=pw.chromium.launch(headless=True,executable_path=os.environ.get('CHROME_PATH','/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'),args=['--disable-quic'])
         try:

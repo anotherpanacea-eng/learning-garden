@@ -1,9 +1,10 @@
 """Synthetic signed-linear miniunit Chrome journeys against the real host app."""
+from urllib.parse import urljoin
 import copy,json,os,subprocess
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 ROOT=Path(__file__).resolve().parents[1]
-BASE=os.environ.get('LINEAR_TEST_URL','http://127.0.0.1:4196/')
+BASE=urljoin(os.environ.get('LINEAR_TEST_URL','http://127.0.0.1:4196/'),'library.html')
 OUT=Path(os.environ.get('LINEAR_ARTIFACTS','/tmp/adaptive-linear-browser'));OUT.mkdir(parents=True,exist_ok=True)
 fixture=json.loads(subprocess.check_output(['node','--input-type=module','-e',"import {freshState} from './dist/core.mjs';import {initializeExplorerState} from './dist/progress-transfer.mjs';const s=initializeExplorerState(freshState());s.garden.welcomeFilmSeen=true;console.log(JSON.stringify(s));"],cwd=ROOT,text=True))
 answers={'zero':[{'height':'-2'},{'height':'-4'},{'floor':'-2'}],'halves':[{'height':'2','rate':'1/2'},{'height':'7/2'},{'height':'1/2'}],'views':[{'m':'2','b':'-3'},{'height':'5','b':'-3'},{'m':'3/2','b':'-1/2'}],'equal':[{'right':'8','x':'4'},{'coefficient':'3/2','right':'6','x':'4'},{'x':'3'}],'plans':[{'start':'4','rate':'1'},{'x':'4','fee':'9'},{'x':'6'}],'carry':[{'m':'3/2','b':'-3'},{'right':'6','x':'4'},{'x':'4'}]}

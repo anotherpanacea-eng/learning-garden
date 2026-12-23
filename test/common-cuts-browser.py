@@ -2,6 +2,7 @@
 Synthetic notebooks only. COMMON_TEST_URL replays the verified hosted build.
 Chrome geometry/speech requests are not physical iPad or audibility proof.
 """
+from urllib.parse import urljoin
 import copy
 import re
 import functools
@@ -206,7 +207,7 @@ def main():
             request_queue_size=128
             daemon_threads=True
         server=Server(('127.0.0.1',0),functools.partial(Quiet,directory=str(ROOT/'dist')));threading.Thread(target=server.serve_forever,daemon=True).start();base=f'http://127.0.0.1:{server.server_port}/'
-    base=base.rstrip('/')+'/'
+    base=urljoin(base.rstrip('/')+'/','library.html')
     with sync_playwright() as pw:
         browser=pw.chromium.launch(headless=True,executable_path=os.environ.get('CHROME_PATH','/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'),args=['--disable-quic'])
         try:

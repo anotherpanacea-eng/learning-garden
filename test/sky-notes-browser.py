@@ -3,6 +3,7 @@
 The ordinary journey uses the actual device date. A separate clock context controls only
 Date's current reading, for month navigation and the date-flip refusal.
 """
+from urllib.parse import urljoin
 import copy
 import functools
 import http.server
@@ -120,7 +121,7 @@ def main():
         server = Server(('127.0.0.1', 0), functools.partial(Quiet, directory=str(ROOT / 'dist')))
         threading.Thread(target=server.serve_forever, daemon=True).start()
         base = f'http://127.0.0.1:{server.server_port}/'
-    base = base.rstrip('/') + '/'
+    base = urljoin(base.rstrip('/') + '/','library.html')
     with sync_playwright() as pw:
         args = {'headless': True, 'args': ['--disable-quic']}
         if os.environ.get('CHROME_PATH'):

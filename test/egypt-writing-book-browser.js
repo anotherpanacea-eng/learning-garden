@@ -13,7 +13,7 @@ const {pathToFileURL}=require('node:url');
  const {egyptWritingPhotos}=await load('egypt-writing-photos.mjs');
  const {chromium}=await import(process.env.PLAYWRIGHT_MODULE||'playwright').then(m=>m.default||m);
  const browser=await chromium.launch({headless:true,...(process.env.CHROME_PATH?{executablePath:process.env.CHROME_PATH}:{})});
- const origin=process.env.EGYPT_TEST_URL||'http://127.0.0.1:8000/';
+ const origin=new URL('library.html',process.env.EGYPT_TEST_URL||'http://127.0.0.1:8000/').href;
  const artifacts=process.env.EGYPT_TEST_ARTIFACTS;if(artifacts)await fs.mkdir(artifacts,{recursive:true});
  const stories=parisStories.filter(s=>s.packId==='egypt-writing-book');
  let checks=0;const ok=(v,m)=>{assert.ok(v,m);checks++},eq=(a,b,m)=>{assert.deepEqual(a,b,m);checks++};

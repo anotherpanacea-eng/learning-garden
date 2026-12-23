@@ -1,9 +1,10 @@
 """Synthetic Chrome journeys for the parcel and first Keeper's Page; no learner files."""
+from urllib.parse import urljoin
 import copy, json, os, subprocess
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 ROOT=Path(__file__).resolve().parents[1]
-BASE=os.environ.get('KEEPER_TEST_URL','http://127.0.0.1:4193/')
+BASE=urljoin(os.environ.get('KEEPER_TEST_URL','http://127.0.0.1:4193/'),'library.html')
 OUT=Path(os.environ.get('KEEPER_ARTIFACTS','/tmp/keeper-story-browser'));OUT.mkdir(parents=True,exist_ok=True)
 fixtures=json.loads(subprocess.check_output(['node','--input-type=module','-e',r"""
 import {freshState} from './dist/core.mjs';

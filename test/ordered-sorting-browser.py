@@ -3,6 +3,7 @@
 The intercepted app adds read-only state/report readers, never a mutation hook.
 Set ORDERED_TEST_URL and ORDERED_ARTIFACTS; all notebook fixtures are fictional.
 """
+from urllib.parse import urljoin
 import copy
 import json
 import os
@@ -12,7 +13,7 @@ import subprocess
 from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
-BASE = os.environ.get('ORDERED_TEST_URL', 'http://127.0.0.1:4197/').rstrip('/') + '/'
+BASE = urljoin(os.environ.get('ORDERED_TEST_URL', 'http://127.0.0.1:4197/').rstrip('/') + '/','library.html')
 OUT = Path(os.environ.get('ORDERED_ARTIFACTS', '/tmp/ordered-sorting-browser'))
 OUT.mkdir(parents=True, exist_ok=True)
 ROUTE = '#post/sorting/order'

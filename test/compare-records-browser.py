@@ -3,6 +3,7 @@
 Synthetic notebooks only. One tablet journey and phone samples. No app-module
 interception or speech stubs; storage/report faults are explicitly separate.
 """
+from urllib.parse import urljoin
 import copy
 import functools
 import http.server
@@ -146,7 +147,7 @@ console.log(JSON.stringify({base,pending,small,maxImportBytes:MAX_IMPORT_BYTES,c
         server=Server(('127.0.0.1',0),functools.partial(Quiet,directory=str(ROOT/'dist')))
         threading.Thread(target=server.serve_forever,daemon=True).start()
         base=f'http://127.0.0.1:{server.server_port}/'
-    base=base.rstrip('/')+'/'
+    base=urljoin(base.rstrip('/')+'/','library.html')
     with sync_playwright() as pw:
         browser=pw.chromium.launch(headless=True,executable_path=os.environ.get('CHROME_PATH','/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'),args=['--disable-quic'])
         try:

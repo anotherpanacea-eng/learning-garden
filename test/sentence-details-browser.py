@@ -3,6 +3,7 @@
 One tablet journey and one focused phone sample. No physical iPad, Safari,
 audible speech, VoiceOver or learning qualification is implied.
 """
+from urllib.parse import urljoin
 import sys
 sys.dont_write_bytecode = True
 import functools
@@ -217,7 +218,7 @@ class Server(http.server.ThreadingHTTPServer):
  daemon_threads=True
 
 def main():
- seed=fixture();src=sources();server=Server(('127.0.0.1',0),functools.partial(Quiet,directory=str(ROOT/'dist')));threading.Thread(target=server.serve_forever,daemon=True).start();base=os.environ.get('SENTENCE_DETAILS_TEST_URL',f'http://127.0.0.1:{server.server_port}/')
+ seed=fixture();src=sources();server=Server(('127.0.0.1',0),functools.partial(Quiet,directory=str(ROOT/'dist')));threading.Thread(target=server.serve_forever,daemon=True).start();base=urljoin(os.environ.get('SENTENCE_DETAILS_TEST_URL',f'http://127.0.0.1:{server.server_port}/'),'library.html')
  try:
   with sync_playwright() as pw:
    chrome=os.environ.get('CHROME_PATH','/Applications/Google Chrome.app/Contents/MacOS/Google Chrome');browser=pw.chromium.launch(headless=True,executable_path=chrome if Path(chrome).exists() else None,args=['--disable-quic'])

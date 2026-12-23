@@ -5,7 +5,7 @@ const assert=require('node:assert/strict'),fs=require('node:fs/promises'),path=r
  const {freshState,recommendations}=await load('core.mjs'),{initializeExplorerState,prepareProgressImport,MAX_IMPORT_BYTES}=await load('progress-transfer.mjs'),{seedSource}=await load('seed-stall-core.mjs');
  const pw=await import(process.env.PLAYWRIGHT_MODULE||'playwright'),{chromium}=pw.default||pw;
  const browser=await chromium.launch({headless:true,...(process.env.CHROME_PATH?{executablePath:process.env.CHROME_PATH}:{})});
- const base=process.env.SEED_TEST_URL||'http://127.0.0.1:4187/',errors=[];let checks=0;
+ const base=new URL('library.html',process.env.SEED_TEST_URL||'http://127.0.0.1:4187/').href,errors=[];let checks=0;
  const yes=(x,m)=>{assert.ok(x,m);checks++;},same=(a,b,m)=>{assert.deepEqual(a,b,m);checks++;};
  const tap=(page,selector)=>page.locator(selector).first().tap();
  const saved=page=>page.evaluate(()=>{const r=JSON.parse(localStorage.getItem('learning-garden-explorers'));return JSON.parse(localStorage.getItem(`number-garden-v1:${r.activeId}`));});

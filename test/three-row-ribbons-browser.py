@@ -1,8 +1,9 @@
 """Synthetic three-row journeys and old two-row save compatibility in actual Chrome."""
+from urllib.parse import urljoin
 import json,os,subprocess
 from pathlib import Path
 from playwright.sync_api import sync_playwright
-ROOT=Path(__file__).resolve().parents[1];BASE=os.environ.get('ROWS_TEST_URL','http://127.0.0.1:4188/');OUT=Path(os.environ.get('ROWS_ARTIFACTS','/tmp/three-row-ribbons'));OUT.mkdir(parents=True,exist_ok=True)
+ROOT=Path(__file__).resolve().parents[1];BASE=urljoin(os.environ.get('ROWS_TEST_URL','http://127.0.0.1:4188/'),'library.html');OUT=Path(os.environ.get('ROWS_ARTIFACTS','/tmp/three-row-ribbons'));OUT.mkdir(parents=True,exist_ok=True)
 old=json.loads((ROOT/'test/fixtures/ribbon-rows-two-v1.json').read_text())
 initial=json.loads(subprocess.check_output(['node','--input-type=module','-e',"import {freshState} from './dist/core.mjs';import {initializeExplorerState} from './dist/progress-transfer.mjs';const s=initializeExplorerState(freshState());s.garden.welcomeFilmSeen=true;console.log(JSON.stringify(s));"],cwd=ROOT,text=True));initial['ribbonRows']={'version':1,'current':old,'earlier':[],'notes':[],'lesson':None}
 n=0

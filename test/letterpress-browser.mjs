@@ -11,7 +11,7 @@ import {enterSoundMessages,leaveSoundMessages} from '../dist/word-room-sounds-co
 const pw=await import(process.env.PLAYWRIGHT_MODULE||'playwright'),{chromium}=pw.chromium?pw:pw.default;
 const types={html:'text/html',mjs:'text/javascript',js:'text/javascript',css:'text/css',svg:'image/svg+xml',json:'application/json'},root=new URL('../dist/',import.meta.url);
 const server=createServer(async(req,res)=>{try{const name=decodeURIComponent(new URL(req.url,'http://localhost').pathname),file=name==='/'?'/index.html':name;if(file.includes('..'))throw Error();const bytes=await readFile(new URL('.'+file,root));res.writeHead(200,{'Content-Type':types[file.split('.').at(-1)]||'application/octet-stream'});res.end(bytes);}catch{res.writeHead(404);res.end();}});
-await new Promise(r=>server.listen(0,'127.0.0.1',r));const base='http://127.0.0.1:'+server.address().port+'/';
+await new Promise(r=>server.listen(0,'127.0.0.1',r));const base='http://127.0.0.1:'+server.address().port+'/library.html';
 const browser=await chromium.launch({headless:true,executablePath:process.env.CHROME_PATH||undefined});
 const out=process.env.LETTERPRESS_ARTIFACTS||tmpdir()+'/letterpress-'+Date.now();mkdirSync(out,{recursive:true});
 let n=0;const errors=[],eq=(a,b,m)=>{assert.deepEqual(a,b,m);n++;},ok=(x,m)=>{assert.ok(x,m);n++;};
