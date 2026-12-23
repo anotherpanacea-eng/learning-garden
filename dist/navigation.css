@@ -16,3 +16,11 @@
 @media(forced-colors:active){
  .header.garden-header nav a.nav-destination[aria-current=page]{outline:2px solid Highlight;outline-offset:-3px}
 }
+/* Return to the world: a 44px target that shares the first header row. */
+.header.garden-header .return-to-world{display:inline-flex;align-items:center;gap:6px;min-height:44px;min-width:44px;padding:0 12px;border:1px solid var(--line);border-radius:22px;background:#fff;font-size:14px;font-weight:700;text-decoration:none;white-space:nowrap}
+.header.garden-header .return-to-world[hidden]{display:none}
+.header.garden-header .return-to-world:hover{background:#eaf4ef}
+.return-to-world svg{flex:none}
+@media(max-width:1000px){.header.garden-header{gap:12px}}
+@media(max-width:700px){.header.garden-header .return-to-world{order:2}}
+@media(max-width:480px){.header.garden-header .return-to-world{padding:0 10px}.header.garden-header .return-to-world span{display:none}.header.garden-header .explorer-chip>span:first-child{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}}
