@@ -1,5 +1,6 @@
 // Spec 682: Ink dialogue UI presenter. Reuses narration.mjs (device-local only), manages focus, never writes saves.
 import {ALLOWED_EVENTS, openDialogue, projectWorldVars} from './dialogue-core.mjs';
+import {shortLine} from './at-short.mjs';
 
 const byId = id => document.getElementById(id);
 
@@ -17,6 +18,9 @@ export function attachDialogue({
   speakersUrl = './content/dialogue/speakers.json',
   prefix = '',
   onDismiss,
+  // Short reading versions, keyed by #line id. Without a reading getter every line stays full.
+  reading = null,
+  shortUrl = './content/dialogue/at-short.en.json',
 } = {}) {
   const element = name => byId(prefix + name);
   const strip = element('dialogue-strip');
@@ -30,6 +34,7 @@ export function attachDialogue({
 
   const cache = new Map();
   let speakersDoc = null;
+  let shortTable = null;
   let runner = null;
   let activeLine = null;
   let openerEl = null;
@@ -101,9 +106,10 @@ export function attachDialogue({
     clearAudio();
     const step = runner.next();
     if (step.type === 'line') {
-      activeLine = step;
+      const short = shortLine(shortTable, step.lineId, reading?.());
+      activeLine = short ? {...step, text: short} : step;
       speakerEl.textContent = speakerDisplayName(speakersDoc, step.speaker);
-      textEl.textContent = step.text;
+      textEl.textContent = activeLine.text;
       choicesEl.replaceChildren();
       choicesEl.hidden = true;
       nextBtn.hidden = false;
@@ -146,12 +152,15 @@ export function attachDialogue({
     hearBtn.hidden = true;
 
     try {
-      const [speakers, compiled] = await Promise.all([
+      const [speakers, compiled, short] = await Promise.all([
         speakersDoc ? Promise.resolve(speakersDoc) : fetchJson(speakersUrl),
         fetchJson(scriptUrl),
+        // A missing Short table only means full lines; it never blocks the conversation.
+        reading && shortUrl ? fetchJson(shortUrl).catch(() => null) : null,
       ]);
       if (gen !== loadGen || !openState) return false;
       speakersDoc = speakers;
+      shortTable = short;
       runner = openDialogue(compiled, projectWorldVars(round));
       renderStep();
       return true;

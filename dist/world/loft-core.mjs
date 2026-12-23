@@ -111,7 +111,8 @@ export function checkStageOrder(order, goalId = null, {magpie = false} = {}) {
   return {valid: true, goalId: resolvedGoalId, matchesGoal, earlyBow, lightFirst, summary};
 }
 
-export function dotHelpPrompt({triedSelf = false, goalId = null, magpie = false} = {}) {
+// `short` picks the Short reading version where one is written. It never changes the clue's content.
+export function dotHelpPrompt({triedSelf = false, goalId = null, magpie = false, short = false} = {}) {
   if (!triedSelf) {
     return {
       kind: 'try-first-or-watch',
@@ -125,7 +126,9 @@ export function dotHelpPrompt({triedSelf = false, goalId = null, magpie = false}
     text = 'Dot’s sketchbook: Mira puts Light in slot 1 so the stage lights up before anything else. You can watch Show me Mira’s without changing your cues.';
   } else if (goal === 'surprise-bow') {
     text = magpie
-      ? 'Dot’s sketchbook: moving Bow ahead of Hat makes the magpie duck early so the cap sails over.'
+      ? (short
+        ? 'Dot’s sketchbook: put Bow before Hat. The magpie ducks early, so the cap sails over!'
+        : 'Dot’s sketchbook: moving Bow ahead of Hat makes the magpie duck early so the cap sails over.')
       : 'Dot’s sketchbook: putting Bow before Hat lets Pip bow early before the hat joke.';
   } else {
     text = magpie

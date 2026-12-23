@@ -1,0 +1,15 @@
+{
+  "about": "Short reading versions of Ink dialogue lines, keyed by #line id. Shown only when the farm reading choice is Short. The full line stays in the .ink source and strings catalog.",
+  "lines": {
+    "woods.damp_pick": "Yes! In this pretend game, tap the glowing mushrooms for potion recipes. Real wild mushrooms are different. Never pick or eat one without a grown-up expert.",
+    "paris.page_1": "Bring me your Willowbank questions any time! Hold a real picture next to its date card. Then you’ll see what each clue can answer.",
+    "ferry.shore_1": "The little skiff bobs at the jetty. It’s waiting for a dry day and a bright pennant!",
+    "cafe.morning_duckling": "Duckling loves a warm corner. Before I bake, will you help me look? Peek under the bowl and behind the cookie tin. Then try my big flour hat!",
+    "a36.ribbon.act3_1": "My grandmother's ribbons mark the high ridge path to the ford. It's forty-five minutes from the gate. The crossing means wet feet. It's only safe in dry summer weather.",
+    "a36.ribbon.act4_planned": "Our meeting plan is pinned on the board now. My ribbons still mark the high ridge path. But in rain, any parcel that must stay dry takes the bridge road.",
+    "a36.paris.act6_1": "All six Keeper pages are together now. The real archive stays open for the next reader to cross the bridge.",
+    "a36.ferry.act6_routes": "A courier who leaves at 9:00 takes three hours each way. They get back at 15:00. In heavy rain, only the bridge road keeps parcels dry!",
+    "a36.cafe.act4_1": "The town meeting has three plans. The Wall, the Sponge, or Some of Each! Our choice matters for the dragons' roost too.",
+    "a36.paris.act4_photo": "Only what you can see in the photo. A flooded street and a rowboat. A wooden railing. People watching from upstairs windows."
+  }
+}

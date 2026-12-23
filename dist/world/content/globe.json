@@ -451,5 +451,8 @@
   "offer": "Pin a postcard for Dot",
   "pinned": "Dot pins it on her wall.",
   "temporary": " Just for this visit."
- }
+ },
+  "atShort": {
+    "replies.humpback.ocean.text": "Yes. In winter, some humpbacks swim to warm, shallow water near Hawaii. They have their babies there."
+  }
 }
