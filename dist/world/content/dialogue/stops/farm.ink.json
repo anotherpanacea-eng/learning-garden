@@ -203,7 +203,7 @@
         null
       ],
       "page_open": [
-        "^Page One is dry on the table! Every neighbor in the valley has a story for the gathering. ",
+        "^Page One is dry! Dot brought it up from the bakery. Every neighbor in the valley has a story for the gathering. ",
         "#",
         "^speaker:pip ",
         "/#",
@@ -223,7 +223,7 @@
         null
       ],
       "parcel_hint": [
-        "^My parcel’s wrapped in damp oilcloth. Tap Story to open it so we can dry the pages. ",
+        "^My parcel’s wrapped in damp brown paper. Tap Story to open it so we can dry the pages. ",
         "#",
         "^speaker:pip ",
         "/#",

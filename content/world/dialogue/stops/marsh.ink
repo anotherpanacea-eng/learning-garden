@@ -15,7 +15,7 @@ VAR story_celebrated = false
 }
 
 === marsh_quiet ===
-Shh. That grey heron by the flood post is counting ripples. Stand still a moment. #speaker:dot #line:marsh.quiet_1
+Shh. That young grey heron by the flood post is counting ripples. Stand still a moment. #speaker:dot #line:marsh.quiet_1
 + [What is the wooden post for? #line:marsh.choice.post]
   -> post_info
 + [Will the heron fly away? #line:marsh.choice.heron]

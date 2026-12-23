@@ -58,7 +58,7 @@ function garden(page = 0) {
 function gazette() {
   let lead = 0;
   let orchard = false;
-  const titles = ['The barn falls', 'Bramble Was Right', 'Reeds spread'];
+  const titles = ['Storm hits the barn', 'Bramble Was Right', 'Reeds spread'];
   return {
     prompt: 'Lay out the front page. Which picture goes with the headline?',
     actions: [
@@ -68,7 +68,7 @@ function gazette() {
     draw(cover = false) {
       const opinion = lead === 1;
       const report = lead === 2 ? 'The orchard keeper saw reeds past the post this week.'
-        : 'Pip saw the barn fall in the storm.';
+        : 'Pip saw the barn roof come loose in the storm.';
       return [`${opinion ? 'Opinion' : 'News'} · ${titles[lead]}. ${opinion ? 'Bramble thinks the reeds should stay.' : report} Picture of the ${orchard ? 'reeds' : 'barn'}.`, `
         <rect width="360" height="180" fill="#37675d"/>
         <path d="M17 8H345L340 170L17 174Z" fill="${paper}"/>
