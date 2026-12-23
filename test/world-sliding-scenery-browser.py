@@ -90,9 +90,17 @@ def play(page, origin):
     mats = show('mats')
     expect(mats.locator('[data-release]')).to_be_hidden()
     mats.locator('[data-predict=board]').tap()
-    for mat, tile in [('felt', 4), ('board', 6), ('rug', 2), ('board', 6)]:
-        run(mats, mat, tile)
-    expect(mats).to_contain_text('past the window')
+    run(mats, 'felt', 4)
+    check(mats, 'Right at the window!')
+    expect(mats.locator('[data-prediction-reply]')).to_be_empty()
+    run(mats, 'board', 6)
+    check(mats, 'Past the window. That was your prediction.')
+    run(mats, 'rug', 2)
+    check(mats, 'Short of the window.')
+    run(mats, 'board', 6)
+    expect(mats.locator('[role=status]')).not_to_contain_text('your prediction')
+    expect(mats.locator('[data-prediction-reply]')).to_have_text(
+        'You picked the polished board. It stopped on tile 6, past the window.')
     markers = mats.locator('[data-marker]').all_inner_texts()
     assert len(markers) == 3
     for door, content in [('Tickets', '#loft-dish'), ('Audience', '#loft-garden'), ('Drinks', '#loft-tray')]:
@@ -144,8 +152,15 @@ def play(page, origin):
     run(close, 'board', 3, 'low')
     expect(close.locator('[role=status]')).not_to_contain_text('together')
     expect(close.locator('[data-marker]')).to_have_count(4)
+    expect(close.locator('[data-prediction-reply]')).to_be_empty()
     close.locator('[data-use]').tap()
-    check(close, 'from the low mark')
+    check(close, 'from the low mark for the rehearsal. It stops on tile 3, right at the window.')
+    expect(close.locator('[data-prediction-reply]')).to_be_empty()
+    run(close, 'rug', 2, 'high')
+    expect(close.locator('[data-prediction-reply]')).to_have_text(
+        'You said yes. The runs show none can from the high mark. The low mark is what made tile 3 possible.')
+    close.locator('[data-use]').tap()
+    check(close, 'It stops on tile 2, short of the window. The polished board from the low mark stopped right at it.')
     assert markers == show('mats').locator('[data-marker]').all_inner_texts()
     leave(page)
     fold = loft(page)
