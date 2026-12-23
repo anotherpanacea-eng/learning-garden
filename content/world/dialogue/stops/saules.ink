@@ -30,7 +30,7 @@ Pip loves drawing the quay! Ring the boat bell whenever you have a picture to de
 -> END
 
 === saules_mail ===
-News travels quickly downstream! Dot's ferry flag is easy to spot from our bend in the river. #speaker:leon #line:saules.mail_1
+News travels quickly downstream! The ferry flag Dot sewed is easy to spot from our bend in the river. #speaker:leon #line:saules.mail_1
 -> END
 
 === saules_kept ===

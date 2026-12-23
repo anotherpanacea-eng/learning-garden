@@ -196,7 +196,7 @@ function trays(root, second) {
 const hour = n => (n % 12 || 12) + (n < 12 ? ' am' : ' pm');
 
 function clock(root, second) {
-  add(root, 'p', second ? 'Home by 3 pm. Allow 2 hours out, 1 to load and 3 back. Try with and without an hour for the tide.' :
+  add(root, 'p', second ? 'Home by 3 pm. Allow 2 hours out, 1 to load and 3 back. Try with and without an hour waiting for the ferry.' :
     'Home by 4 pm. Allow 3 hours out and 3 back. Try with and without an hour to unload.');
   add(root, 'p', 'Leave on the hour. Find the latest start each way. Getting home right on time counts.');
   add(root, 'p', 'Count time on shore between the two trips. Try moving your start one hour at a time.', 'pa-words');
@@ -204,7 +204,7 @@ function clock(root, second) {
     'Without unloading, allow 3 + 3 = ? hours.', 'pa-work');
   const inputs = add(root, 'div', '', 'wb-row');
   const start = count(inputs, 'start', 'Set off', 12, 12, 8, hour);
-  const delay = toggle(inputs, second ? 'Wait for tide · 1 hour' : 'Unload · 1 hour', second);
+  const delay = toggle(inputs, second ? 'Wait for the ferry · 1 hour' : 'Unload · 1 hour', second);
   delay.name = 'delay';
   const drawing = add(root, 'p', '', 'pa-picture');
   const found = add(root, 'p');
@@ -237,7 +237,7 @@ const jobs = {
   bun: ['Check the baker’s dish', 'One bun', 'A box of buns', bun],
   boats: ['Which boat saves baskets?', 'Six bundles', 'Five bundles', boats],
   trays: ['Can Pip make a fair test?', 'Your shower', 'Lowest tie', trays],
-  clock: ['When must we leave?', 'Unloading', 'The tide', clock],
+  clock: ['When must we leave?', 'Unloading', 'The ferry', clock],
 };
 
 export function mountPlan(parent, kind, prefs) {

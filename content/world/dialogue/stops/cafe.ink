@@ -54,5 +54,5 @@ My birthday ribbon is tied right to the chair! Thank you for bringing your tray 
 -> END
 
 === cafe_celebrated ===
-The town supper filled every bench, and everyone wants to hear where Willow Brook goes next. #speaker:dot #line:cafe.celebrated_1
+The town supper filled every bench, and everyone wants to hear where Willowbank goes next. #speaker:dot #line:cafe.celebrated_1
 -> END

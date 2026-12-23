@@ -40,7 +40,7 @@ Whatever speeds up the brook in Willowbank reaches our stone quay sooner — kee
 -> END
 
 === boat_note ===
-Three hours upstream against the current, and brisk coming home with the tide. #speaker:leon #line:a36.saules.act3_boat
+Three hours upstream against the current, and brisk coming home with the current. #speaker:leon #line:a36.saules.act3_boat
 -> END
 
 === act_6_plan ===

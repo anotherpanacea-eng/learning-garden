@@ -15,7 +15,7 @@ export const actTwoContent={
  },
  chapters:{
   market:{title:'The weekly market',
-   short:["The market is back. The orchard keeper has never heard of the marsh on Pip's map. Can you help a stall with its coins?"],
+   short:["The market is back. The orchard keeper doesn't remember the marsh on Pip's map. Can you help a stall with its coins?"],
    longer:["The stalls are coming back to the green: bread, honey, string, seeds. The orchard keeper turns Pip's map around twice. ‘Marsh? Under my trees?’ she asks. Pip sets the map beside a market sign. A map can tell him where the baker is. It won’t tell him what a loaf costs."],
    job:'Try a coin idea at Coin Counter. It can be a first plan, or something to talk through together.',hostLabel:'Visit Coin Counter',hostHref:'#workshop/coins',selector:'Choose a saved coin idea',offer:'Offer this coin idea',after:'Your coin idea is on the market table. There is room to try it another way.',noWork:'Choose a request at Coin Counter, then bring your coin idea back here.'},
   garden:{title:'Keeping a record',
