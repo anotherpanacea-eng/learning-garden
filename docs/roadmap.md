@@ -1,5 +1,7 @@
 # After the Storm: current roadmap
 
+[Willowbank · Meeting bench, teapot rhyme and lantern](https://github.com/anotherpanacea-eng/learning-garden/pull/787#issuecomment-7973834262) · [Production orders](../factory/orders/willowbank-rehearsals/README.md) · [Bench](specs/709-a-bench-for-the-queue.md) · [Rhyme](specs/711-the-borrowed-rhyme.md) · [Lantern](specs/712-wicks-lantern.md)
+
 [Willowbank · Gazette, Loft and spelling helpers](https://github.com/anotherpanacea-eng/learning-garden/pull/786#issuecomment-7971338376) · [Encounter orders and studies](../factory/orders/willowbank-encounters/README.md) · [Lesson review](../factory/lesson-brief.md#try-to-break-the-lesson)
 
 [Willowbank · Grown-up atlas update](https://github.com/anotherpanacea-eng/learning-garden/pull/780#issuecomment-7963633878) · [Coverage decisions](../factory/out/investigate/world-coverage-verdicts.md) · [Feedback on common mistakes](../factory/out/wrong-player/README.md) · [Pip’s sliding scenery](specs/707-pips-sliding-scenery.md) · [Loft and mill release](https://github.com/anotherpanacea-eng/learning-garden/pull/784#issuecomment-7966797140)
