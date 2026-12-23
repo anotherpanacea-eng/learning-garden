@@ -55,6 +55,7 @@ def play(page, origin):
     step = loc('[data-step]')
     beat = loc('[data-beat]')
     fits(fold)
+    expect(beat).to_have_text('Press Step to start line one.')
     for word in ['Duck in a', 'bucket,', 'duck in a', 'hat,', 'quack went the']:
         step.tap()
         expect(loc('.br-feet [aria-current=step]')).to_have_text(word)
@@ -73,6 +74,7 @@ def play(page, origin):
 
     loc('[data-add]').filter(has_text='(rest)').tap()
     expect(loc('.br-feet li')).to_have_text(['1', '2', '3', '4'])
+    expect(beat).to_have_text('Press Step to start line one.')
     line.last.press('Enter')
     expect(line.last).to_be_focused()
     for action in ('earlier', 'double', 'remove'):
@@ -144,6 +146,7 @@ def play(page, origin):
     expect(beat).to_have_text('Line one · Beat 4 · hat, · End')
     loc('[data-rewind]').tap()
     expect(loc('.br-feet li')).to_have_text(['1', '2', '3', '4'])
+    expect(beat).to_have_text('Press Step to start line one.')
     leave(page)
     assert before == farm['get_farms'](page)
 
