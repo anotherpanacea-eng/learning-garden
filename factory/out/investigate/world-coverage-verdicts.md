@@ -184,7 +184,7 @@ Record means a new reference. Hold means the topic stays unmapped from this enco
 - `node scripts/build-learning-atlas.mjs --check`: 277 references across 157 topics.
 - `node test/grownup-atlas-checks.mjs`: passed with 277 references and 157 linked topics.
 - `node test/factory-f2f3-checks.mjs`: passed after the two pinned counts changed.
-- `node scripts/run-checks.mjs`: see the pull request.
-- `test/grownup-atlas-browser.py` was not run; it hangs in the cloud container, as on the first pass.
+- `node scripts/run-checks.mjs`: all checks passed (atlas, story packs, 406 source suites).
+- `python3 test/grownup-atlas-browser.py`: 497 checks passed across 82 declared routes. It needs Python Playwright and `CHROME_PATH`, and takes about 20 minutes in the cloud container.
 
 Marble Skill Taxonomy (v1) © Generative Spark, Inc. (Marble), pinned at `96a7933`. Database, graph and derived index: ODbL-1.0. Topic names and source-derived text: CC-BY-SA-4.0.
