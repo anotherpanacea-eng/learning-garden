@@ -11,7 +11,7 @@ import {enterSoundMessages,leaveSoundMessages} from '../dist/word-room-sounds-co
 const pw=await import(process.env.PLAYWRIGHT_MODULE||'playwright'),{chromium}=pw.chromium?pw:pw.default;
 const root=new URL('../dist/',import.meta.url),types={mjs:'text/javascript',js:'text/javascript',css:'text/css',html:'text/html',svg:'image/svg+xml',json:'application/json'};
 const server=createServer(async(req,res)=>{try{const path=decodeURIComponent(new URL(req.url,'http://localhost').pathname);if(path.includes('..'))throw Error();const data=await readFile(new URL('.'+(path==='/'?'/index.html':path),root));res.writeHead(200,{'Content-Type':types[(path==='/'?'/index.html':path).split('.').at(-1)]||'application/octet-stream'});res.end(data);}catch{res.writeHead(404);res.end();}});
-await new Promise(r=>server.listen(0,'127.0.0.1',r));const base='http://127.0.0.1:'+server.address().port+'/';
+await new Promise(r=>server.listen(0,'127.0.0.1',r));const base='http://127.0.0.1:'+server.address().port+'/library.html';
 const browser=await chromium.launch({headless:true,executablePath:process.env.CHROME_PATH||undefined});
 const out=process.env.WORD_TRAIL_ARTIFACTS||tmpdir()+'/word-trails-'+Date.now();mkdirSync(out,{recursive:true});
 let assertions=0;const errors=[],eq=(a,b,m)=>{assert.deepEqual(a,b,m);assertions++;},ok=(v,m)=>{assert.ok(v,m);assertions++;};
