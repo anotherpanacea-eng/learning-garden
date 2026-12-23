@@ -127,6 +127,7 @@ def play(page, origin):
     opening['choose'](page)
     farm['pick_farm'](page, 'Bee')
     visit(page, 'longer')
+    loc('summary').filter(has_text='Try another').tap()
     loc('[data-use="1"]').tap()
     expect(line).to_have_count(5)
     leave(page)
