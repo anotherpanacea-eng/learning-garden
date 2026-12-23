@@ -4,6 +4,7 @@ ACT_TWO_TEST_URL may point to an existing preview; otherwise serve dist on a fre
 local port. ACT_TWO_ARTIFACTS preserves traces, screenshots, downloads and failures.
 CHROME_PATH is optional; absent it, Playwright's managed Chromium is used.
 """
+from urllib.parse import urljoin
 import copy
 import functools
 import http.server
@@ -344,7 +345,7 @@ def finish_story(p, base, width):
 def main():
     fixtures = json.loads(subprocess.check_output(['node', '--input-type=module', '-e', fixture_source], cwd=ROOT, text=True))
     server = None
-    base = os.environ.get('ACT_TWO_TEST_URL')
+    base = (os.environ.get('ACT_TWO_TEST_URL') and urljoin(os.environ['ACT_TWO_TEST_URL'],'library.html'))
     if not base:
         class Quiet(http.server.SimpleHTTPRequestHandler):
             def log_message(self, *args):
@@ -353,7 +354,7 @@ def main():
             request_queue_size = 128
         server = PreviewServer(('127.0.0.1', 0), functools.partial(Quiet, directory=str(ROOT / 'dist')))
         threading.Thread(target=server.serve_forever, daemon=True).start()
-        base = f'http://127.0.0.1:{server.server_port}/'
+        base = f'http://127.0.0.1:{server.server_port}/library.html'
     with sync_playwright() as pw:
         launch = {'headless': True}
         if os.environ.get('CHROME_PATH'):

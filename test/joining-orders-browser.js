@@ -7,7 +7,7 @@ const assert=require('node:assert/strict'),path=require('node:path'),fs=require(
  const fresh=()=>{const s=initializeExplorerState(freshState());s.garden.welcomeFilmSeen=true;return s;};
  const pw=await import(process.env.PLAYWRIGHT_MODULE||'playwright'),{chromium}=pw.default||pw;
  const browser=await chromium.launch({headless:true,...(process.env.CHROME_PATH?{executablePath:process.env.CHROME_PATH}:{})});
- const origin=process.env.JOIN_TEST_URL||'http://127.0.0.1:8000/',artifacts=process.env.JOIN_ARTIFACTS,contexts=[],errors=[];let count=0;
+ const origin=new URL('library.html',process.env.JOIN_TEST_URL||'http://127.0.0.1:8000/').href,artifacts=process.env.JOIN_ARTIFACTS,contexts=[],errors=[];let count=0;
  const ok=(v,m)=>{assert.ok(v,m);count++;},eq=(a,b,m)=>{assert.deepEqual(a,b,m);count++;};
  if(artifacts)await fs.mkdir(artifacts,{recursive:true});
  async function setup(seed=fresh(),width=390,height=844,voices=true){

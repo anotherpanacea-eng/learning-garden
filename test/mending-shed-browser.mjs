@@ -5,7 +5,7 @@ import {freshState} from '../dist/core.mjs';
 import {initializeExplorerState} from '../dist/progress-transfer.mjs';
 import * as M from '../dist/mending-shed-core.mjs';
 const playwright=await import(process.env.PLAYWRIGHT_MODULE||'playwright'),{chromium}=playwright.chromium?playwright:playwright.default;
-const url=process.env.MENDING_TEST_URL;if(!url)throw new Error('Serve dist locally and set MENDING_TEST_URL.');
+const url=process.env.MENDING_TEST_URL&&new URL('library.html',process.env.MENDING_TEST_URL).href;if(!url)throw new Error('Serve dist locally and set MENDING_TEST_URL.');
 const out=process.env.MENDING_ARTIFACTS;if(out)mkdirSync(out,{recursive:true});
 let n=0;const ok=(x,m)=>{assert.ok(x,m);n++;},eq=(a,b,m)=>{assert.deepEqual(a,b,m);n++;};
 const browser=await chromium.launch({headless:true,executablePath:process.env.CHROME_PATH||undefined});

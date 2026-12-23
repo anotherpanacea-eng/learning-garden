@@ -3,11 +3,12 @@
 The app response gains only a closure reader for save-off/storage-failure checks.
 Set PRICE_TEST_URL for a local preview or the canonical hosted release.
 """
+from urllib.parse import urljoin
 import copy, json, os, subprocess
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 ROOT=Path(__file__).resolve().parents[1]
-BASE=os.environ.get('PRICE_TEST_URL','http://127.0.0.1:4194/')
+BASE=urljoin(os.environ.get('PRICE_TEST_URL','http://127.0.0.1:4194/'),'library.html')
 OUT=Path(os.environ.get('PRICE_ARTIFACTS','/tmp/slope-equation-browser'));OUT.mkdir(parents=True,exist_ok=True)
 fixtures=json.loads(subprocess.check_output(['node','--input-type=module','-e',"""
 import {freshState} from './dist/core.mjs';

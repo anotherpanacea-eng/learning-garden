@@ -1,4 +1,5 @@
 """Synthetic249 journeys. Reuse the exercised248 native browser helpers, no new harness."""
+from urllib.parse import urljoin
 import copy
 import functools
 import http.server
@@ -127,7 +128,7 @@ def inspect_reads(p, base, choice):
             h.return_from_host(p, chapter)
             h.offer(p, chapter)
         go(p, base, '#almanac/town');click(p, '[data-act-two-celebrate]')
-        p.wait_for_url('**/#almanac/celebration')
+        p.wait_for_url('**/library.html#almanac/celebration')
         p.locator('a[href="#almanac/flood-ledger"]').first.wait_for()
         ok(story(p)['acts']['II']['ended'] and len(story(p)['acts']['II']['contributions']) == 3, 'letter arrival can later earn own gathering through actual hosts')
         ok(story(p)['arrival'] == 'letter' and story(p)['arrivalChosen'] is True, 'real later work preserves inherited context')
@@ -150,7 +151,7 @@ def inspect_reads(p, base, choice):
 def main():
     fixtures = json.loads(subprocess.check_output(['node', '--input-type=module', '-e', FIXTURES], cwd=ROOT, text=True))
     server = None
-    base = os.environ.get('ARRIVAL_TEST_URL')
+    base = (os.environ.get('ARRIVAL_TEST_URL') and urljoin(os.environ['ARRIVAL_TEST_URL'],'library.html'))
     if not base:
         class Quiet(http.server.SimpleHTTPRequestHandler):
             def log_message(self, *args):
@@ -159,7 +160,7 @@ def main():
             request_queue_size = 128
         server = Preview(('127.0.0.1', 0), functools.partial(Quiet, directory=str(ROOT / 'dist')))
         threading.Thread(target=server.serve_forever, daemon=True).start()
-        base = f'http://127.0.0.1:{server.server_port}/'
+        base = f'http://127.0.0.1:{server.server_port}/library.html'
     with sync_playwright() as pw:
         launch = {'headless': True}
         if os.environ.get('CHROME_PATH'):

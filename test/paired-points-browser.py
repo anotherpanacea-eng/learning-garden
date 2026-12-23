@@ -3,6 +3,7 @@
 No app-module interception/tracing or ordinary speech stubs. Optional fault-only
 speech observer calls through to native speech and tests refusal, not audibility.
 """
+from urllib.parse import urljoin
 import copy
 import functools
 import http.server
@@ -91,7 +92,7 @@ def main():
             daemon_threads=True
         server=Server(('127.0.0.1',0),functools.partial(Quiet,directory=str(ROOT/'dist')))
         threading.Thread(target=server.serve_forever,daemon=True).start();base=f'http://127.0.0.1:{server.server_port}/'
-    base=base.rstrip('/')+'/'
+    base=urljoin(base.rstrip('/')+'/','library.html')
     with sync_playwright() as pw:
         chrome=os.environ.get('CHROME_PATH','/Applications/Google Chrome.app/Contents/MacOS/Google Chrome')
         browser=pw.chromium.launch(headless=True,executable_path=chrome,args=['--disable-quic'])

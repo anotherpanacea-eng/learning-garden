@@ -3,6 +3,7 @@
 The intercepted app response adds only a read-only session-state reader. Set
 PAIR_TEST_URL and PAIR_ARTIFACTS for the same test on local or hosted assets.
 """
+from urllib.parse import urljoin
 import copy
 import json
 import os
@@ -12,7 +13,7 @@ import subprocess
 from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
-BASE = os.environ.get('PAIR_TEST_URL', 'http://127.0.0.1:4196/').rstrip('/') + '/'
+BASE = urljoin(os.environ.get('PAIR_TEST_URL', 'http://127.0.0.1:4196/').rstrip('/') + '/','library.html')
 OUT = Path(os.environ.get('PAIR_ARTIFACTS', '/tmp/seed-pairs-browser'))
 OUT.mkdir(parents=True, exist_ok=True)
 ROUTE = '#numbers/seeds/pairs'

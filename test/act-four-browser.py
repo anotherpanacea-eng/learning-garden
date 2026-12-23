@@ -1,4 +1,5 @@
 """Spec352/366 actual-app journey, save lifecycle and responsive samples. Synthetic explorers only."""
+from urllib.parse import urljoin
 import sys
 sys.dont_write_bytecode = True
 import functools, http.server, json, os, subprocess, threading
@@ -124,13 +125,13 @@ def run(base,browser):
  eq(errors,[],'no page errors')
 
 if __name__=='__main__':
- server=None;base=os.environ.get('ACT_FOUR_TEST_URL')
+ server=None;base=(os.environ.get('ACT_FOUR_TEST_URL') and urljoin(os.environ['ACT_FOUR_TEST_URL'],'library.html'))
  if not base:
   class Server(http.server.ThreadingHTTPServer):request_queue_size=128
   class Handler(http.server.SimpleHTTPRequestHandler):
    protocol_version='HTTP/1.1'
    def log_message(self,*args):pass
-  server=Server(('127.0.0.1',0),functools.partial(Handler,directory=str(ROOT/'dist')));threading.Thread(target=server.serve_forever,daemon=True).start();base=f'http://127.0.0.1:{server.server_port}/'
+  server=Server(('127.0.0.1',0),functools.partial(Handler,directory=str(ROOT/'dist')));threading.Thread(target=server.serve_forever,daemon=True).start();base=f'http://127.0.0.1:{server.server_port}/library.html'
  try:
   with sync_playwright() as pw:
    browser=pw.chromium.launch(channel='chrome')

@@ -377,7 +377,7 @@ class Server(http.server.ThreadingHTTPServer):
 def main():
     server=Server(('127.0.0.1',0),functools.partial(Quiet,directory=str(ROOT/'dist')))
     threading.Thread(target=server.serve_forever,daemon=True).start()
-    base=f'http://127.0.0.1:{server.server_port}/'
+    base=f'http://127.0.0.1:{server.server_port}/library.html'
     print('Artifacts: '+str(OUT),flush=True)
     try:
         with sync_playwright() as pw:

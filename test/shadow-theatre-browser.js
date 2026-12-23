@@ -7,7 +7,7 @@ const assert=require('node:assert/strict'),fs=require('node:fs/promises'),path=r
  const {positions,initialShadow,changeShadow,shadowCaption,shadowHeading,shadowGeometry,shadowNarration,shadowAnnouncement}=await load('shadow-theatre-core.mjs');
  const fresh=()=>{const s=initializeExplorerState(freshState());s.garden.welcomeFilmSeen=true;startShow(s,'welcome');setSceneDialogue(s,'A synthetic welcome waits here.');chooseMessageCase(s,'post','basket');setMessageText(s,'post','original','Synthetic supplied-card discussion.');noteInstructionEntry(s,'post');editInstructionPlan(s,'post','add','fold');copyInstructionPlan(s,'post');return s;};
  const pw=await import(process.env.PLAYWRIGHT_MODULE||'playwright'),{chromium}=pw.default||pw,browser=await chromium.launch({headless:true,...(process.env.CHROME_PATH?{executablePath:process.env.CHROME_PATH}:{})});
- const origin=process.env.SHADOW_TEST_URL||'http://127.0.0.1:4212/',artifacts=process.env.SHADOW_ARTIFACTS,contexts=[],errors=[];let n=0;
+ const origin=new URL('library.html',process.env.SHADOW_TEST_URL||'http://127.0.0.1:4212/').href,artifacts=process.env.SHADOW_ARTIFACTS,contexts=[],errors=[];let n=0;
  const eq=(a,b,m)=>{assert.deepEqual(a,b,m);n++;},ok=(x,m)=>{assert.ok(x,m);n++;};
  if(artifacts)await fs.mkdir(artifacts,{recursive:true});
  async function setup(width,seed=fresh()){
