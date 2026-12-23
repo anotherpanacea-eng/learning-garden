@@ -65,7 +65,7 @@ def play(page, context, origin):
 
     tap(page, 'Offer potion')
     expect(invitation).to_be_hidden()
-    tap(page, 'Colour 3')
+    tap(page, 'Color 3')
     tap(page, 'Toy shop')
     farm['reload_farm'](page, 'Sunflower')
     expect(toy).to_be_hidden()
@@ -74,7 +74,7 @@ def play(page, context, origin):
     use(page, 1656, 552, 'Visit the first shop')
     parity['finish_building'](page, 3, 'Toy shop')
     # Walk away and return to the actual repaired business.
-    use(page, 264, 408, 'Talk to the neighbour')
+    use(page, 264, 408, 'Talk to the neighbor')
     tap(page, 'Close request')
     use(page, 1656, 552, 'Visit the first shop')
     expect(page.get_by_role('button', name='Paint it', exact=True)).to_be_visible()

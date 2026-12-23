@@ -265,7 +265,7 @@
     {
       "id": "ask-library",
       "text": "Real tooth? Ask at the Library.",
-      "line": "The librarian liked it so much she left another card."
+      "line": "The librarian liked it so much they left another card."
     },
     {
       "id": "lovely-stones",
@@ -292,7 +292,7 @@
       },
       {
         "on": "card",
-        "text": "The librarian: “And when I can’t tell from looking, I find out who knows.” She points at the museum card on the tray."
+        "text": "The librarian: “And when I can’t tell from looking, I find out who knows.” They point at the museum card on the tray."
       }
     ]
   }

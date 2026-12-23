@@ -37,7 +37,7 @@
   ],
   "sources": [
     "This is a real photograph of the Quai des Grands-Augustins, Paris: PH8646. Credit: CC0 Paris Musées / Musée Carnavalet - Histoire de Paris. The museum attributes it to Identité judiciaire.",
-    "The museum catalogue gives January 29, 1910 as its production date. That record does not establish the exact moment the photograph was taken. It is not another event on our date cards.",
+    "The museum catalog gives January 29, 1910 as its production date. That record does not establish the exact moment the photograph was taken. It is not another event on our date cards.",
     "The date cards are modern summaries based on Archives de Paris, La crue de 1910. They describe the highest mark at the Austerlitz gauge and the return to the riverbed. They cannot tell us the depth in this street or when every street dried.",
     "The photograph is unchanged. The bookstall, cat, guide and practice envelope are fictional game pictures and characters, outside the historical photograph."
   ],
@@ -106,12 +106,12 @@
   "practice": [
     {
       "id": "seal",
-      "question": "What colour is the seal on this envelope?",
+      "question": "What color is the seal on this envelope?",
       "answer": "photo",
       "reasons": {
         "photo": "The drawing shows a green seal. Point to it!",
-        "dates": "The arrival card gives a date, not the seal’s colour.",
-        "neither": "The green seal is visible in the drawing, so we can tell its colour."
+        "dates": "The arrival card gives a date, not the seal’s color.",
+        "neither": "The green seal is visible in the drawing, so we can tell its color."
       }
     },
     {
@@ -126,12 +126,12 @@
     },
     {
       "id": "colour",
-      "question": "What is the sender’s favourite colour?",
+      "question": "What is the sender’s favorite color?",
       "answer": "neither",
       "reasons": {
-        "photo": "A green seal does not tell us the sender’s favourite colour.",
-        "dates": "An arrival date tells us when the envelope arrived, not the sender’s favourite colour.",
-        "neither": "Neither the drawing nor the arrival card tells us the sender’s favourite colour."
+        "photo": "A green seal does not tell us the sender’s favorite color.",
+        "dates": "An arrival date tells us when the envelope arrived, not the sender’s favorite color.",
+        "neither": "Neither the drawing nor the arrival card tells us the sender’s favorite color."
       }
     }
   ],

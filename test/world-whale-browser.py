@@ -186,7 +186,7 @@ def visit(page, origin):
     expect(page.locator('#potion-bag')).to_be_visible()
     assert walk['position'](page) == here
     assert farm['get_farms'](page) == before
-    use(page, 264, 408, 'Talk to the neighbour')
+    use(page, 264, 408, 'Talk to the neighbor')
     valley['parity']['finish_building'](page, 3)
     wearing(wand, hat)
 

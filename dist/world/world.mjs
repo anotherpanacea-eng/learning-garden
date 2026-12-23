@@ -228,7 +228,7 @@ const folk = SITES.map(site => {
   const [x, y] = centre(home);
   return {site, home, x, y, tx: x, ty: y, wait: 1 + Math.random() * 3, facing: 1, heart: 0, walkT: 0};
 });
-const folkEls = folk.map(f => spot(`folk-${f.site.id}`, 'Neighbour', () => {
+const folkEls = folk.map(f => spot(`folk-${f.site.id}`, 'Neighbor', () => {
   if (town.repaired[f.site.id]) { f.heart = 1.6; say(f.site.who, cheer(f.site)); sfx.yay(); }
   else tapSite(f.site);
 }));
@@ -505,8 +505,8 @@ function paint(site, again) {
   const shop = site.kind === 'shop';
   openPanel(`
     <div class="big">${site.who}</div>
-    <h2>${again ? 'Paint it a new colour?' : 'It’s mended! What colour should it be?'}</h2>
-    <div class="row">${COLOURS.map((c, i) => `<button type="button" class="btn swatch" id="colour-${i}" style="background:${c}" aria-label="Colour ${i + 1}"></button>`).join('')}</div>`, again ? undefined : false);
+    <h2>${again ? 'Paint it a new color?' : 'It’s mended! What color should it be?'}</h2>
+    <div class="row">${COLOURS.map((c, i) => `<button type="button" class="btn swatch" id="colour-${i}" style="background:${c}" aria-label="Color ${i + 1}"></button>`).join('')}</div>`, again ? undefined : false);
   COLOURS.forEach((c, i) => $(`colour-${i}`).onclick = () => {
     sfx.drop();
     // A new shop is saved as mended only once its business is chosen too, so

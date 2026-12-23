@@ -191,7 +191,7 @@ def main():
                 if page.locator('#mute-world').get_attribute('aria-pressed') == 'false':
                     page.locator('#mute-world').tap()
                 expect(page.locator('#mute-world')).to_have_attribute('aria-pressed', 'true')
-                farm['reach'](page, 264, 408, 'Talk to the neighbour')
+                farm['reach'](page, 264, 408, 'Talk to the neighbor')
                 page.locator('#pip-jug').tap()
                 plan(page)
                 page.context.set_offline(True)

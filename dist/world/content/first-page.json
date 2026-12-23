@@ -17,7 +17,7 @@
     },
     "lines": [
       "You’d come from the city to a little farm above Willowbank. That night floodwater covered the dragons’ last dry roost on the island.",
-      "They ran through town in a fright. “The dragons knocked our barn down!” cried a neighbour.",
+      "They ran through town in a fright. “The dragons knocked our barn down!” cried a neighbor.",
       "Ember, their tiny cousin from the café, went out into the rain and hummed until they settled."
     ]
   },
@@ -74,7 +74,7 @@
   "supper": {
     "title": "Welcome-back supper",
     "caption": "Willowbank · The café",
-    "alt": "Six little tables in the café. The lights come on as the neighbours eat.",
+    "alt": "Six little tables in the café. The lights come on as the neighbors eat.",
     "lines": [
       "“Six tables,” says Pip. “I can count them.”",
       "“Good,” says Dot. “You can stop eating off them.”",
@@ -82,7 +82,7 @@
     ]
   },
   "feast": {
-    "title": "Welcome back, neighbours!",
+    "title": "Welcome back, neighbors!",
     "caption": "Six tables served · The café",
     "alt": "All six tables are full and lit. Little Ember sleeps by the supper tables.",
     "lines": [
@@ -153,7 +153,7 @@
   "keep": "Keep it safe",
   "read": "Read the old map",
   "leftBehind": "“There’s a parcel by the flowerpot,” says Pip. “I think you ought to see it.”",
-  "afterSix": "At the café, the neighbours are eating their supper.",
+  "afterSix": "At the café, the neighbors are eating their supper.",
   "morning": "Morning at the farm",
   "uncover": "Read the label",
   "serve": "Serve supper",
@@ -171,7 +171,7 @@
     "memory": "Pip remembers · Before supper",
     "caption": "Choose a place to knock.",
     "alt": "Six places on a winding street. The little red seals show where Pip has asked.",
-    "prompt": "Pip tucks the label under his paw. One of these neighbours might know who it belongs to.",
+    "prompt": "Pip tucks the label under his paw. One of these neighbors might know who it belongs to.",
     "address": [
       "To the Keeper of the Ways",
       "Willowbank, by Willow Brook"

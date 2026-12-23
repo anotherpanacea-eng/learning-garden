@@ -20,7 +20,7 @@ VAR act_6_ended = false
 }
 
 === act_3 ===
-History shelves stay clearly labelled apart from Willowbank tales — bring your questions whenever the town disagrees! #speaker:lucie #line:a36.paris.act3_1
+History shelves stay clearly labeled apart from Willowbank tales — bring your questions whenever the town disagrees! #speaker:lucie #line:a36.paris.act3_1
 -> END
 
 === act_4 ===

@@ -813,7 +813,9 @@ export function attachCounter(round, farms, refresh, audio, openBirthday) {
     game.source = null;
     game.fuller = result === 'uneven' ? plates.map(n => n === most) : [];
     if (result === 'served') game.done[game.card] = plates;
-    say(result === 'served' ? pack.served : card[result] ?? c[result], result);
+    // Name the plates to compare: the first fullest and the first emptiest, both on the player's own table.
+    const where = {most: plates.indexOf(most) + 1, least: plates.indexOf(Math.min(...plates)) + 1};
+    say(result === 'served' ? pack.served : words(card[result] ?? c[result], where), result);
     audio.playSound(result === 'served' ? 830 : 380, result === 'served' ? 990 : 140, .35);
     if (result === 'served') (game.card ? bakeButton : laterButton).focus();
   }
@@ -1163,7 +1165,7 @@ export function attachCounter(round, farms, refresh, audio, openBirthday) {
     } catch {
       if (!dialog.open || request !== visit) return;
       clear();
-      away.textContent = 'The neighbours are out. Try again soon.';
+      away.textContent = 'The neighbors are out. Try again soon.';
     }
   }
   return {open, close};

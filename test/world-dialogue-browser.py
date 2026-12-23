@@ -53,7 +53,7 @@ def check_responsive_and_dialogue(browser, origin):
         page.on('pageerror', lambda err: errors.append(str(err)))
         page.goto(origin + '/world/')
         walking['start_visit'](page)
-        reach(page, 264, 408, 'Talk to the neighbour')
+        reach(page, 264, 408, 'Talk to the neighbor')
         expect(page.locator('#barn-request')).to_be_visible()
         expect(page.locator('#barn-pictures')).to_be_visible()
         talk = page.locator('#barn-talk')
@@ -81,7 +81,7 @@ def check_responsive_and_dialogue(browser, origin):
     l_page.on('pageerror', lambda err: l_errors.append(str(err)))
     l_page.goto(origin + '/world/')
     walking['start_visit'](l_page)
-    reach(l_page, 264, 408, 'Talk to the neighbour')
+    reach(l_page, 264, 408, 'Talk to the neighbor')
     expect(l_page.locator('#barn-request')).to_be_visible()
     l_page.locator('#barn-talk').focus()
     l_page.keyboard.press('Enter')
@@ -199,7 +199,7 @@ def check_branches_cutscene_and_repaint(browser, origin):
         }""")
 
     # Open barn dialog and verify resolved display speaker ('Farmer'), keyboard-only progression, Escape, Mute, and Branch B.
-    reach(page, 264, 408, 'Talk to the neighbour')
+    reach(page, 264, 408, 'Talk to the neighbor')
     expect(page.locator('#barn-request')).to_be_visible()
     saved_before = read_saved_farms()
     assert '"progress"' in saved_before, f'Expected kept farm record in IndexedDB: {saved_before}'
@@ -260,9 +260,9 @@ def check_branches_cutscene_and_repaint(browser, origin):
     # Close request, brew potion, deliver barn -> cutscene plays; Skip cancels and focuses #close-request.
     page.locator('#close-request').click()
     brew_barn_potion(page)
-    reach(page, 264, 408, 'Talk to the neighbour')
+    reach(page, 264, 408, 'Talk to the neighbor')
     page.locator('#deliver-potion').click()
-    page.get_by_role('button', name='Colour 1', exact=True).click()
+    page.get_by_role('button', name='Color 1', exact=True).click()
     page.locator('#finish-repair').click()
     expect(page.locator('#barn-result')).to_contain_text('The barn is mended!')
     expect(page.locator('#cutscene-strip')).to_be_visible()
@@ -283,14 +283,14 @@ def check_branches_cutscene_and_repaint(browser, origin):
 
     # Repaint MUST NOT replay barn-mended cutscene.
     page.locator('#repaint-site').click()
-    page.get_by_role('button', name='Colour 2', exact=True).click()
+    page.get_by_role('button', name='Color 2', exact=True).click()
     page.locator('#finish-repair').click()
-    expect(page.locator('#barn-result')).to_contain_text('The new colour is ready!')
+    expect(page.locator('#barn-result')).to_contain_text('The new color is ready!')
     expect(page.locator('#cutscene-strip')).to_be_hidden()
 
     # Revisit already-mended barn MUST NOT replay cutscene, and #barn-talk plays mended branch.
     page.locator('#close-request').click()
-    reach(page, 264, 408, 'Talk to the neighbour')
+    reach(page, 264, 408, 'Talk to the neighbor')
     expect(page.locator('#cutscene-strip')).to_be_hidden()
     page.locator('#barn-talk').click()
     expect(page.locator('#dialogue-text')).to_contain_text('holds tight in the wind')
@@ -315,9 +315,9 @@ def check_reduced_motion_and_offline(browser, origin):
     page.goto(origin + '/world/')
     walking['start_visit'](page)
     brew_barn_potion(page)
-    reach(page, 264, 408, 'Talk to the neighbour')
+    reach(page, 264, 408, 'Talk to the neighbor')
     page.locator('#deliver-potion').click()
-    page.get_by_role('button', name='Colour 1', exact=True).click()
+    page.get_by_role('button', name='Color 1', exact=True).click()
     # Held Enter on Finish Repair must NOT skip the one-time reduced-motion thank-you line before key release!
     page.locator('#finish-repair').focus()
     page.keyboard.down('Enter')
@@ -368,7 +368,7 @@ def check_reduced_motion_and_offline(browser, origin):
     sw_ctx.set_offline(True)
     sw_page.reload()
     walking['start_visit'](sw_page)
-    reach(sw_page, 264, 408, 'Talk to the neighbour')
+    reach(sw_page, 264, 408, 'Talk to the neighbor')
     sw_page.locator('#barn-talk').click()
     expect(sw_page.locator('#dialogue-text')).to_contain_text('Can you help mend my barn roof')
     assert not sw_errors, sw_errors

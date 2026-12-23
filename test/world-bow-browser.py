@@ -87,7 +87,7 @@ def play(page, context, origin):
 
     # 3. Moon ('4'): six reds with red bow -> Bramble offers her strip (reach === null)
     dlg = open_gate_bow(page)
-    expect(page.locator('#bow-status')).to_contain_text('Try my strip. It has every colour.')
+    expect(page.locator('#bow-status')).to_contain_text('Try my strip. It has every color.')
     close_gate(page)
 
     # 4. Frog ('3'): red, blue x4 -> slide all 8 steps (all the way round explanation), slide 3 times, lend, verify Slide disabled & focus safe, Ask for it back -> exact restoration
@@ -158,7 +158,7 @@ def play(page, context, origin):
     # Verify tie choices scroll into visible bounds on short landscape (568x320)
     page.set_viewport_size({'width': 568, 'height': 320})
     page.locator('#bow-tie').tap()
-    expect(page.locator('#bow-status')).to_contain_text('Which colour shows?')
+    expect(page.locator('#bow-status')).to_contain_text('Which color shows?')
     in_bounds = page.evaluate('''() => {
       const d = document.getElementById("bow-dialog").getBoundingClientRect();
       const a = document.activeElement.getBoundingClientRect();
