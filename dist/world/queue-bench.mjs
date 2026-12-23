@@ -205,10 +205,22 @@ function mount(root, prefs, books) {
     const id = event.target.closest('button')?.dataset.qb;
     if (!id) return;
     if (id === 'print') {
-      const sheetCopy = body.querySelector('.qb-sheet').cloneNode(true);
-      sheetCopy.classList.add('qb-print');
-      document.body.append(sheetCopy);
-      try { window.print(); } finally { sheetCopy.remove(); }
+      // A tablet can return from print() before capturing the page.
+      // The worksheet is blank and identical on every request.
+      if (!document.querySelector('body > .qb-print')) {
+        const dialog = body.closest('dialog');
+        const copy = body.querySelector('.qb-sheet').cloneNode(true);
+        copy.classList.add('qb-print');
+        document.body.append(copy);
+        function clearSheet() {
+          copy.remove();
+          window.removeEventListener('afterprint', clearSheet);
+          dialog.removeEventListener('close', clearSheet);
+        }
+        window.addEventListener('afterprint', clearSheet);
+        dialog.addEventListener('close', clearSheet);
+      }
+      window.print();
       return;
     }
     if (id === 'paper' || id === 'help') {

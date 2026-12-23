@@ -93,17 +93,21 @@ def bench(page):
     fit(fold)
     expect(fold.get_by_role('heading', name='A bench for the queue')).to_be_in_viewport()
     expect(fold).to_contain_text('For the carter, I would')
-    page.evaluate("""() => window.print = () => {
-      window.sheet = document.querySelector('body > .qb-print').cloneNode(true);
-    }""")
+    # Some print dialogs return before the browser captures the worksheet.
+    page.evaluate('() => {window.print = () => {window.printRequested = true}}')
     key(fold, 'print')
-    expect(page.locator('body > .qb-print')).to_have_count(0)
-    page.evaluate('() => document.body.append(window.sheet)')
+    assert page.evaluate('window.printRequested')
+    sheet = page.locator('body > .qb-print')
+    expect(sheet).to_have_count(1)
+    expect(sheet).to_be_hidden()
     page.emulate_media(media='print')
-    expect(page.locator('body > .qb-print')).to_be_visible()
+    expect(sheet).to_be_visible()
     expect(page.locator('#act-four')).to_be_hidden()
     page.emulate_media(media='screen')
-    page.evaluate('() => window.sheet.remove()')
+    page.evaluate("window.dispatchEvent(new Event('afterprint'))")
+    expect(sheet).to_have_count(0)
+    key(fold, 'print', 'print')
+    expect(sheet).to_have_count(1)
     key(fold, 'close')
     expect(fold).to_contain_text('For the hall manager')
     key(fold, 'recopy')
@@ -113,6 +117,7 @@ def bench(page):
     expect(page.locator('#a4-plan-wall')).to_have_attribute('aria-pressed', 'true')
     assert page.locator('#a4-meeting').inner_text() == meeting
     page.locator('#a4-close').tap()
+    expect(sheet).to_have_count(0)
     first['back_to_path'](page)
 
 
