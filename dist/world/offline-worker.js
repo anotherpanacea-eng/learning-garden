@@ -1,6 +1,6 @@
 /* Generated for dist/world by scripts/build-world-offline.mjs. */
 const generation = {
-  "fingerprint": "d0f0b5b57aa8f799726cf58cdcf5288db7dfabf9032cdbfb8557a8a7b6c40fc7",
+  "fingerprint": "7bb5f4dc00d85ecf96c2954413b529b30d3ced3cd592c2d3f415368bb4b5d516",
   "assets": [
     [
       "../act-two-content.mjs",
@@ -1308,7 +1308,7 @@ const generation = {
     ],
     [
       "queue-bench-core.mjs",
-      "58aebcfbb7f8a9fbf245f0e0db033f97675e31e4254e24046ad9ed1c483476f8"
+      "6c634c577dd1aa58249e979b96c54cc2092e5b28dd9b5de6009662dfe4231fbf"
     ],
     [
       "queue-bench.css",
@@ -1316,7 +1316,7 @@ const generation = {
     ],
     [
       "queue-bench.mjs",
-      "79bdd480b7de003cb2ce20cee422810cbb3d49ac7837b925641e3b67a8f33333"
+      "f9c3368fc14eaedc4520a79a6946f6ad5496a8bcbaba142abdd5c7940d648617"
     ],
     [
       "reed-core.mjs",

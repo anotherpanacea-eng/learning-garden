@@ -43,6 +43,11 @@ def bench(page):
     key(fold, 'change')
     draft = fold.locator('.qb-pair .qb-note').first
     expect(draft).to_contain_text('Put the bench by the door queue because the line is long and slow.')
+    key(fold, 'revision')
+    expect(fold.get_by_role('status')).to_have_text(
+        'The revision still matches the draft word for word. Change a tile for the carter first.')
+    expect(fold.locator('[data-qb=revision]')).to_have_attribute('aria-pressed', 'false')
+    expect(fold).not_to_contain_text('For the hall manager')
     key(fold, 'ready', 'plan', 'card-draft')
     expect(fold.get_by_role('status')).to_contain_text('sketch')
     key(fold, 'card-plan', 'revision', 'card-revision', 'draft', 'card-draft')
@@ -57,14 +62,16 @@ def bench(page):
     expect(fold.locator('[data-qb=slot-what]')).to_have_text('beside the stage')
     expect(fold.locator('[data-qb=slot-why]')).to_have_text('Reason')
     key(fold, 'there', 'slot-why')
-    expect(fold.locator('.qb-reply')).to_have_text('The queue is by the door. What about the queue helps the visitor?')
+    expect(fold.locator('.qb-reply')).to_have_text('The queue is by the door. That says where the queue is. '
+                                                   'Which reason tile says how the bench helps the visitor?')
     key(fold, 'watch', 'slot-why', 'read')
     expect(fold.locator('.qb-hall')).to_have_count(0)
     note = 'Put the bench beside the stage because you can see when the line moves.'
     expect(draft).to_have_text(note)
     fit(fold)
     key(fold, 'edit', 'change', 'clear', 'slot-why', 'path', 'slot-what')
-    expect(fold.locator('.qb-reply')).to_have_text('Can the barrow get through with the bench there?')
+    expect(fold.locator('.qb-reply')).to_have_text('A bench in the middle path blocks the barrow’s way. '
+                                                   'Which place tile keeps the bench out of the path?')
     expect(fold.locator('.qb-hall')).to_have_accessible_name('Door queue on the left, stage on the right. A wide barrow faces the narrow middle path. Bench in the middle path.')
     key(fold, 'queue', 'slot-what', 'stage')
     reading.select_option('short')
@@ -85,7 +92,9 @@ def bench(page):
     key(fold, 'slot-what', 'read')
     expect(draft).to_contain_text(note)
     expect(fold.locator('.qb-pair .qb-note').last).to_contain_text('beside the stage because it keeps the middle path clear.')
-    key(fold, 'revision', 'first', 'queue', 'slot-what', 'change')
+    key(fold, 'revision')
+    expect(fold.get_by_role('status')).to_contain_text('the barrow rolls through')
+    key(fold, 'first', 'queue', 'slot-what', 'change')
     expect(draft).to_contain_text(note)
     expect(fold.locator('[data-qb=slot-why]')).to_have_text('it keeps the middle path clear')
     expect(fold.locator('[data-qb=revision]')).to_have_attribute('aria-pressed', 'true')
@@ -128,9 +137,14 @@ def books(page):
     page.keyboard.press('Space')
     key(fold, 'dragon', 'slot-why')
     expect(fold.locator('.qb-reply')).to_contain_text('Which book')
-    key(fold, 'quick', 'slot-why', 'change', 'novel', 'slot-what')
+    key(fold, 'quick', 'slot-why')
+    expect(fold.locator('.qb-reply')).to_have_text(
+        'Each poem is quick to finish, so the performer can read one before the next scene.')
+    key(fold, 'change', 'novel', 'slot-what')
     expect(fold.locator('.qb-reply')).to_contain_text('Which book')
-    key(fold, 'long', 'slot-why', 'read')
+    key(fold, 'long', 'slot-why')
+    expect(fold.locator('.qb-reply')).to_have_text('One very long story fills the whole evening.')
+    key(fold, 'read')
     expect(fold.locator('.qb-pair p')).to_have_text([
         'I recommend a book of short poems because each poem is quick to finish.',
         'I recommend a long adventure novel because it is very long.'])

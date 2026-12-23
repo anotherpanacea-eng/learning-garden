@@ -1,4 +1,4 @@
-import {revision, benchReply, bookReply} from './queue-bench-core.mjs';
+import {revision, benchReply, bookReply, giveReply} from './queue-bench-core.mjs';
 
 // All words on the slips are printed. Only tile ids move.
 const words = {
@@ -275,8 +275,9 @@ function mount(root, prefs, books) {
       return draw(sheet ? 'edit' : 'read');
     }
     if (id === 'draft' || id === 'revision') {
-      given = id;
-      return draw(id, 'The hall manager takes the ' + given + '.');
+      const {taken, text} = giveReply(id, copy.draft, copy.edit);
+      given = taken ? id : null;
+      return draw(id, text);
     }
     if (id.startsWith('slot-')) {
       const key = id.slice(5), hand = hands[page];
