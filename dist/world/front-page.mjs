@@ -1,4 +1,4 @@
-import {stories, edition, twoWeeks, seeds, tray, shelf} from './front-page-core.mjs';
+import {stories, edition, twoWeeks, seeds, tray, shelf, frontKind, compareFronts} from './front-page-core.mjs';
 
 function add(parent, tag, text = '', style = '') {
   const item = document.createElement(tag);
@@ -39,6 +39,18 @@ function ask(parent, title, options, answer) {
   return group;
 }
 
+// Come back to a prediction once the run shows the answer. A miss is named, never marked wrong.
+function settle(group, key, outcome, words) {
+  let line = group.querySelector('.fp-verdict');
+  if (!line) line = add(group, 'p', '', 'fp-verdict');
+  for (const btn of group.querySelectorAll('[data-answer]')) {
+    if (btn.dataset.answer === key && outcome) btn.dataset.outcome = outcome;
+    else delete btn.dataset.outcome;
+  }
+  line.textContent = words;
+  line.hidden = !words;
+}
+
 function reading(root, prefs) {
   root.classList.add('fp');
   const select = add(add(root, 'label', 'Reading '), 'select');
@@ -57,18 +69,35 @@ function reading(root, prefs) {
 }
 
 function ready(pane, prompt) {
-  prompt(pane, 'Find the input and output.', 'Bobbin sorts seed cards by hand. Try a reader that sorts them by printed marks.',
-    '“I’ve still got ink on my paws,” says Bobbin. “Can this reader sort my cards for me?”');
   const steps = [0,1,2].map(() => add(pane, 'div'));
   const [first, rules, last] = steps;
+  prompt(first, 'Find the input and output.',
+    'Bobbin sorts seed cards by hand. Try a reader that sorts them by printed marks. Tap what goes in, then where it lands.',
+    '“I’ve still got ink on my paws,” says Bobbin. “Can this reader sort my cards for me?”');
   add(first, 'p', 'By hand · Bobbin sees a star and puts the card on the left.');
-  add(first, 'p', 'Card reader · What goes in? What comes out?');
+  add(first, 'p', 'Card reader · Tap what goes in. Then tap where it comes out.');
   const machine = add(first, 'div', '', 'fp-machine');
-  const input = button(machine, '★ Card', () => explain('Input · The card goes in. The reader scans the star.'));
+  const found = new Set();
+  function tile(label, role, line) {
+    const spot = add(machine, 'div', '', 'fp-tile');
+    const btn = button(spot, label, () => {
+      found.add(role);
+      tag.hidden = false;
+      explain(line + (found.size === 2 ? ' The card is the input. The left tray is the output.' :
+        role === 'Input' ? ' Now tap where it comes out.' : ' Now tap what goes in.'));
+    });
+    const tag = add(spot, 'small', role);
+    tag.hidden = true;
+    return btn;
+  }
+  const input = tile('★ Card', 'Input', 'Input · The card goes in. The reader scans the star.');
   add(machine, 'strong', '→ Reader →');
-  button(machine, 'Left tray', () => explain('Output · The reader sends the card to the left tray.'));
+  tile('Left tray', 'Output', 'Output · The reader sends the card to the left tray.');
   const explain = note(first);
 
+  prompt(rules, 'Follow the reader’s rules in order.',
+    'The reader reads its rules from the top and stops at the first match. Scan four cards, then swap the first two lines.',
+    '“Stars go on the left, even with a stripe,” says Bobbin. “Will the reader do it my way?”');
   add(rules, 'p', 'Read down. Stop at the first match.');
   const list = add(rules, 'ol', '', 'fp-slip');
   const log = add(rules, 'div');
@@ -105,6 +134,9 @@ function ready(pane, prompt) {
   const report = note(rules);
   start();
 
+  prompt(last, 'Read the scan log.',
+    'The reader writes a line for every card it scans. What can that line tell us, and what can’t it?',
+    '“It wrote something down about card 3,” says Bobbin. “Does it know why I starred it?”');
   add(last, 'p', 'Scan log · Card 3 · star · left', 'fp-slip');
   ask(last, 'What can the log tell us?', {why: 'Why Bobbin starred it', where: 'Which tray card 3 went to', both: 'Both'},
     key => answer((key === 'where' ? 'Yes, the left tray. ' : 'Look at the three things the reader wrote down. ') +
@@ -172,7 +204,7 @@ function bramble(pane, prompt) {
   prompt(pane, 'Can Bramble see both sides of the flood story?',
     'The Gazette prints both explanations of the flood. Try its new board for Bramble. Does it show her both sides all week?',
     '“Stories you’ll like,” says the board. “I’d like to see what the librarian said,” says Bramble.');
-  let day = 1, storm = true, sawPile = false, guess;
+  let day = 1, storm = true, sawPile = false, guess, guessed;
   function checkGuess() {
     if (!sawPile) {
       say('Turn the board over. Is her story still in print?');
@@ -196,8 +228,12 @@ function bramble(pane, prompt) {
   });
   const prediction = ask(pane, 'Predict the day 3 front', {
     both: 'Both sides', storm: 'Only storm stories', worse: 'Only the librarian’s side',
-  }, () => { next.hidden = false; });
+  }, key => {
+    guessed = key;
+    next.hidden = false;
+  });
   prediction.hidden = true;
+  prediction.classList.add('fp-predict');
   const next = button(pane, 'Next day', () => {
     day++;
     const side = storm ? 'S' : 'W';
@@ -211,7 +247,14 @@ function bramble(pane, prompt) {
     if (storm) {
       missing.hidden = false;
       missing.querySelector('button').focus();
-      say('Compare the front with your prediction. Turn the board over to check the pile.');
+      const shown = frontKind(edition('S', day).front);
+      const words = {
+        storm: 'You predicted only storm stories, and that’s the day 3 front.',
+        both: 'You predicted both sides. By day 3 the storm stories have pushed the librarian’s story off the front.',
+        worse: 'You predicted only the librarian’s side. The front filled with storm stories, the side Bramble opened.',
+      }[guessed];
+      settle(prediction, guessed, guessed === shown ? 'held' : 'missed', words);
+      say(words + ' Where did the librarian’s story go? Turn the board over to check the pile.');
     } else {
       reverse.hidden = false;
       reverse.focus();
@@ -236,8 +279,9 @@ function bramble(pane, prompt) {
   const say = note(pane);
   const reverse = button(pane, 'Try the librarian first', () => {
     day = 1;
-    guess = null;
+    guess = guessed = null;
     sawPile = false;
+    settle(prediction, null, null, '');
     storm = !storm;
     reverse.textContent = storm ? 'Try the librarian first' : 'Try the miller first again';
     paint(edition(storm ? 'S' : 'W', day), 'Day 1');
@@ -276,14 +320,31 @@ function pair(pane, prompt) {
   paints.forEach(paint => paint(edition('S', 1), false));
   const prediction = ask(pane, 'Predict the two fronts on day 5', {
     same: 'Same', different: 'Different', unknown: 'Can’t tell',
-  }, () => { run.hidden = false; });
+  }, key => {
+    guessed = key;
+    run.hidden = false;
+  });
+  prediction.classList.add('fp-predict');
+  let guessed;
   function play(swap) {
-    twoWeeks(swap).forEach((page, i) => paints[i](page, swap === ['baker','keeper'][i]));
+    const pages = twoWeeks(swap);
+    pages.forEach((page, i) => paints[i](page, swap === ['baker','keeper'][i]));
     first.hidden = true;
     for (const btn of cause.querySelectorAll('button')) btn.setAttribute('aria-pressed', 'false');
     cause.hidden = !swap;
-    say(swap ? 'Now compare the fronts. Only one reader changed the first opening.' :
-      'Check the day 5 fronts. What if just one reader opens the librarian’s story first?');
+    const shown = compareFronts(pages);
+    if (!swap) {
+      const words = {
+        same: 'You predicted the same fronts, and they match. Different reasons, the same three storm stories.',
+        different: 'You predicted different fronts. They match: the same three storm stories, even with different reasons.',
+        unknown: 'You weren’t sure. The fronts match: the same three storm stories, even with different reasons.',
+      }[guessed];
+      settle(prediction, guessed, guessed === 'unknown' ? 'open' : guessed === shown ? 'held' : 'missed', words);
+      say(words + ' What if just one reader opens the librarian’s story first?');
+    } else {
+      say((guessed === 'different' ? 'Now the fronts are different, as you predicted, but only after one opening changed.' :
+        'Now compare the fronts.') + ' Only one reader changed the first opening.');
+    }
     row.scrollIntoView({block: 'start'});
   }
   const run = button(pane, 'Run both weeks', () => {
