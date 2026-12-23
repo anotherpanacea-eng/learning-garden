@@ -1,6 +1,6 @@
 /* Generated for dist/world by scripts/build-world-offline.mjs. */
 const generation = {
-  "fingerprint": "d0f0b5b57aa8f799726cf58cdcf5288db7dfabf9032cdbfb8557a8a7b6c40fc7",
+  "fingerprint": "f709f7eb8455da49756e587d883999b153cc085b27ff36702eaa622d7faf3502",
   "assets": [
     [
       "../act-two-content.mjs",
@@ -348,7 +348,7 @@ const generation = {
     ],
     [
       "borrowed-rhyme.mjs",
-      "ec15fb9cda2ff1618d1afb69763eed6e6e070796ddfeecc8f1c48aff9da80a2d"
+      "30e4d06116987365f16926c01d4c6772e87e1bd6a83b8ad59ad67447506b4247"
     ],
     [
       "bow-core.mjs",
@@ -964,7 +964,7 @@ const generation = {
     ],
     [
       "lantern-plan-core.mjs",
-      "ef182265f331881a8536b60d01fe5f2f1ebae97e184f97f6c8c40ff3628c2bbe"
+      "49d5faa2d9406d4394cd8891c4f8c0e0e21f1c602a99e65a8dce8411368974c2"
     ],
     [
       "lantern-plan.css",
