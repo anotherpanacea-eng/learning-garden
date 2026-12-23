@@ -26,7 +26,7 @@ function ruleText(feature) {
 function table() {
   return `<table id="owl-grid" hidden>
     <caption>Bobbin’s planting plan</caption>
-    <thead><tr><th>Seed</th><th>Colour</th><th>Water</th><th>Pod</th><th>Bed</th></tr></thead>
+    <thead><tr><th>Seed</th><th>Color</th><th>Water</th><th>Pod</th><th>Bed</th></tr></thead>
     <tbody>${packets.map(p => `<tr><th scope="row">${p.name}</th><td>${p.colour}</td><td>${p.water}</td><td>${p.shape}</td><td>${p.bed}</td></tr>`).join('')}</tbody>
     <tfoot><tr><td colspan="5">${['dry', 'wet'].map(tag => {
       const n = packets.filter(packet => packet.water === tag).length;
@@ -128,7 +128,7 @@ export function attachSeedOwl(round, farms, audio) {
       el('result').scrollIntoView({block: 'nearest'});
     };
     const help = {
-      hint: 'Look at the apple and the red beans. They share a colour. Do they need the same bed?',
+      hint: 'Look at the apple and the red beans. They share a color. Do they need the same bed?',
       demo: `Bobbin’s spare slate · “My ${spare.name} have a round pod and a wet tag. I choose water. ${ruleText('water')} The gears send them to the ${sortPacket(spare, 'water')}.”`,
       how: 'A shop computer can read a tag, follow a rule, then print a label. A plain stamp makes the same mark every time. Some computers learn from examples and guess what is likely. This pretend owl follows the exact steps you pick.',
     };

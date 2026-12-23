@@ -23,12 +23,16 @@ Otter has three marks to Barn's one and reaches the same level. That is the coun
 
 ## Feedback
 
-After each pour, both levels stay shown with a level line or a gap between them, read against the twelfths scale. The text states facts, for example "Barn stops at 6 of 12. Otter stops at 6 of 12. Level." When a prediction differs, the text adds a reason specific to the pair:
+After each pour, both levels stay shown with a level line or a gap between them, read against the twelfths scale. The text states facts, for example "Barn stops at 6 of 12. Otter stops at 6 of 12. Level." When a prediction differs, the text adds a reason specific to the pair and to the guess. Each reason opens with a sentence aimed at the idea behind that guess, then gives the pair's arithmetic. A child who counted marks and a child who thought a small mark means little water get different first sentences:
 
-- Baker 2 of 4: "Baker's marks are quarters. Two of them make one of Barn's."
-- Otter 3 of 6: "Otter's marks are smaller. Three of them make one of Barn's."
-- Baker 1 of 3: "Baker's one mark is a third. It is smaller than Barn's half."
-- Cottage 2 of 3: "Cottage's marks are thirds. Two of them go past Barn's half."
+| Pair | Said higher | Said lower | Said level |
+| --- | --- | --- | --- |
+| Baker 2 of 4 (level) | "Baker has more marks, but each one is smaller. Baker's marks are quarters. Two of them make one of Barn's." | "A quarter is small, but Baker has two. Baker's marks are quarters. Two of them make one of Barn's." | (right) |
+| Otter 3 of 6 (level) | "Otter has more marks, but each one is smaller. Three of them make one of Barn's." | "Otter's marks are small, but there are three. Three of them make one of Barn's." | (right) |
+| Baker 1 of 3 (lower) | "Cutting a jug into three parts makes smaller parts than cutting it into two. Baker's one mark is a third. It is smaller than Barn's half." | (right) | "Both orders are one mark, but the marks are different sizes. Baker's one mark is a third. It is smaller than Barn's half." |
+| Cottage 2 of 3 (higher) | (right) | "A third is smaller than a half, but Cottage has two. Cottage's marks are thirds. Two of them go past Barn's half." | "Both orders are one mark short of full. Cottage's missing mark is a third, smaller than Barn's missing half. Two thirds go past Barn's half." |
+
+`jug.json` keeps these as `reasons` keyed by the wrong guess, with no entry for the right one.
 
 There are no scores, stars or praise tiers. **Hear** speaks the same sentences, and every fact is on screen with sound off.
 
@@ -54,7 +58,7 @@ Comparison state lives in memory only (the active pair, prediction and pour, the
 
 - `dist/world/jug.mjs` holds the Compare view, the buttons, Help and Hear.
 - `dist/world/jug-core.mjs` gains a pure `compare(a, b)` using the twelfths that `board` computes with `height`.
-- The existing `dist/world/content/jug.json` holds the pairs, lines and per-pair reasons.
+- The existing `dist/world/content/jug.json` holds the pairs, lines and a reason for each wrong guess on each pair.
 - The existing jug styles and tests are updated.
 
 No new runtime files are added. Offline cache regeneration is left to Codex. Any shared stylesheet or offline list is coordinated with the supper branch before it is edited.

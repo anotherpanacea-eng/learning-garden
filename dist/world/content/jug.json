@@ -6,7 +6,7 @@
   "boardNote": {
     "short": "",
     "longer": "Pip has one paw on the handle. Put two orders in the jug and see if he can carry them together.",
-    "original": "Pip’s delivery slip · One jug. Two neighbours. Any water above the rim lands in my boots."
+    "original": "Pip’s delivery slip · One jug. Two neighbors. Any water above the rim lands in my boots."
   },
   "compareNote": {
     "short": "Pour each order on its own. Where will the second stop?",
@@ -50,11 +50,19 @@
     "same": "Just as you said.",
     "again": "Guess again, then pour.",
     "pairs": [
-      {"morning": false, "first": "barn", "second": "shopA", "reason": "Baker’s marks are quarters. Two of them make one of Barn’s."},
-      {"morning": true, "first": "barn", "second": "boat", "reason": "Otter’s marks are smaller. Three of them make one of Barn’s.",
+      {"morning": false, "first": "barn", "second": "shopA", "reasons": {
+        "higher": "Baker has more marks, but each one is smaller. Baker’s marks are quarters. Two of them make one of Barn’s.",
+        "lower": "A quarter is small, but Baker has two. Baker’s marks are quarters. Two of them make one of Barn’s."}},
+      {"morning": true, "first": "barn", "second": "boat", "reasons": {
+        "higher": "Otter has more marks, but each one is smaller. Three of them make one of Barn’s.",
+        "lower": "Otter’s marks are small, but there are three. Three of them make one of Barn’s."},
         "then": "Three marks, one mark, same water. Do more marks mean more water? Try Baker!"},
-      {"morning": true, "first": "barn", "second": "shopA", "reason": "Baker’s one mark is a third. It is smaller than Barn’s half."},
-      {"morning": true, "first": "barn", "second": "cottage", "reason": "Cottage’s marks are thirds. Two of them go past Barn’s half."}
+      {"morning": true, "first": "barn", "second": "shopA", "reasons": {
+        "higher": "Cutting a jug into three parts makes smaller parts than cutting it into two. Baker’s one mark is a third. It is smaller than Barn’s half.",
+        "level": "Both orders are one mark, but the marks are different sizes. Baker’s one mark is a third. It is smaller than Barn’s half."}},
+      {"morning": true, "first": "barn", "second": "cottage", "reasons": {
+        "lower": "A third is smaller than a half, but Cottage has two. Cottage’s marks are thirds. Two of them go past Barn’s half.",
+        "level": "Both orders are one mark short of full. Cottage’s missing mark is a third, smaller than Barn’s missing half. Two thirds go past Barn’s half."}}
     ],
     "help": [
       {"site": "thirds", "water": [2, 3], "jug": 3},

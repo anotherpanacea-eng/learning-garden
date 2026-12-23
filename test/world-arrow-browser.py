@@ -8,7 +8,7 @@ from playwright.sync_api import expect, sync_playwright
 
 valley = runpy.run_path(str(Path(__file__).with_name('world-valley-browser.py')))
 farm, walk, tap = valley['farm'], valley['walking'], valley['tap']
-talk = 'Talk to the neighbour'
+talk = 'Talk to the neighbor'
 
 
 def saved(page):

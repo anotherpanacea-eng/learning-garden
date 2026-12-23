@@ -140,7 +140,7 @@ def compare_morning(page):
     guess(page, 'higher').press('Space')
     go('#jug-vs-pour')
     expect(status).to_contain_text(facts('Otter', 6, 'Level'))
-    expect(status).to_contain_text(re.compile(r'Otter.s marks are smaller\. Three of them make one of Barn.s\.'))
+    expect(status).to_contain_text(re.compile(r'You said higher\. Otter has more marks, but each one is smaller\. Three of them make one of Barn.s\.'))
     expect(task).to_contain_text(re.compile('more marks', re.I))
     expect(previous).to_be_hidden()
     pair('shopA')
@@ -191,7 +191,7 @@ def compare_morning(page):
 
 
 def opening(page):
-    farm['reach'](page, 264, 408, 'Talk to the neighbour')
+    farm['reach'](page, 264, 408, 'Talk to the neighbor')
     page.locator('#pip-jug').tap()
     task = page.locator('#jug-task')
     expect(task).to_have_text('Pick two. Will they fit? Pour to check.')

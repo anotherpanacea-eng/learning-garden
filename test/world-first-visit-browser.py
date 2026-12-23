@@ -103,7 +103,7 @@ def retries(browser, origin):
     tap(page, 'Travel to Willowbank')
     tap(page, 'Serve Ember')
     away = page.locator('#counter-away')
-    expect(away).to_have_text('The neighbours are out. Try again soon.')
+    expect(away).to_have_text('The neighbors are out. Try again soon.')
     tap(page, 'Back to Willowbank')
     tap(page, 'Back to the path')
 
@@ -148,7 +148,7 @@ def retries(browser, origin):
     tap(page, 'Open valley map')
     tap(page, 'Travel to Bramble’s gate')
     tap(page, 'Tie ribbons')
-    expect(away).to_have_text('The neighbours are out. Try again soon.')
+    expect(away).to_have_text('The neighbors are out. Try again soon.')
     tap(page, 'Back to Bramble’s gate')
     tap(page, 'Back to the path')
     tag.tap()

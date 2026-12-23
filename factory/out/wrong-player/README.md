@@ -14,6 +14,8 @@ To check the suite can fail, two replies were planted in a scratch copy and reve
 
 1. **Jug compare.** "Two quarters stand higher" and "two quarters stand lower" get the same reason sentence ("Baker’s marks are quarters. Two of them make one of Barn’s."), differing only in "You said higher/lower". The reason answers both, so the suite passes, but a child who thinks a quarter is a tiny piece gets no word aimed at that idea.
 2. **Ember's order.** The order card names the symptom ("These plates don’t match.", "Some puffs are still waiting.") but not where, while Ember's free table says which plate to fix ("Pass one from plate 1"). Short is deliberate for this card; flagged only for the narrative designers.
+
+Follow-up (LG-160): items 1 and 2 are now changed. Each jug guess gets its own opening sentence before the shared arithmetic (spec 679a), and the order card says "Some puffs are still waiting on the pile." and "These plates don’t match. Plate 2 has more than plate 1." (spec 679b). The tables below still record main 008737a.
 3. **Missing costume.** A misfiled photo gets "Check the bow. Keep holding photo 1." That names the detail to compare, as spec 705 asks.
 
 ## Mistakes for Gemini's edge-case pass

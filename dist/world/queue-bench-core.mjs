@@ -10,7 +10,7 @@ export function benchReply({what, why}, carter) {
   if (!what || !why) return '';
   if (why === 'there') return (what === 'stage' ? 'The queue is by the door. ' : '') +
     'What about the queue helps the visitor?';
-  if (why === 'colour') return 'How does the colour help this visitor?';
+  if (why === 'colour') return 'How does the color help this visitor?';
   if (why === 'clear') return carter ?
     'There’s room for both wheels. What else could come along the path?' :
     'How does the seat help with the wait?';

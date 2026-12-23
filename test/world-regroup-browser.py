@@ -254,7 +254,7 @@ def puff_orders(page):
     expect(later).to_be_hidden()
     said = heard()
     assert 'Two each. How many plates?' in said and not re.search(r'3|three', said, re.I), said
-    ring('waiting', 'Some puffs are still waiting.')
+    ring('waiting', 'Some puffs are still waiting on the pile.')
 
     # A swapped plan stays as built until the player changes it.
     move(pile, plates.nth(0), 3)
@@ -264,7 +264,7 @@ def puff_orders(page):
     table(0, 3, 3)
     expect(later).to_be_hidden()
     move(plates.nth(0), plates.nth(1))
-    ring('uneven', 'These plates don’t match.')
+    ring('uneven', 'These plates don’t match. Plate 2 has more than plate 1.')
     expect(plates.nth(1)).to_have_attribute('data-fuller', 'true')
     expect(plates.nth(0)).not_to_have_attribute('data-fuller', 'true')
     table(0, 2, 4)

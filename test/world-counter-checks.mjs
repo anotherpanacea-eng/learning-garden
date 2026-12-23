@@ -199,7 +199,8 @@ const [cardA, cardB] = challenge.cards;
 assert.deepEqual(challenge.cards.map(c => [c.text, c.swapped]), [
   ['Two each. How many plates?', 'You gave more than two to a plate.'],
   ['Two guests. How many each?', 'There’s a plate with no guest.']]);
-assert.deepEqual([challenge.waiting, challenge.uneven], ['Some puffs are still waiting.', 'These plates don’t match.']);
+assert.deepEqual([challenge.waiting, challenge.uneven],
+  ['Some puffs are still waiting on the pile.', 'These plates don’t match. Plate {most} has more than plate {least}.']);
 assert.doesNotMatch(JSON.stringify(challenge), /3|three/i, 'no card or reply names the missing number');
 
 const start = orderTable();

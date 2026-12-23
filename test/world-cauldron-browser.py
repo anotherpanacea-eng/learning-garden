@@ -89,9 +89,9 @@ def play_round(browser, server, origin):
     page.wait_for_function('() => window.__worldWalk().pointer?.x === 264')
     began = time.monotonic()
     tap_world(page, 264, 408)
-    expect(page.locator('#farm-action')).to_have_text('Talk to the neighbour')
+    expect(page.locator('#farm-action')).to_have_text('Talk to the neighbor')
     page.wait_for_function('() => window.__worldWalk().pointer === null')
-    reach(page, 264, 408, 'Talk to the neighbour')
+    reach(page, 264, 408, 'Talk to the neighbor')
     request = page.get_by_role('dialog', name='Can you mend my barn?')
     expect(request.get_by_role('img', name='One half jug')).to_be_visible()
     assert time.monotonic() - began < 5
@@ -104,7 +104,7 @@ def play_round(browser, server, origin):
     # A petal and an acorn are still missing; the nearer acorn gets the arrow.
     page.wait_for_function('() => window.__worldWalk().pointer?.x === 456')
     expect(page.locator('#round-world-message')).to_contain_text('Picked a moonpetal')
-    reach(page, 264, 408, 'Talk to the neighbour')
+    reach(page, 264, 408, 'Talk to the neighbor')
     expect(page.locator('#round-world-message')).not_to_contain_text('Picked')
     tap(page, 'Close request')
     reach(page, 456, 408, 'Pick an acorn')
@@ -210,14 +210,14 @@ def play_round(browser, server, origin):
     expect(page.locator('#potion-bag')).to_be_visible()
     expect(page.locator('#bag-petal')).to_have_text('0')
     tap(page, 'Open the cauldron')
-    expect(page.locator('#mix-done')).to_contain_text('neighbour')
+    expect(page.locator('#mix-done')).to_contain_text('neighbor')
     assert pot_still(picture) == fire, 'the carried bottle changed on reopening'
     tap(page, 'Close cauldron')
     page.emulate_media(reduced_motion='no-preference')
 
-    expect(page.locator('#guide-line')).to_contain_text('neighbour')
+    expect(page.locator('#guide-line')).to_contain_text('neighbor')
     tap_world(page, 264, 408)
-    neighbour = page.get_by_role('button', name='Talk to the neighbour')
+    neighbour = page.get_by_role('button', name='Talk to the neighbor')
     expect(neighbour).to_be_visible()
     walking['wait_for_position'](page, 264, 408)
     camera = walking['state'](page)['camera']
@@ -229,14 +229,14 @@ def play_round(browser, server, origin):
     broken_barn = page.screenshot(clip=barn_view)
     neighbour.tap()
     tap(page, 'Offer potion')
-    tap(page, 'Colour 1')
+    tap(page, 'Color 1')
     tap(page, 'Finish repair')
     expect(page.locator('#barn-result')).to_contain_text('The barn is mended!')
     expect(page.locator('#guide')).to_be_hidden()
     expect(page.locator('#potion-bag')).to_be_hidden()
     tap(page, 'Close request')
     assert page.screenshot(clip=barn_view) != broken_barn, 'barn pixels did not change'
-    tap(page, 'Talk to the neighbour')
+    tap(page, 'Talk to the neighbor')
     expect(page.get_by_role('dialog', name='The barn is mended!')).to_be_visible()
     expect(page.get_by_role('button', name='Offer potion')).to_have_count(0)
     elapsed = time.monotonic() - began
@@ -244,7 +244,7 @@ def play_round(browser, server, origin):
     page.reload()
     walking['start_visit'](page)
     expect(page.locator('#bag-petal')).to_have_text('0')
-    reach(page, 264, 408, 'Talk to the neighbour')
+    reach(page, 264, 408, 'Talk to the neighbor')
     expect(page.get_by_role('dialog', name='Can you mend my barn?')).to_be_visible()
     assert page.evaluate('() => Object.entries(localStorage).sort()') == saved_bytes
     assert page.evaluate('async () => (await navigator.serviceWorker.getRegistrations()).length') == 0
@@ -264,7 +264,7 @@ def check_short_landscape(browser, origin):
     # Pip still waits for a conversation. Each painted ingredient takes one tap.
     walking['tap_visible'](page, 264, 408 - 19)
     walking['wait_for_position'](page, 264, 408)
-    tap(page, 'Talk to the neighbour')
+    tap(page, 'Talk to the neighbor')
     tap(page, 'Close request')
     for x, y, item, total in ((312, 312, 'petal', 1), (456, 408, 'acorn', 1), (552, 312, 'petal', 2)):
         walking['tap_visible'](page, x, y - 19)

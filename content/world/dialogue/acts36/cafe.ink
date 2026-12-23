@@ -48,7 +48,7 @@ Right after we check the old flood ledger, the orchard trays, and the newspaper 
 { act_5_kept != "":
   Your kept project sits proudly in the café booth as the valley gets ready to open the Ways! #speaker:mira #line:a36.cafe.act5_kept
 - else:
-  Our community paper and travelling show notes fill the back booth — pick whichever question you want to keep! #speaker:mira #line:a36.cafe.act5_1
+  Our community paper and traveling show notes fill the back booth — pick whichever question you want to keep! #speaker:mira #line:a36.cafe.act5_1
 }
 -> END
 

@@ -137,7 +137,7 @@ def sorter(page, fresh=False):
         click(fold, 'Follows a written rule')
         click(fold, 'Counts blue but leaves the sorting to you')
         expect(fold).to_contain_text('leaves out a job')
-        click(fold, 'Learns the colour of the sea from examples')
+        click(fold, 'Learns the color of the sea from examples')
         expect(fold).to_contain_text('saw no examples')
         click(fold, 'Sorts postcards by how much blue is at the top')
         expect(fold).to_contain_text('both jobs')

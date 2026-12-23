@@ -498,8 +498,8 @@ def test_map_story_entrance(page):
         tap(page, label)
     tap(page, 'Choose Fire magic')
     tap(page, 'Close cauldron')
-    farm['reach'](page, 264, 408, 'Talk to the neighbour')
-    for label in ('Offer potion', 'Colour 1', 'Finish repair'):
+    farm['reach'](page, 264, 408, 'Talk to the neighbor')
+    for label in ('Offer potion', 'Color 1', 'Finish repair'):
         tap(page, label)
     expect(page.locator('#barn-result')).to_contain_text('The barn is mended!')
     page.locator('#pip-story').tap()
