@@ -619,7 +619,7 @@ def unknown_root(browser, base):
 
 if __name__ == '__main__':
     server=None
-    base=urljoin(os.environ.get('H2O_TEST_URL'),'library.html')
+    base=os.environ.get('H2O_TEST_URL')
     if not base:
         server=PreviewServer(('127.0.0.1',0),functools.partial(Quiet,directory=str(ROOT/'dist')))
         threading.Thread(target=server.serve_forever,daemon=True).start()
