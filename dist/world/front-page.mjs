@@ -402,8 +402,8 @@ export function mountRack(root, prefs) {
   ask(questions, 'When does another kind appear?', {first:'Week one only', second:'Week two only', both:'Both weeks'},
     key => say(key === 'both' ? 'Slot ' + slot + ' holds poems first and maps the next week.' :
       'Check slot ' + slot + ' in week ' + (key === 'first' ? 'two' : 'one') + '. What replaced a dragon?'));
-  ask(questions, 'How many dragon slots did it take each week?', {one:'One', two:'Two', all:'All three'},
+  ask(questions, 'How many dragon slots did the turning slot take each week?', {one:'One', two:'Two', all:'All three'},
     key => say(key === 'one' ? 'Only slot ' + slot + ' turned. Two dragons stayed on each shelf.' :
-      'Slot ' + slot + ' changed in both weeks. Count the dragons still there each week.'));
+      'Look at each week’s shelf. How many slots show something besides dragons?'));
   const say = note(root);
 }
