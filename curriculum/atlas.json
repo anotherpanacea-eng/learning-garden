@@ -2152,6 +2152,384 @@
       "kind": "scoped-practice",
       "source": "dist/world/clockwork.mjs",
       "scope": "Bobbin's card rail: lay up to eight forward, turn, pick-up and give cards so clockwork Bobbin carries a parcel to Bear, then run them. He follows them exactly and in order, and a worked pair shows the same two cards failing in the other order. A fixed card set on a six-stop rail; written instructions for everyday tasks are not observed."
+    },
+    {
+      "game": "willowbank",
+      "topicId": "mt_EedcpioR0v",
+      "kind": "scoped-practice",
+      "source": "dist/world/front-page.mjs",
+      "scope": "Gazette front page (Act IV). Open the miller's story for Bramble, step the board through five days and find where the librarian's story went. Then swap one reader's first opening and say what the board's rule uses. The rule is printed on the back of the board. Replies differ for each answer, but the day 3 prediction is not checked. One invented board; real apps and the benefits and risks of suggestions are not asked."
+    },
+    {
+      "game": "willowbank",
+      "topicId": "mt_kH1DzOPsXG",
+      "kind": "explanation",
+      "source": "dist/world/front-page.mjs",
+      "scope": "Gazette front page, Get ready. A scan log line asks what the log can tell us: why Bobbin starred a card, which tray it went to, or both. The reply explains that the log records what was scanned and cannot tell what Bobbin was thinking. One optional question."
+    },
+    {
+      "game": "willowbank",
+      "topicId": "mt_-p_xp4hMvh",
+      "kind": "scoped-practice",
+      "source": "dist/world/sliding-scenery.mjs",
+      "scope": "Pip's sliding scenery (Story Loft). Predict which of three mats will stop the same sled at the window, then let it go from the same mark on each. Stopping tiles are drawn on the runway. Pip's longer run asks what else changed besides the mat. The game supplies the finding sentence and the word friction. The tiles are an invented model, not measurements of real materials."
+    },
+    {
+      "game": "willowbank",
+      "topicId": "mt_qgb76wHN2X",
+      "kind": "scoped-practice",
+      "source": "dist/world/sliding-scenery.mjs",
+      "scope": "Pip's sliding scenery, the miller's chute. Choose what stays the same, run Mat A and Mat B, and give the miller a mat with a reason. A run that changes more than the mat is marked not fair. The miller takes a mat only after fair runs of both from the top mark and the reason the test supports. Invented stopping tiles."
+    },
+    {
+      "game": "willowbank",
+      "topicId": "mt_qgb76wHN2X",
+      "kind": "scoped-practice",
+      "source": "dist/world/second-shower.mjs",
+      "scope": "Second shower, Set up a fair test. Set each tray's starting drops and new rain so that only the cover changes. The reply names any number that differs, says when a fair test ties, and notes that matching spills do not make a test fair. Two toy trays with an invented capacity rule."
+    },
+    {
+      "game": "willowbank",
+      "topicId": "mt_B3W5EfimJw",
+      "kind": "scoped-practice",
+      "source": "dist/world/sliding-scenery.mjs",
+      "scope": "Pip's sliding scenery, Get ready. For each picture, say whether Pip's nudge is a push or a pull, by whether the sled moves away from him or comes back. A wrong pick gets Try again. Three optional pictures on a spare sled. Push strength stays with the regatta."
+    },
+    {
+      "game": "willowbank",
+      "topicId": "mt_GBY8enpzO0",
+      "kind": "explanation",
+      "source": "dist/world/sliding-scenery.mjs",
+      "scope": "Pip's sliding scenery, Get ready. The steps name the rubbing that slows the sled as friction, and the player puts the friction label on the arrow that points against the motion. One force word; gravity, weight and other forces are not named."
+    },
+    {
+      "game": "willowbank",
+      "topicId": "mt_fL1Xz8ostr",
+      "kind": "scoped-practice",
+      "source": "dist/world/under-floor.mjs",
+      "scope": "Something under the floor (Story Loft). Tap the word in one line that tells the drummer what to play and the word that tells us what Pip's feet feel. Hints differ for each wrong word. A changed word and a crowded-room transfer ask which words carry the feeling. Authored lines only; recurring story language and favourite phrases are not asked."
+    },
+    {
+      "game": "willowbank",
+      "topicId": "mt_91f1XFvGZq",
+      "kind": "scoped-practice",
+      "source": "dist/world/queue-bench.mjs",
+      "scope": "A bench for the queue. Build a note from tiles: where to put the bench and one reason. Replies question a reason that does not help the visitor, and the book transfer flags a reason that describes the other book. Tiles only, from fixed sets. The replies end in questions, and an unchanged revision is accepted. No free writing, drawing or dictation is recorded."
+    },
+    {
+      "game": "willowbank",
+      "topicId": "mt_o8ciHks8t2",
+      "kind": "scoped-practice",
+      "source": "dist/world/queue-bench.mjs",
+      "scope": "A bench for the queue, Get ready. Match the labels plan, draft and revision to Lucie's sketch, first note and changed note. A wrong match gets its own reply. Three of the topic's terms; audience and purpose are not asked."
+    },
+    {
+      "game": "willowbank",
+      "topicId": "mt_N8CpN1EJrP",
+      "kind": "explanation",
+      "source": "dist/world/queue-bench.mjs",
+      "scope": "A bench for the queue, Get ready. Join who the sentence is about with what they do, then mend 'The visitor the bench' with the one button offered. The repair is supplied, so no choice between sentence and fragment is checked."
+    },
+    {
+      "game": "willowbank",
+      "topicId": "mt_AzTrT5ySCx",
+      "kind": "scoped-practice",
+      "source": "dist/world/two-boxes.mjs",
+      "scope": "Two boxes, one beep (Bobbin's window). Feed Pip's sign to a pretend word-list box and a pretend guesser, then decide which box made a suggestion and what else could be checked. A maker's note asks whether a sorter follows a written rule or learned from examples. Replies differ by answer. Invented helpers; naming everyday AI is not asked."
+    },
+    {
+      "game": "willowbank",
+      "topicId": "mt_WRRv1ABECC",
+      "kind": "scoped-practice",
+      "source": "dist/world/two-boxes.mjs",
+      "scope": "Two boxes, one beep, Get ready. Say who checked a ticket (the reader or a person) and what each lamp checks (the clock or the light outside). Each answer is checked. Four optional questions."
+    },
+    {
+      "game": "willowbank",
+      "topicId": "mt_XbGfVhfiUz",
+      "kind": "explanation",
+      "source": "dist/world/two-boxes.mjs",
+      "scope": "Two boxes, one beep, Get ready. A ticket reader and a paper list are compared; the reply says the reader follows instructions automatically and the list needs a person. Spotting computers in everyday objects is not asked."
+    },
+    {
+      "game": "willowbank",
+      "topicId": "mt_YNe6siFTFq",
+      "kind": "scoped-practice",
+      "source": "dist/world/borrowed-rhyme.mjs",
+      "scope": "The borrowed rhyme (Story Loft). Build or change line two from beat tiles, with rests, and step it against four footprints. Extra beats land in the puddle, so the line's rhythm shows on stage. Rhyme is not checked, the tile bank is fixed, and stepping from memory under Cover is not checked."
+    },
+    {
+      "game": "willowbank",
+      "topicId": "mt_loYPGHJ8lm",
+      "kind": "scoped-practice",
+      "source": "dist/world/lantern-plan.mjs",
+      "scope": "Wick's lantern plan. Find the symbols for cell, wire, switch and lamp, copy a stranger's plan by drawing wires between lettered contacts, then test it. The game says whether the lamp lights, which wire is missing, or why a drawing is paused, and asks which of two plans will light the quay. Drawn links between four fixed contacts."
+    },
+    {
+      "game": "willowbank",
+      "topicId": "mt_Hah24nbToi",
+      "kind": "explanation",
+      "source": "dist/world/lantern-plan.mjs",
+      "scope": "Wick's lantern plan. Opening and closing the switch shows the gap that keeps the lamp off. The player may predict the lamp first, but the prediction is shown beside the result rather than judged."
+    },
+    {
+      "game": "willowbank",
+      "topicId": "mt_dpM1l5IOk6",
+      "kind": "scoped-practice",
+      "source": "dist/world/tray.mjs",
+      "scope": "Bramble's curiosity tray. Stamp a museum T. rex tooth photograph, Ember's scale and a marsh stone Real animal, Story or Can't tell by looking. Each stamp gets its own reply, and the tooth's card says T. rex lived long before any people. Hanging the tooth's tag on a folded time ribbon gets a 'further' reply until it reaches the folds. The word extinct is not taught."
+    },
+    {
+      "game": "willowbank",
+      "topicId": "mt_m31_gPS8F1",
+      "kind": "scoped-practice",
+      "source": "dist/world/globe.mjs",
+      "scope": "Dot's globe. Read each animal card's need and pin it to the open ocean, the northern seas, the southern seas or the rainforest. The reply says whether that place meets the need, and the humpback fits three places by season. Six cards and four pins; comparing with land animals' needs is not asked."
+    },
+    {
+      "game": "willowbank",
+      "topicId": "mt_mRCPP_Ab2W",
+      "kind": "explanation",
+      "source": "dist/world/globe.mjs",
+      "scope": "Dot's globe. Pip calls the humpback a fish; Fish or whale? compares how a humpback and a flying fish get oxygen and have babies, and Dot explains that animals that feed babies milk are mammals. The table's choices are not checked."
+    },
+    {
+      "game": "willowbank",
+      "topicId": "mt_oAg79ju344",
+      "kind": "explanation",
+      "source": "dist/world/globe.mjs",
+      "scope": "Dot's globe. Turning the globe shows far more sea than land, and Pip's cup of sea water is salty while the lake is fresh. No question asks about either."
+    },
+    {
+      "game": "willowbank",
+      "topicId": "mt_4uPnLieBPN",
+      "kind": "explanation",
+      "source": "dist/world/globe.mjs",
+      "scope": "Dot's globe. The live description names which pole faces the player, and polar bear and penguin cards get replies at the wrong pole. Pins are labelled, so finding a pole is not asked, and why the poles are cold is not given."
+    },
+    {
+      "game": "willowbank",
+      "topicId": "mt_FZ_ixwU1p1",
+      "kind": "explanation",
+      "source": "dist/world/globe.mjs",
+      "scope": "Dot's globe. One pin near the Equator holds the rainforest card, and Dot says rainforests near the Equator are hot and wet. Nothing more about rainforests is asked."
+    },
+    {
+      "game": "willowbank",
+      "topicId": "mt_WXW0hjNhph",
+      "kind": "scoped-practice",
+      "source": "dist/world/bow.mjs",
+      "scope": "Pip's tail bow. Slide the repeating colour strip and guess which colour will meet itself when it folds. The fold checks the guess. Alternating, two-and-one and three-colour repeats behave differently. Three colours on a strip of up to nine squares."
+    },
+    {
+      "game": "willowbank",
+      "topicId": "mt_WXW0hjNhph",
+      "kind": "scoped-practice",
+      "source": "dist/world/ribbon-box.mjs",
+      "scope": "Bramble's ribbon box. Mend a gap in a repeating ribbon and choose the phrase (red gold red, red red gold or red gold blue) that describes the repeat from the clasp. Tile and phrase are checked separately. Three ribbons and a faded ford ribbon; inventing a pattern is not asked."
+    },
+    {
+      "game": "willowbank",
+      "topicId": "mt_Zdv-b-iW5K",
+      "kind": "scoped-practice",
+      "source": "dist/world/batch-planner.mjs",
+      "scope": "Ember's batch planner. Seven guests, later nine, want two puffs each, and the oven bakes six at once. Choose the fewest whole batches, bake and deal the puffs. The reply says how many are needed, whether the batches fall short or bake more than needed, and how many are left. A practice tray separate from supper."
+    },
+    {
+      "game": "willowbank",
+      "topicId": "mt_Zdv-b-iW5K",
+      "kind": "scoped-practice",
+      "source": "dist/world/act-three-seeds.mjs",
+      "scope": "Act III seed bundles. Choose how many crates and how many seedlings go in each to pack 8 to 20 seedlings in fours. The game checks the product against the total and says when a bundle size is wrong or seedlings are left on the bank."
+    },
+    {
+      "game": "willowbank",
+      "topicId": "mt_p-nbe0w_lf",
+      "kind": "explanation",
+      "source": "dist/world/batch-planner.mjs",
+      "scope": "Ember's batch planner. A worked example shows one batch of five falling three short for eight puffs, so two batches are needed and two are kept for later. The planner then asks for the fewest whole batches. No remainder notation or equation is used."
+    },
+    {
+      "game": "willowbank",
+      "topicId": "mt_h0gJcSuwdL",
+      "kind": "explanation",
+      "source": "dist/world/reed-trade.mjs",
+      "scope": "Reed trade at the Floating Market. Three baskets trade for two reed bundles. Dot asks for five bundles and the Sponge team for at least seven from ten baskets; the replies say when a count overshoots, cannot be reached exactly, or falls short. The mat makes each exchange, so no missing value is found by multiplication."
+    },
+    {
+      "game": "willowbank",
+      "topicId": "mt_h0gJcSuwdL",
+      "kind": "scoped-practice",
+      "source": "dist/world/ribbon-cut.mjs",
+      "scope": "One cut for two bows (Floating Market). Keep Pip's and Dot's bows in the ratio two to three. On the 8-handspan order the player finds Dot's 12, and on the 25 roll both parts. The apple transfer checks a three-to-two claim for baskets of 9 and 6. The game checks each cut and names a reversed ratio."
+    },
+    {
+      "game": "willowbank",
+      "topicId": "mt_ePXg_XyCKU",
+      "kind": "scoped-practice",
+      "source": "dist/world/ribbon-cut.mjs",
+      "scope": "One cut for two bows. Choose block counts for Pip and Dot and a common block size, and the joined bar redraws with each length. The game checks whether the cut fits the roll or the braced length and whether the shares are two to three. Whole and half handspans only."
+    },
+    {
+      "game": "willowbank",
+      "topicId": "mt_Y9XKzLrUAZ",
+      "kind": "scoped-practice",
+      "source": "dist/world/high-ford.mjs",
+      "scope": "High Ford walk. Follow ribbon posts by turning left or right at two forks. On the way home the same posts are on the other side. A wrong turn ends at a dead end with a way back. Quarter and half turns are not used."
+    },
+    {
+      "game": "willowbank",
+      "topicId": "mt_lp3qyEujIv",
+      "kind": "scoped-practice",
+      "source": "dist/world/headline.mjs",
+      "scope": "Gazette headline. Build a photo caption from a lead and a claim. Replies separate what the photograph shows from what one moment cannot settle. In the dispatch, a line can report what the keeper said, state it as fact or hold for a second witness, and each gets its own reply. Tiles only."
+    },
+    {
+      "game": "willowbank",
+      "topicId": "mt_OyOYHlZ2_T",
+      "kind": "scoped-practice",
+      "source": "dist/world/headline.mjs",
+      "scope": "Gazette headline. After the editor's reply, change the lead or the claim and try the line again. The new line gets its own reply. Tile drafts only; the player's own words and spelling are not checked."
+    },
+    {
+      "game": "willowbank",
+      "topicId": "mt_ofOGCQ7FWj",
+      "kind": "scoped-practice",
+      "source": "dist/world/seed-owl.mjs",
+      "scope": "The Guessing Owl. Choose which tag the pretend sorter reads so every seed packet lands in the right bed. Pip's colour rule sends red beans to the wrong bed, and a new striped packet tests the rule on return. How machines learn from many examples is not part of this activity."
+    },
+    {
+      "game": "willowbank",
+      "topicId": "mt_J4j7d3iAfg",
+      "kind": "scoped-practice",
+      "source": "dist/world/wind-bag.mjs",
+      "scope": "Rabbit's wind bag. Draw races from a bag of four wind tiles, with replacement, and compare the tallies with two ties in four on average. Swap one tile and draw again to test whether a boat win is now more likely than a tie. Recording results is done by the game."
+    },
+    {
+      "game": "willowbank",
+      "topicId": "mt_iFFKZd-Vgv",
+      "kind": "scoped-practice",
+      "source": "dist/world/wind-pennant.mjs",
+      "scope": "Rabbit's pennant headlines. For a chosen spare bag, pick every headline that could happen on the next draw. A headline that cannot happen gets a reply naming the missing tile, and a possible tie the old log never showed is pointed out. Possible and impossible only; likely and even chance are explained in the wind bag's hint."
+    },
+    {
+      "game": "willowbank",
+      "topicId": "mt_nNYo5A-7Bl",
+      "kind": "scoped-practice",
+      "source": "dist/world/bridge-deck.mjs",
+      "scope": "Pip's bridge deck. Test a pine strip and a reed strip on the four-square gap, compare cost and load, and split four counters over two trips on a three-token deck. Replies say when a strip sags or the tokens run short. Invented strip rules."
+    },
+    {
+      "game": "willowbank",
+      "topicId": "mt_BO_AHGLCk0",
+      "kind": "scoped-practice",
+      "source": "dist/world/sound-paths.mjs",
+      "scope": "Sound paths. Step two sounds along paths of different lengths and say which reaches Dot first, then use two knocks' waits to say which worker is farther. The light reaches Dot almost at once. Picks are checked. What lightning is made of is not taught."
+    },
+    {
+      "game": "willowbank",
+      "topicId": "mt_TlLE4cZgOr",
+      "kind": "scoped-practice",
+      "source": "dist/world/sound-paths.mjs",
+      "scope": "Sound paths, From cloud to puddle. Tap three pictures in order: drops join, rain falls, water gathers. A wrong order gets a reply. A later picture shows the puddle smaller and says the picture does not tell us why, so evaporation is not taught."
+    },
+    {
+      "game": "willowbank",
+      "topicId": "mt_IhWzO4sQPg",
+      "kind": "scoped-practice",
+      "source": "dist/world/sound-paths.mjs",
+      "scope": "Sound paths, cloud pictures. Sort drawn skies as puffy heaps (cumulus) or a low blanket (stratus), or say the crop shows too little. Each choice gets its own reply. Cirrus and weather prediction are not included."
+    },
+    {
+      "game": "willowbank",
+      "topicId": "mt_4pLvMN8uzL",
+      "kind": "explanation",
+      "source": "dist/world/sound-paths.mjs",
+      "scope": "Sound paths, shelter. The card states the thunder rule and names the inner room before the player picks among it, a window seat and an outdoor place. Replies explain why. Because the answer is given first, this is not practice."
+    },
+    {
+      "game": "willowbank",
+      "topicId": "mt_2GDBmKCJxs",
+      "kind": "scoped-practice",
+      "source": "dist/world/last-crate.mjs",
+      "scope": "The last crate. Compare a quay tally and two shop diaries about trip 7, and a cast list with two first-night notes. The player finds which counts describe the same moment, which disagree, and which record could check them. Replies differ for each pick. Invented records."
+    },
+    {
+      "game": "willowbank",
+      "topicId": "mt_wWlZoLQBR6",
+      "kind": "scoped-practice",
+      "source": "dist/world/last-crate.mjs",
+      "scope": "The last crate. Decide whether two records agree, conflict or count different things (loaded or arrived, rehearsal or opening), then match a delivery slip by trip, place and item. Each answer is checked. Invented records."
+    },
+    {
+      "game": "willowbank",
+      "topicId": "mt_wWlZoLQBR6",
+      "kind": "scoped-practice",
+      "source": "dist/world/missing-date.mjs",
+      "scope": "The missing date. Find the detail that both Dot's fair log and Mira's diary mention, then file Mira's undated page. It stays open until a dry copy confirms June 9. Replies explain which detail only one writer gives and why one more sighting cannot pick the day."
+    },
+    {
+      "game": "willowbank",
+      "topicId": "mt_Hw70LI5xza",
+      "kind": "scoped-practice",
+      "source": "dist/world/act-four-orchard.mjs",
+      "scope": "Act IV orchard. Sort the neighbours' notes into what they could see and what they guessed. The game checks each card. The tray comparison beside it is set up by the game."
+    },
+    {
+      "game": "willowbank",
+      "topicId": "mt_X0Tr8IYaEd",
+      "kind": "scoped-practice",
+      "source": "dist/world/missing-date.mjs",
+      "scope": "The missing date. Mark each part of a claim as backed by Hollis's ledger or needing a check. The draining and the straightened brook came in the same year, so the cause part needs a check. Replies are judged and explain that a high mark after a change does not show the change caused it."
+    },
+    {
+      "game": "willowbank",
+      "topicId": "mt_X0Tr8IYaEd",
+      "kind": "explanation",
+      "source": "dist/world/act-four-account.mjs",
+      "scope": "Act IV account. Pip argues that the orchard came first, so draining the Sponge raised the water. Bramble's picnic example and the ledger replies question order as proof of cause. The player's side is not judged."
+    },
+    {
+      "game": "willowbank",
+      "topicId": "mt_4emC463IyW",
+      "kind": "scoped-practice",
+      "source": "dist/world/act-three-route.mjs",
+      "scope": "Act III route. Leave Willowbank at 8:00, walk 45 minutes and pick the time Pip reaches the high ford. A wrong time says how many minutes early or late it is."
+    },
+    {
+      "game": "willowbank",
+      "topicId": "mt_4emC463IyW",
+      "kind": "scoped-practice",
+      "source": "dist/world/act-six-routes.mjs",
+      "scope": "Act VI routes. Dot leaves at 9 and takes 3 hours each way; pick when she gets home. The answer is checked. Whole hours only."
+    },
+    {
+      "game": "willowbank",
+      "topicId": "mt_aWOK1npO5s",
+      "kind": "scoped-practice",
+      "source": "dist/world/plan-ahead.mjs",
+      "scope": "Plan ahead. Check whether Pip got the right change, fix three pennies for a 6¢ bun from 10¢, and make 12¢ change for an 8¢ box from 20¢ two ways. The dish shows the total and the reply says over, short or right. Pretend cents with pennies and nickels; pounds and pence and totalling prices are not asked."
+    },
+    {
+      "game": "willowbank",
+      "topicId": "mt_gu0NPDvlhY",
+      "kind": "scoped-practice",
+      "source": "dist/world/costume-rack.mjs",
+      "scope": "Costume rack (Story Loft). File outfit photos in a hat-by-bow grid, find the missing pairs. A café menu uses the same grid. For Mira's hat the player guesses how many photos are needed before taking them. The rack counts filled places. Up to three by three; explaining why the total is a product is not asked."
+    },
+    {
+      "game": "willowbank",
+      "topicId": "mt_KbCCmLmxYN",
+      "kind": "scoped-practice",
+      "source": "dist/world/lantern-time.mjs",
+      "scope": "Which boat took the lanterns? (Gazette). Underline the telling phrase, mark the bell and a departure on a quay strip, and pick a boat or leave the name blank. Late-bell and same-stamp editions require leaving it blank or choosing the only boat that fits. A garden chart separates a checked zero from an unchecked dash. Each step is checked."
+    },
+    {
+      "game": "willowbank",
+      "topicId": "mt_OlhMP7ShFT",
+      "kind": "scoped-practice",
+      "source": "dist/world/lantern-time.mjs",
+      "scope": "Which boat took the lanterns?, Try a picture clue with Dot. Pick the thing Dot's sentence names, then the detail only the drawing adds (a sprout, not a price). Wrong picks get their own replies. One optional example."
     }
   ],
   "increments": [
