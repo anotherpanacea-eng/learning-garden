@@ -73,26 +73,118 @@ Both have a spec crosswalk naming the topic, and the code was checked here.
 - `mt__p5n8z5soJ` Step-by-Step Instructions, Bobbin's card rail (spec 675): **record, practice.** It is an existing topic, so the distinct count is unchanged. The prerequisite *Computers in Everyday Life* `mt_XbGfVhfiUz` is touched only by one contrast line and is not recorded.
 - `mt_zkFbMLpu3U` Comparing Capacity, Pip's jug (spec 679): **record, practice.** Compare checks an optional prediction about two equal-sized jugs. The delivery board combines orders in one jug. This is the only new distinct topic from outside the audit. Spec 679's *Simple Fraction Sums* `mt_a1FdAsRKOF` is held, because the game computes the combined fill and does not ask the player to add like fractions. The order board displays fraction labels.
 
-## Not reviewed yet: about twenty encounters built after the audit
+## Encounters built after the audit
 
-These shipped after `1826bf97` and have no declarations yet. Each needs the same code check before anything is recorded. Spec crosswalks exist for some of them.
+The first pass left about twenty post-audit encounters unreviewed. The [second pass](#second-pass-23-december-2026) below covers them and specs 706 to 712.
 
-| Encounter (module) | Spec with a crosswalk |
-| --- | --- |
-| Floating market and High Ford (`market-rate`, `reed-trade`, `high-ford`) | 680, 697 (division as sharing, repeated addition, turns and directions, positional language) |
-| Pip's tail bow (`bow`) | 678 |
-| Bramble's curiosity tray (`tray`) | 676 |
-| Dot's globe (`globe`) | 677 |
-| Ember's regroup and batch planner (`regroup`, `batch-planner`) | 679, 679b |
-| Guessing Owl, wind bag, bridge deck, last crate, sound paths (`seed-owl`, `wind-bag`, `bridge-deck`, `last-crate`, `sound-paths`) | 702, 704 |
-| Gazette headline (`headline`) | 697 |
-| Acts III to VI chapters (`act-three` … `act-six`, `second-shower`, `returns`, `plan-ahead`) | 683–686; 684 lists fair-testing and recording-data candidates |
-| Costume rack, lantern time, missing date, ribbon box, ribbon cut | none found |
-
-## Checks run
+## Checks run (first pass)
 
 - `node scripts/build-learning-atlas.mjs --check`: 223 references across 124 topics.
 - `node test/grownup-atlas-checks.mjs`: passed with 223 references and 124 linked topics.
 - `node test/factory-f2f3-checks.mjs`: its pinned coverage counts move from 77 to 90 candidate topics covered and from 109 to 124 mapped. Those two numbers are the only test change.
+
+## Second pass (23 December 2026)
+
+- **Scope:** the post-audit encounters listed by the first pass, encounters 706 to 712 (front page, sliding scenery, under the floor, queue bench, two boxes, borrowed rhyme, Wick's lantern), and five more modules added since the audit (`music-box`, `score`, `nile-cards`, `proof-desk`, `wind-pennant`). Checked on `main` at `494a29f`.
+- **Method:** the same rules as above. Each module's code was read for what the player does and what the game checks; spec crosswalks were used only to find candidates. Codex's corrections in PR 780 (`00c7964`) set the wording: say what the player does, what the game supplies, and what is not asked.
+- **Saved progress:** none of these references reads a save. Visit-only work counts the same as kept work.
+
+### Result
+
+| | Before | After |
+| --- | ---: | ---: |
+| Distinct topics with any reference | 124 | 157 |
+| Declared references | 223 | 277 |
+| Willowbank references | 31 | 85 |
+| Practice / explanation among the new 54 | | 41 / 13 |
+
+`test/factory-f2f3-checks.mjs` pins two counts, which move from 90 to 117 candidate topics covered and from 124 to 157 mapped.
+
+### Verdicts by encounter
+
+Record means a new reference. Hold means the topic stays unmapped from this encounter. "No new" means the topic already has a Willowbank reference that covers the same move.
+
+| Encounter (module) | Topic | Verdict | What decided it |
+| --- | --- | --- | --- |
+| 706 Front page (`front-page`) | `mt_EedcpioR0v` Recommendation Systems and Filter Bubbles | Record, practice | Finding the hidden story, saying what the pile shows and what the rule uses are each answered with distinct replies. The day 3 prediction is not checked, which the scope says. |
+| | `mt_kH1DzOPsXG` Data and Information for Computers | Explanation | One optional Get ready question about what a scan log can record. |
+| | `mt__p5n8z5soJ` Step-by-Step Instructions | No new | Scan and swap; the game states which card moved. Bobbin's rail already holds practice. |
+| | `mt_XbGfVhfiUz` Computers in Everyday Life | Hold | Input and output taps only explain. |
+| 707 Sliding scenery (`sliding-scenery`) | `mt_-p_xp4hMvh` Friction & Surfaces | Record, practice | Same sled, same mark, three mats, with a prediction. The finding sentence and the word friction are supplied. |
+| | `mt_qgb76wHN2X` Fair testing | Record, practice | The miller's chute marks unfair runs and gives a mat only after fair top-mark runs and a supported reason. The first pass held this topic because the regatta fixes the race; here the player sets the comparison. |
+| | `mt_B3W5EfimJw` Pushes & Pulls | Record, practice (second reference) | Get ready checks push or pull by direction. The regatta reference covers strength only. |
+| | `mt_GBY8enpzO0` Forces Vocabulary | Explanation | One word, friction, placed on the opposing arrow. |
+| 708 Under the floor (`under-floor`) | `mt_fL1Xz8ostr` Expressive and Sensory Language | Record, practice | Sound and feeling words are tapped and checked, with a changed word and a crowded-room transfer. |
+| | `mt_mLPEMpYb_R` Listening to Texts Read Aloud | Hold | The game itself says the printed route gives no evidence of listening. |
+| 709 Queue bench (`queue-bench`) | `mt_91f1XFvGZq` Writing opinions | Record, practice | Tile opinion and reason; replies question reasons that do not fit. The 23 December tablet play found that replies end in questions and an unchanged revision is accepted; the scope says both. |
+| | `mt_o8ciHks8t2` Writing Process Vocabulary | Record, practice | Plan, draft and revision labels are matched to cards and checked. Three terms only. |
+| | `mt_N8CpN1EJrP` Building sentences | Explanation | The fragment repair has one supplied button. |
+| | `mt_PJyCGJz5Hv` Saying Sentences Before Writing Them | Hold | A prompt to say it aloud; nothing observes speech. |
+| 710 Two boxes (`two-boxes`) | `mt_AzTrT5ySCx` AI in Daily Life | Record, practice | List box versus learned guesser, decided from evidence, plus rule versus examples. Naming everyday AI is not asked. |
+| | `mt_WRRv1ABECC` Smart Versus Not-Smart Devices | Record, practice | Timer lamp versus light lamp and reader versus person, each checked. |
+| | `mt_XbGfVhfiUz` Computers in Everyday Life | Explanation | One contrast line about the reader following instructions. |
+| 711 Borrowed rhyme (`borrowed-rhyme`) | `mt_YNe6siFTFq` Writing Poetry | Record, practice | Line two is built from beat tiles and stepped against four footprints; extra beats land in the puddle. Rhyme and recitation are not checked. |
+| | `mt_4GiE83rJF_` Rhyming words | Hold | Get ready says only the player's ears can tell. Nothing is checked. |
+| 712 Wick's lantern (`lantern-plan`) | `mt_loYPGHJ8lm` Reading and drawing circuit diagrams | Record, practice | Symbols matched, a plan copied by drawing wires, then tested, and the lighting plan chosen. |
+| | `mt_Hah24nbToi` How switches work | Explanation | The switch demonstration. A Glow or Stay off choice is required before a test, but both guesses get the same feedback. |
+| 676 Curiosity tray (`tray`) | `mt_dpM1l5IOk6` Dinosaurs Were Real | Record, practice | Real animal, story or can't tell stamps get distinct replies, and the time ribbon pushes the tag back. |
+| | `mt_bKlnc7dyVK` Fossils & Palaeontologists | Hold | The words fossil and palaeontologist never appear. |
+| | `mt_BnabTHkNIp` Famous Dinosaur Species | Hold | One species named on a card. |
+| 677 Dot's globe (`globe`) | `mt_m31_gPS8F1` What Ocean Animals Need | Record, practice | Need cards pinned to places, each reply judged. |
+| | `mt_mRCPP_Ab2W` Whales & Dolphins Are Mammals | Explanation | The fish-or-whale table is not checked; Dot explains once it is filled. |
+| | `mt_oAg79ju344` What Is the Ocean?; `mt_4uPnLieBPN` Where Are the Poles?; `mt_FZ_ixwU1p1` What Is a Rainforest? | Explanation (each) | Shown on the globe and in replies; no question asks for the move. |
+| 678 Tail bow (`bow`) | `mt_WXW0hjNhph` Patterns & Sequences | Record, practice (second reference) | The fold checks a guess about which colour meets itself. |
+| | `mt_0u4KLbvBa1` Odd and even numbers; `mt_hR2Y7NhMSY` Lines of symmetry | Hold | Pairing picture without the words; a one-dimensional mirror joke. |
+| Ribbon box (`ribbon-box`) | `mt_WXW0hjNhph` Patterns & Sequences | Record, practice (third reference) | The player names the repeat from the clasp, which the gate scope said was not asked there. |
+| 679 Regroup (`regroup`) | `mt_C9ZfT-4cgn`, `mt_LpSuPgL31x` | No new | The oven question is not judged and Fill plates is supplied. The supper counter already holds both references. |
+| 696 Batch planner (`batch-planner`) | `mt_Zdv-b-iW5K` Multiplication and Division Word Problems | Record, practice | Fewest whole batches for 14 or 18 puffs, with short, exact and over-baked replies. |
+| | `mt_p-nbe0w_lf` Division with remainders | Explanation | The worked example rounds up; no notation. |
+| Act III seed bundles (`act-three-seeds`) | `mt_Zdv-b-iW5K` | Record, practice (second reference) | Crates times seedlings per crate is checked against the total. |
+| 680 Market rate (`market-rate`) | `mt_h0gJcSuwdL`, `mt_LpSuPgL31x`, `mt_PZ909yPrEC` | No new | The mat makes each exchange. Pip's pairs are counted for him. |
+| 680/697 Reed trade (`reed-trade`) | `mt_h0gJcSuwdL` Ratio Problems | Explanation | The rate is fixed and the mat trades; replies judge the send but no missing value is found by multiplication, as with the birthday tray. |
+| 705 Ribbon cut (`ribbon-cut`) | `mt_h0gJcSuwdL` Ratio Problems | Record, practice | The player builds both parts and finds Dot's 12 from Pip's 8. This is the first practice reference for the topic. |
+| | `mt_ePXg_XyCKU` Bar Models for Ratios | Record, practice | Block counts and block size are the player's; the game checks fit and share. |
+| 680 High Ford (`high-ford`) | `mt_Y9XKzLrUAZ` Turns & Directions | Record, practice | Left or right at two forks, mirrored on the way home, with a dead end for a wrong turn. |
+| | `mt_qeZYF6HZ4o` Positional Language | No new | The quay reference covers it. |
+| 697 Gazette headline (`headline`) | `mt_lp3qyEujIv` Inference vs Explicit Meaning | Record, practice | Photo and dispatch lines are judged on what the source shows. |
+| | `mt_OyOYHlZ2_T` Responding to Writing Feedback | Record, practice | The line is changed after the editor's reply and judged again. Tiles only. |
+| | `mt_I65kFjWwnF` Revising and editing | Hold | No spelling, punctuation or tense editing. |
+| Guessing Owl (`seed-owl`) | `mt_ofOGCQ7FWj` Patterns and Classification | Record, practice | The player picks the rule that sorts every packet; colour fails on a counterexample. |
+| Wind bag (`wind-bag`) | `mt_J4j7d3iAfg` Simple Chance Experiments | Record, practice | Draws with replacement, tallies against the expected two in four, then a changed bag. |
+| Wind pennant (`wind-pennant`) | `mt_iFFKZd-Vgv` Likelihood Language | Record, practice | Possible and impossible headlines for a bag are checked. The wider vocabulary is only in a hint. |
+| Bridge deck (`bridge-deck`) | `mt_nNYo5A-7Bl` Comparing Design Solutions | Record, practice | Two strips tested on cost and load, with replies. |
+| | `mt_e3-_toGuWf` Testing Materials for Uses | Hold | Invented strip rules make no claim about real materials. |
+| Sound paths (`sound-paths`) | `mt_BO_AHGLCk0` Thunder & Lightning | Record, practice | Which sound arrives first and who is farther are checked. |
+| | `mt_TlLE4cZgOr` Rain & Puddles | Record, practice | The cloud-to-puddle order is checked. Evaporation is not taught. |
+| | `mt_IhWzO4sQPg` Cloud Types | Record, practice | Cumulus, stratus or too little, each checked. |
+| | `mt_4pLvMN8uzL` Storm Safety | Explanation | The card names the right choice before the player picks. |
+| Last crate (`last-crate`) | `mt_2GDBmKCJxs` Different Accounts of the Same Event; `mt_wWlZoLQBR6` Checking Sources Against Each Other | Record, practice (each) | Agree, conflict or different moments, and slip matching, all checked. |
+| Missing date (`missing-date`) | `mt_wWlZoLQBR6` Checking Sources Against Each Other | Record, practice (second reference) | Shared detail and filing an undated page as open. |
+| | `mt_X0Tr8IYaEd` Correlation vs Causation | Record, practice | Backed-or-check marks on a claim are judged; two same-year changes block the cause. |
+| Act IV account (`act-four-account`) | `mt_X0Tr8IYaEd` Correlation vs Causation | Explanation | Either side is accepted; the replies and picnic example carry the idea. |
+| | Ordering pages by year | Hold | The order depends on comparing year numbers. |
+| Act IV orchard (`act-four-orchard`) | `mt_Hw70LI5xza` Observation vs Interpretation | Record, practice | Saw-or-guessed note sorting is checked. The existing reed-post reference stays an explanation. |
+| | `mt_Wa44s-f8Ws` Simple tests and experiments | Hold | The trays are set by the game and the prediction is not judged, as with the regatta. |
+| Act III route (`act-three-route`) | `mt_4emC463IyW` Comparing Time Durations | Record, practice | 8:00 plus 45 minutes; minutes early or late are reported. |
+| Act VI routes (`act-six-routes`) | `mt_4emC463IyW` | Record, practice (second reference) | Round trip in whole hours, checked. The latest-start question in `act-six-rain` is the same move and is not recorded separately. |
+| Plan ahead (`plan-ahead`) | `mt_aWOK1npO5s` Making Change | Record, practice | Check, fix and make change two ways in cents. |
+| Second shower (`second-shower`) | `mt_qgb76wHN2X` Fair testing | Record, practice (second reference) | The player sets starts and rain; the reply names what is unmatched. |
+| | Drop predictions | Hold | Counting into a capacity, no new topic. |
+| Returns (`returns`) | `mt_qgb76wHN2X`, `mt_h0gJcSuwdL`, `mt_lp3qyEujIv` | No new | The fair-test counterexample, basket reserve and witness line repeat moves recorded at the second shower, reed trade and headline. |
+| Costume rack (`costume-rack`) | `mt_gu0NPDvlhY` Systematic Listing | Record, practice | Hat-by-bow grid, missing pairs and a guess before filling. |
+| Lantern time (`lantern-time`) | `mt_KbCCmLmxYN` Interpreting visual information in texts | Record, practice | Phrase, strip marks and a supported boat or blank, checked; zero versus dash. |
+| | `mt_OlhMP7ShFT` Pictures and Text Working Together | Record, practice | The example checks the named item and the detail only the drawing adds. |
+| Acts III to VI other chapters (`act-three-letters`, `act-four-meeting`, `act-five-paths`, `act-five-props`, `act-six-journey`, `act-six-exchange`, `act-six-ending`) | none | Hold | Story choices, props and sorting rehearsals with no checked teaching move. The French and Spanish greeting cards are language choices this atlas does not map. |
+| Proof desk (`proof-desk`) | `mt_OyOYHlZ2_T`, `mt_I65kFjWwnF` | Hold | The editor never reads the writer's words. |
+| Nile cards (`nile-cards`) | H2 candidates | Hold | Its own header says readings and strips are free and never checked. |
+| Music box, score (`music-box`, `score`) | none | Hold | Story-stage display. |
+
+### Checks run (second pass)
+
+- `node scripts/build-learning-atlas.mjs --check`: 277 references across 157 topics.
+- `node test/grownup-atlas-checks.mjs`: passed with 277 references and 157 linked topics.
+- `node test/factory-f2f3-checks.mjs`: passed after the two pinned counts changed.
+- `node scripts/run-checks.mjs`: all checks passed (atlas, story packs, 406 source suites).
+- `python3 test/grownup-atlas-browser.py`: 497 checks passed across 82 declared routes. It needs Python Playwright and `CHROME_PATH`, and takes about 20 minutes in the cloud container.
 
 Marble Skill Taxonomy (v1) © Generative Spark, Inc. (Marble), pinned at `96a7933`. Database, graph and derived index: ODbL-1.0. Topic names and source-derived text: CC-BY-SA-4.0.
