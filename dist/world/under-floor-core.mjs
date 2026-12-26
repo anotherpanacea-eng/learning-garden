@@ -61,7 +61,7 @@ export function roomReply(phrase) {
     'The room was quiet.': 'Quiet tells us how the room sounds.' + ask,
     'The room was silent.': 'Silent tells us how the room sounds.' + ask,
     'Six chairs': 'Six chairs tells us how many.' + ask,
-    'stood in a row': 'A row tells us how the chairs line up, with space between them.' + ask,
+    'stood in a row': 'A row tells us how the chairs line up. It doesn’t tell us how close they are.' + ask,
   };
   return {text: replies[phrase], crowded: phrase === crowded || phrase === roomB[1]};
 }
