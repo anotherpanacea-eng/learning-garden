@@ -56,9 +56,18 @@ def serve_world():
         def log_message(self, *_):
             pass
 
-    server = http.server.ThreadingHTTPServer(('127.0.0.1', 0), Handler)
+    class Server(http.server.ThreadingHTTPServer):
+        def __exit__(self, *_):
+            # Stop the polling thread before closing its socket. Closing first
+            # makes Windows raise WinError 10038 in serve_forever at teardown.
+            self.shutdown()
+            self.worker.join()
+            self.server_close()
+
+    server = Server(('127.0.0.1', 0), Handler)
     server.prototype = False
-    Thread(target=server.serve_forever, daemon=True).start()
+    server.worker = Thread(target=server.serve_forever, daemon=True)
+    server.worker.start()
     return server
 
 
