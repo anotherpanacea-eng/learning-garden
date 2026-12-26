@@ -1,4 +1,5 @@
 """Synthetic native Chrome journeys. Optional MILL_ENERGY_TEST_URL uses verified hosted bytes."""
+from urllib.parse import urljoin
 import sys
 sys.dont_write_bytecode=True
 import functools,http.server,json,os,subprocess,tempfile,threading
@@ -129,7 +130,7 @@ def main():
  class Quiet(http.server.SimpleHTTPRequestHandler):
   def log_message(self,*args):pass
  class Server(http.server.ThreadingHTTPServer):request_queue_size=128;daemon_threads=True
- server=Server(('127.0.0.1',0),functools.partial(Quiet,directory=str(ROOT/'dist')));threading.Thread(target=server.serve_forever,daemon=True).start();base=os.environ.get('MILL_ENERGY_TEST_URL',f'http://127.0.0.1:{server.server_port}/').rstrip('/')+'/'
+ server=Server(('127.0.0.1',0),functools.partial(Quiet,directory=str(ROOT/'dist')));threading.Thread(target=server.serve_forever,daemon=True).start();base=urljoin(os.environ.get('MILL_ENERGY_TEST_URL',f'http://127.0.0.1:{server.server_port}/').rstrip('/')+'/','library.html')
  with sync_playwright() as pw:
   b=pw.chromium.launch(headless=True,executable_path='/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',args=['--disable-quic'])
   try:

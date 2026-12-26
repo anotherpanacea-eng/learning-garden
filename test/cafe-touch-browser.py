@@ -3,6 +3,7 @@
 CAFE_TOUCH_TEST_URL selects local/hosted app; CAFE_TOUCH_ARTIFACTS selects private
 screenshots/downloads. No physical Safari, speech audibility or learning claim.
 """
+from urllib.parse import urljoin
 import sys
 sys.dont_write_bytecode=True
 import copy,functools,http.server,importlib.util,json,os,re,subprocess,tempfile,threading,traceback
@@ -209,7 +210,7 @@ def legacy_repair_controls(browser,base,f):
  context.render();
  </script></body></html>'''.replace('__BASE__',base).replace('__LINKS__',links)
  p.route('**/synthetic-legacy-cafe.html',lambda route:route.fulfill(status=200,content_type='text/html',body=document))
- p.goto(base+'synthetic-legacy-cafe.html#cafe',wait_until='domcontentloaded');p.locator('[data-cafe-view]:not([data-cafe-touch])').wait_for()
+ p.goto(urljoin(base,'synthetic-legacy-cafe.html')+'#cafe',wait_until='domcontentloaded');p.locator('[data-cafe-view]:not([data-cafe-touch])').wait_for()
  click(p,'check');before=current(p)
  h.ok(before['repair']['open'],'legacy count check opens the repair question')
  control=p.locator(action('view-plate'));control.focus();p.keyboard.press('Enter')
@@ -232,7 +233,7 @@ def main():
    def log_message(self,*args):pass
   class Server(http.server.ThreadingHTTPServer):request_queue_size=128;daemon_threads=True
   server=Server(('127.0.0.1',0),functools.partial(Quiet,directory=str(ROOT/'dist')));threading.Thread(target=server.serve_forever,daemon=True).start();base=f'http://127.0.0.1:{server.server_port}/'
- base=base.rstrip('/')+'/'
+ base=urljoin(base.rstrip('/')+'/','library.html')
  with sync_playwright() as pw:
   browser=pw.chromium.launch(headless=True,executable_path=os.environ.get('CHROME_PATH','/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'),args=['--disable-quic'])
   try:

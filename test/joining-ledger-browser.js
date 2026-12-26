@@ -10,7 +10,7 @@ const assert=require('node:assert/strict'),fs=require('node:fs/promises'),path=r
  const bytes=s=>Buffer.byteLength(JSON.stringify(report(s),null,2));
  const pw=await import(process.env.PLAYWRIGHT_MODULE||'playwright'),{chromium}=pw.default||pw;
  const browser=await chromium.launch({headless:true,...(process.env.CHROME_PATH?{executablePath:process.env.CHROME_PATH}:{})});
- const origin=process.env.LEDGER_TEST_URL||'http://127.0.0.1:8000/',artifacts=process.env.LEDGER_ARTIFACTS,contexts=[],errors=[];let count=0;
+ const origin=new URL('library.html',process.env.LEDGER_TEST_URL||'http://127.0.0.1:8000/').href,artifacts=process.env.LEDGER_ARTIFACTS,contexts=[],errors=[];let count=0;
  const eq=(a,b,m)=>{assert.deepEqual(a,b,m);count++;},ok=(v,m)=>{assert.ok(v,m);count++;};
  if(artifacts)await fs.mkdir(artifacts,{recursive:true});
  async function setup(seed=fresh(),width=320,height=800){

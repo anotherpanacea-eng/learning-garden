@@ -4,6 +4,7 @@ Uses actual app storage, Notes transfer and lifecycle predicates. Only the isola
 speech case supplies a local synthetic voice; it does not qualify audible output.
 Artifacts stay outside the checkout. MOONLIGHT_TEST_URL optionally selects a server.
 """
+from urllib.parse import urljoin
 import functools
 import http.server
 import io
@@ -150,7 +151,7 @@ def main():
         server = http.server.ThreadingHTTPServer(('127.0.0.1', 0), functools.partial(Quiet, directory=str(ROOT / 'dist')))
         threading.Thread(target=server.serve_forever, daemon=True).start()
         base = f'http://127.0.0.1:{server.server_port}/'
-    base = base.rstrip('/') + '/'
+    base = urljoin(base.rstrip('/') + '/','library.html')
     with sync_playwright() as pw:
         args = {'headless': True, 'args': ['--disable-quic']}
         if os.environ.get('CHROME_PATH'):

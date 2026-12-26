@@ -4,6 +4,7 @@ Invented notebooks only. One820px touch/keyboard journey plus320/1024 samples.
 Chromium emulation leaves PHYSICAL qualification untested: microscope skill,
 iPad, Safari, VoiceOver, audible speech and learning are not measured.
 """
+from urllib.parse import urljoin
 import sys
 sys.dont_write_bytecode = True
 import copy
@@ -84,7 +85,8 @@ def geometry(p,historical=False):
     # Force letterboxing: the actual SVG CTM must drive input conversion.
     field.evaluate('e=>{e.style.width="360px";e.style.height="260px";e.style.maxWidth="100%"}')
     point=field.evaluate('e=>{const p=new DOMPoint(250,200).matrixTransform(e.getScreenCTM());return {x:p.x,y:p.y}}')
-    p.mouse.click(point['x'],point['y'])
+    # Some platforms snap fractional screen points differently; tap a whole pixel.
+    p.mouse.click(round(point['x']),round(point['y']))
     near(p.locator('[data-lens-target]').first.evaluate('e=>[+e.getAttribute("cx"),+e.getAttribute("cy")]'),[140,90],'actual rendered CTM maps tap to world center150,200',1.2)
     h.ok(focus_is(p,'#lens-field-title'),'pointer recenter focuses field heading')
     click(p,'pan','right')
@@ -313,7 +315,7 @@ def main():
             daemon_threads=True
         server=Server(('127.0.0.1',0),functools.partial(Quiet,directory=str(ROOT/'dist')))
         threading.Thread(target=server.serve_forever,daemon=True).start();base=f'http://127.0.0.1:{server.server_port}/'
-    base=base.rstrip('/')+'/'
+    base=urljoin(base.rstrip('/')+'/','library.html')
     with sync_playwright() as pw:
         browser=pw.chromium.launch(headless=True,executable_path=os.environ.get('CHROME_PATH','/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'),args=['--disable-quic'])
         try:

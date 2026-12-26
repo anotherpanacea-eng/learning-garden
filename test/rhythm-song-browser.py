@@ -1,6 +1,7 @@
 """Synthetic300 native-media/support journeys; default local host ignores Range.
 RHYTHM_SONG_URL selects a hosted release. No audible or physical-device claim.
 """
+from urllib.parse import urljoin
 import copy,functools,http.server,importlib.util,json,os,subprocess,sys,tempfile,threading
 sys.dont_write_bytecode=True
 from pathlib import Path
@@ -18,9 +19,9 @@ def ok(v,m):
 class Quiet(http.server.SimpleHTTPRequestHandler):
  def log_message(self,*args):pass
 class Server(http.server.ThreadingHTTPServer):request_queue_size=128
-server=None;base=os.environ.get('RHYTHM_SONG_URL')
+server=None;base=(os.environ.get('RHYTHM_SONG_URL') and urljoin(os.environ['RHYTHM_SONG_URL'],'library.html'))
 if not base:
- server=Server(('127.0.0.1',0),functools.partial(Quiet,directory=str(ROOT/'dist')));threading.Thread(target=server.serve_forever,daemon=True).start();base=f'http://127.0.0.1:{server.server_port}/'
+ server=Server(('127.0.0.1',0),functools.partial(Quiet,directory=str(ROOT/'dist')));threading.Thread(target=server.serve_forever,daemon=True).start();base=f'http://127.0.0.1:{server.server_port}/library.html'
 
 def setup(browser,width,seed,label,normal=False):
  c,p=H.setup(browser,width,seed,label);p.emulate_media(reduced_motion='no-preference' if normal else 'reduce');requests=[]

@@ -3,7 +3,7 @@ const assert=require('node:assert/strict'),path=require('node:path'),fs=require(
 (async()=>{
  const load=f=>import(pathToFileURL(path.resolve(__dirname,'../dist',f)).href),{freshState}=await load('core.mjs'),transfer=await load('progress-transfer.mjs'),paving=await load('garden-paving-core.mjs'),{pavingCases}=await load('garden-paving-content.mjs'),post=await load('post-office-core.mjs'),rival=await load('post-rival.mjs'),{connectionFrom}=await load('learning-connection-data.mjs'),{learningSource}=await load('learning-connections.mjs'),{areas}=await load('broad-content.mjs'),{generatedBroad}=await load('broad-variants.mjs'),cafe=await load('cafe-core.mjs');
  const {chromium}=await import(process.env.PLAYWRIGHT_MODULE||'playwright'),browser=await chromium.launch({headless:true,...(process.env.CHROME_PATH?{executablePath:process.env.CHROME_PATH}:{})});
- const base=process.env.PAVING_TEST_URL||'http://127.0.0.1:4190/',errors=[];let count=0;const ok=(x,m)=>{assert.ok(x,m);count++;},eq=(a,b,m)=>{assert.deepEqual(a,b,m);count++;},tap=(p,s)=>p.locator(s).first().tap(),copy=structuredClone;
+ const base=new URL('library.html',process.env.PAVING_TEST_URL||'http://127.0.0.1:4190/').href,errors=[];let count=0;const ok=(x,m)=>{assert.ok(x,m);count++;},eq=(a,b,m)=>{assert.deepEqual(a,b,m);count++;},tap=(p,s)=>p.locator(s).first().tap(),copy=structuredClone;
  const seed=()=>{const s=transfer.initializeExplorerState(freshState());s.garden.welcomeFilmSeen=true;return s;};
  const saved=p=>p.evaluate(()=>{const r=JSON.parse(localStorage.getItem('learning-garden-explorers'));return JSON.parse(localStorage.getItem('number-garden-v1:'+r.activeId));});
  const current=async p=>{const r=(await saved(p)).gardenPaving;return r.cases[r.current];};

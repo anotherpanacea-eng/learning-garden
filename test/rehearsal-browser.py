@@ -22,7 +22,7 @@ def setup(browser,base,seed,width=820,height=1000):
  p=c.new_page();p.set_default_timeout(15000);p.on('pageerror',lambda e:h.errors.append(str(e)));p.on('console',lambda m:h.errors.append(m.text) if m.type=='error' else None);p.on('response',lambda r:h.errors.append('HTTP '+str(r.status)+' '+r.url) if r.status>=400 else None)
  p.goto(base+'#loft',wait_until='networkidle');p.locator('[data-rehearsal-open],[data-select-explorer="explorer-1"]').first.wait_for()
  if p.locator('[data-select-explorer="explorer-1"]').count():
-  p.locator('[data-select-explorer="explorer-1"]').click();p.wait_for_url('**/#home');p.evaluate('location.hash="#loft"')
+  p.locator('[data-select-explorer="explorer-1"]').click();p.wait_for_url('**/library.html#home');p.evaluate('location.hash="#loft"')
  p.locator('[data-rehearsal-open]').wait_for();return c,p
 def sel(name,value=None):return '[data-rc-'+name+('="'+str(value)+'"' if value is not None else '')+']'
 def click(p,name,value=None):
@@ -88,7 +88,7 @@ def transfer(browser,base,seed,report):
   click(p,'keep');h.ok(rows(p)[-1]['id']=='rehearsal-901','future canonical IDs reserve suffixes');h.ok(rows(p)[:-1]==altered['rehearsalScripts'],'raw unreadable and duplicate rows stay exact')
   expected=copy.deepcopy(h.book(p));active=p.evaluate('JSON.parse(localStorage.getItem("learning-garden-explorers")).activeId');p.reload();p.locator('[data-rehearsal-open],[data-select-explorer]').first.wait_for()
   if p.locator('[data-select-explorer="'+active+'"]').count():
-   p.locator('[data-select-explorer="'+active+'"]').click();p.wait_for_url('**/#home');p.evaluate('location.hash="#loft"')
+   p.locator('[data-select-explorer="'+active+'"]').click();p.wait_for_url('**/library.html#home');p.evaluate('location.hash="#loft"')
   p.locator('[data-rehearsal-open]').wait_for();h.ok(h.book(p)['rehearsalScripts']==expected['rehearsalScripts'],'reload never regrades saved words');again=h.export_notes(p,'rehearsal-redownload');h.ok(again['rehearsalScripts']==expected['rehearsalScripts'],'actual redownload remains exact')
   p.locator('#explorer-switch').click();p.locator('[data-select-explorer="explorer-1"]').click();p.wait_for_function('JSON.parse(localStorage.getItem("learning-garden-explorers")).activeId==="explorer-1"');h.ok(h.book(p)==original,'imported explorer leaves original notebook untouched')
  finally:c.close()
@@ -161,7 +161,7 @@ def main():
   protocol_version='HTTP/1.1'
   def log_message(self,*args):pass
  class Server(http.server.ThreadingHTTPServer):request_queue_size=128;daemon_threads=True
- server=Server(('127.0.0.1',0),functools.partial(Quiet,directory=str(ROOT/'dist')));threading.Thread(target=server.serve_forever,daemon=True).start();base=f'http://127.0.0.1:{server.server_port}/'
+ server=Server(('127.0.0.1',0),functools.partial(Quiet,directory=str(ROOT/'dist')));threading.Thread(target=server.serve_forever,daemon=True).start();base=f'http://127.0.0.1:{server.server_port}/library.html'
  try:
   with sync_playwright() as pw:
    b=pw.chromium.launch(executable_path=os.environ.get('CHROME_PATH','/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'),args=['--disable-quic'])

@@ -3,7 +3,7 @@ const assert=require('node:assert/strict'),path=require('node:path'),fs=require(
 (async()=>{
  const root=path.resolve(__dirname,'..'),load=f=>import(pathToFileURL(path.join(root,'dist',f)).href),{freshState,recommendations}=await load('core.mjs'),{initializeExplorerState,prepareProgressImport}=await load('progress-transfer.mjs'),{freshComparisonRoot}=await load('comparing-orders-core.mjs'),{MAX_IMPORT_BYTES}=await load('progress-limits.mjs'),{itemById}=await load('broad-core.mjs'),{generatedBroad}=await load('broad-variants.mjs');
  const pw=await import(process.env.PLAYWRIGHT_MODULE||'playwright'),{chromium}=pw.default||pw,browser=await chromium.launch({headless:true,...(process.env.CHROME_PATH?{executablePath:process.env.CHROME_PATH}:{})});
- const base=process.env.COMPARISON_TEST_URL||'http://127.0.0.1:8765/',errors=[];let n=0;
+ const base=new URL('library.html',process.env.COMPARISON_TEST_URL||'http://127.0.0.1:8765/').href,errors=[];let n=0;
  const eq=(a,b,label)=>{assert.deepEqual(a,b,label);n++;},ok=(x,label)=>{assert.ok(x,label);n++;};
  const seed=()=>{const s=initializeExplorerState(freshState());s.garden.welcomeFilmSeen=true;return s;};
  let matching;for(let i=0;i<3000&&!matching;i++){const q=generatedBroad(itemById('number-foundation'),'comparison-browser-'+i);if(q.variant.params.type==='bundle'&&q.variant.params.tens===2&&q.variant.params.ones===3)matching=q;}ok(matching,'authoritative matching broad question available');

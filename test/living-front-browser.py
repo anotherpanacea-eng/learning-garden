@@ -65,7 +65,7 @@ def main():
                 ok(order[:3] == ['page-heading', 'drawn-howto', 'spiral-welcome'], f'{width}: the animal choice follows the heading: {order[:4]}')
                 ok(p.locator('.living-page .body-hub-entry').count() == 0, f'{width}: no strip above the animal choice')
                 shelf = p.locator('main .room-shelf')
-                ok(shelf.count() == 1 and shelf.locator('.room-shelf-grid > *').count() == 11, f'{width}: eleven shelf entries')
+                ok(shelf.count() == 1 and shelf.locator('.room-shelf-grid > *').count() == 12, f'{width}: twelve shelf entries')
                 inside = shelf.evaluate("s=>[...s.querySelectorAll('a[href^=\\'#\\']')].map(a=>a.getAttribute('href'))")
                 ok(all(inside.count(r) == 1 for r in STRIPS), f'{width}: each strip once on the shelf: {inside}')
                 spill = p.evaluate("()=>[...document.querySelectorAll('.room-shelf-grid > *')].flatMap(c=>{const r=c.getBoundingClientRect();return [...c.querySelectorAll('*')].filter(e=>{const q=e.getBoundingClientRect();return q.width&&(q.right>r.right+1||q.left<r.left-1);}).map(e=>e.tagName+'.'+e.className)})")
