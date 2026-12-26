@@ -28,3 +28,6 @@
 /* Make room for the link on narrow screens: "Exploring as" stays for screen readers. */
 @media(max-width:600px){.header.garden-header:has(.return-to-world:not([hidden])) .explorer-chip>span:first-child{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}}
 @media(max-width:480px){.header.garden-header .explorer-chip>span:first-child{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}}
+/* 471-480px: the controls only just fit one row without the link, so while it
+   is shown drop the decorative brand and notes pictures (names unchanged). */
+@media(max-width:480px){.header.garden-header:has(.return-to-world:not([hidden])) .brand svg,.header.garden-header:has(.return-to-world:not([hidden])) .notes-link img{display:none}.header.garden-header:has(.return-to-world:not([hidden])) .brand{min-height:44px}}
