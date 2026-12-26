@@ -209,6 +209,15 @@ def short_sound(browser, origin):
     voice['hear'](page, '#keeper-hear')
     expect(status).to_contain_text('full story')
     assert page.evaluate('__voiceProbe.spoken.length') == 0
+    # Muted: the reader's own message stands, and nothing plays or is spoken.
+    page.locator('#keeper-hear').tap()  # stop the recording first
+    page.locator('#keeper-sound').tap()
+    clips = voice['starts'](page)
+    page.locator('#keeper-hear').tap()
+    expect(status).to_have_text('Sound is off.')
+    voice['no_late_audio'](page, clips, 0)
+    expect(status).to_have_text('Sound is off.')
+    page.locator('#keeper-sound').tap()
     first['close_story'](page)
 
     # A local English voice: the Short text is spoken and no recording plays.

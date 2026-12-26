@@ -56,7 +56,7 @@ export function attachFirstPage(scene, round, farms, refresh, audio, serve, town
   island.src = new URL('./art/flooded-island.webp', import.meta.url);
   let pack, stop, current, orchard, trace, narration, cues, visit = 0;
   // A Short page has no recording. Without a device voice, Hear plays the recorded full telling.
-  let recorded = null;
+  let recorded = null, hearing = 0;
   const arrivals = attachArrivals(scene, farms, refresh, audio, () => {
     if (dialog.open) show(openAt(round.story));
   });
@@ -663,9 +663,15 @@ export function attachFirstPage(scene, round, farms, refresh, audio, serve, town
   });
   hear.addEventListener('click', () => {
     if (!dialog.open || book.hidden) return;
+    const tap = ++hearing;
     if (recorded && !cues && !localVoice()) {
-      void audio.read(recorded.cues, recorded.narration, voiceStatus);
-      voiceStatus.textContent = 'This device has no reading voice, so you will hear the full story.';
+      // The reader owns muted and failure messages. Explain only a recording that actually started.
+      const offer = recorded;
+      void audio.read(offer.cues, offer.narration, voiceStatus).then(() => {
+        if (tap === hearing && recorded === offer && dialog.open && !voiceStatus.textContent) {
+          voiceStatus.textContent = 'This device has no reading voice, so you will hear the full story.';
+        }
+      });
       return;
     }
     void audio.read(cues, narration, voiceStatus);
