@@ -4,6 +4,7 @@ import {readContent, valley} from './core.mjs';
 import {canCelebrate, offers} from './loft-core.mjs';
 import {hasPageOneRead, openAt, readings} from './first-page-core.mjs';
 import {atReading} from './at-short.mjs';
+import {localVoice} from './narration.mjs';
 import {canChooseArrival, markInheritedRead} from './story-layer-core.mjs';
 import {attachArrivals} from './story-arrivals.mjs';
 import {showPicture} from './paint.mjs';
@@ -54,6 +55,8 @@ export function attachFirstPage(scene, round, farms, refresh, audio, serve, town
   const island = new Image();
   island.src = new URL('./art/flooded-island.webp', import.meta.url);
   let pack, stop, current, orchard, trace, narration, cues, visit = 0;
+  // A Short page has no recording. Without a device voice, Hear plays the recorded full telling.
+  let recorded = null;
   const arrivals = attachArrivals(scene, farms, refresh, audio, () => {
     if (dialog.open) show(openAt(round.story));
   });
@@ -378,6 +381,7 @@ export function attachFirstPage(scene, round, farms, refresh, audio, serve, town
     clearComparison();
     audio.stopHearing();
     current = name;
+    recorded = null;
     musicBox(round.story, true, name === 'storm');
     trace = orchard = false;
     const section = pack[name], map = name === 'map';
@@ -471,7 +475,12 @@ export function attachFirstPage(scene, round, farms, refresh, audio, serve, town
       spoken[spoken.length - 1] = number + (tables === 1 ? ' table' : ' tables') + ' served out of six.';
     }
     if (name === 'drying' && tables === 6) cues.push('afterSix');
-    if (rewritten) cues = null;
+    if (rewritten) {
+      const full = [...section.lines];
+      if (name === 'drying' && tables === 6) full.push(pack.afterSix);
+      recorded = {cues, narration: (name === 'storm' ? section.caption + ' ' : '') + full.join(' ')};
+      cues = null;
+    }
     narration = (name === 'storm' ? section.caption + ' ' : '') + spoken.join(' ');
     if (name === 'parcel' || name === 'label') {
       offerChoices();
@@ -654,6 +663,11 @@ export function attachFirstPage(scene, round, farms, refresh, audio, serve, town
   });
   hear.addEventListener('click', () => {
     if (!dialog.open || book.hidden) return;
+    if (recorded && !cues && !localVoice()) {
+      void audio.read(recorded.cues, recorded.narration, voiceStatus);
+      voiceStatus.textContent = 'This device has no reading voice, so you will hear the full story.';
+      return;
+    }
     void audio.read(cues, narration, voiceStatus);
   });
   barn.addEventListener('click', () => {
