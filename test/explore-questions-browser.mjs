@@ -5,8 +5,10 @@ import path from 'node:path';
 const {chromium}=await import(process.env.PLAYWRIGHT_MODULE||'playwright');
 import {freshState} from '../dist/core.mjs';
 import {initializeExplorerState} from '../dist/progress-transfer.mjs';
-const url=process.env.EXPLORE_TEST_URL;
-if(!url)throw new Error('Serve dist locally and set EXPLORE_TEST_URL.');
+if(!process.env.EXPLORE_TEST_URL)throw new Error('Serve dist locally and set EXPLORE_TEST_URL to its root or its library.html.');
+// "/" is the Home launcher, so a served root resolves to the Library page.
+const page=new URL(process.env.EXPLORE_TEST_URL);if(!page.pathname.endsWith('.html'))page.pathname=page.pathname.replace(/\/?$/,'/library.html');page.hash='';
+const url=page.href;
 const temporary=fs.mkdtempSync(path.join(os.tmpdir(),'garden-explore-'));
 const capture=async(page,name)=>{if(process.env.EXPLORE_ARTIFACTS){fs.mkdirSync(process.env.EXPLORE_ARTIFACTS,{recursive:true});await page.screenshot({path:path.join(process.env.EXPLORE_ARTIFACTS,name),fullPage:true});}};
 const cases={water:['#science/evidence','#science/rain','#science'],sharing:['#cafe/sharing','#cafe/fractions','#workshop/recut'],words:['#post/instructions','#loft/printer','#archive/labels'],neighbors:['#living/bodies','#living/movement','#living/food']};
