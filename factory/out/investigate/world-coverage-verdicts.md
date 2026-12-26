@@ -126,7 +126,7 @@ Record means a new reference. Hold means the topic stays unmapped from this enco
 | 711 Borrowed rhyme (`borrowed-rhyme`) | `mt_YNe6siFTFq` Writing Poetry | Record, practice | Line two is built from beat tiles and stepped against four footprints; extra beats land in the puddle. Rhyme and recitation are not checked. |
 | | `mt_4GiE83rJF_` Rhyming words | Hold | Get ready says only the player's ears can tell. Nothing is checked. |
 | 712 Wick's lantern (`lantern-plan`) | `mt_loYPGHJ8lm` Reading and drawing circuit diagrams | Record, practice | Symbols matched, a plan copied by drawing wires, then tested, and the lighting plan chosen. |
-| | `mt_Hah24nbToi` How switches work | Explanation | The switch demonstration; the prediction is not judged. |
+| | `mt_Hah24nbToi` How switches work | Explanation | The switch demonstration. A Glow or Stay off choice is required before a test, but both guesses get the same feedback. |
 | 676 Curiosity tray (`tray`) | `mt_dpM1l5IOk6` Dinosaurs Were Real | Record, practice | Real animal, story or can't tell stamps get distinct replies, and the time ribbon pushes the tag back. |
 | | `mt_bKlnc7dyVK` Fossils & Palaeontologists | Hold | The words fossil and palaeontologist never appear. |
 | | `mt_BnabTHkNIp` Famous Dinosaur Species | Hold | One species named on a card. |

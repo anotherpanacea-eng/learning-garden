@@ -2270,7 +2270,7 @@
       "topicId": "mt_Hah24nbToi",
       "kind": "explanation",
       "source": "dist/world/lantern-plan.mjs",
-      "scope": "Wick's lantern plan. Opening and closing the switch shows the gap that keeps the lamp off. The player may predict the lamp first, but the prediction is shown beside the result rather than judged."
+      "scope": "Wick's lantern plan. Opening and closing the switch shows the gap that keeps the lamp off. Choose Glow or Stay off to test a drawing. The choice stays visible while the game explains what the circuit does."
     },
     {
       "game": "willowbank",
