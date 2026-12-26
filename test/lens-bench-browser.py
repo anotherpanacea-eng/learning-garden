@@ -85,7 +85,8 @@ def geometry(p,historical=False):
     # Force letterboxing: the actual SVG CTM must drive input conversion.
     field.evaluate('e=>{e.style.width="360px";e.style.height="260px";e.style.maxWidth="100%"}')
     point=field.evaluate('e=>{const p=new DOMPoint(250,200).matrixTransform(e.getScreenCTM());return {x:p.x,y:p.y}}')
-    p.mouse.click(point['x'],point['y'])
+    # Some platforms snap fractional screen points differently; tap a whole pixel.
+    p.mouse.click(round(point['x']),round(point['y']))
     near(p.locator('[data-lens-target]').first.evaluate('e=>[+e.getAttribute("cx"),+e.getAttribute("cy")]'),[140,90],'actual rendered CTM maps tap to world center150,200',1.2)
     h.ok(focus_is(p,'#lens-field-title'),'pointer recenter focuses field heading')
     click(p,'pan','right')

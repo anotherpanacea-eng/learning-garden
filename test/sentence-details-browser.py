@@ -137,6 +137,8 @@ def journey(browser,base,seed,src):
   picture_focus.click();h.ok(p.evaluate('document.activeElement.id==="details-figure-parcel"'),'picture-focus action focuses the described figure')
   picture_focus.click(modifiers=['Meta']);h.ok(len(c.pages)==1 and p.evaluate('location.hash')==ROUTE,'modified picture-focus click does not open or leave the game')
   picture_focus.click(button='middle');h.ok(len(c.pages)==1 and p.evaluate('location.hash')==ROUTE,'middle picture-focus click has no navigation')
+  # Windows can keep a middle press active (autoscroll); end it before the next tap.
+  p.keyboard.press('Escape')
   act(p,'remove')
   for i,case in enumerate(src['cases']):
    if i:act(p,'scene-next');focus_heading(p,case['title'])
