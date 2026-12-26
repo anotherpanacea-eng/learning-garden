@@ -35,6 +35,20 @@ def titles(box):
     return box.locator('[data-story]').evaluate_all('items => items.map(item => item.dataset.story)')
 
 
+GREEN = 'rgb(33, 87, 76)'
+
+
+def outcome(box, name, expected):
+    btn = box.get_by_role('button', name=name, exact=True)
+    if expected is None:
+        expect(btn).not_to_have_attribute('data-outcome', 'held')
+        expect(btn).not_to_have_attribute('data-outcome', 'missed')
+    else:
+        expect(btn).to_have_attribute('data-outcome', expected)
+    filled = btn.evaluate('b => getComputedStyle(b).backgroundColor')
+    assert (filled == GREEN) == (expected == 'held'), (name, expected, filled)
+
+
 def bramble(pane):
     assert titles(pane) == ['S1', 'W1']
     choose(pane, 'Open the miller’s story for Bramble')
@@ -45,8 +59,13 @@ def bramble(pane):
     expect(pane.get_by_text('Both sides', exact=True)).to_have_attribute('aria-pressed', 'true')
     choose(pane, 'Next day')
     assert titles(pane) == ['S1', 'W1', 'S2']
+    outcome(pane, 'Both sides', None)
     choose(pane, 'Next day')
     assert titles(pane) == ['S1', 'S2', 'S3']
+    # The reveal comes back to the prediction, and a miss no longer looks like a right answer.
+    expect(pane.get_by_role('status')).to_contain_text('You predicted both sides')
+    expect(pane.locator('.fp-verdict')).to_contain_text('pushed the librarian’s story off the front')
+    outcome(pane, 'Both sides', 'missed')
     choose(pane, 'The board hid it')
     expect(pane.get_by_text('Nothing at all')).to_be_hidden()
     choose(pane, 'The Gazette stopped printing it')
@@ -73,9 +92,13 @@ def bramble(pane):
     # A second miller-first run must offer the librarian again.
     choose(pane, 'Try the miller first again')
     choose(pane, 'Open the miller’s story for Bramble')
+    expect(pane.locator('.fp-verdict')).to_be_hidden()
+    outcome(pane, 'Both sides', None)
     choose(pane, 'Only storm stories')
     choose(pane, 'Next day')
     choose(pane, 'Next day')
+    expect(pane.get_by_role('status')).to_contain_text('that’s the day 3 front')
+    outcome(pane, 'Only storm stories', 'held')
     choose(pane, 'The board hid it')
     expect(pane.get_by_text('Nothing at all')).to_be_hidden()
     choose(pane, 'Turn the board over')
@@ -91,7 +114,17 @@ def pair(fold):
     choose(two, 'Run both weeks')
     storm, worse = ['S1', 'S2', 'S3'], ['W1', 'W2', 'W3']
     assert titles(panes.first) == titles(panes.last) == storm
+    first_run = 'First run: you predicted different fronts. Both showed the same three storm stories'
+    verdict = two.locator('.fp-verdict')
+    expect(two.get_by_role('status')).to_contain_text(first_run)
+    expect(verdict).to_contain_text(first_run)
+    outcome(two, 'Different', 'missed')
     choose(two, 'Baker')
+    expect(two.get_by_role('status')).to_contain_text('as you predicted, but only after one opening changed')
+    # The kept sentence names the first run, so it never says the swapped boards match.
+    expect(verdict).to_contain_text(first_run)
+    expect(verdict).not_to_contain_text('match')
+    outcome(two, 'Different', 'missed')
     assert titles(panes.first) == worse and titles(panes.last) == storm
     choose(two, 'Both reason and opening')
     expect(two.get_by_role('status')).to_contain_text('Different reasons, same front')
@@ -99,6 +132,7 @@ def pair(fold):
     fit(fold)
     choose(two, 'Orchard keeper')
     assert titles(panes.first) == storm and titles(panes.last) == worse
+    expect(verdict).to_contain_text(first_run)
     expect(two.get_by_text('First run · Day 5')).to_be_hidden()
     choose(two, 'The first story opened')
     expect(two.get_by_role('status')).to_contain_text('can’t tell why')
@@ -109,6 +143,11 @@ def pair(fold):
         choose(fold, step)
     expect(opener).to_be_focused()
     assert two.inner_text() == before
+    choose(two, 'Replay both original weeks')
+    assert titles(panes.first) == titles(panes.last) == storm
+    expect(two.get_by_role('status')).to_contain_text(first_run)
+    expect(verdict).to_contain_text(first_run)
+    outcome(two, 'Different', 'missed')
 
 
 def play(page, origin):
@@ -130,9 +169,16 @@ def play(page, origin):
     fit(fold)
     choose(fold, 'Get ready')
     ready = fold.locator('[data-reader=ready]')
+    headings = [ready.locator('.fp-task:visible').inner_text()]
+    expect(ready.locator('.fp-tile small:visible')).to_have_count(0)
     choose(ready, '★ Card')
+    expect(ready.locator('.fp-tile small:visible')).to_have_text(['Input'])
+    expect(ready.get_by_role('status')).to_contain_text('Now tap where it comes out')
     choose(ready, 'Left tray')
+    expect(ready.locator('.fp-tile small:visible')).to_have_text(['Input', 'Output'])
+    expect(ready.get_by_role('status')).to_contain_text('The card is the input. The left tray is the output.')
     choose(ready, 'Next')
+    headings.append(ready.locator('.fp-task:visible').inner_text())
     for result in ('left', 'right'):
         if result == 'right':
             choose(ready, 'Swap the first two lines')
@@ -140,6 +186,8 @@ def play(page, origin):
             ready.get_by_role('button', name='Scan').press('Enter')
         expect(ready).to_contain_text('Striped star → ' + result)
     choose(ready, 'Next')
+    headings.append(ready.locator('.fp-task:visible').inner_text())
+    assert len(set(headings)) == 3, headings
     choose(ready, 'Both')
     expect(ready).to_contain_text('can’t tell what Bobbin was thinking')
     choose(fold, 'One reader’s week')
