@@ -83,7 +83,8 @@ export function createReader(getContext) {
           active = null;
           music?.finish();
         };
-        return;
+        // True only when this tap's recording was scheduled. Every other outcome resolves undefined.
+        return true;
       } catch {
         if (active !== reading) return;
         if (music) {

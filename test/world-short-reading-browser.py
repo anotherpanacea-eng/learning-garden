@@ -218,6 +218,19 @@ def short_sound(browser, origin):
     voice['no_late_audio'](page, clips, 0)
     expect(status).to_have_text('Sound is off.')
     page.locator('#keeper-sound').tap()
+    # Mute while the recording is still loading: no notice afterwards, whether the decode
+    # then finishes or fails, and no late audio.
+    for settle in ('resolve', 'reject'):
+        clips = voice['starts'](page)
+        page.evaluate('() => { __voiceProbe.delay = true; __voiceProbe.pending.length = 0; }')
+        page.locator('#keeper-hear').tap()
+        page.wait_for_function('() => __voiceProbe.pending.length > 0')
+        page.locator('#keeper-sound').tap()
+        page.evaluate(f'() => {{ for (const p of __voiceProbe.pending.splice(0)) p.{settle}(); }}')
+        voice['no_late_audio'](page, clips, 0)
+        expect(status).not_to_contain_text('full story')
+        page.evaluate('() => { __voiceProbe.delay = false; }')
+        page.locator('#keeper-sound').tap()
     first['close_story'](page)
 
     # A local English voice: the Short text is spoken and no recording plays.

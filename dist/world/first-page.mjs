@@ -667,8 +667,8 @@ export function attachFirstPage(scene, round, farms, refresh, audio, serve, town
     if (recorded && !cues && !localVoice()) {
       // The reader owns muted and failure messages. Explain only a recording that actually started.
       const offer = recorded;
-      void audio.read(offer.cues, offer.narration, voiceStatus).then(() => {
-        if (tap === hearing && recorded === offer && dialog.open && !voiceStatus.textContent) {
+      void audio.read(offer.cues, offer.narration, voiceStatus).then(started => {
+        if (started === true && tap === hearing && recorded === offer && dialog.open && !voiceStatus.textContent) {
           voiceStatus.textContent = 'This device has no reading voice, so you will hear the full story.';
         }
       });
