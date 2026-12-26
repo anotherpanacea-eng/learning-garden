@@ -1,6 +1,6 @@
 /* Generated for dist/world by scripts/build-world-offline.mjs. */
 const generation = {
-  "fingerprint": "c6b5ba4c874661dc17bd70a2537ebcffa43602e499abcae381b49552d04164a7",
+  "fingerprint": "f846ee859736ceed7e57d7b103b8b870d8282527a2c4f028f57be4ec4381f293",
   "assets": [
     [
       "../act-two-content.mjs",
@@ -836,7 +836,7 @@ const generation = {
     ],
     [
       "front-page.mjs",
-      "770f3dc88cac6a77b4ab5ddd25ff5024f3ccc05e10e33d84886b1d81be9a430f"
+      "cc6bef31dba52e98f34e5bc2d8c714cd8407d453cbf540a0550606d005ddffec"
     ],
     [
       "garden-book.mjs",

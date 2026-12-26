@@ -335,9 +335,9 @@ function pair(pane, prompt) {
     const shown = compareFronts(pages);
     if (!swap) {
       const words = {
-        same: 'You predicted the same fronts, and they match. Different reasons, the same three storm stories.',
-        different: 'You predicted different fronts. They match: the same three storm stories, even with different reasons.',
-        unknown: 'You weren’t sure. The fronts match: the same three storm stories, even with different reasons.',
+        same: 'First run: you predicted the same fronts. Both showed the same three storm stories, even with different reasons.',
+        different: 'First run: you predicted different fronts. Both showed the same three storm stories, even with different reasons.',
+        unknown: 'First run: you weren’t sure. Both showed the same three storm stories, even with different reasons.',
       }[guessed];
       settle(prediction, guessed, guessed === 'unknown' ? 'open' : guessed === shown ? 'held' : 'missed', words);
       say(words + ' What if just one reader opens the librarian’s story first?');
