@@ -23,4 +23,8 @@
 .return-to-world svg{flex:none}
 @media(max-width:1000px){.header.garden-header{gap:12px}}
 @media(max-width:700px){.header.garden-header .return-to-world{order:2}}
-@media(max-width:480px){.header.garden-header .return-to-world{padding:0 10px}.header.garden-header .return-to-world span{display:none}.header.garden-header .explorer-chip>span:first-child{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}}
+.header.garden-header .companion-link{min-height:44px;min-width:44px}
+@media(max-width:767px){.header.garden-header{gap:10px}.header.garden-header .return-to-world{padding:0 10px}.header.garden-header .return-to-world span{display:none}}
+/* Make room for the link on narrow screens: "Exploring as" stays for screen readers. */
+@media(max-width:600px){.header.garden-header:has(.return-to-world:not([hidden])) .explorer-chip>span:first-child{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}}
+@media(max-width:480px){.header.garden-header .explorer-chip>span:first-child{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}}

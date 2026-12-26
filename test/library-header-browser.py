@@ -12,7 +12,10 @@ import threading
 from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
-SIZES = [(1024, 768), (820, 1000), (768, 1024), (390, 844), (320, 900)]
+# Tablet and phone sizes, plus the in-between widths where the link once
+# wrapped onto its own row (744 iPad mini portrait, 600, 520).
+SIZES = [(1024, 768), (820, 1000), (768, 1024), (744, 1024), (700, 900),
+         (600, 900), (520, 900), (390, 844), (320, 900)]
 
 
 def ok(value, message):
