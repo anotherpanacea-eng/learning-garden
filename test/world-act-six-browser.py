@@ -20,6 +20,9 @@ cases = [
     ('Sprig', 7, None),
 ]
 village = 'Willowbank, by Willow Brook. The Ways are open.'
+# These farms keep the default reading, Short, so lines with a Short version show it.
+short = content.get('atShort', {})
+letter6 = [short.get(f'letter6.{i}', line) for i, line in enumerate(content['letter6'])]
 
 
 def bound(plan, route=False):
@@ -166,7 +169,7 @@ def play(page, origin):
         scene = plan if plan in ('wall', 'sponge', 'some-of-each') else 'plain'
         expect(page.locator('#a6-water')).to_have_attribute('data-scene', scene)
         expect(dialog.locator('[id^=a6-use-]:enabled')).to_have_count(0)
-        expect(dialog).to_contain_text(content['rain'][scene])
+        expect(dialog).to_contain_text(short.get(f'rain.{scene}', content['rain'][scene]))
         if plan in ('future', 7):
             expect(dialog).to_contain_text('on a page this story')
         if not i:
@@ -189,7 +192,7 @@ def play(page, origin):
         page.locator('#a6-letter').press('Enter')
         state = {**state, 'ended': True, 'page': True}
         saved(i, state, plan)
-        for line in content['letter6']:
+        for line in letter6:
             expect(page.locator('#a6-page6')).to_contain_text(line)
         expect(dialog).to_contain_text(village)
         assert page.locator('#a6-season').inner_text() in content['seasons'].values()
@@ -197,7 +200,7 @@ def play(page, origin):
         if not i:
             fits()
             hit('#a6-hear-letter')
-            assert ' '.join(page.evaluate('window.spoken').split()) == ' '.join(content['letter6'])
+            assert ' '.join(page.evaluate('window.spoken').split()) == ' '.join(letter6)
             hit('#a6-keeper')
             expect(page.locator('#keeper')).to_contain_text(village)
         resume(i)
