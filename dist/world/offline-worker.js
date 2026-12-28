@@ -1,6 +1,6 @@
 /* Generated for dist/world by scripts/build-world-offline.mjs. */
 const generation = {
-  "fingerprint": "f709f7eb8455da49756e587d883999b153cc085b27ff36702eaa622d7faf3502",
+  "fingerprint": "7bb5f4dc00d85ecf96c2954413b529b30d3ced3cd592c2d3f415368bb4b5d516",
   "assets": [
     [
       "../act-two-content.mjs",
@@ -348,7 +348,7 @@ const generation = {
     ],
     [
       "borrowed-rhyme.mjs",
-      "30e4d06116987365f16926c01d4c6772e87e1bd6a83b8ad59ad67447506b4247"
+      "ec15fb9cda2ff1618d1afb69763eed6e6e070796ddfeecc8f1c48aff9da80a2d"
     ],
     [
       "bow-core.mjs",
@@ -964,7 +964,7 @@ const generation = {
     ],
     [
       "lantern-plan-core.mjs",
-      "49d5faa2d9406d4394cd8891c4f8c0e0e21f1c602a99e65a8dce8411368974c2"
+      "ef182265f331881a8536b60d01fe5f2f1ebae97e184f97f6c8c40ff3628c2bbe"
     ],
     [
       "lantern-plan.css",
@@ -1308,7 +1308,7 @@ const generation = {
     ],
     [
       "queue-bench-core.mjs",
-      "58aebcfbb7f8a9fbf245f0e0db033f97675e31e4254e24046ad9ed1c483476f8"
+      "6c634c577dd1aa58249e979b96c54cc2092e5b28dd9b5de6009662dfe4231fbf"
     ],
     [
       "queue-bench.css",
@@ -1316,7 +1316,7 @@ const generation = {
     ],
     [
       "queue-bench.mjs",
-      "79bdd480b7de003cb2ce20cee422810cbb3d49ac7837b925641e3b67a8f33333"
+      "f9c3368fc14eaedc4520a79a6946f6ad5496a8bcbaba142abdd5c7940d648617"
     ],
     [
       "reed-core.mjs",
