@@ -1,6 +1,6 @@
 /* Generated for dist/world by scripts/build-world-offline.mjs. */
 const generation = {
-  "fingerprint": "f846ee859736ceed7e57d7b103b8b870d8282527a2c4f028f57be4ec4381f293",
+  "fingerprint": "ab35743894f0a41d6fd59f5c04d34c2b59804cdca8049bea3d06d2d6a6a026ec",
   "assets": [
     [
       "../act-two-content.mjs",
@@ -828,15 +828,15 @@ const generation = {
     ],
     [
       "front-page-core.mjs",
-      "29b416d0c16e6932ac86c57b22bb3cec5ea01b2cb741daad7ace219608cc3318"
+      "20686ba906be3c635b5c7c62912c5838a69a60f366bf734ac538a4e2dc2a5c22"
     ],
     [
       "front-page.css",
-      "526b3bf5a9288189d92324a52cfca6e9be119fedd77356d6268cdb4b17ec04a3"
+      "d8580c6e9ee342cc81f5ffb196bf35482e414ad62c8e1a77ed1fca06f66ab94a"
     ],
     [
       "front-page.mjs",
-      "cc6bef31dba52e98f34e5bc2d8c714cd8407d453cbf540a0550606d005ddffec"
+      "4ee8e64d1ce7cd88dcfa6864155875d1d1c6c9544a1f0becd1a934ff8c35b4e2"
     ],
     [
       "garden-book.mjs",
@@ -1556,7 +1556,7 @@ const generation = {
     ],
     [
       "under-floor-core.mjs",
-      "246c3c8649f1a4528388755c87b0851c771e759552849812b7c8b17c322713fa"
+      "213728e95d067ce6417890e5f63ee36e3714415de485d8da5e6407b88aa5ac86"
     ],
     [
       "under-floor.css",
@@ -1564,7 +1564,7 @@ const generation = {
     ],
     [
       "under-floor.mjs",
-      "0802ef21d0ac4c4cf8bcec7392e99c38eb4e23457d25c0a5c265e615bd73b547"
+      "38e564dae673789eb2927ed90da02f1e30c5e83ab638ee09b0cd1889cdaf8d66"
     ],
     [
       "valley-core.mjs",

@@ -1,4 +1,4 @@
-import {line, actions, cue, hint, direct, changed, plain, source, script, crowded, revision} from './under-floor-core.mjs';
+import {line, actions, cue, hint, direct, changed, plain, source, script, revision, plainReply, roomA, roomB, roomReply} from './under-floor-core.mjs';
 
 function add(parent, tag, text = '', cls = '') {
   const el = document.createElement(tag);
@@ -107,8 +107,7 @@ function plainLine(pane) {
   add(fold, 'p', 'Pip stood on the floorboards.', 'uf-script');
   add(fold, 'p', 'Which word tells us what his feet feel?');
   row(fold, ['Pip', 'stood', 'floorboards', plain], answer => {
-    reply.textContent = answer === plain ? 'We know where Pip stood. His feet might even be asleep.' :
-      {Pip:'Pip is his name.', stood:'Stood tells us what Pip did.', floorboards:'Floorboards tells us where.'}[answer];
+    reply.textContent = plainReply(answer);
   });
   const reply = status(fold);
 }
@@ -136,7 +135,7 @@ function rehearsal(pane, say, contrast) {
   const slotReply = status(pane);
   const directions = add(pane, 'div');
   directions.hidden = true;
-  add(directions, 'p', 'How should Pip play it? Pick a move and a word to go with it.');
+  add(directions, 'p', 'How should Pip play it? Pick a move, then tap a word in the line above to go with it.');
   const moves = row(directions, contrast ? [actions[2], actions[0], actions[1]] : actions, choice => {
     action = choice;
     perform();
@@ -280,17 +279,14 @@ export function mountRoom(node, prefs) {
   say(node, 'Which room feels crowded? Tap the words that show it.',
     'Which room feels crowded? Tap the words that show it. Both rooms are quiet.',
     '“I’m running out of space,” says Lucie. Which room feels crowded? Tap the words that show it.');
-  const groups = [
-    ['The room was quiet.', 'Six chairs', 'stood in a row'],
-    ['The room was silent.', 'Elbows and hat brims', crowded],
-  ].map((phrases, index) => {
+  const groups = [roomA, roomB].map((phrases, index) => {
     const group = add(node, 'fieldset', '', 'uf-page');
     add(group, 'legend', index ? 'B' : 'A');
     return row(group, phrases, answer => {
       for (const b of groups[1 - index].children) b.setAttribute('aria-pressed', 'false');
-      reply.textContent = answer === crowded ? 'Pressed in from every side. There’s hardly room to move.' :
-        'Which words show how little space there is? Try either room.';
-      swap.hidden = answer !== crowded;
+      const {text, crowded} = roomReply(answer);
+      reply.textContent = text;
+      swap.hidden = !crowded;
     });
   });
   const reply = status(node);

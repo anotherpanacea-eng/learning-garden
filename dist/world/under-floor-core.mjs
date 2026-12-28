@@ -27,12 +27,41 @@ export function hint(word, who) {
     ' Which word tells us what Pip’s feet feel?');
 }
 
+// The word to pair with a move is in the printed line, not among the move cards.
+export const findWord = 'Now tap a word in the line above, one you can hear or feel.';
+
 export function direct(action, word) {
-  if (!cue(word)) return 'Which word can you hear or feel?';
+  if (!cue(word)) return findWord;
   if (word === 'Scritch') return action + ' at the scritch!';
   return action + (word === 'tickled' ? ' when it tickles!' : ' when your toes get caught!');
 }
 
 export function script(volume) {
   return 'Scritch. ' + {louder:'SCRITCH!', same:'Scritch.', softer:'scritch…'}[volume] + ' (' + volume + ')';
+}
+
+// The plain line has no feeling word, so the right answer says so.
+export function plainReply(answer) {
+  return {
+    [plain]: 'Yes, no word here does. Stood tells us what Pip did and floorboards tells us where. His feet might even be asleep.',
+    Pip: 'Pip is his name. It doesn’t tell us what his feet feel.',
+    stood: 'Stood tells us what Pip did, not what his feet feel.',
+    floorboards: 'Floorboards tells us where, not what his feet feel.',
+  }[answer];
+}
+
+// Both phrases at the end of room B show crowding. Every other phrase gets its own reason.
+export const roomA = ['The room was quiet.', 'Six chairs', 'stood in a row'];
+export const roomB = ['The room was silent.', 'Elbows and hat brims', crowded];
+export function roomReply(phrase) {
+  const ask = ' Which words show how little space there is?';
+  const replies = {
+    [crowded]: 'Pressed in from every side. There’s hardly room to move.',
+    'Elbows and hat brims': 'Elbows and hat brims. People stand so close that elbows and hats are all you see.',
+    'The room was quiet.': 'Quiet tells us how the room sounds.' + ask,
+    'The room was silent.': 'Silent tells us how the room sounds.' + ask,
+    'Six chairs': 'Six chairs tells us how many.' + ask,
+    'stood in a row': 'A row tells us how the chairs line up. It doesn’t tell us how close they are.' + ask,
+  };
+  return {text: replies[phrase], crowded: phrase === crowded || phrase === roomB[1]};
 }
