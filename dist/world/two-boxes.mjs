@@ -220,7 +220,7 @@ function ferry(parent, words, audio) {
   options(source, 'Which box suggested “landing”?', {guess: 'The guesser', list: 'The word list'}, pick => {
     if (identify(cards.ferry, 'landing') !== pick) return why('The guesser suggested “planting”. Look at the other window.');
     why(words.pick(
-      'The list has “landing”. The guesser learned from farm sentences. This sentence is about the ferry. So it guessed the ending it saw most, “planting”. A box that learns from examples is not always the better helper.',
+      'The list has “landing”. The guesser learned from farm sentences. This new sentence is about the ferry. The guesser still picked the ending it saw most often, “planting”. A box that learns from examples is not always the better helper.',
       'The list has “landing”. The guesser learned from farm sentences. This new sentence is about the ferry, so it guessed its most common ending, “planting”. A box that learned from examples is not always the better helper.'));
   });
   const why = status(source);

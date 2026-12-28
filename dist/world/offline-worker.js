@@ -1,6 +1,6 @@
 /* Generated for dist/world by scripts/build-world-offline.mjs. */
 const generation = {
-  "fingerprint": "67e0556dbc2a56bc75e2cbc7bc11b52835ad36f7057e12d84f971e4b60715e8d",
+  "fingerprint": "92be95aa1a056c1d64f14b20bfc5eb2e4dc76ca0f997917818a8b8d683e4fbff",
   "assets": [
     [
       "../act-two-content.mjs",
@@ -440,7 +440,7 @@ const generation = {
     ],
     [
       "content/act-six.json",
-      "4307ed1cd4eb0d86a966878e674915d1a5c82cd10f94e182fe49776600fc30ba"
+      "188b89085ee2107f4d6ccd113fead4f234a8a4c77d504c7e640776388c1800b4"
     ],
     [
       "content/act-three.json",
@@ -556,7 +556,7 @@ const generation = {
     ],
     [
       "content/dialogue/at-short.en.json",
-      "877745a575f706375a42e4f374f3acdfa08f632543c742751f337864138cd778"
+      "1d655549c525087dea77d0b31da5a32810c7f29eeb281350b1586f391a9a7c90"
     ],
     [
       "content/dialogue/barn.ink.json",
@@ -1028,7 +1028,7 @@ const generation = {
     ],
     [
       "loft-core.mjs",
-      "ef1c685597cf8df8a7cc3e3542f9480a5277b8ca783e3c95cbd76c2af2029887"
+      "b8b040a82a166d4809b87e67fb77733229c4e276e7a9be1e874b753acbb538ab"
     ],
     [
       "loft-stage.mjs",
@@ -1560,7 +1560,7 @@ const generation = {
     ],
     [
       "two-boxes.mjs",
-      "0302b548e6a98a6f4170575e18f5c4738c3860d65da799f3e8b8ac8c21c6941a"
+      "f67fef1bf060f030c9f62108e4efb76893949e82985d7fd5150b5bc4a3293093"
     ],
     [
       "under-floor-core.mjs",

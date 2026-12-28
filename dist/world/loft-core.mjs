@@ -127,7 +127,7 @@ export function dotHelpPrompt({triedSelf = false, goalId = null, magpie = false,
   } else if (goal === 'surprise-bow') {
     text = magpie
       ? (short
-        ? 'Dot’s sketchbook: put Bow before Hat. The magpie ducks early, so the cap sails over!'
+        ? 'Dot’s sketchbook: put Bow before Hat. Then the magpie ducks early, so the cap sails over!'
         : 'Dot’s sketchbook: moving Bow ahead of Hat makes the magpie duck early so the cap sails over.')
       : 'Dot’s sketchbook: putting Bow before Hat lets Pip bow early before the hat joke.';
   } else {
