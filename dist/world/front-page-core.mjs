@@ -30,3 +30,15 @@ export function tray(card, stripeFirst) {
 export function shelf(slot) {
   return ['Poems', 'Maps'].map(kind => [1, 2, 3].map(n => n === slot ? kind : 'Dragons'));
 }
+
+// What a front shows, in the words of the day 3 prediction: both, storm or worse.
+export function frontKind(front) {
+  const sides = new Set(front.map(id => id[0]));
+  return sides.size > 1 ? 'both' : sides.has('S') ? 'storm' : 'worse';
+}
+
+// How two day 5 fronts compare, in the words of the paired prediction.
+export function compareFronts(pages) {
+  const [a, b] = pages.map(page => page.front.join());
+  return a === b ? 'same' : 'different';
+}

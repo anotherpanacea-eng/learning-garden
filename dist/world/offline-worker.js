@@ -1,6 +1,6 @@
 /* Generated for dist/world by scripts/build-world-offline.mjs. */
 const generation = {
-  "fingerprint": "581aa8bbf1b946733e603de27779147a8c3144b0c66c13bdbe5be44b8b32150d",
+  "fingerprint": "f846ee859736ceed7e57d7b103b8b870d8282527a2c4f028f57be4ec4381f293",
   "assets": [
     [
       "../act-two-content.mjs",
@@ -828,15 +828,15 @@ const generation = {
     ],
     [
       "front-page-core.mjs",
-      "20686ba906be3c635b5c7c62912c5838a69a60f366bf734ac538a4e2dc2a5c22"
+      "29b416d0c16e6932ac86c57b22bb3cec5ea01b2cb741daad7ace219608cc3318"
     ],
     [
       "front-page.css",
-      "d8580c6e9ee342cc81f5ffb196bf35482e414ad62c8e1a77ed1fca06f66ab94a"
+      "526b3bf5a9288189d92324a52cfca6e9be119fedd77356d6268cdb4b17ec04a3"
     ],
     [
       "front-page.mjs",
-      "4ee8e64d1ce7cd88dcfa6864155875d1d1c6c9544a1f0becd1a934ff8c35b4e2"
+      "cc6bef31dba52e98f34e5bc2d8c714cd8407d453cbf540a0550606d005ddffec"
     ],
     [
       "garden-book.mjs",
@@ -1476,7 +1476,7 @@ const generation = {
     ],
     [
       "sliding-scenery-core.mjs",
-      "39efa7fe00b99b9adc486ff370a9621eb5cd966636df2fd444594d103a445df0"
+      "8c12f6c3164b0b83c6244966ed5bd39dcf38cfe122d2c85c7f08dc7264613352"
     ],
     [
       "sliding-scenery.css",
@@ -1484,7 +1484,7 @@ const generation = {
     ],
     [
       "sliding-scenery.mjs",
-      "deacf5f7506b6f6e75b3f2ded638ef17333cb0fb0c7502d1914200d516e8127d"
+      "7104647ffe5234d20c3eb7d268639de61e1f479b6845e4d4cad3ba7031c7307a"
     ],
     [
       "sound-paths-core.mjs",
