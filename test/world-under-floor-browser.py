@@ -64,7 +64,7 @@ def play(page, origin):
     choose(pane, 'caught')
     expect(pane).to_contain_text('Jump back when your toes get caught!')
     choose(pane, 'Scritch', 2)
-    expect(pane).to_contain_text('in both lines')
+    expect(pane.get_by_text('in both lines')).to_be_in_viewport(ratio=.99)
     choose(pane, 'caught', 1)
     expect(pane).to_contain_text('took the place of tickled')
     pane.locator('summary').press('Enter')

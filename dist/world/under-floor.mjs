@@ -165,6 +165,7 @@ function rehearsal(pane, say, contrast) {
     add(finding, 'p', 'Which word changed how it feels?');
     row(finding, ['Scritch', 'floorboards', changed], answer => {
       feedback.textContent = answer === changed ? 'Caught took the place of tickled.' : 'That was in both lines. Look at the word before Pip’s.';
+      feedback.scrollIntoView({block:'nearest'});
     });
     const feedback = status(finding);
     plainLine(pane);

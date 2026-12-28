@@ -192,7 +192,8 @@ function mount(root, prefs, books) {
       ${warm ? warmup(step, labels, hands.ready, joined[step], repaired) +
         button('advance', step < 2 ? 'Next' : 'Start again') : editor()}`;
     status.textContent = message;
-    status.classList.toggle('qb-spoken', !!body.querySelector('.qb-reply, .qb-line small'));
+    const handingOver = focus === 'draft' || focus === 'revision';
+    status.classList.toggle('qb-spoken', !handingOver && !!body.querySelector('.qb-reply, .qb-line small'));
     if (focus) {
       const target = body.querySelector('[data-qb="' + focus + '"]') || body.querySelector('button');
       target.focus({preventScroll: true});

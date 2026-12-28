@@ -46,6 +46,7 @@ def bench(page):
     key(fold, 'revision')
     expect(fold.get_by_role('status')).to_have_text(
         'The revision still matches the draft word for word. Change a tile for the carter first.')
+    expect(fold.get_by_role('status')).to_have_css('clip-path', 'none')
     expect(fold.locator('[data-qb=revision]')).to_have_attribute('aria-pressed', 'false')
     expect(fold).not_to_contain_text('For the hall manager')
     key(fold, 'ready', 'plan', 'card-draft')
@@ -94,6 +95,7 @@ def bench(page):
     expect(fold.locator('.qb-pair .qb-note').last).to_contain_text('beside the stage because it keeps the middle path clear.')
     key(fold, 'revision')
     expect(fold.get_by_role('status')).to_contain_text('the barrow rolls through')
+    expect(fold.get_by_role('status')).to_have_css('clip-path', 'none')
     key(fold, 'first', 'queue', 'slot-what', 'change')
     expect(draft).to_contain_text(note)
     expect(fold.locator('[data-qb=slot-why]')).to_have_text('it keeps the middle path clear')
