@@ -1,5 +1,5 @@
 import {
-  slide, visit, chooseCase, record, changedBoth, atCloseWindow, recordCrate, crate, give, windows, flourTile,
+  slide, visit, chooseCase, record, changedBoth, byWindow, recordCrate, crate, give, windows, flourTile,
 } from './sliding-scenery-core.mjs';
 
 const mats = {board: 'Polished board', felt: 'Felt cloth', rug: 'Rough rug'};
@@ -415,12 +415,12 @@ function pip(parent, state, say) {
     question.hidden = false;
     say(words, 'The board went from the high mark. The cloth went from the low mark.');
   }
-  say.line(question, ['Pip changed the mat. What else changed?', 'For a fair test only the mat should change. What did Pip change besides the mat?',
+  say.line(question, ['Pip changed the mat. Did anything else change?', 'For a fair test only the mat should change. What did Pip change besides the mat?',
     'Check Pip’s setup. What did Pip change besides the mat?']);
-  choices(question, 'changed', {mat: 'The mat', mark: 'The release mark', sled: 'The sled'}, null, key => {
+  choices(question, 'changed', {mat: 'Only the mat', mark: 'The release mark', sled: 'The sled'}, null, key => {
     retry.before(words);
     say(words, {
-      mat: 'We want to test the mat. Look at where Pip let go, too.',
+      mat: 'The mat did change. Look at where Pip let go, too.',
       sled: 'It was the same moon sled. Look at the two marks.',
       mark: 'Two things changed. We can’t tell which one made the difference.',
     }[key]);
@@ -490,30 +490,57 @@ function rehearsal(parent, state, close, say) {
     lane.paint(run.mat, run.mark, state.runs, {animate: true});
     const has = (mat, mark) => state.runs.some(r => r.mat === mat && r.mark === mark);
     const allHigh = Object.keys(mats).every(mat => has(mat, 'high'));
-    let said = `${mats[run.mat]} · ${run.mark} mark · stopped on tile ${run.tile}.`;
+    // Every run says where it stopped against the window, so a hit is
+    // confirmed the moment it happens, not only after all three mats.
+    let said = `${mats[run.mat]} · ${run.mark} mark · stopped on tile ${run.tile}. ` +
+      {at: 'Right at the window!', past: 'Past the window.', short: 'Short of the window.'}[byWindow(run.tile, target)];
     if (close) {
       if (changedBoth(previous, run)) said += ' That changed the mat and the mark together.';
-      if (atCloseWindow(run)) said += ' Right at the window!';
-      if (allHigh) finding.textContent = 'From the high mark the stops are 6, 4 and 2. None stops at tile 3.';
+      if (allHigh) {
+        finding.textContent = 'From the high mark the stops are 6, 4 and 2. None stops at tile 3.';
+        const low = has('board', 'low') ? ' The low mark is what made tile 3 possible.' : ' Try the low mark too.';
+        answer.textContent = {
+          yes: 'You said yes. The runs show none can from the high mark.' + low,
+          no: 'You said no. The runs show the same.',
+          unsure: 'You weren’t sure. Now the runs show it.',
+        }[state.predict] ?? '';
+      }
       if (has('felt', 'high') && has('felt', 'low')) other.textContent = 'Felt cloth can’t stop at 3 from either mark (4 or 2).';
       use.textContent = `Keep ${mats[run.mat].toLowerCase()} from ${run.mark} for the rehearsal`;
       use.hidden = false;
-    } else if (allHigh) {
-      finding.textContent = 'More rubbing between sled and mat stopped the moving sled sooner here. The felt cloth stops it at the window.';
-      const wrong = {rug: 'You picked the rough rug. It stopped on tile 2, short of the window.',
-        board: 'You picked the polished board. It stopped on tile 6, past the window.'};
-      other.textContent = wrong[state.predict] ?? '';
-      use.hidden = false;
+    } else {
+      if (run.mat === state.predict && !state.met) {
+        state.met = true;
+        said += ' That was your prediction.';
+      }
+      if (allHigh) {
+        finding.textContent = 'More rubbing between sled and mat stopped the moving sled sooner here. The felt cloth stops it at the window.';
+        answer.textContent = {
+          rug: 'You picked the rough rug. It stopped on tile 2, short of the window.',
+          board: 'You picked the polished board. It stopped on tile 6, past the window.',
+          felt: 'You picked the felt cloth. It stopped on tile 4, at the window.',
+          unsure: 'You weren’t sure at first. Now the runs show it.',
+        }[state.predict] ?? '';
+        use.hidden = false;
+      }
     }
     say(words, said);
     words.scrollIntoView({block: 'nearest'});
   }, say);
   const words = status(parent);
   say(words, close ? 'Answer first. Not sure is fine.' : 'Make a prediction first. Not sure is fine.');
-  const finding = add(parent, 'p', '', 'ss-finding'), other = add(parent, 'p');
+  const finding = add(parent, 'p', '', 'ss-finding'), answer = add(parent, 'p'), other = add(parent, 'p');
+  answer.dataset.predictionReply = '';
   const use = button(parent, 'use', 'Use the felt cloth for the show', () => {
     state.kept = close ? state.runs.at(-1) : slide('felt', 'high');
-    say(words, `Mira keeps the ${mats[state.kept.mat].toLowerCase()} from the ${state.kept.mark} mark for the rehearsal. It stops on tile ${state.kept.tile}.`);
+    // Mira still keeps what the player chose (707 §4), but a miss is named,
+    // with the hit the player already found, if there is one.
+    const where = byWindow(state.kept.tile, target);
+    const hit = state.runs.find(r => byWindow(r.tile, target) === 'at');
+    let said = `Mira keeps the ${mats[state.kept.mat].toLowerCase()} from the ${state.kept.mark} mark for the rehearsal. It stops on tile ${state.kept.tile}`;
+    said += where === 'at' ? ', right at the window.' : `, ${where === 'past' ? 'past' : 'short of'} the window.`;
+    if (where !== 'at' && hit) said += ` The ${mats[hit.mat].toLowerCase()} from the ${hit.mark} mark stopped right at it.`;
+    say(words, said);
     words.scrollIntoView({block: 'nearest'});
   });
   use.hidden = true;

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import {
-  slide, visit, chooseCase, record, changedBoth, atCloseWindow, beforeFlour, crate, recordCrate, give, windows, flourTile,
+  slide, visit, chooseCase, record, changedBoth, atCloseWindow, byWindow, beforeFlour, crate, recordCrate, give, windows, flourTile,
 } from '../dist/world/sliding-scenery-core.mjs';
 
 // Every mat × mark pair returns the 707 §3 tile; only board-low stops at 3.
@@ -12,6 +12,10 @@ for (const [mat, high, low] of [['board', 6, 3], ['felt', 4, 2], ['rug', 2, 1]])
   }
 }
 assert.deepEqual([windows.mats, windows.close, flourTile], [4, 3, 4]);
+
+// Each run is told against its window, so a hit is confirmed on its own run.
+assert.deepEqual(['board', 'felt', 'rug'].map(mat => byWindow(slide(mat, 'high').tile, windows.mats)), ['past', 'at', 'short']);
+assert.deepEqual(['board', 'felt', 'rug'].map(mat => byWindow(slide(mat, 'low').tile, windows.close)), ['at', 'short', 'short']);
 
 // The mill table, and the flour marker standing on tile 4 (707 §6).
 for (const [mat, top, middle] of [['a', 5, 3], ['b', 3, 2]]) {

@@ -43,6 +43,11 @@ export function changedBoth(previous, run) {
   return Boolean(previous) && previous.mat !== run.mat && previous.mark !== run.mark;
 }
 
+// Where a stop sits against a window mark: 'at', 'past' or 'short'.
+export function byWindow(tile, target) {
+  return tile === target ? 'at' : tile > target ? 'past' : 'short';
+}
+
 export function atCloseWindow(run) {
   return run.tile === windows.close;
 }

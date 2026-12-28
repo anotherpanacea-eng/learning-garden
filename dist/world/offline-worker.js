@@ -1,6 +1,6 @@
 /* Generated for dist/world by scripts/build-world-offline.mjs. */
 const generation = {
-  "fingerprint": "e12228ea815e41786852f54622c700a8c9b5752f4cc4f60ddbd6c6a99f963206",
+  "fingerprint": "581aa8bbf1b946733e603de27779147a8c3144b0c66c13bdbe5be44b8b32150d",
   "assets": [
     [
       "../act-two-content.mjs",
@@ -836,7 +836,7 @@ const generation = {
     ],
     [
       "front-page.mjs",
-      "a2c4847b5e761b027e9a9f1f5c246191715291060281ffa8050775a4105ebbef"
+      "4ee8e64d1ce7cd88dcfa6864155875d1d1c6c9544a1f0becd1a934ff8c35b4e2"
     ],
     [
       "garden-book.mjs",
@@ -1476,7 +1476,7 @@ const generation = {
     ],
     [
       "sliding-scenery-core.mjs",
-      "8c12f6c3164b0b83c6244966ed5bd39dcf38cfe122d2c85c7f08dc7264613352"
+      "39efa7fe00b99b9adc486ff370a9621eb5cd966636df2fd444594d103a445df0"
     ],
     [
       "sliding-scenery.css",
@@ -1484,7 +1484,7 @@ const generation = {
     ],
     [
       "sliding-scenery.mjs",
-      "7104647ffe5234d20c3eb7d268639de61e1f479b6845e4d4cad3ba7031c7307a"
+      "deacf5f7506b6f6e75b3f2ded638ef17333cb0fb0c7502d1914200d516e8127d"
     ],
     [
       "sound-paths-core.mjs",
