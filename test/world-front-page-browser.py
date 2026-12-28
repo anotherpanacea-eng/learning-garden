@@ -160,6 +160,11 @@ def play(page, origin):
     page.locator('#book-back').tap()
     expect(rack.locator('.fp-turned strong')).to_have_text(['Poems', 'Maps'])
     choose(rack, 'Both weeks')
+    for wrong in ('Two', 'All three'):
+        choose(rack, wrong)
+        expect(rack.get_by_role('status')).to_have_text(
+            'Look at each week’s shelf. How many slots show something besides dragons?')
+        expect(rack.get_by_role('status')).not_to_contain_text('dragons still there')
     choose(rack, 'One')
     expect(rack.get_by_role('status')).to_contain_text('Two dragons stayed')
     fit(rack)
