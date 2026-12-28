@@ -7,7 +7,7 @@ const words = {
   path: ['in the path', 'in the narrow middle path', 'in the middle path'],
   there: ['the line is there', 'the queue is right there', 'the queue is there'],
   wait: ['the wait is long', 'the line is long and moves slowly', 'the line is long and slow'],
-  colour: ['I like its colour', 'the bench is a lovely colour', 'it is a nice colour'],
+  colour: ['I like its color', 'the bench is a lovely color', 'it is a nice color'],
   clear: ['the path stays clear', 'it leaves the middle path clear', 'it keeps the middle path clear'],
   watch: ['you can see the line move', 'you can see when the queue moves up', 'you can see when the line moves'],
   poems: ['short poems', 'a little book of short poems', 'a book of short poems'],

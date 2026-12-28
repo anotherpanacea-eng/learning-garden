@@ -71,15 +71,36 @@ for (const value of [null, 'barn', [], {site:'well'}, ...['yes',1,null].map(morn
 }
 
 // 679a: compare(a, b) reads raw board rows by height alone and says where b ends against a.
+// Each wrong prediction gets its own reason. It names the idea behind that guess, then the
+// pair's arithmetic, so swapping two replies would answer the wrong guess.
 const routes = [
-  [false, 'shopA', 6, 'level', 'Baker\'s marks are quarters. Two of them make one of Barn\'s.'],
-  [true, 'boat', 6, 'level', 'Otter\'s marks are smaller. Three of them make one of Barn\'s.'],
-  [true, 'shopA', 4, 'lower', 'Baker\'s one mark is a third. It is smaller than Barn\'s half.'],
-  [true, 'cottage', 8, 'higher', 'Cottage\'s marks are thirds. Two of them go past Barn\'s half.']
+  [false, 'shopA', 6, 'level', {
+    higher: 'Baker has more marks, but each one is smaller.',
+    lower: 'A quarter is small, but Baker has two.'}, 'Two of them make one of Barn\'s.'],
+  [true, 'boat', 6, 'level', {
+    higher: 'Otter has more marks, but each one is smaller.',
+    lower: 'Otter\'s marks are small, but there are three.'}, 'Three of them make one of Barn\'s.'],
+  [true, 'shopA', 4, 'lower', {
+    higher: 'Cutting a jug into three parts makes smaller parts than cutting it into two.',
+    level: 'Both orders are one mark, but the marks are different sizes.'}, 'It is smaller than Barn\'s half.'],
+  [true, 'cottage', 8, 'higher', {
+    lower: 'A third is smaller than a half, but Cottage has two.',
+    level: 'Both orders are one mark short of full.'}, 'go past Barn\'s half.']
 ];
 const plain = text => text.replaceAll('’', '\'');
-assert.deepEqual(pack.compare.pairs.map(p => [p.morning, p.first, p.second, plain(p.reason)]),
-  routes.map(([morning, second, , , reason]) => [morning, 'barn', second, reason]));
+assert.deepEqual(pack.compare.pairs.map(p => [p.morning, p.first, p.second]),
+  routes.map(([morning, second]) => [morning, 'barn', second]));
+pack.compare.pairs.forEach((p, i) => {
+  const [, , , result, openers, shared] = routes[i];
+  const wrong = ['lower', 'level', 'higher'].filter(guess => guess !== result);
+  assert.deepEqual(Object.keys(p.reasons).sort(), wrong.sort(), 'a reason for each wrong guess and none for the right one');
+  for (const guess of wrong) {
+    const reason = plain(p.reasons[guess]);
+    assert.ok(reason.startsWith(openers[guess]), reason);
+    assert.ok(reason.endsWith(shared), reason);
+  }
+  assert.notEqual(p.reasons[wrong[0]], p.reasons[wrong[1]]);
+});
 for (const [today, second, units, result] of routes) {
   const rows = today ? morning : day;
   const a = rows.find(r => r.site === 'barn'), b = rows.find(r => r.site === second);

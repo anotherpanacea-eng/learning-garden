@@ -107,7 +107,7 @@ def mix(page, items, marks):
 def finish_building(page, colour, business=None):
     tap(page, 'Offer potion')
     expect(page.locator('#barn-pictures')).to_be_hidden()
-    tap(page, f'Colour {colour}')
+    tap(page, f'Color {colour}')
     if business:
         tap(page, business)
     tap(page, 'Finish repair')
@@ -141,10 +141,10 @@ def journey(browser, origin):
     tap(page, 'Choose Fire magic')
     expect(page.locator('#visit-status')).to_have_text('Farm saved.')
     tap(page, 'Close cauldron')
-    use(page, 264, 408, 'Talk to the neighbour')
+    use(page, 264, 408, 'Talk to the neighbor')
     finish_building(page, 3)
     assert time.monotonic() - started < 120
-    use(page, 264, 408, 'Talk to the neighbour')
+    use(page, 264, 408, 'Talk to the neighbor')
     expect(page.get_by_role('dialog', name='The barn is mended!')).to_be_visible()
     expect(page.locator('#barn-pictures')).to_be_hidden()
     tap(page, 'Close request')
@@ -204,7 +204,7 @@ def journey(browser, origin):
     assert clipped == [], ('repair choices clipped before scrolling at 844×390', clipped)
     expect(page.locator('#paint-colours button')).to_have_count(6)
     expect(page.locator('#paint-businesses button')).to_have_count(5)
-    tap(page, 'Colour 2')
+    tap(page, 'Color 2')
     expect(page.get_by_role('button', name='Finish repair')).to_be_disabled()
     page.set_viewport_size({'width': 1024, 'height': 768})
     farm['reload_farm'](page, 'Sunflower')
@@ -213,9 +213,9 @@ def journey(browser, origin):
     finish_building(page, 2, 'Bookshop')
     open_shop_door(page, 1656, 552)
     tap(page, 'Paint it')
-    tap(page, 'Colour 5')
+    tap(page, 'Color 5')
     tap(page, 'Finish repair')
-    expect(page.locator('#barn-result')).to_contain_text('new colour')
+    expect(page.locator('#barn-result')).to_contain_text('new color')
     tap(page, 'Close request')
 
     mix(page, ['Add a mushroom'] * 2 + ['Add an acorn'] * 2, ['Fill to mark 2 of 3'])

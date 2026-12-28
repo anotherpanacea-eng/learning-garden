@@ -104,7 +104,7 @@ def bundled_offline(browser, origin):
     context.set_offline(True)
     farm['reload_farm'](page, 'Sunflower')
     assert page.evaluate('speechSynthesis.getVoices().length') == 0
-    reach(page, 264, 408, 'Talk to the neighbour')
+    reach(page, 264, 408, 'Talk to the neighbor')
     first = hear(page, '#hear-request')
     second = hear(page, '#hear-request')
     stopped(page, first)
@@ -143,7 +143,7 @@ def failures_and_stale_decode(browser, origin):
     farm['panel'](page)
     farm['create'](page, 'Sunflower')
     original = farm['get_farms'](page)
-    reach(page, 264, 408, 'Talk to the neighbour')
+    reach(page, 264, 408, 'Talk to the neighbor')
     page.evaluate("""() => {
       __voiceProbe.fail = true;
       __voiceProbe.voices = [
@@ -188,7 +188,7 @@ def failures_and_stale_decode(browser, origin):
     count = starts(page)
     spoken = page.evaluate('__voiceProbe.spoken.length')
     # A superseded decode error must not start fallback after the request is closed.
-    reach(page, 264, 408, 'Talk to the neighbour')
+    reach(page, 264, 408, 'Talk to the neighbor')
     page.locator('#hear-request').tap()
     page.wait_for_function('__voiceProbe.pending.length === 1')
     tap(page, 'Close request')
@@ -207,7 +207,7 @@ def stir_during_hint(browser, origin):
     page = context.new_page()
     page.set_default_timeout(15000)
     start_visit(page, origin)
-    reach(page, 264, 408, 'Talk to the neighbour')
+    reach(page, 264, 408, 'Talk to the neighbor')
     tap(page, 'Close request')
     reach(page, 312, 312, 'Pick a moonpetal')
     reach(page, 456, 408, 'Pick an acorn')

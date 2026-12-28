@@ -73,7 +73,7 @@ def journey(browser, origin):
     tap(page, 'Close grown-up panel')
     silent_return(page, count(page))
     first = reading(page, '#hear-guide')
-    reach(page, 264, 408, 'Talk to the neighbour')
+    reach(page, 264, 408, 'Talk to the neighbor')
     stopped(page, first)
     tap(page, 'Close request')
     expect(page.locator('#guide')).to_have_attribute('data-step', 'gather')

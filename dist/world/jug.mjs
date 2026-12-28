@@ -465,7 +465,7 @@ export function attachJug(scene, round, farms, audio, exits) {
     const facts = name(pair.first) + ' stops at ' + a.units + ' of 12. ' + name(pair.second) + ' stops at ' +
       b.units + ' of 12. ' + result[0].toUpperCase() + result.slice(1) + '.';
     say(!prediction ? facts : facts + ' ' + (prediction === result ? content.compare.same :
-      'You said ' + prediction + '. ' + pair.reason), pair.second);
+      'You said ' + prediction + '. ' + pair.reasons[prediction]), pair.second);
     el('task').textContent = pair.then || content.compare.again;
   };
   function resumeBoard() {

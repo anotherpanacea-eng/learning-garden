@@ -21,9 +21,9 @@ def barn_first(page):
     reach(page, 360, 408, 'Open the cauldron')
     for label in ('Add a moonpetal', 'Add a moonpetal', 'Add an acorn', 'Fill halfway', 'Pour', 'Stir', 'Carry the potion'):
         tap(page, label)
-    reach(page, 264, 408, 'Talk to the neighbour')
+    reach(page, 264, 408, 'Talk to the neighbor')
     expect(page.locator('#pip-leak')).to_be_hidden()
-    for label in ('Offer potion', 'Colour 4', 'Finish repair'):
+    for label in ('Offer potion', 'Color 4', 'Finish repair'):
         tap(page, label)
     expect(page.locator('#pip-thanks')).to_contain_text(re.compile('lantern paper', re.I))
     parcel = page.locator('#pip-story')

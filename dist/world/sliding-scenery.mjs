@@ -288,9 +288,9 @@ function ready(parent, state, say) {
   const lesson = add(parent, 'div', '', 'ss-picture');
   const words = status(parent);
   const steps = [
-    ['Push sends the star sled away from Pip’s paw.', 'Push sends the star sled away from Pip’s paw. The arrow labelled push points away.',
+    ['Push sends the star sled away from Pip’s paw.', 'Push sends the star sled away from Pip’s paw. The arrow labeled push points away.',
       'Pip’s paw gives a push, and the star sled skims away across the table.'],
-    ['Pull on the string brings the sled back to Pip.', 'Pull on the string brings the star sled back toward Pip. The arrow labelled pull points back.',
+    ['Pull on the string brings the sled back to Pip.', 'Pull on the string brings the star sled back toward Pip. The arrow labeled pull points back.',
       'A tug on the string, a pull, draws the star sled back to Pip.'],
     ['Pip pushes again. The cloth rubs on the sled. This rubbing is friction. It slows the sled down.',
       'Pip pushes again, onto a rough cloth. The sled slows and stops. The cloth rubs against the sled. That rubbing is friction. It works against the way the sled moves.',
@@ -612,5 +612,5 @@ export function mountCrate(root, prefs) {
     }[give(state.runs, mat, reason)]);
     words.scrollIntoView({block: 'nearest'});
   });
-  model(root, 'This chute is a model. Its stopping tiles are invented for practising a fair test, not measured on real mats.');
+  model(root, 'This chute is a model. Its stopping tiles are invented for practicing a fair test, not measured on real mats.');
 }

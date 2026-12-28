@@ -7,7 +7,7 @@ function speakerDisplayName(speakersDoc, id) {
   const entry = speakersDoc?.speakers?.[id];
   if (typeof entry === 'string' && entry.trim()) return entry.trim();
   if (entry && typeof entry.name === 'string' && entry.name.trim()) return entry.name.trim();
-  return id || 'Neighbour';
+  return id || 'Neighbor';
 }
 
 export function attachCutscene({

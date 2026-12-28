@@ -42,9 +42,9 @@ These are candidate homes only. Coverage claims wait for prerequisite support. O
 
 The puzzle bell checks the arrangement and names only what the player can see. Replies may read the player's own table but never state the missing number. Nothing is fixed automatically. A swapped or uneven table stays as the player built it until they change it.
 
-- Puffs left in the pile → “Some puffs are still waiting.”
+- Puffs left in the pile → “Some puffs are still waiting on the pile.”
 - Swapped table → the row reply above.
-- Uneven plates → “These plates don't match.” The fuller plate glows.
+- Uneven plates → “These plates don't match. Plate 2 has more than plate 1.” The reply names the first fullest and the first emptiest plate on the player's own table, as Ember's free table does. The fuller plate glows.
 - Correct → **Toasty!** and the table locks.
 
 **Show me** opens a separate tray with eight puffs. A shows four plates of two and B shows two plates of four. It closes without touching the six-puff table.

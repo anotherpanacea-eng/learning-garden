@@ -9,7 +9,7 @@ for (const carter of [false, true]) {
     const ask = why => benchReply({what, why}, carter);
     assert.equal(ask('there'), (what === 'stage' ? 'The queue is by the door. ' : '') +
       'What about the queue helps the visitor?');
-    assert.match(ask('colour'), /colour help/);
+    assert.match(ask('colour'), /color help/);
     assert.match(ask('clear'), carter ? /room for both wheels/ : /wait/);
     assert.match(ask('wait'), carter ? /need for the barrow/ : /rest/);
     assert.match(ask('watch'), carter ? /need for the barrow/ : /watch/);

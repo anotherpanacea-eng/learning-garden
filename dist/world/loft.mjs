@@ -339,7 +339,7 @@ export function attachLoft(scene, round, farms, refresh, audio) {
     function pay(reveal = true) {
       const total = coins.reduce((sum,n) => sum+n, 0);
       get('dish').textContent = coins.length ? coins.join(' + ') + ' = ' + total + '¢. ' +
-        (total === 4 ? '“Just right!” The baker takes her seat.' : 'With the ticket that makes ' + (total+6) + '¢. ' +
+        (total === 4 ? '“Just right!” The baker takes his seat.' : 'With the ticket that makes ' + (total+6) + '¢. ' +
         (total > 4 ? 'Over a dime! Take one back. Could smaller coins help?' : 'Under a dime. Which coin gets you closer?')) :
         'The dish is empty. Will the ticket and your change add up to a dime?';
       if (reveal) get('dish').scrollIntoView({block: 'nearest'});

@@ -240,7 +240,7 @@ function countedNames(needs) {
 }
 
 function delivery(site) {
-  return site === 'barn' ? 'Take the barn potion to the neighbour.' : `Take the mending potion to the ${names[site]}.`;
+  return site === 'barn' ? 'Take the barn potion to the neighbor.' : `Take the mending potion to the ${names[site]}.`;
 }
 
 // What the guide line says for each step code from nextStep. `spoken` drops
@@ -249,7 +249,7 @@ function stepWords(step, spoken) {
   const site = siteById[step.site];
   const place = site && names[site.id];
   switch (step.code) {
-    case 'first-visit': return spoken ? 'Broken barn? Go talk to the neighbour.' : 'Find Pip’s broken barn.';
+    case 'first-visit': return spoken ? 'Broken barn? Go talk to the neighbor.' : 'Find Pip’s broken barn.';
     case 'visit': return `Someone at the ${place} needs help. Go and talk to them.`;
     case 'gather': {
       if (spoken) return `For the ${place} potion, find these. ${countedNames(step.missing)}`;
@@ -315,7 +315,7 @@ export function attachCauldron(scene) {
     {id: 'coven', ...markers.Coven, icon: '🧙', label: 'Talk to the coven'},
     {id: 'egg', ...markers.Egg, icon: '🥚', label: 'Look at the egg'},
     ...SITES.map(site => ({id: site.id, site, ...positions[site.id], icon: site.who,
-      label: site.id === 'barn' ? 'Talk to the neighbour' : `Visit the ${names[site.id]}`})),
+      label: site.id === 'barn' ? 'Talk to the neighbor' : `Visit the ${names[site.id]}`})),
   ];
   // Text draws at a higher resolution so it stays sharp under the camera zoom.
   const textResolution = Math.min(4, Math.ceil((window.devicePixelRatio || 1) * 1.4));
@@ -1155,7 +1155,7 @@ export function attachCauldron(scene) {
     byId('paint-panel').hidden = true;
     farms.changed();
     render();
-    const text = repaint ? 'The new colour is ready!' : `The ${names[requestId]} is mended!`;
+    const text = repaint ? 'The new color is ready!' : `The ${names[requestId]} is mended!`;
     announce('');
     if (requestId === 'barn') {
       day.refresh();
@@ -1201,7 +1201,7 @@ export function attachCauldron(scene) {
     byId('paint-colours').firstElementChild.focus();
   }
   COLOURS.forEach((colour, index) => {
-    const button = choice('', `Colour ${index + 1}`, () => {
+    const button = choice('', `Color ${index + 1}`, () => {
       decision.colour = index;
       refreshDecision();
       playSound(430);

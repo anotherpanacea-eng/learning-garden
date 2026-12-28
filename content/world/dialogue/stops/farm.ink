@@ -51,7 +51,7 @@ Yes! Pick a bright sheet of paper and carry our light down to Willowbank café. 
 -> END
 
 === page_open ===
-Page One is dry on the table! Every neighbour in the valley has a story for the gathering. #speaker:pip #line:farm.page_1
+Page One is dry on the table! Every neighbor in the valley has a story for the gathering. #speaker:pip #line:farm.page_1
 Dot is watching sparrows on the garden rail if you want to help keep her week's notes. #speaker:pip #line:farm.page_2
 -> END
 

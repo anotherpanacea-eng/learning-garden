@@ -316,7 +316,7 @@ export function mountSorter(root, prefs) {
   review.hidden = true;
   add(review, 'p', 'The advert says “Magic AI sorter that knows every place!”');
   options(review, 'Pick a fairer advert', {
-    learned: 'Learns the colour of the sea from examples',
+    learned: 'Learns the color of the sea from examples',
     counts: 'Sorts postcards by how much blue is at the top',
     manual: 'Counts blue but leaves the sorting to you',
   }, pick => reply({

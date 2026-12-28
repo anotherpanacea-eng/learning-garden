@@ -10,7 +10,7 @@ export const striped = {name: 'striped hull', colour: 'striped', water: 'dry', s
 export const spare = {name: 'marsh bells', colour: 'blue', water: 'wet', shape: 'round', bed: 'marsh'};
 
 export const rules = {
-  colour: {label: 'Colour', match: 'red', yes: 'orchard', no: 'marsh'},
+  colour: {label: 'Color', match: 'red', yes: 'orchard', no: 'marsh'},
   shape: {label: 'Pod', match: 'round', yes: 'orchard', no: 'marsh'},
   water: {label: 'Water', match: 'wet', yes: 'marsh', no: 'orchard'},
 };
