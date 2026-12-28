@@ -15,6 +15,12 @@ _spec=importlib.util.spec_from_file_location('shared_side_helpers',ROOT/'test/fo
 def setup(browser,base,seed,width=820,height=1000):
  c,p=h.setup(browser,base,seed,width,height);p.evaluate('location.hash="#learn/math/equality"');p.locator('[data-equality-shared-side]').wait_for();return c,p
 def tap(p,name,value=None):p.locator('[data-sf-'+name+('="'+str(value)+'"' if value is not None else '')+']').tap()
+def skip_film(p):
+ # Clearing progress opens the welcome film again over Home.
+ skip=p.locator('dialog.welcome-film[open] [data-film-skip]')
+ try:skip.wait_for(timeout=5000)
+ except Exception:return
+ skip.click()
 def enter(p):p.locator('[data-equality-shared-side]').tap();p.locator('[data-sf-root]').wait_for()
 def field(p,key,value):
  n=p.locator('[data-sf-value="'+key+'"]');text=n.inner_text()
@@ -110,7 +116,7 @@ def stale_owner_reset(browser,base,seed):
  try:
   enter(p);tap(p,'choose','k');old_root=p.locator('[data-sf-root]').element_handle();old_keep=p.locator('[data-sf-keep]').element_handle();original=p.evaluate("localStorage.getItem('number-garden-v1:explorer-1')")
   p.locator('#explorer-switch').tap();p.locator('[data-select-explorer="explorer-2"]').tap();p.evaluate('location.hash="#learn/math/equality"');p.locator('[data-equality-shared-side]').wait_for();enter(p);before=copy.deepcopy(h.book(p));old_root.evaluate('n=>document.querySelector("main").append(n)');old_keep.evaluate('n=>n.dispatchEvent(new MouseEvent("click",{bubbles:true}))');h.ok(h.book(p)==before and p.evaluate("localStorage.getItem('number-garden-v1:explorer-1')")==original,'reattached previous-owner control cannot write either explorer');old_root.evaluate('n=>n.remove()')
-  old_keep=p.locator('[data-sf-keep]').element_handle();old_root=p.locator('[data-sf-root]').element_handle();p.evaluate('location.hash="#notes"');p.locator('#reset').tap();p.locator('#confirm-reset').tap();p.evaluate('location.hash="#learn/math/equality"');p.locator('[data-equality-shared-side]').wait_for();enter(p);before=copy.deepcopy(h.book(p));old_root.evaluate('n=>document.querySelector("main").append(n)');old_keep.evaluate('n=>n.dispatchEvent(new MouseEvent("click",{bubbles:true}))');h.ok(h.book(p)==before and not h.book(p).get('sharedSides'),'reset notebook rejects the reattached old Keep control')
+  old_keep=p.locator('[data-sf-keep]').element_handle();old_root=p.locator('[data-sf-root]').element_handle();p.evaluate('location.hash="#notes"');p.locator('#reset').tap();p.locator('#confirm-reset').tap();skip_film(p);p.evaluate('location.hash="#learn/math/equality"');p.locator('[data-equality-shared-side]').wait_for();enter(p);before=copy.deepcopy(h.book(p));old_root.evaluate('n=>document.querySelector("main").append(n)');old_keep.evaluate('n=>n.dispatchEvent(new MouseEvent("click",{bubbles:true}))');h.ok(h.book(p)==before and not h.book(p).get('sharedSides'),'reset notebook rejects the reattached old Keep control')
  finally:c.close()
 
 def saving_off(browser,base,seed):

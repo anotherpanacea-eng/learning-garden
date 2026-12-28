@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parents[1]
 checks, errors = 0, []
 # Water Lab page height at 820 px on claude/lg58-numbers-front, measured at build for a fresh explorer.
 BEFORE = 3738
-ROOMS = ['#science/water-shares', '#science/rain', '#science/measure']
+ROOMS = ['#science/water-shares', '#science/rain', '#science/measure', '#science/lens']
 
 def ok(value, message):
     global checks
@@ -66,7 +66,7 @@ def main():
                 shelf = p.locator('main .room-shelf')
                 ok(shelf.count() == 1 and shelf.locator('h2').first.inner_text().strip() == 'More rooms at the Water Lab', f'{width}: one Water Lab shelf')
                 cards = shelf.locator('.room-shelf-grid > *')
-                ok(cards.count() == 3, f'{width}: three shelf entries, got {cards.count()}')
+                ok(cards.count() == 4, f'{width}: four shelf entries, got {cards.count()}')
                 inside = shelf.evaluate("s=>[...s.querySelectorAll('a[href^=\\'#\\']')].map(a=>a.getAttribute('href'))")
                 ok(all(inside.count(r) == 1 for r in ROOMS), f'{width}: each room once on the shelf: {inside}')
                 outside = p.evaluate("()=>[...document.querySelectorAll('main a[href^=\\'#\\']')].filter(a=>!a.closest('.room-shelf')).map(a=>a.getAttribute('href'))")
