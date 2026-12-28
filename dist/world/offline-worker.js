@@ -1,6 +1,6 @@
 /* Generated for dist/world by scripts/build-world-offline.mjs. */
 const generation = {
-  "fingerprint": "ab35743894f0a41d6fd59f5c04d34c2b59804cdca8049bea3d06d2d6a6a026ec",
+  "fingerprint": "f709f7eb8455da49756e587d883999b153cc085b27ff36702eaa622d7faf3502",
   "assets": [
     [
       "../act-two-content.mjs",
@@ -348,7 +348,7 @@ const generation = {
     ],
     [
       "borrowed-rhyme.mjs",
-      "ec15fb9cda2ff1618d1afb69763eed6e6e070796ddfeecc8f1c48aff9da80a2d"
+      "30e4d06116987365f16926c01d4c6772e87e1bd6a83b8ad59ad67447506b4247"
     ],
     [
       "bow-core.mjs",
@@ -964,7 +964,7 @@ const generation = {
     ],
     [
       "lantern-plan-core.mjs",
-      "ef182265f331881a8536b60d01fe5f2f1ebae97e184f97f6c8c40ff3628c2bbe"
+      "49d5faa2d9406d4394cd8891c4f8c0e0e21f1c602a99e65a8dce8411368974c2"
     ],
     [
       "lantern-plan.css",
@@ -1556,7 +1556,7 @@ const generation = {
     ],
     [
       "under-floor-core.mjs",
-      "213728e95d067ce6417890e5f63ee36e3714415de485d8da5e6407b88aa5ac86"
+      "246c3c8649f1a4528388755c87b0851c771e759552849812b7c8b17c322713fa"
     ],
     [
       "under-floor.css",
@@ -1564,7 +1564,7 @@ const generation = {
     ],
     [
       "under-floor.mjs",
-      "38e564dae673789eb2927ed90da02f1e30c5e83ab638ee09b0cd1889cdaf8d66"
+      "0802ef21d0ac4c4cf8bcec7392e99c38eb4e23457d25c0a5c265e615bd73b547"
     ],
     [
       "valley-core.mjs",
