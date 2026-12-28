@@ -1,6 +1,6 @@
 /* Generated for dist/world by scripts/build-world-offline.mjs. */
 const generation = {
-  "fingerprint": "92be95aa1a056c1d64f14b20bfc5eb2e4dc76ca0f997917818a8b8d683e4fbff",
+  "fingerprint": "fc3029be62a3b3fe092216d674cc277cb68e88d923b8c325c84b6bb08918f383",
   "assets": [
     [
       "../act-two-content.mjs",
@@ -40,7 +40,7 @@ const generation = {
     ],
     [
       "act-five-props.mjs",
-      "67ccaaaf2babcf5ab4760208cf54814ed486b717ef5b70f28c921390054d20aa"
+      "7c367e3a9d9ad307a6a759874586e6ce226b525549d418902364898765c447a7"
     ],
     [
       "act-five.css",
@@ -400,7 +400,7 @@ const generation = {
     ],
     [
       "cauldron.mjs",
-      "e271e37327e500a9e5cfa05213e4da192b047016b0b4eea021923f0a86e81924"
+      "4efa918bd2b0e1d0be283af2e179cf6bf6df68906c6a6808ec5f1af13aaa68bc"
     ],
     [
       "celebration.css",
@@ -832,7 +832,7 @@ const generation = {
     ],
     [
       "first-page.mjs",
-      "014c85c64d46006962d5ec3b593befa4f3e5b533e7b95aa04119a5448ec83e89"
+      "a4a747cca3d2dfb0600de855bc00ddd5dca955a96258c4968c54c956ffda3f3d"
     ],
     [
       "front-page-core.mjs",
@@ -1040,7 +1040,7 @@ const generation = {
     ],
     [
       "loft.mjs",
-      "9dbd1380f030f88deb6f9853c7ded6d348ac428fe27ea07140784cc786a1ec38"
+      "c31ed46dd43bba6b3d0e9ee958ca4b19662df9ec5cbbbf3f3d6c6b8e81298a2f"
     ],
     [
       "maps/farm-tiles.png",
@@ -1212,7 +1212,7 @@ const generation = {
     ],
     [
       "narration.mjs",
-      "8ed05793af3bb27b5cdcf29311e37710daf1d04e6ebd1a15792682c6f184bdc7"
+      "589fdeacbfb043cc5c2fd2d6690bf55e068adb96d924cf62d1af35bdb306df11"
     ],
     [
       "nest.css",
@@ -1324,7 +1324,7 @@ const generation = {
     ],
     [
       "queue-bench.mjs",
-      "a425a3b4c2b780553c620ddb73581c37afbff67115dd71ec0be76ea053f3002a"
+      "32911ceb398c966a00cb45406307e942df4a25c8767a1585aec2843b681d2d86"
     ],
     [
       "reed-core.mjs",
@@ -1572,7 +1572,7 @@ const generation = {
     ],
     [
       "under-floor.mjs",
-      "38e564dae673789eb2927ed90da02f1e30c5e83ab638ee09b0cd1889cdaf8d66"
+      "7f5178b88690c52ab5163b69a39093b33cd55199f76f38687fef30b58f4bb02a"
     ],
     [
       "valley-core.mjs",

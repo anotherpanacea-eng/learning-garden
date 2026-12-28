@@ -121,7 +121,7 @@ def ferry_sign(page, reading):
     boxes['click'](ferry, 'landing')
     boxes['click'](ferry, 'The word list')
     expect(ferry).to_contain_text('“planting”')
-    short = 'So it guessed the ending it saw most'
+    short = 'The guesser still picked the ending it saw most'
     if reading == 'short':
         expect(ferry).to_contain_text(short)
     else:
@@ -143,7 +143,7 @@ def loft(page, reading):
     page.locator('#loft-check').tap()
     page.locator('#loft-ask-dot').tap()
     expect(page.locator('#loft-dot-note')).to_contain_text(
-        expected(reading, 'put Bow before Hat. The magpie ducks early', 'moving Bow ahead of Hat makes the magpie duck early'))
+        expected(reading, 'put Bow before Hat. Then the magpie ducks early', 'moving Bow ahead of Hat makes the magpie duck early'))
     fits(page, page.locator('#loft'), page.locator('#loft-check'), f'loft-magpie-clue-{reading}', page.locator('#loft-dot-note'))
     page.keyboard.press('Escape')
 
@@ -250,6 +250,11 @@ def short_sound(browser, origin):
         assert page.evaluate('__voiceProbe.spoken.at(-1).text') == page_text
         voice['no_late_audio'](page, clips, said + 1)
         expect(status).not_to_contain_text('full story')
+    # A listed voice that fails to speak: Hear falls back to the recorded full telling.
+    page.evaluate("() => { speechSynthesis.speak = line => setTimeout(() => line.onerror({error: 'synthesis-failed'})); }")
+    page.locator('#keeper-hear').tap()  # stop the reading first
+    voice['hear'](page, '#keeper-hear')
+    expect(status).to_contain_text('full story')
     assert not errors, errors
     ctx.close()
 

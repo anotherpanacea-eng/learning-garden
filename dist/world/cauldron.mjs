@@ -466,9 +466,9 @@ export function attachCauldron(scene) {
     score?.stop();
     reader.stop();
   }
-  function read(id, text, status) {
+  function read(id, text, status, recover) {
     score?.stop();
-    return reader.read(id, text, status, muted);
+    return reader.read(id, text, status, muted, undefined, recover);
   }
   function speak(text) {
     void read(null, text);

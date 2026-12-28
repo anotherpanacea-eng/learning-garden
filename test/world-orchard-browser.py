@@ -171,7 +171,7 @@ def after_page(page, other, library):
     clear(page)
     page.locator('#market-story').tap()
     expect(page.locator('#market-tale')).to_be_visible()
-    expect(page.locator('#market-tale')).to_contain_text('wet')
+    expect(page.locator('#market-tale')).to_contain_text('boggy')
     assert records(page) == before
     page.locator('#market-share').tap()
     expect(page.locator('#market-pin')).to_be_visible()

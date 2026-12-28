@@ -59,7 +59,7 @@ const markup = `
   <section hidden>
     <h2>A ticket for the baker</h2>
     <p id="loft-market"></p>
-    <p>The seat costs 6¢. She hands you a dime worth 10¢. Put her change in the dish.</p>
+    <p>The seat costs 6¢. He hands you a dime worth 10¢. Put his change in the dish.</p>
     <div class="loft-row"><button data-coin="1">Penny · 1¢</button><button data-coin="5">Nickel · 5¢</button><button id="loft-undo">Take one back</button></div>
     <p id="loft-dish" role="status"></p>
     <details><summary>Show me how to count on</summary>Start at 6¢. Slide a penny over each time. Seven, eight, nine, ten. Four pennies bring us back to a dime.</details>

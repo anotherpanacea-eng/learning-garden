@@ -77,7 +77,7 @@ function gazette() {
         <g fill="${ink}" stroke="none" font-family="Georgia,serif" font-weight="bold" text-anchor="middle">
           <text x="180" y="37" font-size="27">Willowbank Gazette</text>
           <text x="245" y="80" fill="#9c3c28" font-size="19">${opinion ? 'OPINION' : 'NEWS'}</text>
-          <text x="243" y="106" font-size="20">${opinion ? 'Bramble' : titles[lead]}</text>
+          <text x="243" y="106" font-size="${lead === 0 ? 16 : 20}">${opinion ? 'Bramble' : titles[lead]}</text>
           ${opinion ? '<text x="243" y="129" font-size="20">Was Right</text>' : ''}
         </g>`}
         <path d="M30 65H149V154H30Z" fill="#aadce0"/>

@@ -664,17 +664,17 @@ export function attachFirstPage(scene, round, farms, refresh, audio, serve, town
   hear.addEventListener('click', () => {
     if (!dialog.open || book.hidden) return;
     const tap = ++hearing;
-    if (recorded && !cues && !localVoice()) {
+    const offer = !cues && recorded;
+    const playFull = () => {
       // The reader owns muted and failure messages. Explain only a recording that actually started.
-      const offer = recorded;
       void audio.read(offer.cues, offer.narration, voiceStatus).then(started => {
         if (started === true && tap === hearing && recorded === offer && dialog.open && !voiceStatus.textContent) {
           voiceStatus.textContent = 'This device has no reading voice, so you will hear the full story.';
         }
       });
-      return;
-    }
-    void audio.read(cues, narration, voiceStatus);
+    };
+    if (offer && !localVoice()) playFull();
+    else void audio.read(cues, narration, voiceStatus, offer && playFull);
   });
   barn.addEventListener('click', () => {
     barn.focus({preventScroll: true});
