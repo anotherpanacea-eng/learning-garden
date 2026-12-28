@@ -4,10 +4,10 @@
   "question": "The question the town is carrying: What does upstream know?",
   "opening": {
     "short": [
-      "Vadoalto is a day’s walk upstream. Nobody’s gone in years. Pip spots faded ribbons on the fence posts. The knots match Bramble’s bow."
+      "Vadoalto is a day’s walk upstream. Its boats come to market, but nobody from Willowbank has gone up in years. Pip spots faded ribbons on the fence posts. The knots match Bramble’s bow."
     ],
     "longer": [
-      "Upstream is closer than it sounds. Vadoalto is a day’s walk by the high ford, or half a day by boat if the river is kind. Nobody in Willowbank has made the trip in years, and nobody can quite say why. “We just stopped,” says the miller. “People used to come and go all the time. When I was small.”",
+      "Upstream is closer than it sounds. Vadoalto is a day’s walk by the high ford, or a morning by boat if the river is kind. Vadoalto’s flat boats come down to market, but nobody from Willowbank has made the trip up in years, and nobody can quite say why. “We just stopped,” says the miller. “People used to come and go all the time. When I was small.”",
       "On the old fence posts along the river path there are ribbons, faded almost white, tied in neat, careful knots. Pip holds one next to the bow Bramble tied on the parcel. They’re the same knot."
     ]
   },
@@ -16,10 +16,10 @@
       "title": "The floating market",
       "place": "Lake ferry",
       "short": [
-        "Trade apple baskets for reed bundles at Dot’s ferry. Can you patch the roof and save supper?"
+        "Trade apple baskets for reed bundles at Otter’s ferry. Can you patch the roof and save supper?"
       ],
       "longer": [
-        "One morning there are boats at the landing: flat, wide boats from Vadoalto, loaded with reed baskets, round loaves as big as cartwheels, and jars of dark honey.",
+        "One morning there are more boats at the landing than Pip has ever seen: the flat, wide boats from Vadoalto, loaded with reed baskets, round loaves as big as cartwheels, and jars of dark honey.",
         "The traders call out their wares in Spanish and English. “¡Pan, cestas, miel!” Bread, baskets, honey. Pip tries to trade one apple for one loaf. The baker from Vadoalto laughs so hard she has to sit down. “One of your apples,” she says, “for one of my loaves? We’ll need to talk about sizes.”"
       ],
       "offerLabel": "Offer this load",
@@ -34,7 +34,7 @@
         "Vadoalto grows a tall reed that loves wet ground. Willowbank grows apples. Each wants what the other has."
       ],
       "longer": [
-        "Nuria comes down on one of the boats, carrying a bundle of tall green reeds taller than she is. “Carrizo,” she says. “Reed. We grow it by the river, where the ground is always wet. It’s good for baskets and roofs, and it doesn’t mind a flood.”",
+        "Nuria comes down on one of the boats, carrying a bundle of green reeds taller than she is. Pip knows her from the river market, where she sells bread off the flat boats. This time she has come to stay and talk properly. “I’m Nuria. I’m learning to keep our flood post,” she says. “And this is carrizo. Reed. We grow it by the river, where the ground is always wet. It’s good for baskets and roofs, and it doesn’t mind a flood.”",
         "The orchard keeper looks at the reeds, then towards the low corner of her orchard, then back at the reeds. Vadoalto wants apple seedlings; their orchard was flattened in the storm. Willowbank wants reed for baskets and roofs. Everyone wants honey."
       ],
       "offerLabel": "Offer the seedling bundles",
@@ -64,7 +64,7 @@
         "Letters go up the river to Nuria in Vadoalto and down the river to Léon in Les Saules. Some are in Spanish. Some are in French."
       ],
       "longer": [
-        "Once the path is open, letters start to travel. Nuria writes from upstream, half in Spanish and half in English, with drawings of her flood post in the margins. Then a letter arrives from the other direction: Léon, who keeps the ferry at Les Saules, where Willow Brook meets the big river. His letters are in French and English and always slightly damp.",
+        "Once the path is open, letters start to travel. Nuria writes from upstream, half in Spanish and half in English, with drawings of her flood post in the margins. Then a letter arrives from the other direction: Léon, who keeps the ferry at Les Saules, where Willow Brook meets the big river. Pip has waved at his bell boat for weeks. Now they are writing properly. His letters are in French and English and always slightly damp.",
         "“Willowbank is in the middle,” says Dot, sorting the post. “Everyone’s letters come through us.” She says it as if she’s just been given an important job. She has."
       ],
       "offerLabel": "Offer the river letters",
@@ -82,7 +82,7 @@
     "longer": [
       "A parcel of apple seedlings goes up the river path. A bundle of reeds and a jar of Vadoalto honey come back down. Nuria comes with them, to see the mill and the famous Willowbank flood post. She stands in front of it for a long time, reading the marks.",
       "“Ours has marks like this,” she says. “Somebody taught me to read them.”",
-      "While she’s standing beside you by the stove, the third page slides free from the drying bundle."
+      "Then the baker hurries over with the drying bundle from the bakery windowsill. While Nuria watches, the third page slides free."
     ],
     "seasons": {
       "spring": "In spring the brook runs high and fast, and the boats glide home quicker than they came.",

@@ -36,7 +36,7 @@ Flat wide boats from Vadoalto are waiting by the landing, and the valley's upstr
   -> pack_seedlings
 
 === keeper_clue ===
-Share three chapters across Willow Bridge to finish Act Three and read Page Three in my parcel! #speaker:pip #line:a36.farm.act3_keeper
+Share three chapters across Willow Bridge to finish Act Three and read Page Three from the bakery windowsill! #speaker:pip #line:a36.farm.act3_keeper
 -> END
 
 === pack_seedlings ===

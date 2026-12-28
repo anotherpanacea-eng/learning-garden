@@ -43,7 +43,7 @@ Dry rafters at last! My lantern paper’s safe. Look what washed up by the flowe
   -> lantern_hint
 
 === parcel_hint ===
-My parcel’s wrapped in damp oilcloth. Tap Story to open it so we can dry the pages. #speaker:pip #line:farm.dry_parcel
+My parcel’s wrapped in damp brown paper. Tap Story to open it so we can dry the pages. #speaker:pip #line:farm.dry_parcel
 -> END
 
 === lantern_hint ===
@@ -51,7 +51,7 @@ Yes! Pick a bright sheet of paper and carry our light down to Willowbank café. 
 -> END
 
 === page_open ===
-Page One is dry on the table! Every neighbor in the valley has a story for the gathering. #speaker:pip #line:farm.page_1
+Page One is dry! Dot brought it up from the bakery. Every neighbor in the valley has a story for the gathering. #speaker:pip #line:farm.page_1
 Dot is watching sparrows on the garden rail if you want to help keep her week's notes. #speaker:pip #line:farm.page_2
 -> END
 

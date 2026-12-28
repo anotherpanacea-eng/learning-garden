@@ -569,7 +569,7 @@ function findEgg() {
   save();
   sfx.yay();
   burst((EGG.x + .5) * T, (EGG.y + .2) * T, '✨', 10);
-  say('🥚', 'A dragon egg! It feels warm… What will hatch? (To be continued!)');
+  say('🥚', 'A dragon egg! It feels warm. Keep it safe on the island.');
 }
 function meetCoven() {
   if (!covenHere()) return;

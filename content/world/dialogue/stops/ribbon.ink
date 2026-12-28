@@ -22,7 +22,7 @@ Blue, gold, and crimson ribbons — all tangled after last night's breeze! #spea
   -> ribbon_magpie
 
 === ribbon_purpose ===
-My grandmother tied ribbons on the high paths so nobody got turned around in fog or rain. #speaker:bramble #line:ribbon.open_why
+So nobody gets turned around in fog or rain. Somebody taught me. Never mind who. #speaker:bramble #line:ribbon.open_why
 -> END
 
 === ribbon_magpie ===

@@ -43,7 +43,7 @@ Gladly! One fresh knot at the cut fork keeps travelers on the ridge approach unt
 { act_4_plan != "":
   Our meeting plan is pinned on the board now, and the ribbons still mark the high ridge approach — though any parcel that must stay dry still takes the bridge road in rain. #speaker:bramble #line:a36.ribbon.act4_planned
 - else:
-  Wait before flooding the low fields — my orchard trees grow right along that slope! Let us talk honestly at the meeting. #speaker:bramble #line:a36.ribbon.act4_1
+  Wait before flooding the low fields! The orchard keeper’s trees grow right along that slope. Let us talk honestly at the meeting. #speaker:bramble #line:a36.ribbon.act4_1
 }
 -> END
 
