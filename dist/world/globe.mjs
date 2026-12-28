@@ -3,6 +3,7 @@
 import {readContent} from './core.mjs';
 import {CODES, START, STEP, view, spin, tip, project, unproject, poles, describe, visible,
   turnTo, place, remove, reply, readGlobe} from './globe-core.mjs';
+import {atReading} from './at-short.mjs';
 
 const whale = `<svg viewBox="0 0 120 64" width="96" height="51" aria-hidden="true">
   <g class="globe-spout" fill="#fffadd" stroke="#512645" stroke-width="1.5">
@@ -295,7 +296,7 @@ export function attachGlobe(round, farms, audio = {}, onPostcard = () => {}) {
       sound(520, 640, .1);
       list();
       draw();
-      line.textContent = names[card] + ' at ' + pinOf(pin).label + '. ' + say(reply(content, card, pin));
+      line.textContent = names[card] + ' at ' + pinOf(pin).label + '. ' + say(reply(atReading(content, farms.preferences.reading), card, pin));
     }
 
     for (const b of dialog.querySelectorAll('[data-card]')) {

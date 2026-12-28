@@ -3,6 +3,7 @@ import {showPicture} from './paint.mjs';
 import {paintGarden} from './garden-plants.mjs';
 import {paintRail} from './garden-scene.mjs';
 import {hasPageOneRead} from './first-page-core.mjs';
+import {atReading} from './at-short.mjs';
 
 const days = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
 const times = ['morning', 'noon', 'teatime'];
@@ -94,7 +95,7 @@ export function attachGarden(scene, round, farms, refresh, audio) {
   function look(d, hour, reveal = false, selected = true) {
     day = d;
     time = hour;
-    const page = book[season];
+    const page = atReading(book[season], farms.preferences.reading);
     const view = sighting(page.week, plan, day, time);
     for (const cell of table.querySelectorAll('button')) {
       cell.setAttribute('aria-pressed', String(selected && cell === table.rows[d].cells[hour + 1].firstChild));
@@ -128,7 +129,7 @@ export function attachGarden(scene, round, farms, refresh, audio) {
   }
 
   function update() {
-    const {week, caption, title} = book[season];
+    const {week, caption, title} = atReading(book[season], farms.preferences.reading);
     dialog.dataset.season = season;
     el('line').textContent = caption;
     for (const option of seasons.children) option.setAttribute('aria-pressed', String(option.dataset.season === season));

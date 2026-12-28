@@ -53,5 +53,10 @@
     "autumn": "Bramble shakes a yellow leaf out of a knot and ties it again.",
     "winter": "Snow settles on the ribbon posts. Along the bridge road, a line of lanterns comes bobbing home."
   },
-  "village": "Willowbank, by Willow Brook. The Ways are open."
+  "village": "Willowbank, by Willow Brook. The Ways are open.",
+  "atShort": {
+    "letter.1": "We have been talking, here in Vadoalto. Our bakers want your apples. Your basket-makers want our reed. Everybody wants your café’s honey cake. I have a complaint. The honey is ours! So let's do it properly. Every week, for good, not just when somebody remembers. We need to decide who carries what. Which Way do they take? What do we do when a Way is closed? I am coming down on Thursday with a list.",
+    "letter6.2": "For forty years I read the flood post and walked the Ways. I wrote down what the water did. I kept the paths open between our towns. The brook doesn't stop at the edge of Willowbank, and neither should we.",
+    "rain.wall": "The water climbs the new wall and stops. Behind it, the orchard is dry and the mill boards hold. Downstream, the water spills past the end of the wall. It spreads over the meadow by Léon's ferry. The ferry can’t run for two days. That’s what happened in this story. Another wall or another storm could turn out differently."
+  }
 }

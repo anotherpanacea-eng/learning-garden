@@ -193,7 +193,9 @@ export function attachLoft(scene, round, farms, refresh, audio) {
     function renderSketchNote(inDemo = false) {
       get('sketch-note').textContent = inDemo
         ? 'Mira checks her strip. Yours stays as you left it.'
-        : returning ? 'Dot’s sketchbook: look over your running order with Dot, or pick a goal for Bramble’s magpie.'
+        : returning ? (farms.preferences.reading === 'short'
+          ? 'Dot’s sketchbook: check your order with Dot. Or pick a goal for Bramble’s magpie.'
+          : 'Dot’s sketchbook: look over your running order with Dot, or pick a goal for Bramble’s magpie.')
         : '“Done!” says Pip. “Dot, will you fix it?” “Have you looked?” “Not yet.” Dot asks you, “What should the audience see?”';
     }
     hush = () => {
@@ -225,7 +227,7 @@ export function attachLoft(scene, round, farms, refresh, audio) {
       draw();
       caption.textContent = selected >= 0 ? cues[order[selected]] + ' picked. Choose its partner.' :
         magpie ? 'The magpie flutters in. Swap two cards to move its bow.' :
-        'Pip has one hat. The ducks are seated. Dot says “' + lines[line] + '”';
+        'Dot has one hat. The ducks are seated. Dot says “' + lines[line] + '”';
     }
     each('[data-slot]', (b,i) => b.onclick = () => {
       if (selected === -1) selected = i;
@@ -308,7 +310,7 @@ export function attachLoft(scene, round, farms, refresh, audio) {
       clearFeedback();
     });
     get('ask-dot').onclick = () => {
-      get('dot-note').textContent = dotHelpPrompt({triedSelf, goalId, magpie}).text;
+      get('dot-note').textContent = dotHelpPrompt({triedSelf, goalId, magpie, short: farms.preferences.reading === 'short'}).text;
       get('dot-note').scrollIntoView({block: 'nearest'});
     };
     get('magpie').onclick = () => { magpie = !magpie; clearFeedback(); direct(); };

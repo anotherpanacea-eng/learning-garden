@@ -250,5 +250,9 @@
       }
     ],
     "asked": "Pip has already asked here."
+  },
+  "atShort": {
+    "storm.lines.2": "Ember is the dragons’ tiny cousin from the café. She went out into the rain. She hummed until the dragons calmed down.",
+    "drying.lines.0": "Pip puts the wrapper and its label in his satchel. Dot takes the damp pages to the bakery windowsill. “Warmest one in Willowbank,” she says."
   }
 }

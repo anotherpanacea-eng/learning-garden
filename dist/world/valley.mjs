@@ -167,6 +167,7 @@ export function attachValley(scene, round, farms, library, audio) {
   const dialogue = attachDialogue({
     read: audio.read, stopHearing: audio.stopHearing, prefix: 'stop-',
     speakersUrl: './content/dialogue/acts12-speakers.json',
+    reading: () => farms.preferences.reading,
     onDismiss: () => chat.close(),
   });
   chat.oncancel = event => {
