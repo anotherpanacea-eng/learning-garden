@@ -7,7 +7,7 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('n
  const {gatheringCases}=await load('gathering-budget-core.mjs');
  const pw=await import(process.env.PLAYWRIGHT_MODULE||'playwright'),{chromium}=pw.default||pw;
  const browser=await chromium.launch({headless:true,...(process.env.CHROME_PATH?{executablePath:process.env.CHROME_PATH}:{})});
- const base=process.env.GATHERING_TEST_URL||'http://127.0.0.1:4198/',errors=[];let n=0;
+ const base=new URL('library.html',process.env.GATHERING_TEST_URL||'http://127.0.0.1:4198/').href,errors=[];let n=0;
  const ok=(v,m)=>{assert.ok(v,m);n++;},eq=(a,b,m)=>{assert.deepEqual(a,b,m);n++;};
  const seed=()=>{const s=initializeExplorerState(freshState());s.garden.welcomeFilmSeen=true;nextGuest(s);startCoinRound(s,'ribbon');startChange(s,'ribbon-exact');startWorkshop(s,'height','smooth');return s;};
  const stored=p=>p.evaluate(()=>{const x=JSON.parse(localStorage.getItem('learning-garden-explorers'));return JSON.parse(localStorage.getItem('number-garden-v1:'+x.activeId));});

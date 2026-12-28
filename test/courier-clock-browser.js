@@ -3,7 +3,7 @@ const assert=require('node:assert/strict'),path=require('node:path'),fs=require(
 (async()=>{
  const load=f=>import(pathToFileURL(path.resolve(__dirname,'../dist',f)).href),{freshState}=await load('core.mjs'),{initializeExplorerState,prepareProgressImport,MAX_IMPORT_BYTES}=await load('progress-transfer.mjs'),clock=await load('courier-clock-core.mjs'),{walkCases}=await load('courier-clock-content.mjs'),prep=await load('preparation-clock-core.mjs'),post=await load('post-office-core.mjs'),rival=await load('post-rival.mjs'),cafe=await load('cafe-core.mjs');
  const {chromium}=await import(process.env.PLAYWRIGHT_MODULE||'playwright'),browser=await chromium.launch({headless:true,...(process.env.CHROME_PATH?{executablePath:process.env.CHROME_PATH}:{})});
- const base=process.env.CLOCK_WALK_TEST_URL||'http://127.0.0.1:4190/',errors=[];let n=0;const ok=(x,m)=>{assert.ok(x,m);n++;},eq=(a,b,m)=>{assert.deepEqual(a,b,m);n++;},tap=(p,s)=>p.locator(s).first().tap();
+ const base=new URL('library.html',process.env.CLOCK_WALK_TEST_URL||'http://127.0.0.1:4190/').href,errors=[];let n=0;const ok=(x,m)=>{assert.ok(x,m);n++;},eq=(a,b,m)=>{assert.deepEqual(a,b,m);n++;},tap=(p,s)=>p.locator(s).first().tap();
  const seed=()=>{const s=initializeExplorerState(freshState());s.garden.welcomeFilmSeen=true;return s;};
  const saved=p=>p.evaluate(()=>{const r=JSON.parse(localStorage.getItem('learning-garden-explorers'));return JSON.parse(localStorage.getItem('number-garden-v1:'+r.activeId));});
  const current=async p=>{const r=(await saved(p)).courierClockWalk;return r.cases[r.current];};

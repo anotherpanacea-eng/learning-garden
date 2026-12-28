@@ -1,6 +1,7 @@
 """Spec325 native app: synthetic touch/keyboard, frozen sources and Notes transfer.
 Only fault contexts intercept the existing canExport seam. No real learner files.
 """
+from urllib.parse import urljoin
 import sys
 sys.dont_write_bytecode=True
 import copy,functools,http.server,importlib.util,json,os,subprocess,tempfile,threading
@@ -502,7 +503,7 @@ class Quiet(http.server.SimpleHTTPRequestHandler):
  def log_message(self,*args):pass
 class Server(http.server.ThreadingHTTPServer):request_queue_size=128;daemon_threads=True
 def main():
- server=Server(('127.0.0.1',0),functools.partial(Quiet,directory=str(ROOT/'dist')));threading.Thread(target=server.serve_forever,daemon=True).start();base=os.environ.get('MARKET_SIGNS_TEST_URL',f'http://127.0.0.1:{server.server_port}/').rstrip('/')+'/'
+ server=Server(('127.0.0.1',0),functools.partial(Quiet,directory=str(ROOT/'dist')));threading.Thread(target=server.serve_forever,daemon=True).start();base=urljoin(os.environ.get('MARKET_SIGNS_TEST_URL',f'http://127.0.0.1:{server.server_port}/').rstrip('/')+'/','library.html')
  try:
   with sync_playwright() as pw:
    kwargs={'headless':True,'args':['--disable-quic']};chrome=os.environ.get('CHROME_PATH','/Applications/Google Chrome.app/Contents/MacOS/Google Chrome')

@@ -2,7 +2,7 @@
 const assert=require('node:assert/strict'),path=require('node:path'),fs=require('node:fs/promises'),{pathToFileURL}=require('node:url');
 (async()=>{
  const load=f=>import(pathToFileURL(path.resolve(__dirname,'../dist',f)).href),{freshState}=await load('core.mjs'),{initializeExplorerState,prepareProgressImport,MAX_IMPORT_BYTES}=await load('progress-transfer.mjs'),core=await load('lantern-circuit-core.mjs'),{circuitCases,circuitLinks}=await load('lantern-circuit-content.mjs'),prep=await load('preparation-clock-core.mjs'),post=await load('post-office-core.mjs'),rival=await load('post-rival.mjs');
- const {chromium}=await import(process.env.PLAYWRIGHT_MODULE||'playwright'),browser=await chromium.launch({headless:true,...(process.env.CHROME_PATH?{executablePath:process.env.CHROME_PATH}:{})}),base=process.env.CIRCUIT_TEST_URL||'http://127.0.0.1:4173/',errors=[];
+ const {chromium}=await import(process.env.PLAYWRIGHT_MODULE||'playwright'),browser=await chromium.launch({headless:true,...(process.env.CHROME_PATH?{executablePath:process.env.CHROME_PATH}:{})}),base=new URL('library.html',process.env.CIRCUIT_TEST_URL||'http://127.0.0.1:4173/').href,errors=[];
  let n=0;const ok=(x,m)=>{assert.ok(x,m);n++;},eq=(a,b,m)=>{assert.deepEqual(a,b,m);n++;},tap=(p,s)=>p.locator(s).first().tap();
  const seed=()=>{const s=initializeExplorerState(freshState());s.garden.welcomeFilmSeen=true;return s;};
  const saved=p=>p.evaluate(()=>{const r=JSON.parse(localStorage.getItem('learning-garden-explorers'));return JSON.parse(localStorage.getItem('number-garden-v1:'+r.activeId));});

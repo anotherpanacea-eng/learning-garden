@@ -6,7 +6,7 @@ const assert=require('node:assert/strict'),fs=require('node:fs/promises'),path=r
  const D=await load('willow-double-core.mjs'),P=await load('post-office-core.mjs'),S=await load('sorting-desk-core.mjs');
  const pw=await import(process.env.PLAYWRIGHT_MODULE||'playwright'),{chromium}=pw.default||pw;
  const browser=await chromium.launch({headless:true,...(process.env.CHROME_PATH?{executablePath:process.env.CHROME_PATH}:{})});
- const base=process.env.DOUBLE_TEST_URL||'http://127.0.0.1:8073/';let assertions=0;const errors=[];
+ const base=new URL('library.html',process.env.DOUBLE_TEST_URL||'http://127.0.0.1:8073/').href;let assertions=0;const errors=[];
  const eq=(a,b,m)=>{assert.deepEqual(a,b,m);assertions++;},ok=(v,m)=>{assert.ok(v,m);assertions++;};
  const seed=()=>{const s=initializeExplorerState(freshState());s.garden.welcomeFilmSeen=true;P.startPostOffice(s,'clover-buns');S.startSorting(s);return s;};
  const saved=p=>p.evaluate(()=>{const r=JSON.parse(localStorage.getItem('learning-garden-explorers'));return JSON.parse(localStorage.getItem('number-garden-v1:'+r.activeId));});

@@ -30,7 +30,7 @@ const fs=require('node:fs/promises');
  const browser=await chromium.launch({headless:true,...(process.env.CHROME_PATH?{executablePath:process.env.CHROME_PATH}:{})});
  let checks=0;const ok=(x,m)=>{assert.ok(x,m);checks++;},eq=(x,y,m)=>{assert.deepEqual(x,y,m);checks++;};
  const errors=[];const contexts=[];
- const origin=process.env.PARIS_SOURCE_TEST_URL||'http://127.0.0.1:8000/';
+ const origin=new URL('library.html',process.env.PARIS_SOURCE_TEST_URL||'http://127.0.0.1:8000/').href;
  const artifacts=process.env.PARIS_SOURCE_ARTIFACTS;if(artifacts)await fs.mkdir(artifacts,{recursive:true});
  async function pageFor(data,width,height){
   const context=await browser.newContext({viewport:{width,height},hasTouch:true,acceptDownloads:true});contexts.push(context);

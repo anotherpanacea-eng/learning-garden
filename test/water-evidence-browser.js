@@ -9,7 +9,7 @@ const {pathToFileURL}=require('node:url');
  const {freshState}=await load('core.mjs'),{initializeExplorerState}=await load('progress-transfer.mjs'),{startScience}=await load('science-core.mjs');
  const {chromium}=await import(process.env.PLAYWRIGHT_MODULE||'playwright');
  const browser=await chromium.launch({headless:true,...(process.env.CHROME_PATH?{executablePath:process.env.CHROME_PATH}:{})});
- const origin=process.env.EVIDENCE_TEST_URL||'http://127.0.0.1:4173/',errors=[];let assertions=0;
+ const origin=new URL('library.html',process.env.EVIDENCE_TEST_URL||'http://127.0.0.1:4173/').href,errors=[];let assertions=0;
  const ok=(value,message)=>{assert.ok(value,message);assertions++;};
  const eq=(actual,expected,message)=>{assert.deepEqual(actual,expected,message);assertions++;};
  const saved=page=>page.evaluate(()=>{const profile=JSON.parse(localStorage.getItem('learning-garden-explorers'));return JSON.parse(localStorage.getItem(`number-garden-v1:${profile.activeId}`));});

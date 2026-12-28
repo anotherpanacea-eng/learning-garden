@@ -3,7 +3,7 @@ const assert=require('node:assert/strict'),path=require('node:path'),{pathToFile
 (async()=>{
  const load=f=>import(pathToFileURL(path.resolve(__dirname,'../dist',f)).href),{freshState}=await load('core.mjs'),{initializeExplorerState,prepareProgressImport}=await load('progress-transfer.mjs'),T=await load('tenths-core.mjs');
  const pw=await import(process.env.PLAYWRIGHT_MODULE||'playwright'),{chromium}=pw.default||pw,browser=await chromium.launch({headless:true,...(process.env.CHROME_PATH?{executablePath:process.env.CHROME_PATH}:{})});let count=0;
- const eq=(a,b,m)=>{assert.deepEqual(a,b,m);count++;},ok=(a,m)=>{assert.ok(a,m);count++;},base=process.env.TENTHS_TEST_URL||'http://127.0.0.1:8000/',saved=p=>p.evaluate(()=>JSON.parse(localStorage.getItem('number-garden-v1:explorer-1')));
+ const eq=(a,b,m)=>{assert.deepEqual(a,b,m);count++;},ok=(a,m)=>{assert.ok(a,m);count++;},base=new URL('library.html',process.env.TENTHS_TEST_URL||'http://127.0.0.1:8000/').href,saved=p=>p.evaluate(()=>JSON.parse(localStorage.getItem('number-garden-v1:explorer-1')));
  for(const width of [320,820]){
   const s=initializeExplorerState(freshState());s.garden.welcomeFilmSeen=true;const c=await browser.newContext({viewport:{width,height:1000},hasTouch:true}),p=await c.newPage(),errors=[];p.on('pageerror',e=>errors.push(String(e)));
   await p.addInitScript(s=>{if(!localStorage.getItem('tenths-seeded')){localStorage.setItem('number-garden-v1',JSON.stringify(s));localStorage.setItem('tenths-seeded','yes');}},s);

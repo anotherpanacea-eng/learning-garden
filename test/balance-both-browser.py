@@ -3,6 +3,7 @@
 The test response adds a read-only closure reader for session-only state checks.
 Set BOTH_TEST_URL and BOTH_ARTIFACTS to use a local preview and evidence folder.
 """
+from urllib.parse import urljoin
 import copy
 import json
 import os
@@ -12,7 +13,7 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
-BASE = os.environ.get('BOTH_TEST_URL', 'http://127.0.0.1:4195/')
+BASE = urljoin(os.environ.get('BOTH_TEST_URL', 'http://127.0.0.1:4195/'),'library.html')
 OUT = Path(os.environ.get('BOTH_ARTIFACTS', '/tmp/balance-both-browser'))
 OUT.mkdir(parents=True, exist_ok=True)
 ROUTE = '#workshop/balance/both'

@@ -8,7 +8,7 @@ const assert=require('node:assert/strict'),fs=require('node:fs/promises'),path=r
  const fresh=()=>{const s=initializeExplorerState(freshState());s.garden.welcomeFilmSeen=true;startShow(s,'welcome');setSceneDialogue(s,'A synthetic welcome waits here.');chooseMessageCase(s,'post','basket');setMessageText(s,'post','original','Synthetic supplied-card discussion.');noteInstructionEntry(s,'post');editInstructionPlan(s,'post','add','fold');copyInstructionPlan(s,'post');return s;};
  const report=s=>({title:'After the Storm: observations',exportedAt:'2026-10-22T00:00:00.000Z',note:'A small informal sample, not a grade or mastery assessment.',explorer:{avatar:'sky',color:'gold',symbol:'leaf'},recommendation:recommendations(s),...s});
  const pw=await import(process.env.PLAYWRIGHT_MODULE||'playwright'),{chromium}=pw.default||pw,browser=await chromium.launch({headless:true,...(process.env.CHROME_PATH?{executablePath:process.env.CHROME_PATH}:{})});
- const origin=process.env.BRIDGES_TEST_URL||'http://127.0.0.1:4209/',artifacts=process.env.BRIDGES_ARTIFACTS,contexts=[],errors=[];let n=0;
+ const origin=new URL('library.html',process.env.BRIDGES_TEST_URL||'http://127.0.0.1:4209/').href,artifacts=process.env.BRIDGES_ARTIFACTS,contexts=[],errors=[];let n=0;
  const eq=(a,b,m)=>{assert.deepEqual(a,b,m);n++;},ok=(x,m)=>{assert.ok(x,m);n++;};
  if(artifacts)await fs.mkdir(artifacts,{recursive:true});
  async function setup(width){const c=await browser.newContext({viewport:{width,height:width===320?800:1080},hasTouch:true,acceptDownloads:true});contexts.push(c);

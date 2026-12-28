@@ -2,6 +2,7 @@
 
 Storybook stays the default; the look changes only frame lines and chrome, and never the café record.
 """
+from urllib.parse import urljoin
 import functools
 import http.server
 import importlib.util
@@ -130,7 +131,7 @@ def main():
     if not base:
         server, base = serve(ROOT / 'dist')
         servers.append(server)
-    base = base.rstrip('/') + '/'
+    base = urljoin(base.rstrip('/') + '/','library.html')
     # The base revision's own build, for spec 322 §8 browser item 1.
     main_base = os.environ.get('FIELD_JOURNAL_MAIN_URL')
     if not main_base:

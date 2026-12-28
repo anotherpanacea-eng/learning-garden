@@ -5,6 +5,7 @@ use real modules and Notes transport. The isolated lifecycle harness explicitly
 covers external mutations unavailable through the normal UI. Chromium emulation
 is not physical iPad/Safari, VoiceOver, audible speech or learning qualification.
 """
+from urllib.parse import urljoin
 import sys
 sys.dont_write_bytecode = True
 import copy
@@ -361,7 +362,7 @@ def main():
             daemon_threads=True
         server=Server(('127.0.0.1',0),functools.partial(Quiet,directory=str(ROOT/'dist')))
         threading.Thread(target=server.serve_forever,daemon=True).start();base=f'http://127.0.0.1:{server.server_port}/'
-    base=base.rstrip('/')+'/'
+    base=urljoin(base.rstrip('/')+'/','library.html')
     with sync_playwright() as pw:
         browser=pw.chromium.launch(headless=True,executable_path=os.environ.get('CHROME_PATH','/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'),args=['--disable-quic'])
         try:

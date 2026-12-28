@@ -1,4 +1,5 @@
 """Synthetic Which Hat? journeys through the real app, speech and notebook transfer."""
+from urllib.parse import urljoin
 import copy
 import functools
 import http.server
@@ -397,7 +398,7 @@ if __name__ == '__main__':
         server=PreviewServer(('127.0.0.1',0),functools.partial(Quiet,directory=str(ROOT/'dist')))
         threading.Thread(target=server.serve_forever,daemon=True).start()
         base=f'http://127.0.0.1:{server.server_port}/'
-    base=base.rstrip('/')+'/'
+    base=urljoin(base.rstrip('/')+'/','library.html')
     try:
         with sync_playwright() as pw:
             browser=pw.chromium.launch(headless=True,executable_path=os.environ.get('CHROME_PATH','/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'))
