@@ -2158,7 +2158,7 @@
       "topicId": "mt_EedcpioR0v",
       "kind": "scoped-practice",
       "source": "dist/world/front-page.mjs",
-      "scope": "Gazette front page (Act IV). Open the miller's story for Bramble, step the board through five days and find where the librarian's story went. Then swap one reader's first opening and say what the board's rule uses. The rule is printed on the back of the board. Replies differ for each answer, but the day 3 prediction is not checked. One invented board; real apps and the benefits and risks of suggestions are not asked."
+      "scope": "Gazette front page (Act IV). Open the miller's story for Bramble, step the board through five days and find where the librarian's story went. Then swap one reader's first opening and say what the board's rule uses. The rule is printed on the back of the board. The day 3 prediction and the two-reader prediction are revisited once the run shows the answer, and a miss is named. Replies differ for each answer. One invented board; real apps and the benefits and risks of suggestions are not asked."
     },
     {
       "game": "willowbank",
@@ -2193,7 +2193,7 @@
       "topicId": "mt_B3W5EfimJw",
       "kind": "scoped-practice",
       "source": "dist/world/sliding-scenery.mjs",
-      "scope": "Pip's sliding scenery, Get ready. For each picture, say whether Pip's nudge is a push or a pull, by whether the sled moves away from him or comes back. A wrong pick gets Try again. Three optional pictures on a spare sled. Push strength stays with the regatta."
+      "scope": "Pip's sliding scenery, Get ready. For each picture, say whether Pip's nudge is a push or a pull, by whether the sled moves away from him or comes back. A wrong pick gets Try again. Two optional direction cards on a spare sled. A separate arrow question asks about friction. Push strength stays with the regatta."
     },
     {
       "game": "willowbank",
@@ -2214,7 +2214,7 @@
       "topicId": "mt_91f1XFvGZq",
       "kind": "scoped-practice",
       "source": "dist/world/queue-bench.mjs",
-      "scope": "A bench for the queue. Build a note from tiles: where to put the bench and one reason. Replies question a reason that does not help the visitor, and the book transfer flags a reason that describes the other book. Tiles only, from fixed sets. The replies end in questions, and an unchanged revision is accepted. No free writing, drawing or dictation is recorded."
+      "scope": "A bench for the queue. Build a note from tiles: where to put the bench and one reason. Replies ask which place or reason tile would help the visitor. A fitting reason gets a closing reply. A revision that still matches the draft is not taken. The book transfer flags a reason that describes the other book or misses the time. Tiles only, from fixed sets. No free writing, drawing or dictation is recorded."
     },
     {
       "game": "willowbank",
@@ -2429,9 +2429,9 @@
     {
       "game": "willowbank",
       "topicId": "mt_TlLE4cZgOr",
-      "kind": "scoped-practice",
+      "kind": "explanation",
       "source": "dist/world/sound-paths.mjs",
-      "scope": "Sound paths, From cloud to puddle. Tap three pictures in order: drops join, rain falls, water gathers. A wrong order gets a reply. A later picture shows the puddle smaller and says the picture does not tell us why, so evaporation is not taught."
+      "scope": "Sound paths, From cloud to puddle. The game gives the sequence before the player puts the pictures in order. Drops join, rain falls and water gathers. A wrong order gets a reply. A later picture shows a smaller puddle without explaining evaporation."
     },
     {
       "game": "willowbank",
@@ -2492,16 +2492,16 @@
     {
       "game": "willowbank",
       "topicId": "mt_4emC463IyW",
-      "kind": "scoped-practice",
+      "kind": "explanation",
       "source": "dist/world/act-three-route.mjs",
-      "scope": "Act III route. Leave Willowbank at 8:00, walk 45 minutes and pick the time Pip reaches the high ford. A wrong time says how many minutes early or late it is."
+      "scope": "Act III route. The game supplies the 8:00 start and the 45-minute walk. The player picks an arrival time. The game calculates how many minutes early or late a wrong choice is. It does not ask the player to compare durations."
     },
     {
       "game": "willowbank",
       "topicId": "mt_4emC463IyW",
-      "kind": "scoped-practice",
+      "kind": "explanation",
       "source": "dist/world/act-six-routes.mjs",
-      "scope": "Act VI routes. Dot leaves at 9 and takes 3 hours each way; pick when she gets home. The answer is checked. Whole hours only."
+      "scope": "Act VI routes. The game gives the 9 am start and three hours each way. The reply counts out the two legs. The player picks a return time. The game does not check a separate elapsed-time answer."
     },
     {
       "game": "willowbank",

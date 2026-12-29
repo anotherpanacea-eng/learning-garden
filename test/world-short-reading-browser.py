@@ -250,11 +250,16 @@ def short_sound(browser, origin):
         assert page.evaluate('__voiceProbe.spoken.at(-1).text') == page_text
         voice['no_late_audio'](page, clips, said + 1)
         expect(status).not_to_contain_text('full story')
-    # A listed voice that fails to speak: Hear falls back to the recorded full telling.
-    page.evaluate("() => { speechSynthesis.speak = line => setTimeout(() => line.onerror({error: 'synthesis-failed'})); }")
-    page.locator('#keeper-hear').tap()  # stop the reading first
-    voice['hear'](page, '#keeper-hear')
-    expect(status).to_contain_text('full story')
+    # A device voice may fail before speak(), at speak(), or later in the utterance.
+    for failure in (
+        "speechSynthesis.speak = line => setTimeout(() => line.onerror({error: 'synthesis-failed'}))",
+        "speechSynthesis.speak = () => { throw Error('cannot speak') }",
+        "speechSynthesis.getVoices = () => { throw Error('no voice list') }",
+    ):
+        page.evaluate('() => { ' + failure + ' }')
+        page.locator('#keeper-hear').tap()  # stop the previous reading
+        voice['hear'](page, '#keeper-hear')
+        expect(status).to_contain_text('full story')
     assert not errors, errors
     ctx.close()
 

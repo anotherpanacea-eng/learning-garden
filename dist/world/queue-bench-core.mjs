@@ -35,7 +35,8 @@ export function giveReply(kind, draft, edit) {
     text: 'The revision still matches the draft word for word. Change a tile for the carter first.'};
   const note = kind === 'draft' ? draft : edit;
   const text = 'The hall manager takes the ' + kind + '. ' + (carterFits(note) ?
-    'The bench stays by the side, and the barrow rolls through.' : kind === 'draft' ?
+    'The bench stays by the side, and the barrow rolls through.' : note.what === 'path' ?
+      'The bench blocks the path. The carter still needs room to push the barrow past.' : kind === 'draft' ?
       'It was written for the tired visitor and says nothing about the barrow.' :
       'The carter still needs the bench at the side and a reason about the barrow.');
   return {taken: true, text};

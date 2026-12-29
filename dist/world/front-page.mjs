@@ -18,9 +18,10 @@ function button(parent, label, action) {
 function note(parent) {
   const item = add(parent, 'p');
   item.setAttribute('role', 'status');
-  return message => {
+  return (message, before) => {
+    if (before) before.before(item);
     item.textContent = message;
-    item.scrollIntoView({block: 'nearest'});
+    item.scrollIntoView({block: before ? 'start' : 'nearest'});
   };
 }
 
@@ -332,6 +333,7 @@ function pair(pane, prompt) {
     first.hidden = true;
     for (const btn of cause.querySelectorAll('button')) btn.setAttribute('aria-pressed', 'false');
     cause.hidden = !swap;
+    // Keep the result beside the boards, even when the pair fills the screen.
     const shown = compareFronts(pages);
     if (!swap) {
       const words = {
@@ -340,12 +342,10 @@ function pair(pane, prompt) {
         unknown: 'First run: you weren’t sure. Both showed the same three storm stories, even with different reasons.',
       }[guessed];
       settle(prediction, guessed, guessed === 'unknown' ? 'open' : guessed === shown ? 'held' : 'missed', words);
-      say(words + ' What if just one reader opens the librarian’s story first?');
+      say(words + ' What if just one reader opens the librarian’s story first?', row);
     } else {
-      say((guessed === 'different' ? 'Now the fronts are different, as you predicted, but only after one opening changed.' :
-        'Now compare the fronts.') + ' Only one reader changed the first opening.');
+      say('Only one reader changed the first story. Now the fronts are different.', row);
     }
-    row.scrollIntoView({block: 'start'});
   }
   const run = button(pane, 'Run both weeks', () => {
     for (const btn of prediction.querySelectorAll('button')) btn.disabled = true;
@@ -360,7 +360,7 @@ function pair(pane, prompt) {
   }, key => {
     first.hidden = key === 'opening';
     say(first.hidden ? 'The board follows the first opening. It can’t tell why someone opened that story.' :
-      'Look back at the first run. Different reasons, same front. What does the rule on the back use?');
+      'Look back at the first run. Different reasons, same front. What does the rule on the back use?', first);
   });
   const say = note(pane);
   const first = add(pane, 'div');

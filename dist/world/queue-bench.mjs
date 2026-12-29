@@ -185,6 +185,7 @@ function mount(root, prefs, books) {
   }
 
   function draw(focus, message = '') {
+    if (body.contains(status)) body.after(status);
     const picker = Object.entries(cases).map(([id, label]) => button(id, label, page === id)).join('');
     const warm = page === 'ready';
     body.innerHTML = sheet === 'paper' ? paper() : sheet === 'help' ? example(helpStep) :
@@ -282,7 +283,19 @@ function mount(root, prefs, books) {
     }
     if (id.startsWith('slot-')) {
       const key = id.slice(5), hand = hands[page];
-      if (!options[key].includes(hand)) return draw(options[key][0], 'Pick a tile for this space.');
+      if (!options[key].includes(hand)) {
+        // Keep the tile and the live region. A previous note's reply doesn't explain this tap.
+        const other = key === 'what' ? 'why' : 'what';
+        const target = body.querySelector('[data-qb="' + (hand ? 'slot-' + other : options[key][0]) + '"]');
+        const group = target.closest(hand ? '.qb-line' : 'fieldset');
+        group.before(status);
+        status.classList.remove('qb-spoken');
+        status.textContent = hand ? 'Put this tile in the ' + names[other] + ' space.' :
+          'Pick a ' + names[key].toLowerCase() + ' tile first.';
+        target.focus({preventScroll: true});
+        status.scrollIntoView({block: 'center'});
+        return;
+      }
       const item = current();
       if (item[key] !== hand) {
         item[key] = hand;

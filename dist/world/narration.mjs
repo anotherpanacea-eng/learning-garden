@@ -96,8 +96,10 @@ export function createReader(getContext) {
       }
     }
     function unavailable() {
+      if (active !== reading) return;
+      if (recover) return recover();
       reading.unavailable = true;
-      if (active === reading && status) status.textContent = text + ' Couldn’t play the voice. Try Hear again.';
+      if (status) status.textContent = text + ' Couldn’t play the voice. Try Hear again.';
     }
     try {
       const voice = localVoice();
@@ -106,10 +108,7 @@ export function createReader(getContext) {
       line.voice = voice;
       line.lang = voice.lang;
       // A listed voice can still fail to speak. Offer the recording when there is one.
-      line.onerror = () => {
-        if (active !== reading) return;
-        if (recover) recover(); else unavailable();
-      };
+      line.onerror = unavailable;
       line.onend = () => { if (active === reading && !status?.textContent) active = null; };
       reading.utterance = line;
       window.speechSynthesis.speak(line);

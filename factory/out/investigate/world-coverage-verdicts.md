@@ -91,12 +91,14 @@ The first pass left about twenty post-audit encounters unreviewed. The [second p
 
 ### Result
 
+The release review against #802 counts the rain sequence and both clock journeys as explanations. The topic total is unchanged.
+
 | | Before | After |
 | --- | ---: | ---: |
 | Distinct topics with any reference | 124 | 157 |
 | Declared references | 223 | 277 |
 | Willowbank references | 31 | 85 |
-| Practice / explanation among the new 54 | | 41 / 13 |
+| Practice / explanation among the new 54 | | 38 / 16 |
 
 `test/factory-f2f3-checks.mjs` pins two counts, which move from 90 to 117 candidate topics covered and from 124 to 157 mapped.
 
@@ -106,17 +108,17 @@ Record means a new reference. Hold means the topic stays unmapped from this enco
 
 | Encounter (module) | Topic | Verdict | What decided it |
 | --- | --- | --- | --- |
-| 706 Front page (`front-page`) | `mt_EedcpioR0v` Recommendation Systems and Filter Bubbles | Record, practice | Finding the hidden story, saying what the pile shows and what the rule uses are each answered with distinct replies. The day 3 prediction is not checked, which the scope says. |
+| 706 Front page (`front-page`) | `mt_EedcpioR0v` Recommendation Systems and Filter Bubbles | Record, practice | Finding the hidden story, saying what the pile shows and what the rule uses are each answered with distinct replies. Since #795 the day 3 and two-reader predictions are revisited and a miss is named. |
 | | `mt_kH1DzOPsXG` Data and Information for Computers | Explanation | One optional Get ready question about what a scan log can record. |
 | | `mt__p5n8z5soJ` Step-by-Step Instructions | No new | Scan and swap; the game states which card moved. Bobbin's rail already holds practice. |
 | | `mt_XbGfVhfiUz` Computers in Everyday Life | Hold | Input and output taps only explain. |
 | 707 Sliding scenery (`sliding-scenery`) | `mt_-p_xp4hMvh` Friction & Surfaces | Record, practice | Same sled, same mark, three mats, with a prediction. The finding sentence and the word friction are supplied. |
 | | `mt_qgb76wHN2X` Fair testing | Record, practice | The miller's chute marks unfair runs and gives a mat only after fair top-mark runs and a supported reason. The first pass held this topic because the regatta fixes the race; here the player sets the comparison. |
-| | `mt_B3W5EfimJw` Pushes & Pulls | Record, practice (second reference) | Get ready checks push or pull by direction. The regatta reference covers strength only. |
+| | `mt_B3W5EfimJw` Pushes & Pulls | Record, practice (second reference) | Get ready checks push or pull on two direction cards. The third question is about friction. The regatta reference covers strength only. |
 | | `mt_GBY8enpzO0` Forces Vocabulary | Explanation | One word, friction, placed on the opposing arrow. |
 | 708 Under the floor (`under-floor`) | `mt_fL1Xz8ostr` Expressive and Sensory Language | Record, practice | Sound and feeling words are tapped and checked, with a changed word and a crowded-room transfer. |
 | | `mt_mLPEMpYb_R` Listening to Texts Read Aloud | Hold | The game itself says the printed route gives no evidence of listening. |
-| 709 Queue bench (`queue-bench`) | `mt_91f1XFvGZq` Writing opinions | Record, practice | Tile opinion and reason; replies question reasons that do not fit. The 23 December tablet play found that replies end in questions and an unchanged revision is accepted; the scope says both. |
+| 709 Queue bench (`queue-bench`) | `mt_91f1XFvGZq` Writing opinions | Record, practice | Tile opinion and reason; replies question reasons that do not fit. Since #796 the replies ask which place or reason tile would help, a fitting reason closes without a question, and an unchanged revision is refused. |
 | | `mt_o8ciHks8t2` Writing Process Vocabulary | Record, practice | Plan, draft and revision labels are matched to cards and checked. Three terms only. |
 | | `mt_N8CpN1EJrP` Building sentences | Explanation | The fragment repair has one supplied button. |
 | | `mt_PJyCGJz5Hv` Saying Sentences Before Writing Them | Hold | A prompt to say it aloud; nothing observes speech. |
@@ -155,7 +157,7 @@ Record means a new reference. Hold means the topic stays unmapped from this enco
 | Bridge deck (`bridge-deck`) | `mt_nNYo5A-7Bl` Comparing Design Solutions | Record, practice | Two strips tested on cost and load, with replies. |
 | | `mt_e3-_toGuWf` Testing Materials for Uses | Hold | Invented strip rules make no claim about real materials. |
 | Sound paths (`sound-paths`) | `mt_BO_AHGLCk0` Thunder & Lightning | Record, practice | Which sound arrives first and who is farther are checked. |
-| | `mt_TlLE4cZgOr` Rain & Puddles | Record, practice | The cloud-to-puddle order is checked. Evaporation is not taught. |
+| | `mt_TlLE4cZgOr` Rain & Puddles | Explanation | The game supplies the sequence before checking the picture order. Evaporation is not taught. |
 | | `mt_IhWzO4sQPg` Cloud Types | Record, practice | Cumulus, stratus or too little, each checked. |
 | | `mt_4pLvMN8uzL` Storm Safety | Explanation | The card names the right choice before the player picks. |
 | Last crate (`last-crate`) | `mt_2GDBmKCJxs` Different Accounts of the Same Event; `mt_wWlZoLQBR6` Checking Sources Against Each Other | Record, practice (each) | Agree, conflict or different moments, and slip matching, all checked. |
@@ -165,8 +167,8 @@ Record means a new reference. Hold means the topic stays unmapped from this enco
 | | Ordering pages by year | Hold | The order depends on comparing year numbers. |
 | Act IV orchard (`act-four-orchard`) | `mt_Hw70LI5xza` Observation vs Interpretation | Record, practice | Saw-or-guessed note sorting is checked. The existing reed-post reference stays an explanation. |
 | | `mt_Wa44s-f8Ws` Simple tests and experiments | Hold | The trays are set by the game and the prediction is not judged, as with the regatta. |
-| Act III route (`act-three-route`) | `mt_4emC463IyW` Comparing Time Durations | Record, practice | 8:00 plus 45 minutes; minutes early or late are reported. |
-| Act VI routes (`act-six-routes`) | `mt_4emC463IyW` | Record, practice (second reference) | Round trip in whole hours, checked. The latest-start question in `act-six-rain` is the same move and is not recorded separately. |
+| Act III route (`act-three-route`) | `mt_4emC463IyW` Comparing Time Durations | Explanation | The player picks an arrival time. The game supplies the duration and calculates the difference. |
+| Act VI routes (`act-six-routes`) | `mt_4emC463IyW` | Explanation (second reference) | The reply counts both legs. Only the return time is checked. The latest-start question in `act-six-rain` is the same move and is not recorded separately. |
 | Plan ahead (`plan-ahead`) | `mt_aWOK1npO5s` Making Change | Record, practice | Check, fix and make change two ways in cents. |
 | Second shower (`second-shower`) | `mt_qgb76wHN2X` Fair testing | Record, practice (second reference) | The player sets starts and rain; the reply names what is unmatched. |
 | | Drop predictions | Hold | Counting into a capacity, no new topic. |

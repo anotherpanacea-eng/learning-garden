@@ -117,10 +117,12 @@ def pair(fold):
     first_run = 'First run: you predicted different fronts. Both showed the same three storm stories'
     verdict = two.locator('.fp-verdict')
     expect(two.get_by_role('status')).to_contain_text(first_run)
+    expect(two.get_by_role('status')).to_be_in_viewport(ratio=0.99)
     expect(verdict).to_contain_text(first_run)
     outcome(two, 'Different', 'missed')
     choose(two, 'Baker')
-    expect(two.get_by_role('status')).to_contain_text('as you predicted, but only after one opening changed')
+    expect(two.get_by_role('status')).to_have_text('Only one reader changed the first story. Now the fronts are different.')
+    expect(two.get_by_role('status')).to_be_in_viewport(ratio=0.99)
     # The kept sentence names the first run, so it never says the swapped boards match.
     expect(verdict).to_contain_text(first_run)
     expect(verdict).not_to_contain_text('match')

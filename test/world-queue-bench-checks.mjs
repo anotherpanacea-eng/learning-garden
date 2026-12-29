@@ -46,7 +46,9 @@ assert.match(giveReply('revision', tired, {...tired}).text, /still matches the d
 assert.equal(giveReply('draft', tired, {...tired}).taken, true);
 assert.match(giveReply('draft', tired, {...tired}).text, /written for the tired visitor/);
 assert.match(giveReply('revision', tired, {what: 'queue', why: 'clear'}).text, /barrow rolls through/);
-assert.match(giveReply('revision', tired, {what: 'path', why: 'clear'}).text, /still needs/);
+const blocked = {what: 'path', why: 'clear'};
+assert.match(giveReply('revision', tired, blocked).text, /bench blocks the path/);
+assert.match(giveReply('draft', blocked, tired).text, /bench blocks the path/);
 assert.match(giveReply('revision', tired, {what: 'stage', why: 'wait'}).text, /still needs/);
 assert.match(giveReply('draft', {what: 'stage', why: 'clear'}, tired).text, /barrow rolls through/);
 assert.equal(carterFits({what: 'path', why: 'clear'}), false);
