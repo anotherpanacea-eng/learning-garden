@@ -130,6 +130,8 @@ def pair(fold):
     assert titles(panes.first) == worse and titles(panes.last) == storm
     choose(two, 'Both reason and opening')
     expect(two.get_by_role('status')).to_contain_text('Different reasons, same front')
+    expect(two.get_by_role('status')).to_be_in_viewport(ratio=0.99)
+    expect(two.get_by_role('button', name='The first story opened')).to_be_in_viewport(ratio=0.99)
     assert titles(two.locator('.fp-duo').last) == storm + storm
     fit(fold)
     choose(two, 'Orchard keeper')

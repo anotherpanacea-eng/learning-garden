@@ -288,7 +288,7 @@ function mount(root, prefs, books) {
         const other = key === 'what' ? 'why' : 'what';
         const target = body.querySelector('[data-qb="' + (hand ? 'slot-' + other : options[key][0]) + '"]');
         const group = target.closest(hand ? '.qb-line' : 'fieldset');
-        group.before(status);
+        if (status.nextElementSibling !== group) group.before(status);
         status.classList.remove('qb-spoken');
         status.textContent = hand ? 'Put this tile in the ' + names[other] + ' space.' :
           'Pick a ' + names[key].toLowerCase() + ' tile first.';

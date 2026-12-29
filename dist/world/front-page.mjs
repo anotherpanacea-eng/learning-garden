@@ -18,10 +18,10 @@ function button(parent, label, action) {
 function note(parent) {
   const item = add(parent, 'p');
   item.setAttribute('role', 'status');
-  return (message, before) => {
-    if (before) before.before(item);
+  return (message, before, block = 'nearest') => {
+    if (before && item.nextElementSibling !== before) before.before(item);
     item.textContent = message;
-    item.scrollIntoView({block: before ? 'start' : 'nearest'});
+    item.scrollIntoView({block});
   };
 }
 
@@ -342,9 +342,9 @@ function pair(pane, prompt) {
         unknown: 'First run: you weren’t sure. Both showed the same three storm stories, even with different reasons.',
       }[guessed];
       settle(prediction, guessed, guessed === 'unknown' ? 'open' : guessed === shown ? 'held' : 'missed', words);
-      say(words + ' What if just one reader opens the librarian’s story first?', row);
+      say(words + ' What if just one reader opens the librarian’s story first?', row, 'start');
     } else {
-      say('Only one reader changed the first story. Now the fronts are different.', row);
+      say('Only one reader changed the first story. Now the fronts are different.', row, 'start');
     }
   }
   const run = button(pane, 'Run both weeks', () => {

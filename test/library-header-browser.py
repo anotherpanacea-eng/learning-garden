@@ -14,7 +14,7 @@ from playwright.sync_api import sync_playwright
 ROOT = Path(__file__).resolve().parents[1]
 # Tablet and phone sizes, plus the in-between widths where the link once
 # wrapped onto its own row (744 iPad mini portrait, 600, 520).
-SIZES = [(1024, 768), (820, 1000), (768, 1024), (744, 1024), (700, 900),
+SIZES = [(1024, 768), (941, 1024), (820, 1000), (768, 1024), (744, 1024), (700, 900),
          (620, 900), (600, 900), (550, 900), (520, 900), (480, 900), (470, 900), (390, 844), (320, 900)]
 
 
@@ -69,7 +69,10 @@ def main():
             m = page.evaluate(MEASURE)
             ok(m['header'] <= m['without']+0.5 and m['overflow'] <= 0,
                f'long labels with return link at {width}x{height}: {m}')
-            checks += 5
+            ok(page.locator('.explorer-chip span:nth-child(3)').evaluate(
+                'el => el.scrollWidth <= el.clientWidth && el.scrollHeight <= el.clientHeight'),
+                f'explorer name fits at {width}x{height}')
+            checks += 6
             context.close()
         browser.close()
     server.shutdown()
