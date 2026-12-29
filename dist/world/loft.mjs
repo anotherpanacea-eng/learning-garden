@@ -59,7 +59,7 @@ const markup = `
   <section hidden>
     <h2>A ticket for the baker</h2>
     <p id="loft-market"></p>
-    <p>The seat costs 6¢. She hands you a dime worth 10¢. Put her change in the dish.</p>
+    <p>The seat costs 6¢. He hands you a dime worth 10¢. Put his change in the dish.</p>
     <div class="loft-row"><button data-coin="1">Penny · 1¢</button><button data-coin="5">Nickel · 5¢</button><button id="loft-undo">Take one back</button></div>
     <p id="loft-dish" role="status"></p>
     <details><summary>Show me how to count on</summary>Start at 6¢. Slide a penny over each time. Seven, eight, nine, ten. Four pennies bring us back to a dime.</details>
@@ -193,7 +193,9 @@ export function attachLoft(scene, round, farms, refresh, audio) {
     function renderSketchNote(inDemo = false) {
       get('sketch-note').textContent = inDemo
         ? 'Mira checks her strip. Yours stays as you left it.'
-        : returning ? 'Dot’s sketchbook: look over your running order with Dot, or pick a goal for Bramble’s magpie.'
+        : returning ? (farms.preferences.reading === 'short'
+          ? 'Dot’s sketchbook: check your order with Dot. Or pick a goal for Bramble’s magpie.'
+          : 'Dot’s sketchbook: look over your running order with Dot, or pick a goal for Bramble’s magpie.')
         : '“Done!” says Pip. “Dot, will you fix it?” “Have you looked?” “Not yet.” Dot asks you, “What should the audience see?”';
     }
     hush = () => {
@@ -225,7 +227,7 @@ export function attachLoft(scene, round, farms, refresh, audio) {
       draw();
       caption.textContent = selected >= 0 ? cues[order[selected]] + ' picked. Choose its partner.' :
         magpie ? 'The magpie flutters in. Swap two cards to move its bow.' :
-        'Pip has one hat. The ducks are seated. Dot says “' + lines[line] + '”';
+        'Dot has one hat. The ducks are seated. Dot says “' + lines[line] + '”';
     }
     each('[data-slot]', (b,i) => b.onclick = () => {
       if (selected === -1) selected = i;
@@ -308,7 +310,7 @@ export function attachLoft(scene, round, farms, refresh, audio) {
       clearFeedback();
     });
     get('ask-dot').onclick = () => {
-      get('dot-note').textContent = dotHelpPrompt({triedSelf, goalId, magpie}).text;
+      get('dot-note').textContent = dotHelpPrompt({triedSelf, goalId, magpie, short: farms.preferences.reading === 'short'}).text;
       get('dot-note').scrollIntoView({block: 'nearest'});
     };
     get('magpie').onclick = () => { magpie = !magpie; clearFeedback(); direct(); };
@@ -339,7 +341,7 @@ export function attachLoft(scene, round, farms, refresh, audio) {
     function pay(reveal = true) {
       const total = coins.reduce((sum,n) => sum+n, 0);
       get('dish').textContent = coins.length ? coins.join(' + ') + ' = ' + total + '¢. ' +
-        (total === 4 ? '“Just right!” The baker takes her seat.' : 'With the ticket that makes ' + (total+6) + '¢. ' +
+        (total === 4 ? '“Just right!” The baker takes his seat.' : 'With the ticket that makes ' + (total+6) + '¢. ' +
         (total > 4 ? 'Over a dime! Take one back. Could smaller coins help?' : 'Under a dime. Which coin gets you closer?')) :
         'The dish is empty. Will the ticket and your change add up to a dime?';
       if (reveal) get('dish').scrollIntoView({block: 'nearest'});

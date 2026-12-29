@@ -1,9 +1,10 @@
 """Synthetic original-literature visits through the actual local app at phone/tablet widths."""
 import json,os,subprocess
+from urllib.parse import urljoin
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 ROOT=Path(__file__).resolve().parents[1]
-BASE=os.environ.get('ENGLISH_TEST_URL','http://127.0.0.1:4198/')
+BASE=urljoin(os.environ.get('ENGLISH_TEST_URL','http://127.0.0.1:4198/').rstrip('/')+'/','library.html')
 OUT=Path(os.environ.get('ENGLISH_ARTIFACTS','/tmp/adaptive-evidence-browser'));OUT.mkdir(parents=True,exist_ok=True)
 initial=json.loads(subprocess.check_output(['node','--input-type=module','-e',"import {freshState} from './dist/core.mjs';import {initializeExplorerState} from './dist/progress-transfer.mjs';const s=initializeExplorerState(freshState());s.garden.welcomeFilmSeen=true;console.log(JSON.stringify(s));"],cwd=ROOT,text=True))
 n=0
@@ -30,8 +31,8 @@ with sync_playwright() as pw:
    c=b.new_context(viewport={'width':width,'height':1050},has_touch=True,accept_downloads=True,reduced_motion='reduce')
    c.add_init_script("if(!localStorage.getItem('adaptive-english-fixture')){localStorage.setItem('number-garden-v1',"+json.dumps(json.dumps(initial))+");localStorage.setItem('adaptive-english-fixture','1');}")
    def app(route):
-    response=route.fetch();body=response.text();assert 'bindEvidenceVoice(state,options)' in body
-    route.fulfill(response=response,body=body.replace('bindEvidenceVoice(state,options)','bindEvidenceVoice(state,{...options,canExport:c=>!window.__englishRefuse&&options.canExport(c)})'))
+    response=route.fetch();body=response.text();anchor='bindEvidenceVoice(state,{...options,';assert body.count(anchor)==1
+    route.fulfill(response=response,body=body.replace(anchor,anchor+'canExport:c=>!window.__englishRefuse&&options.canExport(c),'))
    c.route('**/app.mjs',app)
    p=c.new_page();p.on('pageerror',lambda e:(errors.append(str(e)),print('Page error:',str(e),flush=True)));go(p,'#learn/english/revise')
    ok('evidenceVoice' not in notebook(p),'deep writing preview save-neutral');bounds(p)

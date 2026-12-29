@@ -101,8 +101,8 @@
       "place": "Act I, Farm, Pip's jug (Compare)",
       "source": "spec 679a jug compare, PR 732",
       "mistakes": [
-        {"id": "more-marks-higher", "prediction": "higher", "strategy": "Says two of Baker's quarter marks stand higher than Barn's one half mark, counting marks.", "cue": "two of them make one"},
-        {"id": "fewer-marks-lower", "prediction": "lower", "strategy": "Says Baker's two marks stand lower because a quarter is a small piece.", "cue": "two of them make one"}
+        {"id": "more-marks-higher", "prediction": "higher", "strategy": "Says two of Baker's quarter marks stand higher than Barn's one half mark, counting marks.", "cue": "more marks, but each one is smaller"},
+        {"id": "fewer-marks-lower", "prediction": "lower", "strategy": "Says Baker's two marks stand lower because a quarter is a small piece.", "cue": "a quarter is small, but Baker has two"}
       ],
       "valid": {"cue": "Just as you said"}
     },

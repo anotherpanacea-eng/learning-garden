@@ -96,7 +96,7 @@ def accessible_controls(browser,base,seed):
   drawer(p,'help');action(p,'hint');ok(p.evaluate('document.activeElement.id==="writing-hint"'),'new hint receives focus');ok('A hint is below.' in p.locator('#writing-status').inner_text(),'hint announcement')
   action(p,'example');ok(p.evaluate('document.activeElement.id==="writing-example"'),'new example receives focus');ok('A separate example is below.' in p.locator('#writing-status').inner_text(),'example announcement')
   for id in ['market-day','break-noon','b-time']:
-   choose(p,id);source=work(p)['source'];p.locator('[data-speak]').tap();spoken=p.locator('[data-speak]').get_attribute('data-speak')
+   choose(p,id);source=work(p)['source'];p.locator('[data-writing-root] [data-speak]').tap();spoken=p.locator('[data-writing-root] [data-speak]').get_attribute('data-speak')
    for part in source['parts']:ok(spoken.count(part['text'])==1,'Hear reads each source paragraph once: '+id)
    if source['kind']=='choice':
     for option in source['choices']:ok(option['text'] in spoken,'Hear includes visible answer option')
@@ -108,7 +108,7 @@ def refusal(browser,base,seed):
   action(p,'start');before=book(p);p.evaluate('window.writingRefuse=true');p.locator('[data-writing-strip=bread]').tap();p.locator('[data-writing-destination=sale]').tap();ok(book(p)==before,'refused real material candidate leaves work exact');ok('could not be kept' in p.locator('#writing-status').inner_text(),'material refusal visible')
   for a in ['check','keep','next']:
    action(p,a);ok(book(p)==before,'refused '+a+' leaves notebook exact')
-  drawer(p,'help');action(p,'example');ok(book(p)==before and not work(p)['help']['example'],'refused example not exposed or recorded');p.locator('[data-speak]').tap();ok(book(p)==before and not work(p)['help']['narration'],'refused narration prevented')
+  drawer(p,'help');action(p,'example');ok(book(p)==before and not work(p)['help']['example'],'refused example not exposed or recorded');p.locator('[data-writing-root] [data-speak]').tap();ok(book(p)==before and not work(p)['help']['narration'],'refused narration prevented')
   p.evaluate('window.writingRefuse=false');p.locator('[data-writing-destination=sale]').tap();ok(work(p)['work']['placements']['bread']=='sale','same controls usable after retry');ok(export_notes(p,'refusal')['writingDesk']==book(p)['writingDesk'],'actual refused/retried notebook export')
  finally:ctx.close()
 def storage(browser,base,seed):

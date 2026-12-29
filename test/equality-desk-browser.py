@@ -1,4 +1,5 @@
 """Synthetic Equality Desk journeys through the real app and notebook transfer."""
+from urllib.parse import urljoin
 import copy
 from fractions import Fraction
 import functools
@@ -451,7 +452,7 @@ if __name__ == '__main__':
         server = PreviewServer(('127.0.0.1',0),functools.partial(Quiet,directory=str(ROOT/'dist')))
         threading.Thread(target=server.serve_forever,daemon=True).start()
         base=f'http://127.0.0.1:{server.server_port}/'
-    base=base.rstrip('/')+'/'
+    base=urljoin(base.rstrip('/')+'/','library.html')
     try:
         seeds=fixtures()
         with sync_playwright() as pw:

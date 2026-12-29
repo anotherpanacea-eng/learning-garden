@@ -2,6 +2,7 @@
 Only refusal/stale-record contexts intercept the host's preflight seam.
 Chromium emulation does not qualify physical iPad, VoiceOver or audible speech.
 """
+from urllib.parse import urljoin
 import sys
 sys.dont_write_bytecode=True
 import functools,http.server,json,os,subprocess,tempfile,threading
@@ -127,12 +128,12 @@ def run(base,browser):
  equal(errors,[],'no page errors')
 
 if __name__=='__main__':
- server=None;base=os.environ.get('ACT_THREE_TEST_URL')
+ server=None;base=(os.environ.get('ACT_THREE_TEST_URL') and urljoin(os.environ['ACT_THREE_TEST_URL'],'library.html'))
  if not base:
   class Server(http.server.ThreadingHTTPServer):request_queue_size=128
   class Handler(http.server.SimpleHTTPRequestHandler):
    def log_message(self,*args):pass
-  server=Server(('127.0.0.1',0),functools.partial(Handler,directory=str(ROOT/'dist')));threading.Thread(target=server.serve_forever,daemon=True).start();base=f'http://127.0.0.1:{server.server_port}/'
+  server=Server(('127.0.0.1',0),functools.partial(Handler,directory=str(ROOT/'dist')));threading.Thread(target=server.serve_forever,daemon=True).start();base=f'http://127.0.0.1:{server.server_port}/library.html'
  try:
   with sync_playwright() as pw:
    chrome=os.environ.get('CHROME_PATH');mac='/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'

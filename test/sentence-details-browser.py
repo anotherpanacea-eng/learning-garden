@@ -3,6 +3,7 @@
 One tablet journey and one focused phone sample. No physical iPad, Safari,
 audible speech, VoiceOver or learning qualification is implied.
 """
+from urllib.parse import urljoin
 import sys
 sys.dont_write_bytecode = True
 import functools
@@ -136,6 +137,8 @@ def journey(browser,base,seed,src):
   picture_focus.click();h.ok(p.evaluate('document.activeElement.id==="details-figure-parcel"'),'picture-focus action focuses the described figure')
   picture_focus.click(modifiers=['Meta']);h.ok(len(c.pages)==1 and p.evaluate('location.hash')==ROUTE,'modified picture-focus click does not open or leave the game')
   picture_focus.click(button='middle');h.ok(len(c.pages)==1 and p.evaluate('location.hash')==ROUTE,'middle picture-focus click has no navigation')
+  # Windows can keep a middle press active (autoscroll); end it before the next tap.
+  p.keyboard.press('Escape')
   act(p,'remove')
   for i,case in enumerate(src['cases']):
    if i:act(p,'scene-next');focus_heading(p,case['title'])
@@ -217,7 +220,7 @@ class Server(http.server.ThreadingHTTPServer):
  daemon_threads=True
 
 def main():
- seed=fixture();src=sources();server=Server(('127.0.0.1',0),functools.partial(Quiet,directory=str(ROOT/'dist')));threading.Thread(target=server.serve_forever,daemon=True).start();base=os.environ.get('SENTENCE_DETAILS_TEST_URL',f'http://127.0.0.1:{server.server_port}/')
+ seed=fixture();src=sources();server=Server(('127.0.0.1',0),functools.partial(Quiet,directory=str(ROOT/'dist')));threading.Thread(target=server.serve_forever,daemon=True).start();base=urljoin(os.environ.get('SENTENCE_DETAILS_TEST_URL',f'http://127.0.0.1:{server.server_port}/'),'library.html')
  try:
   with sync_playwright() as pw:
    chrome=os.environ.get('CHROME_PATH','/Applications/Google Chrome.app/Contents/MacOS/Google Chrome');browser=pw.chromium.launch(headless=True,executable_path=chrome if Path(chrome).exists() else None,args=['--disable-quic'])

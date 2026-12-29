@@ -1,4 +1,5 @@
 """Real app adapter journeys with synthetic English drafts only; 320/820 touch widths."""
+from urllib.parse import urljoin
 import json,os,subprocess,threading,http.server,functools
 from pathlib import Path
 from playwright.sync_api import sync_playwright
@@ -10,10 +11,10 @@ class Quiet(http.server.SimpleHTTPRequestHandler):
 class PreviewServer(http.server.ThreadingHTTPServer):
  request_queue_size=128
 server=None
-BASE=os.environ.get('ENGLISH_TEST_URL')
+BASE=(os.environ.get('ENGLISH_TEST_URL') and urljoin(os.environ['ENGLISH_TEST_URL'],'library.html'))
 if not BASE:
  server=PreviewServer(('127.0.0.1',0),functools.partial(Quiet,directory=str(ROOT/'dist')))
- threading.Thread(target=server.serve_forever,daemon=True).start();BASE=f'http://127.0.0.1:{server.server_port}/'
+ threading.Thread(target=server.serve_forever,daemon=True).start();BASE=f'http://127.0.0.1:{server.server_port}/library.html'
 checks=0
 def ok(v,m):
  global checks

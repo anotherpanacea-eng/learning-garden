@@ -147,7 +147,7 @@ def play(page, context, origin):
     assert farm['get_farms'](page) == before, 'theatre play and borrowing must not write or spend the potion'
     cdp.detach()
     tap(page, 'Carry the potion')
-    use(page, 264, 408, 'Talk to the neighbour')
+    use(page, 264, 408, 'Talk to the neighbor')
     parity['finish_building'](page, 3)
 
     # The same theatre must also return to a partially measured, unfinished recipe.

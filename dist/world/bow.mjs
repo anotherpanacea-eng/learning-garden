@@ -231,7 +231,7 @@ export function attachBow(round, farms, audio, onBowChanged) {
     demoBar.hidden = true;
     renderStripInto(stripEl, copy, true);
     document.getElementById('bow-question').textContent = folded
-      ? 'Try another guess, then fold again.' : 'Which colour will match? Guess, then fold.';
+      ? 'Try another guess, then fold again.' : 'Which color will match? Guess, then fold.';
     foldedEl.hidden = !folded;
     if (folded && lastFold) renderFoldView(lastFold, foldedEl);
 
@@ -297,7 +297,7 @@ export function attachBow(round, farms, audio, onBowChanged) {
     const target = reactionTarget(squares, tied);
     let line = `Pip won’t take it off. Can we make him a ${target.colour} one?`;
     if (target.via === 'magpie') line += ' The magpie might help.';
-    else if (target.via === null) line += ' Try my strip. It has every colour.';
+    else if (target.via === null) line += ' Try my strip. It has every color.';
     return line;
   }
 
@@ -311,7 +311,7 @@ export function attachBow(round, farms, audio, onBowChanged) {
       const matchWords = res.matches.map(c => `${cap(c)} (${SHAPE_MARKS[c]}) meets ${c}.`).join(' ');
       parts.push(matchWords);
     } else {
-      parts.push('No colour meets itself.');
+      parts.push('No color meets itself.');
     }
     if (res.knot) {
       parts.push(`A ${res.knot} (${SHAPE_MARKS[res.knot]}) knot in the middle.`);
@@ -321,7 +321,7 @@ export function attachBow(round, farms, audio, onBowChanged) {
     }
     if (guess) {
       if (guess === 'none') {
-        parts.push(res.matches.length === 0 ? 'Just as you guessed — no match this time.' : 'A colour shone this time.');
+        parts.push(res.matches.length === 0 ? 'Just as you guessed — no match this time.' : 'A color shone this time.');
       } else if (res.matches.includes(guess)) {
         parts.push(`Your guess shone — ${guess} matched!`);
       } else {
@@ -360,9 +360,9 @@ export function attachBow(round, farms, audio, onBowChanged) {
         if (isAlternatingTwoColour(copy)) {
           line += ` ${cap(copy[0])} and ${copy[1]} take turns, so the fold always meets ${copy[0]} with ${copy[1]}.`;
         } else {
-          line += ' All the way round, and no colour met itself.';
+          line += ' All the way round, and no color met itself.';
         }
-        line += canMagpieHelp(copy) ? ' The magpie might help.' : ' Try my strip. It has every colour.';
+        line += canMagpieHelp(copy) ? ' The magpie might help.' : ' Try my strip. It has every color.';
       }
     }
     say(line);
@@ -496,7 +496,7 @@ export function attachBow(round, farms, audio, onBowChanged) {
     if (lastFold.matches.length === 0) return commitTie('plain', trigger);
     if (lastFold.matches.length === 1) return commitTie(lastFold.matches[0], trigger);
     choosingTie = true;
-    say('Which colour shows?');
+    say('Which color shows?');
     render(trigger);
     focusControl(tieChoicesEl.firstElementChild);
   }
@@ -505,8 +505,8 @@ export function attachBow(round, farms, audio, onBowChanged) {
     demoStep = step;
     const lines = [
       'Gold meets gold.',
-      'Now blue meets blue. Each slide, a different colour meets itself.',
-      'And when no slide gives the colour I want, sometimes the magpie can help.',
+      'Now blue meets blue. Each slide, a different color meets itself.',
+      'And when no slide gives the color I want, sometimes the magpie can help.',
     ];
     say(lines[step], false);
     if (step === 0) pluck('gold');

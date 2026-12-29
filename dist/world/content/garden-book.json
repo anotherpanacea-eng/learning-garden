@@ -2,6 +2,7 @@
   "spring": {
     "title": "Spring",
     "caption": "White blossom drifts into the peas. A tendril has caught the bottom rail.",
+    "atShort": {"caption": "White blossom drifts onto the peas. A pea tendril has curled around the bottom rail."},
     "week": [[0,1,4], [1,2,2], [null,4,1], [2,0,2], [1,3,4], [1,5,0], [2,3,2]]
   },
   "summer": {

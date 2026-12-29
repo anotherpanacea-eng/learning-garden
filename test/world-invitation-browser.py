@@ -21,7 +21,7 @@ def play(page, context, origin):
     farm['panel'](page)
     expect(page.locator('#offline-message')).to_have_text('This world is ready offline.', timeout=15000)
     farm['create'](page, 'Sunflower')
-    use(page, 264, 408, 'Talk to the neighbour')
+    use(page, 264, 408, 'Talk to the neighbor')
     request = page.locator('#barn-request')
     expect(request.get_by_role('img', name='One half jug', exact=True)).to_be_visible()
     for control in ('#pip-nose', '#pip-bucket'):
@@ -74,16 +74,16 @@ def play(page, context, origin):
     farm['reload_farm'](page, 'Sunflower')
     expect(page.locator('#potion-bag')).to_be_visible()
     assert saved(page)[0] == ready
-    use(page, 264, 408, 'Talk to the neighbour')
+    use(page, 264, 408, 'Talk to the neighbor')
     expect(request.get_by_role('button', name='Offer potion', exact=True)).to_be_visible()
-    for action in ('Offer potion', 'Colour 2', 'Finish repair'):
+    for action in ('Offer potion', 'Color 2', 'Finish repair'):
         tap(page, action)
     expect(page.locator('#pip-nose')).to_be_hidden()
     expect(page.locator('#pip-bucket')).to_be_hidden()
     expect(page.locator('#potion-bag')).to_be_hidden()
     expect(page.locator('#pip-thanks')).to_contain_text(re.compile('last boat', re.I))
     tap(page, 'Paint it')
-    tap(page, 'Colour 4')
+    tap(page, 'Color 4')
     tap(page, 'Finish repair')
     progress = saved(page)[0]['progress']
     assert progress['places']['barn']['colour'] == 3

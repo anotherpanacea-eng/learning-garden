@@ -164,7 +164,7 @@ def controls(tape, origin):
     walking['wait_for_position'](page, 216, 360)
     cx, cy = walking['thumb_center'](page)
     walking['touch'](cdp, 'touchStart', (0, cx + 15, cy + 15))
-    action = page.get_by_role('button', name='Talk to the neighbour', exact=True)
+    action = page.get_by_role('button', name='Talk to the neighbor', exact=True)
     try:
         expect(action).to_be_visible(timeout=1500)
     finally:
@@ -215,8 +215,8 @@ def first_round(tape):
     tape.frame('potion')
     press('Choose Fire magic')
     tap(page, 'Close cauldron')
-    reach(264, 408, 'Talk to the neighbour')
-    for label in ('Offer potion', 'Colour 1', 'Finish repair'):
+    reach(264, 408, 'Talk to the neighbor')
+    for label in ('Offer potion', 'Color 1', 'Finish repair'):
         press(label)
     expect(page.locator('#barn-result')).to_contain_text('The barn is mended!')
     expect(page.locator('#visit-status')).to_have_text('Farm saved.')
@@ -231,7 +231,7 @@ def first_round(tape):
     assert saved[0]['progress']['school'] == 'fire' and not saved[0]['progress']['potion']
     farm['reload_farm'](page, 'Sunflower')
     assert farm['get_farms'](page) == saved
-    farm['reach'](page, 264, 408, 'Talk to the neighbour')
+    farm['reach'](page, 264, 408, 'Talk to the neighbor')
     expect(page.get_by_role('dialog', name='The barn is mended!')).to_be_visible()
     tape.frame('reopened-mended-barn')
 

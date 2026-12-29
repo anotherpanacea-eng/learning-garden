@@ -29,8 +29,8 @@ function runPy(scriptRel, args = []) {
   assert.equal(summary.kinds, 11);
   assert.equal(summary.pinned_topics, 1590);
   assert.equal(summary.candidate_topics, 1307);
-  assert.equal(summary.candidate_covered, 90);
-  assert.equal(summary.total_mapped, 124);
+  assert.equal(summary.candidate_covered, 117);
+  assert.equal(summary.total_mapped, 157);
   assert.equal(summary.hard_edges_checked, 2025);
   assert.equal(summary.hard_window_inversions, 0);
   assert.deepEqual(summary.errors, []);

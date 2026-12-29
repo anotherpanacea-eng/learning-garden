@@ -1,8 +1,9 @@
 """Synthetic subject-entry journeys against the real app and transfer controls."""
+from urllib.parse import urljoin
 import copy,json,os,subprocess
 from pathlib import Path
 from playwright.sync_api import sync_playwright
-ROOT=Path(__file__).resolve().parents[1];BASE=os.environ.get('PATHWAY_TEST_URL','http://127.0.0.1:4196/')
+ROOT=Path(__file__).resolve().parents[1];BASE=urljoin(os.environ.get('PATHWAY_TEST_URL','http://127.0.0.1:4196/'),'library.html')
 OUT=Path(os.environ.get('PATHWAY_ARTIFACTS','/tmp/pathway-entry-browser'));OUT.mkdir(parents=True,exist_ok=True)
 fixture=json.loads(subprocess.check_output(['node','--input-type=module','-e',"""import {freshState} from './dist/core.mjs';import {initializeExplorerState,prepareProgressImport} from './dist/progress-transfer.mjs';import {startLinear,setLinearField} from './dist/linear-pathway-core.mjs';const s=initializeExplorerState(freshState());s.garden.welcomeFilmSeen=true;const o={canExport:c=>prepareProgressImport(JSON.stringify(c)).ok};startLinear(s,'equal',o);setLinearField(s,'own','x','Synthetic waiting value',o);console.log(JSON.stringify(s));"""],cwd=ROOT,text=True))
 checks=0;errors=[]

@@ -59,5 +59,5 @@ export function mountHomecoming(root) {
     <p>“Hollis!” calls Nuria.</p>
     <p>Hollis reads the old marks on the post, the storm mark and the newest one. <em>Warned in time.</em></p>
     <p>“I hear my parcel got a bit wet,” they say.</p>
-    <p>After supper Hollis takes a folded letter from their coat and hands it to you.</p>`;
+    <p>After supper Hollis takes a folded letter from their coat. “The last page,” they say. “I kept it back so I could bring it myself.” They hand it to you.</p>`;
 }

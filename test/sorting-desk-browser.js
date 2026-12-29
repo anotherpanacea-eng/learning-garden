@@ -3,7 +3,7 @@ const assert=require('node:assert/strict'),path=require('node:path'),fs=require(
 (async()=>{
  const load=f=>import(require('node:url').pathToFileURL(path.resolve(__dirname,'../dist',f)).href),{freshState}=await load('core.mjs'),{initializeExplorerState,prepareProgressImport}=await load('progress-transfer.mjs');
  const pw=await import(process.env.PLAYWRIGHT_MODULE||'playwright'),{chromium}=pw.default||pw,browser=await chromium.launch({headless:true,...(process.env.CHROME_PATH?{executablePath:process.env.CHROME_PATH}:{})});
- const base=process.env.SORTING_TEST_URL||'http://127.0.0.1:8064/',stored=p=>p.evaluate(()=>JSON.parse(localStorage.getItem('number-garden-v1:explorer-1'))),errors=[];let assertions=0;
+ const base=new URL('library.html',process.env.SORTING_TEST_URL||'http://127.0.0.1:8064/').href,stored=p=>p.evaluate(()=>JSON.parse(localStorage.getItem('number-garden-v1:explorer-1'))),errors=[];let assertions=0;
  const eq=(a,b,m)=>{assert.deepEqual(a,b,m);assertions++;},ok=(v,m)=>{assert.ok(v,m);assertions++;};
  for(const width of [320,820]){
   const s=initializeExplorerState(freshState());s.garden.welcomeFilmSeen=true;

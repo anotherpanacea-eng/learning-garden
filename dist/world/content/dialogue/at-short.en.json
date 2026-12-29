@@ -1,0 +1,15 @@
+{
+  "about": "Short reading versions of Ink dialogue lines, keyed by #line id. Shown only when the farm reading choice is Short. The full line stays in the .ink source and strings catalog.",
+  "lines": {
+    "woods.damp_pick": "Yes! In this pretend game, you can tap the glowing mushrooms for potion recipes. Real life is different. Never pick or eat wild mushrooms without a grown-up expert.",
+    "paris.page_1": "Bring me your Willowbank questions any time! Compare a real picture with its date card. That tells you what each clue can answer.",
+    "ferry.shore_1": "The little skiff bobs at the jetty. It’s waiting for a break in the rain and a bright pennant!",
+    "cafe.morning_duckling": "Duckling loves a warm corner. Before I bake, will you help me look? Peek under the bowl and behind the cookie tin. Then peek inside my big flour hat!",
+    "a36.ribbon.act3_1": "My grandmother's ribbons mark the high ridge path down to the ford. The walk from the gate takes forty-five minutes. Crossing the ford means wet feet. It's safe to cross only in dry summer weather.",
+    "a36.ribbon.act4_planned": "Our meeting plan is pinned on the board now. The ribbons still mark the high ridge path. In rain, parcels that must stay dry still take the bridge road.",
+    "a36.paris.act6_1": "All six Keeper pages are together now. The real archive stays open for the next reader who crosses the bridge.",
+    "a36.ferry.act6_routes": "A courier who leaves at nine takes three hours each way. The courier gets back at fifteen hundred. In heavy rain, only the bridge road keeps parcels dry!",
+    "a36.cafe.act4_1": "The town meeting has three plans. Will we choose the Wall, the Sponge, or Some of Each? Our choice matters for the dragons' roost too.",
+    "a36.paris.act4_photo": "Use only what the photo shows. It shows a flooded street, a rowboat, and a wooden railing. People are watching from upper windows."
+  }
+}

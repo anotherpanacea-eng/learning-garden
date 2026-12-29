@@ -48,8 +48,8 @@
         "show": "Two plates. The same on each."
       }
     ],
-    "waiting": "Some puffs are still waiting.",
-    "uneven": "These plates don’t match.",
+    "waiting": "Some puffs are still waiting on the pile.",
+    "uneven": "These plates don’t match. Plate {most} has more than plate {least}.",
     "start": "Tap the pile, then a plate.",
     "pick": "Where does it go?",
     "empty": "Nothing to move there.",

@@ -1,4 +1,5 @@
 """Synthetic spec 247 journeys in the actual persistent app. Run after production freeze."""
+from urllib.parse import urljoin
 import copy
 import functools
 import http.server
@@ -346,7 +347,7 @@ if __name__=='__main__':
     server=None;base=os.environ.get('TIMING_TEST_URL')
     if not base:
         server=PreviewServer(('127.0.0.1',0),functools.partial(Quiet,directory=str(ROOT/'dist')));threading.Thread(target=server.serve_forever,daemon=True).start();base=f'http://127.0.0.1:{server.server_port}/'
-    base=base.rstrip('/')+'/'
+    base=urljoin(base.rstrip('/')+'/','library.html')
     try:
         seeds=fixtures()
         with sync_playwright() as pw:

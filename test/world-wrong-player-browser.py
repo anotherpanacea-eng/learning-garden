@@ -332,7 +332,7 @@ def ember_supper(page):
 
 
 def pip_jug(page):
-    farm['reach'](page, 264, 408, 'Talk to the neighbour')
+    farm['reach'](page, 264, 408, 'Talk to the neighbor')
     page.locator('#pip-jug').tap()
 
     def settings(value):
@@ -461,7 +461,7 @@ def judge(encounter, replies):
         key = words(reply)
         if f" {words(case['cue'])} " not in f' {key} ':
             problems.append(f'{label}: reply lost its cue {case["cue"]!r}: {reply!r}')
-        # The reason is shared by both wrong predictions. Check who said what too.
+        # Each wrong prediction has its own reason. Check who said what too.
         if 'prediction' in case and f" you said {case['prediction']} " not in f' {key} ':
             problems.append(f'{label}: reply lost the prediction {case["prediction"]!r}: {reply!r}')
         if key in seen:
@@ -473,12 +473,13 @@ def judge(encounter, replies):
 def judge_self_check():
     # Both jug replies make sense and differ, even when attached to the wrong prediction.
     jug_case = next(e for e in CASES['encounters'] if e['id'] == 'jug-compare')
-    guesses = {'more-marks-higher': 'You said higher. Two of them make one.',
-               'fewer-marks-lower': 'You said lower. Two of them make one.', 'valid': 'Just as you said.'}
+    guesses = {'more-marks-higher': 'You said higher. Baker has more marks, but each one is smaller.',
+               'fewer-marks-lower': 'You said lower. A quarter is small, but Baker has two.', 'valid': 'Just as you said.'}
     assert not judge(jug_case, guesses)
     higher, lower = 'more-marks-higher', 'fewer-marks-lower'
     guesses[higher], guesses[lower] = guesses[lower], guesses[higher]
-    assert len(judge(jug_case, guesses)) == 2
+    # A swap loses both the prediction and the guess-specific cue on each side.
+    assert len(judge(jug_case, guesses)) == 4
 
     # The judge itself must catch each failure it promises to catch.
     sample = {'id': 'x', 'mistakes': [{'id': 'a', 'cue': 'bell'}, {'id': 'b', 'cue': 'bell'}], 'valid': {'cue': 'ok'}}

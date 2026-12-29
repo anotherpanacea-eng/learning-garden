@@ -1,10 +1,11 @@
 """Actual-app synthetic journeys; Chromium emulation, not device/audio qualification."""
+from urllib.parse import urljoin
 import json, os, subprocess
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
-BASE = os.environ.get('LONG_WORD_TEST_URL', 'http://127.0.0.1:4230/')
+BASE = urljoin(os.environ.get('LONG_WORD_TEST_URL', 'http://127.0.0.1:4230/'),'library.html')
 OUT = Path(os.environ.get('LONG_WORD_ARTIFACTS', '/tmp/long-word-workshop-browser'))
 OUT.mkdir(parents=True, exist_ok=True)
 NODE = """import {freshState} from './dist/core.mjs';import {initializeExplorerState} from './dist/progress-transfer.mjs';import {openLongWordSection} from './dist/long-word-workshop-core.mjs';const s=initializeExplorerState(freshState());s.garden.welcomeFilmSeen=true;if(process.argv[1]==='saved')openLongWordSection(s,'words',{canExport:()=>true});console.log(JSON.stringify(s));"""

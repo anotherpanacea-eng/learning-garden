@@ -7,7 +7,7 @@ import {initializeExplorerState} from '../dist/progress-transfer.mjs';
 import {enterSoundMessages,chooseSoundCase,actSoundCase} from '../dist/word-room-sounds-core.mjs';
 import {chooseWordRoomWord} from '../dist/word-room-core.mjs';
 const imported=await import(process.env.PLAYWRIGHT_MODULE||'playwright'),{chromium}=imported.chromium?imported:imported.default;
-const base=process.env.WORD_SOUND_TEST_URL;if(!base)throw Error('Serve dist and set WORD_SOUND_TEST_URL.');
+const base=process.env.WORD_SOUND_TEST_URL&&new URL('library.html',process.env.WORD_SOUND_TEST_URL).href;if(!base)throw Error('Serve dist and set WORD_SOUND_TEST_URL.');
 const out=process.env.WORD_SOUND_ARTIFACTS||`${tmpdir()}/word-sounds-${Date.now()}`;mkdirSync(out,{recursive:true});
 const b=await chromium.launch({headless:true,executablePath:process.env.CHROME_PATH||undefined});
 let n=0;const errors=[];const ok=(x,m)=>{assert.ok(x,m);n++;},eq=(a,v,m)=>{assert.deepEqual(a,v,m);n++;};

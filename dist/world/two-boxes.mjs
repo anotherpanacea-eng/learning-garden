@@ -47,12 +47,15 @@ function reading(root, prefs) {
     mode = key;
     for (const [node, copy] of wording) node.textContent = copy[key];
   }, mode);
-  return (parent, short, longer, original) => {
+  const words = (parent, short, longer, original) => {
     const copy = {short, longer, original};
     const node = add(parent, 'p', copy[mode]);
     wording.set(node, copy);
     return node;
   };
+  // For a reply written once: the Short version when Short is chosen, otherwise the full one.
+  words.pick = (short, full) => (mode === 'short' ? short : full);
+  return words;
 }
 
 function strip(node, kind, words, name) {
@@ -216,7 +219,9 @@ function ferry(parent, words, audio) {
   source.hidden = true;
   options(source, 'Which box suggested “landing”?', {guess: 'The guesser', list: 'The word list'}, pick => {
     if (identify(cards.ferry, 'landing') !== pick) return why('The guesser suggested “planting”. Look at the other window.');
-    why('The list has “landing”. The guesser learned from farm sentences. This new sentence is about the ferry, so it guessed its most common ending, “planting”. A box that learned from examples is not always the better helper.');
+    why(words.pick(
+      'The list has “landing”. The guesser learned from farm sentences. This new sentence is about the ferry. The guesser still picked the ending it saw most often, “planting”. A box that learns from examples is not always the better helper.',
+      'The list has “landing”. The guesser learned from farm sentences. This new sentence is about the ferry, so it guessed its most common ending, “planting”. A box that learned from examples is not always the better helper.'));
   });
   const why = status(source);
 }
@@ -316,7 +321,7 @@ export function mountSorter(root, prefs) {
   review.hidden = true;
   add(review, 'p', 'The advert says “Magic AI sorter that knows every place!”');
   options(review, 'Pick a fairer advert', {
-    learned: 'Learns the colour of the sea from examples',
+    learned: 'Learns the color of the sea from examples',
     counts: 'Sorts postcards by how much blue is at the top',
     manual: 'Counts blue but leaves the sorting to you',
   }, pick => reply({

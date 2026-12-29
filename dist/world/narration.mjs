@@ -40,7 +40,7 @@ export function createReader(getContext) {
     if (last.status) last.status.textContent = '';
     last.music?.finish();
   }
-  async function read(id, text, status, muted, music) {
+  async function read(id, text, status, muted, music, recover) {
     stop();
     const reading = {controller: new AbortController(), sources: [], status, music};
     active = reading;
@@ -83,7 +83,8 @@ export function createReader(getContext) {
           active = null;
           music?.finish();
         };
-        return;
+        // True only when this tap's recording was scheduled. Every other outcome resolves undefined.
+        return true;
       } catch {
         if (active !== reading) return;
         if (music) {
@@ -104,7 +105,11 @@ export function createReader(getContext) {
       const line = new SpeechSynthesisUtterance(text);
       line.voice = voice;
       line.lang = voice.lang;
-      line.onerror = unavailable;
+      // A listed voice can still fail to speak. Offer the recording when there is one.
+      line.onerror = () => {
+        if (active !== reading) return;
+        if (recover) recover(); else unavailable();
+      };
       line.onend = () => { if (active === reading && !status?.textContent) active = null; };
       reading.utterance = line;
       window.speechSynthesis.speak(line);

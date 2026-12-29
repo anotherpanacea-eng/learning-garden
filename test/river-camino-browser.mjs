@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import {mkdirSync} from 'node:fs';
 const playwright=await import(process.env.PLAYWRIGHT_MODULE||'playwright'),{chromium}=playwright.chromium?playwright:playwright.default;
-const url=process.env.RIVER_TEST_URL;if(!url)throw new Error('Serve dist locally and set RIVER_TEST_URL.');
+const url=process.env.RIVER_TEST_URL&&new URL('library.html',process.env.RIVER_TEST_URL).href;if(!url)throw new Error('Serve dist locally and set RIVER_TEST_URL.');
 import {tmpdir} from 'node:os';
 import {MAX_IMPORT_BYTES} from '../dist/progress-transfer.mjs';
 // Screenshots are always written for inspection: to RIVER_ARTIFACTS, or a temporary folder that is printed.

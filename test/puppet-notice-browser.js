@@ -3,7 +3,7 @@ const assert=require('node:assert/strict'),path=require('node:path'),fs=require(
 (async()=>{
  const load=f=>import(pathToFileURL(path.resolve(__dirname,'../dist',f)).href),{freshState}=await load('core.mjs'),{initializeExplorerState,prepareProgressImport,MAX_IMPORT_BYTES}=await load('progress-transfer.mjs'),loft=await load('loft-core.mjs'),printer=await load('puppet-notice-core.mjs');
  const {chromium}=await import(process.env.PLAYWRIGHT_MODULE||'playwright'),browser=await chromium.launch({headless:true,...(process.env.CHROME_PATH?{executablePath:process.env.CHROME_PATH}:{})});
- const base=process.env.NOTICE_TEST_URL||'http://127.0.0.1:4190/',errors=[];let checks=0;
+ const base=new URL('library.html',process.env.NOTICE_TEST_URL||'http://127.0.0.1:4190/').href,errors=[];let checks=0;
  const ok=(x,m)=>{assert.ok(x,m);checks++;},eq=(a,b,m)=>{assert.deepEqual(a,b,m);checks++;},tap=(p,s)=>p.locator(s).first().tap();
  const saved=p=>p.evaluate(()=>{const r=JSON.parse(localStorage.getItem('learning-garden-explorers'));return JSON.parse(localStorage.getItem('number-garden-v1:'+r.activeId));});
  const activeId=p=>p.evaluate(()=>JSON.parse(localStorage.getItem('learning-garden-explorers')).activeId);

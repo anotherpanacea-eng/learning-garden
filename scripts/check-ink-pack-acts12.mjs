@@ -8,7 +8,7 @@ import {scanCopySource} from './check-child-copy.mjs';
 const ROOT = fileURLToPath(new URL('../', import.meta.url));
 export const SPEC_682_SPEAKERS = Object.freeze([
   'pip', 'dot', 'mira', 'ember', 'bramble', 'nuria', 'leon', 'lucie',
-  'barn', 'baker', 'cottage', 'magpie', 'otter', 'guide', 'narrator',
+  'barn', 'miller', 'baker', 'cottage', 'magpie', 'otter', 'guide', 'narrator',
 ]);
 const ALLOWED_SPEAKERS = new Set(SPEC_682_SPEAKERS);
 const ALLOWED_WORLD_VARS = new Set([

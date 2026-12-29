@@ -1,9 +1,10 @@
 """Isolated synthetic notebook journeys in Chrome; no learner exports or remote services."""
+from urllib.parse import urljoin
 import itertools,json,os,subprocess
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 ROOT=Path(__file__).resolve().parents[1]
-BASE=os.environ.get('SHUTTERS_TEST_URL','http://127.0.0.1:4188/')
+BASE=urljoin(os.environ.get('SHUTTERS_TEST_URL','http://127.0.0.1:4188/'),'library.html')
 OUT=Path(os.environ.get('SHUTTERS_ARTIFACTS','/tmp/shutters-browser'));OUT.mkdir(parents=True,exist_ok=True)
 def source_js(script):return json.loads(subprocess.check_output(['node','--input-type=module','-e',script],cwd=ROOT,text=True))
 initial=source_js("import {freshState} from './dist/core.mjs';import {initializeExplorerState} from './dist/progress-transfer.mjs';const s=initializeExplorerState(freshState());s.garden.welcomeFilmSeen=true;console.log(JSON.stringify(s));")

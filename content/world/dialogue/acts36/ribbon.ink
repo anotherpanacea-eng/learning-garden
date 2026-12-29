@@ -36,17 +36,17 @@ The low path is quick when it’s dry. One storm can make the stones slick and t
 -> END
 
 === tie_note ===
-Gladly! One fresh knot at the cut fork keeps travellers on the ridge approach until they reach the summer crossing. #speaker:bramble #line:a36.ribbon.act3_tie
+Gladly! One fresh knot at the cut fork keeps travelers on the ridge approach until they reach the summer crossing. #speaker:bramble #line:a36.ribbon.act3_tie
 -> END
 
 === act_4 ===
 { act_4_plan != "":
   Our meeting plan is pinned on the board now, and the ribbons still mark the high ridge approach — though any parcel that must stay dry still takes the bridge road in rain. #speaker:bramble #line:a36.ribbon.act4_planned
 - else:
-  Wait before flooding the low fields — my orchard trees grow right along that slope! Let us talk honestly at the meeting. #speaker:bramble #line:a36.ribbon.act4_1
+  Wait before flooding the low fields! The orchard keeper’s trees grow right along that slope. Let us talk honestly at the meeting. #speaker:bramble #line:a36.ribbon.act4_1
 }
 -> END
 
 === act_6 ===
-Blue, gold, and red ribbons wave along all three Ways now — every traveller can read the road in any season. #speaker:bramble #line:a36.ribbon.act6_1
+Blue, gold, and red ribbons wave along all three Ways now — every traveler can read the road in any season. #speaker:bramble #line:a36.ribbon.act6_1
 -> END

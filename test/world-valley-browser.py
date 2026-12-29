@@ -26,7 +26,7 @@ def saved_barn(page):
     farm['panel'](page)
     expect(page.locator('#offline-message')).to_have_text('This world is ready offline.', timeout=15000)
     farm['create'](page, 'Sunflower')
-    reach(page, 264, 408, 'Talk to the neighbour')
+    reach(page, 264, 408, 'Talk to the neighbor')
     tap(page, 'Close request')
     reach(page, 312, 312, 'Pick a moonpetal')
     reach(page, 456, 408, 'Pick an acorn')
@@ -40,7 +40,7 @@ def saved_barn(page):
             expect(page.locator('#bag-petal')).to_have_text('2')
             expect(page.locator('#bag-acorn')).to_have_text('1')
     tap(page, 'Close cauldron')
-    reach(page, 264, 408, 'Talk to the neighbour')
+    reach(page, 264, 408, 'Talk to the neighbor')
     parity['finish_building'](page, 1)
     farm['reload_farm'](page, 'Sunflower')
     progress = farm['get_farms'](page)[0]['progress']
@@ -52,19 +52,19 @@ def saved_barn(page):
     assert barn['state'] == 'mended' and barn['colour'] == 0
     expect(page.locator('#guide-line')).to_contain_text('first shop')
     expect(page.locator('#delivery-destination')).to_have_text('Farm')
-    reach(page, 264, 408, 'Talk to the neighbour')
+    reach(page, 264, 408, 'Talk to the neighbor')
     page.emulate_media(reduced_motion='reduce')
     reveal = page.locator('#barn-reveal canvas')
     expect(reveal).to_be_visible()
     original = reveal.screenshot()
-    for text in ('Paint it', 'Colour 4', 'Finish repair'):
+    for text in ('Paint it', 'Color 4', 'Finish repair'):
         tap(page, text)
     assert reveal.screenshot() != original
-    expect(page.locator('#barn-result')).to_contain_text('new colour')
+    expect(page.locator('#barn-result')).to_contain_text('new color')
     expect(page.locator('#visit-status')).to_have_text('Farm saved.')
     farm['reload_farm'](page, 'Sunflower')
     assert farm['get_farms'](page)[0]['progress']['places']['barn']['colour'] == 3
-    reach(page, 264, 408, 'Talk to the neighbour')
+    reach(page, 264, 408, 'Talk to the neighbor')
     expect(reveal).to_be_visible()
     tap(page, 'Make a lantern with Pip')
     expect(page.locator('#craft canvas')).to_be_visible()

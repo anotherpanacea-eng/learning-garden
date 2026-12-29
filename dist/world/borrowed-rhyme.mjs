@@ -98,7 +98,7 @@ export function mountRhyme(root, prefs) {
     find('.br-pond').innerHTML = n > 4 ?
       `<ol aria-label="Puddle" start="5">${words.slice(4, n).map((_, i) => cell(i + 4)).join('')}</ol>` :
       'Puddle for beats past four';
-    if (!n) beat.textContent = covered ? 'Curtain down. Step from memory.' : 'The first duck is already leaning.';
+    if (!n) beat.textContent = covered ? 'Curtain down. Step from memory.' : 'Press Step to start line one.';
     else {
       const word = words[n - 1];
       const sound = covered ? '' : word === rest ? ' · silent rest' : ' · ' + word;

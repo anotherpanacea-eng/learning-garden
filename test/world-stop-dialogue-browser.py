@@ -21,7 +21,7 @@ def play(page, origin):
     chat, talk = page.locator('#stop-chat'), page.locator('#stop-talk')
     line = chat.locator('#stop-dialogue-text')
     for stop, name, opening, reply, ending in [
-        ('Bramble’s gate', 'Bramble', 'crimson ribbons', 'ribbon.choice.why', 'grandmother'),
+        ('Bramble’s gate', 'Bramble', 'crimson ribbons', 'ribbon.choice.why', 'Never mind who'),
         ('Old marsh', 'Dot', 'ripples', 'marsh.choice.post', 'Willow Brook'),
         ('Paris archive', 'Lucie', 'ledger', 'paris.choice.where', '1910'),
     ]:

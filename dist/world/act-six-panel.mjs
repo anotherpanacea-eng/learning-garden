@@ -9,6 +9,7 @@ import {mountRoutes} from './act-six-routes.mjs';
 import {mountWarning, mountWater} from './act-six-rain.mjs';
 import {mountJourney, mountHomecoming} from './act-six-journey.mjs';
 import {mountEnding} from './act-six-ending.mjs';
+import {atReading} from './at-short.mjs';
 
 function add(root, tag, text = '', className = '') {
   const el = document.createElement(tag);
@@ -99,7 +100,7 @@ export function attachActSix(scene, round, farms, refresh, audio, keeper) {
     const go = (id, label, destination, primary = false) =>
       button(foot, id, label, () => show(destination), primary);
     if (code === 'exchange') {
-      mountExchange({root, content, view: state});
+      mountExchange({root, content: atReading(content, farms.preferences.reading), view: state});
       go('routes', 'Compare the three Ways', 'routes', true);
     } else if (code === 'routes') {
       mountRoutes({root, content, view: state});
@@ -137,7 +138,7 @@ export function attachActSix(scene, round, farms, refresh, audio, keeper) {
         }
       } else {
         add(root, 'p', 'The warning is on its way to Léon.');
-        mountWater(root, content, state);
+        mountWater(root, atReading(content, farms.preferences.reading), state);
         if (!state.ended) go('journey', 'The first journey', 'journey', true);
       }
     } else if (code === 'journey') {
@@ -154,7 +155,7 @@ export function attachActSix(scene, round, farms, refresh, audio, keeper) {
         if (apply(state.pageNeedsRecovery ? revealPage(round.story, 6) : endAct(round.story, 'VI'))) show('ending');
       }, true);
     } else if (code === 'ending') {
-      mountEnding(root, content, state, hear);
+      mountEnding(root, atReading(content, farms.preferences.reading), state, hear);
       button(foot, 'play', 'Back to Willowbank', () => close(), true);
       go('review-rain', 'Revisit the rain', 'water');
       go('review-routes', 'See the Ways', 'routes');

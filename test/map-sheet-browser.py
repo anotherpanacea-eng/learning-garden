@@ -3,6 +3,7 @@
 Synthetic notebooks only. No app interception or speech stubs. SVG assertions
 read actual drawing coordinates; storage faults are separate explicit cases.
 """
+from urllib.parse import urljoin
 import copy
 import functools
 import http.server
@@ -128,7 +129,7 @@ console.log(JSON.stringify({base,pending:pending(3,5),pendingReadback:pending(7,
         server=Server(('127.0.0.1',0),functools.partial(Quiet,directory=str(ROOT/'dist')))
         threading.Thread(target=server.serve_forever,daemon=True).start()
         base=f'http://127.0.0.1:{server.server_port}/'
-    base=base.rstrip('/')+'/'
+    base=urljoin(base.rstrip('/')+'/','library.html')
     with sync_playwright() as pw:
         browser=pw.chromium.launch(headless=True,executable_path=os.environ.get('CHROME_PATH','/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'),args=['--disable-quic'])
         try:
