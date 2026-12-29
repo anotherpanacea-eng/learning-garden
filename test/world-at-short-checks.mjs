@@ -51,6 +51,7 @@ for (const [file, where] of holders) {
 }
 
 const table = json('content/dialogue/at-short.en.json');
+assert.match(table.lines['paris.page_1'], /a date card/, 'the river reading is separate from the picture');
 const catalog = json('content/strings.en.json');
 for (const [id, short] of Object.entries(table.lines)) {
   assert.equal(typeof catalog[id], 'string', `${id} is a real dialogue line`);

@@ -387,7 +387,7 @@ def magpie(page, kept):
     page.locator('#loft-check').tap()
     expect(page.locator('#loft-check-note')).to_contain_text('Does not match')
     page.locator('#loft-ask-dot').tap()
-    expect(page.locator('#loft-dot-note')).to_contain_text('bow early')
+    expect(page.locator('#loft-dot-note')).to_contain_text('put Bow before Hat and Pip bows while Dot still has her hat on')
     # Toggling #loft-magpie clears non-empty check and dot feedback.
     bird.press('Enter')
     expect(bird).to_have_attribute('aria-pressed', 'true')

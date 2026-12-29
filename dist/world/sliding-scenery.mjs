@@ -417,10 +417,10 @@ function pip(parent, state, say) {
   }
   say.line(question, ['Pip changed the mat. Did anything else change?', 'For a fair test only the mat should change. What did Pip change besides the mat?',
     'Check Pip’s setup. What did Pip change besides the mat?']);
-  choices(question, 'changed', {mat: 'Only the mat', mark: 'The release mark', sled: 'The sled'}, null, key => {
+  choices(question, 'changed', {mat: 'Nothing else', mark: 'The release mark', sled: 'The sled'}, null, key => {
     retry.before(words);
     say(words, {
-      mat: 'The mat did change. Look at where Pip let go, too.',
+      mat: 'Look at where Pip let go on each mat.',
       sled: 'It was the same moon sled. Look at the two marks.',
       mark: 'Two things changed. We can’t tell which one made the difference.',
     }[key]);
@@ -506,7 +506,7 @@ function rehearsal(parent, state, close, say) {
         }[state.predict] ?? '';
       }
       if (has('felt', 'high') && has('felt', 'low')) other.textContent = 'Felt cloth can’t stop at 3 from either mark (4 or 2).';
-      use.textContent = `Keep ${mats[run.mat].toLowerCase()} from ${run.mark} for the rehearsal`;
+      use.textContent = `Keep ${mats[run.mat].toLowerCase()} from the ${run.mark} mark for rehearsal`;
       use.hidden = false;
     } else {
       if (run.mat === state.predict && !state.met) {

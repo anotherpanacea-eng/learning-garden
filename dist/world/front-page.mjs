@@ -18,10 +18,9 @@ function button(parent, label, action) {
 function note(parent) {
   const item = add(parent, 'p');
   item.setAttribute('role', 'status');
-  return (message, before, block = 'nearest') => {
-    if (before && item.nextElementSibling !== before) before.before(item);
+  return (message, block = 'nearest') => {
     item.textContent = message;
-    item.scrollIntoView({block});
+    if (message) item.scrollIntoView({block});
   };
 }
 
@@ -306,6 +305,7 @@ function pair(pane, prompt) {
     '“Just a storm,” says the baker. “Come and see my orchard,” says the keeper. Both open the miller’s story first.');
   const names = ['Baker', 'Orchard keeper'];
   const opinions = ['Agrees with the miller.', 'Wants to argue with the miller.'];
+  const reportRun = note(pane);
   const row = add(pane, 'div', '', 'fp-duo');
   const paints = names.map((name, i) => {
     const column = add(row, 'div');
@@ -333,7 +333,8 @@ function pair(pane, prompt) {
     first.hidden = true;
     for (const btn of cause.querySelectorAll('button')) btn.setAttribute('aria-pressed', 'false');
     cause.hidden = !swap;
-    // Keep the result beside the boards, even when the pair fills the screen.
+    // Each reply has a stationary live region beside its own controls.
+    say('');
     const shown = compareFronts(pages);
     if (!swap) {
       const words = {
@@ -342,9 +343,9 @@ function pair(pane, prompt) {
         unknown: 'First run: you weren’t sure. Both showed the same three storm stories, even with different reasons.',
       }[guessed];
       settle(prediction, guessed, guessed === 'unknown' ? 'open' : guessed === shown ? 'held' : 'missed', words);
-      say(words + ' What if just one reader opens the librarian’s story first?', row, 'start');
+      reportRun(words + ' What if just one reader opens the librarian’s story first?', 'start');
     } else {
-      say('Only one reader changed the first story. Now the fronts are different.', row, 'start');
+      reportRun('Only one reader changed the first story. Now the fronts are different.', 'start');
     }
   }
   const run = button(pane, 'Run both weeks', () => {
@@ -358,9 +359,10 @@ function pair(pane, prompt) {
   const cause = ask(pane, 'What does this board respond to?', {
     reason: 'The reader’s reason', both: 'Both reason and opening', opening: 'The first story opened',
   }, key => {
+    reportRun('');
     first.hidden = key === 'opening';
     say(first.hidden ? 'The board follows the first opening. It can’t tell why someone opened that story.' :
-      'Look back at the first run. Different reasons, same front. What does the rule on the back use?', first);
+      'Look back at the first run. Different reasons, same front. What does the rule on the back use?');
   });
   const say = note(pane);
   const first = add(pane, 'div');

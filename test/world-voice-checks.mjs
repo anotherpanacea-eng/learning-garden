@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import {SITES} from '../dist/world/core.mjs';
-import {requestWords, localVoice} from '../dist/world/narration.mjs';
+import {createReader, requestWords, localVoice} from '../dist/world/narration.mjs';
 import {runtimePaths} from '../scripts/build-world-offline.mjs';
 
 // Transcribed from the selected recordings. A recipe edit must not leave
@@ -33,4 +33,28 @@ assert.equal(localVoice(), voices[6]);
 voices.splice(0, voices.length, {localService:true, name:'Zarvox', lang:'en-US', default:true},
   {localService:true, name:'Samantha', lang:'en-US'});
 assert.equal(localVoice(), voices[1]);
+// Let a fallback recording finish naturally before the device voice returns.
+let clip, utterance;
+const status = {textContent: ''};
+const reader = createReader(() => ({
+  state: 'running', currentTime: 0, decodeAudioData: async () => ({duration: 2}),
+  createBufferSource: () => (clip = {connect() {}, start() {}, stop() {}}),
+}));
+const fetchOriginal = globalThis.fetch;
+globalThis.fetch = async () => ({ok: true, arrayBuffer: async () => new ArrayBuffer(0)});
+try {
+  assert.equal(await reader.read('barn', 'Full', status, false), true);
+  status.textContent = 'Here’s the full story.';
+  clip.onended();
+  assert.equal(status.textContent, '');
+  globalThis.SpeechSynthesisUtterance = class {};
+  window.speechSynthesis.speak = line => { utterance = line; };
+  await reader.read(null, 'Short', status, false);
+  assert.equal(reader.busy, true);
+  utterance.onend();
+  assert.equal(reader.busy, false);
+} finally {
+  globalThis.fetch = fetchOriginal;
+}
+
 console.log('Recorded quantities agree with all five orders. Seven offline paths and local English fallback passed.');

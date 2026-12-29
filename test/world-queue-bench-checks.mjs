@@ -16,7 +16,7 @@ for (const carter of [false, true]) {
     const ask = why => benchReply({what, why}, carter);
     for (const why of ['there', 'colour', 'clear', 'wait', 'watch']) assert.ok(answerable(ask(why)), ask(why));
     assert.match(ask('there'), what === 'stage' ? /^The queue is by the door\. / : /^That says where the queue is/);
-    assert.match(ask('there'), /how the bench helps the visitor/);
+    assert.match(ask('there'), carter ? /what the barrow needs/ : /how the bench helps the visitor/);
     assert.match(ask('colour'), /color/);
     // The reason that fits this visitor closes without a question.
     for (const why of carter ? ['clear'] : ['wait', 'watch']) assert.doesNotMatch(ask(why), /\?/);
@@ -49,7 +49,11 @@ assert.match(giveReply('revision', tired, {what: 'queue', why: 'clear'}).text, /
 const blocked = {what: 'path', why: 'clear'};
 assert.match(giveReply('revision', tired, blocked).text, /bench blocks the path/);
 assert.match(giveReply('draft', blocked, tired).text, /bench blocks the path/);
-assert.match(giveReply('revision', tired, {what: 'stage', why: 'wait'}).text, /still needs/);
+for (const what of ['stage', 'queue']) {
+  const reply = giveReply('revision', tired, {what, why: 'colour'}).text;
+  assert.match(reply, /out of the way/);
+  assert.match(reply, /Which reason tile.*barrow/);
+}
 assert.match(giveReply('draft', {what: 'stage', why: 'clear'}, tired).text, /barrow rolls through/);
 assert.equal(carterFits({what: 'path', why: 'clear'}), false);
 

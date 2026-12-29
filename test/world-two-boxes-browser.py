@@ -117,7 +117,7 @@ def check_boxes(page):
     click(ferry, 'The guesser')
     expect(ferry).to_contain_text('other window')
     click(ferry, 'The word list')
-    expect(ferry).to_contain_text('not always the better helper')
+    expect(ferry).to_contain_text('A box that learned from examples is not always the better helper.')
     fits(fold)
     expect(owl.locator('#owl-colour')).to_have_attribute('aria-pressed', 'true')
     assert owl.locator('#owl-result').inner_text() == owl_reply
@@ -130,10 +130,10 @@ def sorter(page, fresh=False):
     fold = page.locator('#photo-sorter')
     fold.locator(':scope > summary').press('Enter')
     expect(fold.get_by_role('button', name='Follows a written rule')).to_be_visible()
-    expect(fold.get_by_text('Pick a fairer advert')).to_be_hidden()
+    expect(fold.get_by_text('Pick a fairer ad')).to_be_hidden()
     if not fresh:
         click(fold, 'Learned from examples')
-        expect(fold.get_by_text('Pick a fairer advert')).to_be_hidden()
+        expect(fold.get_by_text('Pick a fairer ad')).to_be_hidden()
         click(fold, 'Follows a written rule')
         click(fold, 'Counts blue but leaves the sorting to you')
         expect(fold).to_contain_text('leaves out a job')

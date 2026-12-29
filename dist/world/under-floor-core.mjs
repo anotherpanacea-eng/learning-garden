@@ -31,7 +31,8 @@ export function hint(word, who) {
 export const findWord = 'Now tap a word in the line above, one you can hear or feel.';
 
 export function direct(action, word) {
-  if (!cue(word)) return findWord;
+  if (!word) return findWord;
+  if (!cue(word)) return '“' + word + '” doesn’t tell you what Pip hears or feels. Try another word.';
   if (word === 'Scritch') return action + ' at the scritch!';
   return action + (word === 'tickled' ? ' when it tickles!' : ' when your toes get caught!');
 }
@@ -43,7 +44,7 @@ export function script(volume) {
 // The plain line has no feeling word, so the right answer says so.
 export function plainReply(answer) {
   return {
-    [plain]: 'Yes, no word here does. Stood tells us what Pip did and floorboards tells us where. His feet might even be asleep.',
+    [plain]: '“Stood” tells us what Pip did. “Floorboards” tells us where. Nothing says how his feet felt.',
     Pip: 'Pip is his name. It doesn’t tell us what his feet feel.',
     stood: 'Stood tells us what Pip did, not what his feet feel.',
     floorboards: 'Floorboards tells us where, not what his feet feel.',
@@ -60,7 +61,7 @@ export function roomReply(phrase) {
     'Elbows and hat brims': 'Elbows and hat brims. People stand so close that elbows and hats are all you see.',
     'The room was quiet.': 'Quiet tells us how the room sounds.' + ask,
     'The room was silent.': 'Silent tells us how the room sounds.' + ask,
-    'Six chairs': 'Six chairs tells us how many.' + ask,
+    'Six chairs': '“Six chairs” tells us how many.' + ask,
     'stood in a row': 'A row tells us how the chairs line up. It doesn’t tell us how close they are.' + ask,
   };
   return {text: replies[phrase], crowded: phrase === crowded || phrase === roomB[1]};

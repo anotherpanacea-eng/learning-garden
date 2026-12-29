@@ -185,7 +185,6 @@ function mount(root, prefs, books) {
   }
 
   function draw(focus, message = '') {
-    if (body.contains(status)) body.after(status);
     const picker = Object.entries(cases).map(([id, label]) => button(id, label, page === id)).join('');
     const warm = page === 'ready';
     body.innerHTML = sheet === 'paper' ? paper() : sheet === 'help' ? example(helpStep) :
@@ -288,12 +287,15 @@ function mount(root, prefs, books) {
         const other = key === 'what' ? 'why' : 'what';
         const target = body.querySelector('[data-qb="' + (hand ? 'slot-' + other : options[key][0]) + '"]');
         const group = target.closest(hand ? '.qb-line' : 'fieldset');
-        if (status.nextElementSibling !== group) group.before(status);
-        status.classList.remove('qb-spoken');
-        status.textContent = hand ? 'Put this tile in the ' + names[other] + ' space.' :
+        const prompt = body.querySelector('.qb-prompt') ?? document.createElement('p');
+        prompt.className = 'qb-prompt';
+        prompt.setAttribute('aria-hidden', 'true');
+        group.before(prompt);
+        status.classList.add('qb-spoken');
+        prompt.textContent = status.textContent = hand ? 'Put this tile in the ' + names[other] + ' space.' :
           'Pick a ' + names[key].toLowerCase() + ' tile first.';
         target.focus({preventScroll: true});
-        status.scrollIntoView({block: 'center'});
+        prompt.scrollIntoView({block: 'center'});
         return;
       }
       const item = current();

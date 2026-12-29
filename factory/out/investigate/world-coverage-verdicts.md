@@ -156,7 +156,7 @@ Record means a new reference. Hold means the topic stays unmapped from this enco
 | Wind pennant (`wind-pennant`) | `mt_iFFKZd-Vgv` Likelihood Language | Record, practice | Possible and impossible headlines for a bag are checked. The wider vocabulary is only in a hint. |
 | Bridge deck (`bridge-deck`) | `mt_nNYo5A-7Bl` Comparing Design Solutions | Record, practice | Two strips tested on cost and load, with replies. |
 | | `mt_e3-_toGuWf` Testing Materials for Uses | Hold | Invented strip rules make no claim about real materials. |
-| Sound paths (`sound-paths`) | `mt_BO_AHGLCk0` Thunder & Lightning | Record, practice | Which sound arrives first and who is farther are checked. |
+| Sound paths (`sound-paths`) | `mt_BO_AHGLCk0` Thunder & Lightning | Record, practice | The game shows which sound arrives first. Only the choice of the farther worker is checked. |
 | | `mt_TlLE4cZgOr` Rain & Puddles | Explanation | The game supplies the sequence before checking the picture order. Evaporation is not taught. |
 | | `mt_IhWzO4sQPg` Cloud Types | Record, practice | Cumulus, stratus or too little, each checked. |
 | | `mt_4pLvMN8uzL` Storm Safety | Explanation | The card names the right choice before the player picks. |

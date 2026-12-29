@@ -81,6 +81,8 @@ export function createReader(getContext) {
         reading.sources.at(-1).onended = () => {
           if (active !== reading) return;
           active = null;
+          // The full-story notice belongs only to this playback.
+          if (status && !music) status.textContent = '';
           music?.finish();
         };
         // True only when this tap's recording was scheduled. Every other outcome resolves undefined.

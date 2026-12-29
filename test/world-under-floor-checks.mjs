@@ -15,8 +15,11 @@ for (const choice of actions) {
     assert.ok(reply.startsWith(choice));
     assert.ok(reply.includes({Scritch:'scritch', tickled:'tickles', caught:'caught'}[word]));
   }
-  for (const other of ['The', 'floorboards', 'Pip’s', 'toes', null]) {
-    assert.equal(direct(choice, other), findWord);
+  assert.equal(direct(choice, null), findWord);
+  for (const other of ['The', 'floorboards', 'Pip’s', 'toes']) {
+    const reply = direct(choice, other);
+    assert.ok(reply.includes('“' + other + '”'));
+    assert.match(reply, /hears or feels/);
   }
 }
 assert.match(hint('floorboards', 'Drummer'), /where.*drummer/);
@@ -31,7 +34,7 @@ assert.equal(crowded, 'pressed in from every side');
 assert.equal(revision, 'were squeezed together');
 // Tablet finding 9: the word to pair with a move is in the line above, and the plain-line answer is confirmed.
 assert.match(findWord, /line above/);
-assert.match(plainReply(plain), /^Yes, no word here does\./);
+assert.match(plainReply(plain), /Nothing says how his feet felt/);
 for (const word of ['Pip', 'stood', 'floorboards']) {
   assert.match(plainReply(word), /not|doesn’t/);
   assert.doesNotMatch(plainReply(word), /^Yes/);

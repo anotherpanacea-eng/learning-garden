@@ -220,7 +220,7 @@ function ferry(parent, words, audio) {
   options(source, 'Which box suggested “landing”?', {guess: 'The guesser', list: 'The word list'}, pick => {
     if (identify(cards.ferry, 'landing') !== pick) return why('The guesser suggested “planting”. Look at the other window.');
     why(words.pick(
-      'The list has “landing”. The guesser learned from farm sentences. This new sentence is about the ferry. The guesser still picked the ending it saw most often, “planting”. A box that learns from examples is not always the better helper.',
+      'The list has “landing”. Even for a ferry, the guesser chose “planting”. It saw that ending most in farm sentences. Learning from examples doesn’t always make a box the better helper.',
       'The list has “landing”. The guesser learned from farm sentences. This new sentence is about the ferry, so it guessed its most common ending, “planting”. A box that learned from examples is not always the better helper.'));
   });
   const why = status(source);
@@ -305,7 +305,7 @@ export function mountSorter(root, prefs) {
   const words = reading(root, prefs);
   words(root, 'Read the maker’s note. How does the pretend sorter work?',
     'Lucie has a pretend sorter for picture postcards. Use its maker’s note to check what it does.',
-    'Lucie has two piles of picture postcards. “The advert for my pretend sorter sounds grand. Will you check the maker’s note?”');
+    'Lucie has two piles of picture postcards. “The ad for my pretend sorter sounds grand. Will you check the maker’s note?”');
   const note = add(root, 'div', '', 'tb-strip');
   const piles = add(note, 'div', '', 'tb-postcards');
   add(piles, 'span', 'Sea');
@@ -319,15 +319,15 @@ export function mountSorter(root, prefs) {
   const reason = status(root);
   const review = add(root, 'div');
   review.hidden = true;
-  add(review, 'p', 'The advert says “Magic AI sorter that knows every place!”');
-  options(review, 'Pick a fairer advert', {
+  add(review, 'p', 'The ad says “Magic AI sorter that knows every place!”');
+  options(review, 'Pick a fairer ad', {
     learned: 'Learns the color of the sea from examples',
     counts: 'Sorts postcards by how much blue is at the top',
     manual: 'Counts blue but leaves the sorting to you',
   }, pick => reply({
     learned: 'The maker says it saw no examples. Check the note again.',
     counts: 'That tells Lucie both jobs. It counts the blue and chooses the pile.',
-    manual: 'The sorter chooses the pile too. That advert leaves out a job.',
+    manual: 'The sorter chooses the pile too. That ad leaves out a job.',
   }[pick]));
   const reply = status(review);
 }
