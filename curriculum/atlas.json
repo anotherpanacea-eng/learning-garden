@@ -2158,7 +2158,7 @@
       "topicId": "mt_EedcpioR0v",
       "kind": "scoped-practice",
       "source": "dist/world/front-page.mjs",
-      "scope": "Gazette front page (Act IV). Open the miller's story for Bramble, step the board through five days and find where the librarian's story went. Then swap one reader's first opening and say what the board's rule uses. The rule is printed on the back of the board. Replies differ for each answer, but the day 3 prediction is not checked. One invented board; real apps and the benefits and risks of suggestions are not asked."
+      "scope": "Gazette front page (Act IV). Open the miller's story for Bramble, step the board through five days and find where the librarian's story went. Then swap one reader's first opening and say what the board's rule uses. The rule is printed on the back of the board. The day 3 prediction and the two-reader prediction are revisited once the run shows the answer, and a miss is named. Replies differ for each answer. One invented board; real apps and the benefits and risks of suggestions are not asked."
     },
     {
       "game": "willowbank",
@@ -2214,7 +2214,7 @@
       "topicId": "mt_91f1XFvGZq",
       "kind": "scoped-practice",
       "source": "dist/world/queue-bench.mjs",
-      "scope": "A bench for the queue. Build a note from tiles: where to put the bench and one reason. Replies question a reason that does not help the visitor, and the book transfer flags a reason that describes the other book. Tiles only, from fixed sets. The replies end in questions, and an unchanged revision is accepted. No free writing, drawing or dictation is recorded."
+      "scope": "A bench for the queue. Build a note from tiles: where to put the bench and one reason. Replies say why a reason does not help the visitor and name the tiles that would, and a fitting reason gets a closing reply. A revision that still matches the draft is not taken. The book transfer flags a reason that describes the other book or misses the time. Tiles only, from fixed sets. No free writing, drawing or dictation is recorded."
     },
     {
       "game": "willowbank",

@@ -106,7 +106,7 @@ Record means a new reference. Hold means the topic stays unmapped from this enco
 
 | Encounter (module) | Topic | Verdict | What decided it |
 | --- | --- | --- | --- |
-| 706 Front page (`front-page`) | `mt_EedcpioR0v` Recommendation Systems and Filter Bubbles | Record, practice | Finding the hidden story, saying what the pile shows and what the rule uses are each answered with distinct replies. The day 3 prediction is not checked, which the scope says. |
+| 706 Front page (`front-page`) | `mt_EedcpioR0v` Recommendation Systems and Filter Bubbles | Record, practice | Finding the hidden story, saying what the pile shows and what the rule uses are each answered with distinct replies. Since #795 the day 3 and two-reader predictions are revisited and a miss is named. |
 | | `mt_kH1DzOPsXG` Data and Information for Computers | Explanation | One optional Get ready question about what a scan log can record. |
 | | `mt__p5n8z5soJ` Step-by-Step Instructions | No new | Scan and swap; the game states which card moved. Bobbin's rail already holds practice. |
 | | `mt_XbGfVhfiUz` Computers in Everyday Life | Hold | Input and output taps only explain. |
@@ -116,7 +116,7 @@ Record means a new reference. Hold means the topic stays unmapped from this enco
 | | `mt_GBY8enpzO0` Forces Vocabulary | Explanation | One word, friction, placed on the opposing arrow. |
 | 708 Under the floor (`under-floor`) | `mt_fL1Xz8ostr` Expressive and Sensory Language | Record, practice | Sound and feeling words are tapped and checked, with a changed word and a crowded-room transfer. |
 | | `mt_mLPEMpYb_R` Listening to Texts Read Aloud | Hold | The game itself says the printed route gives no evidence of listening. |
-| 709 Queue bench (`queue-bench`) | `mt_91f1XFvGZq` Writing opinions | Record, practice | Tile opinion and reason; replies question reasons that do not fit. The 23 December tablet play found that replies end in questions and an unchanged revision is accepted; the scope says both. |
+| 709 Queue bench (`queue-bench`) | `mt_91f1XFvGZq` Writing opinions | Record, practice | Tile opinion and reason; replies question reasons that do not fit. Since #796 the replies name the tiles that would fit, a fitting reason closes without a question, and an unchanged revision is refused. |
 | | `mt_o8ciHks8t2` Writing Process Vocabulary | Record, practice | Plan, draft and revision labels are matched to cards and checked. Three terms only. |
 | | `mt_N8CpN1EJrP` Building sentences | Explanation | The fragment repair has one supplied button. |
 | | `mt_PJyCGJz5Hv` Saying Sentences Before Writing Them | Hold | A prompt to say it aloud; nothing observes speech. |
