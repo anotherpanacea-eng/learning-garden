@@ -132,7 +132,8 @@ def main():
  class Server(http.server.ThreadingHTTPServer):request_queue_size=128;daemon_threads=True
  server=Server(('127.0.0.1',0),functools.partial(Quiet,directory=str(ROOT/'dist')));threading.Thread(target=server.serve_forever,daemon=True).start();base=urljoin(os.environ.get('MILL_ENERGY_TEST_URL',f'http://127.0.0.1:{server.server_port}/').rstrip('/')+'/','library.html')
  with sync_playwright() as pw:
-  b=pw.chromium.launch(headless=True,executable_path='/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',args=['--disable-quic'])
+  chrome=os.environ.get('CHROME_PATH')
+  b=pw.chromium.launch(headless=True,args=['--disable-quic'],**({'executable_path':chrome} if chrome else {'channel':'chrome'}))
   try:
    for width in [320,820,1024]:journey(b,base,seed,width);print('mill width',width,'passed',flush=True)
    asynchronous(b,base,seed);transfer_and_entry(b,base);ok(not errors,'no native page errors '+str(errors));receipt={'status':'passed','checks':checks,'base':base,'limits':'Synthetic Chrome touch/keyboard, not physical iPad/Safari, human comprehension or learning outcomes'};(OUT/'receipt.json').write_text(json.dumps(receipt,indent=2));print(json.dumps(receipt))
