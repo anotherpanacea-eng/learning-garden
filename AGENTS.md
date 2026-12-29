@@ -149,7 +149,9 @@ this way:
    `main` (the step 5 match covers only tracked files, so an untracked file in
    `dist/` would ship unseen), signed in to the authorized Cloudflare account
    (check the account; never assume the CLI default), run
-   `npx wrangler deploy --assets ./dist --name after-the-storm-learning`.
+   `npx wrangler deploy --assets ./dist --name after-the-storm-learning --compatibility-date 2026-12-10`.
+   Wrangler refuses to deploy without a compatibility date; this is the one the
+   live version uses.
    Deploy only `dist/`, never the repository root or CLI setup folders. Keep
    credentials and account configuration out of the repository.
 5. **Verify live.** Every tracked `dist/` file must match the bytes served at
