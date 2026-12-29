@@ -17,6 +17,8 @@ def journey(browser, origin):
     errors = []
     context.on('weberror', lambda event: errors.append(str(event.error)))
     page = context.new_page()
+    # The three preloads now arrive after Chromium's default 250 timing entries.
+    page.add_init_script("performance.setResourceTimingBufferSize(1000)")
     farm['begin'](page, origin)
     farm['explore'](page)
     farm['panel'](page)
@@ -38,11 +40,16 @@ def journey(browser, origin):
     page.locator('#keeper-hear').tap()
     expect(page.locator('#voice-keeper-status')).to_contain_text('Try Hear again')
     turn = page.locator('#keeper-turn')
+    # The music box follows the choices. Stop on the page that shows the action.
+    morning = page.get_by_role('button', name='Morning at the farm', exact=True)
     for _ in range(5):
-        if turn.get_attribute('aria-label') == 'Back to picture':
+        if morning.evaluate("""button => {
+            const r = button.getBoundingClientRect(), book = button.closest('#keeper-book').getBoundingClientRect();
+            return r.top >= book.top && r.bottom <= book.bottom;
+        }""") or turn.get_attribute('aria-label') == 'Back to picture':
             break
         turn.press('Enter')
-    expect(page.locator('#keeper-buttons button').first).to_be_in_viewport(ratio=1)
+    expect(morning).to_be_in_viewport(ratio=1)
     page.set_viewport_size({'width': 1024, 'height': 768})
     for step in ('Morning at the farm', 'Read the label', 'Keep it safe', 'Ask around'):
         action(page, step)

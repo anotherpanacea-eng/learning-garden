@@ -4,7 +4,6 @@ import {readContent, valley} from './core.mjs';
 import {canCelebrate, offers} from './loft-core.mjs';
 import {hasPageOneRead, openAt, readings} from './first-page-core.mjs';
 import {atReading} from './at-short.mjs';
-import {localVoice} from './narration.mjs';
 import {canChooseArrival, markInheritedRead} from './story-layer-core.mjs';
 import {attachArrivals} from './story-arrivals.mjs';
 import {showPicture} from './paint.mjs';
@@ -669,12 +668,11 @@ export function attachFirstPage(scene, round, farms, refresh, audio, serve, town
       // The reader owns muted and failure messages. Explain only a recording that actually started.
       void audio.read(offer.cues, offer.narration, voiceStatus).then(started => {
         if (started === true && tap === hearing && recorded === offer && dialog.open && !voiceStatus.textContent) {
-          voiceStatus.textContent = 'This device has no reading voice, so you will hear the full story.';
+          voiceStatus.textContent = 'The short reading couldn’t play. Here’s the full story.';
         }
       });
     };
-    if (offer && !localVoice()) playFull();
-    else void audio.read(cues, narration, voiceStatus, offer && playFull);
+    void audio.read(cues, narration, voiceStatus, offer && playFull);
   });
   barn.addEventListener('click', () => {
     barn.focus({preventScroll: true});

@@ -2158,7 +2158,7 @@
       "topicId": "mt_EedcpioR0v",
       "kind": "scoped-practice",
       "source": "dist/world/front-page.mjs",
-      "scope": "Gazette front page (Act IV). Open the miller's story for Bramble, step the board through five days and find where the librarian's story went. Then swap one reader's first opening and say what the board's rule uses. The rule is printed on the back of the board. Replies differ for each answer, but the day 3 prediction is not checked. One invented board; real apps and the benefits and risks of suggestions are not asked."
+      "scope": "Gazette front page (Act IV). Open the miller's story for Bramble, step the board through five days and find where the librarian's story went. Then swap one reader's first opening and say what the board's rule uses. The rule is printed on the back of the board. The day 3 prediction and the two-reader prediction are revisited once the run shows the answer, and a miss is named. Replies differ for each answer. One invented board; real apps and the benefits and risks of suggestions are not asked."
     },
     {
       "game": "willowbank",
@@ -2193,7 +2193,7 @@
       "topicId": "mt_B3W5EfimJw",
       "kind": "scoped-practice",
       "source": "dist/world/sliding-scenery.mjs",
-      "scope": "Pip's sliding scenery, Get ready. For each picture, say whether Pip's nudge is a push or a pull, by whether the sled moves away from him or comes back. A wrong pick gets Try again. Three optional pictures on a spare sled. Push strength stays with the regatta."
+      "scope": "Pip's sliding scenery, Get ready. For each picture, say whether Pip's nudge is a push or a pull, by whether the sled moves away from him or comes back. A wrong pick gets Try again. Two optional direction cards on a spare sled. A separate arrow question asks about friction. Push strength stays with the regatta."
     },
     {
       "game": "willowbank",
@@ -2207,14 +2207,14 @@
       "topicId": "mt_fL1Xz8ostr",
       "kind": "scoped-practice",
       "source": "dist/world/under-floor.mjs",
-      "scope": "Something under the floor (Story Loft). Tap the word in one line that tells the drummer what to play and the word that tells us what Pip's feet feel. Hints differ for each wrong word. A changed word and a crowded-room transfer ask which words carry the feeling. Authored lines only; recurring story language and favourite phrases are not asked."
+      "scope": "Something under the floor (Story Loft). Tap the word in one line that tells the drummer what to play and the word that tells us what Pip's feet feel. Hints differ for each wrong word. Players also look for a line with no feeling word and for signs of crowding in another room. Authored lines only; recurring story language and favorite phrases are not asked."
     },
     {
       "game": "willowbank",
       "topicId": "mt_91f1XFvGZq",
       "kind": "scoped-practice",
       "source": "dist/world/queue-bench.mjs",
-      "scope": "A bench for the queue. Build a note from tiles: where to put the bench and one reason. Replies question a reason that does not help the visitor, and the book transfer flags a reason that describes the other book. Tiles only, from fixed sets. The replies end in questions, and an unchanged revision is accepted. No free writing, drawing or dictation is recorded."
+      "scope": "A bench for the queue. Build a note from tiles: where to put the bench and one reason. Replies ask which place or reason tile would help the visitor. A fitting reason gets a closing reply. A revision that still matches the draft is not taken. The book transfer flags a reason that describes the other book or misses the time. Tiles only, from fixed sets. No free writing, drawing or dictation is recorded."
     },
     {
       "game": "willowbank",
@@ -2270,7 +2270,7 @@
       "topicId": "mt_Hah24nbToi",
       "kind": "explanation",
       "source": "dist/world/lantern-plan.mjs",
-      "scope": "Wick's lantern plan. Opening and closing the switch shows the gap that keeps the lamp off. Choose Glow or Stay off to test a drawing. The choice stays visible while the game explains what the circuit does."
+      "scope": "Wick's lantern plan. Opening and closing the switch shows the gap that keeps the lamp off. Choose Glow or Stay off to test a drawing. Both guesses get the same explanation of the circuit. The game shows the guess without checking it."
     },
     {
       "game": "willowbank",
@@ -2305,7 +2305,7 @@
       "topicId": "mt_4uPnLieBPN",
       "kind": "explanation",
       "source": "dist/world/globe.mjs",
-      "scope": "Dot's globe. The live description names which pole faces the player, and polar bear and penguin cards get replies at the wrong pole. Pins are labelled, so finding a pole is not asked, and why the poles are cold is not given."
+      "scope": "Dot's globe. The on-screen description names which pole faces the player, and polar bear and penguin cards get replies at the wrong pole. Pins are labeled, so finding a pole is not asked, and why the poles are cold is not given."
     },
     {
       "game": "willowbank",
@@ -2319,7 +2319,7 @@
       "topicId": "mt_WXW0hjNhph",
       "kind": "scoped-practice",
       "source": "dist/world/bow.mjs",
-      "scope": "Pip's tail bow. Slide the repeating colour strip and guess which colour will meet itself when it folds. The fold checks the guess. Alternating, two-and-one and three-colour repeats behave differently. Three colours on a strip of up to nine squares."
+      "scope": "Pip's tail bow. Slide the repeating color strip and guess which color will meet itself when it folds. The fold checks the guess. Alternating, two-and-one and three-color repeats behave differently. Three colors on a strip of up to nine squares."
     },
     {
       "game": "willowbank",
@@ -2396,7 +2396,7 @@
       "topicId": "mt_ofOGCQ7FWj",
       "kind": "scoped-practice",
       "source": "dist/world/seed-owl.mjs",
-      "scope": "The Guessing Owl. Choose which tag the pretend sorter reads so every seed packet lands in the right bed. Pip's colour rule sends red beans to the wrong bed, and a new striped packet tests the rule on return. How machines learn from many examples is not part of this activity."
+      "scope": "The Guessing Owl. Choose which tag the pretend sorter reads so every seed packet lands in the right bed. Pip's color rule sends red beans to the wrong bed, and a new striped packet tests the rule on return. How machines learn from many examples is not part of this activity."
     },
     {
       "game": "willowbank",
@@ -2424,21 +2424,21 @@
       "topicId": "mt_BO_AHGLCk0",
       "kind": "scoped-practice",
       "source": "dist/world/sound-paths.mjs",
-      "scope": "Sound paths. Step two sounds along paths of different lengths and say which reaches Dot first, then use two knocks' waits to say which worker is farther. The light reaches Dot almost at once. Picks are checked. What lightning is made of is not taught."
+      "scope": "Sound paths. Step two sounds along different paths to see which reaches Dot first. The game shows the result without asking for a pick. Then compare the waits for two knocks and choose the farther worker. That choice is checked. What lightning is made of is not taught."
     },
     {
       "game": "willowbank",
       "topicId": "mt_TlLE4cZgOr",
-      "kind": "scoped-practice",
+      "kind": "explanation",
       "source": "dist/world/sound-paths.mjs",
-      "scope": "Sound paths, From cloud to puddle. Tap three pictures in order: drops join, rain falls, water gathers. A wrong order gets a reply. A later picture shows the puddle smaller and says the picture does not tell us why, so evaporation is not taught."
+      "scope": "Sound paths, From cloud to puddle. The game gives the sequence before the player puts the pictures in order. Drops join, rain falls and water gathers. A wrong order gets a reply. A later picture shows a smaller puddle without explaining evaporation."
     },
     {
       "game": "willowbank",
       "topicId": "mt_IhWzO4sQPg",
       "kind": "scoped-practice",
       "source": "dist/world/sound-paths.mjs",
-      "scope": "Sound paths, cloud pictures. Sort drawn skies as puffy heaps (cumulus) or a low blanket (stratus), or say the crop shows too little. Each choice gets its own reply. Cirrus and weather prediction are not included."
+      "scope": "Sound paths, cloud pictures. Sort drawn skies as puffy heaps (cumulus) or a low blanket (stratus), or say the crop shows too little. The game gives the definitions first. Right and wrong picks get different replies. Cirrus and weather prediction are not included."
     },
     {
       "game": "willowbank",
@@ -2473,14 +2473,14 @@
       "topicId": "mt_Hw70LI5xza",
       "kind": "scoped-practice",
       "source": "dist/world/act-four-orchard.mjs",
-      "scope": "Act IV orchard. Sort the neighbours' notes into what they could see and what they guessed. The game checks each card. The tray comparison beside it is set up by the game."
+      "scope": "Act IV orchard. Sort the neighbors' notes into what they could see and what they guessed. The game checks each card. The tray comparison beside it is set up by the game."
     },
     {
       "game": "willowbank",
       "topicId": "mt_X0Tr8IYaEd",
       "kind": "scoped-practice",
       "source": "dist/world/missing-date.mjs",
-      "scope": "The missing date. Mark each part of a claim as backed by Hollis's ledger or needing a check. The draining and the straightened brook came in the same year, so the cause part needs a check. Replies are judged and explain that a high mark after a change does not show the change caused it."
+      "scope": "The missing date. Mark each part of a claim as backed by Hollis's ledger or needing a check. The draining and the straightened brook came in the same year, so the cause part needs a check. The game checks each mark and explains that a high mark after a change does not show the change caused it."
     },
     {
       "game": "willowbank",
@@ -2492,23 +2492,23 @@
     {
       "game": "willowbank",
       "topicId": "mt_4emC463IyW",
-      "kind": "scoped-practice",
+      "kind": "explanation",
       "source": "dist/world/act-three-route.mjs",
-      "scope": "Act III route. Leave Willowbank at 8:00, walk 45 minutes and pick the time Pip reaches the high ford. A wrong time says how many minutes early or late it is."
+      "scope": "Act III route. The game supplies the 8:00 start and the 45-minute walk. The player picks an arrival time. The game calculates how many minutes early or late a wrong choice is. It does not ask the player to compare durations."
     },
     {
       "game": "willowbank",
       "topicId": "mt_4emC463IyW",
-      "kind": "scoped-practice",
+      "kind": "explanation",
       "source": "dist/world/act-six-routes.mjs",
-      "scope": "Act VI routes. Dot leaves at 9 and takes 3 hours each way; pick when she gets home. The answer is checked. Whole hours only."
+      "scope": "Act VI routes. The game gives the 9 am start and three hours each way. The player picks a return time. The right answer shows both legs. Other picks get hints. The game does not ask players to compare durations or give the elapsed time."
     },
     {
       "game": "willowbank",
       "topicId": "mt_aWOK1npO5s",
       "kind": "scoped-practice",
       "source": "dist/world/plan-ahead.mjs",
-      "scope": "Plan ahead. Check whether Pip got the right change, fix three pennies for a 6¢ bun from 10¢, and make 12¢ change for an 8¢ box from 20¢ two ways. The dish shows the total and the reply says over, short or right. Pretend cents with pennies and nickels; pounds and pence and totalling prices are not asked."
+      "scope": "Plan ahead. Check whether Pip got the right change, fix three pennies for a 6¢ bun from 10¢, and make 12¢ change for an 8¢ box from 20¢ two ways. The dish shows the total and the reply says over, short or right. Pretend cents with pennies and nickels; pounds and pence and totaling prices are not asked."
     },
     {
       "game": "willowbank",

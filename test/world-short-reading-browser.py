@@ -49,7 +49,8 @@ def fits(page, box, nxt, name, line):
         shot(page, f'{name}-{size}')
         if nxt is not None:
             button = nxt.first
-            button.scroll_into_view_if_needed()
+            # Nearest-edge scrolling can leave a fractional pixel behind the dialog edge.
+            button.evaluate("b => b.scrollIntoView({block: 'center', behavior: 'instant'})")
             expect(button).to_be_in_viewport(ratio=1)
             b = button.bounding_box()
             assert b and b['width'] >= 43.5 and b['height'] >= 43.5, (name, size, b)
@@ -121,12 +122,9 @@ def ferry_sign(page, reading):
     boxes['click'](ferry, 'landing')
     boxes['click'](ferry, 'The word list')
     expect(ferry).to_contain_text('“planting”')
-    short = 'The guesser still picked the ending it saw most'
-    if reading == 'short':
-        expect(ferry).to_contain_text(short)
-    else:
-        expect(ferry).not_to_contain_text(short)
-    fits(page, fold, None, f'two-boxes-ferry-{reading}', ferry.get_by_text('The list has “landing”.'))
+    expect(ferry).to_contain_text(expected(reading, 'It saw that ending most in farm sentences.',
+                                          'This new sentence is about the ferry, so it guessed its most common ending'))
+    fits(page, fold, ferry.get_by_role('button', name='The word list', exact=True), f'two-boxes-ferry-{reading}', ferry.get_by_text('The list has “landing”.'))
     page.keyboard.press('Escape')
 
 
@@ -234,8 +232,6 @@ def short_sound(browser, origin):
     first['close_story'](page)
 
     # A local English voice: the Short text is spoken and no recording plays.
-    page.evaluate("""() => { __voiceProbe.voices = [{name: 'Probe voice', voiceURI: 'probe', lang: 'en-US',
-        localService: true, default: true}]; }""")
     farm['reload_farm'](page, 'Bee')
     page.evaluate("""() => { __voiceProbe.voices = [{name: 'Probe voice', voiceURI: 'probe', lang: 'en-US',
         localService: true, default: true}]; }""")
@@ -250,11 +246,22 @@ def short_sound(browser, origin):
         assert page.evaluate('__voiceProbe.spoken.at(-1).text') == page_text
         voice['no_late_audio'](page, clips, said + 1)
         expect(status).not_to_contain_text('full story')
-    # A listed voice that fails to speak: Hear falls back to the recorded full telling.
-    page.evaluate("() => { speechSynthesis.speak = line => setTimeout(() => line.onerror({error: 'synthesis-failed'})); }")
-    page.locator('#keeper-hear').tap()  # stop the reading first
-    voice['hear'](page, '#keeper-hear')
-    expect(status).to_contain_text('full story')
+    # A device voice may fail before speak(), at speak(), or later in the utterance.
+    page.evaluate('''() => {
+        const synth = speechSynthesis;
+        const {speak, getVoices} = synth;
+        __voiceProbe.restore = () => Object.assign(synth, {speak, getVoices});
+    }''')
+    for failure in (
+        "speechSynthesis.speak = line => setTimeout(() => line.onerror({error: 'synthesis-failed'}))",
+        "speechSynthesis.speak = () => { throw Error('cannot speak') }",
+        "speechSynthesis.getVoices = () => { throw Error('no voice list') }",
+    ):
+        page.evaluate('() => { __voiceProbe.restore(); ' + failure + ' }')
+        page.locator('#keeper-hear').tap()  # stop the previous reading
+        voice['hear'](page, '#keeper-hear')
+        expect(status).to_contain_text('full story')
+    page.evaluate('() => { __voiceProbe.restore(); }')
     assert not errors, errors
     ctx.close()
 

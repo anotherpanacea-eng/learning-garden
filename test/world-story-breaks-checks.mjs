@@ -86,7 +86,8 @@ ok(taglines.filter(line => line.includes('The hat is back')).length <= 1, 'reed 
 const registered = new Set(Object.keys(json('dist/world/content/dialogue/speakers.json').speakers));
 for (const folder of ['stops', 'acts36']) {
   for (const file of readdirSync(new URL('content/world/dialogue/' + folder + '/', root))) {
-    for (const [, speaker] of read('content/world/dialogue/' + folder + '/' + file).matchAll(/#speaker:([a-z]+)/g)) {
+    if (!file.endsWith('.ink')) continue;
+    for (const [, speaker] of read('content/world/dialogue/' + folder + '/' + file).matchAll(/#speaker:([^\s#]+)/g)) {
       ok(registered.has(speaker), folder + '/' + file + ' speaker ' + speaker + ' is registered');
     }
   }

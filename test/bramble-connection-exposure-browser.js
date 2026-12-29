@@ -42,7 +42,13 @@ const {pathToFileURL}=require('node:url');
   eq(bramble.outcome,'first-match','unsupplied first answer remains a fresh connection source');
   eq([bramble.a,bramble.b],[5,4],'fresh connection offers neighboring task');
   await p.goto(new URL('#living/bodies',base).href);await p.locator('[data-connection-start="bramble"][data-connection-target="living"]').waitFor();ok(await p.locator('[data-connection-start="bramble"][data-connection-target="living"]').isVisible(),'Living Garden onward invitation appears');
-  await p.goto(new URL('#cafe',base).href);ok(await p.locator('[data-connection-start="bramble"][data-connection-target="cafe"]').isVisible(),'Café onward invitation appears');
+  await p.goto(new URL('#cafe',base).href);
+  // Spec 285 puts onward invitations inside the closed More café activities fold.
+  const more=p.locator('#cafe-more-activities');
+  await more.waitFor();
+  ok(!await more.evaluate(el=>el.open),'More café activities starts closed');
+  await more.locator(':scope > summary').click();
+  ok(await more.locator('[data-connection-start="bramble"][data-connection-target="cafe"]').isVisible(),'Café onward invitation appears');
   eq((await saved()).postOffice.bramble.history.at(-1).priorFactShown,undefined,'archived round never gets a false supplied-fact flag');
   eq(errors,[],'no page errors');await c.close();
   console.log(`${checks} composed Café, Bramble and onward-invitation browser assertions passed.`);

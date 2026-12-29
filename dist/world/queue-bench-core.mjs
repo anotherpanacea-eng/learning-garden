@@ -12,7 +12,8 @@ export function benchReply({what, why}, carter) {
     'Which place tile keeps the bench out of the path?';
   if (!what || !why) return '';
   if (why === 'there') return (what === 'stage' ? 'The queue is by the door. ' : '') +
-    'That says where the queue is. Which reason tile says how the bench helps the visitor?';
+    'That says where the queue is. ' + (carter ? 'Which reason tile says what the barrow needs?' :
+      'Which reason tile says how the bench helps the visitor?');
   if (why === 'colour') return carter ?
     'A color doesn’t make room for wheels. Which reason tile says what the barrow needs?' :
     'A color can’t rest sore feet. Which reason tile says how the seat helps?';
@@ -35,9 +36,10 @@ export function giveReply(kind, draft, edit) {
     text: 'The revision still matches the draft word for word. Change a tile for the carter first.'};
   const note = kind === 'draft' ? draft : edit;
   const text = 'The hall manager takes the ' + kind + '. ' + (carterFits(note) ?
-    'The bench stays by the side, and the barrow rolls through.' : kind === 'draft' ?
+    'The bench stays by the side, and the barrow rolls through.' : note.what === 'path' ?
+      'The bench blocks the path. The carter still needs room to push the barrow past.' : kind === 'draft' ?
       'It was written for the tired visitor and says nothing about the barrow.' :
-      'The carter still needs the bench at the side and a reason about the barrow.');
+      'The bench is out of the way. Which reason tile tells the carter there’s room for the barrow?');
   return {taken: true, text};
 }
 

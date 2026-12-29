@@ -282,7 +282,22 @@ function mount(root, prefs, books) {
     }
     if (id.startsWith('slot-')) {
       const key = id.slice(5), hand = hands[page];
-      if (!options[key].includes(hand)) return draw(options[key][0], 'Pick a tile for this space.');
+      if (!options[key].includes(hand)) {
+        // Keep the tile and the live region. A previous note's reply doesn't explain this tap.
+        const other = key === 'what' ? 'why' : 'what';
+        const target = body.querySelector('[data-qb="' + (hand ? 'slot-' + other : options[key][0]) + '"]');
+        const group = target.closest(hand ? '.qb-line' : 'fieldset');
+        const prompt = body.querySelector('.qb-prompt') ?? document.createElement('p');
+        prompt.className = 'qb-prompt';
+        prompt.setAttribute('aria-hidden', 'true');
+        group.before(prompt);
+        status.classList.add('qb-spoken');
+        prompt.textContent = status.textContent = hand ? 'Put this tile in the ' + names[other] + ' space.' :
+          'Pick a ' + names[key].toLowerCase() + ' tile first.';
+        target.focus({preventScroll: true});
+        prompt.scrollIntoView({block: 'center'});
+        return;
+      }
       const item = current();
       if (item[key] !== hand) {
         item[key] = hand;

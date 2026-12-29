@@ -129,7 +129,7 @@ export function dotHelpPrompt({triedSelf = false, goalId = null, magpie = false,
       ? (short
         ? 'Dot’s sketchbook: put Bow before Hat. Then the magpie ducks early, so the cap sails over!'
         : 'Dot’s sketchbook: moving Bow ahead of Hat makes the magpie duck early so the cap sails over.')
-      : 'Dot’s sketchbook: putting Bow before Hat lets Pip bow early before the hat joke.';
+      : 'Dot’s sketchbook: put Bow before Hat and Pip bows while Dot still has her hat on.';
   } else {
     text = magpie
       ? 'Dot’s sketchbook: putting Hat before Bow lets the magpie catch the cap before bowing.'

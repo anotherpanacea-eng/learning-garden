@@ -109,6 +109,7 @@ def bramble(pane):
 def pair(fold):
     two = fold.locator('[data-reader=two]')
     panes = two.locator('.fp-paper')
+    run_reply, cause_reply = two.get_by_role('status').all()
     expect(two.get_by_text('Run both weeks', exact=True)).to_be_hidden()
     choose(two, 'Different')
     choose(two, 'Run both weeks')
@@ -116,18 +117,22 @@ def pair(fold):
     assert titles(panes.first) == titles(panes.last) == storm
     first_run = 'First run: you predicted different fronts. Both showed the same three storm stories'
     verdict = two.locator('.fp-verdict')
-    expect(two.get_by_role('status')).to_contain_text(first_run)
+    expect(run_reply).to_contain_text(first_run)
+    expect(run_reply).to_be_in_viewport(ratio=0.99)
     expect(verdict).to_contain_text(first_run)
     outcome(two, 'Different', 'missed')
     choose(two, 'Baker')
-    expect(two.get_by_role('status')).to_contain_text('as you predicted, but only after one opening changed')
+    expect(run_reply).to_have_text('Only one reader changed the first story. Now the fronts are different.')
+    expect(run_reply).to_be_in_viewport(ratio=0.99)
     # The kept sentence names the first run, so it never says the swapped boards match.
     expect(verdict).to_contain_text(first_run)
     expect(verdict).not_to_contain_text('match')
     outcome(two, 'Different', 'missed')
     assert titles(panes.first) == worse and titles(panes.last) == storm
     choose(two, 'Both reason and opening')
-    expect(two.get_by_role('status')).to_contain_text('Different reasons, same front')
+    expect(cause_reply).to_contain_text('Different reasons, same front')
+    expect(cause_reply).to_be_in_viewport(ratio=0.99)
+    expect(two.get_by_role('button', name='The first story opened')).to_be_in_viewport(ratio=0.99)
     assert titles(two.locator('.fp-duo').last) == storm + storm
     fit(fold)
     choose(two, 'Orchard keeper')
@@ -135,7 +140,7 @@ def pair(fold):
     expect(verdict).to_contain_text(first_run)
     expect(two.get_by_text('First run · Day 5')).to_be_hidden()
     choose(two, 'The first story opened')
-    expect(two.get_by_role('status')).to_contain_text('can’t tell why')
+    expect(cause_reply).to_contain_text('can’t tell why')
     before = two.inner_text()
     opener = fold.get_by_text('Look under the first card')
     opener.press('Enter')
@@ -145,7 +150,7 @@ def pair(fold):
     assert two.inner_text() == before
     choose(two, 'Replay both original weeks')
     assert titles(panes.first) == titles(panes.last) == storm
-    expect(two.get_by_role('status')).to_contain_text(first_run)
+    expect(run_reply).to_contain_text(first_run)
     expect(verdict).to_contain_text(first_run)
     outcome(two, 'Different', 'missed')
 

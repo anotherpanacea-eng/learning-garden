@@ -1,6 +1,6 @@
 /* Generated for dist/world by scripts/build-world-offline.mjs. */
 const generation = {
-  "fingerprint": "fc3029be62a3b3fe092216d674cc277cb68e88d923b8c325c84b6bb08918f383",
+  "fingerprint": "f5e7f7cbecebdf8f46996837b8232a29d1ed838bd305796a50ee7b137559415a",
   "assets": [
     [
       "../act-two-content.mjs",
@@ -440,7 +440,7 @@ const generation = {
     ],
     [
       "content/act-six.json",
-      "188b89085ee2107f4d6ccd113fead4f234a8a4c77d504c7e640776388c1800b4"
+      "16eed034209bd589c8c6bf005d64751da9151b8ba7ab946d89c676c0a4d4236c"
     ],
     [
       "content/act-three.json",
@@ -556,7 +556,7 @@ const generation = {
     ],
     [
       "content/dialogue/at-short.en.json",
-      "1d655549c525087dea77d0b31da5a32810c7f29eeb281350b1586f391a9a7c90"
+      "f3034b7fe6a8a918c751b9f7bdeac7aa6b8a3c22726bc5a0576ca582e2ffaab7"
     ],
     [
       "content/dialogue/barn.ink.json",
@@ -608,11 +608,11 @@ const generation = {
     ],
     [
       "content/first-page.json",
-      "764e9043c3defd10d867cfc5bb5a99ddf4fad7de7f50fed1509663fef4282a5f"
+      "2b478240a26b897ee01c0890a62a0e08e949b0883b0dbc33811e796e2e4a76d5"
     ],
     [
       "content/garden-book.json",
-      "2c250c6d46334a455be1d41b292ac72d04862575ede3c3fc28f167002d0a2547"
+      "489e68f01a5385e4bee81806ad75557e4c751af03c1b3230053b7579f952a715"
     ],
     [
       "content/globe-land.json",
@@ -664,7 +664,7 @@ const generation = {
     ],
     [
       "content/globe.json",
-      "3992e1ac716f43707f3001d47a0d51aa3466075e0f8f6af74dc51dd9b580f564"
+      "5fb710dec266f4be79656ecdb5a1408df97934621ad61d578698b53bd03a53df"
     ],
     [
       "content/jug.json",
@@ -832,7 +832,7 @@ const generation = {
     ],
     [
       "first-page.mjs",
-      "a4a747cca3d2dfb0600de855bc00ddd5dca955a96258c4968c54c956ffda3f3d"
+      "ab62b829efe7ee09545765986a1b908c05aff52fa165c68632c4123dcd8bec22"
     ],
     [
       "front-page-core.mjs",
@@ -844,7 +844,7 @@ const generation = {
     ],
     [
       "front-page.mjs",
-      "175157870ace5baa7127b79180b2b05bdc3704d22a9ce875b1628690c7b61ddb"
+      "0835494a7e84bcbf98e9d70ae607fdeb353d020c22a66ecc383df66894813ccb"
     ],
     [
       "garden-book.mjs",
@@ -1028,7 +1028,7 @@ const generation = {
     ],
     [
       "loft-core.mjs",
-      "b8b040a82a166d4809b87e67fb77733229c4e276e7a9be1e874b753acbb538ab"
+      "4395513ea13a36d149d8b1bf378c0254488998bc76036f5842576c7a9bebfaf8"
     ],
     [
       "loft-stage.mjs",
@@ -1040,7 +1040,7 @@ const generation = {
     ],
     [
       "loft.mjs",
-      "c31ed46dd43bba6b3d0e9ee958ca4b19662df9ec5cbbbf3f3d6c6b8e81298a2f"
+      "d06a3185c0cd89f573553f600a1d759e2468d5c9c3f8386fffa09a711f6dd4a0"
     ],
     [
       "maps/farm-tiles.png",
@@ -1212,7 +1212,7 @@ const generation = {
     ],
     [
       "narration.mjs",
-      "589fdeacbfb043cc5c2fd2d6690bf55e068adb96d924cf62d1af35bdb306df11"
+      "d973447f1a4514af322c6d7d4c27da2ee28ef90af11123cd81001791ba21c93f"
     ],
     [
       "nest.css",
@@ -1316,7 +1316,7 @@ const generation = {
     ],
     [
       "queue-bench-core.mjs",
-      "0c95a69519c0bb1f9b7981fe58fe56ca3a4bd41184eddca179db0107395fd1dd"
+      "81a383ddae2e6cac3759dbb4f245a799a61cc27f698fb302abd1edcf8941dd13"
     ],
     [
       "queue-bench.css",
@@ -1324,7 +1324,7 @@ const generation = {
     ],
     [
       "queue-bench.mjs",
-      "32911ceb398c966a00cb45406307e942df4a25c8767a1585aec2843b681d2d86"
+      "766364ad2396148f14d18a27fac3db1f210b60bd5613854498b952edbb1a31da"
     ],
     [
       "reed-core.mjs",
@@ -1492,7 +1492,7 @@ const generation = {
     ],
     [
       "sliding-scenery.mjs",
-      "73bc281c8d654bd3df1da651c6ef12b0d070c6fe902613d7fecfc20a7c4b515d"
+      "169f67e3b710b388388706a63cec237bf3d065735e672720f4aebd7d71bc6480"
     ],
     [
       "sound-paths-core.mjs",
@@ -1560,11 +1560,11 @@ const generation = {
     ],
     [
       "two-boxes.mjs",
-      "f67fef1bf060f030c9f62108e4efb76893949e82985d7fd5150b5bc4a3293093"
+      "af11817cbb0577ec8e97650eb3b63a6b3e70d2997b3054fd60be852a00da9a4d"
     ],
     [
       "under-floor-core.mjs",
-      "213728e95d067ce6417890e5f63ee36e3714415de485d8da5e6407b88aa5ac86"
+      "7a63cf8d64332ac0600ef14dd4a6d66e333499431348a70c8df7e18e8bb59c9d"
     ],
     [
       "under-floor.css",
